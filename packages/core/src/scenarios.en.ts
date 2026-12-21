@@ -311,7 +311,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "thoracic-laminectomy": t(
     "Thoracic laminectomy for OYL",
     "The ossified ligamentum flavum is removed with the laminae to decompress the cord from behind.",
-    ["Beware dural ossification adherent to the lesion", "Float the lesion off from the sides so the cord is never pushed forward"],
+    ["Beware dural ossification adherent to the lesion", "Float the lesion off from the sides so the cord is never pushed forward", "Multilevel laminectomy can lead to postoperative kyphosis"],
     "OYL",
     "After decompression",
   ),

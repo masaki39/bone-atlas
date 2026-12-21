@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { vertebraFrame } from "../src/anatomy";
 import { Atlas } from "../src/atlas";
+import { classifyPointAll } from "../src/deform";
 import { measureById, scenarioFromJSON, scenarioToJSON, SCENARIOS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import type { Manifest } from "../src/types";
@@ -20,6 +22,20 @@ describe("scenarios", () => {
     expect(s.after.soft?.flavum?.map((f) => f.joint)).toEqual(["L3"]);
     expect(s.after.soft?.cordCompression?.L3).toBe(s.before.soft?.cordCompression?.L3);
     expect(s.after.soft?.cordCompression?.L4).toBeUndefined();
+  });
+
+  it("measures do not use landmarks on resected bone", () => {
+    const frame = (b: string) => vertebraFrame(atlas, b);
+    for (const s of SCENARIOS) {
+      for (const spec of [s.before, s.after]) {
+        for (const m of s.measures) {
+          for (const id of m.requires) {
+            const l = atlas.landmark(id);
+            expect(classifyPointAll(spec.cuts ?? [], frame, l.bone, l.position), `${s.id} ${m.id} ${id}`).not.toBe("removed");
+          }
+        }
+      }
+    }
   });
 
   it("ids are unique", () => {

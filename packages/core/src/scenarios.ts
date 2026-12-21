@@ -674,7 +674,8 @@ const DEFS: ScenarioDef[] = [
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "posterior",
-    measures: [L.canal("L4")],
+    // 椎弓切除後は脊柱管後壁 (L4_canal_post) が残らないので管径は測れない。固定の要否に関わるすべりを見る
+    measures: [L.slip("L4")],
     before: LSS,
     after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"] }, cuts: [{ bone: "L3", kind: "laminectomy" }, { bone: "L4", kind: "laminectomy" }] },
     beforeLabel: "狭窄",
@@ -942,7 +943,8 @@ const DEFS: ScenarioDef[] = [
     groups: TL,
     focus: vertebraRange("T8", "L3"),
     view: "right",
-    measures: [L.localKyphosis("T11", "L1"), ...m("TK", "TLK")],
+    // TK は T12 下終板を使うので、T12 を切除したあとは測れない
+    measures: [L.localKyphosis("T11", "L1"), ...m("TLK")],
     before: RIGID_KYPHOSIS,
     after: {
       ghost: ["T11", "L1"],
@@ -1001,11 +1003,12 @@ const DEFS: ScenarioDef[] = [
     name_ja: "胸椎椎弓切除術 (OYL)",
     name_en: "Thoracic laminectomy for OYL",
     summary: "骨化した黄色靱帯を椎弓ごと切除し、脊髄の後方を除圧する。",
-    points: ["骨化巣と硬膜の癒着 (硬膜骨化) に注意", "脊髄を前方へ押さないよう、外側から浮かせて切除"],
+    points: ["骨化巣と硬膜の癒着 (硬膜骨化) に注意", "脊髄を前方へ押さないよう、外側から浮かせて切除", "多椎間の椎弓切除は術後後弯の原因になる"],
     groups: TL,
     focus: ["T9", "T10", "T11", "T12"],
     view: "posterior",
-    measures: [L.canal("T10")],
+    // 椎弓切除後は脊柱管後壁 (T10_canal_post) が残らないので管径は測れない。術後後弯を見る
+    measures: [L.localKyphosis("T9", "T12")],
     before: OYL,
     after: { cuts: [{ bone: "T10", kind: "laminectomy" }, { bone: "T11", kind: "laminectomy" }], ghost: ["T10", "T11"] },
     beforeLabel: "OYL",
