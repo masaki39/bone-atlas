@@ -83,6 +83,9 @@ export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Ve
  */
 export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR";
 
+/** 分離部 (parsDefect) の裂け目の幅 (mm)。三角形の重心で分けるので細すぎると消える。 */
+export const PARS_GAP = 3;
+
 export function classifyPoint(cut: CutSpec, f: VertebraFrame, p: Vec3): PieceLabel {
   const [l, u, a] = toLocal(f, p);
   const h = f.height;
@@ -123,10 +126,12 @@ export function classifyPoint(cut: CutSpec, f: VertebraFrame, p: Vec3): PieceLab
     case "vcr":
       return "removed";
     case "parsDefect": {
-      const band = a < f.aPost - 5 && a > f.aCanalPost - 6 && Math.abs(l) > f.laminaHalf * 0.5 && Math.abs(l) < f.laminaHalf * 1.4 && u < f.uInf + 0.6 * h && u > f.uInf + 0.1 * h;
-      if (band) return "removed";
       const loose = a < f.aCanalPost + 2 || (arch && u < f.uInf + 0.1 * h && Math.abs(l) < f.laminaHalf * 1.6);
-      return loose ? "lowerSeg" : "keep";
+      if (loose) return "lowerSeg";
+      // 分離部は切れるだけ: 関節突起間部で、取り残される椎弓との境目に沿った細い裂け目だけを除く。
+      const pars = a < f.aPost - 5 && Math.abs(l) > f.laminaHalf * 0.5 && Math.abs(l) < f.laminaHalf * 1.4 && u < f.uInf + 0.6 * h;
+      const gap = Math.min(a - (f.aCanalPost + 2), u - (f.uInf + 0.1 * h));
+      return pars && gap < PARS_GAP ? "removed" : "keep";
     }
     case "laminoplastyOpen": {
       if (!lamina) return "keep";
