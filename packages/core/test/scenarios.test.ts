@@ -70,6 +70,15 @@ describe("scenarios", () => {
     }
   });
 
+  it("scoliosis scenarios keep C7 within 30 mm of the CSVL", () => {
+    // 腰椎カーブの代償を胸椎・頸椎全体に広げていたときは、Lenke 5 で 70 mm、変性側弯で 60 mm 横へずれていた
+    for (const s of SCENARIOS) {
+      const m = s.measures.find((x) => x.id === "C7-CSVL");
+      if (!m) continue;
+      for (const spec of [s.before, s.after]) expect(Math.abs(m.compute(posedLookup(atlas, spec.pose ?? {}))), s.id).toBeLessThan(30);
+    }
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });

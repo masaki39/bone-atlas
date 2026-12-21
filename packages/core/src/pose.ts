@@ -184,7 +184,11 @@ export function scoliosis(curves: CurveSpec[], opts: { thoracicHypokyphosis?: nu
     for (const nb of [prev, next]) {
       const r = nb ? regionOf(nb) : undefined;
       if (!r) continue;
-      for (const [j, v] of Object.entries(distribute((-c.cobb * sign) / 2, r, "sine"))) bend[j] += v;
+      // 代償カーブはカーブのすぐ隣に置く。隣の領域がカーブの 2 倍より長いときは、カーブと同じ長さに縮める
+      // (腰椎カーブの代償を胸椎・頸椎全体に広げると、体幹が横へずれ続ける)
+      const k = r.length > 2 * js.length ? js.length : r.length;
+      const near = nb === prev ? r.slice(-k) : r.slice(0, k);
+      for (const [j, v] of Object.entries(distribute((-c.cobb * sign) / 2, near, "sine"))) bend[j] += v;
     }
   }
   // 頭部が骨盤の上に来るよう、残りを最上位の領域で打ち消す
