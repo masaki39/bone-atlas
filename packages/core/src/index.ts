@@ -7,4 +7,6 @@ export * from "./scene";
 export * from "./deform";
 export { Atlas, createAtlas, DEFAULT_ASSET_URL, loadAtlas } from "./atlas";
 export type { InlineModels, LoadAtlasOptions } from "./atlas";
+export * from "./i18n";
 export * from "./scenarios";
+export { SCENARIO_TEXT_EN } from "./scenarios.en";

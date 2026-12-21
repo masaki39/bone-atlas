@@ -43,3 +43,17 @@ describe("scenario JSON", () => {
     expect(measureById("LK-T12-L2").id).toBe("LK-T12-L2");
   });
 });
+
+describe("scenario text", () => {
+  it("has English and Japanese text for every scenario", () => {
+    for (const s of SCENARIOS) {
+      for (const loc of ["en", "ja"] as const) {
+        const t = s.text[loc];
+        expect(t.name, `${s.id} ${loc}`).toBeTruthy();
+        expect(t.summary, `${s.id} ${loc}`).toBeTruthy();
+        expect(t.points.length, `${s.id} ${loc}`).toBeGreaterThan(0);
+      }
+      expect(/[ぁ-んァ-ン一-龥]/.test(s.text.en.name + s.text.en.summary), `${s.id} en has Japanese`).toBe(false);
+    }
+  });
+});

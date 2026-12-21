@@ -1,48 +1,56 @@
 # bone-atlas
 
-骨の3Dモデルと解剖学的ランドマークを、角度計測と three.js ビューアつきで扱うライブラリ。
-骨盤と脊椎を動かしながら解剖や角度を説明するスライド・教材を作るためのもの。
+[日本語](README.ja.md)
 
-- 骨: 寛骨・仙骨・大腿骨・C1–L5
-- ランドマーク: 470 点（骨盤・大腿骨頭・終板・脊柱管・椎弓根・スクリュー軌道など。自動推定 + 手動修正）
-- 計測: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / 冠状面 Cobb / すべり率 / 椎間板高 / SRS-Schwab など
-- 疾患・術式: 51 シナリオ（すべり症・ヘルニア・狭窄・OPLL・骨折・側弯・ASD、開窓・MED・FESS・PLIF・TLIF・LLIF・OLIF・ALIF・PSO・VCR・BKP・ACDF・TDR・ACCF・椎弓形成など）
+3D bone models with anatomical landmarks, spinopelvic measurements and a three.js viewer — for teaching spine disease and surgery, and for building slides that move.
 
-npm パッケージとしての説明は [packages/core/README.md](packages/core/README.md)。
+- **Bones**: both hip bones, sacrum, both femurs, C1–L5 (BodyParts3D)
+- **Landmarks**: 470 points — pelvis, femoral heads, endplates, canal, pedicles, screw trajectories (automatic, with manual corrections)
+- **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / SRS-Schwab …
+- **Diseases and operations**: 51 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …
+- **Languages**: English by default, Japanese fully supported (`locale: "ja"`)
 
-## 使い方
+The npm package is described in [packages/core/README.md](packages/core/README.md).
+
+## Use
 
 ```ts
-import { loadAtlas, pelvicIncidence } from "bone-atlas";
+import { loadAtlas, pelvicIncidence, SCENARIO_BY_ID, scenarioText } from "bone-atlas";
 import { AtlasViewer, addPelvicParameterOverlays } from "bone-atlas/three";
 
 const atlas = await loadAtlas("/atlas");
-const viewer = new AtlasViewer(document.getElementById("view")!);
+const viewer = new AtlasViewer(document.getElementById("view")!, { locale: "en" });
 await viewer.load(atlas, { groups: ["pelvis", "femur", "lumbar"] });
 
-viewer.showLandmarks(["ASIS_R", "ASIS_L", "S1_sup_ant"]);
-addPelvicParameterOverlays(viewer);   // PI / PT / SS の作図
+addPelvicParameterOverlays(viewer); // PI / PT / SS
 viewer.setView("right");
-viewer.setPelvicTilt(15);             // 股関節軸まわりに 15° 前傾
+viewer.setPelvicTilt(15);           // 15° anteversion about the hip axis
+pelvicIncidence(viewer.lookup);     // PI in the current pose
 
-pelvicIncidence(viewer.lookup);       // 現在の姿勢での PI
+const plif = SCENARIO_BY_ID["plif"];
+scenarioText(plif, "ja").name;      // "後方腰椎椎体間固定術 (PLIF)"
+await viewer.animateScene(plif.before, plif.after);
 ```
 
-## デモ
+## Demo
 
 ```sh
 pnpm install
-pnpm dev   # http://localhost:3939
+pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?lang=ja)
 ```
 
-- `/viewer` 骨・ランドマーク・計測値
-- `/pelvic-tilt` 骨盤傾斜で PI が一定のまま PT と SS が入れ替わるスライド（`?tilt=20` で初期角度）
-- `/spine` 脊柱の矢状面アライメント
-- `/editor` ランドマークをクリックで修正し `assets/landmarks.manual.json` に保存
-- `/cases` 疾患・術式のシナリオ（前 → 後のアニメーション、要点、計測）。`?id=pso&embed=1&loop=1` でスライド埋め込み向け
+- `/cases` diseases and operations, animated before → after with key points and measurements (`?id=pso&embed=1&loop=1` for slides)
+- `/viewer` bones, landmarks and measurements
+- `/pelvic-tilt` PI stays constant while PT and SS trade places (`?tilt=20`)
+- `/spine` sagittal alignment
+- `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`
 
-## データ
+`pnpm site:build` writes a self-contained page (no network) to `apps/standalone/dist`.
+
+## Data
 
 3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
-教育用の模式であり、実際の患者の計測・診断・手術計画には使えない。
+Code: MIT. Models and landmark data: CC BY 4.0. See [LICENSE](LICENSE).
+
+For education only — a schematic made by deforming a single skeleton. Not for measuring real patients, diagnosis or surgical planning.

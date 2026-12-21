@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>脊椎の疾患と術式 3D アトラス</title>
+<title>Spine disease and surgery 3D atlas</title>
 <meta name="claude:search" content="A 3D teaching atlas of the spine and pelvis. Pick a disease or an operation, and the skeleton animates from before to after, with spinal cord, discs, screws, rods and cages, while alignment measurements update beside it. Dark viewer with a side panel of cases, key points and a table of angles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,13 +15,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans JP
 header{display:flex;align-items:baseline;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 header h1{margin:0;font-size:20px;font-weight:700;line-height:1.1}
 header p{margin:0;color:var(--mut);font-size:13px}
+header .lang{margin-left:auto;display:flex;gap:4px}header .lang button{min-height:32px;padding:4px 10px;font-size:13px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
 #stage{position:relative;min-height:0}
 #view{position:absolute;inset:0}
 #badge{position:absolute;left:16px;top:14px;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:6px;font-weight:700;font-size:15px}
 #status{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
 aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 18px 24px}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:#2a2532;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
 button:hover{border-color:var(--acc)}
 button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -45,25 +46,26 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
 </head>
 <body>
 <header>
-<h1>脊椎の疾患と術式 3D アトラス</h1>
-<p>症例を選ぶと、正常 → 病態、術前 → 術後へ骨格が動く。計測値はその場で再計算される。</p>
+<h1 id="title">Spine disease and surgery 3D atlas</h1>
+<p id="lede">Pick a case: the skeleton moves from normal to disease, or from before to after surgery, and the measurements update live.</p>
+<div class="lang"><button id="lEn">EN</button><button id="lJa">日本語</button></div>
 </header>
 <main>
-<div id="stage"><div id="view"></div><div id="badge"></div><div id="status">3D モデルを読み込み中…</div></div>
+<div id="stage"><div id="view"></div><div id="badge"></div><div id="status">Loading 3D models…</div></div>
 <aside>
 <div class="tabs" id="tabs"></div>
-<select id="pick" aria-label="症例"></select>
+<select id="pick" aria-label="Case"></select>
 <h2 id="name"></h2>
 <div class="en" id="en"></div>
 <p id="summary"></p>
 <div class="row">
-<button id="bBefore"></button><button id="bPlay">▶ 再生</button><button id="bAfter"></button><button id="bLoop">くり返し</button>
+<button id="bBefore"></button><button id="bPlay"></button><button id="bAfter"></button><button id="bLoop"></button>
 </div>
-<table><thead><tr><th>計測</th><th id="hB"></th><th id="hA"></th><th>現在</th></tr></thead><tbody id="meas"></tbody></table>
-<h3>要点</h3>
+<table><thead><tr><th id="hM"></th><th id="hB"></th><th id="hA"></th><th id="hN"></th></tr></thead><tbody id="meas"></tbody></table>
+<h3 id="hP"></h3>
 <ul id="points"></ul>
 <div class="row" id="views"></div>
-<p class="note">教育用の模式図。BodyParts3D の 1 体の骨格を規則で変形したもので、実際の患者の計測・診断・手術計画には使えない。ドラッグで回転、ホイールで拡大。</p>
+<p class="note" id="note"></p>
 </aside>
 </main>
 <footer>3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International · bone-atlas</footer>
@@ -74,7 +76,14 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
   const B = window.BoneAtlas, D = window.BONE_ATLAS_DATA;
   const $ = (id) => document.getElementById(id);
   const ALL = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
-  const VIEWS = [["right", "右"], ["left", "左"], ["anterior", "前"], ["posterior", "後"], ["superior", "上"]];
+  const UI = {
+    en: { title: "Spine disease and surgery 3D atlas", lede: "Pick a case: the skeleton moves from normal to disease, or from before to after surgery, and the measurements update live.", play: "▶ Play", loop: "Loop", measure: "Measure", now: "Now", points: "Key points", fit: "Fit", views: { right: "Right", left: "Left", anterior: "Front", posterior: "Back", superior: "Top" }, note: "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for measuring real patients, diagnosis or surgical planning. Drag to rotate, scroll to zoom.", loading: "Loading 3D models…", failed: "Could not load: " },
+    ja: { title: "脊椎の疾患と術式 3D アトラス", lede: "症例を選ぶと、正常 → 病態、術前 → 術後へ骨格が動く。計測値はその場で再計算される。", play: "▶ 再生", loop: "くり返し", measure: "計測", now: "現在", points: "要点", fit: "合わせる", views: { right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }, note: "教育用の模式図。BodyParts3D の 1 体の骨格を規則で変形したもので、実際の患者の計測・診断・手術計画には使えない。ドラッグで回転、ホイールで拡大。", loading: "3D モデルを読み込み中…", failed: "読み込めなかった: " },
+  };
+  const VIEWS = ["right", "left", "anterior", "posterior", "superior"];
+  let lang = "en";
+  try { const v = localStorage.getItem("bone-atlas-locale"); if (v === "ja" || v === "en") lang = v; } catch {}
+  const txt = (s) => B.scenarioText(s, lang);
   const embedded = window.self !== window.top;
   let viewer, cat = "disease", cur, phase = "before", loop = embedded, token = 0, snap = {};
 
@@ -89,34 +98,35 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
   const fmt = (m, v) => (v === undefined || !Number.isFinite(v) ? "–" : B.formatMeasure(m, v));
 
   function renderTabs() {
-    $("tabs").innerHTML = Object.entries(B.CATEGORY_NAME).map(([k, v]) => `<button data-c="${k}" class="${k === cat ? "on" : ""}">${v}</button>`).join("");
+    $("tabs").innerHTML = Object.entries(B.CATEGORY_NAME[lang]).map(([k, v]) => `<button data-c="${k}" class="${k === cat ? "on" : ""}">${v}</button>`).join("");
     const list = B.SCENARIOS.filter((s) => s.category === cat);
-    $("pick").innerHTML = list.map((s) => `<option value="${s.id}">${s.name_ja}（${B.REGION_NAME[s.region]}）</option>`).join("");
+    $("pick").innerHTML = list.map((s) => `<option value="${s.id}">${txt(s).name} (${B.REGION_NAME[lang][s.region]})</option>`).join("");
     if (cur && cur.category === cat) $("pick").value = cur.id;
   }
 
   function renderInfo() {
-    const s = cur;
-    $("name").textContent = s.name_ja;
-    $("en").textContent = s.name_en;
+    const s = txt(cur), other = B.scenarioText(cur, lang === "ja" ? "en" : "ja");
+    $("name").textContent = s.name;
+    $("en").textContent = other.name;
     $("summary").textContent = s.summary;
     $("bBefore").textContent = s.beforeLabel;
     $("bAfter").textContent = s.afterLabel;
     $("hB").textContent = s.beforeLabel;
     $("hA").textContent = s.afterLabel;
-    $("points").innerHTML = s.points.map((p) => `<li></li>`).join("");
+    $("points").innerHTML = s.points.map(() => `<li></li>`).join("");
     [...$("points").children].forEach((li, i) => (li.textContent = s.points[i]));
     renderMeasures();
   }
 
   function renderMeasures(now) {
     const s = cur;
-    $("meas").innerHTML = s.measures.map((m, i) => `<tr><td title="${m.name_en}">${m.abbr}</td><td>${fmt(m, snap.before?.[i])}</td><td>${fmt(m, snap.after?.[i])}</td><td class="now">${fmt(m, now?.[i])}</td></tr>`).join("");
+    $("meas").innerHTML = s.measures.map((m, i) => `<tr><td>${B.measureLabel(m, lang)}</td><td>${fmt(m, snap.before?.[i])}</td><td>${fmt(m, snap.after?.[i])}</td><td class="now">${fmt(m, now?.[i])}</td></tr>`).join("");
   }
 
   function setPhase(p) {
     phase = p;
-    $("badge").textContent = p === "before" ? cur.beforeLabel : p === "after" ? cur.afterLabel : `${cur.beforeLabel} → ${cur.afterLabel}`;
+    const s = txt(cur);
+    $("badge").textContent = p === "before" ? s.beforeLabel : p === "after" ? s.afterLabel : `${s.beforeLabel} → ${s.afterLabel}`;
     $("bBefore").className = p === "before" ? "on" : "";
     $("bAfter").className = p === "after" ? "on" : "";
   }
@@ -174,7 +184,33 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     $("bLoop").className = loop ? "on" : "";
     if (loop && phase === "after") play();
   });
-  $("views").innerHTML = VIEWS.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join("") + `<button data-v="fit">合わせる</button>`;
+  function renderUI() {
+    const u = UI[lang];
+    document.documentElement.lang = lang;
+    document.title = u.title;
+    $("title").textContent = u.title;
+    $("lede").textContent = u.lede;
+    $("bPlay").textContent = u.play;
+    $("bLoop").textContent = u.loop;
+    $("hM").textContent = u.measure;
+    $("hN").textContent = u.now;
+    $("hP").textContent = u.points;
+    $("note").textContent = u.note;
+    $("lEn").className = lang === "en" ? "on" : "";
+    $("lJa").className = lang === "ja" ? "on" : "";
+    $("views").innerHTML = VIEWS.map((v) => `<button data-v="${v}">${u.views[v]}</button>`).join("") + `<button data-v="fit">${u.fit}</button>`;
+    if ($("status")) $("status").textContent = u.loading;
+    if (cur) { renderTabs(); renderInfo(); setPhase(phase); }
+  }
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem("bone-atlas-locale", l); } catch {}
+    renderUI();
+    if (viewer) viewer.setLocale(l);
+  }
+  $("lEn").addEventListener("click", () => setLang("en"));
+  $("lJa").addEventListener("click", () => setLang("ja"));
+  renderUI();
   $("views").addEventListener("click", (e) => {
     const v = e.target.closest("button")?.dataset.v;
     if (!v) return;
@@ -189,13 +225,13 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
   (async () => {
     $("bLoop").className = loop ? "on" : "";
     const atlas = B.createAtlas(D.manifest, D.models, D.overrides);
-    viewer = new B.AtlasViewer($("view"), { background: 0x16131b });
+    viewer = new B.AtlasViewer($("view"), { background: 0x16131b, locale: lang });
     await viewer.load(atlas);
     $("status").remove();
     const id = location.hash.slice(1);
     select(B.SCENARIO_BY_ID[id] ? id : "degenerative-spondylolisthesis");
     setInterval(() => cur && renderMeasures(read(cur)), 150);
-  })().catch((e) => { $("status").textContent = "読み込めなかった: " + e; });
+  })().catch((e) => { $("status").textContent = UI[lang].failed + e; });
 }
 </script>
 </body>

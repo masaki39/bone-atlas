@@ -12,6 +12,7 @@ import { classifyPointAll, laminoplastyHinges, morphPoint, morphUpperMotion, ost
 import { lerpPose, type Pose } from "../pose";
 import type { CutSpec, MorphSpec, OverlayKind, SceneSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
+import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
 import { Implants } from "./implants";
 import {
@@ -43,6 +44,8 @@ export interface ViewerOptions {
   boneColor?: THREE.ColorRepresentation;
   /** 透視投影の画角 (度)。小さいほど X 線像に近い見え方になる。 */
   fov?: number;
+  /** Language of labels (landmark names, approach arrows). Default "en". */
+  locale?: Locale;
 }
 
 export interface LandmarkStyle {
@@ -147,10 +150,13 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private resectedMaterial = MATERIALS.resected();
   private showResected = true;
+  /** Language of labels */
+  locale: Locale;
   private sceneDirty = false;
 
   constructor(container: HTMLElement, options: ViewerOptions = {}) {
     this.container = container;
+    this.locale = options.locale ?? "en";
     const { width, height } = this.size();
 
     this.camera = new THREE.PerspectiveCamera(options.fov ?? 25, width / height, 1, 20000);
@@ -361,7 +367,7 @@ export class AtlasViewer {
       marker.renderOrder = 10;
       marker.position.set(...this.landmarkLocal(id));
       marker.userData.landmark = id;
-      const label = style.label ?? "ja";
+      const label = style.label ?? this.locale;
       if (label) {
         const text = label === "ja" ? l.name_ja : label === "en" ? l.name_en : l.id;
         const obj = new CSS2DObject(makeLabel(text, "landmark"));
@@ -424,7 +430,7 @@ export class AtlasViewer {
     this.soft = new SoftTissue(ctx, spec.soft ?? {}, anky);
     this.root.add(this.soft.group);
     if (spec.implants?.length || spec.arrows?.length) {
-      this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? []);
+      this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);
       this.root.add(this.implants.group);
     }
     this.addSpacers();
@@ -439,6 +445,13 @@ export class AtlasViewer {
   /** 現在の状態。 */
   get currentSceneSpec(): SceneSpec {
     return this.currentScene;
+  }
+
+  /** Change the label language and redraw the current scene. */
+  setLocale(locale: Locale): void {
+    if (locale === this.locale) return;
+    this.locale = locale;
+    if (this.atlas) this.applyScene(this.currentScene);
   }
 
   /** 正常 (何もない) 状態に戻す。 */

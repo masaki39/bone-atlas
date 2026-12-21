@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { pelvicIncidence, pelvicTilt, sacralSlope } from "bone-atlas";
 import { addPelvicParameterOverlays, COLORS, type AtlasViewer } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
+import { useLocale } from "@/lib/i18n";
 
 const hex = (c: number) => `#${c.toString(16).padStart(6, "0")}`;
 
@@ -11,6 +12,7 @@ export default function PelvicTiltSlide() {
   const [viewer, setViewer] = useState<AtlasViewer | null>(null);
   const [tilt, setTilt] = useState(0);
   const anim = useRef<number | null>(null);
+  const { locale, t } = useLocale();
 
   const onReady = useCallback((v: AtlasViewer) => {
     setViewer(v);
@@ -57,13 +59,22 @@ export default function PelvicTiltSlide() {
     <div className="slide">
       <AtlasCanvas groups={["pelvis", "femur", "lumbar"]} onReady={onReady} />
       <aside>
-        <h1>骨盤が傾いても PI は変わらない</h1>
-        <p>
-          骨盤を股関節軸（左右の大腿骨頭中心を結ぶ線）まわりに傾けると、
-          <b style={{ color: hex(COLORS.PT) }}>PT（骨盤傾斜角）</b>と
-          <b style={{ color: hex(COLORS.SS) }}>SS（仙骨傾斜角）</b>は変化するが、
-          その和である <b style={{ color: hex(COLORS.PI) }}>PI（骨盤形態角）</b>は一定に保たれる。
-        </p>
+        <h1>{t("Tilting the pelvis does not change PI", "骨盤が傾いても PI は変わらない")}</h1>
+        {locale === "ja" ? (
+          <p>
+            骨盤を股関節軸（左右の大腿骨頭中心を結ぶ線）まわりに傾けると、
+            <b style={{ color: hex(COLORS.PT) }}>PT（骨盤傾斜角）</b>と
+            <b style={{ color: hex(COLORS.SS) }}>SS（仙骨傾斜角）</b>は変化するが、
+            その和である <b style={{ color: hex(COLORS.PI) }}>PI（骨盤形態角）</b>は一定に保たれる。
+          </p>
+        ) : (
+          <p>
+            When the pelvis tilts about the hip axis (the line through both femoral head centres),{" "}
+            <b style={{ color: hex(COLORS.PT) }}>PT (pelvic tilt)</b> and{" "}
+            <b style={{ color: hex(COLORS.SS) }}>SS (sacral slope)</b> change, but their sum,{" "}
+            <b style={{ color: hex(COLORS.PI) }}>PI (pelvic incidence)</b>, stays the same.
+          </p>
+        )}
         <div className="big-values">
           <div style={{ color: hex(COLORS.PI) }}>PI<b>{v ? v.PI.toFixed(1) : "–"}°</b></div>
           <div style={{ color: hex(COLORS.PT) }}>PT<b>{v ? v.PT.toFixed(1) : "–"}°</b></div>
@@ -71,20 +82,22 @@ export default function PelvicTiltSlide() {
         </div>
         <div className="formula">PI = PT + SS</div>
 
-        <h3 className="muted">骨盤の傾き</h3>
+        <h3 className="muted">{t("Pelvic tilt", "骨盤の傾き")}</h3>
         <input type="range" min={-25} max={25} step={0.5} value={tilt} onChange={(e) => setTilt(Number(e.target.value))} />
         <div className="row" style={{ justifyContent: "space-between" }}>
-          <button onClick={() => animateTo(-20)}>後傾</button>
-          <button onClick={() => animateTo(0)}>中間</button>
-          <button onClick={() => animateTo(20)}>前傾</button>
+          <button onClick={() => animateTo(-20)}>{t("Retrovert", "後傾")}</button>
+          <button onClick={() => animateTo(0)}>{t("Neutral", "中間")}</button>
+          <button onClick={() => animateTo(20)}>{t("Antevert", "前傾")}</button>
         </div>
         <p className="muted" style={{ marginTop: 16 }}>
-          後傾すると PT が大きく SS が小さくなる（矢状面バランスの代償）。
-          前傾ではその逆になる。PI は骨盤固有の形態で、姿勢では変わらない。
+          {t(
+            "Retroversion makes PT larger and SS smaller (compensation for sagittal imbalance); anteversion does the opposite. PI is a property of the pelvis's shape and does not change with posture.",
+            "後傾すると PT が大きく SS が小さくなる（矢状面バランスの代償）。前傾ではその逆になる。PI は骨盤固有の形態で、姿勢では変わらない。",
+          )}
         </p>
         <div className="row">
-          <button onClick={() => viewer?.setView("right")}>右側面</button>
-          <button onClick={() => viewer?.setView("anterior")}>正面</button>
+          <button onClick={() => viewer?.setView("right")}>{t("Lateral", "右側面")}</button>
+          <button onClick={() => viewer?.setView("anterior")}>{t("Front", "正面")}</button>
         </div>
       </aside>
     </div>

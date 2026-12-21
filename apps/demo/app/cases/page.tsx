@@ -2,9 +2,10 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, formatMeasure, REGION_NAME, SCENARIO_BY_ID, SCENARIOS, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, SCENARIOS, scenarioText, type Scenario } from "bone-atlas";
 import type { AtlasViewer } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
+import { useLocale } from "@/lib/i18n";
 
 const ALL_GROUPS = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
 type Phase = "before" | "playing" | "after";
@@ -26,6 +27,7 @@ function Cases() {
   const [loop, setLoop] = useState(params.get("loop") === "1");
   const [snap, setSnap] = useState<{ before?: number[]; after?: number[] }>({});
   const token = useRef(0);
+  const { locale, t } = useLocale();
   const base: Scenario = SCENARIO_BY_ID[id] ?? SCENARIOS[0];
   // 側面から見るとき、腸骨が腰椎に重なるので半透明にする
   const s = useMemo<Scenario>(() => {
@@ -34,6 +36,7 @@ function Cases() {
     const dress = (spec: Scenario["before"]) => ({ ...spec, ghost: [...(spec.ghost ?? []), "hip_R", "hip_L"] });
     return { ...base, before: dress(base.before), after: dress(base.after) };
   }, [base]);
+  const tx = scenarioText(s, locale);
 
   const onReady = useCallback((v: AtlasViewer) => {
     setViewer(v);
@@ -111,12 +114,12 @@ function Cases() {
         <nav className="case-list">
           {Object.entries(grouped).map(([cat, list]) => (
             <section key={cat}>
-              <h3>{CATEGORY_NAME[cat as Scenario["category"]]}</h3>
+              <h3>{CATEGORY_NAME[locale][cat as Scenario["category"]]}</h3>
               <ul>
                 {list.map((sc) => (
                   <li key={sc.id} className={sc.id === s.id ? "selected" : ""} onClick={() => setId(sc.id)}>
-                    {sc.name_ja}
-                    <span className="tag">{REGION_NAME[sc.region]}</span>
+                    {scenarioText(sc, locale).name}
+                    <span className="tag">{REGION_NAME[locale][sc.region]}</span>
                   </li>
                 ))}
               </ul>
@@ -127,26 +130,26 @@ function Cases() {
       <div className="case-stage">
         <AtlasCanvas groups={ALL_GROUPS} onReady={onReady} />
         <div className="phase-badge">
-          {phase === "before" ? s.beforeLabel : phase === "after" ? s.afterLabel : `${s.beforeLabel} → ${s.afterLabel}`}
+          {phase === "before" ? tx.beforeLabel : phase === "after" ? tx.afterLabel : `${tx.beforeLabel} → ${tx.afterLabel}`}
         </div>
       </div>
       <aside className="case-info">
         <div className="muted">
-          {CATEGORY_NAME[s.category]} · {REGION_NAME[s.region]}
+          {CATEGORY_NAME[locale][s.category]} · {REGION_NAME[locale][s.region]}
         </div>
-        <h1>{s.name_ja}</h1>
-        <div className="muted small">{s.name_en}</div>
-        <p>{s.summary}</p>
+        <h1>{tx.name}</h1>
+        <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>
+        <p>{tx.summary}</p>
         <div className="row">
           <button className={phase === "before" ? "active" : ""} onClick={() => viewer && show("before", s, viewer)}>
-            {s.beforeLabel}
+            {tx.beforeLabel}
           </button>
-          <button onClick={() => viewer && play(s, viewer)}>▶ 再生</button>
+          <button onClick={() => viewer && play(s, viewer)}>▶ {t("Play", "再生")}</button>
           <button className={phase === "after" ? "active" : ""} onClick={() => viewer && show("after", s, viewer)}>
-            {s.afterLabel}
+            {tx.afterLabel}
           </button>
           <label className="small">
-            <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} /> ループ
+            <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} /> {t("Loop", "ループ")}
           </label>
         </div>
         {s.measures.length > 0 && (
@@ -154,16 +157,16 @@ function Cases() {
             <thead>
               <tr>
                 <td />
-                <td className="v muted">{s.beforeLabel}</td>
-                <td className="v muted">{s.afterLabel}</td>
-                <td className="v muted">現在</td>
+                <td className="v muted">{tx.beforeLabel}</td>
+                <td className="v muted">{tx.afterLabel}</td>
+                <td className="v muted">{t("Now", "現在")}</td>
               </tr>
             </thead>
             <tbody>
               {s.measures.map((m, i) => (
                 <tr key={m.id}>
-                  <td title={m.name_en}>
-                    {m.abbr}
+                  <td title={measureName(m, locale)}>
+                    {measureLabel(m, locale)}
                     {m.normal && <span className="muted small"> ({m.normal})</span>}
                   </td>
                   <td className="v">{fmt(m, snap.before?.[i])}</td>
@@ -174,21 +177,26 @@ function Cases() {
             </tbody>
           </table>
         )}
-        <h3>要点</h3>
+        <h3>{t("Key points", "要点")}</h3>
         <ul className="points">
-          {s.points.map((p) => (
+          {tx.points.map((p) => (
             <li key={p}>{p}</li>
           ))}
         </ul>
         <div className="row">
           {(["right", "left", "anterior", "posterior", "superior"] as const).map((v) => (
             <button key={v} onClick={() => viewer?.setView(v)}>
-              {{ right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }[v]}
+              {locale === "ja" ? { right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }[v] : { right: "Right", left: "Left", anterior: "Front", posterior: "Back", superior: "Top" }[v]}
             </button>
           ))}
-          <button onClick={() => viewer && viewer.frame(focusOf(viewer, s), s.focus ? 1.25 : 1.05)}>合わせる</button>
+          <button onClick={() => viewer && viewer.frame(focusOf(viewer, s), s.focus ? 1.25 : 1.05)}>{t("Fit", "合わせる")}</button>
         </div>
-        <p className="muted small">教育用の模式図。形は BodyParts3D の 1 体を変形したもので、診断・手術計画には使えない。</p>
+        <p className="muted small">
+          {t(
+            "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for diagnosis or surgical planning.",
+            "教育用の模式図。形は BodyParts3D の 1 体を変形したもので、診断・手術計画には使えない。",
+          )}
+        </p>
       </aside>
     </div>
   );

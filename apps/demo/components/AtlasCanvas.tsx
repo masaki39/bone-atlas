@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { loadAtlas, type Atlas } from "bone-atlas";
 import { AtlasViewer, type ViewerOptions } from "bone-atlas/three";
+import { useLocale } from "@/lib/i18n";
 
 export interface AtlasCanvasProps {
   /** 読み込む骨。省略時はすべて。 */
@@ -20,10 +21,14 @@ export function AtlasCanvas({ groups, bones, options, onReady, className }: Atla
   const [loading, setLoading] = useState(true);
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
+  const { locale, t } = useLocale();
+  const viewerRef = useRef<AtlasViewer | null>(null);
+  useEffect(() => viewerRef.current?.setLocale(locale), [locale]);
 
   useEffect(() => {
     const el = ref.current!;
-    const viewer = new AtlasViewer(el, options);
+    const viewer = new AtlasViewer(el, { locale, ...options });
+    viewerRef.current = viewer;
     let cleanup: void | (() => void);
     let disposed = false;
     loadAtlas("/atlas")
@@ -38,6 +43,7 @@ export function AtlasCanvas({ groups, bones, options, onReady, className }: Atla
       disposed = true;
       if (cleanup) cleanup();
       viewer.dispose();
+      viewerRef.current = null;
     };
     // 骨の組み合わせが変わったときだけ作り直す
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -45,7 +51,7 @@ export function AtlasCanvas({ groups, bones, options, onReady, className }: Atla
 
   return (
     <div ref={ref} className={className ?? "canvas"}>
-      {loading && !error && <div className="canvas-status">読み込み中…</div>}
+      {loading && !error && <div className="canvas-status">{t("Loading…", "読み込み中…")}</div>}
       {error && <div className="canvas-status error">{error}</div>}
     </div>
   );

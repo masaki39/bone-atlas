@@ -1,23 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MEASURES, type Atlas } from "bone-atlas";
+import { formatMeasure, MEASURES, measureLabel, measureName, type Atlas } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
+import { useLocale } from "@/lib/i18n";
 
-const VIEWS: [ViewName, string][] = [
-  ["anterior", "前"],
-  ["posterior", "後"],
-  ["right", "右"],
-  ["left", "左"],
-  ["superior", "上"],
+const VIEWS: [ViewName, string, string][] = [
+  ["anterior", "Front", "前"],
+  ["posterior", "Back", "後"],
+  ["right", "Right", "右"],
+  ["left", "Left", "左"],
+  ["superior", "Top", "上"],
 ];
 
 export default function ViewerPage() {
   const [viewer, setViewer] = useState<AtlasViewer | null>(null);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [hidden, setHidden] = useState<Set<string>>(new Set(["thoracic", "cervical"]));
-  const [label, setLabel] = useState<"ja" | "en" | "id" | "none">("ja");
+  const { locale, t } = useLocale();
+  const [label, setLabel] = useState<"ja" | "en" | "id" | "none">(locale);
+  useEffect(() => setLabel(locale), [locale]);
   const [showLm, setShowLm] = useState(true);
   const [tilt, setTilt] = useState(0);
 
@@ -64,36 +67,36 @@ export default function ViewerPage() {
     <div className="layout">
       <AtlasCanvas onReady={onReady} />
       <aside className="panel">
-        <h3>表示する骨</h3>
+        <h3>{t("Bones", "表示する骨")}</h3>
         {atlas?.manifest.groups.map((g) => (
           <label key={g.id}>
             <input type="checkbox" checked={!hidden.has(g.id)} onChange={() => toggleGroup(g.id)} />
-            {g.name_ja}
+            {locale === "ja" ? g.name_ja : g.name_en}
           </label>
         ))}
 
-        <h3>視点</h3>
+        <h3>{t("View", "視点")}</h3>
         <div className="row">
-          {VIEWS.map(([v, name]) => (
-            <button key={v} onClick={() => viewer?.setView(v)}>{name}</button>
+          {VIEWS.map(([v, en, ja]) => (
+            <button key={v} onClick={() => viewer?.setView(v)}>{t(en, ja)}</button>
           ))}
-          <button onClick={() => viewer?.frame()}>全体</button>
+          <button onClick={() => viewer?.frame()}>{t("Fit", "全体")}</button>
         </div>
 
-        <h3>ランドマーク</h3>
+        <h3>{t("Landmarks", "ランドマーク")}</h3>
         <label>
           <input type="checkbox" checked={showLm} onChange={(e) => setShowLm(e.target.checked)} />
-          表示 ({visibleLandmarks.length})
+          {t("Show", "表示")} ({visibleLandmarks.length})
         </label>
         <div className="row" style={{ marginTop: 6 }}>
           {(["ja", "en", "id", "none"] as const).map((l) => (
             <button key={l} className={label === l ? "active" : ""} onClick={() => setLabel(l)}>
-              {{ ja: "日本語", en: "English", id: "ID", none: "なし" }[l]}
+              {{ ja: "日本語", en: "English", id: "ID", none: t("None", "なし") }[l]}
             </button>
           ))}
         </div>
 
-        <h3>骨盤の傾き (股関節軸まわり)</h3>
+        <h3>{t("Pelvic tilt (about the hip axis)", "骨盤の傾き (股関節軸まわり)")}</h3>
         <input
           type="range" min={-30} max={30} step={0.5} value={tilt}
           onChange={(e) => {
@@ -102,15 +105,15 @@ export default function ViewerPage() {
             viewer?.setPelvicTilt(v);
           }}
         />
-        <div className="muted">{tilt > 0 ? "前傾" : tilt < 0 ? "後傾" : "中間"} {Math.abs(tilt)}°</div>
+        <div className="muted">{tilt > 0 ? t("Anteverted", "前傾") : tilt < 0 ? t("Retroverted", "後傾") : t("Neutral", "中間")} {Math.abs(tilt)}°</div>
 
-        <h3>計測値</h3>
+        <h3>{t("Measurements", "計測値")}</h3>
         <table className="measures">
           <tbody>
             {values?.map((m) => (
-              <tr key={m.id} title={m.name_en}>
-                <td>{m.abbr} <span className="muted">{m.name_ja}</span></td>
-                <td className="v">{m.value.toFixed(1)}°</td>
+              <tr key={m.id}>
+                <td>{measureLabel(m, locale)} <span className="muted">{measureName(m, locale)}</span></td>
+                <td className="v">{formatMeasure(m, m.value)}</td>
               </tr>
             ))}
           </tbody>

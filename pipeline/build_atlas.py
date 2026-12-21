@@ -291,7 +291,7 @@ def main() -> None:
             "origin": "midpoint of femoral head centers",
         },
         "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
-        "groups": [{"id": k, "name_ja": v} for k, v in GROUPS.items()],
+        "groups": [{"id": k, "name_en": en, "name_ja": ja} for k, (en, ja) in GROUPS.items()],
         "bones": bones_out,
         "landmarks": lm.items,
         "joints": joints,

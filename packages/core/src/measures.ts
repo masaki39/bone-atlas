@@ -227,6 +227,8 @@ export type MeasureUnit = "°" | "mm" | "%";
 export interface MeasureDef {
   id: string;
   abbr: string;
+  /** Japanese abbreviation when it differs from `abbr` */
+  abbr_ja?: string;
   name_ja: string;
   name_en: string;
   unit: MeasureUnit;
@@ -267,27 +269,27 @@ const lk = (j: string) => endplateKey(below(j)!);
 
 export const levelMeasures = {
   segmentalLordosis: (joint: string): MeasureDef => ({
-    id: `SL-${joint}`, abbr: `${joint}/${lk(joint)} 角`, name_ja: `椎間板角 ${joint}/${lk(joint)}`, name_en: `Segmental lordosis ${joint}/${lk(joint)}`,
+    id: `SL-${joint}`, abbr: `${joint}/${lk(joint)} angle`, abbr_ja: `${joint}/${lk(joint)} 角`, name_ja: `椎間板角 ${joint}/${lk(joint)}`, name_en: `Segmental lordosis ${joint}/${lk(joint)}`,
     unit: "°", requires: [...ep(`${joint}_inf`), ...ep(`${lk(joint)}_sup`)], compute: (g) => segmentalLordosis(g, joint),
   }),
   slip: (joint: string): MeasureDef => ({
-    id: `slip-${joint}`, abbr: `${joint} すべり`, name_ja: `すべり率 ${joint}/${lk(joint)}`, name_en: `Slip ${joint}/${lk(joint)}`,
+    id: `slip-${joint}`, abbr: `${joint} slip`, abbr_ja: `${joint} すべり`, name_ja: `すべり率 ${joint}/${lk(joint)}`, name_en: `Slip ${joint}/${lk(joint)}`,
     unit: "%", requires: [...ep(`${lk(joint)}_sup`), `${joint}_inf_post`], compute: (g) => slipPercent(g, joint),
   }),
   discHeight: (joint: string): MeasureDef => ({
-    id: `DH-${joint}`, abbr: `${joint}/${lk(joint)} 椎間板高`, name_ja: `椎間板高 ${joint}/${lk(joint)}`, name_en: `Disc height ${joint}/${lk(joint)}`,
+    id: `DH-${joint}`, abbr: `${joint}/${lk(joint)} disc height`, abbr_ja: `${joint}/${lk(joint)} 椎間板高`, name_ja: `椎間板高 ${joint}/${lk(joint)}`, name_en: `Disc height ${joint}/${lk(joint)}`,
     unit: "mm", requires: [...ep(`${joint}_inf`), ...ep(`${lk(joint)}_sup`)], compute: (g) => discHeightMm(g, joint),
   }),
   localKyphosis: (aboveV: string, belowV: string): MeasureDef => ({
-    id: `LK-${aboveV}-${belowV}`, abbr: `局所後弯 ${aboveV}–${belowV}`, name_ja: `局所後弯角 ${aboveV}–${belowV}`, name_en: `Local kyphosis ${aboveV}–${belowV}`,
+    id: `LK-${aboveV}-${belowV}`, abbr: `Local kyphosis ${aboveV}–${belowV}`, abbr_ja: `局所後弯 ${aboveV}–${belowV}`, name_ja: `局所後弯角 ${aboveV}–${belowV}`, name_en: `Local kyphosis ${aboveV}–${belowV}`,
     unit: "°", requires: [...ep(`${aboveV}_sup`), ...ep(`${endplateKey(belowV)}_inf`)], compute: (g) => localKyphosis(g, aboveV, belowV),
   }),
   anteriorHeight: (v: string): MeasureDef => ({
-    id: `AH-${v}`, abbr: `${v} 前壁高比`, name_ja: `${v} 前壁高 / 後壁高`, name_en: `${v} anterior/posterior height`,
+    id: `AH-${v}`, abbr: `${v} ant/post height`, abbr_ja: `${v} 前壁高比`, name_ja: `${v} 前壁高 / 後壁高`, name_en: `${v} anterior/posterior height`,
     unit: "%", requires: [...ep(`${v}_sup`), ...ep(`${v}_inf`)], compute: (g) => anteriorHeightRatio(g, v),
   }),
   canal: (v: string): MeasureDef => ({
-    id: `canal-${v}`, abbr: `${v} 脊柱管径`, name_ja: `${v} 脊柱管前後径`, name_en: `${v} canal AP diameter`,
+    id: `canal-${v}`, abbr: `${v} canal`, abbr_ja: `${v} 脊柱管径`, name_ja: `${v} 脊柱管前後径`, name_en: `${v} canal AP diameter`,
     unit: "mm", requires: [`${v}_canal_ant`, `${v}_canal_post`], compute: (g) => canalDiameter(g, v),
   }),
   coronalCobb: (upper: string, lower: string): MeasureDef => ({
@@ -295,6 +297,12 @@ export const levelMeasures = {
     unit: "°", requires: [`${upper}_sup_L`, `${lower}_inf_L`], compute: (g) => coronalCobb(g, upper, lower),
   }),
 };
+
+/** Short label of a measurement in a language. */
+export const measureLabel = (m: MeasureDef, locale: "en" | "ja" = "en"): string => (locale === "ja" ? (m.abbr_ja ?? m.abbr) : m.abbr);
+
+/** Full name of a measurement in a language. */
+export const measureName = (m: MeasureDef, locale: "en" | "ja" = "en"): string => (locale === "ja" ? m.name_ja : m.name_en);
 
 /** 計測値を単位つきの文字列にする。 */
 export function formatMeasure(m: MeasureDef, v: number): string {

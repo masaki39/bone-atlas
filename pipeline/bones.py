@@ -64,9 +64,9 @@ BONES: list[Bone] = [
 BONE_BY_ID = {b.id: b for b in BONES}
 
 GROUPS = {
-    "pelvis": "骨盤",
-    "femur": "大腿骨",
-    "lumbar": "腰椎",
-    "thoracic": "胸椎",
-    "cervical": "頸椎",
+    "pelvis": ("Pelvis", "骨盤"),
+    "femur": ("Femur", "大腿骨"),
+    "lumbar": ("Lumbar spine", "腰椎"),
+    "thoracic": ("Thoracic spine", "胸椎"),
+    "cervical": ("Cervical spine", "頸椎"),
 }

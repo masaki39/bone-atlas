@@ -11,22 +11,27 @@
   "groups": [
     {
       "id": "pelvis",
+      "name_en": "Pelvis",
       "name_ja": "骨盤"
     },
     {
       "id": "femur",
+      "name_en": "Femur",
       "name_ja": "大腿骨"
     },
     {
       "id": "lumbar",
+      "name_en": "Lumbar spine",
       "name_ja": "腰椎"
     },
     {
       "id": "thoracic",
+      "name_en": "Thoracic spine",
       "name_ja": "胸椎"
     },
     {
       "id": "cervical",
+      "name_en": "Cervical spine",
       "name_ja": "頸椎"
     }
   ],

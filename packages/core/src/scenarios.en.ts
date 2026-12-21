@@ -1,0 +1,369 @@
+/** English text of the built-in scenarios (the Japanese text lives in scenarios.ts). */
+export interface ScenarioText {
+  name: string;
+  /** one or two sentences */
+  summary: string;
+  /** teaching points */
+  points: string[];
+  beforeLabel: string;
+  afterLabel: string;
+}
+
+const t = (name: string, summary: string, points: string[], beforeLabel: string, afterLabel: string): ScenarioText => ({ name, summary, points, beforeLabel, afterLabel });
+
+const OPLL_POINTS = [
+  "Common in East Asian populations",
+  "Consider an anterior approach when the occupying ratio is ≥ 60% or the K-line is negative",
+  "Segmental and mixed types can keep progressing after surgery",
+];
+
+export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
+  // ---------------------------------------------------------------- normal
+  "pelvic-tilt": t(
+    "Pelvic retroversion and PI = PT + SS",
+    "When the pelvis rotates backwards about the hip axis, PT increases and SS decreases. PI is fixed by the shape of the pelvis and does not change.",
+    ["PI = PT + SS always holds", "Retroversion compensates for missing lordosis (PT > 20° is the usual threshold)", "PI is a morphological parameter, independent of posture"],
+    "Neutral",
+    "Retroverted 15°",
+  ),
+  "lumbopelvic-rhythm": t(
+    "Forward bending and lumbopelvic rhythm",
+    "In forward bending the lumbar spine loses lordosis and the pelvis tilts forward at the hips. How the motion is shared between them is the lumbopelvic rhythm.",
+    ["The lumbar spine leads the first half of forward bending, the hips the second", "After fusion, the hips have to make up the difference"],
+    "Standing",
+    "Forward bending",
+  ),
+  "global-alignment": t(
+    "Global sagittal alignment",
+    "Cervical lordosis, thoracic kyphosis and lumbar lordosis balance each other, and the C7 plumb line falls over the sacrum. As lordosis is lost with age, SVA moves forward.",
+    ["PI−LL < 10°, SVA < 40 mm, PT < 20° (SRS-Schwab)", "TPA is little affected by compensation"],
+    "Young adult",
+    "Ageing",
+  ),
+
+  // ---------------------------------------------------------------- lumbar disease
+  "degenerative-spondylolisthesis": t(
+    "Degenerative spondylolisthesis (L4)",
+    "Degeneration of the disc and facet joints lets L4 slip forward. The lamina moves with the body, so the canal narrows.",
+    ["Most common at L4/5, in middle-aged women", "Almost always Meyerding grade I–II", "Together with ligamentum flavum hypertrophy it compresses the cauda equina"],
+    "Normal",
+    "20% slip",
+  ),
+  "isthmic-spondylolisthesis": t(
+    "Isthmic spondylolisthesis (L5)",
+    "The pars interarticularis is broken, and only the L5 body slips forward. The loose lamina (Gill fragment) stays behind.",
+    ["The defect is shown in red", "The canal widens because the lamina stays; the root is compressed in the foramen", "A high PI is a risk factor for slip"],
+    "Pars defect",
+    "Slip",
+  ),
+  "lumbar-disc-herniation": t(
+    "Lumbar disc herniation (L4/5, left paracentral)",
+    "A paracentral herniation compresses the traversing root (L5); a foraminal herniation compresses the exiting root at the same level (L4).",
+    ["Most common at L4/5 and L5/S1", "Paracentral → lower root, foraminal → same-level root", "Most resorb spontaneously"],
+    "Normal",
+    "Herniation",
+  ),
+  "lumbar-canal-stenosis": t(
+    "Lumbar spinal canal stenosis (L3/4 and L4/5)",
+    "Disc bulging, ligamentum flavum hypertrophy and facet hypertrophy narrow the dural sac from three sides.",
+    ["Neurogenic claudication, relieved by bending forward", "Loss of disc height makes the ligamentum flavum buckle", "Hourglass narrowing of the dural sac"],
+    "Normal",
+    "Stenosis",
+  ),
+
+  // ---------------------------------------------------------------- cervical disease
+  "cervical-disc-herniation": t(
+    "Cervical disc herniation (C5/6)",
+    "The C5/6 disc protrudes backwards and compresses the cord or the C6 root.",
+    ["Most common at C5/6 and C6/7", "Central → myelopathy, lateral → radiculopathy", "Cervical roots exit above the vertebra of the same number"],
+    "Normal",
+    "Herniation",
+  ),
+  "cervical-myelopathy": t(
+    "Cervical spondylotic myelopathy (multilevel)",
+    "Disc bulging, osteophytes and buckling of the ligamentum flavum compress the cord from front and back at several levels.",
+    ["A developmentally narrow canal (< 13 mm) is the background", "With lordosis preserved, posterior decompression works well"],
+    "Normal",
+    "Myelopathy",
+  ),
+  "opll-continuous": t("Cervical OPLL (continuous)", "Ossification runs continuously over bodies and discs, and the segments lose motion.", OPLL_POINTS, "Normal", "OPLL"),
+  "opll-segmental": t("Cervical OPLL (segmental)", "Ossification sits behind each body and spares the discs. Dynamic compression remains.", OPLL_POINTS, "Normal", "OPLL"),
+  "opll-mixed": t("Cervical OPLL (mixed)", "A mixture of the continuous and segmental types.", OPLL_POINTS, "Normal", "OPLL"),
+  "opll-circumscribed": t("Cervical OPLL (circumscribed)", "Ossification is confined to the level of a disc.", OPLL_POINTS, "Normal", "OPLL"),
+  "cervical-kyphosis": t(
+    "Cervical kyphosis",
+    "Degeneration or laminectomy removes cervical lordosis and the neck becomes kyphotic. The head moves forward and cSVA increases.",
+    ["Beware post-laminectomy kyphosis", "In kyphosis posterior decompression helps little (the cord does not drift back)"],
+    "Normal",
+    "Kyphosis",
+  ),
+
+  // ---------------------------------------------------------------- thoracic and thoracolumbar disease
+  "thoracic-oyl": t(
+    "Thoracic OYL (T10/11)",
+    "The ligamentum flavum of the lower thoracic spine ossifies and compresses the cord from behind.",
+    ["Most common at T10–T12", "Often coexists with OPLL", "Treated by posterior decompression (laminectomy)"],
+    "Normal",
+    "OYL",
+  ),
+  dish: t(
+    "Diffuse idiopathic skeletal hyperostosis (DISH)",
+    "The anterior longitudinal ligament ossifies continuously over four or more bodies, mostly on the right front, away from the aorta.",
+    ["Disc height is preserved (unlike AS)", "Minor trauma causes unstable fractures that are easily missed", "Acts as a long lever arm"],
+    "Normal",
+    "DISH",
+  ),
+  "ankylosing-spondylitis": t(
+    "Ankylosing spondylitis",
+    "The discs fuse with bone (bamboo spine) and kyphosis progresses. The pelvis retroverts to compensate until horizontal gaze is lost.",
+    ["Ascends from sacroiliitis", "Discs coloured like bone = bony ankylosis", "Corrected with osteotomies such as PSO"],
+    "Normal",
+    "Ankylosed kyphosis",
+  ),
+  scheuermann: t(
+    "Scheuermann disease",
+    "Three or more adjacent bodies are wedged by 5° or more, and thoracic kyphosis increases (Sorensen criteria).",
+    ["Adolescent boys", "TK > 45° is abnormal; surgery is considered around 75°"],
+    "Normal",
+    "Scheuermann",
+  ),
+  "ovf-wedge": t(
+    "Osteoporotic vertebral fracture (L1, wedge)",
+    "The anterior wall collapses into a wedge. With the posterior wall intact, the canal is not narrowed.",
+    ["Most common at the thoracolumbar junction (T11–L2)", "Judge severity by anterior / posterior height", "Local kyphosis adds to global kyphosis"],
+    "Normal",
+    "Wedge fracture",
+  ),
+  "ovf-types": t(
+    "Vertebral fracture shapes (wedge, biconcave, crush)",
+    "T12 wedge, L1 biconcave (both endplates depressed), L2 crush.",
+    ["Genant semi-quantitative grading: 20–25% mild, 25–40% moderate, > 40% severe", "Biconcave fractures are graded by the middle height"],
+    "Normal",
+    "Fractures",
+  ),
+  "burst-fracture": t(
+    "Burst fracture (L1)",
+    "Axial load crushes the whole body and a fragment of the posterior wall is pushed into the canal.",
+    ["Middle column (posterior wall) injury = unstable in Denis's three-column model", "Treatment depends on canal compromise and neurology", "AO type A3/A4"],
+    "Normal",
+    "Burst fracture",
+  ),
+  "chance-fracture": t(
+    "Chance fracture (L2)",
+    "Flexion-distraction about an anterior fulcrum splits the vertebra horizontally from the back (seat-belt injury).",
+    ["Often with abdominal organ injury", "AO type B (posterior tension band failure)", "A purely bony Chance fracture can heal without surgery"],
+    "Before injury",
+    "Flexion-distraction",
+  ),
+
+  // ---------------------------------------------------------------- deformity
+  "ais-lenke1": t(
+    "Adolescent idiopathic scoliosis (Lenke 1)",
+    "A right-convex main thoracic curve. The apex rotates toward the convexity and thoracic kyphosis decreases.",
+    ["The right thoracic curve is the most common", "Brace for Cobb 25–45°, consider surgery above 45–50°", "Rotation shows as a rib hump"],
+    "Normal",
+    "Lenke 1",
+  ),
+  "ais-lenke5": t(
+    "Adolescent idiopathic scoliosis (Lenke 5)",
+    "The main curve is a left-convex thoracolumbar / lumbar curve.",
+    ["Apex at T12/L1 or below", "Candidate for selective thoracolumbar fusion (anterior or posterior)"],
+    "Normal",
+    "Lenke 5",
+  ),
+  "ais-double-major": t(
+    "Adolescent idiopathic scoliosis (double major)",
+    "Two structural curves balance each other: right thoracic and left lumbar.",
+    ["Lenke 3 (thoracic larger) / Lenke 6 (lumbar larger)", "Both curves are fused"],
+    "Normal",
+    "Double major",
+  ),
+  "degenerative-scoliosis": t(
+    "Adult degenerative scoliosis (de novo)",
+    "Asymmetric disc degeneration produces a lumbar curve with lateral listhesis and loss of lordosis.",
+    ["Lateral listhesis near the apex (often L3/4)", "Foraminal stenosis on the concave side causes radiculopathy", "Sagittal balance matters more for symptoms than the Cobb angle"],
+    "Normal",
+    "Degenerative scoliosis",
+  ),
+  flatback: t(
+    "Adult spinal deformity (flatback)",
+    "Lumbar lordosis is lost and the trunk leans forward. Pelvic retroversion compensates, but the PI−LL mismatch remains.",
+    ["SRS-Schwab modifiers: PI−LL, SVA and PT", "Retroversion is compensation; the goal is lordosis matched to PI", "Knee flexion also compensates"],
+    "Normal",
+    "Flatback",
+  ),
+
+  // ---------------------------------------------------------------- lumbar surgery
+  laminotomy: t(
+    "Laminotomy (L4/5, bilateral)",
+    "The lower edge of the upper lamina and the upper edge of the lower lamina are drilled, and the ligamentum flavum is removed to decompress the dural sac. The spinous process and facets are kept.",
+    ["Resected bone is shown in red", "Keep at least half of each facet to avoid instability", "Unilateral approach for bilateral decompression is an option"],
+    "Stenosis",
+    "After laminotomy",
+  ),
+  "lumbar-laminectomy": t(
+    "Lumbar laminectomy (L3–L4)",
+    "The laminae and spinous processes are removed to decompress the dural sac widely.",
+    ["The posterior tension band is lost; add fusion if there is a slip", "Preserving the facets matters"],
+    "Stenosis",
+    "After laminectomy",
+  ),
+  med: t(
+    "Microendoscopic discectomy (MED)",
+    "A 16–18 mm tubular retractor is placed on the interlaminar window, and the herniation is removed after a partial laminotomy.",
+    ["Part of the L4 lower lamina and L5 upper lamina is removed", "The herniation sits in the axilla or shoulder of the traversing (L5) root"],
+    "Herniation",
+    "After removal",
+  ),
+  fess: t(
+    "Full-endoscopic transforaminal discectomy (FESS)",
+    "An 8 mm endoscope enters the foramen through Kambin's triangle from posterolateral and removes the herniation without removing bone.",
+    ["Possible under local anaesthesia", "Good for foraminal and extraforaminal herniations", "At L5/S1 the iliac crest may be in the way"],
+    "Foraminal herniation",
+    "After removal",
+  ),
+  plif: t(
+    "Posterior lumbar interbody fusion (PLIF)",
+    "The lamina is removed, the dural sac is retracted to each side, and two cages are inserted. Pedicle screws fix the segment and reduce the slip.",
+    ["Medial facetectomy on both sides", "Take care when retracting the dural sac and roots", "Restores disc height and lordosis"],
+    "Degenerative slip",
+    "After PLIF",
+  ),
+  tlif: t(
+    "Transforaminal lumbar interbody fusion (TLIF)",
+    "One facet joint is removed and a single cage is inserted obliquely through the foramen. The dural sac needs less retraction.",
+    ["The L4 inferior and L5 superior articular processes are removed on one side", "The cage lies obliquely and is pushed forward to create lordosis"],
+    "Degenerative slip",
+    "After TLIF",
+  ),
+  llif: t(
+    "Lateral lumbar interbody fusion (XLIF / LLIF)",
+    "With the patient on the side, a wide cage is inserted laterally through the psoas. Restoring disc height decompresses indirectly.",
+    ["The cage rests on the ring apophysis on both sides", "Beware the lumbar plexus in the psoas (neuromonitoring)", "L5/S1 cannot be reached past the iliac crest"],
+    "Degenerative slip",
+    "After LLIF (indirect decompression)",
+  ),
+  olif: t(
+    "Oblique lateral interbody fusion (OLIF)",
+    "From the left retroperitoneum the disc is reached obliquely between the aorta and the psoas. The cage is turned to lie across the disc.",
+    ["The psoas is not split, so plexus injury is rare", "Beware the great vessels, ureter and sympathetic chain", "Percutaneous screws are often added from behind"],
+    "Degenerative slip",
+    "After OLIF",
+  ),
+  alif: t(
+    "Anterior lumbar interbody fusion (ALIF, L5/S1)",
+    "L5/S1 is reached from the front below the bifurcation of the great vessels, and a large lordotic cage restores much lordosis.",
+    ["L5/S1 lies below the bifurcation of the common iliac vessels", "Superior hypogastric plexus injury causes retrograde ejaculation", "12–20° lordotic cages"],
+    "Disc degeneration",
+    "After ALIF",
+  ),
+
+  // ---------------------------------------------------------------- deformity and trauma surgery
+  pso: t(
+    "Pedicle subtraction osteotomy (PSO, L3)",
+    "The posterior elements, pedicles and a wedge of the body are removed and closed about the anterior cortex, creating about 30° of lordosis at one level.",
+    ["Closing wedge about the anterior cortex (the front is not lengthened)", "Long fusion from T10 to the pelvis (S2AI)", "Watch for bleeding and neurological deficit"],
+    "Flatback",
+    "After PSO",
+  ),
+  "asd-long-fusion": t(
+    "ASD correction with LLIF and posterior fusion",
+    "Lateral cages at several levels first restore disc height and lordosis; posterior fixation from the thoracic spine to the pelvis then holds the correction.",
+    ["Lordosis from the front, fixation from the back (staged surgery)", "Beware proximal junctional kyphosis (PJK) above the upper instrumented vertebra", "Pelvic fixation with S2AI screws"],
+    "Flatback",
+    "After correction",
+  ),
+  "ponte-scheuermann": t(
+    "Ponte osteotomies for Scheuermann kyphosis",
+    "Facets and part of the laminae are removed at several levels around the apex, shortening the back to correct kyphosis: 5–10° per level.",
+    ["Closing posteriorly (the front opens)", "Correct to a TK of about 40°", "Fuse beyond the ends of the kyphosis"],
+    "Kyphosis",
+    "After correction",
+  ),
+  "ais-psf": t(
+    "Posterior spinal fusion for scoliosis (Lenke 1)",
+    "Pedicle screws and rods correct the curve in the coronal and sagittal planes together (rod rotation, direct vertebral rotation).",
+    ["Fusion levels are chosen from the end and stable vertebrae", "Restoring thoracic kyphosis is also a goal", "60–70% correction"],
+    "Cobb 50°",
+    "After correction",
+  ),
+  vcr: t(
+    "Vertebral column resection (VCR, T12)",
+    "A whole vertebra is removed from behind and replaced with a cage to correct a sharp angular kyphosis.",
+    ["The most powerful osteotomy (Schwab grade 5)", "Watch the cord for shortening and buckling", "For old fractures or congenital kyphosis"],
+    "Angular kyphosis",
+    "After VCR",
+  ),
+  bkp: t(
+    "Balloon kyphoplasty (BKP)",
+    "A balloon inserted through the pedicles lifts the collapsed body, and bone cement fixes it.",
+    ["Beware cement leakage when the posterior wall is broken (burst fracture)", "Partial height restoration and pain relief", "Adjacent vertebral fractures"],
+    "Wedge fracture",
+    "After BKP",
+  ),
+  "burst-fixation": t(
+    "Posterior fixation of a burst fracture",
+    "Pedicle screws above and below the fracture distract and lordose to reduce the body; tension in the posterior longitudinal ligament pulls the fragment back (ligamentotaxis).",
+    ["Screws in the fractured vertebra too (intermediate screws)", "Percutaneous fixation is increasingly used", "Anterior column reconstruction may be needed (load-sharing classification)"],
+    "Burst fracture",
+    "After reduction and fixation",
+  ),
+  "thoracic-laminectomy": t(
+    "Thoracic laminectomy for OYL",
+    "The ossified ligamentum flavum is removed with the laminae to decompress the cord from behind.",
+    ["Beware dural ossification adherent to the lesion", "Float the lesion off from the sides so the cord is never pushed forward"],
+    "OYL",
+    "After decompression",
+  ),
+
+  // ---------------------------------------------------------------- cervical surgery
+  acdf: t(
+    "Anterior cervical discectomy and fusion (ACDF, C5/6)",
+    "Through the front of the neck the disc and herniation are removed, a cage is inserted and a plate fixes the segment.",
+    ["Smith-Robinson approach (between sternocleidomastoid and trachea / oesophagus)", "Beware recurrent laryngeal nerve and oesophageal injury", "Adjacent segment disease"],
+    "Herniation",
+    "After ACDF",
+  ),
+  "acdf-2level": t(
+    "Two-level ACDF (C4–C6)",
+    "Cages go into C4/5 and C5/6, and a plate fixes C4 to C6.",
+    ["Non-union increases with more levels", "Choose cages that restore lordosis"],
+    "Myelopathy",
+    "After two-level ACDF",
+  ),
+  "cervical-tdr": t(
+    "Cervical total disc replacement (C5/6)",
+    "Instead of fusion, a mobile artificial disc keeps the segment moving.",
+    ["Aims to reduce adjacent segment disease", "Not for severe degeneration, kyphosis or instability", "Heterotopic ossification"],
+    "Herniation",
+    "Disc replacement",
+  ),
+  accf: t(
+    "Anterior cervical corpectomy and fusion (ACCF, C5)",
+    "The middle of the body is removed to take away compression behind it (OPLL, osteophytes) and the column is rebuilt with a cage and plate.",
+    ["OPLL behind the body is removed or floated directly", "Keep the trough to 15–18 mm wide to avoid the vertebral arteries", "Graft dislodgement"],
+    "OPLL",
+    "After ACCF",
+  ),
+  "laminoplasty-open-door": t(
+    "Open-door laminoplasty (Hirabayashi)",
+    "The laminae are cut through on one side and grooved on the other to form a hinge, then opened like a door to widen the canal.",
+    ["Open on the more symptomatic side", "Spacers or sutures keep the door open", "C5 palsy and axial neck pain after surgery"],
+    "Myelopathy",
+    "After laminoplasty",
+  ),
+  "laminoplasty-french-door": t(
+    "French-door laminoplasty (Kurokawa)",
+    "The spinous processes are split in the midline, grooves on both sides act as hinges, and the halves are opened with spacers between them.",
+    ["Symmetric widening", "Less bleeding from the midline epidural venous plexus", "Spacers of bone or hydroxyapatite"],
+    "Myelopathy",
+    "After laminoplasty",
+  ),
+  "cervical-posterior-fusion": t(
+    "Posterior cervical laminectomy and fusion",
+    "The C3–C6 laminae are removed and the spine is fixed with pedicle screws at C2 and C7 and lateral mass screws (Magerl) at C3–C6.",
+    ["Lateral mass screws aim 25° lateral and 40° cranial", "For myelopathy with kyphosis or instability", "Check the course of the vertebral artery on CT"],
+    "Myelopathy",
+    "After decompression and fusion",
+  ),
+};

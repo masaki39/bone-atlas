@@ -43,6 +43,7 @@ export interface Landmark {
 
 export interface GroupInfo {
   id: string;
+  name_en: string;
   name_ja: string;
 }
 

@@ -58,15 +58,27 @@ export function approachDirection(kind: ApproachKind, side: Side = "L"): { dir: 
   }
 }
 
-const APPROACH_NAME: Record<ApproachKind, string> = {
-  posterior: "後方",
-  posteriorBilateral: "後方 (両側)",
-  posterolateral: "後外側",
-  lateral: "側方 (経腰筋)",
-  oblique: "斜側方",
-  anterior: "前方",
-  transforaminal: "経椎間孔",
-  interlaminar: "椎弓間",
+const APPROACH_NAME: Record<"en" | "ja", Record<ApproachKind, string>> = {
+  en: {
+    posterior: "Posterior approach",
+    posteriorBilateral: "Posterior approach (bilateral)",
+    posterolateral: "Posterolateral approach",
+    lateral: "Lateral transpsoas approach",
+    oblique: "Oblique lateral approach",
+    anterior: "Anterior approach",
+    transforaminal: "Transforaminal approach",
+    interlaminar: "Interlaminar approach",
+  },
+  ja: {
+    posterior: "後方進入",
+    posteriorBilateral: "後方 (両側) 進入",
+    posterolateral: "後外側進入",
+    lateral: "側方 (経腰筋) 進入",
+    oblique: "斜側方進入",
+    anterior: "前方進入",
+    transforaminal: "経椎間孔進入",
+    interlaminar: "椎弓間進入",
+  },
 };
 
 /** 椎間板の中心と高さ (下位椎の局所座標、現在の姿勢)。 */
@@ -119,7 +131,10 @@ export class Implants {
   };
   private readonly lineMaterials: LineMaterial[] = [];
 
-  constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = []) {
+  private readonly locale: "en" | "ja";
+
+  constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en") {
+    this.locale = locale;
     this.group.name = "implants";
     for (const s of specs) if (s.kind !== "rod") this.add(ctx, s);
     for (const s of specs) if (s.kind === "rod") this.addRod(s.side, s.diameter);
@@ -396,7 +411,7 @@ export class Implants {
       if (i === 0) {
         const el = document.createElement("div");
         el.className = "bone-atlas-label bone-atlas-label--approach";
-        el.textContent = a.label ?? `${APPROACH_NAME[a.approach]}進入`;
+        el.textContent = a.label ?? APPROACH_NAME[this.locale][a.approach];
         Object.assign(el.style, { font: "600 13px/1.3 system-ui, sans-serif", color: "#111", background: "#ffa940", padding: "2px 6px", borderRadius: "4px", whiteSpace: "nowrap" });
         const lbl = new CSS2DObject(el);
         lbl.position.copy(tail);

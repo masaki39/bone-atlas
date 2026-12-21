@@ -1,7 +1,9 @@
 import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, type Pose } from "./pose";
+import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec } from "./scene";
+import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
 
 /*
  * 教材用の疾患・術式シナリオ集。各シナリオは「前 (before)」と「後 (after)」の 2 つの状態を持ち、
@@ -15,32 +17,50 @@ export type ScenarioCategory = "normal" | "disease" | "surgery";
 export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis";
 export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
-export interface Scenario {
+/** 組み込みシナリオの定義 (日本語の文はここ、英語は scenarios.en.ts)。 */
+interface ScenarioDef {
   id: string;
   category: ScenarioCategory;
   region: ScenarioRegion;
   name_ja: string;
   name_en: string;
-  /** 1–2 文の説明 */
   summary: string;
-  /** 教えるときの要点 */
   points: string[];
-  /** 読み込む骨のグループ */
   groups: string[];
-  /** カメラを合わせる骨 (省略時は表示中のすべて) */
   focus?: string[];
-  /** groups のうち隠す骨 */
   hidden?: string[];
-  /** 水平断で見る: このランドマークの高さ (+offset mm) より上を切り取る */
   section?: { landmark: string; offset?: number };
   view: ScenarioView;
-  /** 表に出す計測 */
   measures: MeasureDef[];
   before: SceneSpec;
   after: SceneSpec;
   beforeLabel: string;
   afterLabel: string;
 }
+
+/** A teaching scenario: two scenes (before / after) with text in every language. */
+export interface Scenario {
+  id: string;
+  category: ScenarioCategory;
+  region: ScenarioRegion;
+  /** name, summary, teaching points and before / after labels */
+  text: Localized<ScenarioText>;
+  /** bone groups to show */
+  groups: string[];
+  /** bones to frame (default: every visible bone but the femurs) */
+  focus?: string[];
+  /** bones of `groups` to hide */
+  hidden?: string[];
+  /** axial section: cut away everything above this landmark (+offset mm) */
+  section?: { landmark: string; offset?: number };
+  view: ScenarioView;
+  /** measurements for the table */
+  measures: MeasureDef[];
+  before: SceneSpec;
+  after: SceneSpec;
+}
+
+export type { ScenarioText };
 
 // ------------------------------------------------------------ 部品
 
@@ -169,7 +189,7 @@ const RIGID_KYPHOSIS: SceneSpec = {
 
 // ------------------------------------------------------------ シナリオ
 
-export const SCENARIOS: Scenario[] = [
+const DEFS: ScenarioDef[] = [
   // ======================================================== 正常・バイオメカニクス
   {
     id: "pelvic-tilt",
@@ -327,7 +347,7 @@ export const SCENARIOS: Scenario[] = [
     afterLabel: "脊髄症",
   },
   ...(["continuous", "segmental", "mixed", "circumscribed"] as const).map(
-    (type): Scenario => ({
+    (type): ScenarioDef => ({
       id: `opll-${type}`,
       category: "disease",
       region: "cervical",
@@ -1140,10 +1160,29 @@ export const SCENARIOS: Scenario[] = [
   },
 ];
 
+function toScenario(d: ScenarioDef): Scenario {
+  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, ...rest } = d;
+  const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel };
+  const en = SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
+  return { ...rest, text: { en, ja } };
+}
+
+/** The built-in scenarios. */
+export const SCENARIOS: Scenario[] = DEFS.map(toScenario);
+
 export const SCENARIO_BY_ID: Record<string, Scenario> = Object.fromEntries(SCENARIOS.map((s) => [s.id, s]));
 
-export const CATEGORY_NAME: Record<ScenarioCategory, string> = { normal: "正常・バイオメカニクス", disease: "疾患", surgery: "術式" };
-export const REGION_NAME: Record<ScenarioRegion, string> = { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤" };
+/** Scenario text in a language. */
+export const scenarioText = (s: Scenario, locale: Locale = DEFAULT_LOCALE): ScenarioText => s.text[locale] ?? s.text.en;
+
+export const CATEGORY_NAME: Localized<Record<ScenarioCategory, string>> = {
+  en: { normal: "Normal and biomechanics", disease: "Diseases", surgery: "Operations" },
+  ja: { normal: "正常・バイオメカニクス", disease: "疾患", surgery: "術式" },
+};
+export const REGION_NAME: Localized<Record<ScenarioRegion, string>> = {
+  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis" },
+  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤" },
+};
 
 // ------------------------------------------------------------ JSON から作る
 

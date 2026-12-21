@@ -6,6 +6,7 @@
 - **Landmarks**: 470 points — ASIS, PSIS, femoral head centres, endplate corners, canal, pedicles, screw trajectories, …
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / Meyerding / SRS-Schwab …
 - **Poses and scenes**: move every joint, collapse vertebrae, cut bone, add discs, cord, OPLL, screws, rods and cages
+- **English and Japanese**: every scenario, measurement label and viewer label (`locale: "ja"`)
 - **51 scenarios**: spondylolisthesis, herniation, stenosis, OPLL, fractures, scoliosis, flatback; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty, …
 
 > **For education only.** The shapes are one standard skeleton deformed by simple rules. Do not use for diagnosis, measurement of real patients or surgical planning.
@@ -36,6 +37,8 @@ viewer.applyScene({ pose: spondylolisthesis("L4", 20), soft: { degenerated: ["L4
 const plif = SCENARIO_BY_ID["plif"];
 await viewer.animateScene(plif.before, plif.after, 2000);
 ```
+
+Text is in English by default. For Japanese, pass `{ locale: "ja" }` to `AtlasViewer` and read scenario text with `scenarioText(scenario, "ja")`; measurement labels come from `measureLabel(m, "ja")`.
 
 Serve the models yourself by copying `node_modules/bone-atlas/assets` and calling `loadAtlas("/your/path")`.
 
