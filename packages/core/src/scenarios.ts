@@ -875,7 +875,8 @@ const DEFS: ScenarioDef[] = [
     points: ["前方で前弯をつくる → 後方で固定 (二期的手術)", "上位固定端 (UIV) の近位隣接椎間後弯 (PJK) に注意", "骨盤固定には S2AI スクリュー"],
     groups: ALL,
     view: "right",
-    measures: m("PT", "LL", "PI-LL", "SVA", "Cobb"),
+    // フラットバックは矢状面の変形なので、側弯の Cobb 角ではなく矢状面の指標 (TPA) を見る
+    measures: m("PT", "LL", "PI-LL", "SVA", "TPA"),
     before: FLATBACK,
     after: {
       pose: mergePoses(FLATBACK_POSE, changeLordosis(28), { pelvicTilt: 11, joints: { L2: { discHeight: 0.4 }, L3: { discHeight: 0.4 }, L4: { discHeight: 0.4 } } }),

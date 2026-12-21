@@ -61,6 +61,15 @@ describe("scenarios", () => {
     expect(Math.abs(sl - 15)).toBeLessThan(1);
   });
 
+  it("a coronal Cobb angle is shown only where there is scoliosis (>= 10 deg)", () => {
+    for (const s of SCENARIOS) {
+      for (const m of s.measures.filter((x) => x.id === "Cobb" || x.id.startsWith("cobb-"))) {
+        const worst = Math.max(...[s.before, s.after].map((spec) => Math.abs(m.compute(posedLookup(atlas, spec.pose ?? {})))));
+        expect(worst, `${s.id} ${m.id}`).toBeGreaterThanOrEqual(10);
+      }
+    }
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
