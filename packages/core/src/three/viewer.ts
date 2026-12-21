@@ -404,7 +404,18 @@ export class AtlasViewer {
   // ---------------------------------------------------------------- 疾患・術式のシーン
 
   private get ctx(): SceneContext {
-    return { atlas: this.atlas!, local: this.landmarkLocal, segmentFor: this.segmentFor, frame: this.boneFrame, visible: (b) => this.isBoneVisible(b), root: this.root };
+    return {
+      atlas: this.atlas!,
+      local: this.landmarkLocal,
+      segmentFor: this.segmentFor,
+      frame: this.boneFrame,
+      visible: (b) => this.isBoneVisible(b),
+      root: this.root,
+      geometry: (b) => {
+        const g = this.bones.get(b)?.geometry;
+        return g?.index ? { positions: g.getAttribute("position").array, index: g.index.array } : null;
+      },
+    };
   }
 
   /** 状態をまるごと当てる (前の状態は消える)。 */

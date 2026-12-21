@@ -113,6 +113,12 @@ const LDH_L45: SceneSpec = {
   pose: discHeight("L4", -0.2),
 };
 
+/** 正常の黄色靱帯 (厚さ 2–3 mm)。狭窄の「前」に出して肥厚と比べる */
+const LSS_NORMAL_FLAVUM = [
+  { joint: "L3", thickness: 2.5 },
+  { joint: "L4", thickness: 2.5 },
+];
+
 const LSS: SceneSpec = {
   pose: discHeight(["L3", "L4"], -0.35),
   soft: {
@@ -266,7 +272,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "分離すべり症 (L5)",
     name_en: "Isthmic spondylolisthesis L5",
     summary: "関節突起間部 (pars) が分離し、L5 の椎体だけが前方へすべる。椎弓 (Gill 骨片) は後ろに残る。",
-    points: ["分離部は赤で表示", "椎弓が残るので脊柱管は広くなり、神経根は椎間孔で圧迫される", "高 PI はすべりの危険因子"],
+    points: ["分離部は骨欠損ではなく細い裂け目 (赤)。椎弓は外れるだけで形は残る", "椎弓が残るので脊柱管は広くなり、神経根は椎間孔で圧迫される", "高 PI はすべりの危険因子"],
     groups: LUMBAR,
     focus: ["L4", "L5", "sacrum"],
     view: "right",
@@ -300,12 +306,12 @@ const DEFS: ScenarioDef[] = [
     name_ja: "腰部脊柱管狭窄症 (L3/4・L4/5)",
     name_en: "Lumbar spinal canal stenosis",
     summary: "椎間板の膨隆・黄色靱帯の肥厚・椎間関節の肥大で硬膜管が三方から狭くなる。",
-    points: ["間欠跛行 (前屈で楽になる)", "椎間板高の減少で黄色靱帯がたわむ", "硬膜管の砂時計状の狭窄"],
+    points: ["間欠跛行 (前屈で楽になる)", "黄色靱帯は上位椎弓の前面下半から下位椎弓の上縁に張る。椎間関節寄りほど厚く、椎間板高が減ると脊柱管へたわむ", "硬膜管の砂時計状の狭窄"],
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "right",
     measures: [L.discHeight("L3"), L.discHeight("L4")],
-    before: { ghost: ["L3", "L4", "L5"] },
+    before: { soft: { flavum: LSS_NORMAL_FLAVUM }, ghost: ["L3", "L4", "L5"] },
     after: { ...LSS, ghost: ["L3", "L4", "L5"] },
     beforeLabel: "正常",
     afterLabel: "狭窄",

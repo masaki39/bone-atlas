@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
+import type { BoneGeometry } from "../flavum";
 import type { Vec3 } from "../types";
 
 /** 軟部組織・インプラントが骨格に問い合わせるためのインターフェース。 */
@@ -15,6 +16,8 @@ export interface SceneContext {
   visible(bone: string): boolean;
   /** ワールドからシーンルートの座標へ (overlay と同じ座標) */
   root: THREE.Object3D;
+  /** 骨の三角形 (骨ローカル)。骨の面に沿わせる軟部組織が使う */
+  geometry?(bone: string): BoneGeometry | null;
 }
 
 /** 骨の上の点。 */

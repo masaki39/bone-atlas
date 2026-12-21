@@ -52,7 +52,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "isthmic-spondylolisthesis": t(
     "Isthmic spondylolisthesis (L5)",
     "The pars interarticularis is broken, and only the L5 body slips forward. The loose lamina (Gill fragment) stays behind.",
-    ["The defect is shown in red", "The canal widens because the lamina stays; the root is compressed in the foramen", "A high PI is a risk factor for slip"],
+    ["The defect is a narrow cleft (red), not missing bone; the lamina is detached but keeps its shape", "The canal widens because the lamina stays; the root is compressed in the foramen", "A high PI is a risk factor for slip"],
     "Pars defect",
     "Slip",
   ),
@@ -66,7 +66,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbar-canal-stenosis": t(
     "Lumbar spinal canal stenosis (L3/4 and L4/5)",
     "Disc bulging, ligamentum flavum hypertrophy and facet hypertrophy narrow the dural sac from three sides.",
-    ["Neurogenic claudication, relieved by bending forward", "Loss of disc height makes the ligamentum flavum buckle", "Hourglass narrowing of the dural sac"],
+    ["Neurogenic claudication, relieved by bending forward", "The ligamentum flavum spans from the underside of the upper lamina to the top edge of the lower one; thickest near the facets, it buckles into the canal as the disc loses height", "Hourglass narrowing of the dural sac"],
     "Normal",
     "Stenosis",
   ),
