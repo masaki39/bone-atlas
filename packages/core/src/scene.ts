@@ -1,0 +1,176 @@
+import type { Pose } from "./pose";
+import type { Side } from "./types";
+
+/*
+ * 疾患・術式を「状態」として宣言的に書くための型。three.js には依存しない。
+ * AtlasViewer.applyScene() / animateScene() がこれを描画する。
+ */
+
+// ------------------------------------------------------------ 骨の変形 (骨折など)
+
+export type MorphKind = "wedge" | "biconcave" | "crush" | "burst";
+
+export interface MorphSpec {
+  bone: string;
+  kind: MorphKind;
+  /** 椎体高の減少率 (0–1)。wedge は前壁、biconcave は中央、crush / burst は全体。 */
+  amount: number;
+  /** burst: 後壁骨片の脊柱管内への突出 (mm) */
+  retropulsion?: number;
+}
+
+// ------------------------------------------------------------ 骨切り・除圧
+
+export type CutKind =
+  | "laminectomy" // 椎弓切除 (椎弓と棘突起)
+  | "hemilaminectomy" // 片側椎弓切除
+  | "laminotomy" // 開窓 (上位椎弓の下半分 / 下位椎弓の上縁)
+  | "facetectomy" // 椎間関節切除 (TLIF)
+  | "ponte" // Ponte 骨切り (SPO): 上下の椎間関節と椎弓の一部
+  | "pso" // 椎弓根骨切り術 (楔状)
+  | "chance" // Chance 骨折 (水平に割れて屈曲)
+  | "corpectomy" // 椎体亜全摘
+  | "vcr" // 全脊椎骨切り (椎骨ごと切除)
+  | "parsDefect" // 分離 (関節突起間部の欠損)
+  | "laminoplastyOpen" // 片開き式椎弓形成術 (平林法)
+  | "laminoplastyFrench"; // 棘突起縦割式椎弓形成術 (黒川法)
+
+export interface CutSpec {
+  bone: string;
+  kind: CutKind;
+  /** 片側の処置の側 / 片開きの開く側 */
+  side?: Side;
+  /** laminotomy / facetectomy / ponte: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か */
+  part?: "inferior" | "superior";
+  /** pso の矯正角・chance の開大角・椎弓形成の開大角 (度) */
+  angle?: number;
+}
+
+// ------------------------------------------------------------ 軟部組織・靱帯骨化
+
+export type HerniaLocation = "central" | "paracentral" | "foraminal" | "extraforaminal";
+
+export interface HerniaSpec {
+  /** 椎間 (上位椎 ID) */
+  joint: string;
+  location: HerniaLocation;
+  side?: Side;
+  /** 大きさ (mm) */
+  size?: number;
+  /** 頭側 (+) / 尾側 (−) への移動 (mm) */
+  migration?: number;
+}
+
+export type OpllType = "continuous" | "segmental" | "mixed" | "circumscribed";
+
+export interface OpllSpec {
+  from: string;
+  to: string;
+  type: OpllType;
+  /** 最大の厚み (mm) */
+  thickness: number;
+}
+
+export interface LigamentSpec {
+  /** 椎間 (上位椎 ID) */
+  joint: string;
+  /** 厚み (mm) */
+  thickness: number;
+  /** true で骨化 (OYL)、false で肥厚 (黄色靱帯肥厚) */
+  ossified?: boolean;
+}
+
+export interface SoftTissueSpec {
+  /** 椎間板を表示 (既定 true) */
+  discs?: boolean;
+  /** 骨性に癒合した椎間 (強直性脊椎炎など)。上位椎 ID のリスト */
+  ankylosed?: string[];
+  /** 変性して色が変わった椎間板 */
+  degenerated?: string[];
+  /** 脊髄・硬膜管を表示 (既定 true) */
+  cord?: boolean;
+  /** 脊髄の圧迫 (高位 → 残存径の割合 0–1) */
+  cordCompression?: Record<string, number>;
+  hernias?: HerniaSpec[];
+  opll?: OpllSpec;
+  /** 黄色靱帯骨化 / 肥厚 */
+  flavum?: LigamentSpec[];
+  /** DISH: 前縦靱帯の連続した骨化 (右前方) */
+  dish?: { from: string; to: string };
+}
+
+// ------------------------------------------------------------ インプラント
+
+export type ScrewTechnique = "pedicle" | "lateralMass" | "S1" | "S2AI" | "iliac";
+
+export type CageType = "PLIF" | "TLIF" | "LLIF" | "OLIF" | "ALIF" | "ACDF" | "TDR";
+
+export type ApproachKind =
+  | "posterior" // 後方 (正中)
+  | "posteriorBilateral" // 後方 両側傍正中 (PLIF)
+  | "posterolateral" // 後外側 (TLIF)
+  | "lateral" // 側方 経腰筋 (XLIF/LLIF)
+  | "oblique" // 斜め前側方 (OLIF)
+  | "anterior" // 前方 (ALIF / 頸椎前方)
+  | "transforaminal" // 経椎間孔 (FESS/PELD)
+  | "interlaminar"; // 椎弓間 (MED)
+
+export type ImplantSpec =
+  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number }
+  | { kind: "rod"; side: Side; diameter?: number }
+  | { kind: "cage"; joint: string; type: CageType; side?: Side; lordosis?: number }
+  | { kind: "plate"; from: string; to: string }
+  | { kind: "corpectomyCage"; above: string; below: string }
+  | { kind: "cement"; bone: string; fill?: number }
+  | { kind: "tube"; joint: string; approach: ApproachKind; side?: Side; diameter?: number };
+
+export interface ArrowSpec {
+  joint: string;
+  approach: ApproachKind;
+  side?: Side;
+  label?: string;
+}
+
+// ------------------------------------------------------------ 状態
+
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical";
+
+export interface SceneSpec {
+  pose?: Pose;
+  morphs?: MorphSpec[];
+  cuts?: CutSpec[];
+  soft?: SoftTissueSpec;
+  implants?: ImplantSpec[];
+  arrows?: ArrowSpec[];
+  overlays?: OverlayKind[];
+  /** 骨の色 (例: 骨折椎を赤く) */
+  tint?: Record<string, string>;
+  /** 半透明にする骨 (中の軟部組織・インプラントを見せる) */
+  ghost?: string[];
+  /** 切除した骨を半透明の赤で残す (既定 true) */
+  showResected?: boolean;
+}
+
+/** 椎体の高さ方向のインプラント寸法の既定値 (mm)。 */
+export const SCREW_DIAMETER: Record<string, number> = {
+  cervicalPedicle: 3.5,
+  lateralMass: 3.5,
+  thoracic: 5.5,
+  lumbar: 6.5,
+  S1: 7.0,
+  S2AI: 8.0,
+  iliac: 8.0,
+};
+
+/** 両側の椎弓根スクリュー。 */
+export function bilateralScrews(bones: string[], technique?: ScrewTechnique): ImplantSpec[] {
+  return bones.flatMap((bone) =>
+    (["L", "R"] as const).map((side): ImplantSpec => ({ kind: "screw", bone, side, technique: technique ?? (bone === "sacrum" ? "S1" : undefined) })),
+  );
+}
+
+/** 両側のロッド。 */
+export const bilateralRods = (diameter?: number): ImplantSpec[] => [
+  { kind: "rod", side: "L", diameter },
+  { kind: "rod", side: "R", diameter },
+];

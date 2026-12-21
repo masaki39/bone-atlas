@@ -1,0 +1,302 @@
+import { below, endplateKey, VERTEBRAE } from "./anatomy";
+import type { PointLookup, Vec3 } from "./types";
+import { angleBetween, coronalAngle, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
+
+/*
+ * 角度はすべて atlas 座標系 (+X 左, +Y 上, +Z 前) の矢状面 / 冠状面へ射影して求める。
+ * 体幹が回旋していない (矢状面が Y-Z 平面に一致する) 前提。
+ * 計測関数は PointLookup (ランドマーク ID → 現在の座標) を受け取る純関数。
+ */
+
+const sag = (v: Vec3): Vec3 => [0, v[1], v[2]];
+
+/** 終板などの線分 (前端 → 後端) の矢状面上の傾き (度)。前端が高いほど正。 */
+export function endplateAngle(get: PointLookup, ant: string, post: string): number {
+  return sagittalAngle(sub(get(ant), get(post)));
+}
+
+/** 終板の冠状面上の傾き (度)。左端が高いほど正。prefix は "L1_sup" など。 */
+export function endplateTilt(get: PointLookup, prefix: string): number {
+  return coronalAngle(sub(get(`${prefix}_L`), get(`${prefix}_R`)));
+}
+
+// ------------------------------------------------------------ 派生点
+
+export const derivedPoints = {
+  /** 股関節軸の中心 (左右大腿骨頭中心の中点) */
+  hipAxisCenter: (get: PointLookup): Vec3 => midpoint(get("femoral_head_center_R"), get("femoral_head_center_L")),
+  /** S1 上終板の中点 */
+  s1Mid: (get: PointLookup): Vec3 => midpoint(get("S1_sup_ant"), get("S1_sup_post")),
+  /** 両 ASIS の中点 */
+  asisMid: (get: PointLookup): Vec3 => midpoint(get("ASIS_R"), get("ASIS_L")),
+  /** 両恥骨結節の中点 */
+  pubicMid: (get: PointLookup): Vec3 => midpoint(get("pubic_tubercle_R"), get("pubic_tubercle_L")),
+  /** 脊柱管の中心 */
+  canalCenter: (get: PointLookup, v: string): Vec3 => midpoint(get(`${v}_canal_ant`), get(`${v}_canal_post`)),
+};
+
+// ------------------------------------------------------------ 脊柱骨盤パラメータ
+
+/** 仙骨傾斜角 SS: S1 上終板と水平線のなす角。 */
+export function sacralSlope(get: PointLookup): number {
+  return -endplateAngle(get, "S1_sup_ant", "S1_sup_post");
+}
+
+/** 骨盤傾斜角 PT: 股関節軸中心と S1 終板中点を結ぶ線と鉛直線のなす角。S1 が後方にあるとき正。 */
+export function pelvicTilt(get: PointLookup): number {
+  const h = derivedPoints.hipAxisCenter(get);
+  const s = derivedPoints.s1Mid(get);
+  return Math.atan2(h[2] - s[2], s[1] - h[1]) * RAD;
+}
+
+/** 骨盤形態角 PI: S1 終板の垂線と、S1 終板中点から股関節軸中心への線のなす角。姿勢に依存しない。 */
+export function pelvicIncidence(get: PointLookup): number {
+  const e = sag(sub(get("S1_sup_ant"), get("S1_sup_post")));
+  const toHip = sag(sub(derivedPoints.hipAxisCenter(get), derivedPoints.s1Mid(get)));
+  let n: Vec3 = [0, -e[2], e[1]];
+  if (n[1] * toHip[1] + n[2] * toHip[2] < 0) n = [0, e[2], -e[1]];
+  return angleBetween(n, toHip);
+}
+
+/**
+ * 矢状面 Cobb 角: 上位終板と下位終板のなす角。前弯 (lordosis) を正とする。
+ * 例: 腰椎前弯 LL = sagittalCobb(get, "L1_sup", "S1_sup")
+ */
+export function sagittalCobb(get: PointLookup, upper: string, lower: string): number {
+  return endplateAngle(get, `${upper}_ant`, `${upper}_post`) - endplateAngle(get, `${lower}_ant`, `${lower}_post`);
+}
+
+/** 腰椎前弯角 LL (L1 上縁 – S1 上縁)。 */
+export const lumbarLordosis = (get: PointLookup) => sagittalCobb(get, "L1_sup", "S1_sup");
+/** 胸椎後弯角 TK (T4 上縁 – T12 下縁)。後弯を正とする。 */
+export const thoracicKyphosis = (get: PointLookup) => -sagittalCobb(get, "T4_sup", "T12_inf");
+/** 頸椎前弯角 CL (C2 下縁 – C7 下縁)。 */
+export const cervicalLordosis = (get: PointLookup) => sagittalCobb(get, "C2_inf", "C7_inf");
+/** 胸腰椎移行部後弯 TLK (T10 上縁 – L2 下縁)。後弯を正とする。 */
+export const thoracolumbarKyphosis = (get: PointLookup) => -sagittalCobb(get, "T10_sup", "L2_inf");
+/** PI − LL ミスマッチ。 */
+export const piMinusLl = (get: PointLookup) => pelvicIncidence(get) - lumbarLordosis(get);
+
+/** SVA: C7 椎体中心からの垂線と S1 後上縁の水平距離 (mm)。前方が正。 */
+export const sva = (get: PointLookup) => get("C7_body_center")[2] - get("S1_sup_post")[2];
+/** 頸椎 SVA (C2–C7): C2 椎体中心と C7 後上縁の水平距離 (mm)。 */
+export const cervicalSva = (get: PointLookup) => get("C2_body_center")[2] - get("C7_sup_post")[2];
+/** T1 slope: T1 上終板と水平線のなす角 (前方が低いとき正)。 */
+export const t1Slope = (get: PointLookup) => -endplateAngle(get, "T1_sup_ant", "T1_sup_post");
+
+/** T1 pelvic angle (TPA): 股関節軸中心から T1 椎体中心への線と、S1 終板中点への線のなす角。 */
+export function t1PelvicAngle(get: PointLookup): number {
+  const h = derivedPoints.hipAxisCenter(get);
+  return angleBetween(sag(sub(get("T1_body_center"), h)), sag(sub(derivedPoints.s1Mid(get), h)));
+}
+
+// ------------------------------------------------------------ 冠状面
+
+/** 冠状面 Cobb 角: 上位椎の上終板と下位椎の下終板の傾きの差 (度, 絶対値)。 */
+export function coronalCobb(get: PointLookup, upper: string, lower: string): number {
+  return Math.abs(endplateTilt(get, `${upper}_sup`) - endplateTilt(get, `${lower}_inf`));
+}
+
+export interface CobbResult {
+  upper: string;
+  lower: string;
+  angle: number;
+}
+
+/** 範囲内で最大の冠状面 Cobb 角 (終椎を自動で選ぶ)。 */
+export function maxCoronalCobb(get: PointLookup, from = "T1", to = "L5"): CobbResult {
+  const ids = VERTEBRAE.slice(VERTEBRAE.indexOf(from as never), VERTEBRAE.indexOf(to as never) + 1);
+  const sup = ids.map((v) => endplateTilt(get, `${v}_sup`));
+  const inf = ids.map((v) => endplateTilt(get, `${v}_inf`));
+  let best: CobbResult = { upper: ids[0], lower: ids[0], angle: 0 };
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      const a = Math.abs(sup[i] - inf[j]);
+      if (a > best.angle) best = { upper: ids[i], lower: ids[j], angle: a };
+    }
+  }
+  return best;
+}
+
+/** C7 椎体中心と正中仙骨線 (CSVL) の距離 (mm)。患者の左が正。 */
+export const c7Csvl = (get: PointLookup) => get("C7_body_center")[0] - derivedPoints.s1Mid(get)[0];
+
+// ------------------------------------------------------------ 骨盤
+
+/** 前骨盤平面 (APP) の傾き: ASIS 中点が恥骨結節中点より前にあるとき正 (前傾)。 */
+export function appTilt(get: PointLookup): number {
+  const a = derivedPoints.asisMid(get);
+  const p = derivedPoints.pubicMid(get);
+  return Math.atan2(a[2] - p[2], a[1] - p[1]) * RAD;
+}
+
+/** 骨盤の側方傾斜: 左右 ASIS を結ぶ線と水平線のなす角。左 ASIS が高いとき正。 */
+export function pelvicObliquity(get: PointLookup): number {
+  return coronalAngle(sub(get("ASIS_L"), get("ASIS_R")));
+}
+
+// ------------------------------------------------------------ 椎間・椎体 (高位ごと)
+
+/** 椎間板角 (上位椎下終板と下位椎上終板のなす角)。前弯を正。joint は上位椎 ("L4" = L4/5)。 */
+export function segmentalLordosis(get: PointLookup, joint: string): number {
+  return sagittalCobb(get, `${joint}_inf`, `${endplateKey(below(joint)!)}_sup`);
+}
+
+/** 局所後弯角: above の上終板と belowV の下終板のなす角。後弯を正 (骨折の評価など)。 */
+export function localKyphosis(get: PointLookup, aboveV: string, belowV: string): number {
+  return -sagittalCobb(get, `${aboveV}_sup`, `${endplateKey(belowV)}_inf`);
+}
+
+/** すべり率 (%): 上位椎の後下縁が、下位椎上終板の後縁から前方へずれた距離 / 下位終板の前後径。 */
+export function slipPercent(get: PointLookup, joint: string): number {
+  const lk = endplateKey(below(joint)!);
+  const lp = get(`${lk}_sup_post`);
+  const la = get(`${lk}_sup_ant`);
+  const dir = normalize(sag(sub(la, lp)));
+  const shift = dot(sag(sub(get(`${joint}_inf_post`), lp)), dir);
+  return (shift / distance(sag(la), sag(lp))) * 100;
+}
+
+/** Meyerding 分類 (すべり率から)。 */
+export function meyerdingGrade(percent: number): string {
+  if (percent < 0) return "後方すべり";
+  if (percent < 5) return "なし";
+  if (percent < 25) return "I 度";
+  if (percent < 50) return "II 度";
+  if (percent < 75) return "III 度";
+  if (percent < 100) return "IV 度";
+  return "V 度 (脱落)";
+}
+
+/** 椎体前壁高 / 後壁高 (%)。圧迫骨折の楔状化の指標。 */
+export function anteriorHeightRatio(get: PointLookup, v: string): number {
+  return (distance(get(`${v}_sup_ant`), get(`${v}_inf_ant`)) / distance(get(`${v}_sup_post`), get(`${v}_inf_post`))) * 100;
+}
+
+/** 脊柱管前後径 (mm)。 */
+export function canalDiameter(get: PointLookup, v: string): number {
+  return distance(get(`${v}_canal_ant`), get(`${v}_canal_post`));
+}
+
+/** 椎間板高 (mm): 上位椎の下縁の前端・後端から、下位椎の上終板 (の延長線) までの垂直距離の平均。すべりの影響を受けない。 */
+export function discHeightMm(get: PointLookup, joint: string): number {
+  const lk = endplateKey(below(joint)!);
+  const la = get(`${lk}_sup_ant`);
+  const lp = get(`${lk}_sup_post`);
+  const e = normalize(sub(la, lp));
+  const perp = (q: Vec3) => {
+    const d = sub(q, lp);
+    return length(sub(d, scale(e, dot(d, e))));
+  };
+  return (perp(get(`${joint}_inf_ant`)) + perp(get(`${joint}_inf_post`))) / 2;
+}
+
+// ------------------------------------------------------------ 分類
+
+export type SchwabModifier = "0" | "+" | "++";
+
+/** SRS-Schwab 成人脊柱変形分類の矢状面モディファイア。 */
+export function schwabModifiers(get: PointLookup): { piLl: SchwabModifier; sva: SchwabModifier; pt: SchwabModifier } {
+  const m = piMinusLl(get);
+  const s = sva(get);
+  const p = pelvicTilt(get);
+  return {
+    piLl: m < 10 ? "0" : m <= 20 ? "+" : "++",
+    sva: s < 40 ? "0" : s <= 95 ? "+" : "++",
+    pt: p < 20 ? "0" : p <= 30 ? "+" : "++",
+  };
+}
+
+/** SRS-Schwab のカーブタイプ (T: 胸椎, L: 腰椎/胸腰椎, D: ダブル, N: 冠状面変形なし)。 */
+export function schwabCurveType(get: PointLookup): "T" | "L" | "D" | "N" {
+  const t = maxCoronalCobb(get, "T1", "T12").angle >= 30;
+  const l = maxCoronalCobb(get, "T10", "L5").angle >= 30;
+  return t && l ? "D" : t ? "T" : l ? "L" : "N";
+}
+
+/** Roussouly 分類 (SS による簡易判定。Type 1 と 2 は前弯の頂点で分けるため、ここでは区別しない)。 */
+export function roussoulyType(get: PointLookup): string {
+  const ss = sacralSlope(get);
+  return ss < 35 ? "Type 1/2" : ss <= 45 ? "Type 3" : "Type 4";
+}
+
+// ------------------------------------------------------------ 一覧
+
+export type MeasureUnit = "°" | "mm" | "%";
+
+export interface MeasureDef {
+  id: string;
+  abbr: string;
+  name_ja: string;
+  name_en: string;
+  unit: MeasureUnit;
+  requires: string[];
+  compute: (get: PointLookup) => number;
+  /** 正常値の目安 (表示用) */
+  normal?: string;
+}
+
+const S1 = ["S1_sup_ant", "S1_sup_post"];
+const HIPS = ["femoral_head_center_R", "femoral_head_center_L"];
+const ep = (p: string) => [`${p}_ant`, `${p}_post`];
+
+export const MEASURES: MeasureDef[] = [
+  { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },
+  { id: "PT", abbr: "PT", name_ja: "骨盤傾斜角", name_en: "Pelvic tilt", unit: "°", requires: [...S1, ...HIPS], compute: pelvicTilt, normal: "< 20°" },
+  { id: "SS", abbr: "SS", name_ja: "仙骨傾斜角", name_en: "Sacral slope", unit: "°", requires: S1, compute: sacralSlope },
+  { id: "LL", abbr: "LL", name_ja: "腰椎前弯角", name_en: "Lumbar lordosis (L1–S1)", unit: "°", requires: [...ep("L1_sup"), ...S1], compute: lumbarLordosis },
+  { id: "PI-LL", abbr: "PI−LL", name_ja: "PI−LL ミスマッチ", name_en: "PI minus LL", unit: "°", requires: [...S1, ...HIPS, ...ep("L1_sup")], compute: piMinusLl, normal: "< 10°" },
+  { id: "TK", abbr: "TK", name_ja: "胸椎後弯角", name_en: "Thoracic kyphosis (T4–T12)", unit: "°", requires: [...ep("T4_sup"), ...ep("T12_inf")], compute: thoracicKyphosis },
+  { id: "TLK", abbr: "TLK", name_ja: "胸腰椎移行部後弯", name_en: "Thoracolumbar kyphosis (T10–L2)", unit: "°", requires: [...ep("T10_sup"), ...ep("L2_inf")], compute: thoracolumbarKyphosis },
+  { id: "CL", abbr: "CL", name_ja: "頸椎前弯角", name_en: "Cervical lordosis (C2–C7)", unit: "°", requires: [...ep("C2_inf"), ...ep("C7_inf")], compute: cervicalLordosis },
+  { id: "SVA", abbr: "SVA", name_ja: "矢状面バランス", name_en: "Sagittal vertical axis (C7–S1)", unit: "mm", requires: ["C7_body_center", "S1_sup_post"], compute: sva, normal: "< 40 mm" },
+  { id: "TPA", abbr: "TPA", name_ja: "T1 骨盤角", name_en: "T1 pelvic angle", unit: "°", requires: ["T1_body_center", ...S1, ...HIPS], compute: t1PelvicAngle, normal: "< 20°" },
+  { id: "T1S", abbr: "T1S", name_ja: "T1 slope", name_en: "T1 slope", unit: "°", requires: ep("T1_sup"), compute: t1Slope },
+  { id: "cSVA", abbr: "cSVA", name_ja: "頸椎 SVA (C2–C7)", name_en: "Cervical SVA", unit: "mm", requires: ["C2_body_center", "C7_sup_post"], compute: cervicalSva, normal: "< 40 mm" },
+  { id: "Cobb", abbr: "Cobb", name_ja: "最大 Cobb 角 (冠状面)", name_en: "Max coronal Cobb angle", unit: "°", requires: ["T1_sup_L", "L5_inf_L"], compute: (g) => maxCoronalCobb(g).angle, normal: "< 10°" },
+  { id: "C7-CSVL", abbr: "C7–CSVL", name_ja: "冠状面バランス", name_en: "C7 to CSVL", unit: "mm", requires: ["C7_body_center", ...S1], compute: c7Csvl },
+  { id: "APP", abbr: "APP", name_ja: "前骨盤平面傾斜", name_en: "Anterior pelvic plane tilt", unit: "°", requires: ["ASIS_R", "ASIS_L", "pubic_tubercle_R", "pubic_tubercle_L"], compute: appTilt },
+  { id: "OBL", abbr: "Obliquity", name_ja: "骨盤側方傾斜", name_en: "Pelvic obliquity", unit: "°", requires: ["ASIS_R", "ASIS_L"], compute: pelvicObliquity },
+];
+
+export const MEASURE_BY_ID: Record<string, MeasureDef> = Object.fromEntries(MEASURES.map((m) => [m.id, m]));
+
+// ------------------------------------------------------------ 高位ごとの計測を作る
+
+const lk = (j: string) => endplateKey(below(j)!);
+
+export const levelMeasures = {
+  segmentalLordosis: (joint: string): MeasureDef => ({
+    id: `SL-${joint}`, abbr: `${joint}/${lk(joint)} 角`, name_ja: `椎間板角 ${joint}/${lk(joint)}`, name_en: `Segmental lordosis ${joint}/${lk(joint)}`,
+    unit: "°", requires: [...ep(`${joint}_inf`), ...ep(`${lk(joint)}_sup`)], compute: (g) => segmentalLordosis(g, joint),
+  }),
+  slip: (joint: string): MeasureDef => ({
+    id: `slip-${joint}`, abbr: `${joint} すべり`, name_ja: `すべり率 ${joint}/${lk(joint)}`, name_en: `Slip ${joint}/${lk(joint)}`,
+    unit: "%", requires: [...ep(`${lk(joint)}_sup`), `${joint}_inf_post`], compute: (g) => slipPercent(g, joint),
+  }),
+  discHeight: (joint: string): MeasureDef => ({
+    id: `DH-${joint}`, abbr: `${joint}/${lk(joint)} 椎間板高`, name_ja: `椎間板高 ${joint}/${lk(joint)}`, name_en: `Disc height ${joint}/${lk(joint)}`,
+    unit: "mm", requires: [...ep(`${joint}_inf`), ...ep(`${lk(joint)}_sup`)], compute: (g) => discHeightMm(g, joint),
+  }),
+  localKyphosis: (aboveV: string, belowV: string): MeasureDef => ({
+    id: `LK-${aboveV}-${belowV}`, abbr: `局所後弯 ${aboveV}–${belowV}`, name_ja: `局所後弯角 ${aboveV}–${belowV}`, name_en: `Local kyphosis ${aboveV}–${belowV}`,
+    unit: "°", requires: [...ep(`${aboveV}_sup`), ...ep(`${endplateKey(belowV)}_inf`)], compute: (g) => localKyphosis(g, aboveV, belowV),
+  }),
+  anteriorHeight: (v: string): MeasureDef => ({
+    id: `AH-${v}`, abbr: `${v} 前壁高比`, name_ja: `${v} 前壁高 / 後壁高`, name_en: `${v} anterior/posterior height`,
+    unit: "%", requires: [...ep(`${v}_sup`), ...ep(`${v}_inf`)], compute: (g) => anteriorHeightRatio(g, v),
+  }),
+  canal: (v: string): MeasureDef => ({
+    id: `canal-${v}`, abbr: `${v} 脊柱管径`, name_ja: `${v} 脊柱管前後径`, name_en: `${v} canal AP diameter`,
+    unit: "mm", requires: [`${v}_canal_ant`, `${v}_canal_post`], compute: (g) => canalDiameter(g, v),
+  }),
+  coronalCobb: (upper: string, lower: string): MeasureDef => ({
+    id: `cobb-${upper}-${lower}`, abbr: `Cobb ${upper}–${lower}`, name_ja: `Cobb 角 ${upper}–${lower}`, name_en: `Cobb ${upper}–${lower}`,
+    unit: "°", requires: [`${upper}_sup_L`, `${lower}_inf_L`], compute: (g) => coronalCobb(g, upper, lower),
+  }),
+};
+
+/** 計測値を単位つきの文字列にする。 */
+export function formatMeasure(m: MeasureDef, v: number): string {
+  return m.unit === "°" ? `${v.toFixed(1)}°` : m.unit === "mm" ? `${v.toFixed(0)} mm` : `${v.toFixed(0)}%`;
+}

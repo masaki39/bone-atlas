@@ -1,0 +1,139 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Atlas, LandmarkOverrides, Vec3 } from "bone-atlas";
+import type { AtlasViewer, ViewName } from "bone-atlas/three";
+import { AtlasCanvas } from "@/components/AtlasCanvas";
+
+const VIEWS: [ViewName, string][] = [
+  ["anterior", "前"],
+  ["posterior", "後"],
+  ["right", "右"],
+  ["left", "左"],
+  ["superior", "上"],
+  ["inferior", "下"],
+];
+
+export default function EditorPage() {
+  const [viewer, setViewer] = useState<AtlasViewer | null>(null);
+  const [atlas, setAtlas] = useState<Atlas | null>(null);
+  const [group, setGroup] = useState("pelvis");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [pending, setPending] = useState<LandmarkOverrides>({});
+  const [manual, setManual] = useState<Set<string>>(new Set());
+  const [message, setMessage] = useState("");
+  const down = useRef<{ x: number; y: number } | null>(null);
+
+  const onReady = useCallback((v: AtlasViewer, a: Atlas) => {
+    setViewer(v);
+    setAtlas(a);
+    setManual(new Set([...a.landmarks.values()].filter((l) => l.method === "manual").map((l) => l.id)));
+    return () => setViewer(null);
+  }, []);
+
+  const groupBones = useMemo(() => (atlas ? atlas.bonesInGroup(group).map((b) => b.id) : []), [atlas, group]);
+  const landmarks = useMemo(
+    () => (atlas ? [...atlas.landmarks.values()].filter((l) => groupBones.includes(l.bone)) : []),
+    [atlas, groupBones],
+  );
+
+  // 表示する骨とランドマーク
+  useEffect(() => {
+    if (!viewer || !atlas) return;
+    for (const id of viewer.bones.keys()) viewer.setBoneVisible(id, groupBones.includes(id));
+    viewer.hideLandmarks();
+    const others = landmarks.filter((l) => l.id !== selected).map((l) => l.id);
+    viewer.showLandmarks(others, { label: "id", size: 1.8, color: 0xff7875 });
+    if (selected) viewer.showLandmarks([selected], { label: "ja", size: 3.2, color: 0xfadb14 });
+  }, [viewer, atlas, groupBones, landmarks, selected, pending]);
+
+  useEffect(() => {
+    if (!viewer) return;
+    viewer.setView("anterior");
+    viewer.frame(groupBones);
+  }, [viewer, groupBones]);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    down.current = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const d = down.current;
+    down.current = null;
+    if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return; // ドラッグ (回転) は無視
+    if (!viewer || !atlas || !selected) return;
+    const hit = viewer.pick(e.clientX, e.clientY);
+    if (!hit) return;
+    const lm = atlas.landmark(selected);
+    if (hit.bone !== lm.bone) {
+      setMessage(`${selected} は ${lm.bone} 上のランドマークです (クリックしたのは ${hit.bone})`);
+      return;
+    }
+    const pos = hit.local.map((c) => Math.round(c * 100) / 100) as Vec3;
+    viewer.moveLandmark(selected, pos);
+    setPending((p) => ({ ...p, [selected]: { bone: lm.bone, position: pos } }));
+    setMessage(`${selected} を移動しました (未保存)`);
+  };
+
+  const save = async () => {
+    const res = await fetch("/api/landmarks", { method: "POST", body: JSON.stringify({ set: pending }) });
+    if (!res.ok) {
+      setMessage(`保存に失敗しました: ${res.status}`);
+      return;
+    }
+    setManual((m) => new Set([...m, ...Object.keys(pending)]));
+    setMessage(`${Object.keys(pending).length} 件を assets/landmarks.manual.json に保存しました`);
+    setPending({});
+  };
+
+  const revert = async (id: string) => {
+    await fetch("/api/landmarks", { method: "POST", body: JSON.stringify({ remove: [id] }) });
+    setMessage(`${id} を自動推定値に戻しました。再読み込みで反映されます。`);
+    setManual((m) => new Set([...m].filter((x) => x !== id)));
+  };
+
+  const pendingCount = Object.keys(pending).length;
+
+  return (
+    <div className="layout">
+      <div className="canvas" onPointerDown={onPointerDown} onPointerUp={onPointerUp} style={{ display: "flex" }}>
+        <AtlasCanvas onReady={onReady} />
+      </div>
+      <aside className="panel">
+        <h3>骨のグループ</h3>
+        <div className="row">
+          {atlas?.manifest.groups.map((g) => (
+            <button key={g.id} className={group === g.id ? "active" : ""} onClick={() => { setGroup(g.id); setSelected(null); }}>
+              {g.name_ja}
+            </button>
+          ))}
+        </div>
+        <h3>視点</h3>
+        <div className="row">
+          {VIEWS.map(([v, name]) => (
+            <button key={v} onClick={() => viewer?.setView(v)}>{name}</button>
+          ))}
+        </div>
+
+        <h3>使い方</h3>
+        <p className="muted" style={{ margin: 0 }}>
+          一覧でランドマークを選び、骨の表面をクリックすると移動します。ドラッグで回転、ホイールで拡大。
+        </p>
+        <div className="row" style={{ margin: "8px 0" }}>
+          <button className={pendingCount ? "active" : ""} disabled={!pendingCount} onClick={save}>保存 ({pendingCount})</button>
+          {selected && manual.has(selected) && <button onClick={() => revert(selected)}>自動推定に戻す</button>}
+        </div>
+        {message && <p className="muted">{message}</p>}
+
+        <h3>ランドマーク ({landmarks.length})</h3>
+        <ul className="lm-list">
+          {landmarks.map((l) => (
+            <li key={l.id} className={selected === l.id ? "selected" : ""} onClick={() => setSelected(l.id)} title={l.name_en}>
+              <span>{l.name_ja} <span className="tag">{l.id}</span></span>
+              <span className="tag">{pending[l.id] ? "未保存" : manual.has(l.id) ? "手動" : "自動"}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  );
+}

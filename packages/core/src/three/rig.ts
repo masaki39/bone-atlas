@@ -1,0 +1,151 @@
+import * as THREE from "three";
+import { below, discInfo, VERTEBRAE, vertebraFrame } from "../anatomy";
+import type { Atlas } from "../atlas";
+import type { JointPose, Pose } from "../pose";
+import type { Vec3 } from "../types";
+
+/**
+ * 骨格の階層。各椎骨は下位の骨に椎間関節 (回転中心 = 椎間板中心) でつながる。
+ *
+ *   root ─ femur_R / femur_L
+ *        └ pelvis (股関節軸まわりに回る) ─ hip_R / hip_L / sacrum
+ *            └ J[L5] (L5/S1 関節) ─ I[L5] (L5 の atlas 座標系) ─ L5
+ *                                   └ O[L5] (骨切りの回転) ─ U[L5] ─ L5 の上半分
+ *                                                                └ J[L4] ─ …
+ *
+ * I[...] と U[...] はどちらも「その骨の atlas 座標系」なので、メッシュとランドマークは atlas 座標のまま置ける。
+ */
+export class Rig {
+  readonly pelvis = new THREE.Group();
+  private readonly joints = new Map<string, THREE.Group>();
+  private readonly inner = new Map<string, THREE.Group>();
+  private readonly osteo = new Map<string, THREE.Group>();
+  private readonly upper = new Map<string, THREE.Group>();
+  private readonly pivots = new Map<string, THREE.Vector3>();
+  private readonly bases = new Map<string, THREE.Quaternion>();
+  private readonly atlas: Atlas;
+  private readonly root: THREE.Object3D;
+
+  constructor(atlas: Atlas, root: THREE.Object3D) {
+    this.atlas = atlas;
+    this.root = root;
+    this.pelvis.name = "pelvis-segment";
+    root.add(this.pelvis);
+
+    const jointInfo = new Map((atlas.manifest.joints ?? []).map((j) => [j.id, j]));
+    for (const v of [...VERTEBRAE].reverse()) {
+      const lower = below(v)!;
+      const parent = lower === "sacrum" ? this.pelvis : this.upper.get(lower)!;
+      const pivot = new THREE.Vector3(...(jointInfo.get(v)?.pivot ?? atlas.point(`${v}_body_center`)));
+      const J = new THREE.Group();
+      const I = new THREE.Group();
+      const O = new THREE.Group();
+      const U = new THREE.Group();
+      J.name = `joint-${v}`;
+      I.name = `bone-${v}`;
+      O.name = `osteotomy-${v}`;
+      U.name = `upper-${v}`;
+      J.position.copy(pivot);
+      I.position.copy(pivot).negate();
+      parent.add(J);
+      J.add(I);
+      I.add(O);
+      O.add(U);
+      this.joints.set(v, J);
+      this.inner.set(v, I);
+      this.osteo.set(v, O);
+      this.upper.set(v, U);
+      this.pivots.set(v, pivot);
+
+      // 関節の座標軸: 上下の椎体中心を結ぶ向き (上)、下位椎の前方 (前)
+      const fu = vertebraFrame(atlas, v);
+      const fl = vertebraFrame(atlas, lower);
+      const up = fu && fl ? new THREE.Vector3(...fu.origin).sub(new THREE.Vector3(...fl.origin)).normalize() : new THREE.Vector3(0, 1, 0);
+      const antHint = new THREE.Vector3(...(fl?.ant ?? [0, 0, 1]));
+      const ant = antHint.sub(up.clone().multiplyScalar(antHint.dot(up))).normalize();
+      const left = new THREE.Vector3().crossVectors(up, ant);
+      this.bases.set(v, new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(left, up, ant)));
+    }
+  }
+
+  /** 骨のメッシュ・ランドマークを置くグループ (その骨の atlas 座標系)。 */
+  frameOf(bone: string): THREE.Object3D {
+    if (this.inner.has(bone)) return this.inner.get(bone)!;
+    const group = this.atlas.bones.get(bone)?.group;
+    return group === "femur" ? this.root : this.pelvis;
+  }
+
+  /** 骨切り線より上の部分を置くグループ。 */
+  upperFrameOf(bone: string): THREE.Object3D {
+    return this.upper.get(bone) ?? this.frameOf(bone);
+  }
+
+  /** bone より 1 つ下の骨の、上側の座標系 (分離すべり症で取り残される椎弓など)。 */
+  lowerFrameOf(bone: string): THREE.Object3D {
+    const l = below(bone);
+    return l ? this.upperFrameOf(l) : this.frameOf(bone);
+  }
+
+  /** ポーズを当てる (指定のない関節は中立に戻る)。 */
+  applyPose(pose: Pose): void {
+    this.pelvis.rotation.set(THREE.MathUtils.degToRad(pose.pelvicTilt ?? 0), 0, 0);
+    for (const v of VERTEBRAE) this.applyJoint(v, pose.joints?.[v] ?? {});
+  }
+
+  private applyJoint(v: string, jp: JointPose): void {
+    const J = this.joints.get(v)!;
+    const base = this.bases.get(v)!;
+    const d = THREE.MathUtils.degToRad;
+    const local = new THREE.Quaternion().setFromEuler(new THREE.Euler(d(jp.flexion ?? 0), d(jp.axialRotation ?? 0), -d(jp.lateralBend ?? 0), "YZX"));
+    J.quaternion.copy(base).multiply(local).multiply(base.clone().invert());
+
+    const t = new THREE.Vector3();
+    const info = discInfo(this.atlas, v);
+    if (info) {
+      if (jp.slip) t.addScaledVector(new THREE.Vector3(...info.endplateDir), jp.slip * info.depth);
+      if (jp.discHeight) t.addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(base), jp.discHeight * info.height);
+    }
+    if (jp.lateralShift) t.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(base), jp.lateralShift);
+    J.position.copy(this.pivots.get(v)!).add(t);
+  }
+
+  /** 椎骨内の回転 (骨切り・骨折)。hinge を通る axis まわりに angle 度、そのあと drop mm 下げる。 */
+  setOsteotomy(bone: string, hinge: Vec3, axis: Vec3, angle: number, drop = 0): void {
+    const O = this.osteo.get(bone);
+    const U = this.upper.get(bone);
+    if (!O || !U) return;
+    const h = new THREE.Vector3(...hinge);
+    O.position.copy(h);
+    U.position.copy(h).negate();
+    O.quaternion.setFromAxisAngle(new THREE.Vector3(...axis).normalize(), THREE.MathUtils.degToRad(angle));
+    if (drop) {
+      const f = vertebraFrame(this.atlas, bone);
+      O.position.addScaledVector(new THREE.Vector3(...(f?.up ?? [0, 1, 0])), -drop);
+    }
+  }
+
+  resetOsteotomies(): void {
+    for (const [v, O] of this.osteo) {
+      O.position.set(0, 0, 0);
+      O.quaternion.identity();
+      this.upper.get(v)!.position.set(0, 0, 0);
+    }
+  }
+}
+
+/**
+ * 画面なしで、ポーズを当てたときのランドマーク位置を引く (計測の確認・テスト・サーバー側計算用)。
+ *   const get = posedLookup(atlas, scoliosis([...]));
+ *   maxCoronalCobb(get).angle
+ */
+export function posedLookup(atlas: Atlas, pose: Pose): (id: string) => Vec3 {
+  const root = new THREE.Group();
+  const rig = new Rig(atlas, root);
+  rig.applyPose(pose);
+  root.updateMatrixWorld(true);
+  return (id: string) => {
+    const l = atlas.landmark(id);
+    const v = new THREE.Vector3(...l.position).applyMatrix4(rig.frameOf(l.bone).matrixWorld);
+    return [v.x, v.y, v.z];
+  };
+}

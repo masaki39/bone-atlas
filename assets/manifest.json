@@ -1,0 +1,6353 @@
+{
+  "version": 2,
+  "units": "mm",
+  "coordinateSystem": {
+    "x": "patient left",
+    "y": "superior",
+    "z": "anterior",
+    "origin": "midpoint of femoral head centers"
+  },
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "groups": [
+    {
+      "id": "pelvis",
+      "name_ja": "骨盤"
+    },
+    {
+      "id": "femur",
+      "name_ja": "大腿骨"
+    },
+    {
+      "id": "lumbar",
+      "name_ja": "腰椎"
+    },
+    {
+      "id": "thoracic",
+      "name_ja": "胸椎"
+    },
+    {
+      "id": "cervical",
+      "name_ja": "頸椎"
+    }
+  ],
+  "bones": [
+    {
+      "id": "hip_R",
+      "name_en": "Right hip bone",
+      "name_ja": "寛骨(右)",
+      "group": "pelvis",
+      "side": "R",
+      "fma": "FMA16586",
+      "file": "models/hip_R.glb",
+      "vertices": 1282
+    },
+    {
+      "id": "hip_L",
+      "name_en": "Left hip bone",
+      "name_ja": "寛骨(左)",
+      "group": "pelvis",
+      "side": "L",
+      "fma": "FMA16587",
+      "file": "models/hip_L.glb",
+      "vertices": 1257
+    },
+    {
+      "id": "sacrum",
+      "name_en": "Sacrum",
+      "name_ja": "仙骨",
+      "group": "pelvis",
+      "side": null,
+      "fma": "FMA16202",
+      "file": "models/sacrum.glb",
+      "vertices": 5293
+    },
+    {
+      "id": "femur_R",
+      "name_en": "Right femur",
+      "name_ja": "大腿骨(右)",
+      "group": "femur",
+      "side": "R",
+      "fma": "FMA24474",
+      "file": "models/femur_R.glb",
+      "vertices": 1574
+    },
+    {
+      "id": "femur_L",
+      "name_en": "Left femur",
+      "name_ja": "大腿骨(左)",
+      "group": "femur",
+      "side": "L",
+      "fma": "FMA24475",
+      "file": "models/femur_L.glb",
+      "vertices": 1623
+    },
+    {
+      "id": "C1",
+      "name_en": "Atlas",
+      "name_ja": "環椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12519",
+      "file": "models/C1.glb",
+      "vertices": 1433
+    },
+    {
+      "id": "C2",
+      "name_en": "Axis",
+      "name_ja": "軸椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12520",
+      "file": "models/C2.glb",
+      "vertices": 1540
+    },
+    {
+      "id": "C3",
+      "name_en": "Third cervical vertebra",
+      "name_ja": "第3頸椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12521",
+      "file": "models/C3.glb",
+      "vertices": 1323
+    },
+    {
+      "id": "C4",
+      "name_en": "Fourth cervical vertebra",
+      "name_ja": "第4頸椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12522",
+      "file": "models/C4.glb",
+      "vertices": 1469
+    },
+    {
+      "id": "C5",
+      "name_en": "Fifth cervical vertebra",
+      "name_ja": "第5頸椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12523",
+      "file": "models/C5.glb",
+      "vertices": 1539
+    },
+    {
+      "id": "C6",
+      "name_en": "Sixth cervical vertebra",
+      "name_ja": "第6頸椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12524",
+      "file": "models/C6.glb",
+      "vertices": 1498
+    },
+    {
+      "id": "C7",
+      "name_en": "Seventh cervical vertebra",
+      "name_ja": "第7頸椎",
+      "group": "cervical",
+      "side": null,
+      "fma": "FMA12525",
+      "file": "models/C7.glb",
+      "vertices": 1324
+    },
+    {
+      "id": "T1",
+      "name_en": "First thoracic vertebra",
+      "name_ja": "第1胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9165",
+      "file": "models/T1.glb",
+      "vertices": 1078
+    },
+    {
+      "id": "T2",
+      "name_en": "Second thoracic vertebra",
+      "name_ja": "第2胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9187",
+      "file": "models/T2.glb",
+      "vertices": 1161
+    },
+    {
+      "id": "T3",
+      "name_en": "Third thoracic vertebra",
+      "name_ja": "第3胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9209",
+      "file": "models/T3.glb",
+      "vertices": 1175
+    },
+    {
+      "id": "T4",
+      "name_en": "Fourth thoracic vertebra",
+      "name_ja": "第4胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9248",
+      "file": "models/T4.glb",
+      "vertices": 1210
+    },
+    {
+      "id": "T5",
+      "name_en": "Fifth thoracic vertebra",
+      "name_ja": "第5胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9922",
+      "file": "models/T5.glb",
+      "vertices": 1321
+    },
+    {
+      "id": "T6",
+      "name_en": "Sixth thoracic vertebra",
+      "name_ja": "第6胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9945",
+      "file": "models/T6.glb",
+      "vertices": 1353
+    },
+    {
+      "id": "T7",
+      "name_en": "Seventh thoracic vertebra",
+      "name_ja": "第7胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9968",
+      "file": "models/T7.glb",
+      "vertices": 1478
+    },
+    {
+      "id": "T8",
+      "name_en": "Eighth thoracic vertebra",
+      "name_ja": "第8胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA9991",
+      "file": "models/T8.glb",
+      "vertices": 1392
+    },
+    {
+      "id": "T9",
+      "name_en": "Ninth thoracic vertebra",
+      "name_ja": "第9胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA10014",
+      "file": "models/T9.glb",
+      "vertices": 1443
+    },
+    {
+      "id": "T10",
+      "name_en": "Tenth thoracic vertebra",
+      "name_ja": "第10胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA10037",
+      "file": "models/T10.glb",
+      "vertices": 1584
+    },
+    {
+      "id": "T11",
+      "name_en": "Eleventh thoracic vertebra",
+      "name_ja": "第11胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA10059",
+      "file": "models/T11.glb",
+      "vertices": 1593
+    },
+    {
+      "id": "T12",
+      "name_en": "Twelfth thoracic vertebra",
+      "name_ja": "第12胸椎",
+      "group": "thoracic",
+      "side": null,
+      "fma": "FMA10081",
+      "file": "models/T12.glb",
+      "vertices": 1593
+    },
+    {
+      "id": "L1",
+      "name_en": "First lumbar vertebra",
+      "name_ja": "第1腰椎",
+      "group": "lumbar",
+      "side": null,
+      "fma": "FMA13072",
+      "file": "models/L1.glb",
+      "vertices": 1682
+    },
+    {
+      "id": "L2",
+      "name_en": "Second lumbar vertebra",
+      "name_ja": "第2腰椎",
+      "group": "lumbar",
+      "side": null,
+      "fma": "FMA13073",
+      "file": "models/L2.glb",
+      "vertices": 1875
+    },
+    {
+      "id": "L3",
+      "name_en": "Third lumbar vertebra",
+      "name_ja": "第3腰椎",
+      "group": "lumbar",
+      "side": null,
+      "fma": "FMA13074",
+      "file": "models/L3.glb",
+      "vertices": 1849
+    },
+    {
+      "id": "L4",
+      "name_en": "Fourth lumbar vertebra",
+      "name_ja": "第4腰椎",
+      "group": "lumbar",
+      "side": null,
+      "fma": "FMA13075",
+      "file": "models/L4.glb",
+      "vertices": 1968
+    },
+    {
+      "id": "L5",
+      "name_en": "Fifth lumbar vertebra",
+      "name_ja": "第5腰椎",
+      "group": "lumbar",
+      "side": null,
+      "fma": "FMA13076",
+      "file": "models/L5.glb",
+      "vertices": 2115
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "femoral_head_center_R",
+      "bone": "femur_R",
+      "name_en": "Femoral head center",
+      "name_ja": "大腿骨頭中心",
+      "position": [
+        -87.47,
+        0.11,
+        0.03
+      ],
+      "method": "auto",
+      "meta": {
+        "radius": 22.87
+      }
+    },
+    {
+      "id": "greater_trochanter_R",
+      "bone": "femur_R",
+      "name_en": "Tip of greater trochanter",
+      "name_ja": "大転子",
+      "position": [
+        -136.78,
+        -2.26,
+        -7.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_epicondyle_R",
+      "bone": "femur_R",
+      "name_en": "Lateral epicondyle",
+      "name_ja": "外側上顆",
+      "position": [
+        -112.86,
+        -415.53,
+        -1.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "medial_epicondyle_R",
+      "bone": "femur_R",
+      "name_en": "Medial epicondyle",
+      "name_ja": "内側上顆",
+      "position": [
+        -31.99,
+        -409.24,
+        -9.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ASIS_R",
+      "bone": "hip_R",
+      "name_en": "Anterior superior iliac spine",
+      "name_ja": "上前腸骨棘",
+      "position": [
+        -129.89,
+        84.57,
+        60.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "PSIS_R",
+      "bone": "hip_R",
+      "name_en": "Posterior superior iliac spine",
+      "name_ja": "上後腸骨棘",
+      "position": [
+        -44.69,
+        97.09,
+        -77.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_crest_top_R",
+      "bone": "hip_R",
+      "name_en": "Highest point of iliac crest",
+      "name_ja": "腸骨稜最高点",
+      "position": [
+        -101.38,
+        146.59,
+        -20.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "AIIS_R",
+      "bone": "hip_R",
+      "name_en": "Anterior inferior iliac spine",
+      "name_ja": "下前腸骨棘",
+      "position": [
+        -126.0,
+        66.46,
+        46.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pubic_tubercle_R",
+      "bone": "hip_R",
+      "name_en": "Pubic tubercle",
+      "name_ja": "恥骨結節",
+      "position": [
+        -19.42,
+        -11.85,
+        59.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_sup_R",
+      "bone": "hip_R",
+      "name_en": "Superior margin of pubic symphysis",
+      "name_ja": "恥骨結合上縁",
+      "position": [
+        -6.49,
+        -5.2,
+        47.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ischial_tuberosity_R",
+      "bone": "hip_R",
+      "name_en": "Ischial tuberosity (lowest point)",
+      "name_ja": "坐骨結節",
+      "position": [
+        -41.33,
+        -59.13,
+        -25.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ischial_spine_R",
+      "bone": "hip_R",
+      "name_en": "Ischial spine",
+      "name_ja": "坐骨棘",
+      "position": [
+        -46.21,
+        -32.78,
+        -23.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_center_L",
+      "bone": "femur_L",
+      "name_en": "Femoral head center",
+      "name_ja": "大腿骨頭中心",
+      "position": [
+        87.46,
+        -0.1,
+        -0.04
+      ],
+      "method": "auto",
+      "meta": {
+        "radius": 23.01
+      }
+    },
+    {
+      "id": "greater_trochanter_L",
+      "bone": "femur_L",
+      "name_en": "Tip of greater trochanter",
+      "name_ja": "大転子",
+      "position": [
+        132.75,
+        -2.25,
+        -13.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_epicondyle_L",
+      "bone": "femur_L",
+      "name_en": "Lateral epicondyle",
+      "name_ja": "外側上顆",
+      "position": [
+        112.48,
+        -416.21,
+        -0.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "medial_epicondyle_L",
+      "bone": "femur_L",
+      "name_en": "Medial epicondyle",
+      "name_ja": "内側上顆",
+      "position": [
+        31.87,
+        -407.55,
+        -6.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ASIS_L",
+      "bone": "hip_L",
+      "name_en": "Anterior superior iliac spine",
+      "name_ja": "上前腸骨棘",
+      "position": [
+        129.19,
+        83.79,
+        60.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "PSIS_L",
+      "bone": "hip_L",
+      "name_en": "Posterior superior iliac spine",
+      "name_ja": "上後腸骨棘",
+      "position": [
+        45.87,
+        97.19,
+        -77.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_crest_top_L",
+      "bone": "hip_L",
+      "name_en": "Highest point of iliac crest",
+      "name_ja": "腸骨稜最高点",
+      "position": [
+        104.75,
+        146.81,
+        -18.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "AIIS_L",
+      "bone": "hip_L",
+      "name_en": "Anterior inferior iliac spine",
+      "name_ja": "下前腸骨棘",
+      "position": [
+        124.2,
+        65.45,
+        45.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pubic_tubercle_L",
+      "bone": "hip_L",
+      "name_en": "Pubic tubercle",
+      "name_ja": "恥骨結節",
+      "position": [
+        18.12,
+        -11.63,
+        59.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_sup_L",
+      "bone": "hip_L",
+      "name_en": "Superior margin of pubic symphysis",
+      "name_ja": "恥骨結合上縁",
+      "position": [
+        6.37,
+        -5.83,
+        45.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ischial_tuberosity_L",
+      "bone": "hip_L",
+      "name_en": "Ischial tuberosity (lowest point)",
+      "name_ja": "坐骨結節",
+      "position": [
+        43.53,
+        -59.33,
+        -26.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ischial_spine_L",
+      "bone": "hip_L",
+      "name_en": "Ischial spine",
+      "name_ja": "坐骨棘",
+      "position": [
+        46.29,
+        -32.27,
+        -20.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_sup_ant",
+      "bone": "sacrum",
+      "name_en": "Sacral promontory (S1 superior endplate, anterior)",
+      "name_ja": "仙骨岬角 (S1上縁前端)",
+      "position": [
+        -0.75,
+        83.13,
+        1.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_sup_post",
+      "bone": "sacrum",
+      "name_en": "S1 superior endplate, posterior",
+      "name_ja": "S1上縁後端",
+      "position": [
+        -0.75,
+        100.09,
+        -22.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C1_spinous",
+      "bone": "C1",
+      "name_en": "C1 spinous process tip",
+      "name_ja": "C1棘突起",
+      "position": [
+        -0.9,
+        656.66,
+        -38.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_inf_ant",
+      "bone": "C2",
+      "name_en": "C2 inferior endplate, anterior",
+      "name_ja": "C2下縁前端",
+      "position": [
+        -1.01,
+        635.34,
+        6.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_inf_post",
+      "bone": "C2",
+      "name_en": "C2 inferior endplate, posterior",
+      "name_ja": "C2下縁後端",
+      "position": [
+        -1.01,
+        636.63,
+        -7.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_spinous",
+      "bone": "C2",
+      "name_en": "C2 spinous process tip",
+      "name_ja": "C2棘突起",
+      "position": [
+        -1.01,
+        625.01,
+        -41.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_inf_ant",
+      "bone": "C3",
+      "name_en": "C3 inferior endplate, anterior",
+      "name_ja": "C3下縁前端",
+      "position": [
+        -0.08,
+        620.24,
+        8.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_inf_post",
+      "bone": "C3",
+      "name_en": "C3 inferior endplate, posterior",
+      "name_ja": "C3下縁後端",
+      "position": [
+        -0.08,
+        619.77,
+        -4.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_sup_ant",
+      "bone": "C3",
+      "name_en": "C3 superior endplate, anterior",
+      "name_ja": "C3上縁前端",
+      "position": [
+        -0.08,
+        631.88,
+        7.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_sup_post",
+      "bone": "C3",
+      "name_en": "C3 superior endplate, posterior",
+      "name_ja": "C3上縁後端",
+      "position": [
+        -0.08,
+        631.69,
+        -6.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_spinous",
+      "bone": "C3",
+      "name_en": "C3 spinous process tip",
+      "name_ja": "C3棘突起",
+      "position": [
+        -0.08,
+        608.76,
+        -40.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_inf_ant",
+      "bone": "C4",
+      "name_en": "C4 inferior endplate, anterior",
+      "name_ja": "C4下縁前端",
+      "position": [
+        -0.17,
+        604.99,
+        9.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_inf_post",
+      "bone": "C4",
+      "name_en": "C4 inferior endplate, posterior",
+      "name_ja": "C4下縁後端",
+      "position": [
+        -0.17,
+        604.58,
+        -3.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_sup_ant",
+      "bone": "C4",
+      "name_en": "C4 superior endplate, anterior",
+      "name_ja": "C4上縁前端",
+      "position": [
+        -0.17,
+        616.16,
+        9.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_sup_post",
+      "bone": "C4",
+      "name_en": "C4 superior endplate, posterior",
+      "name_ja": "C4上縁後端",
+      "position": [
+        -0.17,
+        615.65,
+        -4.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_spinous",
+      "bone": "C4",
+      "name_en": "C4 spinous process tip",
+      "name_ja": "C4棘突起",
+      "position": [
+        -0.17,
+        598.44,
+        -38.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_inf_ant",
+      "bone": "C5",
+      "name_en": "C5 inferior endplate, anterior",
+      "name_ja": "C5下縁前端",
+      "position": [
+        -0.56,
+        586.64,
+        11.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_inf_post",
+      "bone": "C5",
+      "name_en": "C5 inferior endplate, posterior",
+      "name_ja": "C5下縁後端",
+      "position": [
+        -0.56,
+        588.85,
+        -3.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_sup_ant",
+      "bone": "C5",
+      "name_en": "C5 superior endplate, anterior",
+      "name_ja": "C5上縁前端",
+      "position": [
+        -0.56,
+        597.63,
+        11.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_sup_post",
+      "bone": "C5",
+      "name_en": "C5 superior endplate, posterior",
+      "name_ja": "C5上縁後端",
+      "position": [
+        -0.56,
+        600.89,
+        -0.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_spinous",
+      "bone": "C5",
+      "name_en": "C5 spinous process tip",
+      "name_ja": "C5棘突起",
+      "position": [
+        -0.56,
+        586.4,
+        -41.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_inf_ant",
+      "bone": "C6",
+      "name_en": "C6 inferior endplate, anterior",
+      "name_ja": "C6下縁前端",
+      "position": [
+        -0.54,
+        571.22,
+        10.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_inf_post",
+      "bone": "C6",
+      "name_en": "C6 inferior endplate, posterior",
+      "name_ja": "C6下縁後端",
+      "position": [
+        -0.54,
+        574.51,
+        -3.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_sup_ant",
+      "bone": "C6",
+      "name_en": "C6 superior endplate, anterior",
+      "name_ja": "C6上縁前端",
+      "position": [
+        -0.54,
+        581.72,
+        12.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_sup_post",
+      "bone": "C6",
+      "name_en": "C6 superior endplate, posterior",
+      "name_ja": "C6上縁後端",
+      "position": [
+        -0.54,
+        586.32,
+        -0.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_spinous",
+      "bone": "C6",
+      "name_en": "C6 spinous process tip",
+      "name_ja": "C6棘突起",
+      "position": [
+        -0.54,
+        574.66,
+        -48.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_inf_ant",
+      "bone": "C7",
+      "name_en": "C7 inferior endplate, anterior",
+      "name_ja": "C7下縁前端",
+      "position": [
+        1.02,
+        555.2,
+        7.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_inf_post",
+      "bone": "C7",
+      "name_en": "C7 inferior endplate, posterior",
+      "name_ja": "C7下縁後端",
+      "position": [
+        1.02,
+        559.59,
+        -7.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_sup_ant",
+      "bone": "C7",
+      "name_en": "C7 superior endplate, anterior",
+      "name_ja": "C7上縁前端",
+      "position": [
+        1.02,
+        565.8,
+        10.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_sup_post",
+      "bone": "C7",
+      "name_en": "C7 superior endplate, posterior",
+      "name_ja": "C7上縁後端",
+      "position": [
+        1.02,
+        571.88,
+        -2.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_spinous",
+      "bone": "C7",
+      "name_en": "C7 spinous process tip",
+      "name_ja": "C7棘突起",
+      "position": [
+        1.02,
+        558.2,
+        -57.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_inf_ant",
+      "bone": "T1",
+      "name_en": "T1 inferior endplate, anterior",
+      "name_ja": "T1下縁前端",
+      "position": [
+        -0.97,
+        536.4,
+        2.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_inf_post",
+      "bone": "T1",
+      "name_en": "T1 inferior endplate, posterior",
+      "name_ja": "T1下縁後端",
+      "position": [
+        -0.97,
+        543.08,
+        -13.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_sup_ant",
+      "bone": "T1",
+      "name_en": "T1 superior endplate, anterior",
+      "name_ja": "T1上縁前端",
+      "position": [
+        -0.97,
+        548.81,
+        7.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_sup_post",
+      "bone": "T1",
+      "name_en": "T1 superior endplate, posterior",
+      "name_ja": "T1上縁後端",
+      "position": [
+        -0.97,
+        555.53,
+        -7.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_spinous",
+      "bone": "T1",
+      "name_en": "T1 spinous process tip",
+      "name_ja": "T1棘突起",
+      "position": [
+        -0.97,
+        540.62,
+        -61.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_inf_ant",
+      "bone": "T2",
+      "name_en": "T2 inferior endplate, anterior",
+      "name_ja": "T2下縁前端",
+      "position": [
+        -0.52,
+        515.52,
+        -1.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_inf_post",
+      "bone": "T2",
+      "name_en": "T2 inferior endplate, posterior",
+      "name_ja": "T2下縁後端",
+      "position": [
+        -0.52,
+        523.05,
+        -19.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_sup_ant",
+      "bone": "T2",
+      "name_en": "T2 superior endplate, anterior",
+      "name_ja": "T2上縁前端",
+      "position": [
+        -0.52,
+        531.04,
+        3.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_sup_post",
+      "bone": "T2",
+      "name_en": "T2 superior endplate, posterior",
+      "name_ja": "T2上縁後端",
+      "position": [
+        -0.52,
+        537.03,
+        -12.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_spinous",
+      "bone": "T2",
+      "name_en": "T2 spinous process tip",
+      "name_ja": "T2棘突起",
+      "position": [
+        -0.52,
+        518.74,
+        -66.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_inf_ant",
+      "bone": "T3",
+      "name_en": "T3 inferior endplate, anterior",
+      "name_ja": "T3下縁前端",
+      "position": [
+        -0.13,
+        494.45,
+        -8.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_inf_post",
+      "bone": "T3",
+      "name_en": "T3 inferior endplate, posterior",
+      "name_ja": "T3下縁後端",
+      "position": [
+        -0.13,
+        501.22,
+        -28.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_sup_ant",
+      "bone": "T3",
+      "name_en": "T3 superior endplate, anterior",
+      "name_ja": "T3上縁前端",
+      "position": [
+        -0.13,
+        510.11,
+        -2.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_sup_post",
+      "bone": "T3",
+      "name_en": "T3 superior endplate, posterior",
+      "name_ja": "T3上縁後端",
+      "position": [
+        -0.13,
+        516.95,
+        -21.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_spinous",
+      "bone": "T3",
+      "name_en": "T3 spinous process tip",
+      "name_ja": "T3棘突起",
+      "position": [
+        -0.13,
+        493.87,
+        -77.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_inf_ant",
+      "bone": "T4",
+      "name_en": "T4 inferior endplate, anterior",
+      "name_ja": "T4下縁前端",
+      "position": [
+        -0.49,
+        472.27,
+        -13.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_inf_post",
+      "bone": "T4",
+      "name_en": "T4 inferior endplate, posterior",
+      "name_ja": "T4下縁後端",
+      "position": [
+        -0.49,
+        478.83,
+        -35.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_sup_ant",
+      "bone": "T4",
+      "name_en": "T4 superior endplate, anterior",
+      "name_ja": "T4上縁前端",
+      "position": [
+        -0.49,
+        489.2,
+        -9.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_sup_post",
+      "bone": "T4",
+      "name_en": "T4 superior endplate, posterior",
+      "name_ja": "T4上縁後端",
+      "position": [
+        -0.49,
+        494.48,
+        -29.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_spinous",
+      "bone": "T4",
+      "name_en": "T4 spinous process tip",
+      "name_ja": "T4棘突起",
+      "position": [
+        -0.49,
+        474.14,
+        -78.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_inf_ant",
+      "bone": "T5",
+      "name_en": "T5 inferior endplate, anterior",
+      "name_ja": "T5下縁前端",
+      "position": [
+        -0.9,
+        449.44,
+        -14.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_inf_post",
+      "bone": "T5",
+      "name_en": "T5 inferior endplate, posterior",
+      "name_ja": "T5下縁後端",
+      "position": [
+        -0.9,
+        452.95,
+        -39.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_sup_ant",
+      "bone": "T5",
+      "name_en": "T5 superior endplate, anterior",
+      "name_ja": "T5上縁前端",
+      "position": [
+        -0.9,
+        466.92,
+        -13.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_sup_post",
+      "bone": "T5",
+      "name_en": "T5 superior endplate, posterior",
+      "name_ja": "T5上縁後端",
+      "position": [
+        -0.9,
+        471.12,
+        -35.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_spinous",
+      "bone": "T5",
+      "name_en": "T5 spinous process tip",
+      "name_ja": "T5棘突起",
+      "position": [
+        -0.9,
+        431.31,
+        -78.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_inf_ant",
+      "bone": "T6",
+      "name_en": "T6 inferior endplate, anterior",
+      "name_ja": "T6下縁前端",
+      "position": [
+        -1.16,
+        425.96,
+        -15.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_inf_post",
+      "bone": "T6",
+      "name_en": "T6 inferior endplate, posterior",
+      "name_ja": "T6下縁後端",
+      "position": [
+        -1.16,
+        426.51,
+        -41.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_sup_ant",
+      "bone": "T6",
+      "name_en": "T6 superior endplate, anterior",
+      "name_ja": "T6上縁前端",
+      "position": [
+        -1.16,
+        442.88,
+        -14.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_sup_post",
+      "bone": "T6",
+      "name_en": "T6 superior endplate, posterior",
+      "name_ja": "T6上縁後端",
+      "position": [
+        -1.16,
+        445.2,
+        -39.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_spinous",
+      "bone": "T6",
+      "name_en": "T6 spinous process tip",
+      "name_ja": "T6棘突起",
+      "position": [
+        -1.16,
+        402.32,
+        -77.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_inf_ant",
+      "bone": "T7",
+      "name_en": "T7 inferior endplate, anterior",
+      "name_ja": "T7下縁前端",
+      "position": [
+        0.27,
+        400.79,
+        -12.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_inf_post",
+      "bone": "T7",
+      "name_en": "T7 inferior endplate, posterior",
+      "name_ja": "T7下縁後端",
+      "position": [
+        0.27,
+        397.43,
+        -41.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_sup_ant",
+      "bone": "T7",
+      "name_en": "T7 superior endplate, anterior",
+      "name_ja": "T7上縁前端",
+      "position": [
+        0.27,
+        420.52,
+        -14.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_sup_post",
+      "bone": "T7",
+      "name_en": "T7 superior endplate, posterior",
+      "name_ja": "T7上縁後端",
+      "position": [
+        0.27,
+        417.79,
+        -41.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_spinous",
+      "bone": "T7",
+      "name_en": "T7 spinous process tip",
+      "name_ja": "T7棘突起",
+      "position": [
+        0.27,
+        377.17,
+        -77.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_inf_ant",
+      "bone": "T8",
+      "name_en": "T8 inferior endplate, anterior",
+      "name_ja": "T8下縁前端",
+      "position": [
+        -0.65,
+        375.9,
+        -7.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_inf_post",
+      "bone": "T8",
+      "name_en": "T8 inferior endplate, posterior",
+      "name_ja": "T8下縁後端",
+      "position": [
+        -0.65,
+        369.79,
+        -37.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_sup_ant",
+      "bone": "T8",
+      "name_en": "T8 superior endplate, anterior",
+      "name_ja": "T8上縁前端",
+      "position": [
+        -0.65,
+        395.36,
+        -10.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_sup_post",
+      "bone": "T8",
+      "name_en": "T8 superior endplate, posterior",
+      "name_ja": "T8上縁後端",
+      "position": [
+        -0.65,
+        390.0,
+        -39.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_spinous",
+      "bone": "T8",
+      "name_en": "T8 spinous process tip",
+      "name_ja": "T8棘突起",
+      "position": [
+        -0.65,
+        351.71,
+        -77.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_inf_ant",
+      "bone": "T9",
+      "name_en": "T9 inferior endplate, anterior",
+      "name_ja": "T9下縁前端",
+      "position": [
+        -0.41,
+        349.8,
+        -1.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_inf_post",
+      "bone": "T9",
+      "name_en": "T9 inferior endplate, posterior",
+      "name_ja": "T9下縁後端",
+      "position": [
+        -0.41,
+        343.02,
+        -32.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_sup_ant",
+      "bone": "T9",
+      "name_en": "T9 superior endplate, anterior",
+      "name_ja": "T9上縁前端",
+      "position": [
+        -0.41,
+        370.45,
+        -6.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_sup_post",
+      "bone": "T9",
+      "name_en": "T9 superior endplate, posterior",
+      "name_ja": "T9上縁後端",
+      "position": [
+        -0.41,
+        363.93,
+        -37.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_spinous",
+      "bone": "T9",
+      "name_en": "T9 spinous process tip",
+      "name_ja": "T9棘突起",
+      "position": [
+        -0.41,
+        323.46,
+        -72.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_inf_ant",
+      "bone": "T10",
+      "name_en": "T10 inferior endplate, anterior",
+      "name_ja": "T10下縁前端",
+      "position": [
+        -0.97,
+        322.89,
+        4.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_inf_post",
+      "bone": "T10",
+      "name_en": "T10 inferior endplate, posterior",
+      "name_ja": "T10下縁後端",
+      "position": [
+        -0.97,
+        314.2,
+        -26.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_sup_ant",
+      "bone": "T10",
+      "name_en": "T10 superior endplate, anterior",
+      "name_ja": "T10上縁前端",
+      "position": [
+        -0.97,
+        344.45,
+        -1.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_sup_post",
+      "bone": "T10",
+      "name_en": "T10 superior endplate, posterior",
+      "name_ja": "T10上縁後端",
+      "position": [
+        -0.97,
+        336.39,
+        -32.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_spinous",
+      "bone": "T10",
+      "name_en": "T10 spinous process tip",
+      "name_ja": "T10棘突起",
+      "position": [
+        -0.97,
+        294.08,
+        -70.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_inf_ant",
+      "bone": "T11",
+      "name_en": "T11 inferior endplate, anterior",
+      "name_ja": "T11下縁前端",
+      "position": [
+        0.23,
+        296.05,
+        13.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_inf_post",
+      "bone": "T11",
+      "name_en": "T11 inferior endplate, posterior",
+      "name_ja": "T11下縁後端",
+      "position": [
+        0.23,
+        286.68,
+        -19.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_sup_ant",
+      "bone": "T11",
+      "name_en": "T11 superior endplate, anterior",
+      "name_ja": "T11上縁前端",
+      "position": [
+        0.23,
+        317.73,
+        7.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_sup_post",
+      "bone": "T11",
+      "name_en": "T11 superior endplate, posterior",
+      "name_ja": "T11上縁後端",
+      "position": [
+        0.23,
+        308.7,
+        -24.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_spinous",
+      "bone": "T11",
+      "name_en": "T11 spinous process tip",
+      "name_ja": "T11棘突起",
+      "position": [
+        0.23,
+        273.61,
+        -65.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_inf_ant",
+      "bone": "T12",
+      "name_en": "T12 inferior endplate, anterior",
+      "name_ja": "T12下縁前端",
+      "position": [
+        -2.16,
+        266.7,
+        22.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_inf_post",
+      "bone": "T12",
+      "name_en": "T12 inferior endplate, posterior",
+      "name_ja": "T12下縁後端",
+      "position": [
+        -2.16,
+        257.62,
+        -9.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_sup_ant",
+      "bone": "T12",
+      "name_en": "T12 superior endplate, anterior",
+      "name_ja": "T12上縁前端",
+      "position": [
+        -2.16,
+        289.85,
+        17.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_sup_post",
+      "bone": "T12",
+      "name_en": "T12 superior endplate, posterior",
+      "name_ja": "T12上縁後端",
+      "position": [
+        -2.16,
+        281.69,
+        -15.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_spinous",
+      "bone": "T12",
+      "name_en": "T12 spinous process tip",
+      "name_ja": "T12棘突起",
+      "position": [
+        -2.16,
+        247.85,
+        -56.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_inf_ant",
+      "bone": "L1",
+      "name_en": "L1 inferior endplate, anterior",
+      "name_ja": "L1下縁前端",
+      "position": [
+        -0.79,
+        236.34,
+        30.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_inf_post",
+      "bone": "L1",
+      "name_en": "L1 inferior endplate, posterior",
+      "name_ja": "L1下縁後端",
+      "position": [
+        -0.79,
+        228.84,
+        -0.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_sup_ant",
+      "bone": "L1",
+      "name_en": "L1 superior endplate, anterior",
+      "name_ja": "L1上縁前端",
+      "position": [
+        -0.79,
+        260.51,
+        25.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_sup_post",
+      "bone": "L1",
+      "name_en": "L1 superior endplate, posterior",
+      "name_ja": "L1上縁後端",
+      "position": [
+        -0.79,
+        252.43,
+        -7.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_spinous",
+      "bone": "L1",
+      "name_en": "L1 spinous process tip",
+      "name_ja": "L1棘突起",
+      "position": [
+        -0.79,
+        218.54,
+        -49.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_inf_ant",
+      "bone": "L2",
+      "name_en": "L2 inferior endplate, anterior",
+      "name_ja": "L2下縁前端",
+      "position": [
+        -2.04,
+        199.79,
+        35.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_inf_post",
+      "bone": "L2",
+      "name_en": "L2 inferior endplate, posterior",
+      "name_ja": "L2下縁後端",
+      "position": [
+        -2.04,
+        199.01,
+        2.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_sup_ant",
+      "bone": "L2",
+      "name_en": "L2 superior endplate, anterior",
+      "name_ja": "L2上縁前端",
+      "position": [
+        -2.04,
+        227.84,
+        32.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_sup_post",
+      "bone": "L2",
+      "name_en": "L2 superior endplate, posterior",
+      "name_ja": "L2上縁後端",
+      "position": [
+        -2.04,
+        222.84,
+        -0.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_spinous",
+      "bone": "L2",
+      "name_en": "L2 spinous process tip",
+      "name_ja": "L2棘突起",
+      "position": [
+        -2.04,
+        187.03,
+        -44.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_inf_ant",
+      "bone": "L3",
+      "name_en": "L3 inferior endplate, anterior",
+      "name_ja": "L3下縁前端",
+      "position": [
+        -1.57,
+        162.42,
+        32.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_inf_post",
+      "bone": "L3",
+      "name_en": "L3 inferior endplate, posterior",
+      "name_ja": "L3下縁後端",
+      "position": [
+        -1.57,
+        168.65,
+        -0.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_sup_ant",
+      "bone": "L3",
+      "name_en": "L3 superior endplate, anterior",
+      "name_ja": "L3上縁前端",
+      "position": [
+        -1.57,
+        190.54,
+        35.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_sup_post",
+      "bone": "L3",
+      "name_en": "L3 superior endplate, posterior",
+      "name_ja": "L3上縁後端",
+      "position": [
+        -1.57,
+        192.9,
+        2.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_spinous",
+      "bone": "L3",
+      "name_en": "L3 spinous process tip",
+      "name_ja": "L3棘突起",
+      "position": [
+        -1.57,
+        161.29,
+        -49.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_inf_ant",
+      "bone": "L4",
+      "name_en": "L4 inferior endplate, anterior",
+      "name_ja": "L4下縁前端",
+      "position": [
+        0.29,
+        127.66,
+        23.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_inf_post",
+      "bone": "L4",
+      "name_en": "L4 inferior endplate, posterior",
+      "name_ja": "L4下縁後端",
+      "position": [
+        0.29,
+        140.3,
+        -8.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_sup_ant",
+      "bone": "L4",
+      "name_en": "L4 superior endplate, anterior",
+      "name_ja": "L4上縁前端",
+      "position": [
+        0.29,
+        153.88,
+        30.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_sup_post",
+      "bone": "L4",
+      "name_en": "L4 superior endplate, posterior",
+      "name_ja": "L4上縁後端",
+      "position": [
+        0.29,
+        163.87,
+        -1.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_spinous",
+      "bone": "L4",
+      "name_en": "L4 spinous process tip",
+      "name_ja": "L4棘突起",
+      "position": [
+        0.29,
+        142.35,
+        -52.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_inf_ant",
+      "bone": "L5",
+      "name_en": "L5 inferior endplate, anterior",
+      "name_ja": "L5下縁前端",
+      "position": [
+        -1.77,
+        93.56,
+        11.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_inf_post",
+      "bone": "L5",
+      "name_en": "L5 inferior endplate, posterior",
+      "name_ja": "L5下縁後端",
+      "position": [
+        -1.77,
+        112.16,
+        -22.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_sup_ant",
+      "bone": "L5",
+      "name_en": "L5 superior endplate, anterior",
+      "name_ja": "L5上縁前端",
+      "position": [
+        -1.77,
+        120.97,
+        19.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_sup_post",
+      "bone": "L5",
+      "name_en": "L5 superior endplate, posterior",
+      "name_ja": "L5上縁後端",
+      "position": [
+        -1.77,
+        132.9,
+        -14.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_spinous",
+      "bone": "L5",
+      "name_en": "L5 spinous process tip",
+      "name_ja": "L5棘突起",
+      "position": [
+        -1.77,
+        118.07,
+        -60.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C1_body_center",
+      "bone": "C1",
+      "name_en": "C1 center",
+      "name_ja": "C1中心",
+      "position": [
+        -0.99,
+        660.05,
+        -10.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_body_center",
+      "bone": "C2",
+      "name_en": "C2 vertebral body center",
+      "name_ja": "C2椎体中心",
+      "position": [
+        -1.01,
+        635.98,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_inf_R",
+      "bone": "C2",
+      "name_en": "C2 inferior endplate, right",
+      "name_ja": "C2下縁右端",
+      "position": [
+        -21.48,
+        647.62,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_inf_L",
+      "bone": "C2",
+      "name_en": "C2 inferior endplate, left",
+      "name_ja": "C2下縁左端",
+      "position": [
+        0.32,
+        664.74,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_inf_L",
+      "bone": "C2",
+      "name_en": "C2 inferior endplate, left",
+      "name_ja": "C2下縁左端",
+      "position": [
+        18.95,
+        643.38,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_inf_R",
+      "bone": "C2",
+      "name_en": "C2 inferior endplate, right",
+      "name_ja": "C2下縁右端",
+      "position": [
+        -5.99,
+        636.45,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_body_center",
+      "bone": "C3",
+      "name_en": "C3 vertebral body center",
+      "name_ja": "C3椎体中心",
+      "position": [
+        -0.08,
+        625.89,
+        1.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_sup_R",
+      "bone": "C3",
+      "name_en": "C3 superior endplate, right",
+      "name_ja": "C3上縁右端",
+      "position": [
+        -14.24,
+        631.56,
+        1.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_sup_L",
+      "bone": "C3",
+      "name_en": "C3 superior endplate, left",
+      "name_ja": "C3上縁左端",
+      "position": [
+        11.55,
+        632.8,
+        1.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_inf_L",
+      "bone": "C3",
+      "name_en": "C3 inferior endplate, left",
+      "name_ja": "C3下縁左端",
+      "position": [
+        9.65,
+        621.31,
+        1.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_inf_R",
+      "bone": "C3",
+      "name_en": "C3 inferior endplate, right",
+      "name_ja": "C3下縁右端",
+      "position": [
+        -11.48,
+        621.88,
+        1.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_body_center",
+      "bone": "C4",
+      "name_en": "C4 vertebral body center",
+      "name_ja": "C4椎体中心",
+      "position": [
+        -0.17,
+        610.34,
+        2.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_sup_R",
+      "bone": "C4",
+      "name_en": "C4 superior endplate, right",
+      "name_ja": "C4上縁右端",
+      "position": [
+        -20.34,
+        615.02,
+        2.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_sup_L",
+      "bone": "C4",
+      "name_en": "C4 superior endplate, left",
+      "name_ja": "C4上縁左端",
+      "position": [
+        18.61,
+        615.11,
+        2.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_inf_L",
+      "bone": "C4",
+      "name_en": "C4 inferior endplate, left",
+      "name_ja": "C4下縁左端",
+      "position": [
+        22.46,
+        606.4,
+        2.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_inf_R",
+      "bone": "C4",
+      "name_en": "C4 inferior endplate, right",
+      "name_ja": "C4下縁右端",
+      "position": [
+        -24.49,
+        606.52,
+        2.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_body_center",
+      "bone": "C5",
+      "name_en": "C5 vertebral body center",
+      "name_ja": "C5椎体中心",
+      "position": [
+        -0.56,
+        593.5,
+        4.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_sup_R",
+      "bone": "C5",
+      "name_en": "C5 superior endplate, right",
+      "name_ja": "C5上縁右端",
+      "position": [
+        -16.17,
+        601.3,
+        4.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_sup_L",
+      "bone": "C5",
+      "name_en": "C5 superior endplate, left",
+      "name_ja": "C5上縁左端",
+      "position": [
+        14.68,
+        601.0,
+        4.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_inf_L",
+      "bone": "C5",
+      "name_en": "C5 inferior endplate, left",
+      "name_ja": "C5下縁左端",
+      "position": [
+        21.72,
+        589.23,
+        4.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_inf_R",
+      "bone": "C5",
+      "name_en": "C5 inferior endplate, right",
+      "name_ja": "C5下縁右端",
+      "position": [
+        -22.73,
+        589.27,
+        4.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_body_center",
+      "bone": "C6",
+      "name_en": "C6 vertebral body center",
+      "name_ja": "C6椎体中心",
+      "position": [
+        -0.54,
+        578.44,
+        4.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_sup_R",
+      "bone": "C6",
+      "name_en": "C6 superior endplate, right",
+      "name_ja": "C6上縁右端",
+      "position": [
+        -15.18,
+        588.05,
+        4.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_sup_L",
+      "bone": "C6",
+      "name_en": "C6 superior endplate, left",
+      "name_ja": "C6上縁左端",
+      "position": [
+        13.47,
+        588.18,
+        4.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_inf_L",
+      "bone": "C6",
+      "name_en": "C6 inferior endplate, left",
+      "name_ja": "C6下縁左端",
+      "position": [
+        17.97,
+        575.59,
+        4.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_inf_R",
+      "bone": "C6",
+      "name_en": "C6 inferior endplate, right",
+      "name_ja": "C6下縁右端",
+      "position": [
+        -19.38,
+        575.42,
+        4.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_body_center",
+      "bone": "C7",
+      "name_en": "C7 vertebral body center",
+      "name_ja": "C7椎体中心",
+      "position": [
+        1.02,
+        563.12,
+        1.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_sup_R",
+      "bone": "C7",
+      "name_en": "C7 superior endplate, right",
+      "name_ja": "C7上縁右端",
+      "position": [
+        -14.13,
+        571.77,
+        1.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_sup_L",
+      "bone": "C7",
+      "name_en": "C7 superior endplate, left",
+      "name_ja": "C7上縁左端",
+      "position": [
+        12.53,
+        571.88,
+        1.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_inf_L",
+      "bone": "C7",
+      "name_en": "C7 inferior endplate, left",
+      "name_ja": "C7下縁左端",
+      "position": [
+        12.4,
+        556.27,
+        1.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_inf_R",
+      "bone": "C7",
+      "name_en": "C7 inferior endplate, right",
+      "name_ja": "C7下縁右端",
+      "position": [
+        -14.06,
+        557.02,
+        1.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_body_center",
+      "bone": "T1",
+      "name_en": "T1 vertebral body center",
+      "name_ja": "T1椎体中心",
+      "position": [
+        -0.97,
+        545.95,
+        -2.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_inf_L",
+      "bone": "T1",
+      "name_en": "T1 inferior endplate, left",
+      "name_ja": "T1下縁左端",
+      "position": [
+        12.41,
+        538.33,
+        -2.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_inf_R",
+      "bone": "T1",
+      "name_en": "T1 inferior endplate, right",
+      "name_ja": "T1下縁右端",
+      "position": [
+        -14.23,
+        538.21,
+        -2.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_sup_R",
+      "bone": "T1",
+      "name_en": "T1 superior endplate, right",
+      "name_ja": "T1上縁右端",
+      "position": [
+        -14.98,
+        552.86,
+        -2.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_sup_L",
+      "bone": "T1",
+      "name_en": "T1 superior endplate, left",
+      "name_ja": "T1上縁左端",
+      "position": [
+        13.34,
+        553.37,
+        -2.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_body_center",
+      "bone": "T2",
+      "name_en": "T2 vertebral body center",
+      "name_ja": "T2椎体中心",
+      "position": [
+        -0.52,
+        526.66,
+        -7.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_inf_L",
+      "bone": "T2",
+      "name_en": "T2 inferior endplate, left",
+      "name_ja": "T2下縁左端",
+      "position": [
+        10.83,
+        519.36,
+        -7.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_inf_R",
+      "bone": "T2",
+      "name_en": "T2 inferior endplate, right",
+      "name_ja": "T2下縁右端",
+      "position": [
+        -11.82,
+        518.15,
+        -7.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_sup_R",
+      "bone": "T2",
+      "name_en": "T2 superior endplate, right",
+      "name_ja": "T2上縁右端",
+      "position": [
+        -14.54,
+        534.73,
+        -7.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_sup_L",
+      "bone": "T2",
+      "name_en": "T2 superior endplate, left",
+      "name_ja": "T2上縁左端",
+      "position": [
+        13.05,
+        534.79,
+        -7.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_body_center",
+      "bone": "T3",
+      "name_en": "T3 vertebral body center",
+      "name_ja": "T3椎体中心",
+      "position": [
+        -0.13,
+        505.68,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_sup_R",
+      "bone": "T3",
+      "name_en": "T3 superior endplate, right",
+      "name_ja": "T3上縁右端",
+      "position": [
+        -14.15,
+        513.73,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_sup_L",
+      "bone": "T3",
+      "name_en": "T3 superior endplate, left",
+      "name_ja": "T3上縁左端",
+      "position": [
+        12.17,
+        513.99,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_inf_L",
+      "bone": "T3",
+      "name_en": "T3 inferior endplate, left",
+      "name_ja": "T3下縁左端",
+      "position": [
+        10.15,
+        497.33,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_inf_R",
+      "bone": "T3",
+      "name_en": "T3 inferior endplate, right",
+      "name_ja": "T3下縁右端",
+      "position": [
+        -11.52,
+        497.2,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_body_center",
+      "bone": "T4",
+      "name_en": "T4 vertebral body center",
+      "name_ja": "T4椎体中心",
+      "position": [
+        -0.49,
+        483.69,
+        -21.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_inf_L",
+      "bone": "T4",
+      "name_en": "T4 inferior endplate, left",
+      "name_ja": "T4下縁左端",
+      "position": [
+        10.04,
+        474.84,
+        -21.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_inf_R",
+      "bone": "T4",
+      "name_en": "T4 inferior endplate, right",
+      "name_ja": "T4下縁右端",
+      "position": [
+        -11.43,
+        474.87,
+        -21.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_sup_R",
+      "bone": "T4",
+      "name_en": "T4 superior endplate, right",
+      "name_ja": "T4上縁右端",
+      "position": [
+        -13.23,
+        492.05,
+        -21.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_sup_L",
+      "bone": "T4",
+      "name_en": "T4 superior endplate, left",
+      "name_ja": "T4上縁左端",
+      "position": [
+        11.47,
+        492.31,
+        -21.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_body_center",
+      "bone": "T5",
+      "name_en": "T5 vertebral body center",
+      "name_ja": "T5椎体中心",
+      "position": [
+        -0.9,
+        460.11,
+        -25.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_inf_L",
+      "bone": "T5",
+      "name_en": "T5 inferior endplate, left",
+      "name_ja": "T5下縁左端",
+      "position": [
+        10.46,
+        450.7,
+        -25.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_inf_R",
+      "bone": "T5",
+      "name_en": "T5 inferior endplate, right",
+      "name_ja": "T5下縁右端",
+      "position": [
+        -11.93,
+        451.14,
+        -25.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_sup_R",
+      "bone": "T5",
+      "name_en": "T5 superior endplate, right",
+      "name_ja": "T5上縁右端",
+      "position": [
+        -13.77,
+        468.94,
+        -25.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_sup_L",
+      "bone": "T5",
+      "name_en": "T5 superior endplate, left",
+      "name_ja": "T5上縁左端",
+      "position": [
+        12.05,
+        469.06,
+        -25.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_body_center",
+      "bone": "T6",
+      "name_en": "T6 vertebral body center",
+      "name_ja": "T6椎体中心",
+      "position": [
+        -1.16,
+        435.14,
+        -27.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_inf_L",
+      "bone": "T6",
+      "name_en": "T6 inferior endplate, left",
+      "name_ja": "T6下縁左端",
+      "position": [
+        11.74,
+        424.81,
+        -27.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_inf_R",
+      "bone": "T6",
+      "name_en": "T6 inferior endplate, right",
+      "name_ja": "T6下縁右端",
+      "position": [
+        -14.11,
+        425.85,
+        -27.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_sup_R",
+      "bone": "T6",
+      "name_en": "T6 superior endplate, right",
+      "name_ja": "T6上縁右端",
+      "position": [
+        -12.59,
+        444.53,
+        -27.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_sup_L",
+      "bone": "T6",
+      "name_en": "T6 superior endplate, left",
+      "name_ja": "T6上縁左端",
+      "position": [
+        12.06,
+        443.77,
+        -27.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_body_center",
+      "bone": "T7",
+      "name_en": "T7 vertebral body center",
+      "name_ja": "T7椎体中心",
+      "position": [
+        0.27,
+        409.13,
+        -27.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_inf_L",
+      "bone": "T7",
+      "name_en": "T7 inferior endplate, left",
+      "name_ja": "T7下縁左端",
+      "position": [
+        13.51,
+        398.78,
+        -27.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_inf_R",
+      "bone": "T7",
+      "name_en": "T7 inferior endplate, right",
+      "name_ja": "T7下縁右端",
+      "position": [
+        -15.13,
+        398.84,
+        -27.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_sup_R",
+      "bone": "T7",
+      "name_en": "T7 superior endplate, right",
+      "name_ja": "T7上縁右端",
+      "position": [
+        -15.59,
+        418.97,
+        -27.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_sup_L",
+      "bone": "T7",
+      "name_en": "T7 superior endplate, left",
+      "name_ja": "T7上縁左端",
+      "position": [
+        14.19,
+        418.8,
+        -27.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_body_center",
+      "bone": "T8",
+      "name_en": "T8 vertebral body center",
+      "name_ja": "T8椎体中心",
+      "position": [
+        -0.65,
+        382.76,
+        -23.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_sup_R",
+      "bone": "T8",
+      "name_en": "T8 superior endplate, right",
+      "name_ja": "T8上縁右端",
+      "position": [
+        -14.97,
+        392.91,
+        -23.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_sup_L",
+      "bone": "T8",
+      "name_en": "T8 superior endplate, left",
+      "name_ja": "T8上縁左端",
+      "position": [
+        13.42,
+        392.9,
+        -23.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_inf_L",
+      "bone": "T8",
+      "name_en": "T8 inferior endplate, left",
+      "name_ja": "T8下縁左端",
+      "position": [
+        14.3,
+        372.58,
+        -23.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_inf_R",
+      "bone": "T8",
+      "name_en": "T8 inferior endplate, right",
+      "name_ja": "T8下縁右端",
+      "position": [
+        -15.89,
+        372.75,
+        -23.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_body_center",
+      "bone": "T9",
+      "name_en": "T9 vertebral body center",
+      "name_ja": "T9椎体中心",
+      "position": [
+        -0.41,
+        356.8,
+        -19.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_sup_R",
+      "bone": "T9",
+      "name_en": "T9 superior endplate, right",
+      "name_ja": "T9上縁右端",
+      "position": [
+        -16.87,
+        367.61,
+        -19.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_sup_L",
+      "bone": "T9",
+      "name_en": "T9 superior endplate, left",
+      "name_ja": "T9上縁左端",
+      "position": [
+        15.33,
+        367.38,
+        -19.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_inf_L",
+      "bone": "T9",
+      "name_en": "T9 inferior endplate, left",
+      "name_ja": "T9下縁左端",
+      "position": [
+        16.12,
+        346.54,
+        -19.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_inf_R",
+      "bone": "T9",
+      "name_en": "T9 inferior endplate, right",
+      "name_ja": "T9下縁右端",
+      "position": [
+        -17.69,
+        346.46,
+        -19.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_body_center",
+      "bone": "T10",
+      "name_en": "T10 vertebral body center",
+      "name_ja": "T10椎体中心",
+      "position": [
+        -0.97,
+        329.48,
+        -13.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_inf_L",
+      "bone": "T10",
+      "name_en": "T10 inferior endplate, left",
+      "name_ja": "T10下縁左端",
+      "position": [
+        16.9,
+        317.34,
+        -13.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_inf_R",
+      "bone": "T10",
+      "name_en": "T10 inferior endplate, right",
+      "name_ja": "T10下縁右端",
+      "position": [
+        -19.0,
+        317.94,
+        -13.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_sup_R",
+      "bone": "T10",
+      "name_en": "T10 superior endplate, right",
+      "name_ja": "T10上縁右端",
+      "position": [
+        -17.4,
+        340.64,
+        -13.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_sup_L",
+      "bone": "T10",
+      "name_en": "T10 superior endplate, left",
+      "name_ja": "T10上縁左端",
+      "position": [
+        15.92,
+        340.59,
+        -13.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_body_center",
+      "bone": "T11",
+      "name_en": "T11 vertebral body center",
+      "name_ja": "T11椎体中心",
+      "position": [
+        0.23,
+        302.29,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_inf_L",
+      "bone": "T11",
+      "name_en": "T11 inferior endplate, left",
+      "name_ja": "T11下縁左端",
+      "position": [
+        18.21,
+        289.38,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_inf_R",
+      "bone": "T11",
+      "name_en": "T11 inferior endplate, right",
+      "name_ja": "T11下縁右端",
+      "position": [
+        -19.37,
+        288.98,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_sup_R",
+      "bone": "T11",
+      "name_en": "T11 superior endplate, right",
+      "name_ja": "T11上縁右端",
+      "position": [
+        -18.23,
+        313.49,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_sup_L",
+      "bone": "T11",
+      "name_en": "T11 superior endplate, left",
+      "name_ja": "T11上縁左端",
+      "position": [
+        16.51,
+        313.69,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_body_center",
+      "bone": "T12",
+      "name_en": "T12 vertebral body center",
+      "name_ja": "T12椎体中心",
+      "position": [
+        -2.16,
+        273.97,
+        3.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_inf_L",
+      "bone": "T12",
+      "name_en": "T12 inferior endplate, left",
+      "name_ja": "T12下縁左端",
+      "position": [
+        18.97,
+        260.8,
+        3.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_inf_R",
+      "bone": "T12",
+      "name_en": "T12 inferior endplate, right",
+      "name_ja": "T12下縁右端",
+      "position": [
+        -19.99,
+        260.8,
+        3.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_sup_R",
+      "bone": "T12",
+      "name_en": "T12 superior endplate, right",
+      "name_ja": "T12上縁右端",
+      "position": [
+        -18.96,
+        285.67,
+        3.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_sup_L",
+      "bone": "T12",
+      "name_en": "T12 superior endplate, left",
+      "name_ja": "T12上縁左端",
+      "position": [
+        17.23,
+        285.79,
+        3.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_body_center",
+      "bone": "L1",
+      "name_en": "L1 vertebral body center",
+      "name_ja": "L1椎体中心",
+      "position": [
+        -0.79,
+        244.53,
+        12.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_inf_L",
+      "bone": "L1",
+      "name_en": "L1 inferior endplate, left",
+      "name_ja": "L1下縁左端",
+      "position": [
+        19.06,
+        230.79,
+        12.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_inf_R",
+      "bone": "L1",
+      "name_en": "L1 inferior endplate, right",
+      "name_ja": "L1下縁右端",
+      "position": [
+        -20.68,
+        230.88,
+        12.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_sup_R",
+      "bone": "L1",
+      "name_en": "L1 superior endplate, right",
+      "name_ja": "L1上縁右端",
+      "position": [
+        -19.91,
+        256.48,
+        12.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_sup_L",
+      "bone": "L1",
+      "name_en": "L1 superior endplate, left",
+      "name_ja": "L1上縁左端",
+      "position": [
+        18.5,
+        256.6,
+        12.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_body_center",
+      "bone": "L2",
+      "name_en": "L2 vertebral body center",
+      "name_ja": "L2椎体中心",
+      "position": [
+        -2.04,
+        212.37,
+        17.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_inf_L",
+      "bone": "L2",
+      "name_en": "L2 inferior endplate, left",
+      "name_ja": "L2下縁左端",
+      "position": [
+        20.2,
+        199.18,
+        17.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_inf_R",
+      "bone": "L2",
+      "name_en": "L2 inferior endplate, right",
+      "name_ja": "L2下縁右端",
+      "position": [
+        -20.51,
+        198.31,
+        17.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_sup_R",
+      "bone": "L2",
+      "name_en": "L2 superior endplate, right",
+      "name_ja": "L2上縁右端",
+      "position": [
+        -19.66,
+        224.38,
+        17.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_sup_L",
+      "bone": "L2",
+      "name_en": "L2 superior endplate, left",
+      "name_ja": "L2上縁左端",
+      "position": [
+        18.41,
+        224.31,
+        17.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_body_center",
+      "bone": "L3",
+      "name_en": "L3 vertebral body center",
+      "name_ja": "L3椎体中心",
+      "position": [
+        -1.57,
+        178.63,
+        17.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_sup_R",
+      "bone": "L3",
+      "name_en": "L3 superior endplate, right",
+      "name_ja": "L3上縁右端",
+      "position": [
+        -20.7,
+        193.08,
+        17.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_sup_L",
+      "bone": "L3",
+      "name_en": "L3 superior endplate, left",
+      "name_ja": "L3上縁左端",
+      "position": [
+        19.83,
+        192.61,
+        17.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_inf_L",
+      "bone": "L3",
+      "name_en": "L3 inferior endplate, left",
+      "name_ja": "L3下縁左端",
+      "position": [
+        18.7,
+        164.79,
+        17.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_inf_R",
+      "bone": "L3",
+      "name_en": "L3 inferior endplate, right",
+      "name_ja": "L3下縁右端",
+      "position": [
+        -20.64,
+        165.18,
+        17.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_body_center",
+      "bone": "L4",
+      "name_en": "L4 vertebral body center",
+      "name_ja": "L4椎体中心",
+      "position": [
+        0.29,
+        146.43,
+        10.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_inf_L",
+      "bone": "L4",
+      "name_en": "L4 inferior endplate, left",
+      "name_ja": "L4下縁左端",
+      "position": [
+        19.58,
+        132.19,
+        10.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_inf_R",
+      "bone": "L4",
+      "name_en": "L4 inferior endplate, right",
+      "name_ja": "L4下縁右端",
+      "position": [
+        -21.16,
+        132.37,
+        10.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_sup_R",
+      "bone": "L4",
+      "name_en": "L4 superior endplate, right",
+      "name_ja": "L4上縁右端",
+      "position": [
+        -21.11,
+        158.8,
+        10.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_sup_L",
+      "bone": "L4",
+      "name_en": "L4 superior endplate, left",
+      "name_ja": "L4上縁左端",
+      "position": [
+        19.7,
+        158.82,
+        10.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_body_center",
+      "bone": "L5",
+      "name_en": "L5 vertebral body center",
+      "name_ja": "L5椎体中心",
+      "position": [
+        -1.77,
+        114.9,
+        -1.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_sup_R",
+      "bone": "L5",
+      "name_en": "L5 superior endplate, right",
+      "name_ja": "L5上縁右端",
+      "position": [
+        -23.43,
+        128.75,
+        -1.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_sup_L",
+      "bone": "L5",
+      "name_en": "L5 superior endplate, left",
+      "name_ja": "L5上縁左端",
+      "position": [
+        22.21,
+        128.4,
+        -1.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_inf_L",
+      "bone": "L5",
+      "name_en": "L5 inferior endplate, left",
+      "name_ja": "L5下縁左端",
+      "position": [
+        20.83,
+        101.1,
+        -1.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_inf_R",
+      "bone": "L5",
+      "name_en": "L5 inferior endplate, right",
+      "name_ja": "L5下縁右端",
+      "position": [
+        -22.37,
+        100.94,
+        -1.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_sup_L",
+      "bone": "sacrum",
+      "name_en": "S1 superior endplate, left",
+      "name_ja": "S1上縁左端",
+      "position": [
+        21.93,
+        91.61,
+        -10.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_sup_R",
+      "bone": "sacrum",
+      "name_en": "S1 superior endplate, right",
+      "name_ja": "S1上縁右端",
+      "position": [
+        -23.43,
+        91.61,
+        -10.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_canal_ant",
+      "bone": "C2",
+      "name_en": "C2 spinal canal, anterior wall",
+      "name_ja": "C2脊柱管前壁",
+      "position": [
+        -1.01,
+        635.98,
+        1.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_canal_post",
+      "bone": "C2",
+      "name_en": "C2 spinal canal, posterior wall (lamina)",
+      "name_ja": "C2脊柱管後壁(椎弓)",
+      "position": [
+        -1.01,
+        633.57,
+        -24.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_canal_ant",
+      "bone": "C3",
+      "name_en": "C3 spinal canal, anterior wall",
+      "name_ja": "C3脊柱管前壁",
+      "position": [
+        -0.08,
+        625.89,
+        -6.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_canal_post",
+      "bone": "C3",
+      "name_en": "C3 spinal canal, posterior wall (lamina)",
+      "name_ja": "C3脊柱管後壁(椎弓)",
+      "position": [
+        -0.08,
+        616.69,
+        -22.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_canal_ant",
+      "bone": "C4",
+      "name_en": "C4 spinal canal, anterior wall",
+      "name_ja": "C4脊柱管前壁",
+      "position": [
+        -0.17,
+        610.34,
+        -4.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_canal_post",
+      "bone": "C4",
+      "name_en": "C4 spinal canal, posterior wall (lamina)",
+      "name_ja": "C4脊柱管後壁(椎弓)",
+      "position": [
+        -0.17,
+        604.38,
+        -21.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_canal_ant",
+      "bone": "C5",
+      "name_en": "C5 spinal canal, anterior wall",
+      "name_ja": "C5脊柱管前壁",
+      "position": [
+        -0.56,
+        593.5,
+        -2.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_canal_post",
+      "bone": "C5",
+      "name_en": "C5 spinal canal, posterior wall (lamina)",
+      "name_ja": "C5脊柱管後壁(椎弓)",
+      "position": [
+        -0.56,
+        598.23,
+        -15.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_canal_ant",
+      "bone": "C6",
+      "name_en": "C6 spinal canal, anterior wall",
+      "name_ja": "C6脊柱管前壁",
+      "position": [
+        -0.54,
+        578.44,
+        -2.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_canal_post",
+      "bone": "C6",
+      "name_en": "C6 spinal canal, posterior wall (lamina)",
+      "name_ja": "C6脊柱管後壁(椎弓)",
+      "position": [
+        -0.54,
+        586.06,
+        -15.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_canal_ant",
+      "bone": "C7",
+      "name_en": "C7 spinal canal, anterior wall",
+      "name_ja": "C7脊柱管前壁",
+      "position": [
+        1.02,
+        563.12,
+        -7.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_canal_post",
+      "bone": "C7",
+      "name_en": "C7 spinal canal, posterior wall (lamina)",
+      "name_ja": "C7脊柱管後壁(椎弓)",
+      "position": [
+        1.02,
+        571.94,
+        -18.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_canal_ant",
+      "bone": "T1",
+      "name_en": "T1 spinal canal, anterior wall",
+      "name_ja": "T1脊柱管前壁",
+      "position": [
+        -0.97,
+        545.95,
+        -12.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_canal_post",
+      "bone": "T1",
+      "name_en": "T1 spinal canal, posterior wall (lamina)",
+      "name_ja": "T1脊柱管後壁(椎弓)",
+      "position": [
+        -0.97,
+        554.73,
+        -24.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_canal_ant",
+      "bone": "T2",
+      "name_en": "T2 spinal canal, anterior wall",
+      "name_ja": "T2脊柱管前壁",
+      "position": [
+        -0.52,
+        526.66,
+        -18.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_canal_post",
+      "bone": "T2",
+      "name_en": "T2 spinal canal, posterior wall (lamina)",
+      "name_ja": "T2脊柱管後壁(椎弓)",
+      "position": [
+        -0.52,
+        534.85,
+        -30.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_canal_ant",
+      "bone": "T3",
+      "name_en": "T3 spinal canal, anterior wall",
+      "name_ja": "T3脊柱管前壁",
+      "position": [
+        -0.13,
+        505.68,
+        -26.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_canal_post",
+      "bone": "T3",
+      "name_en": "T3 spinal canal, posterior wall (lamina)",
+      "name_ja": "T3脊柱管後壁(椎弓)",
+      "position": [
+        -0.13,
+        514.42,
+        -40.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_canal_ant",
+      "bone": "T4",
+      "name_en": "T4 spinal canal, anterior wall",
+      "name_ja": "T4脊柱管前壁",
+      "position": [
+        -0.49,
+        483.69,
+        -34.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_canal_post",
+      "bone": "T4",
+      "name_en": "T4 spinal canal, posterior wall (lamina)",
+      "name_ja": "T4脊柱管後壁(椎弓)",
+      "position": [
+        -0.49,
+        494.23,
+        -47.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_canal_ant",
+      "bone": "T5",
+      "name_en": "T5 spinal canal, anterior wall",
+      "name_ja": "T5脊柱管前壁",
+      "position": [
+        -0.9,
+        460.11,
+        -38.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_canal_post",
+      "bone": "T5",
+      "name_en": "T5 spinal canal, posterior wall (lamina)",
+      "name_ja": "T5脊柱管後壁(椎弓)",
+      "position": [
+        -0.9,
+        464.86,
+        -53.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_canal_ant",
+      "bone": "T6",
+      "name_en": "T6 spinal canal, anterior wall",
+      "name_ja": "T6脊柱管前壁",
+      "position": [
+        -1.16,
+        435.14,
+        -40.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_canal_post",
+      "bone": "T6",
+      "name_en": "T6 spinal canal, posterior wall (lamina)",
+      "name_ja": "T6脊柱管後壁(椎弓)",
+      "position": [
+        -1.16,
+        437.67,
+        -56.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_canal_ant",
+      "bone": "T7",
+      "name_en": "T7 spinal canal, anterior wall",
+      "name_ja": "T7脊柱管前壁",
+      "position": [
+        0.27,
+        409.13,
+        -41.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_canal_post",
+      "bone": "T7",
+      "name_en": "T7 spinal canal, posterior wall (lamina)",
+      "name_ja": "T7脊柱管後壁(椎弓)",
+      "position": [
+        0.27,
+        407.29,
+        -58.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_canal_ant",
+      "bone": "T8",
+      "name_en": "T8 spinal canal, anterior wall",
+      "name_ja": "T8脊柱管前壁",
+      "position": [
+        -0.65,
+        382.76,
+        -39.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_canal_post",
+      "bone": "T8",
+      "name_en": "T8 spinal canal, posterior wall (lamina)",
+      "name_ja": "T8脊柱管後壁(椎弓)",
+      "position": [
+        -0.65,
+        375.74,
+        -56.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_canal_ant",
+      "bone": "T9",
+      "name_en": "T9 spinal canal, anterior wall",
+      "name_ja": "T9脊柱管前壁",
+      "position": [
+        -0.41,
+        356.8,
+        -36.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_canal_post",
+      "bone": "T9",
+      "name_en": "T9 spinal canal, posterior wall (lamina)",
+      "name_ja": "T9脊柱管後壁(椎弓)",
+      "position": [
+        -0.41,
+        350.55,
+        -51.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_canal_ant",
+      "bone": "T10",
+      "name_en": "T10 spinal canal, anterior wall",
+      "name_ja": "T10脊柱管前壁",
+      "position": [
+        -0.97,
+        329.48,
+        -30.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_canal_post",
+      "bone": "T10",
+      "name_en": "T10 spinal canal, posterior wall (lamina)",
+      "name_ja": "T10脊柱管後壁(椎弓)",
+      "position": [
+        -0.97,
+        320.79,
+        -46.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_canal_ant",
+      "bone": "T11",
+      "name_en": "T11 spinal canal, anterior wall",
+      "name_ja": "T11脊柱管前壁",
+      "position": [
+        0.23,
+        302.29,
+        -23.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_canal_post",
+      "bone": "T11",
+      "name_en": "T11 spinal canal, posterior wall (lamina)",
+      "name_ja": "T11脊柱管後壁(椎弓)",
+      "position": [
+        0.23,
+        291.87,
+        -38.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_canal_ant",
+      "bone": "T12",
+      "name_en": "T12 spinal canal, anterior wall",
+      "name_ja": "T12脊柱管前壁",
+      "position": [
+        -2.16,
+        273.97,
+        -13.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_canal_post",
+      "bone": "T12",
+      "name_en": "T12 spinal canal, posterior wall (lamina)",
+      "name_ja": "T12脊柱管後壁(椎弓)",
+      "position": [
+        -2.16,
+        255.06,
+        -27.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_canal_ant",
+      "bone": "L1",
+      "name_en": "L1 spinal canal, anterior wall",
+      "name_ja": "L1脊柱管前壁",
+      "position": [
+        -0.79,
+        244.53,
+        -5.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_canal_post",
+      "bone": "L1",
+      "name_en": "L1 spinal canal, posterior wall (lamina)",
+      "name_ja": "L1脊柱管後壁(椎弓)",
+      "position": [
+        -0.79,
+        227.41,
+        -18.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_canal_ant",
+      "bone": "L2",
+      "name_en": "L2 spinal canal, anterior wall",
+      "name_ja": "L2脊柱管前壁",
+      "position": [
+        -2.04,
+        212.37,
+        1.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_canal_post",
+      "bone": "L2",
+      "name_en": "L2 spinal canal, posterior wall (lamina)",
+      "name_ja": "L2脊柱管後壁(椎弓)",
+      "position": [
+        -2.04,
+        200.32,
+        -14.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_canal_ant",
+      "bone": "L3",
+      "name_en": "L3 spinal canal, anterior wall",
+      "name_ja": "L3脊柱管前壁",
+      "position": [
+        -1.57,
+        178.63,
+        0.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_canal_post",
+      "bone": "L3",
+      "name_en": "L3 spinal canal, posterior wall (lamina)",
+      "name_ja": "L3脊柱管後壁(椎弓)",
+      "position": [
+        -1.57,
+        181.36,
+        -15.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_canal_ant",
+      "bone": "L4",
+      "name_en": "L4 spinal canal, anterior wall",
+      "name_ja": "L4脊柱管前壁",
+      "position": [
+        0.29,
+        146.43,
+        -8.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_canal_post",
+      "bone": "L4",
+      "name_en": "L4 spinal canal, posterior wall (lamina)",
+      "name_ja": "L4脊柱管後壁(椎弓)",
+      "position": [
+        0.29,
+        157.2,
+        -22.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_canal_ant",
+      "bone": "L5",
+      "name_en": "L5 spinal canal, anterior wall",
+      "name_ja": "L5脊柱管前壁",
+      "position": [
+        -1.77,
+        114.9,
+        -21.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_canal_post",
+      "bone": "L5",
+      "name_en": "L5 spinal canal, posterior wall (lamina)",
+      "name_ja": "L5脊柱管後壁(椎弓)",
+      "position": [
+        -1.77,
+        126.06,
+        -37.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_pedicle_L",
+      "bone": "C2",
+      "name_en": "C2 pedicle center, left",
+      "name_ja": "C2椎弓根中心(左)",
+      "position": [
+        -13.3,
+        640.43,
+        -8.74
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.0
+      }
+    },
+    {
+      "id": "C2_screw_entry_L",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw entry, L",
+      "name_ja": "C2スクリュー刺入点(左)",
+      "position": [
+        -19.12,
+        637.49,
+        -11.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_screw_tip_L",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw tip, L",
+      "name_ja": "C2スクリュー先端(左)",
+      "position": [
+        4.3,
+        649.31,
+        0.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_pedicle_R",
+      "bone": "C2",
+      "name_en": "C2 pedicle center, right",
+      "name_ja": "C2椎弓根中心(右)",
+      "position": [
+        11.65,
+        640.43,
+        -8.74
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.73
+      }
+    },
+    {
+      "id": "C2_screw_entry_R",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw entry, R",
+      "name_ja": "C2スクリュー刺入点(右)",
+      "position": [
+        17.86,
+        637.42,
+        -11.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_screw_tip_R",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw tip, R",
+      "name_ja": "C2スクリュー先端(右)",
+      "position": [
+        -6.15,
+        649.05,
+        -0.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_pedicle_L",
+      "bone": "C3",
+      "name_en": "C3 pedicle center, left",
+      "name_ja": "C3椎弓根中心(左)",
+      "position": [
+        18.6,
+        624.58,
+        -9.4
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 9.7
+      }
+    },
+    {
+      "id": "C3_screw_entry_L",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw entry, L",
+      "name_ja": "C3スクリュー刺入点(左)",
+      "position": [
+        24.22,
+        623.95,
+        -14.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_screw_tip_L",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw tip, L",
+      "name_ja": "C3スクリュー先端(左)",
+      "position": [
+        2.82,
+        626.37,
+        3.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_pedicle_R",
+      "bone": "C3",
+      "name_en": "C3 pedicle center, right",
+      "name_ja": "C3椎弓根中心(右)",
+      "position": [
+        -20.14,
+        624.58,
+        -9.4
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 9.69
+      }
+    },
+    {
+      "id": "C3_screw_entry_R",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw entry, R",
+      "name_ja": "C3スクリュー刺入点(右)",
+      "position": [
+        -26.03,
+        623.97,
+        -13.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_screw_tip_R",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw tip, R",
+      "name_ja": "C3スクリュー先端(右)",
+      "position": [
+        -3.17,
+        626.36,
+        3.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_pedicle_L",
+      "bone": "C4",
+      "name_en": "C4 pedicle center, left",
+      "name_ja": "C4椎弓根中心(左)",
+      "position": [
+        16.98,
+        610.3,
+        -7.95
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 11.98
+      }
+    },
+    {
+      "id": "C4_screw_entry_L",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw entry, L",
+      "name_ja": "C4スクリュー刺入点(左)",
+      "position": [
+        21.84,
+        610.15,
+        -12.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_screw_tip_L",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw tip, L",
+      "name_ja": "C4スクリュー先端(左)",
+      "position": [
+        3.87,
+        610.7,
+        5.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_pedicle_R",
+      "bone": "C4",
+      "name_en": "C4 pedicle center, right",
+      "name_ja": "C4椎弓根中心(右)",
+      "position": [
+        -18.48,
+        610.3,
+        -7.95
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 12.28
+      }
+    },
+    {
+      "id": "C4_screw_entry_R",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw entry, R",
+      "name_ja": "C4スクリュー刺入点(右)",
+      "position": [
+        -23.47,
+        610.16,
+        -12.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_screw_tip_R",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw tip, R",
+      "name_ja": "C4スクリュー先端(右)",
+      "position": [
+        -4.29,
+        610.7,
+        5.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_pedicle_L",
+      "bone": "C5",
+      "name_en": "C5 pedicle center, left",
+      "name_ja": "C5椎弓根中心(左)",
+      "position": [
+        16.7,
+        598.13,
+        -4.71
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.11
+      }
+    },
+    {
+      "id": "C5_screw_entry_L",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw entry, L",
+      "name_ja": "C5スクリュー刺入点(左)",
+      "position": [
+        22.61,
+        598.69,
+        -10.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_screw_tip_L",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw tip, L",
+      "name_ja": "C5スクリュー先端(左)",
+      "position": [
+        3.32,
+        596.86,
+        7.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_pedicle_R",
+      "bone": "C5",
+      "name_en": "C5 pedicle center, right",
+      "name_ja": "C5椎弓根中心(右)",
+      "position": [
+        -18.14,
+        598.13,
+        -4.71
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.54
+      }
+    },
+    {
+      "id": "C5_screw_entry_R",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw entry, R",
+      "name_ja": "C5スクリュー刺入点(右)",
+      "position": [
+        -24.27,
+        598.7,
+        -10.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_screw_tip_R",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw tip, R",
+      "name_ja": "C5スクリュー先端(右)",
+      "position": [
+        -4.62,
+        596.87,
+        7.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_pedicle_L",
+      "bone": "C6",
+      "name_en": "C6 pedicle center, left",
+      "name_ja": "C6椎弓根中心(左)",
+      "position": [
+        18.61,
+        582.89,
+        -4.56
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.23
+      }
+    },
+    {
+      "id": "C6_screw_entry_L",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw entry, L",
+      "name_ja": "C6スクリュー刺入点(左)",
+      "position": [
+        23.04,
+        583.75,
+        -8.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_screw_tip_L",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw tip, L",
+      "name_ja": "C6スクリュー先端(左)",
+      "position": [
+        17.94,
+        582.76,
+        -4.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_pedicle_R",
+      "bone": "C6",
+      "name_en": "C6 pedicle center, right",
+      "name_ja": "C6椎弓根中心(右)",
+      "position": [
+        -20.14,
+        582.89,
+        -4.56
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.94
+      }
+    },
+    {
+      "id": "C6_screw_entry_R",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw entry, R",
+      "name_ja": "C6スクリュー刺入点(右)",
+      "position": [
+        -24.63,
+        583.73,
+        -7.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_screw_tip_R",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw tip, R",
+      "name_ja": "C6スクリュー先端(右)",
+      "position": [
+        -19.99,
+        582.86,
+        -4.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_pedicle_L",
+      "bone": "C7",
+      "name_en": "C7 pedicle center, left",
+      "name_ja": "C7椎弓根中心(左)",
+      "position": [
+        20.47,
+        568.42,
+        -8.05
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.17
+      }
+    },
+    {
+      "id": "C7_screw_entry_L",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw entry, L",
+      "name_ja": "C7スクリュー刺入点(左)",
+      "position": [
+        23.65,
+        569.39,
+        -10.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_screw_tip_L",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw tip, L",
+      "name_ja": "C7スクリュー先端(左)",
+      "position": [
+        20.83,
+        568.52,
+        -8.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_pedicle_R",
+      "bone": "C7",
+      "name_en": "C7 pedicle center, right",
+      "name_ja": "C7椎弓根中心(右)",
+      "position": [
+        -21.85,
+        568.42,
+        -8.05
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.55
+      }
+    },
+    {
+      "id": "C7_screw_entry_R",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw entry, R",
+      "name_ja": "C7スクリュー刺入点(右)",
+      "position": [
+        -25.63,
+        569.38,
+        -10.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_screw_tip_R",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw tip, R",
+      "name_ja": "C7スクリュー先端(右)",
+      "position": [
+        -22.23,
+        568.51,
+        -8.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_pedicle_L",
+      "bone": "T1",
+      "name_en": "T1 pedicle center, left",
+      "name_ja": "T1椎弓根中心(左)",
+      "position": [
+        14.6,
+        552.42,
+        -12.92
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.5
+      }
+    },
+    {
+      "id": "T1_screw_entry_L",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw entry, L",
+      "name_ja": "T1スクリュー刺入点(左)",
+      "position": [
+        21.88,
+        556.1,
+        -21.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_screw_tip_L",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw tip, L",
+      "name_ja": "T1スクリュー先端(左)",
+      "position": [
+        2.53,
+        546.32,
+        0.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_pedicle_R",
+      "bone": "T1",
+      "name_en": "T1 pedicle center, right",
+      "name_ja": "T1椎弓根中心(右)",
+      "position": [
+        -16.09,
+        552.42,
+        -12.92
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.37
+      }
+    },
+    {
+      "id": "T1_screw_entry_R",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw entry, R",
+      "name_ja": "T1スクリュー刺入点(右)",
+      "position": [
+        -22.73,
+        555.9,
+        -20.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_screw_tip_R",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw tip, R",
+      "name_ja": "T1スクリュー先端(右)",
+      "position": [
+        -4.09,
+        546.14,
+        1.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_pedicle_L",
+      "bone": "T2",
+      "name_en": "T2 pedicle center, left",
+      "name_ja": "T2椎弓根中心(左)",
+      "position": [
+        11.04,
+        533.41,
+        -18.91
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.05
+      }
+    },
+    {
+      "id": "T2_screw_entry_L",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw entry, L",
+      "name_ja": "T2スクリュー刺入点(左)",
+      "position": [
+        17.0,
+        537.96,
+        -29.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_screw_tip_L",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw tip, L",
+      "name_ja": "T2スクリュー先端(左)",
+      "position": [
+        3.1,
+        527.33,
+        -4.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_pedicle_R",
+      "bone": "T2",
+      "name_en": "T2 pedicle center, right",
+      "name_ja": "T2椎弓根中心(右)",
+      "position": [
+        -12.61,
+        533.41,
+        -18.91
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.92
+      }
+    },
+    {
+      "id": "T2_screw_entry_R",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw entry, R",
+      "name_ja": "T2スクリュー刺入点(右)",
+      "position": [
+        -18.62,
+        537.76,
+        -28.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_screw_tip_R",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw tip, R",
+      "name_ja": "T2スクリュー先端(右)",
+      "position": [
+        -4.16,
+        527.29,
+        -4.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_pedicle_L",
+      "bone": "T3",
+      "name_en": "T3 pedicle center, left",
+      "name_ja": "T3椎弓根中心(左)",
+      "position": [
+        9.63,
+        510.75,
+        -28.16
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.99
+      }
+    },
+    {
+      "id": "T3_screw_entry_L",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw entry, L",
+      "name_ja": "T3スクリュー刺入点(左)",
+      "position": [
+        14.34,
+        515.16,
+        -39.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_screw_tip_L",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw tip, L",
+      "name_ja": "T3スクリュー先端(左)",
+      "position": [
+        2.66,
+        504.23,
+        -11.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_pedicle_R",
+      "bone": "T3",
+      "name_en": "T3 pedicle center, right",
+      "name_ja": "T3椎弓根中心(右)",
+      "position": [
+        -11.14,
+        510.75,
+        -28.16
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.94
+      }
+    },
+    {
+      "id": "T3_screw_entry_R",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw entry, R",
+      "name_ja": "T3スクリュー刺入点(右)",
+      "position": [
+        -16.72,
+        515.23,
+        -39.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_screw_tip_R",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw tip, R",
+      "name_ja": "T3スクリュー先端(右)",
+      "position": [
+        -3.06,
+        504.25,
+        -11.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_pedicle_L",
+      "bone": "T4",
+      "name_en": "T4 pedicle center, left",
+      "name_ja": "T4椎弓根中心(左)",
+      "position": [
+        8.77,
+        490.16,
+        -35.82
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.51
+      }
+    },
+    {
+      "id": "T4_screw_entry_L",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw entry, L",
+      "name_ja": "T4スクリュー刺入点(左)",
+      "position": [
+        13.61,
+        493.94,
+        -49.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_screw_tip_L",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw tip, L",
+      "name_ja": "T4スクリュー先端(左)",
+      "position": [
+        2.48,
+        485.25,
+        -18.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_pedicle_R",
+      "bone": "T4",
+      "name_en": "T4 pedicle center, right",
+      "name_ja": "T4椎弓根中心(右)",
+      "position": [
+        -10.31,
+        490.16,
+        -35.82
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.09
+      }
+    },
+    {
+      "id": "T4_screw_entry_R",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw entry, R",
+      "name_ja": "T4スクリュー刺入点(右)",
+      "position": [
+        -15.68,
+        494.05,
+        -49.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_screw_tip_R",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw tip, R",
+      "name_ja": "T4スクリュー先端(右)",
+      "position": [
+        -3.54,
+        485.25,
+        -18.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_pedicle_L",
+      "bone": "T5",
+      "name_en": "T5 pedicle center, left",
+      "name_ja": "T5椎弓根中心(左)",
+      "position": [
+        9.03,
+        464.08,
+        -41.11
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.37
+      }
+    },
+    {
+      "id": "T5_screw_entry_L",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw entry, L",
+      "name_ja": "T5スクリュー刺入点(左)",
+      "position": [
+        10.79,
+        464.88,
+        -45.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_screw_tip_L",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw tip, L",
+      "name_ja": "T5スクリュー先端(左)",
+      "position": [
+        1.73,
+        460.76,
+        -20.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_pedicle_R",
+      "bone": "T5",
+      "name_en": "T5 pedicle center, right",
+      "name_ja": "T5椎弓根中心(右)",
+      "position": [
+        -10.59,
+        464.08,
+        -41.11
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.45
+      }
+    },
+    {
+      "id": "T5_screw_entry_R",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw entry, R",
+      "name_ja": "T5スクリュー刺入点(右)",
+      "position": [
+        -12.3,
+        464.88,
+        -45.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_screw_tip_R",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw tip, R",
+      "name_ja": "T5スクリュー先端(右)",
+      "position": [
+        -3.5,
+        460.76,
+        -20.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_pedicle_L",
+      "bone": "T6",
+      "name_en": "T6 pedicle center, left",
+      "name_ja": "T6椎弓根中心(左)",
+      "position": [
+        8.47,
+        438.47,
+        -43.74
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 7.42
+      }
+    },
+    {
+      "id": "T6_screw_entry_L",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw entry, L",
+      "name_ja": "T6スクリュー刺入点(左)",
+      "position": [
+        13.7,
+        439.62,
+        -59.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_screw_tip_L",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw tip, L",
+      "name_ja": "T6スクリュー先端(左)",
+      "position": [
+        1.73,
+        436.98,
+        -23.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_pedicle_R",
+      "bone": "T6",
+      "name_en": "T6 pedicle center, right",
+      "name_ja": "T6椎弓根中心(右)",
+      "position": [
+        -10.04,
+        438.47,
+        -43.74
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 7.58
+      }
+    },
+    {
+      "id": "T6_screw_entry_R",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw entry, R",
+      "name_ja": "T6スクリュー刺入点(右)",
+      "position": [
+        -14.69,
+        439.6,
+        -59.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_screw_tip_R",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw tip, R",
+      "name_ja": "T6スクリュー先端(右)",
+      "position": [
+        -3.95,
+        436.98,
+        -23.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_pedicle_L",
+      "bone": "T7",
+      "name_en": "T7 pedicle center, left",
+      "name_ja": "T7椎弓根中心(左)",
+      "position": [
+        9.85,
+        411.44,
+        -45.35
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.66
+      }
+    },
+    {
+      "id": "T7_screw_entry_L",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw entry, L",
+      "name_ja": "T7スクリュー刺入点(左)",
+      "position": [
+        14.33,
+        410.67,
+        -60.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_screw_tip_L",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw tip, L",
+      "name_ja": "T7スクリュー先端(左)",
+      "position": [
+        3.45,
+        412.54,
+        -23.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_pedicle_R",
+      "bone": "T7",
+      "name_en": "T7 pedicle center, right",
+      "name_ja": "T7椎弓根中心(右)",
+      "position": [
+        -11.54,
+        411.44,
+        -45.35
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.82
+      }
+    },
+    {
+      "id": "T7_screw_entry_R",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw entry, R",
+      "name_ja": "T7スクリュー刺入点(右)",
+      "position": [
+        -17.27,
+        410.69,
+        -60.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_screw_tip_R",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw tip, R",
+      "name_ja": "T7スクリュー先端(右)",
+      "position": [
+        -3.11,
+        412.55,
+        -23.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_pedicle_L",
+      "bone": "T8",
+      "name_en": "T8 pedicle center, left",
+      "name_ja": "T8椎弓根中心(左)",
+      "position": [
+        10.09,
+        382.94,
+        -43.25
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.83
+      }
+    },
+    {
+      "id": "T8_screw_entry_L",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw entry, L",
+      "name_ja": "T8スクリュー刺入点(左)",
+      "position": [
+        15.08,
+        380.69,
+        -59.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_screw_tip_L",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw tip, L",
+      "name_ja": "T8スクリュー先端(左)",
+      "position": [
+        2.63,
+        386.31,
+        -19.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_pedicle_R",
+      "bone": "T8",
+      "name_en": "T8 pedicle center, right",
+      "name_ja": "T8椎弓根中心(右)",
+      "position": [
+        -11.73,
+        382.94,
+        -43.25
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.62
+      }
+    },
+    {
+      "id": "T8_screw_entry_R",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw entry, R",
+      "name_ja": "T8スクリュー刺入点(右)",
+      "position": [
+        -16.85,
+        380.71,
+        -58.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_screw_tip_R",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw tip, R",
+      "name_ja": "T8スクリュー先端(右)",
+      "position": [
+        -3.96,
+        386.32,
+        -19.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_pedicle_L",
+      "bone": "T9",
+      "name_en": "T9 pedicle center, left",
+      "name_ja": "T9椎弓根中心(左)",
+      "position": [
+        11.09,
+        357.42,
+        -39.97
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.47
+      }
+    },
+    {
+      "id": "T9_screw_entry_L",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw entry, L",
+      "name_ja": "T9スクリュー刺入点(左)",
+      "position": [
+        16.34,
+        353.9,
+        -56.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_screw_tip_L",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw tip, L",
+      "name_ja": "T9スクリュー先端(左)",
+      "position": [
+        3.05,
+        362.81,
+        -15.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_pedicle_R",
+      "bone": "T9",
+      "name_en": "T9 pedicle center, right",
+      "name_ja": "T9椎弓根中心(右)",
+      "position": [
+        -12.62,
+        357.42,
+        -39.97
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.56
+      }
+    },
+    {
+      "id": "T9_screw_entry_R",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw entry, R",
+      "name_ja": "T9スクリュー刺入点(右)",
+      "position": [
+        -18.35,
+        353.86,
+        -56.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_screw_tip_R",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw tip, R",
+      "name_ja": "T9スクリュー先端(右)",
+      "position": [
+        -3.96,
+        362.8,
+        -15.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_pedicle_L",
+      "bone": "T10",
+      "name_en": "T10 pedicle center, left",
+      "name_ja": "T10椎弓根中心(左)",
+      "position": [
+        10.39,
+        329.81,
+        -34.53
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.38
+      }
+    },
+    {
+      "id": "T10_screw_entry_L",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw entry, L",
+      "name_ja": "T10スクリュー刺入点(左)",
+      "position": [
+        15.15,
+        325.84,
+        -49.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_screw_tip_L",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw tip, L",
+      "name_ja": "T10スクリュー先端(左)",
+      "position": [
+        2.5,
+        336.39,
+        -9.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_pedicle_R",
+      "bone": "T10",
+      "name_en": "T10 pedicle center, right",
+      "name_ja": "T10椎弓根中心(右)",
+      "position": [
+        -11.74,
+        329.81,
+        -34.53
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.35
+      }
+    },
+    {
+      "id": "T10_screw_entry_R",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw entry, R",
+      "name_ja": "T10スクリュー刺入点(右)",
+      "position": [
+        -16.1,
+        325.9,
+        -49.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_screw_tip_R",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw tip, R",
+      "name_ja": "T10スクリュー先端(右)",
+      "position": [
+        -4.39,
+        336.38,
+        -9.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_pedicle_L",
+      "bone": "T11",
+      "name_en": "T11 pedicle center, left",
+      "name_ja": "T11椎弓根中心(左)",
+      "position": [
+        11.58,
+        301.74,
+        -26.53
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 7.83
+      }
+    },
+    {
+      "id": "T11_screw_entry_L",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw entry, L",
+      "name_ja": "T11スクリュー刺入点(左)",
+      "position": [
+        16.87,
+        297.35,
+        -43.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_screw_tip_L",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw tip, L",
+      "name_ja": "T11スクリュー先端(左)",
+      "position": [
+        4.03,
+        308.0,
+        -1.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_pedicle_R",
+      "bone": "T11",
+      "name_en": "T11 pedicle center, right",
+      "name_ja": "T11椎弓根中心(右)",
+      "position": [
+        -13.17,
+        301.74,
+        -26.53
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 7.72
+      }
+    },
+    {
+      "id": "T11_screw_entry_R",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw entry, R",
+      "name_ja": "T11スクリュー刺入点(右)",
+      "position": [
+        -19.57,
+        297.45,
+        -43.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_screw_tip_R",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw tip, R",
+      "name_ja": "T11スクリュー先端(右)",
+      "position": [
+        -3.78,
+        308.02,
+        -1.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_pedicle_L",
+      "bone": "T12",
+      "name_en": "T12 pedicle center, left",
+      "name_ja": "T12椎弓根中心(左)",
+      "position": [
+        13.08,
+        269.78,
+        -16.25
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 7.19
+      }
+    },
+    {
+      "id": "T12_screw_entry_L",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw entry, L",
+      "name_ja": "T12スクリュー刺入点(左)",
+      "position": [
+        16.36,
+        268.04,
+        -23.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_screw_tip_L",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw tip, L",
+      "name_ja": "T12スクリュー先端(左)",
+      "position": [
+        1.37,
+        275.99,
+        10.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_pedicle_R",
+      "bone": "T12",
+      "name_en": "T12 pedicle center, right",
+      "name_ja": "T12椎弓根中心(右)",
+      "position": [
+        -14.63,
+        268.81,
+        -16.02
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 4.36
+      }
+    },
+    {
+      "id": "T12_screw_entry_R",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw entry, R",
+      "name_ja": "T12スクリュー刺入点(右)",
+      "position": [
+        -16.97,
+        267.21,
+        -22.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_screw_tip_R",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw tip, R",
+      "name_ja": "T12スクリュー先端(右)",
+      "position": [
+        -5.53,
+        275.03,
+        10.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_pedicle_L",
+      "bone": "L1",
+      "name_en": "L1 pedicle center, left",
+      "name_ja": "L1椎弓根中心(左)",
+      "position": [
+        11.44,
+        242.06,
+        -7.98
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.42
+      }
+    },
+    {
+      "id": "L1_screw_entry_L",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw entry, L",
+      "name_ja": "L1スクリュー刺入点(左)",
+      "position": [
+        17.4,
+        237.92,
+        -25.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_screw_tip_L",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw tip, L",
+      "name_ja": "L1スクリュー先端(左)",
+      "position": [
+        3.45,
+        247.62,
+        15.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_pedicle_R",
+      "bone": "L1",
+      "name_en": "L1 pedicle center, right",
+      "name_ja": "L1椎弓根中心(右)",
+      "position": [
+        -13.24,
+        242.06,
+        -7.98
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.34
+      }
+    },
+    {
+      "id": "L1_screw_entry_R",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw entry, R",
+      "name_ja": "L1スクリュー刺入点(右)",
+      "position": [
+        -19.35,
+        237.92,
+        -25.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_screw_tip_R",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw tip, R",
+      "name_ja": "L1スクリュー先端(右)",
+      "position": [
+        -5.04,
+        247.63,
+        16.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_pedicle_L",
+      "bone": "L2",
+      "name_en": "L2 pedicle center, left",
+      "name_ja": "L2椎弓根中心(左)",
+      "position": [
+        12.36,
+        213.59,
+        -2.24
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.33
+      }
+    },
+    {
+      "id": "L2_screw_entry_L",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw entry, L",
+      "name_ja": "L2スクリュー刺入点(左)",
+      "position": [
+        19.36,
+        211.87,
+        -19.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_screw_tip_L",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw tip, L",
+      "name_ja": "L2スクリュー先端(左)",
+      "position": [
+        2.39,
+        216.04,
+        21.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_pedicle_R",
+      "bone": "L2",
+      "name_en": "L2 pedicle center, right",
+      "name_ja": "L2椎弓根中心(右)",
+      "position": [
+        -14.1,
+        213.59,
+        -2.24
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.35
+      }
+    },
+    {
+      "id": "L2_screw_entry_R",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw entry, R",
+      "name_ja": "L2スクリュー刺入点(右)",
+      "position": [
+        -19.42,
+        211.95,
+        -18.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_screw_tip_R",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw tip, R",
+      "name_ja": "L2スクリュー先端(右)",
+      "position": [
+        -6.23,
+        216.02,
+        21.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_pedicle_L",
+      "bone": "L3",
+      "name_en": "L3 pedicle center, left",
+      "name_ja": "L3椎弓根中心(左)",
+      "position": [
+        15.01,
+        184.03,
+        -2.03
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.51
+      }
+    },
+    {
+      "id": "L3_screw_entry_L",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw entry, L",
+      "name_ja": "L3スクリュー刺入点(左)",
+      "position": [
+        21.9,
+        185.94,
+        -16.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_screw_tip_L",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw tip, L",
+      "name_ja": "L3スクリュー先端(左)",
+      "position": [
+        2.66,
+        180.61,
+        24.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_pedicle_R",
+      "bone": "L3",
+      "name_en": "L3 pedicle center, right",
+      "name_ja": "L3椎弓根中心(右)",
+      "position": [
+        -16.67,
+        184.03,
+        -2.03
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.72
+      }
+    },
+    {
+      "id": "L3_screw_entry_R",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw entry, R",
+      "name_ja": "L3スクリュー刺入点(右)",
+      "position": [
+        -23.11,
+        186.04,
+        -17.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_screw_tip_R",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw tip, R",
+      "name_ja": "L3スクリュー先端(右)",
+      "position": [
+        -5.75,
+        180.62,
+        24.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_pedicle_L",
+      "bone": "L4",
+      "name_en": "L4 pedicle center, left",
+      "name_ja": "L4椎弓根中心(左)",
+      "position": [
+        17.32,
+        156.75,
+        -8.43
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 2.75
+      }
+    },
+    {
+      "id": "L4_screw_entry_L",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw entry, L",
+      "name_ja": "L4スクリュー刺入点(左)",
+      "position": [
+        24.0,
+        161.12,
+        -22.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_screw_tip_L",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw tip, L",
+      "name_ja": "L4スクリュー先端(左)",
+      "position": [
+        4.64,
+        148.45,
+        18.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_pedicle_R",
+      "bone": "L4",
+      "name_en": "L4 pedicle center, right",
+      "name_ja": "L4椎弓根中心(右)",
+      "position": [
+        -18.86,
+        156.75,
+        -8.43
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 3.09
+      }
+    },
+    {
+      "id": "L4_screw_entry_R",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw entry, R",
+      "name_ja": "L4スクリュー刺入点(右)",
+      "position": [
+        -26.02,
+        160.82,
+        -21.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_screw_tip_R",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw tip, R",
+      "name_ja": "L4スクリュー先端(右)",
+      "position": [
+        -4.21,
+        148.44,
+        18.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_pedicle_L",
+      "bone": "L5",
+      "name_en": "L5 pedicle center, left",
+      "name_ja": "L5椎弓根中心(左)",
+      "position": [
+        22.89,
+        126.42,
+        -21.84
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 6.42
+      }
+    },
+    {
+      "id": "L5_screw_entry_L",
+      "bone": "L5",
+      "name_en": "L5 pedicle screw entry, L",
+      "name_ja": "L5スクリュー刺入点(左)",
+      "position": [
+        28.67,
+        129.15,
+        -30.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_screw_tip_L",
+      "bone": "L5",
+      "name_en": "L5 pedicle screw tip, L",
+      "name_ja": "L5スクリュー先端(左)",
+      "position": [
+        3.16,
+        117.12,
+        7.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_pedicle_R",
+      "bone": "L5",
+      "name_en": "L5 pedicle center, right",
+      "name_ja": "L5椎弓根中心(右)",
+      "position": [
+        -24.45,
+        126.42,
+        -21.84
+      ],
+      "method": "auto",
+      "meta": {
+        "width": 5.85
+      }
+    },
+    {
+      "id": "L5_screw_entry_R",
+      "bone": "L5",
+      "name_en": "L5 pedicle screw entry, R",
+      "name_ja": "L5スクリュー刺入点(右)",
+      "position": [
+        -29.85,
+        129.23,
+        -30.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_screw_tip_R",
+      "bone": "L5",
+      "name_en": "L5 pedicle screw tip, R",
+      "name_ja": "L5スクリュー先端(右)",
+      "position": [
+        -6.5,
+        117.08,
+        7.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_lateral_mass_L",
+      "bone": "C3",
+      "name_en": "C3 lateral mass screw entry (Magerl), L",
+      "name_ja": "C3外側塊スクリュー刺入点(左)",
+      "position": [
+        10.71,
+        620.36,
+        -19.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_lms_tip_L",
+      "bone": "C3",
+      "name_en": "C3 lateral mass screw tip, L",
+      "name_ja": "C3外側塊スクリュー先端(左)",
+      "position": [
+        15.42,
+        630.1,
+        -11.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_lateral_mass_R",
+      "bone": "C3",
+      "name_en": "C3 lateral mass screw entry (Magerl), R",
+      "name_ja": "C3外側塊スクリュー刺入点(右)",
+      "position": [
+        -11.09,
+        623.24,
+        -19.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_lms_tip_R",
+      "bone": "C3",
+      "name_en": "C3 lateral mass screw tip, R",
+      "name_ja": "C3外側塊スクリュー先端(右)",
+      "position": [
+        -15.8,
+        632.98,
+        -10.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_lateral_mass_R",
+      "bone": "C4",
+      "name_en": "C4 lateral mass screw entry (Magerl), R",
+      "name_ja": "C4外側塊スクリュー刺入点(右)",
+      "position": [
+        -10.58,
+        601.65,
+        -18.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_lms_tip_R",
+      "bone": "C4",
+      "name_en": "C4 lateral mass screw tip, R",
+      "name_ja": "C4外側塊スクリュー先端(右)",
+      "position": [
+        -15.29,
+        610.43,
+        -8.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_lateral_mass_L",
+      "bone": "C4",
+      "name_en": "C4 lateral mass screw entry (Magerl), L (mirrored)",
+      "name_ja": "C4外側塊スクリュー刺入点(左)",
+      "position": [
+        10.24,
+        601.65,
+        -18.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_lms_tip_L",
+      "bone": "C4",
+      "name_en": "C4 lateral mass screw tip, L (mirrored)",
+      "name_ja": "C4外側塊スクリュー先端(左)",
+      "position": [
+        14.95,
+        610.43,
+        -8.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_lateral_mass_L",
+      "bone": "C5",
+      "name_en": "C5 lateral mass screw entry (Magerl), L",
+      "name_ja": "C5外側塊スクリュー刺入点(左)",
+      "position": [
+        15.43,
+        594.12,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_lms_tip_L",
+      "bone": "C5",
+      "name_en": "C5 lateral mass screw tip, L",
+      "name_ja": "C5外側塊スクリュー先端(左)",
+      "position": [
+        20.14,
+        601.49,
+        -4.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_lateral_mass_R",
+      "bone": "C5",
+      "name_en": "C5 lateral mass screw entry (Magerl), R",
+      "name_ja": "C5外側塊スクリュー刺入点(右)",
+      "position": [
+        -16.07,
+        595.04,
+        -14.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_lms_tip_R",
+      "bone": "C5",
+      "name_en": "C5 lateral mass screw tip, R",
+      "name_ja": "C5外側塊スクリュー先端(右)",
+      "position": [
+        -20.78,
+        602.42,
+        -4.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_lateral_mass_L",
+      "bone": "C6",
+      "name_en": "C6 lateral mass screw entry (Magerl), L",
+      "name_ja": "C6外側塊スクリュー刺入点(左)",
+      "position": [
+        16.46,
+        577.81,
+        -16.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_lms_tip_L",
+      "bone": "C6",
+      "name_en": "C6 lateral mass screw tip, L",
+      "name_ja": "C6外側塊スクリュー先端(左)",
+      "position": [
+        21.17,
+        583.61,
+        -4.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_lateral_mass_R",
+      "bone": "C6",
+      "name_en": "C6 lateral mass screw entry (Magerl), R",
+      "name_ja": "C6外側塊スクリュー刺入点(右)",
+      "position": [
+        -16.76,
+        577.76,
+        -16.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_lms_tip_R",
+      "bone": "C6",
+      "name_en": "C6 lateral mass screw tip, R",
+      "name_ja": "C6外側塊スクリュー先端(右)",
+      "position": [
+        -21.46,
+        583.56,
+        -4.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_screw_entry_L",
+      "bone": "sacrum",
+      "name_en": "S1 pedicle screw entry, L",
+      "name_ja": "S1スクリュー刺入点(左)",
+      "position": [
+        18.97,
+        99.33,
+        -35.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_screw_tip_L",
+      "bone": "sacrum",
+      "name_en": "S1 pedicle screw tip, L",
+      "name_ja": "S1スクリュー先端(左)",
+      "position": [
+        3.25,
+        80.01,
+        -7.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S2AI_entry_L",
+      "bone": "sacrum",
+      "name_en": "S2-alar-iliac screw entry, L",
+      "name_ja": "S2AIスクリュー刺入点(左)",
+      "position": [
+        20.17,
+        49.76,
+        -69.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S2AI_tip_L",
+      "bone": "hip_L",
+      "name_en": "S2-alar-iliac screw tip, L",
+      "name_ja": "S2AIスクリュー先端(左)",
+      "position": [
+        80.33,
+        58.83,
+        -2.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_screw_entry_L",
+      "bone": "hip_L",
+      "name_en": "Iliac screw entry, L",
+      "name_ja": "腸骨スクリュー刺入点(左)",
+      "position": [
+        49.87,
+        85.19,
+        -71.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_screw_tip_L",
+      "bone": "hip_L",
+      "name_en": "Iliac screw tip, L",
+      "name_ja": "腸骨スクリュー先端(左)",
+      "position": [
+        94.97,
+        73.21,
+        -0.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_screw_entry_R",
+      "bone": "sacrum",
+      "name_en": "S1 pedicle screw entry, R",
+      "name_ja": "S1スクリュー刺入点(右)",
+      "position": [
+        -20.56,
+        99.43,
+        -35.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S1_screw_tip_R",
+      "bone": "sacrum",
+      "name_en": "S1 pedicle screw tip, R",
+      "name_ja": "S1スクリュー先端(右)",
+      "position": [
+        -4.75,
+        80.01,
+        -7.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S2AI_entry_R",
+      "bone": "sacrum",
+      "name_en": "S2-alar-iliac screw entry, R",
+      "name_ja": "S2AIスクリュー刺入点(右)",
+      "position": [
+        -22.63,
+        50.38,
+        -69.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S2AI_tip_R",
+      "bone": "hip_R",
+      "name_en": "S2-alar-iliac screw tip, R",
+      "name_ja": "S2AIスクリュー先端(右)",
+      "position": [
+        -82.31,
+        59.66,
+        -2.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_screw_entry_R",
+      "bone": "hip_R",
+      "name_en": "Iliac screw entry, R",
+      "name_ja": "腸骨スクリュー刺入点(右)",
+      "position": [
+        -48.69,
+        85.09,
+        -71.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_screw_tip_R",
+      "bone": "hip_R",
+      "name_en": "Iliac screw tip, R",
+      "name_ja": "腸骨スクリュー先端(右)",
+      "position": [
+        -94.85,
+        73.97,
+        -1.29
+      ],
+      "method": "auto"
+    }
+  ],
+  "joints": [
+    {
+      "id": "C1",
+      "upper": "C1",
+      "lower": "C2",
+      "pivot": [
+        -1.01,
+        654.93,
+        -0.23
+      ]
+    },
+    {
+      "id": "C2",
+      "upper": "C2",
+      "lower": "C3",
+      "pivot": [
+        -0.54,
+        633.88,
+        0.22
+      ]
+    },
+    {
+      "id": "C3",
+      "upper": "C3",
+      "lower": "C4",
+      "pivot": [
+        -0.12,
+        617.95,
+        2.36
+      ]
+    },
+    {
+      "id": "C4",
+      "upper": "C4",
+      "lower": "C5",
+      "pivot": [
+        -0.36,
+        602.02,
+        4.06
+      ]
+    },
+    {
+      "id": "C5",
+      "upper": "C5",
+      "lower": "C6",
+      "pivot": [
+        -0.55,
+        585.88,
+        5.07
+      ]
+    },
+    {
+      "id": "C6",
+      "upper": "C6",
+      "lower": "C7",
+      "pivot": [
+        0.24,
+        570.85,
+        3.66
+      ]
+    },
+    {
+      "id": "C7",
+      "upper": "C7",
+      "lower": "T1",
+      "pivot": [
+        0.03,
+        554.78,
+        -0.09
+      ]
+    },
+    {
+      "id": "T1",
+      "upper": "T1",
+      "lower": "T2",
+      "pivot": [
+        -0.74,
+        536.89,
+        -4.94
+      ]
+    },
+    {
+      "id": "T2",
+      "upper": "T2",
+      "lower": "T3",
+      "pivot": [
+        -0.32,
+        516.41,
+        -11.31
+      ]
+    },
+    {
+      "id": "T3",
+      "upper": "T3",
+      "lower": "T4",
+      "pivot": [
+        -0.31,
+        494.84,
+        -18.87
+      ]
+    },
+    {
+      "id": "T4",
+      "upper": "T4",
+      "lower": "T5",
+      "pivot": [
+        -0.69,
+        472.28,
+        -24.3
+      ]
+    },
+    {
+      "id": "T5",
+      "upper": "T5",
+      "lower": "T6",
+      "pivot": [
+        -1.03,
+        447.62,
+        -26.97
+      ]
+    },
+    {
+      "id": "T6",
+      "upper": "T6",
+      "lower": "T7",
+      "pivot": [
+        -0.44,
+        422.69,
+        -27.99
+      ]
+    },
+    {
+      "id": "T7",
+      "upper": "T7",
+      "lower": "T8",
+      "pivot": [
+        -0.19,
+        395.89,
+        -26.02
+      ]
+    },
+    {
+      "id": "T8",
+      "upper": "T8",
+      "lower": "T9",
+      "pivot": [
+        -0.53,
+        370.02,
+        -22.0
+      ]
+    },
+    {
+      "id": "T9",
+      "upper": "T9",
+      "lower": "T10",
+      "pivot": [
+        -0.69,
+        343.41,
+        -16.94
+      ]
+    },
+    {
+      "id": "T10",
+      "upper": "T10",
+      "lower": "T11",
+      "pivot": [
+        -0.37,
+        315.88,
+        -9.58
+      ]
+    },
+    {
+      "id": "T11",
+      "upper": "T11",
+      "lower": "T12",
+      "pivot": [
+        -0.96,
+        288.57,
+        -1.0
+      ]
+    },
+    {
+      "id": "T12",
+      "upper": "T12",
+      "lower": "L1",
+      "pivot": [
+        -1.47,
+        259.31,
+        7.83
+      ]
+    },
+    {
+      "id": "L1",
+      "upper": "L1",
+      "lower": "L2",
+      "pivot": [
+        -1.41,
+        228.96,
+        15.49
+      ]
+    },
+    {
+      "id": "L2",
+      "upper": "L2",
+      "lower": "L3",
+      "pivot": [
+        -1.8,
+        195.56,
+        18.98
+      ]
+    },
+    {
+      "id": "L3",
+      "upper": "L3",
+      "lower": "L4",
+      "pivot": [
+        -0.64,
+        162.2,
+        15.34
+      ]
+    },
+    {
+      "id": "L4",
+      "upper": "L4",
+      "lower": "L5",
+      "pivot": [
+        -0.74,
+        130.46,
+        4.81
+      ]
+    },
+    {
+      "id": "L5",
+      "upper": "L5",
+      "lower": "sacrum",
+      "pivot": [
+        -1.26,
+        97.23,
+        -7.84
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "bone-atlas",
+  "version": "0.1.0",
+  "description": "3D bone models with anatomical landmarks, spinopelvic measurements, and a three.js viewer for teaching spine disease and surgery",
+  "keywords": [
+    "anatomy",
+    "spine",
+    "pelvis",
+    "three.js",
+    "landmarks",
+    "sagittal-alignment",
+    "spine-surgery",
+    "medical-education",
+    "bodyparts3d"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./three": "./src/three/index.ts",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./three": {
+        "types": "./dist/three/index.d.ts",
+        "default": "./dist/three/index.js"
+      },
+      "./standalone": {
+        "types": "./dist/standalone.d.ts",
+        "default": "./dist/bone-atlas.standalone.js"
+      },
+      "./assets/*": "./assets/*",
+      "./package.json": "./package.json"
+    },
+    "types": "./dist/index.d.ts",
+    "main": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/copy-assets.mjs && node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "three": "~0.187.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

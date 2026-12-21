@@ -1,0 +1,1179 @@
+import { vertebraRange } from "./anatomy";
+import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
+import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, type Pose } from "./pose";
+import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec } from "./scene";
+
+/*
+ * 教材用の疾患・術式シナリオ集。各シナリオは「前 (before)」と「後 (after)」の 2 つの状態を持ち、
+ * AtlasViewer.animateScene(before, after) で間を動かして見せる。
+ * 疾患は 正常 → 病態、術式は 術前 → 術後。
+ *
+ * 形は教育用の模式であり、実際の症例の計測・診断・手術計画には使えない。
+ */
+
+export type ScenarioCategory = "normal" | "disease" | "surgery";
+export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis";
+export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
+
+export interface Scenario {
+  id: string;
+  category: ScenarioCategory;
+  region: ScenarioRegion;
+  name_ja: string;
+  name_en: string;
+  /** 1–2 文の説明 */
+  summary: string;
+  /** 教えるときの要点 */
+  points: string[];
+  /** 読み込む骨のグループ */
+  groups: string[];
+  /** カメラを合わせる骨 (省略時は表示中のすべて) */
+  focus?: string[];
+  /** groups のうち隠す骨 */
+  hidden?: string[];
+  /** 水平断で見る: このランドマークの高さ (+offset mm) より上を切り取る */
+  section?: { landmark: string; offset?: number };
+  view: ScenarioView;
+  /** 表に出す計測 */
+  measures: MeasureDef[];
+  before: SceneSpec;
+  after: SceneSpec;
+  beforeLabel: string;
+  afterLabel: string;
+}
+
+// ------------------------------------------------------------ 部品
+
+const ALL = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
+const LUMBAR = ["pelvis", "lumbar"];
+const TL = ["thoracic", "lumbar", "pelvis"];
+const CERVICAL = ["cervical", "thoracic"];
+
+const m = (...ids: string[]) => ids.map((id) => MEASURE_BY_ID[id]);
+const L = levelMeasures;
+
+/** 両側スクリュー + 両側ロッド */
+function fusion(bones: string[], opts: { pelvis?: boolean; rod?: number } = {}): ImplantSpec[] {
+  const screws = bilateralScrews(bones);
+  if (opts.pelvis) screws.push(...bilateralScrews(["sacrum"]), ...bilateralScrews(["sacrum"], "S2AI"));
+  return [...screws, ...bilateralRods(opts.rod)];
+}
+
+/** 頸椎後方固定: C2 椎弓根、C3–C6 外側塊、C7 椎弓根 */
+function cervicalFusion(from: string, to: string): ImplantSpec[] {
+  const bones = vertebraRange(from, to);
+  return [
+    ...bones.flatMap((b) =>
+      (["L", "R"] as const).map((side): ImplantSpec => ({ kind: "screw", bone: b, side, technique: ["C3", "C4", "C5", "C6"].includes(b) ? "lateralMass" : "pedicle" })),
+    ),
+    ...bilateralRods(3.5),
+  ];
+}
+
+const both = (bone: string, kind: CutSpec["kind"], part?: CutSpec["part"]): CutSpec[] => [
+  { bone, kind, side: "L", part },
+  { bone, kind, side: "R", part },
+];
+
+// ------------------------------------------------------------ 病態 (術式の「前」にも使う)
+
+const DEGEN_SPONDY: SceneSpec = {
+  pose: mergePoses(spondylolisthesis("L4", 20), discHeight("L4", -0.45)),
+  soft: { degenerated: ["L4"], flavum: [{ joint: "L4", thickness: 5 }], cordCompression: { L4: 0.55 } },
+};
+
+const ISTHMIC: SceneSpec = {
+  pose: mergePoses(spondylolisthesis("L5", 35), discHeight("L5", -0.55), { joints: { L5: { flexion: 6 } } }),
+  cuts: [{ bone: "L5", kind: "parsDefect" }],
+  soft: { degenerated: ["L5"], cordCompression: { L5: 0.8 } },
+};
+
+const LDH_L45: SceneSpec = {
+  soft: { degenerated: ["L4"], hernias: [{ joint: "L4", location: "paracentral", side: "L", size: 9 }] },
+  pose: discHeight("L4", -0.2),
+};
+
+const LSS: SceneSpec = {
+  pose: discHeight(["L3", "L4"], -0.35),
+  soft: {
+    degenerated: ["L3", "L4"],
+    flavum: [
+      { joint: "L3", thickness: 4.5 },
+      { joint: "L4", thickness: 5.5 },
+    ],
+    cordCompression: { L3: 0.7, L4: 0.5 },
+  },
+};
+
+const CDH_C56: SceneSpec = {
+  pose: discHeight("C5", -0.35),
+  soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "paracentral", side: "L", size: 6 }], cordCompression: { C5: 0.7, C6: 0.85 } },
+};
+
+const CSM: SceneSpec = {
+  pose: mergePoses(discHeight(["C4", "C5", "C6"], -0.35), changeLordosis(-6, "C2", "C7")),
+  soft: {
+    degenerated: ["C4", "C5", "C6"],
+    hernias: [
+      { joint: "C4", location: "central", size: 5 },
+      { joint: "C5", location: "central", size: 6 },
+    ],
+    flavum: [
+      { joint: "C4", thickness: 3 },
+      { joint: "C5", thickness: 3 },
+    ],
+    cordCompression: { C4: 0.75, C5: 0.6, C6: 0.75 },
+  },
+};
+
+const opll = (type: "continuous" | "segmental" | "mixed" | "circumscribed", from = "C2", to = "C6"): SceneSpec => ({
+  soft: {
+    opll: { from, to, type, thickness: type === "circumscribed" ? 5 : 6 },
+    cordCompression: type === "circumscribed" ? { C4: 0.6 } : type === "segmental" ? { C3: 0.8, C4: 0.75, C5: 0.75 } : { C3: 0.7, C4: 0.55, C5: 0.6 },
+  },
+  ghost: vertebraRange("C2", "C7"),
+});
+
+const FLATBACK_POSE: Pose = mergePoses(changeLordosis(-28), discHeight(["L2", "L3", "L4", "L5"], -0.4), { pelvicTilt: -14 });
+const FLATBACK: SceneSpec = {
+  pose: FLATBACK_POSE,
+  soft: { degenerated: ["L2", "L3", "L4", "L5"] },
+  overlays: ["sva", "pelvic"],
+};
+
+const SCHEUERMANN: SceneSpec = {
+  pose: changeKyphosis(14, "T5", "T12"),
+  morphs: ["T7", "T8", "T9"].map((bone) => ({ bone, kind: "wedge" as const, amount: 0.25 })),
+  overlays: ["kyphosis"],
+};
+
+const AIS_LENKE1: Pose = scoliosis([{ upper: "T5", lower: "T12", cobb: 50, convex: "R" }], { thoracicHypokyphosis: 12 });
+
+const OVF_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "wedge", amount: 0.45 }], tint: { L1: "#f2b8a0" } };
+const BURST_L1: SceneSpec = {
+  morphs: [{ bone: "L1", kind: "burst", amount: 0.4, retropulsion: 6 }],
+  soft: { cordCompression: { L1: 0.5 } },
+  tint: { L1: "#f2b8a0" },
+};
+
+const OYL: SceneSpec = {
+  soft: { flavum: [{ joint: "T10", thickness: 6, ossified: true }], cordCompression: { T10: 0.55, T11: 0.75 } },
+  ghost: ["T10", "T11"],
+};
+
+const RIGID_KYPHOSIS: SceneSpec = {
+  pose: { joints: { T11: { flexion: 14 }, T12: { flexion: 12 } } },
+  morphs: [{ bone: "T12", kind: "wedge", amount: 0.6 }],
+  overlays: ["sva"],
+};
+
+// ------------------------------------------------------------ シナリオ
+
+export const SCENARIOS: Scenario[] = [
+  // ======================================================== 正常・バイオメカニクス
+  {
+    id: "pelvic-tilt",
+    category: "normal",
+    region: "pelvis",
+    name_ja: "骨盤の後傾と PI = PT + SS",
+    name_en: "Pelvic retroversion",
+    summary: "骨盤が股関節軸まわりに後傾すると PT が増え SS が減る。PI は骨盤の形で決まるので変わらない。",
+    points: ["PI = PT + SS は常に成り立つ", "後傾は前弯の不足を補う代償 (PT > 20° が目安)", "PI は姿勢で変わらない形態の指標"],
+    groups: ["pelvis", "femur", "lumbar"],
+    focus: ["hip_R", "hip_L", "sacrum", "L4", "L5"],
+    view: "right",
+    measures: m("PI", "PT", "SS"),
+    before: { overlays: ["pelvic"] },
+    after: { pose: { pelvicTilt: -15 }, overlays: ["pelvic"] },
+    beforeLabel: "中間位",
+    afterLabel: "後傾 15°",
+  },
+  {
+    id: "lumbopelvic-rhythm",
+    category: "normal",
+    region: "global",
+    name_ja: "前屈と腰椎骨盤リズム",
+    name_en: "Lumbopelvic rhythm in forward bending",
+    summary: "前屈では腰椎の前弯が減り、骨盤が股関節で前傾する。両者の配分が腰椎骨盤リズム。",
+    points: ["前屈の前半は腰椎、後半は股関節が主体", "固定術後は股関節側の動きで代償する"],
+    groups: ALL,
+    view: "right",
+    measures: m("LL", "PT", "SS", "SVA"),
+    before: { overlays: ["lordosis", "sva"] },
+    after: { pose: mergePoses(changeLordosis(-45), changeKyphosis(8), { pelvicTilt: 28 }), overlays: ["lordosis", "sva"] },
+    beforeLabel: "立位",
+    afterLabel: "前屈",
+  },
+  {
+    id: "global-alignment",
+    category: "normal",
+    region: "global",
+    name_ja: "全脊柱の矢状面アライメント",
+    name_en: "Global sagittal alignment",
+    summary: "頸椎前弯・胸椎後弯・腰椎前弯がつり合い、C7 の垂線が仙骨の上に来る。加齢で前弯が減ると SVA が前へ出る。",
+    points: ["PI−LL < 10°、SVA < 40 mm、PT < 20° (SRS-Schwab)", "TPA は代償の影響を受けにくい"],
+    groups: ALL,
+    view: "right",
+    measures: m("PI", "PT", "SS", "LL", "PI-LL", "TK", "CL", "SVA", "TPA", "T1S"),
+    before: { overlays: ["lordosis", "kyphosis", "cervical", "sva"] },
+    after: { pose: mergePoses(changeLordosis(-20), changeKyphosis(10), { pelvicTilt: -10 }), overlays: ["lordosis", "kyphosis", "cervical", "sva"] },
+    beforeLabel: "若年",
+    afterLabel: "加齢変化",
+  },
+
+  // ======================================================== 腰椎の疾患
+  {
+    id: "degenerative-spondylolisthesis",
+    category: "disease",
+    region: "lumbar",
+    name_ja: "変性すべり症 (L4)",
+    name_en: "Degenerative spondylolisthesis L4",
+    summary: "椎間板と椎間関節の変性で L4 が前方へすべる。椎弓は椎体と一緒に動くので脊柱管が狭くなる。",
+    points: ["L4/5 に好発、中年女性に多い", "Meyerding 分類 I–II 度がほとんど", "黄色靱帯肥厚と合わさって馬尾を圧迫する"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5", "sacrum"],
+    view: "right",
+    measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
+    before: {},
+    after: DEGEN_SPONDY,
+    beforeLabel: "正常",
+    afterLabel: "すべり 20%",
+  },
+  {
+    id: "isthmic-spondylolisthesis",
+    category: "disease",
+    region: "lumbar",
+    name_ja: "分離すべり症 (L5)",
+    name_en: "Isthmic spondylolisthesis L5",
+    summary: "関節突起間部 (pars) が分離し、L5 の椎体だけが前方へすべる。椎弓 (Gill 骨片) は後ろに残る。",
+    points: ["分離部は赤で表示", "椎弓が残るので脊柱管は広くなり、神経根は椎間孔で圧迫される", "高 PI はすべりの危険因子"],
+    groups: LUMBAR,
+    focus: ["L4", "L5", "sacrum"],
+    view: "right",
+    measures: [L.slip("L5"), ...m("PI", "SS")],
+    before: { cuts: [{ bone: "L5", kind: "parsDefect" }] },
+    after: ISTHMIC,
+    beforeLabel: "分離のみ",
+    afterLabel: "すべり",
+  },
+  {
+    id: "lumbar-disc-herniation",
+    category: "disease",
+    region: "lumbar",
+    name_ja: "腰椎椎間板ヘルニア (L4/5 左傍正中)",
+    name_en: "Lumbar disc herniation L4/5",
+    summary: "傍正中型は 1 つ下の神経根 (L5) を、椎間孔外側型は同じ高位の神経根 (L4) を圧迫する。",
+    points: ["L4/5、L5/S1 に多い", "傍正中型 → 下位の根、外側型 → 同高位の根", "多くは自然退縮する"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5"],
+    view: "right",
+    measures: [L.discHeight("L4")],
+    before: { ghost: ["L4", "L5"] },
+    after: { ...LDH_L45, ghost: ["L4", "L5"] },
+    beforeLabel: "正常",
+    afterLabel: "ヘルニア",
+  },
+  {
+    id: "lumbar-canal-stenosis",
+    category: "disease",
+    region: "lumbar",
+    name_ja: "腰部脊柱管狭窄症 (L3/4・L4/5)",
+    name_en: "Lumbar spinal canal stenosis",
+    summary: "椎間板の膨隆・黄色靱帯の肥厚・椎間関節の肥大で硬膜管が三方から狭くなる。",
+    points: ["間欠跛行 (前屈で楽になる)", "椎間板高の減少で黄色靱帯がたわむ", "硬膜管の砂時計状の狭窄"],
+    groups: LUMBAR,
+    focus: ["L2", "L3", "L4", "L5"],
+    view: "right",
+    measures: [L.discHeight("L3"), L.discHeight("L4")],
+    before: { ghost: ["L3", "L4", "L5"] },
+    after: { ...LSS, ghost: ["L3", "L4", "L5"] },
+    beforeLabel: "正常",
+    afterLabel: "狭窄",
+  },
+
+  // ======================================================== 頸椎の疾患
+  {
+    id: "cervical-disc-herniation",
+    category: "disease",
+    region: "cervical",
+    name_ja: "頸椎椎間板ヘルニア (C5/6)",
+    name_en: "Cervical disc herniation C5/6",
+    summary: "C5/6 の椎間板が後方へ突出し、脊髄や C6 神経根を圧迫する。",
+    points: ["C5/6、C6/7 に多い", "正中型は脊髄症、外側型は神経根症", "頸椎の神経根は同じ番号の椎骨の上を出る"],
+    groups: CERVICAL,
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "right",
+    measures: [L.discHeight("C5"), ...m("CL")],
+    before: { ghost: ["C5", "C6"] },
+    after: { ...CDH_C56, ghost: ["C5", "C6"] },
+    beforeLabel: "正常",
+    afterLabel: "ヘルニア",
+  },
+  {
+    id: "cervical-myelopathy",
+    category: "disease",
+    region: "cervical",
+    name_ja: "頸椎症性脊髄症 (多椎間)",
+    name_en: "Cervical spondylotic myelopathy",
+    summary: "椎間板の膨隆・骨棘・黄色靱帯のたわみで、複数の椎間で脊髄が前後から圧迫される。",
+    points: ["発育性脊柱管狭窄 (< 13 mm) が素地になる", "前弯が保たれていれば後方除圧が有効"],
+    groups: CERVICAL,
+    focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
+    view: "right",
+    measures: [...m("CL", "cSVA"), L.canal("C5")],
+    before: { ghost: vertebraRange("C3", "C7") },
+    after: { ...CSM, ghost: vertebraRange("C3", "C7") },
+    beforeLabel: "正常",
+    afterLabel: "脊髄症",
+  },
+  ...(["continuous", "segmental", "mixed", "circumscribed"] as const).map(
+    (type): Scenario => ({
+      id: `opll-${type}`,
+      category: "disease",
+      region: "cervical",
+      name_ja: `頸椎後縦靱帯骨化症 (${{ continuous: "連続型", segmental: "分節型", mixed: "混合型", circumscribed: "限局型" }[type]})`,
+      name_en: `Cervical OPLL (${type})`,
+      summary: {
+        continuous: "椎体と椎間にまたがって連続して骨化する。椎間の可動性が失われる。",
+        segmental: "椎体の後面ごとに骨化し、椎間は骨化しない。動的な圧迫が残る。",
+        mixed: "連続型と分節型が混ざる。",
+        circumscribed: "椎間板の高さに限局して骨化する。",
+      }[type],
+      points: ["日本人に多い (厚生労働省の分類)", "占拠率 60% 以上や K-line (−) は前方法を考える", "分節型・混合型は術後も進行しうる"],
+      groups: CERVICAL,
+      focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
+      view: "right",
+      measures: m("CL"),
+      before: { ghost: vertebraRange("C2", "C7") },
+      after: opll(type),
+      beforeLabel: "正常",
+      afterLabel: "OPLL",
+    }),
+  ),
+  {
+    id: "cervical-kyphosis",
+    category: "disease",
+    region: "cervical",
+    name_ja: "頸椎後弯",
+    name_en: "Cervical kyphosis",
+    summary: "変性や椎弓切除後に頸椎の前弯が失われ、後弯になる。頭部が前に出て cSVA が増える。",
+    points: ["椎弓切除後後弯に注意", "後弯では後方除圧の効果が乏しい (脊髄が前方から離れない)"],
+    groups: CERVICAL,
+    focus: ["C2", "C3", "C4", "C5", "C6", "C7", "T1"],
+    view: "right",
+    measures: m("CL", "cSVA", "T1S"),
+    before: { overlays: ["cervical"] },
+    after: { pose: changeLordosis(-28, "C2", "C7", "sine"), overlays: ["cervical"] },
+    beforeLabel: "正常",
+    afterLabel: "後弯",
+  },
+
+  // ======================================================== 胸椎・胸腰椎の疾患
+  {
+    id: "thoracic-oyl",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "胸椎黄色靱帯骨化症 (T10/11)",
+    name_en: "Thoracic OYL T10/11",
+    summary: "下位胸椎の黄色靱帯が骨化し、後方から脊髄を圧迫する。",
+    points: ["下位胸椎 (T10–T12) に多い", "OPLL と合併しやすい", "治療は椎弓切除による後方除圧"],
+    groups: TL,
+    focus: ["T9", "T10", "T11", "T12"],
+    view: "right",
+    measures: [L.canal("T10"), L.canal("T11")],
+    before: { ghost: ["T10", "T11"] },
+    after: OYL,
+    beforeLabel: "正常",
+    afterLabel: "OYL",
+  },
+  {
+    id: "dish",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "びまん性特発性骨増殖症 (DISH)",
+    name_en: "Diffuse idiopathic skeletal hyperostosis",
+    summary: "前縦靱帯が 4 椎体以上にわたって連続して骨化する。大動脈のある左側を避け、右前方に強い。",
+    points: ["椎間板高は保たれる (AS との違い)", "わずかな外力で骨折し、不安定で見逃されやすい", "長いレバーアームになる"],
+    groups: TL,
+    focus: vertebraRange("T5", "L2"),
+    view: "anterior",
+    measures: m("TK"),
+    before: {},
+    after: { soft: { dish: { from: "T6", to: "L1" } } },
+    beforeLabel: "正常",
+    afterLabel: "DISH",
+  },
+  {
+    id: "ankylosing-spondylitis",
+    category: "disease",
+    region: "global",
+    name_ja: "強直性脊椎炎",
+    name_en: "Ankylosing spondylitis",
+    summary: "椎間が骨性に癒合 (竹様脊柱) して後弯が進む。骨盤を後傾させて代償するが、やがて前方注視ができなくなる。",
+    points: ["仙腸関節炎から上行する", "椎間板が骨と同じ色 = 骨性強直", "矯正には PSO などの骨切り術"],
+    groups: ALL,
+    view: "right",
+    measures: m("LL", "TK", "PT", "SVA", "TPA"),
+    before: { overlays: ["sva"] },
+    after: {
+      pose: mergePoses(changeLordosis(-35), changeKyphosis(25), { pelvicTilt: -20 }),
+      soft: { ankylosed: [...vertebraRange("T1", "L5")] },
+      overlays: ["sva"],
+    },
+    beforeLabel: "正常",
+    afterLabel: "強直・後弯",
+  },
+  {
+    id: "scheuermann",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "Scheuermann 病",
+    name_en: "Scheuermann kyphosis",
+    summary: "連続する 3 椎体以上が 5° 以上楔状化し、胸椎後弯が強くなる (Sorensen の基準)。",
+    points: ["思春期の男子に多い", "TK > 45° で異常、75° 前後で手術を考える"],
+    groups: TL,
+    focus: vertebraRange("T3", "L1"),
+    view: "right",
+    measures: [...m("TK"), L.anteriorHeight("T8")],
+    before: { overlays: ["kyphosis"] },
+    after: SCHEUERMANN,
+    beforeLabel: "正常",
+    afterLabel: "Scheuermann",
+  },
+  {
+    id: "ovf-wedge",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "骨粗鬆症性椎体骨折 (L1 楔状)",
+    name_en: "Osteoporotic vertebral fracture (wedge)",
+    summary: "前壁が潰れて楔状になる。後壁が保たれていれば脊柱管は狭くならない。",
+    points: ["胸腰椎移行部 (T11–L2) に多い", "前壁高 / 後壁高で程度を見る", "局所後弯が全体の後弯につながる"],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "right",
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
+    before: {},
+    after: OVF_L1,
+    beforeLabel: "正常",
+    afterLabel: "楔状骨折",
+  },
+  {
+    id: "ovf-types",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "椎体骨折の形態 (楔状・魚椎・扁平)",
+    name_en: "Vertebral fracture morphology",
+    summary: "T12 楔状椎、L1 魚椎 (両終板の陥凹)、L2 扁平椎。",
+    points: ["半定量評価 (Genant): 20–25% 軽度、25–40% 中等度、40% 以上 高度", "魚椎は中央の高さで評価する"],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "right",
+    measures: [L.anteriorHeight("T12"), L.anteriorHeight("L1"), L.anteriorHeight("L2")],
+    before: {},
+    after: {
+      morphs: [
+        { bone: "T12", kind: "wedge", amount: 0.35 },
+        { bone: "L1", kind: "biconcave", amount: 0.4 },
+        { bone: "L2", kind: "crush", amount: 0.35 },
+      ],
+      tint: { T12: "#f2b8a0", L1: "#f2b8a0", L2: "#f2b8a0" },
+    },
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+  },
+  {
+    id: "burst-fracture",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "破裂骨折 (L1)",
+    name_en: "Burst fracture L1",
+    summary: "軸圧で椎体全体が潰れ、後壁の骨片が脊柱管へ突出する。",
+    points: ["中央柱 (後壁) の損傷 = Denis の three-column で不安定", "脊柱管の占拠率と神経症状で術式を選ぶ", "AO 分類 A3/A4"],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "right",
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
+    before: {},
+    after: BURST_L1,
+    beforeLabel: "正常",
+    afterLabel: "破裂骨折",
+  },
+  {
+    id: "chance-fracture",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "Chance 骨折 (L2)",
+    name_en: "Chance fracture L2",
+    summary: "前方を支点にした屈曲伸延力で、椎骨が後方から水平に割れて開く (シートベルト損傷)。",
+    points: ["腹部臓器損傷の合併が多い", "AO 分類 B 型 (後方張力帯の破綻)", "骨性 Chance は保存療法も可"],
+    groups: TL,
+    focus: ["T12", "L1", "L2", "L3", "L4"],
+    view: "right",
+    measures: [L.localKyphosis("L1", "L3")],
+    before: { cuts: [{ bone: "L2", kind: "chance", angle: 0 }] },
+    after: { cuts: [{ bone: "L2", kind: "chance", angle: 18 }] },
+    beforeLabel: "受傷前",
+    afterLabel: "屈曲伸延",
+  },
+
+  // ======================================================== 変形
+  {
+    id: "ais-lenke1",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "思春期特発性側弯症 (Lenke 1)",
+    name_en: "AIS Lenke type 1",
+    summary: "右凸の主胸椎カーブ。頂椎は凸側へ回旋し、胸椎は後弯が減る。",
+    points: ["右凸胸椎カーブが最多", "Cobb 角 25–45° で装具、45–50° 以上で手術を考える", "回旋は肋骨隆起として見える"],
+    groups: ["thoracic", "lumbar", "pelvis", "cervical"],
+    view: "posterior",
+    measures: [...m("Cobb", "TK", "C7-CSVL")],
+    before: { overlays: ["coronal"] },
+    after: { pose: AIS_LENKE1, overlays: ["coronal"] },
+    beforeLabel: "正常",
+    afterLabel: "Lenke 1",
+  },
+  {
+    id: "ais-lenke5",
+    category: "disease",
+    region: "lumbar",
+    name_ja: "思春期特発性側弯症 (Lenke 5)",
+    name_en: "AIS Lenke type 5",
+    summary: "左凸の胸腰椎・腰椎カーブが主カーブ。",
+    points: ["頂椎が T12/L1 以下", "選択的胸腰椎固定 (前方・後方) の対象"],
+    groups: ["thoracic", "lumbar", "pelvis"],
+    view: "posterior",
+    measures: m("Cobb", "C7-CSVL"),
+    before: { overlays: ["coronal"] },
+    after: { pose: scoliosis([{ upper: "T11", lower: "L3", cobb: 45, convex: "L" }]), overlays: ["coronal"] },
+    beforeLabel: "正常",
+    afterLabel: "Lenke 5",
+  },
+  {
+    id: "ais-double-major",
+    category: "disease",
+    region: "thoracic",
+    name_ja: "思春期特発性側弯症 (ダブルメジャー)",
+    name_en: "AIS double major",
+    summary: "右凸胸椎と左凸腰椎の 2 つの構築性カーブがつり合う。",
+    points: ["Lenke 3 (胸椎が主) / Lenke 6 (腰椎が主)", "両カーブを固定する"],
+    groups: ["thoracic", "lumbar", "pelvis"],
+    view: "posterior",
+    measures: [L.coronalCobb("T5", "T11"), L.coronalCobb("T11", "L4"), ...m("C7-CSVL")],
+    before: { overlays: ["coronal"] },
+    after: {
+      pose: scoliosis([
+        { upper: "T5", lower: "T11", cobb: 50, convex: "R" },
+        { upper: "T11", lower: "L4", cobb: 45, convex: "L" },
+      ]),
+      overlays: ["coronal"],
+    },
+    beforeLabel: "正常",
+    afterLabel: "ダブルメジャー",
+  },
+  {
+    id: "degenerative-scoliosis",
+    category: "disease",
+    region: "lumbar",
+    name_ja: "成人変性側弯症 (de novo)",
+    name_en: "De novo degenerative scoliosis",
+    summary: "非対称な椎間板変性で腰椎に側弯と側方すべりが生じ、前弯も失われる。",
+    points: ["頂椎付近の側方すべり (L3/4 に多い)", "凹側の椎間孔狭窄で神経根症", "Cobb 角より矢状面バランスが症状に効く"],
+    groups: LUMBAR,
+    view: "posterior",
+    measures: m("Cobb", "LL", "C7-CSVL"),
+    before: { overlays: ["coronal"] },
+    after: {
+      pose: mergePoses(
+        scoliosis([{ upper: "L1", lower: "L4", cobb: 28, convex: "L", apicalRotation: 8 }]),
+        changeLordosis(-15),
+        discHeight(["L2", "L3", "L4"], -0.4),
+        { joints: { L3: { lateralShift: 5 } } },
+      ),
+      soft: { degenerated: ["L2", "L3", "L4"] },
+      overlays: ["coronal"],
+    },
+    beforeLabel: "正常",
+    afterLabel: "変性側弯",
+  },
+  {
+    id: "flatback",
+    category: "disease",
+    region: "global",
+    name_ja: "成人脊柱変形 (腰椎後弯・フラットバック)",
+    name_en: "Adult spinal deformity (flatback)",
+    summary: "腰椎の前弯が失われ体幹が前傾する。骨盤の後傾で代償するが、PI−LL のミスマッチは残る。",
+    points: ["SRS-Schwab: PI−LL、SVA、PT の 3 つの修飾因子", "骨盤後傾は代償であり、矯正の目標は PI に合わせた LL", "膝屈曲も代償に使われる"],
+    groups: ALL,
+    view: "right",
+    measures: m("PI", "PT", "LL", "PI-LL", "SVA", "TPA"),
+    before: { overlays: ["sva", "pelvic"] },
+    after: FLATBACK,
+    beforeLabel: "正常",
+    afterLabel: "フラットバック",
+  },
+
+  // ======================================================== 腰椎の手術
+  {
+    id: "laminotomy",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "開窓術 (L4/5 両側)",
+    name_en: "Bilateral laminotomy L4/5",
+    summary: "上位椎弓の下縁と下位椎弓の上縁を削って黄色靱帯を切除し、硬膜管を除圧する。棘突起と椎間関節は残す。",
+    points: ["切除部分は赤で表示", "椎間関節を半分以上残して不安定性を防ぐ", "片側進入両側除圧も可"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5"],
+    view: "posterior",
+    measures: [L.slip("L4")],
+    before: LSS,
+    after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"] }, cuts: [...both("L4", "laminotomy", "inferior"), ...both("L5", "laminotomy", "superior")] },
+    beforeLabel: "狭窄",
+    afterLabel: "開窓後",
+  },
+  {
+    id: "lumbar-laminectomy",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "椎弓切除術 (L3–L4)",
+    name_en: "Lumbar laminectomy",
+    summary: "椎弓と棘突起をまとめて切除し、硬膜管を広く除圧する。",
+    points: ["後方支持組織を失うので、すべりがあれば固定を併用", "椎間関節の温存が大切"],
+    groups: LUMBAR,
+    focus: ["L2", "L3", "L4", "L5"],
+    view: "posterior",
+    measures: [L.canal("L4")],
+    before: LSS,
+    after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"] }, cuts: [{ bone: "L3", kind: "laminectomy" }, { bone: "L4", kind: "laminectomy" }] },
+    beforeLabel: "狭窄",
+    afterLabel: "椎弓切除後",
+  },
+  {
+    id: "med",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "内視鏡下ヘルニア摘出術 (MED)",
+    name_en: "Microendoscopic discectomy",
+    summary: "16–18 mm の円筒レトラクターを椎弓間に置き、部分椎弓切除の後にヘルニアを摘出する。",
+    points: ["L4 椎弓下縁と L5 椎弓上縁を一部切除", "ヘルニアは 1 つ下の根 (L5) の腋窩・肩にある"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5"],
+    view: "posterior",
+    measures: [L.discHeight("L4")],
+    before: LDH_L45,
+    after: {
+      pose: LDH_L45.pose,
+      soft: { degenerated: ["L4"] },
+      cuts: [
+        { bone: "L4", kind: "laminotomy", side: "L", part: "inferior" },
+        { bone: "L5", kind: "laminotomy", side: "L", part: "superior" },
+      ],
+      implants: [{ kind: "tube", joint: "L4", approach: "interlaminar", side: "L", diameter: 16 }],
+    },
+    beforeLabel: "ヘルニア",
+    afterLabel: "摘出後",
+  },
+  {
+    id: "fess",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "全内視鏡下椎間板摘出術 (FESS 経椎間孔)",
+    name_en: "Full-endoscopic transforaminal discectomy",
+    summary: "後外側から Kambin の三角を通って椎間孔へ 8 mm の内視鏡を入れ、骨を削らずにヘルニアを摘出する。",
+    points: ["局所麻酔で可能", "椎間孔内・外側ヘルニアによい適応", "L5/S1 は腸骨稜が邪魔になることがある"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5"],
+    view: "left",
+    measures: [L.discHeight("L4")],
+    before: { soft: { degenerated: ["L4"], hernias: [{ joint: "L4", location: "foraminal", side: "L", size: 8 }] } },
+    after: {
+      soft: { degenerated: ["L4"] },
+      implants: [{ kind: "tube", joint: "L4", approach: "transforaminal", side: "L", diameter: 8 }],
+      arrows: [{ joint: "L4", approach: "transforaminal", side: "L" }],
+    },
+    beforeLabel: "外側ヘルニア",
+    afterLabel: "摘出後",
+  },
+  {
+    id: "plif",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "後方腰椎椎体間固定術 (PLIF)",
+    name_en: "Posterior lumbar interbody fusion",
+    summary: "椎弓を切除し、硬膜管を左右によけて両側からケージを 2 個入れる。椎弓根スクリューで固定してすべりを整復する。",
+    points: ["両側の椎間関節内側を切除", "硬膜管・神経根の牽引に注意", "椎間板高と前弯を回復"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5", "sacrum"],
+    view: "posterior",
+    measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
+    before: DEGEN_SPONDY,
+    after: {
+      pose: { joints: { L4: { flexion: -3, discHeight: 0.1 } } },
+      cuts: [{ bone: "L4", kind: "laminectomy" }, ...both("L4", "facetectomy", "inferior")],
+      implants: [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])],
+      arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
+    },
+    beforeLabel: "変性すべり",
+    afterLabel: "PLIF 後",
+  },
+  {
+    id: "tlif",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "経椎間孔腰椎椎体間固定術 (TLIF)",
+    name_en: "Transforaminal lumbar interbody fusion",
+    summary: "片側の椎間関節を切除して椎間孔から斜めにケージを 1 個入れる。硬膜管をよける量が少ない。",
+    points: ["片側の下関節突起 (L4) と上関節突起 (L5) を切除", "ケージは斜めに置き、前方へ寄せて前弯をつくる"],
+    groups: LUMBAR,
+    focus: ["L3", "L4", "L5", "sacrum"],
+    view: "posterior",
+    measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
+    before: DEGEN_SPONDY,
+    after: {
+      pose: { joints: { L4: { flexion: -4, discHeight: 0.1 } } },
+      cuts: [
+        { bone: "L4", kind: "facetectomy", side: "L", part: "inferior" },
+        { bone: "L5", kind: "facetectomy", side: "L", part: "superior" },
+      ],
+      implants: [{ kind: "cage", joint: "L4", type: "TLIF", side: "L" }, ...fusion(["L4", "L5"])],
+      arrows: [{ joint: "L4", approach: "posterolateral", side: "L" }],
+    },
+    beforeLabel: "変性すべり",
+    afterLabel: "TLIF 後",
+  },
+  {
+    id: "llif",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "側方経路腰椎椎体間固定術 (XLIF / LLIF)",
+    name_en: "Lateral lumbar interbody fusion",
+    summary: "側臥位で大腰筋を貫いて側方から幅の広いケージを入れる。椎間板高の回復で間接的に除圧する。",
+    points: ["ケージは両側の骨端輪 (アポフィシス) に乗る", "大腰筋内の腰神経叢に注意 (神経モニタリング)", "L5/S1 には腸骨が邪魔で届かない"],
+    groups: LUMBAR,
+    focus: ["L2", "L3", "L4", "L5"],
+    view: "anterior",
+    measures: [L.discHeight("L4"), L.slip("L4"), L.segmentalLordosis("L4")],
+    before: DEGEN_SPONDY,
+    after: {
+      pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
+      soft: { cordCompression: { L4: 0.8 } },
+      implants: [{ kind: "cage", joint: "L4", type: "LLIF" }],
+      arrows: [{ joint: "L4", approach: "lateral", side: "L" }],
+    },
+    beforeLabel: "変性すべり",
+    afterLabel: "LLIF 後 (間接除圧)",
+  },
+  {
+    id: "olif",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "斜側方腰椎椎体間固定術 (OLIF)",
+    name_en: "Oblique lateral interbody fusion",
+    summary: "左の腹膜外から大動脈と大腰筋の間を通り、斜めに入って椎間板を処置する。ケージは正面向きに回して置く。",
+    points: ["大腰筋を貫かないので神経叢損傷が少ない", "大血管・尿管・交感神経幹に注意", "後方から経皮的スクリューを追加することが多い"],
+    groups: LUMBAR,
+    focus: ["L4", "L5"],
+    view: "superior",
+    section: { landmark: "L4_inf_post", offset: -4 },
+    measures: [L.discHeight("L4"), L.slip("L4")],
+    before: DEGEN_SPONDY,
+    after: {
+      pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
+      soft: { cordCompression: { L4: 0.8 } },
+      implants: [{ kind: "cage", joint: "L4", type: "OLIF" }, ...fusion(["L4", "L5"])],
+      arrows: [{ joint: "L4", approach: "oblique", side: "L" }],
+    },
+    beforeLabel: "変性すべり",
+    afterLabel: "OLIF 後",
+  },
+  {
+    id: "alif",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "前方腰椎椎体間固定術 (ALIF L5/S1)",
+    name_en: "Anterior lumbar interbody fusion L5/S1",
+    summary: "腹側から大血管の分岐の下で L5/S1 に入り、大きな前弯ケージを入れて前弯を大きく回復させる。",
+    points: ["L5/S1 は総腸骨動静脈の分岐の下で到達できる", "上下腹神経叢の損傷で逆行性射精", "12–20° の前弯ケージ"],
+    groups: LUMBAR,
+    focus: ["L4", "L5", "sacrum"],
+    view: "right",
+    measures: [L.segmentalLordosis("L5"), L.discHeight("L5"), ...m("LL")],
+    before: { pose: mergePoses(discHeight("L5", -0.6), { joints: { L5: { flexion: 5 } } }), soft: { degenerated: ["L5"] } },
+    after: {
+      pose: { joints: { L5: { flexion: -6, discHeight: 0.3 } } },
+      implants: [{ kind: "cage", joint: "L5", type: "ALIF", lordosis: 15 }],
+      arrows: [{ joint: "L5", approach: "anterior" }],
+    },
+    beforeLabel: "椎間板変性",
+    afterLabel: "ALIF 後",
+  },
+
+  // ======================================================== 変形・外傷の手術
+  {
+    id: "pso",
+    category: "surgery",
+    region: "global",
+    name_ja: "椎弓根骨切り術 (PSO, L3)",
+    name_en: "Pedicle subtraction osteotomy L3",
+    summary: "後方要素と椎弓根、椎体の楔状部分を切除して前方を支点に閉じ、1 椎で約 30° の前弯をつくる。",
+    points: ["前縁を支点にした閉じ合わせ (前方は伸ばさない)", "T10–骨盤までの長範囲固定 (S2AI)", "出血と神経障害に注意"],
+    groups: ALL,
+    view: "right",
+    measures: m("PI", "PT", "LL", "PI-LL", "SVA", "TPA"),
+    before: FLATBACK,
+    after: {
+      pose: mergePoses(FLATBACK_POSE, { pelvicTilt: 12 }),
+      soft: { degenerated: ["L2", "L3", "L4", "L5"] },
+      cuts: [{ bone: "L3", kind: "pso", angle: 30 }],
+      implants: fusion(["T10", "T11", "T12", "L1", "L2", "L4", "L5"], { pelvis: true }),
+      overlays: ["sva", "pelvic"],
+    },
+    beforeLabel: "フラットバック",
+    afterLabel: "PSO 後",
+  },
+  {
+    id: "asd-long-fusion",
+    category: "surgery",
+    region: "global",
+    name_ja: "成人脊柱変形の矯正固定 (LLIF + 後方固定)",
+    name_en: "ASD correction with LLIF and posterior fusion",
+    summary: "まず側方から多椎間にケージを入れて椎間板高と前弯を回復させ、後方から胸椎–骨盤を固定して矯正する。",
+    points: ["前方で前弯をつくる → 後方で固定 (二期的手術)", "上位固定端 (UIV) の近位隣接椎間後弯 (PJK) に注意", "骨盤固定には S2AI スクリュー"],
+    groups: ALL,
+    view: "right",
+    measures: m("PT", "LL", "PI-LL", "SVA", "Cobb"),
+    before: FLATBACK,
+    after: {
+      pose: mergePoses(FLATBACK_POSE, changeLordosis(28), { pelvicTilt: 11, joints: { L2: { discHeight: 0.4 }, L3: { discHeight: 0.4 }, L4: { discHeight: 0.4 } } }),
+      implants: [
+        { kind: "cage", joint: "L2", type: "LLIF" },
+        { kind: "cage", joint: "L3", type: "LLIF" },
+        { kind: "cage", joint: "L4", type: "LLIF" },
+        ...fusion(vertebraRange("T10", "L5"), { pelvis: true }),
+      ],
+      overlays: ["sva", "pelvic"],
+    },
+    beforeLabel: "フラットバック",
+    afterLabel: "矯正固定後",
+  },
+  {
+    id: "ponte-scheuermann",
+    category: "surgery",
+    region: "thoracic",
+    name_ja: "Ponte 骨切り術 (Scheuermann 病)",
+    name_en: "Ponte osteotomies for Scheuermann kyphosis",
+    summary: "頂椎周辺で椎間関節と椎弓の一部を多椎間で切除し、後方を短縮して後弯を矯正する。1 椎間で 5–10°。",
+    points: ["後方の閉じ合わせ (前方は開く)", "矯正は TK 40° 程度まで", "後弯の上下端を越えて固定"],
+    groups: TL,
+    focus: vertebraRange("T2", "L2"),
+    view: "right",
+    measures: m("TK"),
+    before: SCHEUERMANN,
+    after: {
+      morphs: SCHEUERMANN.morphs,
+      pose: mergePoses(SCHEUERMANN.pose, changeKyphosis(-28, "T5", "T11")),
+      cuts: ["T6", "T7", "T8", "T9", "T10"].map((bone): CutSpec => ({ bone, kind: "ponte", part: "inferior" })),
+      implants: fusion(vertebraRange("T3", "L1")),
+      overlays: ["kyphosis"],
+    },
+    beforeLabel: "後弯",
+    afterLabel: "矯正後",
+  },
+  {
+    id: "ais-psf",
+    category: "surgery",
+    region: "thoracic",
+    name_ja: "側弯症の後方矯正固定術 (Lenke 1)",
+    name_en: "Posterior spinal fusion for AIS",
+    summary: "椎弓根スクリューとロッドで、カーブを正面と横から同時に矯正する (ロッド回旋・椎体直接回旋)。",
+    points: ["固定範囲は終椎と安定椎で決める", "胸椎後弯を取り戻すことも目標", "矯正率 60–70%"],
+    groups: ["thoracic", "lumbar", "pelvis", "cervical"],
+    view: "posterior",
+    measures: m("Cobb", "TK", "C7-CSVL"),
+    before: { pose: AIS_LENKE1, overlays: ["coronal"] },
+    after: {
+      pose: scoliosis([{ upper: "T5", lower: "T12", cobb: 15, convex: "R" }]),
+      implants: fusion(vertebraRange("T4", "L1")),
+      overlays: ["coronal"],
+    },
+    beforeLabel: "Cobb 50°",
+    afterLabel: "矯正後",
+  },
+  {
+    id: "vcr",
+    category: "surgery",
+    region: "thoracic",
+    name_ja: "全脊椎骨切り術 (VCR, T12)",
+    name_en: "Vertebral column resection T12",
+    summary: "後方から椎骨を 1 つまるごと切除し、椎体置換ケージを入れて大きな角状後弯を矯正する。",
+    points: ["もっとも矯正力の大きい骨切り (Schwab grade 5)", "脊髄の短縮・たわみに注意", "陳旧性骨折や先天性後弯が対象"],
+    groups: TL,
+    focus: vertebraRange("T8", "L3"),
+    view: "right",
+    measures: [L.localKyphosis("T11", "L1"), ...m("TK", "TLK")],
+    before: RIGID_KYPHOSIS,
+    after: {
+      ghost: ["T11", "L1"],
+      morphs: RIGID_KYPHOSIS.morphs,
+      pose: { joints: { T11: { flexion: -4 }, T12: { flexion: -4 } } },
+      cuts: [{ bone: "T12", kind: "vcr" }],
+      implants: [{ kind: "corpectomyCage", above: "T11", below: "L1" }, ...fusion(["T9", "T10", "T11", "L1", "L2", "L3"])],
+      overlays: ["sva"],
+    },
+    beforeLabel: "角状後弯",
+    afterLabel: "VCR 後",
+  },
+  {
+    id: "bkp",
+    category: "surgery",
+    region: "thoracic",
+    name_ja: "経皮的椎体形成術 (BKP)",
+    name_en: "Balloon kyphoplasty",
+    summary: "椎弓根からバルーンを入れて潰れた椎体を持ち上げ、骨セメントで固める。",
+    points: ["後壁損傷 (破裂骨折) ではセメント漏出に注意", "椎体高の一部回復と除痛", "隣接椎体骨折"],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "right",
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
+    before: { ...OVF_L1, ghost: ["L1"] },
+    after: { morphs: [{ bone: "L1", kind: "wedge", amount: 0.2 }], implants: [{ kind: "cement", bone: "L1", fill: 0.95 }], ghost: ["L1"] },
+    beforeLabel: "楔状骨折",
+    afterLabel: "BKP 後",
+  },
+  {
+    id: "burst-fixation",
+    category: "surgery",
+    region: "thoracic",
+    name_ja: "破裂骨折の後方固定術",
+    name_en: "Posterior fixation of burst fracture",
+    summary: "骨折椎の上下に椎弓根スクリューを入れ、伸延と前弯で椎体を整復する。後縦靱帯の緊張で骨片も戻る (ligamentotaxis)。",
+    points: ["骨折椎にもスクリューを入れる (中間スクリュー)", "経皮的固定が増えている", "前方支柱再建が必要なこともある (load sharing 分類)"],
+    groups: TL,
+    focus: ["T10", "T11", "T12", "L1", "L2", "L3"],
+    view: "right",
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
+    before: BURST_L1,
+    after: {
+      morphs: [{ bone: "L1", kind: "burst", amount: 0.15, retropulsion: 2 }],
+      soft: { cordCompression: { L1: 0.85 } },
+      implants: fusion(["T12", "L1", "L2"]),
+      tint: { L1: "#f2b8a0" },
+    },
+    beforeLabel: "破裂骨折",
+    afterLabel: "整復固定後",
+  },
+  {
+    id: "thoracic-laminectomy",
+    category: "surgery",
+    region: "thoracic",
+    name_ja: "胸椎椎弓切除術 (OYL)",
+    name_en: "Thoracic laminectomy for OYL",
+    summary: "骨化した黄色靱帯を椎弓ごと切除し、脊髄の後方を除圧する。",
+    points: ["骨化巣と硬膜の癒着 (硬膜骨化) に注意", "脊髄を前方へ押さないよう、外側から浮かせて切除"],
+    groups: TL,
+    focus: ["T9", "T10", "T11", "T12"],
+    view: "posterior",
+    measures: [L.canal("T10")],
+    before: OYL,
+    after: { cuts: [{ bone: "T10", kind: "laminectomy" }, { bone: "T11", kind: "laminectomy" }], ghost: ["T10", "T11"] },
+    beforeLabel: "OYL",
+    afterLabel: "除圧後",
+  },
+
+  // ======================================================== 頸椎の手術
+  {
+    id: "acdf",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "頸椎前方除圧固定術 (ACDF, C5/6)",
+    name_en: "Anterior cervical discectomy and fusion C5/6",
+    summary: "前頸部から椎間板とヘルニアを切除し、ケージを入れてプレートで固定する。",
+    points: ["Smith-Robinson 進入 (胸鎖乳突筋と気管・食道の間)", "反回神経・食道損傷に注意", "隣接椎間障害"],
+    groups: CERVICAL,
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "right",
+    measures: [L.discHeight("C5"), L.segmentalLordosis("C5"), ...m("CL")],
+    before: CDH_C56,
+    after: {
+      ghost: ["C5", "C6"],
+      pose: { joints: { C5: { discHeight: 0.15, flexion: -3 } } },
+      implants: [{ kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C5", to: "C6" }],
+      arrows: [{ joint: "C5", approach: "anterior" }],
+    },
+    beforeLabel: "ヘルニア",
+    afterLabel: "ACDF 後",
+  },
+  {
+    id: "acdf-2level",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "2 椎間 ACDF (C4–C6)",
+    name_en: "Two-level ACDF C4–C6",
+    summary: "C4/5 と C5/6 にケージを入れ、C4–C6 をプレートで固定する。",
+    points: ["多椎間では偽関節が増える", "前弯をつくるようにケージを選ぶ"],
+    groups: CERVICAL,
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "right",
+    measures: [L.discHeight("C4"), L.discHeight("C5"), ...m("CL")],
+    before: CSM,
+    after: {
+      ghost: ["C4", "C5", "C6"],
+      pose: { joints: { C4: { discHeight: 0.1, flexion: -2 }, C5: { discHeight: 0.1, flexion: -2 }, C6: { discHeight: -0.35 } } },
+      soft: { degenerated: ["C6"], cordCompression: { C6: 0.85 } },
+      implants: [{ kind: "cage", joint: "C4", type: "ACDF" }, { kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C4", to: "C6" }],
+      arrows: [{ joint: "C4", approach: "anterior" }],
+    },
+    beforeLabel: "脊髄症",
+    afterLabel: "2 椎間 ACDF 後",
+  },
+  {
+    id: "cervical-tdr",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "頸椎人工椎間板置換術 (C5/6)",
+    name_en: "Cervical total disc replacement",
+    summary: "固定のかわりに可動性の人工椎間板を入れ、椎間の動きを残す。",
+    points: ["隣接椎間障害を減らす狙い", "高度の変性・後弯・不安定性は適応外", "異所性骨化"],
+    groups: CERVICAL,
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "right",
+    measures: [L.discHeight("C5"), ...m("CL")],
+    before: CDH_C56,
+    after: {
+      ghost: ["C5", "C6"],
+      pose: { joints: { C5: { discHeight: 0.15 } } },
+      implants: [{ kind: "cage", joint: "C5", type: "TDR" }],
+      arrows: [{ joint: "C5", approach: "anterior" }],
+    },
+    beforeLabel: "ヘルニア",
+    afterLabel: "人工椎間板",
+  },
+  {
+    id: "accf",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "頸椎前方椎体亜全摘固定術 (ACCF, C5)",
+    name_en: "Anterior cervical corpectomy and fusion C5",
+    summary: "椎体を中央で縦に切除して後方の圧迫 (OPLL・骨棘) を取り除き、椎体置換ケージとプレートで再建する。",
+    points: ["椎体の後ろにある OPLL を直接切除・浮上", "椎骨動脈を避けるため切除幅は 15–18 mm まで", "移植骨の脱転"],
+    groups: CERVICAL,
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "right",
+    measures: m("CL"),
+    before: opll("circumscribed", "C4", "C6"),
+    after: {
+      cuts: [{ bone: "C5", kind: "corpectomy" }],
+      implants: [{ kind: "corpectomyCage", above: "C4", below: "C6" }, { kind: "plate", from: "C4", to: "C6" }],
+      arrows: [{ joint: "C4", approach: "anterior" }],
+      ghost: ["C4", "C6"],
+    },
+    beforeLabel: "OPLL",
+    afterLabel: "ACCF 後",
+  },
+  {
+    id: "laminoplasty-open-door",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "片開き式椎弓形成術 (平林法)",
+    name_en: "Open-door laminoplasty",
+    summary: "片側の椎弓を全層で切り、反対側に溝を掘ってヒンジにし、ドアのように開いて脊柱管を広げる。",
+    points: ["開く側は症状の強い側", "スペーサーや縫合で開大を保つ", "術後の C5 麻痺・軸性疼痛"],
+    groups: ["cervical"],
+    hidden: ["C6", "C7"],
+    focus: ["C4"],
+    view: "superior",
+    section: { landmark: "C4_canal_post", offset: 1 },
+    measures: m("CL"),
+    before: CSM,
+    after: {
+      pose: CSM.pose,
+      soft: { degenerated: ["C4", "C5", "C6"] },
+      cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyOpen", side: "R", angle: 30 })),
+    },
+    beforeLabel: "脊髄症",
+    afterLabel: "椎弓形成後",
+  },
+  {
+    id: "laminoplasty-french-door",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "棘突起縦割式椎弓形成術 (黒川法)",
+    name_en: "French-door laminoplasty",
+    summary: "棘突起を正中で縦に割り、両側に溝を掘ってヒンジにして観音開きにし、間にスペーサーを挟む。",
+    points: ["左右対称に広がる", "正中の硬膜外静脈叢からの出血が少ない", "スペーサーは骨・HA"],
+    groups: ["cervical"],
+    hidden: ["C6", "C7"],
+    focus: ["C4"],
+    view: "superior",
+    section: { landmark: "C4_canal_post", offset: 1 },
+    measures: m("CL"),
+    before: CSM,
+    after: {
+      pose: CSM.pose,
+      soft: { degenerated: ["C4", "C5", "C6"] },
+      cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyFrench", angle: 25 })),
+    },
+    beforeLabel: "脊髄症",
+    afterLabel: "椎弓形成後",
+  },
+  {
+    id: "cervical-posterior-fusion",
+    category: "surgery",
+    region: "cervical",
+    name_ja: "頸椎後方除圧固定術 (外側塊スクリュー)",
+    name_en: "Posterior cervical laminectomy and fusion",
+    summary: "C3–C6 の椎弓を切除し、C2・C7 は椎弓根、C3–C6 は外側塊スクリュー (Magerl 法) で固定する。",
+    points: ["外側塊スクリュー: 外側 25°、頭側 40° に向ける", "後弯や不安定性がある脊髄症に", "椎骨動脈の走行を CT で確認"],
+    groups: CERVICAL,
+    focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
+    view: "posterior",
+    measures: m("CL", "cSVA"),
+    before: CSM,
+    after: {
+      pose: CSM.pose,
+      soft: { degenerated: ["C4", "C5", "C6"] },
+      cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminectomy" })),
+      implants: cervicalFusion("C2", "C7"),
+    },
+    beforeLabel: "脊髄症",
+    afterLabel: "除圧固定後",
+  },
+];
+
+export const SCENARIO_BY_ID: Record<string, Scenario> = Object.fromEntries(SCENARIOS.map((s) => [s.id, s]));
+
+export const CATEGORY_NAME: Record<ScenarioCategory, string> = { normal: "正常・バイオメカニクス", disease: "疾患", surgery: "術式" };
+export const REGION_NAME: Record<ScenarioRegion, string> = { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤" };
+
+// ------------------------------------------------------------ JSON から作る
+
+/** 計測を ID 文字列から作る: "PI" などの MEASURES の ID か、"SL-L4" / "slip-L4" / "DH-L4" / "AH-L1" / "canal-L1" / "LK-T12-L2" / "cobb-T5-T11"。 */
+export function measureById(id: string): MeasureDef {
+  if (MEASURE_BY_ID[id]) return MEASURE_BY_ID[id];
+  const [kind, a, b] = id.split("-");
+  const make: Record<string, (() => MeasureDef) | undefined> = {
+    SL: () => L.segmentalLordosis(a),
+    slip: () => L.slip(a),
+    DH: () => L.discHeight(a),
+    AH: () => L.anteriorHeight(a),
+    canal: () => L.canal(a),
+    LK: () => L.localKyphosis(a, b),
+    cobb: () => L.coronalCobb(a, b),
+  };
+  const f = make[kind];
+  if (!f || !a || ((kind === "LK" || kind === "cobb") && !b)) throw new Error(`unknown measure: ${id}`);
+  return f();
+}
+
+/** JSON で書けるシナリオ (計測を ID 文字列で持つ)。 */
+export type ScenarioJSON = Omit<Scenario, "measures"> & { measures: string[] };
+
+/** JSON (自作の症例など) からシナリオを作る。 */
+export function scenarioFromJSON(json: ScenarioJSON): Scenario {
+  return { ...json, measures: json.measures.map(measureById) };
+}
+
+/** シナリオを JSON にする (計測は ID になる)。 */
+export function scenarioToJSON(s: Scenario): ScenarioJSON {
+  return { ...s, measures: s.measures.map((m) => m.id) };
+}

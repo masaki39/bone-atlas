@@ -1,0 +1,58 @@
+# bone-atlas
+
+骨の3Dモデルと解剖学的ランドマークのライブラリ。教材・スライド用。pnpm workspace のモノレポ。
+
+## 構成
+
+| パス | 内容 |
+|---|---|
+| `pipeline/` | Python。BodyParts3D の OBJ から glb とランドマークを作る |
+| `assets/` | 生成物。`models/*.glb`、`manifest.json`（骨とランドマークの自動推定）、`landmarks.manual.json`（手動修正。エディタが書く） |
+| `packages/core` | npm パッケージ `bone-atlas`。データ層・計測・姿勢・シーン・シナリオ (`.`) と three.js ビューア (`./three`) |
+| `apps/demo` | Next.js のデモ。`/atlas/*` で `assets/` を配信し、`/api/landmarks` で手動修正を保存する。`/cases` が疾患・術式 |
+| `apps/standalone` | ネットワーク不要の単一ページ版 (Claude のアーティファクト用)。`pnpm site:build` で `dist/` に出る |
+
+### packages/core/src
+
+| ファイル | 内容 |
+|---|---|
+| `anatomy.ts` | 椎骨の並び、椎骨の局所座標系 (l: 左, u: 上, a: 前)、椎間板の寸法 |
+| `measures.ts` | 計測 (`MEASURES` と高位ごとの `levelMeasures`) |
+| `pose.ts` | 椎間ごとの動き (`Pose`) と作り方 (`changeLordosis` / `spondylolisthesis` / `scoliosis` …) |
+| `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
+| `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
+| `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。before / after の `SceneSpec` と要点・計測 |
+| `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
+| `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
+| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断) |
+
+## コマンド
+
+```sh
+pnpm install
+pnpm dev               # http://localhost:3939
+pnpm test              # vitest (packages/core)
+pnpm typecheck
+pnpm assets:fetch      # BodyParts3D をダウンロードして assets/raw/ へ
+pnpm assets:build      # assets/models と assets/manifest.json を再生成
+pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/debug/ へ
+pnpm --filter bone-atlas build   # npm 用ビルド (dist/)
+pnpm pack:dry          # 配布物の中身を確認
+pnpm site:build        # 単一ページ版
+```
+
+npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)。`prepack` が assets をコピーしてビルドする。リポジトリ内では `exports` は `src/*.ts` を指し、publish 時だけ `publishConfig.exports` で `dist/` に切り替わる。
+
+Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
+
+## 規約
+
+- 座標系は右手系・mm。+X = 患者の左、+Y = 上、+Z = 前。原点 = 左右大腿骨頭中心の中点。
+- ランドマーク ID は `ASIS_R` のように側を `_R` / `_L` で付ける。椎体終板は `L1_sup_ant` / `L1_sup_post` / `L1_inf_ant` / `L1_inf_post`。
+- ランドマークの位置は骨のローカル座標（= 初期姿勢の atlas 座標）で持つ。姿勢を変えたあとの位置は `viewer.lookup` で引く。
+- 計測関数は `PointLookup`（ID → 座標）を受け取る純関数にする。新しい計測は `packages/core/src/measures.ts` の `MEASURES` に追加する。
+- 自動推定ランドマークを直すときは pipeline を変えるか、デモの `/editor` で `landmarks.manual.json` に上書きを保存する。
+- モデルは BodyParts3D（CC BY 4.0）。表示するページにはクレジットを入れる。
+- 新しい疾患・術式は、まず `SceneSpec` で書けるか考え、足りなければ `scene.ts` に型、`deform.ts` / `three/*` に描画を足す。シナリオは `scenarios.ts` に追加し、`test/scenarios.test.ts` が計測可能かを確かめる。
+- 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
+- 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。

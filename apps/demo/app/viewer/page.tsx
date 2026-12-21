@@ -1,0 +1,121 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { MEASURES, type Atlas } from "bone-atlas";
+import type { AtlasViewer, ViewName } from "bone-atlas/three";
+import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
+
+const VIEWS: [ViewName, string][] = [
+  ["anterior", "前"],
+  ["posterior", "後"],
+  ["right", "右"],
+  ["left", "左"],
+  ["superior", "上"],
+];
+
+export default function ViewerPage() {
+  const [viewer, setViewer] = useState<AtlasViewer | null>(null);
+  const [atlas, setAtlas] = useState<Atlas | null>(null);
+  const [hidden, setHidden] = useState<Set<string>>(new Set(["thoracic", "cervical"]));
+  const [label, setLabel] = useState<"ja" | "en" | "id" | "none">("ja");
+  const [showLm, setShowLm] = useState(true);
+  const [tilt, setTilt] = useState(0);
+
+  const onReady = useCallback((v: AtlasViewer, a: Atlas) => {
+    setViewer(v);
+    setAtlas(a);
+    for (const g of ["thoracic", "cervical"]) v.setGroupVisible(g, false);
+    v.setView("anterior");
+    v.frame();
+    return () => setViewer(null);
+  }, []);
+
+  // 表示中の骨のランドマークを出す
+  const visibleLandmarks = useMemo(() => {
+    if (!atlas) return [];
+    return [...atlas.landmarks.values()].filter((l) => !hidden.has(atlas.bone(l.bone).group)).map((l) => l.id);
+  }, [atlas, hidden]);
+
+  useEffect(() => {
+    if (!viewer) return;
+    viewer.hideLandmarks();
+    if (!showLm || !atlas) return;
+    // 椎骨のランドマークは数が多いのでラベルなし
+    const isVertebra = (id: string) => ["cervical", "thoracic", "lumbar"].includes(atlas.bone(atlas.landmark(id).bone).group);
+    viewer.showLandmarks(visibleLandmarks.filter((id) => !isVertebra(id)), { label: label === "none" ? false : label });
+    viewer.showLandmarks(visibleLandmarks.filter(isVertebra), { label: false, size: 1.6, color: 0xffa39e });
+  }, [viewer, atlas, visibleLandmarks, showLm, label]);
+
+  const toggleGroup = (g: string) => {
+    const next = new Set(hidden);
+    if (next.has(g)) next.delete(g);
+    else next.add(g);
+    setHidden(next);
+    viewer?.setGroupVisible(g, !next.has(g));
+  };
+
+  const read = useMemo(
+    () => (viewer ? () => MEASURES.map((m) => ({ ...m, value: m.compute(viewer.lookup) })) : null),
+    [viewer],
+  );
+  const values = useLiveValue(read);
+
+  return (
+    <div className="layout">
+      <AtlasCanvas onReady={onReady} />
+      <aside className="panel">
+        <h3>表示する骨</h3>
+        {atlas?.manifest.groups.map((g) => (
+          <label key={g.id}>
+            <input type="checkbox" checked={!hidden.has(g.id)} onChange={() => toggleGroup(g.id)} />
+            {g.name_ja}
+          </label>
+        ))}
+
+        <h3>視点</h3>
+        <div className="row">
+          {VIEWS.map(([v, name]) => (
+            <button key={v} onClick={() => viewer?.setView(v)}>{name}</button>
+          ))}
+          <button onClick={() => viewer?.frame()}>全体</button>
+        </div>
+
+        <h3>ランドマーク</h3>
+        <label>
+          <input type="checkbox" checked={showLm} onChange={(e) => setShowLm(e.target.checked)} />
+          表示 ({visibleLandmarks.length})
+        </label>
+        <div className="row" style={{ marginTop: 6 }}>
+          {(["ja", "en", "id", "none"] as const).map((l) => (
+            <button key={l} className={label === l ? "active" : ""} onClick={() => setLabel(l)}>
+              {{ ja: "日本語", en: "English", id: "ID", none: "なし" }[l]}
+            </button>
+          ))}
+        </div>
+
+        <h3>骨盤の傾き (股関節軸まわり)</h3>
+        <input
+          type="range" min={-30} max={30} step={0.5} value={tilt}
+          onChange={(e) => {
+            const v = Number(e.target.value);
+            setTilt(v);
+            viewer?.setPelvicTilt(v);
+          }}
+        />
+        <div className="muted">{tilt > 0 ? "前傾" : tilt < 0 ? "後傾" : "中間"} {Math.abs(tilt)}°</div>
+
+        <h3>計測値</h3>
+        <table className="measures">
+          <tbody>
+            {values?.map((m) => (
+              <tr key={m.id} title={m.name_en}>
+                <td>{m.abbr} <span className="muted">{m.name_ja}</span></td>
+                <td className="v">{m.value.toFixed(1)}°</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  );
+}

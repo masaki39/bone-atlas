@@ -1,0 +1,45 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import { Atlas } from "../src/atlas";
+import { measureById, scenarioFromJSON, scenarioToJSON, SCENARIOS } from "../src/scenarios";
+import { posedLookup } from "../src/three/rig";
+import type { Manifest } from "../src/types";
+
+const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../../assets/manifest.json", import.meta.url)), "utf8")) as Manifest;
+const atlas = new Atlas(manifest, "/atlas");
+
+describe("scenarios", () => {
+  it("ids are unique", () => {
+    expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
+  });
+
+  for (const s of SCENARIOS) {
+    it(`${s.id}: measures are computable before and after`, () => {
+      for (const m of s.measures) {
+        expect(m, s.id).toBeDefined();
+        for (const id of m.requires) expect(atlas.landmarks.has(id), `${s.id} ${m.id} needs ${id}`).toBe(true);
+        for (const spec of [s.before, s.after]) {
+          const v = m.compute(posedLookup(atlas, spec.pose ?? {}));
+          expect(Number.isFinite(v), `${s.id} ${m.id}`).toBe(true);
+        }
+      }
+    });
+  }
+});
+
+describe("scenario JSON", () => {
+  it("round-trips every scenario", () => {
+    for (const s of SCENARIOS) {
+      const json = JSON.parse(JSON.stringify(scenarioToJSON(s)));
+      const back = scenarioFromJSON(json);
+      expect(back.measures.map((m) => m.id)).toEqual(s.measures.map((m) => m.id));
+      expect(back.after).toEqual(JSON.parse(JSON.stringify(s.after)));
+    }
+  });
+
+  it("rejects unknown measures", () => {
+    expect(() => measureById("nope")).toThrow();
+    expect(measureById("LK-T12-L2").id).toBe("LK-T12-L2");
+  });
+});

@@ -1,0 +1,151 @@
+import { cervicalLordosis, cervicalSva, derivedPoints, lumbarLordosis, maxCoronalCobb, pelvicIncidence, pelvicTilt, sacralSlope, sva, thoracicKyphosis } from "../measures";
+import type { PointLookup, Vec3 } from "../types";
+import { add, length, midpoint, normalize, scale, sub } from "../vec";
+import type { AtlasViewer } from "./viewer";
+
+export const COLORS = {
+  PI: 0xffa940,
+  PT: 0x73d13d,
+  SS: 0x40c4ff,
+  LL: 0xf759ab,
+  ref: 0x8c8c8c,
+};
+
+const fmt = (v: number) => `${v.toFixed(1)}°`;
+
+/** 線分 a→b を前後に延ばす。 */
+function extend(a: Vec3, b: Vec3, before: number, after: number): Vec3[] {
+  const d = normalize(sub(b, a));
+  return [sub(a, scale(d, before)), add(b, scale(d, after))];
+}
+
+/**
+ * 脊柱骨盤パラメータ (PI / PT / SS) の作図を追加する。戻り値で削除。
+ * 矢状面 (右側面 or 左側面) から見ると分かりやすい。
+ */
+export function addPelvicParameterOverlays(viewer: AtlasViewer, opts: { labels?: boolean } = {}): () => void {
+  const ids: string[] = [];
+  const line = (id: string, pts: (g: PointLookup) => Vec3[], color: number, dashed = false) => {
+    viewer.addOverlay(id, pts, { color, dashed });
+    ids.push(id);
+  };
+  const hip = derivedPoints.hipAxisCenter;
+  const s1 = derivedPoints.s1Mid;
+
+  // 股関節軸と S1 終板
+  line("hip-axis", (g) => [g("femoral_head_center_R"), g("femoral_head_center_L")], COLORS.ref, true);
+  line("s1-endplate", (g) => extend(g("S1_sup_post"), g("S1_sup_ant"), 15, 25), COLORS.SS);
+  // SS: S1 中点を通る水平線
+  line("ss-horizontal", (g) => [add(s1(g), [0, 0, -40]), add(s1(g), [0, 0, 45])], COLORS.SS, true);
+  // PI: S1 終板の垂線と、S1 中点 → 股関節軸中心
+  line("pi-perpendicular", (g) => {
+    const e = sub(g("S1_sup_ant"), g("S1_sup_post"));
+    const toHip = sub(hip(g), s1(g));
+    let n: Vec3 = normalize([0, -e[2], e[1]]);
+    if (n[1] * toHip[1] + n[2] * toHip[2] < 0) n = scale(n, -1);
+    return [s1(g), add(s1(g), scale(n, length(toHip)))];
+  }, COLORS.PI, true);
+  line("s1-to-hip", (g) => [s1(g), hip(g)], COLORS.PI);
+  // PT: 股関節軸中心からの鉛直線
+  line("pt-vertical", (g) => [hip(g), add(hip(g), [0, s1(g)[1] - hip(g)[1], 0])], COLORS.PT, true);
+
+  if (opts.labels !== false) {
+    const lbl = (id: string, at: (g: PointLookup) => Vec3, text: (g: PointLookup) => string) => {
+      viewer.addLabel(id, at, text);
+      ids.push(`label:${id}`);
+    };
+    lbl("PI", (g) => add(s1(g), scale(sub(hip(g), s1(g)), 0.45)), (g) => `PI ${fmt(pelvicIncidence(g))}`);
+    lbl("SS", (g) => add(g("S1_sup_ant"), [0, 0, 35]), (g) => `SS ${fmt(sacralSlope(g))}`);
+    lbl("PT", (g) => add(hip(g), [0, -18, 0]), (g) => `PT ${fmt(pelvicTilt(g))}`);
+  }
+
+  return () => {
+    for (const id of ids) {
+      if (id.startsWith("label:")) viewer.removeLabel(id.slice(6));
+      else viewer.removeOverlay(id);
+    }
+  };
+}
+
+/** 腰椎前弯 (L1 上縁 – S1 上縁) の作図を追加する。 */
+export function addLumbarLordosisOverlays(viewer: AtlasViewer): () => void {
+  viewer.addOverlay("ll-l1", (g) => extend(g("L1_sup_post"), g("L1_sup_ant"), 30, 40), { color: COLORS.LL });
+  viewer.addOverlay("ll-s1", (g) => extend(g("S1_sup_post"), g("S1_sup_ant"), 30, 40), { color: COLORS.LL });
+  viewer.addLabel("LL", (g) => add(g("L3_sup_ant"), [0, 0, 60]), (g) => `LL ${fmt(lumbarLordosis(g))}`);
+  return () => {
+    viewer.removeOverlay("ll-l1");
+    viewer.removeOverlay("ll-s1");
+    viewer.removeLabel("LL");
+  };
+}
+
+/** SVA (C7 垂線と S1 後上縁の水平距離) の作図。 */
+export function addSvaOverlays(viewer: AtlasViewer): () => void {
+  const c = 0xffd666;
+  viewer.addOverlay("sva-plumb", (g) => [g("C7_body_center"), [g("C7_body_center")[0], g("S1_sup_post")[1] - 10, g("C7_body_center")[2]]], { color: c, dashed: true });
+  viewer.addOverlay("sva-s1", (g) => [add(g("S1_sup_post"), [0, 25, 0]), add(g("S1_sup_post"), [0, -25, 0])], { color: c });
+  viewer.addOverlay("sva-dist", (g) => {
+    const y = g("S1_sup_post")[1] - 6;
+    return [[0, y, g("S1_sup_post")[2]], [0, y, g("C7_body_center")[2]]];
+  }, { color: c });
+  viewer.addLabel("SVA", (g) => [0, (g("S1_sup_post")[1] * 2 + g("C7_body_center")[1]) / 3, g("C7_body_center")[2] + 18], (g) => `SVA ${sva(g).toFixed(0)} mm`);
+  return () => {
+    for (const id of ["sva-plumb", "sva-s1", "sva-dist"]) viewer.removeOverlay(id);
+    viewer.removeLabel("SVA");
+  };
+}
+
+/** 冠状面の最大 Cobb 角の作図 (終椎を毎フレーム選び直す)。 */
+export function addCoronalCobbOverlays(viewer: AtlasViewer, range: [string, string] = ["T1", "L5"]): () => void {
+  const c = 0x36cfc9;
+  const line = (g: PointLookup, prefix: string): Vec3[] => {
+    const l = g(`${prefix}_L`);
+    const r = g(`${prefix}_R`);
+    const d = normalize(sub(l, r));
+    return [sub(r, scale(d, 35)), add(l, scale(d, 35))];
+  };
+  viewer.addOverlay("cobb-upper", (g) => line(g, `${maxCoronalCobb(g, ...range).upper}_sup`), { color: c });
+  viewer.addOverlay("cobb-lower", (g) => line(g, `${maxCoronalCobb(g, ...range).lower}_inf`), { color: c });
+  viewer.addLabel("Cobb", (g) => {
+    const m = maxCoronalCobb(g, ...range);
+    const a = g(`${m.upper}_sup_L`);
+    const b = g(`${m.lower}_inf_L`);
+    return [Math.max(a[0], b[0]) + 45, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  }, (g) => {
+    const m = maxCoronalCobb(g, ...range);
+    return `Cobb ${m.angle.toFixed(1)}° (${m.upper}–${m.lower})`;
+  });
+  return () => {
+    viewer.removeOverlay("cobb-upper");
+    viewer.removeOverlay("cobb-lower");
+    viewer.removeLabel("Cobb");
+  };
+}
+
+/** 終板 2 本で矢状面 Cobb 角を作図する汎用版。 */
+export function addSagittalCobbOverlays(viewer: AtlasViewer, id: string, upper: string, lower: string, label: (g: PointLookup) => string, color = 0x73d13d): () => void {
+  viewer.addOverlay(`${id}-u`, (g) => extend(g(`${upper}_post`), g(`${upper}_ant`), 30, 40), { color });
+  viewer.addOverlay(`${id}-l`, (g) => extend(g(`${lower}_post`), g(`${lower}_ant`), 30, 40), { color });
+  viewer.addLabel(id, (g) => add(midpoint(g(`${upper}_ant`), g(`${lower}_ant`)), [0, 0, 70]), label);
+  return () => {
+    viewer.removeOverlay(`${id}-u`);
+    viewer.removeOverlay(`${id}-l`);
+    viewer.removeLabel(id);
+  };
+}
+
+/** 胸椎後弯 (T4–T12)。 */
+export const addKyphosisOverlays = (viewer: AtlasViewer) =>
+  addSagittalCobbOverlays(viewer, "TK", "T4_sup", "T12_inf", (g) => `TK ${thoracicKyphosis(g).toFixed(1)}°`, 0x73d13d);
+
+/** 頸椎前弯 (C2–C7) と cSVA。 */
+export function addCervicalOverlays(viewer: AtlasViewer): () => void {
+  const off = addSagittalCobbOverlays(viewer, "CL", "C2_inf", "C7_inf", (g) => `CL ${cervicalLordosis(g).toFixed(1)}°`, 0x9254de);
+  viewer.addOverlay("csva", (g) => [g("C2_body_center"), [g("C2_body_center")[0], g("C7_sup_post")[1], g("C2_body_center")[2]]], { color: 0xffd666, dashed: true });
+  viewer.addLabel("cSVA", (g) => add(g("C7_sup_post"), [0, -12, -25]), (g) => `cSVA ${cervicalSva(g).toFixed(0)} mm`);
+  return () => {
+    off();
+    viewer.removeOverlay("csva");
+    viewer.removeLabel("cSVA");
+  };
+}

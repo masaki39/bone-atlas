@@ -1,0 +1,939 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DObject, CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { fromLocal, isVertebra, vertebraFrame, type VertebraFrame } from "../anatomy";
+import type { Atlas } from "../atlas";
+import { classifyPointAll, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, type PieceLabel } from "../deform";
+import { lerpPose, type Pose } from "../pose";
+import type { CutSpec, MorphSpec, OverlayKind, SceneSpec } from "../scene";
+import type { PointLookup, Vec3 } from "../types";
+import { MATERIALS, type SceneContext } from "./context";
+import { Implants } from "./implants";
+import {
+  addCervicalOverlays,
+  addCoronalCobbOverlays,
+  addKyphosisOverlays,
+  addLumbarLordosisOverlays,
+  addPelvicParameterOverlays,
+  addSvaOverlays,
+} from "./overlays";
+import { Rig } from "./rig";
+import { SoftTissue } from "./soft";
+
+export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
+
+/** 視点の方向 (注視点からカメラへの向き) と上方向。 */
+const VIEWS: Record<ViewName, { dir: Vec3; up: Vec3 }> = {
+  anterior: { dir: [0, 0, 1], up: [0, 1, 0] },
+  posterior: { dir: [0, 0, -1], up: [0, 1, 0] },
+  right: { dir: [-1, 0, 0], up: [0, 1, 0] },
+  left: { dir: [1, 0, 0], up: [0, 1, 0] },
+  superior: { dir: [0, 1, 0], up: [0, 0, -1] },
+  inferior: { dir: [0, -1, 0], up: [0, 0, 1] },
+};
+
+export interface ViewerOptions {
+  /** 背景色。null で透過。 */
+  background?: THREE.ColorRepresentation | null;
+  boneColor?: THREE.ColorRepresentation;
+  /** 透視投影の画角 (度)。小さいほど X 線像に近い見え方になる。 */
+  fov?: number;
+}
+
+export interface LandmarkStyle {
+  color?: THREE.ColorRepresentation;
+  /** 半径 (mm) */
+  size?: number;
+  /** ラベル表示: 日本語名 / 英語名 / ID / なし */
+  label?: "ja" | "en" | "id" | false;
+}
+
+export interface OverlayStyle {
+  color?: THREE.ColorRepresentation;
+  dashed?: boolean;
+  closed?: boolean;
+  /** 線の太さ (px) */
+  width?: number;
+}
+
+interface Overlay {
+  line: Line2;
+  points: (get: PointLookup) => Vec3[];
+  closed: boolean;
+  last: Float32Array | null;
+}
+
+interface FloatingLabel {
+  obj: CSS2DObject;
+  at: (get: PointLookup) => Vec3;
+  text?: (get: PointLookup) => string;
+}
+
+export interface PickResult {
+  bone: string;
+  /** 骨のローカル座標 (= atlas 座標) での位置 */
+  local: Vec3;
+  world: Vec3;
+}
+
+interface Flap {
+  bone: string;
+  label: "flapL" | "flapR";
+  outer: THREE.Group;
+  inner: THREE.Group;
+  hinge: Vec3;
+  up: Vec3;
+}
+
+interface Animation {
+  from: SceneSpec;
+  to: SceneSpec;
+  t0: number;
+  ms: number;
+  resolve: () => void;
+}
+
+const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+
+/**
+ * bone-atlas の three.js ビューア。React などのフレームワークに依存しない。
+ *
+ *   const atlas = await loadAtlas();
+ *   const viewer = new AtlasViewer(el);
+ *   await viewer.load(atlas, { groups: ["pelvis", "femur", "lumbar"] });
+ *   viewer.applyScene({ pose: spondylolisthesis("L4", 20), soft: { cord: true } });
+ */
+export class AtlasViewer {
+  readonly scene = new THREE.Scene();
+  readonly camera: THREE.PerspectiveCamera;
+  readonly renderer: THREE.WebGLRenderer;
+  readonly labelRenderer = new CSS2DRenderer();
+  readonly controls: OrbitControls;
+  /** シーンのルート (atlas 座標系) */
+  readonly root = new THREE.Group();
+
+  atlas: Atlas | null = null;
+  rig: Rig | null = null;
+  /** 骨 ID → 主となるメッシュ (切除がなければ骨全体) */
+  readonly bones = new Map<string, THREE.Mesh>();
+
+  private readonly container: HTMLElement;
+  private readonly boneMaterial: THREE.MeshStandardMaterial;
+  private readonly boneMaterials = new Map<string, THREE.MeshStandardMaterial>();
+  private readonly restPositions = new Map<string, Float32Array>();
+  private readonly pieces = new Map<string, THREE.Mesh[]>();
+  private readonly markers = new Map<string, THREE.Mesh>();
+  private readonly overlays = new Map<string, Overlay>();
+  private readonly labels = new Map<string, FloatingLabel>();
+  private readonly frameCallbacks = new Set<() => void>();
+  private readonly resizeObserver: ResizeObserver;
+  private readonly loader = new GLTFLoader();
+  private readonly hidden = new Set<string>();
+
+  private morphs = new Map<string, MorphSpec>();
+  private cuts: CutSpec[] = [];
+  private flaps: Flap[] = [];
+  private soft: SoftTissue | null = null;
+  private implants: Implants | null = null;
+  private spacers: THREE.Object3D[] = [];
+  private sceneOverlayOff: (() => void)[] = [];
+  private currentScene: SceneSpec = {};
+  private pose: Pose = {};
+  private animation: Animation | null = null;
+  private resectedMaterial = MATERIALS.resected();
+  private showResected = true;
+  private sceneDirty = false;
+
+  constructor(container: HTMLElement, options: ViewerOptions = {}) {
+    this.container = container;
+    const { width, height } = this.size();
+
+    this.camera = new THREE.PerspectiveCamera(options.fov ?? 25, width / height, 1, 20000);
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: options.background === null });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setSize(width, height);
+    if (options.background !== null) this.scene.background = new THREE.Color(options.background ?? 0x111418);
+    container.appendChild(this.renderer.domElement);
+
+    // 金属を金属らしく見せるための環境光
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.35;
+    pmrem.dispose();
+
+    this.labelRenderer.setSize(width, height);
+    Object.assign(this.labelRenderer.domElement.style, { position: "absolute", inset: "0", pointerEvents: "none" });
+    if (getComputedStyle(container).position === "static") container.style.position = "relative";
+    container.appendChild(this.labelRenderer.domElement);
+
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.4));
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(0.5, 1, 1);
+    this.camera.add(key);
+    this.scene.add(this.camera);
+
+    this.boneMaterial = new THREE.MeshStandardMaterial({ color: options.boneColor ?? 0xe9dfc9, roughness: 0.65, metalness: 0 });
+
+    this.scene.add(this.root);
+    this.setView("anterior", { target: [0, 60, 0], distance: 1400 });
+
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(container);
+    this.renderer.setAnimationLoop(() => this.tick());
+  }
+
+  // ---------------------------------------------------------------- 読み込み
+
+  /** 骨を読み込む。bones / groups を省略するとすべて。 */
+  async load(atlas: Atlas, opts: { bones?: string[]; groups?: string[] } = {}): Promise<void> {
+    if (this.atlas !== atlas) {
+      this.atlas = atlas;
+      this.rig = new Rig(atlas, this.root);
+    }
+    let ids = opts.bones ?? atlas.manifest.bones.map((b) => b.id);
+    if (opts.groups) ids = ids.filter((id) => opts.groups!.includes(atlas.bone(id).group));
+    await Promise.all(ids.filter((id) => !this.bones.has(id)).map((id) => this.loadBone(id)));
+    // 椎間板と脊髄 (既定のシーン) を付ける
+    this.applyScene(this.currentScene);
+  }
+
+  private async loadBone(id: string): Promise<void> {
+    const atlas = this.atlas!;
+    const buffer = await atlas.modelData(id);
+    const gltf = await this.loader.parseAsync(buffer, "");
+    let mesh: THREE.Mesh | null = null;
+    gltf.scene.traverse((o) => {
+      if (!mesh && (o as THREE.Mesh).isMesh) mesh = o as THREE.Mesh;
+    });
+    if (!mesh) throw new Error(`no mesh in ${id}`);
+    const m = mesh as THREE.Mesh;
+    let geom = m.geometry;
+    if (!geom.index) geom = geom.clone();
+    geom.computeVertexNormals();
+    this.restPositions.set(id, new Float32Array((geom.getAttribute("position") as THREE.BufferAttribute).array));
+    const mat = this.boneMaterial.clone();
+    this.boneMaterials.set(id, mat);
+    const full = new THREE.Mesh(geom, mat);
+    full.name = id;
+    full.userData.bone = id;
+    this.bones.set(id, full);
+    this.pieces.set(id, [full]);
+    this.rig!.frameOf(id).add(full);
+  }
+
+  /** 読み込み済みの骨。 */
+  get loadedBones(): string[] {
+    return [...this.bones.keys()];
+  }
+
+  // ---------------------------------------------------------------- 骨の表示
+
+  setBoneVisible(id: string, visible: boolean): void {
+    if (visible) this.hidden.delete(id);
+    else this.hidden.add(id);
+    for (const m of this.pieces.get(id) ?? []) m.visible = visible;
+    // 椎間板・脊髄は表示中の骨にだけ付くので作り直す
+    if (this.soft) this.sceneDirty = true;
+  }
+
+  setGroupVisible(group: string, visible: boolean): void {
+    for (const id of this.bones.keys()) if (this.atlas?.bone(id).group === group) this.setBoneVisible(id, visible);
+  }
+
+  isBoneVisible(id: string): boolean {
+    return this.bones.has(id) && !this.hidden.has(id);
+  }
+
+  /** 色・不透明度を変える。color を省略すると元の色に戻す。 */
+  setBoneStyle(id: string, style: { color?: THREE.ColorRepresentation; opacity?: number }): void {
+    const mat = this.boneMaterials.get(id);
+    if (!mat) return;
+    mat.color.set(style.color ?? this.boneMaterial.color);
+    const op = style.opacity ?? 1;
+    mat.opacity = op;
+    mat.transparent = op < 1;
+    mat.depthWrite = op >= 1;
+    mat.needsUpdate = true;
+  }
+
+  // ---------------------------------------------------------------- 姿勢
+
+  /** 骨盤 (と脊柱) を股関節軸まわりに傾ける。正 = 前傾 (度)。 */
+  setPelvicTilt(deg: number): void {
+    this.setPose({ ...this.pose, pelvicTilt: deg });
+  }
+
+  /** 脊柱・骨盤のポーズを当てる。 */
+  setPose(pose: Pose): void {
+    this.pose = pose;
+    this.currentScene = { ...this.currentScene, pose };
+    this.rig?.applyPose(pose);
+  }
+
+  getPose(): Pose {
+    return this.pose;
+  }
+
+  /**
+   * 水平断: 高さ y (atlas 座標, mm) より上を描かない。null で解除。
+   * 切り口は中が見えるように裏面も描く。
+   */
+  setSection(y: number | null): void {
+    if (y === null) {
+      this.renderer.clippingPlanes = [];
+      return;
+    }
+    this.root.updateMatrixWorld(true);
+    const p = this.root.localToWorld(new THREE.Vector3(0, y, 0));
+    this.renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), p.y)];
+    for (const m of this.boneMaterials.values()) {
+      m.side = THREE.DoubleSide;
+      m.needsUpdate = true;
+    }
+  }
+
+  // ---------------------------------------------------------------- ランドマーク
+
+  /** 椎骨の局所座標系 (静止姿勢)。 */
+  boneFrame = (bone: string): VertebraFrame | null => (this.atlas ? vertebraFrame(this.atlas, bone) : null);
+
+  /** ランドマークの (変形後の) 骨ローカル座標。 */
+  landmarkLocal = (id: string): Vec3 => {
+    const l = this.atlas!.landmark(id);
+    const m = this.morphs.get(l.bone);
+    const f = m ? this.boneFrame(l.bone) : null;
+    return m && f ? morphPoint(m, f, l.position) : l.position;
+  };
+
+  /** 骨の上の点が乗っている座標系 (切除で分かれた部分を考える)。 */
+  segmentFor = (bone: string, p: Vec3): THREE.Object3D => {
+    const rig = this.rig!;
+    if (!this.cuts.some((c) => c.bone === bone)) return rig.frameOf(bone);
+    return this.segmentForLabel(bone, classifyPointAll(this.cuts, this.boneFrame, bone, p));
+  };
+
+  private segmentForLabel(bone: string, label: PieceLabel): THREE.Object3D {
+    const rig = this.rig!;
+    switch (label) {
+      case "upper":
+        return rig.upperFrameOf(bone);
+      case "lowerSeg":
+        return rig.lowerFrameOf(bone);
+      case "flapL":
+      case "flapR":
+        return this.flaps.find((f) => f.bone === bone && f.label === label)?.inner ?? rig.frameOf(bone);
+      default:
+        return rig.frameOf(bone);
+    }
+  }
+
+  /** 現在の姿勢でのランドマーク位置 (atlas / ワールド座標)。 */
+  landmarkWorld = (id: string): Vec3 => {
+    const l = this.atlas!.landmark(id);
+    const seg = this.segmentFor(l.bone, l.position);
+    seg.updateWorldMatrix(true, false);
+    const v = new THREE.Vector3(...this.landmarkLocal(id)).applyMatrix4(seg.matrixWorld);
+    this.root.worldToLocal(v);
+    return [v.x, v.y, v.z];
+  };
+
+  /** 計測関数にそのまま渡せる座標の引き方。 */
+  get lookup(): PointLookup {
+    return this.landmarkWorld;
+  }
+
+  showLandmarks(ids: string[], style: LandmarkStyle = {}): void {
+    const atlas = this.atlas!;
+    for (const id of ids) {
+      this.hideLandmarks([id]);
+      if (!atlas.landmarks.has(id)) continue;
+      const l = atlas.landmark(id);
+      const mat = new THREE.MeshBasicMaterial({ color: style.color ?? 0xff4d4f, depthTest: false });
+      const marker = new THREE.Mesh(new THREE.SphereGeometry(style.size ?? 2.5, 16, 12), mat);
+      marker.renderOrder = 10;
+      marker.position.set(...this.landmarkLocal(id));
+      marker.userData.landmark = id;
+      const label = style.label ?? "ja";
+      if (label) {
+        const text = label === "ja" ? l.name_ja : label === "en" ? l.name_en : l.id;
+        const obj = new CSS2DObject(makeLabel(text, "landmark"));
+        obj.center.set(-0.08, 0.5);
+        marker.add(obj);
+      }
+      this.segmentFor(l.bone, l.position).add(marker);
+      this.markers.set(id, marker);
+    }
+  }
+
+  hideLandmarks(ids?: string[]): void {
+    for (const id of ids ?? [...this.markers.keys()]) {
+      const m = this.markers.get(id);
+      if (!m) continue;
+      m.removeFromParent();
+      m.traverse((o) => {
+        if (o instanceof CSS2DObject) o.element.remove();
+      });
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+      this.markers.delete(id);
+    }
+  }
+
+  /** ランドマーク位置を変更する (エディタ用)。 */
+  moveLandmark(id: string, local: Vec3): void {
+    const l = this.atlas!.landmark(id);
+    l.position = local;
+    l.method = "manual";
+    this.markers.get(id)?.position.set(...local);
+  }
+
+  // ---------------------------------------------------------------- 疾患・術式のシーン
+
+  private get ctx(): SceneContext {
+    return { atlas: this.atlas!, local: this.landmarkLocal, segmentFor: this.segmentFor, frame: this.boneFrame, visible: (b) => this.isBoneVisible(b), root: this.root };
+  }
+
+  /** 状態をまるごと当てる (前の状態は消える)。 */
+  applyScene(spec: SceneSpec): void {
+    if (!this.atlas || !this.rig) throw new Error("load() first");
+    this.animation?.resolve();
+    this.animation = null;
+    this.clearScene();
+    this.sceneDirty = false;
+    this.currentScene = spec;
+    this.showResected = spec.showResected ?? true;
+    this.morphs = new Map((spec.morphs ?? []).map((m) => [m.bone, m]));
+    this.cuts = spec.cuts ?? [];
+    this.updateMorphGeometry();
+    this.rebuildPieces();
+    this.applyCutAngles(this.cuts);
+    this.applyMorphMotion();
+    this.setPose(spec.pose ?? {});
+    this.root.updateMatrixWorld(true);
+
+    const ctx = this.ctx;
+    const anky = this.boneMaterial.clone();
+    this.soft = new SoftTissue(ctx, spec.soft ?? {}, anky);
+    this.root.add(this.soft.group);
+    if (spec.implants?.length || spec.arrows?.length) {
+      this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? []);
+      this.root.add(this.implants.group);
+    }
+    this.addSpacers();
+    for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
+    const tint = spec.tint ?? {};
+    for (const bone of new Set([...Object.keys(tint), ...(spec.ghost ?? [])])) {
+      this.setBoneStyle(bone, { color: tint[bone], opacity: spec.ghost?.includes(bone) ? 0.3 : 1 });
+    }
+    this.refreshMarkers();
+  }
+
+  /** 現在の状態。 */
+  get currentSceneSpec(): SceneSpec {
+    return this.currentScene;
+  }
+
+  /** 正常 (何もない) 状態に戻す。 */
+  resetScene(): void {
+    this.applyScene({});
+  }
+
+  /**
+   * from → to へなめらかに動かす。ポーズ・骨折の潰れ・骨切りの角度・椎弓の開き方を補間し、
+   * インプラントなど to にしかないものは最後に現れる。
+   */
+  animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
+    // 半透明の骨は動いている間も両方の分を見せる
+    this.applyScene({ ...from, ghost: [...new Set([...(from.ghost ?? []), ...(to.ghost ?? [])])] });
+    // to で新しく加わる切除は最初から見せる (角度は 0 から)
+    const extra = (to.cuts ?? []).filter((c) => !(from.cuts ?? []).some((d) => d.bone === c.bone && d.kind === c.kind));
+    if (extra.length) {
+      this.cuts = [...(from.cuts ?? []), ...extra];
+      this.rebuildPieces();
+      this.applyCutAngles(this.cuts, 0);
+      this.refreshMarkers();
+    }
+    return new Promise((resolve) => {
+      this.animation = { from, to, t0: performance.now(), ms, resolve };
+    });
+  }
+
+  private stepAnimation(now: number): void {
+    const a = this.animation!;
+    const k = Math.min(1, (now - a.t0) / a.ms);
+    const e = easeInOut(k);
+    // 変形の補間
+    const bones = new Set([...(a.from.morphs ?? []), ...(a.to.morphs ?? [])].map((m) => m.bone));
+    const morphs = new Map<string, MorphSpec>();
+    for (const b of bones) {
+      const f = a.from.morphs?.find((m) => m.bone === b);
+      const t = a.to.morphs?.find((m) => m.bone === b);
+      const base = t ?? f!;
+      morphs.set(b, { ...base, amount: (f?.amount ?? 0) + ((t?.amount ?? 0) - (f?.amount ?? 0)) * e, retropulsion: (f?.retropulsion ?? 0) + ((t?.retropulsion ?? 0) - (f?.retropulsion ?? 0)) * e });
+    }
+    this.morphs = morphs;
+    this.updateMorphGeometry();
+    // 骨切り角の補間
+    const cuts = this.cuts.map((c) => {
+      const t = a.to.cuts?.find((d) => d.bone === c.bone && d.kind === c.kind);
+      const f = a.from.cuts?.find((d) => d.bone === c.bone && d.kind === c.kind);
+      const fa = f?.angle ?? 0;
+      const ta = t ? t.angle ?? (c.kind === "pso" ? 30 : c.kind === "chance" ? 15 : 35) : 0;
+      return { ...c, angle: fa + (ta - fa) * e };
+    });
+    this.applyCutAngles(cuts);
+    this.applyMorphMotion();
+    this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
+    if (k >= 1) {
+      const done = a.resolve;
+      this.animation = null;
+      this.applyScene(a.to);
+      done();
+    }
+  }
+
+  private clearScene(): void {
+    this.soft?.dispose();
+    this.soft = null;
+    this.implants?.dispose();
+    this.implants = null;
+    for (const s of this.spacers) {
+      s.removeFromParent();
+      (s as THREE.Mesh).geometry?.dispose();
+    }
+    this.spacers = [];
+    for (const off of this.sceneOverlayOff) off();
+    this.sceneOverlayOff = [];
+    for (const bone of [...Object.keys(this.currentScene.tint ?? {}), ...(this.currentScene.ghost ?? [])]) this.setBoneStyle(bone, {});
+    this.rig?.resetOsteotomies();
+  }
+
+  private addSceneOverlay(kind: OverlayKind): () => void {
+    switch (kind) {
+      case "pelvic":
+        return addPelvicParameterOverlays(this);
+      case "lordosis":
+        return addLumbarLordosisOverlays(this);
+      case "kyphosis":
+        return addKyphosisOverlays(this);
+      case "sva":
+        return addSvaOverlays(this);
+      case "coronal":
+        return addCoronalCobbOverlays(this);
+      case "cervical":
+        return addCervicalOverlays(this);
+    }
+  }
+
+  /** 変形を頂点に当てる。 */
+  private updateMorphGeometry(): void {
+    for (const [id, rest] of this.restPositions) {
+      const mesh = this.bones.get(id);
+      if (!mesh) continue;
+      const pos = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+      const m = this.morphs.get(id);
+      const f = m ? this.boneFrame(id) : null;
+      const arr = pos.array as Float32Array;
+      if (!m || !f) {
+        if (mesh.userData.morphed) {
+          arr.set(rest);
+          pos.needsUpdate = true;
+          mesh.geometry.computeVertexNormals();
+          mesh.userData.morphed = false;
+        }
+        continue;
+      }
+      for (let i = 0; i < rest.length; i += 3) {
+        const q = morphPoint(m, f, [rest[i], rest[i + 1], rest[i + 2]]);
+        arr[i] = q[0];
+        arr[i + 1] = q[1];
+        arr[i + 2] = q[2];
+      }
+      pos.needsUpdate = true;
+      mesh.geometry.computeVertexNormals();
+      mesh.geometry.computeBoundingSphere();
+      mesh.userData.morphed = true;
+    }
+  }
+
+  /** 変形した椎骨の上の脊柱を、潰れた上終板に乗せる。 */
+  private applyMorphMotion(): void {
+    const rig = this.rig!;
+    for (const [bone, m] of this.morphs) {
+      if (this.cuts.some((c) => c.bone === bone && (c.kind === "pso" || c.kind === "chance"))) continue;
+      const f = this.boneFrame(bone);
+      if (!f || !isVertebra(bone)) continue;
+      const mo = morphUpperMotion(m, f);
+      rig.setOsteotomy(bone, mo.hinge, f.left, mo.flexion, mo.drop);
+    }
+  }
+
+  /** 骨切り・椎弓形成の角度を当てる。 */
+  private applyCutAngles(cuts: CutSpec[], override?: number): void {
+    const rig = this.rig!;
+    for (const c of cuts) {
+      const f = this.boneFrame(c.bone);
+      if (!f) continue;
+      const cut = override === undefined ? c : { ...c, angle: override };
+      const os = osteotomyHinge(cut, f);
+      if (os) rig.setOsteotomy(c.bone, os.hinge, f.left, os.flexion);
+      for (const h of laminoplastyHinges(cut, f)) {
+        const flap = this.flaps.find((x) => x.bone === c.bone && x.label === h.label);
+        if (!flap) continue;
+        flap.outer.quaternion.setFromAxisAngle(new THREE.Vector3(...f.up), THREE.MathUtils.degToRad(h.rotation));
+      }
+    }
+  }
+
+  /** 切除に合わせて骨を部分に分ける。 */
+  private rebuildPieces(): void {
+    const rig = this.rig;
+    if (!rig) return;
+    for (const f of this.flaps) f.outer.removeFromParent();
+    this.flaps = [];
+    for (const c of this.cuts) {
+      const fr = this.boneFrame(c.bone);
+      if (!fr) continue;
+      for (const h of laminoplastyHinges(c, fr)) {
+        const outer = new THREE.Group();
+        const inner = new THREE.Group();
+        outer.position.set(...h.hinge);
+        inner.position.set(-h.hinge[0], -h.hinge[1], -h.hinge[2]);
+        outer.add(inner);
+        rig.frameOf(c.bone).add(outer);
+        this.flaps.push({ bone: c.bone, label: h.label, outer, inner, hinge: h.hinge, up: fr.up });
+      }
+    }
+
+    for (const [id, full] of this.bones) {
+      for (const p of this.pieces.get(id) ?? []) {
+        if (p !== full) {
+          p.removeFromParent();
+          p.geometry.setIndex(null);
+          p.geometry.dispose();
+        }
+      }
+      const myCuts = this.cuts.filter((c) => c.bone === id);
+      if (!myCuts.length) {
+        rig.frameOf(id).add(full);
+        full.visible = !this.hidden.has(id);
+        this.pieces.set(id, [full]);
+        continue;
+      }
+      full.removeFromParent();
+      const rest = this.restPositions.get(id)!;
+      const index = full.geometry.index!;
+      const groups = new Map<PieceLabel, number[]>();
+      const tri: Vec3 = [0, 0, 0];
+      for (let i = 0; i < index.count; i += 3) {
+        const a = index.getX(i) * 3;
+        const b = index.getX(i + 1) * 3;
+        const c = index.getX(i + 2) * 3;
+        tri[0] = (rest[a] + rest[b] + rest[c]) / 3;
+        tri[1] = (rest[a + 1] + rest[b + 1] + rest[c + 1]) / 3;
+        tri[2] = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
+        const label = classifyPointAll(myCuts, this.boneFrame, id, tri);
+        let arr = groups.get(label);
+        if (!arr) groups.set(label, (arr = []));
+        arr.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
+      }
+      const list: THREE.Mesh[] = [];
+      for (const [label, idx] of groups) {
+        if (label === "removed" && !this.showResected) continue;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", full.geometry.getAttribute("position"));
+        g.setAttribute("normal", full.geometry.getAttribute("normal"));
+        g.setIndex(idx);
+        const mesh = new THREE.Mesh(g, label === "removed" ? this.resectedMaterial : full.material);
+        mesh.name = `${id}:${label}`;
+        mesh.userData.bone = id;
+        mesh.userData.piece = label;
+        mesh.visible = !this.hidden.has(id);
+        if (label === "removed") mesh.renderOrder = 3;
+        this.segmentForLabel(id, label).add(mesh);
+        list.push(mesh);
+      }
+      this.pieces.set(id, list);
+    }
+  }
+
+  /** 椎弓形成のスペーサー (最終状態のみ)。 */
+  private addSpacers(): void {
+    const mat = MATERIALS.cement();
+    for (const c of this.cuts) {
+      if (c.kind !== "laminoplastyOpen" && c.kind !== "laminoplastyFrench") continue;
+      const f = this.boneFrame(c.bone);
+      if (!f) continue;
+      const hinges = laminoplastyHinges(c, f);
+      const a = f.aCanalPost - 4;
+      let p: Vec3, q: Vec3;
+      if (c.kind === "laminoplastyOpen") {
+        const s = c.side === "R" ? -1 : 1;
+        p = fromLocal(f, [s * (f.laminaHalf + 0.5), 0, a]);
+        q = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [s * (f.laminaHalf - 2.2), 0, a]));
+      } else {
+        p = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [1.5, 0, a - 3]));
+        q = rotateAboutUp(f, hinges[1].hinge, hinges[1].rotation, fromLocal(f, [-1.5, 0, a - 3]));
+      }
+      const pv = new THREE.Vector3(...p);
+      const qv = new THREE.Vector3(...q);
+      const len = Math.max(pv.distanceTo(qv), 2);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(len + 1.5, f.height * 0.55, 4.5), mat);
+      box.position.copy(pv).add(qv).multiplyScalar(0.5);
+      const x = qv.clone().sub(pv).normalize();
+      const y = new THREE.Vector3(...f.up);
+      const z = new THREE.Vector3().crossVectors(x, y).normalize();
+      box.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(z, x), z));
+      box.name = `spacer-${c.bone}`;
+      this.rig!.frameOf(c.bone).add(box);
+      this.spacers.push(box);
+    }
+  }
+
+  /** 切除・変形でランドマークの位置や座標系が変わったら表示中のマーカーを付け直す。 */
+  private refreshMarkers(): void {
+    for (const [id, m] of this.markers) {
+      const l = this.atlas!.landmark(id);
+      m.position.set(...this.landmarkLocal(id));
+      const seg = this.segmentFor(l.bone, l.position);
+      if (m.parent !== seg) seg.add(m);
+    }
+  }
+
+  // ---------------------------------------------------------------- 線・ラベル
+
+  /** 毎フレーム更新される折れ線。points は現在の姿勢でのランドマークから計算する。 */
+  addOverlay(id: string, points: (get: PointLookup) => Vec3[], style: OverlayStyle = {}): void {
+    this.removeOverlay(id);
+    const mat = new LineMaterial({
+      color: new THREE.Color(style.color ?? 0x40c4ff).getHex(),
+      linewidth: style.width ?? 2.5,
+      dashed: !!style.dashed,
+      dashSize: 6,
+      gapSize: 4,
+      depthTest: false,
+      transparent: true,
+    });
+    const line = new Line2(new LineGeometry(), mat);
+    line.renderOrder = 9;
+    line.frustumCulled = false;
+    this.root.add(line);
+    const o: Overlay = { line, points, closed: !!style.closed, last: null };
+    this.overlays.set(id, o);
+    this.updateOverlay(o);
+  }
+
+  removeOverlay(id: string): void {
+    const o = this.overlays.get(id);
+    if (!o) return;
+    o.line.removeFromParent();
+    o.line.geometry.dispose();
+    (o.line.material as THREE.Material).dispose();
+    this.overlays.delete(id);
+  }
+
+  /** 毎フレーム位置と文字が更新されるラベル。 */
+  addLabel(id: string, at: (get: PointLookup) => Vec3, text: string | ((get: PointLookup) => string), className = "measure"): void {
+    this.removeLabel(id);
+    const el = makeLabel(typeof text === "string" ? text : "", className);
+    const obj = new CSS2DObject(el);
+    this.root.add(obj);
+    this.labels.set(id, { obj, at, text: typeof text === "string" ? undefined : text });
+  }
+
+  removeLabel(id: string): void {
+    const l = this.labels.get(id);
+    if (!l) return;
+    l.obj.removeFromParent();
+    l.obj.element.remove();
+    this.labels.delete(id);
+  }
+
+  clearOverlays(): void {
+    for (const id of [...this.overlays.keys()]) this.removeOverlay(id);
+    for (const id of [...this.labels.keys()]) this.removeLabel(id);
+  }
+
+  private updateOverlay(o: Overlay): void {
+    let pts: Vec3[];
+    try {
+      pts = o.points(this.landmarkWorld);
+    } catch {
+      return;
+    }
+    if (o.closed && pts.length > 2) pts.push(pts[0]);
+    const flat = new Float32Array(pts.flat());
+    const last = o.last;
+    if (last && last.length === flat.length && last.every((v, i) => v === flat[i])) return;
+    o.last = flat;
+    const geom = o.line.geometry;
+    const start = geom.getAttribute("instanceStart") as THREE.InterleavedBufferAttribute | undefined;
+    if (last && last.length === flat.length && start) {
+      const seg = start.data.array as Float32Array;
+      for (let i = 0; i < pts.length - 1; i++) {
+        seg.set(pts[i], i * 6);
+        seg.set(pts[i + 1], i * 6 + 3);
+      }
+      start.data.needsUpdate = true;
+      const dist = geom.getAttribute("instanceDistanceStart") as THREE.InterleavedBufferAttribute | undefined;
+      if (dist) {
+        const d = dist.data.array as Float32Array;
+        let acc = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          d[i * 2] = acc;
+          acc += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
+          d[i * 2 + 1] = acc;
+        }
+        dist.data.needsUpdate = true;
+      }
+      geom.computeBoundingSphere();
+      return;
+    }
+    geom.setPositions(flat);
+    if ((o.line.material as LineMaterial).dashed) o.line.computeLineDistances();
+  }
+
+  // ---------------------------------------------------------------- カメラ
+
+  setView(view: ViewName, opts: { target?: Vec3; distance?: number } = {}): void {
+    const { dir, up } = VIEWS[view];
+    const target = opts.target ?? (this.controls.target.toArray() as Vec3);
+    const dist = opts.distance ?? this.camera.position.distanceTo(this.controls.target);
+    this.controls.target.set(...target);
+    this.camera.up.set(...up);
+    this.camera.position.set(target[0] + dir[0] * dist, target[1] + dir[1] * dist, target[2] + dir[2] * dist);
+    this.camera.lookAt(...target);
+    this.controls.update();
+  }
+
+  /** 表示中の骨 (または指定した骨) が収まるようにカメラを合わせる。 */
+  frame(ids?: string[], margin = 1.15): void {
+    this.fit(ids, margin);
+  }
+
+  /** 表示中の骨 (または指定した骨) が収まるようにカメラを合わせる。 */
+  fit(ids?: string[], margin = 1.15): void {
+    const box = new THREE.Box3();
+    this.root.updateMatrixWorld(true);
+    for (const [id, list] of this.pieces) {
+      if (ids ? !ids.includes(id) : this.hidden.has(id)) continue;
+      for (const m of list) if (m.userData.piece !== "removed") box.expandByObject(m);
+    }
+    if (box.isEmpty()) return;
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const fov = THREE.MathUtils.degToRad(this.camera.fov);
+    const fitAngle = Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * this.camera.aspect));
+    const dist = (sphere.radius * margin) / Math.sin(fitAngle / 2);
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    this.controls.target.copy(sphere.center);
+    this.camera.position.copy(sphere.center).addScaledVector(dir, dist);
+    this.controls.update();
+  }
+
+  // ---------------------------------------------------------------- 操作
+
+  /** 画面座標から骨をピックする (エディタ用)。 */
+  pick(clientX: number, clientY: number): PickResult | null {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, this.camera);
+    const targets = [...this.pieces.values()].flat().filter((m) => m.visible && m.userData.piece !== "removed");
+    const hit = ray.intersectObjects(targets, false)[0];
+    if (!hit) return null;
+    const local = hit.object.worldToLocal(hit.point.clone());
+    const bone = hit.object.userData.bone as string;
+    return { bone, local: [local.x, local.y, local.z], world: [hit.point.x, hit.point.y, hit.point.z] };
+  }
+
+  /** 毎フレーム呼ばれるコールバックを登録する。戻り値で解除。 */
+  onFrame(cb: () => void): () => void {
+    this.frameCallbacks.add(cb);
+    return () => this.frameCallbacks.delete(cb);
+  }
+
+  /** 1 フレーム描画して PNG の data URL を返す。 */
+  snapshot(): string {
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement.toDataURL("image/png");
+  }
+
+  dispose(): void {
+    this.renderer.setAnimationLoop(null);
+    this.resizeObserver.disconnect();
+    this.clearScene();
+    this.clearOverlays();
+    this.hideLandmarks();
+    this.controls.dispose();
+    for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
+    for (const m of this.boneMaterials.values()) m.dispose();
+    this.resectedMaterial.dispose();
+    this.scene.environment?.dispose();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+    this.labelRenderer.domElement.remove();
+  }
+
+  // ---------------------------------------------------------------- 内部
+
+  private size() {
+    return { width: this.container.clientWidth || 1, height: this.container.clientHeight || 1 };
+  }
+
+  private resize(): void {
+    const { width, height } = this.size();
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(width, height);
+    this.labelRenderer.setSize(width, height);
+  }
+
+  private tick(): void {
+    if (this.animation) this.stepAnimation(performance.now());
+    else if (this.sceneDirty && this.atlas) this.applyScene(this.currentScene);
+    this.controls.update();
+    for (const cb of this.frameCallbacks) cb();
+    if (this.atlas) {
+      this.root.updateMatrixWorld(true);
+      const ctx = this.ctx;
+      this.soft?.update(ctx);
+      this.implants?.update(ctx);
+    }
+    for (const o of this.overlays.values()) this.updateOverlay(o);
+    for (const l of this.labels.values()) {
+      try {
+        l.obj.position.set(...l.at(this.landmarkWorld));
+        if (l.text) l.obj.element.textContent = l.text(this.landmarkWorld);
+      } catch {
+        /* ランドマークのない骨は無視 */
+      }
+    }
+    this.renderer.render(this.scene, this.camera);
+    this.labelRenderer.render(this.scene, this.camera);
+  }
+}
+
+/** ラベル要素 (CSS2D)。 */
+function makeLabel(text: string, className: string): HTMLElement {
+  const el = document.createElement("div");
+  el.className = `bone-atlas-label bone-atlas-label--${className}`;
+  el.textContent = text;
+  Object.assign(el.style, {
+    font: "12px/1.3 system-ui, sans-serif",
+    color: "#fff",
+    background: "rgba(0,0,0,0.55)",
+    padding: "1px 5px",
+    borderRadius: "3px",
+    whiteSpace: "nowrap",
+  });
+  return el;
+}
+

@@ -1,0 +1,454 @@
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
+import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type ImplantSpec } from "../scene";
+import type { Side, Vec3 } from "../types";
+import { anchorWorld, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
+
+const v3 = (p: Vec3) => new THREE.Vector3(...p);
+
+/** 局所座標の向き → 骨の座標の向き */
+function localBasis(f: VertebraFrame) {
+  return new THREE.Matrix4().makeBasis(v3(f.left), v3(f.up), v3(f.ant));
+}
+
+/** 点 a → b に沿った円柱 (骨ローカル座標)。 */
+function cylinderBetween(a: THREE.Vector3, b: THREE.Vector3, radius: number, material: THREE.Material, radialTop = radius): THREE.Mesh {
+  const dir = b.clone().sub(a);
+  const len = dir.length();
+  const g = new THREE.CylinderGeometry(radialTop, radius, len, 20, 1);
+  const m = new THREE.Mesh(g, material);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  return m;
+}
+
+interface ScrewInfo {
+  side: Side;
+  head: Anchor;
+  bone: string;
+  cervical: boolean;
+}
+
+/** 手術のアプローチの向き (椎間板中心から術者側へ、局所座標)。 */
+export function approachDirection(kind: ApproachKind, side: Side = "L"): { dir: Local; offsets: Local[] } {
+  const s = side === "R" ? -1 : 1;
+  const d = (x: number) => (x * Math.PI) / 180;
+  switch (kind) {
+    case "posterior":
+      return { dir: [0, 0, -1], offsets: [[0, 0, 0]] };
+    case "posteriorBilateral":
+      return { dir: [0, 0, -1], offsets: [[10, 0, 0], [-10, 0, 0]] };
+    case "posterolateral":
+      return { dir: [s * Math.sin(d(35)), 0, -Math.cos(d(35))], offsets: [[s * 6, 0, 0]] };
+    case "lateral":
+      return { dir: [s, 0, 0], offsets: [[0, 0, 0]] };
+    case "oblique":
+      return { dir: [s * Math.sin(d(45)), 0, Math.cos(d(45))], offsets: [[0, 0, 0]] };
+    case "anterior":
+      return { dir: [0, 0, 1], offsets: [[0, 0, 0]] };
+    case "transforaminal":
+      return { dir: [s * Math.sin(d(55)), 0, -Math.cos(d(55))], offsets: [[s * 10, 0, -6]] };
+    case "interlaminar":
+      return { dir: [s * 0.2, 0.15, -1], offsets: [[s * 8, 0, 0]] };
+  }
+}
+
+const APPROACH_NAME: Record<ApproachKind, string> = {
+  posterior: "後方",
+  posteriorBilateral: "後方 (両側)",
+  posterolateral: "後外側",
+  lateral: "側方 (経腰筋)",
+  oblique: "斜側方",
+  anterior: "前方",
+  transforaminal: "経椎間孔",
+  interlaminar: "椎弓間",
+};
+
+/** 椎間板の中心と高さ (下位椎の局所座標、現在の姿勢)。 */
+function discSpace(ctx: SceneContext, joint: string) {
+  const lower = below(joint);
+  const info = discInfo(ctx.atlas, joint);
+  if (!lower || !info) return null;
+  const f = ctx.frame(lower);
+  if (!f) return null;
+  const lk = endplateKey(lower);
+  const seg = ctx.segmentFor(lower, ctx.local(`${lk}_sup_ant`));
+  const toLowerLocal = (bone: string, id: string) => {
+    const w = anchorWorld(ctx, { bone, p: ctx.local(id) });
+    seg.updateWorldMatrix(true, false);
+    const p = ctx.root.localToWorld(w);
+    return seg.worldToLocal(p);
+  };
+  const ua = toLowerLocal(joint, `${joint}_inf_ant`);
+  const up = toLowerLocal(joint, `${joint}_inf_post`);
+  const la = v3(ctx.local(`${lk}_sup_ant`));
+  const lp = v3(ctx.local(`${lk}_sup_post`));
+  const top = ua.clone().add(up).multiplyScalar(0.5);
+  const bottom = la.clone().add(lp).multiplyScalar(0.5);
+  return {
+    lower,
+    f,
+    seg,
+    center: top.clone().add(bottom).multiplyScalar(0.5),
+    height: top.distanceTo(bottom),
+    antHeight: ua.distanceTo(la),
+    postHeight: up.distanceTo(lp),
+    up: top.clone().sub(bottom).normalize(),
+    depth: la.distanceTo(lp),
+  };
+}
+
+/** インプラント・進入路の矢印をまとめて作る。 */
+export class Implants {
+  readonly group = new THREE.Group();
+  private readonly attached: THREE.Object3D[] = [];
+  private readonly screws: ScrewInfo[] = [];
+  private readonly rods: { side: Side; mesh: THREE.Mesh; key: string; radius: number }[] = [];
+  private readonly struts: Strut[] = [];
+  private readonly materials = {
+    ti: MATERIALS.titanium(),
+    rod: MATERIALS.rod(),
+    peek: MATERIALS.peek(),
+    cement: MATERIALS.cement(),
+    tube: MATERIALS.tube(),
+  };
+  private readonly lineMaterials: LineMaterial[] = [];
+
+  constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = []) {
+    this.group.name = "implants";
+    for (const s of specs) if (s.kind !== "rod") this.add(ctx, s);
+    for (const s of specs) if (s.kind === "rod") this.addRod(s.side, s.diameter);
+    for (const a of arrows) this.addArrow(ctx, a);
+    this.update(ctx);
+  }
+
+  private attach(ctx: SceneContext, bone: string, at: Vec3, obj: THREE.Object3D): void {
+    ctx.segmentFor(bone, at).add(obj);
+    this.attached.push(obj);
+  }
+
+  private add(ctx: SceneContext, spec: Exclude<ImplantSpec, { kind: "rod" }>): void {
+    switch (spec.kind) {
+      case "screw":
+        return this.addScrew(ctx, spec);
+      case "cage":
+        return this.addCage(ctx, spec);
+      case "plate":
+        return this.addPlate(ctx, spec.from, spec.to);
+      case "corpectomyCage":
+        return this.addCorpectomyCage(ctx, spec.above, spec.below);
+      case "cement":
+        return this.addCement(ctx, spec.bone, spec.fill ?? 1);
+      case "tube":
+        return this.addTube(ctx, spec.joint, spec.approach, spec.side, spec.diameter ?? 16);
+    }
+  }
+
+  // ------------------------------------------------------------ スクリュー
+
+  private addScrew(ctx: SceneContext, spec: Extract<ImplantSpec, { kind: "screw" }>): void {
+    const { bone, side } = spec;
+    const region = regionOf(bone);
+    const technique = spec.technique ?? (bone === "sacrum" ? "S1" : region === "cervical" && bone !== "C2" && bone !== "C7" ? "lateralMass" : "pedicle");
+    const ids: Record<string, [string, string]> = {
+      pedicle: [`${bone}_screw_entry_${side}`, `${bone}_screw_tip_${side}`],
+      S1: [`S1_screw_entry_${side}`, `S1_screw_tip_${side}`],
+      lateralMass: [`${bone}_lateral_mass_${side}`, `${bone}_lms_tip_${side}`],
+      S2AI: [`S2AI_entry_${side}`, `S2AI_tip_${side}`],
+      iliac: [`iliac_screw_entry_${side}`, `iliac_screw_tip_${side}`],
+    };
+    const [eid, tid] = ids[technique];
+    if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
+    const ownerBone = ctx.atlas.landmark(eid).bone;
+    const entry = v3(ctx.local(eid));
+    const tip = v3(ctx.local(tid));
+    const cervical = region === "cervical";
+    const d =
+      spec.diameter ??
+      (technique === "lateralMass" ? SCREW_DIAMETER.lateralMass
+        : technique === "S1" ? SCREW_DIAMETER.S1
+        : technique === "S2AI" ? SCREW_DIAMETER.S2AI
+        : technique === "iliac" ? SCREW_DIAMETER.iliac
+        : cervical ? SCREW_DIAMETER.cervicalPedicle
+        : region === "thoracic" && !["T11", "T12"].includes(bone) ? SCREW_DIAMETER.thoracic
+        : SCREW_DIAMETER.lumbar);
+    const dir = tip.clone().sub(entry).normalize();
+    const g = new THREE.Group();
+    g.name = `screw-${bone}-${side}`;
+    // 軸と先端
+    const shaftEnd = tip.clone().addScaledVector(dir, -d * 0.8);
+    g.add(cylinderBetween(entry, shaftEnd, d / 2, this.materials.ti));
+    g.add(cylinderBetween(shaftEnd, tip, d / 2, this.materials.ti, 0.3));
+    // ネジ山の代わりの細い輪
+    const len = entry.distanceTo(shaftEnd);
+    for (let x = 3; x < len - 1; x += 3.5) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(d / 2, d * 0.09, 6, 16), this.materials.ti);
+      ring.position.copy(entry).addScaledVector(dir, x);
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+      g.add(ring);
+    }
+    // ヘッド (チューリップ)
+    const hr = cervical ? 3.8 : 5.2;
+    const hh = cervical ? 8 : 11;
+    const headCenter = entry.clone().addScaledVector(dir, -hh / 2 + 1);
+    g.add(cylinderBetween(headCenter.clone().addScaledVector(dir, hh / 2), headCenter.clone().addScaledVector(dir, -hh / 2), hr, this.materials.ti));
+    this.attach(ctx, ownerBone, ctx.local(eid), g);
+    const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
+    this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
+  }
+
+  private addRod(side: Side, diameter?: number): void {
+    const cervical = this.screws.filter((s) => s.side === side).every((s) => s.cervical);
+    const mesh = new THREE.Mesh(undefined, this.materials.rod);
+    mesh.name = `rod-${side}`;
+    mesh.frustumCulled = false;
+    this.group.add(mesh);
+    this.rods.push({ side, mesh, key: "", radius: (diameter ?? (cervical ? 3.5 : 5.5)) / 2 });
+  }
+
+  private updateRods(ctx: SceneContext): void {
+    for (const r of this.rods) {
+      const pts = this.screws.filter((s) => s.side === r.side).map((s) => anchorWorld(ctx, s.head));
+      if (pts.length < 2) continue;
+      pts.sort((a, b) => b.y - a.y);
+      const key = pts.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|");
+      if (key === r.key) continue;
+      r.key = key;
+      const ext = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(a.clone().sub(b).setLength(7));
+      const all = [ext(pts[0], pts[1]), ...pts, ext(pts[pts.length - 1], pts[pts.length - 2])];
+      const curve = new THREE.CatmullRomCurve3(all, false, "centripetal");
+      r.mesh.geometry.dispose();
+      r.mesh.geometry = new THREE.TubeGeometry(curve, all.length * 10, r.radius, 12, false);
+    }
+  }
+
+  // ------------------------------------------------------------ ケージ
+
+  private addCage(ctx: SceneContext, spec: Extract<ImplantSpec, { kind: "cage" }>): void {
+    const ds = discSpace(ctx, spec.joint);
+    if (!ds) return;
+    const { f, center } = ds;
+    const h = Math.max(ds.height, 6);
+    const W = f.halfWidth * 2;
+    const s = spec.side === "R" ? -1 : 1;
+    const up = ds.up;
+    const ant = v3(f.ant).sub(up.clone().multiplyScalar(v3(f.ant).dot(up))).normalize();
+    const lft = new THREE.Vector3().crossVectors(up, ant);
+    const place = (mesh: THREE.Mesh, offset: Local, yaw = 0) => {
+      const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(lft, up, ant));
+      q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
+      mesh.quaternion.copy(q);
+      mesh.position.copy(center).addScaledVector(lft, offset[0]).addScaledVector(up, offset[1]).addScaledVector(ant, offset[2]);
+      mesh.name = `cage-${spec.type}-${spec.joint}`;
+      ds.seg.add(mesh);
+      this.attached.push(mesh);
+    };
+    const box = (w: number, d: number, r = 1.2) => new THREE.Mesh(new RoundedBoxGeometry(w, h * 0.96, d, 2, r), this.materials.peek);
+    switch (spec.type) {
+      case "PLIF":
+        place(box(10, Math.min(26, ds.depth * 0.75)), [9, 0, -1]);
+        place(box(10, Math.min(26, ds.depth * 0.75)), [-9, 0, -1]);
+        break;
+      case "TLIF":
+        place(box(11, Math.min(32, ds.depth * 0.9), 2.5), [0, 0, 2], s * THREE.MathUtils.degToRad(50));
+        break;
+      case "LLIF":
+      case "OLIF":
+        place(box(W * 0.9, Math.min(20, ds.depth * 0.55)), [0, 0, 1]);
+        break;
+      case "ALIF": {
+        const lord = spec.lordosis ?? 12;
+        const w = W * 0.75;
+        const d = ds.depth * 0.78;
+        const hp = Math.max(ds.postHeight, 6);
+        const ha = Math.max(ds.antHeight, hp + d * Math.tan(THREE.MathUtils.degToRad(lord)) * 0.5);
+        place(new THREE.Mesh(wedgeGeometry(w, d, ha, hp), this.materials.peek), [0, 0, 0.5]);
+        break;
+      }
+      case "ACDF":
+        place(box(Math.min(15, W * 0.7), Math.min(13, ds.depth * 0.8), 1), [0, 0, 0.5]);
+        break;
+      case "TDR": {
+        const w = Math.min(16, W * 0.75);
+        const d = Math.min(14, ds.depth * 0.85);
+        const plate = (y: number) => {
+          const m = new THREE.Mesh(new RoundedBoxGeometry(w, 1.6, d, 2, 0.6), this.materials.ti);
+          place(m, [0, y, 0.5]);
+        };
+        plate(h / 2 - 0.8);
+        plate(-h / 2 + 0.8);
+        const core = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.materials.cement);
+        core.scale.set(w * 0.35, Math.max(1, h / 2 - 1.6), d * 0.35);
+        place(core, [0, 0, 0.5]);
+        break;
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ 前方プレート (頸椎)
+
+  private addPlate(ctx: SceneContext, from: string, to: string): void {
+    const fa = ctx.frame(from);
+    const fb = ctx.frame(to);
+    if (!fa || !fb) return;
+    const top = fromLocal(fa, [0, fa.uSup * 0.4, fa.aAnt + 1.5]);
+    const bottom = fromLocal(fb, [0, fb.uInf * 0.4, fb.aAnt + 1.5]);
+    const strut = new Strut({ a: { bone: from, p: top }, b: { bone: to, p: bottom }, normal: fa.ant, width: 16, thickness: 2.4, offset: 1.2, material: this.materials.ti });
+    strut.mesh.name = `plate-${from}-${to}`;
+    this.struts.push(strut);
+    this.group.add(strut.mesh);
+    for (const [bone, f, u] of [[from, fa, fa.uSup * 0.4], [to, fb, fb.uInf * 0.4]] as const) {
+      for (const l of [5, -5]) {
+        const a = v3(fromLocal(f, [l, u, f.aAnt + 2]));
+        const b = v3(fromLocal(f, [l * 0.6, u, f.aAnt - 13]));
+        const m = cylinderBetween(a, b, 2, this.materials.ti);
+        this.attach(ctx, bone, f.origin, m);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ 椎体置換ケージ
+
+  private addCorpectomyCage(ctx: SceneContext, above: string, belowV: string): void {
+    const fa = ctx.frame(above);
+    const fb = ctx.frame(belowV);
+    if (!fa || !fb) return;
+    const bk = endplateKey(belowV);
+    const a = ctx.atlas.landmarks.has(`${above}_inf_ant`) ? mid(ctx.local(`${above}_inf_ant`), ctx.local(`${above}_inf_post`)) : fa.origin;
+    const b = mid(ctx.local(`${bk}_sup_ant`), ctx.local(`${bk}_sup_post`));
+    const cervical = regionOf(above) === "cervical";
+    const width = cervical ? 13 : Math.min(24, fb.halfWidth * 1.1);
+    const mat = this.materials.ti.clone();
+    mat.wireframe = false;
+    mat.transparent = true;
+    mat.opacity = 0.75;
+    const strut = new Strut({ a: { bone: above, p: a }, b: { bone: belowV, p: b }, normal: fa.ant, width, thickness: width, material: mat, round: true });
+    strut.mesh.name = "corpectomy-cage";
+    const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 1, 12, 6, true), new THREE.MeshBasicMaterial({ color: 0x5c6670, wireframe: true }));
+    strut.mesh.add(wire);
+    this.struts.push(strut);
+    this.group.add(strut.mesh);
+  }
+
+  // ------------------------------------------------------------ セメント
+
+  private addCement(ctx: SceneContext, bone: string, fill: number): void {
+    const f = ctx.frame(bone);
+    if (!f) return;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), this.materials.cement);
+    m.name = `cement-${bone}`;
+    const basis = localBasis(f);
+    m.quaternion.setFromRotationMatrix(basis);
+    m.scale.set(f.halfWidth * 0.62 * fill, f.height * 0.36 * fill, f.depth * 0.36 * fill);
+    m.position.set(...fromLocal(f, [0, (f.uSup + f.uInf) / 2, (f.aAnt + f.aPost) / 2 + 1]));
+    this.attach(ctx, bone, f.origin, m);
+  }
+
+  // ------------------------------------------------------------ 内視鏡・レトラクター
+
+  private target(ctx: SceneContext, joint: string, kind: ApproachKind, side?: Side): { ds: NonNullable<ReturnType<typeof discSpace>>; at: THREE.Vector3; dir: THREE.Vector3; offsets: THREE.Vector3[] } | null {
+    const ds = discSpace(ctx, joint);
+    if (!ds) return null;
+    const { dir, offsets } = approachDirection(kind, side);
+    const f = ds.f;
+    let at = ds.center.clone();
+    // 後方系は椎弓の高さ、経椎間孔は椎間孔に向ける
+    if (kind === "interlaminar") at = v3(fromLocal(f, [0, toLocal(f, [at.x, at.y, at.z])[1], f.aCanalPost - 2]));
+    if (kind === "transforaminal") at = v3(fromLocal(f, [(side === "R" ? -1 : 1) * f.halfWidth * 0.55, toLocal(f, [at.x, at.y, at.z])[1], f.aPost + 2]));
+    return { ds, at, dir: v3(dirFromLocal(f, dir)).normalize(), offsets: offsets.map((o) => v3(dirFromLocal(f, o))) };
+  }
+
+  private addTube(ctx: SceneContext, joint: string, kind: ApproachKind, side: Side | undefined, diameter: number): void {
+    const t = this.target(ctx, joint, kind, side);
+    if (!t) return;
+    const start = t.at.clone().add(t.offsets[0]).addScaledVector(t.dir, kind === "transforaminal" ? 6 : 10);
+    const end = start.clone().addScaledVector(t.dir, 75);
+    const m = cylinderBetween(start, end, diameter / 2, this.materials.tube);
+    m.name = `tube-${kind}`;
+    t.ds.seg.add(m);
+    this.attached.push(m);
+  }
+
+  private addArrow(ctx: SceneContext, a: ArrowSpec): void {
+    const t = this.target(ctx, a.joint, a.approach, a.side);
+    if (!t) return;
+    for (const [i, off] of t.offsets.entries()) {
+      const tip = t.at.clone().add(off).addScaledVector(t.dir, 14);
+      const tail = tip.clone().addScaledVector(t.dir, regionOf(a.joint) === "cervical" ? 55 : 90);
+      const mat = new LineMaterial({ color: 0xffa940, linewidth: 4, depthTest: false, transparent: true });
+      this.lineMaterials.push(mat);
+      const geom = new LineGeometry();
+      geom.setPositions([tail.x, tail.y, tail.z, tip.x, tip.y, tip.z]);
+      const line = new Line2(geom, mat);
+      line.renderOrder = 12;
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(4, 12, 16), new THREE.MeshBasicMaterial({ color: 0xffa940, depthTest: false }));
+      cone.renderOrder = 12;
+      cone.position.copy(tip);
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), t.dir.clone().negate());
+      const g = new THREE.Group();
+      g.name = `arrow-${a.approach}`;
+      g.add(line, cone);
+      if (i === 0) {
+        const el = document.createElement("div");
+        el.className = "bone-atlas-label bone-atlas-label--approach";
+        el.textContent = a.label ?? `${APPROACH_NAME[a.approach]}進入`;
+        Object.assign(el.style, { font: "600 13px/1.3 system-ui, sans-serif", color: "#111", background: "#ffa940", padding: "2px 6px", borderRadius: "4px", whiteSpace: "nowrap" });
+        const lbl = new CSS2DObject(el);
+        lbl.position.copy(tail);
+        g.add(lbl);
+      }
+      t.ds.seg.add(g);
+      this.attached.push(g);
+    }
+  }
+
+  update(ctx: SceneContext): void {
+    this.updateRods(ctx);
+    for (const s of this.struts) s.update(ctx);
+  }
+
+  dispose(): void {
+    const dispose = (o: THREE.Object3D) =>
+      o.traverse((x) => {
+        if (x instanceof CSS2DObject) x.element.remove();
+        if ((x as THREE.Mesh).geometry) (x as THREE.Mesh).geometry.dispose();
+      });
+    for (const o of this.attached) {
+      dispose(o);
+      o.removeFromParent();
+    }
+    dispose(this.group);
+    this.group.removeFromParent();
+    for (const m of Object.values(this.materials)) m.dispose();
+    for (const m of this.lineMaterials) m.dispose();
+  }
+}
+
+function mid(a: Vec3, b: Vec3): Vec3 {
+  return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+}
+
+/** 前方が高い楔形の箱 (ALIF ケージ)。 */
+function wedgeGeometry(w: number, d: number, hAnt: number, hPost: number): THREE.BufferGeometry {
+  const x = w / 2;
+  const z = d / 2;
+  const v = [
+    [-x, -hPost / 2, -z], [x, -hPost / 2, -z], [x, hPost / 2, -z], [-x, hPost / 2, -z],
+    [-x, -hAnt / 2, z], [x, -hAnt / 2, z], [x, hAnt / 2, z], [-x, hAnt / 2, z],
+  ];
+  const faces = [
+    [0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4],
+    [3, 7, 6], [3, 6, 2], [1, 2, 6], [1, 6, 5], [0, 4, 7], [0, 7, 3],
+  ];
+  const pos: number[] = [];
+  for (const f of faces) for (const i of f) pos.push(...v[i]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
