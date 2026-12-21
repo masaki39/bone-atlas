@@ -38,6 +38,21 @@ describe("scenarios", () => {
     }
   });
 
+  it("thoracic OYL narrows the cord, not the bony canal", () => {
+    const s = SCENARIOS.find((x) => x.id === "thoracic-oyl")!;
+    // 骨は動かさない (骨性の管径は術前後で同じ) で、軟部組織側で圧迫を示す
+    expect(s.after.pose ?? {}).toEqual({});
+    expect(s.after.morphs ?? []).toEqual([]);
+    expect(s.after.cuts ?? []).toEqual([]);
+    expect(s.after.soft?.cordCompression?.T10).toBeLessThan(1);
+    for (const m of s.measures.filter((x) => x.id.startsWith("canal-"))) {
+      expect(m.compute(posedLookup(atlas, s.after.pose ?? {}))).toBeCloseTo(m.compute(posedLookup(atlas, s.before.pose ?? {})), 6);
+    }
+    // 管径が変わらない理由を英日とも説明している
+    expect(s.text.ja.points).toHaveLength(4);
+    expect(s.text.en.points).toHaveLength(4);
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });

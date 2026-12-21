@@ -102,7 +102,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "thoracic-oyl": t(
     "Thoracic OYL (T10/11)",
     "The ligamentum flavum of the lower thoracic spine ossifies and compresses the cord from behind.",
-    ["Most common at T10–T12", "Often coexists with OPLL", "Treated by posterior decompression (laminectomy)"],
+    ["Most common at T10–T12", "Often coexists with OPLL", "Treated by posterior decompression (laminectomy)", "The bony canal AP diameter does not change: the ossified ligament fills the canal from behind, narrowing the space for the cord (the yellow tube)"],
     "Normal",
     "OYL",
   ),
