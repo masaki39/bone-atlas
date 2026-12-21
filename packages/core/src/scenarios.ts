@@ -833,7 +833,8 @@ const DEFS: ScenarioDef[] = [
     measures: [L.segmentalLordosis("L5"), L.discHeight("L5"), ...m("LL")],
     before: { pose: mergePoses(discHeight("L5", -0.6), { joints: { L5: { flexion: 5 } } }), soft: { degenerated: ["L5"] } },
     after: {
-      pose: { joints: { L5: { flexion: -6, discHeight: 0.3 } } },
+      // 15° の前弯ケージに合わせて L5/S1 の椎間板角を約 15° にする (正常の約 6° から 9° 伸展)
+      pose: { joints: { L5: { flexion: -9, discHeight: 0.3 } } },
       implants: [{ kind: "cage", joint: "L5", type: "ALIF", lordosis: 15 }],
       arrows: [{ joint: "L5", approach: "anterior" }],
     },

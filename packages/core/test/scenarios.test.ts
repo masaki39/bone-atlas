@@ -53,6 +53,14 @@ describe("scenarios", () => {
     expect(s.text.en.points).toHaveLength(4);
   });
 
+  it("ALIF: the L5/S1 angle matches the lordosis of the cage", () => {
+    const s = SCENARIOS.find((x) => x.id === "alif")!;
+    const cage = s.after.implants?.find((i) => i.kind === "cage" && i.type === "ALIF");
+    expect(cage?.kind === "cage" ? cage.lordosis : undefined).toBe(15);
+    const sl = measureById("SL-L5").compute(posedLookup(atlas, s.after.pose ?? {}));
+    expect(Math.abs(sl - 15)).toBeLessThan(1);
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
