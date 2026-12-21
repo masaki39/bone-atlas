@@ -105,7 +105,8 @@ const DEGEN_SPONDY: SceneSpec = {
 const ISTHMIC: SceneSpec = {
   pose: mergePoses(spondylolisthesis("L5", 35), discHeight("L5", -0.55), { joints: { L5: { flexion: 6 } } }),
   cuts: [{ bone: "L5", kind: "parsDefect" }],
-  soft: { degenerated: ["L5"], cordCompression: { L5: 0.8 } },
+  // 椎弓が後ろに残るので脊柱管は広がる: 硬膜管は細くしない (圧迫されるのは椎間孔の神経根)
+  soft: { degenerated: ["L5"] },
 };
 
 const LDH_L45: SceneSpec = {

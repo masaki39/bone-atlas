@@ -10,6 +10,11 @@ const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../../assets/
 const atlas = new Atlas(manifest, "/atlas");
 
 describe("scenarios", () => {
+  it("isthmic spondylolisthesis does not narrow the dural sac (the canal widens)", () => {
+    const s = SCENARIOS.find((x) => x.id === "isthmic-spondylolisthesis")!;
+    expect(s.after.soft?.cordCompression ?? {}).toEqual({});
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
