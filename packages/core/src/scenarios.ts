@@ -654,7 +654,12 @@ const DEFS: ScenarioDef[] = [
     view: "posterior",
     measures: [L.slip("L4")],
     before: LSS,
-    after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"] }, cuts: [...both("L4", "laminotomy", "inferior"), ...both("L5", "laminotomy", "superior")] },
+    after: {
+      pose: LSS.pose,
+      // 除圧するのは L4/5 だけ: L3/4 の黄色靱帯肥厚と硬膜管の狭窄は残る
+      soft: { degenerated: ["L3", "L4"], flavum: LSS.soft!.flavum!.filter((f) => f.joint === "L3"), cordCompression: { L3: LSS.soft!.cordCompression!.L3 } },
+      cuts: [...both("L4", "laminotomy", "inferior"), ...both("L5", "laminotomy", "superior")],
+    },
     beforeLabel: "狭窄",
     afterLabel: "開窓後",
   },

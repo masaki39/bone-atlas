@@ -15,6 +15,13 @@ describe("scenarios", () => {
     expect(s.after.soft?.cordCompression ?? {}).toEqual({});
   });
 
+  it("L4/5 laminotomy leaves the untreated L3/4 stenosis in place", () => {
+    const s = SCENARIOS.find((x) => x.id === "laminotomy")!;
+    expect(s.after.soft?.flavum?.map((f) => f.joint)).toEqual(["L3"]);
+    expect(s.after.soft?.cordCompression?.L3).toBe(s.before.soft?.cordCompression?.L3);
+    expect(s.after.soft?.cordCompression?.L4).toBeUndefined();
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
