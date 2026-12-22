@@ -259,6 +259,9 @@ export type ImplantSpec =
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
   | { kind: "tibialNail"; side: Side } // 脛骨の髄内釘
   | { kind: "tibialLock"; side: Side; /** 1・2: 近位, 3・4: 遠位 */ index: 1 | 2 | 3 | 4 } // その横止めスクリュー
+  | { kind: "fibularPlate"; side: Side } // 腓骨遠位の外側プレートとスクリュー
+  | { kind: "fibularLag"; side: Side } // 腓骨の骨折面を締めるラグスクリュー
+  | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
   | { kind: "tibialKeel"; side: Side } // 人工膝関節の脛骨コンポーネントのキール (受け皿は fractures の material で描く)
   | { kind: "tibialPlate"; side: Side } // 高位脛骨骨切り術の内側プレート
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)

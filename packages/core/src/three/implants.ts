@@ -234,6 +234,9 @@ export class Implants {
       case "femoralShaftLock":
       case "femoralLag":
       case "femoralLock":
+      case "fibularPlate":
+      case "fibularLag":
+      case "malleolarScrew":
       case "tibialPlate":
       case "tibialKeel":
       case "tibialNail":
@@ -332,6 +335,12 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "tibialKeel":
         return this.addTibialKeel(ctx, spec.side);
+      case "fibularPlate":
+        return this.addFibularPlate(ctx, spec.side);
+      case "fibularLag":
+        return this.addLimbScrew(ctx, `fibula_${spec.side}`, "fibular_lag", spec.side, 3.5, `fibular_lag_entry_${spec.side}`);
+      case "malleolarScrew":
+        return this.addLimbScrew(ctx, `tibia_${spec.side}`, `medial_malleolar_screw${spec.index}`, spec.side, 4, `medial_malleolar_screw${spec.index}_tip_${spec.side}`);
       case "tibialPlate":
         return this.addTibialPlate(ctx, spec.side);
       case "siImplant":
@@ -600,6 +609,47 @@ export class Implants {
     mesh.userData.axis = top.clone().sub(bend).normalize();
     mesh.add(mergeParts(g, this.materials.ti));
     this.attach(ctx, `femur_${side}`, ctx.local(ids[2]), mesh);
+  }
+
+  /** 腓骨の外側に沿う薄いプレート。骨折を整復した位置で当てる (骨折部にあたる 4・5 番の穴は空けておく) */
+  private addFibularPlate(ctx: SceneContext, side: Side): void {
+    const ids = [1, 2, 3, 4, 5, 6, 7].map((i) => `fibular_plate${i}`);
+    const bone = `fibula_${side}`;
+    if (!ids.every((id) => ctx.atlas.landmarks.has(`${id}_${side}`) && ctx.atlas.landmarks.has(`${id}_tip_${side}`))) return;
+    const holes = ids.map((id) => v3(ctx.local(`${id}_${side}`)));
+    const tips = ids.map((id) => v3(ctx.local(`${id}_tip_${side}`)));
+    const out = holes[0].clone().sub(tips[0]).normalize();
+    const n = holes.length - 1;
+    const extend = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(a.clone().sub(b).setLength(6));
+    const line = new THREE.CatmullRomCurve3([extend(holes[0], holes[1]), ...holes, extend(holes[n], holes[n - 1])]).getSpacedPoints(48);
+    const last = line.length - 1;
+    // 断面 (幅 9 mm、厚さ 1.8 mm) を線に沿って掃く。両端は丸める
+    const pos: number[] = [];
+    const index: number[] = [];
+    line.forEach((p, i) => {
+      const along = line[Math.min(last, i + 1)].clone().sub(line[Math.max(0, i - 1)]).normalize();
+      const wide = new THREE.Vector3().crossVectors(along, out).normalize();
+      const normal = new THREE.Vector3().crossVectors(wide, along).normalize();
+      const end = Math.min(i, last - i) * (p.distanceTo(line[i ? i - 1 : 1]));
+      const w = end < 4.5 ? Math.max(1, Math.sqrt(4.5 ** 2 - (4.5 - end) ** 2)) : 4.5;
+      for (const [x, y] of [[-w, 0.3], [w, 0.3], [w, 2.1], [-w, 2.1]]) pos.push(...p.clone().addScaledVector(wide, x).addScaledVector(normal, y).toArray());
+      if (i) for (let j = 0; j < 4; j++) {
+        const [a, b] = [(i - 1) * 4 + j, (i - 1) * 4 + ((j + 1) % 4)];
+        index.push(a, b, a + 4, b, b + 4, a + 4);
+      }
+    });
+    index.push(0, 2, 1, 0, 3, 2, last * 4, last * 4 + 1, last * 4 + 2, last * 4, last * 4 + 2, last * 4 + 3);
+    const g = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)).setIndex(index);
+    const plate = new THREE.Group();
+    plate.name = `fibular-plate-${side}`;
+    plate.userData.axis = out.clone();
+    plate.add(new THREE.Mesh(toCreasedNormals(g, 0.6), this.materials.plate));
+    holes.forEach((h, i) => {
+      if (i === 3 || i === 4) return;
+      plate.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tips[i], 1.5, this.materials.ti));
+      plate.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), h.clone().addScaledVector(out, 3), 2.6, this.materials.ti));
+    });
+    this.attach(ctx, bone, ctx.local(`fibular_plate1_${side}`), plate);
   }
 
   /** 脛骨コンポーネントのキール。受け皿と同じ骨片の座標系に置く */

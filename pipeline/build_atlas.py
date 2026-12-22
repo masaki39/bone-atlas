@@ -39,7 +39,8 @@ BP3D_TO_ATLAS = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], dtype=float)
 
 
 def load_mesh(bone: Bone) -> trimesh.Trimesh:
-    return load_obj(bone.fj)
+    parts = [load_obj(fj) for fj in bone.fj.split()]
+    return parts[0] if len(parts) == 1 else trimesh.util.concatenate(parts)
 
 
 def load_obj(fj: str) -> trimesh.Trimesh:
