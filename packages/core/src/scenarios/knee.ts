@@ -66,6 +66,8 @@ const mclTorn: SceneSpec = { soft: none, heading: MCL_HEADING, fractures: medial
 const EXTENSOR: SceneSpec = { soft: none, heading: -40 };
 const EXTENSOR_FOCUS = ["quadriceps5_L", "patellar_tendon6_L", "lateral_epicondyle_L"];
 const extensorTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: 28, forward: 6, tilt: 6 })], jointLigaments: [{ kind: "patellarTendon", side: "L", torn: true }] };
+const QUAD_FOCUS = [...EXTENSOR_FOCUS, "quadriceps2_L"];
+const quadTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: -4, forward: 1 })], jointLigaments: [{ kind: "quadricepsTendon", side: "L", torn: true }] };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -934,6 +936,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The position (14 mm apart), width (2.5 mm) and number of the tunnels and the pattern of the sutures", "The width, thickness and shape of the tendons and muscle", "Reinforcing sutures or wires and repair of the retinacula are not drawn"],
+    },
+  },
+  {
+    id: "quadriceps-tendon-rupture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "大腿四頭筋腱断裂 (左)",
+    name_en: "Quadriceps tendon rupture (left)",
+    summary: "大腿四頭筋腱が膝蓋骨のすぐ上で切れ、筋が上へ縮む。支えを失った膝蓋骨は少し下がる。左膝を外側の斜め前から見た図。",
+    points: [
+      "まれなけがで、年間 10 万人あたり 1.37 件という報告がある。中高年の男性に多く、手術例の 9 割が男性という登録調査もある",
+      "膝蓋骨の上端に付くところか、その 1〜2 cm 上の血流の乏しいところで切れる",
+      "膝蓋骨の上にくぼみを触れ、自分で膝を伸ばせない",
+      "側面の X 線像で膝蓋骨が低いことがある。膝蓋腱の断裂では逆に高くなる",
+      "糖尿病・腎臓の病気・甲状腺や副甲状腺の病気・痛風・ステロイドの使用が背景にあると、軽い力でも、両側でも切れる",
+    ],
+    groups: GROUPS,
+    focus: QUAD_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...EXTENSOR, jointLigaments: [{ kind: "quadricepsTendon", side: "L" }] },
+    after: quadTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["切れる高さ (膝蓋骨の上端の近くから 12 mm 上) と、筋が縮む量 (28 mm)", "膝蓋骨の動き (下へ 4 mm、前へ 1 mm)", "腱と筋の幅・厚さ・形と断端の形。大腿四頭筋は 4 つに分けず、遠位だけをひとまとまりに描いた", "左右の膝蓋支帯は描いていない"],
+    en: {
+      name: "Quadriceps tendon rupture (left)",
+      summary: "The quadriceps tendon tears just above the patella and the muscle draws up. The patella loses its support and drops slightly. The left knee is seen obliquely from the front and outer side.",
+      points: [
+        "A rare injury, with 1.37 per 100,000 people a year reported. It is typical of middle-aged and older men, who made up 90% of operated cases in one national register",
+        "The tendon tears where it joins the upper pole of the patella, or 1–2 cm above it where the blood supply is poor",
+        "A gap can be felt above the patella, and the patient cannot straighten the knee",
+        "A lateral radiograph may show a low patella. In patellar tendon rupture it is high instead",
+        "With diabetes, kidney, thyroid or parathyroid disease, gout or steroid use, it can tear under a small force, even on both sides",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The height of the tear (12 mm above the end of the tendon near the upper pole) and how far the muscle draws up (28 mm)", "The movement of the patella (4 mm down, 1 mm forward)", "The width, thickness and shape of the tendons and muscle and of the torn ends. Only the lower part of the quadriceps is drawn, as one muscle", "The retinacula on both sides are not drawn"],
+    },
+  },
+  {
+    id: "quadriceps-tendon-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "大腿四頭筋腱縫合術 (左)",
+    name_en: "Quadriceps tendon repair (left)",
+    summary: "縮んだ腱を引き下ろし、腱にかがった糸を膝蓋骨の縦の孔に通して、下端で結ぶ。",
+    points: [
+      "完全に切れたものは早めに縫う。遅れると筋が縮んでやせ、力が戻りにくい",
+      "骨に通した孔でもアンカーでも、成績と再断裂の割合に明らかな差はない",
+      "再手術が要る再断裂は 11% (245 膝) という報告があり、それまでの 2% という集計より多い",
+      "手術した部位の感染は、再断裂と関連する",
+      "時間がたって寄らないものは、腱を V 字に切って延ばす方法や、腱の移植・人工のメッシュで補う",
+    ],
+    groups: GROUPS,
+    focus: QUAD_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: quadTorn,
+    after: { ...EXTENSOR, ghost: ["patella_L"], jointLigaments: [{ kind: "quadricepsTendon", side: "L" }], implants: [{ kind: "patellarTunnels", side: "L" }, { kind: "quadricepsSuture", side: "L" }] },
+    steps: (before, after) => [{ ...before, ghost: after.ghost, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["膝蓋骨に縦の孔を 2 本通す", "腱を引き下ろし、かがった糸を孔に通して膝蓋骨の下端で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: [STEP_ASSUMPTION, "孔の位置 (左右に 14 mm の間隔)・太さ (2.5 mm)・本数と、糸の掛け方", "腱と筋の幅・厚さ・形", "補強の糸や膝蓋支帯の縫合は描いていない"],
+    en: {
+      name: "Quadriceps tendon repair (left)",
+      summary: "The retracted tendon is drawn down. Sutures woven into it are passed through vertical tunnels in the patella and tied at its lower pole.",
+      points: [
+        "A complete tear is repaired early. With delay the muscle shortens and wastes, and strength is harder to regain",
+        "Bone tunnels and suture anchors show no clear difference in outcome or re-rupture",
+        "One report of 245 knees found re-rupture needing surgery in 11%, more than the 2% pooled from earlier studies",
+        "Infection at the surgical site is associated with re-rupture",
+        "A late tear that cannot be brought together is lengthened with a V-shaped cut or bridged with a tendon graft or synthetic mesh",
+      ],
+      steps: ["Drill two vertical tunnels through the patella", "Draw the tendon down, pass its sutures through the tunnels and tie them at the lower pole"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The position (14 mm apart), width (2.5 mm) and number of the tunnels and the pattern of the sutures", "The width, thickness and shape of the tendons and muscle", "Reinforcing sutures and repair of the retinacula are not drawn"],
     },
   },
 ];

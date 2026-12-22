@@ -1,4 +1,4 @@
-"""膝蓋腱と大腿四頭筋 (遠位の腱と筋腹) の通り道、膝蓋腱の縫合で膝蓋骨に縦に通す孔。
+"""膝蓋腱と大腿四頭筋 (遠位の腱と筋腹) の通り道、膝蓋腱・大腿四頭筋腱の縫合で膝蓋骨に縦に通す孔。
 
 膝蓋骨の中心から (外側, 上 mm) で書き、骨の前の面に載せる。w と h は左右と前後の半分の太さ。太さ・筋の形・孔の間隔は推定。
 膝蓋腱の付着部は脛骨粗面の点から遠位へ 12 mm まで (推定)。
@@ -49,3 +49,4 @@ def add_patellar_tendon(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> No
         en, ja = (f"Patellar tunnel {i}, upper end", f"膝蓋骨の縦の孔 {i} の上端") if i < 3 else ("Knot at the upper front of the patella", "膝蓋骨の上端の前の結び目")
         q = [o[0], y.max(), o[2]] if i < 3 else c + np.array([2, 11, front(2, 11)]) * k
         lm.add(f"{name}_{side}", f"patella_{side}", en, ja, q)
+    lm.add(f"patellar_knot_low_{side}", f"patella_{side}", "Knot at the lower front of the patella", "膝蓋骨の下端の前の結び目", c + np.array([1, -7, front(1, -7)]) * k)

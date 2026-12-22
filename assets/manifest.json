@@ -7193,6 +7193,18 @@
       "method": "auto"
     },
     {
+      "id": "patellar_knot_low_R",
+      "bone": "patella_R",
+      "name_en": "Knot at the lower front of the patella",
+      "name_ja": "膝蓋骨の下端の前の結び目",
+      "position": [
+        -82.55,
+        -437.14,
+        38.67
+      ],
+      "method": "auto"
+    },
+    {
       "id": "elbow_ucl_upper1_R",
       "bone": "humerus_R",
       "name_en": "Ulnar collateral ligament of the elbow, anterior border 1",
@@ -15102,6 +15114,18 @@
         83.31,
         -419.15,
         42.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_knot_low_L",
+      "bone": "patella_L",
+      "name_en": "Knot at the lower front of the patella",
+      "name_ja": "膝蓋骨の下端の前の結び目",
+      "position": [
+        82.31,
+        -437.15,
+        38.84
       ],
       "method": "auto"
     },

@@ -134,6 +134,7 @@
 - New scenarios `mcl-tear` and `mcl-reconstruction` (`medialKneeOpening`, `jointLigaments` kind `mcl`, implants `mclTunnels` and `mclGraft`, landmarks `mcl_*`).
 - New scenarios `patellar-tendon-rupture` and `patellar-tendon-repair` (`patellaAlta`, `jointLigaments` kind `patellarTendon`, implants `patellarTunnels` and `patellarSuture`, landmarks `patellar_tendon*`, `quadriceps*` and `patellar_tunnel*`).
 - New scenarios `elbow-ucl-tear` and `elbow-ucl-reconstruction` (`medialElbowOpening`, `jointLigaments` kind `elbowUcl`, implants `uclTunnels` and `uclGraft`, landmarks `elbow_ucl_*`).
+- New scenarios `quadriceps-tendon-rupture` and `quadriceps-tendon-repair` (`jointLigaments` kind `quadricepsTendon`, implant `quadricepsSuture`, landmarks `patellar_knot_low_*`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0

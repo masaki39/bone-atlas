@@ -430,6 +430,8 @@ export class Implants {
       case "achilles":
       case "achillesSuture":
       case "patellarTendon":
+      case "quadricepsTendon":
+      case "quadricepsSuture":
       case "patellarTunnels":
       case "patellarSuture":
       case "elbowUcl":
@@ -632,11 +634,15 @@ export class Implants {
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "patellarTendon":
-        return this.addPatellarTendon(ctx, spec.side, !!spec.torn);
+        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null);
+      case "quadricepsTendon":
+        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "quadriceps" : null);
       case "patellarTunnels":
         return this.addPatellarTunnels(ctx, spec.side);
       case "patellarSuture":
-        return this.addPatellarSuture(ctx, spec.side);
+        return this.addPatellarSuture(ctx, spec.side, "patellar");
+      case "quadricepsSuture":
+        return this.addPatellarSuture(ctx, spec.side, "quadriceps");
       case "elbowUcl":
         return this.addSheetLigament(ctx, "elbow_ucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.1, 0.3] : null);
       case "uclTunnels":
@@ -1407,8 +1413,8 @@ export class Implants {
     return ids.map((id) => ({ p: v3(ctx.local(id)), ...(ctx.atlas.landmark(id).meta as { w: number; h: number }) }));
   }
 
-  /** 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。断裂では膝蓋骨の下端で切れ、腱は脛骨の側に残る (太さと筋の形は推定) */
-  private addPatellarTendon(ctx: SceneContext, side: Side, torn: boolean): void {
+  /** 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。torn: 切れた腱。膝蓋腱は膝蓋骨の下端で、大腿四頭筋腱は膝蓋骨の 12 mm 上で切れて筋が 28 mm 縮む (太さと筋の形、高さと量は推定) */
+  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null): void {
     const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side);
     const quad = this.bellyPath(ctx, "quadriceps", 6, side);
     if (!tendon.length || !quad.length) return;
@@ -1416,14 +1422,30 @@ export class Implants {
     const mesh = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => new THREE.Mesh(bellyTube(q, across, end, grow, 400), material);
     const above = new THREE.Group();
     above.name = `quadriceps-${side}`;
-    above.add(mesh(quad.slice(0, 4), this.materials.muscle, [20, 22]), mesh(quad.slice(2), this.materials.tendon, [25, 3], 0.97));
+    if (torn === "quadriceps") {
+      const cut = quad[5].p.y + 12;
+      const pulled = quad.map((x) => ({ ...x, p: x.p.clone().add(new THREE.Vector3(0, 28, 0)) }));
+      const top = tendonAt(pulled, cut + 28);
+      const stump = tendonAt(quad, cut);
+      const retracted = new THREE.Group();
+      retracted.name = `quadriceps-retracted-${side}`;
+      retracted.add(mesh(pulled.slice(0, 4), this.materials.muscle, [20, 22]), mesh([...pulled.slice(2).filter((x) => x.p.y > top.p.y + 2), top], this.materials.tendon, [25, 4], 0.97));
+      this.addFrays(retracted, top, -1);
+      this.attach(ctx, `femur_${side}`, quad[2].p.toArray(), retracted);
+      above.add(mesh([stump, ...quad.slice(2).filter((x) => x.p.y < stump.p.y - 0.5)], this.materials.tendon, [4, 3], 0.97));
+      this.addFrays(above, stump, 1);
+    } else above.add(mesh(quad.slice(0, 4), this.materials.muscle, [20, 22]), mesh(quad.slice(2), this.materials.tendon, [25, 3], 0.97));
     const below = new THREE.Group();
     below.name = `patellar-tendon-${side}`;
-    if (torn) {
+    if (torn === "patellar") {
       const low = tendonAt(tendon, tendon[1].p.y - 5);
       below.add(mesh([low, ...tendon.slice(2)], this.materials.tendon, [4, 3]));
       this.addFrays(below, low, 1);
-    } else below.add(mesh(tendon, this.materials.tendon, [3, 3]));
+    } else {
+      // 大腿四頭筋腱が切れると膝蓋骨が下がるので (量は推定)、膝蓋骨に付く端もいっしょに下げてたるませる
+      const slack = new THREE.Vector3(0, -4, 1);
+      below.add(mesh(torn ? tendon.map((q, i) => (i < 2 ? { ...q, p: q.p.clone().add(slack) } : q)) : tendon, this.materials.tendon, [3, 3]));
+    }
     this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), above);
     this.attach(ctx, `tibia_${side}`, tendon[4].p.toArray(), below);
   }
@@ -1436,23 +1458,31 @@ export class Implants {
     this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), g);
   }
 
-  /** 膝蓋腱の両わきをかがり、膝蓋骨の孔を通って、上端で結んだ糸 (掛け方は模式) */
-  private addPatellarSuture(ctx: SceneContext, side: Side): void {
-    const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side);
-    if (!tendon.length || !ctx.atlas.landmarks.has(`patellar_knot_${side}`)) return;
+  /** 膝蓋腱か大腿四頭筋腱の両わきをかがり、膝蓋骨の孔を通って、反対の端で結んだ糸 (掛け方は模式) */
+  private addPatellarSuture(ctx: SceneContext, side: Side, which: "patellar" | "quadriceps"): void {
+    const quad = which === "quadriceps";
+    const tendon = this.bellyPath(ctx, quad ? "quadriceps" : "patellar_tendon", 6, side);
+    const knotId = `patellar_knot${quad ? "_low" : ""}_${side}`;
+    if (!tendon.length || !ctx.atlas.landmarks.has(knotId)) return;
     const g = new THREE.Group();
-    g.name = `patellar-suture-${side}`;
-    const knot = v3(ctx.local(`patellar_knot_${side}`)).add(new THREE.Vector3(0, 0, 1));
+    g.name = `${which}-suture-${side}`;
+    const knot = v3(ctx.local(knotId)).add(new THREE.Vector3(0, 0, 1));
     const k = side === "L" ? 1 : -1;
-    const top = tendon[1].p.y;
+    const end = tendon[quad ? 5 : 1].p.y;
+    // 腱から見て手前の口 (near) から入り、反対の口 (far) から出る。dir: 進む向き
+    const dir = quad ? -1 : 1;
     for (const [i, v] of [[1, -k], [2, k]] as const) {
-      const [low, high] = [v3(ctx.local(`patellar_tunnel${i}_${side}`)), v3(ctx.local(`patellar_tunnel${i}_tip_${side}`))];
+      const ends = [v3(ctx.local(`patellar_tunnel${i}_${side}`)), v3(ctx.local(`patellar_tunnel${i}_tip_${side}`))];
+      const [near, far] = quad ? ends.reverse() : ends;
       const loops = Array.from({ length: 8 }, (_, n) => {
-        const q = tendonAt(tendon, top - 25 + n * 3);
+        const q = tendonAt(tendon, end - dir * (25 - n * 3));
         const x = v * (n % 2 ? 0.8 : 0.45);
         return q.p.clone().add(new THREE.Vector3(x * q.w, 0, q.h * Math.sqrt(1 - x * x) + 0.5));
       });
-      const pts = [...loops, low.clone().add(new THREE.Vector3(0, -1.5, 0)), low.clone().lerp(high, 0.1), low.clone().lerp(high, 0.5), low.clone().lerp(high, 0.95), high.clone().add(new THREE.Vector3(0, 1, 0)), new THREE.Vector3((high.x + knot.x) / 2, high.y - 1, knot.z), knot];
+      const y = (p: THREE.Vector3, d: number) => p.clone().add(new THREE.Vector3(0, dir * d, 0));
+      // 下端では、膝蓋腱の前へ回してから結ぶ
+      const round = quad ? [new THREE.Vector3((far.x + knot.x) / 2, far.y + 3, knot.z + 1.5)] : [new THREE.Vector3((far.x + knot.x) / 2, far.y - 1, knot.z)];
+      const pts = [...loops, y(near, -1.5), near.clone().lerp(far, 0.1), near.clone().lerp(far, 0.5), near.clone().lerp(far, 0.95), y(far, 1), ...round, knot];
       g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.5), 8, 6), this.materials.polyethylene));
     }
     const ball = new THREE.Mesh(new THREE.SphereGeometry(1.4, 14, 10), this.materials.polyethylene);
