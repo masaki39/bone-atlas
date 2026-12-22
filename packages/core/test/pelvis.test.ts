@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fractureAxes, fragilityPelvicFracture, fragmentAt, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../src/fracture";
+import { fractureAxes, fragilityHFracture, fragilityPelvicFracture, fragmentAt, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../src/fracture";
 import { MEASURE_BY_ID } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -133,10 +133,25 @@ describe("fragility fracture of the pelvis", () => {
     }
   });
 
-  it("the transsacral screw is level and has room for its radius", () => {
-    const [l, r] = SIDES.map((s) => atlas.landmark(`transsacral_screw_${s}`));
+  it("the H-type fracture has two alae, an upper and a lower fragment, and is symmetric", () => {
+    const [sacrum] = fragilityHFracture();
+    const f = fractureAxes(atlas, sacrum)!;
+    for (const k of [1, -1]) expect([28, 48].map((x) => fragmentAt(sacrum, f, [k * x, 66, -40]))).toEqual([3, k > 0 ? 0 : 1]);
+    // S1 のスクリューは横の骨折の上、S2 のスクリューは下を通り、どちらも両側の仙骨翼に届く
+    for (const [n, part] of [["", 2], ["2", 3]] as const) {
+      const p = at(`transsacral_screw${n}_L`);
+      expect([48, 0, -48].map((x) => fragmentAt(sacrum, f, [x, p[1], p[2]])), n).toEqual([0, part, 1]);
+    }
+    const g = posedLookup(atlas, {}, [], fragilityHFracture({ kyphosis: 9, down: 5, back: 3, apart: 2 }));
+    expect(MEASURE_BY_ID.PI.compute(g)).toBeGreaterThan(MEASURE_BY_ID.PI.compute(at) + 4);
+    for (const id of ["ASIS_L", "ASIS_R"]) expect(distance(g(id), at(id))).toBeCloseTo(0, 6);
+    expect(distance(g("L5_inf_ant"), g("S1_sup_ant"))).toBeCloseTo(distance(at("L5_inf_ant"), at("S1_sup_ant")), 6);
+  });
+
+  it.each([["", 7.3, 140], ["2", 6.5, 125]] as const)("the transsacral screw%s (%d mm) is level and has room for its radius", (n, d, width) => {
+    const [l, r] = SIDES.map((s) => atlas.landmark(`transsacral_screw${n}_${s}`));
     expect(l.position[1]).toBeCloseTo(r.position[1], 1);
-    expect(l.meta!.clearance).toBeGreaterThan(7.3 / 2 + 2);
-    expect(l.position[0] - r.position[0]).toBeGreaterThan(140);
+    expect(l.meta!.clearance).toBeGreaterThan(d / 2 + 2);
+    expect(l.position[0] - r.position[0]).toBeGreaterThan(width);
   });
 });

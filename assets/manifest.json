@@ -9742,8 +9742,8 @@
     {
       "id": "transsacral_screw_L",
       "bone": "hip_L",
-      "name_en": "Transiliac-transsacral screw, L end",
-      "name_ja": "左右の腸骨を貫く仙骨スクリューの端(左)",
+      "name_en": "Transiliac-transsacral screw at S1, L end",
+      "name_ja": "左右の腸骨を貫く仙骨スクリュー (S1) の端(左)",
       "position": [
         80.54,
         83.61,
@@ -9757,8 +9757,8 @@
     {
       "id": "transsacral_screw_R",
       "bone": "hip_R",
-      "name_en": "Transiliac-transsacral screw, R end",
-      "name_ja": "左右の腸骨を貫く仙骨スクリューの端(右)",
+      "name_en": "Transiliac-transsacral screw at S1, R end",
+      "name_ja": "左右の腸骨を貫く仙骨スクリュー (S1) の端(右)",
       "position": [
         -81.0,
         83.61,
@@ -9767,6 +9767,36 @@
       "method": "auto",
       "meta": {
         "clearance": 9.01
+      }
+    },
+    {
+      "id": "transsacral_screw2_L",
+      "bone": "hip_L",
+      "name_en": "Transiliac-transsacral screw at S2, L end",
+      "name_ja": "左右の腸骨を貫く仙骨スクリュー (S2) の端(左)",
+      "position": [
+        66.0,
+        68.61,
+        -44.55
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.32
+      }
+    },
+    {
+      "id": "transsacral_screw2_R",
+      "bone": "hip_R",
+      "name_en": "Transiliac-transsacral screw at S2, R end",
+      "name_ja": "左右の腸骨を貫く仙骨スクリュー (S2) の端(右)",
+      "position": [
+        -66.06,
+        68.61,
+        -44.55
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.32
       }
     },
     {

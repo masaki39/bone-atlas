@@ -50,16 +50,17 @@ def add_pelvis(lm, meshes: dict[str, trimesh.Trimesh]) -> None:
     a, b = lm.get("symphysis_plate3"), lm.get("symphysis_plate5")
     lm.add("symphysis_plate4", "hip_R", "Symphyseal plate, over the symphysis", "恥骨結合プレートの中央", (a + b) / 2)
 
-    # S1 の椎体を通って左右の腸骨を貫くスクリュー (左右に水平)。仙骨の中の余裕がもっとも大きい高さと前後位置を探す
+    # S1・S2 の椎体を通って左右の腸骨を貫くスクリュー (左右に水平)。仙骨の中の余裕がもっとも大きい高さと前後位置を探す
     xs = np.arange(-28.0, 28.1, 2.0)
-    grid = [(y, z) for y in np.arange(s1[1] - 14, s1[1] - 2, 1.0) for z in np.arange(s1[2] - 22, s1[2] - 2, 1.0)]
-    inside = trimesh.proximity.signed_distance(sac, np.array([[mid[0] + x, y, z] for y, z in grid for x in xs]))
-    clear = inside.reshape(len(grid), -1).min(axis=1)
-    y, z = grid[int(np.argmax(clear))]
-    for side, k in (("L", 1.0), ("R", -1.0)):
-        entry = _exit(meshes[f"hip_{side}"], np.array([mid[0], y, z]), np.array([k, 0, 0]))
-        ja = "左" if side == "L" else "右"
-        lm.add(f"transsacral_screw_{side}", f"hip_{side}", f"Transiliac-transsacral screw, {side} end", f"左右の腸骨を貫く仙骨スクリューの端({ja})", entry, clearance=round(float(clear.max()), 2))
+    for n, level, dy, dz in (("", "S1", (-14, -2), (-22, -2)), ("2", "S2", (-30, -18), (-40, -26))):
+        grid = [(y, z) for y in np.arange(s1[1] + dy[0], s1[1] + dy[1], 1.0) for z in np.arange(s1[2] + dz[0], s1[2] + dz[1], 1.0)]
+        inside = np.concatenate([trimesh.proximity.signed_distance(sac, np.array([[mid[0] + x, y, z] for x in xs])) for y, z in grid])
+        clear = inside.reshape(len(grid), -1).min(axis=1)
+        y, z = grid[int(np.argmax(clear))]
+        for side, k in (("L", 1.0), ("R", -1.0)):
+            entry = _exit(meshes[f"hip_{side}"], np.array([mid[0], y, z]), np.array([k, 0, 0]))
+            ja = "左" if side == "L" else "右"
+            lm.add(f"transsacral_screw{n}_{side}", f"hip_{side}", f"Transiliac-transsacral screw at {level}, {side} end", f"左右の腸骨を貫く仙骨スクリュー ({level}) の端({ja})", entry, clearance=round(float(clear.max()), 2))
 
 
 # ---------------------------------------------------------------- 寛骨臼の後壁
