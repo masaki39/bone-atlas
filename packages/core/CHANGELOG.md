@@ -17,6 +17,7 @@
 - New axial scenarios `lumbar-canal-stenosis-axial` and `burst-fracture-axial`.
 - New scenario `cbt-plif`, with the screw technique `cbt` (cortical bone trajectory, L4 and L5).
 - Fractures outside the spine: `SceneSpec.fractures` splits a bone into fragments that move on their own (`fracture.ts`, femur only so far). New scenarios `intertrochanteric-fracture` and `intertrochanteric-nailing`, implants `femoralNail` / `femoralLag` / `femoralLock`, measures `NSA-L` / `NSA-R` and `tipApexDistance`. `frameScenes` also takes landmark IDs.
+- New scenarios `hip-osteoarthritis` and `total-hip-arthroplasty`: `soft.hips` draws the hip cartilage and osteophytes, the implant `acetabularCup` a cup and liner at a radiographic inclination and anteversion, and `section.plane: "coronal"` cuts in the coronal plane.
 - New scenarios `femoral-neck-fracture`, `femoral-neck-screws` and `hip-hemiarthroplasty`, with the implants `femoralNeckScrew`, `hipStem` and `hipHead` and the measure `LLD`. Resected bone fades out when the next state has `showResected: false`.
 - S1 screws converge by 34° (they used to lean over 40° and cross at the midline). New scenario `s2ai-screw-axial`.
 - L3–L5 pedicle screws converge no more than the reported pedicle angles (they used to lean up to 40° and cross at the midline).

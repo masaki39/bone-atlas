@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { CUP_ANTEVERSION, CUP_INCLINATION, cupOpening, HIP_JOINT_SPACE } from "../hip";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
@@ -179,6 +181,7 @@ export class Implants {
     rod: MATERIALS.rod(),
     peek: MATERIALS.peek(),
     cement: MATERIALS.cement(),
+    polyethylene: MATERIALS.polyethylene(),
     tube: MATERIALS.tube(),
   };
   private readonly lineMaterials: LineMaterial[] = [];
@@ -224,6 +227,7 @@ export class Implants {
       case "femoralNeckScrew":
       case "hipStem":
       case "hipHead":
+      case "acetabularCup":
       case "femoralNail":
       case "femoralLag":
       case "femoralLock":
@@ -302,7 +306,9 @@ export class Implants {
       case "hipStem":
         return this.addHipStem(ctx, spec.side);
       case "hipHead":
-        return this.addHipHead(ctx, spec.side);
+        return this.addHipHead(ctx, spec.side, spec.diameter);
+      case "acetabularCup":
+        return this.addCup(ctx, spec);
       case "femoralNail":
         return this.addFemoralNail(ctx, spec.side);
       case "femoralLag":
@@ -643,10 +649,10 @@ export class Implants {
     this.attach(ctx, `femur_${side}`, f.at, g);
   }
 
-  private addHipHead(ctx: SceneContext, side: Side): void {
+  private addHipHead(ctx: SceneContext, side: Side, diameter?: number): void {
     const f = this.hipFrame(ctx, side);
     if (!f) return;
-    const r = ctx.atlas.landmark(`femoral_head_center_${side}`).meta?.radius ?? 23;
+    const r = diameter ? diameter / 2 : ctx.atlas.landmark(`femoral_head_center_${side}`).meta?.radius ?? 23;
     // 首の側は平らに開いた球
     const geom = new THREE.SphereGeometry(r, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.74);
     const rim = r * Math.sin(Math.PI * 0.74);
@@ -661,6 +667,43 @@ export class Implants {
     g.name = `hip-head-${side}`;
     g.userData.axis = dir;
     this.attach(ctx, `femur_${side}`, f.at, g);
+  }
+
+  /** 臼蓋カップ (金属の殻) とライナー (ポリエチレン)。中心はもとの骨頭の中心。大きさはこのモデルの臼蓋に合わせた推定。 */
+  private addCup(ctx: SceneContext, spec: Extract<ImplantSpec, { kind: "acetabularCup" }>): void {
+    const { side, inclination = CUP_INCLINATION, anteversion = CUP_ANTEVERSION } = spec;
+    const id = `femoral_head_center_${side}`;
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const head = ctx.atlas.landmark(id);
+    const outer = (head.meta?.radius ?? 23) + HIP_JOINT_SPACE + 0.5;
+    const inner = spec.head / 2 + 0.2;
+    // 開口のほうを +y とする半球の殻
+    const bowl = (r1: number, r0: number, lip: number, material: THREE.Material) => {
+      const arc = (r: number, from: number, to: number) => Array.from({ length: 25 }, (_, i) => from + ((to - from) * i) / 24).map((t) => new THREE.Vector2(Math.max(0, r * Math.sin(t)), -r * Math.cos(t)));
+      const profile = [...arc(r1, 0, Math.PI / 2), new THREE.Vector2(r1, lip), new THREE.Vector2(r0, lip), ...arc(r0, Math.PI / 2, 0)];
+      return new THREE.Mesh(toCreasedNormals(new THREE.LatheGeometry(profile, 64), Math.PI / 5), material);
+    };
+    const g = new THREE.Group();
+    const middle = outer - 3.5;
+    for (const m of [bowl(outer, middle, 0, this.materials.ti), bowl(middle, inner, 1.5, this.materials.polyethylene)]) g.add(m);
+    const open = v3(cupOpening(side, inclination, anteversion));
+    for (const m of g.children) {
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), open);
+      m.position.copy(v3(head.position));
+    }
+    if (spec.label) {
+      const el = document.createElement("div");
+      el.className = "bone-atlas-label";
+      el.textContent = this.locale === "ja" ? `カップ 外転角 ${inclination}°・前捻角 ${anteversion}°` : `Cup: inclination ${inclination}°, anteversion ${anteversion}°`;
+      Object.assign(el.style, { font: "500 13px/1.3 system-ui, sans-serif", color: "#fff", background: "rgba(0,0,0,.55)", padding: "2px 6px", borderRadius: "4px", whiteSpace: "nowrap" });
+      const lbl = new CSS2DObject(el);
+      lbl.position.copy(v3(head.position)).add(new THREE.Vector3(side === "R" ? -34 : 34, 30, 0));
+      this.labels.push(lbl);
+      g.add(lbl);
+    }
+    g.name = `cup-${side}`;
+    g.userData.axis = open;
+    this.attach(ctx, `hip_${side}`, head.position, g);
   }
 
   // ------------------------------------------------------------ 仙腸関節固定

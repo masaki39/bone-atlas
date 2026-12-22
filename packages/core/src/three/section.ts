@@ -62,7 +62,7 @@ export class SectionCaps {
       // 半透明にした骨は中を見せるためのものなので面を張らない
       cap.mesh.visible = !mat.transparent || solid.has(src) || under.has(src);
       if (!cap.mesh.visible) continue;
-      if (src.userData.bone) cap.mesh.material.color.set(BONE_SECTION);
+      if (src.userData.bone || src.userData.bony) cap.mesh.material.color.set(BONE_SECTION);
       else cap.mesh.material.color.copy(mat.color);
       const pos = src.geometry.getAttribute("position") as THREE.BufferAttribute;
       const key = `${this.planeKey}|${src.geometry.uuid}|${pos.version}|${src.matrixWorld.elements.map((v) => v.toFixed(4)).join()}`;

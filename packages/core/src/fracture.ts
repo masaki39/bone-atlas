@@ -138,6 +138,15 @@ export function femoralNeckFracture(side: Side, m: { tilt?: number; external?: n
   };
 }
 
+/** 骨折のない大腿骨を動かす (股関節症で骨頭が外上方へ寄る、手術で引き出すなど)。 */
+export const shiftedFemur = (side: Side, shift: Local): FractureSpec => ({ bone: `femur_${side}`, fragments: [{ planes: [], shift }] });
+
+/** 人工股関節のための頸部の骨切り。骨頭と頸部を切除する。head・shaft: それぞれの位置のずれ (mm) */
+export const hipResection = (side: Side, { head, shaft }: { head?: Local; shaft?: Local } = {}): FractureSpec => ({
+  bone: `femur_${side}`,
+  fragments: [{ planes: NECK_OSTEOTOMY, shift: head, removed: true }, { planes: [], shift: shaft }],
+});
+
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
 export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   const [tip, apex, head, prox, dist] = ["femoral_lag_tip", "femoral_head_apex", "femoral_head_center", "femoral_shaft_prox", "femoral_shaft_dist"].map((id) => get(`${id}_${side}`));

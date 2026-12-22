@@ -172,6 +172,17 @@ export interface RootSpec {
 /** 骨のまわりの構造: 大腰筋、腹部大動脈と腸骨動脈、下大静脈と腸骨静脈 */
 export type StructureId = "psoas_L" | "psoas_R" | "arteries" | "veins";
 
+/** 股関節の軟骨と骨棘。すり減ると、骨頭は 外上方へ動く (`HIP_MIGRATION`。fractures に `shiftedFemur` で書く) */
+export interface HipJointSpec {
+  side: Side;
+  /** 外上方の軟骨のすり減り (0: 正常 – 1: ほとんどない) */
+  wear?: number;
+  /** 骨頭の縁の骨棘 (0–1) */
+  femurSpurs?: number;
+  /** 臼蓋の縁の骨棘 (0–1) */
+  rimSpurs?: number;
+}
+
 export interface SoftTissueSpec {
   /** 椎間板を表示 (既定 true) */
   discs?: boolean;
@@ -202,6 +213,8 @@ export interface SoftTissueSpec {
   flavum?: LigamentSpec[];
   /** DISH: 前縦靱帯の連続した骨化 (右前方) */
   dish?: { from: string; to: string };
+  /** 股関節 (既定では描かない) */
+  hips?: HipJointSpec[];
 }
 
 // ------------------------------------------------------------ インプラント
@@ -231,7 +244,8 @@ export type ImplantSpec =
   | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
   | { kind: "femoralNeckScrew"; side: Side; /** 1: 下 (内側皮質の上), 2: 上後方, 3: 上前方 */ index: 1 | 2 | 3 } // 頸部骨折のスクリュー
   | { kind: "hipStem"; side: Side } // 人工骨頭・人工股関節の大腿骨ステム
-  | { kind: "hipHead"; side: Side } // 人工骨頭 (もとの骨頭と同じ大きさ)
+  | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number }
+  | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; label?: boolean } // 人工股関節の臼蓋カップとライナー
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
   | { kind: "femoralLag"; side: Side } // 髄内釘を通って骨頭へ入るラグスクリュー
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
@@ -275,6 +289,8 @@ export interface SectionSpec {
   offset?: number;
   /** tilt the plane to contain this landmark too, e.g. along an endplate like an axial MRI slice. Default: horizontal */
   toward?: string;
+  /** `coronal`: cut away the part in front of the landmark (+ `offset` mm forwards) instead. Default: horizontal or `toward` */
+  plane?: "coronal";
   /** draw the cut faces of bone, disc, cord and implants as solid */
   fill?: boolean;
 }
