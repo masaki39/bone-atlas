@@ -97,11 +97,12 @@ export class SoftTissue {
   private buildDiscs(ctx: SceneContext, boneMaterial: THREE.Material): void {
     const ankylosed = new Set(this.spec.ankylosed ?? []);
     const degen = new Set(this.spec.degenerated ?? []);
+    const removed = new Set(this.spec.removed ?? []);
     const normal = this.mat(MATERIALS.disc());
     const degMat = this.mat(MATERIALS.discDegenerated());
     for (const j of VERTEBRAE) {
       const lower = below(j)!;
-      if (!discInfo(ctx.atlas, j) || !ctx.visible(j) || !ctx.visible(lower)) continue;
+      if (!discInfo(ctx.atlas, j) || !ctx.visible(j) || !ctx.visible(lower) || removed.has(j)) continue;
       const top = this.ring(ctx, j, `${j}_inf`);
       const bottom = this.ring(ctx, lower, `${endplateKey(lower)}_sup`, lower === "sacrum" ? 0.9 : 0.95);
       if (!top || !bottom) continue;

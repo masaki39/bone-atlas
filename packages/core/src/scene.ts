@@ -85,6 +85,11 @@ export interface LigamentSpec {
 export interface SoftTissueSpec {
   /** 椎間板を表示 (既定 true) */
   discs?: boolean;
+  /**
+   * 切除した椎間板 (上位椎 ID)。描かない。
+   * ケージ・人工椎間板・椎体置換ケージの椎間はビューアが自動で加える (replacedDiscs)
+   */
+  removed?: string[];
   /** 骨性に癒合した椎間 (強直性脊椎炎など)。上位椎 ID のリスト */
   ankylosed?: string[];
   /** 変性して色が変わった椎間板 */
