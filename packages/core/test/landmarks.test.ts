@@ -79,4 +79,30 @@ describe("landmark corrections", () => {
       expect(distanceToSurface(geometry("C2"), t), s).toBeGreaterThan(1);
     }
   });
+
+  it("C7 pedicle screws run through the pedicle into the body (not 4 mm stubs in the transverse process)", () => {
+    // 自動推定の C7 椎弓根中心は横突孔の上 (正中から 20 mm) にあり、スクリューは横突孔に当たって長さ 4 mm で止まっていた。
+    // 実メッシュの椎弓根 (脊柱管外側壁 x≈12 から横突孔 x≈18、z −12) の中心を通し、内側 30° で終板と平行に引き直した
+    const f = vertebraFrame(atlas, "C7")!;
+    const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const mid = atlas.point("C7_canal_ant")[0];
+    const g = geometry("C7");
+    for (const [s, sgn] of [["L", 1], ["R", -1]] as const) {
+      const e = atlas.point(`C7_screw_entry_${s}`);
+      const t = atlas.point(`C7_screw_tip_${s}`);
+      const d = [t[0] - e[0], t[1] - e[1], t[2] - e[2]];
+      const len = Math.hypot(d[0], d[1], d[2]);
+      const medial = (Math.atan2(-dot(d, f.left) * sgn, dot(d, f.ant)) * 180) / Math.PI;
+      // 一般的な C7 椎弓根スクリュー: 内側 25–45°、長さ 22–30 mm
+      expect(len, s).toBeGreaterThan(22);
+      expect(len, s).toBeLessThan(32);
+      expect(medial, s).toBeGreaterThan(25);
+      expect(medial, s).toBeLessThan(45);
+      expect(Math.abs(dot(d, f.up) / len), s).toBeLessThan(0.15);
+      // 刺入点は骨の表面、先端は骨の中で同じ側
+      expect(distanceToSurface(g, e), s).toBeLessThan(1);
+      expect(distanceToSurface(g, t), s).toBeGreaterThan(2);
+      expect((t[0] - mid) * sgn, s).toBeGreaterThan(3);
+    }
+  });
 });

@@ -78,5 +78,37 @@
       644.97,
       -1.7
     ]
+  },
+  "C7_screw_entry_L": {
+    "bone": "C7",
+    "position": [
+      18.4,
+      570.54,
+      -17.66
+    ]
+  },
+  "C7_screw_entry_R": {
+    "bone": "C7",
+    "position": [
+      -19.73,
+      570.54,
+      -17.68
+    ]
+  },
+  "C7_screw_tip_L": {
+    "bone": "C7",
+    "position": [
+      5.31,
+      562.53,
+      3.56
+    ]
+  },
+  "C7_screw_tip_R": {
+    "bone": "C7",
+    "position": [
+      -6.75,
+      562.6,
+      3.37
+    ]
   }
 }

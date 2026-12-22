@@ -111,7 +111,8 @@ describe("dural sac", () => {
       }
     }
     expect(minClear, worst).toBeGreaterThan(0.5);
-  });
+    // 単独で 1.5 s、全体の並列実行では 5 s の既定を超えることがある
+  }, 20_000);
 
   it("buildTube makes an oval cross-section: radii front-to-back, widths side-to-side", () => {
     const pts = [0, 10, 20, 30].map((y) => new THREE.Vector3(0, y, 0));
