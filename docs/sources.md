@@ -180,6 +180,9 @@
 | 後十字靱帯再建術 | killer turn、90° 屈曲位で脛骨を前へ引いて固定、透視下の骨孔、二束は後方の安定性で勝るが患者の評価は同じ、競技復帰 44% | 一致 (全文)。骨孔の向き・太さは推定 | [PMC6946428](https://pmc.ncbi.nlm.nih.gov/articles/PMC6946428), [PMC13399788](https://pmc.ncbi.nlm.nih.gov/articles/PMC13399788), [PMC12875799](https://pmc.ncbi.nlm.nih.gov/articles/PMC12875799), [PMC6204629](https://pmc.ncbi.nlm.nih.gov/articles/PMC6204629) |
 | 第5中手骨頸部骨折 | 受傷の仕方、掌側の粉砕と骨間筋による背側凸の変形、テープ固定と副子の成績が同等、70° まで許容とする報告が多い (30° で力と動きが落ちる実験もある)、手術の適応 | 一致 (全文)。図の 45° は推定 (手術例の平均 41.2°) | [PMC11995988](https://pmc.ncbi.nlm.nih.gov/articles/PMC11995988), [PMC7451089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7451089), [PMC13090266](https://pmc.ncbi.nlm.nih.gov/articles/PMC13090266) |
 | 第5中手骨の髄内スクリュー | 直径 2.4・3.0 mm、長さ 32〜50 mm。37 例で 41.2° → 0.2°、癒合 5.6 週、抜去 2 例。早期の運動、抜去が不要 | 一致 (全文・抄録)。軌道・長さ 40 mm・太さ 3 mm は推定 | [PMC5636507](https://pmc.ncbi.nlm.nih.gov/articles/PMC5636507), [PMC13090266](https://pmc.ncbi.nlm.nih.gov/articles/PMC13090266), [PMC11846569](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846569) |
+| 高度すべり症の整復 | 骨盤の釣り合いで整復を選ぶ、腰仙部後弯を直すことを重視 (全文)。偽関節 5.5% と 17.8%、L5 神経根の障害 11〜30% (多くは一時的) | 一致。数値は検索の抜粋で確認 | [PMC10823803](https://pmc.ncbi.nlm.nih.gov/articles/PMC10823803), [PMC4610322](https://pmc.ncbi.nlm.nih.gov/articles/PMC4610322), [PMC7343250](https://pmc.ncbi.nlm.nih.gov/articles/PMC7343250) |
+| 仙腸関節固定術 | 誘発テストと関節注射で診断、先端は仙骨孔の外側 (全文)。6 か月の成功 81.4% と 23.9%、偽手術との二重盲検試験では差を示せず (全文) | 要点に効果の議論を足した | [PMC4360612](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360612), [PMC10847054](https://pmc.ncbi.nlm.nih.gov/articles/PMC10847054) |
+| PI・SVA・TPA | PI は成長期に増え成人ではほぼ一定。SVA は骨盤の後傾と膝の屈曲で小さくなりうる。TPA は体幹の傾きと骨盤の後傾を合わせた値 | 一致 (全文) | [PMC7302896](https://pmc.ncbi.nlm.nih.gov/articles/PMC7302896), [PMC5853192](https://pmc.ncbi.nlm.nih.gov/articles/PMC5853192) |
 
 ## 作者が確認した推定値
 

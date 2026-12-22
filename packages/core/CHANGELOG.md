@@ -123,6 +123,7 @@
 - New scenarios `talar-neck-fracture` and `talar-neck-fixation` (`talarNeckFracture`, the `talarScrew` implant, landmarks `talar_medial_screw_*` and `talar_lateral_screw_*`).
 - New scenarios `pcl-tear` and `pcl-reconstruction` (`jointLigaments` kind `pcl`, implants `pclTunnels` and `pclGraft`, landmarks `pcl_*`).
 - New scenarios `metacarpal-neck-fracture` and `metacarpal-neck-screw` (`metacarpalNeckFracture`, implant `metacarpalScrew`, landmarks `metacarpal5_*`).
+- Key points of five older scenarios checked against the literature (high-grade slip and its reduction, sacroiliac fusion, pelvic tilt, global alignment). The region `wrist` is now labelled "Forearm and hand".
 
 ## 0.1.0
 

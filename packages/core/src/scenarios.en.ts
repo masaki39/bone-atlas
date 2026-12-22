@@ -35,7 +35,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "pelvic-tilt": t(
     "Pelvic retroversion and PI = PT + SS",
     "When the pelvis rotates backwards about the hip axis, PT increases and SS decreases. As the sacrum becomes vertical, the lumbar spine loses the same amount of lordosis and moves towards kyphosis. PI is fixed by the shape of the pelvis and does not change.",
-    ["PI = PT + SS always holds", "Lumbar lordosis (LL) falls with SS: the pelvis cannot retrovert alone while the trunk stays upright", "Retroversion compensates for missing lordosis (PT > 20° is the usual threshold)", "PI is a morphological parameter, independent of posture"],
+    ["PI = PT + SS always holds", "Lumbar lordosis (LL) falls with SS: the pelvis cannot retrovert alone while the trunk stays upright", "Retroversion compensates for missing lordosis (PT > 20° is the usual threshold)", "PI is a morphological parameter, independent of posture. It increases during growth and is nearly constant in adults"],
     "Neutral",
     "Retroverted 20°",
     ["Pelvic retroversion and loss of lordosis are taken as 1:1, so that the spine above L1 keeps its inclination"],
@@ -50,7 +50,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "global-alignment": t(
     "Global sagittal alignment",
     "Cervical lordosis, thoracic kyphosis and lumbar lordosis balance each other, and the C7 plumb line falls over the sacrum. As lordosis is lost with age, SVA moves forward.",
-    ["PI−LL < 10°, SVA < 40 mm, PT < 20° (SRS-Schwab)", "TPA is little affected by compensation"],
+    ["PI−LL < 10°, SVA < 40 mm, PT < 20° (SRS-Schwab)", "Pelvic retroversion and knee flexion can make SVA look smaller. TPA combines trunk inclination and pelvic retroversion, so it also picks up deformity hidden by compensation"],
     "Young adult",
     "Ageing",
   ),

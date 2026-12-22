@@ -202,7 +202,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "骨盤の後傾と PI = PT + SS",
     name_en: "Pelvic retroversion",
     summary: "骨盤が股関節軸まわりに後傾すると PT が増え SS が減る。仙骨が起きた分だけ腰椎も前弯を失い、後弯方向へ動く。PI は骨盤の形で決まるので変わらない。",
-    points: ["PI = PT + SS は常に成り立つ", "SS が減ると腰椎の前弯 (LL) も減る。体幹を起こしたまま骨盤だけは後傾できない", "後傾は前弯の不足を補う代償 (PT > 20° が目安)", "PI は姿勢で変わらない形態の指標"],
+    points: ["PI = PT + SS は常に成り立つ", "SS が減ると腰椎の前弯 (LL) も減る。体幹を起こしたまま骨盤だけは後傾できない", "後傾は前弯の不足を補う代償 (PT > 20° が目安)", "PI は姿勢で変わらない形態の指標。成長期に増え、成人ではほぼ一定になる"],
     groups: ["pelvis", "femur", "lumbar"],
     focus: ["hip_R", "hip_L", "sacrum", "L1", "L5"],
     view: "left",
@@ -239,7 +239,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "全脊柱の矢状面アライメント",
     name_en: "Global sagittal alignment",
     summary: "頸椎前弯・胸椎後弯・腰椎前弯がつり合い、C7 の垂線が仙骨の上に来る。加齢で前弯が減ると SVA が前へ出る。",
-    points: ["PI−LL < 10°、SVA < 40 mm、PT < 20° (SRS-Schwab)", "TPA は代償の影響を受けにくい"],
+    points: ["PI−LL < 10°、SVA < 40 mm、PT < 20° (SRS-Schwab)", "SVA は骨盤の後傾や膝の屈曲で小さく見えることがある。TPA は体幹の傾きと骨盤の後傾を合わせた値なので、代償で隠れた変形も拾える"],
     groups: ALL,
     view: "left",
     measures: m("PI", "PT", "SS", "LL", "PI-LL", "TK", "CL", "SVA", "TPA", "T1S"),
@@ -1479,8 +1479,8 @@ export const CATEGORY_NAME: Localized<Record<ScenarioCategory, string>> = {
   ja: { normal: "正常・バイオメカニクス", disease: "疾患", trauma: "外傷", surgery: "術式" },
 };
 export const REGION_NAME: Localized<Record<ScenarioRegion, string>> = {
-  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis", hip: "Hip and femur", knee: "Knee and leg", ankle: "Ankle and foot", shoulder: "Shoulder and arm", elbow: "Elbow", wrist: "Forearm and wrist" },
-  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤", hip: "股関節・大腿骨", knee: "膝・下腿", ankle: "足関節・足", shoulder: "肩・上腕", elbow: "肘", wrist: "前腕・手関節" },
+  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis", hip: "Hip and femur", knee: "Knee and leg", ankle: "Ankle and foot", shoulder: "Shoulder and arm", elbow: "Elbow", wrist: "Forearm and hand" },
+  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤", hip: "股関節・大腿骨", knee: "膝・下腿", ankle: "足関節・足", shoulder: "肩・上腕", elbow: "肘", wrist: "前腕・手" },
 };
 
 /** The topics of each category, in the order of lists. */
