@@ -47,7 +47,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbopelvic-rhythm": t(
     "Forward bending and lumbopelvic rhythm",
     "In forward bending the lumbar spine loses lordosis and the pelvis tilts forward at the hips. How the motion is shared between them is the lumbopelvic rhythm.",
-    ["The lumbar spine leads the first half of forward bending, the hips the second", "After fusion, the hips have to make up the difference"],
+    ["Early in forward bending the lumbar spine flexes; deeper down, the pelvis tilts forward at the hips", "After lumbar fusion the hips make up the difference. If they are stiff, bending and putting on socks become hard", "Tight hamstrings hold the pelvis back and load the lumbar spine"],
     "Standing",
     "Forward bending",
   ),
@@ -105,7 +105,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-disc-herniation": t(
     "Cervical disc herniation (C5/6)",
     "The C5/6 disc protrudes backwards and compresses the cord or the C6 root.",
-    ["Most common at C5/6 and C6/7", "Central → myelopathy, lateral → radiculopathy", "Cervical roots exit above the vertebra of the same number"],
+    ["Most common at C5/6 and C6/7", "Cervical roots exit above the vertebra of the same number, so C5/6 affects the C6 root", "A lateral herniation causes arm pain and numbness (radiculopathy); a central one makes the hands and legs clumsy (myelopathy)", "Most radiculopathy eases without surgery. Surgery is considered when weakness progresses or for myelopathy"],
     "Normal",
     "Herniation",
     [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
@@ -113,7 +113,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-myelopathy": t(
     "Cervical spondylotic myelopathy (multilevel)",
     "Disc bulging, osteophytes and buckling of the ligamentum flavum compress the cord from front and back at several levels.",
-    ["A developmentally narrow canal (< 13 mm) is the background", "With lordosis preserved, posterior decompression works well"],
+    ["Often noticed as clumsy hands (buttons, chopsticks, handwriting) and unsteady walking; neck pain may be absent", "More likely in people born with a narrow canal (less than 13 mm front to back)", "Of people with symptoms, 20–62% are reported to get worse within 3–6 years without surgery", "If lordosis is preserved, opening the canal from behind lets the cord drift back, away from the compression"],
     "Normal",
     "Myelopathy",
   ),
@@ -124,7 +124,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-kyphosis": t(
     "Cervical kyphosis",
     "Degeneration or laminectomy removes cervical lordosis and the neck becomes kyphotic. The head moves forward and cSVA increases.",
-    ["Beware post-laminectomy kyphosis", "In kyphosis posterior decompression helps little (the cord does not drift back)"],
+    ["Kyphosis can progress when laminectomy removes the posterior support and muscle attachments; it follows about one in ten laminoplasties too", "In kyphosis the cord is pressed against the bone in front. Opening the back does not let it drift away, so decompression helps little", "Surgery means decompression and correction from the front, or fusion if done from behind"],
     "Normal",
     "Kyphosis",
   ),
@@ -140,7 +140,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   dish: t(
     "Diffuse idiopathic skeletal hyperostosis (DISH)",
     "The anterior longitudinal ligament ossifies continuously over four or more bodies, mostly on the right front, away from the aorta.",
-    ["Disc height is preserved (unlike AS)", "Minor trauma causes unstable fractures that are easily missed", "Acts as a long lever arm"],
+    ["Four or more bodies are bridged by bone, but the discs keep their height (unlike ankylosing spondylitis)", "The joined spine acts as one long bar: even a fall from standing height can break it and displace it widely", "These fractures are easily missed and paralysis can appear late. Pain after a fall calls for CT or MRI"],
     "Normal",
     "DISH",
     ["The thickness of the ossification (5 mm at the discs, 3 mm at mid-body) and its width were chosen for illustration"],
@@ -148,14 +148,14 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ankylosing-spondylitis": t(
     "Ankylosing spondylitis",
     "The discs fuse with bone (bamboo spine) and kyphosis progresses. The pelvis retroverts to compensate until horizontal gaze is lost.",
-    ["Ascends from sacroiliitis", "Discs coloured like bone = bony ankylosis", "Corrected with osteotomies such as PSO"],
+    ["Starts with inflammation of the sacroiliac joints and moves upwards", "Even the discs turn to bone and the spine becomes one piece (the discs are drawn in the colour of bone)", "Even a minor fall can break it. Most fractures are cervical, especially C5–C7, and paralysis can progress if the diagnosis is late", "Kyphosis severe enough to prevent looking ahead is corrected with osteotomies such as PSO"],
     "Normal",
     "Ankylosed kyphosis",
   ),
   scheuermann: t(
     "Scheuermann disease",
     "Three or more adjacent bodies are wedged by 5° or more, and thoracic kyphosis increases (Sorensen criteria).",
-    ["Adolescent boys", "Normal TK is about 20–45°; surgery is considered above 70–75°"],
+    ["Begins at about 12–16 years. Reports differ on whether boys or girls are affected more", "Unlike a postural round back, it does not straighten on extension", "Normal TK is about 20–45°. A brace can hold progression while growth remains", "Surgery is considered above 70–75°, or for lasting pain or neurological symptoms"],
     "Normal",
     "Scheuermann",
   ),
@@ -214,7 +214,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-double-major": t(
     "Adolescent idiopathic scoliosis (double major)",
     "Two structural curves balance each other: right thoracic and left lumbar.",
-    ["Lenke 3 (thoracic larger) / Lenke 6 (lumbar larger)", "Both curves are fused"],
+    ["Both curves are structural (stiff), so fusing one does not let the other straighten by itself; both are fused", "Lenke 3 when the thoracic curve is larger, Lenke 6 when the thoracolumbar / lumbar curve is larger", "Because the curves balance, the trunk may look straight and the diagnosis can be late", "The fusion reaches the lower lumbar spine and leaves less motion"],
     "Normal",
     "Double major",
   ),
@@ -273,7 +273,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   fess: t(
     "Full-endoscopic transforaminal discectomy (FESS)",
     "An 8 mm endoscope enters the foramen through Kambin's triangle from posterolateral and removes the herniation without removing bone.",
-    ["Possible under local anaesthesia", "Good for foraminal and extraforaminal herniations", "At L5/S1 the iliac crest may be in the way"],
+    ["Needs a cut of only about 1 cm and can be done under local anaesthesia", "Suits foraminal and extraforaminal herniations, which it reaches without removing bone", "At L5/S1 the iliac crest may block the way, and an interlaminar route is chosen instead", "Results are similar to microscopic surgery, but recurrence is reported to be somewhat more frequent by this route"],
     "Foraminal herniation",
     "After removal",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 10 mm herniation and its 4 mm upward migration are chosen for illustration"],
@@ -365,7 +365,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-psf": t(
     "Posterior spinal fusion for scoliosis (Lenke 1)",
     "Pedicle screws and rods correct the curve in the coronal and sagittal planes together (rod rotation, direct vertebral rotation).",
-    ["Fusion levels are chosen from the end and stable vertebrae", "Restoring thoracic kyphosis is also a goal", "60–70% correction"],
+    ["Fusion runs between levels chosen from the end vertebrae and the stable vertebra (centred over the pelvis), leaving as much of the mobile lumbar spine as possible", "Scoliosis also flattens thoracic kyphosis; the bend of the rod restores it", "The curve is corrected by about 60–70%", "Spinal cord function is monitored during correction"],
     "Cobb 50°",
     "After correction",
     [STEP_ASSUMPTION_EN],
@@ -374,7 +374,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   vcr: t(
     "Vertebral column resection (VCR, T12)",
     "A whole vertebra is removed from behind and replaced with a cage to correct a sharp angular kyphosis.",
-    ["The most powerful osteotomy (Schwab grade 5)", "Watch the cord for shortening and buckling", "For old fractures or congenital kyphosis"],
+    ["The most powerful osteotomy (Schwab grade 5), correcting roughly 50–70% of the deformity", "Removing the vertebra leaves the spine completely unstable, so a temporary rod holds one side first", "Too much shortening buckles the cord and dura. The cage keeps the front height, and cord function is monitored during correction", "Reported neurological injury is 0–13.8% when temporary and 0–6.3% when permanent", "For sharp, rigid deformity such as old fractures and congenital kyphosis"],
     "Angular kyphosis",
     "After VCR",
     [STEP_ASSUMPTION_EN],
@@ -383,7 +383,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   bkp: t(
     "Balloon kyphoplasty (BKP)",
     "A balloon inserted through the pedicles is inflated to lift the collapsed body, and the cavity is filled with bone cement.",
-    ["Beware cement leakage when the posterior wall is broken (burst fracture)", "Partial height restoration and pain relief", "Adjacent vertebral fractures"],
+    ["The balloon first makes a cavity, so thicker cement can go in at low pressure. Cement leaks from about 6–9% of treated vertebrae, mostly without symptoms", "If the wall next to the canal (posterior wall) is broken, cement can leak into the canal more easily", "Part of the lost height returns, and pain often eases from the day after surgery", "A neighbouring vertebra may fracture afterwards (about one in ten), so treatment of osteoporosis continues"],
     "Wedge fracture",
     "After BKP",
     ["Balloon inflation and cement filling are separate steps; they are drawn here as one movement"],
@@ -391,7 +391,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "burst-fixation": t(
     "Posterior fixation of a burst fracture",
     "Pedicle screws above and below the fracture distract and lordose to reduce the body; tension in the posterior longitudinal ligament pulls the fragment back (ligamentotaxis).",
-    ["Screws in the fractured vertebra too (intermediate screws)", "Percutaneous fixation is increasingly used", "Anterior column reconstruction may be needed (load-sharing classification)"],
+    ["Adding screws in the fractured vertebra holds the correction better than fixing only above and below, with fewer implant failures (1.5% against 11.7%)", "The fragment moves back only if the posterior longitudinal ligament is intact; if it is torn, distraction does not pull it back", "Without nerve compression, fixation is often done through small skin incisions", "When the body is badly shattered (high load-sharing score), support from the front is considered"],
     "Burst fracture",
     "After reduction and fixation",
     [STEP_ASSUMPTION_EN],
@@ -409,7 +409,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   acdf: t(
     "Anterior cervical discectomy and fusion (ACDF, C5/6)",
     "Through the front of the neck the disc and herniation are removed, a cage is inserted and a plate fixes the segment.",
-    ["Smith-Robinson approach (between sternocleidomastoid and trachea / oesophagus)", "Beware recurrent laryngeal nerve and oesophageal injury", "Adjacent segment disease"],
+    ["Reach the front of the bodies between sternocleidomastoid and the trachea / oesophagus (Smith-Robinson approach)", "Difficulty swallowing follows about 5% of one-level operations, and recurrent laryngeal nerve palsy (hoarseness) about 2%", "About one in ten one-level fusions fails to unite (pseudarthrosis); without symptoms it may only be watched", "The levels above and below the fusion can wear out later (adjacent segment disease)"],
     "Herniation",
     "After ACDF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
@@ -418,7 +418,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "acdf-2level": t(
     "Two-level ACDF (C4–C6)",
     "Cages go into C4/5 and C5/6, and a plate fixes C4 to C6.",
-    ["Non-union increases with more levels", "Choose cages that restore lordosis"],
+    ["The more levels, the harder it is to unite: pseudarthrosis is about 10% for one level, 13% for two and 40% for four", "Difficulty swallowing also rises (about 5% for one level, 11% for two)", "The angle of the two cages restores lordosis and keeps the neck out of kyphosis"],
     "Myelopathy",
     "After two-level ACDF",
     [STEP_ASSUMPTION_EN],
@@ -427,7 +427,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-tdr": t(
     "Cervical total disc replacement (C5/6)",
     "Instead of fusion, a mobile artificial disc keeps the segment moving.",
-    ["Aims to reduce adjacent segment disease", "Not for severe degeneration, kyphosis or instability", "Heterotopic ossification"],
+    ["The aim is to keep motion and so reduce the load on the levels above and below", "Most trials find fewer operations at the adjacent levels than after fusion, but a large data set found no difference in disease there at 10 years", "Bone can form around the disc (heterotopic ossification) and reduce its motion; it is seen in about 70% at 10 years", "Not used when the disc is too worn to move, or with kyphosis, instability or marked facet arthritis"],
     "Herniation",
     "Disc replacement",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
