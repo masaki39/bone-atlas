@@ -481,6 +481,7 @@ export class Implants {
       case "uclTunnels":
       case "uclGraft":
       case "terminalExtensor":
+      case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
       case "carpalTendons":
@@ -735,9 +736,12 @@ export class Implants {
         return this.addUclReconstruction(ctx, spec.side, spec.kind === "uclGraft");
       case "terminalExtensor":
         return this.addTerminalExtensor(ctx, spec.side);
+      case "phalanxWire":
+        return this.addFingerWire(ctx, spec.side, `phalanx_wire${spec.index}`, 0.5);
       case "malletBlockWire":
+        return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "malletJointWire":
-        return this.addMalletWire(ctx, spec.side, spec.kind === "malletBlockWire" ? "block" : "joint");
+        return this.addFingerWire(ctx, spec.side, "mallet_joint", 0.45);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
       case "medianNerve":
@@ -1352,14 +1356,14 @@ export class Implants {
     this.attach(ctx, `finger2_${side}`, q[4].p.toArray(), mesh);
   }
 
-  /** 骨性槌指の鋼線 (太さ 0.9 mm)。先が中節骨に入るので、中節骨と一緒に動く */
-  private addMalletWire(ctx: SceneContext, side: Side, key: "block" | "joint"): void {
-    if (!ctx.atlas.landmarks.has(`mallet_${key}_tip_${side}`)) return;
-    const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`mallet_${key}${x}_${side}`)));
+  /** 示指の骨に入れる鋼線。先が入る骨と一緒に動く */
+  private addFingerWire(ctx: SceneContext, side: Side, key: string, radius: number): void {
+    if (!ctx.atlas.landmarks.has(`${key}_tip_${side}`)) return;
+    const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`${key}${x}_${side}`)));
     const g = new THREE.Group();
-    g.name = `mallet-${key}-wire-${side}`;
+    g.name = `${key.replace("_", "-")}-wire-${side}`;
     g.userData.axis = a.clone().sub(b).normalize();
-    g.add(cylinderBetween(a, b, 0.45, this.materials.ti));
+    g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
   }
 

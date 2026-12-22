@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -70,6 +70,12 @@ const CARPAL_FOCUS = ["retinaculum1_1_L", "retinaculum4_9_L", "median_nerve2_L",
 const triggerFinger = (released: boolean): SceneSpec => ({ ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", swollen: true, ...(released && { released }) }] });
 const TRIGGER_HIDDEN = [...FLEXOR_HIDDEN, "metacarpal1_L", "finger1_L"];
 const TRIGGER_FOCUS = ["flexor_A1_a_L", "fdp3_L", "flexor_A2_a_L"];
+
+/** 基節骨骨折 (左の示指)。親指の側から示指だけを見る */
+const phalanxBroken: SceneSpec = { soft: none, fractures: proximalPhalanxFracture("L", { extension: 28, shortening: 1.5, dorsal: 1 }) };
+/** 骨の中の鋼線が見えるように指の骨を透かし、曲がりも分かるように親指の側へ回って見る */
+const PHALANX_CLEAR = { ghost: ["finger2_L"], heading: 40 };
+const PHALANX_FOCUS = ["finger2_pp_L", "finger2_dip_L", "phalanx_wire1_L"];
 
 /** 骨性槌指 (左の示指)。ほかの指を隠し、親指の側から DIP 関節を見る */
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
@@ -936,6 +942,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before",
       afterLabel: "Released",
       assumptions: ["How far the A1 pulley opens after the cut", "The size and position of the swelling. After release it is drawn further along, to show that it can pass where the A1 pulley was", "The thickness and course of the tendons, and the width and height of the pulleys", "Skin and the digital nerves and arteries are not drawn"],
+    },
+  },
+  {
+    id: "proximal-phalanx-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "基節骨骨折 (左の示指)",
+    name_en: "Proximal phalanx fracture (left index)",
+    summary: "指の付け根の骨 (基節骨) が横に折れ、手のひらの側へ凸に曲がる。左の示指を親指の側から見た図。左が手のひら側。",
+    points: [
+      "指の骨は手でもっとも折れやすく、上肢の骨折の約 18% を占める。なかでも基節骨に多い",
+      "骨間筋が付け根側の骨片を曲げ、中節骨に付く伸筋腱 (中央索) が先の骨片を起こすので、手のひらの側へ凸に曲がる。屈筋腱と伸筋腱の引く力で短くもなる",
+      "指を曲げたときに隣の指と重なるなら、ねじれて付いている。まっすぐ伸ばした形だけでは分かりにくいので、必ず曲げて比べる",
+      "ずれのない安定した骨折は、装具などで支えて早めに動かす。ずれた骨折でも、整復した位置が保てれば手術をせずに治せる",
+      "保存治療では、付け根の関節を 70〜90° 曲げて固定する方法が勧められている",
+    ],
+    groups: GROUPS,
+    focus: PHALANX_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: phalanxBroken,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨折の高さ (付け根から 24%) と骨折線の傾き", "曲がる角度 (28°) と、短縮・ずれの量", "付け根側の骨片は動かさず、先の骨片だけを動かして描いた", "腱と骨間筋は描いていない"],
+    en: {
+      name: "Proximal phalanx fracture (left index)",
+      summary: "The bone at the base of the finger (proximal phalanx) breaks across and bends with its apex toward the palm. The left index finger is seen from the thumb side. The palm side is on the left.",
+      points: [
+        "Phalanges are the most commonly fractured bones of the hand and make up about 18% of upper-limb fractures. The proximal phalanx is broken most often",
+        "The interosseous muscles flex the proximal fragment while the extensor tendon attached to the middle phalanx (central slip) extends the distal one, so the apex points to the palm. The pull of the flexor and extensor tendons also shortens the bone",
+        "If the finger overlaps its neighbour when bent, the fracture is rotated. This is hard to see in a straight finger, so the fingers are always compared bent",
+        "A stable undisplaced fracture is supported with a splint and moved early. Even a displaced one can be treated without surgery if the reduction holds",
+        "For non-operative treatment, a cast or brace that holds the knuckle joint bent 70–90° is recommended",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fractured",
+      assumptions: ["The level of the fracture (24% from the base) and the tilt of the fracture line", "The angle of the bend (28°), the shortening and the shift", "Only the distal fragment is moved; the proximal one is kept still", "The tendons and interosseous muscles are not drawn"],
+    },
+  },
+  {
+    id: "proximal-phalanx-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "基節骨骨折の鋼線固定 (左の示指)",
+    name_en: "Pinning of a proximal phalanx fracture (left index)",
+    summary: "骨折を切り開かずに整復し、付け根の両側から 2 本の鋼線を交差させて留める。左の示指を、手のひらと親指の間の斜めから見た図。骨は透かしてある。",
+    points: [
+      "整復しても位置が保てない骨折や、ねじれの残る骨折で行う",
+      "付け根の関節を曲げて整復し、基節骨の付け根の橈側と尺側から、皮膚の上から鋼線を入れる。2 本を骨折部より先で交差させると、曲がりとねじれを抑えられる",
+      "付け根寄りの骨折では、基節骨を伸筋腱の側索が包んでいて、金属を残すと腱とこすれやすい。あとで抜ける鋼線はその点で有利",
+      "鋼線は 3〜6 週で抜く。第2関節は固まりやすいので、早くから動かす",
+      "プレートは固定が強いが、腱のまわりを広く開く。比べた研究のまとめでは、鋼線のほうが手術が短く、合併症や再手術に差はなかった",
+    ],
+    groups: GROUPS,
+    focus: PHALANX_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...phalanxBroken, ...PHALANX_CLEAR },
+    after: { soft: none, ...PHALANX_CLEAR, fractures: proximalPhalanxFracture("L"), implants: [{ kind: "phalanxWire", side: "L", index: 1 }, { kind: "phalanxWire", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...after, implants: [] }, { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["指を引いて曲げ、ずれと曲がりを戻す", "橈側 (親指側) の付け根から 1 本目を入れる", "尺側 (小指側) から 2 本目を入れ、交差させて留める"],
+    beforeLabel: "骨折",
+    afterLabel: "固定後",
+    assumptions: ["鋼線の太さ (1.0 mm)、入れる位置と深さ", "骨折の高さと、曲がる角度・ずれの量", "付け根の関節は伸ばしたまま描いた (実際は曲げて行う)", "腱は描いていない"],
+    en: {
+      name: "Pinning of a proximal phalanx fracture (left index)",
+      summary: "The fracture is reduced without opening it and held with two wires crossed from either side of the base. The left index finger is seen obliquely, between the palm and the thumb side, with the bone made translucent.",
+      points: [
+        "Done when the reduction does not hold or rotation remains",
+        "The fracture is reduced with the knuckle joint bent, and wires are passed through the skin from the radial and ulnar sides of the base. Crossing them beyond the fracture resists both bending and rotation",
+        "Near the base the lateral bands of the extensor tendon wrap the bone, so retained metal tends to rub on them. Wires that are later removed have the advantage here",
+        "The wires are removed at 3–6 weeks. The middle joint stiffens easily, so it is moved early",
+        "A plate holds more firmly but needs wide exposure around the tendons. A pooled comparison found shorter operations with wires and no difference in complications or reoperation",
+      ],
+      steps: ["Pull and bend the finger to correct the shift and the bend", "Pass the first wire from the radial (thumb) side of the base", "Pass the second from the ulnar (little finger) side, crossing the first"],
+      beforeLabel: "Fractured",
+      afterLabel: "Fixed",
+      assumptions: ["The thickness of the wires (1.0 mm), their entry points and depth", "The level of the fracture, the angle and the shift", "The knuckle joint is drawn straight (in reality it is bent for the procedure)", "The tendons are not drawn"],
     },
   },
   {
