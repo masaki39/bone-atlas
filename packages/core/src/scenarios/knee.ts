@@ -41,6 +41,11 @@ const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
 const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
 const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
 
+/** 後十字靱帯 (左)。大腿骨の付着部は内側顆にあるので、左膝の外側半分を取り除いて左から見る */
+const PCL_FOCUS = ["pcl_femur_L", "pcl_femur_exit_L", "pcl_tibia_entry_L"];
+const PCL_HIDDEN = ["patella_R", "patella_L", "femur_R", "tibia_R", "fibula_R"];
+const pclTorn: SceneSpec = { fractures: anteriorTibialTranslation("L", -10), soft: none, jointLigaments: [{ kind: "pcl", side: "L", torn: true }] };
+
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
     id: "varus-knee",
@@ -484,6 +489,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape of the tear and the forward slide of the tibia (7 mm)", "The direction of the tunnels (8 mm wide) is the one with the most bone around it. The knee is drawn straight, but surgery is done with it bent", "The thickness of the graft (7 mm) and the size of the button and screw"],
+    },
+  },
+  {
+    id: "pcl-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "後十字靱帯断裂 (左)",
+    name_en: "Posterior cruciate ligament tear (left)",
+    summary: "膝の外側半分を取り除き、外側から見た矢状断。後十字靱帯 (赤) が切れ、支えを失った脛骨が後ろへ落ち込む。",
+    points: [
+      "曲げた膝の下をダッシュボードにぶつけるなど、脛骨の前面を後ろへ押されて切れる。足首を伸ばしたまま膝から転んでも起こる",
+      "後十字靱帯は、大腿骨内側顆の外側面から脛骨の後ろの縁へ走り、脛骨が後ろへずれるのを抑える",
+      "切れた音や急な腫れが目立たず、本人が気づきにくい",
+      "ストレス X 線の左右差が 8 mm 未満は部分断裂、8〜12 mm は完全断裂、12 mm を超えるとほかの靱帯の損傷も疑う",
+      "前十字靱帯より治る力がある。部分断裂は装具と大腿四頭筋の訓練で治療するが、伸びたまま治ることがある",
+    ],
+    groups: GROUPS,
+    focus: PCL_FOCUS,
+    hidden: PCL_HIDDEN,
+    section: { landmark: "pcl_tibia_L", plane: "sagittal", fill: true },
+    view: "left",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "pcl", side: "L" }] },
+    after: pclTorn,
+    beforeLabel: "受傷前",
+    afterLabel: "断裂",
+    assumptions: ["脛骨が後ろへずれる量 (10 mm)、靱帯の太さ、切れる位置と断端の形は図示のために決めた値", "靱帯の付着部は、文献の平均の割合からこのモデルの骨に合わせて計算した", "膝蓋骨・前十字靱帯・半月板は描いていない。ずれは膝を曲げたときに大きいが、伸ばした姿勢で描いている"],
+    en: {
+      name: "Posterior cruciate ligament tear (left)",
+      summary: "Sagittal section seen from the lateral side, with the lateral half of the knee removed. The posterior cruciate ligament (red) is torn, and the tibia sags backwards without its support.",
+      points: [
+        "It tears when the front of the tibia is pushed backwards, as when a bent knee hits a dashboard, or in a fall onto the knee with the foot pointed",
+        "The ligament runs from the lateral face of the medial femoral condyle to the back edge of the tibia and resists backward slide of the tibia",
+        "There is often no pop or sudden swelling, so it is easily overlooked",
+        "On stress radiographs, a side-to-side difference under 8 mm suggests a partial tear, 8–12 mm a complete tear, and over 12 mm additional ligament injury",
+        "It heals better than the anterior cruciate ligament. Partial tears are treated with a brace and quadriceps training, but may heal in a lengthened position",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Torn",
+      assumptions: ["The backward slide of the tibia (10 mm), the thickness of the ligament, and the site and shape of the tear are chosen for illustration", "The attachments are fitted to this model from average proportions in the literature", "The patella, anterior cruciate ligament and menisci are not drawn. The slide is largest with the knee bent, but the knee is drawn straight"],
+    },
+  },
+  {
+    id: "pcl-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "後十字靱帯再建術 (左、経脛骨法)",
+    name_en: "Posterior cruciate ligament reconstruction (left, transtibial)",
+    summary: "脛骨の前から後ろの付着部へ、大腿骨は内側顆へ骨孔を作り、自分の腱などを通して留める。脛骨を前へ戻した位置で固定する。",
+    points: [
+      "ほかの靱帯の損傷を伴うとき、または保存治療のあとも症状が残るときに考える",
+      "移植腱は脛骨の後ろの口で鋭く折れ曲がる (killer turn)。すり切れや緩みの原因になるとされる",
+      "膝を 90° 曲げ、脛骨を前へ引いた状態で腱を留める",
+      "脛骨の骨孔は膝の後ろの神経と血管へ向かうので、透視で見ながら作る",
+      "束を 2 本にすると後ろへのずれは小さくなるが、患者の評価は 1 本と変わらない",
+      "もとの競技のレベルに戻れたのは 44%",
+    ],
+    groups: GROUPS,
+    focus: PCL_FOCUS,
+    hidden: PCL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...pclTorn, ghost: ["femur_L", "tibia_L", "fibula_L"] },
+    after: { soft: none, ghost: ["femur_L", "tibia_L", "fibula_L"], implants: [{ kind: "pclTunnels", side: "L" }, { kind: "pclGraft", side: "L" }] },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["脛骨を前へ戻し、付着部の中心へ骨孔を作る", "腱を通し、両端を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "断裂の形と、脛骨の後方へのずれ (10 mm)", "骨孔 (直径 8 mm) の向きは、骨の余裕が大きいものを計算で選んだ。膝を伸ばした姿勢で描いているが、手術では曲げて行う", "移植腱の太さ (7 mm)、ボタンとスクリューの大きさ"],
+    en: {
+      name: "Posterior cruciate ligament reconstruction (left, transtibial)",
+      summary: "Tunnels run from the front of the tibia to the attachment at its back, and through the medial femoral condyle. A tendon graft is passed and fixed with the tibia brought forwards.",
+      points: [
+        "Considered when other ligaments are injured too, or when symptoms persist after non-operative treatment",
+        "The graft bends sharply at the back opening of the tibial tunnel (the killer turn), which is thought to cause wear and loosening",
+        "The graft is fixed with the knee bent to 90° and the tibia pulled forwards",
+        "The tibial tunnel points towards the nerve and vessels behind the knee, so it is drilled under fluoroscopy",
+        "Two bundles reduce backward slide more than one, but patients rate the results the same",
+        "44% return to their previous level of sport",
+      ],
+      steps: ["Bring the tibia forwards and drill tunnels to the centre of each attachment", "Pass the tendon and fix both ends"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the tear and the backward slide of the tibia (10 mm)", "The direction of the tunnels (8 mm wide) is the one with the most bone around it. The knee is drawn straight, but surgery is done with it bent", "The thickness of the graft (7 mm) and the size of the button and screw"],
     },
   },
 ];

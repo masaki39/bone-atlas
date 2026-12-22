@@ -2497,6 +2497,60 @@
       }
     },
     {
+      "id": "pcl_femur_R",
+      "bone": "femur_R",
+      "name_en": "PCL femoral footprint, centre",
+      "name_ja": "後十字靱帯の大腿骨付着部の中心",
+      "position": [
+        -64.95,
+        -426.76,
+        -6.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pcl_tibia_R",
+      "bone": "tibia_R",
+      "name_en": "PCL tibial footprint, centre",
+      "name_ja": "後十字靱帯の脛骨付着部の中心",
+      "position": [
+        -72.83,
+        -446.62,
+        -14.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pcl_femur_exit_R",
+      "bone": "femur_R",
+      "name_en": "PCL femoral tunnel, outer opening",
+      "name_ja": "後十字靱帯の大腿骨の骨孔の内側の口",
+      "position": [
+        -32.92,
+        -420.35,
+        -3.01
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.96
+      }
+    },
+    {
+      "id": "pcl_tibia_entry_R",
+      "bone": "tibia_R",
+      "name_en": "PCL tibial tunnel, outer opening",
+      "name_ja": "後十字靱帯の脛骨の骨孔の前の口",
+      "position": [
+        -66.25,
+        -479.52,
+        24.73
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.19
+      }
+    },
+    {
       "id": "distal_plate1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral plate, point 1",
@@ -7546,6 +7600,60 @@
       "method": "auto",
       "meta": {
         "clearance": 5.21
+      }
+    },
+    {
+      "id": "pcl_femur_L",
+      "bone": "femur_L",
+      "name_en": "PCL femoral footprint, centre",
+      "name_ja": "後十字靱帯の大腿骨付着部の中心",
+      "position": [
+        65.23,
+        -426.99,
+        -5.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pcl_tibia_L",
+      "bone": "tibia_L",
+      "name_en": "PCL tibial footprint, centre",
+      "name_ja": "後十字靱帯の脛骨付着部の中心",
+      "position": [
+        72.59,
+        -446.41,
+        -14.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pcl_femur_exit_L",
+      "bone": "femur_L",
+      "name_en": "PCL femoral tunnel, outer opening",
+      "name_ja": "後十字靱帯の大腿骨の骨孔の内側の口",
+      "position": [
+        38.85,
+        -408.53,
+        12.51
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.82
+      }
+    },
+    {
+      "id": "pcl_tibia_entry_L",
+      "bone": "tibia_L",
+      "name_en": "PCL tibial tunnel, outer opening",
+      "name_ja": "後十字靱帯の脛骨の骨孔の前の口",
+      "position": [
+        63.12,
+        -477.97,
+        23.11
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.03
       }
     },
     {

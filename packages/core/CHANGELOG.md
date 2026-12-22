@@ -121,6 +121,7 @@
 - Lisfranc injury and fixation: `lisfrancInjury`, implants `lisfrancScrew`, `tmtPlate` and `tmtWire`, landmarks `lisfranc_screw_*`, `tmt2_*`–`tmt5_*`.
 - New scenarios `slipped-epiphysis` and `slipped-epiphysis-pinning` (`slippedEpiphysis`, the `epiphysisScrew` implant and the `kleinL` overlay).
 - New scenarios `talar-neck-fracture` and `talar-neck-fixation` (`talarNeckFracture`, the `talarScrew` implant, landmarks `talar_medial_screw_*` and `talar_lateral_screw_*`).
+- New scenarios `pcl-tear` and `pcl-reconstruction` (`jointLigaments` kind `pcl`, implants `pclTunnels` and `pclGraft`, landmarks `pcl_*`).
 
 ## 0.1.0
 

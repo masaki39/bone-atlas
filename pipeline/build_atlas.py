@@ -279,6 +279,7 @@ def main() -> None:
         femur.add_femur(lm, meshes[f"femur_{s}"], s)
         leg.add_leg(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         acl.add_acl(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], s)
+        acl.add_pcl(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], s)
         femur.add_distal_plate(lm, meshes[f"femur_{s}"], s)
         foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
         foot.add_forefoot(lm, meshes[f"metatarsal1_{s}"], meshes[f"metatarsal2_{s}"], meshes[f"toe1_{s}"], s)

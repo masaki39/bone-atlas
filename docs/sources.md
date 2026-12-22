@@ -175,6 +175,9 @@
 | C1/2 の回旋 | 頸椎の回旋の約半分 | 一致 (全文。50% を超えるとする総説) | [PMC4111952](https://pmc.ncbi.nlm.nih.gov/articles/PMC4111952) |
 | 距骨頸部骨折 | 距骨骨折の 45〜50%。Hawkins 分類。骨壊死はもとの報告で I 型 0%・II 型 42%・III 型 91% (総説の幅は 0〜13%・20〜50%・20〜100%)。表面の 60% が軟骨。Hawkins 徴候は 6〜12 週 | 一致 (全文)。ずれの量は推定 | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161), [PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
 | 距骨頸部骨折の固定 | 2 つの切開で整復、スクリュー 2 本、内側の粉砕では外側のプレート。関節症 68% (距骨下 42%)。閉鎖骨折の手術の時期と骨壊死に関連なし | 一致 (全文。時期は 28 例の報告と総説)。スクリューの位置・太さ・長さは推定 | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161), [PMC6686493](https://pmc.ncbi.nlm.nih.gov/articles/PMC6686493) |
+| 後十字靱帯の損傷 | ダッシュボード損傷、足首を伸ばした転倒。ストレス X 線の左右差 8 mm 未満・8〜12 mm・12 mm 超の 3 段階。部分断裂は保存治療、伸びて治ることがある | 一致 (全文)。脛骨の後方へのずれ 10 mm は推定 (切ると最大 10.7 mm という屍体の実験がある) | [PMC12875799](https://pmc.ncbi.nlm.nih.gov/articles/PMC12875799), [PMC10658065](https://pmc.ncbi.nlm.nih.gov/articles/PMC10658065), [PMC12459323](https://pmc.ncbi.nlm.nih.gov/articles/PMC12459323) |
+| 後十字靱帯の付着部 (図) | 大腿骨は屋根の線の前の端から 45.3%・屋根から 22.5%、脛骨は前縁から 84.1%・内側縁から 50.6% | 全文の平均の割合を、このモデルの骨に当てた。中心どうしの距離は約 23 mm になる | [PMC9627086](https://pmc.ncbi.nlm.nih.gov/articles/PMC9627086) |
+| 後十字靱帯再建術 | killer turn、90° 屈曲位で脛骨を前へ引いて固定、透視下の骨孔、二束は後方の安定性で勝るが患者の評価は同じ、競技復帰 44% | 一致 (全文)。骨孔の向き・太さは推定 | [PMC6946428](https://pmc.ncbi.nlm.nih.gov/articles/PMC6946428), [PMC13399788](https://pmc.ncbi.nlm.nih.gov/articles/PMC13399788), [PMC12875799](https://pmc.ncbi.nlm.nih.gov/articles/PMC12875799), [PMC6204629](https://pmc.ncbi.nlm.nih.gov/articles/PMC6204629) |
 
 ## 作者が確認した推定値
 
