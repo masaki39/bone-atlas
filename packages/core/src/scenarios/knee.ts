@@ -1,4 +1,4 @@
-import { kneeFemur, kneeTibia, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { kneeFemur, kneeTibia, patellaFracture, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -22,6 +22,9 @@ const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, ext
 /** 内側型の変形性膝関節症 (脛骨近位の内反と、内側の裂隙の狭小化) と、人工関節での矯正 (度) */
 const OA = { varus: 5, narrowing: 3, correction: 2 };
 const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, overlays: OVERLAYS };
+
+const PATELLA_FOCUS = ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
+const patellaBroken: SceneSpec = { fractures: [patellaFracture("L", { gap: 12, forward: 4, tilt: 8 })], soft: none };
 
 /** 外側の脛骨高原骨折。関節面を通る前額断で見せる */
 const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression: 8, widening: 6, tilt: 4 })], soft: none };
@@ -278,6 +281,63 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines, the displacement and the size of the bone defect", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "patella-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝蓋骨骨折 (左、横骨折)",
+    name_en: "Patella fracture (left, transverse)",
+    summary: "膝蓋骨が横に割れ、近位の骨片が大腿四頭筋に引かれて上がる。膝を伸ばす力が脛骨へ伝わらなくなる。",
+    points: ["全骨折の約 1% を占める", "膝の前にすき間を触れる。伸展機構が切れると、膝を伸ばしたまま脚を上げられない", "関節面の段差が 2 mm、骨片の離れが 3 mm を超えるもの、膝を伸ばせないものが手術の対象になる", "ずれがなく、膝を伸ばせるなら保存治療を選べる"],
+    groups: GROUPS,
+    focus: PATELLA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: patellaBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線は膝蓋骨の中央の高さに置いた。骨片の動き (上へ 12 mm、前へ 4 mm、前が 8° 開く) は図示のために決めた値", "大腿四頭筋腱・膝蓋腱と、左右の膝蓋支帯は描いていない"],
+    en: {
+      name: "Patella fracture (left, transverse)",
+      summary: "The patella breaks across, and the quadriceps pulls the proximal fragment up. The force that straightens the knee no longer reaches the tibia.",
+      points: ["It makes up about 1% of all fractures", "A gap can be felt at the front of the knee. If the extensor mechanism is disrupted, the patient cannot raise the leg with the knee straight", "Surgery is indicated when the joint surface steps by more than 2 mm, the fragments are more than 3 mm apart, or the knee cannot be extended", "Without displacement and with active extension, it can be treated without surgery"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture line is placed at mid-height of the patella. The movement of the fragment (12 mm up, 4 mm forward, opening 8° in front) is chosen for illustration", "The quadriceps and patellar tendons and the retinacula are not drawn"],
+    },
+  },
+  {
+    id: "patella-tension-band",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝蓋骨骨折の引き寄せ締結法 (左)",
+    name_en: "Tension band wiring of a patella fracture (left)",
+    summary: "骨片を合わせて 2 本のピンを縦に通し、鋼線をピンの端に掛けて前面で 8 の字に締める。前が開こうとする力を鋼線が受け止める。",
+    points: ["鋼線は膝蓋骨の前面に置く。膝を曲げると前が開こうとするので、その側を押さえる", "膝を曲げる力が骨折部を押し合わせる力に変わる、というのが元の考え方。実際に骨折部を直接圧迫できるかには異論がある", "皮膚のすぐ下に金属があるため、当たって痛むことが多く、抜去が必要になることがある", "骨片が多い骨折では、ピンや輪状の鋼線を足すか、プレートを使う"],
+    groups: GROUPS,
+    focus: PATELLA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: patellaBroken,
+    after: { fractures: [patellaFracture("L")], soft: none, ghost: ["patella_L"], implants: [{ kind: "tensionBand", bone: "patella", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["近位の骨片を引き下げて、関節面を合わせる", "2 本のピンを通し、前面で 8 の字に鋼線を締める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "ピン (太さ 1.6 mm) と鋼線 (太さ 1.2 mm) の位置は、このモデルの膝蓋骨に合わせて計算で決めた。鋼線は 1 か所でねじって締めるが、ねじった所は描いていない"],
+    en: {
+      name: "Tension band wiring of a patella fracture (left)",
+      summary: "The fragments are brought together, two pins are passed lengthwise, and a wire is looped around their ends and tightened in a figure of eight over the front. The wire resists the force that opens the front of the fracture.",
+      points: ["The wire lies on the front of the patella, the side that tends to open when the knee bends", "The original idea is that bending the knee then presses the fracture together. Whether it really compresses the fracture directly is disputed", "The metal lies just under the skin, so it often causes irritation and may have to be removed", "Fractures with many fragments need extra pins, a circular wire or a plate"],
+      steps: ["Pull the proximal fragment down and match the joint surface", "Pass two pins and tighten a figure-of-eight wire over the front"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The pins (1.6 mm) and the wire (1.2 mm) are fitted to this model's patella by calculation. The twist that tightens the wire is not drawn"],
     },
   },
 ];

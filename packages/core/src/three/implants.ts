@@ -277,6 +277,7 @@ export class Implants {
       case "claviclePlate":
       case "iliosacralScrew":
       case "transsacralScrew":
+      case "tensionBand":
       case "symphysealPlate":
       case "posteriorWallPlate":
       case "posteriorWallLag":
@@ -425,6 +426,8 @@ export class Implants {
         return this.addTibialPlate(ctx, spec.side);
       case "iliosacralScrew":
         return this.addIliosacralScrew(ctx, spec.side, spec.diameter ?? 7.3);
+      case "tensionBand":
+        return this.addTensionBand(ctx, spec.bone, spec.side);
       case "transsacralScrew":
         return this.addTranssacralScrew(ctx, spec.diameter ?? 7.3);
       case "posteriorWallPlate":
@@ -1164,6 +1167,28 @@ export class Implants {
     g.add(cylinderBetween(at(total + 0.5), at(total + 2), d * 0.95, this.materials.ti));
     g.add(cylinderBetween(at(total + 2), at(total + 6), d * 0.62, this.materials.ti));
     this.attach(ctx, "hip_L", ctx.local(l), g);
+  }
+
+  /** 引き寄せ締結法。ピンの手前の端は曲げ、鋼線は骨の面に沿う閉じた輪にする。 */
+  private addTensionBand(ctx: SceneContext, at: "patella" | "olecranon", side: Side): void {
+    const wire: THREE.Vector3[] = [];
+    for (let i = 1; ctx.atlas.landmarks.has(`${at}_band${i}_${side}`); i++) wire.push(v3(ctx.local(`${at}_band${i}_${side}`)));
+    if (!wire.length) return;
+    const g = new THREE.Group();
+    g.name = `tension-band-${at}-${side}`;
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wire, true, "centripetal"), 240, 0.6, 8, true), this.materials.ti));
+    for (const i of [1, 2]) {
+      const [entry, tip] = [v3(ctx.local(`${at}_pin${i}_${side}`)), v3(ctx.local(`${at}_pin${i}_tip_${side}`))];
+      const out = entry.clone().sub(tip).normalize();
+      g.userData.axis ??= out;
+      // 手前は 3 mm 出して鋼線の上へ曲げ、先は反対の皮質から 1.5 mm 出す
+      const bend = entry.clone().addScaledVector(out, 3);
+      const hook = v3(ctx.local(`${at}_band${i === 1 ? wire.length / 2 : wire.length / 2 + 1}_${side}`)).sub(bend).normalize();
+      g.add(cylinderBetween(bend, tip.clone().addScaledVector(out, -1.5), 0.8, this.materials.ti));
+      g.add(cylinderBetween(bend, bend.clone().addScaledVector(hook, 5), 0.8, this.materials.ti));
+    }
+    const bone = `${at === "patella" ? "patella" : "ulna"}_${side}`;
+    this.attach(ctx, bone, ctx.local(`${at}_pin1_${side}`), g);
   }
 
   private addSiImplants(ctx: SceneContext, side: Side): void {
