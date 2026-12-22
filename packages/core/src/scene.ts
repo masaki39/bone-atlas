@@ -199,7 +199,7 @@ export type ApproachKind =
   | "interlaminar"; // 椎弓間 (MED)
 
 export type ImplantSpec =
-  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number; /** 経皮的スクリューのスリーブ (皮膚まで伸びる筒) を描く */ sleeve?: boolean }
+  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number; /** 正しい軌道から内側へずらす量 (mm)。椎弓根の内壁を破る逸脱を見せる */ medialShift?: number; /** 経皮的スクリューのスリーブ (皮膚まで伸びる筒) を描く */ sleeve?: boolean }
   | { kind: "odontoidScrew"; diameter?: number }
   | { kind: "parsScrew"; bone: "L5"; side: Side; diameter?: number } // 分離部を貫くスクリュー (Buck 法)
   | { kind: "rod"; side: Side; diameter?: number }
@@ -245,7 +245,7 @@ export interface SectionSpec {
   offset?: number;
   /** tilt the plane to contain this landmark too, e.g. along an endplate like an axial MRI slice. Default: horizontal */
   toward?: string;
-  /** draw the cut faces of bone, disc, cord and cages as solid (hides implants inside the bone) */
+  /** draw the cut faces of bone, disc, cord and implants as solid */
   fill?: boolean;
 }
 

@@ -5800,13 +5800,13 @@
       "name_en": "L3 pedicle screw entry, L",
       "name_ja": "L3椎弓根スクリュー刺入点(左)",
       "position": [
-        21.87,
-        187.85,
-        -15.47
+        21.13,
+        187.81,
+        -17.75
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.13
+        "clearance": 3.46
       }
     },
     {
@@ -5815,9 +5815,9 @@
       "name_en": "L3 pedicle screw tip, L",
       "name_ja": "L3椎弓根スクリュー先端(左)",
       "position": [
-        2.48,
-        176.42,
-        23.49
+        6.72,
+        180.3,
+        23.58
       ],
       "method": "auto"
     },
@@ -5827,13 +5827,13 @@
       "name_en": "L3 pedicle screw entry, R",
       "name_ja": "L3椎弓根スクリュー刺入点(右)",
       "position": [
-        -23.13,
-        187.95,
-        -16.25
+        -22.78,
+        187.81,
+        -17.76
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.03
+        "clearance": 3.52
       }
     },
     {
@@ -5842,9 +5842,9 @@
       "name_en": "L3 pedicle screw tip, R",
       "name_ja": "L3椎弓根スクリュー先端(右)",
       "position": [
-        -5.47,
-        176.4,
-        23.5
+        -8.56,
+        180.4,
+        23.0
       ],
       "method": "auto"
     },
@@ -5854,13 +5854,13 @@
       "name_en": "L4 pedicle screw entry, L",
       "name_ja": "L4椎弓根スクリュー刺入点(左)",
       "position": [
-        24.54,
-        160.6,
-        -17.74
+        23.64,
+        165.26,
+        -26.84
       ],
       "method": "auto",
       "meta": {
-        "clearance": 3.61
+        "clearance": 3.05
       }
     },
     {
@@ -5869,9 +5869,9 @@
       "name_en": "L4 pedicle screw tip, L",
       "name_ja": "L4椎弓根スクリュー先端(左)",
       "position": [
-        -2.84,
-        145.28,
-        16.18
+        8.1,
+        149.6,
+        15.79
       ],
       "method": "auto"
     },
@@ -5881,13 +5881,13 @@
       "name_en": "L4 pedicle screw entry, R",
       "name_ja": "L4椎弓根スクリュー刺入点(右)",
       "position": [
-        -26.28,
-        160.32,
-        -16.73
+        -25.12,
+        165.21,
+        -26.67
       ],
       "method": "auto",
       "meta": {
-        "clearance": 3.57
+        "clearance": 3.08
       }
     },
     {
@@ -5896,9 +5896,9 @@
       "name_en": "L4 pedicle screw tip, R",
       "name_ja": "L4椎弓根スクリュー先端(右)",
       "position": [
-        2.66,
-        145.53,
-        15.26
+        -9.58,
+        149.55,
+        15.95
       ],
       "method": "auto"
     },
@@ -5908,9 +5908,9 @@
       "name_en": "L5 pedicle screw entry, L",
       "name_ja": "L5椎弓根スクリュー刺入点(左)",
       "position": [
-        27.65,
-        129.1,
-        -26.43
+        27.29,
+        129.43,
+        -26.4
       ],
       "method": "auto",
       "meta": {
@@ -5923,9 +5923,9 @@
       "name_en": "L5 pedicle screw tip, L",
       "name_ja": "L5椎弓根スクリュー先端(左)",
       "position": [
-        2.43,
-        116.55,
-        7.89
+        8.18,
+        116.72,
+        7.34
       ],
       "method": "auto"
     },
@@ -5935,13 +5935,13 @@
       "name_en": "L5 pedicle screw entry, R",
       "name_ja": "L5椎弓根スクリュー刺入点(右)",
       "position": [
-        -29.02,
-        129.16,
-        -26.65
+        -28.8,
+        129.4,
+        -26.3
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.24
+        "clearance": 4.25
       }
     },
     {
@@ -5950,9 +5950,9 @@
       "name_en": "L5 pedicle screw tip, R",
       "name_ja": "L5椎弓根スクリュー先端(右)",
       "position": [
-        -6.02,
-        116.63,
-        7.7
+        -9.7,
+        116.68,
+        7.44
       ],
       "method": "auto"
     },

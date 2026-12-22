@@ -318,15 +318,15 @@ function join(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
   return g;
 }
 
-/** メッシュ (ワールド行列を当てたあと) を高さ y で切った線分。 */
-export function sliceAtHeight(geom: THREE.BufferGeometry, m: THREE.Matrix4, y: number): number[] {
+/** メッシュ (ワールド行列を当てたあと) を高さ y で切った線分。range: 頂点の番号の範囲 (始め, 終わり)。 */
+export function sliceAtHeight(geom: THREE.BufferGeometry, m: THREE.Matrix4, y: number, range?: [number, number]): number[] {
   const pos = geom.getAttribute("position").array;
   const index = geom.index?.array;
   const n = index ? index.length : pos.length / 3;
   const e = m.elements;
   const segs: number[] = [];
   const v = [0, 0, 0];
-  for (let i = 0; i < n; i += 3) {
+  for (let i = range?.[0] ?? 0; i < (range?.[1] ?? n); i += 3) {
     for (let k = 0; k < 3; k++) {
       const p = (index ? index[i + k] : i + k) * 3;
       const s = e[1] * pos[p] + e[5] * pos[p + 1] + e[9] * pos[p + 2] + e[13] - y;

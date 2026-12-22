@@ -1,0 +1,71 @@
+import { bilateralScrews, type SceneSpec } from "../scene";
+import { L, LUMBAR, type ScenarioDef } from "../scenarioKit";
+import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
+
+/** 椎弓根スクリューの軌道と、その逸脱 (L4 の水平断)。 */
+
+const ROOTS: SceneSpec = { soft: { roots: nerveRoots(["L4"]) } };
+/** 左のスクリューを内側へずらす量 (mm)。椎弓根の内壁を 3 mm ほど越える (test/pedicleScrew.test.ts) */
+const SHIFT = 7;
+
+const AXIAL = {
+  groups: LUMBAR,
+  hidden: ["hip_L", "hip_R", "sacrum"],
+  focus: ["L4"],
+  view: "superior" as const,
+  // スクリューの軸を含む面
+  section: { landmark: "L4_screw_entry_L", toward: "L4_screw_tip_L", fill: true },
+  measures: [L.canal("L4")],
+};
+
+export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "pedicle-screw-axial",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "椎弓根スクリューの軌道 (L4 水平断)",
+    name_en: "Pedicle screw trajectory (axial, L4)",
+    summary: "L4 の水平断。横突起の付け根と上関節突起の外側縁の境目から入れ、椎弓根の中を通して、やや内側へ向けて椎体に進める。",
+    points: ["椎弓根の内側には硬膜管と神経根があるので、内壁を破らないことがいちばん大切", "椎弓根の軸は下の椎骨ほど内側へ傾く (L3 で 12–19°、L4 で 16–20°、L5 で 23–32°)", "先端は椎体の前壁を越えない (前には大血管がある)"],
+    ...AXIAL,
+    before: ROOTS,
+    after: { ...ROOTS, implants: bilateralScrews(["L4"]) },
+    beforeLabel: "挿入前",
+    afterLabel: "挿入後",
+    assumptions: ["スクリューの向きと太さは、このモデルの骨に収まるように決めた値", ROOT_ASSUMPTION],
+    en: {
+      name: "Pedicle screw trajectory (axial, L4)",
+      summary: "Axial section of L4. The screw enters where the base of the transverse process meets the lateral edge of the superior articular process, passes through the pedicle and is directed slightly medially into the body.",
+      points: ["The dural sac and nerve root lie just medial to the pedicle, so keeping the medial wall intact matters most", "The pedicle axis leans more medially at lower levels (12–19° at L3, 16–20° at L4, 23–32° at L5)", "The tip must not pass the front of the body, where the great vessels lie"],
+      beforeLabel: "Before insertion",
+      afterLabel: "After insertion",
+      assumptions: ["The direction and diameter of the screws are chosen to fit the bone of this model", ROOT_ASSUMPTION_EN],
+    },
+  },
+  {
+    id: "pedicle-screw-breach",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "椎弓根スクリューの内側逸脱 (L4 水平断)",
+    name_en: "Medial breach of a pedicle screw (axial, L4)",
+    summary: "左の L4 スクリューが椎弓根の内壁を破って脊柱管へ出ている。硬膜管と、椎弓根の内側を下る L4 神経根に当たる。",
+    points: ["逸脱の程度は CT で測る (Gertzbein-Robbins 分類: A 逸脱なし、B 2 mm 未満、C 4 mm 未満、D 6 mm 未満、E 6 mm 以上)", "A と B は許容範囲とされることが多い", "側面像だけでは内側への逸脱に気づきにくい"],
+    ...AXIAL,
+    before: { ...ROOTS, implants: bilateralScrews(["L4"]) },
+    after: {
+      soft: { roots: nerveRoots(["L4"], [{ root: "L4", side: "L", by: "recess" }]) },
+      implants: bilateralScrews(["L4"]).map((s) => (s.kind === "screw" && s.side === "L" ? { ...s, medialShift: SHIFT } : s)),
+    },
+    beforeLabel: "正しい位置",
+    afterLabel: "内側へ逸脱",
+    assumptions: ["逸脱の量 (約 3 mm、分類では C) は図示のために決めた値", ROOT_ASSUMPTION],
+    en: {
+      name: "Medial breach of a pedicle screw (axial, L4)",
+      summary: "The left L4 screw has broken through the medial wall of the pedicle into the canal, against the dural sac and the L4 root that runs down along the medial side of the pedicle.",
+      points: ["The breach is graded on CT (Gertzbein-Robbins: A none, B under 2 mm, C under 4 mm, D under 6 mm, E 6 mm or more)", "Grades A and B are usually considered acceptable", "A medial breach is easily missed on a lateral view alone"],
+      beforeLabel: "Correct position",
+      afterLabel: "Medial breach",
+      assumptions: ["The amount of the breach (about 3 mm, grade C) is chosen for illustration", ROOT_ASSUMPTION_EN],
+    },
+  },
+];

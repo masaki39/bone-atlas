@@ -7,6 +7,7 @@ import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type Sect
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
 import { EPIDURAL_SCENARIOS } from "./scenarios/epidural";
+import { PEDICLE_SCREW_SCENARIOS } from "./scenarios/pedicleScrew";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
 import { UPPER_CERVICAL } from "./scenarios/upperCervical";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
@@ -1368,6 +1369,7 @@ const DEFS: ScenarioDef[] = [
   ...THORACOLUMBAR,
   ...ROOT_SCENARIOS,
   ...EPIDURAL_SCENARIOS,
+  ...PEDICLE_SCREW_SCENARIOS,
   ...UPPER_CERVICAL,
 ];
 

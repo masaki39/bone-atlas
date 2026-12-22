@@ -170,6 +170,12 @@ def canal(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
 # ---------------------------------------------------------------- 椎弓根とスクリュー
 
 
+# 下位腰椎のスクリューを内側へ傾ける角度: はじめの向きと上限 (度)。椎弓根の水平面での角度の報告 (L3 12–19°・L4 16–20°・L5 23–32°、
+# PMC9121163) に合わせる。骨の余裕だけで選ぶと 40° 近くまで寝て、左右の先端が正中で交差するため。
+# 頭尾側へは終板と平行から 3° まで (隣とロッドがそろうように。推定)
+CONVERGENCE = {"L3": (15, 19), "L4": (18, 20), "L5": (25, 30)}
+
+
 def pedicles(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     jobs: dict[str, tuple[tuple, dict]] = {}
     for vid in VERTEBRA_IDS:
@@ -213,6 +219,9 @@ def pedicles(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
             # 終板と平行 (椎弓根中心と同じ高さ) に、やや内側へ向ける
             aim = bc + f.up * ((center - bc) @ f.up) + f.ant * (0.25 * depth) + f.left * sgn * (0.08 * body_w)
             fwd = _unit(aim - center)
+            if vid in CONVERGENCE:
+                a = np.radians(CONVERGENCE[vid][0])
+                fwd = _unit(f.ant * np.cos(a) - f.left * sgn * np.sin(a))
             back = _hits(mesh, center, -fwd)
             front = _hits(mesh, center, fwd)
             if len(back) == 0 or len(front) == 0:
@@ -223,7 +232,7 @@ def pedicles(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
             entries[side], tips[side] = entry, entry + fwd * 0.8 * np.linalg.norm(ant_cortex - entry)
         radius = 1.75 if vid[0] == "C" else 3.25 if vid[0] == "L" or vid in ("T11", "T12") else 2.75
         if len(entries) == 2:
-            jobs[vid] = (({s: [mesh] for s in SIDES}, entries, tips, radius), {})
+            jobs[vid] = (({s: [mesh] for s in SIDES}, entries, tips, radius), {"medial": ({s: -f.left * sgn for s, sgn in SIDES.items()}, f.ant, CONVERGENCE[vid][1], 3)} if vid in CONVERGENCE else {})
     for vid, found in solve(jobs).items():
         add_screws(lm, vid, {s: vid for s in SIDES}, "pedicle", "椎弓根", found)
 

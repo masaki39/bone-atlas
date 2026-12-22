@@ -445,7 +445,7 @@ export class AtlasViewer {
 
   /**
    * 断面より上を描かない。高さ y (atlas 座標, mm) か、ランドマークを通る面 (`SectionSpec`) で指定する。null で解除。
-   * 切り口は中が見えるように裏面も描く。fill で骨・椎間板・脊髄・ケージの切り口に面を張る (骨の中のインプラントなどは隠れる)。
+   * 切り口は中が見えるように裏面も描く。fill で骨・椎間板・脊髄・インプラントの切り口に面を張る。
    */
   setSection(section: number | SectionSpec | null, opts: { fill?: boolean } = {}): void {
     this.sectionOn = section !== null;

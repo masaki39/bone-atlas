@@ -40,6 +40,13 @@ function mergeParts(group: THREE.Group, material: THREE.Material): THREE.Mesh {
     return p.geometry.applyMatrix4(p.matrix);
   });
   const mesh = new THREE.Mesh(mergeGeometries(geoms), material);
+  // 部品どうしは重なり合うので、水平断の切り口は部品ごとに張る (頂点の番号の範囲)
+  let start = 0;
+  mesh.userData.shells = geoms.map((g): [number, number] => {
+    const from = start;
+    start += g.index!.count;
+    return [from, start];
+  });
   mesh.name = group.name;
   return mesh;
 }
@@ -312,6 +319,8 @@ export class Implants {
     const ownerBone = ctx.atlas.landmark(eid).bone;
     const entry = v3(ctx.local(eid));
     const tip = v3(ctx.local(tid));
+    const frame = spec.medialShift ? ctx.frame(ownerBone) : null;
+    if (frame) for (const p of [entry, tip]) p.addScaledVector(v3(frame.left), (side === "L" ? -1 : 1) * spec.medialShift!);
     const cervical = region === "cervical";
     const usual =
       technique === "lateralMass" ? SCREW_DIAMETER.lateralMass
@@ -638,7 +647,15 @@ export class Implants {
 
   /** 断面で切り口に面を張るもの (ケージ・人工椎間板)。 */
   get sectionMeshes(): THREE.Mesh[] {
-    return this.attached.filter((o): o is THREE.Mesh => (o as THREE.Mesh).isMesh && o.name.startsWith("cage-"));
+    const out: THREE.Mesh[] = [];
+    for (const o of this.attached) {
+      if (o.name.startsWith("arrow-") || o.name.startsWith("tube-")) continue;
+      o.traverseVisible((m) => {
+        const mesh = m as THREE.Mesh;
+        if (mesh.isMesh && mesh.geometry.index && !mesh.name.startsWith("sleeve-")) out.push(mesh);
+      });
+    }
+    return out;
   }
 
   update(ctx: SceneContext): void {

@@ -65,11 +65,13 @@ def best_pair(
     length: float | None = None,
     gap: float = 0,
     skip: float = 5,
+    medial: tuple[dict[str, np.ndarray], np.ndarray, float, float] | None = None,
 ) -> dict[str, tuple[np.ndarray, np.ndarray, float]]:
     """左右で鏡映の軌道を選び、側ごとの (刺入点, 先端, 軸のまわりの余裕) を返す。
 
     reach: 刺入側と先端側の点を動かす範囲 (mm)。share: 前の皮質までの長さに対するスクリューの長さ。
     length: 長さの上限 (mm)。skip: 刺入部の浅い所は、もともと皮質を破って入るので余裕に数えない。
+    medial: (側ごとの内側の向き, 前の向き, 内側へ傾けてよい角度の上限, 頭尾側へ傾けてよい角度の上限 (度))。
     """
     sides = {s: _Side(meshes[s], entry[s], tip[s], 1 if s == "L" else -1, max(reach), gap) for s in entry}
     limit = np.array([reach[0], reach[0], reach[1], reach[1]])
@@ -78,7 +80,7 @@ def best_pair(
         grid = [np.linspace(-r, r, 7) * scale for r in limit]
         # はじめの範囲の外へは出ない
         moves = np.clip(best + np.array(list(itertools.product(*grid))), -limit, limit)
-        found = {s: side.score(moves, share, length, skip) for s, side in sides.items()}
+        found = {s: side.score(moves, share, length, skip, (medial[0][s], *medial[1:]) if medial else None) for s, side in sides.items()}
         clear = np.min([f[0] for f in found.values()], 0)
         # 刺入点が元の後面から深く (浅く) 離れるとロッドがそろわないので、5 mm を超えた分を引く
         off = np.max([f[3] for f in found.values()], 0)
@@ -108,7 +110,7 @@ class _Side:
         self.arm = min(12, self.span * 0.3)  # 刺入側の点は、椎弓根に入る手前の深さで動かす
         self.near, self.tip = entry + d * self.arm, tip
 
-    def score(self, moves: np.ndarray, share: float, length: float | None, skip: float):
+    def score(self, moves: np.ndarray, share: float, length: float | None, skip: float, medial: tuple[np.ndarray, np.ndarray, float, float] | None = None):
         p = self.near + moves[:, :1] * self.out + moves[:, 1:2] * self.up
         q = self.tip + moves[:, 2:3] * self.out + moves[:, 3:4] * self.up
         d = (q - p) / np.linalg.norm(q - p, axis=1, keepdims=True)
@@ -129,4 +131,9 @@ class _Side:
         clear = np.where(use, s, np.inf).min(1)
         # 椎弓根を外れたもの、短すぎるものは選ばない
         clear[~inside[:, mid] | (end - t0 < 0.8 * min(self.span, length or self.span))] = -np.inf
+        if medial:
+            inward, ant, limit, tilt = medial
+            x, z = d @ inward, d @ ant
+            out = np.sqrt(np.maximum(1 - x**2 - z**2, 0))
+            clear[(np.degrees(np.arctan2(x, z)) > limit) | (np.degrees(np.arcsin(np.minimum(out, 1))) > tilt)] = -np.inf
         return clear, base + t0[:, None] * d, base + end[:, None] * d, abs(t0)

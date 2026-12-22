@@ -16,6 +16,9 @@
 - Axial sections close the cut face of the dural sac.
 - New axial scenarios `lumbar-canal-stenosis-axial` and `burst-fracture-axial`.
 - New scenario `cbt-plif`, with the screw technique `cbt` (cortical bone trajectory, L4 and L5).
+- L3–L5 pedicle screws converge no more than the reported pedicle angles (they used to lean up to 40° and cross at the midline).
+- Axial sections also close the cut faces of screws and other implants.
+- New scenarios `pedicle-screw-axial` and `pedicle-screw-breach`; screws take `medialShift`.
 - New scenario `ulbd` (unilateral laminotomy for bilateral decompression) with the `overTheTop` option of `laminotomy`.
 - New scenarios: cauda equina syndrome (large central L4/5 herniation, axial cut) and lumbar spondylolysis (L5). Axial cuts now close the cut face of herniations and the ligamentum flavum.
 - Lumbar laminectomy, MED, FESS, posterior cervical foraminotomy and odontoid screw fixation are shown step by step. Laminoplasty too; the open-door type is cut where the lamina meets the lateral mass (it was cut through the middle of the lamina) and hinges on a groove on the other side. `corpectomy` with `side` works from that side and keeps a thin anterior shell and the far wall.

@@ -45,3 +45,5 @@
 | CBT スクリューの刺入点と向き | 左 5 時・右 7 時、外側 8–9°、頭側 25–26°。分離症の椎骨には向かない | 一致 (全文の総説。骨粗鬆症の屍体で引き抜き強度が 30% 高い。癒合率は通常の軌道と有意差なし) | [PMC6698564](https://pmc.ncbi.nlm.nih.gov/articles/PMC6698564) |
 | 破裂骨折の脊柱管の狭さと神経障害 | 腰椎では必ずしも一致しない | 一致 (全文。腰椎では関連がなく、頸椎・胸椎では関連があった) | [PMC9610608](https://pmc.ncbi.nlm.nih.gov/articles/PMC9610608) |
 | 腰部脊柱管狭窄症の水平断の見方 | 硬膜管の形と髄液の残り、外側陥凹は別に見る。黄色靱帯の肥厚は外側陥凹狭窄の原因の一つ | 一致 (全文) | [PMC8784199](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784199), [PMC9750091](https://pmc.ncbi.nlm.nih.gov/articles/PMC9750091) |
+| 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) |
+| スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) |

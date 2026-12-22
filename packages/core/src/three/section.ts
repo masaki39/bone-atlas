@@ -68,9 +68,12 @@ export class SectionCaps {
       const key = `${this.planeKey}|${src.geometry.uuid}|${pos.version}|${src.matrixWorld.elements.map((v) => v.toFixed(4)).join()}`;
       if (key === cap.key) continue;
       cap.key = key;
-      const tris = fillSection(sliceAtHeight(src.geometry, toPlane.clone().multiply(src.matrixWorld), 0), [0, 1, 0]);
-      // 切る平面にちょうど乗ると消えるので、わずかに下げる。椎間板などは骨にめり込んだ所で骨の切り口を優先させる
-      const drop = under.has(src) ? 0.1 : solid.has(src) ? 0.05 : 0.005;
+      const m = toPlane.clone().multiply(src.matrixWorld);
+      const shells = (src.userData.shells as [number, number][] | undefined) ?? [undefined];
+      const tris = shells.flatMap((range) => fillSection(sliceAtHeight(src.geometry, m, 0, range), [0, 1, 0]));
+      // 切る平面にちょうど乗ると消えるので、わずかに下げる。椎間板などは骨にめり込んだ所で骨の切り口を優先させ、
+      // 骨に入ったインプラントは骨の上に見せる
+      const drop = under.has(src) ? 0.15 : solid.has(src) ? 0.1 : src.userData.bone ? 0.05 : 0.005;
       for (let i = 1; i < tris.length; i += 3) tris[i] -= drop;
       cap.mesh.geometry.dispose();
       const g = new THREE.BufferGeometry();
