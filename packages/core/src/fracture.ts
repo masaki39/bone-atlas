@@ -1,0 +1,126 @@
+import { fromLocal, toLocal, type Axes, type Local } from "./anatomy";
+import type { Atlas } from "./atlas";
+import type { CutPlane, CutTree, PieceLabel } from "./deform";
+import type { FragmentSpec, FractureSpec } from "./scene";
+import type { Side, Vec3 } from "./types";
+import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
+
+/*
+ * 椎骨以外の骨 (四肢・骨盤) の骨折。骨の局所座標 (l: 外側, u: 近位, a: 前) で骨折面と骨片の動きを書く。
+ * 右の骨では l を裏返すので、左右とも同じ数で書ける。three.js に依存しない純関数。
+ */
+
+const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
+
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。いまは大腿骨だけ。 */
+export function limbAxes(atlas: Atlas, bone: string): Axes | null {
+  let m = cache.get(atlas);
+  if (!m) cache.set(atlas, (m = new Map()));
+  if (!m.has(bone)) m.set(bone, computeAxes(atlas, bone));
+  return m.get(bone)!;
+}
+
+function computeAxes(atlas: Atlas, bone: string): Axes | null {
+  const [name, side] = bone.split("_");
+  if (name !== "femur" || !atlas.landmarks.has(`femoral_shaft_prox_${side}`)) return null;
+  const p = (id: string) => atlas.landmark(`${id}_${side}`).position;
+  const [head, neck, prox, dist] = [p("femoral_head_center"), p("femoral_neck_center"), p("femoral_shaft_prox"), p("femoral_shaft_dist")];
+  const up = normalize(sub(prox, dist));
+  // 頸部の軸を含む面を「正面」とし、原点は骨幹の軸の上で頸部の軸にいちばん近い点にする
+  const d = normalize(sub(neck, head));
+  const left = normalize(sub(d, scale(up, dot(d, up))));
+  const ant = scale(cross(left, up), (side as Side) === "R" ? -1 : 1);
+  const w = sub(head, prox);
+  const origin = add(prox, scale(up, dot(w, up) - (dot(w, left) * dot(d, up)) / dot(d, left)));
+  return { origin, left, up, ant };
+}
+
+const flip = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], -n[1], -n[2]], k: -k });
+
+/** 骨片を順に切り出す木。前にあるものほど優先し、planes が空の骨片は残り全部。 */
+export function fractureTree(spec: FractureSpec): CutTree {
+  return spec.fragments.reduceRight<CutTree>(
+    (rest, f, i) => f.planes.reduceRight<CutTree>((tree, plane) => ({ plane: flip(plane), below: tree, above: rest }), `frag${i}`),
+    "keep",
+  );
+}
+
+/** 点が属する骨片の番号。どれでもなければ -1。 */
+export function fragmentAt(spec: FractureSpec, f: Axes, p: Vec3): number {
+  const q = toLocal(f, p);
+  return spec.fragments.findIndex((x) => x.planes.every(({ n, k }) => n[0] * q[0] + n[1] * q[1] + n[2] * q[2] > k));
+}
+
+export const fragmentIndex = (label: PieceLabel): number => (label.startsWith("frag") ? Number(label.slice(4)) : -1);
+
+/** 骨片の動きを骨の上の点に当てる。回転は u (回旋) → a (内外反) → l (屈曲) の順。 */
+export function moveFragment(m: FragmentSpec, f: Axes, p: Vec3): Vec3 {
+  const pivot = m.pivot ?? [0, 0, 0];
+  let [l, u, a] = toLocal(f, p).map((v, i) => v - pivot[i]);
+  const [rl, ru, ra] = (m.rotate ?? [0, 0, 0]).map((d) => (d * Math.PI) / 180);
+  [l, a] = [l * Math.cos(ru) + a * Math.sin(ru), a * Math.cos(ru) - l * Math.sin(ru)];
+  [l, u] = [l * Math.cos(ra) - u * Math.sin(ra), l * Math.sin(ra) + u * Math.cos(ra)];
+  [u, a] = [u * Math.cos(rl) - a * Math.sin(rl), u * Math.sin(rl) + a * Math.cos(rl)];
+  const s = m.shift ?? [0, 0, 0];
+  return fromLocal(f, [l + pivot[0] + s[0], u + pivot[1] + s[1], a + pivot[2] + s[2]]);
+}
+
+/** 骨折のあとの点の位置。 */
+export function fracturedPoint(specs: FractureSpec[], atlas: Atlas, bone: string, p: Vec3): Vec3 {
+  const spec = specs.find((x) => x.bone === bone);
+  const f = spec ? limbAxes(atlas, bone) : null;
+  if (!spec || !f) return p;
+  const i = fragmentAt(spec, f, p);
+  return i < 0 ? p : moveFragment(spec.fragments[i], f, p);
+}
+
+const mix = (a: Local | undefined, b: Local | undefined, t: number): Local => [0, 1, 2].map((i) => (a?.[i] ?? 0) + ((b?.[i] ?? 0) - (a?.[i] ?? 0)) * t) as Local;
+
+/** 2 つの状態の間。片方にしかない骨折は、転位のない所から (所へ) 動く。骨折線は to のもの。 */
+export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: number): FractureSpec[] {
+  const bones = new Set([...from, ...to].map((x) => x.bone));
+  return [...bones].map((bone) => {
+    const [a, b] = [from.find((x) => x.bone === bone), to.find((x) => x.bone === bone)];
+    return {
+      bone,
+      fragments: (b ?? a)!.fragments.map((base, i): FragmentSpec => {
+        const [p, q] = [a?.fragments[i], b?.fragments[i]];
+        return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
+      }),
+    };
+  });
+}
+
+// ------------------------------------------------------------ 大腿骨近位部
+
+/**
+ * 大腿骨転子部骨折 (3 つの骨片: 骨頭・頸部、小転子、骨幹)。骨折線は大転子の内側から小転子へ向かう。
+ * varus: 骨頭側の内反、external: 骨幹の外旋 (度)、shortening: 骨幹の上方への転位、lesser: 小転子の骨片のずれ (mm)。
+ */
+export function intertrochantericFracture(side: Side, m: { varus?: number; external?: number; shortening?: number; lateral?: number; lesser?: number } = {}): FractureSpec {
+  const { varus = 0, external = 0, shortening = 0, lateral = 0, lesser = 0 } = m;
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [{ n: [-0.906, 0.423, 0], k: 12 }], pivot: [-37, 32, 0], rotate: [0, 0, varus] },
+      {
+        planes: [{ n: [-0.6, 0, -0.8], k: 25 }, { n: [0, 1, 0], k: -52 }],
+        shift: [-lesser * 0.8, lesser * 0.6, -lesser * 0.2],
+      },
+      { planes: [], rotate: [0, external, 0], shift: [lateral, shortening, 0] },
+    ],
+  };
+}
+
+/** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
+export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
+  const [tip, apex, head, prox, dist] = ["femoral_lag_tip", "femoral_head_apex", "femoral_head_center", "femoral_shaft_prox", "femoral_shaft_dist"].map((id) => get(`${id}_${side}`));
+  const axis = normalize(sub(apex, head));
+  const up = normalize(sub(prox, dist));
+  // 正面像は頸部と骨幹を含む面、側面像はそれに直角で頸部の軸を含む面に写る
+  const front = normalize(cross(up, axis));
+  const side2 = cross(front, axis);
+  const d = sub(tip, apex);
+  const seen = (view: Vec3) => distance(d, scale(view, dot(d, view)));
+  return seen(front) + seen(side2);
+}

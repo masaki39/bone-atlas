@@ -1,5 +1,6 @@
-import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, lumbarLordosis, maxCoronalCobb, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis } from "../measures";
-import type { PointLookup, Vec3 } from "../types";
+import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis } from "../measures";
+import { tipApexDistance } from "../fracture";
+import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
 import type { AtlasViewer } from "./viewer";
 
@@ -154,6 +155,30 @@ export function addCervicalOverlays(viewer: AtlasViewer): () => void {
     off();
     viewer.removeOverlay("csva");
     viewer.removeLabel("cSVA");
+  };
+}
+
+/** 大腿骨の頸体角 (頸部の軸と骨幹の軸)。 */
+export function addNeckShaftOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`femoral_${x}_${side}`);
+  viewer.addOverlay("nsa-neck", (g) => extend(p(g, "head_center"), p(g, "neck_center"), 30, 30), { color: 0xffa940 });
+  viewer.addOverlay("nsa-shaft", (g) => extend(p(g, "shaft_prox"), p(g, "shaft_dist"), 85, 0), { color: 0x40c4ff });
+  const out = side === "L" ? 1 : -1;
+  viewer.addLabel("NSA", (g) => add(p(g, "shaft_prox"), [out * 32, 50, 0]), (g) => `${viewer.locale === "ja" ? "頸体角" : "Neck–shaft"} ${neckShaftAngle(g, side).toFixed(0)}°`, undefined, (g) => p(g, "shaft_prox"));
+  return () => {
+    for (const id of ["nsa-neck", "nsa-shaft"]) viewer.removeOverlay(id);
+    viewer.removeLabel("NSA");
+  };
+}
+
+/** ラグスクリューの先端から骨頭の頂点まで (TAD)。 */
+export function addTipApexOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const [tip, apex] = [`femoral_lag_tip_${side}`, `femoral_head_apex_${side}`];
+  viewer.addOverlay("tad", (g) => [g(tip), g(apex)], { color: 0xff7875, width: 5 });
+  viewer.addLabel("TAD", (g) => add(g(apex), [side === "L" ? -14 : 14, 16, 0]), (g) => `TAD ${tipApexDistance(g, side).toFixed(0)} mm`, undefined, (g) => g(tip));
+  return () => {
+    viewer.removeOverlay("tad");
+    viewer.removeLabel("TAD");
   };
 }
 

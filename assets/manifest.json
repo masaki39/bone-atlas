@@ -422,6 +422,150 @@
       "method": "auto"
     },
     {
+      "id": "femoral_neck_center_R",
+      "bone": "femur_R",
+      "name_en": "Center of femoral neck",
+      "name_ja": "大腿骨頸部の中心",
+      "position": [
+        -106.93,
+        -21.34,
+        -1.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_prox_R",
+      "bone": "femur_R",
+      "name_en": "Femoral shaft axis (proximal)",
+      "name_ja": "大腿骨骨幹の軸 (近位)",
+      "position": [
+        -110.35,
+        -119.89,
+        10.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_dist_R",
+      "bone": "femur_R",
+      "name_en": "Femoral shaft axis (distal)",
+      "name_ja": "大腿骨骨幹の軸 (遠位)",
+      "position": [
+        -88.46,
+        -299.89,
+        19.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_apex_R",
+      "bone": "femur_R",
+      "name_en": "Apex of femoral head",
+      "name_ja": "大腿骨頭の頂点",
+      "position": [
+        -72.17,
+        16.98,
+        1.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lesser_trochanter_R",
+      "bone": "femur_R",
+      "name_en": "Lesser trochanter",
+      "name_ja": "小転子",
+      "position": [
+        -96.12,
+        -65.53,
+        -20.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_nail_top_R",
+      "bone": "femur_R",
+      "name_en": "Top of the intramedullary nail",
+      "name_ja": "髄内釘の近位端",
+      "position": [
+        -131.97,
+        3.11,
+        -4.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_nail_bend_R",
+      "bone": "femur_R",
+      "name_en": "Bend of the intramedullary nail",
+      "name_ja": "髄内釘の曲がり",
+      "position": [
+        -114.41,
+        -79.89,
+        -0.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_nail_end_R",
+      "bone": "femur_R",
+      "name_en": "End of the intramedullary nail",
+      "name_ja": "髄内釘の遠位端",
+      "position": [
+        -103.48,
+        -174.89,
+        14.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lag_entry_R",
+      "bone": "femur_R",
+      "name_en": "Lag screw entry",
+      "name_ja": "ラグスクリューの刺入点",
+      "position": [
+        -137.58,
+        -55.14,
+        -3.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lag_tip_R",
+      "bone": "femur_R",
+      "name_en": "Lag screw tip",
+      "name_ja": "ラグスクリューの先端",
+      "position": [
+        -78.88,
+        9.58,
+        0.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lock_entry_R",
+      "bone": "femur_R",
+      "name_en": "Distal locking screw entry",
+      "name_ja": "遠位横止めスクリューの刺入点",
+      "position": [
+        -118.76,
+        -162.29,
+        12.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lock_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal locking screw tip",
+      "name_ja": "遠位横止めスクリューの先端",
+      "position": [
+        -92.09,
+        -159.06,
+        12.05
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -565,6 +709,150 @@
         31.87,
         -407.55,
         -6.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_neck_center_L",
+      "bone": "femur_L",
+      "name_en": "Center of femoral neck",
+      "name_ja": "大腿骨頸部の中心",
+      "position": [
+        106.99,
+        -21.5,
+        -1.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_prox_L",
+      "bone": "femur_L",
+      "name_en": "Femoral shaft axis (proximal)",
+      "name_ja": "大腿骨骨幹の軸 (近位)",
+      "position": [
+        110.17,
+        -120.1,
+        10.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_dist_L",
+      "bone": "femur_L",
+      "name_en": "Femoral shaft axis (distal)",
+      "name_ja": "大腿骨骨幹の軸 (遠位)",
+      "position": [
+        88.27,
+        -300.1,
+        19.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_apex_L",
+      "bone": "femur_L",
+      "name_en": "Apex of femoral head",
+      "name_ja": "大腿骨頭の頂点",
+      "position": [
+        71.92,
+        16.92,
+        0.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lesser_trochanter_L",
+      "bone": "femur_L",
+      "name_en": "Lesser trochanter",
+      "name_ja": "小転子",
+      "position": [
+        94.73,
+        -65.45,
+        -19.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_nail_top_L",
+      "bone": "femur_L",
+      "name_en": "Top of the intramedullary nail",
+      "name_ja": "髄内釘の近位端",
+      "position": [
+        132.31,
+        2.9,
+        -4.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_nail_bend_L",
+      "bone": "femur_L",
+      "name_en": "Bend of the intramedullary nail",
+      "name_ja": "髄内釘の曲がり",
+      "position": [
+        114.26,
+        -80.1,
+        -0.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_nail_end_L",
+      "bone": "femur_L",
+      "name_en": "End of the intramedullary nail",
+      "name_ja": "髄内釘の遠位端",
+      "position": [
+        103.33,
+        -175.1,
+        14.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lag_entry_L",
+      "bone": "femur_L",
+      "name_en": "Lag screw entry",
+      "name_ja": "ラグスクリューの刺入点",
+      "position": [
+        137.56,
+        -55.0,
+        -3.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lag_tip_L",
+      "bone": "femur_L",
+      "name_en": "Lag screw tip",
+      "name_ja": "ラグスクリューの先端",
+      "position": [
+        78.66,
+        9.54,
+        0.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lock_entry_L",
+      "bone": "femur_L",
+      "name_en": "Distal locking screw entry",
+      "name_ja": "遠位横止めスクリューの刺入点",
+      "position": [
+        118.47,
+        -162.49,
+        12.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_lock_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal locking screw tip",
+      "name_ja": "遠位横止めスクリューの先端",
+      "position": [
+        92.02,
+        -159.28,
+        12.08
       ],
       "method": "auto"
     },

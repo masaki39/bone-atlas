@@ -7,6 +7,7 @@ import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type Sect
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
 import { EPIDURAL_SCENARIOS } from "./scenarios/epidural";
+import { HIP_SCENARIOS } from "./scenarios/hip";
 import { PEDICLE_SCREW_SCENARIOS } from "./scenarios/pedicleScrew";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
 import { UPPER_CERVICAL } from "./scenarios/upperCervical";
@@ -1370,6 +1371,7 @@ const DEFS: ScenarioDef[] = [
   ...ROOT_SCENARIOS,
   ...EPIDURAL_SCENARIOS,
   ...PEDICLE_SCREW_SCENARIOS,
+  ...HIP_SCENARIOS,
   ...UPPER_CERVICAL,
 ];
 
@@ -1398,8 +1400,8 @@ export const CATEGORY_NAME: Localized<Record<ScenarioCategory, string>> = {
   ja: { normal: "正常・バイオメカニクス", disease: "疾患", surgery: "術式" },
 };
 export const REGION_NAME: Localized<Record<ScenarioRegion, string>> = {
-  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis" },
-  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤" },
+  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis", hip: "Hip and femur" },
+  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤", hip: "股関節・大腿骨" },
 };
 
 // ------------------------------------------------------------ JSON から作る

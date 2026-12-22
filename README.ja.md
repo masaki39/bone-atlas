@@ -8,7 +8,7 @@
 - 骨: 寛骨・仙骨・大腿骨・C1–L5
 - ランドマーク: 470 点（骨盤・大腿骨頭・終板・脊柱管・椎弓根・スクリュー軌道など。自動推定 + 手動修正）
 - 計測: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / 冠状面 Cobb / すべり率 / 椎間板高 / L4–S1 前弯と LDI / L1PA / T4PA / global tilt / SSA / T1S−CL、SRS-Schwab・GAP スコア・年齢調整目標
-- 疾患・術式: 89 シナリオ（すべり症・ヘルニア・狭窄・OPLL・骨折・側弯・ASD、開窓・MED・FESS・PLIF・TLIF・LLIF・OLIF・ALIF・PSO・VCR・BKP・ACDF・TDR・ACCF・椎弓形成など）
+- 疾患・術式: 91 シナリオ（すべり症・ヘルニア・狭窄・OPLL・骨折・側弯・ASD、開窓・MED・FESS・PLIF・TLIF・LLIF・OLIF・ALIF・PSO・VCR・BKP・ACDF・TDR・ACCF・椎弓形成など）
 
 ライブラリとしての説明は [packages/core/README.md](packages/core/README.md)。
 
@@ -23,7 +23,7 @@
 
 | 属性 | 値 |
 |---|---|
-| `case` | シナリオの ID。[全 89 シナリオの一覧](docs/scenarios.md) |
+| `case` | シナリオの ID。[全 91 シナリオの一覧](docs/scenarios.md) |
 | `phase` | `before`（前）、`after`（後）、`0`–`100`（途中の百分率）。省くと前から後へ再生する |
 | `view` | `left` / `right` / `anterior` / `posterior` / `superior` / `inferior` |
 | `lang` | `en` か `ja`（省くとページの `lang`） |

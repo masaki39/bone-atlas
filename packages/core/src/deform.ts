@@ -103,9 +103,10 @@ export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Ve
  * - removed: 切除される
  * - upper: 骨切り線より上 (PSO / Chance で上位と一緒に動く)
  * - lowerSeg: 下位椎と一緒に動く (分離すべり症で取り残される椎弓)
+ * - frag0, frag1, …: 四肢の骨折の骨片 (fracture.ts)
  * - flapL / flapR: 椎弓形成で開く椎弓 / 縦割した棘突起 / Jefferson 骨折で開く外側塊
  */
-export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR";
+export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR" | `frag${number}`;
 
 /**
  * 開窓の寸法 (mm)。keep: 椎弓の外側に残す幅 (レビューで指定された推奨値)。

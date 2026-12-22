@@ -1,0 +1,90 @@
+"""大腿骨の軸 (頸部・骨幹) と、髄内釘の位置のランドマーク。
+
+頸部の軸は、骨頭中心から頸部のいちばん細い所の断面の重心へ引く。骨幹の軸は断面の重心に当てはめる。
+髄内釘 (短いもの) は推定: 大転子の頂部から入れ、近位で外へ曲がる。ラグスクリューは頸部の軸に沿って骨頭の中心を通す。
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import trimesh
+
+TIP_TO_APEX = 10.0  # ラグスクリューの先端から骨頭の頂点まで (mm)。正面・側面とも中央なので TAD はこの 2 倍
+
+
+def _centroid(mesh: trimesh.Trimesh, o: np.ndarray, n: np.ndarray) -> np.ndarray:
+    """平面 (o, n) の断面のうち、o にいちばん近い輪の重心。"""
+    x = np.cross(n, [0, 0, 1.0])
+    x /= np.linalg.norm(x)
+    y = np.cross(n, x)
+    best, dist = None, np.inf
+    for loop in mesh.section(plane_origin=o, plane_normal=n).discrete:
+        p = np.c_[(loop - o) @ x, (loop - o) @ y]
+        a, b = p[:-1], p[1:]
+        cr = a[:, 0] * b[:, 1] - b[:, 0] * a[:, 1]
+        area = cr.sum() / 2
+        if abs(area) < 50:
+            continue
+        c = ((a + b) * cr[:, None]).sum(0) / (6 * area)
+        if np.linalg.norm(c) < dist:
+            best, dist = o + x * c[0] + y * c[1], np.linalg.norm(c)
+    return best
+
+
+def _exit(mesh: trimesh.Trimesh, o: np.ndarray, d: np.ndarray) -> np.ndarray:
+    """骨の中の点 o から d の向きに進んで、最後に骨の外へ出る点。"""
+    hits = mesh.ray.intersects_location([o], [d])[0]
+    return hits[np.argmax((hits - o) @ d)]
+
+
+def add_femur(lm, mesh: trimesh.Trimesh, side: str) -> None:
+    b = f"femur_{side}"
+    k = 1.0 if side == "L" else -1.0
+    head = lm.get(f"femoral_head_center_{side}")
+    down = np.array([0, 1.0, 0])
+
+    def canal(y: float) -> np.ndarray:
+        o = head + [k * 20, y, 8]
+        return _centroid(mesh, o, down)
+
+    # 骨幹の軸 (小転子の下から骨幹の中ほど)
+    pts = np.array([canal(y) for y in np.arange(-300, -119, 20.0)])
+    c = pts.mean(0)
+    axis = np.linalg.svd(pts - c)[2][0]
+    axis *= np.sign(axis[1])
+    prox, dist = (c + axis * (head[1] + y - c[1]) / axis[1] for y in (-120, -300))
+
+    # 頸部の軸
+    d = np.array([k * 0.6, -0.75, -0.1])
+    d /= np.linalg.norm(d)
+    for _ in range(40):
+        q = np.mean([_centroid(mesh, head + d * t, d) for t in (26, 29, 32, 35)], 0)
+        d = d + (q - head) / np.linalg.norm(q - head)
+        d /= np.linalg.norm(d)
+    neck = head + d * 29
+    apex = _exit(mesh, head, -d)
+
+    v = mesh.vertices[(mesh.vertices[:, 1] < head[1] - 50) & (mesh.vertices[:, 1] > head[1] - 80)]
+    lt = v[np.argmax(v @ [-0.6 * k, 0, -0.8])]
+
+    add = lambda i, en, ja, p: lm.add(f"{i}_{side}", b, en, ja, p)
+    add("femoral_neck_center", "Center of femoral neck", "大腿骨頸部の中心", neck)
+    add("femoral_shaft_prox", "Femoral shaft axis (proximal)", "大腿骨骨幹の軸 (近位)", prox)
+    add("femoral_shaft_dist", "Femoral shaft axis (distal)", "大腿骨骨幹の軸 (遠位)", dist)
+    add("femoral_head_apex", "Apex of femoral head", "大腿骨頭の頂点", apex)
+    add("lesser_trochanter", "Lesser trochanter", "小転子", lt)
+
+    # 髄内釘: ラグスクリューと交わる点を通す
+    bend, end = canal(-80), canal(-175)
+    cross = head + d * 53
+    up = (cross - bend) / np.linalg.norm(cross - bend)
+    add("femoral_nail_top", "Top of the intramedullary nail", "髄内釘の近位端", bend + up * (head[1] + 3 - bend[1]) / up[1])
+    add("femoral_nail_bend", "Bend of the intramedullary nail", "髄内釘の曲がり", bend)
+    add("femoral_nail_end", "End of the intramedullary nail", "髄内釘の遠位端", end)
+    add("femoral_lag_entry", "Lag screw entry", "ラグスクリューの刺入点", _exit(mesh, cross, d))
+    add("femoral_lag_tip", "Lag screw tip", "ラグスクリューの先端", apex + d * TIP_TO_APEX)
+    lock = bend + (end - bend) * 0.85
+    lat = np.array([k, 0, 0]) - axis * axis[0] * k
+    lat /= np.linalg.norm(lat)
+    add("femoral_lock_entry", "Distal locking screw entry", "遠位横止めスクリューの刺入点", _exit(mesh, lock, lat))
+    add("femoral_lock_tip", "Distal locking screw tip", "遠位横止めスクリューの先端", _exit(mesh, lock, -lat))

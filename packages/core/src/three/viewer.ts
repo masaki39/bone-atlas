@@ -12,7 +12,8 @@ import { replacedDiscs } from "../discfit";
 import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
-import type { CutSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
+import { fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, limbAxes, moveFragment } from "../fracture";
+import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
 import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
@@ -20,6 +21,8 @@ import { Implants } from "./implants";
 import { layoutLabels } from "./labels";
 import {
   addAtlantoaxialOverlays,
+  addNeckShaftOverlays,
+  addTipApexOverlays,
   addCervicalOverlays,
   addCoronalCobbOverlays,
   addKyphosisOverlays,
@@ -31,7 +34,7 @@ import { Rig } from "./rig";
 import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
 import { Structures } from "./structures";
-import { cutSolidAll } from "./solid";
+import { cutSolid, cutSolidAll } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
@@ -176,6 +179,9 @@ export class AtlasViewer {
   private morphs = new Map<string, MorphSpec>();
   private cuts: CutSpec[] = [];
   private flaps: Flap[] = [];
+  /** 四肢の骨折と、骨片ごとの座標系 */
+  private fractures: FractureSpec[] = [];
+  private readonly fragments = new Map<string, THREE.Group>();
   private soft: SoftTissue | null = null;
   private implants: Implants | null = null;
   private structures: Structures | null = null;
@@ -495,6 +501,9 @@ export class AtlasViewer {
   /** 骨の上の点が乗っている座標系 (切除で分かれた部分を考える)。 */
   segmentFor = (bone: string, p: Vec3): THREE.Object3D => {
     const rig = this.rig!;
+    const fracture = this.fractures.find((x) => x.bone === bone);
+    const axes = fracture ? limbAxes(this.atlas!, bone) : null;
+    if (fracture && axes) return this.segmentForLabel(bone, `frag${fragmentAt(fracture, axes, p)}`);
     if (!this.cuts.some((c) => c.bone === bone)) return rig.frameOf(bone);
     return this.segmentForLabel(bone, classifyPointAll(this.cuts, this.boneFrame, bone, p));
   };
@@ -510,7 +519,7 @@ export class AtlasViewer {
       case "flapR":
         return this.flaps.find((f) => f.bone === bone && f.label === label)?.inner ?? rig.frameOf(bone);
       default:
-        return rig.frameOf(bone);
+        return this.fragments.get(`${bone}:${label}`) ?? rig.frameOf(bone);
     }
   }
 
@@ -614,6 +623,7 @@ export class AtlasViewer {
     this.showResected = spec.showResected ?? true;
     this.morphs = new Map((spec.morphs ?? []).map((m) => [m.bone, m]));
     this.cuts = spec.cuts ?? [];
+    this.fractures = spec.fractures ?? [];
     this.updateMorphGeometry();
     this.rebuildPieces();
     this.applyCutAngles(this.cuts);
@@ -688,8 +698,9 @@ export class AtlasViewer {
     this.applyScene({ ...from, ghost: [...new Set([...(from.ghost ?? []), ...(to.ghost ?? [])])] });
     // to で新しく加わる切除は最初から見せる (角度は 0 から)
     const extra = (to.cuts ?? []).filter((c) => !(from.cuts ?? []).some((d) => d.bone === c.bone && d.kind === c.kind));
-    if (extra.length) {
+    if (extra.length || to.fractures?.length) {
       this.cuts = [...(from.cuts ?? []), ...extra];
+      this.fractures = lerpFractures(from.fractures ?? [], to.fractures ?? [], 0);
       this.rebuildPieces();
       this.applyCutAngles(this.cuts, 0);
       this.refreshMarkers();
@@ -712,7 +723,7 @@ export class AtlasViewer {
   /** 骨の形と位置が同じ 2 つの状態の間では、to で加わるインプラントを術野の外から入れて見せる (applyTween の enter)。 */
   private addEntering(from: SceneSpec, to: SceneSpec): void {
     const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-    const still = same(from.pose ?? {}, to.pose ?? {}) && same(from.morphs ?? [], to.morphs ?? []) && same(from.cuts ?? [], to.cuts ?? []);
+    const still = same(from.pose ?? {}, to.pose ?? {}) && same(from.morphs ?? [], to.morphs ?? []) && same(from.cuts ?? [], to.cuts ?? []) && same(from.fractures ?? [], to.fractures ?? []);
     const had = from.implants ?? [];
     // セメントは、椎体が持ち上がるのに合わせてふくらむ
     const entering = (to.implants ?? []).filter((i) => (still || i.kind === "cement") && !had.some((j) => same(i, j)));
@@ -772,6 +783,7 @@ export class AtlasViewer {
       return { ...c, angle: fa + (ta - fa) * e, displacement: fd + (td - fd) * e };
     });
     this.applyCutAngles(cuts);
+    this.moveFragments(lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e));
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
@@ -837,6 +849,10 @@ export class AtlasViewer {
         return addCervicalOverlays(this);
       case "atlantoaxial":
         return addAtlantoaxialOverlays(this);
+      case "neckShaftL":
+        return addNeckShaftOverlays(this, "L");
+      case "tipApexL":
+        return addTipApexOverlays(this, "L");
     }
   }
 
@@ -931,6 +947,22 @@ export class AtlasViewer {
     }
   }
 
+  /** 四肢の骨折の骨片を動かす (骨片の座標系は rebuildPieces が作る)。 */
+  private moveFragments(fractures: FractureSpec[]): void {
+    for (const spec of fractures) {
+      const f = limbAxes(this.atlas!, spec.bone);
+      if (!f) continue;
+      spec.fragments.forEach((m, i) => {
+        const g = this.fragments.get(`${spec.bone}:frag${i}`);
+        if (!g) return;
+        const at = (p: Vec3) => new THREE.Vector3(...moveFragment(m, f, p));
+        const o = at([0, 0, 0]);
+        g.matrix.makeBasis(at([1, 0, 0]).sub(o), at([0, 1, 0]).sub(o), at([0, 0, 1]).sub(o)).setPosition(o);
+        g.matrixWorldNeedsUpdate = true;
+      });
+    }
+  }
+
   /** 切除に合わせて骨を部分に分ける。 */
   private rebuildPieces(): void {
     const rig = this.rig;
@@ -951,6 +983,18 @@ export class AtlasViewer {
       }
     }
 
+    for (const g of this.fragments.values()) g.removeFromParent();
+    this.fragments.clear();
+    for (const spec of this.fractures) {
+      spec.fragments.forEach((_, i) => {
+        const g = new THREE.Group();
+        g.matrixAutoUpdate = false;
+        rig.frameOf(spec.bone).add(g);
+        this.fragments.set(`${spec.bone}:frag${i}`, g);
+      });
+    }
+    this.moveFragments(this.fractures);
+
     for (const [id, full] of this.bones) {
       for (const p of this.pieces.get(id) ?? []) {
         if (p !== full) {
@@ -959,7 +1003,7 @@ export class AtlasViewer {
         }
       }
       const myCuts = this.cuts.filter((c) => c.bone === id);
-      if (!myCuts.length) {
+      if (!myCuts.length && !this.fractures.some((x) => x.bone === id)) {
         rig.frameOf(id).add(full);
         full.visible = !this.hidden.has(id);
         this.pieces.set(id, [full]);
@@ -967,11 +1011,34 @@ export class AtlasViewer {
       }
       full.removeFromParent();
       const rest = this.restPositions.get(id)!;
+      if (this.buildFragments(id, full, rest)) continue;
       if (this.buildSolidPieces(id, full, rest, myCuts)) continue;
       rig.frameOf(id).add(full);
       full.visible = !this.hidden.has(id);
       this.pieces.set(id, [full]);
     }
+  }
+
+  /** 四肢の骨を骨折面で切り、骨片ごとに分ける。骨折がなければ false。 */
+  private buildFragments(id: string, full: THREE.Mesh, rest: Float32Array): boolean {
+    const spec = this.fractures.find((x) => x.bone === id);
+    const f = spec ? limbAxes(this.atlas!, id) : null;
+    if (!spec || !f) return false;
+    const list: THREE.Mesh[] = [];
+    for (const [label, g] of cutSolid(rest, full.geometry.getAttribute("normal").array, full.geometry.index!.array, fractureTree(spec), f)) {
+      const removed = !!spec.fragments[fragmentIndex(label)]?.removed;
+      if (removed && !this.showResected) continue;
+      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : full.material);
+      mesh.name = `${id}:${label}`;
+      mesh.userData.bone = id;
+      mesh.userData.piece = removed ? "removed" : label;
+      mesh.visible = !this.hidden.has(id);
+      if (removed) mesh.renderOrder = 3;
+      this.segmentForLabel(id, label).add(mesh);
+      list.push(mesh);
+    }
+    this.pieces.set(id, list);
+    return true;
   }
 
   /** 骨を切除の平面で切り、断面にふたのある部分に分ける。切る平面がなければ false。 */
@@ -1214,6 +1281,10 @@ export class AtlasViewer {
       for (const id of list) {
         // 骨切りした骨は上下の部分が離れる
         for (const seg of new Set([rig.frameOf(id), rig.upperFrameOf(id)])) box.union(this.restBoxes.get(id)!.clone().applyMatrix4(seg.matrixWorld));
+      }
+      for (const id of ids ?? []) {
+        const l = this.atlas!.landmarks.get(id);
+        if (l) box.expandByPoint(new THREE.Vector3(...fracturedPoint(s.fractures ?? [], this.atlas!, l.bone, l.position)).applyMatrix4(rig.frameOf(l.bone).matrixWorld));
       }
     }
     setRig(morphs, cuts, this.pose);

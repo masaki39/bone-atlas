@@ -10,7 +10,7 @@ import type { ScenarioText } from "./scenarios.en";
  */
 
 export type ScenarioCategory = "normal" | "disease" | "surgery";
-export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis";
+export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis" | "hip";
 export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
 /** 組み込みシナリオの定義 (日本語の文はここ、英語は scenarios.en.ts)。 */

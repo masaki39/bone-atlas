@@ -1,6 +1,6 @@
 import type { Locale } from "./i18n";
 import { below, endplateKey, VERTEBRAE } from "./anatomy";
-import type { PointLookup, Vec3 } from "./types";
+import type { PointLookup, Side, Vec3 } from "./types";
 import { angleBetween, coronalAngle, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
 
 /*
@@ -338,6 +338,12 @@ export interface MeasureDef {
   source?: string;
 }
 
+/** 大腿骨の頸体角 (度)。頸部の軸と骨幹の軸のなす角。 */
+export function neckShaftAngle(get: PointLookup, side: Side): number {
+  const p = (x: string) => get(`femoral_${x}_${side}`);
+  return angleBetween(sub(p("head_center"), p("neck_center")), sub(p("shaft_dist"), p("shaft_prox")));
+}
+
 const S1 = ["S1_sup_ant", "S1_sup_post"];
 const HIPS = ["femoral_head_center_R", "femoral_head_center_L"];
 const ep = (p: string) => [`${p}_ant`, `${p}_post`];
@@ -356,7 +362,15 @@ const SRC = {
   ames: "Ames CP, et al. J Neurosurg Spine 2015",
 };
 
+const neckShaft = (side: Side): MeasureDef => ({
+  id: `NSA-${side}`, abbr: "Neck–shaft angle", abbr_ja: "頸体角", name_ja: `大腿骨頸体角 (${side === "L" ? "左" : "右"})`, name_en: `Femoral neck–shaft angle (${side === "L" ? "left" : "right"})`, unit: "°",
+  requires: ["head_center", "neck_center", "shaft_prox", "shaft_dist"].map((x) => `femoral_${x}_${side}`),
+  compute: (g) => neckShaftAngle(g, side), normal: "≈ 127°", source: "Suzuki M, et al. J Orthop Surg Res 2022 (127.3 ± 5.4°, CT)",
+});
+
 export const MEASURES: MeasureDef[] = [
+  neckShaft("L"),
+  neckShaft("R"),
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },
   { id: "PT", abbr: "PT", name_ja: "骨盤傾斜角", name_en: "Pelvic tilt", unit: "°", requires: [...S1, ...HIPS], compute: pelvicTilt, normal: "< 20°", source: SRC.schwab },
   { id: "SS", abbr: "SS", name_ja: "仙骨傾斜角", name_en: "Sacral slope", unit: "°", requires: S1, compute: sacralSlope },
