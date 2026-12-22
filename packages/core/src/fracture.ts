@@ -13,13 +13,16 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)、上腕骨 (原点は骨頭の中心。正面は骨頭の後捻に合わせる)。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)、上腕骨 (原点は骨頭の中心。正面は骨頭の後捻に合わせる)、鎖骨 (原点は骨幹の中央。l は肩峰端へ、u は上へ)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
   if (!m.has(bone)) m.set(bone, computeAxes(atlas, bone));
   return m.get(bone)!;
 }
+
+/** 骨折の骨片の動きを書いた座標系。 */
+export const fractureAxes = (atlas: Atlas, spec: FractureSpec): Axes | null => limbAxes(atlas, spec.frame ?? spec.bone);
 
 function computeAxes(atlas: Atlas, bone: string): Axes | null {
   const [name, side] = bone.split("_");
@@ -34,6 +37,12 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const w = sub(prox, head);
     const left = normalize(sub(w, scale(up, dot(w, up))));
     return { origin: head, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
+  }
+  if (name === "clavicle" && atlas.landmarks.has(`clavicle_mid_${side}`)) {
+    const [med, lat, mid] = ["medial_end", "lateral_end", "mid"].map((x) => atlas.landmark(`clavicle_${x}_${side}`).position);
+    const left = normalize(sub(lat, med));
+    const up = normalize(sub([0, 1, 0], scale(left, left[1])));
+    return { origin: mid, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
   }
   if (name === "hip" && atlas.landmarks.has(`femoral_head_center_${side}`)) {
     return { origin: atlas.landmark(`femoral_head_center_${side}`).position, left: [side === "R" ? -1 : 1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
@@ -111,7 +120,7 @@ export function moveFragment(m: FragmentSpec, f: Axes, p: Vec3): Vec3 {
 /** 骨折 (と曲がり) のあとの点の位置。 */
 export function fracturedPoint(specs: FractureSpec[], atlas: Atlas, bone: string, p: Vec3): Vec3 {
   const spec = specs.find((x) => x.bone === bone);
-  const f = spec ? limbAxes(atlas, bone) : null;
+  const f = spec ? fractureAxes(atlas, spec) : null;
   if (!spec || !f) return p;
   const q = bendPoint(spec, f, p);
   const i = fragmentAt(spec, f, q);
@@ -133,8 +142,10 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const angle = (a?.bend?.angle ?? 0) + ((b?.bend?.angle ?? 0) - (a?.bend?.angle ?? 0)) * t;
     const turn = b?.turn ?? a?.turn;
     const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
+    const frame = (b ?? a)!.frame;
     return {
       bone,
+      ...(frame && { frame }),
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
@@ -298,6 +309,24 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   return [
     { bone: `radius_${side}`, fragments: [{ planes: [DISTAL_RADIUS] }, distal] },
     ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
+  ];
+}
+
+// ------------------------------------------------------------ 鎖骨
+
+/** 鎖骨骨幹部の斜骨折の面 (表側が内側の骨片) */
+const CLAVICLE_SPLIT: CutPlane = { n: [-0.9, 0.2, 0.387], k: 0 };
+
+/**
+ * 鎖骨骨幹部骨折。肩甲骨と上腕骨は外側の骨片と一緒に動く。
+ * shortening: 外側の骨片が内側へ寄る量、drop: 下がる量、forward: 前へ出る量 (mm)、elevation: 内側の骨片が胸鎖関節を中心に上がる角度 (度)。
+ */
+export function clavicleShaftFracture(side: Side, m: { shortening?: number; drop?: number; forward?: number; elevation?: number } = {}): FractureSpec[] {
+  const frame = `clavicle_${side}`;
+  const shift: Local = [-(m.shortening ?? 0), -(m.drop ?? 0), m.forward ?? 0];
+  return [
+    { bone: frame, fragments: [{ planes: [CLAVICLE_SPLIT], pivot: [-72, 0, 0], rotate: [0, 0, m.elevation ?? 0] }, { planes: [], shift }] },
+    ...["scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
   ];
 }
 

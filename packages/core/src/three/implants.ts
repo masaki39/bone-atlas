@@ -266,6 +266,7 @@ export class Implants {
       case "malleolarScrew":
       case "lateralTibialPlate":
       case "raftScrews":
+      case "claviclePlate":
       case "humeralPlate":
       case "humeralHeadScrews":
       case "volarPlate":
@@ -384,6 +385,8 @@ export class Implants {
         return this.addLateralTibialPlate(ctx, spec.side);
       case "raftScrews":
         return this.addPegs(ctx, `tibia_${spec.side}`, "raft_screw", spec.side, 4, 1.5, "raft-screws");
+      case "claviclePlate":
+        return this.addContouredPlate(ctx, { bone: `clavicle_${spec.side}`, prefix: "clavicle_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.75, name: "clavicle-plate", lift: 0.8 }, () => ({ half: 4.5 }));
       case "humeralPlate":
         return this.addHumeralPlate(ctx, spec.side);
       case "humeralHeadScrews":

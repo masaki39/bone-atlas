@@ -92,6 +92,8 @@ export interface FragmentSpec {
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
 export interface FractureSpec {
   bone: string;
+  /** 別の骨の局所座標で書くとき、その骨 (鎖骨骨折で、外側の骨片と一緒に動く肩甲骨と上腕骨など) */
+  frame?: string;
   /** 骨片に分ける前に、骨を前額面で滑らかに曲げる (内反膝など)。from から to (u 座標) の間で曲がり、angle +: 遠位が外側へ (外反) */
   bend?: { from: number; to: number; angle: number };
   /** 骨片に分ける前に、原点のまわりを前額面で滑らかに回す (寛骨臼形成不全など)。原点から from までは angle だけ回り、to で 0 になる。angle +: 上の点が内側へ */
@@ -267,6 +269,7 @@ export type ImplantSpec =
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
+  | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
   | { kind: "humeralHeadScrews"; side: Side } // その骨頭へのロッキングスクリュー (6 本)
   | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー

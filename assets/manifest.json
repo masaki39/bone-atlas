@@ -3239,6 +3239,198 @@
       "method": "auto"
     },
     {
+      "id": "clavicle_medial_end_R",
+      "bone": "clavicle_R",
+      "name_en": "Sternal end of clavicle",
+      "name_ja": "鎖骨の胸骨端",
+      "position": [
+        -17.24,
+        508.64,
+        57.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_lateral_end_R",
+      "bone": "clavicle_R",
+      "name_en": "Acromial end of clavicle",
+      "name_ja": "鎖骨の肩峰端",
+      "position": [
+        -138.8,
+        537.43,
+        -14.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_mid_R",
+      "bone": "clavicle_R",
+      "name_en": "Middle of clavicle",
+      "name_ja": "鎖骨骨幹の中央",
+      "position": [
+        -81.77,
+        525.68,
+        28.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate1_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 1",
+      "name_ja": "鎖骨プレートの位置 1",
+      "position": [
+        -47.22,
+        525.13,
+        57.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate1_tip_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, screw 1 tip",
+      "name_ja": "鎖骨プレートのスクリュー 1 の先端",
+      "position": [
+        -49.7,
+        510.9,
+        55.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate2_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 2",
+      "name_ja": "鎖骨プレートの位置 2",
+      "position": [
+        -58.44,
+        525.72,
+        52.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate2_tip_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, screw 2 tip",
+      "name_ja": "鎖骨プレートのスクリュー 2 の先端",
+      "position": [
+        -60.82,
+        512.1,
+        50.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate3_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 3",
+      "name_ja": "鎖骨プレートの位置 3",
+      "position": [
+        -67.77,
+        526.69,
+        44.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate3_tip_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, screw 3 tip",
+      "name_ja": "鎖骨プレートのスクリュー 3 の先端",
+      "position": [
+        -69.77,
+        515.25,
+        43.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate4_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 4",
+      "name_ja": "鎖骨プレートの位置 4",
+      "position": [
+        -80.88,
+        530.75,
+        28.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate5_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 5",
+      "name_ja": "鎖骨プレートの位置 5",
+      "position": [
+        -91.71,
+        536.67,
+        10.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate5_tip_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, screw 5 tip",
+      "name_ja": "鎖骨プレートのスクリュー 5 の先端",
+      "position": [
+        -93.29,
+        527.63,
+        9.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate6_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 6",
+      "name_ja": "鎖骨プレートの位置 6",
+      "position": [
+        -98.23,
+        539.77,
+        -0.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate6_tip_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, screw 6 tip",
+      "name_ja": "鎖骨プレートのスクリュー 6 の先端",
+      "position": [
+        -100.04,
+        529.41,
+        -1.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate7_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, point 7",
+      "name_ja": "鎖骨プレートの位置 7",
+      "position": [
+        -107.45,
+        540.78,
+        -8.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate7_tip_R",
+      "bone": "clavicle_R",
+      "name_en": "Clavicle plate, screw 7 tip",
+      "name_ja": "鎖骨プレートのスクリュー 7 の先端",
+      "position": [
+        -109.31,
+        530.17,
+        -9.84
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -5218,6 +5410,198 @@
         152.04,
         496.05,
         -12.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_medial_end_L",
+      "bone": "clavicle_L",
+      "name_en": "Sternal end of clavicle",
+      "name_ja": "鎖骨の胸骨端",
+      "position": [
+        15.7,
+        508.58,
+        57.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_lateral_end_L",
+      "bone": "clavicle_L",
+      "name_en": "Acromial end of clavicle",
+      "name_ja": "鎖骨の肩峰端",
+      "position": [
+        137.15,
+        537.42,
+        -14.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_mid_L",
+      "bone": "clavicle_L",
+      "name_en": "Middle of clavicle",
+      "name_ja": "鎖骨骨幹の中央",
+      "position": [
+        80.22,
+        525.7,
+        28.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate1_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 1",
+      "name_ja": "鎖骨プレートの位置 1",
+      "position": [
+        45.78,
+        525.09,
+        57.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate1_tip_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, screw 1 tip",
+      "name_ja": "鎖骨プレートのスクリュー 1 の先端",
+      "position": [
+        48.32,
+        510.59,
+        55.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate2_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 2",
+      "name_ja": "鎖骨プレートの位置 2",
+      "position": [
+        57.01,
+        525.66,
+        52.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate2_tip_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, screw 2 tip",
+      "name_ja": "鎖骨プレートのスクリュー 2 の先端",
+      "position": [
+        59.39,
+        512.05,
+        50.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate3_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 3",
+      "name_ja": "鎖骨プレートの位置 3",
+      "position": [
+        66.26,
+        526.73,
+        44.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate3_tip_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, screw 3 tip",
+      "name_ja": "鎖骨プレートのスクリュー 3 の先端",
+      "position": [
+        68.26,
+        515.28,
+        43.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate4_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 4",
+      "name_ja": "鎖骨プレートの位置 4",
+      "position": [
+        79.34,
+        530.73,
+        28.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate5_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 5",
+      "name_ja": "鎖骨プレートの位置 5",
+      "position": [
+        90.09,
+        536.77,
+        10.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate5_tip_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, screw 5 tip",
+      "name_ja": "鎖骨プレートのスクリュー 5 の先端",
+      "position": [
+        91.69,
+        527.64,
+        9.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate6_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 6",
+      "name_ja": "鎖骨プレートの位置 6",
+      "position": [
+        96.59,
+        539.83,
+        -0.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate6_tip_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, screw 6 tip",
+      "name_ja": "鎖骨プレートのスクリュー 6 の先端",
+      "position": [
+        98.42,
+        529.37,
+        -1.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate7_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, point 7",
+      "name_ja": "鎖骨プレートの位置 7",
+      "position": [
+        105.73,
+        540.94,
+        -8.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "clavicle_plate7_tip_L",
+      "bone": "clavicle_L",
+      "name_en": "Clavicle plate, screw 7 tip",
+      "name_ja": "鎖骨プレートのスクリュー 7 の先端",
+      "position": [
+        107.65,
+        529.97,
+        -9.81
       ],
       "method": "auto"
     },

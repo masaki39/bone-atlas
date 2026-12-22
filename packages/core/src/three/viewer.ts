@@ -12,7 +12,7 @@ import { replacedDiscs } from "../discfit";
 import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
-import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, limbAxes, moveFragment } from "../fracture";
+import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, fractureAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
 import type { Locale } from "../i18n";
@@ -502,7 +502,7 @@ export class AtlasViewer {
   landmarkLocal = (id: string): Vec3 => {
     const l = this.atlas!.landmark(id);
     const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn));
-    const axes = bent ? limbAxes(this.atlas!, l.bone) : null;
+    const axes = bent ? fractureAxes(this.atlas!, bent) : null;
     if (bent && axes) return bendPoint(bent, axes, l.position);
     const m = this.morphs.get(l.bone);
     const f = m ? this.boneFrame(l.bone) : null;
@@ -513,7 +513,7 @@ export class AtlasViewer {
   segmentFor = (bone: string, p: Vec3): THREE.Object3D => {
     const rig = this.rig!;
     const fracture = this.fractures.find((x) => x.bone === bone);
-    const axes = fracture ? limbAxes(this.atlas!, bone) : null;
+    const axes = fracture ? fractureAxes(this.atlas!, fracture) : null;
     if (fracture && axes) return this.segmentForLabel(bone, `frag${fragmentAt(fracture, axes, p)}`);
     if (!this.cuts.some((c) => c.bone === bone)) return rig.frameOf(bone);
     return this.segmentForLabel(bone, classifyPointAll(this.cuts, this.boneFrame, bone, p));
@@ -979,7 +979,7 @@ export class AtlasViewer {
   /** 四肢の骨折の骨片を動かす (骨片の座標系は rebuildPieces が作る)。 */
   private moveFragments(fractures: FractureSpec[]): void {
     for (const spec of fractures) {
-      const f = limbAxes(this.atlas!, spec.bone);
+      const f = fractureAxes(this.atlas!, spec);
       if (!f) continue;
       spec.fragments.forEach((m, i) => {
         const g = this.fragments.get(`${spec.bone}:frag${i}`);
@@ -1051,7 +1051,7 @@ export class AtlasViewer {
   /** 四肢の骨を骨折面で切り、骨片ごとに分ける。骨折がなければ false。 */
   private buildFragments(id: string, full: THREE.Mesh, rest: Float32Array): boolean {
     const spec = this.fractures.find((x) => x.bone === id);
-    const f = spec ? limbAxes(this.atlas!, id) : null;
+    const f = spec ? fractureAxes(this.atlas!, spec) : null;
     if (!spec || !f) return false;
     const list: THREE.Mesh[] = [];
     if (spec.bend?.angle || spec.turn?.angle) {
