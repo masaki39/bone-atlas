@@ -84,12 +84,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     name_ja: "ハングマン骨折 (外傷性軸椎すべり症)",
     name_en: "Hangman's fracture (traumatic spondylolisthesis of the axis)",
     summary: "軸椎の両側の関節突起間部が折れ、椎体は歯突起・環椎ごと前へすべる。椎弓と下関節突起は C3 の上に残る。",
-    points: [
-      "図は Levine–Edwards II 型: 3 mm を超える転位と角状変形があり、C2/3 椎間板も損傷している",
-      "前後の要素が離れて脊柱管は広がるので、神経症状は比較的少ない",
-      "I 型 (転位 3 mm 以下・角状変形なし) は多くが外固定で治る。C2/3 の椎間関節脱臼を伴う III 型は手術になる",
-      "交通事故や転落による過伸展と軸圧が典型的な受傷機転",
-    ],
+    points: ["図は Levine–Edwards II 型: 3 mm を超える転位と角状変形があり、C2/3 椎間板も損傷している", "前後の要素が離れて脊柱管は広がるので、神経症状は比較的少ない", "I 型 (転位 3 mm 以下・角状変形なし) は多くが外固定で治る。専門家の合意では、合併症のあるハローベストより硬い頸椎カラーを勧めている", "角状変形が強い IIa 型と、C2/3 の椎間関節脱臼を伴う III 型は手術になる", "交通事故や転落による過伸展と軸圧が典型的な受傷機転"],
     groups: ["cervical"],
     focus: UPPER,
     view: "left",
@@ -106,12 +101,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: {
       name: "Hangman's fracture (traumatic spondylolisthesis of the axis)",
       summary: "Both pars interarticulares of the axis break. The body slips forward with the dens and atlas, while the lamina and inferior facets stay on C3.",
-      points: [
-        "Levine–Edwards type II is shown: more than 3 mm of translation with angulation, and an injured C2/3 disc",
-        "The canal widens as the front and back of the axis separate, so neurological deficit is relatively uncommon",
-        "Most type I fractures (3 mm or less, no angulation) heal in external immobilisation; type III, with C2/3 facet dislocation, needs surgery",
-        "Hyperextension with axial load in a traffic accident or fall is the typical mechanism",
-      ],
+      points: ["Levine–Edwards type II is shown: more than 3 mm of translation with angulation, and an injured C2/3 disc", "The canal widens as the front and back of the axis separate, so neurological deficit is relatively uncommon", "Most type I fractures (3 mm or less, no angulation) heal in external immobilisation. An expert panel prefers a rigid collar to a halo vest because of the complications of the halo", "Type IIa, with severe angulation, and type III, with C2/3 facet dislocation, need surgery", "Hyperextension with axial load in a traffic accident or fall is the typical mechanism"],
       beforeLabel: "Normal",
       afterLabel: "Type II fracture",
       assumptions: [
@@ -321,12 +311,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     name_ja: "前方歯突起スクリュー固定術",
     name_en: "Anterior odontoid screw fixation",
     summary: "整復した II 型歯突起骨折を、C2 椎体の前下縁から歯突起の先端へ向けたスクリューで引き寄せて固定する。環椎と軸椎は半透明で示す。",
-    points: [
-      "C1/2 を固定しないので回旋が保たれる",
-      "向いているのは、整復でき、横靱帯が保たれた新しい II 型骨折",
-      "骨折線が前上方から後下方へ走る型に向く。前下方から後上方へ走る型は、締めると骨片が前へずれるので避ける",
-      "骨粗鬆症、樽状胸郭、偽関節では後方の C1–C2 固定を考える",
-    ],
+    points: ["C1/2 を固定しないので回旋が保たれる", "向いているのは、整復でき、横靱帯が保たれた新しい II 型骨折 (受傷から 1 か月以内が目安)", "骨折線が前上方から後下方へ走る型に向く。前下方から後上方へ走る型は、締めると骨片が前へずれるので避ける", "偽関節は約 10%、術後の飲み込みにくさも約 10%。どちらも高齢者に多い", "骨粗鬆症、樽状胸郭、偽関節では後方の C1–C2 固定を考える"],
     groups: ["cervical"],
     focus: UPPER,
     view: "left",
@@ -346,12 +331,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: {
       name: "Anterior odontoid screw fixation",
       summary: "A reduced type II odontoid fracture is compressed with a screw from the anterior inferior edge of the C2 body to the tip of the dens. The atlas and axis are drawn translucent.",
-      points: [
-        "C1/2 is not fused, so rotation is preserved",
-        "Best suited to recent, reducible type II fractures with an intact transverse ligament",
-        "Suits a fracture line running from anterior-superior to posterior-inferior; avoid it when the line runs from anterior-inferior to posterior-superior, because compression slides the fragment forward",
-        "Consider posterior C1–C2 fusion for osteoporosis, a barrel chest or nonunion",
-      ],
+      points: ["C1/2 is not fused, so rotation is preserved", "Best suited to recent, reducible type II fractures with an intact transverse ligament (usually within a month of the injury)", "Suits a fracture line running from anterior-superior to posterior-inferior; avoid it when the line runs from anterior-inferior to posterior-superior, because compression slides the fragment forward", "About 10% do not unite and about 10% have trouble swallowing afterwards; both are more common in older people", "Consider posterior C1–C2 fusion for osteoporosis, a barrel chest or nonunion"],
       beforeLabel: "Type II fracture",
       afterLabel: "Reduced and fixed",
       steps: ["Reduce the fracture", "Compress and fix it with the screw"],
