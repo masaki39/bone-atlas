@@ -68,6 +68,7 @@ def add_leg(lm, tibia: trimesh.Trimesh, fibula: trimesh.Trimesh, side: str) -> N
         add(f"tibial_lock{i}_entry", t, f"Tibial nail locking screw {i} entry", f"脛骨髄内釘の横止め {i} の刺入点", _exit(tibia, o, across))
         add(f"tibial_lock{i}_tip", t, f"Tibial nail locking screw {i} tip", f"脛骨髄内釘の横止め {i} の先端", _exit(tibia, o, -across))
 
+    _plateau_plate(add, tibia, knee, ankle, lat - med, k, t)
     _ankle_fixation(add, tibia, fibula, ankle, k, t, f)
 
 
@@ -100,3 +101,23 @@ def _ankle_fixation(add, tibia: trimesh.Trimesh, fibula: trimesh.Trimesh, ankle:
         entry = _exit(tibia, o, -n)
         add(f"medial_malleolar_screw{i}_entry", t, f"Medial malleolar screw {i} entry", f"内果スクリュー {i} の刺入点", entry)
         add(f"medial_malleolar_screw{i}_tip", t, f"Medial malleolar screw {i} tip", f"内果スクリュー {i} の先端", entry + n * 40)
+
+
+def _plateau_plate(add, tibia: trimesh.Trimesh, knee: np.ndarray, ankle: np.ndarray, width: np.ndarray, k: float, t: str) -> None:
+    """脛骨高原骨折の外側プレート (推定)。局所座標 (外側・近位・前) は fracture.ts の limbAxes と同じ。"""
+    up = (knee - ankle) / np.linalg.norm(knee - ankle)
+    lat = width - up * (width @ up)
+    lat /= np.linalg.norm(lat)
+    T = np.array([lat, up, np.cross(lat, up) * k])
+    world = lambda *p: knee + np.array(p) @ T
+    # 腓骨頭より前を通し、下は脛骨の前外側の面に沿わせる。5〜7 が骨幹のスクリューの穴
+    for i, (h, a) in enumerate(((-3.0, 4.0), (-8.0, 4.0), (-16.0, 6.0), (-30.0, 10.0), (-48.0, 12.0), (-62.0, 12.0), (-76.0, 12.0)), 1):
+        o = world(12.0, h, a)
+        add(f"lateral_plate{i}", t, f"Lateral tibial plate, point {i}", f"脛骨外側プレートの位置 {i}", _exit(tibia, o, lat))
+        if i > 4:
+            add(f"lateral_plate{i}_tip", t, f"Lateral tibial plate, screw {i} tip", f"脛骨外側プレートのスクリュー {i} の先端", _exit(tibia, o, -lat))
+    # 関節面のすぐ下に並べて支えるスクリュー (raft)。内側の皮質の手前で止める
+    for i, a in enumerate((-7.0, -1.0, 6.0, 13.0), 1):
+        o = world(12.0, -3.0, a)
+        add(f"raft_screw{i}", t, f"Subchondral raft screw {i} entry", f"関節面を支えるスクリュー {i} の刺入点", _exit(tibia, o, lat))
+        add(f"raft_screw{i}_tip", t, f"Subchondral raft screw {i} tip", f"関節面を支えるスクリュー {i} の先端", _exit(tibia, o, -lat) + lat * 6)

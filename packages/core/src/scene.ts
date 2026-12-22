@@ -85,8 +85,8 @@ export interface FragmentSpec {
   shift?: [l: number, u: number, a: number];
   /** 切除する (赤い半透明で残す) */
   removed?: boolean;
-  /** 骨ではなく人工関節の部品として描く (もとの骨の形のまま、材料だけを変える) */
-  material?: "metal" | "polyethylene";
+  /** 骨ではなく人工関節の部品や、詰めた移植骨として描く (もとの骨の形のまま、材料だけを変える) */
+  material?: "metal" | "polyethylene" | "graft";
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
@@ -265,6 +265,8 @@ export type ImplantSpec =
   | { kind: "fibularPlate"; side: Side } // 腓骨遠位の外側プレートとスクリュー
   | { kind: "fibularLag"; side: Side } // 腓骨の骨折面を締めるラグスクリュー
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
+  | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
+  | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
   | { kind: "humeralHeadScrews"; side: Side } // その骨頭へのロッキングスクリュー (6 本)
   | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー

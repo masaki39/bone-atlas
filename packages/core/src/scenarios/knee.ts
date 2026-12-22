@@ -1,4 +1,4 @@
-import { kneeFemur, kneeTibia, proximalTibia, tibialShaftFracture } from "../fracture";
+import { kneeFemur, kneeTibia, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -22,6 +22,12 @@ const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, ext
 /** 内側型の変形性膝関節症 (脛骨近位の内反と、内側の裂隙の狭小化) と、人工関節での矯正 (度) */
 const OA = { varus: 5, narrowing: 3, correction: 2 };
 const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, overlays: OVERLAYS };
+
+/** 外側の脛骨高原骨折。関節面を通る前額断で見せる */
+const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression: 8, widening: 6, tilt: 4 })], soft: none };
+const PLATEAU_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_plate7_L"];
+const PLATEAU_SECTION: ScenarioDef["section"] = { landmark: "knee_center_L", plane: "coronal", offset: 14, fill: true };
+const DEFECT = 10;
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -205,6 +211,73 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The position and thickness of the cuts and the thickness of the components are chosen to fit this model", "The joint surfaces of the components keep the shape of the original bone. Real components are smoother and their condyles are more even. Treatment of the patella, the ligaments and bone cement are not drawn"],
+    },
+  },
+  {
+    id: "tibial-plateau-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "脛骨高原骨折 (左、外側の割裂陥没)",
+    name_en: "Tibial plateau fracture (left, lateral split-depression)",
+    summary: "膝のやや前寄りの前額断。脛骨の外側の関節面が縦に割れて外へ開き、その内側の関節面が下の海綿骨へ沈み込んでいる (Schatzker II 型)。",
+    points: ["脛骨高原骨折で最も多い型。188 件の CT の検討では 74 件 (39%) を占め、陥没は平均 7.9 mm だった", "外側半月板の損傷を伴うことが多い。MRI の検討では、脛骨高原骨折全体の 81% に外側半月板の大きな断裂があった", "ふくらはぎの強い腫れや痛みがあれば、コンパートメント症候群を疑う"],
+    groups: GROUPS,
+    focus: PLATEAU_FOCUS,
+    section: PLATEAU_SECTION,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: plateau,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置、陥没する範囲と深さ (8 mm)、外側の骨片の動き (外へ 6 mm、傾き 4°) は図示のために決めた値", "陥没する関節面は 1 つの骨片にまとめている。実際には細かく砕けることが多い", "半月板・靱帯・軟骨は描いていない"],
+    en: {
+      name: "Tibial plateau fracture (left, lateral split-depression)",
+      summary: "Coronal section slightly in front of the middle of the knee. The lateral plateau is split vertically and opens outwards, and the joint surface medial to the split is driven down into the cancellous bone (Schatzker type II).",
+      points: ["This is the most common type: 74 of 188 fractures (39%) in a CT study, with a mean depression of 7.9 mm", "The lateral meniscus is often injured: an MRI study of all types of plateau fracture found a significant lateral meniscal tear in 81%", "Severe swelling or pain in the calf should raise suspicion of compartment syndrome"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines, the extent and depth of the depression (8 mm) and the displacement of the lateral fragment (6 mm outwards, 4° of tilt) are chosen for illustration", "The depressed joint surface is drawn as a single piece. It is often broken into many", "The menisci, ligaments and cartilage are not drawn"],
+    },
+  },
+  {
+    id: "tibial-plateau-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "脛骨高原骨折のプレート固定 (左)",
+    name_en: "Plating of a tibial plateau fracture (left)",
+    summary: "沈んだ関節面を下から持ち上げ、できた骨の欠損に骨を詰める。割れた外側の骨片を寄せ、外側のプレートと、関節面のすぐ下に並べたスクリューで支える。",
+    points: ["関節面の下に並べるスクリュー (raft) は、持ち上げた関節面が再び沈むのを防ぐ", "骨の欠損には、自家骨・他家骨・骨セメントなどを詰める", "固定後しばらくは荷重を控える。ある報告では、部分荷重を 6 週、全荷重を 10 週から始めている"],
+    groups: GROUPS,
+    focus: PLATEAU_FOCUS,
+    section: PLATEAU_SECTION,
+    view: "anterior",
+    measures: [],
+    before: plateau,
+    after: {
+      fractures: [tibialPlateauFracture("L", { void: DEFECT, graft: true })],
+      soft: none,
+      ghost: ["tibia_L"],
+      implants: [{ kind: "lateralTibialPlate", side: "L" }, { kind: "raftScrews", side: "L" }],
+    },
+    steps: (_, after) => [
+      { fractures: [tibialPlateauFracture("L", { void: DEFECT, widening: 6, tilt: 4 })], soft: none },
+      { ...after, ghost: [], implants: [] },
+    ],
+    stepLabels: ["割れ目から、沈んだ関節面を持ち上げる", "骨の欠損に骨を詰め、外側の骨片を寄せる", "外側のプレートとスクリューで支える"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ、骨の欠損の大きさ", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Plating of a tibial plateau fracture (left)",
+      summary: "The depressed joint surface is lifted from below and the resulting defect is filled with bone graft. The split lateral fragment is pushed back, and a lateral plate with a row of screws just under the joint surface supports it.",
+      points: ["The row of screws under the joint surface (raft) keeps the elevated surface from sinking again", "The defect is filled with autograft, allograft or bone cement", "Weight bearing is restricted at first. One series allowed partial weight bearing at 6 weeks and full weight bearing at 10 weeks"],
+      steps: ["Lift the depressed joint surface through the split", "Fill the defect with bone graft and push the lateral fragment back", "Support it with a lateral plate and screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines, the displacement and the size of the bone defect", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
 ];

@@ -301,6 +301,31 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+// ------------------------------------------------------------ 脛骨高原
+
+/** 外側の関節面を縦に割る面 (下へ行くほど外側)。その内側に、陥没する関節面の骨片と、その下の海綿骨がつぶれる範囲 */
+const PLATEAU_SPLIT: CutPlane = { n: [0.98, 0.196, 0], k: 21.6 };
+const PLATEAU_BLOCK: CutPlane[] = [flip(PLATEAU_SPLIT), { n: [1, 0, 0], k: 9 }, { n: [0, 0, 1], k: -15 }, { n: [0, 0, -1], k: -17 }];
+const BLOCK_BOTTOM = 0;
+
+/**
+ * 外側の脛骨高原骨折 (割裂陥没、Schatzker II 型)。
+ * depression: 関節面の陥没、widening: 外側の骨片が外へ開く量 (mm)、tilt: その傾き (度)。
+ * void: 関節面を持ち上げたあとの骨欠損の深さ (mm)。graft でそこに骨を詰める。
+ */
+export function tibialPlateauFracture(side: Side, m: { depression?: number; widening?: number; tilt?: number; void?: number; graft?: boolean } = {}): FractureSpec {
+  const { depression = 0, widening = 0, tilt = 0 } = m;
+  return {
+    bone: `tibia_${side}`,
+    fragments: [
+      { planes: [...PLATEAU_BLOCK, { n: [0, 1, 0], k: BLOCK_BOTTOM }], pivot: [10, 0, 0], rotate: [0, 0, -depression * 0.6], shift: [0, -depression, 0] },
+      ...(m.void ? [{ planes: [...PLATEAU_BLOCK, { n: [0, 1, 0], k: BLOCK_BOTTOM - m.void }] as CutPlane[], ...(m.graft ? { material: "graft" as const } : { removed: true }) }] : []),
+      { planes: [PLATEAU_SPLIT], pivot: [26, -40, 0], rotate: [0, 0, -tilt], shift: [widening, -widening * 0.4, 0] },
+      { planes: [] },
+    ],
+  };
+}
+
 // ------------------------------------------------------------ 脛骨近位部
 
 /** 高位脛骨骨切りの線: 内側の関節面の 35 mm 下から、腓骨頭の先端の高さの近くへ。外側の皮質の手前が支点 (hinge) */
