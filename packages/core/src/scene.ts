@@ -333,8 +333,8 @@ export interface SectionSpec {
   offset?: number;
   /** tilt the plane to contain this landmark too, e.g. along an endplate like an axial MRI slice. Default: horizontal */
   toward?: string;
-  /** `coronal`: cut away the part in front of the landmark (+ `offset` mm forwards) instead. Default: horizontal or `toward` */
-  plane?: "coronal";
+  /** `coronal`: cut away the part in front of the landmark (+ `offset` mm forwards) instead. `sagittal`: the part to its left (+ `offset` mm to the left). Default: horizontal or `toward` */
+  plane?: "coronal" | "sagittal";
   /** draw the cut faces of bone, disc, cord and implants as solid */
   fill?: boolean;
 }

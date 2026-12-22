@@ -475,6 +475,7 @@ export class AtlasViewer {
       else {
         p.set(...this.landmarkWorld(section.landmark));
         if (section.plane === "coronal") up.set(0, 0, 1);
+        else if (section.plane === "sagittal") up.set(1, 0, 0);
         else if (section.toward) {
           // 2 点を通り、左右方向に水平な面
           const d = new THREE.Vector3(...this.landmarkWorld(section.toward)).sub(p);

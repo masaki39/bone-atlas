@@ -1,6 +1,6 @@
-import { pelvicRingInjury, posteriorWallFracture } from "../fracture";
-import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
-import type { SceneSpec } from "../scene";
+import { pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
+import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
+import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
 /** 骨盤の外傷 (左)。 */
 
@@ -15,6 +15,11 @@ const HIP_GROUPS = ["pelvis", "femur"];
 const HIP_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const WALL: SceneSpec = { soft: none, heading: -45 };
 const wallBroken: SceneSpec = { ...WALL, fractures: posteriorWallFracture("L", { displaced: 12, dislocated: 1 }) };
+
+/** 腰椎から骨盤まで */
+const LP_FOCUS = ["L3", ...FOCUS];
+const LP_SCREWS = [...bilateralScrews(["L4", "L5"]), ...bilateralScrews(["sacrum"], "iliac")];
+const dissociated: SceneSpec = { fractures: spinopelvicDissociation({ kyphosis: 22, back: 5 }), overlays: ["pelvic"] };
 
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
@@ -169,6 +174,87 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment and the position of the dislocated head", "The shape of the plate and the number, position, direction and length of the screws are fitted to this model so that they stay clear of the joint", "The head is normally reduced before the operation. It is shown here as one continuous sequence"],
+    },
+  },
+  {
+    id: "spinopelvic-dissociation",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "脊椎骨盤解離 (U 型の仙骨骨折)",
+    name_en: "Spinopelvic dissociation (U-type sacral fracture)",
+    summary: "左右の仙骨孔を通る縦の骨折を、S2 の高さの横の骨折がつないでいる。上位仙骨は腰椎と一緒に骨盤から切り離され、前へ倒れて後弯になる。",
+    points: [
+      "高所からの転落のような強い力で起こる。縦の骨折だけのものが多く、U 型・H 型などの組み合わせは仙骨骨折の 3〜6%",
+      "上位仙骨が前へ倒れるので、骨盤形態角 (PI) が大きくなる。仙骨の正中矢状断の CT で横の骨折と後弯を確かめる",
+      "横の骨折は仙骨管を横切るため、馬尾の障害 (膀胱直腸障害) を伴いやすい",
+      "高齢者の脆弱性骨折では、軽い力や明らかな外傷なしに H 型になることがある。縦の骨折線は仙骨孔より外側を通ることが多い",
+    ],
+    groups: LUMBAR,
+    focus: LP_FOCUS,
+    view: "left",
+    measures: m("PI", "SS"),
+    section: { landmark: "S1_sup_ant", plane: "sagittal", offset: 1, fill: true },
+    before: { overlays: ["pelvic"] },
+    after: dissociated,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と、骨片の動き (前へ 22° 倒れ、5 mm 後ろへずれる) は図示のために決めた値", "姿勢による代償は入れていないので、腰椎も骨片と同じだけ前へ倒れて見える", "もとのモデルの仙骨は中が詰まっているので、断面に仙骨管は出ない"],
+    en: {
+      name: "Spinopelvic dissociation (U-type sacral fracture)",
+      summary: "A transverse fracture at S2 joins vertical fractures through the foramina on both sides. The upper sacrum, still attached to the lumbar spine, separates from the pelvis and tips forward into kyphosis.",
+      points: [
+        "It follows high energy such as a fall from a height. Most sacral fractures are only longitudinal; combined patterns such as U and H make up 3–6%",
+        "Because the upper sacrum tips forward, the pelvic incidence (PI) increases. Look for the transverse fracture and the kyphosis on a midsagittal CT of the sacrum",
+        "The transverse fracture crosses the sacral canal, so cauda equina injury with bladder and bowel dysfunction is common",
+        "In older people, fragility fractures can take an H shape after a minor fall or no clear injury. Their vertical lines usually run lateral to the foramina",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the movement of the fragment (tipped 22° forward and 5 mm back) are chosen for illustration", "No postural compensation is included, so the lumbar spine leans forward with the fragment", "The sacrum of the source model is solid, so the sacral canal does not appear in the section"],
+    },
+  },
+  {
+    id: "lumbopelvic-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "脊椎骨盤解離の腰椎骨盤固定 (L4〜腸骨)",
+    name_en: "Lumbopelvic fixation for spinopelvic dissociation (L4 to ilium)",
+    summary: "腰椎の椎弓根スクリューと腸骨スクリューをロッドでつなぎ、折れた仙骨をまたいで腰椎の荷重を骨盤へ伝える。",
+    points: [
+      "上位仙骨を起こして後弯を戻し、骨盤形態角 (PI) をもとに近づける",
+      "神経の症状があり、仙骨管が骨片で狭くなっていれば、椎弓を切除して除圧を加える",
+      "左右の腸骨仙骨スクリューを足す方法 (triangular osteosynthesis) もある。ずれの小さいものは、腸骨仙骨スクリューだけで経皮的に固定することもある",
+      "術後すぐに荷重をかけられるのが利点。一方、開創では感染が多く (最大 50% の報告)、出っ張った金属を後で抜くことも多い",
+    ],
+    groups: LUMBAR,
+    focus: LP_FOCUS,
+    view: "posterior",
+    measures: m("PI", "SS"),
+    before: dissociated,
+    after: { fractures: spinopelvicDissociation(), implants: [...LP_SCREWS, ...bilateralRods()], overlays: ["pelvic"], ghost: ["hip_L", "hip_R"] },
+    steps: (before, after) => [
+      { ...before, implants: LP_SCREWS, ghost: after.ghost },
+      { ...after, implants: LP_SCREWS },
+    ],
+    stepLabels: ["L4・L5 の椎弓根と腸骨にスクリューを入れる", "上位仙骨を起こし、後弯を戻す", "ロッドで腰椎と腸骨をつなぐ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "完全に整復した形で示している。実際にはずれが残ることが多い", "固定の範囲 (L4 から) と、S1 のスクリュー・腸骨仙骨スクリュー・除圧を加えるかどうかは症例による"],
+    en: {
+      name: "Lumbopelvic fixation for spinopelvic dissociation (L4 to ilium)",
+      summary: "Rods join lumbar pedicle screws to iliac screws. They bridge the broken sacrum and carry the load of the lumbar spine to the pelvis.",
+      points: [
+        "The upper sacrum is tilted back to correct the kyphosis, bringing the pelvic incidence (PI) back towards its original value",
+        "If there are neurological symptoms and fragments narrow the sacral canal, a laminectomy is added for decompression",
+        "Iliosacral screws can be added on both sides (triangular osteosynthesis). Fractures with little displacement may be fixed percutaneously with iliosacral screws alone",
+        "It allows weight bearing straight after surgery. On the other hand, infection is frequent with open surgery (up to 50% reported) and prominent implants often have to be removed later",
+      ],
+      steps: ["Insert screws into the L4 and L5 pedicles and the ilium", "Tilt the upper sacrum back to correct the kyphosis", "Join the lumbar spine to the ilium with rods"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragment", "The reduction is shown as complete. Some displacement often remains in practice", "The extent of fixation (from L4), and whether S1 screws, iliosacral screws or decompression are added, depend on the case"],
     },
   },
 ];

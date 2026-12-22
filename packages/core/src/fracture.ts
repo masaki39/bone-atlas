@@ -460,6 +460,22 @@ export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; op
   ];
 }
 
+/** 左右の仙骨孔を通る縦の骨折の内側で、S2 の高さの横骨折より上 (S1 と S2 の上半分)。左の寛骨の局所座標で書く (推定) */
+const UPPER_SACRUM: CutPlane[] = [{ n: [-0.964, 0.265, 0], k: 80.6 }, { n: [0.964, 0.265, 0], k: -87.9 }, { n: [0, 0.84, 0.54], k: 14 }];
+
+/**
+ * 脊椎骨盤解離 (U 型の仙骨骨折)。上位仙骨の骨片が腰椎と一緒に、骨盤に対して動く。
+ * kyphosis: 前へ倒れる角度 (度)、down: 沈む量、back: 後ろへの転位 (mm)。
+ */
+export function spinopelvicDissociation(m: { kyphosis?: number; down?: number; back?: number } = {}): FractureSpec[] {
+  const frame = "hip_L";
+  const move: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> = { pivot: [-87.5, 47, -44], rotate: [m.kyphosis ?? 0, 0, 0], shift: [0, -(m.down ?? 0), -(m.back ?? 0)] };
+  return [
+    { bone: "sacrum", frame, fragments: [{ planes: UPPER_SACRUM, ...move }, { planes: [] }] },
+    ...["L1", "L2", "L3", "L4", "L5"].map((bone): FractureSpec => ({ bone, frame, fragments: [{ planes: [], ...move }] })),
+  ];
+}
+
 /** 寛骨臼の開く向きと、それに直角な後ろ・上の向き (骨頭中心からの寛骨の局所座標)。pipeline/pelvis.py と同じ */
 const WALL_OPENING: Local = [0.72, -0.62, 0.312];
 const WALL_BEHIND: Local = [0.236, -0.203, -0.95];
