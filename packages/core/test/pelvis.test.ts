@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fractureAxes, fragmentAt, pelvicRingInjury, posteriorWallFracture } from "../src/fracture";
+import { fractureAxes, fragmentAt, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../src/fracture";
+import { MEASURE_BY_ID } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import { distance, sub } from "../src/vec";
@@ -87,5 +88,27 @@ describe("posterior wall fracture of the acetabulum", () => {
         for (let t = 0; t <= 1; t += 0.05) expect(distance([0, 1, 2].map((j) => a[j] + (b[j] - a[j]) * t) as [number, number, number], c)).toBeGreaterThan(27);
       }
     }
+  });
+});
+
+describe("spinopelvic dissociation", () => {
+  it("the upper sacrum tips forward with the lumbar spine, and the rest of the pelvis stays", () => {
+    const spec = spinopelvicDissociation({ kyphosis: 22, back: 5 });
+    const g = posedLookup(atlas, {}, [], spec);
+    for (const id of ["ASIS_L", "ASIS_R"]) expect(distance(g(id), at(id))).toBeCloseTo(0, 6);
+    expect(MEASURE_BY_ID.PI.compute(g) - MEASURE_BY_ID.PI.compute(at)).toBeGreaterThan(12);
+    // 腰椎と上位仙骨は 1 つの塊として動く
+    for (const id of ["L5_inf_ant", "L1_sup_ant"]) expect(distance(g(id), g("S1_sup_ant"))).toBeCloseTo(distance(at(id), at("S1_sup_ant")), 6);
+    expect(g("L1_sup_ant")[2] - at("L1_sup_ant")[2]).toBeGreaterThan(30);
+  });
+
+  it("the fracture is symmetric, and fixation restores the pelvic incidence", () => {
+    const [sacrum] = spinopelvicDissociation();
+    const f = fractureAxes(atlas, sacrum)!;
+    // S1 の前仙骨孔の中心のおよその位置 (22, 66) の内側と外側
+    for (const k of [1, -1]) expect([19, 25].map((x) => fragmentAt(sacrum, f, [k * x, 66, -40]))).toEqual([0, 1]);
+    expect(fragmentAt(sacrum, f, [0, 20, -60])).toBe(1);
+    const g = posedLookup(atlas, {}, [], SCENARIO_BY_ID["lumbopelvic-fixation"].after.fractures);
+    expect(MEASURE_BY_ID.PI.compute(g)).toBeCloseTo(MEASURE_BY_ID.PI.compute(at), 6);
   });
 });
