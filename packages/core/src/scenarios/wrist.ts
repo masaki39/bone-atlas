@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, perilunateDislocation, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -52,6 +52,12 @@ const FLEXOR_VIEW: SceneSpec = { soft: none, heading: 38, ghost: ["metacarpal1_L
 const FLEXOR_FOCUS = ["fdp4_L", "fdp14_L", "flexor_A2_top_L"];
 const FLEXOR_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 const flexorTorn: SceneSpec = { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", torn: true }] };
+
+/** 骨性槌指 (左の示指)。ほかの指を隠し、親指の側から DIP 関節を見る */
+const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
+const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
+const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
+const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -751,6 +757,92 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The pattern of the sutures. Core sutures actually run inside the tendon and are drawn on its surface to be visible", "The suture of the FDS slips (two strands each) and the extent of the opened sheath", "Skin, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "mallet-finger",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "骨性槌指 (左の示指)",
+    name_en: "Bony mallet finger (left index)",
+    summary: "末節骨の背側の骨片が伸筋腱に付いたまま折れ、指先の関節 (DIP 関節) が曲がったまま伸ばせない。ほかの指を隠し、左の示指を親指の側から見た図。",
+    points: [
+      "指先に縦の力が加わったり、伸ばした指先が急に曲げられたりして起こる。年間 10 万人あたり約 10 件という報告がある",
+      "伸筋腱だけが切れる型と、骨片が付く型 (骨性槌指) がある。骨性は薬指と小指に多い",
+      "多くは手術をせず、DIP 関節だけを伸ばした位置で 6〜8 週固定する。途中で一度でも曲げると、固定をやり直す",
+      "骨片が関節面の 1/3 を超えるときや、末節骨が掌側へずれた (亜脱臼) ときは手術を考える",
+      "放置すると、第2関節が反って指先が曲がる変形 (スワンネック変形) や関節症の原因になる",
+    ],
+    groups: GROUPS,
+    focus: MALLET_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: MALLET,
+    after: malletBroken,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨片の大きさ (関節面の約 4 割) と骨折線の向き", "指先が曲がる角度 (32°)、骨片のずれ (1.8 mm)、末節骨の掌側へのずれ (1 mm)", "骨性槌指に多いのは薬指と小指だが、見やすい示指で示している", "伸筋腱の幅と厚さ。側索や屈筋腱は描いていない"],
+    en: {
+      name: "Bony mallet finger (left index)",
+      summary: "A dorsal fragment of the distal phalanx breaks off with the extensor tendon attached, and the fingertip joint (DIP joint) stays bent and cannot be straightened. The other fingers are hidden, and the left index finger is seen from the thumb side.",
+      points: [
+        "Caused by a force along the finger or by sudden bending of an extended fingertip. One report gives about 10 cases per 100,000 people each year",
+        "Either the tendon alone ruptures or a bone fragment comes off with it (bony mallet finger). The bony type is most common in the ring and little fingers",
+        "Most are treated without surgery: the DIP joint alone is held straight for 6–8 weeks. If it bends even once, the period starts again",
+        "Surgery is considered when the fragment involves more than one third of the joint surface or the distal phalanx has slipped to the palm side (subluxation)",
+        "Untreated, it can lead to swan neck deformity (middle joint hyperextended, fingertip bent) and osteoarthritis",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fractured",
+      assumptions: ["The size of the fragment (about 40% of the joint surface) and the direction of the fracture line", "The bend of the fingertip (32°), displacement of the fragment (1.8 mm) and palmar shift of the distal phalanx (1 mm)", "The ring and little fingers are most often affected; the index finger is shown because it is easier to see", "The width and thickness of the extensor tendon. The lateral bands and flexor tendons are not drawn"],
+    },
+  },
+  {
+    id: "mallet-finger-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "骨性槌指の鋼線固定 (石黒法、左の示指)",
+    name_en: "Extension block pinning of a mallet fracture (left index)",
+    summary: "骨片のすぐ手前に鋼線を立てて支えにし、指先を伸ばして骨片を合わせ、もう 1 本の鋼線で関節を留める。皮膚を開かずに行う。左の示指を親指の側から見た図。",
+    points: [
+      "骨片が関節面の 1/3 を超えるときや、亜脱臼があるときに考える。ただし、大きな骨片でも手術をせずに治せたという報告もある",
+      "DIP 関節をいっぱいに曲げ、骨片のすぐ近位から中節骨の頭へ、約 45° で 1 本目の鋼線を入れる",
+      "指先を伸ばすと、鋼線に止められた骨片に末節骨が合わさる",
+      "指先から関節を貫く 2 本目の鋼線で、伸ばした位置を保つ。鋼線の太さは 0.9〜1.5 mm の報告がある",
+      "小さなフック型プレートと比べた研究では、関節の動きと成績に差がなかった",
+    ],
+    groups: GROUPS,
+    focus: MALLET_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: malletBroken,
+    after: { ...MALLET, fractures: malletFracture("L", { flexion: -9 }), implants: [{ kind: "malletBlockWire", side: "L" }, { kind: "malletJointWire", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, fractures: malletFracture("L", { flexion: 60, gap: 0.8 }), implants: after.implants!.slice(0, 1) },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["指先を曲げ、骨片のすぐ近位に 1 本目の鋼線を入れる", "指先を伸ばし、鋼線に止められた骨片と合わせる", "2 本目の鋼線で DIP 関節を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "鋼線の深さと外に出る長さ (実際は皮膚の外で短く切る)。太さは 0.9 mm で描いた", "手術中に曲げる角度 (60°) と骨片の動き", "皮膚と爪は描いていない"],
+    en: {
+      name: "Extension block pinning of a mallet fracture (left index)",
+      summary: "A wire placed just behind the fragment acts as a stop, the fingertip is extended to bring the fracture together, and a second wire holds the joint. The skin is not opened. The left index finger is seen from the thumb side (Ishiguro technique).",
+      points: [
+        "Considered when the fragment involves more than one third of the joint surface or the joint is subluxated, although large fragments have also been treated successfully without surgery",
+        "The DIP joint is bent fully, and the first wire is passed just proximal to the fragment into the head of the middle phalanx at about 45°",
+        "As the fingertip is extended, the distal phalanx meets the fragment held by the wire",
+        "A second wire from the fingertip across the joint keeps it straight. Wires of 0.9–1.5 mm have been reported",
+        "A comparison with a small hook plate found no difference in joint motion or outcome scores",
+      ],
+      steps: ["Bend the fingertip and pass the first wire just proximal to the fragment", "Extend the fingertip to meet the fragment held by the wire", "Fix the DIP joint with the second wire"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The depth of the wires and the length left outside (they are cut short outside the skin). They are drawn 0.9 mm thick", "The bend during surgery (60°) and the movement of the fragment", "Skin and nail are not drawn"],
     },
   },
 ];

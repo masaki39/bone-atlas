@@ -15,12 +15,12 @@ SLIP = ((1, 0.28, 5.2, 0.7), (1, 0.41, 4.5, 1.3), (1, 0.56, 3.0, 3.0), (1, 0.74,
 PULLEYS = {"A1": 9.7, "A2": 15.7, "A3": 3.3, "A4": 7.3}
 
 
-def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
+def index_chain(meshes: dict[str, trimesh.Trimesh], side: str) -> list[tuple]:
+    """第2中手骨と示指の指骨 3 つの (メッシュ, 重心, 指先の向き, 橈側, 掌側, 近位の端, 長さ)"""
     k = 1.0 if side == "L" else -1.0
     parts = sorted(meshes[f"finger2_{side}"].split(only_watertight=False), key=lambda p: -p.area)[:3]  # 指骨 3 つ
-    chain = [meshes[f"metacarpal2_{side}"], *sorted(parts, key=lambda p: -p.vertices[:, 1].mean())]
     frames = []
-    for m in chain:
+    for m in [meshes[f"metacarpal2_{side}"], *sorted(parts, key=lambda p: -p.vertices[:, 1].mean())]:
         v = m.vertices
         c = v.mean(0)
         d = np.linalg.svd(v - c, full_matrices=False)[2][0]
@@ -31,15 +31,26 @@ def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
         vol *= np.sign(vol[2])
         y = (v - c) @ d
         frames.append((m, c, d, rad, vol, y.min(), np.ptp(y)))
+    return frames
+
+
+def on_phalanx(frame: tuple, t: float, h: float, x: float = 0.0, volar: bool = True) -> np.ndarray:
+    """長軸に沿った割合 t の、掌側 (volar でなければ背側) の骨の面から h mm、橈側へ x mm の点"""
+    m, c, d, rad, vol, y0, size = frame
+    face = vol if volar else -vol
+    o = c + d * (y0 + t * size)
+    w = (m.section(d, o).vertices - c) @ rad
+    o = o + rad * (w.min() + w.max()) / 2
+    top = max(((q - o) @ face).max() for q in (m.ray.intersects_location([o + rad * s + face * 40], [-face])[0] for s in (-2, 0, 2)) if len(q))
+    return o + rad * x + face * (top + h)
+
+
+def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
+    frames = index_chain(meshes, side)
     names = [f"metacarpal2_{side}"] + [f"finger2_{side}"] * 3
 
     def at(b: int, t: float, h: float, x: float = 0.0) -> np.ndarray:
-        m, c, d, rad, vol, y0, size = frames[b]
-        o = c + d * (y0 + t * size)
-        w = (m.section(d, o).vertices - c) @ rad
-        o = o + rad * (w.min() + w.max()) / 2
-        top = max(((q - o) @ vol).max() for q in (m.ray.intersects_location([o + rad * s + vol * 40], [-vol])[0] for s in (-2, 0, 2)) if len(q))
-        return o + rad * x + vol * (top + h)
+        return on_phalanx(frames[b], t, h, x)
 
     def front(b: str) -> np.ndarray:
         """手根骨の掌側の面のまん中"""
