@@ -698,6 +698,41 @@ export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
   return [{ bone: `ulna_${side}`, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [(Math.asin(back / lever) * 180) / Math.PI, 0, 0] }] }];
 }
 
+// ------------------------------------------------------------ 片方の骨の骨折と、もう片方の脱臼
+
+const ULNA_PROXIMAL: CutPlane = { n: [0, 0.94, -0.34], k: 0 };
+const RADIUS_DISTAL: CutPlane = { n: [0.2, 0.94, 0.28], k: 0 };
+const through = (p: CutPlane, c: Vec3): CutPlane => ({ n: p.n, k: dot(p.n, c) });
+/** 骨折の中心 (前腕の局所座標。pipeline/forearm_dislocation.py の LEVEL の高さ) */
+const ULNA_CENTER: Vec3 = [-17, 112, -10];
+const RADIUS_CENTER: Vec3 = [0, 24, -2];
+
+/**
+ * モンテジア骨折 (Bado I 型)。尺骨の近位が前に凸に折れ、橈骨頭が前へ外れる。遠位の骨片は橈骨・手と一緒に動く。
+ * amount: 0 で整復位、1 で受傷後。動く量は推定。
+ */
+export function monteggiaFracture(side: Side, amount = 1): FractureSpec[] {
+  const t = amount;
+  const distal: FragmentSpec = { planes: [], pivot: ULNA_CENTER, rotate: [14 * t, 0, 0], shift: [2 * t, 7 * t, 9 * t] };
+  return [
+    { bone: `ulna_${side}`, fragments: [{ planes: [through(ULNA_PROXIMAL, ULNA_CENTER)] }, distal] },
+    ...["radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `ulna_${side}`, fragments: [distal] })),
+  ];
+}
+
+/**
+ * ガレアッツィ骨折。橈骨が遠位寄りで折れて短縮し、遠位の骨片と手が掌側へずれる。残った尺骨の頭が背側へ外れる。
+ * amount: 0 で整復位、1 で受傷後。動く量は推定。
+ */
+export function galeazziFracture(side: Side, amount = 1): FractureSpec[] {
+  const t = amount;
+  const distal: FragmentSpec = { planes: [], pivot: RADIUS_CENTER, rotate: [-10 * t, 0, -5 * t], shift: [-3 * t, 10 * t, 7 * t] };
+  return [
+    { bone: `radius_${side}`, fragments: [{ planes: [through(RADIUS_DISTAL, RADIUS_CENTER)] }, distal] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
+  ];
+}
+
 // ------------------------------------------------------------ 橈骨頭
 
 /** 前外側の骨片 (関節面の約 4 割) の面と、橈骨頭の下の縁の高さ (橈骨頭の座標。推定) */

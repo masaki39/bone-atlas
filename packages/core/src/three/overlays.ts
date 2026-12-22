@@ -326,6 +326,24 @@ export function addKleinOverlay(viewer: AtlasViewer, side: Side): () => void {
   };
 }
 
+/** 橈骨頸部の軸を上へ延ばした線 (正常なら上腕骨小頭の中心を通る) と、小頭の中心。骨の外側に描く。 */
+export function addRadiocapitellarOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const out = (p: Vec3): Vec3 => add(p, [side === "L" ? 26 : -26, 0, 0]);
+  const at = (g: PointLookup, d: number): Vec3 => {
+    const [head, neck] = [g(`radial_head_center_${side}`), g(`radial_neck_axis_${side}`)];
+    return out(add(head, scale(normalize(sub(head, neck)), d)));
+  };
+  const center = (g: PointLookup): Vec3 => out(g(`capitellum_center_${side}`));
+  viewer.addOverlay("radiocapitellar", (g) => [at(g, -60), at(g, 32)], { color: 0x40c4ff });
+  viewer.addOverlay("capitellum", (g) => Array.from({ length: 25 }, (_, i) => add(center(g), [0, 3 * Math.sin((i * Math.PI) / 12), 3 * Math.cos((i * Math.PI) / 12)])), { color: 0xffd666, width: 4 });
+  viewer.addLabel("Radiocapitellar", (g) => add(at(g, 32), [0, 4, 26]), () => (viewer.locale === "ja" ? "橈骨頸部の軸" : "Radial neck axis"), undefined, (g) => at(g, 32));
+  viewer.addLabel("Capitellum", (g) => add(center(g), [0, 4, -34]), () => (viewer.locale === "ja" ? "小頭の中心" : "Capitellum center"), undefined, center);
+  return () => {
+    for (const x of ["radiocapitellar", "capitellum"]) viewer.removeOverlay(x);
+    for (const x of ["Radiocapitellar", "Capitellum"]) viewer.removeLabel(x);
+  };
+}
+
 /** ラグスクリューの先端から骨頭の頂点まで (TAD)。 */
 export function addTipApexOverlays(viewer: AtlasViewer, side: Side): () => void {
   const [tip, apex] = [`femoral_lag_tip_${side}`, `femoral_head_apex_${side}`];

@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -83,6 +83,11 @@ const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"]
 const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
+/** ガレアッツィ骨折 (左)。尺骨頭が背側へ外れるのが見えるように、小指の側から見る */
+const GALEAZZI: SceneSpec = { soft: none, heading: -70 };
+const GALEAZZI_FOCUS = ["galeazzi_plate1_L", "ulnar_styloid_L", "radial_styloid_L", "metacarpal3_head_L"];
+const galeazzi: SceneSpec = { ...GALEAZZI, fractures: galeazziFracture("L") };
+
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
     id: "forearm-shaft-fracture",
@@ -141,6 +146,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The surfaces chosen for the plates, their shape, and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "galeazzi-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "ガレアッツィ骨折 (左)",
+    name_en: "Galeazzi fracture (left)",
+    summary: "橈骨が遠位寄りで折れて短くなり、手と一緒に掌側へずれる。残った尺骨の頭が、手首の背側へ飛び出す (遠位橈尺関節の脱臼)。左の前腕を小指の側から見た図 (右が掌側)。",
+    points: [
+      "成人の前腕の骨折の約 7%。子どもでは約 3%",
+      "橈骨だけの骨折に見えても、手首の X 線を必ず撮る。遠位橈尺関節の開き、橈骨の短縮、尺骨頭のずれを探す",
+      "尺骨の茎状突起の骨折があると、関節が不安定なことが多い",
+      "骨折が手首に近いほど関節が不安定になりやすいとされるが、距離や短縮の量だけでは決められない",
+      "大人では、ギプスだけでは保てず、手術で橈骨を固定する。子どもは手で戻してギプスで治すことが多い",
+    ],
+    groups: GROUPS,
+    focus: GALEAZZI_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: GALEAZZI,
+    after: galeazzi,
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の高さと、骨片の動き (短縮 10 mm、掌側へのずれ、曲がり 10°)", "三角線維軟骨・関節包・骨間膜は描いていない (脱臼では傷ついている)"],
+    en: {
+      name: "Galeazzi fracture (left)",
+      summary: "The radius breaks in its distal part, shortens and shifts to the palm side with the hand. The head of the ulna is left standing out on the back of the wrist (dislocation of the distal radioulnar joint). The left forearm is seen from the little-finger side (palm on the right).",
+      points: [
+        "About 7% of forearm fractures in adults and 3% in children",
+        "Even when only the radius seems broken, the wrist is X-rayed for a widened distal radioulnar joint, a short radius or a displaced ulnar head",
+        "A fracture of the ulnar styloid often means that the joint is unstable",
+        "Fractures nearer the wrist are said to be less stable, but distance or shortening alone cannot decide it",
+        "In adults a cast cannot hold the reduction and the radius is fixed surgically. Children are often treated by closed reduction and a cast",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: ["The level of the fracture and the displacement (10 mm of shortening, the shift to the palm side and 10° of angulation)", "The triangular fibrocartilage, capsule and interosseous membrane are not drawn (they are damaged in the dislocation)"],
+    },
+  },
+  {
+    id: "galeazzi-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "ガレアッツィ骨折のプレート固定 (左)",
+    name_en: "Plating of a Galeazzi fracture (left)",
+    summary: "橈骨の長さと曲がりを戻し、掌側にプレートを当てて固定する。橈骨が正しく戻ると、尺骨頭も関節に収まる。左の前腕を小指の側から見た図 (右が掌側)。",
+    points: [
+      "先に橈骨を正しい形に戻して固定し、それから遠位橈尺関節の安定をみる",
+      "橈骨を正確に固定するだけで、関節も安定することが多い",
+      "まだ不安定なら、関節を合わせた位置で鋼線を橈骨と尺骨に通して 6 週ほど留めるか、三角線維軟骨や茎状突起を直す",
+      "関節が戻らないときは、尺側手根伸筋などの腱が挟まっていることがある。切開して取り除く",
+      "関節のずれを残すと、回外が制限され、手首の痛みが続く",
+    ],
+    groups: GROUPS,
+    focus: GALEAZZI_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: galeazzi,
+    after: { ...GALEAZZI, fractures: galeazziFracture("L", 0), ghost: ["radius_L"], implants: [{ kind: "forearmPlate", side: "L", bone: "radius", for: "galeazzi" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["橈骨の長さと曲がりを戻すと、尺骨頭も関節に収まる", "橈骨の掌側にプレートを当て、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の高さと、骨片の動き", "プレートを当てる面と形、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Plating of a Galeazzi fracture (left)",
+      summary: "The length and alignment of the radius are restored and held with a plate on its palm side. When the radius is right, the ulnar head sits back in the joint. The left forearm is seen from the little-finger side (palm on the right).",
+      points: [
+        "The radius is reduced and fixed first; then the stability of the distal radioulnar joint is tested",
+        "Accurate fixation of the radius alone is often enough to make the joint stable",
+        "If it is still unstable, a wire is passed through the ulna and radius for about 6 weeks with the joint reduced, or the triangular fibrocartilage or styloid is repaired",
+        "If the joint does not reduce, a tendon such as the extensor carpi ulnaris may be trapped and is freed through an incision",
+        "A joint left displaced limits supination and keeps the wrist painful",
+      ],
+      steps: ["Restore the length and alignment of the radius; the ulnar head returns to the joint", "Place a plate on the palm side of the radius and fix it with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the fracture and the displacement", "The surface chosen for the plate, its shape, and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
   {

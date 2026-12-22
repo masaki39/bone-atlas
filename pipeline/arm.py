@@ -91,13 +91,13 @@ def add_arm(lm, radius: trimesh.Trimesh, ulna: trimesh.Trimesh, metacarpal3: tri
         add(f"volar_peg{i}_tip", r, f"Volar plate, distal screw {i} tip", f"掌側プレートの遠位のスクリュー {i} の先端", _exit(radius, entry + d * 3, d) - d * DORSAL_GAP)
 
 
-def _shaft_plates(lm, bones: dict, T: np.ndarray, world, side: str) -> None:
+def _shaft_plates(lm, bones: dict, T: np.ndarray, world, side: str, level=SHAFT_LEVEL, face=SHAFT_SIDE, prefix={"radius": "radius_plate", "ulna": "ulna_plate"}) -> None:
     """橈骨と尺骨の骨幹のプレート。決めた範囲の向きのうち、骨の面がいちばん平らに当たる向きを選ぶ。"""
     ja = {"radius": "橈骨", "ulna": "尺骨"}
     for name, m in bones.items():
-        c = [np.vstack(m.section(plane_origin=world(0, SHAFT_LEVEL[name] + h, 0), plane_normal=T[1]).discrete) for h in SHAFT_PLATE]
+        c = [np.vstack(m.section(plane_origin=world(0, level[name] + h, 0), plane_normal=T[1]).discrete) for h in SHAFT_PLATE]
         c = [(p.min(0) + p.max(0)) / 2 for p in c]
-        mid, width = SHAFT_SIDE[name]
+        mid, width = face[name]
         best = None
         for deg in np.arange(mid - width, mid + width + 1, 5.0):
             d = T[0] * np.cos(np.radians(deg)) + T[2] * np.sin(np.radians(deg))
@@ -109,9 +109,9 @@ def _shaft_plates(lm, bones: dict, T: np.ndarray, world, side: str) -> None:
                 best = (score, deg, d)
         score, deg, d = best
         for i, o in enumerate(c, 1):
-            lm.add(f"{name}_plate{i}_{side}", f"{name}_{side}", f"{name.capitalize()} shaft plate, point {i}", f"{ja[name]}の骨幹のプレートの位置 {i}", _exit(m, o, d), facing=float(deg), flat=round(score, 2))
+            lm.add(f"{prefix[name]}{i}_{side}", f"{name}_{side}", f"{name.capitalize()} shaft plate, point {i}", f"{ja[name]}の骨幹のプレートの位置 {i}", _exit(m, o, d), facing=float(deg), flat=round(score, 2))
             if i != 4:
-                lm.add(f"{name}_plate{i}_tip_{side}", f"{name}_{side}", f"{name.capitalize()} shaft plate, screw {i} tip", f"{ja[name]}の骨幹のプレートのスクリュー {i} の先端", _exit(m, o, -d))
+                lm.add(f"{prefix[name]}{i}_tip_{side}", f"{name}_{side}", f"{name.capitalize()} shaft plate, screw {i} tip", f"{ja[name]}の骨幹のプレートのスクリュー {i} の先端", _exit(m, o, -d))
 
 
 def add_scaphoid(lm, scaphoid: trimesh.Trimesh, side: str) -> None:
