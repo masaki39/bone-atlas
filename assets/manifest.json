@@ -1804,6 +1804,99 @@
       "method": "auto"
     },
     {
+      "id": "acetabular_edge_R",
+      "bone": "hip_R",
+      "name_en": "Lateral edge of the acetabulum",
+      "name_ja": "寛骨臼の外側縁",
+      "position": [
+        -105.68,
+        25.18,
+        0.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pao_screw1_entry_R",
+      "bone": "hip_R",
+      "name_en": "Periacetabular osteotomy screw 1 entry",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 1 の刺入点",
+      "position": [
+        -142.14,
+        120.34,
+        24.21
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.3
+      }
+    },
+    {
+      "id": "pao_screw1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Periacetabular osteotomy screw 1 tip",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 1 の先端",
+      "position": [
+        -77.47,
+        34.11,
+        -5.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pao_screw2_entry_R",
+      "bone": "hip_R",
+      "name_en": "Periacetabular osteotomy screw 2 entry",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 2 の刺入点",
+      "position": [
+        -137.88,
+        129.41,
+        10.79
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.3
+      }
+    },
+    {
+      "id": "pao_screw2_tip_R",
+      "bone": "hip_R",
+      "name_en": "Periacetabular osteotomy screw 2 tip",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 2 の先端",
+      "position": [
+        -85.47,
+        34.11,
+        6.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pao_screw3_entry_R",
+      "bone": "hip_R",
+      "name_en": "Periacetabular osteotomy screw 3 entry",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 3 の刺入点",
+      "position": [
+        -142.79,
+        110.96,
+        32.77
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.5
+      }
+    },
+    {
+      "id": "pao_screw3_tip_R",
+      "bone": "hip_R",
+      "name_en": "Periacetabular osteotomy screw 3 tip",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 3 の先端",
+      "position": [
+        -77.47,
+        34.11,
+        2.03
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -2823,6 +2916,99 @@
         46.29,
         -32.27,
         -20.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acetabular_edge_L",
+      "bone": "hip_L",
+      "name_en": "Lateral edge of the acetabulum",
+      "name_ja": "寛骨臼の外側縁",
+      "position": [
+        104.72,
+        25.49,
+        -0.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pao_screw1_entry_L",
+      "bone": "hip_L",
+      "name_en": "Periacetabular osteotomy screw 1 entry",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 1 の刺入点",
+      "position": [
+        142.19,
+        120.21,
+        24.17
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.9
+      }
+    },
+    {
+      "id": "pao_screw1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Periacetabular osteotomy screw 1 tip",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 1 の先端",
+      "position": [
+        77.46,
+        33.9,
+        -6.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pao_screw2_entry_L",
+      "bone": "hip_L",
+      "name_en": "Periacetabular osteotomy screw 2 entry",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 2 の刺入点",
+      "position": [
+        137.74,
+        128.96,
+        10.71
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.8
+      }
+    },
+    {
+      "id": "pao_screw2_tip_L",
+      "bone": "hip_L",
+      "name_en": "Periacetabular osteotomy screw 2 tip",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 2 の先端",
+      "position": [
+        85.46,
+        33.9,
+        5.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pao_screw3_entry_L",
+      "bone": "hip_L",
+      "name_en": "Periacetabular osteotomy screw 3 entry",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 3 の刺入点",
+      "position": [
+        137.55,
+        114.04,
+        38.03
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.6
+      }
+    },
+    {
+      "id": "pao_screw3_tip_L",
+      "bone": "hip_L",
+      "name_en": "Periacetabular osteotomy screw 3 tip",
+      "name_ja": "寛骨臼周囲骨切り術のスクリュー 3 の先端",
+      "position": [
+        85.46,
+        33.9,
+        -2.04
       ],
       "method": "auto"
     },

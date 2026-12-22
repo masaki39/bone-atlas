@@ -369,6 +369,14 @@ export function weightBearingRatio(get: PointLookup, side: Side): number {
   return (100 * (weightBearingPoint(get, side)[0] - m[0])) / (l[0] - m[0]);
 }
 
+/** LCE 角: 骨頭の中心から、左右の骨頭を結ぶ線に垂直に上げた線と、寛骨臼の外側縁へ引いた線の角度 (度。前額面)。 */
+export function lateralCenterEdge(get: PointLookup, side: Side): number {
+  const [c, e, r, l] = [get(`femoral_head_center_${side}`), get(`acetabular_edge_${side}`), get("femoral_head_center_R"), get("femoral_head_center_L")];
+  const tilt = Math.atan2(l[1] - r[1], l[0] - r[0]);
+  const s = side === "R" ? -1 : 1;
+  return (Math.atan2(s * (e[0] - c[0]), e[1] - c[1]) + s * tilt) * (180 / Math.PI);
+}
+
 const S1 = ["S1_sup_ant", "S1_sup_post"];
 const HIPS = ["femoral_head_center_R", "femoral_head_center_L"];
 const ep = (p: string) => [`${p}_ant`, `${p}_post`];
@@ -411,6 +419,11 @@ export const MEASURES: MeasureDef[] = [
   { id: "LLD", abbr: "Leg shortening (left)", abbr_ja: "左の短縮", name_ja: "大腿骨の高さの左右差 (外側上顆。左が短いと正)", name_en: "Side difference in the height of the lateral epicondyles (positive: left shorter)", unit: "mm", requires: ["lateral_epicondyle_L", "lateral_epicondyle_R"], compute: (g) => g("lateral_epicondyle_L")[1] - g("lateral_epicondyle_R")[1] },
   neckShaft("L"),
   neckShaft("R"),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral centre–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
+    requires: [...HIPS, `acetabular_edge_${side}`],
+    compute: (g) => lateralCenterEdge(g, side), normal: "25–40°", source: "Zhang D, et al. BMC Musculoskelet Disord 2020",
+  })),
   ...legAxis("L"),
   ...legAxis("R"),
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },

@@ -94,6 +94,8 @@ export interface FractureSpec {
   bone: string;
   /** 骨片に分ける前に、骨を前額面で滑らかに曲げる (内反膝など)。from から to (u 座標) の間で曲がり、angle +: 遠位が外側へ (外反) */
   bend?: { from: number; to: number; angle: number };
+  /** 骨片に分ける前に、原点のまわりを前額面で滑らかに回す (寛骨臼形成不全など)。原点から from までは angle だけ回り、to で 0 になる。angle +: 上の点が内側へ */
+  turn?: { from: number; to: number; angle: number };
   fragments: FragmentSpec[];
   /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
   osteotomy?: boolean;
@@ -259,6 +261,7 @@ export type ImplantSpec =
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
   | { kind: "tibialNail"; side: Side } // 脛骨の髄内釘
   | { kind: "tibialLock"; side: Side; /** 1・2: 近位, 3・4: 遠位 */ index: 1 | 2 | 3 | 4 } // その横止めスクリュー
+  | { kind: "paoScrew"; side: Side; index: 1 | 2 | 3 } // 腸骨稜から寛骨臼の骨片へのスクリュー
   | { kind: "fibularPlate"; side: Side } // 腓骨遠位の外側プレートとスクリュー
   | { kind: "fibularLag"; side: Side } // 腓骨の骨折面を締めるラグスクリュー
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
@@ -277,7 +280,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL";
 
 export interface SceneSpec {
   pose?: Pose;

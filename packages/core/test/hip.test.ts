@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { fragmentAt, hipResection, limbAxes } from "../src/fracture";
+import { acetabularDysplasia, fragmentAt, hipResection, limbAxes } from "../src/fracture";
 import { blendHips, cupOpening, HIP_JOINT_SPACE, HIP_MIGRATION } from "../src/hip";
+import { lateralCenterEdge } from "../src/measures";
 import type { HipJointSpec, SoftTissueSpec } from "../src/scene";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -87,5 +88,38 @@ describe("hip scenarios", () => {
     const first = stages.findIndex((s) => s.length);
     expect(stages[first]).toEqual(["acetabularCup"]);
     stages.slice(1).forEach((s, i) => expect(s).toEqual(expect.arrayContaining(stages[i])));
+  });
+});
+
+describe("acetabular dysplasia", () => {
+  const lce = (side: "L" | "R", spec?: Parameters<typeof acetabularDysplasia>[1]) => lateralCenterEdge(posedLookup(atlas, {}, [], spec ? [acetabularDysplasia(side, spec)] : []), side);
+
+  it("lowers the LCE angle, and the osteotomy raises it by the angle of rotation, alike on both sides", () => {
+    for (const side of ["L", "R"] as const) {
+      expect(lce(side)).toBeGreaterThan(25);
+      expect(lce(side)).toBeLessThan(40);
+      const low = lce(side, { dysplasia: 20 });
+      expect(low).toBeLessThan(20);
+      expect(lce(side, { dysplasia: 20, correction: 18 }) - low).toBeCloseTo(18, 0);
+    }
+    expect(Math.abs(lce("L") - lce("R"))).toBeLessThan(3);
+  });
+
+  it("the fragment holds the joint but not the crest, the pubic tubercle, the ischium or the back of the pelvis", () => {
+    for (const side of ["L", "R"] as const) {
+      const spec = acetabularDysplasia(side, { correction: 18 });
+      const at = (id: string) => fragmentAt(spec, limbAxes(atlas, spec.bone)!, atlas.landmark(`${id}_${side}`).position);
+      expect(at("acetabular_edge")).toBe(0);
+      for (const id of ["ASIS", "PSIS", "iliac_crest_top", "pubic_tubercle", "ischial_tuberosity", "ischial_spine", "pao_screw1_entry", "pao_screw2_entry", "pao_screw3_entry"]) expect(at(id), id).toBe(1);
+    }
+  });
+
+  it("screws stay in bone and out of the joint", () => {
+    for (const side of ["L", "R"] as const) for (const i of [1, 2, 3]) {
+      const tip = atlas.landmark(`pao_screw${i}_tip_${side}`).position;
+      const center = atlas.landmark(`femoral_head_center_${side}`);
+      expect(distance(tip, center.position)).toBeGreaterThan((center.meta?.radius ?? 23) + 5);
+      expect(atlas.landmark(`pao_screw${i}_entry_${side}`).meta?.clearance).toBeGreaterThan(2);
+    }
   });
 });
