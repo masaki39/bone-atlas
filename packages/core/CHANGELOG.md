@@ -137,6 +137,7 @@
 - New scenarios `quadriceps-tendon-rupture` and `quadriceps-tendon-repair` (`jointLigaments` kind `quadricepsTendon`, implant `quadricepsSuture`, landmarks `patellar_knot_low_*`).
 - New scenarios `distal-biceps-rupture` and `distal-biceps-repair` (`jointLigaments` kind `distalBiceps`, implants `bicepsTunnel` and `bicepsButton`, landmarks `biceps*`).
 - New scenarios `thumb-ucl-tear` and `thumb-ucl-repair` (`thumbUlnarOpening`, `jointLigaments` kind `thumbUcl`, implants `thumbUclAnchor` and `thumbUclSuture`, landmarks `thumb_*`).
+- New scenarios `scapholunate-dissociation` and `scapholunate-repair` (`scapholunateDissociation`, measures `SLA-*` and `SLG-*`, `jointLigaments` kind `scapholunate`, implants `scapholunateWires`, `scapholunateAnchor` and `scapholunateSuture`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0

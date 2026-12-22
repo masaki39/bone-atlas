@@ -612,6 +612,18 @@ export function scaphoidWaistFracture(side: Side, m: { flexion?: number; gap?: n
   };
 }
 
+/**
+ * 舟状月状骨解離。舟状骨は近位極を支点に掌側へ倒れ (flexion)、月状骨は遠位の面が背側を向く (extension。どちらも度)。gap: 舟状骨が橈側へ離れる量 (mm)。
+ * 舟状骨は、橈骨と有頭骨に当たりにくいように少し背側へも動かす (推定)。
+ */
+export function scapholunateDissociation(side: Side, m: { flexion?: number; extension?: number; gap?: number } = {}): FractureSpec[] {
+  const { flexion = 0, extension = 0, gap = 0 } = m;
+  return [
+    { bone: `scaphoid_${side}`, fragments: [{ planes: [], pivot: [-14, -50, 6], rotate: [-flexion, 0, 0], shift: [gap, 0, -gap * 0.4] }] },
+    { bone: `lunate_${side}`, fragments: [{ planes: [], pivot: [-20, -53, 8], rotate: [extension, 0, 0], shift: [-extension / 30, 0, extension / 18] }] },
+  ];
+}
+
 // ------------------------------------------------------------ 第5中手骨
 
 /** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */

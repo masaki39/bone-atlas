@@ -427,6 +427,17 @@ export function distalRadius(get: PointLookup, side: Side): { inclination: numbe
   };
 }
 
+/** 舟状月状骨角: 横から見た (橈尺の向きをつぶした) 舟状骨の長軸と月状骨の軸の角度 (度)。舟状骨が掌側へ倒れるほど大きい。gap: 2 つの骨のすき間 (mm)。 */
+export function scapholunate(get: PointLookup, side: Side): { angle: number; gap: number } {
+  const f = forearmAxes(get, side);
+  const p = (id: string) => toLocal(f, get(`${id}_${side}`));
+  const volar = (bone: string) => {
+    const w = sub(p(`${bone}_axis_dist`), p(`${bone}_axis_prox`));
+    return Math.atan2(w[2], -w[1]) * RAD;
+  };
+  return { angle: volar("scaphoid") - volar("lunate"), gap: distance(p("sl_gap_scaphoid"), p("sl_gap_lunate")) };
+}
+
 /** LCE 角: 骨頭の中心から、左右の骨頭を結ぶ線に垂直に上げた線と、寛骨臼の外側縁へ引いた線の角度 (度。前額面)。 */
 export function lateralCenterEdge(get: PointLookup, side: Side): number {
   const [c, e, r, l] = [get(`femoral_head_center_${side}`), get(`acetabular_edge_${side}`), get("femoral_head_center_R"), get("femoral_head_center_L")];
@@ -483,10 +494,21 @@ const wrist = (side: Side): MeasureDef[] => {
   ];
 };
 
+const SCAPHOLUNATE = ["radial_shaft_prox", "radial_shaft_dist", "radial_shaft_lateral", "scaphoid_axis_prox", "scaphoid_axis_dist", "lunate_axis_prox", "lunate_axis_dist", "sl_gap_scaphoid", "sl_gap_lunate"];
+const carpal = (side: Side): MeasureDef[] => {
+  const base = { requires: SCAPHOLUNATE.map((x) => `${x}_${side}`) };
+  return [
+    { ...base, id: `SLA-${side}`, abbr: "SL angle", abbr_ja: "舟状月状骨角", name_ja: `舟状骨と月状骨の軸の角度 (${legSide(side).ja}、横から見て)`, name_en: `Scapholunate angle (${legSide(side).en}, seen from the side)`, unit: "°", compute: (g) => scapholunate(g, side).angle, normal: "30–60°", source: "Andersson JK. EFORT Open Rev 2017 (> 60°: abnormal)" },
+    { ...base, id: `SLG-${side}`, abbr: "SL gap", abbr_ja: "舟状月状骨のすき間", name_ja: `舟状骨と月状骨のすき間 (${legSide(side).ja})`, name_en: `Scapholunate gap (${legSide(side).en})`, unit: "mm", compute: (g) => scapholunate(g, side).gap, normal: "≤ 3 mm", source: "Andersson JK. EFORT Open Rev 2017" },
+  ];
+};
+
 export const MEASURES: MeasureDef[] = [
   { id: "LLD", abbr: "Leg shortening (left)", abbr_ja: "左の短縮", name_ja: "大腿骨の高さの左右差 (外側上顆。左が短いと正)", name_en: "Side difference in the height of the lateral epicondyles (positive: left shorter)", unit: "mm", requires: ["lateral_epicondyle_L", "lateral_epicondyle_R"], compute: (g) => g("lateral_epicondyle_L")[1] - g("lateral_epicondyle_R")[1] },
   neckShaft("L"),
   neckShaft("R"),
+  ...carpal("L"),
+  ...carpal("R"),
   ...(["L", "R"] as const).map((side): MeasureDef => ({
     id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral centre–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
     requires: [...HIPS, `acetabular_edge_${side}`],

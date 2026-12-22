@@ -437,6 +437,10 @@ export class Implants {
       case "quadricepsSuture":
       case "patellarTunnels":
       case "patellarSuture":
+      case "scapholunate":
+      case "scapholunateWires":
+      case "scapholunateAnchor":
+      case "scapholunateSuture":
       case "thumbUcl":
       case "thumbUclAnchor":
       case "thumbUclSuture":
@@ -652,11 +656,18 @@ export class Implants {
         return this.addPatellarSuture(ctx, spec.side, "patellar");
       case "quadricepsSuture":
         return this.addPatellarSuture(ctx, spec.side, "quadriceps");
+      case "scapholunate":
+        return this.addSheetLigament(ctx, "sl_ligament", ["scaphoid", "lunate"], spec.side, spec.torn ? [0.14, 0.34] : null, [0.2, 1.8]);
+      case "scapholunateWires":
+        return this.addScapholunateWires(ctx, spec.side);
+      case "scapholunateAnchor":
+      case "scapholunateSuture":
+        return this.addAnchorRepair(ctx, spec.side, "sl_anchor", "sl_ligament", ["scaphoid", 0], spec.kind === "scapholunateSuture", 2.4);
       case "thumbUcl":
         return this.addSheetLigament(ctx, "thumb_ucl", ["metacarpal1", "finger1"], spec.side, spec.torn ? [0.6, 0.84] : null, [0.2, 1.3]);
       case "thumbUclAnchor":
       case "thumbUclSuture":
-        return this.addThumbRepair(ctx, spec.side, spec.kind === "thumbUclSuture");
+        return this.addAnchorRepair(ctx, spec.side, "thumb_ucl_anchor", "thumb_ucl", ["finger1", 1], spec.kind === "thumbUclSuture");
       case "distalBiceps":
         return this.addDistalBiceps(ctx, spec.side, !!spec.torn, this.dockedBiceps.has(spec.side));
       case "bicepsTunnel":
@@ -1497,26 +1508,42 @@ export class Implants {
     this.attach(ctx, bone, at.p.toArray(), g);
   }
 
-  /** 母指の基節骨の底のアンカー (suture でなければ)。suture なら、アンカーから靱帯の途中まで通して折り返した糸と結び目 (掛け方は模式) */
-  private addThumbRepair(ctx: SceneContext, side: Side, suture: boolean): void {
-    const [entry, tip] = [`thumb_ucl_anchor_${side}`, `thumb_ucl_anchor_tip_${side}`];
-    const lines = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `thumb_ucl_${k}`, side));
+  /**
+   * 小さなアンカー (suture でなければ)。suture なら、アンカーから膜の靱帯の途中まで通して折り返した糸と結び目 (掛け方は模式)。
+   * bone の 2 つ目の値は、アンカーの側が靱帯の始まり (0) か終わり (1) か
+   */
+  private addAnchorRepair(ctx: SceneContext, side: Side, anchor: string, ligament: string, [bone, from]: [string, 0 | 1], suture: boolean, lift = 1.4): void {
+    const [entry, tip] = [`${anchor}_${side}`, `${anchor}_tip_${side}`];
+    const lines = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${ligament}_${k}`, side));
     if (!ctx.atlas.landmarks.has(entry) || !lines[0].length) return;
     const [p, end] = [v3(ctx.local(entry)), v3(ctx.local(tip))];
     const out = p.clone().sub(end).normalize();
     const g = new THREE.Group();
-    g.name = `thumb-ucl-${suture ? "suture" : "anchor"}-${side}`;
+    g.name = `${anchor.replaceAll("_", "-")}-${suture ? "suture" : "body"}-${side}`;
     g.userData.axis = out;
     if (suture) {
       const [a, b] = lines.map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
-      const on = (t: number, v: number) => a.getPoint(t).lerp(b.getPoint(t), v).addScaledVector(out, 1.4);
-      const loop = [on(0.92, 0.5), on(0.85, 0.3), on(0.6, 0.22), on(0.4, 0.3), on(0.36, 0.5), on(0.4, 0.7), on(0.6, 0.78), on(0.85, 0.7), on(0.92, 0.5)];
+      const on = (t: number, v: number) => a.getPoint(from ? 1 - t : t).lerp(b.getPoint(from ? 1 - t : t), v).addScaledVector(out, lift);
+      const loop = [on(0.08, 0.5), on(0.15, 0.3), on(0.4, 0.22), on(0.6, 0.3), on(0.64, 0.5), on(0.6, 0.7), on(0.4, 0.78), on(0.15, 0.7), on(0.08, 0.5)];
       g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.28), 8, 8), this.materials.polyethylene));
       const knot = new THREE.Mesh(new THREE.SphereGeometry(0.7, 14, 10), this.materials.polyethylene);
       knot.position.copy(loop[0]);
       g.add(knot);
     } else g.add(cylinderBetween(p, end, 0.9, this.materials.ti));
-    this.attach(ctx, `finger1_${side}`, p.toArray(), g);
+    this.attach(ctx, `${bone}_${side}`, p.toArray(), g);
+  }
+
+  /** 舟状骨から月状骨と有頭骨へ通す、太さ 1.2 mm の鋼線 */
+  private addScapholunateWires(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`sl_wire2_tip_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `scapholunate-wires-${side}`;
+    for (const i of [1, 2]) {
+      const [a, b] = [`sl_wire${i}_${side}`, `sl_wire${i}_tip_${side}`].map((id) => v3(ctx.local(id)));
+      g.userData.axis ??= a.clone().sub(b).normalize();
+      g.add(cylinderBetween(a, b, 0.6, this.materials.ti));
+    }
+    this.attach(ctx, `scaphoid_${side}`, ctx.local(`sl_wire1_${side}`), g);
   }
 
   /** 橈骨粗面の太い孔と反対側の皮質の細い孔。button なら、反対側に掛けたボタンと、腱につなぐ糸 (太さは推定) */

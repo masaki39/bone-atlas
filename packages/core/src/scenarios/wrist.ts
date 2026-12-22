@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, scaphoidWaistFracture, thumbUlnarOpening } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -30,6 +30,10 @@ const THUMB: SceneSpec = { soft: none, heading: 5 };
 const THUMB_FOCUS = ["thumb_mp_R", "thumb_axis_R", "thumb_ucl_anchor_R"];
 const THUMB_HIDDEN = [...LEFT_ARM, ...[2, 3, 4, 5].flatMap((i) => [`metacarpal${i}_R`, `finger${i}_R`])];
 const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)], jointLigaments: [{ kind: "thumbUcl", side: "R", torn: true }] };
+
+/** 舟状骨と月状骨 (左)。背側の靱帯が見えるように、手の甲の側から見る */
+const SL_FOCUS = ["sl_wire1_L", "radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", "sl_gap_lunate_L"];
+const slTorn: SceneSpec = { soft: none, fractures: scapholunateDissociation("L", { flexion: 20, extension: 15, gap: 3 }), jointLigaments: [{ kind: "scapholunate", side: "L", torn: true }] };
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -372,6 +376,98 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The width (1.8 mm), length (8 mm) and direction of the anchor and the pattern of the suture", "The width and thickness of the ligament", "The adductor aponeurosis and temporary wires across the joint are not drawn, nor is tensioning with the joint bent"],
+    },
+  },
+  {
+    id: "scapholunate-dissociation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "舟状月状骨解離 (左)",
+    name_en: "Scapholunate dissociation (left)",
+    summary: "舟状骨と月状骨をつなぐ靱帯が切れ、2 つの骨の間が開く。舟状骨は掌側へ倒れ、月状骨は背側を向く (DISI 変形)。左手を手の甲の側から見た図。",
+    points: [
+      "手根骨の並びがくずれる不安定症のなかで、もっとも多い。手を伸ばしてつき、手首が反って起こる",
+      "靱帯は掌側・中央の膜・背側の 3 つの部分からなり、背側がいちばん強い",
+      "正面の X 線像ですき間が 3 mm を超え、側面像で舟状月状骨角が 60° を超えると疑う。受傷の直後には出ないことも多く、握りこぶしの像を反対側と比べる",
+      "舟状骨の遠位を掌側から押さえて手首を動かす (Watson テスト)。けがのない人の最大 32% でも陽性になる",
+      "放っておくと、橈骨の茎状突起の側から関節症が進む (SLAC wrist)",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_ARM,
+    focus: SL_FOCUS,
+    view: "posterior",
+    measures: m("SLA-L", "SLG-L"),
+    before: { soft: none, jointLigaments: [{ kind: "scapholunate", side: "L" }] },
+    after: slTorn,
+    beforeLabel: "正常",
+    afterLabel: "解離",
+    assumptions: ["舟状骨の傾き (20°)・月状骨の傾き (15°)・離れる量 (3 mm) は図示のために決めた値", "靱帯の幅・厚さと切れる場所。背側の部分だけを描いた", "動いた舟状骨は、橈骨や大菱形骨と 1 mm ほど重なる。三角骨など、ほかの手根骨の動きは描いていない"],
+    en: {
+      name: "Scapholunate dissociation (left)",
+      summary: "The ligament between the scaphoid and lunate tears and the two bones move apart. The scaphoid tips towards the palm and the lunate turns to the back of the hand (DISI deformity). The left hand is seen from the back.",
+      points: [
+        "The commonest form of carpal instability, caused by a fall on the outstretched hand with the wrist bent back",
+        "The ligament has a volar, a membranous and a dorsal part. The dorsal part is the strongest",
+        "Suspected when the gap exceeds 3 mm on the frontal radiograph and the scapholunate angle exceeds 60° on the lateral one. These are often absent at first, so clenched-fist views of both sides are compared",
+        "The distal scaphoid is pressed from the palm while the wrist is moved (Watson test). It is positive in up to 32% of uninjured people",
+        "If untreated, arthritis spreads from the radial styloid (SLAC wrist)",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dissociated",
+      assumptions: ["The tilt of the scaphoid (20°) and lunate (15°) and the separation (3 mm) are chosen for illustration", "The width and thickness of the ligament and the site of the tear. Only the dorsal part is drawn", "The displaced scaphoid overlaps the radius and trapezium by about 1 mm. Movement of the triquetrum and other carpal bones is not drawn"],
+    },
+  },
+  {
+    id: "scapholunate-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "舟状月状骨靱帯修復術 (左)",
+    name_en: "Scapholunate ligament repair (left)",
+    summary: "倒れた舟状骨と月状骨を戻して鋼線で留め、切れた背側の靱帯をアンカーで骨に縫い付ける。左手を手の甲の側から見た図。",
+    points: [
+      "受傷から早く、靱帯の質が保たれていて、骨の並びを戻せるときに行う",
+      "靱帯の途中で切れていれば縫い合わせ、骨から剥がれていればアンカーで付ける",
+      "鋼線で舟状骨を月状骨と有頭骨に留め、靱帯が付くまで守る",
+      "背側の関節包の靱帯を重ねて補強することがある (関節包固定術)",
+      "長い経過では、すき間と角度が少しずつ戻ることがある。時間がたったものは腱を使った再建、関節症があれば部分的な固定術などを考える",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_ARM,
+    focus: SL_FOCUS,
+    view: "posterior",
+    measures: m("SLA-L", "SLG-L"),
+    before: slTorn,
+    after: {
+      soft: none,
+      ghost: ["scaphoid_L", "lunate_L", "capitate_L"],
+      jointLigaments: [{ kind: "scapholunate", side: "L" }],
+      implants: [{ kind: "scapholunateWires", side: "L" }, { kind: "scapholunateAnchor", side: "L" }, { kind: "scapholunateSuture", side: "L" }],
+    },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 1) },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 2) },
+    ],
+    stepLabels: ["舟状骨と月状骨を元の向きに戻す", "舟状骨から月状骨と有頭骨へ鋼線を通す", "舟状骨の付着部にアンカーを入れる", "靱帯に糸をかがり、骨に引き寄せて結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "鋼線の本数・太さ (1.2 mm)・向きと、アンカーの大きさ・位置", "靱帯の幅と厚さ、糸の掛け方", "背側の関節包と腱は描いていない"],
+    en: {
+      name: "Scapholunate ligament repair (left)",
+      summary: "The tilted scaphoid and lunate are put back and held with wires, and the torn dorsal ligament is sewn to the bone with an anchor. The left hand is seen from the back.",
+      points: [
+        "Done early after injury, when the ligament is of good quality and the bones can be realigned",
+        "A tear within the ligament is sewn together, and one pulled off the bone is fixed with an anchor",
+        "Wires hold the scaphoid to the lunate and capitate to protect the ligament while it heals",
+        "The dorsal capsular ligament may be laid over it as reinforcement (capsulodesis)",
+        "Over the years the gap and angle can slowly return. Late injuries are rebuilt with a tendon, and with arthritis a partial fusion or similar operation is considered",
+      ],
+      steps: ["Turn the scaphoid and lunate back", "Pass wires from the scaphoid into the lunate and capitate", "Place an anchor at the attachment on the scaphoid", "Weave the suture into the ligament, pull it to the bone and tie it"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, thickness (1.2 mm) and direction of the wires and the size and position of the anchor", "The width and thickness of the ligament and the pattern of the suture", "The dorsal capsule and tendons are not drawn"],
     },
   },
 ];

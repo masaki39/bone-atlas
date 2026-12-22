@@ -8163,6 +8163,342 @@
       "method": "auto"
     },
     {
+      "id": "scaphoid_axis_prox_R",
+      "bone": "scaphoid_R",
+      "name_en": "Long axis of the scaphoid, proximal",
+      "name_ja": "舟状骨の長軸 (近位)",
+      "position": [
+        -255.0,
+        -6.48,
+        35.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scaphoid_axis_dist_R",
+      "bone": "scaphoid_R",
+      "name_en": "Long axis of the scaphoid, distal",
+      "name_ja": "舟状骨の長軸 (遠位)",
+      "position": [
+        -271.03,
+        -6.66,
+        44.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lunate_axis_prox_R",
+      "bone": "lunate_R",
+      "name_en": "Axis of the lunate, proximal",
+      "name_ja": "月状骨の軸 (近位)",
+      "position": [
+        -244.45,
+        -3.44,
+        36.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lunate_axis_dist_R",
+      "bone": "lunate_R",
+      "name_en": "Axis of the lunate, distal",
+      "name_ja": "月状骨の軸 (遠位)",
+      "position": [
+        -246.04,
+        -14.01,
+        41.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_gap_scaphoid_R",
+      "bone": "scaphoid_R",
+      "name_en": "Scapholunate gap, scaphoid side",
+      "name_ja": "舟状月状骨間のすき間 (舟状骨側)",
+      "position": [
+        -249.43,
+        -5.24,
+        36.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_gap_lunate_R",
+      "bone": "lunate_R",
+      "name_en": "Scapholunate gap, lunate side",
+      "name_ja": "舟状月状骨間のすき間 (月状骨側)",
+      "position": [
+        -249.44,
+        -5.24,
+        36.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper1_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 1",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 1",
+      "position": [
+        -255.27,
+        -6.12,
+        33.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper2_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 2",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 2",
+      "position": [
+        -254.71,
+        -6.39,
+        32.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper3_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 3",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 3",
+      "position": [
+        -253.61,
+        -6.57,
+        32.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper4_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 4",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 4",
+      "position": [
+        -252.46,
+        -6.73,
+        32.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper5_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 5",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 5",
+      "position": [
+        -251.31,
+        -6.9,
+        32.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper6_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 6",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 6",
+      "position": [
+        -250.16,
+        -7.07,
+        32.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper7_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 7",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 7",
+      "position": [
+        -249.01,
+        -7.23,
+        32.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper8_R",
+      "bone": "lunate_R",
+      "name_en": "Dorsal scapholunate ligament, proximal border 8",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 8",
+      "position": [
+        -247.88,
+        -7.36,
+        32.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower1_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 1",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 1",
+      "position": [
+        -255.84,
+        -9.62,
+        33.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower2_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 2",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 2",
+      "position": [
+        -255.26,
+        -9.89,
+        32.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower3_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 3",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 3",
+      "position": [
+        -254.08,
+        -10.13,
+        31.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower4_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 4",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 4",
+      "position": [
+        -252.89,
+        -10.37,
+        31.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower5_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 5",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 5",
+      "position": [
+        -251.7,
+        -10.61,
+        31.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower6_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 6",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 6",
+      "position": [
+        -250.51,
+        -10.85,
+        30.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower7_R",
+      "bone": "scaphoid_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 7",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 7",
+      "position": [
+        -249.42,
+        -10.99,
+        31.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower8_R",
+      "bone": "lunate_R",
+      "name_en": "Dorsal scapholunate ligament, distal border 8",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 8",
+      "position": [
+        -248.49,
+        -10.99,
+        31.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_anchor_R",
+      "bone": "scaphoid_R",
+      "name_en": "Suture anchor, scaphoid",
+      "name_ja": "舟状骨のアンカーの刺入点",
+      "position": [
+        -255.57,
+        -7.91,
+        32.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_anchor_tip_R",
+      "bone": "scaphoid_R",
+      "name_en": "Suture anchor, tip",
+      "name_ja": "舟状骨のアンカーの先端",
+      "position": [
+        -259.3,
+        -7.69,
+        38.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire1_R",
+      "bone": "scaphoid_R",
+      "name_en": "Wire from scaphoid to lunate, outer end",
+      "name_ja": "舟状骨から月状骨への鋼線の外の端",
+      "position": [
+        -279.17,
+        -9.7,
+        38.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire1_tip_R",
+      "bone": "scaphoid_R",
+      "name_en": "Wire from scaphoid to lunate, tip",
+      "name_ja": "舟状骨から月状骨への鋼線の先端",
+      "position": [
+        -243.3,
+        -8.67,
+        40.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire2_R",
+      "bone": "scaphoid_R",
+      "name_en": "Wire from scaphoid to capitate, outer end",
+      "name_ja": "舟状骨から有頭骨への鋼線の外の端",
+      "position": [
+        -280.74,
+        -1.7,
+        47.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire2_tip_R",
+      "bone": "scaphoid_R",
+      "name_en": "Wire from scaphoid to capitate, tip",
+      "name_ja": "舟状骨から有頭骨への鋼線の先端",
+      "position": [
+        -253.66,
+        -15.98,
+        39.59
+      ],
+      "method": "auto"
+    },
+    {
       "id": "humeral_head_center_R",
       "bone": "humerus_R",
       "name_en": "Center of humeral head",
@@ -16520,6 +16856,342 @@
         305.65,
         -52.24,
         72.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scaphoid_axis_prox_L",
+      "bone": "scaphoid_L",
+      "name_en": "Long axis of the scaphoid, proximal",
+      "name_ja": "舟状骨の長軸 (近位)",
+      "position": [
+        252.67,
+        -6.72,
+        34.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scaphoid_axis_dist_L",
+      "bone": "scaphoid_L",
+      "name_en": "Long axis of the scaphoid, distal",
+      "name_ja": "舟状骨の長軸 (遠位)",
+      "position": [
+        269.03,
+        -7.83,
+        42.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lunate_axis_prox_L",
+      "bone": "lunate_L",
+      "name_en": "Axis of the lunate, proximal",
+      "name_ja": "月状骨の軸 (近位)",
+      "position": [
+        245.24,
+        -3.58,
+        38.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lunate_axis_dist_L",
+      "bone": "lunate_L",
+      "name_en": "Axis of the lunate, distal",
+      "name_ja": "月状骨の軸 (遠位)",
+      "position": [
+        247.02,
+        -14.72,
+        42.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_gap_scaphoid_L",
+      "bone": "scaphoid_L",
+      "name_en": "Scapholunate gap, scaphoid side",
+      "name_ja": "舟状月状骨間のすき間 (舟状骨側)",
+      "position": [
+        249.57,
+        -5.65,
+        36.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_gap_lunate_L",
+      "bone": "lunate_L",
+      "name_en": "Scapholunate gap, lunate side",
+      "name_ja": "舟状月状骨間のすき間 (月状骨側)",
+      "position": [
+        249.29,
+        -5.76,
+        36.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper1_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 1",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 1",
+      "position": [
+        255.2,
+        -5.75,
+        33.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper2_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 2",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 2",
+      "position": [
+        254.63,
+        -6.02,
+        32.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper3_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 3",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 3",
+      "position": [
+        253.52,
+        -6.2,
+        32.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper4_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 4",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 4",
+      "position": [
+        252.37,
+        -6.38,
+        32.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper5_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 5",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 5",
+      "position": [
+        251.22,
+        -6.54,
+        32.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper6_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 6",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 6",
+      "position": [
+        250.07,
+        -6.71,
+        32.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper7_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 7",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 7",
+      "position": [
+        248.92,
+        -6.87,
+        32.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_upper8_L",
+      "bone": "lunate_L",
+      "name_en": "Dorsal scapholunate ligament, proximal border 8",
+      "name_ja": "舟状月状骨靱帯 (背側) の近位縁 8",
+      "position": [
+        247.81,
+        -7.0,
+        32.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower1_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 1",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 1",
+      "position": [
+        255.78,
+        -9.31,
+        32.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower2_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 2",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 2",
+      "position": [
+        254.73,
+        -9.57,
+        32.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower3_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 3",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 3",
+      "position": [
+        253.62,
+        -9.82,
+        31.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower4_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 4",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 4",
+      "position": [
+        252.5,
+        -10.06,
+        31.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower5_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 5",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 5",
+      "position": [
+        251.38,
+        -10.31,
+        31.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower6_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 6",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 6",
+      "position": [
+        250.26,
+        -10.55,
+        30.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower7_L",
+      "bone": "scaphoid_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 7",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 7",
+      "position": [
+        249.21,
+        -10.7,
+        31.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_ligament_lower8_L",
+      "bone": "lunate_L",
+      "name_en": "Dorsal scapholunate ligament, distal border 8",
+      "name_ja": "舟状月状骨靱帯 (背側) の遠位縁 8",
+      "position": [
+        248.4,
+        -10.67,
+        31.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_anchor_L",
+      "bone": "scaphoid_L",
+      "name_en": "Suture anchor, scaphoid",
+      "name_ja": "舟状骨のアンカーの刺入点",
+      "position": [
+        255.5,
+        -7.58,
+        32.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_anchor_tip_L",
+      "bone": "scaphoid_L",
+      "name_en": "Suture anchor, tip",
+      "name_ja": "舟状骨のアンカーの先端",
+      "position": [
+        259.38,
+        -7.36,
+        38.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire1_L",
+      "bone": "scaphoid_L",
+      "name_en": "Wire from scaphoid to lunate, outer end",
+      "name_ja": "舟状骨から月状骨への鋼線の外の端",
+      "position": [
+        278.8,
+        -9.39,
+        38.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire1_tip_L",
+      "bone": "scaphoid_L",
+      "name_en": "Wire from scaphoid to lunate, tip",
+      "name_ja": "舟状骨から月状骨への鋼線の先端",
+      "position": [
+        243.42,
+        -8.27,
+        41.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire2_L",
+      "bone": "scaphoid_L",
+      "name_en": "Wire from scaphoid to capitate, outer end",
+      "name_ja": "舟状骨から有頭骨への鋼線の外の端",
+      "position": [
+        280.51,
+        -1.66,
+        46.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "sl_wire2_tip_L",
+      "bone": "scaphoid_L",
+      "name_en": "Wire from scaphoid to capitate, tip",
+      "name_ja": "舟状骨から有頭骨への鋼線の先端",
+      "position": [
+        253.73,
+        -15.61,
+        39.67
       ],
       "method": "auto"
     },
