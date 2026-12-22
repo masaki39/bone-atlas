@@ -439,7 +439,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["OPLL behind the body is removed or floated directly", "The trough is about as wide as the dura (16 mm) and the side walls of the body stay; the vertebral artery lies only 2–3 mm lateral to the uncinate process", "Graft dislodgement"],
     "OPLL",
     "After ACCF",
-    [STEP_ASSUMPTION_EN],
+    [STEP_ASSUMPTION_EN, "The vertebral artery comes from BodyParts3D and ends just above C6; its course varies between people"],
     ["Remove the C4/5 and C5/6 discs", "Resect the C5 body and distract", "Replace the body with a cage", "Fix the plate"],
   ),
   "laminoplasty-open-door": t(

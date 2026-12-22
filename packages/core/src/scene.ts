@@ -216,6 +216,8 @@ export interface SoftTissueSpec {
   roots?: RootSpec[];
   /** 骨のまわりの構造 (既定では描かない) */
   structures?: StructureId[];
+  /** 名前を付ける高さ (椎骨の ID)。省くと構造ごとの既定の高さ */
+  structureLabelAt?: string;
   opll?: OpllSpec;
   /** 脊柱管の後方に縦に広がる硬膜外の血腫・膿瘍 */
   epidural?: EpiduralSpec;

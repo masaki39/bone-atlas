@@ -76,4 +76,26 @@ describe("cervical pedicle screws and the vertebral artery", () => {
     expect(screw.medialShift).toBeLessThan(0);
     expect(gap("L", screw.medialShift)).toBeLessThan(1.75);
   });
+
+  it("C1 lateral mass and C2 pedicle screws of the C1–C2 fusion stay at least 5 mm from the artery (axis to vessel)", () => {
+    for (const side of ["L", "R"] as const) {
+      const artery = geometry(`vertebral_artery_${side}`);
+      for (const [a, b] of [[`C2_screw_entry_${side}`, `C2_screw_tip_${side}`], [`C1_lateral_mass_${side}`, `C1_lms_tip_${side}`]]) {
+        const [e, t] = [a, b].map((id) => atlas.landmark(id).position);
+        const d = Math.min(...Array.from({ length: 31 }, (_, i) => distanceToSurface(artery, e.map((x, j) => x + ((t[j] - x) * i) / 30) as Vec3)));
+        expect(d).toBeGreaterThan(5);
+      }
+    }
+  });
+
+  it("the C5 corpectomy trough stays medial to both arteries", () => {
+    const cut = SCENARIOS.find((s) => s.id === "accf")!.after.cuts![0] as { halfWidth: number };
+    const c = atlas.landmark("C5_body_center").position;
+    for (const side of ["L", "R"] as const) {
+      const { positions: p } = geometry(`vertebral_artery_${side}`);
+      let inner = Infinity;
+      for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i + 1] - c[1]) < 4) inner = Math.min(inner, Math.abs(p[i] - c[0]));
+      expect(inner).toBeGreaterThan(cut.halfWidth + 3);
+    }
+  });
 });

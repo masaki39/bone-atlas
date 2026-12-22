@@ -18,6 +18,9 @@ const VIEWS: [ViewName, string, string][] = [
   ["inferior", "Bottom", "下"],
 ];
 
+/** 何も選んでいないとき、画面の上でクリックした所からこの距離 (mm) までのランドマークを選ぶ */
+const SELECT_RANGE = 20;
+
 export default function EditorPage() {
   const comments = useComments();
   const [viewer, setViewer] = useState<AtlasViewer | null>(null);
@@ -49,7 +52,8 @@ export default function EditorPage() {
     for (const id of viewer.bones.keys()) viewer.setBoneVisible(id, groupBones.includes(id));
     viewer.hideLandmarks();
     const others = landmarks.filter((l) => l.id !== selected).map((l) => l.id);
-    viewer.showLandmarks(others, { label: "id", size: 1.8, color: 0xff7875 });
+    // 名前まで出すと骨が隠れるので、選んだものだけにする
+    viewer.showLandmarks(others, { label: false, size: 2.4, color: 0xff7875 });
     if (selected) viewer.showLandmarks([selected], { label: locale, size: 3.2, color: 0xfadb14 });
   }, [viewer, atlas, groupBones, landmarks, selected, pending, locale]);
 
@@ -66,9 +70,22 @@ export default function EditorPage() {
     const d = down.current;
     down.current = null;
     if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) return; // ドラッグ (回転) は無視
-    if (!viewer || !atlas || !selected) return;
+    if (!viewer || !atlas) return;
     const hit = viewer.pick(e.clientX, e.clientY);
     if (!hit) return;
+    if (!selected) {
+      // 点は骨の中にもあるので、奥行きは数えない (この画面では骨を動かさないので、骨の座標がそのまま画面の座標)
+      const sight = viewer.camera.position.toArray().map((c, i) => hit.world[i] - c);
+      const far = Math.hypot(...sight);
+      const distance = (id: string) => {
+        const d = (pending[id]?.position ?? atlas.landmark(id).position).map((c, i) => c - hit.local[i]);
+        const depth = d.reduce((n, c, i) => n + (c * sight[i]) / far, 0);
+        return Math.sqrt(Math.max(0, d.reduce((n, c) => n + c * c, 0) - depth * depth));
+      };
+      const near = landmarks.filter((l) => l.bone === hit.bone).map((l) => ({ id: l.id, d: distance(l.id) })).sort((a, b) => a.d - b.d)[0];
+      if (near && near.d <= SELECT_RANGE) setSelected(near.id);
+      return;
+    }
     const lm = atlas.landmark(selected);
     if (hit.bone !== lm.bone) {
       setMessage(t(`${selected} is on ${lm.bone} (you clicked ${hit.bone})`, `${selected} は ${lm.bone} 上のランドマークです (クリックしたのは ${hit.bone})`));
@@ -129,7 +146,7 @@ export default function EditorPage() {
 
         <h3>{t("How to", "使い方")}</h3>
         <p className="muted" style={{ margin: 0 }}>
-          {t("Pick a landmark in the list, then click the bone surface to move it. Drag to rotate, scroll to zoom.", "一覧でランドマークを選び、骨の表面をクリックすると移動します。ドラッグで回転、ホイールで拡大。")}
+          {t("Click or tap near a dot, or use the list, to pick a landmark. Then click the bone surface to move it. Choose it again in the list to let go. Drag to rotate; scroll or pinch to zoom.", "点の近くをクリック (タップ) するか、一覧からランドマークを選びます。続けて骨の表面をクリックすると、そこへ移動します。一覧でもう一度選ぶと解除します。ドラッグで回転、ホイールか 2 本指で拡大。")}
         </p>
         <div className="row" style={{ margin: "8px 0" }}>
           <button className={pendingCount ? "active" : ""} disabled={!pendingCount} onClick={save}>{t("Save", "保存")} ({pendingCount})</button>
@@ -143,7 +160,7 @@ export default function EditorPage() {
         <h3>{t("Landmarks", "ランドマーク")} ({landmarks.length})</h3>
         <ul className="lm-list">
           {landmarks.map((l) => (
-            <li key={l.id} className={selected === l.id ? "selected" : ""} onClick={() => setSelected(l.id)}>
+            <li key={l.id} className={selected === l.id ? "selected" : ""} onClick={() => setSelected(selected === l.id ? null : l.id)}>
               <span>{locale === "ja" ? l.name_ja : l.name_en} <span className="tag">{l.id}</span></span>
               <span className="tag">{pending[l.id] ? t("unsaved", "未保存") : manual.has(l.id) ? t("manual", "手動") : t("auto", "自動")}</span>
             </li>

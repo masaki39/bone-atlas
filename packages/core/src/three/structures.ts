@@ -42,12 +42,16 @@ export function levelWeights(levels: number[], y: number): [index: number, weigh
   return [[levels.length - 1, 1]];
 }
 
+/** 高さの代表点。C1 には椎体がないので外側塊の点を使う */
+const centerOf = (bone: string) => (bone === "sacrum" ? "S1_sup_ant" : bone === "C1" ? "C1_lateral_mass_L" : `${bone}_body_center`);
+
 /** 大腰筋・大血管・椎骨動脈。はじめて使うときに読み込み、姿勢に合わせて椎体と一緒に動かす。 */
 export class Structures {
   readonly group = new THREE.Group();
   private readonly items = new Map<StructureId, Item>();
   private readonly loading = new Set<StructureId>();
   private shown: StructureId[] = [];
+  private labelLevel?: string;
   private key = "";
 
   constructor(
@@ -58,14 +62,21 @@ export class Structures {
     this.group.name = "structures";
   }
 
-  show(ids: StructureId[], locale: Locale): void {
+  /** labelLevel: 名前を付ける高さの椎骨。省くと構造ごとの既定 */
+  show(ids: StructureId[], locale: Locale, labelLevel?: string): void {
     this.shown = ids;
+    this.labelLevel = labelLevel;
     // 左右の両方を出すときは、ラベルは左だけ
     const labelled = (id: StructureId) => !(id.endsWith("_R") && ids.includes(id.replace(/_R$/, "_L") as StructureId));
     for (const it of this.items.values()) {
       it.mesh.visible = ids.includes(it.id);
       it.label.visible = it.mesh.visible && labelled(it.id);
       it.label.element.textContent = LABEL[it.id][locale];
+      const labelAt = this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
+      if (labelAt.some((x, i) => x !== it.labelAt[i])) {
+        it.labelAt = labelAt;
+        this.key = "";
+      }
     }
     for (const id of ids) {
       if (this.items.has(id) || this.loading.has(id) || !this.atlas.structure(id)) continue;
@@ -74,7 +85,7 @@ export class Structures {
         .then((geom) => {
           if (!geom) return;
           this.add(id, geom);
-          this.show(this.shown, locale);
+          this.show(this.shown, locale, this.labelLevel);
           this.onLoad();
         })
         .catch((e) => console.error(e))
@@ -100,13 +111,18 @@ export class Structures {
     const label = new CSS2DObject(el);
     // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
     label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
-    // ラベルは、その高さでいちばん前にある点に付ける
-    const y = this.atlas.point(`${LABEL[id].at}_body_center`)[1];
-    let labelAt: Vec3 = [0, y, -Infinity];
-    for (let i = 0; i < rest.length; i += 3) if (Math.abs(rest[i + 1] - y) < 12 && rest[i + 2] > labelAt[2]) labelAt = [rest[i], rest[i + 1], rest[i + 2]];
+    const labelAt = this.frontPoint(rest, LABEL[id].at);
     this.group.add(mesh, label);
     this.items.set(id, { id, rest, mesh, label, labelAt });
     this.key = "";
+  }
+
+  /** ラベルを付ける点: その椎骨の高さでいちばん前にある点 */
+  private frontPoint(rest: Float32Array, level: string): Vec3 {
+    const y = this.atlas.point(centerOf(level))[1];
+    let at: Vec3 = [0, y, -Infinity];
+    for (let i = 0; i < rest.length; i += 3) if (Math.abs(rest[i + 1] - y) < 12 && rest[i + 2] > at[2]) at = [rest[i], rest[i + 1], rest[i + 2]];
+    return at;
   }
 
   /** 断面に面を張る対象。椎骨動脈だけ (大きな血管は管のまま切り口を見せる) */
@@ -117,8 +133,8 @@ export class Structures {
   update(ctx: SceneContext): void {
     const items = [...this.items.values()].filter((i) => i.mesh.visible);
     if (!items.length) return;
-    const bones = [...VERTEBRAE.slice(VERTEBRAE.indexOf("C2")), "sacrum"];
-    const centers = bones.map((b) => this.atlas.point(b === "sacrum" ? "S1_sup_ant" : `${b}_body_center`));
+    const bones = [...VERTEBRAE.slice(VERTEBRAE.indexOf("C1")), "sacrum"];
+    const centers = bones.map((b) => this.atlas.point(centerOf(b)));
     const inv = new THREE.Matrix4().copy(ctx.root.matrixWorld).invert();
     const mats = bones.map((b, i) => {
       const seg = ctx.segmentFor(b, centers[i]);

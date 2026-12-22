@@ -654,7 +654,7 @@ export class AtlasViewer {
       this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);
       this.root.add(this.implants.group);
     }
-    this.structures?.show(spec.soft?.structures ?? [], this.locale);
+    this.structures?.show(spec.soft?.structures ?? [], this.locale, spec.soft?.structureLabelAt);
     this.addSpacers();
     for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
     const tint = spec.tint ?? {};
