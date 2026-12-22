@@ -375,6 +375,28 @@ export function humeralNeckShaftAngle(get: PointLookup, side: Side): number {
   return angleBetween(sub(apex, head), sub(dist, prox));
 }
 
+/** Böhler 角: 側面で、前方突起と後距踵関節面の最高点を結ぶ線と、関節面と踵骨隆起の最高点を結ぶ線の角度 (度。関節面が沈むと小さくなり、負にもなる)。 */
+export function boehlerAngle(get: PointLookup, side: Side): number {
+  const [ant, facet, tub, knee, ankle] = ["calcaneal_ant_process", "calcaneal_facet", "calcaneal_tuberosity", "knee_center", "ankle_center"].map((x) => get(`${x}_${side}`));
+  const up = normalize(sub(knee, ankle));
+  const w = sub(ant, tub);
+  const fwd = normalize(sub(w, scale(up, dot(w, up))));
+  const fall = (a: Vec3, b: Vec3) => Math.atan2(dot(sub(a, b), up), Math.abs(dot(sub(a, b), fwd)));
+  return (fall(facet, ant) + fall(facet, tub)) * (180 / Math.PI);
+}
+
+/** 足を上から見た (足底に平行な面での) 角度。hva: 第 1 中足骨と母趾の基節骨、ima: 第 1・第 2 中足骨の軸 (度)。 */
+export function halluxAngles(get: PointLookup, side: Side): { hva: number; ima: number } {
+  const p = (id: string) => get(`${id}_${side}`);
+  const up = normalize(sub(p("knee_center"), p("ankle_center")));
+  const flat = (a: string, b: string) => {
+    const w = sub(p(b), p(a));
+    return sub(w, scale(up, dot(w, up)));
+  };
+  const first = flat("metatarsal1_base", "metatarsal1_head");
+  return { hva: angleBetween(first, flat("hallux_base", "hallux_neck")), ima: angleBetween(first, flat("metatarsal2_base", "metatarsal2_head")) };
+}
+
 /** 前腕の局所座標系 (l: 外側, u: 近位, a: 掌側)。橈骨の骨幹で決めるので、遠位端の骨折では動かない。 */
 export function forearmAxes(get: PointLookup, side: Side): Axes {
   const [prox, origin, lateral] = ["prox", "dist", "lateral"].map((x) => get(`radial_shaft_${x}_${side}`));
@@ -466,6 +488,19 @@ export const MEASURES: MeasureDef[] = [
     requires: ["head_center", "head_apex", "shaft_prox", "shaft_dist"].map((x) => `humeral_${x}_${side}`),
     compute: (g) => humeralNeckShaftAngle(g, side),
   })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `BA-${side}`, abbr: "Böhler angle", abbr_ja: "Böhler 角", name_ja: `踵骨の Böhler 角 (${legSide(side).ja})`, name_en: `Böhler angle of the calcaneus (${legSide(side).en})`, unit: "°",
+    requires: ["calcaneal_ant_process", "calcaneal_facet", "calcaneal_tuberosity", "knee_center", "ankle_center"].map((x) => `${x}_${side}`),
+    compute: (g) => boehlerAngle(g, side), normal: "25–40°", source: "Intra-articular Calcaneus Fractures: Current Concepts Review. Foot Ankle Orthop 2020",
+  })),
+  ...(["L", "R"] as const).flatMap((side): MeasureDef[] => {
+    const requires = ["knee_center", "ankle_center", "metatarsal1_base", "metatarsal1_head", "metatarsal2_base", "metatarsal2_head", "hallux_base", "hallux_neck"].map((x) => `${x}_${side}`);
+    const source = "Hallux Valgus. Foot Ankle Orthop 2021";
+    return [
+      { id: `HVA-${side}`, abbr: "HVA", name_ja: `外反母趾角 (${legSide(side).ja})`, name_en: `Hallux valgus angle (${legSide(side).en})`, unit: "°", requires, compute: (g) => halluxAngles(g, side).hva, normal: "< 15°", source },
+      { id: `IMA-${side}`, abbr: "IMA", name_ja: `第1・第2中足骨間角 (${legSide(side).ja})`, name_en: `First–second intermetatarsal angle (${legSide(side).en})`, unit: "°", requires, compute: (g) => halluxAngles(g, side).ima, normal: "< 9°", source },
+    ];
+  }),
   ...wrist("L"),
   ...wrist("R"),
   ...legAxis("L"),

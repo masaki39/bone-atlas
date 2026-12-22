@@ -266,6 +266,9 @@ export class Implants {
       case "malleolarScrew":
       case "lateralTibialPlate":
       case "raftScrews":
+      case "metatarsal1Plate":
+      case "calcanealPlate":
+      case "calcanealFacetScrews":
       case "scaphoidScrew":
       case "claviclePlate":
       case "humeralPlate":
@@ -386,6 +389,12 @@ export class Implants {
         return this.addLateralTibialPlate(ctx, spec.side);
       case "raftScrews":
         return this.addPegs(ctx, `tibia_${spec.side}`, "raft_screw", spec.side, 4, 1.5, "raft-screws");
+      case "metatarsal1Plate":
+        return this.addContouredPlate(ctx, { bone: `metatarsal1_${spec.side}`, prefix: "metatarsal1_plate", side: spec.side, points: 5, screws: [5, 4, 2, 1], ends: [3.5, 3.5], radius: 1.2, name: "metatarsal1-plate", posed: true }, () => ({ half: 3.2 }));
+      case "calcanealPlate":
+        return this.addContouredPlate(ctx, { bone: `calcaneus_${spec.side}`, prefix: "calcaneal_plate", side: spec.side, points: 6, screws: [1, 2, 5, 6], ends: [5, 4], radius: 1.6, name: "calcaneal-plate", lift: 2.4 }, () => ({ half: 4.5 }));
+      case "calcanealFacetScrews":
+        return this.addPegs(ctx, `calcaneus_${spec.side}`, "calcaneal_facet_screw", spec.side, 2, 1.6, "calcaneal-facet-screws");
       case "scaphoidScrew":
         return this.addHeadlessScrew(ctx, `scaphoid_${spec.side}`, "scaphoid_screw", spec.side, spec.diameter ?? 3);
       case "claviclePlate":
@@ -745,15 +754,23 @@ export class Implants {
   /** 骨の面に沿うプレート (`<prefix>1`… の点を通る帯) と、`<prefix>N_tip` へ向かうスクリュー。shape: 位置ごとの幅の半分と、幅の向きのねじれ */
   private addContouredPlate(
     ctx: SceneContext,
-    o: { bone: string; prefix: string; side: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number },
+    o: { bone: string; prefix: string; side: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean },
     shape: (q: THREE.Vector3, points: THREE.Vector3[]) => { half: number; across?: THREE.Vector3; twist?: number },
   ): void {
     const id = (i: number, tip = "") => `${o.prefix}${i}${tip}_${o.side}`;
     const all = [...Array.from({ length: o.points }, (_, i) => id(i + 1)), ...o.screws.map((i) => id(i, "_tip"))];
     if (!all.every((x) => ctx.atlas.landmarks.has(x))) return;
-    const p = all.slice(0, o.points).map((x) => v3(ctx.local(x)));
+    // 点ごとに属する骨片のいまの位置へ動かしてから、プレートを付ける骨片の座標に戻す
+    const at = (x: string): THREE.Vector3 => {
+      const q = v3(ctx.local(x));
+      if (!o.posed) return q;
+      const [seg, base] = [ctx.segmentFor(o.bone, ctx.local(x)), ctx.segmentFor(o.bone, ctx.local(id(o.screws[0])))];
+      for (const g of [seg, base]) g.updateWorldMatrix(true, false);
+      return base.worldToLocal(seg.localToWorld(q));
+    };
+    const p = all.slice(0, o.points).map(at);
     const n = p.length - 1;
-    const out = p[o.screws[0] - 1].clone().sub(v3(ctx.local(id(o.screws[0], "_tip")))).normalize();
+    const out = p[o.screws[0] - 1].clone().sub(at(id(o.screws[0], "_tip"))).normalize();
     if (o.lift) for (const q of p) q.addScaledVector(out, o.lift);
     const beyond = (a: THREE.Vector3, b: THREE.Vector3, d: number) => a.clone().add(a.clone().sub(b).setLength(d));
     const line = new THREE.CatmullRomCurve3([beyond(p[0], p[1], o.ends[0]), ...p, beyond(p[n], p[n - 1], o.ends[1])]).getSpacedPoints(56);
@@ -767,7 +784,7 @@ export class Implants {
     g.add(new THREE.Mesh(ribbon(line, out, (q) => shape(q, p).half, turn), this.materials.plate));
     for (const i of o.screws) {
       const h = p[i - 1];
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), v3(ctx.local(id(i, "_tip"))), o.radius, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), at(id(i, "_tip")), o.radius, this.materials.ti));
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), h.clone().addScaledVector(out, 2.8), o.radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, o.bone, ctx.local(id(o.screws[0])), g);

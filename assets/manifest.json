@@ -2399,6 +2399,390 @@
       "method": "auto"
     },
     {
+      "id": "calcaneal_ant_process_R",
+      "bone": "calcaneus_R",
+      "name_en": "Highest point of the anterior process of the calcaneus",
+      "name_ja": "踵骨前方突起の最高点",
+      "position": [
+        -88.75,
+        -834.14,
+        9.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_R",
+      "bone": "calcaneus_R",
+      "name_en": "Highest point of the posterior facet of the calcaneus",
+      "name_ja": "踵骨の後距踵関節面の最高点",
+      "position": [
+        -76.96,
+        -830.43,
+        -25.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_tuberosity_R",
+      "bone": "calcaneus_R",
+      "name_en": "Highest point of the calcaneal tuberosity",
+      "name_ja": "踵骨隆起の最高点",
+      "position": [
+        -54.82,
+        -841.81,
+        -46.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 1",
+      "name_ja": "踵骨プレートの位置 1",
+      "position": [
+        -70.4,
+        -852.95,
+        -49.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 1 tip",
+      "name_ja": "踵骨プレートのスクリュー 1 の先端",
+      "position": [
+        -49.14,
+        -853.37,
+        -37.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 2",
+      "name_ja": "踵骨プレートの位置 2",
+      "position": [
+        -76.7,
+        -853.11,
+        -40.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 2 tip",
+      "name_ja": "踵骨プレートのスクリュー 2 の先端",
+      "position": [
+        -54.75,
+        -853.54,
+        -27.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate3_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 3",
+      "name_ja": "踵骨プレートの位置 3",
+      "position": [
+        -84.3,
+        -851.31,
+        -29.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate4_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 4",
+      "name_ja": "踵骨プレートの位置 4",
+      "position": [
+        -90.67,
+        -849.49,
+        -18.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 5",
+      "name_ja": "踵骨プレートの位置 5",
+      "position": [
+        -95.21,
+        -847.68,
+        -8.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 5 tip",
+      "name_ja": "踵骨プレートのスクリュー 5 の先端",
+      "position": [
+        -74.27,
+        -848.09,
+        3.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 6",
+      "name_ja": "踵骨プレートの位置 6",
+      "position": [
+        -98.74,
+        -846.84,
+        -0.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 6 tip",
+      "name_ja": "踵骨プレートのスクリュー 6 の先端",
+      "position": [
+        -83.3,
+        -847.15,
+        9.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 1 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の刺入点",
+      "position": [
+        -80.0,
+        -839.32,
+        -29.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 1 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の先端",
+      "position": [
+        -60.44,
+        -840.17,
+        3.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 2 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の刺入点",
+      "position": [
+        -84.21,
+        -843.44,
+        -23.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 2 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の先端",
+      "position": [
+        -59.23,
+        -839.2,
+        2.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_base_R",
+      "bone": "metatarsal1_R",
+      "name_en": "Base of first metatarsal (axis)",
+      "name_ja": "第1中足骨の基部 (軸)",
+      "position": [
+        -85.3,
+        -846.89,
+        64.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_head_R",
+      "bone": "metatarsal1_R",
+      "name_en": "Head of first metatarsal (axis)",
+      "name_ja": "第1中足骨の骨頭 (軸)",
+      "position": [
+        -94.16,
+        -867.95,
+        104.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal2_base_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Base of second metatarsal (axis)",
+      "name_ja": "第2中足骨の基部 (軸)",
+      "position": [
+        -100.11,
+        -841.17,
+        54.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal2_head_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Head of second metatarsal (axis)",
+      "name_ja": "第2中足骨の骨頭 (軸)",
+      "position": [
+        -114.31,
+        -869.62,
+        100.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hallux_base_R",
+      "bone": "toe1_R",
+      "name_en": "Proximal phalanx of the hallux, base (axis)",
+      "name_ja": "母趾基節骨の基部 (軸)",
+      "position": [
+        -98.48,
+        -871.27,
+        114.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hallux_neck_R",
+      "bone": "toe1_R",
+      "name_en": "Proximal phalanx of the hallux, neck (axis)",
+      "name_ja": "母趾基節骨の頸部 (軸)",
+      "position": [
+        -105.34,
+        -873.01,
+        128.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate1_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, point 1",
+      "name_ja": "第1中足骨プレートの位置 1",
+      "position": [
+        -76.95,
+        -847.23,
+        69.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate1_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, screw 1 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 1 の先端",
+      "position": [
+        -93.1,
+        -849.28,
+        64.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate2_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, point 2",
+      "name_ja": "第1中足骨プレートの位置 2",
+      "position": [
+        -78.66,
+        -849.75,
+        74.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate2_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, screw 2 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 2 の先端",
+      "position": [
+        -92.95,
+        -851.57,
+        70.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate3_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, point 3",
+      "name_ja": "第1中足骨プレートの位置 3",
+      "position": [
+        -80.1,
+        -851.64,
+        80.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate4_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, point 4",
+      "name_ja": "第1中足骨プレートの位置 4",
+      "position": [
+        -81.89,
+        -854.57,
+        86.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate4_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, screw 4 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 4 の先端",
+      "position": [
+        -94.13,
+        -856.12,
+        82.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate5_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, point 5",
+      "name_ja": "第1中足骨プレートの位置 5",
+      "position": [
+        -83.36,
+        -858.15,
+        92.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate5_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First metatarsal plate, screw 5 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 5 の先端",
+      "position": [
+        -96.06,
+        -859.77,
+        88.9
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -4597,6 +4981,390 @@
         64.5,
         -777.87,
         6.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_ant_process_L",
+      "bone": "calcaneus_L",
+      "name_en": "Highest point of the anterior process of the calcaneus",
+      "name_ja": "踵骨前方突起の最高点",
+      "position": [
+        92.42,
+        -833.58,
+        6.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_L",
+      "bone": "calcaneus_L",
+      "name_en": "Highest point of the posterior facet of the calcaneus",
+      "name_ja": "踵骨の後距踵関節面の最高点",
+      "position": [
+        75.91,
+        -830.35,
+        -26.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_tuberosity_L",
+      "bone": "calcaneus_L",
+      "name_en": "Highest point of the calcaneal tuberosity",
+      "name_ja": "踵骨隆起の最高点",
+      "position": [
+        55.57,
+        -841.41,
+        -46.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 1",
+      "name_ja": "踵骨プレートの位置 1",
+      "position": [
+        69.04,
+        -852.73,
+        -51.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 1 tip",
+      "name_ja": "踵骨プレートのスクリュー 1 の先端",
+      "position": [
+        49.22,
+        -853.24,
+        -37.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 2",
+      "name_ja": "踵骨プレートの位置 2",
+      "position": [
+        75.49,
+        -852.93,
+        -42.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 2 tip",
+      "name_ja": "踵骨プレートのスクリュー 2 の先端",
+      "position": [
+        54.73,
+        -853.46,
+        -27.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate3_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 3",
+      "name_ja": "踵骨プレートの位置 3",
+      "position": [
+        83.17,
+        -851.19,
+        -30.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate4_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 4",
+      "name_ja": "踵骨プレートの位置 4",
+      "position": [
+        89.06,
+        -849.44,
+        -19.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 5",
+      "name_ja": "踵骨プレートの位置 5",
+      "position": [
+        94.09,
+        -847.67,
+        -9.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 5 tip",
+      "name_ja": "踵骨プレートのスクリュー 5 の先端",
+      "position": [
+        74.07,
+        -848.19,
+        4.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 6",
+      "name_ja": "踵骨プレートの位置 6",
+      "position": [
+        98.29,
+        -846.86,
+        -1.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 6 tip",
+      "name_ja": "踵骨プレートのスクリュー 6 の先端",
+      "position": [
+        83.27,
+        -847.25,
+        8.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 1 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の刺入点",
+      "position": [
+        78.91,
+        -839.21,
+        -30.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 1 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の先端",
+      "position": [
+        61.28,
+        -840.27,
+        4.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 2 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の刺入点",
+      "position": [
+        83.79,
+        -843.34,
+        -24.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 2 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の先端",
+      "position": [
+        59.75,
+        -839.24,
+        3.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_base_L",
+      "bone": "metatarsal1_L",
+      "name_en": "Base of first metatarsal (axis)",
+      "name_ja": "第1中足骨の基部 (軸)",
+      "position": [
+        85.09,
+        -846.79,
+        64.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_head_L",
+      "bone": "metatarsal1_L",
+      "name_en": "Head of first metatarsal (axis)",
+      "name_ja": "第1中足骨の骨頭 (軸)",
+      "position": [
+        93.99,
+        -868.01,
+        104.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal2_base_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Base of second metatarsal (axis)",
+      "name_ja": "第2中足骨の基部 (軸)",
+      "position": [
+        99.98,
+        -841.24,
+        54.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal2_head_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Head of second metatarsal (axis)",
+      "name_ja": "第2中足骨の骨頭 (軸)",
+      "position": [
+        113.99,
+        -869.72,
+        100.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hallux_base_L",
+      "bone": "toe1_L",
+      "name_en": "Proximal phalanx of the hallux, base (axis)",
+      "name_ja": "母趾基節骨の基部 (軸)",
+      "position": [
+        98.35,
+        -870.97,
+        115.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hallux_neck_L",
+      "bone": "toe1_L",
+      "name_en": "Proximal phalanx of the hallux, neck (axis)",
+      "name_ja": "母趾基節骨の頸部 (軸)",
+      "position": [
+        105.42,
+        -873.34,
+        128.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate1_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, point 1",
+      "name_ja": "第1中足骨プレートの位置 1",
+      "position": [
+        76.79,
+        -846.89,
+        69.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate1_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, screw 1 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 1 の先端",
+      "position": [
+        92.91,
+        -849.42,
+        64.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate2_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, point 2",
+      "name_ja": "第1中足骨プレートの位置 2",
+      "position": [
+        78.58,
+        -849.44,
+        74.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate2_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, screw 2 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 2 の先端",
+      "position": [
+        92.82,
+        -851.68,
+        70.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate3_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, point 3",
+      "name_ja": "第1中足骨プレートの位置 3",
+      "position": [
+        80.05,
+        -851.39,
+        80.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate4_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, point 4",
+      "name_ja": "第1中足骨プレートの位置 4",
+      "position": [
+        81.65,
+        -854.4,
+        86.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate4_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, screw 4 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 4 の先端",
+      "position": [
+        94.0,
+        -856.35,
+        82.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate5_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, point 5",
+      "name_ja": "第1中足骨プレートの位置 5",
+      "position": [
+        83.13,
+        -857.96,
+        92.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal1_plate5_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First metatarsal plate, screw 5 tip",
+      "name_ja": "第1中足骨プレートのスクリュー 5 の先端",
+      "position": [
+        95.85,
+        -859.96,
+        88.76
       ],
       "method": "auto"
     },

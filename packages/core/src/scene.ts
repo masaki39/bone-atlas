@@ -269,6 +269,9 @@ export type ImplantSpec =
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
+  | { kind: "metatarsal1Plate"; side: Side } // 第 1 中足骨の近位骨切りの内側のプレートとスクリュー
+  | { kind: "calcanealPlate"; side: Side } // 踵骨骨折の外側のプレートとスクリュー
+  | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)
   | { kind: "scaphoidScrew"; side: Side; diameter?: number } // 舟状骨骨折の、骨に埋まる頭のないスクリュー
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
@@ -290,7 +293,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL";
 
 export interface SceneSpec {
   pose?: Pose;
@@ -306,6 +309,8 @@ export interface SceneSpec {
   tint?: Record<string, string>;
   /** 半透明にする骨 (中の軟部組織・インプラントを見せる) */
   ghost?: string[];
+  /** 見せる部分の正面が、体の正面から患者の左へ向く角度 (度。足など)。前後左右の視点をこの分だけ回す */
+  heading?: number;
   /** 切除した骨を半透明の赤で残す (既定 true) */
   showResected?: boolean;
 }

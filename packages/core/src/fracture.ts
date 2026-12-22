@@ -13,7 +13,7 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)、上腕骨 (原点は骨頭の中心。正面は骨頭の後捻に合わせる)、鎖骨 (原点は骨幹の中央。l は肩峰端へ、u は上へ)。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)、上腕骨 (原点は骨頭の中心。正面は骨頭の後捻に合わせる)、鎖骨 (原点は骨幹の中央。l は肩峰端へ、u は上へ)。"heel_L" は骨ではなく、踵骨の骨折を書くための座標系 (原点は後距踵関節面の最高点、a は足の前)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
@@ -37,6 +37,14 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const w = sub(prox, head);
     const left = normalize(sub(w, scale(up, dot(w, up))));
     return { origin: head, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
+  }
+  if (name === "heel" && atlas.landmarks.has(`calcaneal_facet_${side}`)) {
+    const leg = legAxes(atlas, side as Side);
+    if (!leg) return null;
+    const [ant, facet, tub] = ["ant_process", "facet", "tuberosity"].map((x) => atlas.landmark(`calcaneal_${x}_${side}`).position);
+    const w = sub(ant, tub);
+    const fwd = normalize(sub(w, scale(leg.up, dot(w, leg.up))));
+    return { origin: facet, left: scale(cross(leg.up, fwd), side === "R" ? -1 : 1), up: leg.up, ant: fwd };
   }
   if (name === "clavicle" && atlas.landmarks.has(`clavicle_mid_${side}`)) {
     const [med, lat, mid] = ["medial_end", "lateral_end", "mid"].map((x) => atlas.landmark(`clavicle_${x}_${side}`).position);
@@ -250,7 +258,7 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
   ];
 }
 
-const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2, 3].map((i) => `cuneiform${i}`), ...[1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}`, `toe${i}`])];
+export const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2, 3].map((i) => `cuneiform${i}`), ...[1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}`, `toe${i}`])];
 
 /** 足の骨を、下腿の骨片といっしょに動かす */
 const movedFoot = (side: Side, m: FragmentSpec): FractureSpec[] => FOOT_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [m] }));
@@ -309,6 +317,72 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   return [
     { bone: `radius_${side}`, fragments: [{ planes: [DISTAL_RADIUS] }, distal] },
     ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
+  ];
+}
+
+// ------------------------------------------------------------ 踵骨
+
+/** 後距踵関節面の外側の骨片。底は関節面に平行 */
+const HEEL_FACET: CutPlane[] = [{ n: [1, 0, 0], k: -9 }, { n: [0, 0.83, 0.558], k: -7.5 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -17 }];
+/** 載距突起を含む内側の骨片 (距骨に付いて動かない) */
+const HEEL_SUSTENTACULUM: CutPlane[] = [{ n: [-1, 0, 0], k: 9 }, { n: [0, 0, 1], k: -8 }, { n: [0, 1, 0], k: -24 }];
+/** 踵骨隆起の骨片と前方の骨片を分ける面 */
+const HEEL_BODY: CutPlane = { n: [0, 0.2, -0.98], k: -20 };
+
+/**
+ * 踵骨骨折 (関節内、陥没型)。
+ * depression: 後距踵関節面が沈む量 (mm)、tilt: その前が下がる角度 (度)、lateral: 踵骨隆起が外側へずれる量、rise: 上がる量 (mm)、varus: 内反 (度)。
+ */
+export function calcanealFracture(side: Side, m: { depression?: number; tilt?: number; lateral?: number; rise?: number; varus?: number } = {}): FractureSpec {
+  return {
+    bone: `calcaneus_${side}`,
+    frame: `heel_${side}`,
+    fragments: [
+      { planes: HEEL_FACET, pivot: [0, -4, -8], rotate: [m.tilt ?? 0, 0, 0], shift: [0, -(m.depression ?? 0), 0] },
+      { planes: HEEL_SUSTENTACULUM },
+      { planes: [HEEL_BODY], pivot: [-5, -25, -10], rotate: [0, 0, -(m.varus ?? 0)], shift: [m.lateral ?? 0, m.rise ?? 0, 0] },
+      { planes: [] },
+    ],
+  };
+}
+
+// ------------------------------------------------------------ 前足部
+
+/** 第 1 中足骨 (踵の座標系): 基部、近位骨切りの中心と面、母趾の MTP 関節の中心、骨頭の内側の出っ張り */
+const MT1_BASE: Local = [-42, -12, 73];
+const MT1_CUT: Local = [-49, -20, 92];
+const MT1_OSTEOTOMY: CutPlane = { n: [-0.357, -0.448, 0.82], k: 101.9 };
+const MTP1: Local = [-62.5, -36, 122];
+const MT1_EMINENCE: CutPlane[] = [{ n: [-0.92, 0, -0.4], k: 16.6 }, { n: [0, 0, 1], k: 107 }];
+
+/**
+ * 外反母趾。adduction: 第 1 中足骨が基部を中心に内側へ開く角度、valgus: 母趾が外側へ傾く角度 (もとの向きから。度)。
+ * correction を与えると、近位で骨切りして遠位の骨片を外側へ回す (度)。eminence: 骨頭の内側の出っ張りを切除する。
+ */
+export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean } = {}): FractureSpec[] {
+  const { adduction = 0, valgus = 0, correction = 0 } = m;
+  const about = (c: Local, deg: number, p: Local): Local => {
+    const [t, l, a] = [(deg * Math.PI) / 180, p[0] - c[0], p[2] - c[2]];
+    return [c[0] + l * Math.cos(t) + a * Math.sin(t), p[1], c[2] + a * Math.cos(t) - l * Math.sin(t)];
+  };
+  const minus = (p: Local, q: Local) => p.map((v, i) => v - q[i]) as Local;
+  // 骨切りの中心は中足骨と一緒に動き、遠位はそこで戻る
+  const cut = about(MT1_BASE, -adduction, MT1_CUT);
+  const distal = { pivot: MT1_CUT, rotate: [0, correction - adduction, 0] as Local, shift: minus(cut, MT1_CUT) };
+  const joint = about(cut, correction - adduction, MTP1.map((v, i) => v + distal.shift[i]) as Local);
+  const frame = `heel_${side}`;
+  return [
+    {
+      bone: `metatarsal1_${side}`,
+      frame,
+      osteotomy: true,
+      fragments: [
+        ...(m.eminence ? [{ planes: MT1_EMINENCE, removed: true, ...distal }] : []),
+        ...(correction ? [{ planes: [MT1_OSTEOTOMY], ...distal }] : []),
+        { planes: [], pivot: MT1_BASE, rotate: [0, -adduction, 0] },
+      ],
+    },
+    { bone: `toe1_${side}`, frame, osteotomy: true, fragments: [{ planes: [], pivot: MTP1, rotate: [0, valgus, 0], shift: minus(joint, MTP1) }] },
   ];
 }
 

@@ -24,6 +24,8 @@ import {
   addNeckShaftOverlays,
   addTipApexOverlays,
   addCenterEdgeOverlays,
+  addBoehlerOverlays,
+  addHalluxOverlays,
   addHumeralNeckOverlays,
   addWristOverlays,
   addLegAxisOverlays,
@@ -880,6 +882,10 @@ export class AtlasViewer {
         return addCenterEdgeOverlays(this, "L");
       case "wristL":
         return addWristOverlays(this, "L");
+      case "halluxL":
+        return addHalluxOverlays(this, "L");
+      case "boehlerL":
+        return addBoehlerOverlays(this, "L");
       case "humeralNeckL":
         return addHumeralNeckOverlays(this, "L");
     }
@@ -1266,7 +1272,10 @@ export class AtlasViewer {
   // ---------------------------------------------------------------- カメラ
 
   setView(view: ViewName, opts: { target?: Vec3; distance?: number } = {}): void {
-    const { dir, up } = VIEWS[view];
+    const t = THREE.MathUtils.degToRad(this.currentScene.heading ?? 0);
+    // 足を上から見るときは、慣習に合わせてつま先を画面の上にする
+    const footView = view === "superior" && this.currentScene.heading !== undefined;
+    const [dir, up] = [VIEWS[view].dir, footView ? ([0, 0, 1] as Vec3) : VIEWS[view].up].map(([x, y, z]): Vec3 => [x * Math.cos(t) + z * Math.sin(t), y, z * Math.cos(t) - x * Math.sin(t)]);
     const target = opts.target ?? (this.controls.target.toArray() as Vec3);
     const dist = opts.distance ?? this.camera.position.distanceTo(this.controls.target);
     this.controls.target.set(...target);
