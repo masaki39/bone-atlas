@@ -1,4 +1,4 @@
-import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -56,6 +56,11 @@ const MPFL_FOCUS = ["mpfl_upper1_L", "patella_center_L", "lateral_epicondyle_L",
 const MPFL_HIDDEN = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
 const MPFL_HEADING = -30;
 const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [patellarDislocation("L")], jointLigaments: [{ kind: "mpfl", side: "L", torn: true }] };
+
+/** 内側側副靱帯 (左)。内側の斜め前から見る */
+const MCL_HEADING = -55;
+const MCL_FOCUS = ["mcl_upper1_L", "mcl_upper8_L", "lateral_epicondyle_L", "tibial_tuberosity_L"];
+const mclTorn: SceneSpec = { soft: none, heading: MCL_HEADING, fractures: medialKneeOpening("L", 11), jointLigaments: [{ kind: "mcl", side: "L", torn: true }] };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -752,6 +757,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The thickness of the graft (two limbs of 3.6 mm), the width (7 mm) and depth (28 mm) of the tunnel, and the position and direction of the anchors", "Bone tunnels are also used at the patella; one example is shown", "This model has a straight knee, so fixation at 30° of flexion is not shown"],
+    },
+  },
+  {
+    id: "mcl-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝の内側側副靱帯損傷 (左)",
+    name_en: "Medial collateral ligament tear (left)",
+    summary: "膝の外側から力がかかり、内側が開いて内側側副靱帯 (赤い膜) が切れる。左膝を内側の斜め前から見た図。",
+    points: [
+      "膝の靱帯の中で、もっとも多く傷つくとされる。接触や、足をついたままの切り返しで外反して起こる",
+      "浅層は、内側上顆のすぐ後ろ上から、関節面の約 6 cm 下の脛骨の内側へ張る。外反を止める主役",
+      "膝を軽く曲げて外反させ、内側の開きを調べる。3〜5 mm が I 度、6〜10 mm が II 度、10 mm を超えると III 度とする分け方がある",
+      "伸ばしたままでも開くときは、十字靱帯や後内側の関節包の損傷も疑う",
+      "単独なら、多くは装具と運動療法で治る。脛骨側で切れて鵞足の上にめくれたもの (Stener 様の損傷) や関節に挟まったものは手術を考える",
+    ],
+    groups: GROUPS,
+    focus: MCL_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, heading: MCL_HEADING, jointLigaments: [{ kind: "mcl", side: "L" }] },
+    after: mclTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["外反の角度 (11°)。III 度の開き (10 mm を超える) になるように決めた。力がかかっていなければ、ほぼ元の位置に戻る", "切れる場所と断端の形。大腿骨側で切れた例を示している", "大腿骨側の付着部は、このモデルの骨の形に合わせて置いた。通り道は骨の面から計算した", "深層・後斜靱帯・十字靱帯・半月板は描いていない"],
+    en: {
+      name: "Medial collateral ligament tear (left)",
+      summary: "A force from the outer side opens the inner side of the knee and tears the medial collateral ligament (MCL, the red sheet). The left knee is seen obliquely from the front and inner side.",
+      points: [
+        "Said to be the most often injured knee ligament. The knee is forced into valgus by contact, or by cutting on a planted foot",
+        "The superficial layer runs from just above and behind the medial epicondyle to the inner side of the tibia about 6 cm below the joint line. It is the main restraint against valgus",
+        "The opening is checked by valgus stress with the knee slightly bent. One grading takes 3–5 mm as grade I, 6–10 mm as grade II and over 10 mm as grade III",
+        "Opening with the knee straight suggests injury of the cruciate ligaments or the posteromedial capsule as well",
+        "Most isolated tears heal with a brace and exercises. Surgery is considered when the ligament has torn from the tibia and flipped over the pes anserinus (Stener-like lesion) or is trapped in the joint",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The valgus angle (11°), chosen to give a grade III opening (over 10 mm). Without load the knee returns almost to its place", "The site of the tear and the shape of the stumps. A tear near the femur is shown", "The femoral attachment is placed to suit the bone shape of this model. The path is calculated from the bone surfaces", "The deep layer, posterior oblique ligament, cruciate ligaments and menisci are not drawn"],
+    },
+  },
+  {
+    id: "mcl-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝の内側側副靱帯の再建 (左)",
+    name_en: "Medial collateral ligament reconstruction (left)",
+    summary: "開いた内側を閉じ、大腿骨と脛骨の付着部に孔を作って移植腱を張り、スクリューで留める。",
+    points: [
+      "保存療法のあとも外反の不安定が残るときや、ほかの靱帯と合わせて傷ついたときに考える",
+      "大腿骨の孔は、内側上顆の近位 3.2 mm・後方 4.8 mm の付着部に合わせる",
+      "脛骨の孔は、関節面の約 6 cm 下に作る",
+      "後斜靱帯の損傷や回旋の不安定があれば、合わせて再建する",
+      "前十字靱帯も切れた III 度の損傷で、内側も急いで手術したほうがよいかは決着していない",
+    ],
+    groups: GROUPS,
+    focus: MCL_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: mclTorn,
+    after: { soft: none, heading: MCL_HEADING, ghost: ["femur_L", "tibia_L", "fibula_L"], implants: [{ kind: "mclTunnels", side: "L" }, { kind: "mclGraft", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["開いた内側を閉じる", "大腿骨と脛骨の付着部に孔を作る", "移植腱を張り、両端をスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "移植腱の幅 (8 mm) と厚さ (3 mm)、孔の太さ (7 mm)・深さ (大腿骨 28 mm、脛骨 20 mm)・向き", "再建の方法はいくつもあり、浅層だけを 1 本で張る例を示している", "残った靱帯は描いていない。このモデルは膝を伸ばした姿勢で、膝を曲げて留める場面は描いていない"],
+    en: {
+      name: "Medial collateral ligament reconstruction (left)",
+      summary: "The open inner side is closed, and a tendon graft is stretched between tunnels at the attachments on the femur and tibia and fixed with screws.",
+      points: [
+        "Considered when valgus instability remains after non-operative treatment, or when other ligaments are injured too",
+        "The femoral tunnel is placed at the attachment, 3.2 mm proximal and 4.8 mm posterior to the medial epicondyle",
+        "The tibial tunnel is made about 6 cm below the joint line",
+        "Injury of the posterior oblique ligament or rotational instability calls for reconstruction of these restraints as well",
+        "When the anterior cruciate ligament is torn too, whether a grade III tear on the inner side benefits from early surgery is not settled",
+      ],
+      steps: ["Close the inner side of the joint", "Make tunnels at the attachments on the femur and tibia", "Stretch the graft and fix both ends with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The width (8 mm) and thickness (3 mm) of the graft, and the width (7 mm), depth (28 mm in the femur, 20 mm in the tibia) and direction of the tunnels", "There are many techniques. A single strand replacing only the superficial layer is shown", "The remaining ligament is not drawn. This model has a straight knee, so fixation with the knee bent is not shown"],
     },
   },
 ];
