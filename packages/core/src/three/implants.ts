@@ -203,6 +203,75 @@ function discClearance(ctx: SceneContext, joint: string, ds: NonNullable<ReturnT
 type HeldSpec = ImplantSpec | JointLigamentSpec;
 
 /** インプラント・進入路の矢印をまとめて作る。 */
+/** 内側半月板の縦の断裂の位置 (幅のうち外縁からの割合。pipeline/meniscus.py の SPLIT と同じ) */
+const MENISCUS_SPLIT = 0.36;
+
+interface RimPoint {
+  p: THREE.Vector3;
+  inward: THREE.Vector3;
+  w: number;
+  h: number;
+  dy: number;
+  s: number;
+  ds: number;
+  /** 外側の向き (X の符号) */
+  lateral: number;
+}
+
+/** 外縁の線の上の、番号 t (小数) の点 */
+function rimAt(rim: RimPoint[], t: number): RimPoint {
+  const i = Math.min(rim.length - 2, Math.max(0, Math.floor(t)));
+  const f = t - i;
+  const [a, b, c, d] = [rim[Math.max(0, i - 1)], rim[i], rim[i + 1], rim[Math.min(rim.length - 1, i + 2)]];
+  const mix = (g: (r: RimPoint) => number) => g(b) + (g(c) - g(b)) * f;
+  const curve = (g: (r: RimPoint) => number) => {
+    const [p, q, r, s] = [g(a), g(b), g(c), g(d)];
+    return q + 0.5 * f * (r - p + f * (2 * p - 5 * q + 4 * r - s + f * (3 * (q - r) + s - p)));
+  };
+  return {
+    p: new THREE.Vector3(curve((r) => r.p.x), curve((r) => r.p.y), curve((r) => r.p.z)),
+    inward: b.inward.clone().lerp(c.inward, f).normalize(),
+    w: mix((r) => r.w), h: mix((r) => r.h), dy: mix((r) => r.dy), s: curve((r) => r.s), ds: mix((r) => r.ds), lateral: b.lateral,
+  };
+}
+
+/** 断面の中の点。f: 外縁 0〜内縁 1、level: 下の面 0〜上の面 1 */
+function meniscusPoint(r: RimPoint, f: number, level: number, displaced = false): THREE.Vector3 {
+  // ずれた部分は、骨の高さに合わせて外側へ平行に動く
+  const moved = displaced ? Math.min(1, r.s / 4) : 0;
+  const base = r.dy * f * (1 - moved) + r.ds * moved;
+  const thick = 0.5 + (r.h - 0.5) * (1 - f) ** 1.15;
+  return r.p.clone().addScaledVector(r.inward, r.w * f).add(new THREE.Vector3(displaced ? r.s * r.lateral : 0, 0.2 + base + thick * level, 0));
+}
+
+/** 半月板の一部 (幅の f0〜f1、弧の t0〜t1) の形 */
+function meniscusWedge(rim: RimPoint[], f0: number, f1: number, t0 = 0, t1 = rim.length - 1, displaced = false): THREE.BufferGeometry {
+  const across = 6;
+  const n = Math.max(4, Math.round((t1 - t0) * 6));
+  // 断面を一周する点: 下の面を外から内へ、上の面を内から外へ
+  const ring = [...Array.from({ length: across + 1 }, (_, i) => [f0 + ((f1 - f0) * i) / across, 0]), ...Array.from({ length: across + 1 }, (_, i) => [f1 - ((f1 - f0) * i) / across, 1])];
+  const pos: number[] = [];
+  const at = Array.from({ length: n + 1 }, (_, k) => {
+    const r = rimAt(rim, t0 + ((t1 - t0) * k) / n);
+    return ring.map(([f, level]) => meniscusPoint(r, f, level, displaced));
+  });
+  const tri = (...q: THREE.Vector3[]) => q.forEach((p) => pos.push(p.x, p.y, p.z));
+  const m = ring.length;
+  for (let k = 0; k < n; k++) for (let j = 0; j < m; j++) {
+    const [a, b, c, d] = [at[k][j], at[k][(j + 1) % m], at[k + 1][j], at[k + 1][(j + 1) % m]];
+    tri(a, b, c);
+    tri(b, d, c);
+  }
+  for (const s of [at[0], at[n]]) for (let j = 0; j < across; j++) {
+    tri(s[j], s[j + 1], s[m - 1 - j]);
+    tri(s[j + 1], s[m - 2 - j], s[m - 1 - j]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  // 角 (30° より鋭い所) は立てたまま、面の中はなめらかにする
+  return toCreasedNormals(g, Math.PI / 6);
+}
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -220,6 +289,8 @@ export class Implants {
     ligament: MATERIALS.ligament(),
     muscle: MATERIALS.muscle(),
     tendon: MATERIALS.tendon(),
+    meniscus: MATERIALS.meniscus(),
+    tornMeniscus: MATERIALS.tornMeniscus(),
   };
   private readonly lineMaterials: LineMaterial[] = [];
 
@@ -300,6 +371,8 @@ export class Implants {
       case "pcl":
       case "pclTunnels":
       case "pclGraft":
+      case "menisci":
+      case "meniscusSutures":
       case "supraspinatus":
       case "cuffAnchors":
       case "cuffSutures":
@@ -481,6 +554,10 @@ export class Implants {
       case "acl":
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
+      case "menisci":
+        return this.addMenisci(ctx, spec.side, !!spec.torn);
+      case "meniscusSutures":
+        return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
         return this.addSupraspinatus(ctx, spec.side, !!spec.torn);
       case "cuffAnchors":
@@ -936,6 +1013,67 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
+  }
+
+  /** 半月板の外縁の点 (骨の局所座標) と、その点での幅・高さなど */
+  private meniscusRim(ctx: SceneContext, which: "medial" | "lateral", side: Side): RimPoint[] {
+    const out: RimPoint[] = [];
+    for (let i = 1; ctx.atlas.landmarks.has(`meniscus_${which}${i}_${side}`); i++) {
+      const id = `meniscus_${which}${i}_${side}`;
+      const { w, h, nx, nz, dy, s = 0, ds = 0 } = ctx.atlas.landmark(id).meta!;
+      out.push({ p: v3(ctx.local(id)), inward: new THREE.Vector3(nx, 0, nz), w, h, dy, s, ds, lateral: side === "L" ? 1 : -1 });
+    }
+    return out;
+  }
+
+  /** 半月板。断面は外縁が高く内縁が薄いくさび形。断裂では、外縁を残して内側の部分が顆間へずれる (形と量は推定) */
+  private addMenisci(ctx: SceneContext, side: Side, torn: boolean): void {
+    const medial = this.meniscusRim(ctx, "medial", side);
+    const lateral = this.meniscusRim(ctx, "lateral", side);
+    if (!medial.length || !lateral.length) return;
+    const g = new THREE.Group();
+    g.name = `menisci-${side}`;
+    g.add(new THREE.Mesh(meniscusWedge(lateral, 0, 1), this.materials.meniscus));
+    if (torn) {
+      // 前角と後角の側は裂けていない
+      const last = medial.length - 1;
+      g.add(new THREE.Mesh(meniscusWedge(medial, 0, MENISCUS_SPLIT), this.materials.meniscus));
+      g.add(new THREE.Mesh(meniscusWedge(medial, MENISCUS_SPLIT, 1, 0, 1.5), this.materials.meniscus));
+      g.add(new THREE.Mesh(meniscusWedge(medial, MENISCUS_SPLIT, 1, last - 2.5, last), this.materials.meniscus));
+      g.add(new THREE.Mesh(meniscusWedge(medial, MENISCUS_SPLIT, 1, 1.5, last - 2.5, true), this.materials.tornMeniscus));
+    } else {
+      g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1), this.materials.meniscus));
+    }
+    this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
+  }
+
+  /** 縦の糸: 外縁の外から半月板の上を通り、裂け目を越えて内側の部分に入る */
+  private addMeniscusSutures(ctx: SceneContext, side: Side): void {
+    const rim = this.meniscusRim(ctx, "medial", side);
+    if (!rim.length) return;
+    const g = new THREE.Group();
+    g.name = `meniscus-sutures-${side}`;
+    // 裂け目の線
+    const seam = Array.from({ length: 31 }, (_, i) => {
+      const r = rimAt(rim, 1.5 + ((rim.length - 5) * i) / 30);
+      return meniscusPoint(r, MENISCUS_SPLIT, 1).add(new THREE.Vector3(0, 0.1, 0));
+    });
+    g.add(new THREE.Mesh(buildTube(seam, seam.map(() => 0.35), 8, 1), this.materials.tornMeniscus));
+    const n = 5;
+    for (let i = 0; i < n; i++) {
+      const r = rimAt(rim, 2.1 + ((rim.length - 6.2) * i) / (n - 1));
+      const lift = new THREE.Vector3(0, 0.5, 0);
+      const pts = [
+        r.p.clone().addScaledVector(r.inward, -1).add(new THREE.Vector3(0, r.h * 0.45, 0)),
+        meniscusPoint(r, 0, 1).addScaledVector(r.inward, -0.5).add(lift),
+        meniscusPoint(r, MENISCUS_SPLIT, 1).add(lift),
+        meniscusPoint(r, 0.68, 1).add(lift),
+        meniscusPoint(r, 0.72, 0.3),
+      ];
+      g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.4), 8, 8), this.materials.polyethylene));
+    }
+    g.userData.axis = new THREE.Vector3(0, 1, 0);
+    this.attach(ctx, `tibia_${side}`, rim[0].p.toArray(), g);
   }
 
   /** 棘上筋。5 点目までが筋腹、その先が腱。断裂では腱の端が骨頭の頂上あたりまで引き込まれ、端は薄くほつれる (形は推定) */

@@ -297,6 +297,7 @@ export type ImplantSpec =
   | { kind: "distalFemoralPlate"; side: Side } // 大腿骨遠位の外側ロッキングプレート
   | { kind: "condyleScrews"; side: Side } // そのプレートの顆部のスクリュー
   | { kind: "aclTunnels"; side: Side } // 前十字靱帯の再建の骨孔 (管で示す)
+  | { kind: "meniscusSutures"; side: Side } // 内側半月板の断裂を縫い合わせる縦の糸
   | { kind: "cuffAnchors" | "cuffSutures"; side: Side } // 腱板修復術のアンカー (内側列と外側列) と、腱を押さえる糸
   | { kind: "pclTunnels" | "pclGraft"; side: Side } // 後十字靱帯の再建の骨孔と移植腱
   | { kind: "aclGraft"; side: Side } // 骨孔に通した移植腱と、大腿骨の外側のボタン、脛骨のスクリュー
@@ -326,8 +327,8 @@ export interface ArrowSpec {
 
 export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "kleinL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "coracoclavicularL" | "shoulderCenterL";
 
-/** 骨どうしをつなぐ靱帯と腱。supraspinatus: 棘上筋の筋腹と腱 (torn は大結節から外れて骨頭の上まで引き込まれた状態)、acl: 前十字靱帯 (前内側束と後外側束)、pcl: 後十字靱帯 (前外側束と後内側束)。torn: 大腿骨側で切れて、断端が下へ垂れる */
-export type JointLigamentSpec = { kind: "acl" | "pcl" | "supraspinatus"; side: Side; torn?: boolean };
+/** 骨どうしをつなぐ靱帯と腱、半月板。menisci: 内側と外側の半月板 (torn は、内側半月板の縦に裂けた部分が顆間へ外れたバケツ柄状断裂)、supraspinatus: 棘上筋の筋腹と腱 (torn は大結節から外れて骨頭の上まで引き込まれた状態)、acl: 前十字靱帯 (前内側束と後外側束)、pcl: 後十字靱帯 (前外側束と後内側束)。torn: 大腿骨側で切れて、断端が下へ垂れる */
+export type JointLigamentSpec = { kind: "acl" | "pcl" | "supraspinatus" | "menisci"; side: Side; torn?: boolean };
 
 export interface SceneSpec {
   pose?: Pose;
