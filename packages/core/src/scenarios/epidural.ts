@@ -1,4 +1,12 @@
-import { CERVICAL, LUMBAR, type ScenarioDef } from "../scenarioKit";
+import type { SceneSpec } from "../scene";
+import { CERVICAL, LUMBAR, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+
+const HEMATOMA_GHOST = ["C5", "C6", "C7", "T1", "T2", "T3"];
+const HEMATOMA: SceneSpec = {
+  soft: { epidural: { from: "C6", to: "T2", tissue: "hematoma", thickness: 6 }, cordCompression: { C6: 0.8, C7: 0.65, T1: 0.65, T2: 0.8 } },
+  ghost: HEMATOMA_GHOST,
+};
+const HEMATOMA_CUTS: SceneSpec["cuts"] = ["C6", "C7", "T1", "T2"].map((bone) => ({ bone, kind: "laminectomy" }));
 
 /** 脊柱管の後方に広がる硬膜外の血腫・膿瘍。文献の数値の出どころは docs/sources.md */
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
@@ -20,11 +28,8 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     focus: ["C5", "C6", "C7", "T1", "T2", "T3"],
     view: "left",
     measures: [],
-    before: { ghost: ["C5", "C6", "C7", "T1", "T2", "T3"] },
-    after: {
-      soft: { epidural: { from: "C6", to: "T2", tissue: "hematoma", thickness: 6 }, cordCompression: { C6: 0.8, C7: 0.65, T1: 0.65, T2: 0.8 } },
-      ghost: ["C5", "C6", "C7", "T1", "T2", "T3"],
-    },
+    before: { ghost: HEMATOMA_GHOST },
+    after: HEMATOMA,
     beforeLabel: "正常",
     afterLabel: "硬膜外血腫",
     assumptions: ["血腫の広がり (C6–T2) と厚さ (最大 6 mm)、脊髄の圧迫の強さは図示のために決めた値"],
@@ -40,6 +45,46 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Epidural hematoma",
       assumptions: ["The extent (C6–T2), thickness (6 mm at most) and degree of cord compression are chosen for illustration"],
+    },
+  },
+  {
+    id: "epidural-hematoma-evacuation",
+    category: "surgery",
+    topic: "decompression",
+    region: "cervical",
+    name_ja: "硬膜外血腫の除去 (C6–T2 椎弓切除)",
+    name_en: "Evacuation of a spinal epidural hematoma (C6–T2 laminectomy)",
+    summary: "血腫のある高さの椎弓を後ろから切除し、硬膜の後ろにたまった血腫を洗い流して取り除く。前へ押されていた脊髄が、もとの太さと位置に戻る。",
+    points: [
+      "麻痺が進む例では急いで行う。12 時間以内の除去で成績がよいとする系統的レビューがある一方、時間との関連を認めなかった報告もある",
+      "手術前の麻痺が軽いほど回復しやすい",
+      "片側の椎弓切除で除けることも多い (ある報告では片側 73%、両側 19%、椎弓間の開窓 8%)",
+      "椎弓を広く取ると、頸胸椎移行部ではあとで後弯が進むことがある。椎間関節はできるだけ残す",
+    ],
+    groups: CERVICAL,
+    focus: HEMATOMA_GHOST,
+    view: "left",
+    measures: [],
+    before: HEMATOMA,
+    after: { cuts: HEMATOMA_CUTS, ghost: HEMATOMA_GHOST, showResected: false },
+    steps: (before) => [{ ...before, cuts: HEMATOMA_CUTS, showResected: false }],
+    stepLabels: ["C6 から T2 の椎弓を切除する", "血腫を取り除き、脊髄の圧迫を解く"],
+    beforeLabel: "手術前",
+    afterLabel: "除去後",
+    assumptions: [STEP_ASSUMPTION, "血腫の広がりと厚さ、脊髄の圧迫の強さは硬膜外血腫のシナリオと同じ推定", "椎弓を切除する範囲は、血腫の広がりに合わせて決めた。術直後に脊髄が完全に戻る様子は図示のためのもの"],
+    en: {
+      name: "Evacuation of a spinal epidural hematoma (C6–T2 laminectomy)",
+      summary: "The laminae over the clot are removed from behind, and the blood lying behind the dura is washed out. The cord, which had been pushed forward, returns to its normal shape and position.",
+      points: [
+        "Progressive paralysis makes this urgent. A systematic review found better outcomes with evacuation within 12 hours, but another study found no link with timing",
+        "The milder the paralysis before surgery, the better the recovery tends to be",
+        "Removing the lamina on one side is often enough (in one series: 73% one-sided, 19% full laminectomy, 8% laminotomy)",
+        "Wide removal at the cervicothoracic junction can lead to later kyphosis, so the facet joints are spared as far as possible",
+      ],
+      steps: ["Remove the laminae from C6 to T2", "Wash out the clot and free the cord"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Evacuated",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent and thickness of the clot and the degree of cord compression are the same estimates as in the epidural hematoma scenario", "The laminae removed were chosen to match the clot. Full recovery of the cord's shape right after surgery is for illustration"],
     },
   },
   {
