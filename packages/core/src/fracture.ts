@@ -499,6 +499,26 @@ export function calcanealFracture(side: Side, m: { depression?: number; tilt?: n
   };
 }
 
+// ------------------------------------------------------------ 距骨
+
+/** 距骨頸部の骨折の面 (頸部の軸に直角) と、滑車の丸みの中心 */
+const TALAR_NECK: CutPlane = { n: [-0.12, -0.12, 0.985], k: 30.6 };
+const TALAR_DOME: Local = [-14, 5.5, 14.3];
+
+/**
+ * 距骨頸部骨折 (Hawkins II 型)。骨頭は足と一緒に動き、距骨体は足関節の中で底屈して距骨下関節がずれる。
+ * plantar: 距骨体の底屈 (度)、medial・distal・forward: 足がずれる量 (mm)。0 なら整復された状態。
+ */
+export function talarNeckFracture(side: Side, m: { plantar?: number; medial?: number; distal?: number; forward?: number } = {}): FractureSpec[] {
+  const frame = `heel_${side}`;
+  const foot: FragmentSpec = { planes: [], shift: [-(m.medial ?? 0), -(m.distal ?? 0), m.forward ?? 0] };
+  return FOOT_BONES.map((bone): FractureSpec => ({
+    bone: `${bone}_${side}`,
+    frame,
+    fragments: bone === "talus" ? [{ ...foot, planes: [TALAR_NECK] }, { planes: [], pivot: TALAR_DOME, rotate: [m.plantar ?? 0, 0, 0] }] : [foot],
+  }));
+}
+
 // ------------------------------------------------------------ 中足部
 
 /** 第2中足骨の基部の内側の角 (リスフラン靱帯が付く所) の裂離骨片 */

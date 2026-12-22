@@ -173,6 +173,8 @@
 | 分離すべり症 | L5 が 71〜95%。PI は対照より大きく、すべり率と相関 | 一致 (PI は抄録、L5 は全文)。脊柱管が広がることは一般的な知識で、未照合 | [PMC6963352](https://pmc.ncbi.nlm.nih.gov/articles/PMC6963352), [PMC4341142](https://pmc.ncbi.nlm.nih.gov/articles/PMC4341142) |
 | 頸椎後方除圧固定の適応と C5 麻痺 | 後弯・不安定性では椎弓形成術より固定。硬く強い後弯は前方。C5 麻痺は 4〜30%、回復は 71〜96% | 一致 (全文) | [PMC13879736](https://pmc.ncbi.nlm.nih.gov/articles/PMC13879736), [PMC12177111](https://pmc.ncbi.nlm.nih.gov/articles/PMC12177111) |
 | C1/2 の回旋 | 頸椎の回旋の約半分 | 一致 (全文。50% を超えるとする総説) | [PMC4111952](https://pmc.ncbi.nlm.nih.gov/articles/PMC4111952) |
+| 距骨頸部骨折 | 距骨骨折の 45〜50%。Hawkins 分類。骨壊死はもとの報告で I 型 0%・II 型 42%・III 型 91% (総説の幅は 0〜13%・20〜50%・20〜100%)。表面の 60% が軟骨。Hawkins 徴候は 6〜12 週 | 一致 (全文)。ずれの量は推定 | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161), [PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
+| 距骨頸部骨折の固定 | 2 つの切開で整復、スクリュー 2 本、内側の粉砕では外側のプレート。関節症 68% (距骨下 42%)。閉鎖骨折の手術の時期と骨壊死に関連なし | 一致 (全文。時期は 28 例の報告と総説)。スクリューの位置・太さ・長さは推定 | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161), [PMC6686493](https://pmc.ncbi.nlm.nih.gov/articles/PMC6686493) |
 
 ## 作者が確認した推定値
 

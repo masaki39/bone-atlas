@@ -3560,6 +3560,60 @@
       "method": "auto"
     },
     {
+      "id": "talar_medial_screw_entry_R",
+      "bone": "talus_R",
+      "name_en": "Medial talar neck screw entry",
+      "name_ja": "距骨頸部の内側スクリューの刺入点",
+      "position": [
+        -64.45,
+        -822.49,
+        19.6
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.1
+      }
+    },
+    {
+      "id": "talar_medial_screw_tip_R",
+      "bone": "talus_R",
+      "name_en": "Medial talar neck screw tip",
+      "name_ja": "距骨頸部の内側スクリューの先端",
+      "position": [
+        -64.39,
+        -821.7,
+        -16.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "talar_lateral_screw_entry_R",
+      "bone": "talus_R",
+      "name_en": "Lateral talar neck screw entry",
+      "name_ja": "距骨頸部の外側スクリューの刺入点",
+      "position": [
+        -84.62,
+        -824.6,
+        7.87
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.7
+      }
+    },
+    {
+      "id": "talar_lateral_screw_tip_R",
+      "bone": "talus_R",
+      "name_en": "Lateral talar neck screw tip",
+      "name_ja": "距骨頸部の外側スクリューの先端",
+      "position": [
+        -62.03,
+        -829.42,
+        -19.61
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -8554,6 +8608,60 @@
         94.01,
         -848.9,
         18.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "talar_medial_screw_entry_L",
+      "bone": "talus_L",
+      "name_en": "Medial talar neck screw entry",
+      "name_ja": "距骨頸部の内側スクリューの刺入点",
+      "position": [
+        63.97,
+        -822.46,
+        19.54
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.5
+      }
+    },
+    {
+      "id": "talar_medial_screw_tip_L",
+      "bone": "talus_L",
+      "name_en": "Medial talar neck screw tip",
+      "name_ja": "距骨頸部の内側スクリューの先端",
+      "position": [
+        61.18,
+        -826.5,
+        -20.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "talar_lateral_screw_entry_L",
+      "bone": "talus_L",
+      "name_en": "Lateral talar neck screw entry",
+      "name_ja": "距骨頸部の外側スクリューの刺入点",
+      "position": [
+        84.26,
+        -824.91,
+        5.6
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.3
+      }
+    },
+    {
+      "id": "talar_lateral_screw_tip_L",
+      "bone": "talus_L",
+      "name_en": "Lateral talar neck screw tip",
+      "name_ja": "距骨頸部の外側スクリューの先端",
+      "position": [
+        69.18,
+        -829.2,
+        -24.79
       ],
       "method": "auto"
     },

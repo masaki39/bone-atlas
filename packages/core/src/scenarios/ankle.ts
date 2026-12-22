@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lisfrancInjury } from "../fracture";
+import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lisfrancInjury, talarNeckFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -31,6 +31,13 @@ const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { 
 const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
 const TMT_PLATES: ImplantSpec[] = ([2, 3] as const).map((ray) => ({ kind: "tmtPlate", side: "L", ray }));
 const TMT_WIRES: ImplantSpec[] = ([4, 5] as const).map((ray) => ({ kind: "tmtWire", side: "L", ray }));
+
+// 距骨: 内側から見ると頸部が隠れないので、右足を患者の左から見る
+const TALUS: SceneSpec = { soft: none, heading: -32 };
+const TALUS_FOCUS = ["calcaneal_tuberosity_R", "talar_medial_screw_entry_R", "medial_malleolus_R", "ankle_center_R"];
+const TALUS_HIDDEN = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
+const talusBroken: SceneSpec = { ...TALUS, fractures: talarNeckFracture("R", { plantar: 14, medial: 3, distal: 3, forward: 1 }) };
+const TALAR_SCREWS: ImplantSpec[] = (["medial", "lateral"] as const).map((at) => ({ kind: "talarScrew", side: "R", at }));
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -272,6 +279,65 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The displacement", "The position and diameter of the screw, plates and wires are chosen to fit this model", "The first ray is taken to be stable and is left unfixed"],
+    },
+  },
+  {
+    id: "talar-neck-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "距骨頸部骨折 (右、Hawkins II 型)",
+    name_en: "Talar neck fracture (right, Hawkins II)",
+    summary: "右足を内側から見る。距骨の頸部が折れ、骨頭は足と一緒に残り、距骨体は足関節の中で底屈して距骨下関節がずれる。",
+    points: ["強い軸圧と足の背屈で起こる。交通事故や高所からの転落など、大きな力による骨折が多い", "距骨骨折の 45〜50% を占める", "Hawkins 分類: I 型はずれなし、II 型は距骨下関節、III 型は足関節も、IV 型は距舟関節も脱臼する", "距骨の表面の 60% は軟骨で覆われ、血流の入り口が限られるため、骨壊死が起こりやすい。もとの報告では I 型 0%、II 型 42%、III 型 91%", "受傷から 6〜12 週に、距骨滑車の軟骨の下に透ける帯 (Hawkins 徴候) が見えれば、血流が保たれている"],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: TALUS,
+    after: talusBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["ずれの量 (距骨体の底屈 14°、足が内側へ 3 mm・下へ 3 mm・前へ 1 mm) は図示のために決めた値", "骨折の面は平らにした。実際には頸部の内側・背側が砕けていることが多い"],
+    en: {
+      name: "Talar neck fracture (right, Hawkins II)",
+      summary: "The right foot is seen from its inner side. The neck of the talus is broken. The head stays with the foot, while the body tips into plantarflexion in the ankle and the subtalar joint is displaced.",
+      points: ["Caused by strong axial load with the foot dorsiflexed, mostly in high-energy injuries such as traffic accidents and falls from height", "It makes up 45–50% of talus fractures", "Hawkins classification: type I is undisplaced, type II dislocates the subtalar joint, type III also the ankle, and type IV also the talonavicular joint", "Cartilage covers 60% of the talus and leaves few entries for blood vessels, so osteonecrosis is common: 0% in type I, 42% in type II and 91% in type III in the original report", "A lucent band beneath the cartilage of the talar dome 6–12 weeks after the injury (Hawkins sign) means that the blood supply is preserved"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Injured",
+      assumptions: ["The displacement (body plantarflexed 14°; foot 3 mm medial, 3 mm down and 1 mm forwards) is chosen for illustration", "The fracture is drawn as a flat plane. In practice the dorsomedial neck is often comminuted"],
+    },
+  },
+  {
+    id: "talar-neck-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "距骨頸部骨折のスクリュー固定 (右)",
+    name_en: "Screw fixation of a talar neck fracture (right)",
+    summary: "距骨体と距骨下関節を整復し、骨頭の内側と外側の縁から距骨体へスクリューを 1 本ずつ入れて、骨折部をまたいで留める。",
+    points: ["内側と外側の 2 つの切開から頸部の両側を見て整復する。内側・背側は砕けていることが多く、外側が整復の目印になる", "2 本使うのは、骨片の回旋を防ぐため", "内側が砕けているときに圧迫すると、頸部が短くなって内反する。外側にプレートを当てて長さを保つ", "開放骨折は緊急に手術する。閉鎖骨折では、待機しても骨壊死は増えないとする報告がある", "術後の関節症は 68% (距骨下関節に最も多い)"],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: talusBroken,
+    after: { ...TALUS, fractures: talarNeckFracture("R"), ghost: ["talus_R"], implants: TALAR_SCREWS },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["距骨体と距骨下関節を整復する", "内側と外側からスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨のずれの量", "スクリューの位置・太さ (3.5 mm)・長さは、このモデルの骨に収まるように決めた値"],
+    en: {
+      name: "Screw fixation of a talar neck fracture (right)",
+      summary: "The body and the subtalar joint are reduced, and one screw from the medial and one from the lateral edge of the head cross the fracture into the body.",
+      points: ["Medial and lateral incisions show both sides of the neck. The dorsomedial side is often comminuted, so the lateral side guides the reduction", "Two screws prevent rotation of the fragments", "Compression across a comminuted medial side shortens the neck into varus. A lateral plate keeps the length", "Open fractures need emergency surgery. In closed fractures, delay has been reported not to increase osteonecrosis", "Arthritis follows in 68%, most often in the subtalar joint"],
+      steps: ["Reduce the body and the subtalar joint", "Insert the medial and lateral screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The displacement", "The position, diameter (3.5 mm) and length of the screws are chosen to fit this model"],
     },
   },
 ];
