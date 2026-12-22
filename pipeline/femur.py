@@ -100,6 +100,17 @@ def add_femur(lm, mesh: trimesh.Trimesh, side: str) -> None:
         add(f"femoral_neck_screw{i}_entry", f"Femoral neck screw {i} entry", f"頸部のスクリュー {i} の刺入点", _exit(mesh, o, d))
         add(f"femoral_neck_screw{i}_tip", f"Femoral neck screw {i} tip", f"頸部のスクリュー {i} の先端", _exit(mesh, o, -d) + d * SUBCHONDRAL)
 
+    # 骨頭壊死の圧迫除去: 大転子の下の外側の皮質の近い所から、壊死部 (上・前・外側) へ 3 本を扇形に広げる。深さは骨頭の面の 5 mm 手前 (位置は推定)
+    o = np.array([k * 30, -32.0, 0]) + head
+    start = _exit(mesh, o, np.array([k * 0.94, -0.34, 0]))
+    for i, (x, z) in enumerate(((-7.0, 6.0), (1.0, 9.0), (8.0, 4.0)), 1):
+        s = start + [0, 0, (-4, 4, 0)[i - 1]] + [0, (0, 0, 7)[i - 1], 0]
+        w = head + [k * x, 13, z] - s
+        w /= np.linalg.norm(w)
+        s = _exit(mesh, s + w * 12, -w)
+        add(f"core_drill{i}", f"Core decompression, drill hole {i} entry", f"圧迫除去の孔 {i} の入口", s)
+        add(f"core_drill{i}_tip", f"Core decompression, drill hole {i} end", f"圧迫除去の孔 {i} の先", _exit(mesh, s + w * 20, w) - w * 5)
+
     # 髄内釘: ラグスクリューと交わる点を通す
     bend, end = canal(-80), canal(-175)
     cross = head + d * 53

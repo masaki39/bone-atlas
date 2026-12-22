@@ -1483,6 +1483,78 @@
       "method": "auto"
     },
     {
+      "id": "core_drill1_R",
+      "bone": "femur_R",
+      "name_en": "Core decompression, drill hole 1 entry",
+      "name_ja": "圧迫除去の孔 1 の入口",
+      "position": [
+        -143.98,
+        -41.66,
+        -4.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Core decompression, drill hole 1 end",
+      "name_ja": "圧迫除去の孔 1 の先",
+      "position": [
+        -78.57,
+        14.75,
+        6.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill2_R",
+      "bone": "femur_R",
+      "name_en": "Core decompression, drill hole 2 entry",
+      "name_ja": "圧迫除去の孔 2 の入口",
+      "position": [
+        -142.2,
+        -39.95,
+        4.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Core decompression, drill hole 2 end",
+      "name_ja": "圧迫除去の孔 2 の先",
+      "position": [
+        -85.1,
+        16.43,
+        9.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill3_R",
+      "bone": "femur_R",
+      "name_en": "Core decompression, drill hole 3 entry",
+      "name_ja": "圧迫除去の孔 3 の入口",
+      "position": [
+        -146.48,
+        -37.17,
+        -0.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill3_tip_R",
+      "bone": "femur_R",
+      "name_en": "Core decompression, drill hole 3 end",
+      "name_ja": "圧迫除去の孔 3 の先",
+      "position": [
+        -89.6,
+        18.89,
+        4.52
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_nail_top_R",
       "bone": "femur_R",
       "name_en": "Top of the intramedullary nail",
@@ -15428,6 +15500,78 @@
         84.53,
         15.89,
         6.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill1_L",
+      "bone": "femur_L",
+      "name_en": "Core decompression, drill hole 1 entry",
+      "name_ja": "圧迫除去の孔 1 の入口",
+      "position": [
+        143.78,
+        -41.75,
+        -4.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Core decompression, drill hole 1 end",
+      "name_ja": "圧迫除去の孔 1 の先",
+      "position": [
+        78.23,
+        14.82,
+        6.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill2_L",
+      "bone": "femur_L",
+      "name_en": "Core decompression, drill hole 2 entry",
+      "name_ja": "圧迫除去の孔 2 の入口",
+      "position": [
+        141.9,
+        -39.92,
+        4.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Core decompression, drill hole 2 end",
+      "name_ja": "圧迫除去の孔 2 の先",
+      "position": [
+        84.73,
+        16.58,
+        9.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill3_L",
+      "bone": "femur_L",
+      "name_en": "Core decompression, drill hole 3 entry",
+      "name_ja": "圧迫除去の孔 3 の入口",
+      "position": [
+        146.41,
+        -37.37,
+        -0.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "core_drill3_tip_L",
+      "bone": "femur_L",
+      "name_en": "Core decompression, drill hole 3 end",
+      "name_ja": "圧迫除去の孔 3 の先",
+      "position": [
+        89.43,
+        18.85,
+        4.46
       ],
       "method": "auto"
     },

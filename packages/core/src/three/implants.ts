@@ -489,6 +489,7 @@ export class Implants {
       case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
+      case "coreDecompression":
       case "labrum":
       case "labrumAnchors":
       case "labrumSutures":
@@ -753,6 +754,8 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "malletJointWire":
         return this.addFingerWire(ctx, spec.side, "mallet_joint", 0.45);
+      case "coreDecompression":
+        return this.addCoreDecompression(ctx, spec.side);
       case "labrum":
         return this.addLabrum(ctx, spec.side, !!spec.torn);
       case "labrumAnchors":
@@ -1386,6 +1389,19 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+  }
+
+  /** 大腿骨の外側から骨頭の壊死部へあけた 3 本の孔 (直径 4 mm) */
+  private addCoreDecompression(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`core_drill1_${side}`)) return;
+    for (const i of [1, 2, 3]) {
+      const [p, tip] = ["", "_tip"].map((k) => v3(ctx.local(`core_drill${i}${k}_${side}`)));
+      const g = new THREE.Group();
+      g.name = `core-drill-${i}-${side}`;
+      g.userData.axis = p.clone().sub(tip).normalize();
+      g.add(cylinderBetween(p, tip, 2, this.materials.carbon));
+      this.attach(ctx, `femur_${side}`, p.toArray(), g);
+    }
   }
 
   /** 関節窩の縁に沿う座標系。deg は上から前へ回る角度。r: 縁から外へ、n: 面から外へ (mm) */

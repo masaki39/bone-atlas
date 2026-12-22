@@ -87,8 +87,8 @@ export interface FragmentSpec {
   whole?: boolean;
   /** 切除する (赤い半透明で残す) */
   removed?: boolean;
-  /** 骨ではなく人工関節の部品や、詰めた移植骨として描く (もとの骨の形のまま、材料だけを変える) */
-  material?: "metal" | "polyethylene" | "graft";
+  /** 骨ではなく人工関節の部品や、詰めた移植骨、壊死した骨として描く (もとの骨の形のまま、材料だけを変える) */
+  material?: "metal" | "polyethylene" | "graft" | "necrotic";
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
@@ -303,6 +303,7 @@ export type ImplantSpec =
   | { kind: "mpflAnchors" | "mpflGraft"; side: Side } // 内側膝蓋大腿靱帯の再建: 膝蓋骨のアンカーと、大腿骨の孔に留めた移植腱
   | { kind: "ankleAnchors" | "ankleSutures"; side: Side } // 足関節の外側靱帯の修復 (Broström 法): 腓骨のアンカーと、靱帯に掛けた糸
   | { kind: "achillesSuture"; side: Side } // アキレス腱の縫合糸 (Krackow 法)。同じ側の jointLigaments の achilles が torn なら、離れた断端に掛けただけの形になる
+  | { kind: "coreDecompression"; side: Side } // 大腿骨頭の圧迫除去: 大転子の下の外側から壊死部へあけた 3 本の孔
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "phalanxWire"; side: Side; index: 1 | 2 } // 示指の基節骨骨折を留める交差鋼線。1: 橈側から、2: 尺側から

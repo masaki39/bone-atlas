@@ -203,7 +203,7 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
-  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft() };
+  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft(), necrotic: MATERIALS.necrotic() };
   /** 分離部に詰めた移植骨 */
   private graftMaterial = MATERIALS.graft();
   private showResected = true;
@@ -661,6 +661,9 @@ export class AtlasViewer {
     this.addSpacers();
     for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
     const tint = spec.tint ?? {};
+    // 壊死した骨は、もとの骨を半透明にしたときに、中の孔が見えるように透かす
+    const see = !!spec.fractures?.some((f) => spec.ghost?.includes(f.bone));
+    Object.assign(this.partMaterials.necrotic, { transparent: see, opacity: see ? 0.55 : 1, depthWrite: !see, needsUpdate: true });
     for (const bone of new Set([...Object.keys(tint), ...(spec.ghost ?? [])])) {
       this.setBoneStyle(bone, { color: tint[bone], opacity: spec.ghost?.includes(bone) ? GHOST_OPACITY : 1 });
     }

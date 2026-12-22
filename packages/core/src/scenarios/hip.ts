@@ -1,4 +1,4 @@
-import { acetabularDysplasia, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis } from "../fracture";
+import { acetabularDysplasia, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -49,6 +49,11 @@ const RETRACTED: [number, number, number] = [16, -14, 6];
 
 const SLIP = slippedEpiphysis("L", { posterior: 45, inferior: 14, external: 20 });
 const slipped: SceneSpec = { fractures: [SLIP], soft: none, ghost: ["hip_L"], overlays: ["kleinL"] };
+
+/** 大腿骨頭壊死症: つぶれる前と後 */
+const necrotic: SceneSpec = { fractures: [femoralHeadNecrosis("L")], soft: none };
+const NECROSIS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L"];
+const CORE_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "klein1_L"];
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -336,6 +341,88 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the centre of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
+    },
+  },
+  {
+    id: "femoral-head-osteonecrosis",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "大腿骨頭壊死症 (左)",
+    name_en: "Osteonecrosis of the femoral head (left)",
+    summary: "骨頭の中心を通る前額断。血の通わなくなった骨 (紫) が、荷重のかかる上の部分にできる。はじめは形が保たれているが、やがてつぶれて関節面が落ち込む。",
+    points: [
+      "ステロイドの使用とお酒の飲みすぎが主な原因。29 研究 2,095 関節をまとめた報告では、ステロイド 42.7%、アルコール 27.9%。頸部骨折や股関節の脱臼のあとにも起こる",
+      "壊死しただけでは症状がないことも多く、つぶれると痛みが強くなる。反対側にも起こりやすいので、両側を調べる",
+      "早い時期は X 線では分からず、MRI で見つける。壊死部との境に線状の低信号が出る (T2 強調像では二重の線)",
+      "X 線で軟骨の下に三日月形の透けた線 (crescent sign) があれば、軟骨の下の骨が折れている。落ち込みが 2 mm を超えるかどうかで段階を分ける (ARCO 分類の 3A と 3B)",
+      "つぶれる前なら骨頭を残す手術 (圧迫除去、骨移植、骨切り) を、つぶれて痛みが強ければ人工股関節を考える",
+    ],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, showResected: false, fractures: [femoralHeadNecrosis("L", { collapse: 4 })] },
+    steps: () => [necrotic],
+    stepLabels: ["壊死が起こる。形はまだ保たれている", "壊死部がつぶれ、関節面が落ち込む"],
+    beforeLabel: "正常",
+    afterLabel: "圧潰",
+    assumptions: ["壊死の広さと形 (上・前・外側のくさび形)、落ち込む量 (4 mm)", "実際の境目はなだらかで、骨硬化の帯ができる", "軟骨は描いていない (つぶれる前は軟骨の厚さが保たれる)"],
+    en: {
+      name: "Osteonecrosis of the femoral head (left)",
+      summary: "Coronal section through the center of the head. Bone that has lost its blood supply (purple) forms in the upper, weight-bearing part. The shape is kept at first, but the bone later collapses and the joint surface sinks.",
+      points: [
+        "Steroid use and heavy drinking are the main causes: 42.7% and 27.9% in a review of 29 studies and 2,095 hips. It also follows femoral neck fractures and hip dislocations",
+        "Necrosis alone often causes no symptoms; pain increases once the bone collapses. The other hip is often affected too, so both are examined",
+        "X-rays are normal early on, and MRI finds it. A low-signal line marks the border of the dead bone (a double line on T2)",
+        "A crescent-shaped lucent line under the cartilage on X-ray (crescent sign) means that the bone beneath has fractured. Whether the surface has sunk more than 2 mm separates ARCO stages 3A and 3B",
+        "Before collapse, surgery that keeps the head is considered (core decompression, bone graft, osteotomy). After collapse with severe pain, hip replacement is considered",
+      ],
+      steps: ["Necrosis develops, and the shape is still kept", "The necrotic bone collapses and the joint surface sinks"],
+      beforeLabel: "Normal",
+      afterLabel: "Collapse",
+      assumptions: ["The extent and shape of the necrosis (a wedge in the upper, front and outer part) and the depth of collapse (4 mm)", "The real border is gradual, with a band of sclerotic bone", "Cartilage is not drawn (its thickness is kept until collapse)"],
+    },
+  },
+  {
+    id: "core-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "大腿骨頭の圧迫除去術 (core decompression、左)",
+    name_en: "Core decompression of the femoral head (left)",
+    summary: "つぶれる前の大腿骨頭壊死症で、大転子の下の外側から壊死部へ細い孔をあけ、骨の中の圧を下げて血の通いを促す。骨を半透明にして、前から見た図。",
+    points: [
+      "骨頭がつぶれる前に行う。つぶれたあとは効きにくい",
+      "太い孔を 1 本あける方法と、直径 3〜4 mm の細い孔を何本かあける方法がある。図は細い孔 3 本",
+      "透視で正面と側面を見ながら、軟骨の下の骨の手前で止める。突き抜けると関節を傷つける",
+      "32 の研究をまとめた報告では、成功は全体で 65%。自分の骨や骨髄を加えると成績が上がるとされるが、根拠は強くない",
+      "孔を小転子より下からあけると、そこから骨折しやすい。手術のあとは一定の期間、体重を減らして歩く",
+    ],
+    groups: GROUPS,
+    focus: CORE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...necrotic, ghost: ["hip_L", "femur_L"] },
+    after: { ...necrotic, ghost: ["hip_L", "femur_L"], implants: [{ kind: "coreDecompression", side: "L" }] },
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: ["壊死の広さと形", "孔の本数 (3 本)・太さ (4 mm)・入口・向きと、骨頭の面の 5 mm 手前で止めること", "骨移植や骨髄の注入は描いていない"],
+    en: {
+      name: "Core decompression of the femoral head (left)",
+      summary: "In osteonecrosis before collapse, narrow channels are drilled from the outer side below the greater trochanter into the dead bone, to lower the pressure inside the bone and help blood return. Seen from the front with translucent bone.",
+      points: [
+        "It is done before the head collapses. It works poorly afterwards",
+        "One wide channel or several narrow ones 3–4 mm across can be drilled. Three narrow ones are shown",
+        "The drill is followed on front and side fluoroscopy and stopped short of the bone under the cartilage. Going through it damages the joint",
+        "A pooled analysis of 32 studies found success in 65% overall. Adding the patient's own bone or marrow is said to improve results, but the evidence is weak",
+        "Holes started below the lesser trochanter invite a fracture there. Weight on the leg is reduced for a time after surgery",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: ["The extent and shape of the necrosis", "The number (three), width (4 mm), entry and direction of the channels, and the 5 mm left below the surface of the head", "Bone graft and marrow injection are not drawn"],
     },
   },
   {

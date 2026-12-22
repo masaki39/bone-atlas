@@ -311,6 +311,28 @@ export function distalFemurFracture(side: Side, m: { extension?: number; shorten
   ];
 }
 
+/** 骨頭壊死の範囲 (骨頭の中心を原点とする寛骨の座標): 荷重のかかる上・前・外側の、下へ細くなるくさび形 (推定)。大転子は含めない */
+const NECROSIS = [[0.5, 0.82, 0.28], [-0.5, 0.82, 0.28]].map((n) => ({ n: n as Local, k: 5 }));
+const ON_HEAD: CutPlane = { n: [-1, 0, 0], k: -21 };
+
+/**
+ * 大腿骨頭壊死症。壊死部は色を変えて描く。collapse: 関節面が落ち込む量 (mm)。つぶれた骨の層は消える。
+ */
+export function femoralHeadNecrosis(side: Side, m: { collapse?: number } = {}): FractureSpec {
+  const { collapse = 0 } = m;
+  // 落ち込んだ壊死部が、残った骨に重ならないように、面をその分だけ下げた層を抜く
+  const crushed = NECROSIS.map(({ n, k }) => ({ n, k: k - Math.max(collapse, 1) * n[1] }));
+  return {
+    bone: `femur_${side}`,
+    frame: `hip_${side}`,
+    fragments: [
+      { planes: [...NECROSIS, ON_HEAD], material: "necrotic", shift: [0, -collapse, 0] },
+      ...(collapse ? [{ planes: [...crushed, ON_HEAD], removed: true }] : []),
+      { planes: [] },
+    ],
+  };
+}
+
 /** 骨折のない大腿骨を動かす (股関節症で骨頭が外上方へ寄る、手術で引き出すなど)。 */
 export const shiftedFemur = (side: Side, shift: Local): FractureSpec => ({ bone: `femur_${side}`, fragments: [{ planes: [], shift }] });
 
