@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SCENARIOS } from "../src/scenarios";
 import { distance } from "../src/vec";
 import { atlas, distanceToSurface, geometry, insideMesh } from "./helpers";
 
@@ -41,6 +42,22 @@ describe("flexor tendons of the index finger", () => {
       const cut = at(`fdp8_${s}`)[1];
       expect(cut).toBeLessThan(at(`flexor_A2_b_${s}`)[1]);
       expect(cut).toBeGreaterThan(at(`flexor_A3_a_${s}`)[1]);
+    }
+  });
+});
+
+describe("trigger finger", () => {
+  it("the swelling sits short of the A1 pulley, and only A1 is opened by the release", () => {
+    const [disease, release] = ["trigger-finger", "trigger-finger-release"].map((id) => SCENARIOS.find((s) => s.id === id)!);
+    expect(disease.after.jointLigaments).toEqual([{ kind: "fingerFlexor", side: "L", swollen: true }]);
+    expect(release.before).toEqual(disease.after);
+    expect(release.after.jointLigaments).toEqual([{ kind: "fingerFlexor", side: "L", swollen: true, released: true }]);
+    // こぶの中心は、A1 の手前で、手のひらの点 (fdp3) より先
+    for (const s of SIDES) {
+      const [a, b] = [at(`flexor_A1_a_${s}`), at(`flexor_A1_b_${s}`)];
+      const knot = a[1] - 0.48 * (b[1] - a[1]);
+      expect(knot).toBeGreaterThan(a[1]);
+      expect(knot).toBeLessThan(at(`fdp3_${s}`)[1]);
     }
   });
 });

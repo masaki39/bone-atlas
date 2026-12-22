@@ -66,6 +66,11 @@ const CARPAL_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[1, 2, 3, 4, 5].map((i) => 
 const CARPAL_SECTION_FOCUS = ["retinaculum3_1_L", "retinaculum2_1_L", "retinaculum3_9_L", "carpal_tunnel_L"];
 const CARPAL_FOCUS = ["retinaculum1_1_L", "retinaculum4_9_L", "median_nerve2_L", "median_web233_L"];
 
+/** ばね指 (左の示指)。手のひらの側から、A1 滑車のまわりを大きく見る */
+const triggerFinger = (released: boolean): SceneSpec => ({ ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", swollen: true, ...(released && { released }) }] });
+const TRIGGER_HIDDEN = [...FLEXOR_HIDDEN, "metacarpal1_L", "finger1_L"];
+const TRIGGER_FOCUS = ["flexor_A1_a_L", "fdp3_L", "flexor_A2_a_L"];
+
 /** 骨性槌指 (左の示指)。ほかの指を隠し、親指の側から DIP 関節を見る */
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
 const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
@@ -851,6 +856,86 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before",
       afterLabel: "Released",
       assumptions: ["Where the retinaculum is cut and how far it opens", "The thickness and arrangement of the tendons and nerve, and their course in the palm. The motor branch is drawn leaving beyond the retinaculum", "The nerve is drawn regaining its shape at once (in reality it slims over weeks to months)", "Skin, palmar aponeurosis, and the thenar and hypothenar muscles are not drawn"],
+    },
+  },
+  {
+    id: "trigger-finger",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "ばね指 (左の示指)",
+    name_en: "Trigger finger (left index)",
+    summary: "指の付け根の A1 滑車が厚くなり、腱のこぶが手前で引っかかる (狭窄性腱鞘炎)。左の示指を手のひらの側から見た図。",
+    points: [
+      "屈筋腱は、骨に付いたトンネル (輪状滑車) の中を滑る。付け根の A1 滑車が厚く硬くなり、腱もふくらむと、通り道が狭くなって滑らなくなる",
+      "曲げた指を伸ばすとき、こぶが A1 滑車の手前で引っかかり、急に通り抜けて弾けるように伸びる。進むと、反対の手で伸ばさないと伸びなくなる",
+      "正常の A1 滑車の厚みは平均 0.5 mm。ばね指では 1.1 mm という報告がある",
+      "一生のうちにかかる人は 2.6% ほどで、糖尿病の人では 10% に上る。50〜60 代の女性、薬指と親指に多い",
+      "はじめは、使いすぎを避け、装具や腱鞘へのステロイド注射で治療する。注射の効き目は報告によって差が大きく、長くみると再発も多い",
+    ],
+    groups: GROUPS,
+    focus: TRIGGER_FOCUS,
+    hidden: TRIGGER_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L" }] },
+    after: triggerFinger(false),
+    beforeLabel: "正常",
+    afterLabel: "ばね指",
+    assumptions: ["腱のこぶの大きさと位置", "腱の太さと、手首・手のひらでの通り道。滑車の幅と高さ", "指の形は伸ばしたまま変えていない (実際は曲がった位置で引っかかる)", "多いのは薬指と親指だが、滑車と腱を見やすい示指で示した"],
+    en: {
+      name: "Trigger finger (left index)",
+      summary: "The A1 pulley at the base of the finger thickens and a swelling in the tendon catches at its entrance (stenosing tenosynovitis). The left index finger is seen from the palm side.",
+      points: [
+        "The flexor tendons glide through tunnels fixed to bone (annular pulleys). When the A1 pulley at the base thickens and the tendon swells, the passage becomes too tight to glide through",
+        "When the bent finger is straightened, the swelling catches just short of the A1 pulley, then slips through with a snap. Later the finger has to be straightened with the other hand",
+        "The normal A1 pulley is 0.5 mm thick on average; 1.1 mm is reported in trigger finger",
+        "Lifetime risk is about 2.6%, and 10% in people with diabetes. It is most common in women in their fifties and sixties and in the ring finger and thumb",
+        "Treatment begins with avoiding overuse, a splint, or a steroid injection to the tendon sheath. Reported success of injection varies widely, and recurrence is common over time",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Trigger finger",
+      assumptions: ["The size and position of the swelling in the tendon", "The thickness of the tendons, their course at the wrist and palm, and the width and height of the pulleys", "The finger is kept straight (in reality it catches in a bent position)", "The ring finger and thumb are affected most, but the index is shown because its pulleys and tendons are easier to see"],
+    },
+  },
+  {
+    id: "trigger-finger-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "ばね指の腱鞘切開 (左の示指)",
+    name_en: "Trigger finger release (left index)",
+    summary: "厚くなった A1 滑車を縦に切り開き、腱のこぶが引っかからずに通れるようにする。左の示指を手のひらの側から見た図。",
+    points: [
+      "注射や装具で良くならないとき、指が引っかかったまま動かないときに行う。手術の成功率は 90% を超える",
+      "指の付け根の A1 滑車だけを、縦に端から端まで切り開く。その場で指を曲げ伸ばししてもらい、引っかからないことを確かめる",
+      "A1 のすぐ先の A2 滑車は、腱の浮き上がり (弓づる変形) を防ぐ要なので切らない",
+      "腱の両わきを指の神経が走る。とくに親指では神経が浅く、腱鞘の近くを通るので傷つけないようにする",
+      "針で皮膚の上から切る方法もある。皮膚の傷が小さく回復が早い一方、見えない所で切るため、神経や腱の損傷と切り残しに注意する",
+    ],
+    groups: GROUPS,
+    focus: TRIGGER_FOCUS,
+    hidden: TRIGGER_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: triggerFinger(false),
+    after: triggerFinger(true),
+    beforeLabel: "術前",
+    afterLabel: "切開後",
+    assumptions: ["切ったあとに A1 滑車が開く幅", "腱のこぶの大きさと位置。切開後は、こぶが A1 のあった所を通れることを示すため、先へ動かして描いた", "腱の太さと通り道、滑車の幅と高さ", "皮膚と、指の神経・動脈は描いていない"],
+    en: {
+      name: "Trigger finger release (left index)",
+      summary: "The thickened A1 pulley is divided lengthwise so that the swelling in the tendon can pass without catching. The left index finger is seen from the palm side.",
+      points: [
+        "Done when injection or a splint does not help, or when the finger is locked. Surgery succeeds in more than 90%",
+        "Only the A1 pulley at the base of the finger is divided, lengthwise from end to end. The patient then bends and straightens the finger to show that it no longer catches",
+        "The A2 pulley just beyond it is spared, because it is the key pulley that keeps the tendons from bowstringing",
+        "The digital nerves run along both sides of the tendons. In the thumb they lie shallow and close to the sheath, so special care is taken",
+        "The pulley can also be divided through the skin with a needle. The wound is tiny and recovery quick, but the cut is not seen directly, so nerve and tendon injury and incomplete division are the concerns",
+      ],
+      beforeLabel: "Before",
+      afterLabel: "Released",
+      assumptions: ["How far the A1 pulley opens after the cut", "The size and position of the swelling. After release it is drawn further along, to show that it can pass where the A1 pulley was", "The thickness and course of the tendons, and the width and height of the pulleys", "Skin and the digital nerves and arteries are not drawn"],
     },
   },
   {
