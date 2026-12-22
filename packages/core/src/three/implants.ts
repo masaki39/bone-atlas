@@ -386,6 +386,10 @@ export class Implants {
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
+    inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
+    paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
+    veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
+    veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
     // 下腿の区画の塗り分け
     muscleA: legMaterial(0xc8453f),
     muscleB: legMaterial(0xe0913c),
@@ -535,6 +539,7 @@ export class Implants {
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
+      case "wristExtensors":
       case "legCompartments":
       case "carpalTendons":
       case "ulnarNerve":
@@ -831,6 +836,8 @@ export class Implants {
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
       case "poplitealArtery":
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
+      case "wristExtensors":
+        return this.addWristExtensors(ctx, spec.side, spec.released ? "debrided" : spec.torn ? "torn" : "whole");
       case "legCompartments":
         return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
@@ -2368,6 +2375,50 @@ export class Implants {
     if (torn) this.addFrays(g, line[line.length - 1], -1);
     const [bone, at] = torn ? [`humerus_${side}`, path[2]] : [`radius_${side}`, path[8]];
     this.attach(ctx, bone, at.p.toArray(), g);
+  }
+
+  /**
+   * 手首と指の伸筋。長橈側手根伸筋は短橈側手根伸筋の付け根を覆うので半透明にする。
+   * torn: 付け根の深い側が傷んで色が変わり、骨から浮く。debrided: 付け根の 14 mm を取り除き、骨を削る (範囲は推定)
+   */
+  private addWristExtensors(ctx: SceneContext, side: Side, state: "whole" | "torn" | "debrided"): void {
+    const k = side === "L" ? 1 : -1;
+    const g = new THREE.Group();
+    g.name = `wrist-extensors-${side}`;
+    const muscle = (key: string, deg: number, clear: boolean) => {
+      const q = this.bellyPath(ctx, key, 10, side);
+      if (!q.length) return;
+      const a = THREE.MathUtils.degToRad(deg);
+      const across = new THREE.Vector3(Math.sin(a) * k, 0, Math.cos(a)); // 筋の幅の向き (骨の面に沿う)
+      const add = (name: string, pts: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => {
+        const mesh = new THREE.Mesh(bellyTube(pts, across, end, grow), material);
+        mesh.name = `${key}-${name}-${side}`;
+        g.add(mesh);
+      };
+      const [belly, tendon] = clear ? [this.materials.veiledMuscle, this.materials.veiledTendon] : [this.materials.muscle, this.materials.paleTendon];
+      add("belly", q.slice(clear ? 0 : 2, 7), belly, [clear ? 3 : 6, 34]); // 長橈側手根伸筋は筋のまま骨から起こる
+      add("distal", q.slice(5), tendon, [30, 2], 0.97);
+      if (clear) return;
+      if (key !== "ecrb" || state === "whole") return add("origin", q.slice(0, 4), tendon, [1, 34], 0.9);
+      const [from, to] = [q[0], q[1]];
+      const part = (t: number): BellyPoint => ({ p: from.p.clone().lerp(to.p, t), w: from.w + (to.w - from.w) * t, h: from.h + (to.h - from.h) * t });
+      add("origin", [part(0.5), ...q.slice(1, 4)], tendon, [1.5, 34], 0.9);
+      if (state === "torn") {
+        const out = new THREE.Vector3(Math.cos(a) * k, 0, -Math.sin(a));
+        const thick = (x: BellyPoint, lift: number, grow: number): BellyPoint => ({ p: x.p.clone().addScaledVector(out, lift), w: x.w * grow, h: x.h * grow });
+        add("degenerated", [thick(part(0), 0.8, 1.1), thick(part(0.25), 1.1, 1.35), thick(part(0.62), 0.2, 1.1)], this.materials.inflamed, [2, 3]);
+      } else {
+        const spot = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.materials.inflamed);
+        spot.scale.set(1.2, 4, 3.2);
+        spot.position.copy(from.p).addScaledVector(new THREE.Vector3(k, 0, 0), -0.9);
+        spot.name = `epicondyle-bed-${side}`;
+        g.add(spot);
+      }
+    };
+    muscle("edc", 78, false);
+    muscle("ecrb", 40, false);
+    muscle("ecrl", 14, true);
+    this.attach(ctx, `radius_${side}`, ctx.local(`ecrb5_${side}`), g);
   }
 
   /**
