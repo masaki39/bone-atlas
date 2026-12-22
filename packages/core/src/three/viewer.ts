@@ -23,7 +23,7 @@ import {
   addAtlantoaxialOverlays,
   addNeckShaftOverlays,
   addTipApexOverlays,
-  addCenterEdgeOverlays, addAlphaOverlay, addKleinOverlay, addRadiocapitellarOverlay,
+  addCenterEdgeOverlays, addAlphaOverlay, addKleinOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
   addBoehlerOverlays,
   addAcromiohumeralOverlay, addCoracoclavicularOverlay,
   addHalluxOverlays,
@@ -895,6 +895,8 @@ export class AtlasViewer {
         return addKleinOverlay(this, "L");
       case "radiocapitellarL":
         return addRadiocapitellarOverlay(this, "L");
+      case "humeralLineL":
+        return addHumeralLineOverlay(this, "L");
       case "wristL":
         return addWristOverlays(this, "L");
       case "acromiohumeralL":

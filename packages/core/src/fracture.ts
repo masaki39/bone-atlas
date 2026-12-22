@@ -949,6 +949,22 @@ export function distalHumerusFracture(side: Side, m: { spread?: number; up?: num
   };
 }
 
+/** 上腕骨顆上骨折の面: 肘頭窩を通り、前の下から後ろの上へ斜めに抜ける (推定。pipeline/supracondylar.py と同じ面)。これより上が骨幹 */
+const SUPRACONDYLAR: CutPlane = { n: [0, 0.94, 0.342], k: 28.6 };
+
+/**
+ * 上腕骨顆上骨折 (伸展型)。遠位の骨片が前腕と手ごと後ろへずれ、後ろへ倒れる。
+ * back・medial・up: 後ろ・内側・上へのずれ (mm)、extend: 後ろへ倒れる角度 (度)。
+ */
+export function supracondylarFracture(side: Side, m: { back?: number; medial?: number; up?: number; extend?: number } = {}): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: [0, 30, -7], rotate: [m.extend ?? 0, 0, 0], shift: [-(m.medial ?? 0), m.up ?? 0, -(m.back ?? 0)] };
+  const frame = `elbow_${side}`;
+  return [
+    { bone: `humerus_${side}`, frame, fragments: [{ planes: [SUPRACONDYLAR] }, move] },
+    ...["ulna", "radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [move] })),
+  ];
+}
+
 // ------------------------------------------------------------ 骨盤輪
 
 /** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */

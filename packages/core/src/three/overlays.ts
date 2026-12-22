@@ -366,6 +366,24 @@ export function addRadiocapitellarOverlay(viewer: AtlasViewer, side: Side): () =
   };
 }
 
+/** 上腕骨の前面に沿った線 (anterior humeral line。正常なら小頭のまん中 1/3 を通る) と、小頭の中心。骨の外側に描く。 */
+export function addHumeralLineOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const out = (p: Vec3): Vec3 => add(p, [side === "L" ? 34 : -34, 0, 0]);
+  const at = (g: PointLookup, d: number): Vec3 => {
+    const [top, low] = [g(`humeral_front1_${side}`), g(`humeral_front2_${side}`)];
+    return out(add(low, scale(normalize(sub(low, top)), d)));
+  };
+  const center = (g: PointLookup): Vec3 => out(g(`capitellum_center_${side}`));
+  viewer.addOverlay("humeralLine", (g) => [at(g, -42), at(g, 72)], { color: 0x40c4ff });
+  viewer.addOverlay("capitellum", (g) => Array.from({ length: 25 }, (_, i) => add(center(g), [0, 3 * Math.sin((i * Math.PI) / 12), 3 * Math.cos((i * Math.PI) / 12)])), { color: 0xffd666, width: 4 });
+  viewer.addLabel("HumeralLine", (g) => add(at(g, -30), [0, 0, 26]), () => (viewer.locale === "ja" ? "上腕骨前縁の線" : "Anterior humeral line"), undefined, (g) => at(g, -30));
+  viewer.addLabel("Capitellum", (g) => add(center(g), [0, -6, -36]), () => (viewer.locale === "ja" ? "小頭の中心" : "Capitellum center"), undefined, center);
+  return () => {
+    for (const x of ["humeralLine", "capitellum"]) viewer.removeOverlay(x);
+    for (const x of ["HumeralLine", "Capitellum"]) viewer.removeLabel(x);
+  };
+}
+
 /** ラグスクリューの先端から骨頭の頂点まで (TAD)。 */
 export function addTipApexOverlays(viewer: AtlasViewer, side: Side): () => void {
   const [tip, apex] = [`femoral_lag_tip_${side}`, `femoral_head_apex_${side}`];

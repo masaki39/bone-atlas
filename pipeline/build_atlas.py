@@ -33,7 +33,7 @@ import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import compartments, fai, forearm_dislocation, lucl  # noqa: E402
+import compartments, fai, forearm_dislocation, lucl, supracondylar  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -341,6 +341,7 @@ def main() -> None:
         tfcc.add_tfcc(lm, meshes, s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
+        supracondylar.add_supracondylar(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
         labrum.add_labrum(lm, meshes[f"scapula_{s}"], s)
