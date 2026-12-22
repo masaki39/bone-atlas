@@ -6,6 +6,7 @@ import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySt
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
+import { EPIDURAL_SCENARIOS } from "./scenarios/epidural";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
 import { UPPER_CERVICAL } from "./scenarios/upperCervical";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
@@ -1299,6 +1300,7 @@ const DEFS: ScenarioDef[] = [
   },
   ...THORACOLUMBAR,
   ...ROOT_SCENARIOS,
+  ...EPIDURAL_SCENARIOS,
   ...UPPER_CERVICAL,
 ];
 

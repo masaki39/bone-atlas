@@ -69,6 +69,15 @@ export function opllMasses(type: OpllType, verts: string[], thickness: number): 
   }
 }
 
+/** 硬膜外の血腫・膿瘍の幅の半分 (mm)。推定 */
+export const EPIDURAL_HALF_WIDTH = { cervical: 8, other: 9 };
+
+/** 後方の硬膜外に縦に広がる血腫・膿瘍の、高位ごとの厚み。中央が最も厚い (推定) */
+export function epiduralMass(verts: string[], thickness: number): { bone: string; thickness: number }[] {
+  const n = verts.length;
+  return verts.map((bone, i) => ({ bone, thickness: thickness * (0.55 + 0.45 * Math.sin((Math.PI * (i + 0.5)) / n)) }));
+}
+
 /** 上下の裾: 端 (k = 0, 1) で 0、裾の内側で 1。 */
 export function opllTaper(k: number, taper: number): number {
   const x = Math.min(1, Math.min(k, 1 - k) / Math.max(taper, 1e-6));

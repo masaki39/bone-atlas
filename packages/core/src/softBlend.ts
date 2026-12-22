@@ -12,7 +12,7 @@ export const spanAt = (s: Span | undefined, k: number): number => (s ? s[0] + (s
  */
 export interface SoftBlend {
   spec: SoftTissueSpec;
-  /** 大きさ。名前は `hernia-L4`・`flavum-L4`・`mass-0`・`opll`・`dish` */
+  /** 大きさ。名前は `hernia-L4`・`flavum-L4`・`mass-0`・`opll`・`epidural`・`dish` */
   grow: Map<string, Span>;
   /** to では無くなるもの (薄れて消える)。椎間板は `disc-L4` */
   leaving: Set<string>;
@@ -58,6 +58,7 @@ export function blendSoft(from: SoftTissueSpec, to: SoftTissueSpec): SoftBlend {
   const flavum = merge<LigamentSpec>(from.flavum, to.flavum, (x, y) => x.joint === y.joint, (x) => `flavum-${x.joint}`, (x) => x.thickness);
   const masses = merge<MassSpec>(from.masses, to.masses, (x, y) => x.bone === y.bone && x.site === y.site && x.side === y.side, (_, i) => `mass-${i}`, (x) => x.size ?? (x.site === "epidural" ? 5 : 1));
   const [opll] = merge(from.opll ? [from.opll] : [], to.opll ? [to.opll] : [], () => true, () => "opll", (x) => x.thickness);
+  const [epidural] = merge(from.epidural ? [from.epidural] : [], to.epidural ? [to.epidural] : [], () => true, () => "epidural", (x) => x.thickness);
   const [dish] = merge(from.dish ? [from.dish] : [], to.dish ? [to.dish] : [], () => true, () => "dish", () => 1);
 
   const press: SoftBlend["press"] = new Map();
@@ -84,5 +85,5 @@ export function blendSoft(from: SoftTissueSpec, to: SoftTissueSpec): SoftBlend {
     if (a !== b && !to.removed?.includes(j)) discs.set(j, [a, b]);
   }
 
-  return { spec: { ...from, hernias, flavum, masses, opll, dish, roots }, grow, leaving, press, cord, discs };
+  return { spec: { ...from, hernias, flavum, masses, opll, epidural, dish, roots }, grow, leaving, press, cord, discs };
 }

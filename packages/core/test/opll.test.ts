@@ -1,3 +1,4 @@
+import { epiduralMass } from "../src/opll";
 import { describe, expect, it } from "vitest";
 import { opllMasses, opllSection, opllTaper } from "../src/opll";
 
@@ -27,5 +28,14 @@ describe("OPLL shape", () => {
     for (const t of ["continuous", "segmental", "mixed", "circumscribed"] as const) {
       for (const m of opllMasses(t, V, 6)) for (const s of m.stations) expect(s.thickness).toBeLessThanOrEqual(6);
     }
+  });
+});
+
+describe("epidural collection", () => {
+  it("is thickest in the middle and never thicker than asked", () => {
+    const m = epiduralMass(["C6", "C7", "T1", "T2"], 6).map((x) => x.thickness);
+    expect(Math.max(...m)).toBeLessThanOrEqual(6);
+    expect(m[1]).toBeGreaterThan(m[0]);
+    expect(m[2]).toBeGreaterThan(m[3]);
   });
 });

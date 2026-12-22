@@ -6,7 +6,7 @@ import type { SoftTissueSpec } from "../scene";
 import { blendSoft, discState, spanAt, type DiscState, type SoftBlend } from "../softBlend";
 import type { Vec3 } from "../types";
 import { FLAVUM_COVER, flavumColumns, flavumEdge, flavumHalf, flavumLateralProfile, lastExit } from "../flavum";
-import { OPLL_HALF_WIDTH, opllMasses, opllSection, opllTaper } from "../opll";
+import { EPIDURAL_HALF_WIDTH, epiduralMass, OPLL_HALF_WIDTH, opllMasses, opllSection, opllTaper } from "../opll";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, type Anchor, type SceneContext } from "./context";
 import { HERNIA_BASE, NerveRoots, type HerniaBody } from "./roots";
 
@@ -151,6 +151,7 @@ export class SoftTissue {
     for (const h of spec.hernias ?? []) this.buildHernia(ctx, h);
     (spec.masses ?? []).forEach((m, i) => this.buildMass(ctx, m, `mass-${i}`));
     if (spec.opll) this.buildOpll(ctx, spec.opll);
+    if (spec.epidural) this.buildEpidural(ctx, spec.epidural);
     for (const f of spec.flavum ?? []) this.buildFlavum(ctx, f, boneMaterial);
     if (spec.dish) this.buildDish(ctx, spec.dish);
     if (spec.roots?.length) {
@@ -362,6 +363,21 @@ export class SoftTissue {
         if (d > 0) centers[i].addScaledVector(back.normalize(), d * grown);
       });
     }
+    // 後方の血腫・膿瘍があると、逆に前へ押される
+    const e = this.spec.epidural;
+    if (e) {
+      const grown = this.size("epidural");
+      const at = new Map(epiduralMass(vertebraRange(e.from, e.to), e.thickness).map((x) => [x.bone, x.thickness]));
+      c.anchors.forEach(({ a, b, level }, i) => {
+        const t = at.get(level);
+        if (!t) return;
+        const ant = anchorWorld(ctx, a).sub(anchorWorld(ctx, b));
+        const half = ant.length() / 2;
+        const r = duraRadius(level, shift[level] ?? 1);
+        const d = Math.min(t + 0.3 + r - half, half - r - 0.5);
+        if (d > 0) centers[i].addScaledVector(ant.normalize(), d * grown);
+      });
+    }
     const key = centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
     if (key === c.key) return;
     c.key = key;
@@ -471,7 +487,7 @@ export class SoftTissue {
   // ------------------------------------------------------------ 後縦靱帯骨化 (OPLL)
 
   /** 骨化巣: 椎体後面に沿う隆起 (形は opll.ts)。毎フレーム骨に合わせて張り直す。 */
-  private readonly opll: { geom: THREE.BufferGeometry; anchors: Anchor[]; frames: { back: Vec3; left: Vec3 }[]; thickness: number[]; taper: number }[] = [];
+  private readonly opll: { geom: THREE.BufferGeometry; anchors: Anchor[]; frames: { back: Vec3; left: Vec3 }[]; thickness: number[]; taper: number; id: "opll" | "epidural"; half: number; wall: number }[] = [];
 
   private buildOpll(ctx: SceneContext, o: NonNullable<SoftTissueSpec["opll"]>): void {
     const mat = this.mat(MATERIALS.ossification());
@@ -489,7 +505,35 @@ export class SoftTissue {
         frames.push({ back: [-f.ant[0], -f.ant[1], -f.ant[2]], left: f.left });
         thickness.push(st.thickness);
       }
-      if (anchors.length < 2) continue;
+      this.addRidge({ anchors, frames, thickness, taper: mass.taper, id: "opll", half: OPLL_HALF_WIDTH, wall: 0 }, mat, "ossification");
+    }
+  }
+
+  /** 硬膜外の血腫・膿瘍: 椎弓の前面に沿い、前へふくらむ。形の作り方は骨化巣と同じで、前後を逆にする。 */
+  private buildEpidural(ctx: SceneContext, e: NonNullable<SoftTissueSpec["epidural"]>): void {
+    const verts = vertebraRange(e.from, e.to);
+    const anchors: Anchor[] = [];
+    const frames: { back: Vec3; left: Vec3 }[] = [];
+    const thickness: number[] = [];
+    for (const { bone, thickness: t } of epiduralMass(verts, e.thickness)) {
+      const f = ctx.frame(bone);
+      const id = `${bone}_canal_post`;
+      if (!f || !ctx.atlas.landmarks.has(id)) continue;
+      const [l, u, a] = toLocal(f, restPoint(ctx, id));
+      const half = f.height * 0.3;
+      for (const k of [half, -half]) {
+        anchors.push({ bone, rest: true, p: fromLocal(f, [l, u + k, a]) });
+        frames.push({ back: f.ant, left: [-f.left[0], -f.left[1], -f.left[2]] });
+        thickness.push(t);
+      }
+    }
+    const half = regionOf(verts[0]) === "cervical" ? EPIDURAL_HALF_WIDTH.cervical : EPIDURAL_HALF_WIDTH.other;
+    const mat = this.mat(e.tissue === "hematoma" ? MATERIALS.hematoma() : MATERIALS.abscess());
+    this.addRidge({ anchors, frames, thickness, taper: 0.7 / verts.length, id: "epidural", half, wall: 0.35 }, mat, `epidural-${e.tissue}`);
+  }
+
+  private addRidge(o: Omit<SoftTissue["opll"][number], "geom">, mat: THREE.Material, name: string): void {
+      if (o.anchors.length < 2) return;
       const [R, C] = [OPLL_ROWS + 1, OPLL_COLS + 1];
       const geom = new THREE.BufferGeometry();
       geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(2 * R * C * 3), 3));
@@ -505,17 +549,16 @@ export class SoftTissue {
       }
       geom.setIndex(idx);
       const mesh = new THREE.Mesh(geom, mat);
-      mesh.name = "ossification";
-      this.name("opll", mesh);
+      mesh.name = name;
+      this.name(o.id, mesh);
       mesh.frustumCulled = false;
       this.group.add(mesh);
-      this.opll.push({ geom, anchors, frames, thickness, taper: mass.taper });
-    }
+      this.opll.push({ ...o, geom });
   }
 
   private updateOpll(ctx: SceneContext): void {
-    const grown = this.size("opll");
     for (const o of this.opll) {
+      const grown = this.size(o.id);
       const pts = o.anchors.map((a) => anchorWorld(ctx, a));
       const backs = o.anchors.map((a, i) => anchorDir(ctx, a.bone, a.p, o.frames[i].back));
       const lefts = o.anchors.map((a, i) => anchorDir(ctx, a.bone, a.p, o.frames[i].left));
@@ -549,13 +592,15 @@ export class SoftTissue {
         const end = opllTaper(k, o.taper);
         const t0 = o.thickness[s] + (o.thickness[s + 1] - o.thickness[s]) * w;
         const h = Math.max(0.4 * t0, t0 + p.copy(smooth[i]).sub(c).dot(back)) * end * grown;
-        const half = OPLL_HALF_WIDTH * (0.15 + 0.85 * end) * (0.3 + 0.7 * grown);
+        const half = o.half * (0.15 + 0.85 * end) * (0.3 + 0.7 * grown);
         for (let j = 0; j < C; j++) {
           const x = (j / OPLL_COLS) * 2 - 1;
           // 縁と裏面は椎体の中へわずかに沈めて、すき間を見せない
-          p.copy(c).addScaledVector(left, -x * half).addScaledVector(back, h * opllSection(x) - 0.4);
+          // 椎弓の前面は、外へ行くほど前にある
+          const wall = o.wall * half * Math.abs(x) ** 1.5;
+          p.copy(c).addScaledVector(left, -x * half).addScaledVector(back, wall + h * opllSection(x) - 0.4);
           pos.setXYZ(i * C + j, p.x, p.y, p.z);
-          p.copy(c).addScaledVector(left, -x * half).addScaledVector(back, -0.5);
+          p.copy(c).addScaledVector(left, -x * half).addScaledVector(back, wall - 0.5);
           pos.setXYZ(front + i * C + j, p.x, p.y, p.z);
         }
       }
@@ -762,12 +807,12 @@ export class SoftTissue {
 
   /** 水平断で、半透明でも切り口を不透明に張るもの (椎間板・ヘルニア・黄色靱帯)。 */
   get solidSectionMeshes(): THREE.Mesh[] {
-    return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia|flavum|oyl)-/.test(o.name));
+    return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia|flavum|oyl|epidural-abscess)-?/.test(o.name));
   }
 
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */
   get sectionMeshes(): THREE.Mesh[] {
-    const opll = this.group.children.filter((o): o is THREE.Mesh => o.name === "ossification" && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
+    const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
     return [...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...(this.roots?.meshes ?? [])];
   }
 

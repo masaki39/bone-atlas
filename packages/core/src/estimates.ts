@@ -6,7 +6,7 @@ import type { SceneSpec } from "./scene";
  * 手で書く assumptions と違って書き漏れがなく、値を変えれば文も変わる。
  */
 
-type Kind = "slip" | "disc" | "shift" | "collapse" | "fragment" | "canal" | "hernia" | "flavum" | "opll" | "cut" | "displacement";
+type Kind = "slip" | "disc" | "shift" | "collapse" | "fragment" | "canal" | "hernia" | "flavum" | "opll" | "epidural" | "cut" | "displacement";
 
 const NAME: Record<Kind, { en: string; ja: string; unit: string; signed?: boolean }> = {
   slip: { en: "slip", ja: "すべり", unit: "%", signed: true },
@@ -18,6 +18,7 @@ const NAME: Record<Kind, { en: string; ja: string; unit: string; signed?: boolea
   hernia: { en: "herniation size", ja: "ヘルニアの大きさ", unit: " mm" },
   flavum: { en: "ligamentum flavum thickness", ja: "黄色靱帯の厚さ", unit: " mm" },
   opll: { en: "OPLL thickness", ja: "後縦靱帯骨化の厚さ", unit: " mm" },
+  epidural: { en: "thickness of the epidural collection", ja: "硬膜外の血腫・膿瘍の厚さ", unit: " mm" },
   cut: { en: "osteotomy, fracture or opening angle", ja: "骨切り・骨折・開大の角度", unit: "°" },
   displacement: { en: "fracture displacement", ja: "骨折の転位", unit: " mm" },
 };
@@ -50,6 +51,7 @@ function values(s: SceneSpec): Values {
   for (const [id, k] of Object.entries(soft?.cordCompression ?? {})) if (k < 1) put("canal", id, k * 100);
   for (const h of soft?.hernias ?? []) put("hernia", h.joint, h.size);
   for (const f of soft?.flavum ?? []) put("flavum", f.joint, f.thickness);
+  if (soft?.epidural) put("epidural", `${soft.epidural.from}–${soft.epidural.to}`, soft.epidural.thickness);
   if (soft?.opll) put("opll", `${soft.opll.from}–${soft.opll.to}`, soft.opll.thickness);
   return out;
 }

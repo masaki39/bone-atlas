@@ -107,6 +107,15 @@ export interface OpllSpec {
   thickness: number;
 }
 
+/** 硬膜の後ろ (椎弓との間) に縦に広がる血腫・膿瘍 */
+export interface EpiduralSpec {
+  from: string;
+  to: string;
+  tissue: "hematoma" | "abscess";
+  /** 最大の厚み (mm) */
+  thickness: number;
+}
+
 export interface LigamentSpec {
   /** 椎間 (上位椎 ID) */
   joint: string;
@@ -163,6 +172,8 @@ export interface SoftTissueSpec {
   /** 骨のまわりの構造 (既定では描かない) */
   structures?: StructureId[];
   opll?: OpllSpec;
+  /** 脊柱管の後方に縦に広がる硬膜外の血腫・膿瘍 */
+  epidural?: EpiduralSpec;
   /** 黄色靱帯骨化 / 肥厚 */
   flavum?: LigamentSpec[];
   /** DISH: 前縦靱帯の連続した骨化 (右前方) */
