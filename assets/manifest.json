@@ -9522,6 +9522,246 @@
       "method": "auto"
     },
     {
+      "id": "elbow_lucl_upper1_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 1",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 1",
+      "position": [
+        -238.27,
+        241.26,
+        -20.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper2_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 2",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 2",
+      "position": [
+        -236.86,
+        235.06,
+        -20.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper3_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 3",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 3",
+      "position": [
+        -234.51,
+        228.72,
+        -20.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper4_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 4",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 4",
+      "position": [
+        -232.17,
+        222.37,
+        -20.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper5_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 5",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 5",
+      "position": [
+        -229.83,
+        216.02,
+        -19.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper6_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 6",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 6",
+      "position": [
+        -227.49,
+        209.68,
+        -19.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper7_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 7",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 7",
+      "position": [
+        -225.15,
+        203.33,
+        -18.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper8_R",
+      "bone": "ulna_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 8",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 8",
+      "position": [
+        -222.5,
+        197.18,
+        -18.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower1_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 1",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 1",
+      "position": [
+        -239.91,
+        238.16,
+        -16.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower2_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 2",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 2",
+      "position": [
+        -239.08,
+        233.2,
+        -17.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower3_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 3",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 3",
+      "position": [
+        -236.92,
+        228.28,
+        -17.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower4_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 4",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 4",
+      "position": [
+        -234.75,
+        223.36,
+        -18.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower5_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 5",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 5",
+      "position": [
+        -232.59,
+        218.44,
+        -18.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower6_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 6",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 6",
+      "position": [
+        -229.98,
+        213.79,
+        -18.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower7_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 7",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 7",
+      "position": [
+        -227.0,
+        209.38,
+        -17.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower8_R",
+      "bone": "ulna_R",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 8",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 8",
+      "position": [
+        -223.88,
+        205.17,
+        -16.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_anchor_R",
+      "bone": "humerus_R",
+      "name_en": "Suture anchor for the lateral ulnar collateral ligament",
+      "name_ja": "外側尺側側副靱帯のアンカーの入口",
+      "position": [
+        -240.05,
+        239.47,
+        -18.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_anchor_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Suture anchor for the lateral ulnar collateral ligament, tip",
+      "name_ja": "外側尺側側副靱帯のアンカーの先",
+      "position": [
+        -229.36,
+        246.83,
+        -18.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "coronoid_screw_entry_R",
+      "bone": "ulna_R",
+      "name_en": "Coronoid screw entry (back of the ulna)",
+      "name_ja": "鉤状突起のスクリューの入口 (尺骨の後ろ)",
+      "position": [
+        -210.72,
+        202.8,
+        -29.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "coronoid_screw_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Coronoid screw tip",
+      "name_ja": "鉤状突起のスクリューの先",
+      "position": [
+        -211.77,
+        221.4,
+        0.6
+      ],
+      "method": "auto"
+    },
+    {
       "id": "biceps1_R",
       "bone": "humerus_R",
       "name_en": "Biceps brachii, point 1",
@@ -24609,6 +24849,246 @@
         199.73,
         220.28,
         -28.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper1_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 1",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 1",
+      "position": [
+        237.98,
+        239.47,
+        -20.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper2_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 2",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 2",
+      "position": [
+        236.36,
+        233.02,
+        -20.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper3_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 3",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 3",
+      "position": [
+        234.06,
+        226.72,
+        -20.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper4_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 4",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 4",
+      "position": [
+        231.75,
+        220.41,
+        -19.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper5_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 5",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 5",
+      "position": [
+        229.45,
+        214.11,
+        -19.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper6_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 6",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 6",
+      "position": [
+        227.14,
+        207.8,
+        -19.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper7_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 7",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 7",
+      "position": [
+        224.84,
+        201.5,
+        -18.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_upper8_L",
+      "bone": "ulna_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, posterior border 8",
+      "name_ja": "肘の外側尺側側副靱帯の後縁 8",
+      "position": [
+        222.53,
+        195.19,
+        -18.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower1_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 1",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 1",
+      "position": [
+        239.12,
+        236.32,
+        -16.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower2_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 2",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 2",
+      "position": [
+        238.21,
+        231.66,
+        -17.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower3_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 3",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 3",
+      "position": [
+        236.07,
+        226.76,
+        -17.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower4_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 4",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 4",
+      "position": [
+        233.92,
+        221.86,
+        -17.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower5_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 5",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 5",
+      "position": [
+        231.69,
+        217.0,
+        -17.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower6_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 6",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 6",
+      "position": [
+        229.08,
+        212.33,
+        -17.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower7_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 7",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 7",
+      "position": [
+        226.44,
+        207.7,
+        -16.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_lower8_L",
+      "bone": "ulna_L",
+      "name_en": "Lateral ulnar collateral ligament of the elbow, anterior border 8",
+      "name_ja": "肘の外側尺側側副靱帯の前縁 8",
+      "position": [
+        223.65,
+        203.19,
+        -16.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_anchor_L",
+      "bone": "humerus_L",
+      "name_en": "Suture anchor for the lateral ulnar collateral ligament",
+      "name_ja": "外側尺側側副靱帯のアンカーの入口",
+      "position": [
+        239.27,
+        237.53,
+        -18.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_lucl_anchor_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Suture anchor for the lateral ulnar collateral ligament, tip",
+      "name_ja": "外側尺側側副靱帯のアンカーの先",
+      "position": [
+        228.58,
+        244.89,
+        -18.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "coronoid_screw_entry_L",
+      "bone": "ulna_L",
+      "name_en": "Coronoid screw entry (back of the ulna)",
+      "name_ja": "鉤状突起のスクリューの入口 (尺骨の後ろ)",
+      "position": [
+        210.51,
+        201.48,
+        -28.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "coronoid_screw_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Coronoid screw tip",
+      "name_ja": "鉤状突起のスクリューの先",
+      "position": [
+        211.49,
+        218.91,
+        -0.19
       ],
       "method": "auto"
     },

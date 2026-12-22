@@ -1,4 +1,4 @@
-import { comminutedRadialHead, distalHumerusFracture, HAND_BONES, medialElbowOpening, olecranonFracture, radialHeadFracture } from "../fracture";
+import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, medialElbowOpening, olecranonFracture, radialHeadFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -43,6 +43,17 @@ const cubital = (nerve: { swollen?: boolean; moved?: boolean }, torn: boolean, h
   heading,
   jointLigaments: [{ kind: "ulnarNerve", side: "L", ...nerve }, { kind: "osborne", side: "L", ...(torn && { torn }) }],
 });
+
+/** 肘の脱臼 (左)。外側のやや後ろから見る */
+const ELBOW_OUT: SceneSpec = { soft: none, heading: 105 };
+const ELBOW_OUT_FOCUS = ["olecranon_tip_L", "radial_neck_axis_L", "humeral_epicondyle_lateral_L", "elbow_lucl_upper8_L", "olecranon_band10_L"];
+const lucl = (torn = false) => [{ kind: "elbowLucl" as const, side: "L" as const, ...(torn && { torn }) }];
+/** 2 つの骨片が重ならないように、少し前から見る */
+const TRIAD: SceneSpec = { ...ELBOW_OUT, heading: 72 };
+const triad: SceneSpec = { ...TRIAD, fractures: elbowDislocation("L", { triad: true }), jointLigaments: lucl(true) };
+/** 整復して、割れた橈骨頭を取り除いた状態 (鉤状突起の骨片は戻した位置) */
+const triadReduced = [...elbowDislocation("L", { amount: 0, triad: true }).filter((f) => f.bone !== "radius_L"), comminutedRadialHead("L", { resected: true })];
+const TRIAD_IMPLANTS: SceneSpec["implants"] = [{ kind: "coronoidScrew", side: "L" }, { kind: "radialHeadProsthesis", side: "L" }, { kind: "luclAnchor", side: "L" }];
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -294,6 +305,133 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Comminuted fracture",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The fragment pattern and displacement, and the level of the neck cut", "The shape of the implant and the width and length of its stem. The head is sized to this model", "The collateral and annular ligaments and the interosseous membrane are not drawn (torn ones are repaired at the same time)"],
+    },
+  },
+  {
+    id: "elbow-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "肘の後方脱臼 (左)",
+    name_en: "Posterior elbow dislocation (left)",
+    summary: "肘を伸ばして手をつき、尺骨と橈骨が上腕骨の後ろへ外れる。外側の靱帯 (赤い膜) は外側上顆から剥がれている。左肘を外側から見た図 (左が前)。",
+    points: [
+      "大人では肩に次いで多い脱臼。骨折を伴わないものを単純脱臼、伴うものを複合脱臼と分ける。骨折を伴うのは 5〜20%",
+      "多くは後外側へ外れる。外側の靱帯から切れはじめ、前後の関節包、内側へと傷が広がる",
+      "整復の前と後に、手の血の流れと、尺骨・正中・橈骨神経を確かめる",
+      "整復したら、曲げ伸ばしして安定する範囲を調べ、X 線で関節がまっすぐ合っているかと、小さな骨折がないかをみる",
+      "単純脱臼は手術をしないことが多い。長く固定すると肘が固まるので、早くから動かす",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ELBOW_OUT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...ELBOW_OUT, jointLigaments: lucl() },
+    after: { ...ELBOW_OUT, fractures: elbowDislocation("L"), jointLigaments: lucl(true) },
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["前腕が後ろ上へずれる量 (約 3 cm) と、曲がる角度 (25°)", "靱帯の付着部・幅と、切れる場所", "内側の靱帯・関節包・筋・神経・血管は描いていない (脱臼では内側も傷つくことが多い)"],
+    en: {
+      name: "Posterior elbow dislocation (left)",
+      summary: "In a fall on the outstretched hand, the ulna and radius slip behind the humerus. The lateral ligament (red sheet) has pulled off the lateral epicondyle. The left elbow is seen from the outer side (front on the left).",
+      points: [
+        "In adults it is the most common dislocation after the shoulder. It is called simple without a fracture and complex with one; 5–20% come with a fracture",
+        "Most go backward and outward. Damage starts in the lateral ligament and spreads through the capsule, front and back, to the inner side",
+        "Circulation in the hand and the ulnar, median and radial nerves are checked before and after reduction",
+        "After reduction the elbow is moved to find its stable range, and X-rays check that the joint is concentric and that no small fracture was missed",
+        "Simple dislocations are usually treated without surgery. The elbow stiffens if immobilized for long, so it is moved early",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["How far the forearm shifts back and up (about 3 cm) and its flexion (25°)", "The attachments and width of the ligament and where it tears", "The medial ligament, capsule, muscles, nerves and vessels are not drawn (the inner side is often injured as well)"],
+    },
+  },
+  {
+    id: "terrible-triad",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "肘の terrible triad (左)",
+    name_en: "Terrible triad of the elbow (left)",
+    summary: "後方脱臼に、橈骨頭と鉤状突起の骨折が重なったもの。前の支えと外側の支えを同時に失い、整復してもまた外れやすい。左肘を外側のやや前から見た図 (左が前)。",
+    points: [
+      "Hotchkiss が 1996 年に名付けた。治りが悪く、くり返し外れることからこう呼ばれた",
+      "前腕を回外し、外反させる力が加わって後外側へ外れるとき、橈骨頭の前と鉤状突起の先が上腕骨にぶつかって割れる",
+      "鉤状突起は尺骨が後ろへ滑るのを止める壁。橈骨頭は外反を支える。どちらも欠けると不安定になる",
+      "鉤状突起の骨片は先だけの小さいもの (Regan-Morrey I・II 型)、橈骨頭は Mason II・III 型が多い",
+      "小さな骨片は X 線で見落としやすいので、整復したあとに CT を撮る",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ELBOW_OUT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...TRIAD, jointLigaments: lucl() },
+    after: triad,
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: ["骨片の大きさ・割れ方と、残る場所", "前腕がずれる量と曲がる角度、靱帯の切れる場所", "内側の靱帯・関節包・筋・神経・血管は描いていない"],
+    en: {
+      name: "Terrible triad of the elbow (left)",
+      summary: "A posterior dislocation combined with fractures of the radial head and the coronoid process. The front and outer supports are lost together, so the elbow tends to slip out again after reduction. The left elbow is seen from the outer side and slightly in front (front on the left).",
+      points: [
+        "Named by Hotchkiss in 1996 for its poor results and repeated dislocation",
+        "With the forearm supinated and forced into valgus, the elbow dislocates backward and outward, and the front of the radial head and the tip of the coronoid break against the humerus",
+        "The coronoid is the wall that stops the ulna from sliding back, and the radial head resists valgus. Losing both makes the joint unstable",
+        "The coronoid fragment is usually small (Regan-Morrey type I or II) and the radial head fracture Mason type II or III",
+        "Small fragments are easily missed on X-rays, so CT is taken after reduction",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: ["The size, shape and resting place of the fragments", "The shift and flexion of the forearm, and where the ligament tears", "The medial ligament, capsule, muscles, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "terrible-triad-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "terrible triad の手術 (左)",
+    name_en: "Surgery for the terrible triad (left)",
+    summary: "深いところから順に、鉤状突起、橈骨頭、外側の靱帯を治す。ここでは鉤状突起をスクリューで留め、橈骨頭を人工物に置き換え、靱帯をアンカーで外側上顆に戻す。左肘を外側のやや前から見た図 (左が前)。",
+    points: [
+      "外側から入り、割れた橈骨頭のすき間から鉤状突起に届く。深い順に治していく",
+      "鉤状突起の骨片が小さいときは、関節包ごと糸で縛る方法 (suture lasso) も使う。橈骨頭と外側の靱帯が治れば、留めなくてもよいという報告もある",
+      "橈骨頭は、3 つまでの骨片ならスクリューで、粉々なら人工橈骨頭で治す。取り除いたままにはしない",
+      "外側の靱帯は必ず戻す。そのあと曲げ伸ばししてまだ外れるなら、内側の靱帯の修復や、蝶番つきの創外固定を足す",
+      "再手術は平均で約 22% と多い。拘縮、異所性骨化、尺骨神経の症状に注意する",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ELBOW_OUT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: triad,
+    after: { ...TRIAD, fractures: triadReduced, showResected: false, ghost: ["ulna_L", "radius_L"], implants: TRIAD_IMPLANTS, jointLigaments: lucl() },
+    steps: (_, after) => [
+      { ...after, implants: [], jointLigaments: lucl(true), ghost: [] },
+      { ...after, implants: TRIAD_IMPLANTS.slice(0, 1), jointLigaments: lucl(true) },
+      { ...after, implants: TRIAD_IMPLANTS.slice(0, 2), jointLigaments: lucl(true) },
+    ],
+    stepLabels: ["肘を整復し、割れた橈骨頭を取り除く", "鉤状突起の骨片を、尺骨の後ろからスクリューで留める", "人工橈骨頭を入れる", "外側の靱帯をアンカーで外側上顆に戻す"],
+    beforeLabel: "受傷後",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの太さ (2.7 mm)・向きと、アンカーの位置", "人工橈骨頭の形と軸の寸法", "靱帯の付着部と幅、糸の掛け方", "関節包・内側の靱帯は描いていない"],
+    en: {
+      name: "Surgery for the terrible triad (left)",
+      summary: "Repair goes from deep to superficial: coronoid, radial head, then lateral ligament. Here the coronoid is fixed with a screw, the radial head is replaced, and the ligament is anchored back to the lateral epicondyle. The left elbow is seen from the outer side and slightly in front (front on the left).",
+      points: [
+        "Working from the outer side, the coronoid is reached through the gap left by the broken radial head, and structures are repaired from the deepest outward",
+        "Small coronoid fragments can be tied down with the capsule (suture lasso). Some reports find fixation unnecessary once the radial head and lateral ligament are restored",
+        "A radial head in up to three pieces is fixed with screws; a shattered one is replaced. It is not simply removed",
+        "The lateral ligament is always repaired. If the elbow still slips when moved, the medial ligament is repaired or a hinged external fixator added",
+        "Reoperation is frequent, about 22% on average. Watch for stiffness, heterotopic ossification and ulnar nerve symptoms",
+      ],
+      steps: ["Reduce the elbow and remove the broken radial head", "Fix the coronoid fragment with a screw from the back of the ulna", "Insert the radial head prosthesis", "Anchor the lateral ligament back to the epicondyle"],
+      beforeLabel: "Injured",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness (2.7 mm) and direction of the screw and the position of the anchor", "The shape of the prosthesis and the size of its stem", "The attachments and width of the ligament and the suture pattern", "The capsule and medial ligament are not drawn"],
     },
   },
   {
