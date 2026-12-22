@@ -369,6 +369,12 @@ export function weightBearingRatio(get: PointLookup, side: Side): number {
   return (100 * (weightBearingPoint(get, side)[0] - m[0])) / (l[0] - m[0]);
 }
 
+/** 上腕骨の頸体角 (度): 骨幹の軸と、骨頭の中心から頂点へ向かう向きのなす角。 */
+export function humeralNeckShaftAngle(get: PointLookup, side: Side): number {
+  const [head, apex, prox, dist] = ["head_center", "head_apex", "shaft_prox", "shaft_dist"].map((x) => get(`humeral_${x}_${side}`));
+  return angleBetween(sub(apex, head), sub(dist, prox));
+}
+
 /** 前腕の局所座標系 (l: 外側, u: 近位, a: 掌側)。橈骨の骨幹で決めるので、遠位端の骨折では動かない。 */
 export function forearmAxes(get: PointLookup, side: Side): Axes {
   const [prox, origin, lateral] = ["prox", "dist", "lateral"].map((x) => get(`radial_shaft_${x}_${side}`));
@@ -454,6 +460,11 @@ export const MEASURES: MeasureDef[] = [
     id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral centre–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
     requires: [...HIPS, `acetabular_edge_${side}`],
     compute: (g) => lateralCenterEdge(g, side), normal: "25–40°", source: "Zhang D, et al. BMC Musculoskelet Disord 2020",
+  })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `HNSA-${side}`, abbr: "Neck–shaft angle (humerus)", abbr_ja: "上腕骨の頸体角", name_ja: `上腕骨頸体角 (${legSide(side).ja})`, name_en: `Humeral neck–shaft angle (${legSide(side).en})`, unit: "°",
+    requires: ["head_center", "head_apex", "shaft_prox", "shaft_dist"].map((x) => `humeral_${x}_${side}`),
+    compute: (g) => humeralNeckShaftAngle(g, side),
   })),
   ...wrist("L"),
   ...wrist("R"),

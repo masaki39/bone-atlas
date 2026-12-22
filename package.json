@@ -10,7 +10,7 @@
     "check": "node tools/check.mjs",
     "shots": "node tools/shots.mjs",
     "assets:fetch": "uvx python3 pipeline/fetch_bp3d.py",
-    "assets:build": "uvx --with trimesh --with numpy --with scipy --with shapely --with networkx --with rtree python3 pipeline/build_atlas.py",
+    "assets:build": "uvx --with trimesh --with numpy --with scipy --with shapely --with networkx --with rtree --with fast-simplification python3 pipeline/build_atlas.py",
     "assets:debug": "uvx --with trimesh --with numpy --with scipy --with shapely --with networkx --with rtree --with matplotlib python3 pipeline/debug_plot.py",
     "assets:debug-vertebra": "uvx --with trimesh --with numpy --with scipy --with matplotlib python3 pipeline/debug_vertebra.py",
     "site:build": "pnpm --filter ./packages/core build && node apps/standalone/build.mjs",

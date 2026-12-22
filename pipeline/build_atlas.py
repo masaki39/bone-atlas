@@ -27,6 +27,7 @@ from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
 import femur  # noqa: E402
 import acetabulum  # noqa: E402
 import arm  # noqa: E402
+import humerus  # noqa: E402
 import leg  # noqa: E402
 import spine_detail  # noqa: E402
 
@@ -42,7 +43,9 @@ BP3D_TO_ATLAS = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], dtype=float)
 
 def load_mesh(bone: Bone) -> trimesh.Trimesh:
     parts = [load_obj(fj) for fj in bone.fj.split()]
-    return parts[0] if len(parts) == 1 else trimesh.util.concatenate(parts)
+    mesh = parts[0] if len(parts) == 1 else trimesh.util.concatenate(parts)
+    # 肩甲骨だけ面が 2.8 万あるので減らす
+    return mesh.simplify_quadric_decimation(face_count=8000) if bone.id.startswith("scapula") else mesh
 
 
 def load_obj(fj: str) -> trimesh.Trimesh:
@@ -268,6 +271,7 @@ def main() -> None:
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
+        humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
