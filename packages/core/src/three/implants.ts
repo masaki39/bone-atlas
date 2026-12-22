@@ -266,6 +266,7 @@ export class Implants {
       case "malleolarScrew":
       case "lateralTibialPlate":
       case "raftScrews":
+      case "scaphoidScrew":
       case "claviclePlate":
       case "humeralPlate":
       case "humeralHeadScrews":
@@ -385,6 +386,8 @@ export class Implants {
         return this.addLateralTibialPlate(ctx, spec.side);
       case "raftScrews":
         return this.addPegs(ctx, `tibia_${spec.side}`, "raft_screw", spec.side, 4, 1.5, "raft-screws");
+      case "scaphoidScrew":
+        return this.addHeadlessScrew(ctx, `scaphoid_${spec.side}`, "scaphoid_screw", spec.side, spec.diameter ?? 3);
       case "claviclePlate":
         return this.addContouredPlate(ctx, { bone: `clavicle_${spec.side}`, prefix: "clavicle_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.75, name: "clavicle-plate", lift: 0.8 }, () => ({ half: 4.5 }));
       case "humeralPlate":
@@ -830,6 +833,31 @@ export class Implants {
   }
   private addFemoralScrew(ctx: SceneContext, side: Side, which: string, d: number, anchor = `femoral_nail_end_${side}`): void {
     this.addLimbScrew(ctx, `femur_${side}`, `femoral_${which}`, side, d, anchor);
+  }
+  /** 頭のない圧迫スクリュー。両端だけにねじがあり、手前 (entry) の方が太い */
+  private addHeadlessScrew(ctx: SceneContext, bone: string, prefix: string, side: Side, d: number): void {
+    const [eid, tid] = [`${prefix}_entry_${side}`, `${prefix}_tip_${side}`];
+    if (!ctx.atlas.landmarks.has(eid)) return;
+    const [entry, tip] = [v3(ctx.local(eid)), v3(ctx.local(tid))];
+    const dir = tip.clone().sub(entry).normalize();
+    const len = entry.distanceTo(tip);
+    const at = (x: number) => entry.clone().addScaledVector(dir, x);
+    const g = new THREE.Group();
+    g.add(cylinderBetween(entry, tip, d * 0.33, this.materials.rod));
+    const thread = (from: number, to: number, r: number) => {
+      g.add(cylinderBetween(at(from), at(to), r * 0.78, this.materials.rod));
+      for (let x = from + 0.3; x < to; x += 0.9) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.86, r * 0.14, 6, 20), this.materials.rod);
+        ring.position.copy(at(x));
+        ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+        g.add(ring);
+      }
+    };
+    thread(0, len * 0.25, (d / 2) * 1.2);
+    thread(len * 0.65, len, d / 2);
+    g.name = `headless-screw-${bone}`;
+    g.userData.axis = dir.clone().negate();
+    this.attach(ctx, bone, ctx.local(eid), g);
   }
   /** 四肢の骨のスクリュー。which: ランドマークの名前 (`${which}_entry_L` から `${which}_tip_L` へ) */
   private addLimbScrew(ctx: SceneContext, bone: string, which: string, side: Side, d: number, anchor: string): void {

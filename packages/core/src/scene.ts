@@ -269,6 +269,7 @@ export type ImplantSpec =
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
+  | { kind: "scaphoidScrew"; side: Side; diameter?: number } // 舟状骨骨折の、骨に埋まる頭のないスクリュー
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
   | { kind: "humeralHeadScrews"; side: Side } // その骨頭へのロッキングスクリュー (6 本)

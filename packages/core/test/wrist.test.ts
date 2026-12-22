@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { toLocal } from "../src/anatomy";
-import { distalRadiusFracture, fragmentAt, limbAxes } from "../src/fracture";
+import { fromLocal, toLocal, type Local } from "../src/anatomy";
+import { distalRadiusFracture, fragmentAt, limbAxes, moveFragment, scaphoidWaistFracture } from "../src/fracture";
 import { distalRadius } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import type { FractureSpec } from "../src/scene";
@@ -67,5 +67,37 @@ describe("distal radius", () => {
   it("fixation restores the anatomy", () => {
     const g = look(SCENARIO_BY_ID["volar-plating"].after.fractures);
     expect(distance(g("radial_styloid_L"), look()("radial_styloid_L"))).toBeCloseTo(0, 6);
+  });
+});
+
+describe("scaphoid waist fracture", () => {
+  it("the distal pole flexes and the proximal pole stays in place", () => {
+    for (const s of ["L", "R"] as const) {
+      const spec = scaphoidWaistFracture(s, { flexion: 25, gap: 1.5 });
+      const f = limbAxes(atlas, spec.bone)!;
+      const [rest, broken] = [posedLookup(atlas, {}), posedLookup(atlas, {}, [], [spec])];
+      const [entry, tip] = [`scaphoid_screw_entry_${s}`, `scaphoid_screw_tip_${s}`];
+      expect([entry, tip].map((id) => fragmentAt(spec, f, atlas.landmark(id).position))).toEqual([0, 1]);
+      broken(tip).forEach((v, i) => expect(v).toBeCloseTo(rest(tip)[i], 6));
+      // 遠位の骨片の長軸が掌側へ約 25° 倒れ、骨折部は背側が開いて掌側は開かない
+      const n = spec.fragments[0].planes[0].n;
+      const at = (p: Local) => moveFragment(spec.fragments[0], f, fromLocal(f, p));
+      const [c, d] = [at([0, 0, 0]), at(n)].map((p) => toLocal(f, p));
+      const axis = d.map((v, i) => v - c[i]);
+      expect(axis[2], s).toBeGreaterThan(n[2] + 0.3);
+      expect((Math.acos(axis.reduce((sum, v, i) => sum + v * n[i], 0)) * 180) / Math.PI).toBeCloseTo(25, 0);
+      const opening = (p: Local) => toLocal(f, at(p)).reduce((sum, v, i) => sum + (v - p[i]) * n[i], 0);
+      expect(opening([-3, -54, 1])).toBeGreaterThan(opening([-7.5, -54, 12]) + 3);
+    }
+  });
+
+  it("the screw is long, crosses the waist and stays inside the bone", () => {
+    for (const s of ["L", "R"]) {
+      const [entry, tip] = [atlas.landmark(`scaphoid_screw_entry_${s}`), atlas.landmark(`scaphoid_screw_tip_${s}`)];
+      const length = Math.hypot(...entry.position.map((v, i) => v - tip.position[i]));
+      expect(length).toBeGreaterThan(16);
+      expect(length).toBeLessThan(26);
+      expect(entry.meta!.clearance as number).toBeGreaterThan(1.8); // 太い方のねじの半径
+    }
   });
 });
