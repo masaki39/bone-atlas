@@ -8,7 +8,7 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { fromLocal, isVertebra, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
-import { classifyPointAll, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, type PieceLabel } from "../deform";
+import { classifyPointAll, cutTree, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { lerpPose, type Pose } from "../pose";
 import type { CutSpec, MorphSpec, OverlayKind, SceneSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
@@ -24,7 +24,9 @@ import {
   addSvaOverlays,
 } from "./overlays";
 import { Rig } from "./rig";
+import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
+import { cutSolid } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
@@ -144,6 +146,7 @@ export class AtlasViewer {
   private soft: SoftTissue | null = null;
   private implants: Implants | null = null;
   private spacers: THREE.Object3D[] = [];
+  private readonly sectionCaps = new SectionCaps();
   private sceneOverlayOff: (() => void)[] = [];
   private currentScene: SceneSpec = {};
   private pose: Pose = {};
@@ -189,6 +192,7 @@ export class AtlasViewer {
     this.boneMaterial = new THREE.MeshStandardMaterial({ color: options.boneColor ?? 0xe9dfc9, roughness: 0.65, metalness: 0 });
 
     this.scene.add(this.root);
+    this.scene.add(this.sectionCaps.group);
     this.setView("anterior", { target: [0, 60, 0], distance: 1400 });
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
@@ -290,16 +294,18 @@ export class AtlasViewer {
 
   /**
    * 水平断: 高さ y (atlas 座標, mm) より上を描かない。null で解除。
-   * 切り口は中が見えるように裏面も描く。
+   * 切り口は中が見えるように裏面も描く。fill で骨・脊髄の切り口に面を張る (骨の中のインプラントなどは隠れる)。
    */
-  setSection(y: number | null): void {
+  setSection(y: number | null, opts: { fill?: boolean } = {}): void {
     if (y === null) {
       this.renderer.clippingPlanes = [];
+      this.sectionCaps.setHeight(null);
       return;
     }
     this.root.updateMatrixWorld(true);
     const p = this.root.localToWorld(new THREE.Vector3(0, y, 0));
     this.renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), p.y)];
+    this.sectionCaps.setHeight(opts.fill ? p.y : null);
     for (const m of this.boneMaterials.values()) {
       m.side = THREE.DoubleSide;
       m.needsUpdate = true;
@@ -585,7 +591,17 @@ export class AtlasViewer {
       mesh.geometry.computeVertexNormals();
       mesh.geometry.computeBoundingSphere();
       mesh.userData.morphed = true;
+      for (const p of this.pieces.get(id) ?? []) if (p.userData.rest) this.morphPiece(p, m, f);
     }
+  }
+
+  /** 平面で切った部分 (頂点を骨と共有しない) に変形を当てる。 */
+  private morphPiece(piece: THREE.Mesh, m: MorphSpec, f: VertebraFrame): void {
+    const rest = piece.userData.rest as Float32Array;
+    const pos = piece.geometry.getAttribute("position") as THREE.BufferAttribute;
+    for (let i = 0; i < rest.length; i += 3) pos.setXYZ(i / 3, ...morphPoint(m, f, [rest[i], rest[i + 1], rest[i + 2]]));
+    pos.needsUpdate = true;
+    piece.geometry.computeBoundingSphere();
   }
 
   /** 変形した椎骨の上の脊柱を、潰れた上終板に乗せる。 */
@@ -655,6 +671,7 @@ export class AtlasViewer {
       full.removeFromParent();
       const rest = this.restPositions.get(id)!;
       const index = full.geometry.index!;
+      if (this.buildSolidPieces(id, full, rest, myCuts)) continue;
       const groups = new Map<PieceLabel, number[]>();
       const tri: Vec3 = [0, 0, 0];
       for (let i = 0; i < index.count; i += 3) {
@@ -689,6 +706,40 @@ export class AtlasViewer {
     }
   }
 
+  /** 平面で切れる切除 (cutTree) がある骨を、断面にふたのある部分に分ける。なければ false。 */
+  private buildSolidPieces(id: string, full: THREE.Mesh, rest: Float32Array, cuts: CutSpec[]): boolean {
+    const f = this.boneFrame(id);
+    const cut = f && cuts.find((c) => cutTree(c, f));
+    if (!f || !cut) return false;
+    const others = cuts.filter((c) => c !== cut);
+    const normals = full.geometry.getAttribute("normal").array;
+    const morph = this.morphs.get(id);
+    const list: THREE.Mesh[] = [];
+    for (const [label, g] of cutSolid(rest, normals, full.geometry.index!.array, cutTree(cut, f)!, f, (p) => classifyPointAll(others, this.boneFrame, id, p))) {
+      // 椎弓形成の溝と割れ目は、開いた椎弓に重なるので赤く残さない
+      if (label === "removed" && (!this.showResected || cut.kind === "laminoplastyFrench")) continue;
+      const mesh = new THREE.Mesh(g, label === "removed" ? this.resectedMaterial : full.material);
+      mesh.name = `${id}:${label}`;
+      mesh.userData.bone = id;
+      mesh.userData.piece = label;
+      mesh.userData.rest = new Float32Array(g.getAttribute("position").array);
+      mesh.visible = !this.hidden.has(id);
+      if (label === "removed") mesh.renderOrder = 3;
+      if (morph) this.morphPiece(mesh, morph, f);
+      this.segmentForLabel(id, label).add(mesh);
+      list.push(mesh);
+    }
+    this.pieces.set(id, list);
+    return true;
+  }
+
+  /** 水平断の切り口に面を張る対象。 */
+  private updateSection(): void {
+    if (!this.sectionCaps.active) return;
+    const bones = [...this.pieces.values()].flat().filter((m) => m.visible && m.userData.piece !== "removed");
+    this.sectionCaps.update([...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? [])]);
+  }
+
   /** 椎弓形成のスペーサー (最終状態のみ)。 */
   private addSpacers(): void {
     const mat = MATERIALS.cement();
@@ -704,8 +755,10 @@ export class AtlasViewer {
         p = fromLocal(f, [s * (f.laminaHalf + 0.5), 0, a]);
         q = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [s * (f.laminaHalf - 2.2), 0, a]));
       } else {
-        p = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [1.5, 0, a - 3]));
-        q = rotateAboutUp(f, hinges[1].hinge, hinges[1].rotation, fromLocal(f, [-1.5, 0, a - 3]));
+        // 棘突起の基部は椎体の中央より低い
+        const u = -0.4 * f.height;
+        p = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [SPLIT_GAP / 2, u, a - 2]));
+        q = rotateAboutUp(f, hinges[1].hinge, hinges[1].rotation, fromLocal(f, [-SPLIT_GAP / 2, u, a - 2]));
       }
       const pv = new THREE.Vector3(...p);
       const qv = new THREE.Vector3(...q);
@@ -896,6 +949,7 @@ export class AtlasViewer {
     this.clearScene();
     this.clearOverlays();
     this.hideLandmarks();
+    this.sectionCaps.dispose();
     this.controls.dispose();
     for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
     for (const m of this.boneMaterials.values()) m.dispose();
@@ -930,6 +984,7 @@ export class AtlasViewer {
       const ctx = this.ctx;
       this.soft?.update(ctx);
       this.implants?.update(ctx);
+      this.updateSection();
     }
     for (const o of this.overlays.values()) this.updateOverlay(o);
     for (const l of this.labels.values()) {

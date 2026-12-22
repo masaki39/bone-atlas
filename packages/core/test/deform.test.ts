@@ -1,48 +1,159 @@
 import { describe, expect, it } from "vitest";
-import { fromLocal, type Local, type VertebraFrame } from "../src/anatomy";
-import { classifyPoint, PARS_GAP } from "../src/deform";
+import { fromLocal, toLocal, vertebraFrame, type VertebraFrame } from "../src/anatomy";
+import { classifyPoint, cutTree, GROOVE, laminoplastyHinges, PARS_GAP, type PieceLabel } from "../src/deform";
 import type { CutSpec } from "../src/scene";
+import { cutSolid, fillSection, sliceAtHeight } from "../src/three/solid";
+import * as THREE from "three";
+import type { Vec3 } from "../src/types";
+import { atlas, geometry } from "./helpers";
 
-// 腰椎くらいの寸法の、軸がそろった椎骨。
-const f: VertebraFrame = {
-  bone: "L5",
-  origin: [0, 0, 0],
-  left: [1, 0, 0],
-  up: [0, 1, 0],
-  ant: [0, 0, 1],
-  height: 30,
-  depth: 35,
-  halfWidth: 25,
-  uSup: 15,
-  uInf: -15,
-  aAnt: 17.5,
-  aPost: -17.5,
-  aCanalPost: -32,
-  laminaHalf: 12,
-};
-const cut: CutSpec = { bone: "L5", kind: "parsDefect" };
-const at = (p: Local) => classifyPoint(cut, f, fromLocal(f, p));
+/** 骨を切って、部分ごとの三角形 (頂点を共有しない) を返す。 */
+function pieces(bone: string, kind: CutSpec["kind"]) {
+  const cut: CutSpec = { bone, kind };
+  const f = vertebraFrame(atlas, bone)!;
+  const g = geometry(bone);
+  const out = cutSolid(g.positions, g.positions, g.index, cutTree(cut, f)!, f);
+  return { cut, f, g, out: new Map([...out].map(([k, v]) => [k, v.getAttribute("position").array as Float32Array])) };
+}
 
-describe("parsDefect", () => {
-  const l = f.laminaHalf; // 関節突起間部の外側
-  const u = f.uInf + 0.35 * f.height;
-  const edge = f.aCanalPost + 2; // 取り残される椎弓との境目
+/** 閉じた面の体積 (mm³)。ふたが欠けていると合わなくなる。 */
+function volume(pos: ArrayLike<number>, o: Vec3 = [0, 0, 0]): number {
+  let v = 0;
+  for (let i = 0; i < pos.length; i += 9) {
+    const [a, b, c] = [0, 3, 6].map((k) => [pos[i + k] - o[0], pos[i + k + 1] - o[1], pos[i + k + 2] - o[2]]);
+    v += a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+  }
+  return v / 6;
+}
 
-  it("removes only a narrow slit across the pars", () => {
-    expect(at([l, u, edge + 0.5])).toBe("removed");
-    expect(at([-l, u, edge + PARS_GAP - 0.5])).toBe("removed");
-    expect(at([l, u, edge + PARS_GAP + 0.5])).toBe("keep");
-    expect(at([l, u, edge + 6])).toBe("keep");
-    expect(PARS_GAP).toBeLessThanOrEqual(4);
+/** つながった塊ごとの体積 (大きい順)。 */
+function components(pos: Float32Array, o: Vec3): number[] {
+  const parent = new Map<string, string>();
+  const find = (k: string): string => {
+    while (parent.get(k)! !== k) k = parent.get(k)!;
+    return k;
+  };
+  const key = (i: number) => [0, 1, 2].map((k) => Math.round(pos[i + k] * 500)).join();
+  for (let i = 0; i < pos.length; i += 3) if (!parent.has(key(i))) parent.set(key(i), key(i));
+  for (let i = 0; i < pos.length; i += 9) for (const k of [3, 6]) parent.set(find(key(i + k)), find(key(i)));
+  const groups = new Map<string, number[]>();
+  for (let i = 0; i < pos.length; i += 9) {
+    const r = find(key(i));
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r)!.push(...pos.slice(i, i + 9));
+  }
+  return [...groups.values()].map((p) => volume(p, o)).sort((a, b) => b - a);
+}
+
+const whole = (g: ReturnType<typeof geometry>) => Float32Array.from(Array.from(g.index).flatMap((i) => [g.positions[i * 3], g.positions[i * 3 + 1], g.positions[i * 3 + 2]]));
+
+describe("cutSolid", () => {
+  for (const [bone, kind] of [["L5", "parsDefect"], ["C3", "laminoplastyFrench"], ["C4", "laminoplastyFrench"], ["C5", "laminoplastyFrench"], ["C6", "laminoplastyFrench"]] as const) {
+    it(`${bone} ${kind}: the pieces are closed and add up to the whole bone`, () => {
+      const { f, g, out } = pieces(bone, kind);
+      const total = volume(whole(g));
+      expect([...out.values()].reduce((s, p) => s + volume(p), 0) / total).toBeCloseTo(1, 3);
+      // 閉じた面の体積は原点の取り方によらない
+      for (const [label, p] of out) expect(Math.abs(volume(p, [500, 300, -400]) - volume(p, f.origin)), label).toBeLessThan(total * 1e-3);
+    });
+
+    it(`${bone} ${kind}: the cut faces are flat, not jagged`, () => {
+      // どの頂点も自分の部分の中か、その境目の平面の上にある
+      const { cut, f, out } = pieces(bone, kind);
+      for (const [label, p] of out) {
+        for (let i = 0; i < p.length; i += 9) {
+          const c = [0, 1, 2].map((k) => (p[i + k] + p[i + 3 + k] + p[i + 6 + k]) / 3);
+          for (let v = 0; v < 9; v += 3) {
+            const q = [0, 1, 2].map((k) => p[i + v + k] + (c[k] - p[i + v + k]) * 0.02) as Vec3;
+            const area = new THREE.Triangle(...([0, 3, 6].map((k) => new THREE.Vector3(p[i + k], p[i + k + 1], p[i + k + 2])) as [THREE.Vector3, THREE.Vector3, THREE.Vector3])).getArea();
+            // 切り口そのものの三角形は平面上なのでラベルが決まらない: 外側の面だけを見る
+            if (area > 0.05 && !onPlane(cut, f, p, i)) expect(classifyPoint(cut, f, q)).toBe(label);
+          }
+        }
+      }
+    });
+  }
+});
+
+/** 三角形が切る平面の上に寝ているか */
+function onPlane(cut: CutSpec, f: VertebraFrame, p: Float32Array, i: number): boolean {
+  const L = [0, 3, 6].map((k) => toLocal(f, [p[i + k], p[i + k + 1], p[i + k + 2]]));
+  const walk = (t: ReturnType<typeof cutTree>): boolean => {
+    if (!t || typeof t === "string") return false;
+    const { n, k } = t.plane;
+    return L.every((q) => Math.abs(n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - k) < 1e-3) || walk(t.below) || walk(t.above);
+  };
+  return walk(cutTree(cut, f));
+}
+
+describe("parsDefect (L5)", () => {
+  const { cut, f, g, out } = pieces("L5", "parsDefect");
+  const total = volume(whole(g));
+  const at = (l: number, u: number, a: number) => classifyPoint(cut, f, fromLocal(f, [l, u, a]));
+
+  it("leaves no island: one body side and one loose lamina", () => {
+    for (const label of ["keep", "lowerSeg"] as PieceLabel[]) {
+      const [main, ...rest] = components(out.get(label)!, f.origin);
+      expect(main, label).toBeGreaterThan(total * 0.05);
+      expect(rest.reduce((s, v) => s + Math.abs(v), 0), label).toBeLessThan(total * 1e-3);
+    }
   });
 
-  it("leaves the posterior lamina loose with the lower segment", () => {
-    expect(at([0, u, f.aCanalPost - 5])).toBe("lowerSeg");
-    expect(at([l, u, edge - 0.5])).toBe("lowerSeg");
-    expect(at([l, f.uInf, f.aCanalPost + 6])).toBe("lowerSeg");
+  it("only removes a narrow cleft on each side", () => {
+    expect(PARS_GAP).toBeLessThanOrEqual(2);
+    expect(volume(out.get("removed")!, f.origin)).toBeLessThan(total * 0.02);
+    expect(components(out.get("removed")!, f.origin).filter((v) => v > 1)).toHaveLength(2);
   });
 
-  it("keeps the vertebral body", () => {
-    expect(at([0, 0, 0])).toBe("keep");
+  it("the lamina, spinous process and inferior facets are loose; the body and superior facets stay", () => {
+    expect(at(0, f.uInf + 0.2 * f.height, f.aCanalPost - 8)).toBe("lowerSeg");
+    for (const s of [1, -1]) {
+      expect(at(s * f.laminaHalf, f.uInf - 5, f.aCanalPost + 4)).toBe("lowerSeg");
+      expect(at(s * f.laminaHalf * 1.2, f.uInf, f.aCanalPost + 4)).toBe("lowerSeg");
+      expect(at(s * f.laminaHalf, f.uSup, f.aCanalPost + 7)).toBe("keep");
+    }
+    expect(at(0, 0, 0)).toBe("keep");
+  });
+});
+
+describe("laminoplastyFrench", () => {
+  for (const bone of ["C3", "C4", "C5", "C6"]) {
+    it(`${bone}: two flaps bend about the bottom of a groove, still touching the lateral mass`, () => {
+      const { cut, f, g, out } = pieces(bone, "laminoplastyFrench");
+      const total = volume(whole(g));
+      const [l, r] = (["flapL", "flapR"] as const).map((k) => volume(out.get(k)!, f.origin));
+      expect(Math.abs(l - r) / (l + r)).toBeLessThan(0.15);
+      expect(l + r).toBeGreaterThan(total * 0.1);
+      expect(volume(out.get("removed")!, f.origin)).toBeLessThan(total * 0.06);
+      for (const h of laminoplastyHinges({ ...cut, angle: 25 }, f)) {
+        const [hl, , ha] = toLocal(f, h.hinge);
+        const s = Math.sign(hl);
+        const at = (dl: number, da: number) => classifyPoint(cut, f, fromLocal(f, [hl + s * dl, 0, ha + da]));
+        // ヒンジの両脇は椎弓と外側塊、すぐ後ろは溝
+        expect(at(-0.2, 0)).toBe(h.label);
+        expect(at(0.2, 0)).toBe("keep");
+        expect(at(0, -2)).toBe("removed");
+      }
+      // 棘突起の先は削らず、正中で 2 つに割るだけ
+      expect(classifyPoint(cut, f, fromLocal(f, [6, f.uInf - 4, f.aCanalPost - 12]))).toBe("flapL");
+      expect(classifyPoint(cut, f, fromLocal(f, [-6, f.uInf - 4, f.aCanalPost - 12]))).toBe("flapR");
+      // 25° 開いても溝は閉じきらない
+      expect(GROOVE.lateral + GROOVE.medial).toBeGreaterThan(25);
+    });
+  }
+});
+
+describe("section", () => {
+  it("fills a horizontal cut and keeps holes open", () => {
+    const g = new THREE.TorusGeometry(10, 2, 24, 64).rotateX(Math.PI / 2);
+    const tris = fillSection(sliceAtHeight(g, new THREE.Matrix4(), 0.1), [0, 1, 0]);
+    let area = 0;
+    for (let i = 0; i < tris.length; i += 9) {
+      const [ax, , az, bx, , bz, cx, , cz] = tris.slice(i, i + 9);
+      const s = ((bz - az) * (cx - ax) - (bx - ax) * (cz - az)) / 2;
+      expect(s).toBeGreaterThanOrEqual(0); // 表が上
+      area += s;
+    }
+    expect(area / (Math.PI * (12 ** 2 - 8 ** 2))).toBeCloseTo(1, 1);
   });
 });

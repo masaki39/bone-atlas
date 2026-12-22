@@ -24,6 +24,7 @@
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。before / after の `SceneSpec` と要点・計測 |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
+| `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
 | `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断) |
 
 ## コマンド
@@ -54,6 +55,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 自動推定ランドマークを直すときは pipeline を変えるか、デモの `/editor` で `landmarks.manual.json` に上書きを保存する。
 - モデルは BodyParts3D（CC BY 4.0）。表示するページにはクレジットを入れる。
 - 新しい疾患・術式は、まず `SceneSpec` で書けるか考え、足りなければ `scene.ts` に型、`deform.ts` / `three/*` に描画を足す。シナリオは `scenarios.ts` に追加し、`test/scenarios.test.ts` が計測可能かを確かめる。
+- 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。
 - レビューコメント: dev UI (`/cases` のコメント欄) から `review-comments.json` (リポジトリ直下、git 管理外) に保存される。形式は `[{ id, page, target, body, createdAt, done }]` で、`target` はシナリオ ID。`done: false` が未対応。対応したら dev UI のチェックか `POST /api/comments {"done": {"id": n, "done": true}}` で対応済みにする。
