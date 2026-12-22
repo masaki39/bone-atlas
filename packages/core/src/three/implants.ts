@@ -272,6 +272,26 @@ function meniscusWedge(rim: RimPoint[], f0: number, f1: number, t0 = 0, t1 = rim
   return toCreasedNormals(g, Math.PI / 6);
 }
 
+/** 点の格子から、厚みのある膜の形を作る。inner と outer は、面の外向き (行 × 列) に沿った 2 つの面の位置 (mm) */
+function sheet(rows: THREE.Vector3[][], inner: number, outer: number): THREE.BufferGeometry {
+  const [m, n] = [rows.length, rows[0].length];
+  const at = (j: number, i: number) => rows[Math.min(m - 1, Math.max(0, j))][Math.min(n - 1, Math.max(0, i))];
+  const normal = (j: number, i: number) => at(j, i + 1).clone().sub(at(j, i - 1)).cross(at(j + 1, i).clone().sub(at(j - 1, i))).normalize();
+  // 外向きは、弧のふくらむ側
+  const bulge = at(m >> 1, n >> 1).clone().multiplyScalar(2).sub(at(m >> 1, 0)).sub(at(m >> 1, n - 1));
+  const sign = normal(m >> 1, n >> 1).dot(bulge) < 0 ? -1 : 1;
+  const layer = (d: number) => rows.map((r, j) => r.map((p, i) => p.clone().addScaledVector(normal(j, i), d * sign)));
+  const [lo, hi] = [layer(inner), layer(outer)];
+  const pos: number[] = [];
+  const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3) => [a, b, c, b, d, c].forEach((p) => pos.push(p.x, p.y, p.z));
+  for (let j = 0; j < m - 1; j++) for (let i = 0; i < n - 1; i++) for (const l of [lo, hi]) quad(l[j][i], l[j][i + 1], l[j + 1][i], l[j + 1][i + 1]);
+  for (let i = 0; i < n - 1; i++) for (const j of [0, m - 1]) quad(lo[j][i], lo[j][i + 1], hi[j][i], hi[j][i + 1]);
+  for (let j = 0; j < m - 1; j++) for (const i of [0, n - 1]) quad(lo[j][i], lo[j + 1][i], hi[j][i], hi[j + 1][i]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  return toCreasedNormals(g, Math.PI / 4);
+}
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -287,6 +307,7 @@ export class Implants {
     polyethylene: MATERIALS.polyethylene(),
     tube: MATERIALS.tube(),
     ligament: MATERIALS.ligament(),
+    membrane: MATERIALS.membrane(),
     muscle: MATERIALS.muscle(),
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
@@ -371,6 +392,9 @@ export class Implants {
       case "pcl":
       case "pclTunnels":
       case "pclGraft":
+      case "mpfl":
+      case "mpflAnchors":
+      case "mpflGraft":
       case "menisci":
       case "meniscusSutures":
       case "supraspinatus":
@@ -554,6 +578,12 @@ export class Implants {
       case "acl":
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
+      case "mpfl":
+        return this.addMpfl(ctx, spec.side, !!spec.torn);
+      case "mpflAnchors":
+        return this.addMpflAnchors(ctx, spec.side);
+      case "mpflGraft":
+        return this.addMpflGraft(ctx, spec.side);
       case "menisci":
         return this.addMenisci(ctx, spec.side, !!spec.torn);
       case "meniscusSutures":
@@ -1013,6 +1043,72 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
+  }
+
+  private mpflLine(ctx: SceneContext, key: string, side: Side): THREE.Vector3[] {
+    const out: THREE.Vector3[] = [];
+    for (let i = 1; ctx.atlas.landmarks.has(`mpfl_${key}${i}_${side}`); i++) out.push(v3(ctx.local(`mpfl_${key}${i}_${side}`)));
+    return out;
+  }
+
+  /** 内側膝蓋大腿靱帯。上縁と下縁の間に張った薄い膜。断裂では大腿骨側と膝蓋骨側の断端に分かれる (切れる場所と厚さは推定) */
+  private addMpfl(ctx: SceneContext, side: Side, torn: boolean): void {
+    const [upper, lower] = ["upper", "lower"].map((k) => this.mpflLine(ctx, k, side));
+    if (upper.length < 2 || upper.length !== lower.length) return;
+    const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
+    const ragged = [0, 0.5, -0.3, 0.7, 0.1, 0.8, -0.2, 0.4, 0];
+    const n = 24;
+    /** 長さの t0〜t1 の部分。jag は端をぎざぎざにする量 */
+    const band = (bone: string, t0: number, t1: number, jag: [number, number]) => {
+      const rows = ragged.map((r, j) => {
+        const [from, to] = [t0 + jag[0] * r, t1 + jag[1] * r];
+        return Array.from({ length: n + 1 }, (_, i) => {
+          const t = from + ((to - from) * i) / n;
+          return a.getPoint(t).lerp(b.getPoint(t), j / (ragged.length - 1));
+        });
+      });
+      const mesh = new THREE.Mesh(sheet(rows, 0.5, 2.1), this.materials.membrane);
+      mesh.name = `mpfl-${bone}`;
+      this.attach(ctx, bone, rows[4][0].toArray(), mesh);
+    };
+    if (!torn) band(`femur_${side}`, 0, 1, [0, 0]);
+    else {
+      band(`femur_${side}`, 0, 0.2, [0, 0.06]);
+      band(`patella_${side}`, 0.72, 1, [0.06, 0]);
+    }
+  }
+
+  /** 膝蓋骨の内側の縁に打つ 2 本のアンカー */
+  private addMpflAnchors(ctx: SceneContext, side: Side): void {
+    const at = [1, 2].map((i) => [this.mpflLine(ctx, `graft${i}_`, side).at(-1), `mpfl_anchor${i}_tip_${side}`] as const);
+    const g = new THREE.Group();
+    g.name = `mpfl-anchors-${side}`;
+    for (const [p, tip] of at) {
+      if (!p || !ctx.atlas.landmarks.has(tip)) return;
+      const end = v3(ctx.local(tip));
+      g.add(cylinderBetween(p, end, 1.5, this.materials.ti));
+      g.userData.axis = p.clone().sub(end).normalize();
+    }
+    this.attach(ctx, `patella_${side}`, at[0][0]!.toArray(), g);
+  }
+
+  /** 移植腱: 大腿骨の孔に折り返しを入れてスクリューで留め、2 本の脚を膝蓋骨のアンカーへ渡す (太さは推定) */
+  private addMpflGraft(ctx: SceneContext, side: Side): void {
+    const legs = [1, 2].map((i) => this.mpflLine(ctx, `graft${i}_`, side));
+    const tip = `mpfl_tunnel_tip_${side}`;
+    if (legs.some((l) => !l.length) || !ctx.atlas.landmarks.has(tip)) return;
+    const [p, end] = [legs[0][0], v3(ctx.local(tip))];
+    const dir = end.clone().sub(p).normalize();
+    const g = new THREE.Group();
+    g.name = `mpfl-graft-${side}`;
+    for (const l of legs) g.add(new THREE.Mesh(buildTube(l, l.map(() => 1.8), 12, 6), this.materials.ligament));
+    const bend = new THREE.Mesh(new THREE.SphereGeometry(2.6, 20, 14), this.materials.ligament);
+    bend.position.copy(p);
+    g.add(bend, cylinderBetween(p, end, 3.5, this.materials.tube));
+    const beside = new THREE.Vector3(0, 1, 0).addScaledVector(dir, -dir.y).normalize().multiplyScalar(1.5);
+    const inside = (x: number, s: number) => p.clone().addScaledVector(dir, x).addScaledVector(beside, s);
+    g.add(cylinderBetween(inside(0, -1), inside(24, -1), 1.9, this.materials.ligament), cylinderBetween(inside(1, 1), inside(21, 1), 1.9, this.materials.peek, 1.6));
+    this.attach(ctx, `femur_${side}`, p.toArray(), g);
   }
 
   /** 半月板の外縁の点 (骨の局所座標) と、その点での幅・高さなど */

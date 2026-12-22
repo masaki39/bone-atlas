@@ -128,6 +128,7 @@
 - New scenarios `rotator-cuff-tear` and `rotator-cuff-repair` (`jointLigaments` kind `supraspinatus`, implants `cuffAnchors` and `cuffSutures`, landmarks `supraspinatus*` and `cuff_*`).
 - New scenarios `meniscal-tear` and `meniscal-repair` (`jointLigaments` kind `menisci`, implant `meniscusSutures`, landmarks `meniscus_medial*` and `meniscus_lateral*`).
 - New scenarios `t-type-acetabular-fracture` and `t-type-acetabular-fixation` (`tTypeAcetabularFracture`).
+- New scenarios `patellar-dislocation` and `mpfl-reconstruction` (`patellarDislocation`, `jointLigaments` kind `mpfl`, implants `mpflAnchors` and `mpflGraft`, landmarks `mpfl_*`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0

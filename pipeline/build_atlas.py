@@ -33,6 +33,7 @@ import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import meniscus  # noqa: E402
+import mpfl  # noqa: E402
 import lisfranc  # noqa: E402
 import talus  # noqa: E402
 import acl  # noqa: E402
@@ -292,6 +293,7 @@ def main() -> None:
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)
+        mpfl.add_mpfl(lm, meshes[f"femur_{s}"], meshes[f"patella_{s}"], s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
