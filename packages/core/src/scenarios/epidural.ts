@@ -1,5 +1,5 @@
 import type { SceneSpec } from "../scene";
-import { CERVICAL, LUMBAR, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { CERVICAL, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
 const HEMATOMA_GHOST = ["C5", "C6", "C7", "T1", "T2", "T3"];
 const HEMATOMA: SceneSpec = {
@@ -27,9 +27,10 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     groups: CERVICAL,
     focus: ["C5", "C6", "C7", "T1", "T2", "T3"],
     view: "left",
+    section: MIDSAGITTAL,
     measures: [],
-    before: { ghost: HEMATOMA_GHOST },
-    after: HEMATOMA,
+    before: {},
+    after: { ...HEMATOMA, ghost: [] },
     beforeLabel: "正常",
     afterLabel: "硬膜外血腫",
     assumptions: ["血腫の広がり (C6–T2) と厚さ (最大 6 mm)、脊髄の圧迫の強さは図示のために決めた値"],
@@ -104,9 +105,9 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L3"],
-    view: "superior",
-    section: { landmark: "L3_inf_post", offset: 6, fill: true },
+    focus: ["L1", "L2", "L3", "L4", "L5"],
+    view: "left",
+    section: MIDSAGITTAL,
     measures: [],
     before: {},
     after: { soft: { epidural: { from: "L2", to: "L4", tissue: "abscess", thickness: 8 }, cordCompression: { L2: 0.8, L3: 0.6, L4: 0.8 } } },

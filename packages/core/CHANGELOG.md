@@ -99,6 +99,7 @@
 - The vertebral arteries are also drawn in `c1-c2-fusion` and `accf`, and follow the atlas when it moves. `soft.structureLabelAt` sets the level of the name.
 - New scenarios `acetabular-posterior-wall-fracture` and `acetabular-posterior-wall-plating` (`posteriorWallFracture`), with the implants `posteriorWallLag` and `posteriorWallPlate`. A contoured plate twists with the bone where its landmarks carry the surface normal (`meta.nx`, `ny`, `nz`).
 - New scenarios `spinopelvic-dissociation` and `lumbopelvic-fixation` (`spinopelvicDissociation`). Sections take `plane: "sagittal"`.
+- Eleven diseases and injuries of the spinal canal are shown in a midsagittal section, as on MRI (cervical myelopathy, OPLL, epidural hematoma and abscess, burst fracture, discitis, thoracic herniation, lumbar stenosis). Tinted bones keep their tint on the cut face.
 
 ## 0.1.0
 

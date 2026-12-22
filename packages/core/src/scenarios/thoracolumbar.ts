@@ -1,7 +1,7 @@
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
 import { changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
-import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
+import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
@@ -68,6 +68,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "left",
+    section: MIDSAGITTAL,
     // 椎間板高は壊れた終板のあいだで測ることになり、かえって増えて見えるので出さない
     measures: [L.localKyphosis("L3", "L4"), L.bodyHeight("L3"), L.bodyHeight("L4")],
     before: {},
@@ -137,12 +138,12 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     groups: TL,
     focus: ["T9", "T10", "T11", "T12"],
     view: "left",
+    section: MIDSAGITTAL,
     measures: [L.discHeight("T10"), L.canal("T10"), L.canal("T11")],
-    before: { ghost: ["T10", "T11"] },
+    before: {},
     after: {
       pose: discHeight("T10", -0.25),
       soft: { degenerated: ["T10"], hernias: [{ joint: "T10", location: "central", size: 11, calcified: true }], cordCompression: { T10: 0.7, T11: 0.65 } },
-      ghost: ["T10", "T11"],
     },
     beforeLabel: "正常",
     afterLabel: "ヘルニア",

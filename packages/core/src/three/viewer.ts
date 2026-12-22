@@ -196,7 +196,7 @@ export class AtlasViewer {
   private implants: Implants | null = null;
   private structures: Structures | null = null;
   private spacers: THREE.Object3D[] = [];
-  private readonly sectionCaps = new SectionCaps();
+  private readonly sectionCaps: SectionCaps;
   private sceneOverlayOff: (() => void)[] = [];
   private currentScene: SceneSpec = {};
   private pose: Pose = {};
@@ -267,6 +267,7 @@ export class AtlasViewer {
     this.fusedMaterial = this.boneMaterial.clone();
 
     this.scene.add(this.root);
+    this.sectionCaps = new SectionCaps(this.boneMaterial.color);
     this.scene.add(this.sectionCaps.group);
     this.setView("anterior", { target: [0, 60, 0], distance: 1400 });
 

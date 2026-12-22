@@ -34,10 +34,16 @@ function chain(segs: number[]): Vec3[][] {
   const TOL = 1e-3;
   const n = segs.length / 6;
   const cell = (v: number) => Math.round(v / TOL);
-  const starts = new Map<string, number[]>();
-  const ends = new Set<string>();
-  const near = function* (x: number, y: number, z: number) {
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) yield `${cell(x) + i},${cell(y) + j},${cell(z) + k}`;
+  // 升目の番号を 1 つの整数に混ぜる (再生中は毎回呼ばれるので、文字列を作らない)
+  const hash = (i: number, j: number, k: number) => Math.imul(i, 73856093) ^ Math.imul(j, 19349663) ^ Math.imul(k, 83492791);
+  const starts = new Map<number, number[]>();
+  const ends = new Set<number>();
+  const around: number[] = new Array(27);
+  const near = (x: number, y: number, z: number): number[] => {
+    const [a, b, c] = [cell(x), cell(y), cell(z)];
+    let q = 0;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) around[q++] = hash(a + i, b + j, c + k);
+    return around;
   };
   const skip = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
@@ -46,17 +52,18 @@ function chain(segs: number[]): Vec3[][] {
       skip[i] = 1;
       continue;
     }
-    const key = `${cell(x)},${cell(y)},${cell(z)}`;
+    const key = hash(cell(x), cell(y), cell(z));
     const at = starts.get(key);
     if (at) at.push(i);
     else starts.set(key, [i]);
-    ends.add(`${cell(X)},${cell(Y)},${cell(Z)}`);
+    ends.add(hash(cell(X), cell(Y), cell(Z)));
   }
   const next = (x: number, y: number, z: number): number => {
     let best = -1;
-    let dist = Infinity;
+    let dist = 3 * TOL; // 番号が偶然重なった遠くの点は拾わない
     for (const key of near(x, y, z)) {
-      for (const i of starts.get(key) ?? []) {
+      const at = starts.get(key);
+      if (at) for (const i of at) {
         if (skip[i]) continue;
         const d = Math.hypot(segs[i * 6] - x, segs[i * 6 + 1] - y, segs[i * 6 + 2] - z);
         if (d < dist) [best, dist] = [i, d];

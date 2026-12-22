@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -318,9 +318,10 @@ const DEFS: ScenarioDef[] = [
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "left",
+    section: MIDSAGITTAL,
     measures: [L.discHeight("L3"), L.discHeight("L4")],
-    before: withRoots({ soft: { flavum: LSS_NORMAL_FLAVUM }, ghost: ["L3", "L4", "L5"] }, ["L4", "L5"]),
-    after: { ...LSS_ROOTS, ghost: ["L3", "L4", "L5"] },
+    before: withRoots({ soft: { flavum: LSS_NORMAL_FLAVUM } }, ["L4", "L5"]),
+    after: LSS_ROOTS,
     beforeLabel: "正常",
     afterLabel: "狭窄",
     assumptions: [ROOT_ASSUMPTION],
@@ -379,9 +380,10 @@ const DEFS: ScenarioDef[] = [
     groups: CERVICAL,
     focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
     view: "left",
+    section: MIDSAGITTAL,
     measures: [...m("CL", "cSVA"), L.canal("C5")],
-    before: { ghost: vertebraRange("C3", "C7") },
-    after: { ...CSM, ghost: vertebraRange("C3", "C7") },
+    before: {},
+    after: CSM,
     beforeLabel: "正常",
     afterLabel: "脊髄症",
   },
@@ -403,9 +405,10 @@ const DEFS: ScenarioDef[] = [
       groups: CERVICAL,
       focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
       view: "left",
+      section: MIDSAGITTAL,
       measures: m("CL"),
-      before: { ghost: vertebraRange("C2", "C7") },
-      after: opll(type),
+      before: {},
+      after: { ...opll(type), ghost: [] },
       beforeLabel: "正常",
       afterLabel: "OPLL",
       assumptions: ["骨化巣の厚み (最大 5–6 mm)・幅 (約 12 mm)・高位ごとの厚みの配分は図示のために決めた値"],
@@ -563,6 +566,7 @@ const DEFS: ScenarioDef[] = [
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
     view: "left",
+    section: MIDSAGITTAL,
     measures: [L.bodyHeight("L1"), L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
     before: {},
     after: BURST_L1,
