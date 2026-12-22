@@ -314,12 +314,12 @@ function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number]
   const total = len[len.length - 1];
   const n = Math.ceil(total / 1.2);
   const at = Array.from({ length: n + 1 }, (_, k) => {
-  const d = (total * k) / n;
-  const f = Math.max(0, len.findIndex((x) => x >= d - 1e-6)) / div;
-  const m = Math.min(q.length - 2, Math.floor(f));
-  const mix = (a: number, b: number) => a + (b - a) * (f - m);
-  const round = Math.min(...[[d, end[0]], [total - d, end[1]]].map(([x, e]) => (x >= e ? 1 : Math.sqrt(Math.max(0.0025, 1 - (1 - x / e) ** 2)))));
-  return { p: curve.getPointAt(k / n), w: mix(q[m].w, q[m + 1].w) * grow * Math.sqrt(round), h: mix(q[m].h, q[m + 1].h) * grow * round };
+    const d = (total * k) / n;
+    const f = Math.max(0, len.findIndex((x) => x >= d - 1e-6)) / div;
+    const m = Math.min(q.length - 2, Math.floor(f));
+    const mix = (a: number, b: number) => a + (b - a) * (f - m);
+    const round = Math.min(...[[d, end[0]], [total - d, end[1]]].map(([x, e]) => (x >= e ? 1 : Math.sqrt(Math.max(0.0025, 1 - (1 - x / e) ** 2)))));
+    return { p: curve.getPointAt(k / n), w: mix(q[m].w, q[m + 1].w) * grow * Math.sqrt(round), h: mix(q[m].h, q[m + 1].h) * grow * round };
   });
   return buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => across), widths: at.map((x) => x.h) });
 }
@@ -350,6 +350,8 @@ export class Implants {
   /** 進入路の名前 */
   readonly labels: CSS2DObject[] = [];
   private readonly locale: "en" | "ja";
+  /** アキレス腱が切れている側。縫合糸はそれぞれの断端に掛かっただけの形にする */
+  private readonly tornTendons: ReadonlySet<Side>;
   /** 術野の外から入ってくる部品 (`enter`)。dir は親の座標での引き出す向きと距離 */
   private readonly moving: { object: THREE.Object3D; base: THREE.Vector3; out: THREE.Vector3 }[] = [];
 
@@ -361,6 +363,7 @@ export class Implants {
   /** entering に挙げたもの (specs の要素) は `enter(t)` で外から入れて見せられる */
   constructor(ctx: SceneContext, specs: HeldSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<HeldSpec> = new Set()) {
     this.locale = locale;
+    this.tornTendons = new Set(specs.flatMap((s) => (s.kind === "achilles" && s.torn ? [s.side] : [])));
     this.group.name = "implants";
     const track = (s: HeldSpec, build: () => void) => {
       const [a, g] = [this.attached.length, this.group.children.length];
@@ -618,7 +621,7 @@ export class Implants {
       case "achilles":
         return this.addAchilles(ctx, spec.side, !!spec.torn);
       case "achillesSuture":
-        return this.addAchillesSuture(ctx, spec.side, !!spec.apart);
+        return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "lateralAnkle":
         this.addSheetLigament(ctx, "atfl", ["fibula", "talus"], spec.side, spec.torn ? [0.35, 0.6] : null);
         return this.addSheetLigament(ctx, "cfl", ["fibula", "calcaneus"], spec.side, spec.torn ? [0.25, 0.55] : null);

@@ -499,7 +499,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     measures: [],
     before: cordTorn,
     after: { ...cordWhole, implants: [{ kind: "achillesSuture", side: "L" }] },
-    steps: (before) => [{ ...before, implants: [{ kind: "achillesSuture", side: "L", apart: true }] }],
+    steps: (before, after) => [{ ...before, implants: after.implants }],
     stepLabels: ["2 つの断端に糸をかがる", "断端を引き寄せて結ぶ"],
     beforeLabel: "手術前",
     afterLabel: "縫合後",

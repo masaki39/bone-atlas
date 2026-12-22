@@ -300,7 +300,7 @@ export type ImplantSpec =
   | { kind: "meniscusSutures"; side: Side } // 内側半月板の断裂を縫い合わせる縦の糸
   | { kind: "mpflAnchors" | "mpflGraft"; side: Side } // 内側膝蓋大腿靱帯の再建: 膝蓋骨のアンカーと、大腿骨の孔に留めた移植腱
   | { kind: "ankleAnchors" | "ankleSutures"; side: Side } // 足関節の外側靱帯の修復 (Broström 法): 腓骨のアンカーと、靱帯に掛けた糸
-  | { kind: "achillesSuture"; side: Side; apart?: boolean } // アキレス腱の縫合糸 (Krackow 法)。apart: 離れた断端に掛けただけで、まだ引き寄せていない
+  | { kind: "achillesSuture"; side: Side } // アキレス腱の縫合糸 (Krackow 法)。同じ側の jointLigaments の achilles が torn なら、離れた断端に掛けただけの形になる
   | { kind: "cuffAnchors" | "cuffSutures"; side: Side } // 腱板修復術のアンカー (内側列と外側列) と、腱を押さえる糸
   | { kind: "pclTunnels" | "pclGraft"; side: Side } // 後十字靱帯の再建の骨孔と移植腱
   | { kind: "aclGraft"; side: Side } // 骨孔に通した移植腱と、大腿骨の外側のボタン、脛骨のスクリュー
