@@ -56,7 +56,7 @@ export const MATERIALS = {
   rod: () => new THREE.MeshStandardMaterial({ color: 0xc4ccd4, metalness: 0.9, roughness: 0.25 }),
   peek: () => new THREE.MeshStandardMaterial({ color: 0x35a899, roughness: 0.45 }),
   cement: () => new THREE.MeshStandardMaterial({ color: 0xf2f6fa, roughness: 0.85 }),
-  resected: () => new THREE.MeshStandardMaterial({ color: 0xff4d4f, roughness: 0.6, emissive: 0x801a1c, transparent: true, opacity: 0.42, depthWrite: false }),
+  resected: () => new THREE.MeshStandardMaterial({ color: 0xff4d4f, roughness: 0.6, emissive: 0x801a1c, transparent: true, opacity: 0.36, depthWrite: false }),
   tube: () => new THREE.MeshStandardMaterial({ color: 0xb8c4d0, metalness: 0.7, roughness: 0.35, transparent: true, opacity: 0.55 }),
 };
 
