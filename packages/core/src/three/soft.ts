@@ -9,12 +9,12 @@ const RING = 28;
 
 /**
  * 硬膜管の半径 (mm)。level は椎骨 ID か "top" (延髄側) / "bottom" (仙骨側)、squeeze は圧迫後に残る径の割合。
- * 頸椎・腰椎は脊柱管の壁から 0.5 mm 以上離して、正常では脊柱管が開いて見えるようにする
- * (頸椎は C4/5 の椎弓上縁が中心線から 4.8 mm しかない)。
+ * 頸椎・胸椎・腰椎とも脊柱管の壁から 0.5 mm 以上離して、正常では脊柱管が開いて見えるようにする
+ * (頸椎は C4/5 の椎弓上縁が中心線から 4.8 mm、胸椎は T3/4 で 6.3 mm しかない)。
  */
 export function duraRadius(level: string, squeeze = 1): number {
   const region = regionOf(level === "top" ? "C1" : level === "bottom" ? "sacrum" : level);
-  const base = region === "lumbar" || level === "bottom" ? 5.5 : region === "thoracic" ? 6.2 : 4.2;
+  const base = region === "lumbar" || region === "thoracic" || level === "bottom" ? 5.5 : 4.2;
   return base * Math.max(0.45, squeeze);
 }
 

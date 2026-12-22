@@ -46,6 +46,23 @@ describe("dural sac", () => {
     for (const v of ["C3", "C5", "C7"]) expect(cordRadius(v)).toBeLessThan(duraRadius(v));
   });
 
+  it("leaves the normal thoracic canal open, with the cord inside the dural sac", () => {
+    const levels = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "L1"];
+    const geoms = Object.fromEntries(levels.map((v) => [v, geometry(v)]));
+    let minClear = Infinity;
+    for (let i = 0; i < levels.length - 1; i++) {
+      const [a, b] = [mid(levels[i]), mid(levels[i + 1])];
+      for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+        const p: Vec3 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+        const d = Math.min(distanceToSurface(geoms[levels[i]], p), distanceToSurface(geoms[levels[i + 1]], p));
+        minClear = Math.min(minClear, d - (duraRadius(levels[i]) * (1 - t) + duraRadius(levels[i + 1]) * t));
+      }
+    }
+    // 以前の半径 6.2 mm では T3/4 で骨まで 0.1 mm しかなかった (中心線から骨まで 6.3 mm)
+    expect(minClear).toBeGreaterThan(0.5);
+    for (const v of ["T1", "T6", "T12"]) expect(cordRadius(v)).toBeLessThan(duraRadius(v) - 1);
+  });
+
   it("cervical myelopathy still narrows the cord after compression", () => {
     const s = SCENARIOS.find((x) => x.id === "cervical-myelopathy")!;
     expect(s.before.soft?.cordCompression ?? {}).toEqual({});
