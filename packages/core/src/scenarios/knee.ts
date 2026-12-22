@@ -1,4 +1,4 @@
-import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -61,6 +61,11 @@ const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [pat
 const MCL_HEADING = -55;
 const MCL_FOCUS = ["mcl_upper1_L", "mcl_upper8_L", "lateral_epicondyle_L", "tibial_tuberosity_L"];
 const mclTorn: SceneSpec = { soft: none, heading: MCL_HEADING, fractures: medialKneeOpening("L", 11), jointLigaments: [{ kind: "mcl", side: "L", torn: true }] };
+
+/** 後外側支持組織 (左)。外側のやや後ろから見る */
+const PLC_HEADING = 28;
+const PLC_FOCUS = ["fcl_graft1_L", "popliteus7_L", "plc_tibia_front_L", "patella_center_L"];
+const plcTorn: SceneSpec = { soft: none, heading: PLC_HEADING, fractures: lateralKneeOpening("L", 11), jointLigaments: [{ kind: "posterolateral", side: "L", torn: true }] };
 
 /** 膝蓋腱 (左)。外側の斜め前から見る */
 const EXTENSOR: SceneSpec = { soft: none, heading: -40 };
@@ -850,6 +855,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The width (8 mm) and thickness (3 mm) of the graft, and the width (7 mm), depth (28 mm in the femur, 20 mm in the tibia) and direction of the tunnels", "There are many techniques. A single strand replacing only the superficial layer is shown", "The remaining ligament is not drawn. This model has a straight knee, so fixation with the knee bent is not shown"],
+    },
+  },
+  {
+    id: "posterolateral-corner-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝の後外側支持組織の損傷 (左)",
+    name_en: "Posterolateral corner injury of the knee (left)",
+    summary: "膝の内側から力がかかり、外側が開いて、外側側副靱帯・膝窩筋腱・膝窩腓骨靱帯が切れる。左膝を外側のやや後ろから見た図。",
+    points: [
+      "外側側副靱帯は、外側上顆のすぐ後ろ上から腓骨頭の外側へ張り、内反を止める。長さは約 7 cm",
+      "膝窩筋腱は、その 18.5 mm 前から外側側副靱帯の下をくぐり、脛骨のうしろへ回る。膝窩腓骨靱帯は腱と腓骨頭をつなぐ。どちらも下腿の外旋を止める",
+      "単独の損傷は 28% とする報告があり、多くは十字靱帯の損傷を伴う。見逃すと十字靱帯の再建がうまくいかない原因になる",
+      "膝を 30° 曲げたときだけ外側が開けば外側側副靱帯の損傷、伸ばしても開けば十字靱帯の損傷も疑う。開きの増加が 10 mm を超えると III 度",
+      "総腓骨神経の損傷を伴うことがあるので、足首を反らす力と足の甲の感覚を調べる",
+    ],
+    groups: GROUPS,
+    focus: PLC_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none, heading: PLC_HEADING, jointLigaments: [{ kind: "posterolateral", side: "L" }] },
+    after: plcTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["内反の角度 (11°)。III 度の開き (10 mm を超える) になるように決めた。力がかかっていなければ、ほぼ元の位置に戻る", "切れる場所と断端の形", "膝窩筋腱の通り道、膝窩筋と膝窩腓骨靱帯の形と太さ、外側側副靱帯の幅 (5 mm)", "大腿二頭筋・腸脛靱帯・十字靱帯・総腓骨神経は描いていない"],
+    en: {
+      name: "Posterolateral corner injury of the knee (left)",
+      summary: "A force from the inner side opens the outer side of the knee and tears the fibular collateral ligament, the popliteus tendon and the popliteofibular ligament. The left knee is seen from the outer side and slightly behind.",
+      points: [
+        "The fibular (lateral) collateral ligament runs from just above and behind the lateral epicondyle to the outer side of the fibular head and resists varus. It is about 7 cm long",
+        "The popliteus tendon starts 18.5 mm in front of it, passes beneath it and turns behind the tibia. The popliteofibular ligament ties the tendon to the fibular head. Both resist external rotation of the leg",
+        "About 28% are isolated in one report. Most come with a cruciate ligament injury, and a missed injury is one reason why cruciate reconstruction fails",
+        "Opening only at 30° of flexion suggests a collateral ligament tear; opening with the knee straight suggests a cruciate injury too. An increase of more than 10 mm is grade III",
+        "The common peroneal nerve may be injured, so ankle dorsiflexion and sensation on the top of the foot are checked",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The varus angle (11°), chosen to give a grade III opening (over 10 mm). Without load the knee returns almost to its place", "The site of the tears and the shape of the stumps", "The course of the popliteus tendon, the shape and thickness of the popliteus and popliteofibular ligament, and the width of the collateral ligament (5 mm)", "The biceps femoris, iliotibial band, cruciate ligaments and common peroneal nerve are not drawn"],
+    },
+  },
+  {
+    id: "posterolateral-corner-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝の後外側支持組織の再建 (左)",
+    name_en: "Posterolateral corner reconstruction of the knee (left)",
+    summary: "大腿骨・腓骨頭・脛骨に骨孔を作り、2 本の移植腱で外側側副靱帯・膝窩筋腱・膝窩腓骨靱帯を作り直す。骨を透かし、左膝を外側のやや後ろから見た図。",
+    points: [
+      "I 度・II 度は手術をせずに治療することが多く、III 度は手術が勧められる",
+      "縫い合わせる修復より、再建のほうが失敗が少ない (2 つの研究で 37% と 9%、40% と 6%)",
+      "大腿骨の 2 つの孔は 18.5 mm 離し、直径 9 mm・深さ 25 mm で作る。1 つの孔では元の付着部を再現できない",
+      "腓骨の孔 (7 mm) は外側側副靱帯の付着部から後内側へ、脛骨の孔 (9 mm) は前の外側から、腓骨の孔の出口の 1 cm 内側・1 cm 近位へ抜く",
+      "総腓骨神経を先に見つけて守る。脚が O 脚なら、先に骨切りで直すことがある",
+    ],
+    groups: GROUPS,
+    focus: PLC_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: plcTorn,
+    after: { soft: none, heading: PLC_HEADING, ghost: ["femur_L", "tibia_L", "fibula_L"], implants: [{ kind: "plcTunnels", side: "L" }, { kind: "plcGraft", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["開いた外側を閉じる", "腓骨頭・脛骨・大腿骨に骨孔を作る", "2 本の移植腱を通し、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "骨孔の細かい向き、移植腱の太さ (直径 5 mm)、スクリューの大きさ", "腱の端に骨片を付けて留める方法もある", "再建の方法はいくつもあり、大腿骨・腓骨・脛骨の孔に 2 本の腱を通す例を示している", "残った靱帯と膝窩筋、総腓骨神経は描いていない"],
+    en: {
+      name: "Posterolateral corner reconstruction of the knee (left)",
+      summary: "Tunnels are made in the femur, fibular head and tibia, and two tendon grafts replace the fibular collateral ligament, popliteus tendon and popliteofibular ligament. The bones are translucent, and the left knee is seen from the outer side and slightly behind.",
+      points: [
+        "Grade I and II injuries are usually treated without surgery; surgery is recommended for grade III",
+        "Reconstruction fails less often than direct repair (9% against 37% and 6% against 40% in two studies)",
+        "The two femoral tunnels lie 18.5 mm apart, 9 mm wide and 25 mm deep. A single tunnel cannot restore both attachments",
+        "The fibular tunnel (7 mm) runs from the collateral ligament attachment backwards and inwards. The tibial tunnel (9 mm) runs from the front and outer side to a point 1 cm medial and 1 cm proximal to the exit of the fibular tunnel",
+        "The common peroneal nerve is found and protected first. A bow-legged limb may need an osteotomy beforehand",
+      ],
+      steps: ["Close the outer side of the joint", "Make tunnels in the fibular head, tibia and femur", "Pass the two grafts and fix them with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The exact direction of the tunnels, the thickness of the grafts (5 mm) and the size of the screws", "Grafts with bone plugs at the end are also used", "There are many techniques. Two grafts through femoral, fibular and tibial tunnels are shown", "The remaining ligaments, popliteus and common peroneal nerve are not drawn"],
     },
   },
   {
