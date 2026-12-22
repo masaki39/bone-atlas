@@ -50,7 +50,10 @@ export interface CutSpec {
   side?: Side;
   /** laminotomy / tubular / facetectomy / ponte / foraminotomy: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か。腰椎の laminectomy の "inferior" は、頭側の椎弓を左右つながったまま残す */
   part?: "inferior" | "superior";
-  /** laminectomy: 正中から切除する幅 (mm)。省略で、腰椎は関節突起間部を 5 mm 残す幅、ほかは椎弓の外側縁まで */
+  /**
+   * laminectomy / corpectomy: 正中から切除する幅 (mm)。
+   * 省略で、laminectomy は腰椎では関節突起間部を 5 mm 残す幅・ほかは椎弓の外側縁まで、corpectomy は椎体の幅の全部
+   */
   halfWidth?: number;
   /** tubular: 円筒の外径 (mm、既定 16) */
   diameter?: number;

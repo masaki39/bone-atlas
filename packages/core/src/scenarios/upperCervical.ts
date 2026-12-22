@@ -280,7 +280,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION,
       "C1 スクリューの向き (内側 20°・頭側 30°) と骨内の長さ 18 mm は、このモデルの骨に収まるように決めた推定値",
       "C1 スクリューの骨の外の軸 9 mm は、ヘッドが後弓に当たらないように決めた推定値",
-      "C2 スクリュー (直径 3.5 mm) はこのモデルの細い椎弓根に収まりきらず、縁が最大 0.8 mm ほど骨の外に出ている。実際には細い径や別の刺入法を選ぶ",
+      "C2 スクリューの向きは、椎弓根と横突孔のあいだに収まるように探した推定値",
       "完全に整復されたものとして描いた。移植骨は描いていない",
     ],
     en: {
@@ -298,7 +298,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       assumptions: [STEP_ASSUMPTION_EN,
         "The C1 screw direction (20° medial, 30° cranial) and 18 mm length in bone are estimates chosen to stay inside the bone of this model",
         "The 9 mm of C1 screw shank outside the bone is an estimate chosen so that the head clears the posterior arch",
-        "The C2 screw (3.5 mm) does not fit fully inside the narrow pedicle of this model: its edge lies up to about 0.8 mm outside the bone. In practice a thinner screw or another technique would be chosen",
+        "The C2 screw trajectory was searched to fit between the pedicle and the transverse foramen",
         "Complete reduction is assumed; the bone graft is not drawn",
       ],
     },

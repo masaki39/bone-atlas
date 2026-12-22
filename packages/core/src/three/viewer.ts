@@ -648,7 +648,7 @@ export class AtlasViewer {
   /**
    * from → to へなめらかに動かす。ポーズ・骨折の潰れ・骨切りの角度・椎弓の開き方を補間し、
    * 切除される椎間板・ヘルニアは薄れて消える。インプラントなど to にしかないものは最後に現れるが、
-   * 骨の位置が from と to で同じなら、インプラントは術野の外から入ってくる。
+   * 骨の位置が from と to で同じなら、インプラントは術野の外から入ってくる。セメントは骨の動きに合わせてふくらむ。
    */
   animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
     if (this.disposed) return Promise.resolve();
@@ -692,9 +692,10 @@ export class AtlasViewer {
   /** 骨の形と位置が同じ 2 つの状態の間では、to で加わるインプラントを術野の外から入れて見せる (applyTween の enter)。 */
   private addEntering(from: SceneSpec, to: SceneSpec): void {
     const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-    if (!same(from.pose ?? {}, to.pose ?? {}) || !same(from.morphs ?? [], to.morphs ?? []) || !same(from.cuts ?? [], to.cuts ?? [])) return;
+    const still = same(from.pose ?? {}, to.pose ?? {}) && same(from.morphs ?? [], to.morphs ?? []) && same(from.cuts ?? [], to.cuts ?? []);
     const had = from.implants ?? [];
-    const entering = (to.implants ?? []).filter((i) => !had.some((j) => same(i, j)));
+    // セメントは、椎体が持ち上がるのに合わせてふくらむ
+    const entering = (to.implants ?? []).filter((i) => (still || i.kind === "cement") && !had.some((j) => same(i, j)));
     if (!entering.length) return;
     this.implants?.dispose();
     this.implants = new Implants(this.ctx, [...had, ...entering], to.arrows ?? [], this.locale, new Set(entering));

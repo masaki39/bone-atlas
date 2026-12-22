@@ -181,6 +181,11 @@ export class Implants {
   /** 術野の外から入ってくる部品 (`enter`)。dir は親の座標での引き出す向きと距離 */
   private readonly moving: { object: THREE.Object3D; base: THREE.Vector3; out: THREE.Vector3 }[] = [];
 
+  private readonly cements: { mesh: THREE.Mesh; bone: string; fill: number }[] = [];
+  /** ふくらみながら現れるセメントと、その体積の割合 */
+  private readonly growing = new Set<THREE.Object3D>();
+  private growth = 1;
+
   /** entering に挙げたもの (specs の要素) は `enter(t)` で外から入れて見せられる */
   constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<ImplantSpec> = new Set()) {
     this.locale = locale;
@@ -229,7 +234,11 @@ export class Implants {
       case "interspinous":
         out.set(0, 0, -1);
         break;
-      default: // 歯突起スクリュー・セメント・レトラクターは動かさず、最後に現れる
+      case "cement":
+        this.growing.add(object);
+        this.growth = 0;
+        return;
+      default: // 歯突起スクリュー・レトラクターは動かさず、最後に現れる
         object.visible = false;
         return;
     }
@@ -241,6 +250,7 @@ export class Implants {
   /** 入ってくる途中の位置にする (0 = 術野の外、1 = 置き終わり)。 */
   enter(t: number): void {
     for (const m of this.moving) m.object.position.copy(m.base).addScaledVector(m.out, 1 - t);
+    this.growth = t;
   }
 
   /** 毎回 matrix を書き換える部品を、動かせるように入れ物に入れて加える。 */
@@ -545,11 +555,22 @@ export class Implants {
     if (!f) return;
     const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), this.materials.cement);
     m.name = `cement-${bone}`;
-    const basis = localBasis(f);
-    m.quaternion.setFromRotationMatrix(basis);
-    m.scale.set(f.halfWidth * 0.62 * fill, f.height * 0.36 * fill, f.depth * 0.36 * fill);
-    m.position.set(...fromLocal(f, [0, (f.uSup + f.uInf) / 2, (f.aAnt + f.aPost) / 2 + 1]));
+    m.quaternion.setFromRotationMatrix(localBasis(f));
+    this.cements.push({ mesh: m, bone, fill });
     this.attach(ctx, bone, f.origin, m);
+  }
+
+  /** 椎体の (潰れた) 高さに合わせて置く。ふくらんでいる途中 (growth < 1) は小さくする。 */
+  private updateCements(ctx: SceneContext): void {
+    for (const { mesh, bone, fill } of this.cements) {
+      const f = ctx.frame(bone);
+      if (!f) continue;
+      const a = (f.aAnt + f.aPost) / 2 + 1;
+      const [top, bottom] = [f.uSup, f.uInf].map((u) => v3(ctx.morph ? ctx.morph(bone, fromLocal(f, [0, u, a])) : fromLocal(f, [0, u, a])));
+      const k = fill * Math.cbrt(this.growing.has(mesh) ? Math.max(this.growth, 1e-3) : 1);
+      mesh.scale.set(f.halfWidth * 0.62 * k, top.distanceTo(bottom) * 0.36 * k, f.depth * 0.36 * k);
+      mesh.position.copy(top.add(bottom).multiplyScalar(0.5));
+    }
   }
 
   // ------------------------------------------------------------ 内視鏡・レトラクター
@@ -620,6 +641,7 @@ export class Implants {
 
   update(ctx: SceneContext): void {
     this.updateRods(ctx);
+    this.updateCements(ctx);
     for (const s of this.struts) s.update(ctx);
   }
 

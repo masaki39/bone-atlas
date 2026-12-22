@@ -8,6 +8,8 @@
 - Screw landmarks are searched so that the shaft stays inside the bone (`meta.clearance` holds the smallest distance from the axis to the surface). Screws are drawn thinner where the pedicle is narrow. The S2AI entry lies between the S1 and S2 foramina, the iliac screw entry at the most prominent part of the ilium.
 - `fusion(..., { pelvis })` takes `"iliac"` or `"S2AI"`; the long fusions use iliac screws.
 - `tubular` cut: MED removes only the bone in line with the tube. `laminectomy` with `part: "inferior"` leaves the cranial lamina (PLIF). `facetectomy` with `part: "superior"` removes only the tip of the superior articular process, and spares the transverse process and the screw entry (TLIF).
+- `ponte` cuts are V-shaped (lowest in the midline) and take the superior articular processes of the lower vertebra (`part: "superior"`). `corpectomy` accepts `halfWidth`; ACCF keeps the side walls of the body.
+- Cement grows while the body is lifted (BKP). C2 pedicle screws stay clear of the transverse foramen.
 - `spinousSplit` cut: the spinous process is split in the midline, detached at its base and opened sideways (`displacement`, `angle`). The laminotomy scenario now goes through it step by step; `CutSpec.midline` opens the window across the midline.
 - Lumbar laminectomy is narrower: it leaves 5 mm of the pars laterally and widens towards the canal. `CutSpec.halfWidth` sets another width.
 - `compressed: "foramen"` finds the gap that is left between the bones and squeezes the root into it (`squeezedPath`). Lumbar foraminal stenosis shows the L4 and L5 roots.

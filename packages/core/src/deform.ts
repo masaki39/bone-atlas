@@ -105,6 +105,9 @@ export const LAMINOTOMY = { keep: 5, isthmus: 14.5, medial: 3, flare: 0.45 };
 /** 棘突起縦割で棘突起を椎弓から離す位置: 脊柱管の後壁からの深さと、正中からの幅 (mm)。この骨の L4 の椎弓の厚みに合わせた推定 */
 export const SPINOUS_BASE = { depth: 8, half: 8 };
 
+/** Ponte 骨切りの V 字: 上位椎の縁 (下終板から下へ)・下位椎の縁 (上終板から下へ) の正中での高さ (椎体高に対する割合) と、外へ 1 mm につき上がる量。推定 (見て合わせた形) */
+export const PONTE = { lower: 0.1, upper: 0.1, slope: 0.5 };
+
 /** 椎弓の下部だけを切除するとき (laminectomy の part: "inferior") の上の縁: 下終板からの高さ (椎体高に対する割合)。頭側の椎弓は左右がつながったまま残る。推定 */
 export const LAMINA_BRIDGE = 0.28;
 
@@ -315,8 +318,13 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
     case "facetectomy":
       // 下位椎では上関節突起の先 (終板より上) だけ。椎弓根の上縁・スクリューの刺入部・横突起は残す
       return region([arch, ...window(f.laminaHalf * 0.55, cut.part === "superior" ? f.laminaHalf + 8 : f.laminaHalf * 2, level(0.35, -0.04))]);
-    case "ponte":
-      return region([arch, level(0.4, 0.25).plane]);
+    case "ponte": {
+      // 後ろから見て V 字 (正中がいちばん尾側で、外側の椎間孔へ向かって上がる)。椎弓根と横突起は残す
+      const up = cut.part !== "superior";
+      const edge = up ? f.uInf - PONTE.lower * h : f.uSup - PONTE.upper * h;
+      const half = (t: number): CutTree => region([{ n: up ? [-t * PONTE.slope, 1, 0] : [t * PONTE.slope, -1, 0], k: up ? edge : -edge }, { n: [t, 0, 0], k: f.laminaHalf + 9 }]);
+      return region([arch], { plane: { n: [1, 0, 0], k: 0 }, below: half(-1), above: half(1) });
+    }
     case "pso": {
       // 前縁を頂点にした楔と、椎弓根より後ろ
       const slope = Math.tan((((cut.angle ?? 30) / 2) * Math.PI) / 180);
@@ -334,8 +342,10 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
     }
     case "chance":
       return { plane: { n: [0, 1, 0], k: (f.uSup + f.uInf) / 2 + 0.05 * h }, below: "keep", above: "upper" };
-    case "corpectomy":
-      return region([{ n: [0, 0, -1], k: -(f.aPost - 1) }, { n: [1, 0, 0], k: f.halfWidth * 1.3 }, { n: [-1, 0, 0], k: f.halfWidth * 1.3 }]);
+    case "corpectomy": {
+      const half = cut.halfWidth ?? f.halfWidth * 1.3;
+      return region([{ n: [0, 0, -1], k: -(f.aPost - 1) }, { n: [1, 0, 0], k: half }, { n: [-1, 0, 0], k: half }]);
+    }
     case "vcr":
       return "removed";
     case "laminoplastyOpen":

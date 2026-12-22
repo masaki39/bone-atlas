@@ -42,7 +42,7 @@ describe("structures", () => {
 
 describe("screw trajectories", () => {
   const at = (a: Vec3, b: Vec3, t: number): Vec3 => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * t) as Vec3;
-  for (const bone of ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1", "iliac"]) {
+  for (const bone of ["C2", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "L1", "L2", "L3", "L4", "L5", "S1", "iliac"]) {
     it(`${bone}: the shaft stays inside the bone by the recorded clearance`, () => {
       for (const side of ["L", "R"]) {
         const [e, t] = [atlas.landmark(`${bone}_screw_entry_${side}`), atlas.landmark(`${bone}_screw_tip_${side}`)];

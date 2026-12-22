@@ -319,10 +319,10 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ponte-scheuermann": t(
     "Ponte osteotomies for Scheuermann kyphosis",
     "Facets and part of the laminae are removed at several levels around the apex, shortening the back to correct kyphosis: up to about 10° per level.",
-    ["Closing posteriorly (the front opens)", "Correct to a TK of about 40°", "Fuse beyond the ends of the kyphosis"],
+    ["The cuts form a V, lowest in the midline, and run out through both foramina", "Closing posteriorly (the front opens)", "Correct to a TK of about 40°", "Fuse beyond the ends of the kyphosis"],
     "Kyphosis",
     "After correction",
-    [STEP_ASSUMPTION_EN],
+    [STEP_ASSUMPTION_EN, "Height and slope of the V-shaped cuts (rising 0.5 mm per mm from the midline)"],
     ["Pedicle screws", "Facets and part of the laminae removed at each level", "Shortened from behind to correct", "Rods"],
   ),
   "ais-psf": t(
@@ -345,10 +345,11 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   ),
   bkp: t(
     "Balloon kyphoplasty (BKP)",
-    "A balloon inserted through the pedicles lifts the collapsed body, and bone cement fixes it.",
+    "A balloon inserted through the pedicles is inflated to lift the collapsed body, and the cavity is filled with bone cement.",
     ["Beware cement leakage when the posterior wall is broken (burst fracture)", "Partial height restoration and pain relief", "Adjacent vertebral fractures"],
     "Wedge fracture",
     "After BKP",
+    ["Balloon inflation and cement filling are separate steps; they are drawn here as one movement"],
   ),
   "burst-fixation": t(
     "Posterior fixation of a burst fracture",
@@ -398,7 +399,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   accf: t(
     "Anterior cervical corpectomy and fusion (ACCF, C5)",
     "The middle of the body is removed to take away compression behind it (OPLL, osteophytes) and the column is rebuilt with a cage and plate.",
-    ["OPLL behind the body is removed or floated directly", "The trough is about 16 mm wide; the vertebral artery lies only 2–3 mm lateral to the uncinate process", "Graft dislodgement"],
+    ["OPLL behind the body is removed or floated directly", "The trough is about as wide as the dura (16 mm) and the side walls of the body stay; the vertebral artery lies only 2–3 mm lateral to the uncinate process", "Graft dislodgement"],
     "OPLL",
     "After ACCF",
     [STEP_ASSUMPTION_EN],

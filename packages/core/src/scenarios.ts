@@ -933,7 +933,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "Ponte 骨切り術 (Scheuermann 病)",
     name_en: "Ponte osteotomies for Scheuermann kyphosis",
     summary: "頂椎周辺で椎間関節と椎弓の一部を多椎間で切除し、後方を短縮して後弯を矯正する。1 椎間でおよそ 10° まで。",
-    points: ["後方の閉じ合わせ (前方は開く)", "矯正は TK 40° 程度まで", "後弯の上下端を越えて固定"],
+    points: ["骨切り面は正中が尾側の V 字で、両側の椎間孔へ抜ける", "後方の閉じ合わせ (前方は開く)", "矯正は TK 40° 程度まで", "後弯の上下端を越えて固定"],
     groups: TL,
     focus: vertebraRange("T2", "L2"),
     view: "left",
@@ -942,7 +942,8 @@ const DEFS: ScenarioDef[] = [
     after: {
       morphs: SCHEUERMANN.morphs,
       pose: mergePoses(SCHEUERMANN.pose, changeKyphosis(-28, "T5", "T11")),
-      cuts: ["T6", "T7", "T8", "T9", "T10"].map((bone): CutSpec => ({ bone, kind: "ponte", part: "inferior" })),
+      // 各椎間で、上位椎の椎弓の下縁・下関節突起と、下位椎の上関節突起を V 字に切除する
+      cuts: [...vertebraRange("T6", "T10").map((bone): CutSpec => ({ bone, kind: "ponte", part: "inferior" })), ...vertebraRange("T7", "T11").map((bone): CutSpec => ({ bone, kind: "ponte", part: "superior" }))],
       implants: fusion(vertebraRange("T3", "L1")),
       overlays: ["kyphosis"],
     },
@@ -950,7 +951,7 @@ const DEFS: ScenarioDef[] = [
     stepLabels: ["椎弓根スクリューを挿入", "椎間関節と椎弓の一部を多椎間で切除", "後方を縮めて矯正", "ロッドで固定"],
     beforeLabel: "後弯",
     afterLabel: "矯正後",
-    assumptions: [STEP_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, "V 字の骨切り面の高さと傾き (正中から外へ 1 mm につき 0.5 mm 上がる)"],
   },
   {
     id: "ais-psf",
@@ -1010,7 +1011,7 @@ const DEFS: ScenarioDef[] = [
     region: "thoracic",
     name_ja: "経皮的椎体形成術 (BKP)",
     name_en: "Balloon kyphoplasty",
-    summary: "椎弓根からバルーンを入れて潰れた椎体を持ち上げ、骨セメントで固める。",
+    summary: "椎弓根から入れたバルーンをふくらませて潰れた椎体を持ち上げ、できた空洞を骨セメントで満たす。",
     points: ["後壁損傷 (破裂骨折) ではセメント漏出に注意", "椎体高の一部回復と除痛", "隣接椎体骨折"],
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
@@ -1020,6 +1021,7 @@ const DEFS: ScenarioDef[] = [
     after: { morphs: [{ bone: "L1", kind: "wedge", amount: 0.2 }], implants: [{ kind: "cement", bone: "L1", fill: 0.95 }], ghost: ["L1"] },
     beforeLabel: "楔状骨折",
     afterLabel: "BKP 後",
+    assumptions: ["バルーンの拡張とセメントの充填は続けて行うが、ここでは 1 つの動きにまとめて描いた"],
   },
   {
     id: "burst-fixation",
@@ -1152,17 +1154,18 @@ const DEFS: ScenarioDef[] = [
     name_ja: "頸椎前方椎体亜全摘固定術 (ACCF, C5)",
     name_en: "Anterior cervical corpectomy and fusion C5",
     summary: "椎体を中央で縦に切除して後方の圧迫 (OPLL・骨棘) を取り除き、椎体置換ケージとプレートで再建する。",
-    points: ["椎体の後ろにある OPLL を直接切除・浮上", "切除幅は 16 mm 前後。鉤状突起のすぐ外側 (2–3 mm) に椎骨動脈がある", "移植骨の脱転"],
+    points: ["椎体の後ろにある OPLL を直接切除・浮上", "切除幅は硬膜の幅くらい (16 mm 前後) で、椎体の側壁は残す。鉤状突起のすぐ外側 (2–3 mm) に椎骨動脈がある", "移植骨の脱転"],
     groups: CERVICAL,
     focus: ["C3", "C4", "C5", "C6", "C7"],
     view: "left",
     measures: m("CL"),
     before: opll("circumscribed", "C4", "C6"),
     after: {
-      cuts: [{ bone: "C5", kind: "corpectomy" }],
+      // 硬膜の幅だけを切除し、側壁は残す
+      cuts: [{ bone: "C5", kind: "corpectomy", halfWidth: 8 }],
       implants: [{ kind: "corpectomyCage", above: "C4", below: "C6" }, { kind: "plate", from: "C4", to: "C6" }],
       arrows: [{ joint: "C4", approach: "anterior" }],
-      ghost: ["C4", "C6"],
+      ghost: ["C4", "C5", "C6"],
     },
     steps: (before, after) => {
       const soft = { ...after.soft, removed: ["C4", "C5"] };
