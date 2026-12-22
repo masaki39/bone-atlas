@@ -57,6 +57,13 @@
 | FESS (経椎間孔) の再発 | 顕微鏡の手術と成績は同等、再発はオッズ比 約 2 | 一致 (全文。差がないとする報告もある) | [PMC12890386](https://pmc.ncbi.nlm.nih.gov/articles/PMC12890386) |
 | Scheuermann 病の男女差 | 報告によって違う | **修正** (「男子に多い」→ ほぼ同じ、または女性に多いとする総説がある。全文) | [PMC12194637](https://pmc.ncbi.nlm.nih.gov/articles/PMC12194637), [PMC9780615](https://pmc.ncbi.nlm.nih.gov/articles/PMC9780615) |
 | 頸椎神経根症の経過 | 多くは手術なしで軽くなる | 一致 (検索抜粋。質の高い研究は少ない) | [PMC4958381](https://pmc.ncbi.nlm.nih.gov/articles/PMC4958381) |
+| OPLL の術後の進行 | 連続型・混合型で進みやすく、分節型は遅い。若い人ほど進む。日本での頻度 1.9–6.3% | **修正** (「分節型・混合型は術後も進行しうる」→ 逆。4 本の全文で一致) | [PMC7002061](https://pmc.ncbi.nlm.nih.gov/articles/PMC7002061), [PMC6790726](https://pmc.ncbi.nlm.nih.gov/articles/PMC6790726), [PMC6721920](https://pmc.ncbi.nlm.nih.gov/articles/PMC6721920), [PMC13046697](https://pmc.ncbi.nlm.nih.gov/articles/PMC13046697) |
+| 骨粗鬆症性椎体骨折の経過 | 約 3 分の 2 は無症状、15–35% が偽関節 | 一致 (全文。6 か月で 13.5–19.6% とする報告もある) | [PMC13362820](https://pmc.ncbi.nlm.nih.gov/articles/PMC13362820), [PMC13298847](https://pmc.ncbi.nlm.nih.gov/articles/PMC13298847) |
+| Chance 骨折の腹部臓器損傷 | 成人 23%、小児 63% | 一致 (全文。50–65% とする総説もある) | [PMC11602983](https://pmc.ncbi.nlm.nih.gov/articles/PMC11602983), [PMC5357874](https://pmc.ncbi.nlm.nih.gov/articles/PMC5357874) |
+| PLIF の硬膜損傷 | 約 5% | おおむね一致 (検索抜粋。5.7% と 4.0%。TLIF は 4.4% と 2.9%) | [PMC11572157](https://pmc.ncbi.nlm.nih.gov/articles/PMC11572157), [PMC13026321](https://pmc.ncbi.nlm.nih.gov/articles/PMC13026321) |
+| OLIF と LLIF の合併症 | 全体 26.7% と 27.8%。OLIF は血管損傷 1.7%・終板損傷 5.2%・沈み込み 5.1% が多く、LLIF は神経障害と大腰筋の筋力低下が多い | 一致 (全文) | [PMC6894220](https://pmc.ncbi.nlm.nih.gov/articles/PMC6894220) |
+| 変性すべり症の男女差と進行 | 女性に多い (1.3〜6 倍と幅がある)、進むのは約 30% | 一致 (全文) | [PMC5866399](https://pmc.ncbi.nlm.nih.gov/articles/PMC5866399), [PMC8823594](https://pmc.ncbi.nlm.nih.gov/articles/PMC8823594), [PMC6335606](https://pmc.ncbi.nlm.nih.gov/articles/PMC6335606) |
+| 胸椎黄色靱帯骨化の硬膜損傷 | 椎弓切除で 18.4% | 一致 (全文。3.8–12.4% とする報告もある) | [PMC7598816](https://pmc.ncbi.nlm.nih.gov/articles/PMC7598816) |
 | 腰部脊柱管狭窄症の水平断の見方 | 硬膜管の形と髄液の残り、外側陥凹は別に見る。黄色靱帯の肥厚は外側陥凹狭窄の原因の一つ | 一致 (全文) | [PMC8784199](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784199), [PMC9750091](https://pmc.ncbi.nlm.nih.gov/articles/PMC9750091) |
 | 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) |
 | スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) |

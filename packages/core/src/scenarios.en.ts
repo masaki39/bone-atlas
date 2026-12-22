@@ -26,11 +26,7 @@ const t = (name: string, summary: string, points: string[], beforeLabel: string,
   ...(steps && { steps }),
 });
 
-const OPLL_POINTS = [
-  "Common in East Asian populations",
-  "Consider an anterior approach when the occupying ratio is ≥ 60% or the K-line is negative",
-  "Segmental and mixed types can keep progressing after surgery",
-];
+const OPLL_POINTS = ["Found in about 2–6% of people in Japan, mostly without symptoms", "An anterior approach is considered when it fills 60% or more of the canal, or when the K-line is negative (the ossification crosses the line joining the middle of the canal at C2 and C7)"];
 
 const OPLL_ASSUMPTIONS = ["Thickness (up to 5–6 mm), width (about 12 mm) and the distribution of thickness by level were chosen for illustration"];
 
@@ -63,7 +59,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "degenerative-spondylolisthesis": t(
     "Degenerative spondylolisthesis (L4)",
     "Degeneration of the disc and facet joints lets L4 slip forward. The lamina moves with the body, so the canal narrows.",
-    ["Most common at L4/5, in middle-aged women", "Almost always Meyerding grade I–II", "Together with ligamentum flavum hypertrophy it compresses the cauda equina"],
+    ["Most common at L4/5. It increases after the age of 50 and is more common in women", "The vertebra slips with its arch still attached, so the canal narrows; with a thickened ligamentum flavum it compresses the cauda equina", "Most slips are mild (Meyerding I–II), and only about 30% progress", "Walking brings on leg pain, which eases on resting bent forwards (neurogenic claudication)"],
     "Normal",
     "20% slip",
     [ROOT_ASSUMPTION_EN],
@@ -117,10 +113,10 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     "Normal",
     "Myelopathy",
   ),
-  "opll-continuous": t("Cervical OPLL (continuous)", "Ossification runs continuously over bodies and discs, and the segments lose motion.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
-  "opll-segmental": t("Cervical OPLL (segmental)", "Ossification sits behind each body and spares the discs. Dynamic compression remains.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
-  "opll-mixed": t("Cervical OPLL (mixed)", "A mixture of the continuous and segmental types.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
-  "opll-circumscribed": t("Cervical OPLL (circumscribed)", "Ossification is confined to the level of a disc.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-continuous": t("Cervical OPLL (continuous)", "Ossification runs continuously over bodies and discs, and the segments lose motion.", ["Ossification joins several bodies, so the segments stop moving. There is less compression from motion, but a thick mass presses hard on the cord", "One of the types that tends to keep growing after surgery (with the mixed type), more so in younger people", ...OPLL_POINTS], "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-segmental": t("Cervical OPLL (segmental)", "Ossification sits behind each body and spares the discs. Dynamic compression remains.", ["The segments still move, so even a thin ossification can injure the cord when the neck moves", "It grows more slowly after surgery than the continuous and mixed types", ...OPLL_POINTS], "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-mixed": t("Cervical OPLL (mixed)", "A mixture of the continuous and segmental types.", ["Load gathers at the mobile segment next to the joined part, and the cord is easily injured there", "One of the types that tends to keep growing after surgery (with the continuous type), more so in younger people", ...OPLL_POINTS], "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-circumscribed": t("Cervical OPLL (circumscribed)", "Ossification is confined to the level of a disc.", ["Limited to one or two disc levels, so removing it from the front is easier to choose", "It can look like a disc herniation or an osteophyte; CT confirms the ossification", ...OPLL_POINTS], "Normal", "OPLL", OPLL_ASSUMPTIONS),
   "cervical-kyphosis": t(
     "Cervical kyphosis",
     "Degeneration or laminectomy removes cervical lordosis and the neck becomes kyphotic. The head moves forward and cSVA increases.",
@@ -162,14 +158,14 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ovf-wedge": t(
     "Osteoporotic vertebral fracture (L1, wedge)",
     "The anterior wall collapses into a wedge. With the posterior wall intact, the canal is not narrowed.",
-    ["Most common at the thoracolumbar junction (T11–L2)", "Judge severity by anterior / posterior height", "Local kyphosis adds to global kyphosis"],
+    ["Most common at the thoracolumbar junction (T11–L2). About two thirds cause no symptoms and heal unnoticed", "Collapse is judged by the front height divided by the back height, and by the local kyphosis", "Several fractured vertebrae round the whole back and shift the balance forwards", "About 15–35% do not unite and stay painful (pseudarthrosis)", "One fracture makes the next more likely, so treatment of osteoporosis is started"],
     "Normal",
     "Wedge fracture",
   ),
   "ovf-types": t(
     "Vertebral fracture shapes (wedge, biconcave, crush)",
     "T12 wedge, L1 biconcave (both endplates depressed), L2 crush.",
-    ["Genant semi-quantitative grading: 20–25% mild, 25–40% moderate, > 40% severe", "Biconcave fractures are graded by the middle height"],
+    ["Wedge: only the front collapses. Biconcave: the middle. Crush: the whole body", "Severity is graded by the height lost (Genant): 20–25% mild, 25–40% moderate, 40% or more severe", "A biconcave vertebra keeps its front and back walls, so the middle height is measured", "In a crush fracture the back wall is lower too; check that no fragment enters the canal"],
     "Normal",
     "Fractures",
   ),
@@ -191,7 +187,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "chance-fracture": t(
     "Chance fracture (L2)",
     "Flexion-distraction about an anterior fulcrum splits the vertebra horizontally from the back (seat-belt injury).",
-    ["Often with abdominal organ injury", "AO type B (posterior tension band failure)", "A purely bony Chance fracture can heal without surgery"],
+    ["The body folds forwards over a pivot such as a seat belt, and the vertebra is torn open from back to front", "Abdominal injury often comes with it (about 2 in 10 adults and 6 in 10 children); bowel injury may only show later", "The posterior tension band is broken, so it is AO type B", "A tear through bone alone may heal in a brace; one through ligament and disc is fixed"],
     "Before injury",
     "Flexion-distraction",
   ),
@@ -200,7 +196,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-lenke1": t(
     "Adolescent idiopathic scoliosis (Lenke 1)",
     "A right-convex main thoracic curve. The apex rotates toward the convexity and thoracic kyphosis decreases.",
-    ["The right thoracic curve is the most common", "Brace for Cobb 25–45°, consider surgery above 45–50°", "Rotation shows as a rib hump"],
+    ["The most common type among operated idiopathic scoliosis: the thoracic curve is convex to the right", "Only the thoracic curve is stiff; the lumbar curve straightens on side bending, so fusing the thoracic curve is often enough", "A brace for a Cobb angle of 25–45° while growth remains; surgery is considered at 45–50° or more", "The vertebrae twist as they bend sideways. The ribs turn with them, and one side of the back rises on bending forwards"],
     "Normal",
     "Lenke 1",
   ),
@@ -221,7 +217,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "degenerative-scoliosis": t(
     "Adult degenerative scoliosis (de novo)",
     "Asymmetric disc degeneration produces a lumbar curve with lateral listhesis and loss of lordosis.",
-    ["Lateral listhesis near the apex (often L3/4)", "Foraminal stenosis on the concave side causes radiculopathy", "Sagittal balance matters more for symptoms than the Cobb angle"],
+    ["From middle age, the discs and facets wear unevenly from side to side and the spine bends", "Near the apex the vertebra slips sideways (lateral listhesis), most often at L3/4", "On the concave side the foramen is squeezed and the nerve root is compressed, causing leg pain", "Back pain and disability follow the balance seen from the side more closely than the Cobb angle"],
     "Normal",
     "Degenerative scoliosis",
   ),
@@ -282,7 +278,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   plif: t(
     "Posterior lumbar interbody fusion (PLIF)",
     "The lower part of the lamina is removed, the dural sac is retracted to each side, and two cages are inserted. Pedicle screws fix the segment and reduce the slip.",
-    ["Medial facetectomy on both sides; the cranial lamina stays in continuity", "Take care when retracting the dural sac and roots", "Restores disc height and lordosis"],
+    ["The medial part of both facet joints is removed and one cage goes in on each side of the dural sac. The cranial lamina is left in continuity", "The dural sac and nerve root are held medially while the cages go in; pulling too hard can tear the dura (about 5%) or injure the nerve", "TLIF, from one side, needs less retraction. Fusion rates are not clearly different", "Restoring disc height and lordosis also opens the foramina"],
     "Degenerative slip",
     "After PLIF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Height of the cranial lamina that is kept (above 28% of the body height from the lower endplate)"],
@@ -318,7 +314,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   olif: t(
     "Oblique lateral interbody fusion (OLIF)",
     "From the left retroperitoneum the disc is reached obliquely between the aorta and the psoas. The cage is turned to lie across the disc.",
-    ["The psoas is not split, so plexus injury is rare", "Beware the great vessels, ureter and sympathetic chain", "Percutaneous screws are often added from behind"],
+    ["Enters between the aorta and the psoas. As it does not pass through the muscle, psoas weakness is less common than with LLIF", "In exchange, vascular injury (1.7%), endplate damage (5.2%) and cage subsidence (5.1%) are more common", "The overall complication rate is about the same as LLIF (about 27%, mostly temporary)", "The ureter and sympathetic trunk are also at risk. Percutaneous screws are often added from behind"],
     "Degenerative slip",
     "After OLIF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
@@ -400,7 +396,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "thoracic-laminectomy": t(
     "Thoracic laminectomy for OYL",
     "The ossified ligamentum flavum is removed with the laminae to decompress the cord from behind.",
-    ["Beware dural ossification adherent to the lesion", "Float the lesion off from the sides so the cord is never pushed forward", "Multilevel laminectomy can lead to postoperative kyphosis"],
+    ["The ossification may be stuck to the dura, or the dura itself may be ossified. Dural tears are reported in about 18% of laminectomies", "The thoracic cord has little room and is easily injured. The ossification is thinned at its sides and lifted off, never pushed forwards", "Laminectomy over several levels can lead to kyphosis, so fusion is sometimes added"],
     "OYL",
     "After decompression",
   ),
