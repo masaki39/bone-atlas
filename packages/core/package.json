@@ -1,9 +1,13 @@
 {
   "name": "bone-atlas",
   "version": "0.1.0",
-  "description": "3D bone models with anatomical landmarks, spinopelvic measurements, and a three.js viewer for teaching spine disease and surgery",
+  "description": "3D models and animations of orthopaedic disease, trauma and surgery (spine, pelvis, hip, knee, foot, shoulder and wrist), with landmarks, measurements and a three.js viewer, for teaching and slides",
   "keywords": [
     "anatomy",
+    "orthopedics",
+    "orthopaedic-surgery",
+    "trauma",
+    "3d-models",
     "spine",
     "pelvis",
     "three.js",
@@ -13,6 +17,7 @@
     "medical-education",
     "bodyparts3d"
   ],
+  "homepage": "https://bone-atlas.masaki39.net",
   "license": "MIT AND CC-BY-4.0",
   "type": "module",
   "sideEffects": false,

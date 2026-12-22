@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SCENARIO_BY_ID, SCENARIOS } from "bone-atlas";
 import { Cases } from "@/components/Cases";
+import { JsonLd } from "@/components/JsonLd";
 import { casePath } from "@/lib/caseUrl";
 import { caseTitle, embedCode, ogImage } from "@/lib/cases";
+import { SITE } from "@/lib/site";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -29,24 +31,42 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CasePage({ params }: Props) {
   const { id } = await params;
   const { en, ja } = SCENARIO_BY_ID[id].text;
+  const url = SITE + casePath(id);
+  const crumbs = [["bone-atlas", SITE], ["Cases", `${SITE}/cases`], [en.name, url]];
   return (
-    <Suspense
-      fallback={
-        <article className="doc">
-          <h1>{en.name}</h1>
-          {[en, ja].map((x) => (
-            <section key={x.name} lang={x === en ? "en" : "ja"}>
-              <h2>{x.name}</h2>
-              <p>{x.summary}</p>
-              <ul>
-                {x.points.map((p) => <li key={p}>{p}</li>)}
-              </ul>
-              {x.assumptions && (
-                <>
-                  <h3>{x === en ? "Estimated values (no source)" : "推定値 (出典なし)"}</h3>
-                  <ul>
-                    {x.assumptions.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
+    <>
+      <JsonLd data={{ "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }} />
+      <JsonLd
+        data={{
+          "@type": "LearningResource",
+          name: en.name,
+          alternateName: ja.name,
+          description: en.summary,
+          url,
+          image: SITE + ogImage(id).url,
+          inLanguage: ["en", "ja"],
+          learningResourceType: "3D animation",
+          isAccessibleForFree: true,
+          isPartOf: { "@type": "WebSite", name: "bone-atlas", url: SITE },
+        }}
+      />
+      <Suspense
+        fallback={
+          <article className="doc">
+            <h1>{en.name}</h1>
+            {[en, ja].map((x) => (
+              <section key={x.name} lang={x === en ? "en" : "ja"}>
+                <h2>{x.name}</h2>
+                <p>{x.summary}</p>
+                <ul>
+                  {x.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                {x.assumptions && (
+                  <>
+                    <h3>{x === en ? "Estimated values (no source)" : "推定値 (出典なし)"}</h3>
+                    <ul>
+                      {x.assumptions.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
                 </>
               )}
             </section>
@@ -58,5 +78,6 @@ export default async function CasePage({ params }: Props) {
     >
       <Cases />
     </Suspense>
+    </>
   );
 }
