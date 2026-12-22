@@ -1,4 +1,4 @@
-import { anteriorKneeDislocation, anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -24,6 +24,7 @@ const OA = { varus: 5, narrowing: 3, correction: 2 };
 const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, overlays: OVERLAYS };
 
 const PATELLA_FOCUS = ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
+const BIPARTITE_FOCUS = ["patella_pin1_L", "patella_pin1_tip_L", "patella_pin2_L", "patella_pin2_tip_L", "patella_center_L", "lateral_epicondyle_L"];
 const patellaBroken: SceneSpec = { fractures: [patellaFracture("L", { gap: 12, forward: 4, tilt: 8 })], soft: none };
 
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
@@ -346,6 +347,84 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines, the displacement and the size of the bone defect", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "bipartite-patella",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "分裂膝蓋骨 (左、外上方の III 型)",
+    name_en: "Bipartite patella (left, superolateral type III)",
+    summary: "膝蓋骨の外上方の骨化核が癒合せずに残り、本体と線維軟骨 (青) でつながっている。多くは症状がなく、くり返す負荷やけがをきっかけに、つなぎ目が動いて痛むことがある。",
+    points: [
+      "0.2〜6% の人にあり、多くは偶然見つかる。約半数は両側にある",
+      "Saupe の分類: I 型は下端 (5%)、II 型は外側縁 (20%)、III 型は外上方 (75%)",
+      "骨折とまちがえやすい。位置が外上方であること、反対側にもないかが手がかりになる",
+      "運動中や運動後の膝の前の痛みと、骨片を押したときの痛みが特徴",
+      "まず 6 か月ほど、運動の制限・理学療法・短期間の固定・消炎鎮痛薬で治療する。多くはこれで良くなる",
+    ],
+    groups: GROUPS,
+    focus: BIPARTITE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [bipartitePatella("L")] },
+    beforeLabel: "正常",
+    afterLabel: "分裂膝蓋骨",
+    assumptions: ["骨片の大きさ (正面の面積の約 1 割) と、線維軟骨の厚さ (1.8 mm)", "外側広筋の付着と外側膝蓋支帯は描いていない"],
+    en: {
+      name: "Bipartite patella (left, superolateral type III)",
+      summary: "An ossification centre at the upper outer corner of the patella never fuses, and stays joined to the main bone by fibrocartilage (blue). Most cause no symptoms, but overuse or an injury can make the junction move and hurt.",
+      points: [
+        "Found in 0.2–6% of people, usually by chance. About half are on both sides",
+        "Saupe classification: type I at the lower pole (5%), type II along the lateral margin (20%), type III at the superolateral corner (75%)",
+        "It is easily mistaken for a fracture. The superolateral position and a similar finding on the other side are clues",
+        "Typical symptoms are pain at the front of the knee during or after sport, and tenderness over the fragment",
+        "Treatment starts with about 6 months of activity changes, physiotherapy, brief immobilisation and anti-inflammatory drugs, which is enough for most",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Bipartite patella",
+      assumptions: ["The size of the fragment (about a tenth of the frontal area) and the thickness of the fibrocartilage (1.8 mm)", "The vastus lateralis attachment and the lateral retinaculum are not drawn"],
+    },
+  },
+  {
+    id: "bipartite-patella-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "分裂膝蓋骨の骨片摘出術 (左)",
+    name_en: "Excision of a bipartite patella fragment (left)",
+    summary: "保存治療で良くならない分裂膝蓋骨で、痛みのもとになる外上方の骨片を線維軟骨ごと取り除き、残った縁をなめらかに整える。直視下でも関節鏡でもできる。",
+    points: [
+      "骨片が小さいときに向く。成人 8 膝の報告では、取り除いた骨片は膝蓋骨の面積の 6〜11%",
+      "同じ報告で、6 人が平均 4.7 週でもとの運動や仕事に戻った",
+      "手術のあとの、運動への復帰と症状の改善は 91% とされる (2015 年のまとめ)",
+      "骨片を引く外側広筋の付着や外側膝蓋支帯を切り離す方法もある。切りすぎると、膝蓋骨が内側へ不安定になる",
+      "骨片が大きいときや、けがでつなぎ目が離れたときは、スクリューで固定する方法もある",
+    ],
+    groups: GROUPS,
+    focus: BIPARTITE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, fractures: [bipartitePatella("L")] },
+    after: { soft: none, fractures: [bipartitePatella("L", { excised: true })] },
+    beforeLabel: "手術前",
+    afterLabel: "摘出後",
+    assumptions: ["骨片の大きさと、取り除く範囲 (赤)", "外側広筋の付着の縫い直しと、外側の解離は描いていない"],
+    en: {
+      name: "Excision of a bipartite patella fragment (left)",
+      summary: "When a bipartite patella stays painful despite conservative care, the superolateral fragment is removed together with the fibrocartilage and the remaining edge is smoothed. It can be done open or arthroscopically.",
+      points: [
+        "It suits small fragments. In a report of 8 adult knees the fragment was 6–11% of the patellar area",
+        "In the same report six patients returned to their sport or work after a mean of 4.7 weeks",
+        "Relief of symptoms with return to sport after excision is quoted as 91% (a 2015 review)",
+        "Another option is to release the vastus lateralis attachment or the lateral retinaculum that pulls on the fragment. Releasing too much makes the patella unstable medially",
+        "Large fragments, or a junction torn apart by an injury, may be fixed with screws instead",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "After excision",
+      assumptions: ["The size of the fragment and the extent of removal (red)", "Reattachment of the vastus lateralis and lateral release are not drawn"],
     },
   },
   {

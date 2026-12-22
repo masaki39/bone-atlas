@@ -952,6 +952,16 @@ export function patellaFracture(side: Side, m: { gap?: number; forward?: number;
   return { bone: `patella_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: 0 }], pivot: [0, 0, -7], rotate: [-tilt, 0, 0], shift: [0, gap, forward] }, { planes: [] }] };
 }
 
+/** 分裂膝蓋骨の骨片の境目。外上方の角 (Saupe III 型) を切り取る面で、骨片は正面の面積の約 1 割 (推定) */
+const BIPARTITE = { n: [0.8, 0.6, 0] as Local, k: 14.6, thickness: 1.8 };
+
+/** 分裂膝蓋骨。癒合しなかった外上方の骨片が、線維軟骨の層でつながっている。excised: 骨片と軟骨を取り除いた状態 */
+export function bipartitePatella(side: Side, m: { excised?: boolean } = {}): FractureSpec {
+  const { n, k, thickness } = BIPARTITE;
+  const removed = m.excised;
+  return { bone: `patella_${side}`, fragments: [{ planes: [{ n, k }], removed }, { planes: [{ n, k: k - thickness }], ...(removed ? { removed } : { material: "cartilage" as const }) }, { planes: [] }] };
+}
+
 /** 膝蓋腱断裂で、膝蓋骨が大腿四頭筋に引かれて上がる。up: 上がる量 (大腿四頭筋腱の断裂で下がるときは負)、forward: 大腿骨の前面に乗って前へ出る量 (mm)、tilt: 下端が前へ起きる角度 (度)。 */
 export function patellaAlta(side: Side, m: { up?: number; forward?: number; tilt?: number } = {}): FractureSpec {
   return { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.up ?? 0, m.forward ?? 0] }] };

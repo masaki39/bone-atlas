@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `bipartite-patella` and `bipartite-patella-excision`: an unfused superolateral corner of the patella (`bipartitePatella`); fragments can be drawn as cartilage (`material: "cartilage"`).
 - `snac-wrist`, `four-corner-fusion` and `proximal-row-carpectomy`: wrist arthritis after scaphoid nonunion and its two motion-preserving operations (`snacWrist`, `proximalRowCarpectomy`), with worn joint surfaces painted on the bone (`wornJoint`), and the screws and graft of the fusion (`fourCornerScrew`, `fourCornerGraft`).
 - `tillaux-fracture`, `tillaux-fixation` and `triplane-fracture`: transitional ankle fractures of adolescence, with the open part of the growth plate, the anterior inferior tibiofibular ligament (`aitfl`) and an epiphyseal screw (`epiphysealScrew`).
 - `distal-radius-physeal-fracture` and `distal-radius-physeal-pinning`: a Salter-Harris II injury of the distal radius, with the growth plate drawn (`growthPlate`) and smooth wires (`radiusPhysisPin`).
