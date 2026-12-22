@@ -836,7 +836,7 @@ export function tibialPlateauFracture(side: Side, m: { depression?: number; wide
   };
 }
 
-/** 前十字靱帯の断裂で、下腿が足ごと大腿骨に対して前へずれる (mm)。 */
+/** 十字靱帯の断裂で、下腿が足ごと大腿骨に対して前へずれる (mm。後十字靱帯なら負の値で後ろへ)。 */
 export function anteriorTibialTranslation(side: Side, forward: number): FractureSpec[] {
   const move: FragmentSpec = { planes: [], shift: [0, 0, forward] };
   return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];

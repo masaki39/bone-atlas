@@ -71,7 +71,7 @@ npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
 
-大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、前十字靱帯の付着部と骨孔は `pipeline/acl.py`、前腕 (骨幹部と橈骨遠位端のプレート) は `pipeline/arm.py`、膝蓋骨と肘頭の引き寄せ締結法は `pipeline/tension.py`、上腕骨は `pipeline/humerus.py` (遠位の 2 枚のプレートは `pipeline/distal_humerus.py`)、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、踵骨と前足部は `pipeline/foot.py`、リスフラン関節の固定は `pipeline/lisfranc.py`、距骨頸部のスクリューは `pipeline/talus.py`、骨盤輪の固定 (腸骨仙骨スクリュー・仙骨を貫くスクリュー・恥骨結合プレート) と寛骨臼後壁のプレート は `pipeline/pelvis.py`、両柱骨折の固定と横骨折の前柱スクリューは `pipeline/both_column.py` が作る。
+大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、十字靱帯の付着部と骨孔は `pipeline/acl.py`、前腕 (骨幹部と橈骨遠位端のプレート) は `pipeline/arm.py`、膝蓋骨と肘頭の引き寄せ締結法は `pipeline/tension.py`、上腕骨は `pipeline/humerus.py` (遠位の 2 枚のプレートは `pipeline/distal_humerus.py`)、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、踵骨と前足部は `pipeline/foot.py`、リスフラン関節の固定は `pipeline/lisfranc.py`、距骨頸部のスクリューは `pipeline/talus.py`、骨盤輪の固定 (腸骨仙骨スクリュー・仙骨を貫くスクリュー・恥骨結合プレート) と寛骨臼後壁のプレート は `pipeline/pelvis.py`、両柱骨折の固定と横骨折の前柱スクリューは `pipeline/both_column.py` が作る。
 
 スクリューの軌道は `pipeline/screws.py` が、軸が骨に収まるように探す (余裕は `meta.clearance`)。腸骨スクリューだけは `pipeline/iliac.py` が、ヘッドの位置 (仙骨に当たる深さ・腸骨のうしろの縁より前) も合わせて選ぶ。描画の太さもこの余裕に合わせて細くなる。
 
