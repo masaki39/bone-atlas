@@ -107,6 +107,18 @@ describe("scenarios", () => {
     expect(Math.abs(ah.compute(a) - ah.compute(b))).toBeLessThan(3);
   });
 
+  it("posterior cervical surgery leaves the anterior disc bulges", () => {
+    for (const id of ["laminoplasty-open-door", "laminoplasty-french-door", "cervical-posterior-fusion"]) {
+      const s = SCENARIOS.find((x) => x.id === id)!;
+      expect(s.before.soft?.hernias?.length, id).toBeGreaterThan(0);
+      expect(s.after.soft?.hernias, id).toEqual(s.before.soft?.hernias);
+      // 椎弓を開く・切除するので黄色靱帯のたわみと脊髄の圧迫はなくなる
+      expect(s.after.soft?.flavum, id).toBeUndefined();
+      expect(s.after.soft?.cordCompression, id).toBeUndefined();
+      expect(s.text.ja.points.length, id).toBe(s.text.en.points.length);
+    }
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });

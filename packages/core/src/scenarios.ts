@@ -1115,7 +1115,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "片開き式椎弓形成術 (平林法)",
     name_en: "Open-door laminoplasty",
     summary: "片側の椎弓を全層で切り、反対側に溝を掘ってヒンジにし、ドアのように開いて脊柱管を広げる。",
-    points: ["開く側は症状の強い側", "スペーサーや縫合で開大を保つ", "術後の C5 麻痺・軸性疼痛"],
+    points: ["開く側は症状の強い側", "スペーサーや縫合で開大を保つ", "術後の C5 麻痺・軸性疼痛", "前方の椎間板突出・骨棘は残り、脊髄が後方へ移動して間接的に除圧される"],
     groups: ["cervical"],
     hidden: ["C6", "C7"],
     focus: ["C4"],
@@ -1125,7 +1125,8 @@ const DEFS: ScenarioDef[] = [
     before: CSM,
     after: {
       pose: CSM.pose,
-      soft: { degenerated: ["C4", "C5", "C6"] },
+      // 後方の手術なので前方の椎間板突出は残る (脊髄が後方へ逃げて間接的に除圧される)
+      soft: { degenerated: ["C4", "C5", "C6"], hernias: CSM.soft!.hernias },
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyOpen", side: "R", angle: 30 })),
     },
     beforeLabel: "脊髄症",
@@ -1138,7 +1139,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "棘突起縦割式椎弓形成術 (黒川法)",
     name_en: "French-door laminoplasty",
     summary: "棘突起を正中で縦に割り、両側に溝を掘ってヒンジにして観音開きにし、間にスペーサーを挟む。",
-    points: ["左右対称に広がる", "正中の硬膜外静脈叢からの出血が少ない", "スペーサーは骨・HA"],
+    points: ["左右対称に広がる", "正中の硬膜外静脈叢からの出血が少ない", "スペーサーは骨・HA", "前方の椎間板突出・骨棘は残り、脊髄が後方へ移動して間接的に除圧される"],
     groups: ["cervical"],
     hidden: ["C6", "C7"],
     focus: ["C4"],
@@ -1148,7 +1149,8 @@ const DEFS: ScenarioDef[] = [
     before: CSM,
     after: {
       pose: CSM.pose,
-      soft: { degenerated: ["C4", "C5", "C6"] },
+      // 後方の手術なので前方の椎間板突出は残る (脊髄が後方へ逃げて間接的に除圧される)
+      soft: { degenerated: ["C4", "C5", "C6"], hernias: CSM.soft!.hernias },
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyFrench", angle: 25 })),
     },
     beforeLabel: "脊髄症",
@@ -1169,7 +1171,8 @@ const DEFS: ScenarioDef[] = [
     before: CSM,
     after: {
       pose: CSM.pose,
-      soft: { degenerated: ["C4", "C5", "C6"] },
+      // 後方の手術なので前方の椎間板突出は残る (脊髄が後方へ逃げて間接的に除圧される)
+      soft: { degenerated: ["C4", "C5", "C6"], hernias: CSM.soft!.hernias },
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminectomy" })),
       implants: cervicalFusion("C2", "C7"),
     },
