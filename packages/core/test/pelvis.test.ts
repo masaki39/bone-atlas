@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fractureAxes, fragmentAt, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../src/fracture";
+import { fractureAxes, fragilityPelvicFracture, fragmentAt, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../src/fracture";
 import { MEASURE_BY_ID } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -110,5 +110,33 @@ describe("spinopelvic dissociation", () => {
     expect(fragmentAt(sacrum, f, [0, 20, -60])).toBe(1);
     const g = posedLookup(atlas, {}, [], SCENARIO_BY_ID["lumbopelvic-fixation"].after.fractures);
     expect(MEASURE_BY_ID.PI.compute(g)).toBeCloseTo(MEASURE_BY_ID.PI.compute(at), 6);
+  });
+});
+
+describe("fragility fracture of the pelvis", () => {
+  it("the hemipelvis moves a few millimetres, and the pubic body and the other side stay", () => {
+    for (const s of SIDES) {
+      const g = posedLookup(atlas, {}, [], fragilityPelvicFracture(s, { inward: 3, up: 3, out: 3 }));
+      const other = s === "L" ? "R" : "L";
+      expect(distance(g(`ASIS_${s}`), at(`ASIS_${s}`))).toBeGreaterThan(2);
+      expect(distance(g(`ASIS_${s}`), at(`ASIS_${s}`))).toBeLessThan(12);
+      for (const id of [`symphysis_sup_${s}`, `ASIS_${other}`, "S1_sup_ant"]) expect(distance(g(id), at(id))).toBeCloseTo(0, 6);
+    }
+  });
+
+  it("the sacral line passes lateral to the S1 foramen", () => {
+    for (const s of SIDES) {
+      const [sacrum] = fragilityPelvicFracture(s);
+      const k = s === "L" ? 1 : -1;
+      // S1 の前仙骨孔の外側の縁 (およそ x = 28) は内側に残る
+      expect([28, 48].map((x) => fragmentAt(sacrum, fractureAxes(atlas, sacrum)!, [k * x, 66, -40]))).toEqual([1, 0]);
+    }
+  });
+
+  it("the transsacral screw is level and has room for its radius", () => {
+    const [l, r] = SIDES.map((s) => atlas.landmark(`transsacral_screw_${s}`));
+    expect(l.position[1]).toBeCloseTo(r.position[1], 1);
+    expect(l.meta!.clearance).toBeGreaterThan(7.3 / 2 + 2);
+    expect(l.position[0] - r.position[0]).toBeGreaterThan(140);
   });
 });

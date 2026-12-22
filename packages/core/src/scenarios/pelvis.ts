@@ -1,4 +1,4 @@
-import { pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
+import { fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -15,6 +15,8 @@ const HIP_GROUPS = ["pelvis", "femur"];
 const HIP_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const WALL: SceneSpec = { soft: none, heading: -45 };
 const wallBroken: SceneSpec = { ...WALL, fractures: posteriorWallFracture("L", { displaced: 12, dislocated: 1 }) };
+
+const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward: 3, up: 3, out: 3 }), soft: none };
 
 /** 腰椎から骨盤まで */
 const LP_FOCUS = ["L3", ...FOCUS];
@@ -255,6 +257,83 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragment", "The reduction is shown as complete. Some displacement often remains in practice", "The extent of fixation (from L4), and whether S1 screws, iliosacral screws or decompression are added, depend on the case"],
+    },
+  },
+  {
+    id: "fragility-pelvic-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "高齢者の脆弱性骨盤骨折 (左)",
+    name_en: "Fragility fracture of the pelvis (left)",
+    summary: "骨粗鬆症のある高齢者が、立った高さからの転倒などの軽い力で起こす。恥骨の上下の枝と仙骨翼が折れ、ずれは小さい。",
+    points: [
+      "恥骨の骨折が見つかったら、仙骨も CT で確かめる。後ろの骨折は単純 X 線で見逃しやすい",
+      "仙骨の骨折線は骨の弱い仙骨翼を縦に通り、仙骨孔を避ける。両側に起こることも多い",
+      "Rommens 分類 (FFP): 前だけ (I)、後ろにずれのない骨折 (II)、片側のずれ (III)、両側のずれ (IV)。II が最も多く、約半数を占める",
+      "痛みを抑えて早く動けるようになるなら保存治療。放っておくと骨折が増え、不安定になっていくことがある",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: fragility,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と、半骨盤の動き (内へ 3°、上と外へ 3 mm) は図示のために決めた値。骨折線が見えるように、ずれのない型 (II) より少し大きくずらしてある"],
+    en: {
+      name: "Fragility fracture of the pelvis (left)",
+      summary: "An older person with osteoporosis breaks the pelvis in a minor fall, such as from standing height. The pubic rami and the sacral ala break with little displacement.",
+      points: [
+        "When a pubic fracture is found, check the sacrum on CT. The posterior fracture is easily missed on plain radiographs",
+        "The sacral line runs vertically through the weak bone of the ala and spares the foramina. It is often bilateral",
+        "Rommens classification (FFP): anterior only (I), non-displaced posterior (II), displaced on one side (III), displaced on both sides (IV). Type II is the most common, about half",
+        "Treat without surgery if pain control allows early mobilisation. Left alone, further fractures can appear and the pelvis can become unstable",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the movement of the hemipelvis (3° inwards, 3 mm up and outwards) are chosen for illustration. The displacement is slightly larger than in a non-displaced (type II) fracture so that the lines can be seen"],
+    },
+  },
+  {
+    id: "transsacral-screw-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "脆弱性骨盤骨折の経皮的固定 (仙骨を貫くスクリュー)",
+    name_en: "Percutaneous fixation of a fragility fracture of the pelvis (transsacral screw)",
+    summary: "左の腸骨の外側から S1 の椎体を通り、右の腸骨の外側まで 1 本のスクリューを通す。骨の弱い仙骨だけでなく、左右の腸骨の硬い骨で支える。",
+    points: [
+      "痛みで動けない場合や、ずれのある骨折 (FFP III・IV) が手術の対象になる",
+      "ずれが小さければ、小さな切開から透視を見ながら固定できる",
+      "S1 に通り道がない人もいるので、術前の CT で測る。S2 のほうが通り道を取れる人が多い",
+      "前の恥骨枝の骨折も、スクリューやプレートで固定することを考える",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: fragility,
+    after: { fractures: fragilityPelvicFracture("L"), soft: none, ghost: ["hip_L", "hip_R", "sacrum"], implants: [{ kind: "transsacralScrew" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["半骨盤をもとの位置に合わせる", "左の腸骨から S1 を通して右の腸骨までスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と半骨盤のずれ", "スクリューの位置 (太さ 7.3 mm) は、このモデルの S1 の中で余裕がもっとも大きい所を計算で選んだ", "ずれの小さい骨折では、整復せずそのまま固定することも多い"],
+    en: {
+      name: "Percutaneous fixation of a fragility fracture of the pelvis (transsacral screw)",
+      summary: "One screw runs from the outer left ilium through the S1 body to the outer right ilium. It is held by the firm bone of both ilia and not only by the weak sacrum.",
+      points: [
+        "Surgery is considered when pain prevents mobilisation, and for displaced fractures (FFP III and IV)",
+        "If displacement is small, the fracture can be fixed through small incisions under fluoroscopy",
+        "Some people have no room for a screw at S1, so measure the corridor on CT first. S2 has room more consistently",
+        "Consider fixing the pubic rami as well, with a screw or a plate",
+      ],
+      steps: ["Bring the hemipelvis back into position", "Pass a screw from the left ilium through S1 to the right ilium"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the hemipelvis", "The screw (7.3 mm wide) is placed where this model's S1 has the most room, found by calculation", "Fractures with little displacement are often fixed as they lie, without reduction"],
     },
   },
 ];

@@ -6946,6 +6946,36 @@
       "method": "auto"
     },
     {
+      "id": "transsacral_screw_L",
+      "bone": "hip_L",
+      "name_en": "Transiliac-transsacral screw, L end",
+      "name_ja": "左右の腸骨を貫く仙骨スクリューの端(左)",
+      "position": [
+        80.54,
+        83.61,
+        -24.55
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 9.01
+      }
+    },
+    {
+      "id": "transsacral_screw_R",
+      "bone": "hip_R",
+      "name_en": "Transiliac-transsacral screw, R end",
+      "name_ja": "左右の腸骨を貫く仙骨スクリューの端(右)",
+      "position": [
+        -81.0,
+        83.61,
+        -24.55
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 9.01
+      }
+    },
+    {
       "id": "wall_plate1_R",
       "bone": "hip_R",
       "name_en": "Posterior wall plate, point 1",
