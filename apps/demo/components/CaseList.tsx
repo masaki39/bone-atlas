@@ -12,16 +12,24 @@ export interface CaseListProps {
   /** いま並んでいる順の ID を書き込む (前後の症例へ移るとき用) */
   orderRef: RefObject<string[]>;
   searchRef: RefObject<HTMLInputElement | null>;
+  /** シナリオ ID → 未対応コメントの数 */
+  open: ReadonlyMap<string, number>;
 }
 
 /** 疾患・術式の一覧。検索と部位での絞り込みつき。スマホ幅では見出しのボタンで開閉する。 */
-export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, orderRef, searchRef }: CaseListProps) {
+export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, orderRef, searchRef, open: comments }: CaseListProps) {
   const { locale, t } = useLocale();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<Region | null>(null);
   const [open, setOpen] = useState(false);
+  const [onlyOpen, setOnlyOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
-  const groups = useMemo(() => searchCases(query, region), [query, region]);
+  const openCount = [...comments.values()].reduce((n, k) => n + k, 0);
+  const filterOpen = onlyOpen && openCount > 0;
+  const groups = useMemo(() => {
+    const found = searchCases(query, region);
+    return filterOpen ? found.map(([c, list]) => [c, list.filter((s) => comments.has(s.id))] as (typeof found)[number]).filter(([, list]) => list.length) : found;
+  }, [query, region, filterOpen, comments]);
   const count = groups.reduce((n, [, list]) => n + list.length, 0);
 
   useEffect(() => {
@@ -50,6 +58,7 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const reset = () => {
     setQuery("");
     setRegion(null);
+    setOnlyOpen(false);
     searchRef.current?.focus();
   };
 
@@ -75,6 +84,11 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
               </button>
             ))}
           </div>
+          {openCount > 0 && (
+            <button className={filterOpen ? "active" : ""} aria-pressed={filterOpen} onClick={() => setOnlyOpen(!filterOpen)}>
+              {t(`Open comments only (${openCount})`, `未対応コメントのある症例 (${openCount} 件)`)}
+            </button>
+          )}
           <div className="muted small" role="status">
             {t(`${count} of ${SCENARIOS.length}`, `${SCENARIOS.length} 件中 ${count} 件`)}
           </div>
@@ -87,7 +101,10 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
                 {list.map((sc) => (
                   <li key={sc.id}>
                     <a href={hrefFor(sc.id)} aria-current={sc.id === selected ? "page" : undefined} onClick={(e) => choose(e, sc.id)}>
-                      {scenarioText(sc, locale).name}
+                      <span>
+                        {scenarioText(sc, locale).name}
+                        {comments.has(sc.id) && <b className="badge" title={t("Open comments", "未対応コメント")}>{comments.get(sc.id)}</b>}
+                      </span>
                       <span className="tag">{REGION_NAME[locale][sc.region]}</span>
                     </a>
                   </li>

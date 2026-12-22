@@ -9,7 +9,9 @@
 | `pipeline/` | Python。BodyParts3D の OBJ から glb とランドマークを作る |
 | `assets/` | 生成物。`models/*.glb`、`manifest.json`（骨とランドマークの自動推定）、`landmarks.manual.json`（手動修正。エディタが書く） |
 | `packages/core` | npm パッケージ `bone-atlas`。データ層・計測・姿勢・シーン・シナリオ (`.`) と three.js ビューア (`./three`) |
-| `apps/demo` | Next.js のデモ。`/atlas/*` で `assets/` を配信し、`/api/landmarks` で手動修正を保存する。`/cases` が疾患・術式。`/api/comments` がレビューコメントを保存する |
+| `apps/demo` | Next.js の確認用サイト。**目的は「表示を確かめる → コメントする → Issue になる」だけ。鑑賞・発表・共有用の機能は足さない。** `/cases` が疾患・術式の確認とコメント、`/editor` がランドマークの修正。`/atlas/*` で `assets/` を配信し、`/api/landmarks` と `/api/comments` で保存する |
+| `cdn/bone-atlas.js` | リポジトリを公開するだけで使えるようにした配布物 (three.js 同梱の ESM と `<bone-atlas>` 要素)。`packages/core/src/cdn.ts` から作る生成物だが git に入れる。モデルは隣の `assets/` を読む |
+| `docs/scenarios.md` | シナリオの一覧 (生成物。`pnpm docs:scenarios`) |
 | `apps/standalone` | ネットワーク不要の単一ページ版 (Claude のアーティファクト用)。`pnpm site:build` で `dist/` に出る |
 
 ### packages/core/src
@@ -23,6 +25,8 @@
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
+| `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
+| `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
@@ -39,12 +43,15 @@ pnpm install
 pnpm dev               # http://localhost:3939
 pnpm test              # vitest (packages/core)
 pnpm typecheck
-pnpm check             # test・typecheck・next build・site:build を並列に (main に入れる前に必ず)
+pnpm check             # test・typecheck・next build・site:build・cdn:build を並列に (main に入れる前に必ず)
 pnpm shots [id ...]    # シナリオの前後を並べた画像 (site:build のあとに。Playwright が要る)
 pnpm assets:fetch      # BodyParts3D をダウンロードして assets/raw/ へ
 pnpm assets:build      # assets/models と assets/manifest.json を再生成
 pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/debug/ へ
 pnpm --filter ./packages/core build   # npm 用ビルド (dist/)
+pnpm cdn:build         # cdn/bone-atlas.js を作り直す (pnpm check でも走る。変わったら同じコミットに入れる。CI が古いままだと落とす)
+pnpm docs:scenarios    # docs/scenarios.md を作り直す (シナリオを足したとき。cdn:build のあと)
+node tools/cdn.mjs --pack DIR   # アーティファクトやオフライン用に bone-atlas.js と data.js を DIR へ
 pnpm pack:dry          # 配布物の中身を確認
 pnpm site:build        # 単一ページ版
 ```
@@ -70,9 +77,9 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 自動推定ランドマークを直すときは pipeline を変えるか、デモの `/editor` で `landmarks.manual.json` に上書きを保存する。
 - モデルは BodyParts3D（CC BY 4.0）。表示するページにはクレジットを入れる。
 - 新しい疾患・術式は、まず `SceneSpec` で書けるか考え、足りなければ `scene.ts` に型、`deform.ts` / `three/*` に描画を足す。シナリオは `scenarios.ts` に追加し、`test/scenarios.test.ts` が計測可能かを確かめる。
-- 解剖・疾患・術式の数値で出典がなく推定したものは、シナリオなら `assumptions` (英日とも) に書いて画面に「推定値」として出し、それ以外はコードのコメントに「推定」と書く。
+- 解剖・疾患・術式の数値で出典がなく推定したものは、シナリオなら `assumptions` (英日とも) に書いて画面に「推定値」として出し、それ以外はコードのコメントに「推定」と書く。すべり・椎間板高などの量は `estimates.ts` が自動で書き出すので、`assumptions` には理由や注意が要るものだけを書く。
 - 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。
-- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID) が入る。**作業の最初に必ず未対応の Issue を確認し、ほかの改善より先に直す。** 未対応は `gh issue list --label review-comment` (クラウドでは `gh api "repos/masaki39/bone-atlas/issues?labels=review-comment&state=open"`) で読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
+- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID)、見えていた `phase`・`view`・`label` (段階の名前) が入る。同じ画面は `/cases?id=…&phase=…&view=…` で開ける。**作業の最初に必ず未対応の Issue を確認し、ほかの改善より先に直す。** 未対応は `gh issue list --label review-comment` (クラウドでは `gh api "repos/masaki39/bone-atlas/issues?labels=review-comment&state=open"`) で読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
 - 表示文は英語が既定で日本語にも対応する。新しい文言は両方を書く: シナリオは `scenarios.ts` (日本語) と `scenarios.en.ts` (英語)、デモは `useLocale().t(en, ja)`、単一ページ版は `UI` 表。

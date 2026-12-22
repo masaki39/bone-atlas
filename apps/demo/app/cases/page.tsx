@@ -7,10 +7,10 @@ import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
 import { Comments } from "@/components/Comments";
+import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
-import { embedCode, formatPhase, readCaseUrl, shareUrl, writeCaseUrl } from "@/lib/caseUrl";
+import { formatPhase, readCaseUrl, writeCaseUrl } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
-import { download, stagePng } from "@/lib/snapshot";
 
 const ALL_GROUPS = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
 const DEFAULT_ID = "degenerative-spondylolisthesis";
@@ -37,8 +37,6 @@ const SHORTCUTS: { keys: string[]; en: string; ja: string }[] = [
   { keys: ["Space"], en: "Play / pause", ja: "再生・一時停止" },
   { keys: ["←", "→"], en: "Before / after, or previous / next step", ja: "前の状態・後の状態 (手順があれば前・次の段階)" },
   { keys: ["↑", "↓"], en: "Previous / next case (also [ and ])", ja: "前の症例・次の症例 ([ と ] でも)" },
-  { keys: ["F"], en: "Presentation mode (full screen)", ja: "発表モード (全画面)" },
-  { keys: ["Esc"], en: "Leave presentation mode", ja: "発表モードを終える" },
   { keys: ["/"], en: "Search the list", ja: "一覧を検索" },
   { keys: ["?"], en: "This help", ja: "このヘルプ" },
 ];
@@ -56,24 +54,17 @@ export default function CasesPage() {
 }
 
 function Cases() {
-  // 症例・埋め込みは URL が正。戻る・進むでも追従する
+  // 症例は URL が正。戻る・進むでも追従する
   const params = useSearchParams();
   const url = useMemo(() => readCaseUrl(params), [params]);
-  const { embed } = url;
-  // URL への反映は少し遅れて届くので、チェック欄がすぐ変わるように state も持つ
-  const [loop, setLoop] = useState(url.loop);
-  useEffect(() => setLoop(url.loop), [url]);
   const { locale, t } = useLocale();
+  const comments = useComments();
   const [viewer, setViewer] = useState<AtlasViewer | null>(null);
   const [mode, setMode] = useState<Mode>("before");
   /** 途中で見せている段階 (何番目の動きの途中・終わりか) */
   const [step, setStep] = useState(0);
   const [snap, setSnap] = useState<{ before?: number[]; after?: number[] }>({});
-  const [presenting, setPresenting] = useState(false);
-  const [idle, setIdle] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
 
-  const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLInputElement>(null);
   const percent = useRef<HTMLOutputElement>(null);
@@ -114,13 +105,6 @@ function Cases() {
       return Number.NaN;
     }
   }), []);
-
-  const say = useCallback((text: string) => setToast(text), []);
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 3000);
-    return () => clearTimeout(timer);
-  }, [toast]);
 
   // ---------------------------------------------------------------- 位置と再生
 
@@ -245,7 +229,7 @@ function Cases() {
     viewer.setSection(s.section ?? null);
     viewer.setView(u.view ?? s.view);
     fit();
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches && !u.loop;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (u.phase !== null) stopAt(u.phase);
     else if (still) stopAt(0);
     else play();
@@ -255,13 +239,6 @@ function Cases() {
     };
   }, [viewer, s, read, fit, stopAt, play]);
 
-  // ループ再生 (スライド埋め込み用)
-  useEffect(() => {
-    if (!viewer || !loop || mode !== "after") return;
-    const timer = setTimeout(() => play(), 2500);
-    return () => clearTimeout(timer);
-  }, [viewer, loop, mode, play]);
-
   const live = useLiveValue(useMemo(() => (viewer ? () => read(viewer, s) : null), [viewer, s, read]), 100);
 
   // ---------------------------------------------------------------- 症例の切り替え
@@ -270,7 +247,7 @@ function Cases() {
     (id: string) => {
       clearTimeout(urlTimer.current);
       if (readCaseUrl(new URLSearchParams(window.location.search)).id === id) return play();
-      // 位置と視点は症例ごとのもの。ループ・埋め込み・言語は引き継ぐ
+      // 位置と視点は症例ごとのもの。言語は引き継ぐ
       writeCaseUrl({ id, phase: null, view: null }, "push");
     },
     [play],
@@ -299,45 +276,9 @@ function Cases() {
     [params],
   );
 
-  // ---------------------------------------------------------------- 発表モード
-
-  const setPresentation = useCallback((on: boolean) => {
-    setPresenting(on);
-    // 全画面にできない環境 (iPhone、許可のない iframe) でも、画面いっぱいの表示にはなる
-    if (on) root.current?.requestFullscreen?.().catch(() => {});
-    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const onChange = () => {
-      if (!document.fullscreenElement) setPresenting(false);
-    };
-    document.addEventListener("fullscreenchange", onChange);
-    return () => document.removeEventListener("fullscreenchange", onChange);
-  }, []);
-
-  // 発表モードでは、しばらく触らなければ操作部を隠す
-  useEffect(() => {
-    if (!presenting) return;
-    let timer: ReturnType<typeof setTimeout>;
-    const wake = () => {
-      setIdle(false);
-      clearTimeout(timer);
-      timer = setTimeout(() => setIdle(true), 3000);
-    };
-    wake();
-    const events = ["pointermove", "pointerdown", "focusin"] as const;
-    for (const e of events) window.addEventListener(e, wake);
-    return () => {
-      clearTimeout(timer);
-      setIdle(false);
-      for (const e of events) window.removeEventListener(e, wake);
-    };
-  }, [presenting]);
-
   // ---------------------------------------------------------------- ステージの操作
 
-  // 大きさが変わったら (発表モード・画面の回転) 合わせ直す。利用者が動かした視点はそのままにする
+  // 大きさが変わったら (画面の回転など) 合わせ直す。利用者が動かした視点はそのままにする
   useEffect(() => {
     if (!viewer || !stage.current) return;
     const onStart = () => {
@@ -366,58 +307,32 @@ function Cases() {
     const el = stage.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      if (!presenting && !e.ctrlKey && window.matchMedia(NARROW).matches) e.stopPropagation();
+      if (!e.ctrlKey && window.matchMedia(NARROW).matches) e.stopPropagation();
     };
     el.addEventListener("wheel", onWheel, { capture: true, passive: true });
     return () => el.removeEventListener("wheel", onWheel, { capture: true });
-  }, [presenting]);
+  }, []);
 
   const setView = (view: ViewName) => {
     viewer?.setView(view);
     writeCaseUrl({ view });
   };
 
-  const toggleLoop = (on: boolean) => {
-    setLoop(on);
-    writeCaseUrl({ loop: on ? "1" : null });
-  };
-
-  // ---------------------------------------------------------------- 共有・保存
-
-  const copy = async (text: string, done: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      say(done);
-    } catch {
-      // クリップボードが使えない環境では、手で写せるように見せる
-      window.prompt(t("Copy this text", "この文字列をコピー"), text);
-    }
-  };
-  // 位置・視点・ループはアドレスバーに入っている。再生したあとのリンクは、開いたときも再生する
-  const shared = { id: s.id, lang: locale };
-  const copyLink = () => copy(shareUrl({ ...shared, embed: null }), t("Link copied", "リンクをコピーしました"));
-  const copyEmbed = () => copy(embedCode(shareUrl({ ...shared, embed: "1" }), tx.name), t("Embed code copied", "埋め込みコードをコピーしました"));
-
   const steps = moves > 1 ? tx.steps : undefined;
   const phaseText =
     mode === "before" ? tx.beforeLabel : mode === "after" ? tx.afterLabel : steps ? `${step + 1}/${moves} ${steps[step]}` : `${tx.beforeLabel} → ${tx.afterLabel}`;
-
-  const savePng = async () => {
-    if (!viewer) return;
-    try {
-      const caption = !steps && (mode === "playing" || mode === "between") ? `${phaseText} (${Math.round(pos.current * 100)}%)` : phaseText;
-      download(await stagePng(viewer, `${tx.name} — ${caption}`), `bone-atlas-${s.id}-${formatPhase(pos.current)}.png`);
-      say(t("Image saved, with labels and the required credit", "ラベルと必須のクレジットを入れて画像を保存しました"));
-    } catch (e) {
-      say(t(`Could not save the image: ${e}`, `画像を保存できませんでした: ${e}`));
-    }
-  };
 
   const openHelp = useCallback(() => {
     const d = help.current;
     if (d?.open) d.close();
     else d?.showModal();
   }, []);
+
+  /** コメントに添える、いま見えているものの説明 (直すときに同じ画面を開けるように) */
+  const context = () => {
+    const phase = mode === "before" || mode === "after" ? phaseText : `${phaseText} (${Math.round(pos.current * 1000) / 10}%)`;
+    return { phase: formatPhase(pos.current), view: url.view ?? s.view, label: phase };
+  };
 
   // ---------------------------------------------------------------- キーボード
 
@@ -440,13 +355,8 @@ function Cases() {
           case "ArrowDown":
           case "]":
             return () => goBy(1);
-          case "f":
-          case "F":
-            return () => setPresentation(!presenting);
-          case "Escape":
-            return presenting ? () => setPresentation(false) : null;
           case "/":
-            return !presenting && search.current?.offsetParent ? () => search.current?.focus() : null;
+            return search.current?.offsetParent ? () => search.current?.focus() : null;
           case "?":
             return openHelp;
           default:
@@ -459,7 +369,7 @@ function Cases() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [togglePlay, showNext, goBy, presenting, setPresentation, openHelp]);
+  }, [togglePlay, showNext, goBy, openHelp]);
 
   // マウスや指で押したボタンにフォーカスを残さない (続けてスペースで再生できるように)。キーボードで押したときは残す
   useEffect(() => {
@@ -471,16 +381,13 @@ function Cases() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const className = ["cases", embed && "embed", presenting && "presenting", presenting && idle && "idle"].filter(Boolean).join(" ");
-
   return (
-    <div className={className} ref={root}>
-      {!embed && <CaseList selected={s.id} hrefFor={hrefFor} onSelect={goTo} orderRef={order} searchRef={search} />}
+    <div className="cases">
+      <CaseList selected={s.id} hrefFor={hrefFor} onSelect={goTo} orderRef={order} searchRef={search} open={comments.openByTarget} />
       <div className="case-stage">
         <div className="case-view" ref={stage}>
           <AtlasCanvas groups={ALL_GROUPS} onReady={onReady} />
           <div className="phase-badge">
-            {presenting && <div className="phase-title">{tx.name}</div>}
             {phaseText}
           </div>
           <div className="touch-hint small">{t("Swipe sideways to rotate, pinch to zoom", "横になぞると回転、2 本指で拡大")}</div>
@@ -533,17 +440,10 @@ function Cases() {
             <div className="row">
               <button onClick={() => goBy(-1)} title={t("Previous case (↑)", "前の症例 (↑)")}>{t("Previous", "前の症例")}</button>
               <button onClick={() => goBy(1)} title={t("Next case (↓)", "次の症例 (↓)")}>{t("Next", "次の症例")}</button>
-              <label className="small">
-                <input type="checkbox" checked={loop} onChange={(e) => toggleLoop(e.target.checked)} /> {t("Loop", "ループ")}
-              </label>
-              <button aria-pressed={presenting} onClick={() => setPresentation(!presenting)} title={t("Presentation mode (F)", "発表モード (F)")}>
-                {presenting ? t("Exit", "終了") : t("Present", "発表")}
-              </button>
               <button onClick={openHelp} title={t("Keyboard shortcuts (?)", "キーボード操作 (?)")} aria-label={t("Keyboard shortcuts", "キーボード操作")}>?</button>
             </div>
           </div>
         </div>
-        {presenting && <div className="stage-credit">3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International</div>}
       </div>
       <aside className="case-info">
         {url.id && !known && (
@@ -556,6 +456,7 @@ function Cases() {
         </div>
         <h1>{tx.name}</h1>
         <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>
+        <Comments page="/cases" target={s.id} context={context} comments={comments} />
         <p>{tx.summary}</p>
         {s.measures.length > 0 && (
           <table className="measures">
@@ -598,19 +499,6 @@ function Cases() {
             </ul>
           </>
         )}
-        <h3>{t("Share", "共有")}</h3>
-        <div className="row">
-          <button onClick={copyLink}>{t("Copy link", "リンクをコピー")}</button>
-          <button onClick={copyEmbed}>{t("Copy embed code", "埋め込みコードをコピー")}</button>
-          <button disabled={!viewer} onClick={savePng}>{t("Save PNG", "PNG を保存")}</button>
-        </div>
-        <p className="muted small">
-          {t(
-            "Links keep the case, the position you stopped at, the view you picked, loop and language, but not a view turned by hand. The PNG is twice the stage size, with labels and the required BodyParts3D credit.",
-            "リンクには症例・止めた位置・選んだ視点・ループ・言語が入る (手で回した向きは入らない)。PNG はステージの 2 倍の大きさで、ラベルと必須の BodyParts3D のクレジットが入る。",
-          )}
-        </p>
-        {!embed && <Comments page="/cases" target={s.id} />}
         <p className="muted small">
           {t(
             "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for diagnosis or surgical planning.",
@@ -632,7 +520,6 @@ function Cases() {
           <button onClick={() => help.current?.close()}>{t("Close", "閉じる")}</button>
         </div>
       </dialog>
-      <div className="toast" role="status">{toast && <span>{toast}</span>}</div>
     </div>
   );
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `cdn/bone-atlas.js` in the repository: a minified ES module with three.js, and a `<bone-atlas case="pso">` element. It loads the models from the same revision of the repository, so it works from jsDelivr's `/gh/` path without an npm release. `tools/cdn.mjs --pack` writes a version that needs no network.
+- Every scenario lists the values that were chosen for the drawing (`drawnEstimate`), taken from its scenes.
 - Operations step by step: `Scenario.steps` holds the states between `before` and `after`, `text.steps` names each move, and `scenarioStages` / `stageAt` turn them into a timeline. Interbody fusions, disc replacements, ACDF and ACCF have steps.
 - Between two scenes with the same pose, implants that are added slide in along their approach; removed discs, herniations and flavum fade out.
 - Posterior cervical foraminotomy shows the C6 root; a cervical foraminal herniation now lies in the foramen, not inside the body.

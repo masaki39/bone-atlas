@@ -1,0 +1,83 @@
+import type { Locale } from "./i18n";
+import type { SceneSpec } from "./scene";
+
+/*
+ * シナリオの図に使っている量のうち、出典がなく図示のために決めたものを、状態の定義 (SceneSpec) から拾って文にする。
+ * 手で書く assumptions と違って書き漏れがなく、値を変えれば文も変わる。
+ */
+
+type Kind = "slip" | "disc" | "shift" | "collapse" | "fragment" | "canal" | "hernia" | "flavum" | "opll" | "cut" | "displacement";
+
+const NAME: Record<Kind, { en: string; ja: string; unit: string; signed?: boolean }> = {
+  slip: { en: "slip", ja: "すべり", unit: "%", signed: true },
+  disc: { en: "disc height against normal", ja: "椎間板高 (正常との差)", unit: "%", signed: true },
+  shift: { en: "translation", ja: "椎間のずれ", unit: " mm", signed: true },
+  collapse: { en: "loss of body height", ja: "椎体のつぶれ", unit: "%" },
+  fragment: { en: "retropulsed fragment", ja: "骨片の突出", unit: " mm" },
+  canal: { en: "remaining dural sac", ja: "硬膜管の残り", unit: "%" },
+  hernia: { en: "herniation size", ja: "ヘルニアの大きさ", unit: " mm" },
+  flavum: { en: "ligamentum flavum thickness", ja: "黄色靱帯の厚さ", unit: " mm" },
+  opll: { en: "OPLL thickness", ja: "後縦靱帯骨化の厚さ", unit: " mm" },
+  cut: { en: "osteotomy, fracture or opening angle", ja: "骨切り・骨折・開大の角度", unit: "°" },
+  displacement: { en: "fracture displacement", ja: "骨折の転位", unit: " mm" },
+};
+
+type Values = Map<Kind, Map<string, number>>;
+
+function values(s: SceneSpec): Values {
+  const out: Values = new Map();
+  const put = (kind: Kind, at: string, v: number | undefined) => {
+    if (!v) return;
+    const m = out.get(kind) ?? new Map<string, number>();
+    out.set(kind, m.set(at, Math.round(v * 10) / 10));
+  };
+  for (const [id, j] of Object.entries(s.pose?.joints ?? {})) {
+    put("slip", id, j?.slip && j.slip * 100);
+    put("disc", id, j?.discHeight && j.discHeight * 100);
+    put("shift", id, j?.lateralShift || j?.anteriorShift);
+  }
+  for (const m of s.morphs ?? []) {
+    put("collapse", m.bone, m.amount * 100);
+    put("fragment", m.bone, m.retropulsion);
+  }
+  for (const c of s.cuts ?? []) {
+    put("cut", c.bone, c.angle);
+    put("displacement", c.bone, c.displacement);
+  }
+  const soft = s.soft;
+  for (const [id, k] of Object.entries(soft?.cordCompression ?? {})) if (k < 1) put("canal", id, k * 100);
+  for (const h of soft?.hernias ?? []) put("hernia", h.joint, h.size);
+  for (const f of soft?.flavum ?? []) put("flavum", f.joint, f.thickness);
+  if (soft?.opll) put("opll", `${soft.opll.from}–${soft.opll.to}`, soft.opll.thickness);
+  return out;
+}
+
+const bends = (s: SceneSpec) =>
+  Object.values(s.pose?.joints ?? {}).some((j) => j?.flexion || j?.lateralBend || j?.axialRotation);
+
+/** 前と後の状態で、図示のために決めた量の説明 (なければ undefined)。同じ値の高位はまとめ、前後で違う値は「前 → 後」と書く。 */
+export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Locale): string | undefined {
+  const ja = locale === "ja";
+  const [a, b] = [values(before), values(after)];
+  const parts: string[] = [];
+  if (bends(before) || bends(after)) parts.push(ja ? "椎間の角度" : "joint angles");
+  if (before.pose?.pelvicTilt || after.pose?.pelvicTilt) parts.push(ja ? "骨盤の傾き" : "pelvic tilt");
+  for (const kind of Object.keys(NAME) as Kind[]) {
+    const { unit, signed } = NAME[kind];
+    const fmt = (v: number) => `${signed && v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}${unit}`;
+    const [x, y] = [a.get(kind), b.get(kind)];
+    const byText = new Map<string, string[]>();
+    for (const at of new Set([...(x?.keys() ?? []), ...(y?.keys() ?? [])])) {
+      const [p, q] = [x?.get(at), y?.get(at)];
+      const text = p !== undefined && q !== undefined && p !== q ? `${fmt(p)} → ${fmt(q)}` : fmt((q ?? p)!);
+      byText.set(text, [...(byText.get(text) ?? []), at]);
+    }
+    if (byText.size) parts.push(`${NAME[kind][locale]} (${[...byText].map(([v, at]) => `${at.join(ja ? "・" : ", ")}: ${v}`).join(ja ? "、" : "; ")})`);
+  }
+  const all = [before, after];
+  if (all.some((s) => s.soft?.masses?.length || s.soft?.dish)) parts.push(ja ? "病変の大きさと形" : "size and shape of the lesion");
+  if (all.some((s) => s.cuts?.length)) parts.push(ja ? "骨の切除・骨折の範囲" : "extent of bone resection or fracture");
+  if (all.some((s) => s.implants?.length)) parts.push(ja ? "インプラントの寸法と位置" : "size and position of implants");
+  if (!parts.length) return undefined;
+  return ja ? `図示のために決めた値: ${parts.join("、")}` : `Chosen for the drawing: ${parts.join("; ")}`;
+}

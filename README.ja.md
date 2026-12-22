@@ -10,9 +10,63 @@
 - 計測: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / 冠状面 Cobb / すべり率 / 椎間板高 / L4–S1 前弯と LDI / L1PA / T4PA / global tilt / SSA / T1S−CL、SRS-Schwab・GAP スコア・年齢調整目標
 - 疾患・術式: 77 シナリオ（すべり症・ヘルニア・狭窄・OPLL・骨折・側弯・ASD、開窓・MED・FESS・PLIF・TLIF・LLIF・OLIF・ALIF・PSO・VCR・BKP・ACDF・TDR・ACCF・椎弓形成など）
 
-npm パッケージとしての説明は [packages/core/README.md](packages/core/README.md)。
+ライブラリとしての説明は [packages/core/README.md](packages/core/README.md)。
 
-## 使い方
+## ページに置く
+
+インストールもビルドも要らない。これだけで動く:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/masaki39/bone-atlas@main/cdn/bone-atlas.js"></script>
+<bone-atlas case="pso" lang="ja"></bone-atlas>
+```
+
+| 属性 | 値 |
+|---|---|
+| `case` | シナリオの ID。[全 77 シナリオの一覧](docs/scenarios.md) |
+| `phase` | `before`（前）、`after`（後）、`0`–`100`（途中の百分率）。省くと前から後へ再生する |
+| `view` | `left` / `right` / `anterior` / `posterior` / `superior` / `inferior` |
+| `lang` | `en` か `ja`（省くとページの `lang`） |
+| `loop` | 付けると繰り返し再生する |
+
+大きさは CSS で決める（`bone-atlas { height: 600px }`。既定は 480 px）。BodyParts3D のクレジットは画面に出るので、隠さずに使う。
+
+`@main` は最新版を指す。CDN のキャッシュのため、反映に半日ほどかかることがある。発表用など、変わっては困るページでは `main` をコミットのハッシュに置き換える。
+
+細かく操作するときは、同じファイルをモジュールとして読む。three.js とライブラリの全機能が入っている:
+
+```html
+<div id="view" style="height: 600px"></div>
+<script type="module">
+  import { AtlasViewer, loadAtlas, SCENARIO_BY_ID, pelvicIncidence } from "https://cdn.jsdelivr.net/gh/masaki39/bone-atlas@main/cdn/bone-atlas.js";
+  const viewer = new AtlasViewer(document.getElementById("view"), { locale: "ja" });
+  await viewer.load(await loadAtlas());
+  const { before, after, view, focus } = SCENARIO_BY_ID["plif"];
+  viewer.setView(view);
+  viewer.frameScenes([before, after], focus);
+  await viewer.animateScene(before, after);
+  console.log(pelvicIncidence(viewer.lookup));
+</script>
+```
+
+### Claude Code などから使う
+
+このリポジトリの URL を渡して頼む。例:「https://github.com/masaki39/bone-atlas を読んで、`<bone-atlas>` で PSO を見せるスライドを作って」。ID は [docs/scenarios.md](docs/scenarios.md)、関数は [packages/core/README.md](packages/core/README.md) にある。
+
+**Claude のアーティファクトとオフラインのページ**では、この CDN のファイルを読めない。代わりにファイルをページの隣に置く（インストールは要らない）:
+
+```sh
+git clone https://github.com/masaki39/bone-atlas
+node bone-atlas/tools/cdn.mjs --pack my-page   # bone-atlas.js と data.js を出す（約 3.3 MB）
+```
+
+```html
+<script src="data.js"></script>
+<script type="module" src="bone-atlas.js"></script>
+<bone-atlas case="pso" lang="ja"></bone-atlas>
+```
+
+## コードから使う
 
 ```ts
 import { loadAtlas, pelvicIncidence, SCENARIO_BY_ID } from "bone-atlas";
@@ -35,33 +89,21 @@ await viewer.animateScene(before, after);
 viewer.seekScene(before, after, 0.4);
 ```
 
-## デモ
+## 確認用サイト
+
+https://bone-atlas.vercel.app は、見せるためではなくライブラリを直すための道具。症例を見て、おかしい所を書くと、GitHub の Issue になる。
 
 ```sh
 pnpm install
 pnpm dev   # http://localhost:3939
 ```
 
-- `/viewer` 骨・ランドマーク・計測値
-- `/pelvic-tilt` 骨盤傾斜で PI が一定のまま PT と SS が入れ替わるスライド（`?tilt=20` で初期角度）
-- `/spine` 矢状面アライメントの実験: 腰椎・胸椎・頸椎の弯曲と骨盤のスライダー、椎間板または PSO の矯正、骨盤後傾による代償。SRS-Schwab と GAP の区分がその場で変わり、姿勢は URL に残る (`?ll=-25&tk=-15&comp=1`)
-- `/editor` ランドマークをクリックで修正し `assets/landmarks.manual.json` に保存
-- `/cases` 疾患・術式のシナリオ（前 → 後のアニメーションと途中で止められるスライダー、要点、計測）。検索、発表モード（`F`）、キーボード操作（`?` で一覧）、リンク・埋め込みコードのコピー、PNG の保存
+- `/cases` 全シナリオ。スライダー・手順・視点・計測・推定値を確かめられる。コメント欄に書くと、見えている段階と視点を添えて、ラベル `review-comment` の Issue になる。一覧に症例ごとの未対応の件数が出る。キーボード操作は `?`
+- `/editor` ランドマークをクリックで修正し `assets/landmarks.manual.json` に保存。ここにもコメント欄がある
 
-### `/cases` の URL
+公開版での保存には合言葉が要る。開発サーバーではコメントを `review-comments.json`（git 管理外）に保存する。
 
-`/cases?id=pso&phase=after&view=posterior&embed=1&loop=1&lang=ja`
-
-| パラメータ | 値 |
-|---|---|
-| `id` | シナリオの ID |
-| `phase` | `before`（前）、`after`（後）、`1`–`99`（途中の百分率）。省くと開いたときに再生する（OS で視差効果を減らす設定なら再生しない） |
-| `view` | `left` / `right` / `anterior` / `posterior` / `superior` / `inferior`。省くとシナリオの既定の視点 |
-| `loop` | `1` で繰り返し再生 |
-| `embed` | `1` でサイトの見出しと一覧を隠す（iframe 用） |
-| `lang` | `en` か `ja` |
-
-選んだ内容はアドレスバーに反映され、症例の切り替えはブラウザの「戻る」でたどれる。手で回した向きは残らない。BodyParts3D のクレジットは埋め込み・発表モード・保存した PNG にも出るので、消さずに使う。
+`/cases?id=pso&phase=after&view=posterior&lang=ja` で、症例を決まった状態で開く（`phase` は `before`・`after`・`1`–`99`）。
 
 ## データ
 

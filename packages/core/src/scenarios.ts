@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { ALL, both, CERVICAL, cervicalFusion, fusion, interbodySteps, L, LUMBAR, m, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
+import { drawnEstimate } from "./estimates";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
 import { UPPER_CERVICAL } from "./scenarios/upperCervical";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
@@ -1208,7 +1209,12 @@ function toScenario(d: ScenarioDef): Scenario {
   const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, stepLabels, steps, en: enText, ...rest } = d;
   const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }), ...(stepLabels && { steps: stepLabels }) };
   const en = enText ?? SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
-  return { ...rest, ...(steps && { steps: steps(d.before, d.after) }), text: { en, ja } };
+  // 個別に書いた推定値のあとに、状態の定義から拾った量を足す
+  const withEstimates = (t: ScenarioText, locale: Locale): ScenarioText => {
+    const drawn = drawnEstimate(d.before, d.after, locale);
+    return drawn ? { ...t, assumptions: [...(t.assumptions ?? []), drawn] } : t;
+  };
+  return { ...rest, ...(steps && { steps: steps(d.before, d.after) }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
 }
 
 /** The built-in scenarios. */

@@ -14,4 +14,5 @@ export type { InlineModels, LoadAtlasOptions } from "./atlas";
 export * from "./i18n";
 export { UPPER_CERVICAL_LANDMARKS } from "./upperCervical";
 export * from "./scenarios";
+export { drawnEstimate } from "./estimates";
 export { SCENARIO_TEXT_EN } from "./scenarios.en";

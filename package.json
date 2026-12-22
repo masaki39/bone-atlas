@@ -14,6 +14,8 @@
     "assets:debug": "uvx --with trimesh --with numpy --with scipy --with shapely --with networkx --with rtree --with matplotlib python3 pipeline/debug_plot.py",
     "assets:debug-vertebra": "uvx --with trimesh --with numpy --with scipy --with matplotlib python3 pipeline/debug_vertebra.py",
     "site:build": "pnpm --filter ./packages/core build && node apps/standalone/build.mjs",
+    "cdn:build": "node tools/cdn.mjs",
+    "docs:scenarios": "node tools/scenario-docs.mjs",
     "pack:dry": "pnpm --filter ./packages/core pack --dry-run"
   },
   "packageManager": "pnpm@12.23.0"

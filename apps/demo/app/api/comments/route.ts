@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { ReviewComment } from "@/lib/comments";
+import type { NewComment, ReviewComment } from "@/lib/comments";
 import { denied, guarded, useFiles } from "@/lib/server/github";
 import { addIssue, listIssues, setIssueDone } from "@/lib/server/issues";
 
@@ -29,17 +29,22 @@ export async function GET(req: Request) {
 }
 
 interface Body {
-  add?: { page?: unknown; target?: unknown; body?: unknown };
+  add?: { [K in keyof NewComment]?: unknown };
   done?: { id?: unknown; done?: unknown };
   remove?: unknown;
 }
 
-function parseAdd(a: NonNullable<Body["add"]>) {
+function parseAdd(a: NonNullable<Body["add"]>): NewComment | null {
   const text = typeof a.body === "string" ? a.body.trim().slice(0, 4000) : "";
   const page = typeof a.page === "string" ? a.page : "";
   const target = typeof a.target === "string" ? a.target : "";
   if (!text || !/^\/[\w/-]*$/.test(page) || !/^[\w-]*$/.test(target)) return null;
-  return { page, target, body: text };
+  const match = (v: unknown, ok: RegExp) => (typeof v === "string" && ok.test(v) ? v : undefined);
+  const phase = match(a.phase, /^(before|after|\d{1,2}(\.\d)?)$/);
+  const view = match(a.view, /^[a-z]{1,12}$/);
+  // Issue の本文 (HTML コメントとリンクの文字) に入れるので、記号を落とす
+  const label = typeof a.label === "string" ? a.label.replace(/[<>[\]{}\n\r]|--/g, "").trim().slice(0, 100) || undefined : undefined;
+  return { page, target, body: text, ...(phase && { phase }), ...(view && { view }), ...(label && { label }) };
 }
 
 /** 一覧 API への反映は遅れることがあるので、書いた 1 件を差し込んで返す。 */
@@ -58,7 +63,7 @@ async function postIssue(body: Body): Promise<Response> {
   return Response.json([...others, changed].sort((a, b) => a.id - b.id));
 }
 
-/** body: { add?: { page, target?, body }, done?: { id, done }, remove?: number[] } (remove は開発サーバーのみ) */
+/** body: { add?: { page, target?, body, phase?, view?, label? }, done?: { id, done }, remove?: number[] } (remove は開発サーバーのみ) */
 export async function POST(req: Request) {
   const no = denied(req);
   if (no) return no;

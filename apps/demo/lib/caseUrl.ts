@@ -6,8 +6,6 @@ export interface CaseUrl {
   /** 開いたときに見せる位置 (0 = 前、1 = 後)。null なら前から再生する */
   phase: number | null;
   view: ViewName | null;
-  loop: boolean;
-  embed: boolean;
 }
 
 const VIEW_NAMES: readonly ViewName[] = ["anterior", "posterior", "right", "left", "superior", "inferior"];
@@ -18,8 +16,6 @@ export function readCaseUrl(params: { get(name: string): string | null }): CaseU
     id: params.get("id"),
     phase: parsePhase(params.get("phase")),
     view: VIEW_NAMES.find((v) => v === view) ?? null,
-    loop: params.get("loop") === "1",
-    embed: params.get("embed") === "1",
   };
 }
 
@@ -54,12 +50,4 @@ export function writeCaseUrl(patch: Patch, mode: "push" | "replace" = "replace")
   if (url.href === window.location.href) return;
   if (mode === "push") window.history.pushState(null, "", url);
   else window.history.replaceState(null, "", url);
-}
-
-/** 人に渡す URL。言語も入れる。 */
-export const shareUrl = (patch: Patch): string => patched(patch).href;
-
-export function embedCode(url: string, title: string): string {
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  return `<iframe src="${esc(url)}" title="${esc(title)}" width="960" height="540" style="border:0;max-width:100%" allow="fullscreen; clipboard-write"></iframe>`;
 }

@@ -1,5 +1,14 @@
+/** 投稿したときに見えていたもの */
+export interface CommentContext {
+  /** /cases の phase (before / after / 百分率) */
+  phase?: string;
+  view?: string;
+  /** 段階の名前 (画面の左上と同じ) */
+  label?: string;
+}
+
 /** レビューコメント 1 件 (/api/comments)。公開版では id は Issue 番号。 */
-export interface ReviewComment {
+export interface ReviewComment extends CommentContext {
   id: number;
   /** ページのパス (例: "/cases") */
   page: string;
@@ -10,3 +19,5 @@ export interface ReviewComment {
   createdAt: string;
   done: boolean;
 }
+
+export type NewComment = Pick<ReviewComment, "page" | "target" | "body"> & CommentContext;

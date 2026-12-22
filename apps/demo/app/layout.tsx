@@ -4,16 +4,13 @@ import { LocaleProvider, LocaleSwitch, T } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "bone-atlas demo",
-  description: "3D bone models, anatomical landmarks, spinopelvic measurements and spine disease / surgery scenarios",
+  title: "bone-atlas review",
+  description: "Check the models and scenarios of the bone-atlas library, and turn comments into GitHub issues",
 };
 
 const NAV = [
-  { href: "/viewer", en: "Viewer", ja: "ビューア" },
-  { href: "/pelvic-tilt", en: "Pelvic tilt", ja: "骨盤傾斜" },
-  { href: "/spine", en: "Alignment lab", ja: "アライメント実験" },
-  { href: "/cases", en: "Diseases & operations", ja: "疾患・術式" },
-  { href: "/editor", en: "Landmark editor", ja: "ランドマーク編集" },
+  { href: "/cases", en: "Review cases", ja: "症例の確認" },
+  { href: "/editor", en: "Fix landmarks", ja: "ランドマークの修正" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

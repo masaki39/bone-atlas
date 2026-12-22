@@ -10,9 +10,63 @@
 - **Diseases and operations**: 77 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, infection, metastasis, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …
 - **Languages**: English by default, Japanese fully supported (`locale: "ja"`)
 
-The npm package is described in [packages/core/README.md](packages/core/README.md).
+The library itself is described in [packages/core/README.md](packages/core/README.md).
 
-## Use
+## Put it on a page
+
+No install and no build. This is a complete example:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/masaki39/bone-atlas@main/cdn/bone-atlas.js"></script>
+<bone-atlas case="pso"></bone-atlas>
+```
+
+| Attribute | Value |
+|---|---|
+| `case` | scenario ID: see the [list of all 77 scenarios](docs/scenarios.md) |
+| `phase` | `before`, `after`, or `0`–`100` (percent of the way). Without it the case plays from before to after |
+| `view` | `left`, `right`, `anterior`, `posterior`, `superior`, `inferior` |
+| `lang` | `en` or `ja` (default: the `lang` of the page) |
+| `loop` | repeats the animation |
+
+The size is set with CSS (`bone-atlas { height: 600px }`, 480 px by default). The credit to BodyParts3D is drawn on it; keep it visible.
+
+`@main` follows the latest version, with a delay of up to about half a day because of the CDN's cache. For a talk or anything that must not change, replace `main` with a commit hash.
+
+For more control, import the same file as a module. It contains three.js and everything exported by the library:
+
+```html
+<div id="view" style="height: 600px"></div>
+<script type="module">
+  import { AtlasViewer, loadAtlas, SCENARIO_BY_ID, pelvicIncidence } from "https://cdn.jsdelivr.net/gh/masaki39/bone-atlas@main/cdn/bone-atlas.js";
+  const viewer = new AtlasViewer(document.getElementById("view"));
+  await viewer.load(await loadAtlas());
+  const { before, after, view, focus } = SCENARIO_BY_ID["plif"];
+  viewer.setView(view);
+  viewer.frameScenes([before, after], focus);
+  await viewer.animateScene(before, after);
+  console.log(pelvicIncidence(viewer.lookup));
+</script>
+```
+
+### With Claude Code and other agents
+
+Give the agent the URL of this repository, for example: *"Read https://github.com/masaki39/bone-atlas and make a slide that shows a PSO with `<bone-atlas>`."* The IDs are in [docs/scenarios.md](docs/scenarios.md) and the functions in [packages/core/README.md](packages/core/README.md).
+
+**Claude artifacts and offline pages** cannot load files from this CDN path. Put the files next to the page instead; no install is needed:
+
+```sh
+git clone https://github.com/masaki39/bone-atlas
+node bone-atlas/tools/cdn.mjs --pack my-page   # writes bone-atlas.js and data.js (about 3.3 MB)
+```
+
+```html
+<script src="data.js"></script>
+<script type="module" src="bone-atlas.js"></script>
+<bone-atlas case="pso"></bone-atlas>
+```
+
+## Use in code
 
 ```ts
 import { loadAtlas, pelvicIncidence, SCENARIO_BY_ID, scenarioText } from "bone-atlas";
@@ -33,34 +87,21 @@ await viewer.animateScene(plif.before, plif.after);
 viewer.seekScene(plif.before, plif.after, 0.4); // or stop anywhere between the two (0–1)
 ```
 
-## Demo
+## Review site
+
+https://bone-atlas.vercel.app is a tool for improving the library, not a showcase: look at a case, write what is wrong, and it becomes a GitHub issue.
 
 ```sh
 pnpm install
 pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?lang=ja)
 ```
 
-- `/cases` diseases and operations, animated before → after with a scrubber, key points and measurements; search, presentation mode (`F`), keyboard shortcuts (`?`), links, embed code and PNG export
-- `/viewer` bones, landmarks and measurements
-- `/pelvic-tilt` PI stays constant while PT and SS trade places (`?tilt=20`)
-- `/spine` sagittal alignment lab: sliders for the lumbar, thoracic and cervical curves and the pelvis, a disc or PSO correction, optional pelvic compensation, live SRS-Schwab / GAP grading, and a URL that keeps the posture (`?ll=-25&tk=-15&comp=1`)
-- `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`
-- `/cases` also has a review comment box: the deployed site (https://bone-atlas.vercel.app) saves comments as GitHub issues labelled `review-comment` and asks for a passphrase; the dev server saves them to `review-comments.json` (git-ignored)
+- `/cases` every scenario with a scrubber, steps, views, measurements and estimated values. The comment box saves an issue labelled `review-comment` together with the step and view on screen; the list shows how many comments are open for each case. Keyboard shortcuts: `?`
+- `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`; it has a comment box too
 
-### `/cases` URL
+Saving on the deployed site needs a passphrase. The dev server saves comments to `review-comments.json` (git-ignored).
 
-`/cases?id=pso&phase=after&view=posterior&embed=1&loop=1&lang=ja`
-
-| Parameter | Value |
-|---|---|
-| `id` | scenario ID |
-| `phase` | `before`, `after`, or `1`–`99` (percent of the way). Without it the case plays on opening (not when the system asks for reduced motion) |
-| `view` | `left`, `right`, `anterior`, `posterior`, `superior`, `inferior`. Without it, the scenario's own view |
-| `loop` | `1` repeats the animation |
-| `embed` | `1` hides the site header and the case list, for an iframe |
-| `lang` | `en` or `ja` |
-
-The address bar follows what you choose, and each case is a step in the browser history. A view turned by hand is not stored. The BodyParts3D credit stays visible in embeds, presentation mode and saved PNGs; keep it.
+`/cases?id=pso&phase=after&view=posterior&lang=ja` opens a case in a given state (`phase`: `before`, `after`, or `1`–`99`).
 
 `pnpm site:build` writes a self-contained page (no network) to `apps/standalone/dist`.
 

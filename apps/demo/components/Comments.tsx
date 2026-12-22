@@ -1,44 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { callApi } from "@/lib/api";
-import type { ReviewComment } from "@/lib/comments";
+import { useState } from "react";
+import type { CommentContext, ReviewComment } from "@/lib/comments";
 import { useLocale } from "@/lib/i18n";
+import type { CommentStore } from "@/lib/useComments";
 
 /**
  * レビューコメント欄。page と target (シナリオ ID など) ごとに投稿・一覧・対応済み化ができる。
  * 保存先は /api/comments → 公開版は GitHub の Issue (合言葉が要る)、開発サーバーは review-comments.json。
+ * context は投稿したときに見えていたもの。コメントに添えて保存し、あとで同じ画面を開けるようにする。
  */
-export function Comments({ page, target = "" }: { page: string; target?: string }) {
+export function Comments({ page, target = "", context, comments }: { page: string; target?: string; context?: () => CommentContext; comments: CommentStore }) {
   const { t, locale } = useLocale();
-  const [all, setAll] = useState<ReviewComment[] | null>(null);
+  const { all, busy, error, locked, send } = comments;
   const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const [locked, setLocked] = useState(false);
-
-  const send = useCallback(async (payload: object | null, ask?: string) => {
-    setBusy(true);
-    setError(null);
-    try {
-      const r = await callApi("/api/comments", payload, ask);
-      setLocked(r.status === 401);
-      if (r.status === 401 && !ask) return false;
-      if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
-      setAll((await r.json()) as ReviewComment[]);
-      return true;
-    } catch (e) {
-      setError(String(e instanceof Error ? e.message : e));
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    send(null);
-  }, [send]);
 
   const mine = (all ?? []).filter((c) => c.page === page && c.target === target);
   const open = mine.filter((c) => !c.done);
@@ -48,7 +23,7 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
 
   const submit = async () => {
     if (!text.trim()) return;
-    if (await send({ add: { page, target, body: text } }, ask)) setText("");
+    if (await send({ add: { page, target, body: text, ...context?.() } }, ask)) setText("");
   };
 
   const item = (c: ReviewComment) => (
@@ -60,6 +35,11 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
         </span>
       </label>
       <div className="body">{c.body}</div>
+      {c.label && (
+        <a className="small" href={`${c.page}?${new URLSearchParams({ id: c.target, phase: c.phase ?? "", view: c.view ?? "" })}`}>
+          {c.label}
+        </a>
+      )}
     </li>
   );
 
@@ -86,6 +66,7 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
       <textarea
         value={text}
         rows={3}
+        aria-label={t("Review comment", "レビューコメント")}
         placeholder={t("What should be fixed here?", "直してほしい点を書く")}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
@@ -95,11 +76,12 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
         }}
       />
       <div className="row">
-        <button onClick={submit} disabled={busy || !text.trim()}>
-          {t("Post", "投稿")}
+        <button onClick={submit} className="primary" disabled={busy || !text.trim()}>
+          {t("Post as an issue", "Issue として投稿")}
         </button>
         <span className="muted small">⌘ / Ctrl + Enter</span>
       </div>
+      {context && <div className="muted small">{t("The step and view on screen are saved with it.", "いま見えている段階と視点も一緒に保存されます。")}</div>}
       {error && <div className="error small">{error}</div>}
       {all === null && !error && <div className="muted small">{t("Loading…", "読み込み中…")}</div>}
       {open.length > 0 && (
@@ -110,8 +92,10 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
       )}
       {done.length > 0 && (
         <>
-          <h4>{t("Done", "対応済み")}</h4>
-          <ul>{done.map(item)}</ul>
+          <details className="done-list">
+            <summary className="muted small">{t(`Done (${done.length})`, `対応済み (${done.length})`)}</summary>
+            <ul>{done.map(item)}</ul>
+          </details>
         </>
       )}
     </details>

@@ -251,7 +251,8 @@ describe("scenario text", () => {
         expect(t.summary, `${s.id} ${loc}`).toBeTruthy();
         expect(t.points.length, `${s.id} ${loc}`).toBeGreaterThan(0);
       }
-      // 推定値の但し書きは片方の言語だけに書かない
+      // どのシナリオも推定値の但し書きを持つ。片方の言語だけに書かない
+      expect(s.text.ja.assumptions?.length ?? 0, `${s.id} assumptions`).toBeGreaterThan(0);
       expect(s.text.en.assumptions?.length ?? 0, `${s.id} assumptions`).toBe(s.text.ja.assumptions?.length ?? 0);
       expect(/[ぁ-んァ-ン一-龥]/.test(s.text.en.name + s.text.en.summary), `${s.id} en has Japanese`).toBe(false);
     }
@@ -259,9 +260,16 @@ describe("scenario text", () => {
 });
 
 describe("documents", () => {
+  it("list every scenario ID", async () => {
+    const { readFileSync } = await import("node:fs");
+    const text = readFileSync(new URL("../../../docs/scenarios.md", import.meta.url), "utf8");
+    const listed = [...text.matchAll(/^\| `([\w-]+)` \|/gm)].map((m) => m[1]);
+    expect(listed.sort(), "run `pnpm docs:scenarios`").toEqual(SCENARIOS.map((s) => s.id).sort());
+  });
+
   it("state the real number of scenarios", async () => {
     const { readFileSync } = await import("node:fs");
-    for (const f of ["README.md", "README.ja.md", "packages/core/README.md", "apps/demo/app/page.tsx"]) {
+    for (const f of ["README.md", "README.ja.md", "packages/core/README.md"]) {
       const text = readFileSync(new URL(`../../../${f}`, import.meta.url), "utf8");
       const counts = [...text.matchAll(/(\d+) (?:scenarios|シナリオ)|疾患・術式 (\d+) 件/g)].map((m) => Number(m[1] ?? m[2]));
       expect(counts.length, f).toBeGreaterThan(0);

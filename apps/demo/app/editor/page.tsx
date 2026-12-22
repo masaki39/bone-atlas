@@ -4,8 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Atlas, LandmarkOverrides, Vec3 } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas } from "@/components/AtlasCanvas";
+import { Comments } from "@/components/Comments";
 import { callApi } from "@/lib/api";
 import { useLocale } from "@/lib/i18n";
+import { useComments } from "@/lib/useComments";
 
 const VIEWS: [ViewName, string, string][] = [
   ["anterior", "Front", "前"],
@@ -17,6 +19,7 @@ const VIEWS: [ViewName, string, string][] = [
 ];
 
 export default function EditorPage() {
+  const comments = useComments();
   const [viewer, setViewer] = useState<AtlasViewer | null>(null);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [group, setGroup] = useState("pelvis");
@@ -133,6 +136,9 @@ export default function EditorPage() {
           {selected && manual.has(selected) && <button onClick={() => revert(selected)}>{t("Revert to automatic", "自動推定に戻す")}</button>}
         </div>
         {message && <p className="muted">{message}</p>}
+
+        {/* 位置を直すほどでない指摘や、骨・計測への指摘もここから Issue にできる */}
+        <Comments page="/editor" target={selected ?? group} comments={comments} />
 
         <h3>{t("Landmarks", "ランドマーク")} ({landmarks.length})</h3>
         <ul className="lm-list">

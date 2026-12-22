@@ -1,0 +1,140 @@
+import { createAtlas, type Atlas, type InlineModels } from "./atlas";
+import { DEFAULT_LOCALE, type Locale } from "./i18n";
+import { SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type ScenarioView } from "./scenarios";
+import type { SceneSpec } from "./scene";
+import { AtlasViewer } from "./three/viewer";
+import type { LandmarkOverrides, Manifest } from "./types";
+
+const VIEWS: ScenarioView[] = ["anterior", "posterior", "right", "left", "superior", "inferior"];
+const CREDIT = "3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0)";
+const NOTE = { en: "Schematic for teaching. Not for diagnosis or surgical planning.", ja: "教育用の模式図。診断・手術計画には使えない。" };
+const STYLE = `:host{display:block;position:relative;height:480px;background:#0f1216;color:#fff;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
+:host([hidden]){display:none}
+#view{position:absolute;inset:0}
+#label{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:6px;background:#000a;font-weight:600;pointer-events:none}
+#label:empty{display:none}
+#credit{position:absolute;left:0;bottom:0;padding:2px 8px;font-size:10px;color:#c4cad1;background:#0009;pointer-events:none}`;
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * `<bone-atlas case="pso">`: シナリオを 1 つ表示する要素を登録する。
+ *   case   シナリオの ID
+ *   phase  before / after / 0–100 (途中の百分率)。省略すると前から後へ再生する
+ *   view   anterior / posterior / left / right / superior / inferior
+ *   lang   en / ja (省略するとページの lang)
+ *   loop   付けると繰り返し再生する
+ * window.BONE_ATLAS_DATA (data.js) があればそれを使い、ネットワークには出ない。なければ load() で読む。
+ */
+export function defineBoneAtlas(load: () => Promise<Atlas>): void {
+  if (typeof customElements === "undefined" || customElements.get("bone-atlas")) return;
+  let shared: Promise<Atlas> | undefined;
+  const atlas = () => {
+    const data = (globalThis as { BONE_ATLAS_DATA?: { manifest: Manifest; models: InlineModels; overrides?: LandmarkOverrides } }).BONE_ATLAS_DATA;
+    shared ??= data ? Promise.resolve(createAtlas(data.manifest, data.models, data.overrides)) : load();
+    // 失敗は覚えておかない (次の要素や付け直しで読み直せるように)
+    shared.catch(() => (shared = undefined));
+    return shared;
+  };
+
+  class BoneAtlasElement extends HTMLElement {
+    static observedAttributes = ["case", "phase", "view", "lang", "loop"];
+    /** 中で使っているビューア。準備ができるまでは undefined */
+    viewer?: AtlasViewer;
+    private run = 0;
+    private queued = false;
+
+    connectedCallback() {
+      this.update();
+    }
+    attributeChangedCallback() {
+      this.update();
+    }
+    disconnectedCallback() {
+      this.run++;
+      this.viewer?.dispose();
+      this.viewer = undefined;
+    }
+
+    /** 属性をいくつか続けて変えても、描き直しは 1 回にする */
+    private update() {
+      if (this.queued) return;
+      this.queued = true;
+      queueMicrotask(() => {
+        this.queued = false;
+        if (this.isConnected) this.start().catch((e) => this.fail(e));
+      });
+    }
+
+    private fail(e: unknown) {
+      console.error(e);
+      const label = this.shadowRoot?.getElementById("label");
+      if (label) label.textContent = e instanceof Error ? e.message : String(e);
+    }
+
+    private async start() {
+      const run = ++this.run;
+      const stale = () => run !== this.run;
+      const lang = this.getAttribute("lang") || document.documentElement.lang || DEFAULT_LOCALE;
+      const locale: Locale = lang.startsWith("ja") ? "ja" : "en";
+      const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
+      if (!this.viewer) {
+        root.innerHTML = `<style>${STYLE}</style><div id="view"></div><div id="label" role="status"></div><div id="credit"></div>`;
+        this.viewer = new AtlasViewer(root.getElementById("view")!, { background: null, locale });
+      }
+      const viewer = this.viewer;
+      const label = root.getElementById("label")!;
+      root.getElementById("credit")!.textContent = `${CREDIT} · ${NOTE[locale]}`;
+
+      const id = this.getAttribute("case") ?? "";
+      const s = SCENARIO_BY_ID[id];
+      if (!s) throw new Error(id ? `unknown case: ${id}` : 'set the case attribute, e.g. <bone-atlas case="pso">');
+      label.textContent = locale === "ja" ? "読み込み中…" : "Loading…";
+      const data = await atlas();
+      if (stale()) return;
+      viewer.setLocale(locale);
+      await viewer.load(data);
+      if (stale()) return;
+
+      // 側面から見るとき、腸骨が腰椎に重なるので半透明にする
+      const lateral = (s.view === "left" || s.view === "right") && s.groups.includes("pelvis");
+      const stages = scenarioStages(s).map((x): SceneSpec => (lateral ? { ...x, ghost: [...(x.ghost ?? []), "hip_R", "hip_L"] } : x));
+      const text = scenarioText(s, locale);
+      const shown = data.manifest.bones.filter((b) => s.groups.includes(b.group) && !s.hidden?.includes(b.id)).map((b) => b.id);
+      for (const b of data.manifest.bones) viewer.setBoneVisible(b.id, shown.includes(b.id));
+      viewer.applyScene(stages[0]);
+      viewer.setSection(s.section ?? null);
+      const view = this.getAttribute("view") as ScenarioView | null;
+      viewer.setView(view && VIEWS.includes(view) ? view : s.view);
+      viewer.frameScenes(stages, s.focus ?? shown.filter((b) => !b.startsWith("femur")), s.focus ? 1.25 : 1.05);
+
+      const moves = stages.length - 1;
+      const name = (i: number) => (text.steps ? `${i + 1}/${moves} ${text.steps[i]}` : `${text.beforeLabel} → ${text.afterLabel}`);
+      const say = (t: string) => (label.textContent = `${text.name}: ${t}`);
+      const phase = this.getAttribute("phase");
+      const still = phase === null && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (phase !== null || still) {
+        const at = phase === "before" ? 0 : phase === "after" || still ? 1 : Math.min(1, Math.max(0, Number(phase) / 100 || 0));
+        const { index, t } = stageAt(stages.length, at);
+        viewer.seekScene(stages[index], stages[index + 1], t);
+        say(at === 0 ? text.beforeLabel : at === 1 ? text.afterLabel : name(index));
+        return;
+      }
+      do {
+        viewer.applyScene(stages[0]);
+        say(text.beforeLabel);
+        await wait(900);
+        for (let i = 0; i < moves; i++) {
+          if (stale()) return;
+          say(name(i));
+          await viewer.animateScene(stages[i], stages[i + 1], text.steps ? 1500 : 2400);
+          await wait(i < moves - 1 ? 700 : 0);
+        }
+        if (stale()) return;
+        say(text.afterLabel);
+        await wait(2600);
+      } while (!stale() && this.hasAttribute("loop"));
+    }
+  }
+  customElements.define("bone-atlas", BoneAtlasElement);
+}

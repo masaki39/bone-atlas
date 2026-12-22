@@ -1,9 +1,12 @@
-import type { ReviewComment } from "@/lib/comments";
+import type { NewComment, ReviewComment } from "@/lib/comments";
 import { github, GitHubError } from "./github";
 
 /** レビューコメントの Issue に付けるラベル。クラウドの Claude は `gh issue list --label review-comment` で読む。 */
 const LABEL = "review-comment";
 const META = /^<!-- bone-atlas (\{.*?\}) -->\n+/;
+/** 本文の終わりに付ける、同じ画面を開くリンク */
+const LINK = /\n+---\n\[[^\n]*\]\([^\n]*\)\s*$/;
+const SITE = "https://bone-atlas.vercel.app";
 
 interface Issue {
   number: number;
@@ -16,7 +19,7 @@ interface Issue {
 
 function toComment(i: Issue): ReviewComment {
   const text = (i.body ?? "").replace(/\r\n/g, "\n");
-  let meta: { page?: string; target?: string } = {};
+  let meta: Partial<NewComment> = {};
   try {
     meta = JSON.parse(META.exec(text)?.[1] ?? "{}");
   } catch {
@@ -26,7 +29,10 @@ function toComment(i: Issue): ReviewComment {
     id: i.number,
     page: meta.page ?? "",
     target: meta.target ?? "",
-    body: text.replace(META, ""),
+    phase: meta.phase,
+    view: meta.view,
+    label: meta.label,
+    body: text.replace(META, "").replace(LINK, ""),
     createdAt: i.created_at,
     done: i.state === "closed",
   };
@@ -41,12 +47,13 @@ export async function listIssues(): Promise<ReviewComment[]> {
   }
 }
 
-export async function addIssue(c: { page: string; target: string; body: string }): Promise<ReviewComment> {
-  const first = c.body.split("\n")[0];
+export async function addIssue({ body, ...meta }: NewComment): Promise<ReviewComment> {
+  const first = body.split("\n")[0];
+  const link = meta.label ? `\n\n---\n[${meta.label}](${SITE}${meta.page}?${new URLSearchParams({ id: meta.target, phase: meta.phase ?? "", view: meta.view ?? "" })})` : "";
   return toComment(
     await github<Issue>("/issues", "POST", {
-      title: `[${c.target || c.page}] ${first.length > 60 ? `${first.slice(0, 60)}…` : first}`,
-      body: `<!-- bone-atlas ${JSON.stringify({ page: c.page, target: c.target })} -->\n\n${c.body}`,
+      title: `[${meta.target || meta.page}] ${first.length > 60 ? `${first.slice(0, 60)}…` : first}`,
+      body: `<!-- bone-atlas ${JSON.stringify(meta)} -->\n\n${body}${link}`,
       labels: [LABEL],
     }),
   );

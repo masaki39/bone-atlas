@@ -11,6 +11,8 @@
 
 > **For education only.** The shapes are one standard skeleton deformed by simple rules. Do not use for diagnosis, measurement of real patients or surgical planning.
 
+To put a scenario on a page without installing anything, use the `<bone-atlas>` element: see the [repository README](https://github.com/masaki39/bone-atlas#put-it-on-a-page).
+
 ## Install
 
 ```sh
