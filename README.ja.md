@@ -15,7 +15,7 @@ npm パッケージとしての説明は [packages/core/README.md](packages/core
 ## 使い方
 
 ```ts
-import { loadAtlas, pelvicIncidence } from "bone-atlas";
+import { loadAtlas, pelvicIncidence, SCENARIO_BY_ID } from "bone-atlas";
 import { AtlasViewer, addPelvicParameterOverlays } from "bone-atlas/three";
 
 const atlas = await loadAtlas("/atlas");
@@ -28,6 +28,11 @@ viewer.setView("right");
 viewer.setPelvicTilt(15);             // 股関節軸まわりに 15° 前傾
 
 pelvicIncidence(viewer.lookup);       // 現在の姿勢での PI
+
+// 疾患・術式: 前 → 後を動かす。seekScene は間の好きな位置 (0–1) で止める
+const { before, after } = SCENARIO_BY_ID["plif"];
+await viewer.animateScene(before, after);
+viewer.seekScene(before, after, 0.4);
 ```
 
 ## デモ
@@ -41,7 +46,22 @@ pnpm dev   # http://localhost:3939
 - `/pelvic-tilt` 骨盤傾斜で PI が一定のまま PT と SS が入れ替わるスライド（`?tilt=20` で初期角度）
 - `/spine` 脊柱の矢状面アライメント
 - `/editor` ランドマークをクリックで修正し `assets/landmarks.manual.json` に保存
-- `/cases` 疾患・術式のシナリオ（前 → 後のアニメーション、要点、計測）。`?id=pso&embed=1&loop=1` でスライド埋め込み向け
+- `/cases` 疾患・術式のシナリオ（前 → 後のアニメーションと途中で止められるスライダー、要点、計測）。検索、発表モード（`F`）、キーボード操作（`?` で一覧）、リンク・埋め込みコードのコピー、PNG の保存
+
+### `/cases` の URL
+
+`/cases?id=pso&phase=after&view=posterior&embed=1&loop=1&lang=ja`
+
+| パラメータ | 値 |
+|---|---|
+| `id` | シナリオの ID |
+| `phase` | `before`（前）、`after`（後）、`1`–`99`（途中の百分率）。省くと開いたときに再生する（OS で視差効果を減らす設定なら再生しない） |
+| `view` | `left` / `right` / `anterior` / `posterior` / `superior` / `inferior`。省くとシナリオの既定の視点 |
+| `loop` | `1` で繰り返し再生 |
+| `embed` | `1` でサイトの見出しと一覧を隠す（iframe 用） |
+| `lang` | `en` か `ja` |
+
+選んだ内容はアドレスバーに反映され、症例の切り替えはブラウザの「戻る」でたどれる。手で回した向きは残らない。BodyParts3D のクレジットは埋め込み・発表モード・保存した PNG にも出るので、消さずに使う。
 
 ## データ
 

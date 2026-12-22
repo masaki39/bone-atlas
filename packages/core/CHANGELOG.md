@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `AtlasViewer.seekScene(from, to, t)`: show any point between two scenes (for a slider), with the same interpolation as `animateScene` and no rebuild between steps.
+- Changing the label language or bone visibility part-way between two scenes keeps the position instead of jumping back to the first scene.
+
 ## 0.1.0
 
 First release.
