@@ -35,6 +35,11 @@ const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
 const CUFF_GHOST = ["scapula_L", "humerus_L"];
 const cuffTorn: SceneSpec = { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true }] };
 
+/** 肩甲下筋: 肩甲骨の前の面にあるので、骨は透かさない。肩甲骨の面に正対して見る */
+const SUBSCAP_FOCUS = ["subscapularis2_L", "subscapularis10_L", "acromion_inferior_L", "greater_tuberosity_L"];
+const SUBSCAP_VIEW: SceneSpec = { soft: none, heading: -28 };
+const subscapTorn: SceneSpec = { ...SUBSCAP_VIEW, jointLigaments: [{ kind: "subscapularis", side: "L", torn: true }] };
+
 export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
     id: "proximal-humerus-fracture",
@@ -450,6 +455,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (four), position, direction and size of the anchors and the course of the sutures are schematic", "In practice the lateral anchors are placed after the tendon has been brought back", "The thickness of the muscle and tendon, and the size of the tear (about 2 cm)"],
+    },
+  },
+  {
+    id: "subscapularis-tear",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "肩甲下筋腱断裂 (左)",
+    name_en: "Subscapularis tear (left)",
+    summary: "肩甲下筋の腱が小結節から外れ、関節窩の前まで引き込まれる。鎖骨と肋骨を隠し、左の肩甲骨の前の面を正面から見た図。",
+    points: [
+      "肩甲下筋は腱板でいちばん大きく強い筋で、肩甲骨の前の面から小結節に付く。腕を内へ回し、骨頭が前へずれるのを防ぐ",
+      "腱板断裂の 19〜40% で肩甲下筋に及ぶ。単独の断裂は約 4% と少なく、若い人が腕を外へ強くひねられて起こることが多い",
+      "手でおなかを押す (belly press)、背中から手を離す (lift-off)、反対の肩に置いた手を押さえる (bear hug) テストで力を調べる。上の 3 分の 1 だけの断裂は bear hug で見つけやすい",
+      "すぐ外側の溝を通る上腕二頭筋の長頭腱が、内側へ外れることがある",
+      "程度は、上 3 分の 1 の一部 (I 型) から、全体が外れて引き込まれたもの (IV 型)、骨頭が前へずれたもの (V 型) に分ける (Lafosse 分類)。図は IV 型",
+    ],
+    groups: GROUPS,
+    focus: SUBSCAP_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: { ...SUBSCAP_VIEW, jointLigaments: [{ kind: "subscapularis", side: "L" }] },
+    after: subscapTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["筋と腱の太さと輪郭、腱が引き込まれる量 (約 2.5 cm)", "腱の全体が切れた形にした。実際は上の部分だけが切れることも多い", "上腕二頭筋の長頭腱、ほかの腱板、筋肉の脂肪への置き換わりは描いていない"],
+    en: {
+      name: "Subscapularis tear (left)",
+      summary: "The subscapularis tendon comes off the lesser tuberosity and retracts to the front of the glenoid. The clavicle and ribs are hidden, and the front of the left scapula is seen face on.",
+      points: [
+        "The subscapularis is the largest and strongest muscle of the rotator cuff. It runs from the front of the scapula to the lesser tuberosity, turns the arm inwards and keeps the head from sliding forwards",
+        "It is involved in 19–40% of rotator cuff tears. Isolated tears are uncommon (about 4%) and often occur in younger people when the arm is forced outwards",
+        "Strength is tested by pressing the belly (belly press), lifting the hand off the back (lift-off) and holding the hand on the opposite shoulder (bear hug). The bear hug best detects tears limited to the upper third",
+        "The long head of the biceps, in the groove just lateral to it, may slip inwards",
+        "Tears are graded from part of the upper third (type I) to complete with retraction (type IV) and with the head displaced forwards (type V) (Lafosse). Type IV is shown",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The thickness and outline of the muscle and tendon, and the amount of retraction (about 2.5 cm)", "The whole tendon is torn here. Often only the upper part is", "The long head of the biceps, the rest of the cuff and fatty change in the muscle are not drawn"],
+    },
+  },
+  {
+    id: "subscapularis-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "肩甲下筋腱修復術 (左)",
+    name_en: "Subscapularis repair (left)",
+    summary: "小結節にアンカーを打ち、引き込まれた腱を戻して、腱に通した糸で骨に押さえる。上腕骨を透かし、左の肩甲骨の前の面を正面から見た図。",
+    points: [
+      "けがによる急な断裂は、早い時期の修復が勧められる。関節鏡でも切開でも行い、単独の断裂では成績は同等とされる",
+      "腱のまわりの癒着をはがして引き出し、小結節の骨の面を整えてからアンカーで留める",
+      "上腕二頭筋の長頭腱が外れているときは、切り離すか、別の場所に固定することがある",
+      "手術のあとは三角巾などで 4〜6 週固定し、はじめは腕を外へ回す動きを制限する",
+      "単独の断裂の修復で、再断裂は小さい断裂で 6%、大きい断裂で 64% という報告がある (別の報告では 90% 以上が治癒)。筋肉が脂肪に置き換わっているほど治りにくい",
+    ],
+    groups: GROUPS,
+    focus: SUBSCAP_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: { ...subscapTorn, ghost: ["humerus_L"] },
+    after: { ...SUBSCAP_VIEW, ghost: ["humerus_L"], jointLigaments: [{ kind: "subscapularis", side: "L" }], implants: [{ kind: "subscapularisAnchors", side: "L" }, { kind: "subscapularisSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["小結節にアンカーを打つ", "腱を引き戻し、通した糸を結んで骨に押さえる"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの数 (2 本)・位置・向き・大きさと、糸の掛け方", "筋と腱の太さと輪郭、腱が引き込まれる量"],
+    en: {
+      name: "Subscapularis repair (left)",
+      summary: "Anchors are placed in the lesser tuberosity, and the retracted tendon is brought back and held to the bone by sutures passed through it. The humerus is translucent, and the front of the left scapula is seen face on.",
+      points: [
+        "Early repair is advised for acute tears after an injury. Arthroscopic and open repair gave equivalent results for isolated tears",
+        "The tendon is freed from scar and pulled out, the bone of the lesser tuberosity is prepared, and the tendon is fixed with anchors",
+        "If the long head of the biceps has slipped out, it may be cut or fixed elsewhere",
+        "The arm rests in a sling for 4–6 weeks, and turning it outwards is limited at first",
+        "In one report of isolated tears, 6% of small and 64% of large ones tore again (over 90% healed in another). Healing is less likely the more the muscle has turned to fat",
+      ],
+      steps: ["Place the anchors in the lesser tuberosity", "Bring the tendon back and tie the sutures to hold it to the bone"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number (two), position, direction and size of the anchors and the pattern of the sutures", "The thickness and outline of the muscle and tendon, and the amount of retraction"],
     },
   },
 ];

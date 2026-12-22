@@ -465,6 +465,9 @@ export class Implants {
       case "mpflGraft":
       case "menisci":
       case "meniscusSutures":
+      case "subscapularis":
+      case "subscapularisAnchors":
+      case "subscapularisSutures":
       case "supraspinatus":
       case "cuffAnchors":
       case "cuffSutures":
@@ -712,7 +715,13 @@ export class Implants {
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
-        return this.addSupraspinatus(ctx, spec.side, !!spec.torn);
+        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? 8 : null);
+      case "subscapularis":
+        return this.addCuffMuscle(ctx, "subscapularis", spec.side, spec.torn ? 7 : null);
+      case "subscapularisAnchors":
+        return this.addSubscapularisAnchors(ctx, spec.side);
+      case "subscapularisSutures":
+        return this.addSubscapularisSutures(ctx, spec.side);
       case "cuffAnchors":
         return this.addCuffAnchors(ctx, spec.side);
       case "cuffSutures":
@@ -1386,20 +1395,20 @@ export class Implants {
     this.attach(ctx, `tibia_${side}`, rim[0].p.toArray(), g);
   }
 
-  /** 棘上筋。5 点目までが筋腹、その先が腱。断裂では腱の端が骨頭の頂上あたりまで引き込まれ、端は薄くほつれる (形は推定) */
-  private addSupraspinatus(ctx: SceneContext, side: Side, torn: boolean): void {
+  /** 棘上筋・肩甲下筋。5 点目までが筋腹、その先が腱。torn: 断裂で引き込まれた腱の端の点の番号 (端は薄い。形は推定) */
+  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "subscapularis", side: Side, torn: number | null): void {
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
-    const ids = Array.from({ length: 10 }, (_, i) => `supraspinatus${i + 1}_${side}`);
+    const ids = Array.from({ length: 10 }, (_, i) => `${name}${i + 1}_${side}`);
     if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
     let path = ids.map((id) => {
       const meta = ctx.atlas.landmark(id).meta as { w: number; h: number };
       return { p: v3(ctx.local(id)), w: meta.w, h: meta.h };
     });
-    if (torn) path = path.slice(0, 8);
-    const ant = v3(axes.ant);
+    if (torn) path = path.slice(0, torn);
+    const across = v3(name === "supraspinatus" ? axes.ant : axes.up);
     const g = new THREE.Group();
-    g.name = `supraspinatus-${side}`;
-    const part = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => g.add(new THREE.Mesh(bellyTube(q, ant, end, grow), material));
+    g.name = `${name}-${side}`;
+    const part = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => g.add(new THREE.Mesh(bellyTube(q, across, end, grow), material));
     part(path.slice(0, 6), this.materials.muscle, [12, 14]);
     part(path.slice(3), this.materials.tendon, [14, torn ? 5 : 3], 0.97);
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
@@ -1686,22 +1695,66 @@ export class Implants {
     return { medial: get("medial#"), medialTip: get("medial#_tip"), lateral: get("lateral#"), lateralTip: get("lateral#_tip"), edge: get("edge#") };
   }
 
+  /** 腱板のねじ式のアンカー */
+  private addThreadedAnchor(g: THREE.Group, p: THREE.Vector3, tip: THREE.Vector3): void {
+    const dir = tip.clone().sub(p).normalize();
+    g.add(cylinderBetween(p.clone().addScaledVector(dir, 0.5), tip, 1.7, this.materials.ti));
+    for (let x = 2; x < p.distanceTo(tip) - 0.5; x += 2) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.35, 6, 20), this.materials.ti);
+      ring.position.copy(p).addScaledVector(dir, x);
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+      g.add(ring);
+    }
+  }
+
+  /** 小結節に打つ 2 本のアンカー */
+  private addSubscapularisAnchors(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`subscapularis_anchor2_tip_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `subscapularis-anchors-${side}`;
+    for (const i of [1, 2]) {
+      const [p, tip] = ["", "_tip"].map((k) => v3(ctx.local(`subscapularis_anchor${i}${k}_${side}`)));
+      this.addThreadedAnchor(g, p, tip);
+      g.userData.axis ??= p.clone().sub(tip).normalize();
+    }
+    this.attach(ctx, `humerus_${side}`, ctx.local(`subscapularis_anchor1_${side}`), g);
+  }
+
+  /** アンカーごとに、腱を後ろから前へ通して前の面で結んだマットレス縫合 (掛け方は模式) */
+  private addSubscapularisSutures(ctx: SceneContext, side: Side): void {
+    const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
+    const ids = [8, 9, 10].map((i) => `subscapularis${i}_${side}`);
+    if (!axes || ![...ids, `subscapularis_anchor2_${side}`].every((id) => ctx.atlas.landmarks.has(id))) return;
+    const [up, ant] = [v3(axes.up), v3(axes.ant)];
+    const path = ids.map((id) => ({ p: v3(ctx.local(id)), h: (ctx.atlas.landmark(id).meta as { h: number }).h }));
+    // 腱の前の面: t は 8 点目から 10 点目まで 0〜2
+    const front = (t: number, q: THREE.Vector3, dv: number) => {
+      const k = Math.min(1, Math.floor(t));
+      const [a, b] = [path[k], path[k + 1]];
+      const p = a.p.clone().lerp(b.p, t - k);
+      return p.addScaledVector(up, q.clone().sub(p).dot(up) + dv).addScaledVector(ant, a.h + (b.h - a.h) * (t - k) + 0.4);
+    };
+    const g = new THREE.Group();
+    g.name = `subscapularis-sutures-${side}`;
+    for (const i of [1, 2]) {
+      const q = v3(ctx.local(`subscapularis_anchor${i}_${side}`));
+      const loop = [q, front(0.35, q, 2.4).addScaledVector(ant, -4), front(0.35, q, 2.4), front(0.9, q, 1.9), front(1.5, q, 0), front(0.9, q, -1.9), front(0.35, q, -2.4), front(0.35, q, -2.4).addScaledVector(ant, -4), q.clone()];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.55), 8, 8), this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(1.3, 14, 10), this.materials.polyethylene);
+      knot.position.copy(front(1.5, q, 0));
+      g.add(knot);
+    }
+    g.userData.axis = ant.clone();
+    this.attach(ctx, `humerus_${side}`, ctx.local(`subscapularis_anchor1_${side}`), g);
+  }
+
   private addCuffAnchors(ctx: SceneContext, side: Side): void {
     const c = this.cuffPoints(ctx, side);
     if (!c) return;
     const g = new THREE.Group();
     g.name = `cuff-anchors-${side}`;
     for (const [from, to] of [[c.medial, c.medialTip], [c.lateral, c.lateralTip]]) {
-      for (const [i, p] of from.entries()) {
-        const dir = to[i].clone().sub(p).normalize();
-        g.add(cylinderBetween(p.clone().addScaledVector(dir, 0.5), to[i], 1.7, this.materials.ti));
-        for (let x = 2; x < p.distanceTo(to[i]) - 0.5; x += 2) {
-          const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.35, 6, 20), this.materials.ti);
-          ring.position.copy(p).addScaledVector(dir, x);
-          ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
-          g.add(ring);
-        }
-      }
+      for (const [i, p] of from.entries()) this.addThreadedAnchor(g, p, to[i]);
     }
     g.userData.axis = c.medial[0].clone().sub(c.medialTip[0]).normalize();
     this.attach(ctx, `humerus_${side}`, c.medial[0].toArray(), g);
