@@ -234,6 +234,76 @@ export function proximalTibia(side: Side, { varus = 0, opening }: { varus?: numb
   ];
 }
 
+// ------------------------------------------------------------ 人工膝関節
+
+/*
+ * 骨切りで取り除く部分を、そのまま部品 (金属・ポリエチレン) として描く。関節面はもとの骨の形になる。
+ * 大腿骨遠位の向き (外側・大腿骨の機能軸・前) と膝の中心を、大腿骨の局所座標で表したもの (このモデルの左から)
+ */
+const KNEE_AXES: [Local, Local, Local] = [[0.979, 0.083, 0.186], [-0.091, 0.995, 0.036], [-0.182, -0.052, 0.982]];
+const KNEE_ORIGIN: Local = [4.6, -416.9, -24.9];
+
+/** 膝の向きで書いた半空間 (n · q > k) を、大腿骨の局所座標へ */
+function kneePlane(n: Local, k: number): CutPlane {
+  const m = [0, 1, 2].map((i) => n[0] * KNEE_AXES[0][i] + n[1] * KNEE_AXES[1][i] + n[2] * KNEE_AXES[2][i]) as Local;
+  return { n: m, k: k + m[0] * KNEE_ORIGIN[0] + m[1] * KNEE_ORIGIN[1] + m[2] * KNEE_ORIGIN[2] };
+}
+
+const DIAG = Math.SQRT1_2;
+/** 大腿骨遠位の 5 つの骨切り: 遠位・後方・前方と、その間の斜めの 2 つ (mm) */
+const FEMORAL_CUTS: CutPlane[][] = [
+  [kneePlane([0, -1, 0], -17)],
+  [kneePlane([0, 0, -1], 19), kneePlane([0, -1, 0], -46)],
+  [kneePlane([0, -0.147, 0.989], 14.6), kneePlane([0, -1, 0], -54)],
+  [kneePlane([0, -DIAG, -DIAG], -8 * DIAG)],
+  [kneePlane([0, -DIAG, DIAG], -7 * DIAG)],
+];
+
+/** 人工膝関節の大腿骨側。cut: 骨切りだけ、implant: 大腿骨コンポーネントに置き換える */
+export const kneeFemur = (side: Side, stage: "cut" | "implant"): FractureSpec => ({
+  bone: `femur_${side}`,
+  osteotomy: true,
+  fragments: [...FEMORAL_CUTS.map((planes): FragmentSpec => ({ planes, ...(stage === "cut" ? { removed: true } : { material: "metal" }) })), { planes: [] }],
+});
+
+/** 脛骨の部品の底の面 (大腿骨の機能軸に直角で、後ろへ 3° 下がる) と、受け皿の厚さ */
+const TRAY: CutPlane = { n: [0.04, 0.998, -0.052], k: -4 };
+const TRAY_THICKNESS = 3.5;
+
+/** 内側の関節裂隙が狭くなったときの、下腿の内反の支点 (外側の関節面) */
+const LATERAL_CONTACT: Local = [30, 5, 0];
+/** 矯正の支点 (内側の縁の近く、受け皿の底の高さ) */
+const MEDIAL_EDGE: Local = [-34, (TRAY.k + 34 * TRAY.n[0]) / TRAY.n[1], 0];
+
+/** 外側の関節面を支点に angle 度回すのと同じ動きを、内側の支点で書いたもの */
+function tilted(angle: number): Pick<FragmentSpec, "pivot" | "rotate" | "shift"> {
+  const r = (angle * Math.PI) / 180;
+  const [l, u] = [MEDIAL_EDGE[0] - LATERAL_CONTACT[0], MEDIAL_EDGE[1] - LATERAL_CONTACT[1]];
+  return { pivot: MEDIAL_EDGE, rotate: [0, 0, angle], shift: [l * Math.cos(r) - u * Math.sin(r) - l, l * Math.sin(r) + u * Math.cos(r) - u, 0] };
+}
+
+/**
+ * 内側型の変形性膝関節症と、人工膝関節の脛骨側。脛骨と腓骨をいっしょに動かす。
+ * varus: 脛骨近位の内反 (`proximalTibia` と同じ)、narrowing: 内側の裂隙が狭くなった分の内反、correction: 骨切りで矯正する角度 (度)。
+ * stage を省くと骨を切らない。骨は、矯正する角度だけ外側を多く切る。
+ */
+export function kneeTibia(side: Side, { varus = 0, narrowing = 0, correction = 0, stage }: { varus?: number; narrowing?: number; correction?: number; stage?: "cut" | "implant" } = {}): FractureSpec[] {
+  const bend = { from: -6, to: -60, angle: -varus };
+  const implant = stage === "implant";
+  const held = implant ? {} : tilted(-narrowing);
+  const rest: FragmentSpec = { planes: [], ...(implant ? { pivot: MEDIAL_EDGE, rotate: [0, 0, correction] as Local } : held) };
+  const r = (correction * Math.PI) / 180;
+  const [l, u, a] = TRAY.n;
+  const n: Local = [l * Math.cos(r) + u * Math.sin(r), u * Math.cos(r) - l * Math.sin(r), a];
+  const bone: CutPlane = { n, k: n[0] * MEDIAL_EDGE[0] + n[1] * MEDIAL_EDGE[1] };
+  const part = (material: FragmentSpec["material"]) => ({ ...held, ...(implant ? { material } : { removed: true }) });
+  const cuts: FragmentSpec[] = [{ planes: [{ ...TRAY, k: TRAY.k + TRAY_THICKNESS }], ...part("polyethylene") }, { planes: [TRAY], ...part("metal") }, { planes: [bone], ...held, removed: true }];
+  return [
+    { bone: `tibia_${side}`, bend, osteotomy: true, fragments: stage ? [...cuts, rest] : [rest] },
+    { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [rest] },
+  ];
+}
+
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
 export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   const [tip, apex, head, prox, dist] = ["femoral_lag_tip", "femoral_head_apex", "femoral_head_center", "femoral_shaft_prox", "femoral_shaft_dist"].map((id) => get(`${id}_${side}`));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bendPoint, fracturedPoint, fragmentAt, lerpFractures, limbAxes, proximalTibia, tibialShaftFracture } from "../src/fracture";
+import { bendPoint, fracturedPoint, fragmentAt, kneeFemur, kneeTibia, lerpFractures, limbAxes, proximalTibia, tibialShaftFracture } from "../src/fracture";
 import { hipKneeAnkle, weightBearingRatio } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -77,5 +77,37 @@ describe("tibial shaft fractures", () => {
     expect(b("ankle_center_L")[1]).toBeGreaterThan(rest("ankle_center_L")[1] + 8);
     expect(b("ankle_center_L")[0]).toBeGreaterThan(rest("ankle_center_L")[0] + 8);
     for (const id of ["ankle_center_L", "lateral_malleolus_L"]) expect(distance(a(id), rest(id)), id).toBeCloseTo(0, 6);
+  });
+});
+
+describe("knee osteoarthritis and arthroplasty", () => {
+  const { before, steps, after } = SCENARIO_BY_ID["total-knee-arthroplasty"];
+  const hka = (x?: FractureSpec[], s: "L" | "R" = "L") => hipKneeAnkle(look(x), s);
+
+  it("wear puts the knee in varus, cutting changes nothing and the components make the limb straight", () => {
+    expect(hka(before.fractures)).toBeLessThan(177);
+    expect(hka(steps![0].fractures)).toBeCloseTo(hka(before.fractures), 6);
+    expect(Math.abs(hka(after.fractures) - 180)).toBeLessThan(1);
+  });
+
+  it("narrowing pivots on the lateral side, so only the medial side closes up", () => {
+    const p = look(kneeTibia("L", { narrowing: 3 }));
+    const rise = (id: string) => p(id)[1] - look()(id)[1];
+    expect(rise("tibial_plateau_medial_L")).toBeGreaterThan(2);
+    expect(Math.abs(rise("tibial_plateau_lateral_L"))).toBeLessThan(1);
+  });
+
+  it("the cuts take the joint surfaces but keep the epicondyles, the canal and the fibula", () => {
+    for (const s of sides) {
+      const at = (spec: FractureSpec, id: string) => {
+        const i = fragmentAt(spec, limbAxes(atlas, spec.bone)!, atlas.landmark(`${id}_${s}`).position);
+        return !!spec.fragments[i].removed;
+      };
+      const [femur, [tibia, fibula]] = [kneeFemur(s, "cut"), kneeTibia(s, { correction: 2, stage: "cut" })];
+      for (const id of ["lateral_epicondyle", "medial_epicondyle", "femoral_canal4"]) expect(at(femur, id), id).toBe(false);
+      expect(at(tibia, "knee_center")).toBe(true);
+      expect(at(tibia, "tibial_nail2")).toBe(false);
+      expect(at(fibula, "fibular_head")).toBe(false);
+    }
   });
 });

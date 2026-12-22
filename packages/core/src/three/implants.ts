@@ -9,6 +9,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE } from "../deform";
+import { limbAxes } from "../fracture";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
@@ -234,6 +235,7 @@ export class Implants {
       case "femoralLag":
       case "femoralLock":
       case "tibialPlate":
+      case "tibialKeel":
       case "tibialNail":
       case "tibialLock":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
@@ -328,6 +330,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lag", 10.5);
       case "femoralLock":
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
+      case "tibialKeel":
+        return this.addTibialKeel(ctx, spec.side);
       case "tibialPlate":
         return this.addTibialPlate(ctx, spec.side);
       case "siImplant":
@@ -598,7 +602,30 @@ export class Implants {
     this.attach(ctx, `femur_${side}`, ctx.local(ids[2]), mesh);
   }
 
-  /** 髄内釘に通すスクリュー (骨頭へのラグスクリューか、遠位の横止め)。 */
+  /** 脛骨コンポーネントのキール。受け皿と同じ骨片の座標系に置く */
+  private addTibialKeel(ctx: SceneContext, side: Side): void {
+    const bone = `tibia_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l + 0.04 * u, u, a - 0.05 * u]));
+    const g = new THREE.Group();
+    g.add(cylinderBetween(at(0, -44, 3), at(0, -3, 3), 5, this.materials.ti, 7));
+    // 両脇の羽根 (下ほど細い)
+    const wing = (l: number, u: number, a: number) => at(l, u, a).toArray();
+    for (const sign of [-1, 1]) {
+      const [x0, x1, x2] = [sign, sign * 7, sign * 22];
+      const [l, r] = sign < 0 ? [x2, x0] : [x0, x2];
+      const [lb, rb] = sign < 0 ? [x1, x0] : [x0, x1];
+      const back = (x: number) => 3 - Math.abs(x) * 0.35;
+      g.add(new THREE.Mesh(roundedHex([wing(lb, -28, back(lb) - 1.2), wing(rb, -28, back(rb) - 1.2), wing(r, -3, back(r) - 1.2), wing(l, -3, back(l) - 1.2), wing(lb, -28, back(lb) + 1.2), wing(rb, -28, back(rb) + 1.2), wing(r, -3, back(r) + 1.2), wing(l, -3, back(l) + 1.2)], 1, 0.4), this.materials.ti));
+    }
+    const mesh = new THREE.Group();
+    mesh.name = `tibial-keel-${side}`;
+    mesh.userData.axis = v3(f.up);
+    mesh.add(...g.children);
+    this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), mesh);
+  }
+
   /** 骨切り部をまたぐ内側のプレート。骨片の動きに合わせて両端が動く */
   private addTibialPlate(ctx: SceneContext, side: Side): void {
     const ids = [1, 2, 3, 4].map((i) => `tibial_plate${i}_${side}`);

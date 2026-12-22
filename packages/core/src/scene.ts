@@ -85,6 +85,8 @@ export interface FragmentSpec {
   shift?: [l: number, u: number, a: number];
   /** 切除する (赤い半透明で残す) */
   removed?: boolean;
+  /** 骨ではなく人工関節の部品として描く (もとの骨の形のまま、材料だけを変える) */
+  material?: "metal" | "polyethylene";
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
@@ -257,6 +259,7 @@ export type ImplantSpec =
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
   | { kind: "tibialNail"; side: Side } // 脛骨の髄内釘
   | { kind: "tibialLock"; side: Side; /** 1・2: 近位, 3・4: 遠位 */ index: 1 | 2 | 3 | 4 } // その横止めスクリュー
+  | { kind: "tibialKeel"; side: Side } // 人工膝関節の脛骨コンポーネントのキール (受け皿は fractures の material で描く)
   | { kind: "tibialPlate"; side: Side } // 高位脛骨骨切り術の内側プレート
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }

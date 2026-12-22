@@ -1,4 +1,4 @@
-import { proximalTibia, tibialShaftFracture } from "../fracture";
+import { kneeFemur, kneeTibia, proximalTibia, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -18,6 +18,10 @@ const varus: SceneSpec = { fractures: proximalTibia("L", { varus: VARUS }), soft
 /** 下腿の全長を写す */
 const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus_L", "medial_malleolus_L"];
 const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, external: 10, shortening: 12, lateral: 9, posterior: 5 }), soft: none };
+
+/** 内側型の変形性膝関節症 (脛骨近位の内反と、内側の裂隙の狭小化) と、人工関節での矯正 (度) */
+const OA = { varus: 5, narrowing: 3, correction: 2 };
+const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, overlays: OVERLAYS };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -137,6 +141,70 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length, diameter (10 mm in the shaft) and proximal bend of the nail and the position of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "knee-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    name_ja: "変形性膝関節症 (左、内側型)",
+    name_en: "Knee osteoarthritis (left, medial compartment)",
+    summary: "内側の軟骨がすり減って関節裂隙が狭くなり、膝が内反する。荷重線はさらに内側へ寄る。",
+    points: ["荷重線が内側へ寄ると内側の負担が増え、すり減りがさらに進みやすい", "裂隙の狭小化は、立って荷重した状態の X 線で見る。骨棘も確かめる", "まず運動療法・減量・薬で治療し、効果が足りなければ骨切り術や人工関節を考える"],
+    groups: GROUPS,
+    focus: KNEE,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: { soft: none, overlays: OVERLAYS },
+    after: osteoarthritis,
+    beforeLabel: "もとの形",
+    afterLabel: "変形性膝関節症",
+    assumptions: ["裂隙の狭小化による内反 3° と、脛骨近位の内反 5° は図示のために決めた値", "軟骨・半月板・骨棘は描いていない"],
+    en: {
+      name: "Knee osteoarthritis (left, medial compartment)",
+      summary: "The medial cartilage wears away, the joint space narrows and the knee drifts into varus. The weight-bearing line moves further to the medial side.",
+      points: ["As the line moves medially, the medial load rises and wear tends to progress", "Assess joint space narrowing on standing, weight-bearing radiographs, and look for osteophytes", "Start with exercise, weight loss and medication; consider osteotomy or arthroplasty when these are not enough"],
+      beforeLabel: "Original shape",
+      afterLabel: "Osteoarthritis",
+      assumptions: ["The 3° of varus from joint space narrowing and the 5° of varus in the proximal tibia are chosen for illustration", "Cartilage, menisci and osteophytes are not drawn"],
+    },
+  },
+  {
+    id: "total-knee-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "人工膝関節全置換術 (左)",
+    name_en: "Total knee arthroplasty (left)",
+    summary: "大腿骨の遠位と脛骨の近位を薄く切り、金属の部品をかぶせ、間にポリエチレンのインサートを入れる。脛骨は外側を多く切って内反を直す。",
+    points: ["機械的アライメント法では、大腿骨と脛骨の部品をそれぞれの機能軸に直角に置き、下肢をまっすぐ (HKA 180°) にする", "もとの関節面の傾きに合わせて置く方法 (キネマティックアライメント法) もある。患者の満足度に明らかな差は示されていない", "手術のあとも 10〜20% の患者は結果に満足していないと報告されている"],
+    groups: GROUPS,
+    focus: KNEE,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: osteoarthritis,
+    after: {
+      fractures: [kneeFemur("L", "implant"), ...kneeTibia("L", { ...OA, stage: "implant" })],
+      soft: none,
+      overlays: OVERLAYS,
+      showResected: false,
+      ghost: ["tibia_L"],
+      implants: [{ kind: "tibialKeel", side: "L" }],
+    },
+    steps: (before) => [{ ...before, fractures: [kneeFemur("L", "cut"), ...kneeTibia("L", { ...OA, stage: "cut" })] }],
+    stepLabels: ["大腿骨の遠位と脛骨の近位を切る (赤い部分)", "部品を入れて、下肢をまっすぐにする"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの位置と厚さ、部品の厚さは、このモデルの骨に合わせて決めた値", "部品の関節面は、もとの骨の形をそのまま使っている。実際の部品はもっとなめらかで、左右の顆の形もそろっている。膝蓋骨の処置、靱帯、骨セメントは描いていない"],
+    en: {
+      name: "Total knee arthroplasty (left)",
+      summary: "A thin layer is cut from the distal femur and the proximal tibia. Metal components cover the cut surfaces, with a polyethylene insert between them. More bone is cut from the lateral tibia to correct the varus.",
+      points: ["In mechanical alignment, the femoral and tibial components are set perpendicular to their mechanical axes to give a straight limb (HKA 180°)", "Kinematic alignment follows the patient's own joint line instead. No clear difference in patient satisfaction has been shown", "Reports suggest that 10–20% of patients are not satisfied after surgery"],
+      steps: ["Cut the distal femur and the proximal tibia (red)", "Implant the components and straighten the limb"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and thickness of the cuts and the thickness of the components are chosen to fit this model", "The joint surfaces of the components keep the shape of the original bone. Real components are smoother and their condyles are more even. Treatment of the patella, the ligaments and bone cement are not drawn"],
     },
   },
 ];
