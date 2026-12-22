@@ -1,5 +1,5 @@
-import { ankleFracture } from "../fracture";
-import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { ankleFracture, calcanealFracture, FOOT_BONES } from "../fracture";
+import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
 /** 足関節・足 (左)。 */
@@ -10,6 +10,13 @@ const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
 const LATERAL: ImplantSpec[] = [{ kind: "fibularLag", side: "L" }, { kind: "fibularPlate", side: "L" }];
 const MEDIAL: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "malleolarScrew", side: "L", index }));
+
+/** 踵骨は足の真横から見る。外果が関節面に重なるので腓骨を透かす */
+const HEEL: SceneSpec = { soft: none, heading: 32, ghost: ["fibula_L"], overlays: ["boehlerL"] };
+const HEEL_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "calcaneal_plate1_L", "ankle_center_L"];
+/** 真横から見ると背後に重なる右足 */
+const OTHER_FOOT = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+const heelBroken: SceneSpec = { ...HEEL, fractures: [calcanealFracture("L", { depression: 5, tilt: 12, lateral: 4, rise: 1, varus: 5 })] };
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -67,6 +74,69 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, length and diameter of the plate and screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "calcaneal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "踵骨骨折 (左、関節内の陥没型)",
+    name_en: "Calcaneal fracture (left, intra-articular joint depression)",
+    summary: "足を外側の真横から見る。踵骨の後距踵関節面が下へ沈み、前が下がって傾く。踵骨隆起は外側へずれて内反する。関節面が沈むので Böhler 角が小さくなる。",
+    points: ["足根骨で最も多い骨折で、骨折全体の 1〜2%。約 75% は後距踵関節面に及ぶ。高い所からの転落で起こることが多い", "Böhler 角は、前方突起・後距踵関節面・踵骨隆起の最高点を結ぶ 2 本の線の角度。正常は 25〜40° で、関節面が沈むと小さくなり、負になることもある", "踵は横に広く、低くなる"],
+    groups: GROUPS,
+    focus: HEEL_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: m("BA-L"),
+    before: HEEL,
+    after: heelBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置、関節面の沈み込み (5 mm) と傾き (12°)、踵骨隆起のずれ (外側へ 4 mm、内反 5°) は図示のために決めた値", "外側の壁の膨らみと細かい骨片は描いていない。沈んだ関節面は、下の骨と重なっている"],
+    en: {
+      name: "Calcaneal fracture (left, intra-articular joint depression)",
+      summary: "The foot seen directly from its lateral side. The posterior facet of the calcaneus is driven down and tilts forwards, and the tuberosity shifts laterally into varus. As the facet sinks, the Böhler angle falls.",
+      points: ["It is the most common fracture of the tarsal bones and makes up 1–2% of all fractures. About 75% involve the posterior facet. Most follow a fall from a height", "The Böhler angle lies between two lines joining the highest points of the anterior process, the posterior facet and the tuberosity. It is normally 25–40°, and falls, even below zero, as the facet collapses", "The heel becomes wider and lower"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines, the depression (5 mm) and tilt (12°) of the facet and the displacement of the tuberosity (4 mm laterally, 5° of varus) are chosen for illustration", "The bulge of the lateral wall and small fragments are not drawn. The depressed facet overlaps the bone below it"],
+    },
+  },
+  {
+    id: "calcaneal-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "踵骨骨折のプレート固定 (左)",
+    name_en: "Plating of a calcaneal fracture (left)",
+    summary: "踵骨隆起の向きを戻し、沈んだ関節面を持ち上げる。関節面のすぐ下を内側の載距突起へ向かうスクリューで留め、外側のプレートで前後をつなぐ。",
+    points: ["載距突起の骨片は距骨に付いてずれにくいので、スクリューを効かせる足場になる", "外側の L 字形の大きな切開では、創の合併症が最大 37%、感染が最大 20% と報告されている。小さな切開で行う方法が増えている", "手術をするかどうかは意見が分かれる。英国の試験では手術の利点が示されず、合併症と再手術は手術をした群に多かった"],
+    groups: GROUPS,
+    focus: HEEL_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: m("BA-L"),
+    before: heelBroken,
+    after: { ...HEEL, fractures: [calcanealFracture("L")], implants: [{ kind: "calcanealFacetScrews", side: "L" }, { kind: "calcanealPlate", side: "L" }], ghost: ["fibula_L", "calcaneus_L"] },
+    steps: (_, after) => [
+      { ...HEEL, fractures: [calcanealFracture("L", { depression: 5, tilt: 12 })] },
+      { ...after, ghost: HEEL.ghost, implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["踵骨隆起のずれと内反を戻す", "沈んだ関節面を持ち上げる", "関節面の下を、載距突起へ向かうスクリューで留める", "外側のプレートで前後をつなぐ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Plating of a calcaneal fracture (left)",
+      summary: "The tuberosity is realigned and the depressed facet is lifted. Screws just under the facet, aimed at the sustentaculum tali on the medial side, hold it, and a lateral plate joins the front and back of the bone.",
+      points: ["The sustentacular fragment tends to stay with the talus, so it gives the screws a firm hold", "Wound complications of up to 37% and infection of up to 20% are reported after the L-shaped extensile lateral approach. Smaller incisions are increasingly used", "Whether to operate is debated. A UK trial showed no benefit from surgery, with more complications and reoperations in the operated group"],
+      steps: ["Correct the shift and varus of the tuberosity", "Lift the depressed facet", "Hold the facet with screws aimed at the sustentaculum tali", "Join the front and back with a lateral plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
 ];

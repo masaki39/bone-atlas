@@ -28,6 +28,7 @@ import femur  # noqa: E402
 import acetabulum  # noqa: E402
 import arm  # noqa: E402
 import clavicle  # noqa: E402
+import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import spine_detail  # noqa: E402
@@ -269,6 +270,7 @@ def main() -> None:
         femur_landmarks(lm, meshes[f"femur_{s}"], s, c, r)
         femur.add_femur(lm, meshes[f"femur_{s}"], s)
         leg.add_leg(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
+        foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)

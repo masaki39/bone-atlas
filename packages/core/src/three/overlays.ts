@@ -1,4 +1,4 @@
-import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
@@ -195,6 +195,18 @@ export function addHumeralNeckOverlays(viewer: AtlasViewer, side: Side): () => v
   return () => {
     for (const id of ["humeral-shaft", "humeral-head"]) viewer.removeOverlay(id);
     viewer.removeLabel("HNSA");
+  };
+}
+
+/** Böhler 角の 2 本の線。 */
+export function addBoehlerOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`calcaneal_${x}_${side}`);
+  viewer.addOverlay("boehler-ant", (g) => extend(p(g, "ant_process"), p(g, "facet"), 8, 38), { color: 0xffa940 });
+  viewer.addOverlay("boehler-tub", (g) => extend(p(g, "tuberosity"), p(g, "facet"), 10, 8), { color: 0x40c4ff });
+  viewer.addLabel("BA", (g) => add(p(g, "tuberosity"), [0, 32, -14]), (g) => `${viewer.locale === "ja" ? "Böhler 角" : "Böhler angle"} ${boehlerAngle(g, side).toFixed(0)}°`, undefined, (g) => p(g, "facet"));
+  return () => {
+    for (const id of ["boehler-ant", "boehler-tub"]) viewer.removeOverlay(id);
+    viewer.removeLabel("BA");
   };
 }
 

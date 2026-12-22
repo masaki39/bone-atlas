@@ -18,6 +18,7 @@
 - New scenario `cbt-plif`, with the screw technique `cbt` (cortical bone trajectory, L4 and L5).
 - Fractures outside the spine: `SceneSpec.fractures` splits a bone into fragments that move on their own (`fracture.ts`, femur only so far). New scenarios `intertrochanteric-fracture` and `intertrochanteric-nailing`, implants `femoralNail` / `femoralLag` / `femoralLock`, measures `NSA-L` / `NSA-R` and `tipApexDistance`. `frameScenes` also takes landmark IDs.
 - Scenarios are classified by `category` (now with `trauma`), `topic` and `region`. `groupScenarios()` groups them for a list; `TOPICS` and `TOPIC_NAME` hold the order and the names.
+- New scenarios `calcaneal-fracture` and `calcaneal-plating`, with `calcanealFracture()`, `boehlerAngle()`, the measures `BA-L` / `BA-R`, the overlay `boehlerL` and the implants `calcanealPlate` and `calcanealFacetScrews`. `SceneSpec.heading` turns the standard views to face a part that points away from the body axis, such as the foot.
 - New scenarios `scaphoid-fracture` and `scaphoid-screw`, with `scaphoidWaistFracture()` and the implant `scaphoidScrew`.
 - New scenarios `clavicle-fracture` and `clavicle-plating`, with `clavicleShaftFracture()`, the implant `claviclePlate` and `FractureSpec.frame` (write a fragment's motion in the axes of another bone).
 - New scenarios `tibial-plateau-fracture` and `tibial-plateau-plating`, with `tibialPlateauFracture()`, the fragment material `graft` and the implants `lateralTibialPlate` and `raftScrews`.

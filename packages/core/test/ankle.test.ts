@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ankleFracture, fragmentAt, limbAxes } from "../src/fracture";
+import { ankleFracture, calcanealFracture, fragmentAt, limbAxes } from "../src/fracture";
+import { boehlerAngle } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import type { FractureSpec } from "../src/scene";
 import { posedLookup } from "../src/three/rig";
@@ -42,5 +43,33 @@ describe("ankle fractures", () => {
       expect(distance(a(id), rest(id)), id).toBeCloseTo(0, 6);
     }
     expect(distance(b("ankle_center_L"), rest("ankle_center_L"))).toBeCloseTo(0, 6);
+  });
+});
+
+describe("calcaneal fracture", () => {
+  const SIDES = ["L", "R"] as const;
+  const at = (id: string, s: string) => atlas.landmark(`calcaneal_${id}_${s}`).position;
+
+  it("has a normal Böhler angle that falls when the posterior facet is depressed", () => {
+    for (const s of SIDES) {
+      const rest = boehlerAngle(posedLookup(atlas, {}), s);
+      expect(rest).toBeGreaterThan(24.5);
+      expect(rest).toBeLessThan(40);
+      const broken = boehlerAngle(posedLookup(atlas, {}, [], [calcanealFracture(s, { depression: 5, tilt: 12, lateral: 4, rise: 1, varus: 5 })]), s);
+      expect(broken).toBeLessThan(12);
+      expect(broken).toBeGreaterThan(-10);
+    }
+  });
+
+  it("the plate bridges the anterior part and the tuberosity, and the facet screws end in the sustentaculum", () => {
+    for (const s of SIDES) {
+      const spec = calcanealFracture(s);
+      const f = limbAxes(atlas, spec.frame!)!;
+      const part = (id: string) => fragmentAt(spec, f, at(id, s));
+      expect(["facet", "tuberosity", "ant_process"].map(part)).toEqual([0, 2, 3]);
+      expect([1, 2].map((i) => part(`plate${i}`))).toEqual([2, 2]);
+      expect([5, 6].map((i) => part(`plate${i}`))).toEqual([3, 3]);
+      expect([1, 2].map((i) => part(`facet_screw${i}_tip`))).toEqual([1, 1]);
+    }
   });
 });

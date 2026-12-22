@@ -2399,6 +2399,210 @@
       "method": "auto"
     },
     {
+      "id": "calcaneal_ant_process_R",
+      "bone": "calcaneus_R",
+      "name_en": "Highest point of the anterior process of the calcaneus",
+      "name_ja": "踵骨前方突起の最高点",
+      "position": [
+        -88.75,
+        -834.14,
+        9.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_R",
+      "bone": "calcaneus_R",
+      "name_en": "Highest point of the posterior facet of the calcaneus",
+      "name_ja": "踵骨の後距踵関節面の最高点",
+      "position": [
+        -76.96,
+        -830.43,
+        -25.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_tuberosity_R",
+      "bone": "calcaneus_R",
+      "name_en": "Highest point of the calcaneal tuberosity",
+      "name_ja": "踵骨隆起の最高点",
+      "position": [
+        -54.82,
+        -841.81,
+        -46.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 1",
+      "name_ja": "踵骨プレートの位置 1",
+      "position": [
+        -70.4,
+        -852.95,
+        -49.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 1 tip",
+      "name_ja": "踵骨プレートのスクリュー 1 の先端",
+      "position": [
+        -49.14,
+        -853.37,
+        -37.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 2",
+      "name_ja": "踵骨プレートの位置 2",
+      "position": [
+        -76.7,
+        -853.11,
+        -40.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 2 tip",
+      "name_ja": "踵骨プレートのスクリュー 2 の先端",
+      "position": [
+        -54.75,
+        -853.54,
+        -27.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate3_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 3",
+      "name_ja": "踵骨プレートの位置 3",
+      "position": [
+        -84.3,
+        -851.31,
+        -29.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate4_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 4",
+      "name_ja": "踵骨プレートの位置 4",
+      "position": [
+        -90.67,
+        -849.49,
+        -18.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 5",
+      "name_ja": "踵骨プレートの位置 5",
+      "position": [
+        -95.21,
+        -847.68,
+        -8.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 5 tip",
+      "name_ja": "踵骨プレートのスクリュー 5 の先端",
+      "position": [
+        -74.27,
+        -848.09,
+        3.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, point 6",
+      "name_ja": "踵骨プレートの位置 6",
+      "position": [
+        -98.74,
+        -846.84,
+        -0.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal plate, screw 6 tip",
+      "name_ja": "踵骨プレートのスクリュー 6 の先端",
+      "position": [
+        -83.3,
+        -847.15,
+        9.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 1 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の刺入点",
+      "position": [
+        -80.0,
+        -839.32,
+        -29.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 1 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の先端",
+      "position": [
+        -60.44,
+        -840.17,
+        3.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 2 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の刺入点",
+      "position": [
+        -84.21,
+        -843.44,
+        -23.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal facet screw 2 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の先端",
+      "position": [
+        -59.23,
+        -839.2,
+        2.23
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -4597,6 +4801,210 @@
         64.5,
         -777.87,
         6.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_ant_process_L",
+      "bone": "calcaneus_L",
+      "name_en": "Highest point of the anterior process of the calcaneus",
+      "name_ja": "踵骨前方突起の最高点",
+      "position": [
+        92.42,
+        -833.58,
+        6.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_L",
+      "bone": "calcaneus_L",
+      "name_en": "Highest point of the posterior facet of the calcaneus",
+      "name_ja": "踵骨の後距踵関節面の最高点",
+      "position": [
+        75.91,
+        -830.35,
+        -26.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_tuberosity_L",
+      "bone": "calcaneus_L",
+      "name_en": "Highest point of the calcaneal tuberosity",
+      "name_ja": "踵骨隆起の最高点",
+      "position": [
+        55.57,
+        -841.41,
+        -46.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 1",
+      "name_ja": "踵骨プレートの位置 1",
+      "position": [
+        69.04,
+        -852.73,
+        -51.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate1_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 1 tip",
+      "name_ja": "踵骨プレートのスクリュー 1 の先端",
+      "position": [
+        49.22,
+        -853.24,
+        -37.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 2",
+      "name_ja": "踵骨プレートの位置 2",
+      "position": [
+        75.49,
+        -852.93,
+        -42.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate2_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 2 tip",
+      "name_ja": "踵骨プレートのスクリュー 2 の先端",
+      "position": [
+        54.73,
+        -853.46,
+        -27.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate3_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 3",
+      "name_ja": "踵骨プレートの位置 3",
+      "position": [
+        83.17,
+        -851.19,
+        -30.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate4_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 4",
+      "name_ja": "踵骨プレートの位置 4",
+      "position": [
+        89.06,
+        -849.44,
+        -19.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 5",
+      "name_ja": "踵骨プレートの位置 5",
+      "position": [
+        94.09,
+        -847.67,
+        -9.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate5_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 5 tip",
+      "name_ja": "踵骨プレートのスクリュー 5 の先端",
+      "position": [
+        74.07,
+        -848.19,
+        4.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, point 6",
+      "name_ja": "踵骨プレートの位置 6",
+      "position": [
+        98.29,
+        -846.86,
+        -1.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_plate6_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal plate, screw 6 tip",
+      "name_ja": "踵骨プレートのスクリュー 6 の先端",
+      "position": [
+        83.27,
+        -847.25,
+        8.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 1 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の刺入点",
+      "position": [
+        78.91,
+        -839.21,
+        -30.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw1_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 1 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 1 の先端",
+      "position": [
+        61.28,
+        -840.27,
+        4.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 2 entry",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の刺入点",
+      "position": [
+        83.79,
+        -843.34,
+        -24.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneal_facet_screw2_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal facet screw 2 tip",
+      "name_ja": "踵骨の関節面の下のスクリュー 2 の先端",
+      "position": [
+        59.75,
+        -839.24,
+        3.1
       ],
       "method": "auto"
     },

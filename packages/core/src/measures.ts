@@ -375,6 +375,16 @@ export function humeralNeckShaftAngle(get: PointLookup, side: Side): number {
   return angleBetween(sub(apex, head), sub(dist, prox));
 }
 
+/** Böhler 角: 側面で、前方突起と後距踵関節面の最高点を結ぶ線と、関節面と踵骨隆起の最高点を結ぶ線の角度 (度。関節面が沈むと小さくなり、負にもなる)。 */
+export function boehlerAngle(get: PointLookup, side: Side): number {
+  const [ant, facet, tub, knee, ankle] = ["calcaneal_ant_process", "calcaneal_facet", "calcaneal_tuberosity", "knee_center", "ankle_center"].map((x) => get(`${x}_${side}`));
+  const up = normalize(sub(knee, ankle));
+  const w = sub(ant, tub);
+  const fwd = normalize(sub(w, scale(up, dot(w, up))));
+  const fall = (a: Vec3, b: Vec3) => Math.atan2(dot(sub(a, b), up), Math.abs(dot(sub(a, b), fwd)));
+  return (fall(facet, ant) + fall(facet, tub)) * (180 / Math.PI);
+}
+
 /** 前腕の局所座標系 (l: 外側, u: 近位, a: 掌側)。橈骨の骨幹で決めるので、遠位端の骨折では動かない。 */
 export function forearmAxes(get: PointLookup, side: Side): Axes {
   const [prox, origin, lateral] = ["prox", "dist", "lateral"].map((x) => get(`radial_shaft_${x}_${side}`));
@@ -465,6 +475,11 @@ export const MEASURES: MeasureDef[] = [
     id: `HNSA-${side}`, abbr: "Neck–shaft angle (humerus)", abbr_ja: "上腕骨の頸体角", name_ja: `上腕骨頸体角 (${legSide(side).ja})`, name_en: `Humeral neck–shaft angle (${legSide(side).en})`, unit: "°",
     requires: ["head_center", "head_apex", "shaft_prox", "shaft_dist"].map((x) => `humeral_${x}_${side}`),
     compute: (g) => humeralNeckShaftAngle(g, side),
+  })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `BA-${side}`, abbr: "Böhler angle", abbr_ja: "Böhler 角", name_ja: `踵骨の Böhler 角 (${legSide(side).ja})`, name_en: `Böhler angle of the calcaneus (${legSide(side).en})`, unit: "°",
+    requires: ["calcaneal_ant_process", "calcaneal_facet", "calcaneal_tuberosity", "knee_center", "ankle_center"].map((x) => `${x}_${side}`),
+    compute: (g) => boehlerAngle(g, side), normal: "25–40°", source: "Intra-articular Calcaneus Fractures: Current Concepts Review. Foot Ankle Orthop 2020",
   })),
   ...wrist("L"),
   ...wrist("R"),
