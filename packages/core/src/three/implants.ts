@@ -292,6 +292,38 @@ function sheet(rows: THREE.Vector3[][], inner: number, outer: number): THREE.Buf
   return toCreasedNormals(g, Math.PI / 4);
 }
 
+/** 上から並んだ通り道の、高さ y の点 */
+function tendonAt(path: BellyPoint[], y: number): BellyPoint {
+  const i = Math.max(0, Math.min(path.length - 2, path.findIndex((x) => x.p.y <= y) - 1));
+  const [a, b] = [path[i], path[i + 1]];
+  const t = (a.p.y - y) / (a.p.y - b.p.y);
+  return { p: a.p.clone().lerp(b.p, t), w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t };
+}
+
+/** 筋や腱の通り道の 1 点。w: across の向きの半分の太さ、h: それに直交する向きの半分の太さ */
+interface BellyPoint {
+  p: THREE.Vector3;
+  w: number;
+  h: number;
+}
+
+/** 太さの変わる筋・腱の管。曲線に沿って等間隔に取り直し、両端を丸める (end: 端が細くなり始める長さ、div: 点の間の刻み) */
+function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number], grow = 1, div = 40): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
+  const len = curve.getLengths((q.length - 1) * div);
+  const total = len[len.length - 1];
+  const n = Math.ceil(total / 1.2);
+  const at = Array.from({ length: n + 1 }, (_, k) => {
+  const d = (total * k) / n;
+  const f = Math.max(0, len.findIndex((x) => x >= d - 1e-6)) / div;
+  const m = Math.min(q.length - 2, Math.floor(f));
+  const mix = (a: number, b: number) => a + (b - a) * (f - m);
+  const round = Math.min(...[[d, end[0]], [total - d, end[1]]].map(([x, e]) => (x >= e ? 1 : Math.sqrt(Math.max(0.0025, 1 - (1 - x / e) ** 2)))));
+  return { p: curve.getPointAt(k / n), w: mix(q[m].w, q[m + 1].w) * grow * Math.sqrt(round), h: mix(q[m].h, q[m + 1].h) * grow * round };
+  });
+  return buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => across), widths: at.map((x) => x.h) });
+}
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -392,6 +424,8 @@ export class Implants {
       case "pcl":
       case "pclTunnels":
       case "pclGraft":
+      case "achilles":
+      case "achillesSuture":
       case "lateralAnkle":
       case "ankleAnchors":
       case "ankleSutures":
@@ -581,6 +615,10 @@ export class Implants {
       case "acl":
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
+      case "achilles":
+        return this.addAchilles(ctx, spec.side, !!spec.torn);
+      case "achillesSuture":
+        return this.addAchillesSuture(ctx, spec.side, !!spec.apart);
       case "lateralAnkle":
         this.addSheetLigament(ctx, "atfl", ["fibula", "talus"], spec.side, spec.torn ? [0.35, 0.6] : null);
         return this.addSheetLigament(ctx, "cfl", ["fibula", "calcaneus"], spec.side, spec.torn ? [0.25, 0.55] : null);
@@ -1227,27 +1265,80 @@ export class Implants {
     const ant = v3(axes.ant);
     const g = new THREE.Group();
     g.name = `supraspinatus-${side}`;
-    // 曲線に沿って等間隔に取り直し、両端を丸める (end: 端が細くなり始める長さ)
-    const part = (q: typeof path, material: THREE.Material, end: [number, number], grow = 1) => {
-      const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
-      const div = 40;
-      const len = curve.getLengths((q.length - 1) * div);
-      const total = len[len.length - 1];
-      const n = Math.ceil(total / 1.2);
-      const at = Array.from({ length: n + 1 }, (_, k) => {
-        const d = (total * k) / n;
-        const f = Math.max(0, len.findIndex((x) => x >= d - 1e-6)) / div;
-        const m = Math.min(q.length - 2, Math.floor(f));
-        const mix = (a: number, b: number) => a + (b - a) * (f - m);
-        const round = Math.min(...[[d, end[0]], [total - d, end[1]]].map(([x, e]) => (x >= e ? 1 : Math.sqrt(Math.max(0.0025, 1 - (1 - x / e) ** 2)))));
-        return { p: curve.getPointAt(k / n), w: mix(q[m].w, q[m + 1].w) * grow * Math.sqrt(round), h: mix(q[m].h, q[m + 1].h) * grow * round };
-      });
-      const geo = buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => ant), widths: at.map((x) => x.h) });
-      g.add(new THREE.Mesh(geo, material));
-    };
+    const part = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => g.add(new THREE.Mesh(bellyTube(q, ant, end, grow), material));
     part(path.slice(0, 6), this.materials.muscle, [12, 14]);
     part(path.slice(3), this.materials.tendon, [14, torn ? 5 : 3], 0.97);
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
+  }
+
+  /** アキレス腱の通り道 (上から) と、断裂の高さ (踵骨の付着部の上端から 45 mm。文献の 2〜6 cm の中) と断端の間隔 (30 mm、推定) */
+  private achillesPath(ctx: SceneContext, side: Side): { path: BellyPoint[]; rupture: number; gap: number } | null {
+    const ids = Array.from({ length: 11 }, (_, i) => `achilles${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return null;
+    const path = ids.map((id) => ({ p: v3(ctx.local(id)), ...(ctx.atlas.landmark(id).meta as { w: number; h: number }) }));
+    return { path, rupture: path[9].p.y + 45, gap: 30 };
+  }
+
+  /** 下腿三頭筋とアキレス腱。断裂では近位の断端が引き上げられ、両方の端がほつれる (形は推定) */
+  private addAchilles(ctx: SceneContext, side: Side, torn: boolean): void {
+    const a = this.achillesPath(ctx, side);
+    if (!a) return;
+    const across = new THREE.Vector3(1, 0, 0);
+    const g = new THREE.Group();
+    g.name = `achilles-${side}`;
+    const part = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => g.add(new THREE.Mesh(bellyTube(q, across, end, grow, 400), material));
+    part(a.path.slice(0, 7), this.materials.muscle, [30, 40]);
+    const tendon = a.path.slice(4);
+    if (!torn) part(tendon, this.materials.tendon, [40, 3], 0.97);
+    else {
+      const top = tendonAt(a.path, a.rupture + a.gap);
+      const low = tendonAt(a.path, a.rupture);
+      part([...tendon.filter((x) => x.p.y > top.p.y + 4), top], this.materials.tendon, [40, 5], 0.97);
+      part([low, ...tendon.filter((x) => x.p.y < low.p.y - 4)], this.materials.tendon, [5, 3], 0.97);
+      // ほつれた線維
+      for (const [end, dir] of [[top, -1], [low, 1]] as const) {
+        for (let i = 0; i < 9; i++) {
+          const x = (i - 4) / 4;
+          const z = i % 2 ? 0.35 : -0.35;
+          const len = 6 + ((i * 5) % 7);
+          const root = end.p.clone().add(new THREE.Vector3(x * end.w * 0.75, -dir * 4, z * end.h));
+          const tip = root.clone().add(new THREE.Vector3(x * 3, dir * (4 + len), z * 5));
+          const mid = root.clone().lerp(tip, 0.5).add(new THREE.Vector3(0, 0, z * 2));
+          g.add(new THREE.Mesh(buildTube([root, mid, tip], [1.2, 1, 0.3], 7, 6), this.materials.tendon));
+        }
+      }
+    }
+    this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
+  }
+
+  /** 腱の後ろの面の両わきを、かがりながら進む 2 本の糸。断端の間は腱の中を渡し、断裂の高さで結ぶ (掛け方は模式) */
+  private addAchillesSuture(ctx: SceneContext, side: Side, apart: boolean): void {
+    const a = this.achillesPath(ctx, side);
+    if (!a) return;
+    const g = new THREE.Group();
+    g.name = `achilles-suture-${side}`;
+    const on = (y: number, v: number, lift = 0.5) => {
+      const q = tendonAt(a.path, y);
+      return q.p.clone().add(new THREE.Vector3(v * q.w, 0, -q.h * Math.sqrt(1 - v * v) - lift));
+    };
+    const thread = (pts: THREE.Vector3[]) => g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.5), 8, 6), this.materials.polyethylene));
+    for (const dir of [1, -1]) {
+      const end = a.rupture + (dir > 0 && apart ? a.gap : 0);
+      for (const v of [-1, 1]) {
+        // 結び目から離れる向きに、縁をかがって進む
+        const loops = Array.from({ length: 9 }, (_, i) => on(end + dir * (7 + i * 3), v * (i % 2 ? 0.88 : 0.45)));
+        const tail = apart ? [on(end + dir, v * 0.35, 1), on(end + dir, v * 0.35, 1).add(new THREE.Vector3(v * 2, -dir * 11, -3))] : [on(end, v * 0.4, 0.8)];
+        thread([...tail.reverse(), ...loops]);
+      }
+    }
+    if (!apart) {
+      for (const v of [-1, 1]) {
+        const knot = new THREE.Mesh(new THREE.SphereGeometry(1.3, 14, 10), this.materials.polyethylene);
+        knot.position.copy(on(a.rupture, v * 0.4, 0.8));
+        g.add(knot);
+      }
+    }
+    this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
   }
 
   private cuffPoints(ctx: SceneContext, side: Side) {
