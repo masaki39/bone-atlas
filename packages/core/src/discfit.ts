@@ -190,7 +190,8 @@ export function discImplantParts(type: CageType, g: DiscGap, halfWidth: number, 
       return [solid(prism(g, clear, 9, -1, 10, d), 3.5), solid(prism(g, clear, -9, -1, 10, d), 3.5)];
     }
     case "TLIF":
-      return [solid(prism(g, clear, 0, 2, 11, Math.min(32, depth * 0.9), s * ((50 * Math.PI) / 180)), 5)];
+      // 進入側の後ろから反対側の前へ向ける
+      return [solid(prism(g, clear, 0, 2, 11, Math.min(32, depth * 0.9), -s * ((50 * Math.PI) / 180)), 5)];
     case "LLIF":
     case "OLIF":
       return [solid(prism(g, clear, 0, 1, W * 0.9, Math.min(20, depth * 0.55)), 5)];
