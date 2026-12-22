@@ -47,7 +47,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbopelvic-rhythm": t(
     "Forward bending and lumbopelvic rhythm",
     "In forward bending the lumbar spine loses lordosis and the pelvis tilts forward at the hips. How the motion is shared between them is the lumbopelvic rhythm.",
-    ["The lumbar spine leads the first half of forward bending, the hips the second", "After fusion, the hips have to make up the difference"],
+    ["Early in forward bending the lumbar spine flexes; deeper down, the pelvis tilts forward at the hips", "After lumbar fusion the hips make up the difference. If they are stiff, bending and putting on socks become hard", "Tight hamstrings hold the pelvis back and load the lumbar spine"],
     "Standing",
     "Forward bending",
   ),
@@ -105,7 +105,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-disc-herniation": t(
     "Cervical disc herniation (C5/6)",
     "The C5/6 disc protrudes backwards and compresses the cord or the C6 root.",
-    ["Most common at C5/6 and C6/7", "Central → myelopathy, lateral → radiculopathy", "Cervical roots exit above the vertebra of the same number"],
+    ["Most common at C5/6 and C6/7", "Cervical roots exit above the vertebra of the same number, so C5/6 affects the C6 root", "A lateral herniation causes arm pain and numbness (radiculopathy); a central one makes the hands and legs clumsy (myelopathy)", "Most radiculopathy eases without surgery. Surgery is considered when weakness progresses or for myelopathy"],
     "Normal",
     "Herniation",
     [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
@@ -113,7 +113,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-myelopathy": t(
     "Cervical spondylotic myelopathy (multilevel)",
     "Disc bulging, osteophytes and buckling of the ligamentum flavum compress the cord from front and back at several levels.",
-    ["A developmentally narrow canal (< 13 mm) is the background", "With lordosis preserved, posterior decompression works well"],
+    ["Often noticed as clumsy hands (buttons, chopsticks, handwriting) and unsteady walking; neck pain may be absent", "More likely in people born with a narrow canal (less than 13 mm front to back)", "Of people with symptoms, 20–62% are reported to get worse within 3–6 years without surgery", "If lordosis is preserved, opening the canal from behind lets the cord drift back, away from the compression"],
     "Normal",
     "Myelopathy",
   ),
@@ -124,7 +124,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-kyphosis": t(
     "Cervical kyphosis",
     "Degeneration or laminectomy removes cervical lordosis and the neck becomes kyphotic. The head moves forward and cSVA increases.",
-    ["Beware post-laminectomy kyphosis", "In kyphosis posterior decompression helps little (the cord does not drift back)"],
+    ["Kyphosis can progress when laminectomy removes the posterior support and muscle attachments; it follows about one in ten laminoplasties too", "In kyphosis the cord is pressed against the bone in front. Opening the back does not let it drift away, so decompression helps little", "Surgery means decompression and correction from the front, or fusion if done from behind"],
     "Normal",
     "Kyphosis",
   ),
@@ -155,7 +155,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   scheuermann: t(
     "Scheuermann disease",
     "Three or more adjacent bodies are wedged by 5° or more, and thoracic kyphosis increases (Sorensen criteria).",
-    ["Adolescent boys", "Normal TK is about 20–45°; surgery is considered above 70–75°"],
+    ["Begins at about 12–16 years. Reports differ on whether boys or girls are affected more", "Unlike a postural round back, it does not straighten on extension", "Normal TK is about 20–45°. A brace can hold progression while growth remains", "Surgery is considered above 70–75°, or for lasting pain or neurological symptoms"],
     "Normal",
     "Scheuermann",
   ),
@@ -214,7 +214,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-double-major": t(
     "Adolescent idiopathic scoliosis (double major)",
     "Two structural curves balance each other: right thoracic and left lumbar.",
-    ["Lenke 3 (thoracic larger) / Lenke 6 (lumbar larger)", "Both curves are fused"],
+    ["Both curves are structural (stiff), so fusing one does not let the other straighten by itself; both are fused", "Lenke 3 when the thoracic curve is larger, Lenke 6 when the thoracolumbar / lumbar curve is larger", "Because the curves balance, the trunk may look straight and the diagnosis can be late", "The fusion reaches the lower lumbar spine and leaves less motion"],
     "Normal",
     "Double major",
   ),
@@ -273,7 +273,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   fess: t(
     "Full-endoscopic transforaminal discectomy (FESS)",
     "An 8 mm endoscope enters the foramen through Kambin's triangle from posterolateral and removes the herniation without removing bone.",
-    ["Possible under local anaesthesia", "Good for foraminal and extraforaminal herniations", "At L5/S1 the iliac crest may be in the way"],
+    ["Needs a cut of only about 1 cm and can be done under local anaesthesia", "Suits foraminal and extraforaminal herniations, which it reaches without removing bone", "At L5/S1 the iliac crest may block the way, and an interlaminar route is chosen instead", "Results are similar to microscopic surgery, but recurrence is reported to be somewhat more frequent by this route"],
     "Foraminal herniation",
     "After removal",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 10 mm herniation and its 4 mm upward migration are chosen for illustration"],
@@ -365,7 +365,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-psf": t(
     "Posterior spinal fusion for scoliosis (Lenke 1)",
     "Pedicle screws and rods correct the curve in the coronal and sagittal planes together (rod rotation, direct vertebral rotation).",
-    ["Fusion levels are chosen from the end and stable vertebrae", "Restoring thoracic kyphosis is also a goal", "60–70% correction"],
+    ["Fusion runs between levels chosen from the end vertebrae and the stable vertebra (centred over the pelvis), leaving as much of the mobile lumbar spine as possible", "Scoliosis also flattens thoracic kyphosis; the bend of the rod restores it", "The curve is corrected by about 60–70%", "Spinal cord function is monitored during correction"],
     "Cobb 50°",
     "After correction",
     [STEP_ASSUMPTION_EN],

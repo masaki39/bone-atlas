@@ -52,6 +52,11 @@
 | VCR | 矯正 50–70%、神経の障害は一時的 0–13.8%・残るもの 0–6.3% | 一致 (全文) | [PMC5476358](https://pmc.ncbi.nlm.nih.gov/articles/PMC5476358) |
 | 破裂骨折の中間スクリュー | インプラントの破損 1.5% と 11.7%、矯正の損失も少ない | 一致 (全文。著者は大規模な検証が必要としている) | [PMC5370812](https://pmc.ncbi.nlm.nih.gov/articles/PMC5370812) |
 | 強直した脊椎の骨折 | 低エネルギーで起こる。強直性脊椎炎では頸椎が 81% で C5–C7 に多い。診断の遅れは 31% で、その 3 分の 1 に遅れて麻痺 | 一致 (全文) | [PMC3263739](https://pmc.ncbi.nlm.nih.gov/articles/PMC3263739), [PMC9063196](https://pmc.ncbi.nlm.nih.gov/articles/PMC9063196), [PMC5544161](https://pmc.ncbi.nlm.nih.gov/articles/PMC5544161) |
+| 頸椎症性脊髄症の自然経過 | 症状のある人の 20–62% が 3–6 年で悪化 (JOA で 1 点以上) | 一致 (全文。悪化の定義で幅がある) | [PMC8859703](https://pmc.ncbi.nlm.nih.gov/articles/PMC8859703), [PMC5684834](https://pmc.ncbi.nlm.nih.gov/articles/PMC5684834) |
+| 椎弓形成術後の後弯 | 約 1 割 (9.6–9.7%) | 一致 (全文。術前に後弯のない人) | [PMC10189327](https://pmc.ncbi.nlm.nih.gov/articles/PMC10189327), [PMC11559829](https://pmc.ncbi.nlm.nih.gov/articles/PMC11559829) |
+| FESS (経椎間孔) の再発 | 顕微鏡の手術と成績は同等、再発はオッズ比 約 2 | 一致 (全文。差がないとする報告もある) | [PMC12890386](https://pmc.ncbi.nlm.nih.gov/articles/PMC12890386) |
+| Scheuermann 病の男女差 | 報告によって違う | **修正** (「男子に多い」→ ほぼ同じ、または女性に多いとする総説がある。全文) | [PMC12194637](https://pmc.ncbi.nlm.nih.gov/articles/PMC12194637), [PMC9780615](https://pmc.ncbi.nlm.nih.gov/articles/PMC9780615) |
+| 頸椎神経根症の経過 | 多くは手術なしで軽くなる | 一致 (検索抜粋。質の高い研究は少ない) | [PMC4958381](https://pmc.ncbi.nlm.nih.gov/articles/PMC4958381) |
 | 腰部脊柱管狭窄症の水平断の見方 | 硬膜管の形と髄液の残り、外側陥凹は別に見る。黄色靱帯の肥厚は外側陥凹狭窄の原因の一つ | 一致 (全文) | [PMC8784199](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784199), [PMC9750091](https://pmc.ncbi.nlm.nih.gov/articles/PMC9750091) |
 | 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) |
 | スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) |
