@@ -480,6 +480,27 @@ export function olecranonFracture(side: Side, m: { gap?: number; back?: number; 
   return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [OLECRANON_SPLIT], pivot: [0, 0, 0], rotate: [tilt, 0, 0], shift: [0, gap, -back] }, { planes: [] }] };
 }
 
+/** 上腕骨遠位部骨折の面 (肘の局所座標)。骨幹の下の端は肘頭窩のすぐ上でくさび形になり、その下は滑車の溝で内側と外側の柱に分かれる (推定) */
+const HUMERAL_WEDGE: CutPlane[] = [{ n: [0.42, 0.907, 0], k: 24.6 }, { n: [-0.42, 0.907, 0], k: 22.5 }];
+const TROCHLEAR_SPLIT: CutPlane = { n: [-1, 0, 0], k: -2.5 };
+
+/**
+ * 上腕骨遠位部の関節内骨折 (骨幹・内側の柱・外側の柱の 3 つ)。spread: 2 つの柱がそれぞれ外へ離れる量、up: 骨幹に対して上がる量 (mm)、
+ * turn: 前腕の筋に引かれて上顆が下がる角度 (度)。
+ */
+export function distalHumerusFracture(side: Side, m: { spread?: number; up?: number; turn?: number } = {}): FractureSpec {
+  const { spread = 0, up = 0, turn = 0 } = m;
+  return {
+    bone: `humerus_${side}`,
+    frame: `elbow_${side}`,
+    fragments: [
+      { planes: HUMERAL_WEDGE },
+      { planes: [TROCHLEAR_SPLIT], pivot: [-8, 6, 8], rotate: [0, 0, turn], shift: [-spread, up, 0] },
+      { planes: [], pivot: [14, 6, 8], rotate: [0, 0, -turn], shift: [spread, up, 0] },
+    ],
+  };
+}
+
 // ------------------------------------------------------------ 骨盤輪
 
 /** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */

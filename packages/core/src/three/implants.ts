@@ -278,6 +278,8 @@ export class Implants {
       case "iliosacralScrew":
       case "transsacralScrew":
       case "tensionBand":
+      case "distalHumeralPlate":
+      case "distalHumeralScrews":
       case "distalFemoralPlate":
       case "condyleScrews":
       case "symphysealPlate":
@@ -434,6 +436,14 @@ export class Implants {
           const t = Math.min(1, Math.max(0, (p[4].y - q.y) / (p[4].y - p[1].y)));
           return { half: 6.5 + 4.5 * t * t * (3 - 2 * t) };
         });
+      case "distalHumeralPlate": {
+        const medial = spec.face === "medial";
+        return this.addContouredPlate(ctx, { bone: `humerus_${spec.side}`, prefix: `dh_${spec.face}_plate`, side: spec.side, points: medial ? 7 : 8, screws: medial ? [5, 6, 7] : [5, 6, 7, 8], ends: [4, 5], radius: 1.75, name: `distal-humeral-${spec.face}-plate`, lift: 0.6 }, (q, p) => ({
+          half: medial ? 4.5 : 6 - 1.2 * THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 18, 36),
+        }));
+      }
+      case "distalHumeralScrews":
+        return this.addPegs(ctx, `humerus_${spec.side}`, "dh_screw", spec.side, 4, 1.75, "distal-humeral-screw");
       case "condyleScrews":
         return this.addPegs(ctx, `femur_${spec.side}`, "condyle_screw", spec.side, 5, 2.25, "condyle-screw");
       case "tensionBand":

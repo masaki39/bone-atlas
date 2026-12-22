@@ -34,6 +34,7 @@ import leg  # noqa: E402
 import pelvis  # noqa: E402
 import scapula  # noqa: E402
 import spine_detail  # noqa: E402
+import distal_humerus  # noqa: E402
 import tension  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -282,6 +283,7 @@ def main() -> None:
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
+        distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])

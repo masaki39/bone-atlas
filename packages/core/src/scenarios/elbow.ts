@@ -1,4 +1,4 @@
-import { olecranonFracture } from "../fracture";
+import { distalHumerusFracture, olecranonFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,11 @@ const HIDDEN = ["scapula_L", "clavicle_L"];
 const FOCUS = ["olecranon_tip_L", "olecranon_band10_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: [olecranonFracture("L", { gap: 10, back: 4, tilt: -12 })], soft: none };
+
+const DISTAL_FOCUS = ["dh_lateral_plate7_L", "olecranon_tip_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L"];
+const distalBroken: SceneSpec = { fractures: [distalHumerusFracture("L", { spread: 5, up: 5, turn: 14 })], soft: none };
+/** 肘頭を切って上へよけ、関節面を見せる */
+const LIFTED = olecranonFracture("L", { gap: 42, back: 16, tilt: -35 });
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -68,6 +73,74 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The pins (1.6 mm) and the wire (1.2 mm) are fitted to this model's ulna by calculation. The hole for the wire is 36 mm distal to the bottom of the trochlear notch. The twist that tightens the wire is not drawn"],
+    },
+  },
+  {
+    id: "distal-humerus-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "上腕骨遠位部骨折 (左、関節内)",
+    name_en: "Distal humerus fracture (left, intra-articular)",
+    summary: "骨幹の下の端がくさびのように入り、内側と外側の柱が滑車の溝で分かれる。前腕の筋に引かれて、それぞれの骨片が外へ回る。",
+    points: ["若い人の高エネルギー外傷と、高齢の女性の低エネルギーの転倒に多い", "2 つの柱が滑車と小頭を支えている。両方の柱と関節面を戻すことが治療の目標になる", "尺骨神経が内側上顆のすぐ後ろを通る。手術の前にしびれと指の力を確かめる", "ギプスだけの治療では、肘の硬さや変形が残りやすい"],
+    groups: GROUPS,
+    hidden: HIDDEN,
+    focus: DISTAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: distalBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨片の動き (内外へ 5 mm ずつ、上へ 5 mm、14° 回転) は図示のために決めた値", "関節面の粉砕、尺骨神経、筋と靱帯は描いていない"],
+    en: {
+      name: "Distal humerus fracture (left, intra-articular)",
+      summary: "The end of the shaft acts as a wedge, and the medial and lateral columns split apart at the groove of the trochlea. The forearm muscles turn each fragment outwards.",
+      points: ["Typical patients are younger people after high-energy trauma and older women after a low-energy fall", "Two columns support the trochlea and the capitellum. Treatment aims to restore both columns and the joint surface", "The ulnar nerve runs just behind the medial epicondyle. Check sensation and finger strength before surgery", "Treatment in a cast alone often leaves a stiff or deformed elbow"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the displacement (5 mm to each side, 5 mm up, 14° of rotation) are chosen for illustration", "Comminution of the joint surface, the ulnar nerve, the muscles and the ligaments are not drawn"],
+    },
+  },
+  {
+    id: "distal-humerus-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "上腕骨遠位部骨折の 2 枚のプレート固定 (左)",
+    name_en: "Double plating of a distal humerus fracture (left)",
+    summary: "後ろから入り、肘頭を切って関節面を出す。滑車を合わせてから、内側と外側の柱をそれぞれプレートで骨幹につなぎ、肘頭を引き寄せ締結法で戻す。",
+    points: ["先に関節面を 1 つに合わせ、次にそれを骨幹へつなぐ", "プレートは、直角 (内側と後外側) か平行 (内側と外側) に置く。図は直角の置き方", "肘頭の骨切りは、V 字に切るほうが、まっすぐ切るより癒合の遅れや偽関節が少ない", "手術のあとの尺骨神経の障害は多く、35% とする報告もある。神経を見つけて守る", "しっかり固定して、早くから肘を動かす"],
+    groups: GROUPS,
+    hidden: HIDDEN,
+    focus: DISTAL_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: distalBroken,
+    after: {
+      fractures: [distalHumerusFracture("L"), olecranonFracture("L")],
+      soft: none,
+      ghost: ["humerus_L"],
+      implants: [{ kind: "distalHumeralScrews", side: "L" }, { kind: "distalHumeralPlate", side: "L", face: "medial" }, { kind: "distalHumeralPlate", side: "L", face: "lateral" }, { kind: "tensionBand", bone: "olecranon", side: "L" }],
+    },
+    steps: (before, after) => [
+      { ...before, fractures: [...before.fractures!, LIFTED] },
+      { ...after, fractures: [distalHumerusFracture("L"), LIFTED], ghost: [], implants: [] },
+      { ...after, fractures: [distalHumerusFracture("L"), LIFTED], ghost: [], implants: after.implants!.slice(0, 3) },
+    ],
+    stepLabels: ["肘頭を切って上へよけ、関節面を出す", "内側と外側の骨片を合わせ、骨幹へ戻す", "滑車を貫くスクリューと、2 枚のプレートで固定する", "肘頭を戻し、引き寄せ締結法で固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "肘頭は平らな面で切った形に描いた (実際は V 字に切ることが多い)。上腕三頭筋と尺骨神経は描いていない", "プレートの形・長さと、スクリュー (太さ 3.5 mm) の本数・位置は、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Double plating of a distal humerus fracture (left)",
+      summary: "The elbow is opened from behind and the olecranon is cut to show the joint. The trochlea is put together first, each column is then joined to the shaft with a plate, and the olecranon is fixed back with a tension band.",
+      points: ["Rebuild the joint surface as one piece first, then join it to the shaft", "The plates are placed at right angles (medial and posterolateral) or parallel (medial and lateral). The drawing shows the right-angle arrangement", "A V-shaped (chevron) olecranon cut has less delayed union and nonunion than a straight one", "Ulnar nerve problems after surgery are common, 35% in one report. The nerve is found and protected", "Fix it firmly so that the elbow can move early"],
+      steps: ["Cut the olecranon and lift it away to show the joint", "Bring the medial and lateral fragments together and back to the shaft", "Fix with a screw through the trochlea and two plates", "Put the olecranon back and fix it with a tension band"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The olecranon is drawn with a flat cut (a V-shaped cut is common in practice). The triceps and the ulnar nerve are not drawn", "The shape and length of the plates, and the number and position of the screws (3.5 mm), are chosen to fit this model"],
     },
   },
 ];
