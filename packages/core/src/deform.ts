@@ -38,6 +38,18 @@ export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
       }
       break;
     }
+    case "erosion": {
+      // 終板がでこぼこに壊れる。後壁と椎弓根は保たれ、前方ほど深い。
+      if (!inBody) break;
+      const inf = spec.endplate === "inf";
+      const toward = clamp01(inf ? (uMid - u) / (uMid - f.uInf) : (u - uMid) / (f.uSup - uMid));
+      const front = clamp01((a - f.aPost) / (0.45 * (f.aAnt - f.aPost)));
+      // 決まった凹凸 (0.55–1)。乱数は使わない
+      const rough = 0.775 + 0.225 * Math.sin(l * 0.55 + 1.3) * Math.cos(a * 0.6 + l * 0.2);
+      const d = spec.amount * h * toward * front * rough;
+      nu = inf ? u + d : u - d;
+      break;
+    }
     case "crush":
     case "burst": {
       const s = inBody ? 1 - spec.amount : 1 - spec.amount * 0.5;
@@ -90,6 +102,9 @@ export const SPLIT_GAP = 1;
 /** 棘突起縦割のヒンジに掘る溝の、外側・内側の壁の傾き (度、真後ろから) と深さの上限 (mm)。傾きは合わせて開大角より大きくし、開いたあとも溝が見えるようにする。 */
 export const GROOVE = { lateral: 28, medial: 20, depth: 9 };
 
+/** keyhole 椎間孔拡大術の窓: 半径と、椎間の高さからの上下のずれ (mm)。推定 (見て合わせた値) */
+export const FORAMINOTOMY = { radius: 5, rise: -2 };
+
 /** 局所座標の平面: l·x + u·y + a·z < k の側が below。 */
 export interface CutPlane {
   n: Local;
@@ -127,6 +142,18 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       below: { plane: plane(1, 0), below: { plane: plane(-1, 0), below: "lowerSeg", above: cleft }, above: cleft },
       above: "keep",
     };
+  }
+  if (cut.kind === "foraminotomy") {
+    // 椎間関節の内側に、後ろから椎間孔へ向かう丸い窓 (八角柱。椎間の高さ、椎弓と外側塊の境目)
+    const s = cut.side === "R" ? -1 : 1;
+    const lc = s * f.laminaHalf * 0.8;
+    const uc = (cut.part === "superior" ? f.uSup : f.uInf - 2) + FORAMINOTOMY.rise;
+    let tree: CutTree = "removed";
+    for (let i = 0; i < 8; i++) {
+      const [c, d] = [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)];
+      tree = { plane: { n: [c, d, 0], k: c * lc + d * uc + FORAMINOTOMY.radius }, below: tree, above: "keep" };
+    }
+    return { plane: { n: [0, 0, 1], k: f.aPost - 1 }, below: tree, above: "keep" };
   }
   if (cut.kind === "laminoplastyFrench") {
     const h = frenchHinge(f);

@@ -21,7 +21,7 @@
 | `pose.ts` | 椎間ごとの動き (`Pose`) と作り方 (`changeLordosis` / `spondylolisthesis` / `scoliosis` …) |
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
-| `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。before / after の `SceneSpec` と要点・計測 |
+| `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |

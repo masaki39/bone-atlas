@@ -4,7 +4,7 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
-import { boneClearance, discGap, discImplantParts, HEX_FACES, type DiscClearance } from "../discfit";
+import { boneClearance, discGap, discImplantParts, HEX_FACES, rayDistances, type DiscClearance } from "../discfit";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
@@ -181,6 +181,10 @@ export class Implants {
         return this.addPlate(ctx, spec.from, spec.to);
       case "corpectomyCage":
         return this.addCorpectomyCage(ctx, spec.above, spec.below);
+      case "interspinous":
+        return this.addInterspinous(ctx, spec.joint);
+      case "siImplant":
+        return this.addSiImplants(ctx, spec.side);
       case "cement":
         return this.addCement(ctx, spec.bone, spec.fill ?? 1);
       case "tube":
@@ -236,6 +240,12 @@ export class Implants {
     const hh = cervical ? 8 : 11;
     const headCenter = entry.clone().addScaledVector(dir, -hh / 2 + 1);
     g.add(cylinderBetween(headCenter.clone().addScaledVector(dir, hh / 2), headCenter.clone().addScaledVector(dir, -hh / 2), hr, this.materials.ti));
+    if (spec.sleeve) {
+      const top = headCenter.clone().addScaledVector(dir, -hh / 2);
+      const tube = cylinderBetween(top, top.clone().addScaledVector(dir, -60), hr + 1.2, this.materials.tube);
+      tube.name = `sleeve-${bone}-${side}`;
+      g.add(tube);
+    }
     this.attach(ctx, ownerBone, ctx.local(eid), g);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
@@ -343,6 +353,68 @@ export class Implants {
     strut.mesh.add(wire);
     this.struts.push(strut);
     this.group.add(strut.mesh);
+  }
+
+  // ------------------------------------------------------------ 棘突起間スペーサー
+
+  /** 上の棘突起の下縁と下の棘突起の上縁のあいだに芯を挟み、左右の羽根で棘突起をまたぐ。 */
+  private addInterspinous(ctx: SceneContext, joint: string): void {
+    const lower = below(joint);
+    const fu = ctx.frame(joint);
+    const fl = lower ? ctx.frame(lower) : null;
+    const gu = ctx.geometry?.(joint);
+    const gl = lower ? ctx.geometry?.(lower) : null;
+    if (!lower || !fu || !fl || !gu || !gl) return;
+    // 正中付近の骨の縁の高さを、椎弓のすぐ後ろ (棘突起の根元側) で引く
+    const edge = (f: VertebraFrame, P: ArrayLike<number>, at: number, sign: 1 | -1) => {
+      let u = -Infinity;
+      for (let i = 0; i < P.length; i += 3) {
+        const q = toLocal(f, [P[i], P[i + 1], P[i + 2]]);
+        if (Math.abs(q[0]) < 3 && Math.abs(q[2] - at) < 4) u = Math.max(u, sign * q[1]);
+      }
+      return Number.isFinite(u) ? fromLocal(f, [0, sign * u, at]) : null;
+    };
+    const a = edge(fu, gu.positions, fu.aCanalPost - 14, -1);
+    const b = edge(fl, gl.positions, fl.aCanalPost - 12, 1);
+    if (!a || !b) return;
+    const add = (p: Vec3, q: Vec3, width: number, thickness: number) => {
+      const s = new Strut({ a: { bone: joint, p }, b: { bone: lower, p: q }, normal: fu.ant, width, thickness, material: this.materials.ti });
+      s.mesh.name = `interspinous-${joint}`;
+      this.struts.push(s);
+      this.group.add(s.mesh);
+    };
+    const shift = (f: VertebraFrame, p: Vec3, l: number, u: number): Vec3 => {
+      const q = toLocal(f, p);
+      return fromLocal(f, [q[0] + l, q[1] + u, q[2]]);
+    };
+    add(a, b, 13, 11);
+    // 羽根は棘突起の横に 8 mm ずつかかる
+    for (const l of [6.5, -6.5]) add(shift(fu, a, l, 8), shift(fl, b, l, -8), 2.2, 13);
+  }
+
+  // ------------------------------------------------------------ 仙腸関節固定
+
+  /** 腸骨の外板から仙腸関節を貫いて仙骨翼へ、横向きの三角柱を 3 本 (S1・S1/2・S2 の高さ)。 */
+  private addSiImplants(ctx: SceneContext, side: Side): void {
+    const f = ctx.frame("sacrum");
+    const hip = ctx.geometry?.(`hip_${side}`);
+    if (!f || !hip) return;
+    const s = side === "R" ? -1 : 1;
+    // 仙骨の局所座標 (上, 前)。関節面のある範囲から選んだ位置で、寸法とも推定
+    for (const [u, a, medial] of [[-13, -4, 28], [-26, -10, 27], [-39, -14, 27]]) {
+      const inner = fromLocal(f, [s * medial, u, a]);
+      const out = dirFromLocal(f, [s, 0, 0]);
+      const hits = rayDistances(hip, inner, out);
+      if (!hits.length) continue;
+      const p = v3(inner);
+      const q = p.clone().addScaledVector(v3(out), hits[hits.length - 1] + 3);
+      const len = p.distanceTo(q);
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, len, 3, 1), this.materials.ti);
+      m.name = `si-implant-${side}`;
+      m.position.copy(p).add(q).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v3(out));
+      this.attach(ctx, "sacrum", inner, m);
+    }
   }
 
   // ------------------------------------------------------------ セメント

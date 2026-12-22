@@ -59,6 +59,7 @@ export class SoftTissue {
     if (spec.discs !== false) this.buildDiscs(ctx, boneMaterial);
     if (spec.cord !== false) this.buildCord(ctx);
     for (const h of spec.hernias ?? []) this.buildHernia(ctx, h);
+    for (const m of spec.masses ?? []) this.buildMass(ctx, m);
     if (spec.opll) this.buildOpll(ctx, spec.opll);
     for (const f of spec.flavum ?? []) this.buildFlavum(ctx, f, boneMaterial);
     if (spec.dish) this.buildDish(ctx, spec.dish);
@@ -229,7 +230,7 @@ export class SoftTissue {
     const u = post[1] + info.posteriorHeight / 2 + (h.migration ?? 0);
     const a = post[2] - size * 0.25 + (h.location === "foraminal" || h.location === "extraforaminal" ? 3 : 0);
     const p = fromLocal(f, [lOff, u, a]);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.mat(MATERIALS.hernia()));
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.mat(h.calcified ? MATERIALS.ossification() : MATERIALS.hernia()));
     mesh.name = `hernia-${h.joint}`;
     // 椎骨の座標系の向きで扁平な楕円体にする
     const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(...f.left).multiplyScalar(size * 0.6), new THREE.Vector3(...f.up).multiplyScalar(size * 0.55), new THREE.Vector3(...f.ant).multiplyScalar(size * 0.4));
@@ -241,6 +242,54 @@ export class SoftTissue {
   }
 
   private readonly extra: THREE.Object3D[] = [];
+
+  // ------------------------------------------------------------ 腫瘍・膿瘍
+
+  /** でこぼこした楕円体を椎体に合わせて置く。椎体が潰れていれば (morph) その高さに合わせる。 */
+  private buildMass(ctx: SceneContext, m: NonNullable<SoftTissueSpec["masses"]>[number]): void {
+    const f = ctx.frame(m.bone);
+    if (!f) return;
+    const u = (id: string) => (ctx.atlas.landmarks.has(`${m.bone}_${id}`) ? toLocal(f, ctx.local(`${m.bone}_${id}`))[1] : null);
+    const sup = ((u("sup_ant") ?? f.uSup) + (u("sup_post") ?? f.uSup)) / 2;
+    const inf = ((u("inf_ant") ?? f.uInf) + (u("inf_post") ?? f.uInf)) / 2;
+    const h = sup - inf;
+    const uc = (sup + inf) / 2;
+    const ac = (f.aAnt + f.aPost) / 2;
+    const s = m.side === "R" ? -1 : 1;
+    const k = m.size ?? 1;
+    const put = (c: Vec3, r: Vec3) => {
+      const g = new THREE.SphereGeometry(1, 36, 24);
+      const pos = g.getAttribute("position") as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) {
+        const [x, y, z] = [pos.getX(i), pos.getY(i), pos.getZ(i)];
+        const w = 1 + 0.05 * (Math.sin(3 * x + 2 * y) + Math.sin(3 * z - 2 * x + 1) + Math.sin(4 * y + 2 * z));
+        pos.setXYZ(i, x * w, y * w, z * w);
+      }
+      g.computeVertexNormals();
+      const mesh = new THREE.Mesh(g, this.mat(MATERIALS[m.tissue]()));
+      mesh.name = `${m.tissue}-${m.site}-${m.bone}`;
+      const p = fromLocal(f, c);
+      mesh.matrixAutoUpdate = false;
+      mesh.matrix.makeBasis(new THREE.Vector3(...f.left).multiplyScalar(r[0]), new THREE.Vector3(...f.up).multiplyScalar(r[1]), new THREE.Vector3(...f.ant).multiplyScalar(r[2])).setPosition(...p);
+      ctx.segmentFor(m.bone, p).add(mesh);
+      this.extra.push(mesh);
+    };
+    switch (m.site) {
+      case "body":
+        return put([0, uc, ac - 0.12 * f.depth], [f.halfWidth * 0.72 * k, h * 0.42 * k, f.depth * 0.38 * k]);
+      case "epidural": {
+        const t = m.size ?? 5;
+        return put([0, uc, f.aPost + 1 - t / 2], [f.laminaHalf * 0.85, h * 0.5, t / 2 + 1]);
+      }
+      case "paravertebral":
+        for (const side of m.side ? [s] : [1, -1]) put([side * (f.halfWidth + 3 * k), inf, ac - 2], [7 * k, h * 0.8 * k, f.depth * 0.36 * k]);
+        return;
+      case "disc": {
+        const info = discInfo(ctx.atlas, m.bone);
+        return put([0, inf - (info?.height ?? 6) * 0.3, ac + 1], [f.halfWidth * 0.8 * k, (info?.height ?? 6) * 0.75 * k, f.depth * 0.46 * k]);
+      }
+    }
+  }
 
   // ------------------------------------------------------------ 後縦靱帯骨化 (OPLL)
 
