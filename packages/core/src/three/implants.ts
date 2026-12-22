@@ -811,7 +811,7 @@ export class Implants {
       case "growthPlate":
         return this.addGrowthPlate(ctx, spec.side);
       case "radiusPhysisPin":
-        return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 9, 0.8);
+        return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 7, 0.8);
       case "lateralCondylePin":
         return this.addElbowPin(ctx, spec.side, `lateral_condyle_pin${spec.index}`);
       case "phalanxWire":

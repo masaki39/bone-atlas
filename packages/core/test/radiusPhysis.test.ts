@@ -38,13 +38,22 @@ describe("distal radial physeal fracture", () => {
       const f = limbAxes(atlas, `radius_${s}`)!;
       const at = (i: number, tip = "") => atlas.landmark(`radius_physis_pin${i}${tip}_${s}`).position;
       for (const i of [1, 2]) {
-        expect(toLocal(f, at(i))[1]).toBeLessThan(DISTAL_PHYSIS.level - 5);
+        expect(toLocal(f, at(i))[1]).toBeLessThan(DISTAL_PHYSIS.level - DISTAL_PHYSIS.thickness - 2);
         expect(toLocal(f, at(i, "_tip"))[1]).toBeGreaterThan(DISTAL_PHYSIS.level + 8);
         expect(atlas.landmark(`radius_physis_pin${i}_${s}`).meta!.clearance as number).toBeGreaterThan(1.6);
         const p = at(i).map((v, k) => (v + at(i, "_tip")[k]) / 2) as Local;
         expect(insideMesh(geometry(`radius_${s}`), p)).toBe(true);
       }
-      expect(distance(at(1), at(2))).toBeGreaterThan(3.5);
+      // 骨折の面で 5 mm 以上離れ、途中で交差しない
+      const along = (i: number, t: number) => at(i).map((v, k) => v + (at(i, "_tip")[k] - v) * t) as Local;
+      const steps = Array.from({ length: 41 }, (_, i) => i / 40);
+      const nearest = Math.min(...steps.flatMap((t) => steps.map((u) => distance(along(1, t), along(2, u)))));
+      expect(nearest).toBeGreaterThan(3);
+      const cross = (i: number) => {
+        const [a, b] = [toLocal(f, at(i)), toLocal(f, at(i, "_tip"))];
+        return a[0] + ((b[0] - a[0]) * (DISTAL_PHYSIS.level - a[1])) / (b[1] - a[1]);
+      };
+      expect(cross(2) - cross(1)).toBeGreaterThan(5);
     }
   });
 });

@@ -17159,13 +17159,13 @@
       "name_en": "Distal radial physis pin 1 entry",
       "name_ja": "橈骨遠位骨端線の鋼線 1 の刺入点",
       "position": [
-        -279.36,
-        -1.71,
-        38.79
+        -277.4,
+        2.43,
+        41.12
       ],
       "method": "auto",
       "meta": {
-        "clearance": 2.69
+        "clearance": 4.04
       }
     },
     {
@@ -17174,13 +17174,13 @@
       "name_en": "Distal radial physis pin 1 tip",
       "name_ja": "橈骨遠位骨端線の鋼線 1 の先端",
       "position": [
-        -248.97,
-        34.79,
-        27.31
+        -249.4,
+        20.61,
+        29.05
       ],
       "method": "auto",
       "meta": {
-        "clearance": 2.69
+        "clearance": 4.04
       }
     },
     {
@@ -17189,13 +17189,13 @@
       "name_en": "Distal radial physis pin 2 entry",
       "name_ja": "橈骨遠位骨端線の鋼線 2 の刺入点",
       "position": [
-        -277.8,
-        5.34,
-        40.74
+        -273.82,
+        7.15,
+        31.32
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.36
+        "clearance": 2.15
       }
     },
     {
@@ -17204,13 +17204,13 @@
       "name_en": "Distal radial physis pin 2 tip",
       "name_ja": "橈骨遠位骨端線の鋼線 2 の先端",
       "position": [
-        -248.86,
-        18.69,
-        29.82
+        -256.63,
+        28.76,
+        34.11
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.36
+        "clearance": 2.15
       }
     },
     {
@@ -35084,13 +35084,13 @@
       "name_en": "Distal radial physis pin 1 entry",
       "name_ja": "橈骨遠位骨端線の鋼線 1 の刺入点",
       "position": [
-        278.34,
-        0.2,
-        39.98
+        277.21,
+        2.16,
+        40.84
       ],
       "method": "auto",
       "meta": {
-        "clearance": 2.67
+        "clearance": 4.04
       }
     },
     {
@@ -35099,13 +35099,13 @@
       "name_en": "Distal radial physis pin 1 tip",
       "name_ja": "橈骨遠位骨端線の鋼線 1 の先端",
       "position": [
-        251.39,
-        31.64,
-        24.47
+        249.2,
+        20.25,
+        29.49
       ],
       "method": "auto",
       "meta": {
-        "clearance": 2.67
+        "clearance": 4.04
       }
     },
     {
@@ -35114,13 +35114,13 @@
       "name_en": "Distal radial physis pin 2 entry",
       "name_ja": "橈骨遠位骨端線の鋼線 2 の刺入点",
       "position": [
-        277.78,
-        4.64,
-        40.43
+        273.37,
+        7.45,
+        31.22
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.03
+        "clearance": 1.85
       }
     },
     {
@@ -35129,13 +35129,13 @@
       "name_en": "Distal radial physis pin 2 tip",
       "name_ja": "橈骨遠位骨端線の鋼線 2 の先端",
       "position": [
-        249.11,
-        20.38,
-        29.63
+        255.74,
+        32.97,
+        32.61
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.03
+        "clearance": 1.85
       }
     },
     {

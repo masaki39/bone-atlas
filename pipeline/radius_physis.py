@@ -9,8 +9,9 @@ import numpy as np
 import trimesh
 
 PHYSIS = -36.0  # 成長軟骨の高さ (packages/core/src/fracture.ts の DISTAL_PHYSIS と同じ)
-# 成長軟骨を横切る所の外側の範囲、尺側への傾き (近位の向きから。度)、刺入点の高さの範囲 (2 本を 4 mm 以上離す)
-PINS = (((5.0, 10.0), (14, 34), (-54, -49.5)), ((2.0, 6.5), (34, 54), (-46, -42)))
+# 成長軟骨を横切る所の外側の範囲、尺側への傾き (近位の向きから。度)、刺入点の高さの範囲、横切る所の掌側の範囲。
+# 茎状突起の先から入れるほうを寝かせ、2 本が交差せず、骨折の面で広く離れるようにする。皮膚の外でも触れないよう、1 本目は掌側、2 本目は背側に寄せる
+PINS = (((0.0, 5.0), (30, 46), (-54, -47), (4, 9)), ((7.0, 11.0), (14, 30), (-46, -40), (-2, 2)))
 
 
 def add_radius_physis(lm, mesh: trimesh.Trimesh, side: str) -> None:
@@ -24,10 +25,10 @@ def add_radius_physis(lm, mesh: trimesh.Trimesh, side: str) -> None:
     frame = np.array([left, up, ant])
     local = trimesh.Trimesh((mesh.vertices - o) @ frame.T, mesh.faces if side == "L" else mesh.faces[:, ::-1], process=False)
     query = trimesh.proximity.ProximityQuery(local)
-    for i, ((lo, hi), (a0, a1), (low, high)) in enumerate(PINS, 1):
+    for i, ((lo, hi), (a0, a1), (low, high), (z0, z1)) in enumerate(PINS, 1):
         cands = []
         for x in np.arange(lo, hi + 0.1, 1.0):
-            for z in np.arange(-1, 10, 1.5):
+            for z in np.arange(z0, z1 + 0.1, 1.0):
                 for lean in np.radians(np.arange(a0, a1 + 1, 4)):
                     for tilt in np.radians(np.arange(-16, 17, 4)):
                         d = np.array([-np.sin(lean), np.cos(lean), np.sin(tilt)])
