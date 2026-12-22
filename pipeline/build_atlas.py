@@ -45,6 +45,7 @@ import lisfranc  # noqa: E402
 import talus  # noqa: E402
 import achilles  # noqa: E402
 import acl  # noqa: E402
+import labrum  # noqa: E402
 import popliteal  # noqa: E402
 import ankle_ligaments  # noqa: E402
 import patellar_tendon  # noqa: E402
@@ -331,6 +332,7 @@ def main() -> None:
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
+        labrum.add_labrum(lm, meshes[f"scapula_{s}"], s)
         cuff.add_cuff(lm, meshes[f"scapula_{s}"], meshes[f"humerus_{s}"], s)
         long_head.add_long_head(lm, meshes[f"scapula_{s}"], meshes[f"humerus_{s}"], s)
         scapula.add_coracoclavicular(lm, meshes[f"clavicle_{s}"], meshes[f"scapula_{s}"], s)

@@ -26,6 +26,8 @@ const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L"
 const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
 /** 関節窩を正面に見る (側面像で、体を回して関節窩を手前に向ける) */
 const EN_FACE_FOCUS = ["glenoid_superior_L", "glenoid_inferior_L", "acromion_inferior_L", "latarjet_screw1_L"];
+const LABRUM_FOCUS = ["labrum1_L", "labrum9_L", "labrum19_L", "labrum28_L", "latarjet_screw2_L"];
+const labrumTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", torn: true }] };
 const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
 /** 腱板: 鎖骨を隠し、肩甲骨を透かして、肩峰の下の腱を見せる */
@@ -261,6 +263,87 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
       assumptions: ["The position of the head (subcoracoid: forward, medial and down) and of the arm (30° abduction, 40° external rotation) are chosen for illustration", "The site and depth of the dent (about 8 mm) are set to where the front rim of the glenoid meets the head in the dislocated position", "The labrum, capsule and rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "bankart-lesion",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "バンカート損傷 (関節唇の剥離、左)",
+    name_en: "Bankart lesion (labral detachment, left)",
+    summary: "肩が前へ外れたときに、関節窩の縁を囲む関節唇の前下方が、骨から剥がれる。関節窩を外側から見た図で、上腕骨は外してある (左が体の前)。",
+    points: [
+      "関節唇は関節窩の縁を囲む輪で、浅い受け皿を深くして骨頭を外れにくくする。前下方には、腕を開いたときに骨頭を前から支える靱帯が付く",
+      "前へ外れた骨頭に押されて、関節唇が靱帯ごと剥がれる。はじめての脱臼でも約 6 割に見られる",
+      "剥がれたままだと受け皿の前が低く、靱帯もゆるむので、同じ向きに外れやすくなる",
+      "腕を開いて外へひねると、外れそうな不安感が出る。MRI (関節に造影剤を入れることもある) で剥がれを、CT で関節窩の骨の欠けを調べる",
+    ],
+    groups: GROUPS,
+    focus: LABRUM_FOCUS,
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L" }] },
+    after: labrumTorn,
+    beforeLabel: "正常",
+    afterLabel: "剥離",
+    assumptions: ["関節唇の幅と高さ、剥がれる範囲 (前から下) と動く量", "関節唇が付く縁の線は、このモデルの骨の形から決めた", "靱帯・関節包・上腕二頭筋の腱は描いていない"],
+    en: {
+      name: "Bankart lesion (labral detachment, left)",
+      summary: "When the shoulder dislocates forward, the lower front part of the labrum, the ring around the socket, comes off the bone. The socket is seen from the outer side with the humerus removed (the front of the body is on the left).",
+      points: [
+        "The labrum is a ring around the rim that deepens the shallow socket and helps keep the head in. At its lower front it carries the ligament that supports the head when the arm is raised to the side",
+        "The head pushes the labrum off together with the ligament as it dislocates. It is found in about 60% even after a first dislocation",
+        "Left detached, the front of the socket is lower and the ligament is slack, so the shoulder tends to dislocate the same way again",
+        "Raising the arm to the side and turning it outward gives a feeling that it will slip out. MRI (sometimes with contrast in the joint) shows the detachment, and CT shows bone loss of the socket",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Detached",
+      assumptions: ["The width and height of the labrum, and the extent (front to bottom) and amount of the detachment", "The line of the rim was taken from the bone of this model", "The ligaments, capsule and biceps tendon are not drawn"],
+    },
+  },
+  {
+    id: "bankart-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "鏡視下バンカート修復術 (左)",
+    name_en: "Arthroscopic Bankart repair (left)",
+    summary: "剥がれた関節唇を関節窩の縁へ引き上げ、縁に打ったアンカーの糸で留める。関節窩を外側から見た図で、上腕骨は外してある (左が体の前)。",
+    points: [
+      "関節唇を骨からはがして動くようにし、縁の骨を少し削って付きやすくしてから、下から順に留める",
+      "アンカーは首の側ではなく関節窩の面の、縁から 3 mm ほど内側に打つ。関節唇が縁の上に盛り上がり、受け皿の深さが戻る。いちばん下は右肩でいう 5 時半の向き",
+      "アンカーは 3 本以上を勧める報告が多い",
+      "10 年以上みた報告では、3 本以上で留めても 20.9% が再び不安定になった。20 歳未満では 36.4%、40 歳以上では 8.8%",
+      "関節窩の骨が大きく欠けていると、縫うだけでは再発しやすい (16% 以上を境とする報告がある)。骨を移す手術 (Latarjet 法など) を考える",
+    ],
+    groups: GROUPS,
+    focus: LABRUM_FOCUS,
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: labrumTorn,
+    after: { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L" }], implants: [{ kind: "labrumAnchors", side: "L" }, { kind: "labrumSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["関節窩の縁に、アンカーを 3 本打つ", "糸を関節唇に回し、縁へ引き上げて結ぶ"],
+    beforeLabel: "剥離",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの太さ (3 mm)・長さ・高さ・向き。図では縁から 2.5 mm 内側に打った", "実際は 1 本打つごとに糸を結ぶことが多い。図ではまとめて示した", "関節唇の幅と高さ、剥がれる範囲と動く量", "靱帯と関節包は描いていない (実際は一緒に縫い縮める)"],
+    en: {
+      name: "Arthroscopic Bankart repair (left)",
+      summary: "The detached labrum is brought back up to the rim of the socket and held by sutures from anchors in the rim. The socket is seen from the outer side with the humerus removed (the front of the body is on the left).",
+      points: [
+        "The labrum is freed from the bone, the rim is lightly roughened so that it heals, and it is fixed from the bottom upward",
+        "The anchors go into the face of the socket about 3 mm inside the edge, not on the neck. This piles the labrum up on the rim and restores the depth of the socket. The lowest one is at about 5:30 in terms of a right shoulder",
+        "Three or more anchors are recommended in most reports",
+        "In a study with at least 10 years of follow-up, 20.9% became unstable again even with three or more anchors: 36.4% of those under 20 and 8.8% of those aged 40 or over",
+        "With large bone loss of the socket, repair alone tends to fail (one review puts the limit at 16%). A bone transfer such as the Latarjet procedure is considered",
+      ],
+      steps: ["Place three anchors in the rim of the socket", "Pass the sutures around the labrum, pull it up to the rim and tie"],
+      beforeLabel: "Detached",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness (3 mm), length, level and direction of the anchors. They are drawn 2.5 mm inside the edge", "In practice each anchor is usually tied before the next is placed. They are shown together here", "The width and height of the labrum, and the extent and amount of the detachment", "The ligaments and capsule are not drawn (they are tightened together with the labrum)"],
     },
   },
   {

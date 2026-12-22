@@ -149,6 +149,7 @@
 - New scenarios `trigger-finger` and `trigger-finger-release` (`swollen` and `released` on the `fingerFlexor` joint ligament).
 - New scenarios `proximal-phalanx-fracture` and `proximal-phalanx-pinning` (`proximalPhalanxFracture`, implant `phalanxWire`).
 - New scenarios `knee-dislocation` and `knee-spanning-fixator` (`anteriorKneeDislocation`, `jointLigaments` kind `poplitealArtery`, implants `kneeFixatorPins` and `kneeFixatorBars`).
+- New scenarios `bankart-lesion` and `bankart-repair` (`jointLigaments` kind `labrum`, implants `labrumAnchors` and `labrumSutures`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0
