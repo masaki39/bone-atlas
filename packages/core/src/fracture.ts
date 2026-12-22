@@ -196,6 +196,24 @@ export const hipResection = (side: Side, { head, shaft }: { head?: Local; shaft?
   fragments: [{ planes: NECK_OSTEOTOMY, shift: head, removed: true }, { planes: [], shift: shaft }],
 });
 
+// ------------------------------------------------------------ 下腿
+
+/** 脛骨 (遠位 1/3 寄りの斜骨折) と腓骨の骨折の面。腓骨はすこし高い所で折れる */
+const TIBIAL_SHAFT: CutPlane = { n: [0.6, 0.78, 0.18], k: -179 };
+const FIBULAR_SHAFT: CutPlane = { n: [-0.3, 0.95, 0], k: -205 };
+
+/**
+ * 下腿骨幹部骨折 (脛骨と腓骨)。遠位の骨片は足といっしょに動く。
+ * valgus・external: 遠位の外反・外旋 (度)、shortening: 上方への転位、lateral・posterior: 外側・後方への転位 (mm)。
+ */
+export function tibialShaftFracture(side: Side, m: { valgus?: number; external?: number; shortening?: number; lateral?: number; posterior?: number } = {}): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], pivot: [4, -230, 5], rotate: [0, m.external ?? 0, m.valgus ?? 0], shift: [m.lateral ?? 0, m.shortening ?? 0, -(m.posterior ?? 0)] };
+  return [
+    { bone: `tibia_${side}`, fragments: [{ planes: [TIBIAL_SHAFT] }, distal] },
+    { bone: `fibula_${side}`, fragments: [{ planes: [FIBULAR_SHAFT] }, distal] },
+  ];
+}
+
 // ------------------------------------------------------------ 脛骨近位部
 
 /** 高位脛骨骨切りの線: 内側の関節面の 35 mm 下から、腓骨頭の先端の高さの近くへ。外側の皮質の手前が支点 (hinge) */
