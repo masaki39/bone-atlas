@@ -50,6 +50,7 @@
 | 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) |
 | スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) |
 | S1 椎弓根スクリュー | 内側 23–35°、長さ 37–51 mm (図の軌道) | **図を修正** (40° を超えていたのを 34°・41 mm に。全文) | [PMC6286901](https://pmc.ncbi.nlm.nih.gov/articles/PMC6286901), [PMC10476810](https://pmc.ncbi.nlm.nih.gov/articles/PMC10476810) |
+| 腸骨スクリュー (内側から) | 上後腸骨棘の内側・尾側から入れ、ヘッドを腸骨の後縁より沈める | おおむね一致 (全文。報告は 1.5 cm 尾側・1.0 cm 内側で、ヘッドの突出は 0.6%。図は 12 mm 尾側・4 mm 内側で、深さは作者の指摘 #95 に合わせて仙骨に当たるまで。高さは推定) | [PMC13046568](https://pmc.ncbi.nlm.nih.gov/articles/PMC13046568) |
 | S2AI スクリュー | S1・S2 の後仙骨孔の間から外側 40° ほど、坐骨切痕のすぐ上を通る。腸骨スクリューより出っ張りにくい | 一致 (全文。日本人の計測では外側 47°、長さ 103–108 mm。図の軌道は外側 43°・85 mm) | [PMC10477215](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477215), [PMC9747211](https://pmc.ncbi.nlm.nih.gov/articles/PMC9747211) |
 | 胸椎・頸椎の椎弓根の水平面での角度 | T1 34°、T3 20°、T5 16°、T8 14°、T10 12°、T12 9°。C3–C6 約 45°、C7 33° (図の軌道) | おおむね一致 (全文。図は T1 38°、T5 20°、T10 18°、C3–C6 39–48°、C7 30°) | [PMC8119906](https://pmc.ncbi.nlm.nih.gov/articles/PMC8119906), [PMC7246229](https://pmc.ncbi.nlm.nih.gov/articles/PMC7246229) |
 | 大腿骨の頸体角 | 約 127° (計測の目安) | 一致 (全文。CT で 127.3 ± 5.4°。このモデルは 130°) | [PMC9464406](https://pmc.ncbi.nlm.nih.gov/articles/PMC9464406) |

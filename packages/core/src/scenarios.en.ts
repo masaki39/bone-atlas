@@ -338,7 +338,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   pso: t(
     "Pedicle subtraction osteotomy (PSO, L3)",
     "The posterior elements, pedicles and a wedge of the body are removed and closed about the anterior cortex, creating about 30° of lordosis at one level.",
-    ["Closing wedge about the anterior cortex (the front is not lengthened)", "Long fusion from T10 to the pelvis (the iliac screws enter where the ilium is most prominent posteriorly)", "Watch for bleeding and neurological deficit"],
+    ["Closing wedge about the anterior cortex (the front is not lengthened)", "Long fusion from T10 to the pelvis (the iliac screws enter from the medial side of the ilium, at the level where it is most prominent posteriorly)", "Watch for bleeding and neurological deficit"],
     "Flatback",
     "After PSO",
     [STEP_ASSUMPTION_EN],
@@ -347,7 +347,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "asd-long-fusion": t(
     "ASD correction with LLIF and posterior fusion",
     "Lateral cages at several levels first restore disc height and lordosis; posterior fixation from the thoracic spine to the pelvis then holds the correction.",
-    ["Lordosis from the front, fixation from the back (staged surgery)", "Beware proximal junctional kyphosis (PJK) above the upper instrumented vertebra", "Pelvic fixation with iliac or S2AI screws"],
+    ["Lordosis from the front, fixation from the back (staged surgery)", "Beware proximal junctional kyphosis (PJK) above the upper instrumented vertebra", "Pelvic fixation with iliac or S2AI screws. Iliac screws enter from the medial side, with the head sunk to the level of the sacrum so that it is not prominent"],
     "Flatback",
     "After correction",
     [STEP_ASSUMPTION_EN],

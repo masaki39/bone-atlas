@@ -14237,13 +14237,13 @@
       "name_en": "Iliac screw entry, L",
       "name_ja": "腸骨スクリュー刺入点(左)",
       "position": [
-        39.83,
-        96.75,
-        -74.31
+        41.56,
+        85.19,
+        -53.1
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.77
+        "clearance": 4.38
       }
     },
     {
@@ -14252,9 +14252,9 @@
       "name_en": "Iliac screw tip, L",
       "name_ja": "腸骨スクリュー先端(左)",
       "position": [
-        84.75,
-        66.6,
-        -8.75
+        101.3,
+        63.83,
+        3.46
       ],
       "method": "auto"
     },
@@ -14264,13 +14264,13 @@
       "name_en": "Iliac screw entry, R",
       "name_ja": "腸骨スクリュー刺入点(右)",
       "position": [
-        -39.48,
-        96.13,
-        -73.31
+        -41.49,
+        85.09,
+        -53.29
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.79
+        "clearance": 4.41
       }
     },
     {
@@ -14279,9 +14279,9 @@
       "name_en": "Iliac screw tip, R",
       "name_ja": "腸骨スクリュー先端(右)",
       "position": [
-        -85.44,
-        66.8,
-        -8.09
+        -101.62,
+        64.6,
+        3.18
       ],
       "method": "auto"
     }

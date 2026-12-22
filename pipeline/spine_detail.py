@@ -13,6 +13,7 @@ import trimesh
 from shapely.geometry import LineString, Point, Polygon
 
 from bones import VERTEBRA_IDS
+from iliac import trajectories
 from screws import solve
 
 if TYPE_CHECKING:
@@ -296,7 +297,6 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         normal = -normal
     s1: tuple[dict, dict] = ({}, {})
     s2ai: tuple[dict, dict] = ({}, {})
-    iliac: tuple[dict, dict] = ({}, {})
     for side, sgn in SIDES.items():
         # S1 椎弓根スクリュー: 岬角の少し後下方へ、内側に 32° 傾けて刺入 (報告は 23–35°・長さ 37–51 mm)
         tip = ant - along * 8 - normal * 6.5 + np.array([sgn * 6.5, 0, 0])
@@ -314,9 +314,6 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         if sel.sum():
             entry = v[sel][np.argmin(v[sel][:, 2])]
             s2ai[0][side], s2ai[1][side] = entry, entry + _unit(aiis - entry) * 85
-        # 腸骨スクリュー: 腸骨が最も後ろに出る高さ (上後腸骨棘) から下前腸骨棘へ
-        entry = psis + np.array([-sgn, -3, 1])
-        iliac[0][side], iliac[1][side] = entry, entry + _unit(aiis - entry) * 85
     hips = {s: f"hip_{s}" for s in SIDES}
     jobs: dict[str, tuple[tuple, dict]] = {}
     if len(s1[0]) == 2:
@@ -325,11 +322,13 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     if len(s2ai[0]) == 2:
         # gap: 仙腸関節のすきまを越える
         jobs["S2AI"] = (({s: [sac, meshes[hips[s]]] for s in SIDES}, *s2ai, 4.0), {"reach": (5, 14), "share": 0.95, "length": 85, "gap": 5})
-    if len(iliac[0]) == 2:
-        jobs["iliac"] = (({s: [meshes[hips[s]]] for s in SIDES}, *iliac, 4.0), {"reach": (6, 16), "share": 0.95, "length": 85})
     sacrum = {s: "sacrum" for s in SIDES}
     names = {"S1": (sacrum, "S1 pedicle", "S1", sacrum), "S2AI": (hips, "S2-alar-iliac", "S2AI", sacrum), "iliac": (hips, "Iliac", "腸骨", hips)}
-    for key, found in solve(jobs).items():
+    solved = solve(jobs)
+    spines = {n: {s: lm.get(f"{n}_{s}") for s in SIDES} for n in ("PSIS", "AIIS")}
+    if all(p is not None for ends in spines.values() for p in ends.values()):
+        solved["iliac"] = trajectories(sac, {s: meshes[hips[s]] for s in SIDES}, spines["PSIS"], spines["AIIS"])
+    for key, found in solved.items():
         tip_bone, en, ja, entry_bone = names[key]
         add_screws(lm, key, tip_bone, en, ja, found, entry_bone)
 
