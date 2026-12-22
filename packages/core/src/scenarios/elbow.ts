@@ -1,4 +1,4 @@
-import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture } from "../fracture";
+import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -34,6 +34,14 @@ const RADIAL_FOCUS = ["radial_head_center_L", "radial_neck_axis_L", "humeral_epi
 const RADIAL: SceneSpec = { soft: none, heading: 112 };
 const radialBroken: SceneSpec = { ...RADIAL, fractures: [radialHeadFracture("L", { drop: 3 })] };
 const radialShattered: SceneSpec = { ...RADIAL, fractures: [comminutedRadialHead("L")] };
+
+/** 小児の上腕骨顆上骨折 (左)。骨は成人のモデル。骨折は外側から、鋼線は前から見る */
+const SUPRA: SceneSpec = { soft: none, overlays: ["humeralLineL"] };
+const SUPRA_FOCUS = ["olecranon_tip_L", "humeral_front2_L", "dh_lateral_plate7_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band10_L"];
+const supracondylar: SceneSpec = { ...SUPRA, fractures: supracondylarFracture("L", { back: 14, medial: 6, up: 7, extend: 18 }) };
+const SUPRA_PINS: SceneSpec["implants"] = ([1, 3, 2] as const).map((index) => ({ kind: "supracondylarPin", side: "L", index }));
+const CHILD = "モデルは成人の骨。子どもの骨より大きく、成長軟骨と骨化の途中の小頭は表していない";
+const CHILD_EN = "The model is an adult bone. It is larger than a child's and does not show the growth plates or the partly ossified capitellum";
 
 /** 肘部管 (左)。内側の斜め後ろから見る */
 const CUBITAL: SceneSpec = { soft: none, heading: -118 };
@@ -186,6 +194,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The olecranon is drawn with a flat cut (a V-shaped cut is common in practice). The triceps and the ulnar nerve are not drawn", "The shape and length of the plates, and the number and position of the screws (3.5 mm), are chosen to fit this model"],
+    },
+  },
+  {
+    id: "supracondylar-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "小児の上腕骨顆上骨折 (左、伸展型)",
+    name_en: "Supracondylar humerus fracture in a child (left, extension type)",
+    summary: "肘を伸ばして手をつき、上腕骨が肘のすぐ上で折れて、先の骨片が前腕ごと後ろへずれる。青い線は上腕骨の前面に沿った線で、正常なら小頭 (黄色の輪) を通る。左肘を外側から見た図で、画面の左が前。",
+    points: [
+      "小児の肘の骨折でもっとも多い。受傷時の年齢の中央値は 6 歳で、97〜99% は伸展型",
+      "側面像では、上腕骨の前面の線が小頭のまん中 1/3 を通るかを見る。伸展型では線が小頭の前へ外れる",
+      "ずれのないもの (I 型)、後ろの骨膜がつながっているもの (II 型)、骨の接触がないもの (III 型) に分ける (Gartland 分類)。図は III 型",
+      "ずれた骨折の 10〜20% に血流の異常がある。脈と手の血色を、治療の前後で必ず確かめる",
+      "神経では前骨間神経の損傷がもっとも多い。親指と人差し指で丸 (OK サイン) を作れるかを見る",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: SUPRA_FOCUS,
+    view: "left",
+    measures: [],
+    before: SUPRA,
+    after: supracondylar,
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: [CHILD, "骨折線の高さと傾き", "骨片の動き (後ろへ 14 mm、内側へ 6 mm、上へ 7 mm、後ろへ 18° 倒れる)", "筋・神経・血管は描いていない"],
+    en: {
+      name: "Supracondylar humerus fracture in a child (left, extension type)",
+      summary: "A fall on the outstretched hand breaks the humerus just above the elbow, and the lower fragment moves backward with the forearm. The blue line follows the front of the humerus and normally passes through the capitellum (yellow ring). The left elbow is seen from the outer side, with the front on the left.",
+      points: [
+        "The most common elbow fracture in children. The median age is 6 years, and 97–99% are of the extension type",
+        "On the lateral view, check that the line along the front of the humerus crosses the middle third of the capitellum. In an extension fracture it passes in front",
+        "Gartland's types: I is not displaced, II is displaced but hinged on intact posterior periosteum, and III has no cortical contact. Type III is shown",
+        "Blood flow is altered in 10–20% of displaced fractures. The pulse and the color of the hand are checked before and after treatment",
+        "The anterior interosseous nerve is injured most often. Ask the child to make an OK sign with the thumb and index finger",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: [CHILD_EN, "The level and slope of the fracture line", "The displacement (14 mm backward, 6 mm medially, 7 mm up, tilted back 18°)", "The muscles, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "supracondylar-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "小児の上腕骨顆上骨折の経皮ピン固定 (左)",
+    name_en: "Percutaneous pinning of a supracondylar fracture in a child (left)",
+    summary: "骨折を切らずに引いて戻し、肘の外側の皮膚から細い鋼線を入れて留める。左肘を前から見た図。",
+    points: [
+      "ずれた骨折の標準的な治療。引いて長さと左右のずれを戻し、肘を曲げて後ろへの倒れを直す。戻らないとき、血管や神経がはさまったときは切開する",
+      "太さ 1.8 mm の鋼線を、外側から扇形に 2 本入れる。まだ動くときは 3 本目を足す",
+      "鋼線どうしを骨折部で広く離し、外側の柱と内側の柱の両方にかける。骨折の上下とも、骨に十分にかかるようにする",
+      "内側から入れて交差させる方法もあるが、尺骨神経の損傷は 3.4% で、外側からだけの 0.7% より多い",
+      "内側へ傾いたまま治ると内反肘が残る。4 歳を過ぎると、成長で直る力は限られる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: SUPRA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...supracondylar, overlays: [] },
+    after: { soft: none, ghost: ["humerus_L"], implants: SUPRA_PINS },
+    steps: (_, after) => [{ soft: none }, { ...after, implants: SUPRA_PINS!.slice(0, 2) }],
+    stepLabels: ["引いてずれを戻し、肘を曲げて後ろへの倒れを直す", "外側から、外側の柱と内側の柱へ 1 本ずつ鋼線を入れる", "動きが残るときは、3 本目を足す"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD, "鋼線の刺入点と向き、皮膚の外へ出す長さ", "手術は肘を深く曲げて行うが、図は伸ばしたまま"],
+    en: {
+      name: "Percutaneous pinning of a supracondylar fracture in a child (left)",
+      summary: "The fracture is pulled back into place without opening it and held with thin wires passed through the skin on the outer side of the elbow. The left elbow is seen from the front.",
+      points: [
+        "The standard treatment for displaced fractures. Traction restores length and side-to-side alignment, and bending the elbow corrects the backward tilt. The fracture is opened if it cannot be reduced or if a vessel or nerve is trapped",
+        "Two 1.8 mm wires are spread out from the outer side. A third is added if the fracture still moves",
+        "The wires are kept far apart where they cross the fracture and engage both the lateral and medial columns, with enough bone held above and below",
+        "A wire can also be crossed from the inner side, but ulnar nerve injury is then more frequent: 3.4% versus 0.7% with lateral wires alone",
+        "Healing with an inward tilt leaves cubitus varus. After the age of 4, growth corrects little",
+      ],
+      steps: ["Restore length and alignment with traction, then bend the elbow to correct the backward tilt", "From the outer side, pass one wire into the lateral column and one into the medial column", "Add a third wire if the fracture still moves"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The entry points and directions of the wires and the length left outside the skin", "The operation is done with the elbow bent; it is drawn straight here"],
     },
   },
   {
