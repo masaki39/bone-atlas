@@ -62,3 +62,31 @@ export function distanceToSurface(g: BoneGeometry, p: Vec3): number {
   }
   return best;
 }
+
+/** 点が閉じた骨メッシュの内側か (+X 方向の半直線と三角形の交差数の偶奇)。 */
+export function insideMesh(g: BoneGeometry, p: Vec3): boolean {
+  const P = g.positions;
+  const I = g.index;
+  let n = 0;
+  // 三角形の辺に当たらないよう、少し斜めの向き
+  const d = [1, 1e-3, 2e-3];
+  for (let i = 0; i < I.length; i += 3) {
+    const a = [P[I[i] * 3], P[I[i] * 3 + 1], P[I[i] * 3 + 2]];
+    const b = [P[I[i + 1] * 3], P[I[i + 1] * 3 + 1], P[I[i + 1] * 3 + 2]];
+    const c = [P[I[i + 2] * 3], P[I[i + 2] * 3 + 1], P[I[i + 2] * 3 + 2]];
+    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]];
+    const det = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+    if (Math.abs(det) < 1e-12) continue;
+    const f = 1 / det;
+    const s = [p[0] - a[0], p[1] - a[1], p[2] - a[2]];
+    const u = f * (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]);
+    if (u < 0 || u > 1) continue;
+    const q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]];
+    const v = f * (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]);
+    if (v < 0 || u + v > 1) continue;
+    if (f * (e2[0] * q[0] + e2[1] * q[1] + e2[2] * q[2]) > 0) n++;
+  }
+  return n % 2 === 1;
+}

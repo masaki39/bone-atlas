@@ -5,6 +5,7 @@ export * from "./anatomy";
 export * from "./pose";
 export * from "./scene";
 export * from "./deform";
+export * from "./discfit";
 export { Atlas, createAtlas, DEFAULT_ASSET_URL, loadAtlas } from "./atlas";
 export type { InlineModels, LoadAtlasOptions } from "./atlas";
 export * from "./i18n";

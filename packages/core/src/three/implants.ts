@@ -1,10 +1,10 @@
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
+import { boneClearance, discGap, discImplantParts, HEX_FACES, type DiscClearance } from "../discfit";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
@@ -112,7 +112,31 @@ function discSpace(ctx: SceneContext, joint: string) {
     postHeight: up.distanceTo(lp),
     up: top.clone().sub(bottom).normalize(),
     depth: la.distanceTo(lp),
+    /** 終板に沿った椎間の形 (ケージ・人工椎間板の配置用) */
+    gap: discGap([ua.x, ua.y, ua.z], [up.x, up.y, up.z], [la.x, la.y, la.z], [lp.x, lp.y, lp.z], f.left),
   };
+}
+
+/**
+ * 上下の椎骨の実際の面 (下位椎の座標系 = ds.gap と同じ) から椎間の空きを引く。骨の三角形がなければ undefined。
+ */
+function discClearance(ctx: SceneContext, joint: string, ds: NonNullable<ReturnType<typeof discSpace>>): DiscClearance | undefined {
+  const lowerG = ctx.geometry?.(ds.lower);
+  const upperG = ctx.geometry?.(joint);
+  if (!lowerG || !upperG) return undefined;
+  const upperSeg = ctx.segmentFor(joint, ctx.local(`${joint}_inf_ant`));
+  ds.seg.updateWorldMatrix(true, false);
+  upperSeg.updateWorldMatrix(true, false);
+  const m = ds.seg.matrixWorld.clone().invert().multiply(upperSeg.matrixWorld);
+  const P = new Float32Array(upperG.positions.length);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < P.length; i += 3) {
+    v.set(upperG.positions[i], upperG.positions[i + 1], upperG.positions[i + 2]).applyMatrix4(m);
+    P[i] = v.x;
+    P[i + 1] = v.y;
+    P[i + 2] = v.z;
+  }
+  return boneClearance(ds.gap, lowerG, { positions: P, index: upperG.index });
 }
 
 /** インプラント・進入路の矢印をまとめて作る。 */
@@ -247,61 +271,32 @@ export class Implants {
   private addCage(ctx: SceneContext, spec: Extract<ImplantSpec, { kind: "cage" }>): void {
     const ds = discSpace(ctx, spec.joint);
     if (!ds) return;
-    const { f, center } = ds;
-    const h = Math.max(ds.height, 6);
-    const W = f.halfWidth * 2;
-    const s = spec.side === "R" ? -1 : 1;
-    const up = ds.up;
-    const ant = v3(f.ant).sub(up.clone().multiplyScalar(v3(f.ant).dot(up))).normalize();
-    const lft = new THREE.Vector3().crossVectors(up, ant);
-    const place = (mesh: THREE.Mesh, offset: Local, yaw = 0) => {
-      const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(lft, up, ant));
-      q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
-      mesh.quaternion.copy(q);
-      mesh.position.copy(center).addScaledVector(lft, offset[0]).addScaledVector(up, offset[1]).addScaledVector(ant, offset[2]);
+    // 上下の終板のあいだに収める (下面は下位終板、上面は上位終板に沿う)
+    const g = ds.gap;
+    const basis = new THREE.Matrix4().makeBasis(v3(g.left), v3(g.up), v3(g.ant)).setPosition(v3(g.origin));
+    const mat = spec.type === "TDR" ? this.materials.ti : this.materials.peek;
+    for (const part of discImplantParts(spec.type, g, ds.f.halfWidth, spec.side, discClearance(ctx, spec.joint, ds))) {
+      let mesh: THREE.Mesh;
+      if (part.kind === "core") {
+        mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.materials.cement);
+        mesh.scale.set(...part.radii);
+        mesh.position.set(...part.center);
+        // 上下の終板のなす角の半分だけ傾ける (前が上がるとき +)
+        mesh.rotation.x = part.tilt;
+        mesh.updateMatrix();
+        mesh.applyMatrix4(basis);
+      } else {
+        const pos: number[] = [];
+        for (const f of HEX_FACES) for (const i of f) pos.push(...part.corners[i]);
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        geom.applyMatrix4(basis);
+        geom.computeVertexNormals();
+        mesh = new THREE.Mesh(geom, mat);
+      }
       mesh.name = `cage-${spec.type}-${spec.joint}`;
       ds.seg.add(mesh);
       this.attached.push(mesh);
-    };
-    const box = (w: number, d: number, r = 1.2) => new THREE.Mesh(new RoundedBoxGeometry(w, h * 0.96, d, 2, r), this.materials.peek);
-    switch (spec.type) {
-      case "PLIF":
-        place(box(10, Math.min(26, ds.depth * 0.75)), [9, 0, -1]);
-        place(box(10, Math.min(26, ds.depth * 0.75)), [-9, 0, -1]);
-        break;
-      case "TLIF":
-        place(box(11, Math.min(32, ds.depth * 0.9), 2.5), [0, 0, 2], s * THREE.MathUtils.degToRad(50));
-        break;
-      case "LLIF":
-      case "OLIF":
-        place(box(W * 0.9, Math.min(20, ds.depth * 0.55)), [0, 0, 1]);
-        break;
-      case "ALIF": {
-        const lord = spec.lordosis ?? 12;
-        const w = W * 0.75;
-        const d = ds.depth * 0.78;
-        const hp = Math.max(ds.postHeight, 6);
-        const ha = Math.max(ds.antHeight, hp + d * Math.tan(THREE.MathUtils.degToRad(lord)) * 0.5);
-        place(new THREE.Mesh(wedgeGeometry(w, d, ha, hp), this.materials.peek), [0, 0, 0.5]);
-        break;
-      }
-      case "ACDF":
-        place(box(Math.min(15, W * 0.7), Math.min(13, ds.depth * 0.8), 1), [0, 0, 0.5]);
-        break;
-      case "TDR": {
-        const w = Math.min(16, W * 0.75);
-        const d = Math.min(14, ds.depth * 0.85);
-        const plate = (y: number) => {
-          const m = new THREE.Mesh(new RoundedBoxGeometry(w, 1.6, d, 2, 0.6), this.materials.ti);
-          place(m, [0, y, 0.5]);
-        };
-        plate(h / 2 - 0.8);
-        plate(-h / 2 + 0.8);
-        const core = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.materials.cement);
-        core.scale.set(w * 0.35, Math.max(1, h / 2 - 1.6), d * 0.35);
-        place(core, [0, 0, 0.5]);
-        break;
-      }
     }
   }
 
@@ -448,22 +443,3 @@ function mid(a: Vec3, b: Vec3): Vec3 {
   return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 }
 
-/** 前方が高い楔形の箱 (ALIF ケージ)。 */
-function wedgeGeometry(w: number, d: number, hAnt: number, hPost: number): THREE.BufferGeometry {
-  const x = w / 2;
-  const z = d / 2;
-  const v = [
-    [-x, -hPost / 2, -z], [x, -hPost / 2, -z], [x, hPost / 2, -z], [-x, hPost / 2, -z],
-    [-x, -hAnt / 2, z], [x, -hAnt / 2, z], [x, hAnt / 2, z], [-x, hAnt / 2, z],
-  ];
-  const faces = [
-    [0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4],
-    [3, 7, 6], [3, 6, 2], [1, 2, 6], [1, 6, 5], [0, 4, 7], [0, 7, 3],
-  ];
-  const pos: number[] = [];
-  for (const f of faces) for (const i of f) pos.push(...v[i]);
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
-  return g;
-}
