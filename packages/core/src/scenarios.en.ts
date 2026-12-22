@@ -67,7 +67,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "isthmic-spondylolisthesis": t(
     "Isthmic spondylolisthesis (L5)",
     "The pars interarticularis is broken, and only the L5 body slips forward. The loose lamina (Gill fragment) stays behind.",
-    ["The defect is a narrow cleft (red), not missing bone; the lamina is detached but keeps its shape", "The canal widens because the lamina stays; the root is compressed in the foramen", "A high PI is a risk factor for slip"],
+    ["The defect is a narrow cleft (red), not missing bone; the lamina is detached but keeps its shape", "The canal widens because the lamina stays; the root is compressed in the foramen", "The defect is most common at L5 (71–95%)", "PI tends to be high, and the slip tends to be larger when PI is higher"],
     "Pars defect",
     "Slip",
     [ROOT_ASSUMPTION_EN],
@@ -459,7 +459,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-posterior-fusion": t(
     "Posterior cervical laminectomy and fusion",
     "The C3–C6 laminae are removed and the spine is fixed with pedicle screws at C2 and C7 and lateral mass screws (Magerl) at C3–C6.",
-    ["Lateral mass screws (Magerl) aim about 25° laterally, and cranially in parallel with the facet joint", "For myelopathy with kyphosis or instability", "Check the course of the vertebral artery on CT"],
+    ["Lateral mass screws (Magerl) aim about 25° laterally, and cranially in parallel with the facet joint", "Preferred to laminoplasty for multilevel myelopathy with kyphosis or instability. For a fixed, marked kyphosis consider anterior surgery", "C5 palsy (weak deltoid and biceps) follows in 4–30%; most recover", "Check the course of the vertebral artery on CT"],
     "Myelopathy",
     "After decompression and fusion",
     [STEP_ASSUMPTION_EN, "The direction (25° lateral, 40° cranial) and length (14 mm) of the lateral mass screws drawn here were chosen for this model"],
