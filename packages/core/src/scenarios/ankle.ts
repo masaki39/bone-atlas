@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus } from "../fracture";
+import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lisfrancInjury } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -23,6 +23,14 @@ const TOES: SceneSpec = { soft: none, heading: 32, toesUp: true, overlays: ["hal
 const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L", "metatarsal1_head_L"];
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
+
+/** 中足部を上から見る */
+const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
+const MIDFOOT_FOCUS = ["calcaneal_ant_process_L", "metatarsal1_head_L", "tmt5_wire_entry_L", "metatarsal2_head_L"];
+const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { lateral: 6, dorsal: 3, abduction: 6 }) };
+const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
+const TMT_PLATES: ImplantSpec[] = ([2, 3] as const).map((ray) => ({ kind: "tmtPlate", side: "L", ray }));
+const TMT_WIRES: ImplantSpec[] = ([4, 5] as const).map((ray) => ({ kind: "tmtWire", side: "L", ray }));
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -205,6 +213,65 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the osteotomy, the angle of correction (10°), the amount of bone removed and the direction of the toe", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "lisfranc-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "リスフラン損傷 (左、第2〜5列の外側脱臼)",
+    name_en: "Lisfranc injury (left, lateral dislocation of rays 2–5)",
+    summary: "足を上から見る。第2〜5中足骨が足根骨に対して外側・背側へずれ、第1・第2中足骨のあいだが開く。第2中足骨の基部の内側には、リスフラン靱帯に引かれた小さな骨片が残る。",
+    points: ["リスフラン靱帯は内側楔状骨と第2中足骨の基部を結ぶ、この部分で最も強い靱帯。第1・第2中足骨の基部のあいだには靱帯がない", "第2中足骨の基部は 3 つの楔状骨のくぼみにはまり、横のアーチの要石になる", "骨折全体の 0.2%。20〜40% は最初の診察で見逃されるとされる", "体重をかけない X 線では、ずれの小さい損傷を見落としやすい。荷重時の像を反対側と比べる", "内側楔状骨と第2中足骨のあいだの小さな裂離骨片 (fleck sign) と、第2中足骨と中間楔状骨の内側縁のずれが手がかりになる", "底屈した足に軸方向の力がかかると、中足骨は背側・外側へずれる"],
+    groups: GROUPS,
+    focus: MIDFOOT_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: MIDFOOT,
+    after: midfootBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["ずれの量 (外側へ 6 mm、背側へ 3 mm、外側へ 6° 開く) と、裂離骨片の大きさは図示のために決めた値", "靱帯は描いていない。どの列がずれるかは損傷によって違う"],
+    en: {
+      name: "Lisfranc injury (left, lateral dislocation of rays 2–5)",
+      summary: "The foot is seen from above. Metatarsals 2–5 shift laterally and dorsally on the tarsal bones, and a gap opens between the first and second metatarsals. A small fragment pulled off by the Lisfranc ligament stays at the medial base of the second metatarsal.",
+      points: ["The Lisfranc ligament runs from the medial cuneiform to the base of the second metatarsal and is the strongest ligament here. No ligament joins the bases of the first and second metatarsals", "The base of the second metatarsal sits in a recess formed by the three cuneiforms and acts as the keystone of the transverse arch", "It makes up 0.2% of all fractures, and 20–40% are reported to be missed at first", "Radiographs without weight-bearing easily miss subtle injuries. Compare weight-bearing views with the other foot", "Look for a small avulsion between the medial cuneiform and the second metatarsal (fleck sign), and for a step between the medial borders of the second metatarsal and the middle cuneiform", "Axial load on a plantarflexed foot displaces the metatarsals dorsally and laterally"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Injured",
+      assumptions: ["The displacement (6 mm lateral, 3 mm dorsal, 6° of abduction) and the size of the avulsed fragment are chosen for illustration", "Ligaments are not drawn. Which rays are displaced varies between injuries"],
+    },
+  },
+  {
+    id: "lisfranc-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "リスフラン損傷の固定 (左)",
+    name_en: "Fixation of a Lisfranc injury (left)",
+    summary: "第2中足骨を楔状骨のくぼみに戻し、内側楔状骨から第2中足骨へスクリューを入れる。第2・3列は背側のプレートで関節をまたいで留め、第4・5列は鋼線で留める。",
+    points: ["正確に整復できたかどうかが、成績を最もよく左右する。2 mm を超えるずれが残ると成績が悪い", "内側楔状骨から第2中足骨の基部へ入れるスクリューは home run screw と呼ばれ、リスフラン靱帯の向きに沿う", "内側の 3 列はしっかり固定し、よく動く第4・5列は鋼線で仮に留める", "背側のプレートは、関節面を貫かずにすむ", "靱帯だけの損傷では、はじめから関節を固定する (一次関節固定) 選択もある。メタ解析では、再手術は関節固定 13%、内固定 30%"],
+    groups: GROUPS,
+    focus: MIDFOOT_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: midfootBroken,
+    after: { ...MIDFOOT, fractures: lisfrancInjury("L"), ghost: ["cuneiform1_L", "metatarsal2_L", "metatarsal4_L", "metatarsal5_L", "cuboid_L"], implants: [TMT_SCREW, ...TMT_PLATES, ...TMT_WIRES] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: [TMT_SCREW] }, { ...after, implants: [TMT_SCREW, ...TMT_PLATES] }],
+    stepLabels: ["第2中足骨を楔状骨のくぼみに戻し、残りの列も整復する", "内側楔状骨から第2中足骨の基部へスクリューを入れる", "第2・3列の背側にプレートを当てる", "第4・5列を鋼線で立方骨に留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨のずれの量", "スクリュー・プレート・鋼線の位置と太さは、このモデルの骨に合わせて決めた値", "第1列は安定しているとみて固定していない"],
+    en: {
+      name: "Fixation of a Lisfranc injury (left)",
+      summary: "The second metatarsal is returned to its recess between the cuneiforms, and a screw is placed from the medial cuneiform into its base. Dorsal plates bridge the joints of rays 2 and 3, and wires hold rays 4 and 5.",
+      points: ["Accurate reduction is the strongest predictor of the result. More than 2 mm of residual displacement does worse", "The screw from the medial cuneiform to the base of the second metatarsal, called the home run screw, follows the line of the Lisfranc ligament", "The medial three rays are fixed rigidly, while the mobile fourth and fifth rays are held temporarily with wires", "Dorsal plates avoid passing through the joint surfaces", "For purely ligamentous injuries, primary arthrodesis is an alternative. In a meta-analysis, reoperation followed 13% of arthrodeses and 30% of internal fixations"],
+      steps: ["Return the second metatarsal to its recess and reduce the other rays", "Place a screw from the medial cuneiform into the base of the second metatarsal", "Apply dorsal plates to rays 2 and 3", "Hold rays 4 and 5 to the cuboid with wires"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The displacement", "The position and diameter of the screw, plates and wires are chosen to fit this model", "The first ray is taken to be stable and is left unfixed"],
     },
   },
 ];

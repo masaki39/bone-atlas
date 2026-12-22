@@ -118,6 +118,7 @@
 - Anterior cruciate ligament tear and reconstruction: `anteriorTibialTranslation`, `SceneSpec.jointLigaments`, implants `aclTunnels` and `aclGraft`, landmarks `acl_*`.
 - Bands that join two bones (ligaments, tapes) are now filled where a section cuts them.
 - Forearm shaft fracture and plating: `forearmShaftFracture`, implant `forearmPlate`, landmarks `radius_plate*` and `ulna_plate*`.
+- Lisfranc injury and fixation: `lisfrancInjury`, implants `lisfrancScrew`, `tmtPlate` and `tmtWire`, landmarks `lisfranc_screw_*`, `tmt2_*`–`tmt5_*`.
 
 ## 0.1.0
 

@@ -279,6 +279,9 @@ export class Implants {
       case "calcanealFacetScrews":
       case "scaphoidScrew":
       case "forearmPlate":
+      case "lisfrancScrew":
+      case "tmtPlate":
+      case "tmtWire":
       case "claviclePlate":
       case "iliosacralScrew":
       case "transsacralScrew":
@@ -426,6 +429,12 @@ export class Implants {
         return this.addPegs(ctx, `calcaneus_${spec.side}`, "calcaneal_facet_screw", spec.side, 2, 1.6, "calcaneal-facet-screws");
       case "scaphoidScrew":
         return this.addHeadlessScrew(ctx, `scaphoid_${spec.side}`, "scaphoid_screw", spec.side, spec.diameter ?? 3);
+      case "lisfrancScrew":
+        return this.addPin(ctx, `metatarsal2_${spec.side}`, `lisfranc_screw_entry_${spec.side}`, `lisfranc_screw_tip_${spec.side}`, 1.75, "lisfranc-screw");
+      case "tmtPlate":
+        return this.addContouredPlate(ctx, { bone: `metatarsal${spec.ray}_${spec.side}`, prefix: `tmt${spec.ray}_plate`, side: spec.side, points: 5, screws: [1, 2, 4, 5], ends: [4, 4], radius: 1.2, name: `tmt${spec.ray}-plate`, lift: 1.2 }, () => ({ half: 3 }));
+      case "tmtWire":
+        return this.addPin(ctx, `metatarsal${spec.ray}_${spec.side}`, `tmt${spec.ray}_wire_entry_${spec.side}`, `tmt${spec.ray}_wire_tip_${spec.side}`, 0.8, `tmt${spec.ray}-wire`, 9);
       case "forearmPlate":
         return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.bone}_plate`, side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
       case "claviclePlate":
@@ -1323,6 +1332,19 @@ export class Implants {
     g.add(cylinderBetween(at(total + 0.5), at(total + 2), d * 0.95, this.materials.ti));
     g.add(cylinderBetween(at(total + 2), at(total + 6), d * 0.62, this.materials.ti));
     this.attach(ctx, "hip_L", ctx.local(l), g);
+  }
+
+  /** まっすぐなスクリュー (頭つき)。stick を与えると、頭のかわりに刺入点から外へ出した鋼線にする (mm)。 */
+  private addPin(ctx: SceneContext, bone: string, entry: string, tip: string, radius: number, name: string, stick = 0): void {
+    if (!ctx.atlas.landmarks.has(entry) || !ctx.atlas.landmarks.has(tip)) return;
+    const [a, b] = [v3(ctx.local(entry)), v3(ctx.local(tip))];
+    const out = a.clone().sub(b).normalize();
+    const g = new THREE.Group();
+    g.name = name;
+    g.userData.axis = out;
+    g.add(cylinderBetween(a.clone().addScaledVector(out, stick || 1), b, radius, this.materials.ti));
+    if (!stick) g.add(cylinderBetween(a.clone().addScaledVector(out, -0.5), a.clone().addScaledVector(out, 1.8), radius * 1.8, this.materials.ti));
+    this.attach(ctx, bone, ctx.local(tip), g);
   }
 
   /** 引き寄せ締結法。ピンの手前の端は曲げ、鋼線は骨の面に沿う閉じた輪にする。 */

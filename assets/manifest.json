@@ -3195,6 +3195,347 @@
       "method": "auto"
     },
     {
+      "id": "lisfranc_screw_entry_R",
+      "bone": "cuneiform1_R",
+      "name_en": "Lisfranc screw entry",
+      "name_ja": "リスフランスクリューの刺入点",
+      "position": [
+        -69.53,
+        -845.79,
+        49.67
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.0
+      }
+    },
+    {
+      "id": "lisfranc_screw_tip_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Lisfranc screw tip",
+      "name_ja": "リスフランスクリューの先端",
+      "position": [
+        -106.25,
+        -840.23,
+        56.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate1_R",
+      "bone": "cuneiform2_R",
+      "name_en": "Dorsal plate of ray 2, point 1",
+      "name_ja": "第2列の背側プレートの位置 1",
+      "position": [
+        -90.19,
+        -823.3,
+        39.34
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.18,
+        "ny": 0.95,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate1_tip_R",
+      "bone": "cuneiform2_R",
+      "name_en": "Dorsal plate of ray 2, screw 1 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 1 の先端",
+      "position": [
+        -87.29,
+        -838.5,
+        35.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate2_R",
+      "bone": "cuneiform2_R",
+      "name_en": "Dorsal plate of ray 2, point 2",
+      "name_ja": "第2列の背側プレートの位置 2",
+      "position": [
+        -93.8,
+        -825.88,
+        46.52
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.18,
+        "ny": 0.95,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate2_tip_R",
+      "bone": "cuneiform2_R",
+      "name_en": "Dorsal plate of ray 2, screw 2 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 2 の先端",
+      "position": [
+        -90.59,
+        -842.69,
+        41.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate3_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Dorsal plate of ray 2, point 3",
+      "name_ja": "第2列の背側プレートの位置 3",
+      "position": [
+        -97.51,
+        -830.6,
+        54.07
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.18,
+        "ny": 0.95,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate4_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Dorsal plate of ray 2, point 4",
+      "name_ja": "第2列の背側プレートの位置 4",
+      "position": [
+        -101.12,
+        -835.84,
+        61.48
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.18,
+        "ny": 0.95,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate4_tip_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Dorsal plate of ray 2, screw 4 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 4 の先端",
+      "position": [
+        -99.4,
+        -844.87,
+        58.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate5_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Dorsal plate of ray 2, point 5",
+      "name_ja": "第2列の背側プレートの位置 5",
+      "position": [
+        -104.78,
+        -840.81,
+        68.96
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.18,
+        "ny": 0.95,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate5_tip_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Dorsal plate of ray 2, screw 5 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 5 の先端",
+      "position": [
+        -103.61,
+        -846.96,
+        67.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate1_R",
+      "bone": "cuneiform3_R",
+      "name_en": "Dorsal plate of ray 3, point 1",
+      "name_ja": "第3列の背側プレートの位置 1",
+      "position": [
+        -101.56,
+        -828.22,
+        32.7
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.35,
+        "ny": 0.92,
+        "nz": 0.15
+      }
+    },
+    {
+      "id": "tmt3_plate1_tip_R",
+      "bone": "cuneiform3_R",
+      "name_en": "Dorsal plate of ray 3, screw 1 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 1 の先端",
+      "position": [
+        -94.13,
+        -847.75,
+        29.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate2_R",
+      "bone": "cuneiform3_R",
+      "name_en": "Dorsal plate of ray 3, point 2",
+      "name_ja": "第3列の背側プレートの位置 2",
+      "position": [
+        -105.33,
+        -831.05,
+        39.64
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.35,
+        "ny": 0.92,
+        "nz": 0.15
+      }
+    },
+    {
+      "id": "tmt3_plate2_tip_R",
+      "bone": "cuneiform3_R",
+      "name_en": "Dorsal plate of ray 3, screw 2 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 2 の先端",
+      "position": [
+        -98.4,
+        -849.26,
+        36.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate3_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Dorsal plate of ray 3, point 3",
+      "name_ja": "第3列の背側プレートの位置 3",
+      "position": [
+        -109.02,
+        -835.68,
+        47.2
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.35,
+        "ny": 0.92,
+        "nz": 0.15
+      }
+    },
+    {
+      "id": "tmt3_plate4_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Dorsal plate of ray 3, point 4",
+      "name_ja": "第3列の背側プレートの位置 4",
+      "position": [
+        -113.19,
+        -839.04,
+        54.98
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.35,
+        "ny": 0.92,
+        "nz": 0.15
+      }
+    },
+    {
+      "id": "tmt3_plate4_tip_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Dorsal plate of ray 3, screw 4 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 4 の先端",
+      "position": [
+        -108.34,
+        -851.79,
+        52.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate5_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Dorsal plate of ray 3, point 5",
+      "name_ja": "第3列の背側プレートの位置 5",
+      "position": [
+        -116.24,
+        -845.35,
+        62.27
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.35,
+        "ny": 0.92,
+        "nz": 0.15
+      }
+    },
+    {
+      "id": "tmt3_plate5_tip_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Dorsal plate of ray 3, screw 5 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 5 の先端",
+      "position": [
+        -113.38,
+        -852.87,
+        61.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt4_wire_entry_R",
+      "bone": "metatarsal4_R",
+      "name_en": "Kirschner wire of ray 4, entry",
+      "name_ja": "第4列の鋼線の刺入点",
+      "position": [
+        -125.95,
+        -855.9,
+        55.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt4_wire_tip_R",
+      "bone": "cuboid_R",
+      "name_en": "Kirschner wire of ray 4, tip",
+      "name_ja": "第4列の鋼線の先端",
+      "position": [
+        -96.44,
+        -846.16,
+        16.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt5_wire_entry_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Kirschner wire of ray 5, entry",
+      "name_ja": "第5列の鋼線の刺入点",
+      "position": [
+        -126.88,
+        -862.68,
+        35.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt5_wire_tip_R",
+      "bone": "cuboid_R",
+      "name_en": "Kirschner wire of ray 5, tip",
+      "name_ja": "第5列の鋼線の先端",
+      "position": [
+        -95.04,
+        -849.23,
+        18.46
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -7824,6 +8165,347 @@
         95.85,
         -859.96,
         88.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lisfranc_screw_entry_L",
+      "bone": "cuneiform1_L",
+      "name_en": "Lisfranc screw entry",
+      "name_ja": "リスフランスクリューの刺入点",
+      "position": [
+        69.39,
+        -840.47,
+        47.53
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.8
+      }
+    },
+    {
+      "id": "lisfranc_screw_tip_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Lisfranc screw tip",
+      "name_ja": "リスフランスクリューの先端",
+      "position": [
+        105.92,
+        -841.02,
+        57.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate1_L",
+      "bone": "cuneiform2_L",
+      "name_en": "Dorsal plate of ray 2, point 1",
+      "name_ja": "第2列の背側プレートの位置 1",
+      "position": [
+        90.72,
+        -823.4,
+        39.79
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.2,
+        "ny": 0.94,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate1_tip_L",
+      "bone": "cuneiform2_L",
+      "name_en": "Dorsal plate of ray 2, screw 1 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 1 の先端",
+      "position": [
+        87.28,
+        -839.33,
+        35.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate2_L",
+      "bone": "cuneiform2_L",
+      "name_en": "Dorsal plate of ray 2, point 2",
+      "name_ja": "第2列の背側プレートの位置 2",
+      "position": [
+        94.28,
+        -826.19,
+        47.01
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.2,
+        "ny": 0.94,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate2_tip_L",
+      "bone": "cuneiform2_L",
+      "name_en": "Dorsal plate of ray 2, screw 2 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 2 の先端",
+      "position": [
+        90.73,
+        -842.63,
+        42.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate3_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Dorsal plate of ray 2, point 3",
+      "name_ja": "第2列の背側プレートの位置 3",
+      "position": [
+        97.96,
+        -830.84,
+        54.71
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.2,
+        "ny": 0.94,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate4_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Dorsal plate of ray 2, point 4",
+      "name_ja": "第2列の背側プレートの位置 4",
+      "position": [
+        101.45,
+        -836.38,
+        62.15
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.2,
+        "ny": 0.94,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate4_tip_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Dorsal plate of ray 2, screw 4 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 4 の先端",
+      "position": [
+        99.65,
+        -844.7,
+        59.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt2_plate5_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Dorsal plate of ray 2, point 5",
+      "name_ja": "第2列の背側プレートの位置 5",
+      "position": [
+        105.1,
+        -841.15,
+        69.82
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.2,
+        "ny": 0.94,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "tmt2_plate5_tip_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Dorsal plate of ray 2, screw 5 tip",
+      "name_ja": "第2列の背側プレートのスクリュー 5 の先端",
+      "position": [
+        103.81,
+        -847.11,
+        68.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate1_L",
+      "bone": "cuneiform3_L",
+      "name_en": "Dorsal plate of ray 3, point 1",
+      "name_ja": "第3列の背側プレートの位置 1",
+      "position": [
+        101.0,
+        -828.06,
+        32.76
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.33,
+        "ny": 0.93,
+        "nz": 0.16
+      }
+    },
+    {
+      "id": "tmt3_plate1_tip_L",
+      "bone": "cuneiform3_L",
+      "name_en": "Dorsal plate of ray 3, screw 1 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 1 の先端",
+      "position": [
+        94.04,
+        -847.66,
+        29.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate2_L",
+      "bone": "cuneiform3_L",
+      "name_en": "Dorsal plate of ray 3, point 2",
+      "name_ja": "第3列の背側プレートの位置 2",
+      "position": [
+        104.76,
+        -831.14,
+        39.64
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.33,
+        "ny": 0.93,
+        "nz": 0.16
+      }
+    },
+    {
+      "id": "tmt3_plate2_tip_L",
+      "bone": "cuneiform3_L",
+      "name_en": "Dorsal plate of ray 3, screw 2 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 2 の先端",
+      "position": [
+        98.34,
+        -849.2,
+        36.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate3_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Dorsal plate of ray 3, point 3",
+      "name_ja": "第3列の背側プレートの位置 3",
+      "position": [
+        108.68,
+        -835.45,
+        47.23
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.33,
+        "ny": 0.93,
+        "nz": 0.16
+      }
+    },
+    {
+      "id": "tmt3_plate4_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Dorsal plate of ray 3, point 4",
+      "name_ja": "第3列の背側プレートの位置 4",
+      "position": [
+        112.91,
+        -838.91,
+        54.97
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.33,
+        "ny": 0.93,
+        "nz": 0.16
+      }
+    },
+    {
+      "id": "tmt3_plate4_tip_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Dorsal plate of ray 3, screw 4 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 4 の先端",
+      "position": [
+        108.29,
+        -851.92,
+        52.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt3_plate5_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Dorsal plate of ray 3, point 5",
+      "name_ja": "第3列の背側プレートの位置 5",
+      "position": [
+        116.12,
+        -845.21,
+        62.22
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.33,
+        "ny": 0.93,
+        "nz": 0.16
+      }
+    },
+    {
+      "id": "tmt3_plate5_tip_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Dorsal plate of ray 3, screw 5 tip",
+      "name_ja": "第3列の背側プレートのスクリュー 5 の先端",
+      "position": [
+        113.4,
+        -852.87,
+        60.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt4_wire_entry_L",
+      "bone": "metatarsal4_L",
+      "name_en": "Kirschner wire of ray 4, entry",
+      "name_ja": "第4列の鋼線の刺入点",
+      "position": [
+        124.85,
+        -855.89,
+        53.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt4_wire_tip_L",
+      "bone": "cuboid_L",
+      "name_en": "Kirschner wire of ray 4, tip",
+      "name_ja": "第4列の鋼線の先端",
+      "position": [
+        95.42,
+        -845.9,
+        16.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt5_wire_entry_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Kirschner wire of ray 5, entry",
+      "name_ja": "第5列の鋼線の刺入点",
+      "position": [
+        125.77,
+        -862.89,
+        32.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tmt5_wire_tip_L",
+      "bone": "cuboid_L",
+      "name_en": "Kirschner wire of ray 5, tip",
+      "name_ja": "第5列の鋼線の先端",
+      "position": [
+        94.01,
+        -848.9,
+        18.43
       ],
       "method": "auto"
     },
