@@ -10,3 +10,5 @@ __pycache__/
 
 # レビューコメント (apps/demo の /api/comments が書く)
 review-comments.json
+.vercel
+.env*
