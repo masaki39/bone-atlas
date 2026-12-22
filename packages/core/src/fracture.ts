@@ -460,6 +460,24 @@ export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; op
   ];
 }
 
+/** 仙骨翼の縦の骨折: 仙骨孔より外側 (推定)。寛骨の局所座標で書く */
+const ALAR_SPLIT: CutPlane[] = [{ n: [0.964, -0.265, 0], k: -71.9 }, { n: [0.33, 0.944, 0], k: 3.7 }];
+/** 恥骨の上下の枝の骨折より内側 (推定) */
+const PUBIC_BODY: CutPlane[] = [{ n: [-1, 0, 0], k: 50 }, { n: [0, 0, 1], k: -10 }, { n: [0, -1, 0], k: -35 }];
+
+/**
+ * 脆弱性骨盤骨折: 仙骨翼の縦の骨折と、同じ側の恥骨の上下の枝の骨折。間の半骨盤が内側へわずかに回る。
+ * inward: 内へ回る角度 (度)、up: 上へのずれ、out: 外への開き (mm)。
+ */
+export function fragilityPelvicFracture(side: Side, m: { inward?: number; up?: number; out?: number } = {}): FractureSpec[] {
+  const bone = `hip_${side}`;
+  const move: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> = { pivot: SI_PIVOT, rotate: [0, -(m.inward ?? 0), 0], shift: [m.out ?? 0, m.up ?? 0, 0] };
+  return [
+    { bone: "sacrum", frame: bone, fragments: [{ planes: ALAR_SPLIT, ...move }, { planes: [] }] },
+    { bone, fragments: [{ planes: PUBIC_BODY }, { planes: [], ...move }] },
+  ];
+}
+
 /** 左右の仙骨孔を通る縦の骨折の内側で、S2 の高さの横骨折より上 (S1 と S2 の上半分)。左の寛骨の局所座標で書く (推定) */
 const UPPER_SACRUM: CutPlane[] = [{ n: [-0.964, 0.265, 0], k: 80.6 }, { n: [0.964, 0.265, 0], k: -87.9 }, { n: [0, 0.84, 0.54], k: 14 }];
 

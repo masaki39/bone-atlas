@@ -24,6 +24,7 @@
 - New scenarios `calcaneal-fracture` and `calcaneal-plating`, with `calcanealFracture()`, `boehlerAngle()`, the measures `BA-L` / `BA-R`, the overlay `boehlerL` and the implants `calcanealPlate` and `calcanealFacetScrews`. `SceneSpec.heading` turns the standard views to face a part that points away from the body axis, such as the foot.
 - Rods in constructs of four or more levels run in a smooth curve (`contourRod()`); the screw heads move up to 4 mm to meet them.
 - New scenario `epidural-hematoma-evacuation`.
+- New scenarios `fragility-pelvic-fracture` and `transsacral-screw-fixation`, with `fragilityPelvicFracture()`, the implant `transsacralScrew` and the landmarks `transsacral_screw_L` / `_R`.
 - New scenarios `sacral-fracture` and `iliosacral-screw-fixation`, with `pelvicRingInjury()`, the implants `iliosacralScrew` and `symphysealPlate`, and their landmarks.
 - New scenarios `scaphoid-fracture` and `scaphoid-screw`, with `scaphoidWaistFracture()` and the implant `scaphoidScrew`.
 - New scenarios `clavicle-fracture` and `clavicle-plating`, with `clavicleShaftFracture()`, the implant `claviclePlate` and `FractureSpec.frame` (write a fragment's motion in the axes of another bone).

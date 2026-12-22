@@ -276,6 +276,7 @@ export class Implants {
       case "scaphoidScrew":
       case "claviclePlate":
       case "iliosacralScrew":
+      case "transsacralScrew":
       case "symphysealPlate":
       case "posteriorWallPlate":
       case "posteriorWallLag":
@@ -424,6 +425,8 @@ export class Implants {
         return this.addTibialPlate(ctx, spec.side);
       case "iliosacralScrew":
         return this.addIliosacralScrew(ctx, spec.side, spec.diameter ?? 7.3);
+      case "transsacralScrew":
+        return this.addTranssacralScrew(ctx, spec.diameter ?? 7.3);
       case "posteriorWallPlate":
         return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "wall_plate", side: spec.side, points: 8, screws: [1, 3, 7, 8], ends: [5, 5], radius: 1.75, name: "posterior-wall-plate", lift: 0.8 }, () => ({ half: 5 }));
       case "posteriorWallLag":
@@ -1138,6 +1141,29 @@ export class Implants {
     g.add(cylinderBetween(at(total + 0.5), at(total + 2), d * 0.95, this.materials.ti));
     g.add(cylinderBetween(at(total + 2), at(total + 6), d * 0.62, this.materials.ti));
     this.attach(ctx, `hip_${side}`, ctx.local(e), g);
+  }
+
+  /** 左の腸骨から S1 を通って右の腸骨まで。頭とワッシャーは左、右はねじの先が 3 mm 出る。 */
+  private addTranssacralScrew(ctx: SceneContext, d: number): void {
+    const [l, r] = ["transsacral_screw_L", "transsacral_screw_R"];
+    if (!ctx.atlas.landmarks.has(l) || !ctx.atlas.landmarks.has(r)) return;
+    const [entry, exit] = [v3(ctx.local(l)), v3(ctx.local(r))];
+    const out = entry.clone().sub(exit).normalize();
+    const total = entry.distanceTo(exit);
+    const at = (x: number) => exit.clone().addScaledVector(out, x);
+    const g = new THREE.Group();
+    g.name = "transsacral-screw";
+    g.userData.axis = out.clone();
+    g.add(cylinderBetween(at(total + 2), at(-3), d * 0.42, this.materials.ti));
+    for (let x = -2; x < 40; x += 2.8) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.42, d * 0.08, 6, 18), this.materials.ti);
+      ring.position.copy(at(x));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
+      g.add(ring);
+    }
+    g.add(cylinderBetween(at(total + 0.5), at(total + 2), d * 0.95, this.materials.ti));
+    g.add(cylinderBetween(at(total + 2), at(total + 6), d * 0.62, this.materials.ti));
+    this.attach(ctx, "hip_L", ctx.local(l), g);
   }
 
   private addSiImplants(ctx: SceneContext, side: Side): void {
