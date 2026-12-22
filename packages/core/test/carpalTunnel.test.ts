@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SCENARIOS } from "../src/scenarios";
 import { distance } from "../src/vec";
 import { atlas, distanceToSurface, geometry, insideMesh } from "./helpers";
 
@@ -35,5 +36,13 @@ describe("carpal tunnel", () => {
       expect(distanceToSurface(geometry(`hamate_${s}`), a)).toBeLessThan(1.5);
       expect(distanceToSurface(geometry(`trapezium_${s}`), b)).toBeLessThan(1.5);
     }
+  });
+});
+
+describe("carpal tunnel cross-section", () => {
+  it("is shown with the palm at the top of the screen", () => {
+    const s = SCENARIOS.find((x) => x.id === "carpal-tunnel-syndrome")!;
+    expect(s.view).toBe("superior");
+    for (const scene of [s.before, s.after]) expect(scene.toesUp).toBe(true);
   });
 });
