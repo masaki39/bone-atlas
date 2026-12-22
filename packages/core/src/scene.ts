@@ -57,6 +57,8 @@ export interface CutSpec {
   halfWidth?: number;
   /** 椎弓形成: 開いた所のスペーサーを描く (既定 true) */
   spacer?: boolean;
+  /** parsDefect: 裂け目に骨を移植する */
+  graft?: boolean;
   /** tubular: 円筒の外径 (mm、既定 16) */
   diameter?: number;
   /** laminotomy: 棘突起の付け根を残さず、左右をつないだ 1 つの窓にする (棘突起縦割のあと。side は要らない) */
@@ -199,6 +201,7 @@ export type ApproachKind =
 export type ImplantSpec =
   | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number; /** 経皮的スクリューのスリーブ (皮膚まで伸びる筒) を描く */ sleeve?: boolean }
   | { kind: "odontoidScrew"; diameter?: number }
+  | { kind: "parsScrew"; bone: "L5"; side: Side; diameter?: number } // 分離部を貫くスクリュー (Buck 法)
   | { kind: "rod"; side: Side; diameter?: number }
   | { kind: "cage"; joint: string; type: CageType; side?: Side; lordosis?: number }
   | { kind: "plate"; from: string; to: string }
@@ -251,6 +254,7 @@ export const SCREW_DIAMETER: Record<string, number> = {
   cervicalPedicle: 3.5,
   lateralMass: 3.5,
   odontoid: 3.5,
+  pars: 4.5,
   thoracic: 5.5,
   lumbar: 6.5,
   S1: 7.0,

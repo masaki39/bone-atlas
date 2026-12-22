@@ -11,6 +11,7 @@
 - `animateScene` / `seekScene`: ossification, herniations, tumours, abscesses, thickened ligamentum flavum and DISH now grow gradually instead of appearing at the end; the space for the cord, root compression, disc and bone colours and see-through bones change gradually too.
 - Cages, disc replacement plates, cervical plates and interspinous spacers have rounded corners and bevelled edges; cervical cages and disc replacements no longer overhang the vertebral bodies.
 - New scenarios `spinal-epidural-hematoma` and `spinal-epidural-abscess`, drawn with the new `soft.epidural` (a posterior epidural collection over several levels that pushes the cord forward).
+- New scenario `pars-repair` (Buck screws), with the `parsScrew` implant and the `graft` option of `parsDefect`.
 - New scenario `ulbd` (unilateral laminotomy for bilateral decompression) with the `overTheTop` option of `laminotomy`.
 - New scenarios: cauda equina syndrome (large central L4/5 herniation, axial cut) and lumbar spondylolysis (L5). Axial cuts now close the cut face of herniations and the ligamentum flavum.
 - Lumbar laminectomy, MED, FESS, posterior cervical foraminotomy and odontoid screw fixation are shown step by step. Laminoplasty too; the open-door type is cut where the lamina meets the lateral mass (it was cut through the middle of the lamina) and hinges on a groove on the other side. `corpectomy` with `side` works from that side and keeps a thin anterior shell and the far wall.

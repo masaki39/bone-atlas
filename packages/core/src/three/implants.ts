@@ -213,6 +213,7 @@ export class Implants {
     const lateral = (side: Side | undefined): Local => [side === "R" ? -1 : 1, 0, 0];
     switch (s.kind) {
       case "screw":
+      case "parsScrew":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
         break;
       case "cage":
@@ -272,7 +273,9 @@ export class Implants {
       case "screw":
         return this.addScrew(ctx, spec);
       case "odontoidScrew":
-        return this.addOdontoidScrew(ctx, spec.diameter ?? SCREW_DIAMETER.odontoid);
+        return this.addLagScrew(ctx, "odontoid_screw_entry", "odontoid_screw_tip", spec.diameter ?? SCREW_DIAMETER.odontoid, "screw-odontoid");
+      case "parsScrew":
+        return this.addLagScrew(ctx, `${spec.bone}_pars_screw_entry_${spec.side}`, `${spec.bone}_pars_screw_tip_${spec.side}`, spec.diameter ?? SCREW_DIAMETER.pars, `screw-pars-${spec.side}`);
       case "cage":
         return this.addCage(ctx, spec);
       case "plate":
@@ -359,8 +362,8 @@ export class Implants {
   }
 
   /** 前方からの歯突起スクリュー (中空の部分ねじ 1 本、ロッドとはつながない)。 */
-  private addOdontoidScrew(ctx: SceneContext, d: number): void {
-    const [eid, tid] = ["odontoid_screw_entry", "odontoid_screw_tip"];
+  /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。 */
+  private addLagScrew(ctx: SceneContext, eid: string, tid: string, d: number, name: string): void {
     if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
     const entry = v3(ctx.local(eid));
     const tip = v3(ctx.local(tid));
@@ -368,10 +371,11 @@ export class Implants {
     const len = entry.distanceTo(tip);
     const at = (x: number) => entry.clone().addScaledVector(dir, x);
     const g = new THREE.Group();
-    g.name = "screw-odontoid";
+    g.name = name;
+    g.userData.axis = dir.clone().negate();
     g.add(cylinderBetween(at(0), at(len - d * 0.8), d * 0.36, this.materials.ti));
     g.add(cylinderBetween(at(len - d * 0.8), tip, d * 0.36, this.materials.ti, 0.3));
-    // ネジ山は歯突起側だけ (ラグスクリューとして骨折部を引き寄せる)
+    // ネジ山は先端側だけ (ラグスクリューとして骨折部を引き寄せる)
     for (let x = len - 9; x < len - 2; x += 1.5) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.4, d * 0.1, 6, 16), this.materials.ti);
       ring.position.copy(at(x));

@@ -57,6 +57,7 @@ export const MATERIALS = {
   hernia: () => new THREE.MeshStandardMaterial({ color: 0xe0716f, roughness: 0.5 }),
   tumor: () => new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
   abscess: () => new THREE.MeshStandardMaterial({ color: 0xb9c24a, roughness: 0.6, transparent: true, opacity: 0.9 }),
+  graft: () => new THREE.MeshStandardMaterial({ color: 0xd9824a, roughness: 0.9, transparent: true }),
   hematoma: () => new THREE.MeshStandardMaterial({ color: 0xd02a38, roughness: 0.45, emissive: 0x500810, emissiveIntensity: 0.6 }),
   ossification: () => new THREE.MeshStandardMaterial({ color: 0xf4e7c4, roughness: 0.7, emissive: 0x2a1a00, emissiveIntensity: 0.25 }),
   flavum: () => new THREE.MeshStandardMaterial({ color: 0xe8c547, roughness: 0.6 }),

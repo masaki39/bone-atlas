@@ -186,10 +186,13 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
+  /** 分離部に詰めた移植骨 */
+  private graftMaterial = MATERIALS.graft();
   private showResected = true;
   /** Language of labels */
   locale: Locale;
   private sceneDirty = false;
+  private grafting = false;
   /** 強直した椎間・骨化した黄色靱帯 (どのシーンでも同じ見た目なので使い回す) */
   private readonly fusedMaterial: THREE.MeshStandardMaterial;
   private readonly restBoxes = new Map<string, THREE.Box3>();
@@ -603,6 +606,8 @@ export class AtlasViewer {
     this.animation = null;
     this.clearScene();
     this.tween = null;
+    this.grafting = false;
+    this.graftMaterial.opacity = 1;
     this.sceneDirty = false;
     this.currentScene = spec;
     this.showResected = spec.showResected ?? true;
@@ -688,6 +693,13 @@ export class AtlasViewer {
       this.applyCutAngles(this.cuts, 0);
       this.refreshMarkers();
     }
+    // 移植骨は少しずつ詰まっていく
+    const grafted = (to.cuts ?? []).filter((c) => c.graft && (from.cuts ?? []).some((d) => d.bone === c.bone && d.kind === c.kind && !d.graft));
+    if (grafted.length) {
+      this.cuts = this.cuts.map((c) => (grafted.some((d) => d.bone === c.bone && d.kind === c.kind) ? { ...c, graft: true } : c));
+      this.rebuildPieces();
+      this.grafting = true;
+    }
     this.addEntering(from, to);
     // to で現れるもの (骨化・ヘルニアなど) も作っておき、少しずつ大きくする
     this.soft?.dispose();
@@ -763,6 +775,7 @@ export class AtlasViewer {
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
     this.soft?.setBlend(e);
+    if (this.grafting) this.graftMaterial.opacity = e;
     this.blendTint(a.from, a.to, e);
     this.blendGhost(a.from, a.to, e);
     if (this.markers.size) this.refreshMarkers();
@@ -947,19 +960,20 @@ export class AtlasViewer {
     const trees = cuts.map((c) => cutTree(c, f)).filter((t) => t !== null);
     if (!trees.length) return false;
     const french = cuts.some((c) => c.kind === "laminoplastyFrench");
+    const graft = cuts.some((c) => c.graft);
     const normals = full.geometry.getAttribute("normal").array;
     const morph = this.morphs.get(id);
     const list: THREE.Mesh[] = [];
     for (const [label, g] of cutSolidAll(rest, normals, full.geometry.index!.array, trees, f)) {
       // 椎弓形成の溝と割れ目は、開いた椎弓に重なるので赤く残さない
-      if (label === "removed" && (!this.showResected || french)) continue;
-      const mesh = new THREE.Mesh(g, label === "removed" ? this.resectedMaterial : full.material);
+      if (label === "removed" && ((!this.showResected && !graft) || french)) continue;
+      const mesh = new THREE.Mesh(g, label !== "removed" ? full.material : graft ? this.graftMaterial : this.resectedMaterial);
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;
-      mesh.userData.piece = label;
+      mesh.userData.piece = graft && label === "removed" ? "graft" : label;
       mesh.userData.rest = new Float32Array(g.getAttribute("position").array);
       mesh.visible = !this.hidden.has(id);
-      if (label === "removed") mesh.renderOrder = 3;
+      if (label === "removed" && !graft) mesh.renderOrder = 3;
       if (morph) this.morphPiece(mesh, morph, f);
       this.segmentForLabel(id, label).add(mesh);
       list.push(mesh);
@@ -1244,7 +1258,7 @@ export class AtlasViewer {
     this.controls.dispose();
     for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
     for (const m of this.bones.values()) m.geometry.dispose();
-    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial]) m.dispose();
+    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial, this.graftMaterial]) m.dispose();
     this.environment?.dispose();
     this.renderer.dispose();
     // ブラウザが同時に持てる WebGL の数には上限があるので、すぐに手放す
