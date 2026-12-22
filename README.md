@@ -94,7 +94,7 @@ viewer.seekScene(plif.before, plif.after, 0.4); // or stop anywhere between the 
 
 ## Review site
 
-https://bone-atlas.vercel.app shows every case at its own URL (`/cases/<id>`) and is where the library gets corrected: look at a case, write what is wrong, and it becomes a GitHub issue. The library is developed by AI and may contain errors. Agents can start from [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt).
+https://bone-atlas.masaki39.net shows every case at its own URL (`/cases/<id>`) and is where the library gets corrected: look at a case, write what is wrong, and it becomes a GitHub issue. The library is developed by AI and may contain errors. Agents can start from [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt).
 
 ```sh
 pnpm install

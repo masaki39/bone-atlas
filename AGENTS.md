@@ -29,6 +29,7 @@
 | `fracture.ts` | 椎骨以外の骨の骨折の純関数。骨の局所座標 (`limbAxes`。l: 外側, u: 近位, a: 前。左右同じ数で書ける)、骨片の分け方と動き (`SceneSpec.fractures`)、TAD。ほかの骨に広げるときは `limbAxes` にその骨の座標系を足す |
 | `hip.ts` / `three/hip.ts` | 股関節のカップの向きと、軟骨・骨棘の状態 (`soft.hips`) の補間 / その描画 |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
+| `rod.ts` | ロッドの曲がりをならす純関数。4 高位以上の固定で、スクリューの頭を 4 mm までロッドに合わせる |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
 | `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
@@ -99,7 +100,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 
 ## デプロイ
 
-公開版は https://bone-atlas.vercel.app (Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。Vercel bot の PR コメントは通知メールになるので `apps/demo/vercel.json` で止めてある。ただし 1 日の上限で失敗したときのコメントは、設定を読む前に出るようで止まらない (プレビューの URL は PR のチェック欄から開く)。サイト内の絶対 URL は `apps/demo/lib/site.ts` が Vercel の本番ドメインから取るので、独自ドメインを付けて再デプロイすれば切り替わる。
+公開版は https://bone-atlas.masaki39.net (旧 https://bone-atlas.vercel.app はここへ転送される。Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。Vercel bot の PR コメントは通知メールになるので `apps/demo/vercel.json` で止めてある。ただし 1 日の上限で失敗したときのコメントは、設定を読む前に出るようで止まらない (プレビューの URL は PR のチェック欄から開く)。サイト内の絶対 URL は `apps/demo/lib/site.ts` が Vercel の本番ドメインから取る。ドメインを変えたら再デプロイで切り替わる。
 
 - 閲覧は誰でもできる。このサイトからの保存 (`/api/comments`、`/api/landmarks`) には合言葉が要る。
 - 環境変数: `EDIT_PASSWORD` (合言葉)、`GITHUB_TOKEN` (このリポジトリだけの fine-grained PAT。Contents と Issues の読み書き)。ないときは保存だけが 503 になる。
