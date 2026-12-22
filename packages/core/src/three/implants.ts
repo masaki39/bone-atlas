@@ -215,8 +215,8 @@ export class Implants {
         local("sacrum", lateral(s.side));
         break;
       case "corpectomyCage":
-        if (s.approach === "posterolateral") {
-          local(s.above, approachDirection("posterolateral", "L").dir);
+        if (s.approach && s.approach !== "anterior") {
+          local(s.above, approachDirection(s.approach, "L").dir);
           break;
         }
         out.set(0, 0, 1);

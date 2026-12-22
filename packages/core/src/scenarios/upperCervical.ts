@@ -1,5 +1,5 @@
 import { changeLordosis, mergePoses, type Pose } from "../pose";
-import { L, m, type ScenarioDef } from "../scenarioKit";
+import { fixationSteps, L, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 
 /*
@@ -273,9 +273,11 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     measures: m("ADI", "PADI"),
     before: { ...AAS, ghost: [], overlays: [] },
     after: { implants: [...bilateralScrews(["C1"], "lateralMass"), ...bilateralScrews(["C2"]), ...bilateralRods(3.5)] },
+    steps: (before, after) => fixationSteps(before, after, "after"),
+    stepLabels: ["スクリューを挿入", "環椎を整復", "ロッドを設置"],
     beforeLabel: "環軸椎亜脱臼",
     afterLabel: "整復固定後",
-    assumptions: [
+    assumptions: [STEP_ASSUMPTION,
       "C1 スクリューの向き (内側 20°・頭側 30°) と骨内の長さ 18 mm は、このモデルの骨に収まるように決めた推定値",
       "C1 スクリューの骨の外の軸 9 mm は、ヘッドが後弓に当たらないように決めた推定値",
       "C2 スクリュー (直径 3.5 mm) はこのモデルの細い椎弓根に収まりきらず、縁が最大 0.8 mm ほど骨の外に出ている。実際には細い径や別の刺入法を選ぶ",
@@ -292,7 +294,8 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       ],
       beforeLabel: "Subluxation",
       afterLabel: "Reduced and fused",
-      assumptions: [
+      steps: ["Insert the screws", "Reduce the atlas", "Place the rods"],
+      assumptions: [STEP_ASSUMPTION_EN,
         "The C1 screw direction (20° medial, 30° cranial) and 18 mm length in bone are estimates chosen to stay inside the bone of this model",
         "The 9 mm of C1 screw shank outside the bone is an estimate chosen so that the head clears the posterior arch",
         "The C2 screw (3.5 mm) does not fit fully inside the narrow pedicle of this model: its edge lies up to about 0.8 mm outside the bone. In practice a thinner screw or another technique would be chosen",

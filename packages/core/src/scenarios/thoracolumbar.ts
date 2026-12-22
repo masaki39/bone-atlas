@@ -1,6 +1,7 @@
 import { vertebraRange } from "../anatomy";
+import { replacedDiscs } from "../discfit";
 import { changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
-import { ALL, both, CERVICAL, fusion, interbodySteps, L, LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
+import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
@@ -284,6 +285,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     measures: [L.localKyphosis("L1", "L3")],
     before: { cuts: [{ bone: "L2", kind: "chance", angle: 18 }] },
     after: { cuts: [{ bone: "L2", kind: "chance", angle: 1 }], implants: percutaneous(PERCUTANEOUS_LEVELS) },
+    steps: (before, after) => fixationSteps(before, after, "before"),
+    stepLabels: ["皮膚切開からスクリューを挿入", "スリーブの中を通してロッドを設置", "骨折を閉じる"],
     beforeLabel: "Chance 骨折",
     afterLabel: "経皮的固定後",
     en: {
@@ -292,9 +295,10 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["The translucent tubes are sleeves on the screws; the rod is passed through them", "One level above and one below the fracture are fixed", "Less bleeding and muscle damage; also used for metastasis and infection", "The implants can be removed once the bone has healed"],
       beforeLabel: "Chance fracture",
       afterLabel: "Fixed",
-      assumptions: ["Opening of the fracture (18°, reduced to 1°) and size of the sleeves"],
+      steps: ["Insert the screws through small incisions", "Pass the rods through the sleeves", "Close the fracture"],
+      assumptions: [STEP_ASSUMPTION_EN, "Opening of the fracture (18°, reduced to 1°) and size of the sleeves"],
     },
-    assumptions: ["骨折の開き (18° → 1° に整復) とスリーブの寸法"],
+    assumptions: [STEP_ASSUMPTION, "骨折の開き (18° → 1° に整復) とスリーブの寸法"],
   },
   {
     id: "separation-surgery",
@@ -316,6 +320,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       implants: fusion(["T8", "T9", "T11", "T12"]),
       ghost: ["T10"],
     },
+    steps: (before, after) => osteotomySteps(before, after),
+    stepLabels: ["スクリューを挿入", "椎弓・椎間関節と硬膜のまわりの腫瘍を切除", "ロッドを設置"],
     beforeLabel: "硬膜外圧迫",
     afterLabel: "分離手術後",
     en: {
@@ -324,9 +330,10 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["The aim is not complete removal but a gap that allows a high dose while protecting the cord", "Lamina and both facet joints are removed to reach the front of the dura", "Mainly for high-grade cord compression by radioresistant tumours", "The collapsed body is not restored"],
       beforeLabel: "Epidural compression",
       afterLabel: "After separation",
-      assumptions: ["Amount of tumour removed and left behind, and the number of fixed levels (two above, two below)"],
+      steps: ["Insert the screws", "Remove the lamina, the facets and the tumour around the dura", "Place the rods"],
+      assumptions: [STEP_ASSUMPTION_EN, "Amount of tumour removed and left behind, and the number of fixed levels (two above, two below)"],
     },
-    assumptions: ["切除した腫瘍と残した腫瘍の量、固定範囲 (上下 2 椎ずつ)"],
+    assumptions: [STEP_ASSUMPTION, "切除した腫瘍と残した腫瘍の量、固定範囲 (上下 2 椎ずつ)"],
   },
   {
     id: "corpectomy-expandable-cage",
@@ -344,8 +351,15 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     before: BURST_L1_SEVERE,
     after: {
       cuts: [{ bone: "L1", kind: "corpectomy" }],
-      implants: [{ kind: "corpectomyCage", above: "T12", below: "L2" }, ...fusion(["T12", "L2"])],
+      implants: [{ kind: "corpectomyCage", above: "T12", below: "L2", approach: "lateral" }, ...fusion(["T12", "L2"])],
     },
+    steps: (before, after) => {
+      const soft = { ...after.soft, removed: replacedDiscs(after) };
+      const [cage, ...rest] = after.implants!;
+      const opened: SceneSpec = { ...after, soft, implants: [] };
+      return [{ ...opened, pose: before.pose, morphs: before.morphs }, opened, { ...opened, implants: [cage] }, { ...opened, implants: [cage, ...rest.filter((i) => i.kind !== "rod")] }];
+    },
+    stepLabels: ["側方から椎体と骨片を切除", "後弯を戻す", "椎体置換ケージを挿入", "スクリューを挿入", "ロッドを設置"],
     beforeLabel: "破裂骨折",
     afterLabel: "前方再建後",
     en: {
@@ -354,9 +368,10 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["Decompresses the canal directly from the front", "The anterior strut carries load, protecting the posterior screws from breakage", "Usually approached from the left, outside the pleura and peritoneum", "Overcutting the endplates lets the cage subside"],
       beforeLabel: "Burst fracture",
       afterLabel: "Reconstructed",
-      assumptions: ["Collapse (50%), retropulsion (8 mm), added flexion (8°) and remaining dural diameter (45%) before surgery", "Alignment after surgery is set to that of the uninjured model; size of the cage"],
+      steps: ["Remove the body and the fragment from the side", "Correct the kyphosis", "Insert the vertebral body replacement", "Insert the screws", "Place the rods"],
+      assumptions: [STEP_ASSUMPTION_EN, "Collapse (50%), retropulsion (8 mm), added flexion (8°) and remaining dural diameter (45%) before surgery", "Alignment after surgery is set to that of the uninjured model; size of the cage"],
     },
-    assumptions: ["術前の椎体の潰れ (50%)、骨片の突出 (8 mm)、加えた屈曲 (8°)、硬膜管の残存径 (45%)", "術後のアライメントは骨折前の骨格と同じにした。ケージの寸法"],
+    assumptions: [STEP_ASSUMPTION, "術前の椎体の潰れ (50%)、骨片の突出 (8 mm)、加えた屈曲 (8°)、硬膜管の残存径 (45%)", "術後のアライメントは骨折前の骨格と同じにした。ケージの寸法"],
   },
   {
     id: "lumbar-tdr",
@@ -466,6 +481,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L5", type: "PLIF" }, ...fusion(["L4", "L5"], { pelvis: true })],
       overlays: ["pelvic"],
     },
+    steps: (before, after) => osteotomySteps(before, after),
+    stepLabels: ["スクリューを挿入", "分離した椎弓と椎間板を切除", "L5 を引き戻して整復", "L5/S1 にケージを挿入", "ロッドを設置"],
     beforeLabel: "高度すべり",
     afterLabel: "整復固定後",
     en: {
@@ -474,9 +491,10 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["Correcting the lumbosacral kyphosis matters more than reducing the slip completely", "Over-reduction causes L5 root palsy: accept a partial reduction", "S1 screws alone are not enough, so the pelvis is included (S2AI or iliac)", "Pelvic retroversion (PT) and the hyperlordosis above both settle"],
       beforeLabel: "High-grade slip",
       afterLabel: "Reduced and fused",
-      assumptions: ["Remaining slip (about 15% as measured), lumbosacral angle, pelvic tilt and lordosis after surgery", "Preoperative pose as in the high-grade slip scenario"],
+      steps: ["Insert the screws", "Remove the loose arch and the disc", "Draw L5 back", "Insert the L5/S1 cage", "Place the rods"],
+      assumptions: [STEP_ASSUMPTION_EN, "Remaining slip (about 15% as measured), lumbosacral angle, pelvic tilt and lordosis after surgery", "Preoperative pose as in the high-grade slip scenario"],
     },
-    assumptions: ["術後に残したすべり (計測値で約 15%)、腰仙部の角度、骨盤傾斜、前弯", "術前の姿勢は高度分離すべり症のシナリオと同じ推定"],
+    assumptions: [STEP_ASSUMPTION, "術後に残したすべり (計測値で約 15%)、腰仙部の角度、骨盤傾斜、前弯", "術前の姿勢は高度分離すべり症のシナリオと同じ推定"],
   },
   {
     id: "posterior-cervical-foraminotomy",

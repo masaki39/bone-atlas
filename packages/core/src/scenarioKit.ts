@@ -90,7 +90,7 @@ export function interbodySteps(before: SceneSpec, after: SceneSpec, joints: stri
 }
 
 /**
- * 骨切り術の途中の状態: スクリュー → 骨を切除 (形はまだ動かない) → 矯正 → (ケージ) 。最後の動き (after) でロッドが入る。
+ * 骨切り・後方除圧固定の途中の状態: スクリュー → 骨を切除 (形はまだ動かない) → 矯正 → (ケージ) 。最後の動き (after) でロッドが入る。
  * temporaryRod: 切除の前に片側 (左) の仮ロッドを入れ、そのまま残す (前後の柱が離れる VCR 用)。
  */
 export function osteotomySteps(before: SceneSpec, after: SceneSpec, opts: { temporaryRod?: boolean } = {}): SceneSpec[] {
@@ -105,7 +105,25 @@ export function osteotomySteps(before: SceneSpec, after: SceneSpec, opts: { temp
   const screwed: SceneSpec = { ...before, ghost: after.ghost, implants: held };
   const resected: SceneSpec = { ...after, soft, pose: before.pose, morphs: before.morphs, cuts: after.cuts?.map((c) => (c.kind === "pso" ? { ...c, angle: 0 } : c)), implants: held };
   const corrected: SceneSpec = { ...after, soft, implants: held };
-  return [screwed, resected, corrected, ...(cages.length ? [{ ...corrected, implants: [...cages, ...held] }] : [])];
+  // 形を変えない手術 (除圧固定) に矯正の段階はない
+  const moves = JSON.stringify([after.pose ?? {}, after.morphs ?? [], after.cuts]) !== JSON.stringify([resected.pose ?? {}, resected.morphs ?? [], resected.cuts]);
+  return [screwed, resected, ...(moves ? [corrected] : []), ...(cages.length ? [{ ...corrected, implants: [...cages, ...held] }] : [])];
+}
+
+/**
+ * 骨を切らずに整復・矯正する固定の途中の状態。ロッドの入る時期を選ぶ。
+ * after: スクリュー → 整復 → (最後の動きで) ロッド
+ * before: スクリュー → ロッド → (最後の動きで) 整復
+ * left: スクリュー → 左のロッド → 矯正 → (最後の動きで) 右のロッド
+ */
+export function fixationSteps(before: SceneSpec, after: SceneSpec, rods: "after" | "before" | "left"): SceneSpec[] {
+  const all = after.implants ?? [];
+  const screws = all.filter((i) => i.kind !== "rod");
+  const left = [...screws, ...all.filter((i) => i.kind === "rod" && i.side === "L")];
+  const at = (scene: SceneSpec, implants: ImplantSpec[]): SceneSpec => ({ ...scene, ghost: after.ghost, overlays: after.overlays, implants });
+  if (rods === "before") return [at(before, screws), at(before, all)];
+  if (rods === "after") return [at(before, screws), at(after, screws)];
+  return [at(before, screws), at(before, left), at(after, left)];
 }
 
 /** 手順のあるシナリオに共通の但し書き */

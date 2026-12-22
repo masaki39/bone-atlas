@@ -29,7 +29,7 @@
 | `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
 | `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
-| `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`、骨切りは `osteotomySteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
+| `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`、骨切りと後方除圧固定は `osteotomySteps`、骨を切らない整復固定は `fixationSteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |

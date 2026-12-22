@@ -171,7 +171,7 @@ export type ImplantSpec =
   | { kind: "rod"; side: Side; diameter?: number }
   | { kind: "cage"; joint: string; type: CageType; side?: Side; lordosis?: number }
   | { kind: "plate"; from: string; to: string }
-  | { kind: "corpectomyCage"; above: string; below: string; /** 入れる向き (動きの見せ方だけ)。省略で前方 */ approach?: "anterior" | "posterolateral" }
+  | { kind: "corpectomyCage"; above: string; below: string; /** 入れる向き (動きの見せ方だけ)。省略で前方 */ approach?: "anterior" | "lateral" | "posterolateral" }
   | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }

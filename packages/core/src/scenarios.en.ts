@@ -312,6 +312,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Lordosis from the front, fixation from the back (staged surgery)", "Beware proximal junctional kyphosis (PJK) above the upper instrumented vertebra", "Pelvic fixation with S2AI screws"],
     "Flatback",
     "After correction",
+    [STEP_ASSUMPTION_EN],
+    ["Remove the discs from the side (L2–L5)", "Distract the disc spaces", "Insert the LLIF cages", "Insert the screws from behind", "Restore lordosis", "Place the rods"],
   ),
   "ponte-scheuermann": t(
     "Ponte osteotomies for Scheuermann kyphosis",
@@ -328,6 +330,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Fusion levels are chosen from the end and stable vertebrae", "Restoring thoracic kyphosis is also a goal", "60–70% correction"],
     "Cobb 50°",
     "After correction",
+    [STEP_ASSUMPTION_EN],
+    ["Insert the screws", "Place the rod on the concave (left) side", "Rotate the rod to correct the curve", "Place the rod on the convex (right) side"],
   ),
   vcr: t(
     "Vertebral column resection (VCR, T12)",
@@ -351,6 +355,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Screws in the fractured vertebra too (intermediate screws)", "Percutaneous fixation is increasingly used", "Anterior column reconstruction may be needed (load-sharing classification)"],
     "Burst fracture",
     "After reduction and fixation",
+    [STEP_ASSUMPTION_EN],
+    ["Insert the screws", "Place the rods", "Reduce with distraction and lordosis"],
   ),
   "thoracic-laminectomy": t(
     "Thoracic laminectomy for OYL",
@@ -417,6 +423,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Lateral mass screws (Magerl) aim about 25° laterally, and cranially in parallel with the facet joint", "For myelopathy with kyphosis or instability", "Check the course of the vertebral artery on CT"],
     "Myelopathy",
     "After decompression and fusion",
-    ["The direction (25° lateral, 40° cranial) and length (14 mm) of the lateral mass screws drawn here were chosen for this model"],
+    [STEP_ASSUMPTION_EN, "The direction (25° lateral, 40° cranial) and length (14 mm) of the lateral mass screws drawn here were chosen for this model"],
+    ["Insert the screws", "Remove the laminae", "Place the rods"],
   ),
 };

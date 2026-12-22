@@ -28,6 +28,21 @@ describe("scenarios", () => {
     }
   });
 
+  it("steps: the shape never changes while implants go in", () => {
+    const shape = (s: { pose?: unknown; morphs?: unknown; cuts?: unknown }) => JSON.stringify([s.pose ?? {}, s.morphs ?? [], s.cuts ?? []]);
+    for (const id of ["ais-psf", "burst-fixation", "percutaneous-fixation", "c1-c2-fusion", "corpectomy-expandable-cage", "asd-long-fusion", "high-grade-reduction-fusion", "separation-surgery", "cervical-posterior-fusion"]) {
+      const st = scenarioStages(SCENARIO_BY_ID[id]);
+      for (let i = 1; i < st.length; i++) {
+        const added = (st[i].implants?.length ?? 0) > (st[i - 1].implants?.length ?? 0);
+        // 形が変わる動きと一緒だと、部品は外から入ってこずに急に現れる
+        if (added) expect(shape(st[i]), `${id} ${i}`).toBe(shape(st[i - 1]));
+      }
+    }
+    const [cut, opened] = SCENARIO_BY_ID["corpectomy-expandable-cage"].steps!;
+    expect(cut.morphs).toEqual(SCENARIO_BY_ID["corpectomy-expandable-cage"].before.morphs);
+    expect(opened.morphs).toBeUndefined();
+  });
+
   it("steps: every move has a label in both languages, and an implant never leaves again", () => {
     const stepped = SCENARIOS.filter((s) => s.steps);
     expect(stepped.map((s) => s.id)).toContain("acdf");

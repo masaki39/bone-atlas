@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -900,6 +900,19 @@ const DEFS: ScenarioDef[] = [
       ],
       overlays: ["sva", "pelvic"],
     },
+    steps: (before, after) => {
+      const discs = ["L2", "L3", "L4"];
+      const [cages, screws] = [after.implants!.slice(0, 3), after.implants!.filter((i) => i.kind !== "rod")];
+      const lateral: SceneSpec = {
+        ...before,
+        overlays: after.overlays,
+        soft: { ...before.soft, removed: discs },
+        pose: mergePoses(before.pose!, { joints: Object.fromEntries(discs.map((j) => [j, { discHeight: 0.4 }])) }),
+      };
+      return [{ ...lateral, pose: before.pose }, lateral, { ...lateral, implants: cages }, { ...lateral, implants: screws }, { ...after, implants: screws }];
+    },
+    stepLabels: ["側方から椎間板を切除 (L2–L5)", "椎間を広げる", "LLIF ケージを挿入", "後方からスクリューを挿入", "前弯をつくって矯正", "ロッドを設置"],
+    assumptions: [STEP_ASSUMPTION],
     beforeLabel: "フラットバック",
     afterLabel: "矯正固定後",
   },
@@ -946,6 +959,10 @@ const DEFS: ScenarioDef[] = [
       implants: fusion(vertebraRange("T4", "L1")),
       overlays: ["coronal"],
     },
+    // 右凸なので左が凹側
+    steps: (before, after) => fixationSteps(before, after, "left"),
+    stepLabels: ["スクリューを挿入", "凹側 (左) にロッドを設置", "ロッドを回旋して矯正", "凸側 (右) にロッドを設置"],
+    assumptions: [STEP_ASSUMPTION],
     beforeLabel: "Cobb 50°",
     afterLabel: "矯正後",
   },
@@ -1013,6 +1030,9 @@ const DEFS: ScenarioDef[] = [
       implants: fusion(["T12", "L1", "L2"]),
       tint: { L1: "#f2b8a0" },
     },
+    steps: (before, after) => fixationSteps(before, after, "before"),
+    stepLabels: ["スクリューを挿入", "ロッドを設置", "伸延と前弯で整復"],
+    assumptions: [STEP_ASSUMPTION],
     beforeLabel: "破裂骨折",
     afterLabel: "整復固定後",
   },
@@ -1214,9 +1234,11 @@ const DEFS: ScenarioDef[] = [
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminectomy" })),
       implants: cervicalFusion("C2", "C7"),
     },
+    steps: (before, after) => osteotomySteps(before, after),
+    stepLabels: ["スクリューを挿入", "椎弓を切除", "ロッドを設置"],
     beforeLabel: "脊髄症",
     afterLabel: "除圧固定後",
-    assumptions: ["図の外側塊スクリューの向き (外側 25°・頭側 40°) と長さ 14 mm は、このモデルのために決めた値"],
+    assumptions: [STEP_ASSUMPTION, "図の外側塊スクリューの向き (外側 25°・頭側 40°) と長さ 14 mm は、このモデルのために決めた値"],
   },
   ...THORACOLUMBAR,
   ...ROOT_SCENARIOS,
