@@ -5,8 +5,9 @@ import { denied, guarded, useFiles } from "@/lib/server/github";
 import { addIssue, listIssues, setIssueDone } from "@/lib/server/issues";
 
 /**
- * レビューコメントの保存。公開版は GitHub の Issue (ラベル review-comment、閉じると対応済み)、
+ * レビューコメントの保存。公開版は GitHub の Issue (閉じると対応済み)、
  * 開発サーバーは review-comments.json (リポジトリ直下、.gitignore 済み)。
+ * ここで書けるのは合言葉を持つ作者だけ (ラベル review-comment)。ほかの人は GitHub のフォームから書く (lib/communityComment.ts)。
  * 夜間改善ループは done: false (開いている Issue) を未対応コメントとして拾う。
  */
 const FILE = path.resolve(process.cwd(), "../../review-comments.json");
@@ -20,11 +21,9 @@ async function readComments(): Promise<ReviewComment[]> {
   }
 }
 
-export async function GET(req: Request) {
-  // Issue は非公開リポジトリの内容なので、読むのにも合言葉が要る
-  const no = denied(req);
-  if (no) return no;
-  if (!useFiles) return guarded(async () => Response.json(await listIssues()));
+/** 読むのは誰でもできる (もとの Issue も公開)。GitHub への問い合わせを減らすため、少しの間 Vercel 側で使い回す。 */
+export async function GET() {
+  if (!useFiles) return guarded(async () => Response.json(await listIssues(), { headers: { "cache-control": "public, max-age=0, s-maxage=20" } }));
   return Response.json(await readComments());
 }
 
@@ -79,6 +78,7 @@ export async function POST(req: Request) {
       ...add,
       createdAt: new Date().toISOString(),
       done: false,
+      owner: true,
     });
   }
   if (body.done && typeof body.done.id === "number") {

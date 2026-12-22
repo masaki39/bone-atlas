@@ -1,6 +1,15 @@
 /** 自分の API を呼ぶ。公開版の保存には合言葉が要るので、ブラウザに覚えておいてヘッダーで送る。 */
 const KEY = "bone-atlas-edit-key";
 
+/** 合言葉を覚えているか (作者の端末か) */
+export function hasEditKey(): boolean {
+  try {
+    return !!localStorage.getItem(KEY);
+  } catch {
+    return false;
+  }
+}
+
 function forgetEditKey() {
   localStorage.removeItem(KEY);
 }

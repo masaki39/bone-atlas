@@ -153,6 +153,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .comments li label { display: flex; align-items: center; gap: 6px; }
 .comments li .body { white-space: pre-wrap; overflow-wrap: anywhere; }
 .comments li a { color: var(--accent); }
+.author { margin-left: 5px; padding: 0 6px; border-radius: 9px; background: var(--accent); color: #000; font-size: 11px; }
 .comments .done-list { margin-top: 8px; }
 .comments li.done .body { color: var(--muted); text-decoration: line-through; }
 .comments .error { color: #ff7875; }

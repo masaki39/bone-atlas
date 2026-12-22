@@ -21,6 +21,10 @@ export interface ReviewComment extends CommentContext {
   /** ISO 8601 */
   createdAt: string;
   done: boolean;
+  /** GitHub のユーザー名 (開発サーバーではなし) */
+  author?: string;
+  /** このライブラリの作者が書いたか */
+  owner: boolean;
 }
 
 export type NewComment = Pick<ReviewComment, "page" | "target" | "body"> & CommentContext;

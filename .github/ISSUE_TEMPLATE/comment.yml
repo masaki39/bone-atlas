@@ -1,0 +1,22 @@
+# サイトのコメント欄が開くフォーム。見出しは apps/demo/lib/communityComment.ts が読むので、変えるときは両方を直す。
+name: Comment / コメント
+description: Something wrong in a case, or a request / 症例の誤りの指摘や要望
+labels: ["community-comment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This becomes public under your GitHub account. Do not write patient information.
+        あなたの GitHub アカウントで公開されます。患者の情報は書かないでください。
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in by the site / サイトが自動で入れます
+  - type: textarea
+    id: comment
+    attributes:
+      label: Comment
+      description: English or Japanese. A source (paper, guideline) helps / 日本語でも英語でも。文献があると助かります
+    validations:
+      required: true

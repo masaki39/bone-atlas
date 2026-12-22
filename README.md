@@ -101,10 +101,10 @@ pnpm install
 pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?lang=ja)
 ```
 
-- `/cases` every scenario with a scrubber, steps, views, measurements and estimated values. The comment box saves an issue labelled `review-comment` together with the step and view on screen; the list shows how many comments are open for each case. Keyboard shortcuts: `?`
+- `/cases` every scenario with a scrubber, steps, views, measurements and estimated values. A comment becomes a GitHub issue together with the step and view on screen; the list shows how many comments are open for each case. Keyboard shortcuts: `?`
 - `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`; it has a comment box too
 
-Saving on the deployed site needs a passphrase. The dev server saves comments to `review-comments.json` (git-ignored).
+Anyone with a GitHub account can comment: the box opens a GitHub form with the case and view filled in. The author checks every change made from it. Saving directly from the site needs the author’s passphrase. The dev server saves comments to `review-comments.json` (git-ignored).
 
 `/cases/pso?phase=after&view=posterior&lang=ja` opens a case in a given state (`phase`: `before`, `after`, or `1`–`99`).
 
