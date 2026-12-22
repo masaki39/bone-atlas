@@ -354,6 +354,8 @@ export class Implants {
   private readonly tornTendons: ReadonlySet<Side>;
   /** 上腕二頭筋の遠位腱をボタンで留めた側。腱の端を橈骨の孔の中まで描く */
   private readonly dockedBiceps: ReadonlySet<Side>;
+  /** 長頭腱を上腕骨に縫い付けた側 */
+  private readonly tenodesed: ReadonlySet<Side>;
   /** 術野の外から入ってくる部品 (`enter`)。dir は親の座標での引き出す向きと距離 */
   private readonly moving: { object: THREE.Object3D; base: THREE.Vector3; out: THREE.Vector3 }[] = [];
 
@@ -366,6 +368,7 @@ export class Implants {
   constructor(ctx: SceneContext, specs: HeldSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<HeldSpec> = new Set()) {
     this.locale = locale;
     this.tornTendons = new Set(specs.flatMap((s) => (s.kind === "achilles" && s.torn ? [s.side] : [])));
+    this.tenodesed = new Set(specs.flatMap((s) => (s.kind === "bicepsTenodesisSuture" ? [s.side] : [])));
     this.dockedBiceps = new Set(specs.flatMap((s) => (s.kind === "bicepsButton" ? [s.side] : [])));
     this.group.name = "implants";
     const track = (s: HeldSpec, build: () => void) => {
@@ -465,6 +468,9 @@ export class Implants {
       case "mpflGraft":
       case "menisci":
       case "meniscusSutures":
+      case "longBiceps":
+      case "bicepsTenodesisAnchor":
+      case "bicepsTenodesisSuture":
       case "subscapularis":
       case "subscapularisAnchors":
       case "subscapularisSutures":
@@ -716,6 +722,11 @@ export class Implants {
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
         return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? 8 : null);
+      case "longBiceps":
+        return this.addLongBiceps(ctx, spec.side, spec.torn ? "torn" : this.tenodesed.has(spec.side) ? "fixed" : "whole");
+      case "bicepsTenodesisAnchor":
+      case "bicepsTenodesisSuture":
+        return this.addBicepsTenodesis(ctx, spec.side, spec.kind === "bicepsTenodesisSuture");
       case "subscapularis":
         return this.addCuffMuscle(ctx, "subscapularis", spec.side, spec.torn ? 7 : null);
       case "subscapularisAnchors":
@@ -1498,6 +1509,63 @@ export class Implants {
     }
     this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), above);
     this.attach(ctx, `tibia_${side}`, tendon[4].p.toArray(), below);
+  }
+
+  /** 上腕二頭筋の長頭・短頭。長頭腱は関節窩の上縁から溝を通る。torn: 切れて筋腹が下がる、fixed: 溝の下に縫い付けて関節の中の部分は切り取る (形は推定) */
+  private addLongBiceps(ctx: SceneContext, side: Side, state: "whole" | "torn" | "fixed"): void {
+    const long = this.bellyPath(ctx, "biceps_long", 16, side);
+    const short = this.bellyPath(ctx, "biceps_short", 7, side);
+    const distal = this.bellyPath(ctx, "biceps", 10, side).slice(4);
+    if (!long.length || !short.length || !distal.length) return;
+    const across = new THREE.Vector3(1, 0, 0);
+    const mesh = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => new THREE.Mesh(bellyTube(q, across, end, grow, 60), material);
+    const g = new THREE.Group();
+    g.name = `long-biceps-${side}`;
+    // 短頭は烏口突起から。遠位の腱は両方の頭に共通
+    g.add(mesh(short.slice(2), this.materials.muscle, [22, 14]), mesh(short.slice(0, 4), this.materials.tendon, [3, 12], 0.97));
+    g.add(mesh([short[5], ...distal], this.materials.tendon, [20, 2], 0.97));
+    let belly = long.slice(11);
+    let tendon = long.slice(0, 13);
+    if (state === "torn") {
+      // 遠位の端は動かず、筋腹が短く太くなって下がる。腱は溝の下に残る
+      const [top, bottom] = [belly[0].p.y, belly[4].p.y];
+      belly = belly.map((q, i) => ({ p: q.p.clone().setY(bottom + (q.p.y - bottom) * 0.7).add(new THREE.Vector3(0, 0, [0, 5, 6, 3, 0][i])), w: q.w * [0.8, 1.2, 1.3, 1.2, 1][i], h: q.h * [0.9, 1.4, 1.5, 1.3, 1][i] }));
+      const end = belly[0].p.clone().setY(belly[0].p.y + (top - belly[0].p.y) * 0.6);
+      const stump = { p: end, w: 2.8, h: 2 };
+      tendon = [stump, belly[0], belly[1]];
+      this.addFrays(g, stump, 1);
+    } else if (state === "fixed" && ctx.atlas.landmarks.has(`biceps_tenodesis_${side}`)) {
+      const at = v3(ctx.local(`biceps_tenodesis_${side}`)).add(new THREE.Vector3(0, 0, 1.9));
+      const above = at.clone().add(new THREE.Vector3(0, 9, 0));
+      const below = at.clone().add(new THREE.Vector3(0, -10, 1.5));
+      belly = [{ ...belly[0], p: belly[0].p.clone().lerp(belly[1].p, 0.65) }, ...belly.slice(1)];
+      tendon = [{ p: above, w: 2.8, h: 1.6 }, { p: at, w: 2.8, h: 1.6 }, { p: below, w: 2.8, h: 1.8 }, belly[0], belly[1]];
+    }
+    g.add(mesh(belly, this.materials.muscle, [22, 14]), mesh(tendon, this.materials.tendon, [3, 12], 0.97));
+    this.attach(ctx, `humerus_${side}`, long[13].p.toArray(), g);
+  }
+
+  /** 長頭腱を上腕骨に留めるアンカー (suture でなければ) と、腱を巻いて結ぶ糸 (掛け方は模式) */
+  private addBicepsTenodesis(ctx: SceneContext, side: Side, suture: boolean): void {
+    if (!ctx.atlas.landmarks.has(`biceps_tenodesis_tip_${side}`)) return;
+    const [p, tip] = ["", "_tip"].map((k) => v3(ctx.local(`biceps_tenodesis${k}_${side}`)));
+    const out = p.clone().sub(tip).normalize();
+    const g = new THREE.Group();
+    g.name = `biceps-tenodesis-${suture ? "suture" : "anchor"}-${side}`;
+    g.userData.axis = out;
+    if (!suture) this.addThreadedAnchor(g, p, tip);
+    else for (const dy of [-4, 0, 4]) {
+      // 腱 (半分の太さ 2.8 × 1.6) を囲む輪
+      const ring = Array.from({ length: 17 }, (_, i) => {
+        const a = (i / 16) * Math.PI * 2;
+        return p.clone().add(new THREE.Vector3(Math.cos(a) * 3.3, dy, 1.9 + Math.sin(a) * 2.2));
+      });
+      g.add(new THREE.Mesh(buildTube(ring, ring.map(() => 0.5), 8, 6), this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), this.materials.polyethylene);
+      knot.position.copy(p).add(new THREE.Vector3(0, dy, 4.2));
+      g.add(knot);
+    }
+    this.attach(ctx, `humerus_${side}`, p.toArray(), g);
   }
 
   /** 上腕二頭筋の筋腹と遠位の腱。torn: 橈骨粗面から剥がれ、筋腹が 45 mm 縮んで太くなる (推定)。docked: 端を橈骨の孔に引き込んだ状態 */
