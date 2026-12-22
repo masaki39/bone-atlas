@@ -292,6 +292,7 @@ export type ImplantSpec =
   | { kind: "ccButtons"; side: Side } // 鎖骨と烏口突起の孔に通したテープと、両端のボタン
   | { kind: "latarjetScrews"; side: Side } // 移した烏口突起を関節窩の前縁に留める 2 本のスクリュー
   | { kind: "brimPlate"; side: Side } // 骨盤の分界線に沿うプレート (仙腸関節の前から恥骨体)
+  | { kind: "anteriorColumnScrew"; side: Side } // 関節の上の腸骨の外側から、前柱を通って恥骨上枝へ入るスクリュー
   | { kind: "columnScrews"; side: Side } // 後柱のスクリューと、前下腸骨棘から関節の上を通るスクリュー
   | { kind: "distalHumeralPlate"; side: Side; face: "medial" | "lateral" } // 上腕骨遠位の内側の柱 / 外側の柱の後面のプレート
   | { kind: "distalHumeralScrews"; side: Side } // 上腕骨遠位の関節の高さのスクリュー

@@ -1,4 +1,4 @@
-import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
+import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, transverseAcetabularFracture } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -31,6 +31,8 @@ const hBroken: SceneSpec = { fractures: fragilityHFracture({ kyphosis: 9, down: 
 /** 左の股関節を前から */
 const COLUMN_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "symphysis_plate4"];
 const columnsBroken: SceneSpec = { fractures: bothColumnFracture("L", { central: 13 }), soft: none };
+
+const transverseBroken: SceneSpec = { fractures: transverseAcetabularFracture("L", { displaced: 10 }), soft: none };
 
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
@@ -505,6 +507,86 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragments", "The reduction is shown as complete", "The position of the plate, and the number and position of the screws (6.5 mm for the long ones, 3.5 mm in the plate), are fitted to this model by calculation. Fixation of the iliac crest is not drawn"],
+    },
+  },
+  {
+    id: "transverse-acetabular-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "寛骨臼の横骨折 (左)",
+    name_en: "Transverse acetabular fracture (left)",
+    summary: "骨折線が寛骨臼を横切り、寛骨が上下 2 つに分かれる。下半分 (坐骨と恥骨) が大腿骨頭と一緒に骨盤の内側へずれる。",
+    points: [
+      "前柱も後柱も折れるが、関節の屋根は体幹につながる腸骨に残る。関節面がすべて離れる両柱骨折との違い",
+      "骨折線の高さで 3 つに分ける: 荷重を受ける屋根を通るもの (transtectal)、屋根のすぐ下 (juxtatectal、この図)、もっと下 (infratectal)",
+      "骨頭の中心から引いた真上の線と、骨折線までの線がつくる角 (roof arc 角) が 45° を超えれば、荷重を受ける部分は保たれていると考える",
+      "後壁の骨折を伴うことが多い。その場合は股関節の脱臼 (64%) や坐骨神経の損傷 (15%) も調べる",
+    ],
+    groups: HIP_GROUPS,
+    focus: COLUMN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: transverseBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と、骨片の動き (骨折線の所で内側へ約 10 mm) は図示のために決めた値"],
+    en: {
+      name: "Transverse acetabular fracture (left)",
+      summary: "The fracture line runs across the acetabulum and splits the hip bone into an upper and a lower half. The lower half (ischium and pubis) moves into the pelvis with the femoral head.",
+      points: [
+        "Both columns are broken, but the roof of the joint stays on the ilium that is joined to the trunk. In a both-column fracture all of the joint surface comes away",
+        "It is divided by height: through the weight-bearing roof (transtectal), just below the roof (juxtatectal, shown here) or lower (infratectal)",
+        "The roof arc angle is measured at the centre of the head, between straight up and the fracture. Above 45°, the weight-bearing part is considered preserved",
+        "A posterior wall fracture often comes with it. Then look for dislocation of the hip (64%) and sciatic nerve injury (15%)",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture line and the displacement (about 10 mm inwards at the fracture) are chosen for illustration"],
+    },
+  },
+  {
+    id: "transverse-acetabular-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "寛骨臼の横骨折の後方固定 (左)",
+    name_en: "Posterior fixation of a transverse acetabular fracture (left)",
+    summary: "殿部の後ろから入り、下半分を引き出して回旋を戻す。前柱に長いスクリューを通し、後柱をプレートで固定する。",
+    points: [
+      "後ろからは後柱しか直接見えない。前柱の整復は、指で触れるか透視で確かめる",
+      "後柱のプレートだけで足りるか、前柱にもスクリューを足すかは、整復の具合で決める。roof arc 角が 45° 未満で 2 mm を超えるずれが残るなら足す、という報告がある",
+      "前柱のスクリューは、関節の上から恥骨上枝へ通す。骨の幅が狭く、関節と骨盤の内側の血管に近い",
+      "2 mm を超えるずれが残ると、変形性股関節症になりやすい",
+    ],
+    groups: HIP_GROUPS,
+    focus: HIP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { ...transverseBroken, heading: -45 },
+    after: { fractures: transverseAcetabularFracture("L"), soft: none, heading: -45, ghost: ["hip_L", "femur_L"], implants: [{ kind: "anteriorColumnScrew", side: "L" }, { kind: "posteriorWallPlate", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["下半分を引き出し、回旋を戻す", "前柱にスクリューを通す", "後柱にプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "完全に整復した形で示している", "プレートとスクリュー (前柱 6.5 mm、プレート 3.5 mm) の位置は、このモデルの骨に合わせて計算で決めた"],
+    en: {
+      name: "Posterior fixation of a transverse acetabular fracture (left)",
+      summary: "Through an approach behind the hip, the lower half is pulled out and its rotation corrected. A long screw is passed down the anterior column and a plate holds the posterior column.",
+      points: [
+        "Only the posterior column is seen directly from behind. Reduction of the anterior column is checked by touch or fluoroscopy",
+        "Whether the posterior plate is enough or the anterior column needs a screw depends on the reduction. One report adds it when the roof arc angle is under 45° and more than 2 mm of displacement remains",
+        "The anterior column screw runs from above the joint into the superior pubic ramus. The bone is narrow there, close to the joint and to the vessels inside the pelvis",
+        "More than 2 mm of remaining displacement makes osteoarthritis of the hip more likely",
+      ],
+      steps: ["Pull the lower half out and correct its rotation", "Pass a screw down the anterior column", "Lay a plate on the posterior column"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement of the fragment", "The reduction is shown as complete", "The position of the plate and screws (6.5 mm in the anterior column, 3.5 mm in the plate) is fitted to this model by calculation"],
     },
   },
 ];

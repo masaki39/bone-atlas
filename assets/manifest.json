@@ -10479,6 +10479,33 @@
       "method": "auto"
     },
     {
+      "id": "anterior_column_screw1_R",
+      "bone": "hip_R",
+      "name_en": "Anterior column screw, entry",
+      "name_ja": "前柱スクリューの刺入点",
+      "position": [
+        -104.83,
+        51.03,
+        -1.92
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.72
+      }
+    },
+    {
+      "id": "anterior_column_screw1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Anterior column screw, tip",
+      "name_ja": "前柱スクリューの先端",
+      "position": [
+        -39.47,
+        -5.89,
+        36.03
+      ],
+      "method": "auto"
+    },
+    {
       "id": "wall_plate1_L",
       "bone": "hip_L",
       "name_en": "Posterior wall plate, point 1",
@@ -10962,6 +10989,33 @@
         55.46,
         65.9,
         -44.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "anterior_column_screw1_L",
+      "bone": "hip_L",
+      "name_en": "Anterior column screw, entry",
+      "name_ja": "前柱スクリューの刺入点",
+      "position": [
+        104.28,
+        50.36,
+        -1.68
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.74
+      }
+    },
+    {
+      "id": "anterior_column_screw1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Anterior column screw, tip",
+      "name_ja": "前柱スクリューの先端",
+      "position": [
+        39.46,
+        -6.1,
+        35.96
       ],
       "method": "auto"
     },
