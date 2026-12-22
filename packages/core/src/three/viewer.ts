@@ -11,11 +11,12 @@ import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
 import { classifyPointAll, cutTree, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { lerpPose, type Pose } from "../pose";
-import type { CutSpec, MorphSpec, OverlayKind, SceneSpec } from "../scene";
+import type { CutSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
 import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
 import { Implants } from "./implants";
+import { layoutLabels } from "./labels";
 import {
   addCervicalOverlays,
   addCoronalCobbOverlays,
@@ -49,6 +50,12 @@ export interface ViewerOptions {
   fov?: number;
   /** Language of labels (landmark names, approach arrows). Default "en". */
   locale?: Locale;
+  /**
+   * Render every frame. Default false: a frame is drawn only when something changed
+   * (camera, scene, pose, visibility, markers, overlays, size). Code that edits `viewer.scene`
+   * or a material directly must call `requestRender()`, or set this.
+   */
+  continuous?: boolean;
 }
 
 export interface LandmarkStyle {
@@ -78,6 +85,9 @@ interface FloatingLabel {
   obj: CSS2DObject;
   at: (get: PointLookup) => Vec3;
   text?: (get: PointLookup) => string;
+  /** この点から離れる側にラベルを伸ばす (骨の上に文字を重ねない) */
+  awayFrom?: (get: PointLookup) => Vec3;
+  away: THREE.Vector3;
 }
 
 export interface PickResult {
@@ -103,6 +113,13 @@ interface Animation {
   ms: number;
   resolve: () => void;
 }
+
+/** 光の強さ (見た目で決めた値)。明るい骨の面でも白く飛ばないようにする */
+const SKY_INTENSITY = 1.15;
+const KEY_INTENSITY = 1.35;
+const ENVIRONMENT_INTENSITY = 0.35;
+/** 主光源の向き (視点の座標: 右・上・手前) */
+const KEY_DIRECTION: Vec3 = [0.5, 1, 1];
 
 const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
@@ -157,11 +174,31 @@ export class AtlasViewer {
   /** Language of labels */
   locale: Locale;
   private sceneDirty = false;
+  /** 強直した椎間・骨化した黄色靱帯 (どのシーンでも同じ見た目なので使い回す) */
+  private readonly fusedMaterial: THREE.MeshStandardMaterial;
+  private readonly restBoxes = new Map<string, THREE.Box3>();
+  private readonly skyLight = new THREE.HemisphereLight(0xffffff, 0x444444, SKY_INTENSITY);
+  private environment: THREE.WebGLRenderTarget | null = null;
+  private sectionOn = false;
+
+  // 描画の予定 (変化があったときだけ描く)
+  private frameId = 0;
+  private renderRequested = false;
+  /** 骨・線・ラベルの位置も計算し直す (false なら視点が動いただけ) */
+  private stale = true;
+  private onScreen = true;
+  private disposed = false;
+  private isContinuous: boolean;
+  private stage = { width: 0, height: 0, dpr: 0 };
+  private readonly visibilityObserver: IntersectionObserver | null = null;
+  private readonly labelSizes = new WeakMap<HTMLElement, { text: string; w: number; h: number }>();
 
   constructor(container: HTMLElement, options: ViewerOptions = {}) {
     this.container = container;
     this.locale = options.locale ?? "en";
+    this.isContinuous = !!options.continuous;
     const { width, height } = this.size();
+    this.stage = { width, height, dpr: window.devicePixelRatio };
 
     this.camera = new THREE.PerspectiveCamera(options.fov ?? 25, width / height, 1, 20000);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: options.background === null });
@@ -170,11 +207,8 @@ export class AtlasViewer {
     if (options.background !== null) this.scene.background = new THREE.Color(options.background ?? 0x111418);
     container.appendChild(this.renderer.domElement);
 
-    // 金属を金属らしく見せるための環境光
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.35;
-    pmrem.dispose();
+    this.buildEnvironment();
+    this.scene.environmentIntensity = ENVIRONMENT_INTENSITY;
 
     this.labelRenderer.setSize(width, height);
     Object.assign(this.labelRenderer.domElement.style, { position: "absolute", inset: "0", pointerEvents: "none" });
@@ -183,14 +217,17 @@ export class AtlasViewer {
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
+    this.controls.addEventListener("change", this.schedule);
 
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.4));
-    const key = new THREE.DirectionalLight(0xffffff, 1.5);
-    key.position.set(0.5, 1, 1);
-    this.camera.add(key);
+    // 光はすべて視点に付ける。どの向きから見ても画面の上から当たり、同じ明るさ・陰影になる
+    this.scene.add(this.skyLight);
+    const key = new THREE.DirectionalLight(0xffffff, KEY_INTENSITY);
+    key.position.set(...KEY_DIRECTION);
+    this.camera.add(key, key.target);
     this.scene.add(this.camera);
 
     this.boneMaterial = new THREE.MeshStandardMaterial({ color: options.boneColor ?? 0xe9dfc9, roughness: 0.65, metalness: 0 });
+    this.fusedMaterial = this.boneMaterial.clone();
 
     this.scene.add(this.root);
     this.scene.add(this.sectionCaps.group);
@@ -198,13 +235,89 @@ export class AtlasViewer {
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(container);
-    this.renderer.setAnimationLoop(() => this.tick());
+    if (typeof IntersectionObserver !== "undefined") {
+      this.visibilityObserver = new IntersectionObserver((entries) => {
+        this.onScreen = entries[entries.length - 1].isIntersecting;
+        if (this.onScreen && (this.renderRequested || this.busy)) this.schedule();
+      }, { rootMargin: "100px" });
+      this.visibilityObserver.observe(container);
+    }
+    this.renderer.domElement.addEventListener("webglcontextrestored", this.onContextRestored);
+    this.requestRender();
   }
+
+  // ---------------------------------------------------------------- 描画の予定
+
+  /**
+   * Draw a frame soon. The viewer's own methods call this; call it after changing
+   * `viewer.scene`, a material, `viewer.camera` or `viewer.controls` directly.
+   */
+  requestRender(): void {
+    this.stale = true;
+    this.schedule();
+  }
+
+  /** Render every frame instead of on demand (see `ViewerOptions.continuous`). */
+  get continuous(): boolean {
+    return this.isContinuous;
+  }
+
+  set continuous(on: boolean) {
+    this.isContinuous = on;
+    if (on) this.requestRender();
+  }
+
+  /** 何も頼まれなくても次のフレームが要るか */
+  private get busy(): boolean {
+    return this.isContinuous || !!this.animation || this.frameCallbacks.size > 0;
+  }
+
+  /** 次のフレームで描く。タブが隠れている間はブラウザが requestAnimationFrame を止める。 */
+  private schedule = (): void => {
+    this.renderRequested = true;
+    if (this.frameId || this.disposed) return;
+    // 画面の外では描かない。アニメーションは待っている側のために時間どおり進める
+    if (!this.onScreen && !this.animation) return;
+    this.frameId = requestAnimationFrame(this.loop);
+  };
+
+  private loop = (): void => {
+    this.frameId = 0;
+    if (this.disposed) return;
+    try {
+      if (this.onScreen) {
+        this.renderRequested = false;
+        this.tick();
+      } else if (this.animation) {
+        this.stepAnimation(performance.now());
+      }
+    } finally {
+      if (this.busy) this.schedule();
+    }
+  };
+
+  /** 金属を金属らしく見せるための環境光。 */
+  private buildEnvironment(): void {
+    this.environment?.dispose();
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const room = new RoomEnvironment();
+    this.environment = pmrem.fromScene(room, 0.04);
+    this.scene.environment = this.environment.texture;
+    room.dispose();
+    pmrem.dispose();
+  }
+
+  /** 形と材料は three.js が送り直すが、GPU で作った環境光は作り直す。 */
+  private onContextRestored = (): void => {
+    this.buildEnvironment();
+    this.requestRender();
+  };
 
   // ---------------------------------------------------------------- 読み込み
 
   /** 骨を読み込む。bones / groups を省略するとすべて。 */
   async load(atlas: Atlas, opts: { bones?: string[]; groups?: string[] } = {}): Promise<void> {
+    if (this.disposed) return;
     if (this.atlas !== atlas) {
       this.atlas = atlas;
       this.rig = new Rig(atlas, this.root);
@@ -212,6 +325,7 @@ export class AtlasViewer {
     let ids = opts.bones ?? atlas.manifest.bones.map((b) => b.id);
     if (opts.groups) ids = ids.filter((id) => opts.groups!.includes(atlas.bone(id).group));
     await Promise.all(ids.filter((id) => !this.bones.has(id)).map((id) => this.loadBone(id)));
+    if (this.disposed) return;
     // 椎間板と脊髄 (既定のシーン) を付ける
     this.applyScene(this.currentScene);
   }
@@ -219,7 +333,9 @@ export class AtlasViewer {
   private async loadBone(id: string): Promise<void> {
     const atlas = this.atlas!;
     const buffer = await atlas.modelData(id);
+    if (this.disposed) return;
     const gltf = await this.loader.parseAsync(buffer, "");
+    if (this.disposed) return;
     let mesh: THREE.Mesh | null = null;
     gltf.scene.traverse((o) => {
       if (!mesh && (o as THREE.Mesh).isMesh) mesh = o as THREE.Mesh;
@@ -230,7 +346,10 @@ export class AtlasViewer {
     if (!geom.index) geom = geom.clone();
     geom.computeVertexNormals();
     this.restPositions.set(id, new Float32Array((geom.getAttribute("position") as THREE.BufferAttribute).array));
+    geom.computeBoundingBox();
+    this.restBoxes.set(id, geom.boundingBox!.clone());
     const mat = this.boneMaterial.clone();
+    if (this.sectionOn) mat.side = THREE.DoubleSide;
     this.boneMaterials.set(id, mat);
     const full = new THREE.Mesh(geom, mat);
     full.name = id;
@@ -253,6 +372,7 @@ export class AtlasViewer {
     for (const m of this.pieces.get(id) ?? []) m.visible = visible;
     // 椎間板・脊髄は表示中の骨にだけ付くので作り直す
     if (this.soft) this.sceneDirty = true;
+    this.requestRender();
   }
 
   setGroupVisible(group: string, visible: boolean): void {
@@ -273,6 +393,7 @@ export class AtlasViewer {
     mat.transparent = op < 1;
     mat.depthWrite = op >= 1;
     mat.needsUpdate = true;
+    this.requestRender();
   }
 
   // ---------------------------------------------------------------- 姿勢
@@ -287,6 +408,7 @@ export class AtlasViewer {
     this.pose = pose;
     this.currentScene = { ...this.currentScene, pose };
     this.rig?.applyPose(pose);
+    this.requestRender();
   }
 
   getPose(): Pose {
@@ -294,23 +416,39 @@ export class AtlasViewer {
   }
 
   /**
-   * 水平断: 高さ y (atlas 座標, mm) より上を描かない。null で解除。
-   * 切り口は中が見えるように裏面も描く。fill で骨・脊髄の切り口に面を張る (骨の中のインプラントなどは隠れる)。
+   * 断面より上を描かない。高さ y (atlas 座標, mm) か、ランドマークを通る面 (`SectionSpec`) で指定する。null で解除。
+   * 切り口は中が見えるように裏面も描く。fill で骨・椎間板・脊髄・ケージの切り口に面を張る (骨の中のインプラントなどは隠れる)。
    */
-  setSection(y: number | null, opts: { fill?: boolean } = {}): void {
-    if (y === null) {
-      this.renderer.clippingPlanes = [];
-      this.sectionCaps.setHeight(null);
-      return;
+  setSection(section: number | SectionSpec | null, opts: { fill?: boolean } = {}): void {
+    this.sectionOn = section !== null;
+    let plane: THREE.Plane | null = null;
+    if (section !== null) {
+      this.root.updateMatrixWorld(true);
+      const up = new THREE.Vector3(0, 1, 0);
+      const p = new THREE.Vector3();
+      if (typeof section === "number") p.y = section;
+      else {
+        p.set(...this.landmarkWorld(section.landmark));
+        if (section.toward) {
+          // 2 点を通り、左右方向に水平な面
+          const d = new THREE.Vector3(...this.landmarkWorld(section.toward)).sub(p);
+          up.crossVectors(d, new THREE.Vector3(1, 0, 0)).normalize();
+          if (up.y < 0) up.negate();
+        }
+        p.addScaledVector(up, section.offset ?? 0);
+      }
+      plane = new THREE.Plane().setFromNormalAndCoplanarPoint(up.negate().transformDirection(this.root.matrixWorld), this.root.localToWorld(p));
     }
-    this.root.updateMatrixWorld(true);
-    const p = this.root.localToWorld(new THREE.Vector3(0, y, 0));
-    this.renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), p.y)];
-    this.sectionCaps.setHeight(opts.fill ? p.y : null);
+    const fill = opts.fill ?? (typeof section === "object" && !!section?.fill);
+    this.renderer.clippingPlanes = plane ? [plane] : [];
+    this.sectionCaps.setPlane(fill ? plane : null);
+    const side = plane ? THREE.DoubleSide : THREE.FrontSide;
     for (const m of this.boneMaterials.values()) {
-      m.side = THREE.DoubleSide;
+      if (m.side === side) continue;
+      m.side = side;
       m.needsUpdate = true;
     }
+    this.requestRender();
   }
 
   // ---------------------------------------------------------------- ランドマーク
@@ -384,6 +522,7 @@ export class AtlasViewer {
       this.segmentFor(l.bone, l.position).add(marker);
       this.markers.set(id, marker);
     }
+    this.requestRender();
   }
 
   hideLandmarks(ids?: string[]): void {
@@ -398,6 +537,7 @@ export class AtlasViewer {
       (m.material as THREE.Material).dispose();
       this.markers.delete(id);
     }
+    this.requestRender();
   }
 
   /** ランドマーク位置を変更する (エディタ用)。 */
@@ -406,6 +546,7 @@ export class AtlasViewer {
     l.position = local;
     l.method = "manual";
     this.markers.get(id)?.position.set(...local);
+    this.requestRender();
   }
 
   // ---------------------------------------------------------------- 疾患・術式のシーン
@@ -427,6 +568,7 @@ export class AtlasViewer {
 
   /** 状態をまるごと当てる (前の状態は消える)。 */
   applyScene(spec: SceneSpec): void {
+    if (this.disposed) return;
     if (!this.atlas || !this.rig) throw new Error("load() first");
     this.animation?.resolve();
     this.animation = null;
@@ -444,10 +586,9 @@ export class AtlasViewer {
     this.root.updateMatrixWorld(true);
 
     const ctx = this.ctx;
-    const anky = this.boneMaterial.clone();
     // ケージ・人工椎間板に置き換えた椎間板は描かない
     const soft = spec.soft ?? {};
-    this.soft = new SoftTissue(ctx, { ...soft, removed: [...new Set([...(soft.removed ?? []), ...replacedDiscs(spec)])] }, anky);
+    this.soft = new SoftTissue(ctx, { ...soft, removed: [...new Set([...(soft.removed ?? []), ...replacedDiscs(spec)])] }, this.fusedMaterial);
     this.root.add(this.soft.group);
     if (spec.implants?.length || spec.arrows?.length) {
       this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);
@@ -484,6 +625,7 @@ export class AtlasViewer {
    * インプラントなど to にしかないものは最後に現れる。
    */
   animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
+    if (this.disposed) return Promise.resolve();
     // 半透明の骨は動いている間も両方の分を見せる
     this.applyScene({ ...from, ghost: [...new Set([...(from.ghost ?? []), ...(to.ghost ?? [])])] });
     // to で新しく加わる切除は最初から見せる (角度は 0 から)
@@ -496,6 +638,7 @@ export class AtlasViewer {
     }
     return new Promise((resolve) => {
       this.animation = { from, to, t0: performance.now(), ms, resolve };
+      this.requestRender();
     });
   }
 
@@ -541,6 +684,7 @@ export class AtlasViewer {
     for (const s of this.spacers) {
       s.removeFromParent();
       (s as THREE.Mesh).geometry?.dispose();
+      ((s as THREE.Mesh).material as THREE.Material | undefined)?.dispose();
     }
     this.spacers = [];
     for (const off of this.sceneOverlayOff) off();
@@ -660,7 +804,8 @@ export class AtlasViewer {
       for (const p of this.pieces.get(id) ?? []) {
         if (p !== full) {
           p.removeFromParent();
-          p.geometry.setIndex(null);
+          // 頂点は骨全体と共有しているので、GPU から消すのは番号 (index) だけにする
+          if (!p.userData.rest) for (const name of ["position", "normal"]) p.geometry.deleteAttribute(name);
           p.geometry.dispose();
         }
       }
@@ -740,7 +885,11 @@ export class AtlasViewer {
   private updateSection(): void {
     if (!this.sectionCaps.active) return;
     const bones = [...this.pieces.values()].flat().filter((m) => m.visible && m.userData.piece !== "removed");
-    this.sectionCaps.update([...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? [])]);
+    const discs = (this.soft?.group.children ?? []).filter((o) => o.name.startsWith("disc-")) as THREE.Mesh[];
+    this.sectionCaps.update(
+      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...discs, ...(this.implants?.sectionMeshes ?? [])],
+      new Set(discs),
+    );
   }
 
   /** 椎弓形成のスペーサー (最終状態のみ)。 */
@@ -790,7 +939,7 @@ export class AtlasViewer {
 
   // ---------------------------------------------------------------- 線・ラベル
 
-  /** 毎フレーム更新される折れ線。points は現在の姿勢でのランドマークから計算する。 */
+  /** 姿勢に合わせて更新される折れ線。points は現在の姿勢でのランドマークから計算する。 */
   addOverlay(id: string, points: (get: PointLookup) => Vec3[], style: OverlayStyle = {}): void {
     this.removeOverlay(id);
     const mat = new LineMaterial({
@@ -809,6 +958,7 @@ export class AtlasViewer {
     const o: Overlay = { line, points, closed: !!style.closed, last: null };
     this.overlays.set(id, o);
     this.updateOverlay(o);
+    this.requestRender();
   }
 
   removeOverlay(id: string): void {
@@ -818,15 +968,17 @@ export class AtlasViewer {
     o.line.geometry.dispose();
     (o.line.material as THREE.Material).dispose();
     this.overlays.delete(id);
+    this.requestRender();
   }
 
-  /** 毎フレーム位置と文字が更新されるラベル。 */
-  addLabel(id: string, at: (get: PointLookup) => Vec3, text: string | ((get: PointLookup) => string), className = "measure"): void {
+  /** 姿勢に合わせて位置と文字が更新されるラベル。awayFrom を渡すと、その点から離れる側に文字を伸ばす。 */
+  addLabel(id: string, at: (get: PointLookup) => Vec3, text: string | ((get: PointLookup) => string), className = "measure", awayFrom?: (get: PointLookup) => Vec3): void {
     this.removeLabel(id);
     const el = makeLabel(typeof text === "string" ? text : "", className);
     const obj = new CSS2DObject(el);
     this.root.add(obj);
-    this.labels.set(id, { obj, at, text: typeof text === "string" ? undefined : text });
+    this.labels.set(id, { obj, at, text: typeof text === "string" ? undefined : text, awayFrom, away: new THREE.Vector3() });
+    this.requestRender();
   }
 
   removeLabel(id: string): void {
@@ -835,6 +987,7 @@ export class AtlasViewer {
     l.obj.removeFromParent();
     l.obj.element.remove();
     this.labels.delete(id);
+    this.requestRender();
   }
 
   clearOverlays(): void {
@@ -892,6 +1045,7 @@ export class AtlasViewer {
     this.camera.position.set(target[0] + dir[0] * dist, target[1] + dir[1] * dist, target[2] + dir[2] * dist);
     this.camera.lookAt(...target);
     this.controls.update();
+    this.requestRender();
   }
 
   /** 表示中の骨 (または指定した骨) が収まるようにカメラを合わせる。 */
@@ -907,6 +1061,40 @@ export class AtlasViewer {
       if (ids ? !ids.includes(id) : this.hidden.has(id)) continue;
       for (const m of list) if (m.userData.piece !== "removed") box.expandByObject(m);
     }
+    this.fitBox(box, margin);
+  }
+
+  /**
+   * Frame the bones (default: the visible ones) as posed in every one of `specs`, so that nothing leaves
+   * the stage between e.g. `before` and `after`. The current scene is left as it is.
+   */
+  frameScenes(specs: SceneSpec[], ids?: string[], margin = 1.15): void {
+    const rig = this.rig;
+    if (!rig) return;
+    const list = [...this.bones.keys()].filter((id) => (ids ? ids.includes(id) : !this.hidden.has(id)));
+    const box = new THREE.Box3();
+    const { morphs, cuts } = this;
+    const setRig = (m: Map<string, MorphSpec>, c: CutSpec[], pose: Pose) => {
+      this.morphs = m;
+      this.cuts = c;
+      rig.resetOsteotomies();
+      this.applyCutAngles(c);
+      this.applyMorphMotion();
+      rig.applyPose(pose);
+      this.root.updateMatrixWorld(true);
+    };
+    for (const s of specs) {
+      setRig(new Map((s.morphs ?? []).map((m) => [m.bone, m])), s.cuts ?? [], s.pose ?? {});
+      for (const id of list) {
+        // 骨切りした骨は上下の部分が離れる
+        for (const seg of new Set([rig.frameOf(id), rig.upperFrameOf(id)])) box.union(this.restBoxes.get(id)!.clone().applyMatrix4(seg.matrixWorld));
+      }
+    }
+    setRig(morphs, cuts, this.pose);
+    this.fitBox(box, margin);
+  }
+
+  private fitBox(box: THREE.Box3, margin: number): void {
     if (box.isEmpty()) return;
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     const fov = THREE.MathUtils.degToRad(this.camera.fov);
@@ -916,6 +1104,7 @@ export class AtlasViewer {
     this.controls.target.copy(sphere.center);
     this.camera.position.copy(sphere.center).addScaledVector(dir, dist);
     this.controls.update();
+    this.requestRender();
   }
 
   // ---------------------------------------------------------------- 操作
@@ -934,31 +1123,42 @@ export class AtlasViewer {
     return { bone, local: [local.x, local.y, local.z], world: [hit.point.x, hit.point.y, hit.point.z] };
   }
 
-  /** 毎フレーム呼ばれるコールバックを登録する。戻り値で解除。 */
+  /** 毎フレーム呼ばれるコールバックを登録する。戻り値で解除。登録している間は毎フレーム描く。 */
   onFrame(cb: () => void): () => void {
     this.frameCallbacks.add(cb);
+    this.requestRender();
     return () => this.frameCallbacks.delete(cb);
   }
 
   /** 1 フレーム描画して PNG の data URL を返す。 */
   snapshot(): string {
-    this.renderer.render(this.scene, this.camera);
+    this.stale = true;
+    this.draw();
     return this.renderer.domElement.toDataURL("image/png");
   }
 
   dispose(): void {
-    this.renderer.setAnimationLoop(null);
+    if (this.disposed) return;
+    this.disposed = true;
+    cancelAnimationFrame(this.frameId);
     this.resizeObserver.disconnect();
+    this.visibilityObserver?.disconnect();
+    this.renderer.domElement.removeEventListener("webglcontextrestored", this.onContextRestored);
+    // animateScene を待っている側を止めたままにしない
+    this.animation?.resolve();
+    this.animation = null;
     this.clearScene();
     this.clearOverlays();
     this.hideLandmarks();
     this.sectionCaps.dispose();
     this.controls.dispose();
     for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
-    for (const m of this.boneMaterials.values()) m.dispose();
-    this.resectedMaterial.dispose();
-    this.scene.environment?.dispose();
+    for (const m of this.bones.values()) m.geometry.dispose();
+    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial]) m.dispose();
+    this.environment?.dispose();
     this.renderer.dispose();
+    // ブラウザが同時に持てる WebGL の数には上限があるので、すぐに手放す
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
     this.labelRenderer.domElement.remove();
   }
@@ -971,10 +1171,16 @@ export class AtlasViewer {
 
   private resize(): void {
     const { width, height } = this.size();
+    const dpr = window.devicePixelRatio;
+    if (width === this.stage.width && height === this.stage.height && dpr === this.stage.dpr) return;
+    if (dpr !== this.stage.dpr) this.renderer.setPixelRatio(Math.min(dpr, 2));
+    this.stage = { width, height, dpr };
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
     this.labelRenderer.setSize(width, height);
+    // 大きさを変えるとキャンバスは消えるので、次のフレームを待たずに描く
+    this.draw();
   }
 
   private tick(): void {
@@ -982,6 +1188,23 @@ export class AtlasViewer {
     else if (this.sceneDirty && this.atlas) this.applyScene(this.currentScene);
     this.controls.update();
     for (const cb of this.frameCallbacks) cb();
+    // コールバックが骨やシーンを直接動かすかもしれない
+    if (this.isContinuous || this.frameCallbacks.size) this.stale = true;
+    this.draw();
+  }
+
+  private draw(): void {
+    if (this.stale) this.updateFollowers();
+    this.stale = false;
+    this.skyLight.position.set(0, 1, 0).applyQuaternion(this.camera.quaternion);
+    this.scene.environmentRotation.setFromQuaternion(this.camera.quaternion);
+    this.renderer.render(this.scene, this.camera);
+    this.labelRenderer.render(this.scene, this.camera);
+    this.placeLabels();
+  }
+
+  /** 骨に付いて動くもの (軟部組織・インプラント・切り口・線・ラベル) を今の姿勢に合わせる。 */
+  private updateFollowers(): void {
     if (this.atlas) {
       this.root.updateMatrixWorld(true);
       const ctx = this.ctx;
@@ -993,13 +1216,48 @@ export class AtlasViewer {
     for (const l of this.labels.values()) {
       try {
         l.obj.position.set(...l.at(this.landmarkWorld));
-        if (l.text) l.obj.element.textContent = l.text(this.landmarkWorld);
+        if (l.awayFrom) l.away.set(...l.awayFrom(this.landmarkWorld));
+        if (!l.text) continue;
+        const text = l.text(this.landmarkWorld);
+        if (l.obj.element.textContent !== text) l.obj.element.textContent = text;
       } catch {
         /* ランドマークのない骨は無視 */
       }
     }
-    this.renderer.render(this.scene, this.camera);
-    this.labelRenderer.render(this.scene, this.camera);
+  }
+
+  /** CSS2DRenderer が置いたラベルを、ステージからはみ出さず重ならない位置へずらす。 */
+  private placeLabels(): void {
+    const { width, height } = this.stage;
+    const v = new THREE.Vector3();
+    const screenX = (p: THREE.Vector3) => ((p.project(this.camera).x + 1) / 2) * width;
+    const items: { el: HTMLElement; box: Parameters<typeof layoutLabels>[0][number] }[] = [];
+    const add = (obj: CSS2DObject, opts: { pin?: boolean; avoid?: boolean; cx?: number }) => {
+      const el = obj.element;
+      if (!el.isConnected || el.style.display === "none") return;
+      const text = el.textContent ?? "";
+      let size = this.labelSizes.get(el);
+      if (size?.text !== text) {
+        size = { text, w: el.offsetWidth, h: el.offsetHeight };
+        if (size.w) this.labelSizes.set(el, size);
+      }
+      const x = screenX(v.setFromMatrixPosition(obj.matrixWorld));
+      const y = ((1 - v.y) / 2) * height;
+      items.push({ el, box: { x, y, w: size.w, h: size.h, cx: opts.cx ?? obj.center.x, cy: obj.center.y, pin: opts.pin, avoid: opts.avoid } });
+    };
+    for (const l of this.implants?.labels ?? []) add(l, { pin: true, avoid: true });
+    for (const l of this.labels.values()) {
+      let cx: number | undefined;
+      if (l.awayFrom) {
+        const dx = screenX(v.setFromMatrixPosition(l.obj.matrixWorld)) - screenX(this.root.localToWorld(v.copy(l.away)));
+        cx = 0.5 - 0.5 * THREE.MathUtils.clamp(dx / 30, -1, 1);
+      }
+      add(l.obj, { avoid: true, cx });
+    }
+    for (const m of this.markers.values()) for (const c of m.children) if (c instanceof CSS2DObject) add(c, {});
+    layoutLabels(items.map((i) => i.box), width, height).forEach(({ left, top }, i) => {
+      items[i].el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
+    });
   }
 }
 

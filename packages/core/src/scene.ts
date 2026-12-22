@@ -158,6 +158,17 @@ export interface SceneSpec {
   showResected?: boolean;
 }
 
+/** An axial section: everything above the plane is cut away (`viewer.setSection`). */
+export interface SectionSpec {
+  /** the plane passes through this landmark (+ `offset` mm upwards) */
+  landmark: string;
+  offset?: number;
+  /** tilt the plane to contain this landmark too, e.g. along an endplate like an axial MRI slice. Default: horizontal */
+  toward?: string;
+  /** draw the cut faces of bone, disc, cord and cages as solid (hides implants inside the bone) */
+  fill?: boolean;
+}
+
 /** 椎体の高さ方向のインプラント寸法の既定値 (mm)。 */
 export const SCREW_DIAMETER: Record<string, number> = {
   cervicalPedicle: 3.5,

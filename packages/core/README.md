@@ -28,7 +28,7 @@ const viewer = new AtlasViewer(document.getElementById("view")!);
 await viewer.load(atlas, { groups: ["pelvis", "femur", "lumbar"] });
 
 viewer.setView("right");
-addPelvicParameterOverlays(viewer); // PI / PT / SS drawn and updated every frame
+addPelvicParameterOverlays(viewer); // PI / PT / SS drawn, and updated with the pose
 viewer.setPelvicTilt(-15);          // retroversion about the hip axis
 pelvicIncidence(viewer.lookup);     // PI in the current pose
 
@@ -55,6 +55,18 @@ Serve the models yourself by copying `node_modules/bone-atlas/assets` and callin
     viewer.applyScene(BoneAtlas.SCENARIO_BY_ID["ais-lenke1"].after);
   })();
 </script>
+```
+
+### Rendering
+
+The viewer draws a frame only when something changed. Its own methods and the mouse take care of this. After changing three.js objects yourself (`viewer.scene`, `viewer.camera`, `viewer.controls`, materials), call `viewer.requestRender()`; to draw every frame, pass `{ continuous: true }` or subscribe with `viewer.onFrame(cb)`.
+
+```ts
+viewer.scene.add(myObject);
+viewer.requestRender();
+
+viewer.frameScenes([plif.before, plif.after], plif.focus); // camera that fits both states
+viewer.setSection({ landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true }); // axial cut along the L5 endplate
 ```
 
 ### Without a screen
@@ -89,5 +101,6 @@ Code: MIT. Models and landmark data: CC BY 4.0. See `LICENSE`.
 - 病態: 椎体骨折 (楔状・魚椎・扁平・破裂)、ヘルニア、OPLL (連続・分節・混合・限局)、黄色靱帯骨化・肥厚、DISH、強直
 - 術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
 - シナリオ: `SCENARIOS` に疾患・術式 51 件 (前 → 後のアニメーション、要点、計測項目つき)
+- 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
 
 **教育用。** 1 体の標準骨格を規則で変形した模式であり、実際の患者の計測・診断・手術計画には使えない。

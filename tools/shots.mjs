@@ -33,16 +33,15 @@ async function openPage() {
     document.body.innerHTML = '<div id="v" style="position:fixed;inset:0"></div>';
     const B = window.BoneAtlas, D = window.BONE_ATLAS_DATA;
     const v = new B.AtlasViewer(document.getElementById("v"), { background: 0x16131b, locale: lang });
-    v.renderer.setAnimationLoop(null);
     await v.load(B.createAtlas(D.manifest, D.models, D.overrides));
     window.shot = (id, phase, view) => {
       const s = B.SCENARIO_BY_ID[id];
       const lateral = (s.view === "left" || s.view === "right") && s.groups.includes("pelvis");
       for (const b of v.loadedBones) v.setBoneVisible(b, s.groups.includes(v.atlas.bone(b).group) && !s.hidden?.includes(b));
       v.applyScene(s.before);
-      v.setSection(s.section ? v.landmarkWorld(s.section.landmark)[1] + (s.section.offset ?? 0) : null, { fill: s.section?.fill });
+      v.setSection(s.section ?? null);
       v.setView(view ?? s.view);
-      v.frame(s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur")), s.focus ? 1.25 : 1.05);
+      v.frameScenes([s.before, s.after], s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur")), s.focus ? 1.25 : 1.05);
       const spec = s[phase];
       v.applyScene(lateral ? { ...spec, ghost: [...(spec.ghost ?? []), "hip_R", "hip_L"] } : spec);
       v.tick();

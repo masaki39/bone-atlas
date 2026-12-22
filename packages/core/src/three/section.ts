@@ -9,29 +9,44 @@ interface Cap {
   key: string;
 }
 
-/** 水平断の切り口に張る面。切られるメッシュが動いたときだけ作り直す。 */
+/** 断面の切り口に張る面。切られるメッシュが動いたときだけ作り直す。 */
 export class SectionCaps {
   readonly group = new THREE.Group();
   private readonly caps = new Map<THREE.Mesh, Cap>();
-  private y: number | null = null;
+  /** 切る平面の座標系 (原点が平面上、+Y が法線)。group の行列と同じ */
+  private plane: THREE.Matrix4 | null = null;
+  private planeKey = "";
 
   constructor() {
     this.group.name = "section-caps";
+    this.group.matrixAutoUpdate = false;
   }
 
   get active(): boolean {
-    return this.y !== null;
+    return this.plane !== null;
   }
 
-  /** 切る高さ (ワールド座標)。null で解除。 */
-  setHeight(y: number | null): void {
-    this.y = y;
-    if (y === null) this.clear();
+  /** 切る平面 (ワールド座標)。null で解除。 */
+  setPlane(plane: THREE.Plane | null): void {
+    if (!plane) {
+      this.plane = null;
+      this.clear();
+      return;
+    }
+    // 描く側 (法線の向き) の反対を上にする
+    const up = plane.normal.clone().negate();
+    this.plane = new THREE.Matrix4()
+      .makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up))
+      .setPosition(plane.coplanarPoint(new THREE.Vector3()));
+    this.planeKey = this.plane.elements.map((v) => v.toFixed(4)).join();
+    this.group.matrix.copy(this.plane);
+    this.group.matrixWorldNeedsUpdate = true;
   }
 
-  update(sources: THREE.Mesh[]): void {
-    if (this.y === null) return;
-    const y = this.y;
+  /** sources: 切るメッシュ。solid: 半透明でも切り口を不透明に張るもの (椎間板) */
+  update(sources: THREE.Mesh[], solid: Set<THREE.Mesh> = new Set()): void {
+    if (!this.plane) return;
+    const toPlane = this.plane.clone().invert();
     const live = new Set(sources);
     for (const src of this.caps.keys()) if (!live.has(src)) this.remove(src);
     for (const src of sources) {
@@ -45,15 +60,15 @@ export class SectionCaps {
         this.group.add(cap.mesh);
       }
       // 半透明にした骨は中を見せるためのものなので面を張らない
-      cap.mesh.visible = !mat.transparent;
-      if (mat.transparent) continue;
+      cap.mesh.visible = !mat.transparent || solid.has(src);
+      if (!cap.mesh.visible) continue;
       if (src.userData.bone) cap.mesh.material.color.set(BONE_SECTION);
       else cap.mesh.material.color.copy(mat.color);
       const pos = src.geometry.getAttribute("position") as THREE.BufferAttribute;
-      const key = `${y}|${src.geometry.uuid}|${pos.version}|${src.matrixWorld.elements.map((v) => v.toFixed(4)).join()}`;
+      const key = `${this.planeKey}|${src.geometry.uuid}|${pos.version}|${src.matrixWorld.elements.map((v) => v.toFixed(4)).join()}`;
       if (key === cap.key) continue;
       cap.key = key;
-      const tris = fillSection(sliceAtHeight(src.geometry, src.matrixWorld, y), [0, 1, 0]);
+      const tris = fillSection(sliceAtHeight(src.geometry, toPlane.clone().multiply(src.matrixWorld), 0), [0, 1, 0]);
       // 切る平面にちょうど乗ると消えるので、わずかに下げる
       for (let i = 1; i < tris.length; i += 3) tris[i] -= 0.005;
       cap.mesh.geometry.dispose();

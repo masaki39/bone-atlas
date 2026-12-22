@@ -1,6 +1,6 @@
 import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
-import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec } from "./scene";
+import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import type { ScenarioText } from "./scenarios.en";
 
 /*
@@ -24,7 +24,7 @@ export interface ScenarioDef {
   groups: string[];
   focus?: string[];
   hidden?: string[];
-  section?: { landmark: string; offset?: number; fill?: boolean };
+  section?: SectionSpec;
   view: ScenarioView;
   measures: MeasureDef[];
   before: SceneSpec;

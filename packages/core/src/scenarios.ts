@@ -3,7 +3,7 @@ import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
-import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec } from "./scene";
+import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
 
 /*
@@ -29,8 +29,8 @@ export interface Scenario {
   focus?: string[];
   /** bones of `groups` to hide */
   hidden?: string[];
-  /** axial section: cut away everything above this landmark (+offset mm). fill: draw the cut bone as solid (hides implants inside it) */
-  section?: { landmark: string; offset?: number; fill?: boolean };
+  /** axial section, for `viewer.setSection` */
+  section?: SectionSpec;
   view: ScenarioView;
   /** measurements for the table */
   measures: MeasureDef[];
@@ -684,7 +684,7 @@ const DEFS: ScenarioDef[] = [
     summary: "椎弓を切除し、硬膜管を左右によけて両側からケージを 2 個入れる。椎弓根スクリューで固定してすべりを整復する。",
     points: ["両側の椎間関節内側を切除", "硬膜管・神経根の牽引に注意", "椎間板高と前弯を回復"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5", "sacrum"],
+    focus: ["L3", "L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY,
@@ -706,7 +706,7 @@ const DEFS: ScenarioDef[] = [
     summary: "片側の椎間関節を切除して椎間孔から斜めにケージを 1 個入れる。硬膜管をよける量が少ない。",
     points: ["片側の下関節突起 (L4) と上関節突起 (L5) を切除", "ケージは斜めに置き、前方へ寄せて前弯をつくる", "黄色靱帯は進入側だけ切除し、反対側は残す (椎間板高の回復で間接的に除圧)"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5", "sacrum"],
+    focus: ["L3", "L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY,
@@ -758,7 +758,7 @@ const DEFS: ScenarioDef[] = [
     groups: LUMBAR,
     focus: ["L4", "L5"],
     view: "superior",
-    section: { landmark: "L4_inf_post", offset: -4 },
+    section: { landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true },
     measures: [L.discHeight("L4"), L.slip("L4")],
     before: DEGEN_SPONDY,
     after: {
@@ -895,7 +895,7 @@ const DEFS: ScenarioDef[] = [
     summary: "後方から椎骨を 1 つまるごと切除し、椎体置換ケージを入れて大きな角状後弯を矯正する。",
     points: ["もっとも矯正力の大きい骨切り (Schwab grade 5)", "脊髄の短縮・たわみに注意", "陳旧性骨折や先天性後弯が対象"],
     groups: TL,
-    focus: vertebraRange("T8", "L3"),
+    focus: vertebraRange("T6", "L3"),
     view: "left",
     // TK は T12 下終板を使うので、T12 を切除したあとは測れない
     measures: [L.localKyphosis("T11", "L1"), ...m("TLK")],
@@ -1072,7 +1072,7 @@ const DEFS: ScenarioDef[] = [
     hidden: ["C6", "C7"],
     focus: ["C4"],
     view: "superior",
-    section: { landmark: "C4_canal_post", offset: 1 },
+    section: { landmark: "C4_canal_post", offset: 1, fill: true },
     measures: m("CL"),
     before: CSM,
     after: {
