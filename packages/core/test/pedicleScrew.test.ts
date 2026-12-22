@@ -20,6 +20,24 @@ describe("lumbar pedicle screws", () => {
     }
   });
 
+  // PMC6286901: 内側 23–35°、長さ 37–51 mm
+  it("S1: 23–35° medial, 37–51 mm long, and the tips do not cross", () => {
+    const [ant, post] = ["S1_sup_ant", "S1_sup_post"].map((id) => atlas.landmark(id).position);
+    const n = Math.hypot(ant[1] - post[1], ant[2] - post[2]);
+    for (const side of ["L", "R"] as const) {
+      const s = side === "L" ? 1 : -1;
+      const [e, t] = axis("S1", side);
+      const d = t.map((x, i) => x - e[i]);
+      const forward = (d[1] * (ant[1] - post[1]) + d[2] * (ant[2] - post[2])) / n;
+      const medial = (Math.atan2(-d[0] * s, forward) * 180) / Math.PI;
+      expect(medial).toBeGreaterThan(23);
+      expect(medial).toBeLessThan(35.5);
+      expect(Math.hypot(...d)).toBeGreaterThan(37);
+      expect(Math.hypot(...d)).toBeLessThan(51);
+      expect((t[0] - ant[0]) * s).toBeGreaterThan(3);
+    }
+  });
+
   it("the breach scenario breaks the medial wall by 2–4 mm (Gertzbein-Robbins C)", () => {
     const f = vertebraFrame(atlas, "L4")!;
     const [e, t] = axis("L4", "L");

@@ -2,7 +2,7 @@ import { bilateralScrews, type SceneSpec } from "../scene";
 import { L, LUMBAR, type ScenarioDef } from "../scenarioKit";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
-/** 椎弓根スクリューの軌道と、その逸脱 (L4 の水平断)。 */
+/** スクリューの軌道を軸に沿った断面で見せる (L4 の椎弓根・その逸脱・S2AI)。 */
 
 const ROOTS: SceneSpec = { soft: { roots: nerveRoots(["L4"]) } };
 /** 左のスクリューを内側へずらす量 (mm)。椎弓根の内壁を 3 mm ほど越える (test/pedicleScrew.test.ts) */
@@ -66,6 +66,33 @@ export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Correct position",
       afterLabel: "Medial breach",
       assumptions: ["The amount of the breach (about 3 mm, grade C) is chosen for illustration", ROOT_ASSUMPTION_EN],
+    },
+  },
+  {
+    id: "s2ai-screw-axial",
+    category: "surgery",
+    region: "pelvis",
+    name_ja: "S2AI スクリューの軌道 (斜めの水平断)",
+    name_en: "S2-alar-iliac screw trajectory (oblique axial)",
+    summary: "スクリューの軸に沿った断面。仙骨の後面から入れ、仙腸関節を貫いて、腸骨の内板と外板の間を下前腸骨棘へ向けて進める。",
+    points: ["刺入点は S1 と S2 の後仙骨孔の間で、外側仙骨稜の高さ。外側へ 40° ほど傾ける", "坐骨切痕のすぐ上の厚い骨を通す", "S1 のスクリューと一直線に並ぶのでロッドをつなぎやすく、腸骨スクリューより頭が出っ張りにくい"],
+    groups: LUMBAR,
+    focus: ["sacrum"],
+    view: "superior",
+    section: { landmark: "S2AI_entry_L", toward: "S2AI_tip_L", fill: true },
+    measures: [],
+    before: {},
+    after: { implants: bilateralScrews(["sacrum"], "S2AI") },
+    beforeLabel: "挿入前",
+    afterLabel: "挿入後",
+    assumptions: ["スクリューの長さ (85 mm) と太さ (8 mm まで) は、このモデルの骨に収まるように決めた値"],
+    en: {
+      name: "S2-alar-iliac screw trajectory (oblique axial)",
+      summary: "Section along the screw. It enters the back of the sacrum, crosses the sacroiliac joint and runs between the inner and outer tables of the ilium toward the anterior inferior iliac spine.",
+      points: ["Entry between the S1 and S2 dorsal foramina at the lateral sacral crest, angled about 40° laterally", "It passes through the thick bone just above the sciatic notch", "It lines up with the S1 screw, so the rod connects easily, and its head is less prominent than that of an iliac screw"],
+      beforeLabel: "Before insertion",
+      afterLabel: "After insertion",
+      assumptions: ["The screw length (85 mm) and diameter (up to 8 mm) are chosen to fit the bone of this model"],
     },
   },
 ];

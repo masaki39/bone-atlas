@@ -16,6 +16,7 @@
 - Axial sections close the cut face of the dural sac.
 - New axial scenarios `lumbar-canal-stenosis-axial` and `burst-fracture-axial`.
 - New scenario `cbt-plif`, with the screw technique `cbt` (cortical bone trajectory, L4 and L5).
+- S1 screws converge by 34° (they used to lean over 40° and cross at the midline). New scenario `s2ai-screw-axial`.
 - L3–L5 pedicle screws converge no more than the reported pedicle angles (they used to lean up to 40° and cross at the midline).
 - Axial sections also close the cut faces of screws and other implants.
 - New scenarios `pedicle-screw-axial` and `pedicle-screw-breach`; screws take `medialShift`.

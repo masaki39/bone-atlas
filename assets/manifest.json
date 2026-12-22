@@ -6154,13 +6154,13 @@
       "name_en": "S1 pedicle screw entry, L",
       "name_ja": "S1スクリュー刺入点(左)",
       "position": [
-        26.88,
-        101.12,
-        -35.06
+        27.07,
+        102.5,
+        -36.44
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.2
+        "clearance": 3.85
       }
     },
     {
@@ -6169,9 +6169,9 @@
       "name_en": "S1 pedicle screw tip, L",
       "name_ja": "S1スクリュー先端(左)",
       "position": [
-        -0.53,
-        82.41,
-        -9.56
+        4.19,
+        83.12,
+        -8.23
       ],
       "method": "auto"
     },
@@ -6181,13 +6181,13 @@
       "name_en": "S1 pedicle screw entry, R",
       "name_ja": "S1スクリュー刺入点(右)",
       "position": [
-        -28.46,
-        101.22,
-        -35.21
+        -28.65,
+        102.57,
+        -36.54
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.26
+        "clearance": 3.86
       }
     },
     {
@@ -6196,9 +6196,9 @@
       "name_en": "S1 pedicle screw tip, R",
       "name_ja": "S1スクリュー先端(右)",
       "position": [
-        -1.1,
-        82.49,
-        -9.67
+        -5.77,
+        83.18,
+        -8.33
       ],
       "method": "auto"
     },

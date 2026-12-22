@@ -8,7 +8,7 @@
 - **Around the spine**: psoas major, aorta and vena cava with the iliac vessels (BodyParts3D; drawn by the scenarios that need them)
 - **Landmarks**: 470 points — pelvis, femoral heads, endplates, canal, pedicles, screw trajectories (automatic, with manual corrections)
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
-- **Diseases and operations**: 88 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, infection, metastasis, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …
+- **Diseases and operations**: 89 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, infection, metastasis, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …
 - **Languages**: English by default, Japanese fully supported (`locale: "ja"`)
 
 The library itself is described in [packages/core/README.md](packages/core/README.md).
@@ -24,7 +24,7 @@ No install and no build. This is a complete example:
 
 | Attribute | Value |
 |---|---|
-| `case` | scenario ID: see the [list of all 88 scenarios](docs/scenarios.md) |
+| `case` | scenario ID: see the [list of all 89 scenarios](docs/scenarios.md) |
 | `phase` | `before`, `after`, or `0`–`100` (percent of the way). Without it the case plays from before to after |
 | `view` | `left`, `right`, `anterior`, `posterior`, `superior`, `inferior` |
 | `lang` | `en` or `ja` (default: the `lang` of the page) |

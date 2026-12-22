@@ -292,9 +292,9 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     s2ai: tuple[dict, dict] = ({}, {})
     iliac: tuple[dict, dict] = ({}, {})
     for side, sgn in SIDES.items():
-        # S1 椎弓根スクリュー: 岬角の少し後下方へ、内側に 25° 傾けて刺入
-        tip = ant - along * 6 - normal * 8 + np.array([sgn * 4, 0, 0])
-        back = _unit(-along * np.cos(np.radians(25)) + np.array([sgn * np.sin(np.radians(25)), 0, 0]))
+        # S1 椎弓根スクリュー: 岬角の少し後下方へ、内側に 32° 傾けて刺入 (報告は 23–35°・長さ 37–51 mm)
+        tip = ant - along * 8 - normal * 6.5 + np.array([sgn * 6.5, 0, 0])
+        back = _unit(-along * np.cos(np.radians(32)) + np.array([sgn * np.sin(np.radians(32)), 0, 0]))
         hits = _hits(sac, tip, back)
         hits = hits[hits < 60]
         if len(hits):
@@ -314,7 +314,8 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     hips = {s: f"hip_{s}" for s in SIDES}
     jobs: dict[str, tuple[tuple, dict]] = {}
     if len(s1[0]) == 2:
-        jobs["S1"] = (({s: [sac] for s in SIDES}, *s1, 3.5), {"reach": (6, 10), "share": 0.9, "length": 45})
+        # 内側へは 35° まで。骨の余裕だけで選ぶと 40° を超え、先端が正中を越えるため
+        jobs["S1"] = (({s: [sac] for s in SIDES}, *s1, 3.5), {"reach": (4, 4), "share": 0.9, "length": 45, "medial": ({s: np.array([-sgn, 0, 0]) for s, sgn in SIDES.items()}, along, 35, 8)})
     if len(s2ai[0]) == 2:
         # gap: 仙腸関節のすきまを越える
         jobs["S2AI"] = (({s: [sac, meshes[hips[s]]] for s in SIDES}, *s2ai, 4.0), {"reach": (5, 14), "share": 0.95, "length": 85, "gap": 5})
