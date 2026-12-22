@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bendPoint, fracturedPoint, fragmentAt, kneeFemur, kneeTibia, lerpFractures, limbAxes, proximalTibia, tibialShaftFracture } from "../src/fracture";
+import { toLocal } from "../src/anatomy";
+import { bendPoint, fracturedPoint, fragmentAt, kneeFemur, kneeTibia, lerpFractures, limbAxes, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../src/fracture";
 import { hipKneeAnkle, weightBearingRatio } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -108,6 +109,38 @@ describe("knee osteoarthritis and arthroplasty", () => {
       expect(at(tibia, "knee_center")).toBe(true);
       expect(at(tibia, "tibial_nail2")).toBe(false);
       expect(at(fibula, "fibular_head")).toBe(false);
+    }
+  });
+});
+
+describe("tibial plateau fracture", () => {
+  const SIDES = ["L", "R"] as const;
+  const p = (id: string, s: string) => atlas.landmark(`${id}_${s}`).position;
+
+  it("splits off the lateral edge and leaves the rest of the tibia in place", () => {
+    for (const s of SIDES) {
+      const spec = tibialPlateauFracture(s, { depression: 8, widening: 6, tilt: 4 });
+      const f = limbAxes(atlas, spec.bone)!;
+      const at = (id: string) => fragmentAt(spec, f, p(id, s));
+      expect(["tibial_plateau_lateral", "tibial_plateau_medial", "tibial_tuberosity", "ankle_center"].map(at)).toEqual([1, 2, 2, 2]);
+      const g = posedLookup(atlas, {}, [], [spec]);
+      expect(toLocal(f, g(`tibial_plateau_lateral_${s}`))[0] - toLocal(f, p("tibial_plateau_lateral", s))[0]).toBeGreaterThan(5);
+    }
+  });
+
+  it("raft screws run under the elevated joint surface, through the graft, and stay in the tibia", () => {
+    for (const s of SIDES) {
+      const spec = tibialPlateauFracture(s, { void: 10, graft: true });
+      const f = limbAxes(atlas, spec.bone)!;
+      for (const i of [1, 2, 3, 4]) {
+        const [a, b] = [p(`raft_screw${i}`, s), p(`raft_screw${i}_tip`, s)];
+        // 刺入点は外側の骨片、先端は内側の骨、途中で移植骨を通る。関節面の骨片 (0) には入らない
+        const along = Array.from({ length: 41 }, (_, k) => fragmentAt(spec, f, a.map((v, j) => v + ((b[j] - v) * k) / 40) as [number, number, number]));
+        expect([along[0], along[40]]).toEqual([2, 3]);
+        expect(along).toContain(1);
+        expect(along).not.toContain(0);
+      }
+      for (const i of [5, 6, 7]) for (const x of ["", "_tip"]) expect(fragmentAt(spec, f, p(`lateral_plate${i}${x}`, s))).toBe(3);
     }
   });
 });

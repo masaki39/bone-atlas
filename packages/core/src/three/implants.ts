@@ -264,6 +264,8 @@ export class Implants {
       case "fibularPlate":
       case "fibularLag":
       case "malleolarScrew":
+      case "lateralTibialPlate":
+      case "raftScrews":
       case "humeralPlate":
       case "humeralHeadScrews":
       case "volarPlate":
@@ -378,6 +380,10 @@ export class Implants {
         return this.addVolarPlate(ctx, spec.side);
       case "volarPegs":
         return this.addPegs(ctx, `radius_${spec.side}`, "volar_peg", spec.side, 4, 1.1, "volar-pegs");
+      case "lateralTibialPlate":
+        return this.addLateralTibialPlate(ctx, spec.side);
+      case "raftScrews":
+        return this.addPegs(ctx, `tibia_${spec.side}`, "raft_screw", spec.side, 4, 1.5, "raft-screws");
       case "humeralPlate":
         return this.addHumeralPlate(ctx, spec.side);
       case "humeralHeadScrews":
@@ -717,10 +723,23 @@ export class Implants {
     }));
   }
 
+  private addLateralTibialPlate(ctx: SceneContext, side: Side): void {
+    const [a, b] = [`raft_screw1_${side}`, `raft_screw4_${side}`];
+    if (!ctx.atlas.landmarks.has(b)) return;
+    const level = v3(ctx.local(b)).sub(v3(ctx.local(a))).normalize();
+    // 骨幹の外側の面は、前ほど外へ出る (約 15°)
+    const out = v3(ctx.local(a)).sub(v3(ctx.local(`raft_screw1_tip_${side}`))).normalize();
+    const sloped = level.clone().addScaledVector(out, 0.27).normalize();
+    this.addContouredPlate(ctx, { bone: `tibia_${side}`, prefix: "lateral_plate", side, points: 7, screws: [5, 6, 7], ends: [5, 8], radius: 1.75, name: "lateral-tibial-plate", lift: 1 }, (q, p) => {
+      const head = 1 - THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 7, 24);
+      return { half: 6.5 + 7 * head, across: level.clone().lerp(sloped, THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 22, 52)), twist: 1 };
+    });
+  }
+
   /** 骨の面に沿うプレート (`<prefix>1`… の点を通る帯) と、`<prefix>N_tip` へ向かうスクリュー。shape: 位置ごとの幅の半分と、幅の向きのねじれ */
   private addContouredPlate(
     ctx: SceneContext,
-    o: { bone: string; prefix: string; side: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string },
+    o: { bone: string; prefix: string; side: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number },
     shape: (q: THREE.Vector3, points: THREE.Vector3[]) => { half: number; across?: THREE.Vector3; twist?: number },
   ): void {
     const id = (i: number, tip = "") => `${o.prefix}${i}${tip}_${o.side}`;
@@ -729,6 +748,7 @@ export class Implants {
     const p = all.slice(0, o.points).map((x) => v3(ctx.local(x)));
     const n = p.length - 1;
     const out = p[o.screws[0] - 1].clone().sub(v3(ctx.local(id(o.screws[0], "_tip")))).normalize();
+    if (o.lift) for (const q of p) q.addScaledVector(out, o.lift);
     const beyond = (a: THREE.Vector3, b: THREE.Vector3, d: number) => a.clone().add(a.clone().sub(b).setLength(d));
     const line = new THREE.CatmullRomCurve3([beyond(p[0], p[1], o.ends[0]), ...p, beyond(p[n], p[n - 1], o.ends[1])]).getSpacedPoints(56);
     const g = new THREE.Group();

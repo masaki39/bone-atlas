@@ -1943,6 +1943,222 @@
       "method": "auto"
     },
     {
+      "id": "lateral_plate1_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 1",
+      "name_ja": "脛骨外側プレートの位置 1",
+      "position": [
+        -108.74,
+        -455.16,
+        1.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate2_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 2",
+      "name_ja": "脛骨外側プレートの位置 2",
+      "position": [
+        -106.84,
+        -460.17,
+        1.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate3_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 3",
+      "name_ja": "脛骨外側プレートの位置 3",
+      "position": [
+        -102.44,
+        -468.24,
+        3.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate4_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 4",
+      "name_ja": "脛骨外側プレートの位置 4",
+      "position": [
+        -96.78,
+        -482.36,
+        7.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate5_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 5",
+      "name_ja": "脛骨外側プレートの位置 5",
+      "position": [
+        -94.58,
+        -500.42,
+        8.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate5_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, screw 5 tip",
+      "name_ja": "脛骨外側プレートのスクリュー 5 の先端",
+      "position": [
+        -59.36,
+        -500.65,
+        9.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate6_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 6",
+      "name_ja": "脛骨外側プレートの位置 6",
+      "position": [
+        -93.6,
+        -514.42,
+        8.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate6_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, screw 6 tip",
+      "name_ja": "脛骨外側プレートのスクリュー 6 の先端",
+      "position": [
+        -63.19,
+        -514.62,
+        8.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate7_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, point 7",
+      "name_ja": "脛骨外側プレートの位置 7",
+      "position": [
+        -93.13,
+        -528.42,
+        8.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate7_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral tibial plate, screw 7 tip",
+      "name_ja": "脛骨外側プレートのスクリュー 7 の先端",
+      "position": [
+        -66.53,
+        -528.6,
+        8.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw1_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 1 entry",
+      "name_ja": "関節面を支えるスクリュー 1 の刺入点",
+      "position": [
+        -109.21,
+        -454.91,
+        -9.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 1 tip",
+      "name_ja": "関節面を支えるスクリュー 1 の先端",
+      "position": [
+        -42.33,
+        -455.36,
+        -8.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw2_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 2 entry",
+      "name_ja": "関節面を支えるスクリュー 2 の刺入点",
+      "position": [
+        -108.44,
+        -455.05,
+        -3.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 2 tip",
+      "name_ja": "関節面を支えるスクリュー 2 の先端",
+      "position": [
+        -41.73,
+        -455.5,
+        -2.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw3_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 3 entry",
+      "name_ja": "関節面を支えるスクリュー 3 の刺入点",
+      "position": [
+        -108.7,
+        -455.2,
+        3.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw3_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 3 tip",
+      "name_ja": "関節面を支えるスクリュー 3 の先端",
+      "position": [
+        -42.38,
+        -455.64,
+        4.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw4_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 4 entry",
+      "name_ja": "関節面を支えるスクリュー 4 の刺入点",
+      "position": [
+        -107.92,
+        -455.36,
+        10.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw4_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Subchondral raft screw 4 tip",
+      "name_ja": "関節面を支えるスクリュー 4 の先端",
+      "position": [
+        -44.62,
+        -455.78,
+        11.09
+      ],
+      "method": "auto"
+    },
+    {
       "id": "fibular_plate1_R",
       "bone": "fibula_R",
       "name_en": "Fibular plate, hole 1",
@@ -3706,6 +3922,222 @@
         87.72,
         -767.42,
         0.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate1_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 1",
+      "name_ja": "脛骨外側プレートの位置 1",
+      "position": [
+        108.64,
+        -452.8,
+        7.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate2_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 2",
+      "name_ja": "脛骨外側プレートの位置 2",
+      "position": [
+        107.87,
+        -457.8,
+        7.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate3_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 3",
+      "name_ja": "脛骨外側プレートの位置 3",
+      "position": [
+        104.21,
+        -465.87,
+        8.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate4_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 4",
+      "name_ja": "脛骨外側プレートの位置 4",
+      "position": [
+        97.81,
+        -480.01,
+        12.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate5_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 5",
+      "name_ja": "脛骨外側プレートの位置 5",
+      "position": [
+        94.98,
+        -498.07,
+        13.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate5_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, screw 5 tip",
+      "name_ja": "脛骨外側プレートのスクリュー 5 の先端",
+      "position": [
+        58.87,
+        -498.25,
+        11.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate6_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 6",
+      "name_ja": "脛骨外側プレートの位置 6",
+      "position": [
+        94.19,
+        -512.07,
+        13.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate6_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, screw 6 tip",
+      "name_ja": "脛骨外側プレートのスクリュー 6 の先端",
+      "position": [
+        62.85,
+        -512.23,
+        11.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate7_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, point 7",
+      "name_ja": "脛骨外側プレートの位置 7",
+      "position": [
+        93.73,
+        -526.07,
+        12.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_plate7_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral tibial plate, screw 7 tip",
+      "name_ja": "脛骨外側プレートのスクリュー 7 の先端",
+      "position": [
+        65.74,
+        -526.21,
+        11.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw1_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 1 entry",
+      "name_ja": "関節面を支えるスクリュー 1 の刺入点",
+      "position": [
+        109.05,
+        -452.5,
+        -3.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 1 tip",
+      "name_ja": "関節面を支えるスクリュー 1 の先端",
+      "position": [
+        43.12,
+        -452.84,
+        -7.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw2_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 2 entry",
+      "name_ja": "関節面を支えるスクリュー 2 の刺入点",
+      "position": [
+        109.07,
+        -452.66,
+        2.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 2 tip",
+      "name_ja": "関節面を支えるスクリュー 2 の先端",
+      "position": [
+        41.07,
+        -453.01,
+        -1.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw3_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 3 entry",
+      "name_ja": "関節面を支えるスクリュー 3 の刺入点",
+      "position": [
+        108.35,
+        -452.86,
+        9.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw3_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 3 tip",
+      "name_ja": "関節面を支えるスクリュー 3 の先端",
+      "position": [
+        41.58,
+        -453.2,
+        5.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw4_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 4 entry",
+      "name_ja": "関節面を支えるスクリュー 4 の刺入点",
+      "position": [
+        106.04,
+        -453.06,
+        16.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "raft_screw4_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Subchondral raft screw 4 tip",
+      "name_ja": "関節面を支えるスクリュー 4 の先端",
+      "position": [
+        44.42,
+        -453.37,
+        12.76
       ],
       "method": "auto"
     },

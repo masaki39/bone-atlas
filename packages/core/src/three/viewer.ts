@@ -199,7 +199,7 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
-  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert() };
+  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft() };
   /** 分離部に詰めた移植骨 */
   private graftMaterial = MATERIALS.graft();
   private showResected = true;
@@ -1067,6 +1067,7 @@ export class AtlasViewer {
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;
       mesh.userData.piece = removed ? "removed" : label;
+      if (part?.material) mesh.userData.part = true;
       mesh.visible = !this.hidden.has(id);
       if (removed) mesh.renderOrder = 3;
       this.segmentForLabel(id, label).add(mesh);
