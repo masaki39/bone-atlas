@@ -11747,6 +11747,90 @@
       "method": "auto"
     },
     {
+      "id": "finger2_pp_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx of the index finger, fracture level",
+      "name_ja": "示指の基節骨: 骨折の高さの中心",
+      "position": [
+        -290.36,
+        -98.59,
+        61.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pp_axis_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx of the index finger, axis",
+      "name_ja": "示指の基節骨: 長軸の向き",
+      "position": [
+        -284.52,
+        -81.44,
+        53.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pp_radial_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx of the index finger, radial direction",
+      "name_ja": "示指の基節骨: 橈側の向き",
+      "position": [
+        -299.92,
+        -95.97,
+        60.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire1_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx fracture, crossed wire 1, outer end",
+      "name_ja": "基節骨骨折: 交差鋼線 1 の外の端",
+      "position": [
+        -295.25,
+        -82.7,
+        56.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire1_tip_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx fracture, crossed wire 1, tip",
+      "name_ja": "基節骨骨折: 交差鋼線 1 の先",
+      "position": [
+        -293.54,
+        -118.51,
+        72.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire2_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx fracture, crossed wire 2, outer end",
+      "name_ja": "基節骨骨折: 交差鋼線 2 の外の端",
+      "position": [
+        -277.53,
+        -88.11,
+        58.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire2_tip_R",
+      "bone": "finger2_R",
+      "name_en": "Proximal phalanx fracture, crossed wire 2, tip",
+      "name_ja": "基節骨骨折: 交差鋼線 2 の先",
+      "position": [
+        -299.69,
+        -117.45,
+        70.12
+      ],
+      "method": "auto"
+    },
+    {
       "id": "scaphoid_axis_prox_R",
       "bone": "scaphoid_R",
       "name_en": "Long axis of the scaphoid, proximal",
@@ -24864,6 +24948,90 @@
         303.16,
         -128.7,
         82.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pp_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx of the index finger, fracture level",
+      "name_ja": "示指の基節骨: 骨折の高さの中心",
+      "position": [
+        290.16,
+        -98.72,
+        61.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pp_axis_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx of the index finger, axis",
+      "name_ja": "示指の基節骨: 長軸の向き",
+      "position": [
+        284.11,
+        -81.53,
+        53.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pp_radial_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx of the index finger, radial direction",
+      "name_ja": "示指の基節骨: 橈側の向き",
+      "position": [
+        299.69,
+        -95.99,
+        60.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire1_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx fracture, crossed wire 1, outer end",
+      "name_ja": "基節骨骨折: 交差鋼線 1 の外の端",
+      "position": [
+        295.29,
+        -82.74,
+        56.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire1_tip_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx fracture, crossed wire 1, tip",
+      "name_ja": "基節骨骨折: 交差鋼線 1 の先",
+      "position": [
+        293.3,
+        -118.53,
+        72.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire2_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx fracture, crossed wire 2, outer end",
+      "name_ja": "基節骨骨折: 交差鋼線 2 の外の端",
+      "position": [
+        277.13,
+        -88.44,
+        58.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "phalanx_wire2_tip_L",
+      "bone": "finger2_L",
+      "name_en": "Proximal phalanx fracture, crossed wire 2, tip",
+      "name_ja": "基節骨骨折: 交差鋼線 2 の先",
+      "position": [
+        299.4,
+        -117.39,
+        70.02
       ],
       "method": "auto"
     },

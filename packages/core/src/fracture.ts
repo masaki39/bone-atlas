@@ -32,7 +32,7 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
   // 手の骨の長軸に沿った座標系: 原点・近位・橈側の 3 点から作る (a は掌側)
-  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : null;
+  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : null;
   if (ray && atlas.landmarks.has(`${ray[0]}_${side}`)) {
     const [origin, base, radial] = ray.map((x) => atlas.landmark(`${x}_${side}`).position);
     const up = normalize(sub(base, origin));
@@ -646,6 +646,16 @@ export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
 
 /** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */
 const MC5_FRAME = "metacarpal5Axis";
+const PP_FRAME = "finger2Pp";
+/**
+ * 示指の基節骨の付け根寄りの横骨折。extension: 先の骨片が背側へ起きる角度 (掌側に凸に曲がる)、shortening: 近位への食い込み、dorsal: 背側へのずれ (mm)。
+ * 先の骨片には中節骨・末節骨もついて動く。
+ */
+export function proximalPhalanxFracture(side: Side, m: { extension?: number; shortening?: number; dorsal?: number } = {}): FractureSpec[] {
+  const { extension = 0, shortening = 0, dorsal = 0 } = m;
+  return [{ bone: `finger2_${side}`, frame: `${PP_FRAME}_${side}`, fragments: [{ planes: [{ n: [0.08, 1, 0.12], k: 0 }] }, { planes: [], pivot: [0, 0, 0], rotate: [extension, 0, 0], shift: [0, shortening, -dorsal] }] }];
+}
+
 const DIP_FRAME = "finger2Dip";
 /** 示指の基節骨・中節骨の側。DIP 関節の丸い頭を、背側と掌側の 2 枚の平面で囲む (骨の点からの当てはめ。食い違いは 0.25 mm 以内) */
 const ABOVE_DIP: CutPlane[] = [{ n: [-0.18, 1, 0.14], k: -1.24 }, { n: [0.01, 1, -0.37], k: -1.04 }];
