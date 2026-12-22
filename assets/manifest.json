@@ -8675,6 +8675,758 @@
       "method": "auto"
     },
     {
+      "id": "fdp1_R",
+      "bone": "lunate_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 1",
+      "name_ja": "示指の深指屈筋腱 1",
+      "position": [
+        -245.25,
+        -0.72,
+        51.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 2",
+      "name_ja": "示指の深指屈筋腱 2",
+      "position": [
+        -256.33,
+        -17.77,
+        53.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp3_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 3",
+      "name_ja": "示指の深指屈筋腱 3",
+      "position": [
+        -270.51,
+        -49.05,
+        60.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp4_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 4",
+      "name_ja": "示指の深指屈筋腱 4",
+      "position": [
+        -284.69,
+        -80.33,
+        65.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp5_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 5",
+      "name_ja": "示指の深指屈筋腱 5",
+      "position": [
+        -288.77,
+        -89.54,
+        67.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp6_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 6",
+      "name_ja": "示指の深指屈筋腱 6",
+      "position": [
+        -291.14,
+        -98.77,
+        68.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp7_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 7",
+      "name_ja": "示指の深指屈筋腱 7",
+      "position": [
+        -293.75,
+        -107.1,
+        71.48
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp8_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 8",
+      "name_ja": "示指の深指屈筋腱 8",
+      "position": [
+        -295.88,
+        -113.63,
+        74.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp9_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 9",
+      "name_ja": "示指の深指屈筋腱 9",
+      "position": [
+        -297.86,
+        -119.1,
+        79.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp10_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 10",
+      "name_ja": "示指の深指屈筋腱 10",
+      "position": [
+        -300.59,
+        -122.8,
+        82.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp11_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 11",
+      "name_ja": "示指の深指屈筋腱 11",
+      "position": [
+        -302.67,
+        -127.85,
+        86.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp12_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 12",
+      "name_ja": "示指の深指屈筋腱 12",
+      "position": [
+        -304.9,
+        -133.82,
+        94.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp13_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 13",
+      "name_ja": "示指の深指屈筋腱 13",
+      "position": [
+        -305.98,
+        -135.51,
+        97.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.8
+      }
+    },
+    {
+      "id": "fdp14_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum profundus tendon, index, point 14",
+      "name_ja": "示指の深指屈筋腱 14",
+      "position": [
+        -306.74,
+        -138.74,
+        99.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.8
+      }
+    },
+    {
+      "id": "fds1_R",
+      "bone": "lunate_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 1",
+      "name_ja": "示指の浅指屈筋腱 1",
+      "position": [
+        -245.25,
+        -0.72,
+        54.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 2",
+      "name_ja": "示指の浅指屈筋腱 2",
+      "position": [
+        -256.33,
+        -17.77,
+        56.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds3_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 3",
+      "name_ja": "示指の浅指屈筋腱 3",
+      "position": [
+        -270.51,
+        -48.75,
+        63.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds4_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 4",
+      "name_ja": "示指の浅指屈筋腱 4",
+      "position": [
+        -284.69,
+        -79.72,
+        68.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds5_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 5",
+      "name_ja": "示指の浅指屈筋腱 5",
+      "position": [
+        -288.77,
+        -88.3,
+        70.32
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds6_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 6",
+      "name_ja": "示指の浅指屈筋腱 6",
+      "position": [
+        -290.74,
+        -96.03,
+        70.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds7_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 7",
+      "name_ja": "示指の浅指屈筋腱 7",
+      "position": [
+        -292.1,
+        -101.05,
+        70.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds_radial1_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 1",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 1",
+      "position": [
+        -291.41,
+        -95.84,
+        70.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial2_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 2",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 2",
+      "position": [
+        -293.46,
+        -101.1,
+        70.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial3_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 3",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 3",
+      "position": [
+        -296.73,
+        -106.53,
+        71.52
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial4_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 4",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 4",
+      "position": [
+        -299.41,
+        -113.02,
+        73.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial5_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 5",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 5",
+      "position": [
+        -301.49,
+        -118.64,
+        77.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial6_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 6",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 6",
+      "position": [
+        -303.67,
+        -123.25,
+        80.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial7_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 7",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 7",
+      "position": [
+        -304.28,
+        -128.33,
+        83.78
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar1_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 1",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 1",
+      "position": [
+        -290.07,
+        -96.21,
+        70.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar2_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 2",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 2",
+      "position": [
+        -290.97,
+        -101.78,
+        70.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar3_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 3",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 3",
+      "position": [
+        -290.99,
+        -108.1,
+        72.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar4_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 4",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 4",
+      "position": [
+        -292.34,
+        -114.96,
+        74.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar5_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 5",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 5",
+      "position": [
+        -294.23,
+        -120.63,
+        78.82
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar6_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 6",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 6",
+      "position": [
+        -297.51,
+        -124.42,
+        82.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar7_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 7",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 7",
+      "position": [
+        -300.43,
+        -129.06,
+        84.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "flexor_A1_a_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A1, index, a",
+      "name_ja": "示指のA1滑車 (a)",
+      "position": [
+        -284.84,
+        -81.46,
+        62.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.6,
+        "h": 8.6
+      }
+    },
+    {
+      "id": "flexor_A1_b_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A1, index, b",
+      "name_ja": "示指のA1滑車 (b)",
+      "position": [
+        -288.49,
+        -89.87,
+        65.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.6,
+        "h": 8.6
+      }
+    },
+    {
+      "id": "flexor_A1_top_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A1, index, top",
+      "name_ja": "示指のA1滑車 (top)",
+      "position": [
+        -286.59,
+        -82.64,
+        71.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.6,
+        "h": 8.6
+      }
+    },
+    {
+      "id": "flexor_A2_a_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A2, index, a",
+      "name_ja": "示指のA2滑車 (a)",
+      "position": [
+        -289.4,
+        -92.99,
+        65.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.2,
+        "h": 7.4
+      }
+    },
+    {
+      "id": "flexor_A2_b_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A2, index, b",
+      "name_ja": "示指のA2滑車 (b)",
+      "position": [
+        -293.59,
+        -107.77,
+        68.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.2,
+        "h": 7.4
+      }
+    },
+    {
+      "id": "flexor_A2_top_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A2, index, top",
+      "name_ja": "示指のA2滑車 (top)",
+      "position": [
+        -291.97,
+        -98.68,
+        74.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.2,
+        "h": 7.4
+      }
+    },
+    {
+      "id": "flexor_A3_a_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A3, index, a",
+      "name_ja": "示指のA3滑車 (a)",
+      "position": [
+        -298.15,
+        -120.29,
+        77.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "flexor_A3_b_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A3, index, b",
+      "name_ja": "示指のA3滑車 (b)",
+      "position": [
+        -299.58,
+        -122.3,
+        79.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "flexor_A3_top_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A3, index, top",
+      "name_ja": "示指のA3滑車 (top)",
+      "position": [
+        -298.42,
+        -117.02,
+        82.67
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "flexor_A4_a_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A4, index, a",
+      "name_ja": "示指のA4滑車 (a)",
+      "position": [
+        -301.92,
+        -128.08,
+        82.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 4.8
+      }
+    },
+    {
+      "id": "flexor_A4_b_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A4, index, b",
+      "name_ja": "示指のA4滑車 (b)",
+      "position": [
+        -303.89,
+        -133.08,
+        87.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 4.8
+      }
+    },
+    {
+      "id": "flexor_A4_top_R",
+      "bone": "finger2_R",
+      "name_en": "Flexor pulley A4, index, top",
+      "name_ja": "示指のA4滑車 (top)",
+      "position": [
+        -302.97,
+        -127.2,
+        88.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 4.8
+      }
+    },
+    {
       "id": "scaphoid_axis_prox_R",
       "bone": "scaphoid_R",
       "name_en": "Long axis of the scaphoid, proximal",
@@ -18722,6 +19474,758 @@
         72.22
       ],
       "method": "auto"
+    },
+    {
+      "id": "fdp1_L",
+      "bone": "lunate_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 1",
+      "name_ja": "示指の深指屈筋腱 1",
+      "position": [
+        246.13,
+        -1.15,
+        51.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 2",
+      "name_ja": "示指の深指屈筋腱 2",
+      "position": [
+        255.28,
+        -19.25,
+        52.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp3_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 3",
+      "name_ja": "示指の深指屈筋腱 3",
+      "position": [
+        269.87,
+        -49.73,
+        60.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp4_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 4",
+      "name_ja": "示指の深指屈筋腱 4",
+      "position": [
+        284.46,
+        -80.21,
+        65.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp5_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 5",
+      "name_ja": "示指の深指屈筋腱 5",
+      "position": [
+        288.44,
+        -89.91,
+        67.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp6_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 6",
+      "name_ja": "示指の深指屈筋腱 6",
+      "position": [
+        291.1,
+        -98.96,
+        68.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp7_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 7",
+      "name_ja": "示指の深指屈筋腱 7",
+      "position": [
+        293.61,
+        -107.16,
+        71.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp8_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 8",
+      "name_ja": "示指の深指屈筋腱 8",
+      "position": [
+        295.56,
+        -113.64,
+        74.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp9_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 9",
+      "name_ja": "示指の深指屈筋腱 9",
+      "position": [
+        297.65,
+        -119.12,
+        79.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp10_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 10",
+      "name_ja": "示指の深指屈筋腱 10",
+      "position": [
+        300.38,
+        -122.5,
+        82.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp11_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 11",
+      "name_ja": "示指の深指屈筋腱 11",
+      "position": [
+        302.39,
+        -127.95,
+        85.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp12_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 12",
+      "name_ja": "示指の深指屈筋腱 12",
+      "position": [
+        304.62,
+        -133.83,
+        93.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "fdp13_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 13",
+      "name_ja": "示指の深指屈筋腱 13",
+      "position": [
+        305.71,
+        -135.74,
+        97.19
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.8
+      }
+    },
+    {
+      "id": "fdp14_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum profundus tendon, index, point 14",
+      "name_ja": "示指の深指屈筋腱 14",
+      "position": [
+        306.57,
+        -139.37,
+        99.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.8
+      }
+    },
+    {
+      "id": "fds1_L",
+      "bone": "lunate_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 1",
+      "name_ja": "示指の浅指屈筋腱 1",
+      "position": [
+        246.13,
+        -1.15,
+        54.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 2",
+      "name_ja": "示指の浅指屈筋腱 2",
+      "position": [
+        255.28,
+        -19.25,
+        55.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds3_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 3",
+      "name_ja": "示指の浅指屈筋腱 3",
+      "position": [
+        269.87,
+        -49.43,
+        63.78
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds4_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 4",
+      "name_ja": "示指の浅指屈筋腱 4",
+      "position": [
+        284.46,
+        -79.61,
+        68.61
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds5_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 5",
+      "name_ja": "示指の浅指屈筋腱 5",
+      "position": [
+        288.44,
+        -88.7,
+        70.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds6_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 6",
+      "name_ja": "示指の浅指屈筋腱 6",
+      "position": [
+        290.61,
+        -96.23,
+        70.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds7_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, point 7",
+      "name_ja": "示指の浅指屈筋腱 7",
+      "position": [
+        291.94,
+        -101.22,
+        70.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "fds_radial1_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 1",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 1",
+      "position": [
+        291.28,
+        -96.03,
+        70.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial2_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 2",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 2",
+      "position": [
+        293.28,
+        -101.26,
+        70.49
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial3_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 3",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 3",
+      "position": [
+        296.57,
+        -106.56,
+        71.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial4_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 4",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 4",
+      "position": [
+        299.09,
+        -112.97,
+        73.67
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial5_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 5",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 5",
+      "position": [
+        301.28,
+        -118.6,
+        77.71
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial6_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 6",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 6",
+      "position": [
+        303.46,
+        -122.97,
+        80.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_radial7_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, radial slip, point 7",
+      "name_ja": "示指の浅指屈筋腱の橈側の束 7",
+      "position": [
+        304.01,
+        -128.47,
+        83.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar1_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 1",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 1",
+      "position": [
+        289.94,
+        -96.42,
+        70.49
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar2_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 2",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 2",
+      "position": [
+        290.8,
+        -101.97,
+        70.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar3_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 3",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 3",
+      "position": [
+        290.85,
+        -108.2,
+        72.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar4_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 4",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 4",
+      "position": [
+        292.03,
+        -114.99,
+        74.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar5_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 5",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 5",
+      "position": [
+        294.03,
+        -120.68,
+        78.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar6_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 6",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 6",
+      "position": [
+        297.29,
+        -124.12,
+        82.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "fds_ulnar7_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor digitorum superficialis tendon, index, ulnar slip, point 7",
+      "name_ja": "示指の浅指屈筋腱の尺側の束 7",
+      "position": [
+        300.16,
+        -129.19,
+        84.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.1,
+        "h": 0.75
+      }
+    },
+    {
+      "id": "flexor_A1_a_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A1, index, a",
+      "name_ja": "示指のA1滑車 (a)",
+      "position": [
+        284.65,
+        -81.46,
+        62.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.6,
+        "h": 8.6
+      }
+    },
+    {
+      "id": "flexor_A1_b_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A1, index, b",
+      "name_ja": "示指のA1滑車 (b)",
+      "position": [
+        288.16,
+        -90.03,
+        65.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.6,
+        "h": 8.6
+      }
+    },
+    {
+      "id": "flexor_A1_top_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A1, index, top",
+      "name_ja": "示指のA1滑車 (top)",
+      "position": [
+        286.43,
+        -83.0,
+        72.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.6,
+        "h": 8.6
+      }
+    },
+    {
+      "id": "flexor_A2_a_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A2, index, a",
+      "name_ja": "示指のA2滑車 (a)",
+      "position": [
+        289.14,
+        -93.23,
+        65.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.2,
+        "h": 7.4
+      }
+    },
+    {
+      "id": "flexor_A2_b_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A2, index, b",
+      "name_ja": "示指のA2滑車 (b)",
+      "position": [
+        293.5,
+        -107.95,
+        68.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.2,
+        "h": 7.4
+      }
+    },
+    {
+      "id": "flexor_A2_top_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A2, index, top",
+      "name_ja": "示指のA2滑車 (top)",
+      "position": [
+        291.78,
+        -98.87,
+        74.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.2,
+        "h": 7.4
+      }
+    },
+    {
+      "id": "flexor_A3_a_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A3, index, a",
+      "name_ja": "示指のA3滑車 (a)",
+      "position": [
+        297.91,
+        -120.19,
+        77.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "flexor_A3_b_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A3, index, b",
+      "name_ja": "示指のA3滑車 (b)",
+      "position": [
+        299.41,
+        -122.07,
+        79.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "flexor_A3_top_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A3, index, top",
+      "name_ja": "示指のA3滑車 (top)",
+      "position": [
+        298.09,
+        -116.72,
+        82.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "flexor_A4_a_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A4, index, a",
+      "name_ja": "示指のA4滑車 (a)",
+      "position": [
+        301.67,
+        -128.05,
+        82.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 4.8
+      }
+    },
+    {
+      "id": "flexor_A4_b_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A4, index, b",
+      "name_ja": "示指のA4滑車 (b)",
+      "position": [
+        303.73,
+        -132.93,
+        87.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 4.8
+      }
+    },
+    {
+      "id": "flexor_A4_top_L",
+      "bone": "finger2_L",
+      "name_en": "Flexor pulley A4, index, top",
+      "name_ja": "示指のA4滑車 (top)",
+      "position": [
+        302.76,
+        -127.03,
+        88.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 4.8
+      }
     },
     {
       "id": "scaphoid_axis_prox_L",
