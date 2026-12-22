@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, perilunateDislocation, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, perilunateDislocation, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -40,6 +40,12 @@ const LUNATE_COLUMN = [...["scaphoid", "trapezium", "trapezoid", "triquetrum", "
 const LUNATE_HIDDEN = [...RIGHT_ARM, ...[1, 2, 3, 4, 5].map((i) => `finger${i}_L`)];
 const LUNATE_FOCUS = ["radial_styloid_L", "lunate_axis_prox_L", "sl_wire2_tip_L", "radial_dorsal_rim_L", "metacarpal5_base_L"];
 const perilunate: SceneSpec = { soft: none, fractures: perilunateDislocation("L", { back: 13, up: 3, tilt: 12 }), jointLigaments: [{ kind: "scapholunate", side: "L", torn: true }] };
+
+/** 三角線維軟骨 (左)。手根骨と手を外して、指先の側から橈骨と尺骨の端を見る */
+const HAND_L = ["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate", ...[1, 2, 3, 4, 5].flatMap((i) => [`metacarpal${i}`, `finger${i}`])].map((b) => `${b}_L`);
+const TFCC_HIDDEN = [...RIGHT_ARM, ...HAND_L, "humerus_L"];
+const TFCC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "radial_dorsal_rim_L", "tfcc_lower1_L", "tfcc_tunnel_tip_L"];
+const tfccTorn: SceneSpec = { soft: none, fractures: ulnarHeadSubluxation("L", 5), jointLigaments: [{ kind: "tfcc", side: "L", torn: true }] };
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -565,6 +571,97 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The displacement of the carpal bones and the tilt of the lunate", "The number, thickness (1.2 mm) and direction of the wires and the position of the anchor", "The lunotriquetral ligament, capsule and median nerve are not drawn"],
+    },
+  },
+  {
+    id: "tfcc-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "三角線維軟骨複合体 (TFCC) 損傷 (左)",
+    name_en: "Triangular fibrocartilage complex (TFCC) tear (left)",
+    summary: "橈骨と尺骨の端の間に張る三角の軟骨が、尺骨の小窩 (茎状突起の付け根のくぼみ) から剥がれ、尺骨の頭が背側へ浮く。手根骨と手を外し、左の前腕の端を指先の側から見た図。",
+    points: [
+      "手首の小指側の痛みの原因になる。手をついたり、前腕を強くねじったりして切れる",
+      "TFCC は手首の尺側にかかる力を伝え、橈骨と尺骨の端の関節 (遠位橈尺関節) を安定させる。とくに小窩に付く深い線維が大事",
+      "血管は外側の縁に多く、中央にはほとんどない。このため縁の断裂は縫えば治りやすく、中央の断裂は縫っても治りにくい",
+      "小窩を押した痛み (fovea sign) と、尺骨の頭を前後に動かしたときのゆるさを反対側と比べる",
+      "症状のない人の MRI でも、103 人中 39 人に TFCC の異常があった。画像だけで決めない",
+    ],
+    groups: GROUPS,
+    hidden: TFCC_HIDDEN,
+    focus: TFCC_FOCUS,
+    view: "inferior",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "tfcc", side: "L" }] },
+    after: tfccTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["軟骨の輪郭・厚さ (約 1.6 mm)・切れる場所", "尺骨の頭が背側へ浮く量 (5 mm)", "浅い線維・尺側の側副靱帯・腱鞘など、まわりの組織は描いていない"],
+    en: {
+      name: "Triangular fibrocartilage complex (TFCC) tear (left)",
+      summary: "The triangular cartilage between the ends of the radius and ulna pulls off the ulnar fovea, the pit at the base of the styloid, and the ulnar head rides backwards. The carpal bones and hand are removed, and the end of the left forearm is seen from the fingers.",
+      points: [
+        "A cause of pain on the little-finger side of the wrist. It tears in a fall on the hand or a forceful twist of the forearm",
+        "The TFCC carries load across the ulnar side of the wrist and steadies the joint between the ends of the radius and ulna. The deep fibres at the fovea matter most",
+        "Blood vessels reach the outer edge but hardly the centre, so tears at the edge can heal after repair and central ones heal poorly",
+        "Tenderness over the fovea (fovea sign) and looseness of the ulnar head are compared with the other side",
+        "MRI showed TFCC abnormalities in 39 of 103 people without symptoms, so images alone do not decide",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The outline and thickness (about 1.6 mm) of the cartilage and the site of the tear", "The backward shift of the ulnar head (5 mm)", "Superficial fibres, ulnar collateral ligament, tendon sheath and other surrounding tissue are not drawn"],
+    },
+  },
+  {
+    id: "tfcc-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "三角線維軟骨の小窩への縫合術 (左)",
+    name_en: "TFCC repair to the fovea (left)",
+    summary: "尺骨の外側から小窩へ細い骨孔を開け、軟骨に掛けた糸を通して引き寄せ、骨の外で結ぶ。手根骨と手を外し、左の前腕の端を指先の側から見た図。",
+    points: [
+      "まず固定などの保存治療を行い、痛みや遠位橈尺関節のゆるみが続くときに考える",
+      "小窩の瘢痕を除いて血の出る骨を出し、そこへ軟骨を縫い付ける。骨孔に糸を通す方法と、アンカーを使う方法がある",
+      "屍体を使った研究をまとめた報告では、骨孔を使う方法がもっとも安定して強かった",
+      "関節鏡と直視下で、2 年後の成績に差がなかったという報告がある。79 例中 10 例 (12.6%) で不安定が再発した",
+      "手術のあとは、肘の上までの副子で 4 週ほど前腕のねじりを止める。尺骨が長いときは尺骨を短くする手術を加えることがある",
+    ],
+    groups: GROUPS,
+    hidden: TFCC_HIDDEN,
+    focus: TFCC_FOCUS,
+    view: "inferior",
+    measures: [],
+    before: tfccTorn,
+    after: {
+      soft: none,
+      ghost: ["ulna_L"],
+      jointLigaments: [{ kind: "tfcc", side: "L" }],
+      implants: [{ kind: "tfccTunnel", side: "L" }, { kind: "tfccSuture", side: "L" }],
+    },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["尺骨の頭を元の位置に戻す", "尺骨の外側から小窩へ、細い骨孔を 2 本開ける", "軟骨に糸を掛けて骨孔に通し、小窩へ引き寄せて骨の外で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: [STEP_ASSUMPTION, "骨孔の本数・太さ (1.5 mm)・位置・向きと、糸の掛け方", "軟骨の輪郭と厚さ、切れる場所、尺骨の頭が浮く量"],
+    en: {
+      name: "TFCC repair to the fovea (left)",
+      summary: "Narrow tunnels are drilled from the outer side of the ulna to the fovea. Sutures through the cartilage are drawn into them and tied outside the bone. The carpal bones and hand are removed, and the end of the left forearm is seen from the fingers.",
+      points: [
+        "Splinting and other nonoperative care come first. Surgery is considered when pain or looseness of the distal radioulnar joint persists",
+        "Scar is cleared from the fovea down to bleeding bone and the cartilage is sewn to it, through bone tunnels or with an anchor",
+        "In a review of cadaver studies, bone tunnels gave the most stable and strongest repair",
+        "One study found no difference between arthroscopic and open repair at two years. Instability returned in 10 of 79 patients (12.6%)",
+        "A splint to above the elbow stops the forearm from twisting for about 4 weeks. A long ulna may be shortened as well",
+      ],
+      steps: ["Bring the ulnar head back into place", "Drill two narrow tunnels from the outer side of the ulna to the fovea", "Pass sutures through the cartilage and the tunnels, pull it to the fovea and tie them outside the bone"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, width (1.5 mm), position and direction of the tunnels and the pattern of the suture", "The outline and thickness of the cartilage, the site of the tear and the shift of the ulnar head"],
     },
   },
 ];

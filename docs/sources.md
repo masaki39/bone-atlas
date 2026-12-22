@@ -211,6 +211,11 @@
 | 舟状月状骨靱帯修復術 | 途中の断裂は縫合、剥離はアンカー。背側の関節包固定で補強。長期にすき間 2.7→3.9 mm、角度 56→62° へ戻った報告 | 検索の抜粋で確認 ([PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294), [PMC7355074](https://pmc.ncbi.nlm.nih.gov/articles/PMC7355074))。鋼線で月状骨・有頭骨に留めることは一般的な知識。鋼線とアンカーの位置・太さは推定 | [PMC5644424](https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424), [PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294) |
 | 月状骨周囲脱臼 | 手根骨のけがの 10% 未満、最大 25% が見逃される、経舟状骨型 61%。Mayfield I〜IV。正中神経の圧迫は約 1/3 | 割合の 3 つは一致 (全文)。Mayfield 分類と正中神経は検索の抜粋で確認。側面像の並びは一般的な知識。ずれの量は推定 | [PMC5887120](https://pmc.ncbi.nlm.nih.gov/articles/PMC5887120), [PMC9038303](https://pmc.ncbi.nlm.nih.gov/articles/PMC9038303), [PMC11833847](https://pmc.ncbi.nlm.nih.gov/articles/PMC11833847) |
 | 月状骨周囲脱臼の整復固定術 | 1 週以内の手術で機能がよい。鋼線は 6 週で抜去。遅れや不十分な治療で痛み・こわばり・関節症 | 6 週は 1 例の報告の全文。時期と成績は検索の抜粋で確認。鋼線の組み合わせと掌側から入る場合は一般的な知識。鋼線の位置は推定 | [PMC5887120](https://pmc.ncbi.nlm.nih.gov/articles/PMC5887120), [PMC9038303](https://pmc.ncbi.nlm.nih.gov/articles/PMC9038303), [PMC3293970](https://pmc.ncbi.nlm.nih.gov/articles/PMC3293970) |
+| 三角線維軟骨複合体 (TFCC) 損傷 | 荷重の伝達と遠位橈尺関節の安定。深い線維が小窩に付く。血管は周辺に多く中央はほぼない。無症状の 103 人の MRI で 39 人に異常 | 一致 (全文)。中央の断裂が治りにくいことは検索の抜粋。受傷の仕方は一般的な知識。円板の形・厚さ・ずれの量は推定 | [PMC13854831](https://pmc.ncbi.nlm.nih.gov/articles/PMC13854831), [PMC7850810](https://pmc.ncbi.nlm.nih.gov/articles/PMC7850810) |
+| TFCC の小窩への縫合術 | 骨孔を使う方法が屍体の研究でもっとも安定・強い。関節鏡と直視下で 2 年後に差なし、79 例中 10 例 (12.6%) で不安定が再発、上腕までの副子 4 週、尺骨短縮の追加 | 一致 (全文)。骨孔の位置と糸の掛け方は推定 | [PMC10617480](https://pmc.ncbi.nlm.nih.gov/articles/PMC10617480), [PMC11122638](https://pmc.ncbi.nlm.nih.gov/articles/PMC11122638) |
+| Scheuermann 病の年齢 | 12〜16 歳 | 一致 (全文) | [PMC12194637](https://pmc.ncbi.nlm.nih.gov/articles/PMC12194637) |
+| 分離症の癒合 (長期) | 平均 9 年の CT で 22% | 一致 (全文。39 人中 9 人、平均 9.1 年) | [PMC11411009](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411009) |
+| すべりの程度 (Meyerding) | III 度 50〜75%、IV 度 75〜100%。III 度以上が高度すべり | 一致 (全文) | [PMC10276366](https://pmc.ncbi.nlm.nih.gov/articles/PMC10276366) |
 
 ## 作者が確認した推定値
 

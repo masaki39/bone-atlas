@@ -273,12 +273,12 @@ function meniscusWedge(rim: RimPoint[], f0: number, f1: number, t0 = 0, t1 = rim
 }
 
 /** 点の格子から、厚みのある膜の形を作る。inner と outer は、面の外向き (行 × 列) に沿った 2 つの面の位置 (mm) */
-function sheet(rows: THREE.Vector3[][], inner: number, outer: number): THREE.BufferGeometry {
+function sheet(rows: THREE.Vector3[][], inner: number, outer: number, out?: THREE.Vector3): THREE.BufferGeometry {
   const [m, n] = [rows.length, rows[0].length];
   const at = (j: number, i: number) => rows[Math.min(m - 1, Math.max(0, j))][Math.min(n - 1, Math.max(0, i))];
   const normal = (j: number, i: number) => at(j, i + 1).clone().sub(at(j, i - 1)).cross(at(j + 1, i).clone().sub(at(j - 1, i))).normalize();
-  // 外向きは、弧のふくらむ側
-  const bulge = at(m >> 1, n >> 1).clone().multiplyScalar(2).sub(at(m >> 1, 0)).sub(at(m >> 1, n - 1));
+  // 外向きは、弧のふくらむ側 (平らな膜は out で決める)
+  const bulge = out ?? at(m >> 1, n >> 1).clone().multiplyScalar(2).sub(at(m >> 1, 0)).sub(at(m >> 1, n - 1));
   const sign = normal(m >> 1, n >> 1).dot(bulge) < 0 ? -1 : 1;
   const layer = (d: number) => rows.map((r, j) => r.map((p, i) => p.clone().addScaledVector(normal(j, i), d * sign)));
   const [lo, hi] = [layer(inner), layer(outer)];
@@ -437,6 +437,9 @@ export class Implants {
       case "quadricepsSuture":
       case "patellarTunnels":
       case "patellarSuture":
+      case "tfcc":
+      case "tfccTunnel":
+      case "tfccSuture":
       case "scapholunate":
       case "scapholunateWires":
       case "lunotriquetralWire":
@@ -657,6 +660,11 @@ export class Implants {
         return this.addPatellarSuture(ctx, spec.side, "patellar");
       case "quadricepsSuture":
         return this.addPatellarSuture(ctx, spec.side, "quadriceps");
+      case "tfcc":
+        return this.addSheetLigament(ctx, "tfcc", ["radius", "ulna"], spec.side, spec.torn ? [0.74, 0.88] : null, [0, 1.6], this.forearmDistal(ctx, spec.side));
+      case "tfccTunnel":
+      case "tfccSuture":
+        return this.addTfccRepair(ctx, spec.side, spec.kind === "tfccSuture");
       case "scapholunate":
         return this.addSheetLigament(ctx, "sl_ligament", ["scaphoid", "lunate"], spec.side, spec.torn ? [0.14, 0.34] : null, [0.2, 1.8]);
       case "scapholunateWires":
@@ -1167,7 +1175,7 @@ export class Implants {
   }
 
   /** 上縁と下縁の線の間に張った薄い膜の靱帯。torn は断裂の両端 (長さの割合) で、2 つの断端に分かれる (切れる場所と厚さは推定)。inner・outer: 骨の面に沿う線から、膜の内と外の面までの距離 (mm) */
-  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [inner, outer] = [0.5, 2.1]): void {
+  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [inner, outer] = [0.5, 2.1], out?: THREE.Vector3): void {
     const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${key}_${k}`, side));
     if (upper.length < 2 || upper.length !== lower.length) return;
     const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
@@ -1182,7 +1190,7 @@ export class Implants {
           return a.getPoint(t).lerp(b.getPoint(t), j / (ragged.length - 1));
         });
       });
-      const mesh = new THREE.Mesh(sheet(rows, inner, outer), this.materials.membrane);
+      const mesh = new THREE.Mesh(sheet(rows, inner, outer, out), this.materials.membrane);
       mesh.name = `${key}-${bone}`;
       this.attach(ctx, bone, rows[4][0].toArray(), mesh);
     };
@@ -1534,6 +1542,36 @@ export class Implants {
       g.add(knot);
     } else g.add(cylinderBetween(p, end, 0.9, this.materials.ti));
     this.attach(ctx, `${bone}_${side}`, p.toArray(), g);
+  }
+
+  /** 前腕の骨軸の、遠位の向き */
+  private forearmDistal(ctx: SceneContext, side: Side): THREE.Vector3 {
+    const [prox, dist] = ["prox", "dist"].map((k) => v3(ctx.local(`radial_shaft_${k}_${side}`)));
+    return dist.sub(prox).normalize();
+  }
+
+  /** 尺骨の尺側から小窩へ抜ける 2 本の細い骨孔 (suture でなければ)。suture なら、骨孔から円板を通って戻り、骨の外で結んだ糸 */
+  private addTfccRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    if (!ctx.atlas.landmarks.has(`tfcc_tunnel_tip_${side}`)) return;
+    const [entry, tip] = ["tfcc_tunnel", "tfcc_tunnel_tip"].map((id) => v3(ctx.local(`${id}_${side}`)));
+    const [a, b] = ["upper", "lower"].map((k) => new THREE.CatmullRomCurve3(this.ligamentLine(ctx, `tfcc_${k}`, side), false, "centripetal"));
+    const across = b.getPoint(1).sub(a.getPoint(1)).normalize();
+    const distal = tip.clone().sub(entry).normalize();
+    const out = this.forearmDistal(ctx, side);
+    const g = new THREE.Group();
+    g.name = `tfcc-${suture ? "suture" : "tunnel"}-${side}`;
+    g.userData.axis = distal.clone().negate();
+    const lane = (p: THREE.Vector3, k: number) => p.clone().addScaledVector(across, k * 1.5);
+    if (suture) {
+      const on = (t: number, v: number) => a.getPoint(t).lerp(b.getPoint(t), v).addScaledVector(out, 2);
+      const [e, w] = [entry.clone().addScaledVector(distal, -0.8), tip.clone().addScaledVector(distal, 0.5)];
+      const loop = [lane(e, 0), lane(e, -1), lane(w, -1), on(0.82, 0.2), on(0.68, 0.3), on(0.64, 0.5), on(0.68, 0.7), on(0.82, 0.8), lane(w, 1), lane(e, 1), lane(e, 0)];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.3), 8, 8), this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.9, 14, 10), this.materials.polyethylene);
+      knot.position.copy(e);
+      g.add(knot);
+    } else for (const k of [-1, 1]) g.add(cylinderBetween(lane(entry, k), lane(tip, k), 0.75, this.materials.tube));
+    this.attach(ctx, `ulna_${side}`, entry.toArray(), g);
   }
 
   /** 手根骨どうしを留める、太さ 1.2 mm の鋼線 (`<prefix>N` から `<prefix>N_tip` へ) */

@@ -8523,6 +8523,222 @@
       "method": "auto"
     },
     {
+      "id": "tfcc_upper1_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 1",
+      "name_ja": "三角線維軟骨の背側の縁 1",
+      "position": [
+        -251.0,
+        -1.45,
+        31.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper2_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 2",
+      "name_ja": "三角線維軟骨の背側の縁 2",
+      "position": [
+        -249.08,
+        -1.34,
+        31.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper3_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 3",
+      "name_ja": "三角線維軟骨の背側の縁 3",
+      "position": [
+        -247.16,
+        -1.22,
+        32.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper4_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 4",
+      "name_ja": "三角線維軟骨の背側の縁 4",
+      "position": [
+        -245.24,
+        -1.11,
+        33.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper5_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 5",
+      "name_ja": "三角線維軟骨の背側の縁 5",
+      "position": [
+        -243.33,
+        -1.0,
+        33.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper6_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 6",
+      "name_ja": "三角線維軟骨の背側の縁 6",
+      "position": [
+        -241.41,
+        -0.89,
+        34.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper7_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 7",
+      "name_ja": "三角線維軟骨の背側の縁 7",
+      "position": [
+        -239.49,
+        -0.78,
+        34.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper8_R",
+      "bone": "ulna_R",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 8",
+      "name_ja": "三角線維軟骨の背側の縁 8",
+      "position": [
+        -237.72,
+        -1.6,
+        35.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower1_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 1",
+      "name_ja": "三角線維軟骨の掌側の縁 1",
+      "position": [
+        -250.3,
+        0.68,
+        43.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower2_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 2",
+      "name_ja": "三角線維軟骨の掌側の縁 2",
+      "position": [
+        -248.45,
+        0.6,
+        43.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower3_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 3",
+      "name_ja": "三角線維軟骨の掌側の縁 3",
+      "position": [
+        -246.59,
+        0.51,
+        42.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower4_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 4",
+      "name_ja": "三角線維軟骨の掌側の縁 4",
+      "position": [
+        -244.74,
+        0.43,
+        42.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower5_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 5",
+      "name_ja": "三角線維軟骨の掌側の縁 5",
+      "position": [
+        -242.88,
+        0.35,
+        41.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower6_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 6",
+      "name_ja": "三角線維軟骨の掌側の縁 6",
+      "position": [
+        -241.03,
+        0.27,
+        41.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower7_R",
+      "bone": "radius_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 7",
+      "name_ja": "三角線維軟骨の掌側の縁 7",
+      "position": [
+        -239.18,
+        0.18,
+        40.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower8_R",
+      "bone": "ulna_R",
+      "name_en": "Triangular fibrocartilage, volar edge, point 8",
+      "name_ja": "三角線維軟骨の掌側の縁 8",
+      "position": [
+        -237.47,
+        -0.83,
+        40.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_tunnel_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar bone tunnel, outer opening",
+      "name_ja": "尺骨の骨孔の入口",
+      "position": [
+        -232.0,
+        5.53,
+        36.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_tunnel_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar bone tunnel, opening at the fovea",
+      "name_ja": "尺骨の骨孔の小窩側の出口",
+      "position": [
+        -237.87,
+        0.28,
+        37.62
+      ],
+      "method": "auto"
+    },
+    {
       "id": "humeral_head_center_R",
       "bone": "humerus_R",
       "name_en": "Center of humeral head",
@@ -17240,6 +17456,222 @@
         247.33,
         -7.32,
         40.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper1_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 1",
+      "name_ja": "三角線維軟骨の背側の縁 1",
+      "position": [
+        250.91,
+        -1.09,
+        31.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper2_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 2",
+      "name_ja": "三角線維軟骨の背側の縁 2",
+      "position": [
+        249.01,
+        -0.99,
+        32.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper3_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 3",
+      "name_ja": "三角線維軟骨の背側の縁 3",
+      "position": [
+        247.11,
+        -0.9,
+        32.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper4_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 4",
+      "name_ja": "三角線維軟骨の背側の縁 4",
+      "position": [
+        245.22,
+        -0.82,
+        33.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper5_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 5",
+      "name_ja": "三角線維軟骨の背側の縁 5",
+      "position": [
+        243.33,
+        -0.81,
+        34.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper6_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 6",
+      "name_ja": "三角線維軟骨の背側の縁 6",
+      "position": [
+        241.41,
+        -0.61,
+        34.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper7_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 7",
+      "name_ja": "三角線維軟骨の背側の縁 7",
+      "position": [
+        239.51,
+        -0.51,
+        35.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_upper8_L",
+      "bone": "ulna_L",
+      "name_en": "Triangular fibrocartilage, dorsal edge, point 8",
+      "name_ja": "三角線維軟骨の背側の縁 8",
+      "position": [
+        237.69,
+        -0.85,
+        36.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower1_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 1",
+      "name_ja": "三角線維軟骨の掌側の縁 1",
+      "position": [
+        250.52,
+        1.06,
+        43.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower2_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 2",
+      "name_ja": "三角線維軟骨の掌側の縁 2",
+      "position": [
+        248.65,
+        0.96,
+        43.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower3_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 3",
+      "name_ja": "三角線維軟骨の掌側の縁 3",
+      "position": [
+        246.79,
+        0.86,
+        42.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower4_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 4",
+      "name_ja": "三角線維軟骨の掌側の縁 4",
+      "position": [
+        244.93,
+        0.74,
+        42.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower5_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 5",
+      "name_ja": "三角線維軟骨の掌側の縁 5",
+      "position": [
+        243.08,
+        0.55,
+        41.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower6_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 6",
+      "name_ja": "三角線維軟骨の掌側の縁 6",
+      "position": [
+        241.2,
+        0.56,
+        41.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower7_L",
+      "bone": "radius_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 7",
+      "name_ja": "三角線維軟骨の掌側の縁 7",
+      "position": [
+        239.34,
+        0.46,
+        40.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_lower8_L",
+      "bone": "ulna_L",
+      "name_en": "Triangular fibrocartilage, volar edge, point 8",
+      "name_ja": "三角線維軟骨の掌側の縁 8",
+      "position": [
+        237.54,
+        -0.08,
+        40.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_tunnel_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar bone tunnel, outer opening",
+      "name_ja": "尺骨の骨孔の入口",
+      "position": [
+        231.58,
+        6.29,
+        36.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tfcc_tunnel_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar bone tunnel, opening at the fovea",
+      "name_ja": "尺骨の骨孔の小窩側の出口",
+      "position": [
+        237.96,
+        0.53,
+        38.06
       ],
       "method": "auto"
     },
