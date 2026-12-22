@@ -636,6 +636,12 @@ export function perilunateDislocation(side: Side, m: { back?: number; up?: numbe
   }));
 }
 
+/** 遠位橈尺関節の不安定: 尺骨の遠位が背側へ浮く (back: mm)。肘の近くを支点に尺骨を傾ける */
+export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
+  const lever = 240; // 支点から尺骨頭まで (mm)
+  return [{ bone: `ulna_${side}`, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [(Math.asin(back / lever) * 180) / Math.PI, 0, 0] }] }];
+}
+
 // ------------------------------------------------------------ 第5中手骨
 
 /** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */

@@ -48,6 +48,7 @@ import both_column  # noqa: E402
 import distal_humerus  # noqa: E402
 import biceps  # noqa: E402
 import scapholunate  # noqa: E402
+import tfcc  # noqa: E402
 import tension  # noqa: E402
 import thumb  # noqa: E402
 import ucl  # noqa: E402
@@ -312,6 +313,7 @@ def main() -> None:
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         thumb.add_thumb(lm, meshes, s)
         scapholunate.add_scapholunate(lm, meshes, s)
+        tfcc.add_tfcc(lm, meshes, s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)

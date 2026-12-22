@@ -139,6 +139,7 @@
 - New scenarios `thumb-ucl-tear` and `thumb-ucl-repair` (`thumbUlnarOpening`, `jointLigaments` kind `thumbUcl`, implants `thumbUclAnchor` and `thumbUclSuture`, landmarks `thumb_*`).
 - New scenarios `scapholunate-dissociation` and `scapholunate-repair` (`scapholunateDissociation`, measures `SLA-*` and `SLG-*`, `jointLigaments` kind `scapholunate`, implants `scapholunateWires`, `scapholunateAnchor` and `scapholunateSuture`).
 - New scenarios `perilunate-dislocation` and `perilunate-fixation` (`perilunateDislocation`, implant `lunotriquetralWire`).
+- New scenarios `tfcc-tear` and `tfcc-repair` (`ulnarHeadSubluxation`, `jointLigaments` kind `tfcc`, implants `tfccTunnel` and `tfccSuture`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0
