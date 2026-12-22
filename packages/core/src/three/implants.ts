@@ -489,6 +489,9 @@ export class Implants {
       case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
+      case "labrum":
+      case "labrumAnchors":
+      case "labrumSutures":
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
@@ -750,6 +753,11 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "malletJointWire":
         return this.addFingerWire(ctx, spec.side, "mallet_joint", 0.45);
+      case "labrum":
+        return this.addLabrum(ctx, spec.side, !!spec.torn);
+      case "labrumAnchors":
+      case "labrumSutures":
+        return this.addLabrumRepair(ctx, spec.side, spec.kind === "labrumSutures");
       case "kneeFixatorPins":
       case "kneeFixatorBars":
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
@@ -1378,6 +1386,84 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+  }
+
+  /** 関節窩の縁に沿う座標系。deg は上から前へ回る角度。r: 縁から外へ、n: 面から外へ (mm) */
+  private labrumFrame(ctx: SceneContext, side: Side) {
+    const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
+    const ids = Array.from({ length: 36 }, (_, i) => `labrum${i + 1}_${side}`);
+    if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return null;
+    const rim = new THREE.CatmullRomCurve3(ids.map((id) => v3(ctx.local(id))), true, "centripetal");
+    const [n, up, ant] = [axes.left, axes.up, axes.ant].map((a) => v3(a));
+    return {
+      n,
+      at: (deg: number, r: number, h: number) => {
+        const t = (deg * Math.PI) / 180;
+        const w = up.clone().multiplyScalar(Math.cos(t)).addScaledVector(ant, Math.sin(t));
+        return rim.getPoint((((deg % 360) + 360) % 360) / 360).addScaledVector(w, r).addScaledVector(n, h);
+      },
+    };
+  }
+
+  /**
+   * 関節唇。関節窩の縁を囲む、くさび形の断面の輪 (幅 4 mm、高さ 3 mm ほど。推定)。
+   * torn: 前下方が縁から離れ、頸部の前へ落ちる (範囲と動く量は推定)
+   */
+  private addLabrum(ctx: SceneContext, side: Side, torn: boolean): void {
+    const f = this.labrumFrame(ctx, side);
+    if (!f) return;
+    // 内側の薄い縁から、外側の厚い縁、骨に付く面へ一周する (r, h)
+    const section = [[-2.4, 0.3], [-1.2, 1.1], [0.1, 2.1], [1.2, 2.7], [2.1, 2.3], [2.4, 1], [2.1, -0.6], [1.2, -1.4], [0.2, -0.9], [-1.2, -0.1]];
+    const [turns, m] = [120, section.length];
+    const pos: number[] = [];
+    const idx: number[] = [];
+    for (let i = 0; i < turns; i++) {
+      const deg = (i * 360) / turns;
+      // 剥がれるのは 80°〜172° (前から下)
+      const k = torn ? THREE.MathUtils.smoothstep(deg, 78, 100) * (1 - THREE.MathUtils.smoothstep(deg, 150, 174)) : 0;
+      for (const [r, h] of section) pos.push(...f.at(deg, r + 4.2 * k, h - 4.5 * k).toArray());
+      for (let j = 0; j < m; j++) {
+        const [a, b, c, d] = [i * m + j, i * m + ((j + 1) % m), ((i + 1) % turns) * m + j, ((i + 1) % turns) * m + ((j + 1) % m)];
+        if (side === "L") idx.push(a, c, b, b, c, d);
+        else idx.push(a, b, c, b, d, c);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, this.materials.meniscus);
+    mesh.name = `labrum-${side}`;
+    this.attach(ctx, `scapula_${side}`, f.at(90, 0, 0).toArray(), mesh);
+  }
+
+  /** 縁に打つ 3 本のアンカー (直径 3 mm ほど) か、そこから関節唇を回す糸。結び目は関節の外側に置く */
+  private addLabrumRepair(ctx: SceneContext, side: Side, sutures: boolean): void {
+    const f = this.labrumFrame(ctx, side);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `labrum-${sutures ? "sutures" : "anchors"}-${side}`;
+    for (const i of [1, 2, 3]) {
+      const id = `labrum_anchor${i}`;
+      const [p, tip] = [v3(ctx.local(`${id}_${side}`)), v3(ctx.local(`${id}_tip_${side}`))];
+      g.userData.axis ??= p.clone().sub(tip).normalize();
+      if (!sutures) {
+        g.add(cylinderBetween(p.clone().lerp(tip, 0.3), tip, 1.5, this.materials.ti));
+        // 入口は面に沿った円で見せる
+        g.add(cylinderBetween(p.clone().addScaledVector(f.n, -3), p.clone().addScaledVector(f.n, 0.35), 1.6, this.materials.carbon));
+        continue;
+      }
+      const { deg } = ctx.atlas.landmark(`${id}_${side}`).meta as { deg: number };
+      for (const s of [-1, 1]) {
+        const over = [[-1.3, 1.5], [0, 2.6], [1.2, 3.2], [2.5, 2.7], [2.9, 1]].map(([r, h]) => f.at(deg + 3.5 * s * (1 - Math.max(0, r - 1) / 4), r, h));
+        const line = [p.clone().addScaledVector(f.n, 0.3), ...over];
+        g.add(new THREE.Mesh(buildTube(line, line.map(() => 0.42), 8, 8), this.materials.polyethylene));
+      }
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), this.materials.polyethylene);
+      knot.position.copy(f.at(deg, 2.9, 1));
+      g.add(knot);
+    }
+    this.attach(ctx, `scapula_${side}`, ctx.local(`labrum_anchor1_${side}`), g);
   }
 
   /**
