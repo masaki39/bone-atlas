@@ -359,6 +359,14 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
   ];
 }
 
+/**
+ * 足関節の外側靱帯損傷による不安定。足の骨がまとまって、下腿に対して前へずれ、内がえしに傾く (距骨の内側の角が支点)。
+ * tilt: 内がえしの角度 (度)、forward: 前へのずれ (mm)。
+ */
+export function lateralAnkleInstability(side: Side, m: { tilt?: number; forward?: number } = {}): FractureSpec[] {
+  return movedFoot(side, { planes: [], pivot: [-16, -368, 0], rotate: [0, 0, -(m.tilt ?? 0)], shift: [0, 0, m.forward ?? 0] });
+}
+
 // ------------------------------------------------------------ 上腕骨近位部
 
 /** 外科頸 (内側は骨頭のすぐ下) と、結節間溝のすぐ外側で大結節を分ける面 */
