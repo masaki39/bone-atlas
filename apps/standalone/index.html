@@ -161,7 +161,7 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     for (const g of ALL) viewer.setGroupVisible(g, cur.groups.includes(g));
     for (const b of cur.hidden || []) viewer.setBoneVisible(b, false);
     viewer.applyScene(cur.before);
-    viewer.setSection(cur.section ? viewer.landmarkWorld(cur.section.landmark)[1] + (cur.section.offset || 0) : null);
+    viewer.setSection(cur.section ? viewer.landmarkWorld(cur.section.landmark)[1] + (cur.section.offset || 0) : null, { fill: !!(cur.section && cur.section.fill) });
     viewer.setView(cur.view);
     viewer.frame(focusOf(cur), cur.focus ? 1.25 : 1.05);
     snap = {};

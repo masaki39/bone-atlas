@@ -84,7 +84,7 @@ function Cases() {
     for (const g of ALL_GROUPS) viewer.setGroupVisible(g, s.groups.includes(g));
     for (const b of s.hidden ?? []) viewer.setBoneVisible(b, false);
     viewer.applyScene(s.before);
-    viewer.setSection(s.section ? viewer.landmarkWorld(s.section.landmark)[1] + (s.section.offset ?? 0) : null);
+    viewer.setSection(s.section ? viewer.landmarkWorld(s.section.landmark)[1] + (s.section.offset ?? 0) : null, { fill: s.section?.fill });
     viewer.setView(s.view);
     viewer.frame(focusOf(viewer, s), s.focus ? 1.25 : 1.05);
     setSnap({});

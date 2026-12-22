@@ -354,7 +354,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   ),
   "laminoplasty-french-door": t(
     "French-door laminoplasty (Kurokawa)",
-    "The spinous processes are split in the midline, grooves on both sides act as hinges, and the halves are opened with spacers between them.",
+    "The spinous processes are split in the midline and a groove is cut on each side where the lamina meets the lateral mass. The thin bone left at the bottom of each groove bends as a hinge, and the halves are opened with spacers between them.",
     ["Symmetric widening", "Less bleeding from the midline epidural venous plexus", "Spacers of bone or hydroxyapatite", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
     "Myelopathy",
     "After laminoplasty",

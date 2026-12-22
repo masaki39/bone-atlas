@@ -391,6 +391,11 @@ export class SoftTissue {
     }
   }
 
+  /** 水平断で切り口に面を張るもの (脊髄)。 */
+  get sectionMeshes(): THREE.Mesh[] {
+    return this.cord?.cord ? [this.cord.cord] : [];
+  }
+
   update(ctx: SceneContext): void {
     this.updateDiscs(ctx);
     this.updateCord(ctx);

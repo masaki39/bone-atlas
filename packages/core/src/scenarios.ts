@@ -29,7 +29,7 @@ interface ScenarioDef {
   groups: string[];
   focus?: string[];
   hidden?: string[];
-  section?: { landmark: string; offset?: number };
+  section?: { landmark: string; offset?: number; fill?: boolean };
   view: ScenarioView;
   measures: MeasureDef[];
   before: SceneSpec;
@@ -51,8 +51,8 @@ export interface Scenario {
   focus?: string[];
   /** bones of `groups` to hide */
   hidden?: string[];
-  /** axial section: cut away everything above this landmark (+offset mm) */
-  section?: { landmark: string; offset?: number };
+  /** axial section: cut away everything above this landmark (+offset mm). fill: draw the cut bone as solid (hides implants inside it) */
+  section?: { landmark: string; offset?: number; fill?: boolean };
   view: ScenarioView;
   /** measurements for the table */
   measures: MeasureDef[];
@@ -209,7 +209,7 @@ const DEFS: ScenarioDef[] = [
     points: ["PI = PT + SS は常に成り立つ", "後傾は前弯の不足を補う代償 (PT > 20° が目安)", "PI は姿勢で変わらない形態の指標"],
     groups: ["pelvis", "femur", "lumbar"],
     focus: ["hip_R", "hip_L", "sacrum", "L4", "L5"],
-    view: "right",
+    view: "left",
     measures: m("PI", "PT", "SS"),
     before: { overlays: ["pelvic"] },
     after: { pose: { pelvicTilt: -15 }, overlays: ["pelvic"] },
@@ -225,7 +225,7 @@ const DEFS: ScenarioDef[] = [
     summary: "前屈では腰椎の前弯が減り、骨盤が股関節で前傾する。両者の配分が腰椎骨盤リズム。",
     points: ["前屈の前半は腰椎、後半は股関節が主体", "固定術後は股関節側の動きで代償する"],
     groups: ALL,
-    view: "right",
+    view: "left",
     measures: m("LL", "PT", "SS", "SVA"),
     before: { overlays: ["lordosis", "sva"] },
     after: { pose: mergePoses(changeLordosis(-45), changeKyphosis(8), { pelvicTilt: 28 }), overlays: ["lordosis", "sva"] },
@@ -241,7 +241,7 @@ const DEFS: ScenarioDef[] = [
     summary: "頸椎前弯・胸椎後弯・腰椎前弯がつり合い、C7 の垂線が仙骨の上に来る。加齢で前弯が減ると SVA が前へ出る。",
     points: ["PI−LL < 10°、SVA < 40 mm、PT < 20° (SRS-Schwab)", "TPA は代償の影響を受けにくい"],
     groups: ALL,
-    view: "right",
+    view: "left",
     measures: m("PI", "PT", "SS", "LL", "PI-LL", "TK", "CL", "SVA", "TPA", "T1S"),
     before: { overlays: ["lordosis", "kyphosis", "cervical", "sva"] },
     after: { pose: mergePoses(changeLordosis(-20), changeKyphosis(10), { pelvicTilt: -10 }), overlays: ["lordosis", "kyphosis", "cervical", "sva"] },
@@ -260,7 +260,7 @@ const DEFS: ScenarioDef[] = [
     points: ["L4/5 に好発、中年女性に多い", "Meyerding 分類 I–II 度がほとんど", "黄色靱帯肥厚と合わさって馬尾を圧迫する"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5", "sacrum"],
-    view: "right",
+    view: "left",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: {},
     after: DEGEN_SPONDY,
@@ -277,7 +277,7 @@ const DEFS: ScenarioDef[] = [
     points: ["分離部は骨欠損ではなく細い裂け目 (赤)。椎弓は外れるだけで形は残る", "椎弓が残るので脊柱管は広くなり、神経根は椎間孔で圧迫される", "高 PI はすべりの危険因子"],
     groups: LUMBAR,
     focus: ["L4", "L5", "sacrum"],
-    view: "right",
+    view: "left",
     measures: [L.slip("L5"), ...m("PI", "SS")],
     before: { cuts: [{ bone: "L5", kind: "parsDefect" }] },
     after: ISTHMIC,
@@ -294,7 +294,7 @@ const DEFS: ScenarioDef[] = [
     points: ["L4/5、L5/S1 に多い", "傍正中型 → 下位の根、外側型 → 同高位の根", "多くは自然退縮する"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5"],
-    view: "right",
+    view: "left",
     measures: [L.discHeight("L4")],
     before: { ghost: ["L4", "L5"] },
     after: { ...LDH_L45, ghost: ["L4", "L5"] },
@@ -311,7 +311,7 @@ const DEFS: ScenarioDef[] = [
     points: ["間欠跛行 (前屈で楽になる)", "黄色靱帯は上位椎弓の前面下半から下位椎弓の上縁に張る。椎間関節寄りほど厚く、椎間板高が減ると脊柱管へたわむ", "硬膜管の砂時計状の狭窄"],
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
-    view: "right",
+    view: "left",
     measures: [L.discHeight("L3"), L.discHeight("L4")],
     before: { soft: { flavum: LSS_NORMAL_FLAVUM }, ghost: ["L3", "L4", "L5"] },
     after: { ...LSS, ghost: ["L3", "L4", "L5"] },
@@ -330,7 +330,7 @@ const DEFS: ScenarioDef[] = [
     points: ["C5/6、C6/7 に多い", "正中型は脊髄症、外側型は神経根症", "頸椎の神経根は同じ番号の椎骨の上を出る"],
     groups: CERVICAL,
     focus: ["C3", "C4", "C5", "C6", "C7"],
-    view: "right",
+    view: "left",
     measures: [L.discHeight("C5"), ...m("CL")],
     before: { ghost: ["C5", "C6"] },
     after: { ...CDH_C56, ghost: ["C5", "C6"] },
@@ -347,7 +347,7 @@ const DEFS: ScenarioDef[] = [
     points: ["発育性脊柱管狭窄 (< 13 mm) が素地になる", "前弯が保たれていれば後方除圧が有効"],
     groups: CERVICAL,
     focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
-    view: "right",
+    view: "left",
     measures: [...m("CL", "cSVA"), L.canal("C5")],
     before: { ghost: vertebraRange("C3", "C7") },
     after: { ...CSM, ghost: vertebraRange("C3", "C7") },
@@ -370,7 +370,7 @@ const DEFS: ScenarioDef[] = [
       points: ["日本人に多い (厚生労働省の分類)", "占拠率 60% 以上や K-line (−) は前方法を考える", "分節型・混合型は術後も進行しうる"],
       groups: CERVICAL,
       focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
-      view: "right",
+      view: "left",
       measures: m("CL"),
       before: { ghost: vertebraRange("C2", "C7") },
       after: opll(type),
@@ -388,7 +388,7 @@ const DEFS: ScenarioDef[] = [
     points: ["椎弓切除後後弯に注意", "後弯では後方除圧の効果が乏しい (脊髄が前方から離れない)"],
     groups: CERVICAL,
     focus: ["C2", "C3", "C4", "C5", "C6", "C7", "T1"],
-    view: "right",
+    view: "left",
     measures: m("CL", "cSVA", "T1S"),
     before: { overlays: ["cervical"] },
     after: { pose: changeLordosis(-28, "C2", "C7", "sine"), overlays: ["cervical"] },
@@ -407,7 +407,7 @@ const DEFS: ScenarioDef[] = [
     points: ["下位胸椎 (T10–T12) に多い", "OPLL と合併しやすい", "治療は椎弓切除による後方除圧", "骨性の脊柱管前後径は変わらない。骨化巣が管の中を後ろから占め、脊髄の通り道 (黄色の管) が細くなる"],
     groups: TL,
     focus: ["T9", "T10", "T11", "T12"],
-    view: "right",
+    view: "left",
     measures: [L.canal("T10"), L.canal("T11")],
     before: { ghost: ["T10", "T11"] },
     after: OYL,
@@ -440,7 +440,7 @@ const DEFS: ScenarioDef[] = [
     summary: "椎間が骨性に癒合 (竹様脊柱) して後弯が進む。骨盤を後傾させて代償するが、やがて前方注視ができなくなる。",
     points: ["仙腸関節炎から上行する", "椎間板が骨と同じ色 = 骨性強直", "矯正には PSO などの骨切り術"],
     groups: ALL,
-    view: "right",
+    view: "left",
     measures: m("LL", "TK", "PT", "SVA", "TPA"),
     before: { overlays: ["sva"] },
     after: {
@@ -461,7 +461,7 @@ const DEFS: ScenarioDef[] = [
     points: ["思春期の男子に多い", "TK > 45° で異常、75° 前後で手術を考える"],
     groups: TL,
     focus: vertebraRange("T3", "L1"),
-    view: "right",
+    view: "left",
     measures: [...m("TK"), L.anteriorHeight("T8")],
     before: { overlays: ["kyphosis"] },
     after: SCHEUERMANN,
@@ -478,7 +478,7 @@ const DEFS: ScenarioDef[] = [
     points: ["胸腰椎移行部 (T11–L2) に多い", "前壁高 / 後壁高で程度を見る", "局所後弯が全体の後弯につながる"],
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
-    view: "right",
+    view: "left",
     measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
     before: {},
     after: OVF_L1,
@@ -495,7 +495,7 @@ const DEFS: ScenarioDef[] = [
     points: ["半定量評価 (Genant): 20–25% 軽度、25–40% 中等度、40% 以上 高度", "魚椎は中央の高さで評価する"],
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
-    view: "right",
+    view: "left",
     // 扁平椎 (L2) は前壁も後壁も同じだけ潰れるので前壁高比では見えない。椎体高で見る
     measures: [L.anteriorHeight("T12"), L.anteriorHeight("L1"), L.bodyHeight("L2")],
     before: {},
@@ -520,7 +520,7 @@ const DEFS: ScenarioDef[] = [
     points: ["中央柱 (後壁) の損傷 = Denis の three-column で不安定", "脊柱管の占拠率と神経症状で術式を選ぶ", "AO 分類 A3/A4"],
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
-    view: "right",
+    view: "left",
     measures: [L.bodyHeight("L1"), L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
     before: {},
     after: BURST_L1,
@@ -537,7 +537,7 @@ const DEFS: ScenarioDef[] = [
     points: ["腹部臓器損傷の合併が多い", "AO 分類 B 型 (後方張力帯の破綻)", "骨性 Chance は保存療法も可"],
     groups: TL,
     focus: ["T12", "L1", "L2", "L3", "L4"],
-    view: "right",
+    view: "left",
     measures: [L.localKyphosis("L1", "L3")],
     before: { cuts: [{ bone: "L2", kind: "chance", angle: 0 }] },
     after: { cuts: [{ bone: "L2", kind: "chance", angle: 18 }] },
@@ -635,7 +635,7 @@ const DEFS: ScenarioDef[] = [
     summary: "腰椎の前弯が失われ体幹が前傾する。骨盤の後傾で代償するが、PI−LL のミスマッチは残る。",
     points: ["SRS-Schwab: PI−LL、SVA、PT の 3 つの修飾因子", "骨盤後傾は代償であり、矯正の目標は PI に合わせた LL", "膝屈曲も代償に使われる"],
     groups: ALL,
-    view: "right",
+    view: "left",
     measures: m("PI", "PT", "LL", "PI-LL", "SVA", "TPA"),
     before: { overlays: ["sva", "pelvic"] },
     after: FLATBACK,
@@ -836,7 +836,7 @@ const DEFS: ScenarioDef[] = [
     points: ["L5/S1 は総腸骨動静脈の分岐の下で到達できる", "上下腹神経叢の損傷で逆行性射精", "12–20° の前弯ケージ"],
     groups: LUMBAR,
     focus: ["L4", "L5", "sacrum"],
-    view: "right",
+    view: "left",
     measures: [L.segmentalLordosis("L5"), L.discHeight("L5"), ...m("LL")],
     before: { pose: mergePoses(discHeight("L5", -0.6), { joints: { L5: { flexion: 5 } } }), soft: { degenerated: ["L5"] } },
     after: {
@@ -859,7 +859,7 @@ const DEFS: ScenarioDef[] = [
     summary: "後方要素と椎弓根、椎体の楔状部分を切除して前方を支点に閉じ、1 椎で約 30° の前弯をつくる。",
     points: ["前縁を支点にした閉じ合わせ (前方は伸ばさない)", "T10–骨盤までの長範囲固定 (S2AI)", "出血と神経障害に注意"],
     groups: ALL,
-    view: "right",
+    view: "left",
     measures: m("PI", "PT", "LL", "PI-LL", "SVA", "TPA"),
     before: FLATBACK,
     after: {
@@ -881,7 +881,7 @@ const DEFS: ScenarioDef[] = [
     summary: "まず側方から多椎間にケージを入れて椎間板高と前弯を回復させ、後方から胸椎–骨盤を固定して矯正する。",
     points: ["前方で前弯をつくる → 後方で固定 (二期的手術)", "上位固定端 (UIV) の近位隣接椎間後弯 (PJK) に注意", "骨盤固定には S2AI スクリュー"],
     groups: ALL,
-    view: "right",
+    view: "left",
     // フラットバックは矢状面の変形なので、側弯の Cobb 角ではなく矢状面の指標 (TPA) を見る
     measures: m("PT", "LL", "PI-LL", "SVA", "TPA"),
     before: FLATBACK,
@@ -908,7 +908,7 @@ const DEFS: ScenarioDef[] = [
     points: ["後方の閉じ合わせ (前方は開く)", "矯正は TK 40° 程度まで", "後弯の上下端を越えて固定"],
     groups: TL,
     focus: vertebraRange("T2", "L2"),
-    view: "right",
+    view: "left",
     measures: m("TK"),
     before: SCHEUERMANN,
     after: {
@@ -951,7 +951,7 @@ const DEFS: ScenarioDef[] = [
     points: ["もっとも矯正力の大きい骨切り (Schwab grade 5)", "脊髄の短縮・たわみに注意", "陳旧性骨折や先天性後弯が対象"],
     groups: TL,
     focus: vertebraRange("T8", "L3"),
-    view: "right",
+    view: "left",
     // TK は T12 下終板を使うので、T12 を切除したあとは測れない
     measures: [L.localKyphosis("T11", "L1"), ...m("TLK")],
     before: RIGID_KYPHOSIS,
@@ -976,7 +976,7 @@ const DEFS: ScenarioDef[] = [
     points: ["後壁損傷 (破裂骨折) ではセメント漏出に注意", "椎体高の一部回復と除痛", "隣接椎体骨折"],
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
-    view: "right",
+    view: "left",
     measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
     before: { ...OVF_L1, ghost: ["L1"] },
     after: { morphs: [{ bone: "L1", kind: "wedge", amount: 0.2 }], implants: [{ kind: "cement", bone: "L1", fill: 0.95 }], ghost: ["L1"] },
@@ -993,7 +993,7 @@ const DEFS: ScenarioDef[] = [
     points: ["骨折椎にもスクリューを入れる (中間スクリュー)", "経皮的固定が増えている", "前方支柱再建が必要なこともある (load sharing 分類)"],
     groups: TL,
     focus: ["T10", "T11", "T12", "L1", "L2", "L3"],
-    view: "right",
+    view: "left",
     measures: [L.bodyHeight("L1"), L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
     before: BURST_L1,
     after: {
@@ -1035,7 +1035,7 @@ const DEFS: ScenarioDef[] = [
     points: ["Smith-Robinson 進入 (胸鎖乳突筋と気管・食道の間)", "反回神経・食道損傷に注意", "隣接椎間障害"],
     groups: CERVICAL,
     focus: ["C3", "C4", "C5", "C6", "C7"],
-    view: "right",
+    view: "left",
     measures: [L.discHeight("C5"), L.segmentalLordosis("C5"), ...m("CL")],
     before: CDH_C56,
     after: {
@@ -1058,7 +1058,7 @@ const DEFS: ScenarioDef[] = [
     points: ["多椎間では偽関節が増える", "前弯をつくるようにケージを選ぶ"],
     groups: CERVICAL,
     focus: ["C3", "C4", "C5", "C6", "C7"],
-    view: "right",
+    view: "left",
     measures: [L.discHeight("C4"), L.discHeight("C5"), ...m("CL")],
     before: CSM,
     after: {
@@ -1081,7 +1081,7 @@ const DEFS: ScenarioDef[] = [
     points: ["隣接椎間障害を減らす狙い", "高度の変性・後弯・不安定性は適応外", "異所性骨化"],
     groups: CERVICAL,
     focus: ["C3", "C4", "C5", "C6", "C7"],
-    view: "right",
+    view: "left",
     measures: [L.discHeight("C5"), ...m("CL")],
     before: CDH_C56,
     after: {
@@ -1103,7 +1103,7 @@ const DEFS: ScenarioDef[] = [
     points: ["椎体の後ろにある OPLL を直接切除・浮上", "椎骨動脈を避けるため切除幅は 15–18 mm まで", "移植骨の脱転"],
     groups: CERVICAL,
     focus: ["C3", "C4", "C5", "C6", "C7"],
-    view: "right",
+    view: "left",
     measures: m("CL"),
     before: opll("circumscribed", "C4", "C6"),
     after: {
@@ -1145,19 +1145,20 @@ const DEFS: ScenarioDef[] = [
     region: "cervical",
     name_ja: "棘突起縦割式椎弓形成術 (黒川法)",
     name_en: "French-door laminoplasty",
-    summary: "棘突起を正中で縦に割り、両側に溝を掘ってヒンジにして観音開きにし、間にスペーサーを挟む。",
+    summary: "棘突起を正中で縦に割り、両側の椎弓と外側塊の境目に溝を掘る。溝の底に残した薄い骨をヒンジにして曲げ、観音開きにして間にスペーサーを挟む。",
     points: ["左右対称に広がる", "正中の硬膜外静脈叢からの出血が少ない", "スペーサーは骨・HA", "前方の椎間板突出・骨棘は残り、脊髄が後方へ移動して間接的に除圧される"],
     groups: ["cervical"],
     hidden: ["C6", "C7"],
     focus: ["C4"],
     view: "superior",
-    section: { landmark: "C4_canal_post", offset: 1 },
+    section: { landmark: "C4_canal_post", offset: 1, fill: true },
     measures: m("CL"),
-    before: CSM,
+    // 上から見た断面では、椎体の縁からはみ出す椎間板が見にくいので出さない
+    before: { ...CSM, soft: { ...CSM.soft, discs: false } },
     after: {
       pose: CSM.pose,
       // 後方の手術なので前方の椎間板突出は残る (脊髄が後方へ逃げて間接的に除圧される)
-      soft: { degenerated: ["C4", "C5", "C6"], hernias: CSM.soft!.hernias },
+      soft: { discs: false, hernias: CSM.soft!.hernias },
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyFrench", angle: 25 })),
     },
     beforeLabel: "脊髄症",

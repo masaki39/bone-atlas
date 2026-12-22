@@ -83,11 +83,89 @@ export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Ve
  */
 export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR";
 
-/** 分離部 (parsDefect) の裂け目の幅 (mm)。三角形の重心で分けるので細すぎると消える。 */
-export const PARS_GAP = 3;
+/** 分離部 (parsDefect) の裂け目の幅 (mm)。 */
+export const PARS_GAP = 1.5;
+/** 棘突起縦割 (laminoplastyFrench) の正中の割れ目の幅 (mm) */
+export const SPLIT_GAP = 1;
+/** 棘突起縦割のヒンジに掘る溝の、外側・内側の壁の傾き (度、真後ろから) と深さの上限 (mm)。傾きは合わせて開大角より大きくし、開いたあとも溝が見えるようにする。 */
+export const GROOVE = { lateral: 28, medial: 20, depth: 9 };
+
+/** 局所座標の平面: l·x + u·y + a·z < k の側が below。 */
+export interface CutPlane {
+  n: Local;
+  k: number;
+}
+/** 平面で順に分けていく木。葉がその部分のラベル。 */
+export type CutTree = PieceLabel | { plane: CutPlane; below: CutTree; above: CutTree };
+
+/** 椎弓形成のヒンジ (左側) の位置: 椎弓と外側塊の境目で、脊柱管側の皮質のすぐ後ろ。 */
+function frenchHinge(f: VertebraFrame): { l: number; a: number } {
+  return { l: f.laminaHalf * 0.8, a: f.aPost - 0.52 * f.depth };
+}
+
+/**
+ * 切り口が平面になる切除を、平面の木で表す (三角形の途中で切って、断面にふたができる)。
+ * ここにない切除は null で、三角形ごとに classifyPoint で分ける。
+ */
+export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
+  if (cut.kind === "parsDefect") {
+    // 椎弓・棘突起・下関節突起をひとかたまりで分ける。裂け目は関節突起間部のくびれを通り、
+    // 正中へ向かって椎弓の上縁より上へ抜ける (外へ・前へ行くほど低い)。
+    const slope = 0.5;
+    const tilt = 0.4;
+    const span = f.aPost - f.aCanalPost;
+    const u0 = f.uInf + 0.42 * f.height + slope * f.laminaHalf + tilt * (f.aCanalPost + 0.36 * span);
+    const width = PARS_GAP * Math.hypot(slope, 1, tilt);
+    const plane = (s: number, shift: number): CutPlane => ({ n: [s * slope, 1, tilt], k: u0 + shift });
+    const cleft: CutTree = {
+      plane: plane(1, width),
+      below: { plane: plane(-1, width), below: "removed", above: "keep" },
+      above: "keep",
+    };
+    return {
+      plane: { n: [0, 0, 1], k: f.aCanalPost + 0.75 * span },
+      below: { plane: plane(1, 0), below: { plane: plane(-1, 0), below: "lowerSeg", above: cleft }, above: cleft },
+      above: "keep",
+    };
+  }
+  if (cut.kind === "laminoplastyFrench") {
+    const h = frenchHinge(f);
+    const [out, inn] = [GROOVE.lateral, GROOVE.medial].map((d) => Math.tan((d * Math.PI) / 180));
+    // 片側: 外側塊 | 溝 (後ろに開いた V 字。先端がヒンジ) | 椎弓
+    const half = (s: number, label: PieceLabel): CutTree => ({
+      // 溝は椎弓の厚みまで。棘突起の先は削らない
+      plane: { n: [0, 0, 1], k: h.a - GROOVE.depth },
+      below: label,
+      above: {
+        plane: { n: [s, 0, out], k: h.l + out * h.a },
+        below: { plane: { n: [s, 0, -inn], k: h.l - inn * h.a }, below: label, above: "removed" },
+        above: "keep",
+      },
+    });
+    return {
+      plane: { n: [0, 0, 1], k: h.a + 1.5 },
+      below: {
+        plane: { n: [1, 0, 0], k: -SPLIT_GAP / 2 },
+        below: half(-1, "flapR"),
+        above: { plane: { n: [1, 0, 0], k: SPLIT_GAP / 2 }, below: "removed", above: half(1, "flapL") },
+      },
+      above: "keep",
+    };
+  }
+  return null;
+}
+
+function labelInTree(tree: CutTree, [l, u, a]: Local): PieceLabel {
+  let t = tree;
+  while (typeof t !== "string") t = t.plane.n[0] * l + t.plane.n[1] * u + t.plane.n[2] * a < t.plane.k ? t.below : t.above;
+  return t;
+}
 
 export function classifyPoint(cut: CutSpec, f: VertebraFrame, p: Vec3): PieceLabel {
-  const [l, u, a] = toLocal(f, p);
+  const local = toLocal(f, p);
+  const tree = cutTree(cut, f);
+  if (tree) return labelInTree(tree, local);
+  const [l, u, a] = local;
   const h = f.height;
   const s = cut.side === "R" ? -1 : 1;
   const lamina = a < f.aCanalPost + 3 && Math.abs(l) < f.laminaHalf;
@@ -125,25 +203,14 @@ export function classifyPoint(cut: CutSpec, f: VertebraFrame, p: Vec3): PieceLab
       return a > f.aPost - 1 && Math.abs(l) < f.halfWidth * 1.3 ? "removed" : "keep";
     case "vcr":
       return "removed";
-    case "parsDefect": {
-      const loose = a < f.aCanalPost + 2 || (arch && u < f.uInf + 0.1 * h && Math.abs(l) < f.laminaHalf * 1.6);
-      if (loose) return "lowerSeg";
-      // 分離部は切れるだけ: 関節突起間部で、取り残される椎弓との境目に沿った細い裂け目だけを除く。
-      const pars = a < f.aPost - 5 && Math.abs(l) > f.laminaHalf * 0.5 && Math.abs(l) < f.laminaHalf * 1.4 && u < f.uInf + 0.6 * h;
-      const gap = Math.min(a - (f.aCanalPost + 2), u - (f.uInf + 0.1 * h));
-      return pars && gap < PARS_GAP ? "removed" : "keep";
-    }
     case "laminoplastyOpen": {
       if (!lamina) return "keep";
       // 開く側の溝は切り離す。反対側 (ヒンジ) は残す。
       if (s * l > f.laminaHalf - 2.2) return "removed";
       return s > 0 ? "flapL" : "flapR";
     }
-    case "laminoplastyFrench": {
-      if (!lamina) return "keep";
-      if (Math.abs(l) < 1.5) return "removed";
-      return l > 0 ? "flapL" : "flapR";
-    }
+    default:
+      return "keep";
   }
 }
 
@@ -178,9 +245,10 @@ export function laminoplastyHinges(cut: CutSpec, f: VertebraFrame): { label: "fl
     return [{ label: s > 0 ? "flapL" : "flapR", hinge: fromLocal(f, [-s * f.laminaHalf, 0, a]), rotation: s * ang }];
   }
   if (cut.kind === "laminoplastyFrench") {
+    const h = frenchHinge(f);
     return [
-      { label: "flapL", hinge: fromLocal(f, [f.laminaHalf, 0, a]), rotation: -ang },
-      { label: "flapR", hinge: fromLocal(f, [-f.laminaHalf, 0, a]), rotation: ang },
+      { label: "flapL", hinge: fromLocal(f, [h.l, 0, h.a]), rotation: -ang },
+      { label: "flapR", hinge: fromLocal(f, [-h.l, 0, h.a]), rotation: ang },
     ];
   }
   return [];

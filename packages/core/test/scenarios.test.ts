@@ -168,6 +168,16 @@ describe("scenarios", () => {
     expect(s.text.ja.points.length).toBe(s.text.en.points.length);
   });
 
+  it("lateral views start from the patient's left", () => {
+    expect(SCENARIOS.filter((s) => s.view === "right").map((s) => s.id)).toEqual([]);
+    expect(SCENARIOS.find((s) => s.id === "degenerative-spondylolisthesis")!.view).toBe("left");
+  });
+
+  it("French-door laminoplasty hides the discs, which only peek out around the section", () => {
+    const s = SCENARIOS.find((x) => x.id === "laminoplasty-french-door")!;
+    for (const spec of [s.before, s.after]) expect(spec.soft?.discs).toBe(false);
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
