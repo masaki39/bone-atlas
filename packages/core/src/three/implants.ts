@@ -1450,7 +1450,7 @@ export class Implants {
       if (!sutures) {
         g.add(cylinderBetween(p.clone().lerp(tip, 0.3), tip, 1.5, this.materials.ti));
         // 入口は面に沿った円で見せる
-        g.add(cylinderBetween(p.clone().addScaledVector(f.n, -3), p.clone().addScaledVector(f.n, 0.35), 1.6, this.materials.ti));
+        g.add(cylinderBetween(p.clone().addScaledVector(f.n, -3), p.clone().addScaledVector(f.n, 0.35), 1.6, this.materials.carbon));
         continue;
       }
       const { deg } = ctx.atlas.landmark(`${id}_${side}`).meta as { deg: number };
