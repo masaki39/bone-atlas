@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toLocal } from "../src/anatomy";
-import { fragmentAt, limbAxes, proximalHumerusFracture } from "../src/fracture";
+import { clavicleShaftFracture, fragmentAt, lerpFractures, limbAxes, proximalHumerusFracture } from "../src/fracture";
 import { humeralNeckShaftAngle } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import type { FractureSpec } from "../src/scene";
@@ -59,5 +59,39 @@ describe("proximal humerus", () => {
   it("fixation restores the anatomy", () => {
     const g = look(SCENARIO_BY_ID["proximal-humerus-plating"].after.fractures);
     for (const id of ["greater_tuberosity_L", "humeral_head_apex_L"]) expect(distance(g(id), look()(id))).toBeCloseTo(0, 6);
+  });
+});
+
+describe("clavicle shaft fracture", () => {
+  const M = { shortening: 15, drop: 12, forward: 4, elevation: 6 };
+
+  it("the medial fragment rises about the sternal end, and the shoulder follows the lateral fragment", () => {
+    for (const s of SIDES) {
+      const spec = clavicleShaftFracture(s, M);
+      const f = limbAxes(atlas, `clavicle_${s}`)!;
+      const g = look(spec);
+      const moved = (id: string) => toLocal(f, g(`${id}_${s}`)).map((v, i) => v - toLocal(f, p(id, s))[i]);
+      expect(Math.hypot(...moved("clavicle_medial_end"))).toBeLessThan(2);
+      expect(moved("clavicle_plate3")[1]).toBeGreaterThan(4);
+      for (const id of ["clavicle_lateral_end", "greater_tuberosity", "humeral_shaft_dist"]) {
+        moved(id).forEach((v, i) => expect(v, id).toBeCloseTo([-15, -12, 4][i], 6));
+      }
+      // 途中の状態でも肩は鎖骨と一緒に動く
+      const half = look(lerpFractures([], spec, 0.5));
+      expect(distance(half(`clavicle_lateral_end_${s}`), half(`greater_tuberosity_${s}`))).toBeCloseTo(distance(p("clavicle_lateral_end", s), p("greater_tuberosity", s)), 6);
+    }
+  });
+
+  it("three screws on each side of the fracture, from the superior surface downwards", () => {
+    for (const s of SIDES) {
+      const [spec] = clavicleShaftFracture(s);
+      const f = limbAxes(atlas, spec.bone)!;
+      for (const [i, part] of [[1, 0], [2, 0], [3, 0], [5, 1], [6, 1], [7, 1]]) {
+        const [a, b] = [p(`clavicle_plate${i}`, s), p(`clavicle_plate${i}_tip`, s)];
+        expect([fragmentAt(spec, f, a), fragmentAt(spec, f, b)], `${s}${i}`).toEqual([part, part]);
+        expect(a[1] - b[1]).toBeGreaterThan(7);
+        expect(a[1] - b[1]).toBeLessThan(20);
+      }
+    }
   });
 });

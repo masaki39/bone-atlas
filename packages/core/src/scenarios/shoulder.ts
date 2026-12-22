@@ -1,4 +1,4 @@
-import { proximalHumerusFracture } from "../fracture";
+import { clavicleShaftFracture, proximalHumerusFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,9 @@ const FOCUS = ["greater_tuberosity_L", "humeral_head_apex_L", "humeral_plate6_L"
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["humeralNeckL"];
 const broken: SceneSpec = { fractures: [proximalHumerusFracture("L", { varus: 25, tuberosity: 10, medial: 11, shortening: 5 })], soft: none, overlays: OVERLAYS };
+
+const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
+const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
 
 export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
@@ -66,6 +69,63 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The shape of the plate and the number, direction, length and diameter of the screws are chosen to fit this model", "The sutures tying the rotator cuff to the plate are not drawn"],
+    },
+  },
+  {
+    id: "clavicle-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "鎖骨骨幹部骨折 (左)",
+    name_en: "Midshaft clavicle fracture (left)",
+    summary: "鎖骨の中央で折れ、内側の骨片は胸鎖乳突筋に引かれて上がる。外側の骨片は腕の重みで肩ごと下がり、内側へ寄って鎖骨が短くなる。",
+    points: ["成人の骨折の 5〜10% を占め、その 70〜80% が中央 1/3 で起こる", "多くは手術をせずに三角巾などで治療する。開放骨折と、神経・血管の損傷を伴うものは手術の適応", "ずれのある骨折を対象にした試験では、9 か月の時点で癒合していない割合が、手術をしない群で 11%、手術をした群で 0.8% だった"],
+    groups: GROUPS,
+    focus: CLAVICLE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: clavicleBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と向き、骨片のずれ (内側の骨片は 6° 上がり、外側の骨片は内側へ 15 mm・下へ 12 mm・前へ 4 mm) は図示のために決めた値", "第 3 骨片、筋・靱帯、胸郭は描いていない"],
+    en: {
+      name: "Midshaft clavicle fracture (left)",
+      summary: "The clavicle is broken in its middle third. The sternocleidomastoid pulls the medial fragment upwards. The weight of the arm carries the lateral fragment down together with the shoulder, and it slides medially so that the clavicle shortens.",
+      points: ["Clavicle fractures account for 5–10% of adult fractures, and 70–80% of them are in the middle third", "Most are treated without surgery, in a sling. Open fractures and those with nerve or vessel injury need surgery", "In a trial of displaced fractures, 11% had not united at 9 months without surgery, compared with 0.8% after surgery"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture line and the displacement (medial fragment raised by 6°, lateral fragment moved 15 mm medially, 12 mm down and 4 mm forwards) are chosen for illustration", "Butterfly fragments, muscles, ligaments and the rib cage are not drawn"],
+    },
+  },
+  {
+    id: "clavicle-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "鎖骨骨幹部骨折のプレート固定 (左)",
+    name_en: "Plating of a midshaft clavicle fracture (left)",
+    summary: "下がった肩を持ち上げて鎖骨の長さを戻し、上面に当てたプレートを、骨折部の両側 3 本ずつのスクリューで留める。",
+    points: ["プレートを当てる面は、上面と前下面がある。比べた研究では、どちらも成績は良い", "鎖骨のすぐ下を鎖骨下静脈・動脈と腕神経叢が通るため、上から下へのドリルとスクリューは深く入れすぎない", "皮膚のすぐ下にあるので、プレートが触れて気になり、あとで抜くことがある"],
+    groups: GROUPS,
+    focus: CLAVICLE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: clavicleBroken,
+    after: { fractures: clavicleShaftFracture("L"), soft: none, implants: [{ kind: "claviclePlate", side: "L" }], ghost: ["clavicle_L"] },
+    steps: (_, after) => [{ ...after, implants: [], ghost: [] }],
+    stepLabels: ["肩を持ち上げ、鎖骨の長さと並びを戻す", "上面にプレートを当て、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Plating of a midshaft clavicle fracture (left)",
+      summary: "The drooping shoulder is lifted to restore the length of the clavicle, and a plate on its superior surface is held by three screws on each side of the fracture.",
+      points: ["The plate can go on the superior or the anteroinferior surface. Comparative studies report good results with both", "The subclavian vessels and the brachial plexus run just below the clavicle, so drills and screws aimed downwards must not go too deep", "The plate lies just under the skin. It may be felt and bothersome, and is sometimes removed later"],
+      steps: ["Lift the shoulder and restore the length and alignment of the clavicle", "Place a plate on the superior surface and fix it with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
 ];

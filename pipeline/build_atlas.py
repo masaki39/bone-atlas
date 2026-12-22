@@ -27,6 +27,7 @@ from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
 import femur  # noqa: E402
 import acetabulum  # noqa: E402
 import arm  # noqa: E402
+import clavicle  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import spine_detail  # noqa: E402
@@ -272,6 +273,7 @@ def main() -> None:
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
+        clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
