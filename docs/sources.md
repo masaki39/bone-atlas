@@ -91,6 +91,7 @@
 | 仙骨骨折の部位と神経損傷 | Denis I 6%・II 28%・III 56%。後の CT の研究では 1.9%・5.8%・8.6% | 一致 (前者は全文の総説、後者は検索抜粋)。骨折線は仙骨孔を通る形にした。ずれの量は推定 | [PMC7265089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089), [Washington Univ.](https://profiles.wustl.edu/en/publications/relationship-of-sacral-fractures-to-nerve-injury-is-the-denis-cla/) |
 | 腸骨仙骨スクリュー | 位置の不良は最大 17%。仙骨翼の前の L5 神経根を傷つけうる。上位仙骨の変異は 41% (104 例) で、安全な通り道が狭くなる | 一致 (全文)。S1 スクリューの位置は骨の余裕から計算 (軸から骨の表面まで 6 mm) | [PMC6879436](https://pmc.ncbi.nlm.nih.gov/articles/PMC6879436), [PMC6221427](https://pmc.ncbi.nlm.nih.gov/articles/PMC6221427) |
 | 恥骨結合のプレート固定 | 127 例中 95 例 (75%) で緩み・折損、再手術は 1 例 | 一致 (全文の論文の引用)。循環の破綻への対応を先にすることは一般的な知識で、未照合 | [PMC10030392](https://pmc.ncbi.nlm.nih.gov/articles/PMC10030392) |
+| 硬膜外血腫の除去 | 12 時間以内の手術・術前の ASIA・ワルファリンが成績と関係 (181 研究、295 例のレビュー)。2024 年の後ろ向き研究では時間との関連なし、術式は片側椎弓切除 73%・椎弓切除 19%・開窓 8% | 一致 (どちらも検索抜粋)。術後の後弯は一般的な知識で、未照合 | [Neurosurg Rev 2022](https://link.springer.com/10.1007/s10143-022-01914-0), [Acta Neurochir 2024](https://link.springer.com/10.1007/s00701-024-06169-w) |
 
 ## 作者が確認した推定値
 
