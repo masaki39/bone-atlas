@@ -10165,6 +10165,214 @@
       "method": "auto"
     },
     {
+      "id": "subscapularis1_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 1",
+      "name_ja": "肩甲下筋の通り道 1",
+      "position": [
+        -74.34,
+        441.21,
+        -62.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 29.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "subscapularis2_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 2",
+      "name_ja": "肩甲下筋の通り道 2",
+      "position": [
+        -90.9,
+        450.97,
+        -50.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 33.0,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "subscapularis3_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 3",
+      "name_ja": "肩甲下筋の通り道 3",
+      "position": [
+        -108.19,
+        463.2,
+        -37.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 30.0,
+        "h": 7.0
+      }
+    },
+    {
+      "id": "subscapularis4_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 4",
+      "name_ja": "肩甲下筋の通り道 4",
+      "position": [
+        -119.54,
+        474.35,
+        -20.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 24.0,
+        "h": 7.0
+      }
+    },
+    {
+      "id": "subscapularis5_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 5",
+      "name_ja": "肩甲下筋の通り道 5",
+      "position": [
+        -128.86,
+        484.7,
+        -6.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "subscapularis6_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 6",
+      "name_ja": "肩甲下筋の通り道 6",
+      "position": [
+        -140.19,
+        493.54,
+        -0.27
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "subscapularis7_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 7",
+      "name_ja": "肩甲下筋の通り道 7",
+      "position": [
+        -144.88,
+        497.46,
+        12.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 2.5
+      }
+    },
+    {
+      "id": "subscapularis8_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 8",
+      "name_ja": "肩甲下筋の通り道 8",
+      "position": [
+        -153.65,
+        500.41,
+        18.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "subscapularis9_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 9",
+      "name_ja": "肩甲下筋の通り道 9",
+      "position": [
+        -160.77,
+        502.56,
+        22.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.5,
+        "h": 2.0
+      }
+    },
+    {
+      "id": "subscapularis10_R",
+      "bone": "scapula_R",
+      "name_en": "Subscapularis, point 10",
+      "name_ja": "肩甲下筋の通り道 10",
+      "position": [
+        -167.23,
+        504.18,
+        22.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "subscapularis_anchor1_R",
+      "bone": "humerus_R",
+      "name_en": "Subscapularis anchor 1",
+      "name_ja": "肩甲下筋腱のアンカー 1",
+      "position": [
+        -164.06,
+        509.63,
+        18.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis_anchor1_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Subscapularis anchor tip 1",
+      "name_ja": "肩甲下筋腱のアンカーの先端 1",
+      "position": [
+        -163.75,
+        507.75,
+        4.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis_anchor2_R",
+      "bone": "humerus_R",
+      "name_en": "Subscapularis anchor 2",
+      "name_ja": "肩甲下筋腱のアンカー 2",
+      "position": [
+        -166.57,
+        499.04,
+        19.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis_anchor2_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Subscapularis anchor tip 2",
+      "name_ja": "肩甲下筋腱のアンカーの先端 2",
+      "position": [
+        -166.27,
+        497.15,
+        6.03
+      ],
+      "method": "auto"
+    },
+    {
       "id": "cc_clavicle_top_R",
       "bone": "clavicle_R",
       "name_en": "Coracoclavicular tunnel, top of clavicle",
@@ -19098,6 +19306,214 @@
         171.07,
         520.92,
         9.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis1_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 1",
+      "name_ja": "肩甲下筋の通り道 1",
+      "position": [
+        74.25,
+        441.06,
+        -62.09
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 29.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "subscapularis2_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 2",
+      "name_ja": "肩甲下筋の通り道 2",
+      "position": [
+        90.76,
+        450.86,
+        -50.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 33.0,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "subscapularis3_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 3",
+      "name_ja": "肩甲下筋の通り道 3",
+      "position": [
+        108.07,
+        463.11,
+        -37.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 30.0,
+        "h": 7.0
+      }
+    },
+    {
+      "id": "subscapularis4_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 4",
+      "name_ja": "肩甲下筋の通り道 4",
+      "position": [
+        119.4,
+        474.29,
+        -20.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 24.0,
+        "h": 7.0
+      }
+    },
+    {
+      "id": "subscapularis5_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 5",
+      "name_ja": "肩甲下筋の通り道 5",
+      "position": [
+        128.71,
+        484.66,
+        -6.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "subscapularis6_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 6",
+      "name_ja": "肩甲下筋の通り道 6",
+      "position": [
+        139.91,
+        493.53,
+        -0.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "subscapularis7_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 7",
+      "name_ja": "肩甲下筋の通り道 7",
+      "position": [
+        144.79,
+        497.46,
+        12.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 2.5
+      }
+    },
+    {
+      "id": "subscapularis8_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 8",
+      "name_ja": "肩甲下筋の通り道 8",
+      "position": [
+        153.49,
+        500.43,
+        19.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "subscapularis9_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 9",
+      "name_ja": "肩甲下筋の通り道 9",
+      "position": [
+        160.61,
+        502.59,
+        22.02
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.5,
+        "h": 2.0
+      }
+    },
+    {
+      "id": "subscapularis10_L",
+      "bone": "scapula_L",
+      "name_en": "Subscapularis, point 10",
+      "name_ja": "肩甲下筋の通り道 10",
+      "position": [
+        167.08,
+        504.21,
+        22.15
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "subscapularis_anchor1_L",
+      "bone": "humerus_L",
+      "name_en": "Subscapularis anchor 1",
+      "name_ja": "肩甲下筋腱のアンカー 1",
+      "position": [
+        163.9,
+        509.66,
+        18.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis_anchor1_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Subscapularis anchor tip 1",
+      "name_ja": "肩甲下筋腱のアンカーの先端 1",
+      "position": [
+        163.58,
+        507.77,
+        4.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis_anchor2_L",
+      "bone": "humerus_L",
+      "name_en": "Subscapularis anchor 2",
+      "name_ja": "肩甲下筋腱のアンカー 2",
+      "position": [
+        166.5,
+        499.07,
+        19.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subscapularis_anchor2_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Subscapularis anchor tip 2",
+      "name_ja": "肩甲下筋腱のアンカーの先端 2",
+      "position": [
+        166.18,
+        497.18,
+        5.87
       ],
       "method": "auto"
     },
