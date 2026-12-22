@@ -45,6 +45,7 @@ import lisfranc  # noqa: E402
 import talus  # noqa: E402
 import achilles  # noqa: E402
 import acl  # noqa: E402
+import radial_head  # noqa: E402
 import labrum  # noqa: E402
 import popliteal  # noqa: E402
 import ankle_ligaments  # noqa: E402
@@ -317,6 +318,7 @@ def main() -> None:
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)
         mpfl.add_mpfl(lm, meshes[f"femur_{s}"], meshes[f"patella_{s}"], s)
         patellar_tendon.add_patellar_tendon(lm, meshes, s)
+        radial_head.add_radial_head(lm, meshes[f"radius_{s}"], s)
         ucl.add_ucl(lm, meshes, s)
         biceps.add_biceps(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)

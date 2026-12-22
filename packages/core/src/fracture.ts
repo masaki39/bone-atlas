@@ -40,6 +40,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const left = normalize(sub(w, scale(up, dot(w, up))));
     return { origin, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
   }
+  // 橈骨頭: 原点は橈骨頭の中心、u は頸部の軸 (近位)、a は前、l は外側
+  if (name === "radialHead" && atlas.landmarks.has(`radial_neck_axis_${side}`)) {
+    const [c, neck] = ["head_center", "neck_axis"].map((x) => atlas.landmark(`radial_${x}_${side}`).position);
+    const up = normalize(sub(c, neck));
+    const ant = normalize(sub([0, 0, 1], scale(up, up[2])));
+    return { origin: c, left: scale(cross(up, ant), side === "R" ? -1 : 1), up, ant };
+  }
   if (name === "humerus" && atlas.landmarks.has(`humeral_shaft_prox_${side}`)) {
     const [head, prox, dist] = ["head_center", "shaft_prox", "shaft_dist"].map((x) => atlas.landmark(`humeral_${x}_${side}`).position);
     const up = normalize(sub(prox, dist));
@@ -662,6 +669,34 @@ export function perilunateDislocation(side: Side, m: { back?: number; up?: numbe
 export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
   const lever = 240; // 支点から尺骨頭まで (mm)
   return [{ bone: `ulna_${side}`, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [(Math.asin(back / lever) * 180) / Math.PI, 0, 0] }] }];
+}
+
+// ------------------------------------------------------------ 橈骨頭
+
+/** 前外側の骨片 (関節面の約 4 割) の面と、橈骨頭の下の縁の高さ (橈骨頭の座標。推定) */
+const RADIAL_FRAGMENT: CutPlane = { n: [0.6, 0, 0.8], k: 1.5 };
+const HEAD_BASE: CutPlane = { n: [0, 1, 0], k: -9 };
+
+/** 橈骨頭の部分骨折 (Mason II 型)。前外側の骨片が落ち込み、外へ傾く。drop: 落ち込む量 (mm) */
+export function radialHeadFracture(side: Side, m: { drop?: number } = {}): FractureSpec {
+  const t = (m.drop ?? 0) / 3;
+  return {
+    bone: `radius_${side}`,
+    frame: `radialHead_${side}`,
+    fragments: [{ planes: [RADIAL_FRAGMENT, { n: [0.27, 0.9, 0.36], k: -5 }], pivot: [5, -7, 6], rotate: [9 * t, 0, -7 * t], shift: [0.8 * t, -3 * t, 1.1 * t] }, { planes: [] }],
+  };
+}
+
+/** 橈骨頭の粉砕骨折 (Mason III 型)。resected: 橈骨頭を頸部で切って取り除いた状態 */
+export function comminutedRadialHead(side: Side, m: { resected?: boolean } = {}): FractureSpec {
+  const pieces: FragmentSpec[] = m.resected
+    ? [{ planes: [HEAD_BASE], removed: true }]
+    : [
+        { planes: [HEAD_BASE, RADIAL_FRAGMENT], pivot: [5, -7, 6], rotate: [22, 0, -16], shift: [2.5, -5, 3.5] },
+        { planes: [HEAD_BASE, { n: [-0.9, 0, 0.44], k: 1 }], pivot: [-5, -7, 0], rotate: [4, 0, 12], shift: [-1.2, -2, 1] },
+        { planes: [HEAD_BASE], pivot: [2, -7, -5], rotate: [-14, 0, -4], shift: [0.8, -3, -2.4] },
+      ];
+  return { bone: `radius_${side}`, frame: `radialHead_${side}`, osteotomy: m.resected, fragments: [...pieces, { planes: [] }] };
 }
 
 // ------------------------------------------------------------ 第5中手骨
