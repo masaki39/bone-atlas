@@ -26,10 +26,10 @@ export const UPPER_CERVICAL_LANDMARKS: Landmark[] = [
   p("C2_facet_lat_L", "C2", "C2 superior facet, lateral edge, left", "C2上関節面外側縁(左)", [20.7, 648, -4]),
   p("C2_facet_lat_R", "C2", "C2 superior facet, lateral edge, right", "C2上関節面外側縁(右)", [-22.3, 648, -4]),
   // C1 外側塊スクリュー: 後弓の付け根の下から入り、内側 20°・頭側 30°、骨内 18 mm (向きと長さは、このモデルの骨に収まるように決めた推定)
-  p("C1_lateral_mass_L", "C1", "C1 lateral mass screw entry, left", "C1外側塊スクリュー刺入点(左)", [19, 655.5, -14.5]),
-  p("C1_lms_tip_L", "C1", "C1 lateral mass screw tip, left", "C1外側塊スクリュー先端(左)", [13.67, 664.5, 0.15]),
-  p("C1_lateral_mass_R", "C1", "C1 lateral mass screw entry, right", "C1外側塊スクリュー刺入点(右)", [-20.6, 655.5, -14.5]),
-  p("C1_lms_tip_R", "C1", "C1 lateral mass screw tip, right", "C1外側塊スクリュー先端(右)", [-15.27, 664.5, 0.15]),
+  p("C1_lateral_mass_L", "C1", "C1 lateral mass screw entry, left", "C1外側塊スクリュー刺入点(左)", [18.96, 655.62, -14.67]),
+  p("C1_lms_tip_L", "C1", "C1 lateral mass screw tip, left", "C1外側塊スクリュー先端(左)", [13.06, 663.19, 1.56]),
+  p("C1_lateral_mass_R", "C1", "C1 lateral mass screw entry, right", "C1外側塊スクリュー刺入点(右)", [-20.28, 655.6, -14.72]),
+  p("C1_lms_tip_R", "C1", "C1 lateral mass screw tip, right", "C1外側塊スクリュー先端(右)", [-14.3, 663.26, 1.71]),
   // 歯突起スクリュー: C2 椎体の前下縁から歯突起の先端へ (位置は、このモデルの骨に収まるように決めた推定)
   p("odontoid_screw_entry", "C2", "Odontoid screw entry", "歯突起スクリュー刺入点", [-1, 635.2, 6]),
   p("odontoid_screw_tip", "C2", "Odontoid screw tip", "歯突起スクリュー先端", [-1, 665, -5]),

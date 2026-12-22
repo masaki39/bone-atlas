@@ -30,6 +30,7 @@
 - New scenarios `distal-humerus-fracture` and `distal-humerus-plating`, with `distalHumerusFracture()` and the implants `distalHumeralPlate` (medial / posterolateral) and `distalHumeralScrews`.
 - New scenarios `fragility-h-fracture` and `double-transsacral-fixation`, with `fragilityHFracture()` and `transsacralScrew` at `level: "S2"`.
 - New scenarios `both-column-acetabular-fracture` and `both-column-fixation`, with `bothColumnFracture()` and the implants `brimPlate` and `columnScrews`.
+- C1 lateral mass screws aim 25° cranially instead of 32° and are about 19 mm long in bone, closer to published values.
 - New scenarios `fragility-pelvic-fracture` and `transsacral-screw-fixation`, with `fragilityPelvicFracture()`, the implant `transsacralScrew` and the landmarks `transsacral_screw_L` / `_R`.
 - New scenarios `sacral-fracture` and `iliosacral-screw-fixation`, with `pelvicRingInjury()`, the implants `iliosacralScrew` and `symphysealPlate`, and their landmarks.
 - New scenarios `scaphoid-fracture` and `scaphoid-screw`, with `scaphoidWaistFracture()` and the implant `scaphoidScrew`.
