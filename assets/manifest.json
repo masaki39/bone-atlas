@@ -5028,6 +5028,518 @@
       "method": "auto"
     },
     {
+      "id": "fcl_upper1_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 1",
+      "name_ja": "外側側副靱帯の前縁 1",
+      "position": [
+        -112.74,
+        -414.13,
+        -2.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper2_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 2",
+      "name_ja": "外側側副靱帯の前縁 2",
+      "position": [
+        -114.86,
+        -423.61,
+        -4.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper3_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 3",
+      "name_ja": "外側側副靱帯の前縁 3",
+      "position": [
+        -116.2,
+        -433.44,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper4_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 4",
+      "name_ja": "外側側副靱帯の前縁 4",
+      "position": [
+        -117.54,
+        -443.26,
+        -7.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper5_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 5",
+      "name_ja": "外側側副靱帯の前縁 5",
+      "position": [
+        -118.88,
+        -453.09,
+        -8.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper6_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 6",
+      "name_ja": "外側側副靱帯の前縁 6",
+      "position": [
+        -120.23,
+        -462.91,
+        -10.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper7_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, anterior border 7",
+      "name_ja": "外側側副靱帯の前縁 7",
+      "position": [
+        -119.32,
+        -472.56,
+        -11.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper8_R",
+      "bone": "fibula_R",
+      "name_en": "Fibular collateral ligament, anterior border 8",
+      "name_ja": "外側側副靱帯の前縁 8",
+      "position": [
+        -113.62,
+        -480.53,
+        -12.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower1_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 1",
+      "name_ja": "外側側副靱帯の後縁 1",
+      "position": [
+        -111.54,
+        -414.13,
+        -7.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower2_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 2",
+      "name_ja": "外側側副靱帯の後縁 2",
+      "position": [
+        -113.62,
+        -423.72,
+        -9.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower3_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 3",
+      "name_ja": "外側側副靱帯の後縁 3",
+      "position": [
+        -115.24,
+        -433.46,
+        -10.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower4_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 4",
+      "name_ja": "外側側副靱帯の後縁 4",
+      "position": [
+        -116.86,
+        -443.21,
+        -12.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower5_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 5",
+      "name_ja": "外側側副靱帯の後縁 5",
+      "position": [
+        -118.47,
+        -452.95,
+        -13.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower6_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 6",
+      "name_ja": "外側側副靱帯の後縁 6",
+      "position": [
+        -120.09,
+        -462.7,
+        -15.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower7_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, posterior border 7",
+      "name_ja": "外側側副靱帯の後縁 7",
+      "position": [
+        -120.28,
+        -472.37,
+        -16.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower8_R",
+      "bone": "fibula_R",
+      "name_en": "Fibular collateral ligament, posterior border 8",
+      "name_ja": "外側側副靱帯の後縁 8",
+      "position": [
+        -114.78,
+        -480.53,
+        -17.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft1_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 1",
+      "name_ja": "外側側副靱帯の移植腱 1",
+      "position": [
+        -112.33,
+        -414.13,
+        -5.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft2_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 2",
+      "name_ja": "外側側副靱帯の移植腱 2",
+      "position": [
+        -113.91,
+        -423.87,
+        -6.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft3_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 3",
+      "name_ja": "外側側副靱帯の移植腱 3",
+      "position": [
+        -115.5,
+        -433.61,
+        -8.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft4_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 4",
+      "name_ja": "外側側副靱帯の移植腱 4",
+      "position": [
+        -117.08,
+        -443.36,
+        -9.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft5_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 5",
+      "name_ja": "外側側副靱帯の移植腱 5",
+      "position": [
+        -118.66,
+        -453.1,
+        -11.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft6_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 6",
+      "name_ja": "外側側副靱帯の移植腱 6",
+      "position": [
+        -120.24,
+        -462.84,
+        -12.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft7_R",
+      "bone": "femur_R",
+      "name_en": "Fibular collateral ligament, graft 7",
+      "name_ja": "外側側副靱帯の移植腱 7",
+      "position": [
+        -120.12,
+        -472.51,
+        -14.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft8_R",
+      "bone": "fibula_R",
+      "name_en": "Fibular collateral ligament, graft 8",
+      "name_ja": "外側側副靱帯の移植腱 8",
+      "position": [
+        -114.59,
+        -480.53,
+        -15.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "popliteus1_R",
+      "bone": "femur_R",
+      "name_en": "Popliteus tendon and muscle, point 1",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 1",
+      "position": [
+        -106.82,
+        -427.23,
+        8.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus2_R",
+      "bone": "femur_R",
+      "name_en": "Popliteus tendon and muscle, point 2",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 2",
+      "position": [
+        -110.35,
+        -433.13,
+        -2.09
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus3_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteus tendon and muscle, point 3",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 3",
+      "position": [
+        -107.62,
+        -442.72,
+        -15.19
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus4_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteus tendon and muscle, point 4",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 4",
+      "position": [
+        -97.9,
+        -452.31,
+        -21.28
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus5_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteus tendon and muscle, point 5",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 5",
+      "position": [
+        -82.89,
+        -472.31,
+        -11.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "popliteus6_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteus tendon and muscle, point 6",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 6",
+      "position": [
+        -76.37,
+        -486.31,
+        -9.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 4.5
+      }
+    },
+    {
+      "id": "popliteus7_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteus tendon and muscle, point 7",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 7",
+      "position": [
+        -74.36,
+        -502.31,
+        -8.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 4.5
+      }
+    },
+    {
+      "id": "popliteus8_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteus tendon and muscle, point 8",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 8",
+      "position": [
+        -73.64,
+        -518.31,
+        -5.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "fcl_socket_R",
+      "bone": "femur_R",
+      "name_en": "Posterolateral corner reconstruction, fcl socket",
+      "name_ja": "後外側支持組織の再建: 外側側副靱帯の大腿骨の骨孔の入口",
+      "position": [
+        -112.33,
+        -414.13,
+        -5.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_socket_tip_R",
+      "bone": "femur_R",
+      "name_en": "Posterolateral corner reconstruction, fcl socket tip",
+      "name_ja": "後外側支持組織の再建: 外側側副靱帯の大腿骨の骨孔の底",
+      "position": [
+        -92.27,
+        -409.11,
+        8.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "popliteus_socket_R",
+      "bone": "femur_R",
+      "name_en": "Posterolateral corner reconstruction, popliteus socket",
+      "name_ja": "後外側支持組織の再建: 膝窩筋腱の大腿骨の骨孔の入口",
+      "position": [
+        -106.82,
+        -427.23,
+        8.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "popliteus_socket_tip_R",
+      "bone": "femur_R",
+      "name_en": "Posterolateral corner reconstruction, popliteus socket tip",
+      "name_ja": "後外側支持組織の再建: 膝窩筋腱の大腿骨の骨孔の底",
+      "position": [
+        -86.76,
+        -422.21,
+        22.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_fibula_in_R",
+      "bone": "fibula_R",
+      "name_en": "Posterolateral corner reconstruction, plc fibula in",
+      "name_ja": "後外側支持組織の再建: 腓骨の骨孔の外側の口",
+      "position": [
+        -114.59,
+        -480.53,
+        -15.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_fibula_out_R",
+      "bone": "fibula_R",
+      "name_en": "Posterolateral corner reconstruction, plc fibula out",
+      "name_ja": "後外側支持組織の再建: 腓骨の骨孔の後内側の口",
+      "position": [
+        -100.75,
+        -462.13,
+        -23.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_tibia_back_R",
+      "bone": "tibia_R",
+      "name_en": "Posterolateral corner reconstruction, plc tibia back",
+      "name_ja": "後外側支持組織の再建: 脛骨の骨孔のうしろの口",
+      "position": [
+        -90.75,
+        -452.13,
+        -20.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_tibia_front_R",
+      "bone": "tibia_R",
+      "name_en": "Posterolateral corner reconstruction, plc tibia front",
+      "name_ja": "後外側支持組織の再建: 脛骨の骨孔の前の口",
+      "position": [
+        -94.33,
+        -472.31,
+        33.21
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -14561,6 +15073,518 @@
         80.94,
         -507.88,
         4.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper1_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 1",
+      "name_ja": "外側側副靱帯の前縁 1",
+      "position": [
+        112.44,
+        -414.81,
+        -0.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper2_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 2",
+      "name_ja": "外側側副靱帯の前縁 2",
+      "position": [
+        114.55,
+        -424.08,
+        -2.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper3_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 3",
+      "name_ja": "外側側副靱帯の前縁 3",
+      "position": [
+        115.8,
+        -433.87,
+        -3.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper4_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 4",
+      "name_ja": "外側側副靱帯の前縁 4",
+      "position": [
+        117.05,
+        -443.66,
+        -5.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper5_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 5",
+      "name_ja": "外側側副靱帯の前縁 5",
+      "position": [
+        118.31,
+        -453.45,
+        -7.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper6_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 6",
+      "name_ja": "外側側副靱帯の前縁 6",
+      "position": [
+        119.56,
+        -463.23,
+        -8.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper7_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, anterior border 7",
+      "name_ja": "外側側副靱帯の前縁 7",
+      "position": [
+        118.19,
+        -472.68,
+        -10.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_upper8_L",
+      "bone": "fibula_L",
+      "name_en": "Fibular collateral ligament, anterior border 8",
+      "name_ja": "外側側副靱帯の前縁 8",
+      "position": [
+        112.24,
+        -480.55,
+        -11.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower1_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 1",
+      "name_ja": "外側側副靱帯の後縁 1",
+      "position": [
+        111.43,
+        -414.81,
+        -5.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower2_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 2",
+      "name_ja": "外側側副靱帯の後縁 2",
+      "position": [
+        113.14,
+        -424.43,
+        -7.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower3_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 3",
+      "name_ja": "外側側副靱帯の後縁 3",
+      "position": [
+        114.85,
+        -434.06,
+        -8.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower4_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 4",
+      "name_ja": "外側側副靱帯の後縁 4",
+      "position": [
+        116.56,
+        -443.68,
+        -10.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower5_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 5",
+      "name_ja": "外側側副靱帯の後縁 5",
+      "position": [
+        118.27,
+        -453.31,
+        -12.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower6_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 6",
+      "name_ja": "外側側副靱帯の後縁 6",
+      "position": [
+        119.97,
+        -462.93,
+        -13.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower7_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, posterior border 7",
+      "name_ja": "外側側副靱帯の後縁 7",
+      "position": [
+        119.99,
+        -472.49,
+        -15.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_lower8_L",
+      "bone": "fibula_L",
+      "name_en": "Fibular collateral ligament, posterior border 8",
+      "name_ja": "外側側副靱帯の後縁 8",
+      "position": [
+        114.5,
+        -480.55,
+        -16.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft1_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 1",
+      "name_ja": "外側側副靱帯の移植腱 1",
+      "position": [
+        112.1,
+        -414.81,
+        -3.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft2_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 2",
+      "name_ja": "外側側副靱帯の移植腱 2",
+      "position": [
+        113.67,
+        -424.47,
+        -4.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft3_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 3",
+      "name_ja": "外側側副靱帯の移植腱 3",
+      "position": [
+        115.23,
+        -434.12,
+        -6.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft4_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 4",
+      "name_ja": "外側側副靱帯の移植腱 4",
+      "position": [
+        116.79,
+        -443.78,
+        -8.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft5_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 5",
+      "name_ja": "外側側副靱帯の移植腱 5",
+      "position": [
+        118.35,
+        -453.44,
+        -9.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft6_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 6",
+      "name_ja": "外側側副靱帯の移植腱 6",
+      "position": [
+        119.91,
+        -463.09,
+        -11.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft7_L",
+      "bone": "femur_L",
+      "name_en": "Fibular collateral ligament, graft 7",
+      "name_ja": "外側側副靱帯の移植腱 7",
+      "position": [
+        119.53,
+        -472.66,
+        -12.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_graft8_L",
+      "bone": "fibula_L",
+      "name_en": "Fibular collateral ligament, graft 8",
+      "name_ja": "外側側副靱帯の移植腱 8",
+      "position": [
+        113.87,
+        -480.55,
+        -14.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "popliteus1_L",
+      "bone": "femur_L",
+      "name_en": "Popliteus tendon and muscle, point 1",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 1",
+      "position": [
+        105.9,
+        -427.91,
+        9.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus2_L",
+      "bone": "femur_L",
+      "name_en": "Popliteus tendon and muscle, point 2",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 2",
+      "position": [
+        109.4,
+        -433.81,
+        -0.17
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus3_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteus tendon and muscle, point 3",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 3",
+      "position": [
+        108.45,
+        -441.85,
+        -14.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus4_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteus tendon and muscle, point 4",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 4",
+      "position": [
+        100.5,
+        -449.88,
+        -22.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "popliteus5_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteus tendon and muscle, point 5",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 5",
+      "position": [
+        82.99,
+        -469.88,
+        -12.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 3.5
+      }
+    },
+    {
+      "id": "popliteus6_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteus tendon and muscle, point 6",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 6",
+      "position": [
+        75.66,
+        -483.88,
+        -10.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 4.5
+      }
+    },
+    {
+      "id": "popliteus7_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteus tendon and muscle, point 7",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 7",
+      "position": [
+        73.7,
+        -499.88,
+        -8.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 4.5
+      }
+    },
+    {
+      "id": "popliteus8_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteus tendon and muscle, point 8",
+      "name_ja": "膝窩筋の腱と筋腹の通り道 8",
+      "position": [
+        73.32,
+        -515.88,
+        -5.61
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "fcl_socket_L",
+      "bone": "femur_L",
+      "name_en": "Posterolateral corner reconstruction, fcl socket",
+      "name_ja": "後外側支持組織の再建: 外側側副靱帯の大腿骨の骨孔の入口",
+      "position": [
+        112.1,
+        -414.81,
+        -3.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcl_socket_tip_L",
+      "bone": "femur_L",
+      "name_en": "Posterolateral corner reconstruction, fcl socket tip",
+      "name_ja": "後外側支持組織の再建: 外側側副靱帯の大腿骨の骨孔の底",
+      "position": [
+        92.04,
+        -409.79,
+        10.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "popliteus_socket_L",
+      "bone": "femur_L",
+      "name_en": "Posterolateral corner reconstruction, popliteus socket",
+      "name_ja": "後外側支持組織の再建: 膝窩筋腱の大腿骨の骨孔の入口",
+      "position": [
+        105.9,
+        -427.91,
+        9.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "popliteus_socket_tip_L",
+      "bone": "femur_L",
+      "name_en": "Posterolateral corner reconstruction, popliteus socket tip",
+      "name_ja": "後外側支持組織の再建: 膝窩筋腱の大腿骨の骨孔の底",
+      "position": [
+        85.84,
+        -422.89,
+        23.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_fibula_in_L",
+      "bone": "fibula_L",
+      "name_en": "Posterolateral corner reconstruction, plc fibula in",
+      "name_ja": "後外側支持組織の再建: 腓骨の骨孔の外側の口",
+      "position": [
+        113.87,
+        -480.55,
+        -14.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_fibula_out_L",
+      "bone": "fibula_L",
+      "name_en": "Posterolateral corner reconstruction, plc fibula out",
+      "name_ja": "後外側支持組織の再建: 腓骨の骨孔の後内側の口",
+      "position": [
+        101.92,
+        -462.15,
+        -24.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_tibia_back_L",
+      "bone": "tibia_L",
+      "name_en": "Posterolateral corner reconstruction, plc tibia back",
+      "name_ja": "後外側支持組織の再建: 脛骨の骨孔のうしろの口",
+      "position": [
+        91.92,
+        -452.15,
+        -20.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "plc_tibia_front_L",
+      "bone": "tibia_L",
+      "name_en": "Posterolateral corner reconstruction, plc tibia front",
+      "name_ja": "後外側支持組織の再建: 脛骨の骨孔の前の口",
+      "position": [
+        94.14,
+        -469.88,
+        32.57
       ],
       "method": "auto"
     },

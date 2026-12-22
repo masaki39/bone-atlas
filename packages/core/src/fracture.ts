@@ -1057,6 +1057,12 @@ const LATERAL_CONTACT: Local = [30, 5, 0];
 /** 矯正の支点 (内側の縁の近く、受け皿の底の高さ) */
 const MEDIAL_EDGE: Local = [-34, (TRAY.k + 34 * TRAY.n[0]) / TRAY.n[1], 0];
 
+/** 後外側支持組織の損傷で、内側の関節面を支点に膝の外側が開く (varus: 内反の角度。度) */
+export function lateralKneeOpening(side: Side, varus: number): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: [-LATERAL_CONTACT[0], LATERAL_CONTACT[1], LATERAL_CONTACT[2]], rotate: [0, 0, -varus] };
+  return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
+}
+
 /** 外側の関節面を支点に angle 度回すのと同じ動きを、内側の支点で書いたもの */
 function tilted(angle: number): Pick<FragmentSpec, "pivot" | "rotate" | "shift"> {
   const r = (angle * Math.PI) / 180;

@@ -457,6 +457,9 @@ export class Implants {
       case "elbowUcl":
       case "uclTunnels":
       case "uclGraft":
+      case "posterolateral":
+      case "plcTunnels":
+      case "plcGraft":
       case "mcl":
       case "mclTunnels":
       case "mclGraft":
@@ -698,6 +701,12 @@ export class Implants {
       case "uclTunnels":
       case "uclGraft":
         return this.addUclReconstruction(ctx, spec.side, spec.kind === "uclGraft");
+      case "posterolateral":
+        this.addSheetLigament(ctx, "fcl", ["femur", "fibula"], spec.side, spec.torn ? [0.3, 0.45] : null, [-0.6, 2.4]);
+        return this.addPopliteus(ctx, spec.side, Boolean(spec.torn));
+      case "plcTunnels":
+      case "plcGraft":
+        return this.addPlcReconstruction(ctx, spec.side, spec.kind === "plcGraft");
       case "mcl":
         return this.addSheetLigament(ctx, "mcl", ["femur", "tibia"], spec.side, spec.torn ? [0.09, 0.2] : null);
       case "mclTunnels":
@@ -1284,6 +1293,66 @@ export class Implants {
     const inside = (x: number, s: number) => p.clone().addScaledVector(dir, x).addScaledVector(beside, s);
     g.add(cylinderBetween(inside(0, -1), inside(24, -1), 1.9, this.materials.ligament), cylinderBetween(inside(1, 1), inside(21, 1), 1.9, this.materials.peek, 1.6));
     this.attach(ctx, `femur_${side}`, p.toArray(), g);
+  }
+
+  /** 膝窩筋の腱と筋腹、膝窩腓骨靱帯 (torn: 腱が大腿骨の近くで切れ、膝窩腓骨靱帯も切れる。形は推定) */
+  private addPopliteus(ctx: SceneContext, side: Side, torn: boolean): void {
+    const q = this.bellyPath(ctx, "popliteus", 8, side);
+    if (!q.length || !ctx.atlas.landmarks.has(`plc_fibula_out_${side}`)) return;
+    const part = (bone: string) => {
+      const g = new THREE.Group();
+      g.name = `popliteus-${bone}-${side}`;
+      return g;
+    };
+    const tube = (p: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => new THREE.Mesh(bellyTube(p, new THREE.Vector3(0, 0, 1), end, grow), material);
+    const muscle = part("tibia");
+    muscle.add(tube(q.slice(4), this.materials.muscle, [12, 14]));
+    const at = (t: number): BellyPoint => ({ ...q[1], p: q[1].p.clone().lerp(q[2].p, t) });
+    if (torn) {
+      const stub = part("femur");
+      stub.add(tube([q[0], q[1], at(0.35)], this.materials.tendon, [3, 2]));
+      this.addFrays(stub, at(0.35), -1);
+      this.attach(ctx, `femur_${side}`, q[0].p.toArray(), stub);
+      muscle.add(tube([q[2], ...q.slice(3, 6)], this.materials.tendon, [2, 12], 0.97));
+      this.addFrays(muscle, q[2], 1);
+    } else muscle.add(tube(q.slice(0, 6), this.materials.tendon, [3, 12], 0.97));
+    this.attach(ctx, `tibia_${side}`, q[4].p.toArray(), muscle);
+    const styloid = v3(ctx.local(`plc_fibula_out_${side}`));
+    const link = part("fibula");
+    link.add(new THREE.Mesh(buildTube([styloid, styloid.clone().lerp(q[3].p, torn ? 0.5 : 1)], [2.2, torn ? 0.8 : 1.8], 10, 6), this.materials.membrane));
+    this.attach(ctx, `fibula_${side}`, styloid.toArray(), link);
+  }
+
+  /** 後外側支持組織の再建: 大腿骨の 2 つの骨孔と、腓骨頭と脛骨を貫く骨孔 (graft でなければ)。2 本の移植腱はどちらも脛骨のうしろから前へ抜けて留まる */
+  private addPlcReconstruction(ctx: SceneContext, side: Side, graft: boolean): void {
+    const line = this.ligamentLine(ctx, "fcl_graft", side);
+    const deep = this.bellyPath(ctx, "popliteus", 8, side).slice(0, 4).map((x) => x.p);
+    if (!line.length || !deep.length || !ctx.atlas.landmarks.has(`plc_tibia_front_${side}`)) return;
+    const p = (id: string) => v3(ctx.local(`${id}_${side}`));
+    const [back, out] = [p("plc_tibia_back"), p("plc_fibula_out")];
+    // 骨、入口、奥、骨孔の半径、スクリューの長さ
+    const holes = [["femur", p("fcl_socket"), p("fcl_socket_tip"), 4.5, 20], ["femur", p("popliteus_socket"), p("popliteus_socket_tip"), 4.5, 20], ["fibula", p("plc_fibula_in"), out, 3.5, 14], ["tibia", p("plc_tibia_front"), back, 4.5, 24]] as const;
+    holes.forEach(([bone, a, b, r, screw], i) => {
+      const g = new THREE.Group();
+      g.name = `plc-${graft ? "fixation" : "tunnel"}-${i + 1}-${side}`;
+      if (!graft) g.add(cylinderBetween(a, b, r, this.materials.tube));
+      else {
+        const dir = b.clone().sub(a).normalize();
+        const beside = new THREE.Vector3(0, 1, 0).addScaledVector(dir, -dir.y).normalize();
+        const inside = (t: THREE.Vector3, x: number, s: number) => t.clone().addScaledVector(dir, x).addScaledVector(beside, s * r);
+        g.add(cylinderBetween(inside(a, 0, -0.42), inside(b, 0, -0.42), r * 0.55, this.materials.ligament), cylinderBetween(inside(a, 1, 0.42), inside(a, screw, 0.42), r * 0.55, this.materials.peek, r * 0.45));
+      }
+      this.attach(ctx, `${bone}_${side}`, a.toArray(), g);
+    });
+    if (!graft) return;
+    const strap = (q: THREE.Vector3[], bone: string, name: string) => {
+      const mesh = new THREE.Mesh(buildTube(q, q.map(() => 2.4), 14, 10), this.materials.ligament);
+      mesh.name = `plc-graft-${name}-${side}`;
+      this.attach(ctx, bone, q[0].toArray(), mesh);
+    };
+    strap(line, `femur_${side}`, "collateral");
+    strap([out, out.clone().lerp(back, 0.5).add(new THREE.Vector3(0, 0, -2.5)), back], `tibia_${side}`, "popliteofibular");
+    strap([...deep, back], `femur_${side}`, "popliteus");
   }
 
   /** 内側側副靱帯の再建の骨孔 (graft: 平たい移植腱と、両端の孔の中の腱と留めるスクリュー)。太さは推定 */
