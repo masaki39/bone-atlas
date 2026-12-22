@@ -14,9 +14,10 @@
 
 着手するときに Issue にする。
 
-- 既存の要点の事実確認の続き。古い説明から誤りが続けて見つかった (#106、#108、#112、#116、#120、#132、#140)。`docs/sources.md` に行のない症例 から見る
-- 膝の靱帯・半月板の続き (半月板の断裂と縫合、側副靱帯など)。十字靱帯は `pipeline/acl.py` と `implants.ts` の `addCruciate` (#122)
-- 肩の続き (棘下筋・肩甲下筋、上腕二頭筋長頭腱など)。棘上筋は `pipeline/cuff.py` と `implants.ts` の `addSupraspinatus` (#142)。関節窩の座標系は `limbAxes` の `glenoid_L` / `glenoid_R` (#110)
+- 既存の要点の事実確認の続き。古い説明から誤りが続けて見つかった (#106、#108、#112、#116、#120、#132、#140)。`docs/sources.md` に行のない症例 から見る。要点の数値と記録の機械的な突き合わせは 2026-12-22 に一巡し、数値の行の抜けは埋めた (#172)。残りは「検索の抜粋」「未照合」「一般的な知識」と書いた行
+- 膝の続き (外側側副靱帯・後外側の支持組織、前十字靱帯再々建など)。十字靱帯は `pipeline/acl.py` と `implants.ts` の `addCruciate` (#122)。半月板・内側側副靱帯・膝蓋腱・大腿四頭筋腱・内側膝蓋大腿靱帯はある
+- 肩の続き (棘下筋、関節唇など)。腱板の筋と腱は `pipeline/cuff.py` と `implants.ts` の `addCuffMuscle` (#142、#174)、長頭腱は `pipeline/long_head.py` (#176)。関節窩の座標系は `limbAxes` の `glenoid_L` / `glenoid_R` (#110)
+- 手・手関節の続き (屈筋腱・伸筋腱、手根管、手根骨の部分固定など)。舟状月状骨靱帯・月状骨周囲脱臼は `pipeline/scapholunate.py` (#168、#170)、三角線維軟骨は `pipeline/tfcc.py` (#172)。平たい膜の靱帯は `addSheetLigament` に `out` (厚みの向き) を渡す
 - 骨盤の外傷の続き (寛骨臼の T 型など。横骨折は `transverseAcetabularFracture` (#118)、両柱骨折は `bothColumnFracture` と `pipeline/both_column.py` (#102)、脆弱性骨盤骨折は、片側が `fragilityPelvicFracture` (#88)、H 型が `fragilityHFracture` (#100))。骨盤輪の損傷と固定は `fracture.ts` の `pelvicRingInjury` と `pipeline/pelvis.py` (#73)、寛骨臼の後壁は `posteriorWallFracture` (#80)、U 型の仙骨骨折は `spinopelvicDissociation` (#84)
 
 ## 気をつけること
