@@ -60,7 +60,7 @@ export interface DiscClearance {
 }
 
 /** o から d 方向の光線と三角形の交点までの距離 (正のもの、昇順)。 */
-function rayDistances(g: BoneGeometry, o: Vec3, d: Vec3): number[] {
+export function rayDistances(g: BoneGeometry, o: Vec3, d: Vec3): number[] {
   const { positions: P, index: I } = g;
   const out: number[] = [];
   for (let i = 0; i < I.length; i += 3) {
@@ -179,8 +179,10 @@ export function discImplantParts(type: CageType, g: DiscGap, halfWidth: number, 
       return [solid(prism(g, clear, 0, 0.5, Math.min(15, W * 0.7), Math.min(13, depth * 0.8)))];
     case "TDR": {
       // 上下の金属板はそれぞれの終板に平行に接し、そのあいだに可動の芯
-      const w = Math.min(16, W * 0.75);
-      const d = Math.min(14, depth * 0.85);
+      // 頸椎用は 16 × 14 mm まで。腰椎用は終板の広い範囲に乗る大きさ (割合は推定)
+      const lumbar = depth > 25;
+      const w = lumbar ? W * 0.8 : Math.min(16, W * 0.75);
+      const d = lumbar ? depth * 0.78 : Math.min(14, depth * 0.85);
       const ac = 0.5;
       // 金属板は 1.6 mm。すき間が狭いときは空きの 1/3 まで薄くして、上下の板と芯がぶつからないようにする
       const thick = (f: { bottom: number; top: (a: number) => number }) => Math.min(1.6, Math.max(0.5, (Math.min(f.top(ac - d / 2), f.top(ac + d / 2)) - f.bottom) / 3));

@@ -4,6 +4,7 @@ import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spon
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec } from "./scene";
+import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
 
 /*
@@ -1133,6 +1134,7 @@ const DEFS: ScenarioDef[] = [
     beforeLabel: "脊髄症",
     afterLabel: "除圧固定後",
   },
+  ...THORACOLUMBAR,
 ];
 
 function toScenario(d: ScenarioDef): Scenario {

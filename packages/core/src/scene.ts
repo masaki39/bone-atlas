@@ -8,7 +8,7 @@ import type { Side } from "./types";
 
 // ------------------------------------------------------------ 骨の変形 (骨折など)
 
-export type MorphKind = "wedge" | "biconcave" | "crush" | "burst";
+export type MorphKind = "wedge" | "biconcave" | "crush" | "burst" | "erosion";
 
 export interface MorphSpec {
   bone: string;
@@ -17,6 +17,8 @@ export interface MorphSpec {
   amount: number;
   /** burst: 後壁骨片の脊柱管内への突出 (mm) */
   retropulsion?: number;
+  /** erosion (感染による終板破壊): 壊れる側の終板。amount はいちばん深い所の深さ / 椎体高。省略で "sup" */
+  endplate?: "sup" | "inf";
 }
 
 // ------------------------------------------------------------ 骨切り・除圧
@@ -31,6 +33,7 @@ export type CutKind =
   | "chance" // Chance 骨折 (水平に割れて屈曲)
   | "corpectomy" // 椎体亜全摘
   | "vcr" // 全脊椎骨切り (椎骨ごと切除)
+  | "foraminotomy" // 椎間孔拡大術 (keyhole: 椎間関節の内側だけを丸く削る)
   | "parsDefect" // 分離 (関節突起間部の欠損)
   | "laminoplastyOpen" // 片開き式椎弓形成術 (平林法)
   | "laminoplastyFrench"; // 棘突起縦割式椎弓形成術 (黒川法)
@@ -40,7 +43,7 @@ export interface CutSpec {
   kind: CutKind;
   /** 片側の処置の側 / 片開きの開く側 */
   side?: Side;
-  /** laminotomy / facetectomy / ponte: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か */
+  /** laminotomy / facetectomy / ponte / foraminotomy: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か */
   part?: "inferior" | "superior";
   /** pso の矯正角・chance の開大角・椎弓形成の開大角 (度) */
   angle?: number;
@@ -59,6 +62,19 @@ export interface HerniaSpec {
   size?: number;
   /** 頭側 (+) / 尾側 (−) への移動 (mm) */
   migration?: number;
+  /** 石灰化 (胸椎ヘルニアに多い)。骨化と同じ色で描く */
+  calcified?: boolean;
+}
+
+/** 腫瘍・膿瘍のかたまり。椎体の大きさに合わせて置く。 */
+export interface MassSpec {
+  bone: string;
+  tissue: "tumor" | "abscess";
+  /** body: 椎体の中 / epidural: 椎体後面から脊柱管へ / paravertebral: 椎体の横 (side で片側) / disc: 下の椎間 */
+  site: "body" | "epidural" | "paravertebral" | "disc";
+  side?: Side;
+  /** 大きさの倍率 (既定 1)。epidural は厚み (mm、既定 5) */
+  size?: number;
 }
 
 export type OpllType = "continuous" | "segmental" | "mixed" | "circumscribed";
@@ -99,6 +115,8 @@ export interface SoftTissueSpec {
   /** 脊髄の圧迫 (高位 → 残存径の割合 0–1) */
   cordCompression?: Record<string, number>;
   hernias?: HerniaSpec[];
+  /** 腫瘍・膿瘍 */
+  masses?: MassSpec[];
   opll?: OpllSpec;
   /** 黄色靱帯骨化 / 肥厚 */
   flavum?: LigamentSpec[];
@@ -123,11 +141,13 @@ export type ApproachKind =
   | "interlaminar"; // 椎弓間 (MED)
 
 export type ImplantSpec =
-  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number }
+  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number; /** 経皮的スクリューのスリーブ (皮膚まで伸びる筒) を描く */ sleeve?: boolean }
   | { kind: "rod"; side: Side; diameter?: number }
   | { kind: "cage"; joint: string; type: CageType; side?: Side; lordosis?: number }
   | { kind: "plate"; from: string; to: string }
   | { kind: "corpectomyCage"; above: string; below: string }
+  | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
+  | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }
   | { kind: "tube"; joint: string; approach: ApproachKind; side?: Side; diameter?: number };
 

@@ -7,7 +7,7 @@
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / Meyerding / SRS-Schwab …
 - **Poses and scenes**: move every joint, collapse vertebrae, cut bone, add discs, cord, OPLL, screws, rods and cages
 - **English and Japanese**: every scenario, measurement label and viewer label (`locale: "ja"`)
-- **51 scenarios**: spondylolisthesis, herniation, stenosis, OPLL, fractures, scoliosis, flatback; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty, …
+- **66 scenarios**: spondylolisthesis, herniation, stenosis, OPLL, fractures, scoliosis, flatback; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty, …
 
 > **For education only.** The shapes are one standard skeleton deformed by simple rules. Do not use for diagnosis, measurement of real patients or surgical planning.
 
@@ -88,6 +88,6 @@ Code: MIT. Models and landmark data: CC BY 4.0. See `LICENSE`.
 - 姿勢: 椎間ごとの屈曲・側屈・回旋・すべり・椎間板高。`changeLordosis` / `spondylolisthesis` / `scoliosis` などで作る
 - 病態: 椎体骨折 (楔状・魚椎・扁平・破裂)、ヘルニア、OPLL (連続・分節・混合・限局)、黄色靱帯骨化・肥厚、DISH、強直
 - 術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
-- シナリオ: `SCENARIOS` に疾患・術式 51 件 (前 → 後のアニメーション、要点、計測項目つき)
+- シナリオ: `SCENARIOS` に疾患・術式 66 件 (前 → 後のアニメーション、要点、計測項目つき)
 
 **教育用。** 1 体の標準骨格を規則で変形した模式であり、実際の患者の計測・診断・手術計画には使えない。
