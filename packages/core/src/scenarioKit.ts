@@ -73,10 +73,16 @@ export function cervicalFusion(from: string, to: string): ImplantSpec[] {
 /**
  * 椎間固定の途中の状態: (骨の切除) → 椎間板切除 → 椎間を広げる → インプラント (after.implants を並びの順に入れる)。
  * placed は、途中の各状態で入っているインプラントの数。全部入った状態が after なので、それより少ない数だけを渡す。
+ * 骨を切除せずに外側陥凹の圧迫を取るもの (LLIF・OLIF) は間接除圧なので、椎間を広げるまで硬膜管と根は圧迫されたまま。
  */
 export function interbodySteps(before: SceneSpec, after: SceneSpec, joints: string[], placed: number[] = []): SceneSpec[] {
   const opened: SceneSpec = { ...after, soft: { ...after.soft, removed: joints }, implants: [] };
-  const excised: SceneSpec = { ...opened, pose: before.pose };
+  const indirect = !after.cuts?.length && before.soft?.roots?.some((r) => r.compressed === "recess");
+  const excised: SceneSpec = {
+    ...opened,
+    pose: before.pose,
+    ...(indirect && { soft: { ...opened.soft, roots: before.soft!.roots, cordCompression: before.soft!.cordCompression } }),
+  };
   const steps = [excised, opened, ...placed.map((n): SceneSpec => ({ ...opened, implants: after.implants!.slice(0, n) }))];
   if (!after.cuts?.length) return steps;
   // 骨を切除した時点では椎間板はまだある

@@ -66,6 +66,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Most common at L4/5, in middle-aged women", "Almost always Meyerding grade I–II", "Together with ligamentum flavum hypertrophy it compresses the cauda equina"],
     "Normal",
     "20% slip",
+    [ROOT_ASSUMPTION_EN],
   ),
   "isthmic-spondylolisthesis": t(
     "Isthmic spondylolisthesis (L5)",
@@ -223,7 +224,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Resected bone is shown in red", "Leave about 5 mm of the upper lamina laterally, and widen the window towards the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Unilateral approach for bilateral decompression is an option"],
     "Stenosis",
     "After laminotomy",
-    ["The height of the window, the width kept beside the spinous process (3 mm) and the flare (0.45 mm per mm of depth) were chosen for illustration"],
+    [ROOT_ASSUMPTION_EN, "The height of the window, the width kept beside the spinous process (3 mm) and the flare (0.45 mm per mm of depth) were chosen for illustration"],
   ),
   "lumbar-laminectomy": t(
     "Lumbar laminectomy (L3–L4)",
@@ -231,6 +232,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The posterior tension band is lost; add fusion if there is a slip", "Preserving the facets matters"],
     "Stenosis",
     "After laminectomy",
+    [ROOT_ASSUMPTION_EN],
   ),
   med: t(
     "Microendoscopic discectomy (MED)",
@@ -272,7 +274,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The cage rests on the ring apophysis on both sides", "Beware the lumbar plexus in the psoas (neuromonitoring)", "L5/S1 cannot be reached past the iliac crest", "The ligamentum flavum is not removed; restoring disc height stretches it so it buckles less into the canal"],
     "Degenerative slip",
     "After LLIF (indirect decompression)",
-    [STEP_ASSUMPTION_EN],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
     ["Remove the disc from the side", "Distract the disc space", "Insert the cage from the side"],
   ),
   olif: t(
@@ -281,7 +283,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The psoas is not split, so plexus injury is rare", "Beware the great vessels, ureter and sympathetic chain", "Percutaneous screws are often added from behind"],
     "Degenerative slip",
     "After OLIF",
-    [STEP_ASSUMPTION_EN],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
     ["Remove the disc obliquely", "Distract the disc space", "Insert the cage", "Fix with screws and rods from behind"],
   ),
   alif: t(

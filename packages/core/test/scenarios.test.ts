@@ -20,6 +20,14 @@ describe("scenarios", () => {
     }
   });
 
+  it("indirect decompression: the root is freed by opening the disc space, not by removing the disc", () => {
+    const pressed = (spec: { soft?: { roots?: { compressed?: string }[] } }) => !!spec.soft?.roots?.some((r) => r.compressed);
+    for (const id of ["llif", "olif"]) {
+      const [excised, opened] = SCENARIO_BY_ID[id].steps!;
+      expect([pressed(excised), pressed(opened)], id).toEqual([true, false]);
+    }
+  });
+
   it("steps: every move has a label in both languages, and an implant never leaves again", () => {
     const stepped = SCENARIOS.filter((s) => s.steps);
     expect(stepped.map((s) => s.id)).toContain("acdf");

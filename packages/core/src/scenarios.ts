@@ -69,6 +69,9 @@ const DEGEN_SPONDY: SceneSpec = {
   soft: { degenerated: ["L4"], flavum: [{ joint: "L4", thickness: 5 }], cordCompression: { L4: 0.55 } },
 };
 
+/** L4/5 の外側陥凹で、下へ向かう L5 の根が圧迫される */
+const DEGEN_SPONDY_ROOTS = withRoots(DEGEN_SPONDY, ["L4", "L5"], [{ root: "L5", by: "recess" }]);
+
 const ISTHMIC: SceneSpec = {
   pose: mergePoses(spondylolisthesis("L5", 35), discHeight("L5", -0.55), { joints: { L5: { flexion: 6 } } }),
   cuts: [{ bone: "L5", kind: "parsDefect" }],
@@ -98,6 +101,8 @@ const LSS: SceneSpec = {
     cordCompression: { L3: 0.7, L4: 0.5 },
   },
 };
+
+const LSS_ROOTS = withRoots(LSS, ["L4", "L5"], [{ root: "L4", by: "recess" }, { root: "L5", by: "recess" }]);
 
 const CDH_C56: SceneSpec = {
   pose: discHeight("C5", -0.35),
@@ -231,10 +236,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5", "sacrum"],
     view: "left",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
-    before: {},
-    after: DEGEN_SPONDY,
+    before: withRoots({}, ["L4", "L5"]),
+    after: DEGEN_SPONDY_ROOTS,
     beforeLabel: "正常",
     afterLabel: "すべり 20%",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "isthmic-spondylolisthesis",
@@ -285,7 +291,7 @@ const DEFS: ScenarioDef[] = [
     view: "left",
     measures: [L.discHeight("L3"), L.discHeight("L4")],
     before: withRoots({ soft: { flavum: LSS_NORMAL_FLAVUM }, ghost: ["L3", "L4", "L5"] }, ["L4", "L5"]),
-    after: withRoots({ ...LSS, ghost: ["L3", "L4", "L5"] }, ["L4", "L5"], [{ root: "L4", by: "recess" }, { root: "L5", by: "recess" }]),
+    after: { ...LSS_ROOTS, ghost: ["L3", "L4", "L5"] },
     beforeLabel: "正常",
     afterLabel: "狭窄",
     assumptions: [ROOT_ASSUMPTION],
@@ -631,14 +637,15 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4")],
-    before: LSS,
+    before: LSS_ROOTS,
     after: {
       pose: LSS.pose,
       // 除圧するのは L4/5 だけ: L3/4 の黄色靱帯肥厚と硬膜管の狭窄は残る
-      soft: { degenerated: ["L3", "L4"], flavum: LSS.soft!.flavum!.filter((f) => f.joint === "L3"), cordCompression: { L3: LSS.soft!.cordCompression!.L3 } },
+      // 根も L3/4 で圧迫される L4 はそのまま、L4/5 の L5 だけがゆるむ
+      soft: { roots: nerveRoots(["L4", "L5"], [{ root: "L4", by: "recess" }]), degenerated: ["L3", "L4"], flavum: LSS.soft!.flavum!.filter((f) => f.joint === "L3"), cordCompression: { L3: LSS.soft!.cordCompression!.L3 } },
       cuts: [...both("L4", "laminotomy", "inferior"), ...both("L5", "laminotomy", "superior")],
     },
-    assumptions: ["窓の高さ・棘突起側に残す幅 (3 mm)・奥への広がり (1 mm につき 0.45 mm) は図示のための値"],
+    assumptions: [ROOT_ASSUMPTION, "窓の高さ・棘突起側に残す幅 (3 mm)・奥への広がり (1 mm につき 0.45 mm) は図示のための値"],
     beforeLabel: "狭窄",
     afterLabel: "開窓後",
   },
@@ -655,10 +662,11 @@ const DEFS: ScenarioDef[] = [
     view: "posterior",
     // 椎弓切除後は脊柱管後壁 (L4_canal_post) が残らないので管径は測れない。固定の要否に関わるすべりを見る
     measures: [L.slip("L4")],
-    before: LSS,
-    after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"] }, cuts: [{ bone: "L3", kind: "laminectomy" }, { bone: "L4", kind: "laminectomy" }] },
+    before: LSS_ROOTS,
+    after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"], roots: nerveRoots(["L4", "L5"]) }, cuts: [{ bone: "L3", kind: "laminectomy" }, { bone: "L4", kind: "laminectomy" }] },
     beforeLabel: "狭窄",
     afterLabel: "椎弓切除後",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "med",
@@ -720,7 +728,7 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
-    before: withRoots(DEGEN_SPONDY, ["L4", "L5"], [{ root: "L5", by: "recess" }]),
+    before: DEGEN_SPONDY_ROOTS,
     after: {
       pose: { joints: { L4: { flexion: -3, discHeight: 0.1 } } },
       soft: { roots: nerveRoots(["L4", "L5"]) },
@@ -746,7 +754,7 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
-    before: withRoots(DEGEN_SPONDY, ["L4", "L5"], [{ root: "L5", by: "recess" }]),
+    before: DEGEN_SPONDY_ROOTS,
     after: {
       pose: { joints: { L4: { flexion: -4, discHeight: 0.1 } } },
       // 進入側 (左) の黄色靱帯だけを切除し、反対側は残す
@@ -776,11 +784,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["L2", "L3", "L4", "L5"],
     view: "anterior",
     measures: [L.discHeight("L4"), L.slip("L4"), L.segmentalLordosis("L4")],
-    before: DEGEN_SPONDY,
+    before: DEGEN_SPONDY_ROOTS,
     after: {
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
       // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
-      soft: { cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
+      soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
       implants: [{ kind: "cage", joint: "L4", type: "LLIF" }],
       arrows: [{ joint: "L4", approach: "lateral", side: "L" }],
     },
@@ -788,7 +796,7 @@ const DEFS: ScenarioDef[] = [
     stepLabels: ["側方から椎間板を切除", "椎間を広げる", "ケージを側方から挿入"],
     beforeLabel: "変性すべり",
     afterLabel: "LLIF 後 (間接除圧)",
-    assumptions: [STEP_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION],
   },
   {
     id: "olif",
@@ -803,11 +811,11 @@ const DEFS: ScenarioDef[] = [
     view: "superior",
     section: { landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true },
     measures: [L.discHeight("L4"), L.slip("L4")],
-    before: DEGEN_SPONDY,
+    before: DEGEN_SPONDY_ROOTS,
     after: {
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
       // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
-      soft: { cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
+      soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
       implants: [{ kind: "cage", joint: "L4", type: "OLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "oblique", side: "L" }],
     },
@@ -815,7 +823,7 @@ const DEFS: ScenarioDef[] = [
     stepLabels: ["斜め前から椎間板を切除", "椎間を広げる", "ケージを挿入", "後方からスクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "OLIF 後",
-    assumptions: [STEP_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION],
   },
   {
     id: "alif",
