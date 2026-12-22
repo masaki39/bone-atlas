@@ -675,6 +675,14 @@ const HUMERAL_WEDGE: CutPlane[] = [{ n: [0.42, 0.907, 0], k: 24.6 }, { n: [-0.42
 const TROCHLEAR_SPLIT: CutPlane = { n: [-1, 0, 0], k: -2.5 };
 
 /**
+ * 膝蓋骨の外側への脱臼。外側顆を越えて外側へずれ、前面が外側を向くように倒れる。
+ * amount: 0 で正常、1 で完全な脱臼。動く量は推定。
+ */
+export function patellarDislocation(side: Side, amount = 1): FractureSpec {
+  return { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [0, 58 * amount, 0], shift: [35 * amount, 3 * amount, -8 * amount] }] };
+}
+
+/**
  * 上腕骨遠位部の関節内骨折 (骨幹・内側の柱・外側の柱の 3 つ)。spread: 2 つの柱がそれぞれ外へ離れる量、up: 骨幹に対して上がる量 (mm)、
  * turn: 前腕の筋に引かれて上顆が下がる角度 (度)。
  */

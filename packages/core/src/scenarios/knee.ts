@@ -1,4 +1,4 @@
-import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -50,6 +50,12 @@ const pclTorn: SceneSpec = { fractures: anteriorTibialTranslation("L", -10), sof
 const MENISCUS_FOCUS = ["meniscus_medial6_L", "meniscus_lateral6_L", "meniscus_medial1_L", "meniscus_medial11_L"];
 const MENISCUS_HIDDEN = ["femur_L", "patella_L", ...["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`)];
 const meniscusTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", torn: true }] };
+
+/** 膝蓋骨脱臼 (左)。靱帯のある内側が見えるように、斜め前の内側から見る */
+const MPFL_FOCUS = ["mpfl_upper1_L", "patella_center_L", "lateral_epicondyle_L", "tibial_tuberosity_L", "mpfl_tunnel_tip_L"];
+const MPFL_HIDDEN = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
+const MPFL_HEADING = -30;
+const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [patellarDislocation("L")], jointLigaments: [{ kind: "mpfl", side: "L", torn: true }] };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -660,6 +666,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: ["The number (five), position and pattern of the sutures are schematic; one series used 11 fixation points on average", "The position and extent of the tear and the displacement", "The outline, width and height of the menisci are chosen to fit the tibial surface of this model"],
+    },
+  },
+  {
+    id: "patellar-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝蓋骨脱臼 (左)",
+    name_en: "Patellar dislocation (left)",
+    summary: "膝蓋骨が大腿骨の溝から外側へ外れ、内側膝蓋大腿靱帯 (MPFL、赤い膜) が切れる。左膝を内側の斜め前から見た図。",
+    points: [
+      "MPFL は大腿骨の内側上顆の少し上うしろから、膝蓋骨の内側の縁へ張る。長さは平均 57 mm、厚さは 0.4〜1.7 mm の薄い膜",
+      "膝が伸びているときから 30° までは、膝蓋骨がまだ溝に深く入っていない。この間に外側への動きを止める主役が MPFL",
+      "若く活動的な人に多い。自然に戻っていることも多いので、内側の圧痛と、外へ押したときの不安感を調べる",
+      "再脱臼は、初回の脱臼のあとで 17%、繰り返している人では 49% と報告されている",
+      "溝が浅い、膝蓋骨が高い、脛骨粗面が外側に寄っている、といった骨の形があると繰り返しやすい",
+    ],
+    groups: GROUPS,
+    focus: MPFL_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, heading: MPFL_HEADING, jointLigaments: [{ kind: "mpfl", side: "L" }] },
+    after: mpflTorn,
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["膝蓋骨の外れる量 (外側へ 35 mm、58° の傾き) は図示のために決めた値", "靱帯の切れる場所と断端の形。大腿骨側で切れることも、膝蓋骨側で切れることもある", "靱帯の大腿骨側の付着部は、このモデルで内転筋結節に当たる角のすぐ前下に置いた。通り道は骨の面から計算し、幅は図示のために決めた"],
+    en: {
+      name: "Patellar dislocation (left)",
+      summary: "The patella slips out of the femoral groove to the outer side and tears the medial patellofemoral ligament (MPFL, the red sheet). The left knee is seen obliquely from the front and inner side.",
+      points: [
+        "The MPFL runs from just above and behind the medial epicondyle to the inner edge of the patella. It is a thin sheet, 57 mm long on average and 0.4–1.7 mm thick",
+        "From full extension to 30° of flexion the patella is not yet deep in the groove, and the MPFL is the main restraint against outward movement",
+        "Most patients are young and active. The patella has often slipped back by itself, so look for tenderness on the inner side and apprehension when it is pushed outwards",
+        "Dislocation recurs in 17% after a first episode and in 49% of those with repeated episodes",
+        "A shallow groove, a high patella or a tibial tuberosity set too far laterally makes recurrence more likely",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["The displacement of the patella (35 mm outwards, 58° of tilt) is chosen for illustration", "The site of the tear and the shape of the stumps. It may tear at the femur or at the patella", "The femoral attachment is placed just below and in front of the corner that corresponds to the adductor tubercle in this model. The path is calculated from the bone surfaces, and the width is chosen for illustration"],
+    },
+  },
+  {
+    id: "mpfl-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "内側膝蓋大腿靱帯の再建 (左)",
+    name_en: "Medial patellofemoral ligament reconstruction (left)",
+    summary: "膝蓋骨を溝に戻し、切れた靱帯の代わりに移植腱を張る。膝蓋骨の内側の縁にアンカーで留め、もう一端を大腿骨の孔にスクリューで留める。",
+    points: [
+      "おもに脱臼を繰り返す人に行う。初回でも、再脱臼は装具より少ないと報告されている (オッズ比 0.17)",
+      "大腿骨の孔は、内側上顆の近位 9.5 mm・後方 5 mm の付着部に合わせる。側面の X 線像で確かめる (Schöttle の点)",
+      "孔の位置がずれると、膝を曲げたときに移植腱が張りすぎたりゆるんだりする",
+      "膝を約 30° 曲げ、膝蓋骨の外側の縁が大腿骨の外側の縁とそろう張り具合で留める。強く引きすぎない",
+      "溝の形や脛骨粗面の位置に大きな異常があれば、骨の手術を組み合わせる",
+    ],
+    groups: GROUPS,
+    focus: MPFL_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: mpflTorn,
+    after: { soft: none, heading: MPFL_HEADING, ghost: ["femur_L", "patella_L"], implants: [{ kind: "mpflAnchors", side: "L" }, { kind: "mpflGraft", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["膝蓋骨を溝に戻す", "膝蓋骨の内側の縁にアンカーを 2 本打つ", "移植腱を渡し、大腿骨の孔にスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "移植腱の太さ (3.6 mm を 2 本)、孔の太さ (7 mm) と深さ (28 mm)、アンカーの位置と向き", "膝蓋骨の留め方はアンカーのほかに骨孔もあり、1 つの例を示している", "このモデルは膝を伸ばした姿勢なので、30° 曲げて留める場面は描いていない"],
+    en: {
+      name: "Medial patellofemoral ligament reconstruction (left)",
+      summary: "The patella is put back in the groove and a tendon graft replaces the torn ligament. It is anchored to the inner edge of the patella, and the other end is held in a femoral tunnel with a screw.",
+      points: [
+        "Mostly done for repeated dislocation. After a first dislocation, too, redislocation is reported to be less frequent than with a brace (odds ratio 0.17)",
+        "The femoral tunnel is placed at the attachment, 9.5 mm proximal and 5 mm posterior to the medial epicondyle, and checked on a lateral radiograph (Schöttle's point)",
+        "A misplaced tunnel makes the graft too tight or too loose as the knee bends",
+        "The graft is fixed at about 30° of flexion with the outer edge of the patella in line with the outer edge of the femur. It must not be overtightened",
+        "Marked abnormality of the groove or of the tibial tuberosity calls for bone surgery as well",
+      ],
+      steps: ["Put the patella back in the groove", "Place two anchors in the inner edge of the patella", "Pass the graft and fix it in the femoral tunnel with a screw"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness of the graft (two limbs of 3.6 mm), the width (7 mm) and depth (28 mm) of the tunnel, and the position and direction of the anchors", "Bone tunnels are also used at the patella; one example is shown", "This model has a straight knee, so fixation at 30° of flexion is not shown"],
     },
   },
 ];

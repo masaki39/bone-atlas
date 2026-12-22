@@ -67,6 +67,7 @@ export const MATERIALS = {
   tornMeniscus: () => new THREE.MeshStandardMaterial({ color: 0xe0716f, roughness: 0.5, side: THREE.DoubleSide }),
   tendon: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.6 }),
   ligament: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.65 }),
+  membrane: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.65, side: THREE.DoubleSide }),
   titanium: () => new THREE.MeshStandardMaterial({ color: 0xa9b4be, metalness: 0.85, roughness: 0.3 }),
   /** 広い平らな面。鏡のように光って白く飛ばないように粗くする */
   plate: () => new THREE.MeshStandardMaterial({ color: 0x929da8, metalness: 0.6, roughness: 0.62 }),
