@@ -1,0 +1,100 @@
+# PR で見た目が変わった症例の画像を、PR のコメントに貼る。
+# render は PR のコードを動かすので読み取り権限だけ。書き込み権限を持つ post は、できた画像を貼るだけでリポジトリのコードを動かさない。
+name: Shots
+on:
+  pull_request:
+permissions: {}
+concurrency:
+  group: shots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  render:
+    # フォークからの PR には書き込み権限が渡らず貼れないので、描かない
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: head/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 && "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - run: |
+          for d in base head; do (cd $d && pnpm install --frozen-lockfile && pnpm site:build) & pids="$pids $!"; done
+          for p in $pids; do wait $p; done
+      - run: node head/tools/shots-diff.mjs base/apps/standalone/dist head/apps/standalone/dist shots
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+          retention-days: 7
+  post:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shots
+          path: shots
+      - name: Store the images outside any branch and comment
+        run: |
+          marker='<!-- bone-atlas-shots -->'
+          # 症例の ID として正しいものだけを使う
+          ids() { jq -r --arg k "$1" '.[$k][] | select(test("^[a-z0-9-]+$"))' shots/summary.json; }
+          names() { ids "$1" | sed 's/.*/`&`/' | paste -sd ' ' -; }
+          body="$RUNNER_TEMP/body.md"
+          { echo "$marker"; echo "**見た目が変わった症例** (${HEAD:0:7})"; echo; } > "$body"
+          if [ -z "$(ids changed)$(ids added)$(ids removed)" ]; then
+            echo "変わった症例はありません。" >> "$body"
+          else
+            # 画像はブランチではなく専用の ref に置く (履歴を汚さず、Vercel のデプロイも動かない)
+            git init -q store && cd store
+            for id in $(jq -r '.shown[] | select(test("^[a-z0-9-]+$"))' ../shots/summary.json); do cp "../shots/$id.png" .; done
+            sha=""
+            if ls ./*.png >/dev/null 2>&1; then
+              git add ./*.png
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Shots for #$PR"
+              git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -qf "https://github.com/$REPO.git" "HEAD:refs/pr-shots/$PR"
+              sha=$(git rev-parse HEAD)
+            fi
+            cd ..
+            {
+              [ -z "$(ids added)" ] || echo "- 新しい: $(names added)"
+              [ -z "$(ids changed)" ] || echo "- 変わった: $(names changed)"
+              [ -z "$(ids removed)" ] || echo "- なくなった: $(names removed)"
+              echo
+              echo "左が前、右が後の状態。変わったものは上が main、下がこの PR。画像は 12 件まで。"
+              for f in store/*.png; do
+                [ -e "$f" ] || continue
+                id=$(basename "$f" .png)
+                printf '\n<details open><summary><code>%s</code></summary>\n\n<img src="https://raw.githubusercontent.com/%s/%s/%s.png" width="840">\n\n</details>\n' "$id" "$REPO" "$sha" "$id"
+              done
+            } >> "$body"
+          fi
+          old=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\")))][0].id // empty")
+          if [ -n "$old" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$old" -F body=@"$body" --jq .html_url
+          else gh api "repos/$REPO/issues/$PR/comments" -F body=@"$body" --jq .html_url; fi
