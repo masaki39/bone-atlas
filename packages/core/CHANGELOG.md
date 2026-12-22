@@ -124,6 +124,7 @@
 - New scenarios `pcl-tear` and `pcl-reconstruction` (`jointLigaments` kind `pcl`, implants `pclTunnels` and `pclGraft`, landmarks `pcl_*`).
 - New scenarios `metacarpal-neck-fracture` and `metacarpal-neck-screw` (`metacarpalNeckFracture`, implant `metacarpalScrew`, landmarks `metacarpal5_*`).
 - Key points of five older scenarios checked against the literature (high-grade slip and its reduction, sacroiliac fusion, pelvic tilt, global alignment). The region `wrist` is now labelled "Forearm and hand".
+- Fixed: tubes (spinal cord, stumps of torn cruciate ligaments) were built inside out and showed their far inner wall.
 
 ## 0.1.0
 
