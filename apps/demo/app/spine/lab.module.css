@@ -1,0 +1,49 @@
+/* 矢状面アライメントの実験室 (/spine) */
+.lab { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+.stage { position: relative; display: flex; min-width: 0; min-height: 0; }
+.legend { position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; background: rgba(0, 0, 0, .55); padding: 4px 8px; border-radius: 6px; }
+.legend label { display: flex; align-items: center; gap: 4px; }
+.views { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.live { display: none; }
+.panel { overflow-y: auto; border-left: 1px solid var(--border); background: var(--panel); padding: 16px 18px 24px; }
+.panel h1 { font-size: 20px; margin: 0 0 6px; line-height: 1.35; }
+.panel h2 { font-size: 14px; margin: 20px 0 6px; }
+.panel p { margin: 6px 0; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.slider { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; margin: 8px 0; }
+.slider input { grid-column: 1 / -1; margin: 2px 0; min-height: 24px; }
+.slider output { font-variant-numeric: tabular-nums; }
+.slider small { color: var(--muted); }
+.check { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.selects { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.selects select { background: #232933; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font: inherit; }
+.status { border-left: 3px solid var(--accent); padding: 4px 10px; margin: 10px 0; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { background: var(--bg); border-radius: 8px; padding: 8px; }
+.tile b { display: block; font-size: 20px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.4; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+.ok { --c: #73d13d; }
+.mild { --c: #ffc53d; }
+.bad { --c: #ff7875; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; font-weight: 400; color: var(--muted); font-size: 12px; }
+.table td, .table th { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table td:last-child, .table th:last-child { padding-right: 0; }
+.table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table small { color: var(--muted); display: block; line-height: 1.35; }
+.gap { display: flex; align-items: baseline; gap: 10px; }
+.gap b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.note { font-size: 12px; color: var(--muted); }
+.note li { margin: 4px 0; }
+.note ul { padding-left: 18px; margin: 6px 0; }
+
+/* スマホ: モデルを上に固定し、下の操作だけを送る */
+@media (max-width: 760px) {
+  .lab { grid-template-columns: minmax(0, 1fr); grid-template-rows: 42vh minmax(0, 1fr); }
+  .panel { border-left: 0; border-top: 1px solid var(--border); padding: 12px 14px 24px; }
+  .stage { flex-direction: column; }
+  .legend { position: static; justify-content: center; font-size: 11px; gap: 2px 10px; border-radius: 0; background: var(--panel); }
+  .live { display: grid; gap: 2px; justify-items: end; position: absolute; right: 8px; top: 52px; font-size: 12px; font-variant-numeric: tabular-nums; background: rgba(0, 0, 0, .55); padding: 4px 8px; border-radius: 6px; }
+  .live .chip { min-width: 26px; }
+}

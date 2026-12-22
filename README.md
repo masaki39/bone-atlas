@@ -6,7 +6,7 @@
 
 - **Bones**: both hip bones, sacrum, both femurs, C1–L5 (BodyParts3D)
 - **Landmarks**: 470 points — pelvis, femoral heads, endplates, canal, pedicles, screw trajectories (automatic, with manual corrections)
-- **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / SRS-Schwab …
+- **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
 - **Diseases and operations**: 51 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …
 - **Languages**: English by default, Japanese fully supported (`locale: "ja"`)
 
@@ -42,7 +42,7 @@ pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?l
 - `/cases` diseases and operations, animated before → after with key points and measurements (`?id=pso&embed=1&loop=1` for slides)
 - `/viewer` bones, landmarks and measurements
 - `/pelvic-tilt` PI stays constant while PT and SS trade places (`?tilt=20`)
-- `/spine` sagittal alignment
+- `/spine` sagittal alignment lab: sliders for the lumbar, thoracic and cervical curves and the pelvis, a disc or PSO correction, optional pelvic compensation, live SRS-Schwab / GAP grading, and a URL that keeps the posture (`?ll=-25&tk=-15&comp=1`)
 - `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`
 - `/cases` also has a review comment box: the deployed site (https://bone-atlas.vercel.app) saves comments as GitHub issues labelled `review-comment` and asks for a passphrase; the dev server saves them to `review-comments.json` (git-ignored)
 
