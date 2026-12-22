@@ -26,6 +26,7 @@
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
+| `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
 | `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
 | `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |

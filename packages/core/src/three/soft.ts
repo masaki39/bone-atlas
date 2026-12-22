@@ -3,11 +3,12 @@ import type { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, vertebraRange } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { SoftTissueSpec } from "../scene";
+import { blendSoft, discState, spanAt, type DiscState, type SoftBlend } from "../softBlend";
 import type { Vec3 } from "../types";
 import { FLAVUM_COVER, flavumColumns, flavumEdge, flavumHalf, flavumLateralProfile, lastExit } from "../flavum";
 import { OPLL_HALF_WIDTH, opllMasses, opllSection, opllTaper } from "../opll";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, type Anchor, type SceneContext } from "./context";
-import { NerveRoots, type HerniaBody } from "./roots";
+import { HERNIA_BASE, NerveRoots, type HerniaBody } from "./roots";
 
 const RING = 28;
 
@@ -108,55 +109,118 @@ const DISH_COLS = 20;
 /** 行のあいだの分割数 */
 const DISH_SUB = 4;
 
-/** 椎間板・脊髄・ヘルニア・靱帯骨化などをまとめて作り、毎フレーム骨に合わせる。 */
+/** 椎間板の膨らみ (mm) */
+const DISC_BULGE: Record<DiscState, number> = { normal: 1.1, degenerated: 2.2, ankylosed: 0.4 };
+
+/** 次の状態で色と膨らみが変わる椎間板 */
+interface DiscChange {
+  material: THREE.MeshStandardMaterial;
+  a: THREE.MeshStandardMaterial;
+  b: THREE.MeshStandardMaterial;
+  bulge: [number, number];
+}
+
+/**
+ * 椎間板・脊髄・ヘルニア・靱帯骨化などをまとめて作り、毎フレーム骨に合わせる。
+ * next を渡すと、next で現れるものも作っておき、setBlend(k) で少しずつ大きくする。
+ */
 export class SoftTissue {
   readonly group = new THREE.Group();
-  private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number }[] = [];
+  private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number; change?: DiscChange }[] = [];
   private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; key: string } | null = null;
   private readonly spec: SoftTissueSpec;
   private readonly materials: THREE.Material[] = [];
 
   private readonly roots: NerveRoots | null = null;
 
-  constructor(ctx: SceneContext, spec: SoftTissueSpec, boneMaterial: THREE.Material, locale: Locale = "en") {
+  private readonly blend: SoftBlend | null;
+  private k = 0;
+  /** 大きさや濃さを変えるものの名前 (SoftBlend と同じ) → メッシュ */
+  private readonly named = new Map<string, THREE.Mesh[]>();
+  /** 行列で大きさを変えるもの。from は付け根 (メッシュの座標) */
+  private readonly scaled: { name: string; mesh: THREE.Mesh; full: THREE.Matrix4; from: THREE.Vector3 }[] = [];
+  private readonly herniaJoints: string[] = [];
+
+  constructor(ctx: SceneContext, from: SoftTissueSpec, boneMaterial: THREE.MeshStandardMaterial, locale: Locale = "en", next?: SoftTissueSpec) {
+    this.blend = next ? blendSoft(from, next) : null;
+    const spec = this.blend?.spec ?? from;
     this.spec = spec;
     this.group.name = "soft-tissue";
     if (spec.discs !== false) this.buildDiscs(ctx, boneMaterial);
     if (spec.cord !== false) this.buildCord(ctx);
     for (const h of spec.hernias ?? []) this.buildHernia(ctx, h);
-    for (const m of spec.masses ?? []) this.buildMass(ctx, m);
+    (spec.masses ?? []).forEach((m, i) => this.buildMass(ctx, m, `mass-${i}`));
     if (spec.opll) this.buildOpll(ctx, spec.opll);
     for (const f of spec.flavum ?? []) this.buildFlavum(ctx, f, boneMaterial);
     if (spec.dish) this.buildDish(ctx, spec.dish);
     if (spec.roots?.length) {
-      const bodies = (spec.hernias ?? []).map((h) => herniaBody(ctx, h)).filter((h) => h !== null);
+      const bodies: HerniaBody[] = [];
+      for (const h of spec.hernias ?? []) {
+        const body = herniaBody(ctx, h);
+        if (!body) continue;
+        bodies.push(body);
+        this.herniaJoints.push(h.joint);
+      }
       this.roots = new NerveRoots(ctx, spec.roots, bodies, duraWidth, locale);
       this.group.add(this.roots.group);
     }
+    if (this.blend) this.setLeaving(this.blend.leaving);
+    this.setBlend(0);
     this.update(ctx);
   }
 
   private leaving: { material: THREE.Material; opacity: number }[] = [];
 
-  /** next で切除されて無くなる椎間板・ヘルニア・黄色靱帯を、薄れさせる対象にする (`fadeLeaving`)。 */
-  setLeaving(next: SoftTissueSpec): void {
-    const gone = new Set<string>([
-      ...(next.removed ?? []).map((j) => `disc-${j}`),
-      ...(this.spec.hernias ?? []).filter((h) => !next.hernias?.some((x) => x.joint === h.joint)).map((h) => `hernia-${h.joint}`),
-      ...(this.spec.flavum ?? []).filter((f) => !next.flavum?.some((x) => x.joint === f.joint)).map((f) => `flavum-${f.joint}`),
-    ]);
-    for (const o of [...this.group.children, ...this.extra]) {
-      if (!(o instanceof THREE.Mesh) || !gone.has(o.name)) continue;
-      const material = this.mat((o.material as THREE.Material).clone());
-      material.transparent = true;
-      o.material = material;
-      this.leaving.push({ material, opacity: material.opacity });
+  /** 名前が gone のもの (次の状態で無くなるもの) を、薄れさせる対象にする。 */
+  private setLeaving(gone: Set<string>): void {
+    for (const [name, meshes] of this.named) {
+      if (!gone.has(name)) continue;
+      for (const o of meshes) {
+        const material = this.mat((o.material as THREE.Material).clone());
+        material.transparent = true;
+        o.material = material;
+        this.leaving.push({ material, opacity: material.opacity });
+      }
     }
   }
 
-  /** 1 = 元のまま、0 = 見えない */
-  fadeLeaving(k: number): void {
-    for (const l of this.leaving) l.material.opacity = l.opacity * k;
+  /** 次の状態までの割合 k (0–1) の形にする。描くのは次の update */
+  setBlend(k: number): void {
+    const b = this.blend;
+    if (!b) return;
+    this.k = k;
+    for (const l of this.leaving) l.material.opacity = l.opacity * (1 - k);
+    for (const [name, span] of b.grow) {
+      for (const o of this.named.get(name) ?? []) o.visible = spanAt(span, k) > 0.01;
+    }
+    for (const s of this.scaled) {
+      const g = Math.max(1e-3, this.size(s.name));
+      // from (付け根) を動かさずに大きくする
+      s.mesh.matrix.copy(s.full).multiply(new THREE.Matrix4().makeScale(g, g, g).setPosition(s.from.clone().multiplyScalar(1 - g)));
+    }
+    for (const d of this.discs) {
+      if (!d.change) continue;
+      const { material, a, b: next } = d.change;
+      material.color.copy(a.color).lerp(next.color, k);
+      material.emissive.copy(a.emissive).lerp(next.emissive, k);
+      material.opacity = a.opacity + (next.opacity - a.opacity) * k;
+      material.roughness = a.roughness + (next.roughness - a.roughness) * k;
+      d.bulge = d.change.bulge[0] + (d.change.bulge[1] - d.change.bulge[0]) * k;
+    }
+    this.roots?.setBlend(k, b.press, this.herniaSizes());
+  }
+
+  /** いまの大きさ (完成形に対する割合) */
+  private size(name: string): number {
+    return spanAt(this.blend?.grow.get(name), this.k);
+  }
+
+  private herniaSizes(): number[] {
+    return this.herniaJoints.map((j) => Math.max(1e-3, this.size(`hernia-${j}`)));
+  }
+
+  private name(id: string, mesh: THREE.Mesh): void {
+    this.named.set(id, [...(this.named.get(id) ?? []), mesh]);
   }
 
   private mat<T extends THREE.Material>(m: T): T {
@@ -188,12 +252,9 @@ export class SoftTissue {
     return out;
   }
 
-  private buildDiscs(ctx: SceneContext, boneMaterial: THREE.Material): void {
-    const ankylosed = new Set(this.spec.ankylosed ?? []);
-    const degen = new Set(this.spec.degenerated ?? []);
+  private buildDiscs(ctx: SceneContext, boneMaterial: THREE.MeshStandardMaterial): void {
     const removed = new Set(this.spec.removed ?? []);
-    const normal = this.mat(MATERIALS.disc());
-    const degMat = this.mat(MATERIALS.discDegenerated());
+    const materials: Record<DiscState, THREE.MeshStandardMaterial> = { normal: this.mat(MATERIALS.disc()), degenerated: this.mat(MATERIALS.discDegenerated()), ankylosed: boneMaterial };
     for (const j of VERTEBRAE) {
       const lower = below(j)!;
       if (!discInfo(ctx.atlas, j) || !ctx.visible(j) || !ctx.visible(lower) || removed.has(j)) continue;
@@ -218,12 +279,21 @@ export class SoftTissue {
         idx.push(cb, 2 * n + i, 2 * n + ((i + 1) % n));
       }
       geom.setIndex(idx);
-      const m = ankylosed.has(j) ? boneMaterial : degen.has(j) ? degMat : normal;
-      const mesh = new THREE.Mesh(geom, m);
+      const states = this.blend?.discs.get(j);
+      const state = discState(this.spec, j);
+      let change: DiscChange | undefined;
+      if (states) {
+        const [a, b] = states.map((s) => materials[s]);
+        const material = this.mat(a.clone());
+        material.transparent = true;
+        change = { material, a, b, bulge: [DISC_BULGE[states[0]], DISC_BULGE[states[1]]] };
+      }
+      const mesh = new THREE.Mesh(geom, change?.material ?? materials[state]);
       mesh.name = `disc-${j}`;
+      this.name(mesh.name, mesh);
       mesh.frustumCulled = false;
       this.group.add(mesh);
-      this.discs.push({ geom, top, bottom, bulge: ankylosed.has(j) ? 0.4 : degen.has(j) ? 2.2 : 1.1 });
+      this.discs.push({ geom, top, bottom, bulge: DISC_BULGE[state], change });
     }
   }
 
@@ -270,11 +340,13 @@ export class SoftTissue {
   private updateCord(ctx: SceneContext): void {
     const c = this.cord;
     if (!c) return;
-    const shift = this.spec.cordCompression ?? {};
+    const shift: Record<string, number> = { ...this.spec.cordCompression };
+    for (const [lv, span] of this.blend?.cord ?? []) shift[lv] = spanAt(span, this.k);
     const centers = c.anchors.map(({ a, b }) => anchorWorld(ctx, a).add(anchorWorld(ctx, b)).multiplyScalar(0.5));
     // OPLL があると、脊髄と硬膜管は後ろへ押される (椎弓との間が残る範囲で)
     const o = this.spec.opll;
     if (o) {
+      const grown = this.size("opll");
       const at = new Map<string, number>();
       for (const mass of opllMasses(o.type, vertebraRange(o.from, o.to), o.thickness)) {
         const n = mass.stations.length - 1;
@@ -287,10 +359,10 @@ export class SoftTissue {
         const half = back.length() / 2;
         const r = duraRadius(level, shift[level] ?? 1);
         const d = Math.min(t + 0.3 + r - half, half - r - 0.5);
-        if (d > 0) centers[i].addScaledVector(back.normalize(), d);
+        if (d > 0) centers[i].addScaledVector(back.normalize(), d * grown);
       });
     }
-    const key = centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|");
+    const key = centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
     if (key === c.key) return;
     c.key = key;
     // 上下に延長 (延髄側・仙骨側)。C1 があるときは C1–C3 の向きに延ばす (C1 だけのずれで大きく傾かないように)
@@ -339,6 +411,8 @@ export class SoftTissue {
     mesh.matrix.copy(basis);
     ctx.segmentFor(body.bone, body.center).add(mesh);
     this.extra.push(mesh);
+    this.name(mesh.name, mesh);
+    this.scaled.push({ name: mesh.name, mesh, full: basis, from: new THREE.Vector3(0, 0, HERNIA_BASE) });
   }
 
   private readonly extra: THREE.Object3D[] = [];
@@ -346,7 +420,7 @@ export class SoftTissue {
   // ------------------------------------------------------------ 腫瘍・膿瘍
 
   /** でこぼこした楕円体を椎体に合わせて置く。椎体が潰れていれば (morph) その高さに合わせる。 */
-  private buildMass(ctx: SceneContext, m: NonNullable<SoftTissueSpec["masses"]>[number]): void {
+  private buildMass(ctx: SceneContext, m: NonNullable<SoftTissueSpec["masses"]>[number], id: string): void {
     const f = ctx.frame(m.bone);
     if (!f) return;
     const u = (id: string) => (ctx.atlas.landmarks.has(`${m.bone}_${id}`) ? toLocal(f, ctx.local(`${m.bone}_${id}`))[1] : null);
@@ -373,6 +447,9 @@ export class SoftTissue {
       mesh.matrix.makeBasis(new THREE.Vector3(...f.left).multiplyScalar(r[0]), new THREE.Vector3(...f.up).multiplyScalar(r[1]), new THREE.Vector3(...f.ant).multiplyScalar(r[2])).setPosition(...p);
       ctx.segmentFor(m.bone, p).add(mesh);
       this.extra.push(mesh);
+      this.name(id, mesh);
+      // 脊柱管へ出るものは椎体の後面から、ほかは中心から大きくする
+      this.scaled.push({ name: id, mesh, full: mesh.matrix.clone(), from: new THREE.Vector3(0, 0, m.site === "epidural" ? 1 : 0) });
     };
     switch (m.site) {
       case "body":
@@ -429,6 +506,7 @@ export class SoftTissue {
       geom.setIndex(idx);
       const mesh = new THREE.Mesh(geom, mat);
       mesh.name = "ossification";
+      this.name("opll", mesh);
       mesh.frustumCulled = false;
       this.group.add(mesh);
       this.opll.push({ geom, anchors, frames, thickness, taper: mass.taper });
@@ -436,6 +514,7 @@ export class SoftTissue {
   }
 
   private updateOpll(ctx: SceneContext): void {
+    const grown = this.size("opll");
     for (const o of this.opll) {
       const pts = o.anchors.map((a) => anchorWorld(ctx, a));
       const backs = o.anchors.map((a, i) => anchorDir(ctx, a.bone, a.p, o.frames[i].back));
@@ -469,8 +548,8 @@ export class SoftTissue {
         const left = lefts[s].clone().lerp(lefts[s + 1], w).normalize();
         const end = opllTaper(k, o.taper);
         const t0 = o.thickness[s] + (o.thickness[s + 1] - o.thickness[s]) * w;
-        const h = Math.max(0.4 * t0, t0 + p.copy(smooth[i]).sub(c).dot(back)) * end;
-        const half = OPLL_HALF_WIDTH * (0.15 + 0.85 * end);
+        const h = Math.max(0.4 * t0, t0 + p.copy(smooth[i]).sub(c).dot(back)) * end * grown;
+        const half = OPLL_HALF_WIDTH * (0.15 + 0.85 * end) * (0.3 + 0.7 * grown);
         for (let j = 0; j < C; j++) {
           const x = (j / OPLL_COLS) * 2 - 1;
           // 縁と裏面は椎体の中へわずかに沈めて、すき間を見せない
@@ -514,10 +593,12 @@ export class SoftTissue {
     geom.setIndex(idx);
     const mesh = new THREE.Mesh(geom, spec.ossified ? boneMaterial : this.mat(MATERIALS.flavum()));
     mesh.name = `${spec.ossified ? "oyl" : "flavum"}-${spec.joint}`;
+    this.name(`flavum-${spec.joint}`, mesh);
     mesh.frustumCulled = false;
     this.group.add(mesh);
     this.flavum.push({
       geom,
+      joint: spec.joint,
       upperBone: spec.joint,
       lowerBone: lower,
       ant: fu.ant,
@@ -529,13 +610,14 @@ export class SoftTissue {
     });
   }
 
-  private readonly flavum: { geom: THREE.BufferGeometry; upperBone: string; lowerBone: string; ant: Vec3; thickness: number; cols: { s: number; upper: Vec3[]; lower: Vec3; rest: number }[] }[] = [];
+  private readonly flavum: { geom: THREE.BufferGeometry; joint: string; upperBone: string; lowerBone: string; ant: Vec3; thickness: number; cols: { s: number; upper: Vec3[]; lower: Vec3; rest: number }[] }[] = [];
 
   /** 黄色靱帯: 上位椎弓の前面と下位椎弓の上縁に付き、間は脊柱管へたわむ。縮むほど (椎間板高の減少・伸展) 前へ張り出す。 */
   private updateFlavum(ctx: SceneContext): void {
     const p = new THREE.Vector3();
     const n = new THREE.Vector3();
     for (const fl of this.flavum) {
+      const thickness = fl.thickness * this.size(`flavum-${fl.joint}`);
       anchorDir(ctx, fl.upperBone, fl.cols[0].upper[0], fl.ant, n);
       const pos = fl.geom.getAttribute("position") as THREE.BufferAttribute;
       const R = FLAVUM_ROWS + 1;
@@ -545,7 +627,7 @@ export class SoftTissue {
         const up = c.upper.map((q) => anchorWorld(ctx, { bone: fl.upperBone, p: q }));
         const lo = anchorWorld(ctx, { bone: fl.lowerBone, p: c.lower });
         const slack = Math.max(0, c.rest - up[last].distanceTo(lo));
-        const buckle = 0.2 * fl.thickness * flavumLateralProfile(c.s) + 0.5 * slack;
+        const buckle = 0.2 * thickness * flavumLateralProfile(c.s) + 0.5 * slack;
         const span = Array.from({ length: FLAVUM_SPAN }, (_, m) => {
           const t = (m + 1) / (FLAVUM_SPAN + 1);
           return up[last].clone().lerp(lo, t).addScaledVector(n, buckle * Math.sin(Math.PI * t));
@@ -569,7 +651,7 @@ export class SoftTissue {
           const g0 = Math.min(FINE - 1, Math.max(0, Math.floor(g)));
           p.copy(grid[g0][j]).lerp(grid[g0 + 1][j], g - g0);
           pos.setXYZ(i * R + j, p.x, p.y, p.z);
-          const t0 = fl.thickness * flavumLateralProfile(s / wide) * flavumEdge(Math.min(x, 1 - x) * (s1 - s0), 0.35);
+          const t0 = thickness * flavumLateralProfile(s / wide) * flavumEdge(Math.min(x, 1 - x) * (s1 - s0), 0.35);
           p.addScaledVector(n, t0 * flavumEdge(k, 0.3) * flavumEdge(1 - k, 0.25) * (1 - 0.3 * k * k));
           pos.setXYZ((FLAVUM_COLS + 1) * R + i * R + j, p.x, p.y, p.z);
         }
@@ -630,6 +712,7 @@ export class SoftTissue {
     geom.setIndex(idx);
     const mesh = new THREE.Mesh(geom, this.mat(MATERIALS.ossification()));
     mesh.name = "dish";
+    this.name("dish", mesh);
     mesh.frustumCulled = false;
     this.group.add(mesh);
     this.dish = { geom, rows, thickness };
@@ -643,6 +726,7 @@ export class SoftTissue {
     const R = (S - 1) * DISH_SUB + 1;
     const C = DISH_COLS + 1;
     const p = new THREE.Vector3();
+    const grown = this.size("dish");
     for (let j = 0; j < C; j++) {
       const pts = d.rows.map((r) => anchorWorld(ctx, r[j].at));
       const outs = d.rows.map((r) => anchorDir(ctx, r[j].at.bone, r[j].at.p, r[j].out));
@@ -658,7 +742,7 @@ export class SoftTissue {
         const out = outs[s].clone().lerp(outs[s + 1], w).normalize();
         const e = w * w * (3 - 2 * w);
         const t = d.thickness[s] + (d.thickness[s + 1] - d.thickness[s]) * e;
-        const h = Math.max(0.3 * t, t + p.copy(smooth[i]).sub(base[i]).dot(out)) * section * opllTaper(i / (R - 1), 0.12);
+        const h = Math.max(0.3 * t, t + p.copy(smooth[i]).sub(base[i]).dot(out)) * section * opllTaper(i / (R - 1), 0.12) * grown;
         // 縁は骨の中へわずかに沈めて、すき間を見せない
         p.copy(base[i]).addScaledVector(out, h - 0.4);
         pos.setXYZ(i * C + j, p.x, p.y, p.z);

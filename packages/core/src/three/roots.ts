@@ -3,6 +3,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import type { Locale } from "../i18n";
 import { ROOT_FLATTEN, rootExit, rootPath, rootRadius, squeezedPath, type RootSource, type RootStation } from "../roots";
 import type { RootSpec } from "../scene";
+import { spanAt, type Span } from "../softBlend";
 import type { Side, Vec3 } from "../types";
 import type { SceneContext } from "./context";
 
@@ -15,6 +16,9 @@ export interface HerniaBody {
   /** 根を押す向き: 脊柱管の中では後ろへ、椎間孔の内外では中心から離れる向きへ */
   push: "back" | "radial";
 }
+
+/** ヘルニアの付け根 (椎間板の後縁) の位置。中心から前へ、前後の半径に対する割合 */
+export const HERNIA_BASE = 0.625;
 
 const PER_SEGMENT = 5;
 const RADIAL = 12;
@@ -41,7 +45,7 @@ interface PosedHernia {
 export type RootPlace = (bone: string, p: Vec3, at?: Vec3) => THREE.Vector3;
 
 /** 根の中心線と断面。ヘルニアに当たる所は外へ押し出し、扁平にする。 */
-export function sampleRoot(stations: RootStation[], place: RootPlace, opts: { compressed?: RootSpec["compressed"]; up?: THREE.Vector3; back?: THREE.Vector3; hernias?: PosedHernia[] } = {}): RootSample[] {
+export function sampleRoot(stations: RootStation[], place: RootPlace, opts: { compressed?: RootSpec["compressed"]; up?: THREE.Vector3; back?: THREE.Vector3; hernias?: PosedHernia[]; amount?: number } = {}): RootSample[] {
   const pts = stations.map((st) => {
     const q = new THREE.Vector3();
     for (const a of st.anchors) q.addScaledVector(place(a.bone, a.p, a.at), a.w);
@@ -71,6 +75,12 @@ export function sampleRoot(stations: RootStation[], place: RootPlace, opts: { co
     // ヘルニア以外の圧迫は、場所 (外側陥凹 / 椎間孔) ごとに決まった区間を扁平にする
     const zone = opts.compressed === "recess" || opts.compressed === "foramen" ? opts.compressed : null;
     flat.push(zone ? (stations[k].zone === zone ? 1 - e : 0) + (stations[k + 1].zone === zone ? e : 0) : Math.min(1, d.length() / 1.5));
+  }
+  // 圧迫が加わる・とれる途中
+  const amount = opts.amount ?? 1;
+  if (amount !== 1) {
+    shift.forEach((d) => d.multiplyScalar(amount));
+    flat.forEach((x, i) => (flat[i] = x * amount));
   }
   // 押し出しの縁を滑らかにする。中央の押し出し量は減らさない
   for (let pass = 0; pass < 4; pass++) {
@@ -154,8 +164,10 @@ export const rootName = (root: string, locale: Locale): string => (locale === "j
 /** 神経根をまとめて描く。毎フレーム骨に合わせる。 */
 export class NerveRoots {
   readonly group = new THREE.Group();
-  private readonly items: { spec: RootSpec; side: Side; bone: string; stations: RootStation[]; geom: THREE.BufferGeometry; mesh: THREE.Mesh; label?: CSS2DObject; key: string }[] = [];
+  private readonly items: { spec: RootSpec; side: Side; bone: string; stations: RootStation[]; geom: THREE.BufferGeometry; mesh: THREE.Mesh; label?: CSS2DObject; key: string; press?: Span; amount: number }[] = [];
   private readonly hernias: HerniaBody[];
+  /** ヘルニアの大きさ (完成形に対する割合) */
+  private sizes: number[] = [];
   private readonly normal = new THREE.MeshStandardMaterial({ color: 0xf2cf5b, roughness: 0.55 });
   private readonly pressed = new THREE.MeshStandardMaterial({ color: 0xff7a00, roughness: 0.5, emissive: 0x4a2200, emissiveIntensity: 0.5 });
 
@@ -180,7 +192,7 @@ export class NerveRoots {
         mesh.name = `root-${spec.root}_${side}`;
         mesh.frustumCulled = false;
         this.group.add(mesh);
-        const item: (typeof this.items)[number] = { spec, side, bone: pedicle, stations, geom, mesh, key: "" };
+        const item: (typeof this.items)[number] = { spec, side, bone: pedicle, stations, geom, mesh, key: "", amount: 1 };
         // 両側に描くときの名前は、側面像の手前になる左だけに付ける
         if (spec.label && side === (spec.side ?? "L")) {
           item.label = makeRootLabel(rootName(spec.root, locale), !!spec.compressed);
@@ -192,6 +204,29 @@ export class NerveRoots {
       }
     }
   }
+
+  /** 圧迫が加わる・とれる途中の、割合 k での強さと色にする。sizes はヘルニアの大きさ */
+  setBlend(k: number, press: Map<string, Span>, sizes: number[]): void {
+    this.sizes = sizes;
+    for (const it of this.items) {
+      const span = press.get(`${it.spec.root}_${it.side}`);
+      if (!span) continue;
+      const amount = spanAt(span, k);
+      // ヘルニアが大きくなるときは、大きさに応じて押されるので強さは変えない
+      it.amount = it.spec.compressed === "hernia" && span[1] > span[0] ? 1 : amount;
+      if (!it.press) {
+        it.press = span;
+        it.mesh.material = this.pressed.clone();
+        this.own.push(it.mesh.material as THREE.MeshStandardMaterial);
+      }
+      const m = it.mesh.material as THREE.MeshStandardMaterial;
+      m.color.copy(this.normal.color).lerp(this.pressed.color, amount);
+      m.emissive.copy(this.normal.emissive).lerp(this.pressed.emissive, amount);
+      if (it.label) colorRootLabel(it.label.element, amount > 0.5);
+    }
+  }
+
+  private readonly own: THREE.Material[] = [];
 
   get labels(): CSS2DObject[] {
     return this.items.flatMap((x) => x.label ?? []);
@@ -215,9 +250,10 @@ export class NerveRoots {
       return m;
     };
     const place: RootPlace = (bone, p, at = p) => new THREE.Vector3(...p).applyMatrix4(matrixOf(bone, at));
-    const posed = this.hernias.map((h) => ({ side: h.side, ...poseHernia(h, matrixOf(h.bone, h.center)) }));
+    const posed = this.hernias.map((h, i) => ({ side: h.side, ...poseHernia(scaleHernia(h, this.sizes[i] ?? 1), matrixOf(h.bone, h.center)) }));
+    const grown = this.sizes.map((x) => x.toFixed(3)).join();
     for (const it of this.items) {
-      const key = it.stations.map((st) => st.anchors.map((a) => place(a.bone, a.p, a.at).toArray().map((x) => x.toFixed(2)).join()).join(";")).join("|");
+      const key = it.stations.map((st) => st.anchors.map((a) => place(a.bone, a.p, a.at).toArray().map((x) => x.toFixed(2)).join()).join(";")).join("|") + (it.spec.compressed ? `${it.amount.toFixed(3)}/${grown}` : "");
       if (key === it.key) continue;
       it.key = key;
       const f = ctx.frame(it.bone)!;
@@ -227,6 +263,7 @@ export class NerveRoots {
         compressed: it.spec.compressed,
         up: dir(f.up, 1),
         back: dir(f.ant, -1),
+        amount: it.amount,
         hernias: posed.filter((h) => !h.side || h.side === it.side),
       });
       rootGeometry(samples, it.geom);
@@ -243,10 +280,20 @@ export class NerveRoots {
       it.geom.dispose();
       it.label?.element.remove();
     }
+    for (const m of this.own) m.dispose();
     this.normal.dispose();
     this.pressed.dispose();
     this.group.removeFromParent();
   }
+}
+
+/** 付け根を動かさずに k 倍の大きさにする。 */
+export function scaleHernia(h: HerniaBody, k: number): HerniaBody {
+  if (k === 1) return h;
+  const mul = (v: Vec3, s: number): Vec3 => [v[0] * s, v[1] * s, v[2] * s];
+  const [l, u, a] = h.axes;
+  const d = HERNIA_BASE * (1 - k);
+  return { ...h, center: [h.center[0] + a[0] * d, h.center[1] + a[1] * d, h.center[2] + a[2] * d], axes: [mul(l, k), mul(u, k), mul(a, k)] };
 }
 
 /** ヘルニアを m (骨 → ルート) で置く。 */
@@ -283,11 +330,15 @@ function makeRootLabel(text: string, compressed: boolean): CSS2DObject {
   el.textContent = text;
   Object.assign(el.style, {
     font: "600 12px/1.3 system-ui, sans-serif",
-    color: compressed ? "#fff" : "#1a1400",
-    background: compressed ? "#c2410c" : "#f2cf5b",
     padding: "1px 5px",
     borderRadius: "3px",
     whiteSpace: "nowrap",
   });
+  colorRootLabel(el, compressed);
   return new CSS2DObject(el);
+}
+
+function colorRootLabel(el: HTMLElement, compressed: boolean): void {
+  el.style.color = compressed ? "#fff" : "#1a1400";
+  el.style.background = compressed ? "#c2410c" : "#f2cf5b";
 }

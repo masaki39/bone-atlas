@@ -131,6 +131,10 @@ interface Tween {
   at: number;
 }
 
+/** 半透明の骨の濃さと、動きのうち濃さを切り替えるのに使う割合 */
+const GHOST_OPACITY = 0.3;
+const GHOST_FADE = 0.25;
+
 const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
 /**
@@ -597,8 +601,8 @@ export class AtlasViewer {
     if (!this.atlas || !this.rig) throw new Error("load() first");
     this.animation?.resolve();
     this.animation = null;
-    this.tween = null;
     this.clearScene();
+    this.tween = null;
     this.sceneDirty = false;
     this.currentScene = spec;
     this.showResected = spec.showResected ?? true;
@@ -623,7 +627,7 @@ export class AtlasViewer {
     for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
     const tint = spec.tint ?? {};
     for (const bone of new Set([...Object.keys(tint), ...(spec.ghost ?? [])])) {
-      this.setBoneStyle(bone, { color: tint[bone], opacity: spec.ghost?.includes(bone) ? 0.3 : 1 });
+      this.setBoneStyle(bone, { color: tint[bone], opacity: spec.ghost?.includes(bone) ? GHOST_OPACITY : 1 });
     }
     this.refreshMarkers();
   }
@@ -647,7 +651,7 @@ export class AtlasViewer {
 
   /**
    * from → to へなめらかに動かす。ポーズ・骨折の潰れ・骨切りの角度・椎弓の開き方を補間し、
-   * 切除される椎間板・ヘルニアは薄れて消える。インプラントなど to にしかないものは最後に現れるが、
+   * 新しい骨化・ヘルニア・腫瘍などは少しずつ大きくなり、切除されるものは薄れて消える。インプラントなど to にしかないものは最後に現れるが、
    * 骨の位置が from と to で同じなら、インプラントは術野の外から入ってくる。セメントは骨の動きに合わせてふくらむ。
    */
   animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
@@ -685,7 +689,10 @@ export class AtlasViewer {
       this.refreshMarkers();
     }
     this.addEntering(from, to);
-    this.soft?.setLeaving(this.softSpec(to));
+    // to で現れるもの (骨化・ヘルニアなど) も作っておき、少しずつ大きくする
+    this.soft?.dispose();
+    this.soft = new SoftTissue(this.ctx, this.softSpec(from), this.fusedMaterial, this.locale, this.softSpec(to));
+    this.root.add(this.soft.group);
     this.tween = { from, to, at: 0 };
   }
 
@@ -755,8 +762,32 @@ export class AtlasViewer {
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
-    this.soft?.fadeLeaving(1 - e);
+    this.soft?.setBlend(e);
+    this.blendTint(a.from, a.to, e);
+    this.blendGhost(a.from, a.to, e);
     if (this.markers.size) this.refreshMarkers();
+  }
+
+  /** 骨の色 (浮腫・感染など) を少しずつ変える。 */
+  private blendTint(from: SceneSpec, to: SceneSpec, e: number): void {
+    const base = this.boneMaterial.color;
+    for (const bone of new Set([...Object.keys(from.tint ?? {}), ...Object.keys(to.tint ?? {})])) {
+      const [a, b] = [from.tint?.[bone] ?? base, to.tint?.[bone] ?? base];
+      this.boneMaterials.get(bone)?.color.copy(new THREE.Color(a)).lerp(new THREE.Color(b), e);
+    }
+  }
+
+  /** 片方の状態だけで半透明の骨。動いている間は半透明にしておき、始まりと終わりで少しずつ切り替える。 */
+  private blendGhost(from: SceneSpec, to: SceneSpec, e: number): void {
+    const [a, b] = [new Set(from.ghost ?? []), new Set(to.ghost ?? [])];
+    for (const bone of new Set([...a, ...b])) {
+      const mat = this.boneMaterials.get(bone);
+      if (!mat || (a.has(bone) && b.has(bone))) continue;
+      const clear = Math.min(1, (b.has(bone) ? e : 1 - e) / GHOST_FADE);
+      mat.opacity = 1 - (1 - GHOST_OPACITY) * clear;
+      // 濃いうちは奥が透けて前後が乱れないようにする
+      mat.depthWrite = mat.opacity > 0.7;
+    }
   }
 
   private clearScene(): void {
@@ -772,7 +803,7 @@ export class AtlasViewer {
     this.spacers = [];
     for (const off of this.sceneOverlayOff) off();
     this.sceneOverlayOff = [];
-    for (const bone of [...Object.keys(this.currentScene.tint ?? {}), ...(this.currentScene.ghost ?? [])]) this.setBoneStyle(bone, {});
+    for (const bone of [...Object.keys(this.currentScene.tint ?? {}), ...Object.keys(this.tween?.to.tint ?? {}), ...(this.currentScene.ghost ?? [])]) this.setBoneStyle(bone, {});
     this.rig?.resetOsteotomies();
   }
 
