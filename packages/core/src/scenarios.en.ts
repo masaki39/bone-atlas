@@ -251,7 +251,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbar-laminectomy": t(
     "Lumbar laminectomy (L3–L4)",
     "The central laminae and the spinous processes are removed to decompress the dural sac.",
-    ["Resect only as far as the medial facets; leave at least 5 mm of the pars laterally to avoid fracture and instability", "The posterior tension band is lost; add fusion if there is a slip"],
+    ["Resect only as far as the medial facets; leave at least 5 mm of the pars laterally to avoid fracture and instability", "Even with a slip, if it is low grade and stable, decompression alone is reported to do no worse than decompression with fusion", "Consider adding a fusion when the slip is unstable or much of the facet joints has to be removed"],
     "Stenosis",
     "After laminectomy",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Width of the resection (9.5 mm on each side of the midline at the back, widening by 0.45 mm per mm of depth)"],
