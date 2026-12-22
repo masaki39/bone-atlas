@@ -482,6 +482,9 @@ export class Implants {
       case "distalBiceps":
       case "bicepsTunnel":
       case "bicepsButton":
+      case "elbowLucl":
+      case "coronoidScrew":
+      case "luclAnchor":
       case "elbowUcl":
       case "uclTunnels":
       case "uclGraft":
@@ -748,6 +751,12 @@ export class Implants {
       case "bicepsTunnel":
       case "bicepsButton":
         return this.addBicepsFixation(ctx, spec.side, spec.kind === "bicepsButton");
+      case "elbowLucl":
+        return this.addSheetLigament(ctx, "elbow_lucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.03, 0.2] : null);
+      case "coronoidScrew":
+        return this.addLimbScrew(ctx, `ulna_${spec.side}`, "coronoid_screw", spec.side, 2.7, `coronoid_screw_entry_${spec.side}`);
+      case "luclAnchor":
+        return this.addLuclAnchor(ctx, spec.side);
       case "elbowUcl":
         return this.addSheetLigament(ctx, "elbow_ucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.1, 0.3] : null);
       case "uclTunnels":
@@ -1357,6 +1366,25 @@ export class Implants {
       g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.45), 8, 8), this.materials.polyethylene));
     }
     this.attach(ctx, `fibula_${side}`, ctx.local(`atfl_anchor_${side}`), g);
+  }
+
+  /** 外側上顆のアンカーと、外側尺側側副靱帯に掛けて引き寄せた糸 (掛け方は模式) */
+  private addLuclAnchor(ctx: SceneContext, side: Side): void {
+    const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `elbow_lucl_${k}`, side));
+    const [entry, tip] = [`elbow_lucl_anchor_${side}`, `elbow_lucl_anchor_tip_${side}`];
+    if (!upper.length || !ctx.atlas.landmarks.has(tip)) return;
+    const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
+    const [p, end] = [entry, tip].map((x) => v3(ctx.local(x)));
+    const g = new THREE.Group();
+    g.name = `lucl-anchor-${side}`;
+    g.userData.axis = p.clone().sub(end).normalize();
+    this.addThreadedAnchor(g, p, end);
+    const out = a.getTangent(0.2).cross(b.getPoint(0.2).sub(a.getPoint(0.2))).normalize();
+    if (out.x * (side === "L" ? 1 : -1) < 0) out.negate();
+    const on = (t: number, v: number) => a.getPoint(t).lerp(b.getPoint(t), v).addScaledVector(out, 2.4);
+    const loop = [p, on(0.05, 0.4), on(0.2, 0.2), on(0.38, 0.25), on(0.42, 0.5), on(0.38, 0.75), on(0.2, 0.8), on(0.05, 0.6), p.clone()];
+    g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.45), 8, 8), this.materials.polyethylene));
+    this.attach(ctx, `humerus_${side}`, ctx.local(entry), g);
   }
 
   /** 膝蓋骨の内側の縁に打つ 2 本のアンカー */

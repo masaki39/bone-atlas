@@ -841,6 +841,24 @@ export function medialElbowOpening(side: Side, valgus: number): FractureSpec[] {
   return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: [move] }));
 }
 
+/** 鉤状突起の先の骨片 (Regan-Morrey II 型) と、橈骨頭の前外側の骨片 (`RADIAL_FRAGMENT` を肘の座標に直したもの)。推定 */
+const CORONOID_TIP: CutPlane = { n: [0, 0.35, 0.94], k: 10 };
+const RADIAL_FRONT: CutPlane[] = [{ n: [0.581, 0.315, 0.751], k: 20 }, { n: [0.205, 0.987, 0.029], k: -12.2 }];
+
+/**
+ * 肘の後方脱臼。尺骨と橈骨が手ごと後ろ上・外側へ外れ、軽く曲がる。amount: 0 で整復位、1 で脱臼。
+ * triad: 鉤状突起と橈骨頭が割れ、骨片が関節の前に残る (terrible triad)。動く量は推定。
+ */
+export function elbowDislocation(side: Side, m: { amount?: number; triad?: boolean } = {}): FractureSpec[] {
+  const t = m.amount ?? 1;
+  const move: FragmentSpec = { planes: [], pivot: [0, 0, 10], rotate: [-25 * t, 0, 0], shift: [6 * t, 8 * t, -31 * t] };
+  const left: Record<string, FragmentSpec> = {
+    ulna: { planes: [CORONOID_TIP], pivot: [4, -9, 18], rotate: [-20 * t, 0, 0], shift: [-9 * t, -3 * t, 9 * t] },
+    radius: { planes: RADIAL_FRONT, pivot: [28, -10, 18], rotate: [30 * t, 0, -10 * t], shift: [5 * t, 0, 13 * t] },
+  };
+  return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: m.triad && left[b] ? [left[b], move] : [move] }));
+}
+
 /** 上腕骨遠位部骨折の面 (肘の局所座標)。骨幹の下の端は肘頭窩のすぐ上でくさび形になり、その下は滑車の溝で内側と外側の柱に分かれる (推定) */
 const HUMERAL_WEDGE: CutPlane[] = [{ n: [0.42, 0.907, 0], k: 24.6 }, { n: [-0.42, 0.907, 0], k: 22.5 }];
 const TROCHLEAR_SPLIT: CutPlane = { n: [-1, 0, 0], k: -2.5 };

@@ -155,6 +155,7 @@
 - New scenarios `radial-head-fracture`, `radial-head-fixation` and `radial-head-arthroplasty` (`radialHeadFracture`, `comminutedRadialHead`, frame `radialHead_L`, implants `radialHeadScrew` and `radialHeadProsthesis`).
 - New scenarios `pilon-fracture`, `pilon-fixator` and `pilon-fixation` (`pilonFracture`, implants `ankleFixatorPins`, `ankleFixatorBars` and `pilonPlate`). The fibular plate no longer sinks into the bone.
 - New scenarios `cubital-tunnel-syndrome`, `cubital-tunnel-release` and `ulnar-nerve-transposition` (`ulnarNerve` with `swollen` and `moved`, and `osborne`).
+- New scenarios `elbow-dislocation`, `terrible-triad` and `terrible-triad-repair` (`elbowDislocation`, `elbowLucl`, implants `coronoidScrew` and `luclAnchor`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0
