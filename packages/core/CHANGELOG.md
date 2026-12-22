@@ -145,6 +145,7 @@
 - New scenarios `posterolateral-corner-injury` and `posterolateral-corner-reconstruction` (`jointLigaments` kind `posterolateral`, implants `plcTunnels` and `plcGraft`, `lateralKneeOpening`).
 - New scenarios `flexor-tendon-injury` and `flexor-tendon-repair` (`jointLigaments` kind `fingerFlexor`, implants `flexorCoreSuture` and `flexorEdgeSuture`).
 - New scenarios `mallet-finger` and `mallet-finger-pinning` (`malletFracture`, `jointLigaments` kind `terminalExtensor`, implants `malletBlockWire` and `malletJointWire`). `FragmentSpec.whole` moves separate bones within one model (phalanges) without cutting them.
+- New scenarios `carpal-tunnel-syndrome` (axial section) and `carpal-tunnel-release` (`jointLigaments` kinds `carpalTendons`, `medianNerve` and `flexorRetinaculum`, with `swollen`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0

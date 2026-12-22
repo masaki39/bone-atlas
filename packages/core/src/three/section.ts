@@ -89,7 +89,7 @@ export class SectionCaps {
       const tris = shells.flatMap((range) => fillSection(sliceAtHeight(src.geometry, m, 0, range), [0, 1, 0]));
       // 切る平面にちょうど乗ると消えるので、わずかに下げる。椎間板などは骨にめり込んだ所で骨の切り口を優先させ、
       // 骨に入ったインプラントは骨の上に見せる
-      const drop = under.has(src) ? 0.45 : solid.has(src) ? 0.3 : src.userData.bone ? 0.15 : 0.005;
+      const drop = under.has(src) ? 0.45 : solid.has(src) ? 0.3 : src.userData.bone ? 0.15 : src.userData.sheath ? 0.1 : 0.005;
       for (let i = 1; i < tris.length; i += 3) tris[i] -= drop;
       cap.mesh.geometry.dispose();
       const g = new THREE.BufferGeometry();

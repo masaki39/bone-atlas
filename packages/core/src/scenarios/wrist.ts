@@ -53,6 +53,19 @@ const FLEXOR_FOCUS = ["fdp4_L", "fdp14_L", "flexor_A2_top_L"];
 const FLEXOR_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 const flexorTorn: SceneSpec = { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", torn: true }] };
 
+/** 手根管 (左)。病気は有鉤骨の鉤の高さの輪切り (前腕の側から指先へ向かって見る)、手術は手のひらの側から */
+const carpalTunnel = (swollen: boolean, torn = false): SceneSpec => ({
+  soft: none,
+  jointLigaments: [
+    { kind: "carpalTendons", side: "L", ...(swollen && { swollen }) },
+    { kind: "medianNerve", side: "L", ...(swollen && !torn && { swollen }) },
+    { kind: "flexorRetinaculum", side: "L", ...(torn && { torn }) },
+  ],
+});
+const CARPAL_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[1, 2, 3, 4, 5].map((i) => `finger${i}_L`)];
+const CARPAL_SECTION_FOCUS = ["retinaculum3_1_L", "retinaculum2_1_L", "retinaculum3_9_L", "carpal_tunnel_L"];
+const CARPAL_FOCUS = ["retinaculum1_1_L", "retinaculum4_9_L", "median_nerve2_L", "median_web233_L"];
+
 /** 骨性槌指 (左の示指)。ほかの指を隠し、親指の側から DIP 関節を見る */
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
 const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
@@ -757,6 +770,87 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The pattern of the sutures. Core sutures actually run inside the tendon and are drawn on its surface to be visible", "The suture of the FDS slips (two strands each) and the extent of the opened sheath", "Skin, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "carpal-tunnel-syndrome",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "手根管症候群 (左)",
+    name_en: "Carpal tunnel syndrome (left)",
+    summary: "手首の手のひら側にある手根管の中で、正中神経が屈筋支帯 (横手根靱帯) に押しつけられる。左の手首を輪切りにして、前腕の側から指先へ向かって見た図。下が手のひら側、右が親指の側。",
+    points: [
+      "手根管は、手根骨を床と壁、屈筋支帯を天井とするトンネルで、9 本の屈筋腱と正中神経が通る。支帯は舟状骨・大菱形骨と、豆状骨・有鉤骨の鉤に付く",
+      "もっとも多い絞扼性神経障害で、診察で診断される人は 3.8% と報告されている。多くは原因が特定できず、腱を包む滑膜の線維化とむくみで中身が増える。妊娠・糖尿病・甲状腺機能低下症・腎不全などでも起こりやすい",
+      "手根管の中の圧は、健常で平均 14 mmHg、手根管症候群で 43 mmHg という報告がある。30 mmHg を超えると神経の伝わりが落ちる",
+      "親指から薬指の親指側半分がしびれ、夜に強い。進むと母指球がやせて、つまむ力が落ちる",
+      "軽いうちは、手首をまっすぐに保つ装具やステロイドの注射で治療する",
+    ],
+    groups: GROUPS,
+    focus: CARPAL_SECTION_FOCUS,
+    hidden: CARPAL_HIDDEN,
+    section: { landmark: "carpal_tunnel_L", fill: true },
+    view: "superior",
+    measures: [],
+    before: carpalTunnel(false),
+    after: carpalTunnel(true),
+    beforeLabel: "正常",
+    afterLabel: "手根管症候群",
+    assumptions: ["腱と神経の太さ・並び方と、手のひらでの通り道", "滑膜のむくみの厚みと、神経がつぶれる程度", "屈筋支帯の厚み (1.5 mm。文献では 0.8〜2.5 mm) と、前へふくらむ形"],
+    en: {
+      name: "Carpal tunnel syndrome (left)",
+      summary: "In the carpal tunnel, on the palm side of the wrist, the median nerve is pressed against the flexor retinaculum (transverse carpal ligament). The left wrist is cut across and seen from the forearm toward the fingers. The palm side is down and the thumb is on the right.",
+      points: [
+        "The carpal bones form the floor and walls of the tunnel and the flexor retinaculum its roof. Nine flexor tendons and the median nerve pass through. The retinaculum attaches to the scaphoid and trapezium on one side and to the pisiform and the hook of the hamate on the other",
+        "It is the most common entrapment neuropathy; a prevalence of 3.8% is reported for clinically diagnosed cases. Most have no identified cause: fibrosis and swelling of the synovium around the tendons add to the contents. Pregnancy, diabetes, hypothyroidism and renal failure raise the risk",
+        "One study measured a mean tunnel pressure of 14 mmHg in people without the condition and 43 mmHg in those with it. Above 30 mmHg nerve conduction declines",
+        "The thumb to the thumb-side half of the ring finger go numb, worst at night. Later the thenar muscles waste and pinch weakens",
+        "Milder cases are treated with a splint that keeps the wrist straight, or a steroid injection",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Carpal tunnel syndrome",
+      assumptions: ["The thickness and arrangement of the tendons and nerve, and their course in the palm", "The thickness of the swollen synovium and how far the nerve is flattened", "The thickness of the retinaculum (1.5 mm; 0.8–2.5 mm in the literature) and its forward bulge"],
+    },
+  },
+  {
+    id: "carpal-tunnel-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "手根管開放術 (左)",
+    name_en: "Carpal tunnel release (left)",
+    summary: "屈筋支帯 (横手根靱帯) を縦に切り開いて手根管を広げ、正中神経への圧迫を取る。左の手首を手のひらの側から見た図。",
+    points: [
+      "装具や注射で良くならないとき、しびれが続くとき、母指球がやせてきたときに行う",
+      "支帯は、正中神経の真上を避けて尺側 (小指側) で切る。母指球へ行く運動枝は、支帯を貫くなど走り方に個人差があり、傷つけると親指を対立できなくなる。尺側に寄りすぎると、有鉤骨の鉤のわきの尺骨神経に近づく",
+      "支帯は端から端まで切る。切り残しは、症状が残る主な原因になる",
+      "ある報告では、手根管の中の圧が 43 mmHg から 6 mmHg に下がった",
+      "70〜90% で長く続く良い結果が得られる。内視鏡では傷の痛みが少なく回復が早い傾向があるが、長期の成績は切開する方法と大きく変わらない",
+    ],
+    groups: GROUPS,
+    focus: CARPAL_FOCUS,
+    hidden: CARPAL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: carpalTunnel(true),
+    after: carpalTunnel(true, true),
+    beforeLabel: "術前",
+    afterLabel: "開放後",
+    assumptions: ["支帯を切る位置と、切ったあとに開く幅", "腱と神経の太さ・並び方と、手のひらでの通り道。運動枝は支帯の先で分かれる型で描いた", "神経の形がすぐに戻るように描いた (実際は数週から数か月かけて細くなる)", "皮膚・手掌腱膜・母指球と小指球の筋は描いていない"],
+    en: {
+      name: "Carpal tunnel release (left)",
+      summary: "The flexor retinaculum (transverse carpal ligament) is divided lengthwise to widen the carpal tunnel and take the pressure off the median nerve. The left wrist is seen from the palm side.",
+      points: [
+        "Done when a splint or injection does not help, when numbness persists, or when the thenar muscles begin to waste",
+        "The retinaculum is cut on the ulnar (little finger) side, away from the median nerve. The motor branch to the thenar muscles varies and may pierce the retinaculum; injuring it costs thumb opposition. Straying too far to the ulnar side approaches the ulnar nerve beside the hook of the hamate",
+        "The retinaculum is divided from end to end. Incomplete division is a leading cause of persistent symptoms",
+        "In one report the pressure in the tunnel fell from 43 to 6 mmHg",
+        "A lasting good result is reported in 70–90%. Endoscopic release tends to leave a less painful scar and quicker recovery, but long-term results are much the same as with open release",
+      ],
+      beforeLabel: "Before",
+      afterLabel: "Released",
+      assumptions: ["Where the retinaculum is cut and how far it opens", "The thickness and arrangement of the tendons and nerve, and their course in the palm. The motor branch is drawn leaving beyond the retinaculum", "The nerve is drawn regaining its shape at once (in reality it slims over weeks to months)", "Skin, palmar aponeurosis, and the thenar and hypothenar muscles are not drawn"],
     },
   },
   {

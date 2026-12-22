@@ -272,8 +272,8 @@ function meniscusWedge(rim: RimPoint[], f0: number, f1: number, t0 = 0, t1 = rim
   return toCreasedNormals(g, Math.PI / 6);
 }
 
-/** 点の格子から、厚みのある膜の形を作る。inner と outer は、面の外向き (行 × 列) に沿った 2 つの面の位置 (mm) */
-function sheet(rows: THREE.Vector3[][], inner: number, outer: number, out?: THREE.Vector3): THREE.BufferGeometry {
+/** 点の格子から、厚みのある膜の形を作る。inner と outer は、面の外向き (行 × 列) に沿った 2 つの面の位置 (mm)。closed: 三角形の向きをそろえる (輪切りの切り口を張るのに要る) */
+function sheet(rows: THREE.Vector3[][], inner: number, outer: number, out?: THREE.Vector3, closed = false): THREE.BufferGeometry {
   const [m, n] = [rows.length, rows[0].length];
   const at = (j: number, i: number) => rows[Math.min(m - 1, Math.max(0, j))][Math.min(n - 1, Math.max(0, i))];
   const normal = (j: number, i: number) => at(j, i + 1).clone().sub(at(j, i - 1)).cross(at(j + 1, i).clone().sub(at(j - 1, i))).normalize();
@@ -283,13 +283,14 @@ function sheet(rows: THREE.Vector3[][], inner: number, outer: number, out?: THRE
   const layer = (d: number) => rows.map((r, j) => r.map((p, i) => p.clone().addScaledVector(normal(j, i), d * sign)));
   const [lo, hi] = [layer(inner), layer(outer)];
   const pos: number[] = [];
-  const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3) => [a, b, c, b, d, c].forEach((p) => pos.push(p.x, p.y, p.z));
-  for (let j = 0; j < m - 1; j++) for (let i = 0; i < n - 1; i++) for (const l of [lo, hi]) quad(l[j][i], l[j][i + 1], l[j + 1][i], l[j + 1][i + 1]);
-  for (let i = 0; i < n - 1; i++) for (const j of [0, m - 1]) quad(lo[j][i], lo[j][i + 1], hi[j][i], hi[j][i + 1]);
-  for (let j = 0; j < m - 1; j++) for (const i of [0, n - 1]) quad(lo[j][i], lo[j + 1][i], hi[j][i], hi[j + 1][i]);
+  const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, back = false) => (closed && back ? [a, c, b, b, c, d] : [a, b, c, b, d, c]).forEach((p) => pos.push(p.x, p.y, p.z));
+  for (let j = 0; j < m - 1; j++) for (let i = 0; i < n - 1; i++) for (const l of [lo, hi]) quad(l[j][i], l[j][i + 1], l[j + 1][i], l[j + 1][i + 1], l === lo);
+  for (let i = 0; i < n - 1; i++) for (const j of [0, m - 1]) quad(lo[j][i], lo[j][i + 1], hi[j][i], hi[j][i + 1], j > 0);
+  for (let j = 0; j < m - 1; j++) for (const i of [0, n - 1]) quad(lo[j][i], lo[j + 1][i], hi[j][i], hi[j + 1][i], i === 0);
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  return toCreasedNormals(g, Math.PI / 4);
+  const creased = toCreasedNormals(g, Math.PI / 4);
+  return closed ? creased.setIndex(Array.from({ length: pos.length / 3 }, (_, i) => i)) : creased; // 切り口は索引のある形にだけ張る
 }
 
 /** 上から並んだ通り道の、高さ y の点 */
@@ -341,6 +342,9 @@ export class Implants {
     ligament: MATERIALS.ligament(),
     membrane: MATERIALS.membrane(),
     pulley: MATERIALS.pulley(),
+    synovium: MATERIALS.synovium(),
+    nerve: MATERIALS.nerve(),
+    pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
@@ -464,6 +468,9 @@ export class Implants {
       case "terminalExtensor":
       case "malletBlockWire":
       case "malletJointWire":
+      case "carpalTendons":
+      case "medianNerve":
+      case "flexorRetinaculum":
       case "fingerFlexor":
       case "flexorCoreSuture":
       case "flexorEdgeSuture":
@@ -716,6 +723,12 @@ export class Implants {
       case "malletBlockWire":
       case "malletJointWire":
         return this.addMalletWire(ctx, spec.side, spec.kind === "malletBlockWire" ? "block" : "joint");
+      case "carpalTendons":
+        return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
+      case "medianNerve":
+        return this.addMedianNerve(ctx, spec.side, !!spec.swollen);
+      case "flexorRetinaculum":
+        return this.addRetinaculum(ctx, spec.side, !!spec.torn);
       case "fingerFlexor":
         return this.addFingerFlexor(ctx, spec.side, this.suturedFlexor.has(spec.side) ? "sutured" : spec.torn ? "torn" : "whole");
       case "flexorCoreSuture":
@@ -1333,6 +1346,75 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, 0.45, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+  }
+
+  /** 手根管を通る 9 本の屈筋腱。swollen: 滑膜がむくみ、浅いほうの腱が前へ押される (厚み・量は推定) */
+  private addCarpalTendons(ctx: SceneContext, side: Side, swollen: boolean): void {
+    const g = new THREE.Group();
+    g.name = `carpal-tendons-${side}`;
+    const across = new THREE.Vector3(1, 0, 0);
+    for (const key of ["fdp2", "fdp3", "fdp4", "fdp5", "fds2", "fds3", "fds4", "fds5", "fpl"]) {
+      const q = this.bellyPath(ctx, `carpal_${key}_`, 9, side);
+      if (!q.length) return;
+      if (swollen && key.startsWith("fds")) for (const i of [2, 3, 4, 5]) q[i].p.z += 0.6;
+      const tendon = new THREE.Mesh(bellyTube(q, across, [1, 1]), key.startsWith("fds") ? this.materials.membrane : this.materials.tendon);
+      tendon.name = `carpal-${key}-${side}`;
+      g.add(tendon);
+      if (!swollen) continue;
+      const sheath = new THREE.Mesh(bellyTube(q.slice(1, 7).map((x) => ({ p: x.p, w: x.w + 0.6, h: x.h + 0.45 })), across, [10, 10]), this.materials.synovium);
+      sheath.name = `carpal-synovium-${key}-${side}`;
+      sheath.userData.sheath = true;
+      g.add(sheath);
+    }
+    this.attach(ctx, `capitate_${side}`, ctx.local(`carpal_tunnel_${side}`), g);
+  }
+
+  /** 正中神経と手のひらの枝。swollen: 支帯の下で平たくなり、手前がふくらむ (断面積 約 7 → 10〜15 mm2。PMC9839559。形は推定) */
+  private addMedianNerve(ctx: SceneContext, side: Side, pressed: boolean): void {
+    const q = this.bellyPath(ctx, "median_nerve", 7, side);
+    if (!q.length) return;
+    if (pressed) {
+      [q[1].w, q[1].h] = [2.5, 1.35];
+      [q[2].w, q[2].h] = [3.0, 1.3];
+      for (const i of [3, 4]) {
+        [q[i].w, q[i].h] = [3.4, 0.6];
+        q[i].p.z += 0.6;
+      }
+    }
+    const g = new THREE.Group();
+    g.name = `median-nerve-${side}`;
+    const across = new THREE.Vector3(1, 0, 0);
+    const material = pressed ? this.materials.pressedNerve : this.materials.nerve;
+    g.add(new THREE.Mesh(bellyTube(q, across, [1, 3]), material));
+    for (const key of ["thumb", "web23", "web34", "motor"]) g.add(new THREE.Mesh(bellyTube(this.bellyPath(ctx, `median_${key}`, 4, side), across, [1, 1]), material));
+    this.attach(ctx, `capitate_${side}`, ctx.local(`carpal_tunnel_${side}`), g);
+  }
+
+  /** 屈筋支帯 (横手根靱帯)。cut: 尺側で縦に切り開いた状態 (切る位置と開く幅は推定) */
+  private addRetinaculum(ctx: SceneContext, side: Side, cut: boolean): void {
+    if (!ctx.atlas.landmarks.has(`retinaculum1_1_${side}`)) return;
+    const rows = [1, 2, 3, 4].map((r) => new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => v3(ctx.local(`retinaculum${r}_${i + 1}_${side}`)))));
+    const g = new THREE.Group();
+    g.name = `flexor-retinaculum-${side}`;
+    const x0 = ctx.local(`carpal_tunnel_${side}`)[0];
+    /** 橈側へ x mm の所。縦にまっすぐ切るため、行ごとに割合が違う */
+    const share = (c: THREE.Curve<THREE.Vector3>, x: number) => Array.from({ length: 101 }, (_, i) => i / 100).find((t) => (c.getPointAt(t).x - x0) * (side === "L" ? 1 : -1) >= x) ?? 1;
+    const flap = (from: number | null, to: number | null, lift: (t: number) => number) => {
+      const lines = rows.map((c) => Array.from({ length: 21 }, (_, i) => {
+        const [a, b] = [from === null ? 0 : share(c, from), to === null ? 1 : share(c, to)];
+        const p = c.getPointAt(a + ((b - a) * i) / 20);
+        return p.setZ(p.z + lift(i / 20));
+      }));
+      const grid = Array.from({ length: 13 }, (_, j) => lines[0].map((_, i) => new THREE.CatmullRomCurve3(lines.map((l) => l[i])).getPoint(j / 12)));
+      const mesh = new THREE.Mesh(sheet(grid, 0, 1.5, new THREE.Vector3(0, 0, 1), true), this.materials.pulley);
+      mesh.userData.part = true; // 透けていても、輪切りの切り口は張る
+      g.add(mesh);
+    };
+    if (cut) {
+      flap(null, -7.5, (t) => 1.6 * t * t);
+      flap(-3, null, (t) => 1.6 * (1 - t) ** 2);
+    } else flap(null, null, () => 0);
+    this.attach(ctx, `capitate_${side}`, ctx.local(`carpal_tunnel_${side}`), g);
   }
 
   /** 示指の深指屈筋腱・浅指屈筋腱と輪状滑車。torn: A2 と A3 の間で切れ、中枢の端が手のひらへ戻る (戻る量は推定) */
