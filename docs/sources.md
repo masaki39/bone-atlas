@@ -183,6 +183,8 @@
 | 高度すべり症の整復 | 骨盤の釣り合いで整復を選ぶ、腰仙部後弯を直すことを重視 (全文)。偽関節 5.5% と 17.8%、L5 神経根の障害 11〜30% (多くは一時的) | 一致。数値は検索の抜粋で確認 | [PMC10823803](https://pmc.ncbi.nlm.nih.gov/articles/PMC10823803), [PMC4610322](https://pmc.ncbi.nlm.nih.gov/articles/PMC4610322), [PMC7343250](https://pmc.ncbi.nlm.nih.gov/articles/PMC7343250) |
 | 仙腸関節固定術 | 誘発テストと関節注射で診断、先端は仙骨孔の外側 (全文)。6 か月の成功 81.4% と 23.9%、偽手術との二重盲検試験では差を示せず (全文) | 要点に効果の議論を足した | [PMC4360612](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360612), [PMC10847054](https://pmc.ncbi.nlm.nih.gov/articles/PMC10847054) |
 | PI・SVA・TPA | PI は成長期に増え成人ではほぼ一定。SVA は骨盤の後傾と膝の屈曲で小さくなりうる。TPA は体幹の傾きと骨盤の後傾を合わせた値 | 一致 (全文) | [PMC7302896](https://pmc.ncbi.nlm.nih.gov/articles/PMC7302896), [PMC5853192](https://pmc.ncbi.nlm.nih.gov/articles/PMC5853192) |
+| 腱板断裂 | 痛みのない断裂のほうが多い (約 2 倍)、全層の断裂は自然に治らない、5 年で 5 mm 以上広がった全層断裂 50%、Cofield 分類の大きさ | 一致 (全文)。図の断裂の大きさと腱の太さは推定 | [PMC5730646](https://pmc.ncbi.nlm.nih.gov/articles/PMC5730646), [PMC6389433](https://pmc.ncbi.nlm.nih.gov/articles/PMC6389433), [PMC8408924](https://pmc.ncbi.nlm.nih.gov/articles/PMC8408924) |
+| 腱板修復術 | 二列は付着部を広く覆い固定が強い。再断裂は 3 cm 未満で 19% と 7%、3 cm 超で 45% と 26%。機能の差は一定しない | 一致 (全文)。別のメタ解析では一列と二列の再断裂に有意差がない ([PMC8408924](https://pmc.ncbi.nlm.nih.gov/articles/PMC8408924)) | [PMC6294008](https://pmc.ncbi.nlm.nih.gov/articles/PMC6294008) |
 
 ## 作者が確認した推定値
 

@@ -28,6 +28,13 @@ const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
 const EN_FACE_FOCUS = ["glenoid_superior_L", "glenoid_inferior_L", "acromion_inferior_L", "latarjet_screw1_L"];
 const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
+/** 腱板: 鎖骨を隠し、肩甲骨を透かして、肩峰の下の腱を見せる */
+const CUFF_FOCUS = ["supraspinatus3_L", "supraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
+const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
+/** 修復術では、上腕骨も透かして骨の中のアンカーを見せる */
+const CUFF_GHOST = ["scapula_L", "humerus_L"];
+const cuffTorn: SceneSpec = { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true }] };
+
 export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
     id: "proximal-humerus-fracture",
@@ -360,6 +367,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The degree of dislocation, such as how far the shoulder drops", "The position of the tunnel (25 mm from the outer end of the clavicle, straight down), the 10 mm buttons and the thickness of the tape are chosen to fit this model", "The ligaments and direct repair of the joint are not drawn"],
+    },
+  },
+  {
+    id: "rotator-cuff-tear",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "腱板断裂 (左、棘上筋腱)",
+    name_en: "Rotator cuff tear (left, supraspinatus)",
+    summary: "棘上筋の腱が大結節から外れ、骨頭の上まで引き込まれる。肩甲骨を透かし、鎖骨を隠して前から見た図。",
+    points: [
+      "棘上筋は肩甲骨の上のくぼみ (棘上窩) から肩峰の下を通り、大結節に付く。腕を上げるときに骨頭を関節窩に引きつける",
+      "加齢による変性で起こることが多く、年齢とともに増える。痛みのない断裂のほうが多い",
+      "大きさは 1 cm 未満を小、1〜3 cm を中、3〜5 cm を大、5 cm を超えるものを広範囲とする (Cofield 分類)",
+      "全層の断裂は自然には治らない。痛みのない肩を追った研究では、5 年で全層断裂の半数が 5 mm 以上広がった",
+      "長く続くと筋肉がやせて脂肪に置き換わり、修復しても治りにくくなる",
+    ],
+    groups: GROUPS,
+    focus: CUFF_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L" }] },
+    after: cuffTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["筋と腱の太さ、断裂の大きさ (約 2 cm) と断端の形は図示のために決めた値", "棘上筋だけを描き、腱の幅の全体が切れた形にした。実際は一部だけが切れることも、隣の棘下筋に及ぶことも多い", "筋肉のやせと脂肪への置き換わり、骨頭の上への移動は示していない"],
+    en: {
+      name: "Rotator cuff tear (left, supraspinatus)",
+      summary: "The supraspinatus tendon comes off the greater tuberosity and retracts to the top of the humeral head. Seen from the front with the scapula transparent and the clavicle hidden.",
+      points: [
+        "The supraspinatus runs from the hollow above the scapular spine, under the acromion, to the greater tuberosity. It holds the head against the glenoid as the arm is raised",
+        "Most tears come from age-related degeneration and become more common with age. Painless tears outnumber painful ones",
+        "By size: small under 1 cm, medium 1–3 cm, large 3–5 cm, massive over 5 cm (Cofield)",
+        "Full-thickness tears do not heal by themselves. In shoulders without pain, half of the full-thickness tears had enlarged by 5 mm or more at five years",
+        "Over time the muscle wastes and turns to fat, and repair becomes less likely to heal",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The thickness of the muscle and tendon, the size of the tear (about 2 cm) and the shape of its edge are chosen for illustration", "Only the supraspinatus is drawn, torn across its whole width. Real tears often involve part of it, or extend into the infraspinatus", "Muscle wasting, fatty change and upward shift of the head are not shown"],
+    },
+  },
+  {
+    id: "rotator-cuff-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "腱板修復術 (左、二列のアンカー)",
+    name_en: "Rotator cuff repair (left, double-row)",
+    summary: "大結節にアンカーを打ち、引き込まれた腱を戻して糸で押さえる。内側列の糸を腱の上で交差させ、外側列で留める方法 (suture bridge)。",
+    points: [
+      "痛みや筋力低下が続く断裂が対象。多くは関節鏡で行う",
+      "内側列は骨頭の軟骨の縁、外側列は大結節の外側に打つ。腱を面で骨に押さえつけられる",
+      "二列にすると、一列より腱の付着部を広く覆え、固定も強い",
+      "再断裂は 3 cm 未満の断裂で一列 19%・二列 7%、3 cm を超えると 45% と 26% (系統的レビュー)。有意差がないとする解析もあり、肩の機能の差ははっきりしない",
+      "高齢、大きな断裂、筋肉の脂肪への置き換わりがあると、再断裂しやすい",
+    ],
+    groups: GROUPS,
+    focus: CUFF_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: { ...cuffTorn, ghost: CUFF_GHOST },
+    after: { ...CUFF_VIEW, ghost: CUFF_GHOST, jointLigaments: [{ kind: "supraspinatus", side: "L" }], implants: [{ kind: "cuffAnchors", side: "L" }, { kind: "cuffSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["大結節にアンカーを打つ", "腱を引き戻し、糸を交差させて留める"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの数 (4 本)・位置・向き・大きさと、糸の通り方は模式", "実際は外側列のアンカーを、腱を戻したあとに打つ", "筋と腱の太さ、断裂の大きさ (約 2 cm)"],
+    en: {
+      name: "Rotator cuff repair (left, double-row)",
+      summary: "Anchors are placed in the greater tuberosity, and the retracted tendon is brought back and held down by sutures. Sutures from the medial row cross over the tendon to the lateral row (suture bridge).",
+      points: [
+        "For tears with lasting pain or weakness, usually done arthroscopically",
+        "The medial row sits at the edge of the joint cartilage and the lateral row on the side of the tuberosity, pressing the tendon onto a wide area of bone",
+        "Two rows cover more of the tendon's attachment and hold more strongly than one",
+        "Retear rates were 19% with one row and 7% with two for tears under 3 cm, and 45% and 26% for tears over 3 cm (systematic review). Another analysis found no significant difference, and a benefit in shoulder function is not clear",
+        "Retears are more likely with older age, larger tears and fatty change in the muscle",
+      ],
+      steps: ["Place the anchors in the greater tuberosity", "Bring the tendon back and cross the sutures over it"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number (four), position, direction and size of the anchors and the course of the sutures are schematic", "In practice the lateral anchors are placed after the tendon has been brought back", "The thickness of the muscle and tendon, and the size of the tear (about 2 cm)"],
     },
   },
 ];

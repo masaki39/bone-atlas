@@ -6397,6 +6397,286 @@
       "method": "auto"
     },
     {
+      "id": "supraspinatus1_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 1",
+      "name_ja": "棘上筋の通り道 1",
+      "position": [
+        -70.19,
+        503.6,
+        -64.78
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "supraspinatus2_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 2",
+      "name_ja": "棘上筋の通り道 2",
+      "position": [
+        -83.3,
+        509.91,
+        -57.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 7.5
+      }
+    },
+    {
+      "id": "supraspinatus3_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 3",
+      "name_ja": "棘上筋の通り道 3",
+      "position": [
+        -99.3,
+        510.05,
+        -48.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 9.0
+      }
+    },
+    {
+      "id": "supraspinatus4_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 4",
+      "name_ja": "棘上筋の通り道 4",
+      "position": [
+        -113.62,
+        511.28,
+        -36.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 8.5
+      }
+    },
+    {
+      "id": "supraspinatus5_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 5",
+      "name_ja": "棘上筋の通り道 5",
+      "position": [
+        -128.13,
+        513.76,
+        -27.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "supraspinatus6_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 6",
+      "name_ja": "棘上筋の通り道 6",
+      "position": [
+        -139.63,
+        519.09,
+        -18.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "supraspinatus7_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 7",
+      "name_ja": "棘上筋の通り道 7",
+      "position": [
+        -149.01,
+        521.84,
+        -11.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.3
+      }
+    },
+    {
+      "id": "supraspinatus8_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 8",
+      "name_ja": "棘上筋の通り道 8",
+      "position": [
+        -155.98,
+        526.96,
+        -5.61
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "supraspinatus9_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 9",
+      "name_ja": "棘上筋の通り道 9",
+      "position": [
+        -163.72,
+        527.12,
+        -0.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.1
+      }
+    },
+    {
+      "id": "supraspinatus10_R",
+      "bone": "scapula_R",
+      "name_en": "Supraspinatus, point 10",
+      "name_ja": "棘上筋の通り道 10",
+      "position": [
+        -172.11,
+        524.66,
+        5.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "cuff_medial1_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor, medial row 1",
+      "name_ja": "腱板のアンカー (内側列) 1",
+      "position": [
+        -166.36,
+        525.01,
+        -4.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_medial1_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor tip, medial row 1",
+      "name_ja": "腱板のアンカーの先端 (内側列) 1",
+      "position": [
+        -164.11,
+        511.21,
+        -5.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral1_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor, lateral row 1",
+      "name_ja": "腱板のアンカー (外側列) 1",
+      "position": [
+        -186.34,
+        508.36,
+        6.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral1_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor tip, lateral row 1",
+      "name_ja": "腱板のアンカーの先端 (外側列) 1",
+      "position": [
+        -174.43,
+        504.6,
+        0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_edge1_R",
+      "bone": "humerus_R",
+      "name_en": "Suture over the greater tuberosity 1",
+      "name_ja": "大結節の角を越える糸の位置 1",
+      "position": [
+        -178.42,
+        524.23,
+        2.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_medial2_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor, medial row 2",
+      "name_ja": "腱板のアンカー (内側列) 2",
+      "position": [
+        -162.04,
+        523.5,
+        4.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_medial2_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor tip, medial row 2",
+      "name_ja": "腱板のアンカーの先端 (内側列) 2",
+      "position": [
+        -159.79,
+        509.71,
+        3.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral2_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor, lateral row 2",
+      "name_ja": "腱板のアンカー (外側列) 2",
+      "position": [
+        -175.4,
+        506.39,
+        12.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral2_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cuff anchor tip, lateral row 2",
+      "name_ja": "腱板のアンカーの先端 (外側列) 2",
+      "position": [
+        -163.49,
+        502.63,
+        5.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_edge2_R",
+      "bone": "humerus_R",
+      "name_en": "Suture over the greater tuberosity 2",
+      "name_ja": "大結節の角を越える糸の位置 2",
+      "position": [
+        -171.28,
+        520.62,
+        9.88
+      ],
+      "method": "auto"
+    },
+    {
       "id": "cc_clavicle_top_R",
       "bone": "clavicle_R",
       "name_en": "Coracoclavicular tunnel, top of clavicle",
@@ -11562,6 +11842,286 @@
         140.3,
         484.76,
         -27.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "supraspinatus1_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 1",
+      "name_ja": "棘上筋の通り道 1",
+      "position": [
+        69.96,
+        503.57,
+        -64.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "supraspinatus2_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 2",
+      "name_ja": "棘上筋の通り道 2",
+      "position": [
+        83.07,
+        509.91,
+        -57.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 7.5
+      }
+    },
+    {
+      "id": "supraspinatus3_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 3",
+      "name_ja": "棘上筋の通り道 3",
+      "position": [
+        99.09,
+        510.02,
+        -48.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 9.0
+      }
+    },
+    {
+      "id": "supraspinatus4_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 4",
+      "name_ja": "棘上筋の通り道 4",
+      "position": [
+        113.43,
+        511.27,
+        -36.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 8.5
+      }
+    },
+    {
+      "id": "supraspinatus5_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 5",
+      "name_ja": "棘上筋の通り道 5",
+      "position": [
+        127.98,
+        513.61,
+        -27.27
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "supraspinatus6_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 6",
+      "name_ja": "棘上筋の通り道 6",
+      "position": [
+        139.48,
+        519.01,
+        -18.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "supraspinatus7_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 7",
+      "name_ja": "棘上筋の通り道 7",
+      "position": [
+        148.85,
+        521.83,
+        -11.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.3
+      }
+    },
+    {
+      "id": "supraspinatus8_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 8",
+      "name_ja": "棘上筋の通り道 8",
+      "position": [
+        155.83,
+        526.92,
+        -5.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "supraspinatus9_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 9",
+      "name_ja": "棘上筋の通り道 9",
+      "position": [
+        163.57,
+        527.16,
+        -0.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.1
+      }
+    },
+    {
+      "id": "supraspinatus10_L",
+      "bone": "scapula_L",
+      "name_en": "Supraspinatus, point 10",
+      "name_ja": "棘上筋の通り道 10",
+      "position": [
+        172.0,
+        524.55,
+        5.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "cuff_medial1_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor, medial row 1",
+      "name_ja": "腱板のアンカー (内側列) 1",
+      "position": [
+        166.25,
+        524.82,
+        -4.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_medial1_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor tip, medial row 1",
+      "name_ja": "腱板のアンカーの先端 (内側列) 1",
+      "position": [
+        164.02,
+        511.03,
+        -5.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral1_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor, lateral row 1",
+      "name_ja": "腱板のアンカー (外側列) 1",
+      "position": [
+        186.24,
+        508.4,
+        6.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral1_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor tip, lateral row 1",
+      "name_ja": "腱板のアンカーの先端 (外側列) 1",
+      "position": [
+        174.33,
+        504.61,
+        0.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_edge1_L",
+      "bone": "humerus_L",
+      "name_en": "Suture over the greater tuberosity 1",
+      "name_ja": "大結節の角を越える糸の位置 1",
+      "position": [
+        177.91,
+        524.11,
+        2.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_medial2_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor, medial row 2",
+      "name_ja": "腱板のアンカー (内側列) 2",
+      "position": [
+        161.88,
+        523.58,
+        4.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_medial2_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor tip, medial row 2",
+      "name_ja": "腱板のアンカーの先端 (内側列) 2",
+      "position": [
+        159.64,
+        509.79,
+        3.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral2_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor, lateral row 2",
+      "name_ja": "腱板のアンカー (外側列) 2",
+      "position": [
+        175.32,
+        506.41,
+        11.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_lateral2_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cuff anchor tip, lateral row 2",
+      "name_ja": "腱板のアンカーの先端 (外側列) 2",
+      "position": [
+        163.4,
+        502.63,
+        5.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuff_edge2_L",
+      "bone": "humerus_L",
+      "name_en": "Suture over the greater tuberosity 2",
+      "name_ja": "大結節の角を越える糸の位置 2",
+      "position": [
+        171.07,
+        520.92,
+        9.7
       ],
       "method": "auto"
     },

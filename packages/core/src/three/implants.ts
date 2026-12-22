@@ -218,6 +218,8 @@ export class Implants {
     polyethylene: MATERIALS.polyethylene(),
     tube: MATERIALS.tube(),
     ligament: MATERIALS.ligament(),
+    muscle: MATERIALS.muscle(),
+    tendon: MATERIALS.tendon(),
   };
   private readonly lineMaterials: LineMaterial[] = [];
 
@@ -298,6 +300,9 @@ export class Implants {
       case "pcl":
       case "pclTunnels":
       case "pclGraft":
+      case "supraspinatus":
+      case "cuffAnchors":
+      case "cuffSutures":
       case "latarjetScrews":
       case "distalHumeralPlate":
       case "distalHumeralScrews":
@@ -476,6 +481,12 @@ export class Implants {
       case "acl":
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
+      case "supraspinatus":
+        return this.addSupraspinatus(ctx, spec.side, !!spec.torn);
+      case "cuffAnchors":
+        return this.addCuffAnchors(ctx, spec.side);
+      case "cuffSutures":
+        return this.addCuffSutures(ctx, spec.side);
       case "aclTunnels":
       case "pclTunnels":
         return this.addCruciateTunnels(ctx, spec.kind === "aclTunnels" ? "acl" : "pcl", spec.side);
@@ -925,6 +936,95 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
+  }
+
+  /** 棘上筋。5 点目までが筋腹、その先が腱。断裂では腱の端が骨頭の頂上あたりまで引き込まれ、端は薄くほつれる (形は推定) */
+  private addSupraspinatus(ctx: SceneContext, side: Side, torn: boolean): void {
+    const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
+    const ids = Array.from({ length: 10 }, (_, i) => `supraspinatus${i + 1}_${side}`);
+    if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    let path = ids.map((id) => {
+      const meta = ctx.atlas.landmark(id).meta as { w: number; h: number };
+      return { p: v3(ctx.local(id)), w: meta.w, h: meta.h };
+    });
+    if (torn) path = path.slice(0, 8);
+    const ant = v3(axes.ant);
+    const g = new THREE.Group();
+    g.name = `supraspinatus-${side}`;
+    // 曲線に沿って等間隔に取り直し、両端を丸める (end: 端が細くなり始める長さ)
+    const part = (q: typeof path, material: THREE.Material, end: [number, number], grow = 1) => {
+      const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
+      const div = 40;
+      const len = curve.getLengths((q.length - 1) * div);
+      const total = len[len.length - 1];
+      const n = Math.ceil(total / 1.2);
+      const at = Array.from({ length: n + 1 }, (_, k) => {
+        const d = (total * k) / n;
+        const f = Math.max(0, len.findIndex((x) => x >= d - 1e-6)) / div;
+        const m = Math.min(q.length - 2, Math.floor(f));
+        const mix = (a: number, b: number) => a + (b - a) * (f - m);
+        const round = Math.min(...[[d, end[0]], [total - d, end[1]]].map(([x, e]) => (x >= e ? 1 : Math.sqrt(Math.max(0.0025, 1 - (1 - x / e) ** 2)))));
+        return { p: curve.getPointAt(k / n), w: mix(q[m].w, q[m + 1].w) * grow * Math.sqrt(round), h: mix(q[m].h, q[m + 1].h) * grow * round };
+      });
+      const geo = buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => ant), widths: at.map((x) => x.h) });
+      g.add(new THREE.Mesh(geo, material));
+    };
+    part(path.slice(0, 6), this.materials.muscle, [12, 14]);
+    part(path.slice(3), this.materials.tendon, [14, torn ? 5 : 3], 0.97);
+    this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
+  }
+
+  private cuffPoints(ctx: SceneContext, side: Side) {
+    const get = (name: string) => [1, 2].map((i) => v3(ctx.local(`cuff_${name.replace("#", String(i))}_${side}`)));
+    if (!ctx.atlas.landmarks.has(`cuff_medial1_${side}`)) return null;
+    return { medial: get("medial#"), medialTip: get("medial#_tip"), lateral: get("lateral#"), lateralTip: get("lateral#_tip"), edge: get("edge#") };
+  }
+
+  private addCuffAnchors(ctx: SceneContext, side: Side): void {
+    const c = this.cuffPoints(ctx, side);
+    if (!c) return;
+    const g = new THREE.Group();
+    g.name = `cuff-anchors-${side}`;
+    for (const [from, to] of [[c.medial, c.medialTip], [c.lateral, c.lateralTip]]) {
+      for (const [i, p] of from.entries()) {
+        const dir = to[i].clone().sub(p).normalize();
+        g.add(cylinderBetween(p.clone().addScaledVector(dir, 0.5), to[i], 1.7, this.materials.ti));
+        for (let x = 2; x < p.distanceTo(to[i]) - 0.5; x += 2) {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.35, 6, 20), this.materials.ti);
+          ring.position.copy(p).addScaledVector(dir, x);
+          ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+          g.add(ring);
+        }
+      }
+    }
+    g.userData.axis = c.medial[0].clone().sub(c.medialTip[0]).normalize();
+    this.attach(ctx, `humerus_${side}`, c.medial[0].toArray(), g);
+  }
+
+  /** 内側のアンカーの糸を腱に通し、腱の上で交差させて外側のアンカーで留める (suture bridge) */
+  private addCuffSutures(ctx: SceneContext, side: Side): void {
+    const c = this.cuffPoints(ctx, side);
+    const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
+    const [prev, last] = [9, 10].map((i) => `supraspinatus${i}_${side}`);
+    if (!c || !axes || !ctx.atlas.landmarks.has(last)) return;
+    const up = v3(axes.up);
+    const g = new THREE.Group();
+    g.name = `cuff-sutures-${side}`;
+    // 腱の上の面の高さ (腱の中心線から厚さの半分だけ上)
+    const lift = (id: string, q: THREE.Vector3) => {
+      const p = v3(ctx.local(id));
+      const h = (ctx.atlas.landmark(id).meta as { h: number }).h;
+      return q.clone().addScaledVector(up, p.clone().sub(q).dot(up) + h + 0.2);
+    };
+    const tubes: [number, number][] = [[0, 0], [0, 1], [1, 0], [1, 1]];
+    for (const [i, j] of tubes) {
+      const from = lift(prev, c.medial[i]);
+      const mid = c.medial[i].clone().lerp(c.edge[j], 0.65);
+      const pts = [c.medial[i], from, lift(last, mid), c.edge[j], c.lateral[j]];
+      g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.6), 8, 6), this.materials.polyethylene));
+    }
+    g.userData.axis = up.clone();
+    this.attach(ctx, `humerus_${side}`, c.medial[0].toArray(), g);
   }
 
   /** 十字靱帯の付着部と骨孔の口 (骨の局所座標) と、下腿の座標系。足りなければ null */
