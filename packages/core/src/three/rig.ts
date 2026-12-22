@@ -8,7 +8,7 @@ import type { CutSpec, FractureSpec } from "../scene";
 import type { Vec3 } from "../types";
 
 /** 骨盤を傾けても動かさない骨 (四肢) */
-const LIMB_GROUPS = new Set(["femur", "leg", "foot", "forearm", "hand"]);
+const LIMB_GROUPS = new Set(["femur", "leg", "foot", "shoulder", "forearm", "hand"]);
 
 /**
  * 骨格の階層。各椎骨は下位の骨に椎間関節 (回転中心 = 椎間板中心) でつながる。

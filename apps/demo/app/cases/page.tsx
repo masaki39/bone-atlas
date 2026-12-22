@@ -12,7 +12,7 @@ import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { formatPhase, readCaseUrl, writeCaseUrl } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
 
-const ALL_GROUPS = ["pelvis", "femur", "leg", "foot", "forearm", "hand", "lumbar", "thoracic", "cervical"];
+const ALL_GROUPS = ["pelvis", "femur", "leg", "foot", "shoulder", "forearm", "hand", "lumbar", "thoracic", "cervical"];
 const DEFAULT_ID = "degenerative-spondylolisthesis";
 const PLAY_MS = 2200;
 /** 手順のある術式: 1 段階の動きと、次の段階へ進む前に止めて見せる時間 */

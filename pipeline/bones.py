@@ -74,8 +74,11 @@ _FOOT = [
     ("toe5", "FJ3324 FJ3305 FJ3195", "FJ3315 FJ3298 FJ3185", "FMA24493", "FMA24493", "little toe phalanges", "第5趾の趾節骨"),
 ]
 
-# 前腕と手: id, FJ (右, 左), FMA (右, 左), 名前, グループ。指は節骨をまとめて 1 つにする
+# 上肢: id, FJ (右, 左), FMA (右, 左), 名前, グループ。指は節骨をまとめて 1 つにする
 _ARM = [
+    ("humerus", "FJ3368", "FJ3262", "FMA23130", "FMA23131", "humerus", "上腕骨", "shoulder"),
+    ("scapula", "FJ3384", "FJ3279", "FMA13395", "FMA13396", "scapula", "肩甲骨", "shoulder"),
+    ("clavicle", "FJ3362", "FJ3237", "FMA13322", "FMA13323", "clavicle", "鎖骨", "shoulder"),
     ("radius", "FJ3349", "FJ3277", "FMA23464", "FMA23465", "radius", "橈骨", "forearm"),
     ("ulna", "FJ3391", "FJ3286", "FMA23467", "FMA23468", "ulna", "尺骨", "forearm"),
     ("scaphoid", "FJ3383", "FJ3278", "FMA24435", "FMA24436", "scaphoid", "手の舟状骨", "hand"),
@@ -131,6 +134,7 @@ GROUPS = {
     "femur": ("Femur", "大腿骨"),
     "leg": ("Knee and leg", "膝・下腿"),
     "foot": ("Foot", "足"),
+    "shoulder": ("Shoulder and arm", "肩・上腕"),
     "forearm": ("Forearm", "前腕"),
     "hand": ("Hand", "手"),
     "lumbar": ("Lumbar spine", "腰椎"),

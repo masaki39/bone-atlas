@@ -13,7 +13,7 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)、上腕骨 (原点は骨頭の中心。正面は骨頭の後捻に合わせる)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
@@ -27,6 +27,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
   if (["forearm", "hand"].includes(atlas.bones.get(bone)?.group ?? "")) {
     const get = (id: string) => atlas.landmark(id).position;
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
+  }
+  if (name === "humerus" && atlas.landmarks.has(`humeral_shaft_prox_${side}`)) {
+    const [head, prox, dist] = ["head_center", "shaft_prox", "shaft_dist"].map((x) => atlas.landmark(`humeral_${x}_${side}`).position);
+    const up = normalize(sub(prox, dist));
+    const w = sub(prox, head);
+    const left = normalize(sub(w, scale(up, dot(w, up))));
+    return { origin: head, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
   }
   if (name === "hip" && atlas.landmarks.has(`femoral_head_center_${side}`)) {
     return { origin: atlas.landmark(`femoral_head_center_${side}`).position, left: [side === "R" ? -1 : 1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
@@ -252,6 +259,28 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
     { bone: `fibula_${side}`, fragments: [{ planes: [LATERAL_MALLEOLUS] }, { ...foot, shift: [m.lateral ?? 0, m.shortening ?? 0, -(m.posterior ?? 0)] }] },
     ...movedFoot(side, foot),
   ];
+}
+
+// ------------------------------------------------------------ 上腕骨近位部
+
+/** 外科頸 (内側は骨頭のすぐ下) と、結節間溝のすぐ外側で大結節を分ける面 */
+const SURGICAL_NECK: CutPlane = { n: [0.15, 0.989, 0], k: -31 };
+const GREATER_TUBEROSITY: CutPlane = { n: [0.96, 0, -0.28], k: 14 };
+
+/**
+ * 上腕骨近位端骨折 (3 つの骨片: 大結節、小結節の付いた骨頭、骨幹)。
+ * varus: 骨頭の内反 (度)、tuberosity: 大結節が後上方へ引かれる量 (骨頭の傾きにも 8 割ほど付いて動く)、medial: 骨幹が前内側へ引かれる量、shortening: 骨幹の上方への転位 (mm)。
+ */
+export function proximalHumerusFracture(side: Side, m: { varus?: number; tuberosity?: number; medial?: number; shortening?: number } = {}): FractureSpec {
+  const { varus = 0, tuberosity: t = 0, medial = 0, shortening = 0 } = m;
+  return {
+    bone: `humerus_${side}`,
+    fragments: [
+      { planes: [GREATER_TUBEROSITY, SURGICAL_NECK], pivot: [4, -30, 0], rotate: [0, 0, varus * 0.8], shift: [0, t * 0.75, -t * 0.66] },
+      { planes: [SURGICAL_NECK], pivot: [4, -30, 0], rotate: [0, 0, varus] },
+      { planes: [], shift: [-medial * 0.92, shortening, medial * 0.4] },
+    ],
+  };
 }
 
 // ------------------------------------------------------------ 橈骨遠位部

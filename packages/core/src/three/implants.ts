@@ -264,6 +264,8 @@ export class Implants {
       case "fibularPlate":
       case "fibularLag":
       case "malleolarScrew":
+      case "humeralPlate":
+      case "humeralHeadScrews":
       case "volarPlate":
       case "volarPegs":
       case "tibialPlate":
@@ -375,7 +377,11 @@ export class Implants {
       case "volarPlate":
         return this.addVolarPlate(ctx, spec.side);
       case "volarPegs":
-        return this.addVolarPegs(ctx, spec.side);
+        return this.addPegs(ctx, `radius_${spec.side}`, "volar_peg", spec.side, 4, 1.1, "volar-pegs");
+      case "humeralPlate":
+        return this.addHumeralPlate(ctx, spec.side);
+      case "humeralHeadScrews":
+        return this.addPegs(ctx, `humerus_${spec.side}`, "humeral_head_screw", spec.side, 6, 1.6, "humeral-head-screws");
       case "tibialPlate":
         return this.addTibialPlate(ctx, spec.side);
       case "siImplant":
@@ -695,38 +701,65 @@ export class Implants {
 
   /** 骨切り部をまたぐ内側のプレート。骨片の動きに合わせて両端が動く */
   private addVolarPlate(ctx: SceneContext, side: Side): void {
-    const at = (id: string) => v3(ctx.local(`${id}_${side}`));
-    if (!["volar_plate5", "volar_plate3_tip", "volar_peg4"].every((id) => ctx.atlas.landmarks.has(`${id}_${side}`))) return;
-    const p = [1, 2, 3, 4, 5].map((i) => at(`volar_plate${i}`));
-    const out = p[0].clone().sub(at("volar_plate1_tip")).normalize();
-    const line = new THREE.CatmullRomCurve3([p[0].clone().add(p[0].clone().sub(p[1]).setLength(6)), ...p, p[4].clone().add(p[4].clone().sub(p[3]).setLength(3))]).getSpacedPoints(56);
+    const [a, b] = [`volar_peg1_${side}`, `volar_peg4_${side}`];
+    if (!ctx.atlas.landmarks.has(b)) return;
     // 遠位で T 字に広がり、骨の面の傾きに合わせてねじれる
-    const across = at("volar_peg4").sub(at("volar_peg1")).normalize();
-    const head = (q: THREE.Vector3) => THREE.MathUtils.smoothstep(q.distanceTo(p[0]), p[0].distanceTo(p[3]) - 9, p[0].distanceTo(p[3]) + 6);
-    const g = new THREE.Group();
-    g.name = `volar-plate-${side}`;
-    g.userData.axis = out.clone();
-    g.add(new THREE.Mesh(ribbon(line, out, (q) => 4.5 + 7.5 * head(q), (q, wide) => wide.lerp(across.clone().multiplyScalar(Math.sign(across.dot(wide))), head(q)).normalize()), this.materials.plate));
-    [1, 2, 3].forEach((i) => {
-      const [h, tip] = [p[i - 1], at(`volar_plate${i}_tip`)];
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tip, 1.35, this.materials.ti));
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), h.clone().addScaledVector(out, 2.8), 2.3, this.materials.ti));
+    const across = v3(ctx.local(b)).sub(v3(ctx.local(a))).normalize();
+    this.addContouredPlate(ctx, { bone: `radius_${side}`, prefix: "volar_plate", side, points: 5, screws: [1, 2, 3], ends: [6, 3], radius: 1.35, name: "volar-plate" }, (q, p) => {
+      const head = THREE.MathUtils.smoothstep(q.distanceTo(p[0]), p[0].distanceTo(p[3]) - 9, p[0].distanceTo(p[3]) + 6);
+      return { half: 4.5 + 7.5 * head, across, twist: head };
     });
-    this.attach(ctx, `radius_${side}`, ctx.local(`volar_plate1_${side}`), g);
   }
 
-  private addVolarPegs(ctx: SceneContext, side: Side): void {
-    if (!ctx.atlas.landmarks.has(`volar_peg4_tip_${side}`)) return;
+  private addHumeralPlate(ctx: SceneContext, side: Side): void {
+    this.addContouredPlate(ctx, { bone: `humerus_${side}`, prefix: "humeral_plate", side, points: 6, screws: [4, 5, 6], ends: [3, 7], radius: 1.75, name: "humeral-plate" }, (q, p) => ({
+      half: 8.5 - 2.5 * THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 24, 44),
+    }));
+  }
+
+  /** 骨の面に沿うプレート (`<prefix>1`… の点を通る帯) と、`<prefix>N_tip` へ向かうスクリュー。shape: 位置ごとの幅の半分と、幅の向きのねじれ */
+  private addContouredPlate(
+    ctx: SceneContext,
+    o: { bone: string; prefix: string; side: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string },
+    shape: (q: THREE.Vector3, points: THREE.Vector3[]) => { half: number; across?: THREE.Vector3; twist?: number },
+  ): void {
+    const id = (i: number, tip = "") => `${o.prefix}${i}${tip}_${o.side}`;
+    const all = [...Array.from({ length: o.points }, (_, i) => id(i + 1)), ...o.screws.map((i) => id(i, "_tip"))];
+    if (!all.every((x) => ctx.atlas.landmarks.has(x))) return;
+    const p = all.slice(0, o.points).map((x) => v3(ctx.local(x)));
+    const n = p.length - 1;
+    const out = p[o.screws[0] - 1].clone().sub(v3(ctx.local(id(o.screws[0], "_tip")))).normalize();
+    const beyond = (a: THREE.Vector3, b: THREE.Vector3, d: number) => a.clone().add(a.clone().sub(b).setLength(d));
+    const line = new THREE.CatmullRomCurve3([beyond(p[0], p[1], o.ends[0]), ...p, beyond(p[n], p[n - 1], o.ends[1])]).getSpacedPoints(56);
     const g = new THREE.Group();
-    g.name = `volar-pegs-${side}`;
-    for (const i of [1, 2, 3, 4]) {
-      const [h, tip] = [v3(ctx.local(`volar_peg${i}_${side}`)), v3(ctx.local(`volar_peg${i}_tip_${side}`))];
+    g.name = `${o.name}-${o.side}`;
+    g.userData.axis = out.clone();
+    const turn = (q: THREE.Vector3, wide: THREE.Vector3) => {
+      const { across, twist = 0 } = shape(q, p);
+      return across ? wide.lerp(across.clone().multiplyScalar(Math.sign(across.dot(wide))), twist).normalize() : wide;
+    };
+    g.add(new THREE.Mesh(ribbon(line, out, (q) => shape(q, p).half, turn), this.materials.plate));
+    for (const i of o.screws) {
+      const h = p[i - 1];
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), v3(ctx.local(id(i, "_tip"))), o.radius, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), h.clone().addScaledVector(out, 2.8), o.radius * 1.7, this.materials.ti));
+    }
+    this.attach(ctx, o.bone, ctx.local(id(o.screws[0])), g);
+  }
+
+  /** プレートの穴から入る、頭の小さいロッキングスクリューの組 (`<prefix>N` から `<prefix>N_tip` へ)。 */
+  private addPegs(ctx: SceneContext, bone: string, prefix: string, side: Side, count: number, radius: number, name: string): void {
+    if (!ctx.atlas.landmarks.has(`${prefix}${count}_tip_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `${name}-${side}`;
+    for (let i = 1; i <= count; i++) {
+      const [h, tip] = [v3(ctx.local(`${prefix}${i}_${side}`)), v3(ctx.local(`${prefix}${i}_tip_${side}`))];
       const out = h.clone().sub(tip).normalize();
       g.userData.axis ??= out;
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tip, 1.1, this.materials.ti));
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), 1.9, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tip, radius, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
-    this.attach(ctx, `radius_${side}`, ctx.local(`volar_peg1_${side}`), g);
+    this.attach(ctx, bone, ctx.local(`${prefix}1_${side}`), g);
   }
 
   private addTibialPlate(ctx: SceneContext, side: Side): void {

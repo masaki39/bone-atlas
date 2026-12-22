@@ -1,4 +1,4 @@
-import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, hipKneeAnkle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
@@ -182,6 +182,19 @@ export function addLegAxisOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["leg-axis", "leg-plateau"]) viewer.removeOverlay(id);
     for (const id of ["WBL", "HKA"]) viewer.removeLabel(id);
+  };
+}
+
+/** 上腕骨の頸体角: 骨幹の軸と骨頭の軸。 */
+export function addHumeralNeckOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`humeral_${x}_${side}`);
+  const out = side === "L" ? 1 : -1;
+  viewer.addOverlay("humeral-shaft", (g) => extend(p(g, "shaft_dist"), p(g, "shaft_prox"), 0, 75), { color: 0x40c4ff });
+  viewer.addOverlay("humeral-head", (g) => extend(p(g, "head_center"), p(g, "head_apex"), 28, 12), { color: 0xffa940 });
+  viewer.addLabel("HNSA", (g) => add(p(g, "head_center"), [out * 75, -25, 0]), (g) => `${viewer.locale === "ja" ? "頸体角" : "Neck–shaft angle"} ${humeralNeckShaftAngle(g, side).toFixed(0)}°`, undefined, (g) => p(g, "head_center"));
+  return () => {
+    for (const id of ["humeral-shaft", "humeral-head"]) viewer.removeOverlay(id);
+    viewer.removeLabel("HNSA");
   };
 }
 
