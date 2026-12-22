@@ -93,6 +93,7 @@
 - `meyerdingGrade`: grade V starts above 100%, and a backward shift under 5% is no longer called retrolisthesis. The 5% margin is an estimate.
 - `requires` of the coronal Cobb measures lists every landmark they read.
 - `formatMeasure` prints "–" for an undefined value.
+- The vertebral arteries are also drawn in `c1-c2-fusion` and `accf`, and follow the atlas when it moves. `soft.structureLabelAt` sets the level of the name.
 
 ## 0.1.0
 

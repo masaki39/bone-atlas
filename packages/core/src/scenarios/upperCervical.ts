@@ -1,6 +1,6 @@
 import { changeLordosis, mergePoses, type Pose } from "../pose";
 import { fixationSteps, L, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
-import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
+import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
 
 /*
  * 上位頸椎と頸椎外傷のシナリオ。C1・歯突起の点は ../upperCervical.ts の派生ランドマークを使う。
@@ -22,6 +22,8 @@ const AAS: SceneSpec = {
   ghost: ["C1"],
   overlays: ["atlantoaxial"],
 };
+
+const ARTERIES = { structures: ["vertebral_artery_L", "vertebral_artery_R"] as StructureId[], structureLabelAt: "C1" };
 
 const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
@@ -270,15 +272,15 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     points: [
       "C1 の刺入点は後弓の下で外側塊の後面。C2 神経根と静脈叢を下へよけて出す",
       "C1 スクリューは骨の外の軸を長く出し、ヘッドを後弓の後ろに置いて C2 とつなぐ",
-      "椎骨動脈の走行と C2 椎弓根の太さを術前 CT (血管造影) で確かめる",
+      "椎骨動脈は C2 椎弓根のすぐ外側の横突孔を上り、C1 後弓の上を内側へ回る。走行と C2 椎弓根の太さを術前 CT (血管造影) で確かめる",
       "頸椎の回旋の約半分は C1/2 で起こるので、固定すると回旋が大きく減る",
     ],
     groups: ["cervical"],
     focus: UPPER,
     view: "posterior",
     measures: m("ADI", "PADI"),
-    before: { ...AAS, ghost: [], overlays: [] },
-    after: { implants: [...bilateralScrews(["C1"], "lateralMass"), ...bilateralScrews(["C2"]), ...bilateralRods(3.5)] },
+    before: { ...AAS, ghost: [], overlays: [], soft: { ...AAS.soft, ...ARTERIES } },
+    after: { soft: ARTERIES, implants: [...bilateralScrews(["C1"], "lateralMass"), ...bilateralScrews(["C2"]), ...bilateralRods(3.5)] },
     steps: (before, after) => fixationSteps(before, after, "after"),
     stepLabels: ["スクリューを挿入", "環椎を整復", "ロッドを設置"],
     beforeLabel: "環軸椎亜脱臼",
@@ -288,6 +290,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "C1 スクリューの骨の外の軸 9 mm は、ヘッドが後弓に当たらないように決めた推定値",
       "C2 スクリューの向きは、椎弓根と横突孔のあいだに収まるように探した推定値",
       "完全に整復されたものとして描いた。移植骨は描いていない",
+      "椎骨動脈は BodyParts3D のモデルを骨に合わせて動かしたもので、C6 の手前までしかない。走行には個人差がある",
     ],
     en: {
       name: "Posterior C1–C2 fusion (Goel–Harms)",
@@ -295,7 +298,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       points: [
         "The C1 entry point is on the back of the lateral mass, below the posterior arch; the C2 nerve root and venous plexus are retracted downwards",
         "The C1 screw keeps a long shank outside the bone so that its head sits behind the arch and lines up with C2",
-        "Check the course of the vertebral artery and the size of the C2 pedicle on preoperative CT (angiography)",
+        "The vertebral artery ascends in the transverse foramen just lateral to the C2 pedicle and turns medially over the posterior arch of C1. Check its course and the size of the C2 pedicle on preoperative CT (angiography)",
         "About half of neck rotation occurs at C1/2, so fusion markedly reduces it",
       ],
       beforeLabel: "Subluxation",
@@ -306,6 +309,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The 9 mm of C1 screw shank outside the bone is an estimate chosen so that the head clears the posterior arch",
         "The C2 screw trajectory was searched to fit between the pedicle and the transverse foramen",
         "Complete reduction is assumed; the bone graft is not drawn",
+        "The vertebral artery comes from BodyParts3D, is moved with the bones and ends just above C6; its course varies between people",
       ],
     },
   },

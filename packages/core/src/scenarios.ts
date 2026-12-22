@@ -150,6 +150,10 @@ const opll = (type: "continuous" | "segmental" | "mixed" | "circumscribed", from
   ghost: vertebraRange("C2", "C7"),
 });
 
+/** 椎骨動脈を描く (切除幅との関係を見せる) */
+const ARTERIES: NonNullable<SceneSpec["soft"]> = { structures: ["vertebral_artery_L", "vertebral_artery_R"] };
+const withArteries = (s: SceneSpec): SceneSpec => ({ ...s, soft: { ...s.soft, ...ARTERIES } });
+
 const FLATBACK_POSE: Pose = mergePoses(changeLordosis(-28), discHeight(["L2", "L3", "L4", "L5"], -0.4), { pelvicTilt: -14 });
 const FLATBACK: SceneSpec = {
   pose: FLATBACK_POSE,
@@ -1322,8 +1326,9 @@ const DEFS: ScenarioDef[] = [
     focus: ["C3", "C4", "C5", "C6", "C7"],
     view: "left",
     measures: m("CL"),
-    before: opll("circumscribed", "C4", "C6"),
+    before: withArteries(opll("circumscribed", "C4", "C6")),
     after: {
+      soft: ARTERIES,
       // 硬膜の幅だけを切除し、側壁は残す
       cuts: [{ bone: "C5", kind: "corpectomy", halfWidth: 8 }],
       implants: [{ kind: "corpectomyCage", above: "C4", below: "C6" }, { kind: "plate", from: "C4", to: "C6" }],
@@ -1339,7 +1344,7 @@ const DEFS: ScenarioDef[] = [
     stepLabels: ["C4/5・C5/6 の椎間板を切除", "C5 の椎体を切除して広げる", "ケージで椎体を置き換える", "プレートを設置"],
     beforeLabel: "OPLL",
     afterLabel: "ACCF 後",
-    assumptions: [STEP_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, "椎骨動脈は BodyParts3D のモデルで、C6 の手前までしかない。走行には個人差がある"],
   },
   {
     id: "laminoplasty-open-door",
