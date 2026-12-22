@@ -8499,6 +8499,30 @@
       "method": "auto"
     },
     {
+      "id": "lt_wire1_R",
+      "bone": "triquetrum_R",
+      "name_en": "Wire from triquetrum to lunate, outer end",
+      "name_ja": "三角骨から月状骨への鋼線の外の端",
+      "position": [
+        -227.63,
+        -26.75,
+        44.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_wire1_tip_R",
+      "bone": "triquetrum_R",
+      "name_en": "Wire from triquetrum to lunate, tip",
+      "name_ja": "三角骨から月状骨への鋼線の先端",
+      "position": [
+        -247.23,
+        -7.71,
+        39.83
+      ],
+      "method": "auto"
+    },
+    {
       "id": "humeral_head_center_R",
       "bone": "humerus_R",
       "name_en": "Center of humeral head",
@@ -17192,6 +17216,30 @@
         253.73,
         -15.61,
         39.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_wire1_L",
+      "bone": "triquetrum_L",
+      "name_en": "Wire from triquetrum to lunate, outer end",
+      "name_ja": "三角骨から月状骨への鋼線の外の端",
+      "position": [
+        227.02,
+        -27.04,
+        44.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_wire1_tip_L",
+      "bone": "triquetrum_L",
+      "name_en": "Wire from triquetrum to lunate, tip",
+      "name_ja": "三角骨から月状骨への鋼線の先端",
+      "position": [
+        247.33,
+        -7.32,
+        40.04
       ],
       "method": "auto"
     },

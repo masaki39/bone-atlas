@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, perilunateDislocation, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -34,6 +34,12 @@ const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)]
 /** 舟状骨と月状骨 (左)。背側の靱帯が見えるように、手の甲の側から見る */
 const SL_FOCUS = ["sl_wire1_L", "radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", "sl_gap_lunate_L"];
 const slTorn: SceneSpec = { soft: none, fractures: scapholunateDissociation("L", { flexion: 20, extension: 15, gap: 3 }), jointLigaments: [{ kind: "scapholunate", side: "L", torn: true }] };
+
+/** 月状骨周囲脱臼 (左)。横から見て橈骨・月状骨・有頭骨の並びがわかるように、手前と奥の骨を透かす */
+const LUNATE_COLUMN = [...["scaphoid", "trapezium", "trapezoid", "triquetrum", "pisiform", "hamate", ...[1, 2, 4, 5].map((i) => `metacarpal${i}`)].map((b) => `${b}_L`), "ulna_L"];
+const LUNATE_HIDDEN = [...RIGHT_ARM, ...[1, 2, 3, 4, 5].map((i) => `finger${i}_L`)];
+const LUNATE_FOCUS = ["radial_styloid_L", "lunate_axis_prox_L", "sl_wire2_tip_L", "radial_dorsal_rim_L", "metacarpal5_base_L"];
+const perilunate: SceneSpec = { soft: none, fractures: perilunateDislocation("L", { back: 13, up: 3, tilt: 12 }), jointLigaments: [{ kind: "scapholunate", side: "L", torn: true }] };
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -468,6 +474,97 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number, thickness (1.2 mm) and direction of the wires and the size and position of the anchor", "The width and thickness of the ligament and the pattern of the suture", "The dorsal capsule and tendons are not drawn"],
+    },
+  },
+  {
+    id: "perilunate-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "月状骨周囲脱臼 (左)",
+    name_en: "Perilunate dislocation (left)",
+    summary: "月状骨は橈骨の下に残り、有頭骨とまわりの手根骨が手ごと背側へ外れる。左手首を外側から見た図で、並びがわかるように橈骨・月状骨・有頭骨・第3中手骨のほかは透かしてある。",
+    points: [
+      "手首が強く反る大きな力で起こる。手根骨のけがの 10% 未満で、約 25% が最初の診察で見逃される",
+      "靱帯は、舟状骨と月状骨の間、有頭骨と月状骨の間、月状骨と三角骨の間の順に切れていく (Mayfield 分類 I〜III)。最後に月状骨が掌側へ外れる (IV)",
+      "側面の X 線像で、橈骨・月状骨・有頭骨が一直線に並ぶかを確かめる。周囲脱臼では、有頭骨が月状骨のくぼみから背側へ外れている",
+      "約 3 分の 1 で正中神経が圧迫される。手のしびれを必ず調べる",
+      "舟状骨の骨折を伴うもの (経舟状骨型) が 61% を占めるという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: LUNATE_HIDDEN,
+    focus: LUNATE_FOCUS,
+    view: "left",
+    measures: [],
+    before: { soft: none, ghost: LUNATE_COLUMN },
+    after: { ...perilunate, jointLigaments: [], ghost: LUNATE_COLUMN },
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["手根骨が外れる量 (背側へ 13 mm、近位へ 3 mm) と、月状骨の傾き (掌側へ 12°)", "月状骨のほかの手根骨は、ひとかたまりで動かした。実際は舟状骨の傾きなども変わる", "靱帯・関節包・正中神経は描いていない。舟状骨などの骨折はない型"],
+    en: {
+      name: "Perilunate dislocation (left)",
+      summary: "The lunate stays under the radius while the capitate and the bones around it, with the hand, dislocate backwards. The left wrist is seen from the outer side. All but the radius, lunate, capitate and third metacarpal are drawn translucent to show the alignment.",
+      points: [
+        "Caused by a strong force that bends the wrist back. It makes up less than 10% of carpal injuries, and about 25% are missed at first",
+        "The ligaments fail in order: scaphoid to lunate, capitate to lunate, lunate to triquetrum (Mayfield stages I–III). Last, the lunate itself dislocates towards the palm (IV)",
+        "On the lateral radiograph the radius, lunate and capitate should lie in one line. Here the capitate has left the cup of the lunate and sits behind it",
+        "The median nerve is compressed in about one third, so numbness in the hand is always checked",
+        "One report found a fracture of the scaphoid (transscaphoid type) in 61%",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["The displacement (13 mm backwards, 3 mm proximally) and the tilt of the lunate (12° towards the palm)", "The other carpal bones move as one block. In reality the scaphoid also tilts", "Ligaments, capsule and median nerve are not drawn. This is the type without fractures"],
+    },
+  },
+  {
+    id: "perilunate-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "月状骨周囲脱臼の整復固定術 (左)",
+    name_en: "Perilunate dislocation: reduction and fixation (left)",
+    summary: "外れた手根骨を戻し、鋼線で月状骨のまわりを留めてから、背側の舟状月状骨靱帯をアンカーで縫い付ける。左手を手の甲の側から見た図。",
+    points: [
+      "まず早く整復して正中神経の圧迫をとる。整復だけでは並びが保てないので、手術で留める",
+      "背側から入って靱帯を直す。正中神経の症状が強いときや月状骨が掌側へ外れたときは、掌側からも入って手根管を開く",
+      "舟状骨と月状骨、三角骨と月状骨、舟状骨と有頭骨を鋼線で留める。抜くまで 6 週ほどとした報告がある",
+      "遅れるほど成績は悪い。早い治療、とくに 1 週以内の手術で機能がよいとされる",
+      "うまく戻しても、こわばりや関節症が残ることがある",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_ARM,
+    focus: SL_FOCUS,
+    view: "posterior",
+    measures: m("SLA-L", "SLG-L"),
+    before: perilunate,
+    after: {
+      soft: none,
+      ghost: ["scaphoid_L", "lunate_L", "capitate_L", "triquetrum_L"],
+      jointLigaments: [{ kind: "scapholunate", side: "L" }],
+      implants: [{ kind: "scapholunateWires", side: "L" }, { kind: "lunotriquetralWire", side: "L" }, { kind: "scapholunateAnchor", side: "L" }, { kind: "scapholunateSuture", side: "L" }],
+    },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 2) },
+    ],
+    stepLabels: ["手を引いて、有頭骨を月状骨のくぼみに戻す", "舟状骨と三角骨から、月状骨と有頭骨へ鋼線を通す", "舟状骨にアンカーを入れ、背側の靱帯を縫い付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "手根骨が外れる量と月状骨の傾き", "鋼線の本数・太さ (1.2 mm)・向きと、アンカーの位置", "月状三角骨靱帯・関節包・正中神経は描いていない"],
+    en: {
+      name: "Perilunate dislocation: reduction and fixation (left)",
+      summary: "The dislocated bones are put back, wires hold them around the lunate, and the dorsal scapholunate ligament is sewn down with an anchor. The left hand is seen from the back.",
+      points: [
+        "The dislocation is reduced early to relieve the median nerve. Reduction alone does not hold the alignment, so surgery follows",
+        "The ligaments are repaired from the back. With marked median nerve symptoms, or when the lunate has dislocated towards the palm, the carpal tunnel is also opened from the front",
+        "Wires hold scaphoid to lunate, triquetrum to lunate and scaphoid to capitate. One report removed them at 6 weeks",
+        "Delay worsens the result. Early treatment, above all surgery within a week, is linked to better function",
+        "Stiffness and arthritis can remain even after a good reduction",
+      ],
+      steps: ["Pull on the hand and bring the capitate back into the cup of the lunate", "Pass wires from the scaphoid and triquetrum into the lunate and capitate", "Place an anchor in the scaphoid and sew down the dorsal ligament"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The displacement of the carpal bones and the tilt of the lunate", "The number, thickness (1.2 mm) and direction of the wires and the position of the anchor", "The lunotriquetral ligament, capsule and median nerve are not drawn"],
     },
   },
 ];

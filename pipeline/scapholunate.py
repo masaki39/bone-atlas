@@ -15,6 +15,7 @@ LEVELS = {"upper": -50.5, "lower": -54.0}
 SCAPHOID_L, LUNATE_L = -11.0, -18.5
 ANCHOR = ((0.55, -0.2, 0.8), 7.0)
 WIRES = (((-6, -55.5, 7), (-23, -52.5, 9)), ((0, -57, 10), (-14, -61, 6)))  # 舟状骨の中の点と、先端 (月状骨, 有頭骨)
+LUNOTRIQUETRAL = ((-30, -60, 9), (-19, -52, 8))  # 三角骨の中の点と、月状骨の中の先端
 OUTSIDE = 9.0  # 舟状骨の外に出しておく長さ
 
 
@@ -63,11 +64,18 @@ def add_scapholunate(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
     v = np.array(ANCHOR[0]) @ frame / np.linalg.norm(ANCHOR[0])
     lm.add(f"sl_anchor_{side}", s, "Suture anchor, scaphoid", "舟状骨のアンカーの刺入点", e)
     lm.add(f"sl_anchor_tip_{side}", s, "Suture anchor, tip", "舟状骨のアンカーの先端", e + v * ANCHOR[1])
-    for i, (p, q) in enumerate(WIRES, 1):
-        p, q = at(*p), at(*q)
+
+    def outer(bone: trimesh.Trimesh, p: np.ndarray, q: np.ndarray) -> np.ndarray:
+        """q から p へ向かう線が骨を出て、さらに OUTSIDE だけ先の点"""
         w = (p - q) / np.linalg.norm(p - q)
-        hit = sc.ray.intersects_location([p + w * 60], [-w])[0]
-        out = hit[np.argmax(hit @ w)] + w * OUTSIDE
+        hit = bone.ray.intersects_location([p + w * 60], [-w])[0]
+        return hit[np.argmax(hit @ w)] + w * OUTSIDE
+
+    for i, (p, q) in enumerate(WIRES, 1):
         name = ("lunate", "月状骨") if i == 1 else ("capitate", "有頭骨")
-        lm.add(f"sl_wire{i}_{side}", s, f"Wire from scaphoid to {name[0]}, outer end", f"舟状骨から{name[1]}への鋼線の外の端", out)
-        lm.add(f"sl_wire{i}_tip_{side}", s, f"Wire from scaphoid to {name[0]}, tip", f"舟状骨から{name[1]}への鋼線の先端", q)
+        lm.add(f"sl_wire{i}_{side}", s, f"Wire from scaphoid to {name[0]}, outer end", f"舟状骨から{name[1]}への鋼線の外の端", outer(sc, at(*p), at(*q)))
+        lm.add(f"sl_wire{i}_tip_{side}", s, f"Wire from scaphoid to {name[0]}, tip", f"舟状骨から{name[1]}への鋼線の先端", at(*q))
+    p, q = LUNOTRIQUETRAL
+    t = f"triquetrum_{side}"
+    lm.add(f"lt_wire1_{side}", t, "Wire from triquetrum to lunate, outer end", "三角骨から月状骨への鋼線の外の端", outer(meshes[t], at(*p), at(*q)))
+    lm.add(f"lt_wire1_tip_{side}", t, "Wire from triquetrum to lunate, tip", "三角骨から月状骨への鋼線の先端", at(*q))
