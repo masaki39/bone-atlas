@@ -110,6 +110,7 @@
 - New scenarios `acetabular-posterior-wall-fracture` and `acetabular-posterior-wall-plating` (`posteriorWallFracture`), with the implants `posteriorWallLag` and `posteriorWallPlate`. A contoured plate twists with the bone where its landmarks carry the surface normal (`meta.nx`, `ny`, `nz`).
 - New scenarios `spinopelvic-dissociation` and `lumbopelvic-fixation` (`spinopelvicDissociation`). Sections take `plane: "sagittal"`.
 - Eleven diseases and injuries of the spinal canal are shown in a midsagittal section, as on MRI (cervical myelopathy, OPLL, epidural hematoma and abscess, burst fracture, discitis, thoracic herniation, lumbar stenosis). Tinted bones keep their tint on the cut face.
+- New scenarios `anterior-shoulder-dislocation` (with a Hill–Sachs lesion) and `latarjet`, the `latarjetScrews` implant, and the fracture frame `glenoid_L` / `glenoid_R`.
 
 ## 0.1.0
 

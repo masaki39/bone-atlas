@@ -51,6 +51,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
   if (center && atlas.landmarks.has(center)) {
     return { origin: atlas.landmark(center).position, left: [side === "R" ? -1 : 1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
   }
+  // 関節窩 (肩甲骨の骨折を書く座標系): l は関節窩の面の外向き、a は前縁の向き
+  if (name === "glenoid" && atlas.landmarks.has(`glenosphere_center_${side}`)) {
+    const [c, ball, peg] = ["glenoid_center", "glenosphere_center", "glenosphere_peg_tip"].map((x) => atlas.landmark(`${x}_${side}`).position);
+    const left = normalize(sub(ball, peg));
+    const up = normalize(sub([0, 1, 0], scale(left, left[1])));
+    return { origin: c, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
+  }
   if (name === "clavicle" && atlas.landmarks.has(`clavicle_mid_${side}`)) {
     const [med, lat, mid] = ["medial_end", "lateral_end", "mid"].map((x) => atlas.landmark(`clavicle_${x}_${side}`).position);
     const left = normalize(sub(lat, med));
@@ -344,6 +351,48 @@ export function shoulderArthropathy(side: Side, m: { rise?: number; cut?: boolea
     ? (RSA.center.map((c, i) => c - RSA.tray[i] - RSA_OPENING[i] * (RSA.radius + RSA.thickness)) as Local)
     : ([-0.2 * (m.rise ?? 0) + (m.aside ?? 0) * 0.9, (m.rise ?? 0) - (m.aside ?? 0) * 0.45, 0] as Local);
   return { bone: `humerus_${side}`, osteotomy: true, fragments: [...(m.cut ? [{ planes: RSA_CUT, removed: true, shift }] : []), { planes: [], shift }] };
+}
+
+// ------------------------------------------------------------ 肩関節の前方脱臼
+
+/** Hill–Sachs 損傷 (推定): 骨頭の後ろ外側のくさび形のへこみ。dir: 骨頭の中心からの向き、along: へこみの底の向き、floor: 中心から底まで (mm) */
+const HILL_SACHS = { dir: normalize([0.4, 0.27, -0.87]), along: [0.38, 0.87, 0.32] as Local, floor: 15.3 };
+const HILL_SACHS_CUT: CutPlane[] = [1, -1].map((k) => {
+  const n = normalize(add(HILL_SACHS.dir, scale(normalize(cross(HILL_SACHS.dir, HILL_SACHS.along)), k)));
+  return { n, k: HILL_SACHS.floor * dot(n, HILL_SACHS.dir) };
+});
+
+/** 前方脱臼の上腕骨。out: 1 で骨頭が関節窩の前・烏口突起の下へ外れ、腕が外転・外旋する (推定)。hillSachs: 骨頭のへこみを付ける */
+export function shoulderDislocation(side: Side, m: { out?: number; hillSachs?: boolean } = {}): FractureSpec {
+  const t = m.out ?? 0;
+  const move = { rotate: [0, 40 * t, 30 * t] as Local, shift: [-15 * t, -12.2 * t, 28.3 * t] as Local };
+  return { bone: `humerus_${side}`, fragments: [...(m.hillSachs ? [{ planes: HILL_SACHS_CUT, removed: true, ...move }] : []), { planes: [], ...move }] };
+}
+
+/** 関節窩の前縁の欠損 (前後径 26 mm の約 4 分の 1。推定) */
+const GLENOID_LOSS: CutPlane[] = [{ n: [0, 0, 1], k: 6 }, { n: [1, 0, 0], k: -14 }, { n: [0, -1, 0], k: -8.5 }];
+/** 烏口突起の先端 24 mm (推定)。骨切りの面は突起の軸に垂直 */
+const CORACOID: CutPlane[] = [{ n: [0.577, -0.084, 0.813], k: 11.9 }, { n: [0, 0, 1], k: 10 }, { n: [0, 1, 0], k: 5 }];
+/** 移した烏口突起の動き。pipeline/scapula.py の LATARJET と同じ */
+const GRAFT = { pivot: [5.7, 15.9, 27.9] as Local, rotate: [72, -35.4, -14] as Local, shift: [-12.2, -19.9, -23.4] as Local };
+/** 移したあとに欠損の面 (a = 6) より後ろへ入る部分を、平らに削る面。もとの位置の座標で書く */
+const GRAFT_BED: CutPlane = (() => {
+  // moveFragment の逆の順 (l → a → u) に、後ろ向きの法線を戻す
+  const [rl, ru, ra] = GRAFT.rotate.map((d) => (d * Math.PI) / 180);
+  const [u, a] = [-Math.sin(rl), -Math.cos(rl)];
+  const l = u * Math.sin(ra);
+  const n: Local = [l * Math.cos(ru) - a * Math.sin(ru), u * Math.cos(ra), a * Math.cos(ru) + l * Math.sin(ru)];
+  return { n, k: dot(n, GRAFT.pivot) + GRAFT.pivot[2] + GRAFT.shift[2] - 6 };
+})();
+
+/** 関節窩の前縁が欠けた肩甲骨と、烏口突起移行術 (Latarjet 法)。transfer: 烏口突起を欠損部へ移す */
+export function latarjetScapula(side: Side, m: { transfer?: boolean } = {}): FractureSpec {
+  return {
+    bone: `scapula_${side}`,
+    frame: `glenoid_${side}`,
+    osteotomy: true,
+    fragments: [{ planes: GLENOID_LOSS, removed: true }, ...(m.transfer ? [{ planes: [...CORACOID, GRAFT_BED], removed: true, ...GRAFT }] : []), { planes: CORACOID, ...(m.transfer ? GRAFT : { pivot: GRAFT.pivot }) }, { planes: [] }],
+  };
 }
 
 // ------------------------------------------------------------ 橈骨遠位部

@@ -1,4 +1,4 @@
-import { clavicleShaftFracture, proximalHumerusFracture, shoulderArthropathy } from "../fracture";
+import { clavicleShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -17,6 +17,12 @@ const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shor
 const JOINT: SceneSpec = { soft: none, heading: -28 };
 const JOINT_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberosity_L", "humeral_plate5_L"];
 const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5 })], overlays: ["acromiohumeralL"] };
+
+/** 側面から見ると重なる反対側の肩 */
+const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
+/** 関節窩を正面に見る (側面像で、体を回して関節窩を手前に向ける) */
+const EN_FACE_FOCUS = ["glenoid_superior_L", "glenoid_inferior_L", "acromion_inferior_L", "latarjet_screw1_L"];
+const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
 export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
@@ -192,6 +198,85 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The 36 mm sphere, the 145° humeral neck–shaft angle, and the shape, size and position of the baseplate and stem are chosen to fit this model", "The distance the humerus is held aside in the middle steps, chosen to show the glenoid", "Reaming of the glenoid, the rotator cuff and the deltoid are not drawn"],
+    },
+  },
+  {
+    id: "anterior-shoulder-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "肩関節の前方脱臼 (左、Hill–Sachs 損傷)",
+    name_en: "Anterior shoulder dislocation (left, with a Hill–Sachs lesion)",
+    summary: "骨頭が関節窩の前へ外れ、烏口突起の下に落ちる。骨頭の後ろ外側が関節窩の前縁に押しつけられ、へこむ (Hill–Sachs 損傷)。後ろから見ると、半透明にした肩甲骨を通してへこみが見える。",
+    points: [
+      "腕を外へ開いて外へひねった形で強い力がかかると起こる。肩の丸みが消え、腕は少し開いたまま動かせない",
+      "はじめての脱臼でも約 7 割に Hill–Sachs 損傷、約 6 割に関節唇の前下方の剥がれ (Bankart 損傷) がある。繰り返すとさらに増える (85% と 66%)",
+      "若いほど繰り返しやすい。若い運動選手の試験では、手術をしない群の 75% が再び不安定になり、早く手術をした群では 11% だった",
+      "整復の前後に、上腕の外側の感覚 (腋窩神経) と手の血流を確かめ、骨折がないか X 線で見る",
+    ],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, showResected: false, ghost: ["scapula_L"], fractures: [shoulderDislocation("L", { out: 1, hillSachs: true })] },
+    beforeLabel: "正常",
+    afterLabel: "前方脱臼",
+    assumptions: ["骨頭の位置 (前・内・下へ外れた烏口下脱臼) と腕の向き (外転 30°・外旋 40°) は図示のために決めた値", "へこみの位置と深さ (約 8 mm) は、脱臼した位置で関節窩の前縁が当たる所に合わせて決めた", "関節唇・関節包・腱板は描いていない"],
+    en: {
+      name: "Anterior shoulder dislocation (left, with a Hill–Sachs lesion)",
+      summary: "The humeral head comes out in front of the glenoid and drops below the coracoid. The back outer part of the head is pressed against the front rim of the glenoid and is dented (Hill–Sachs lesion). Seen from behind, the dent shows through the translucent scapula.",
+      points: [
+        "It happens when force is applied with the arm out to the side and rotated outwards. The shoulder loses its round shape, and the arm is held slightly away from the body",
+        "Even after a first dislocation, about 70% have a Hill–Sachs lesion and about 60% a torn anteroinferior labrum (Bankart lesion). Both increase with recurrence (85% and 66%)",
+        "The younger the patient, the more likely it is to recur. In a trial of young athletes, 75% became unstable again without surgery and 11% after early surgery",
+        "Before and after reduction, check sensation over the outer upper arm (axillary nerve) and circulation in the hand, and look for fractures on radiographs",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["The position of the head (subcoracoid: forward, medial and down) and of the arm (30° abduction, 40° external rotation) are chosen for illustration", "The site and depth of the dent (about 8 mm) are set to where the front rim of the glenoid meets the head in the dislocated position", "The labrum, capsule and rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "latarjet",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "烏口突起移行術 (Latarjet 法、左)",
+    name_en: "Latarjet procedure (coracoid transfer, left)",
+    summary: "脱臼を繰り返して関節窩の前縁が欠けた肩に、烏口突起の先を切って移し、2 本のスクリューで留める。関節窩を外側から見た図で、上腕骨は外してある。",
+    points: [
+      "関節窩の前縁が大きく欠けていると、関節唇を縫うだけでは再び外れやすい。欠損の目安は 13.5% から 25% まで報告によって違う",
+      "骨で関節窩を広げるのに加えて、烏口突起に付いたままの腱が、腕を開いたときに骨頭を前から支える (スリング効果)",
+      "骨片は関節窩の面と同じ高さに置く。外へ出ると関節症の、内側に寄りすぎると再脱臼の原因になる",
+      "手術のあとの再発は 1 割より少ないとする報告が多い。骨片の癒合不全や吸収、スクリューの問題、神経の損傷に注意する",
+    ],
+    groups: GROUPS,
+    focus: EN_FACE_FOCUS,
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: { ...enFace, fractures: [latarjetScapula("L")] },
+    after: { ...enFace, fractures: [latarjetScapula("L", { transfer: true })], implants: [{ kind: "latarjetScrews", side: "L" }] },
+    steps: (_, after) => [{ ...after, implants: [] }],
+    stepLabels: ["烏口突起の先を切り、関節窩の前縁へ移す", "2 本のスクリューで留める"],
+    beforeLabel: "前縁の欠損",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "欠損の大きさ (関節窩の前後径の約 4 分の 1)、切る烏口突起の長さ (24 mm)、移した骨片の位置と、関節窩に当たる面を平らに削る量は図示のために決めた値", "スクリュー (直径 4 mm) の位置と向き (関節面から 10° 内側) は、このモデルの骨に合わせて決めた", "烏口突起に付く腱と靱帯、肩甲下筋、関節包は描いていない"],
+    en: {
+      name: "Latarjet procedure (coracoid transfer, left)",
+      summary: "When repeated dislocation has worn away the front rim of the glenoid, the end of the coracoid is cut off, moved there and held with two screws. The glenoid is seen from the side, with the humerus removed.",
+      points: [
+        "When much of the front rim is missing, repairing the labrum alone often fails. The threshold differs between reports, from 13.5% to 25%",
+        "Besides widening the glenoid with bone, the tendons still attached to the coracoid support the head from the front when the arm is raised to the side (sling effect)",
+        "The graft must be flush with the glenoid surface. Too far out leads to arthritis, too far in to another dislocation",
+        "Most reports give a recurrence rate below 10%. Watch for non-union or resorption of the graft, screw problems and nerve injury",
+      ],
+      steps: ["Cut the end of the coracoid and move it to the front rim of the glenoid", "Fix it with two screws"],
+      beforeLabel: "Front rim missing",
+      afterLabel: "After transfer",
+      assumptions: [STEP_ASSUMPTION_EN, "The size of the defect (about a quarter of the front-to-back width of the glenoid), the length of coracoid cut (24 mm), the position of the graft and how much of its underside is flattened are chosen for illustration", "The position and direction of the 4 mm screws (10° medial to the joint surface) are fitted to this model", "The tendons and ligaments of the coracoid, the subscapularis and the capsule are not drawn"],
     },
   },
 ];

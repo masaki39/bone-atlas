@@ -12,6 +12,8 @@ from femur import _exit
 
 GLENOSPHERE = 18.0  # 球の半径。packages/core/src/fracture.ts の RSA と同じ (推定)
 OVERHANG = 3.5  # 球が関節窩の下縁より下に出る量 (推定)
+# 烏口突起移行術 (推定)。関節窩の座標 (外向き・上・前 mm) で、切る面・回す中心・回転 (l, u, a 度)・動き。packages/core/src/fracture.ts の GRAFT と同じ
+LATARJET = (((0.577, -0.084, 0.813), 11.9), (5.7, 15.9, 27.9), (72, -35.4, -14), (-12.2, -19.9, -23.4))
 SCREW = (8.0, 15.0, 30.0)  # ベースプレートのスクリュー: 中心からの距離、開く角度 (度)、最大の長さ (推定)
 
 
@@ -56,3 +58,28 @@ def add_scapula(lm, mesh: trimesh.Trimesh, side: str) -> None:
         e = _exit(mesh, o - n * 3, w)
         add(f"baseplate_screw_{name}", f"Baseplate screw, {en}", f"ベースプレートのスクリュー ({ja})", o)
         add(f"baseplate_screw_{name}_tip", f"Baseplate screw tip, {en}", f"ベースプレートのスクリューの先端 ({ja})", o + w * min(longest, float((e - o) @ w)))
+    add_latarjet(add, mesh, c + g, np.c_[n, u, np.cross(n, u) * k])
+
+
+def add_latarjet(add, mesh: trimesh.Trimesh, g: np.ndarray, axes: np.ndarray) -> None:
+    """移した烏口突起の前面から、関節窩の面とほぼ平行に、うしろの皮質まで通す 2 本のスクリュー"""
+    (normal, k), pivot, (rl, ru, ra), shift = LATARJET
+    q = (mesh.vertices - g) @ axes
+    on = (q @ np.array(normal) > k) & (q[:, 2] > 10) & (q[:, 1] > 5)
+    x, y, z = (q - pivot).T
+    rl, ru, ra = np.radians((rl, ru, ra))
+    x, z = x * np.cos(ru) + z * np.sin(ru), z * np.cos(ru) - x * np.sin(ru)
+    x, y = x * np.cos(ra) - y * np.sin(ra), x * np.sin(ra) + y * np.cos(ra)
+    y, z = y * np.cos(rl) - z * np.sin(rl), y * np.sin(rl) + z * np.cos(rl)
+    moved = np.c_[x, y, z] + pivot + shift
+    graft = trimesh.Trimesh(moved @ axes.T + g, mesh.faces[on[mesh.faces].all(1)], process=False)
+    # 先端ほど内側へ 10 度向けて、関節面から離す
+    d = axes @ np.array([-np.sin(np.radians(10)), 0, -np.cos(np.radians(10))])
+    for i, h in enumerate((-1.0, -10.0), 1):
+        o = g + axes @ np.array([-8.5, h, 11.0])
+        far = o - d * 40
+        front = far + d * float(((graft.ray.intersects_location([far], [d])[0] - far) @ d).min() + 1.5)  # 頭を骨に少し沈める
+        inside = g + axes @ np.array([-10.0, h, 2.0])
+        inside = o + d * ((inside - o) @ d)
+        add(f"latarjet_screw{i}", f"Latarjet screw {i}, head", f"烏口突起移行術のスクリュー {i} の頭", front)
+        add(f"latarjet_screw{i}_tip", f"Latarjet screw {i}, tip", f"烏口突起移行術のスクリュー {i} の先端", _exit(mesh, inside, d) + d)

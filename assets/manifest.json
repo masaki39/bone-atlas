@@ -5391,6 +5391,54 @@
       "method": "auto"
     },
     {
+      "id": "latarjet_screw1_R",
+      "bone": "scapula_R",
+      "name_en": "Latarjet screw 1, head",
+      "name_ja": "烏口突起移行術のスクリュー 1 の頭",
+      "position": [
+        -130.77,
+        494.58,
+        -6.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw1_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Latarjet screw 1, tip",
+      "name_ja": "烏口突起移行術のスクリュー 1 の先端",
+      "position": [
+        -137.72,
+        493.55,
+        -27.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw2_R",
+      "bone": "scapula_R",
+      "name_en": "Latarjet screw 2, head",
+      "name_ja": "烏口突起移行術のスクリュー 2 の頭",
+      "position": [
+        -133.76,
+        485.79,
+        -7.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw2_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Latarjet screw 2, tip",
+      "name_ja": "烏口突起移行術のスクリュー 2 の先端",
+      "position": [
+        -140.44,
+        484.8,
+        -27.93
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -9502,6 +9550,54 @@
         128.86,
         479.2,
         -20.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw1_L",
+      "bone": "scapula_L",
+      "name_en": "Latarjet screw 1, head",
+      "name_ja": "烏口突起移行術のスクリュー 1 の頭",
+      "position": [
+        130.61,
+        494.56,
+        -6.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw1_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Latarjet screw 1, tip",
+      "name_ja": "烏口突起移行術のスクリュー 1 の先端",
+      "position": [
+        137.55,
+        493.52,
+        -27.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw2_L",
+      "bone": "scapula_L",
+      "name_en": "Latarjet screw 2, head",
+      "name_ja": "烏口突起移行術のスクリュー 2 の頭",
+      "position": [
+        133.62,
+        485.76,
+        -7.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "latarjet_screw2_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Latarjet screw 2, tip",
+      "name_ja": "烏口突起移行術のスクリュー 2 の先端",
+      "position": [
+        140.3,
+        484.76,
+        -27.96
       ],
       "method": "auto"
     },
