@@ -31,7 +31,7 @@
 - New scenarios `fragility-h-fracture` and `double-transsacral-fixation`, with `fragilityHFracture()` and `transsacralScrew` at `level: "S2"`.
 - New scenarios `both-column-acetabular-fracture` and `both-column-fixation`, with `bothColumnFracture()` and the implants `brimPlate` and `columnScrews`.
 - C1 lateral mass screws aim 25° cranially instead of 32° and are about 19 mm long in bone, closer to published values.
-- The key points of 29 early scenarios are full sentences with sourced figures. Scheuermann disease no longer says it is more common in boys.
+- The key points of 36 early scenarios are full sentences with sourced figures. Scheuermann disease no longer says it is more common in boys.
 - Cervical OPLL: it is the continuous and mixed types that tend to grow after surgery, not the segmental type. Each type has its own key points.
 - New scenarios `fragility-pelvic-fracture` and `transsacral-screw-fixation`, with `fragilityPelvicFracture()`, the implant `transsacralScrew` and the landmarks `transsacral_screw_L` / `_R`.
 - New scenarios `sacral-fracture` and `iliosacral-screw-fixation`, with `pelvicRingInjury()`, the implants `iliosacralScrew` and `symphysealPlate`, and their landmarks.
@@ -111,6 +111,7 @@
 - New scenarios `spinopelvic-dissociation` and `lumbopelvic-fixation` (`spinopelvicDissociation`). Sections take `plane: "sagittal"`.
 - Eleven diseases and injuries of the spinal canal are shown in a midsagittal section, as on MRI (cervical myelopathy, OPLL, epidural hematoma and abscess, burst fracture, discitis, thoracic herniation, lumbar stenosis). Tinted bones keep their tint on the cut face.
 - New scenarios `anterior-shoulder-dislocation` (with a Hill–Sachs lesion) and `latarjet`, the `latarjetScrews` implant, and the fracture frame `glenoid_L` / `glenoid_R`.
+- French-door laminoplasty no longer claims less bleeding than the open-door method; comparisons found no difference.
 
 ## 0.1.0
 
