@@ -105,6 +105,9 @@ export const LAMINOTOMY = { keep: 5, isthmus: 14.5, medial: 3, flare: 0.45 };
 /** 棘突起縦割で棘突起を椎弓から離す位置: 脊柱管の後壁からの深さと、正中からの幅 (mm)。この骨の L4 の椎弓の厚みに合わせた推定 */
 export const SPINOUS_BASE = { depth: 8, half: 8 };
 
+/** 片側進入両側除圧 (laminotomy の overTheTop) で反対側の椎弓の内側を削る量: 正中での深さ・外側の限界 (mm) と、外へ 1 mm につき前へ寄る量 (椎弓の内面の傾き)。推定 */
+export const OVER_THE_TOP = { depth: 5, lateral: 13, slope: 0.55 };
+
 /** Ponte 骨切りの V 字: 上位椎の縁 (下終板から下へ)・下位椎の縁 (上終板から下へ) の正中での高さ (椎体高に対する割合) と、外へ 1 mm につき上がる量。推定 (見て合わせた形) */
 export const PONTE = { lower: 0.1, upper: 0.1, slope: 0.5 };
 
@@ -332,6 +335,22 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
         const lateral = window(LAMINOTOMY.medial, lateralLimit, level(0.33, 0.2), 0.45).filter((p) => p.n[0] * s >= 0).map(flare);
         const mirrored = lateral.filter((p) => p.n[0] !== 0).map((p): CutPlane => ({ n: [-p.n[0], p.n[1], p.n[2]], k: p.k }));
         return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - SPINOUS_BASE.depth - 0.3) }, ...lateral, ...mirrored]);
+      }
+      if (cut.overTheTop) {
+        // 進入側は全層の窓。正中から反対側は、棘突起の付け根をくぐって椎弓の内側 (脊柱管側) だけを削り、後面は残す
+        const { slope, depth, lateral } = OVER_THE_TOP;
+        const near = window(LAMINOTOMY.medial, lateralLimit, level(0.33, 0.2), 0.45).filter((p) => p.n[0] * s > 0 || p.n[0] === 0).map(flare);
+        return {
+          plane: { n: [s, 0, 0], k: LAMINOTOMY.medial },
+          below: region([
+            // 椎弓の内面は外へ行くほど前にあるので、前後の面とも外へ slope だけ前へ傾ける
+            { n: [s * slope, 0, 1], k: f.aCanalPost + 3 },
+            { n: [-s * slope, 0, -1], k: -(f.aCanalPost - depth) },
+            level(0.33, 0.2).plane,
+            { n: [-s, 0, 0], k: lateral },
+          ]),
+          above: region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...near]),
+        };
       }
       return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(LAMINOTOMY.medial, lateralLimit, level(0.33, 0.2), 0.45).map(flare)]);
     case "facetectomy":

@@ -227,6 +227,15 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The opening of the spinous process (11 mm and 12° per side), the depth at which it is detached, the height of the window and the flare (0.45 mm per mm of depth) were chosen for illustration"],
     ["Split the spinous process and open it to both sides", "Remove the laminar edges and the ligamentum flavum", "Suture the spinous process back"],
   ),
+  ulbd: t(
+    "Unilateral laminotomy for bilateral decompression (ULBD, left L4/5)",
+    "Working from the left only, the lamina is drilled, then the base of the spinous process is undercut to remove the inner part of the opposite lamina and the ligamentum flavum on both sides. Done with a microscope, a tubular retractor or endoscopes (such as UBE).",
+    ["Paraspinal muscle is detached on one side only; the spinous process and the back of the opposite lamina stay", "On the far side only the inner bone is drilled, out to the lateral recess", "Take care not to remove too much of the facet on the side of approach"],
+    "Stenosis",
+    "Decompressed on both sides",
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Depth (5 mm at the midline) and width (13 mm from the midline) of the undercut on the far side, and the shape of the near window"],
+    ["Drill the edge of the left lamina", "Undercut the spinous process and drill the inner side of the opposite lamina", "Remove the ligamentum flavum on both sides"],
+  ),
   "lumbar-laminectomy": t(
     "Lumbar laminectomy (L3–L4)",
     "The central laminae and the spinous processes are removed to decompress the dural sac.",

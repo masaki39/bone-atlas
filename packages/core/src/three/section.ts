@@ -43,7 +43,7 @@ export class SectionCaps {
     this.group.matrixWorldNeedsUpdate = true;
   }
 
-  /** sources: 切るメッシュ。solid: 半透明でも切り口を不透明に張るもの (椎間板・ヘルニア) */
+  /** sources: 切るメッシュ。solid: 半透明でも切り口を不透明に張るもの (椎間板・ヘルニア・黄色靱帯) */
   update(sources: THREE.Mesh[], solid: Set<THREE.Mesh> = new Set()): void {
     if (!this.plane) return;
     const toPlane = this.plane.clone().invert();
@@ -69,7 +69,7 @@ export class SectionCaps {
       if (key === cap.key) continue;
       cap.key = key;
       const tris = fillSection(sliceAtHeight(src.geometry, toPlane.clone().multiply(src.matrixWorld), 0), [0, 1, 0]);
-      // 切る平面にちょうど乗ると消えるので、わずかに下げる。椎間板・ヘルニアは骨にめり込んだ所で骨の切り口を優先させる
+      // 切る平面にちょうど乗ると消えるので、わずかに下げる。椎間板などは骨にめり込んだ所で骨の切り口を優先させる
       const drop = solid.has(src) ? 0.05 : 0.005;
       for (let i = 1; i < tris.length; i += 3) tris[i] -= drop;
       cap.mesh.geometry.dispose();

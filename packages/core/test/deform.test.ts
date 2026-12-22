@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fromLocal, toLocal, vertebraFrame, type VertebraFrame } from "../src/anatomy";
-import { LAMINOTOMY, classifyPoint, cutTree, GROOVE, laminaHinge, laminoplastyHinges, TUBE, PARS_GAP, type PieceLabel } from "../src/deform";
+import { LAMINOTOMY, OVER_THE_TOP, classifyPoint, cutTree, GROOVE, laminaHinge, laminoplastyHinges, TUBE, PARS_GAP, type PieceLabel } from "../src/deform";
 import type { CutSpec } from "../src/scene";
 import { cutSolid, cutSolidAll, fillSection, sliceAtHeight } from "../src/three/solid";
 import * as THREE from "three";
@@ -267,6 +267,19 @@ describe("open-door laminoplasty and lateral corpectomy", () => {
       const at = (x: number) => classifyPoint(cut, f, fromLocal(f, [x, 0, a - 2]));
       for (const s of [1, -1]) expect([at(s * (l - 1)), at(s * (l + 1))], bone).toEqual(["removed", "keep"]);
     }
+  });
+
+  it("over the top: the far lamina is thinned from inside and keeps its back", () => {
+    const f = vertebraFrame(atlas, "L4")!;
+    const at = (l: number, a: number, overTheTop = true) => classifyPoint({ bone: "L4", kind: "laminotomy", side: "L", part: "inferior", overTheTop }, f, fromLocal(f, [l, f.uInf + 5, a]));
+    const { slope } = OVER_THE_TOP;
+    // 右 (反対側) の内側だけ
+    expect(at(-8, f.aCanalPost - 2 + slope * 8)).toBe("removed");
+    expect(at(-8, f.aCanalPost - 7 + slope * 8)).toBe("keep");
+    expect(at(-8, f.aCanalPost - 2 + slope * 8, false)).toBe("keep");
+    // 棘突起は残り、左 (進入側) は全層
+    expect(at(0, f.aCanalPost - 8)).toBe("keep");
+    expect(at(8, f.aCanalPost - 7)).toBe("removed");
   });
 
   it("a corpectomy from the left keeps the anterior shell and the right wall", () => {

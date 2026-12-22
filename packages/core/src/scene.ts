@@ -61,6 +61,8 @@ export interface CutSpec {
   diameter?: number;
   /** laminotomy: 棘突起の付け根を残さず、左右をつないだ 1 つの窓にする (棘突起縦割のあと。side は要らない) */
   midline?: boolean;
+  /** laminotomy: 片側 (side) から入り、棘突起の付け根をくぐって反対側の椎弓の内側も削る (片側進入両側除圧) */
+  overTheTop?: boolean;
   /** pso の矯正角・chance の開大角・椎弓形成の開大角・spinousSplit で外へ倒す角・dens の屈曲 (+) / 伸展 (−) (度) */
   angle?: number;
   /** dens: 歯突起の前方 (+) / 後方 (−) への転位、jefferson: 片側の外側塊の外方への転位、spinousSplit: 片側の棘突起を外へよける距離 (mm) */

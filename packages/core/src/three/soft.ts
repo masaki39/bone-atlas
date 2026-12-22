@@ -676,9 +676,9 @@ export class SoftTissue {
     return this.roots?.labels ?? [];
   }
 
-  /** 水平断で、半透明でも切り口を不透明に張るもの (椎間板・ヘルニア)。 */
+  /** 水平断で、半透明でも切り口を不透明に張るもの (椎間板・ヘルニア・黄色靱帯)。 */
   get solidSectionMeshes(): THREE.Mesh[] {
-    return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia)-/.test(o.name));
+    return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia|flavum|oyl)-/.test(o.name));
   }
 
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */

@@ -106,6 +106,10 @@ const LSS: SceneSpec = {
 const splitSpinous = (bone: string, mm: number, angle = 0): CutSpec[] => [{ bone, kind: "spinousSplit", displacement: mm, angle }];
 const midlineLaminotomy = (bone: string, part: CutSpec["part"]): CutSpec[] => [{ bone, kind: "laminotomy", part, midline: true }];
 
+/** 片側進入両側除圧の切除。contralateral = false なら進入側 (左) の窓だけ */
+const overTheTop = (upper: string, lower: string, contralateral: boolean): CutSpec[] =>
+  ([[upper, "inferior"], [lower, "superior"]] as const).map(([bone, part]) => ({ bone, kind: "laminotomy", side: "L", part, ...(contralateral && { overTheTop: true }) }));
+
 const LSS_ROOTS = withRoots(LSS, ["L4", "L5"], [{ root: "L4", by: "recess" }, { root: "L5", by: "recess" }]);
 
 const CDH_C56: SceneSpec = {
@@ -657,6 +661,34 @@ const DEFS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "棘突起を開く距離 (片側 11 mm・12°) と切り離す深さ、窓の高さ・奥への広がり (1 mm につき 0.45 mm) は図示のための値"],
     beforeLabel: "狭窄",
     afterLabel: "開窓後",
+  },
+  {
+    id: "ulbd",
+    category: "surgery",
+    region: "lumbar",
+    name_ja: "片側進入両側除圧術 (ULBD, L4/5 左)",
+    name_en: "Unilateral laminotomy for bilateral decompression L4/5",
+    summary: "左だけから入って椎弓を削り、棘突起の付け根をくぐって反対側の椎弓の内側と黄色靱帯も切除する。顕微鏡・円筒レトラクター・内視鏡 (UBE など) で行う。",
+    points: ["傍脊柱筋を剥がすのは片側だけで、棘突起と反対側の椎弓の後面が残る", "反対側は骨の内側だけを削り、外側陥凹まで届かせる", "進入側は椎間関節を削りすぎないように注意する"],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L4"],
+    view: "superior",
+    // L4 椎弓の下部で切ると、両側の削り方の違いが見える
+    section: { landmark: "L4_inf_post", offset: 5, fill: true },
+    measures: [L.slip("L4")],
+    before: LSS_ROOTS,
+    after: {
+      pose: LSS.pose,
+      // 除圧するのは L4/5 だけ (棘突起縦割式の開窓術と同じ)
+      soft: { roots: nerveRoots(["L4", "L5"], [{ root: "L4", by: "recess" }]), degenerated: ["L3", "L4"], flavum: LSS.soft!.flavum!.filter((f) => f.joint === "L3"), cordCompression: { L3: LSS.soft!.cordCompression!.L3 } },
+      cuts: overTheTop("L4", "L5", true),
+    },
+    steps: (before, after) => [{ ...before, cuts: overTheTop("L4", "L5", false) }, { ...before, cuts: after.cuts }],
+    stepLabels: ["左の椎弓の縁を削る", "棘突起の付け根をくぐり、反対側の椎弓の内側を削る", "両側の黄色靱帯を切除して除圧"],
+    beforeLabel: "狭窄",
+    afterLabel: "両側除圧後",
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "反対側を削る深さ (正中で 5 mm) と幅 (正中から 13 mm)、進入側の窓の形"],
   },
   {
     id: "lumbar-laminectomy",

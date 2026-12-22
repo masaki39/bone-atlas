@@ -8,7 +8,8 @@
 - Screw landmarks are searched so that the shaft stays inside the bone (`meta.clearance` holds the smallest distance from the axis to the surface). Screws are drawn thinner where the pedicle is narrow. The S2AI entry lies between the S1 and S2 foramina, the iliac screw entry at the most prominent part of the ilium.
 - `fusion(..., { pelvis })` takes `"iliac"` or `"S2AI"`; the long fusions use iliac screws.
 - `tubular` cut: MED removes only the bone in line with the tube. `laminectomy` with `part: "inferior"` leaves the cranial lamina (PLIF). `facetectomy` with `part: "superior"` removes only the tip of the superior articular process, and spares the transverse process and the screw entry (TLIF).
-- New scenarios: cauda equina syndrome (large central L4/5 herniation, axial cut) and lumbar spondylolysis (L5). Axial cuts now close the cut face of herniations.
+- New scenario `ulbd` (unilateral laminotomy for bilateral decompression) with the `overTheTop` option of `laminotomy`.
+- New scenarios: cauda equina syndrome (large central L4/5 herniation, axial cut) and lumbar spondylolysis (L5). Axial cuts now close the cut face of herniations and the ligamentum flavum.
 - Lumbar laminectomy, MED, FESS, posterior cervical foraminotomy and odontoid screw fixation are shown step by step. Laminoplasty too; the open-door type is cut where the lamina meets the lateral mass (it was cut through the middle of the lamina) and hinges on a groove on the other side. `corpectomy` with `side` works from that side and keeps a thin anterior shell and the far wall.
 - Cervical `laminectomy` stops where the lamina meets the lateral mass instead of cutting about 3 mm into it, and no longer leaves lamina stumps beside the canal.
 - `ponte` cuts are V-shaped (lowest in the midline) and take the superior articular processes of the lower vertebra (`part: "superior"`). `corpectomy` accepts `halfWidth`; ACCF keeps the side walls of the body.
