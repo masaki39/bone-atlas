@@ -53,4 +53,30 @@ describe("landmark corrections", () => {
     expect(Math.abs((atlas.point("C2_inf_L")[0] + atlas.point("C2_inf_R")[0]) / 2 - c[0])).toBeLessThan(1.5);
     for (const s of ["L", "R"]) expect(distanceToSurface(geometry("C2"), atlas.point(`C2_inf_${s}`))).toBeLessThan(1);
   });
+
+  it("C2 pedicle screws aim medially and cranially, without crossing the midline", () => {
+    // 自動推定は壊れた C2 座標系で作られ、反対側へ 64° 内側に向いて正中を越えていた
+    const f = vertebraFrame(atlas, "C2")!;
+    const c = atlas.point("C2_body_center");
+    const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    for (const [s, sgn] of [["L", 1], ["R", -1]] as const) {
+      const e = atlas.point(`C2_screw_entry_${s}`);
+      const t = atlas.point(`C2_screw_tip_${s}`);
+      const d = [t[0] - e[0], t[1] - e[1], t[2] - e[2]];
+      const len = Math.hypot(d[0], d[1], d[2]);
+      const medial = (Math.atan2(-dot(d, f.left) * sgn, dot(d, f.ant)) * 180) / Math.PI;
+      const cranial = (Math.asin(dot(d, f.up) / len) * 180) / Math.PI;
+      // 一般的な C2 椎弓根スクリュー: 内側 15–30°、頭側 20–30°、長さ 22–28 mm
+      expect(medial, s).toBeGreaterThan(15);
+      expect(medial, s).toBeLessThan(35);
+      expect(cranial, s).toBeGreaterThan(15);
+      expect(cranial, s).toBeLessThan(35);
+      expect(len, s).toBeGreaterThan(20);
+      expect(len, s).toBeLessThan(30);
+      // 先端は同じ側にとどまる
+      expect((t[0] - c[0]) * sgn, s).toBeGreaterThan(3);
+      // 先端は骨の中 (表面から 1 mm 以上)
+      expect(distanceToSurface(geometry("C2"), t), s).toBeGreaterThan(1);
+    }
+  });
 });
