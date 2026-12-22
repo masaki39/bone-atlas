@@ -352,6 +352,8 @@ export class Implants {
   private readonly locale: "en" | "ja";
   /** アキレス腱が切れている側。縫合糸はそれぞれの断端に掛かっただけの形にする */
   private readonly tornTendons: ReadonlySet<Side>;
+  /** 上腕二頭筋の遠位腱をボタンで留めた側。腱の端を橈骨の孔の中まで描く */
+  private readonly dockedBiceps: ReadonlySet<Side>;
   /** 術野の外から入ってくる部品 (`enter`)。dir は親の座標での引き出す向きと距離 */
   private readonly moving: { object: THREE.Object3D; base: THREE.Vector3; out: THREE.Vector3 }[] = [];
 
@@ -364,6 +366,7 @@ export class Implants {
   constructor(ctx: SceneContext, specs: HeldSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<HeldSpec> = new Set()) {
     this.locale = locale;
     this.tornTendons = new Set(specs.flatMap((s) => (s.kind === "achilles" && s.torn ? [s.side] : [])));
+    this.dockedBiceps = new Set(specs.flatMap((s) => (s.kind === "bicepsButton" ? [s.side] : [])));
     this.group.name = "implants";
     const track = (s: HeldSpec, build: () => void) => {
       const [a, g] = [this.attached.length, this.group.children.length];
@@ -434,6 +437,9 @@ export class Implants {
       case "quadricepsSuture":
       case "patellarTunnels":
       case "patellarSuture":
+      case "distalBiceps":
+      case "bicepsTunnel":
+      case "bicepsButton":
       case "elbowUcl":
       case "uclTunnels":
       case "uclGraft":
@@ -643,6 +649,11 @@ export class Implants {
         return this.addPatellarSuture(ctx, spec.side, "patellar");
       case "quadricepsSuture":
         return this.addPatellarSuture(ctx, spec.side, "quadriceps");
+      case "distalBiceps":
+        return this.addDistalBiceps(ctx, spec.side, !!spec.torn, this.dockedBiceps.has(spec.side));
+      case "bicepsTunnel":
+      case "bicepsButton":
+        return this.addBicepsFixation(ctx, spec.side, spec.kind === "bicepsButton");
       case "elbowUcl":
         return this.addSheetLigament(ctx, "elbow_ucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.1, 0.3] : null);
       case "uclTunnels":
@@ -1448,6 +1459,56 @@ export class Implants {
     }
     this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), above);
     this.attach(ctx, `tibia_${side}`, tendon[4].p.toArray(), below);
+  }
+
+  /** 上腕二頭筋の筋腹と遠位の腱。torn: 橈骨粗面から剥がれ、筋腹が 45 mm 縮んで太くなる (推定)。docked: 端を橈骨の孔に引き込んだ状態 */
+  private addDistalBiceps(ctx: SceneContext, side: Side, torn: boolean, docked: boolean): void {
+    const path = this.bellyPath(ctx, "biceps", 10, side);
+    if (!path.length) return;
+    const across = new THREE.Vector3(1, 0, 0);
+    const mesh = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => new THREE.Mesh(bellyTube(q, across, end, grow, 400), material);
+    const g = new THREE.Group();
+    g.name = `biceps-${side}`;
+    let line = path;
+    if (torn) {
+      const [top, bottom] = [path[0].p.y, path[4].p.y];
+      // 腱は長さを保って上がり、筋腹だけが縮む
+      const free = [...path.slice(0, 8), { ...path[7], p: path[7].p.clone().add(new THREE.Vector3(0, -14, 0)) }];
+      line = free.map((q, i) => {
+        const t = Math.min(1, (top - q.p.y) / (top - bottom));
+        const swell = i > 0 && i < 4 ? 1.12 : 1;
+        return { p: q.p.clone().add(new THREE.Vector3(0, 45 * t, 0)), w: q.w * swell, h: q.h * swell };
+      });
+    } else if (docked && ctx.atlas.landmarks.has(`biceps_tunnel_${side}`)) {
+      const [a, b] = [`biceps_tunnel_${side}`, `biceps_tunnel_tip_${side}`].map((id) => v3(ctx.local(id)));
+      line = [...path.slice(0, 8), { p: a, w: 2.6, h: 2.2 }, { p: a.clone().lerp(b, 0.6), w: 2.6, h: 2.2 }];
+    }
+    g.add(mesh(line.slice(0, 5), this.materials.muscle, [25, 20]), mesh(line.slice(3), this.materials.tendon, [45, torn ? 4 : 2], 0.97));
+    if (torn) this.addFrays(g, line[line.length - 1], -1);
+    const [bone, at] = torn ? [`humerus_${side}`, path[2]] : [`radius_${side}`, path[8]];
+    this.attach(ctx, bone, at.p.toArray(), g);
+  }
+
+  /** 橈骨粗面の太い孔と反対側の皮質の細い孔。button なら、反対側に掛けたボタンと、腱につなぐ糸 (太さは推定) */
+  private addBicepsFixation(ctx: SceneContext, side: Side, button: boolean): void {
+    if (!ctx.atlas.landmarks.has(`biceps_tunnel_${side}`)) return;
+    const [a, b] = [`biceps_tunnel_${side}`, `biceps_tunnel_tip_${side}`].map((id) => v3(ctx.local(id)));
+    const d = b.clone().sub(a).normalize();
+    const g = new THREE.Group();
+    g.name = `biceps-${button ? "button" : "tunnel"}-${side}`;
+    if (button) {
+      // ボタンは橈骨の長軸に沿わせて、反対側の皮質に掛ける
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(4, 12, 1.5), this.materials.ti);
+      const y = new THREE.Vector3(0, 1, 0).addScaledVector(d, -d.y).normalize();
+      plate.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(y.clone().cross(d), y, d));
+      plate.position.copy(b).addScaledVector(d, 0.8);
+      g.add(plate);
+      for (const s of [-1, 1]) g.add(cylinderBetween(a.clone().lerp(b, 0.5).addScaledVector(y, s * 0.8), b.clone().addScaledVector(d, 1.7).addScaledVector(y, s * 1.4), 0.45, this.materials.polyethylene));
+    } else {
+      g.add(cylinderBetween(a.clone().addScaledVector(d, -0.5), a.clone().lerp(b, 0.7), 3.5, this.materials.tube));
+      g.add(cylinderBetween(a.clone().lerp(b, 0.7), b, 1.6, this.materials.tube));
+    }
+    this.attach(ctx, `radius_${side}`, a.toArray(), g);
   }
 
   private addPatellarTunnels(ctx: SceneContext, side: Side): void {

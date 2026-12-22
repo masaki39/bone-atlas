@@ -7637,6 +7637,190 @@
       "method": "auto"
     },
     {
+      "id": "biceps1_R",
+      "bone": "humerus_R",
+      "name_en": "Biceps brachii, point 1",
+      "name_ja": "上腕二頭筋の通り道 1",
+      "position": [
+        -188.76,
+        456.17,
+        21.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 8.0
+      }
+    },
+    {
+      "id": "biceps2_R",
+      "bone": "humerus_R",
+      "name_en": "Biceps brachii, point 2",
+      "name_ja": "上腕二頭筋の通り道 2",
+      "position": [
+        -190.76,
+        416.17,
+        23.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 20.0,
+        "h": 13.0
+      }
+    },
+    {
+      "id": "biceps3_R",
+      "bone": "humerus_R",
+      "name_en": "Biceps brachii, point 3",
+      "name_ja": "上腕二頭筋の通り道 3",
+      "position": [
+        -195.76,
+        361.17,
+        19.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 22.0,
+        "h": 15.0
+      }
+    },
+    {
+      "id": "biceps4_R",
+      "bone": "humerus_R",
+      "name_en": "Biceps brachii, point 4",
+      "name_ja": "上腕二頭筋の通り道 4",
+      "position": [
+        -202.76,
+        311.17,
+        12.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 11.0
+      }
+    },
+    {
+      "id": "biceps5_R",
+      "bone": "humerus_R",
+      "name_en": "Biceps brachii, point 5",
+      "name_ja": "上腕二頭筋の通り道 5",
+      "position": [
+        -210.76,
+        271.17,
+        8.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 5.0
+      }
+    },
+    {
+      "id": "biceps6_R",
+      "bone": "radius_R",
+      "name_en": "Biceps brachii, point 6",
+      "name_ja": "上腕二頭筋の通り道 6",
+      "position": [
+        -215.76,
+        247.17,
+        8.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.4,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "biceps7_R",
+      "bone": "radius_R",
+      "name_en": "Biceps brachii, point 7",
+      "name_ja": "上腕二頭筋の通り道 7",
+      "position": [
+        -218.76,
+        227.17,
+        9.12
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "biceps8_R",
+      "bone": "radius_R",
+      "name_en": "Biceps brachii, point 8",
+      "name_ja": "上腕二頭筋の通り道 8",
+      "position": [
+        -221.26,
+        211.17,
+        8.12
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "biceps9_R",
+      "bone": "radius_R",
+      "name_en": "Biceps brachii, point 9",
+      "name_ja": "上腕二頭筋の通り道 9",
+      "position": [
+        -226.66,
+        200.17,
+        3.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "biceps10_R",
+      "bone": "radius_R",
+      "name_en": "Biceps brachii, point 10",
+      "name_ja": "上腕二頭筋の通り道 10",
+      "position": [
+        -228.75,
+        190.17,
+        6.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "biceps_tunnel_R",
+      "bone": "radius_R",
+      "name_en": "Biceps tunnel, radial tuberosity",
+      "name_ja": "橈骨粗面の孔の口",
+      "position": [
+        -228.47,
+        195.17,
+        4.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "biceps_tunnel_tip_R",
+      "bone": "radius_R",
+      "name_en": "Biceps tunnel, far cortex",
+      "name_ja": "橈骨の反対側の皮質の孔の口",
+      "position": [
+        -238.86,
+        195.17,
+        -4.79
+      ],
+      "method": "auto"
+    },
+    {
       "id": "scaphoid_screw_entry_R",
       "bone": "scaphoid_R",
       "name_en": "Scaphoid screw, distal end",
@@ -15558,6 +15742,190 @@
         187.12,
         251.19,
         -14.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "biceps1_L",
+      "bone": "humerus_L",
+      "name_en": "Biceps brachii, point 1",
+      "name_ja": "上腕二頭筋の通り道 1",
+      "position": [
+        188.51,
+        454.19,
+        21.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 8.0
+      }
+    },
+    {
+      "id": "biceps2_L",
+      "bone": "humerus_L",
+      "name_en": "Biceps brachii, point 2",
+      "name_ja": "上腕二頭筋の通り道 2",
+      "position": [
+        190.51,
+        414.19,
+        23.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 20.0,
+        "h": 13.0
+      }
+    },
+    {
+      "id": "biceps3_L",
+      "bone": "humerus_L",
+      "name_en": "Biceps brachii, point 3",
+      "name_ja": "上腕二頭筋の通り道 3",
+      "position": [
+        195.51,
+        359.19,
+        19.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 22.0,
+        "h": 15.0
+      }
+    },
+    {
+      "id": "biceps4_L",
+      "bone": "humerus_L",
+      "name_en": "Biceps brachii, point 4",
+      "name_ja": "上腕二頭筋の通り道 4",
+      "position": [
+        202.51,
+        309.19,
+        12.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 11.0
+      }
+    },
+    {
+      "id": "biceps5_L",
+      "bone": "humerus_L",
+      "name_en": "Biceps brachii, point 5",
+      "name_ja": "上腕二頭筋の通り道 5",
+      "position": [
+        210.51,
+        269.19,
+        8.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 5.0
+      }
+    },
+    {
+      "id": "biceps6_L",
+      "bone": "radius_L",
+      "name_en": "Biceps brachii, point 6",
+      "name_ja": "上腕二頭筋の通り道 6",
+      "position": [
+        215.51,
+        245.19,
+        8.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.4,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "biceps7_L",
+      "bone": "radius_L",
+      "name_en": "Biceps brachii, point 7",
+      "name_ja": "上腕二頭筋の通り道 7",
+      "position": [
+        218.51,
+        225.19,
+        9.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "biceps8_L",
+      "bone": "radius_L",
+      "name_en": "Biceps brachii, point 8",
+      "name_ja": "上腕二頭筋の通り道 8",
+      "position": [
+        221.01,
+        209.19,
+        8.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "biceps9_L",
+      "bone": "radius_L",
+      "name_en": "Biceps brachii, point 9",
+      "name_ja": "上腕二頭筋の通り道 9",
+      "position": [
+        226.71,
+        198.19,
+        4.0
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "biceps10_L",
+      "bone": "radius_L",
+      "name_en": "Biceps brachii, point 10",
+      "name_ja": "上腕二頭筋の通り道 10",
+      "position": [
+        227.59,
+        188.19,
+        7.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "biceps_tunnel_L",
+      "bone": "radius_L",
+      "name_en": "Biceps tunnel, radial tuberosity",
+      "name_ja": "橈骨粗面の孔の口",
+      "position": [
+        227.79,
+        193.19,
+        5.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "biceps_tunnel_tip_L",
+      "bone": "radius_L",
+      "name_en": "Biceps tunnel, far cortex",
+      "name_ja": "橈骨の反対側の皮質の孔の口",
+      "position": [
+        239.22,
+        193.19,
+        -4.72
       ],
       "method": "auto"
     },
