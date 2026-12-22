@@ -6,6 +6,7 @@ import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type Sce
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
+import { UPPER_CERVICAL } from "./scenarios/upperCervical";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
 
 /*
@@ -1150,6 +1151,7 @@ const DEFS: ScenarioDef[] = [
   },
   ...THORACOLUMBAR,
   ...ROOT_SCENARIOS,
+  ...UPPER_CERVICAL,
 ];
 
 function toScenario(d: ScenarioDef): Scenario {

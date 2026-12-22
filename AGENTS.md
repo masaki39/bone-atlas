@@ -24,6 +24,7 @@
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
+| `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |

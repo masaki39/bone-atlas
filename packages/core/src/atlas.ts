@@ -1,3 +1,4 @@
+import { UPPER_CERVICAL_LANDMARKS } from "./upperCervical";
 import type { BoneInfo, Landmark, LandmarkOverrides, Manifest, Vec3 } from "./types";
 
 /** モデルをファイルではなくデータで渡すとき (単一 HTML への埋め込みなど): 骨 ID → glb の base64 か ArrayBuffer。 */
@@ -17,6 +18,7 @@ export class Atlas {
     this.inline = inline;
     this.bones = new Map(manifest.bones.map((b) => [b.id, b]));
     const lms = new Map<string, Landmark>(manifest.landmarks.map((l) => [l.id, { ...l }]));
+    for (const l of UPPER_CERVICAL_LANDMARKS) if (this.bones.has(l.bone) && !lms.has(l.id)) lms.set(l.id, { ...l });
     for (const [id, o] of Object.entries(overrides)) {
       const base = lms.get(id);
       if (base) {

@@ -229,6 +229,27 @@ export function roussoulyType(get: PointLookup): string {
 
 export type MeasureUnit = "°" | "mm" | "%";
 
+// ------------------------------------------------------------ 上位頸椎 (upperCervical.ts の派生ランドマーク)
+
+/** 歯突起の前後方向 (後面 → 前面、単位ベクトル) */
+const densAxis = (get: PointLookup): Vec3 => normalize(sub(get("C2_dens_ant"), get("C1_canal_ant")));
+
+/** 環椎歯突起間距離 ADI (mm): 正中での C1 前弓後面と歯突起前面の間隔。歯突起の前後方向に測る。 */
+export const atlantodentalInterval = (get: PointLookup): number => dot(sub(get("C1_arch_post"), get("C2_dens_ant")), densAxis(get));
+
+/** 後方の環椎歯突起間距離 PADI (mm): 歯突起後面と C1 後弓前面の間隔 (脊髄の入る余地)。 */
+export const posteriorAtlantodentalInterval = (get: PointLookup): number => dot(sub(get("C1_canal_ant"), get("C1_canal_post")), densAxis(get));
+
+/** 歯突起骨折の転位 (mm): 骨折線の上と下の後面のずれ。C2 椎体の前後方向に測り、前方が正。 */
+export const densDisplacement = (get: PointLookup): number =>
+  dot(sub(get("C2_dens_base_post"), get("C2_neck_post")), normalize(sub(get("C2_body_center"), get("C2_canal_ant"))));
+
+/** C1 外側塊が C2 上関節面の外へはみ出す量の左右の合計 (mm)。開口位正面像の計測にあたる。 */
+export function lateralMassOverhang(get: PointLookup): number {
+  const c2 = sub(get("C2_facet_lat_L"), get("C2_facet_lat_R"));
+  return dot(sub(get("C1_facet_lat_L"), get("C1_facet_lat_R")), normalize(c2)) - length(c2);
+}
+
 export interface MeasureDef {
   id: string;
   abbr: string;
@@ -260,6 +281,10 @@ export const MEASURES: MeasureDef[] = [
   { id: "TPA", abbr: "TPA", name_ja: "T1 骨盤角", name_en: "T1 pelvic angle", unit: "°", requires: ["T1_body_center", ...S1, ...HIPS], compute: t1PelvicAngle, normal: "< 20°" },
   { id: "T1S", abbr: "T1S", name_ja: "T1 slope", name_en: "T1 slope", unit: "°", requires: ep("T1_sup"), compute: t1Slope },
   { id: "cSVA", abbr: "cSVA", name_ja: "頸椎 SVA (C2–C7)", name_en: "Cervical SVA", unit: "mm", requires: ["C2_body_center", "C7_sup_post"], compute: cervicalSva, normal: "< 40 mm" },
+  { id: "ADI", abbr: "ADI", name_ja: "環椎歯突起間距離", name_en: "Atlantodental interval", unit: "mm", requires: ["C1_arch_post", "C2_dens_ant", "C1_canal_ant"], compute: atlantodentalInterval, normal: "≤ 3 mm" },
+  { id: "PADI", abbr: "PADI", name_ja: "後方環椎歯突起間距離", name_en: "Posterior atlantodental interval", unit: "mm", requires: ["C1_canal_ant", "C1_canal_post", "C2_dens_ant"], compute: posteriorAtlantodentalInterval, normal: "> 14 mm" },
+  { id: "DensDisp", abbr: "Dens displacement", abbr_ja: "歯突起の転位", name_ja: "歯突起骨折の転位 (前方が正)", name_en: "Displacement of the dens (anterior positive)", unit: "mm", requires: ["C2_dens_base_post", "C2_neck_post", "C2_body_center", "C2_canal_ant"], compute: densDisplacement },
+  { id: "LMO", abbr: "C1 overhang", abbr_ja: "C1 外側塊のはみ出し", name_ja: "C1 外側塊のはみ出し (左右の合計)", name_en: "C1 lateral mass overhang on C2 (sum of both sides)", unit: "mm", requires: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_facet_lat_L", "C2_facet_lat_R"], compute: lateralMassOverhang },
   { id: "Cobb", abbr: "Cobb", name_ja: "最大 Cobb 角 (冠状面)", name_en: "Max coronal Cobb angle", unit: "°", requires: ["T1_sup_L", "L5_inf_L"], compute: (g) => maxCoronalCobb(g).angle, normal: "< 10°" },
   { id: "C7-CSVL", abbr: "C7–CSVL", name_ja: "冠状面バランス", name_en: "C7 to CSVL", unit: "mm", requires: ["C7_body_center", ...S1], compute: c7Csvl },
   { id: "APP", abbr: "APP", name_ja: "前骨盤平面傾斜", name_en: "Anterior pelvic plane tilt", unit: "°", requires: ["ASIS_R", "ASIS_L", "pubic_tubercle_R", "pubic_tubercle_L"], compute: appTilt },

@@ -27,6 +27,9 @@ function cylinderBetween(a: THREE.Vector3, b: THREE.Vector3, radius: number, mat
   return m;
 }
 
+/** C1 外側塊スクリューの、骨の外に出るネジ山のない軸の長さ (mm)。ヘッドが後弓に当たらない長さにした推定 */
+export const C1_SHANK = 9;
+
 interface ScrewInfo {
   side: Side;
   head: Anchor;
@@ -175,6 +178,8 @@ export class Implants {
     switch (spec.kind) {
       case "screw":
         return this.addScrew(ctx, spec);
+      case "odontoidScrew":
+        return this.addOdontoidScrew(ctx, spec.diameter ?? SCREW_DIAMETER.odontoid);
       case "cage":
         return this.addCage(ctx, spec);
       case "plate":
@@ -238,7 +243,10 @@ export class Implants {
     // ヘッド (チューリップ)
     const hr = cervical ? 3.8 : 5.2;
     const hh = cervical ? 8 : 11;
-    const headCenter = entry.clone().addScaledVector(dir, -hh / 2 + 1);
+    // C1 外側塊スクリューは後弓の下から入るので、ネジ山のない軸を伸ばしてヘッドを後弓の後ろまで引き出す
+    const standoff = bone === "C1" ? C1_SHANK : 0;
+    const headCenter = entry.clone().addScaledVector(dir, -hh / 2 + 1 - standoff);
+    if (standoff) g.add(cylinderBetween(headCenter, entry, d / 2, this.materials.ti));
     g.add(cylinderBetween(headCenter.clone().addScaledVector(dir, hh / 2), headCenter.clone().addScaledVector(dir, -hh / 2), hr, this.materials.ti));
     if (spec.sleeve) {
       const top = headCenter.clone().addScaledVector(dir, -hh / 2);
@@ -249,6 +257,30 @@ export class Implants {
     this.attach(ctx, ownerBone, ctx.local(eid), g);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
+  }
+
+  /** 前方からの歯突起スクリュー (中空の部分ねじ 1 本、ロッドとはつながない)。 */
+  private addOdontoidScrew(ctx: SceneContext, d: number): void {
+    const [eid, tid] = ["odontoid_screw_entry", "odontoid_screw_tip"];
+    if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
+    const entry = v3(ctx.local(eid));
+    const tip = v3(ctx.local(tid));
+    const dir = tip.clone().sub(entry).normalize();
+    const len = entry.distanceTo(tip);
+    const at = (x: number) => entry.clone().addScaledVector(dir, x);
+    const g = new THREE.Group();
+    g.name = "screw-odontoid";
+    g.add(cylinderBetween(at(0), at(len - d * 0.8), d * 0.36, this.materials.ti));
+    g.add(cylinderBetween(at(len - d * 0.8), tip, d * 0.36, this.materials.ti, 0.3));
+    // ネジ山は歯突起側だけ (ラグスクリューとして骨折部を引き寄せる)
+    for (let x = len - 9; x < len - 2; x += 1.5) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.4, d * 0.1, 6, 16), this.materials.ti);
+      ring.position.copy(at(x));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+      g.add(ring);
+    }
+    g.add(cylinderBetween(at(-2), at(0.5), d * 0.75, this.materials.ti));
+    this.attach(ctx, ctx.atlas.landmark(eid).bone, ctx.local(eid), g);
   }
 
   private addRod(side: Side, diameter?: number): void {

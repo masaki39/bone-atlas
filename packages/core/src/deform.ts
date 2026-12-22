@@ -1,4 +1,4 @@
-import { fromLocal, toLocal, type Local, type VertebraFrame } from "./anatomy";
+import { dirFromLocal, fromLocal, toLocal, type Local, type VertebraFrame } from "./anatomy";
 import type { CutSpec, MorphSpec } from "./scene";
 import type { Vec3 } from "./types";
 
@@ -91,12 +91,16 @@ export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Ve
  * - removed: 切除される
  * - upper: 骨切り線より上 (PSO / Chance で上位と一緒に動く)
  * - lowerSeg: 下位椎と一緒に動く (分離すべり症で取り残される椎弓)
- * - flapL / flapR: 椎弓形成で開く椎弓
+ * - flapL / flapR: 椎弓形成で開く椎弓 / Jefferson 骨折で開く外側塊
  */
 export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR";
 
 /** 分離部 (parsDefect) の裂け目の幅 (mm)。 */
 export const PARS_GAP = 1.5;
+/** 上位頸椎の骨折 (dens / hangman / jefferson) の骨折線の幅 (mm)。見やすさのための推定 */
+export const FRACTURE_GAP = 0.8;
+/** 歯突起骨折 (II 型) の高さ: C2 の局所座標 u。歯突起と椎体の境目で、上関節面の内側縁より上 */
+const DENS_U = 11.2;
 /** 棘突起縦割 (laminoplastyFrench) の正中の割れ目の幅 (mm) */
 export const SPLIT_GAP = 1;
 /** 棘突起縦割のヒンジに掘る溝の、外側・内側の壁の傾き (度、真後ろから) と深さの上限 (mm)。傾きは合わせて開大角より大きくし、開いたあとも溝が見えるようにする。 */
@@ -154,6 +158,40 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       tree = { plane: { n: [c, d, 0], k: c * lc + d * uc + FORAMINOTOMY.radius }, below: tree, above: "keep" };
     }
     return { plane: { n: [0, 0, 1], k: f.aPost - 1 }, below: tree, above: "keep" };
+  }
+  if (cut.kind === "dens") {
+    // 歯突起だけ (|l| < 6)。両わきの上関節面は残す
+    const slab: CutTree = {
+      plane: { n: [0, 1, 0], k: DENS_U },
+      below: "keep",
+      above: { plane: { n: [0, 1, 0], k: DENS_U + FRACTURE_GAP }, below: "removed", above: "upper" },
+    };
+    return {
+      plane: { n: [1, 0, 0], k: -6 },
+      below: "keep",
+      above: { plane: { n: [1, 0, 0], k: 6 }, below: slab, above: "keep" },
+    };
+  }
+  if (cut.kind === "hangman") {
+    // 上関節突起と下関節突起のあいだ (関節突起間部) を、その軸に直角に切る。椎弓と下関節突起は C3 の上に残る
+    const n: Local = [0, 0.6, 0.8];
+    const at = 0.6 * 0.2 - 0.8 * 11;
+    return {
+      plane: { n: [0, 0, 1], k: f.aPost - 1 },
+      below: { plane: { n, k: at }, below: "lowerSeg", above: { plane: { n, k: at + FRACTURE_GAP }, below: "removed", above: "keep" } },
+      above: "keep",
+    };
+  }
+  if (cut.kind === "jefferson") {
+    // 前弓は外側塊の付け根、後弓は椎骨動脈溝で折れる。前弓・後弓の正中部は残り、外側塊が外へ動く
+    // 折れ口は弓の走る向きに直角に近い斜めの面 (外へ動くと隙間が開く)
+    const mass = (s: number, label: PieceLabel, slope: number, k: number, medial: CutTree): CutTree => ({
+      plane: { n: [s, 0, slope], k },
+      below: medial,
+      above: { plane: { n: [s, 0, slope], k: k + FRACTURE_GAP * Math.hypot(1, slope) }, below: "removed", above: label },
+    });
+    const both = (slope: number, k: number) => mass(1, "flapL", slope, k, mass(-1, "flapR", slope, k, "keep"));
+    return { plane: { n: [0, 0, 1], k: -9 }, below: both(0.6, 8.6), above: both(-0.4, 4.2) };
   }
   if (cut.kind === "laminoplastyFrench") {
     const h = frenchHinge(f);
@@ -277,21 +315,30 @@ export function classifyPointAll(cuts: CutSpec[], frames: (bone: string) => Vert
   return out;
 }
 
-/** 骨切り (PSO / Chance) で上の部分が回る軸。angle は屈曲が正 (PSO は負)。 */
-export function osteotomyHinge(cut: CutSpec, f: VertebraFrame): { hinge: Vec3; flexion: number } | null {
+/** 骨切り (PSO / Chance)・歯突起骨折で上の部分が回る軸とずれ。angle は屈曲が正 (PSO は負)。 */
+export function osteotomyHinge(cut: CutSpec, f: VertebraFrame): { hinge: Vec3; flexion: number; shift?: Vec3 } | null {
   if (cut.kind === "pso") return { hinge: fromLocal(f, [0, (f.uSup + f.uInf) / 2 + 0.1 * f.height, f.aAnt + 1]), flexion: -(cut.angle ?? 30) };
   if (cut.kind === "chance") return { hinge: fromLocal(f, [0, (f.uSup + f.uInf) / 2, f.aAnt]), flexion: cut.angle ?? 15 };
+  if (cut.kind === "dens") return { hinge: fromLocal(f, [0, DENS_U + FRACTURE_GAP, -1.5]), flexion: cut.angle ?? 0, shift: dirFromLocal(f, [0, 0, cut.displacement ?? 0]) };
   return null;
 }
 
-/** 椎弓形成で開く椎弓のヒンジ。回転は frame.up まわり、angle の符号つき。 */
-export function laminoplastyHinges(cut: CutSpec, f: VertebraFrame): { label: "flapL" | "flapR"; hinge: Vec3; rotation: number }[] {
+/** 椎弓形成で開く椎弓のヒンジ。回転は frame.up まわり、angle の符号つき。Jefferson 骨折の外側塊は回さずに shift だけ動かす。 */
+export function laminoplastyHinges(cut: CutSpec, f: VertebraFrame): { label: "flapL" | "flapR"; hinge: Vec3; rotation: number; shift?: Vec3 }[] {
   const ang = cut.angle ?? 35;
   const a = f.aCanalPost - 3;
   if (cut.kind === "laminoplastyOpen") {
     const s = cut.side === "R" ? -1 : 1;
     // 開く側の反対にヒンジ。開く側の縁が後方へ回る。
     return [{ label: s > 0 ? "flapL" : "flapR", hinge: fromLocal(f, [-s * f.laminaHalf, 0, a]), rotation: s * ang }];
+  }
+  if (cut.kind === "jefferson") {
+    return ([["flapL", 1], ["flapR", -1]] as const).map(([label, s]) => ({
+      label,
+      hinge: fromLocal(f, [s * 17, 0, 5]),
+      rotation: 0,
+      shift: dirFromLocal(f, [s * (cut.displacement ?? 0), 0, 0]),
+    }));
   }
   if (cut.kind === "laminoplastyFrench") {
     const h = frenchHinge(f);

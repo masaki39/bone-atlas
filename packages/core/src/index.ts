@@ -11,5 +11,6 @@ export type { RootExit, RootId, RootSource, RootStation, RootZone } from "./root
 export { Atlas, createAtlas, DEFAULT_ASSET_URL, loadAtlas } from "./atlas";
 export type { InlineModels, LoadAtlasOptions } from "./atlas";
 export * from "./i18n";
+export { UPPER_CERVICAL_LANDMARKS } from "./upperCervical";
 export * from "./scenarios";
 export { SCENARIO_TEXT_EN } from "./scenarios.en";

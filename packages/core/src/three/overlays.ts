@@ -1,4 +1,4 @@
-import { cervicalLordosis, cervicalSva, derivedPoints, lumbarLordosis, maxCoronalCobb, pelvicIncidence, pelvicTilt, sacralSlope, sva, thoracicKyphosis } from "../measures";
+import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, lumbarLordosis, maxCoronalCobb, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis } from "../measures";
 import type { PointLookup, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
 import type { AtlasViewer } from "./viewer";
@@ -147,5 +147,17 @@ export function addCervicalOverlays(viewer: AtlasViewer): () => void {
     off();
     viewer.removeOverlay("csva");
     viewer.removeLabel("cSVA");
+  };
+}
+
+/** 環軸椎の前後の間隔: ADI (前弓後面 – 歯突起前面) と PADI (歯突起後面 – 後弓前面)。 */
+export function addAtlantoaxialOverlays(viewer: AtlasViewer): () => void {
+  viewer.addOverlay("adi", (g) => [g("C2_dens_ant"), g("C1_arch_post")], { color: 0xff7875, width: 5 });
+  viewer.addOverlay("padi", (g) => [g("C1_canal_ant"), g("C1_canal_post")], { color: 0x40c4ff });
+  viewer.addLabel("ADI", (g) => add(g("C1_arch_post"), [0, 12, 6]), (g) => `ADI ${atlantodentalInterval(g).toFixed(1)} mm`);
+  viewer.addLabel("PADI", (g) => add(g("C1_canal_post"), [0, 16, 0]), (g) => `PADI ${posteriorAtlantodentalInterval(g).toFixed(1)} mm`);
+  return () => {
+    for (const id of ["adi", "padi"]) viewer.removeOverlay(id);
+    for (const id of ["ADI", "PADI"]) viewer.removeLabel(id);
   };
 }
