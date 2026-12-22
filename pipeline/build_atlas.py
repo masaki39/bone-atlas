@@ -33,7 +33,7 @@ import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import compartments, fai, forearm_dislocation, lucl, radius_physis, supracondylar, wrist_extensors  # noqa: E402
+import compartments, fai, forearm_dislocation, lucl, radius_physis, supracondylar, transitional, wrist_extensors  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -313,6 +313,7 @@ def main() -> None:
         lisfranc.add_lisfranc(lm, meshes, s)
         talus.add_talus(lm, meshes, s)
         ankle_ligaments.add_ankle_ligaments(lm, meshes, s)
+        transitional.add_transitional(lm, meshes, s)
         achilles.add_achilles(lm, meshes, s)
         mcl.add_mcl(lm, meshes, s)
         plc.add_plc(lm, meshes, s)

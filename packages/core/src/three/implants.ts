@@ -9,8 +9,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
-import { TUBE, type CutTree } from "../deform";
-import { DISTAL_PHYSIS, limbAxes, RSA, RSA_OPENING } from "../fracture";
+import { TUBE, type CutPlane } from "../deform";
+import { fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING } from "../fracture";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
@@ -540,6 +540,7 @@ export class Implants {
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
+      case "aitfl":
       case "wristExtensors":
       case "legCompartments":
       case "carpalTendons":
@@ -809,7 +810,9 @@ export class Implants {
       case "supracondylarPin":
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
-        return this.addGrowthPlate(ctx, spec.side);
+        return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
+      case "epiphysealScrew":
+        return this.addLagScrew(ctx, `epiphyseal_screw_${spec.side}`, `epiphyseal_screw_tip_${spec.side}`, 4, `epiphyseal-screw-${spec.side}`);
       case "radiusPhysisPin":
         return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 7, 0.8);
       case "lateralCondylePin":
@@ -841,6 +844,8 @@ export class Implants {
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
       case "poplitealArtery":
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
+      case "aitfl":
+        return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, null);
       case "wristExtensors":
         return this.addWristExtensors(ctx, spec.side, spec.released ? "debrided" : spec.torn ? "torn" : "whole");
       case "legCompartments":
@@ -1561,28 +1566,31 @@ export class Implants {
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
   }
 
-  /** 橈骨遠位の成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる */
-  private addGrowthPlate(ctx: SceneContext, side: Side): void {
-    const bone = `radius_${side}`;
+  /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */
+  private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES): void {
+    const { bone: name, level, thickness, cells, center } = GROWTH_PLATES[at];
+    const bone = `${name}_${side}`;
     const f = limbAxes(ctx.atlas, bone);
     const g = ctx.geometry?.(bone);
     if (!f || !g) return;
-    const { level, thickness } = DISTAL_PHYSIS;
     const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Float32Array.from(g.positions), 3)).setIndex([...Array.from(g.index)]);
     src.computeVertexNormals();
-    const tree: CutTree = { plane: { n: [0, 1, 0], k: level }, above: "keep", below: { plane: { n: [0, 1, 0], k: level - thickness }, above: "frag0", below: "keep" } };
-    const slab = cutSolid(g.positions, src.getAttribute("normal").array, g.index, tree, f).get("frag0");
-    if (!slab) return;
-    slab.computeBoundingBox();
-    const at = toLocal(f, slab.boundingBox!.getCenter(new THREE.Vector3()).toArray());
-    const pos = slab.getAttribute("position");
-    for (let i = 0; i < pos.count; i++) {
-      const [l, u, a] = toLocal(f, [pos.getX(i), pos.getY(i), pos.getZ(i)]);
-      pos.setXYZ(i, ...fromLocal(f, [at[0] + (l - at[0]) * 1.05, u, at[2] + (a - at[2]) * 1.07]));
+    const slab: CutPlane[] = [{ n: [0, -1, 0], k: -level }, { n: [0, 1, 0], k: level - thickness }];
+    const tree = fractureTree({ bone, fragments: cells.map((planes) => ({ planes: [...slab, ...planes] })) });
+    for (const [label, part] of cutSolid(g.positions, src.getAttribute("normal").array, g.index, tree, f)) {
+      if (fragmentIndex(label) < 0) continue;
+      part.computeBoundingBox();
+      const mid = toLocal(f, part.boundingBox!.getCenter(new THREE.Vector3()).toArray());
+      const [cl, ca] = center ?? [mid[0], mid[2]];
+      const pos = part.getAttribute("position");
+      for (let i = 0; i < pos.count; i++) {
+        const [l, u, a] = toLocal(f, [pos.getX(i), pos.getY(i), pos.getZ(i)]);
+        pos.setXYZ(i, ...fromLocal(f, [cl + (l - cl) * 1.05, u, ca + (a - ca) * 1.07]));
+      }
+      const mesh = new THREE.Mesh(part, this.materials.meniscus);
+      mesh.name = `growth-plate-${name}-${label}-${side}`;
+      this.attach(ctx, bone, fromLocal(f, [mid[0], level - thickness / 2, mid[2]]), mesh);
     }
-    const mesh = new THREE.Mesh(slab, this.materials.meniscus);
-    mesh.name = `growth-plate-${side}`;
-    this.attach(ctx, bone, fromLocal(f, [0, level - thickness / 2, 4]), mesh);
   }
 
   /** 小児の骨折の鋼線 (肘は太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm (外側顆では 7 mm) 延ばす (推定) */

@@ -443,6 +443,43 @@ export function pilonFracture(side: Side, m: { impaction?: number; gap?: number 
   ];
 }
 
+/** 橈骨遠位の成長軟骨の高さと厚さ (推定。pipeline/radius_physis.py と同じ)。関節面の 8〜10 mm 近位 */
+export const DISTAL_PHYSIS = { level: -36, thickness: 1.6 };
+
+/** 脛骨遠位の成長軟骨の高さ (推定。関節面の約 10 mm 近位) */
+const TIBIAL_PHYSIS = -347;
+const EPIPHYSIS: CutPlane = { n: [0, -1, 0], k: -TIBIAL_PHYSIS };
+/** Tillaux 骨折: 骨端の前外側を分ける 2 つの面 */
+const TILLAUX: CutPlane[] = [{ n: [1, 0, 0], k: 4 }, { n: [0.35, 0, 0.94], k: 7 }];
+/** 三平面骨折 (外側型・2 骨片): 骨端の矢状面と、骨幹端を後ろの上へ抜ける前額面 */
+const TRIPLANE: CutPlane = { n: [1, 0, 0], k: 2 };
+const TRIPLANE_SPIKE: CutPlane[] = [{ n: [0, -0.447, -0.894], k: 153.3 }, { n: [1, 0, 0], k: -8 }];
+
+/** 思春期の Tillaux 骨折 (Salter-Harris III 型)。骨端の前外側が、前下脛腓靱帯に引かれ、腓骨の付着部を中心に外へ開く。angle: 開く角度 (度) */
+export function tillauxFracture(side: Side, angle = 0): FractureSpec {
+  return { bone: `tibia_${side}`, fragments: [{ planes: [EPIPHYSIS, ...TILLAUX], pivot: [21, -360, 1], rotate: [0, angle, 0] }, { planes: [] }] };
+}
+
+/** 三平面骨折 (外側型・2 骨片)。骨端の外側と骨幹端の後ろの骨片が 1 つになって、足と腓骨ごと外旋してずれる。amount: 0〜1 */
+export function triplaneFracture(side: Side, amount = 0): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: [16, -350, -8], rotate: [0, 7 * amount, 0], shift: [2 * amount, 1.2 * amount, -2.5 * amount] };
+  return [
+    { bone: `tibia_${side}`, fragments: [{ ...move, planes: [EPIPHYSIS, TRIPLANE] }, { ...move, planes: [flip(EPIPHYSIS), ...TRIPLANE_SPIKE] }, { planes: [] }] },
+    { bone: `fibula_${side}`, fragments: [move] },
+    ...movedFoot(side, move),
+  ];
+}
+
+/**
+ * 成長軟骨の板。骨を level から thickness だけ薄く切り出す。cells: 骨折で分かれる部分ごとの範囲 (なければ全体)、
+ * center: 骨の面からはみ出させるときに広げる中心 (外側, 前)。移行期の脛骨は、最後まで開いている外側だけを描く (範囲は推定)
+ */
+export const GROWTH_PLATES = {
+  radius: { bone: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
+  tillaux: { bone: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [TILLAUX, [{ n: [1, 0, 0], k: 4 }, flip(TILLAUX[1])]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
+  triplane: { bone: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [[TRIPLANE]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
+};
+
 /**
  * 足関節の外側靱帯損傷による不安定。足の骨がまとまって、下腿に対して前へずれ、内がえしに傾く (距骨の内側の角が支点)。
  * tilt: 内がえしの角度 (度)、forward: 前へのずれ (mm)。
@@ -553,9 +590,6 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
     ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
   ];
 }
-
-/** 橈骨遠位の成長軟骨の高さと厚さ (推定。pipeline/radius_physis.py と同じ)。関節面の 8〜10 mm 近位 */
-export const DISTAL_PHYSIS = { level: -36, thickness: 1.6 };
 
 /**
  * 小児の橈骨遠位骨端線損傷 (Salter-Harris II 型)。成長軟骨の近位の面で離れ、背側に三角形の骨幹端の骨片が付く。手は遠位の骨片と動く。

@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture } from "../fracture";
+import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -59,6 +59,14 @@ const PILON_PULLED = pilonFracture("L", { gap: 2.5 });
 const FRAME: ImplantSpec[] = [{ kind: "ankleFixatorPins", side: "L" }, { kind: "ankleFixatorBars", side: "L" }];
 const PILON_PLATES: ImplantSpec[] = [{ kind: "fibularPlate", side: "L" }, { kind: "pilonPlate", side: "L", face: "anterolateral" }, { kind: "pilonPlate", side: "L", face: "medial" }];
 
+/** 移行期の足関節の骨折 (左)。前外側から見る。青い板は、まだ開いている成長軟骨 */
+const TEEN: SceneSpec = { soft: none, heading: 32, jointLigaments: [{ kind: "aitfl", side: "L" }] };
+const TEEN_FOCUS = ["epiphyseal_screw_L", "medial_malleolus_L", "lateral_malleolus_L", "pilon_anterolateral3_L"];
+const RIGHT_LEG = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+const tillaux = (angle = 0, heading = 32): SceneSpec => ({ ...TEEN, heading, fractures: [tillauxFracture("L", angle)], implants: [{ kind: "growthPlate", side: "L", at: "tillaux" }] });
+const triplane = (amount = 0): SceneSpec => ({ ...TEEN, heading: 58, ghost: ["fibula_L"], jointLigaments: [], fractures: triplaneFracture("L", amount), implants: [{ kind: "growthPlate", side: "L", at: "triplane" }] });
+const TEEN_BONES = ["大人の骨の形で描いている。成長軟骨の高さ・厚さと、開いて残っている範囲", "Drawn with adult bones. The level and thickness of the growth plate, and how much of it is still open"];
+
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
     id: "ankle-fracture",
@@ -115,6 +123,127 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, length and diameter of the plate and screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "tillaux-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "Tillaux 骨折 (左、思春期)",
+    name_en: "Tillaux fracture (left, adolescent)",
+    summary: "足が外へひねられ、前下脛腓靱帯に引かれて、脛骨の骨端の前外側だけが離れる。成長軟骨 (青) がまだ開いている外側の部分で起こる。",
+    points: [
+      "脛骨遠位の成長軟骨は 12〜17 歳で閉じる。中央から始まり、前内側、後内側、最後に外側が閉じるため、外側だけが弱く残る時期がある",
+      "骨折線は成長軟骨に沿って外から入り、骨端を縦に割って関節面へ出る (Salter-Harris III 型)",
+      "同じ力が加わると、大人では骨が離れるより先に靱帯が切れやすい",
+      "ずれが 2 mm 未満ならギプス、2 mm 以上なら整復して固定することが多い。ずれの量は CT のほうが X 線より正確に分かる",
+      "成長はほとんど終わっているので、成長障害より関節面の段差が問題になる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: TEEN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: tillaux(),
+    after: tillaux(15),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨片の大きさと、開く角度 (15°)", TEEN_BONES[0], "前下脛腓靱帯の付着部と幅"],
+    en: {
+      name: "Tillaux fracture (left, adolescent)",
+      summary: "As the foot is twisted outward, the anterior inferior tibiofibular ligament pulls off the anterolateral corner of the distal tibial epiphysis. It happens in the lateral part of the growth plate (blue), which is still open.",
+      points: [
+        "The distal tibial growth plate closes between 12 and 17 years of age, starting in the center, then anteromedially, posteromedially and finally laterally. For a while only the lateral part is open and weak",
+        "The fracture enters along the growth plate from the lateral side, then turns down through the epiphysis into the joint (Salter-Harris type III)",
+        "In adults the same force is more likely to tear the ligament than to pull off the bone",
+        "Displacement of less than 2 mm is often treated in a cast; 2 mm or more is generally reduced and fixed. CT shows the displacement better than radiographs",
+        "Growth is almost complete, so a step in the joint surface matters more than growth disturbance",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The size of the fragment and how far it opens (15°)", TEEN_BONES[1], "The attachments and width of the anterior inferior tibiofibular ligament"],
+    },
+  },
+  {
+    id: "tillaux-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "Tillaux 骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a Tillaux fracture (left)",
+    summary: "足を内へひねって骨片を戻し、前外側から骨端の中へスクリューを 1 本入れて引き寄せる。スクリューは成長軟骨 (青) と関節面の間を通る。",
+    points: [
+      "足を底屈・内旋し、骨片を指で押して戻す。戻らなければ切開して、関節面を見ながら合わせる",
+      "ねらいは関節面の段差をなくすこと。関節面のずれは 1〜2 mm 未満に収める",
+      "成長が残る例では、スクリューを成長軟骨と平行に、骨端の中だけに通す",
+      "114 人をまとめた報告では、手術をした人もしなかった人も機能の成績は良かった。変形が残ったのは手術をしなかった例だけだった",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: TEEN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: tillaux(15, -22),
+    after: { ...tillaux(0, -22), ghost: ["tibia_L"], implants: [...tillaux().implants!, { kind: "epiphysealScrew", side: "L" }] },
+    steps: () => [tillaux(0, -22)],
+    stepLabels: ["足を内へひねり、骨片を押して関節面を合わせる", "前外側から骨端の中へ、スクリューを 1 本入れて引き寄せる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの太さ (4 mm)・高さ・向き・長さ", "骨片の大きさと、開く角度 (15°)", TEEN_BONES[0]],
+    en: {
+      name: "Screw fixation of a Tillaux fracture (left)",
+      summary: "The foot is turned inward to bring the fragment back, and one screw from the anterolateral side compresses it. The screw runs inside the epiphysis, between the growth plate (blue) and the joint surface.",
+      points: [
+        "The foot is plantarflexed and internally rotated while the fragment is pressed back. If that fails, it is opened and reduced under direct view of the joint",
+        "The aim is to remove the step in the joint surface, leaving less than 1–2 mm",
+        "When growth remains, the screw is kept within the epiphysis, parallel to the growth plate",
+        "In a review of 114 patients, function was excellent with and without surgery. Residual deformity was seen only in patients treated without surgery",
+      ],
+      steps: ["Turn the foot inward and press the fragment back to restore the joint surface", "Compress it with one screw from the anterolateral side, within the epiphysis"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The diameter (4 mm), level, direction and length of the screw", "The size of the fragment and how far it opens (15°)", TEEN_BONES[1]],
+    },
+  },
+  {
+    id: "triplane-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "三平面骨折 (左、思春期、外側型)",
+    name_en: "Triplane fracture (left, adolescent, lateral type)",
+    summary: "脛骨の遠位が 3 つの面で割れる。骨端は縦 (矢状面)、成長軟骨 (青) は水平、骨幹端は後ろの上へ抜ける (前額面)。骨端の外側と後ろの骨片が一体で、足と一緒に外へ回る。腓骨は透かした。",
+    points: [
+      "正面の X 線では Salter-Harris III 型、側面では II 型に見える。別々の骨折ではなく、1 つの立体的な骨折",
+      "Tillaux 骨折よりすこし年少で、成長軟骨がより広く開いている時期に起こる",
+      "外側型がもっとも多い。骨片が 2 つのものと 3 つのものがある。図は 2 つの型",
+      "25 例を複数の医師が読んだ研究では、X 線で 2 mm 以下とした判定の 39% が、CT では 2 mm を超えた。治療を決める前に CT で確かめる",
+      "成長軟骨が早く閉じる頻度は最大 21% と報告される",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: TEEN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: triplane(),
+    after: triplane(1),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨片の動き (外旋 7°、後ろへ 2.5 mm など)", TEEN_BONES[0], "腓骨は折れずに骨片と一緒に動くものとした"],
+    en: {
+      name: "Triplane fracture (left, adolescent, lateral type)",
+      summary: "The distal tibia breaks in three planes: the epiphysis vertically (sagittal), the growth plate (blue) horizontally, and the metaphysis upward and backward (coronal). The lateral epiphysis and the posterior piece form one fragment that turns outward with the foot. The fibula is see-through.",
+      points: [
+        "It looks like a Salter-Harris III injury on the frontal radiograph and a type II on the lateral view. These are not separate fractures but one three-dimensional fracture",
+        "It occurs at a slightly younger age than the Tillaux fracture, when more of the growth plate is open",
+        "The lateral type is the most common and may have two or three parts. The two-part form is shown",
+        "In a study of 25 cases read by several observers, 39% of readings of 2 mm or less on radiographs exceeded 2 mm on CT, so CT is used before deciding on treatment",
+        "Premature closure of the growth plate has been reported in up to 21%",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The position of the fracture lines and the movement of the fragment (7° of external rotation, 2.5 mm backward and so on)", TEEN_BONES[1], "The fibula is assumed to be unbroken and to move with the fragment"],
     },
   },
   {
