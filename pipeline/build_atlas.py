@@ -55,6 +55,7 @@ import pelvis  # noqa: E402
 import scapula  # noqa: E402
 import spine_detail  # noqa: E402
 import both_column  # noqa: E402
+import cubital  # noqa: E402
 import distal_humerus  # noqa: E402
 import biceps  # noqa: E402
 import scapholunate  # noqa: E402
@@ -322,6 +323,7 @@ def main() -> None:
         patellar_tendon.add_patellar_tendon(lm, meshes, s)
         radial_head.add_radial_head(lm, meshes[f"radius_{s}"], s)
         ucl.add_ucl(lm, meshes, s)
+        cubital.add_cubital(lm, meshes, s)
         biceps.add_biceps(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
