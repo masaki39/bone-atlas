@@ -37,6 +37,7 @@ import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
 import plc  # noqa: E402
+import carpal  # noqa: E402
 import flexor  # noqa: E402
 import mallet  # noqa: E402
 import lisfranc  # noqa: E402
@@ -318,6 +319,7 @@ def main() -> None:
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         thumb.add_thumb(lm, meshes, s)
         flexor.add_flexor(lm, meshes, s)
+        carpal.add_carpal_tunnel(lm, meshes, s)
         mallet.add_mallet(lm, meshes, s)
         scapholunate.add_scapholunate(lm, meshes, s)
         tfcc.add_tfcc(lm, meshes, s)

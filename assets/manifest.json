@@ -9427,6 +9427,2114 @@
       }
     },
     {
+      "id": "carpal_fdp2_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp2 1",
+      "position": [
+        -261.65,
+        30.23,
+        48.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp2 2",
+      "position": [
+        -261.65,
+        10.23,
+        48.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp2 3",
+      "position": [
+        -261.73,
+        -4.77,
+        50.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp2 4",
+      "position": [
+        -261.73,
+        -10.77,
+        50.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp2 5",
+      "position": [
+        -261.73,
+        -16.77,
+        50.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp2 6",
+      "position": [
+        -261.73,
+        -22.77,
+        51.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp2 7",
+      "position": [
+        -264.33,
+        -29.77,
+        54.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp2 8",
+      "position": [
+        -274.85,
+        -58.12,
+        60.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp2 9",
+      "position": [
+        -285.36,
+        -86.47,
+        66.35
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp3 1",
+      "position": [
+        -258.77,
+        30.23,
+        48.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp3 2",
+      "position": [
+        -258.77,
+        10.23,
+        48.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp3 3",
+      "position": [
+        -258.13,
+        -4.77,
+        49.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp3 4",
+      "position": [
+        -258.13,
+        -10.77,
+        49.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp3 5",
+      "position": [
+        -258.13,
+        -16.77,
+        49.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp3 6",
+      "position": [
+        -258.13,
+        -22.77,
+        50.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp3 7",
+      "position": [
+        -258.99,
+        -29.77,
+        51.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp3 8",
+      "position": [
+        -262.35,
+        -57.16,
+        58.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp3 9",
+      "position": [
+        -265.7,
+        -84.54,
+        65.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp4 1",
+      "position": [
+        -255.89,
+        30.23,
+        48.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp4 2",
+      "position": [
+        -255.89,
+        10.23,
+        48.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp4 3",
+      "position": [
+        -254.53,
+        -4.77,
+        49.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp4 4",
+      "position": [
+        -254.53,
+        -10.77,
+        49.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp4 5",
+      "position": [
+        -254.53,
+        -16.77,
+        49.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp4 6",
+      "position": [
+        -254.53,
+        -22.77,
+        50.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp4 7",
+      "position": [
+        -253.66,
+        -29.77,
+        51.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp4 8",
+      "position": [
+        -250.51,
+        -55.03,
+        58.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp4 9",
+      "position": [
+        -247.36,
+        -80.29,
+        65.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp5_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp5 1",
+      "position": [
+        -253.33,
+        30.23,
+        49.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp5 2",
+      "position": [
+        -253.33,
+        10.23,
+        49.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp5 3",
+      "position": [
+        -251.33,
+        -4.77,
+        49.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp5 4",
+      "position": [
+        -251.33,
+        -10.77,
+        49.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp5 5",
+      "position": [
+        -251.33,
+        -16.77,
+        49.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp5 6",
+      "position": [
+        -251.33,
+        -22.77,
+        50.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp5 7",
+      "position": [
+        -248.57,
+        -29.77,
+        51.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp5 8",
+      "position": [
+        -239.89,
+        -51.76,
+        59.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp5 9",
+      "position": [
+        -231.21,
+        -73.75,
+        67.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fds2_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds2 1",
+      "position": [
+        -261.01,
+        30.23,
+        51.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds2 2",
+      "position": [
+        -261.01,
+        10.23,
+        51.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds2 3",
+      "position": [
+        -260.93,
+        -4.77,
+        52.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds2 4",
+      "position": [
+        -260.93,
+        -10.77,
+        52.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds2 5",
+      "position": [
+        -260.93,
+        -16.77,
+        52.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds2 6",
+      "position": [
+        -260.93,
+        -22.77,
+        53.95
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds2 7",
+      "position": [
+        -263.62,
+        -29.77,
+        56.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds2 8",
+      "position": [
+        -274.49,
+        -58.12,
+        63.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds2 9",
+      "position": [
+        -285.36,
+        -86.47,
+        69.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds5_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds5 1",
+      "position": [
+        -253.81,
+        30.23,
+        51.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds5 2",
+      "position": [
+        -253.81,
+        10.23,
+        51.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds5 3",
+      "position": [
+        -251.93,
+        -4.77,
+        52.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds5 4",
+      "position": [
+        -251.93,
+        -10.77,
+        52.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds5 5",
+      "position": [
+        -251.93,
+        -16.77,
+        52.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds5 6",
+      "position": [
+        -251.93,
+        -22.77,
+        53.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds5 7",
+      "position": [
+        -249.09,
+        -29.77,
+        54.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds5 8",
+      "position": [
+        -240.15,
+        -51.76,
+        62.35
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds5 9",
+      "position": [
+        -231.21,
+        -73.75,
+        70.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds3_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds3 1",
+      "position": [
+        -258.29,
+        30.23,
+        51.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds3 2",
+      "position": [
+        -258.29,
+        10.23,
+        51.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds3 3",
+      "position": [
+        -257.53,
+        -4.77,
+        52.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds3 4",
+      "position": [
+        -257.53,
+        -10.77,
+        52.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds3 5",
+      "position": [
+        -257.53,
+        -16.77,
+        52.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds3 6",
+      "position": [
+        -257.53,
+        -22.77,
+        53.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds3 7",
+      "position": [
+        -258.46,
+        -29.77,
+        53.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds3 8",
+      "position": [
+        -262.08,
+        -57.16,
+        61.27
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds3 9",
+      "position": [
+        -265.7,
+        -84.54,
+        68.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds4_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds4 1",
+      "position": [
+        -255.73,
+        30.23,
+        51.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds4 2",
+      "position": [
+        -255.73,
+        10.23,
+        51.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds4 3",
+      "position": [
+        -254.33,
+        -4.77,
+        52.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds4 4",
+      "position": [
+        -254.33,
+        -10.77,
+        52.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds4 5",
+      "position": [
+        -254.33,
+        -16.77,
+        52.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds4 6",
+      "position": [
+        -254.33,
+        -22.77,
+        53.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds4 7",
+      "position": [
+        -253.48,
+        -29.77,
+        53.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds4 8",
+      "position": [
+        -250.42,
+        -55.03,
+        60.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds4 9",
+      "position": [
+        -247.36,
+        -80.29,
+        67.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fpl_1_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fpl 1",
+      "position": [
+        -265.01,
+        30.23,
+        48.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_2_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fpl 2",
+      "position": [
+        -265.01,
+        10.23,
+        48.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_3_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fpl 3",
+      "position": [
+        -265.93,
+        -4.77,
+        50.76
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_4_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fpl 4",
+      "position": [
+        -265.93,
+        -10.77,
+        50.76
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_5_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fpl 5",
+      "position": [
+        -265.93,
+        -16.77,
+        50.76
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_6_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fpl 6",
+      "position": [
+        -265.93,
+        -22.77,
+        51.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_7_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fpl 7",
+      "position": [
+        -277.13,
+        -29.77,
+        52.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_8_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fpl 8",
+      "position": [
+        -289.57,
+        -37.54,
+        65.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_9_R",
+      "bone": "capitate_R",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fpl 9",
+      "position": [
+        -302.0,
+        -45.31,
+        77.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "median_nerve1_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 1",
+      "name_ja": "正中神経 1",
+      "position": [
+        -259.89,
+        30.23,
+        53.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve2_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 2",
+      "name_ja": "正中神経 2",
+      "position": [
+        -259.89,
+        10.23,
+        53.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve3_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 3",
+      "name_ja": "正中神経 3",
+      "position": [
+        -259.53,
+        -4.77,
+        54.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve4_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 4",
+      "name_ja": "正中神経 4",
+      "position": [
+        -259.53,
+        -10.77,
+        54.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve5_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 5",
+      "name_ja": "正中神経 5",
+      "position": [
+        -259.53,
+        -16.77,
+        54.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve6_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 6",
+      "name_ja": "正中神経 6",
+      "position": [
+        -259.53,
+        -22.77,
+        55.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve7_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve, point 7",
+      "name_ja": "正中神経 7",
+      "position": [
+        -260.73,
+        -31.77,
+        55.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_thumb1_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (thumb), point 1",
+      "name_ja": "正中神経の枝 (thumb) 1",
+      "position": [
+        -260.19,
+        -27.72,
+        55.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_thumb2_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (thumb), point 2",
+      "name_ja": "正中神経の枝 (thumb) 2",
+      "position": [
+        -268.99,
+        -34.48,
+        60.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_thumb3_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (thumb), point 3",
+      "name_ja": "正中神経の枝 (thumb) 3",
+      "position": [
+        -281.36,
+        -38.54,
+        60.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_thumb4_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (thumb), point 4",
+      "name_ja": "正中神経の枝 (thumb) 4",
+      "position": [
+        -302.0,
+        -45.31,
+        80.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web231_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web23), point 1",
+      "name_ja": "正中神経の枝 (web23) 1",
+      "position": [
+        -260.19,
+        -27.72,
+        55.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web232_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web23), point 2",
+      "name_ja": "正中神経の枝 (web23) 2",
+      "position": [
+        -263.69,
+        -42.52,
+        59.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web233_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web23), point 3",
+      "name_ja": "正中神経の枝 (web23) 3",
+      "position": [
+        -268.13,
+        -58.64,
+        63.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web234_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web23), point 4",
+      "name_ja": "正中神経の枝 (web23) 4",
+      "position": [
+        -275.53,
+        -85.5,
+        71.27
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web341_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web34), point 1",
+      "name_ja": "正中神経の枝 (web34) 1",
+      "position": [
+        -260.19,
+        -27.72,
+        55.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web342_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web34), point 2",
+      "name_ja": "正中神経の枝 (web34) 2",
+      "position": [
+        -259.89,
+        -41.9,
+        58.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web343_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web34), point 3",
+      "name_ja": "正中神経の枝 (web34) 3",
+      "position": [
+        -258.63,
+        -57.09,
+        63.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web344_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (web34), point 4",
+      "name_ja": "正中神経の枝 (web34) 4",
+      "position": [
+        -256.53,
+        -82.41,
+        70.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor1_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (motor), point 1",
+      "name_ja": "正中神経の枝 (motor) 1",
+      "position": [
+        -260.19,
+        -27.72,
+        55.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor2_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (motor), point 2",
+      "name_ja": "正中神経の枝 (motor) 2",
+      "position": [
+        -265.38,
+        -31.93,
+        60.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor3_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (motor), point 3",
+      "name_ja": "正中神経の枝 (motor) 3",
+      "position": [
+        -272.35,
+        -32.17,
+        60.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor4_R",
+      "bone": "capitate_R",
+      "name_en": "Median nerve branch (motor), point 4",
+      "name_ja": "正中神経の枝 (motor) 4",
+      "position": [
+        -283.96,
+        -32.57,
+        69.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "retinaculum1_1_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-1",
+      "position": [
+        -237.47,
+        -7.83,
+        58.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_2_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-2",
+      "position": [
+        -241.95,
+        -7.56,
+        57.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_3_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-3",
+      "position": [
+        -246.42,
+        -7.3,
+        57.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_4_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-4",
+      "position": [
+        -250.9,
+        -7.03,
+        57.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_5_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-5",
+      "position": [
+        -255.38,
+        -6.76,
+        56.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_6_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-6",
+      "position": [
+        -259.86,
+        -6.5,
+        56.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_7_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-7",
+      "position": [
+        -263.78,
+        -6.23,
+        54.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_8_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-8",
+      "position": [
+        -267.49,
+        -5.96,
+        52.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_9_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 1, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-9",
+      "position": [
+        -268.79,
+        -5.7,
+        47.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_1_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-1",
+      "position": [
+        -236.21,
+        -12.79,
+        58.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_2_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-2",
+      "position": [
+        -240.18,
+        -12.53,
+        58.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_3_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-3",
+      "position": [
+        -244.15,
+        -12.27,
+        58.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_4_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-4",
+      "position": [
+        -248.12,
+        -12.01,
+        57.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_5_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-5",
+      "position": [
+        -252.09,
+        -11.75,
+        57.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_6_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-6",
+      "position": [
+        -256.06,
+        -11.49,
+        56.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_7_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-7",
+      "position": [
+        -260.03,
+        -11.23,
+        56.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_8_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-8",
+      "position": [
+        -263.95,
+        -10.97,
+        55.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_9_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 2, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-9",
+      "position": [
+        -267.86,
+        -10.72,
+        55.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_1_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-1",
+      "position": [
+        -245.32,
+        -17.68,
+        54.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_2_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-2",
+      "position": [
+        -248.35,
+        -17.42,
+        55.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_3_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-3",
+      "position": [
+        -251.38,
+        -17.16,
+        55.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_4_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-4",
+      "position": [
+        -254.4,
+        -16.9,
+        55.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_5_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-5",
+      "position": [
+        -257.43,
+        -16.64,
+        56.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_6_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-6",
+      "position": [
+        -260.46,
+        -16.38,
+        56.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_7_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-7",
+      "position": [
+        -263.5,
+        -16.13,
+        56.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_8_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-8",
+      "position": [
+        -266.54,
+        -15.87,
+        55.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_9_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 3, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-9",
+      "position": [
+        -269.58,
+        -15.61,
+        55.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_1_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-1",
+      "position": [
+        -246.02,
+        -22.26,
+        55.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_2_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-2",
+      "position": [
+        -249.2,
+        -22.08,
+        55.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_3_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-3",
+      "position": [
+        -252.39,
+        -21.9,
+        56.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_4_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-4",
+      "position": [
+        -255.57,
+        -21.73,
+        56.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_5_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-5",
+      "position": [
+        -258.76,
+        -21.55,
+        57.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_6_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-6",
+      "position": [
+        -261.88,
+        -21.38,
+        56.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_7_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-7",
+      "position": [
+        -264.88,
+        -21.2,
+        55.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_8_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-8",
+      "position": [
+        -267.89,
+        -21.03,
+        54.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_9_R",
+      "bone": "capitate_R",
+      "name_en": "Transverse carpal ligament, row 4, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-9",
+      "position": [
+        -270.9,
+        -20.85,
+        53.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "carpal_tunnel_R",
+      "bone": "capitate_R",
+      "name_en": "Carpal tunnel, level of the hook of hamate",
+      "name_ja": "手根管 (有鉤骨の鉤の高さ)",
+      "position": [
+        -257.33,
+        -18.27,
+        53.56
+      ],
+      "method": "auto"
+    },
+    {
       "id": "finger2_dip_R",
       "bone": "finger2_R",
       "name_en": "DIP joint of the index finger, centre",
@@ -20438,6 +22546,2114 @@
         "w": 4.2,
         "h": 4.8
       }
+    },
+    {
+      "id": "carpal_fdp2_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp2 1",
+      "position": [
+        260.6,
+        28.75,
+        48.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp2 2",
+      "position": [
+        260.6,
+        8.75,
+        48.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp2 3",
+      "position": [
+        260.68,
+        -6.25,
+        49.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp2 4",
+      "position": [
+        260.68,
+        -12.25,
+        49.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp2 5",
+      "position": [
+        260.68,
+        -18.25,
+        49.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp2 6",
+      "position": [
+        260.68,
+        -24.25,
+        50.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp2 7",
+      "position": [
+        263.45,
+        -31.25,
+        54.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp2 8",
+      "position": [
+        274.28,
+        -58.67,
+        60.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp2_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp2 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp2 9",
+      "position": [
+        285.11,
+        -86.1,
+        66.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp3 1",
+      "position": [
+        257.72,
+        28.75,
+        49.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp3 2",
+      "position": [
+        257.72,
+        8.75,
+        49.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp3 3",
+      "position": [
+        257.08,
+        -6.25,
+        49.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp3 4",
+      "position": [
+        257.08,
+        -12.25,
+        49.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp3 5",
+      "position": [
+        257.08,
+        -18.25,
+        49.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp3 6",
+      "position": [
+        257.08,
+        -24.25,
+        50.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp3 7",
+      "position": [
+        258.05,
+        -31.25,
+        50.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp3 8",
+      "position": [
+        261.73,
+        -57.95,
+        58.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp3_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp3 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp3 9",
+      "position": [
+        265.4,
+        -84.66,
+        65.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp4 1",
+      "position": [
+        254.84,
+        28.75,
+        49.32
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp4 2",
+      "position": [
+        254.84,
+        8.75,
+        49.32
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp4 3",
+      "position": [
+        253.48,
+        -6.25,
+        49.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp4 4",
+      "position": [
+        253.48,
+        -12.25,
+        49.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp4 5",
+      "position": [
+        253.48,
+        -18.25,
+        49.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp4 6",
+      "position": [
+        253.48,
+        -24.25,
+        49.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp4 7",
+      "position": [
+        252.71,
+        -31.25,
+        50.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp4 8",
+      "position": [
+        249.95,
+        -56.16,
+        57.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp4_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp4 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp4 9",
+      "position": [
+        247.19,
+        -81.07,
+        65.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fdp5_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fdp5 1",
+      "position": [
+        252.28,
+        28.75,
+        49.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fdp5 2",
+      "position": [
+        252.28,
+        8.75,
+        49.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fdp5 3",
+      "position": [
+        250.28,
+        -6.25,
+        49.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fdp5 4",
+      "position": [
+        250.28,
+        -12.25,
+        49.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fdp5 5",
+      "position": [
+        250.28,
+        -18.25,
+        49.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fdp5 6",
+      "position": [
+        250.28,
+        -24.25,
+        50.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fdp5 7",
+      "position": [
+        247.59,
+        -31.25,
+        50.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fdp5 8",
+      "position": [
+        239.36,
+        -52.61,
+        59.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fdp5_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fdp5 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fdp5 9",
+      "position": [
+        231.13,
+        -73.97,
+        67.82
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "carpal_fds2_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds2 1",
+      "position": [
+        259.96,
+        28.75,
+        51.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds2 2",
+      "position": [
+        259.96,
+        8.75,
+        51.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds2 3",
+      "position": [
+        259.88,
+        -6.25,
+        52.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds2 4",
+      "position": [
+        259.88,
+        -12.25,
+        52.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds2 5",
+      "position": [
+        259.88,
+        -18.25,
+        52.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds2 6",
+      "position": [
+        259.88,
+        -24.25,
+        53.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds2 7",
+      "position": [
+        262.74,
+        -31.25,
+        56.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds2 8",
+      "position": [
+        273.92,
+        -58.67,
+        62.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds2_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds2 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds2 9",
+      "position": [
+        285.11,
+        -86.1,
+        68.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds5_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds5 1",
+      "position": [
+        252.76,
+        28.75,
+        52.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds5 2",
+      "position": [
+        252.76,
+        8.75,
+        52.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds5 3",
+      "position": [
+        250.88,
+        -6.25,
+        52.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds5 4",
+      "position": [
+        250.88,
+        -12.25,
+        52.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds5 5",
+      "position": [
+        250.88,
+        -18.25,
+        52.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds5 6",
+      "position": [
+        250.88,
+        -24.25,
+        52.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds5 7",
+      "position": [
+        248.1,
+        -31.25,
+        53.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds5 8",
+      "position": [
+        239.61,
+        -52.61,
+        62.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds5_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds5 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds5 9",
+      "position": [
+        231.13,
+        -73.97,
+        70.52
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.3,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "carpal_fds3_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds3 1",
+      "position": [
+        257.24,
+        28.75,
+        52.12
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds3 2",
+      "position": [
+        257.24,
+        8.75,
+        52.12
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds3 3",
+      "position": [
+        256.48,
+        -6.25,
+        52.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds3 4",
+      "position": [
+        256.48,
+        -12.25,
+        52.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds3 5",
+      "position": [
+        256.48,
+        -18.25,
+        52.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds3 6",
+      "position": [
+        256.48,
+        -24.25,
+        52.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds3 7",
+      "position": [
+        257.52,
+        -31.25,
+        53.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds3 8",
+      "position": [
+        261.46,
+        -57.95,
+        61.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds3_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds3 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds3 9",
+      "position": [
+        265.4,
+        -84.66,
+        68.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.15
+      }
+    },
+    {
+      "id": "carpal_fds4_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fds4 1",
+      "position": [
+        254.68,
+        28.75,
+        52.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fds4 2",
+      "position": [
+        254.68,
+        8.75,
+        52.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fds4 3",
+      "position": [
+        253.28,
+        -6.25,
+        52.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fds4 4",
+      "position": [
+        253.28,
+        -12.25,
+        52.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fds4 5",
+      "position": [
+        253.28,
+        -18.25,
+        52.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fds4 6",
+      "position": [
+        253.28,
+        -24.25,
+        52.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fds4 7",
+      "position": [
+        252.53,
+        -31.25,
+        53.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fds4 8",
+      "position": [
+        249.86,
+        -56.16,
+        60.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fds4_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fds4 in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fds4 9",
+      "position": [
+        247.19,
+        -81.07,
+        67.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "carpal_fpl_1_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 1",
+      "name_ja": "手根管の屈筋腱 fpl 1",
+      "position": [
+        263.96,
+        28.75,
+        48.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_2_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 2",
+      "name_ja": "手根管の屈筋腱 fpl 2",
+      "position": [
+        263.96,
+        8.75,
+        48.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_3_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 3",
+      "name_ja": "手根管の屈筋腱 fpl 3",
+      "position": [
+        264.88,
+        -6.25,
+        50.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_4_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 4",
+      "name_ja": "手根管の屈筋腱 fpl 4",
+      "position": [
+        264.88,
+        -12.25,
+        50.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_5_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 5",
+      "name_ja": "手根管の屈筋腱 fpl 5",
+      "position": [
+        264.88,
+        -18.25,
+        50.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_6_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 6",
+      "name_ja": "手根管の屈筋腱 fpl 6",
+      "position": [
+        264.88,
+        -24.25,
+        51.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_7_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 7",
+      "name_ja": "手根管の屈筋腱 fpl 7",
+      "position": [
+        277.68,
+        -31.25,
+        52.34
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_8_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 8",
+      "name_ja": "手根管の屈筋腱 fpl 8",
+      "position": [
+        290.01,
+        -38.0,
+        65.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "carpal_fpl_9_L",
+      "bone": "capitate_L",
+      "name_en": "Flexor tendon fpl in the carpal tunnel, point 9",
+      "name_ja": "手根管の屈筋腱 fpl 9",
+      "position": [
+        302.34,
+        -44.74,
+        77.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.6,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "median_nerve1_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 1",
+      "name_ja": "正中神経 1",
+      "position": [
+        258.84,
+        28.75,
+        54.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve2_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 2",
+      "name_ja": "正中神経 2",
+      "position": [
+        258.84,
+        8.75,
+        54.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve3_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 3",
+      "name_ja": "正中神経 3",
+      "position": [
+        258.48,
+        -6.25,
+        54.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve4_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 4",
+      "name_ja": "正中神経 4",
+      "position": [
+        258.48,
+        -12.25,
+        54.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve5_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 5",
+      "name_ja": "正中神経 5",
+      "position": [
+        258.48,
+        -18.25,
+        54.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve6_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 6",
+      "name_ja": "正中神経 6",
+      "position": [
+        258.48,
+        -24.25,
+        55.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_nerve7_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve, point 7",
+      "name_ja": "正中神経 7",
+      "position": [
+        259.68,
+        -33.25,
+        55.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.1,
+        "h": 1.05
+      }
+    },
+    {
+      "id": "median_thumb1_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (thumb), point 1",
+      "name_ja": "正中神経の枝 (thumb) 1",
+      "position": [
+        259.14,
+        -29.2,
+        55.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_thumb2_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (thumb), point 2",
+      "name_ja": "正中神経の枝 (thumb) 2",
+      "position": [
+        268.21,
+        -35.55,
+        59.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_thumb3_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (thumb), point 3",
+      "name_ja": "正中神経の枝 (thumb) 3",
+      "position": [
+        281.01,
+        -39.0,
+        59.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_thumb4_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (thumb), point 4",
+      "name_ja": "正中神経の枝 (thumb) 4",
+      "position": [
+        302.34,
+        -44.74,
+        80.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web231_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web23), point 1",
+      "name_ja": "正中神経の枝 (web23) 1",
+      "position": [
+        259.14,
+        -29.2,
+        55.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web232_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web23), point 2",
+      "name_ja": "正中神経の枝 (web23) 2",
+      "position": [
+        262.8,
+        -43.67,
+        58.67
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web233_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web23), point 3",
+      "name_ja": "正中神経の枝 (web23) 3",
+      "position": [
+        267.47,
+        -59.31,
+        63.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web234_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web23), point 4",
+      "name_ja": "正中神経の枝 (web23) 4",
+      "position": [
+        275.26,
+        -85.38,
+        71.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web341_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web34), point 1",
+      "name_ja": "正中神経の枝 (web34) 1",
+      "position": [
+        259.14,
+        -29.2,
+        55.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web342_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web34), point 2",
+      "name_ja": "正中神経の枝 (web34) 2",
+      "position": [
+        259.01,
+        -43.17,
+        58.61
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web343_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web34), point 3",
+      "name_ja": "正中神経の枝 (web34) 3",
+      "position": [
+        257.99,
+        -58.06,
+        63.22
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_web344_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (web34), point 4",
+      "name_ja": "正中神経の枝 (web34) 4",
+      "position": [
+        256.3,
+        -82.86,
+        70.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor1_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (motor), point 1",
+      "name_ja": "正中神経の枝 (motor) 1",
+      "position": [
+        259.14,
+        -29.2,
+        55.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor2_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (motor), point 2",
+      "name_ja": "正中神経の枝 (motor) 2",
+      "position": [
+        264.43,
+        -33.28,
+        59.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor3_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (motor), point 3",
+      "name_ja": "正中神経の枝 (motor) 3",
+      "position": [
+        271.54,
+        -33.32,
+        59.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "median_motor4_L",
+      "bone": "capitate_L",
+      "name_en": "Median nerve branch (motor), point 4",
+      "name_ja": "正中神経の枝 (motor) 4",
+      "position": [
+        283.4,
+        -33.39,
+        69.17
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "retinaculum1_1_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-1",
+      "position": [
+        236.82,
+        -9.08,
+        58.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_2_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-2",
+      "position": [
+        241.28,
+        -8.73,
+        57.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_3_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-3",
+      "position": [
+        245.73,
+        -8.37,
+        57.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_4_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-4",
+      "position": [
+        250.19,
+        -8.01,
+        57.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_5_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-5",
+      "position": [
+        254.64,
+        -7.66,
+        56.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_6_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-6",
+      "position": [
+        259.1,
+        -7.3,
+        56.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_7_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-7",
+      "position": [
+        262.97,
+        -6.94,
+        53.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_8_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-8",
+      "position": [
+        266.6,
+        -6.58,
+        51.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum1_9_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 1, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 1-9",
+      "position": [
+        268.94,
+        -6.23,
+        47.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_1_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-1",
+      "position": [
+        237.1,
+        -14.0,
+        58.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_2_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-2",
+      "position": [
+        240.98,
+        -13.73,
+        58.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_3_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-3",
+      "position": [
+        244.85,
+        -13.47,
+        57.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_4_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-4",
+      "position": [
+        248.73,
+        -13.2,
+        57.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_5_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-5",
+      "position": [
+        252.61,
+        -12.94,
+        56.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_6_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-6",
+      "position": [
+        256.48,
+        -12.67,
+        56.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_7_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-7",
+      "position": [
+        260.36,
+        -12.4,
+        56.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_8_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-8",
+      "position": [
+        264.24,
+        -12.14,
+        55.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum2_9_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 2, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 2-9",
+      "position": [
+        268.12,
+        -11.87,
+        55.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_1_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-1",
+      "position": [
+        245.89,
+        -19.2,
+        55.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_2_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-2",
+      "position": [
+        248.87,
+        -18.87,
+        55.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_3_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-3",
+      "position": [
+        251.84,
+        -18.54,
+        55.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_4_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-4",
+      "position": [
+        254.82,
+        -18.21,
+        55.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_5_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-5",
+      "position": [
+        257.79,
+        -17.88,
+        56.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_6_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-6",
+      "position": [
+        260.77,
+        -17.55,
+        56.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_7_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-7",
+      "position": [
+        263.76,
+        -17.22,
+        55.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_8_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-8",
+      "position": [
+        266.74,
+        -16.89,
+        55.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum3_9_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 3, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 3-9",
+      "position": [
+        269.72,
+        -16.56,
+        55.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_1_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 1",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-1",
+      "position": [
+        246.21,
+        -23.36,
+        54.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_2_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 2",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-2",
+      "position": [
+        249.39,
+        -23.21,
+        55.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_3_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 3",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-3",
+      "position": [
+        252.57,
+        -23.06,
+        56.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_4_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 4",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-4",
+      "position": [
+        255.75,
+        -22.92,
+        56.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_5_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 5",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-5",
+      "position": [
+        258.94,
+        -22.77,
+        57.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_6_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 6",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-6",
+      "position": [
+        261.92,
+        -22.62,
+        55.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_7_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 7",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-7",
+      "position": [
+        264.85,
+        -22.47,
+        54.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_8_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 8",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-8",
+      "position": [
+        267.77,
+        -22.33,
+        53.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "retinaculum4_9_L",
+      "bone": "capitate_L",
+      "name_en": "Transverse carpal ligament, row 4, point 9",
+      "name_ja": "屈筋支帯 (横手根靱帯) 4-9",
+      "position": [
+        270.7,
+        -22.18,
+        51.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "carpal_tunnel_L",
+      "bone": "capitate_L",
+      "name_en": "Carpal tunnel, level of the hook of hamate",
+      "name_ja": "手根管 (有鉤骨の鉤の高さ)",
+      "position": [
+        256.28,
+        -19.75,
+        53.13
+      ],
+      "method": "auto"
     },
     {
       "id": "finger2_dip_L",
