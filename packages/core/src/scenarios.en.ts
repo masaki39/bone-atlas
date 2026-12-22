@@ -239,7 +239,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   llif: t(
     "Lateral lumbar interbody fusion (XLIF / LLIF)",
     "With the patient on the side, a wide cage is inserted laterally through the psoas. Restoring disc height decompresses indirectly.",
-    ["The cage rests on the ring apophysis on both sides", "Beware the lumbar plexus in the psoas (neuromonitoring)", "L5/S1 cannot be reached past the iliac crest"],
+    ["The cage rests on the ring apophysis on both sides", "Beware the lumbar plexus in the psoas (neuromonitoring)", "L5/S1 cannot be reached past the iliac crest", "The ligamentum flavum is not removed; restoring disc height stretches it so it buckles less into the canal"],
     "Degenerative slip",
     "After LLIF (indirect decompression)",
   ),

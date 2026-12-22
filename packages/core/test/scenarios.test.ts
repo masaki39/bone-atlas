@@ -119,6 +119,21 @@ describe("scenarios", () => {
     }
   });
 
+  it("LLIF / OLIF keep the ligamentum flavum and stretch it (indirect decompression)", () => {
+    const lamina = (pose: Parameters<typeof posedLookup>[1]) => {
+      const g = posedLookup(atlas, pose);
+      const [a, b] = [g("L4_canal_post"), g("L5_canal_post")];
+      return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    };
+    for (const id of ["llif", "olif"]) {
+      const s = SCENARIOS.find((x) => x.id === id)!;
+      expect(s.before.soft?.flavum?.length, id).toBeGreaterThan(0);
+      expect(s.after.soft?.flavum, id).toEqual(s.before.soft?.flavum);
+      // 椎弓間の距離が戻る = 黄色靱帯が張られる (描画ではたわみが減る)
+      expect(lamina(s.after.pose ?? {}), id).toBeGreaterThan(lamina(s.before.pose ?? {}));
+    }
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });

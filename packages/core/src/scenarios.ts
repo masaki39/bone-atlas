@@ -782,7 +782,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "側方経路腰椎椎体間固定術 (XLIF / LLIF)",
     name_en: "Lateral lumbar interbody fusion",
     summary: "側臥位で大腰筋を貫いて側方から幅の広いケージを入れる。椎間板高の回復で間接的に除圧する。",
-    points: ["ケージは両側の骨端輪 (アポフィシス) に乗る", "大腰筋内の腰神経叢に注意 (神経モニタリング)", "L5/S1 には腸骨が邪魔で届かない"],
+    points: ["ケージは両側の骨端輪 (アポフィシス) に乗る", "大腰筋内の腰神経叢に注意 (神経モニタリング)", "L5/S1 には腸骨が邪魔で届かない", "黄色靱帯は切除しない。椎間板高が戻ると引き伸ばされ、脊柱管へのたわみが減る"],
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "anterior",
@@ -790,7 +790,8 @@ const DEFS: ScenarioDef[] = [
     before: DEGEN_SPONDY,
     after: {
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
-      soft: { cordCompression: { L4: 0.8 } },
+      // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
+      soft: { cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
       implants: [{ kind: "cage", joint: "L4", type: "LLIF" }],
       arrows: [{ joint: "L4", approach: "lateral", side: "L" }],
     },
@@ -813,7 +814,8 @@ const DEFS: ScenarioDef[] = [
     before: DEGEN_SPONDY,
     after: {
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
-      soft: { cordCompression: { L4: 0.8 } },
+      // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
+      soft: { cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
       implants: [{ kind: "cage", joint: "L4", type: "OLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "oblique", side: "L" }],
     },
