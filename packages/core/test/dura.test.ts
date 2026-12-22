@@ -29,8 +29,7 @@ describe("dural sac", () => {
   });
 
   it("leaves the normal cervical canal open, with the cord inside the dural sac", () => {
-    // C2 は脊柱管前壁のランドマークが前に寄っている (前後径 26 mm) ので C3 から下で見る
-    const levels = ["C3", "C4", "C5", "C6", "C7", "T1"];
+    const levels = ["C2", "C3", "C4", "C5", "C6", "C7", "T1"];
     const geoms = Object.fromEntries(levels.map((v) => [v, geometry(v)]));
     let minClear = Infinity;
     for (let i = 0; i < levels.length - 1; i++) {

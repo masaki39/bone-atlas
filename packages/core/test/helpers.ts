@@ -1,12 +1,15 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Atlas } from "../src/atlas";
 import type { BoneGeometry } from "../src/flavum";
-import type { Manifest, Vec3 } from "../src/types";
+import type { LandmarkOverrides, Manifest, Vec3 } from "../src/types";
 
 const root = new URL("../../../assets/", import.meta.url);
 export const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("manifest.json", root)), "utf8")) as Manifest;
-export const atlas = new Atlas(manifest, "/atlas");
+const manualUrl = new URL("landmarks.manual.json", root);
+/** 手動修正 (assets/landmarks.manual.json)。アプリと同じく自動推定の上に重ねる */
+export const overrides = (existsSync(fileURLToPath(manualUrl)) ? JSON.parse(readFileSync(fileURLToPath(manualUrl), "utf8")) : {}) as LandmarkOverrides;
+export const atlas = new Atlas(manifest, "/atlas", overrides);
 
 /** glb から位置と添字だけを読む。 */
 export function geometry(bone: string): BoneGeometry {
