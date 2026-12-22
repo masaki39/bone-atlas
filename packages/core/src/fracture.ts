@@ -390,6 +390,33 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
   ];
 }
 
+// 天蓋 (関節面は -357 付近) を前外側・後外側・内側の 3 つに分ける面と、骨幹端で折れる高さ (推定)
+const PILON_MEDIAL: CutPlane = { n: [-0.97, 0, -0.22], k: 1.5 };
+const PILON_FRONT: CutPlane = { n: [-0.2, 0, 0.98], k: 1.5 };
+const PILON_FIBULA: CutPlane = { n: [-0.35, 0.937, 0], k: -326 };
+
+/**
+ * ピロン骨折。距骨が脛骨の荷重面を突き上げ、内側・前外側・後外側の骨片が開く。腓骨も折れて足といっしょに上がる。
+ * impaction: 足が上がる量 (mm)、gap: 骨片が開く量 (mm)。骨片の傾きは gap に比例させる (推定)。
+ */
+export function pilonFracture(side: Side, m: { impaction?: number; gap?: number } = {}): FractureSpec[] {
+  const { impaction: up = 0, gap = 0 } = m;
+  const foot: FragmentSpec = { planes: [], pivot: [4, -357, 0], rotate: [0, 0, up * 0.7], shift: [up * 0.3, up, 0] };
+  return [
+    {
+      bone: `tibia_${side}`,
+      fragments: [
+        { planes: [PILON_MEDIAL, { n: [0.45, -0.893, 0], k: 283 }], pivot: [-10, -325, 3], rotate: [0, 0, -gap * 1.6], shift: [-gap * 0.6, up * 0.35, 0] },
+        { planes: [PILON_FRONT, { n: [0, -0.94, 0.342], k: 314 }], pivot: [8, -330, 18], rotate: [-gap * 2.2, 0, gap * 1.2], shift: [gap * 0.45, up * 0.9, gap * 0.9] },
+        { planes: [{ n: [0, -0.94, -0.342], k: 306 }], pivot: [6, -325, -8], rotate: [gap * 1.4, 0, gap * 0.8], shift: [gap * 0.5, up * 0.6, -gap * 0.6] },
+        { planes: [] },
+      ],
+    },
+    { bone: `fibula_${side}`, fragments: [{ planes: [PILON_FIBULA] }, foot] },
+    ...movedFoot(side, foot),
+  ];
+}
+
 /**
  * 足関節の外側靱帯損傷による不安定。足の骨がまとまって、下腿に対して前へずれ、内がえしに傾く (距骨の内側の角が支点)。
  * tilt: 内がえしの角度 (度)、forward: 前へのずれ (mm)。

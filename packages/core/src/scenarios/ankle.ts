@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, talarNeckFracture } from "../fracture";
+import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -49,6 +49,15 @@ const HEELCORD: SceneSpec = { soft: none, heading: 20 };
 const HEELCORD_FOCUS = ["achilles6_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
+
+/** ピロン骨折 (左)。前から見る。固定した図では、下腿の創外固定まで入れる */
+const PILON: SceneSpec = { soft: none, heading: 8 };
+const PILON_FOCUS = ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"];
+const pilonBroken: SceneSpec = { ...PILON, fractures: pilonFracture("L", { impaction: 8, gap: 5 }) };
+/** 引いて長さが戻った状態。関節面の骨片はまだ開いている */
+const PILON_PULLED = pilonFracture("L", { gap: 2.5 });
+const FRAME: ImplantSpec[] = [{ kind: "ankleFixatorPins", side: "L" }, { kind: "ankleFixatorBars", side: "L" }];
+const PILON_PLATES: ImplantSpec[] = [{ kind: "fibularPlate", side: "L" }, { kind: "pilonPlate", side: "L", face: "anterolateral" }, { kind: "pilonPlate", side: "L", face: "medial" }];
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -106,6 +115,128 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, length and diameter of the plate and screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "pilon-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "ピロン骨折 (左、脛骨天蓋骨折)",
+    name_en: "Pilon fracture (left, tibial plafond)",
+    summary: "高い所から落ちるなどで距骨が突き上げ、脛骨の荷重面 (天蓋) が割れて開く。足は短縮し、腓骨も折れている。",
+    points: [
+      "果部骨折がひねりで起こるのに対し、ピロン骨折は縦の力で起こり、体重を受ける関節面そのものが壊れる。下肢の骨折の約 1% とまれ",
+      "関節面はおもに 3 つに割れる: 前外側 (Chaput)、後外側 (Volkmann)、内側。中央が骨にめり込むこともあり、CT で確かめる",
+      "皮膚と軟部組織の傷みが治療の時期を決める。腫れたまますぐに切開した時代には、深い感染や傷の問題が 3 割を超えた報告がある",
+      "うまく治療しても、約 26% に外傷後の変形性関節症が起こるという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: PILON_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: PILON,
+    after: pilonBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と向き、足が上がる量 (8 mm)、骨片の開きと傾き", "粉砕した小さな骨片と、中央のめり込みは描いていない", "靱帯・軟骨・皮膚は描いていない"],
+    en: {
+      name: "Pilon fracture (left, tibial plafond)",
+      summary: "In a fall from a height, for example, the talus is driven upward and the weight-bearing surface of the tibia (the plafond) splits apart. The limb is shortened and the fibula is broken too.",
+      points: [
+        "Malleolar fractures come from twisting. A pilon fracture comes from axial force and destroys the weight-bearing surface itself. It is rare, about 1% of lower limb fractures",
+        "The joint surface breaks into three main fragments: anterolateral (Chaput), posterolateral (Volkmann) and medial. The center may also be impacted, which CT shows",
+        "The condition of the skin and soft tissue sets the timing. When swollen limbs were opened at once, some series reported deep infection or wound problems in over 30%",
+        "Even with good treatment, post-traumatic arthritis is reported in about 26%",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines, how far the foot rises (8 mm), and the spread and tilt of the fragments", "Small comminuted fragments and central impaction are not drawn", "Ligaments, cartilage and skin are not drawn"],
+    },
+  },
+  {
+    id: "pilon-fixator",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "ピロン骨折の創外固定 (左、足関節をまたぐデルタ型)",
+    name_en: "Ankle-spanning external fixator for a pilon fracture (left, delta frame)",
+    summary: "脛骨の 2 本のピンと、踵骨を貫く 1 本のピンを体の外の棒でつなぎ、足を引いた位置で保つ。腫れが引くまでの一時的な固定。",
+    points: [
+      "2 段階で治すのが標準。まず創外固定で長さと向きを戻し、腫れが引くのを待ってから関節面を戻す",
+      "ピンはあとの切開とプレートの場所から離す。CT は、引いて長さが戻ってから撮ると骨片の位置が分かりやすい",
+      "棒が踵を後ろへ引くので、骨折部が前後にずれやすい。踵の下に枕を入れるなどして直す",
+      "足が下を向いて固まらないように、中足部か前足部にもピンを足すことがある",
+      "腓骨を同じ日に固定するかは意見が分かれる。長さの目安になるが、あとの切開の場所を妨げないことが条件",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: ["ankle_fixator_pin2_L", "ankle_fixator_heel_lateral_L", "ankle_fixator_heel_medial_L"],
+    view: "anterior",
+    measures: [],
+    before: pilonBroken,
+    after: { ...PILON, fractures: PILON_PULLED, implants: FRAME },
+    steps: (before, after) => [{ ...before, implants: FRAME.slice(0, 1) }, { ...after, implants: FRAME.slice(0, 1) }],
+    stepLabels: ["骨折から離して脛骨に 2 本、踵骨に 1 本のピンを入れる", "踵のピンを引いて、長さと向きを戻す", "棒でつなぎ、引いた位置で保つ"],
+    beforeLabel: "骨折",
+    afterLabel: "創外固定後",
+    assumptions: [STEP_ASSUMPTION, "ピンの太さ (5 mm)・高さ・向きと、棒の太さ・組み方", "引いたあとに関節面に残るずれ", "中足部のピンと皮膚は描いていない"],
+    en: {
+      name: "Ankle-spanning external fixator for a pilon fracture (left, delta frame)",
+      summary: "Two pins in the tibia and one through the calcaneus are joined by bars outside the body to hold the foot pulled out to length. It is temporary, until the swelling settles.",
+      points: [
+        "Staged treatment is the standard: first restore length and alignment with a fixator, then wait for the swelling to settle before reducing the joint surface",
+        "Pins are kept away from the later incisions and plates. CT shows the fragments better once length has been restored",
+        "The bars pull the heel backward, so the fracture tends to shift front to back. A bump under the heel is one way to correct it",
+        "A pin in the midfoot or forefoot may be added so the foot does not stiffen pointing down",
+        "Whether to fix the fibula on the same day is debated. It guides length, but must not get in the way of later incisions",
+      ],
+      steps: ["Place two pins in the tibia, away from the fracture, and one in the calcaneus", "Pull on the heel pin to restore length and alignment", "Join them with bars to hold the position"],
+      beforeLabel: "Fractured",
+      afterLabel: "In the fixator",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness (5 mm), height and direction of the pins, and the bars and their layout", "The displacement left in the joint surface after traction", "The midfoot pin and skin are not drawn"],
+    },
+  },
+  {
+    id: "pilon-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "ピロン骨折のプレート固定 (左)",
+    name_en: "Plate fixation of a pilon fracture (left)",
+    summary: "腫れが引いてから創外固定を外し、割れた関節面を組み立て直して、プレートで骨幹部につなぐ。",
+    points: [
+      "手術の合図は日数よりも皮膚。腫れが引いてしわが寄り、水ぶくれが治るのを待つ。多くは受傷後 7〜14 日ごろ",
+      "順番の考え方: 腓骨で長さを決め、関節面を戻し、すき間に骨を足し、プレートで骨幹部を支える",
+      "前外側から入るか前内側から入るかは、CT で前の骨折線がどこに出るかで決める。前外側の骨片を外へ開くと、中央のめり込みが見える",
+      "段階を踏んでも、深い感染は 9% ほど残るという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: PILON_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...PILON, fractures: PILON_PULLED },
+    after: { ...PILON, fractures: pilonFracture("L"), implants: PILON_PLATES },
+    steps: (before, after) => [{ ...before, implants: PILON_PLATES.slice(0, 1) }, { ...after, implants: PILON_PLATES.slice(0, 1) }, { ...after, implants: PILON_PLATES.slice(0, 2) }],
+    stepLabels: ["腓骨をプレートで固定し、長さの目安にする", "関節面の骨片を戻す", "前外側のプレートと、関節面を支えるスクリューを入れる", "内側のプレートで骨幹部とつなぐ"],
+    beforeLabel: "創外固定で待ったあと",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と、手術の前に残っているずれ", "プレートの形・位置・枚数と、スクリューの太さ・本数・向き", "骨移植と、外した創外固定のピンの孔は描いていない"],
+    en: {
+      name: "Plate fixation of a pilon fracture (left)",
+      summary: "Once the swelling has settled, the fixator is removed, the broken joint surface is rebuilt, and plates join it to the shaft.",
+      points: [
+        "The skin, more than the calendar, gives the signal: swelling gone, skin wrinkling, blisters healed. This is often about 7–14 days after injury",
+        "The usual sequence: set the length with the fibula, rebuild the joint surface, graft the gap, and support it with a plate to the shaft",
+        "CT shows where the front fracture line exits, which decides between an anterolateral and an anteromedial approach. Opening the anterolateral fragment outward exposes the central impaction",
+        "Even with staging, deep infection is reported to remain at up to about 9%",
+      ],
+      steps: ["Plate the fibula as a guide to length", "Reduce the fragments of the joint surface", "Add the anterolateral plate and the screws that support the joint surface", "Join it to the shaft with a medial plate"],
+      beforeLabel: "After waiting in the fixator",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement left before surgery", "The shape, position and number of the plates, and the thickness, number and direction of the screws", "Bone graft and the pin holes left by the fixator are not drawn"],
     },
   },
   {

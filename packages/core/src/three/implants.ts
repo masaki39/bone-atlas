@@ -495,6 +495,9 @@ export class Implants {
       case "labrum":
       case "labrumAnchors":
       case "labrumSutures":
+      case "ankleFixatorPins":
+      case "ankleFixatorBars":
+      case "pilonPlate":
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
@@ -767,6 +770,11 @@ export class Implants {
       case "labrumAnchors":
       case "labrumSutures":
         return this.addLabrumRepair(ctx, spec.side, spec.kind === "labrumSutures");
+      case "ankleFixatorPins":
+      case "ankleFixatorBars":
+        return this.addAnkleFixator(ctx, spec.side, spec.kind === "ankleFixatorPins");
+      case "pilonPlate":
+        return this.addPilonPlate(ctx, spec.side, spec.face);
       case "kneeFixatorPins":
       case "kneeFixatorBars":
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
@@ -1148,6 +1156,7 @@ export class Implants {
     const holes = ids.map((id) => v3(ctx.local(`${id}_${side}`)));
     const tips = ids.map((id) => v3(ctx.local(`${id}_tip_${side}`)));
     const out = holes[0].clone().sub(tips[0]).normalize();
+    for (const h of holes) h.addScaledVector(out, 1.2); // 骨の面に埋もれないように浮かせる
     const n = holes.length - 1;
     const extend = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(a.clone().sub(b).setLength(6));
     const line = new THREE.CatmullRomCurve3([extend(holes[0], holes[1]), ...holes, extend(holes[n], holes[n - 1])]).getSpacedPoints(48);
@@ -1533,6 +1542,54 @@ export class Implants {
         mesh.geometry = buildTube(at.map((t) => curve.getPoint(t / (q.length - 1))), at.map((t) => radii[k(t)] + (radii[k(t) + 1] - radii[k(t)]) * (t - k(t))), 16, 2);
       }
     });
+  }
+
+  /** 足関節をまたぐデルタ型の創外固定。棒は、脛骨のピンをつなぐ 1 本と、そこから踵骨のピンの両端へ下りる 2 本 */
+  private addAnkleFixator(ctx: SceneContext, side: Side, pins: boolean): void {
+    if (!ctx.atlas.landmarks.has(`ankle_fixator_pin1_${side}`)) return;
+    const at = (x: string) => v3(ctx.local(`ankle_fixator_${x}_${side}`));
+    const [tibia, heel] = [`tibia_${side}`, `calcaneus_${side}`];
+    const [lateral, medial] = [at("heel_lateral"), at("heel_medial")];
+    if (pins) {
+      const pin = (bone: string, a: THREE.Vector3, b: THREE.Vector3, name: string) => {
+        const g = new THREE.Group();
+        g.name = `ankle-fixator-pin-${name}-${side}`;
+        g.userData.axis = a.clone().sub(b).normalize();
+        g.add(cylinderBetween(a, b, 2.5, this.materials.ti));
+        this.attach(ctx, bone, b.toArray(), g);
+      };
+      for (const i of [1, 2]) pin(tibia, at(`pin${i}`), at(`pin${i}_tip`), `${i}`);
+      pin(heel, medial, lateral, "heel");
+      return;
+    }
+    const g = new THREE.Group();
+    g.name = `ankle-fixator-bars-${side}`;
+    const bar = (a: THREE.Vector3, b: THREE.Vector3, over: number) => {
+      const d = b.clone().sub(a).setLength(over);
+      g.add(cylinderBetween(a.clone().sub(d), b.clone().add(d), 5, this.materials.carbon));
+    };
+    const clamp = (p: THREE.Vector3, along: THREE.Vector3, size = 8) => g.add(cylinderBetween(p.clone().addScaledVector(along, -size), p.clone().addScaledVector(along, size), 8.5, this.materials.plate));
+    const [low, high] = [1, 2].map((i) => at(`pin${i}`).lerp(at(`pin${i}_tip`), 12 / at(`pin${i}`).distanceTo(at(`pin${i}_tip`))));
+    const down = low.clone().sub(high).normalize();
+    const across = lateral.clone().sub(medial).normalize();
+    bar(high, low.clone().addScaledVector(down, 34), 12);
+    for (const p of [low, high]) clamp(p, down);
+    [medial, lateral].forEach((end, i) => {
+      const s = i ? 1 : -1;
+      const top = low.clone().addScaledVector(down, 16 + 16 * i).addScaledVector(across, s * 11);
+      const foot = end.clone().addScaledVector(across, -s * 12);
+      bar(top, foot, 10);
+      clamp(foot, foot.clone().sub(top).normalize());
+      g.add(cylinderBetween(top.clone().addScaledVector(across, -s * 15), top.clone().addScaledVector(across, s * 6), 8, this.materials.plate));
+    });
+    this.attach(ctx, tibia, at("pin2_tip").toArray(), g);
+  }
+
+  /** 脛骨遠位のプレート。前外側は頭が広く、関節面のすぐ上に並べたスクリューで骨片を支える */
+  private addPilonPlate(ctx: SceneContext, side: Side, face: "anterolateral" | "medial"): void {
+    const front = face === "anterolateral";
+    this.addContouredPlate(ctx, { bone: `tibia_${side}`, prefix: `pilon_${face}`, side, points: 7, screws: [5, 6, 7], ends: [front ? 4 : 5, 7], radius: 1.75, name: `pilon-${face}-plate`, lift: 0.8 }, (q, p) => ({ half: 5.5 + (front ? 8 : 1.5) * (1 - THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 5, 20)) }));
+    if (front) for (const i of [1, 2, 3]) this.addLimbScrew(ctx, `tibia_${side}`, `pilon_raft${i}`, side, 3.5, `pilon_anterolateral5_${side}`);
   }
 
   /** 膝をまたぐ創外固定。ピンは太さ 5 mm、棒は 11 mm。ピンは両側の骨に 2 本ずつ (棒と留め具の形は推定) */

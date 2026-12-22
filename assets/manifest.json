@@ -3836,6 +3836,460 @@
       "method": "auto"
     },
     {
+      "id": "pilon_anterolateral1_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 1",
+      "name_ja": "ピロン骨折の前外側プレートの位置 1",
+      "position": [
+        -87.47,
+        -799.58,
+        10.65
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.47,
+        "ny": -0.02,
+        "nz": 0.88
+      }
+    },
+    {
+      "id": "pilon_anterolateral2_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 2",
+      "name_ja": "ピロン骨折の前外側プレートの位置 2",
+      "position": [
+        -84.83,
+        -790.59,
+        10.51
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.51,
+        "ny": -0.02,
+        "nz": 0.86
+      }
+    },
+    {
+      "id": "pilon_anterolateral3_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 3",
+      "name_ja": "ピロン骨折の前外側プレートの位置 3",
+      "position": [
+        -81.93,
+        -780.62,
+        11.45
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.56,
+        "ny": -0.01,
+        "nz": 0.83
+      }
+    },
+    {
+      "id": "pilon_anterolateral4_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 4",
+      "name_ja": "ピロン骨折の前外側プレートの位置 4",
+      "position": [
+        -83.09,
+        -766.59,
+        10.42
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.67,
+        "ny": -0.01,
+        "nz": 0.74
+      }
+    },
+    {
+      "id": "pilon_anterolateral5_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 5",
+      "name_ja": "ピロン骨折の前外側プレートの位置 5",
+      "position": [
+        -84.52,
+        -751.58,
+        10.55
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.75,
+        "ny": -0.01,
+        "nz": 0.66
+      }
+    },
+    {
+      "id": "pilon_anterolateral5_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, screw 5 tip",
+      "name_ja": "ピロン骨折の前外側プレートのスクリュー 5 の先",
+      "position": [
+        -63.94,
+        -751.32,
+        -7.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_anterolateral6_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 6",
+      "name_ja": "ピロン骨折の前外側プレートの位置 6",
+      "position": [
+        -85.56,
+        -735.58,
+        11.24
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.79,
+        "ny": -0.01,
+        "nz": 0.61
+      }
+    },
+    {
+      "id": "pilon_anterolateral6_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, screw 6 tip",
+      "name_ja": "ピロン骨折の前外側プレートのスクリュー 6 の先",
+      "position": [
+        -64.49,
+        -735.37,
+        -5.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_anterolateral7_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, point 7",
+      "name_ja": "ピロン骨折の前外側プレートの位置 7",
+      "position": [
+        -86.31,
+        -719.59,
+        12.01
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.82,
+        "ny": -0.01,
+        "nz": 0.57
+      }
+    },
+    {
+      "id": "pilon_anterolateral7_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon anterolateral plate, screw 7 tip",
+      "name_ja": "ピロン骨折の前外側プレートのスクリュー 7 の先",
+      "position": [
+        -64.99,
+        -719.41,
+        -2.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_medial1_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 1",
+      "name_ja": "ピロン骨折の内側プレートの位置 1",
+      "position": [
+        -45.1,
+        -804.69,
+        3.21
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.96,
+        "ny": -0.01,
+        "nz": 0.26
+      }
+    },
+    {
+      "id": "pilon_medial2_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 2",
+      "name_ja": "ピロン骨折の内側プレートの位置 2",
+      "position": [
+        -50.8,
+        -794.71,
+        6.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.95,
+        "ny": -0.01,
+        "nz": 0.31
+      }
+    },
+    {
+      "id": "pilon_medial3_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 3",
+      "name_ja": "ピロン骨折の内側プレートの位置 3",
+      "position": [
+        -57.06,
+        -782.67,
+        5.87
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.92,
+        "ny": -0.01,
+        "nz": 0.38
+      }
+    },
+    {
+      "id": "pilon_medial4_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 4",
+      "name_ja": "ピロン骨折の内側プレートの位置 4",
+      "position": [
+        -62.86,
+        -767.65,
+        7.13
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.88,
+        "ny": -0.02,
+        "nz": 0.47
+      }
+    },
+    {
+      "id": "pilon_medial5_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 5",
+      "name_ja": "ピロン骨折の内側プレートの位置 5",
+      "position": [
+        -65.67,
+        -752.65,
+        8.09
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.84,
+        "ny": -0.02,
+        "nz": 0.53
+      }
+    },
+    {
+      "id": "pilon_medial5_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, screw 5 tip",
+      "name_ja": "ピロン骨折の内側プレートのスクリュー 5 の先",
+      "position": [
+        -87.43,
+        -752.21,
+        -5.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_medial6_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 6",
+      "name_ja": "ピロン骨折の内側プレートの位置 6",
+      "position": [
+        -67.92,
+        -736.65,
+        9.16
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.83,
+        "ny": -0.02,
+        "nz": 0.56
+      }
+    },
+    {
+      "id": "pilon_medial6_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, screw 6 tip",
+      "name_ja": "ピロン骨折の内側プレートのスクリュー 6 の先",
+      "position": [
+        -87.43,
+        -736.24,
+        -4.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_medial7_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, point 7",
+      "name_ja": "ピロン骨折の内側プレートの位置 7",
+      "position": [
+        -69.99,
+        -720.65,
+        9.79
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.82,
+        "ny": -0.02,
+        "nz": 0.58
+      }
+    },
+    {
+      "id": "pilon_medial7_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon medial plate, screw 7 tip",
+      "name_ja": "ピロン骨折の内側プレートのスクリュー 7 の先",
+      "position": [
+        -87.44,
+        -720.27,
+        -2.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft1_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon subchondral screw 1 entry",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 1 の入口",
+      "position": [
+        -94.96,
+        -799.42,
+        5.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon subchondral screw 1 tip",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 1 の先",
+      "position": [
+        -79.42,
+        -798.89,
+        -23.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft2_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon subchondral screw 2 entry",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 2 の入口",
+      "position": [
+        -87.47,
+        -799.58,
+        10.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon subchondral screw 2 tip",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 2 の先",
+      "position": [
+        -70.37,
+        -799.0,
+        -21.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft3_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon subchondral screw 3 entry",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 3 の入口",
+      "position": [
+        -79.0,
+        -799.7,
+        13.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft3_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Pilon subchondral screw 3 tip",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 3 の先",
+      "position": [
+        -62.54,
+        -799.15,
+        -16.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin1_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fixator, tibial pin 1, outer end",
+      "name_ja": "足関節の創外固定: 脛骨のピン 1 の外の端",
+      "position": [
+        -66.63,
+        -676.39,
+        89.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fixator, tibial pin 1, tip",
+      "name_ja": "足関節の創外固定: 脛骨のピン 1 の先",
+      "position": [
+        -79.19,
+        -674.28,
+        -3.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin2_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fixator, tibial pin 2, outer end",
+      "name_ja": "足関節の創外固定: 脛骨のピン 2 の外の端",
+      "position": [
+        -68.02,
+        -636.43,
+        92.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fixator, tibial pin 2, tip",
+      "name_ja": "足関節の創外固定: 脛骨のピン 2 の先",
+      "position": [
+        -80.68,
+        -634.3,
+        -1.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_heel_lateral_R",
+      "bone": "calcaneus_R",
+      "name_en": "Ankle fixator, calcaneal pin, lateral end",
+      "name_ja": "足関節の創外固定: 踵骨のピンの外側の端",
+      "position": [
+        -141.83,
+        -859.08,
+        -82.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_heel_medial_R",
+      "bone": "calcaneus_R",
+      "name_en": "Ankle fixator, calcaneal pin, medial end",
+      "name_ja": "足関節の創外固定: 踵骨のピンの内側の端",
+      "position": [
+        2.09,
+        -861.9,
+        4.17
+      ],
+      "method": "auto"
+    },
+    {
       "id": "metatarsal1_base_R",
       "bone": "metatarsal1_R",
       "name_en": "Base of first metatarsal (axis)",
@@ -17925,6 +18379,460 @@
         59.75,
         -839.24,
         3.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_anterolateral1_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 1",
+      "name_ja": "ピロン骨折の前外側プレートの位置 1",
+      "position": [
+        85.48,
+        -797.19,
+        11.13
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.42,
+        "ny": -0.02,
+        "nz": 0.91
+      }
+    },
+    {
+      "id": "pilon_anterolateral2_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 2",
+      "name_ja": "ピロン骨折の前外側プレートの位置 2",
+      "position": [
+        82.93,
+        -788.21,
+        11.56
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.45,
+        "ny": -0.02,
+        "nz": 0.89
+      }
+    },
+    {
+      "id": "pilon_anterolateral3_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 3",
+      "name_ja": "ピロン骨折の前外側プレートの位置 3",
+      "position": [
+        80.78,
+        -778.24,
+        12.04
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.51,
+        "ny": -0.02,
+        "nz": 0.86
+      }
+    },
+    {
+      "id": "pilon_anterolateral4_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 4",
+      "name_ja": "ピロン骨折の前外側プレートの位置 4",
+      "position": [
+        82.14,
+        -764.21,
+        11.54
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.62,
+        "ny": -0.02,
+        "nz": 0.78
+      }
+    },
+    {
+      "id": "pilon_anterolateral5_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 5",
+      "name_ja": "ピロン骨折の前外側プレートの位置 5",
+      "position": [
+        83.4,
+        -749.19,
+        11.49
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.7,
+        "ny": -0.01,
+        "nz": 0.71
+      }
+    },
+    {
+      "id": "pilon_anterolateral5_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, screw 5 tip",
+      "name_ja": "ピロン骨折の前外側プレートのスクリュー 5 の先",
+      "position": [
+        64.18,
+        -748.79,
+        -8.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_anterolateral6_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 6",
+      "name_ja": "ピロン骨折の前外側プレートの位置 6",
+      "position": [
+        84.6,
+        -733.2,
+        12.18
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.75,
+        "ny": -0.01,
+        "nz": 0.66
+      }
+    },
+    {
+      "id": "pilon_anterolateral6_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, screw 6 tip",
+      "name_ja": "ピロン骨折の前外側プレートのスクリュー 6 の先",
+      "position": [
+        64.72,
+        -732.85,
+        -5.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_anterolateral7_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, point 7",
+      "name_ja": "ピロン骨折の前外側プレートの位置 7",
+      "position": [
+        85.63,
+        -717.21,
+        13.09
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.78,
+        "ny": -0.01,
+        "nz": 0.62
+      }
+    },
+    {
+      "id": "pilon_anterolateral7_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon anterolateral plate, screw 7 tip",
+      "name_ja": "ピロン骨折の前外側プレートのスクリュー 7 の先",
+      "position": [
+        65.53,
+        -716.91,
+        -2.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_medial1_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 1",
+      "name_ja": "ピロン骨折の内側プレートの位置 1",
+      "position": [
+        44.91,
+        -802.21,
+        1.99
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.98,
+        "ny": -0.01,
+        "nz": 0.2
+      }
+    },
+    {
+      "id": "pilon_medial2_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 2",
+      "name_ja": "ピロン骨折の内側プレートの位置 2",
+      "position": [
+        51.07,
+        -792.24,
+        4.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.97,
+        "ny": -0.01,
+        "nz": 0.25
+      }
+    },
+    {
+      "id": "pilon_medial3_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 3",
+      "name_ja": "ピロン骨折の内側プレートの位置 3",
+      "position": [
+        56.88,
+        -780.2,
+        4.73
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.95,
+        "ny": -0.01,
+        "nz": 0.32
+      }
+    },
+    {
+      "id": "pilon_medial4_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 4",
+      "name_ja": "ピロン骨折の内側プレートの位置 4",
+      "position": [
+        62.3,
+        -765.2,
+        6.28
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.91,
+        "ny": -0.02,
+        "nz": 0.42
+      }
+    },
+    {
+      "id": "pilon_medial5_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 5",
+      "name_ja": "ピロン骨折の内側プレートの位置 5",
+      "position": [
+        65.49,
+        -750.21,
+        7.54
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.88,
+        "ny": -0.02,
+        "nz": 0.48
+      }
+    },
+    {
+      "id": "pilon_medial5_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, screw 5 tip",
+      "name_ja": "ピロン骨折の内側プレートのスクリュー 5 の先",
+      "position": [
+        87.6,
+        -749.73,
+        -4.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_medial6_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 6",
+      "name_ja": "ピロン骨折の内側プレートの位置 6",
+      "position": [
+        67.72,
+        -734.22,
+        8.76
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.86,
+        "ny": -0.02,
+        "nz": 0.51
+      }
+    },
+    {
+      "id": "pilon_medial6_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, screw 6 tip",
+      "name_ja": "ピロン骨折の内側プレートのスクリュー 6 の先",
+      "position": [
+        87.55,
+        -733.77,
+        -2.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_medial7_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, point 7",
+      "name_ja": "ピロン骨折の内側プレートの位置 7",
+      "position": [
+        69.42,
+        -718.22,
+        9.62
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.85,
+        "ny": -0.02,
+        "nz": 0.52
+      }
+    },
+    {
+      "id": "pilon_medial7_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon medial plate, screw 7 tip",
+      "name_ja": "ピロン骨折の内側プレートのスクリュー 7 の先",
+      "position": [
+        87.31,
+        -717.8,
+        -1.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft1_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon subchondral screw 1 entry",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 1 の入口",
+      "position": [
+        77.26,
+        -797.34,
+        14.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon subchondral screw 1 tip",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 1 の先",
+      "position": [
+        62.9,
+        -796.59,
+        -16.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft2_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon subchondral screw 2 entry",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 2 の入口",
+      "position": [
+        85.48,
+        -797.19,
+        11.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon subchondral screw 2 tip",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 2 の先",
+      "position": [
+        71.08,
+        -796.43,
+        -20.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft3_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon subchondral screw 3 entry",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 3 の入口",
+      "position": [
+        93.12,
+        -797.0,
+        6.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pilon_raft3_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Pilon subchondral screw 3 tip",
+      "name_ja": "ピロン骨折の関節面を支えるスクリュー 3 の先",
+      "position": [
+        80.08,
+        -796.32,
+        -22.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin1_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fixator, tibial pin 1, outer end",
+      "name_ja": "足関節の創外固定: 脛骨のピン 1 の外の端",
+      "position": [
+        61.03,
+        -674.39,
+        88.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fixator, tibial pin 1, tip",
+      "name_ja": "足関節の創外固定: 脛骨のピン 1 の先",
+      "position": [
+        79.54,
+        -671.79,
+        -3.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin2_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fixator, tibial pin 2, outer end",
+      "name_ja": "足関節の創外固定: 脛骨のピン 2 の外の端",
+      "position": [
+        62.4,
+        -634.44,
+        90.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_pin2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fixator, tibial pin 2, tip",
+      "name_ja": "足関節の創外固定: 脛骨のピン 2 の先",
+      "position": [
+        81.17,
+        -631.8,
+        -1.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_heel_lateral_L",
+      "bone": "calcaneus_L",
+      "name_en": "Ankle fixator, calcaneal pin, lateral end",
+      "name_ja": "足関節の創外固定: 踵骨のピンの外側の端",
+      "position": [
+        138.13,
+        -858.58,
+        -87.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fixator_heel_medial_L",
+      "bone": "calcaneus_L",
+      "name_en": "Ankle fixator, calcaneal pin, medial end",
+      "name_ja": "足関節の創外固定: 踵骨のピンの内側の端",
+      "position": [
+        0.62,
+        -862.11,
+        8.71
       ],
       "method": "auto"
     },
