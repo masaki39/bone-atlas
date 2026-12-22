@@ -88,7 +88,7 @@ class HipJoint {
       const n = LUNATE.notch * deg;
       this.shapeRing(this.rimSpurs, this.deep, 82 * deg, this.r + HIP_JOINT_SPACE + 4, [n, 2 * Math.PI - n], (az) => {
         const up = 0.5 - 0.5 * Math.cos(az);
-        return h.rimSpurs * Math.max(0.05, Math.sin(((az - n) / (2 * Math.PI - 2 * n)) * Math.PI) ** 0.5) * (1 + 3.6 * bumps(az, 2) * up);
+        return h.rimSpurs * Math.max(0.0025, Math.sin(((az - n) / (2 * Math.PI - 2 * n)) * Math.PI)) ** 0.5 * (1 + 3.6 * bumps(az, 2) * up);
       });
     }
   }
