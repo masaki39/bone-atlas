@@ -554,6 +554,20 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+/** 橈骨遠位の成長軟骨の高さと厚さ (推定。pipeline/radius_physis.py と同じ)。関節面の 8〜10 mm 近位 */
+export const DISTAL_PHYSIS = { level: -36, thickness: 1.6 };
+
+/**
+ * 小児の橈骨遠位骨端線損傷 (Salter-Harris II 型)。成長軟骨の近位の面で離れ、背側に三角形の骨幹端の骨片が付く。手は遠位の骨片と動く。
+ * dorsal: 背側への傾き (度)、shift: 背側へのずれ、shortening: 短縮 (mm)。骨片の形は推定
+ */
+export function distalRadiusPhysealFracture(side: Side, m: { dorsal?: number; shift?: number; shortening?: number } = {}): FractureSpec[] {
+  const top = DISTAL_PHYSIS.level;
+  const distal: FragmentSpec = { planes: [], pivot: [0, top, -5], rotate: [m.dorsal ?? 0, 0, 0], shift: [0, m.shortening ?? 0, -(m.shift ?? 0)] };
+  const shaft: CutPlane[] = [{ n: [0, 1, 0], k: top }, { n: [0, 0.404, 0.915], k: 0.404 * top + 0.915 * 2 }];
+  return [{ bone: `radius_${side}`, fragments: [{ planes: shaft }, distal] }, ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] }))];
+}
+
 // ------------------------------------------------------------ 前腕の骨幹部
 
 const RADIAL_SHAFT: CutPlane = { n: [0.25, 0.95, 0.19], k: 64.5 };

@@ -9,12 +9,13 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
-import { TUBE } from "../deform";
-import { limbAxes, RSA, RSA_OPENING } from "../fracture";
+import { TUBE, type CutTree } from "../deform";
+import { DISTAL_PHYSIS, limbAxes, RSA, RSA_OPENING } from "../fracture";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, buildTube, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
+import { cutSolid } from "./solid";
 
 const v3 = (p: Vec3) => new THREE.Vector3(...p);
 
@@ -807,6 +808,10 @@ export class Implants {
         return this.addTerminalExtensor(ctx, spec.side);
       case "supracondylarPin":
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
+      case "growthPlate":
+        return this.addGrowthPlate(ctx, spec.side);
+      case "radiusPhysisPin":
+        return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 7, 0.8);
       case "lateralCondylePin":
         return this.addElbowPin(ctx, spec.side, `lateral_condyle_pin${spec.index}`);
       case "phalanxWire":
@@ -1556,16 +1561,40 @@ export class Implants {
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
   }
 
-  /** 小児の肘の骨折の鋼線 (太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm (外側顆では 7 mm) 延ばす (推定) */
-  private addElbowPin(ctx: SceneContext, side: Side, id: string): void {
+  /** 橈骨遠位の成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる */
+  private addGrowthPlate(ctx: SceneContext, side: Side): void {
+    const bone = `radius_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    const g = ctx.geometry?.(bone);
+    if (!f || !g) return;
+    const { level, thickness } = DISTAL_PHYSIS;
+    const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Float32Array.from(g.positions), 3)).setIndex([...Array.from(g.index)]);
+    src.computeVertexNormals();
+    const tree: CutTree = { plane: { n: [0, 1, 0], k: level }, above: "keep", below: { plane: { n: [0, 1, 0], k: level - thickness }, above: "frag0", below: "keep" } };
+    const slab = cutSolid(g.positions, src.getAttribute("normal").array, g.index, tree, f).get("frag0");
+    if (!slab) return;
+    slab.computeBoundingBox();
+    const at = toLocal(f, slab.boundingBox!.getCenter(new THREE.Vector3()).toArray());
+    const pos = slab.getAttribute("position");
+    for (let i = 0; i < pos.count; i++) {
+      const [l, u, a] = toLocal(f, [pos.getX(i), pos.getY(i), pos.getZ(i)]);
+      pos.setXYZ(i, ...fromLocal(f, [at[0] + (l - at[0]) * 1.05, u, at[2] + (a - at[2]) * 1.07]));
+    }
+    const mesh = new THREE.Mesh(slab, this.materials.meniscus);
+    mesh.name = `growth-plate-${side}`;
+    this.attach(ctx, bone, fromLocal(f, [0, level - thickness / 2, 4]), mesh);
+  }
+
+  /** 小児の骨折の鋼線 (肘は太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm (外側顆では 7 mm) 延ばす (推定) */
+  private addElbowPin(ctx: SceneContext, side: Side, id: string, bone = "humerus", out = id.startsWith("lateral") ? 7 : 12, radius = 0.9): void {
     if (!ctx.atlas.landmarks.has(`${id}_tip_${side}`)) return;
     const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`${id}${x}_${side}`)));
     const axis = a.clone().sub(b).normalize();
     const g = new THREE.Group();
     g.name = `${id.replaceAll("_", "-")}-${side}`;
     g.userData.axis = axis;
-    g.add(cylinderBetween(a.clone().addScaledVector(axis, id.startsWith("lateral") ? 7 : 12), b, 0.9, this.materials.ti));
-    this.attach(ctx, `humerus_${side}`, b.toArray(), g);
+    g.add(cylinderBetween(a.clone().addScaledVector(axis, out), b, radius, this.materials.ti));
+    this.attach(ctx, `${bone}_${side}`, b.toArray(), g);
   }
 
   /** 人工橈骨頭。頭の大きさと高さは、もとの橈骨頭に合わせる (軸の長さと太さは推定) */
