@@ -42,7 +42,8 @@ const RETRACTED: [number, number, number] = [16, -14, 6];
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
     id: "intertrochanteric-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "hip",
     name_ja: "大腿骨転子部骨折 (左、3 つの骨片)",
     name_en: "Intertrochanteric fracture of the femur (left, three-part)",
@@ -69,6 +70,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
   {
     id: "intertrochanteric-nailing",
     category: "surgery",
+    topic: "fixation",
     region: "hip",
     name_ja: "大腿骨転子部骨折の髄内釘固定 (左)",
     name_en: "Cephalomedullary nailing of an intertrochanteric fracture (left)",
@@ -100,7 +102,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
   },
   {
     id: "femoral-neck-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "hip",
     name_ja: "大腿骨頸部骨折 (左、転位型)",
     name_en: "Displaced femoral neck fracture (left)",
@@ -127,6 +130,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
   {
     id: "femoral-neck-screws",
     category: "surgery",
+    topic: "fixation",
     region: "hip",
     name_ja: "大腿骨頸部骨折のスクリュー固定 (左、転位の少ない型)",
     name_en: "Screw fixation of a minimally displaced femoral neck fracture (left)",
@@ -156,6 +160,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
   {
     id: "hip-hemiarthroplasty",
     category: "surgery",
+    topic: "arthroplasty",
     region: "hip",
     name_ja: "人工骨頭置換術 (左、転位型の頸部骨折)",
     name_en: "Hip hemiarthroplasty for a displaced femoral neck fracture (left)",
@@ -195,6 +200,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
   {
     id: "hip-osteoarthritis",
     category: "disease",
+    topic: "degenerative",
     region: "hip",
     name_ja: "変形性股関節症 (左)",
     name_en: "Hip osteoarthritis (left)",
@@ -222,6 +228,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
   {
     id: "total-hip-arthroplasty",
     category: "surgery",
+    topic: "arthroplasty",
     region: "hip",
     name_ja: "人工股関節全置換術 (左)",
     name_en: "Total hip arthroplasty (left)",

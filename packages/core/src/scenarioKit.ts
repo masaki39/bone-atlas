@@ -9,7 +9,10 @@ import type { ScenarioText } from "./scenarios.en";
  * シナリオの本体は scenarios.ts と scenarios/*.ts にある。
  */
 
-export type ScenarioCategory = "normal" | "disease" | "surgery";
+/** 種類 */
+export type ScenarioCategory = "normal" | "disease" | "trauma" | "surgery";
+/** 種類の中の小分類。どの種類に入るかは scenarios.ts の TOPICS */
+export type ScenarioTopic = "basics" | "degenerative" | "ossification" | "deformity" | "lesion" | "injury" | "decompression" | "fusion" | "arthroplasty" | "correction" | "fixation" | "trajectory";
 export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis" | "hip";
 export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
@@ -17,6 +20,7 @@ export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superi
 export interface ScenarioDef {
   id: string;
   category: ScenarioCategory;
+  topic: ScenarioTopic;
   region: ScenarioRegion;
   name_ja: string;
   name_en: string;

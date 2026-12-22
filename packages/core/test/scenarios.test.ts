@@ -1,12 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { vertebraFrame } from "../src/anatomy";
 import { classifyPointAll, morphPoint } from "../src/deform";
-import { measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIO_BY_ID, SCENARIOS, stageAt } from "../src/scenarios";
+import { CATEGORY_NAME, groupScenarios, measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIO_BY_ID, SCENARIOS, stageAt, TOPIC_NAME, TOPICS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 // アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
 import { atlas } from "./helpers";
 
 describe("scenarios", () => {
+  it("every scenario has a topic of its category and appears once in the groups, from the neck down", () => {
+    for (const s of SCENARIOS) expect(TOPICS[s.category], s.id).toContain(s.topic);
+    const groups = groupScenarios();
+    expect(groups.flatMap((g) => g.scenarios.map((s) => s.id)).sort()).toEqual(SCENARIOS.map((s) => s.id).sort());
+    expect(groups.map((g) => g.topic)).toEqual(Object.values(TOPICS).flat());
+    const fusion = groups.find((g) => g.topic === "fusion")!.scenarios.map((s) => s.region);
+    expect([fusion[0], fusion.at(-1)]).toEqual(["cervical", "pelvis"]);
+    for (const names of [CATEGORY_NAME, TOPIC_NAME]) expect(Object.keys(names.ja)).toEqual(Object.keys(names.en));
+    // 自作の (小分類のない) シナリオも落とさない
+    expect(groupScenarios([{ ...SCENARIOS[0], topic: undefined }])).toHaveLength(1);
+  });
+
   it("osteotomies: the screws come first, the shape changes only after the resection, and the rods hold it last", () => {
     for (const id of ["pso", "vcr", "ponte-scheuermann"]) {
       const s = SCENARIO_BY_ID[id];

@@ -31,7 +31,8 @@ const LOCKED: Pose = mergePoses({ joints: { C5: { slip: 0.6, flexion: 22, discHe
 export const UPPER_CERVICAL: ScenarioDef[] = [
   {
     id: "odontoid-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "cervical",
     name_ja: "歯突起骨折 (Anderson–D'Alonzo II 型)",
     name_en: "Odontoid fracture (Anderson–D'Alonzo type II)",
@@ -75,7 +76,8 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
   },
   {
     id: "hangman-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "cervical",
     name_ja: "ハングマン骨折 (外傷性軸椎すべり症)",
     name_en: "Hangman's fracture (traumatic spondylolisthesis of the axis)",
@@ -119,7 +121,8 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
   },
   {
     id: "jefferson-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "cervical",
     name_ja: "ジェファーソン骨折 (環椎破裂骨折)",
     name_en: "Jefferson fracture (burst fracture of the atlas)",
@@ -166,6 +169,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
   {
     id: "atlantoaxial-subluxation",
     category: "disease",
+    topic: "ossification",
     region: "cervical",
     name_ja: "環軸椎亜脱臼 (関節リウマチなど)",
     name_en: "Atlantoaxial subluxation (e.g. rheumatoid arthritis)",
@@ -209,7 +213,8 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
   },
   {
     id: "facet-dislocation",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "cervical",
     name_ja: "頸椎両側椎間関節脱臼 C5/6",
     name_en: "Bilateral facet dislocation C5/6",
@@ -257,6 +262,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
   {
     id: "c1-c2-fusion",
     category: "surgery",
+    topic: "fusion",
     region: "cervical",
     name_ja: "環軸椎後方固定術 (Goel–Harms 法)",
     name_en: "Posterior C1–C2 fusion (Goel–Harms)",
@@ -306,6 +312,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
   {
     id: "odontoid-screw",
     category: "surgery",
+    topic: "fixation",
     region: "cervical",
     name_ja: "前方歯突起スクリュー固定術",
     name_en: "Anterior odontoid screw fixation",

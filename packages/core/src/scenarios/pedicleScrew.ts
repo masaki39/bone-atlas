@@ -22,6 +22,7 @@ export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
   {
     id: "pedicle-screw-axial",
     category: "surgery",
+    topic: "trajectory",
     region: "lumbar",
     name_ja: "椎弓根スクリューの軌道 (L4 水平断)",
     name_en: "Pedicle screw trajectory (axial, L4)",
@@ -45,6 +46,7 @@ export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
   {
     id: "pedicle-screw-breach",
     category: "surgery",
+    topic: "trajectory",
     region: "lumbar",
     name_ja: "椎弓根スクリューの内側逸脱 (L4 水平断)",
     name_en: "Medial breach of a pedicle screw (axial, L4)",
@@ -71,6 +73,7 @@ export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
   {
     id: "s2ai-screw-axial",
     category: "surgery",
+    topic: "trajectory",
     region: "pelvis",
     name_ja: "S2AI スクリューの軌道 (斜めの水平断)",
     name_en: "S2-alar-iliac screw trajectory (oblique axial)",

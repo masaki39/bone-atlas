@@ -1,8 +1,8 @@
 "use client";
 
 import { memo, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from "react";
-import { CATEGORY_NAME, REGION_NAME, SCENARIOS, scenarioText } from "bone-atlas";
-import { ALL_CASE_IDS, orderOf, REGIONS, searchCases, type Region } from "@/lib/caseSearch";
+import { CATEGORY_NAME, groupScenarios, REGION_NAME, SCENARIOS, scenarioText, TOPIC_NAME } from "bone-atlas";
+import { ALL_CASE_IDS, CATEGORIES, orderOf, REGIONS, searchCases, type Category, type Region } from "@/lib/caseSearch";
 import { useLocale } from "@/lib/i18n";
 
 export interface CaseListProps {
@@ -16,21 +16,30 @@ export interface CaseListProps {
   open: ReadonlyMap<string, number>;
 }
 
-/** 疾患・術式の一覧。検索と部位での絞り込みつき。スマホ幅では見出しのボタンで開閉する。 */
+/** 疾患・術式の一覧。検索と、種類・部位での絞り込みつき。スマホ幅では見出しのボタンで開閉する。 */
 export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, orderRef, searchRef, open: comments }: CaseListProps) {
   const { locale, t } = useLocale();
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<Region | null>(null);
+  const [category, setCategory] = useState<Category | null>(null);
   const [open, setOpen] = useState(false);
   const [onlyOpen, setOnlyOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const openCount = [...comments.values()].reduce((n, k) => n + k, 0);
   const filterOpen = onlyOpen && openCount > 0;
-  const groups = useMemo(() => {
-    const found = searchCases(query, region);
-    return filterOpen ? found.map(([c, list]) => [c, list.filter((s) => comments.has(s.id))] as (typeof found)[number]).filter(([, list]) => list.length) : found;
-  }, [query, region, filterOpen, comments]);
-  const count = groups.reduce((n, [, list]) => n + list.length, 0);
+  const { groups, count, perRegion, perCategory } = useMemo(() => {
+    const found = searchCases(query).filter((s) => !filterOpen || comments.has(s.id));
+    const inRegion = found.filter((s) => !region || s.region === region);
+    const inCategory = found.filter((s) => !category || s.category === category);
+    const shown = inRegion.filter((s) => !category || s.category === category);
+    // ボタンの件数は、もう一方の絞り込みをかけたあとの数
+    return {
+      groups: groupScenarios(shown),
+      count: shown.length,
+      perRegion: (r: Region | null) => (r ? inCategory.filter((s) => s.region === r) : inCategory).length,
+      perCategory: (c: Category | null) => (c ? inRegion.filter((s) => s.category === c) : inRegion).length,
+    };
+  }, [query, region, category, filterOpen, comments]);
 
   useEffect(() => {
     orderRef.current = count ? orderOf(groups) : ALL_CASE_IDS;
@@ -58,6 +67,7 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const reset = () => {
     setQuery("");
     setRegion(null);
+    setCategory(null);
     setOnlyOpen(false);
     searchRef.current?.focus();
   };
@@ -77,10 +87,17 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
             aria-label={t("Search cases", "症例を検索")}
             onChange={(e) => setQuery(e.target.value)}
           />
+          <div className="chips" role="group" aria-label={t("Type", "種類")}>
+            {[null, ...CATEGORIES].map((c) => (
+              <button key={c ?? "all"} className={c === category ? "active" : ""} aria-pressed={c === category} disabled={c !== category && !perCategory(c)} onClick={() => setCategory(c)}>
+                {c ? CATEGORY_NAME[locale][c] : t("All types", "すべての種類")} <small>{perCategory(c)}</small>
+              </button>
+            ))}
+          </div>
           <div className="chips" role="group" aria-label={t("Region", "部位")}>
             {[null, ...REGIONS].map((r) => (
-              <button key={r ?? "all"} className={r === region ? "active" : ""} aria-pressed={r === region} onClick={() => setRegion(r)}>
-                {r ? REGION_NAME[locale][r] : t("All", "すべて")}
+              <button key={r ?? "all"} className={r === region ? "active" : ""} aria-pressed={r === region} disabled={r !== region && !perRegion(r)} onClick={() => setRegion(r)}>
+                {r ? REGION_NAME[locale][r] : t("All regions", "すべての部位")} <small>{perRegion(r)}</small>
               </button>
             ))}
           </div>
@@ -94,11 +111,14 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
           </div>
         </div>
         <div className="case-scroll" ref={scroller}>
-          {groups.map(([cat, list]) => (
-            <section key={cat}>
-              <h2>{CATEGORY_NAME[locale][cat]}</h2>
+          {groups.map(({ category: cat, topic, scenarios }) => (
+            <section key={`${cat}-${topic}`}>
+              <h2>
+                {CATEGORY_NAME[locale][cat]}
+                {topic && <> · {TOPIC_NAME[locale][topic]}</>} <small>{scenarios.length}</small>
+              </h2>
               <ul>
-                {list.map((sc) => (
+                {scenarios.map((sc) => (
                   <li key={sc.id}>
                     <a href={hrefFor(sc.id)} aria-current={sc.id === selected ? "page" : undefined} onClick={(e) => choose(e, sc.id)}>
                       <span>
@@ -116,8 +136,8 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
             <div className="case-empty">
               <p>
                 {query.trim()
-                  ? t(`No case matches “${query.trim()}”${region ? ` in ${REGION_NAME.en[region]}` : ""}.`, `「${query.trim()}」に合う症例は${region ? `${REGION_NAME.ja[region]}に` : ""}ありません。`)
-                  : t("No case in this region.", "この部位の症例はありません。")}
+                  ? t(`No case matches “${query.trim()}” with these filters.`, `いまの絞り込みで「${query.trim()}」に合う症例はありません。`)
+                  : t("No case matches these filters.", "この絞り込みに合う症例はありません。")}
               </p>
               <button onClick={reset}>{t("Clear search and filter", "検索と絞り込みを解除")}</button>
             </div>

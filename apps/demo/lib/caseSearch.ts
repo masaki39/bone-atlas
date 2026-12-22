@@ -1,7 +1,7 @@
-import { REGION_NAME, SCENARIOS, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, groupScenarios, REGION_NAME, SCENARIOS, type Scenario, type ScenarioGroup } from "bone-atlas";
 
 export type Region = Scenario["region"];
-type Category = Scenario["category"];
+export type Category = Scenario["category"];
 
 /** 全角・半角、大文字・小文字、ひらがな・カタカナの違いを無視する。 */
 const normalize = (s: string) =>
@@ -12,23 +12,16 @@ const INDEX = SCENARIOS.map((s) => ({
   text: normalize([s.id, s.text.en.name, s.text.en.summary, s.text.ja.name, s.text.ja.summary].join("\n")),
 }));
 
-/** シナリオにある部位だけを、頭側から順に。 */
+/** シナリオにある部位・種類だけを、決まった順に。 */
 export const REGIONS = (Object.keys(REGION_NAME.en) as Region[]).filter((r) => SCENARIOS.some((s) => s.region === r));
+export const CATEGORIES = (Object.keys(CATEGORY_NAME.en) as Category[]).filter((c) => SCENARIOS.some((s) => s.category === c));
 
-/** 分類ごとにまとめた一覧。空白で区切った語をすべて含むものに絞る。 */
-export function searchCases(query: string, region: Region | null): [Category, Scenario[]][] {
+/** 空白で区切った語をすべて含む症例。 */
+export function searchCases(query: string): Scenario[] {
   const words = normalize(query).split(/\s+/).filter(Boolean);
-  const out = new Map<Category, Scenario[]>();
-  for (const { s, text } of INDEX) {
-    if (region && s.region !== region) continue;
-    if (!words.every((w) => text.includes(w))) continue;
-    const list = out.get(s.category);
-    if (list) list.push(s);
-    else out.set(s.category, [s]);
-  }
-  return [...out];
+  return INDEX.filter(({ text }) => words.every((w) => text.includes(w))).map(({ s }) => s);
 }
 
 /** 一覧に並ぶ順の ID。 */
-export const orderOf = (groups: [Category, Scenario[]][]): string[] => groups.flatMap(([, list]) => list.map((s) => s.id));
-export const ALL_CASE_IDS = orderOf(searchCases("", null));
+export const orderOf = (groups: ScenarioGroup[]): string[] => groups.flatMap((g) => g.scenarios.map((s) => s.id));
+export const ALL_CASE_IDS = orderOf(groupScenarios());

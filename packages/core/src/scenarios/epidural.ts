@@ -5,6 +5,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
   {
     id: "spinal-epidural-hematoma",
     category: "disease",
+    topic: "lesion",
     region: "cervical",
     name_ja: "特発性脊髄硬膜外血腫 (C6–T2)",
     name_en: "Spontaneous spinal epidural hematoma C6–T2",
@@ -44,6 +45,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
   {
     id: "spinal-epidural-abscess",
     category: "disease",
+    topic: "lesion",
     region: "lumbar",
     name_ja: "脊髄硬膜外膿瘍 (L2–L4 後方)",
     name_en: "Spinal epidural abscess, posterior L2–L4",
