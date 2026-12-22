@@ -5519,6 +5519,66 @@
       }
     },
     {
+      "id": "femoral_metaphyseal_screw1_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral metaphyseal screw 1, entry",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 1 の刺入点",
+      "position": [
+        -103.84,
+        -391.45,
+        14.84
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.46
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral metaphyseal screw 1, tip",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 1 の先端",
+      "position": [
+        -47.2,
+        -391.57,
+        3.14
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.46
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw2_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral metaphyseal screw 2, entry",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 2 の刺入点",
+      "position": [
+        -102.12,
+        -381.99,
+        16.2
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.44
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral metaphyseal screw 2, tip",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 2 の先端",
+      "position": [
+        -53.31,
+        -382.09,
+        6.12
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.44
+      }
+    },
+    {
       "id": "achilles1_R",
       "bone": "tibia_R",
       "name_en": "Triceps surae and Achilles tendon, point 1",
@@ -23753,6 +23813,66 @@
       "method": "auto",
       "meta": {
         "clearance": 4.95
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw1_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral metaphyseal screw 1, entry",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 1 の刺入点",
+      "position": [
+        103.53,
+        -388.97,
+        13.45
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.16
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral metaphyseal screw 1, tip",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 1 の先端",
+      "position": [
+        49.17,
+        -389.09,
+        4.4
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.16
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw2_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral metaphyseal screw 2, entry",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 2 の刺入点",
+      "position": [
+        101.33,
+        -379.59,
+        17.62
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.16
+      }
+    },
+    {
+      "id": "femoral_metaphyseal_screw2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral metaphyseal screw 2, tip",
+      "name_ja": "大腿骨遠位の骨幹端のスクリュー 2 の先端",
+      "position": [
+        55.05,
+        -379.56,
+        4.83
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.16
       }
     },
     {

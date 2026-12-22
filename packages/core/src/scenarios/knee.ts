@@ -1,4 +1,4 @@
-import { anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -26,6 +26,13 @@ const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, o
 const PATELLA_FOCUS = ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const BIPARTITE_FOCUS = ["patella_pin1_L", "patella_pin1_tip_L", "patella_pin2_L", "patella_pin2_tip_L", "patella_center_L", "lateral_epicondyle_L"];
 const patellaBroken: SceneSpec = { fractures: [patellaFracture("L", { gap: 12, forward: 4, tilt: 8 })], soft: none };
+
+/** 小児の大腿骨遠位の骨端線損傷 (左) */
+const PHYSIS_FOCUS = ["femoral_metaphyseal_screw2_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
+const RIGHT_KNEE = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
+const PHYSIS: SceneSpec = { soft: none, ghost: ["patella_L"], implants: [{ kind: "growthPlate", side: "L", at: "femur" }] };
+const physisBroken: SceneSpec = { ...PHYSIS, fractures: distalFemoralPhysealFracture("L", { valgus: 9, lateral: 7 }) };
+const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平らな板とした (実際は波打つ)", "Drawn with adult bones. The growth plate is shown flat; in reality it undulates"];
 
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
@@ -482,6 +489,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The pins (1.6 mm) and the wire (1.2 mm) are fitted to this model's patella by calculation. The twist that tightens the wire is not drawn"],
+    },
+  },
+  {
+    id: "distal-femoral-physeal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "小児の大腿骨遠位骨端線損傷 (左、Salter-Harris II 型)",
+    name_en: "Distal femoral physeal fracture in a child (left, Salter-Harris II)",
+    summary: "足が地面に固定されたまま膝の外側に力を受けるなどで、成長軟骨 (青) に沿って骨端が外れる。骨端は外側に三角形の骨幹端の骨片を付けたまま外側へずれ、膝は外反する。",
+    points: [
+      "側副靱帯は成長軟骨より遠位に付くため、小児では靱帯より先に成長軟骨が離れやすい",
+      "II 型がもっとも多い (43〜83%)。骨幹端の三角の骨片を Thurston-Holland 骨片と呼ぶ",
+      "ほかの部位の II 型は成長障害が少ないが、ここでは約 58% に起こる。大腿骨の長さの約 70% がこの成長軟骨で伸びるため、脚の長さの差や変形が大きくなりうる",
+      "膝窩動脈の損傷は 0〜2.6%、腓骨神経の麻痺は 1〜7%。はじめに足の脈・感覚・動きを確かめる",
+      "歩く前の子どもの骨折では、虐待の可能性も考える",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: PHYSIS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: PHYSIS,
+    after: physisBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: [CHILD_BONES[0], "骨幹端の骨片の形と、骨端の動き (外反 9°、外側へ 7 mm)", "成長軟骨の高さと厚さ (2 mm)"],
+    en: {
+      name: "Distal femoral physeal fracture in a child (left, Salter-Harris II)",
+      summary: "A blow to the outer side of the knee with the foot planted, for example, separates the epiphysis along the growth plate (blue). The epiphysis shifts laterally with a triangle of metaphysis still attached, and the knee tilts into valgus.",
+      points: [
+        "The collateral ligaments attach distal to the growth plate, so in children the plate tends to fail before the ligaments",
+        "Type II is the most common pattern (43–83%). The metaphyseal triangle is called the Thurston-Holland fragment",
+        "Type II injuries elsewhere seldom disturb growth, but here about 58% do. About 70% of femoral length comes from this growth plate, so leg length difference and deformity can be large",
+        "Popliteal artery injury occurs in 0–2.6% and peroneal nerve palsy in 1–7%. Check pulses, sensation and movement of the foot first",
+        "In a child who does not yet walk, consider the possibility of abuse",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: [CHILD_BONES[1], "The shape of the metaphyseal fragment and the movement of the epiphysis (9° of valgus, 7 mm laterally)", "The level and thickness (2 mm) of the growth plate"],
+    },
+  },
+  {
+    id: "distal-femoral-physeal-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "小児の大腿骨遠位骨端線損傷の固定術 (左)",
+    name_en: "Fixation of a distal femoral physeal fracture (left)",
+    summary: "骨端を戻し、外側の骨幹端の骨片をスクリュー 2 本で骨幹端に留める。スクリューは成長軟骨に平行に置き、横切らない。",
+    points: [
+      "ずれた骨折は、整復できても固定する。ギプスだけではずれが戻りやすい",
+      "骨幹端の骨片が大きければスクリューで留める。小さいときや I 型では、表面のなめらかな鋼線を成長軟骨を横切って交差させる",
+      "ねじ山のあるスクリューやプレートで成長軟骨をまたぐと、成長を妨げるおそれがある",
+      "成長障害は、手術をしたものでも 27% に起こる (保存治療では 37%。564 例のまとめ)",
+      "成長が終わるまで、脚の長さと向きを X 線で追う",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: PHYSIS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: physisBroken,
+    after: { ...PHYSIS, ghost: ["patella_L", "femur_L"], fractures: distalFemoralPhysealFracture("L"), implants: [...PHYSIS.implants!, { kind: "metaphysealScrew", side: "L", index: 1 }, { kind: "metaphysealScrew", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...after, ghost: PHYSIS.ghost, implants: PHYSIS.implants }],
+    stepLabels: ["脚を引いて内側へ戻し、骨端を合わせる", "外側から、成長軟骨に平行にスクリュー 2 本を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "スクリューの位置・向き・太さ (6.5 mm) と、骨幹端の骨片の形"],
+    en: {
+      name: "Fixation of a distal femoral physeal fracture (left)",
+      summary: "The epiphysis is reduced and the lateral metaphyseal fragment is held to the metaphysis with two screws. The screws run parallel to the growth plate and do not cross it.",
+      points: [
+        "Displaced fractures are fixed even when they can be reduced closed, because they tend to slip in a cast alone",
+        "Screws are used when the metaphyseal fragment is large enough. When it is small, or in type I injuries, smooth wires are crossed through the growth plate",
+        "Threaded screws or plates that span the growth plate can impair growth",
+        "Growth disturbance still follows 27% of operated fractures (37% after conservative treatment, in a review of 564 fractures)",
+        "Leg length and alignment are followed on radiographs until growth ends",
+      ],
+      steps: ["Apply traction, bring the leg back medially and match the epiphysis", "Place two screws from the lateral side, parallel to the growth plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (6.5 mm) of the screws and the shape of the metaphyseal fragment"],
     },
   },
   {
