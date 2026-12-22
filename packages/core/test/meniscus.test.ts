@@ -13,7 +13,8 @@ describe("menisci", () => {
         const rim = Array.from({ length: 11 }, (_, i) => atlas.landmark(`meniscus_${which}${i + 1}_${s}`));
         for (const { position: p, meta } of rim) {
           expect(distanceToSurface(tibia, p)).toBeLessThan(0.5);
-          expect(Math.hypot(meta!.nx, meta!.nz)).toBeCloseTo(1, 2);
+          // meta は小数 2 桁に丸めてある
+          expect(Math.abs(Math.hypot(meta!.nx, meta!.nz) - 1)).toBeLessThan(0.01);
           // 内縁の上の面は骨の外にある
           const inner: Vec3 = [p[0] + meta!.nx * meta!.w, p[1] + meta!.dy + 0.7, p[2] + meta!.nz * meta!.w];
           expect(insideMesh(tibia, inner)).toBe(false);
