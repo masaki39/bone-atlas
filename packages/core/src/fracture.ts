@@ -346,6 +346,46 @@ export function calcanealFracture(side: Side, m: { depression?: number; tilt?: n
   };
 }
 
+// ------------------------------------------------------------ 前足部
+
+/** 第 1 中足骨 (踵の座標系): 基部、近位骨切りの中心と面、母趾の MTP 関節の中心、骨頭の内側の出っ張り */
+const MT1_BASE: Local = [-42, -12, 73];
+const MT1_CUT: Local = [-49, -20, 92];
+const MT1_OSTEOTOMY: CutPlane = { n: [-0.357, -0.448, 0.82], k: 101.9 };
+const MTP1: Local = [-62.5, -36, 122];
+const MT1_EMINENCE: CutPlane[] = [{ n: [-0.92, 0, -0.4], k: 16.6 }, { n: [0, 0, 1], k: 107 }];
+
+/**
+ * 外反母趾。adduction: 第 1 中足骨が基部を中心に内側へ開く角度、valgus: 母趾が外側へ傾く角度 (もとの向きから。度)。
+ * correction を与えると、近位で骨切りして遠位の骨片を外側へ回す (度)。eminence: 骨頭の内側の出っ張りを切除する。
+ */
+export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean } = {}): FractureSpec[] {
+  const { adduction = 0, valgus = 0, correction = 0 } = m;
+  const about = (c: Local, deg: number, p: Local): Local => {
+    const [t, l, a] = [(deg * Math.PI) / 180, p[0] - c[0], p[2] - c[2]];
+    return [c[0] + l * Math.cos(t) + a * Math.sin(t), p[1], c[2] + a * Math.cos(t) - l * Math.sin(t)];
+  };
+  const minus = (p: Local, q: Local) => p.map((v, i) => v - q[i]) as Local;
+  // 骨切りの中心は中足骨と一緒に動き、遠位はそこで戻る
+  const cut = about(MT1_BASE, -adduction, MT1_CUT);
+  const distal = { pivot: MT1_CUT, rotate: [0, correction - adduction, 0] as Local, shift: minus(cut, MT1_CUT) };
+  const joint = about(cut, correction - adduction, MTP1.map((v, i) => v + distal.shift[i]) as Local);
+  const frame = `heel_${side}`;
+  return [
+    {
+      bone: `metatarsal1_${side}`,
+      frame,
+      osteotomy: true,
+      fragments: [
+        ...(m.eminence ? [{ planes: MT1_EMINENCE, removed: true, ...distal }] : []),
+        ...(correction ? [{ planes: [MT1_OSTEOTOMY], ...distal }] : []),
+        { planes: [], pivot: MT1_BASE, rotate: [0, -adduction, 0] },
+      ],
+    },
+    { bone: `toe1_${side}`, frame, osteotomy: true, fragments: [{ planes: [], pivot: MTP1, rotate: [0, valgus, 0], shift: minus(joint, MTP1) }] },
+  ];
+}
+
 // ------------------------------------------------------------ 舟状骨
 
 /** 腰部の骨折面 (長軸に垂直)。表側が遠位の骨片 */

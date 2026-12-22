@@ -1,4 +1,4 @@
-import { atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
@@ -207,6 +207,21 @@ export function addBoehlerOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["boehler-ant", "boehler-tub"]) viewer.removeOverlay(id);
     viewer.removeLabel("BA");
+  };
+}
+
+/** 外反母趾角と第 1・2 中足骨間角の軸。 */
+export function addHalluxOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`${x}_${side}`);
+  const out = side === "L" ? 1 : -1;
+  viewer.addOverlay("mt1-axis", (g) => extend(p(g, "metatarsal1_base"), p(g, "metatarsal1_head"), 14, 45), { color: 0xffa940 });
+  viewer.addOverlay("mt2-axis", (g) => extend(p(g, "metatarsal2_base"), p(g, "metatarsal2_head"), 14, 25), { color: 0x40c4ff });
+  viewer.addOverlay("hallux-axis", (g) => extend(p(g, "hallux_base"), p(g, "hallux_neck"), 14, 40), { color: 0xffa940, dashed: true });
+  viewer.addLabel("HVA", (g) => add(p(g, "metatarsal1_head"), [-out * 32, 0, 8]), (g) => `HVA ${halluxAngles(g, side).hva.toFixed(0)}°`, undefined, (g) => p(g, "metatarsal1_head"));
+  viewer.addLabel("IMA", (g) => add(p(g, "metatarsal1_base"), [-out * 32, 0, 14]), (g) => `IMA ${halluxAngles(g, side).ima.toFixed(0)}°`, undefined, (g) => p(g, "metatarsal1_base"));
+  return () => {
+    for (const id of ["mt1-axis", "mt2-axis", "hallux-axis"]) viewer.removeOverlay(id);
+    for (const id of ["HVA", "IMA"]) viewer.removeLabel(id);
   };
 }
 

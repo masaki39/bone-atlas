@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES } from "../fracture";
+import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -17,6 +17,12 @@ const HEEL_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "calcan
 /** 真横から見ると背後に重なる右足 */
 const OTHER_FOOT = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const heelBroken: SceneSpec = { ...HEEL, fractures: [calcanealFracture("L", { depression: 5, tilt: 12, lateral: 4, rise: 1, varus: 5 })] };
+
+/** 前足部を上から見る */
+const TOES: SceneSpec = { soft: none, heading: 32, overlays: ["halluxL"] };
+const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L", "metatarsal1_head_L"];
+const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
+const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -137,6 +143,68 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "hallux-valgus",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "外反母趾 (左)",
+    name_en: "Hallux valgus (left)",
+    summary: "足を上から見る。第 1 中足骨が内側へ開き、母趾が外側へ傾く。第 1 中足骨の骨頭が内側へ出っ張り、靴に当たって痛む。",
+    points: ["18〜65 歳の約 23%、65 歳を超えると約 36% にあり、女性に多い", "外反母趾角 (HVA) は 15° 未満、第 1・第 2 中足骨間角 (IMA) は 9° 未満が正常。HVA 20〜40°・IMA 11〜16° が中等度、それを超えると重度", "つま先の狭い靴や家族歴が関係する。まず幅の広い靴やパッドなどで痛みを和らげる"],
+    groups: ["foot"],
+    focus: TOES_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: m("HVA-L", "IMA-L"),
+    before: TOES,
+    after: bunion,
+    beforeLabel: "変形なし",
+    afterLabel: "外反母趾 (中等度)",
+    assumptions: ["第 1 中足骨が開く角度 (8°) と母趾の傾き (9°) は、中等度の範囲に入るように決めた値", "変形のない状態でも HVA は約 16° で、このモデルの足はもともと正常の上限をわずかに超える", "母趾の回内、種子骨のずれ、骨頭の内側の骨の増殖、ほかの趾の変形は描いていない"],
+    en: {
+      name: "Hallux valgus (left)",
+      summary: "The foot seen from above. The first metatarsal drifts medially while the big toe leans laterally. The head of the first metatarsal becomes prominent on the medial side and hurts against the shoe.",
+      points: ["It affects about 23% of people aged 18–65 and about 36% of those over 65, more often women", "A hallux valgus angle (HVA) under 15° and an intermetatarsal angle (IMA) under 9° are normal. An HVA of 20–40° with an IMA of 11–16° is moderate, and anything above is severe", "Narrow shoes and family history play a part. Treatment starts with wide shoes and padding to ease the pain"],
+      beforeLabel: "No deformity",
+      afterLabel: "Hallux valgus (moderate)",
+      assumptions: ["The drift of the metatarsal (8°) and the lean of the toe (9°) are chosen to fall in the moderate range", "Even without the deformity the HVA is about 16°: the foot of this model is slightly above the upper limit of normal to begin with", "Pronation of the toe, displacement of the sesamoids, bony overgrowth of the head and deformity of the other toes are not drawn"],
+    },
+  },
+  {
+    id: "hallux-valgus-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "外反母趾の近位骨切り術 (左)",
+    name_en: "Proximal osteotomy for hallux valgus (left)",
+    summary: "第 1 中足骨を基部の近くで切り、遠位を外側へ回して第 2 中足骨に近づける。骨頭の内側の出っ張りを切除し、母趾をまっすぐに戻して、内側のプレートで固定する。",
+    points: ["変形の程度で骨切りの位置を選ぶ。軽度では遠位、中等度以上では近位の骨切りがすすめられる", "母趾をまっすぐに戻すため、MTP 関節の外側の軟部組織を緩める手技を組み合わせることがある", "再発が問題になる。スカーフ骨切り術の 10 年の追跡では、30% で HVA が 20° を超えていた"],
+    groups: ["foot"],
+    focus: TOES_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: m("HVA-L", "IMA-L"),
+    before: bunion,
+    after: { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: -4, correction: 10, eminence: true }), implants: [{ kind: "metatarsal1Plate", side: "L" }], ghost: ["metatarsal1_L"] },
+    steps: (_, after) => [
+      { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9, correction: 10 }) },
+      { ...after, implants: [], ghost: [] },
+    ],
+    stepLabels: ["第 1 中足骨を近位で切り、遠位を外側へ回す", "内側の出っ張りを切除し、母趾をまっすぐに戻す", "内側のプレートで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの位置と回す角度 (10°)、切除する範囲、母趾の向き", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Proximal osteotomy for hallux valgus (left)",
+      summary: "The first metatarsal is cut near its base and the distal part is turned laterally towards the second metatarsal. The medial prominence of the head is removed, the toe is straightened, and a medial plate holds the bone.",
+      points: ["The level of the osteotomy depends on severity: distal for mild deformity, proximal for moderate or severe deformity", "A release of the soft tissue on the lateral side of the MTP joint may be added to straighten the toe", "Recurrence is a concern. Ten years after scarf osteotomy, 30% had an HVA above 20° in one series"],
+      steps: ["Cut the first metatarsal proximally and turn the distal part laterally", "Remove the medial prominence and straighten the toe", "Fix with a medial plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the osteotomy, the angle of correction (10°), the amount of bone removed and the direction of the toe", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
 ];
