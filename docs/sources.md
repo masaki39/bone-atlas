@@ -209,6 +209,8 @@
 | 母指 MP 関節の尺側側副靱帯修復術 | 30° 屈曲で張りを合わせる、内転筋腱膜を開く。握力・つまむ力 83〜101%。腱移植での再建 | 一致 (全文)。アンカーの太さ・長さ・向きと糸の掛け方は推定 | [PMC12800987](https://pmc.ncbi.nlm.nih.gov/articles/PMC12800987), [PMC12310245](https://pmc.ncbi.nlm.nih.gov/articles/PMC12310245) |
 | 舟状月状骨解離 | 手根不安定症で最多。3 つの部分のうち背側が最強。すき間 > 3 mm・舟状月状骨角 > 60°、DISI、SLAC。Watson テストはけがのない人の最大 32% で陽性 | 一致 (全文)。正常な角度 30〜60° の下限は一般的な知識。骨の動きの量は推定 | [PMC5644424](https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424), [PMC6113079](https://pmc.ncbi.nlm.nih.gov/articles/PMC6113079), [PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294) |
 | 舟状月状骨靱帯修復術 | 途中の断裂は縫合、剥離はアンカー。背側の関節包固定で補強。長期にすき間 2.7→3.9 mm、角度 56→62° へ戻った報告 | 検索の抜粋で確認 ([PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294), [PMC7355074](https://pmc.ncbi.nlm.nih.gov/articles/PMC7355074))。鋼線で月状骨・有頭骨に留めることは一般的な知識。鋼線とアンカーの位置・太さは推定 | [PMC5644424](https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424), [PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294) |
+| 月状骨周囲脱臼 | 手根骨のけがの 10% 未満、最大 25% が見逃される、経舟状骨型 61%。Mayfield I〜IV。正中神経の圧迫は約 1/3 | 割合の 3 つは一致 (全文)。Mayfield 分類と正中神経は検索の抜粋で確認。側面像の並びは一般的な知識。ずれの量は推定 | [PMC5887120](https://pmc.ncbi.nlm.nih.gov/articles/PMC5887120), [PMC9038303](https://pmc.ncbi.nlm.nih.gov/articles/PMC9038303), [PMC11833847](https://pmc.ncbi.nlm.nih.gov/articles/PMC11833847) |
+| 月状骨周囲脱臼の整復固定術 | 1 週以内の手術で機能がよい。鋼線は 6 週で抜去。遅れや不十分な治療で痛み・こわばり・関節症 | 6 週は 1 例の報告の全文。時期と成績は検索の抜粋で確認。鋼線の組み合わせと掌側から入る場合は一般的な知識。鋼線の位置は推定 | [PMC5887120](https://pmc.ncbi.nlm.nih.gov/articles/PMC5887120), [PMC9038303](https://pmc.ncbi.nlm.nih.gov/articles/PMC9038303), [PMC3293970](https://pmc.ncbi.nlm.nih.gov/articles/PMC3293970) |
 
 ## 作者が確認した推定値
 

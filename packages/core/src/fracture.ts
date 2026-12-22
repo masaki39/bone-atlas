@@ -624,6 +624,18 @@ export function scapholunateDissociation(side: Side, m: { flexion?: number; exte
   ];
 }
 
+/**
+ * 月状骨周囲脱臼 (背側)。月状骨は橈骨の下に残って少し掌側へ傾き (tilt: 度)、ほかの手根骨と手がまとまって背側へ外れる (back)。
+ * up: 近位へ上がる量 (mm)。
+ */
+export function perilunateDislocation(side: Side, m: { back?: number; up?: number; tilt?: number } = {}): FractureSpec[] {
+  const { back = 0, up = 0, tilt = 0 } = m;
+  return HAND_BONES.map((b) => ({
+    bone: `${b}_${side}`,
+    fragments: [b === "lunate" ? { planes: [], pivot: [-20, -48, 6], rotate: [-tilt, 0, 0] } : { planes: [], shift: [0, up, -back] }],
+  }));
+}
+
 // ------------------------------------------------------------ 第5中手骨
 
 /** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */

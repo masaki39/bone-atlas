@@ -303,7 +303,7 @@ export type ImplantSpec =
   | { kind: "achillesSuture"; side: Side } // アキレス腱の縫合糸 (Krackow 法)。同じ側の jointLigaments の achilles が torn なら、離れた断端に掛けただけの形になる
   | { kind: "mclTunnels" | "mclGraft"; side: Side } // 内側側副靱帯の再建: 大腿骨と脛骨の骨孔と、スクリューで留めた移植腱
   | { kind: "patellarTunnels" | "patellarSuture" | "quadricepsSuture"; side: Side } // 膝蓋腱・大腿四頭筋腱の縫合: 膝蓋骨に縦に通した孔と、腱にかがって孔に通し反対の端で結んだ糸
-  | { kind: "scapholunateWires" | "scapholunateAnchor" | "scapholunateSuture"; side: Side } // 舟状月状骨靱帯の修復: 舟状骨から月状骨・有頭骨への鋼線と、舟状骨のアンカー・糸
+  | { kind: "scapholunateWires" | "lunotriquetralWire" | "scapholunateAnchor" | "scapholunateSuture"; side: Side } // 舟状月状骨靱帯の修復: 舟状骨から月状骨・有頭骨への鋼線 (lunotriquetralWire は三角骨から月状骨へ) と、舟状骨のアンカー・糸
   | { kind: "thumbUclAnchor" | "thumbUclSuture"; side: Side } // 母指の尺側側副靱帯の修復: 基節骨の底に打つアンカーと、靱帯にかがる糸
   | { kind: "bicepsTunnel" | "bicepsButton"; side: Side } // 上腕二頭筋遠位腱の縫着: 橈骨粗面の孔と、反対側の皮質に掛けたボタン・糸
   | { kind: "uclTunnels" | "uclGraft"; side: Side } // 肘の内側側副靱帯の再建 (ドッキング法): 尺骨と上腕骨の骨孔と、通した移植腱・糸

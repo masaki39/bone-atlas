@@ -439,6 +439,7 @@ export class Implants {
       case "patellarSuture":
       case "scapholunate":
       case "scapholunateWires":
+      case "lunotriquetralWire":
       case "scapholunateAnchor":
       case "scapholunateSuture":
       case "thumbUcl":
@@ -659,7 +660,9 @@ export class Implants {
       case "scapholunate":
         return this.addSheetLigament(ctx, "sl_ligament", ["scaphoid", "lunate"], spec.side, spec.torn ? [0.14, 0.34] : null, [0.2, 1.8]);
       case "scapholunateWires":
-        return this.addScapholunateWires(ctx, spec.side);
+        return this.addCarpalWires(ctx, "scaphoid", "sl_wire", 2, spec.side);
+      case "lunotriquetralWire":
+        return this.addCarpalWires(ctx, "triquetrum", "lt_wire", 1, spec.side);
       case "scapholunateAnchor":
       case "scapholunateSuture":
         return this.addAnchorRepair(ctx, spec.side, "sl_anchor", "sl_ligament", ["scaphoid", 0], spec.kind === "scapholunateSuture", 2.4);
@@ -1533,17 +1536,17 @@ export class Implants {
     this.attach(ctx, `${bone}_${side}`, p.toArray(), g);
   }
 
-  /** 舟状骨から月状骨と有頭骨へ通す、太さ 1.2 mm の鋼線 */
-  private addScapholunateWires(ctx: SceneContext, side: Side): void {
-    if (!ctx.atlas.landmarks.has(`sl_wire2_tip_${side}`)) return;
+  /** 手根骨どうしを留める、太さ 1.2 mm の鋼線 (`<prefix>N` から `<prefix>N_tip` へ) */
+  private addCarpalWires(ctx: SceneContext, bone: string, prefix: string, count: number, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`${prefix}${count}_tip_${side}`)) return;
     const g = new THREE.Group();
-    g.name = `scapholunate-wires-${side}`;
-    for (const i of [1, 2]) {
-      const [a, b] = [`sl_wire${i}_${side}`, `sl_wire${i}_tip_${side}`].map((id) => v3(ctx.local(id)));
+    g.name = `${prefix.replaceAll("_", "-")}-${side}`;
+    for (let i = 1; i <= count; i++) {
+      const [a, b] = [`${prefix}${i}_${side}`, `${prefix}${i}_tip_${side}`].map((id) => v3(ctx.local(id)));
       g.userData.axis ??= a.clone().sub(b).normalize();
       g.add(cylinderBetween(a, b, 0.6, this.materials.ti));
     }
-    this.attach(ctx, `scaphoid_${side}`, ctx.local(`sl_wire1_${side}`), g);
+    this.attach(ctx, `${bone}_${side}`, ctx.local(`${prefix}1_${side}`), g);
   }
 
   /** 橈骨粗面の太い孔と反対側の皮質の細い孔。button なら、反対側に掛けたボタンと、腱につなぐ糸 (太さは推定) */
