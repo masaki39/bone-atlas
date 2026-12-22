@@ -1,4 +1,4 @@
-import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture } from "../fracture";
+import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -42,6 +42,10 @@ const supracondylar: SceneSpec = { ...SUPRA, fractures: supracondylarFracture("L
 const SUPRA_PINS: SceneSpec["implants"] = ([1, 3, 2] as const).map((index) => ({ kind: "supracondylarPin", side: "L", index }));
 const CHILD = "モデルは成人の骨。子どもの骨より大きく、成長軟骨と骨化の途中の小頭は表していない";
 const CHILD_EN = "The model is an adult bone. It is larger than a child's and does not show the growth plates or the partly ossified capitellum";
+
+/** 小児の上腕骨外側顆骨折 (左)。前から見る */
+const CONDYLE_FOCUS = ["olecranon_tip_L", "dh_lateral_plate5_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band8_L"];
+const condyleBroken: SceneSpec = { soft: none, fractures: [lateralCondyleFracture("L", { out: 11, down: 0, front: 3, turn: 35 })] };
 
 /** 肘部管 (左)。内側の斜め後ろから見る */
 const CUBITAL: SceneSpec = { soft: none, heading: -118 };
@@ -277,6 +281,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The entry points and directions of the wires and the length left outside the skin", "The operation is done with the elbow bent; it is drawn straight here"],
+    },
+  },
+  {
+    id: "lateral-condyle-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "小児の上腕骨外側顆骨折 (左)",
+    name_en: "Lateral condyle fracture of the humerus in a child (left)",
+    summary: "上腕骨の外側の出っぱりが小頭ごと割れ、そこから起こる前腕の伸筋に引かれて外へずれ、回転する。左肘を前から見た図。",
+    points: [
+      "小児の肘の骨折で、顆上骨折の次に多い。骨折の 10〜20% を占め、6 歳ごろに多い",
+      "骨折線は骨幹端から斜めに下り、関節面に出る。滑車を通るもの (Milch II 型) が多く、不安定になりやすい",
+      "ずれが 2 mm 未満で関節の軟骨がつながっていれば、ギプスで治療できる。2 mm 以上は手術を考える。4 mm を超えて回転したものは Jakob III 型",
+      "正面と側面のほかに、内側へひねった斜めの X 線を撮ると、ずれを見つけやすい",
+      "ずれの小さいものも後から動くことがあり、1 週間ほどで撮り直す。つかないまま残ると外反肘になる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: CONDYLE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: condyleBroken,
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: [CHILD, "骨折線の位置", "骨片の動き (外へ 11 mm、前へ 3 mm、35° 回転)", "骨片につく伸筋と外側側副靱帯は描いていない"],
+    en: {
+      name: "Lateral condyle fracture of the humerus in a child (left)",
+      summary: "The outer part of the lower humerus breaks off with the capitellum. The forearm extensors that arise from it pull it outward and turn it. The left elbow is seen from the front.",
+      points: [
+        "The second most common elbow fracture in children after the supracondylar fracture: 10–20% of elbow fractures, most often around the age of 6",
+        "The fracture runs obliquely down from the metaphysis into the joint. Most pass through the trochlea (Milch type II) and tend to be unstable",
+        "With less than 2 mm of displacement and an intact cartilage hinge, a cast is enough. At 2 mm or more surgery is considered. More than 4 mm with rotation is Jakob stage III",
+        "An internal oblique X-ray, added to the front and side views, helps to show the displacement",
+        "Even a small displacement can increase later, so X-rays are repeated at about one week. A fracture that does not unite leads to cubitus valgus",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: [CHILD_EN, "The position of the fracture line", "The displacement (11 mm outward, 3 mm forward, 35° of rotation)", "The extensors and lateral ligaments attached to the fragment are not drawn"],
+    },
+  },
+  {
+    id: "lateral-condyle-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "小児の上腕骨外側顆骨折の鋼線固定 (左)",
+    name_en: "Pinning of a lateral condyle fracture in a child (left)",
+    summary: "骨片を戻して関節面の段差をなくし、外側から 2 本の鋼線で留める。左肘を前から見た図。",
+    points: [
+      "関節の軟骨がつながっているものは、切らずに戻して鋼線で留められる。関節面がずれたものは、切開して直接見て合わせるのが一般的",
+      "関節面の段差をなくすことが目標。切らない方法では、関節に造影剤を入れて確かめることがある",
+      "鋼線は骨折部で広く離して入れ、1 本は斜め上の骨幹端へ、もう 1 本は滑車へ向ける",
+      "ギプスは 4 週ほど。鋼線は骨がついてから抜く",
+      "外側の骨が盛り上がって治ることが多いが、ふつう働きに問題はない。まれに骨がつかない、血流が途絶えて骨が壊死するなどの合併症がある",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: CONDYLE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: condyleBroken,
+    after: { soft: none, ghost: ["humerus_L"], implants: [{ kind: "lateralCondylePin", side: "L", index: 1 }, { kind: "lateralCondylePin", side: "L", index: 2 }] },
+    steps: () => [{ soft: none }],
+    stepLabels: ["骨片を戻し、関節面の段差をなくす", "外側から、骨幹端と滑車へ向けて 2 本の鋼線を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD, "鋼線の刺入点と向き、太さ (1.8 mm)、皮膚の外へ出す長さ"],
+    en: {
+      name: "Pinning of a lateral condyle fracture in a child (left)",
+      summary: "The fragment is put back so that the joint surface has no step, and is held with two wires from the outer side. The left elbow is seen from the front.",
+      points: [
+        "If the cartilage of the joint is still intact, the fragment can be reduced and pinned without opening the elbow. If the joint surface is displaced, it is usually opened and matched under direct vision",
+        "The aim is a joint surface without a step. In a closed reduction, contrast medium may be injected into the joint to check it",
+        "The wires are kept well apart at the fracture, one directed up into the metaphysis and the other into the trochlea",
+        "The cast stays on for about 4 weeks, and the wires are removed once the bone has healed",
+        "The outer side often heals with a bony prominence, which usually causes no functional problem. Rarely the bone fails to unite or loses its blood supply",
+      ],
+      steps: ["Reduce the fragment and remove the step in the joint surface", "From the outer side, pass two wires toward the metaphysis and the trochlea"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The entry points, directions and thickness (1.8 mm) of the wires and the length left outside the skin"],
     },
   },
   {

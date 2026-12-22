@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { supracondylarFracture } from "../src/fracture";
+import { fractureAxes, fragmentAt, lateralCondyleFracture, supracondylarFracture } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { SCENARIOS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -41,5 +41,30 @@ describe("supracondylar fracture", () => {
     const s = SCENARIOS.find((x) => x.id === "supracondylar-pinning")!;
     expect(s.after.fractures).toBeUndefined();
     expect(s.after.implants).toHaveLength(3);
+  });
+});
+
+describe("lateral condyle fracture", () => {
+  it("the fragment carries the capitellum and the lateral epicondyle, not the medial side or the shaft", () => {
+    for (const s of SIDES) {
+      const spec = lateralCondyleFracture(s);
+      const part = (id: string) => fragmentAt(spec, fractureAxes(atlas, spec)!, atlas.landmark(id).position);
+      for (const id of ["capitellum_center", "humeral_epicondyle_lateral"]) expect(part(`${id}_${s}`), id + s).toBe(0);
+      for (const id of ["humeral_epicondyle_medial", "humeral_front2"]) expect(part(`${id}_${s}`), id + s).toBe(1);
+    }
+  });
+
+  it("both wires run from the fragment into the medial side, inside the bone, and diverge", () => {
+    for (const s of SIDES) {
+      const spec = lateralCondyleFracture(s);
+      const f = fractureAxes(atlas, spec)!;
+      const dirs = [1, 2].map((i) => {
+        const [a, b] = ["", "_tip"].map((x) => atlas.landmark(`lateral_condyle_pin${i}${x}_${s}`));
+        expect(a.meta!.clearance).toBeGreaterThan(0.9);
+        expect([fragmentAt(spec, f, a.position), fragmentAt(spec, f, b.position)]).toEqual([0, 1]);
+        return Math.atan2(b.position[1] - a.position[1], Math.abs(b.position[0] - a.position[0]));
+      });
+      expect(((dirs[0] - dirs[1]) * 180) / Math.PI).toBeGreaterThan(20);
+    }
   });
 });

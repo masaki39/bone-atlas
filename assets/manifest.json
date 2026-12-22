@@ -16788,6 +16788,66 @@
       }
     },
     {
+      "id": "lateral_condyle_pin1_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral condyle pin 1 entry",
+      "name_ja": "外側顆骨折の鋼線 1 の刺入点",
+      "position": [
+        -239.99,
+        239.42,
+        -16.1
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.99
+      }
+    },
+    {
+      "id": "lateral_condyle_pin1_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral condyle pin 1 tip",
+      "name_ja": "外側顆骨折の鋼線 1 の先端",
+      "position": [
+        -194.77,
+        265.54,
+        -16.1
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.99
+      }
+    },
+    {
+      "id": "lateral_condyle_pin2_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral condyle pin 2 entry",
+      "name_ja": "外側顆骨折の鋼線 2 の刺入点",
+      "position": [
+        -236.12,
+        229.32,
+        -12.99
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.69
+      }
+    },
+    {
+      "id": "lateral_condyle_pin2_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Lateral condyle pin 2 tip",
+      "name_ja": "外側顆骨折の鋼線 2 の先端",
+      "position": [
+        -180.61,
+        235.15,
+        -9.88
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.69
+      }
+    },
+    {
       "id": "clavicle_medial_end_R",
       "bone": "clavicle_R",
       "name_en": "Sternal end of clavicle",
@@ -34110,6 +34170,66 @@
       "method": "auto",
       "meta": {
         "clearance": 3.17
+      }
+    },
+    {
+      "id": "lateral_condyle_pin1_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral condyle pin 1 entry",
+      "name_ja": "外側顆骨折の鋼線 1 の刺入点",
+      "position": [
+        239.59,
+        239.2,
+        -15.96
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.97
+      }
+    },
+    {
+      "id": "lateral_condyle_pin1_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral condyle pin 1 tip",
+      "name_ja": "外側顆骨折の鋼線 1 の先端",
+      "position": [
+        194.56,
+        265.2,
+        -15.96
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.97
+      }
+    },
+    {
+      "id": "lateral_condyle_pin2_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral condyle pin 2 entry",
+      "name_ja": "外側顆骨折の鋼線 2 の刺入点",
+      "position": [
+        237.6,
+        232.49,
+        -14.82
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.53
+      }
+    },
+    {
+      "id": "lateral_condyle_pin2_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Lateral condyle pin 2 tip",
+      "name_ja": "外側顆骨折の鋼線 2 の先端",
+      "position": [
+        192.85,
+        227.79,
+        -7.5
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.53
       }
     },
     {

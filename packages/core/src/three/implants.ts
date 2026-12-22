@@ -519,6 +519,7 @@ export class Implants {
       case "uclGraft":
       case "terminalExtensor":
       case "supracondylarPin":
+      case "lateralCondylePin":
       case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
@@ -800,7 +801,9 @@ export class Implants {
       case "terminalExtensor":
         return this.addTerminalExtensor(ctx, spec.side);
       case "supracondylarPin":
-        return this.addSupracondylarPin(ctx, spec.side, spec.index);
+        return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
+      case "lateralCondylePin":
+        return this.addElbowPin(ctx, spec.side, `lateral_condyle_pin${spec.index}`);
       case "phalanxWire":
         return this.addFingerWire(ctx, spec.side, `phalanx_wire${spec.index}`, 0.5);
       case "malletBlockWire":
@@ -1546,16 +1549,15 @@ export class Implants {
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
   }
 
-  /** 上腕骨顆上骨折の鋼線 (太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm 延ばす (推定) */
-  private addSupracondylarPin(ctx: SceneContext, side: Side, index: number): void {
-    const id = `supracondylar_pin${index}`;
+  /** 小児の肘の骨折の鋼線 (太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm (外側顆では 7 mm) 延ばす (推定) */
+  private addElbowPin(ctx: SceneContext, side: Side, id: string): void {
     if (!ctx.atlas.landmarks.has(`${id}_tip_${side}`)) return;
     const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`${id}${x}_${side}`)));
     const axis = a.clone().sub(b).normalize();
     const g = new THREE.Group();
-    g.name = `supracondylar-pin${index}-${side}`;
+    g.name = `${id.replaceAll("_", "-")}-${side}`;
     g.userData.axis = axis;
-    g.add(cylinderBetween(a.clone().addScaledVector(axis, 12), b, 0.9, this.materials.ti));
+    g.add(cylinderBetween(a.clone().addScaledVector(axis, id.startsWith("lateral") ? 7 : 12), b, 0.9, this.materials.ti));
     this.attach(ctx, `humerus_${side}`, b.toArray(), g);
   }
 
