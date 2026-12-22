@@ -23,7 +23,7 @@ import {
   addAtlantoaxialOverlays,
   addNeckShaftOverlays,
   addTipApexOverlays,
-  addCenterEdgeOverlays, addKleinOverlay, addRadiocapitellarOverlay,
+  addCenterEdgeOverlays, addAlphaOverlay, addKleinOverlay, addRadiocapitellarOverlay,
   addBoehlerOverlays,
   addAcromiohumeralOverlay, addCoracoclavicularOverlay,
   addHalluxOverlays,
@@ -507,7 +507,7 @@ export class AtlasViewer {
   /** ランドマークの (変形後の) 骨ローカル座標。 */
   landmarkLocal = (id: string): Vec3 => {
     const l = this.atlas!.landmark(id);
-    const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn));
+    const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn || x.bump));
     const axes = bent ? fractureAxes(this.atlas!, bent) : null;
     if (bent && axes) return bendPoint(bent, axes, l.position);
     const m = this.morphs.get(l.bone);
@@ -808,7 +808,8 @@ export class AtlasViewer {
     this.applyCutAngles(cuts);
     const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e);
     // 骨の曲がりが変わる間は、形から作り直す
-    if (fractures.some((x) => x.bend?.angle !== this.fractures.find((y) => y.bone === x.bone)?.bend?.angle)) {
+    const now = (x: FractureSpec) => this.fractures.find((y) => y.bone === x.bone);
+    if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0))) {
       this.fractures = fractures;
       this.rebuildPieces();
     }
@@ -888,6 +889,8 @@ export class AtlasViewer {
         return addLegAxisOverlays(this, "L");
       case "centerEdgeL":
         return addCenterEdgeOverlays(this, "L");
+      case "alphaL":
+        return addAlphaOverlay(this, "L");
       case "kleinL":
         return addKleinOverlay(this, "L");
       case "radiocapitellarL":
@@ -1078,7 +1081,7 @@ export class AtlasViewer {
     const f = spec ? fractureAxes(this.atlas!, spec) : null;
     if (!spec || !f) return false;
     const list: THREE.Mesh[] = [];
-    if (spec.bend?.angle || spec.turn?.angle) {
+    if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount) {
       const src = rest;
       rest = new Float32Array(src.length);
       for (let i = 0; i < src.length; i += 3) rest.set(bendPoint(spec, f, [src[i], src[i + 1], src[i + 2]]), i);

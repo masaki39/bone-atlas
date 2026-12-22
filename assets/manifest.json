@@ -6486,6 +6486,843 @@
       "method": "auto"
     },
     {
+      "id": "femoral_contour1_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 1",
+      "name_ja": "骨頭と頸部の上の輪郭 1",
+      "position": [
+        -143.44,
+        -7.51,
+        -2.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour2_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 2",
+      "name_ja": "骨頭と頸部の上の輪郭 2",
+      "position": [
+        -140.5,
+        -4.3,
+        -1.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour3_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 3",
+      "name_ja": "骨頭と頸部の上の輪郭 3",
+      "position": [
+        -110.35,
+        -0.59,
+        -0.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour4_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 4",
+      "name_ja": "骨頭と頸部の上の輪郭 4",
+      "position": [
+        -108.71,
+        0.57,
+        -0.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour5_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 5",
+      "name_ja": "骨頭と頸部の上の輪郭 5",
+      "position": [
+        -107.91,
+        1.63,
+        -0.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour6_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 6",
+      "name_ja": "骨頭と頸部の上の輪郭 6",
+      "position": [
+        -107.4,
+        2.64,
+        -0.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour7_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 7",
+      "name_ja": "骨頭と頸部の上の輪郭 7",
+      "position": [
+        -106.91,
+        3.62,
+        -0.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour8_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 8",
+      "name_ja": "骨頭と頸部の上の輪郭 8",
+      "position": [
+        -106.66,
+        4.63,
+        -0.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour9_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 9",
+      "name_ja": "骨頭と頸部の上の輪郭 9",
+      "position": [
+        -106.52,
+        5.66,
+        -0.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour10_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 10",
+      "name_ja": "骨頭と頸部の上の輪郭 10",
+      "position": [
+        -106.73,
+        6.83,
+        -0.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour11_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 11",
+      "name_ja": "骨頭と頸部の上の輪郭 11",
+      "position": [
+        -107.04,
+        8.11,
+        -0.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour12_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 12",
+      "name_ja": "骨頭と頸部の上の輪郭 12",
+      "position": [
+        -107.07,
+        9.35,
+        -0.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour13_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 13",
+      "name_ja": "骨頭と頸部の上の輪郭 13",
+      "position": [
+        -107.04,
+        10.62,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour14_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 14",
+      "name_ja": "骨頭と頸部の上の輪郭 14",
+      "position": [
+        -106.64,
+        11.73,
+        -0.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour15_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 15",
+      "name_ja": "骨頭と頸部の上の輪郭 15",
+      "position": [
+        -106.07,
+        12.76,
+        -0.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour16_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 16",
+      "name_ja": "骨頭と頸部の上の輪郭 16",
+      "position": [
+        -105.42,
+        13.74,
+        -0.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour17_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 17",
+      "name_ja": "骨頭と頸部の上の輪郭 17",
+      "position": [
+        -104.65,
+        14.64,
+        -0.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour18_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 18",
+      "name_ja": "骨頭と頸部の上の輪郭 18",
+      "position": [
+        -103.89,
+        15.53,
+        0.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour19_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 19",
+      "name_ja": "骨頭と頸部の上の輪郭 19",
+      "position": [
+        -103.08,
+        16.39,
+        0.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour20_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 20",
+      "name_ja": "骨頭と頸部の上の輪郭 20",
+      "position": [
+        -102.27,
+        17.26,
+        0.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour21_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 21",
+      "name_ja": "骨頭と頸部の上の輪郭 21",
+      "position": [
+        -101.31,
+        17.95,
+        0.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour22_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 22",
+      "name_ja": "骨頭と頸部の上の輪郭 22",
+      "position": [
+        -100.33,
+        18.61,
+        0.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour23_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 23",
+      "name_ja": "骨頭と頸部の上の輪郭 23",
+      "position": [
+        -99.35,
+        19.26,
+        0.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour24_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 24",
+      "name_ja": "骨頭と頸部の上の輪郭 24",
+      "position": [
+        -98.36,
+        19.92,
+        0.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour25_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 25",
+      "name_ja": "骨頭と頸部の上の輪郭 25",
+      "position": [
+        -97.33,
+        20.49,
+        0.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour26_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 26",
+      "name_ja": "骨頭と頸部の上の輪郭 26",
+      "position": [
+        -96.24,
+        20.97,
+        0.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour27_R",
+      "bone": "femur_R",
+      "name_en": "Superior outline of the femoral head and neck, point 27",
+      "name_ja": "骨頭と頸部の上の輪郭 27",
+      "position": [
+        -95.14,
+        21.41,
+        0.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum1_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 1",
+      "name_ja": "関節唇が付く寛骨臼の縁 1",
+      "position": [
+        -104.54,
+        25.57,
+        5.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum2_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 2",
+      "name_ja": "関節唇が付く寛骨臼の縁 2",
+      "position": [
+        -103.25,
+        24.72,
+        10.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum3_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 3",
+      "name_ja": "関節唇が付く寛骨臼の縁 3",
+      "position": [
+        -101.09,
+        23.32,
+        14.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum4_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 4",
+      "name_ja": "関節唇が付く寛骨臼の縁 4",
+      "position": [
+        -98.19,
+        21.49,
+        19.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum5_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 5",
+      "name_ja": "関節唇が付く寛骨臼の縁 5",
+      "position": [
+        -94.78,
+        19.19,
+        22.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum6_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 6",
+      "name_ja": "関節唇が付く寛骨臼の縁 6",
+      "position": [
+        -91.17,
+        16.32,
+        24.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum7_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 7",
+      "name_ja": "関節唇が付く寛骨臼の縁 7",
+      "position": [
+        -87.71,
+        12.82,
+        26.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum8_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 8",
+      "name_ja": "関節唇が付く寛骨臼の縁 8",
+      "position": [
+        -84.58,
+        8.84,
+        27.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum9_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 9",
+      "name_ja": "関節唇が付く寛骨臼の縁 9",
+      "position": [
+        -81.8,
+        4.68,
+        26.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum10_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 10",
+      "name_ja": "関節唇が付く寛骨臼の縁 10",
+      "position": [
+        -79.1,
+        0.73,
+        25.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum11_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 11",
+      "name_ja": "関節唇が付く寛骨臼の縁 11",
+      "position": [
+        -76.13,
+        -2.69,
+        24.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum12_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 12",
+      "name_ja": "関節唇が付く寛骨臼の縁 12",
+      "position": [
+        -72.53,
+        -5.42,
+        22.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum13_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 13",
+      "name_ja": "関節唇が付く寛骨臼の縁 13",
+      "position": [
+        -68.3,
+        -7.32,
+        19.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum14_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 14",
+      "name_ja": "関節唇が付く寛骨臼の縁 14",
+      "position": [
+        -63.97,
+        -8.35,
+        16.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum15_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 15",
+      "name_ja": "関節唇が付く寛骨臼の縁 15",
+      "position": [
+        -60.46,
+        -8.65,
+        11.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum16_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 16",
+      "name_ja": "関節唇が付く寛骨臼の縁 16",
+      "position": [
+        -58.59,
+        -8.77,
+        6.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum17_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 17",
+      "name_ja": "関節唇が付く寛骨臼の縁 17",
+      "position": [
+        -58.65,
+        -9.44,
+        1.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum18_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 18",
+      "name_ja": "関節唇が付く寛骨臼の縁 18",
+      "position": [
+        -60.57,
+        -10.97,
+        -3.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum19_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 19",
+      "name_ja": "関節唇が付く寛骨臼の縁 19",
+      "position": [
+        -64.03,
+        -12.98,
+        -6.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum20_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 20",
+      "name_ja": "関節唇が付く寛骨臼の縁 20",
+      "position": [
+        -68.49,
+        -14.74,
+        -10.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum21_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 21",
+      "name_ja": "関節唇が付く寛骨臼の縁 21",
+      "position": [
+        -73.17,
+        -15.68,
+        -13.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum22_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 22",
+      "name_ja": "関節唇が付く寛骨臼の縁 22",
+      "position": [
+        -77.38,
+        -15.63,
+        -15.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum23_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 23",
+      "name_ja": "関節唇が付く寛骨臼の縁 23",
+      "position": [
+        -80.79,
+        -14.62,
+        -18.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum24_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 24",
+      "name_ja": "関節唇が付く寛骨臼の縁 24",
+      "position": [
+        -83.47,
+        -12.57,
+        -20.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum25_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 25",
+      "name_ja": "関節唇が付く寛骨臼の縁 25",
+      "position": [
+        -85.66,
+        -9.44,
+        -23.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum26_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 26",
+      "name_ja": "関節唇が付く寛骨臼の縁 26",
+      "position": [
+        -87.62,
+        -5.43,
+        -25.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum27_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 27",
+      "name_ja": "関節唇が付く寛骨臼の縁 27",
+      "position": [
+        -89.54,
+        -1.04,
+        -25.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum28_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 28",
+      "name_ja": "関節唇が付く寛骨臼の縁 28",
+      "position": [
+        -91.51,
+        3.24,
+        -25.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum29_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 29",
+      "name_ja": "関節唇が付く寛骨臼の縁 29",
+      "position": [
+        -93.58,
+        7.15,
+        -24.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum30_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 30",
+      "name_ja": "関節唇が付く寛骨臼の縁 30",
+      "position": [
+        -95.72,
+        10.73,
+        -22.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum31_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 31",
+      "name_ja": "関節唇が付く寛骨臼の縁 31",
+      "position": [
+        -97.9,
+        14.11,
+        -20.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum32_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 32",
+      "name_ja": "関節唇が付く寛骨臼の縁 32",
+      "position": [
+        -100.01,
+        17.38,
+        -17.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum33_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 33",
+      "name_ja": "関節唇が付く寛骨臼の縁 33",
+      "position": [
+        -101.93,
+        20.43,
+        -14.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum34_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 34",
+      "name_ja": "関節唇が付く寛骨臼の縁 34",
+      "position": [
+        -103.5,
+        23.01,
+        -10.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum35_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 35",
+      "name_ja": "関節唇が付く寛骨臼の縁 35",
+      "position": [
+        -104.57,
+        24.81,
+        -5.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum36_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labrum, rim point 36",
+      "name_ja": "関節唇が付く寛骨臼の縁 36",
+      "position": [
+        -104.96,
+        25.67,
+        -0.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum_anchor1_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labral anchor 1",
+      "name_ja": "股関節の関節唇のアンカー 1",
+      "position": [
+        -104.05,
+        25.88,
+        9.55
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.3
+      }
+    },
+    {
+      "id": "hip_labrum_anchor1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labral anchor 1 tip",
+      "name_ja": "股関節の関節唇のアンカー 1 の先",
+      "position": [
+        -101.92,
+        37.68,
+        10.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum_anchor2_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labral anchor 2",
+      "name_ja": "股関節の関節唇のアンカー 2",
+      "position": [
+        -99.77,
+        21.77,
+        18.23
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.7
+      }
+    },
+    {
+      "id": "hip_labrum_anchor2_tip_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labral anchor 2 tip",
+      "name_ja": "股関節の関節唇のアンカー 2 の先",
+      "position": [
+        -96.67,
+        33.05,
+        20.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum_anchor3_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labral anchor 3",
+      "name_ja": "股関節の関節唇のアンカー 3",
+      "position": [
+        -93.43,
+        17.56,
+        25.0
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.1
+      }
+    },
+    {
+      "id": "hip_labrum_anchor3_tip_R",
+      "bone": "hip_R",
+      "name_en": "Acetabular labral anchor 3 tip",
+      "name_ja": "股関節の関節唇のアンカー 3 の先",
+      "position": [
+        -84.72,
+        25.01,
+        21.46
+      ],
+      "method": "auto"
+    },
+    {
       "id": "radial_shaft_prox_R",
       "bone": "radius_R",
       "name_en": "Radial shaft axis, proximal",
@@ -22196,6 +23033,843 @@
         85.46,
         33.9,
         -2.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour1_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 1",
+      "name_ja": "骨頭と頸部の上の輪郭 1",
+      "position": [
+        143.06,
+        -7.51,
+        -1.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour2_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 2",
+      "name_ja": "骨頭と頸部の上の輪郭 2",
+      "position": [
+        140.19,
+        -4.33,
+        -1.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour3_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 3",
+      "name_ja": "骨頭と頸部の上の輪郭 3",
+      "position": [
+        110.42,
+        -0.74,
+        -0.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour4_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 4",
+      "name_ja": "骨頭と頸部の上の輪郭 4",
+      "position": [
+        109.08,
+        0.43,
+        -0.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour5_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 5",
+      "name_ja": "骨頭と頸部の上の輪郭 5",
+      "position": [
+        107.84,
+        1.47,
+        -0.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour6_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 6",
+      "name_ja": "骨頭と頸部の上の輪郭 6",
+      "position": [
+        107.3,
+        2.48,
+        -0.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour7_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 7",
+      "name_ja": "骨頭と頸部の上の輪郭 7",
+      "position": [
+        106.77,
+        3.45,
+        -0.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour8_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 8",
+      "name_ja": "骨頭と頸部の上の輪郭 8",
+      "position": [
+        106.47,
+        4.43,
+        -0.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour9_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 9",
+      "name_ja": "骨頭と頸部の上の輪郭 9",
+      "position": [
+        106.32,
+        5.45,
+        -0.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour10_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 10",
+      "name_ja": "骨頭と頸部の上の輪郭 10",
+      "position": [
+        106.51,
+        6.61,
+        -0.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour11_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 11",
+      "name_ja": "骨頭と頸部の上の輪郭 11",
+      "position": [
+        106.84,
+        7.89,
+        -0.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour12_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 12",
+      "name_ja": "骨頭と頸部の上の輪郭 12",
+      "position": [
+        106.96,
+        9.16,
+        -0.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour13_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 13",
+      "name_ja": "骨頭と頸部の上の輪郭 13",
+      "position": [
+        106.75,
+        10.33,
+        -0.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour14_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 14",
+      "name_ja": "骨頭と頸部の上の輪郭 14",
+      "position": [
+        106.42,
+        11.47,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour15_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 15",
+      "name_ja": "骨頭と頸部の上の輪郭 15",
+      "position": [
+        106.07,
+        12.64,
+        -0.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour16_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 16",
+      "name_ja": "骨頭と頸部の上の輪郭 16",
+      "position": [
+        105.42,
+        13.63,
+        -0.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour17_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 17",
+      "name_ja": "骨頭と頸部の上の輪郭 17",
+      "position": [
+        104.62,
+        14.5,
+        -0.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour18_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 18",
+      "name_ja": "骨頭と頸部の上の輪郭 18",
+      "position": [
+        103.81,
+        15.36,
+        -0.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour19_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 19",
+      "name_ja": "骨頭と頸部の上の輪郭 19",
+      "position": [
+        103.01,
+        16.22,
+        0.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour20_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 20",
+      "name_ja": "骨頭と頸部の上の輪郭 20",
+      "position": [
+        102.2,
+        17.08,
+        0.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour21_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 21",
+      "name_ja": "骨頭と頸部の上の輪郭 21",
+      "position": [
+        101.24,
+        17.78,
+        0.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour22_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 22",
+      "name_ja": "骨頭と頸部の上の輪郭 22",
+      "position": [
+        100.29,
+        18.48,
+        0.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour23_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 23",
+      "name_ja": "骨頭と頸部の上の輪郭 23",
+      "position": [
+        99.33,
+        19.16,
+        0.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour24_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 24",
+      "name_ja": "骨頭と頸部の上の輪郭 24",
+      "position": [
+        98.3,
+        19.76,
+        0.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour25_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 25",
+      "name_ja": "骨頭と頸部の上の輪郭 25",
+      "position": [
+        97.26,
+        20.33,
+        0.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour26_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 26",
+      "name_ja": "骨頭と頸部の上の輪郭 26",
+      "position": [
+        96.18,
+        20.81,
+        0.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_contour27_L",
+      "bone": "femur_L",
+      "name_en": "Superior outline of the femoral head and neck, point 27",
+      "name_ja": "骨頭と頸部の上の輪郭 27",
+      "position": [
+        95.1,
+        21.3,
+        0.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum1_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 1",
+      "name_ja": "関節唇が付く寛骨臼の縁 1",
+      "position": [
+        104.1,
+        25.68,
+        4.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum2_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 2",
+      "name_ja": "関節唇が付く寛骨臼の縁 2",
+      "position": [
+        102.85,
+        24.79,
+        10.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum3_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 3",
+      "name_ja": "関節唇が付く寛骨臼の縁 3",
+      "position": [
+        100.77,
+        23.4,
+        14.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum4_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 4",
+      "name_ja": "関節唇が付く寛骨臼の縁 4",
+      "position": [
+        97.92,
+        21.59,
+        18.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum5_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 5",
+      "name_ja": "関節唇が付く寛骨臼の縁 5",
+      "position": [
+        94.48,
+        19.3,
+        22.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum6_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 6",
+      "name_ja": "関節唇が付く寛骨臼の縁 6",
+      "position": [
+        90.8,
+        16.42,
+        24.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum7_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 7",
+      "name_ja": "関節唇が付く寛骨臼の縁 7",
+      "position": [
+        87.27,
+        12.92,
+        25.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum8_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 8",
+      "name_ja": "関節唇が付く寛骨臼の縁 8",
+      "position": [
+        84.13,
+        8.97,
+        26.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum9_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 9",
+      "name_ja": "関節唇が付く寛骨臼の縁 9",
+      "position": [
+        81.39,
+        4.87,
+        26.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum10_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 10",
+      "name_ja": "関節唇が付く寛骨臼の縁 10",
+      "position": [
+        78.76,
+        0.98,
+        25.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum11_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 11",
+      "name_ja": "関節唇が付く寛骨臼の縁 11",
+      "position": [
+        75.84,
+        -2.44,
+        24.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum12_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 12",
+      "name_ja": "関節唇が付く寛骨臼の縁 12",
+      "position": [
+        72.25,
+        -5.23,
+        22.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum13_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 13",
+      "name_ja": "関節唇が付く寛骨臼の縁 13",
+      "position": [
+        67.99,
+        -7.23,
+        19.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum14_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 14",
+      "name_ja": "関節唇が付く寛骨臼の縁 14",
+      "position": [
+        63.6,
+        -8.35,
+        15.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum15_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 15",
+      "name_ja": "関節唇が付く寛骨臼の縁 15",
+      "position": [
+        60.06,
+        -8.71,
+        11.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum16_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 16",
+      "name_ja": "関節唇が付く寛骨臼の縁 16",
+      "position": [
+        58.21,
+        -8.86,
+        5.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum17_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 17",
+      "name_ja": "関節唇が付く寛骨臼の縁 17",
+      "position": [
+        58.34,
+        -9.56,
+        1.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum18_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 18",
+      "name_ja": "関節唇が付く寛骨臼の縁 18",
+      "position": [
+        60.3,
+        -11.14,
+        -3.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum19_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 19",
+      "name_ja": "関節唇が付く寛骨臼の縁 19",
+      "position": [
+        63.77,
+        -13.23,
+        -7.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum20_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 20",
+      "name_ja": "関節唇が付く寛骨臼の縁 20",
+      "position": [
+        68.19,
+        -15.09,
+        -10.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum21_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 21",
+      "name_ja": "関節唇が付く寛骨臼の縁 21",
+      "position": [
+        72.84,
+        -16.11,
+        -13.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum22_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 22",
+      "name_ja": "関節唇が付く寛骨臼の縁 22",
+      "position": [
+        77.03,
+        -16.08,
+        -16.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum23_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 23",
+      "name_ja": "関節唇が付く寛骨臼の縁 23",
+      "position": [
+        80.42,
+        -14.97,
+        -18.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum24_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 24",
+      "name_ja": "関節唇が付く寛骨臼の縁 24",
+      "position": [
+        83.07,
+        -12.71,
+        -21.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum25_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 25",
+      "name_ja": "関節唇が付く寛骨臼の縁 25",
+      "position": [
+        85.22,
+        -9.36,
+        -23.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum26_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 26",
+      "name_ja": "関節唇が付く寛骨臼の縁 26",
+      "position": [
+        87.15,
+        -5.2,
+        -25.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum27_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 27",
+      "name_ja": "関節唇が付く寛骨臼の縁 27",
+      "position": [
+        89.06,
+        -0.79,
+        -26.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum28_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 28",
+      "name_ja": "関節唇が付く寛骨臼の縁 28",
+      "position": [
+        91.08,
+        3.42,
+        -25.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum29_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 29",
+      "name_ja": "関節唇が付く寛骨臼の縁 29",
+      "position": [
+        93.27,
+        7.27,
+        -24.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum30_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 30",
+      "name_ja": "関節唇が付く寛骨臼の縁 30",
+      "position": [
+        95.59,
+        10.86,
+        -23.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum31_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 31",
+      "name_ja": "関節唇が付く寛骨臼の縁 31",
+      "position": [
+        97.94,
+        14.33,
+        -21.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum32_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 32",
+      "name_ja": "関節唇が付く寛骨臼の縁 32",
+      "position": [
+        100.14,
+        17.7,
+        -18.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum33_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 33",
+      "name_ja": "関節唇が付く寛骨臼の縁 33",
+      "position": [
+        102.03,
+        20.82,
+        -14.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum34_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 34",
+      "name_ja": "関節唇が付く寛骨臼の縁 34",
+      "position": [
+        103.45,
+        23.39,
+        -10.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum35_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 35",
+      "name_ja": "関節唇が付く寛骨臼の縁 35",
+      "position": [
+        104.32,
+        25.11,
+        -5.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum36_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labrum, rim point 36",
+      "name_ja": "関節唇が付く寛骨臼の縁 36",
+      "position": [
+        104.56,
+        25.85,
+        -0.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum_anchor1_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labral anchor 1",
+      "name_ja": "股関節の関節唇のアンカー 1",
+      "position": [
+        103.68,
+        25.69,
+        9.34
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.2
+      }
+    },
+    {
+      "id": "hip_labrum_anchor1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labral anchor 1 tip",
+      "name_ja": "股関節の関節唇のアンカー 1 の先",
+      "position": [
+        101.37,
+        37.46,
+        9.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum_anchor2_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labral anchor 2",
+      "name_ja": "股関節の関節唇のアンカー 2",
+      "position": [
+        99.49,
+        21.89,
+        18.1
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.9
+      }
+    },
+    {
+      "id": "hip_labrum_anchor2_tip_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labral anchor 2 tip",
+      "name_ja": "股関節の関節唇のアンカー 2 の先",
+      "position": [
+        96.26,
+        33.15,
+        20.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hip_labrum_anchor3_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labral anchor 3",
+      "name_ja": "股関節の関節唇のアンカー 3",
+      "position": [
+        93.18,
+        17.59,
+        24.87
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.2
+      }
+    },
+    {
+      "id": "hip_labrum_anchor3_tip_L",
+      "bone": "hip_L",
+      "name_en": "Acetabular labral anchor 3 tip",
+      "name_ja": "股関節の関節唇のアンカー 3 の先",
+      "position": [
+        84.43,
+        24.93,
+        21.18
       ],
       "method": "auto"
     },

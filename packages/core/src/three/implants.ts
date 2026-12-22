@@ -482,6 +482,8 @@ export class Implants {
       case "distalBiceps":
       case "bicepsTunnel":
       case "bicepsButton":
+      case "hipLabrum":
+      case "hipLabrumAnchors":
       case "elbowLucl":
       case "coronoidScrew":
       case "luclAnchor":
@@ -751,6 +753,10 @@ export class Implants {
       case "bicepsTunnel":
       case "bicepsButton":
         return this.addBicepsFixation(ctx, spec.side, spec.kind === "bicepsButton");
+      case "hipLabrum":
+        return this.addHipLabrum(ctx, spec.side, !!spec.torn);
+      case "hipLabrumAnchors":
+        return this.addHipLabrumAnchors(ctx, spec.side);
       case "elbowLucl":
         return this.addSheetLigament(ctx, "elbow_lucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.03, 0.2] : null);
       case "coronoidScrew":
@@ -1366,6 +1372,73 @@ export class Implants {
       g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.45), 8, 8), this.materials.polyethylene));
     }
     this.attach(ctx, `fibula_${side}`, ctx.local(`atfl_anchor_${side}`), g);
+  }
+
+  /** 寛骨臼の縁に沿う座標。at(deg, r, h): 0° が上・90° が前、r は骨頭の中心からの距離 (0 で骨頭の面のすぐ外、1 で骨の縁)、h は縁から先へ延びる量 (mm) */
+  private hipRim(ctx: SceneContext, side: Side) {
+    if (!ctx.atlas.landmarks.has(`hip_labrum36_${side}`)) return null;
+    const c = v3(ctx.local(`femoral_head_center_${side}`));
+    const rim = new THREE.CatmullRomCurve3(Array.from({ length: 36 }, (_, i) => v3(ctx.local(`hip_labrum${i + 1}_${side}`))), true, "centripetal");
+    const inner = 24.2;
+    const at = (deg: number, r: number, h: number, out = 0): THREE.Vector3 => {
+      const t = (((deg / 360) % 1) + 1) % 1;
+      const p = rim.getPoint(t);
+      const x = p.clone().sub(c);
+      const R = x.length();
+      x.normalize();
+      const y = x.clone().cross(rim.getTangent(t)).multiplyScalar(side === "L" ? 1 : -1).normalize();
+      return c.clone().addScaledVector(x, inner + (R - inner) * r + out).addScaledVector(y, h);
+    };
+    return { at };
+  }
+
+  /** 股関節の関節唇: 寛骨臼の縁を一周する、骨頭のほうへ薄くなるくさび形の膜。torn は前上方 (0°〜80°) が縁から外れて浮く */
+  private addHipLabrum(ctx: SceneContext, side: Side, torn: boolean): void {
+    const f = this.hipRim(ctx, side);
+    if (!f) return;
+    // [r, h, 外への厚み]
+    const section = [[0, 3.2, 0], [0, 5, 0.2], [0.5, 4.8, 1], [1, 3.4, 1.8], [1, 1, 2.6], [1, -1.6, 1.6], [0.8, -1, -0.4], [0.4, 0.8, -0.4]];
+    const [turns, m] = [160, section.length];
+    const pos: number[] = [];
+    const idx: number[] = [];
+    for (let i = 0; i < turns; i++) {
+      const deg = (i * 360) / turns;
+      const d = deg > 180 ? deg - 360 : deg;
+      const k = torn ? THREE.MathUtils.smoothstep(d, -12, 14) * (1 - THREE.MathUtils.smoothstep(d, 60, 84)) : 0;
+      for (const [r, h, out] of section) pos.push(...f.at(deg, r, h + 5.5 * k, out + 1.2 * k).toArray());
+      for (let j = 0; j < m; j++) {
+        const [a, b, c, e] = [i * m + j, i * m + ((j + 1) % m), ((i + 1) % turns) * m + j, ((i + 1) % turns) * m + ((j + 1) % m)];
+        if (side === "L") idx.push(a, c, b, b, c, e);
+        else idx.push(a, b, c, b, e, c);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, this.materials.meniscus);
+    mesh.name = `hip-labrum-${side}`;
+    this.attach(ctx, `hip_${side}`, f.at(45, 1, 0).toArray(), mesh);
+  }
+
+  /** 寛骨臼の縁の 3 本のアンカーと、関節唇を回して結ぶ糸 (掛け方は模式) */
+  private addHipLabrumAnchors(ctx: SceneContext, side: Side): void {
+    const f = this.hipRim(ctx, side);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `hip-labrum-anchors-${side}`;
+    [8, 27, 46].forEach((deg, i) => {
+      const [p, tip] = ["", "_tip"].map((x) => v3(ctx.local(`hip_labrum_anchor${i + 1}${x}_${side}`)));
+      g.userData.axis ??= p.clone().sub(tip).normalize();
+      // 頭が骨の面より沈むように打ち込む
+      this.addThreadedAnchor(g, p.clone().lerp(tip, 0.25), tip);
+      const loop = [p, f.at(deg, 1, 1, 3.6), f.at(deg, 1, 4.6, 3.2), f.at(deg, 0.5, 6.4, 1.8), f.at(deg, 0, 6.3, 0), f.at(deg, 0, 3.2, -0.9), f.at(deg, 0.4, 0.6, -1)];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.5), 8, 8), this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), this.materials.polyethylene);
+      knot.position.copy(f.at(deg, 1, 0.6, 3.6));
+      g.add(knot);
+    });
+    this.attach(ctx, `hip_${side}`, f.at(34, 1, 0).toArray(), g);
   }
 
   /** 外側上顆のアンカーと、外側尺側側副靱帯に掛けて引き寄せた糸 (掛け方は模式) */
