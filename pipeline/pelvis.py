@@ -78,6 +78,37 @@ WALL_LAGS = ((0.0, -11.5), (28.0, -11.5))
 JOINT = 27.5
 
 
+class HipBone:
+    """寛骨の面に置くプレートの位置と、骨の中を通るスクリューの先端を探す。"""
+
+    def __init__(self, hip: trimesh.Trimesh, center: np.ndarray):
+        self.hip, self.center = hip, center
+        self.cloud, face = trimesh.sample.sample_surface(hip, 60000, seed=0)
+        self.facing = hip.face_normals[face]
+
+    def drill(self, p: np.ndarray, aims: list[np.ndarray], most: float, thin: float = 4.0) -> np.ndarray:
+        """p から骨の中を、表面と関節から離れたまま、いちばん長く進める先端 (同じ長さなら aims の前のもの)。thin: 表面に近くてよい、はじめの長さ"""
+        best, tip = -1.0, p
+        for d in aims:
+            d = d / np.linalg.norm(d)
+            q = p + d * np.arange(4.0, most + 0.5, 1.0)[:, None]
+            near = trimesh.proximity.signed_distance(self.hip, q) < np.where(np.arange(len(q)) + 4 < thin, 0.3, 2.0)
+            near |= np.linalg.norm(q - self.center, axis=1) < JOINT
+            n = int(np.argmax(near)) if near.any() else len(q)
+            if n > best:
+                best, tip = n, q[max(n - 1, 0)]
+        return tip
+
+    def seat(self, p: np.ndarray, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """幅 10 mm のプレートが骨に埋もれないように置く位置と、その面の向き"""
+        near = (np.linalg.norm(self.cloud - p, axis=1) < 8) & (self.facing @ d > 0.2)
+        n = self.facing[near].mean(axis=0)
+        n /= np.linalg.norm(n)
+        q = self.cloud[near] - p
+        flat = np.linalg.norm(q - np.outer(q @ n, n), axis=1) < 6
+        return p + n * max(0.0, float((q[flat] @ n).max())), n
+
+
 def add_posterior_wall(lm, hip: trimesh.Trimesh, side: str) -> None:
     k = 1.0 if side == "L" else -1.0
     flip = np.array([k, 1, 1])
@@ -93,42 +124,18 @@ def add_posterior_wall(lm, hip: trimesh.Trimesh, side: str) -> None:
         at = at[at > 21]
         return c + o * depth + d * at[0 if len(at) % 2 else 1], d
 
-    def drill(p: np.ndarray, aims: list[np.ndarray], most: float, thin: float = 4.0) -> np.ndarray:
-        """p から骨の中を、表面と関節から離れたまま、いちばん長く進める先端 (同じ長さなら aims の前のもの)。thin: 表面に近くてよい、はじめの長さ"""
-        best, tip = -1.0, p
-        for d in aims:
-            d = d / np.linalg.norm(d)
-            q = p + d * np.arange(4.0, most + 0.5, 1.0)[:, None]
-            near = trimesh.proximity.signed_distance(hip, q) < np.where(np.arange(len(q)) + 4 < thin, 0.3, 2.0)
-            near |= np.linalg.norm(q - c, axis=1) < JOINT
-            n = int(np.argmax(near)) if near.any() else len(q)
-            if n > best:
-                best, tip = n, q[max(n - 1, 0)]
-        return tip
-
-    cloud, face = trimesh.sample.sample_surface(hip, 60000, seed=0)
-    facing = hip.face_normals[face]
-
-    def seat(p: np.ndarray, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """幅 10 mm のプレートが骨に埋もれないように置く位置と、その面の向き"""
-        near = (np.linalg.norm(cloud - p, axis=1) < 8) & (facing @ d > 0.2)
-        n = facing[near].mean(axis=0)
-        n /= np.linalg.norm(n)
-        q = cloud[near] - p
-        flat = np.linalg.norm(q - np.outer(q @ n, n), axis=1) < 6
-        return p + n * max(0.0, float((q[flat] @ n).max())), n
-
+    bone = HipBone(hip, c)
     grid = sorted(((x, y) for x in np.arange(-0.9, 0.91, 0.3) for y in np.arange(-0.9, 0.91, 0.3)), key=lambda q: np.hypot(*q))
     for i, (deg, depth) in enumerate(WALL_PLATE, 1):
         p, d = surface(deg, depth)
-        p, n = seat(p, d)
+        p, n = bone.seat(p, d)
         lm.add(f"wall_plate{i}_{side}", b, f"Posterior wall plate, point {i}", f"後壁プレートの位置 {i}", p, nx=n[0], ny=n[1], nz=n[2])
         if i in WALL_SCREWS:
             u, w = o, np.cross(n, o)
-            lm.add(f"wall_plate{i}_tip_{side}", b, f"Posterior wall plate, screw {i} tip", f"後壁プレートのスクリュー {i} の先端", drill(p, [-n + u * x + w * y for x, y in grid], 38))
+            lm.add(f"wall_plate{i}_tip_{side}", b, f"Posterior wall plate, screw {i} tip", f"後壁プレートのスクリュー {i} の先端", bone.drill(p, [-n + u * x + w * y for x, y in grid], 38))
     for i, (deg, depth) in enumerate(WALL_LAGS, 1):
         p, d = surface(deg, depth)
         w = np.cross(d, o)
         aims = [-o + d * x + w * y for x in np.arange(-0.6, 0.31, 0.1) for y in np.arange(-0.4, 0.41, 0.1)]
         lm.add(f"wall_lag{i}_{side}", b, f"Posterior wall lag screw {i}, entry", f"後壁のラグスクリュー {i} の刺入点", p)
-        lm.add(f"wall_lag{i}_tip_{side}", b, f"Posterior wall lag screw {i}, tip", f"後壁のラグスクリュー {i} の先端", drill(p, aims, 38, 14))
+        lm.add(f"wall_lag{i}_tip_{side}", b, f"Posterior wall lag screw {i}, tip", f"後壁のラグスクリュー {i} の先端", bone.drill(p, aims, 38, 14))

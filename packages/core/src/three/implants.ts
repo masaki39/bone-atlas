@@ -278,6 +278,8 @@ export class Implants {
       case "iliosacralScrew":
       case "transsacralScrew":
       case "tensionBand":
+      case "brimPlate":
+      case "columnScrews":
       case "distalHumeralPlate":
       case "distalHumeralScrews":
       case "distalFemoralPlate":
@@ -436,6 +438,10 @@ export class Implants {
           const t = Math.min(1, Math.max(0, (p[4].y - q.y) / (p[4].y - p[1].y)));
           return { half: 6.5 + 4.5 * t * t * (3 - 2 * t) };
         });
+      case "brimPlate":
+        return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "brim_plate", side: spec.side, points: 9, screws: [1, 2, 8, 9], ends: [5, 5], radius: 1.75, name: "brim-plate", lift: 0.8 }, () => ({ half: 5 }));
+      case "columnScrews":
+        return this.addPegs(ctx, `hip_${spec.side}`, "column_screw", spec.side, 2, 3.25, "column-screw");
       case "distalHumeralPlate": {
         const medial = spec.face === "medial";
         return this.addContouredPlate(ctx, { bone: `humerus_${spec.side}`, prefix: `dh_${spec.face}_plate`, side: spec.side, points: medial ? 7 : 8, screws: medial ? [5, 6, 7] : [5, 6, 7, 8], ends: [4, 5], radius: 1.75, name: `distal-humeral-${spec.face}-plate`, lift: 0.6 }, (q, p) => ({
