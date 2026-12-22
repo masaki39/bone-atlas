@@ -875,7 +875,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     points: [
       "屈筋腱は、骨に付いたトンネル (輪状滑車) の中を滑る。付け根の A1 滑車が厚く硬くなり、腱もふくらむと、通り道が狭くなって滑らなくなる",
       "曲げた指を伸ばすとき、こぶが A1 滑車の手前で引っかかり、急に通り抜けて弾けるように伸びる。進むと、反対の手で伸ばさないと伸びなくなる",
-      "正常の A1 滑車の厚みは平均 0.5 mm。ばね指では 1.1 mm という報告がある",
+      "正常の A1 滑車の厚みは平均 0.5 mm。ばね指では平均 1.8 mm (1.1〜2.9 mm) という報告がある",
       "一生のうちにかかる人は 2.6% ほどで、糖尿病の人では 10% に上る。50〜60 代の女性、薬指と親指に多い",
       "はじめは、使いすぎを避け、装具や腱鞘へのステロイド注射で治療する。注射の効き目は報告によって差が大きく、長くみると再発も多い",
     ],
@@ -895,7 +895,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       points: [
         "The flexor tendons glide through tunnels fixed to bone (annular pulleys). When the A1 pulley at the base thickens and the tendon swells, the passage becomes too tight to glide through",
         "When the bent finger is straightened, the swelling catches just short of the A1 pulley, then slips through with a snap. Later the finger has to be straightened with the other hand",
-        "The normal A1 pulley is 0.5 mm thick on average; 1.1 mm is reported in trigger finger",
+        "The normal A1 pulley is 0.5 mm thick on average; a mean of 1.8 mm (range 1.1–2.9 mm) is reported in trigger finger",
         "Lifetime risk is about 2.6%, and 10% in people with diabetes. It is most common in women in their fifties and sixties and in the ring finger and thumb",
         "Treatment begins with avoiding overuse, a splint, or a steroid injection to the tendon sheath. Reported success of injection varies widely, and recurrence is common over time",
       ],
