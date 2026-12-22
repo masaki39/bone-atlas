@@ -53,6 +53,9 @@ export const LUMBAR = ["pelvis", "lumbar"];
 export const TL = ["thoracic", "lumbar", "pelvis"];
 export const CERVICAL = ["cervical", "thoracic"];
 
+/** 正中矢状断 (MRI の正中の像と同じ見え方)。骨を切って見せるので、骨を半透明にする必要はない */
+export const MIDSAGITTAL: SectionSpec = { landmark: "S1_sup_ant", plane: "sagittal", offset: 0.5, fill: true };
+
 export const m = (...ids: string[]) => ids.map((id) => MEASURE_BY_ID[id]);
 export const L = levelMeasures;
 

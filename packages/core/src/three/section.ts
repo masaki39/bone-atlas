@@ -7,6 +7,8 @@ const BONE_SECTION = 0xd9b48f;
 interface Cap {
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
   key: string;
+  /** 面を作ったときの、メッシュ → 切る平面の座標系の行列の逆 */
+  built: THREE.Matrix4;
 }
 
 /** 断面の切り口に張る面。切られるメッシュが動いたときだけ作り直す。 */
@@ -15,9 +17,9 @@ export class SectionCaps {
   private readonly caps = new Map<THREE.Mesh, Cap>();
   /** 切る平面の座標系 (原点が平面上、+Y が法線)。group の行列と同じ */
   private plane: THREE.Matrix4 | null = null;
-  private planeKey = "";
 
-  constructor() {
+  /** plain: 色を付けていない骨の色。骨折などで色を変えた骨は、切り口も同じだけ色を変える */
+  constructor(private readonly plain: THREE.Color) {
     this.group.name = "section-caps";
     this.group.matrixAutoUpdate = false;
   }
@@ -38,7 +40,6 @@ export class SectionCaps {
     this.plane = new THREE.Matrix4()
       .makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), up))
       .setPosition(plane.coplanarPoint(new THREE.Vector3()));
-    this.planeKey = this.plane.elements.map((v) => v.toFixed(4)).join();
     this.group.matrix.copy(this.plane);
     this.group.matrixWorldNeedsUpdate = true;
   }
@@ -54,7 +55,8 @@ export class SectionCaps {
       let cap = this.caps.get(src);
       if (!cap) {
         const m = new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide });
-        cap = { mesh: new THREE.Mesh(new THREE.BufferGeometry(), m), key: "" };
+        cap = { mesh: new THREE.Mesh(new THREE.BufferGeometry(), m), key: "", built: new THREE.Matrix4() };
+        cap.mesh.matrixAutoUpdate = false;
         cap.mesh.name = `section:${src.name}`;
         this.caps.set(src, cap);
         this.group.add(cap.mesh);
@@ -62,18 +64,32 @@ export class SectionCaps {
       // 半透明にした骨は中を見せるためのものなので面を張らない
       cap.mesh.visible = !mat.transparent || !!src.userData.part || solid.has(src) || under.has(src);
       if (!cap.mesh.visible) continue;
-      if ((src.userData.bone && !src.userData.part) || src.userData.bony) cap.mesh.material.color.set(BONE_SECTION);
+      if ((src.userData.bone && !src.userData.part) || src.userData.bony) {
+        const { plain } = this;
+        cap.mesh.material.color.set(BONE_SECTION);
+        if (src.userData.bone) cap.mesh.material.color.multiply(new THREE.Color(mat.color.r / plain.r, mat.color.g / plain.g, mat.color.b / plain.b));
+      }
       else cap.mesh.material.color.copy(mat.color);
       const pos = src.geometry.getAttribute("position") as THREE.BufferAttribute;
-      const key = `${this.planeKey}|${src.geometry.uuid}|${pos.version}|${src.matrixWorld.elements.map((v) => v.toFixed(4)).join()}`;
-      if (key === cap.key) continue;
-      cap.key = key;
       const m = toPlane.clone().multiply(src.matrixWorld);
+      // メッシュから見た平面の位置が同じなら (矢状断での前後屈など)、切り口は同じなのでメッシュと一緒に動かすだけでよい
+      // 骨の面は平面から 0.15 mm 下げて張るので、0.05 mm ほどの違いは見えない
+      const digits = src.userData.bone ? 3 : 6;
+      const key = `${src.geometry.uuid}|${pos.version}|${[1, 5, 9, 13].map((i) => m.elements[i].toFixed(digits - (i === 13 ? 2 : 0))).join()}`;
+      cap.mesh.matrix.identity();
+      if (key === cap.key) {
+        cap.mesh.matrix.multiplyMatrices(m, cap.built);
+        cap.mesh.matrixWorldNeedsUpdate = true;
+        continue;
+      }
+      cap.key = key;
+      cap.built.copy(m).invert();
+      cap.mesh.matrixWorldNeedsUpdate = true;
       const shells = (src.userData.shells as [number, number][] | undefined) ?? [undefined];
       const tris = shells.flatMap((range) => fillSection(sliceAtHeight(src.geometry, m, 0, range), [0, 1, 0]));
       // 切る平面にちょうど乗ると消えるので、わずかに下げる。椎間板などは骨にめり込んだ所で骨の切り口を優先させ、
       // 骨に入ったインプラントは骨の上に見せる
-      const drop = under.has(src) ? 0.15 : solid.has(src) ? 0.1 : src.userData.bone ? 0.05 : 0.005;
+      const drop = under.has(src) ? 0.45 : solid.has(src) ? 0.3 : src.userData.bone ? 0.15 : 0.005;
       for (let i = 1; i < tris.length; i += 3) tris[i] -= drop;
       cap.mesh.geometry.dispose();
       const g = new THREE.BufferGeometry();
