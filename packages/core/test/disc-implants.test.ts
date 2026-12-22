@@ -147,4 +147,17 @@ describe("disc-replacing implants", () => {
     expect(replacedDiscs(by("accf").after).sort()).toEqual(["C4", "C5"]);
     expect(replacedDiscs(by("cervical-tdr").before)).toEqual([]);
   });
+
+  it("the TLIF cage runs from the back of the approach side to the front of the other side", () => {
+    const g: DiscGap = { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1], depth: 34, h0: 10, slope: 0 };
+    for (const [side, k] of [["L", 1], ["R", -1]] as const) {
+      const [cage] = discImplantParts("TLIF", g, 25, side);
+      if (cage.kind === "core") throw new Error("not a cage");
+      const mean = (c: Vec3[]) => [0, 2].map((i) => c.reduce((t, p) => t + p[i], 0) / c.length);
+      const [back, front] = [mean(cage.corners.slice(0, 4)), mean(cage.corners.slice(4))];
+      expect(back[0] * k).toBeGreaterThan(5);
+      expect(front[0] * k).toBeLessThan(-5);
+      expect(front[1]).toBeGreaterThan(back[1] + 10);
+    }
+  });
 });
