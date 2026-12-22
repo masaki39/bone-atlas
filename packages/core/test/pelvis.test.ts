@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fractureAxes, fragmentAt, pelvicRingInjury } from "../src/fracture";
+import { fractureAxes, fragmentAt, pelvicRingInjury, posteriorWallFracture } from "../src/fracture";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import { distance, sub } from "../src/vec";
@@ -52,5 +52,40 @@ describe("pelvic ring injury", () => {
     for (const i of [1, 2, 3, 5, 6, 7]) expect(distance(at(`symphysis_plate${i}`), at(`symphysis_plate${i}_tip`))).toBeGreaterThan(15);
     const g = posedLookup(atlas, {}, [], SCENARIO_BY_ID["iliosacral-screw-fixation"].after.fractures);
     expect(distance(g("symphysis_sup_L"), at("symphysis_sup_L"))).toBeCloseTo(0, 6);
+  });
+});
+
+describe("posterior wall fracture of the acetabulum", () => {
+  it("the head dislocates up and back, the limb turns inwards, and reduction restores both", () => {
+    for (const s of SIDES) {
+      const k = s === "L" ? 1 : -1;
+      const g = posedLookup(atlas, {}, [], posteriorWallFracture(s, { displaced: 12, dislocated: 1 }));
+      const head = sub(g(`femoral_head_apex_${s}`), at(`femoral_head_apex_${s}`));
+      const knee = sub(g(`lateral_epicondyle_${s}`), at(`lateral_epicondyle_${s}`));
+      expect(head[1]).toBeGreaterThan(15);
+      expect(head[2]).toBeLessThan(-40);
+      expect(k * knee[0]).toBeLessThan(-20); // 内転
+      expect(knee[2]).toBeGreaterThan(50); // 屈曲
+      const r = posedLookup(atlas, {}, [], posteriorWallFracture(s));
+      for (const id of [`lateral_epicondyle_${s}`, `wall_lag1_${s}`]) expect(distance(r(id), at(id))).toBeCloseTo(0, 6);
+    }
+  });
+
+  it("the lag screws run from the fragment into the intact bone, and every screw stays out of the joint", () => {
+    for (const s of SIDES) {
+      const [hip] = posteriorWallFracture(s);
+      const f = fractureAxes(atlas, hip)!;
+      const c = at(`femoral_head_center_${s}`);
+      for (const i of [1, 2]) {
+        expect(fragmentAt(hip, f, at(`wall_lag${i}_${s}`))).toBe(0);
+        expect(fragmentAt(hip, f, at(`wall_lag${i}_tip_${s}`))).toBe(1);
+      }
+      for (const i of [1, 3, 7, 8]) expect(fragmentAt(hip, f, at(`wall_plate${i}_${s}`))).toBe(1);
+      for (const id of ["wall_plate1", "wall_plate3", "wall_plate7", "wall_plate8", "wall_lag1", "wall_lag2"]) {
+        const [a, b] = [at(`${id}_${s}`), at(`${id}_tip_${s}`)];
+        expect(distance(a, b)).toBeGreaterThan(25);
+        for (let t = 0; t <= 1; t += 0.05) expect(distance([0, 1, 2].map((j) => a[j] + (b[j] - a[j]) * t) as [number, number, number], c)).toBeGreaterThan(27);
+      }
+    }
   });
 });

@@ -286,6 +286,8 @@ export type ImplantSpec =
   | { kind: "tibialKeel"; side: Side } // 人工膝関節の脛骨コンポーネントのキール (受け皿は fractures の material で描く)
   | { kind: "tibialPlate"; side: Side } // 高位脛骨骨切り術の内側プレート
   | { kind: "iliosacralScrew"; side: Side; diameter?: number } // 腸骨の外側から S1 の椎体へ入るスクリュー
+  | { kind: "posteriorWallPlate"; side: Side } // 寛骨臼の後壁を外から押さえるプレートと、坐骨・腸骨へのスクリュー
+  | { kind: "posteriorWallLag"; side: Side } // 後壁の骨片を留めるスクリュー (2 本)
   | { kind: "symphysealPlate" } // 恥骨結合の上面のプレートとスクリュー
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }

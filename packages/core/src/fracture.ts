@@ -460,6 +460,32 @@ export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; op
   ];
 }
 
+/** 寛骨臼の開く向きと、それに直角な後ろ・上の向き (骨頭中心からの寛骨の局所座標)。pipeline/pelvis.py と同じ */
+const WALL_OPENING: Local = [0.72, -0.62, 0.312];
+const WALL_BEHIND: Local = [0.236, -0.203, -0.95];
+const WALL_ABOVE: Local = [0.652, 0.758, 0];
+/** 後壁の骨片: 縁から約 14 mm の深さまで、後ろの縁の約 4 分の 1 周 (推定) */
+const POSTERIOR_WALL: CutPlane[] = [
+  { n: WALL_OPENING, k: -19 },
+  { n: WALL_BEHIND, k: 6 },
+  { n: WALL_ABOVE, k: -11 },
+  { n: [-WALL_ABOVE[0], -WALL_ABOVE[1], 0], k: -25 },
+];
+
+/**
+ * 寛骨臼の後壁骨折。
+ * displaced: 骨片が後ろへずれる量 (mm。外上方へもその 0.9 倍ずれる)、dislocated: 骨頭が後上方へ脱臼する程度 (1 で脱臼、0 で整復位)。脱臼した下肢は屈曲・内転・内旋する。
+ */
+export function posteriorWallFracture(side: Side, m: { displaced?: number; dislocated?: number } = {}): FractureSpec[] {
+  const { displaced = 0, dislocated = 0 } = m;
+  const bone = `hip_${side}`;
+  const out = add(scale(WALL_BEHIND, displaced), scale(WALL_ABOVE, displaced * 0.9));
+  return [
+    { bone, fragments: [{ planes: POSTERIOR_WALL, pivot: scale(WALL_BEHIND, 28), rotate: [0, displaced * 1.2, 0], shift: out }, { planes: [] }] },
+    { bone: `femur_${side}`, frame: bone, fragments: [{ planes: [], rotate: [-25 * dislocated, -30 * dislocated, -12 * dislocated], shift: [11 * dislocated, 24 * dislocated, -51 * dislocated] }] },
+  ];
+}
+
 // ------------------------------------------------------------ 脛骨高原
 
 /** 外側の関節面を縦に割る面 (下へ行くほど外側)。その内側に、陥没する関節面の骨片と、その下の海綿骨がつぶれる範囲 */
