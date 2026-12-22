@@ -56,6 +56,7 @@ const flexorTorn: SceneSpec = { ...FLEXOR_VIEW, jointLigaments: [{ kind: "finger
 /** 手根管 (左)。病気は有鉤骨の鉤の高さの輪切り (前腕の側から指先へ向かって見る)、手術は手のひらの側から */
 const carpalTunnel = (swollen: boolean, torn = false): SceneSpec => ({
   soft: none,
+  toesUp: true, // 輪切りは手のひらの側を上にする
   jointLigaments: [
     { kind: "carpalTendons", side: "L", ...(swollen && { swollen }) },
     { kind: "medianNerve", side: "L", ...(swollen && !torn && { swollen }) },
@@ -878,7 +879,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     region: "wrist",
     name_ja: "手根管症候群 (左)",
     name_en: "Carpal tunnel syndrome (left)",
-    summary: "手首の手のひら側にある手根管の中で、正中神経が屈筋支帯 (横手根靱帯) に押しつけられる。左の手首を輪切りにして、前腕の側から指先へ向かって見た図。下が手のひら側、右が親指の側。",
+    summary: "手首の手のひら側にある手根管の中で、正中神経が屈筋支帯 (横手根靱帯) に押しつけられる。左の手首を輪切りにして、前腕の側から指先へ向かって見た図。上が手のひら側、左が親指の側。",
     points: [
       "手根管は、手根骨を床と壁、屈筋支帯を天井とするトンネルで、9 本の屈筋腱と正中神経が通る。支帯は舟状骨・大菱形骨と、豆状骨・有鉤骨の鉤に付く",
       "もっとも多い絞扼性神経障害で、診察で診断される人は 3.8% と報告されている。多くは原因が特定できず、腱を包む滑膜の線維化とむくみで中身が増える。妊娠・糖尿病・甲状腺機能低下症・腎不全などでも起こりやすい",
@@ -899,7 +900,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["腱と神経の太さ・並び方と、手のひらでの通り道", "滑膜のむくみの厚みと、神経がつぶれる程度", "屈筋支帯の厚み (1.5 mm。文献では 0.8〜2.5 mm) と、前へふくらむ形"],
     en: {
       name: "Carpal tunnel syndrome (left)",
-      summary: "In the carpal tunnel, on the palm side of the wrist, the median nerve is pressed against the flexor retinaculum (transverse carpal ligament). The left wrist is cut across and seen from the forearm toward the fingers. The palm side is down and the thumb is on the right.",
+      summary: "In the carpal tunnel, on the palm side of the wrist, the median nerve is pressed against the flexor retinaculum (transverse carpal ligament). The left wrist is cut across and seen from the forearm toward the fingers. The palm side is up and the thumb is on the left.",
       points: [
         "The carpal bones form the floor and walls of the tunnel and the flexor retinaculum its roof. Nine flexor tendons and the median nerve pass through. The retinaculum attaches to the scaphoid and trapezium on one side and to the pisiform and the hook of the hamate on the other",
         "It is the most common entrapment neuropathy; a prevalence of 3.8% is reported for clinically diagnosed cases. Most have no identified cause: fibrosis and swelling of the synovium around the tendons add to the contents. Pregnancy, diabetes, hypothyroidism and renal failure raise the risk",

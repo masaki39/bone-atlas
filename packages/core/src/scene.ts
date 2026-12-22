@@ -381,7 +381,7 @@ export interface SceneSpec {
   ghost?: string[];
   /** 見せる部分の正面が、体の正面から患者の左へ向く角度 (度。足など)。前後左右の視点をこの分だけ回す */
   heading?: number;
-  /** 上から見るとき、つま先 (前) を画面の上にする */
+  /** 上から見るとき、体の前 (足ではつま先、手では手のひら) を画面の上にする */
   toesUp?: boolean;
   /** 切除した骨を半透明の赤で残す (既定 true) */
   showResected?: boolean;
