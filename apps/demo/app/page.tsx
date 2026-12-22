@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SCENARIOS } from "bone-atlas";
 import { CaseIndex } from "@/components/CaseIndex";
+import { JsonLd } from "@/components/JsonLd";
 import { casePath } from "@/lib/caseUrl";
 import { embedCode } from "@/lib/cases";
 import { T } from "@/lib/i18n";
@@ -14,6 +15,7 @@ const SAMPLES = ["plif", "reverse-shoulder-arthroplasty", "hallux-valgus-osteoto
 export default function Home() {
   return (
     <div className="doc">
+      <JsonLd data={{ "@type": "WebSite", name: "bone-atlas", url: SITE, inLanguage: ["en", "ja"], sameAs: REPO_URL, description: "3D animations of orthopaedic disease and surgery for teaching and slides" }} />
       <h1><T en="Orthopaedic disease and surgery in 3D" ja="整形外科の疾患と手術を 3D で" /></h1>
       <p>
         <T

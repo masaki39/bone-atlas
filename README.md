@@ -2,11 +2,15 @@
 
 [日本語](README.ja.md)
 
-3D bone models with anatomical landmarks, spinopelvic measurements and a three.js viewer — for teaching spine disease and surgery, and for building slides that move.
+3D models and animations of orthopaedic disease, trauma and surgery, with anatomical landmarks, measurements and a three.js viewer — for teaching, and for building slides that move.
 
-- **Bones**: both hip bones, sacrum, both femurs, C1–L5 (BodyParts3D)
+**[See every case at bone-atlas.masaki39.net](https://bone-atlas.masaki39.net)**
+
+[![Pedicle subtraction osteotomy, before and after](apps/demo/public/og/pso.jpg)](https://bone-atlas.masaki39.net/cases/pso)
+
+- **Bones**: 115 — C1–L5, pelvis, and both upper and lower limbs (BodyParts3D)
 - **Around the spine**: psoas major, aorta and vena cava with the iliac vessels (BodyParts3D; drawn by the scenarios that need them)
-- **Landmarks**: 470 points — pelvis, femoral heads, endplates, canal, pedicles, screw trajectories (automatic, with manual corrections)
+- **Landmarks**: more than 900 points — endplates, canal, pedicles, joints, screw and plate positions (automatic, with manual corrections)
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
 - **Scenarios**: 129, by type and region ([full list](docs/scenarios.md))
   - *Diseases*: degeneration, herniation and slip; ossification and inflammatory disease; deformity; infection, tumour and haematoma
