@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SCENARIOS } from "bone-atlas";
 import { CaseIndex } from "@/components/CaseIndex";
+import { CodeBlock } from "@/components/CodeBlock";
 import { JsonLd } from "@/components/JsonLd";
 import { casePath } from "@/lib/caseUrl";
 import { embedCode } from "@/lib/cases";
@@ -45,9 +46,9 @@ export default function Home() {
           ja="Claude Code などのエージェントは、URL だけで症例をページやスライドに載せられます。頼み方の例:"
         />
       </p>
-      <pre className="code"><T en={`Read ${SITE}/llms.txt and make a slide that shows a PSO.`} ja={`${SITE}/llms.txt を読んで、PSO を見せるスライドを作って。`} /></pre>
+      <CodeBlock code={`Read ${SITE}/llms.txt and make a slide that shows a PSO.`} ja={`${SITE}/llms.txt を読んで、PSO を見せるスライドを作って。`} />
       <p><T en="By hand, this is all it takes:" ja="自分で書くなら、これだけです。" /></p>
-      <pre className="code">{embedCode("pso")}</pre>
+      <CodeBlock code={embedCode("pso")} />
       <p className="small"><a href={REPO_URL}>GitHub</a> · <a href="/llms.txt">llms.txt</a></p>
 
       <h2><T en="Developed by AI: there may be mistakes" ja="AI が開発しているため、誤りがあるかもしれません" /></h2>

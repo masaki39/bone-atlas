@@ -6,6 +6,7 @@ import { CATEGORY_NAME, TOPIC_NAME, formatMeasure, measureLabel, measureName, RE
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
+import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
@@ -499,7 +500,7 @@ export function Cases() {
           </>
         )}
         <h3>{t("Put this case on a page", "この症例をページに載せる")}</h3>
-        <pre className="code small">{embedCode(s.id)}</pre>
+        <CodeBlock code={embedCode(s.id)} small />
         <p className="muted small">
           {t("Or give this page’s URL to an AI agent and ask for it. ", "この URL を AI エージェントに渡して頼むこともできます。")}
           <a href="/llms.txt">llms.txt</a>
