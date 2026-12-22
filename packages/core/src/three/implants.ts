@@ -432,6 +432,9 @@ export class Implants {
       case "patellarTendon":
       case "patellarTunnels":
       case "patellarSuture":
+      case "elbowUcl":
+      case "uclTunnels":
+      case "uclGraft":
       case "mcl":
       case "mclTunnels":
       case "mclGraft":
@@ -634,6 +637,11 @@ export class Implants {
         return this.addPatellarTunnels(ctx, spec.side);
       case "patellarSuture":
         return this.addPatellarSuture(ctx, spec.side);
+      case "elbowUcl":
+        return this.addSheetLigament(ctx, "elbow_ucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.1, 0.3] : null);
+      case "uclTunnels":
+      case "uclGraft":
+        return this.addUclReconstruction(ctx, spec.side, spec.kind === "uclGraft");
       case "mcl":
         return this.addSheetLigament(ctx, "mcl", ["femur", "tibia"], spec.side, spec.torn ? [0.09, 0.2] : null);
       case "mclTunnels":
@@ -1234,6 +1242,40 @@ export class Implants {
     const strap = new THREE.Mesh(bellyTube(line.map((p) => ({ p, w: 4, h: 1.4 })), new THREE.Vector3(0, 0, 1), [3, 3], 1, 400), this.materials.ligament);
     strap.name = `mcl-graft-${side}`;
     this.attach(ctx, `femur_${side}`, line[0].toArray(), strap);
+  }
+
+  /**
+   * 肘の内側側副靱帯の再建 (ドッキング法)。尺骨の結節の前後から掘って出会う孔に移植腱を通し、2 本の端を上腕骨の孔に引き込んで、
+   * 糸を内側上顆の前で骨の橋の上に結ぶ。graft でなければ孔だけ。太さは推定
+   */
+  private addUclReconstruction(ctx: SceneContext, side: Side, graft: boolean): void {
+    const limbs = [1, 2].map((i) => this.ligamentLine(ctx, `elbow_ucl_graft${i}_`, side));
+    if (!limbs[0].length || !ctx.atlas.landmarks.has(`elbow_ucl_deep_${side}`)) return;
+    const at = (id: string) => v3(ctx.local(`elbow_ucl_${id}_${side}`));
+    const [deep, tip, exits, start] = [at("deep"), at("socket_tip"), [at("exit1"), at("exit2")], limbs[0][0]];
+    const ends = limbs.map((l) => l[l.length - 1]);
+    const ulna = new THREE.Group();
+    const humerus = new THREE.Group();
+    ulna.name = `ucl-${graft ? "graft" : "tunnel"}-ulna-${side}`;
+    humerus.name = `ucl-${graft ? "graft" : "tunnel"}-humerus-${side}`;
+    const tube = (pts: THREE.Vector3[], r: number, material: THREE.Material) => new THREE.Mesh(buildTube(pts, pts.map(() => r), 12, 8), material);
+    if (graft) {
+      const inside = start.clone().lerp(tip, 0.85);
+      ulna.add(tube([ends[0], deep, ends[1]], 1.3, this.materials.ligament));
+      for (const l of limbs) humerus.add(tube([inside, start.clone().lerp(tip, 0.3), ...l], 1.4, this.materials.ligament));
+      for (const e of exits) humerus.add(cylinderBetween(inside, e, 0.45, this.materials.polyethylene));
+      const out = new THREE.Vector3(side === "L" ? -0.6 : 0.6, 0, 0);
+      humerus.add(cylinderBetween(exits[0].clone().add(out), exits[1].clone().add(out), 0.45, this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(1.1, 14, 10), this.materials.polyethylene);
+      knot.position.copy(exits[0]).lerp(exits[1], 0.5).add(out);
+      humerus.add(knot);
+    } else {
+      for (const e of ends) ulna.add(cylinderBetween(e, deep, 1.75, this.materials.tube));
+      humerus.add(cylinderBetween(start, tip, 2.25, this.materials.tube));
+      for (const e of exits) humerus.add(cylinderBetween(tip, e, 0.8, this.materials.tube));
+    }
+    this.attach(ctx, `ulna_${side}`, ends[0].toArray(), ulna);
+    this.attach(ctx, `humerus_${side}`, start.toArray(), humerus);
   }
 
   /** 半月板の外縁の点 (骨の局所座標) と、その点での幅・高さなど */

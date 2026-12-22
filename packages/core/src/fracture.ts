@@ -683,6 +683,12 @@ export function olecranonFracture(side: Side, m: { gap?: number; back?: number; 
   return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [OLECRANON_SPLIT], pivot: [0, 0, 0], rotate: [tilt, 0, 0], shift: [0, gap, -back] }, { planes: [] }] };
 }
 
+/** 肘の内側側副靱帯の断裂で、腕橈関節を支点に肘の内側が開く (valgus: 外反の角度。度)。肘頭が肘頭窩の壁に当たらないように、外へ 1 mm ずらす。前腕と手がまとまって動く。 */
+export function medialElbowOpening(side: Side, valgus: number): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: [20, -6, 8], rotate: [0, 0, valgus], shift: [1, 0, 0] };
+  return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: [move] }));
+}
+
 /** 上腕骨遠位部骨折の面 (肘の局所座標)。骨幹の下の端は肘頭窩のすぐ上でくさび形になり、その下は滑車の溝で内側と外側の柱に分かれる (推定) */
 const HUMERAL_WEDGE: CutPlane[] = [{ n: [0.42, 0.907, 0], k: 24.6 }, { n: [-0.42, 0.907, 0], k: 22.5 }];
 const TROCHLEAR_SPLIT: CutPlane = { n: [-1, 0, 0], k: -2.5 };
