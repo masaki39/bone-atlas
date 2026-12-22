@@ -399,7 +399,7 @@ export function latarjetScapula(side: Side, m: { transfer?: boolean } = {}): Fra
 
 /** 関節面の 2〜2.5 cm 近位の横骨折。背側がすこし近位 */
 const DISTAL_RADIUS: CutPlane = { n: [0, 0.97, 0.243], k: -20 };
-const HAND_BONES = ["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate", ...[1, 2, 3, 4, 5].flatMap((i) => [`metacarpal${i}`, `finger${i}`])];
+export const HAND_BONES = ["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate", ...[1, 2, 3, 4, 5].flatMap((i) => [`metacarpal${i}`, `finger${i}`])];
 
 /**
  * 橈骨遠位端骨折 (関節外、背側転位。Colles 骨折)。手は遠位の骨片に付いて動く。尺骨は動かさない。
@@ -409,6 +409,24 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   const distal: FragmentSpec = { planes: [], pivot: [0, -22, 9], rotate: [m.dorsal ?? 0, 0, m.radial ?? 0], shift: [0, m.shortening ?? 0, -(m.shift ?? 0)] };
   return [
     { bone: `radius_${side}`, fragments: [{ planes: [DISTAL_RADIUS] }, distal] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
+  ];
+}
+
+// ------------------------------------------------------------ 前腕の骨幹部
+
+const RADIAL_SHAFT: CutPlane = { n: [0.25, 0.95, 0.19], k: 64.5 };
+const ULNAR_SHAFT: CutPlane = { n: [-0.2, 0.96, -0.2], k: 79 };
+
+/**
+ * 橈骨と尺骨の骨幹部骨折。遠位の骨片は 2 本とも手と一緒に動く (遠位橈尺関節は保たれる)。
+ * shortening: 短縮、dorsal: 遠位の骨片が背側へずれる量、medial: 尺側へずれる量 (mm)、angulation: 掌側凸の屈曲 (度)。
+ */
+export function forearmShaftFracture(side: Side, m: { shortening?: number; dorsal?: number; medial?: number; angulation?: number } = {}): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], pivot: [-13, 72, 0], rotate: [m.angulation ?? 0, 0, 0], shift: [-(m.medial ?? 0), m.shortening ?? 0, -(m.dorsal ?? 0)] };
+  return [
+    { bone: `radius_${side}`, fragments: [{ planes: [RADIAL_SHAFT] }, distal] },
+    { bone: `ulna_${side}`, fragments: [{ planes: [ULNAR_SHAFT] }, distal] },
     ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
   ];
 }

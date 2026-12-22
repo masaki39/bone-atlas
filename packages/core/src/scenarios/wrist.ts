@@ -1,4 +1,4 @@
-import { distalRadiusFracture, scaphoidWaistFracture } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, scaphoidWaistFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -15,7 +15,71 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
 
+const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ulnar_styloid_L"];
+/** 横から見たときに重なる右腕 */
+const RIGHT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_R`);
+const shaftBroken: SceneSpec = { fractures: forearmShaftFracture("L", { shortening: 12, dorsal: 9, medial: 8, angulation: 10 }), soft: none };
+
 export const WRIST_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "forearm-shaft-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "前腕骨幹部骨折 (左、橈骨と尺骨)",
+    name_en: "Forearm shaft fracture (left, both bones)",
+    summary: "橈骨と尺骨が骨幹の中央で折れ、遠位の骨片が手と一緒に短縮してずれる。橈骨の弯曲と、2 本の骨のあいだのすき間が失われる。",
+    points: ["前腕を回すとき、弯曲した橈骨が尺骨のまわりを回る。2 本の骨は、肘側と手首側の関節と骨間膜でつながり、1 つの単位として働く", "橈骨には、近位に回外筋、中央に円回内筋、遠位に方形回内筋が付く。円回内筋より近位で折れると、近位の骨片は回外・屈曲し、遠位の骨片は回内する。それより遠位では、近位の骨片は中間位にとどまりやすい", "屍体の実験では、橈骨の弯曲を減らすだけで、回内が 20%、回外が 19% 減った", "ずれの小さい両骨骨折でも、あとからずれたり、変形したまま癒合したりしやすい。成人では多くを手術で固定する"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: shaftBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と骨片の動き (短縮 12 mm、背側へ 9 mm、尺側へ 8 mm、掌側凸の屈曲 10°) は図示のために決めた値", "遠位の骨片の回内は示していない"],
+    en: {
+      name: "Forearm shaft fracture (left, both bones)",
+      summary: "The radius and ulna break at mid-shaft, and the distal fragments shorten and shift together with the hand. The bow of the radius and the space between the two bones are lost.",
+      points: ["In forearm rotation the bowed radius turns around the ulna. Joined at the elbow, at the wrist and by the interosseous membrane, the two bones work as one functional unit", "The supinator inserts on the proximal, the pronator teres on the middle and the pronator quadratus on the distal third of the radius. In a fracture proximal to the pronator teres the proximal fragment supinates and flexes while the distal one pronates; more distally, the proximal fragment tends to stay in neutral rotation", "In a cadaver study, reducing the radial bow alone cost 20% of pronation and 19% of supination", "Even minimally displaced both-bone fractures are prone to further displacement and malunion, so most are fixed surgically in adults"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the displacement (12 mm shortening, 9 mm dorsal and 8 mm ulnar shift, 10° apex-volar angulation) are chosen for illustration", "Pronation of the distal fragments is not shown"],
+    },
+  },
+  {
+    id: "forearm-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "前腕骨幹部骨折のプレート固定 (左)",
+    name_en: "Plating of a forearm shaft fracture (left)",
+    summary: "橈骨と尺骨の長さ・回旋・橈骨の弯曲を戻し、それぞれを別のプレートで固定する。スクリューは骨折部の両側に 3 本ずつ入れる。",
+    points: ["成人では、骨をもとの形に戻してプレートでしっかり留めるのが標準とされる。長さや弯曲が戻らないと、前腕の回旋が制限される", "手術を受けた 470 人の調査では、31% に有害事象があった。重いものは、プレートやスクリューの問題 6%、偽関節 5%、残った神経障害 4%、再骨折 4%", "橈骨と尺骨が骨でつながる橈尺骨癒合は、プレート固定のあとの 1.2〜9.4% に起こると報告されている。両骨の骨折、高エネルギー外傷、骨間膜の損傷で多い", "プレートを抜いた人の再骨折は 732 人中 52 人、残した人では 1670 人中 21 人だった (メタ解析)。症状がなければ抜かないことを勧めている"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: shaftBroken,
+    after: { fractures: forearmShaftFracture("L"), soft: none, ghost: ["radius_L", "ulna_L"], implants: [{ kind: "forearmPlate", side: "L", bone: "radius" }, { kind: "forearmPlate", side: "L", bone: "ulna" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["骨片を引き出し、長さ・回旋・橈骨の弯曲を戻す", "橈骨の掌側にプレートを当て、スクリューで留める", "尺骨の背側・尺側にプレートを当て、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "プレートを当てる面と形、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Plating of a forearm shaft fracture (left)",
+      summary: "The length and rotation of both bones and the bow of the radius are restored, and each bone is held by its own plate with three screws on each side of the fracture.",
+      points: ["Anatomical reduction and stable plate fixation are the standard in adults: length or bow that is not restored limits forearm rotation", "Of 470 patients treated surgically, 31% had an adverse event. The most common major ones were plate and screw problems (6%), nonunion (5%), persistent nerve injury (4%) and refracture (4%)", "Radioulnar synostosis, a bony bridge between the two bones, is reported after 1.2–9.4% of platings. It is more frequent with fractures of both bones, high-energy trauma and injury to the interosseous membrane", "Refracture occurred in 52 of 732 patients whose plates were removed and in 21 of 1670 who kept them (meta-analysis). The authors advise against removal when there are no symptoms"],
+      steps: ["Pull the fragments out to length and restore rotation and the radial bow", "Place a plate on the volar surface of the radius and fix it with screws", "Place a plate on the dorsal-ulnar surface of the ulna and fix it with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The surfaces chosen for the plates, their shape, and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
   {
     id: "distal-radius-fracture",
     category: "trauma",
