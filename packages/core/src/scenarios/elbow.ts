@@ -21,6 +21,14 @@ const UCL_FOCUS = ["elbow_ucl_exit2_L", "elbow_ucl_upper8_L", "humeral_epicondyl
 const UCL_HIDDEN = [...HIDDEN, ...["scapula", "clavicle", "humerus", "ulna", "radius", ...HAND_BONES].map((b) => `${b}_R`)];
 const uclTorn: SceneSpec = { ...UCL, fractures: medialElbowOpening("L", 9), jointLigaments: [{ kind: "elbowUcl", side: "L", torn: true }] };
 
+/** 上腕二頭筋の遠位の腱 (左)。橈骨粗面が見えるように、少し内側から見る */
+const BICEPS: SceneSpec = { soft: none, heading: -25 };
+const BICEPS_FOCUS = ["biceps2_L", "biceps10_L", "radial_shaft_prox_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
+const bicepsTorn: SceneSpec = { ...BICEPS, jointLigaments: [{ kind: "distalBiceps", side: "L", torn: true }] };
+/** 縫着術は、橈骨を貫く孔とボタンが横から見える向きで、近くから見る */
+const BICEPS_REPAIR: SceneSpec = { ...BICEPS, heading: 30 };
+const BICEPS_REPAIR_FOCUS = ["biceps5_L", "biceps_tunnel_tip_L", "radial_shaft_prox_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
+
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
     id: "olecranon-fracture",
@@ -233,6 +241,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The position, direction, width (3.5 mm in the ulna, 4.5 mm in the humerus) and depth of the tunnels and the thickness of the graft", "The remaining ligament, flexor-pronator muscles and ulnar nerve are not drawn", "This model has a straight elbow, so tensioning at about 30° of flexion is not shown"],
+    },
+  },
+  {
+    id: "distal-biceps-rupture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "上腕二頭筋遠位腱断裂 (左)",
+    name_en: "Distal biceps tendon rupture (left)",
+    summary: "曲げた肘が重い物で急に伸ばされ、上腕二頭筋の腱が橈骨粗面から剥がれる。筋は上へ縮んで、力こぶが上に寄る。左肘を少し内側の前から見た図。",
+    points: [
+      "年間 10 万人あたり 1.2〜3 件と報告されている。40〜50 代の男性に多く、喫煙で起こりやすい",
+      "腱が骨の付着部から剥がれるものがもっとも多い",
+      "肘の前に皮下出血が出て、力こぶが上へ上がる (reverse Popeye 変形)",
+      "肘を 90° に曲げ、外側から腱に指を掛ける (hook test)。切れていると掛からない",
+      "手術をしないと、手のひらを上へ返す力が約 40%、肘を曲げる力が約 30% 落ちるという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: BICEPS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...BICEPS, jointLigaments: [{ kind: "distalBiceps", side: "L" }] },
+    after: bicepsTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["筋が縮む量 (45 mm) と太くなる割合", "筋の形と腱の通り道、断端の形。肩の側の 2 つの頭は描いていない", "上腕筋と、前腕の筋膜へ続く上腕二頭筋腱膜は描いていない。腱膜が残っていると縮みは小さい", "このモデルは肘を伸ばした姿勢。切れるときは曲がっている"],
+    en: {
+      name: "Distal biceps tendon rupture (left)",
+      summary: "A heavy load suddenly straightens the bent elbow and pulls the biceps tendon off the radial tuberosity. The muscle draws up and bunches in the upper arm. The left elbow is seen from the front, slightly from the inner side.",
+      points: [
+        "Reported in 1.2 to 3 per 100,000 people a year, mostly men in their 40s and 50s, and more often in smokers",
+        "Most often the tendon comes off its attachment on the bone",
+        "Bruising appears in front of the elbow and the muscle belly rides up (reverse Popeye deformity)",
+        "With the elbow bent to 90°, a finger is hooked around the tendon from the outer side (hook test). A torn tendon cannot be hooked",
+        "Without surgery, a loss of about 40% of supination strength and 30% of flexion strength has been reported",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["How far the muscle draws up (45 mm) and how much it thickens", "The shape of the muscle, the course of the tendon and the shape of the torn end. The two heads at the shoulder are not drawn", "The brachialis and the bicipital aponeurosis are not drawn. The muscle draws up less when the aponeurosis is intact", "This model has a straight elbow. The tendon tears with the elbow bent"],
+    },
+  },
+  {
+    id: "distal-biceps-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "上腕二頭筋遠位腱縫着術 (左)",
+    name_en: "Distal biceps tendon repair (left)",
+    summary: "橈骨粗面に孔を作って腱の端を引き込み、反対側の皮質に掛けたボタンで留める。左肘を外側の斜め前から見た図。",
+    points: [
+      "腱が縮んで癒着する前に、数週間以内に行うのが望ましい",
+      "縫着後の力は反対側と比べて、曲げる力 96%、手のひらを返す力 91% という報告がある",
+      "前腕の外側の感覚の神経 (外側前腕皮神経) の一時的なしびれがもっとも多い合併症",
+      "反対側の皮質の近くには後骨間神経が通る。麻痺は一時的なものが 3.8% と報告されている",
+      "骨のまわりに余分な骨ができる異所性骨化や、再断裂にも注意する",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: BICEPS_REPAIR_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...bicepsTorn, heading: BICEPS_REPAIR.heading },
+    after: { ...BICEPS_REPAIR, ghost: ["radius_L"], jointLigaments: [{ kind: "distalBiceps", side: "L" }], implants: [{ kind: "bicepsTunnel", side: "L" }, { kind: "bicepsButton", side: "L" }] },
+    steps: (before, after) => [{ ...before, ghost: after.ghost, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["橈骨粗面に太い孔、反対側の皮質に細い孔を作る", "腱を引き下ろして孔に入れ、反対側に掛けたボタンで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "縫着後",
+    assumptions: [STEP_ASSUMPTION, "孔の位置・向き・太さ (粗面側 7 mm、反対側 3.2 mm)、腱を引き込む深さ、ボタンの大きさ (12 × 4 mm)", "筋の形と腱の通り道", "後骨間神経・外側前腕皮神経・上腕筋は描いていない"],
+    en: {
+      name: "Distal biceps tendon repair (left)",
+      summary: "The end of the tendon is drawn into a hole in the radial tuberosity and held by a button resting on the far cortex. The left elbow is seen obliquely from the front and outer side.",
+      points: [
+        "Best done within a few weeks, before the tendon retracts and scars",
+        "One report found 96% of flexion strength and 91% of supination strength compared with the other side",
+        "The commonest complication is passing numbness of the nerve that supplies the outer forearm (lateral antebrachial cutaneous nerve)",
+        "The posterior interosseous nerve runs near the far cortex. Transient palsy is reported in 3.8%",
+        "Extra bone around the repair (heterotopic ossification) and re-rupture can also occur",
+      ],
+      steps: ["Drill a wide hole in the radial tuberosity and a narrow one in the far cortex", "Draw the tendon down into the hole and hold it with a button on the far side"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, direction and width of the holes (7 mm in the tuberosity, 3.2 mm in the far cortex), the depth of the tendon and the size of the button (12 × 4 mm)", "The shape of the muscle and the course of the tendon", "The posterior interosseous and lateral antebrachial cutaneous nerves and the brachialis are not drawn"],
     },
   },
 ];

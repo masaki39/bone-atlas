@@ -46,6 +46,7 @@ import scapula  # noqa: E402
 import spine_detail  # noqa: E402
 import both_column  # noqa: E402
 import distal_humerus  # noqa: E402
+import biceps  # noqa: E402
 import tension  # noqa: E402
 import ucl  # noqa: E402
 
@@ -304,6 +305,7 @@ def main() -> None:
         mpfl.add_mpfl(lm, meshes[f"femur_{s}"], meshes[f"patella_{s}"], s)
         patellar_tendon.add_patellar_tendon(lm, meshes, s)
         ucl.add_ucl(lm, meshes, s)
+        biceps.add_biceps(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
