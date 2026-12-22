@@ -33,6 +33,7 @@
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
+| `three/structures.ts` | 大腰筋・大血管 (`soft.structures`。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
 | `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/labels.ts` | ラベルをステージ内に収め、重ならないようにずらす純関数 |
@@ -60,6 +61,8 @@ pnpm site:build        # 単一ページ版
 npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)。`prepack` が assets をコピーしてビルドする。リポジトリ内では `exports` は `src/*.ts` を指し、publish 時だけ `publishConfig.exports` で `dist/` に切り替わる。
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
+
+スクリューの軌道は `pipeline/screws.py` が、軸が骨に収まるように探す (余裕は `meta.clearance`)。描画の太さもこの余裕に合わせて細くなる。
 
 ## デプロイ
 

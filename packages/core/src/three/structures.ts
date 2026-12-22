@@ -1,0 +1,153 @@
+import * as THREE from "three";
+import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
+import type { Atlas } from "../atlas";
+import { VERTEBRAE } from "../anatomy";
+import type { Locale } from "../i18n";
+import type { StructureId } from "../scene";
+import type { Vec3 } from "../types";
+import type { SceneContext } from "./context";
+
+const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8 };
+const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893" };
+/** ラベルを付ける高さの椎体と、短い名前 */
+const LABEL: Record<StructureId, { at: string; en: string; ja: string }> = {
+  psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
+  psoas_R: { at: "L3", en: "Psoas major", ja: "大腰筋" },
+  arteries: { at: "L4", en: "Aorta", ja: "大動脈" },
+  veins: { at: "L4", en: "Vena cava", ja: "下大静脈" },
+};
+
+interface Item {
+  id: StructureId;
+  rest: Float32Array;
+  mesh: THREE.Mesh;
+  label: CSS2DObject;
+  labelAt: Vec3;
+}
+
+/**
+ * 点を椎体に結び付ける重み。上下の椎体中心の間で、高さに応じてなめらかに移る (姿勢が変わっても折れ目ができない)。
+ * levels は上から順の椎体の高さ。範囲の外は端の椎体 (仙骨) と一緒に動く。
+ */
+export function levelWeights(levels: number[], y: number): [index: number, weight: number][] {
+  if (y >= levels[0]) return [[0, 1]];
+  for (let i = 1; i < levels.length; i++) {
+    if (y < levels[i]) continue;
+    const t = (levels[i - 1] - y) / (levels[i - 1] - levels[i]);
+    const w = t * t * (3 - 2 * t);
+    return [[i - 1, 1 - w], [i, w]];
+  }
+  return [[levels.length - 1, 1]];
+}
+
+/** 大腰筋・大血管。はじめて使うときに読み込み、姿勢に合わせて椎体と一緒に動かす。 */
+export class Structures {
+  readonly group = new THREE.Group();
+  private readonly items = new Map<StructureId, Item>();
+  private readonly loading = new Set<StructureId>();
+  private shown: StructureId[] = [];
+  private key = "";
+
+  constructor(
+    private readonly atlas: Atlas,
+    private readonly parse: (id: string) => Promise<THREE.BufferGeometry | null>,
+    private readonly onLoad: () => void,
+  ) {
+    this.group.name = "structures";
+  }
+
+  show(ids: StructureId[], locale: Locale): void {
+    this.shown = ids;
+    // 左右の両方を出すときは、ラベルは左だけ
+    const labelled = (id: StructureId) => !(id === "psoas_R" && ids.includes("psoas_L"));
+    for (const it of this.items.values()) {
+      it.mesh.visible = ids.includes(it.id);
+      it.label.visible = it.mesh.visible && labelled(it.id);
+      it.label.element.textContent = LABEL[it.id][locale];
+    }
+    for (const id of ids) {
+      if (this.items.has(id) || this.loading.has(id) || !this.atlas.structure(id)) continue;
+      this.loading.add(id);
+      void this.parse(id)
+        .then((geom) => {
+          if (!geom) return;
+          this.add(id, geom);
+          this.show(this.shown, locale);
+          this.onLoad();
+        })
+        .catch((e) => console.error(e))
+        .finally(() => this.loading.delete(id));
+    }
+  }
+
+  get labels(): CSS2DObject[] {
+    return [...this.items.values()].filter((i) => i.label.visible).map((i) => i.label);
+  }
+
+  private add(id: StructureId, geom: THREE.BufferGeometry): void {
+    const { kind } = this.atlas.structure(id)!;
+    const muscle = kind === "muscle";
+    const mat = new THREE.MeshStandardMaterial({ color: COLOR[kind], roughness: muscle ? 0.8 : 0.45, side: THREE.DoubleSide, transparent: muscle, opacity: muscle ? 0.72 : 1 });
+    const rest = new Float32Array(geom.getAttribute("position").array);
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.name = id;
+    mesh.frustumCulled = false;
+    const el = document.createElement("div");
+    el.className = "bone-atlas-label bone-atlas-label--structure";
+    Object.assign(el.style, { font: "600 12px/1.3 system-ui, sans-serif", color: "#fff", background: LABEL_COLOR[kind], padding: "1px 5px", borderRadius: "3px", whiteSpace: "nowrap" });
+    const label = new CSS2DObject(el);
+    // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
+    label.center.set(kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
+    // ラベルは、その高さでいちばん前にある点に付ける
+    const y = this.atlas.point(`${LABEL[id].at}_body_center`)[1];
+    let labelAt: Vec3 = [0, y, -Infinity];
+    for (let i = 0; i < rest.length; i += 3) if (Math.abs(rest[i + 1] - y) < 12 && rest[i + 2] > labelAt[2]) labelAt = [rest[i], rest[i + 1], rest[i + 2]];
+    this.group.add(mesh, label);
+    this.items.set(id, { id, rest, mesh, label, labelAt });
+    this.key = "";
+  }
+
+  update(ctx: SceneContext): void {
+    const items = [...this.items.values()].filter((i) => i.mesh.visible);
+    if (!items.length) return;
+    const bones = [...VERTEBRAE.slice(VERTEBRAE.indexOf("T10")), "sacrum"];
+    const centers = bones.map((b) => this.atlas.point(b === "sacrum" ? "S1_sup_ant" : `${b}_body_center`));
+    const inv = new THREE.Matrix4().copy(ctx.root.matrixWorld).invert();
+    const mats = bones.map((b, i) => {
+      const seg = ctx.segmentFor(b, centers[i]);
+      seg.updateWorldMatrix(true, false);
+      return new THREE.Matrix4().multiplyMatrices(inv, seg.matrixWorld);
+    });
+    const key = items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
+    if (key === this.key) return;
+    this.key = key;
+    const ys = centers.map((c) => c[1]);
+    const p = new THREE.Vector3();
+    const place = (x: number, y: number, z: number, out: THREE.Vector3) => {
+      out.set(0, 0, 0);
+      for (const [i, w] of levelWeights(ys, y)) out.addScaledVector(p.set(x, y, z).applyMatrix4(mats[i]), w);
+      return out;
+    };
+    const q = new THREE.Vector3();
+    for (const it of items) {
+      const attr = it.mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+      for (let i = 0; i < it.rest.length; i += 3) {
+        place(it.rest[i], it.rest[i + 1], it.rest[i + 2], q);
+        attr.setXYZ(i / 3, q.x, q.y, q.z);
+      }
+      attr.needsUpdate = true;
+      it.mesh.geometry.computeVertexNormals();
+      place(...it.labelAt, it.label.position);
+    }
+  }
+
+  dispose(): void {
+    this.group.removeFromParent();
+    for (const it of this.items.values()) {
+      it.mesh.geometry.dispose();
+      (it.mesh.material as THREE.Material).dispose();
+      it.label.element.remove();
+    }
+    this.items.clear();
+  }
+}

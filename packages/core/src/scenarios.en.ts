@@ -238,10 +238,10 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   med: t(
     "Microendoscopic discectomy (MED)",
     "A 16–18 mm tubular retractor is placed on the interlaminar window, and the herniation is removed after a partial laminotomy.",
-    ["Part of the L4 lower lamina and L5 upper lamina is removed", "The herniation sits in the axilla or shoulder of the traversing (L5) root"],
+    ["Only the bone in line with the tube is drilled: the lower edge of the L4 lamina (and the upper edge of L5)", "The herniation sits in the axilla or shoulder of the traversing (L5) root"],
     "Herniation",
     "After removal",
-    [ROOT_ASSUMPTION_EN],
+    [ROOT_ASSUMPTION_EN, "Direction of the tube (aimed 8 mm lateral to the midline, tilted about 11° laterally and 8° cranially)"],
   ),
   fess: t(
     "Full-endoscopic transforaminal discectomy (FESS)",
@@ -253,17 +253,17 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   ),
   plif: t(
     "Posterior lumbar interbody fusion (PLIF)",
-    "The lamina is removed, the dural sac is retracted to each side, and two cages are inserted. Pedicle screws fix the segment and reduce the slip.",
-    ["Medial facetectomy on both sides", "Take care when retracting the dural sac and roots", "Restores disc height and lordosis"],
+    "The lower part of the lamina is removed, the dural sac is retracted to each side, and two cages are inserted. Pedicle screws fix the segment and reduce the slip.",
+    ["Medial facetectomy on both sides; the cranial lamina stays in continuity", "Take care when retracting the dural sac and roots", "Restores disc height and lordosis"],
     "Degenerative slip",
     "After PLIF",
-    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
-    ["Remove the lamina and medial facets", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with screws and rods"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Height of the cranial lamina that is kept (above 28% of the body height from the lower endplate)"],
+    ["Remove the lower lamina and both facet joints", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with screws and rods"],
   ),
   tlif: t(
     "Transforaminal lumbar interbody fusion (TLIF)",
     "One facet joint is removed and a single cage is inserted obliquely through the foramen. The dural sac needs less retraction.",
-    ["The L4 inferior and L5 superior articular processes are removed on one side", "The cage lies obliquely and is pushed forward to create lordosis", "The ligamentum flavum is removed only on the approach side; the other side stays and is decompressed indirectly as disc height returns"],
+    ["The L4 inferior articular process and the tip of the L5 superior articular process are removed on one side; the transverse process and the screw entry point are kept", "The cage lies obliquely and is pushed forward to create lordosis", "The ligamentum flavum is removed only on the approach side; the other side stays and is decompressed indirectly as disc height returns"],
     "Degenerative slip",
     "After TLIF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
@@ -301,7 +301,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   pso: t(
     "Pedicle subtraction osteotomy (PSO, L3)",
     "The posterior elements, pedicles and a wedge of the body are removed and closed about the anterior cortex, creating about 30° of lordosis at one level.",
-    ["Closing wedge about the anterior cortex (the front is not lengthened)", "Long fusion from T10 to the pelvis (S2AI)", "Watch for bleeding and neurological deficit"],
+    ["Closing wedge about the anterior cortex (the front is not lengthened)", "Long fusion from T10 to the pelvis (the iliac screws enter where the ilium is most prominent posteriorly)", "Watch for bleeding and neurological deficit"],
     "Flatback",
     "After PSO",
     [STEP_ASSUMPTION_EN],
@@ -310,7 +310,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "asd-long-fusion": t(
     "ASD correction with LLIF and posterior fusion",
     "Lateral cages at several levels first restore disc height and lordosis; posterior fixation from the thoracic spine to the pelvis then holds the correction.",
-    ["Lordosis from the front, fixation from the back (staged surgery)", "Beware proximal junctional kyphosis (PJK) above the upper instrumented vertebra", "Pelvic fixation with S2AI screws"],
+    ["Lordosis from the front, fixation from the back (staged surgery)", "Beware proximal junctional kyphosis (PJK) above the upper instrumented vertebra", "Pelvic fixation with iliac or S2AI screws"],
     "Flatback",
     "After correction",
     [STEP_ASSUMPTION_EN],

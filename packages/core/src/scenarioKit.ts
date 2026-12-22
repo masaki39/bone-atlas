@@ -1,7 +1,7 @@
 import { vertebraRange } from "./anatomy";
 import { replacedDiscs } from "./discfit";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
-import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
+import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec, type StructureId } from "./scene";
 import type { ScenarioText } from "./scenarios.en";
 
 /*
@@ -53,11 +53,14 @@ export const m = (...ids: string[]) => ids.map((id) => MEASURE_BY_ID[id]);
 export const L = levelMeasures;
 
 /** 両側スクリュー + 両側ロッド */
-export function fusion(bones: string[], opts: { pelvis?: boolean; rod?: number } = {}): ImplantSpec[] {
+export function fusion(bones: string[], opts: { pelvis?: "iliac" | "S2AI"; rod?: number } = {}): ImplantSpec[] {
   const screws = bilateralScrews(bones);
-  if (opts.pelvis) screws.push(...bilateralScrews(["sacrum"]), ...bilateralScrews(["sacrum"], "S2AI"));
+  if (opts.pelvis) screws.push(...bilateralScrews(["sacrum"]), ...bilateralScrews(["sacrum"], opts.pelvis));
   return [...screws, ...bilateralRods(opts.rod)];
 }
+
+/** 大腰筋・大血管を描き足す (前後と途中のすべての状態に入れる) */
+export const withStructures = (spec: SceneSpec, structures: StructureId[]): SceneSpec => ({ ...spec, soft: { ...spec.soft, structures } });
 
 /** 頸椎後方固定: C2 椎弓根、C3–C6 外側塊、C7 椎弓根 */
 export function cervicalFusion(from: string, to: string): ImplantSpec[] {

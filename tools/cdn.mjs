@@ -15,7 +15,7 @@ const OUT = path("cdn/bone-atlas.js");
 export function dataScript() {
   const json = (p) => JSON.parse(readFileSync(path(p), "utf8"));
   const manifest = json("assets/manifest.json");
-  const models = Object.fromEntries(manifest.bones.map((b) => [b.id, readFileSync(path(`assets/${b.file}`)).toString("base64")]));
+  const models = Object.fromEntries([...manifest.bones, ...(manifest.structures ?? [])].map((b) => [b.id, readFileSync(path(`assets/${b.file}`)).toString("base64")]));
   const overrides = existsSync(path("assets/landmarks.manual.json")) ? json("assets/landmarks.manual.json") : {};
   return `window.BONE_ATLAS_DATA=${JSON.stringify({ manifest, models, overrides })};\n`;
 }

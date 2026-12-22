@@ -13,6 +13,7 @@ import trimesh
 from shapely.geometry import LineString, Point, Polygon
 
 from bones import VERTEBRA_IDS
+from screws import solve
 
 if TYPE_CHECKING:
     from build_atlas import Landmarks
@@ -170,6 +171,7 @@ def canal(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
 
 
 def pedicles(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
+    jobs: dict[str, tuple[tuple, dict]] = {}
     for vid in VERTEBRA_IDS:
         if vid == "C1":
             continue
@@ -183,6 +185,8 @@ def pedicles(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         h = np.linalg.norm(sup - inf) if sup is not None and inf is not None else 15.0
         ap = max((ca - cp) @ f.ant, 8.0)
         c0 = (ca + cp) / 2 + f.ant * (0.3 * ap)
+        entries: dict[str, np.ndarray] = {}
+        tips: dict[str, np.ndarray] = {}
         for side, sgn in SIDES.items():
             d = f.left * sgn
             runs: list[list[tuple[float, np.ndarray, float]]] = [[]]
@@ -214,11 +218,24 @@ def pedicles(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
             if len(back) == 0 or len(front) == 0:
                 continue
             entry = center - fwd * back[0]
-            ant_cortex = center + fwd * front[0]
-            tip = entry + fwd * 0.8 * np.linalg.norm(ant_cortex - entry)
-            lm.add(f"{vid}_screw_entry_{side}", vid, f"{vid} pedicle screw entry, {side}", f"{vid}スクリュー刺入点({'左' if side == 'L' else '右'})", entry)
-            lm.add(f"{vid}_screw_tip_{side}", vid, f"{vid} pedicle screw tip, {side}", f"{vid}スクリュー先端({'左' if side == 'L' else '右'})", tip)
+            # 椎弓根中心が横突孔にかかると手前で骨を出るので、そのときは狙った点を先端にする
+            ant_cortex = center + fwd * max(front[0], np.linalg.norm(aim - center))
+            entries[side], tips[side] = entry, entry + fwd * 0.8 * np.linalg.norm(ant_cortex - entry)
+        radius = 1.75 if vid[0] == "C" else 3.25 if vid[0] == "L" or vid in ("T11", "T12") else 2.75
+        if len(entries) == 2:
+            jobs[vid] = (({s: [mesh] for s in SIDES}, entries, tips, radius), {})
+    for vid, found in solve(jobs).items():
+        add_screws(lm, vid, {s: vid for s in SIDES}, "pedicle", "椎弓根", found)
 
+
+def add_screws(lm: Landmarks, prefix: str, tip_bone: dict[str, str], en: str, ja: str, found: dict[str, tuple[np.ndarray, np.ndarray, float]], entry_bone: dict[str, str] | None = None) -> None:
+    """刺入点と先端。clearance は軸から骨の表面までのいちばん短い距離 (mm)。"""
+    stem = prefix if prefix == "S2AI" else f"{prefix}_screw"
+    for side, (entry, tip, clear) in found.items():
+        jside = "左" if side == "L" else "右"
+        name = prefix if prefix[0] in "CTL" else ""
+        lm.add(f"{stem}_entry_{side}", (entry_bone or tip_bone)[side], f"{name} {en} screw entry, {side}".strip(), f"{name}{ja}スクリュー刺入点({jside})", entry, clearance=clear)
+        lm.add(f"{stem}_tip_{side}", tip_bone[side], f"{name} {en} screw tip, {side}".strip(), f"{name}{ja}スクリュー先端({jside})", tip)
 
 def lateral_masses(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     """C3–C6 の外側塊 (Magerl 法の刺入点と先端)。"""
@@ -262,6 +279,9 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     normal = _unit(np.array([0, along[2], -along[1]]))  # 終板の法線 (上向き)
     if normal[1] < 0:
         normal = -normal
+    s1: tuple[dict, dict] = ({}, {})
+    s2ai: tuple[dict, dict] = ({}, {})
+    iliac: tuple[dict, dict] = ({}, {})
     for side, sgn in SIDES.items():
         # S1 椎弓根スクリュー: 岬角の少し後下方へ、内側に 25° 傾けて刺入
         tip = ant - along * 6 - normal * 8 + np.array([sgn * 4, 0, 0])
@@ -269,28 +289,33 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         hits = _hits(sac, tip, back)
         hits = hits[hits < 60]
         if len(hits):
-            entry = tip + back * hits[-1]
-            lm.add(f"S1_screw_entry_{side}", "sacrum", f"S1 pedicle screw entry, {side}", f"S1スクリュー刺入点({'左' if side == 'L' else '右'})", entry)
-            lm.add(f"S1_screw_tip_{side}", "sacrum", f"S1 pedicle screw tip, {side}", f"S1スクリュー先端({'左' if side == 'L' else '右'})", tip)
+            s1[0][side], s1[1][side] = tip + back * hits[-1], tip
 
-        # S2AI: S1 と S2 の後仙骨孔の間、正中から約 25 mm 外側の後面から下前腸骨棘へ
-        sel = (np.abs(v[:, 0] - sgn * 24) < 6) & (v[:, 1] < mid[1] - 22) & (v[:, 1] > mid[1] - 42)
-        aiis = lm.get(f"AIIS_{side}")
-        if sel.sum() and aiis is not None:
-            cand = v[sel]
-            entry = cand[np.argmin(cand[:, 2])]
-            d = _unit(aiis - entry)
-            length = min(90.0, np.linalg.norm(aiis - entry) - 12)
-            lm.add(f"S2AI_entry_{side}", "sacrum", f"S2-alar-iliac screw entry, {side}", f"S2AIスクリュー刺入点({'左' if side == 'L' else '右'})", entry)
-            lm.add(f"S2AI_tip_{side}", f"hip_{side}", f"S2-alar-iliac screw tip, {side}", f"S2AIスクリュー先端({'左' if side == 'L' else '右'})", entry + d * length)
-
-        # 腸骨スクリュー: 上後腸骨棘の少し下から下前腸骨棘へ
-        psis = lm.get(f"PSIS_{side}")
-        if psis is not None and aiis is not None:
-            entry = psis + np.array([sgn * 4, -12, 6])
-            d = _unit(aiis - entry)
-            lm.add(f"iliac_screw_entry_{side}", f"hip_{side}", f"Iliac screw entry, {side}", f"腸骨スクリュー刺入点({'左' if side == 'L' else '右'})", entry)
-            lm.add(f"iliac_screw_tip_{side}", f"hip_{side}", f"Iliac screw tip, {side}", f"腸骨スクリュー先端({'左' if side == 'L' else '右'})", entry + d * min(85.0, np.linalg.norm(aiis - entry) - 15))
+        psis, aiis = lm.get(f"PSIS_{side}"), lm.get(f"AIIS_{side}")
+        if psis is None or aiis is None:
+            continue
+        # S2AI: S1 と S2 の後仙骨孔の間 (S1 終板の後縁から約 43 mm 下、正中から約 25 mm 外側の後面) から下前腸骨棘へ
+        sel = (np.abs(v[:, 0] - mid[0] - sgn * 25) < 3) & (np.abs(v[:, 1] - (post[1] - 43)) < 5)
+        if sel.sum():
+            entry = v[sel][np.argmin(v[sel][:, 2])]
+            s2ai[0][side], s2ai[1][side] = entry, entry + _unit(aiis - entry) * 85
+        # 腸骨スクリュー: 腸骨が最も後ろに出る高さ (上後腸骨棘) から下前腸骨棘へ
+        entry = psis + np.array([-sgn, -3, 1])
+        iliac[0][side], iliac[1][side] = entry, entry + _unit(aiis - entry) * 85
+    hips = {s: f"hip_{s}" for s in SIDES}
+    jobs: dict[str, tuple[tuple, dict]] = {}
+    if len(s1[0]) == 2:
+        jobs["S1"] = (({s: [sac] for s in SIDES}, *s1, 3.5), {"reach": (6, 10), "share": 0.9, "length": 45})
+    if len(s2ai[0]) == 2:
+        # gap: 仙腸関節のすきまを越える
+        jobs["S2AI"] = (({s: [sac, meshes[hips[s]]] for s in SIDES}, *s2ai, 4.0), {"reach": (5, 14), "share": 0.95, "length": 85, "gap": 5})
+    if len(iliac[0]) == 2:
+        jobs["iliac"] = (({s: [meshes[hips[s]]] for s in SIDES}, *iliac, 4.0), {"reach": (6, 16), "share": 0.95, "length": 85})
+    sacrum = {s: "sacrum" for s in SIDES}
+    names = {"S1": (sacrum, "S1 pedicle", "S1", sacrum), "S2AI": (hips, "S2-alar-iliac", "S2AI", sacrum), "iliac": (hips, "Iliac", "腸骨", hips)}
+    for key, found in solve(jobs).items():
+        tip_bone, en, ja, entry_bone = names[key]
+        add_screws(lm, key, tip_bone, en, ja, found, entry_bone)
 
 
 # ---------------------------------------------------------------- 椎間関節

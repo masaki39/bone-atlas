@@ -29,6 +29,18 @@ export interface BoneInfo {
   vertices: number;
 }
 
+/** 骨のまわりの構造 (筋・血管)。シナリオの `soft.structures` で描く。 */
+export interface StructureInfo {
+  id: string;
+  name_en: string;
+  name_ja: string;
+  kind: "muscle" | "artery" | "vein";
+  side: Side | null;
+  fma: string;
+  file: string;
+  vertices: number;
+}
+
 export interface Landmark {
   id: string;
   /** このランドマークが乗っている骨の ID */
@@ -54,6 +66,8 @@ export interface Manifest {
   attribution: string;
   groups: GroupInfo[];
   bones: BoneInfo[];
+  /** 骨のまわりの構造 (大腰筋・大血管) */
+  structures?: StructureInfo[];
   landmarks: Landmark[];
   /** 椎間関節 (上位椎 ID ごと)。pivot は回転中心 (椎間板中心)。 */
   joints?: JointInfo[];
@@ -68,7 +82,7 @@ export interface JointInfo {
 }
 
 /** 手動で修正したランドマーク (assets/landmarks.manual.json)。 */
-export type LandmarkOverrides = Record<string, { bone?: string; position: Vec3 }>;
+export type LandmarkOverrides = Record<string, { bone?: string; position: Vec3; meta?: Record<string, number> }>;
 
 /** ランドマーク ID から (現在の姿勢での) 座標を引く関数。 */
 export type PointLookup = (id: string) => Vec3;

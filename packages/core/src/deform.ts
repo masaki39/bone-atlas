@@ -105,6 +105,9 @@ export const LAMINOTOMY = { keep: 5, isthmus: 14.5, medial: 3, flare: 0.45 };
 /** 棘突起縦割で棘突起を椎弓から離す位置: 脊柱管の後壁からの深さと、正中からの幅 (mm)。この骨の L4 の椎弓の厚みに合わせた推定 */
 export const SPINOUS_BASE = { depth: 8, half: 8 };
 
+/** 椎弓の下部だけを切除するとき (laminectomy の part: "inferior") の上の縁: 下終板からの高さ (椎体高に対する割合)。頭側の椎弓は左右がつながったまま残る。推定 */
+export const LAMINA_BRIDGE = 0.28;
+
 /** 分離部 (parsDefect) の裂け目の幅 (mm)。 */
 export const PARS_GAP = 1.5;
 /** 上位頸椎の骨折 (dens / hangman / jefferson) の骨折線の幅 (mm)。見やすさのための推定 */
@@ -116,8 +119,14 @@ export const SPLIT_GAP = 1;
 /** 棘突起縦割のヒンジに掘る溝の、外側・内側の壁の傾き (度、真後ろから) と深さの上限 (mm)。傾きは合わせて開大角より大きくし、開いたあとも溝が見えるようにする。 */
 export const GROOVE = { lateral: 28, medial: 20, depth: 9 };
 
+/** 椎弓間の円筒レトラクター: 狙う点 (椎間の高さで、正中からの距離・脊柱管後壁からの前後) と、外へ出ていく向き (左側)。推定 */
+export const TUBE = { lateral: 8, back: 2, dir: [0.2, 0.15, -1] as Local };
+
 /** keyhole 椎間孔拡大術の窓: 半径と、椎間の高さからの上下のずれ (mm)。推定 (見て合わせた値) */
 export const FORAMINOTOMY = { radius: 5, rise: -2 };
+
+/** tubular: 椎間板の高さ (mm) の目安。円筒の中心は椎間板の中央の高さにある */
+const TUBULAR_DISC = 8;
 
 /** 局所座標の平面: l·x + u·y + a·z < k の側が below。 */
 export interface CutPlane {
@@ -168,6 +177,23 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       tree = { plane: { n: [c, d, 0], k: c * lc + d * uc + FORAMINOTOMY.radius }, below: tree, above: "keep" };
     }
     return { plane: { n: [0, 0, 1], k: f.aPost - 1 }, below: tree, above: "keep" };
+  }
+  if (cut.kind === "tubular") {
+    // 円筒レトラクターをそのまま奥へ延ばした円柱 (十六角柱) の中の骨だけを削る
+    const s = cut.side === "R" ? -1 : 1;
+    const axis: Local = [s * TUBE.dir[0], TUBE.dir[1], TUBE.dir[2]];
+    const disc = cut.part === "superior" ? f.uSup + TUBULAR_DISC / 2 : f.uInf - TUBULAR_DISC / 2;
+    const at: Local = [s * TUBE.lateral, disc, f.aCanalPost - TUBE.back];
+    const len = Math.hypot(...axis);
+    // 軸に直交する 2 方向
+    const e1: Local = [axis[2] / Math.hypot(axis[0], axis[2]), 0, -axis[0] / Math.hypot(axis[0], axis[2])];
+    const e2: Local = [(axis[1] * e1[2]) / len, (axis[2] * e1[0] - axis[0] * e1[2]) / len, (-axis[1] * e1[0]) / len];
+    const planes = Array.from({ length: 16 }, (_, i): CutPlane => {
+      const [c, d] = [Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)];
+      const n: Local = [c * e1[0] + d * e2[0], c * e1[1] + d * e2[1], c * e1[2] + d * e2[2]];
+      return { n, k: n[0] * at[0] + n[1] * at[1] + n[2] * at[2] + (cut.diameter ?? 16) / 2 };
+    });
+    return region([{ n: [0, 0, 1], k: f.aCanalPost + 3 }, ...planes]);
   }
   if (cut.kind === "dens") {
     // 歯突起だけ (|l| < 6)。両わきの上関節面は残す
@@ -271,7 +297,8 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       const sides: CutPlane[] = [{ n: [1, 0, 0], k: half }, { n: [-1, 0, 0], k: half }];
       if (!lumbar) return region([behind, ...sides]);
       // 椎弓の後面より後ろ (棘突起) は幅を変えずに丸ごと取り、そこから奥へ広げる
-      return { plane: { n: [0, 0, 1], k: f.aCanalPost - 5 }, below: region(sides), above: region([behind, ...sides.map(flare)]) };
+      const lower = cut.part === "inferior" ? [level(LAMINA_BRIDGE, 0).plane] : [];
+      return { plane: { n: [0, 0, 1], k: f.aCanalPost - 5 }, below: region([...lower, ...sides]), above: region([behind, ...lower, ...sides.map(flare)]) };
     }
     case "hemilaminectomy":
       return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 11) }, { n: [-s, 0, 0], k: 1 }, { n: [s, 0, 0], k: f.laminaHalf }]);
@@ -286,7 +313,8 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       }
       return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(LAMINOTOMY.medial, lateralLimit, level(0.33, 0.2), 0.45).map(flare)]);
     case "facetectomy":
-      return region([arch, ...window(f.laminaHalf * 0.55, f.laminaHalf * 2, level(0.35, 0.3))]);
+      // 下位椎では上関節突起の先 (終板より上) だけ。椎弓根の上縁・スクリューの刺入部・横突起は残す
+      return region([arch, ...window(f.laminaHalf * 0.55, cut.part === "superior" ? f.laminaHalf + 8 : f.laminaHalf * 2, level(0.35, -0.04))]);
     case "ponte":
       return region([arch, level(0.4, 0.25).plane]);
     case "pso": {

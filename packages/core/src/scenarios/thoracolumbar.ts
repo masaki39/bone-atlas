@@ -52,7 +52,7 @@ const EXTENSION_STENOSIS: SceneSpec = {
 };
 
 const L45_FUSION: ImplantSpec[] = [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])];
-const LONG_FUSION: ImplantSpec[] = fusion(vertebraRange("T10", "L5"), { pelvis: true });
+const LONG_FUSION: ImplantSpec[] = fusion(vertebraRange("T10", "L5"), { pelvis: "iliac" });
 
 export const THORACOLUMBAR: ScenarioDef[] = [
   // ======================================================== 疾患
@@ -484,7 +484,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       pose: mergePoses(spondylolisthesis("L5", 38), { pelvicTilt: -4, joints: { L5: { flexion: -4, discHeight: -0.05 } } }, changeLordosis(4, "L1", "L5", "uniform")),
       cuts: [{ bone: "L5", kind: "parsDefect" }, // 分離した椎弓 (Gill の骨片) は全体を取る
         { bone: "L5", kind: "laminectomy", halfWidth: 30 }],
-      implants: [{ kind: "cage", joint: "L5", type: "PLIF" }, ...fusion(["L4", "L5"], { pelvis: true })],
+      implants: [{ kind: "cage", joint: "L5", type: "PLIF" }, ...fusion(["L4", "L5"], { pelvis: "S2AI" })],
       overlays: ["pelvic"],
     },
     steps: (before, after) => osteotomySteps(before, after),

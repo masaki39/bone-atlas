@@ -5,6 +5,7 @@
 3D bone models with anatomical landmarks, spinopelvic measurements and a three.js viewer — for teaching spine disease and surgery, and for building slides that move.
 
 - **Bones**: both hip bones, sacrum, both femurs, C1–L5 (BodyParts3D)
+- **Around the spine**: psoas major, aorta and vena cava with the iliac vessels (BodyParts3D; drawn by the scenarios that need them)
 - **Landmarks**: 470 points — pelvis, femoral heads, endplates, canal, pedicles, screw trajectories (automatic, with manual corrections)
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
 - **Diseases and operations**: 77 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, infection, metastasis, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …

@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -684,7 +684,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "内視鏡下ヘルニア摘出術 (MED)",
     name_en: "Microendoscopic discectomy",
     summary: "16–18 mm の円筒レトラクターを椎弓間に置き、部分椎弓切除の後にヘルニアを摘出する。",
-    points: ["L4 椎弓下縁と L5 椎弓上縁を一部切除", "ヘルニアは 1 つ下の根 (L5) の腋窩・肩にある"],
+    points: ["円筒の延長上にある L4 椎弓下縁 (と L5 椎弓上縁) だけを削る", "ヘルニアは 1 つ下の根 (L5) の腋窩・肩にある"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5"],
     view: "posterior",
@@ -694,14 +694,14 @@ const DEFS: ScenarioDef[] = [
       pose: LDH_L45.pose,
       soft: { degenerated: ["L4"], roots: nerveRoots(["L4", "L5"]) },
       cuts: [
-        { bone: "L4", kind: "laminotomy", side: "L", part: "inferior" },
-        { bone: "L5", kind: "laminotomy", side: "L", part: "superior" },
+        { bone: "L4", kind: "tubular", side: "L", part: "inferior" },
+        { bone: "L5", kind: "tubular", side: "L", part: "superior" },
       ],
       implants: [{ kind: "tube", joint: "L4", approach: "interlaminar", side: "L", diameter: 16 }],
     },
     beforeLabel: "ヘルニア",
     afterLabel: "摘出後",
-    assumptions: [ROOT_ASSUMPTION],
+    assumptions: [ROOT_ASSUMPTION, "円筒の向き (正中から 8 mm 外側を狙い、外へ約 11°、頭側へ約 8° 傾ける)"],
   },
   {
     id: "fess",
@@ -731,8 +731,8 @@ const DEFS: ScenarioDef[] = [
     region: "lumbar",
     name_ja: "後方腰椎椎体間固定術 (PLIF)",
     name_en: "Posterior lumbar interbody fusion",
-    summary: "椎弓を切除し、硬膜管を左右によけて両側からケージを 2 個入れる。椎弓根スクリューで固定してすべりを整復する。",
-    points: ["両側の椎間関節内側を切除", "硬膜管・神経根の牽引に注意", "椎間板高と前弯を回復"],
+    summary: "椎弓の下部を切除し、硬膜管を左右によけて両側からケージを 2 個入れる。椎弓根スクリューで固定してすべりを整復する。",
+    points: ["両側の椎間関節内側を切除。頭側の椎弓はつなげたまま残す", "硬膜管・神経根の牽引に注意", "椎間板高と前弯を回復"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5"],
     view: "posterior",
@@ -741,15 +741,16 @@ const DEFS: ScenarioDef[] = [
     after: {
       pose: { joints: { L4: { flexion: -3, discHeight: 0.1 } } },
       soft: { roots: nerveRoots(["L4", "L5"]) },
-      cuts: [{ bone: "L4", kind: "laminectomy" }, ...both("L4", "facetectomy", "inferior")],
+      // 頭側の椎弓は左右をつないだまま残す
+      cuts: [{ bone: "L4", kind: "laminectomy", part: "inferior" }, ...both("L4", "facetectomy", "inferior")],
       implants: [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
     },
     steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
-    stepLabels: ["椎弓と両側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "スクリューとロッドで固定"],
+    stepLabels: ["椎弓の下部と両側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "PLIF 後",
-    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "残す頭側の椎弓の高さ (下終板から椎体高の 28% より上)"],
   },
   {
     id: "tlif",
@@ -758,7 +759,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "経椎間孔腰椎椎体間固定術 (TLIF)",
     name_en: "Transforaminal lumbar interbody fusion",
     summary: "片側の椎間関節を切除して椎間孔から斜めにケージを 1 個入れる。硬膜管をよける量が少ない。",
-    points: ["片側の下関節突起 (L4) と上関節突起 (L5) を切除", "ケージは斜めに置き、前方へ寄せて前弯をつくる", "黄色靱帯は進入側だけ切除し、反対側は残す (椎間板高の回復で間接的に除圧)"],
+    points: ["片側の下関節突起 (L4) と、上関節突起 (L5) の先を切除。横突起とスクリューの刺入部は残す", "ケージは斜めに置き、前方へ寄せて前弯をつくる", "黄色靱帯は進入側だけ切除し、反対側は残す (椎間板高の回復で間接的に除圧)"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5"],
     view: "posterior",
@@ -793,11 +794,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["L2", "L3", "L4", "L5"],
     view: "anterior",
     measures: [L.discHeight("L4"), L.slip("L4"), L.segmentalLordosis("L4")],
-    before: DEGEN_SPONDY_ROOTS,
+    before: withStructures(DEGEN_SPONDY_ROOTS, ["psoas_L", "psoas_R"]),
     after: {
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
       // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
-      soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
+      soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum, structures: ["psoas_L", "psoas_R"] },
       implants: [{ kind: "cage", joint: "L4", type: "LLIF" }],
       arrows: [{ joint: "L4", approach: "lateral", side: "L" }],
     },
@@ -816,15 +817,14 @@ const DEFS: ScenarioDef[] = [
     summary: "左の腹膜外から大動脈と大腰筋の間を通り、斜めに入って椎間板を処置する。ケージは正面向きに回して置く。",
     points: ["大腰筋を貫かないので神経叢損傷が少ない", "大血管・尿管・交感神経幹に注意", "後方から経皮的スクリューを追加することが多い"],
     groups: LUMBAR,
-    focus: ["L4", "L5"],
-    view: "superior",
-    section: { landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true },
+    focus: ["L2", "L3", "L4", "L5"],
+    view: "anterior",
     measures: [L.discHeight("L4"), L.slip("L4")],
-    before: DEGEN_SPONDY_ROOTS,
+    before: withStructures(DEGEN_SPONDY_ROOTS, ["psoas_L", "psoas_R", "arteries", "veins"]),
     after: {
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
       // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
-      soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum },
+      soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum, structures: ["psoas_L", "psoas_R", "arteries", "veins"] },
       implants: [{ kind: "cage", joint: "L4", type: "OLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "oblique", side: "L" }],
     },
@@ -844,10 +844,11 @@ const DEFS: ScenarioDef[] = [
     points: ["L5/S1 は総腸骨動静脈の分岐の下で到達できる", "上下腹神経叢の損傷で逆行性射精", "12–20° の前弯ケージ"],
     groups: LUMBAR,
     focus: ["L4", "L5", "sacrum"],
-    view: "left",
+    view: "anterior",
     measures: [L.segmentalLordosis("L5"), L.discHeight("L5"), ...m("LL")],
-    before: { pose: mergePoses(discHeight("L5", -0.6), { joints: { L5: { flexion: 5 } } }), soft: { degenerated: ["L5"] } },
+    before: { pose: mergePoses(discHeight("L5", -0.6), { joints: { L5: { flexion: 5 } } }), soft: { degenerated: ["L5"], structures: ["arteries", "veins"] } },
     after: {
+      soft: { structures: ["arteries", "veins"] },
       // 15° の前弯ケージに合わせて L5/S1 の椎間板角を約 15° にする (正常の約 6° から 9° 伸展)
       pose: { joints: { L5: { flexion: -9, discHeight: 0.3 } } },
       implants: [{ kind: "cage", joint: "L5", type: "ALIF", lordosis: 15 }],
@@ -868,7 +869,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "椎弓根骨切り術 (PSO, L3)",
     name_en: "Pedicle subtraction osteotomy L3",
     summary: "後方要素と椎弓根、椎体の楔状部分を切除して前方を支点に閉じ、1 椎で約 30° の前弯をつくる。",
-    points: ["前縁を支点にした閉じ合わせ (前方は伸ばさない)", "T10–骨盤までの長範囲固定 (S2AI)", "出血と神経障害に注意"],
+    points: ["前縁を支点にした閉じ合わせ (前方は伸ばさない)", "T10–骨盤までの長範囲固定 (腸骨スクリューは、腸骨が最も後ろに出る高さから刺入)", "出血と神経障害に注意"],
     groups: ALL,
     view: "left",
     measures: m("PI", "PT", "LL", "PI-LL", "SVA", "TPA"),
@@ -877,7 +878,7 @@ const DEFS: ScenarioDef[] = [
       pose: mergePoses(FLATBACK_POSE, { pelvicTilt: 12 }),
       soft: { degenerated: ["L2", "L3", "L4", "L5"] },
       cuts: [{ bone: "L3", kind: "pso", angle: 30 }],
-      implants: fusion(["T10", "T11", "T12", "L1", "L2", "L4", "L5"], { pelvis: true }),
+      implants: fusion(["T10", "T11", "T12", "L1", "L2", "L4", "L5"], { pelvis: "iliac" }),
       overlays: ["sva", "pelvic"],
     },
     steps: (before, after) => osteotomySteps(before, after),
@@ -893,7 +894,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "成人脊柱変形の矯正固定 (LLIF + 後方固定)",
     name_en: "ASD correction with LLIF and posterior fusion",
     summary: "まず側方から多椎間にケージを入れて椎間板高と前弯を回復させ、後方から胸椎–骨盤を固定して矯正する。",
-    points: ["前方で前弯をつくる → 後方で固定 (二期的手術)", "上位固定端 (UIV) の近位隣接椎間後弯 (PJK) に注意", "骨盤固定には S2AI スクリュー"],
+    points: ["前方で前弯をつくる → 後方で固定 (二期的手術)", "上位固定端 (UIV) の近位隣接椎間後弯 (PJK) に注意", "骨盤固定には腸骨スクリューか S2AI スクリュー"],
     groups: ALL,
     view: "left",
     // フラットバックは矢状面の変形なので、側弯の Cobb 角ではなく矢状面の指標 (TPA) を見る
@@ -905,7 +906,7 @@ const DEFS: ScenarioDef[] = [
         { kind: "cage", joint: "L2", type: "LLIF" },
         { kind: "cage", joint: "L3", type: "LLIF" },
         { kind: "cage", joint: "L4", type: "LLIF" },
-        ...fusion(vertebraRange("T10", "L5"), { pelvis: true }),
+        ...fusion(vertebraRange("T10", "L5"), { pelvis: "iliac" }),
       ],
       overlays: ["sva", "pelvic"],
     },

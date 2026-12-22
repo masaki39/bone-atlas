@@ -1,5 +1,5 @@
 import { UPPER_CERVICAL_LANDMARKS } from "./upperCervical";
-import type { BoneInfo, Landmark, LandmarkOverrides, Manifest, Vec3 } from "./types";
+import type { BoneInfo, Landmark, LandmarkOverrides, Manifest, StructureInfo, Vec3 } from "./types";
 
 /** モデルをファイルではなくデータで渡すとき (単一 HTML への埋め込みなど): 骨 ID → glb の base64 か ArrayBuffer。 */
 export type InlineModels = Record<string, string | ArrayBuffer>;
@@ -22,7 +22,7 @@ export class Atlas {
     for (const [id, o] of Object.entries(overrides)) {
       const base = lms.get(id);
       if (base) {
-        lms.set(id, { ...base, bone: o.bone ?? base.bone, position: o.position, method: "manual" });
+        lms.set(id, { ...base, bone: o.bone ?? base.bone, position: o.position, method: "manual", meta: o.meta });
       } else if (o.bone) {
         lms.set(id, { id, bone: o.bone, name_en: id, name_ja: id, position: o.position, method: "manual" });
       }
@@ -45,6 +45,11 @@ export class Atlas {
   /** 初期姿勢 (atlas 座標) でのランドマーク位置。 */
   point = (id: string): Vec3 => this.landmark(id).position;
 
+  /** 骨のまわりの構造 (大腰筋・大血管)。 */
+  structure(id: string): StructureInfo | undefined {
+    return this.manifest.structures?.find((s) => s.id === id);
+  }
+
   bonesInGroup(group: string): BoneInfo[] {
     return this.manifest.bones.filter((b) => b.group === group);
   }
@@ -53,11 +58,12 @@ export class Atlas {
     return [...this.landmarks.values()].filter((l) => l.bone === bone);
   }
 
-  modelUrl(bone: string): string {
-    return `${this.baseUrl}/${this.bone(bone).file}`;
+  modelUrl(id: string): string {
+    const file = this.structure(id)?.file ?? this.bone(id).file;
+    return `${this.baseUrl}/${file}`;
   }
 
-  /** 骨のモデル (glb) のバイト列。埋め込みがあればそれを使う。 */
+  /** 骨か構造のモデル (glb) のバイト列。埋め込みがあればそれを使う。 */
   async modelData(bone: string, init?: RequestInit): Promise<ArrayBuffer> {
     const inline = this.inline[bone];
     if (inline instanceof ArrayBuffer) return inline;

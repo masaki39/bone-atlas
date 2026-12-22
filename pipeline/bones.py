@@ -70,3 +70,27 @@ GROUPS = {
     "thoracic": ("Thoracic spine", "胸椎"),
     "cervical": ("Cervical spine", "頸椎"),
 }
+
+
+@dataclass(frozen=True)
+class Structure:
+    """骨のまわりの構造 (シナリオが要るときだけ描く)。parts の OBJ を 1 つのメッシュにまとめる。"""
+
+    id: str
+    parts: tuple[str, ...]
+    fma: str
+    name_en: str
+    name_ja: str
+    kind: str  # muscle / artery / vein
+    side: str | None = None
+
+
+# FJ 番号は isa_element_parts.txt (BodyParts3D 4.0, is_a ツリー) から
+STRUCTURES: list[Structure] = [
+    Structure("psoas_R", ("FJ1431",), "FMA18060", "Right psoas major", "大腰筋(右)", "muscle", "R"),
+    Structure("psoas_L", ("FJ1431M",), "FMA18060", "Left psoas major", "大腰筋(左)", "muscle", "L"),
+    # 腹部大動脈、左右の総腸骨・外腸骨・内腸骨動脈
+    Structure("arteries", ("FJ1932", "FJ3464", "FJ3565", "FJ3466", "FJ3567", "FJ3468", "FJ3569"), "FMA3789", "Abdominal aorta and iliac arteries", "腹部大動脈・腸骨動脈", "artery"),
+    # 下大静脈 (腎静脈より下)、左右の総腸骨・外腸骨静脈
+    Structure("veins", ("FJ3659", "FJ3465", "FJ3566", "FJ3484", "FJ3568"), "FMA10951", "Inferior vena cava and iliac veins", "下大静脈・腸骨静脈", "vein"),
+]

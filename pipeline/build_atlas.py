@@ -23,7 +23,7 @@ import trimesh
 from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
-from bones import BONES, GROUPS, VERTEBRA_IDS, Bone  # noqa: E402
+from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
 import spine_detail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +37,11 @@ BP3D_TO_ATLAS = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], dtype=float)
 
 
 def load_mesh(bone: Bone) -> trimesh.Trimesh:
-    mesh = trimesh.load(RAW / f"{bone.fj}.obj", force="mesh", process=True)
+    return load_obj(bone.fj)
+
+
+def load_obj(fj: str) -> trimesh.Trimesh:
+    mesh = trimesh.load(RAW / f"{fj}.obj", force="mesh", process=True)
     mesh.vertices = mesh.vertices @ BP3D_TO_ATLAS.T
     mesh.fix_normals()
     return mesh
@@ -281,6 +285,14 @@ def main() -> None:
             }
         )
 
+    structures_out = []
+    for s in STRUCTURES:
+        mesh = trimesh.util.concatenate([load_obj(fj) for fj in s.parts])
+        # 色は描画側で付ける。三角形ごとの材料や UV は持たせない
+        mesh = trimesh.Trimesh(mesh.vertices - origin, mesh.faces, process=False)
+        mesh.export(OUT_MODELS / f"{s.id}.glb")
+        structures_out.append({"id": s.id, "name_en": s.name_en, "name_ja": s.name_ja, "kind": s.kind, "side": s.side, "fma": s.fma, "file": f"models/{s.id}.glb", "vertices": len(mesh.vertices)})
+
     manifest = {
         "version": 2,
         "units": "mm",
@@ -293,6 +305,7 @@ def main() -> None:
         "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
         "groups": [{"id": k, "name_en": en, "name_ja": ja} for k, (en, ja) in GROUPS.items()],
         "bones": bones_out,
+        "structures": structures_out,
         "landmarks": lm.items,
         "joints": joints,
     }

@@ -27,6 +27,7 @@ export type CutKind =
   | "laminectomy" // 椎弓切除 (椎弓と棘突起)
   | "hemilaminectomy" // 片側椎弓切除
   | "laminotomy" // 開窓 (上位椎弓の下半分 / 下位椎弓の上縁)
+  | "tubular" // 円筒レトラクターの延長上の骨を削る (MED)
   | "facetectomy" // 椎間関節切除 (TLIF)
   | "ponte" // Ponte 骨切り (SPO): 上下の椎間関節と椎弓の一部
   | "pso" // 椎弓根骨切り術 (楔状)
@@ -47,10 +48,12 @@ export interface CutSpec {
   kind: CutKind;
   /** 片側の処置の側 / 片開きの開く側 */
   side?: Side;
-  /** laminotomy / facetectomy / ponte / foraminotomy: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か */
+  /** laminotomy / tubular / facetectomy / ponte / foraminotomy: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か。腰椎の laminectomy の "inferior" は、頭側の椎弓を左右つながったまま残す */
   part?: "inferior" | "superior";
   /** laminectomy: 正中から切除する幅 (mm)。省略で、腰椎は関節突起間部を 5 mm 残す幅、ほかは椎弓の外側縁まで */
   halfWidth?: number;
+  /** tubular: 円筒の外径 (mm、既定 16) */
+  diameter?: number;
   /** laminotomy: 棘突起の付け根を残さず、左右をつないだ 1 つの窓にする (棘突起縦割のあと。side は要らない) */
   midline?: boolean;
   /** pso の矯正角・chance の開大角・椎弓形成の開大角・spinousSplit で外へ倒す角・dens の屈曲 (+) / 伸展 (−) (度) */
@@ -126,6 +129,9 @@ export interface RootSpec {
   label?: boolean;
 }
 
+/** 骨のまわりの構造: 大腰筋、腹部大動脈と腸骨動脈、下大静脈と腸骨静脈 */
+export type StructureId = "psoas_L" | "psoas_R" | "arteries" | "veins";
+
 export interface SoftTissueSpec {
   /** 椎間板を表示 (既定 true) */
   discs?: boolean;
@@ -147,6 +153,8 @@ export interface SoftTissueSpec {
   masses?: MassSpec[];
   /** 神経根 (既定では描かない) */
   roots?: RootSpec[];
+  /** 骨のまわりの構造 (既定では描かない) */
+  structures?: StructureId[];
   opll?: OpllSpec;
   /** 黄色靱帯骨化 / 肥厚 */
   flavum?: LigamentSpec[];

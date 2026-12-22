@@ -6,6 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, HEX_FACES, rayDistances, type DiscClearance } from "../discfit";
+import { TUBE } from "../deform";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, markMaterial, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
@@ -70,7 +71,7 @@ export function approachDirection(kind: ApproachKind, side: Side = "L"): { dir: 
     case "transforaminal":
       return { dir: [s * Math.sin(d(55)), 0, -Math.cos(d(55))], offsets: [[s * 10, 0, -6]] };
     case "interlaminar":
-      return { dir: [s * 0.2, 0.15, -1], offsets: [[s * 8, 0, 0]] };
+      return { dir: [s * TUBE.dir[0], TUBE.dir[1], TUBE.dir[2]], offsets: [[s * TUBE.lateral, 0, 0]] };
   }
 }
 
@@ -297,15 +298,18 @@ export class Implants {
     const entry = v3(ctx.local(eid));
     const tip = v3(ctx.local(tid));
     const cervical = region === "cervical";
-    const d =
-      spec.diameter ??
-      (technique === "lateralMass" ? SCREW_DIAMETER.lateralMass
+    const usual =
+      technique === "lateralMass" ? SCREW_DIAMETER.lateralMass
         : technique === "S1" ? SCREW_DIAMETER.S1
         : technique === "S2AI" ? SCREW_DIAMETER.S2AI
         : technique === "iliac" ? SCREW_DIAMETER.iliac
         : cervical ? SCREW_DIAMETER.cervicalPedicle
-        : region === "thoracic" && !["T11", "T12"].includes(bone) ? SCREW_DIAMETER.thoracic
-        : SCREW_DIAMETER.lumbar);
+        : region === "thoracic" ? SCREW_DIAMETER.thoracic
+        : SCREW_DIAMETER.lumbar;
+    // 椎弓根が細い椎骨では、骨に収まる太さまで細くする (0.5 mm 刻み。ネジ山の分を除く)
+    const room = ctx.atlas.landmark(eid).meta?.clearance;
+    const fits = room ? Math.floor((room * 4) / 1.18) / 2 : usual;
+    const d = spec.diameter ?? Math.min(usual, Math.max(fits, usual * 0.7));
     const dir = tip.clone().sub(entry).normalize();
     const g = new THREE.Group();
     g.name = `screw-${bone}-${side}`;
@@ -557,7 +561,7 @@ export class Implants {
     const f = ds.f;
     let at = ds.center.clone();
     // 後方系は椎弓の高さ、経椎間孔は椎間孔に向ける
-    if (kind === "interlaminar") at = v3(fromLocal(f, [0, toLocal(f, [at.x, at.y, at.z])[1], f.aCanalPost - 2]));
+    if (kind === "interlaminar") at = v3(fromLocal(f, [0, toLocal(f, [at.x, at.y, at.z])[1], f.aCanalPost - TUBE.back]));
     if (kind === "transforaminal") at = v3(fromLocal(f, [(side === "R" ? -1 : 1) * f.halfWidth * 0.55, toLocal(f, [at.x, at.y, at.z])[1], f.aPost + 2]));
     return { ds, at, dir: v3(dirFromLocal(f, dir)).normalize(), offsets: offsets.map((o) => v3(dirFromLocal(f, o))) };
   }

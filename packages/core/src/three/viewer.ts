@@ -29,6 +29,7 @@ import {
 import { Rig } from "./rig";
 import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
+import { Structures } from "./structures";
 import { cutSolidAll } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
@@ -172,6 +173,7 @@ export class AtlasViewer {
   private flaps: Flap[] = [];
   private soft: SoftTissue | null = null;
   private implants: Implants | null = null;
+  private structures: Structures | null = null;
   private spacers: THREE.Object3D[] = [];
   private readonly sectionCaps = new SectionCaps();
   private sceneOverlayOff: (() => void)[] = [];
@@ -331,6 +333,9 @@ export class AtlasViewer {
     if (this.atlas !== atlas) {
       this.atlas = atlas;
       this.rig = new Rig(atlas, this.root);
+      this.structures?.dispose();
+      this.structures = new Structures(atlas, async (id) => (await this.loadMesh(id))?.geometry ?? null, () => this.requestRender());
+      this.root.add(this.structures.group);
     }
     let ids = opts.bones ?? atlas.manifest.bones.map((b) => b.id);
     if (opts.groups) ids = ids.filter((id) => opts.groups!.includes(atlas.bone(id).group));
@@ -340,18 +345,23 @@ export class AtlasViewer {
     this.applyScene(this.currentScene);
   }
 
-  private async loadBone(id: string): Promise<void> {
-    const atlas = this.atlas!;
-    const buffer = await atlas.modelData(id);
-    if (this.disposed) return;
+  /** モデルのファイルを読む。読んでいる間にビューアが閉じられたら null */
+  private async loadMesh(id: string): Promise<THREE.Mesh | null> {
+    const buffer = await this.atlas!.modelData(id);
+    if (this.disposed) return null;
     const gltf = await this.loader.parseAsync(buffer, "");
-    if (this.disposed) return;
+    if (this.disposed) return null;
     let mesh: THREE.Mesh | null = null;
     gltf.scene.traverse((o) => {
       if (!mesh && (o as THREE.Mesh).isMesh) mesh = o as THREE.Mesh;
     });
     if (!mesh) throw new Error(`no mesh in ${id}`);
-    const m = mesh as THREE.Mesh;
+    return mesh;
+  }
+
+  private async loadBone(id: string): Promise<void> {
+    const m = await this.loadMesh(id);
+    if (!m) return;
     let geom = m.geometry;
     if (!geom.index) geom = geom.clone();
     geom.computeVertexNormals();
@@ -608,6 +618,7 @@ export class AtlasViewer {
       this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);
       this.root.add(this.implants.group);
     }
+    this.structures?.show(spec.soft?.structures ?? [], this.locale);
     this.addSpacers();
     for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
     const tint = spec.tint ?? {};
@@ -1255,6 +1266,7 @@ export class AtlasViewer {
       const ctx = this.ctx;
       this.soft?.update(ctx);
       this.implants?.update(ctx);
+      this.structures?.update(ctx);
       this.updateSection();
     }
     for (const o of this.overlays.values()) this.updateOverlay(o);
@@ -1291,7 +1303,7 @@ export class AtlasViewer {
       items.push({ el, box: { x, y, w: size.w, h: size.h, cx: opts.cx ?? obj.center.x, cy: obj.center.y, pin: opts.pin, avoid: opts.avoid } });
     };
     for (const l of this.implants?.labels ?? []) add(l, { pin: true, avoid: true });
-    for (const l of this.soft?.labels ?? []) add(l, { avoid: true });
+    for (const l of [...(this.soft?.labels ?? []), ...(this.structures?.labels ?? [])]) add(l, { avoid: true });
     for (const l of this.labels.values()) {
       let cx: number | undefined;
       if (l.awayFrom) {

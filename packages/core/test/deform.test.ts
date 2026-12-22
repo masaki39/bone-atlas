@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fromLocal, toLocal, vertebraFrame, type VertebraFrame } from "../src/anatomy";
-import { LAMINOTOMY, classifyPoint, cutTree, GROOVE, laminoplastyHinges, PARS_GAP, type PieceLabel } from "../src/deform";
+import { LAMINOTOMY, classifyPoint, cutTree, GROOVE, laminoplastyHinges, TUBE, PARS_GAP, type PieceLabel } from "../src/deform";
 import type { CutSpec } from "../src/scene";
 import { cutSolid, cutSolidAll, fillSection, sliceAtHeight } from "../src/three/solid";
 import * as THREE from "three";
@@ -192,6 +192,54 @@ describe("lumbar laminectomy", () => {
       }
     });
   }
+});
+
+describe("facetectomy and laminectomy for interbody fusion", () => {
+  it("TLIF keeps the L5 transverse process and the screw entry points", () => {
+    for (const [bone, part] of [["L4", "inferior"], ["L5", "superior"]] as const) {
+      for (const side of ["L", "R"] as const) {
+        const cut: CutSpec = { bone, kind: "facetectomy", side, part };
+        const f = vertebraFrame(atlas, bone)!;
+        const [l, u, a] = toLocal(f, atlas.point(`${bone}_screw_entry_${side}`));
+        // 刺入点のまわり 4 mm
+        for (const [dl, du] of [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4]]) expect(classifyPoint(cut, f, fromLocal(f, [l + dl, u + du, a])), `${bone} ${side}`).toBe("keep");
+        const g = geometry(bone);
+        for (let i = 0; i < g.positions.length; i += 3) {
+          const p: Vec3 = [g.positions[i], g.positions[i + 1], g.positions[i + 2]];
+          if (Math.abs(toLocal(f, p)[0]) > 31) expect(classifyPoint(cut, f, p), `${bone} ${side} transverse process`).toBe("keep");
+        }
+      }
+    }
+  });
+
+  it("PLIF leaves the cranial lamina connecting both sides", () => {
+    const cut: CutSpec = { bone: "L4", kind: "laminectomy", part: "inferior" };
+    const f = vertebraFrame(atlas, "L4")!;
+    for (let l = -9; l <= 9; l += 3) {
+      expect(classifyPoint(cut, f, fromLocal(f, [l, -2, f.aCanalPost - 4]))).toBe("keep");
+      expect(classifyPoint(cut, f, fromLocal(f, [l, -14, f.aCanalPost - 4]))).toBe("removed");
+    }
+  });
+});
+
+describe("tubular", () => {
+  it("MED removes only the bone in line with the 16 mm tube", () => {
+    const f = vertebraFrame(atlas, "L4")!;
+    const cut: CutSpec = { bone: "L4", kind: "tubular", side: "L", part: "inferior" };
+    const g = geometry("L4");
+    const len = Math.hypot(...TUBE.dir);
+    let removed = 0;
+    for (let i = 0; i < g.positions.length; i += 3) {
+      const p: Vec3 = [g.positions[i], g.positions[i + 1], g.positions[i + 2]];
+      if (classifyPoint(cut, f, p) !== "removed") continue;
+      removed++;
+      const q = toLocal(f, p);
+      const d = [q[0] - TUBE.lateral, q[1] - (f.uInf - 4), q[2] - (f.aCanalPost - TUBE.back)];
+      const along = (d[0] * TUBE.dir[0] + d[1] * TUBE.dir[1] + d[2] * TUBE.dir[2]) / len;
+      expect(Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - along ** 2)).toBeLessThan(8 / Math.cos(Math.PI / 16) + 0.01);
+    }
+    expect(removed).toBeGreaterThan(3);
+  });
 });
 
 describe("spinousSplit", () => {

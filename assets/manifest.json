@@ -327,6 +327,48 @@
       "vertices": 2115
     }
   ],
+  "structures": [
+    {
+      "id": "psoas_R",
+      "name_en": "Right psoas major",
+      "name_ja": "大腰筋(右)",
+      "kind": "muscle",
+      "side": "R",
+      "fma": "FMA18060",
+      "file": "models/psoas_R.glb",
+      "vertices": 3632
+    },
+    {
+      "id": "psoas_L",
+      "name_en": "Left psoas major",
+      "name_ja": "大腰筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA18060",
+      "file": "models/psoas_L.glb",
+      "vertices": 3634
+    },
+    {
+      "id": "arteries",
+      "name_en": "Abdominal aorta and iliac arteries",
+      "name_ja": "腹部大動脈・腸骨動脈",
+      "kind": "artery",
+      "side": null,
+      "fma": "FMA3789",
+      "file": "models/arteries.glb",
+      "vertices": 2316
+    },
+    {
+      "id": "veins",
+      "name_en": "Inferior vena cava and iliac veins",
+      "name_ja": "下大静脈・腸骨静脈",
+      "kind": "vein",
+      "side": null,
+      "fma": "FMA10951",
+      "file": "models/veins.glb",
+      "vertices": 2183
+    }
+  ],
   "landmarks": [
     {
       "id": "femoral_head_center_R",
@@ -3998,30 +4040,6 @@
       }
     },
     {
-      "id": "C2_screw_entry_L",
-      "bone": "C2",
-      "name_en": "C2 pedicle screw entry, L",
-      "name_ja": "C2スクリュー刺入点(左)",
-      "position": [
-        -19.12,
-        637.49,
-        -11.68
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C2_screw_tip_L",
-      "bone": "C2",
-      "name_en": "C2 pedicle screw tip, L",
-      "name_ja": "C2スクリュー先端(左)",
-      "position": [
-        4.3,
-        649.31,
-        0.14
-      ],
-      "method": "auto"
-    },
-    {
       "id": "C2_pedicle_R",
       "bone": "C2",
       "name_en": "C2 pedicle center, right",
@@ -4035,30 +4053,6 @@
       "meta": {
         "width": 4.73
       }
-    },
-    {
-      "id": "C2_screw_entry_R",
-      "bone": "C2",
-      "name_en": "C2 pedicle screw entry, R",
-      "name_ja": "C2スクリュー刺入点(右)",
-      "position": [
-        17.86,
-        637.42,
-        -11.75
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C2_screw_tip_R",
-      "bone": "C2",
-      "name_en": "C2 pedicle screw tip, R",
-      "name_ja": "C2スクリュー先端(右)",
-      "position": [
-        -6.15,
-        649.05,
-        -0.12
-      ],
-      "method": "auto"
     },
     {
       "id": "C3_pedicle_L",
@@ -4076,30 +4070,6 @@
       }
     },
     {
-      "id": "C3_screw_entry_L",
-      "bone": "C3",
-      "name_en": "C3 pedicle screw entry, L",
-      "name_ja": "C3スクリュー刺入点(左)",
-      "position": [
-        24.22,
-        623.95,
-        -14.14
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C3_screw_tip_L",
-      "bone": "C3",
-      "name_en": "C3 pedicle screw tip, L",
-      "name_ja": "C3スクリュー先端(左)",
-      "position": [
-        2.82,
-        626.37,
-        3.92
-      ],
-      "method": "auto"
-    },
-    {
       "id": "C3_pedicle_R",
       "bone": "C3",
       "name_en": "C3 pedicle center, right",
@@ -4113,30 +4083,6 @@
       "meta": {
         "width": 9.69
       }
-    },
-    {
-      "id": "C3_screw_entry_R",
-      "bone": "C3",
-      "name_en": "C3 pedicle screw entry, R",
-      "name_ja": "C3スクリュー刺入点(右)",
-      "position": [
-        -26.03,
-        623.97,
-        -13.98
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C3_screw_tip_R",
-      "bone": "C3",
-      "name_en": "C3 pedicle screw tip, R",
-      "name_ja": "C3スクリュー先端(右)",
-      "position": [
-        -3.17,
-        626.36,
-        3.83
-      ],
-      "method": "auto"
     },
     {
       "id": "C4_pedicle_L",
@@ -4154,30 +4100,6 @@
       }
     },
     {
-      "id": "C4_screw_entry_L",
-      "bone": "C4",
-      "name_en": "C4 pedicle screw entry, L",
-      "name_ja": "C4スクリュー刺入点(左)",
-      "position": [
-        21.84,
-        610.15,
-        -12.79
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C4_screw_tip_L",
-      "bone": "C4",
-      "name_en": "C4 pedicle screw tip, L",
-      "name_ja": "C4スクリュー先端(左)",
-      "position": [
-        3.87,
-        610.7,
-        5.12
-      ],
-      "method": "auto"
-    },
-    {
       "id": "C4_pedicle_R",
       "bone": "C4",
       "name_en": "C4 pedicle center, right",
@@ -4191,30 +4113,6 @@
       "meta": {
         "width": 12.28
       }
-    },
-    {
-      "id": "C4_screw_entry_R",
-      "bone": "C4",
-      "name_en": "C4 pedicle screw entry, R",
-      "name_ja": "C4スクリュー刺入点(右)",
-      "position": [
-        -23.47,
-        610.16,
-        -12.55
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C4_screw_tip_R",
-      "bone": "C4",
-      "name_en": "C4 pedicle screw tip, R",
-      "name_ja": "C4スクリュー先端(右)",
-      "position": [
-        -4.29,
-        610.7,
-        5.12
-      ],
-      "method": "auto"
     },
     {
       "id": "C5_pedicle_L",
@@ -4232,30 +4130,6 @@
       }
     },
     {
-      "id": "C5_screw_entry_L",
-      "bone": "C5",
-      "name_en": "C5 pedicle screw entry, L",
-      "name_ja": "C5スクリュー刺入点(左)",
-      "position": [
-        22.61,
-        598.69,
-        -10.07
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C5_screw_tip_L",
-      "bone": "C5",
-      "name_en": "C5 pedicle screw tip, L",
-      "name_ja": "C5スクリュー先端(左)",
-      "position": [
-        3.32,
-        596.86,
-        7.4
-      ],
-      "method": "auto"
-    },
-    {
       "id": "C5_pedicle_R",
       "bone": "C5",
       "name_en": "C5 pedicle center, right",
@@ -4269,30 +4143,6 @@
       "meta": {
         "width": 4.54
       }
-    },
-    {
-      "id": "C5_screw_entry_R",
-      "bone": "C5",
-      "name_en": "C5 pedicle screw entry, R",
-      "name_ja": "C5スクリュー刺入点(右)",
-      "position": [
-        -24.27,
-        598.7,
-        -10.14
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C5_screw_tip_R",
-      "bone": "C5",
-      "name_en": "C5 pedicle screw tip, R",
-      "name_ja": "C5スクリュー先端(右)",
-      "position": [
-        -4.62,
-        596.87,
-        7.27
-      ],
-      "method": "auto"
     },
     {
       "id": "C6_pedicle_L",
@@ -4310,30 +4160,6 @@
       }
     },
     {
-      "id": "C6_screw_entry_L",
-      "bone": "C6",
-      "name_en": "C6 pedicle screw entry, L",
-      "name_ja": "C6スクリュー刺入点(左)",
-      "position": [
-        23.04,
-        583.75,
-        -8.03
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C6_screw_tip_L",
-      "bone": "C6",
-      "name_en": "C6 pedicle screw tip, L",
-      "name_ja": "C6スクリュー先端(左)",
-      "position": [
-        17.94,
-        582.76,
-        -4.04
-      ],
-      "method": "auto"
-    },
-    {
       "id": "C6_pedicle_R",
       "bone": "C6",
       "name_en": "C6 pedicle center, right",
@@ -4347,30 +4173,6 @@
       "meta": {
         "width": 4.94
       }
-    },
-    {
-      "id": "C6_screw_entry_R",
-      "bone": "C6",
-      "name_en": "C6 pedicle screw entry, R",
-      "name_ja": "C6スクリュー刺入点(右)",
-      "position": [
-        -24.63,
-        583.73,
-        -7.98
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C6_screw_tip_R",
-      "bone": "C6",
-      "name_en": "C6 pedicle screw tip, R",
-      "name_ja": "C6スクリュー先端(右)",
-      "position": [
-        -19.99,
-        582.86,
-        -4.45
-      ],
-      "method": "auto"
     },
     {
       "id": "C7_pedicle_L",
@@ -4388,30 +4190,6 @@
       }
     },
     {
-      "id": "C7_screw_entry_L",
-      "bone": "C7",
-      "name_en": "C7 pedicle screw entry, L",
-      "name_ja": "C7スクリュー刺入点(左)",
-      "position": [
-        23.65,
-        569.39,
-        -10.63
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C7_screw_tip_L",
-      "bone": "C7",
-      "name_en": "C7 pedicle screw tip, L",
-      "name_ja": "C7スクリュー先端(左)",
-      "position": [
-        20.83,
-        568.52,
-        -8.33
-      ],
-      "method": "auto"
-    },
-    {
       "id": "C7_pedicle_R",
       "bone": "C7",
       "name_en": "C7 pedicle center, right",
@@ -4425,30 +4203,6 @@
       "meta": {
         "width": 3.55
       }
-    },
-    {
-      "id": "C7_screw_entry_R",
-      "bone": "C7",
-      "name_en": "C7 pedicle screw entry, R",
-      "name_ja": "C7スクリュー刺入点(右)",
-      "position": [
-        -25.63,
-        569.38,
-        -10.61
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C7_screw_tip_R",
-      "bone": "C7",
-      "name_en": "C7 pedicle screw tip, R",
-      "name_ja": "C7スクリュー先端(右)",
-      "position": [
-        -22.23,
-        568.51,
-        -8.3
-      ],
-      "method": "auto"
     },
     {
       "id": "T1_pedicle_L",
@@ -4466,30 +4220,6 @@
       }
     },
     {
-      "id": "T1_screw_entry_L",
-      "bone": "T1",
-      "name_en": "T1 pedicle screw entry, L",
-      "name_ja": "T1スクリュー刺入点(左)",
-      "position": [
-        21.88,
-        556.1,
-        -21.09
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T1_screw_tip_L",
-      "bone": "T1",
-      "name_en": "T1 pedicle screw tip, L",
-      "name_ja": "T1スクリュー先端(左)",
-      "position": [
-        2.53,
-        546.32,
-        0.62
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T1_pedicle_R",
       "bone": "T1",
       "name_en": "T1 pedicle center, right",
@@ -4503,30 +4233,6 @@
       "meta": {
         "width": 4.37
       }
-    },
-    {
-      "id": "T1_screw_entry_R",
-      "bone": "T1",
-      "name_en": "T1 pedicle screw entry, R",
-      "name_ja": "T1スクリュー刺入点(右)",
-      "position": [
-        -22.73,
-        555.9,
-        -20.63
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T1_screw_tip_R",
-      "bone": "T1",
-      "name_en": "T1 pedicle screw tip, R",
-      "name_ja": "T1スクリュー先端(右)",
-      "position": [
-        -4.09,
-        546.14,
-        1.0
-      ],
-      "method": "auto"
     },
     {
       "id": "T2_pedicle_L",
@@ -4544,30 +4250,6 @@
       }
     },
     {
-      "id": "T2_screw_entry_L",
-      "bone": "T2",
-      "name_en": "T2 pedicle screw entry, L",
-      "name_ja": "T2スクリュー刺入点(左)",
-      "position": [
-        17.0,
-        537.96,
-        -29.41
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T2_screw_tip_L",
-      "bone": "T2",
-      "name_en": "T2 pedicle screw tip, L",
-      "name_ja": "T2スクリュー先端(左)",
-      "position": [
-        3.1,
-        527.33,
-        -4.9
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T2_pedicle_R",
       "bone": "T2",
       "name_en": "T2 pedicle center, right",
@@ -4581,30 +4263,6 @@
       "meta": {
         "width": 4.92
       }
-    },
-    {
-      "id": "T2_screw_entry_R",
-      "bone": "T2",
-      "name_en": "T2 pedicle screw entry, R",
-      "name_ja": "T2スクリュー刺入点(右)",
-      "position": [
-        -18.62,
-        537.76,
-        -28.93
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T2_screw_tip_R",
-      "bone": "T2",
-      "name_en": "T2 pedicle screw tip, R",
-      "name_ja": "T2スクリュー先端(右)",
-      "position": [
-        -4.16,
-        527.29,
-        -4.81
-      ],
-      "method": "auto"
     },
     {
       "id": "T3_pedicle_L",
@@ -4622,30 +4280,6 @@
       }
     },
     {
-      "id": "T3_screw_entry_L",
-      "bone": "T3",
-      "name_en": "T3 pedicle screw entry, L",
-      "name_ja": "T3スクリュー刺入点(左)",
-      "position": [
-        14.34,
-        515.16,
-        -39.27
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T3_screw_tip_L",
-      "bone": "T3",
-      "name_en": "T3 pedicle screw tip, L",
-      "name_ja": "T3スクリュー先端(左)",
-      "position": [
-        2.66,
-        504.23,
-        -11.73
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T3_pedicle_R",
       "bone": "T3",
       "name_en": "T3 pedicle center, right",
@@ -4659,30 +4293,6 @@
       "meta": {
         "width": 5.94
       }
-    },
-    {
-      "id": "T3_screw_entry_R",
-      "bone": "T3",
-      "name_en": "T3 pedicle screw entry, R",
-      "name_ja": "T3スクリュー刺入点(右)",
-      "position": [
-        -16.72,
-        515.23,
-        -39.46
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T3_screw_tip_R",
-      "bone": "T3",
-      "name_en": "T3 pedicle screw tip, R",
-      "name_ja": "T3スクリュー先端(右)",
-      "position": [
-        -3.06,
-        504.25,
-        -11.78
-      ],
-      "method": "auto"
     },
     {
       "id": "T4_pedicle_L",
@@ -4700,30 +4310,6 @@
       }
     },
     {
-      "id": "T4_screw_entry_L",
-      "bone": "T4",
-      "name_en": "T4 pedicle screw entry, L",
-      "name_ja": "T4スクリュー刺入点(左)",
-      "position": [
-        13.61,
-        493.94,
-        -49.07
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T4_screw_tip_L",
-      "bone": "T4",
-      "name_en": "T4 pedicle screw tip, L",
-      "name_ja": "T4スクリュー先端(左)",
-      "position": [
-        2.48,
-        485.25,
-        -18.63
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T4_pedicle_R",
       "bone": "T4",
       "name_en": "T4 pedicle center, right",
@@ -4737,30 +4323,6 @@
       "meta": {
         "width": 6.09
       }
-    },
-    {
-      "id": "T4_screw_entry_R",
-      "bone": "T4",
-      "name_en": "T4 pedicle screw entry, R",
-      "name_ja": "T4スクリュー刺入点(右)",
-      "position": [
-        -15.68,
-        494.05,
-        -49.43
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T4_screw_tip_R",
-      "bone": "T4",
-      "name_en": "T4 pedicle screw tip, R",
-      "name_ja": "T4スクリュー先端(右)",
-      "position": [
-        -3.54,
-        485.25,
-        -18.63
-      ],
-      "method": "auto"
     },
     {
       "id": "T5_pedicle_L",
@@ -4778,30 +4340,6 @@
       }
     },
     {
-      "id": "T5_screw_entry_L",
-      "bone": "T5",
-      "name_en": "T5 pedicle screw entry, L",
-      "name_ja": "T5スクリュー刺入点(左)",
-      "position": [
-        10.79,
-        464.88,
-        -45.97
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T5_screw_tip_L",
-      "bone": "T5",
-      "name_en": "T5 pedicle screw tip, L",
-      "name_ja": "T5スクリュー先端(左)",
-      "position": [
-        1.73,
-        460.76,
-        -20.9
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T5_pedicle_R",
       "bone": "T5",
       "name_en": "T5 pedicle center, right",
@@ -4815,30 +4353,6 @@
       "meta": {
         "width": 6.45
       }
-    },
-    {
-      "id": "T5_screw_entry_R",
-      "bone": "T5",
-      "name_en": "T5 pedicle screw entry, R",
-      "name_ja": "T5スクリュー刺入点(右)",
-      "position": [
-        -12.3,
-        464.88,
-        -45.97
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T5_screw_tip_R",
-      "bone": "T5",
-      "name_en": "T5 pedicle screw tip, R",
-      "name_ja": "T5スクリュー先端(右)",
-      "position": [
-        -3.5,
-        460.76,
-        -20.88
-      ],
-      "method": "auto"
     },
     {
       "id": "T6_pedicle_L",
@@ -4856,30 +4370,6 @@
       }
     },
     {
-      "id": "T6_screw_entry_L",
-      "bone": "T6",
-      "name_en": "T6 pedicle screw entry, L",
-      "name_ja": "T6スクリュー刺入点(左)",
-      "position": [
-        13.7,
-        439.62,
-        -59.43
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T6_screw_tip_L",
-      "bone": "T6",
-      "name_en": "T6 pedicle screw tip, L",
-      "name_ja": "T6スクリュー先端(左)",
-      "position": [
-        1.73,
-        436.98,
-        -23.48
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T6_pedicle_R",
       "bone": "T6",
       "name_en": "T6 pedicle center, right",
@@ -4893,30 +4383,6 @@
       "meta": {
         "width": 7.58
       }
-    },
-    {
-      "id": "T6_screw_entry_R",
-      "bone": "T6",
-      "name_en": "T6 pedicle screw entry, R",
-      "name_ja": "T6スクリュー刺入点(右)",
-      "position": [
-        -14.69,
-        439.6,
-        -59.25
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T6_screw_tip_R",
-      "bone": "T6",
-      "name_en": "T6 pedicle screw tip, R",
-      "name_ja": "T6スクリュー先端(右)",
-      "position": [
-        -3.95,
-        436.98,
-        -23.44
-      ],
-      "method": "auto"
     },
     {
       "id": "T7_pedicle_L",
@@ -4934,30 +4400,6 @@
       }
     },
     {
-      "id": "T7_screw_entry_L",
-      "bone": "T7",
-      "name_en": "T7 pedicle screw entry, L",
-      "name_ja": "T7スクリュー刺入点(左)",
-      "position": [
-        14.33,
-        410.67,
-        -60.93
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T7_screw_tip_L",
-      "bone": "T7",
-      "name_en": "T7 pedicle screw tip, L",
-      "name_ja": "T7スクリュー先端(左)",
-      "position": [
-        3.45,
-        412.54,
-        -23.13
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T7_pedicle_R",
       "bone": "T7",
       "name_en": "T7 pedicle center, right",
@@ -4971,30 +4413,6 @@
       "meta": {
         "width": 4.82
       }
-    },
-    {
-      "id": "T7_screw_entry_R",
-      "bone": "T7",
-      "name_en": "T7 pedicle screw entry, R",
-      "name_ja": "T7スクリュー刺入点(右)",
-      "position": [
-        -17.27,
-        410.69,
-        -60.53
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T7_screw_tip_R",
-      "bone": "T7",
-      "name_en": "T7 pedicle screw tip, R",
-      "name_ja": "T7スクリュー先端(右)",
-      "position": [
-        -3.11,
-        412.55,
-        -23.0
-      ],
-      "method": "auto"
     },
     {
       "id": "T8_pedicle_L",
@@ -5012,30 +4430,6 @@
       }
     },
     {
-      "id": "T8_screw_entry_L",
-      "bone": "T8",
-      "name_en": "T8 pedicle screw entry, L",
-      "name_ja": "T8スクリュー刺入点(左)",
-      "position": [
-        15.08,
-        380.69,
-        -59.03
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T8_screw_tip_L",
-      "bone": "T8",
-      "name_en": "T8 pedicle screw tip, L",
-      "name_ja": "T8スクリュー先端(左)",
-      "position": [
-        2.63,
-        386.31,
-        -19.66
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T8_pedicle_R",
       "bone": "T8",
       "name_en": "T8 pedicle center, right",
@@ -5049,30 +4443,6 @@
       "meta": {
         "width": 6.62
       }
-    },
-    {
-      "id": "T8_screw_entry_R",
-      "bone": "T8",
-      "name_en": "T8 pedicle screw entry, R",
-      "name_ja": "T8スクリュー刺入点(右)",
-      "position": [
-        -16.85,
-        380.71,
-        -58.85
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T8_screw_tip_R",
-      "bone": "T8",
-      "name_en": "T8 pedicle screw tip, R",
-      "name_ja": "T8スクリュー先端(右)",
-      "position": [
-        -3.96,
-        386.32,
-        -19.63
-      ],
-      "method": "auto"
     },
     {
       "id": "T9_pedicle_L",
@@ -5090,30 +4460,6 @@
       }
     },
     {
-      "id": "T9_screw_entry_L",
-      "bone": "T9",
-      "name_en": "T9 pedicle screw entry, L",
-      "name_ja": "T9スクリュー刺入点(左)",
-      "position": [
-        16.34,
-        353.9,
-        -56.01
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T9_screw_tip_L",
-      "bone": "T9",
-      "name_en": "T9 pedicle screw tip, L",
-      "name_ja": "T9スクリュー先端(左)",
-      "position": [
-        3.05,
-        362.81,
-        -15.41
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T9_pedicle_R",
       "bone": "T9",
       "name_en": "T9 pedicle center, right",
@@ -5127,30 +4473,6 @@
       "meta": {
         "width": 5.56
       }
-    },
-    {
-      "id": "T9_screw_entry_R",
-      "bone": "T9",
-      "name_en": "T9 pedicle screw entry, R",
-      "name_ja": "T9スクリュー刺入点(右)",
-      "position": [
-        -18.35,
-        353.86,
-        -56.21
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T9_screw_tip_R",
-      "bone": "T9",
-      "name_en": "T9 pedicle screw tip, R",
-      "name_ja": "T9スクリュー先端(右)",
-      "position": [
-        -3.96,
-        362.8,
-        -15.45
-      ],
-      "method": "auto"
     },
     {
       "id": "T10_pedicle_L",
@@ -5168,30 +4490,6 @@
       }
     },
     {
-      "id": "T10_screw_entry_L",
-      "bone": "T10",
-      "name_en": "T10 pedicle screw entry, L",
-      "name_ja": "T10スクリュー刺入点(左)",
-      "position": [
-        15.15,
-        325.84,
-        -49.38
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T10_screw_tip_L",
-      "bone": "T10",
-      "name_en": "T10 pedicle screw tip, L",
-      "name_ja": "T10スクリュー先端(左)",
-      "position": [
-        2.5,
-        336.39,
-        -9.91
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T10_pedicle_R",
       "bone": "T10",
       "name_en": "T10 pedicle center, right",
@@ -5205,30 +4503,6 @@
       "meta": {
         "width": 6.35
       }
-    },
-    {
-      "id": "T10_screw_entry_R",
-      "bone": "T10",
-      "name_en": "T10 pedicle screw entry, R",
-      "name_ja": "T10スクリュー刺入点(右)",
-      "position": [
-        -16.1,
-        325.9,
-        -49.14
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T10_screw_tip_R",
-      "bone": "T10",
-      "name_en": "T10 pedicle screw tip, R",
-      "name_ja": "T10スクリュー先端(右)",
-      "position": [
-        -4.39,
-        336.38,
-        -9.93
-      ],
-      "method": "auto"
     },
     {
       "id": "T11_pedicle_L",
@@ -5246,30 +4520,6 @@
       }
     },
     {
-      "id": "T11_screw_entry_L",
-      "bone": "T11",
-      "name_en": "T11 pedicle screw entry, L",
-      "name_ja": "T11スクリュー刺入点(左)",
-      "position": [
-        16.87,
-        297.35,
-        -43.84
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T11_screw_tip_L",
-      "bone": "T11",
-      "name_en": "T11 pedicle screw tip, L",
-      "name_ja": "T11スクリュー先端(左)",
-      "position": [
-        4.03,
-        308.0,
-        -1.79
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T11_pedicle_R",
       "bone": "T11",
       "name_en": "T11 pedicle center, right",
@@ -5283,30 +4533,6 @@
       "meta": {
         "width": 7.72
       }
-    },
-    {
-      "id": "T11_screw_entry_R",
-      "bone": "T11",
-      "name_en": "T11 pedicle screw entry, R",
-      "name_ja": "T11スクリュー刺入点(右)",
-      "position": [
-        -19.57,
-        297.45,
-        -43.47
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T11_screw_tip_R",
-      "bone": "T11",
-      "name_en": "T11 pedicle screw tip, R",
-      "name_ja": "T11スクリュー先端(右)",
-      "position": [
-        -3.78,
-        308.02,
-        -1.72
-      ],
-      "method": "auto"
     },
     {
       "id": "T12_pedicle_L",
@@ -5324,30 +4550,6 @@
       }
     },
     {
-      "id": "T12_screw_entry_L",
-      "bone": "T12",
-      "name_en": "T12 pedicle screw entry, L",
-      "name_ja": "T12スクリュー刺入点(左)",
-      "position": [
-        16.36,
-        268.04,
-        -23.63
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T12_screw_tip_L",
-      "bone": "T12",
-      "name_en": "T12 pedicle screw tip, L",
-      "name_ja": "T12スクリュー先端(左)",
-      "position": [
-        1.37,
-        275.99,
-        10.12
-      ],
-      "method": "auto"
-    },
-    {
       "id": "T12_pedicle_R",
       "bone": "T12",
       "name_en": "T12 pedicle center, right",
@@ -5361,30 +4563,6 @@
       "meta": {
         "width": 4.36
       }
-    },
-    {
-      "id": "T12_screw_entry_R",
-      "bone": "T12",
-      "name_en": "T12 pedicle screw entry, R",
-      "name_ja": "T12スクリュー刺入点(右)",
-      "position": [
-        -16.97,
-        267.21,
-        -22.81
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "T12_screw_tip_R",
-      "bone": "T12",
-      "name_en": "T12 pedicle screw tip, R",
-      "name_ja": "T12スクリュー先端(右)",
-      "position": [
-        -5.53,
-        275.03,
-        10.4
-      ],
-      "method": "auto"
     },
     {
       "id": "L1_pedicle_L",
@@ -5402,30 +4580,6 @@
       }
     },
     {
-      "id": "L1_screw_entry_L",
-      "bone": "L1",
-      "name_en": "L1 pedicle screw entry, L",
-      "name_ja": "L1スクリュー刺入点(左)",
-      "position": [
-        17.4,
-        237.92,
-        -25.83
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L1_screw_tip_L",
-      "bone": "L1",
-      "name_en": "L1 pedicle screw tip, L",
-      "name_ja": "L1スクリュー先端(左)",
-      "position": [
-        3.45,
-        247.62,
-        15.96
-      ],
-      "method": "auto"
-    },
-    {
       "id": "L1_pedicle_R",
       "bone": "L1",
       "name_en": "L1 pedicle center, right",
@@ -5439,30 +4593,6 @@
       "meta": {
         "width": 3.34
       }
-    },
-    {
-      "id": "L1_screw_entry_R",
-      "bone": "L1",
-      "name_en": "L1 pedicle screw entry, R",
-      "name_ja": "L1スクリュー刺入点(右)",
-      "position": [
-        -19.35,
-        237.92,
-        -25.84
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L1_screw_tip_R",
-      "bone": "L1",
-      "name_en": "L1 pedicle screw tip, R",
-      "name_ja": "L1スクリュー先端(右)",
-      "position": [
-        -5.04,
-        247.63,
-        16.01
-      ],
-      "method": "auto"
     },
     {
       "id": "L2_pedicle_L",
@@ -5480,30 +4610,6 @@
       }
     },
     {
-      "id": "L2_screw_entry_L",
-      "bone": "L2",
-      "name_en": "L2 pedicle screw entry, L",
-      "name_ja": "L2スクリュー刺入点(左)",
-      "position": [
-        19.36,
-        211.87,
-        -19.18
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L2_screw_tip_L",
-      "bone": "L2",
-      "name_en": "L2 pedicle screw tip, L",
-      "name_ja": "L2スクリュー先端(左)",
-      "position": [
-        2.39,
-        216.04,
-        21.89
-      ],
-      "method": "auto"
-    },
-    {
       "id": "L2_pedicle_R",
       "bone": "L2",
       "name_en": "L2 pedicle center, right",
@@ -5517,30 +4623,6 @@
       "meta": {
         "width": 3.35
       }
-    },
-    {
-      "id": "L2_screw_entry_R",
-      "bone": "L2",
-      "name_en": "L2 pedicle screw entry, R",
-      "name_ja": "L2スクリュー刺入点(右)",
-      "position": [
-        -19.42,
-        211.95,
-        -18.44
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L2_screw_tip_R",
-      "bone": "L2",
-      "name_en": "L2 pedicle screw tip, R",
-      "name_ja": "L2スクリュー先端(右)",
-      "position": [
-        -6.23,
-        216.02,
-        21.76
-      ],
-      "method": "auto"
     },
     {
       "id": "L3_pedicle_L",
@@ -5558,30 +4640,6 @@
       }
     },
     {
-      "id": "L3_screw_entry_L",
-      "bone": "L3",
-      "name_en": "L3 pedicle screw entry, L",
-      "name_ja": "L3スクリュー刺入点(左)",
-      "position": [
-        21.9,
-        185.94,
-        -16.66
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L3_screw_tip_L",
-      "bone": "L3",
-      "name_en": "L3 pedicle screw tip, L",
-      "name_ja": "L3スクリュー先端(左)",
-      "position": [
-        2.66,
-        180.61,
-        24.23
-      ],
-      "method": "auto"
-    },
-    {
       "id": "L3_pedicle_R",
       "bone": "L3",
       "name_en": "L3 pedicle center, right",
@@ -5595,30 +4653,6 @@
       "meta": {
         "width": 3.72
       }
-    },
-    {
-      "id": "L3_screw_entry_R",
-      "bone": "L3",
-      "name_en": "L3 pedicle screw entry, R",
-      "name_ja": "L3スクリュー刺入点(右)",
-      "position": [
-        -23.11,
-        186.04,
-        -17.45
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L3_screw_tip_R",
-      "bone": "L3",
-      "name_en": "L3 pedicle screw tip, R",
-      "name_ja": "L3スクリュー先端(右)",
-      "position": [
-        -5.75,
-        180.62,
-        24.09
-      ],
-      "method": "auto"
     },
     {
       "id": "L4_pedicle_L",
@@ -5636,30 +4670,6 @@
       }
     },
     {
-      "id": "L4_screw_entry_L",
-      "bone": "L4",
-      "name_en": "L4 pedicle screw entry, L",
-      "name_ja": "L4スクリュー刺入点(左)",
-      "position": [
-        24.0,
-        161.12,
-        -22.4
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L4_screw_tip_L",
-      "bone": "L4",
-      "name_en": "L4 pedicle screw tip, L",
-      "name_ja": "L4スクリュー先端(左)",
-      "position": [
-        4.64,
-        148.45,
-        18.11
-      ],
-      "method": "auto"
-    },
-    {
       "id": "L4_pedicle_R",
       "bone": "L4",
       "name_en": "L4 pedicle center, right",
@@ -5673,30 +4683,6 @@
       "meta": {
         "width": 3.09
       }
-    },
-    {
-      "id": "L4_screw_entry_R",
-      "bone": "L4",
-      "name_en": "L4 pedicle screw entry, R",
-      "name_ja": "L4スクリュー刺入点(右)",
-      "position": [
-        -26.02,
-        160.82,
-        -21.41
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L4_screw_tip_R",
-      "bone": "L4",
-      "name_en": "L4 pedicle screw tip, R",
-      "name_ja": "L4スクリュー先端(右)",
-      "position": [
-        -4.21,
-        148.44,
-        18.14
-      ],
-      "method": "auto"
     },
     {
       "id": "L5_pedicle_L",
@@ -5714,30 +4700,6 @@
       }
     },
     {
-      "id": "L5_screw_entry_L",
-      "bone": "L5",
-      "name_en": "L5 pedicle screw entry, L",
-      "name_ja": "L5スクリュー刺入点(左)",
-      "position": [
-        28.67,
-        129.15,
-        -30.42
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "L5_screw_tip_L",
-      "bone": "L5",
-      "name_en": "L5 pedicle screw tip, L",
-      "name_ja": "L5スクリュー先端(左)",
-      "position": [
-        3.16,
-        117.12,
-        7.43
-      ],
-      "method": "auto"
-    },
-    {
       "id": "L5_pedicle_R",
       "bone": "L5",
       "name_en": "L5 pedicle center, right",
@@ -5753,26 +4715,1244 @@
       }
     },
     {
+      "id": "C2_screw_entry_L",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw entry, L",
+      "name_ja": "C2椎弓根スクリュー刺入点(左)",
+      "position": [
+        -18.44,
+        645.57,
+        -9.81
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.61
+      }
+    },
+    {
+      "id": "C2_screw_tip_L",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw tip, L",
+      "name_ja": "C2椎弓根スクリュー先端(左)",
+      "position": [
+        6.06,
+        650.24,
+        0.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C2_screw_entry_R",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw entry, R",
+      "name_ja": "C2椎弓根スクリュー刺入点(右)",
+      "position": [
+        17.07,
+        645.5,
+        -9.85
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.45
+      }
+    },
+    {
+      "id": "C2_screw_tip_R",
+      "bone": "C2",
+      "name_en": "C2 pedicle screw tip, R",
+      "name_ja": "C2椎弓根スクリュー先端(右)",
+      "position": [
+        -8.18,
+        650.02,
+        0.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_screw_entry_L",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw entry, L",
+      "name_ja": "C3椎弓根スクリュー刺入点(左)",
+      "position": [
+        23.07,
+        624.45,
+        -15.52
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.41
+      }
+    },
+    {
+      "id": "C3_screw_tip_L",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw tip, L",
+      "name_ja": "C3椎弓根スクリュー先端(左)",
+      "position": [
+        3.34,
+        628.95,
+        3.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C3_screw_entry_R",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw entry, R",
+      "name_ja": "C3椎弓根スクリュー刺入点(右)",
+      "position": [
+        -24.93,
+        624.48,
+        -15.4
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.4
+      }
+    },
+    {
+      "id": "C3_screw_tip_R",
+      "bone": "C3",
+      "name_en": "C3 pedicle screw tip, R",
+      "name_ja": "C3椎弓根スクリュー先端(右)",
+      "position": [
+        -3.98,
+        628.89,
+        2.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_screw_entry_L",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw entry, L",
+      "name_ja": "C4椎弓根スクリュー刺入点(左)",
+      "position": [
+        20.55,
+        611.73,
+        -13.07
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.46
+      }
+    },
+    {
+      "id": "C4_screw_tip_L",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw tip, L",
+      "name_ja": "C4椎弓根スクリュー先端(左)",
+      "position": [
+        3.25,
+        611.31,
+        4.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C4_screw_entry_R",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw entry, R",
+      "name_ja": "C4椎弓根スクリュー刺入点(右)",
+      "position": [
+        -22.19,
+        611.74,
+        -12.88
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.66
+      }
+    },
+    {
+      "id": "C4_screw_tip_R",
+      "bone": "C4",
+      "name_en": "C4 pedicle screw tip, R",
+      "name_ja": "C4椎弓根スクリュー先端(右)",
+      "position": [
+        -3.34,
+        611.3,
+        4.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_screw_entry_L",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw entry, L",
+      "name_ja": "C5椎弓根スクリュー刺入点(左)",
+      "position": [
+        18.48,
+        599.49,
+        -10.98
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.45
+      }
+    },
+    {
+      "id": "C5_screw_tip_L",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw tip, L",
+      "name_ja": "C5椎弓根スクリュー先端(左)",
+      "position": [
+        3.55,
+        593.66,
+        6.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C5_screw_entry_R",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw entry, R",
+      "name_ja": "C5椎弓根スクリュー刺入点(右)",
+      "position": [
+        -20.15,
+        599.51,
+        -11.1
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.47
+      }
+    },
+    {
+      "id": "C5_screw_tip_R",
+      "bone": "C5",
+      "name_en": "C5 pedicle screw tip, R",
+      "name_ja": "C5椎弓根スクリュー先端(右)",
+      "position": [
+        -4.62,
+        593.58,
+        7.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_screw_entry_L",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw entry, L",
+      "name_ja": "C6椎弓根スクリュー刺入点(左)",
+      "position": [
+        17.63,
+        581.78,
+        -7.96
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.1
+      }
+    },
+    {
+      "id": "C6_screw_tip_L",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw tip, L",
+      "name_ja": "C6椎弓根スクリュー先端(左)",
+      "position": [
+        4.92,
+        577.74,
+        7.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C6_screw_entry_R",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw entry, R",
+      "name_ja": "C6椎弓根スクリュー刺入点(右)",
+      "position": [
+        -18.73,
+        581.64,
+        -7.43
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.1
+      }
+    },
+    {
+      "id": "C6_screw_tip_R",
+      "bone": "C6",
+      "name_en": "C6 pedicle screw tip, R",
+      "name_ja": "C6椎弓根スクリュー先端(右)",
+      "position": [
+        -6.16,
+        577.77,
+        7.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_screw_entry_L",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw entry, L",
+      "name_ja": "C7椎弓根スクリュー刺入点(左)",
+      "position": [
+        17.91,
+        571.32,
+        -16.04
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.12
+      }
+    },
+    {
+      "id": "C7_screw_tip_L",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw tip, L",
+      "name_ja": "C7椎弓根スクリュー先端(左)",
+      "position": [
+        8.5,
+        563.92,
+        2.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "C7_screw_entry_R",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw entry, R",
+      "name_ja": "C7椎弓根スクリュー刺入点(右)",
+      "position": [
+        -20.03,
+        571.13,
+        -15.99
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.12
+      }
+    },
+    {
+      "id": "C7_screw_tip_R",
+      "bone": "C7",
+      "name_en": "C7 pedicle screw tip, R",
+      "name_ja": "C7椎弓根スクリュー先端(右)",
+      "position": [
+        -6.55,
+        563.47,
+        3.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_screw_entry_L",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw entry, L",
+      "name_ja": "T1椎弓根スクリュー刺入点(左)",
+      "position": [
+        21.05,
+        558.18,
+        -19.75
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.01
+      }
+    },
+    {
+      "id": "T1_screw_tip_L",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw tip, L",
+      "name_ja": "T1椎弓根スクリュー先端(左)",
+      "position": [
+        2.86,
+        545.56,
+        0.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T1_screw_entry_R",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw entry, R",
+      "name_ja": "T1椎弓根スクリュー刺入点(右)",
+      "position": [
+        -21.92,
+        557.97,
+        -19.28
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.0
+      }
+    },
+    {
+      "id": "T1_screw_tip_R",
+      "bone": "T1",
+      "name_en": "T1 pedicle screw tip, R",
+      "name_ja": "T1椎弓根スクリュー先端(右)",
+      "position": [
+        -4.48,
+        545.43,
+        0.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_screw_entry_L",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw entry, L",
+      "name_ja": "T2椎弓根スクリュー刺入点(左)",
+      "position": [
+        14.43,
+        539.26,
+        -24.67
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.54
+      }
+    },
+    {
+      "id": "T2_screw_tip_L",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw tip, L",
+      "name_ja": "T2椎弓根スクリュー先端(左)",
+      "position": [
+        4.07,
+        525.36,
+        -4.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T2_screw_entry_R",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw entry, R",
+      "name_ja": "T2椎弓根スクリュー刺入点(右)",
+      "position": [
+        -16.55,
+        539.86,
+        -25.38
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.57
+      }
+    },
+    {
+      "id": "T2_screw_tip_R",
+      "bone": "T2",
+      "name_en": "T2 pedicle screw tip, R",
+      "name_ja": "T2椎弓根スクリュー先端(右)",
+      "position": [
+        -5.21,
+        525.42,
+        -4.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_screw_entry_L",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw entry, L",
+      "name_ja": "T3椎弓根スクリュー刺入点(左)",
+      "position": [
+        14.51,
+        517.85,
+        -38.96
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.42
+      }
+    },
+    {
+      "id": "T3_screw_tip_L",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw tip, L",
+      "name_ja": "T3椎弓根スクリュー先端(左)",
+      "position": [
+        2.9,
+        504.34,
+        -11.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T3_screw_entry_R",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw entry, R",
+      "name_ja": "T3椎弓根スクリュー刺入点(右)",
+      "position": [
+        -16.57,
+        517.62,
+        -38.55
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.48
+      }
+    },
+    {
+      "id": "T3_screw_tip_R",
+      "bone": "T3",
+      "name_en": "T3 pedicle screw tip, R",
+      "name_ja": "T3椎弓根スクリュー先端(右)",
+      "position": [
+        -3.38,
+        504.42,
+        -12.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_screw_entry_L",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw entry, L",
+      "name_ja": "T4椎弓根スクリュー刺入点(左)",
+      "position": [
+        11.78,
+        495.81,
+        -48.32
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.47
+      }
+    },
+    {
+      "id": "T4_screw_tip_L",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw tip, L",
+      "name_ja": "T4椎弓根スクリュー先端(左)",
+      "position": [
+        3.94,
+        485.62,
+        -19.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T4_screw_entry_R",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw entry, R",
+      "name_ja": "T4椎弓根スクリュー刺入点(右)",
+      "position": [
+        -13.62,
+        495.68,
+        -48.06
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.48
+      }
+    },
+    {
+      "id": "T4_screw_tip_R",
+      "bone": "T4",
+      "name_en": "T4 pedicle screw tip, R",
+      "name_ja": "T4椎弓根スクリュー先端(右)",
+      "position": [
+        -4.84,
+        485.41,
+        -18.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_screw_entry_L",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw entry, L",
+      "name_ja": "T5椎弓根スクリュー刺入点(左)",
+      "position": [
+        10.6,
+        464.38,
+        -44.5
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.63
+      }
+    },
+    {
+      "id": "T5_screw_tip_L",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw tip, L",
+      "name_ja": "T5椎弓根スクリュー先端(左)",
+      "position": [
+        1.6,
+        461.04,
+        -20.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T5_screw_entry_R",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw entry, R",
+      "name_ja": "T5椎弓根スクリュー刺入点(右)",
+      "position": [
+        -12.13,
+        464.38,
+        -44.51
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.65
+      }
+    },
+    {
+      "id": "T5_screw_tip_R",
+      "bone": "T5",
+      "name_en": "T5 pedicle screw tip, R",
+      "name_ja": "T5椎弓根スクリュー先端(右)",
+      "position": [
+        -3.56,
+        461.1,
+        -21.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_screw_entry_L",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw entry, L",
+      "name_ja": "T6椎弓根スクリュー刺入点(左)",
+      "position": [
+        13.03,
+        441.71,
+        -58.69
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.75
+      }
+    },
+    {
+      "id": "T6_screw_tip_L",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw tip, L",
+      "name_ja": "T6椎弓根スクリュー先端(左)",
+      "position": [
+        2.08,
+        437.07,
+        -24.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T6_screw_entry_R",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw entry, R",
+      "name_ja": "T6椎弓根スクリュー刺入点(右)",
+      "position": [
+        -14.05,
+        441.7,
+        -58.49
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.77
+      }
+    },
+    {
+      "id": "T6_screw_tip_R",
+      "bone": "T6",
+      "name_en": "T6 pedicle screw tip, R",
+      "name_ja": "T6椎弓根スクリュー先端(右)",
+      "position": [
+        -4.15,
+        437.0,
+        -23.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_screw_entry_L",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw entry, L",
+      "name_ja": "T7椎弓根スクリュー刺入点(左)",
+      "position": [
+        12.67,
+        412.68,
+        -59.87
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.04
+      }
+    },
+    {
+      "id": "T7_screw_tip_L",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw tip, L",
+      "name_ja": "T7椎弓根スクリュー先端(左)",
+      "position": [
+        6.25,
+        412.52,
+        -23.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T7_screw_entry_R",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw entry, R",
+      "name_ja": "T7椎弓根スクリュー刺入点(右)",
+      "position": [
+        -15.52,
+        412.69,
+        -59.61
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.07
+      }
+    },
+    {
+      "id": "T7_screw_tip_R",
+      "bone": "T7",
+      "name_en": "T7 pedicle screw tip, R",
+      "name_ja": "T7椎弓根スクリュー先端(右)",
+      "position": [
+        -6.0,
+        412.53,
+        -23.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_screw_entry_L",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw entry, L",
+      "name_ja": "T8椎弓根スクリュー刺入点(左)",
+      "position": [
+        14.58,
+        382.44,
+        -58.63
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.02
+      }
+    },
+    {
+      "id": "T8_screw_tip_L",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw tip, L",
+      "name_ja": "T8椎弓根スクリュー先端(左)",
+      "position": [
+        3.74,
+        386.55,
+        -20.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T8_screw_entry_R",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw entry, R",
+      "name_ja": "T8椎弓根スクリュー刺入点(右)",
+      "position": [
+        -16.35,
+        382.47,
+        -58.46
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.02
+      }
+    },
+    {
+      "id": "T8_screw_tip_R",
+      "bone": "T8",
+      "name_en": "T8 pedicle screw tip, R",
+      "name_ja": "T8椎弓根スクリュー先端(右)",
+      "position": [
+        -5.07,
+        386.56,
+        -20.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_screw_entry_L",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw entry, L",
+      "name_ja": "T9椎弓根スクリュー刺入点(左)",
+      "position": [
+        15.4,
+        355.18,
+        -54.97
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.19
+      }
+    },
+    {
+      "id": "T9_screw_tip_L",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw tip, L",
+      "name_ja": "T9椎弓根スクリュー先端(左)",
+      "position": [
+        4.92,
+        363.41,
+        -15.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T9_screw_entry_R",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw entry, R",
+      "name_ja": "T9椎弓根スクリュー刺入点(右)",
+      "position": [
+        -17.6,
+        354.99,
+        -55.89
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.2
+      }
+    },
+    {
+      "id": "T9_screw_tip_R",
+      "bone": "T9",
+      "name_en": "T9 pedicle screw tip, R",
+      "name_ja": "T9椎弓根スクリュー先端(右)",
+      "position": [
+        -5.68,
+        363.51,
+        -15.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_screw_entry_L",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw entry, L",
+      "name_ja": "T10椎弓根スクリュー刺入点(左)",
+      "position": [
+        16.02,
+        324.4,
+        -49.52
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.94
+      }
+    },
+    {
+      "id": "T10_screw_tip_L",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw tip, L",
+      "name_ja": "T10椎弓根スクリュー先端(左)",
+      "position": [
+        2.3,
+        336.29,
+        -10.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T10_screw_entry_R",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw entry, R",
+      "name_ja": "T10椎弓根スクリュー刺入点(右)",
+      "position": [
+        -16.97,
+        324.45,
+        -49.29
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.97
+      }
+    },
+    {
+      "id": "T10_screw_tip_R",
+      "bone": "T10",
+      "name_en": "T10 pedicle screw tip, R",
+      "name_ja": "T10椎弓根スクリュー先端(右)",
+      "position": [
+        -4.21,
+        336.26,
+        -10.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_screw_entry_L",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw entry, L",
+      "name_ja": "T11椎弓根スクリュー刺入点(左)",
+      "position": [
+        12.8,
+        297.99,
+        -41.69
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.27
+      }
+    },
+    {
+      "id": "T11_screw_tip_L",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw tip, L",
+      "name_ja": "T11椎弓根スクリュー先端(左)",
+      "position": [
+        11.5,
+        309.62,
+        -5.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T11_screw_entry_R",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw entry, R",
+      "name_ja": "T11椎弓根スクリュー刺入点(右)",
+      "position": [
+        -15.49,
+        297.85,
+        -42.29
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.27
+      }
+    },
+    {
+      "id": "T11_screw_tip_R",
+      "bone": "T11",
+      "name_en": "T11 pedicle screw tip, R",
+      "name_ja": "T11椎弓根スクリュー先端(右)",
+      "position": [
+        -11.35,
+        310.17,
+        -3.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_screw_entry_L",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw entry, L",
+      "name_ja": "T12椎弓根スクリュー刺入点(左)",
+      "position": [
+        16.51,
+        266.01,
+        -19.63
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.0
+      }
+    },
+    {
+      "id": "T12_screw_tip_L",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw tip, L",
+      "name_ja": "T12椎弓根スクリュー先端(左)",
+      "position": [
+        -0.57,
+        277.07,
+        10.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "T12_screw_entry_R",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw entry, R",
+      "name_ja": "T12椎弓根スクリュー刺入点(右)",
+      "position": [
+        -17.75,
+        264.98,
+        -19.47
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.05
+      }
+    },
+    {
+      "id": "T12_screw_tip_R",
+      "bone": "T12",
+      "name_en": "T12 pedicle screw tip, R",
+      "name_ja": "T12椎弓根スクリュー先端(右)",
+      "position": [
+        -3.66,
+        276.06,
+        10.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_screw_entry_L",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw entry, L",
+      "name_ja": "L1椎弓根スクリュー刺入点(左)",
+      "position": [
+        16.7,
+        238.91,
+        -27.07
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.64
+      }
+    },
+    {
+      "id": "L1_screw_tip_L",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw tip, L",
+      "name_ja": "L1椎弓根スクリュー先端(左)",
+      "position": [
+        5.65,
+        247.63,
+        15.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L1_screw_entry_R",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw entry, R",
+      "name_ja": "L1椎弓根スクリュー刺入点(右)",
+      "position": [
+        -18.66,
+        238.91,
+        -27.08
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.64
+      }
+    },
+    {
+      "id": "L1_screw_tip_R",
+      "bone": "L1",
+      "name_en": "L1 pedicle screw tip, R",
+      "name_ja": "L1椎弓根スクリュー先端(右)",
+      "position": [
+        -7.29,
+        247.61,
+        14.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_screw_entry_L",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw entry, L",
+      "name_ja": "L2椎弓根スクリュー刺入点(左)",
+      "position": [
+        18.17,
+        212.28,
+        -18.82
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.62
+      }
+    },
+    {
+      "id": "L2_screw_tip_L",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw tip, L",
+      "name_ja": "L2椎弓根スクリュー先端(左)",
+      "position": [
+        4.4,
+        220.49,
+        21.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L2_screw_entry_R",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw entry, R",
+      "name_ja": "L2椎弓根スクリュー刺入点(右)",
+      "position": [
+        -18.2,
+        212.28,
+        -17.99
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.62
+      }
+    },
+    {
+      "id": "L2_screw_tip_R",
+      "bone": "L2",
+      "name_en": "L2 pedicle screw tip, R",
+      "name_ja": "L2椎弓根スクリュー先端(右)",
+      "position": [
+        -8.16,
+        220.54,
+        21.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_screw_entry_L",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw entry, L",
+      "name_ja": "L3椎弓根スクリュー刺入点(左)",
+      "position": [
+        21.87,
+        187.85,
+        -15.47
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.13
+      }
+    },
+    {
+      "id": "L3_screw_tip_L",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw tip, L",
+      "name_ja": "L3椎弓根スクリュー先端(左)",
+      "position": [
+        2.48,
+        176.42,
+        23.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L3_screw_entry_R",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw entry, R",
+      "name_ja": "L3椎弓根スクリュー刺入点(右)",
+      "position": [
+        -23.13,
+        187.95,
+        -16.25
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.03
+      }
+    },
+    {
+      "id": "L3_screw_tip_R",
+      "bone": "L3",
+      "name_en": "L3 pedicle screw tip, R",
+      "name_ja": "L3椎弓根スクリュー先端(右)",
+      "position": [
+        -5.47,
+        176.4,
+        23.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_screw_entry_L",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw entry, L",
+      "name_ja": "L4椎弓根スクリュー刺入点(左)",
+      "position": [
+        24.54,
+        160.6,
+        -17.74
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.61
+      }
+    },
+    {
+      "id": "L4_screw_tip_L",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw tip, L",
+      "name_ja": "L4椎弓根スクリュー先端(左)",
+      "position": [
+        -2.84,
+        145.28,
+        16.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L4_screw_entry_R",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw entry, R",
+      "name_ja": "L4椎弓根スクリュー刺入点(右)",
+      "position": [
+        -26.28,
+        160.32,
+        -16.73
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.57
+      }
+    },
+    {
+      "id": "L4_screw_tip_R",
+      "bone": "L4",
+      "name_en": "L4 pedicle screw tip, R",
+      "name_ja": "L4椎弓根スクリュー先端(右)",
+      "position": [
+        2.66,
+        145.53,
+        15.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "L5_screw_entry_L",
+      "bone": "L5",
+      "name_en": "L5 pedicle screw entry, L",
+      "name_ja": "L5椎弓根スクリュー刺入点(左)",
+      "position": [
+        27.65,
+        129.1,
+        -26.43
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.28
+      }
+    },
+    {
+      "id": "L5_screw_tip_L",
+      "bone": "L5",
+      "name_en": "L5 pedicle screw tip, L",
+      "name_ja": "L5椎弓根スクリュー先端(左)",
+      "position": [
+        2.43,
+        116.55,
+        7.89
+      ],
+      "method": "auto"
+    },
+    {
       "id": "L5_screw_entry_R",
       "bone": "L5",
       "name_en": "L5 pedicle screw entry, R",
-      "name_ja": "L5スクリュー刺入点(右)",
+      "name_ja": "L5椎弓根スクリュー刺入点(右)",
       "position": [
-        -29.85,
-        129.23,
-        -30.68
+        -29.02,
+        129.16,
+        -26.65
       ],
-      "method": "auto"
+      "method": "auto",
+      "meta": {
+        "clearance": 4.24
+      }
     },
     {
       "id": "L5_screw_tip_R",
       "bone": "L5",
       "name_en": "L5 pedicle screw tip, R",
-      "name_ja": "L5スクリュー先端(右)",
+      "name_ja": "L5椎弓根スクリュー先端(右)",
       "position": [
-        -6.5,
-        117.08,
-        7.56
+        -6.02,
+        116.63,
+        7.7
       ],
       "method": "auto"
     },
@@ -5974,11 +6154,14 @@
       "name_en": "S1 pedicle screw entry, L",
       "name_ja": "S1スクリュー刺入点(左)",
       "position": [
-        18.97,
-        99.33,
-        -35.56
+        26.88,
+        101.12,
+        -35.06
       ],
-      "method": "auto"
+      "method": "auto",
+      "meta": {
+        "clearance": 4.2
+      }
     },
     {
       "id": "S1_screw_tip_L",
@@ -5986,57 +6169,9 @@
       "name_en": "S1 pedicle screw tip, L",
       "name_ja": "S1スクリュー先端(左)",
       "position": [
-        3.25,
-        80.01,
-        -7.92
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "S2AI_entry_L",
-      "bone": "sacrum",
-      "name_en": "S2-alar-iliac screw entry, L",
-      "name_ja": "S2AIスクリュー刺入点(左)",
-      "position": [
-        20.17,
-        49.76,
-        -69.2
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "S2AI_tip_L",
-      "bone": "hip_L",
-      "name_en": "S2-alar-iliac screw tip, L",
-      "name_ja": "S2AIスクリュー先端(左)",
-      "position": [
-        80.33,
-        58.83,
-        -2.87
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "iliac_screw_entry_L",
-      "bone": "hip_L",
-      "name_en": "Iliac screw entry, L",
-      "name_ja": "腸骨スクリュー刺入点(左)",
-      "position": [
-        49.87,
-        85.19,
-        -71.6
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "iliac_screw_tip_L",
-      "bone": "hip_L",
-      "name_en": "Iliac screw tip, L",
-      "name_ja": "腸骨スクリュー先端(左)",
-      "position": [
-        94.97,
-        73.21,
-        -0.55
+        -0.53,
+        82.41,
+        -9.56
       ],
       "method": "auto"
     },
@@ -6046,11 +6181,14 @@
       "name_en": "S1 pedicle screw entry, R",
       "name_ja": "S1スクリュー刺入点(右)",
       "position": [
-        -20.56,
-        99.43,
-        -35.7
+        -28.46,
+        101.22,
+        -35.21
       ],
-      "method": "auto"
+      "method": "auto",
+      "meta": {
+        "clearance": 4.26
+      }
     },
     {
       "id": "S1_screw_tip_R",
@@ -6058,9 +6196,36 @@
       "name_en": "S1 pedicle screw tip, R",
       "name_ja": "S1スクリュー先端(右)",
       "position": [
-        -4.75,
-        80.01,
-        -7.92
+        -1.1,
+        82.49,
+        -9.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "S2AI_entry_L",
+      "bone": "sacrum",
+      "name_en": "S2-alar-iliac screw entry, L",
+      "name_ja": "S2AIスクリュー刺入点(左)",
+      "position": [
+        26.27,
+        57.42,
+        -65.16
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.12
+      }
+    },
+    {
+      "id": "S2AI_tip_L",
+      "bone": "hip_L",
+      "name_en": "S2-alar-iliac screw tip, L",
+      "name_ja": "S2AIスクリュー先端(左)",
+      "position": [
+        84.57,
+        59.95,
+        -3.37
       ],
       "method": "auto"
     },
@@ -6070,11 +6235,14 @@
       "name_en": "S2-alar-iliac screw entry, R",
       "name_ja": "S2AIスクリュー刺入点(右)",
       "position": [
-        -22.63,
-        50.38,
-        -69.28
+        -23.43,
+        57.32,
+        -65.1
       ],
-      "method": "auto"
+      "method": "auto",
+      "meta": {
+        "clearance": 4.11
+      }
     },
     {
       "id": "S2AI_tip_R",
@@ -6082,9 +6250,36 @@
       "name_en": "S2-alar-iliac screw tip, R",
       "name_ja": "S2AIスクリュー先端(右)",
       "position": [
-        -82.31,
-        59.66,
-        -2.56
+        -82.95,
+        60.31,
+        -4.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliac_screw_entry_L",
+      "bone": "hip_L",
+      "name_en": "Iliac screw entry, L",
+      "name_ja": "腸骨スクリュー刺入点(左)",
+      "position": [
+        39.83,
+        96.75,
+        -74.31
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.77
+      }
+    },
+    {
+      "id": "iliac_screw_tip_L",
+      "bone": "hip_L",
+      "name_en": "Iliac screw tip, L",
+      "name_ja": "腸骨スクリュー先端(左)",
+      "position": [
+        84.75,
+        66.6,
+        -8.75
       ],
       "method": "auto"
     },
@@ -6094,11 +6289,14 @@
       "name_en": "Iliac screw entry, R",
       "name_ja": "腸骨スクリュー刺入点(右)",
       "position": [
-        -48.69,
-        85.09,
-        -71.79
+        -39.48,
+        96.13,
+        -73.31
       ],
-      "method": "auto"
+      "method": "auto",
+      "meta": {
+        "clearance": 4.79
+      }
     },
     {
       "id": "iliac_screw_tip_R",
@@ -6106,9 +6304,9 @@
       "name_en": "Iliac screw tip, R",
       "name_ja": "腸骨スクリュー先端(右)",
       "position": [
-        -94.85,
-        73.97,
-        -1.29
+        -85.44,
+        66.8,
+        -8.09
       ],
       "method": "auto"
     }
