@@ -1,4 +1,4 @@
-import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorKneeDislocation, anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -73,6 +73,17 @@ const EXTENSOR_FOCUS = ["quadriceps5_L", "patellar_tendon6_L", "lateral_epicondy
 const extensorTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: 28, forward: 6, tilt: 6 })], jointLigaments: [{ kind: "patellarTendon", side: "L", torn: true }] };
 const QUAD_FOCUS = [...EXTENSOR_FOCUS, "quadriceps2_L"];
 const quadTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: -4, forward: 1 })], jointLigaments: [{ kind: "quadricepsTendon", side: "L", torn: true }] };
+
+/** 膝関節の前方脱臼 (左)。外側から見る */
+const DISLOCATION_HIDDEN = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
+const DISLOCATION_FOCUS = ["popliteal_artery3_L", "popliteal_artery9_L", "patella_center_L", "tibial_tuberosity_L"];
+const FIXATOR_FOCUS = ["fixator_femur_pin1_L", "fixator_tibia_pin1_L", "popliteal_artery5_L", "lateral_epicondyle_L"];
+const FIXATOR_HEADING = 68;
+const kneeDislocated: SceneSpec = {
+  soft: none,
+  fractures: anteriorKneeDislocation("L", { forward: 34, up: 12, hyper: 6 }),
+  jointLigaments: [{ kind: "poplitealArtery", side: "L", torn: true }, { kind: "acl", side: "L", torn: true }, { kind: "pcl", side: "L", torn: true }],
+};
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -769,6 +780,95 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The thickness of the graft (two limbs of 3.6 mm), the width (7 mm) and depth (28 mm) of the tunnel, and the position and direction of the anchors", "Bone tunnels are also used at the patella; one example is shown", "This model has a straight knee, so fixation at 30° of flexion is not shown"],
+    },
+  },
+  {
+    id: "knee-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝関節脱臼 (左、前方)",
+    name_en: "Knee dislocation (left, anterior)",
+    summary: "前後の十字靱帯が切れ、脛骨が大腿骨の前へ外れる。膝のうしろの動脈 (膝窩動脈) が引き伸ばされ、その先へ血が流れなくなることがある。左膝を外側から見た図。",
+    points: [
+      "外傷全体の 0.02〜0.2% とまれだが、足を失うおそれのある緊急の外傷。最大で半分は病院に着く前に自然に戻るので、X 線で外れていなくても、靱帯が何本も切れていれば疑う",
+      "膝窩動脈は、膝の上 (内転筋腱裂孔) と下 (ヒラメ筋腱弓) で留められている。逃げ場がないので、骨がずれると引き伸ばされて傷つく",
+      "血管の損傷は平均 18% ほど。足の脈が触れても否定できない。足首と腕の血圧の比 (ABI) が 0.9 未満なら、すぐに造影 CT などで調べる",
+      "血の流れない時間が 6〜8 時間を超えると、切断の危険が大きく上がる",
+      "総腓骨神経の麻痺が 10〜40% に起こる。足首と足の指を反らせるかを確かめる",
+    ],
+    groups: GROUPS,
+    focus: DISLOCATION_FOCUS,
+    hidden: DISLOCATION_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "poplitealArtery", side: "L" }, { kind: "acl", side: "L" }, { kind: "pcl", side: "L" }] },
+    after: kneeDislocated,
+    beforeLabel: "正常",
+    afterLabel: "前方脱臼",
+    assumptions: ["脛骨が前と上へずれる量、過伸展の角度、膝蓋骨の動き", "膝窩動脈の太さと通り道、傷つく位置と細くなる程度", "側副靱帯・関節包・半月板・静脈・神経は描いていない (側副靱帯も切れることが多い)"],
+    en: {
+      name: "Knee dislocation (left, anterior)",
+      summary: "Both cruciate ligaments tear and the tibia comes out in front of the femur. The artery behind the knee (popliteal artery) is stretched and may stop carrying blood beyond that point. The left knee is seen from the outer side.",
+      points: [
+        "It is rare (0.02–0.2% of all trauma) but a limb-threatening emergency. Up to half reduce by themselves before reaching hospital, so it is suspected whenever several ligaments are torn, even if the X-ray looks in place",
+        "The popliteal artery is held above the knee (adductor hiatus) and below it (soleal arch). With no slack it is stretched and injured when the bones shift",
+        "The artery is injured in about 18% on average, and a palpable foot pulse does not rule it out. An ankle-to-arm pressure ratio (ABI) below 0.9 calls for urgent CT angiography",
+        "Beyond 6–8 hours without blood flow the risk of amputation rises markedly",
+        "The common peroneal nerve is affected in 10–40%. Check whether the ankle and toes can be raised",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["How far the tibia moves forward and up, the hyperextension angle, and the movement of the patella", "The thickness and course of the popliteal artery, where it is injured and how far it narrows", "The collateral ligaments, capsule, menisci, vein and nerves are not drawn (the collaterals are often torn too)"],
+    },
+  },
+  {
+    id: "knee-spanning-fixator",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝をまたぐ創外固定 (左)",
+    name_en: "Knee-spanning external fixator (left)",
+    summary: "外れた膝を戻し、大腿骨と脛骨に立てたピンを体の外の棒でつないで、膝を一時的に保つ。左膝を外側のやや前から見た図。",
+    points: [
+      "まず、足を引きながら脛骨を動かして整復する。整復したあとも、足の脈と ABI をくり返し確かめる",
+      "創外固定を使うのは、血管を修復するとき、開放性の損傷、骨折を伴うとき、装具では外れてしまうとき。それ以外は、膝を伸ばした装具で支える",
+      "ピンは関節から 10 cm ほど離し、あとの靱帯や骨の手術の傷と重ならないようにする",
+      "内側の皮膚がえくぼのようにへこむときは、大腿骨の内側顆が関節包に挟まっている。引いても戻らないので、切開して整復する",
+      "靱帯の再建は、腫れと血の流れが落ち着いてから行う。3 週以内の早い手術は、膝が固まりやすいという報告があり、時期は人ごとに決める",
+    ],
+    groups: GROUPS,
+    focus: FIXATOR_FOCUS,
+    hidden: DISLOCATION_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...kneeDislocated, heading: FIXATOR_HEADING },
+    after: {
+      soft: none,
+      heading: FIXATOR_HEADING,
+      fractures: anteriorKneeDislocation("L"),
+      jointLigaments: [{ kind: "poplitealArtery", side: "L" }, ...kneeDislocated.jointLigaments!.slice(1)],
+      implants: [{ kind: "kneeFixatorPins", side: "L" }, { kind: "kneeFixatorBars", side: "L" }],
+    },
+    steps: (_, after) => [{ ...after, implants: [] }, { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["足を引いて脛骨を戻し、足の血の流れを確かめる", "関節から離して、大腿骨と脛骨にピンを 2 本ずつ入れる", "ピンに棒を留め、膝をまたいでつなぐ"],
+    beforeLabel: "脱臼",
+    afterLabel: "固定後",
+    assumptions: ["ピンの太さ (5 mm)・高さ・向きと、棒の太さ・組み方", "整復で血の流れが戻ったものとして描いた。戻らなければ、すぐに血管の手術が要る", "膝は伸ばした位置で描いた (実際は軽く曲げて固定することが多い)", "皮膚と筋は描いていない"],
+    en: {
+      name: "Knee-spanning external fixator (left)",
+      summary: "The dislocated knee is reduced and held for the time being by pins in the femur and tibia joined by bars outside the body. The left knee is seen from the outer side, slightly in front.",
+      points: [
+        "The knee is first reduced by pulling the leg and guiding the tibia. Foot pulses and the ABI are checked again and again afterwards",
+        "A fixator is used when the artery is repaired, for open injuries, with fractures, or when a splint cannot hold the knee in place. Otherwise the knee is supported straight in a splint",
+        "The pins are kept about 10 cm from the joint, clear of the incisions for later ligament or bone surgery",
+        "A dimple in the skin on the inner side means that the medial femoral condyle is trapped in the capsule. Pulling will not reduce it, and it has to be opened",
+        "The ligaments are reconstructed once swelling and blood flow have settled. Surgery within 3 weeks is reported to cause more stiffness, and the timing is decided case by case",
+      ],
+      steps: ["Pull the leg to bring the tibia back, and check the blood flow to the foot", "Place two pins each in the femur and tibia, away from the joint", "Clamp bars to the pins and join them across the knee"],
+      beforeLabel: "Dislocated",
+      afterLabel: "Fixed",
+      assumptions: ["The thickness (5 mm), level and direction of the pins, and the size and layout of the bars", "Blood flow is drawn as restored by the reduction. If it does not return, the artery needs surgery at once", "The knee is drawn straight (in reality it is often held slightly bent)", "Skin and muscles are not drawn"],
     },
   },
   {

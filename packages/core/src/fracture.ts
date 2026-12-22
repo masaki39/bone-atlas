@@ -989,6 +989,17 @@ export function anteriorTibialTranslation(side: Side, forward: number): Fracture
   return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
 }
 
+/** 膝関節の前方脱臼: 下腿と膝蓋骨が大腿骨の前へ外れ、上へ引き寄せられる (forward・up: mm、hyper: 過伸展の角度) */
+export function anteriorKneeDislocation(side: Side, m: { forward?: number; up?: number; hyper?: number } = {}): FractureSpec[] {
+  const { forward = 0, up = 0, hyper = 0 } = m;
+  const move: FragmentSpec = { planes: [], pivot: [0, 0, 0], rotate: [-hyper, 0, 0], shift: [0, up, forward] };
+  return [
+    ...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })),
+    ...movedFoot(side, move),
+    { bone: `patella_${side}`, fragments: [{ planes: [], shift: [0, up * 0.4, forward * 0.45] }] },
+  ];
+}
+
 /** 内側側副靱帯の断裂で、外側の関節面を支点に膝の内側が開く (valgus: 外反の角度。度)。 */
 export function medialKneeOpening(side: Side, valgus: number): FractureSpec[] {
   const move: FragmentSpec = { planes: [], pivot: LATERAL_CONTACT, rotate: [0, 0, valgus] };

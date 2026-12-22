@@ -2551,6 +2551,237 @@
       }
     },
     {
+      "id": "popliteal_artery1_R",
+      "bone": "femur_R",
+      "name_en": "Popliteal artery, point 1",
+      "name_ja": "膝窩動脈の通り道 1",
+      "position": [
+        -58.33,
+        -302.31,
+        10.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery2_R",
+      "bone": "femur_R",
+      "name_en": "Popliteal artery, point 2",
+      "name_ja": "膝窩動脈の通り道 2",
+      "position": [
+        -56.33,
+        -342.31,
+        -8.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery3_R",
+      "bone": "femur_R",
+      "name_en": "Popliteal artery, point 3",
+      "name_ja": "膝窩動脈の通り道 3",
+      "position": [
+        -63.33,
+        -380.31,
+        -20.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery4_R",
+      "bone": "femur_R",
+      "name_en": "Popliteal artery, point 4",
+      "name_ja": "膝窩動脈の通り道 4",
+      "position": [
+        -72.33,
+        -412.31,
+        -36.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery5_R",
+      "bone": "femur_R",
+      "name_en": "Popliteal artery, point 5",
+      "name_ja": "膝窩動脈の通り道 5",
+      "position": [
+        -73.33,
+        -437.31,
+        -40.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.05
+      }
+    },
+    {
+      "id": "popliteal_artery6_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteal artery, point 6",
+      "name_ja": "膝窩動脈の通り道 6",
+      "position": [
+        -74.33,
+        -462.31,
+        -38.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.6
+      }
+    },
+    {
+      "id": "popliteal_artery7_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteal artery, point 7",
+      "name_ja": "膝窩動脈の通り道 7",
+      "position": [
+        -75.33,
+        -487.31,
+        -31.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 1.0
+      }
+    },
+    {
+      "id": "popliteal_artery8_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteal artery, point 8",
+      "name_ja": "膝窩動脈の通り道 8",
+      "position": [
+        -78.33,
+        -522.31,
+        -22.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 1.0
+      }
+    },
+    {
+      "id": "popliteal_artery9_R",
+      "bone": "tibia_R",
+      "name_en": "Popliteal artery, point 9",
+      "name_ja": "膝窩動脈の通り道 9",
+      "position": [
+        -80.33,
+        -567.31,
+        -18.0
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 1.0
+      }
+    },
+    {
+      "id": "fixator_femur_pin1_R",
+      "bone": "femur_R",
+      "name_en": "External fixator, femur pin 1, outer end",
+      "name_ja": "創外固定: 大腿骨のピン 1 の外の端",
+      "position": [
+        -139.38,
+        -262.31,
+        97.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_femur_pin1_tip_R",
+      "bone": "femur_R",
+      "name_en": "External fixator, femur pin 1, tip",
+      "name_ja": "創外固定: 大腿骨のピン 1 の先",
+      "position": [
+        -86.11,
+        -262.31,
+        4.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_femur_pin2_R",
+      "bone": "femur_R",
+      "name_en": "External fixator, femur pin 2, outer end",
+      "name_ja": "創外固定: 大腿骨のピン 2 の外の端",
+      "position": [
+        -132.23,
+        -322.31,
+        98.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_femur_pin2_tip_R",
+      "bone": "femur_R",
+      "name_en": "External fixator, femur pin 2, tip",
+      "name_ja": "創外固定: 大腿骨のピン 2 の先",
+      "position": [
+        -78.03,
+        -322.31,
+        3.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin1_R",
+      "bone": "tibia_R",
+      "name_en": "External fixator, tibia pin 1, outer end",
+      "name_ja": "創外固定: 脛骨のピン 1 の外の端",
+      "position": [
+        -55.75,
+        -622.31,
+        66.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "External fixator, tibia pin 1, tip",
+      "name_ja": "創外固定: 脛骨のピン 1 の先",
+      "position": [
+        -85.1,
+        -622.31,
+        -1.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin2_R",
+      "bone": "tibia_R",
+      "name_en": "External fixator, tibia pin 2, outer end",
+      "name_ja": "創外固定: 脛骨のピン 2 の外の端",
+      "position": [
+        -56.57,
+        -564.31,
+        70.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "External fixator, tibia pin 2, tip",
+      "name_ja": "創外固定: 脛骨のピン 2 の先",
+      "position": [
+        -87.19,
+        -564.31,
+        -0.18
+      ],
+      "method": "auto"
+    },
+    {
       "id": "meniscus_medial1_R",
       "bone": "tibia_R",
       "name_en": "Medial meniscus, outer edge 1",
@@ -15754,6 +15985,237 @@
       "meta": {
         "clearance": 5.03
       }
+    },
+    {
+      "id": "popliteal_artery1_L",
+      "bone": "femur_L",
+      "name_en": "Popliteal artery, point 1",
+      "name_ja": "膝窩動脈の通り道 1",
+      "position": [
+        58.14,
+        -299.88,
+        13.49
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery2_L",
+      "bone": "femur_L",
+      "name_en": "Popliteal artery, point 2",
+      "name_ja": "膝窩動脈の通り道 2",
+      "position": [
+        56.14,
+        -339.88,
+        -4.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery3_L",
+      "bone": "femur_L",
+      "name_en": "Popliteal artery, point 3",
+      "name_ja": "膝窩動脈の通り道 3",
+      "position": [
+        63.14,
+        -377.88,
+        -16.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery4_L",
+      "bone": "femur_L",
+      "name_en": "Popliteal artery, point 4",
+      "name_ja": "膝窩動脈の通り道 4",
+      "position": [
+        72.14,
+        -409.88,
+        -32.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.0
+      }
+    },
+    {
+      "id": "popliteal_artery5_L",
+      "bone": "femur_L",
+      "name_en": "Popliteal artery, point 5",
+      "name_ja": "膝窩動脈の通り道 5",
+      "position": [
+        73.14,
+        -434.88,
+        -36.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.05
+      }
+    },
+    {
+      "id": "popliteal_artery6_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteal artery, point 6",
+      "name_ja": "膝窩動脈の通り道 6",
+      "position": [
+        74.14,
+        -459.88,
+        -34.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 0.6
+      }
+    },
+    {
+      "id": "popliteal_artery7_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteal artery, point 7",
+      "name_ja": "膝窩動脈の通り道 7",
+      "position": [
+        75.14,
+        -484.88,
+        -27.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 1.0
+      }
+    },
+    {
+      "id": "popliteal_artery8_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteal artery, point 8",
+      "name_ja": "膝窩動脈の通り道 8",
+      "position": [
+        78.14,
+        -519.88,
+        -18.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 1.0
+      }
+    },
+    {
+      "id": "popliteal_artery9_L",
+      "bone": "tibia_L",
+      "name_en": "Popliteal artery, point 9",
+      "name_ja": "膝窩動脈の通り道 9",
+      "position": [
+        80.14,
+        -564.88,
+        -14.51
+      ],
+      "method": "auto",
+      "meta": {
+        "tibial": 1.0
+      }
+    },
+    {
+      "id": "fixator_femur_pin1_L",
+      "bone": "femur_L",
+      "name_en": "External fixator, femur pin 1, outer end",
+      "name_ja": "創外固定: 大腿骨のピン 1 の外の端",
+      "position": [
+        139.53,
+        -259.88,
+        97.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_femur_pin1_tip_L",
+      "bone": "femur_L",
+      "name_en": "External fixator, femur pin 1, tip",
+      "name_ja": "創外固定: 大腿骨のピン 1 の先",
+      "position": [
+        86.17,
+        -259.88,
+        4.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_femur_pin2_L",
+      "bone": "femur_L",
+      "name_en": "External fixator, femur pin 2, outer end",
+      "name_ja": "創外固定: 大腿骨のピン 2 の外の端",
+      "position": [
+        132.46,
+        -319.88,
+        98.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_femur_pin2_tip_L",
+      "bone": "femur_L",
+      "name_en": "External fixator, femur pin 2, tip",
+      "name_ja": "創外固定: 大腿骨のピン 2 の先",
+      "position": [
+        78.2,
+        -319.88,
+        3.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin1_L",
+      "bone": "tibia_L",
+      "name_en": "External fixator, tibia pin 1, outer end",
+      "name_ja": "創外固定: 脛骨のピン 1 の外の端",
+      "position": [
+        55.53,
+        -619.88,
+        66.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "External fixator, tibia pin 1, tip",
+      "name_ja": "創外固定: 脛骨のピン 1 の先",
+      "position": [
+        84.93,
+        -619.88,
+        -1.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin2_L",
+      "bone": "tibia_L",
+      "name_en": "External fixator, tibia pin 2, outer end",
+      "name_ja": "創外固定: 脛骨のピン 2 の外の端",
+      "position": [
+        56.36,
+        -561.88,
+        70.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fixator_tibia_pin2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "External fixator, tibia pin 2, tip",
+      "name_ja": "創外固定: 脛骨のピン 2 の先",
+      "position": [
+        87.02,
+        -561.88,
+        -0.14
+      ],
+      "method": "auto"
     },
     {
       "id": "meniscus_medial1_L",

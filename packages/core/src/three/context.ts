@@ -68,6 +68,9 @@ export const MATERIALS = {
   tendon: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.6 }),
   ligament: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.65 }),
   pulley: () => new THREE.MeshStandardMaterial({ color: 0xe8dcc0, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }),
+  artery: () => new THREE.MeshStandardMaterial({ color: 0xd0332f, roughness: 0.45 }),
+  /** 血の流れない動脈 */
+  stillArtery: () => new THREE.MeshStandardMaterial({ color: 0x5d4a5c, roughness: 0.6 }),
   synovium: () => new THREE.MeshStandardMaterial({ color: 0xe7a8a4, roughness: 0.5 }),
   nerve: () => new THREE.MeshStandardMaterial({ color: 0xf2cf5b, roughness: 0.55 }),
   pressedNerve: () => new THREE.MeshStandardMaterial({ color: 0xff7a00, roughness: 0.5, emissive: 0x4a2200, emissiveIntensity: 0.5 }),
@@ -81,6 +84,8 @@ export const MATERIALS = {
   polyethylene: () => new THREE.MeshStandardMaterial({ color: 0xe9e4d3, roughness: 0.5 }),
   /** 膝のインサート。骨と隣り合うので、見分けられるように青みを付ける */
   insert: () => new THREE.MeshStandardMaterial({ color: 0x9fc6d8, roughness: 0.5 }),
+  /** 創外固定の炭素繊維の棒。暗い背景に沈まない明るさにする */
+  carbon: () => new THREE.MeshStandardMaterial({ color: 0x5b6672, roughness: 0.45, metalness: 0.2 }),
   cement: () => new THREE.MeshStandardMaterial({ color: 0xf2f6fa, roughness: 0.85 }),
   resected: () => new THREE.MeshStandardMaterial({ color: 0xff4d4f, roughness: 0.6, emissive: 0x801a1c, transparent: true, opacity: 0.36, depthWrite: false }),
   tube: () => new THREE.MeshStandardMaterial({ color: 0xb8c4d0, metalness: 0.7, roughness: 0.35, transparent: true, opacity: 0.55 }),
