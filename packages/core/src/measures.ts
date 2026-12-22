@@ -1,7 +1,7 @@
 import type { Locale } from "./i18n";
-import { below, endplateKey, VERTEBRAE } from "./anatomy";
+import { below, endplateKey, toLocal, VERTEBRAE, type Axes } from "./anatomy";
 import type { PointLookup, Side, Vec3 } from "./types";
-import { angleBetween, coronalAngle, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
+import { angleBetween, coronalAngle, cross, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
 
 /*
  * 角度はすべて atlas 座標系 (+X 左, +Y 上, +Z 前) の矢状面 / 冠状面へ射影して求める。
@@ -369,6 +369,27 @@ export function weightBearingRatio(get: PointLookup, side: Side): number {
   return (100 * (weightBearingPoint(get, side)[0] - m[0])) / (l[0] - m[0]);
 }
 
+/** 前腕の局所座標系 (l: 外側, u: 近位, a: 掌側)。橈骨の骨幹で決めるので、遠位端の骨折では動かない。 */
+export function forearmAxes(get: PointLookup, side: Side): Axes {
+  const [prox, origin, lateral] = ["prox", "dist", "lateral"].map((x) => get(`radial_shaft_${x}_${side}`));
+  const up = normalize(sub(prox, origin));
+  const w = sub(lateral, origin);
+  const left = normalize(sub(w, scale(up, dot(w, up))));
+  return { origin, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
+}
+
+/** 橈骨遠位の関節面の向きと、尺骨との長さの差。inclination: 尺側への傾き、tilt: 掌側への傾き (度。背側に傾くと負)、variance: 尺骨が長いと正 (mm)。 */
+export function distalRadius(get: PointLookup, side: Side): { inclination: number; tilt: number; variance: number } {
+  const f = forearmAxes(get, side);
+  const p = (id: string) => toLocal(f, get(`${id}_${side}`));
+  const [styloid, corner, volar, dorsal, ulna] = ["radial_styloid", "radial_ulnar_corner", "radial_volar_rim", "radial_dorsal_rim", "ulnar_head"].map(p);
+  return {
+    inclination: Math.atan2(corner[1] - styloid[1], styloid[0] - corner[0]) * RAD,
+    tilt: Math.atan2(volar[1] - dorsal[1], volar[2] - dorsal[2]) * RAD,
+    variance: corner[1] - ulna[1],
+  };
+}
+
 /** LCE 角: 骨頭の中心から、左右の骨頭を結ぶ線に垂直に上げた線と、寛骨臼の外側縁へ引いた線の角度 (度。前額面)。 */
 export function lateralCenterEdge(get: PointLookup, side: Side): number {
   const [c, e, r, l] = [get(`femoral_head_center_${side}`), get(`acetabular_edge_${side}`), get("femoral_head_center_R"), get("femoral_head_center_L")];
@@ -415,6 +436,16 @@ const legAxis = (side: Side): MeasureDef[] => [
   },
 ];
 
+const WRIST = ["radial_shaft_prox", "radial_shaft_dist", "radial_shaft_lateral", "radial_styloid", "radial_ulnar_corner", "radial_volar_rim", "radial_dorsal_rim", "ulnar_head"];
+const wrist = (side: Side): MeasureDef[] => {
+  const base = { requires: WRIST.map((x) => `${x}_${side}`), source: "Ghafoor H, et al. J Wrist Surg 2022" };
+  return [
+    { ...base, id: `RI-${side}`, abbr: "Radial inclination", abbr_ja: "橈骨の尺側傾斜", name_ja: `橈骨遠位関節面の尺側への傾き (${legSide(side).ja})`, name_en: `Radial inclination of the distal radius (${legSide(side).en})`, unit: "°", compute: (g) => distalRadius(g, side).inclination, normal: "22 ± 3°" },
+    { ...base, id: `VT-${side}`, abbr: "Volar tilt", abbr_ja: "掌側傾斜", name_ja: `橈骨遠位関節面の掌側への傾き (${legSide(side).ja}。背側に傾くと負)`, name_en: `Volar tilt of the distal radius (${legSide(side).en}; negative: dorsal)`, unit: "°", compute: (g) => distalRadius(g, side).tilt, normal: "11 ± 5°" },
+    { ...base, id: `UV-${side}`, abbr: "Ulnar variance", abbr_ja: "尺骨の長さの差", name_ja: `尺骨頭と橈骨の長さの差 (${legSide(side).ja}。尺骨が長いと正)`, name_en: `Ulnar variance (${legSide(side).en}; positive: ulna longer)`, unit: "mm", compute: (g) => distalRadius(g, side).variance, normal: "0.7 ± 1.5 mm" },
+  ];
+};
+
 export const MEASURES: MeasureDef[] = [
   { id: "LLD", abbr: "Leg shortening (left)", abbr_ja: "左の短縮", name_ja: "大腿骨の高さの左右差 (外側上顆。左が短いと正)", name_en: "Side difference in the height of the lateral epicondyles (positive: left shorter)", unit: "mm", requires: ["lateral_epicondyle_L", "lateral_epicondyle_R"], compute: (g) => g("lateral_epicondyle_L")[1] - g("lateral_epicondyle_R")[1] },
   neckShaft("L"),
@@ -424,6 +455,8 @@ export const MEASURES: MeasureDef[] = [
     requires: [...HIPS, `acetabular_edge_${side}`],
     compute: (g) => lateralCenterEdge(g, side), normal: "25–40°", source: "Zhang D, et al. BMC Musculoskelet Disord 2020",
   })),
+  ...wrist("L"),
+  ...wrist("R"),
   ...legAxis("L"),
   ...legAxis("R"),
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },

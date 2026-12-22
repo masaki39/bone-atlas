@@ -18,6 +18,7 @@
 - New scenario `cbt-plif`, with the screw technique `cbt` (cortical bone trajectory, L4 and L5).
 - Fractures outside the spine: `SceneSpec.fractures` splits a bone into fragments that move on their own (`fracture.ts`, femur only so far). New scenarios `intertrochanteric-fracture` and `intertrochanteric-nailing`, implants `femoralNail` / `femoralLag` / `femoralLock`, measures `NSA-L` / `NSA-R` and `tipApexDistance`. `frameScenes` also takes landmark IDs.
 - Scenarios are classified by `category` (now with `trauma`), `topic` and `region`. `groupScenarios()` groups them for a list; `TOPICS` and `TOPIC_NAME` hold the order and the names.
+- Bones of the forearm and hand (groups `forearm` and `hand`), and new scenarios `distal-radius-fracture` and `volar-plating`, with `distalRadiusFracture()`, the measures `RI-*`, `VT-*` and `UV-*`, the overlay `wristL`, the implants `volarPlate` and `volarPegs`, and the region `wrist`.
 - New scenarios `acetabular-dysplasia` and `periacetabular-osteotomy`, with `acetabularDysplasia()`, `turn` on a fracture spec (smooth rotation about the joint centre), the measures `LCE-L` / `LCE-R`, the overlay `centerEdgeL` and the implant `paoScrew`.
 - Bones of the foot (group `foot`; the phalanges of each toe are one model). Loading without `groups` now includes them.
 - New scenarios `ankle-fracture` and `ankle-fixation` (region `ankle`), with `ankleFracture()` and the implants `fibularPlate`, `fibularLag` and `malleolarScrew`. The foot now moves with tibial shaft fractures.

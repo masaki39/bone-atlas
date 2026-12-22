@@ -1,4 +1,4 @@
-import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, hipKneeAnkle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, hipKneeAnkle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
@@ -182,6 +182,36 @@ export function addLegAxisOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["leg-axis", "leg-plateau"]) viewer.removeOverlay(id);
     for (const id of ["WBL", "HKA"]) viewer.removeLabel(id);
+  };
+}
+
+/** 橈骨遠位の関節面の傾き。側面で掌側傾斜、正面で尺側傾斜が読める。破線は骨幹に直角の線。 */
+export function addWristOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`${x}_${side}`);
+  const line = (g: PointLookup, a: string, b: string, k: number) => extend(p(g, a), p(g, b), k, k);
+  viewer.addOverlay("wrist-tilt", (g) => line(g, "radial_dorsal_rim", "radial_volar_rim", 14), { color: 0xffa940 });
+  viewer.addOverlay("wrist-tilt-ref", (g) => {
+    const [o, a] = [p(g, "radial_dorsal_rim"), forearmAxes(g, side).ant];
+    return [sub(o, scale(a, 14)), add(o, scale(a, 30))];
+  }, { color: 0xffa940, dashed: true });
+  viewer.addOverlay("wrist-inclination", (g) => line(g, "radial_ulnar_corner", "radial_styloid", 10), { color: 0x40c4ff });
+  viewer.addOverlay("wrist-inclination-ref", (g) => {
+    const [o, l] = [p(g, "radial_ulnar_corner"), forearmAxes(g, side).left];
+    return [sub(o, scale(l, 10)), add(o, scale(l, 38))];
+  }, { color: 0x40c4ff, dashed: true });
+  const at = (g: PointLookup, u: number): Vec3 => {
+    const f = forearmAxes(g, side);
+    return add(add(add(f.origin, scale(f.left, 30)), scale(f.up, u)), scale(f.ant, 34));
+  };
+  const ja = () => viewer.locale === "ja";
+  viewer.addLabel("VT", (g) => at(g, -22), (g) => {
+    const v = distalRadius(g, side).tilt;
+    return ja() ? `${v < 0 ? "背側" : "掌側"}傾斜 ${Math.abs(v).toFixed(0)}°` : `${v < 0 ? "Dorsal" : "Volar"} tilt ${Math.abs(v).toFixed(0)}°`;
+  }, undefined, (g) => p(g, "radial_volar_rim"));
+  viewer.addLabel("RI", (g) => at(g, -2), (g) => `${ja() ? "尺側傾斜" : "Radial inclination"} ${distalRadius(g, side).inclination.toFixed(0)}°`, undefined, (g) => p(g, "radial_styloid"));
+  return () => {
+    for (const id of ["wrist-tilt", "wrist-tilt-ref", "wrist-inclination", "wrist-inclination-ref"]) viewer.removeOverlay(id);
+    for (const id of ["VT", "RI"]) viewer.removeLabel(id);
   };
 }
 

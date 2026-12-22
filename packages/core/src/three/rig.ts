@@ -7,6 +7,9 @@ import { fracturedPoint } from "../fracture";
 import type { CutSpec, FractureSpec } from "../scene";
 import type { Vec3 } from "../types";
 
+/** 骨盤を傾けても動かさない骨 (四肢) */
+const LIMB_GROUPS = new Set(["femur", "leg", "foot", "forearm", "hand"]);
+
 /**
  * 骨格の階層。各椎骨は下位の骨に椎間関節 (回転中心 = 椎間板中心) でつながる。
  *
@@ -75,7 +78,7 @@ export class Rig {
   frameOf(bone: string): THREE.Object3D {
     if (this.inner.has(bone)) return this.inner.get(bone)!;
     const group = this.atlas.bones.get(bone)?.group;
-    return group === "femur" || group === "leg" || group === "foot" ? this.root : this.pelvis;
+    return group && LIMB_GROUPS.has(group) ? this.root : this.pelvis;
   }
 
   /** 骨切り線より上の部分を置くグループ。 */

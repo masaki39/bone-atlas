@@ -16,6 +16,32 @@ import { anchorWorld, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, t
 
 const v3 = (p: Vec3) => new THREE.Vector3(...p);
 
+/**
+ * プレートの帯: 断面 (幅は halfWidth の 2 倍、厚さ 1.8 mm) を line に沿って掃く。両端は丸める。
+ * across: 幅の向きを変える (既定は線と out に直角)
+ */
+function ribbon(line: THREE.Vector3[], out: THREE.Vector3, halfWidth: (p: THREE.Vector3) => number, across?: (p: THREE.Vector3, wide: THREE.Vector3) => THREE.Vector3): THREE.BufferGeometry {
+  const last = line.length - 1;
+  const round = 4.5;
+  const pos: number[] = [];
+  const index: number[] = [];
+  line.forEach((p, i) => {
+    const along = line[Math.min(last, i + 1)].clone().sub(line[Math.max(0, i - 1)]).normalize();
+    let wide = new THREE.Vector3().crossVectors(along, out).normalize();
+    if (across) wide = across(p, wide);
+    const normal = new THREE.Vector3().crossVectors(wide, along).normalize();
+    const end = Math.min(i, last - i) * p.distanceTo(line[i ? i - 1 : 1]);
+    const w = halfWidth(p) - (end < round ? Math.min(round - 1, round - Math.sqrt(round ** 2 - (round - end) ** 2)) : 0);
+    for (const [x, y] of [[-w, 0.3], [w, 0.3], [w, 2.1], [-w, 2.1]]) pos.push(...p.clone().addScaledVector(wide, x).addScaledVector(normal, y).toArray());
+    if (i) for (let j = 0; j < 4; j++) {
+      const [a, b] = [(i - 1) * 4 + j, (i - 1) * 4 + ((j + 1) % 4)];
+      index.push(a, b, a + 4, b, b + 4, a + 4);
+    }
+  });
+  index.push(0, 2, 1, 0, 3, 2, last * 4, last * 4 + 1, last * 4 + 2, last * 4, last * 4 + 2, last * 4 + 3);
+  return toCreasedNormals(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)).setIndex(index), 0.6);
+}
+
 /** 局所座標の向き → 骨の座標の向き */
 function localBasis(f: VertebraFrame) {
   return new THREE.Matrix4().makeBasis(v3(f.left), v3(f.up), v3(f.ant));
@@ -238,6 +264,8 @@ export class Implants {
       case "fibularPlate":
       case "fibularLag":
       case "malleolarScrew":
+      case "volarPlate":
+      case "volarPegs":
       case "tibialPlate":
       case "tibialKeel":
       case "tibialNail":
@@ -344,6 +372,10 @@ export class Implants {
         return this.addLimbScrew(ctx, `fibula_${spec.side}`, "fibular_lag", spec.side, 3.5, `fibular_lag_entry_${spec.side}`);
       case "malleolarScrew":
         return this.addLimbScrew(ctx, `tibia_${spec.side}`, `medial_malleolar_screw${spec.index}`, spec.side, 4, `medial_malleolar_screw${spec.index}_tip_${spec.side}`);
+      case "volarPlate":
+        return this.addVolarPlate(ctx, spec.side);
+      case "volarPegs":
+        return this.addVolarPegs(ctx, spec.side);
       case "tibialPlate":
         return this.addTibialPlate(ctx, spec.side);
       case "siImplant":
@@ -625,28 +657,10 @@ export class Implants {
     const n = holes.length - 1;
     const extend = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(a.clone().sub(b).setLength(6));
     const line = new THREE.CatmullRomCurve3([extend(holes[0], holes[1]), ...holes, extend(holes[n], holes[n - 1])]).getSpacedPoints(48);
-    const last = line.length - 1;
-    // 断面 (幅 9 mm、厚さ 1.8 mm) を線に沿って掃く。両端は丸める
-    const pos: number[] = [];
-    const index: number[] = [];
-    line.forEach((p, i) => {
-      const along = line[Math.min(last, i + 1)].clone().sub(line[Math.max(0, i - 1)]).normalize();
-      const wide = new THREE.Vector3().crossVectors(along, out).normalize();
-      const normal = new THREE.Vector3().crossVectors(wide, along).normalize();
-      const end = Math.min(i, last - i) * (p.distanceTo(line[i ? i - 1 : 1]));
-      const w = end < 4.5 ? Math.max(1, Math.sqrt(4.5 ** 2 - (4.5 - end) ** 2)) : 4.5;
-      for (const [x, y] of [[-w, 0.3], [w, 0.3], [w, 2.1], [-w, 2.1]]) pos.push(...p.clone().addScaledVector(wide, x).addScaledVector(normal, y).toArray());
-      if (i) for (let j = 0; j < 4; j++) {
-        const [a, b] = [(i - 1) * 4 + j, (i - 1) * 4 + ((j + 1) % 4)];
-        index.push(a, b, a + 4, b, b + 4, a + 4);
-      }
-    });
-    index.push(0, 2, 1, 0, 3, 2, last * 4, last * 4 + 1, last * 4 + 2, last * 4, last * 4 + 2, last * 4 + 3);
-    const g = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)).setIndex(index);
     const plate = new THREE.Group();
     plate.name = `fibular-plate-${side}`;
     plate.userData.axis = out.clone();
-    plate.add(new THREE.Mesh(toCreasedNormals(g, 0.6), this.materials.plate));
+    plate.add(new THREE.Mesh(ribbon(line, out, () => 4.5), this.materials.plate));
     holes.forEach((h, i) => {
       if (i === 3 || i === 4) return;
       plate.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tips[i], 1.5, this.materials.ti));
@@ -680,6 +694,41 @@ export class Implants {
   }
 
   /** 骨切り部をまたぐ内側のプレート。骨片の動きに合わせて両端が動く */
+  private addVolarPlate(ctx: SceneContext, side: Side): void {
+    const at = (id: string) => v3(ctx.local(`${id}_${side}`));
+    if (!["volar_plate5", "volar_plate3_tip", "volar_peg4"].every((id) => ctx.atlas.landmarks.has(`${id}_${side}`))) return;
+    const p = [1, 2, 3, 4, 5].map((i) => at(`volar_plate${i}`));
+    const out = p[0].clone().sub(at("volar_plate1_tip")).normalize();
+    const line = new THREE.CatmullRomCurve3([p[0].clone().add(p[0].clone().sub(p[1]).setLength(6)), ...p, p[4].clone().add(p[4].clone().sub(p[3]).setLength(3))]).getSpacedPoints(56);
+    // 遠位で T 字に広がり、骨の面の傾きに合わせてねじれる
+    const across = at("volar_peg4").sub(at("volar_peg1")).normalize();
+    const head = (q: THREE.Vector3) => THREE.MathUtils.smoothstep(q.distanceTo(p[0]), p[0].distanceTo(p[3]) - 9, p[0].distanceTo(p[3]) + 6);
+    const g = new THREE.Group();
+    g.name = `volar-plate-${side}`;
+    g.userData.axis = out.clone();
+    g.add(new THREE.Mesh(ribbon(line, out, (q) => 4.5 + 7.5 * head(q), (q, wide) => wide.lerp(across.clone().multiplyScalar(Math.sign(across.dot(wide))), head(q)).normalize()), this.materials.plate));
+    [1, 2, 3].forEach((i) => {
+      const [h, tip] = [p[i - 1], at(`volar_plate${i}_tip`)];
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tip, 1.35, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), h.clone().addScaledVector(out, 2.8), 2.3, this.materials.ti));
+    });
+    this.attach(ctx, `radius_${side}`, ctx.local(`volar_plate1_${side}`), g);
+  }
+
+  private addVolarPegs(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`volar_peg4_tip_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `volar-pegs-${side}`;
+    for (const i of [1, 2, 3, 4]) {
+      const [h, tip] = [v3(ctx.local(`volar_peg${i}_${side}`)), v3(ctx.local(`volar_peg${i}_tip_${side}`))];
+      const out = h.clone().sub(tip).normalize();
+      g.userData.axis ??= out;
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tip, 1.1, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), 1.9, this.materials.ti));
+    }
+    this.attach(ctx, `radius_${side}`, ctx.local(`volar_peg1_${side}`), g);
+  }
+
   private addTibialPlate(ctx: SceneContext, side: Side): void {
     const ids = [1, 2, 3, 4].map((i) => `tibial_plate${i}_${side}`);
     if (!ids.every((id) => ctx.atlas.landmarks.has(id)) || !ctx.atlas.landmarks.has(`knee_center_${side}`)) return;

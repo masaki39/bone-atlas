@@ -74,6 +74,31 @@ _FOOT = [
     ("toe5", "FJ3324 FJ3305 FJ3195", "FJ3315 FJ3298 FJ3185", "FMA24493", "FMA24493", "little toe phalanges", "第5趾の趾節骨"),
 ]
 
+# 前腕と手: id, FJ (右, 左), FMA (右, 左), 名前, グループ。指は節骨をまとめて 1 つにする
+_ARM = [
+    ("radius", "FJ3349", "FJ3277", "FMA23464", "FMA23465", "radius", "橈骨", "forearm"),
+    ("ulna", "FJ3391", "FJ3286", "FMA23467", "FMA23468", "ulna", "尺骨", "forearm"),
+    ("scaphoid", "FJ3383", "FJ3278", "FMA24435", "FMA24436", "scaphoid", "手の舟状骨", "hand"),
+    ("lunate", "FJ3374", "FJ3268", "FMA24437", "FMA24438", "lunate", "月状骨", "hand"),
+    ("triquetrum", "FJ3390", "FJ3285", "FMA24439", "FMA24440", "triquetrum", "三角骨", "hand"),
+    ("pisiform", "FJ3382", "FJ3276", "FMA24441", "FMA24442", "pisiform", "豆状骨", "hand"),
+    ("trapezium", "FJ3388", "FJ3283", "FMA24443", "FMA24444", "trapezium", "大菱形骨", "hand"),
+    ("trapezoid", "FJ3389", "FJ3284", "FMA23725", "FMA24445", "trapezoid", "小菱形骨", "hand"),
+    ("capitate", "FJ3361", "FJ3257", "FMA24446", "FMA24447", "capitate", "有頭骨", "hand"),
+    ("hamate", "FJ3367", "FJ3261", "FMA24448", "FMA24449", "hamate", "有鈎骨", "hand"),
+    ("metacarpal1", "FJ3350", "FJ3240", "FMA24464", "FMA24465", "first metacarpal", "第1中手骨", "hand"),
+    ("metacarpal2", "FJ3352", "FJ3243", "FMA24466", "FMA24467", "second metacarpal", "第2中手骨", "hand"),
+    ("metacarpal3", "FJ3354", "FJ3246", "FMA24468", "FMA24469", "third metacarpal", "第3中手骨", "hand"),
+    ("metacarpal4", "FJ3356", "FJ3249", "FMA24470", "FMA24471", "fourth metacarpal", "第4中手骨", "hand"),
+    ("metacarpal5", "FJ3358", "FJ3252", "FMA24472", "FMA24473", "fifth metacarpal", "第5中手骨", "hand"),
+    # FMA は基節骨のもの
+    ("finger1", "FJ3327 FJ3198", "FJ3318 FJ3188", "FMA24450", "FMA65470", "thumb phalanges", "母指の指節骨", "hand"),
+    ("finger2", "FJ3322 FJ3303 FJ3193", "FJ3313 FJ3296 FJ3183", "FMA24451", "FMA71915", "index finger phalanges", "示指の指節骨", "hand"),
+    ("finger3", "FJ3325 FJ3306 FJ3196", "FJ3316 FJ3299 FJ3186", "FMA24452", "FMA71908", "middle finger phalanges", "中指の指節骨", "hand"),
+    ("finger4", "FJ3326 FJ3292 FJ3197", "FJ3317 FJ3291 FJ3187", "FMA24453", "FMA71916", "ring finger phalanges", "環指の指節骨", "hand"),
+    ("finger5", "FJ3323 FJ3304 FJ3194", "FJ3314 FJ3297 FJ3184", "FMA24454", "FMA66791", "little finger phalanges", "小指の指節骨", "hand"),
+]
+
 BONES: list[Bone] = [
     Bone("hip_R", "FJ3152", "FMA16586", "Right hip bone", "寛骨(右)", "pelvis", "R"),
     Bone("hip_L", "FJ3288", "FMA16587", "Left hip bone", "寛骨(左)", "pelvis", "L"),
@@ -91,6 +116,11 @@ BONES: list[Bone] = [
         for i, fr, fl, mr, ml, en, ja in _FOOT
         for s, fj, fma, name, kanji in (("R", fr, mr, "Right", "右"), ("L", fl, ml, "Left", "左"))
     ],
+    *[
+        Bone(f"{i}_{s}", fj, fma, f"{name} {en}", f"{ja}({kanji})", group, s)
+        for i, fr, fl, mr, ml, en, ja, group in _ARM
+        for s, fj, fma, name, kanji in (("R", fr, mr, "Right", "右"), ("L", fl, ml, "Left", "左"))
+    ],
     *[Bone(v, fj, fma, en, ja, _vertebra_group(v)) for v, fj, fma, en, ja in _VERTEBRAE],
 ]
 
@@ -101,6 +131,8 @@ GROUPS = {
     "femur": ("Femur", "大腿骨"),
     "leg": ("Knee and leg", "膝・下腿"),
     "foot": ("Foot", "足"),
+    "forearm": ("Forearm", "前腕"),
+    "hand": ("Hand", "手"),
     "lumbar": ("Lumbar spine", "腰椎"),
     "thoracic": ("Thoracic spine", "胸椎"),
     "cervical": ("Cervical spine", "頸椎"),
