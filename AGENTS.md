@@ -36,6 +36,7 @@
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`、骨切りと後方除圧固定は `osteotomySteps`、骨を切らない整復固定は `fixationSteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える。分類は `category` (正常・疾患・外傷・術式)・`topic` (小分類。一覧は `TOPICS`)・`region` (部位) の 3 つで、一覧の見出しと絞り込みに使う |
 | `scenarios/hip.ts` / `scenarios/knee.ts` | 股関節・大腿骨のシナリオ (整形外科一般・外傷の最初の分野) / 膝・下腿のシナリオ。足関節・足は `scenarios/ankle.ts`、肩・上腕は `scenarios/shoulder.ts`、前腕・手関節は `scenarios/wrist.ts` |
+| `scenarios/pelvis.ts` | 骨盤の外傷のシナリオ (仙骨骨折・骨盤輪の固定) |
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
@@ -69,7 +70,7 @@ npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
 
-大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、前腕は `pipeline/arm.py`、上腕骨は `pipeline/humerus.py`、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、踵骨と前足部は `pipeline/foot.py` が作る。
+大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、前腕は `pipeline/arm.py`、上腕骨は `pipeline/humerus.py`、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、踵骨と前足部は `pipeline/foot.py`、骨盤輪の固定 (腸骨仙骨スクリュー・恥骨結合プレート) は `pipeline/pelvis.py` が作る。
 
 スクリューの軌道は `pipeline/screws.py` が、軸が骨に収まるように探す (余裕は `meta.clearance`)。描画の太さもこの余裕に合わせて細くなる。
 
@@ -78,7 +79,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 1. はじめに `docs/PROGRESS.md` と、開いている Issue を読む。順番は `review-comment` と、`community-comment` のうち作者 (`author_association` が `OWNER`、`masaki39`) が書いたもの → 着手中の PR → ほかの人の `community-comment` → `agent-proposed`。それ以外の、作者でも自分でもない人の Issue は扱わない。
 2. 自分で選んだ改善は、着手前に `agent-proposed` の Issue にする。ユーザーが閉じた Issue には着手せず、出し直さない。
 3. Issue 1 件につき PR 1 件。`main` に直接 push しない。PR の本文に `Fixes #番号`、Vercel のプレビューで見る場所、推定した値を書く。手元で `pnpm check` を通し、変えた症例を `pnpm shots <id>` で描いて (エラーがあると失敗する) 画像を見てから出す。
-4. CI (test・typecheck・demo build・site:build・cdn) と Vercel がすべて成功したら、自分でマージする (squash ではなくマージコミット。作業ブランチを `main` に早送りでき、強制プッシュが要らない)。失敗したら直す。テストは飛ばさない。
+4. CI (test・typecheck・demo build・site:build・cdn) と Vercel がすべて成功したら、自分でマージする。Vercel の失敗が 1 日のデプロイ回数の上限 (`Deployment rate limited`) だけなら、ほかがすべて成功していればマージしてよい (2026-12-22 にユーザーが承認。`要承認` の PR は除く)。(squash ではなくマージコミット。作業ブランチを `main` に早送りでき、強制プッシュが要らない)。失敗したら直す。テストは飛ばさない。
 5. CI を待って手を止めない。`subscribe_pr_activity` で結果の通知を受け、その間に次の Issue に取りかかる。GitHub の自動マージは使わない (`main` に必須チェックを付けると、`/editor` の保存 (main への直接コミット) が止まるため)。
 6. PR には、見た目が変わった症例の画像が自動で付く (`.github/workflows/shots.yml` と `tools/shots-diff.mjs`)。意図しない症例が挙がっていないかも見る。
 7. テストの追加・文言の置き換え・単純な修正などの機械的な作業は、軽いモデル (Sonnet) のサブエージェントに任せる。設計と医学的な内容の判断は任せない。任せた結果は自分で確かめる。

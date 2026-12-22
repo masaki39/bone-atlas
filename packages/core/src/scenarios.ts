@@ -12,6 +12,7 @@ import { ANKLE_SCENARIOS } from "./scenarios/ankle";
 import { SHOULDER_SCENARIOS } from "./scenarios/shoulder";
 import { WRIST_SCENARIOS } from "./scenarios/wrist";
 import { KNEE_SCENARIOS } from "./scenarios/knee";
+import { PELVIS_SCENARIOS } from "./scenarios/pelvis";
 import { PEDICLE_SCREW_SCENARIOS } from "./scenarios/pedicleScrew";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
 import { UPPER_CERVICAL } from "./scenarios/upperCervical";
@@ -1434,7 +1435,7 @@ const DEFS: ScenarioDef[] = [
   ...ROOT_SCENARIOS,
   ...EPIDURAL_SCENARIOS,
   ...PEDICLE_SCREW_SCENARIOS,
-  ...HIP_SCENARIOS,
+  ...PELVIS_SCENARIOS, ...HIP_SCENARIOS,
   ...KNEE_SCENARIOS, ...ANKLE_SCENARIOS, ...SHOULDER_SCENARIOS, ...WRIST_SCENARIOS,
   ...UPPER_CERVICAL,
 ];
