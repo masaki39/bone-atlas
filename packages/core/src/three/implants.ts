@@ -233,6 +233,7 @@ export class Implants {
       case "femoralShaftLock":
       case "femoralLag":
       case "femoralLock":
+      case "tibialPlate":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
         break;
       case "cage":
@@ -321,6 +322,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lag", 10.5);
       case "femoralLock":
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
+      case "tibialPlate":
+        return this.addTibialPlate(ctx, spec.side);
       case "siImplant":
         return this.addSiImplants(ctx, spec.side);
       case "cement":
@@ -590,6 +593,36 @@ export class Implants {
   }
 
   /** 髄内釘に通すスクリュー (骨頭へのラグスクリューか、遠位の横止め)。 */
+  /** 骨切り部をまたぐ内側のプレート。骨片の動きに合わせて両端が動く */
+  private addTibialPlate(ctx: SceneContext, side: Side): void {
+    const ids = [1, 2, 3, 4].map((i) => `tibial_plate${i}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id)) || !ctx.atlas.landmarks.has(`knee_center_${side}`)) return;
+    const bone = `tibia_${side}`;
+    const p = ids.map((id) => ctx.local(id));
+    const out = new THREE.Vector3(side === "L" ? -0.94 : 0.94, 0, 0.34).normalize();
+    const strut = new Strut({ a: { bone, p: p[0] }, b: { bone, p: p[3] }, normal: out.toArray(), width: 15, thickness: 3.5, offset: 2, radius: 5, material: this.materials.plate });
+    strut.mesh.name = `tibial-plate-${side}`;
+    this.struts.push(strut);
+    this.addHeld(strut.mesh);
+    // 近位は関節面に平行に長く、遠位は短く (反対側の皮質まで)
+    const side1 = new THREE.Vector3(out.z, 0, -out.x);
+    // 開いたあとのプレートの上に頭が並ぶよう、いまの位置で決めてから骨片の座標に戻す
+    const [top, bottom] = [p[0], p[3]].map((q) => anchorWorld(ctx, { bone, p: q }));
+    const line = bottom.sub(top);
+    p.forEach((q, i) => {
+      const seg = ctx.segmentFor(bone, q);
+      seg.updateWorldMatrix(true, false);
+      const back = seg.matrixWorld.clone().invert().multiply(ctx.root.matrixWorld);
+      const head = top.clone().addScaledVector(line, [0, 0.13, 0.75, 1][i]).addScaledVector(out, 2);
+      for (const s of i < 1 ? [-5, 5] : [0]) {
+        const a = head.clone().addScaledVector(side1, s);
+        const m = cylinderBetween(a, a.clone().addScaledVector(out, i < 2 ? -46 : -22), 2, this.materials.ti);
+        m.applyMatrix4(back);
+        m.userData.axis = out.clone();
+        this.attach(ctx, bone, q, m);
+      }
+    });
+  }
   /** 髄腔の弯曲に沿う長い髄内釘 (近位は太く、骨幹部は 10 mm) */
   private addFemoralShaftNail(ctx: SceneContext, side: Side): void {
     const ids = ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${side}`);

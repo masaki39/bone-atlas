@@ -58,6 +58,12 @@ BONES: list[Bone] = [
     Bone("sacrum", "FJ3393", "FMA16202", "Sacrum", "仙骨", "pelvis"),
     Bone("femur_R", "FJ3365", "FMA24474", "Right femur", "大腿骨(右)", "femur", "R"),
     Bone("femur_L", "FJ3259", "FMA24475", "Left femur", "大腿骨(左)", "femur", "L"),
+    Bone("tibia_R", "FJ3387", "FMA24477", "Right tibia", "脛骨(右)", "leg", "R"),
+    Bone("tibia_L", "FJ3282", "FMA24478", "Left tibia", "脛骨(左)", "leg", "L"),
+    Bone("fibula_R", "FJ3366", "FMA24480", "Right fibula", "腓骨(右)", "leg", "R"),
+    Bone("fibula_L", "FJ3260", "FMA24481", "Left fibula", "腓骨(左)", "leg", "L"),
+    Bone("patella_R", "FJ3381", "FMA24486", "Right patella", "膝蓋骨(右)", "leg", "R"),
+    Bone("patella_L", "FJ3275", "FMA24487", "Left patella", "膝蓋骨(左)", "leg", "L"),
     *[Bone(v, fj, fma, en, ja, _vertebra_group(v)) for v, fj, fma, en, ja in _VERTEBRAE],
 ]
 
@@ -66,6 +72,7 @@ BONE_BY_ID = {b.id: b for b in BONES}
 GROUPS = {
     "pelvis": ("Pelvis", "骨盤"),
     "femur": ("Femur", "大腿骨"),
+    "leg": ("Knee and leg", "膝・下腿"),
     "lumbar": ("Lumbar spine", "腰椎"),
     "thoracic": ("Thoracic spine", "胸椎"),
     "cervical": ("Cervical spine", "頸椎"),

@@ -20,6 +20,11 @@
       "name_ja": "大腿骨"
     },
     {
+      "id": "leg",
+      "name_en": "Knee and leg",
+      "name_ja": "膝・下腿"
+    },
+    {
       "id": "lumbar",
       "name_en": "Lumbar spine",
       "name_ja": "腰椎"
@@ -85,6 +90,66 @@
       "fma": "FMA24475",
       "file": "models/femur_L.glb",
       "vertices": 1623
+    },
+    {
+      "id": "tibia_R",
+      "name_en": "Right tibia",
+      "name_ja": "脛骨(右)",
+      "group": "leg",
+      "side": "R",
+      "fma": "FMA24477",
+      "file": "models/tibia_R.glb",
+      "vertices": 857
+    },
+    {
+      "id": "tibia_L",
+      "name_en": "Left tibia",
+      "name_ja": "脛骨(左)",
+      "group": "leg",
+      "side": "L",
+      "fma": "FMA24478",
+      "file": "models/tibia_L.glb",
+      "vertices": 880
+    },
+    {
+      "id": "fibula_R",
+      "name_en": "Right fibula",
+      "name_ja": "腓骨(右)",
+      "group": "leg",
+      "side": "R",
+      "fma": "FMA24480",
+      "file": "models/fibula_R.glb",
+      "vertices": 593
+    },
+    {
+      "id": "fibula_L",
+      "name_en": "Left fibula",
+      "name_ja": "腓骨(左)",
+      "group": "leg",
+      "side": "L",
+      "fma": "FMA24481",
+      "file": "models/fibula_L.glb",
+      "vertices": 577
+    },
+    {
+      "id": "patella_R",
+      "name_en": "Right patella",
+      "name_ja": "膝蓋骨(右)",
+      "group": "leg",
+      "side": "R",
+      "fma": "FMA24486",
+      "file": "models/patella_R.glb",
+      "vertices": 178
+    },
+    {
+      "id": "patella_L",
+      "name_en": "Left patella",
+      "name_ja": "膝蓋骨(左)",
+      "group": "leg",
+      "side": "L",
+      "fma": "FMA24487",
+      "file": "models/patella_L.glb",
+      "vertices": 180
     },
     {
       "id": "C1",
@@ -758,6 +823,150 @@
       "method": "auto"
     },
     {
+      "id": "tibial_plateau_medial_R",
+      "bone": "tibia_R",
+      "name_en": "Medial edge of tibial plateau",
+      "name_ja": "脛骨関節面の内側縁",
+      "position": [
+        -35.32,
+        -451.77,
+        -1.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plateau_lateral_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral edge of tibial plateau",
+      "name_ja": "脛骨関節面の外側縁",
+      "position": [
+        -109.34,
+        -452.86,
+        -2.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "knee_center_R",
+      "bone": "tibia_R",
+      "name_en": "Center of the knee (tibial plateau)",
+      "name_ja": "膝の中心 (脛骨関節面)",
+      "position": [
+        -72.33,
+        -452.31,
+        -2.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tuberosity_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial tuberosity",
+      "name_ja": "脛骨粗面",
+      "position": [
+        -87.34,
+        -470.83,
+        35.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "medial_malleolus_R",
+      "bone": "tibia_R",
+      "name_en": "Tip of medial malleolus",
+      "name_ja": "内果",
+      "position": [
+        -55.46,
+        -817.32,
+        8.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_malleolus_R",
+      "bone": "fibula_R",
+      "name_en": "Tip of lateral malleolus",
+      "name_ja": "外果",
+      "position": [
+        -97.49,
+        -836.56,
+        -24.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fibular_head_R",
+      "bone": "fibula_R",
+      "name_en": "Tip of fibular head",
+      "name_ja": "腓骨頭",
+      "position": [
+        -105.75,
+        -452.13,
+        -19.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_center_R",
+      "bone": "tibia_R",
+      "name_en": "Center of the ankle",
+      "name_ja": "足関節の中心",
+      "position": [
+        -74.63,
+        -803.32,
+        -9.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate1_R",
+      "bone": "tibia_R",
+      "name_en": "Medial tibial plate, point 1",
+      "name_ja": "脛骨内側プレートの位置 1",
+      "position": [
+        -46.85,
+        -464.31,
+        16.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate2_R",
+      "bone": "tibia_R",
+      "name_en": "Medial tibial plate, point 2",
+      "name_ja": "脛骨内側プレートの位置 2",
+      "position": [
+        -54.26,
+        -473.31,
+        16.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate3_R",
+      "bone": "tibia_R",
+      "name_en": "Medial tibial plate, point 3",
+      "name_ja": "脛骨内側プレートの位置 3",
+      "position": [
+        -67.25,
+        -518.31,
+        19.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate4_R",
+      "bone": "tibia_R",
+      "name_en": "Medial tibial plate, point 4",
+      "name_ja": "脛骨内側プレートの位置 4",
+      "position": [
+        -70.2,
+        -540.31,
+        17.69
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -1237,6 +1446,150 @@
         60.36,
         -357.56,
         15.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plateau_medial_L",
+      "bone": "tibia_L",
+      "name_en": "Medial edge of tibial plateau",
+      "name_ja": "脛骨関節面の内側縁",
+      "position": [
+        34.93,
+        -452.66,
+        -0.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plateau_lateral_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral edge of tibial plateau",
+      "name_ja": "脛骨関節面の外側縁",
+      "position": [
+        109.35,
+        -447.1,
+        3.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "knee_center_L",
+      "bone": "tibia_L",
+      "name_en": "Center of the knee (tibial plateau)",
+      "name_ja": "膝の中心 (脛骨関節面)",
+      "position": [
+        72.14,
+        -449.88,
+        1.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tuberosity_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial tuberosity",
+      "name_ja": "脛骨粗面",
+      "position": [
+        86.69,
+        -471.96,
+        35.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "medial_malleolus_L",
+      "bone": "tibia_L",
+      "name_en": "Tip of medial malleolus",
+      "name_ja": "内果",
+      "position": [
+        55.11,
+        -817.38,
+        6.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lateral_malleolus_L",
+      "bone": "fibula_L",
+      "name_en": "Tip of lateral malleolus",
+      "name_ja": "外果",
+      "position": [
+        97.47,
+        -836.47,
+        -22.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fibular_head_L",
+      "bone": "fibula_L",
+      "name_en": "Tip of fibular head",
+      "name_ja": "腓骨頭",
+      "position": [
+        106.92,
+        -452.15,
+        -20.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_center_L",
+      "bone": "tibia_L",
+      "name_en": "Center of the ankle",
+      "name_ja": "足関節の中心",
+      "position": [
+        74.52,
+        -803.38,
+        -8.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate1_L",
+      "bone": "tibia_L",
+      "name_en": "Medial tibial plate, point 1",
+      "name_ja": "脛骨内側プレートの位置 1",
+      "position": [
+        44.85,
+        -461.88,
+        15.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate2_L",
+      "bone": "tibia_L",
+      "name_en": "Medial tibial plate, point 2",
+      "name_ja": "脛骨内側プレートの位置 2",
+      "position": [
+        52.17,
+        -470.88,
+        16.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate3_L",
+      "bone": "tibia_L",
+      "name_en": "Medial tibial plate, point 3",
+      "name_ja": "脛骨内側プレートの位置 3",
+      "position": [
+        67.14,
+        -515.88,
+        19.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_plate4_L",
+      "bone": "tibia_L",
+      "name_en": "Medial tibial plate, point 4",
+      "name_ja": "脛骨内側プレートの位置 4",
+      "position": [
+        69.67,
+        -537.88,
+        17.89
       ],
       "method": "auto"
     },
@@ -2758,8 +3111,8 @@
       "name_en": "C2 inferior endplate, right",
       "name_ja": "C2下縁右端",
       "position": [
-        -21.48,
-        647.62,
+        -9.22,
+        637.74,
         -0.23
       ],
       "method": "auto"
@@ -2770,32 +3123,8 @@
       "name_en": "C2 inferior endplate, left",
       "name_ja": "C2下縁左端",
       "position": [
-        0.32,
-        664.74,
-        -0.23
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C2_inf_L",
-      "bone": "C2",
-      "name_en": "C2 inferior endplate, left",
-      "name_ja": "C2下縁左端",
-      "position": [
-        18.95,
-        643.38,
-        -0.23
-      ],
-      "method": "auto"
-    },
-    {
-      "id": "C2_inf_R",
-      "bone": "C2",
-      "name_en": "C2 inferior endplate, right",
-      "name_ja": "C2下縁右端",
-      "position": [
-        -5.99,
-        636.45,
+        7.82,
+        638.25,
         -0.23
       ],
       "method": "auto"

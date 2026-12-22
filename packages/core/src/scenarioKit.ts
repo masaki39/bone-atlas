@@ -13,7 +13,7 @@ import type { ScenarioText } from "./scenarios.en";
 export type ScenarioCategory = "normal" | "disease" | "trauma" | "surgery";
 /** 種類の中の小分類。どの種類に入るかは scenarios.ts の TOPICS */
 export type ScenarioTopic = "basics" | "degenerative" | "ossification" | "deformity" | "lesion" | "injury" | "decompression" | "fusion" | "arthroplasty" | "correction" | "fixation" | "trajectory";
-export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis" | "hip";
+export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis" | "hip" | "knee";
 export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
 /** 組み込みシナリオの定義 (日本語の文はここ、英語は scenarios.en.ts)。 */

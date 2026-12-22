@@ -12,7 +12,7 @@ import { replacedDiscs } from "../discfit";
 import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
-import { fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, limbAxes, moveFragment } from "../fracture";
+import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, limbAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
 import type { Locale } from "../i18n";
@@ -23,6 +23,7 @@ import {
   addAtlantoaxialOverlays,
   addNeckShaftOverlays,
   addTipApexOverlays,
+  addLegAxisOverlays,
   addCervicalOverlays,
   addCoronalCobbOverlays,
   addKyphosisOverlays,
@@ -496,6 +497,9 @@ export class AtlasViewer {
   /** ランドマークの (変形後の) 骨ローカル座標。 */
   landmarkLocal = (id: string): Vec3 => {
     const l = this.atlas!.landmark(id);
+    const bent = this.fractures.find((x) => x.bone === l.bone && x.bend);
+    const axes = bent ? limbAxes(this.atlas!, l.bone) : null;
+    if (bent && axes) return bendPoint(bent, axes, l.position);
     const m = this.morphs.get(l.bone);
     const f = m ? this.boneFrame(l.bone) : null;
     return m && f ? morphPoint(m, f, l.position) : l.position;
@@ -788,7 +792,13 @@ export class AtlasViewer {
       return { ...c, angle: fa + (ta - fa) * e, displacement: fd + (td - fd) * e };
     });
     this.applyCutAngles(cuts);
-    this.moveFragments(lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e));
+    const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e);
+    // 骨の曲がりが変わる間は、形から作り直す
+    if (fractures.some((x) => x.bend?.angle !== this.fractures.find((y) => y.bone === x.bone)?.bend?.angle)) {
+      this.fractures = fractures;
+      this.rebuildPieces();
+    }
+    this.moveFragments(fractures);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
@@ -860,6 +870,8 @@ export class AtlasViewer {
         return addNeckShaftOverlays(this, "L");
       case "tipApexL":
         return addTipApexOverlays(this, "L");
+      case "legAxisL":
+        return addLegAxisOverlays(this, "L");
     }
   }
 
@@ -1032,6 +1044,11 @@ export class AtlasViewer {
     const f = spec ? limbAxes(this.atlas!, id) : null;
     if (!spec || !f) return false;
     const list: THREE.Mesh[] = [];
+    if (spec.bend?.angle) {
+      const src = rest;
+      rest = new Float32Array(src.length);
+      for (let i = 0; i < src.length; i += 3) rest.set(bendPoint(spec, f, [src[i], src[i + 1], src[i + 2]]), i);
+    }
     for (const [label, g] of cutSolid(rest, full.geometry.getAttribute("normal").array, full.geometry.index!.array, fractureTree(spec), f)) {
       const removed = !!spec.fragments[fragmentIndex(label)]?.removed;
       if (removed && !this.showResected) continue;

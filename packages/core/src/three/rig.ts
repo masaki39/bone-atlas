@@ -10,7 +10,7 @@ import type { Vec3 } from "../types";
 /**
  * 骨格の階層。各椎骨は下位の骨に椎間関節 (回転中心 = 椎間板中心) でつながる。
  *
- *   root ─ femur_R / femur_L
+ *   root ─ femur_R / femur_L / 下腿の骨
  *        └ pelvis (股関節軸まわりに回る) ─ hip_R / hip_L / sacrum
  *            └ J[L5] (L5/S1 関節) ─ I[L5] (L5 の atlas 座標系) ─ L5
  *                                   └ O[L5] (骨切りの回転) ─ U[L5] ─ L5 の上半分
@@ -75,7 +75,7 @@ export class Rig {
   frameOf(bone: string): THREE.Object3D {
     if (this.inner.has(bone)) return this.inner.get(bone)!;
     const group = this.atlas.bones.get(bone)?.group;
-    return group === "femur" ? this.root : this.pelvis;
+    return group === "femur" || group === "leg" ? this.root : this.pelvis;
   }
 
   /** 骨切り線より上の部分を置くグループ。 */
