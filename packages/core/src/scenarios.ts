@@ -495,7 +495,8 @@ const DEFS: ScenarioDef[] = [
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
     view: "right",
-    measures: [L.anteriorHeight("T12"), L.anteriorHeight("L1"), L.anteriorHeight("L2")],
+    // 扁平椎 (L2) は前壁も後壁も同じだけ潰れるので前壁高比では見えない。椎体高で見る
+    measures: [L.anteriorHeight("T12"), L.anteriorHeight("L1"), L.bodyHeight("L2")],
     before: {},
     after: {
       morphs: [

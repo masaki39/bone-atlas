@@ -134,6 +134,23 @@ describe("scenarios", () => {
     }
   });
 
+  it("fracture types: every listed measure shows its fracture", () => {
+    const s = SCENARIOS.find((x) => x.id === "ovf-types")!;
+    const morphed = (spec: typeof s.after) => (id: string) => {
+      const l = atlas.landmark(id);
+      const m = spec.morphs?.find((x) => x.bone === l.bone);
+      return m ? morphPoint(m, vertebraFrame(atlas, l.bone)!, l.position) : l.position;
+    };
+    const [b, a] = [s.before, s.after].map(morphed);
+    const change = (id: string) => 1 - measureById(id).compute(a) / measureById(id).compute(b);
+    // 楔状椎 T12 は前壁高比、扁平椎 L2 は椎体高が 20% 以上下がる (Genant の軽度以上)
+    expect(change("AH-T12")).toBeGreaterThan(0.2);
+    expect(change("BH-L2")).toBeGreaterThan(0.2);
+    // 扁平椎は前壁高比では変わらない (以前はこれを表示していた)
+    expect(Math.abs(change("AH-L2"))).toBeLessThan(0.02);
+    expect(s.measures.map((m) => m.id)).toContain("BH-L2");
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
