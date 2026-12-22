@@ -88,12 +88,6 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
   const embedded = window.self !== window.top;
   let viewer, cat = "disease", cur, phase = "before", loop = embedded, token = 0, snap = {};
 
-  const dress = (s) => {
-    const lateral = (s.view === "right" || s.view === "left") && s.groups.includes("pelvis");
-    if (!lateral) return s;
-    const g = (x) => ({ ...x, ghost: [...(x.ghost || []), "hip_R", "hip_L"] });
-    return { ...s, before: g(s.before), after: g(s.after), steps: s.steps?.map(g) };
-  };
   const focusOf = (s) => s.focus || viewer.loadedBones.filter((b) => viewer.isBoneVisible(b) && !b.startsWith("femur"));
   const frameCase = (s) => viewer.frameScenes(B.scenarioStages(s), focusOf(s), s.focus ? 1.25 : 1.05);
   const read = (s) => s.measures.map((m) => { try { return m.compute(viewer.lookup); } catch { return NaN; } });
@@ -164,7 +158,7 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
 
   function select(id) {
     const base = B.SCENARIO_BY_ID[id] || B.SCENARIOS[0];
-    cur = dress(base);
+    cur = B.displayScenario(base);
     cat = cur.category;
     renderTabs();
     renderInfo();

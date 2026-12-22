@@ -1,4 +1,4 @@
-import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, transverseAcetabularFracture } from "../fracture";
+import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -33,6 +33,13 @@ const COLUMN_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_troc
 const columnsBroken: SceneSpec = { fractures: bothColumnFracture("L", { central: 13 }), soft: none };
 
 const transverseBroken: SceneSpec = { fractures: transverseAcetabularFracture("L", { displaced: 10 }), soft: none };
+/** T 型骨折: 横骨折の下半分が前後に割れる */
+const tBroken: SceneSpec = { fractures: tTypeAcetabularFracture("L", { displaced: 10 }), soft: none };
+
+const T_FOCUS = ["iliac_crest_top_L", "PSIS_L", "ischial_tuberosity_L", "ischial_spine_L", "symphysis_plate4"];
+/** 受け皿の正面から見るように、少し前へ回す (度) */
+const T_HEADING = 20;
+const T_HIDDEN = ["femur_L", "femur_R", "hip_R", "sacrum", "coccyx"];
 
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
@@ -587,6 +594,95 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement of the fragment", "The reduction is shown as complete", "The position of the plate and screws (6.5 mm in the anterior column, 3.5 mm in the plate) is fitted to this model by calculation"],
+    },
+  },
+  {
+    id: "t-type-acetabular-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "寛骨臼の T 型骨折 (左)",
+    name_en: "T-type acetabular fracture (left)",
+    summary: "寛骨臼を横切る骨折に、関節の底から閉鎖孔へ下りる縦の骨折が加わる。下半分が前柱 (恥骨) と後柱 (坐骨) に分かれ、別々にずれる。左の寛骨だけを、受け皿の正面 (外側) から見た図。画面の左が前。",
+    points: [
+      "横骨折と同じく、関節の屋根は体幹につながる腸骨に残る。違いは、下半分が 1 つの骨片ではなく 2 つに割れること",
+      "縦の骨折線は閉鎖孔を通って坐骨恥骨枝も割ることが多い。閉鎖孔の輪が切れていたら、横骨折ではなく T 型を疑う",
+      "前柱と後柱がつながっていないので、片方を戻してももう片方は戻らない",
+      "後壁の骨折を合併すると整復が難しく、成績がもっとも悪い型の 1 つになる",
+    ],
+    groups: HIP_GROUPS,
+    focus: T_FOCUS,
+    hidden: T_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none, heading: T_HEADING },
+    after: { ...tBroken, heading: T_HEADING },
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と、骨片の動き (前柱は内側へ約 10 mm、後柱はそれより大きく内側・後ろへ) は図示のために決めた値"],
+    en: {
+      name: "T-type acetabular fracture (left)",
+      summary: "A fracture across the acetabulum is joined by a vertical one that runs from the floor of the joint down to the obturator foramen. The lower half splits into the anterior column (pubis) and the posterior column (ischium), which move separately. Only the left hip bone is shown, looking into the socket from the outer side; the front is on the left.",
+      points: [
+        "As in a transverse fracture, the roof of the joint stays on the ilium that is joined to the trunk. The difference is that the lower half is in two pieces, not one",
+        "The vertical line usually passes through the obturator foramen and also breaks the ischiopubic ramus. If the ring around the foramen is broken, suspect a T-type rather than a transverse fracture",
+        "The two columns are no longer joined, so reducing one does not reduce the other",
+        "With a posterior wall fracture as well, reduction is difficult and results are among the worst of all patterns",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the displacement (the anterior column about 10 mm inwards, the posterior column further inwards and backwards) are chosen for illustration"],
+    },
+  },
+  {
+    id: "t-type-acetabular-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "寛骨臼の T 型骨折の固定 (左)",
+    name_en: "Fixation of a T-type acetabular fracture (left)",
+    summary: "前柱を戻して長いスクリューで腸骨につなぎ、続けて後柱を戻してプレートで固定する。殿部の後ろから見た図。",
+    points: [
+      "2 つの柱を別々に整復する。後ろからの 1 つの進入で足りないときは、前からの進入を加える",
+      "前柱のスクリューが後柱の骨片まで入ると、後柱が戻らなくなる。逆も同じで、先に入れるスクリューの向きと長さに注意する",
+      "73 例の報告では、進入法の違いは整復にも成績にも影響せず、解剖学的に整復できたかどうかが成績を左右した",
+      "同じ報告で成績が良以上だったのは、T 型だけなら 94%、後壁の骨折を伴うと 75%",
+    ],
+    groups: HIP_GROUPS,
+    focus: HIP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { ...tBroken, heading: -45 },
+    after: { fractures: tTypeAcetabularFracture("L"), soft: none, heading: -45, ghost: ["hip_L", "femur_L"], implants: [{ kind: "anteriorColumnScrew", side: "L" }, { kind: "posteriorWallPlate", side: "L" }] },
+    steps: (before, after) => {
+      const [hip, femur] = before.fractures!;
+      const reduced = after.fractures![0];
+      // 前柱だけを戻し、後柱はずれたまま
+      const anterior = { ...reduced, fragments: [hip.fragments[0], ...reduced.fragments.slice(1)] };
+      const fractures = [anterior, { ...femur, fragments: after.fractures![1].fragments }];
+      return [
+        { ...after, fractures, ghost: [], implants: [] },
+        { ...after, fractures, implants: after.implants!.slice(0, 1) },
+        { ...after, implants: after.implants!.slice(0, 1) },
+      ];
+    },
+    stepLabels: ["骨頭を引き出し、前柱を腸骨に合わせる", "前柱にスクリューを通す", "後柱を引き出し、回旋を戻す", "後柱にプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "先に前柱を固定する順番で示しているが、後柱から始めることも多い", "完全に整復した形で示している", "プレートとスクリュー (前柱 6.5 mm、プレート 3.5 mm) の位置は、このモデルの骨に合わせて計算で決めた"],
+    en: {
+      name: "Fixation of a T-type acetabular fracture (left)",
+      summary: "The anterior column is reduced and joined to the ilium with a long screw. The posterior column is then reduced and held with a plate. Seen from behind the hip.",
+      points: [
+        "The two columns are reduced separately. If one approach from behind is not enough, an approach from the front is added",
+        "If the anterior column screw enters the posterior column fragment, that column can no longer be reduced, and vice versa. Mind the direction and length of the first screws",
+        "In a series of 73 patients the approach did not affect reduction or function; anatomical reduction did",
+        "In the same series function was good or excellent in 94% of isolated T-type fractures and 75% of those with a posterior wall fracture",
+      ],
+      steps: ["Pull the head out and fit the anterior column to the ilium", "Pass a screw down the anterior column", "Pull the posterior column out and correct its rotation", "Lay a plate on the posterior column"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragments", "The anterior column is shown fixed first; surgeons often start with the posterior column", "The reduction is shown as complete", "The position of the plate and screws (6.5 mm in the anterior column, 3.5 mm in the plate) is fitted to this model by calculation"],
     },
   },
 ];

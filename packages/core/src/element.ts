@@ -1,7 +1,6 @@
 import { createAtlas, type Atlas, type InlineModels } from "./atlas";
 import { DEFAULT_LOCALE, type Locale } from "./i18n";
-import { SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type ScenarioView } from "./scenarios";
-import type { SceneSpec } from "./scene";
+import { displayScenario, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type ScenarioView } from "./scenarios";
 import { AtlasViewer } from "./three/viewer";
 import type { LandmarkOverrides, Manifest } from "./types";
 
@@ -96,9 +95,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>): void {
       await viewer.load(data);
       if (stale()) return;
 
-      // 側面から見るとき、腸骨が腰椎に重なるので半透明にする
-      const lateral = (s.view === "left" || s.view === "right") && s.groups.includes("pelvis");
-      const stages = scenarioStages(s).map((x): SceneSpec => (lateral ? { ...x, ghost: [...(x.ghost ?? []), "hip_R", "hip_L"] } : x));
+      const stages = scenarioStages(displayScenario(s));
       const text = scenarioText(s, locale);
       const shown = data.manifest.bones.filter((b) => s.groups.includes(b.group) && !s.hidden?.includes(b.id)).map((b) => b.id);
       for (const b of data.manifest.bones) viewer.setBoneVisible(b.id, shown.includes(b.id));

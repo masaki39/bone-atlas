@@ -15,16 +15,20 @@ export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560
     const B = window.BoneAtlas, D = window.BONE_ATLAS_DATA;
     const v = new B.AtlasViewer(document.getElementById("v"), { background: 0x16131b, locale: lang });
     await v.load(B.createAtlas(D.manifest, D.models, D.overrides));
+    // 画像の比較では main 側のビルドも描く。displayScenario がないビルドでは、側面像の寛骨を半透明にする (前の決め方)
+    const display = B.displayScenario ?? ((s) => {
+      if (!["left", "right"].includes(s.view) || !s.groups.includes("pelvis")) return s;
+      const see = (x) => ({ ...x, ghost: [...(x.ghost ?? []), "hip_R", "hip_L"] });
+      return { ...s, before: see(s.before), after: see(s.after) };
+    });
     window.shot = (id, phase, view) => {
-      const s = B.SCENARIO_BY_ID[id];
-      const lateral = (s.view === "left" || s.view === "right") && s.groups.includes("pelvis");
+      const s = display(B.SCENARIO_BY_ID[id]);
       for (const b of v.loadedBones) v.setBoneVisible(b, s.groups.includes(v.atlas.bone(b).group) && !s.hidden?.includes(b));
       v.applyScene(s.before);
       v.setSection(s.section ?? null);
       v.setView(view ?? s.view);
       v.frameScenes(B.scenarioStages(s), s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur")), s.focus ? 1.25 : 1.05);
-      const spec = s[phase];
-      v.applyScene(lateral ? { ...spec, ghost: [...(spec.ghost ?? []), "hip_R", "hip_L"] } : spec);
+      v.applyScene(s[phase]);
       v.tick();
       v.tick();
     };

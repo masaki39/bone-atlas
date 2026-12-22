@@ -55,6 +55,13 @@ export interface Scenario {
   steps?: SceneSpec[];
 }
 
+/** The scenario as it is drawn: seen from the side, the iliac wings cover the lumbar spine, so they are made translucent. */
+export function displayScenario(s: Scenario): Scenario {
+  if ((s.view !== "left" && s.view !== "right") || !s.groups.includes("pelvis") || !s.groups.includes("lumbar")) return s;
+  const see = (x: SceneSpec): SceneSpec => ({ ...x, ghost: [...(x.ghost ?? []), "hip_R", "hip_L"] });
+  return { ...s, before: see(s.before), after: see(s.after), steps: s.steps?.map(see) };
+}
+
 /** Every state of a scenario in order: before, the steps (if any), after. `text.steps[i]` names the move from stage i to i + 1. */
 export const scenarioStages = (s: Pick<Scenario, "before" | "steps" | "after">): SceneSpec[] => [s.before, ...(s.steps ?? []), s.after];
 

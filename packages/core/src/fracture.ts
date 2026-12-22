@@ -841,6 +841,28 @@ export function transverseAcetabularFracture(side: Side, m: { displaced?: number
   ];
 }
 
+/** T 型骨折の縦の線 (推定): 寛骨臼の底から閉鎖孔を通り、坐骨恥骨枝を割って前柱と後柱に分ける面 */
+const T_STEM: CutPlane = { n: [0, 0, -1], k: 0 };
+
+/**
+ * 寛骨臼の T 型骨折。横骨折の下半分が、さらに前柱 (恥骨) と後柱 (坐骨) に分かれて別々にずれる。
+ * displaced: 前柱と骨頭が内側へずれる量 (mm。横骨折と同じ決め方)。後柱の動きはこれに比例させる (推定)。
+ */
+export function tTypeAcetabularFracture(side: Side, m: { displaced?: number } = {}): FractureSpec[] {
+  const t = (m.displaced ?? 0) / 10;
+  const [hip, femur] = transverseAcetabularFracture(side, m);
+  return [
+    {
+      ...hip,
+      fragments: [
+        { planes: [...BELOW_ROOF, T_STEM], pivot: [-30, -20, -25], rotate: [0, 9 * t, 7 * t], shift: [-13 * t, 3 * t, -8 * t] },
+        ...hip.fragments,
+      ],
+    },
+    femur,
+  ];
+}
+
 // ------------------------------------------------------------ 脛骨高原
 
 /** 外側の関節面を縦に割る面 (下へ行くほど外側)。その内側に、陥没する関節面の骨片と、その下の海綿骨がつぶれる範囲 */

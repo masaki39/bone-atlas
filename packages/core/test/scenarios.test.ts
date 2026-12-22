@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { vertebraFrame } from "../src/anatomy";
 import { classifyPointAll, morphPoint } from "../src/deform";
-import { CATEGORY_NAME, groupScenarios, measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIO_BY_ID, SCENARIOS, stageAt, TOPIC_NAME, TOPICS } from "../src/scenarios";
+import { CATEGORY_NAME, displayScenario, groupScenarios, measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIO_BY_ID, SCENARIOS, stageAt, TOPIC_NAME, TOPICS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 // アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
 import { atlas } from "./helpers";
@@ -323,5 +323,14 @@ describe("documents", () => {
       expect(counts.length, f).toBeGreaterThan(0);
       for (const n of counts) expect(n, f).toBe(SCENARIOS.length);
     }
+  });
+});
+
+describe("displayScenario", () => {
+  it("makes the iliac wings translucent only in side views that show the lumbar spine", () => {
+    const ghost = (id: string) => scenarioStages(displayScenario(SCENARIO_BY_ID[id])).map((x) => ["hip_L", "hip_R"].every((b) => x.ghost?.includes(b)));
+    expect(ghost("degenerative-spondylolisthesis")).toEqual([true, true]);
+    expect(ghost("t-type-acetabular-fracture")).toEqual([false, false]);
+    expect(ghost("sacral-fracture")).toEqual([false, false]);
   });
 });
