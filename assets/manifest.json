@@ -638,6 +638,126 @@
       "method": "auto"
     },
     {
+      "id": "femoral_canal1_R",
+      "bone": "femur_R",
+      "name_en": "Center of the femoral shaft 1",
+      "name_ja": "大腿骨骨幹の中心 1",
+      "position": [
+        -105.37,
+        -159.89,
+        13.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal2_R",
+      "bone": "femur_R",
+      "name_en": "Center of the femoral shaft 2",
+      "name_ja": "大腿骨骨幹の中心 2",
+      "position": [
+        -96.97,
+        -229.89,
+        17.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal3_R",
+      "bone": "femur_R",
+      "name_en": "Center of the femoral shaft 3",
+      "name_ja": "大腿骨骨幹の中心 3",
+      "position": [
+        -88.47,
+        -299.89,
+        17.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal4_R",
+      "bone": "femur_R",
+      "name_en": "Center of the femoral shaft 4",
+      "name_ja": "大腿骨骨幹の中心 4",
+      "position": [
+        -79.96,
+        -371.89,
+        14.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock1_entry_R",
+      "bone": "femur_R",
+      "name_en": "Shaft nail locking screw 1 entry",
+      "name_ja": "骨幹の髄内釘の横止め 1 の刺入点",
+      "position": [
+        -147.89,
+        -35.69,
+        -5.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Shaft nail locking screw 1 tip",
+      "name_ja": "骨幹の髄内釘の横止め 1 の先端",
+      "position": [
+        -99.47,
+        -78.3,
+        -5.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock2_entry_R",
+      "bone": "femur_R",
+      "name_en": "Shaft nail locking screw 2 entry",
+      "name_ja": "骨幹の髄内釘の横止め 2 の刺入点",
+      "position": [
+        -102.08,
+        -338.06,
+        16.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Shaft nail locking screw 2 tip",
+      "name_ja": "骨幹の髄内釘の横止め 2 の先端",
+      "position": [
+        -65.68,
+        -333.64,
+        16.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock3_entry_R",
+      "bone": "femur_R",
+      "name_en": "Shaft nail locking screw 3 entry",
+      "name_ja": "骨幹の髄内釘の横止め 3 の刺入点",
+      "position": [
+        -101.49,
+        -362.31,
+        15.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock3_tip_R",
+      "bone": "femur_R",
+      "name_en": "Shaft nail locking screw 3 tip",
+      "name_ja": "骨幹の髄内釘の横止め 3 の先端",
+      "position": [
+        -60.84,
+        -357.38,
+        15.02
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -997,6 +1117,126 @@
         92.02,
         -159.28,
         12.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal1_L",
+      "bone": "femur_L",
+      "name_en": "Center of the femoral shaft 1",
+      "name_ja": "大腿骨骨幹の中心 1",
+      "position": [
+        105.17,
+        -160.1,
+        13.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal2_L",
+      "bone": "femur_L",
+      "name_en": "Center of the femoral shaft 2",
+      "name_ja": "大腿骨骨幹の中心 2",
+      "position": [
+        96.83,
+        -230.1,
+        16.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal3_L",
+      "bone": "femur_L",
+      "name_en": "Center of the femoral shaft 3",
+      "name_ja": "大腿骨骨幹の中心 3",
+      "position": [
+        88.24,
+        -300.1,
+        17.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_canal4_L",
+      "bone": "femur_L",
+      "name_en": "Center of the femoral shaft 4",
+      "name_ja": "大腿骨骨幹の中心 4",
+      "position": [
+        79.75,
+        -372.1,
+        14.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock1_entry_L",
+      "bone": "femur_L",
+      "name_en": "Shaft nail locking screw 1 entry",
+      "name_ja": "骨幹の髄内釘の横止め 1 の刺入点",
+      "position": [
+        147.67,
+        -35.9,
+        -5.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Shaft nail locking screw 1 tip",
+      "name_ja": "骨幹の髄内釘の横止め 1 の先端",
+      "position": [
+        99.36,
+        -78.41,
+        -5.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock2_entry_L",
+      "bone": "femur_L",
+      "name_en": "Shaft nail locking screw 2 entry",
+      "name_ja": "骨幹の髄内釘の横止め 2 の刺入点",
+      "position": [
+        101.92,
+        -338.28,
+        16.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Shaft nail locking screw 2 tip",
+      "name_ja": "骨幹の髄内釘の横止め 2 の先端",
+      "position": [
+        65.47,
+        -333.86,
+        16.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock3_entry_L",
+      "bone": "femur_L",
+      "name_en": "Shaft nail locking screw 3 entry",
+      "name_ja": "骨幹の髄内釘の横止め 3 の刺入点",
+      "position": [
+        101.39,
+        -362.54,
+        15.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_shaft_lock3_tip_L",
+      "bone": "femur_L",
+      "name_en": "Shaft nail locking screw 3 tip",
+      "name_ja": "骨幹の髄内釘の横止め 3 の先端",
+      "position": [
+        60.36,
+        -357.56,
+        15.08
       ],
       "method": "auto"
     },

@@ -103,3 +103,12 @@ def add_femur(lm, mesh: trimesh.Trimesh, side: str) -> None:
     lat /= np.linalg.norm(lat)
     add("femoral_lock_entry", "Distal locking screw entry", "遠位横止めスクリューの刺入点", _exit(mesh, lock, lat))
     add("femoral_lock_tip", "Distal locking screw tip", "遠位横止めスクリューの先端", _exit(mesh, lock, -lat))
+
+    # 骨幹部骨折の長い髄内釘 (推定)。弯曲した髄腔の中心を通り、近位と遠位で横止めする
+    for i, y in enumerate((-160, -230, -300, -372), 1):
+        add(f"femoral_canal{i}", f"Center of the femoral shaft {i}", f"大腿骨骨幹の中心 {i}", canal(y))
+    oblique = np.array([k * 0.75, 0.66, 0.0])  # 近位は外側から小転子へ向けて斜めに入れる
+    for i, (o, n) in {1: (canal(-66), oblique), 2: (canal(-336), lat), 3: (canal(-360), lat)}.items():
+        n = n / np.linalg.norm(n)
+        add(f"femoral_shaft_lock{i}_entry", f"Shaft nail locking screw {i} entry", f"骨幹の髄内釘の横止め {i} の刺入点", _exit(mesh, o, n))
+        add(f"femoral_shaft_lock{i}_tip", f"Shaft nail locking screw {i} tip", f"骨幹の髄内釘の横止め {i} の先端", _exit(mesh, o, -n))

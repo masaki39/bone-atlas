@@ -138,6 +138,29 @@ export function femoralNeckFracture(side: Side, m: { tilt?: number; external?: n
   };
 }
 
+/** 骨幹部骨折の高さ (局所座標 u) と、内側の楔状骨片の頂点 (l) */
+const SHAFT_LEVEL = -160;
+const WEDGE_APEX = -1;
+
+/**
+ * 大腿骨骨幹部骨折 (内側に楔状の第 3 骨片がある横骨折)。
+ * flexion・abduction・external: 近位骨片の屈曲・外転・外旋 (度、骨頭が中心)、shortening: 遠位骨片の上方への転位、posterior: 後方への転位、wedge: 楔状骨片の内側へのずれ (mm)。
+ */
+export function femoralShaftFracture(side: Side, m: { flexion?: number; abduction?: number; external?: number; shortening?: number; posterior?: number; wedge?: number } = {}): FractureSpec {
+  // 頂点から内側へ、上下 35° ずつ開く
+  const [s, c] = [Math.sin((35 * Math.PI) / 180), Math.cos((35 * Math.PI) / 180)];
+  const edge = (up: 1 | -1): CutPlane => ({ n: [-s, up * c, 0], k: -s * WEDGE_APEX + up * c * SHAFT_LEVEL });
+  const { shortening = 0, posterior = 0, wedge = 0 } = m;
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [edge(1), edge(-1)], shift: [-wedge, shortening / 2, -posterior / 2] },
+      { planes: [{ n: [0, 1, 0], k: SHAFT_LEVEL }], pivot: [-37, 32, 0], rotate: [-(m.flexion ?? 0), m.external ?? 0, m.abduction ?? 0] },
+      { planes: [], shift: [0, shortening, -posterior] },
+    ],
+  };
+}
+
 /** 骨折のない大腿骨を動かす (股関節症で骨頭が外上方へ寄る、手術で引き出すなど)。 */
 export const shiftedFemur = (side: Side, shift: Local): FractureSpec => ({ bone: `femur_${side}`, fragments: [{ planes: [], shift }] });
 
