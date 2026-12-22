@@ -203,7 +203,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-lenke5": t(
     "Adolescent idiopathic scoliosis (Lenke 5)",
     "The main curve is a left-convex thoracolumbar / lumbar curve.",
-    ["Apex at T12/L1 or below", "Candidate for selective thoracolumbar fusion (anterior or posterior)", "The trunk (C7) tends to shift toward the convex left side (positive C7–CSVL)"],
+    ["Only the thoracolumbar/lumbar curve is structural. The thoracic curves are nonstructural: they correct to below 25° on side bending", "Apex at T12/L1 or below", "Candidate for selective thoracolumbar fusion (anterior or posterior). The unfused thoracic curve also corrects spontaneously", "Fusion covers 4.8 levels on average from the front and 6.1 from the back, with little other difference in radiographic or patient-reported results", "The trunk (C7) tends to shift toward the convex left side (positive C7–CSVL)"],
     "Normal",
     "Lenke 5",
   ),

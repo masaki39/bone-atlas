@@ -14,7 +14,7 @@
 
 着手するときに Issue にする。
 
-- 既存の要点の事実確認の続き。古い説明から誤りが続けて見つかった (#106、#108、#112、#116、#120)。`docs/sources.md` に行のない症例 (胸椎ヘルニア、転移、頸椎後方固定など) から見る
+- 既存の要点の事実確認の続き。古い説明から誤りが続けて見つかった (#106、#108、#112、#116、#120)。`docs/sources.md` に行のない症例 (頸椎後方固定、分離すべり症、経皮的固定、C1–C2 固定、棘突起間スペーサーなど) から見る
 - 膝の靱帯・半月板の続き (後十字靱帯、半月板の断裂と縫合など)。前十字靱帯は `pipeline/acl.py` と `implants.ts` の `addCruciate` (#122)
 - 肩の続き (腱板断裂の修復など)。関節窩の座標系は `limbAxes` の `glenoid_L` / `glenoid_R` (#110)
 - 骨盤の外傷の続き (寛骨臼の T 型など。横骨折は `transverseAcetabularFracture` (#118)、両柱骨折は `bothColumnFracture` と `pipeline/both_column.py` (#102)、脆弱性骨盤骨折は、片側が `fragilityPelvicFracture` (#88)、H 型が `fragilityHFracture` (#100))。骨盤輪の損傷と固定は `fracture.ts` の `pelvicRingInjury` と `pipeline/pelvis.py` (#73)、寛骨臼の後壁は `posteriorWallFracture` (#80)、U 型の仙骨骨折は `spinopelvicDissociation` (#84)
