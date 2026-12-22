@@ -38,7 +38,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     summary: "歯突起の基部で折れ、歯突起の骨片は環椎と一緒に動く。図は後方へ転位した型。環椎は半透明で示す。",
     points: [
       "I 型は先端、II 型は基部、III 型は軸椎の椎体に及ぶ骨折",
-      "II 型は偽関節になりやすい。高齢、大きな転位 (5–6 mm 以上)、後方転位が危険因子",
+      "II 型は偽関節になりやすい。高齢、大きな転位 (5 mm 超)、後方転位が危険因子",
       "高齢者では立った高さからの転倒でも起こる。頸部痛だけのこともあり、CT 矢状断で確かめる",
       "横靱帯が保たれていれば ADI は変わらない (環椎と歯突起が一緒にずれる)",
     ],
@@ -60,7 +60,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       summary: "The dens breaks at its base, and the fragment moves together with the atlas. A posteriorly displaced fracture is shown. The atlas is drawn translucent.",
       points: [
         "Type I is at the tip, type II at the base, and type III extends into the body of the axis",
-        "Type II is prone to nonunion; older age, large displacement (5–6 mm or more) and posterior displacement are risk factors",
+        "Type II is prone to nonunion; older age, large displacement (over 5 mm) and posterior displacement are risk factors",
         "In older adults a fall from standing height is enough. Neck pain may be the only symptom: check sagittal CT",
         "If the transverse ligament is intact the ADI does not change (atlas and dens shift together)",
       ],
@@ -127,7 +127,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     points: [
       "頭から飛び込む、頭上に物が落ちるなど、軸圧による骨折",
       "環が広がるので、単独では脊髄症状は少ない",
-      "外側塊のはみ出しが左右の合計で約 7 mm 以上なら横靱帯の断裂を疑う (Spence の基準)。靱帯は MRI で直接評価する",
+      "外側塊のはみ出しが左右の合計で約 7 mm 以上なら横靱帯の断裂を疑う (Spence の基準)。ただし精度には疑問も出ていて、靱帯は MRI で直接評価する",
       "ほかの頸椎骨折、とくに軸椎骨折の合併を探す",
       "このモデルは骨折前でも合計 4 mm ほどはみ出しているので、値は前後の差で見る",
     ],
@@ -150,7 +150,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       points: [
         "Caused by axial load, such as diving head-first or an object falling on the head",
         "The ring widens, so cord injury is uncommon when the fracture is isolated",
-        "A combined overhang of about 7 mm or more suggests a torn transverse ligament (rule of Spence); assess the ligament directly on MRI",
+        "A combined overhang of about 7 mm or more suggests a torn transverse ligament (rule of Spence), but its accuracy has been questioned: assess the ligament directly on MRI",
         "Look for other cervical fractures, especially of the axis",
         "This model already overhangs by about 4 mm in total before the fracture, so read the change between before and after",
       ],

@@ -11,6 +11,7 @@
 | `packages/core` | npm パッケージ `bone-atlas`。データ層・計測・姿勢・シーン・シナリオ (`.`) と three.js ビューア (`./three`) |
 | `apps/demo` | Next.js の確認用サイト。**目的は「表示を確かめる → コメントする → Issue になる」だけ。鑑賞・発表・共有用の機能は足さない。** `/cases` が疾患・術式の確認とコメント、`/editor` がランドマークの修正。`/atlas/*` で `assets/` を配信し、`/api/landmarks` と `/api/comments` で保存する |
 | `cdn/bone-atlas.js` | リポジトリを公開するだけで使えるようにした配布物 (three.js 同梱の ESM と `<bone-atlas>` 要素)。`packages/core/src/cdn.ts` から作る生成物だが git に入れる。モデルは隣の `assets/` を読む |
+| `docs/sources.md` | 要点に書いた臨床の数値を文献と照らした記録。数値を足す・変えるときはここにも書く |
 | `docs/scenarios.md` | シナリオの一覧 (生成物。`pnpm docs:scenarios`) |
 | `apps/standalone` | ネットワーク不要の単一ページ版 (Claude のアーティファクト用)。`pnpm site:build` で `dist/` に出る |
 

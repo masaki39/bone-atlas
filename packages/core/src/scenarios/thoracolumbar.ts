@@ -129,7 +129,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     name_ja: "胸椎椎間板ヘルニア (T10/11 正中・石灰化)",
     name_en: "Thoracic disc herniation T10/11",
     summary: "下位胸椎の椎間板が正中へ突出し、前方から脊髄を圧迫する。石灰化していることが多い。",
-    points: ["症状を出すものは下位胸椎 (T8 以下) に多い", "椎弓切除だけで脊髄をよけて摘出すると麻痺の危険が高い", "後側方 (経椎弓根・肋横突起) や前方から、脊髄に触れずに摘出する"],
+    points: ["下位胸椎に多い (最も多い高位は、報告により T7/8 や T11/12)", "椎弓切除だけで脊髄をよけて摘出すると麻痺の危険が高い", "後側方 (経椎弓根・肋横突起) や前方から、脊髄に触れずに摘出する"],
     groups: TL,
     focus: ["T9", "T10", "T11", "T12"],
     view: "left",
@@ -145,7 +145,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     en: {
       name: "Thoracic disc herniation T10/11 (central, calcified)",
       summary: "A lower thoracic disc protrudes in the midline and compresses the cord from the front. It is often calcified.",
-      points: ["Symptomatic herniations cluster in the lower thoracic spine (T8 and below)", "Removing it past the cord through a laminectomy alone carries a high risk of paralysis", "Use a posterolateral (transpedicular, costotransverse) or anterior route that does not touch the cord"],
+      points: ["Most lie in the lower thoracic spine (the most common level is T7/8 or T11/12, depending on the report)", "Removing it past the cord through a laminectomy alone carries a high risk of paralysis", "Use a posterolateral (transpedicular, costotransverse) or anterior route that does not touch the cord"],
       beforeLabel: "Normal",
       afterLabel: "Herniation",
       assumptions: ["Size of the herniation, loss of disc height (25%) and remaining cord diameter (65–70%)"],

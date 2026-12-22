@@ -147,7 +147,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   scheuermann: t(
     "Scheuermann disease",
     "Three or more adjacent bodies are wedged by 5° or more, and thoracic kyphosis increases (Sorensen criteria).",
-    ["Adolescent boys", "TK > 45° is abnormal; surgery is considered around 75°"],
+    ["Adolescent boys", "TK > 45° is abnormal; surgery is considered above 70–75°"],
     "Normal",
     "Scheuermann",
   ),
@@ -315,7 +315,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   ),
   "ponte-scheuermann": t(
     "Ponte osteotomies for Scheuermann kyphosis",
-    "Facets and part of the laminae are removed at several levels around the apex, shortening the back to correct kyphosis: 5–10° per level.",
+    "Facets and part of the laminae are removed at several levels around the apex, shortening the back to correct kyphosis: up to about 10° per level.",
     ["Closing posteriorly (the front opens)", "Correct to a TK of about 40°", "Fuse beyond the ends of the kyphosis"],
     "Kyphosis",
     "After correction",
@@ -391,7 +391,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   accf: t(
     "Anterior cervical corpectomy and fusion (ACCF, C5)",
     "The middle of the body is removed to take away compression behind it (OPLL, osteophytes) and the column is rebuilt with a cage and plate.",
-    ["OPLL behind the body is removed or floated directly", "Keep the trough to 15–18 mm wide to avoid the vertebral arteries", "Graft dislodgement"],
+    ["OPLL behind the body is removed or floated directly", "The trough is about 16 mm wide; the vertebral artery lies only 2–3 mm lateral to the uncinate process", "Graft dislodgement"],
     "OPLL",
     "After ACCF",
     [STEP_ASSUMPTION_EN],
@@ -414,8 +414,9 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "cervical-posterior-fusion": t(
     "Posterior cervical laminectomy and fusion",
     "The C3–C6 laminae are removed and the spine is fixed with pedicle screws at C2 and C7 and lateral mass screws (Magerl) at C3–C6.",
-    ["Lateral mass screws aim 25° lateral and 40° cranial", "For myelopathy with kyphosis or instability", "Check the course of the vertebral artery on CT"],
+    ["Lateral mass screws (Magerl) aim about 25° laterally, and cranially in parallel with the facet joint", "For myelopathy with kyphosis or instability", "Check the course of the vertebral artery on CT"],
     "Myelopathy",
     "After decompression and fusion",
+    ["The direction (25° lateral, 40° cranial) and length (14 mm) of the lateral mass screws drawn here were chosen for this model"],
   ),
 };

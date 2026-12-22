@@ -1,0 +1,26 @@
+# 臨床の数値の照合
+
+シナリオの要点 (`points`・`summary`) に書いた数値を、文献と照らした記録。2026-12-22 に確認。
+
+**確認の範囲:** Web 検索で出た抄録・本文の抜粋と突き合わせたもので、論文の全文は読んでいない。ここにない数値は未照合。図のために決めた量は各シナリオの「推定値」にある。
+
+| 項目 | 記述 | 照合の結果 | 出典 |
+|---|---|---|---|
+| 椎体骨折の程度 (Genant) | 20–25 / 25–40 / 40% 以上 | 一致 | [PMC3591834](https://pmc.ncbi.nlm.nih.gov/articles/PMC3591834), [Genant 1993](https://pubmed.ncbi.nlm.nih.gov/8237484/) |
+| PSO の矯正 | 1 椎で約 30° | 一致 (報告は 20–35°) | [PMC5420824](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420824), [AJNR 2018](https://www.ajnr.org/content/ajnr/39/4/606.full.pdf) |
+| Ponte 骨切りの矯正 | 1 椎間でおよそ 10° まで | **修正** (5–10° → 報告は 8–11°。Ponte だけの値は見つからず、後方要素の骨切り全体の値) | 同上 |
+| Scheuermann 病の手術 | 70–75° を超えると考える | **修正** (75° 前後 → 70° とする報告が多く、幅は 50–80°) | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238), [ESJ 2005](https://pubmed.ncbi.nlm.nih.gov/15830215/) |
+| Sorensen の基準 | 連続 3 椎体が 5° 以上楔状化 | 一致 | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238) |
+| 特発性側弯症の装具と手術 | 装具 25–45°、手術 45–50° 以上 | おおむね一致 (装具の上限を 40° とする出典もある) | [AAFP 2024](https://www.aafp.org/fpe/2024/544-musculoskeletal-issues-children-adolescents/adolescent-idiopathic-scoliosis), [PMC11297403](https://pmc.ncbi.nlm.nih.gov/articles/PMC11297403) |
+| 特発性側弯症の矯正率 | 60–70% | 一致 (椎弓根スクリューで 57–73%) | [PMC3364343](https://pmc.ncbi.nlm.nih.gov/articles/PMC3364343), [PMC4998902](https://pmc.ncbi.nlm.nih.gov/articles/PMC4998902) |
+| 胸椎椎間板ヘルニアの高位 | 下位胸椎に多い。最多は T7/8 か T11/12 | **修正** (「T8 以下」→ 最多を T7/8 とする大きな報告がある) | [ESJ 2026](https://link.springer.com/article/10.1007/s00586-026-09797-1), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470388/) |
+| 胸椎 OLF の高位 | T10–T12 に多い | 一致 | [PMC6698571](https://pmc.ncbi.nlm.nih.gov/articles/PMC6698571), [PMC12898095](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12898095/) |
+| DISH | 連続する 4 椎体以上、右前方 | 一致 (Resnick) | [PMC9914876](https://pmc.ncbi.nlm.nih.gov/articles/PMC9914876), [Radiopaedia](https://radiopaedia.org/articles/diffuse-idiopathic-skeletal-hyperostosis) |
+| 頸椎椎体亜全摘の幅 | 16 mm 前後、椎骨動脈は鉤状突起の 2–3 mm 外側 | **修正** (「15–18 mm まで」の出典は見つからず。報告は 14–20 mm・平均 16.4 mm、距離は 1.7–2.8 mm) | [J-STAGE](https://www.jstage.jst.go.jp/article/spinalsurg/11/1/11_KJ00003710501/_article/-char/en), [PubMed 23133716](https://pubmed.ncbi.nlm.nih.gov/23133716/) |
+| 外側塊スクリュー (Magerl) | 外側へ約 25°、頭側へは椎間関節と平行 | **修正** (頭側 40° の出典は見つからず。約 30° とする報告がある。図の 40° は推定値として表示) | [PMC3376780](https://pmc.ncbi.nlm.nih.gov/articles/PMC3376780), [PMC2899841](https://pmc.ncbi.nlm.nih.gov/articles/PMC2899841) |
+| 発育性の頸部脊柱管狭窄 | 13 mm 未満 | 一致 (高位別の基準を出した報告もある) | [PMC3508210](https://pmc.ncbi.nlm.nih.gov/articles/PMC3508210), [BJJ 2024](https://boneandjoint.org.uk/Article/10.1302/0301-620X.106B11.BJJ-2024-0166.R2) |
+| ADI・PADI | 3 mm 超が異常、14 mm 以下で危険 | 一致 | [BMC Surg 2020](https://bmcsurg.biomedcentral.com/articles/10.1186/s12893-020-00900-x), [Orthobullets](https://orthobullets.com/topicview?id=2049) |
+| Jefferson 骨折のはみ出し | 合計約 7 mm 以上 (Spence) | 値は一致。**追記** (精度を疑う研究がある) | [PMC6919349](https://pmc.ncbi.nlm.nih.gov/articles/PMC6919349), [Weill Cornell](https://vivo.weill.cornell.edu/display/pubid23658043) |
+| 歯突起骨折 II 型の偽関節 | 5 mm を超える転位、後方転位、高齢 | **修正** (5–6 mm → 5 mm。高齢は関連なしとする報告もある) | [PubMed 15568528](https://pubmed.ncbi.nlm.nih.gov/15568528/), [StatPearls](https://www.statpearls.com/point-of-care/26136) |
+| 頸椎椎間関節脱臼のすべり | 片側約 25%、両側 50% 以上 | 一致 | [Utah](https://collections.lib.utah.edu/dl_files/e6/d9/e6d99236496989463ff9c3c9fdc3a92b5c363d75.pdf), [Insights Imaging 2014](https://insightsimaging.springeropen.com/articles/10.1007/s13244-014-0311-y/figures/14) |
+| 棘突起間スペーサーの再手術 | 除圧術より多い | 一致 (8.3% と 3.9%) | [PMC7435320](https://pmc.ncbi.nlm.nih.gov/articles/PMC7435320), [PMC10659713](https://pmc.ncbi.nlm.nih.gov/articles/PMC10659713/) |
