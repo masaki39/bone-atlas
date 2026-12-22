@@ -1,3 +1,5 @@
+import { ROOT_ASSUMPTION_EN } from "./scenarios/roots";
+
 /** English text of the built-in scenarios (the Japanese text lives in scenarios.ts). */
 export interface ScenarioText {
   name: string;
@@ -66,6 +68,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The defect is a narrow cleft (red), not missing bone; the lamina is detached but keeps its shape", "The canal widens because the lamina stays; the root is compressed in the foramen", "A high PI is a risk factor for slip"],
     "Pars defect",
     "Slip",
+    [ROOT_ASSUMPTION_EN],
   ),
   "lumbar-disc-herniation": t(
     "Lumbar disc herniation (L4/5, left paracentral)",
@@ -73,6 +76,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Most common at L4/5 and L5/S1", "Paracentral → lower root, foraminal → same-level root", "Most resorb spontaneously"],
     "Normal",
     "Herniation",
+    [ROOT_ASSUMPTION_EN],
   ),
   "lumbar-canal-stenosis": t(
     "Lumbar spinal canal stenosis (L3/4 and L4/5)",
@@ -80,6 +84,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Neurogenic claudication, relieved by bending forward", "The ligamentum flavum spans from the underside of the upper lamina to the top edge of the lower one; thickest near the facets, it buckles into the canal as the disc loses height", "Hourglass narrowing of the dural sac"],
     "Normal",
     "Stenosis",
+    [ROOT_ASSUMPTION_EN],
   ),
 
   // ---------------------------------------------------------------- cervical disease
@@ -89,6 +94,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Most common at C5/6 and C6/7", "Central → myelopathy, lateral → radiculopathy", "Cervical roots exit above the vertebra of the same number"],
     "Normal",
     "Herniation",
+    [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
   ),
   "cervical-myelopathy": t(
     "Cervical spondylotic myelopathy (multilevel)",
@@ -225,6 +231,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Part of the L4 lower lamina and L5 upper lamina is removed", "The herniation sits in the axilla or shoulder of the traversing (L5) root"],
     "Herniation",
     "After removal",
+    [ROOT_ASSUMPTION_EN],
   ),
   fess: t(
     "Full-endoscopic transforaminal discectomy (FESS)",
@@ -232,6 +239,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Possible under local anaesthesia", "Good for foraminal and extraforaminal herniations", "At L5/S1 the iliac crest may be in the way"],
     "Foraminal herniation",
     "After removal",
+    [ROOT_ASSUMPTION_EN, "The 10 mm herniation and its 4 mm upward migration are chosen for illustration"],
   ),
   plif: t(
     "Posterior lumbar interbody fusion (PLIF)",
@@ -239,6 +247,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Medial facetectomy on both sides", "Take care when retracting the dural sac and roots", "Restores disc height and lordosis"],
     "Degenerative slip",
     "After PLIF",
+    [ROOT_ASSUMPTION_EN],
   ),
   tlif: t(
     "Transforaminal lumbar interbody fusion (TLIF)",
@@ -246,6 +255,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The L4 inferior and L5 superior articular processes are removed on one side", "The cage lies obliquely and is pushed forward to create lordosis", "The ligamentum flavum is removed only on the approach side; the other side stays and is decompressed indirectly as disc height returns"],
     "Degenerative slip",
     "After TLIF",
+    [ROOT_ASSUMPTION_EN],
   ),
   llif: t(
     "Lateral lumbar interbody fusion (XLIF / LLIF)",
@@ -334,6 +344,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Smith-Robinson approach (between sternocleidomastoid and trachea / oesophagus)", "Beware recurrent laryngeal nerve and oesophageal injury", "Adjacent segment disease"],
     "Herniation",
     "After ACDF",
+    [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
   ),
   "acdf-2level": t(
     "Two-level ACDF (C4–C6)",
@@ -348,6 +359,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Aims to reduce adjacent segment disease", "Not for severe degeneration, kyphosis or instability", "Heterotopic ossification"],
     "Herniation",
     "Disc replacement",
+    [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
   ),
   accf: t(
     "Anterior cervical corpectomy and fusion (ACCF, C5)",

@@ -447,7 +447,7 @@ export class AtlasViewer {
     const anky = this.boneMaterial.clone();
     // ケージ・人工椎間板に置き換えた椎間板は描かない
     const soft = spec.soft ?? {};
-    this.soft = new SoftTissue(ctx, { ...soft, removed: [...new Set([...(soft.removed ?? []), ...replacedDiscs(spec)])] }, anky);
+    this.soft = new SoftTissue(ctx, { ...soft, removed: [...new Set([...(soft.removed ?? []), ...replacedDiscs(spec)])] }, anky, this.locale);
     this.root.add(this.soft.group);
     if (spec.implants?.length || spec.arrows?.length) {
       this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);

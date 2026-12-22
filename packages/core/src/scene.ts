@@ -98,6 +98,24 @@ export interface LigamentSpec {
   side?: Side;
 }
 
+/**
+ * 神経根。硬膜管を出て外側陥凹を通り、椎弓根の下 (胸椎・腰椎) / 上 (頸椎) から椎間孔を出る。
+ * 描けるのは C3–C8・T1–L5 と S1 (仙骨管に入る所まで)。
+ */
+export interface RootSpec {
+  /** 根の名前 ("L5"、"C6"、"C8"、"S1") */
+  root: string;
+  /** 省略で両側 */
+  side?: Side;
+  /**
+   * 圧迫される場所。橙色にして扁平にする。
+   * hernia: 同じ側のヘルニアに押されて曲がる / recess: 外側陥凹 / foramen: 椎間孔
+   */
+  compressed?: "hernia" | "recess" | "foramen";
+  /** 名前を表示する (両側のときは左だけに付ける) */
+  label?: boolean;
+}
+
 export interface SoftTissueSpec {
   /** 椎間板を表示 (既定 true) */
   discs?: boolean;
@@ -117,6 +135,8 @@ export interface SoftTissueSpec {
   hernias?: HerniaSpec[];
   /** 腫瘍・膿瘍 */
   masses?: MassSpec[];
+  /** 神経根 (既定では描かない) */
+  roots?: RootSpec[];
   opll?: OpllSpec;
   /** 黄色靱帯骨化 / 肥厚 */
   flavum?: LigamentSpec[];

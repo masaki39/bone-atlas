@@ -5,6 +5,10 @@
 - Cervical OPLL is drawn as one smooth ridge, thickest in the midline, instead of blocks; it pushes the cord backwards. Mixed type: continuous above, segmental below.
 - Every resection and osteotomy is cut by planes with filled cut faces (it used to pick whole triangles, which left jagged edges); laminotomy and facetectomy windows have rounded corners, and laminotomy keeps the spinous process.
 - `ScenarioText.assumptions`: values that were estimated or chosen for illustration.
+- Nerve roots: `soft.roots` (`RootSpec`: `root`, `side`, `compressed`, `label`) draws C3–C8, T1–L5 and S1 from the dural sac through the lateral recess and foramen, with the dorsal root ganglion. The course is computed from the bone so that it clears it, follows the pose, and is pushed and flattened by a herniation on the same side. S1 is drawn only as far as the sacral canal; C1 and C2 are not drawn.
+- `rootExit`, `exitingRoot`, `traversingRoot`, `rootPath`, `rootRadius`, `NERVE_ROOTS`.
+- Four new scenarios: lumbar and cervical nerve roots, foraminal and extraforaminal L4/5 herniation. Roots are also shown in the lumbar and cervical herniation, stenosis, isthmic slip, MED, FESS, PLIF, TLIF, ACDF and cervical disc replacement scenarios.
+- Paracentral cervical herniations sit further lateral, next to the exiting root. The lumbar herniation scenario now opens in the posterior view.
 
 ## 0.1.0
 

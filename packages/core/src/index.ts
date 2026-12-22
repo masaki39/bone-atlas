@@ -6,6 +6,8 @@ export * from "./pose";
 export * from "./scene";
 export * from "./deform";
 export * from "./discfit";
+export { exitingRoot, NERVE_ROOTS, rootExit, rootPath, rootRadius, traversingRoot } from "./roots";
+export type { RootExit, RootId, RootSource, RootStation, RootZone } from "./roots";
 export { Atlas, createAtlas, DEFAULT_ASSET_URL, loadAtlas } from "./atlas";
 export type { InlineModels, LoadAtlasOptions } from "./atlas";
 export * from "./i18n";
