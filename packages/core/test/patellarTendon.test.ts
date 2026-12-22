@@ -32,9 +32,21 @@ describe("patellar tendon", () => {
     }
   });
 
-  it("the high patella stays clear of the femur", () => {
+  it("the knots lie on the front of the patella, one near each pole", () => {
     for (const s of SIDES) {
-      const specs = [patellaAlta(s, { up: 28, forward: 6, tilt: 6 })];
+      const [high, low, center] = [`patellar_knot_${s}`, `patellar_knot_low_${s}`, `patella_center_${s}`].map(at);
+      for (const p of [high, low]) expect(distanceToSurface(geometry(`patella_${s}`), p)).toBeLessThan(0.5);
+      expect(high[1]).toBeGreaterThan(center[1]);
+      expect(low[1]).toBeLessThan(center[1]);
+    }
+  });
+
+  it.each([
+    ["high", { up: 28, forward: 6, tilt: 6 }],
+    ["low", { up: -4, forward: 1 }],
+  ])("the %s patella stays clear of the femur", (_, move) => {
+    for (const s of SIDES) {
+      const specs = [patellaAlta(s, move)];
       const pos = geometry(`patella_${s}`).positions;
       const femur = geometry(`femur_${s}`);
       for (let i = 0; i < pos.length; i += 15) {

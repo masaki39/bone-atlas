@@ -669,7 +669,7 @@ export function patellaFracture(side: Side, m: { gap?: number; forward?: number;
   return { bone: `patella_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: 0 }], pivot: [0, 0, -7], rotate: [-tilt, 0, 0], shift: [0, gap, forward] }, { planes: [] }] };
 }
 
-/** 膝蓋腱断裂で、膝蓋骨が大腿四頭筋に引かれて上がる。up: 上がる量、forward: 大腿骨の前面に乗って前へ出る量 (mm)、tilt: 下端が前へ起きる角度 (度)。 */
+/** 膝蓋腱断裂で、膝蓋骨が大腿四頭筋に引かれて上がる。up: 上がる量 (大腿四頭筋腱の断裂で下がるときは負)、forward: 大腿骨の前面に乗って前へ出る量 (mm)、tilt: 下端が前へ起きる角度 (度)。 */
 export function patellaAlta(side: Side, m: { up?: number; forward?: number; tilt?: number } = {}): FractureSpec {
   return { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.up ?? 0, m.forward ?? 0] }] };
 }
