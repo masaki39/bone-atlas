@@ -113,6 +113,10 @@ body:has(.cases.embed) .topbar { display: none; }
 .scrub .play { min-width: 76px; }
 .scrub .phase { max-width: 26%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scrub output { width: 42px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.steps li { flex: 1 1 0; min-width: 0; }
+.steps button { width: 100%; height: 100%; padding: 3px 8px; font-size: 12px; line-height: 1.35; text-align: left; }
+.steps span { font-weight: 700; margin-right: 2px; }
 .tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 .tools .row { align-items: center; }
 .tools button { font-size: 13px; padding: 2px 9px; }
@@ -185,6 +189,7 @@ body:has(.cases.embed) .topbar { display: none; }
   .scrub input { order: 5; flex: 1 0 70%; height: 36px; }
   .scrub output { order: 6; }
   .scrub .phase { flex: 1; max-width: none; min-width: 0; }
+  .steps { flex-direction: column; gap: 4px; }
   .case-controls button { padding: 6px 10px; }
   .case-info { border-left: 0; overflow-y: visible; padding: 16px 12px; }
   .credit { padding: 4px 12px; font-size: 10px; line-height: 1.4; }

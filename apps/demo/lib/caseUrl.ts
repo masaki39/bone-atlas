@@ -32,7 +32,8 @@ function parsePhase(p: string | null): number | null {
 
 /** 位置 0–1 を phase の値 (before / after / 百分率) にする。 */
 export function formatPhase(pos: number): string {
-  const pct = Math.round(pos * 100);
+  // 手順の区切り (1/3 など) に戻れるように 0.1% まで残す
+  const pct = Math.round(pos * 1000) / 10;
   return pos <= 0 ? "before" : pos >= 1 ? "after" : String(Math.min(99, Math.max(1, pct)));
 }
 

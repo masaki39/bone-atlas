@@ -41,7 +41,7 @@ async function openPage() {
       v.applyScene(s.before);
       v.setSection(s.section ?? null);
       v.setView(view ?? s.view);
-      v.frameScenes([s.before, s.after], s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur")), s.focus ? 1.25 : 1.05);
+      v.frameScenes(B.scenarioStages(s), s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur")), s.focus ? 1.25 : 1.05);
       const spec = s[phase];
       v.applyScene(lateral ? { ...spec, ghost: [...(spec.ghost ?? []), "hip_R", "hip_L"] } : spec);
       v.tick();

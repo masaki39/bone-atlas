@@ -29,6 +29,10 @@ export interface ScenarioDef {
   measures: MeasureDef[];
   before: SceneSpec;
   after: SceneSpec;
+  /** 手順を追って見せる途中の状態 (before → steps → after の順に動く)。before と after から作る */
+  steps?: (before: SceneSpec, after: SceneSpec) => SceneSpec[];
+  /** 各段階で何をするか。段階の数は steps + 1 (最後が after へ)。英語も同じ数だけ書く */
+  stepLabels?: string[];
   beforeLabel: string;
   afterLabel: string;
   /** 英語の文。省略時は scenarios.en.ts から引く */
@@ -64,6 +68,23 @@ export function cervicalFusion(from: string, to: string): ImplantSpec[] {
     ...bilateralRods(3.5),
   ];
 }
+
+/**
+ * 椎間固定の途中の状態: (骨の切除) → 椎間板切除 → 椎間を広げる → インプラント (after.implants を並びの順に入れる)。
+ * placed は、途中の各状態で入っているインプラントの数。全部入った状態が after なので、それより少ない数だけを渡す。
+ */
+export function interbodySteps(before: SceneSpec, after: SceneSpec, joints: string[], placed: number[] = []): SceneSpec[] {
+  const opened: SceneSpec = { ...after, soft: { ...after.soft, removed: joints }, implants: [] };
+  const excised: SceneSpec = { ...opened, pose: before.pose };
+  const steps = [excised, opened, ...placed.map((n): SceneSpec => ({ ...opened, implants: after.implants!.slice(0, n) }))];
+  if (!after.cuts?.length) return steps;
+  // 骨を切除した時点では椎間板はまだある
+  return [{ ...excised, soft: { ...after.soft, degenerated: before.soft?.degenerated } }, ...steps];
+}
+
+/** 手順のあるシナリオに共通の但し書き */
+export const STEP_ASSUMPTION = "手順の順番は代表的な一例で、術者や症例によって変わる";
+export const STEP_ASSUMPTION_EN = "The order of the steps is one common example; it varies with the surgeon and the case";
 
 export const both = (bone: string, kind: CutSpec["kind"], part?: CutSpec["part"]): CutSpec[] => [
   { bone, kind, side: "L", part },

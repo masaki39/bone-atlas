@@ -1,3 +1,4 @@
+import { STEP_ASSUMPTION_EN } from "./scenarioKit";
 import { ROOT_ASSUMPTION_EN } from "./scenarios/roots";
 
 /** English text of the built-in scenarios (the Japanese text lives in scenarios.ts). */
@@ -11,15 +12,18 @@ export interface ScenarioText {
   afterLabel: string;
   /** numbers in this scenario that were estimated or chosen for illustration, not taken from a source (shown to the reader as such) */
   assumptions?: string[];
+  /** what is done on the way from each state to the next, for a scenario with intermediate `steps` (one more than `steps`) */
+  steps?: string[];
 }
 
-const t = (name: string, summary: string, points: string[], beforeLabel: string, afterLabel: string, assumptions?: string[]): ScenarioText => ({
+const t = (name: string, summary: string, points: string[], beforeLabel: string, afterLabel: string, assumptions?: string[], steps?: string[]): ScenarioText => ({
   name,
   summary,
   points,
   beforeLabel,
   afterLabel,
   ...(assumptions && { assumptions }),
+  ...(steps && { steps }),
 });
 
 const OPLL_POINTS = [
@@ -250,7 +254,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Medial facetectomy on both sides", "Take care when retracting the dural sac and roots", "Restores disc height and lordosis"],
     "Degenerative slip",
     "After PLIF",
-    [ROOT_ASSUMPTION_EN],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
+    ["Remove the lamina and medial facets", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with screws and rods"],
   ),
   tlif: t(
     "Transforaminal lumbar interbody fusion (TLIF)",
@@ -258,7 +263,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The L4 inferior and L5 superior articular processes are removed on one side", "The cage lies obliquely and is pushed forward to create lordosis", "The ligamentum flavum is removed only on the approach side; the other side stays and is decompressed indirectly as disc height returns"],
     "Degenerative slip",
     "After TLIF",
-    [ROOT_ASSUMPTION_EN],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],
+    ["Remove one facet joint", "Remove the disc", "Distract and reduce the slip", "Insert the cage obliquely", "Fix with screws and rods"],
   ),
   llif: t(
     "Lateral lumbar interbody fusion (XLIF / LLIF)",
@@ -266,6 +272,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The cage rests on the ring apophysis on both sides", "Beware the lumbar plexus in the psoas (neuromonitoring)", "L5/S1 cannot be reached past the iliac crest", "The ligamentum flavum is not removed; restoring disc height stretches it so it buckles less into the canal"],
     "Degenerative slip",
     "After LLIF (indirect decompression)",
+    [STEP_ASSUMPTION_EN],
+    ["Remove the disc from the side", "Distract the disc space", "Insert the cage from the side"],
   ),
   olif: t(
     "Oblique lateral interbody fusion (OLIF)",
@@ -273,6 +281,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The psoas is not split, so plexus injury is rare", "Beware the great vessels, ureter and sympathetic chain", "Percutaneous screws are often added from behind"],
     "Degenerative slip",
     "After OLIF",
+    [STEP_ASSUMPTION_EN],
+    ["Remove the disc obliquely", "Distract the disc space", "Insert the cage", "Fix with screws and rods from behind"],
   ),
   alif: t(
     "Anterior lumbar interbody fusion (ALIF, L5/S1)",
@@ -280,6 +290,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["L5/S1 lies below the bifurcation of the common iliac vessels", "Superior hypogastric plexus injury causes retrograde ejaculation", "12–20° lordotic cages"],
     "Disc degeneration",
     "After ALIF",
+    [STEP_ASSUMPTION_EN],
+    ["Remove the disc from the front", "Distract and restore lordosis", "Insert the lordotic cage"],
   ),
 
   // ---------------------------------------------------------------- deformity and trauma surgery
@@ -347,7 +359,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Smith-Robinson approach (between sternocleidomastoid and trachea / oesophagus)", "Beware recurrent laryngeal nerve and oesophageal injury", "Adjacent segment disease"],
     "Herniation",
     "After ACDF",
-    [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
+    ["Remove the disc and herniation", "Distract the disc space", "Insert the cage", "Fix the plate"],
   ),
   "acdf-2level": t(
     "Two-level ACDF (C4–C6)",
@@ -355,6 +368,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Non-union increases with more levels", "Choose cages that restore lordosis"],
     "Myelopathy",
     "After two-level ACDF",
+    [STEP_ASSUMPTION_EN],
+    ["Remove the C4/5 and C5/6 discs", "Distract the disc spaces", "Insert the C4/5 cage", "Insert the C5/6 cage", "Fix the plate"],
   ),
   "cervical-tdr": t(
     "Cervical total disc replacement (C5/6)",
@@ -362,7 +377,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Aims to reduce adjacent segment disease", "Not for severe degeneration, kyphosis or instability", "Heterotopic ossification"],
     "Herniation",
     "Disc replacement",
-    [ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],
+    ["Remove the disc and herniation", "Distract the disc space", "Insert the artificial disc"],
   ),
   accf: t(
     "Anterior cervical corpectomy and fusion (ACCF, C5)",
@@ -370,6 +386,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["OPLL behind the body is removed or floated directly", "Keep the trough to 15–18 mm wide to avoid the vertebral arteries", "Graft dislodgement"],
     "OPLL",
     "After ACCF",
+    [STEP_ASSUMPTION_EN],
+    ["Remove the C4/5 and C5/6 discs", "Resect the C5 body and distract", "Replace the body with a cage", "Fix the plate"],
   ),
   "laminoplasty-open-door": t(
     "Open-door laminoplasty (Hirabayashi)",

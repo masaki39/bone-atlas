@@ -1,7 +1,8 @@
 import { vertebraRange } from "../anatomy";
 import { changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
-import { ALL, both, CERVICAL, fusion, L, LUMBAR, m, TL, type ScenarioDef } from "../scenarioKit";
+import { ALL, both, CERVICAL, fusion, interbodySteps, L, LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
+import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
 /*
  * 胸腰椎・腰仙椎・骨盤の追加シナリオ (感染・腫瘍・固定術後の障害・高度すべりなど) と、頸椎後方椎間孔拡大術。
@@ -375,6 +376,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "TDR" }],
       arrows: [{ joint: "L4", approach: "anterior" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["L4"]),
+    stepLabels: ["前方から椎間板を切除", "椎間を広げる", "人工椎間板を挿入"],
     beforeLabel: "椎間板変性",
     afterLabel: "人工椎間板",
     en: {
@@ -383,9 +386,10 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["For single-level discogenic pain; the indication is narrow", "Slip, facet arthrosis and osteoporosis are contraindications", "The approach passes the great vessels; revision is difficult", "Unlike a fusion, the level can still flex and extend"],
       beforeLabel: "Disc degeneration",
       afterLabel: "Artificial disc",
-      assumptions: ["Loss of disc height before surgery (50%), height (+35%) and extension (6°) after it", "Footprint of the implant (about 80% of the endplate)"],
+      steps: ["Remove the disc from the front", "Distract the disc space", "Insert the artificial disc"],
+      assumptions: [STEP_ASSUMPTION_EN, "Loss of disc height before surgery (50%), height (+35%) and extension (6°) after it", "Footprint of the implant (about 80% of the endplate)"],
     },
-    assumptions: ["術前の椎間板高の減少 (50%)、術後の高さ (+35%) と伸展 (6°)", "インプラントの大きさ (終板の約 80%)"],
+    assumptions: [STEP_ASSUMPTION, "術前の椎間板高の減少 (50%)、術後の高さ (+35%) と伸展 (6°)", "インプラントの大きさ (終板の約 80%)"],
   },
   {
     id: "interspinous-spacer",
@@ -481,14 +485,16 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     name_ja: "頸椎後方椎間孔拡大術 (keyhole, C5/6 左)",
     name_en: "Posterior cervical foraminotomy C5/6",
     summary: "後方から椎弓と椎間関節の内側だけを丸く削り、椎間孔の後ろの壁を開いて C6 神経根を除圧する。固定はしない。",
-    points: ["片側の神経根症 (外側ヘルニア・椎間孔の骨棘) が対象", "椎間関節の切除は半分までにして不安定性を防ぐ", "椎間の動きが残り、前方手術の合併症 (嚥下障害・反回神経麻痺) を避けられる", "正中の圧迫や後弯には向かない"],
+    points: ["片側の神経根症 (外側ヘルニア・椎間孔の骨棘) が対象", "削った窓の奥に、外へ横向きに走る C6 の根が見える", "椎間関節の切除は半分までにして不安定性を防ぐ", "椎間の動きが残り、前方手術の合併症 (嚥下障害・反回神経麻痺) を避けられる", "正中の圧迫や後弯には向かない"],
     groups: CERVICAL,
     focus: ["C4", "C5", "C6", "C7"],
     view: "posterior",
     measures: [L.discHeight("C5"), ...m("CL")],
-    before: { soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "foraminal", side: "L", size: 6 }] } },
+    before: { soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "foraminal", side: "L", size: 6, migration: -1.5 }], roots: nerveRoots(["C5", "C6", "C7"], [{ root: "C6", by: "hernia", side: "L" }]) } },
     after: {
-      soft: { degenerated: ["C5"] },
+      // 窓の奥の根が見えるように、切除した骨は残さない
+      showResected: false,
+      soft: { degenerated: ["C5"], roots: nerveRoots(["C5", "C6", "C7"]) },
       cuts: [
         { bone: "C5", kind: "foraminotomy", side: "L", part: "inferior" },
         { bone: "C6", kind: "foraminotomy", side: "L", part: "superior" },
@@ -499,11 +505,11 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     en: {
       name: "Posterior cervical foraminotomy (keyhole, left C5/6)",
       summary: "Only the inner part of the lamina and facet joint is drilled away in a round window from behind, opening the back wall of the foramen to free the C6 root. No fusion.",
-      points: ["For one-sided radiculopathy (lateral herniation, foraminal spur)", "Remove no more than half of the facet joint to avoid instability", "Motion is kept and the complications of anterior surgery (dysphagia, recurrent nerve palsy) are avoided", "Not suited to midline compression or kyphosis"],
+      points: ["For one-sided radiculopathy (lateral herniation, foraminal spur)", "The C6 root is seen running outwards in the depth of the window", "Remove no more than half of the facet joint to avoid instability", "Motion is kept and the complications of anterior surgery (dysphagia, recurrent nerve palsy) are avoided", "Not suited to midline compression or kyphosis"],
       beforeLabel: "Lateral herniation",
       afterLabel: "After foraminotomy",
-      assumptions: ["Size (5 mm radius) and position of the bone window, and size of the herniation"],
+      assumptions: [ROOT_ASSUMPTION_EN, "Size (5 mm radius) and position of the bone window, and size (6 mm) and downward migration (1.5 mm) of the herniation"],
     },
-    assumptions: ["骨の窓の大きさ (半径 5 mm) と位置、ヘルニアの大きさ"],
+    assumptions: [ROOT_ASSUMPTION, "骨の窓の大きさ (半径 5 mm) と位置、ヘルニアの大きさ (6 mm) と尾側への移動 (1.5 mm)"],
   },
 ];

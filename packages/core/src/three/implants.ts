@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, HEX_FACES, rayDistances, type DiscClearance } from "../discfit";
-import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type ImplantSpec } from "../scene";
+import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, markMaterial, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
 
@@ -73,6 +73,9 @@ export function approachDirection(kind: ApproachKind, side: Side = "L"): { dir: 
       return { dir: [s * 0.2, 0.15, -1], offsets: [[s * 8, 0, 0]] };
   }
 }
+
+/** ケージを入れてくる向き */
+const CAGE_APPROACH: Record<CageType, ApproachKind> = { PLIF: "posterior", TLIF: "posterolateral", LLIF: "lateral", OLIF: "oblique", ALIF: "anterior", ACDF: "anterior", TDR: "anterior" };
 
 const APPROACH_NAME: Record<"en" | "ja", Record<ApproachKind, string>> = {
   en: {
@@ -174,14 +177,71 @@ export class Implants {
   /** 進入路の名前 */
   readonly labels: CSS2DObject[] = [];
   private readonly locale: "en" | "ja";
+  /** 術野の外から入ってくる部品 (`enter`)。dir は親の座標での引き出す向きと距離 */
+  private readonly moving: { object: THREE.Object3D; base: THREE.Vector3; out: THREE.Vector3 }[] = [];
 
-  constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en") {
+  /** entering に挙げたもの (specs の要素) は `enter(t)` で外から入れて見せられる */
+  constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<ImplantSpec> = new Set()) {
     this.locale = locale;
     this.group.name = "implants";
-    for (const s of specs) if (s.kind !== "rod") this.add(ctx, s);
-    for (const s of specs) if (s.kind === "rod") this.addRod(s.side, s.diameter);
+    const track = (s: ImplantSpec, build: () => void) => {
+      const [a, g] = [this.attached.length, this.group.children.length];
+      build();
+      if (!entering.has(s)) return;
+      for (const object of [...this.attached.slice(a), ...this.group.children.slice(g)]) this.addMoving(ctx, s, object);
+    };
+    for (const s of specs) if (s.kind !== "rod") track(s, () => this.add(ctx, s));
+    for (const s of specs) if (s.kind === "rod") track(s, () => this.addRod(s.side, s.diameter));
     for (const a of arrows) this.addArrow(ctx, a);
     this.update(ctx);
+  }
+
+  /** 部品の入ってくる向きを決める。骨に付くものは骨の座標、骨をまたぐもの (プレート・ロッドなど) は atlas 座標。 */
+  private addMoving(ctx: SceneContext, s: ImplantSpec, object: THREE.Object3D): void {
+    const out = new THREE.Vector3();
+    const local = (bone: string, d: Local) => {
+      const f = ctx.frame(bone);
+      return f ? out.set(...dirFromLocal(f, d)) : out;
+    };
+    const lateral = (side: Side | undefined): Local => [side === "R" ? -1 : 1, 0, 0];
+    switch (s.kind) {
+      case "screw":
+        if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
+        break;
+      case "cage":
+        local(below(s.joint)!, approachDirection(CAGE_APPROACH[s.type], s.side).dir);
+        break;
+      case "siImplant":
+        local("sacrum", lateral(s.side));
+        break;
+      case "plate":
+      case "corpectomyCage":
+        out.copy((object.userData.axis as THREE.Vector3 | undefined) ?? new THREE.Vector3(0, 0, 1));
+        break;
+      case "rod":
+      case "interspinous":
+        out.set(0, 0, -1);
+        break;
+      default: // 歯突起スクリュー・セメント・レトラクターは動かさず、最後に現れる
+        object.visible = false;
+        return;
+    }
+    const cervical = regionOf(s.kind === "cage" || s.kind === "interspinous" ? s.joint : s.kind === "plate" ? s.from : s.kind === "corpectomyCage" ? s.above : s.kind === "screw" ? s.bone : "L4") === "cervical";
+    out.multiplyScalar(cervical ? 45 : 70);
+    this.moving.push({ object, base: object.position.clone(), out });
+  }
+
+  /** 入ってくる途中の位置にする (0 = 術野の外、1 = 置き終わり)。 */
+  enter(t: number): void {
+    for (const m of this.moving) m.object.position.copy(m.base).addScaledVector(m.out, 1 - t);
+  }
+
+  /** 毎回 matrix を書き換える部品を、動かせるように入れ物に入れて加える。 */
+  private addHeld(mesh: THREE.Mesh): void {
+    const holder = new THREE.Group();
+    holder.name = mesh.name;
+    holder.add(mesh);
+    this.group.add(holder);
   }
 
   private attach(ctx: SceneContext, bone: string, at: Vec3, obj: THREE.Object3D): void {
@@ -271,6 +331,7 @@ export class Implants {
       tube.name = `sleeve-${bone}-${side}`;
       body.add(tube);
     }
+    body.userData.axis = dir.clone().negate();
     this.attach(ctx, ownerBone, ctx.local(eid), body);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
@@ -370,12 +431,13 @@ export class Implants {
     const strut = new Strut({ a: { bone: from, p: top }, b: { bone: to, p: bottom }, normal: fa.ant, width: 16, thickness: 2.4, offset: 1.2, material: this.materials.ti });
     strut.mesh.name = `plate-${from}-${to}`;
     this.struts.push(strut);
-    this.group.add(strut.mesh);
+    this.addHeld(strut.mesh);
     for (const [bone, f, u] of [[from, fa, fa.uSup * 0.4], [to, fb, fb.uInf * 0.4]] as const) {
       for (const l of [5, -5]) {
         const a = v3(fromLocal(f, [l, u, f.aAnt + 2]));
         const b = v3(fromLocal(f, [l * 0.6, u, f.aAnt - 13]));
         const m = cylinderBetween(a, b, 2, this.materials.ti);
+        m.userData.axis = v3(f.ant);
         this.attach(ctx, bone, f.origin, m);
       }
     }
@@ -401,7 +463,7 @@ export class Implants {
     const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 1, 12, 6, true), new THREE.MeshBasicMaterial({ color: 0x5c6670, wireframe: true }));
     strut.mesh.add(wire);
     this.struts.push(strut);
-    this.group.add(strut.mesh);
+    this.addHeld(strut.mesh);
   }
 
   // ------------------------------------------------------------ 棘突起間スペーサー
@@ -430,7 +492,7 @@ export class Implants {
       const s = new Strut({ a: { bone: joint, p }, b: { bone: lower, p: q }, normal: fu.ant, width, thickness, material: this.materials.ti });
       s.mesh.name = `interspinous-${joint}`;
       this.struts.push(s);
-      this.group.add(s.mesh);
+      this.addHeld(s.mesh);
     };
     const shift = (f: VertebraFrame, p: Vec3, l: number, u: number): Vec3 => {
       const q = toLocal(f, p);

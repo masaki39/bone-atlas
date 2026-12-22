@@ -1,12 +1,42 @@
 import { describe, expect, it } from "vitest";
 import { vertebraFrame } from "../src/anatomy";
 import { classifyPointAll, morphPoint } from "../src/deform";
-import { measureById, scenarioFromJSON, scenarioToJSON, SCENARIOS } from "../src/scenarios";
+import { measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIOS, stageAt } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 // アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
 import { atlas } from "./helpers";
 
 describe("scenarios", () => {
+  it("steps: every move has a label in both languages, and an implant never leaves again", () => {
+    const stepped = SCENARIOS.filter((s) => s.steps);
+    expect(stepped.map((s) => s.id)).toContain("acdf");
+    for (const s of SCENARIOS) {
+      for (const text of [s.text.en, s.text.ja]) expect(text.steps?.length ?? 0, s.id).toBe(s.steps ? s.steps.length + 1 : 0);
+      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).map((i) => JSON.stringify(i)));
+      for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1]) expect(placed[i], s.id).toContain(k);
+    }
+  });
+
+  it("ACDF: disc out, distraction, cage, then plate", () => {
+    const [before, excised, opened, cage, after] = scenarioStages(SCENARIOS.find((s) => s.id === "acdf")!);
+    expect(excised.pose).toEqual(before.pose);
+    expect(excised.soft?.removed).toEqual(["C5"]);
+    expect(excised.soft?.hernias).toBeUndefined();
+    expect(opened.pose).toEqual(after.pose);
+    expect(opened.implants).toEqual([]);
+    expect(cage.implants?.map((i) => i.kind)).toEqual(["cage"]);
+    expect(after.implants?.map((i) => i.kind)).toEqual(["cage", "plate"]);
+  });
+
+  it("stageAt maps a position to a move, and rounded percentages to the stage itself", () => {
+    expect(stageAt(2, 0.4)).toEqual({ index: 0, t: 0.4 });
+    expect(stageAt(2, 1)).toEqual({ index: 0, t: 1 });
+    expect(stageAt(5, 0)).toEqual({ index: 0, t: 0 });
+    expect(stageAt(5, 0.5)).toEqual({ index: 1, t: 1 });
+    expect(stageAt(4, 0.333)).toEqual({ index: 0, t: 1 });
+    expect(stageAt(5, 0.625)).toEqual({ index: 2, t: 0.5 });
+  });
+
   it("isthmic spondylolisthesis does not narrow the dural sac (the canal widens)", () => {
     const s = SCENARIOS.find((x) => x.id === "isthmic-spondylolisthesis")!;
     expect(s.after.soft?.cordCompression ?? {}).toEqual({});
@@ -22,7 +52,7 @@ describe("scenarios", () => {
   it("measures do not use landmarks on resected bone", () => {
     const frame = (b: string) => vertebraFrame(atlas, b);
     for (const s of SCENARIOS) {
-      for (const spec of [s.before, s.after]) {
+      for (const spec of scenarioStages(s)) {
         for (const m of s.measures) {
           for (const id of m.requires) {
             const l = atlas.landmark(id);

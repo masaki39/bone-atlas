@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioText, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -15,6 +15,9 @@ import { download, stagePng } from "@/lib/snapshot";
 const ALL_GROUPS = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
 const DEFAULT_ID = "degenerative-spondylolisthesis";
 const PLAY_MS = 2200;
+/** 手順のある術式: 1 段階の動きと、次の段階へ進む前に止めて見せる時間 */
+const STEP_MS = 1500;
+const STEP_PAUSE_MS = 700;
 /** 再生の前に「前」の状態を見せておく時間 */
 const HOLD_MS = 600;
 /** この幅以下は縦に並べる (globals.css の @media と同じ値) */
@@ -32,7 +35,7 @@ const VIEW_BUTTONS: { view: ViewName; en: string; ja: string }[] = [
 
 const SHORTCUTS: { keys: string[]; en: string; ja: string }[] = [
   { keys: ["Space"], en: "Play / pause", ja: "再生・一時停止" },
-  { keys: ["←", "→"], en: "Before / after", ja: "前の状態・後の状態" },
+  { keys: ["←", "→"], en: "Before / after, or previous / next step", ja: "前の状態・後の状態 (手順があれば前・次の段階)" },
   { keys: ["↑", "↓"], en: "Previous / next case (also [ and ])", ja: "前の症例・次の症例 ([ と ] でも)" },
   { keys: ["F"], en: "Presentation mode (full screen)", ja: "発表モード (全画面)" },
   { keys: ["Esc"], en: "Leave presentation mode", ja: "発表モードを終える" },
@@ -63,6 +66,8 @@ function Cases() {
   const { locale, t } = useLocale();
   const [viewer, setViewer] = useState<AtlasViewer | null>(null);
   const [mode, setMode] = useState<Mode>("before");
+  /** 途中で見せている段階 (何番目の動きの途中・終わりか) */
+  const [step, setStep] = useState(0);
   const [snap, setSnap] = useState<{ before?: number[]; after?: number[] }>({});
   const [presenting, setPresenting] = useState(false);
   const [idle, setIdle] = useState(false);
@@ -90,8 +95,11 @@ function Cases() {
     const lateral = (base.view === "right" || base.view === "left") && base.groups.includes("pelvis");
     if (!lateral) return base;
     const dress = (spec: Scenario["before"]) => ({ ...spec, ghost: [...(spec.ghost ?? []), "hip_R", "hip_L"] });
-    return { ...base, before: dress(base.before), after: dress(base.after) };
+    return { ...base, before: dress(base.before), after: dress(base.after), steps: base.steps?.map(dress) };
   }, [base]);
+  const stages = useMemo(() => scenarioStages(s), [s]);
+  /** 動きの数 (手順がなければ 1) */
+  const moves = stages.length - 1;
   const tx = scenarioText(s, locale);
 
   const onReady = useCallback((v: AtlasViewer) => {
@@ -121,7 +129,9 @@ function Cases() {
     (p: number) => {
       if (!viewer) return;
       pos.current = p;
-      viewer.seekScene(s.before, s.after, p);
+      const { index, t: within } = stageAt(stages.length, p);
+      viewer.seekScene(stages[index], stages[index + 1], within);
+      setStep(index);
       const text = `${Math.round(p * 100)}%`;
       if (slider.current) {
         slider.current.value = String(p * 100);
@@ -129,7 +139,7 @@ function Cases() {
       }
       if (percent.current) percent.current.value = text;
     },
-    [viewer, s],
+    [viewer, stages],
   );
 
   /** 再生を止めてその位置を見せる。 */
@@ -147,20 +157,26 @@ function Cases() {
       const id = ++run.current;
       seek(from);
       setMode("playing");
-      const k0 = easeInverse(from);
-      const hold = from > 0 ? 0 : HOLD_MS;
+      const ms = moves > 1 ? STEP_MS : PLAY_MS;
+      // 段階の終わりで止めていたら、次の段階から始める
+      let move = Math.min(moves - 1, Math.floor(from * moves + 0.005));
+      let k0 = easeInverse(Math.max(0, from * moves - move));
+      let hold = from > 0 ? 0 : HOLD_MS;
       let t0: number | null = null;
-      const step = (now: number) => {
+      const frame = (now: number) => {
         if (id !== run.current) return;
         t0 ??= now;
-        const k = Math.min(1, k0 + Math.max(0, now - t0 - hold) / PLAY_MS);
-        if (k > k0) seek(ease(k));
-        if (k < 1) requestAnimationFrame(step);
-        else setMode("after");
+        const k = Math.min(1, k0 + Math.max(0, now - t0 - hold) / ms);
+        if (k > k0) seek((move + ease(k)) / moves);
+        if (k >= 1) {
+          if (++move >= moves) return setMode("after");
+          [k0, hold, t0] = [0, STEP_PAUSE_MS, now];
+        }
+        requestAnimationFrame(frame);
       };
-      requestAnimationFrame(step);
+      requestAnimationFrame(frame);
     },
-    [seek],
+    [seek, moves],
   );
 
   /** 利用者が選んだ位置を URL に残す。null は「開いたら再生」。 */
@@ -178,6 +194,17 @@ function Cases() {
       rememberPhase(p);
     },
     [stopAt, rememberPhase],
+  );
+
+  /** 前・次の段階へ (手順がなければ前・後)。 */
+  const showNext = useCallback(
+    (dir: 1 | -1) => {
+      const x = pos.current * moves;
+      const near = Math.round(x);
+      const at = Math.abs(x - near) < 0.01 ? near + dir : dir > 0 ? Math.ceil(x) : Math.floor(x);
+      show(Math.min(moves, Math.max(0, at)) / moves);
+    },
+    [show, moves],
   );
 
   const togglePlay = useCallback(() => {
@@ -371,13 +398,14 @@ function Cases() {
   const copyLink = () => copy(shareUrl({ ...shared, embed: null }), t("Link copied", "リンクをコピーしました"));
   const copyEmbed = () => copy(embedCode(shareUrl({ ...shared, embed: "1" }), tx.name), t("Embed code copied", "埋め込みコードをコピーしました"));
 
+  const steps = moves > 1 ? tx.steps : undefined;
   const phaseText =
-    mode === "before" ? tx.beforeLabel : mode === "after" ? tx.afterLabel : `${tx.beforeLabel} → ${tx.afterLabel}`;
+    mode === "before" ? tx.beforeLabel : mode === "after" ? tx.afterLabel : steps ? `${step + 1}/${moves} ${steps[step]}` : `${tx.beforeLabel} → ${tx.afterLabel}`;
 
   const savePng = async () => {
     if (!viewer) return;
     try {
-      const caption = mode === "playing" || mode === "between" ? `${phaseText} (${Math.round(pos.current * 100)}%)` : phaseText;
+      const caption = !steps && (mode === "playing" || mode === "between") ? `${phaseText} (${Math.round(pos.current * 100)}%)` : phaseText;
       download(await stagePng(viewer, `${tx.name} — ${caption}`), `bone-atlas-${s.id}-${formatPhase(pos.current)}.png`);
       say(t("Image saved, with labels and the required credit", "ラベルと必須のクレジットを入れて画像を保存しました"));
     } catch (e) {
@@ -403,9 +431,9 @@ function Cases() {
           case " ":
             return togglePlay;
           case "ArrowLeft":
-            return () => show(0);
+            return () => showNext(-1);
           case "ArrowRight":
-            return () => show(1);
+            return () => showNext(1);
           case "ArrowUp":
           case "[":
             return () => goBy(-1);
@@ -431,7 +459,7 @@ function Cases() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [togglePlay, show, goBy, presenting, setPresentation, openHelp]);
+  }, [togglePlay, showNext, goBy, presenting, setPresentation, openHelp]);
 
   // マウスや指で押したボタンにフォーカスを残さない (続けてスペースで再生できるように)。キーボードで押したときは残す
   useEffect(() => {
@@ -481,6 +509,20 @@ function Cases() {
             </button>
             <output ref={percent} aria-live="off">0%</output>
           </div>
+          {steps && (
+            <ol className="steps" aria-label={t("Steps of the operation", "手術の手順")}>
+              {steps.map((label, i) => {
+                const current = mode !== "before" && step === i;
+                return (
+                  <li key={label}>
+                    <button className={current ? "active" : undefined} disabled={!viewer} aria-current={current ? "step" : undefined} title={label} onClick={() => show((i + 1) / moves)}>
+                      <span>{i + 1}</span> {label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
           <div className="tools">
             <div className="row" role="group" aria-label={t("View direction", "視点")}>
               {VIEW_BUTTONS.map((b) => (
@@ -610,7 +652,7 @@ function controlUses(target: EventTarget | null, key: string): boolean {
 /** 前と後の両方が収まるようにカメラを合わせる。骨の指定がなければ大腿骨以外の表示中の骨 */
 function frameScenario(v: AtlasViewer, s: Scenario) {
   const bones = s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur"));
-  v.frameScenes([s.before, s.after], bones, s.focus ? 1.25 : 1.05);
+  v.frameScenes(scenarioStages(s), bones, s.focus ? 1.25 : 1.05);
 }
 
 function fmt(m: Scenario["measures"][number], v: number | undefined) {

@@ -11,7 +11,7 @@ import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
 import { classifyPointAll, cutTree, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { lerpPose, type Pose } from "../pose";
-import type { CutSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec } from "../scene";
+import type { CutSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
 import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
@@ -602,9 +602,7 @@ export class AtlasViewer {
     this.root.updateMatrixWorld(true);
 
     const ctx = this.ctx;
-    // ケージ・人工椎間板に置き換えた椎間板は描かない
-    const soft = spec.soft ?? {};
-    this.soft = new SoftTissue(ctx, { ...soft, removed: [...new Set([...(soft.removed ?? []), ...replacedDiscs(spec)])] }, this.fusedMaterial, this.locale);
+    this.soft = new SoftTissue(ctx, this.softSpec(spec), this.fusedMaterial, this.locale);
     this.root.add(this.soft.group);
     if (spec.implants?.length || spec.arrows?.length) {
       this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);
@@ -638,7 +636,8 @@ export class AtlasViewer {
 
   /**
    * from → to へなめらかに動かす。ポーズ・骨折の潰れ・骨切りの角度・椎弓の開き方を補間し、
-   * インプラントなど to にしかないものは最後に現れる。
+   * 切除される椎間板・ヘルニアは薄れて消える。インプラントなど to にしかないものは最後に現れるが、
+   * 骨の位置が from と to で同じなら、インプラントは術野の外から入ってくる。
    */
   animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
     if (this.disposed) return Promise.resolve();
@@ -674,7 +673,26 @@ export class AtlasViewer {
       this.applyCutAngles(this.cuts, 0);
       this.refreshMarkers();
     }
+    this.addEntering(from, to);
+    this.soft?.setLeaving(this.softSpec(to));
     this.tween = { from, to, at: 0 };
+  }
+
+  /** 骨の形と位置が同じ 2 つの状態の間では、to で加わるインプラントを術野の外から入れて見せる (applyTween の enter)。 */
+  private addEntering(from: SceneSpec, to: SceneSpec): void {
+    const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+    if (!same(from.pose ?? {}, to.pose ?? {}) || !same(from.morphs ?? [], to.morphs ?? []) || !same(from.cuts ?? [], to.cuts ?? [])) return;
+    const had = from.implants ?? [];
+    const entering = (to.implants ?? []).filter((i) => !had.some((j) => same(i, j)));
+    if (!entering.length) return;
+    this.implants?.dispose();
+    this.implants = new Implants(this.ctx, [...had, ...entering], to.arrows ?? [], this.locale, new Set(entering));
+    this.root.add(this.implants.group);
+  }
+
+  /** 軟部組織の指定。ケージ・人工椎間板に置き換えた椎間板は描かない。 */
+  private softSpec(spec: SceneSpec): SoftTissueSpec {
+    return { ...spec.soft, removed: [...new Set([...(spec.soft?.removed ?? []), ...replacedDiscs(spec)])] };
   }
 
   /** 今の状態を作り直す (骨の表示・言語が変わったとき)。途中で止めているならその位置を保つ。 */
@@ -724,6 +742,8 @@ export class AtlasViewer {
     this.applyCutAngles(cuts);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
+    this.implants?.enter(e);
+    this.soft?.fadeLeaving(1 - e);
     if (this.markers.size) this.refreshMarkers();
   }
 

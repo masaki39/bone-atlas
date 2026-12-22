@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, interbodySteps, L, LUMBAR, m, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
@@ -39,6 +39,24 @@ export interface Scenario {
   measures: MeasureDef[];
   before: SceneSpec;
   after: SceneSpec;
+  /** intermediate states for an operation shown step by step; play `before`, then these, then `after` */
+  steps?: SceneSpec[];
+}
+
+/** Every state of a scenario in order: before, the steps (if any), after. `text.steps[i]` names the move from stage i to i + 1. */
+export const scenarioStages = (s: Pick<Scenario, "before" | "steps" | "after">): SceneSpec[] => [s.before, ...(s.steps ?? []), s.after];
+
+/**
+ * Where a position 0–1 of a scenario falls: between stage `index` and `index + 1`, at the fraction `t` (0–1).
+ * Every stage takes the same share. Positions within 0.5% of a stage count as that stage, so a rounded percentage finds it.
+ */
+export function stageAt(stages: number, position: number): { index: number; t: number } {
+  const moves = stages - 1;
+  const x = Math.min(1, Math.max(0, position)) * moves;
+  const near = Math.round(x);
+  if (Math.abs(x - near) <= 0.005 * (moves > 1 ? 1 : 0)) return near === 0 ? { index: 0, t: 0 } : { index: near - 1, t: 1 };
+  const index = Math.min(moves - 1, Math.floor(x));
+  return { index, t: x - index };
 }
 
 export type { ScenarioText };
@@ -709,9 +727,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    stepLabels: ["椎弓と両側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "PLIF 後",
-    assumptions: [ROOT_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION],
   },
   {
     id: "tlif",
@@ -737,9 +757,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "TLIF", side: "L" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "posterolateral", side: "L" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    stepLabels: ["片側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを斜めに挿入", "スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "TLIF 後",
-    assumptions: [ROOT_ASSUMPTION],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION],
   },
   {
     id: "llif",
@@ -761,8 +783,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "LLIF" }],
       arrows: [{ joint: "L4", approach: "lateral", side: "L" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["L4"]),
+    stepLabels: ["側方から椎間板を切除", "椎間を広げる", "ケージを側方から挿入"],
     beforeLabel: "変性すべり",
     afterLabel: "LLIF 後 (間接除圧)",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "olif",
@@ -785,8 +810,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "OLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "oblique", side: "L" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    stepLabels: ["斜め前から椎間板を切除", "椎間を広げる", "ケージを挿入", "後方からスクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "OLIF 後",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "alif",
@@ -807,8 +835,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L5", type: "ALIF", lordosis: 15 }],
       arrows: [{ joint: "L5", approach: "anterior" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["L5"]),
+    stepLabels: ["前方から椎間板を切除", "椎間を広げて前弯をつくる", "前弯ケージを挿入"],
     beforeLabel: "椎間板変性",
     afterLabel: "ALIF 後",
+    assumptions: [STEP_ASSUMPTION],
   },
 
   // ======================================================== 変形・外傷の手術
@@ -1008,9 +1039,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C5", to: "C6" }],
       arrows: [{ joint: "C5", approach: "anterior" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["C5"], [1]),
+    stepLabels: ["椎間板とヘルニアを切除", "椎間を広げる", "ケージを挿入", "プレートを設置"],
     beforeLabel: "ヘルニア",
     afterLabel: "ACDF 後",
-    assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
   },
   {
     id: "acdf-2level",
@@ -1032,8 +1065,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "C4", type: "ACDF" }, { kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C4", to: "C6" }],
       arrows: [{ joint: "C4", approach: "anterior" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["C4", "C5"], [1, 2]),
+    stepLabels: ["C4/5・C5/6 の椎間板を切除", "椎間を広げる", "C4/5 にケージを挿入", "C5/6 にケージを挿入", "プレートを設置"],
     beforeLabel: "脊髄症",
     afterLabel: "2 椎間 ACDF 後",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "cervical-tdr",
@@ -1055,9 +1091,11 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "C5", type: "TDR" }],
       arrows: [{ joint: "C5", approach: "anterior" }],
     },
+    steps: (before, after) => interbodySteps(before, after, ["C5"]),
+    stepLabels: ["椎間板とヘルニアを切除", "椎間を広げる", "人工椎間板を挿入"],
     beforeLabel: "ヘルニア",
     afterLabel: "人工椎間板",
-    assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
   },
   {
     id: "accf",
@@ -1078,8 +1116,16 @@ const DEFS: ScenarioDef[] = [
       arrows: [{ joint: "C4", approach: "anterior" }],
       ghost: ["C4", "C6"],
     },
+    steps: (before, after) => {
+      const soft = { ...after.soft, removed: ["C4", "C5"] };
+      const resected: SceneSpec = { ...after, soft, implants: [] };
+      // OPLL は椎体を切除してから取れる
+      return [{ ...resected, cuts: [], ghost: before.ghost, soft: { ...before.soft, removed: ["C4", "C5"] } }, resected, { ...resected, implants: after.implants!.slice(0, 1) }];
+    },
+    stepLabels: ["C4/5・C5/6 の椎間板を切除", "C5 の椎体を切除して広げる", "ケージで椎体を置き換える", "プレートを設置"],
     beforeLabel: "OPLL",
     afterLabel: "ACCF 後",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "laminoplasty-open-door",
@@ -1159,10 +1205,10 @@ const DEFS: ScenarioDef[] = [
 ];
 
 function toScenario(d: ScenarioDef): Scenario {
-  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, en: enText, ...rest } = d;
-  const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }) };
+  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, stepLabels, steps, en: enText, ...rest } = d;
+  const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }), ...(stepLabels && { steps: stepLabels }) };
   const en = enText ?? SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
-  return { ...rest, text: { en, ja } };
+  return { ...rest, ...(steps && { steps: steps(d.before, d.after) }), text: { en, ja } };
 }
 
 /** The built-in scenarios. */

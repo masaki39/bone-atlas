@@ -56,10 +56,11 @@ export function herniaBody(ctx: Pick<SceneContext, "atlas" | "frame" | "local">,
   const s = h.side === "R" ? -1 : 1;
   const outer = h.location === "foraminal" || h.location === "extraforaminal";
   // 頸椎では根が硬膜管のすぐ横から出るので、傍正中の突出も外側 (鉤状突起の内側) に置く (推定)
-  const paracentral = regionOf(h.joint) === "cervical" ? 0.55 : 0.32;
+  const cervical = regionOf(h.joint) === "cervical";
+  const paracentral = cervical ? 0.55 : 0.32;
   const lOff = { central: 0, paracentral, foraminal: 0.78, extraforaminal: 1.08 }[h.location] * f.halfWidth * s;
   const u = post[1] + info.posteriorHeight / 2 + (h.migration ?? 0);
-  const a = post[2] - size * 0.25 + (outer ? 3 : 0);
+  const a = post[2] - size * 0.25 + (outer && !cervical ? 3 : 0);
   const mul = (v: Vec3, k: number): Vec3 => [v[0] * k, v[1] * k, v[2] * k];
   return {
     bone: lower,
@@ -133,6 +134,29 @@ export class SoftTissue {
       this.group.add(this.roots.group);
     }
     this.update(ctx);
+  }
+
+  private leaving: { material: THREE.Material; opacity: number }[] = [];
+
+  /** next で切除されて無くなる椎間板・ヘルニア・黄色靱帯を、薄れさせる対象にする (`fadeLeaving`)。 */
+  setLeaving(next: SoftTissueSpec): void {
+    const gone = new Set<string>([
+      ...(next.removed ?? []).map((j) => `disc-${j}`),
+      ...(this.spec.hernias ?? []).filter((h) => !next.hernias?.some((x) => x.joint === h.joint)).map((h) => `hernia-${h.joint}`),
+      ...(this.spec.flavum ?? []).filter((f) => !next.flavum?.some((x) => x.joint === f.joint)).map((f) => `flavum-${f.joint}`),
+    ]);
+    for (const o of [...this.group.children, ...this.extra]) {
+      if (!(o instanceof THREE.Mesh) || !gone.has(o.name)) continue;
+      const material = this.mat((o.material as THREE.Material).clone());
+      material.transparent = true;
+      o.material = material;
+      this.leaving.push({ material, opacity: material.opacity });
+    }
+  }
+
+  /** 1 = 元のまま、0 = 見えない */
+  fadeLeaving(k: number): void {
+    for (const l of this.leaving) l.material.opacity = l.opacity * k;
   }
 
   private mat<T extends THREE.Material>(m: T): T {

@@ -39,6 +39,14 @@ await viewer.animateScene(plif.before, plif.after, 2000);
 viewer.seekScene(plif.before, plif.after, 0.4);
 ```
 
+Operations with `steps` play stage by stage:
+
+```ts
+const acdf = SCENARIO_BY_ID["acdf"];
+const stages = scenarioStages(acdf); // before, disc removed, distracted, cage, after
+for (let i = 1; i < stages.length; i++) await viewer.animateScene(stages[i - 1], stages[i], 1500); // acdf.text.en.steps[i - 1]
+```
+
 `seekScene(from, to, t)` stops at any point between two scenes, for a slider or your own timeline. `t` is the fraction of the movement (0–1, not eased time); 0 and 1 are the same as `applyScene(from)` and `applyScene(to)`. Pass the same `from` and `to` objects on every call: nothing is rebuilt between steps while they stay the same.
 
 Text is in English by default. For Japanese, pass `{ locale: "ja" }` to `AtlasViewer` and read scenario text with `scenarioText(scenario, "ja")`; measurement labels come from `measureLabel(m, "ja")`.

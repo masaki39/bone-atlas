@@ -92,10 +92,10 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     const lateral = (s.view === "right" || s.view === "left") && s.groups.includes("pelvis");
     if (!lateral) return s;
     const g = (x) => ({ ...x, ghost: [...(x.ghost || []), "hip_R", "hip_L"] });
-    return { ...s, before: g(s.before), after: g(s.after) };
+    return { ...s, before: g(s.before), after: g(s.after), steps: s.steps?.map(g) };
   };
   const focusOf = (s) => s.focus || viewer.loadedBones.filter((b) => viewer.isBoneVisible(b) && !b.startsWith("femur"));
-  const frameCase = (s) => viewer.frameScenes([s.before, s.after], focusOf(s), s.focus ? 1.25 : 1.05);
+  const frameCase = (s) => viewer.frameScenes(B.scenarioStages(s), focusOf(s), s.focus ? 1.25 : 1.05);
   const read = (s) => s.measures.map((m) => { try { return m.compute(viewer.lookup); } catch { return NaN; } });
   const fmt = (m, v) => (v === undefined || !Number.isFinite(v) ? "–" : B.formatMeasure(m, v));
 
@@ -149,8 +149,14 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     snap = { before: read(s) };
     await new Promise((r) => setTimeout(r, 700));
     if (t !== token) return;
-    await viewer.animateScene(s.before, s.after, 2400);
-    if (t !== token) return;
+    const stages = B.scenarioStages(s), names = txt(s).steps;
+    for (let i = 1; i < stages.length; i++) {
+      if (names) $("badge").textContent = `${i}/${stages.length - 1} ${names[i - 1]}`;
+      await viewer.animateScene(stages[i - 1], stages[i], names ? 1500 : 2400);
+      if (t !== token) return;
+      if (i < stages.length - 1) await new Promise((r) => setTimeout(r, 700));
+      if (t !== token) return;
+    }
     snap.after = read(s);
     setPhase("after");
     if (loop) setTimeout(() => t === token && loop && play(), 2600);

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Operations step by step: `Scenario.steps` holds the states between `before` and `after`, `text.steps` names each move, and `scenarioStages` / `stageAt` turn them into a timeline. Interbody fusions, disc replacements, ACDF and ACCF have steps.
+- Between two scenes with the same pose, implants that are added slide in along their approach; removed discs, herniations and flavum fade out.
+- Posterior cervical foraminotomy shows the C6 root; a cervical foraminal herniation now lies in the foramen, not inside the body.
 - Discs, the cord and ossifications follow a vertebra while it collapses, not only at the end; discs also follow the endplate of a biconcave fracture.
 - Laminotomy leaves 5 mm of the lamina laterally and widens towards the canal (`LAMINOTOMY`).
 - The ligamentum flavum and its ossification are one smooth surface with rounded edges. DISH is a flowing ridge that follows the right front of the bodies instead of boxes.
