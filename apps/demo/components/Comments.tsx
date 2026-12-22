@@ -65,7 +65,7 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
 
   if (locked) {
     return (
-      <details className="comments">
+      <details className="comments" open>
         <summary>{t("Review comments", "レビューコメント")}</summary>
         <div className="row">
           <button disabled={busy} onClick={() => send(null, ask)}>{t("Enter passphrase", "合言葉を入力")}</button>
@@ -76,7 +76,7 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
   }
 
   return (
-    <details className="comments" open={open.length > 0 || undefined}>
+    <details className="comments" open>
       <summary>
         {t("Review comments", "レビューコメント")}{" "}
         <span className="muted small">
@@ -89,13 +89,16 @@ export function Comments({ page, target = "" }: { page: string; target?: string 
         placeholder={t("What should be fixed here?", "直してほしい点を書く")}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit();
+          if (e.key !== "Enter" || !(e.metaKey || e.ctrlKey) || e.nativeEvent.isComposing) return;
+          e.preventDefault();
+          if (!busy) submit();
         }}
       />
       <div className="row">
         <button onClick={submit} disabled={busy || !text.trim()}>
           {t("Post", "投稿")}
         </button>
+        <span className="muted small">⌘ / Ctrl + Enter</span>
       </div>
       {error && <div className="error small">{error}</div>}
       {all === null && !error && <div className="muted small">{t("Loading…", "読み込み中…")}</div>}

@@ -18,12 +18,16 @@ export interface SceneContext {
   root: THREE.Object3D;
   /** 骨の三角形 (骨ローカル)。骨の面に沿わせる軟部組織が使う */
   geometry?(bone: string): BoneGeometry | null;
+  /** 初期の形の骨の上の点を、いまの変形 (骨折) のあとの位置へ。変形の途中でも使える */
+  morph?(bone: string, p: Vec3): Vec3;
 }
 
 /** 骨の上の点。 */
 export interface Anchor {
   bone: string;
   p: Vec3;
+  /** p は変形前の点。骨の変形 (骨折) に毎回合わせて動かす */
+  rest?: boolean;
 }
 
 const tmp = new THREE.Vector3();
@@ -31,7 +35,7 @@ const tmp = new THREE.Vector3();
 export function anchorWorld(ctx: SceneContext, a: Anchor, out = new THREE.Vector3()): THREE.Vector3 {
   const seg = ctx.segmentFor(a.bone, a.p);
   seg.updateWorldMatrix(true, false);
-  out.set(...a.p).applyMatrix4(seg.matrixWorld);
+  out.set(...(a.rest && ctx.morph ? ctx.morph(a.bone, a.p) : a.p)).applyMatrix4(seg.matrixWorld);
   return ctx.root.worldToLocal(out);
 }
 

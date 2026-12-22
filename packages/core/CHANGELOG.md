@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Discs, the cord and ossifications follow a vertebra while it collapses, not only at the end; discs also follow the endplate of a biconcave fracture.
+- Laminotomy leaves 5 mm of the lamina laterally and widens towards the canal (`LAMINOTOMY`).
+- The ligamentum flavum and its ossification are one smooth surface with rounded edges. DISH is a flowing ridge that follows the right front of the bodies instead of boxes.
 - `tiltPelvis(deg)`: pelvic tilt with the lumbar spine following (retroversion loses lordosis). Used by the pelvic retroversion scenario.
 - Upper cervical and cervical trauma: seven scenarios (odontoid, hangman and Jefferson fractures, atlantoaxial subluxation, facet dislocation, C1–C2 fusion, odontoid screw), measures ADI, PADI, dens displacement and C1 overhang.
 - Cervical OPLL is drawn as one smooth ridge, thickest in the midline, instead of blocks; it pushes the cord backwards. Mixed type: continuous above, segmental below.

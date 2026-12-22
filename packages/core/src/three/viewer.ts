@@ -567,6 +567,11 @@ export class AtlasViewer {
       local: this.landmarkLocal,
       segmentFor: this.segmentFor,
       frame: this.boneFrame,
+      morph: (b, p) => {
+        const m = this.morphs.get(b);
+        const f = m ? this.boneFrame(b) : null;
+        return m && f ? morphPoint(m, f, p) : p;
+      },
       visible: (b) => this.isBoneVisible(b),
       root: this.root,
       geometry: (b) => {

@@ -4,9 +4,9 @@ import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, 
 import type { Locale } from "../i18n";
 import type { SoftTissueSpec } from "../scene";
 import type { Vec3 } from "../types";
-import { flavumColumns, flavumHalf, flavumLateralProfile } from "../flavum";
+import { FLAVUM_COVER, flavumColumns, flavumEdge, flavumHalf, flavumLateralProfile, lastExit } from "../flavum";
 import { OPLL_HALF_WIDTH, opllMasses, opllSection, opllTaper } from "../opll";
-import { anchorDir, anchorWorld, buildTube, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
+import { anchorDir, anchorWorld, buildTube, MATERIALS, type Anchor, type SceneContext } from "./context";
 import { NerveRoots, type HerniaBody } from "./roots";
 
 const RING = 28;
@@ -71,19 +71,46 @@ export function herniaBody(ctx: Pick<SceneContext, "atlas" | "frame" | "local">,
   };
 }
 
-/** 黄色靱帯の、上下の椎弓のあいだの行数 */
+/** 黄色靱帯の、上下の椎弓のあいだの制御点の数 */
 const FLAVUM_SPAN = 6;
+/** 黄色靱帯の面の分割数 (左右・上下) */
+const FLAVUM_COLS = 32;
+const FLAVUM_ROWS = 24;
+/** 変形前のランドマーク (骨の変形には anchorWorld が毎回合わせる) */
+const restPoint = (ctx: SceneContext, id: string): Vec3 => ctx.atlas.landmark(id).position;
+
+/** 終板の縁に並ぶ点の中央。 */
+function ringCenter(ring: Anchor[]): Anchor {
+  const sum = ring.reduce<Vec3>((s, { p }) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]);
+  return { ...ring[0], p: [sum[0] / ring.length, sum[1] / ring.length, sum[2] / ring.length] };
+}
+
+/** 点の列を両端を残してならす。 */
+function relax(pts: THREE.Vector3[], passes: number): THREE.Vector3[] {
+  let q = pts;
+  for (let k = 0; k < passes; k++) {
+    q = q.map((p, i) => (i === 0 || i === q.length - 1 ? p : p.clone().multiplyScalar(0.5).addScaledVector(q[i - 1], 0.25).addScaledVector(q[i + 1], 0.25)));
+  }
+  return q;
+}
 /** 骨化巣 (OPLL) の面の分割数 (上下・左右) */
 const OPLL_ROWS = 48;
 const OPLL_COLS = 14;
 /** 稜線をならす幅 (mm) */
 const OPLL_SMOOTH = 7;
 
+/** DISH: 椎体の上縁からの位置 (割合) と厚み (mm)。椎間で厚く椎体中央で薄い波形。厚み・幅は推定 */
+const DISH_LEVELS: [number, number][] = [[0.04, 5], [0.27, 3.8], [0.5, 3], [0.73, 3.8], [0.96, 5]];
+/** DISH: 椎体の軸から見た広がり (度、患者の右が負)。大動脈のある左側は避ける */
+const DISH_ARC: [number, number] = [-88, 22];
+const DISH_COLS = 20;
+/** 行のあいだの分割数 */
+const DISH_SUB = 4;
+
 /** 椎間板・脊髄・ヘルニア・靱帯骨化などをまとめて作り、毎フレーム骨に合わせる。 */
 export class SoftTissue {
   readonly group = new THREE.Group();
   private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number }[] = [];
-  private readonly struts: Strut[] = [];
   private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; key: string } | null = null;
   private readonly spec: SoftTissueSpec;
   private readonly materials: THREE.Material[] = [];
@@ -120,7 +147,7 @@ export class SoftTissue {
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return null;
     const f = ctx.frame(bone);
     if (!f) return null;
-    const [ant, post, L, R] = ids.map((id) => toLocal(f, ctx.local(id)));
+    const [ant, post, L, R] = ids.map((id) => toLocal(f, restPoint(ctx, id)));
     const c = [(L[0] + R[0]) / 2, (ant[1] + post[1]) / 2, (ant[2] + post[2]) / 2];
     const halfW = Math.min((L[0] - R[0]) / 2, f.halfWidth) * scaleW;
     const front = ant[2] - c[2];
@@ -132,7 +159,7 @@ export class SoftTissue {
       // 後縁は正中でわずかに凹む (腎臓形)
       const a = s >= 0 ? front * s : back * s * (1 - 0.15 * s * s);
       const u = c[1] + (s >= 0 ? (ant[1] - c[1]) * s : (post[1] - c[1]) * -s);
-      out.push({ bone, p: fromLocal(f, [c[0] + halfW * Math.cos(th), u, c[2] + a]) });
+      out.push({ bone, rest: true, p: fromLocal(f, [c[0] + halfW * Math.cos(th), u, c[2] + a]) });
     }
     return out;
   }
@@ -183,8 +210,9 @@ export class SoftTissue {
       const n = RING;
       const tops = d.top.map((a) => anchorWorld(ctx, a, new THREE.Vector3()));
       const bots = d.bottom.map((a) => anchorWorld(ctx, a, new THREE.Vector3()));
-      const ct = tops.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(n);
-      const cb = bots.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(n);
+      // 終板の中央。椎体の変形 (魚椎など) では縁と違う動きをする
+      const ct = anchorWorld(ctx, ringCenter(d.top));
+      const cb = anchorWorld(ctx, ringCenter(d.bottom));
       const cm = ct.clone().add(cb).multiplyScalar(0.5);
       for (let i = 0; i < n; i++) {
         pos.setXYZ(i, tops[i].x, tops[i].y, tops[i].z);
@@ -209,7 +237,7 @@ export class SoftTissue {
     const anchors: { a: Anchor; b: Anchor; level: string }[] = [];
     for (const v of VERTEBRAE) {
       if (!ctx.atlas.landmarks.has(`${v}_canal_ant`) || !ctx.visible(v)) continue;
-      anchors.push({ a: { bone: ctx.atlas.landmark(`${v}_canal_ant`).bone, p: ctx.local(`${v}_canal_ant`) }, b: { bone: v, p: ctx.local(`${v}_canal_post`) }, level: v });
+      anchors.push({ a: { bone: ctx.atlas.landmark(`${v}_canal_ant`).bone, rest: true, p: restPoint(ctx, `${v}_canal_ant`) }, b: { bone: v, rest: true, p: restPoint(ctx, `${v}_canal_post`) }, level: v });
     }
     if (anchors.length < 3) return;
     this.cord = { anchors, key: "" };
@@ -355,8 +383,8 @@ export class SoftTissue {
         // C2 の上縁は歯突起なので使わない
         const id = `${st.bone}_${st.at === "mid" ? "canal_ant" : `${st.at}_post`}`;
         if (!f || !ctx.atlas.landmarks.has(id)) continue;
-        const [l, u, a] = toLocal(f, ctx.local(id));
-        anchors.push({ bone: st.bone, p: fromLocal(f, [l, u + (st.at === "inf" ? 1 : -1) * (st.inset ?? 0), a]) });
+        const [l, u, a] = toLocal(f, restPoint(ctx, id));
+        anchors.push({ bone: st.bone, rest: true, p: fromLocal(f, [l, u + (st.at === "inf" ? 1 : -1) * (st.inset ?? 0), a]) });
         frames.push({ back: [-f.ant[0], -f.ant[1], -f.ant[2]], left: f.left });
         thickness.push(st.thickness);
       }
@@ -434,13 +462,6 @@ export class SoftTissue {
     }
   }
 
-  private addStrut(ctx: SceneContext, a: Anchor, b: Anchor, normal: Vec3, width: number, thickness: number, material: THREE.Material, offset?: number): void {
-    const s = new Strut({ a, b, normal, width, thickness, offset: offset ?? thickness / 2 + 0.2, material });
-    s.mesh.name = "ossification";
-    this.struts.push(s);
-    this.group.add(s.mesh);
-  }
-
   // ------------------------------------------------------------ 黄色靱帯
 
   private buildFlavum(ctx: SceneContext, spec: NonNullable<SoftTissueSpec["flavum"]>[number], boneMaterial: THREE.Material): void {
@@ -452,29 +473,19 @@ export class SoftTissue {
     if (!lower || !fu || !fl || !gu || !gl) return;
     const cols = flavumHalf(flavumColumns(fu, gu, fl, gl), spec.side);
     if (cols.length < 3) return;
-    const R = 3 + FLAVUM_SPAN + 1;
-    const C = cols.length;
+    const [R, C] = [FLAVUM_ROWS + 1, FLAVUM_COLS + 1];
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(2 * C * R * 3), 3));
-    const back = (i: number, j: number) => i * R + j;
-    const front = (i: number, j: number) => C * R + i * R + j;
     const idx: number[] = [];
+    // 前面と後面は縁で厚み 0 になって閉じる
     for (let i = 0; i < C - 1; i++) {
       for (let j = 0; j < R - 1; j++) {
         // 列は患者の左へ、行は下へ並ぶ: (列 × 行) は後ろ向き
-        idx.push(front(i, j), front(i, j + 1), front(i + 1, j), front(i + 1, j), front(i, j + 1), front(i + 1, j + 1));
-        idx.push(back(i, j), back(i + 1, j), back(i, j + 1), back(i + 1, j), back(i + 1, j + 1), back(i, j + 1));
+        const b = i * R + j;
+        const f = C * R + b;
+        idx.push(f, f + 1, f + R, f + R, f + 1, f + R + 1);
+        idx.push(b, b + R, b + 1, b + R, b + R + 1, b + 1);
       }
-    }
-    for (let j = 0; j < R - 1; j++) {
-      idx.push(back(0, j), back(0, j + 1), front(0, j), front(0, j), back(0, j + 1), front(0, j + 1));
-      const k = C - 1;
-      idx.push(back(k, j), front(k, j), back(k, j + 1), front(k, j), front(k, j + 1), back(k, j + 1));
-    }
-    for (let i = 0; i < C - 1; i++) {
-      idx.push(back(i, 0), front(i, 0), back(i + 1, 0), back(i + 1, 0), front(i, 0), front(i + 1, 0));
-      const j = R - 1;
-      idx.push(back(i, j), back(i + 1, j), front(i, j), back(i + 1, j), front(i + 1, j), front(i, j));
     }
     geom.setIndex(idx);
     const mesh = new THREE.Mesh(geom, spec.ossified ? boneMaterial : this.mat(MATERIALS.flavum()));
@@ -501,28 +512,44 @@ export class SoftTissue {
     const p = new THREE.Vector3();
     const n = new THREE.Vector3();
     for (const fl of this.flavum) {
+      anchorDir(ctx, fl.upperBone, fl.cols[0].upper[0], fl.ant, n);
       const pos = fl.geom.getAttribute("position") as THREE.BufferAttribute;
-      const R = 3 + FLAVUM_SPAN + 1;
-      const C = fl.cols.length;
-      fl.cols.forEach((c, i) => {
-        const up = c.upper.map((q) => anchorWorld(ctx, { bone: fl.upperBone, p: q }, new THREE.Vector3()));
-        const lo = anchorWorld(ctx, { bone: fl.lowerBone, p: c.lower }, new THREE.Vector3());
-        anchorDir(ctx, fl.upperBone, c.upper[2], fl.ant, n);
-        const t0 = fl.thickness * flavumLateralProfile(c.s);
-        const slack = Math.max(0, c.rest - up[2].distanceTo(lo));
-        const buckle = 0.2 * t0 + 0.5 * slack;
-        const set = (j: number, q: THREE.Vector3, k: number) => {
-          pos.setXYZ(i * R + j, q.x, q.y, q.z);
-          p.copy(q).addScaledVector(n, t0 * k);
-          pos.setXYZ(C * R + i * R + j, p.x, p.y, p.z);
-        };
-        [0.35, 0.7, 1].forEach((k, j) => set(j, up[j], k));
-        for (let m = 1; m <= FLAVUM_SPAN; m++) {
-          const t = m / (FLAVUM_SPAN + 1);
-          set(2 + m, p.copy(up[2]).lerp(lo, t).addScaledVector(n, buckle * Math.sin(Math.PI * t)).clone(), 1 - 0.4 * t * t);
-        }
-        set(R - 1, lo, 0.45);
+      const R = FLAVUM_ROWS + 1;
+      const last = FLAVUM_COVER - 1;
+      // 列ごとの経路 (後面): 上位椎弓の前面 → 脊柱管へたわむ部分 → 下位椎弓の上縁
+      const paths = fl.cols.map((c) => {
+        const up = c.upper.map((q) => anchorWorld(ctx, { bone: fl.upperBone, p: q }));
+        const lo = anchorWorld(ctx, { bone: fl.lowerBone, p: c.lower });
+        const slack = Math.max(0, c.rest - up[last].distanceTo(lo));
+        const buckle = 0.2 * fl.thickness * flavumLateralProfile(c.s) + 0.5 * slack;
+        const span = Array.from({ length: FLAVUM_SPAN }, (_, m) => {
+          const t = (m + 1) / (FLAVUM_SPAN + 1);
+          return up[last].clone().lerp(lo, t).addScaledVector(n, buckle * Math.sin(Math.PI * t));
+        });
+        return relax([...up, ...span, lo], 2);
       });
+      const [s0, s1] = [fl.cols[0].s, fl.cols[fl.cols.length - 1].s];
+      const across = paths[0].map((_, m) => new THREE.CatmullRomCurve3(paths.map((q) => q[m])));
+      // 列の間は曲線で補間しておき、上下の端では幅を狭めて角を丸くする
+      const FINE = 64;
+      const alongs = Array.from({ length: FINE + 1 }, (_, i) => new THREE.CatmullRomCurve3(across.map((c) => c.getPoint(i / FINE))));
+      const grid = alongs.map((c) => Array.from({ length: R }, (_, j) => c.getPoint(j / FLAVUM_ROWS)));
+      const wide = Math.max(Math.abs(s0), Math.abs(s1));
+      for (let j = 0; j < R; j++) {
+        const k = j / FLAVUM_ROWS;
+        const narrow = 0.62 + 0.38 * flavumEdge(k, 0.35) * flavumEdge(1 - k, 0.35);
+        for (let i = 0; i <= FLAVUM_COLS; i++) {
+          const x = i / FLAVUM_COLS;
+          const s = (s0 + (s1 - s0) * x) * narrow;
+          const g = ((s - s0) / (s1 - s0)) * FINE;
+          const g0 = Math.min(FINE - 1, Math.max(0, Math.floor(g)));
+          p.copy(grid[g0][j]).lerp(grid[g0 + 1][j], g - g0);
+          pos.setXYZ(i * R + j, p.x, p.y, p.z);
+          const t0 = fl.thickness * flavumLateralProfile(s / wide) * flavumEdge(Math.min(x, 1 - x) * (s1 - s0), 0.35);
+          p.addScaledVector(n, t0 * flavumEdge(k, 0.3) * flavumEdge(1 - k, 0.25) * (1 - 0.3 * k * k));
+          pos.setXYZ((FLAVUM_COLS + 1) * R + i * R + j, p.x, p.y, p.z);
+        }
+      }
       pos.needsUpdate = true;
       fl.geom.computeVertexNormals();
       fl.geom.computeBoundingSphere();
@@ -531,25 +558,93 @@ export class SoftTissue {
 
   // ------------------------------------------------------------ DISH
 
+  /** 前縦靱帯の骨化: 椎体の右前方の面に沿って流れる、なだらかな山形の隆起。 */
+  private dish: { geom: THREE.BufferGeometry; rows: { at: Anchor; out: Vec3 }[][]; thickness: number[] } | null = null;
+
   private buildDish(ctx: SceneContext, d: { from: string; to: string }): void {
-    const verts = vertebraRange(d.from, d.to);
-    const mat = this.mat(MATERIALS.ossification());
-    const pts: Anchor[] = [];
-    for (const v of verts) {
+    const rows: { at: Anchor; out: Vec3 }[][] = [];
+    const thickness: number[] = [];
+    for (const v of vertebraRange(d.from, d.to)) {
       const f = ctx.frame(v);
-      if (!f) continue;
-      for (const id of [`${v}_sup_ant`, `${v}_inf_ant`]) {
-        if (!ctx.atlas.landmarks.has(id)) continue;
-        const [, u, a] = toLocal(f, ctx.local(id));
-        // 右前方 (大動脈のある左側は避けて骨化する)
-        pts.push({ bone: v, p: fromLocal(f, [-0.42 * f.halfWidth, u, a - 1.5]) });
+      const g = ctx.geometry?.(v);
+      if (!f || !g) continue;
+      const [sup, inf] = ["sup", "inf"].map((e) => toLocal(f, restPoint(ctx, `${v}_${e}_ant`))[1]);
+      const ac = (f.aAnt + f.aPost) / 2;
+      DISH_LEVELS.forEach(([t, h], i) => {
+        const u = sup + (inf - sup) * t;
+        const row: { at: Anchor; out: Vec3 }[] = [];
+        for (let j = 0; j <= DISH_COLS; j++) {
+          // 椎体の軸から放射状に見た角度 (前方 0、患者の右が負)
+          const th = THREE.MathUtils.degToRad(DISH_ARC[0] + ((DISH_ARC[1] - DISH_ARC[0]) * j) / DISH_COLS);
+          const out: Vec3 = [Math.sin(th), 0, Math.cos(th)];
+          const ellipse = 1 / Math.hypot(out[0] / f.halfWidth, out[2] / (f.depth / 2));
+          const dir = [0, 1, 2].map((k) => f.left[k] * out[0] + f.ant[k] * out[2]) as Vec3;
+          const r = lastExit(g, fromLocal(f, [0, u, ac]), dir, ellipse * 1.35) ?? ellipse;
+          row.push({ at: { bone: v, rest: true, p: fromLocal(f, [out[0] * r, u, ac + out[2] * r]) }, out: dir });
+        }
+        rows.push(row);
+        thickness.push(h);
+        // 上端・下端の椎体では、半分の高さで終わる
+        if (v === d.from && i < 2) rows.pop(), thickness.pop();
+        if (v === d.to && i > 2) rows.pop(), thickness.pop();
+      });
+    }
+    if (rows.length < 4) return;
+    const [R, C] = [(rows.length - 1) * DISH_SUB + 1, DISH_COLS + 1];
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(2 * R * C * 3), 3));
+    const idx: number[] = [];
+    for (let i = 0; i < R - 1; i++) {
+      for (let j = 0; j < C - 1; j++) {
+        // 列は患者の左へ、行は下へ並ぶ
+        const k = i * C + j;
+        idx.push(k, k + C, k + 1, k + 1, k + C, k + C + 1);
+        const m = R * C + k;
+        idx.push(m, m + 1, m + C, m + 1, m + C + 1, m + C);
       }
     }
-    for (let i = 0; i < pts.length - 1; i++) {
-      const f = ctx.frame(pts[i].bone)!;
-      const n: Vec3 = [f.ant[0] - 0.4 * f.left[0], f.ant[1] - 0.4 * f.left[1], f.ant[2] - 0.4 * f.left[2]];
-      this.addStrut(ctx, pts[i], pts[i + 1], n, 13, 5, mat, 2);
+    geom.setIndex(idx);
+    const mesh = new THREE.Mesh(geom, this.mat(MATERIALS.ossification()));
+    mesh.name = "dish";
+    mesh.frustumCulled = false;
+    this.group.add(mesh);
+    this.dish = { geom, rows, thickness };
+  }
+
+  private updateDish(ctx: SceneContext): void {
+    const d = this.dish;
+    if (!d) return;
+    const pos = d.geom.getAttribute("position") as THREE.BufferAttribute;
+    const S = d.rows.length;
+    const R = (S - 1) * DISH_SUB + 1;
+    const C = DISH_COLS + 1;
+    const p = new THREE.Vector3();
+    for (let j = 0; j < C; j++) {
+      const pts = d.rows.map((r) => anchorWorld(ctx, r[j].at));
+      const outs = d.rows.map((r) => anchorDir(ctx, r[j].at.bone, r[j].at.p, r[j].out));
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const base = Array.from({ length: R }, (_, i) => curve.getPoint(i / (R - 1)));
+      // 表面は椎体のくびれや終板の縁を拾わず、なだらかに流れる
+      const smooth = relax(base, 24);
+      const section = opllSection((j / DISH_COLS) * 2 - 1);
+      for (let i = 0; i < R; i++) {
+        const x = i / DISH_SUB;
+        const s = Math.min(S - 2, Math.floor(x));
+        const w = x - s;
+        const out = outs[s].clone().lerp(outs[s + 1], w).normalize();
+        const e = w * w * (3 - 2 * w);
+        const t = d.thickness[s] + (d.thickness[s + 1] - d.thickness[s]) * e;
+        const h = Math.max(0.3 * t, t + p.copy(smooth[i]).sub(base[i]).dot(out)) * section * opllTaper(i / (R - 1), 0.12);
+        // 縁は骨の中へわずかに沈めて、すき間を見せない
+        p.copy(base[i]).addScaledVector(out, h - 0.4);
+        pos.setXYZ(i * C + j, p.x, p.y, p.z);
+        p.copy(base[i]).addScaledVector(out, -0.6);
+        pos.setXYZ(R * C + i * C + j, p.x, p.y, p.z);
+      }
     }
+    pos.needsUpdate = true;
+    d.geom.computeVertexNormals();
+    d.geom.computeBoundingSphere();
   }
 
   /** 神経根の名前 (重ならないようにビューアが置き直す)。 */
@@ -560,7 +655,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => o.name === "ossification" && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...(this.roots?.meshes ?? [])];
+    return [...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {
@@ -569,7 +664,7 @@ export class SoftTissue {
     this.updateFlavum(ctx);
     this.updateOpll(ctx);
     this.roots?.update(ctx);
-    for (const s of this.struts) s.update(ctx);
+    this.updateDish(ctx);
   }
 
   dispose(): void {

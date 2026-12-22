@@ -130,6 +130,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Disc height is preserved (unlike AS)", "Minor trauma causes unstable fractures that are easily missed", "Acts as a long lever arm"],
     "Normal",
     "DISH",
+    ["The thickness of the ossification (5 mm at the discs, 3 mm at mid-body) and its width were chosen for illustration"],
   ),
   "ankylosing-spondylitis": t(
     "Ankylosing spondylitis",
@@ -215,9 +216,10 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   laminotomy: t(
     "Laminotomy (L4/5, bilateral)",
     "The lower edge of the upper lamina and the upper edge of the lower lamina are drilled, and the ligamentum flavum is removed to decompress the dural sac. The spinous process and facets are kept.",
-    ["Resected bone is shown in red", "Keep at least half of each facet to avoid instability", "Unilateral approach for bilateral decompression is an option"],
+    ["Resected bone is shown in red", "Leave about 5 mm of the upper lamina laterally, and widen the window towards the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Unilateral approach for bilateral decompression is an option"],
     "Stenosis",
     "After laminotomy",
+    ["The height of the window, the width kept beside the spinous process (3 mm) and the flare (0.45 mm per mm of depth) were chosen for illustration"],
   ),
   "lumbar-laminectomy": t(
     "Lumbar laminectomy (L3–L4)",

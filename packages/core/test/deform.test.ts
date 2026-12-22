@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fromLocal, toLocal, vertebraFrame, type VertebraFrame } from "../src/anatomy";
-import { classifyPoint, cutTree, GROOVE, laminoplastyHinges, PARS_GAP, type PieceLabel } from "../src/deform";
+import { LAMINOTOMY, classifyPoint, cutTree, GROOVE, laminoplastyHinges, PARS_GAP, type PieceLabel } from "../src/deform";
 import type { CutSpec } from "../src/scene";
 import { cutSolid, cutSolidAll, fillSection, sliceAtHeight } from "../src/three/solid";
 import * as THREE from "three";
@@ -109,6 +109,20 @@ describe("resections in the scenarios", () => {
       }
     });
   }
+
+  it("a laminotomy keeps 5 mm of the pars laterally and widens towards the canal", () => {
+    for (const bone of ["L3", "L4", "L5"]) {
+      const f = vertebraFrame(atlas, bone)!;
+      // 外縁の l: 窓の高さの中ほどで、切除が終わる所
+      const edge = (a: number) => {
+        let l = 5;
+        while (classifyPoint({ bone, kind: "laminotomy", side: "L", part: "inferior" }, f, fromLocal(f, [l, f.uInf, a])) === "removed") l += 0.1;
+        return l;
+      };
+      expect(edge(f.aCanalPost - 5), bone).toBeLessThanOrEqual(Math.min(f.laminaHalf, LAMINOTOMY.isthmus) - 5 + 0.11);
+      expect(edge(f.aCanalPost + 2) - edge(f.aCanalPost - 5), bone).toBeGreaterThan(2);
+    }
+  });
 
   it("a bilateral laminotomy keeps the spinous process", () => {
     const f = vertebraFrame(atlas, "L4")!;

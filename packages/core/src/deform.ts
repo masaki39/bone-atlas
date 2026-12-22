@@ -95,6 +95,13 @@ export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Ve
  */
 export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR";
 
+/**
+ * 開窓の寸法 (mm)。keep: 椎弓の外側に残す幅 (レビューで指定された推奨値)。
+ * isthmus: 椎弓の最も細い所の正中からの幅 (この骨の L3–L5 で 14–16 mm)、medial: 棘突起の付け根として残す幅、
+ * flare: 奥へ 1 mm 進むごとに広がる量。keep 以外は形を見て決めた推定。
+ */
+export const LAMINOTOMY = { keep: 5, isthmus: 14.5, medial: 3, flare: 0.45 };
+
 /** 分離部 (parsDefect) の裂け目の幅 (mm)。 */
 export const PARS_GAP = 1.5;
 /** 上位頸椎の骨折 (dens / hangman / jefferson) の骨折線の幅 (mm)。見やすさのための推定 */
@@ -228,8 +235,8 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       ? { plane: { n: [0, -1, 0], k: -(f.uSup - sup * h) }, edge: f.uSup - sup * h, dir: -1 }
       : { plane: { n: [0, 1, 0], k: f.uInf + inf * h }, edge: f.uInf + inf * h, dir: 1 };
   /** 内側 l0 から外側 l1 までの窓。骨に残る側の角を斜めに落として、縁をなだらかなアーチにする (推定: 見て合わせた形) */
-  const window = (l0: number, l1: number, lv: ReturnType<typeof level>): CutPlane[] => {
-    const r = Math.min(0.32 * (l1 - l0), 0.3 * h);
+  const window = (l0: number, l1: number, lv: ReturnType<typeof level>, round = 0.32): CutPlane[] => {
+    const r = Math.min(round * (l1 - l0), 0.3 * h);
     const corner = (l: number, out: number): CutPlane[] =>
       [22.5, 45, 67.5].map((deg) => {
         const [c, d] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
@@ -240,6 +247,9 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
     return [lv.plane, { n: [-s, 0, 0], k: -l0 }, { n: [s, 0, 0], k: l1 }, ...corner(l0, -1), ...corner(l1, 1)];
   };
 
+  /** 椎弓の後面での縁を保ったまま、前 (奥) へ行くほど外へ広がる面にする */
+  const flare = ({ n, k }: CutPlane): CutPlane => ({ n: [n[0], n[1], -LAMINOTOMY.flare], k: k - LAMINOTOMY.flare * (f.aCanalPost - 5) });
+
   switch (cut.kind) {
     case "laminectomy":
       return region([behind, { n: [1, 0, 0], k: f.laminaHalf }, { n: [-1, 0, 0], k: f.laminaHalf }]);
@@ -247,7 +257,8 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 11) }, { n: [-s, 0, 0], k: 1 }, { n: [s, 0, 0], k: f.laminaHalf }]);
     case "laminotomy":
       // 棘突起は残す
-      return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(1, f.laminaHalf * 1.05, level(0.4, 0.25))]);
+      // 外側は、椎弓のいちばん細い所 (関節突起間部) の外縁から 5 mm を残す。奥 (脊柱管側) ほど広いトランペット形
+      return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(LAMINOTOMY.medial, Math.min(f.laminaHalf, LAMINOTOMY.isthmus) - LAMINOTOMY.keep, level(0.33, 0.2), 0.45).map(flare)]);
     case "facetectomy":
       return region([arch, ...window(f.laminaHalf * 0.55, f.laminaHalf * 2, level(0.35, 0.3))]);
     case "ponte":
