@@ -114,6 +114,7 @@
 - French-door laminoplasty no longer claims less bleeding than the open-door method; comparisons found no difference.
 - New scenarios `ac-joint-dislocation` and `coracoclavicular-fixation`, the `ccButtons` implant, the measure `CCD-L` / `CCD-R` (coracoclavicular distance) and the overlay `coracoclavicularL`.
 - Burst fractures: the decision to operate is explained with TLICS instead of the three-column model.
+- Transverse acetabular fracture and its posterior fixation: `transverseAcetabularFracture`, implant `anteriorColumnScrew`.
 
 ## 0.1.0
 

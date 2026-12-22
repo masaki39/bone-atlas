@@ -280,6 +280,7 @@ export class Implants {
       case "tensionBand":
       case "brimPlate":
       case "columnScrews":
+      case "anteriorColumnScrew":
       case "latarjetScrews":
       case "distalHumeralPlate":
       case "distalHumeralScrews":
@@ -446,6 +447,8 @@ export class Implants {
       case "latarjetScrews":
         // 刺入点は移したあとの骨片の上にあるので、動かない肩甲骨の側の先端に付ける
         return this.addPegs(ctx, `scapula_${spec.side}`, "latarjet_screw", spec.side, 2, 2, "latarjet-screw", true);
+      case "anteriorColumnScrew":
+        return this.addPegs(ctx, `hip_${spec.side}`, "anterior_column_screw", spec.side, 1, 3.25, "anterior-column-screw");
       case "columnScrews":
         return this.addPegs(ctx, `hip_${spec.side}`, "column_screw", spec.side, 2, 3.25, "column-screw");
       case "distalHumeralPlate": {

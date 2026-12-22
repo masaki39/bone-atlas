@@ -690,6 +690,26 @@ export function bothColumnFracture(side: Side, m: { central?: number } = {}): Fr
   ];
 }
 
+/** 寛骨臼を前後に横切る面 (推定): 内側ほど高く、外側ほど低い。関節の屋根のすぐ下を通る */
+const BELOW_ROOF: CutPlane[] = [{ n: [-0.27, -0.963, 0], k: -12 }];
+/** 骨片の、上下の軸と前後の軸のまわりの回旋 (度。推定) */
+const [TURN, TILT] = [8, 4];
+
+/**
+ * 寛骨臼の横骨折。関節の屋根は腸骨に残り、下半分 (坐骨と恥骨) が恥骨結合を中心に回って内側・後ろへずれる。骨頭も一緒に動く。
+ * displaced: 骨折線の所で内側へずれる量 (mm)。回旋はこれに比例させる (推定)。
+ */
+export function transverseAcetabularFracture(side: Side, m: { displaced?: number } = {}): FractureSpec[] {
+  const t = (m.displaced ?? 0) / 10;
+  const bone = `hip_${side}`;
+  const move = { pivot: [-82, -10, 46] as Local, rotate: [0, TURN * t, TILT * t] as Local, shift: [-2 * t, 0, 0] as Local };
+  const head = moveFragment({ planes: [], ...move }, { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] }, [0, 0, 0]);
+  return [
+    { bone, fragments: [{ planes: BELOW_ROOF, ...move }, { planes: [] }] },
+    { bone: `femur_${side}`, frame: bone, fragments: [{ planes: [], shift: head }] },
+  ];
+}
+
 // ------------------------------------------------------------ 脛骨高原
 
 /** 外側の関節面を縦に割る面 (下へ行くほど外側)。その内側に、陥没する関節面の骨片と、その下の海綿骨がつぶれる範囲 */
