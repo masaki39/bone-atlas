@@ -178,6 +178,8 @@
 | 後十字靱帯の損傷 | ダッシュボード損傷、足首を伸ばした転倒。ストレス X 線の左右差 8 mm 未満・8〜12 mm・12 mm 超の 3 段階。部分断裂は保存治療、伸びて治ることがある | 一致 (全文)。脛骨の後方へのずれ 10 mm は推定 (切ると最大 10.7 mm という屍体の実験がある) | [PMC12875799](https://pmc.ncbi.nlm.nih.gov/articles/PMC12875799), [PMC10658065](https://pmc.ncbi.nlm.nih.gov/articles/PMC10658065), [PMC12459323](https://pmc.ncbi.nlm.nih.gov/articles/PMC12459323) |
 | 後十字靱帯の付着部 (図) | 大腿骨は屋根の線の前の端から 45.3%・屋根から 22.5%、脛骨は前縁から 84.1%・内側縁から 50.6% | 全文の平均の割合を、このモデルの骨に当てた。中心どうしの距離は約 23 mm になる | [PMC9627086](https://pmc.ncbi.nlm.nih.gov/articles/PMC9627086) |
 | 後十字靱帯再建術 | killer turn、90° 屈曲位で脛骨を前へ引いて固定、透視下の骨孔、二束は後方の安定性で勝るが患者の評価は同じ、競技復帰 44% | 一致 (全文)。骨孔の向き・太さは推定 | [PMC6946428](https://pmc.ncbi.nlm.nih.gov/articles/PMC6946428), [PMC13399788](https://pmc.ncbi.nlm.nih.gov/articles/PMC13399788), [PMC12875799](https://pmc.ncbi.nlm.nih.gov/articles/PMC12875799), [PMC6204629](https://pmc.ncbi.nlm.nih.gov/articles/PMC6204629) |
+| 第5中手骨頸部骨折 | 受傷の仕方、掌側の粉砕と骨間筋による背側凸の変形、テープ固定と副子の成績が同等、70° まで許容とする報告が多い (30° で力と動きが落ちる実験もある)、手術の適応 | 一致 (全文)。図の 45° は推定 (手術例の平均 41.2°) | [PMC11995988](https://pmc.ncbi.nlm.nih.gov/articles/PMC11995988), [PMC7451089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7451089), [PMC13090266](https://pmc.ncbi.nlm.nih.gov/articles/PMC13090266) |
+| 第5中手骨の髄内スクリュー | 直径 2.4・3.0 mm、長さ 32〜50 mm。37 例で 41.2° → 0.2°、癒合 5.6 週、抜去 2 例。早期の運動、抜去が不要 | 一致 (全文・抄録)。軌道・長さ 40 mm・太さ 3 mm は推定 | [PMC5636507](https://pmc.ncbi.nlm.nih.gov/articles/PMC5636507), [PMC13090266](https://pmc.ncbi.nlm.nih.gov/articles/PMC13090266), [PMC11846569](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846569) |
 
 ## 作者が確認した推定値
 

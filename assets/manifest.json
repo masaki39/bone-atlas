@@ -5188,6 +5188,69 @@
       "method": "auto"
     },
     {
+      "id": "metacarpal5_head_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Head of fifth metacarpal, centre",
+      "name_ja": "第5中手骨頭の中心",
+      "position": [
+        -231.37,
+        -73.96,
+        60.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_base_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Long axis of fifth metacarpal, near the base",
+      "name_ja": "第5中手骨の長軸 (底の側)",
+      "position": [
+        -239.55,
+        -31.62,
+        47.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_radial_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Radial side of the fifth metacarpal head",
+      "name_ja": "第5中手骨頭の橈側",
+      "position": [
+        -234.75,
+        -74.67,
+        60.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_screw_entry_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Fifth metacarpal screw, distal end",
+      "name_ja": "第5中手骨スクリューの遠位端",
+      "position": [
+        -231.99,
+        -77.35,
+        58.97
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.4
+      }
+    },
+    {
+      "id": "metacarpal5_screw_tip_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Fifth metacarpal screw, proximal end",
+      "name_ja": "第5中手骨スクリューの近位端",
+      "position": [
+        -236.15,
+        -39.58,
+        46.49
+      ],
+      "method": "auto"
+    },
+    {
       "id": "humeral_head_center_R",
       "bone": "humerus_R",
       "name_en": "Center of humeral head",
@@ -10290,6 +10353,69 @@
         252.46,
         -5.39,
         35.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_head_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Head of fifth metacarpal, centre",
+      "name_ja": "第5中手骨頭の中心",
+      "position": [
+        231.31,
+        -74.59,
+        60.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_base_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Long axis of fifth metacarpal, near the base",
+      "name_ja": "第5中手骨の長軸 (底の側)",
+      "position": [
+        240.28,
+        -32.32,
+        47.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_radial_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Radial side of the fifth metacarpal head",
+      "name_ja": "第5中手骨頭の橈側",
+      "position": [
+        234.4,
+        -75.3,
+        60.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal5_screw_entry_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Fifth metacarpal screw, distal end",
+      "name_ja": "第5中手骨スクリューの遠位端",
+      "position": [
+        229.92,
+        -76.92,
+        59.16
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.5
+      }
+    },
+    {
+      "id": "metacarpal5_screw_tip_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Fifth metacarpal screw, proximal end",
+      "name_ja": "第5中手骨スクリューの近位端",
+      "position": [
+        236.2,
+        -39.62,
+        46.15
       ],
       "method": "auto"
     },
