@@ -11826,6 +11826,486 @@
       "method": "auto"
     },
     {
+      "id": "ecrl1_R",
+      "bone": "humerus_R",
+      "name_en": "Extensor carpi radialis longus, point 1",
+      "name_ja": "長橈側手根伸筋の通り道 1",
+      "position": [
+        -231.19,
+        268.45,
+        -23.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 1.6
+      }
+    },
+    {
+      "id": "ecrl2_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 2",
+      "name_ja": "長橈側手根伸筋の通り道 2",
+      "position": [
+        -249.8,
+        217.17,
+        -3.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "ecrl3_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 3",
+      "name_ja": "長橈側手根伸筋の通り道 3",
+      "position": [
+        -249.48,
+        197.17,
+        -0.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 4.2
+      }
+    },
+    {
+      "id": "ecrl4_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 4",
+      "name_ja": "長橈側手根伸筋の通り道 4",
+      "position": [
+        -252.93,
+        169.17,
+        -0.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 3.8
+      }
+    },
+    {
+      "id": "ecrl5_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 5",
+      "name_ja": "長橈側手根伸筋の通り道 5",
+      "position": [
+        -255.02,
+        136.17,
+        -1.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "ecrl6_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 6",
+      "name_ja": "長橈側手根伸筋の通り道 6",
+      "position": [
+        -257.29,
+        101.17,
+        3.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "ecrl7_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 7",
+      "name_ja": "長橈側手根伸筋の通り道 7",
+      "position": [
+        -260.87,
+        66.17,
+        10.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "ecrl8_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 8",
+      "name_ja": "長橈側手根伸筋の通り道 8",
+      "position": [
+        -265.37,
+        31.17,
+        19.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.5,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "ecrl9_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis longus, point 9",
+      "name_ja": "長橈側手根伸筋の通り道 9",
+      "position": [
+        -269.32,
+        -0.83,
+        26.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.5,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "ecrl10_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Extensor carpi radialis longus, point 10",
+      "name_ja": "長橈側手根伸筋の通り道 10",
+      "position": [
+        -268.9,
+        -32.22,
+        37.15
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.4,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "ecrb1_R",
+      "bone": "humerus_R",
+      "name_en": "Extensor carpi radialis brevis, point 1",
+      "name_ja": "短橈側手根伸筋の通り道 1",
+      "position": [
+        -240.83,
+        245.45,
+        -15.17
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "ecrb2_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 2",
+      "name_ja": "短橈側手根伸筋の通り道 2",
+      "position": [
+        -243.91,
+        217.17,
+        -10.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "ecrb3_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 3",
+      "name_ja": "短橈側手根伸筋の通り道 3",
+      "position": [
+        -243.19,
+        197.17,
+        -4.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "ecrb4_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 4",
+      "name_ja": "短橈側手根伸筋の通り道 4",
+      "position": [
+        -248.53,
+        169.17,
+        -4.56
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 4.2
+      }
+    },
+    {
+      "id": "ecrb5_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 5",
+      "name_ja": "短橈側手根伸筋の通り道 5",
+      "position": [
+        -252.29,
+        136.17,
+        -4.09
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 4.2
+      }
+    },
+    {
+      "id": "ecrb6_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 6",
+      "name_ja": "短橈側手根伸筋の通り道 6",
+      "position": [
+        -256.27,
+        101.17,
+        0.17
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.5,
+        "h": 3.2
+      }
+    },
+    {
+      "id": "ecrb7_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 7",
+      "name_ja": "短橈側手根伸筋の通り道 7",
+      "position": [
+        -258.92,
+        66.17,
+        9.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "ecrb8_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 8",
+      "name_ja": "短橈側手根伸筋の通り道 8",
+      "position": [
+        -263.37,
+        31.17,
+        17.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.7,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "ecrb9_R",
+      "bone": "radius_R",
+      "name_en": "Extensor carpi radialis brevis, point 9",
+      "name_ja": "短橈側手根伸筋の通り道 9",
+      "position": [
+        -266.68,
+        -0.83,
+        25.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.7,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "ecrb10_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Extensor carpi radialis brevis, point 10",
+      "name_ja": "短橈側手根伸筋の通り道 10",
+      "position": [
+        -262.47,
+        -27.83,
+        32.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.4,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "edc1_R",
+      "bone": "humerus_R",
+      "name_en": "Extensor digitorum communis, point 1",
+      "name_ja": "総指伸筋の通り道 1",
+      "position": [
+        -241.19,
+        242.16,
+        -19.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "edc2_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 2",
+      "name_ja": "総指伸筋の通り道 2",
+      "position": [
+        -241.36,
+        217.17,
+        -17.67
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "edc3_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 3",
+      "name_ja": "総指伸筋の通り道 3",
+      "position": [
+        -239.07,
+        197.17,
+        -12.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 3.8
+      }
+    },
+    {
+      "id": "edc4_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 4",
+      "name_ja": "総指伸筋の通り道 4",
+      "position": [
+        -241.8,
+        169.17,
+        -10.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 4.6
+      }
+    },
+    {
+      "id": "edc5_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 5",
+      "name_ja": "総指伸筋の通り道 5",
+      "position": [
+        -244.97,
+        136.17,
+        -7.34
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 4.6
+      }
+    },
+    {
+      "id": "edc6_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 6",
+      "name_ja": "総指伸筋の通り道 6",
+      "position": [
+        -249.41,
+        101.17,
+        -0.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 3.6
+      }
+    },
+    {
+      "id": "edc7_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 7",
+      "name_ja": "総指伸筋の通り道 7",
+      "position": [
+        -253.95,
+        66.17,
+        9.12
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "edc8_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 8",
+      "name_ja": "総指伸筋の通り道 8",
+      "position": [
+        -258.37,
+        31.17,
+        18.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.5,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "edc9_R",
+      "bone": "radius_R",
+      "name_en": "Extensor digitorum communis, point 9",
+      "name_ja": "総指伸筋の通り道 9",
+      "position": [
+        -262.35,
+        -0.83,
+        25.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "edc10_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Extensor digitorum communis, point 10",
+      "name_ja": "総指伸筋の通り道 10",
+      "position": [
+        -251.59,
+        -32.89,
+        36.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.4,
+        "h": 0.9
+      }
+    },
+    {
       "id": "scaphoid_screw_entry_R",
       "bone": "scaphoid_R",
       "name_en": "Scaphoid screw, distal end",
@@ -29209,6 +29689,486 @@
         -4.72
       ],
       "method": "auto"
+    },
+    {
+      "id": "ecrl1_L",
+      "bone": "humerus_L",
+      "name_en": "Extensor carpi radialis longus, point 1",
+      "name_ja": "長橈側手根伸筋の通り道 1",
+      "position": [
+        231.62,
+        266.75,
+        -22.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 1.6
+      }
+    },
+    {
+      "id": "ecrl2_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 2",
+      "name_ja": "長橈側手根伸筋の通り道 2",
+      "position": [
+        248.92,
+        215.19,
+        -3.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "ecrl3_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 3",
+      "name_ja": "長橈側手根伸筋の通り道 3",
+      "position": [
+        249.49,
+        195.19,
+        0.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 4.2
+      }
+    },
+    {
+      "id": "ecrl4_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 4",
+      "name_ja": "長橈側手根伸筋の通り道 4",
+      "position": [
+        253.89,
+        167.19,
+        -0.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 3.8
+      }
+    },
+    {
+      "id": "ecrl5_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 5",
+      "name_ja": "長橈側手根伸筋の通り道 5",
+      "position": [
+        254.53,
+        134.19,
+        -1.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "ecrl6_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 6",
+      "name_ja": "長橈側手根伸筋の通り道 6",
+      "position": [
+        257.63,
+        99.19,
+        3.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.0,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "ecrl7_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 7",
+      "name_ja": "長橈側手根伸筋の通り道 7",
+      "position": [
+        261.15,
+        64.19,
+        11.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "ecrl8_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 8",
+      "name_ja": "長橈側手根伸筋の通り道 8",
+      "position": [
+        265.42,
+        29.19,
+        19.87
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.5,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "ecrl9_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis longus, point 9",
+      "name_ja": "長橈側手根伸筋の通り道 9",
+      "position": [
+        271.62,
+        -2.81,
+        31.76
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.5,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "ecrl10_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Extensor carpi radialis longus, point 10",
+      "name_ja": "長橈側手根伸筋の通り道 10",
+      "position": [
+        269.29,
+        -31.49,
+        37.21
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.4,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "ecrb1_L",
+      "bone": "humerus_L",
+      "name_en": "Extensor carpi radialis brevis, point 1",
+      "name_ja": "短橈側手根伸筋の通り道 1",
+      "position": [
+        240.82,
+        243.0,
+        -14.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "ecrb2_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 2",
+      "name_ja": "短橈側手根伸筋の通り道 2",
+      "position": [
+        243.0,
+        215.19,
+        -10.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.2,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "ecrb3_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 3",
+      "name_ja": "短橈側手根伸筋の通り道 3",
+      "position": [
+        243.8,
+        195.19,
+        -4.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "ecrb4_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 4",
+      "name_ja": "短橈側手根伸筋の通り道 4",
+      "position": [
+        248.8,
+        167.19,
+        -4.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 4.2
+      }
+    },
+    {
+      "id": "ecrb5_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 5",
+      "name_ja": "短橈側手根伸筋の通り道 5",
+      "position": [
+        252.24,
+        134.19,
+        -3.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 4.2
+      }
+    },
+    {
+      "id": "ecrb6_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 6",
+      "name_ja": "短橈側手根伸筋の通り道 6",
+      "position": [
+        256.65,
+        99.19,
+        0.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.5,
+        "h": 3.2
+      }
+    },
+    {
+      "id": "ecrb7_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 7",
+      "name_ja": "短橈側手根伸筋の通り道 7",
+      "position": [
+        259.24,
+        64.19,
+        9.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "ecrb8_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 8",
+      "name_ja": "短橈側手根伸筋の通り道 8",
+      "position": [
+        263.66,
+        29.19,
+        18.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.7,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "ecrb9_L",
+      "bone": "radius_L",
+      "name_en": "Extensor carpi radialis brevis, point 9",
+      "name_ja": "短橈側手根伸筋の通り道 9",
+      "position": [
+        270.56,
+        -2.81,
+        29.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.7,
+        "h": 1.1
+      }
+    },
+    {
+      "id": "ecrb10_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Extensor carpi radialis brevis, point 10",
+      "name_ja": "短橈側手根伸筋の通り道 10",
+      "position": [
+        262.44,
+        -27.58,
+        32.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.4,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "edc1_L",
+      "bone": "humerus_L",
+      "name_en": "Extensor digitorum communis, point 1",
+      "name_ja": "総指伸筋の通り道 1",
+      "position": [
+        240.93,
+        240.1,
+        -19.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 3.2,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "edc2_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 2",
+      "name_ja": "総指伸筋の通り道 2",
+      "position": [
+        240.4,
+        215.19,
+        -16.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "edc3_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 3",
+      "name_ja": "総指伸筋の通り道 3",
+      "position": [
+        239.32,
+        195.19,
+        -12.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 3.8
+      }
+    },
+    {
+      "id": "edc4_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 4",
+      "name_ja": "総指伸筋の通り道 4",
+      "position": [
+        242.16,
+        167.19,
+        -10.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 4.6
+      }
+    },
+    {
+      "id": "edc5_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 5",
+      "name_ja": "総指伸筋の通り道 5",
+      "position": [
+        245.25,
+        134.19,
+        -7.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 4.6
+      }
+    },
+    {
+      "id": "edc6_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 6",
+      "name_ja": "総指伸筋の通り道 6",
+      "position": [
+        249.87,
+        99.19,
+        -1.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 3.6
+      }
+    },
+    {
+      "id": "edc7_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 7",
+      "name_ja": "総指伸筋の通り道 7",
+      "position": [
+        254.12,
+        64.19,
+        9.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "edc8_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 8",
+      "name_ja": "総指伸筋の通り道 8",
+      "position": [
+        258.73,
+        29.19,
+        18.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.5,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "edc9_L",
+      "bone": "radius_L",
+      "name_en": "Extensor digitorum communis, point 9",
+      "name_ja": "総指伸筋の通り道 9",
+      "position": [
+        267.1,
+        -2.81,
+        27.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.5,
+        "h": 1.2
+      }
+    },
+    {
+      "id": "edc10_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Extensor digitorum communis, point 10",
+      "name_ja": "総指伸筋の通り道 10",
+      "position": [
+        251.47,
+        -32.42,
+        35.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.4,
+        "h": 0.9
+      }
     },
     {
       "id": "scaphoid_screw_entry_L",

@@ -47,6 +47,10 @@ const CHILD_EN = "The model is an adult bone. It is larger than a child's and do
 const CONDYLE_FOCUS = ["olecranon_tip_L", "dh_lateral_plate5_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band8_L"];
 const condyleBroken: SceneSpec = { soft: none, fractures: [lateralCondyleFracture("L", { out: 11, down: 0, front: 3, turn: 35 })] };
 
+/** 外側上顆炎 (左)。外側から見る */
+const EPICONDYLE_FOCUS = ["ecrl1_L", "ecrb3_L", "edc3_L", "olecranon_tip_L", "humeral_epicondyle_lateral_L"];
+const extensors = (state: { torn?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 100, jointLigaments: [{ kind: "wristExtensors", side: "L", ...state }] });
+
 /** 肘部管 (左)。内側の斜め後ろから見る */
 const CUBITAL: SceneSpec = { soft: none, heading: -118 };
 const CUBITAL_FOCUS = ["ulnar_nerve4_L", "ulnar_nerve8_L", "humeral_epicondyle_medial_L", "olecranon_tip_L"];
@@ -784,6 +788,86 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The position, direction, width (3.5 mm in the ulna, 4.5 mm in the humerus) and depth of the tunnels and the thickness of the graft", "The remaining ligament, flexor-pronator muscles and ulnar nerve are not drawn", "This model has a straight elbow, so tensioning at about 30° of flexion is not shown"],
+    },
+  },
+  {
+    id: "lateral-epicondylitis",
+    category: "disease",
+    topic: "degenerative",
+    region: "elbow",
+    name_ja: "上腕骨外側上顆炎 (左、テニス肘)",
+    name_en: "Lateral epicondylitis (left, tennis elbow)",
+    summary: "手首を反らす短橈側手根伸筋 (ECRB) の腱の付け根が、使いすぎで傷む。赤い所が傷んだ部分。付け根は長橈側手根伸筋 (半透明の筋) に覆われている。左肘を外側から見た図で、画面の左が前。",
+    points: [
+      "肘の痛みでもっとも多い原因。1〜3% の人にみられ、30〜50 歳に多い。男女差はない",
+      "炎症というより腱の変性で、細かい断裂、線維と血管の増生、線維の乱れがみられる",
+      "外側上顆を押したとき、手首や中指を反らす力に抵抗を加えたときに、同じ所が痛む",
+      "8〜9 割は 1 年以内に症状がなくなるという報告がある。一方で、半数以上が 12 か月後も痛むという報告もある",
+      "ステロイドの注射は短い間は効くが、6 週を過ぎると再発が多い",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: EPICONDYLE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: extensors(),
+    after: extensors({ torn: true }),
+    beforeLabel: "正常",
+    afterLabel: "外側上顆炎",
+    assumptions: ["筋と腱の太さ、並び方と通り道", "傷んだ範囲 (付け根の約 14 mm) と腫れの程度", "そのほかの伸筋・回外筋・靱帯は描いていない"],
+    en: {
+      name: "Lateral epicondylitis (left, tennis elbow)",
+      summary: "Overuse damages the origin of the extensor carpi radialis brevis (ECRB), which extends the wrist. The damaged part is red. The extensor carpi radialis longus (see-through) covers it. The left elbow is seen from the outer side, with the front on the left.",
+      points: [
+        "The most common cause of elbow pain. It affects 1–3% of people, mostly aged 30 to 50, men and women alike",
+        "The tendon degenerates rather than becoming inflamed, with small tears, growth of fibrous tissue and vessels, and disordered collagen",
+        "Pressing on the lateral epicondyle hurts, and so does extending the wrist or middle finger against resistance",
+        "One source reports that 80–90% of patients are free of symptoms within a year; another reports that more than half still have pain at 12 months",
+        "A steroid injection helps in the short term, but recurrence is more frequent after 6 weeks",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Lateral epicondylitis",
+      assumptions: ["The size, arrangement and course of the muscles and tendons", "The extent of the damage (about 14 mm from the origin) and the swelling", "The other extensors, the supinator and the ligaments are not drawn"],
+    },
+  },
+  {
+    id: "ecrb-debridement",
+    category: "surgery",
+    topic: "decompression",
+    region: "elbow",
+    name_ja: "外側上顆炎の手術 (左、短橈側手根伸筋腱の切除)",
+    name_en: "Surgery for lateral epicondylitis (left, ECRB debridement)",
+    summary: "短橈側手根伸筋の付け根の傷んだ部分を取り除き、外側上顆の骨の表面を削って治りを促す。左肘を外側から見た図で、画面の左が前。",
+    points: [
+      "少なくとも半年から 1 年、手術をしない治療を続けても良くならないときに考える",
+      "偽の手術と比べた比較試験 (26 人) では、傷んだ腱を取り除いても差がなかった。自然に良くなる病気なので、手術の良い成績がすべて手術の効果とはいえない",
+      "長橈側手根伸筋と総指伸筋の間から入り、下にある傷んだ腱だけを取り除く。関節鏡で行う方法もある",
+      "後ろへ切り込みすぎると外側尺側側副靱帯を傷つけ、肘が不安定になる。小頭のまん中の高さより後ろへは進めない",
+      "腱を骨に縫い付ける方法もあるが、どの方法が優れているかは決まっていない",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: EPICONDYLE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: extensors({ torn: true }),
+    after: extensors({ released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: ["取り除く範囲 (付け根の約 14 mm) と、骨を削る範囲", "筋と腱の太さ、並び方と通り道", "残った腱は周りの膜につながっているため縮まないものとして描いた"],
+    en: {
+      name: "Surgery for lateral epicondylitis (left, ECRB debridement)",
+      summary: "The damaged origin of the extensor carpi radialis brevis is removed and the surface of the lateral epicondyle is freshened to encourage healing. The left elbow is seen from the outer side, with the front on the left.",
+      points: [
+        "Considered when symptoms persist after at least 6 to 12 months of treatment without surgery",
+        "In a trial against sham surgery (26 patients), removing the damaged tendon made no difference. Because the condition often settles by itself, good results after surgery cannot all be credited to the operation",
+        "The approach is between the extensor carpi radialis longus and the extensor digitorum. Only the damaged tendon beneath is removed. It can also be done by arthroscopy",
+        "Going too far back injures the lateral ulnar collateral ligament and makes the elbow unstable, so the resection stays in front of the equator of the capitellum",
+        "The tendon can also be reattached to the bone, but no technique has been shown to be best",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "After removal",
+      assumptions: ["The extent of the resection (about 14 mm from the origin) and of the bone that is freshened", "The size, arrangement and course of the muscles and tendons", "The remaining tendon is drawn without retraction because it stays joined to the surrounding fascia"],
     },
   },
   {
