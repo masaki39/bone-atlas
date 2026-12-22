@@ -31,6 +31,7 @@ import clavicle  # noqa: E402
 import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
+import pelvis  # noqa: E402
 import scapula  # noqa: E402
 import spine_detail  # noqa: E402
 
@@ -281,6 +282,7 @@ def main() -> None:
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
+    pelvis.add_pelvis(lm, meshes)
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
     lm.translate(origin)

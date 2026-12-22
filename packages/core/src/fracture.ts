@@ -440,6 +440,26 @@ export function clavicleShaftFracture(side: Side, m: { shortening?: number; drop
   ];
 }
 
+// ------------------------------------------------------------ 骨盤輪
+
+/** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */
+const SACRAL_SPLIT: CutPlane[] = [{ n: [0.964, -0.265, 0], k: -80.6 }, { n: [0.33, 0.944, 0], k: 3.7 }];
+/** 半骨盤が回る中心 (仙腸関節) */
+const SI_PIVOT: Local = [-32, 75, -30];
+
+/**
+ * 仙骨の縦骨折と恥骨結合の離開。骨折線より外側の仙骨は、寛骨と一緒に動く。
+ * up: 半骨盤の上への転位、back: 後ろへの転位 (mm)、open: 前が外へ開く回旋 (度)。
+ */
+export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; open?: number } = {}): FractureSpec[] {
+  const bone = `hip_${side}`;
+  const move: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> = { pivot: SI_PIVOT, rotate: [0, m.open ?? 0, 0], shift: [0, m.up ?? 0, -(m.back ?? 0)] };
+  return [
+    { bone: "sacrum", frame: bone, fragments: [{ planes: SACRAL_SPLIT, ...move }, { planes: [] }] },
+    { bone, fragments: [{ planes: [], ...move }] },
+  ];
+}
+
 // ------------------------------------------------------------ 脛骨高原
 
 /** 外側の関節面を縦に割る面 (下へ行くほど外側)。その内側に、陥没する関節面の骨片と、その下の海綿骨がつぶれる範囲 */

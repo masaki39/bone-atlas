@@ -271,6 +271,8 @@ export class Implants {
       case "calcanealFacetScrews":
       case "scaphoidScrew":
       case "claviclePlate":
+      case "iliosacralScrew":
+      case "symphysealPlate":
       case "glenoidBaseplate":
       case "glenosphere":
       case "reverseStem":
@@ -414,6 +416,10 @@ export class Implants {
         return this.addPegs(ctx, `humerus_${spec.side}`, "humeral_head_screw", spec.side, 6, 1.6, "humeral-head-screws");
       case "tibialPlate":
         return this.addTibialPlate(ctx, spec.side);
+      case "iliosacralScrew":
+        return this.addIliosacralScrew(ctx, spec.side, spec.diameter ?? 7.3);
+      case "symphysealPlate":
+        return this.addContouredPlate(ctx, { bone: "hip_L", prefix: "symphysis_plate", points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.75, name: "symphyseal-plate", lift: 0.8 }, () => ({ half: 5 }));
       case "siImplant":
         return this.addSiImplants(ctx, spec.side);
       case "cement":
@@ -763,10 +769,11 @@ export class Implants {
   /** 骨の面に沿うプレート (`<prefix>1`… の点を通る帯) と、`<prefix>N_tip` へ向かうスクリュー。shape: 位置ごとの幅の半分と、幅の向きのねじれ */
   private addContouredPlate(
     ctx: SceneContext,
-    o: { bone: string; prefix: string; side: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean },
+    o: { bone: string; prefix: string; side?: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean },
     shape: (q: THREE.Vector3, points: THREE.Vector3[]) => { half: number; across?: THREE.Vector3; twist?: number },
   ): void {
-    const id = (i: number, tip = "") => `${o.prefix}${i}${tip}_${o.side}`;
+    const suffix = o.side ? `_${o.side}` : "";
+    const id = (i: number, tip = "") => `${o.prefix}${i}${tip}${suffix}`;
     const all = [...Array.from({ length: o.points }, (_, i) => id(i + 1)), ...o.screws.map((i) => id(i, "_tip"))];
     if (!all.every((x) => ctx.atlas.landmarks.has(x))) return;
     // 点ごとに属する骨片のいまの位置へ動かしてから、プレートを付ける骨片の座標に戻す
@@ -784,7 +791,7 @@ export class Implants {
     const beyond = (a: THREE.Vector3, b: THREE.Vector3, d: number) => a.clone().add(a.clone().sub(b).setLength(d));
     const line = new THREE.CatmullRomCurve3([beyond(p[0], p[1], o.ends[0]), ...p, beyond(p[n], p[n - 1], o.ends[1])]).getSpacedPoints(56);
     const g = new THREE.Group();
-    g.name = `${o.name}-${o.side}`;
+    g.name = o.name + suffix.replace("_", "-");
     g.userData.axis = out.clone();
     const turn = (q: THREE.Vector3, wide: THREE.Vector3) => {
       const { across, twist = 0 } = shape(q, p);
@@ -1083,6 +1090,31 @@ export class Implants {
   // ------------------------------------------------------------ 仙腸関節固定
 
   /** 腸骨の外板から仙腸関節を貫いて仙骨翼へ、横向きの三角柱を 3 本 (S1・S1/2・S2 の高さ)。 */
+  /** 腸骨の外側から仙腸関節を越えて S1 の椎体へ入るスクリュー (座金つき)。ねじ山は先端側だけで、骨折部を締める。 */
+  private addIliosacralScrew(ctx: SceneContext, side: Side, d: number): void {
+    const [e, t] = [`iliosacral_screw_entry_${side}`, `iliosacral_screw_tip_${side}`];
+    if (!ctx.atlas.landmarks.has(e) || !ctx.atlas.landmarks.has(t)) return;
+    const [entry, tip] = [v3(ctx.local(e)), v3(ctx.local(t))];
+    const out = entry.clone().sub(tip).normalize();
+    const at = (x: number) => tip.clone().addScaledVector(out, x);
+    const g = new THREE.Group();
+    g.name = `iliosacral-screw-${side}`;
+    g.userData.axis = out.clone();
+    const total = tip.distanceTo(entry);
+    g.add(cylinderBetween(at(d * 0.8), tip, d / 2, this.materials.ti, 0.3));
+    g.add(cylinderBetween(at(total + 2), at(d * 0.8), d * 0.36, this.materials.ti));
+    g.add(cylinderBetween(at(32), at(d * 0.8), d * 0.42, this.materials.ti));
+    for (let x = d * 0.8 + 1; x < 32; x += 2.8) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.42, d * 0.08, 6, 18), this.materials.ti);
+      ring.position.copy(at(x));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
+      g.add(ring);
+    }
+    g.add(cylinderBetween(at(total + 0.5), at(total + 2), d * 0.95, this.materials.ti));
+    g.add(cylinderBetween(at(total + 2), at(total + 6), d * 0.62, this.materials.ti));
+    this.attach(ctx, `hip_${side}`, ctx.local(e), g);
+  }
+
   private addSiImplants(ctx: SceneContext, side: Side): void {
     const f = ctx.frame("sacrum");
     const hip = ctx.geometry?.(`hip_${side}`);

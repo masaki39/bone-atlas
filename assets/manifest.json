@@ -6736,6 +6736,216 @@
       "method": "auto"
     },
     {
+      "id": "iliosacral_screw_entry_L",
+      "bone": "hip_L",
+      "name_en": "Iliosacral screw entry, L",
+      "name_ja": "腸骨仙骨スクリュー刺入点(左)",
+      "position": [
+        69.54,
+        79.85,
+        -39.83
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.22
+      }
+    },
+    {
+      "id": "iliosacral_screw_tip_L",
+      "bone": "sacrum",
+      "name_en": "Iliosacral screw tip, L",
+      "name_ja": "腸骨仙骨スクリュー先端(左)",
+      "position": [
+        -2.15,
+        83.91,
+        -14.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate1",
+      "bone": "hip_L",
+      "name_en": "Symphyseal plate, point 1",
+      "name_ja": "恥骨結合プレートの位置 1",
+      "position": [
+        27.99,
+        -4.64,
+        42.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate1_tip",
+      "bone": "hip_L",
+      "name_en": "Symphyseal plate, screw 1 tip",
+      "name_ja": "恥骨結合プレートのスクリュー 1 の先端",
+      "position": [
+        27.99,
+        -19.4,
+        31.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate2",
+      "bone": "hip_L",
+      "name_en": "Symphyseal plate, point 2",
+      "name_ja": "恥骨結合プレートの位置 2",
+      "position": [
+        18.99,
+        -5.43,
+        47.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate2_tip",
+      "bone": "hip_L",
+      "name_en": "Symphyseal plate, screw 2 tip",
+      "name_ja": "恥骨結合プレートのスクリュー 2 の先端",
+      "position": [
+        18.99,
+        -27.16,
+        31.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate3",
+      "bone": "hip_L",
+      "name_en": "Symphyseal plate, point 3",
+      "name_ja": "恥骨結合プレートの位置 3",
+      "position": [
+        9.99,
+        -5.2,
+        48.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate3_tip",
+      "bone": "hip_L",
+      "name_en": "Symphyseal plate, screw 3 tip",
+      "name_ja": "恥骨結合プレートのスクリュー 3 の先端",
+      "position": [
+        9.99,
+        -33.08,
+        28.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliosacral_screw_entry_R",
+      "bone": "hip_R",
+      "name_en": "Iliosacral screw entry, R",
+      "name_ja": "腸骨仙骨スクリュー刺入点(右)",
+      "position": [
+        -70.03,
+        79.91,
+        -39.48
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.04
+      }
+    },
+    {
+      "id": "iliosacral_screw_tip_R",
+      "bone": "sacrum",
+      "name_en": "Iliosacral screw tip, R",
+      "name_ja": "腸骨仙骨スクリュー先端(右)",
+      "position": [
+        0.65,
+        83.91,
+        -14.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate7",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, point 7",
+      "name_ja": "恥骨結合プレートの位置 7",
+      "position": [
+        -28.01,
+        -4.41,
+        42.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate7_tip",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, screw 7 tip",
+      "name_ja": "恥骨結合プレートのスクリュー 7 の先端",
+      "position": [
+        -28.01,
+        -19.58,
+        31.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate6",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, point 6",
+      "name_ja": "恥骨結合プレートの位置 6",
+      "position": [
+        -19.01,
+        -5.43,
+        47.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate6_tip",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, screw 6 tip",
+      "name_ja": "恥骨結合プレートのスクリュー 6 の先端",
+      "position": [
+        -19.01,
+        -28.8,
+        30.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate5",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, point 5",
+      "name_ja": "恥骨結合プレートの位置 5",
+      "position": [
+        -10.01,
+        -5.01,
+        48.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate5_tip",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, screw 5 tip",
+      "name_ja": "恥骨結合プレートのスクリュー 5 の先端",
+      "position": [
+        -10.01,
+        -33.71,
+        28.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "symphysis_plate4",
+      "bone": "hip_R",
+      "name_en": "Symphyseal plate, over the symphysis",
+      "name_ja": "恥骨結合プレートの中央",
+      "position": [
+        -0.01,
+        -5.11,
+        48.0
+      ],
+      "method": "auto"
+    },
+    {
       "id": "C1_spinous",
       "bone": "C1",
       "name_en": "C1 spinous process tip",
