@@ -280,6 +280,7 @@ export class Implants {
       case "calcanealFacetScrews":
       case "scaphoidScrew":
       case "forearmPlate":
+      case "talarScrew":
       case "lisfrancScrew":
       case "tmtPlate":
       case "tmtWire":
@@ -432,6 +433,8 @@ export class Implants {
         return this.addPegs(ctx, `calcaneus_${spec.side}`, "calcaneal_facet_screw", spec.side, 2, 1.6, "calcaneal-facet-screws");
       case "scaphoidScrew":
         return this.addHeadlessScrew(ctx, `scaphoid_${spec.side}`, "scaphoid_screw", spec.side, spec.diameter ?? 3);
+      case "talarScrew":
+        return this.addPin(ctx, `talus_${spec.side}`, `talar_${spec.at}_screw_entry_${spec.side}`, `talar_${spec.at}_screw_tip_${spec.side}`, 1.75, `talar-screw-${spec.at}`);
       case "lisfrancScrew":
         return this.addPin(ctx, `metatarsal2_${spec.side}`, `lisfranc_screw_entry_${spec.side}`, `lisfranc_screw_tip_${spec.side}`, 1.75, "lisfranc-screw");
       case "tmtPlate":
