@@ -78,6 +78,8 @@ export interface LigamentSpec {
   thickness: number;
   /** true で骨化 (OYL)、false で肥厚 (黄色靱帯肥厚) */
   ossified?: boolean;
+  /** 片側だけ残す (反対側は切除済み: TLIF など)。省略で両側 */
+  side?: Side;
 }
 
 export interface SoftTissueSpec {

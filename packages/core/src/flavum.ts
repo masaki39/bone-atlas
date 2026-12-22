@@ -111,6 +111,11 @@ export function flavumColumns(fu: VertebraFrame, gu: BoneGeometry, fl: VertebraF
   return out;
 }
 
+/** 片側の列だけにする (L: 患者の左 = s ≥ 0)。正中の列は両側に残して、膜が正中まで届くようにする。 */
+export function flavumHalf<T extends { s: number }>(cols: T[], side?: "L" | "R"): T[] {
+  return side === "L" ? cols.filter((c) => c.s >= 0) : side === "R" ? cols.filter((c) => c.s <= 0) : cols;
+}
+
 /** 左右方向の厚みの分布: 正中で薄く、椎間関節寄り (外側陥凹) で厚い。 */
 export function flavumLateralProfile(s: number): number {
   const x = Math.abs(s);

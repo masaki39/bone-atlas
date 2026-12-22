@@ -758,7 +758,7 @@ const DEFS: ScenarioDef[] = [
     name_ja: "経椎間孔腰椎椎体間固定術 (TLIF)",
     name_en: "Transforaminal lumbar interbody fusion",
     summary: "片側の椎間関節を切除して椎間孔から斜めにケージを 1 個入れる。硬膜管をよける量が少ない。",
-    points: ["片側の下関節突起 (L4) と上関節突起 (L5) を切除", "ケージは斜めに置き、前方へ寄せて前弯をつくる"],
+    points: ["片側の下関節突起 (L4) と上関節突起 (L5) を切除", "ケージは斜めに置き、前方へ寄せて前弯をつくる", "黄色靱帯は進入側だけ切除し、反対側は残す (椎間板高の回復で間接的に除圧)"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5", "sacrum"],
     view: "posterior",
@@ -766,6 +766,8 @@ const DEFS: ScenarioDef[] = [
     before: DEGEN_SPONDY,
     after: {
       pose: { joints: { L4: { flexion: -4, discHeight: 0.1 } } },
+      // 進入側 (左) の黄色靱帯だけを切除し、反対側は残す
+      soft: { flavum: DEGEN_SPONDY.soft!.flavum!.map((f) => ({ ...f, side: "R" as const })) },
       cuts: [
         { bone: "L4", kind: "facetectomy", side: "L", part: "inferior" },
         { bone: "L5", kind: "facetectomy", side: "L", part: "superior" },

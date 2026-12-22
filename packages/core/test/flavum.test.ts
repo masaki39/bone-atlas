@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { below, toLocal, vertebraFrame } from "../src/anatomy";
 import { Atlas } from "../src/atlas";
-import { flavumColumns, type BoneGeometry } from "../src/flavum";
+import { flavumColumns, flavumHalf, type BoneGeometry } from "../src/flavum";
 import type { Manifest } from "../src/types";
 
 const root = new URL("../../../assets/", import.meta.url);
@@ -51,4 +51,18 @@ describe("flavum attachment", () => {
       }
     });
   }
+
+  it("one side only (TLIF): the kept half lies on that side and reaches the midline", () => {
+    const fu = vertebraFrame(atlas, "L4")!;
+    const cols = flavumColumns(fu, geometry("L4"), vertebraFrame(atlas, "L5")!, geometry("L5"));
+    expect(flavumHalf(cols)).toHaveLength(cols.length);
+    for (const side of ["L", "R"] as const) {
+      const half = flavumHalf(cols, side);
+      expect(half.length).toBe((cols.length + 1) / 2);
+      const ls = half.map((c) => toLocal(fu, c.upper[2])[0]);
+      // 患者の左が +l。正中の列は両側に残る
+      for (const l of ls) expect(side === "L" ? l : -l).toBeGreaterThan(-1);
+      expect(Math.min(...ls.map(Math.abs))).toBeLessThan(1);
+    }
+  });
 });

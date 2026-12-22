@@ -232,7 +232,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   tlif: t(
     "Transforaminal lumbar interbody fusion (TLIF)",
     "One facet joint is removed and a single cage is inserted obliquely through the foramen. The dural sac needs less retraction.",
-    ["The L4 inferior and L5 superior articular processes are removed on one side", "The cage lies obliquely and is pushed forward to create lordosis"],
+    ["The L4 inferior and L5 superior articular processes are removed on one side", "The cage lies obliquely and is pushed forward to create lordosis", "The ligamentum flavum is removed only on the approach side; the other side stays and is decompressed indirectly as disc height returns"],
     "Degenerative slip",
     "After TLIF",
   ),

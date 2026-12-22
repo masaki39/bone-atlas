@@ -151,6 +151,16 @@ describe("scenarios", () => {
     expect(s.measures.map((m) => m.id)).toContain("BH-L2");
   });
 
+  it("TLIF keeps the ligamentum flavum on the side opposite the approach", () => {
+    const s = SCENARIOS.find((x) => x.id === "tlif")!;
+    const cage = s.after.implants?.find((i) => i.kind === "cage");
+    const approach = cage?.kind === "cage" ? cage.side : undefined;
+    expect(approach).toBe("L");
+    expect(s.after.soft?.flavum?.map((f) => f.side)).toEqual(["R"]);
+    expect(s.after.soft?.flavum?.[0].thickness).toBe(s.before.soft?.flavum?.[0].thickness);
+    expect(s.text.ja.points.length).toBe(s.text.en.points.length);
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });

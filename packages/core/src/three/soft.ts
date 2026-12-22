@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, vertebraRange } from "../anatomy";
 import type { SoftTissueSpec } from "../scene";
 import type { Vec3 } from "../types";
-import { flavumColumns, flavumLateralProfile } from "../flavum";
+import { flavumColumns, flavumHalf, flavumLateralProfile } from "../flavum";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
 
 const RING = 28;
@@ -249,7 +249,7 @@ export class SoftTissue {
     const gu = ctx.geometry?.(spec.joint);
     const gl = lower ? ctx.geometry?.(lower) : null;
     if (!lower || !fu || !fl || !gu || !gl) return;
-    const cols = flavumColumns(fu, gu, fl, gl);
+    const cols = flavumHalf(flavumColumns(fu, gu, fl, gl), spec.side);
     if (cols.length < 3) return;
     const R = 3 + FLAVUM_SPAN + 1;
     const C = cols.length;
