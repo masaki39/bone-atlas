@@ -40,6 +40,15 @@ const SUBSCAP_FOCUS = ["subscapularis2_L", "subscapularis10_L", "acromion_inferi
 const SUBSCAP_VIEW: SceneSpec = { soft: none, heading: -28 };
 const subscapTorn: SceneSpec = { ...SUBSCAP_VIEW, jointLigaments: [{ kind: "subscapularis", side: "L", torn: true }] };
 
+/** 上腕二頭筋の長頭: 溝と筋の盛り上がりが見えるように斜め前から見る。肩甲骨は透かして、関節の中の腱を見せる */
+const LHB_FOCUS = ["acromion_inferior_L", "biceps_long13_L", "biceps_long16_L", "biceps_short1_L"];
+const LHB_VIEW: SceneSpec = { soft: none, heading: 40, ghost: ["scapula_L"] };
+/** 腱固定術: 筋腹と骨の間にあるアンカーが見えるように、外側のやや前から寄って見る */
+const TENODESIS_VIEW: SceneSpec = { soft: none, heading: -20, ghost: ["scapula_L", "humerus_L"] };
+const TENODESIS_FOCUS = ["acromion_inferior_L", "biceps_long13_L", "biceps_short1_L", "biceps_tenodesis_tip_L"];
+const LHB_HIDDEN = ["clavicle_L", ...OTHER_SHOULDER, ...["radius", "ulna"].map((b) => `${b}_R`)];
+const LHB_GROUPS = ["shoulder", "forearm"];
+
 export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
     id: "proximal-humerus-fracture",
@@ -538,6 +547,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (two), position, direction and size of the anchors and the pattern of the sutures", "The thickness and outline of the muscle and tendon, and the amount of retraction"],
+    },
+  },
+  {
+    id: "biceps-long-head-rupture",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "上腕二頭筋長頭腱断裂 (左)",
+    name_en: "Rupture of the long head of the biceps (left)",
+    summary: "上腕二頭筋の長頭腱が切れ、長頭の筋腹だけが肘のほうへ下がって盛り上がる (ポパイ変形)。肩甲骨を透かし、鎖骨を隠して左の上腕を斜め前から見た図。",
+    points: [
+      "長頭腱は関節窩のすぐ上と関節唇から起こり、関節の中を通って、上腕骨の結節間溝 (深さ平均 4 mm) へ出る。短頭は烏口突起から起こる",
+      "多くは腱板断裂やインピンジメントに伴う変化が進んで切れる。腱そのものの炎症だけによるものは約 5%",
+      "切れると力こぶの位置が下がる。短頭が残るので、肘は曲げられる",
+      "切れてすぐは、まず手術をせずに治療することが多い。手術と比べた研究で痛みに差はなく、見た目の変形は手術をしないほうに多かった",
+      "腱板、とくに肩甲下筋の断裂を伴っていないかを調べる",
+    ],
+    groups: LHB_GROUPS,
+    focus: LHB_FOCUS,
+    hidden: LHB_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...LHB_VIEW, jointLigaments: [{ kind: "longBiceps", side: "L" }] },
+    after: { ...LHB_VIEW, jointLigaments: [{ kind: "longBiceps", side: "L", torn: true }] },
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["長頭と短頭の筋腹の形・太さと、その境", "筋腹が下がる量 (長さを 7 割に縮めた) と、切れた腱の端の位置", "関節の中に残る腱の断端、腱板、溝を覆う靱帯は描いていない"],
+    en: {
+      name: "Rupture of the long head of the biceps (left)",
+      summary: "The long head tendon of the biceps ruptures, and only the long head's belly drops towards the elbow and bulges (Popeye deformity). The scapula is translucent and the clavicle hidden, and the left arm is seen from the front and outer side.",
+      points: [
+        "The long head tendon arises just above the glenoid and from the labrum, crosses the joint and leaves through the bicipital groove of the humerus (mean depth 4 mm). The short head arises from the coracoid",
+        "Most ruptures follow changes that accompany rotator cuff tears or impingement. Inflammation of the tendon alone accounts for about 5%",
+        "The bulge of the muscle sits lower. The elbow still bends because the short head is intact",
+        "A fresh rupture is usually treated without surgery at first. A comparison with surgery found no difference in pain, and more visible deformity without surgery",
+        "The rotator cuff, above all the subscapularis, is checked for tears",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Ruptured",
+      assumptions: ["The shape and thickness of the two bellies and the border between them", "How far the belly drops (shortened to 70% of its length) and where the torn end lies", "The stump left in the joint, the rotator cuff and the ligament over the groove are not drawn"],
+    },
+  },
+  {
+    id: "biceps-tenodesis",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "上腕二頭筋長頭腱の腱固定術 (左)",
+    name_en: "Biceps tenodesis (left)",
+    summary: "痛みのもとになっている長頭腱を関節の中で切り離し、溝の下で上腕骨に固定する。骨を透かし、鎖骨を隠して左の上腕を外側から見た図。",
+    points: [
+      "手術以外の治療で治まらない痛み、太さの 25% を超える部分断裂、溝からの脱臼などで考える。腱板の手術と同時に行うことも多い",
+      "腱を切り離すだけの方法 (腱切離術) と、切ってから骨に固定する方法 (腱固定術) がある",
+      "ポパイ変形は腱切離術のほうが多い (10 の比較試験のまとめでオッズ比 3.3)。痛みや肘を曲げる力には、はっきりした差がない",
+      "若い人や力を使う人、見た目を気にする人には固定術、高齢の人には切離術が選ばれることが多い",
+      "固定する高さは、溝の入口・大胸筋腱の上・大胸筋腱の下などがあり、成績の差は小さい。図は大胸筋腱の下のあたり",
+    ],
+    groups: LHB_GROUPS,
+    focus: TENODESIS_FOCUS,
+    hidden: LHB_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...TENODESIS_VIEW, jointLigaments: [{ kind: "longBiceps", side: "L" }] },
+    after: { ...TENODESIS_VIEW, jointLigaments: [{ kind: "longBiceps", side: "L" }], implants: [{ kind: "bicepsTenodesisAnchor", side: "L" }, { kind: "bicepsTenodesisSuture", side: "L" }] },
+    steps: (before, after) => [{ ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["溝の下で上腕骨にアンカーを打つ", "腱を関節の中で切り離し、長さを合わせてアンカーに縫い付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの数 (1 本)・大きさ・高さ・向きと、糸の掛け方", "実際は、腱を切ってからアンカーを打つことも多い", "手術前の腱は正常な形で描いた。長頭と短頭の筋腹の形と太さは推定", "大胸筋・腱板は描いていない"],
+    en: {
+      name: "Biceps tenodesis (left)",
+      summary: "The painful long head tendon is cut inside the joint and fixed to the humerus below the groove. The bones are translucent and the clavicle hidden, and the left arm is seen from the outer side.",
+      points: [
+        "Considered for pain that persists despite other treatment, partial tears of more than 25% of the thickness, or a tendon that slips out of the groove. It is often combined with rotator cuff surgery",
+        "The tendon can simply be cut (tenotomy) or cut and then fixed to bone (tenodesis)",
+        "Popeye deformity is more common after tenotomy (odds ratio 3.3 in a pooled analysis of 10 trials). Pain and elbow flexion strength do not clearly differ",
+        "Tenodesis tends to be chosen for younger or physically active people and those concerned about appearance, tenotomy for older people",
+        "The tendon can be fixed at the top of the groove, or above or below the pectoralis major tendon, with little difference in results. A site near the lower edge of that tendon is shown",
+      ],
+      steps: ["Place an anchor in the humerus below the groove", "Cut the tendon inside the joint, set its length and sew it to the anchor"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The number (one), size, level and direction of the anchor and the pattern of the suture", "In practice the tendon is often cut before the anchor is placed", "The tendon is drawn as normal before surgery. The shape and thickness of the two bellies are estimated", "The pectoralis major and rotator cuff are not drawn"],
     },
   },
 ];
