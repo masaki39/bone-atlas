@@ -52,3 +52,18 @@ def add_leg(lm, tibia: trimesh.Trimesh, fibula: trimesh.Trimesh, side: str) -> N
     for i, dy in PLATE.items():
         o = _centroid(tibia, np.array([knee[0], knee[1] - dy, 5.0]), np.array([0, 1.0, 0]))
         add(f"tibial_plate{i}", t, f"Medial tibial plate, point {i}", f"脛骨内側プレートの位置 {i}", _exit(tibia, o, d))
+
+    # 髄内釘 (推定)。関節面の前縁のすぐ後ろから入れ、近位で後ろへ曲げて髄腔の中心を通す
+    down = np.array([0, 1.0, 0])
+    canal = lambda y: _centroid(tibia, np.array([knee[0], top + y, 5.0]), down)
+    entry = canal(-60)
+    entry[1], entry[2] = top - 13, entry[2] + 9
+    for i, p in enumerate((entry, canal(-60), canal(-130), canal(-230), canal(-342)), 1):
+        add(f"tibial_nail{i}", t, f"Tibial nail, point {i}", f"脛骨髄内釘の位置 {i}", p)
+    across = np.array([-k, 0, 0])
+    for i, y in enumerate((-44, -62, -312, -330), 1):
+        o = canal(y)
+        if y > -60:  # 曲がりの途中なので、釘の通る所に合わせる
+            o[2] = entry[2] + (canal(-60)[2] - entry[2]) * (-y - 13) / 47
+        add(f"tibial_lock{i}_entry", t, f"Tibial nail locking screw {i} entry", f"脛骨髄内釘の横止め {i} の刺入点", _exit(tibia, o, across))
+        add(f"tibial_lock{i}_tip", t, f"Tibial nail locking screw {i} tip", f"脛骨髄内釘の横止め {i} の先端", _exit(tibia, o, -across))

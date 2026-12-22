@@ -967,6 +967,162 @@
       "method": "auto"
     },
     {
+      "id": "tibial_nail1_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail, point 1",
+      "name_ja": "脛骨髄内釘の位置 1",
+      "position": [
+        -78.96,
+        -450.36,
+        22.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail2_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail, point 2",
+      "name_ja": "脛骨髄内釘の位置 2",
+      "position": [
+        -78.96,
+        -497.36,
+        13.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail3_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail, point 3",
+      "name_ja": "脛骨髄内釘の位置 3",
+      "position": [
+        -82.07,
+        -567.36,
+        12.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail4_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail, point 4",
+      "name_ja": "脛骨髄内釘の位置 4",
+      "position": [
+        -79.3,
+        -667.36,
+        7.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail5_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail, point 5",
+      "name_ja": "脛骨髄内釘の位置 5",
+      "position": [
+        -73.23,
+        -779.36,
+        -1.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock1_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 1 entry",
+      "name_ja": "脛骨髄内釘の横止め 1 の刺入点",
+      "position": [
+        -58.24,
+        -481.36,
+        16.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 1 tip",
+      "name_ja": "脛骨髄内釘の横止め 1 の先端",
+      "position": [
+        -98.04,
+        -481.36,
+        16.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock2_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 2 entry",
+      "name_ja": "脛骨髄内釘の横止め 2 の刺入点",
+      "position": [
+        -60.56,
+        -499.36,
+        13.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 2 tip",
+      "name_ja": "脛骨髄内釘の横止め 2 の先端",
+      "position": [
+        -94.99,
+        -499.36,
+        13.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock3_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 3 entry",
+      "name_ja": "脛骨髄内釘の横止め 3 の刺入点",
+      "position": [
+        -63.15,
+        -749.36,
+        1.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock3_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 3 tip",
+      "name_ja": "脛骨髄内釘の横止め 3 の先端",
+      "position": [
+        -87.41,
+        -749.36,
+        1.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock4_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 4 entry",
+      "name_ja": "脛骨髄内釘の横止め 4 の刺入点",
+      "position": [
+        -60.76,
+        -767.36,
+        0.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock4_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial nail locking screw 4 tip",
+      "name_ja": "脛骨髄内釘の横止め 4 の先端",
+      "position": [
+        -88.0,
+        -767.36,
+        0.15
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -1590,6 +1746,162 @@
         69.67,
         -537.88,
         17.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail1_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail, point 1",
+      "name_ja": "脛骨髄内釘の位置 1",
+      "position": [
+        78.97,
+        -450.42,
+        22.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail2_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail, point 2",
+      "name_ja": "脛骨髄内釘の位置 2",
+      "position": [
+        78.97,
+        -497.42,
+        13.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail3_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail, point 3",
+      "name_ja": "脛骨髄内釘の位置 3",
+      "position": [
+        81.9,
+        -567.42,
+        12.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail4_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail, point 4",
+      "name_ja": "脛骨髄内釘の位置 4",
+      "position": [
+        78.81,
+        -667.42,
+        7.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_nail5_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail, point 5",
+      "name_ja": "脛骨髄内釘の位置 5",
+      "position": [
+        73.0,
+        -779.42,
+        -1.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock1_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 1 entry",
+      "name_ja": "脛骨髄内釘の横止め 1 の刺入点",
+      "position": [
+        57.55,
+        -481.42,
+        16.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 1 tip",
+      "name_ja": "脛骨髄内釘の横止め 1 の先端",
+      "position": [
+        97.55,
+        -481.42,
+        16.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock2_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 2 entry",
+      "name_ja": "脛骨髄内釘の横止め 2 の刺入点",
+      "position": [
+        60.53,
+        -499.42,
+        13.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 2 tip",
+      "name_ja": "脛骨髄内釘の横止め 2 の先端",
+      "position": [
+        94.86,
+        -499.42,
+        13.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock3_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 3 entry",
+      "name_ja": "脛骨髄内釘の横止め 3 の刺入点",
+      "position": [
+        62.89,
+        -749.42,
+        1.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock3_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 3 tip",
+      "name_ja": "脛骨髄内釘の横止め 3 の先端",
+      "position": [
+        87.48,
+        -749.42,
+        1.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock4_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 4 entry",
+      "name_ja": "脛骨髄内釘の横止め 4 の刺入点",
+      "position": [
+        60.15,
+        -767.42,
+        0.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_lock4_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial nail locking screw 4 tip",
+      "name_ja": "脛骨髄内釘の横止め 4 の先端",
+      "position": [
+        87.72,
+        -767.42,
+        0.16
       ],
       "method": "auto"
     },

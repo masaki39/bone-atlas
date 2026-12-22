@@ -234,6 +234,8 @@ export class Implants {
       case "femoralLag":
       case "femoralLock":
       case "tibialPlate":
+      case "tibialNail":
+      case "tibialLock":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
         break;
       case "cage":
@@ -315,7 +317,11 @@ export class Implants {
       case "femoralNail":
         return this.addFemoralNail(ctx, spec.side);
       case "femoralShaftNail":
-        return this.addFemoralShaftNail(ctx, spec.side);
+        return this.addLongNail(ctx, `femur_${spec.side}`, ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${spec.side}`), `femoral-shaft-nail-${spec.side}`, 6.5);
+      case "tibialNail":
+        return this.addLongNail(ctx, `tibia_${spec.side}`, [1, 2, 3, 4, 5].map((i) => `tibial_nail${i}_${spec.side}`), `tibial-nail-${spec.side}`, 5.5);
+      case "tibialLock":
+        return this.addLimbScrew(ctx, `tibia_${spec.side}`, `tibial_lock${spec.index}`, spec.side, 4.5, `tibial_lock${spec.index}_tip_${spec.side}`);
       case "femoralShaftLock":
         return this.addFemoralScrew(ctx, spec.side, `shaft_lock${spec.index}`, 5, `femoral_shaft_lock${spec.index}_tip_${spec.side}`);
       case "femoralLag":
@@ -623,23 +629,26 @@ export class Implants {
       }
     });
   }
-  /** 髄腔の弯曲に沿う長い髄内釘 (近位は太く、骨幹部は 10 mm) */
-  private addFemoralShaftNail(ctx: SceneContext, side: Side): void {
-    const ids = ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${side}`);
+  /** 髄腔の弯曲に沿う長い髄内釘。ids: 近位から順に通る点、top: 近位の太い所の半径 (骨幹部は 5 mm) */
+  private addLongNail(ctx: SceneContext, bone: string, ids: string[], name: string, top: number): void {
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
     const pts = new THREE.CatmullRomCurve3(ids.map((id) => v3(ctx.local(id)))).getSpacedPoints(60);
     const n = pts.length - 1;
-    const radius = (i: number) => (i === n ? 3 : 5 + 1.5 * Math.max(0, Math.min(1, (18 - i) / 6)));
+    const radius = (i: number) => (i === n ? 3 : 5 + (top - 5) * Math.max(0, Math.min(1, (18 - i) / 6)));
     const g = new THREE.Group();
     for (let i = 0; i < n; i++) g.add(cylinderBetween(pts[i], pts[i + 1], radius(i), this.materials.ti, radius(i + 1)));
     const mesh = new THREE.Group();
-    mesh.name = `femoral-shaft-nail-${side}`;
+    mesh.name = name;
     mesh.userData.axis = pts[0].clone().sub(pts[6]).normalize();
     mesh.add(mergeParts(g, this.materials.ti));
-    this.attach(ctx, `femur_${side}`, ctx.local(ids[5]), mesh);
+    this.attach(ctx, bone, ctx.local(ids[ids.length - 1]), mesh);
   }
   private addFemoralScrew(ctx: SceneContext, side: Side, which: string, d: number, anchor = `femoral_nail_end_${side}`): void {
-    const [eid, tid] = [`femoral_${which}_entry_${side}`, `femoral_${which}_tip_${side}`];
+    this.addLimbScrew(ctx, `femur_${side}`, `femoral_${which}`, side, d, anchor);
+  }
+  /** 四肢の骨のスクリュー。which: ランドマークの名前 (`${which}_entry_L` から `${which}_tip_L` へ) */
+  private addLimbScrew(ctx: SceneContext, bone: string, which: string, side: Side, d: number, anchor: string): void {
+    const [eid, tid] = [`${which}_entry_${side}`, `${which}_tip_${side}`];
     if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
     const [entry, tip] = [v3(ctx.local(eid)), v3(ctx.local(tid))];
     const dir = tip.clone().sub(entry).normalize();
@@ -657,10 +666,10 @@ export class Implants {
     }
     if (d < 8) g.add(cylinderBetween(at(-3), at(0), d * 0.8, this.materials.rod));
     const body = new THREE.Group();
-    body.name = `femoral-${which}-${side}`;
+    body.name = `${which.replaceAll("_", "-")}-${side}`;
     body.userData.axis = dir.clone().negate();
     body.add(mergeParts(g, this.materials.rod));
-    this.attach(ctx, `femur_${side}`, ctx.local(anchor), body);
+    this.attach(ctx, bone, ctx.local(anchor), body);
   }
 
   // ------------------------------------------------------------ 人工骨頭
