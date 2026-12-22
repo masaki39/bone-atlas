@@ -34,6 +34,7 @@ import leg  # noqa: E402
 import pelvis  # noqa: E402
 import scapula  # noqa: E402
 import spine_detail  # noqa: E402
+import both_column  # noqa: E402
 import distal_humerus  # noqa: E402
 import tension  # noqa: E402
 
@@ -290,6 +291,7 @@ def main() -> None:
     pelvis.add_pelvis(lm, meshes)
     for s in ("R", "L"):
         pelvis.add_posterior_wall(lm, meshes[f"hip_{s}"], s)
+        both_column.add_both_column(lm, meshes[f"hip_{s}"], s)
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
     lm.translate(origin)

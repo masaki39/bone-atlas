@@ -289,6 +289,8 @@ export type ImplantSpec =
   | { kind: "transsacralScrew"; diameter?: number; /** 通す高さ (既定は S1) */ level?: "S1" | "S2" } // 左の腸骨から仙骨の椎体を通って右の腸骨へ抜けるスクリュー
   | { kind: "distalFemoralPlate"; side: Side } // 大腿骨遠位の外側ロッキングプレート
   | { kind: "condyleScrews"; side: Side } // そのプレートの顆部のスクリュー
+  | { kind: "brimPlate"; side: Side } // 骨盤の分界線に沿うプレート (仙腸関節の前から恥骨体)
+  | { kind: "columnScrews"; side: Side } // 後柱のスクリューと、前下腸骨棘から関節の上を通るスクリュー
   | { kind: "distalHumeralPlate"; side: Side; face: "medial" | "lateral" } // 上腕骨遠位の内側の柱 / 外側の柱の後面のプレート
   | { kind: "distalHumeralScrews"; side: Side } // 上腕骨遠位の関節の高さのスクリュー
   | { kind: "tensionBand"; bone: "patella" | "olecranon"; side: Side } // 引き寄せ締結法: 2 本のピンと 8 の字の鋼線

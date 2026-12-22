@@ -605,6 +605,32 @@ export function posteriorWallFracture(side: Side, m: { displaced?: number; dislo
   ];
 }
 
+/** 両柱骨折の面 (推定): 腸骨稜から寛骨臼のすぐ上へ下りる線、そこから大坐骨切痕へ戻る線、寛骨臼と坐骨恥骨枝を前後に分ける線 */
+const STABLE_ILIUM: CutPlane[] = [{ n: [0, 0.0684, -0.9977], k: 4.6 }, { n: [0, 0.9285, 0.371], k: 34.5 }];
+const POSTERIOR_COLUMN: CutPlane = { n: [0, 0, -1], k: 2 };
+
+/**
+ * 寛骨臼の両柱骨折。体幹側に残る腸骨と恥骨体は動かず、前柱・後柱と骨頭が内側へ入り込む。
+ * central: 骨頭が内側へ入り込む量 (mm)。柱の動きと回旋はこれに比例させる (推定)。
+ */
+export function bothColumnFracture(side: Side, m: { central?: number } = {}): FractureSpec[] {
+  const { central = 0 } = m;
+  const t = central / 13;
+  const bone = `hip_${side}`;
+  return [
+    {
+      bone,
+      fragments: [
+        { planes: PUBIC_BODY },
+        { planes: STABLE_ILIUM },
+        { planes: [POSTERIOR_COLUMN], pivot: [-30, -30, -25], rotate: [0, 0, 7 * t], shift: [-9 * t, 5 * t, -3 * t] },
+        { planes: [], pivot: [-50, 0, 40], rotate: [0, 0, -6 * t], shift: [-6 * t, 6 * t, 4 * t] },
+      ],
+    },
+    { bone: `femur_${side}`, frame: bone, fragments: [{ planes: [], shift: [-central, 6 * t, 0] }] },
+  ];
+}
+
 // ------------------------------------------------------------ 脛骨高原
 
 /** 外側の関節面を縦に割る面 (下へ行くほど外側)。その内側に、陥没する関節面の骨片と、その下の海綿骨がつぶれる範囲 */

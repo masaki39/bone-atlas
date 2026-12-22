@@ -10032,6 +10032,261 @@
       "method": "auto"
     },
     {
+      "id": "brim_plate1_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 1",
+      "name_ja": "分界線のプレートの位置 1",
+      "position": [
+        -68.58,
+        68.57,
+        -7.9
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.21,
+        "ny": 0.41,
+        "nz": 0.89
+      }
+    },
+    {
+      "id": "brim_plate1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, screw 1 tip",
+      "name_ja": "分界線のプレートのスクリュー 1 の先端",
+      "position": [
+        -57.46,
+        65.63,
+        -51.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate2_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 2",
+      "name_ja": "分界線のプレートの位置 2",
+      "position": [
+        -69.43,
+        55.41,
+        -1.1
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.48,
+        "ny": 0.34,
+        "nz": 0.81
+      }
+    },
+    {
+      "id": "brim_plate2_tip_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, screw 2 tip",
+      "name_ja": "分界線のプレートのスクリュー 2 の先端",
+      "position": [
+        -81.76,
+        19.2,
+        -24.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate3_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 3",
+      "name_ja": "分界線のプレートの位置 3",
+      "position": [
+        -69.77,
+        43.57,
+        6.66
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.58,
+        "ny": 0.57,
+        "nz": 0.59
+      }
+    },
+    {
+      "id": "brim_plate4_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 4",
+      "name_ja": "分界線のプレートの位置 4",
+      "position": [
+        -65.57,
+        31.81,
+        15.3
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.53,
+        "ny": 0.67,
+        "nz": 0.51
+      }
+    },
+    {
+      "id": "brim_plate5_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 5",
+      "name_ja": "分界線のプレートの位置 5",
+      "position": [
+        -58.65,
+        21.79,
+        22.28
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.57,
+        "ny": 0.69,
+        "nz": 0.44
+      }
+    },
+    {
+      "id": "brim_plate6_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 6",
+      "name_ja": "分界線のプレートの位置 6",
+      "position": [
+        -49.54,
+        12.01,
+        29.4
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.49,
+        "ny": 0.76,
+        "nz": 0.42
+      }
+    },
+    {
+      "id": "brim_plate7_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 7",
+      "name_ja": "分界線のプレートの位置 7",
+      "position": [
+        -39.85,
+        3.25,
+        34.6
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.5,
+        "ny": 0.83,
+        "nz": 0.24
+      }
+    },
+    {
+      "id": "brim_plate8_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 8",
+      "name_ja": "分界線のプレートの位置 8",
+      "position": [
+        -28.9,
+        -3.34,
+        41.08
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.33,
+        "ny": 0.94,
+        "nz": -0.03
+      }
+    },
+    {
+      "id": "brim_plate8_tip_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, screw 8 tip",
+      "name_ja": "分界線のプレートのスクリュー 8 の先端",
+      "position": [
+        -29.65,
+        -18.28,
+        33.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate9_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, point 9",
+      "name_ja": "分界線のプレートの位置 9",
+      "position": [
+        -17.76,
+        -4.86,
+        49.37
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.0,
+        "ny": 1.0,
+        "nz": -0.0
+      }
+    },
+    {
+      "id": "brim_plate9_tip_R",
+      "bone": "hip_R",
+      "name_en": "Pelvic brim plate, screw 9 tip",
+      "name_ja": "分界線のプレートのスクリュー 9 の先端",
+      "position": [
+        -17.6,
+        -38.38,
+        19.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "column_screw1_R",
+      "bone": "hip_R",
+      "name_en": "Posterior column screw, entry",
+      "name_ja": "後柱スクリューの刺入点",
+      "position": [
+        -74.87,
+        58.83,
+        -1.73
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.05
+      }
+    },
+    {
+      "id": "column_screw1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior column screw, tip",
+      "name_ja": "後柱スクリューの先端",
+      "position": [
+        -53.47,
+        -43.89,
+        -35.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "column_screw2_R",
+      "bone": "hip_R",
+      "name_en": "Supra-acetabular screw, entry",
+      "name_ja": "寛骨臼上部のスクリューの刺入点",
+      "position": [
+        -113.1,
+        45.53,
+        32.19
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.82
+      }
+    },
+    {
+      "id": "column_screw2_tip_R",
+      "bone": "hip_R",
+      "name_en": "Supra-acetabular screw, tip",
+      "name_ja": "寛骨臼上部のスクリューの先端",
+      "position": [
+        -55.47,
+        66.11,
+        -43.97
+      ],
+      "method": "auto"
+    },
+    {
       "id": "wall_plate1_L",
       "bone": "hip_L",
       "name_en": "Posterior wall plate, point 1",
@@ -10260,6 +10515,261 @@
         67.33,
         37.16,
         -15.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate1_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 1",
+      "name_ja": "分界線のプレートの位置 1",
+      "position": [
+        68.41,
+        68.7,
+        -7.89
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.24,
+        "ny": 0.43,
+        "nz": 0.87
+      }
+    },
+    {
+      "id": "brim_plate1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, screw 1 tip",
+      "name_ja": "分界線のプレートのスクリュー 1 の先端",
+      "position": [
+        49.95,
+        59.53,
+        -47.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate2_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 2",
+      "name_ja": "分界線のプレートの位置 2",
+      "position": [
+        69.25,
+        55.39,
+        -0.88
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.48,
+        "ny": 0.37,
+        "nz": 0.8
+      }
+    },
+    {
+      "id": "brim_plate2_tip_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, screw 2 tip",
+      "name_ja": "分界線のプレートのスクリュー 2 の先端",
+      "position": [
+        80.51,
+        18.43,
+        -23.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate3_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 3",
+      "name_ja": "分界線のプレートの位置 3",
+      "position": [
+        69.71,
+        43.37,
+        6.64
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.56,
+        "ny": 0.54,
+        "nz": 0.62
+      }
+    },
+    {
+      "id": "brim_plate4_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 4",
+      "name_ja": "分界線のプレートの位置 4",
+      "position": [
+        65.48,
+        31.76,
+        15.35
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.52,
+        "ny": 0.68,
+        "nz": 0.52
+      }
+    },
+    {
+      "id": "brim_plate5_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 5",
+      "name_ja": "分界線のプレートの位置 5",
+      "position": [
+        58.5,
+        21.87,
+        22.42
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.55,
+        "ny": 0.69,
+        "nz": 0.46
+      }
+    },
+    {
+      "id": "brim_plate6_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 6",
+      "name_ja": "分界線のプレートの位置 6",
+      "position": [
+        49.41,
+        12.05,
+        29.5
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.48,
+        "ny": 0.78,
+        "nz": 0.4
+      }
+    },
+    {
+      "id": "brim_plate7_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 7",
+      "name_ja": "分界線のプレートの位置 7",
+      "position": [
+        39.79,
+        3.15,
+        34.73
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.54,
+        "ny": 0.8,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "brim_plate8_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 8",
+      "name_ja": "分界線のプレートの位置 8",
+      "position": [
+        28.79,
+        -3.17,
+        41.09
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.3,
+        "ny": 0.95,
+        "nz": 0.01
+      }
+    },
+    {
+      "id": "brim_plate8_tip_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, screw 8 tip",
+      "name_ja": "分界線のプレートのスクリュー 8 の先端",
+      "position": [
+        38.93,
+        -12.12,
+        37.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "brim_plate9_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, point 9",
+      "name_ja": "分界線のプレートの位置 9",
+      "position": [
+        17.89,
+        -4.89,
+        49.03
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.0,
+        "ny": 1.0,
+        "nz": -0.05
+      }
+    },
+    {
+      "id": "brim_plate9_tip_L",
+      "bone": "hip_L",
+      "name_en": "Pelvic brim plate, screw 9 tip",
+      "name_ja": "分界線のプレートのスクリュー 9 の先端",
+      "position": [
+        18.05,
+        -35.82,
+        23.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "column_screw1_L",
+      "bone": "hip_L",
+      "name_en": "Posterior column screw, entry",
+      "name_ja": "後柱スクリューの刺入点",
+      "position": [
+        74.94,
+        59.0,
+        -1.67
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.9
+      }
+    },
+    {
+      "id": "column_screw1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior column screw, tip",
+      "name_ja": "後柱スクリューの先端",
+      "position": [
+        53.46,
+        -44.1,
+        -36.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "column_screw2_L",
+      "bone": "hip_L",
+      "name_en": "Supra-acetabular screw, entry",
+      "name_ja": "寛骨臼上部のスクリューの刺入点",
+      "position": [
+        112.84,
+        45.41,
+        31.78
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.91
+      }
+    },
+    {
+      "id": "column_screw2_tip_L",
+      "bone": "hip_L",
+      "name_en": "Supra-acetabular screw, tip",
+      "name_ja": "寛骨臼上部のスクリューの先端",
+      "position": [
+        55.46,
+        65.9,
+        -44.04
       ],
       "method": "auto"
     },

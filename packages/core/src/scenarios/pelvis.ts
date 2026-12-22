@@ -1,4 +1,4 @@
-import { fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
+import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -27,6 +27,10 @@ const HIPS = ["hip_L", "hip_R"];
 const UPPER_LUMBAR = ["L1", "L2", "L3"];
 const SACRUM_FOCUS = ["L4_sup_ant", "transsacral_screw_L", "transsacral_screw_R", "ischial_spine_L"];
 const hBroken: SceneSpec = { fractures: fragilityHFracture({ kyphosis: 9, down: 5, back: 3, apart: 2 }), soft: none, ghost: HIPS };
+
+/** 左の股関節を前から */
+const COLUMN_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "symphysis_plate4"];
+const columnsBroken: SceneSpec = { fractures: bothColumnFracture("L", { central: 13 }), soft: none };
 
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
@@ -421,6 +425,86 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragment", "The reduction is shown as complete. In practice the fracture is often fixed with some displacement left", "The screws (7.3 mm wide at S1, 6.5 mm at S2) are placed where this model's S1 and S2 have the most room, found by calculation"],
+    },
+  },
+  {
+    id: "both-column-acetabular-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "寛骨臼の両柱骨折 (左)",
+    name_en: "Both-column acetabular fracture (left)",
+    summary: "前柱と後柱が、体幹につながる腸骨から離れる。関節面はすべて骨片の側にあり、大腿骨頭と一緒に骨盤の内側へ入り込む。",
+    points: [
+      "関節面が 1 つも体幹側の腸骨に残らないことが、ほかの寛骨臼骨折との違い",
+      "体幹側に残った腸骨の下の端が、とげのように突き出て見える (spur sign)。閉鎖孔斜位の X 線でもっともよく見える",
+      "高齢者の寛骨臼骨折では、もっとも多い型の 1 つ。横へ転んで大転子を打ち、骨頭が前の内側へ押し込まれて起こる",
+      "骨片が骨頭のまわりに集まって関節が合っていれば (secondary congruence)、手術をしないこともある",
+    ],
+    groups: HIP_GROUPS,
+    focus: COLUMN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: columnsBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と、骨片の動き (骨頭が内側へ 13 mm、上へ 6 mm) は図示のために決めた値", "柱の中の細かい骨折 (後壁や四辺形面の粉砕) は描いていない"],
+    en: {
+      name: "Both-column acetabular fracture (left)",
+      summary: "The anterior and posterior columns separate from the ilium that is still joined to the trunk. All of the joint surface is on the fragments, and it moves into the pelvis with the femoral head.",
+      points: [
+        "Unlike other acetabular fractures, no part of the joint surface stays attached to the intact ilium",
+        "The lower end of the intact ilium sticks out like a spike (spur sign), seen best on the obturator oblique radiograph",
+        "It is one of the most common acetabular fractures in older people. A sideways fall onto the greater trochanter drives the head forwards and inwards",
+        "If the fragments settle around the head and the joint still fits (secondary congruence), it can be treated without surgery",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the displacement (femoral head 13 mm inwards and 6 mm up) are chosen for illustration", "Smaller fractures within the columns (posterior wall, comminution of the quadrilateral surface) are not drawn"],
+    },
+  },
+  {
+    id: "both-column-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "寛骨臼の両柱骨折の前方固定 (左)",
+    name_en: "Anterior fixation of a both-column acetabular fracture (left)",
+    summary: "骨盤の内側から入り、骨頭を引き出して前柱と後柱を腸骨に合わせる。分界線に沿うプレートと、後柱を通る長いスクリューで固定する。",
+    points: [
+      "前柱を先に腸骨へ合わせ、それを土台に後柱を合わせる",
+      "後柱を前からスクリューで留められれば、後ろから開かなくて済む。力学の試験でも、両方の柱のプレートに劣らなかった",
+      "内側の壁 (四辺形面) が砕けているときは、専用のプレートで内側から支える",
+      "骨盤の内側から入るときは、閉鎖神経・閉鎖血管と腸腰血管に注意する",
+    ],
+    groups: HIP_GROUPS,
+    focus: COLUMN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: columnsBroken,
+    after: { fractures: bothColumnFracture("L"), soft: none, ghost: ["hip_L"], implants: [{ kind: "columnScrews", side: "L" }, { kind: "brimPlate", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["骨頭を引き出し、前柱と後柱を腸骨に合わせる", "後柱と、関節の上に長いスクリューを通す", "分界線に沿ってプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "完全に整復した形で示している", "プレートの位置と、スクリュー (長いもの 6.5 mm、プレートのもの 3.5 mm) の本数・位置は、このモデルの骨に合わせて計算で決めた。腸骨稜の固定は描いていない"],
+    en: {
+      name: "Anterior fixation of a both-column acetabular fracture (left)",
+      summary: "Working from inside the pelvis, the head is pulled out and both columns are brought back to the ilium. A plate along the pelvic brim and a long screw down the posterior column hold them.",
+      points: [
+        "The anterior column is joined to the ilium first and then serves as the base for the posterior column",
+        "If the posterior column can be held with a screw from the front, a second approach from behind is not needed. In a biomechanical test this was no weaker than plating both columns",
+        "When the medial wall (quadrilateral surface) is comminuted, a special plate supports it from inside",
+        "Take care of the obturator nerve and vessels and the iliolumbar vessels when working inside the pelvis",
+      ],
+      steps: ["Pull the head out and bring both columns back to the ilium", "Pass long screws down the posterior column and above the joint", "Lay a plate along the pelvic brim"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragments", "The reduction is shown as complete", "The position of the plate, and the number and position of the screws (6.5 mm for the long ones, 3.5 mm in the plate), are fitted to this model by calculation. Fixation of the iliac crest is not drawn"],
     },
   },
 ];

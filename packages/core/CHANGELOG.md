@@ -29,6 +29,7 @@
 - New scenarios `distal-femur-fracture` and `distal-femur-plating`, with `distalFemurFracture()` and the implants `distalFemoralPlate` and `condyleScrews`.
 - New scenarios `distal-humerus-fracture` and `distal-humerus-plating`, with `distalHumerusFracture()` and the implants `distalHumeralPlate` (medial / posterolateral) and `distalHumeralScrews`.
 - New scenarios `fragility-h-fracture` and `double-transsacral-fixation`, with `fragilityHFracture()` and `transsacralScrew` at `level: "S2"`.
+- New scenarios `both-column-acetabular-fracture` and `both-column-fixation`, with `bothColumnFracture()` and the implants `brimPlate` and `columnScrews`.
 - New scenarios `fragility-pelvic-fracture` and `transsacral-screw-fixation`, with `fragilityPelvicFracture()`, the implant `transsacralScrew` and the landmarks `transsacral_screw_L` / `_R`.
 - New scenarios `sacral-fracture` and `iliosacral-screw-fixation`, with `pelvicRingInjury()`, the implants `iliosacralScrew` and `symphysealPlate`, and their landmarks.
 - New scenarios `scaphoid-fracture` and `scaphoid-screw`, with `scaphoidWaistFracture()` and the implant `scaphoidScrew`.
