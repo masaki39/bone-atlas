@@ -102,22 +102,43 @@ export class Strut {
   }
 }
 
-/** 太さの変わる管 (脊髄など)。 */
-export function buildTube(points: THREE.Vector3[], radii: number[], radial = 14, perSegment = 6): THREE.BufferGeometry {
+/** 管の断面を楕円にする指定。ap: 各点の前方向、widths: 各点の左右の半径 (radii は前後の半径になる)。 */
+export interface TubeSection {
+  ap: THREE.Vector3[];
+  widths: number[];
+}
+
+/** 太さの変わる管 (脊髄など)。section を渡すと断面が左右に長い楕円になる。 */
+export function buildTube(points: THREE.Vector3[], radii: number[], radial = 14, perSegment = 6, section?: TubeSection): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
   const n = Math.max(2, (points.length - 1) * perSegment);
   const frames = curve.computeFrenetFrames(n, false);
   const pos: number[] = [];
   const idx: number[] = [];
+  const lerp = (arr: number[], f: number) => {
+    const k = Math.min(arr.length - 2, Math.floor(f));
+    return arr[k] + (arr[k + 1] - arr[k]) * (f - k);
+  };
   for (let i = 0; i <= n; i++) {
     const t = i / n;
     const p = curve.getPointAt(t);
     const f = t * (radii.length - 1);
-    const k = Math.min(radii.length - 2, Math.floor(f));
-    const r = radii[k] + (radii[k + 1] - radii[k]) * (f - k);
+    const r = lerp(radii, f);
+    let u = frames.normals[i];
+    let w = frames.binormals[i];
+    let rw = r;
+    if (section) {
+      // 前方向を接線に直交させ、左右 = 接線 × 前
+      const k = Math.min(section.ap.length - 2, Math.floor(f));
+      const tan = frames.tangents[i];
+      const ap = section.ap[k].clone().lerp(section.ap[k + 1], f - k);
+      u = ap.addScaledVector(tan, -ap.dot(tan)).normalize();
+      w = new THREE.Vector3().crossVectors(tan, u).normalize();
+      rw = lerp(section.widths, f);
+    }
     for (let j = 0; j < radial; j++) {
       const th = (j / radial) * Math.PI * 2;
-      const v = frames.normals[i].clone().multiplyScalar(Math.cos(th) * r).addScaledVector(frames.binormals[i], Math.sin(th) * r);
+      const v = u.clone().multiplyScalar(Math.cos(th) * r).addScaledVector(w, Math.sin(th) * rw);
       pos.push(p.x + v.x, p.y + v.y, p.z + v.z);
     }
   }

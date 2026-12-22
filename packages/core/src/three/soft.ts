@@ -27,6 +27,20 @@ export function cordRadius(level: string): number {
   if (level === "T11" || level === "T12") return 3.6;
   return 3.3;
 }
+/**
+ * 断面の左右の半径 (mm、圧迫前)。脊髄・硬膜管は左右に長い楕円で、圧迫は前後径だけを減らす (扁平化)。
+ * 頸髄は横径 11–12 mm・前後径 7 mm ほど、胸髄は横径 8 mm・前後径 6.5 mm ほど。
+ * 硬膜管の横は脊柱管の外側の壁から 0.5 mm 以上離す (頸椎で 7.5 mm、胸椎で 6.3 mm の余裕)。
+ */
+export function cordWidth(level: string): number {
+  if (level === "top" || level.startsWith("C")) return cordRadius(level) * 1.6;
+  return cordRadius(level) * 1.25;
+}
+export function duraWidth(level: string): number {
+  const region = regionOf(level === "top" ? "C1" : level === "bottom" ? "sacrum" : level);
+  return duraRadius(level) * (region === "cervical" ? 1.5 : 1);
+}
+
 /** 黄色靱帯の、上下の椎弓のあいだの行数 */
 const FLAVUM_SPAN = 6;
 
@@ -190,8 +204,12 @@ export class SoftTissue {
     }
     c.dura.geometry.dispose();
     c.cord!.geometry.dispose();
-    c.dura.geometry = buildTube(pts, duraR);
-    c.cord!.geometry = buildTube(cordPts, cordR);
+    // 断面の前方向 (各高位の脊柱管の後壁 → 前壁)。延長した両端は隣の高位と同じ
+    const aps = c.anchors.map(({ a, b }) => anchorWorld(ctx, a).sub(anchorWorld(ctx, b)).normalize());
+    const ap = [aps[0], ...aps, aps[aps.length - 1]];
+    const cordW = levels.slice(0, endIdx + 1).map((lv, i) => (i >= endIdx - 1 ? cordR[i] : cordWidth(lv)));
+    c.dura.geometry = buildTube(pts, duraR, 14, 6, { ap, widths: levels.map(duraWidth) });
+    c.cord!.geometry = buildTube(cordPts, cordR, 14, 6, { ap: ap.slice(0, endIdx + 1), widths: cordW });
   }
 
   // ------------------------------------------------------------ ヘルニア
