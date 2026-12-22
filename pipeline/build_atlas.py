@@ -33,7 +33,7 @@ import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import lucl  # noqa: E402
+import forearm_dislocation, lucl  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -326,6 +326,7 @@ def main() -> None:
         ucl.add_ucl(lm, meshes, s)
         cubital.add_cubital(lm, meshes, s)
         lucl.add_lucl(lm, meshes, s)
+        forearm_dislocation.add_forearm_dislocation(lm, meshes, s)
         biceps.add_biceps(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)

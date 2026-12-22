@@ -1,4 +1,4 @@
-import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, medialElbowOpening, olecranonFracture, radialHeadFracture } from "../fracture";
+import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -54,6 +54,11 @@ const triad: SceneSpec = { ...TRIAD, fractures: elbowDislocation("L", { triad: t
 /** 整復して、割れた橈骨頭を取り除いた状態 (鉤状突起の骨片は戻した位置) */
 const triadReduced = [...elbowDislocation("L", { amount: 0, triad: true }).filter((f) => f.bone !== "radius_L"), comminutedRadialHead("L", { resected: true })];
 const TRIAD_IMPLANTS: SceneSpec["implants"] = [{ kind: "coronoidScrew", side: "L" }, { kind: "radialHeadProsthesis", side: "L" }, { kind: "luclAnchor", side: "L" }];
+
+/** モンテジア骨折 (左)。外側から、肘と尺骨の近位半分を見る */
+const MONTEGGIA: SceneSpec = { soft: none, heading: 92, overlays: ["radiocapitellarL"] };
+const MONTEGGIA_FOCUS = ["olecranon_tip_L", "humeral_epicondyle_lateral_L", "monteggia_plate1_L", "monteggia_plate7_L", "elbow_ucl_exit2_L"];
+const monteggia: SceneSpec = { ...MONTEGGIA, fractures: monteggiaFracture("L") };
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -432,6 +437,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Injured",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The thickness (2.7 mm) and direction of the screw and the position of the anchor", "The shape of the prosthesis and the size of its stem", "The attachments and width of the ligament and the suture pattern", "The capsule and medial ligament are not drawn"],
+    },
+  },
+  {
+    id: "monteggia-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "モンテジア骨折 (左、Bado I 型)",
+    name_en: "Monteggia fracture (left, Bado type I)",
+    summary: "尺骨の近位が前に凸に折れ、橈骨頭が前へ外れる。青い線は橈骨の頸部の軸で、正常なら上腕骨小頭の中心 (黄色の輪) を通る。左肘を外側から見た図 (左が前)。",
+    points: [
+      "橈骨頭の外れる向きで分ける (Bado 分類)。I 型は前、II 型は後ろ、III 型は外側、IV 型は橈骨も折れたもの。成人では II 型が約 6 割、I 型が約 3 割",
+      "橈骨頭の脱臼は見落としやすい。尺骨の骨折を見たら、必ず肘の X 線を撮る",
+      "どの向きの X 線でも、橈骨の頸部の軸が小頭の中心を通るかを確かめる",
+      "尺骨の骨折が鉤状突起から 7.3 cm 以内にあると、橈骨頭が外れている危険が高いという報告がある",
+      "前へ外れると、橈骨神経の枝 (後骨間神経) が傷つくことがある。指が伸びるかを確かめる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: MONTEGGIA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: MONTEGGIA,
+    after: monteggia,
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の高さと、骨片の動き (曲がり 14°、短縮 7 mm、前へのずれ)", "橈骨頭をとめている輪状靱帯は描いていない (脱臼では切れるか、外れて関節に挟まる)"],
+    en: {
+      name: "Monteggia fracture (left, Bado type I)",
+      summary: "The proximal ulna breaks with its apex forward and the radial head dislocates to the front. The blue line is the axis of the radial neck; normally it passes through the center of the capitellum (yellow ring). The left elbow is seen from the outer side (front on the left).",
+      points: [
+        "Bado classified it by the direction of the radial head: type I front, type II back, type III outward, type IV with a fracture of the radius as well. In adults about 60% are type II and 30% type I",
+        "The dislocation is easy to miss. Any ulnar fracture calls for X-rays of the elbow",
+        "On every view, check that the axis of the radial neck passes through the center of the capitellum",
+        "One study found a high risk of radial head dislocation when the ulna breaks within 7.3 cm of the coronoid process",
+        "An anterior dislocation can injure the posterior interosseous branch of the radial nerve, so finger extension is tested",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: ["The level of the fracture and the displacement (14° of angulation, 7 mm of shortening and the forward shift)", "The annular ligament that holds the radial head is not drawn (it tears, or slips off and gets caught in the joint)"],
+    },
+  },
+  {
+    id: "monteggia-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "モンテジア骨折のプレート固定 (左)",
+    name_en: "Plating of a Monteggia fracture (left)",
+    summary: "尺骨の長さと曲がりを正しく戻すと、橈骨頭は多くの場合ひとりでに戻る。尺骨の背側にプレートを当てて固定する。左肘を外側から見た図 (左が前)。",
+    points: [
+      "治療の要は尺骨。長さ・曲がり・ねじれが正しく戻ると、橈骨頭も小頭の前に戻って安定する",
+      "橈骨頭が戻らないときは、まず尺骨の整復を見直す。それでも戻らなければ、挟まった輪状靱帯などを取り除く",
+      "固定したら、曲げ伸ばしと回内・回外をしながら X 線で橈骨頭の位置を確かめる",
+      "成人の 651 例をまとめた報告では、再手術は平均 23%。理由は尺骨の偽関節 (28%) と可動域の制限 (22%) が多い",
+      "橈骨頭や鉤状突起の骨折を伴うと治りが悪い。骨折もあわせて治す",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: MONTEGGIA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: monteggia,
+    after: { ...MONTEGGIA, fractures: monteggiaFracture("L", 0), ghost: ["ulna_L"], implants: [{ kind: "forearmPlate", side: "L", bone: "ulna", for: "monteggia" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["尺骨の長さと曲がりを戻すと、橈骨頭も戻る", "尺骨の背側にプレートを当て、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の高さと、骨片の動き", "プレートを当てる面と形、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Plating of a Monteggia fracture (left)",
+      summary: "Once the length and alignment of the ulna are restored, the radial head usually returns by itself. The ulna is held with a plate on its dorsal side. The left elbow is seen from the outer side (front on the left).",
+      points: [
+        "The ulna is the key. When its length, angulation and rotation are correct, the radial head returns to the capitellum and stays there",
+        "If the radial head does not reduce, the ulnar reduction is checked first; only then is a trapped annular ligament or other tissue removed",
+        "After fixation, the position of the radial head is checked under X-ray while the elbow is flexed, extended and rotated",
+        "In a review of 651 adult cases the mean revision rate was 23%, mainly for nonunion of the ulna (28%) and limited motion (22%)",
+        "Results are worse with fractures of the radial head or coronoid, which are treated at the same time",
+      ],
+      steps: ["Restore the length and alignment of the ulna; the radial head follows", "Place a plate on the dorsal side of the ulna and fix it with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the fracture and the displacement", "The surface chosen for the plate, its shape, and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
   {
