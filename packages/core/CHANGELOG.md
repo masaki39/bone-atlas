@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `leg-compartment-syndrome` and `leg-fasciotomy`: a cross-section of the leg with its four compartments, fascia, skin, nerves and arteries (`legSection`, joint ligament `legCompartments`).
+- The carpal tunnel cross-section is shown with the palm up.
 - `cdn/bone-atlas.js` in the repository: a minified ES module with three.js, and a `<bone-atlas case="pso">` element. It loads the models from the same revision of the repository, so it works from jsDelivr's `/gh/` path without an npm release. `tools/cdn.mjs --pack` writes a version that needs no network.
 - Every scenario lists the values that were chosen for the drawing (`drawnEstimate`), taken from its scenes.
 - `soft.structures`: psoas major, the abdominal aorta with the iliac arteries, and the inferior vena cava with the iliac veins (BodyParts3D), loaded only when a scene uses them and moved with the vertebrae. Used in LLIF, OLIF and ALIF (now seen from the front). `manifest.structures` lists them.
