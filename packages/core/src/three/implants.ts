@@ -11,6 +11,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING } from "../fracture";
+import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
@@ -387,6 +388,7 @@ export class Implants {
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
+    graft: MATERIALS.graft(),
     inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
     paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
@@ -811,6 +813,12 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
         return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
+      case "wornJoint":
+        return this.addWornJoint(ctx, spec.side, `wrist_wear_${spec.at}_${spec.side}`);
+      case "fourCornerScrew":
+        return this.addHeadlessScrew(ctx, `${spec.at === "capitolunate" ? "capitate" : "triquetrum"}_${spec.side}`, `four_corner_${spec.at}`, spec.side, 3);
+      case "fourCornerGraft":
+        return this.addFourCornerGraft(ctx, spec.side);
       case "epiphysealScrew":
         return this.addLagScrew(ctx, `epiphyseal_screw_${spec.side}`, `epiphyseal_screw_tip_${spec.side}`, 4, `epiphyseal-screw-${spec.side}`);
       case "radiusPhysisPin":
@@ -1564,6 +1572,46 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+  }
+
+  /** 傷んだ関節面。目印の点のまわりの骨の面を細かく割り、すこし浮かせて赤く塗る (範囲は推定) */
+  private addWornJoint(ctx: SceneContext, side: Side, id: string): void {
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const { bone } = ctx.atlas.landmark(id);
+    const g = ctx.geometry?.(bone);
+    if (!g) return;
+    const c = v3(ctx.local(id));
+    const radius = 4.5;
+    const p = new THREE.Vector3();
+    const near = (x: ArrayLike<number>, r: number) => p.set(x[0], x[1], x[2]).distanceTo(c) < r;
+    const fine = refineMesh(g, (x) => near(x, radius + 4), 0.3);
+    const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(fine.positions, 3)).setIndex([...Array.from(fine.index)]);
+    src.computeVertexNormals();
+    const [P, N] = ["position", "normal"].map((x) => src.getAttribute(x).array);
+    const keep: number[] = [];
+    for (let i = 0; i < fine.index.length; i += 3) {
+      const t = [0, 1, 2].map((k) => fine.index[i + k] * 3);
+      if (near([0, 1, 2].map((k) => (P[t[0] + k] + P[t[1] + k] + P[t[2] + k]) / 3), radius)) keep.push(...t.map((x) => x / 3));
+    }
+    const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Array.from(P, (x, i) => x + N[i] * 0.3), 3)).setAttribute("normal", src.getAttribute("normal")).setIndex(keep);
+    const mesh = new THREE.Mesh(geom, this.materials.inflamed);
+    mesh.name = `worn-${id}`;
+    this.attach(ctx, bone, ctx.local(id), mesh);
+  }
+
+  /** 四隅の骨が集まる所の移植骨 (形は模式) */
+  private addFourCornerGraft(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `capitate_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `four-corner-graft-${side}`;
+    const put = (l: number, u: number, a: number, r: number) => {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), this.materials.graft);
+      m.position.set(...fromLocal(f, [l, u, a]));
+      g.add(m);
+    };
+    for (const a of [2, 4, 6, 8, 10]) for (const [l, u] of [[-17.5, -56.5], [-20.5, -57.5], [-23.5, -57.5]]) put(l + (a % 2) * 0.4, u + (a % 3) * 0.3, a, 1.2);
+    this.attach(ctx, `capitate_${side}`, fromLocal(f, [-18, -58, 5]), g);
   }
 
   /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */

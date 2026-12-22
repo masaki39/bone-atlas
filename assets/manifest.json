@@ -16386,6 +16386,96 @@
       "method": "auto"
     },
     {
+      "id": "wrist_wear_styloid_R",
+      "bone": "radius_R",
+      "name_en": "Radial styloid, worn joint surface",
+      "name_ja": "橈骨茎状突起の傷んだ関節面",
+      "position": [
+        -270.82,
+        -0.14,
+        41.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_wear_scaphocapitate_R",
+      "bone": "capitate_R",
+      "name_en": "Scaphocapitate joint, worn surface",
+      "name_ja": "舟状有頭骨関節の傷んだ関節面",
+      "position": [
+        -260.86,
+        -9.14,
+        44.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_wear_capitolunate_R",
+      "bone": "capitate_R",
+      "name_en": "Capitolunate joint, worn surface",
+      "name_ja": "有頭月状骨関節の傷んだ関節面",
+      "position": [
+        -252.88,
+        -10.23,
+        45.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "four_corner_capitolunate_entry_R",
+      "bone": "capitate_R",
+      "name_en": "Four-corner fusion, capitolunate screw entry",
+      "name_ja": "四隅固定術のスクリュー (有頭骨から月状骨) の入口",
+      "position": [
+        -260.68,
+        -22.27,
+        34.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "four_corner_capitolunate_tip_R",
+      "bone": "lunate_R",
+      "name_en": "Four-corner fusion, capitolunate screw tip",
+      "name_ja": "四隅固定術のスクリュー (有頭骨から月状骨) の先端",
+      "position": [
+        -241.66,
+        -5.09,
+        42.11
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.27
+      }
+    },
+    {
+      "id": "four_corner_triquetrocapitate_entry_R",
+      "bone": "triquetrum_R",
+      "name_en": "Four-corner fusion, triquetrocapitate screw entry",
+      "name_ja": "四隅固定術のスクリュー (三角骨から有頭骨) の入口",
+      "position": [
+        -236.66,
+        -16.39,
+        37.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "four_corner_triquetrocapitate_tip_R",
+      "bone": "capitate_R",
+      "name_en": "Four-corner fusion, triquetrocapitate screw tip",
+      "name_ja": "四隅固定術のスクリュー (三角骨から有頭骨) の先端",
+      "position": [
+        -259.67,
+        -16.27,
+        44.05
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.04
+      }
+    },
+    {
       "id": "tfcc_upper1_R",
       "bone": "radius_R",
       "name_en": "Triangular fibrocartilage, dorsal edge, point 1",
@@ -34531,6 +34621,96 @@
         40.04
       ],
       "method": "auto"
+    },
+    {
+      "id": "wrist_wear_styloid_L",
+      "bone": "radius_L",
+      "name_en": "Radial styloid, worn joint surface",
+      "name_ja": "橈骨茎状突起の傷んだ関節面",
+      "position": [
+        271.62,
+        -1.0,
+        41.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_wear_scaphocapitate_L",
+      "bone": "capitate_L",
+      "name_en": "Scaphocapitate joint, worn surface",
+      "name_ja": "舟状有頭骨関節の傷んだ関節面",
+      "position": [
+        260.03,
+        -8.55,
+        44.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_wear_capitolunate_L",
+      "bone": "capitate_L",
+      "name_en": "Capitolunate joint, worn surface",
+      "name_ja": "有頭月状骨関節の傷んだ関節面",
+      "position": [
+        253.47,
+        -9.99,
+        44.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "four_corner_capitolunate_entry_L",
+      "bone": "capitate_L",
+      "name_en": "Four-corner fusion, capitolunate screw entry",
+      "name_ja": "四隅固定術のスクリュー (有頭骨から月状骨) の入口",
+      "position": [
+        257.27,
+        -26.78,
+        33.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "four_corner_capitolunate_tip_L",
+      "bone": "lunate_L",
+      "name_en": "Four-corner fusion, capitolunate screw tip",
+      "name_ja": "四隅固定術のスクリュー (有頭骨から月状骨) の先端",
+      "position": [
+        241.92,
+        -5.2,
+        39.5
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.72
+      }
+    },
+    {
+      "id": "four_corner_triquetrocapitate_entry_L",
+      "bone": "triquetrum_L",
+      "name_en": "Four-corner fusion, triquetrocapitate screw entry",
+      "name_ja": "四隅固定術のスクリュー (三角骨から有頭骨) の入口",
+      "position": [
+        235.62,
+        -16.2,
+        38.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "four_corner_triquetrocapitate_tip_L",
+      "bone": "capitate_L",
+      "name_en": "Four-corner fusion, triquetrocapitate screw tip",
+      "name_ja": "四隅固定術のスクリュー (三角骨から有頭骨) の先端",
+      "position": [
+        260.74,
+        -21.37,
+        41.41
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.79
+      }
     },
     {
       "id": "tfcc_upper1_L",

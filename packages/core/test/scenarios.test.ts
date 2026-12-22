@@ -13,7 +13,7 @@ describe("scenarios", () => {
     expect(groups.flatMap((g) => g.scenarios.map((s) => s.id)).sort()).toEqual(SCENARIOS.map((s) => s.id).sort());
     expect(groups.map((g) => g.topic)).toEqual(Object.values(TOPICS).flat());
     const fusion = groups.find((g) => g.topic === "fusion")!.scenarios.map((s) => s.region);
-    expect([fusion[0], fusion.at(-1)]).toEqual(["cervical", "pelvis"]);
+    expect([fusion[0], fusion.at(-1)]).toEqual(["cervical", "wrist"]);
     for (const names of [CATEGORY_NAME, TOPIC_NAME]) expect(Object.keys(names.ja)).toEqual(Object.keys(names.en));
     // 自作の (小分類のない) シナリオも落とさない
     expect(groupScenarios([{ ...SCENARIOS[0], topic: undefined }])).toHaveLength(1);
@@ -60,7 +60,8 @@ describe("scenarios", () => {
     expect(stepped.map((s) => s.id)).toContain("acdf");
     for (const s of SCENARIOS) {
       for (const text of [s.text.en, s.text.ja]) expect(text.steps?.length ?? 0, s.id).toBe(s.steps ? s.steps.length + 1 : 0);
-      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).map((i) => JSON.stringify(i)));
+      // wornJoint は入れる物ではなく、傷んだ関節面の目印
+      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => i.kind !== "wornJoint").map((i) => JSON.stringify(i)));
       for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1]) expect(placed[i], s.id).toContain(k);
     }
   });
