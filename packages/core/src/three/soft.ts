@@ -18,9 +18,14 @@ export function duraRadius(level: string, squeeze = 1): number {
   return base * Math.max(0.45, squeeze);
 }
 
-/** 脊髄の半径 (mm、圧迫前)。頸髄は前後径 7 mm ほどで、硬膜管 (4.2 mm) の中に収まる。 */
+/**
+ * 脊髄の半径 (mm、圧迫前)。頸髄 (頸膨大) は前後径 7 mm ほどで、硬膜管 (4.2 mm) の中に収まる。
+ * 胸髄はそれより細く (前後径 6.5 mm ほど)、T11–T12 の腰膨大でまた太くなり、L1 で脊髄円錐として終わる。
+ */
 export function cordRadius(level: string): number {
-  return level === "top" || level.startsWith("C") ? 3.6 : 4;
+  if (level === "top" || level.startsWith("C")) return 3.6;
+  if (level === "T11" || level === "T12") return 3.6;
+  return 3.3;
 }
 /** 黄色靱帯の、上下の椎弓のあいだの行数 */
 const FLAVUM_SPAN = 6;

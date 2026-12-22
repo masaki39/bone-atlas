@@ -63,6 +63,19 @@ describe("dural sac", () => {
     for (const v of ["T1", "T6", "T12"]) expect(cordRadius(v)).toBeLessThan(duraRadius(v) - 1);
   });
 
+  it("the thoracic cord is thinner than the cervical cord (no step at C7/T1)", () => {
+    // 以前は胸髄が 4 mm で、C7/T1 で 3.6 → 4 mm と太くなっていた
+    expect(cordRadius("T1")).toBeLessThanOrEqual(cordRadius("C7"));
+    for (const v of ["T2", "T6", "T9"]) expect(cordRadius(v)).toBeLessThan(cordRadius("C5"));
+    // 腰膨大 (T11–T12) は中位胸髄より太い
+    expect(cordRadius("T12")).toBeGreaterThan(cordRadius("T6"));
+    // 胸椎の黄色靱帯骨化でも、圧迫された脊髄は硬膜管の中にある
+    const s = SCENARIOS.find((x) => x.id === "thoracic-oyl")!;
+    const comp = Object.entries(s.after.soft?.cordCompression ?? {});
+    expect(comp.length).toBeGreaterThan(0);
+    for (const [v, k] of comp) expect(cordRadius(v) * k).toBeLessThan(duraRadius(v, k));
+  });
+
   it("cervical myelopathy still narrows the cord after compression", () => {
     const s = SCENARIOS.find((x) => x.id === "cervical-myelopathy")!;
     expect(s.before.soft?.cordCompression ?? {}).toEqual({});
