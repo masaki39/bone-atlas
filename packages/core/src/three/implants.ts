@@ -280,6 +280,7 @@ export class Implants {
       case "tensionBand":
       case "brimPlate":
       case "columnScrews":
+      case "latarjetScrews":
       case "distalHumeralPlate":
       case "distalHumeralScrews":
       case "distalFemoralPlate":
@@ -440,6 +441,9 @@ export class Implants {
         });
       case "brimPlate":
         return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "brim_plate", side: spec.side, points: 9, screws: [1, 2, 8, 9], ends: [5, 5], radius: 1.75, name: "brim-plate", lift: 0.8 }, () => ({ half: 5 }));
+      case "latarjetScrews":
+        // 刺入点は移したあとの骨片の上にあるので、動かない肩甲骨の側の先端に付ける
+        return this.addPegs(ctx, `scapula_${spec.side}`, "latarjet_screw", spec.side, 2, 2, "latarjet-screw", true);
       case "columnScrews":
         return this.addPegs(ctx, `hip_${spec.side}`, "column_screw", spec.side, 2, 3.25, "column-screw");
       case "distalHumeralPlate": {
@@ -864,7 +868,7 @@ export class Implants {
   }
 
   /** プレートの穴から入る、頭の小さいロッキングスクリューの組 (`<prefix>N` から `<prefix>N_tip` へ)。 */
-  private addPegs(ctx: SceneContext, bone: string, prefix: string, side: Side, count: number, radius: number, name: string): void {
+  private addPegs(ctx: SceneContext, bone: string, prefix: string, side: Side, count: number, radius: number, name: string, atTip = false): void {
     if (!ctx.atlas.landmarks.has(`${prefix}${count}_tip_${side}`)) return;
     const g = new THREE.Group();
     g.name = `${name}-${side}`;
@@ -875,7 +879,7 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), tip, radius, this.materials.ti));
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
-    this.attach(ctx, bone, ctx.local(`${prefix}1_${side}`), g);
+    this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
   }
 
   private addTibialPlate(ctx: SceneContext, side: Side): void {

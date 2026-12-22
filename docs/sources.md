@@ -129,6 +129,8 @@
 | 肘頭骨折 | 成人の上肢の骨折の 10%。ずれのないものは保存。ずれのある単純な骨折 (Mayo 2A) は引き寄せ締結法、粉砕・斜骨折はプレート。成績は同程度だが、抜去は引き寄せ締結法が約 2 倍 | 一致 (全文) | [PMC8995360](https://pmc.ncbi.nlm.nih.gov/articles/PMC8995360/) |
 | 恥骨結合のプレート固定 | 127 例中 95 例 (75%) で緩み・折損、再手術は 1 例 | 一致 (全文の論文の引用)。循環の破綻への対応を先にすることは一般的な知識で、未照合 | [PMC10030392](https://pmc.ncbi.nlm.nih.gov/articles/PMC10030392) |
 | 硬膜外血腫の除去 | 12 時間以内の手術・術前の ASIA・ワルファリンが成績と関係 (181 研究、295 例のレビュー)。2024 年の後ろ向き研究では時間との関連なし、術式は片側椎弓切除 73%・椎弓切除 19%・開窓 8% | 一致 (どちらも検索抜粋)。術後の後弯は一般的な知識で、未照合 | [Neurosurg Rev 2022](https://link.springer.com/10.1007/s10143-022-01914-0), [Acta Neurochir 2024](https://link.springer.com/10.1007/s00701-024-06169-w) |
+| 肩関節の前方脱臼 | Hill–Sachs 損傷は初回 71%・反復 85%、Bankart 損傷は 59%・66%。若い運動選手の再不安定は手術なし 75%・早期手術 11.1% (Bottoni の試験の引用) | 一致 (全文)。受傷の形、外見、腋窩神経と血流の確認は一般的な知識で、未照合。骨頭の位置とへこみの深さ約 8 mm は推定 | [PMC9165262](https://pmc.ncbi.nlm.nih.gov/articles/PMC9165262), [PMC12415467](https://pmc.ncbi.nlm.nih.gov/articles/PMC12415467) |
+| 烏口突起移行術 (Latarjet 法) | 関節窩の欠損の目安は 13.5%〜20〜25%。骨・スリング効果で支える。骨片は関節窩の面と同じ高さに置き、1 cm より内側では再発が多い。再発 8%、合併症 15〜30% (骨片 11.7%、内固定 6.5%、神経 0.7〜4%)。スクリューは 4 mm | 一致 (全文)。外へ出ると関節症の原因になるという点は検索抜粋。切る長さ 24 mm、骨片の位置、スクリューの向き 10° は推定 | [PMC12415467](https://pmc.ncbi.nlm.nih.gov/articles/PMC12415467), [PMC12541792](https://pmc.ncbi.nlm.nih.gov/articles/PMC12541792), [PMC10664849](https://pmc.ncbi.nlm.nih.gov/articles/PMC10664849), [PMC13009775](https://pmc.ncbi.nlm.nih.gov/articles/PMC13009775), [PMC8217356](https://pmc.ncbi.nlm.nih.gov/articles/PMC8217356) |
 
 ## 作者が確認した推定値
 
