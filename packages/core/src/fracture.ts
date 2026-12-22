@@ -32,7 +32,7 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
   // 手の骨の長軸に沿った座標系: 原点・近位・橈側の 3 点から作る (a は掌側)
-  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : null;
+  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : null;
   if (ray && atlas.landmarks.has(`${ray[0]}_${side}`)) {
     const [origin, base, radial] = ray.map((x) => atlas.landmark(`${x}_${side}`).position);
     const up = normalize(sub(base, origin));
@@ -118,10 +118,10 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
 
 const flip = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], -n[1], -n[2]], k: -k });
 
-/** 骨片を順に切り出す木。前にあるものほど優先し、planes が空の骨片は残り全部。 */
+/** 骨片を順に切り出す木。前にあるものほど優先し、planes が空の骨片は残り全部。whole の骨片は含めない。 */
 export function fractureTree(spec: FractureSpec): CutTree {
   return spec.fragments.reduceRight<CutTree>(
-    (rest, f, i) => f.planes.reduceRight<CutTree>((tree, plane) => ({ plane: flip(plane), below: tree, above: rest }), `frag${i}`),
+    (rest, f, i) => f.whole ? rest : f.planes.reduceRight<CutTree>((tree, plane) => ({ plane: flip(plane), below: tree, above: rest }), `frag${i}`),
     "keep",
   );
 }
@@ -646,6 +646,23 @@ export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
 
 /** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */
 const MC5_FRAME = "metacarpal5Axis";
+const DIP_FRAME = "finger2Dip";
+/** 示指の基節骨・中節骨の側。DIP 関節の丸い頭を、背側と掌側の 2 枚の平面で囲む (骨の点からの当てはめ。食い違いは 0.25 mm 以内) */
+const ABOVE_DIP: CutPlane[] = [{ n: [-0.18, 1, 0.14], k: -1.24 }, { n: [0.01, 1, -0.37], k: -1.04 }];
+/** 背側の骨片の骨折線: 関節面の背側 4 割から、背側の皮質へ抜ける (推定) */
+const MALLET_LINE: CutPlane = { n: [0, 0.42, -0.906], k: 0.03 };
+
+/**
+ * 示指の骨性槌指。flexion: 末節骨が曲がる角度 (− で伸ばす)、gap: 背側の骨片が近位・背側へずれる量、sublux: 末節骨の掌側へのずれ (mm)。
+ * gap が 0 なら骨片は末節骨と一緒に動く。
+ */
+export function malletFracture(side: Side, m: { flexion?: number; gap?: number; sublux?: number } = {}): FractureSpec[] {
+  const { flexion = 0, gap = 0, sublux = 0 } = m;
+  const pivot: Local = [0, 2.5, 0];
+  const distal = { pivot, rotate: [-flexion, 0, 0] as Local, shift: [0, 0, sublux] as Local };
+  const fragment = gap ? { pivot, rotate: [6, 0, 0] as Local, shift: [0, gap * 0.6, -gap * 0.8] as Local } : distal;
+  return [{ bone: `finger2_${side}`, frame: `${DIP_FRAME}_${side}`, fragments: [{ planes: ABOVE_DIP, whole: true }, { planes: [MALLET_LINE], ...fragment }, { planes: [], ...distal }] }];
+}
 /** 頸部の骨折面 (骨頭の中心の 9 mm 近位)。表側が近位 */
 const MC5_NECK: CutPlane = { n: [0, 1, 0], k: 9 };
 

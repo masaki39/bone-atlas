@@ -461,6 +461,9 @@ export class Implants {
       case "elbowUcl":
       case "uclTunnels":
       case "uclGraft":
+      case "terminalExtensor":
+      case "malletBlockWire":
+      case "malletJointWire":
       case "fingerFlexor":
       case "flexorCoreSuture":
       case "flexorEdgeSuture":
@@ -708,6 +711,11 @@ export class Implants {
       case "uclTunnels":
       case "uclGraft":
         return this.addUclReconstruction(ctx, spec.side, spec.kind === "uclGraft");
+      case "terminalExtensor":
+        return this.addTerminalExtensor(ctx, spec.side);
+      case "malletBlockWire":
+      case "malletJointWire":
+        return this.addMalletWire(ctx, spec.side, spec.kind === "malletBlockWire" ? "block" : "joint");
       case "fingerFlexor":
         return this.addFingerFlexor(ctx, spec.side, this.suturedFlexor.has(spec.side) ? "sutured" : spec.torn ? "torn" : "whole");
       case "flexorCoreSuture":
@@ -1305,6 +1313,26 @@ export class Implants {
     const inside = (x: number, s: number) => p.clone().addScaledVector(dir, x).addScaledVector(beside, s);
     g.add(cylinderBetween(inside(0, -1), inside(24, -1), 1.9, this.materials.ligament), cylinderBetween(inside(1, 1), inside(21, 1), 1.9, this.materials.peek, 1.6));
     this.attach(ctx, `femur_${side}`, p.toArray(), g);
+  }
+
+  /** 示指の伸筋腱 (基節骨の背側から末節骨の背側まで) */
+  private addTerminalExtensor(ctx: SceneContext, side: Side): void {
+    const q = this.bellyPath(ctx, "terminal_extensor", 8, side);
+    if (!q.length) return;
+    const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 2]), this.materials.tendon);
+    mesh.name = `terminal-extensor-${side}`;
+    this.attach(ctx, `finger2_${side}`, q[4].p.toArray(), mesh);
+  }
+
+  /** 骨性槌指の鋼線 (太さ 0.9 mm)。先が中節骨に入るので、中節骨と一緒に動く */
+  private addMalletWire(ctx: SceneContext, side: Side, key: "block" | "joint"): void {
+    if (!ctx.atlas.landmarks.has(`mallet_${key}_tip_${side}`)) return;
+    const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`mallet_${key}${x}_${side}`)));
+    const g = new THREE.Group();
+    g.name = `mallet-${key}-wire-${side}`;
+    g.userData.axis = a.clone().sub(b).normalize();
+    g.add(cylinderBetween(a, b, 0.45, this.materials.ti));
+    this.attach(ctx, `finger2_${side}`, b.toArray(), g);
   }
 
   /** 示指の深指屈筋腱・浅指屈筋腱と輪状滑車。torn: A2 と A3 の間で切れ、中枢の端が手のひらへ戻る (戻る量は推定) */

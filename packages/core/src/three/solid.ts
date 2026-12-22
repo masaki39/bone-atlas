@@ -125,6 +125,33 @@ export function fillSection(segs: number[], normal: Vec3): number[] {
   return out;
 }
 
+/** つながった三角形の集まりに分ける (同じ位置の頂点はつながっているとみなす)。center は頂点の平均 */
+export function islands(positions: ArrayLike<number>, index: ArrayLike<number>): { index: number[]; center: Vec3 }[] {
+  const ids = new Map<string, number>();
+  const parent: number[] = [];
+  const at = Array.from({ length: positions.length / 3 }, (_, i) => {
+    const key = [0, 1, 2].map((k) => Math.round(positions[i * 3 + k] * 1e3)).join();
+    const id = ids.get(key) ?? parent.push(parent.length) - 1;
+    ids.set(key, id);
+    return id;
+  });
+  const root = (i: number): number => {
+    while (parent[i] !== i) i = parent[i] = parent[parent[i]];
+    return i;
+  };
+  for (let t = 0; t < index.length; t += 3) for (const k of [1, 2]) parent[root(at[index[t + k]])] = root(at[index[t]]);
+  const out = new Map<number, { index: number[]; center: Vec3 }>();
+  for (let t = 0; t < index.length; t++) {
+    const r = root(at[index[t]]);
+    const g = out.get(r) ?? { index: [], center: [0, 0, 0] as Vec3 };
+    out.set(r, g);
+    g.index.push(index[t]);
+    for (const k of [0, 1, 2]) g.center[k] += positions[index[t] * 3 + k];
+  }
+  for (const g of out.values()) g.center = g.center.map((v) => v / g.index.length) as Vec3;
+  return [...out.values()];
+}
+
 /** 三角形の列を平面で 2 つに分ける。segs を渡すと切り口の線分を足す。 */
 function split(s: Soup, plane: Plane, segs?: number[]): [below: Soup, above: Soup] {
   const out: [Soup, Soup] = [empty(), empty()];

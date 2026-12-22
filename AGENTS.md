@@ -26,7 +26,7 @@
 | `pose.ts` | 椎間ごとの動き (`Pose`) と作り方 (`changeLordosis` / `spondylolisthesis` / `scoliosis` …) |
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
-| `fracture.ts` | 椎骨以外の骨の骨折の純関数。骨の局所座標 (`limbAxes`。l: 外側, u: 近位, a: 前。左右同じ数で書ける)、骨片の分け方と動き (`SceneSpec.fractures`)、TAD。ほかの骨に広げるときは `limbAxes` にその骨の座標系を足す |
+| `fracture.ts` | 椎骨以外の骨の骨折の純関数。骨の局所座標 (`limbAxes`。l: 外側, u: 近位, a: 前。左右同じ数で書ける)、骨片の分け方と動き (`SceneSpec.fractures`)、TAD。指骨のように離れた骨が 1 つのモデルに入っているときは、骨片に `whole` を付けると関節で丸ごと分かれる。ほかの骨に広げるときは `limbAxes` にその骨の座標系を足す |
 | `hip.ts` / `three/hip.ts` | 股関節のカップの向きと、軟骨・骨棘の状態 (`soft.hips`) の補間 / その描画 |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `rod.ts` | ロッドの曲がりをならす純関数。4 高位以上の固定で、スクリューの頭を 4 mm までロッドに合わせる |
@@ -71,7 +71,7 @@ npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
 
-大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、十字靱帯の付着部と骨孔は `pipeline/acl.py`、半月板は `pipeline/meniscus.py`、内側膝蓋大腿靱帯は `pipeline/mpfl.py`、内側側副靱帯は `pipeline/mcl.py`、後外側支持組織は `pipeline/plc.py`、膝蓋腱と大腿四頭筋は `pipeline/patellar_tendon.py`、前腕と手 (骨幹部と橈骨遠位端のプレート、舟状骨と第5中手骨のスクリュー) は `pipeline/arm.py`、膝蓋骨と肘頭の引き寄せ締結法は `pipeline/tension.py`、肘の内側側副靱帯は `pipeline/ucl.py`、上腕二頭筋の遠位腱は `pipeline/biceps.py`、長頭腱は `pipeline/long_head.py`、母指の尺側側副靱帯は `pipeline/thumb.py`、舟状月状骨靱帯と手根骨の鋼線は `pipeline/scapholunate.py`、三角線維軟骨は `pipeline/tfcc.py`、示指の屈筋腱と滑車は `pipeline/flexor.py`、上腕骨は `pipeline/humerus.py` (遠位の 2 枚のプレートは `pipeline/distal_humerus.py`)、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、棘上筋と肩甲下筋の通り道と腱板のアンカーは `pipeline/cuff.py`、足関節の外側靱帯は `pipeline/ankle_ligaments.py`、アキレス腱は `pipeline/achilles.py`、踵骨と前足部は `pipeline/foot.py`、リスフラン関節の固定は `pipeline/lisfranc.py`、距骨頸部のスクリューは `pipeline/talus.py`、骨盤輪の固定 (腸骨仙骨スクリュー・仙骨を貫くスクリュー・恥骨結合プレート) と寛骨臼後壁のプレート は `pipeline/pelvis.py`、両柱骨折の固定と横骨折の前柱スクリューは `pipeline/both_column.py` が作る。
+大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、十字靱帯の付着部と骨孔は `pipeline/acl.py`、半月板は `pipeline/meniscus.py`、内側膝蓋大腿靱帯は `pipeline/mpfl.py`、内側側副靱帯は `pipeline/mcl.py`、後外側支持組織は `pipeline/plc.py`、膝蓋腱と大腿四頭筋は `pipeline/patellar_tendon.py`、前腕と手 (骨幹部と橈骨遠位端のプレート、舟状骨と第5中手骨のスクリュー) は `pipeline/arm.py`、膝蓋骨と肘頭の引き寄せ締結法は `pipeline/tension.py`、肘の内側側副靱帯は `pipeline/ucl.py`、上腕二頭筋の遠位腱は `pipeline/biceps.py`、長頭腱は `pipeline/long_head.py`、母指の尺側側副靱帯は `pipeline/thumb.py`、舟状月状骨靱帯と手根骨の鋼線は `pipeline/scapholunate.py`、三角線維軟骨は `pipeline/tfcc.py`、示指の屈筋腱と滑車は `pipeline/flexor.py`、示指の伸筋腱と DIP 関節・槌指の鋼線は `pipeline/mallet.py`、上腕骨は `pipeline/humerus.py` (遠位の 2 枚のプレートは `pipeline/distal_humerus.py`)、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、棘上筋と肩甲下筋の通り道と腱板のアンカーは `pipeline/cuff.py`、足関節の外側靱帯は `pipeline/ankle_ligaments.py`、アキレス腱は `pipeline/achilles.py`、踵骨と前足部は `pipeline/foot.py`、リスフラン関節の固定は `pipeline/lisfranc.py`、距骨頸部のスクリューは `pipeline/talus.py`、骨盤輪の固定 (腸骨仙骨スクリュー・仙骨を貫くスクリュー・恥骨結合プレート) と寛骨臼後壁のプレート は `pipeline/pelvis.py`、両柱骨折の固定と横骨折の前柱スクリューは `pipeline/both_column.py` が作る。
 
 スクリューの軌道は `pipeline/screws.py` が、軸が骨に収まるように探す (余裕は `meta.clearance`)。腸骨スクリューだけは `pipeline/iliac.py` が、ヘッドの位置 (仙骨に当たる深さ・腸骨のうしろの縁より前) も合わせて選ぶ。描画の太さもこの余裕に合わせて細くなる。
 

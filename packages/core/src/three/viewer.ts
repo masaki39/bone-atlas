@@ -9,7 +9,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { fromLocal, isVertebra, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
-import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
+import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type CutTree, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, fractureAxes, moveFragment } from "../fracture";
@@ -42,7 +42,7 @@ import { Rig } from "./rig";
 import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
 import { Structures } from "./structures";
-import { cutSolid, cutSolidAll } from "./solid";
+import { cutSolid, cutSolidAll, islands } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
@@ -1078,7 +1078,20 @@ export class AtlasViewer {
       rest = new Float32Array(src.length);
       for (let i = 0; i < src.length; i += 3) rest.set(bendPoint(spec, f, [src[i], src[i + 1], src[i + 2]]), i);
     }
-    for (const [label, g] of cutSolid(rest, full.geometry.getAttribute("normal").array, full.geometry.index!.array, fractureTree(spec), f)) {
+    const normals = full.geometry.getAttribute("normal").array;
+    const cut = (index: ArrayLike<number>, tree: CutTree) => [...cutSolid(rest, normals, index, tree, f)];
+    let parts: [PieceLabel, THREE.BufferGeometry][];
+    if (spec.fragments.some((x) => x.whole)) {
+      const others: number[] = [];
+      parts = islands(rest, full.geometry.index!.array).flatMap(({ index, center }) => {
+        const i = fragmentAt(spec, f, center);
+        if (spec.fragments[i]?.whole) return cut(index, `frag${i}`);
+        others.push(...index);
+        return [];
+      });
+      parts.push(...cut(others, fractureTree(spec)));
+    } else parts = cut(full.geometry.index!.array, fractureTree(spec));
+    for (const [label, g] of parts) {
       const part = spec.fragments[fragmentIndex(label)];
       const removed = !!part?.removed;
       if (removed && !this.showResected) continue;

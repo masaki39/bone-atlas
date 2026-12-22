@@ -83,6 +83,8 @@ export interface FragmentSpec {
   /** l・u・a 軸まわりの回転。u +: 前面が外側へ (外旋)、a +: 外側が近位へ (骨頭側の骨片なら内反) */
   rotate?: [l: number, u: number, a: number];
   shift?: [l: number, u: number, a: number];
+  /** 1 つのモデルに離れた骨が並ぶとき (指骨)、重心が範囲に入る骨を、平面で切らずに丸ごとこの骨片にする */
+  whole?: boolean;
   /** 切除する (赤い半透明で残す) */
   removed?: boolean;
   /** 骨ではなく人工関節の部品や、詰めた移植骨として描く (もとの骨の形のまま、材料だけを変える) */
@@ -301,6 +303,7 @@ export type ImplantSpec =
   | { kind: "mpflAnchors" | "mpflGraft"; side: Side } // 内側膝蓋大腿靱帯の再建: 膝蓋骨のアンカーと、大腿骨の孔に留めた移植腱
   | { kind: "ankleAnchors" | "ankleSutures"; side: Side } // 足関節の外側靱帯の修復 (Broström 法): 腓骨のアンカーと、靱帯に掛けた糸
   | { kind: "achillesSuture"; side: Side } // アキレス腱の縫合糸 (Krackow 法)。同じ側の jointLigaments の achilles が torn なら、離れた断端に掛けただけの形になる
+  | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線
   | { kind: "flexorCoreSuture" | "flexorEdgeSuture"; side: Side } // 示指の屈筋腱の縫合: 腱の芯を通る糸 / 縁をぐるりと縫う糸
   | { kind: "plcTunnels" | "plcGraft"; side: Side } // 膝の後外側支持組織の再建: 大腿骨 2・腓骨 1・脛骨 1 の骨孔と、スクリューで留めた 2 本の移植腱
   | { kind: "mclTunnels" | "mclGraft"; side: Side } // 内側側副靱帯の再建: 大腿骨と脛骨の骨孔と、スクリューで留めた移植腱
@@ -341,8 +344,8 @@ export interface ArrowSpec {
 
 export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "kleinL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "coracoclavicularL" | "shoulderCenterL";
 
-/** 骨どうしをつなぐ靱帯と腱、半月板。menisci: 内側と外側の半月板 (torn は、内側半月板の縦に裂けた部分が顆間へ外れたバケツ柄状断裂)、mpfl: 内側膝蓋大腿靱帯、mcl: 内側側副靱帯 (浅層)、elbowUcl: 肘の内側側副靱帯 (前斜走線維)、scapholunate: 舟状月状骨靱帯の背側の部分、tfcc: 三角線維軟骨、thumbUcl: 母指の MP 関節の尺側側副靱帯 (torn は基節骨の付着部の近くでの断裂)、distalBiceps: 上腕二頭筋と遠位の腱 (torn は橈骨粗面から剥がれて筋が縮んだ状態)、patellarTendon: 膝蓋腱と大腿四頭筋 (torn は膝蓋骨の下端での膝蓋腱の断裂)、quadricepsTendon: 同じものを描き、torn が大腿四頭筋腱の断裂、lateralAnkle: 前距腓靱帯と踵腓靱帯、achilles: 下腿三頭筋とアキレス腱、supraspinatus: 棘上筋の筋腹と腱 (torn は大結節から外れて骨頭の上まで引き込まれた状態)、subscapularis: 肩甲下筋の筋腹と腱 (torn は小結節から外れて関節窩の前まで引き込まれた状態)、fingerFlexor: 示指の深指・浅指屈筋腱と輪状滑車 (torn は A2 と A3 の間で両方が切れ、中枢の端が手のひらへ引き込まれた状態。flexorCoreSuture があれば引き寄せてつながった状態で、A3 は開いてある)、posterolateral: 膝の外側側副靱帯・膝窩筋腱・膝窩腓骨靱帯 (torn は 3 つとも切れた状態)、longBiceps: 上腕二頭筋の長頭・短頭と長頭腱 (torn は長頭腱が切れて長頭の筋腹が下がった状態。bicepsTenodesisSuture があれば、腱を関節の中で切ってアンカーに留めた状態)、acl: 前十字靱帯 (前内側束と後外側束)、pcl: 後十字靱帯 (前外側束と後内側束)。torn: 大腿骨側で切れて、断端が下へ垂れる */
-export type JointLigamentSpec = { kind: "acl" | "pcl" | "supraspinatus" | "subscapularis" | "longBiceps" | "menisci" | "mpfl" | "mcl" | "fingerFlexor" | "posterolateral" | "elbowUcl" | "distalBiceps" | "thumbUcl" | "scapholunate" | "tfcc" | "patellarTendon" | "quadricepsTendon" | "lateralAnkle" | "achilles"; side: Side; torn?: boolean };
+/** 骨どうしをつなぐ靱帯と腱、半月板。menisci: 内側と外側の半月板 (torn は、内側半月板の縦に裂けた部分が顆間へ外れたバケツ柄状断裂)、mpfl: 内側膝蓋大腿靱帯、mcl: 内側側副靱帯 (浅層)、elbowUcl: 肘の内側側副靱帯 (前斜走線維)、scapholunate: 舟状月状骨靱帯の背側の部分、tfcc: 三角線維軟骨、thumbUcl: 母指の MP 関節の尺側側副靱帯 (torn は基節骨の付着部の近くでの断裂)、distalBiceps: 上腕二頭筋と遠位の腱 (torn は橈骨粗面から剥がれて筋が縮んだ状態)、patellarTendon: 膝蓋腱と大腿四頭筋 (torn は膝蓋骨の下端での膝蓋腱の断裂)、quadricepsTendon: 同じものを描き、torn が大腿四頭筋腱の断裂、lateralAnkle: 前距腓靱帯と踵腓靱帯、achilles: 下腿三頭筋とアキレス腱、supraspinatus: 棘上筋の筋腹と腱 (torn は大結節から外れて骨頭の上まで引き込まれた状態)、subscapularis: 肩甲下筋の筋腹と腱 (torn は小結節から外れて関節窩の前まで引き込まれた状態)、terminalExtensor: 示指の伸筋腱 (末節骨の背側に付く)、fingerFlexor: 示指の深指・浅指屈筋腱と輪状滑車 (torn は A2 と A3 の間で両方が切れ、中枢の端が手のひらへ引き込まれた状態。flexorCoreSuture があれば引き寄せてつながった状態で、A3 は開いてある)、posterolateral: 膝の外側側副靱帯・膝窩筋腱・膝窩腓骨靱帯 (torn は 3 つとも切れた状態)、longBiceps: 上腕二頭筋の長頭・短頭と長頭腱 (torn は長頭腱が切れて長頭の筋腹が下がった状態。bicepsTenodesisSuture があれば、腱を関節の中で切ってアンカーに留めた状態)、acl: 前十字靱帯 (前内側束と後外側束)、pcl: 後十字靱帯 (前外側束と後内側束)。torn: 大腿骨側で切れて、断端が下へ垂れる */
+export type JointLigamentSpec = { kind: "acl" | "pcl" | "supraspinatus" | "subscapularis" | "longBiceps" | "menisci" | "mpfl" | "mcl" | "terminalExtensor" | "fingerFlexor" | "posterolateral" | "elbowUcl" | "distalBiceps" | "thumbUcl" | "scapholunate" | "tfcc" | "patellarTendon" | "quadricepsTendon" | "lateralAnkle" | "achilles"; side: Side; torn?: boolean };
 
 export interface SceneSpec {
   pose?: Pose;
