@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/viewer", en: "Viewer", ja: "ビューア" },
   { href: "/pelvic-tilt", en: "Pelvic tilt", ja: "骨盤傾斜" },
-  { href: "/spine", en: "Spinal alignment", ja: "脊柱アライメント" },
+  { href: "/spine", en: "Alignment lab", ja: "アライメント実験" },
   { href: "/cases", en: "Diseases & operations", ja: "疾患・術式" },
   { href: "/editor", en: "Landmark editor", ja: "ランドマーク編集" },
 ];

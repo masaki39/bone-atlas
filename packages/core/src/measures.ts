@@ -1,3 +1,4 @@
+import type { Locale } from "./i18n";
 import { below, endplateKey, VERTEBRAE } from "./anatomy";
 import type { PointLookup, Vec3 } from "./types";
 import { angleBetween, coronalAngle, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
@@ -84,11 +85,37 @@ export const cervicalSva = (get: PointLookup) => get("C2_body_center")[2] - get(
 /** T1 slope: T1 上終板と水平線のなす角 (前方が低いとき正)。 */
 export const t1Slope = (get: PointLookup) => -endplateAngle(get, "T1_sup_ant", "T1_sup_post");
 
-/** T1 pelvic angle (TPA): 股関節軸中心から T1 椎体中心への線と、S1 終板中点への線のなす角。 */
-export function t1PelvicAngle(get: PointLookup): number {
-  const h = derivedPoints.hipAxisCenter(get);
-  return angleBetween(sag(sub(get("T1_body_center"), h)), sag(sub(derivedPoints.s1Mid(get), h)));
+/** 矢状面で、a → b の線が鉛直から前方へ傾く角 (度)。b が前にあるとき正。 */
+const forwardLean = (a: Vec3, b: Vec3): number => Math.atan2(b[2] - a[2], b[1] - a[1]) * RAD;
+
+/**
+ * 椎体骨盤角: 股関節軸中心から椎体中心への線と、S1 終板中点への線のなす角 (T1PA, T4PA, L1PA)。
+ * 椎体が S1 への線より前にあるとき正 (後ろに反ると負になる)。= PT + 椎体の spinopelvic inclination。
+ * どちらの線も骨盤と一緒に回るので、骨盤の後傾 (代償) では変わらない。
+ */
+export function vertebralPelvicAngle(get: PointLookup, v: string): number {
+  return forwardLean(derivedPoints.hipAxisCenter(get), get(`${v}_body_center`)) + pelvicTilt(get);
 }
+/** T1 pelvic angle (TPA)。 */
+export const t1PelvicAngle = (get: PointLookup) => vertebralPelvicAngle(get, "T1");
+/** T4 pelvic angle (T4PA)。 */
+export const t4PelvicAngle = (get: PointLookup) => vertebralPelvicAngle(get, "T4");
+/** L1 pelvic angle (L1PA)。前弯の大きさと配分をまとめて表す。 */
+export const l1PelvicAngle = (get: PointLookup) => vertebralPelvicAngle(get, "L1");
+
+/** 下位腰椎前弯 (L4 上縁 – S1 上縁)。 */
+export const lowerLumbarLordosis = (get: PointLookup) => sagittalCobb(get, "L4_sup", "S1_sup");
+/** 前弯配分指数 LDI (%): L4–S1 前弯 / L1–S1 前弯。L1–S1 が前弯でない (0 以下) ときは意味を持たないので NaN。 */
+export function lordosisDistributionIndex(get: PointLookup): number {
+  const ll = lumbarLordosis(get);
+  return ll > 0 ? (lowerLumbarLordosis(get) / ll) * 100 : Number.NaN;
+}
+/** T1 slope − 頸椎前弯 (T1S−CL)。 */
+export const t1SlopeMinusCl = (get: PointLookup) => t1Slope(get) - cervicalLordosis(get);
+/** Global tilt (GT): C7 椎体中心 – S1 終板中点の線と、S1 終板中点 – 股関節軸中心の線のなす角。= PT + C7 の前方への傾き。 */
+export const globalTilt = (get: PointLookup) => pelvicTilt(get) + forwardLean(derivedPoints.s1Mid(get), get("C7_body_center"));
+/** 脊椎仙骨角 SSA: C7 椎体中心 – S1 終板中点の線と、S1 終板のなす角。= 90° + SS − C7 の前方への傾き。 */
+export const spinosacralAngle = (get: PointLookup) => 90 + sacralSlope(get) - forwardLean(derivedPoints.s1Mid(get), get("C7_body_center"));
 
 // ------------------------------------------------------------ 冠状面
 
@@ -116,6 +143,44 @@ export function maxCoronalCobb(get: PointLookup, from = "T1", to = "L5"): CobbRe
     }
   }
   return best;
+}
+
+export interface CoronalCurve extends CobbResult {
+  /** 頂椎: 傾きが両端の椎骨の中間になる椎骨 */
+  apex: string;
+}
+
+/** 傾きの向きが変わる点 (変曲椎) で脊柱を分けたときの各カーブ。minAngle 度未満の揺れはカーブの切れ目にしない (5° は推定)。 */
+export function coronalCurves(get: PointLookup, minAngle = 5): CoronalCurve[] {
+  const ids = VERTEBRAE.slice(VERTEBRAE.indexOf("T1"), VERTEBRAE.indexOf("L5") + 1) as string[];
+  const tilt = ids.map((v) => (endplateTilt(get, `${v}_sup`) + endplateTilt(get, `${v}_inf`)) / 2);
+  // 傾きの極大・極小を交互にたどる
+  let lo = 0;
+  let hi = 0;
+  let dir = 0;
+  const ends: number[] = [];
+  for (let i = 1; i < ids.length; i++) {
+    if (tilt[i] > tilt[hi]) hi = i;
+    if (tilt[i] < tilt[lo]) lo = i;
+    if (dir >= 0 && tilt[hi] - tilt[i] >= minAngle) {
+      ends.push(hi);
+      dir = -1;
+      lo = i;
+    } else if (dir <= 0 && tilt[i] - tilt[lo] >= minAngle) {
+      ends.push(lo);
+      dir = 1;
+      hi = i;
+    }
+  }
+  if (dir === 0) return [];
+  ends.push(dir > 0 ? hi : lo);
+  return ends.slice(1).map((b, k) => {
+    const a = ends[k];
+    const mid = (tilt[a] + tilt[b]) / 2;
+    let apex = a;
+    for (let i = a; i <= b; i++) if (Math.abs(tilt[i] - mid) < Math.abs(tilt[apex] - mid)) apex = i;
+    return { upper: ids[a], lower: ids[b], apex: ids[apex], angle: coronalCobb(get, ids[a], ids[b]) };
+  });
 }
 
 /** C7 椎体中心と正中仙骨線 (CSVL) の距離 (mm)。患者の左が正。 */
@@ -157,15 +222,17 @@ export function slipPercent(get: PointLookup, joint: string): number {
   return (shift / distance(sag(la), sag(lp))) * 100;
 }
 
-/** Meyerding 分類 (すべり率から)。 */
-export function meyerdingGrade(percent: number): string {
-  if (percent < 0) return "後方すべり";
-  if (percent < 5) return "なし";
-  if (percent < 25) return "I 度";
-  if (percent < 50) return "II 度";
-  if (percent < 75) return "III 度";
-  if (percent < 100) return "IV 度";
-  return "V 度 (脱落)";
+/** これ未満のずれはすべりとみなさない (%)。推定: Meyerding 分類の I 度は 0% からで、下限の定めはない。 */
+export const SLIP_NOISE = 5;
+
+/** Meyerding 分類 (すべり率から)。I: 0–25%, II: 25–50%, III: 50–75%, IV: 75–100%, V: 100% 超 (脱落)。 */
+export function meyerdingGrade(percent: number, locale: Locale = "ja"): string {
+  const ja = locale === "ja";
+  if (Math.abs(percent) < SLIP_NOISE) return ja ? "なし" : "None";
+  if (percent < 0) return ja ? "後方すべり" : "Retrolisthesis";
+  if (percent > 100) return ja ? "V 度 (脱落)" : "Grade V (spondyloptosis)";
+  const g = percent < 25 ? "I" : percent < 50 ? "II" : percent < 75 ? "III" : "IV";
+  return ja ? `${g} 度` : `Grade ${g}`;
 }
 
 /** 椎体前壁高 / 後壁高 (%)。圧迫骨折の楔状化の指標。 */
@@ -212,10 +279,15 @@ export function schwabModifiers(get: PointLookup): { piLl: SchwabModifier; sva: 
   };
 }
 
-/** SRS-Schwab のカーブタイプ (T: 胸椎, L: 腰椎/胸腰椎, D: ダブル, N: 冠状面変形なし)。 */
+/**
+ * SRS-Schwab のカーブタイプ。30° を超えるカーブを頂椎の高さで分ける: 頂椎が T9 以上なら胸椎 (T)、T10 以下なら胸腰椎・腰椎 (L)、
+ * 両方あれば D、どちらもなければ N。
+ */
 export function schwabCurveType(get: PointLookup): "T" | "L" | "D" | "N" {
-  const t = maxCoronalCobb(get, "T1", "T12").angle >= 30;
-  const l = maxCoronalCobb(get, "T10", "L5").angle >= 30;
+  const major = coronalCurves(get).filter((c) => c.angle > 30);
+  const high = (c: CoronalCurve) => VERTEBRAE.indexOf(c.apex as never) <= VERTEBRAE.indexOf("T9");
+  const t = major.some(high);
+  const l = major.some((c) => !high(c));
   return t && l ? "D" : t ? "T" : l ? "L" : "N";
 }
 
@@ -262,30 +334,54 @@ export interface MeasureDef {
   compute: (get: PointLookup) => number;
   /** 正常値の目安 (表示用) */
   normal?: string;
+  /** 定義・目安の出典 */
+  source?: string;
 }
 
 const S1 = ["S1_sup_ant", "S1_sup_post"];
 const HIPS = ["femoral_head_center_R", "femoral_head_center_L"];
 const ep = (p: string) => [`${p}_ant`, `${p}_post`];
+/** T1–L5 の終板の左右端 (冠状面の Cobb 角に使う) */
+const CORONAL = VERTEBRAE.slice(VERTEBRAE.indexOf("T1"), VERTEBRAE.indexOf("L5") + 1).flatMap((v) => [`${v}_sup_L`, `${v}_sup_R`, `${v}_inf_L`, `${v}_inf_R`]);
+/*
+ * 出典。検索で著者・誌名・年を確かめたものだけを書く。目安の多くは立位 X 線のもので、
+ * このモデル (臥位の 1 体) の値とそのまま比べることはできない。
+ */
+const SRC = {
+  schwab: "Schwab F, et al. Spine 2012 (SRS-Schwab classification)",
+  tpa: "Protopsaltis T, et al. J Bone Joint Surg Am 2014",
+  gap: "Yilgor C, et al. J Bone Joint Surg Am 2017 (GAP score)",
+  hills: "Hills J, et al. Spine 2022 (T4-L1-Hip axis)",
+  gt: "Obeid I, et al. Eur Spine J 2016;25:3644-3649",
+  ames: "Ames CP, et al. J Neurosurg Spine 2015",
+};
 
 export const MEASURES: MeasureDef[] = [
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },
-  { id: "PT", abbr: "PT", name_ja: "骨盤傾斜角", name_en: "Pelvic tilt", unit: "°", requires: [...S1, ...HIPS], compute: pelvicTilt, normal: "< 20°" },
+  { id: "PT", abbr: "PT", name_ja: "骨盤傾斜角", name_en: "Pelvic tilt", unit: "°", requires: [...S1, ...HIPS], compute: pelvicTilt, normal: "< 20°", source: SRC.schwab },
   { id: "SS", abbr: "SS", name_ja: "仙骨傾斜角", name_en: "Sacral slope", unit: "°", requires: S1, compute: sacralSlope },
   { id: "LL", abbr: "LL", name_ja: "腰椎前弯角", name_en: "Lumbar lordosis (L1–S1)", unit: "°", requires: [...ep("L1_sup"), ...S1], compute: lumbarLordosis },
-  { id: "PI-LL", abbr: "PI−LL", name_ja: "PI−LL ミスマッチ", name_en: "PI minus LL", unit: "°", requires: [...S1, ...HIPS, ...ep("L1_sup")], compute: piMinusLl, normal: "< 10°" },
+  { id: "PI-LL", abbr: "PI−LL", name_ja: "PI−LL ミスマッチ", name_en: "PI minus LL", unit: "°", requires: [...S1, ...HIPS, ...ep("L1_sup")], compute: piMinusLl, normal: "< 10°", source: SRC.schwab },
   { id: "TK", abbr: "TK", name_ja: "胸椎後弯角", name_en: "Thoracic kyphosis (T4–T12)", unit: "°", requires: [...ep("T4_sup"), ...ep("T12_inf")], compute: thoracicKyphosis },
   { id: "TLK", abbr: "TLK", name_ja: "胸腰椎移行部後弯", name_en: "Thoracolumbar kyphosis (T10–L2)", unit: "°", requires: [...ep("T10_sup"), ...ep("L2_inf")], compute: thoracolumbarKyphosis },
   { id: "CL", abbr: "CL", name_ja: "頸椎前弯角", name_en: "Cervical lordosis (C2–C7)", unit: "°", requires: [...ep("C2_inf"), ...ep("C7_inf")], compute: cervicalLordosis },
-  { id: "SVA", abbr: "SVA", name_ja: "矢状面バランス", name_en: "Sagittal vertical axis (C7–S1)", unit: "mm", requires: ["C7_body_center", "S1_sup_post"], compute: sva, normal: "< 40 mm" },
-  { id: "TPA", abbr: "TPA", name_ja: "T1 骨盤角", name_en: "T1 pelvic angle", unit: "°", requires: ["T1_body_center", ...S1, ...HIPS], compute: t1PelvicAngle, normal: "< 20°" },
+  { id: "SVA", abbr: "SVA", name_ja: "矢状面バランス", name_en: "Sagittal vertical axis (C7–S1)", unit: "mm", requires: ["C7_body_center", "S1_sup_post"], compute: sva, normal: "< 40 mm", source: SRC.schwab },
+  { id: "TPA", abbr: "TPA", name_ja: "T1 骨盤角", name_en: "T1 pelvic angle", unit: "°", requires: ["T1_body_center", ...S1, ...HIPS], compute: t1PelvicAngle, normal: "< 14°", source: SRC.tpa },
   { id: "T1S", abbr: "T1S", name_ja: "T1 slope", name_en: "T1 slope", unit: "°", requires: ep("T1_sup"), compute: t1Slope },
-  { id: "cSVA", abbr: "cSVA", name_ja: "頸椎 SVA (C2–C7)", name_en: "Cervical SVA", unit: "mm", requires: ["C2_body_center", "C7_sup_post"], compute: cervicalSva, normal: "< 40 mm" },
+  { id: "cSVA", abbr: "cSVA", name_ja: "頸椎 SVA (C2–C7)", name_en: "Cervical SVA", unit: "mm", requires: ["C2_body_center", "C7_sup_post"], compute: cervicalSva, normal: "< 40 mm", source: SRC.ames },
+  { id: "L4-S1", abbr: "L4–S1", name_ja: "下位腰椎前弯角 (L4–S1)", name_en: "Lower lumbar lordosis (L4–S1)", unit: "°", requires: [...ep("L4_sup"), ...S1], compute: lowerLumbarLordosis },
+  { id: "LDI", abbr: "LDI", name_ja: "前弯配分指数 (L4–S1 / L1–S1)", name_en: "Lordosis distribution index (L4–S1 / L1–S1)", unit: "%", requires: [...ep("L1_sup"), ...ep("L4_sup"), ...S1], compute: lordosisDistributionIndex, normal: "50–80%", source: SRC.gap },
+  { id: "L1PA", abbr: "L1PA", name_ja: "L1 骨盤角", name_en: "L1 pelvic angle", unit: "°", requires: ["L1_body_center", ...S1, ...HIPS], compute: l1PelvicAngle, normal: "0.5 × PI − 21°", source: SRC.hills },
+  { id: "T4PA", abbr: "T4PA", name_ja: "T4 骨盤角", name_en: "T4 pelvic angle", unit: "°", requires: ["T4_body_center", ...S1, ...HIPS], compute: t4PelvicAngle, normal: "L1PA ± 4°", source: SRC.hills },
+  { id: "GT", abbr: "GT", name_ja: "グローバルティルト", name_en: "Global tilt", unit: "°", requires: ["C7_body_center", ...S1, ...HIPS], compute: globalTilt, normal: "0.48 × PI − 15°", source: `${SRC.gt}; ${SRC.gap}` },
+  // 健常者の平均は 135 ± 8° とする文献と 130.4 ± 8.1° (Mac-Thiong ら 2010 を引く総説) とする文献がある
+  { id: "SSA", abbr: "SSA", name_ja: "脊椎仙骨角", name_en: "Spinosacral angle", unit: "°", requires: ["C7_body_center", ...S1], compute: spinosacralAngle, normal: "≈ 130–135°", source: "Mac-Thiong JM, et al. Spine 2010 (cited in reviews)" },
+  { id: "T1S-CL", abbr: "T1S−CL", name_ja: "T1 slope − 頸椎前弯", name_en: "T1 slope minus cervical lordosis", unit: "°", requires: [...ep("T1_sup"), ...ep("C2_inf"), ...ep("C7_inf")], compute: t1SlopeMinusCl, normal: "< 15°", source: SRC.ames },
   { id: "ADI", abbr: "ADI", name_ja: "環椎歯突起間距離", name_en: "Atlantodental interval", unit: "mm", requires: ["C1_arch_post", "C2_dens_ant", "C1_canal_ant"], compute: atlantodentalInterval, normal: "≤ 3 mm" },
   { id: "PADI", abbr: "PADI", name_ja: "後方環椎歯突起間距離", name_en: "Posterior atlantodental interval", unit: "mm", requires: ["C1_canal_ant", "C1_canal_post", "C2_dens_ant"], compute: posteriorAtlantodentalInterval, normal: "> 14 mm" },
   { id: "DensDisp", abbr: "Dens displacement", abbr_ja: "歯突起の転位", name_ja: "歯突起骨折の転位 (前方が正)", name_en: "Displacement of the dens (anterior positive)", unit: "mm", requires: ["C2_dens_base_post", "C2_neck_post", "C2_body_center", "C2_canal_ant"], compute: densDisplacement },
   { id: "LMO", abbr: "C1 overhang", abbr_ja: "C1 外側塊のはみ出し", name_ja: "C1 外側塊のはみ出し (左右の合計)", name_en: "C1 lateral mass overhang on C2 (sum of both sides)", unit: "mm", requires: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_facet_lat_L", "C2_facet_lat_R"], compute: lateralMassOverhang },
-  { id: "Cobb", abbr: "Cobb", name_ja: "最大 Cobb 角 (冠状面)", name_en: "Max coronal Cobb angle", unit: "°", requires: ["T1_sup_L", "L5_inf_L"], compute: (g) => maxCoronalCobb(g).angle, normal: "< 10°" },
+  { id: "Cobb", abbr: "Cobb", name_ja: "最大 Cobb 角 (冠状面)", name_en: "Max coronal Cobb angle", unit: "°", requires: CORONAL, compute: (g) => maxCoronalCobb(g).angle, normal: "< 10°" },
   { id: "C7-CSVL", abbr: "C7–CSVL", name_ja: "冠状面バランス", name_en: "C7 to CSVL", unit: "mm", requires: ["C7_body_center", ...S1], compute: c7Csvl },
   { id: "APP", abbr: "APP", name_ja: "前骨盤平面傾斜", name_en: "Anterior pelvic plane tilt", unit: "°", requires: ["ASIS_R", "ASIS_L", "pubic_tubercle_R", "pubic_tubercle_L"], compute: appTilt },
   { id: "OBL", abbr: "Obliquity", name_ja: "骨盤側方傾斜", name_en: "Pelvic obliquity", unit: "°", requires: ["ASIS_R", "ASIS_L"], compute: pelvicObliquity },
@@ -328,7 +424,7 @@ export const levelMeasures = {
   }),
   coronalCobb: (upper: string, lower: string): MeasureDef => ({
     id: `cobb-${upper}-${lower}`, abbr: `Cobb ${upper}–${lower}`, name_ja: `Cobb 角 ${upper}–${lower}`, name_en: `Cobb ${upper}–${lower}`,
-    unit: "°", requires: [`${upper}_sup_L`, `${lower}_inf_L`], compute: (g) => coronalCobb(g, upper, lower),
+    unit: "°", requires: [`${upper}_sup_L`, `${upper}_sup_R`, `${lower}_inf_L`, `${lower}_inf_R`], compute: (g) => coronalCobb(g, upper, lower),
   }),
 };
 
@@ -340,5 +436,6 @@ export const measureName = (m: MeasureDef, locale: "en" | "ja" = "en"): string =
 
 /** 計測値を単位つきの文字列にする。 */
 export function formatMeasure(m: MeasureDef, v: number): string {
+  if (!Number.isFinite(v)) return "–";
   return m.unit === "°" ? `${v.toFixed(1)}°` : m.unit === "mm" ? `${v.toFixed(0)} mm` : `${v.toFixed(0)}%`;
 }

@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./vec";
 export * from "./measures";
+export * from "./alignment";
 export * from "./anatomy";
 export * from "./pose";
 export * from "./scene";

@@ -6,7 +6,7 @@ import { canalDiameter, MEASURE_BY_ID, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import type { SceneSpec } from "../src/scene";
 import { C1_SHANK } from "../src/three/implants";
-import { Rig } from "../src/three/rig";
+import { posedLookup, Rig } from "../src/three/rig";
 import type { Vec3 } from "../src/types";
 import { UPPER_CERVICAL_LANDMARKS } from "../src/upperCervical";
 import { atlas, distanceToSurface, geometry, isInside, signedDepth } from "./helpers";
@@ -200,4 +200,14 @@ describe("upper cervical scenarios", () => {
     }
     expect(deep).toEqual([]);
   });
+});
+
+it("posedLookup applies the displacement of an odontoid fracture", () => {
+  const { after } = SCENARIO_BY_ID["odontoid-fracture"];
+  const m = MEASURE_BY_ID["DensDisp"];
+  const want = after.cuts!.find((c) => c.kind === "dens")!.displacement!;
+  const got = (m.compute(posedLookup(atlas, after.pose ?? {}, after.cuts)) as number) - (m.compute(posedLookup(atlas, {})) as number);
+  expect(want).not.toBe(0);
+  expect(Math.sign(got)).toBe(Math.sign(want));
+  expect(Math.abs(got - want)).toBeLessThan(1.5);
 });
