@@ -254,6 +254,7 @@ export type ImplantSpec =
   | { kind: "plate"; from: string; to: string }
   | { kind: "corpectomyCage"; above: string; below: string; /** 入れる向き (動きの見せ方だけ)。省略で前方 */ approach?: "anterior" | "lateral" | "posterolateral" }
   | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
+  | { kind: "epiphysisScrew"; side: Side; length: number } // 大腿骨頭すべり症の in situ 固定。骨端の中心を、成長軟板に直角に通る
   | { kind: "femoralNeckScrew"; side: Side; /** 1: 下 (内側皮質の上), 2: 上後方, 3: 上前方 */ index: 1 | 2 | 3 } // 頸部骨折のスクリュー
   | { kind: "hipStem"; side: Side } // 人工骨頭・人工股関節の大腿骨ステム
   | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number }
@@ -319,7 +320,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "coracoclavicularL" | "shoulderCenterL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "kleinL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "coracoclavicularL" | "shoulderCenterL";
 
 /** 骨どうしをつなぐ靱帯。acl: 前十字靱帯 (前内側束と後外側束)。torn: 大腿骨側で切れて、断端が下へ垂れる */
 export type JointLigamentSpec = { kind: "acl"; side: Side; torn?: boolean };

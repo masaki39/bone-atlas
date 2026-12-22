@@ -311,6 +311,21 @@ export function addCenterEdgeOverlays(viewer: AtlasViewer, side: Side): () => vo
   };
 }
 
+/** Klein 線: 頸部の上縁に沿う線を、骨頭のほうへ延ばす。 */
+export function addKleinOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const front = (p: Vec3): Vec3 => add(p, [0, 0, 34]);
+  const at = (g: PointLookup, d: number): Vec3 => {
+    const [a, b] = [g(`klein1_${side}`), g(`klein2_${side}`)];
+    return front(add(a, scale(normalize(sub(a, b)), d)));
+  };
+  viewer.addOverlay("klein", (g) => [at(g, -26), at(g, 48)], { color: 0x40c4ff });
+  viewer.addLabel("Klein", (g) => add(at(g, 52), [0, 10, 0]), () => (viewer.locale === "ja" ? "Klein 線" : "Klein line"), undefined, (g) => at(g, 52));
+  return () => {
+    viewer.removeOverlay("klein");
+    viewer.removeLabel("Klein");
+  };
+}
+
 /** ラグスクリューの先端から骨頭の頂点まで (TAD)。 */
 export function addTipApexOverlays(viewer: AtlasViewer, side: Side): () => void {
   const [tip, apex] = [`femoral_lag_tip_${side}`, `femoral_head_apex_${side}`];

@@ -79,6 +79,17 @@ def add_femur(lm, mesh: trimesh.Trimesh, side: str) -> None:
     add("femoral_head_apex", "Apex of femoral head", "大腿骨頭の頂点", apex)
     add("lesser_trochanter", "Lesser trochanter", "小転子", lt)
 
+    # Klein 線: 正面から見た頸部の上縁のいちばんくびれた点を通り、頸部の軸に平行
+    side_up = np.array([k * abs(d[1]), abs(d[0]), 0]) / np.hypot(d[0], d[1])
+    rel = mesh.vertices - head
+    waist = []
+    for t in np.arange(16, 31, 2.0):
+        w = rel[(np.abs(rel @ d - t) < 2) & (np.linalg.norm(rel - np.outer(rel @ d, d), axis=1) < 24)] @ side_up
+        waist.append((w.max(), t))
+    h, t = min(waist)
+    for i, s in ((1, 0.0), (2, 12.0)):
+        add(f"klein{i}", f"Superior border of the femoral neck (Klein line), point {i}", f"大腿骨頸部の上縁 (Klein 線) {i}", head + d * (t + s) + side_up * h)
+
     # 頸部の軸に平行なスクリュー
     v_up = axis - d * (axis @ d)
     v_up /= np.linalg.norm(v_up)

@@ -1,4 +1,4 @@
-import { acetabularDysplasia, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur } from "../fracture";
+import { acetabularDysplasia, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -46,6 +46,9 @@ const PAO_FOCUS = ["ASIS_L", "iliac_crest_top_L", "greater_trochanter_L", "ischi
 const dysplastic: SceneSpec = { fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA })], soft: none, overlays: ["centerEdgeL"] };
 /** カップを入れる間、大腿骨をよける量 (外側, 上, 前) */
 const RETRACTED: [number, number, number] = [16, -14, 6];
+
+const SLIP = slippedEpiphysis("L", { posterior: 45, inferior: 14, external: 20 });
+const slipped: SceneSpec = { fractures: [SLIP], soft: none, ghost: ["hip_L"], overlays: ["kleinL"] };
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -395,6 +398,60 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The cuts are approximated by flat planes. The 18° rotation is chosen to bring the LCE angle into the normal range", "The fragment is only rotated laterally about the centre of the femoral head. In practice the anterior coverage is adjusted as well", "The number, position and diameter of the screws"],
+    },
+  },
+  {
+    id: "slipped-epiphysis",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "大腿骨頭すべり症 (左)",
+    name_en: "Slipped capital femoral epiphysis (left)",
+    summary: "成長期の子どもで、大腿骨頭の骨端が成長軟板のところで後方・下方へずれる。骨端は寛骨臼に残り、頸部が前・上へずれて脚は外を向く。",
+    points: ["発症の平均は男児 12.0 歳、女児 11.2 歳。半数を超える子どもが肥満を伴う", "痛みは股関節・鼠径部・大腿のほか、膝だけに出ることもあり、診断が遅れやすい", "股関節を屈曲すると自然に外旋する", "正面像で頸部の上縁に引いた線 (Klein 線) が骨端にかからなくなる。後方へのすべりは、開排位の側面像で見る", "歩けるものを安定型、松葉杖を使っても歩けないものを不安定型とする。骨頭壊死は不安定型で約 23%、安定型ではほとんど起こらない", "両側に起こるのは 18〜50%"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { fractures: [slippedEpiphysis("L")], soft: none, ghost: ["hip_L"], overlays: ["kleinL"] },
+    after: slipped,
+    beforeLabel: "正常",
+    afterLabel: "すべり症",
+    assumptions: ["すべりの大きさ (後方へ 45°、下方へ 14°、脚の外旋 20°) は図示のために決めた値", "モデルは成人の骨。成長軟板の位置と丸みは推定で、線では描いていない"],
+    en: {
+      name: "Slipped capital femoral epiphysis (left)",
+      summary: "In a growing child the epiphysis of the femoral head slips backwards and downwards at the growth plate. The epiphysis stays in the acetabulum while the neck moves forwards and upwards and the leg turns outwards.",
+      points: ["The average age is 12.0 years in boys and 11.2 in girls. More than half of the children are obese", "Pain may be felt in the hip, groin or thigh, or only in the knee, which often delays the diagnosis", "The hip turns outwards by itself when it is flexed", "On the frontal view, a line along the upper border of the neck (Klein line) no longer crosses the epiphysis. The posterior slip is seen on the frog-leg lateral view", "A slip is stable if the child can walk, and unstable if walking is impossible even with crutches. Osteonecrosis follows about 23% of unstable slips and almost no stable ones", "Both hips are affected in 18–50%"],
+      beforeLabel: "Normal",
+      afterLabel: "Slipped",
+      assumptions: ["The size of the slip (45° backwards and 14° downwards, with 20° of external rotation of the leg) is chosen for illustration", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
+    },
+  },
+  {
+    id: "slipped-epiphysis-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨頭すべり症の in situ 固定 (左)",
+    name_en: "In situ fixation of a slipped epiphysis (left)",
+    summary: "ずれを戻さず、その位置のまま骨端の中心へスクリューを 1 本入れて、それ以上すべらないようにする。骨端が後ろへずれているので、刺入点は通常より前寄りになる。",
+    points: ["安定型の標準的な治療", "スクリューは、成長軟板に直角に、骨端の中心へ向ける", "先端は骨頭の面から 8 mm ほど離す。透視では実際より遠くに見えるので、関節への突き抜けに注意する", "スクリューは 1 本が主流 (英国の調査で 85%)。複数本のほうがよいという根拠は示されていない", "手術をしていない反対側も、2 年のうちに 11.5% がすべった。12.5 歳未満で起こりやすく、予防的に固定することもある"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: slipped,
+    after: { ...slipped, ghost: ["hip_L", "femur_L"], implants: [{ kind: "epiphysisScrew", side: "L", length: 74 }] },
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: ["すべりの大きさ", "スクリューの太さと長さは、このモデルの骨に合わせて決めた値", "モデルは成人の骨。成長軟板の位置と丸みは推定で、線では描いていない"],
+    en: {
+      name: "In situ fixation of a slipped epiphysis (left)",
+      summary: "Without reducing the slip, one screw is placed into the centre of the epiphysis where it lies, to stop it from slipping further. Because the epiphysis lies towards the back, the entry point moves towards the front of the bone.",
+      points: ["This is the standard treatment for a stable slip", "The screw is aimed at the centre of the epiphysis, perpendicular to the growth plate", "The tip stays about 8 mm from the surface of the head. Fluoroscopy makes this distance look larger than it is, so beware of entering the joint", "A single screw is usual (85% in a UK survey). No advantage of several screws has been shown", "Of the opposite hips left untreated, 11.5% slipped within two years, mostly in children under 12.5 years. Preventive fixation is an option"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: ["The size of the slip", "The diameter and length of the screw are chosen to fit this model", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
     },
   },
 ];

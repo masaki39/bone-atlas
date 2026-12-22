@@ -1387,6 +1387,30 @@
       "method": "auto"
     },
     {
+      "id": "klein1_R",
+      "bone": "femur_R",
+      "name_en": "Superior border of the femoral neck (Klein line), point 1",
+      "name_ja": "大腿骨頸部の上縁 (Klein 線) 1",
+      "position": [
+        -113.88,
+        -2.9,
+        -0.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "klein2_R",
+      "bone": "femur_R",
+      "name_en": "Superior border of the femoral neck (Klein line), point 2",
+      "name_ja": "大腿骨頸部の上縁 (Klein 線) 2",
+      "position": [
+        -121.94,
+        -11.78,
+        -1.51
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_neck_screw1_entry_R",
       "bone": "femur_R",
       "name_en": "Femoral neck screw 1 entry",
@@ -6357,6 +6381,30 @@
         94.73,
         -65.45,
         -19.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "klein1_L",
+      "bone": "femur_L",
+      "name_en": "Superior border of the femoral neck (Klein line), point 1",
+      "name_ja": "大腿骨頸部の上縁 (Klein 線) 1",
+      "position": [
+        117.44,
+        -7.9,
+        -1.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "klein2_L",
+      "bone": "femur_L",
+      "name_en": "Superior border of the femoral neck (Klein line), point 2",
+      "name_ja": "大腿骨頸部の上縁 (Klein 線) 2",
+      "position": [
+        125.52,
+        -16.76,
+        -1.71
       ],
       "method": "auto"
     },
