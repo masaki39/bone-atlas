@@ -62,3 +62,26 @@ export function distanceToSurface(g: BoneGeometry, p: Vec3): number {
   }
   return best;
 }
+
+/** 点が骨の中にあるか (+Z 向きのレイと表面の交差の偶奇)。 */
+export function isInside(g: BoneGeometry, p: Vec3): boolean {
+  const P = g.positions;
+  const I = g.index;
+  // 頂点・辺にちょうど当たらないようにわずかにずらす
+  const x = p[0] + 1.3e-4;
+  const y = p[1] + 0.9e-4;
+  let inside = false;
+  for (let i = 0; i < I.length; i += 3) {
+    const [a, b, c] = [I[i] * 3, I[i + 1] * 3, I[i + 2] * 3];
+    const det = (P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (P[b + 1] - P[a + 1]);
+    if (det === 0) continue;
+    const v = ((x - P[a]) * (P[c + 1] - P[a + 1]) - (P[c] - P[a]) * (y - P[a + 1])) / det;
+    const w = ((P[b] - P[a]) * (y - P[a + 1]) - (x - P[a]) * (P[b + 1] - P[a + 1])) / det;
+    if (v < 0 || w < 0 || v + w > 1) continue;
+    if (P[a + 2] + v * (P[b + 2] - P[a + 2]) + w * (P[c + 2] - P[a + 2]) > p[2]) inside = !inside;
+  }
+  return inside;
+}
+
+/** 骨の中なら正、外なら負の、表面までの距離 (mm)。 */
+export const signedDepth = (g: BoneGeometry, p: Vec3): number => (isInside(g, p) ? 1 : -1) * distanceToSurface(g, p);

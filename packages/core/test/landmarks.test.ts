@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { vertebraFrame } from "../src/anatomy";
+import { toLocal, vertebraFrame } from "../src/anatomy";
 import { Atlas } from "../src/atlas";
 import { canalDiameter } from "../src/measures";
-import { atlas, distanceToSurface, geometry, manifest } from "./helpers";
+import { SCREW_DIAMETER } from "../src/scene";
+import type { Vec3 } from "../src/types";
+import { atlas, distanceToSurface, geometry, manifest, signedDepth } from "./helpers";
 
 describe("landmark corrections", () => {
   it("C2 anterior canal wall lies on the posterior surface of the C2 body", () => {
@@ -104,5 +106,79 @@ describe("landmark corrections", () => {
       expect(distanceToSurface(g, t), s).toBeGreaterThan(2);
       expect((t[0] - mid) * sgn, s).toBeGreaterThan(3);
     }
+  });
+
+  /** 刺入点から x mm 進んだ軸上の点 */
+  const along = (e: Vec3, t: Vec3, x: number): Vec3 => {
+    const len = Math.hypot(t[0] - e[0], t[1] - e[1], t[2] - e[2]);
+    return [0, 1, 2].map((i) => e[i] + ((t[i] - e[i]) * x) / len) as Vec3;
+  };
+  const length = (e: Vec3, t: Vec3) => Math.hypot(t[0] - e[0], t[1] - e[1], t[2] - e[2]);
+
+  it.each(["C3", "C4", "C5", "C6"])("%s lateral mass screws are symmetric and stay inside the bone", (bone) => {
+    // 自動推定は C3・C4 の刺入点が椎弓との移行部 (正中から 10–11 mm) に落ち、C3 右と C6 は軸ごと骨の外へ出ていた
+    const f = vertebraFrame(atlas, bone)!;
+    const g = geometry(bone);
+    const r = SCREW_DIAMETER.lateralMass / 2;
+    const [L, R] = ["L", "R"].map((s) => {
+      const e = atlas.point(`${bone}_lateral_mass_${s}`);
+      const t = atlas.point(`${bone}_lms_tip_${s}`);
+      return { e, t, le: toLocal(f, e), lt: toLocal(f, t) };
+    });
+    // 左右の刺入点・先端は正中面で鏡像 (後面の凹凸のぶんの前後差だけ許す)
+    for (const k of ["le", "lt"] as const) {
+      expect(Math.abs(L[k][0] + R[k][0]), k).toBeLessThan(0.5);
+      expect(Math.abs(L[k][1] - R[k][1]), k).toBeLessThan(0.5);
+      expect(Math.abs(L[k][2] - R[k][2]), k).toBeLessThan(1);
+    }
+    for (const [{ e, t, le, lt }, sgn] of [[L, 1], [R, -1]] as const) {
+      // 外側塊の中央付近
+      expect(le[0] * sgn).toBeGreaterThan(15);
+      expect(le[0] * sgn).toBeLessThan(19);
+      // Magerl 法: 外側 25°、頭側 40° (UI の説明と同じ)
+      expect((Math.atan2((lt[0] - le[0]) * sgn, lt[2] - le[2]) * 180) / Math.PI).toBeCloseTo(25, 0);
+      expect((Math.atan2(lt[1] - le[1], lt[2] - le[2]) * 180) / Math.PI).toBeCloseTo(40, 0);
+      const len = length(e, t);
+      expect(len).toBeGreaterThan(12);
+      expect(len).toBeLessThan(16);
+      expect(distanceToSurface(g, e)).toBeLessThan(0.5);
+      // 円柱部 (円錐の先端の手前まで) の側面が骨から出ない。C6 は外側塊が薄く 0.2 mm まで許す
+      for (let x = 3; x <= len - r * 1.6; x += 0.5) expect(signedDepth(g, along(e, t, x)), `x=${x}`).toBeGreaterThan(r - 0.2);
+      expect(signedDepth(g, t)).toBeGreaterThan(0.5);
+    }
+  });
+
+  it("T12 pedicle screws start on the posterior surface like T11 and L1, not in the notch behind the pedicle", () => {
+    // 自動推定は椎弓根のすぐ後ろのくびれで骨の外に出たとみなし、刺入点が上下の椎骨より約 10 mm 前にあった
+    const g = geometry("T12");
+    const f = vertebraFrame(atlas, "T12")!;
+    const depthOf = (b: string, s: string) => toLocal(vertebraFrame(atlas, b)!, atlas.point(`${b}_screw_entry_${s}`))[2];
+    const mid = toLocal(f, atlas.point("T12_canal_ant"))[0];
+    const x: number[] = [];
+    for (const [s, sgn] of [["L", 1], ["R", -1]] as const) {
+      const e = atlas.point(`T12_screw_entry_${s}`);
+      const t = atlas.point(`T12_screw_tip_${s}`);
+      const [le, lt] = [toLocal(f, e), toLocal(f, t)];
+      x.push(le[0]);
+      expect(distanceToSurface(g, e), s).toBeLessThan(0.5);
+      expect(Math.abs(le[2] - (depthOf("T11", s) + depthOf("L1", s)) / 2), s).toBeLessThan(5);
+      // 刺入点より後ろに骨がない (ヘッドが骨に埋まらない)
+      for (let d = 1; d <= 10; d++) expect(signedDepth(g, along(e, t, -d)), `${s} -${d}`).toBeLessThan(0);
+      const len = length(e, t);
+      expect(len, s).toBeGreaterThan(40);
+      expect(len, s).toBeLessThan(50);
+      const medial = (Math.atan2((le[0] - lt[0]) * sgn, lt[2] - le[2]) * 180) / Math.PI;
+      expect(medial, s).toBeGreaterThan(5);
+      expect(medial, s).toBeLessThan(15);
+      // 軸は椎弓根の中を通り続ける (この骨の椎弓根は幅が約 5.5 mm しかない)
+      for (let d = 3; d <= len; d += 1) expect(signedDepth(g, along(e, t, d)), `${s} ${d}`).toBeGreaterThan(1.5);
+      // 先端は椎体の前後径の 50–80%、同じ側
+      const k = (lt[2] - f.aPost) / (f.aAnt - f.aPost);
+      expect(k, s).toBeGreaterThan(0.5);
+      expect(k, s).toBeLessThan(0.8);
+      expect((lt[0] - mid) * sgn, s).toBeGreaterThan(3);
+    }
+    // 左右の刺入点は脊柱管の正中から同じくらい
+    expect(Math.abs((x[0] + x[1]) / 2 - mid)).toBeLessThan(2);
   });
 });
