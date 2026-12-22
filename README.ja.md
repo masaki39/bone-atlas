@@ -95,7 +95,7 @@ viewer.seekScene(before, after, 0.4);
 
 ## 確認用サイト
 
-https://bone-atlas.vercel.app では、症例をそれぞれの URL（`/cases/<id>`）で見られる。ライブラリを直すための場所でもあり、おかしい所を書くと GitHub の Issue になる。AI が開発しているため、誤りがあるかもしれない。AI エージェントには [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt) を渡せばよい。
+https://bone-atlas.masaki39.net では、症例をそれぞれの URL（`/cases/<id>`）で見られる。ライブラリを直すための場所でもあり、おかしい所を書くと GitHub の Issue になる。AI が開発しているため、誤りがあるかもしれない。AI エージェントには [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt) を渡せばよい。
 
 ```sh
 pnpm install

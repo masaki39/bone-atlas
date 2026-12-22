@@ -10,6 +10,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE } from "../deform";
 import { limbAxes, RSA, RSA_OPENING } from "../fracture";
+import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
@@ -85,6 +86,9 @@ interface ScrewInfo {
   head: Anchor;
   bone: string;
   cervical: boolean;
+  /** ヘッドと、そのもとの位置 (ロッドに合わせて動かす) */
+  tulip: THREE.Mesh;
+  home: THREE.Vector3;
 }
 
 /** 手術のアプローチの向き (椎間板中心から術者側へ、局所座標)。 */
@@ -486,9 +490,11 @@ export class Implants {
     const standoff = bone === "C1" ? C1_SHANK : 0;
     const headCenter = entry.clone().addScaledVector(dir, -hh / 2 + 1 - standoff);
     if (standoff) g.add(cylinderBetween(headCenter, entry, d / 2, this.materials.ti));
-    g.add(cylinderBetween(headCenter.clone().addScaledVector(dir, hh / 2), headCenter.clone().addScaledVector(dir, -hh / 2), hr, this.materials.ti));
+    // ヘッドは、なめらかに曲げたロッドに合わせて少し動く (updateRods)。動いても軸が途切れないよう、軸はヘッドの中まで伸ばす
+    g.add(cylinderBetween(headCenter.clone().addScaledVector(dir, -1), entry, d / 2, this.materials.ti));
+    const tulip = cylinderBetween(headCenter.clone().addScaledVector(dir, hh / 2), headCenter.clone().addScaledVector(dir, -hh / 2), hr, this.materials.ti);
     const body = new THREE.Group();
-    body.add(mergeParts(g, this.materials.ti));
+    body.add(mergeParts(g, this.materials.ti), tulip);
     if (spec.sleeve) {
       const top = headCenter.clone().addScaledVector(dir, -hh / 2);
       const tube = cylinderBetween(top, top.clone().addScaledVector(dir, -60), hr + 1.2, this.materials.tube);
@@ -498,7 +504,7 @@ export class Implants {
     body.userData.axis = dir.clone().negate();
     this.attach(ctx, ownerBone, ctx.local(eid), body);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
-    this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
+    this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical, tulip, home: tulip.position.clone() });
   }
 
   /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。ロッドとはつながない。 */
@@ -536,14 +542,21 @@ export class Implants {
 
   private updateRods(ctx: SceneContext): void {
     for (const r of this.rods) {
-      const pts = this.screws.filter((s) => s.side === r.side).map((s) => anchorWorld(ctx, s.head));
-      if (pts.length < 2) continue;
-      pts.sort((a, b) => b.y - a.y);
+      const heads = this.screws.filter((s) => s.side === r.side).map((s) => ({ s, at: anchorWorld(ctx, s.head) }));
+      if (heads.length < 2) continue;
+      heads.sort((a, b) => b.at.y - a.at.y);
+      const pts = heads.map((h) => h.at);
       const key = pts.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|");
       if (key === r.key) continue;
       r.key = key;
       const ext = (a: THREE.Vector3, b: THREE.Vector3) => a.clone().add(a.clone().sub(b).setLength(7));
-      const all = [ext(pts[0], pts[1]), ...pts, ext(pts[pts.length - 1], pts[pts.length - 2])];
+      const rod = contourRod(pts.map((p) => p.toArray())).map(v3);
+      heads.forEach(({ s, at }, i) => {
+        const parent = s.tulip.parent!;
+        parent.updateWorldMatrix(true, false);
+        s.tulip.position.copy(s.home).add(parent.worldToLocal(rod[i].clone()).sub(parent.worldToLocal(at.clone())));
+      });
+      const all = [ext(rod[0], rod[1]), ...rod, ext(rod[rod.length - 1], rod[rod.length - 2])];
       const curve = new THREE.CatmullRomCurve3(all, false, "centripetal");
       r.mesh.geometry.dispose();
       r.mesh.geometry = new THREE.TubeGeometry(curve, all.length * 10, r.radius, 12, false);
