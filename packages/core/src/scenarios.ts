@@ -11,6 +11,7 @@ import { HIP_SCENARIOS } from "./scenarios/hip";
 import { ANKLE_SCENARIOS } from "./scenarios/ankle";
 import { SHOULDER_SCENARIOS } from "./scenarios/shoulder";
 import { WRIST_SCENARIOS } from "./scenarios/wrist";
+import { ELBOW_SCENARIOS } from "./scenarios/elbow";
 import { KNEE_SCENARIOS } from "./scenarios/knee";
 import { PELVIS_SCENARIOS } from "./scenarios/pelvis";
 import { PEDICLE_SCREW_SCENARIOS } from "./scenarios/pedicleScrew";
@@ -1440,7 +1441,7 @@ const DEFS: ScenarioDef[] = [
   ...EPIDURAL_SCENARIOS,
   ...PEDICLE_SCREW_SCENARIOS,
   ...PELVIS_SCENARIOS, ...HIP_SCENARIOS,
-  ...KNEE_SCENARIOS, ...ANKLE_SCENARIOS, ...SHOULDER_SCENARIOS, ...WRIST_SCENARIOS,
+  ...KNEE_SCENARIOS, ...ANKLE_SCENARIOS, ...SHOULDER_SCENARIOS, ...ELBOW_SCENARIOS, ...WRIST_SCENARIOS,
   ...UPPER_CERVICAL,
 ];
 
@@ -1469,8 +1470,8 @@ export const CATEGORY_NAME: Localized<Record<ScenarioCategory, string>> = {
   ja: { normal: "正常・バイオメカニクス", disease: "疾患", trauma: "外傷", surgery: "術式" },
 };
 export const REGION_NAME: Localized<Record<ScenarioRegion, string>> = {
-  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis", hip: "Hip and femur", knee: "Knee and leg", ankle: "Ankle and foot", shoulder: "Shoulder and arm", wrist: "Forearm and wrist" },
-  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤", hip: "股関節・大腿骨", knee: "膝・下腿", ankle: "足関節・足", shoulder: "肩・上腕", wrist: "前腕・手関節" },
+  en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis", hip: "Hip and femur", knee: "Knee and leg", ankle: "Ankle and foot", shoulder: "Shoulder and arm", elbow: "Elbow", wrist: "Forearm and wrist" },
+  ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤", hip: "股関節・大腿骨", knee: "膝・下腿", ankle: "足関節・足", shoulder: "肩・上腕", elbow: "肘", wrist: "前腕・手関節" },
 };
 
 /** The topics of each category, in the order of lists. */

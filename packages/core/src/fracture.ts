@@ -46,6 +46,11 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const fwd = normalize(sub(w, scale(leg.up, dot(w, leg.up))));
     return { origin: facet, left: scale(cross(leg.up, fwd), side === "R" ? -1 : 1), up: leg.up, ant: fwd };
   }
+  // 膝蓋骨と肘: 向きは体の軸、原点は膝蓋骨の中心と滑車切痕の底
+  const center = name === "patella" ? `patella_center_${side}` : name === "elbow" ? `trochlear_notch_${side}` : "";
+  if (center && atlas.landmarks.has(center)) {
+    return { origin: atlas.landmark(center).position, left: [side === "R" ? -1 : 1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
+  }
   if (name === "clavicle" && atlas.landmarks.has(`clavicle_mid_${side}`)) {
     const [med, lat, mid] = ["medial_end", "lateral_end", "mid"].map((x) => atlas.landmark(`clavicle_${x}_${side}`).position);
     const left = normalize(sub(lat, med));
@@ -438,6 +443,23 @@ export function clavicleShaftFracture(side: Side, m: { shortening?: number; drop
     { bone: frame, fragments: [{ planes: [CLAVICLE_SPLIT], pivot: [-72, 0, 0], rotate: [0, 0, m.elevation ?? 0] }, { planes: [], shift }] },
     ...["scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
   ];
+}
+
+// ------------------------------------------------------------ 膝蓋骨・肘頭
+
+/** 膝蓋骨の横骨折。gap: 大腿四頭筋に引かれて近位の骨片が上がる量、forward: 大腿骨の前面に乗って前へ出る量 (mm)、tilt: 前が開く角度 (度)。 */
+export function patellaFracture(side: Side, m: { gap?: number; forward?: number; tilt?: number } = {}): FractureSpec {
+  const { gap = 0, forward = 0, tilt = 0 } = m;
+  return { bone: `patella_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: 0 }], pivot: [0, 0, -7], rotate: [-tilt, 0, 0], shift: [0, gap, forward] }, { planes: [] }] };
+}
+
+/** 肘頭骨折の面: 滑車切痕の底から、後ろの皮質へ少し下りる (推定)。表側が肘頭の骨片 */
+const OLECRANON_SPLIT: CutPlane = { n: [0, 0.94, -0.34], k: 0 };
+
+/** 肘頭骨折。gap: 上腕三頭筋に引かれて肘頭の骨片が上がる量、back: 後ろへ動く量 (mm)、tilt: 後ろが開く角度 (度)。 */
+export function olecranonFracture(side: Side, m: { gap?: number; back?: number; tilt?: number } = {}): FractureSpec {
+  const { gap = 0, back = 0, tilt = 0 } = m;
+  return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [OLECRANON_SPLIT], pivot: [0, 0, 0], rotate: [tilt, 0, 0], shift: [0, gap, -back] }, { planes: [] }] };
 }
 
 // ------------------------------------------------------------ 骨盤輪

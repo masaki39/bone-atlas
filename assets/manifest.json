@@ -3304,6 +3304,630 @@
       "method": "auto"
     },
     {
+      "id": "patella_center_R",
+      "bone": "patella_R",
+      "name_en": "Center of the patella",
+      "name_ja": "膝蓋骨の中心",
+      "position": [
+        -81.55,
+        -430.14,
+        32.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_pin1_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, pin 1 entry",
+      "name_ja": "膝蓋骨の締結のピン 1 の刺入点",
+      "position": [
+        -73.05,
+        -419.74,
+        40.58
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.41
+      }
+    },
+    {
+      "id": "patella_pin1_tip_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, pin 1 tip",
+      "name_ja": "膝蓋骨の締結のピン 1 の先端",
+      "position": [
+        -73.05,
+        -444.56,
+        29.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_pin2_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, pin 2 entry",
+      "name_ja": "膝蓋骨の締結のピン 2 の刺入点",
+      "position": [
+        -90.05,
+        -416.92,
+        41.84
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.41
+      }
+    },
+    {
+      "id": "patella_pin2_tip_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, pin 2 tip",
+      "name_ja": "膝蓋骨の締結のピン 2 の先端",
+      "position": [
+        -90.05,
+        -445.52,
+        29.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band1_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 1",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 1",
+      "position": [
+        -71.65,
+        -418.82,
+        40.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band2_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 2",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 2",
+      "position": [
+        -73.68,
+        -421.7,
+        42.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band3_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 3",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 3",
+      "position": [
+        -76.02,
+        -425.05,
+        43.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band4_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 4",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 4",
+      "position": [
+        -78.22,
+        -428.12,
+        43.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band5_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 5",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 5",
+      "position": [
+        -80.49,
+        -431.38,
+        42.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band6_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 6",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 6",
+      "position": [
+        -82.69,
+        -434.44,
+        40.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band7_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 7",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 7",
+      "position": [
+        -84.89,
+        -437.51,
+        39.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band8_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 8",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 8",
+      "position": [
+        -87.15,
+        -440.59,
+        37.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band9_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 9",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 9",
+      "position": [
+        -89.36,
+        -443.66,
+        35.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band10_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 10",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 10",
+      "position": [
+        -91.45,
+        -446.44,
+        28.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band11_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 11",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 11",
+      "position": [
+        -71.65,
+        -445.47,
+        29.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band12_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 12",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 12",
+      "position": [
+        -73.65,
+        -442.65,
+        35.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band13_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 13",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 13",
+      "position": [
+        -75.94,
+        -439.21,
+        38.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band14_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 14",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 14",
+      "position": [
+        -78.23,
+        -435.95,
+        39.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band15_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 15",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 15",
+      "position": [
+        -80.49,
+        -432.65,
+        41.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band16_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 16",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 16",
+      "position": [
+        -82.69,
+        -429.38,
+        42.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band17_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 17",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 17",
+      "position": [
+        -84.83,
+        -425.92,
+        43.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band18_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 18",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 18",
+      "position": [
+        -87.04,
+        -422.61,
+        44.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band19_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 19",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 19",
+      "position": [
+        -89.27,
+        -419.06,
+        43.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band20_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tension band, wire point 20",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 20",
+      "position": [
+        -91.45,
+        -416.0,
+        42.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Tip of the olecranon",
+      "name_ja": "肘頭の先端",
+      "position": [
+        -206.64,
+        241.17,
+        -21.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "trochlear_notch_R",
+      "bone": "ulna_R",
+      "name_en": "Deepest point of the trochlear notch",
+      "name_ja": "滑車切痕の底",
+      "position": [
+        -207.76,
+        231.17,
+        -19.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_pin1_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, pin 1 entry",
+      "name_ja": "肘頭の締結のピン 1 の刺入点",
+      "position": [
+        -202.9,
+        234.76,
+        -28.62
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.65
+      }
+    },
+    {
+      "id": "olecranon_pin1_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, pin 1 tip",
+      "name_ja": "肘頭の締結のピン 1 の先端",
+      "position": [
+        -211.64,
+        199.11,
+        -6.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_pin2_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, pin 2 entry",
+      "name_ja": "肘頭の締結のピン 2 の刺入点",
+      "position": [
+        -208.64,
+        235.81,
+        -29.27
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.65
+      }
+    },
+    {
+      "id": "olecranon_pin2_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, pin 2 tip",
+      "name_ja": "肘頭の締結のピン 2 の先端",
+      "position": [
+        -217.9,
+        198.04,
+        -5.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band1_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 1",
+      "name_ja": "肘頭の締結の鋼線の位置 1",
+      "position": [
+        -201.3,
+        235.59,
+        -29.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band2_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 2",
+      "name_ja": "肘頭の締結の鋼線の位置 2",
+      "position": [
+        -203.09,
+        231.33,
+        -31.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band3_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 3",
+      "name_ja": "肘頭の締結の鋼線の位置 3",
+      "position": [
+        -205.43,
+        226.62,
+        -34.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band4_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 4",
+      "name_ja": "肘頭の締結の鋼線の位置 4",
+      "position": [
+        -207.65,
+        222.06,
+        -34.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band5_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 5",
+      "name_ja": "肘頭の締結の鋼線の位置 5",
+      "position": [
+        -209.93,
+        217.51,
+        -33.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band6_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 6",
+      "name_ja": "肘頭の締結の鋼線の位置 6",
+      "position": [
+        -212.05,
+        213.02,
+        -32.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band7_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 7",
+      "name_ja": "肘頭の締結の鋼線の位置 7",
+      "position": [
+        -214.43,
+        208.6,
+        -29.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band8_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 8",
+      "name_ja": "肘頭の締結の鋼線の位置 8",
+      "position": [
+        -216.69,
+        204.16,
+        -27.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band9_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 9",
+      "name_ja": "肘頭の締結の鋼線の位置 9",
+      "position": [
+        -218.89,
+        199.74,
+        -24.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band10_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 10",
+      "name_ja": "肘頭の締結の鋼線の位置 10",
+      "position": [
+        -220.38,
+        195.17,
+        -22.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band11_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 11",
+      "name_ja": "肘頭の締結の鋼線の位置 11",
+      "position": [
+        -208.42,
+        195.17,
+        -22.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band12_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 12",
+      "name_ja": "肘頭の締結の鋼線の位置 12",
+      "position": [
+        -207.95,
+        199.5,
+        -27.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band13_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 13",
+      "name_ja": "肘頭の締結の鋼線の位置 13",
+      "position": [
+        -208.44,
+        204.19,
+        -29.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band14_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 14",
+      "name_ja": "肘頭の締結の鋼線の位置 14",
+      "position": [
+        -208.66,
+        208.79,
+        -31.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band15_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 15",
+      "name_ja": "肘頭の締結の鋼線の位置 15",
+      "position": [
+        -208.82,
+        213.4,
+        -32.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band16_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 16",
+      "name_ja": "肘頭の締結の鋼線の位置 16",
+      "position": [
+        -209.36,
+        218.09,
+        -33.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band17_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 17",
+      "name_ja": "肘頭の締結の鋼線の位置 17",
+      "position": [
+        -209.47,
+        222.77,
+        -34.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band18_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 18",
+      "name_ja": "肘頭の締結の鋼線の位置 18",
+      "position": [
+        -209.74,
+        227.54,
+        -34.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band19_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 19",
+      "name_ja": "肘頭の締結の鋼線の位置 19",
+      "position": [
+        -209.69,
+        232.35,
+        -32.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band20_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tension band, wire point 20",
+      "name_ja": "肘頭の締結の鋼線の位置 20",
+      "position": [
+        -209.84,
+        236.64,
+        -29.79
+      ],
+      "method": "auto"
+    },
+    {
       "id": "scaphoid_screw_entry_R",
       "bone": "scaphoid_R",
       "name_en": "Scaphoid screw, distal end",
@@ -6018,6 +6642,630 @@
         270.29,
         10.65,
         31.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_center_L",
+      "bone": "patella_L",
+      "name_en": "Center of the patella",
+      "name_ja": "膝蓋骨の中心",
+      "position": [
+        81.31,
+        -430.15,
+        32.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_pin1_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, pin 1 entry",
+      "name_ja": "膝蓋骨の締結のピン 1 の刺入点",
+      "position": [
+        74.31,
+        -419.53,
+        40.64
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.44
+      }
+    },
+    {
+      "id": "patella_pin1_tip_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, pin 1 tip",
+      "name_ja": "膝蓋骨の締結のピン 1 の先端",
+      "position": [
+        74.31,
+        -445.39,
+        29.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_pin2_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, pin 2 entry",
+      "name_ja": "膝蓋骨の締結のピン 2 の刺入点",
+      "position": [
+        88.31,
+        -416.86,
+        41.83
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.44
+      }
+    },
+    {
+      "id": "patella_pin2_tip_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, pin 2 tip",
+      "name_ja": "膝蓋骨の締結のピン 2 の先端",
+      "position": [
+        88.31,
+        -446.78,
+        28.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band1_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 1",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 1",
+      "position": [
+        72.91,
+        -418.62,
+        41.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band2_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 2",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 2",
+      "position": [
+        74.63,
+        -421.51,
+        42.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band3_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 3",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 3",
+      "position": [
+        76.5,
+        -425.09,
+        43.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band4_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 4",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 4",
+      "position": [
+        78.39,
+        -428.46,
+        43.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band5_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 5",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 5",
+      "position": [
+        80.43,
+        -431.82,
+        42.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band6_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 6",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 6",
+      "position": [
+        82.29,
+        -435.05,
+        40.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band7_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 7",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 7",
+      "position": [
+        84.16,
+        -438.28,
+        38.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band8_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 8",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 8",
+      "position": [
+        86.03,
+        -441.51,
+        37.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band9_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 9",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 9",
+      "position": [
+        87.99,
+        -444.79,
+        35.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band10_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 10",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 10",
+      "position": [
+        89.71,
+        -447.69,
+        28.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band11_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 11",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 11",
+      "position": [
+        72.91,
+        -446.31,
+        28.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band12_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 12",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 12",
+      "position": [
+        74.59,
+        -443.41,
+        35.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band13_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 13",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 13",
+      "position": [
+        76.49,
+        -439.87,
+        38.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band14_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 14",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 14",
+      "position": [
+        78.4,
+        -436.46,
+        40.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band15_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 15",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 15",
+      "position": [
+        80.42,
+        -433.1,
+        41.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band16_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 16",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 16",
+      "position": [
+        82.29,
+        -429.72,
+        42.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band17_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 17",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 17",
+      "position": [
+        84.17,
+        -426.22,
+        43.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band18_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 18",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 18",
+      "position": [
+        86.04,
+        -422.84,
+        44.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band19_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 19",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 19",
+      "position": [
+        87.78,
+        -419.1,
+        43.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patella_band20_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tension band, wire point 20",
+      "name_ja": "膝蓋骨の締結の鋼線の位置 20",
+      "position": [
+        89.71,
+        -415.95,
+        42.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Tip of the olecranon",
+      "name_ja": "肘頭の先端",
+      "position": [
+        208.37,
+        241.19,
+        -22.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "trochlear_notch_L",
+      "bone": "ulna_L",
+      "name_en": "Deepest point of the trochlear notch",
+      "name_ja": "滑車切痕の底",
+      "position": [
+        207.51,
+        229.19,
+        -19.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_pin1_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, pin 1 entry",
+      "name_ja": "肘頭の締結のピン 1 の刺入点",
+      "position": [
+        205.34,
+        232.31,
+        -31.31
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.09
+      }
+    },
+    {
+      "id": "olecranon_pin1_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, pin 1 tip",
+      "name_ja": "肘頭の締結のピン 1 の先端",
+      "position": [
+        211.71,
+        193.54,
+        -7.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_pin2_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, pin 2 entry",
+      "name_ja": "肘頭の締結のピン 2 の刺入点",
+      "position": [
+        211.29,
+        232.65,
+        -31.52
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.09
+      }
+    },
+    {
+      "id": "olecranon_pin2_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, pin 2 tip",
+      "name_ja": "肘頭の締結のピン 2 の先端",
+      "position": [
+        217.66,
+        193.79,
+        -7.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band1_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 1",
+      "name_ja": "肘頭の締結の鋼線の位置 1",
+      "position": [
+        203.81,
+        233.15,
+        -31.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band2_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 2",
+      "name_ja": "肘頭の締結の鋼線の位置 2",
+      "position": [
+        205.36,
+        228.79,
+        -33.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band3_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 3",
+      "name_ja": "肘頭の締結の鋼線の位置 3",
+      "position": [
+        207.56,
+        224.18,
+        -34.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band4_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 4",
+      "name_ja": "肘頭の締結の鋼線の位置 4",
+      "position": [
+        209.44,
+        219.66,
+        -34.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band5_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 5",
+      "name_ja": "肘頭の締結の鋼線の位置 5",
+      "position": [
+        211.33,
+        215.22,
+        -33.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band6_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 6",
+      "name_ja": "肘頭の締結の鋼線の位置 6",
+      "position": [
+        213.67,
+        210.81,
+        -31.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band7_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 7",
+      "name_ja": "肘頭の締結の鋼線の位置 7",
+      "position": [
+        215.56,
+        206.37,
+        -28.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band8_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 8",
+      "name_ja": "肘頭の締結の鋼線の位置 8",
+      "position": [
+        217.45,
+        201.93,
+        -26.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band9_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 9",
+      "name_ja": "肘頭の締結の鋼線の位置 9",
+      "position": [
+        219.52,
+        197.66,
+        -23.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band10_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 10",
+      "name_ja": "肘頭の締結の鋼線の位置 10",
+      "position": [
+        220.83,
+        193.19,
+        -21.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band11_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 11",
+      "name_ja": "肘頭の締結の鋼線の位置 11",
+      "position": [
+        208.84,
+        193.19,
+        -21.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band12_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 12",
+      "name_ja": "肘頭の締結の鋼線の位置 12",
+      "position": [
+        208.96,
+        197.45,
+        -26.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band13_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 13",
+      "name_ja": "肘頭の締結の鋼線の位置 13",
+      "position": [
+        209.37,
+        201.93,
+        -28.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band14_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 14",
+      "name_ja": "肘頭の締結の鋼線の位置 14",
+      "position": [
+        209.78,
+        206.41,
+        -30.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band15_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 15",
+      "name_ja": "肘頭の締結の鋼線の位置 15",
+      "position": [
+        210.45,
+        210.94,
+        -32.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band16_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 16",
+      "name_ja": "肘頭の締結の鋼線の位置 16",
+      "position": [
+        210.86,
+        215.41,
+        -33.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band17_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 17",
+      "name_ja": "肘頭の締結の鋼線の位置 17",
+      "position": [
+        211.27,
+        219.89,
+        -34.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band18_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 18",
+      "name_ja": "肘頭の締結の鋼線の位置 18",
+      "position": [
+        211.79,
+        224.53,
+        -34.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band19_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 19",
+      "name_ja": "肘頭の締結の鋼線の位置 19",
+      "position": [
+        212.27,
+        229.21,
+        -33.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "olecranon_band20_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tension band, wire point 20",
+      "name_ja": "肘頭の締結の鋼線の位置 20",
+      "position": [
+        212.55,
+        233.49,
+        -32.05
       ],
       "method": "auto"
     },
