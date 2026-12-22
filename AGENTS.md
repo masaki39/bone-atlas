@@ -68,7 +68,7 @@ npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
 
-大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、前腕は `pipeline/arm.py`、上腕骨は `pipeline/humerus.py`、鎖骨は `pipeline/clavicle.py`、踵骨と前足部は `pipeline/foot.py` が作る。
+大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py`、膝・下腿は `pipeline/leg.py`、前腕は `pipeline/arm.py`、上腕骨は `pipeline/humerus.py`、鎖骨は `pipeline/clavicle.py`、肩甲骨は `pipeline/scapula.py`、踵骨と前足部は `pipeline/foot.py` が作る。
 
 スクリューの軌道は `pipeline/screws.py` が、軸が骨に収まるように探す (余裕は `meta.clearance`)。描画の太さもこの余裕に合わせて細くなる。
 

@@ -1,4 +1,4 @@
-import { clavicleShaftFracture, proximalHumerusFracture } from "../fracture";
+import { clavicleShaftFracture, proximalHumerusFracture, shoulderArthropathy } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -12,6 +12,11 @@ const broken: SceneSpec = { fractures: [proximalHumerusFracture("L", { varus: 25
 
 const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
 const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
+
+/** 関節窩の面に沿って見る (肩甲骨は体の正面より前外側を向く) */
+const JOINT: SceneSpec = { soft: none, heading: -28 };
+const JOINT_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberosity_L", "humeral_plate5_L"];
+const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5 })], overlays: ["acromiohumeralL"] };
 
 export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
@@ -126,6 +131,67 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "cuff-tear-arthropathy",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "腱板断裂性関節症 (左)",
+    name_en: "Cuff tear arthropathy (left)",
+    summary: "腱板が大きく断裂すると、骨頭を関節窩に押さえる力がなくなる。三角筋に引かれて上腕骨が上へ寄り、骨頭が肩峰の下面に近づく。",
+    points: ["腱板の広範囲の断裂、上腕骨の上方への移動、関節の変形がそろった状態をいう", "肩峰と骨頭の距離 (AHD) の下限は 6〜7 mm とされる。浜田分類では 6 mm 以上がグレード 1、5 mm 以下がグレード 2", "痛みに加えて、自分の力で腕を上げられなくなる (偽性麻痺) ことがある"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    view: "anterior",
+    measures: m("AHD-L"),
+    before: { ...JOINT, overlays: ["acromiohumeralL"] },
+    after: cuffTear,
+    beforeLabel: "変形なし",
+    afterLabel: "腱板断裂性関節症",
+    assumptions: ["骨頭が上へ寄る量 (4.5 mm) は図示のために決めた値", "AHD は骨頭と肩峰の下面の最短距離で、X 線の正面像で測る値とは少し違う", "腱板、軟骨のすり減り、骨頭のつぶれ、肩峰の下面のへこみは描いていない"],
+    en: {
+      name: "Cuff tear arthropathy (left)",
+      summary: "With a massive rotator cuff tear, nothing holds the head against the glenoid. The deltoid pulls the humerus up and the head comes close to the underside of the acromion.",
+      points: ["The condition combines a massive cuff tear, upward migration of the humerus and arthritis of the joint", "The lower limit of the normal acromiohumeral distance (AHD) is given as 6–7 mm. In the Hamada classification, 6 mm or more is grade 1 and 5 mm or less is grade 2", "Besides pain, the patient may be unable to raise the arm (pseudoparalysis)"],
+      beforeLabel: "No deformity",
+      afterLabel: "Cuff tear arthropathy",
+      assumptions: ["The upward migration of the head (4.5 mm) is chosen for illustration", "The AHD is the shortest distance from the head to the underside of the acromion, which differs slightly from the value measured on an AP radiograph", "The rotator cuff, cartilage loss, collapse of the head and erosion of the acromion are not drawn"],
+    },
+  },
+  {
+    id: "reverse-shoulder-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "shoulder",
+    name_ja: "反転型人工肩関節全置換術 (左)",
+    name_en: "Reverse total shoulder arthroplasty (left)",
+    summary: "関節窩に球 (グレノスフィア) を、上腕骨に受け皿を付けて、球と受け皿の関係をもとの肩と逆にする。回転の中心が内側へ移り、上腕骨が下がって、腱板がなくても三角筋で腕を上げやすくなる。",
+    points: ["回転の中心が内側へ移ると、三角筋のてこの腕が長くなる。上腕骨が下がることで三角筋の張りも戻る", "受け皿が肩甲骨の頸部の下側に当たって削れること (スカプラノッチング) がある。頸体角 155° の機種で 16.8%、135° の機種で 2.8% という報告がある", "初回手術 363 例の合併症は 12.6%。不安定性 (3.3%)、上腕骨側と関節窩側のゆるみや骨折、感染 (2.2%) など"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: cuffTear,
+    after: { ...JOINT, fractures: [shoulderArthropathy("L", { cut: true, reduced: true })], showResected: false, overlays: ["shoulderCenterL"], ghost: ["scapula_L", "humerus_L"], implants: [{ kind: "glenoidBaseplate", side: "L" }, { kind: "glenosphere", side: "L" }, { kind: "reverseStem", side: "L" }] },
+    steps: (_, after) => {
+      const cut: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5, cut: true })] };
+      const open: SceneSpec = { ...cut, fractures: [shoulderArthropathy("L", { rise: 4.5, cut: true, aside: 24 })], showResected: false, ghost: ["scapula_L"] };
+      return [cut, { ...open, implants: [{ kind: "glenoidBaseplate", side: "L" }] }, { ...open, implants: after.implants!.slice(0, 2) }];
+    },
+    stepLabels: ["上腕骨頭を切除する", "関節窩にベースプレートを付け、スクリューで留める", "ベースプレートに球を付ける", "上腕骨にステムと受け皿を入れ、球に合わせる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "球の直径 36 mm、上腕骨側の頸体角 145°、ベースプレートとステムの形・大きさ・位置は、このモデルの骨に合わせて決めた値", "途中の段階で上腕骨を外側へよける量 (関節窩が見えるように決めた値)", "関節窩を削る操作と、腱板・三角筋は描いていない"],
+    en: {
+      name: "Reverse total shoulder arthroplasty (left)",
+      summary: "A sphere (glenosphere) is fixed to the glenoid and a socket to the humerus, reversing the normal arrangement. The center of rotation moves medially and the humerus is lowered, so the deltoid can raise the arm without the rotator cuff.",
+      points: ["Moving the center of rotation medially lengthens the lever arm of the deltoid. Lowering the humerus restores its tension", "The socket may strike and erode the lower scapular neck (scapular notching). One review reports it in 16.8% with a 155° neck–shaft angle and 2.8% with 135°", "Complications occurred in 12.6% of 363 primary operations, including instability (3.3%), loosening or fracture on either side, and infection (2.2%)"],
+      steps: ["Resect the humeral head", "Fix the baseplate to the glenoid with screws", "Attach the sphere to the baseplate", "Insert the stem and socket into the humerus and bring it onto the sphere"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The 36 mm sphere, the 145° humeral neck–shaft angle, and the shape, size and position of the baseplate and stem are chosen to fit this model", "The distance the humerus is held aside in the middle steps, chosen to show the glenoid", "Reaming of the glenoid, the rotator cuff and the deltoid are not drawn"],
     },
   },
 ];

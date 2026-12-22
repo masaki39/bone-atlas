@@ -274,6 +274,9 @@ export type ImplantSpec =
   | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)
   | { kind: "scaphoidScrew"; side: Side; diameter?: number } // 舟状骨骨折の、骨に埋まる頭のないスクリュー
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
+  | { kind: "glenoidBaseplate"; side: Side } // 反転型人工肩関節: 関節窩のベースプレートとスクリュー
+  | { kind: "glenosphere"; side: Side } // 反転型人工肩関節: 関節窩側の球
+  | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
   | { kind: "humeralHeadScrews"; side: Side } // その骨頭へのロッキングスクリュー (6 本)
   | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー
@@ -293,7 +296,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "shoulderCenterL";
 
 export interface SceneSpec {
   pose?: Pose;
@@ -311,6 +314,8 @@ export interface SceneSpec {
   ghost?: string[];
   /** 見せる部分の正面が、体の正面から患者の左へ向く角度 (度。足など)。前後左右の視点をこの分だけ回す */
   heading?: number;
+  /** 上から見るとき、つま先 (前) を画面の上にする */
+  toesUp?: boolean;
   /** 切除した骨を半透明の赤で残す (既定 true) */
   showResected?: boolean;
 }

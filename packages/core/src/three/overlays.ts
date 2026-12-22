@@ -1,7 +1,7 @@
-import { atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
-import { add, length, midpoint, normalize, scale, sub } from "../vec";
+import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
 import type { AtlasViewer } from "./viewer";
 
 export const COLORS = {
@@ -207,6 +207,32 @@ export function addBoehlerOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["boehler-ant", "boehler-tub"]) viewer.removeOverlay(id);
     viewer.removeLabel("BA");
+  };
+}
+
+/** 肩峰骨頭間距離: 肩峰の下面から骨頭の面までの線。 */
+export function addAcromiohumeralOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const ends = (g: PointLookup): [Vec3, Vec3] => {
+    const [a, c] = [g(`acromion_inferior_${side}`), g(`humeral_head_center_${side}`)];
+    return [a, add(a, scale(normalize(sub(c, a)), acromiohumeralDistance(g, side)))];
+  };
+  viewer.addOverlay("ahd", ends, { color: 0xffa940 });
+  viewer.addLabel("ahd", (g) => add(ends(g)[0], [side === "L" ? 34 : -34, 12, 0]), (g) => `AHD ${acromiohumeralDistance(g, side).toFixed(0)} mm`, undefined, (g) => ends(g)[0]);
+  return () => {
+    viewer.removeOverlay("ahd");
+    viewer.removeLabel("ahd");
+  };
+}
+
+/** 肩の回転中心の移動: もとの骨頭の中心から、グレノスフィアの中心へ。 */
+export function addShoulderCenterOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const [from, to] = [`shoulder_center_${side}`, `glenosphere_center_${side}`];
+  viewer.addOverlay("shoulder-center", (g) => [g(from), g(to)], { color: 0x40c4ff });
+  const shift = (g: PointLookup) => distance(g(from), g(to)).toFixed(0);
+  viewer.addLabel("shoulder-center", (g) => add(g(from), [side === "L" ? 40 : -40, 22, 0]), (g) => (viewer.locale === "ja" ? `回転中心 ${shift(g)} mm 内側へ` : `Center of rotation ${shift(g)} mm medial`), undefined, (g) => g(from));
+  return () => {
+    viewer.removeOverlay("shoulder-center");
+    viewer.removeLabel("shoulder-center");
   };
 }
 

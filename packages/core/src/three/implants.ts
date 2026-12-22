@@ -9,7 +9,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE } from "../deform";
-import { limbAxes } from "../fracture";
+import { limbAxes, RSA, RSA_OPENING } from "../fracture";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
@@ -271,6 +271,9 @@ export class Implants {
       case "calcanealFacetScrews":
       case "scaphoidScrew":
       case "claviclePlate":
+      case "glenoidBaseplate":
+      case "glenosphere":
+      case "reverseStem":
       case "humeralPlate":
       case "humeralHeadScrews":
       case "volarPlate":
@@ -399,6 +402,12 @@ export class Implants {
         return this.addHeadlessScrew(ctx, `scaphoid_${spec.side}`, "scaphoid_screw", spec.side, spec.diameter ?? 3);
       case "claviclePlate":
         return this.addContouredPlate(ctx, { bone: `clavicle_${spec.side}`, prefix: "clavicle_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.75, name: "clavicle-plate", lift: 0.8 }, () => ({ half: 4.5 }));
+      case "glenoidBaseplate":
+        return this.addBaseplate(ctx, spec.side);
+      case "glenosphere":
+        return this.addGlenosphere(ctx, spec.side);
+      case "reverseStem":
+        return this.addReverseStem(ctx, spec.side);
       case "humeralPlate":
         return this.addHumeralPlate(ctx, spec.side);
       case "humeralHeadScrews":
@@ -960,6 +969,78 @@ export class Implants {
     g.name = `hip-head-${side}`;
     g.userData.axis = dir;
     this.attach(ctx, `femur_${side}`, f.at, g);
+  }
+
+  /** 関節窩のベースプレート: 円盤と中央の支柱、上下のスクリュー。 */
+  private addBaseplate(ctx: SceneContext, side: Side): void {
+    const id = (x: string) => `${x}_${side}`;
+    if (!ctx.atlas.landmarks.has(id("glenosphere_center"))) return;
+    const p = (x: string) => v3(ctx.local(id(x)));
+    const [c, peg] = [p("glenosphere_center"), p("glenosphere_peg_tip")];
+    const n = c.clone().sub(peg).normalize();
+    const g = new THREE.Group();
+    g.add(cylinderBetween(c.clone().addScaledVector(n, -1.5), c.clone().addScaledVector(n, 1.5), 13, this.materials.plate));
+    g.add(cylinderBetween(c, peg, 4, this.materials.plate, 3.2));
+    for (const s of ["superior", "inferior"]) {
+      const [head, tip] = [p(`baseplate_screw_${s}`), p(`baseplate_screw_${s}_tip`)];
+      const out = head.clone().sub(tip).normalize();
+      g.add(cylinderBetween(head.clone().addScaledVector(out, 1), tip, 2.2, this.materials.ti));
+      g.add(cylinderBetween(head.clone().addScaledVector(out, 0.8), head.clone().addScaledVector(out, 2.6), 3.4, this.materials.ti));
+    }
+    g.name = `glenoid-baseplate-${side}`;
+    g.userData.axis = n;
+    this.attach(ctx, `scapula_${side}`, ctx.local(id("glenosphere_center")), g);
+  }
+
+  /** 関節窩に付ける半球。中心は関節窩の面の上 (回転の中心が内側へ移る)。 */
+  private addGlenosphere(ctx: SceneContext, side: Side): void {
+    const id = `glenosphere_center_${side}`;
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const c = v3(ctx.local(id));
+    const n = c.clone().sub(v3(ctx.local(`glenosphere_peg_tip_${side}`))).normalize();
+    const half = Math.PI / 2;
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(RSA.radius, 48, 24, 0, Math.PI * 2, 0, half), this.materials.rod));
+    g.add(new THREE.Mesh(new THREE.CircleGeometry(RSA.radius, 48).rotateX(half), this.materials.plate));
+    for (const m of g.children) {
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+      m.position.copy(c);
+    }
+    g.name = `glenosphere-${side}`;
+    g.userData.axis = n;
+    this.attach(ctx, `scapula_${side}`, ctx.local(id), g);
+  }
+
+  /** 上腕骨のステムと、球を受けるポリエチレンの受け皿。上腕骨の座標系で作る。 */
+  private addReverseStem(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a = 0) => v3(f.origin).addScaledVector(v3(f.left), l).addScaledVector(v3(f.up), u).addScaledVector(v3(f.ant), a);
+    const prox = v3(ctx.atlas.landmark(`humeral_shaft_prox_${side}`).position).sub(v3(f.origin));
+    const axis = prox.dot(v3(f.left));
+    const tray = at(...RSA.tray);
+    const open = at(...RSA_OPENING).sub(v3(f.origin));
+    const g = new THREE.Group();
+    g.add(cylinderBetween(at(axis, -36), at(axis, -112), 6.5, this.materials.plate, 4.2));
+    for (const [u, r] of [[-36, 6.5], [-112, 4.2]] as const) {
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), this.materials.plate);
+      cap.position.copy(at(axis, u));
+      g.add(cap);
+    }
+    g.add(cylinderBetween(tray, at(axis, -36), 13, this.materials.plate, 6.5));
+    g.add(cylinderBetween(tray.clone().addScaledVector(open, -2), tray.clone().addScaledVector(open, 1.5), 17, this.materials.plate));
+    // 受け皿: 球の中心を原点、開口を +y とする回転体
+    const [R, edge] = [RSA.radius + 0.2, (57 * Math.PI) / 180];
+    const floor = -(RSA.radius + RSA.thickness) + 1.5;
+    const arc = Array.from({ length: 25 }, (_, i) => edge * (1 - i / 24)).map((t) => new THREE.Vector2(R * Math.sin(t), -R * Math.cos(t)));
+    const profile = [new THREE.Vector2(0, floor), new THREE.Vector2(17, floor), new THREE.Vector2(17, -R * Math.cos(edge)), ...arc];
+    const cup = new THREE.Mesh(toCreasedNormals(new THREE.LatheGeometry(profile, 64), Math.PI / 5), this.materials.polyethylene);
+    cup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), open);
+    cup.position.copy(tray).addScaledVector(open, RSA.radius + RSA.thickness);
+    g.add(cup);
+    g.name = `reverse-stem-${side}`;
+    g.userData.axis = v3(f.up);
+    this.attach(ctx, `humerus_${side}`, ctx.local(`humeral_shaft_dist_${side}`), g);
   }
 
   /** 臼蓋カップ (金属の殻) とライナー (ポリエチレン)。中心はもとの骨頭の中心。大きさはこのモデルの臼蓋に合わせた推定。 */

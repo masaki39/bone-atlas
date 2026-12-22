@@ -302,6 +302,27 @@ export function proximalHumerusFracture(side: Side, m: { varus?: number; tuberos
   };
 }
 
+/**
+ * 反転型人工肩関節の寸法 (上腕骨の座標系、mm。すべて推定)。radius: 球の半径 (pipeline/scapula.py の GLENOSPHERE と同じ)、
+ * neckShaft: 頸体角、tray: 受け皿の底の中心、thickness: 受け皿の底の厚さ、center: 球の中心 (`glenosphere_center`)
+ */
+export const RSA = { radius: 18, neckShaft: 145, tray: [-1, -7, 0] as Local, thickness: 6, center: [-22.5, -4, 0.5] as Local };
+/** 受け皿の開口の向き (内側上方) */
+export const RSA_OPENING: Local = [-Math.sin(((180 - RSA.neckShaft) * Math.PI) / 180), Math.cos(((180 - RSA.neckShaft) * Math.PI) / 180), 0];
+/** 受け皿の下で骨頭を切る面と、残す大結節の内側の面 */
+const RSA_CUT: CutPlane[] = [{ n: RSA_OPENING, k: RSA_OPENING[0] * RSA.tray[0] + RSA_OPENING[1] * RSA.tray[1] }, { n: [-1, 0, 0], k: -14 }];
+
+/**
+ * 腱板断裂性関節症と反転型人工肩関節での上腕骨。rise: 骨頭が上へ寄る量 (mm)、cut: 骨頭を切除する、
+ * reduced: 受け皿を球に合わせた位置へ動かす (rise は使わない)、aside: 関節窩を見せるために外側下方へよける量 (mm)。
+ */
+export function shoulderArthropathy(side: Side, m: { rise?: number; cut?: boolean; reduced?: boolean; aside?: number } = {}): FractureSpec {
+  const shift = m.reduced
+    ? (RSA.center.map((c, i) => c - RSA.tray[i] - RSA_OPENING[i] * (RSA.radius + RSA.thickness)) as Local)
+    : ([-0.2 * (m.rise ?? 0) + (m.aside ?? 0) * 0.9, (m.rise ?? 0) - (m.aside ?? 0) * 0.45, 0] as Local);
+  return { bone: `humerus_${side}`, osteotomy: true, fragments: [...(m.cut ? [{ planes: RSA_CUT, removed: true, shift }] : []), { planes: [], shift }] };
+}
+
 // ------------------------------------------------------------ 橈骨遠位部
 
 /** 関節面の 2〜2.5 cm 近位の横骨折。背側がすこし近位 */

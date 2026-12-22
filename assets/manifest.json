@@ -3842,6 +3842,138 @@
       "method": "auto"
     },
     {
+      "id": "glenoid_center_R",
+      "bone": "scapula_R",
+      "name_en": "Center of glenoid",
+      "name_ja": "関節窩の中央",
+      "position": [
+        -142.99,
+        497.82,
+        -12.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_superior_R",
+      "bone": "scapula_R",
+      "name_en": "Superior rim of glenoid",
+      "name_ja": "関節窩の上縁",
+      "position": [
+        -140.87,
+        514.67,
+        -10.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_inferior_R",
+      "bone": "scapula_R",
+      "name_en": "Inferior rim of glenoid",
+      "name_ja": "関節窩の下縁",
+      "position": [
+        -147.49,
+        484.21,
+        -7.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acromion_inferior_R",
+      "bone": "scapula_R",
+      "name_en": "Underside of acromion (closest to the humeral head)",
+      "name_ja": "肩峰の下面 (骨頭にいちばん近い点)",
+      "position": [
+        -156.22,
+        529.93,
+        -10.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "shoulder_center_R",
+      "bone": "scapula_R",
+      "name_en": "Center of rotation of the shoulder (native)",
+      "name_ja": "肩関節の回転中心 (もとの骨頭の中心)",
+      "position": [
+        -163.21,
+        503.49,
+        -2.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenosphere_center_R",
+      "bone": "scapula_R",
+      "name_en": "Center of glenosphere",
+      "name_ja": "グレノスフィアの中心",
+      "position": [
+        -143.05,
+        497.57,
+        -12.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenosphere_peg_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Tip of the baseplate peg",
+      "name_ja": "ベースプレートの中央の支柱の先端",
+      "position": [
+        -130.29,
+        493.54,
+        -19.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_superior_R",
+      "bone": "scapula_R",
+      "name_en": "Baseplate screw, superior",
+      "name_ja": "ベースプレートのスクリュー (上)",
+      "position": [
+        -141.15,
+        505.27,
+        -13.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_superior_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Baseplate screw tip, superior",
+      "name_ja": "ベースプレートのスクリューの先端 (上)",
+      "position": [
+        -114.66,
+        504.96,
+        -27.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_inferior_R",
+      "bone": "scapula_R",
+      "name_en": "Baseplate screw, inferior",
+      "name_ja": "ベースプレートのスクリュー (下)",
+      "position": [
+        -144.95,
+        489.86,
+        -11.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_inferior_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Baseplate screw tip, inferior",
+      "name_ja": "ベースプレートのスクリューの先端 (下)",
+      "position": [
+        -129.18,
+        479.31,
+        -19.85
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -6424,6 +6556,138 @@
         107.65,
         529.97,
         -9.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_center_L",
+      "bone": "scapula_L",
+      "name_en": "Center of glenoid",
+      "name_ja": "関節窩の中央",
+      "position": [
+        142.86,
+        497.8,
+        -12.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_superior_L",
+      "bone": "scapula_L",
+      "name_en": "Superior rim of glenoid",
+      "name_ja": "関節窩の上縁",
+      "position": [
+        140.77,
+        514.63,
+        -11.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_inferior_L",
+      "bone": "scapula_L",
+      "name_en": "Inferior rim of glenoid",
+      "name_ja": "関節窩の下縁",
+      "position": [
+        146.98,
+        484.25,
+        -7.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acromion_inferior_L",
+      "bone": "scapula_L",
+      "name_en": "Underside of acromion (closest to the humeral head)",
+      "name_ja": "肩峰の下面 (骨頭にいちばん近い点)",
+      "position": [
+        156.15,
+        529.94,
+        -10.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "shoulder_center_L",
+      "bone": "scapula_L",
+      "name_en": "Center of rotation of the shoulder (native)",
+      "name_ja": "肩関節の回転中心 (もとの骨頭の中心)",
+      "position": [
+        162.58,
+        503.37,
+        -3.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenosphere_center_L",
+      "bone": "scapula_L",
+      "name_en": "Center of glenosphere",
+      "name_ja": "グレノスフィアの中心",
+      "position": [
+        142.9,
+        497.61,
+        -12.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenosphere_peg_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Tip of the baseplate peg",
+      "name_ja": "ベースプレートの中央の支柱の先端",
+      "position": [
+        130.14,
+        493.56,
+        -19.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_superior_L",
+      "bone": "scapula_L",
+      "name_en": "Baseplate screw, superior",
+      "name_ja": "ベースプレートのスクリュー (上)",
+      "position": [
+        140.99,
+        505.31,
+        -13.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_superior_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Baseplate screw tip, superior",
+      "name_ja": "ベースプレートのスクリューの先端 (上)",
+      "position": [
+        114.48,
+        504.96,
+        -27.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_inferior_L",
+      "bone": "scapula_L",
+      "name_en": "Baseplate screw, inferior",
+      "name_ja": "ベースプレートのスクリュー (下)",
+      "position": [
+        144.81,
+        489.91,
+        -11.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "baseplate_screw_inferior_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Baseplate screw tip, inferior",
+      "name_ja": "ベースプレートのスクリューの先端 (下)",
+      "position": [
+        128.86,
+        479.2,
+        -20.02
       ],
       "method": "auto"
     },

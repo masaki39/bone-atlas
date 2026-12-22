@@ -385,6 +385,12 @@ export function boehlerAngle(get: PointLookup, side: Side): number {
   return (fall(facet, ant) + fall(facet, tub)) * (180 / Math.PI);
 }
 
+/** 肩峰と上腕骨頭の間の距離: 肩峰の下面から骨頭の面まで (mm)。 */
+export function acromiohumeralDistance(get: PointLookup, side: Side): number {
+  const c = get(`humeral_head_center_${side}`);
+  return distance(get(`acromion_inferior_${side}`), c) - distance(get(`humeral_head_apex_${side}`), c);
+}
+
 /** 足を上から見た (足底に平行な面での) 角度。hva: 第 1 中足骨と母趾の基節骨、ima: 第 1・第 2 中足骨の軸 (度)。 */
 export function halluxAngles(get: PointLookup, side: Side): { hva: number; ima: number } {
   const p = (id: string) => get(`${id}_${side}`);
@@ -482,6 +488,11 @@ export const MEASURES: MeasureDef[] = [
     id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral centre–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
     requires: [...HIPS, `acetabular_edge_${side}`],
     compute: (g) => lateralCenterEdge(g, side), normal: "25–40°", source: "Zhang D, et al. BMC Musculoskelet Disord 2020",
+  })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `AHD-${side}`, abbr: "AHD", name_ja: `肩峰骨頭間距離 (${legSide(side).ja})`, name_en: `Acromiohumeral distance (${legSide(side).en})`, unit: "mm",
+    requires: [`humeral_head_center_${side}`, `humeral_head_apex_${side}`, `acromion_inferior_${side}`],
+    compute: (g) => acromiohumeralDistance(g, side), normal: "≥ 6 mm", source: "Brolin TJ et al. Clin Orthop Relat Res 2017",
   })),
   ...(["L", "R"] as const).map((side): MeasureDef => ({
     id: `HNSA-${side}`, abbr: "Neck–shaft angle (humerus)", abbr_ja: "上腕骨の頸体角", name_ja: `上腕骨頸体角 (${legSide(side).ja})`, name_en: `Humeral neck–shaft angle (${legSide(side).en})`, unit: "°",

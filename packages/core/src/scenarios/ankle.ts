@@ -19,7 +19,7 @@ const OTHER_FOOT = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const heelBroken: SceneSpec = { ...HEEL, fractures: [calcanealFracture("L", { depression: 5, tilt: 12, lateral: 4, rise: 1, varus: 5 })] };
 
 /** 前足部を上から見る */
-const TOES: SceneSpec = { soft: none, heading: 32, overlays: ["halluxL"] };
+const TOES: SceneSpec = { soft: none, heading: 32, toesUp: true, overlays: ["halluxL"] };
 const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L", "metatarsal1_head_L"];
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
