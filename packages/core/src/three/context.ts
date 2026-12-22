@@ -53,7 +53,8 @@ export const MATERIALS = {
   disc: () => new THREE.MeshStandardMaterial({ color: 0x8fc1e0, roughness: 0.55, transparent: true, opacity: 0.85 }),
   discDegenerated: () => new THREE.MeshStandardMaterial({ color: 0x5f7f93, roughness: 0.8, transparent: true, opacity: 0.9 }),
   cord: () => new THREE.MeshStandardMaterial({ color: 0xf5d36b, roughness: 0.6 }),
-  dura: () => new THREE.MeshStandardMaterial({ color: 0x9cc9ff, roughness: 0.4, transparent: true, opacity: 0.28, depthWrite: false }),
+  // 奥の面だけを描く (手前に重ねると、中の脊髄の色がくすむ)
+  dura: () => new THREE.MeshStandardMaterial({ color: 0x9cc9ff, roughness: 0.4, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.BackSide }),
   hernia: () => new THREE.MeshStandardMaterial({ color: 0xe0716f, roughness: 0.5 }),
   tumor: () => new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
   abscess: () => new THREE.MeshStandardMaterial({ color: 0xb9c24a, roughness: 0.6, transparent: true, opacity: 0.9 }),
@@ -252,7 +253,7 @@ export function buildTube(points: THREE.Vector3[], radii: number[], radial = 14,
       const b = i * radial + ((j + 1) % radial);
       const c = (i + 1) * radial + j;
       const d = (i + 1) * radial + ((j + 1) % radial);
-      idx.push(a, c, b, b, c, d);
+      idx.push(a, b, c, b, d, c);
     }
   }
   // 両端のふた
@@ -261,8 +262,8 @@ export function buildTube(points: THREE.Vector3[], radii: number[], radial = 14,
   const p1 = curve.getPointAt(1);
   pos.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
   for (let j = 0; j < radial; j++) {
-    idx.push(capStart, j, (j + 1) % radial);
-    idx.push(capStart + 1, n * radial + ((j + 1) % radial), n * radial + j);
+    idx.push(capStart, (j + 1) % radial, j);
+    idx.push(capStart + 1, n * radial + j, n * radial + ((j + 1) % radial));
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
