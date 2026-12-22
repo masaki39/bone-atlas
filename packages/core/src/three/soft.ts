@@ -9,12 +9,18 @@ const RING = 28;
 
 /**
  * 硬膜管の半径 (mm)。level は椎骨 ID か "top" (延髄側) / "bottom" (仙骨側)、squeeze は圧迫後に残る径の割合。
- * 腰椎は脊柱管の前後壁から 1 mm ほど離して、正常では脊柱管が開いて見えるようにする。
+ * 頸椎・腰椎は脊柱管の壁から 0.5 mm 以上離して、正常では脊柱管が開いて見えるようにする
+ * (頸椎は C4/5 の椎弓上縁が中心線から 4.8 mm しかない)。
  */
 export function duraRadius(level: string, squeeze = 1): number {
   const region = regionOf(level === "top" ? "C1" : level === "bottom" ? "sacrum" : level);
-  const base = region === "lumbar" || level === "bottom" ? 5.5 : region === "thoracic" ? 6.2 : 7.2;
+  const base = region === "lumbar" || level === "bottom" ? 5.5 : region === "thoracic" ? 6.2 : 4.2;
   return base * Math.max(0.45, squeeze);
+}
+
+/** 脊髄の半径 (mm、圧迫前)。頸髄は前後径 7 mm ほどで、硬膜管 (4.2 mm) の中に収まる。 */
+export function cordRadius(level: string): number {
+  return level === "top" || level.startsWith("C") ? 3.6 : 4;
 }
 /** 黄色靱帯の、上下の椎弓のあいだの行数 */
 const FLAVUM_SPAN = 6;
@@ -165,7 +171,7 @@ export class SoftTissue {
     const endIdx = levels.indexOf("L1") >= 0 ? levels.indexOf("L1") + 1 : levels.length - 1;
     const cordPts = pts.slice(0, endIdx + 1);
     const cordR = levels.slice(0, endIdx + 1).map((lv, i) => {
-      const base = lv === "top" || lv.startsWith("C") ? 5 : 4;
+      const base = cordRadius(lv);
       const taper = i === endIdx ? 0.6 : i === endIdx - 1 ? 2.8 : base;
       return taper * squeeze(lv);
     });
