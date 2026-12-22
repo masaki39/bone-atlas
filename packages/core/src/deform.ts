@@ -11,6 +11,15 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 // ------------------------------------------------------------ 変形
 
+/** burst の骨片の幅: 突出が最大のままの範囲と、0 になる所 (椎体の半幅に対する割合)。推定 */
+const FRAGMENT = { full: 0.3, edge: 0.55 };
+
+/** 変形を当てる前に面を細かく割っておく範囲 (椎体) と、辺の長さの上限 (mm)。wedge / crush は一様な縮みなので要らない */
+export function morphRefinement(spec: MorphSpec, f: VertebraFrame): { inside: (p: Vec3) => boolean; maxEdge: number } | null {
+  if (spec.kind === "wedge" || spec.kind === "crush") return null;
+  return { inside: (p) => toLocal(f, p)[2] > f.aPost - 4, maxEdge: 2.5 };
+}
+
 /** 変形後の点 (atlas 座標)。 */
 export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
   const [l, u, a] = toLocal(f, p);
@@ -52,13 +61,16 @@ export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
     }
     case "crush":
     case "burst": {
-      const s = inBody ? 1 - spec.amount : 1 - spec.amount * 0.5;
+      // 椎弓側は半分だけ下がる。椎弓根の付け根で段にならないように、なだらかにつなぐ
+      const s = 1 - spec.amount * (0.5 + 0.5 * clamp01((a - f.aPost + 8) / 7));
       nu = f.uInf + (u - f.uInf) * s;
-      if (spec.kind === "burst" && inBody) {
+      // 後壁は正中で凹んでいるので、骨片の範囲では正中の後壁より少し後ろまで含める
+      if (spec.kind === "burst" && a > f.aPost - 4) {
         // 椎体は横に広がり、後壁の骨片が脊柱管へ突出する
-        nl = l * (1 + 0.12 * spec.amount);
+        nl = l * (1 + 0.12 * spec.amount * clamp01((a - f.aPost + 4) / 3));
         const back = clamp01(1 - (a - f.aPost) / 9);
-        const lat = clamp01(1 - Math.abs(l) / (f.halfWidth * 0.55));
+        const x = clamp01((FRAGMENT.edge - Math.abs(l) / f.halfWidth) / (FRAGMENT.edge - FRAGMENT.full));
+        const lat = x * x * (3 - 2 * x);
         const vert = Math.exp(-(((u - (uMid + 0.15 * h)) / (0.3 * h)) ** 2));
         na = a - (spec.retropulsion ?? 4) * back * lat * vert;
       }

@@ -9,7 +9,8 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { fromLocal, isVertebra, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
-import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
+import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
+import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
 import type { CutSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
@@ -839,8 +840,28 @@ export class AtlasViewer {
     }
   }
 
+  private readonly refined = new Set<string>();
+
+  /** 面が粗いと変形の形が出ないので、はじめて変形するときに細かく割っておく (形は変わらない)。 */
+  private refineBone(id: string, m: MorphSpec): void {
+    const mesh = this.bones.get(id);
+    const f = this.boneFrame(id);
+    const area = f ? morphRefinement(m, f) : null;
+    if (!mesh?.geometry.index || !area || this.refined.has(id)) return;
+    this.refined.add(id);
+    const { positions, index } = refineMesh({ positions: this.restPositions.get(id)!, index: mesh.geometry.index.array }, area.inside, area.maxEdge);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    g.setIndex(new THREE.BufferAttribute(index, 1));
+    g.computeVertexNormals();
+    mesh.geometry.dispose();
+    mesh.geometry = g;
+    this.restPositions.set(id, positions.slice());
+  }
+
   /** 変形を頂点に当てる。 */
   private updateMorphGeometry(): void {
+    for (const [id, m] of this.morphs) this.refineBone(id, m);
     for (const [id, rest] of this.restPositions) {
       const mesh = this.bones.get(id);
       if (!mesh) continue;
@@ -987,9 +1008,11 @@ export class AtlasViewer {
     if (!this.sectionCaps.active) return;
     const bones = [...this.pieces.values()].flat().filter((m) => m.visible && m.userData.piece !== "removed");
     const solid = this.soft?.solidSectionMeshes ?? [];
+    const under = this.soft?.underSectionMeshes ?? [];
     this.sectionCaps.update(
-      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...solid, ...(this.implants?.sectionMeshes ?? [])],
+      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...solid, ...under, ...(this.implants?.sectionMeshes ?? [])],
       new Set(solid),
+      new Set(under),
     );
   }
 

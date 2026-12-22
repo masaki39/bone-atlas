@@ -84,6 +84,14 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     "Herniation",
     [ROOT_ASSUMPTION_EN],
   ),
+  "lumbar-canal-stenosis-axial": t(
+    "Lumbar spinal canal stenosis (axial, L4/5)",
+    "Axial section at L4/5. The thickened ligamentum flavum bulges in from behind and both sides, flattens the dural sac and compresses the L5 roots in the lateral recesses.",
+    ["The ligamentum flavum also covers the front of the facet joints, so thickening narrows the lateral recess", "Central stenosis compresses the cauda equina and tends to cause claudication; lateral recess stenosis tends to cause one-sided root symptoms", "On axial images look at the shape of the dural sac and whether CSF remains around the roots"],
+    "Normal",
+    "Stenosis",
+    [ROOT_ASSUMPTION_EN],
+  ),
   "lumbar-canal-stenosis": t(
     "Lumbar spinal canal stenosis (L3/4 and L4/5)",
     "Disc bulging, ligamentum flavum hypertrophy and facet hypertrophy narrow the dural sac from three sides.",
@@ -164,6 +172,14 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Genant semi-quantitative grading: 20–25% mild, 25–40% moderate, > 40% severe", "Biconcave fractures are graded by the middle height"],
     "Normal",
     "Fractures",
+  ),
+  "burst-fracture-axial": t(
+    "Burst fracture L1 (axial)",
+    "Axial section through L1. A fragment of the posterior wall is driven into the canal and presses on the dural sac from the front; the body also spreads sideways.",
+    ["Axial CT tells it from a compression fracture, whose posterior wall is intact", "At this level the dural sac holds the conus medullaris and cauda equina", "The size of the fragment does not always match the neurological deficit"],
+    "Normal",
+    "Burst fracture",
+    ["The width and height of the fragment and the sideways spread of the body are chosen for illustration"],
   ),
   "burst-fracture": t(
     "Burst fracture (L1)",

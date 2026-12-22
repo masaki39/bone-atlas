@@ -810,6 +810,11 @@ export class SoftTissue {
     return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia|flavum|oyl|epidural-abscess)-?/.test(o.name));
   }
 
+  /** 水平断で、ほかの切り口の下に張るもの (硬膜管)。 */
+  get underSectionMeshes(): THREE.Mesh[] {
+    return this.cord?.dura ? [this.cord.dura] : [];
+  }
+
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
