@@ -5297,6 +5297,228 @@
       "method": "auto"
     },
     {
+      "id": "aitfl_upper1_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 1",
+      "name_ja": "前下脛腓靱帯の上縁 1",
+      "position": [
+        -92.43,
+        -801.87,
+        7.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper2_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 2",
+      "name_ja": "前下脛腓靱帯の上縁 2",
+      "position": [
+        -94.55,
+        -804.09,
+        6.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper3_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 3",
+      "name_ja": "前下脛腓靱帯の上縁 3",
+      "position": [
+        -95.37,
+        -805.79,
+        4.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper4_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 4",
+      "name_ja": "前下脛腓靱帯の上縁 4",
+      "position": [
+        -95.94,
+        -807.31,
+        1.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper5_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 5",
+      "name_ja": "前下脛腓靱帯の上縁 5",
+      "position": [
+        -96.43,
+        -808.78,
+        -1.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper6_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 6",
+      "name_ja": "前下脛腓靱帯の上縁 6",
+      "position": [
+        -96.92,
+        -810.25,
+        -4.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper7_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 7",
+      "name_ja": "前下脛腓靱帯の上縁 7",
+      "position": [
+        -95.92,
+        -810.12,
+        -7.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper8_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 8",
+      "name_ja": "前下脛腓靱帯の上縁 8",
+      "position": [
+        -93.39,
+        -808.35,
+        -8.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower1_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 1",
+      "name_ja": "前下脛腓靱帯の下縁 1",
+      "position": [
+        -92.45,
+        -808.35,
+        3.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower2_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 2",
+      "name_ja": "前下脛腓靱帯の下縁 2",
+      "position": [
+        -93.5,
+        -809.64,
+        1.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower3_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 3",
+      "name_ja": "前下脛腓靱帯の下縁 3",
+      "position": [
+        -94.54,
+        -810.92,
+        0.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower4_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 4",
+      "name_ja": "前下脛腓靱帯の下縁 4",
+      "position": [
+        -95.59,
+        -812.2,
+        -0.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower5_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 5",
+      "name_ja": "前下脛腓靱帯の下縁 5",
+      "position": [
+        -96.63,
+        -813.49,
+        -1.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower6_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 6",
+      "name_ja": "前下脛腓靱帯の下縁 6",
+      "position": [
+        -97.68,
+        -814.77,
+        -2.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower7_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 7",
+      "name_ja": "前下脛腓靱帯の下縁 7",
+      "position": [
+        -98.73,
+        -816.06,
+        -3.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower8_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 8",
+      "name_ja": "前下脛腓靱帯の下縁 8",
+      "position": [
+        -99.16,
+        -816.95,
+        -5.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "epiphyseal_screw_R",
+      "bone": "tibia_R",
+      "name_en": "Distal tibial epiphyseal screw, entry",
+      "name_ja": "脛骨遠位の骨端のスクリューの刺入点",
+      "position": [
+        -88.33,
+        -803.95,
+        9.81
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.2
+      }
+    },
+    {
+      "id": "epiphyseal_screw_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Distal tibial epiphyseal screw, tip",
+      "name_ja": "脛骨遠位の骨端のスクリューの先端",
+      "position": [
+        -66.54,
+        -803.58,
+        -14.1
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.2
+      }
+    },
+    {
       "id": "achilles1_R",
       "bone": "tibia_R",
       "name_en": "Triceps surae and Achilles tendon, point 1",
@@ -23220,6 +23442,228 @@
         -21.03
       ],
       "method": "auto"
+    },
+    {
+      "id": "aitfl_upper1_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 1",
+      "name_ja": "前下脛腓靱帯の上縁 1",
+      "position": [
+        90.16,
+        -799.36,
+        9.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper2_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 2",
+      "name_ja": "前下脛腓靱帯の上縁 2",
+      "position": [
+        92.66,
+        -801.37,
+        8.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper3_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 3",
+      "name_ja": "前下脛腓靱帯の上縁 3",
+      "position": [
+        94.64,
+        -803.31,
+        7.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper4_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 4",
+      "name_ja": "前下脛腓靱帯の上縁 4",
+      "position": [
+        95.59,
+        -804.7,
+        4.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper5_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 5",
+      "name_ja": "前下脛腓靱帯の上縁 5",
+      "position": [
+        95.87,
+        -805.63,
+        1.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper6_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 6",
+      "name_ja": "前下脛腓靱帯の上縁 6",
+      "position": [
+        95.54,
+        -806.12,
+        -1.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper7_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 7",
+      "name_ja": "前下脛腓靱帯の上縁 7",
+      "position": [
+        95.2,
+        -806.61,
+        -4.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_upper8_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior inferior tibiofibular ligament, upper border 8",
+      "name_ja": "前下脛腓靱帯の上縁 8",
+      "position": [
+        94.87,
+        -807.09,
+        -8.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower1_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 1",
+      "name_ja": "前下脛腓靱帯の下縁 1",
+      "position": [
+        91.94,
+        -806.79,
+        6.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower2_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 2",
+      "name_ja": "前下脛腓靱帯の下縁 2",
+      "position": [
+        93.25,
+        -808.19,
+        5.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower3_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 3",
+      "name_ja": "前下脛腓靱帯の下縁 3",
+      "position": [
+        93.94,
+        -809.29,
+        3.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower4_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 4",
+      "name_ja": "前下脛腓靱帯の下縁 4",
+      "position": [
+        94.62,
+        -810.4,
+        1.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower5_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 5",
+      "name_ja": "前下脛腓靱帯の下縁 5",
+      "position": [
+        95.31,
+        -811.5,
+        0.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower6_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 6",
+      "name_ja": "前下脛腓靱帯の下縁 6",
+      "position": [
+        95.99,
+        -812.6,
+        -1.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower7_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 7",
+      "name_ja": "前下脛腓靱帯の下縁 7",
+      "position": [
+        96.68,
+        -813.71,
+        -3.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "aitfl_lower8_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior inferior tibiofibular ligament, lower border 8",
+      "name_ja": "前下脛腓靱帯の下縁 8",
+      "position": [
+        97.37,
+        -814.81,
+        -5.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "epiphyseal_screw_L",
+      "bone": "tibia_L",
+      "name_en": "Distal tibial epiphyseal screw, entry",
+      "name_ja": "脛骨遠位の骨端のスクリューの刺入点",
+      "position": [
+        86.39,
+        -801.58,
+        11.05
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.95
+      }
+    },
+    {
+      "id": "epiphyseal_screw_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Distal tibial epiphyseal screw, tip",
+      "name_ja": "脛骨遠位の骨端のスクリューの先端",
+      "position": [
+        70.53,
+        -800.93,
+        -16.91
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.95
+      }
     },
     {
       "id": "achilles1_L",
