@@ -44,6 +44,12 @@ const SPRAIN: SceneSpec = { soft: none, heading: -30 };
 const SPRAIN_FOCUS = ["lateral_malleolus_L", "atfl_upper8_L", "cfl_lower8_L", "medial_malleolus_L", "calcaneal_ant_process_L"];
 const sprained: SceneSpec = { ...SPRAIN, fractures: lateralAnkleInstability("L", { tilt: 15, forward: 6 }), jointLigaments: [{ kind: "lateralAnkle", side: "L", torn: true }] };
 
+/** アキレス腱 (左)。後ろの外側寄りから見る */
+const HEELCORD: SceneSpec = { soft: none, heading: 20 };
+const HEELCORD_FOCUS = ["achilles6_L", "achilles11_L", "ankle_center_L"];
+const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
+const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
+
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
     id: "ankle-fracture",
@@ -429,6 +435,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number, position, direction and thickness (3 mm) of the anchors and the pattern of the sutures", "The tilt and forward shift of the talus, which represent the ankle under stress testing", "The attachments, width and thickness of the ligaments"],
+    },
+  },
+  {
+    id: "achilles-tendon-rupture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "アキレス腱断裂 (左)",
+    name_en: "Achilles tendon rupture (left)",
+    summary: "踏み込みやジャンプで、ふくらはぎの筋と踵をつなぐ腱が切れる。近位の断端は筋に引かれて上がり、間がくぼむ。左足を後ろから見た図。",
+    points: [
+      "踵骨の付着部から 2〜6 cm 上で切れやすい。血流が乏しい所とされる",
+      "うつ伏せでふくらはぎを握っても足先が下がらない (Thompson テスト)。くぼみを触れることと合わせ、診察で診断できる",
+      "ほかの筋で足首を下へ動かせるため、歩けることもあり、見逃されやすい",
+      "年間 10 万人あたり 7〜40 件で、増えている。若年から中年の男性に多い",
+      "手術をしない場合は、つま先を下げた位置で固定し、装具で早くから体重をかけていく",
+    ],
+    groups: GROUPS,
+    focus: HEELCORD_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "posterior",
+    measures: [],
+    before: cordWhole,
+    after: cordTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["切れる高さ (付着部の上端から 45 mm) と断端の間隔 (30 mm)。高さは報告のある 2〜6 cm の中から選んだ", "筋の形と腱の通り道。腓腹筋とヒラメ筋は分けず、ひとまとまりに描いた", "足首の角度は変えていない。実際には足先が正常側より上を向きやすい"],
+    en: {
+      name: "Achilles tendon rupture (left)",
+      summary: "The tendon joining the calf muscles to the heel tears during a push-off or jump. The muscle pulls the upper end upwards, leaving a gap. The left foot is seen from behind.",
+      points: [
+        "The usual site is 2 to 6 cm above the insertion on the calcaneus, where the blood supply is said to be poor",
+        "With the patient face down, squeezing the calf does not move the foot (Thompson test). Together with a palpable gap this makes the diagnosis at the bedside",
+        "Other muscles can still push the foot down, so some patients can walk and the injury is easily missed",
+        "It affects 7 to 40 people per 100,000 a year and is increasing, mostly in young to middle-aged men",
+        "Without surgery the foot is held pointing down, then loaded early in a brace",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The level of the tear (45 mm above the upper edge of the insertion) and the gap (30 mm). The level is chosen from within the reported 2 to 6 cm", "The shape of the muscle and the course of the tendon. The gastrocnemius and soleus are drawn as one", "The ankle angle is unchanged. In reality the foot tends to rest pointing up more than on the normal side"],
+    },
+  },
+  {
+    id: "achilles-tendon-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "アキレス腱縫合術 (左)",
+    name_en: "Achilles tendon repair (left)",
+    summary: "2 つの断端にそれぞれ丈夫な糸をかがり、引き寄せて結ぶ。",
+    points: [
+      "Krackow 法は、腱の縁をかがりながら糸を進める。引く力で糸が締まり、腱から抜けにくい",
+      "14 の比較試験をまとめた報告では、再断裂は手術で 2.7%、手術なしで 9.5%",
+      "手術には、傷の感染や治りの遅れ、腓腹神経の損傷がある。機能の差は小さいとする報告が多く、年齢や活動性で選ぶ",
+      "小さな傷から縫う方法は創の合併症が少ないが、腓腹神経の損傷は直視下より多いとされる (5% と 3%)",
+      "術後はつま先を下げた位置から始め、少しずつ戻しながら早めに体重をかける",
+    ],
+    groups: GROUPS,
+    focus: HEELCORD_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "posterior",
+    measures: [],
+    before: cordTorn,
+    after: { ...cordWhole, implants: [{ kind: "achillesSuture", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants }],
+    stepLabels: ["2 つの断端に糸をかがる", "断端を引き寄せて結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: [STEP_ASSUMPTION, "糸の太さ・本数・かがる回数と範囲", "切れる高さ (付着部の上端から 45 mm) と断端の間隔 (30 mm)", "足首の角度は変えていない。実際にはつま先を下げて断端を寄せる"],
+    en: {
+      name: "Achilles tendon repair (left)",
+      summary: "Strong sutures are woven into each torn end, then pulled together and tied.",
+      points: [
+        "The Krackow stitch locks along the edges of the tendon. Tension tightens the loops, so the suture resists pulling out",
+        "Across 14 randomised trials re-rupture occurred in 2.7% after surgery and 9.5% without it",
+        "Surgery carries risks of wound infection, slow healing and sural nerve injury. Most reports find little difference in function, so age and activity guide the choice",
+        "Repair through small incisions causes fewer wound problems, but sural nerve injury is reported more often than with open repair (5% against 3%)",
+        "Afterwards the foot starts pointing down and is brought up gradually with early weight bearing",
+      ],
+      steps: ["Weave sutures into both torn ends", "Pull the ends together and tie"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness and number of the sutures and the number and extent of the loops", "The level of the tear (45 mm above the upper edge of the insertion) and the gap (30 mm)", "The ankle angle is unchanged. In reality the foot is pointed down to bring the ends together"],
     },
   },
 ];

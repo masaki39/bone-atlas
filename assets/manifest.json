@@ -4540,6 +4540,182 @@
       "method": "auto"
     },
     {
+      "id": "achilles1_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 1",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 1",
+      "position": [
+        -74.63,
+        -468.32,
+        -45.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 32.0,
+        "h": 11.0
+      }
+    },
+    {
+      "id": "achilles2_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 2",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 2",
+      "position": [
+        -76.63,
+        -513.32,
+        -50.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 40.0,
+        "h": 18.0
+      }
+    },
+    {
+      "id": "achilles3_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 3",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 3",
+      "position": [
+        -77.63,
+        -583.32,
+        -51.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 40.0,
+        "h": 19.0
+      }
+    },
+    {
+      "id": "achilles4_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 4",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 4",
+      "position": [
+        -75.63,
+        -643.32,
+        -50.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 31.0,
+        "h": 14.0
+      }
+    },
+    {
+      "id": "achilles5_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 5",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 5",
+      "position": [
+        -71.63,
+        -688.32,
+        -52.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 20.0,
+        "h": 8.0
+      }
+    },
+    {
+      "id": "achilles6_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 6",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 6",
+      "position": [
+        -67.63,
+        -723.32,
+        -54.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "achilles7_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 7",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 7",
+      "position": [
+        -64.63,
+        -758.32,
+        -56.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "achilles8_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 8",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 8",
+      "position": [
+        -62.63,
+        -793.32,
+        -58.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "achilles9_R",
+      "bone": "tibia_R",
+      "name_en": "Triceps surae and Achilles tendon, point 9",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 9",
+      "position": [
+        -61.63,
+        -823.32,
+        -59.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 2.7
+      }
+    },
+    {
+      "id": "achilles10_R",
+      "bone": "calcaneus_R",
+      "name_en": "Triceps surae and Achilles tendon, point 10",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 10",
+      "position": [
+        -61.63,
+        -847.32,
+        -54.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "achilles11_R",
+      "bone": "calcaneus_R",
+      "name_en": "Triceps surae and Achilles tendon, point 11",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 11",
+      "position": [
+        -61.63,
+        -861.32,
+        -54.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 1.8
+      }
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -11279,6 +11455,182 @@
         -21.03
       ],
       "method": "auto"
+    },
+    {
+      "id": "achilles1_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 1",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 1",
+      "position": [
+        74.52,
+        -468.38,
+        -44.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 32.0,
+        "h": 11.0
+      }
+    },
+    {
+      "id": "achilles2_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 2",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 2",
+      "position": [
+        76.52,
+        -513.38,
+        -49.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 40.0,
+        "h": 18.0
+      }
+    },
+    {
+      "id": "achilles3_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 3",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 3",
+      "position": [
+        77.52,
+        -583.38,
+        -50.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 40.0,
+        "h": 19.0
+      }
+    },
+    {
+      "id": "achilles4_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 4",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 4",
+      "position": [
+        75.52,
+        -643.38,
+        -49.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 31.0,
+        "h": 14.0
+      }
+    },
+    {
+      "id": "achilles5_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 5",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 5",
+      "position": [
+        71.52,
+        -688.38,
+        -51.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 20.0,
+        "h": 8.0
+      }
+    },
+    {
+      "id": "achilles6_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 6",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 6",
+      "position": [
+        67.52,
+        -723.38,
+        -53.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "achilles7_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 7",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 7",
+      "position": [
+        64.52,
+        -758.38,
+        -55.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "achilles8_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 8",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 8",
+      "position": [
+        62.52,
+        -793.38,
+        -57.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "achilles9_L",
+      "bone": "tibia_L",
+      "name_en": "Triceps surae and Achilles tendon, point 9",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 9",
+      "position": [
+        61.52,
+        -823.38,
+        -58.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 2.7
+      }
+    },
+    {
+      "id": "achilles10_L",
+      "bone": "calcaneus_L",
+      "name_en": "Triceps surae and Achilles tendon, point 10",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 10",
+      "position": [
+        61.52,
+        -847.38,
+        -54.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "achilles11_L",
+      "bone": "calcaneus_L",
+      "name_en": "Triceps surae and Achilles tendon, point 11",
+      "name_ja": "下腿三頭筋とアキレス腱の通り道 11",
+      "position": [
+        61.52,
+        -861.38,
+        -54.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 1.8
+      }
     },
     {
       "id": "ASIS_L",
