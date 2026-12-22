@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
 import femur  # noqa: E402
 import acetabulum  # noqa: E402
+import arm  # noqa: E402
 import leg  # noqa: E402
 import spine_detail  # noqa: E402
 
@@ -266,6 +267,7 @@ def main() -> None:
         leg.add_leg(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
+        arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)

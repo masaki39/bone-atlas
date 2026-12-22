@@ -1,0 +1,78 @@
+"""前腕 (橈骨・尺骨) のランドマークと、橈骨遠位端の掌側プレートの位置。
+
+骨幹の軸は、橈骨の遠位端から 50 mm と 155 mm の高さの断面の重心を結ぶ。局所座標 (外側・近位・掌側) は
+packages/core/src/fracture.ts の limbAxes と同じで、原点は遠位端から 50 mm の重心。
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import trimesh
+
+from femur import _centroid, _exit
+
+# プレート (推定): 中心線の高さと、遠位の列の外側への位置 (局所座標 mm)
+PLATE = (27.0, 14.0, 1.0, -22.0, -36.0)  # 1〜3 は骨幹のスクリューの穴
+PEGS = (-10.0, -4.5, 1.0, 6.5)
+PEG_LEVEL = -35.0
+DORSAL_GAP = 3.0  # 遠位のスクリューの先端から背側の皮質の面まで (伸筋腱に当たらないように手前で止める)
+
+
+def add_arm(lm, radius: trimesh.Trimesh, ulna: trimesh.Trimesh, metacarpal3: trimesh.Trimesh, side: str) -> None:
+    k = 1.0 if side == "L" else -1.0
+    r, u = f"radius_{side}", f"ulna_{side}"
+    v, w = radius.vertices, ulna.vertices
+    low = v[:, 1].min()
+
+    def add(i: str, bone: str, en: str, ja: str, p) -> None:
+        lm.add(f"{i}_{side}", bone, en, ja, p)
+
+    y = np.array([0, 1.0, 0])
+    near = lambda h: v[np.abs(v[:, 1] - low - h) < 15].mean(0) * [1, 0, 1] + [0, low + h, 0]
+    dist, prox = _centroid(radius, near(50), y), _centroid(radius, near(155), y)
+    up = (prox - dist) / np.linalg.norm(prox - dist)
+    # 外側: 遠位の尺骨から橈骨へ向かう向き
+    lat = v[v[:, 1] < low + 17].mean(0) - w[w[:, 1] < low + 17].mean(0)
+    lat -= up * (lat @ up)
+    lat /= np.linalg.norm(lat)
+    ant = np.cross(lat, up) * k
+    T = np.array([lat, up, ant])
+    local = lambda p: (p - dist) @ T.T
+    world = lambda l, h, a: dist + np.array([l, h, a]) @ T
+
+    add("radial_shaft_prox", r, "Radial shaft axis, proximal", "橈骨骨幹の軸 (近位)", prox)
+    add("radial_shaft_dist", r, "Radial shaft axis, distal", "橈骨骨幹の軸 (遠位)", dist)
+    add("radial_shaft_lateral", r, "Lateral surface of the radial shaft", "橈骨骨幹の外側面", _exit(radius, dist, lat))
+
+    q = local(v)
+    add("radial_styloid", r, "Tip of radial styloid", "橈骨茎状突起", v[np.argmin(q[:, 1])])
+    # 関節面の縁: 舟状骨と月状骨の境のあたりの矢状断で、掌側の縁と背側の縁。尺側は橈骨の前後の中央の前額断
+    cut = lambda n, off: np.vstack(radius.section(plane_origin=dist + T[n] * off, plane_normal=T[n]).discrete)
+    p = cut(0, -6.0)
+    s = local(p)
+    add("radial_volar_rim", r, "Volar rim of the distal radius", "橈骨遠位関節面の掌側縁", p[np.argmax(s[:, 2] * 0.6 - s[:, 1] * 0.8)])
+    back = s[:, 2] < 6
+    add("radial_dorsal_rim", r, "Dorsal rim of the distal radius", "橈骨遠位関節面の背側縁", p[back][np.argmin(s[back][:, 1])])
+    p = cut(2, 7.0)
+    s = local(p)
+    add("radial_ulnar_corner", r, "Ulnar corner of the distal radius", "橈骨遠位関節面の尺側縁", p[np.argmin(s[:, 0] * 0.6 + s[:, 1] * 0.8)])
+    # 尺骨頭: 茎状突起 (背内側) を除いた遠位の面
+    s = local(w)
+    head = s[:, 0] > -24
+    add("ulnar_head", u, "Distal surface of the ulnar head", "尺骨頭の遠位面", w[head][np.argmin(s[head][:, 1])])
+    add("ulnar_styloid", u, "Tip of ulnar styloid", "尺骨茎状突起", w[np.argmin(s[:, 1])])
+
+    m = metacarpal3.vertices
+    add("metacarpal3_head", f"metacarpal3_{side}", "Head of third metacarpal", "第3中手骨頭", m[np.argmin(local(m)[:, 1])])
+
+    for i, h in enumerate(PLATE, 1):
+        o = world(-1.0 if h < -10 else 0.0, h, 0 if h > -10 else 5.0)
+        add(f"volar_plate{i}", r, f"Volar plate, point {i}", f"掌側プレートの位置 {i}", _exit(radius, o, ant))
+        if i <= 3:
+            add(f"volar_plate{i}_tip", r, f"Volar plate, shaft screw {i} tip", f"掌側プレートの骨幹のスクリュー {i} の先端", _exit(radius, o, -ant))
+    # 遠位の列: 関節面の掌側への傾きに合わせて、先を遠位へ向ける
+    d = -ant * np.cos(np.radians(11)) - up * np.sin(np.radians(11))
+    for i, l in enumerate(PEGS, 1):
+        entry = _exit(radius, world(l, PEG_LEVEL, 7.0), ant)
+        add(f"volar_peg{i}", r, f"Volar plate, distal screw {i} entry", f"掌側プレートの遠位のスクリュー {i} の刺入点", entry)
+        add(f"volar_peg{i}_tip", r, f"Volar plate, distal screw {i} tip", f"掌側プレートの遠位のスクリュー {i} の先端", _exit(radius, entry + d * 3, d) - d * DORSAL_GAP)

@@ -265,6 +265,8 @@ export type ImplantSpec =
   | { kind: "fibularPlate"; side: Side } // 腓骨遠位の外側プレートとスクリュー
   | { kind: "fibularLag"; side: Side } // 腓骨の骨折面を締めるラグスクリュー
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
+  | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー
+  | { kind: "volarPegs"; side: Side } // その遠位のロッキングスクリュー (4 本)
   | { kind: "tibialKeel"; side: Side } // 人工膝関節の脛骨コンポーネントのキール (受け皿は fractures の material で描く)
   | { kind: "tibialPlate"; side: Side } // 高位脛骨骨切り術の内側プレート
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
@@ -280,7 +282,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL";
 
 export interface SceneSpec {
   pose?: Pose;

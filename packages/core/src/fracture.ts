@@ -1,6 +1,7 @@
 import { fromLocal, toLocal, type Axes, type Local } from "./anatomy";
 import type { Atlas } from "./atlas";
 import type { CutPlane, CutTree, PieceLabel } from "./deform";
+import { forearmAxes } from "./measures";
 import type { FragmentSpec, FractureSpec } from "./scene";
 import type { Side, Vec3 } from "./types";
 import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
@@ -12,7 +13,7 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)、前腕と手 (原点は橈骨の遠位端から 5 cm。a は掌側)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
@@ -23,6 +24,10 @@ export function limbAxes(atlas: Atlas, bone: string): Axes | null {
 function computeAxes(atlas: Atlas, bone: string): Axes | null {
   const [name, side] = bone.split("_");
   if (name === "tibia" || name === "fibula" || atlas.bones.get(bone)?.group === "foot") return legAxes(atlas, side as Side);
+  if (["forearm", "hand"].includes(atlas.bones.get(bone)?.group ?? "")) {
+    const get = (id: string) => atlas.landmark(id).position;
+    return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
+  }
   if (name === "hip" && atlas.landmarks.has(`femoral_head_center_${side}`)) {
     return { origin: atlas.landmark(`femoral_head_center_${side}`).position, left: [side === "R" ? -1 : 1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
   }
@@ -246,6 +251,24 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
     { bone: `tibia_${side}`, fragments: [{ ...foot, planes: [MEDIAL_MALLEOLUS] }, { planes: [] }] },
     { bone: `fibula_${side}`, fragments: [{ planes: [LATERAL_MALLEOLUS] }, { ...foot, shift: [m.lateral ?? 0, m.shortening ?? 0, -(m.posterior ?? 0)] }] },
     ...movedFoot(side, foot),
+  ];
+}
+
+// ------------------------------------------------------------ 橈骨遠位部
+
+/** 関節面の 2〜2.5 cm 近位の横骨折。背側がすこし近位 */
+const DISTAL_RADIUS: CutPlane = { n: [0, 0.97, 0.243], k: -20 };
+const HAND_BONES = ["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate", ...[1, 2, 3, 4, 5].flatMap((i) => [`metacarpal${i}`, `finger${i}`])];
+
+/**
+ * 橈骨遠位端骨折 (関節外、背側転位。Colles 骨折)。手は遠位の骨片に付いて動く。尺骨は動かさない。
+ * dorsal: 背側への傾き、radial: 橈側への傾き (度)、shift: 背側へのずれ、shortening: 短縮 (mm)。
+ */
+export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: number; shift?: number; shortening?: number } = {}): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], pivot: [0, -22, 9], rotate: [m.dorsal ?? 0, 0, m.radial ?? 0], shift: [0, m.shortening ?? 0, -(m.shift ?? 0)] };
+  return [
+    { bone: `radius_${side}`, fragments: [{ planes: [DISTAL_RADIUS] }, distal] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
   ];
 }
 

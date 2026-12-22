@@ -30,6 +30,16 @@
       "name_ja": "足"
     },
     {
+      "id": "forearm",
+      "name_en": "Forearm",
+      "name_ja": "前腕"
+    },
+    {
+      "id": "hand",
+      "name_en": "Hand",
+      "name_ja": "手"
+    },
+    {
       "id": "lumbar",
       "name_en": "Lumbar spine",
       "name_ja": "腰椎"
@@ -495,6 +505,406 @@
       "fma": "FMA24493",
       "file": "models/toe5_L.glb",
       "vertices": 534
+    },
+    {
+      "id": "radius_R",
+      "name_en": "Right radius",
+      "name_ja": "橈骨(右)",
+      "group": "forearm",
+      "side": "R",
+      "fma": "FMA23464",
+      "file": "models/radius_R.glb",
+      "vertices": 388
+    },
+    {
+      "id": "radius_L",
+      "name_en": "Left radius",
+      "name_ja": "橈骨(左)",
+      "group": "forearm",
+      "side": "L",
+      "fma": "FMA23465",
+      "file": "models/radius_L.glb",
+      "vertices": 368
+    },
+    {
+      "id": "ulna_R",
+      "name_en": "Right ulna",
+      "name_ja": "尺骨(右)",
+      "group": "forearm",
+      "side": "R",
+      "fma": "FMA23467",
+      "file": "models/ulna_R.glb",
+      "vertices": 500
+    },
+    {
+      "id": "ulna_L",
+      "name_en": "Left ulna",
+      "name_ja": "尺骨(左)",
+      "group": "forearm",
+      "side": "L",
+      "fma": "FMA23468",
+      "file": "models/ulna_L.glb",
+      "vertices": 496
+    },
+    {
+      "id": "scaphoid_R",
+      "name_en": "Right scaphoid",
+      "name_ja": "手の舟状骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24435",
+      "file": "models/scaphoid_R.glb",
+      "vertices": 195
+    },
+    {
+      "id": "scaphoid_L",
+      "name_en": "Left scaphoid",
+      "name_ja": "手の舟状骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24436",
+      "file": "models/scaphoid_L.glb",
+      "vertices": 176
+    },
+    {
+      "id": "lunate_R",
+      "name_en": "Right lunate",
+      "name_ja": "月状骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24437",
+      "file": "models/lunate_R.glb",
+      "vertices": 196
+    },
+    {
+      "id": "lunate_L",
+      "name_en": "Left lunate",
+      "name_ja": "月状骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24438",
+      "file": "models/lunate_L.glb",
+      "vertices": 187
+    },
+    {
+      "id": "triquetrum_R",
+      "name_en": "Right triquetrum",
+      "name_ja": "三角骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24439",
+      "file": "models/triquetrum_R.glb",
+      "vertices": 139
+    },
+    {
+      "id": "triquetrum_L",
+      "name_en": "Left triquetrum",
+      "name_ja": "三角骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24440",
+      "file": "models/triquetrum_L.glb",
+      "vertices": 180
+    },
+    {
+      "id": "pisiform_R",
+      "name_en": "Right pisiform",
+      "name_ja": "豆状骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24441",
+      "file": "models/pisiform_R.glb",
+      "vertices": 110
+    },
+    {
+      "id": "pisiform_L",
+      "name_en": "Left pisiform",
+      "name_ja": "豆状骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24442",
+      "file": "models/pisiform_L.glb",
+      "vertices": 116
+    },
+    {
+      "id": "trapezium_R",
+      "name_en": "Right trapezium",
+      "name_ja": "大菱形骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24443",
+      "file": "models/trapezium_R.glb",
+      "vertices": 277
+    },
+    {
+      "id": "trapezium_L",
+      "name_en": "Left trapezium",
+      "name_ja": "大菱形骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24444",
+      "file": "models/trapezium_L.glb",
+      "vertices": 226
+    },
+    {
+      "id": "trapezoid_R",
+      "name_en": "Right trapezoid",
+      "name_ja": "小菱形骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA23725",
+      "file": "models/trapezoid_R.glb",
+      "vertices": 271
+    },
+    {
+      "id": "trapezoid_L",
+      "name_en": "Left trapezoid",
+      "name_ja": "小菱形骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24445",
+      "file": "models/trapezoid_L.glb",
+      "vertices": 279
+    },
+    {
+      "id": "capitate_R",
+      "name_en": "Right capitate",
+      "name_ja": "有頭骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24446",
+      "file": "models/capitate_R.glb",
+      "vertices": 256
+    },
+    {
+      "id": "capitate_L",
+      "name_en": "Left capitate",
+      "name_ja": "有頭骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24447",
+      "file": "models/capitate_L.glb",
+      "vertices": 237
+    },
+    {
+      "id": "hamate_R",
+      "name_en": "Right hamate",
+      "name_ja": "有鈎骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24448",
+      "file": "models/hamate_R.glb",
+      "vertices": 335
+    },
+    {
+      "id": "hamate_L",
+      "name_en": "Left hamate",
+      "name_ja": "有鈎骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24449",
+      "file": "models/hamate_L.glb",
+      "vertices": 280
+    },
+    {
+      "id": "metacarpal1_R",
+      "name_en": "Right first metacarpal",
+      "name_ja": "第1中手骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24464",
+      "file": "models/metacarpal1_R.glb",
+      "vertices": 307
+    },
+    {
+      "id": "metacarpal1_L",
+      "name_en": "Left first metacarpal",
+      "name_ja": "第1中手骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24465",
+      "file": "models/metacarpal1_L.glb",
+      "vertices": 304
+    },
+    {
+      "id": "metacarpal2_R",
+      "name_en": "Right second metacarpal",
+      "name_ja": "第2中手骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24466",
+      "file": "models/metacarpal2_R.glb",
+      "vertices": 418
+    },
+    {
+      "id": "metacarpal2_L",
+      "name_en": "Left second metacarpal",
+      "name_ja": "第2中手骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24467",
+      "file": "models/metacarpal2_L.glb",
+      "vertices": 420
+    },
+    {
+      "id": "metacarpal3_R",
+      "name_en": "Right third metacarpal",
+      "name_ja": "第3中手骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24468",
+      "file": "models/metacarpal3_R.glb",
+      "vertices": 404
+    },
+    {
+      "id": "metacarpal3_L",
+      "name_en": "Left third metacarpal",
+      "name_ja": "第3中手骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24469",
+      "file": "models/metacarpal3_L.glb",
+      "vertices": 392
+    },
+    {
+      "id": "metacarpal4_R",
+      "name_en": "Right fourth metacarpal",
+      "name_ja": "第4中手骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24470",
+      "file": "models/metacarpal4_R.glb",
+      "vertices": 340
+    },
+    {
+      "id": "metacarpal4_L",
+      "name_en": "Left fourth metacarpal",
+      "name_ja": "第4中手骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24471",
+      "file": "models/metacarpal4_L.glb",
+      "vertices": 316
+    },
+    {
+      "id": "metacarpal5_R",
+      "name_en": "Right fifth metacarpal",
+      "name_ja": "第5中手骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24472",
+      "file": "models/metacarpal5_R.glb",
+      "vertices": 279
+    },
+    {
+      "id": "metacarpal5_L",
+      "name_en": "Left fifth metacarpal",
+      "name_ja": "第5中手骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA24473",
+      "file": "models/metacarpal5_L.glb",
+      "vertices": 282
+    },
+    {
+      "id": "finger1_R",
+      "name_en": "Right thumb phalanges",
+      "name_ja": "母指の指節骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24450",
+      "file": "models/finger1_R.glb",
+      "vertices": 384
+    },
+    {
+      "id": "finger1_L",
+      "name_en": "Left thumb phalanges",
+      "name_ja": "母指の指節骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA65470",
+      "file": "models/finger1_L.glb",
+      "vertices": 391
+    },
+    {
+      "id": "finger2_R",
+      "name_en": "Right index finger phalanges",
+      "name_ja": "示指の指節骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24451",
+      "file": "models/finger2_R.glb",
+      "vertices": 604
+    },
+    {
+      "id": "finger2_L",
+      "name_en": "Left index finger phalanges",
+      "name_ja": "示指の指節骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA71915",
+      "file": "models/finger2_L.glb",
+      "vertices": 614
+    },
+    {
+      "id": "finger3_R",
+      "name_en": "Right middle finger phalanges",
+      "name_ja": "中指の指節骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24452",
+      "file": "models/finger3_R.glb",
+      "vertices": 641
+    },
+    {
+      "id": "finger3_L",
+      "name_en": "Left middle finger phalanges",
+      "name_ja": "中指の指節骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA71908",
+      "file": "models/finger3_L.glb",
+      "vertices": 666
+    },
+    {
+      "id": "finger4_R",
+      "name_en": "Right ring finger phalanges",
+      "name_ja": "環指の指節骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24453",
+      "file": "models/finger4_R.glb",
+      "vertices": 542
+    },
+    {
+      "id": "finger4_L",
+      "name_en": "Left ring finger phalanges",
+      "name_ja": "環指の指節骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA71916",
+      "file": "models/finger4_L.glb",
+      "vertices": 561
+    },
+    {
+      "id": "finger5_R",
+      "name_en": "Right little finger phalanges",
+      "name_ja": "小指の指節骨(右)",
+      "group": "hand",
+      "side": "R",
+      "fma": "FMA24454",
+      "file": "models/finger5_R.glb",
+      "vertices": 496
+    },
+    {
+      "id": "finger5_L",
+      "name_en": "Left little finger phalanges",
+      "name_ja": "小指の指節骨(左)",
+      "group": "hand",
+      "side": "L",
+      "fma": "FMA66791",
+      "file": "models/finger5_L.glb",
+      "vertices": 510
     },
     {
       "id": "C1",
@@ -1897,6 +2307,318 @@
       "method": "auto"
     },
     {
+      "id": "radial_shaft_prox_R",
+      "bone": "radius_R",
+      "name_en": "Radial shaft axis, proximal",
+      "name_ja": "橈骨骨幹の軸 (近位)",
+      "position": [
+        -241.63,
+        149.56,
+        4.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_shaft_dist_R",
+      "bone": "radius_R",
+      "name_en": "Radial shaft axis, distal",
+      "name_ja": "橈骨骨幹の軸 (遠位)",
+      "position": [
+        -258.36,
+        44.56,
+        23.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_shaft_lateral_R",
+      "bone": "radius_R",
+      "name_en": "Lateral surface of the radial shaft",
+      "name_ja": "橈骨骨幹の外側面",
+      "position": [
+        -266.44,
+        45.88,
+        23.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_styloid_R",
+      "bone": "radius_R",
+      "name_en": "Tip of radial styloid",
+      "name_ja": "橈骨茎状突起",
+      "position": [
+        -277.54,
+        -5.23,
+        39.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_volar_rim_R",
+      "bone": "radius_R",
+      "name_en": "Volar rim of the distal radius",
+      "name_ja": "橈骨遠位関節面の掌側縁",
+      "position": [
+        -258.16,
+        4.51,
+        47.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_dorsal_rim_R",
+      "bone": "radius_R",
+      "name_en": "Dorsal rim of the distal radius",
+      "name_ja": "橈骨遠位関節面の背側縁",
+      "position": [
+        -259.76,
+        -2.55,
+        32.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_ulnar_corner_R",
+      "bone": "radius_R",
+      "name_en": "Ulnar corner of the distal radius",
+      "name_ja": "橈骨遠位関節面の尺側縁",
+      "position": [
+        -249.56,
+        2.1,
+        37.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_head_R",
+      "bone": "ulna_R",
+      "name_en": "Distal surface of the ulnar head",
+      "name_ja": "尺骨頭の遠位面",
+      "position": [
+        -243.63,
+        -0.1,
+        35.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_styloid_R",
+      "bone": "ulna_R",
+      "name_en": "Tip of ulnar styloid",
+      "name_ja": "尺骨茎状突起",
+      "position": [
+        -236.7,
+        -6.0,
+        34.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal3_head_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Head of third metacarpal",
+      "name_ja": "第3中手骨頭",
+      "position": [
+        -266.74,
+        -90.31,
+        56.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate1_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, point 1",
+      "name_ja": "掌側プレートの位置 1",
+      "position": [
+        -254.02,
+        71.29,
+        21.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate1_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, shaft screw 1 tip",
+      "name_ja": "掌側プレートの骨幹のスクリュー 1 の先端",
+      "position": [
+        -254.55,
+        69.7,
+        12.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate2_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, point 2",
+      "name_ja": "掌側プレートの位置 2",
+      "position": [
+        -256.01,
+        58.71,
+        24.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate2_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, shaft screw 2 tip",
+      "name_ja": "掌側プレートの骨幹のスクリュー 2 の先端",
+      "position": [
+        -256.55,
+        57.09,
+        14.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate3_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, point 3",
+      "name_ja": "掌側プレートの位置 3",
+      "position": [
+        -257.94,
+        46.34,
+        27.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate3_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, shaft screw 3 tip",
+      "name_ja": "掌側プレートの骨幹のスクリュー 3 の先端",
+      "position": [
+        -258.55,
+        44.49,
+        17.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate4_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, point 4",
+      "name_ja": "掌側プレートの位置 4",
+      "position": [
+        -260.31,
+        24.44,
+        35.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate5_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, point 5",
+      "name_ja": "掌側プレートの位置 5",
+      "position": [
+        -262.18,
+        11.72,
+        43.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg1_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 1 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 1 の刺入点",
+      "position": [
+        -253.15,
+        11.22,
+        42.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg1_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 1 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 1 の先端",
+      "position": [
+        -254.22,
+        6.78,
+        30.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg2_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 2 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 2 の刺入点",
+      "position": [
+        -258.58,
+        12.12,
+        42.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg2_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 2 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 2 の先端",
+      "position": [
+        -259.77,
+        7.18,
+        29.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg3_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 3 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 3 の刺入点",
+      "position": [
+        -264.06,
+        12.83,
+        41.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg3_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 3 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 3 の先端",
+      "position": [
+        -265.42,
+        7.2,
+        26.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg4_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 4 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 4 の刺入点",
+      "position": [
+        -269.55,
+        13.55,
+        41.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg4_tip_R",
+      "bone": "radius_R",
+      "name_en": "Volar plate, distal screw 4 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 4 の先端",
+      "position": [
+        -270.38,
+        10.09,
+        31.86
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -3009,6 +3731,318 @@
         85.46,
         33.9,
         -2.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_shaft_prox_L",
+      "bone": "radius_L",
+      "name_en": "Radial shaft axis, proximal",
+      "name_ja": "橈骨骨幹の軸 (近位)",
+      "position": [
+        241.3,
+        149.88,
+        4.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_shaft_dist_L",
+      "bone": "radius_L",
+      "name_en": "Radial shaft axis, distal",
+      "name_ja": "橈骨骨幹の軸 (遠位)",
+      "position": [
+        258.2,
+        44.88,
+        23.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_shaft_lateral_L",
+      "bone": "radius_L",
+      "name_en": "Lateral surface of the radial shaft",
+      "name_ja": "橈骨骨幹の外側面",
+      "position": [
+        266.22,
+        46.18,
+        23.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_styloid_L",
+      "bone": "radius_L",
+      "name_en": "Tip of radial styloid",
+      "name_ja": "橈骨茎状突起",
+      "position": [
+        277.35,
+        -5.12,
+        39.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_volar_rim_L",
+      "bone": "radius_L",
+      "name_en": "Volar rim of the distal radius",
+      "name_ja": "橈骨遠位関節面の掌側縁",
+      "position": [
+        258.78,
+        3.12,
+        46.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_dorsal_rim_L",
+      "bone": "radius_L",
+      "name_en": "Dorsal rim of the distal radius",
+      "name_ja": "橈骨遠位関節面の背側縁",
+      "position": [
+        259.8,
+        -2.82,
+        32.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_ulnar_corner_L",
+      "bone": "radius_L",
+      "name_en": "Ulnar corner of the distal radius",
+      "name_ja": "橈骨遠位関節面の尺側縁",
+      "position": [
+        250.25,
+        1.53,
+        37.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_head_L",
+      "bone": "ulna_L",
+      "name_en": "Distal surface of the ulnar head",
+      "name_ja": "尺骨頭の遠位面",
+      "position": [
+        244.81,
+        0.02,
+        36.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_styloid_L",
+      "bone": "ulna_L",
+      "name_en": "Tip of ulnar styloid",
+      "name_ja": "尺骨茎状突起",
+      "position": [
+        236.14,
+        -6.26,
+        33.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal3_head_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Head of third metacarpal",
+      "name_ja": "第3中手骨頭",
+      "position": [
+        267.26,
+        -90.16,
+        58.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate1_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, point 1",
+      "name_ja": "掌側プレートの位置 1",
+      "position": [
+        253.88,
+        71.67,
+        21.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate1_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, shaft screw 1 tip",
+      "name_ja": "掌側プレートの骨幹のスクリュー 1 の先端",
+      "position": [
+        254.19,
+        69.97,
+        11.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate2_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, point 2",
+      "name_ja": "掌側プレートの位置 2",
+      "position": [
+        255.89,
+        59.16,
+        24.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate2_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, shaft screw 2 tip",
+      "name_ja": "掌側プレートの骨幹のスクリュー 2 の先端",
+      "position": [
+        256.21,
+        57.42,
+        14.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate3_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, point 3",
+      "name_ja": "掌側プレートの位置 3",
+      "position": [
+        257.89,
+        46.69,
+        27.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate3_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, shaft screw 3 tip",
+      "name_ja": "掌側プレートの骨幹のスクリュー 3 の先端",
+      "position": [
+        258.23,
+        44.83,
+        17.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate4_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, point 4",
+      "name_ja": "掌側プレートの位置 4",
+      "position": [
+        260.39,
+        24.79,
+        35.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_plate5_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, point 5",
+      "name_ja": "掌側プレートの位置 5",
+      "position": [
+        262.44,
+        11.95,
+        42.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg1_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 1 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 1 の刺入点",
+      "position": [
+        253.37,
+        11.61,
+        42.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg1_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 1 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 1 の先端",
+      "position": [
+        254.15,
+        7.08,
+        30.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg2_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 2 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 2 の刺入点",
+      "position": [
+        258.83,
+        12.32,
+        41.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg2_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 2 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 2 の先端",
+      "position": [
+        259.63,
+        7.73,
+        29.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg3_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 3 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 3 の刺入点",
+      "position": [
+        264.28,
+        13.09,
+        41.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg3_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 3 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 3 の先端",
+      "position": [
+        265.18,
+        7.86,
+        27.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg4_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 4 entry",
+      "name_ja": "掌側プレートの遠位のスクリュー 4 の刺入点",
+      "position": [
+        269.74,
+        13.82,
+        40.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "volar_peg4_tip_L",
+      "bone": "radius_L",
+      "name_en": "Volar plate, distal screw 4 tip",
+      "name_ja": "掌側プレートの遠位のスクリュー 4 の先端",
+      "position": [
+        270.29,
+        10.65,
+        31.91
       ],
       "method": "auto"
     },
