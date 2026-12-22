@@ -555,6 +555,30 @@ export function spinopelvicDissociation(m: { kyphosis?: number; down?: number; b
   ];
 }
 
+/** 骨の右半分の面にする (左の寛骨の局所座標で、正中は l = -87.4) */
+const acrossMidline = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], n[1], n[2]], k: k - 2 * -87.4 * n[0] });
+/** S1 と S2 の間の横骨折より上 (推定) */
+const ABOVE_S2: CutPlane = { n: [0, 0.8, 0.6], k: 33 };
+
+/**
+ * H 型の脆弱性骨盤骨折 (FFP IVb): 左右の仙骨翼の縦の骨折を、S1 と S2 の間の横の骨折がつなぐ。上位仙骨の骨片は腰椎と一緒に動き、
+ * 左右の仙骨翼は寛骨に付いたまま残る。
+ * kyphosis: 前へ倒れる角度 (度)、down: 沈む量、back: 後ろへの転位、apart: 左右の仙骨翼が縦の骨折線から離れる量 (mm)。
+ */
+export function fragilityHFracture(m: { kyphosis?: number; down?: number; back?: number; apart?: number } = {}): FractureSpec[] {
+  const frame = "hip_L";
+  const move: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> = { pivot: [-87.4, 70, -50], rotate: [m.kyphosis ?? 0, 0, 0], shift: [0, -(m.down ?? 0), -(m.back ?? 0)] };
+  return [
+    { bone: "sacrum", frame, fragments: [
+      { planes: ALAR_SPLIT, shift: [m.apart ?? 0, 0, 0] },
+      { planes: ALAR_SPLIT.map(acrossMidline), shift: [-(m.apart ?? 0), 0, 0] },
+      { planes: [ABOVE_S2], ...move },
+      { planes: [] },
+    ] },
+    ...["L1", "L2", "L3", "L4", "L5"].map((bone): FractureSpec => ({ bone, frame, fragments: [{ planes: [], ...move }] })),
+  ];
+}
+
 /** 寛骨臼の開く向きと、それに直角な後ろ・上の向き (骨頭中心からの寛骨の局所座標)。pipeline/pelvis.py と同じ */
 const WALL_OPENING: Local = [0.72, -0.62, 0.312];
 const WALL_BEHIND: Local = [0.236, -0.203, -0.95];

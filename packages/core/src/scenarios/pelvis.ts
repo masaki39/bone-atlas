@@ -1,4 +1,4 @@
-import { fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
+import { fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -22,6 +22,11 @@ const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward:
 const LP_FOCUS = ["L3", ...FOCUS];
 const LP_SCREWS = [...bilateralScrews(["L4", "L5"]), ...bilateralScrews(["sacrum"], "iliac")];
 const dissociated: SceneSpec = { fractures: spinopelvicDissociation({ kyphosis: 22, back: 5 }), overlays: ["pelvic"] };
+/** 仙骨の前面が見えるように、寛骨を透かし、上の腰椎を外す */
+const HIPS = ["hip_L", "hip_R"];
+const UPPER_LUMBAR = ["L1", "L2", "L3"];
+const SACRUM_FOCUS = ["L4_sup_ant", "transsacral_screw_L", "transsacral_screw_R", "ischial_spine_L"];
+const hBroken: SceneSpec = { fractures: fragilityHFracture({ kyphosis: 9, down: 5, back: 3, apart: 2 }), soft: none, ghost: HIPS };
 
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
@@ -334,6 +339,88 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the hemipelvis", "The screw (7.3 mm wide) is placed where this model's S1 has the most room, found by calculation", "Fractures with little displacement are often fixed as they lie, without reduction"],
+    },
+  },
+  {
+    id: "fragility-h-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "H 型の脆弱性骨盤骨折 (両側)",
+    name_en: "H-type fragility fracture of the pelvis (bilateral)",
+    summary: "左右の仙骨翼の縦の骨折を、S1 と S2 の間の横の骨折がつなぐ。上位仙骨と腰椎が骨盤から切り離され、少し沈んで前へ倒れる。",
+    points: [
+      "Rommens 分類の FFP IVb。脆弱性骨盤骨折の中で、もっとも不安定な型に入る",
+      "はっきりした外傷がないこともあり、腰痛や歩けないことだけで見つかる。横の骨折は CT の矢状断で確かめる",
+      "片側のずれのない骨折から、痛みの続くうちに骨折が増えて、この形まで進むことがある",
+      "縦の骨折線は骨の弱い仙骨翼を通り、仙骨孔を避ける。高所からの転落で起こる U 型は、仙骨孔を通ることが多い",
+    ],
+    groups: LUMBAR,
+    hidden: UPPER_LUMBAR,
+    focus: SACRUM_FOCUS,
+    view: "anterior",
+    measures: m("PI", "SS"),
+    before: { soft: none, ghost: HIPS },
+    after: hBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨片の動き (前へ 9° 倒れ、5 mm 沈み、3 mm 後ろへずれる) は図示のために決めた値。縦の骨折線は、見えるように 2 mm 開けてある", "前の恥骨枝の骨折を伴うことが多いが、描いていない"],
+    en: {
+      name: "H-type fragility fracture of the pelvis (bilateral)",
+      summary: "A transverse fracture between S1 and S2 joins vertical fractures through both sacral alae. The upper sacrum and the lumbar spine separate from the pelvis, sink a little and tip forward.",
+      points: [
+        "This is FFP type IVb in the Rommens classification, among the most unstable fragility fractures of the pelvis",
+        "There may be no clear injury, only back pain or loss of walking. Look for the transverse fracture on sagittal CT",
+        "A non-displaced fracture on one side can progress to this pattern as new fractures appear while the pain continues",
+        "The vertical lines run through the weak bone of the ala and spare the foramina. In U-type fractures after a fall from a height they often run through the foramina",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The fracture lines and the movement of the fragment (tipped 9° forward, 5 mm down and 3 mm back) are chosen for illustration. The vertical lines are opened by 2 mm so that they can be seen", "Fractures of the pubic rami in front are common but are not drawn"],
+    },
+  },
+  {
+    id: "double-transsacral-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "H 型の脆弱性骨盤骨折の経皮的固定 (S1・S2 のスクリュー 2 本)",
+    name_en: "Percutaneous fixation of an H-type fragility fracture (screws at S1 and S2)",
+    summary: "左右の腸骨と仙骨を貫くスクリューを、横の骨折の上 (S1) と下 (S2) に 1 本ずつ通す。上位仙骨が沈むのを、両側の腸骨で支える。",
+    points: [
+      "有限要素法の研究では、H 型にスクリュー 2 本で、腰椎骨盤固定に近い安定が得られた",
+      "小さな切開で済む。S1 と S2 の通り道が十分にあるかを、術前の CT で測る",
+      "通り道が狭い場合や、後弯やずれが大きい場合は、腰椎骨盤固定を考える",
+      "仙骨の中は骨が弱いので、棒 (トランスサクラルバー) とナットで両側から締める方法や、セメントで補う方法もある",
+    ],
+    groups: LUMBAR,
+    hidden: UPPER_LUMBAR,
+    focus: SACRUM_FOCUS,
+    view: "anterior",
+    measures: m("PI", "SS"),
+    before: hBroken,
+    after: { fractures: fragilityHFracture(), soft: none, ghost: [...HIPS, "sacrum"], implants: [{ kind: "transsacralScrew" }, { kind: "transsacralScrew", level: "S2" }] },
+    steps: (_, after) => [
+      { ...after, ghost: HIPS, implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["体の位置と牽引で、沈んだ上位仙骨を戻す", "S1 を通して左右の腸骨を貫くスクリューを入れる", "S2 にもう 1 本入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "完全に整復した形で示している。実際には、ずれを残したまま固定することも多い", "スクリュー (太さは S1 が 7.3 mm、S2 が 6.5 mm) の位置は、このモデルの S1 と S2 の中で余裕がもっとも大きい所を計算で選んだ"],
+    en: {
+      name: "Percutaneous fixation of an H-type fragility fracture (screws at S1 and S2)",
+      summary: "One screw above the transverse fracture (S1) and one below it (S2) run through both ilia and the sacrum. Both ilia then keep the upper sacrum from sinking.",
+      points: [
+        "In a finite element study of H-type fractures, two screws came close to lumbopelvic fixation in stability",
+        "It needs only small incisions. Measure on CT first whether S1 and S2 have enough room",
+        "Consider lumbopelvic fixation when the corridor is narrow or the kyphosis or displacement is large",
+        "Because the bone inside the sacrum is weak, some surgeons use a transsacral bar tightened with nuts on both sides, or add cement",
+      ],
+      steps: ["Bring the upper sacrum back up with positioning and traction", "Pass a screw through S1 and both ilia", "Add a second screw at S2"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragment", "The reduction is shown as complete. In practice the fracture is often fixed with some displacement left", "The screws (7.3 mm wide at S1, 6.5 mm at S2) are placed where this model's S1 and S2 have the most room, found by calculation"],
     },
   },
 ];

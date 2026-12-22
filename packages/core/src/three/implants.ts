@@ -449,7 +449,7 @@ export class Implants {
       case "tensionBand":
         return this.addTensionBand(ctx, spec.bone, spec.side);
       case "transsacralScrew":
-        return this.addTranssacralScrew(ctx, spec.diameter ?? 7.3);
+        return this.addTranssacralScrew(ctx, spec.diameter ?? (spec.level === "S2" ? 6.5 : 7.3), spec.level === "S2" ? "2" : "");
       case "posteriorWallPlate":
         return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "wall_plate", side: spec.side, points: 8, screws: [1, 3, 7, 8], ends: [5, 5], radius: 1.75, name: "posterior-wall-plate", lift: 0.8 }, () => ({ half: 5 }));
       case "posteriorWallLag":
@@ -1167,15 +1167,15 @@ export class Implants {
   }
 
   /** 左の腸骨から S1 を通って右の腸骨まで。頭とワッシャーは左、右はねじの先が 3 mm 出る。 */
-  private addTranssacralScrew(ctx: SceneContext, d: number): void {
-    const [l, r] = ["transsacral_screw_L", "transsacral_screw_R"];
+  private addTranssacralScrew(ctx: SceneContext, d: number, level: "" | "2"): void {
+    const [l, r] = [`transsacral_screw${level}_L`, `transsacral_screw${level}_R`];
     if (!ctx.atlas.landmarks.has(l) || !ctx.atlas.landmarks.has(r)) return;
     const [entry, exit] = [v3(ctx.local(l)), v3(ctx.local(r))];
     const out = entry.clone().sub(exit).normalize();
     const total = entry.distanceTo(exit);
     const at = (x: number) => exit.clone().addScaledVector(out, x);
     const g = new THREE.Group();
-    g.name = "transsacral-screw";
+    g.name = `transsacral-screw${level}`;
     g.userData.axis = out.clone();
     g.add(cylinderBetween(at(total + 2), at(-3), d * 0.42, this.materials.ti));
     for (let x = -2; x < 40; x += 2.8) {
