@@ -1,4 +1,4 @@
-/** review-comments.json の 1 件 (/api/comments)。 */
+/** レビューコメント 1 件 (/api/comments)。公開版では id は Issue 番号。 */
 export interface ReviewComment {
   id: number;
   /** ページのパス (例: "/cases") */

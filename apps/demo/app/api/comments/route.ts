@@ -1,10 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { ReviewComment } from "@/lib/comments";
+import { denied, guarded, useFiles } from "@/lib/server/github";
+import { addIssue, listIssues, setIssueDone } from "@/lib/server/issues";
 
 /**
- * レビューコメントを review-comments.json (リポジトリ直下、.gitignore 済み) に保存する (開発サーバーのみ)。
- * 夜間改善ループはこのファイルの done: false を未対応コメントとして拾う。
+ * レビューコメントの保存。公開版は GitHub の Issue (ラベル review-comment、閉じると対応済み)、
+ * 開発サーバーは review-comments.json (リポジトリ直下、.gitignore 済み)。
+ * 夜間改善ループは done: false (開いている Issue) を未対応コメントとして拾う。
  */
 const FILE = path.resolve(process.cwd(), "../../review-comments.json");
 
@@ -17,29 +20,58 @@ async function readComments(): Promise<ReviewComment[]> {
   }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  // Issue は非公開リポジトリの内容なので、読むのにも合言葉が要る
+  const no = denied(req);
+  if (no) return no;
+  if (!useFiles) return guarded(async () => Response.json(await listIssues()));
   return Response.json(await readComments());
 }
 
-/** body: { add?: { page, target?, body }, done?: { id, done }, remove?: number[] } */
+interface Body {
+  add?: { page?: unknown; target?: unknown; body?: unknown };
+  done?: { id?: unknown; done?: unknown };
+  remove?: unknown;
+}
+
+function parseAdd(a: NonNullable<Body["add"]>) {
+  const text = typeof a.body === "string" ? a.body.trim().slice(0, 4000) : "";
+  const page = typeof a.page === "string" ? a.page : "";
+  const target = typeof a.target === "string" ? a.target : "";
+  if (!text || !/^\/[\w/-]*$/.test(page) || !/^[\w-]*$/.test(target)) return null;
+  return { page, target, body: text };
+}
+
+/** 一覧 API への反映は遅れることがあるので、書いた 1 件を差し込んで返す。 */
+async function postIssue(body: Body): Promise<Response> {
+  let changed: ReviewComment;
+  if (body.add) {
+    const add = parseAdd(body.add);
+    if (!add) return new Response("page and body are required", { status: 400 });
+    changed = await addIssue(add);
+  } else if (body.done && Number.isInteger(body.done.id)) {
+    changed = await setIssueDone(body.done.id as number, body.done.done === true);
+  } else {
+    return new Response("bad request", { status: 400 });
+  }
+  const others = (await listIssues()).filter((c) => c.id !== changed.id);
+  return Response.json([...others, changed].sort((a, b) => a.id - b.id));
+}
+
+/** body: { add?: { page, target?, body }, done?: { id, done }, remove?: number[] } (remove は開発サーバーのみ) */
 export async function POST(req: Request) {
-  if (process.env.NODE_ENV === "production") return new Response("disabled", { status: 403 });
-  const body = (await req.json().catch(() => null)) as {
-    add?: { page?: unknown; target?: unknown; body?: unknown };
-    done?: { id?: unknown; done?: unknown };
-    remove?: unknown;
-  } | null;
+  const no = denied(req);
+  if (no) return no;
+  const body = (await req.json().catch(() => null)) as Body | null;
   if (!body) return new Response("bad request", { status: 400 });
+  if (!useFiles) return guarded(() => postIssue(body));
   const list = await readComments();
   if (body.add) {
-    const text = typeof body.add.body === "string" ? body.add.body.trim() : "";
-    const page = typeof body.add.page === "string" ? body.add.page : "";
-    if (!text || !page.startsWith("/")) return new Response("page and body are required", { status: 400 });
+    const add = parseAdd(body.add);
+    if (!add) return new Response("page and body are required", { status: 400 });
     list.push({
       id: list.reduce((m, c) => Math.max(m, c.id), 0) + 1,
-      page,
-      target: typeof body.add.target === "string" ? body.add.target : "",
-      body: text.slice(0, 4000),
+      ...add,
       createdAt: new Date().toISOString(),
       done: false,
     });

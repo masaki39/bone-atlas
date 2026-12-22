@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Atlas, LandmarkOverrides, Vec3 } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas } from "@/components/AtlasCanvas";
+import { callApi } from "@/lib/api";
 import { useLocale } from "@/lib/i18n";
 
 const VIEWS: [ViewName, string, string][] = [
@@ -76,20 +77,27 @@ export default function EditorPage() {
     setMessage(t(`Moved ${selected} (not saved)`, `${selected} を移動しました (未保存)`));
   };
 
+  const post = (payload: object) => callApi("/api/landmarks", payload, t("Passphrase for saving", "保存用の合言葉"));
+  const deployNote = process.env.NODE_ENV === "production" ? t(" The site updates after the redeploy (about a minute).", " 再デプロイ後 (約 1 分) にサイトへ反映されます。") : "";
+
   const save = async () => {
-    const res = await fetch("/api/landmarks", { method: "POST", body: JSON.stringify({ set: pending }) });
+    const res = await post({ set: pending });
     if (!res.ok) {
       setMessage(t(`Save failed: ${res.status}`, `保存に失敗しました: ${res.status}`));
       return;
     }
     setManual((m) => new Set([...m, ...Object.keys(pending)]));
-    setMessage(t(`Saved ${Object.keys(pending).length} to assets/landmarks.manual.json`, `${Object.keys(pending).length} 件を assets/landmarks.manual.json に保存しました`));
+    setMessage(t(`Saved ${Object.keys(pending).length} to assets/landmarks.manual.json.`, `${Object.keys(pending).length} 件を assets/landmarks.manual.json に保存しました。`) + deployNote);
     setPending({});
   };
 
   const revert = async (id: string) => {
-    await fetch("/api/landmarks", { method: "POST", body: JSON.stringify({ remove: [id] }) });
-    setMessage(t(`Reverted ${id} to the automatic position. Reload to see it.`, `${id} を自動推定値に戻しました。再読み込みで反映されます。`));
+    const res = await post({ remove: [id] });
+    if (!res.ok) {
+      setMessage(t(`Revert failed: ${res.status}`, `元に戻せませんでした: ${res.status}`));
+      return;
+    }
+    setMessage(t(`Reverted ${id} to the automatic position. Reload to see it.`, `${id} を自動推定値に戻しました。再読み込みで反映されます。`) + deployNote);
     setManual((m) => new Set([...m].filter((x) => x !== id)));
   };
 

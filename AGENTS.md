@@ -46,6 +46,14 @@ npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
 
+## デプロイ
+
+公開版は https://bone-atlas.vercel.app (Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。
+
+- 閲覧は誰でもできる。保存 (`/api/comments`、`/api/landmarks`) には合言葉が要る。
+- 環境変数: `EDIT_PASSWORD` (合言葉)、`GITHUB_TOKEN` (このリポジトリだけの fine-grained PAT。Contents と Issues の読み書き)。ないときは保存だけが 503 になる。
+- `/editor` の保存は `assets/landmarks.manual.json` へのコミットになり、再デプロイで反映される。作業前に `git pull` する。
+
 ## 規約
 
 - 座標系は右手系・mm。+X = 患者の左、+Y = 上、+Z = 前。原点 = 左右大腿骨頭中心の中点。
@@ -58,5 +66,5 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。
-- レビューコメント: dev UI (`/cases` のコメント欄) から `review-comments.json` (リポジトリ直下、git 管理外) に保存される。形式は `[{ id, page, target, body, createdAt, done }]` で、`target` はシナリオ ID。`done: false` が未対応。対応したら dev UI のチェックか `POST /api/comments {"done": {"id": n, "done": true}}` で対応済みにする。
+- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID) が入る。未対応は `gh issue list --label review-comment` などで読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
 - 表示文は英語が既定で日本語にも対応する。新しい文言は両方を書く: シナリオは `scenarios.ts` (日本語) と `scenarios.en.ts` (英語)、デモは `useLocale().t(en, ja)`、単一ページ版は `UI` 表。

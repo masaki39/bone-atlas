@@ -44,7 +44,7 @@ pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?l
 - `/pelvic-tilt` PI stays constant while PT and SS trade places (`?tilt=20`)
 - `/spine` sagittal alignment
 - `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`
-- `/cases` also has a review comment box (dev server only): comments are saved to `review-comments.json` at the repository root (git-ignored), as `[{ id, page, target, body, createdAt, done }]`
+- `/cases` also has a review comment box: the deployed site (https://bone-atlas.vercel.app) saves comments as GitHub issues labelled `review-comment` and asks for a passphrase; the dev server saves them to `review-comments.json` (git-ignored)
 
 `pnpm site:build` writes a self-contained page (no network) to `apps/standalone/dist`.
 
