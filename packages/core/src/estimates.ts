@@ -68,7 +68,7 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   if (before.pose?.pelvicTilt || after.pose?.pelvicTilt) parts.push(ja ? "骨盤の傾き" : "pelvic tilt");
   const limbs = [before, after].flatMap((s) => s.fractures ?? []);
   const moved = limbs.filter((x) => x.fragments.some((f) => [...(f.rotate ?? []), ...(f.shift ?? [])].some((v) => v)));
-  if (limbs.some((x) => x.bend?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
+  if (limbs.some((x) => x.bend?.angle || x.turn?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
   if (moved.some((x) => x.osteotomy)) parts.push(ja ? "骨切り線の位置と開く角度" : "position of the osteotomy and its opening angle");
   if (moved.some((x) => !x.osteotomy)) parts.push(ja ? "骨折線の位置と骨片のずれ" : "position of the fracture lines and displacement of the fragments");
   for (const kind of Object.keys(NAME) as Kind[]) {

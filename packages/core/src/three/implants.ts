@@ -234,6 +234,7 @@ export class Implants {
       case "femoralShaftLock":
       case "femoralLag":
       case "femoralLock":
+      case "paoScrew":
       case "fibularPlate":
       case "fibularLag":
       case "malleolarScrew":
@@ -335,6 +336,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "tibialKeel":
         return this.addTibialKeel(ctx, spec.side);
+      case "paoScrew":
+        return this.addLimbScrew(ctx, `hip_${spec.side}`, `pao_screw${spec.index}`, spec.side, 4.5, `pao_screw${spec.index}_entry_${spec.side}`);
       case "fibularPlate":
         return this.addFibularPlate(ctx, spec.side);
       case "fibularLag":

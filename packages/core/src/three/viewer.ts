@@ -23,6 +23,7 @@ import {
   addAtlantoaxialOverlays,
   addNeckShaftOverlays,
   addTipApexOverlays,
+  addCenterEdgeOverlays,
   addLegAxisOverlays,
   addCervicalOverlays,
   addCoronalCobbOverlays,
@@ -498,7 +499,7 @@ export class AtlasViewer {
   /** ランドマークの (変形後の) 骨ローカル座標。 */
   landmarkLocal = (id: string): Vec3 => {
     const l = this.atlas!.landmark(id);
-    const bent = this.fractures.find((x) => x.bone === l.bone && x.bend);
+    const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn));
     const axes = bent ? limbAxes(this.atlas!, l.bone) : null;
     if (bent && axes) return bendPoint(bent, axes, l.position);
     const m = this.morphs.get(l.bone);
@@ -873,6 +874,8 @@ export class AtlasViewer {
         return addTipApexOverlays(this, "L");
       case "legAxisL":
         return addLegAxisOverlays(this, "L");
+      case "centerEdgeL":
+        return addCenterEdgeOverlays(this, "L");
     }
   }
 
@@ -1045,7 +1048,7 @@ export class AtlasViewer {
     const f = spec ? limbAxes(this.atlas!, id) : null;
     if (!spec || !f) return false;
     const list: THREE.Mesh[] = [];
-    if (spec.bend?.angle) {
+    if (spec.bend?.angle || spec.turn?.angle) {
       const src = rest;
       rest = new Float32Array(src.length);
       for (let i = 0; i < src.length; i += 3) rest.set(bendPoint(spec, f, [src[i], src[i + 1], src[i + 2]]), i);

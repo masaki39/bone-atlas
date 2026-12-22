@@ -12,7 +12,7 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)、寛骨 (原点は骨頭の中心、向きは体の軸)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
@@ -23,6 +23,9 @@ export function limbAxes(atlas: Atlas, bone: string): Axes | null {
 function computeAxes(atlas: Atlas, bone: string): Axes | null {
   const [name, side] = bone.split("_");
   if (name === "tibia" || name === "fibula" || atlas.bones.get(bone)?.group === "foot") return legAxes(atlas, side as Side);
+  if (name === "hip" && atlas.landmarks.has(`femoral_head_center_${side}`)) {
+    return { origin: atlas.landmark(`femoral_head_center_${side}`).position, left: [side === "R" ? -1 : 1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
+  }
   if (name !== "femur" || !atlas.landmarks.has(`femoral_shaft_prox_${side}`)) return null;
   const p = (id: string) => atlas.landmark(`${id}_${side}`).position;
   const [head, neck, prox, dist] = [p("femoral_head_center"), p("femoral_neck_center"), p("femoral_shaft_prox"), p("femoral_shaft_dist")];
@@ -46,9 +49,15 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const b = spec.bend;
+  const { bend: b, turn } = spec;
+  if (turn?.angle) {
+    const [l, u, a] = toLocal(f, p);
+    const t = Math.max(0, Math.min(1, (turn.to - Math.hypot(l, u, a)) / (turn.to - turn.from)));
+    const r = (turn.angle * t * t * (3 - 2 * t) * Math.PI) / 180;
+    p = fromLocal(f, [l * Math.cos(r) - u * Math.sin(r), l * Math.sin(r) + u * Math.cos(r), a]);
+  }
   if (!b?.angle) return p;
   const [l, u, a] = toLocal(f, p);
   const t = Math.max(0, Math.min(1, (b.from - u) / (b.from - b.to)));
@@ -110,9 +119,12 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const [a, b] = [from.find((x) => x.bone === bone), to.find((x) => x.bone === bone)];
     const bend = b?.bend ?? a?.bend;
     const angle = (a?.bend?.angle ?? 0) + ((b?.bend?.angle ?? 0) - (a?.bend?.angle ?? 0)) * t;
+    const turn = b?.turn ?? a?.turn;
+    const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
     return {
       bone,
       ...(bend && { bend: { ...bend, angle } }),
+      ...(turn && { turn: { ...turn, angle: turned } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
         const [p, q] = [partOf(a, base), partOf(b, base)];
         return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
@@ -255,6 +267,34 @@ export function proximalTibia(side: Side, { varus = 0, opening }: { varus?: numb
     { bone: `tibia_${side}`, bend, osteotomy: true, fragments: cut ? [{ planes: [HTO_PLANE] }, distal] : [distal] },
     { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [distal] },
   ];
+}
+
+// ------------------------------------------------------------ 寛骨臼
+
+/**
+ * 寛骨臼周囲骨切り術の骨片: 恥骨 (腸恥隆起の内側)・腸骨 (上前腸骨棘のすぐ下)・後柱 (後方に骨を残す 2 面)・坐骨 (寛骨臼の下)。
+ * 平面で近似したもの (推定)
+ */
+const PAO_PLANES: CutPlane[] = [
+  { n: [0.928, 0, -0.371], k: -48 },
+  { n: [0, -0.944, 0.33], k: -43.5 },
+  { n: [0, -0.35, 0.937], k: -27.2 },
+  { n: [0, 0.14, 0.99], k: -28.7 },
+  { n: [0, 1, 0], k: -30 },
+];
+
+/**
+ * 寛骨臼形成不全 (骨頭の外側の被覆が足りない) と、寛骨臼周囲骨切り術。骨頭の中心のまわりに回すので、関節の適合は変わらない。
+ * dysplasia: 被覆が減る角度、correction: 骨片を外側へ倒して被覆を戻す角度 (度。省略すると骨切りしない)。
+ */
+export function acetabularDysplasia(side: Side, { dysplasia = 0, correction }: { dysplasia?: number; correction?: number } = {}): FractureSpec {
+  const cut = correction !== undefined;
+  return {
+    bone: `hip_${side}`,
+    turn: { from: 34, to: 72, angle: dysplasia },
+    osteotomy: true,
+    fragments: [...(cut ? [{ planes: PAO_PLANES, rotate: [0, 0, -correction] as Local }] : []), { planes: [] }],
+  };
 }
 
 // ------------------------------------------------------------ 人工膝関節

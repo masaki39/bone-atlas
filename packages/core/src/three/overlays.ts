@@ -1,4 +1,4 @@
-import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, hipKneeAnkle, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, hipKneeAnkle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
@@ -182,6 +182,25 @@ export function addLegAxisOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["leg-axis", "leg-plateau"]) viewer.removeOverlay(id);
     for (const id of ["WBL", "HKA"]) viewer.removeLabel(id);
+  };
+}
+
+/** LCE 角: 骨頭の中心から、垂線と寛骨臼の外側縁へ引いた線。 */
+export function addCenterEdgeOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const [center, edge] = [`femoral_head_center_${side}`, `acetabular_edge_${side}`];
+  const out = side === "L" ? 1 : -1;
+  // 骨頭に隠れないよう、前へずらして描く
+  const front = (p: Vec3): Vec3 => add(p, [0, 0, 32]);
+  const beyond = (g: PointLookup, k: number): Vec3 => add(g(center), scale(sub(g(edge), g(center)), k));
+  viewer.addOverlay("lce-vertical", (g) => {
+    const w = normalize(sub(g("femoral_head_center_L"), g("femoral_head_center_R")));
+    return [front(g(center)), front(add(g(center), scale([-w[1], w[0], 0], 55)))];
+  }, { color: 0x40c4ff });
+  viewer.addOverlay("lce-edge", (g) => [front(g(center)), front(beyond(g, 1.7))], { color: 0xffa940 });
+  viewer.addLabel("LCE", (g) => add(g(center), [out * 62, 62, 32]), (g) => `LCE ${lateralCenterEdge(g, side).toFixed(0)}°`, undefined, (g) => front(beyond(g, 1.7)));
+  return () => {
+    for (const id of ["lce-vertical", "lce-edge"]) viewer.removeOverlay(id);
+    viewer.removeLabel("LCE");
   };
 }
 

@@ -1,4 +1,4 @@
-import { femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur } from "../fracture";
+import { acetabularDysplasia, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -40,6 +40,10 @@ const arthritis: SceneSpec = {
   soft: { ...none, hips: [{ side: "L", wear: 1, femurSpurs: 1, rimSpurs: 1 }] },
   ghost: ["hip_L"],
 };
+/** 寛骨臼形成不全: 被覆が減る角度と、骨切りで戻す角度 (度) */
+const DYSPLASIA = 20;
+const PAO_FOCUS = ["ASIS_L", "iliac_crest_top_L", "greater_trochanter_L", "ischial_tuberosity_L"];
+const dysplastic: SceneSpec = { fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA })], soft: none, overlays: ["centerEdgeL"] };
 /** カップを入れる間、大腿骨をよける量 (外側, 上, 前) */
 const RETRACTED: [number, number, number] = [16, -14, 6];
 
@@ -329,6 +333,68 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the centre of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
+    },
+  },
+  {
+    id: "acetabular-dysplasia",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "寛骨臼形成不全 (左)",
+    name_en: "Acetabular dysplasia (left)",
+    summary: "寛骨臼が浅く外側を向き、骨頭の外側が十分に覆われていない。体重が狭い範囲にかかり、軟骨が傷みやすい。",
+    points: ["LCE 角は、骨頭の中心から上げた垂線と、寛骨臼の外側縁へ引いた線の角度。25〜40° が正常の目安", "20° 未満を形成不全、20〜25° を境界域とすることが多い", "被覆が足りないまま負担が続くと、若いうちから変形性股関節症に進むことがある"],
+    groups: GROUPS,
+    focus: PAO_FOCUS,
+    view: "anterior",
+    measures: m("LCE-L"),
+    before: { soft: none, overlays: ["centerEdgeL"] },
+    after: dysplastic,
+    beforeLabel: "もとの形",
+    afterLabel: "寛骨臼形成不全",
+    assumptions: ["寛骨臼を骨頭の中心のまわりに 20° 回して、外側の被覆を減らしたもの。実際には、寛骨臼が浅い、骨頭が外側へずれる、前方の被覆も足りないなどの変化が加わる"],
+    en: {
+      name: "Acetabular dysplasia (left)",
+      summary: "The acetabulum is shallow and faces laterally, leaving the lateral part of the femoral head uncovered. Load concentrates on a small area and the cartilage is prone to damage.",
+      points: ["The LCE angle lies between a vertical line from the centre of the femoral head and a line to the lateral edge of the acetabulum; about 25–40° is normal", "Less than 20° is usually called dysplasia, and 20–25° borderline", "With continued overload, osteoarthritis may develop at a young age"],
+      beforeLabel: "Original shape",
+      afterLabel: "Acetabular dysplasia",
+      assumptions: ["The acetabulum is rotated by 20° about the centre of the femoral head to reduce the lateral coverage. In patients, a shallow socket, lateral migration of the head and poor anterior coverage are often added"],
+    },
+  },
+  {
+    id: "periacetabular-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "寛骨臼周囲骨切り術 (左、PAO)",
+    name_en: "Periacetabular osteotomy (left, PAO)",
+    summary: "寛骨臼のまわりの坐骨・恥骨・腸骨・後柱を切り、寛骨臼を含む骨片を外側へ倒して骨頭を覆う。腸骨稜からのスクリューで固定する。",
+    points: ["後柱の後ろ半分を残すので骨盤の輪が保たれ、固定が安定しやすい", "後柱を切る線が Y 軟骨を通るので、Y 軟骨が閉じてから行う", "軟骨がまだ保たれている 40 歳未満の股関節では、人工関節にならずに済む割合が 10 年で約 91%、20 年で約 68% と報告されている"],
+    groups: GROUPS,
+    focus: PAO_FOCUS,
+    view: "anterior",
+    measures: m("LCE-L"),
+    before: dysplastic,
+    after: {
+      ...dysplastic,
+      fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA, correction: 18 })],
+      ghost: ["hip_L"],
+      implants: ([1, 2, 3] as const).map((index) => ({ kind: "paoScrew", side: "L", index })),
+    },
+    steps: (before, after) => [{ ...before, fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA, correction: 3 })] }, { ...after, ghost: [], implants: [] }],
+    stepLabels: ["坐骨・恥骨・腸骨・後柱を順に切り、骨片を動くようにする", "骨片を外側へ倒して骨頭を覆う", "腸骨稜から 3 本のスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの線は平面で近似したもの。回す角度 18° は、LCE 角が正常の範囲に入るように決めた値", "骨片は骨頭の中心のまわりに外側へだけ回している。実際には前方の被覆も合わせて調整する", "スクリューの本数・位置・太さ"],
+    en: {
+      name: "Periacetabular osteotomy (left, PAO)",
+      summary: "The ischium, pubis, ilium and posterior column are cut around the acetabulum. The fragment is tilted laterally to cover the femoral head and fixed with screws from the iliac crest.",
+      points: ["The back half of the posterior column is left intact, which preserves the pelvic ring and makes the fixation more stable", "The posterior cut crosses the triradiate cartilage, so the operation waits until this cartilage has closed", "In patients under 40 with little cartilage damage, about 91% of hips avoid replacement for 10 years and about 68% for 20 years"],
+      steps: ["Cut the ischium, pubis, ilium and posterior column in turn to free the fragment", "Tilt the fragment laterally to cover the femoral head", "Fix it with three screws from the iliac crest"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The cuts are approximated by flat planes. The 18° rotation is chosen to bring the LCE angle into the normal range", "The fragment is only rotated laterally about the centre of the femoral head. In practice the anterior coverage is adjusted as well", "The number, position and diameter of the screws"],
     },
   },
 ];
