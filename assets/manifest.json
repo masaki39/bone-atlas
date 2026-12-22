@@ -2419,6 +2419,344 @@
       "method": "auto"
     },
     {
+      "id": "distal_plate1_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 1",
+      "name_ja": "大腿骨遠位プレートの位置 1",
+      "position": [
+        -110.43,
+        -423.31,
+        2.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.93,
+        "ny": -0.33,
+        "nz": 0.17
+      }
+    },
+    {
+      "id": "distal_plate2_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 2",
+      "name_ja": "大腿骨遠位プレートの位置 2",
+      "position": [
+        -110.4,
+        -409.31,
+        4.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.94,
+        "ny": 0.19,
+        "nz": 0.29
+      }
+    },
+    {
+      "id": "distal_plate3_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 3",
+      "name_ja": "大腿骨遠位プレートの位置 3",
+      "position": [
+        -106.02,
+        -395.31,
+        7.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.97,
+        "ny": 0.24,
+        "nz": 0.08
+      }
+    },
+    {
+      "id": "distal_plate4_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 4",
+      "name_ja": "大腿骨遠位プレートの位置 4",
+      "position": [
+        -102.49,
+        -379.31,
+        11.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.99,
+        "ny": 0.12,
+        "nz": 0.09
+      }
+    },
+    {
+      "id": "distal_plate5_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 5",
+      "name_ja": "大腿骨遠位プレートの位置 5",
+      "position": [
+        -101.61,
+        -361.31,
+        14.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.99,
+        "ny": 0.02,
+        "nz": 0.12
+      }
+    },
+    {
+      "id": "distal_plate6_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 6",
+      "name_ja": "大腿骨遠位プレートの位置 6",
+      "position": [
+        -101.93,
+        -343.31,
+        15.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.99,
+        "ny": -0.06,
+        "nz": 0.08
+      }
+    },
+    {
+      "id": "distal_plate7_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 7",
+      "name_ja": "大腿骨遠位プレートの位置 7",
+      "position": [
+        -102.61,
+        -325.31,
+        15.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -1.0,
+        "ny": -0.04,
+        "nz": -0.04
+      }
+    },
+    {
+      "id": "distal_plate7_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, screw 7 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 7 の先端",
+      "position": [
+        -67.29,
+        -325.31,
+        15.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate8_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 8",
+      "name_ja": "大腿骨遠位プレートの位置 8",
+      "position": [
+        -103.23,
+        -307.31,
+        15.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.99,
+        "ny": -0.08,
+        "nz": -0.12
+      }
+    },
+    {
+      "id": "distal_plate8_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, screw 8 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 8 の先端",
+      "position": [
+        -70.94,
+        -307.31,
+        15.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate9_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 9",
+      "name_ja": "大腿骨遠位プレートの位置 9",
+      "position": [
+        -105.2,
+        -289.31,
+        15.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.98,
+        "ny": -0.11,
+        "nz": -0.16
+      }
+    },
+    {
+      "id": "distal_plate9_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, screw 9 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 9 の先端",
+      "position": [
+        -74.0,
+        -289.31,
+        15.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate10_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, point 10",
+      "name_ja": "大腿骨遠位プレートの位置 10",
+      "position": [
+        -107.16,
+        -271.31,
+        15.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.99,
+        "ny": -0.1,
+        "nz": -0.11
+      }
+    },
+    {
+      "id": "distal_plate10_tip_R",
+      "bone": "femur_R",
+      "name_en": "Distal femoral plate, screw 10 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 10 の先端",
+      "position": [
+        -76.8,
+        -271.31,
+        15.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw1_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 1 entry",
+      "name_ja": "顆部のロッキングスクリュー 1 の刺入点",
+      "position": [
+        -111.2,
+        -421.31,
+        -3.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 1 tip",
+      "name_ja": "顆部のロッキングスクリュー 1 の先端",
+      "position": [
+        -37.98,
+        -421.31,
+        -3.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw2_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 2 entry",
+      "name_ja": "顆部のロッキングスクリュー 2 の刺入点",
+      "position": [
+        -109.73,
+        -421.31,
+        7.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 2 tip",
+      "name_ja": "顆部のロッキングスクリュー 2 の先端",
+      "position": [
+        -41.29,
+        -421.31,
+        7.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw3_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 3 entry",
+      "name_ja": "顆部のロッキングスクリュー 3 の刺入点",
+      "position": [
+        -112.0,
+        -410.31,
+        -0.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw3_tip_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 3 tip",
+      "name_ja": "顆部のロッキングスクリュー 3 の先端",
+      "position": [
+        -37.59,
+        -410.31,
+        -0.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw4_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 4 entry",
+      "name_ja": "顆部のロッキングスクリュー 4 の刺入点",
+      "position": [
+        -108.71,
+        -410.31,
+        10.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw4_tip_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 4 tip",
+      "name_ja": "顆部のロッキングスクリュー 4 の先端",
+      "position": [
+        -42.28,
+        -410.31,
+        10.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw5_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 5 entry",
+      "name_ja": "顆部のロッキングスクリュー 5 の刺入点",
+      "position": [
+        -106.81,
+        -398.31,
+        7.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw5_tip_R",
+      "bone": "femur_R",
+      "name_en": "Condylar locking screw 5 tip",
+      "name_ja": "顆部のロッキングスクリュー 5 の先端",
+      "position": [
+        -45.92,
+        -398.31,
+        7.78
+      ],
+      "method": "auto"
+    },
+    {
       "id": "calcaneal_ant_process_R",
       "bone": "calcaneus_R",
       "name_en": "Highest point of the anterior process of the calcaneus",
@@ -5757,6 +6095,344 @@
         64.5,
         -777.87,
         6.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate1_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 1",
+      "name_ja": "大腿骨遠位プレートの位置 1",
+      "position": [
+        110.53,
+        -420.88,
+        5.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.94,
+        "ny": -0.25,
+        "nz": 0.22
+      }
+    },
+    {
+      "id": "distal_plate2_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 2",
+      "name_ja": "大腿骨遠位プレートの位置 2",
+      "position": [
+        108.9,
+        -406.88,
+        7.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.93,
+        "ny": 0.2,
+        "nz": 0.29
+      }
+    },
+    {
+      "id": "distal_plate3_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 3",
+      "name_ja": "大腿骨遠位プレートの位置 3",
+      "position": [
+        104.97,
+        -392.88,
+        10.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.97,
+        "ny": 0.18,
+        "nz": 0.13
+      }
+    },
+    {
+      "id": "distal_plate4_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 4",
+      "name_ja": "大腿骨遠位プレートの位置 4",
+      "position": [
+        101.75,
+        -376.88,
+        14.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.99,
+        "ny": 0.06,
+        "nz": 0.13
+      }
+    },
+    {
+      "id": "distal_plate5_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 5",
+      "name_ja": "大腿骨遠位プレートの位置 5",
+      "position": [
+        101.2,
+        -358.88,
+        17.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.99,
+        "ny": -0.01,
+        "nz": 0.14
+      }
+    },
+    {
+      "id": "distal_plate6_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 6",
+      "name_ja": "大腿骨遠位プレートの位置 6",
+      "position": [
+        101.5,
+        -340.88,
+        18.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.98,
+        "ny": -0.05,
+        "nz": 0.17
+      }
+    },
+    {
+      "id": "distal_plate7_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 7",
+      "name_ja": "大腿骨遠位プレートの位置 7",
+      "position": [
+        102.4,
+        -322.88,
+        18.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.99,
+        "ny": -0.04,
+        "nz": 0.12
+      }
+    },
+    {
+      "id": "distal_plate7_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, screw 7 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 7 の先端",
+      "position": [
+        67.66,
+        -322.88,
+        18.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate8_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 8",
+      "name_ja": "大腿骨遠位プレートの位置 8",
+      "position": [
+        103.74,
+        -304.88,
+        18.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.99,
+        "ny": -0.11,
+        "nz": 0.09
+      }
+    },
+    {
+      "id": "distal_plate8_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, screw 8 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 8 の先端",
+      "position": [
+        70.86,
+        -304.88,
+        18.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate9_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 9",
+      "name_ja": "大腿骨遠位プレートの位置 9",
+      "position": [
+        105.68,
+        -286.88,
+        18.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.99,
+        "ny": -0.1,
+        "nz": -0.01
+      }
+    },
+    {
+      "id": "distal_plate9_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, screw 9 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 9 の先端",
+      "position": [
+        74.05,
+        -286.88,
+        18.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "distal_plate10_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, point 10",
+      "name_ja": "大腿骨遠位プレートの位置 10",
+      "position": [
+        107.51,
+        -268.88,
+        18.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.99,
+        "ny": -0.1,
+        "nz": -0.01
+      }
+    },
+    {
+      "id": "distal_plate10_tip_L",
+      "bone": "femur_L",
+      "name_en": "Distal femoral plate, screw 10 tip",
+      "name_ja": "大腿骨遠位プレートのスクリュー 10 の先端",
+      "position": [
+        76.65,
+        -268.88,
+        18.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw1_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 1 entry",
+      "name_ja": "顆部のロッキングスクリュー 1 の刺入点",
+      "position": [
+        111.75,
+        -418.88,
+        -0.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 1 tip",
+      "name_ja": "顆部のロッキングスクリュー 1 の先端",
+      "position": [
+        37.98,
+        -418.88,
+        -0.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw2_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 2 entry",
+      "name_ja": "顆部のロッキングスクリュー 2 の刺入点",
+      "position": [
+        109.0,
+        -418.88,
+        10.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 2 tip",
+      "name_ja": "顆部のロッキングスクリュー 2 の先端",
+      "position": [
+        42.07,
+        -418.88,
+        10.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw3_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 3 entry",
+      "name_ja": "顆部のロッキングスクリュー 3 の刺入点",
+      "position": [
+        110.58,
+        -407.88,
+        2.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw3_tip_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 3 tip",
+      "name_ja": "顆部のロッキングスクリュー 3 の先端",
+      "position": [
+        38.32,
+        -407.88,
+        2.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw4_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 4 entry",
+      "name_ja": "顆部のロッキングスクリュー 4 の刺入点",
+      "position": [
+        107.19,
+        -407.88,
+        13.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw4_tip_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 4 tip",
+      "name_ja": "顆部のロッキングスクリュー 4 の先端",
+      "position": [
+        44.44,
+        -407.88,
+        13.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw5_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 5 entry",
+      "name_ja": "顆部のロッキングスクリュー 5 の刺入点",
+      "position": [
+        105.63,
+        -395.88,
+        10.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "condyle_screw5_tip_L",
+      "bone": "femur_L",
+      "name_en": "Condylar locking screw 5 tip",
+      "name_ja": "顆部のロッキングスクリュー 5 の先端",
+      "position": [
+        48.22,
+        -395.88,
+        10.02
       ],
       "method": "auto"
     },

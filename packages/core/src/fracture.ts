@@ -235,6 +235,24 @@ export function femoralShaftFracture(side: Side, m: { flexion?: number; abductio
   };
 }
 
+/** 遠位部骨折の高さ (局所座標 u) と、膝の中心 */
+const DISTAL_LEVEL = -343;
+const KNEE: Local = [4.6, -416.9, -24.9];
+
+/**
+ * 大腿骨遠位部骨折 (顆上部)。遠位の骨片は腓腹筋に引かれ、膝を中心に近位の端が後ろへ傾く。脛骨・腓骨・膝蓋骨は骨片と一緒に動く。
+ * extension: 傾く角度 (度)、shortening: 上への転位、posterior: 後ろへの転位 (mm)。
+ */
+export function distalFemurFracture(side: Side, m: { extension?: number; shortening?: number; posterior?: number } = {}): FractureSpec[] {
+  const { extension = 0, shortening = 0, posterior = 0 } = m;
+  const shift: Local = [0, shortening, -posterior];
+  const frame = `femur_${side}`;
+  return [
+    { bone: frame, fragments: [{ planes: [{ n: [0.17, 0.985, 0], k: DISTAL_LEVEL }] }, { planes: [], pivot: KNEE, rotate: [-extension, 0, 0], shift }] },
+    ...["tibia", "fibula", "patella"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 /** 骨折のない大腿骨を動かす (股関節症で骨頭が外上方へ寄る、手術で引き出すなど)。 */
 export const shiftedFemur = (side: Side, shift: Local): FractureSpec => ({ bone: `femur_${side}`, fragments: [{ planes: [], shift }] });
 
