@@ -301,6 +301,7 @@ export class Implants {
     const technique = spec.technique ?? (bone === "sacrum" ? "S1" : region === "cervical" && bone !== "C2" && bone !== "C7" ? "lateralMass" : "pedicle");
     const ids: Record<string, [string, string]> = {
       pedicle: [`${bone}_screw_entry_${side}`, `${bone}_screw_tip_${side}`],
+      cbt: [`${bone}_cbt_entry_${side}`, `${bone}_cbt_tip_${side}`],
       S1: [`S1_screw_entry_${side}`, `S1_screw_tip_${side}`],
       lateralMass: [`${bone}_lateral_mass_${side}`, `${bone}_lms_tip_${side}`],
       S2AI: [`S2AI_entry_${side}`, `S2AI_tip_${side}`],
@@ -314,6 +315,7 @@ export class Implants {
     const cervical = region === "cervical";
     const usual =
       technique === "lateralMass" ? SCREW_DIAMETER.lateralMass
+        : technique === "cbt" ? SCREW_DIAMETER.cbt
         : technique === "S1" ? SCREW_DIAMETER.S1
         : technique === "S2AI" ? SCREW_DIAMETER.S2AI
         : technique === "iliac" ? SCREW_DIAMETER.iliac
@@ -361,8 +363,7 @@ export class Implants {
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
   }
 
-  /** 前方からの歯突起スクリュー (中空の部分ねじ 1 本、ロッドとはつながない)。 */
-  /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。 */
+  /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。ロッドとはつながない。 */
   private addLagScrew(ctx: SceneContext, eid: string, tid: string, d: number, name: string): void {
     if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
     const entry = v3(ctx.local(eid));

@@ -3,7 +3,7 @@ import type { Landmark, Side, Vec3 } from "./types";
 /*
  * 分離部修復術 (Buck 法) のスクリューの派生ランドマーク。
  * 椎弓の下縁から分離部を貫いて椎弓根の基部へ向かう軸。頭側 45°・外側 20° で、文献の向き (外側 30°) を
- * 目安に、このモデルの L5 の骨に収まるように選んだ推定 (test/deform.test.ts が骨の中にあることを確かめる)。
+ * 目安に、このモデルの L5 の骨に収まるように選んだ推定 (test/parsScrew.test.ts が骨の中にあることを確かめる)。
  */
 
 const point = (side: Side, end: "entry" | "tip", position: Vec3): Landmark => ({

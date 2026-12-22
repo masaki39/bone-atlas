@@ -176,7 +176,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "burst-fracture-axial": t(
     "Burst fracture L1 (axial)",
     "Axial section through L1. A fragment of the posterior wall is driven into the canal and presses on the dural sac from the front; the body also spreads sideways.",
-    ["Axial CT tells it from a compression fracture, whose posterior wall is intact", "At this level the dural sac holds the conus medullaris and cauda equina", "The size of the fragment does not always match the neurological deficit"],
+    ["Axial CT tells it from a compression fracture, whose posterior wall is intact", "At this level the dural sac holds the conus medullaris and cauda equina", "In the lumbar spine the degree of canal narrowing does not always match the neurological deficit"],
     "Normal",
     "Burst fracture",
     ["The width and height of the fragment and the sideways spread of the body are chosen for illustration"],
@@ -287,6 +287,15 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     "After PLIF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Height of the cranial lamina that is kept (above 28% of the body height from the lower endplate)"],
     ["Remove the lower lamina and both facet joints", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with screws and rods"],
+  ),
+  "cbt-plif": t(
+    "PLIF with cortical bone trajectory screws L4/5",
+    "Screws enter from the medial side of the lamina and run outward and upward. The entry point is more medial than for ordinary pedicle screws, so the muscles need not be stripped as far laterally.",
+    ["Entry at the lower medial edge of the pedicle (5 o'clock on the left and 7 o'clock on the right, seen from behind); 8–9° lateral and 25–26° cranial", "It engages the hard cortical bone of the lamina and pedicle, and is reported to resist pull-out even in osteoporosis", "It relies on the cortical bone of the pars, so the decompression keeps the bone around the entry points; it does not suit a vertebra with spondylolysis"],
+    "Degenerative slip",
+    "After fixation",
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Screw diameter (4.5 mm) and length (32 mm) are chosen to fit the bone of this model", "The extent of bone removal is chosen to keep the bone at the entry points"],
+    ["Remove the lower lamina and the medial facets", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with CBT screws and rods"],
   ),
   tlif: t(
     "Transforaminal lumbar interbody fusion (TLIF)",

@@ -184,7 +184,7 @@ export interface SoftTissueSpec {
 
 // ------------------------------------------------------------ インプラント
 
-export type ScrewTechnique = "pedicle" | "lateralMass" | "S1" | "S2AI" | "iliac";
+export type ScrewTechnique = "pedicle" | "cbt" /* 皮質骨軌道 (L4・L5) */ | "lateralMass" | "S1" | "S2AI" | "iliac";
 
 export type CageType = "PLIF" | "TLIF" | "LLIF" | "OLIF" | "ALIF" | "ACDF" | "TDR";
 
@@ -255,6 +255,7 @@ export const SCREW_DIAMETER: Record<string, number> = {
   lateralMass: 3.5,
   odontoid: 3.5,
   pars: 4.5,
+  cbt: 3.8, // 軸。描くネジ山を含めた外径が 4.5
   thoracic: 5.5,
   lumbar: 6.5,
   S1: 7.0,
