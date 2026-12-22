@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { supracondylarFracture, type FractureSpec } from "../src/fracture";
+import { supracondylarFracture } from "../src/fracture";
+import type { FractureSpec } from "../src/scene";
 import { SCENARIOS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import { atlas, geometry, insideMesh } from "./helpers";
