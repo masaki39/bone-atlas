@@ -41,6 +41,18 @@ const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
 const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
 const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
 
+/** 下腿の区画 (左)。ふくらはぎの太い所の輪切りを、膝の側から足先へ向かって見る */
+const compartments = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, toesUp: true, jointLigaments: [{ kind: "legCompartments", side: "L", ...state }] });
+const COMPARTMENT: Pick<ScenarioDef, "region" | "groups" | "focus" | "hidden" | "section" | "view" | "measures"> = {
+  region: "knee",
+  groups: ["leg"],
+  focus: ["leg_crest4_L", "leg_medial4_L", "leg_fibula_front4_L", "calf_back_L"],
+  hidden: ["femur_L", "femur_R", "patella_L", "patella_R", "tibia_R", "fibula_R"],
+  section: { landmark: "leg_crest4_L", fill: true },
+  view: "superior",
+  measures: [],
+};
+
 /** 後十字靱帯 (左)。大腿骨の付着部は内側顆にあるので、左膝の外側半分を取り除いて左から見る */
 const PCL_FOCUS = ["pcl_femur_L", "pcl_femur_exit_L", "pcl_tibia_entry_L"];
 const PCL_HIDDEN = ["patella_R", "patella_L", "femur_R", "tibia_R", "fibula_R"];
@@ -1210,6 +1222,76 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The position (14 mm apart), width (2.5 mm) and number of the tunnels and the pattern of the sutures", "The width, thickness and shape of the tendons and muscle", "Reinforcing sutures and repair of the retinacula are not drawn"],
+    },
+  },
+  {
+    ...COMPARTMENT,
+    id: "leg-compartment-syndrome",
+    category: "trauma",
+    topic: "injury",
+    name_ja: "下腿の急性コンパートメント症候群 (左)",
+    name_en: "Acute compartment syndrome of the leg (left)",
+    summary: "骨折などで筋がむくみ、伸びない筋膜に囲まれた区画の圧が上がって、筋と神経に血が通わなくなる。左のすねの輪切りを、膝の側から足先へ向かって見た図。上が前、左が外側。赤が前方、橙が外側、紫が深後方、桃が浅後方の区画。",
+    points: [
+      "区画は、脛骨・腓骨・骨間膜・筋膜で仕切られた 4 つ。前方には深腓骨神経と前脛骨動脈、外側には浅腓骨神経、深後方には脛骨神経・後脛骨動脈・腓骨動脈が通る。ほとんどの例で前方の区画が侵される",
+      "約 75% は骨折による。1 年に男性で 10 万人あたり 7.3 人、女性で 0.7 人。35 歳以下に多い",
+      "けがに見合わない強い痛みと、足趾を他動的に動かしたときの痛みが手がかりになる。足背の動脈は最後まで触れることが多く、脈があっても否定できない",
+      "診断は診察が基本。意識のない人などでは区画の圧を測り、拡張期血圧との差が 30 mmHg 以下なら筋膜切開を考える",
+      "神経は 30 分ほどで働きが落ち始め、筋の働きは 4 時間、8〜24 時間の虚血では戻らなくなることがある",
+    ],
+    before: compartments(),
+    after: compartments({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "コンパートメント症候群",
+    assumptions: ["筋の厚み、皮膚までの距離と、区画の境の細かい形 (骨の縁の位置は骨のモデルから取った)", "神経と血管の太さと、区画の中での位置", "むくんでふくらむ量 (4 mm)。4 つの区画すべてを同じだけふくらませた"],
+    en: {
+      name: "Acute compartment syndrome of the leg (left)",
+      summary: "Muscle swells after a fracture or other injury. The fascia around it does not stretch, so pressure in the compartment rises and blood no longer reaches the muscle and nerves. The left leg is cut across and seen from the knee toward the foot, with the front up and the outer side on the left. Red is the anterior compartment, orange the lateral, purple the deep posterior and pink the superficial posterior.",
+      points: [
+        "The tibia, fibula, interosseous membrane and fascia divide the leg into four compartments. The anterior holds the deep peroneal nerve and anterior tibial artery, the lateral the superficial peroneal nerve, and the deep posterior the tibial nerve and the posterior tibial and peroneal arteries. The anterior compartment is affected in nearly all cases",
+        "About 75% of cases follow a fracture. The yearly incidence is 7.3 per 100,000 men and 0.7 per 100,000 women, and people aged 35 or under are at greater risk",
+        "Pain out of proportion to the injury, and pain when the toes are moved passively, are the main clues. The pulse in the foot is usually still present, so feeling it does not rule the condition out",
+        "The diagnosis is clinical. When someone is unconscious or cannot be assessed, compartment pressure is measured; a difference of 30 mmHg or less from the diastolic pressure points to fasciotomy",
+        "Nerve function starts to fall within about 30 minutes and muscle function within 4 hours. After 8 to 24 hours of ischemia the loss may be permanent",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Compartment syndrome",
+      assumptions: ["The thickness of the muscles, the distance to the skin and the detailed shape of the septa (the bony borders come from the bone models)", "The size of the nerves and vessels and their position within each compartment", "The amount of swelling (4 mm), applied equally to all four compartments"],
+    },
+  },
+  {
+    ...COMPARTMENT,
+    id: "leg-fasciotomy",
+    category: "surgery",
+    topic: "decompression",
+    name_ja: "下腿の筋膜切開術 (左)",
+    name_en: "Fasciotomy of the leg (left)",
+    summary: "すねの前外側と後内側の 2 か所を縦に切り、4 つの区画の筋膜をすべて開いて圧を下げる。左のすねの輪切りを、膝の側から足先へ向かって見た図。上が前、左が外側。",
+    points: [
+      "急性コンパートメント症候群と判断したら、できるだけ早く行う緊急手術",
+      "前外側の切開から前方と外側の区画を、後内側の切開から浅後方と深後方の区画を開く。2 か所の切開がもっとも多く使われるが、外側 1 か所から 4 つとも開く方法もある",
+      "皮膚の切開は 15〜16 cm 以上にする。短いと圧が十分に下がらない",
+      "前外側では浅腓骨神経、後内側では大伏在静脈と伏在神経を傷つけないように注意する",
+      "傷は開いたままにして、24〜72 時間ごとに手術室で確かめ、死んだ筋を取り除く。7〜10 日で閉じるか、植皮で覆う",
+    ],
+    before: compartments({ swollen: true }),
+    after: compartments({ released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "切開後",
+    assumptions: ["切開の位置と、傷が開く幅", "開いた所から筋がふくらみ出る量", "筋の厚み、皮膚までの距離、神経と血管の位置", "皮下の静脈と伏在神経は描いていない"],
+    en: {
+      name: "Fasciotomy of the leg (left)",
+      summary: "Two lengthwise incisions, one at the front and outer side and one at the back and inner side, open the fascia of all four compartments to lower the pressure. The left leg is cut across and seen from the knee toward the foot, with the front up and the outer side on the left.",
+      points: [
+        "An emergency operation, done as soon as acute compartment syndrome is diagnosed",
+        "The anterolateral incision opens the anterior and lateral compartments, and the posteromedial incision the superficial and deep posterior ones. Two incisions are used most often; all four can also be reached through one lateral incision",
+        "The skin incisions should be at least 15–16 cm long. Shorter ones may not relieve the pressure",
+        "The superficial peroneal nerve is at risk through the anterolateral incision, and the great saphenous vein and saphenous nerve through the posteromedial one",
+        "The wounds are left open and checked in the operating room every 24 to 72 hours, and dead muscle is removed. They are closed or covered with a skin graft within 7 to 10 days",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Released",
+      assumptions: ["The position of the incisions and how widely the wounds gape", "How far the muscle bulges through the openings", "The thickness of the muscles, the distance to the skin and the position of the nerves and vessels", "The veins under the skin and the saphenous nerve are not shown"],
     },
   },
 ];

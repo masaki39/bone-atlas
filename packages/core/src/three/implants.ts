@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { COMPARTMENTS, legSection, type LegSection, type P2 } from "../compartments";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { CUP_ANTEVERSION, CUP_INCLINATION, cupOpening, HIP_JOINT_SPACE } from "../hip";
 import { Line2 } from "three/addons/lines/Line2.js";
@@ -325,6 +326,25 @@ function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number]
   return buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => across), widths: at.map((x) => x.h) });
 }
 
+const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
+
+/** 同じ点の数の輪を順につなぎ、両端をふさいだ立体 */
+function loft(rings: THREE.Vector3[][]): THREE.BufferGeometry {
+  const n = rings[0].length;
+  const index: number[] = [];
+  for (let r = 0; r + 1 < rings.length; r++)
+    for (let i = 0; i < n; i++) {
+      const [a, b, c, d] = [r * n + i, r * n + ((i + 1) % n), (r + 1) * n + i, (r + 1) * n + ((i + 1) % n)];
+      index.push(a, c, b, b, c, d);
+    }
+  for (const r of [0, rings.length - 1]) for (const f of THREE.ShapeUtils.triangulateShape(rings[r].map((p) => new THREE.Vector2(p.x, p.z)), [])) index.push(...f.map((i) => r * n + i));
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(rings.flat().flatMap((p) => p.toArray()), 3));
+  geo.setIndex(index);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 /** 通り道の、at の近くだけを size mm ふくらませる (腱のこぶ)。dir: 腱の向き */
 function knot(q: BellyPoint[], at: THREE.Vector3, dir: THREE.Vector3, size: number): BellyPoint[] {
   const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
@@ -366,6 +386,13 @@ export class Implants {
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
+    // 下腿の区画の塗り分け
+    muscleA: legMaterial(0xc8453f),
+    muscleB: legMaterial(0xe0913c),
+    muscleC: legMaterial(0x94508f),
+    muscleD: legMaterial(0xdb8494),
+    fascia: legMaterial(0xf0ece2),
+    skin: legMaterial(0xe3bd9a),
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
     tornMeniscus: MATERIALS.tornMeniscus(),
@@ -506,6 +533,7 @@ export class Implants {
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
+      case "legCompartments":
       case "carpalTendons":
       case "ulnarNerve":
       case "osborne":
@@ -797,6 +825,8 @@ export class Implants {
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
       case "poplitealArtery":
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
+      case "legCompartments":
+        return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
       case "ulnarNerve":
@@ -1736,6 +1766,50 @@ export class Implants {
   }
 
   /** 手根管を通る 9 本の屈筋腱。swollen: 滑膜がむくみ、浅いほうの腱が前へ押される (厚み・量は推定) */
+  private addLegCompartments(ctx: SceneContext, side: Side, swollen: boolean, released: boolean): void {
+    if (!ctx.atlas.landmarks.has(`leg_crest1_${side}`)) return;
+    const k = side === "L" ? 1 : -1;
+    const N = 9;
+    const sections = Array.from({ length: N }, (_, i) => {
+      const at = (key: string): P2 => {
+        const p = ctx.local(`leg_${key}${i + 1}_${side}`);
+        return [p[0] * k, p[2]];
+      };
+      const corners = { crest: at("crest"), medial: at("medial"), lateral: at("lateral"), fibulaFront: at("fibula_front"), fibulaInner: at("fibula_inner"), fibulaBack: at("fibula_back") };
+      return { y: ctx.local(`leg_crest${i + 1}_${side}`)[1], s: legSection(corners, i / (N - 1), { swell: swollen ? 4 : released ? 2 : 0, released }) };
+    });
+    const g = new THREE.Group();
+    g.name = `leg-compartments-${side}`;
+    // 切り口は、皮膚・筋膜・筋・骨・神経と血管の順に上へ重ねる
+    const part = (name: string, material: THREE.Material, drop: number, pick: (s: LegSection) => P2[]) => {
+      const mesh = new THREE.Mesh(loft(sections.map(({ y, s }) => pick(s).map(([u, z]) => new THREE.Vector3(u * k, y, z)))), material);
+      mesh.name = `leg-${name}-${side}`;
+      mesh.userData.drop = drop;
+      g.add(mesh);
+    };
+    const m = this.materials;
+    sections[0].s.skin.forEach((_, i) => part(`skin${i}`, m.skin, 0.3, (s) => s.skin[i]));
+    const colors = { anterior: m.muscleA, lateral: m.muscleB, deepPosterior: m.muscleC, superficialPosterior: m.muscleD };
+    for (const c of COMPARTMENTS) {
+      part(`fascia-${c}`, m.fascia, 0.25, (s) => s.fascia[c]);
+      part(c, colors[c], 0.2, (s) => s.muscles[c]);
+    }
+    const line = (name: string, r: number, material: THREE.Material, pick: (s: LegSection) => P2) => {
+      const q = sections.map(({ y, s }) => ({ p: new THREE.Vector3(pick(s)[0] * k, y, pick(s)[1]), w: r, h: r }));
+      const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 1]), material);
+      mesh.name = `leg-${name}-${side}`;
+      g.add(mesh);
+    };
+    const nerve = swollen ? m.pressedNerve : m.nerve;
+    line("deep-peroneal-nerve", 1.4, nerve, (s) => s.nerves.deepPeroneal);
+    line("superficial-peroneal-nerve", 1.4, nerve, (s) => s.nerves.superficialPeroneal);
+    line("tibial-nerve", 2.4, nerve, (s) => s.nerves.tibial);
+    line("anterior-tibial-artery", 1.4, m.artery, (s) => s.arteries.anteriorTibial);
+    line("posterior-tibial-artery", 1.5, m.artery, (s) => s.arteries.posteriorTibial);
+    line("peroneal-artery", 1.3, m.artery, (s) => s.arteries.peroneal);
+    this.attach(ctx, `tibia_${side}`, ctx.local(`leg_crest5_${side}`), g);
+  }
+
   private addCarpalTendons(ctx: SceneContext, side: Side, swollen: boolean): void {
     const g = new THREE.Group();
     g.name = `carpal-tendons-${side}`;

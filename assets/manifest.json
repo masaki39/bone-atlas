@@ -7323,6 +7323,666 @@
       "method": "auto"
     },
     {
+      "id": "leg_crest1_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 1",
+      "name_ja": "脛骨の前縁 1",
+      "position": [
+        -89.75,
+        -494.35,
+        34.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest2_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 2",
+      "name_ja": "脛骨の前縁 2",
+      "position": [
+        -89.91,
+        -528.07,
+        31.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest3_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 3",
+      "name_ja": "脛骨の前縁 3",
+      "position": [
+        -88.33,
+        -561.8,
+        28.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest4_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 4",
+      "name_ja": "脛骨の前縁 4",
+      "position": [
+        -87.13,
+        -595.52,
+        26.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest5_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 5",
+      "name_ja": "脛骨の前縁 5",
+      "position": [
+        -86.31,
+        -629.24,
+        23.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest6_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 6",
+      "name_ja": "脛骨の前縁 6",
+      "position": [
+        -84.93,
+        -662.96,
+        20.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest7_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 7",
+      "name_ja": "脛骨の前縁 7",
+      "position": [
+        -83.02,
+        -696.68,
+        18.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest8_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 8",
+      "name_ja": "脛骨の前縁 8",
+      "position": [
+        -79.98,
+        -730.4,
+        16.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest9_R",
+      "bone": "tibia_R",
+      "name_en": "Anterior border of the tibia, level 9",
+      "name_ja": "脛骨の前縁 9",
+      "position": [
+        -75.74,
+        -764.12,
+        14.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial1_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 1",
+      "name_ja": "脛骨の内側縁 1",
+      "position": [
+        -58.72,
+        -494.35,
+        2.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial2_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 2",
+      "name_ja": "脛骨の内側縁 2",
+      "position": [
+        -67.71,
+        -528.07,
+        1.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial3_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 3",
+      "name_ja": "脛骨の内側縁 3",
+      "position": [
+        -70.49,
+        -561.8,
+        3.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial4_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 4",
+      "name_ja": "脛骨の内側縁 4",
+      "position": [
+        -69.36,
+        -595.52,
+        4.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial5_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 5",
+      "name_ja": "脛骨の内側縁 5",
+      "position": [
+        -67.85,
+        -629.24,
+        4.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial6_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 6",
+      "name_ja": "脛骨の内側縁 6",
+      "position": [
+        -66.77,
+        -662.96,
+        1.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial7_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 7",
+      "name_ja": "脛骨の内側縁 7",
+      "position": [
+        -65.99,
+        -696.68,
+        -1.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial8_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 8",
+      "name_ja": "脛骨の内側縁 8",
+      "position": [
+        -64.62,
+        -730.4,
+        -5.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial9_R",
+      "bone": "tibia_R",
+      "name_en": "Medial border of the tibia, level 9",
+      "name_ja": "脛骨の内側縁 9",
+      "position": [
+        -61.95,
+        -764.12,
+        -8.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral1_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 1",
+      "name_ja": "脛骨の骨間縁 1",
+      "position": [
+        -93.49,
+        -494.35,
+        2.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral2_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 2",
+      "name_ja": "脛骨の骨間縁 2",
+      "position": [
+        -92.68,
+        -528.07,
+        5.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral3_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 3",
+      "name_ja": "脛骨の骨間縁 3",
+      "position": [
+        -91.39,
+        -561.8,
+        5.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral4_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 4",
+      "name_ja": "脛骨の骨間縁 4",
+      "position": [
+        -89.85,
+        -595.52,
+        3.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral5_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 5",
+      "name_ja": "脛骨の骨間縁 5",
+      "position": [
+        -88.48,
+        -629.24,
+        1.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral6_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 6",
+      "name_ja": "脛骨の骨間縁 6",
+      "position": [
+        -87.65,
+        -662.96,
+        0.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral7_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 7",
+      "name_ja": "脛骨の骨間縁 7",
+      "position": [
+        -87.29,
+        -696.68,
+        -1.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral8_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 8",
+      "name_ja": "脛骨の骨間縁 8",
+      "position": [
+        -87.17,
+        -730.4,
+        -4.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral9_R",
+      "bone": "tibia_R",
+      "name_en": "Interosseous border of the tibia, level 9",
+      "name_ja": "脛骨の骨間縁 9",
+      "position": [
+        -87.46,
+        -764.12,
+        -6.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front1_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 1",
+      "name_ja": "腓骨の前縁 1",
+      "position": [
+        -102.58,
+        -494.35,
+        -9.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front2_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 2",
+      "name_ja": "腓骨の前縁 2",
+      "position": [
+        -104.45,
+        -528.07,
+        -10.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front3_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 3",
+      "name_ja": "腓骨の前縁 3",
+      "position": [
+        -105.61,
+        -561.8,
+        -9.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front4_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 4",
+      "name_ja": "腓骨の前縁 4",
+      "position": [
+        -105.53,
+        -595.52,
+        -10.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front5_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 5",
+      "name_ja": "腓骨の前縁 5",
+      "position": [
+        -104.01,
+        -629.24,
+        -11.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front6_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 6",
+      "name_ja": "腓骨の前縁 6",
+      "position": [
+        -101.92,
+        -662.96,
+        -12.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front7_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 7",
+      "name_ja": "腓骨の前縁 7",
+      "position": [
+        -100.43,
+        -696.68,
+        -12.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front8_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 8",
+      "name_ja": "腓骨の前縁 8",
+      "position": [
+        -99.98,
+        -730.4,
+        -13.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front9_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior border of the fibula, level 9",
+      "name_ja": "腓骨の前縁 9",
+      "position": [
+        -100.2,
+        -764.12,
+        -13.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner1_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 1",
+      "name_ja": "腓骨の骨間縁 1",
+      "position": [
+        -98.5,
+        -494.35,
+        -14.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner2_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 2",
+      "name_ja": "腓骨の骨間縁 2",
+      "position": [
+        -99.21,
+        -528.07,
+        -15.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner3_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 3",
+      "name_ja": "腓骨の骨間縁 3",
+      "position": [
+        -98.98,
+        -561.8,
+        -16.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner4_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 4",
+      "name_ja": "腓骨の骨間縁 4",
+      "position": [
+        -97.83,
+        -595.52,
+        -17.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner5_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 5",
+      "name_ja": "腓骨の骨間縁 5",
+      "position": [
+        -96.17,
+        -629.24,
+        -16.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner6_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 6",
+      "name_ja": "腓骨の骨間縁 6",
+      "position": [
+        -94.45,
+        -662.96,
+        -16.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner7_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 7",
+      "name_ja": "腓骨の骨間縁 7",
+      "position": [
+        -93.3,
+        -696.68,
+        -16.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner8_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 8",
+      "name_ja": "腓骨の骨間縁 8",
+      "position": [
+        -92.68,
+        -730.4,
+        -16.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner9_R",
+      "bone": "fibula_R",
+      "name_en": "Interosseous border of the fibula, level 9",
+      "name_ja": "腓骨の骨間縁 9",
+      "position": [
+        -92.34,
+        -764.12,
+        -17.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back1_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 1",
+      "name_ja": "腓骨の後縁 1",
+      "position": [
+        -105.78,
+        -494.35,
+        -24.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back2_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 2",
+      "name_ja": "腓骨の後縁 2",
+      "position": [
+        -107.49,
+        -528.07,
+        -24.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back3_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 3",
+      "name_ja": "腓骨の後縁 3",
+      "position": [
+        -107.18,
+        -561.8,
+        -24.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back4_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 4",
+      "name_ja": "腓骨の後縁 4",
+      "position": [
+        -106.0,
+        -595.52,
+        -24.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back5_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 5",
+      "name_ja": "腓骨の後縁 5",
+      "position": [
+        -104.87,
+        -629.24,
+        -24.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back6_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 6",
+      "name_ja": "腓骨の後縁 6",
+      "position": [
+        -103.44,
+        -662.96,
+        -24.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back7_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 7",
+      "name_ja": "腓骨の後縁 7",
+      "position": [
+        -101.27,
+        -696.68,
+        -25.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back8_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 8",
+      "name_ja": "腓骨の後縁 8",
+      "position": [
+        -98.86,
+        -730.4,
+        -26.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back9_R",
+      "bone": "fibula_R",
+      "name_en": "Posterior border of the fibula, level 9",
+      "name_ja": "腓骨の後縁 9",
+      "position": [
+        -96.9,
+        -764.12,
+        -25.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calf_back_R",
+      "bone": "tibia_R",
+      "name_en": "Back of the calf (estimated)",
+      "name_ja": "ふくらはぎの後ろの端 (推定)",
+      "position": [
+        -87.68,
+        -595.52,
+        -57.74
+      ],
+      "method": "auto"
+    },
+    {
       "id": "radial_shaft_prox_R",
       "bone": "radius_R",
       "name_en": "Radial shaft axis, proximal",
@@ -23870,6 +24530,666 @@
         84.43,
         24.93,
         21.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest1_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 1",
+      "name_ja": "脛骨の前縁 1",
+      "position": [
+        89.63,
+        -494.41,
+        33.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest2_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 2",
+      "name_ja": "脛骨の前縁 2",
+      "position": [
+        88.96,
+        -528.13,
+        31.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest3_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 3",
+      "name_ja": "脛骨の前縁 3",
+      "position": [
+        88.41,
+        -561.85,
+        28.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest4_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 4",
+      "name_ja": "脛骨の前縁 4",
+      "position": [
+        87.91,
+        -595.58,
+        25.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest5_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 5",
+      "name_ja": "脛骨の前縁 5",
+      "position": [
+        86.86,
+        -629.3,
+        23.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest6_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 6",
+      "name_ja": "脛骨の前縁 6",
+      "position": [
+        84.91,
+        -663.02,
+        20.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest7_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 7",
+      "name_ja": "脛骨の前縁 7",
+      "position": [
+        82.16,
+        -696.74,
+        18.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest8_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 8",
+      "name_ja": "脛骨の前縁 8",
+      "position": [
+        78.73,
+        -730.46,
+        16.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_crest9_L",
+      "bone": "tibia_L",
+      "name_en": "Anterior border of the tibia, level 9",
+      "name_ja": "脛骨の前縁 9",
+      "position": [
+        74.81,
+        -764.18,
+        14.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial1_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 1",
+      "name_ja": "脛骨の内側縁 1",
+      "position": [
+        57.62,
+        -494.41,
+        3.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial2_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 2",
+      "name_ja": "脛骨の内側縁 2",
+      "position": [
+        66.47,
+        -528.13,
+        3.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial3_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 3",
+      "name_ja": "脛骨の内側縁 3",
+      "position": [
+        70.09,
+        -561.85,
+        3.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial4_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 4",
+      "name_ja": "脛骨の内側縁 4",
+      "position": [
+        69.42,
+        -595.58,
+        4.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial5_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 5",
+      "name_ja": "脛骨の内側縁 5",
+      "position": [
+        67.92,
+        -629.3,
+        4.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial6_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 6",
+      "name_ja": "脛骨の内側縁 6",
+      "position": [
+        66.61,
+        -663.02,
+        2.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial7_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 7",
+      "name_ja": "脛骨の内側縁 7",
+      "position": [
+        65.66,
+        -696.74,
+        -1.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial8_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 8",
+      "name_ja": "脛骨の内側縁 8",
+      "position": [
+        64.44,
+        -730.46,
+        -4.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_medial9_L",
+      "bone": "tibia_L",
+      "name_en": "Medial border of the tibia, level 9",
+      "name_ja": "脛骨の内側縁 9",
+      "position": [
+        61.66,
+        -764.18,
+        -7.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral1_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 1",
+      "name_ja": "脛骨の骨間縁 1",
+      "position": [
+        93.65,
+        -494.41,
+        2.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral2_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 2",
+      "name_ja": "脛骨の骨間縁 2",
+      "position": [
+        92.37,
+        -528.13,
+        5.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral3_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 3",
+      "name_ja": "脛骨の骨間縁 3",
+      "position": [
+        90.82,
+        -561.85,
+        4.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral4_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 4",
+      "name_ja": "脛骨の骨間縁 4",
+      "position": [
+        89.2,
+        -595.58,
+        2.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral5_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 5",
+      "name_ja": "脛骨の骨間縁 5",
+      "position": [
+        87.8,
+        -629.3,
+        1.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral6_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 6",
+      "name_ja": "脛骨の骨間縁 6",
+      "position": [
+        87.03,
+        -663.02,
+        -0.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral7_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 7",
+      "name_ja": "脛骨の骨間縁 7",
+      "position": [
+        86.94,
+        -696.74,
+        -1.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral8_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 8",
+      "name_ja": "脛骨の骨間縁 8",
+      "position": [
+        87.02,
+        -730.46,
+        -4.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_lateral9_L",
+      "bone": "tibia_L",
+      "name_en": "Interosseous border of the tibia, level 9",
+      "name_ja": "脛骨の骨間縁 9",
+      "position": [
+        87.14,
+        -764.18,
+        -7.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front1_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 1",
+      "name_ja": "腓骨の前縁 1",
+      "position": [
+        102.9,
+        -494.41,
+        -9.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front2_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 2",
+      "name_ja": "腓骨の前縁 2",
+      "position": [
+        103.37,
+        -528.13,
+        -9.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front3_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 3",
+      "name_ja": "腓骨の前縁 3",
+      "position": [
+        105.07,
+        -561.85,
+        -9.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front4_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 4",
+      "name_ja": "腓骨の前縁 4",
+      "position": [
+        105.72,
+        -595.58,
+        -10.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front5_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 5",
+      "name_ja": "腓骨の前縁 5",
+      "position": [
+        104.18,
+        -629.3,
+        -11.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front6_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 6",
+      "name_ja": "腓骨の前縁 6",
+      "position": [
+        101.85,
+        -663.02,
+        -12.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front7_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 7",
+      "name_ja": "腓骨の前縁 7",
+      "position": [
+        100.16,
+        -696.74,
+        -13.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front8_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 8",
+      "name_ja": "腓骨の前縁 8",
+      "position": [
+        99.75,
+        -730.46,
+        -13.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_front9_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior border of the fibula, level 9",
+      "name_ja": "腓骨の前縁 9",
+      "position": [
+        100.5,
+        -764.18,
+        -13.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner1_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 1",
+      "name_ja": "腓骨の骨間縁 1",
+      "position": [
+        97.79,
+        -494.41,
+        -16.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner2_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 2",
+      "name_ja": "腓骨の骨間縁 2",
+      "position": [
+        99.04,
+        -528.13,
+        -15.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner3_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 3",
+      "name_ja": "腓骨の骨間縁 3",
+      "position": [
+        98.95,
+        -561.85,
+        -16.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner4_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 4",
+      "name_ja": "腓骨の骨間縁 4",
+      "position": [
+        97.72,
+        -595.58,
+        -17.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner5_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 5",
+      "name_ja": "腓骨の骨間縁 5",
+      "position": [
+        95.85,
+        -629.3,
+        -16.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner6_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 6",
+      "name_ja": "腓骨の骨間縁 6",
+      "position": [
+        94.13,
+        -663.02,
+        -16.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner7_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 7",
+      "name_ja": "腓骨の骨間縁 7",
+      "position": [
+        93.2,
+        -696.74,
+        -16.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner8_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 8",
+      "name_ja": "腓骨の骨間縁 8",
+      "position": [
+        92.63,
+        -730.46,
+        -16.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_inner9_L",
+      "bone": "fibula_L",
+      "name_en": "Interosseous border of the fibula, level 9",
+      "name_ja": "腓骨の骨間縁 9",
+      "position": [
+        92.01,
+        -764.18,
+        -17.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back1_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 1",
+      "name_ja": "腓骨の後縁 1",
+      "position": [
+        105.94,
+        -494.41,
+        -24.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back2_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 2",
+      "name_ja": "腓骨の後縁 2",
+      "position": [
+        107.6,
+        -528.13,
+        -24.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back3_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 3",
+      "name_ja": "腓骨の後縁 3",
+      "position": [
+        107.48,
+        -561.85,
+        -24.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back4_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 4",
+      "name_ja": "腓骨の後縁 4",
+      "position": [
+        105.98,
+        -595.58,
+        -24.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back5_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 5",
+      "name_ja": "腓骨の後縁 5",
+      "position": [
+        104.18,
+        -629.3,
+        -24.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back6_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 6",
+      "name_ja": "腓骨の後縁 6",
+      "position": [
+        102.61,
+        -663.02,
+        -25.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back7_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 7",
+      "name_ja": "腓骨の後縁 7",
+      "position": [
+        101.0,
+        -696.74,
+        -25.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back8_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 8",
+      "name_ja": "腓骨の後縁 8",
+      "position": [
+        98.72,
+        -730.46,
+        -25.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "leg_fibula_back9_L",
+      "bone": "fibula_L",
+      "name_en": "Posterior border of the fibula, level 9",
+      "name_ja": "腓骨の後縁 9",
+      "position": [
+        95.66,
+        -764.18,
+        -26.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calf_back_L",
+      "bone": "tibia_L",
+      "name_en": "Back of the calf (estimated)",
+      "name_ja": "ふくらはぎの後ろの端 (推定)",
+      "position": [
+        87.7,
+        -595.58,
+        -57.57
       ],
       "method": "auto"
     },
