@@ -17154,6 +17154,66 @@
       "method": "auto"
     },
     {
+      "id": "radius_physis_pin1_R",
+      "bone": "radius_R",
+      "name_en": "Distal radial physis pin 1 entry",
+      "name_ja": "橈骨遠位骨端線の鋼線 1 の刺入点",
+      "position": [
+        -279.36,
+        -1.71,
+        38.79
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.69
+      }
+    },
+    {
+      "id": "radius_physis_pin1_tip_R",
+      "bone": "radius_R",
+      "name_en": "Distal radial physis pin 1 tip",
+      "name_ja": "橈骨遠位骨端線の鋼線 1 の先端",
+      "position": [
+        -248.97,
+        34.79,
+        27.31
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.69
+      }
+    },
+    {
+      "id": "radius_physis_pin2_R",
+      "bone": "radius_R",
+      "name_en": "Distal radial physis pin 2 entry",
+      "name_ja": "橈骨遠位骨端線の鋼線 2 の刺入点",
+      "position": [
+        -277.8,
+        5.34,
+        40.74
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.36
+      }
+    },
+    {
+      "id": "radius_physis_pin2_tip_R",
+      "bone": "radius_R",
+      "name_en": "Distal radial physis pin 2 tip",
+      "name_ja": "橈骨遠位骨端線の鋼線 2 の先端",
+      "position": [
+        -248.86,
+        18.69,
+        29.82
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.36
+      }
+    },
+    {
       "id": "humeral_front1_R",
       "bone": "humerus_R",
       "name_en": "Anterior cortex of the distal humeral shaft, point 1",
@@ -35017,6 +35077,66 @@
         -13.4
       ],
       "method": "auto"
+    },
+    {
+      "id": "radius_physis_pin1_L",
+      "bone": "radius_L",
+      "name_en": "Distal radial physis pin 1 entry",
+      "name_ja": "橈骨遠位骨端線の鋼線 1 の刺入点",
+      "position": [
+        278.34,
+        0.2,
+        39.98
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.67
+      }
+    },
+    {
+      "id": "radius_physis_pin1_tip_L",
+      "bone": "radius_L",
+      "name_en": "Distal radial physis pin 1 tip",
+      "name_ja": "橈骨遠位骨端線の鋼線 1 の先端",
+      "position": [
+        251.39,
+        31.64,
+        24.47
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.67
+      }
+    },
+    {
+      "id": "radius_physis_pin2_L",
+      "bone": "radius_L",
+      "name_en": "Distal radial physis pin 2 entry",
+      "name_ja": "橈骨遠位骨端線の鋼線 2 の刺入点",
+      "position": [
+        277.78,
+        4.64,
+        40.43
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.03
+      }
+    },
+    {
+      "id": "radius_physis_pin2_tip_L",
+      "bone": "radius_L",
+      "name_en": "Distal radial physis pin 2 tip",
+      "name_ja": "橈骨遠位骨端線の鋼線 2 の先端",
+      "position": [
+        249.11,
+        20.38,
+        29.63
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.03
+      }
     },
     {
       "id": "humeral_front1_L",

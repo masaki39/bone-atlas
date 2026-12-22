@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,13 @@ const FOCUS = ["volar_plate1_L", "ulnar_styloid_L", "metacarpal3_head_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["wristL"];
 const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, radial: 8, shift: 3, shortening: 2 }), soft: none, overlays: OVERLAYS };
+
+/** 小児の橈骨遠位骨端線損傷 (左)。青い板は成長軟骨 */
+const PLATE = { kind: "growthPlate", side: "L" } as const;
+const physeal = (m: Parameters<typeof distalRadiusPhysealFracture>[1] = {}): SceneSpec => ({ fractures: distalRadiusPhysealFracture("L", m), soft: none, implants: [PLATE] });
+const slipped = physeal({ dorsal: 23, shift: 8 });
+const PHYSIS_FOCUS = ["volar_plate1_L", "radius_physis_pin1_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
+const CHILD = ["大人の骨の形で描いている。子どもの骨は小さく、骨端の形も異なる", "Drawn with adult bones. A child's bones are smaller and the epiphysis has a different shape"];
 
 const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
 /** 舟状骨の遠位を隠すので透かす */
@@ -287,6 +294,87 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "distal-radius-physeal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "小児の橈骨遠位骨端線損傷 (左、Salter-Harris II 型)",
+    name_en: "Distal radial physeal fracture in a child (left, Salter-Harris II)",
+    summary: "手をついて転び、橈骨の遠位の成長軟骨 (青) に沿って骨が離れる。骨折線は背側で骨幹端へ抜け、三角形の骨片が遠位の側に付いてくる。手は骨端と一緒に背側へずれる。",
+    points: [
+      "上肢の成長軟骨の損傷でもっとも多い。小児の橈骨遠位端骨折の 15〜20% を占める",
+      "骨幹端の三角形の骨片を Thurston-Holland 骨片と呼び、II 型の目印になる",
+      "橈骨の長さの成長の約 75% は、この成長軟骨が受け持つ。そのため残った変形は成長とともに直りやすい",
+      "矢状面の傾きは、年少の子なら 20〜30° まで許容できるとされる。骨の成熟が近いほど、許容できる範囲は狭い",
+      "II 型で成長が止まる頻度は 0〜4.3% と低いが、成長が続いていると確かめられるまで X 線で追う",
+    ],
+    groups: GROUPS,
+    focus: PHYSIS_FOCUS,
+    view: "left",
+    measures: m("VT-L"),
+    before: physeal(),
+    after: slipped,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: [CHILD[0], "ずれの量 (背側へ 23° と 8 mm) は、51 例の報告の平均 (22.8°、幅の 41%) に合わせた", "成長軟骨の高さと厚さ (平らな板として描いた)、三角形の骨片の大きさ", "尺骨茎状突起の骨折は合併しやすいが描いていない"],
+    en: {
+      name: "Distal radial physeal fracture in a child (left, Salter-Harris II)",
+      summary: "A fall onto the hand separates the distal radius along its growth plate (blue). On the dorsal side the fracture turns up into the metaphysis, so a triangular piece of bone stays with the distal part. The hand moves dorsally with the epiphysis.",
+      points: [
+        "The most frequent growth plate injury of the upper limb, making up 15–20% of distal radius fractures in children",
+        "The triangular metaphyseal piece is called the Thurston-Holland fragment and marks a type II injury",
+        "This growth plate provides about 75% of the length growth of the radius, so remaining deformity tends to correct as the child grows",
+        "Sagittal angulation of 20–30° is considered acceptable in younger children. The closer the child is to skeletal maturity, the less can be accepted",
+        "Growth arrest after a type II injury is uncommon (0–4.3%), but radiographs are followed until growth is seen to continue",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: [CHILD[1], "The displacement (23° and 8 mm dorsally) follows the mean of a series of 51 children (22.8°, 41% of the width)", "The level and thickness of the growth plate, drawn as a flat sheet, and the size of the triangular fragment", "A fracture of the ulnar styloid is a common companion but is not drawn"],
+    },
+  },
+  {
+    id: "distal-radius-physeal-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "橈骨遠位骨端線損傷の鋼線固定 (左、小児)",
+    name_en: "Pinning of a distal radial physeal fracture (left, child)",
+    summary: "骨端をそっと押し戻し、橈骨茎状突起から細くなめらかな鋼線を 2 本入れて留める。鋼線は成長軟骨 (青) を横切り、反対側の皮質に届く。",
+    points: [
+      "多くは整復してギプスで治す。鋼線は、整復しても保てないときなどに使う",
+      "整復を繰り返すと成長軟骨を傷める。受傷から 7 日を過ぎてずれ直したときは、ふつう再整復をしない",
+      "鋼線はねじのない、なめらかなものを使う。1.6〜2.0 mm の鋼線が傷つける範囲は成長軟骨の 3% 未満で、成長が止まる目安とされる 7% より小さい",
+      "橈骨神経の浅枝が茎状突起の上を通るため、小さく切って骨まで見てから入れる",
+      "鋼線は 4〜6 週で抜く。そのあいだはギプスで支える",
+    ],
+    groups: GROUPS,
+    focus: PHYSIS_FOCUS,
+    view: "anterior",
+    measures: m("VT-L"),
+    before: { ...slipped, heading: 90 },
+    after: { ...physeal(), heading: 20, ghost: ["radius_L"], implants: [PLATE, ...([1, 2] as const).map((index) => ({ kind: "radiusPhysisPin" as const, side: "L" as const, index }))] },
+    steps: (_, after) => [{ ...after, heading: 90, ghost: [], implants: [PLATE] }, { ...after, implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["引っぱりながら骨端を掌側へ押し、1 回で戻す", "茎状突起の先から、1 本目を反対側の皮質まで入れる", "2 本目を、より横に寝かせて入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD[0], "鋼線の本数・向き・刺入点は、このモデルの骨に収まるように選んだ", "成長軟骨の高さと厚さ (平らな板として描いた)、三角形の骨片の大きさ"],
+    en: {
+      name: "Pinning of a distal radial physeal fracture (left, child)",
+      summary: "The epiphysis is gently pushed back and held with two thin smooth wires from the radial styloid. The wires cross the growth plate (blue) and reach the opposite cortex.",
+      points: [
+        "Most are treated by reduction and a cast. Wires are used when, for example, the reduction does not hold",
+        "Repeated attempts at reduction damage the growth plate. If position is lost more than 7 days after the injury, another reduction is usually not attempted",
+        "The wires are smooth, without threads. Wires of 1.6–2.0 mm injure less than 3% of the growth plate, below the 7% regarded as the threshold for growth arrest",
+        "The superficial branch of the radial nerve runs over the styloid, so the wires are placed through a small incision down to bone",
+        "The wires are removed after 4–6 weeks. A cast supports the wrist until then",
+      ],
+      steps: ["Apply traction and push the epiphysis volarly, reducing it in one attempt", "Pass the first wire from the tip of the styloid to the opposite cortex", "Pass the second wire at a flatter angle"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD[1], "The number, direction and entry points of the wires are chosen to fit this model", "The level and thickness of the growth plate, drawn as a flat sheet, and the size of the triangular fragment"],
     },
   },
   {
