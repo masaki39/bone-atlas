@@ -457,6 +457,27 @@ export function calcanealFracture(side: Side, m: { depression?: number; tilt?: n
   };
 }
 
+// ------------------------------------------------------------ 中足部
+
+/** 第2中足骨の基部の内側の角 (リスフラン靱帯が付く所) の裂離骨片 */
+const FLECK: CutPlane[] = [{ n: [-1, 0, 0], k: 27 }, { n: [0, 0, -1], k: -76 }];
+/** 第2〜5中足骨が外へ開く中心 (立方骨の外側) */
+const TMT_HINGE: Local = [4, -20, 62];
+
+/**
+ * リスフラン損傷 (足根中足関節の脱臼骨折。第2〜5列が外側・背側へずれ、第1列は残る)。
+ * lateral・dorsal: ずれの量 (mm)、abduction: 前足部が外側へ開く角度 (度)。0 なら整復された状態。
+ */
+export function lisfrancInjury(side: Side, m: { lateral?: number; dorsal?: number; abduction?: number } = {}): FractureSpec[] {
+  const [lateral, dorsal, frame] = [m.lateral ?? 0, m.dorsal ?? 0, `heel_${side}`];
+  const ray: FragmentSpec = { planes: [], pivot: TMT_HINGE, rotate: [0, m.abduction ?? 0, 0], shift: [lateral, dorsal, 0] };
+  const fleck: FragmentSpec = { planes: FLECK, shift: [lateral * 0.25, dorsal * 0.3, 0] };
+  return [2, 3, 4, 5].flatMap((i): FractureSpec[] => [
+    { bone: `metatarsal${i}_${side}`, frame, fragments: i === 2 ? [fleck, ray] : [ray] },
+    { bone: `toe${i}_${side}`, frame, fragments: [ray] },
+  ]);
+}
+
 // ------------------------------------------------------------ 前足部
 
 /** 第 1 中足骨 (踵の座標系): 基部、近位骨切りの中心と面、母趾の MTP 関節の中心、骨頭の内側の出っ張り */
