@@ -95,19 +95,19 @@ viewer.seekScene(before, after, 0.4);
 
 ## 確認用サイト
 
-https://bone-atlas.vercel.app は、見せるためではなくライブラリを直すための道具。症例を見て、おかしい所を書くと、GitHub の Issue になる。
+https://bone-atlas.vercel.app では、症例をそれぞれの URL（`/cases/<id>`）で見られる。ライブラリを直すための場所でもあり、おかしい所を書くと GitHub の Issue になる。AI が開発しているため、誤りがあるかもしれない。AI エージェントには [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt) を渡せばよい。
 
 ```sh
 pnpm install
 pnpm dev   # http://localhost:3939
 ```
 
-- `/cases` 全シナリオ。スライダー・手順・視点・計測・推定値を確かめられる。コメント欄に書くと、見えている段階と視点を添えて、ラベル `review-comment` の Issue になる。一覧に症例ごとの未対応の件数が出る。キーボード操作は `?`
+- `/cases` 全シナリオ。スライダー・手順・視点・計測・推定値を確かめられる。コメント欄に書くと、見えている段階と視点を添えて、GitHub の Issue になる。一覧に症例ごとの未対応の件数が出る。キーボード操作は `?`
 - `/editor` ランドマークをクリックで修正し `assets/landmarks.manual.json` に保存。ここにもコメント欄がある
 
-公開版での保存には合言葉が要る。開発サーバーではコメントを `review-comments.json`（git 管理外）に保存する。
+GitHub のアカウントがあれば誰でもコメントできる（症例と視点が入った GitHub のフォームが開く）。それをもとにした修正は、作者が確かめてから入れる。サイトから直接保存するには作者の合言葉が要る。開発サーバーではコメントを `review-comments.json`（git 管理外）に保存する。
 
-`/cases?id=pso&phase=after&view=posterior&lang=ja` で、症例を決まった状態で開く（`phase` は `before`・`after`・`1`–`99`）。
+`/cases/pso?phase=after&view=posterior&lang=ja` で、症例を決まった状態で開く（`phase` は `before`・`after`・`1`–`99`）。
 
 ## データ
 

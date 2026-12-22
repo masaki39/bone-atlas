@@ -94,19 +94,19 @@ viewer.seekScene(plif.before, plif.after, 0.4); // or stop anywhere between the 
 
 ## Review site
 
-https://bone-atlas.vercel.app is a tool for improving the library, not a showcase: look at a case, write what is wrong, and it becomes a GitHub issue.
+https://bone-atlas.vercel.app shows every case at its own URL (`/cases/<id>`) and is where the library gets corrected: look at a case, write what is wrong, and it becomes a GitHub issue. The library is developed by AI and may contain errors. Agents can start from [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt).
 
 ```sh
 pnpm install
 pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?lang=ja)
 ```
 
-- `/cases` every scenario with a scrubber, steps, views, measurements and estimated values. The comment box saves an issue labelled `review-comment` together with the step and view on screen; the list shows how many comments are open for each case. Keyboard shortcuts: `?`
+- `/cases` every scenario with a scrubber, steps, views, measurements and estimated values. A comment becomes a GitHub issue together with the step and view on screen; the list shows how many comments are open for each case. Keyboard shortcuts: `?`
 - `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`; it has a comment box too
 
-Saving on the deployed site needs a passphrase. The dev server saves comments to `review-comments.json` (git-ignored).
+Anyone with a GitHub account can comment: the box opens a GitHub form with the case and view filled in. The author checks every change made from it. Saving directly from the site needs the author’s passphrase. The dev server saves comments to `review-comments.json` (git-ignored).
 
-`/cases?id=pso&phase=after&view=posterior&lang=ja` opens a case in a given state (`phase`: `before`, `after`, or `1`–`99`).
+`/cases/pso?phase=after&view=posterior&lang=ja` opens a case in a given state (`phase`: `before`, `after`, or `1`–`99`).
 
 `pnpm site:build` writes a self-contained page (no network) to `apps/standalone/dist`.
 

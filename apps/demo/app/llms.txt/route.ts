@@ -1,0 +1,40 @@
+import { CATEGORY_NAME, groupScenarios, SCENARIOS, TOPIC_NAME } from "bone-atlas";
+import { casePath } from "@/lib/caseUrl";
+import { embedCode } from "@/lib/cases";
+import { REPO_URL, SITE } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+/** AI エージェント向けの説明 (https://llmstxt.org)。このサイトの URL を渡されたエージェントが、これだけで症例を載せられるように書く。 */
+export function GET() {
+  const list = groupScenarios().map(({ category, topic, scenarios }) =>
+    [
+      `## ${CATEGORY_NAME.en[category]}${topic ? `: ${TOPIC_NAME.en[topic]}` : ""}`,
+      "",
+      ...scenarios.map((s) => `- [${s.text.en.name} (${s.text.ja.name})](${SITE}${casePath(s.id)}): \`${s.id}\``),
+      "",
+    ].join("\n"),
+  );
+  const body = `# bone-atlas
+
+> 3D bone models and ${SCENARIOS.length} animated before/after scenarios of orthopaedic disease, trauma and surgery, for teaching and slides. English and Japanese. Free to use.
+
+Put a case on any web page. No install and no build:
+
+\`\`\`html
+${embedCode("pso")}
+\`\`\`
+
+- \`case\`: an ID from the lists below. The ID is also the last part of a case page's URL (${SITE}${casePath("pso")}).
+- \`phase\`: \`before\`, \`after\` or \`0\`-\`100\` (percent). Without it the case plays from before to after.
+- \`view\`: \`left\`, \`right\`, \`anterior\`, \`posterior\`, \`superior\`, \`inferior\`. \`lang\`: \`en\` or \`ja\`. \`loop\`: repeats.
+- The size is set with CSS (\`bone-atlas { height: 600px }\`).
+- Pages that cannot load from a CDN (Claude artifacts, offline slides): \`git clone ${REPO_URL}\`, then \`node bone-atlas/tools/cdn.mjs --pack my-page\` writes the files to put next to the page.
+- Full guide: ${REPO_URL}#readme. JavaScript API: ${REPO_URL}/blob/main/packages/core/README.md
+
+Keep the credit visible: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0.
+Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values without a source are listed as estimates on each case page.
+
+${list.join("\n")}`;
+  return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

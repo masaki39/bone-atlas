@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { callApi } from "@/lib/api";
+import { callApi, hasEditKey } from "@/lib/api";
 import type { ReviewComment } from "@/lib/comments";
 
 /** レビューコメントの読み書き。1 画面で 1 度だけ呼び、一覧の件数とコメント欄で共有する。 */
@@ -9,7 +9,8 @@ export function useComments() {
   const [all, setAll] = useState<ReviewComment[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [locked, setLocked] = useState(false);
+  /** 合言葉を入れた作者の端末か (そのまま投稿でき、対応済みにできる) */
+  const [owner, setOwner] = useState(false);
 
   /** payload がなければ読み込み。ask は合言葉がないときに尋ねる文 (省略すると尋ねない)。 */
   const send = useCallback(async (payload: object | null, ask?: string) => {
@@ -17,7 +18,7 @@ export function useComments() {
     setError(null);
     try {
       const r = await callApi("/api/comments", payload, ask);
-      setLocked(r.status === 401);
+      setOwner(process.env.NODE_ENV !== "production" || hasEditKey());
       if (r.status === 401 && !ask) return false;
       if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
       setAll((await r.json()) as ReviewComment[]);
@@ -41,7 +42,7 @@ export function useComments() {
     return n;
   }, [all]);
 
-  return { all, busy, error, locked, send, openByTarget };
+  return { all, busy, error, owner, send, openByTarget };
 }
 
 export type CommentStore = ReturnType<typeof useComments>;

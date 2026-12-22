@@ -36,7 +36,8 @@ export async function github<T>(path: string, method = "GET", body?: unknown): P
     cache: "no-store",
     headers: {
       accept: "application/vnd.github+json",
-      authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      // 公開リポジトリなので、読むだけならなくてもよい
+      ...(process.env.GITHUB_TOKEN && { authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
       "user-agent": "bone-atlas-demo",
       "x-github-api-version": "2022-11-28",
     },
