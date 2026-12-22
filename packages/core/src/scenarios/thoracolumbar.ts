@@ -165,10 +165,15 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     focus: ["L4", "L5"],
     view: "left",
     measures: [L.discHeight("L5")],
-    before: {},
+    // 左の椎間孔の図なので、根も左だけを描く
+    before: { soft: { roots: [{ root: "L4", side: "L", label: true }, { root: "L5", side: "L", label: true }] } },
     after: {
       pose: discHeight("L5", -0.65),
-      soft: { degenerated: ["L5"], hernias: [{ joint: "L5", location: "foraminal", side: "L", size: 9 }] },
+      soft: {
+        degenerated: ["L5"],
+        hernias: [{ joint: "L5", location: "foraminal", side: "L", size: 9 }],
+        roots: [{ root: "L4", side: "L", label: true }, { root: "L5", side: "L", compressed: "foramen", label: true }],
+      },
     },
     beforeLabel: "正常",
     afterLabel: "椎間孔狭窄",
@@ -178,9 +183,9 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["In the foramen the root of the same number is compressed (L5 at L5/S1)", "Extension and bending to the painful side make it worse (Kemp sign)", "Canal decompression alone does not help: widen the foramen, or restore disc height with a fusion"],
       beforeLabel: "Normal",
       afterLabel: "Stenosis",
-      assumptions: ["Loss of disc height (65%) and size of the foraminal bulge"],
+      assumptions: [ROOT_ASSUMPTION_EN, "Loss of disc height (65%) and size of the foraminal bulge"],
     },
-    assumptions: ["椎間板高の減少 (65%)、椎間孔内の膨隆の大きさ"],
+    assumptions: [ROOT_ASSUMPTION, "椎間板高の減少 (65%)、椎間孔内の膨隆の大きさ"],
   },
   {
     id: "high-grade-spondylolisthesis",
@@ -477,7 +482,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     before: HIGH_GRADE_L5,
     after: {
       pose: mergePoses(spondylolisthesis("L5", 38), { pelvicTilt: -4, joints: { L5: { flexion: -4, discHeight: -0.05 } } }, changeLordosis(4, "L1", "L5", "uniform")),
-      cuts: [{ bone: "L5", kind: "parsDefect" }, { bone: "L5", kind: "laminectomy" }],
+      cuts: [{ bone: "L5", kind: "parsDefect" }, // 分離した椎弓 (Gill の骨片) は全体を取る
+        { bone: "L5", kind: "laminectomy", halfWidth: 30 }],
       implants: [{ kind: "cage", joint: "L5", type: "PLIF" }, ...fusion(["L4", "L5"], { pelvis: true })],
       overlays: ["pelvic"],
     },

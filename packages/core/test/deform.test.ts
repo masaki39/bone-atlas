@@ -175,6 +175,40 @@ describe("parsDefect (L5)", () => {
   });
 });
 
+describe("lumbar laminectomy", () => {
+  for (const bone of ["L3", "L4"]) {
+    it(`${bone}: takes the whole spinous process and leaves 5 mm or more of the pars on each side`, () => {
+      const { f } = pieces(bone, "laminectomy");
+      const at = (l: number, u: number, a: number) => classifyPoint({ bone, kind: "laminectomy" }, f, fromLocal(f, [l, u, f.aCanalPost + a]));
+      const g = geometry(bone);
+      for (let i = 0; i < g.positions.length; i += 3) {
+        const [l, , a] = toLocal(f, [g.positions[i], g.positions[i + 1], g.positions[i + 2]]);
+        if (Math.abs(l) < 8 && a < f.aCanalPost - 8) expect(classifyPoint({ bone, kind: "laminectomy" }, f, fromLocal(f, toLocal(f, [g.positions[i], g.positions[i + 1], g.positions[i + 2]])))).toBe("removed");
+      }
+      const edge = Math.min(f.laminaHalf, LAMINOTOMY.isthmus) - LAMINOTOMY.keep;
+      for (const s of [1, -1]) {
+        expect(at(s * (edge - 0.5), -5, -5)).toBe("removed");
+        expect(at(s * (edge + 0.5), -5, -5)).toBe("keep");
+      }
+    });
+  }
+});
+
+describe("spinousSplit", () => {
+  it("L4: two halves that add up to the bone, and the laminotomy behind them reaches the midline", () => {
+    const { f, g, out } = pieces("L4", "spinousSplit");
+    const total = volume(whole(g));
+    expect([...out.values()].reduce((s, p) => s + volume(p), 0) / total).toBeCloseTo(1, 3);
+    const [l, r] = (["flapL", "flapR"] as const).map((k) => volume(out.get(k)!, f.origin));
+    expect(Math.min(l, r) / Math.max(l, r)).toBeGreaterThan(0.4);
+    const [L, R] = laminoplastyHinges({ bone: "L4", kind: "spinousSplit", displacement: 11, angle: 12 }, f).map((h) => toLocal(f, fromLocal(f, [0, 0, 0]).map((v, i) => v + h.shift![i]) as Vec3)[0]);
+    expect([L, R].map(Math.round)).toEqual([11, -11]);
+    for (const x of [-2, -0.5, 0, 0.5, 2]) {
+      expect(classifyPoint({ bone: "L4", kind: "laminotomy", part: "inferior", midline: true }, f, fromLocal(f, [x, -10, f.aCanalPost - 5])), String(x)).toBe("removed");
+    }
+  });
+});
+
 describe("laminoplastyFrench", () => {
   for (const bone of ["C3", "C4", "C5", "C6"]) {
     it(`${bone}: two flaps bend about the bottom of a groove, still touching the lateral mass`, () => {

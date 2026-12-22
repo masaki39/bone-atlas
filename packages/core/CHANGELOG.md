@@ -4,6 +4,9 @@
 
 - `cdn/bone-atlas.js` in the repository: a minified ES module with three.js, and a `<bone-atlas case="pso">` element. It loads the models from the same revision of the repository, so it works from jsDelivr's `/gh/` path without an npm release. `tools/cdn.mjs --pack` writes a version that needs no network.
 - Every scenario lists the values that were chosen for the drawing (`drawnEstimate`), taken from its scenes.
+- `spinousSplit` cut: the spinous process is split in the midline, detached at its base and opened sideways (`displacement`, `angle`). The laminotomy scenario now goes through it step by step; `CutSpec.midline` opens the window across the midline.
+- Lumbar laminectomy is narrower: it leaves 5 mm of the pars laterally and widens towards the canal. `CutSpec.halfWidth` sets another width.
+- `compressed: "foramen"` finds the gap that is left between the bones and squeezes the root into it (`squeezedPath`). Lumbar foraminal stenosis shows the L4 and L5 roots.
 - Clinical figures in the teaching points were checked against the literature (`docs/sources.md`); corpectomy width, lateral mass screw direction, Ponte correction, surgical threshold of Scheuermann kyphosis, level of thoracic disc herniation and the nonunion risk of dens fractures were corrected.
 - Operations step by step: `Scenario.steps` holds the states between `before` and `after`, `text.steps` names each move, and `scenarioStages` / `stageAt` turn them into a timeline. Interbody fusions, disc replacements, ACDF, ACCF, osteotomies, scoliosis and adult deformity correction, fracture fixation, corpectomy, separation surgery, reduction of a high-grade slip and posterior cervical and C1–C2 fusions have steps.
 - Between two scenes with the same pose, implants that are added slide in along their approach; removed discs, herniations and flavum fade out.

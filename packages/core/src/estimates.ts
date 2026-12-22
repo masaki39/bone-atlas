@@ -41,6 +41,8 @@ function values(s: SceneSpec): Values {
     put("fragment", m.bone, m.retropulsion);
   }
   for (const c of s.cuts ?? []) {
+    // 棘突起をよける量は骨折の転位ではない (シナリオの assumptions に書く)
+    if (c.kind === "spinousSplit") continue;
     put("cut", c.bone, c.angle);
     put("displacement", c.bone, c.displacement);
   }

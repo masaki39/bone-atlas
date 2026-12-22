@@ -24,3 +24,5 @@
 | 歯突起骨折 II 型の偽関節 | 5 mm を超える転位、後方転位、高齢 | **修正** (5–6 mm → 5 mm。高齢は関連なしとする報告もある) | [PubMed 15568528](https://pubmed.ncbi.nlm.nih.gov/15568528/), [StatPearls](https://www.statpearls.com/point-of-care/26136) |
 | 頸椎椎間関節脱臼のすべり | 片側約 25%、両側 50% 以上 | 一致 | [Utah](https://collections.lib.utah.edu/dl_files/e6/d9/e6d99236496989463ff9c3c9fdc3a92b5c363d75.pdf), [Insights Imaging 2014](https://insightsimaging.springeropen.com/articles/10.1007/s13244-014-0311-y/figures/14) |
 | 棘突起間スペーサーの再手術 | 除圧術より多い | 一致 (8.3% と 3.9%) | [PMC7435320](https://pmc.ncbi.nlm.nih.gov/articles/PMC7435320), [PMC10659713](https://pmc.ncbi.nlm.nih.gov/articles/PMC10659713/) |
+| 腰椎椎弓切除の幅 | 椎間関節の内側まで、関節突起間部の外側を 5 mm 以上残す | 一致 (6–7 mm 以上を残すとする報告、切除は椎間関節の内側部までとする教科書) | [StatPearls NBK542274](https://www.ncbi.nlm.nih.gov/books/NBK542274/) |
+| 棘突起縦割式の除圧 | 正中で割り、付け根で離し、筋を付けたまま左右へよけ、最後に縫合する | 一致 (Watanabe 2005) | [Thieme](https://www.thieme-connect.de/products/ejournals/html/10.1055/s-0037-1608871), [PMC4278982](https://pmc.ncbi.nlm.nih.gov/articles/PMC4278982) |

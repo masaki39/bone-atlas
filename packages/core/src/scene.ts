@@ -38,6 +38,7 @@ export type CutKind =
   | "dens" // 歯突起骨折 (Anderson–D'Alonzo II 型。C2 だけ)
   | "hangman" // C2 の両側の関節突起間部骨折 (C2 だけ)
   | "jefferson" // 環椎破裂骨折 (前弓・後弓が両側で折れ、外側塊が外へ開く。C1 だけ)
+  | "spinousSplit" // 棘突起縦割: 棘突起を正中で割り、付け根で椎弓から離して左右へよける
   | "laminoplastyOpen" // 片開き式椎弓形成術 (平林法)
   | "laminoplastyFrench"; // 棘突起縦割式椎弓形成術 (黒川法)
 
@@ -48,9 +49,13 @@ export interface CutSpec {
   side?: Side;
   /** laminotomy / facetectomy / ponte / foraminotomy: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か */
   part?: "inferior" | "superior";
-  /** pso の矯正角・chance の開大角・椎弓形成の開大角・dens の屈曲 (+) / 伸展 (−) (度) */
+  /** laminectomy: 正中から切除する幅 (mm)。省略で、腰椎は関節突起間部を 5 mm 残す幅、ほかは椎弓の外側縁まで */
+  halfWidth?: number;
+  /** laminotomy: 棘突起の付け根を残さず、左右をつないだ 1 つの窓にする (棘突起縦割のあと。side は要らない) */
+  midline?: boolean;
+  /** pso の矯正角・chance の開大角・椎弓形成の開大角・spinousSplit で外へ倒す角・dens の屈曲 (+) / 伸展 (−) (度) */
   angle?: number;
-  /** dens: 歯突起の前方 (+) / 後方 (−) への転位、jefferson: 片側の外側塊の外方への転位 (mm) */
+  /** dens: 歯突起の前方 (+) / 後方 (−) への転位、jefferson: 片側の外側塊の外方への転位、spinousSplit: 片側の棘突起を外へよける距離 (mm) */
   displacement?: number;
 }
 

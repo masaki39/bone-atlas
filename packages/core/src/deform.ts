@@ -1,4 +1,4 @@
-import { dirFromLocal, fromLocal, toLocal, type Local, type VertebraFrame } from "./anatomy";
+import { dirFromLocal, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "./anatomy";
 import type { CutSpec, MorphSpec } from "./scene";
 import type { Vec3 } from "./types";
 
@@ -91,7 +91,7 @@ export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Ve
  * - removed: 切除される
  * - upper: 骨切り線より上 (PSO / Chance で上位と一緒に動く)
  * - lowerSeg: 下位椎と一緒に動く (分離すべり症で取り残される椎弓)
- * - flapL / flapR: 椎弓形成で開く椎弓 / Jefferson 骨折で開く外側塊
+ * - flapL / flapR: 椎弓形成で開く椎弓 / 縦割した棘突起 / Jefferson 骨折で開く外側塊
  */
 export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "flapR";
 
@@ -101,6 +101,9 @@ export type PieceLabel = "keep" | "removed" | "upper" | "lowerSeg" | "flapL" | "
  * flare: 奥へ 1 mm 進むごとに広がる量。keep 以外は形を見て決めた推定。
  */
 export const LAMINOTOMY = { keep: 5, isthmus: 14.5, medial: 3, flare: 0.45 };
+
+/** 棘突起縦割で棘突起を椎弓から離す位置: 脊柱管の後壁からの深さと、正中からの幅 (mm)。この骨の L4 の椎弓の厚みに合わせた推定 */
+export const SPINOUS_BASE = { depth: 8, half: 8 };
 
 /** 分離部 (parsDefect) の裂け目の幅 (mm)。 */
 export const PARS_GAP = 1.5;
@@ -200,6 +203,13 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
     const both = (slope: number, k: number) => mass(1, "flapL", slope, k, mass(-1, "flapR", slope, k, "keep"));
     return { plane: { n: [0, 0, 1], k: -9 }, below: both(0.6, 8.6), above: both(-0.4, 4.2) };
   }
+  if (cut.kind === "spinousSplit") {
+    return region([{ n: [0, 0, 1], k: f.aCanalPost - SPINOUS_BASE.depth }, { n: [1, 0, 0], k: SPINOUS_BASE.half }, { n: [-1, 0, 0], k: SPINOUS_BASE.half }], {
+      plane: { n: [1, 0, 0], k: 0 },
+      below: "flapR",
+      above: "flapL",
+    });
+  }
   if (cut.kind === "laminoplastyFrench") {
     const h = frenchHinge(f);
     const [out, inn] = [GROOVE.lateral, GROOVE.medial].map((d) => Math.tan((d * Math.PI) / 180));
@@ -250,15 +260,31 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
   /** 椎弓の後面での縁を保ったまま、前 (奥) へ行くほど外へ広がる面にする */
   const flare = ({ n, k }: CutPlane): CutPlane => ({ n: [n[0], n[1], -LAMINOTOMY.flare], k: k - LAMINOTOMY.flare * (f.aCanalPost - 5) });
 
+  /** 椎弓のいちばん細い所 (関節突起間部) の外縁から 5 mm を残す、切除の外側の縁 */
+  const lateralLimit = Math.min(f.laminaHalf, LAMINOTOMY.isthmus) - LAMINOTOMY.keep;
+
   switch (cut.kind) {
-    case "laminectomy":
-      return region([behind, { n: [1, 0, 0], k: f.laminaHalf }, { n: [-1, 0, 0], k: f.laminaHalf }]);
+    case "laminectomy": {
+      // 腰椎は開窓と同じく関節突起間部の外側を残し、奥 (脊柱管側) ほど広くする
+      const lumbar = regionOf(f.bone) === "lumbar" && cut.halfWidth === undefined;
+      const half = cut.halfWidth ?? (lumbar ? lateralLimit : f.laminaHalf);
+      const sides: CutPlane[] = [{ n: [1, 0, 0], k: half }, { n: [-1, 0, 0], k: half }];
+      if (!lumbar) return region([behind, ...sides]);
+      // 椎弓の後面より後ろ (棘突起) は幅を変えずに丸ごと取り、そこから奥へ広げる
+      return { plane: { n: [0, 0, 1], k: f.aCanalPost - 5 }, below: region(sides), above: region([behind, ...sides.map(flare)]) };
+    }
     case "hemilaminectomy":
       return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 11) }, { n: [-s, 0, 0], k: 1 }, { n: [s, 0, 0], k: f.laminaHalf }]);
     case "laminotomy":
       // 棘突起は残す
       // 外側は、椎弓のいちばん細い所 (関節突起間部) の外縁から 5 mm を残す。奥 (脊柱管側) ほど広いトランペット形
-      return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(LAMINOTOMY.medial, Math.min(f.laminaHalf, LAMINOTOMY.isthmus) - LAMINOTOMY.keep, level(0.33, 0.2), 0.45).map(flare)]);
+      if (cut.midline) {
+        // 左右をつないだ 1 つの窓。縦割した棘突起は、切り離した面のすぐ後ろから残す (面を重ねると切り口が乱れるので少しずらす)
+        const lateral = window(LAMINOTOMY.medial, lateralLimit, level(0.33, 0.2), 0.45).filter((p) => p.n[0] * s >= 0).map(flare);
+        const mirrored = lateral.filter((p) => p.n[0] !== 0).map((p): CutPlane => ({ n: [-p.n[0], p.n[1], p.n[2]], k: p.k }));
+        return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - SPINOUS_BASE.depth - 0.3) }, ...lateral, ...mirrored]);
+      }
+      return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(LAMINOTOMY.medial, lateralLimit, level(0.33, 0.2), 0.45).map(flare)]);
     case "facetectomy":
       return region([arch, ...window(f.laminaHalf * 0.55, f.laminaHalf * 2, level(0.35, 0.3))]);
     case "ponte":
@@ -342,6 +368,15 @@ export function laminoplastyHinges(cut: CutSpec, f: VertebraFrame): { label: "fl
     const s = cut.side === "R" ? -1 : 1;
     // 開く側の反対にヒンジ。開く側の縁が後方へ回る。
     return [{ label: s > 0 ? "flapL" : "flapR", hinge: fromLocal(f, [-s * f.laminaHalf, 0, a]), rotation: s * ang }];
+  }
+  if (cut.kind === "spinousSplit") {
+    // 付け根を中心に、先が外を向くように倒しながら外へよける
+    return ([["flapL", 1], ["flapR", -1]] as const).map(([label, s]) => ({
+      label,
+      hinge: fromLocal(f, [0, 0, f.aCanalPost - SPINOUS_BASE.depth]),
+      rotation: -s * (cut.angle ?? 0),
+      shift: dirFromLocal(f, [s * (cut.displacement ?? 0), 0, 0]),
+    }));
   }
   if (cut.kind === "jefferson") {
     return ([["flapL", 1], ["flapR", -1]] as const).map(([label, s]) => ({

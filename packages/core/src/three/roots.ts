@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import type { Locale } from "../i18n";
-import { rootExit, rootPath, rootRadius, type RootSource, type RootStation } from "../roots";
+import { ROOT_FLATTEN, rootExit, rootPath, rootRadius, squeezedPath, type RootSource, type RootStation } from "../roots";
 import type { RootSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
 import type { SceneContext } from "./context";
@@ -19,7 +19,7 @@ export interface HerniaBody {
 const PER_SEGMENT = 5;
 const RADIAL = 12;
 /** 圧迫された所の、押される向きの太さ (元の半径に対する割合)。図示のための推定値 */
-const FLATTEN = 0.55;
+const FLATTEN = ROOT_FLATTEN;
 
 /** 中心線の 1 点。n は押しつぶす向き、rn はその向きの半径、rw は直交する向きの半径 */
 export interface RootSample {
@@ -172,8 +172,9 @@ export class NerveRoots {
       const { pedicle } = rootExit(spec.root);
       if (!ctx.visible(pedicle)) continue;
       for (const side of spec.side ? [spec.side] : (["L", "R"] as const)) {
-        const stations = rootPath(src, spec.root, side);
-        if (!stations) continue;
+        const rest = rootPath(src, spec.root, side);
+        if (!rest) continue;
+        const stations = spec.compressed === "foramen" ? squeezedPath(src, spec.root, rest, intoPedicle(ctx, pedicle)) : rest;
         const geom = new THREE.BufferGeometry();
         const mesh = new THREE.Mesh(geom, spec.compressed ? this.pressed : this.normal);
         mesh.name = `root-${spec.root}_${side}`;
@@ -257,6 +258,22 @@ export function poseHernia(h: HerniaBody, m: THREE.Matrix4): PosedHernia {
     center: new THREE.Vector3().setFromMatrixPosition(world),
     back: new THREE.Vector3(...h.axes[2]).negate().transformDirection(m),
     push: h.push,
+  };
+}
+
+/** いまの姿勢で、骨ローカルの点を椎弓根の骨のローカル座標へ移す関数 */
+function intoPedicle(ctx: SceneContext, pedicle: string): (bone: string, p: Vec3, at?: Vec3) => Vec3 {
+  const home = ctx.segmentFor(pedicle, ctx.frame(pedicle)!.origin);
+  home.updateWorldMatrix(true, false);
+  const inv = home.matrixWorld.clone().invert();
+  const v = new THREE.Vector3();
+  const main = new Map<string, THREE.Object3D>();
+  return (bone, p, at) => {
+    // 骨の頂点 (at なし) は数が多いので、骨の本体の座標系だけで置く
+    let seg = at ? ctx.segmentFor(bone, at) : main.get(bone);
+    if (!seg) main.set(bone, (seg = ctx.segmentFor(bone, ctx.frame(bone)?.origin ?? p)));
+    if (at || !p) seg.updateWorldMatrix(true, false);
+    return v.set(...p).applyMatrix4(seg.matrixWorld).applyMatrix4(inv).toArray() as Vec3;
   };
 }
 

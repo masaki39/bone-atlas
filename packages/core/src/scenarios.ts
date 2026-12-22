@@ -102,6 +102,10 @@ const LSS: SceneSpec = {
   },
 };
 
+/** 縦割した棘突起を、片側 mm ずつ外へよけて angle 度倒す */
+const splitSpinous = (bone: string, mm: number, angle = 0): CutSpec[] => [{ bone, kind: "spinousSplit", displacement: mm, angle }];
+const midlineLaminotomy = (bone: string, part: CutSpec["part"]): CutSpec[] => [{ bone, kind: "laminotomy", part, midline: true }];
+
 const LSS_ROOTS = withRoots(LSS, ["L4", "L5"], [{ root: "L4", by: "recess" }, { root: "L5", by: "recess" }]);
 
 const CDH_C56: SceneSpec = {
@@ -629,10 +633,10 @@ const DEFS: ScenarioDef[] = [
     id: "laminotomy",
     category: "surgery",
     region: "lumbar",
-    name_ja: "開窓術 (L4/5 両側)",
-    name_en: "Bilateral laminotomy L4/5",
-    summary: "上位椎弓の下縁と下位椎弓の上縁を削って黄色靱帯を切除し、硬膜管を除圧する。棘突起と椎間関節は残す。",
-    points: ["切除部分は赤で表示", "頭側椎弓は外側を 5 mm ほど残し、奥 (脊柱管側) ほど広いトランペット形に削る", "椎間関節を半分以上残して不安定性を防ぐ", "片側進入両側除圧も可"],
+    name_ja: "棘突起縦割式の開窓術 (L4/5 両側)",
+    name_en: "Spinous process-splitting laminotomy L4/5",
+    summary: "L4 の棘突起を正中で縦に割り、付け根で椎弓から離して左右へ開く。その間から椎弓の縁を削って黄色靱帯を切除し、硬膜管を除圧する。棘突起は最後に縫い合わせて戻す。",
+    points: ["傍脊柱筋は割った棘突起に付けたままよけるので、筋肉を剥がさずにすむ", "頭側椎弓は外側を 5 mm ほど残し、奥 (脊柱管側) ほど広いトランペット形に削る", "椎間関節を半分以上残して不安定性を防ぐ", "切除部分は赤で表示"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5"],
     view: "posterior",
@@ -643,9 +647,14 @@ const DEFS: ScenarioDef[] = [
       // 除圧するのは L4/5 だけ: L3/4 の黄色靱帯肥厚と硬膜管の狭窄は残る
       // 根も L3/4 で圧迫される L4 はそのまま、L4/5 の L5 だけがゆるむ
       soft: { roots: nerveRoots(["L4", "L5"], [{ root: "L4", by: "recess" }]), degenerated: ["L3", "L4"], flavum: LSS.soft!.flavum!.filter((f) => f.joint === "L3"), cordCompression: { L3: LSS.soft!.cordCompression!.L3 } },
-      cuts: [...both("L4", "laminotomy", "inferior"), ...both("L5", "laminotomy", "superior")],
+      cuts: [...splitSpinous("L4", 0.5), ...midlineLaminotomy("L4", "inferior"), ...midlineLaminotomy("L5", "superior")],
     },
-    assumptions: [ROOT_ASSUMPTION, "窓の高さ・棘突起側に残す幅 (3 mm)・奥への広がり (1 mm につき 0.45 mm) は図示のための値"],
+    steps: (before, after) => {
+      const open = splitSpinous("L4", 11, 12);
+      return [{ ...before, cuts: open }, { ...after, cuts: [...open, ...after.cuts!.slice(1)] }];
+    },
+    stepLabels: ["棘突起を縦に割って左右へ開く", "椎弓の縁と黄色靱帯を切除して除圧", "棘突起を縫い合わせて戻す"],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "棘突起を開く距離 (片側 11 mm・12°) と切り離す深さ、窓の高さ・奥への広がり (1 mm につき 0.45 mm) は図示のための値"],
     beforeLabel: "狭窄",
     afterLabel: "開窓後",
   },
@@ -655,8 +664,8 @@ const DEFS: ScenarioDef[] = [
     region: "lumbar",
     name_ja: "椎弓切除術 (L3–L4)",
     name_en: "Lumbar laminectomy",
-    summary: "椎弓と棘突起をまとめて切除し、硬膜管を広く除圧する。",
-    points: ["後方支持組織を失うので、すべりがあれば固定を併用", "椎間関節の温存が大切"],
+    summary: "椎弓の中央と棘突起をまとめて切除し、硬膜管を除圧する。",
+    points: ["切除は椎間関節の内側まで。関節突起間部の外側を 5 mm 以上残し、術後の骨折と不安定性を防ぐ", "後方支持組織を失うので、すべりがあれば固定を併用"],
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "posterior",
@@ -666,7 +675,7 @@ const DEFS: ScenarioDef[] = [
     after: { pose: LSS.pose, soft: { degenerated: ["L3", "L4"], roots: nerveRoots(["L4", "L5"]) }, cuts: [{ bone: "L3", kind: "laminectomy" }, { bone: "L4", kind: "laminectomy" }] },
     beforeLabel: "狭窄",
     afterLabel: "椎弓切除後",
-    assumptions: [ROOT_ASSUMPTION],
+    assumptions: [ROOT_ASSUMPTION, "切除の幅 (後面で正中から片側 9.5 mm、奥へ 1 mm につき 0.45 mm 広がる)"],
   },
   {
     id: "med",

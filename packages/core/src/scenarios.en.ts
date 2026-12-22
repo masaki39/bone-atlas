@@ -219,20 +219,21 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
 
   // ---------------------------------------------------------------- lumbar surgery
   laminotomy: t(
-    "Laminotomy (L4/5, bilateral)",
-    "The lower edge of the upper lamina and the upper edge of the lower lamina are drilled, and the ligamentum flavum is removed to decompress the dural sac. The spinous process and facets are kept.",
-    ["Resected bone is shown in red", "Leave about 5 mm of the upper lamina laterally, and widen the window towards the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Unilateral approach for bilateral decompression is an option"],
+    "Spinous process-splitting laminotomy (L4/5, bilateral)",
+    "The L4 spinous process is split in the midline, detached from the lamina at its base and opened to both sides. Through the gap the edges of the laminae are drilled and the ligamentum flavum is removed to decompress the dural sac. The halves are sutured back together at the end.",
+    ["The paraspinal muscles stay attached to the split halves, so they are not stripped", "Leave about 5 mm of the upper lamina laterally, and widen the window towards the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Resected bone is shown in red"],
     "Stenosis",
     "After laminotomy",
-    [ROOT_ASSUMPTION_EN, "The height of the window, the width kept beside the spinous process (3 mm) and the flare (0.45 mm per mm of depth) were chosen for illustration"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The opening of the spinous process (11 mm and 12° per side), the depth at which it is detached, the height of the window and the flare (0.45 mm per mm of depth) were chosen for illustration"],
+    ["Split the spinous process and open it to both sides", "Remove the laminar edges and the ligamentum flavum", "Suture the spinous process back"],
   ),
   "lumbar-laminectomy": t(
     "Lumbar laminectomy (L3–L4)",
-    "The laminae and spinous processes are removed to decompress the dural sac widely.",
-    ["The posterior tension band is lost; add fusion if there is a slip", "Preserving the facets matters"],
+    "The central laminae and the spinous processes are removed to decompress the dural sac.",
+    ["Resect only as far as the medial facets; leave at least 5 mm of the pars laterally to avoid fracture and instability", "The posterior tension band is lost; add fusion if there is a slip"],
     "Stenosis",
     "After laminectomy",
-    [ROOT_ASSUMPTION_EN],
+    [ROOT_ASSUMPTION_EN, "Width of the resection (9.5 mm on each side of the midline at the back, widening by 0.45 mm per mm of depth)"],
   ),
   med: t(
     "Microendoscopic discectomy (MED)",

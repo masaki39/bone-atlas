@@ -1,4 +1,4 @@
-import { above, fromLocal, isVertebra, regionOf, toLocal, VERTEBRAE, type Local, type VertebraFrame } from "./anatomy";
+import { above, dirFromLocal, fromLocal, isVertebra, regionOf, toLocal, VERTEBRAE, type Local, type VertebraFrame } from "./anatomy";
 import type { BoneGeometry } from "./flavum";
 import type { Side, Vec3 } from "./types";
 
@@ -345,6 +345,61 @@ export function rootPath(src: RootSource, root: string, side: Side): RootStation
   }
   return stations;
 }
+
+/** 圧迫された根の、押された向きの厚み (元の半径に対する割合)。推定 */
+export const ROOT_FLATTEN = 0.55;
+
+/**
+ * 椎間孔が狭くなった姿勢で、骨と骨のすき間を通る道に直す。
+ * 根は椎弓根と一緒に下がるので、そのままだと下の骨に食い込む。実際には残ったすき間に押し込まれてつぶれる。
+ * toPedicle は、いまの姿勢での骨ローカルの点を椎弓根の骨のローカル座標へ移す。すき間がなければその点は動かさない。
+ */
+export function squeezedPath(src: RootSource, root: string, stations: RootStation[], toPedicle: (bone: string, p: Vec3, at?: Vec3) => Vec3): RootStation[] {
+  const { pedicle } = rootExit(root);
+  const f = src.frame(pedicle);
+  const i = VERTEBRAE.indexOf(pedicle as (typeof VERTEBRAE)[number]);
+  if (!f || i < 0) return stations;
+  const placed = stations.map((st) => {
+    const p: Vec3 = [0, 0, 0];
+    for (const a of st.anchors) toPedicle(a.bone, a.p, a.at).forEach((v, k) => (p[k] += v * a.w));
+    return { zone: st.zone, radius: st.radius, p };
+  });
+  // 点のあいだも確かめられるように、椎間孔から先を細かく分ける
+  const from = placed.findIndex((x) => x.zone === "foramen");
+  if (from < 0) return stations;
+  const dense = placed.flatMap((x, k) => {
+    const y = placed[k + 1];
+    if (!y || k < from - 1) return [x];
+    const n = Math.max(1, Math.round(Math.hypot(...y.p.map((v, j) => v - x.p[j])) / 3));
+    return Array.from({ length: n }, (_, j) => (j ? { zone: y.zone, radius: x.radius + ((y.radius - x.radius) * j) / n, p: lerp3(x.p, y.p, j / n) } : x));
+  });
+  const geoms = [VERTEBRAE[i - 1], pedicle, VERTEBRAE[i + 1] ?? "sacrum"].flatMap((b): BoneGeometry[] => {
+    const g = b ? src.geometry(b) : null;
+    if (!g || b === pedicle) return g ? [g] : [];
+    const positions = new Float32Array(g.positions.length);
+    for (let k = 0; k < positions.length; k += 3) positions.set(toPedicle(b, [g.positions[k], g.positions[k + 1], g.positions[k + 2]]), k);
+    return [{ positions, index: g.index }];
+  });
+  const near = new Surroundings(geoms, dense.map((x) => x.p), 9);
+  let carry: Vec3 = [0, 0, 0];
+  return dense.map((x, k) => {
+    let p = x.p;
+    let zone = x.zone;
+    if (k >= from) {
+      const need = x.radius * ROOT_FLATTEN + 0.2;
+      // 隣の点のずれを引き継いで、折れを減らす
+      const start: Vec3 = [x.p[0] + carry[0], x.p[1] + carry[1], x.p[2] + carry[2]];
+      const d = OFFSETS.find((o) => near.clear(add3(start, dirFromLocal(f, o)), need));
+      if (d) p = add3(start, dirFromLocal(f, d));
+      carry = [0, 1, 2].map((j) => (p[j] - x.p[j]) * 0.8) as Vec3;
+      // もとの太さでは通れない所だけをつぶす
+      zone = near.clear(p, x.radius) ? "outside" : "foramen";
+    }
+    return { zone, radius: x.radius, anchors: [{ bone: pedicle, p, w: 1 }] };
+  });
+}
+
+const add3 = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
 /** 静止姿勢での中心線の点 (重み付きの和)。 */
 export const restPoint = (st: RootStation): Vec3 =>

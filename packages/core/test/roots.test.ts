@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { toLocal, VERTEBRAE, vertebraFrame } from "../src/anatomy";
 import { classifyPointAll } from "../src/deform";
-import { exitingRoot, NERVE_ROOTS, restPoint, rootExit, rootPath, traversingRoot, type RootSource } from "../src/roots";
+import { exitingRoot, NERVE_ROOTS, restPoint, rootExit, rootPath, squeezedPath, traversingRoot, type RootSource } from "../src/roots";
 import type { SceneSpec } from "../src/scene";
 import { SCENARIOS } from "../src/scenarios";
 import { Rig } from "../src/three/rig";
@@ -132,7 +132,10 @@ function posed(spec: SceneSpec) {
     (r.side ? [r.side] : SIDES).map((side: Side) => {
       const f = frame(rootExit(r.root).pedicle)!;
       const dir = (v: Vec3, k: number) => new THREE.Vector3(...v).multiplyScalar(k).transformDirection(matrix(f.bone, f.origin));
-      const st = rootPath(src, r.root, side)!;
+      const home = matrix(f.bone, f.origin).clone().invert();
+      const into = (b: string, p: Vec3, at?: Vec3) => new THREE.Vector3(...p).applyMatrix4(matrix(b, at ?? frame(b)?.origin ?? p)).applyMatrix4(home).toArray() as Vec3;
+      const rest = rootPath(src, r.root, side)!;
+      const st = r.compressed === "foramen" ? squeezedPath(src, r.root, rest, into) : rest;
       const place = (b: string, p: Vec3, at = p) => new THREE.Vector3(...p).applyMatrix4(matrix(b, at));
       const opts = { up: dir(f.up, 1), back: dir(f.ant, -1), hernias: hernias.filter((h) => !h.side || h.side === side) };
       const free = sampleRoot(st, place, opts);
@@ -167,7 +170,7 @@ describe("nerve roots in scenarios", () => {
     for (const { s, spec } of withRoots) {
       for (const h of spec.soft!.hernias ?? []) {
         const expected = h.location === "paracentral" ? traversingRoot(h.joint) ?? exitingRoot(h.joint) : exitingRoot(h.joint);
-        const pressed = spec.soft!.roots!.filter((r) => r.compressed === "hernia");
+        const pressed = spec.soft!.roots!.filter((r) => r.compressed === "hernia" || r.compressed === "foramen");
         expect(pressed.map((r) => [r.root, r.side]), s.id).toEqual([[expected, h.side]]);
         n++;
       }
