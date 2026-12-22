@@ -4125,9 +4125,9 @@
       "name_en": "Anterior talofibular ligament, upper border 2",
       "name_ja": "前距腓靱帯の上縁 2",
       "position": [
-        -95.03,
-        -819.19,
-        -2.46
+        -95.04,
+        -819.01,
+        -2.94
       ],
       "method": "auto"
     },
@@ -4137,9 +4137,9 @@
       "name_en": "Anterior talofibular ligament, upper border 3",
       "name_ja": "前距腓靱帯の上縁 3",
       "position": [
-        -93.34,
-        -819.34,
-        -0.5
+        -93.21,
+        -818.98,
+        -1.63
       ],
       "method": "auto"
     },
@@ -4149,9 +4149,9 @@
       "name_en": "Anterior talofibular ligament, upper border 4",
       "name_ja": "前距腓靱帯の上縁 4",
       "position": [
-        -91.64,
-        -819.48,
-        1.45
+        -91.37,
+        -818.95,
+        -0.32
       ],
       "method": "auto"
     },
@@ -4161,9 +4161,9 @@
       "name_en": "Anterior talofibular ligament, upper border 5",
       "name_ja": "前距腓靱帯の上縁 5",
       "position": [
-        -89.95,
-        -819.62,
-        3.4
+        -89.54,
+        -818.91,
+        0.99
       ],
       "method": "auto"
     },
@@ -4173,9 +4173,9 @@
       "name_en": "Anterior talofibular ligament, upper border 6",
       "name_ja": "前距腓靱帯の上縁 6",
       "position": [
-        -88.26,
-        -819.77,
-        5.36
+        -87.71,
+        -818.88,
+        2.3
       ],
       "method": "auto"
     },
@@ -4185,9 +4185,9 @@
       "name_en": "Anterior talofibular ligament, upper border 7",
       "name_ja": "前距腓靱帯の上縁 7",
       "position": [
-        -86.56,
-        -819.91,
-        7.31
+        -85.88,
+        -818.85,
+        3.6
       ],
       "method": "auto"
     },
@@ -4197,9 +4197,9 @@
       "name_en": "Anterior talofibular ligament, upper border 8",
       "name_ja": "前距腓靱帯の上縁 8",
       "position": [
-        -84.87,
-        -820.06,
-        9.27
+        -83.91,
+        -818.82,
+        4.37
       ],
       "method": "auto"
     },
@@ -4221,9 +4221,9 @@
       "name_en": "Anterior talofibular ligament, lower border 2",
       "name_ja": "前距腓靱帯の下縁 2",
       "position": [
-        -96.41,
-        -825.11,
-        -5.39
+        -96.02,
+        -825.32,
+        -5.04
       ],
       "method": "auto"
     },
@@ -4233,9 +4233,9 @@
       "name_en": "Anterior talofibular ligament, lower border 3",
       "name_ja": "前距腓靱帯の下縁 3",
       "position": [
-        -94.84,
-        -824.96,
-        -4.27
+        -94.12,
+        -825.41,
+        -3.5
       ],
       "method": "auto"
     },
@@ -4245,9 +4245,9 @@
       "name_en": "Anterior talofibular ligament, lower border 4",
       "name_ja": "前距腓靱帯の下縁 4",
       "position": [
-        -93.27,
-        -824.82,
-        -3.14
+        -92.23,
+        -825.49,
+        -1.95
       ],
       "method": "auto"
     },
@@ -4257,9 +4257,9 @@
       "name_en": "Anterior talofibular ligament, lower border 5",
       "name_ja": "前距腓靱帯の下縁 5",
       "position": [
-        -91.7,
-        -824.67,
-        -2.02
+        -90.34,
+        -825.58,
+        -0.41
       ],
       "method": "auto"
     },
@@ -4269,9 +4269,9 @@
       "name_en": "Anterior talofibular ligament, lower border 6",
       "name_ja": "前距腓靱帯の下縁 6",
       "position": [
-        -90.13,
-        -824.53,
-        -0.9
+        -88.45,
+        -825.66,
+        1.13
       ],
       "method": "auto"
     },
@@ -4281,9 +4281,9 @@
       "name_en": "Anterior talofibular ligament, lower border 7",
       "name_ja": "前距腓靱帯の下縁 7",
       "position": [
-        -88.56,
-        -824.38,
-        0.23
+        -86.49,
+        -825.75,
+        2.56
       ],
       "method": "auto"
     },
@@ -4293,9 +4293,9 @@
       "name_en": "Anterior talofibular ligament, lower border 8",
       "name_ja": "前距腓靱帯の下縁 8",
       "position": [
-        -86.99,
-        -824.23,
-        1.35
+        -84.18,
+        -825.82,
+        3.37
       ],
       "method": "auto"
     },
@@ -10866,9 +10866,9 @@
       "name_en": "Anterior talofibular ligament, upper border 2",
       "name_ja": "前距腓靱帯の上縁 2",
       "position": [
-        94.35,
-        -818.97,
-        -2.28
+        94.12,
+        -818.76,
+        -2.9
       ],
       "method": "auto"
     },
@@ -10878,9 +10878,9 @@
       "name_en": "Anterior talofibular ligament, upper border 3",
       "name_ja": "前距腓靱帯の上縁 3",
       "position": [
-        92.81,
-        -819.19,
-        -0.14
+        92.35,
+        -818.78,
+        -1.38
       ],
       "method": "auto"
     },
@@ -10890,9 +10890,9 @@
       "name_en": "Anterior talofibular ligament, upper border 4",
       "name_ja": "前距腓靱帯の上縁 4",
       "position": [
-        91.28,
-        -819.42,
-        2.0
+        90.59,
+        -818.8,
+        0.15
       ],
       "method": "auto"
     },
@@ -10902,9 +10902,9 @@
       "name_en": "Anterior talofibular ligament, upper border 5",
       "name_ja": "前距腓靱帯の上縁 5",
       "position": [
-        89.74,
-        -819.64,
-        4.14
+        88.82,
+        -818.82,
+        1.67
       ],
       "method": "auto"
     },
@@ -10914,9 +10914,9 @@
       "name_en": "Anterior talofibular ligament, upper border 6",
       "name_ja": "前距腓靱帯の上縁 6",
       "position": [
-        88.2,
-        -819.86,
-        6.29
+        87.05,
+        -818.84,
+        3.19
       ],
       "method": "auto"
     },
@@ -10926,9 +10926,9 @@
       "name_en": "Anterior talofibular ligament, upper border 7",
       "name_ja": "前距腓靱帯の上縁 7",
       "position": [
-        86.67,
-        -820.09,
-        8.43
+        85.28,
+        -818.86,
+        4.72
       ],
       "method": "auto"
     },
@@ -10938,9 +10938,9 @@
       "name_en": "Anterior talofibular ligament, upper border 8",
       "name_ja": "前距腓靱帯の上縁 8",
       "position": [
-        85.13,
-        -820.31,
-        10.57
+        83.36,
+        -818.88,
+        5.92
       ],
       "method": "auto"
     },
@@ -10962,9 +10962,9 @@
       "name_en": "Anterior talofibular ligament, lower border 2",
       "name_ja": "前距腓靱帯の下縁 2",
       "position": [
-        95.66,
-        -824.45,
-        -4.88
+        95.31,
+        -824.72,
+        -4.53
       ],
       "method": "auto"
     },
@@ -10974,9 +10974,9 @@
       "name_en": "Anterior talofibular ligament, lower border 3",
       "name_ja": "前距腓靱帯の下縁 3",
       "position": [
-        94.03,
-        -824.36,
-        -3.63
+        93.43,
+        -824.92,
+        -2.85
       ],
       "method": "auto"
     },
@@ -10986,9 +10986,9 @@
       "name_en": "Anterior talofibular ligament, lower border 4",
       "name_ja": "前距腓靱帯の下縁 4",
       "position": [
-        92.4,
-        -824.28,
-        -2.38
+        91.54,
+        -825.12,
+        -1.18
       ],
       "method": "auto"
     },
@@ -10998,9 +10998,9 @@
       "name_en": "Anterior talofibular ligament, lower border 5",
       "name_ja": "前距腓靱帯の下縁 5",
       "position": [
-        90.76,
-        -824.19,
-        -1.13
+        89.65,
+        -825.31,
+        0.5
       ],
       "method": "auto"
     },
@@ -11010,9 +11010,9 @@
       "name_en": "Anterior talofibular ligament, lower border 6",
       "name_ja": "前距腓靱帯の下縁 6",
       "position": [
-        89.13,
-        -824.1,
-        0.11
+        87.76,
+        -825.51,
+        2.17
       ],
       "method": "auto"
     },
@@ -11022,9 +11022,9 @@
       "name_en": "Anterior talofibular ligament, lower border 7",
       "name_ja": "前距腓靱帯の下縁 7",
       "position": [
-        87.49,
-        -824.02,
-        1.36
+        85.87,
+        -825.71,
+        3.85
       ],
       "method": "auto"
     },
@@ -11034,9 +11034,9 @@
       "name_en": "Anterior talofibular ligament, lower border 8",
       "name_ja": "前距腓靱帯の下縁 8",
       "position": [
-        85.86,
-        -823.93,
-        2.61
+        83.7,
+        -825.88,
+        4.92
       ],
       "method": "auto"
     },

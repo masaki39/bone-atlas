@@ -1,6 +1,6 @@
 """足関節の外側靱帯 (前距腓靱帯 ATFL・踵腓靱帯 CFL) の縁の線と、修復術のアンカー。
 
-付着部は足関節の中心から (外側・上・前 mm) で書いた点にいちばん近い骨の面 (踵骨は真横から当てた面)。文献の位置をこのモデルに当てた推定。
+付着部は足関節の中心から (外側・上・前 mm) で書いた点にいちばん近い腓骨の面と、真横から当てた距骨・踵骨の面。文献の位置をこのモデルに当てた推定。
 靱帯は、骨の面に沿って張った線 (mpfl._taut) にする。
 """
 
@@ -12,7 +12,7 @@ import trimesh
 from mpfl import N, _taut
 
 # 靱帯ごとの上縁と下縁: (腓骨側, 相手側)
-ATFL = (((22, -16, 8), (17, -14, 16.5)), ((24, -24, 6), (18, -21, 14)))
+ATFL = (((22, -16, 8), (17, -15.5, 14)), ((24, -24, 6), (18, -22.5, 13)))
 CFL = (((24, -29, 0), (34, -46, -14)), ((24, -33, -8), (34, -49, -21)))
 ANCHOR = 14.0
 
@@ -43,7 +43,7 @@ def add_ankle_ligaments(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> No
         both = trimesh.util.concatenate([fibula, meshes[f"talus_{side}"], meshes[f"calcaneus_{side}"]])
         starts = []
         for edge, (p, q) in zip(("upper", "lower"), edges):
-            a, b = seat(fibula, p), (beside(bone, q) if key == "cfl" else seat(bone, q))
+            a, b = seat(fibula, p), beside(bone, q)
             starts.append(a)
             label = ("upper border", "上縁") if edge == "upper" else ("lower border", "下縁")
             for i, x in enumerate(_taut(both, a, b, np.array(out, float) * k), 1):
