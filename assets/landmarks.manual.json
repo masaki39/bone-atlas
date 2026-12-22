@@ -1,10 +1,82 @@
 {
+  "C2_body_center": {
+    "bone": "C2",
+    "position": [
+      -0.8,
+      643.0,
+      -1.0
+    ]
+  },
   "C2_canal_ant": {
     "bone": "C2",
     "position": [
       -1,
       643,
       -7.3
+    ]
+  },
+  "C2_inf_L": {
+    "bone": "C2",
+    "position": [
+      9.0,
+      638.0,
+      -1.0
+    ]
+  },
+  "C2_inf_R": {
+    "bone": "C2",
+    "position": [
+      -10.4,
+      638.0,
+      -1.0
+    ]
+  },
+  "C2_pedicle_L": {
+    "bone": "C2",
+    "position": [
+      11.65,
+      640.43,
+      -8.74
+    ]
+  },
+  "C2_pedicle_R": {
+    "bone": "C2",
+    "position": [
+      -13.3,
+      640.43,
+      -8.74
+    ]
+  },
+  "C2_screw_entry_L": {
+    "bone": "C2",
+    "position": [
+      17.86,
+      637.42,
+      -11.75
+    ]
+  },
+  "C2_screw_entry_R": {
+    "bone": "C2",
+    "position": [
+      -19.12,
+      637.49,
+      -11.68
+    ]
+  },
+  "C2_screw_tip_L": {
+    "bone": "C2",
+    "position": [
+      -6.15,
+      649.05,
+      -0.12
+    ]
+  },
+  "C2_screw_tip_R": {
+    "bone": "C2",
+    "position": [
+      4.3,
+      649.31,
+      0.14
     ]
   }
 }

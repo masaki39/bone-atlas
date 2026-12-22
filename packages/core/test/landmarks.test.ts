@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { vertebraFrame } from "../src/anatomy";
+import { Atlas } from "../src/atlas";
 import { canalDiameter } from "../src/measures";
 import { atlas, distanceToSurface, geometry, manifest } from "./helpers";
 
@@ -18,5 +20,37 @@ describe("landmark corrections", () => {
     expect(ap).toBeGreaterThan(16);
     expect(ap).toBeLessThan(22);
     expect(ap).toBeGreaterThanOrEqual(canalDiameter(atlas.point, "C3"));
+  });
+
+  it("C2 has a real body centre, a valid frame and left/right on the correct sides", () => {
+    // 自動推定では C2 の椎体中心が下終板の中点になり、局所座標系が壊れていた
+    // (椎体高 0.01 mm、上方向が 45° 傾き、左が患者の右 −X)。左右を座標系で決める landmark も入れ替わっていた
+    const raw = new Atlas(manifest, "/atlas");
+    const broken = vertebraFrame(raw, "C2")!;
+    expect(broken.left[0]).toBeLessThan(0);
+    expect(broken.height).toBeLessThan(1);
+
+    const f = vertebraFrame(atlas, "C2")!;
+    expect(f.left[0]).toBeGreaterThan(0.9);
+    expect(f.up[1]).toBeGreaterThan(0.9);
+    expect(f.height).toBeGreaterThan(8);
+    expect(f.height).toBeLessThan(20);
+    // 椎体中心は骨の中
+    const c = atlas.point("C2_body_center");
+    expect(distanceToSurface(geometry("C2"), c)).toBeGreaterThan(2);
+    // 患者の左 = +X
+    for (const k of ["inf", "pedicle", "screw_entry"]) {
+      expect(atlas.point(`C2_${k}_L`)[0], k).toBeGreaterThan(c[0]);
+      expect(atlas.point(`C2_${k}_R`)[0], k).toBeLessThan(c[0]);
+    }
+    // スクリューは同じ側の椎弓根を通る
+    for (const s of ["L", "R"]) {
+      const [e, t, p] = ["screw_entry", "screw_tip", "pedicle"].map((k) => atlas.point(`C2_${k}_${s}`));
+      const k = (p[2] - e[2]) / (t[2] - e[2]);
+      expect(Math.abs(e[0] + (t[0] - e[0]) * k - p[0]), s).toBeLessThan(1);
+    }
+    // C2/3 椎間板の中心が正中に来る (以前は下終板の左右端の片方が正中付近にあり、7 mm 左へずれていた)
+    expect(Math.abs((atlas.point("C2_inf_L")[0] + atlas.point("C2_inf_R")[0]) / 2 - c[0])).toBeLessThan(1.5);
+    for (const s of ["L", "R"]) expect(distanceToSurface(geometry("C2"), atlas.point(`C2_inf_${s}`))).toBeLessThan(1);
   });
 });
