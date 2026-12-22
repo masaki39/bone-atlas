@@ -150,6 +150,7 @@
 - New scenarios `proximal-phalanx-fracture` and `proximal-phalanx-pinning` (`proximalPhalanxFracture`, implant `phalanxWire`).
 - New scenarios `knee-dislocation` and `knee-spanning-fixator` (`anteriorKneeDislocation`, `jointLigaments` kind `poplitealArtery`, implants `kneeFixatorPins` and `kneeFixatorBars`).
 - New scenarios `bankart-lesion` and `bankart-repair` (`jointLigaments` kind `labrum`, implants `labrumAnchors` and `labrumSutures`).
+- Trigger finger: the thickness of the affected A1 pulley is corrected from 1.1 mm to a mean of 1.8 mm (range 1.1–2.9 mm).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0
