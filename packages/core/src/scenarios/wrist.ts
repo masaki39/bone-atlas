@@ -47,6 +47,12 @@ const TFCC_HIDDEN = [...RIGHT_ARM, ...HAND_L, "humerus_L"];
 const TFCC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "radial_dorsal_rim_L", "tfcc_lower1_L", "tfcc_tunnel_tip_L"];
 const tfccTorn: SceneSpec = { soft: none, fractures: ulnarHeadSubluxation("L", 5), jointLigaments: [{ kind: "tfcc", side: "L", torn: true }] };
 
+/** 示指の屈筋腱 (左)。手のひら側を、親指の側へ少し回って見る。手前に来る親指は透かす */
+const FLEXOR_VIEW: SceneSpec = { soft: none, heading: 38, ghost: ["metacarpal1_L", "finger1_L", "trapezium_L"] };
+const FLEXOR_FOCUS = ["fdp4_L", "fdp14_L", "flexor_A2_top_L"];
+const FLEXOR_HIDDEN = [...RIGHT_ARM, "humerus_L"];
+const flexorTorn: SceneSpec = { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", torn: true }] };
+
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
     id: "forearm-shaft-fracture",
@@ -662,6 +668,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number, width (1.5 mm), position and direction of the tunnels and the pattern of the suture", "The outline and thickness of the cartilage, the site of the tear and the shift of the ulnar head"],
+    },
+  },
+  {
+    id: "flexor-tendon-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "示指の屈筋腱断裂 (左)",
+    name_en: "Flexor tendon injury of the index finger (left)",
+    summary: "指の付け根の先を切り、深指屈筋腱と浅指屈筋腱が腱鞘の中で切れて、中枢の端が手のひらへ引き込まれる。左の示指を手のひらの側から見た図。",
+    points: [
+      "深指屈筋腱は末節骨に付いて指先の関節を曲げ、浅指屈筋腱は 2 つに分かれて中節骨に付き、第2関節を曲げる",
+      "腱は、骨に付いた輪状滑車の下を通る。基節骨の A2 と中節骨の A4 が、腱の浮き上がりを防ぐ要になる",
+      "A1 滑車の手前の端から浅指屈筋腱の付着部までを zone II と呼ぶ。狭い鞘の中を 2 本の腱が通るので癒着しやすく、かつては「no man's land」とされた",
+      "切れた指は、休ませたときにほかの指より伸びて見える。第2関節と指先の関節を別々に曲げてもらって調べる",
+      "指の神経や動脈の損傷を伴うことが多いので、感覚と血の巡りも確かめる",
+    ],
+    groups: GROUPS,
+    focus: FLEXOR_FOCUS,
+    hidden: FLEXOR_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L" }] },
+    after: flexorTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["切れる高さ (A2 と A3 の間) と、中枢の端が戻る量 (手のひらの A1 滑車の手前まで)", "腱の太さと、手首・手のひらでの通り道。浅指屈筋腱の束が深指屈筋腱の下で交わる所 (腱交叉) は描いていない", "滑車の長さは文献の平均、幅と高さは推定。A5 と十字滑車は描いていない", "切れたあとの指の形 (実際は伸びて見える) は変えていない"],
+    en: {
+      name: "Flexor tendon injury of the index finger (left)",
+      summary: "A cut just beyond the base of the finger divides the deep and superficial flexor tendons within their sheath, and the proximal ends retract into the palm. The left index finger is seen from the palm side.",
+      points: [
+        "The flexor digitorum profundus (FDP) attaches to the distal phalanx and bends the fingertip joint. The flexor digitorum superficialis (FDS) splits in two, attaches to the middle phalanx and bends the middle joint",
+        "The tendons run beneath annular pulleys fixed to bone. A2 on the proximal phalanx and A4 on the middle phalanx are the key ones that keep the tendons from bowstringing",
+        "Zone II runs from the proximal edge of the A1 pulley to the insertion of the FDS. Two tendons share a tight sheath and tend to adhere, so it was once called “no man's land”",
+        "At rest the injured finger lies straighter than the others. Bending of the middle joint and of the fingertip joint is tested separately",
+        "Digital nerves and arteries are often injured too, so sensation and circulation are checked",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Cut",
+      assumptions: ["The level of the cut (between A2 and A3) and how far the proximal ends retract (to just proximal to the A1 pulley in the palm)", "The thickness of the tendons and their course at the wrist and palm. The crossing of the FDS slips beneath the FDP (Camper's chiasm) is not drawn", "Pulley lengths are published means; their width and height are estimated. A5 and the cruciate pulleys are not drawn", "The posture of the finger after the cut is unchanged (in reality it lies straighter)"],
+    },
+  },
+  {
+    id: "flexor-tendon-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "示指の屈筋腱縫合 (左)",
+    name_en: "Flexor tendon repair of the index finger (left)",
+    summary: "引き込まれた腱の端を滑車の下を通して引き寄せ、芯の糸と縁の糸で縫い合わせる。左の示指を手のひらの側から見た図。",
+    points: [
+      "A2 と A4 の滑車は残す。縫った所が引っかかるときは、一部だけを切り開く",
+      "縫い目の強さは、縫い目をまたぐ糸の本数、糸を掛ける長さ、掛け方、糸の太さで決まる。2 本だけの縫合は再断裂が多く、今は 4 本以上が主流",
+      "断端から 1.2 cm の所に芯の糸を掛け、さらに縁をぐるりと縫って段差とすき間を減らす",
+      "4 本と 6 本を比べた試験では、癒着と動きに差がなかった",
+      "癒着を防ぐため、装具で守りながら早くから動かす。再断裂は 2〜5% ほどの報告が多い",
+    ],
+    groups: GROUPS,
+    focus: FLEXOR_FOCUS,
+    hidden: FLEXOR_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: flexorTorn,
+    after: { ...flexorTorn, implants: [{ kind: "flexorCoreSuture", side: "L" }, { kind: "flexorEdgeSuture", side: "L" }] },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["A3 滑車のあたりで腱鞘を開き、腱を引き寄せて芯の糸を掛ける", "深指屈筋腱の縁をぐるりと縫う"],
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: [STEP_ASSUMPTION, "糸の掛け方。実際は芯の糸は腱の中を通るが、見えるように表に描いた", "浅指屈筋腱の束の縫い方 (2 本の糸) と、開く腱鞘の範囲", "皮膚・神経・血管は描いていない"],
+    en: {
+      name: "Flexor tendon repair of the index finger (left)",
+      summary: "The retracted tendon ends are drawn back beneath the pulleys and joined with core sutures and an edge suture. The left index finger is seen from the palm side.",
+      points: [
+        "The A2 and A4 pulleys are preserved. If the repair catches, only part of a pulley is released",
+        "Strength depends on the number of strands crossing the repair, the length of tendon they grip, how they are anchored and the thickness of the thread. Two-strand repairs rupture often, and four or more strands are now usual",
+        "The core suture grips the tendon 1.2 cm from the cut end, and a running suture around the edge reduces steps and gaps",
+        "A trial comparing four and six strands found no difference in adhesion or motion",
+        "The finger is moved early in a protective splint to prevent adhesions. Reported rupture rates are mostly about 2–5%",
+      ],
+      steps: ["Open the sheath around the A3 pulley, draw the tendons back and place the core sutures", "Suture around the edge of the deep tendon"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The pattern of the sutures. Core sutures actually run inside the tendon and are drawn on its surface to be visible", "The suture of the FDS slips (two strands each) and the extent of the opened sheath", "Skin, nerves and vessels are not drawn"],
     },
   },
 ];

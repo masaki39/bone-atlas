@@ -143,6 +143,7 @@
 - New scenarios `subscapularis-tear` and `subscapularis-repair` (`jointLigaments` kind `subscapularis`, implants `subscapularisAnchors` and `subscapularisSutures`).
 - New scenarios `biceps-long-head-rupture` and `biceps-tenodesis` (`jointLigaments` kind `longBiceps`, implants `bicepsTenodesisAnchor` and `bicepsTenodesisSuture`).
 - New scenarios `posterolateral-corner-injury` and `posterolateral-corner-reconstruction` (`jointLigaments` kind `posterolateral`, implants `plcTunnels` and `plcGraft`, `lateralKneeOpening`).
+- New scenarios `flexor-tendon-injury` and `flexor-tendon-repair` (`jointLigaments` kind `fingerFlexor`, implants `flexorCoreSuture` and `flexorEdgeSuture`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0
