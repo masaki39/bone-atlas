@@ -8,7 +8,11 @@
 - **Around the spine**: psoas major, aorta and vena cava with the iliac vessels (BodyParts3D; drawn by the scenarios that need them)
 - **Landmarks**: 470 points — pelvis, femoral heads, endplates, canal, pedicles, screw trajectories (automatic, with manual corrections)
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
-- **Diseases and operations**: 96 scenarios — spondylolisthesis, herniation, stenosis, OPLL, fractures, infection, metastasis, scoliosis, adult deformity; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty …
+- **Scenarios**: 96, by type and region ([full list](docs/scenarios.md))
+  - *Diseases*: degeneration, herniation and slip; ossification and inflammatory disease; deformity; infection, tumour and haematoma
+  - *Trauma*: fractures and dislocations
+  - *Operations*: decompression; fusion and reconstruction; joint and disc replacement; deformity correction and osteotomy; fracture and defect fixation; screw trajectories
+  - *Regions*: cervical, thoracic / thoracolumbar, lumbar, whole spine, pelvis, hip and femur
 - **Languages**: English by default, Japanese fully supported (`locale: "ja"`)
 
 The library itself is described in [packages/core/README.md](packages/core/README.md).

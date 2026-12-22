@@ -101,8 +101,8 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
 
   function renderTabs() {
     $("tabs").innerHTML = Object.entries(B.CATEGORY_NAME[lang]).map(([k, v]) => `<button data-c="${k}" class="${k === cat ? "on" : ""}">${v}</button>`).join("");
-    const list = B.SCENARIOS.filter((s) => s.category === cat);
-    $("pick").innerHTML = list.map((s) => `<option value="${s.id}">${txt(s).name} (${B.REGION_NAME[lang][s.region]})</option>`).join("");
+    const option = (s) => `<option value="${s.id}">${txt(s).name} (${B.REGION_NAME[lang][s.region]})</option>`;
+    $("pick").innerHTML = B.groupScenarios().filter((g) => g.category === cat).map((g) => `<optgroup label="${B.TOPIC_NAME[lang][g.topic]}">${g.scenarios.map(option).join("")}</optgroup>`).join("");
     if (cur && cur.category === cat) $("pick").value = cur.id;
   }
 
@@ -183,7 +183,7 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     const c = e.target.closest("button")?.dataset.c;
     if (!c) return;
     cat = c;
-    select(B.SCENARIOS.find((s) => s.category === c).id);
+    select(B.groupScenarios().find((g) => g.category === c).scenarios[0].id);
   });
   $("pick").addEventListener("change", (e) => select(e.target.value));
   $("bBefore").addEventListener("click", () => show("before"));

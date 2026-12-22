@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, TOPIC_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -453,7 +453,8 @@ function Cases() {
           </p>
         )}
         <div className="muted">
-          {CATEGORY_NAME[locale][s.category]} · {REGION_NAME[locale][s.region]}
+          {CATEGORY_NAME[locale][s.category]}
+          {s.topic && <> · {TOPIC_NAME[locale][s.topic]}</>} · {REGION_NAME[locale][s.region]}
         </div>
         <h1>{tx.name}</h1>
         <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>

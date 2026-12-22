@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView, withStructures } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -21,12 +21,14 @@ import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
  * 形は教育用の模式であり、実際の症例の計測・診断・手術計画には使えない。
  */
 
-export type { ScenarioCategory, ScenarioRegion, ScenarioView };
+export type { ScenarioCategory, ScenarioRegion, ScenarioTopic, ScenarioView };
 
 /** A teaching scenario: two scenes (before / after) with text in every language. */
 export interface Scenario {
   id: string;
   category: ScenarioCategory;
+  /** subdivision of the category (the built-in scenarios always have one) */
+  topic?: ScenarioTopic;
   region: ScenarioRegion;
   /** name, summary, teaching points and before / after labels */
   text: Localized<ScenarioText>;
@@ -185,6 +187,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "pelvic-tilt",
     category: "normal",
+    topic: "basics",
     region: "pelvis",
     name_ja: "骨盤の後傾と PI = PT + SS",
     name_en: "Pelvic retroversion",
@@ -204,6 +207,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "lumbopelvic-rhythm",
     category: "normal",
+    topic: "basics",
     region: "global",
     name_ja: "前屈と腰椎骨盤リズム",
     name_en: "Lumbopelvic rhythm in forward bending",
@@ -220,6 +224,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "global-alignment",
     category: "normal",
+    topic: "basics",
     region: "global",
     name_ja: "全脊柱の矢状面アライメント",
     name_en: "Global sagittal alignment",
@@ -238,6 +243,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "degenerative-spondylolisthesis",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "変性すべり症 (L4)",
     name_en: "Degenerative spondylolisthesis L4",
@@ -256,6 +262,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "isthmic-spondylolisthesis",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "分離すべり症 (L5)",
     name_en: "Isthmic spondylolisthesis L5",
@@ -274,6 +281,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "lumbar-disc-herniation",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "腰椎椎間板ヘルニア (L4/5 左傍正中)",
     name_en: "Lumbar disc herniation L4/5",
@@ -292,6 +300,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "lumbar-canal-stenosis",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "腰部脊柱管狭窄症 (L3/4・L4/5)",
     name_en: "Lumbar spinal canal stenosis",
@@ -310,6 +319,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "lumbar-canal-stenosis-axial",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "腰部脊柱管狭窄症 (L4/5 水平断)",
     name_en: "Lumbar spinal canal stenosis (axial, L4/5)",
@@ -332,6 +342,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "cervical-disc-herniation",
     category: "disease",
+    topic: "degenerative",
     region: "cervical",
     name_ja: "頸椎椎間板ヘルニア (C5/6)",
     name_en: "Cervical disc herniation C5/6",
@@ -350,6 +361,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "cervical-myelopathy",
     category: "disease",
+    topic: "degenerative",
     region: "cervical",
     name_ja: "頸椎症性脊髄症 (多椎間)",
     name_en: "Cervical spondylotic myelopathy",
@@ -368,6 +380,7 @@ const DEFS: ScenarioDef[] = [
     (type): ScenarioDef => ({
       id: `opll-${type}`,
       category: "disease",
+      topic: "ossification",
       region: "cervical",
       name_ja: `頸椎後縦靱帯骨化症 (${{ continuous: "連続型", segmental: "分節型", mixed: "混合型", circumscribed: "限局型" }[type]})`,
       name_en: `Cervical OPLL (${type})`,
@@ -392,6 +405,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "cervical-kyphosis",
     category: "disease",
+    topic: "deformity",
     region: "cervical",
     name_ja: "頸椎後弯",
     name_en: "Cervical kyphosis",
@@ -411,6 +425,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "thoracic-oyl",
     category: "disease",
+    topic: "ossification",
     region: "thoracic",
     name_ja: "胸椎黄色靱帯骨化症 (T10/11)",
     name_en: "Thoracic OYL T10/11",
@@ -428,6 +443,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "dish",
     category: "disease",
+    topic: "ossification",
     region: "thoracic",
     name_ja: "びまん性特発性骨増殖症 (DISH)",
     name_en: "Diffuse idiopathic skeletal hyperostosis",
@@ -446,6 +462,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ankylosing-spondylitis",
     category: "disease",
+    topic: "ossification",
     region: "global",
     name_ja: "強直性脊椎炎",
     name_en: "Ankylosing spondylitis",
@@ -466,6 +483,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "scheuermann",
     category: "disease",
+    topic: "deformity",
     region: "thoracic",
     name_ja: "Scheuermann 病",
     name_en: "Scheuermann kyphosis",
@@ -482,7 +500,8 @@ const DEFS: ScenarioDef[] = [
   },
   {
     id: "ovf-wedge",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "thoracic",
     name_ja: "骨粗鬆症性椎体骨折 (L1 楔状)",
     name_en: "Osteoporotic vertebral fracture (wedge)",
@@ -499,7 +518,8 @@ const DEFS: ScenarioDef[] = [
   },
   {
     id: "ovf-types",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "thoracic",
     name_ja: "椎体骨折の形態 (楔状・魚椎・扁平)",
     name_en: "Vertebral fracture morphology",
@@ -524,7 +544,8 @@ const DEFS: ScenarioDef[] = [
   },
   {
     id: "burst-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "thoracic",
     name_ja: "破裂骨折 (L1)",
     name_en: "Burst fracture L1",
@@ -541,7 +562,8 @@ const DEFS: ScenarioDef[] = [
   },
   {
     id: "burst-fracture-axial",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "thoracic",
     name_ja: "破裂骨折 (L1 水平断)",
     name_en: "Burst fracture L1 (axial)",
@@ -561,7 +583,8 @@ const DEFS: ScenarioDef[] = [
   },
   {
     id: "chance-fracture",
-    category: "disease",
+    category: "trauma",
+    topic: "injury",
     region: "thoracic",
     name_ja: "Chance 骨折 (L2)",
     name_en: "Chance fracture L2",
@@ -581,6 +604,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ais-lenke1",
     category: "disease",
+    topic: "deformity",
     region: "thoracic",
     name_ja: "思春期特発性側弯症 (Lenke 1)",
     name_en: "AIS Lenke type 1",
@@ -597,6 +621,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ais-lenke5",
     category: "disease",
+    topic: "deformity",
     region: "lumbar",
     name_ja: "思春期特発性側弯症 (Lenke 5)",
     name_en: "AIS Lenke type 5",
@@ -614,6 +639,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ais-double-major",
     category: "disease",
+    topic: "deformity",
     region: "thoracic",
     name_ja: "思春期特発性側弯症 (ダブルメジャー)",
     name_en: "AIS double major",
@@ -636,6 +662,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "degenerative-scoliosis",
     category: "disease",
+    topic: "deformity",
     region: "lumbar",
     name_ja: "成人変性側弯症 (de novo)",
     name_en: "De novo degenerative scoliosis",
@@ -661,6 +688,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "flatback",
     category: "disease",
+    topic: "deformity",
     region: "global",
     name_ja: "成人脊柱変形 (腰椎後弯・フラットバック)",
     name_en: "Adult spinal deformity (flatback)",
@@ -679,6 +707,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "laminotomy",
     category: "surgery",
+    topic: "decompression",
     region: "lumbar",
     name_ja: "棘突起縦割式の開窓術 (L4/5 両側)",
     name_en: "Spinous process-splitting laminotomy L4/5",
@@ -708,6 +737,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ulbd",
     category: "surgery",
+    topic: "decompression",
     region: "lumbar",
     name_ja: "片側進入両側除圧術 (ULBD, L4/5 左)",
     name_en: "Unilateral laminotomy for bilateral decompression L4/5",
@@ -736,6 +766,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "lumbar-laminectomy",
     category: "surgery",
+    topic: "decompression",
     region: "lumbar",
     name_ja: "椎弓切除術 (L3–L4)",
     name_en: "Lumbar laminectomy",
@@ -757,6 +788,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "med",
     category: "surgery",
+    topic: "decompression",
     region: "lumbar",
     name_ja: "内視鏡下ヘルニア摘出術 (MED)",
     name_en: "Microendoscopic discectomy",
@@ -785,6 +817,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "fess",
     category: "surgery",
+    topic: "decompression",
     region: "lumbar",
     name_ja: "全内視鏡下椎間板摘出術 (FESS 経椎間孔)",
     name_en: "Full-endoscopic transforaminal discectomy",
@@ -809,6 +842,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "plif",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "後方腰椎椎体間固定術 (PLIF)",
     name_en: "Posterior lumbar interbody fusion",
@@ -836,6 +870,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "cbt-plif",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "CBT スクリューによる PLIF (L4/5)",
     name_en: "PLIF with cortical bone trajectory screws L4/5",
@@ -863,6 +898,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "tlif",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "経椎間孔腰椎椎体間固定術 (TLIF)",
     name_en: "Transforaminal lumbar interbody fusion",
@@ -893,6 +929,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "llif",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "側方経路腰椎椎体間固定術 (XLIF / LLIF)",
     name_en: "Lateral lumbar interbody fusion",
@@ -919,6 +956,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "olif",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "斜側方腰椎椎体間固定術 (OLIF)",
     name_en: "Oblique lateral interbody fusion",
@@ -945,6 +983,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "alif",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "前方腰椎椎体間固定術 (ALIF L5/S1)",
     name_en: "Anterior lumbar interbody fusion L5/S1",
@@ -973,6 +1012,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "pso",
     category: "surgery",
+    topic: "correction",
     region: "global",
     name_ja: "椎弓根骨切り術 (PSO, L3)",
     name_en: "Pedicle subtraction osteotomy L3",
@@ -998,6 +1038,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "asd-long-fusion",
     category: "surgery",
+    topic: "correction",
     region: "global",
     name_ja: "成人脊柱変形の矯正固定 (LLIF + 後方固定)",
     name_en: "ASD correction with LLIF and posterior fusion",
@@ -1037,6 +1078,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ponte-scheuermann",
     category: "surgery",
+    topic: "correction",
     region: "thoracic",
     name_ja: "Ponte 骨切り術 (Scheuermann 病)",
     name_en: "Ponte osteotomies for Scheuermann kyphosis",
@@ -1064,6 +1106,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "ais-psf",
     category: "surgery",
+    topic: "correction",
     region: "thoracic",
     name_ja: "側弯症の後方矯正固定術 (Lenke 1)",
     name_en: "Posterior spinal fusion for AIS",
@@ -1088,6 +1131,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "vcr",
     category: "surgery",
+    topic: "correction",
     region: "thoracic",
     name_ja: "全脊椎骨切り術 (VCR, T12)",
     name_en: "Vertebral column resection T12",
@@ -1116,6 +1160,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "bkp",
     category: "surgery",
+    topic: "fixation",
     region: "thoracic",
     name_ja: "経皮的椎体形成術 (BKP)",
     name_en: "Balloon kyphoplasty",
@@ -1134,6 +1179,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "burst-fixation",
     category: "surgery",
+    topic: "fixation",
     region: "thoracic",
     name_ja: "破裂骨折の後方固定術",
     name_en: "Posterior fixation of burst fracture",
@@ -1159,6 +1205,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "thoracic-laminectomy",
     category: "surgery",
+    topic: "decompression",
     region: "thoracic",
     name_ja: "胸椎椎弓切除術 (OYL)",
     name_en: "Thoracic laminectomy for OYL",
@@ -1179,6 +1226,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "acdf",
     category: "surgery",
+    topic: "fusion",
     region: "cervical",
     name_ja: "頸椎前方除圧固定術 (ACDF, C5/6)",
     name_en: "Anterior cervical discectomy and fusion C5/6",
@@ -1206,6 +1254,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "acdf-2level",
     category: "surgery",
+    topic: "fusion",
     region: "cervical",
     name_ja: "2 椎間 ACDF (C4–C6)",
     name_en: "Two-level ACDF C4–C6",
@@ -1232,6 +1281,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "cervical-tdr",
     category: "surgery",
+    topic: "arthroplasty",
     region: "cervical",
     name_ja: "頸椎人工椎間板置換術 (C5/6)",
     name_en: "Cervical total disc replacement",
@@ -1258,6 +1308,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "accf",
     category: "surgery",
+    topic: "fusion",
     region: "cervical",
     name_ja: "頸椎前方椎体亜全摘固定術 (ACCF, C5)",
     name_en: "Anterior cervical corpectomy and fusion C5",
@@ -1289,6 +1340,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "laminoplasty-open-door",
     category: "surgery",
+    topic: "decompression",
     region: "cervical",
     name_ja: "片開き式椎弓形成術 (平林法)",
     name_en: "Open-door laminoplasty",
@@ -1316,6 +1368,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "laminoplasty-french-door",
     category: "surgery",
+    topic: "decompression",
     region: "cervical",
     name_ja: "棘突起縦割式椎弓形成術 (黒川法)",
     name_en: "French-door laminoplasty",
@@ -1344,6 +1397,7 @@ const DEFS: ScenarioDef[] = [
   {
     id: "cervical-posterior-fusion",
     category: "surgery",
+    topic: "fusion",
     region: "cervical",
     name_ja: "頸椎後方除圧固定術 (外側塊スクリュー)",
     name_en: "Posterior cervical laminectomy and fusion",
@@ -1396,13 +1450,66 @@ export const SCENARIO_BY_ID: Record<string, Scenario> = Object.fromEntries(SCENA
 export const scenarioText = (s: Scenario, locale: Locale = DEFAULT_LOCALE): ScenarioText => s.text[locale] ?? s.text.en;
 
 export const CATEGORY_NAME: Localized<Record<ScenarioCategory, string>> = {
-  en: { normal: "Normal and biomechanics", disease: "Diseases", surgery: "Operations" },
-  ja: { normal: "正常・バイオメカニクス", disease: "疾患", surgery: "術式" },
+  en: { normal: "Normal and biomechanics", disease: "Diseases", trauma: "Trauma", surgery: "Operations" },
+  ja: { normal: "正常・バイオメカニクス", disease: "疾患", trauma: "外傷", surgery: "術式" },
 };
 export const REGION_NAME: Localized<Record<ScenarioRegion, string>> = {
   en: { cervical: "Cervical", thoracic: "Thoracic / thoracolumbar", lumbar: "Lumbar", global: "Whole spine", pelvis: "Pelvis", hip: "Hip and femur" },
   ja: { cervical: "頸椎", thoracic: "胸椎・胸腰椎", lumbar: "腰椎", global: "全脊柱", pelvis: "骨盤", hip: "股関節・大腿骨" },
 };
+
+/** The topics of each category, in the order of lists. */
+export const TOPICS: Record<ScenarioCategory, ScenarioTopic[]> = {
+  normal: ["basics"],
+  disease: ["degenerative", "ossification", "deformity", "lesion"],
+  trauma: ["injury"],
+  surgery: ["decompression", "fusion", "arthroplasty", "correction", "fixation", "trajectory"],
+};
+export const TOPIC_NAME: Localized<Record<ScenarioTopic, string>> = {
+  en: {
+    basics: "Anatomy and alignment",
+    degenerative: "Degeneration, herniation and slip",
+    ossification: "Ossification and inflammatory disease",
+    deformity: "Deformity",
+    lesion: "Infection, tumour and haematoma",
+    injury: "Fractures and dislocations",
+    decompression: "Decompression",
+    fusion: "Fusion and reconstruction",
+    arthroplasty: "Joint and disc replacement",
+    correction: "Deformity correction and osteotomy",
+    fixation: "Fracture and defect fixation",
+    trajectory: "Screw trajectories",
+  },
+  ja: {
+    basics: "解剖とアライメント",
+    degenerative: "変性・ヘルニア・すべり",
+    ossification: "靱帯骨化・炎症性疾患",
+    deformity: "変形",
+    lesion: "感染・腫瘍・血腫",
+    injury: "骨折・脱臼",
+    decompression: "除圧",
+    fusion: "固定・再建",
+    arthroplasty: "人工関節・人工椎間板",
+    correction: "変形矯正・骨切り",
+    fixation: "骨折・骨欠損の固定",
+    trajectory: "スクリューの軌道",
+  },
+};
+
+export interface ScenarioGroup {
+  category: ScenarioCategory;
+  topic?: ScenarioTopic;
+  scenarios: Scenario[];
+}
+
+/** Scenarios grouped by category and topic, each group from the neck down. Empty groups are left out; scenarios without a topic come last in their category. */
+export function groupScenarios(list: readonly Scenario[] = SCENARIOS): ScenarioGroup[] {
+  const regions = Object.keys(REGION_NAME.en);
+  return (Object.keys(TOPICS) as ScenarioCategory[])
+    .flatMap((category) => [...TOPICS[category], undefined].map((topic) => ({ category, topic, scenarios: list.filter((s) => s.category === category && s.topic === topic) })))
+    .filter((g) => g.scenarios.length)
+    .map((g) => ({ ...g, scenarios: g.scenarios.sort((a, b) => regions.indexOf(a.region) - regions.indexOf(b.region)) }));
+}
 
 // ------------------------------------------------------------ JSON から作る
 

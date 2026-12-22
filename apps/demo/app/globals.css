@@ -71,6 +71,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .case-filter input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button { font-size: 12px; padding: 1px 8px; }
+.chips small, .case-list h2 small { font-size: 11px; font-weight: 400; opacity: .7; }
 .case-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 12px; }
 .case-list h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0; padding: 10px 6px 4px; position: sticky; top: 0; z-index: 1; background: var(--panel); }
 .case-list ul { list-style: none; padding: 0; margin: 0; }

@@ -38,6 +38,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "nerve-roots-lumbar",
     category: "normal",
+    topic: "basics",
     region: "lumbar",
     name_ja: "腰椎の神経根と椎弓根",
     name_en: "Lumbar nerve roots and pedicles",
@@ -72,6 +73,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "nerve-roots-cervical",
     category: "normal",
+    topic: "basics",
     region: "cervical",
     name_ja: "頸椎の神経根と椎弓根",
     name_en: "Cervical nerve roots and pedicles",
@@ -106,6 +108,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "foraminal-disc-herniation",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "椎間孔内ヘルニア (L4/5 左)",
     name_en: "Foraminal disc herniation L4/5",
@@ -136,6 +139,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "extraforaminal-disc-herniation",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "椎間孔外 (外側) ヘルニア (L4/5 左)",
     name_en: "Extraforaminal disc herniation L4/5",
@@ -166,6 +170,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "cauda-equina-syndrome",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "馬尾症候群 (L4/5 正中の巨大ヘルニア)",
     name_en: "Cauda equina syndrome (large central L4/5 herniation)",
@@ -211,6 +216,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "lumbar-spondylolysis",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "腰椎分離症 (L5)",
     name_en: "Lumbar spondylolysis L5",
@@ -247,6 +253,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "pars-repair",
     category: "surgery",
+    topic: "fixation",
     region: "lumbar",
     name_ja: "分離部修復術 (Buck 法, L5)",
     name_en: "Direct pars repair with screws L5 (Buck)",

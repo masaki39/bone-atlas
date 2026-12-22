@@ -59,6 +59,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "pyogenic-spondylodiscitis",
     category: "disease",
+    topic: "lesion",
     region: "lumbar",
     name_ja: "化膿性脊椎炎・椎間板炎 (L3/4)",
     name_en: "Pyogenic spondylodiscitis L3/4",
@@ -100,6 +101,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "vertebral-metastasis",
     category: "disease",
+    topic: "lesion",
     region: "thoracic",
     name_ja: "転移性脊椎腫瘍 (T10 病的骨折・硬膜外進展)",
     name_en: "Vertebral metastasis T10",
@@ -126,6 +128,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "thoracic-disc-herniation",
     category: "disease",
+    topic: "degenerative",
     region: "thoracic",
     name_ja: "胸椎椎間板ヘルニア (T10/11 正中・石灰化)",
     name_en: "Thoracic disc herniation T10/11",
@@ -156,6 +159,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "lumbar-foraminal-stenosis",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "腰椎椎間孔狭窄症 (L5/S1 左)",
     name_en: "Lumbar foraminal stenosis L5/S1",
@@ -190,6 +194,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "high-grade-spondylolisthesis",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "高度分離すべり症 (L5, Meyerding III 度)",
     name_en: "High-grade isthmic spondylolisthesis L5",
@@ -216,6 +221,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "adjacent-segment-disease",
     category: "disease",
+    topic: "degenerative",
     region: "lumbar",
     name_ja: "隣接椎間障害 (L4/5 固定後の L3/4)",
     name_en: "Adjacent segment disease L3/4",
@@ -246,6 +252,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "proximal-junctional-kyphosis",
     category: "disease",
+    topic: "deformity",
     region: "global",
     name_ja: "近位隣接椎間後弯 (PJK, T10–骨盤固定後)",
     name_en: "Proximal junctional kyphosis",
@@ -279,6 +286,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "percutaneous-fixation",
     category: "surgery",
+    topic: "fixation",
     region: "thoracic",
     name_ja: "経皮的後方固定術 (MIS, Chance 骨折 L2)",
     name_en: "Percutaneous posterior fixation",
@@ -308,6 +316,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "separation-surgery",
     category: "surgery",
+    topic: "decompression",
     region: "thoracic",
     name_ja: "分離手術 (separation surgery, T10 転移)",
     name_en: "Separation surgery for metastasis",
@@ -343,6 +352,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "corpectomy-expandable-cage",
     category: "surgery",
+    topic: "fusion",
     region: "thoracic",
     name_ja: "椎体亜全摘と伸長型ケージ (L1 破裂骨折)",
     name_en: "L1 corpectomy with an expandable cage",
@@ -382,6 +392,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "lumbar-tdr",
     category: "surgery",
+    topic: "arthroplasty",
     region: "lumbar",
     name_ja: "腰椎人工椎間板置換術 (L4/5)",
     name_en: "Lumbar total disc replacement",
@@ -415,6 +426,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "interspinous-spacer",
     category: "surgery",
+    topic: "decompression",
     region: "lumbar",
     name_ja: "棘突起間スペーサー (L4/5)",
     name_en: "Interspinous spacer L4/5",
@@ -445,6 +457,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "si-joint-fusion",
     category: "surgery",
+    topic: "fusion",
     region: "pelvis",
     name_ja: "仙腸関節固定術 (側方・三角柱インプラント)",
     name_en: "Sacroiliac joint fusion",
@@ -471,6 +484,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "high-grade-reduction-fusion",
     category: "surgery",
+    topic: "fusion",
     region: "lumbar",
     name_ja: "高度すべりの整復固定術 (L4–S1 + S2AI)",
     name_en: "Reduction and L4–S1 fusion for high-grade slip",
@@ -506,6 +520,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
   {
     id: "posterior-cervical-foraminotomy",
     category: "surgery",
+    topic: "decompression",
     region: "cervical",
     name_ja: "頸椎後方椎間孔拡大術 (keyhole, C5/6 左)",
     name_en: "Posterior cervical foraminotomy C5/6",
