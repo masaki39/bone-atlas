@@ -312,6 +312,21 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+// ------------------------------------------------------------ 舟状骨
+
+/** 腰部の骨折面 (長軸に垂直)。表側が遠位の骨片 */
+const SCAPHOID_WAIST: CutPlane = { n: [0.889, -0.274, 0.367], k: 12 };
+
+/** 舟状骨腰部骨折。flexion: 遠位の骨片が掌側へ倒れる角度 (度。背側が開く humpback 変形)、gap: 骨折部の開き (mm)。 */
+export function scaphoidWaistFracture(side: Side, m: { flexion?: number; gap?: number } = {}): FractureSpec {
+  const { flexion = 0, gap = 0 } = m;
+  // 長軸と掌背方向に垂直な軸のまわりに回す (このモデルの長軸はほぼ外側を向くので、u 軸が主になる)
+  return {
+    bone: `scaphoid_${side}`,
+    fragments: [{ planes: [SCAPHOID_WAIST], pivot: [-4, -56, 12], rotate: [-flexion * 0.29, -flexion * 0.95, 0], shift: SCAPHOID_WAIST.n.map((v) => v * gap) as Local }, { planes: [] }],
+  };
+}
+
 // ------------------------------------------------------------ 鎖骨
 
 /** 鎖骨骨幹部の斜骨折の面 (表側が内側の骨片) */

@@ -76,3 +76,22 @@ def add_arm(lm, radius: trimesh.Trimesh, ulna: trimesh.Trimesh, metacarpal3: tri
         entry = _exit(radius, world(l, PEG_LEVEL, 7.0), ant)
         add(f"volar_peg{i}", r, f"Volar plate, distal screw {i} entry", f"掌側プレートの遠位のスクリュー {i} の刺入点", entry)
         add(f"volar_peg{i}_tip", r, f"Volar plate, distal screw {i} tip", f"掌側プレートの遠位のスクリュー {i} の先端", _exit(radius, entry + d * 3, d) - d * DORSAL_GAP)
+
+
+def add_scaphoid(lm, scaphoid: trimesh.Trimesh, side: str) -> None:
+    """舟状骨の長軸を通る、頭のないスクリュー (推定)。骨の中央を通り、両端は関節面の下に埋める。"""
+    k = 1.0 if side == "L" else -1.0
+    b = f"scaphoid_{side}"
+    v = scaphoid.vertices
+    axis = np.linalg.svd(v - v.mean(0), full_matrices=False)[2][0]
+    axis *= np.sign(axis[0]) * k  # 近位極 (内側) から遠位極 (外側) へ
+    t = v @ axis
+    lo, hi = t.min(), t.max()
+    pts = [np.vstack(scaphoid.section(plane_normal=axis, plane_origin=axis * (lo + (hi - lo) * f)).discrete).mean(0) for f in (0.25, 0.75)]
+    n = (pts[1] - pts[0]) / np.linalg.norm(pts[1] - pts[0])
+    mid = (pts[0] + pts[1]) / 2
+    entry, tip = _exit(scaphoid, mid, n) - n * 2, _exit(scaphoid, mid, -n) + n * 2
+    line = np.linspace(entry, tip, 40)
+    gap = float(trimesh.proximity.closest_point(scaphoid, line[4:-4])[1].min())
+    lm.add(f"scaphoid_screw_entry_{side}", b, "Scaphoid screw, distal end", "舟状骨スクリューの遠位端", entry, clearance=round(gap, 1))
+    lm.add(f"scaphoid_screw_tip_{side}", b, "Scaphoid screw, proximal end", "舟状骨スクリューの近位端", tip)

@@ -2900,6 +2900,33 @@
       "method": "auto"
     },
     {
+      "id": "scaphoid_screw_entry_R",
+      "bone": "scaphoid_R",
+      "name_en": "Scaphoid screw, distal end",
+      "name_ja": "舟状骨スクリューの遠位端",
+      "position": [
+        -269.86,
+        -8.79,
+        42.93
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.5
+      }
+    },
+    {
+      "id": "scaphoid_screw_tip_R",
+      "bone": "scaphoid_R",
+      "name_en": "Scaphoid screw, proximal end",
+      "name_ja": "舟状骨スクリューの近位端",
+      "position": [
+        -253.56,
+        -4.41,
+        35.93
+      ],
+      "method": "auto"
+    },
+    {
       "id": "humeral_head_center_R",
       "bone": "humerus_R",
       "name_en": "Center of humeral head",
@@ -5071,6 +5098,33 @@
         270.29,
         10.65,
         31.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scaphoid_screw_entry_L",
+      "bone": "scaphoid_L",
+      "name_en": "Scaphoid screw, distal end",
+      "name_ja": "舟状骨スクリューの遠位端",
+      "position": [
+        269.66,
+        -8.92,
+        43.34
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.9
+      }
+    },
+    {
+      "id": "scaphoid_screw_tip_L",
+      "bone": "scaphoid_L",
+      "name_en": "Scaphoid screw, proximal end",
+      "name_ja": "舟状骨スクリューの近位端",
+      "position": [
+        252.46,
+        -5.39,
+        35.32
       ],
       "method": "auto"
     },
