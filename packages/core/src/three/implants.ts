@@ -429,6 +429,9 @@ export class Implants {
       case "pclGraft":
       case "achilles":
       case "achillesSuture":
+      case "mcl":
+      case "mclTunnels":
+      case "mclGraft":
       case "lateralAnkle":
       case "ankleAnchors":
       case "ankleSutures":
@@ -622,6 +625,11 @@ export class Implants {
         return this.addAchilles(ctx, spec.side, !!spec.torn);
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
+      case "mcl":
+        return this.addSheetLigament(ctx, "mcl", ["femur", "tibia"], spec.side, spec.torn ? [0.09, 0.2] : null);
+      case "mclTunnels":
+      case "mclGraft":
+        return this.addMclReconstruction(ctx, spec.side, spec.kind === "mclGraft");
       case "lateralAnkle":
         this.addSheetLigament(ctx, "atfl", ["fibula", "talus"], spec.side, spec.torn ? [0.35, 0.6] : null);
         return this.addSheetLigament(ctx, "cfl", ["fibula", "calcaneus"], spec.side, spec.torn ? [0.25, 0.55] : null);
@@ -1192,6 +1200,31 @@ export class Implants {
     const inside = (x: number, s: number) => p.clone().addScaledVector(dir, x).addScaledVector(beside, s);
     g.add(cylinderBetween(inside(0, -1), inside(24, -1), 1.9, this.materials.ligament), cylinderBetween(inside(1, 1), inside(21, 1), 1.9, this.materials.peek, 1.6));
     this.attach(ctx, `femur_${side}`, p.toArray(), g);
+  }
+
+  /** 内側側副靱帯の再建の骨孔 (graft: 平たい移植腱と、両端の孔の中の腱と留めるスクリュー)。太さは推定 */
+  private addMclReconstruction(ctx: SceneContext, side: Side, graft: boolean): void {
+    const line = this.ligamentLine(ctx, "mcl_graft", side);
+    if (!line.length || !ctx.atlas.landmarks.has(`mcl_femur_tunnel_tip_${side}`)) return;
+    for (const [bone, p] of [["femur", line[0]], ["tibia", line[line.length - 1]]] as const) {
+      const end = v3(ctx.local(`mcl_${bone}_tunnel_tip_${side}`));
+      const g = new THREE.Group();
+      g.name = `mcl-${graft ? "fixation" : "tunnel"}-${bone}-${side}`;
+      const dir = end.clone().sub(p);
+      const depth = dir.length();
+      dir.normalize();
+      if (!graft) g.add(cylinderBetween(p, end, 3.5, this.materials.tube));
+      else {
+        const beside = new THREE.Vector3(0, 1, 0).addScaledVector(dir, -dir.y).normalize();
+        const inside = (x: number, s: number) => p.clone().addScaledVector(dir, x).addScaledVector(beside, s);
+        g.add(cylinderBetween(inside(0, -1.5), inside(depth - 2, -1.5), 1.9, this.materials.ligament), cylinderBetween(inside(1, 1.5), inside(depth - 4, 1.5), 1.9, this.materials.peek, 1.6));
+      }
+      this.attach(ctx, `${bone}_${side}`, p.toArray(), g);
+    }
+    if (!graft) return;
+    const strap = new THREE.Mesh(bellyTube(line.map((p) => ({ p, w: 4, h: 1.4 })), new THREE.Vector3(0, 0, 1), [3, 3], 1, 400), this.materials.ligament);
+    strap.name = `mcl-graft-${side}`;
+    this.attach(ctx, `femur_${side}`, line[0].toArray(), strap);
   }
 
   /** 半月板の外縁の点 (骨の局所座標) と、その点での幅・高さなど */

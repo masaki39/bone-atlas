@@ -4716,6 +4716,318 @@
       }
     },
     {
+      "id": "mcl_upper1_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 1",
+      "name_ja": "内側側副靱帯の前縁 1",
+      "position": [
+        -33.45,
+        -421.81,
+        -9.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper2_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 2",
+      "name_ja": "内側側副靱帯の前縁 2",
+      "position": [
+        -33.31,
+        -435.1,
+        -6.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper3_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 3",
+      "name_ja": "内側側副靱帯の前縁 3",
+      "position": [
+        -34.12,
+        -448.69,
+        -3.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper4_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 4",
+      "name_ja": "内側側副靱帯の前縁 4",
+      "position": [
+        -37.15,
+        -461.81,
+        -0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper5_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 5",
+      "name_ja": "内側側副靱帯の前縁 5",
+      "position": [
+        -43.4,
+        -473.97,
+        2.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper6_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 6",
+      "name_ja": "内側側副靱帯の前縁 6",
+      "position": [
+        -49.76,
+        -486.09,
+        5.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper7_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, anterior border 7",
+      "name_ja": "内側側副靱帯の前縁 7",
+      "position": [
+        -56.13,
+        -498.2,
+        8.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper8_R",
+      "bone": "tibia_R",
+      "name_en": "Medial collateral ligament, anterior border 8",
+      "name_ja": "内側側副靱帯の前縁 8",
+      "position": [
+        -62.49,
+        -510.31,
+        11.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower1_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 1",
+      "name_ja": "内側側副靱帯の後縁 1",
+      "position": [
+        -36.48,
+        -422.81,
+        -20.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower2_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 2",
+      "name_ja": "内側側副靱帯の後縁 2",
+      "position": [
+        -36.08,
+        -436.37,
+        -16.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower3_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 3",
+      "name_ja": "内側側副靱帯の後縁 3",
+      "position": [
+        -36.63,
+        -450.01,
+        -13.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower4_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 4",
+      "name_ja": "内側側副靱帯の後縁 4",
+      "position": [
+        -40.6,
+        -462.7,
+        -10.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower5_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 5",
+      "name_ja": "内側側副靱帯の後縁 5",
+      "position": [
+        -47.45,
+        -474.61,
+        -8.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower6_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 6",
+      "name_ja": "内側側副靱帯の後縁 6",
+      "position": [
+        -54.29,
+        -486.51,
+        -5.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower7_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, posterior border 7",
+      "name_ja": "内側側副靱帯の後縁 7",
+      "position": [
+        -61.14,
+        -498.41,
+        -2.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower8_R",
+      "bone": "tibia_R",
+      "name_en": "Medial collateral ligament, posterior border 8",
+      "name_ja": "内側側副靱帯の後縁 8",
+      "position": [
+        -67.98,
+        -510.31,
+        0.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft1_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 1",
+      "name_ja": "内側側副靱帯の移植腱 1",
+      "position": [
+        -34.98,
+        -422.31,
+        -15.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft2_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 2",
+      "name_ja": "内側側副靱帯の移植腱 2",
+      "position": [
+        -34.43,
+        -435.61,
+        -11.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft3_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 3",
+      "name_ja": "内側側副靱帯の移植腱 3",
+      "position": [
+        -34.78,
+        -449.15,
+        -8.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft4_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 4",
+      "name_ja": "内側側副靱帯の移植腱 4",
+      "position": [
+        -38.2,
+        -461.99,
+        -5.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft5_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 5",
+      "name_ja": "内側側副靱帯の移植腱 5",
+      "position": [
+        -44.41,
+        -474.12,
+        -2.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft6_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 6",
+      "name_ja": "内側側副靱帯の移植腱 6",
+      "position": [
+        -50.61,
+        -486.25,
+        -0.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft7_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, graft 7",
+      "name_ja": "内側側副靱帯の移植腱 7",
+      "position": [
+        -56.82,
+        -498.38,
+        2.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft8_R",
+      "bone": "tibia_R",
+      "name_en": "Medial collateral ligament, graft 8",
+      "name_ja": "内側側副靱帯の移植腱 8",
+      "position": [
+        -63.35,
+        -510.31,
+        5.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_femur_tunnel_tip_R",
+      "bone": "femur_R",
+      "name_en": "Medial collateral ligament, femur tunnel, end",
+      "name_ja": "内側側副靱帯の再建の大腿骨の骨孔の底",
+      "position": [
+        -60.7,
+        -415.88,
+        -6.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_tibia_tunnel_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Medial collateral ligament, tibia tunnel, end",
+      "name_ja": "内側側副靱帯の再建の脛骨の骨孔の底",
+      "position": [
+        -82.75,
+        -510.31,
+        0.65
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -11631,6 +11943,318 @@
         "w": 11.0,
         "h": 1.8
       }
+    },
+    {
+      "id": "mcl_upper1_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 1",
+      "name_ja": "内側側副靱帯の前縁 1",
+      "position": [
+        32.67,
+        -419.38,
+        -6.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper2_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 2",
+      "name_ja": "内側側副靱帯の前縁 2",
+      "position": [
+        32.68,
+        -432.78,
+        -2.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper3_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 3",
+      "name_ja": "内側側副靱帯の前縁 3",
+      "position": [
+        33.72,
+        -446.41,
+        0.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper4_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 4",
+      "name_ja": "内側側副靱帯の前縁 4",
+      "position": [
+        36.3,
+        -459.72,
+        3.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper5_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 5",
+      "name_ja": "内側側副靱帯の前縁 5",
+      "position": [
+        42.75,
+        -471.85,
+        6.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper6_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 6",
+      "name_ja": "内側側副靱帯の前縁 6",
+      "position": [
+        49.45,
+        -483.86,
+        8.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper7_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, anterior border 7",
+      "name_ja": "内側側副靱帯の前縁 7",
+      "position": [
+        56.14,
+        -495.87,
+        11.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_upper8_L",
+      "bone": "tibia_L",
+      "name_en": "Medial collateral ligament, anterior border 8",
+      "name_ja": "内側側副靱帯の前縁 8",
+      "position": [
+        62.84,
+        -507.88,
+        14.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower1_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 1",
+      "name_ja": "内側側副靱帯の後縁 1",
+      "position": [
+        35.22,
+        -420.38,
+        -16.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower2_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 2",
+      "name_ja": "内側側副靱帯の後縁 2",
+      "position": [
+        34.48,
+        -433.78,
+        -13.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower3_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 3",
+      "name_ja": "内側側副靱帯の後縁 3",
+      "position": [
+        34.96,
+        -447.25,
+        -10.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower4_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 4",
+      "name_ja": "内側側副靱帯の後縁 4",
+      "position": [
+        37.66,
+        -460.18,
+        -7.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower5_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 5",
+      "name_ja": "内側側副靱帯の後縁 5",
+      "position": [
+        44.11,
+        -472.11,
+        -4.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower6_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 6",
+      "name_ja": "内側側副靱帯の後縁 6",
+      "position": [
+        50.57,
+        -484.03,
+        -1.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower7_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, posterior border 7",
+      "name_ja": "内側側副靱帯の後縁 7",
+      "position": [
+        57.02,
+        -495.96,
+        0.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_lower8_L",
+      "bone": "tibia_L",
+      "name_en": "Medial collateral ligament, posterior border 8",
+      "name_ja": "内側側副靱帯の後縁 8",
+      "position": [
+        63.48,
+        -507.88,
+        3.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft1_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 1",
+      "name_ja": "内側側副靱帯の移植腱 1",
+      "position": [
+        33.37,
+        -419.88,
+        -11.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft2_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 2",
+      "name_ja": "内側側副靱帯の移植腱 2",
+      "position": [
+        33.17,
+        -433.03,
+        -8.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft3_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 3",
+      "name_ja": "内側側副靱帯の移植腱 3",
+      "position": [
+        33.95,
+        -446.54,
+        -5.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft4_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 4",
+      "name_ja": "内側側副靱帯の移植腱 4",
+      "position": [
+        36.23,
+        -459.72,
+        -2.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft5_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 5",
+      "name_ja": "内側側副靱帯の移植腱 5",
+      "position": [
+        42.26,
+        -471.91,
+        0.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft6_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 6",
+      "name_ja": "内側側副靱帯の移植腱 6",
+      "position": [
+        48.6,
+        -483.94,
+        3.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft7_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, graft 7",
+      "name_ja": "内側側副靱帯の移植腱 7",
+      "position": [
+        54.95,
+        -495.98,
+        6.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_graft8_L",
+      "bone": "tibia_L",
+      "name_en": "Medial collateral ligament, graft 8",
+      "name_ja": "内側側副靱帯の移植腱 8",
+      "position": [
+        61.54,
+        -507.88,
+        8.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_femur_tunnel_tip_L",
+      "bone": "femur_L",
+      "name_en": "Medial collateral ligament, femur tunnel, end",
+      "name_ja": "内側側副靱帯の再建の大腿骨の骨孔の底",
+      "position": [
+        59.09,
+        -413.45,
+        -2.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mcl_tibia_tunnel_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Medial collateral ligament, tibia tunnel, end",
+      "name_ja": "内側側副靱帯の再建の脛骨の骨孔の底",
+      "position": [
+        80.94,
+        -507.88,
+        4.14
+      ],
+      "method": "auto"
     },
     {
       "id": "ASIS_L",

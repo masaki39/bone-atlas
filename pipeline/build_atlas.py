@@ -33,6 +33,7 @@ import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import meniscus  # noqa: E402
+import mcl  # noqa: E402
 import mpfl  # noqa: E402
 import lisfranc  # noqa: E402
 import talus  # noqa: E402
@@ -293,6 +294,7 @@ def main() -> None:
         talus.add_talus(lm, meshes, s)
         ankle_ligaments.add_ankle_ligaments(lm, meshes, s)
         achilles.add_achilles(lm, meshes, s)
+        mcl.add_mcl(lm, meshes, s)
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)

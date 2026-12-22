@@ -910,6 +910,12 @@ export function anteriorTibialTranslation(side: Side, forward: number): Fracture
   return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
 }
 
+/** 内側側副靱帯の断裂で、外側の関節面を支点に膝の内側が開く (valgus: 外反の角度。度)。 */
+export function medialKneeOpening(side: Side, valgus: number): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: LATERAL_CONTACT, rotate: [0, 0, valgus] };
+  return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
+}
+
 // ------------------------------------------------------------ 脛骨近位部
 
 /** 高位脛骨骨切りの線: 内側の関節面の 35 mm 下から、腓骨頭の先端の高さの近くへ。外側の皮質の手前が支点 (hinge) */
