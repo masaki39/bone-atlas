@@ -37,3 +37,5 @@
 | MED の円筒レトラクター | 16–18 mm | 一致 (全文) | [PMC3931158](https://pmc.ncbi.nlm.nih.gov/articles/PMC3931158), [PMC6136013](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136013) |
 | FESS の器具 | 8 mm | 一致 (作業用の筒の外径。機種により 9 mm 前後) | [PMC6126677](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126677), [JoVE 66124](https://www.jove.com/t/66124) |
 | 変性側弯の側方すべり | L3/4 に多い | 一致 (一般の X 線で側方すべりの 48% が L3/4) | [PMC3048241](https://pmc.ncbi.nlm.nih.gov/articles/PMC3048241) |
+| 腰椎分離症の高位 | L5 に多い | 一致 (全文。71–95%) | [PMC6963352](https://pmc.ncbi.nlm.nih.gov/articles/PMC6963352) |
+| 馬尾症候群の除圧の時期 | 膀胱の症状から 48 時間以内で回復がよいとする報告 | 一致 (全文。31 例の後ろ向き研究で 81% と 40%) | [PMC5086463](https://pmc.ncbi.nlm.nih.gov/articles/PMC5086463) |

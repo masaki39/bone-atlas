@@ -676,6 +676,11 @@ export class SoftTissue {
     return this.roots?.labels ?? [];
   }
 
+  /** 水平断で、半透明でも切り口を不透明に張るもの (椎間板・ヘルニア)。 */
+  get solidSectionMeshes(): THREE.Mesh[] {
+    return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia)-/.test(o.name));
+  }
+
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => o.name === "ossification" && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));

@@ -165,11 +165,11 @@ function posed(spec: SceneSpec) {
 describe("nerve roots in scenarios", () => {
   const withRoots = SCENARIOS.flatMap((s) => ([s.before, s.after] as const).filter((x) => x.soft?.roots).map((spec) => ({ s, spec })));
 
-  it("the herniation compresses the right root: traversing when paracentral, exiting when foraminal or cervical", () => {
+  it("the herniation compresses the right root: traversing when paracentral or central, exiting when foraminal or cervical", () => {
     let n = 0;
     for (const { s, spec } of withRoots) {
       for (const h of spec.soft!.hernias ?? []) {
-        const expected = h.location === "paracentral" ? traversingRoot(h.joint) ?? exitingRoot(h.joint) : exitingRoot(h.joint);
+        const expected = h.location === "paracentral" || h.location === "central" ? traversingRoot(h.joint) ?? exitingRoot(h.joint) : exitingRoot(h.joint);
         const pressed = spec.soft!.roots!.filter((r) => r.compressed === "hernia" || r.compressed === "foramen");
         expect(pressed.map((r) => [r.root, r.side]), s.id).toEqual([[expected, h.side]]);
         n++;

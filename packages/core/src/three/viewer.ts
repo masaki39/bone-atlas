@@ -941,10 +941,10 @@ export class AtlasViewer {
   private updateSection(): void {
     if (!this.sectionCaps.active) return;
     const bones = [...this.pieces.values()].flat().filter((m) => m.visible && m.userData.piece !== "removed");
-    const discs = (this.soft?.group.children ?? []).filter((o) => o.name.startsWith("disc-")) as THREE.Mesh[];
+    const solid = this.soft?.solidSectionMeshes ?? [];
     this.sectionCaps.update(
-      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...discs, ...(this.implants?.sectionMeshes ?? [])],
-      new Set(discs),
+      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...solid, ...(this.implants?.sectionMeshes ?? [])],
+      new Set(solid),
     );
   }
 
