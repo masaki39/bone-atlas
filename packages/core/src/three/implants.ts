@@ -345,11 +345,14 @@ export class Implants {
   private readonly screws: ScrewInfo[] = [];
   private readonly rods: { side: Side; mesh: THREE.Mesh; key: string; radius: number }[] = [];
   private readonly struts: Strut[] = [];
+  /** 2 つの骨の間に渡り、骨が動くたびに形を作り直す血管 */
+  private readonly vessels: ((ctx: SceneContext) => void)[] = [];
   private readonly materials = {
     ti: MATERIALS.titanium(),
     plate: MATERIALS.plate(),
     rod: MATERIALS.rod(),
     peek: MATERIALS.peek(),
+    carbon: MATERIALS.carbon(),
     cement: MATERIALS.cement(),
     polyethylene: MATERIALS.polyethylene(),
     tube: MATERIALS.tube(),
@@ -357,6 +360,8 @@ export class Implants {
     membrane: MATERIALS.membrane(),
     pulley: MATERIALS.pulley(),
     thickPulley: MATERIALS.thickPulley(),
+    artery: MATERIALS.artery(),
+    stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
@@ -484,6 +489,9 @@ export class Implants {
       case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
+      case "kneeFixatorPins":
+      case "kneeFixatorBars":
+      case "poplitealArtery":
       case "carpalTendons":
       case "medianNerve":
       case "flexorRetinaculum":
@@ -742,6 +750,11 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "malletJointWire":
         return this.addFingerWire(ctx, spec.side, "mallet_joint", 0.45);
+      case "kneeFixatorPins":
+      case "kneeFixatorBars":
+        return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
+      case "poplitealArtery":
+        return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
       case "medianNerve":
@@ -1365,6 +1378,73 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+  }
+
+  /**
+   * 膝窩動脈。上 (内転筋腱裂孔) は大腿骨、下 (ヒラメ筋腱弓) は下腿と動き、その間は両方の動きを混ぜる。
+   * injured: 膝のうしろで細くなり、その先へ血が流れない (傷つく位置と細さは推定)
+   */
+  private addPoplitealArtery(ctx: SceneContext, side: Side, injured: boolean): void {
+    const ids = Array.from({ length: 9 }, (_, i) => `popliteal_artery${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const points = ids.map((id) => ({ p: ctx.local(id), w: (ctx.atlas.landmark(id).meta as { tibial: number }).tibial }));
+    const radii = injured ? [3.2, 3.2, 3.2, 3.1, 2.4, 1.3, 2.2, 2.6, 2.6] : points.map(() => 3.2);
+    const parts = (injured ? [[0, 5], [5, 8]] : [[0, 8]]).map(([from, to], i) => {
+      const mesh = new THREE.Mesh(new THREE.BufferGeometry(), i ? this.materials.stillArtery : this.materials.artery);
+      mesh.name = `popliteal-artery-${side}-${i}`;
+      this.addHeld(mesh);
+      return { mesh, from, to };
+    });
+    let drawn = "";
+    this.vessels.push((c) => {
+      const q = points.map(({ p, w }) => anchorWorld(c, { bone: `femur_${side}`, p }).lerp(anchorWorld(c, { bone: `tibia_${side}`, p }), w));
+      const key = q.map((x) => x.toArray().map((v) => v.toFixed(2)).join()).join();
+      if (key === drawn) return;
+      drawn = key;
+      const curve = new THREE.CatmullRomCurve3(q, false, "centripetal");
+      for (const { mesh, from, to } of parts) {
+        const at = Array.from({ length: (to - from) * 6 + 1 }, (_, i) => from + i / 6);
+        const k = (t: number) => Math.min(radii.length - 2, Math.floor(t));
+        mesh.geometry.dispose();
+        mesh.geometry = buildTube(at.map((t) => curve.getPoint(t / (q.length - 1))), at.map((t) => radii[k(t)] + (radii[k(t) + 1] - radii[k(t)]) * (t - k(t))), 16, 2);
+      }
+    });
+  }
+
+  /** 膝をまたぐ創外固定。ピンは太さ 5 mm、棒は 11 mm。ピンは両側の骨に 2 本ずつ (棒と留め具の形は推定) */
+  private addKneeFixator(ctx: SceneContext, side: Side, pins: boolean): void {
+    const at = (bone: string, i: number, tip = "") => v3(ctx.local(`fixator_${bone}_pin${i}${tip}_${side}`));
+    if (!ctx.atlas.landmarks.has(`fixator_femur_pin1_${side}`)) return;
+    if (pins) {
+      for (const bone of ["femur", "tibia"]) for (const i of [1, 2]) {
+        const [a, b] = [at(bone, i), at(bone, i, "_tip")];
+        const g = new THREE.Group();
+        g.name = `fixator-pin-${bone}-${i}-${side}`;
+        g.userData.axis = a.clone().sub(b).normalize();
+        g.add(cylinderBetween(a, b, 2.5, this.materials.ti));
+        this.attach(ctx, `${bone}_${side}`, b.toArray(), g);
+      }
+      return;
+    }
+    const g = new THREE.Group();
+    g.name = `fixator-bars-${side}`;
+    const clamp = (p: THREE.Vector3, along: THREE.Vector3, size: number) => g.add(cylinderBetween(p.clone().addScaledVector(along, -size), p.clone().addScaledVector(along, size), 9, this.materials.plate));
+    // ピンに沿って外の端から 14 mm 内側で棒を留め、2 本の棒の膝側の端を 3 本目でつなぐ
+    const ends = ["femur", "tibia"].map((bone) => {
+      const [far, near] = [1, 2].map((i) => at(bone, i).lerp(at(bone, i, "_tip"), 14 / at(bone, i).distanceTo(at(bone, i, "_tip"))));
+      const dir = near.clone().sub(far).normalize();
+      const end = near.clone().addScaledVector(dir, 44);
+      g.add(cylinderBetween(far.clone().addScaledVector(dir, -18), end.clone().addScaledVector(dir, 12), 5.5, this.materials.carbon));
+      for (const p of [far, near]) clamp(p, dir, 8);
+      return end;
+    });
+    const span = ends[1].clone().sub(ends[0]).normalize();
+    // つなぐ棒は、2 本の棒の外側にずらして重ならないようにする
+    const out = at("femur", 2).sub(at("femur", 2, "_tip")).normalize().multiplyScalar(12);
+    const [a, b] = ends.map((e) => e.clone().add(out));
+    g.add(cylinderBetween(a.clone().addScaledVector(span, -14), b.clone().addScaledVector(span, 14), 5.5, this.materials.carbon));
+    ends.forEach((e) => g.add(cylinderBetween(e.clone().addScaledVector(out, -0.6), e.clone().addScaledVector(out, 1.6), 9, this.materials.plate)));
+    this.attach(ctx, `femur_${side}`, at("femur", 1, "_tip").toArray(), g);
   }
 
   /** 手根管を通る 9 本の屈筋腱。swollen: 滑膜がむくみ、浅いほうの腱が前へ押される (厚み・量は推定) */
@@ -2768,6 +2848,7 @@ export class Implants {
     this.updateRods(ctx);
     this.updateCements(ctx);
     for (const s of this.struts) s.update(ctx);
+    for (const update of this.vessels) update(ctx);
   }
 
   dispose(): void {

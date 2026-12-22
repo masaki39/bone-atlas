@@ -45,6 +45,7 @@ import lisfranc  # noqa: E402
 import talus  # noqa: E402
 import achilles  # noqa: E402
 import acl  # noqa: E402
+import popliteal  # noqa: E402
 import ankle_ligaments  # noqa: E402
 import patellar_tendon  # noqa: E402
 import pelvis  # noqa: E402
@@ -298,6 +299,7 @@ def main() -> None:
         leg.add_leg(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         acl.add_acl(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], s)
         acl.add_pcl(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], s)
+        popliteal.add_popliteal(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], np.asarray(lm.get(f"knee_center_{s}")), s)
         meniscus.add_menisci(lm, meshes[f"tibia_{s}"], s)
         femur.add_distal_plate(lm, meshes[f"femur_{s}"], s)
         foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
