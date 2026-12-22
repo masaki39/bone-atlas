@@ -196,6 +196,7 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
+  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert() };
   /** 分離部に詰めた移植骨 */
   private graftMaterial = MATERIALS.graft();
   private showResected = true;
@@ -1050,9 +1051,10 @@ export class AtlasViewer {
       for (let i = 0; i < src.length; i += 3) rest.set(bendPoint(spec, f, [src[i], src[i + 1], src[i + 2]]), i);
     }
     for (const [label, g] of cutSolid(rest, full.geometry.getAttribute("normal").array, full.geometry.index!.array, fractureTree(spec), f)) {
-      const removed = !!spec.fragments[fragmentIndex(label)]?.removed;
+      const part = spec.fragments[fragmentIndex(label)];
+      const removed = !!part?.removed;
       if (removed && !this.showResected) continue;
-      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : full.material);
+      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : part?.material ? this.partMaterials[part.material] : full.material);
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;
       mesh.userData.piece = removed ? "removed" : label;
@@ -1376,7 +1378,7 @@ export class AtlasViewer {
     this.controls.dispose();
     for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
     for (const m of this.bones.values()) m.geometry.dispose();
-    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial, this.graftMaterial]) m.dispose();
+    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial, this.graftMaterial, ...Object.values(this.partMaterials)]) m.dispose();
     this.environment?.dispose();
     this.renderer.dispose();
     // ブラウザが同時に持てる WebGL の数には上限があるので、すぐに手放す
