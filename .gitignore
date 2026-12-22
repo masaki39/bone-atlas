@@ -7,3 +7,6 @@ next-env.d.ts
 pipeline/.cache/
 assets/raw/
 __pycache__/
+
+# レビューコメント (apps/demo の /api/comments が書く)
+review-comments.json

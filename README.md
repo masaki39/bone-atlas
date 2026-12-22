@@ -44,6 +44,7 @@ pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?l
 - `/pelvic-tilt` PI stays constant while PT and SS trade places (`?tilt=20`)
 - `/spine` sagittal alignment
 - `/editor` click to correct landmarks, saved to `assets/landmarks.manual.json`
+- `/cases` also has a review comment box (dev server only): comments are saved to `review-comments.json` at the repository root (git-ignored), as `[{ id, page, target, body, createdAt, done }]`
 
 `pnpm site:build` writes a self-contained page (no network) to `apps/standalone/dist`.
 

@@ -97,3 +97,24 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .small { font-size: 12px; }
 .topbar .lang { margin-left: auto; display: flex; gap: 4px; }
 .topbar .lang button { padding: 2px 8px; font-size: 12px; }
+
+/* レビューコメント (開発用) */
+.comments { margin: 16px 0; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+.comments summary { cursor: pointer; font-weight: 600; }
+.comments textarea { width: 100%; margin: 8px 0 4px; background: #0f1216; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; font: inherit; resize: vertical; }
+.comments h4 { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+.comments ul { list-style: none; padding: 0; margin: 0; }
+.comments li { padding: 6px 0; border-top: 1px solid var(--border); }
+.comments li label { display: flex; align-items: center; gap: 6px; }
+.comments li .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.comments li.done .body { color: var(--muted); text-decoration: line-through; }
+.comments .error { color: #ff7875; }
+
+/* スマホ幅: 疾患・術式は縦に並べる */
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; gap: 8px 16px; }
+  .topbar nav { flex-wrap: wrap; gap: 4px 12px; }
+  .cases, .cases.embed { grid-template-columns: 1fr; grid-template-rows: auto 55vh auto; overflow-y: auto; }
+  .case-list { max-height: 28vh; border-right: 0; border-bottom: 1px solid var(--border); }
+  .case-info { border-left: 0; overflow-y: visible; }
+}

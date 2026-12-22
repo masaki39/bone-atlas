@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { CATEGORY_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, SCENARIOS, scenarioText, type Scenario } from "bone-atlas";
 import type { AtlasViewer } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
+import { Comments } from "@/components/Comments";
 import { useLocale } from "@/lib/i18n";
 
 const ALL_GROUPS = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
@@ -191,6 +192,7 @@ function Cases() {
           ))}
           <button onClick={() => viewer && viewer.frame(focusOf(viewer, s), s.focus ? 1.25 : 1.05)}>{t("Fit", "合わせる")}</button>
         </div>
+        {!embed && <Comments page="/cases" target={s.id} />}
         <p className="muted small">
           {t(
             "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for diagnosis or surgical planning.",

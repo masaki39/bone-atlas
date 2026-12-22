@@ -9,7 +9,7 @@
 | `pipeline/` | Python。BodyParts3D の OBJ から glb とランドマークを作る |
 | `assets/` | 生成物。`models/*.glb`、`manifest.json`（骨とランドマークの自動推定）、`landmarks.manual.json`（手動修正。エディタが書く） |
 | `packages/core` | npm パッケージ `bone-atlas`。データ層・計測・姿勢・シーン・シナリオ (`.`) と three.js ビューア (`./three`) |
-| `apps/demo` | Next.js のデモ。`/atlas/*` で `assets/` を配信し、`/api/landmarks` で手動修正を保存する。`/cases` が疾患・術式 |
+| `apps/demo` | Next.js のデモ。`/atlas/*` で `assets/` を配信し、`/api/landmarks` で手動修正を保存する。`/cases` が疾患・術式。`/api/comments` がレビューコメントを保存する |
 | `apps/standalone` | ネットワーク不要の単一ページ版 (Claude のアーティファクト用)。`pnpm site:build` で `dist/` に出る |
 
 ### packages/core/src
@@ -56,4 +56,5 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 新しい疾患・術式は、まず `SceneSpec` で書けるか考え、足りなければ `scene.ts` に型、`deform.ts` / `three/*` に描画を足す。シナリオは `scenarios.ts` に追加し、`test/scenarios.test.ts` が計測可能かを確かめる。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。
+- レビューコメント: dev UI (`/cases` のコメント欄) から `review-comments.json` (リポジトリ直下、git 管理外) に保存される。形式は `[{ id, page, target, body, createdAt, done }]` で、`target` はシナリオ ID。`done: false` が未対応。対応したら dev UI のチェックか `POST /api/comments {"done": {"id": n, "done": true}}` で対応済みにする。
 - 表示文は英語が既定で日本語にも対応する。新しい文言は両方を書く: シナリオは `scenarios.ts` (日本語) と `scenarios.en.ts` (英語)、デモは `useLocale().t(en, ja)`、単一ページ版は `UI` 表。
