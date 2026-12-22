@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fractureAxes, fragmentAt, transverseAcetabularFracture } from "../src/fracture";
+import { fractureAxes, fragmentAt, tTypeAcetabularFracture, transverseAcetabularFracture } from "../src/fracture";
 import { posedLookup } from "../src/three/rig";
 import { distance, sub } from "../src/vec";
 import type { Vec3 } from "../src/types";
@@ -47,6 +47,37 @@ describe("transverse acetabular fracture", () => {
         expect(distance(p, at(`femoral_head_center_${s}`))).toBeGreaterThan(23 + 3.25 + 2);
       }
       expect([1, 3, 7, 8].map((i) => fragmentAt(hip, f, at(`wall_plate${i}_tip_${s}`)))).toEqual([0, 0, 1, 1]);
+    }
+  });
+});
+
+describe("T-type acetabular fracture", () => {
+  it("splits the lower half into the anterior and posterior columns, which move apart", () => {
+    for (const s of SIDES) {
+      const [hip] = tTypeAcetabularFracture(s);
+      const f = fractureAxes(atlas, hip)!;
+      const part = (id: string) => fragmentAt(hip, f, at(`${id}_${s}`));
+      expect(["ischial_spine", "ischial_tuberosity"].map(part)).toEqual([0, 0]);
+      expect(part("symphysis_sup")).toBe(1);
+      expect(["PSIS", "ASIS", "AIIS"].map(part)).toEqual([2, 2, 2]);
+      const g = posedLookup(atlas, {}, [], tTypeAcetabularFracture(s, { displaced: 10 }));
+      const inward = (id: string) => (g(id)[0] - at(id)[0]) * (s === "L" ? -1 : 1);
+      expect(inward(`ischial_spine_${s}`)).toBeGreaterThan(10);
+      expect(g(`ischial_spine_${s}`)[2]).toBeLessThan(at(`ischial_spine_${s}`)[2] - 3);
+      expect(distance(g(`symphysis_sup_${s}`), at(`symphysis_sup_${s}`))).toBeLessThan(3);
+    }
+  });
+
+  it("the screw holds the anterior column without entering the posterior one, and the plate holds the posterior one", () => {
+    for (const s of SIDES) {
+      const [hip] = tTypeAcetabularFracture(s);
+      const f = fractureAxes(atlas, hip)!;
+      const [a, b] = [at(`anterior_column_screw1_${s}`), at(`anterior_column_screw1_tip_${s}`)];
+      const parts = Array.from({ length: 21 }, (_, i) => fragmentAt(hip, f, a.map((x, k) => x + ((b[k] - x) * i) / 20) as Vec3));
+      expect(parts[0]).toBe(2);
+      expect(parts[20]).toBe(1);
+      expect(parts).not.toContain(0);
+      expect([1, 3, 7, 8].map((i) => fragmentAt(hip, f, at(`wall_plate${i}_tip_${s}`)))).toEqual([0, 0, 2, 2]);
     }
   });
 });

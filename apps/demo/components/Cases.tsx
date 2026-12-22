@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, TOPIC_NAME, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, TOPIC_NAME, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -75,13 +75,7 @@ export function Cases() {
 
   const known = url.id ? SCENARIO_BY_ID[url.id] : undefined;
   const base: Scenario = known ?? SCENARIO_BY_ID[DEFAULT_ID];
-  // 側面から見るとき、腸骨が腰椎に重なるので半透明にする
-  const s = useMemo<Scenario>(() => {
-    const lateral = (base.view === "right" || base.view === "left") && base.groups.includes("pelvis");
-    if (!lateral) return base;
-    const dress = (spec: Scenario["before"]) => ({ ...spec, ghost: [...(spec.ghost ?? []), "hip_R", "hip_L"] });
-    return { ...base, before: dress(base.before), after: dress(base.after), steps: base.steps?.map(dress) };
-  }, [base]);
+  const s = useMemo(() => displayScenario(base), [base]);
   const stages = useMemo(() => scenarioStages(s), [s]);
   /** 動きの数 (手順がなければ 1) */
   const moves = stages.length - 1;
