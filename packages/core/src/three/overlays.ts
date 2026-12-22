@@ -1,4 +1,4 @@
-import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
@@ -221,6 +221,17 @@ export function addAcromiohumeralOverlay(viewer: AtlasViewer, side: Side): () =>
   return () => {
     viewer.removeOverlay("ahd");
     viewer.removeLabel("ahd");
+  };
+}
+
+/** 烏口鎖骨間距離: 烏口突起の付け根から鎖骨の下面までの線。 */
+export function addCoracoclavicularOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const ends = (g: PointLookup): [Vec3, Vec3] => [g(`cc_coracoid_top_${side}`), g(`cc_clavicle_under_${side}`)];
+  viewer.addOverlay("ccd", ends, { color: 0xffa940 });
+  viewer.addLabel("ccd", (g) => add(midpoint(...ends(g)), [side === "L" ? -30 : 30, 6, 0]), (g) => (viewer.locale === "ja" ? `烏口鎖骨間 ${coracoclavicularDistance(g, side).toFixed(0)} mm` : `CC distance ${coracoclavicularDistance(g, side).toFixed(0)} mm`), undefined, (g) => midpoint(...ends(g)));
+  return () => {
+    viewer.removeOverlay("ccd");
+    viewer.removeLabel("ccd");
   };
 }
 

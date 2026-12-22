@@ -391,6 +391,9 @@ export function acromiohumeralDistance(get: PointLookup, side: Side): number {
   return distance(get(`acromion_inferior_${side}`), c) - distance(get(`humeral_head_apex_${side}`), c);
 }
 
+/** 烏口鎖骨間距離: 烏口突起の付け根の上面から、鎖骨の下面まで (mm)。 */
+export const coracoclavicularDistance = (get: PointLookup, side: Side): number => distance(get(`cc_coracoid_top_${side}`), get(`cc_clavicle_under_${side}`));
+
 /** 足を上から見た (足底に平行な面での) 角度。hva: 第 1 中足骨と母趾の基節骨、ima: 第 1・第 2 中足骨の軸 (度)。 */
 export function halluxAngles(get: PointLookup, side: Side): { hva: number; ima: number } {
   const p = (id: string) => get(`${id}_${side}`);
@@ -493,6 +496,11 @@ export const MEASURES: MeasureDef[] = [
     id: `AHD-${side}`, abbr: "AHD", name_ja: `肩峰骨頭間距離 (${legSide(side).ja})`, name_en: `Acromiohumeral distance (${legSide(side).en})`, unit: "mm",
     requires: [`humeral_head_center_${side}`, `humeral_head_apex_${side}`, `acromion_inferior_${side}`],
     compute: (g) => acromiohumeralDistance(g, side), normal: "≥ 6 mm", source: "Brolin TJ et al. Clin Orthop Relat Res 2017",
+  })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `CCD-${side}`, abbr: "CC distance", abbr_ja: "烏口鎖骨間距離", name_ja: `烏口鎖骨間距離 (${legSide(side).ja})`, name_en: `Coracoclavicular distance (${legSide(side).en})`, unit: "mm",
+    requires: [`cc_coracoid_top_${side}`, `cc_clavicle_under_${side}`],
+    compute: (g) => coracoclavicularDistance(g, side),
   })),
   ...(["L", "R"] as const).map((side): MeasureDef => ({
     id: `HNSA-${side}`, abbr: "Neck–shaft angle (humerus)", abbr_ja: "上腕骨の頸体角", name_ja: `上腕骨頸体角 (${legSide(side).ja})`, name_en: `Humeral neck–shaft angle (${legSide(side).en})`, unit: "°",

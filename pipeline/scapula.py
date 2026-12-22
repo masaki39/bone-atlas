@@ -83,3 +83,34 @@ def add_latarjet(add, mesh: trimesh.Trimesh, g: np.ndarray, axes: np.ndarray) ->
         inside = o + d * ((inside - o) @ d)
         add(f"latarjet_screw{i}", f"Latarjet screw {i}, head", f"烏口突起移行術のスクリュー {i} の頭", front)
         add(f"latarjet_screw{i}_tip", f"Latarjet screw {i}, tip", f"烏口突起移行術のスクリュー {i} の先端", _exit(mesh, inside, d) + d)
+
+
+def add_coracoclavicular(lm, clavicle: trimesh.Trimesh, scapula: trimesh.Trimesh, side: str) -> None:
+    """烏口鎖骨間の固定の孔: 鎖骨の外側端から 25 mm 内側で、真下の烏口突起までがいちばん近い所を縦に通す"""
+    k = 1.0 if side == "L" else -1.0
+    x = k * (float((clavicle.vertices[:, 0] * k).max()) - 25.0)
+    v = clavicle.vertices
+    z0 = float(v[np.abs(v[:, 0] - x) < 4][:, 2].mean())
+
+    def ys(mesh: trimesh.Trimesh, z: float) -> list[float]:
+        h = mesh.ray.intersects_location([[x, mesh.bounds[1][1] + 10, z]], [[0, -1.0, 0]])[0]
+        # 面の境目を通ると同じ交点が 2 つ返るので、まとめる
+        return sorted({round(float(p[1]), 2) for p in np.reshape(h, (-1, 3))}, reverse=True)
+
+    best = None
+    for z in np.arange(z0 - 12.0, z0 + 9.0, 1.0):
+        a, b = ys(clavicle, z), ys(scapula, z)
+        # 縁をかすめる所は除く (どちらの骨も 6 mm 以上の厚さ)
+        if len(a) < 2 or len(b) < 2 or a[0] - a[-1] < 6 or b[0] - b[1] < 6:
+            continue
+        if best is None or a[-1] - b[0] < best[0]:
+            best = (a[-1] - b[0], z, a[0], a[-1], b[0], b[1])
+    assert best, f"coracoclavicular tunnel {side}: x={x:.1f} {[(z, ys(clavicle, z), ys(scapula, z)) for z in (z0,)]}"
+    _, z, *y = best
+    for i, bone, en, ja, h in (
+        ("cc_clavicle_top", "clavicle", "Coracoclavicular tunnel, top of clavicle", "烏口鎖骨間の孔 (鎖骨の上面)", y[0]),
+        ("cc_clavicle_under", "clavicle", "Coracoclavicular tunnel, underside of clavicle", "烏口鎖骨間の孔 (鎖骨の下面)", y[1]),
+        ("cc_coracoid_top", "scapula", "Coracoclavicular tunnel, top of coracoid base", "烏口鎖骨間の孔 (烏口突起の上面)", y[2]),
+        ("cc_coracoid_under", "scapula", "Coracoclavicular tunnel, underside of coracoid base", "烏口鎖骨間の孔 (烏口突起の下面)", y[3]),
+    ):
+        lm.add(f"{i}_{side}", f"{bone}_{side}", en, ja, np.array([x, h, z]))
