@@ -6941,6 +6941,258 @@
       "method": "auto"
     },
     {
+      "id": "patellar_tendon1_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tendon, point 1",
+      "name_ja": "膝蓋腱の通り道 1",
+      "position": [
+        -81.55,
+        -441.14,
+        38.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.0,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "patellar_tendon2_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tendon, point 2",
+      "name_ja": "膝蓋腱の通り道 2",
+      "position": [
+        -82.55,
+        -448.14,
+        34.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "patellar_tendon3_R",
+      "bone": "tibia_R",
+      "name_en": "Patellar tendon, point 3",
+      "name_ja": "膝蓋腱の通り道 3",
+      "position": [
+        -83.55,
+        -458.14,
+        36.02
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "patellar_tendon4_R",
+      "bone": "tibia_R",
+      "name_en": "Patellar tendon, point 4",
+      "name_ja": "膝蓋腱の通り道 4",
+      "position": [
+        -85.55,
+        -468.14,
+        37.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "patellar_tendon5_R",
+      "bone": "tibia_R",
+      "name_en": "Patellar tendon, point 5",
+      "name_ja": "膝蓋腱の通り道 5",
+      "position": [
+        -86.55,
+        -476.14,
+        37.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "patellar_tendon6_R",
+      "bone": "tibia_R",
+      "name_en": "Patellar tendon, point 6",
+      "name_ja": "膝蓋腱の通り道 6",
+      "position": [
+        -86.55,
+        -484.14,
+        36.28
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "quadriceps1_R",
+      "bone": "patella_R",
+      "name_en": "Quadriceps, point 1",
+      "name_ja": "大腿四頭筋の通り道 1",
+      "position": [
+        -95.55,
+        -280.14,
+        45.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 30.0,
+        "h": 15.0
+      }
+    },
+    {
+      "id": "quadriceps2_R",
+      "bone": "patella_R",
+      "name_en": "Quadriceps, point 2",
+      "name_ja": "大腿四頭筋の通り道 2",
+      "position": [
+        -91.55,
+        -315.14,
+        43.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 27.0,
+        "h": 12.0
+      }
+    },
+    {
+      "id": "quadriceps3_R",
+      "bone": "patella_R",
+      "name_en": "Quadriceps, point 3",
+      "name_ja": "大腿四頭筋の通り道 3",
+      "position": [
+        -87.55,
+        -350.14,
+        38.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 19.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "quadriceps4_R",
+      "bone": "patella_R",
+      "name_en": "Quadriceps, point 4",
+      "name_ja": "大腿四頭筋の通り道 4",
+      "position": [
+        -84.55,
+        -380.14,
+        34.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 3.6
+      }
+    },
+    {
+      "id": "quadriceps5_R",
+      "bone": "patella_R",
+      "name_en": "Quadriceps, point 5",
+      "name_ja": "大腿四頭筋の通り道 5",
+      "position": [
+        -83.55,
+        -402.14,
+        39.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 16.5,
+        "h": 3.4
+      }
+    },
+    {
+      "id": "quadriceps6_R",
+      "bone": "patella_R",
+      "name_en": "Quadriceps, point 6",
+      "name_ja": "大腿四頭筋の通り道 6",
+      "position": [
+        -82.55,
+        -413.14,
+        38.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 1.6
+      }
+    },
+    {
+      "id": "patellar_tunnel1_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tunnel 1, lower end",
+      "name_ja": "膝蓋骨の縦の孔 1 の下端",
+      "position": [
+        -76.55,
+        -445.4,
+        33.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tunnel1_tip_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tunnel 1, upper end",
+      "name_ja": "膝蓋骨の縦の孔 1 の上端",
+      "position": [
+        -76.55,
+        -412.86,
+        33.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tunnel2_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tunnel 2, lower end",
+      "name_ja": "膝蓋骨の縦の孔 2 の下端",
+      "position": [
+        -90.55,
+        -439.99,
+        36.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tunnel2_tip_R",
+      "bone": "patella_R",
+      "name_en": "Patellar tunnel 2, upper end",
+      "name_ja": "膝蓋骨の縦の孔 2 の上端",
+      "position": [
+        -90.55,
+        -411.72,
+        36.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_knot_R",
+      "bone": "patella_R",
+      "name_en": "Knot at the upper front of the patella",
+      "name_ja": "膝蓋骨の上端の前の結び目",
+      "position": [
+        -83.55,
+        -419.14,
+        42.39
+      ],
+      "method": "auto"
+    },
+    {
       "id": "scaphoid_screw_entry_R",
       "bone": "scaphoid_R",
       "name_en": "Scaphoid screw, distal end",
@@ -14166,6 +14418,258 @@
         75.51,
         -431.15,
         32.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tendon1_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tendon, point 1",
+      "name_ja": "膝蓋腱の通り道 1",
+      "position": [
+        81.31,
+        -441.15,
+        38.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.0,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "patellar_tendon2_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tendon, point 2",
+      "name_ja": "膝蓋腱の通り道 2",
+      "position": [
+        82.31,
+        -448.15,
+        34.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "patellar_tendon3_L",
+      "bone": "tibia_L",
+      "name_en": "Patellar tendon, point 3",
+      "name_ja": "膝蓋腱の通り道 3",
+      "position": [
+        83.31,
+        -458.15,
+        35.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "patellar_tendon4_L",
+      "bone": "tibia_L",
+      "name_en": "Patellar tendon, point 4",
+      "name_ja": "膝蓋腱の通り道 4",
+      "position": [
+        85.31,
+        -468.15,
+        37.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 2.4
+      }
+    },
+    {
+      "id": "patellar_tendon5_L",
+      "bone": "tibia_L",
+      "name_en": "Patellar tendon, point 5",
+      "name_ja": "膝蓋腱の通り道 5",
+      "position": [
+        86.31,
+        -476.15,
+        37.35
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "patellar_tendon6_L",
+      "bone": "tibia_L",
+      "name_en": "Patellar tendon, point 6",
+      "name_ja": "膝蓋腱の通り道 6",
+      "position": [
+        86.31,
+        -484.15,
+        36.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "quadriceps1_L",
+      "bone": "patella_L",
+      "name_en": "Quadriceps, point 1",
+      "name_ja": "大腿四頭筋の通り道 1",
+      "position": [
+        95.31,
+        -280.15,
+        46.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 30.0,
+        "h": 15.0
+      }
+    },
+    {
+      "id": "quadriceps2_L",
+      "bone": "patella_L",
+      "name_en": "Quadriceps, point 2",
+      "name_ja": "大腿四頭筋の通り道 2",
+      "position": [
+        91.31,
+        -315.15,
+        43.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 27.0,
+        "h": 12.0
+      }
+    },
+    {
+      "id": "quadriceps3_L",
+      "bone": "patella_L",
+      "name_en": "Quadriceps, point 3",
+      "name_ja": "大腿四頭筋の通り道 3",
+      "position": [
+        87.31,
+        -350.15,
+        38.28
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 19.0,
+        "h": 6.0
+      }
+    },
+    {
+      "id": "quadriceps4_L",
+      "bone": "patella_L",
+      "name_en": "Quadriceps, point 4",
+      "name_ja": "大腿四頭筋の通り道 4",
+      "position": [
+        84.31,
+        -380.15,
+        34.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 3.6
+      }
+    },
+    {
+      "id": "quadriceps5_L",
+      "bone": "patella_L",
+      "name_en": "Quadriceps, point 5",
+      "name_ja": "大腿四頭筋の通り道 5",
+      "position": [
+        83.31,
+        -402.15,
+        39.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 16.5,
+        "h": 3.4
+      }
+    },
+    {
+      "id": "quadriceps6_L",
+      "bone": "patella_L",
+      "name_en": "Quadriceps, point 6",
+      "name_ja": "大腿四頭筋の通り道 6",
+      "position": [
+        82.31,
+        -413.15,
+        38.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 1.6
+      }
+    },
+    {
+      "id": "patellar_tunnel1_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tunnel 1, lower end",
+      "name_ja": "膝蓋骨の縦の孔 1 の下端",
+      "position": [
+        76.31,
+        -445.42,
+        33.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tunnel1_tip_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tunnel 1, upper end",
+      "name_ja": "膝蓋骨の縦の孔 1 の上端",
+      "position": [
+        76.31,
+        -413.03,
+        33.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tunnel2_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tunnel 2, lower end",
+      "name_ja": "膝蓋骨の縦の孔 2 の下端",
+      "position": [
+        90.31,
+        -440.62,
+        36.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_tunnel2_tip_L",
+      "bone": "patella_L",
+      "name_en": "Patellar tunnel 2, upper end",
+      "name_ja": "膝蓋骨の縦の孔 2 の上端",
+      "position": [
+        90.31,
+        -411.68,
+        36.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellar_knot_L",
+      "bone": "patella_L",
+      "name_en": "Knot at the upper front of the patella",
+      "name_ja": "膝蓋骨の上端の前の結び目",
+      "position": [
+        83.31,
+        -419.15,
+        42.32
       ],
       "method": "auto"
     },

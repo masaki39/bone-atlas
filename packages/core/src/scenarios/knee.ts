@@ -1,4 +1,4 @@
-import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -61,6 +61,11 @@ const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [pat
 const MCL_HEADING = -55;
 const MCL_FOCUS = ["mcl_upper1_L", "mcl_upper8_L", "lateral_epicondyle_L", "tibial_tuberosity_L"];
 const mclTorn: SceneSpec = { soft: none, heading: MCL_HEADING, fractures: medialKneeOpening("L", 11), jointLigaments: [{ kind: "mcl", side: "L", torn: true }] };
+
+/** 膝蓋腱 (左)。外側の斜め前から見る */
+const EXTENSOR: SceneSpec = { soft: none, heading: -40 };
+const EXTENSOR_FOCUS = ["quadriceps5_L", "patellar_tendon6_L", "lateral_epicondyle_L"];
+const extensorTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: 28, forward: 6, tilt: 6 })], jointLigaments: [{ kind: "patellarTendon", side: "L", torn: true }] };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -843,6 +848,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The width (8 mm) and thickness (3 mm) of the graft, and the width (7 mm), depth (28 mm in the femur, 20 mm in the tibia) and direction of the tunnels", "There are many techniques. A single strand replacing only the superficial layer is shown", "The remaining ligament is not drawn. This model has a straight knee, so fixation with the knee bent is not shown"],
+    },
+  },
+  {
+    id: "patellar-tendon-rupture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝蓋腱断裂 (左)",
+    name_en: "Patellar tendon rupture (left)",
+    summary: "膝を曲げて踏ん張ったときに膝蓋腱が切れ、膝蓋骨が大腿四頭筋に引かれて上がる。膝を伸ばす力が脛骨へ伝わらなくなる。左膝を外側の斜め前から見た図。",
+    points: [
+      "まれなけがで、年間 10 万人あたり 0.68 件という報告がある。40 歳未満の活動的な人に多く、大腿四頭筋腱の断裂は 40 歳を超える人に多い",
+      "膝蓋骨の下端で切れることがもっとも多く、腱の中央、脛骨粗面の順に続く",
+      "膝蓋骨の下にくぼみを触れ、膝を伸ばしたまま脚を上げられない",
+      "側面の X 線像で膝蓋骨が高い。腱の長さを膝蓋骨の長さで割った値 (Insall-Salvati 比) が 1.2 を超えると高位とされる",
+      "糖尿病・腎臓の病気・ステロイドの長期使用は腱を弱くする。両側が同時に切れたら、こうした背景を調べる",
+    ],
+    groups: GROUPS,
+    focus: EXTENSOR_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...EXTENSOR, jointLigaments: [{ kind: "patellarTendon", side: "L" }] },
+    after: extensorTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["膝蓋骨の動き (上へ 28 mm、前へ 6 mm、6° の傾き) は図示のために決めた値", "腱と筋の幅・厚さ・形。大腿四頭筋は 4 つに分けず、遠位だけをひとまとまりに描いた", "断端の形。左右の膝蓋支帯は描いていないが、いっしょに裂けることが多い", "このモデルの膝蓋骨は低めの位置にあるため、Insall-Salvati 比は計測として出していない"],
+    en: {
+      name: "Patellar tendon rupture (left)",
+      summary: "The patellar tendon tears during a forceful effort on a bent knee, and the quadriceps pulls the patella up. The force that straightens the knee no longer reaches the tibia. The left knee is seen obliquely from the front and outer side.",
+      points: [
+        "A rare injury, with 0.68 per 100,000 people reported. It is typical of active people under 40, while quadriceps tendon rupture is commoner over 40",
+        "It tears most often at the lower pole of the patella, then in the middle of the tendon, then at the tibial tuberosity",
+        "A gap can be felt below the patella, and the patient cannot raise the leg with the knee straight",
+        "A lateral radiograph shows a high patella. A tendon length over 1.2 times the length of the patella (Insall-Salvati ratio) is taken as high",
+        "Diabetes, kidney disease and long-term steroid use weaken the tendon. Look for these when both sides rupture together",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The movement of the patella (28 mm up, 6 mm forward, 6° of tilt) is chosen for illustration", "The width, thickness and shape of the tendons and muscle. Only the lower part of the quadriceps is drawn, as one muscle", "The shape of the torn ends. The retinacula on both sides are not drawn, though they often tear too", "The patella of this model sits rather low, so the Insall-Salvati ratio is not shown as a measurement"],
+    },
+  },
+  {
+    id: "patellar-tendon-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝蓋腱縫合術 (左)",
+    name_en: "Patellar tendon repair (left)",
+    summary: "上がった膝蓋骨を戻し、腱にかがった糸を膝蓋骨の縦の孔に通して、上端で結ぶ。",
+    points: [
+      "2 週以内の早い修復が勧められる。遅れると膝蓋骨が高い位置で固まり、腱の移植が必要になりやすい",
+      "膝蓋骨の下端で切れたものは、骨に通した孔かアンカーで骨に縫い付ける。中央で切れたものは断端どうしを縫う",
+      "再断裂はアンカー 0%、孔 7.5% とする比較もあるが、どの例にも当てはまるとは限らない",
+      "引き寄せすぎると膝蓋骨が低くなる。反対側の膝と高さを比べて決める",
+      "腱が弱いときや時間がたったものは、ハムストリングの腱や人工のテープで補強する",
+    ],
+    groups: GROUPS,
+    focus: EXTENSOR_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: extensorTorn,
+    after: { ...EXTENSOR, ghost: ["patella_L"], jointLigaments: [{ kind: "patellarTendon", side: "L" }], implants: [{ kind: "patellarTunnels", side: "L" }, { kind: "patellarSuture", side: "L" }] },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["膝蓋骨を元の高さに戻す", "膝蓋骨に縦の孔を 2 本通す", "腱に糸をかがり、孔に通して膝蓋骨の上端で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: [STEP_ASSUMPTION, "孔の位置 (左右に 14 mm の間隔)・太さ (2.5 mm)・本数と、糸の掛け方", "腱と筋の幅・厚さ・形", "補強の糸やワイヤー、膝蓋支帯の縫合は描いていない"],
+    en: {
+      name: "Patellar tendon repair (left)",
+      summary: "The high patella is brought back down. Sutures woven into the tendon are passed through vertical tunnels in the patella and tied over its upper pole.",
+      points: [
+        "Early repair, within two weeks, is recommended. Later the patella becomes fixed in a high position and a tendon graft is more often needed",
+        "A tear at the lower pole is sewn to bone through tunnels or with anchors. A tear in the middle is sewn end to end",
+        "One comparison reports re-rupture in 0% with anchors and 7.5% with tunnels, but this may not hold for every case",
+        "Pulling too hard leaves the patella too low. The height is matched to the other knee",
+        "Weak tissue or a late repair is reinforced with a hamstring tendon or a synthetic tape",
+      ],
+      steps: ["Bring the patella back to its height", "Drill two vertical tunnels through the patella", "Weave sutures into the tendon, pass them through the tunnels and tie them over the upper pole"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The position (14 mm apart), width (2.5 mm) and number of the tunnels and the pattern of the sutures", "The width, thickness and shape of the tendons and muscle", "Reinforcing sutures or wires and repair of the retinacula are not drawn"],
     },
   },
 ];

@@ -132,6 +132,7 @@
 - New scenarios `lateral-ankle-ligament-injury` and `lateral-ankle-ligament-repair` (`lateralAnkleInstability`, `jointLigaments` kind `lateralAnkle`, implants `ankleAnchors` and `ankleSutures`, landmarks `atfl_*` and `cfl_*`).
 - New scenarios `achilles-tendon-rupture` and `achilles-tendon-repair` (`jointLigaments` kind `achilles`, implant `achillesSuture`, landmarks `achilles*`).
 - New scenarios `mcl-tear` and `mcl-reconstruction` (`medialKneeOpening`, `jointLigaments` kind `mcl`, implants `mclTunnels` and `mclGraft`, landmarks `mcl_*`).
+- New scenarios `patellar-tendon-rupture` and `patellar-tendon-repair` (`patellaAlta`, `jointLigaments` kind `patellarTendon`, implants `patellarTunnels` and `patellarSuture`, landmarks `patellar_tendon*`, `quadriceps*` and `patellar_tunnel*`).
 - `displayScenario` returns a scenario as it should be drawn: in side views the iliac wings are translucent, now only when the lumbar spine is shown.
 
 ## 0.1.0
