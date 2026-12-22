@@ -28,6 +28,7 @@ import femur  # noqa: E402
 import acetabulum  # noqa: E402
 import arm  # noqa: E402
 import clavicle  # noqa: E402
+import cuff
 import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
@@ -295,6 +296,7 @@ def main() -> None:
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
+        cuff.add_cuff(lm, meshes[f"scapula_{s}"], meshes[f"humerus_{s}"], s)
         scapula.add_coracoclavicular(lm, meshes[f"clavicle_{s}"], meshes[f"scapula_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
     pelvis.add_pelvis(lm, meshes)

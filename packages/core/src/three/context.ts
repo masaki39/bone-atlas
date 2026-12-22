@@ -62,6 +62,8 @@ export const MATERIALS = {
   hematoma: () => new THREE.MeshStandardMaterial({ color: 0xd02a38, roughness: 0.45, emissive: 0x500810, emissiveIntensity: 0.6 }),
   ossification: () => new THREE.MeshStandardMaterial({ color: 0xf4e7c4, roughness: 0.7, emissive: 0x2a1a00, emissiveIntensity: 0.25 }),
   flavum: () => new THREE.MeshStandardMaterial({ color: 0xe8c547, roughness: 0.6 }),
+  muscle: () => new THREE.MeshStandardMaterial({ color: 0xa8483f, roughness: 0.8 }),
+  tendon: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.6 }),
   ligament: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.65 }),
   titanium: () => new THREE.MeshStandardMaterial({ color: 0xa9b4be, metalness: 0.85, roughness: 0.3 }),
   /** 広い平らな面。鏡のように光って白く飛ばないように粗くする */
