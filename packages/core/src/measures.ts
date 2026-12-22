@@ -173,6 +173,11 @@ export function anteriorHeightRatio(get: PointLookup, v: string): number {
   return (distance(get(`${v}_sup_ant`), get(`${v}_inf_ant`)) / distance(get(`${v}_sup_post`), get(`${v}_inf_post`))) * 100;
 }
 
+/** 椎体高 (mm): 前壁高と後壁高の平均。破裂骨折や扁平椎のように全体が潰れると、前壁高比は変わらずにこちらが下がる。 */
+export function vertebralBodyHeight(get: PointLookup, v: string): number {
+  return (distance(get(`${v}_sup_ant`), get(`${v}_inf_ant`)) + distance(get(`${v}_sup_post`), get(`${v}_inf_post`))) / 2;
+}
+
 /** 脊柱管前後径 (mm)。 */
 export function canalDiameter(get: PointLookup, v: string): number {
   return distance(get(`${v}_canal_ant`), get(`${v}_canal_post`));
@@ -287,6 +292,10 @@ export const levelMeasures = {
   anteriorHeight: (v: string): MeasureDef => ({
     id: `AH-${v}`, abbr: `${v} ant/post height`, abbr_ja: `${v} 前壁高比`, name_ja: `${v} 前壁高 / 後壁高`, name_en: `${v} anterior/posterior height`,
     unit: "%", requires: [...ep(`${v}_sup`), ...ep(`${v}_inf`)], compute: (g) => anteriorHeightRatio(g, v),
+  }),
+  bodyHeight: (v: string): MeasureDef => ({
+    id: `BH-${v}`, abbr: `${v} body height`, abbr_ja: `${v} 椎体高`, name_ja: `${v} 椎体高 (前壁と後壁の平均)`, name_en: `${v} vertebral body height (mean of anterior and posterior)`,
+    unit: "mm", requires: [...ep(`${v}_sup`), ...ep(`${v}_inf`)], compute: (g) => vertebralBodyHeight(g, v),
   }),
   canal: (v: string): MeasureDef => ({
     id: `canal-${v}`, abbr: `${v} canal`, abbr_ja: `${v} 脊柱管径`, name_ja: `${v} 脊柱管前後径`, name_en: `${v} canal AP diameter`,

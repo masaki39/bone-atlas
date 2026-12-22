@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { vertebraFrame } from "../src/anatomy";
 import { Atlas } from "../src/atlas";
-import { classifyPointAll } from "../src/deform";
+import { classifyPointAll, morphPoint } from "../src/deform";
 import { measureById, scenarioFromJSON, scenarioToJSON, SCENARIOS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import type { Manifest } from "../src/types";
@@ -89,6 +89,22 @@ describe("scenarios", () => {
     expect(cobb).toBeGreaterThan(45);
     expect(cobb).toBeLessThan(55);
     expect(s.text.ja.points).toHaveLength(s.text.en.points.length);
+  });
+
+  it("burst fracture: the body height shows the collapse that the ant/post ratio misses", () => {
+    const s = SCENARIOS.find((x) => x.id === "burst-fracture")!;
+    // 椎骨内の距離なので、変形 (morph) をランドマークに当てるだけで画面と同じ値になる
+    const morphed = (spec: typeof s.after) => (id: string) => {
+      const l = atlas.landmark(id);
+      const m = spec.morphs?.find((x) => x.bone === l.bone);
+      return m ? morphPoint(m, vertebraFrame(atlas, l.bone)!, l.position) : l.position;
+    };
+    const bh = measureById("BH-L1");
+    const ah = measureById("AH-L1");
+    expect(s.measures.map((m) => m.id)).toContain("BH-L1");
+    const [b, a] = [s.before, s.after].map(morphed);
+    expect(bh.compute(a)).toBeLessThan(bh.compute(b) * 0.7);
+    expect(Math.abs(ah.compute(a) - ah.compute(b))).toBeLessThan(3);
   });
 
   it("ids are unique", () => {

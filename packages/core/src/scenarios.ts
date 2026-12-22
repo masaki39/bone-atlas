@@ -519,7 +519,7 @@ const DEFS: ScenarioDef[] = [
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
     view: "right",
-    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
+    measures: [L.bodyHeight("L1"), L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
     before: {},
     after: BURST_L1,
     beforeLabel: "正常",
@@ -988,7 +988,7 @@ const DEFS: ScenarioDef[] = [
     groups: TL,
     focus: ["T10", "T11", "T12", "L1", "L2", "L3"],
     view: "right",
-    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
+    measures: [L.bodyHeight("L1"), L.anteriorHeight("L1"), L.localKyphosis("T12", "L2"), L.canal("L1")],
     before: BURST_L1,
     after: {
       morphs: [{ bone: "L1", kind: "burst", amount: 0.15, retropulsion: 2 }],
@@ -1204,7 +1204,7 @@ export const REGION_NAME: Localized<Record<ScenarioRegion, string>> = {
 
 // ------------------------------------------------------------ JSON から作る
 
-/** 計測を ID 文字列から作る: "PI" などの MEASURES の ID か、"SL-L4" / "slip-L4" / "DH-L4" / "AH-L1" / "canal-L1" / "LK-T12-L2" / "cobb-T5-T11"。 */
+/** 計測を ID 文字列から作る: "PI" などの MEASURES の ID か、"SL-L4" / "slip-L4" / "DH-L4" / "AH-L1" / "BH-L1" / "canal-L1" / "LK-T12-L2" / "cobb-T5-T11"。 */
 export function measureById(id: string): MeasureDef {
   if (MEASURE_BY_ID[id]) return MEASURE_BY_ID[id];
   const [kind, a, b] = id.split("-");
@@ -1213,6 +1213,7 @@ export function measureById(id: string): MeasureDef {
     slip: () => L.slip(a),
     DH: () => L.discHeight(a),
     AH: () => L.anteriorHeight(a),
+    BH: () => L.bodyHeight(a),
     canal: () => L.canal(a),
     LK: () => L.localKyphosis(a, b),
     cobb: () => L.coronalCobb(a, b),
