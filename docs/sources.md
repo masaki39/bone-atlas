@@ -46,6 +46,12 @@
 | 分離部修復術 (Buck 法) の刺入点と向き | 椎弓の尾側縁で棘突起基部の 10 mm 外側、外側 30° で椎弓根へ | 一致 (全文。9 例の報告。4.5 mm の皮質骨スクリュー) | [PMC3051120](https://pmc.ncbi.nlm.nih.gov/articles/PMC3051120) |
 | CBT スクリューの刺入点と向き | 左 5 時・右 7 時、外側 8–9°、頭側 25–26°。分離症の椎骨には向かない | 一致 (全文の総説。骨粗鬆症の屍体で引き抜き強度が 30% 高い。癒合率は通常の軌道と有意差なし) | [PMC6698564](https://pmc.ncbi.nlm.nih.gov/articles/PMC6698564) |
 | 破裂骨折の脊柱管の狭さと神経障害 | 腰椎では必ずしも一致しない | 一致 (全文。腰椎では関連がなく、頸椎・胸椎では関連があった) | [PMC9610608](https://pmc.ncbi.nlm.nih.gov/articles/PMC9610608) |
+| ACDF の合併症 | 偽関節 1 椎間 9.7%・2 椎間 13.3%・4 椎間 40%、嚥下障害 4.8%・10.5%、反回神経麻痺 2.0% | 一致 (全文。研究間のばらつきは大きい) | [PMC11938155](https://pmc.ncbi.nlm.nih.gov/articles/PMC11938155) |
+| 頸椎人工椎間板 | 異所性骨化は 10 年で 70%。隣接椎間の再手術は比較試験で少ない (10 年で 3.1% と 20.5%)。傾向をそろえた 3,138 組では 10 年の隣接椎間障害に差がない (29.6% と 28.5%) | 一致 (全文。10 年の比較試験の数値は検索抜粋) | [PMC10249612](https://pmc.ncbi.nlm.nih.gov/articles/PMC10249612), [PMC13458776](https://pmc.ncbi.nlm.nih.gov/articles/PMC13458776), [PMC10165661](https://pmc.ncbi.nlm.nih.gov/articles/PMC10165661) |
+| BKP | セメントの漏れ 6–9%、多くは無症状。隣の椎体の骨折 7.8–9.4% (13.8% の集計もある) | 一致 (全文。9.0% と 13.8% は検索抜粋) | [PMC2746801](https://pmc.ncbi.nlm.nih.gov/articles/PMC2746801), [PMC2248169](https://pmc.ncbi.nlm.nih.gov/articles/PMC2248169), [PMC2200787](https://pmc.ncbi.nlm.nih.gov/articles/PMC2200787) |
+| VCR | 矯正 50–70%、神経の障害は一時的 0–13.8%・残るもの 0–6.3% | 一致 (全文) | [PMC5476358](https://pmc.ncbi.nlm.nih.gov/articles/PMC5476358) |
+| 破裂骨折の中間スクリュー | インプラントの破損 1.5% と 11.7%、矯正の損失も少ない | 一致 (全文。著者は大規模な検証が必要としている) | [PMC5370812](https://pmc.ncbi.nlm.nih.gov/articles/PMC5370812) |
+| 強直した脊椎の骨折 | 低エネルギーで起こる。強直性脊椎炎では頸椎が 81% で C5–C7 に多い。診断の遅れは 31% で、その 3 分の 1 に遅れて麻痺 | 一致 (全文) | [PMC3263739](https://pmc.ncbi.nlm.nih.gov/articles/PMC3263739), [PMC9063196](https://pmc.ncbi.nlm.nih.gov/articles/PMC9063196), [PMC5544161](https://pmc.ncbi.nlm.nih.gov/articles/PMC5544161) |
 | 腰部脊柱管狭窄症の水平断の見方 | 硬膜管の形と髄液の残り、外側陥凹は別に見る。黄色靱帯の肥厚は外側陥凹狭窄の原因の一つ | 一致 (全文) | [PMC8784199](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784199), [PMC9750091](https://pmc.ncbi.nlm.nih.gov/articles/PMC9750091) |
 | 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) |
 | スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) |
