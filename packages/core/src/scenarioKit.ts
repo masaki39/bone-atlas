@@ -137,3 +137,9 @@ export const both = (bone: string, kind: CutSpec["kind"], part?: CutSpec["part"]
   { bone, kind, side: "L", part },
   { bone, kind, side: "R", part },
 ];
+
+/** 椎弓形成の途中の状態: 切り離して溝を掘る (圧迫はまだ取れない) → 開く。スペーサーは最後に入る。 */
+export function laminoplastySteps(before: SceneSpec, after: SceneSpec): SceneSpec[] {
+  const cuts = (open: boolean) => after.cuts?.map((c) => ({ ...c, spacer: false, ...(!open && { angle: 0 }) }));
+  return [{ ...after, soft: before.soft, cuts: cuts(false) }, { ...after, cuts: cuts(true) }];
+}

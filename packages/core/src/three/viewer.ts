@@ -9,7 +9,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { fromLocal, isVertebra, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
-import { classifyPointAll, cutTree, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
+import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type PieceLabel } from "../deform";
 import { lerpPose, type Pose } from "../pose";
 import type { CutSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
@@ -952,7 +952,7 @@ export class AtlasViewer {
   private addSpacers(): void {
     const mat = MATERIALS.cement();
     for (const c of this.cuts) {
-      if (c.kind !== "laminoplastyOpen" && c.kind !== "laminoplastyFrench") continue;
+      if ((c.kind !== "laminoplastyOpen" && c.kind !== "laminoplastyFrench") || c.spacer === false) continue;
       const f = this.boneFrame(c.bone);
       if (!f) continue;
       const hinges = laminoplastyHinges(c, f);
@@ -960,8 +960,10 @@ export class AtlasViewer {
       let p: Vec3, q: Vec3;
       if (c.kind === "laminoplastyOpen") {
         const s = c.side === "R" ? -1 : 1;
-        p = fromLocal(f, [s * (f.laminaHalf + 0.5), 0, a]);
-        q = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [s * (f.laminaHalf - 2.2), 0, a]));
+        // 外側塊の切り口と、開いた椎弓の切り口のあいだ
+        const h = laminaHinge(f);
+        p = fromLocal(f, [s * h.l, 0, h.a - 2.5]);
+        q = rotateAboutUp(f, hinges[0].hinge, hinges[0].rotation, fromLocal(f, [s * (h.l - DOOR_GAP), 0, h.a - 2.5]));
       } else {
         // 棘突起の基部は椎体の中央より低い
         const u = -0.4 * f.height;

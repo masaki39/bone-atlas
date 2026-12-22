@@ -242,6 +242,33 @@ describe("tubular", () => {
   });
 });
 
+describe("open-door laminoplasty and lateral corpectomy", () => {
+  it("the door is cut free at the lateral mass on the opening side and hinges on the other", () => {
+    for (const bone of ["C3", "C4", "C5", "C6"]) {
+      const cut: CutSpec = { bone, kind: "laminoplastyOpen", side: "R", angle: 30 };
+      const f = vertebraFrame(atlas, bone)!;
+      const [h] = laminoplastyHinges(cut, f);
+      expect(toLocal(f, h.hinge)[0], bone).toBeGreaterThan(8);
+      const at = (l: number, a: number) => classifyPoint(cut, f, fromLocal(f, [l, 0, a]));
+      const [l, , a] = toLocal(f, h.hinge);
+      expect(at(0, f.aCanalPost - 5)).toBe("flapR");
+      expect(at(-(l - 1), a - 2)).toBe("removed");
+      expect(at(-(l + 2), a - 2)).toBe("keep");
+      expect(at(l, a - 3)).toBe("removed");
+      expect(at(l + 6, a - 2)).toBe("keep");
+    }
+  });
+
+  it("a corpectomy from the left keeps the anterior shell and the right wall", () => {
+    const f = vertebraFrame(atlas, "L1")!;
+    const at = (l: number, a: number) => classifyPoint({ bone: "L1", kind: "corpectomy", side: "L" }, f, fromLocal(f, [l, 0, a]));
+    expect(at(0, 0)).toBe("removed");
+    expect(at(f.halfWidth - 1, 0)).toBe("removed");
+    expect(at(-(f.halfWidth - 3), 0)).toBe("keep");
+    expect(at(0, f.aAnt - 2)).toBe("keep");
+  });
+});
+
 describe("spinousSplit", () => {
   it("L4: two halves that add up to the bone, and the laminotomy behind them reaches the midline", () => {
     const { f, g, out } = pieces("L4", "spinousSplit");

@@ -121,6 +121,10 @@ const DENS_U = 11.2;
 export const SPLIT_GAP = 1;
 /** 棘突起縦割のヒンジに掘る溝の、外側・内側の壁の傾き (度、真後ろから) と深さの上限 (mm)。傾きは合わせて開大角より大きくし、開いたあとも溝が見えるようにする。 */
 export const GROOVE = { lateral: 28, medial: 20, depth: 9 };
+/** 片開き式で、開く側を全層で切り離す幅 (mm)。推定 */
+export const DOOR_GAP = 2.2;
+/** 側方からの椎体亜全摘 (corpectomy の side) で残す、前方の殻と反対側の壁の厚み (mm)。推定 */
+export const CORPECTOMY_SHELL = { front: 4, far: 6 };
 
 /** 椎弓間の円筒レトラクター: 狙う点 (椎間の高さで、正中からの距離・脊柱管後壁からの前後) と、外へ出ていく向き (左側)。推定 */
 export const TUBE = { lateral: 8, back: 2, dir: [0.2, 0.15, -1] as Local };
@@ -139,8 +143,8 @@ export interface CutPlane {
 /** 平面で順に分けていく木。葉がその部分のラベル。 */
 export type CutTree = PieceLabel | { plane: CutPlane; below: CutTree; above: CutTree };
 
-/** 椎弓形成のヒンジ (左側) の位置: 椎弓と外側塊の境目で、脊柱管側の皮質のすぐ後ろ。 */
-function frenchHinge(f: VertebraFrame): { l: number; a: number } {
+/** 椎弓形成のヒンジ (左側。片開き式の開く側もここで切る) の位置: 椎弓と外側塊の境目で、脊柱管側の皮質のすぐ後ろ。 */
+export function laminaHinge(f: VertebraFrame): { l: number; a: number } {
   return { l: f.laminaHalf * 0.8, a: f.aPost - 0.52 * f.depth };
 }
 
@@ -239,8 +243,8 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       above: "flapL",
     });
   }
-  if (cut.kind === "laminoplastyFrench") {
-    const h = frenchHinge(f);
+  if (cut.kind === "laminoplastyFrench" || cut.kind === "laminoplastyOpen") {
+    const h = laminaHinge(f);
     const [out, inn] = [GROOVE.lateral, GROOVE.medial].map((d) => Math.tan((d * Math.PI) / 180));
     // 片側: 外側塊 | 溝 (後ろに開いた V 字。先端がヒンジ) | 椎弓
     const half = (s: number, label: PieceLabel): CutTree => ({
@@ -253,6 +257,17 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
         above: "keep",
       },
     });
+    if (cut.kind === "laminoplastyOpen") {
+      // 開く側は境目を全層で切り離し、反対側の溝をヒンジにして椎弓を 1 枚で開く
+      const s = cut.side === "R" ? -1 : 1;
+      const flap: PieceLabel = s > 0 ? "flapL" : "flapR";
+      const opening: CutTree = {
+        plane: { n: [s, 0, 0], k: h.l - DOOR_GAP },
+        below: flap,
+        above: { plane: { n: [s, 0, 0], k: h.l }, below: "removed", above: "keep" },
+      };
+      return { plane: { n: [0, 0, 1], k: h.a + 1.5 }, below: { plane: { n: [s, 0, 0], k: 0 }, below: half(-s, flap), above: opening }, above: "keep" };
+    }
     return {
       plane: { n: [0, 0, 1], k: h.a + 1.5 },
       below: {
@@ -343,18 +358,15 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
     case "chance":
       return { plane: { n: [0, 1, 0], k: (f.uSup + f.uInf) / 2 + 0.05 * h }, below: "keep", above: "upper" };
     case "corpectomy": {
+      if (cut.side) {
+        // 側方から: 進入側の壁ごと中を切除し、前方の殻と反対側の壁を残す
+        return region([{ n: [0, 0, -1], k: -(f.aPost - 1) }, { n: [0, 0, 1], k: f.aAnt - CORPECTOMY_SHELL.front }, { n: [-s, 0, 0], k: f.halfWidth - CORPECTOMY_SHELL.far }]);
+      }
       const half = cut.halfWidth ?? f.halfWidth * 1.3;
       return region([{ n: [0, 0, -1], k: -(f.aPost - 1) }, { n: [1, 0, 0], k: half }, { n: [-1, 0, 0], k: half }]);
     }
     case "vcr":
       return "removed";
-    case "laminoplastyOpen":
-      // 開く側の溝は切り離す。反対側 (ヒンジ) は残す。
-      return region([behind, { n: [1, 0, 0], k: f.laminaHalf }, { n: [-1, 0, 0], k: f.laminaHalf }], {
-        plane: { n: [s, 0, 0], k: f.laminaHalf - 2.2 },
-        below: s > 0 ? "flapL" : "flapR",
-        above: "removed",
-      });
     default:
       return null;
   }
@@ -401,11 +413,11 @@ export function osteotomyHinge(cut: CutSpec, f: VertebraFrame): { hinge: Vec3; f
 /** 椎弓形成で開く椎弓のヒンジ。回転は frame.up まわり、angle の符号つき。Jefferson 骨折の外側塊は回さずに shift だけ動かす。 */
 export function laminoplastyHinges(cut: CutSpec, f: VertebraFrame): { label: "flapL" | "flapR"; hinge: Vec3; rotation: number; shift?: Vec3 }[] {
   const ang = cut.angle ?? 35;
-  const a = f.aCanalPost - 3;
   if (cut.kind === "laminoplastyOpen") {
     const s = cut.side === "R" ? -1 : 1;
+    const h = laminaHinge(f);
     // 開く側の反対にヒンジ。開く側の縁が後方へ回る。
-    return [{ label: s > 0 ? "flapL" : "flapR", hinge: fromLocal(f, [-s * f.laminaHalf, 0, a]), rotation: s * ang }];
+    return [{ label: s > 0 ? "flapL" : "flapR", hinge: fromLocal(f, [-s * h.l, 0, h.a]), rotation: s * ang }];
   }
   if (cut.kind === "spinousSplit") {
     // 付け根を中心に、先が外を向くように倒しながら外へよける
@@ -425,7 +437,7 @@ export function laminoplastyHinges(cut: CutSpec, f: VertebraFrame): { label: "fl
     }));
   }
   if (cut.kind === "laminoplastyFrench") {
-    const h = frenchHinge(f);
+    const h = laminaHinge(f);
     return [
       { label: "flapL", hinge: fromLocal(f, [h.l, 0, h.a]), rotation: -ang },
       { label: "flapR", hinge: fromLocal(f, [-h.l, 0, h.a]), rotation: ang },

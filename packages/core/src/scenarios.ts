@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView, withStructures } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -1199,8 +1199,11 @@ const DEFS: ScenarioDef[] = [
       soft: { degenerated: ["C4", "C5", "C6"], hernias: CSM.soft!.hernias },
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyOpen", side: "R", angle: 30 })),
     },
+    steps: laminoplastySteps,
+    stepLabels: ["開く側を全層で切り、反対側に溝を掘る", "椎弓を片側へ開く", "スペーサーで支える"],
     beforeLabel: "脊髄症",
     afterLabel: "椎弓形成後",
+    assumptions: [STEP_ASSUMPTION, "溝の幅と深さ"],
   },
   {
     id: "laminoplasty-french-door",
@@ -1224,8 +1227,11 @@ const DEFS: ScenarioDef[] = [
       soft: { discs: false, hernias: CSM.soft!.hernias },
       cuts: ["C3", "C4", "C5", "C6"].map((bone): CutSpec => ({ bone, kind: "laminoplastyFrench", angle: 25 })),
     },
+    steps: laminoplastySteps,
+    stepLabels: ["棘突起を縦に割り、両側に溝を掘る", "椎弓を左右へ開く", "スペーサーを挟む"],
     beforeLabel: "脊髄症",
     afterLabel: "椎弓形成後",
+    assumptions: [STEP_ASSUMPTION, "溝の幅と深さ"],
   },
   {
     id: "cervical-posterior-fusion",

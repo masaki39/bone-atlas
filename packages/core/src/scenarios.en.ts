@@ -411,6 +411,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Open on the more symptomatic side", "Spacers or sutures keep the door open", "C5 palsy and axial neck pain after surgery", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
     "Myelopathy",
     "After laminoplasty",
+    [STEP_ASSUMPTION_EN, "Width and depth of the grooves"],
+    ["Cut through the laminae on the opening side and groove the other side", "Open the laminae to one side", "Hold them open with spacers"],
   ),
   "laminoplasty-french-door": t(
     "French-door laminoplasty (Kurokawa)",
@@ -418,6 +420,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Symmetric widening", "Less bleeding from the midline epidural venous plexus", "Spacers of bone or hydroxyapatite", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
     "Myelopathy",
     "After laminoplasty",
+    [STEP_ASSUMPTION_EN, "Width and depth of the grooves"],
+    ["Split the spinous processes and groove both sides", "Open the laminae to both sides", "Insert the spacers"],
   ),
   "cervical-posterior-fusion": t(
     "Posterior cervical laminectomy and fusion",

@@ -46,7 +46,7 @@ export type CutKind =
 export interface CutSpec {
   bone: string;
   kind: CutKind;
-  /** 片側の処置の側 / 片開きの開く側 */
+  /** 片側の処置の側 / 片開きの開く側 / corpectomy の進入側 (側方から。前方の殻と反対側の壁を残す) */
   side?: Side;
   /** laminotomy / tubular / facetectomy / ponte / foraminotomy: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か。腰椎の laminectomy の "inferior" は、頭側の椎弓を左右つながったまま残す */
   part?: "inferior" | "superior";
@@ -55,6 +55,8 @@ export interface CutSpec {
    * 省略で、laminectomy は腰椎では関節突起間部を 5 mm 残す幅・ほかは椎弓の外側縁まで、corpectomy は椎体の幅の全部
    */
   halfWidth?: number;
+  /** 椎弓形成: 開いた所のスペーサーを描く (既定 true) */
+  spacer?: boolean;
   /** tubular: 円筒の外径 (mm、既定 16) */
   diameter?: number;
   /** laminotomy: 棘突起の付け根を残さず、左右をつないだ 1 つの窓にする (棘突起縦割のあと。side は要らない) */

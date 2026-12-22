@@ -347,7 +347,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     name_ja: "椎体亜全摘と伸長型ケージ (L1 破裂骨折)",
     name_en: "L1 corpectomy with an expandable cage",
     summary: "側方から潰れた椎体と脊柱管内の骨片を切除し、椎体置換ケージを伸ばして支柱をつくる。後方固定を加えて後弯を矯正する。",
-    points: ["脊柱管を前から直接除圧できる", "前方の支柱が荷重を受けるので、後方のスクリューが折れにくい", "左側方から胸膜・腹膜の外を通ることが多い", "終板を削りすぎるとケージが沈み込む"],
+    points: ["脊柱管を前から直接除圧できる", "前方の薄い殻と反対側の壁は残し、前方の大血管を守る", "前方の支柱が荷重を受けるので、後方のスクリューが折れにくい", "左側方から胸膜・腹膜の外を通ることが多い", "終板を削りすぎるとケージが沈み込む"],
     groups: TL,
     focus: ["T11", "T12", "L1", "L2", "L3"],
     view: "left",
@@ -355,7 +355,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     measures: [L.localKyphosis("T12", "L2"), ...m("TLK")],
     before: BURST_L1_SEVERE,
     after: {
-      cuts: [{ bone: "L1", kind: "corpectomy" }],
+      // 左から入り、前方の殻と右の壁を残す
+      cuts: [{ bone: "L1", kind: "corpectomy", side: "L" }],
       implants: [{ kind: "corpectomyCage", above: "T12", below: "L2", approach: "lateral" }, ...fusion(["T12", "L2"])],
     },
     steps: (before, after) => {
@@ -370,13 +371,13 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     en: {
       name: "L1 corpectomy with an expandable cage (burst fracture)",
       summary: "The crushed body and the fragment in the canal are removed from the side, and a vertebral body replacement is expanded into a strut. Posterior fixation is added to correct the kyphosis.",
-      points: ["Decompresses the canal directly from the front", "The anterior strut carries load, protecting the posterior screws from breakage", "Usually approached from the left, outside the pleura and peritoneum", "Overcutting the endplates lets the cage subside"],
+      points: ["Decompresses the canal directly from the front", "A thin anterior shell and the far wall are kept to protect the great vessels", "The anterior strut carries load, protecting the posterior screws from breakage", "Usually approached from the left, outside the pleura and peritoneum", "Overcutting the endplates lets the cage subside"],
       beforeLabel: "Burst fracture",
       afterLabel: "Reconstructed",
       steps: ["Remove the body and the fragment from the side", "Correct the kyphosis", "Insert the vertebral body replacement", "Insert the screws", "Place the rods"],
-      assumptions: [STEP_ASSUMPTION_EN, "Collapse (50%), retropulsion (8 mm), added flexion (8°) and remaining dural diameter (45%) before surgery", "Alignment after surgery is set to that of the uninjured model; size of the cage"],
+      assumptions: [STEP_ASSUMPTION_EN, "Collapse (50%), retropulsion (8 mm), added flexion (8°) and remaining dural diameter (45%) before surgery", "Alignment after surgery is set to that of the uninjured model; size of the cage", "Thickness of the anterior shell (4 mm) and the far wall (6 mm) that are kept"],
     },
-    assumptions: [STEP_ASSUMPTION, "術前の椎体の潰れ (50%)、骨片の突出 (8 mm)、加えた屈曲 (8°)、硬膜管の残存径 (45%)", "術後のアライメントは骨折前の骨格と同じにした。ケージの寸法"],
+    assumptions: [STEP_ASSUMPTION, "術前の椎体の潰れ (50%)、骨片の突出 (8 mm)、加えた屈曲 (8°)、硬膜管の残存径 (45%)", "術後のアライメントは骨折前の骨格と同じにした。ケージの寸法", "残す前方の殻 (4 mm) と反対側の壁 (6 mm) の厚み"],
   },
   {
     id: "lumbar-tdr",
