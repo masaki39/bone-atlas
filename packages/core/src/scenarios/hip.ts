@@ -1,4 +1,4 @@
-import { femoralNeckFracture, hipResection, intertrochantericFracture, shiftedFemur } from "../fracture";
+import { femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -28,6 +28,10 @@ const NECK_DISPLACED = { tilt: 12, external: 40, shortening: 18, lateral: 4 };
 const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DISPLACED)], soft: none, ghost: ["hip_L"] };
 /** 骨頭がわずかに外反してはまり込んだ骨折 */
 const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -6 })], soft: none, ghost: ["hip_L"] };
+
+/** 大腿骨の全長を写す */
+const SHAFT_FOCUS = ["femoral_nail_top_L", "greater_trochanter_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion: 14, abduction: 8, external: 12, shortening: 25, posterior: 6, wedge: 8 })], soft: none };
 
 /** 股関節を大きく写す */
 const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
@@ -195,6 +199,68 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the centre and size of the head match the original"],
+    },
+  },
+  {
+    id: "femoral-shaft-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨骨幹部骨折 (左、楔状の骨片あり)",
+    name_en: "Femoral shaft fracture with a wedge fragment (left)",
+    summary: "骨幹の中ほどが折れ、内側に楔状の第 3 骨片がある。近位の骨片は筋に引かれて屈曲・外転・外旋し、遠位は上へ引き上げられて脚が短くなる。",
+    points: ["若い人では交通事故や転落などの高エネルギー外傷で起こることが多い", "同じ側の頸部骨折を 2〜6% に合併し、見逃されやすい。股関節の画像も必ず確かめる", "出血が多くなりやすいので、全身の状態と、ほかの外傷の評価を先に行う"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    view: "anterior",
+    measures: m("LLD"),
+    before: { soft: none },
+    after: shaftBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折の高さ、楔状の骨片の大きさ、骨片のずれ (近位の屈曲 14°・外転 8°・外旋 12°、短縮 25 mm) は図示のために決めた値"],
+    en: {
+      name: "Femoral shaft fracture with a wedge fragment (left)",
+      summary: "The middle of the shaft is broken, with a third, wedge-shaped fragment on the medial side. Muscles pull the proximal fragment into flexion, abduction and external rotation, while the distal fragment is drawn upwards and the leg shortens.",
+      points: ["In younger people it usually follows high-energy trauma such as a traffic accident or a fall from a height", "A femoral neck fracture on the same side accompanies 2–6% and is easily missed, so always check images of the hip", "Blood loss can be large: assess the general condition and other injuries first"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The level of the fracture, the size of the wedge and the displacement (proximal fragment 14° flexion, 8° abduction and 12° external rotation; 25 mm shortening) are chosen for illustration"],
+    },
+  },
+  {
+    id: "femoral-shaft-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨骨幹部骨折の順行性髄内釘固定 (左)",
+    name_en: "Antegrade nailing of a femoral shaft fracture (left)",
+    summary: "牽引して長さと回旋を合わせ、大転子の頂部から髄腔に長い釘を通す。近位と遠位を横止めして、短縮と回旋を防ぐ。",
+    points: ["成人の骨幹部骨折の標準的な治療。骨折部を大きく開かずに固定できる", "回旋のずれが残りやすい。健側と 15° を超える差は回旋変形とされることが多いので、横止めの前後に確かめる", "大腿骨は前へ弯曲している。釘の弯曲が合わないと、先端が遠位の前方の皮質に当たる"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    view: "anterior",
+    measures: m("LLD"),
+    before: shaftBroken,
+    after: {
+      fractures: [femoralShaftFracture("L", { wedge: 2 })],
+      soft: none,
+      ghost: ["femur_L", "hip_L"],
+      implants: [{ kind: "femoralShaftNail", side: "L" }, ...([1, 2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))],
+    },
+    steps: (_, after) => [0, 1, 2].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["牽引して長さと回旋を合わせる", "大転子の頂部から髄内釘を通す", "近位を横止めする", "遠位を 2 本で横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の高さと骨片のずれ、整復後に残した楔状の骨片のずれ (2 mm)", "髄内釘の長さ・太さ (骨幹部で 10 mm) と横止めの位置は、このモデルの骨に合わせて決めた値。釘は骨の外形の中心に沿わせたので、実物の弯曲とは異なる"],
+    en: {
+      name: "Antegrade nailing of a femoral shaft fracture (left)",
+      summary: "Traction restores the length and rotation, and a long nail is passed down the canal from the tip of the greater trochanter. Locking screws at both ends prevent shortening and rotation.",
+      points: ["The standard treatment for shaft fractures in adults; it fixes the bone without opening the fracture widely", "Malrotation is easily left behind. A difference of more than 15° from the other side is often regarded as a torsional deformity, so check it before and after locking", "The femur is bowed forwards: if the curve of the nail does not match, its tip hits the anterior cortex distally"],
+      steps: ["Restore length and rotation with traction", "Pass the nail from the tip of the greater trochanter", "Lock the nail proximally", "Lock the nail distally with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level and displacement of the fracture, and the 2 mm left at the wedge", "The length and diameter (10 mm in the shaft) of the nail and the position of the screws are chosen to fit this model. The nail follows the centre of the outer contour, so its curve differs from real nails"],
     },
   },
   {

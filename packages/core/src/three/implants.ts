@@ -229,6 +229,8 @@ export class Implants {
       case "hipHead":
       case "acetabularCup":
       case "femoralNail":
+      case "femoralShaftNail":
+      case "femoralShaftLock":
       case "femoralLag":
       case "femoralLock":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
@@ -311,6 +313,10 @@ export class Implants {
         return this.addCup(ctx, spec);
       case "femoralNail":
         return this.addFemoralNail(ctx, spec.side);
+      case "femoralShaftNail":
+        return this.addFemoralShaftNail(ctx, spec.side);
+      case "femoralShaftLock":
+        return this.addFemoralScrew(ctx, spec.side, `shaft_lock${spec.index}`, 5, `femoral_shaft_lock${spec.index}_tip_${spec.side}`);
       case "femoralLag":
         return this.addFemoralScrew(ctx, spec.side, "lag", 10.5);
       case "femoralLock":
@@ -584,6 +590,21 @@ export class Implants {
   }
 
   /** 髄内釘に通すスクリュー (骨頭へのラグスクリューか、遠位の横止め)。 */
+  /** 髄腔の弯曲に沿う長い髄内釘 (近位は太く、骨幹部は 10 mm) */
+  private addFemoralShaftNail(ctx: SceneContext, side: Side): void {
+    const ids = ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const pts = new THREE.CatmullRomCurve3(ids.map((id) => v3(ctx.local(id)))).getSpacedPoints(60);
+    const n = pts.length - 1;
+    const radius = (i: number) => (i === n ? 3 : 5 + 1.5 * Math.max(0, Math.min(1, (18 - i) / 6)));
+    const g = new THREE.Group();
+    for (let i = 0; i < n; i++) g.add(cylinderBetween(pts[i], pts[i + 1], radius(i), this.materials.ti, radius(i + 1)));
+    const mesh = new THREE.Group();
+    mesh.name = `femoral-shaft-nail-${side}`;
+    mesh.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    mesh.add(mergeParts(g, this.materials.ti));
+    this.attach(ctx, `femur_${side}`, ctx.local(ids[5]), mesh);
+  }
   private addFemoralScrew(ctx: SceneContext, side: Side, which: string, d: number, anchor = `femoral_nail_end_${side}`): void {
     const [eid, tid] = [`femoral_${which}_entry_${side}`, `femoral_${which}_tip_${side}`];
     if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
@@ -591,7 +612,7 @@ export class Implants {
     const dir = tip.clone().sub(entry).normalize();
     const len = entry.distanceTo(tip);
     const at = (x: number) => entry.clone().addScaledVector(dir, x);
-    const lag = which !== "lock";
+    const lag = !which.includes("lock");
     const g = new THREE.Group();
     g.add(cylinderBetween(at(-3), at(len - d * 0.25), d * 0.42, this.materials.rod));
     g.add(cylinderBetween(at(len - d * 0.25), tip, d * 0.42, this.materials.rod, d * 0.25));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { femoralNeckFracture, fractureTree, fracturedPoint, fragmentAt, intertrochantericFracture, lerpFractures, limbAxes, tipApexDistance } from "../src/fracture";
+import { femoralNeckFracture, femoralShaftFracture, fractureTree, fracturedPoint, fragmentAt, intertrochantericFracture, lerpFractures, limbAxes, tipApexDistance } from "../src/fracture";
 import { MEASURE_BY_ID } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
@@ -120,5 +120,42 @@ describe("femoral neck fractures", () => {
       expect(screws[0].entry[1]).toBeLessThan(screws[1].entry[1]);
       expect(screws[0].entry[1]).toBeLessThan(screws[2].entry[1]);
     }
+  });
+});
+
+describe("femoral shaft fractures", () => {
+  const sides = ["L", "R"] as const;
+  const at = (side: "L" | "R", id: string) => fragmentAt(femoralShaftFracture(side), limbAxes(atlas, `femur_${side}`)!, atlas.landmark(`${id}_${side}`).position);
+
+  it("the hip end, the wedge and the knee end are separate fragments", () => {
+    for (const side of sides) {
+      expect(["femoral_head_center", "lesser_trochanter", "femoral_canal1", "femoral_shaft_lock1_tip"].map((id) => at(side, id))).toEqual([1, 1, 1, 1]);
+      expect(["femoral_canal3", "femoral_canal4", "femoral_shaft_lock2_tip", "femoral_shaft_lock3_tip", "lateral_epicondyle"].map((id) => at(side, id))).toEqual([2, 2, 2, 2, 2]);
+      const f = limbAxes(atlas, `femur_${side}`)!;
+      const medial = [0, 1, 2].map((i) => f.origin[i] - 12 * f.left[i] - 160 * f.up[i]) as Vec3;
+      expect(fragmentAt(femoralShaftFracture(side), f, medial)).toBe(0);
+    }
+  });
+
+  it("the proximal fragment turns about the head: its lower end moves forwards and outwards", () => {
+    for (const side of sides) {
+      const spec = [femoralShaftFracture(side, { flexion: 14, abduction: 8 })];
+      const move = (id: string) => {
+        const l = atlas.landmark(`${id}_${side}`);
+        return sub(fracturedPoint(spec, atlas, l.bone, l.position), l.position);
+      };
+      const d = move("femoral_canal1");
+      expect(d[2]).toBeGreaterThan(20);
+      expect(d[0] * (side === "L" ? 1 : -1)).toBeGreaterThan(10);
+      // 回転の中心は骨頭中心の近く (左右共通の数で書いた近似)
+      expect(Math.hypot(...move("femoral_head_center"))).toBeLessThan(3);
+    }
+  });
+
+  it("nailing restores the length", () => {
+    const { before, after } = SCENARIO_BY_ID["femoral-shaft-nailing"];
+    const lld = (s: typeof before) => MEASURE_BY_ID.LLD.compute(posedLookup(atlas, {}, [], s.fractures));
+    expect(lld(before) - lld(after)).toBeCloseTo(25, 0);
+    expect(lld(after)).toBeCloseTo(MEASURE_BY_ID.LLD.compute(posedLookup(atlas, {})), 6);
   });
 });
