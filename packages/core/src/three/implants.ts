@@ -11,9 +11,9 @@ import { boneClearance, discGap, discImplantParts, rayDistances, type DiscCleara
 import { TUBE } from "../deform";
 import { limbAxes, RSA, RSA_OPENING } from "../fracture";
 import { contourRod } from "../rod";
-import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
+import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
-import { anchorWorld, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
+import { anchorWorld, buildTube, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
 
 const v3 = (p: Vec3) => new THREE.Vector3(...p);
 
@@ -199,6 +199,9 @@ function discClearance(ctx: SceneContext, joint: string, ds: NonNullable<ReturnT
   return boneClearance(ds.gap, lowerG, { positions: P, index: upperG.index });
 }
 
+/** 骨に付けて一緒に動かすもの */
+type HeldSpec = ImplantSpec | JointLigamentSpec;
+
 /** インプラント・進入路の矢印をまとめて作る。 */
 export class Implants {
   readonly group = new THREE.Group();
@@ -214,6 +217,7 @@ export class Implants {
     cement: MATERIALS.cement(),
     polyethylene: MATERIALS.polyethylene(),
     tube: MATERIALS.tube(),
+    ligament: MATERIALS.ligament(),
   };
   private readonly lineMaterials: LineMaterial[] = [];
 
@@ -229,10 +233,10 @@ export class Implants {
   private growth = 1;
 
   /** entering に挙げたもの (specs の要素) は `enter(t)` で外から入れて見せられる */
-  constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<ImplantSpec> = new Set()) {
+  constructor(ctx: SceneContext, specs: HeldSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en", entering: ReadonlySet<HeldSpec> = new Set()) {
     this.locale = locale;
     this.group.name = "implants";
-    const track = (s: ImplantSpec, build: () => void) => {
+    const track = (s: HeldSpec, build: () => void) => {
       const [a, g] = [this.attached.length, this.group.children.length];
       build();
       if (!entering.has(s)) return;
@@ -245,7 +249,7 @@ export class Implants {
   }
 
   /** 部品の入ってくる向きを決める。骨に付くものは骨の座標、骨をまたぐもの (プレート・ロッドなど) は atlas 座標。 */
-  private addMoving(ctx: SceneContext, s: ImplantSpec, object: THREE.Object3D): void {
+  private addMoving(ctx: SceneContext, s: HeldSpec, object: THREE.Object3D): void {
     const out = new THREE.Vector3();
     const local = (bone: string, d: Local) => {
       const f = ctx.frame(bone);
@@ -281,6 +285,9 @@ export class Implants {
       case "brimPlate":
       case "columnScrews":
       case "anteriorColumnScrew":
+      case "acl":
+      case "aclTunnels":
+      case "aclGraft":
       case "latarjetScrews":
       case "distalHumeralPlate":
       case "distalHumeralScrews":
@@ -354,7 +361,7 @@ export class Implants {
     this.attached.push(obj);
   }
 
-  private add(ctx: SceneContext, spec: Exclude<ImplantSpec, { kind: "rod" }>): void {
+  private add(ctx: SceneContext, spec: Exclude<HeldSpec, { kind: "rod" }>): void {
     switch (spec.kind) {
       case "screw":
         return this.addScrew(ctx, spec);
@@ -442,6 +449,12 @@ export class Implants {
         });
       case "brimPlate":
         return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "brim_plate", side: spec.side, points: 9, screws: [1, 2, 8, 9], ends: [5, 5], radius: 1.75, name: "brim-plate", lift: 0.8 }, () => ({ half: 5 }));
+      case "acl":
+        return this.addCruciate(ctx, spec.side, !!spec.torn);
+      case "aclTunnels":
+        return this.addCruciateTunnels(ctx, spec.side);
+      case "aclGraft":
+        return this.addCruciateGraft(ctx, spec.side);
       case "ccButtons":
         return this.addCoracoclavicularButtons(ctx, spec.side);
       case "latarjetScrews":
@@ -885,6 +898,93 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
+  }
+
+  /** 前十字靱帯の付着部と骨孔の口 (骨の局所座標) と、下腿の座標系。足りなければ null */
+  private cruciatePoints(ctx: SceneContext, side: Side) {
+    const ids = ["acl_femur", "acl_tibia", "acl_femur_exit", "acl_tibia_entry"].map((x) => `${x}_${side}`);
+    const axes = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return null;
+    const [femur, tibia, exit, entry] = ids.map((id) => v3(ctx.local(id)));
+    return { femur, tibia, exit, entry, left: v3(axes.left), up: v3(axes.up), ant: v3(axes.ant) };
+  }
+
+  /** 前十字靱帯。前内側束は大腿骨の近位と脛骨の前内側、後外側束は遠位と後外側に付く。太さは推定 */
+  private addCruciate(ctx: SceneContext, side: Side, torn: boolean): void {
+    const p = this.cruciatePoints(ctx, side);
+    if (!p) return;
+    const [femur, tibia] = [`femur_${side}`, `tibia_${side}`];
+    for (const [i, s] of [1, -1].entries()) {
+      const a = p.femur.clone().addScaledVector(p.up, 2.4 * s).addScaledVector(p.ant, -0.8 * s);
+      const b = p.tibia.clone().addScaledVector(p.ant, 2.6 * s).addScaledVector(p.left, -1.6 * s);
+      const dir = b.clone().sub(a).normalize();
+      if (!torn) {
+        const band = new Strut({ a: { bone: femur, p: a.addScaledVector(dir, -1).toArray() }, b: { bone: tibia, p: b.addScaledVector(dir, 1.5).toArray() }, normal: [0, 0, 1], width: 5.6, thickness: 5.6, material: this.materials.ligament, round: true });
+        band.mesh.name = `acl-${side}-${i}`;
+        this.struts.push(band);
+        this.addHeld(band.mesh);
+        continue;
+      }
+      // 大腿骨側に短い断端、脛骨側に前へ倒れた長い断端
+      const stump = (bone: string, from: THREE.Vector3, pts: THREE.Vector3[], radii: number[]) => {
+        const g = new THREE.Group();
+        g.name = `acl-stump-${bone}-${i}`;
+        g.add(new THREE.Mesh(buildTube(pts, radii), this.materials.ligament));
+        this.attach(ctx, bone, from.toArray(), g);
+      };
+      const at = (q: THREE.Vector3, along: number, up: number, inner: number) => q.clone().addScaledVector(dir, along).addScaledVector(p.up, up).addScaledVector(p.left, -inner);
+      stump(femur, a, [at(a, -1, 0, -4), at(a, 3, 0, 1.5), at(a, 6, -2 - i, 3), at(a, 7, -7 - i, 4)], [2.8, 2.8, 2.2, 0.8]);
+      stump(tibia, b, [at(b, 1.5, 0, 0), at(b, -6, 0, 0), at(b, -13, -2.5, 0), at(b, -19 + 3 * i, -7.5, 0)], [2.8, 2.9, 2.6, 0.8]);
+    }
+  }
+
+  private addCruciateTunnels(ctx: SceneContext, side: Side): void {
+    const p = this.cruciatePoints(ctx, side);
+    if (!p) return;
+    for (const [bone, inner, outer] of [["femur", p.femur, p.exit], ["tibia", p.tibia, p.entry]] as const) {
+      const g = new THREE.Group();
+      g.name = `acl-tunnel-${bone}-${side}`;
+      g.add(cylinderBetween(inner, outer, 4, this.materials.tube));
+      this.attach(ctx, `${bone}_${side}`, inner.toArray(), g);
+    }
+  }
+
+  /** 大腿骨の骨孔には腱を 20 mm 入れ、そこから外側のボタンまでは細いひもでつなぐ。脛骨は骨孔の中のスクリューで留める (推定) */
+  private addCruciateGraft(ctx: SceneContext, side: Side): void {
+    const p = this.cruciatePoints(ctx, side);
+    if (!p) return;
+    const [femur, tibia] = [`femur_${side}`, `tibia_${side}`];
+    const out = p.exit.clone().sub(p.femur).normalize();
+    const down = p.entry.clone().sub(p.tibia).normalize();
+    const g = new THREE.Group();
+    g.name = `acl-graft-femur-${side}`;
+    const end = p.femur.clone().addScaledVector(out, 20);
+    g.add(cylinderBetween(p.femur, end, 3.5, this.materials.ligament), cylinderBetween(end, p.exit, 0.8, this.materials.polyethylene));
+    // ボタンは骨の面に沿って上下に長い
+    const along = p.up.clone().addScaledVector(out, -p.up.dot(out)).normalize();
+    const seat = p.exit.clone().addScaledVector(out, 1.2);
+    g.add(cylinderBetween(seat.clone().addScaledVector(along, -6), seat.clone().addScaledVector(along, 6), 1.8, this.materials.ti));
+    this.attach(ctx, femur, p.femur.toArray(), g);
+    const t = new THREE.Group();
+    t.name = `acl-graft-tibia-${side}`;
+    const [a, b] = [p.tibia, p.entry.clone().addScaledVector(down, -2)];
+    t.add(cylinderBetween(a, b, 3.5, this.materials.ligament));
+    const beside = p.left.clone().addScaledVector(down, -p.left.dot(down)).normalize().multiplyScalar(3.4);
+    t.add(cylinderBetween(b.clone().add(beside), b.clone().add(beside).addScaledVector(down, -22), 3.5, this.materials.peek, 3));
+    this.attach(ctx, tibia, p.tibia.toArray(), t);
+    const middle = new Strut({ a: { bone: femur, p: p.femur.toArray() }, b: { bone: tibia, p: p.tibia.toArray() }, normal: [0, 0, 1], width: 7, thickness: 7, material: this.materials.ligament, round: true });
+    middle.mesh.name = `acl-graft-${side}`;
+    this.struts.push(middle);
+    this.addHeld(middle.mesh);
+    // 骨孔の口で折れ曲がる所を丸める
+    for (const [bone, q] of [[femur, p.femur], [tibia, p.tibia]] as const) {
+      const ball = new THREE.Group();
+      ball.name = `acl-graft-bend-${bone}`;
+      const m = new THREE.Mesh(new THREE.SphereGeometry(3.5, 20, 14), this.materials.ligament);
+      m.position.copy(q);
+      ball.add(m);
+      this.attach(ctx, bone, q.toArray(), ball);
+    }
   }
 
   /** 烏口鎖骨間の固定: 鎖骨の上と烏口突起の下のボタンを、孔に通したテープでつなぐ */
@@ -1352,9 +1452,13 @@ export class Implants {
     }
   }
 
-  /** 断面で切り口に面を張るもの (ケージ・人工椎間板)。 */
+  /** 断面で切り口に面を張るもの (ケージ・人工椎間板・骨どうしをつなぐ帯)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const out: THREE.Mesh[] = [];
+    for (const { mesh } of this.struts) {
+      mesh.updateWorldMatrix(true, false); // 帯は毎回合わせ直すので、切る前に今の位置にする
+      out.push(mesh);
+    }
     for (const o of this.attached) {
       if (o.name.startsWith("arrow-") || o.name.startsWith("tube-")) continue;
       o.traverseVisible((m) => {

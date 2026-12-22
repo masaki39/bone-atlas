@@ -2419,6 +2419,60 @@
       "method": "auto"
     },
     {
+      "id": "acl_femur_R",
+      "bone": "femur_R",
+      "name_en": "ACL femoral footprint, centre",
+      "name_ja": "前十字靱帯の大腿骨付着部の中心",
+      "position": [
+        -83.55,
+        -415.67,
+        -16.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acl_tibia_R",
+      "bone": "tibia_R",
+      "name_en": "ACL tibial footprint, centre",
+      "name_ja": "前十字靱帯の脛骨付着部の中心",
+      "position": [
+        -70.9,
+        -440.75,
+        9.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acl_femur_exit_R",
+      "bone": "femur_R",
+      "name_en": "ACL femoral tunnel, outer opening",
+      "name_ja": "大腿骨の骨孔の外側の口",
+      "position": [
+        -107.37,
+        -399.0,
+        0.6
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.9
+      }
+    },
+    {
+      "id": "acl_tibia_entry_R",
+      "bone": "tibia_R",
+      "name_en": "ACL tibial tunnel, outer opening",
+      "name_ja": "脛骨の骨孔の前内側の口",
+      "position": [
+        -51.83,
+        -468.0,
+        18.09
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.1
+      }
+    },
+    {
       "id": "distal_plate1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral plate, point 1",
@@ -6628,6 +6682,60 @@
         6.66
       ],
       "method": "auto"
+    },
+    {
+      "id": "acl_femur_L",
+      "bone": "femur_L",
+      "name_en": "ACL femoral footprint, centre",
+      "name_ja": "前十字靱帯の大腿骨付着部の中心",
+      "position": [
+        83.27,
+        -415.41,
+        -15.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acl_tibia_L",
+      "bone": "tibia_L",
+      "name_en": "ACL tibial footprint, centre",
+      "name_ja": "前十字靱帯の脛骨付着部の中心",
+      "position": [
+        70.66,
+        -440.76,
+        9.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "acl_femur_exit_L",
+      "bone": "femur_L",
+      "name_en": "ACL femoral tunnel, outer opening",
+      "name_ja": "大腿骨の骨孔の外側の口",
+      "position": [
+        107.19,
+        -398.67,
+        0.89
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.72
+      }
+    },
+    {
+      "id": "acl_tibia_entry_L",
+      "bone": "tibia_L",
+      "name_en": "ACL tibial tunnel, outer opening",
+      "name_ja": "脛骨の骨孔の前内側の口",
+      "position": [
+        54.18,
+        -464.29,
+        21.72
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.21
+      }
     },
     {
       "id": "distal_plate1_L",

@@ -115,6 +115,8 @@
 - New scenarios `ac-joint-dislocation` and `coracoclavicular-fixation`, the `ccButtons` implant, the measure `CCD-L` / `CCD-R` (coracoclavicular distance) and the overlay `coracoclavicularL`.
 - Burst fractures: the decision to operate is explained with TLICS instead of the three-column model.
 - Transverse acetabular fracture and its posterior fixation: `transverseAcetabularFracture`, implant `anteriorColumnScrew`.
+- Anterior cruciate ligament tear and reconstruction: `anteriorTibialTranslation`, `SceneSpec.jointLigaments`, implants `aclTunnels` and `aclGraft`, landmarks `acl_*`.
+- Bands that join two bones (ligaments, tapes) are now filled where a section cuts them.
 
 ## 0.1.0
 

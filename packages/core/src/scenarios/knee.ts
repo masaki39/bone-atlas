@@ -1,4 +1,4 @@
-import { distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorTibialTranslation, distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -34,6 +34,12 @@ const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression
 const PLATEAU_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_plate7_L"];
 const PLATEAU_SECTION: ScenarioDef["section"] = { landmark: "knee_center_L", plane: "coronal", offset: 14, fill: true };
 const DEFECT = 10;
+
+/** 前十字靱帯 (右)。側面像を左から見る約束のまま、内側から見た矢状断で付着部まで見せるために右膝にする */
+const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
+/** 膝蓋骨と反対側の脚は、靱帯に重なるので出さない */
+const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
+const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -398,6 +404,86 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape and length of the plate, and the number and position of the screws (4.5 mm), are chosen to fit this model"],
+    },
+  },
+  {
+    id: "acl-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "前十字靱帯断裂 (右)",
+    name_en: "Anterior cruciate ligament tear (right)",
+    summary: "膝の内側半分を取り除き、内側から見た矢状断。前十字靱帯 (赤) が大腿骨側で切れ、支えを失った脛骨が前へずれる。",
+    points: [
+      "着地や方向転換で、相手とぶつからずに切れることが多い",
+      "前十字靱帯は、大腿骨外側顆の内側面の後ろ寄りから、脛骨の関節面の中央やや前へ斜めに走る。脛骨が前へずれるのと、内へ回るのを抑える",
+      "MRI では、外側の脛骨高原などの骨挫傷 (95%) と半月板の断裂 (70%) を伴うことが多い (アメリカンフットボール選手の報告)",
+      "待つほど内側半月板の断裂が増える、という報告がある",
+    ],
+    groups: GROUPS,
+    focus: ACL_FOCUS,
+    hidden: ACL_HIDDEN,
+    section: { landmark: "acl_tibia_R", plane: "sagittal", fill: true },
+    view: "left",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "acl", side: "R" }] },
+    after: aclTorn,
+    beforeLabel: "受傷前",
+    afterLabel: "断裂",
+    assumptions: ["脛骨が前へずれる量 (7 mm)、靱帯の太さ、切れる位置と断端の形は図示のために決めた値", "靱帯の付着部は、文献の平均の割合からこのモデルの骨に合わせて計算した", "膝蓋骨・後十字靱帯・半月板は描いていない"],
+    en: {
+      name: "Anterior cruciate ligament tear (right)",
+      summary: "Sagittal section seen from the medial side, with the medial half of the knee removed. The anterior cruciate ligament (red) is torn at its femoral end, and the tibia slides forwards without its support.",
+      points: [
+        "It often tears without contact, on landing or changing direction",
+        "The ligament runs obliquely from the back of the inner face of the lateral femoral condyle to just in front of the middle of the tibial plateau. It resists forward slide and internal rotation of the tibia",
+        "MRI often shows bone bruises (95%), typically in the lateral tibial plateau, and meniscal tears (70%), as reported in American football players",
+        "Medial meniscal tears are reported to become more frequent the longer surgery is delayed",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Torn",
+      assumptions: ["The forward slide of the tibia (7 mm), the thickness of the ligament, and the site and shape of the tear are chosen for illustration", "The attachments are fitted to this model from average proportions in the literature", "The patella, posterior cruciate ligament and menisci are not drawn"],
+    },
+  },
+  {
+    id: "acl-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "前十字靱帯再建術 (右)",
+    name_en: "Anterior cruciate ligament reconstruction (right)",
+    summary: "もとの付着部に骨孔を作り、自分の腱を通す。大腿骨側は外側の皮質にかけたボタン、脛骨側は骨孔の中のスクリューで留める。",
+    points: [
+      "骨孔はもとの付着部の中心に合わせる。大腿骨側は深い側から 28.5%・顆間窩の屋根から 35% が平均の位置",
+      "失敗の原因は手術の技術によるものが 6〜7 割で、骨孔の位置のずれが代表",
+      "移植腱にはハムストリング腱、骨付き膝蓋腱、大腿四頭筋腱を使う。年間の断裂率は 0.7〜1.7% で、有意な差はない",
+      "骨付き膝蓋腱は、膝をついたときの痛みが残りやすい",
+    ],
+    groups: GROUPS,
+    focus: ACL_FOCUS,
+    hidden: ACL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: aclTorn,
+    after: { soft: none, ghost: ["femur_R", "tibia_R"], implants: [{ kind: "aclTunnels", side: "R" }, { kind: "aclGraft", side: "R" }] },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["断端を片付け、付着部の中心へ骨孔を作る", "腱を通し、両端を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "断裂の形と、脛骨の前方へのずれ (7 mm)", "骨孔 (直径 8 mm) の向きは、骨の余裕が大きいものを計算で選んだ。膝を伸ばした姿勢で描いているが、手術では曲げて行う", "移植腱の太さ (7 mm)、ボタンとスクリューの大きさ"],
+    en: {
+      name: "Anterior cruciate ligament reconstruction (right)",
+      summary: "Tunnels are drilled at the original attachments and the patient's own tendon is passed through. A button on the outer cortex holds the femoral end and a screw inside the tunnel holds the tibial end.",
+      points: [
+        "The tunnels are centred on the original attachments. On the femur the average centre is 28.5% from the deep edge and 35% down from the notch roof",
+        "Technical errors cause 60–70% of failures, typically a misplaced tunnel",
+        "Hamstring, bone–patellar tendon–bone and quadriceps tendons are used. The graft fails in 0.7–1.7% per year, with no significant difference between them",
+        "Pain on kneeling is more common after a bone–patellar tendon–bone graft",
+      ],
+      steps: ["Clear the stumps and drill tunnels to the centre of each attachment", "Pass the tendon and fix both ends"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the tear and the forward slide of the tibia (7 mm)", "The direction of the tunnels (8 mm wide) is the one with the most bone around it. The knee is drawn straight, but surgery is done with it bent", "The thickness of the graft (7 mm) and the size of the button and screw"],
     },
   },
 ];
