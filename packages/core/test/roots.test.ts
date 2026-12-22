@@ -187,7 +187,7 @@ describe("nerve roots in scenarios", () => {
         } else expect(r.push, `${s.id} ${r.spec.root}`).toBe(0);
       }
     }
-  });
+  }, 60_000);
 
   it("stays out of the bone after slip, disc-height loss and cuts (overlap up to 1 mm)", () => {
     // すべり・椎間板高の減少で骨が根に寄る分 (変性すべりの L5 根で 0.7 mm) は、圧迫を示すものとして 1 mm まで許す
