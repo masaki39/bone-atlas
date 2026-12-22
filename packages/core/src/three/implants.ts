@@ -5,11 +5,11 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
-import { boneClearance, discGap, discImplantParts, HEX_FACES, rayDistances, type DiscClearance } from "../discfit";
+import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE } from "../deform";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
-import { anchorWorld, markMaterial, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
+import { anchorWorld, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
 
 const v3 = (p: Vec3) => new THREE.Vector3(...p);
 
@@ -168,6 +168,7 @@ export class Implants {
   private readonly struts: Strut[] = [];
   private readonly materials = {
     ti: MATERIALS.titanium(),
+    plate: MATERIALS.plate(),
     rod: MATERIALS.rod(),
     peek: MATERIALS.peek(),
     cement: MATERIALS.cement(),
@@ -426,12 +427,8 @@ export class Implants {
         mesh.updateMatrix();
         mesh.applyMatrix4(basis);
       } else {
-        const pos: number[] = [];
-        for (const f of HEX_FACES) for (const i of f) pos.push(...part.corners[i]);
-        const geom = new THREE.BufferGeometry();
-        geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        const geom = roundedHex(part.corners, part.radius, part.kind === "plate" ? 0.4 : 1);
         geom.applyMatrix4(basis);
-        geom.computeVertexNormals();
         mesh = new THREE.Mesh(geom, mat);
       }
       mesh.name = `cage-${spec.type}-${spec.joint}`;
@@ -448,7 +445,7 @@ export class Implants {
     if (!fa || !fb) return;
     const top = fromLocal(fa, [0, fa.uSup * 0.4, fa.aAnt + 1.5]);
     const bottom = fromLocal(fb, [0, fb.uInf * 0.4, fb.aAnt + 1.5]);
-    const strut = new Strut({ a: { bone: from, p: top }, b: { bone: to, p: bottom }, normal: fa.ant, width: 16, thickness: 2.4, offset: 1.2, material: this.materials.ti });
+    const strut = new Strut({ a: { bone: from, p: top }, b: { bone: to, p: bottom }, normal: fa.ant, width: 16, thickness: 2.4, offset: 1.2, radius: 4, material: this.materials.plate });
     strut.mesh.name = `plate-${from}-${to}`;
     this.struts.push(strut);
     this.addHeld(strut.mesh);
@@ -509,7 +506,7 @@ export class Implants {
     const b = edge(fl, gl.positions, fl.aCanalPost - 12, 1);
     if (!a || !b) return;
     const add = (p: Vec3, q: Vec3, width: number, thickness: number) => {
-      const s = new Strut({ a: { bone: joint, p }, b: { bone: lower, p: q }, normal: fu.ant, width, thickness, material: this.materials.ti });
+      const s = new Strut({ a: { bone: joint, p }, b: { bone: lower, p: q }, normal: fu.ant, width, thickness, radius: width / 2.5, material: this.materials.ti });
       s.mesh.name = `interspinous-${joint}`;
       this.struts.push(s);
       this.addHeld(s.mesh);

@@ -1123,7 +1123,7 @@ const DEFS: ScenarioDef[] = [
       ghost: ["C5", "C6"],
       soft: { roots: nerveRoots(["C5", "C6", "C7"]) },
       // 椎間を開いて高さ 5–7 mm のケージを入れる (この骨格の C5/6 椎間板は 4.2 mm と薄い)
-      pose: { joints: { C5: { discHeight: 0.55, flexion: -3 } } },
+      pose: { joints: { C5: { discHeight: 0.65, flexion: -3 } } },
       implants: [{ kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C5", to: "C6" }],
       arrows: [{ joint: "C5", approach: "anterior" }],
     },
@@ -1148,7 +1148,7 @@ const DEFS: ScenarioDef[] = [
     before: CSM,
     after: {
       ghost: ["C4", "C5", "C6"],
-      pose: { joints: { C4: { discHeight: 0.1, flexion: -2 }, C5: { discHeight: 0.55, flexion: -2 }, C6: { discHeight: -0.35 } } },
+      pose: { joints: { C4: { discHeight: 0.45, flexion: -2 }, C5: { discHeight: 0.75, flexion: -2 }, C6: { discHeight: -0.35 } } },
       soft: { degenerated: ["C6"], cordCompression: { C6: 0.85 } },
       implants: [{ kind: "cage", joint: "C4", type: "ACDF" }, { kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C4", to: "C6" }],
       arrows: [{ joint: "C4", approach: "anterior" }],
@@ -1175,7 +1175,7 @@ const DEFS: ScenarioDef[] = [
     after: {
       ghost: ["C5", "C6"],
       soft: { roots: nerveRoots(["C5", "C6", "C7"]) },
-      pose: { joints: { C5: { discHeight: 0.55 } } },
+      pose: { joints: { C5: { discHeight: 0.75 } } },
       implants: [{ kind: "cage", joint: "C5", type: "TDR" }],
       arrows: [{ joint: "C5", approach: "anterior" }],
     },

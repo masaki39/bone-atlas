@@ -113,7 +113,7 @@ export function boneClearance(g: DiscGap, lower: BoneGeometry, upper: BoneGeomet
  * 後ろの面 [左下, 右下, 右上, 左上] → 前の面 [同じ順] の順。l は −x → +x)。
  */
 export type DiscImplantPart =
-  | { kind: "solid" | "plate"; corners: Vec3[] }
+  | { kind: "solid" | "plate"; corners: Vec3[]; /** 上から見た角の丸み (mm)。推定 */ radius: number }
   | { kind: "core"; center: Vec3; radii: Vec3; /** 左右軸まわりの傾き (rad) */ tilt: number };
 
 /**
@@ -157,33 +157,57 @@ function prism(
   return out;
 }
 
+/** 骨の面がこの範囲 (mm) で終板に沿っていれば、その上に乗れるとみなす */
+const SEAT_TOLERANCE = 4;
+
+/** 前後の中心 ac と奥行き d を、正中で上下の椎体の両方に乗る範囲に収める (前後の縁から 0.5 mm 内側まで)。 */
+function seat(g: DiscGap, clear: DiscClearance | undefined, ac: number, d: number): [ac: number, d: number] {
+  if (!clear) return [ac, d];
+  const on = (a: number) => {
+    const [lo, hi] = [clear.lower(0, a), clear.upper(0, a)];
+    return lo !== null && hi !== null && Math.abs(lo) < SEAT_TOLERANCE && Math.abs(hi - gapHeight(g, a)) < SEAT_TOLERANCE;
+  };
+  const edge = (sign: 1 | -1) => {
+    let a = ac;
+    while (Math.abs(a - ac) < d && on(a + sign * 0.5)) a += sign * 0.5;
+    return a - sign * 0.5;
+  };
+  const [from, to] = [edge(-1), edge(1)];
+  const depth = Math.min(d, to - from);
+  if (depth < d * 0.5) return [ac, d];
+  return [Math.min(to - depth / 2, Math.max(from + depth / 2, ac)), depth];
+}
+
 /** 種類ごとのケージ・人工椎間板の部品 (局所座標)。halfWidth は椎体の半幅。 */
 export function discImplantParts(type: CageType, g: DiscGap, halfWidth: number, side: Side = "L", clear?: DiscClearance): DiscImplantPart[] {
   const W = halfWidth * 2;
   const depth = g.depth;
   const s = side === "R" ? -1 : 1;
-  const solid = (corners: Vec3[]): DiscImplantPart => ({ kind: "solid", corners });
+  const solid = (corners: Vec3[], radius: number): DiscImplantPart => ({ kind: "solid", corners, radius });
   switch (type) {
     case "PLIF": {
       const d = Math.min(26, depth * 0.75);
-      return [solid(prism(g, clear, 9, -1, 10, d)), solid(prism(g, clear, -9, -1, 10, d))];
+      return [solid(prism(g, clear, 9, -1, 10, d), 3.5), solid(prism(g, clear, -9, -1, 10, d), 3.5)];
     }
     case "TLIF":
-      return [solid(prism(g, clear, 0, 2, 11, Math.min(32, depth * 0.9), s * ((50 * Math.PI) / 180)))];
+      return [solid(prism(g, clear, 0, 2, 11, Math.min(32, depth * 0.9), s * ((50 * Math.PI) / 180)), 5)];
     case "LLIF":
     case "OLIF":
-      return [solid(prism(g, clear, 0, 1, W * 0.9, Math.min(20, depth * 0.55)))];
+      return [solid(prism(g, clear, 0, 1, W * 0.9, Math.min(20, depth * 0.55)), 5)];
     case "ALIF":
-      return [solid(prism(g, clear, 0, 0.5, W * 0.75, depth * 0.78))];
-    case "ACDF":
-      return [solid(prism(g, clear, 0, 0.5, Math.min(15, W * 0.7), Math.min(13, depth * 0.8)))];
+      return [solid(prism(g, clear, 0, 0.5, W * 0.75, depth * 0.78), 9)];
+    case "ACDF": {
+      const [ac, d] = seat(g, clear, 0.5, Math.min(13, depth * 0.8));
+      return [solid(prism(g, clear, 0, ac, Math.min(15, W * 0.7), d), 3.5)];
+    }
     case "TDR": {
       // 上下の金属板はそれぞれの終板に平行に接し、そのあいだに可動の芯
       // 頸椎用は 16 × 14 mm まで。腰椎用は終板の広い範囲に乗る大きさ (割合は推定)
       const lumbar = depth > 25;
       const w = lumbar ? W * 0.8 : Math.min(16, W * 0.75);
-      const d = lumbar ? depth * 0.78 : Math.min(14, depth * 0.85);
-      const ac = 0.5;
+      const [ac, d] = seat(g, clear, 0.5, lumbar ? depth * 0.78 : Math.min(14, depth * 0.85));
+      // 終板の輪郭に合わせて、角を大きく丸める
+      const radius = d * 0.42;
       // 金属板は 1.6 mm。すき間が狭いときは空きの 1/3 まで薄くして、上下の板と芯がぶつからないようにする
       const thick = (f: { bottom: number; top: (a: number) => number }) => Math.min(1.6, Math.max(0.5, (Math.min(f.top(ac - d / 2), f.top(ac + d / 2)) - f.bottom) / 3));
       let fit = { bottom: ENDPLATE_GAP, top: (a: number) => gapHeight(g, a) - ENDPLATE_GAP };
@@ -197,8 +221,8 @@ export function discImplantParts(type: CageType, g: DiscGap, halfWidth: number, 
       const lo = fit.bottom + T;
       const hi = fit.top(ac) - T;
       return [
-        { kind: "plate", corners: lower },
-        { kind: "plate", corners: upper },
+        { kind: "plate", corners: lower, radius },
+        { kind: "plate", corners: upper, radius },
         { kind: "core", center: [0, (lo + hi) / 2, ac], radii: [w * 0.35, Math.max(0.4, (hi - lo) / 2), d * 0.35], tilt: Math.atan(g.slope) / 2 },
       ];
     }

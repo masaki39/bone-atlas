@@ -110,6 +110,20 @@ describe("disc-replacing implants", () => {
     }
   }, 20_000);
 
+  it("cervical cages and disc replacement rest on both vertebrae (no overhang in front of the bodies)", () => {
+    for (const c of cases.filter((x) => x.im.joint.startsWith("C"))) {
+      const { get, worldGeometry } = posed(c.pose);
+      const j = c.im.joint;
+      const lower = below(j)!;
+      const g = discGap(get(`${j}_inf_ant`), get(`${j}_inf_post`), get(`${lower}_sup_ant`), get(`${lower}_sup_post`), sub(get(`${lower}_sup_L`), get(`${lower}_sup_R`)));
+      const clear = boneClearance(g, worldGeometry(lower), worldGeometry(j));
+      for (const part of discImplantParts(c.im.type, g, vertebraFrame(atlas, lower)!.halfWidth, "L", clear)) {
+        if (part.kind === "core") continue;
+        for (const a of [part.corners[0][2], part.corners[4][2]]) for (const h of [clear.lower(0, a), clear.upper(0, a)]) expect(h, `${c.id} ${j} a ${a}`).not.toBeNull();
+      }
+    }
+  }, 20_000);
+
   it("disc replacement plates are parallel to their endplates (cervical TDR)", () => {
     const s = SCENARIOS.find((x) => x.id === "cervical-tdr")!;
     const { get, worldGeometry } = posed(s.after.pose ?? {});

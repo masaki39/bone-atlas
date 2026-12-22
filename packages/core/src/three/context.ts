@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import type { VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import type { BoneGeometry } from "../flavum";
@@ -59,6 +60,8 @@ export const MATERIALS = {
   ossification: () => new THREE.MeshStandardMaterial({ color: 0xf4e7c4, roughness: 0.7, emissive: 0x2a1a00, emissiveIntensity: 0.25 }),
   flavum: () => new THREE.MeshStandardMaterial({ color: 0xe8c547, roughness: 0.6 }),
   titanium: () => new THREE.MeshStandardMaterial({ color: 0xa9b4be, metalness: 0.85, roughness: 0.3 }),
+  /** 広い平らな面。鏡のように光って白く飛ばないように粗くする */
+  plate: () => new THREE.MeshStandardMaterial({ color: 0x929da8, metalness: 0.6, roughness: 0.62 }),
   rod: () => new THREE.MeshStandardMaterial({ color: 0xc4ccd4, metalness: 0.9, roughness: 0.25 }),
   peek: () => new THREE.MeshStandardMaterial({ color: 0x35a899, roughness: 0.45 }),
   cement: () => new THREE.MeshStandardMaterial({ color: 0xf2f6fa, roughness: 0.85 }),
@@ -76,6 +79,74 @@ export function markMaterial(color: number): THREE.ShaderMaterial {
   });
 }
 
+/**
+ * 六面体 (DiscImplantPart の corners の順) の、上から見た角を radius で丸め、上下の縁を bevel だけ面取りした形。
+ * もとの六面体の内側に収まるので、骨とのすき間は変わらない。
+ */
+export function roundedHex(corners: Vec3[], radius: number, bevel: number): THREE.BufferGeometry {
+  const c = corners.map((p) => new THREE.Vector3(...p));
+  const w = c[0].distanceTo(c[1]);
+  const d = c[0].distanceTo(c[4]);
+  const r = Math.min(radius, w / 2, d / 2);
+  const STEPS = 8;
+  // 中心から見た輪郭 (x: 左右, z: 前後)
+  const outline = (inset: number): [number, number][] =>
+    ([[1, 1], [-1, 1], [-1, -1], [1, -1]] as const).flatMap(([sx, sz], q) =>
+      Array.from({ length: STEPS + 1 }, (_, i): [number, number] => {
+        const th = ((q + i / STEPS) * Math.PI) / 2;
+        return [sx * (w / 2 - r) + Math.cos(th) * (r - inset), sz * (d / 2 - r) + Math.sin(th) * (r - inset)];
+      }),
+    );
+  // 足の位置 (x, z) と、下面 0 → 上面 1 の点
+  const at = ([x, z]: [number, number], k: number, off: number) => {
+    const [u, v] = [x / w + 0.5, z / d + 0.5];
+    const mix = (a: number, b: number, e: number, f: number) => c[a].clone().lerp(c[b], u).lerp(c[e].clone().lerp(c[f], u), v);
+    const lo = mix(0, 1, 4, 5);
+    const hi = mix(3, 2, 7, 6);
+    const h = lo.distanceTo(hi);
+    return lo.lerp(hi, k === 0 ? Math.min(0.5, off / h) : 1 - Math.min(0.5, off / h));
+  };
+  const b = Math.min(bevel, r * 0.8);
+  const rings = [
+    outline(b).map((p) => at(p, 0, 0)),
+    outline(b * 0.3).map((p) => at(p, 0, b * 0.3)),
+    outline(0).map((p) => at(p, 0, b)),
+    outline(0).map((p) => at(p, 1, b)),
+    outline(b * 0.3).map((p) => at(p, 1, b * 0.3)),
+    outline(b).map((p) => at(p, 1, 0)),
+  ];
+  const n = rings[0].length;
+  const pos: number[] = [];
+  const tri = (...ps: THREE.Vector3[]) => ps.forEach((p) => pos.push(p.x, p.y, p.z));
+  const [bottom, top] = [at([0, 0], 0, 0), at([0, 0], 1, 0)];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    tri(bottom, rings[0][i], rings[0][j]);
+    tri(top, rings[5][j], rings[5][i]);
+    for (let k = 0; k < 5; k++) {
+      tri(rings[k][i], rings[k + 1][i], rings[k][j]);
+      tri(rings[k][j], rings[k + 1][i], rings[k + 1][j]);
+    }
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  const out = toCreasedNormals(geom, (50 * Math.PI) / 180);
+  // 上下の面は平らに見せる (縁の丸みと平均すると、面に筋が出る)
+  const p = out.getAttribute("position");
+  const nor = out.getAttribute("normal");
+  const [q, e1, e2] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  for (let i = 0; i < p.count; i += 36) {
+    for (const t of [i, i + 3]) {
+      q.fromBufferAttribute(p, t);
+      e1.fromBufferAttribute(p, t + 1).sub(q);
+      e2.fromBufferAttribute(p, t + 2).sub(q);
+      e1.cross(e2).normalize();
+      for (let k = 0; k < 3; k++) nor.setXYZ(t + k, e1.x, e1.y, e1.z);
+    }
+  }
+  return out;
+}
+
 /** 2 つの点を結ぶ直方体を毎フレーム合わせる。 */
 export class Strut {
   readonly mesh: THREE.Mesh;
@@ -86,8 +157,10 @@ export class Strut {
   private readonly thickness: number;
   private readonly offset: number;
   private readonly round: boolean;
+  /** 角の丸み (mm)。長さが決まる最初の update で形を作る */
+  private radius: number;
 
-  constructor(opts: { a: Anchor; b: Anchor; normal: Vec3; width: number; thickness: number; offset?: number; material: THREE.Material; round?: boolean }) {
+  constructor(opts: { a: Anchor; b: Anchor; normal: Vec3; width: number; thickness: number; offset?: number; material: THREE.Material; round?: boolean; radius?: number }) {
     this.a = opts.a;
     this.b = opts.b;
     this.normal = opts.normal;
@@ -95,6 +168,7 @@ export class Strut {
     this.thickness = opts.thickness;
     this.offset = opts.offset ?? 0;
     this.round = !!opts.round;
+    this.radius = opts.radius ?? 0;
     const geom = opts.round ? new THREE.CylinderGeometry(0.5, 0.5, 1, 24, 1) : new THREE.BoxGeometry(1, 1, 1);
     this.mesh = new THREE.Mesh(geom, opts.material);
     this.mesh.matrixAutoUpdate = false;
@@ -106,6 +180,14 @@ export class Strut {
     const axis = B.clone().sub(A);
     const len = axis.length();
     if (len < 1e-3) return;
+    if (this.radius) {
+      const [x, z, h] = [this.width / 2, len / 2, this.thickness / 2];
+      const hex = [-z, z].flatMap((d): Vec3[] => [[-x, -h, d], [x, -h, d], [x, h, d], [-x, h, d]]);
+      this.mesh.geometry.dispose();
+      // 行列で寸法を掛けるので、1 の大きさに戻しておく
+      this.mesh.geometry = roundedHex(hex, this.radius, Math.min(0.8, h * 0.6)).rotateX(Math.PI / 2).scale(1 / this.width, 1 / len, 1 / this.thickness);
+      this.radius = 0;
+    }
     axis.divideScalar(len);
     const n = anchorDir(ctx, this.a.bone, this.a.p, this.normal);
     n.sub(axis.clone().multiplyScalar(n.dot(axis))).normalize();
