@@ -735,6 +735,12 @@ export function tibialPlateauFracture(side: Side, m: { depression?: number; wide
   };
 }
 
+/** 前十字靱帯の断裂で、下腿が足ごと大腿骨に対して前へずれる (mm)。 */
+export function anteriorTibialTranslation(side: Side, forward: number): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], shift: [0, 0, forward] };
+  return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
+}
+
 // ------------------------------------------------------------ 脛骨近位部
 
 /** 高位脛骨骨切りの線: 内側の関節面の 35 mm 下から、腓骨頭の先端の高さの近くへ。外側の皮質の手前が支点 (hinge) */

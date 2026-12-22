@@ -289,6 +289,8 @@ export type ImplantSpec =
   | { kind: "transsacralScrew"; diameter?: number; /** 通す高さ (既定は S1) */ level?: "S1" | "S2" } // 左の腸骨から仙骨の椎体を通って右の腸骨へ抜けるスクリュー
   | { kind: "distalFemoralPlate"; side: Side } // 大腿骨遠位の外側ロッキングプレート
   | { kind: "condyleScrews"; side: Side } // そのプレートの顆部のスクリュー
+  | { kind: "aclTunnels"; side: Side } // 前十字靱帯の再建の骨孔 (管で示す)
+  | { kind: "aclGraft"; side: Side } // 骨孔に通した移植腱と、大腿骨の外側のボタン、脛骨のスクリュー
   | { kind: "ccButtons"; side: Side } // 鎖骨と烏口突起の孔に通したテープと、両端のボタン
   | { kind: "latarjetScrews"; side: Side } // 移した烏口突起を関節窩の前縁に留める 2 本のスクリュー
   | { kind: "brimPlate"; side: Side } // 骨盤の分界線に沿うプレート (仙腸関節の前から恥骨体)
@@ -315,6 +317,9 @@ export interface ArrowSpec {
 
 export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "coracoclavicularL" | "shoulderCenterL";
 
+/** 骨どうしをつなぐ靱帯。acl: 前十字靱帯 (前内側束と後外側束)。torn: 大腿骨側で切れて、断端が下へ垂れる */
+export type JointLigamentSpec = { kind: "acl"; side: Side; torn?: boolean };
+
 export interface SceneSpec {
   pose?: Pose;
   morphs?: MorphSpec[];
@@ -323,6 +328,8 @@ export interface SceneSpec {
   fractures?: FractureSpec[];
   soft?: SoftTissueSpec;
   implants?: ImplantSpec[];
+  /** 関節の靱帯 */
+  jointLigaments?: JointLigamentSpec[];
   arrows?: ArrowSpec[];
   overlays?: OverlayKind[];
   /** 骨の色 (例: 骨折椎を赤く) */

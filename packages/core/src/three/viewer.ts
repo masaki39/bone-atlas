@@ -652,8 +652,9 @@ export class AtlasViewer {
     const ctx = this.ctx;
     this.soft = new SoftTissue(ctx, this.softSpec(spec), this.fusedMaterial, this.locale);
     this.root.add(this.soft.group);
-    if (spec.implants?.length || spec.arrows?.length) {
-      this.implants = new Implants(ctx, spec.implants ?? [], spec.arrows ?? [], this.locale);
+    const held = [...(spec.implants ?? []), ...(spec.jointLigaments ?? [])];
+    if (held.length || spec.arrows?.length) {
+      this.implants = new Implants(ctx, held, spec.arrows ?? [], this.locale);
       this.root.add(this.implants.group);
     }
     this.structures?.show(spec.soft?.structures ?? [], this.locale, spec.soft?.structureLabelAt);
@@ -742,7 +743,7 @@ export class AtlasViewer {
   private addEntering(from: SceneSpec, to: SceneSpec): void {
     const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
     const still = same(from.pose ?? {}, to.pose ?? {}) && same(from.morphs ?? [], to.morphs ?? []) && same(from.cuts ?? [], to.cuts ?? []) && same(from.fractures ?? [], to.fractures ?? []);
-    const had = from.implants ?? [];
+    const had = [...(from.implants ?? []), ...(from.jointLigaments ?? [])];
     // セメントは、椎体が持ち上がるのに合わせてふくらむ
     const entering = (to.implants ?? []).filter((i) => (still || i.kind === "cement") && !had.some((j) => same(i, j)));
     // 骨を分け直すと、骨片に付いていたインプラントも外れるので作り直す
