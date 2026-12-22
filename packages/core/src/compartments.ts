@@ -62,7 +62,9 @@ export function outset(p: P2[], d: number | ((i: number) => number)): P2[] {
 /** 閉じた多角形の縁の、from から to まで (添字) を残した帯 */
 const strip = (inner: P2[], outer: P2[], from: number, to: number): P2[] => {
   const ids = Array.from({ length: to - from + 1 }, (_, i) => (from + i) % inner.length);
-  return [...ids.map((i) => outer[i]), ...ids.reverse().map((i) => inner[i])];
+  const [first, last] = [ids[0], ids[ids.length - 1]];
+  // 角の点を重ね、端の面の陰影が外の面に回り込まないようにする
+  return [...ids.map((i) => outer[i]), outer[last], inner[last], ...ids.reverse().map((i) => inner[i]), inner[first], outer[first]];
 };
 
 const bump = (x: number, half: number): number => (Math.abs(x) < half ? Math.cos((x / half) * (Math.PI / 2)) ** 2 : 0);
@@ -82,12 +84,13 @@ export function legSection(b: LegCorners, h: number, opts: { swell?: number; rel
   const mid = (b.medial[0] + b.fibulaBack[0]) / 2;
   const o1 = out(front, b.crest).map((x) => x * (3 + 6 * w)) as P2;
   const shin = out(b.crest, b.medial);
+  const convex = 0.24 * Math.hypot(b.crest[0] - b.medial[0], b.crest[1] - b.medial[1]);
   // 反時計回り (外側 → 前 → 内側 → 後)
   const outline = closedCurve([
     front,
     add(mix(front, b.crest, 0.5), o1[0], o1[1]),
     b.crest,
-    add(mix(b.crest, b.medial, 0.5), shin[0] * 5, shin[1] * 5), // 脛骨の内側面はふくらんでいて、すぐ上が皮膚
+    add(mix(b.crest, b.medial, 0.5), shin[0] * convex, shin[1] * convex), // 脛骨の内側面はふくらんでいて、すぐ上が皮膚
     b.medial,
     seam,
     [b.medial[0] + 1, (seam[1] + back - calf) / 2 - 8 * w],
