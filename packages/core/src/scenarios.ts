@@ -174,7 +174,8 @@ const SCHEUERMANN: SceneSpec = {
   overlays: ["kyphosis"],
 };
 
-const AIS_LENKE1: Pose = scoliosis([{ upper: "T5", lower: "T12", cobb: 50, convex: "R" }], { thoracicHypokyphosis: 12 });
+// 側屈と回旋の組み合わせだけで矢状面の TK が約 11° 増えるので、その分も差し引いて TK を約 18° (正常 30°) にする
+const AIS_LENKE1: Pose = scoliosis([{ upper: "T5", lower: "T12", cobb: 50, convex: "R" }], { thoracicHypokyphosis: 24 });
 
 const OVF_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "wedge", amount: 0.45 }], tint: { L1: "#f2b8a0" } };
 const BURST_L1: SceneSpec = {

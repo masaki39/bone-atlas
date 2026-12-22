@@ -86,6 +86,18 @@ describe("scenarios", () => {
     expect(s.text.ja.points).toHaveLength(s.text.en.points.length);
   });
 
+  it("Lenke 1: thoracic kyphosis decreases, and surgery restores it", () => {
+    // 修正前は TK 30.2° → 29.2° で、「胸椎は後弯が減る」という説明が計測値に出ていなかった
+    const by = (id: string) => SCENARIOS.find((x) => x.id === id)!;
+    const value = (id: string, spec: { pose?: Parameters<typeof posedLookup>[1] }) => measureById(id).compute(posedLookup(atlas, spec.pose ?? {}));
+    const [s, op] = [by("ais-lenke1"), by("ais-psf")];
+    expect(value("TK", s.after)).toBeLessThan(value("TK", s.before) - 10);
+    // Lenke 分類の矢状面 modifier N (10–40°) に収まる
+    expect(value("TK", s.after)).toBeGreaterThan(10);
+    expect(Math.abs(value("Cobb", s.after) - 50)).toBeLessThan(2);
+    expect(value("TK", op.after)).toBeGreaterThan(value("TK", op.before) + 10);
+  });
+
   it("burst fracture: the body height shows the collapse that the ant/post ratio misses", () => {
     const s = SCENARIOS.find((x) => x.id === "burst-fracture")!;
     // 椎骨内の距離なので、変形 (morph) をランドマークに当てるだけで画面と同じ値になる
