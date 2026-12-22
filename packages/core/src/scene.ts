@@ -275,6 +275,7 @@ export type ImplantSpec =
   | { kind: "calcanealPlate"; side: Side } // 踵骨骨折の外側のプレートとスクリュー
   | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)
   | { kind: "scaphoidScrew"; side: Side; diameter?: number } // 舟状骨骨折の、骨に埋まる頭のないスクリュー
+  | { kind: "forearmPlate"; side: Side; bone: "radius" | "ulna" } // 前腕の骨幹部骨折のプレートとスクリュー
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "glenoidBaseplate"; side: Side } // 反転型人工肩関節: 関節窩のベースプレートとスクリュー
   | { kind: "glenosphere"; side: Side } // 反転型人工肩関節: 関節窩側の球

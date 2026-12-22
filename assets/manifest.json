@@ -3492,6 +3492,374 @@
       "method": "auto"
     },
     {
+      "id": "radius_plate1_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 1",
+      "name_ja": "橈骨の骨幹のプレートの位置 1",
+      "position": [
+        -240.5,
+        152.61,
+        9.97
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate1_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, screw 1 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 1 の先端",
+      "position": [
+        -241.18,
+        150.56,
+        -1.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate2_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 2",
+      "name_ja": "橈骨の骨幹のプレートの位置 2",
+      "position": [
+        -242.64,
+        140.62,
+        9.69
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate2_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, screw 2 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 2 の先端",
+      "position": [
+        -243.22,
+        138.89,
+        -0.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate3_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 3",
+      "name_ja": "橈骨の骨幹のプレートの位置 3",
+      "position": [
+        -245.19,
+        128.82,
+        10.0
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate3_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, screw 3 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 3 の先端",
+      "position": [
+        -245.71,
+        127.27,
+        1.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate4_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 4",
+      "name_ja": "橈骨の骨幹のプレートの位置 4",
+      "position": [
+        -248.09,
+        111.47,
+        13.28
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate5_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 5",
+      "name_ja": "橈骨の骨幹のプレートの位置 5",
+      "position": [
+        -250.83,
+        93.95,
+        16.46
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate5_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, screw 5 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 5 の先端",
+      "position": [
+        -251.36,
+        92.34,
+        7.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate6_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 6",
+      "name_ja": "橈骨の骨幹のプレートの位置 6",
+      "position": [
+        -252.76,
+        82.21,
+        18.84
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate6_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, screw 6 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 6 の先端",
+      "position": [
+        -253.28,
+        80.64,
+        9.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate7_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, point 7",
+      "name_ja": "橈骨の骨幹のプレートの位置 7",
+      "position": [
+        -254.4,
+        70.59,
+        21.57
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "radius_plate7_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radius shaft plate, screw 7 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 7 の先端",
+      "position": [
+        -254.94,
+        68.96,
+        12.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate1_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 1",
+      "name_ja": "尺骨の骨幹のプレートの位置 1",
+      "position": [
+        -217.2,
+        153.42,
+        -10.06
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate1_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 1 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 1 の先端",
+      "position": [
+        -230.07,
+        156.17,
+        -6.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate2_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 2",
+      "name_ja": "尺骨の骨幹のプレートの位置 2",
+      "position": [
+        -218.34,
+        142.0,
+        -6.2
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate2_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 2 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 2 の先端",
+      "position": [
+        -231.34,
+        144.78,
+        -2.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate3_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 3",
+      "name_ja": "尺骨の骨幹のプレートの位置 3",
+      "position": [
+        -219.01,
+        130.54,
+        -2.18
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate3_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 3 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 3 の先端",
+      "position": [
+        -231.73,
+        133.26,
+        1.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate4_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 4",
+      "name_ja": "尺骨の骨幹のプレートの位置 4",
+      "position": [
+        -220.12,
+        113.21,
+        3.29
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate5_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 5",
+      "name_ja": "尺骨の骨幹のプレートの位置 5",
+      "position": [
+        -221.41,
+        95.77,
+        8.18
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate5_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 5 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 5 の先端",
+      "position": [
+        -232.33,
+        98.11,
+        11.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate6_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 6",
+      "name_ja": "尺骨の骨幹のプレートの位置 6",
+      "position": [
+        -222.21,
+        84.17,
+        11.64
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate6_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 6 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 6 の先端",
+      "position": [
+        -232.53,
+        86.38,
+        14.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate7_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 7",
+      "name_ja": "尺骨の骨幹のプレートの位置 7",
+      "position": [
+        -223.18,
+        72.57,
+        15.06
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 195.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate7_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 7 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 7 の先端",
+      "position": [
+        -232.73,
+        74.61,
+        17.93
+      ],
+      "method": "auto"
+    },
+    {
       "id": "metacarpal3_head_R",
       "bone": "metacarpal3_R",
       "name_en": "Head of third metacarpal",
@@ -7753,6 +8121,374 @@
         236.14,
         -6.26,
         33.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate1_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 1",
+      "name_ja": "橈骨の骨幹のプレートの位置 1",
+      "position": [
+        238.89,
+        152.64,
+        9.58
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate1_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, screw 1 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 1 の先端",
+      "position": [
+        242.43,
+        151.1,
+        -2.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate2_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 2",
+      "name_ja": "橈骨の骨幹のプレートの位置 2",
+      "position": [
+        241.53,
+        140.65,
+        8.63
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate2_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, screw 2 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 2 の先端",
+      "position": [
+        244.36,
+        139.41,
+        -0.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate3_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 3",
+      "name_ja": "橈骨の骨幹のプレートの位置 3",
+      "position": [
+        243.89,
+        128.95,
+        9.67
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate3_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, screw 3 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 3 の先端",
+      "position": [
+        246.61,
+        127.76,
+        0.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate4_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 4",
+      "name_ja": "橈骨の骨幹のプレートの位置 4",
+      "position": [
+        247.04,
+        111.45,
+        12.35
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate5_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 5",
+      "name_ja": "橈骨の骨幹のプレートの位置 5",
+      "position": [
+        249.74,
+        94.02,
+        16.36
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate5_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, screw 5 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 5 の先端",
+      "position": [
+        252.91,
+        92.64,
+        5.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate6_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 6",
+      "name_ja": "橈骨の骨幹のプレートの位置 6",
+      "position": [
+        251.44,
+        82.34,
+        19.0
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate6_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, screw 6 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 6 の先端",
+      "position": [
+        254.52,
+        81.0,
+        8.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_plate7_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, point 7",
+      "name_ja": "橈骨の骨幹のプレートの位置 7",
+      "position": [
+        253.04,
+        70.64,
+        21.6
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 105.0,
+        "flat": 0.98
+      }
+    },
+    {
+      "id": "radius_plate7_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radius shaft plate, screw 7 tip",
+      "name_ja": "橈骨の骨幹のプレートのスクリュー 7 の先端",
+      "position": [
+        256.04,
+        69.32,
+        11.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate1_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 1",
+      "name_ja": "尺骨の骨幹のプレートの位置 1",
+      "position": [
+        217.32,
+        153.41,
+        -11.79
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate1_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 1 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 1 の先端",
+      "position": [
+        228.8,
+        156.48,
+        -5.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate2_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 2",
+      "name_ja": "尺骨の骨幹のプレートの位置 2",
+      "position": [
+        218.49,
+        142.15,
+        -7.94
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate2_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 2 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 2 の先端",
+      "position": [
+        231.01,
+        145.5,
+        -0.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate3_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 3",
+      "name_ja": "尺骨の骨幹のプレートの位置 3",
+      "position": [
+        219.56,
+        130.79,
+        -3.71
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate3_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 3 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 3 の先端",
+      "position": [
+        232.11,
+        134.15,
+        3.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate4_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 4",
+      "name_ja": "尺骨の骨幹のプレートの位置 4",
+      "position": [
+        220.47,
+        113.41,
+        1.85
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate5_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 5",
+      "name_ja": "尺骨の骨幹のプレートの位置 5",
+      "position": [
+        221.9,
+        95.98,
+        6.81
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate5_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 5 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 5 の先端",
+      "position": [
+        232.18,
+        98.73,
+        12.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate6_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 6",
+      "name_ja": "尺骨の骨幹のプレートの位置 6",
+      "position": [
+        222.78,
+        84.43,
+        10.42
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate6_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 6 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 6 の先端",
+      "position": [
+        232.3,
+        86.97,
+        16.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulna_plate7_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 7",
+      "name_ja": "尺骨の骨幹のプレートの位置 7",
+      "position": [
+        223.79,
+        72.87,
+        14.04
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 210.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulna_plate7_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 7 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 7 の先端",
+      "position": [
+        232.56,
+        75.22,
+        19.22
       ],
       "method": "auto"
     },

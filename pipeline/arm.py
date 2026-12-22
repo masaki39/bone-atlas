@@ -15,6 +15,10 @@ from femur import _centroid, _exit
 PLATE = (27.0, 14.0, 1.0, -22.0, -36.0)  # 1〜3 は骨幹のスクリューの穴
 PEGS = (-10.0, -4.5, 1.0, 6.5)
 PEG_LEVEL = -35.0
+# 骨幹部骨折のプレート (推定): 骨折の高さ (局所座標 u) と、そこからの距離。4 (骨折部) 以外の 6 つがスクリューの穴
+SHAFT_LEVEL = {"radius": 68.0, "ulna": 76.0}
+SHAFT_PLATE = (42.0, 30.0, 18.0, 0.0, -18.0, -30.0, -42.0)
+SHAFT_SIDE = {"radius": (90.0, 40), "ulna": (225.0, 45)}  # 当てる面の向き (外側 0°・掌側 90°・内側 180°) と探す幅
 DORSAL_GAP = 3.0  # 遠位のスクリューの先端から背側の皮質の面まで (伸筋腱に当たらないように手前で止める)
 
 
@@ -62,6 +66,8 @@ def add_arm(lm, radius: trimesh.Trimesh, ulna: trimesh.Trimesh, metacarpal3: tri
     add("ulnar_head", u, "Distal surface of the ulnar head", "尺骨頭の遠位面", w[head][np.argmin(s[head][:, 1])])
     add("ulnar_styloid", u, "Tip of ulnar styloid", "尺骨茎状突起", w[np.argmin(s[:, 1])])
 
+    _shaft_plates(lm, {"radius": radius, "ulna": ulna}, T, world, side)
+
     m = metacarpal3.vertices
     add("metacarpal3_head", f"metacarpal3_{side}", "Head of third metacarpal", "第3中手骨頭", m[np.argmin(local(m)[:, 1])])
 
@@ -76,6 +82,29 @@ def add_arm(lm, radius: trimesh.Trimesh, ulna: trimesh.Trimesh, metacarpal3: tri
         entry = _exit(radius, world(l, PEG_LEVEL, 7.0), ant)
         add(f"volar_peg{i}", r, f"Volar plate, distal screw {i} entry", f"掌側プレートの遠位のスクリュー {i} の刺入点", entry)
         add(f"volar_peg{i}_tip", r, f"Volar plate, distal screw {i} tip", f"掌側プレートの遠位のスクリュー {i} の先端", _exit(radius, entry + d * 3, d) - d * DORSAL_GAP)
+
+
+def _shaft_plates(lm, bones: dict, T: np.ndarray, world, side: str) -> None:
+    """橈骨と尺骨の骨幹のプレート。決めた範囲の向きのうち、骨の面がいちばん平らに当たる向きを選ぶ。"""
+    ja = {"radius": "橈骨", "ulna": "尺骨"}
+    for name, m in bones.items():
+        c = [np.vstack(m.section(plane_origin=world(0, SHAFT_LEVEL[name] + h, 0), plane_normal=T[1]).discrete) for h in SHAFT_PLATE]
+        c = [(p.min(0) + p.max(0)) / 2 for p in c]
+        mid, width = SHAFT_SIDE[name]
+        best = None
+        for deg in np.arange(mid - width, mid + width + 1, 5.0):
+            d = T[0] * np.cos(np.radians(deg)) + T[2] * np.sin(np.radians(deg))
+            o = np.array(c)
+            at, ray, tri = m.ray.intersects_location(o, np.tile(d, (len(o), 1)))
+            far = [max((k for k in range(len(at)) if ray[k] == i), key=lambda k: at[k] @ d) for i in range(len(o))]
+            score = float(np.mean(m.face_normals[tri[far]] @ d))
+            if best is None or score > best[0]:
+                best = (score, deg, d)
+        score, deg, d = best
+        for i, o in enumerate(c, 1):
+            lm.add(f"{name}_plate{i}_{side}", f"{name}_{side}", f"{name.capitalize()} shaft plate, point {i}", f"{ja[name]}の骨幹のプレートの位置 {i}", _exit(m, o, d), facing=float(deg), flat=round(score, 2))
+            if i != 4:
+                lm.add(f"{name}_plate{i}_tip_{side}", f"{name}_{side}", f"{name.capitalize()} shaft plate, screw {i} tip", f"{ja[name]}の骨幹のプレートのスクリュー {i} の先端", _exit(m, o, -d))
 
 
 def add_scaphoid(lm, scaphoid: trimesh.Trimesh, side: str) -> None:
