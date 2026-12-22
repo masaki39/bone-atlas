@@ -31,8 +31,7 @@ describe("femoral head osteonecrosis", () => {
         for (let k = 1; k <= n; k++) {
           const q = p.map((v, j) => v + ((tip[j] - v) * k) / n) as Vec3;
           expect(insideMesh(mesh, q)).toBe(true);
-          // 入口は骨の面に斜めなので、はじめの 8 mm は除く
-          if (k > 2) expect(distanceToSurface(mesh, q)).toBeGreaterThan(3);
+          if (k > 1) expect(distanceToSurface(mesh, q)).toBeGreaterThan(3);
         }
       }
     }

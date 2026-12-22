@@ -1512,9 +1512,9 @@
       "name_en": "Core decompression, drill hole 2 entry",
       "name_ja": "圧迫除去の孔 2 の入口",
       "position": [
-        -142.2,
-        -39.95,
-        4.16
+        -142.21,
+        -39.99,
+        4.1
       ],
       "method": "auto"
     },
@@ -1524,9 +1524,9 @@
       "name_en": "Core decompression, drill hole 2 end",
       "name_ja": "圧迫除去の孔 2 の先",
       "position": [
-        -85.1,
-        16.43,
-        9.34
+        -83.51,
+        16.95,
+        7.24
       ],
       "method": "auto"
     },
@@ -1536,9 +1536,9 @@
       "name_en": "Core decompression, drill hole 3 entry",
       "name_ja": "圧迫除去の孔 3 の入口",
       "position": [
-        -146.48,
-        -37.17,
-        -0.21
+        -141.69,
+        -44.24,
+        -0.04
       ],
       "method": "auto"
     },
@@ -1548,9 +1548,9 @@
       "name_en": "Core decompression, drill hole 3 end",
       "name_ja": "圧迫除去の孔 3 の先",
       "position": [
-        -89.6,
-        18.89,
-        4.52
+        -84.7,
+        18.34,
+        -2.15
       ],
       "method": "auto"
     },
@@ -15533,9 +15533,9 @@
       "name_en": "Core decompression, drill hole 2 entry",
       "name_ja": "圧迫除去の孔 2 の入口",
       "position": [
-        141.9,
-        -39.92,
-        4.11
+        141.95,
+        -39.99,
+        4.04
       ],
       "method": "auto"
     },
@@ -15545,9 +15545,9 @@
       "name_en": "Core decompression, drill hole 2 end",
       "name_ja": "圧迫除去の孔 2 の先",
       "position": [
-        84.73,
-        16.58,
-        9.3
+        83.14,
+        17.1,
+        7.19
       ],
       "method": "auto"
     },
@@ -15557,9 +15557,9 @@
       "name_en": "Core decompression, drill hole 3 entry",
       "name_ja": "圧迫除去の孔 3 の入口",
       "position": [
-        146.41,
-        -37.37,
-        -0.28
+        141.5,
+        -44.3,
+        -0.12
       ],
       "method": "auto"
     },
@@ -15569,9 +15569,9 @@
       "name_en": "Core decompression, drill hole 3 end",
       "name_ja": "圧迫除去の孔 3 の先",
       "position": [
-        89.43,
-        18.85,
-        4.46
+        84.54,
+        18.31,
+        -2.22
       ],
       "method": "auto"
     },
