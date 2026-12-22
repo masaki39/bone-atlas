@@ -489,6 +489,8 @@ export class Implants {
       case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
+      case "radialHeadScrew":
+      case "radialHeadProsthesis":
       case "coreDecompression":
       case "labrum":
       case "labrumAnchors":
@@ -754,6 +756,10 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "malletJointWire":
         return this.addFingerWire(ctx, spec.side, "mallet_joint", 0.45);
+      case "radialHeadScrew":
+        return this.addHeadlessScrew(ctx, `radius_${spec.side}`, `radial_head_screw${spec.index}`, spec.side, spec.diameter ?? 2);
+      case "radialHeadProsthesis":
+        return this.addRadialHead(ctx, spec.side);
       case "coreDecompression":
         return this.addCoreDecompression(ctx, spec.side);
       case "labrum":
@@ -1389,6 +1395,22 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+  }
+
+  /** 人工橈骨頭。頭の大きさと高さは、もとの橈骨頭に合わせる (軸の長さと太さは推定) */
+  private addRadialHead(ctx: SceneContext, side: Side): void {
+    const axes = limbAxes(ctx.atlas, `radialHead_${side}`);
+    if (!axes) return;
+    // 下から上へ (半径, 高さ): 軸、つば、頭、浅くくぼんだ関節面
+    const profile = [[0, -30], [2.4, -29], [3, -12], [3.4, -9], [8.8, -9], [10, -7.8], [10.6, -4], [10.6, 4], [9.9, 5.8], [8.6, 6.3], [5, 5], [0, 4.2]].map(([r, h]) => new THREE.Vector2(r, h));
+    const mesh = new THREE.Mesh(toCreasedNormals(new THREE.LatheGeometry(profile, 64), Math.PI / 5), this.materials.ti);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v3(axes.up));
+    mesh.position.copy(v3(axes.origin));
+    const g = new THREE.Group();
+    g.name = `radial-head-prosthesis-${side}`;
+    g.userData.axis = v3(axes.up);
+    g.add(mesh);
+    this.attach(ctx, `radius_${side}`, ctx.local(`radial_neck_axis_${side}`), g);
   }
 
   /** 大腿骨の外側から骨頭の壊死部へあけた 3 本の孔 (直径 4 mm) */

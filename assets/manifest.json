@@ -8020,6 +8020,78 @@
       "method": "auto"
     },
     {
+      "id": "radial_head_center_R",
+      "bone": "radius_R",
+      "name_en": "Center of the radial head",
+      "name_ja": "橈骨頭の中心",
+      "position": [
+        -230.8,
+        216.77,
+        -7.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_neck_axis_R",
+      "bone": "radius_R",
+      "name_en": "Axis of the radial neck (distal point)",
+      "name_ja": "橈骨頸部の軸 (遠位の点)",
+      "position": [
+        -233.39,
+        190.77,
+        2.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw1_entry_R",
+      "bone": "radius_R",
+      "name_en": "Radial head screw 1 entry",
+      "name_ja": "橈骨頭のスクリュー 1 の入口",
+      "position": [
+        -238.99,
+        219.13,
+        -1.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw1_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radial head screw 1 tip",
+      "name_ja": "橈骨頭のスクリュー 1 の先",
+      "position": [
+        -229.7,
+        213.71,
+        -14.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw2_entry_R",
+      "bone": "radius_R",
+      "name_en": "Radial head screw 2 entry",
+      "name_ja": "橈骨頭のスクリュー 2 の入口",
+      "position": [
+        -233.65,
+        218.87,
+        1.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw2_tip_R",
+      "bone": "radius_R",
+      "name_en": "Radial head screw 2 tip",
+      "name_ja": "橈骨頭のスクリュー 2 の先",
+      "position": [
+        -224.46,
+        213.51,
+        -10.3
+      ],
+      "method": "auto"
+    },
+    {
       "id": "elbow_ucl_upper1_R",
       "bone": "humerus_R",
       "name_en": "Ulnar collateral ligament of the elbow, anterior border 1",
@@ -22037,6 +22109,78 @@
         82.31,
         -437.15,
         38.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_center_L",
+      "bone": "radius_L",
+      "name_en": "Center of the radial head",
+      "name_ja": "橈骨頭の中心",
+      "position": [
+        230.67,
+        216.73,
+        -7.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_neck_axis_L",
+      "bone": "radius_L",
+      "name_en": "Axis of the radial neck (distal point)",
+      "name_ja": "橈骨頸部の軸 (遠位の点)",
+      "position": [
+        232.41,
+        190.73,
+        2.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw1_entry_L",
+      "bone": "radius_L",
+      "name_en": "Radial head screw 1 entry",
+      "name_ja": "橈骨頭のスクリュー 1 の入口",
+      "position": [
+        233.55,
+        219.7,
+        1.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw1_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radial head screw 1 tip",
+      "name_ja": "橈骨頭のスクリュー 1 の先",
+      "position": [
+        224.01,
+        214.54,
+        -10.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw2_entry_L",
+      "bone": "radius_L",
+      "name_en": "Radial head screw 2 entry",
+      "name_ja": "橈骨頭のスクリュー 2 の入口",
+      "position": [
+        238.69,
+        217.72,
+        -1.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_head_screw2_tip_L",
+      "bone": "radius_L",
+      "name_en": "Radial head screw 2 tip",
+      "name_ja": "橈骨頭のスクリュー 2 の先",
+      "position": [
+        229.71,
+        212.86,
+        -13.45
       ],
       "method": "auto"
     },

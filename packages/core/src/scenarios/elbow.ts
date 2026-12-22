@@ -1,4 +1,4 @@
-import { distalHumerusFracture, HAND_BONES, medialElbowOpening, olecranonFracture } from "../fracture";
+import { comminutedRadialHead, distalHumerusFracture, HAND_BONES, medialElbowOpening, olecranonFracture, radialHeadFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -28,6 +28,12 @@ const bicepsTorn: SceneSpec = { ...BICEPS, jointLigaments: [{ kind: "distalBicep
 /** 縫着術は、橈骨を貫く孔とボタンが横から見える向きで、近くから見る */
 const BICEPS_REPAIR: SceneSpec = { ...BICEPS, heading: 30 };
 const BICEPS_REPAIR_FOCUS = ["biceps5_L", "biceps_tunnel_tip_L", "radial_shaft_prox_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
+
+const RADIAL_FOCUS = ["radial_head_center_L", "radial_neck_axis_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L"];
+/** 橈骨頭骨折 (左)。前外側の骨片の割れ目を横から見る向き */
+const RADIAL: SceneSpec = { soft: none, heading: 112 };
+const radialBroken: SceneSpec = { ...RADIAL, fractures: [radialHeadFracture("L", { drop: 3 })] };
+const radialShattered: SceneSpec = { ...RADIAL, fractures: [comminutedRadialHead("L")] };
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -155,6 +161,130 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The olecranon is drawn with a flat cut (a V-shaped cut is common in practice). The triceps and the ulnar nerve are not drawn", "The shape and length of the plates, and the number and position of the screws (3.5 mm), are chosen to fit this model"],
+    },
+  },
+  {
+    id: "radial-head-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "橈骨頭骨折 (左、Mason II 型)",
+    name_en: "Radial head fracture (left, Mason type II)",
+    summary: "手をついて転び、橈骨頭が上腕骨にぶつかって前外側が割れる。骨片が落ち込み、関節面に段ができる。左肘を外側から見た図 (左が前)。",
+    points: [
+      "成人の肘の骨折の約 1/3 を占め、いちばん多い",
+      "ずれで分ける (Mason 分類): I 型はほとんどずれない、II 型は 2 mm 以上ずれて関節面の 30% 以上を含む、III 型は粉々、IV 型は肘の脱臼を伴う",
+      "前腕を回して、途中で引っかかって止まらないかを調べる。痛みで分からないときは、関節にたまった血を抜くと痛みが減る",
+      "手首も診る。骨間膜と遠位橈尺関節が同時に傷つくと (Essex-Lopresti 損傷)、橈骨が近位へずれていく",
+      "I 型は早くから動かす。引っかかりのない II 型は、手術をしてもしなくても成績に大きな差がないという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: RADIAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: RADIAL,
+    after: radialBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置 (前外側、関節面の約 4 割) と、落ち込む量 (3 mm)・傾き", "軟骨・靱帯・骨間膜は描いていない"],
+    en: {
+      name: "Radial head fracture (left, Mason type II)",
+      summary: "In a fall on the hand the radial head strikes the humerus and its front outer part breaks. The fragment sinks and leaves a step in the joint surface. The left elbow is seen from the outer side (front on the left).",
+      points: [
+        "It makes up about a third of adult elbow fractures and is the most common of them",
+        "The Mason classification: type I is barely displaced, type II is displaced 2 mm or more and involves at least 30% of the joint surface, type III is comminuted, and type IV comes with elbow dislocation",
+        "The forearm is rotated to check for a mechanical block. If pain prevents this, drawing off the blood in the joint relieves it",
+        "The wrist is examined too. If the interosseous membrane and distal radioulnar joint are injured as well (Essex-Lopresti injury), the radius migrates proximally",
+        "Type I is moved early. For type II without a block, reports find no large difference in outcome with or without surgery",
+      ],
+      beforeLabel: "Before injury",
+      afterLabel: "Fracture",
+      assumptions: ["The fracture line (front outer part, about 40% of the joint surface), and the depth (3 mm) and tilt of the fragment", "Cartilage, ligaments and the interosseous membrane are not drawn"],
+    },
+  },
+  {
+    id: "radial-head-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "橈骨頭骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a radial head fracture (left)",
+    summary: "落ち込んだ骨片を持ち上げて関節面をそろえ、頭を骨に埋めた細いスクリュー 2 本で留める。左肘を外側から見た図 (左が前)。",
+    points: [
+      "骨片が 3 つまでで、きちんと戻して早くから動かせるときに向く。4 つ以上に割れていると成績が悪く、合併症も多い",
+      "橈骨頭は前腕を回すと尺骨の上を滑る。スクリューの頭が出ていると当たるので、関節面の下に埋める",
+      "プレートを当てるなら、尺骨と触れない外側の約 110° の範囲 (safe zone) に置く",
+      "すぐ遠位を後骨間神経が通る (腕橈関節から 40〜48 mm)。前腕を回内すると神経が離れる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: RADIAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: radialBroken,
+    after: { ...RADIAL, fractures: [radialHeadFracture("L")], ghost: ["radius_L"], implants: [{ kind: "radialHeadScrew", side: "L", index: 1 }, { kind: "radialHeadScrew", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["骨片を持ち上げ、関節面をそろえる", "頭を埋めたスクリュー 2 本で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "スクリューの太さ (2 mm)・本数・位置・向き"],
+    en: {
+      name: "Screw fixation of a radial head fracture (left)",
+      summary: "The sunken fragment is lifted to level the joint surface and held with two thin screws whose heads are buried in the bone. The left elbow is seen from the outer side (front on the left).",
+      points: [
+        "It suits fractures with up to three fragments that can be reduced well and moved early. With more than three fragments results are poorer and complications more frequent",
+        "The radial head glides on the ulna as the forearm rotates. A proud screw head would rub, so it is buried below the surface",
+        "A plate goes on the outer arc of about 110° that does not touch the ulna (the safe zone)",
+        "The posterior interosseous nerve runs just distally (40–48 mm from the radiocapitellar joint). Pronating the forearm moves it away",
+      ],
+      steps: ["Lift the fragment and level the joint surface", "Fix it with two buried screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement of the fragment", "The thickness (2 mm), number, position and direction of the screws"],
+    },
+  },
+  {
+    id: "radial-head-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "elbow",
+    name_ja: "人工橈骨頭置換術 (左)",
+    name_en: "Radial head arthroplasty (left)",
+    summary: "粉々に割れて戻せない橈骨頭 (Mason III 型) を取り除き、同じ大きさの金属の橈骨頭に置き換える。左肘を外側から見た図 (左が前)。",
+    points: [
+      "橈骨頭は、肘が外反するのと、前腕の骨が近位へずれるのを支える。靱帯や骨間膜も傷ついているときに、取り除くだけにすると不安定になる",
+      "いちばん多い失敗は、頭が高すぎること (overstuffing)。2.5 mm の違いでも肘の動きに影響し、上腕骨の軟骨がすり減る",
+      "取り出した骨片を組み合わせて大きさを決める。頭の上の縁は、尺骨の橈骨切痕の近位の縁にそろえる",
+      "III 型・IV 型をまとめた報告では、骨接合より機能がよく合併症が少ない傾向。ただし若くて割れ方が単純なら骨接合も選べる",
+      "長い目では、軸のゆるみ・骨の吸収・異所性骨化に注意する",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: RADIAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: radialShattered,
+    after: { ...RADIAL, showResected: false, ghost: ["radius_L"], fractures: [comminutedRadialHead("L", { resected: true })], implants: [{ kind: "radialHeadProsthesis", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["骨片を取り出し、頸部を平らに切る", "軸を頸部の中へ入れ、金属の橈骨頭を置く"],
+    beforeLabel: "粉砕骨折",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "骨片の割れ方とずれ、頸部を切る高さ", "人工橈骨頭の形と、軸の太さ・長さ。頭の大きさはこのモデルの橈骨頭に合わせた", "側副靱帯・輪状靱帯・骨間膜は描いていない (切れていれば一緒に修復する)"],
+    en: {
+      name: "Radial head arthroplasty (left)",
+      summary: "A radial head shattered beyond repair (Mason type III) is removed and replaced with a metal head of the same size. The left elbow is seen from the outer side (front on the left).",
+      points: [
+        "The radial head resists valgus at the elbow and proximal migration of the radius. If ligaments or the interosseous membrane are injured too, removing it alone leaves the arm unstable",
+        "The most common error is a head that sits too high (overstuffing). As little as 2.5 mm alters elbow mechanics and wears the cartilage of the humerus",
+        "The size is taken from the reassembled fragments. The top edge of the head is set level with the proximal edge of the radial notch of the ulna",
+        "Pooled reports on types III and IV tend to favor replacement over fixation in function and complications, while fixation remains an option in younger people with simpler fractures",
+        "In the long term, watch for stem loosening, bone resorption and heterotopic ossification",
+      ],
+      steps: ["Remove the fragments and cut the neck flat", "Insert the stem into the neck and seat the metal head"],
+      beforeLabel: "Comminuted fracture",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "The fragment pattern and displacement, and the level of the neck cut", "The shape of the implant and the width and length of its stem. The head is sized to this model", "The collateral and annular ligaments and the interosseous membrane are not drawn (torn ones are repaired at the same time)"],
     },
   },
   {
