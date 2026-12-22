@@ -1,4 +1,4 @@
-import { pelvicRingInjury } from "../fracture";
+import { pelvicRingInjury, posteriorWallFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,12 @@ const FOCUS = ["iliac_crest_top_L", "iliac_crest_top_R", "ischial_tuberosity_L",
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const MOVE = { up: 15, back: 6, open: 9 };
 const unstable: SceneSpec = { fractures: pelvicRingInjury("L", MOVE), soft: none };
+
+/** 股関節を後ろ外側から見る */
+const HIP_GROUPS = ["pelvis", "femur"];
+const HIP_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "lesser_trochanter_L"];
+const WALL: SceneSpec = { soft: none, heading: -45 };
+const wallBroken: SceneSpec = { ...WALL, fractures: posteriorWallFracture("L", { displaced: 12, dislocated: 1 }) };
 
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
@@ -84,6 +90,85 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement of the hemipelvis", "The screw (7.3 mm wide, about 76 mm long) follows the path with the most room inside this model's bone, found by calculation. The plate shape and the number, direction and length of its screws are also fitted to this model", "The order and method of fixation depend on the case. With marked vertical instability, more screws or lumbopelvic fixation are added"],
+    },
+  },
+  {
+    id: "acetabular-posterior-wall-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "寛骨臼後壁骨折と股関節後方脱臼 (左)",
+    name_en: "Posterior wall fracture of the acetabulum with hip dislocation (left)",
+    summary: "曲げた膝を前から強く打つと、大腿骨頭が後ろへ押し出され、寛骨臼の後ろの縁を割って後上方へ脱臼する。股関節は屈曲・内転・内旋した形になる。",
+    points: [
+      "後壁骨折は寛骨臼骨折で最も多く、全体のほぼ 3 分の 1 を占める",
+      "骨頭のすぐ後ろを坐骨神経が通る。寛骨臼骨折での麻痺は約 16%、後方脱臼を伴うと約 40% に増えるとする報告がある",
+      "脱臼はできるだけ早く整復し、整復後の CT で関節内の骨片と、関節面が骨にめり込んだ部分 (marginal impaction) を確かめる",
+    ],
+    groups: HIP_GROUPS,
+    focus: HIP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: WALL,
+    after: wallBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折・脱臼",
+    assumptions: ["後壁の骨片の大きさ (縁から約 14 mm の深さ) とずれ (約 16 mm)、骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°) は図示のために決めた値", "坐骨神経・関節唇・関節包・軟骨は描いていない"],
+    en: {
+      name: "Posterior wall fracture of the acetabulum with hip dislocation (left)",
+      summary: "A blow to the front of a bent knee drives the femoral head backwards. It breaks off the posterior rim of the acetabulum and dislocates up and back, leaving the hip flexed, adducted and internally rotated.",
+      points: [
+        "This is the most common acetabular fracture, close to a third of them all",
+        "The sciatic nerve runs just behind the femoral head. Palsy is reported in about 16% of acetabular fractures, rising to about 40% with posterior dislocation",
+        "Reduce the dislocation as early as possible, then use CT to look for fragments in the joint and for cartilage pressed into the bone (marginal impaction)",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured and dislocated",
+      assumptions: ["The size of the wall fragment (about 14 mm deep from the rim), its displacement (about 16 mm), the position of the head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation) are chosen for illustration", "The sciatic nerve, labrum, capsule and cartilage are not drawn"],
+    },
+  },
+  {
+    id: "acetabular-posterior-wall-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "寛骨臼後壁骨折のプレート固定 (左)",
+    name_en: "Plating of a posterior wall fracture of the acetabulum (left)",
+    summary: "骨頭を寛骨臼に戻し、後ろから入って (Kocher-Langenbeck 進入法) 後壁の骨片をもとの位置に合わせる。骨片をスクリューで留め、坐骨から腸骨へ渡したプレートで外から押さえる。",
+    points: [
+      "めり込んだ関節面は骨頭を型にして持ち上げ、裏に骨を詰める",
+      "プレートはわずかに曲げ足りない形にし、締めたときに骨片を押さえるようにする。スクリューは関節の中へ出さない",
+      "2 mm を超えるずれを残すと、関節症になりやすい。外傷後の関節症は 20〜50% と報告されている",
+      "坐骨神経は手術でも傷つくことがある (2〜6%)",
+    ],
+    groups: HIP_GROUPS,
+    focus: HIP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: wallBroken,
+    after: { ...WALL, ghost: ["femur_L"], fractures: posteriorWallFracture("L"), implants: [{ kind: "posteriorWallLag", side: "L" }, { kind: "posteriorWallPlate", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, implants: [], fractures: posteriorWallFracture("L", { displaced: 12 }) },
+      { ...after, implants: [] },
+      { ...after, implants: [{ kind: "posteriorWallLag", side: "L" }] },
+    ],
+    stepLabels: ["脱臼した骨頭を寛骨臼に戻す", "後壁の骨片をもとの位置に合わせる", "骨片をスクリューで留める", "坐骨から腸骨へプレートを渡して押さえる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の大きさとずれ、脱臼の位置", "プレートの形と、スクリューの本数・位置・向き・長さは、このモデルの骨に合わせ、関節から離れるように決めた値", "骨頭の整復は、ふつう手術より前に行う。続きの動きとして見せている"],
+    en: {
+      name: "Plating of a posterior wall fracture of the acetabulum (left)",
+      summary: "The femoral head is returned to the socket. Through a posterior (Kocher-Langenbeck) approach the wall fragment is put back in place, held with screws, and pressed from outside by a plate running from the ischium to the ilium.",
+      points: [
+        "Joint surface pressed into the bone is lifted, using the femoral head as a mould, and supported with bone graft",
+        "The plate is slightly undercontoured so that it presses on the fragment as it is tightened. Screws must stay out of the joint",
+        "More than 2 mm of remaining displacement is linked to arthritis. Post-traumatic arthritis is reported in 20–50%",
+        "The sciatic nerve can also be injured by the surgery (2–6%)",
+      ],
+      steps: ["Return the dislocated head to the socket", "Put the wall fragment back in place", "Hold the fragment with screws", "Buttress it with a plate from the ischium to the ilium"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment and the position of the dislocated head", "The shape of the plate and the number, position, direction and length of the screws are fitted to this model so that they stay clear of the joint", "The head is normally reduced before the operation. It is shown here as one continuous sequence"],
     },
   },
 ];

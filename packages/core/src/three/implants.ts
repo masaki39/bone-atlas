@@ -21,14 +21,14 @@ const v3 = (p: Vec3) => new THREE.Vector3(...p);
  * プレートの帯: 断面 (幅は halfWidth の 2 倍、厚さ 1.8 mm) を line に沿って掃く。両端は丸める。
  * across: 幅の向きを変える (既定は線と out に直角)
  */
-function ribbon(line: THREE.Vector3[], out: THREE.Vector3, halfWidth: (p: THREE.Vector3) => number, across?: (p: THREE.Vector3, wide: THREE.Vector3) => THREE.Vector3): THREE.BufferGeometry {
+function ribbon(line: THREE.Vector3[], out: THREE.Vector3 | ((p: THREE.Vector3) => THREE.Vector3), halfWidth: (p: THREE.Vector3) => number, across?: (p: THREE.Vector3, wide: THREE.Vector3) => THREE.Vector3): THREE.BufferGeometry {
   const last = line.length - 1;
   const round = 4.5;
   const pos: number[] = [];
   const index: number[] = [];
   line.forEach((p, i) => {
     const along = line[Math.min(last, i + 1)].clone().sub(line[Math.max(0, i - 1)]).normalize();
-    let wide = new THREE.Vector3().crossVectors(along, out).normalize();
+    let wide = new THREE.Vector3().crossVectors(along, typeof out === "function" ? out(p) : out).normalize();
     if (across) wide = across(p, wide);
     const normal = new THREE.Vector3().crossVectors(wide, along).normalize();
     const end = Math.min(i, last - i) * p.distanceTo(line[i ? i - 1 : 1]);
@@ -277,6 +277,8 @@ export class Implants {
       case "claviclePlate":
       case "iliosacralScrew":
       case "symphysealPlate":
+      case "posteriorWallPlate":
+      case "posteriorWallLag":
       case "glenoidBaseplate":
       case "glenosphere":
       case "reverseStem":
@@ -422,6 +424,10 @@ export class Implants {
         return this.addTibialPlate(ctx, spec.side);
       case "iliosacralScrew":
         return this.addIliosacralScrew(ctx, spec.side, spec.diameter ?? 7.3);
+      case "posteriorWallPlate":
+        return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "wall_plate", side: spec.side, points: 8, screws: [1, 3, 7, 8], ends: [5, 5], radius: 1.75, name: "posterior-wall-plate", lift: 0.8 }, () => ({ half: 5 }));
+      case "posteriorWallLag":
+        return this.addPegs(ctx, `hip_${spec.side}`, "wall_lag", spec.side, 2, 1.75, "posterior-wall-lag");
       case "symphysealPlate":
         return this.addContouredPlate(ctx, { bone: "hip_L", prefix: "symphysis_plate", points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.75, name: "symphyseal-plate", lift: 0.8 }, () => ({ half: 5 }));
       case "siImplant":
@@ -800,7 +806,13 @@ export class Implants {
     const p = all.slice(0, o.points).map(at);
     const n = p.length - 1;
     const out = p[o.screws[0] - 1].clone().sub(at(id(o.screws[0], "_tip"))).normalize();
-    if (o.lift) for (const q of p) q.addScaledVector(out, o.lift);
+    // 骨の面の向きがランドマークにあれば (meta の nx・ny・nz)、プレートをその向きに合わせてねじる
+    const normals = p.map((_, i) => {
+      const m = ctx.atlas.landmark(id(i + 1)).meta;
+      return m?.nx === undefined ? out.clone() : new THREE.Vector3(m.nx, m.ny, m.nz).normalize();
+    });
+    p.forEach((q, i) => q.addScaledVector(normals[i], o.lift ?? 0));
+    const facing = (q: THREE.Vector3) => p.reduce((sum, r, i) => sum.addScaledVector(normals[i], 1 / (q.distanceToSquared(r) + 1)), new THREE.Vector3()).normalize();
     const beyond = (a: THREE.Vector3, b: THREE.Vector3, d: number) => a.clone().add(a.clone().sub(b).setLength(d));
     const line = new THREE.CatmullRomCurve3([beyond(p[0], p[1], o.ends[0]), ...p, beyond(p[n], p[n - 1], o.ends[1])]).getSpacedPoints(56);
     const g = new THREE.Group();
@@ -810,11 +822,11 @@ export class Implants {
       const { across, twist = 0 } = shape(q, p);
       return across ? wide.lerp(across.clone().multiplyScalar(Math.sign(across.dot(wide))), twist).normalize() : wide;
     };
-    g.add(new THREE.Mesh(ribbon(line, out, (q) => shape(q, p).half, turn), this.materials.plate));
+    g.add(new THREE.Mesh(ribbon(line, facing, (q) => shape(q, p).half, turn), this.materials.plate));
     for (const i of o.screws) {
-      const h = p[i - 1];
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), at(id(i, "_tip")), o.radius, this.materials.ti));
-      g.add(cylinderBetween(h.clone().addScaledVector(out, 1.5), h.clone().addScaledVector(out, 2.8), o.radius * 1.7, this.materials.ti));
+      const [h, up] = [p[i - 1], normals[i - 1]];
+      g.add(cylinderBetween(h.clone().addScaledVector(up, 1.5), at(id(i, "_tip")), o.radius, this.materials.ti));
+      g.add(cylinderBetween(h.clone().addScaledVector(up, 1.5), h.clone().addScaledVector(up, 2.8), o.radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, o.bone, ctx.local(id(o.screws[0])), g);
   }

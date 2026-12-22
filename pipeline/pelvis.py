@@ -49,3 +49,74 @@ def add_pelvis(lm, meshes: dict[str, trimesh.Trimesh]) -> None:
             lm.add(f"symphysis_plate{n}_tip", f"hip_{side}", f"Symphyseal plate, screw {n} tip", f"恥骨結合プレートのスクリュー {n} の先端", end)
     a, b = lm.get("symphysis_plate3"), lm.get("symphysis_plate5")
     lm.add("symphysis_plate4", "hip_R", "Symphyseal plate, over the symphysis", "恥骨結合プレートの中央", (a + b) / 2)
+
+
+# ---------------------------------------------------------------- 寛骨臼の後壁
+
+# 寛骨臼の開く向き (外側・上・前) と、それに直角な後ろ・上の向き。packages/core/src/fracture.ts の WALL_* と同じ
+OPENING = np.array([0.720, -0.620, 0.312])
+BEHIND = np.array([0.236, -0.203, -0.950])
+ABOVE = np.array([0.652, 0.758, 0.0])
+# 後壁のプレートの点: 後ろから上への角度 (度) と、開く向きの深さ (mm)。坐骨から後壁を越えて腸骨へ (推定)
+WALL_PLATE = ((-48.0, -11.0), (-39.0, -12.5), (-30.0, -14.0), (-17.0, -15.0), (10.0, -15.0), (36.0, -17.0), (56.0, -22.0), (70.0, -30.0))
+WALL_SCREWS = (1, 3, 7, 8)
+# 骨片を留めるラグスクリューの角度 (度) と深さ (mm)
+WALL_LAGS = ((0.0, -11.5), (28.0, -11.5))
+# 骨頭と軟骨に触れないように、軸が離れていなければならない骨頭中心からの距離 (mm)
+JOINT = 27.5
+
+
+def add_posterior_wall(lm, hip: trimesh.Trimesh, side: str) -> None:
+    k = 1.0 if side == "L" else -1.0
+    flip = np.array([k, 1, 1])
+    c = np.asarray(lm.get(f"femoral_head_center_{side}"))
+    b = f"hip_{side}"
+    o, r, s = OPENING * flip, BEHIND * flip, ABOVE * flip
+
+    def surface(deg: float, depth: float) -> tuple[np.ndarray, np.ndarray]:
+        t = np.radians(deg)
+        d = np.cos(t) * r + np.sin(t) * s
+        # 関節面から外へ出て、はじめの外側の面 (その先の別の部分は拾わない)
+        at = np.sort((hip.ray.intersects_location([c + o * depth], [d])[0] - c - o * depth) @ d)
+        at = at[at > 21]
+        return c + o * depth + d * at[0 if len(at) % 2 else 1], d
+
+    def drill(p: np.ndarray, aims: list[np.ndarray], most: float, thin: float = 4.0) -> np.ndarray:
+        """p から骨の中を、表面と関節から離れたまま、いちばん長く進める先端 (同じ長さなら aims の前のもの)。thin: 表面に近くてよい、はじめの長さ"""
+        best, tip = -1.0, p
+        for d in aims:
+            d = d / np.linalg.norm(d)
+            q = p + d * np.arange(4.0, most + 0.5, 1.0)[:, None]
+            near = trimesh.proximity.signed_distance(hip, q) < np.where(np.arange(len(q)) + 4 < thin, 0.3, 2.0)
+            near |= np.linalg.norm(q - c, axis=1) < JOINT
+            n = int(np.argmax(near)) if near.any() else len(q)
+            if n > best:
+                best, tip = n, q[max(n - 1, 0)]
+        return tip
+
+    cloud, face = trimesh.sample.sample_surface(hip, 60000, seed=0)
+    facing = hip.face_normals[face]
+
+    def seat(p: np.ndarray, d: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """幅 10 mm のプレートが骨に埋もれないように置く位置と、その面の向き"""
+        near = (np.linalg.norm(cloud - p, axis=1) < 8) & (facing @ d > 0.2)
+        n = facing[near].mean(axis=0)
+        n /= np.linalg.norm(n)
+        q = cloud[near] - p
+        flat = np.linalg.norm(q - np.outer(q @ n, n), axis=1) < 6
+        return p + n * max(0.0, float((q[flat] @ n).max())), n
+
+    grid = sorted(((x, y) for x in np.arange(-0.9, 0.91, 0.3) for y in np.arange(-0.9, 0.91, 0.3)), key=lambda q: np.hypot(*q))
+    for i, (deg, depth) in enumerate(WALL_PLATE, 1):
+        p, d = surface(deg, depth)
+        p, n = seat(p, d)
+        lm.add(f"wall_plate{i}_{side}", b, f"Posterior wall plate, point {i}", f"後壁プレートの位置 {i}", p, nx=n[0], ny=n[1], nz=n[2])
+        if i in WALL_SCREWS:
+            u, w = o, np.cross(n, o)
+            lm.add(f"wall_plate{i}_tip_{side}", b, f"Posterior wall plate, screw {i} tip", f"後壁プレートのスクリュー {i} の先端", drill(p, [-n + u * x + w * y for x, y in grid], 38))
+    for i, (deg, depth) in enumerate(WALL_LAGS, 1):
+        p, d = surface(deg, depth)
+        w = np.cross(d, o)
+        aims = [-o + d * x + w * y for x in np.arange(-0.6, 0.31, 0.1) for y in np.arange(-0.4, 0.41, 0.1)]
+        lm.add(f"wall_lag{i}_{side}", b, f"Posterior wall lag screw {i}, entry", f"後壁のラグスクリュー {i} の刺入点", p)
+        lm.add(f"wall_lag{i}_tip_{side}", b, f"Posterior wall lag screw {i}, tip", f"後壁のラグスクリュー {i} の先端", drill(p, aims, 38, 14))

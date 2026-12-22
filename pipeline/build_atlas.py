@@ -283,6 +283,8 @@ def main() -> None:
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
     pelvis.add_pelvis(lm, meshes)
+    for s in ("R", "L"):
+        pelvis.add_posterior_wall(lm, meshes[f"hip_{s}"], s)
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
     lm.translate(origin)

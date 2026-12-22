@@ -6946,6 +6946,470 @@
       "method": "auto"
     },
     {
+      "id": "wall_plate1_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 1",
+      "name_ja": "後壁プレートの位置 1",
+      "position": [
+        -56.94,
+        -41.43,
+        -47.44
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.27,
+        "ny": -0.17,
+        "nz": -0.95
+      }
+    },
+    {
+      "id": "wall_plate1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, screw 1 tip",
+      "name_ja": "後壁プレートのスクリュー 1 の先端",
+      "position": [
+        -72.46,
+        -16.16,
+        -23.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate2_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 2",
+      "name_ja": "後壁プレートの位置 2",
+      "position": [
+        -64.3,
+        -31.73,
+        -50.15
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.09,
+        "ny": -0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "wall_plate3_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 3",
+      "name_ja": "後壁プレートの位置 3",
+      "position": [
+        -70.96,
+        -20.81,
+        -48.47
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.34,
+        "ny": 0.21,
+        "nz": -0.92
+      }
+    },
+    {
+      "id": "wall_plate3_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, screw 3 tip",
+      "name_ja": "後壁プレートのスクリュー 3 の先端",
+      "position": [
+        -56.06,
+        -13.29,
+        -14.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate4_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 4",
+      "name_ja": "後壁プレートの位置 4",
+      "position": [
+        -79.4,
+        -2.88,
+        -34.7
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.55,
+        "ny": 0.11,
+        "nz": -0.83
+      }
+    },
+    {
+      "id": "wall_plate5_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 5",
+      "name_ja": "後壁プレートの位置 5",
+      "position": [
+        -86.24,
+        7.52,
+        -30.56
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.34,
+        "ny": -0.05,
+        "nz": -0.94
+      }
+    },
+    {
+      "id": "wall_plate6_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 6",
+      "name_ja": "後壁プレートの位置 6",
+      "position": [
+        -91.92,
+        18.81,
+        -27.62
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.57,
+        "ny": 0.11,
+        "nz": -0.81
+      }
+    },
+    {
+      "id": "wall_plate7_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 7",
+      "name_ja": "後壁プレートの位置 7",
+      "position": [
+        -92.97,
+        30.04,
+        -23.76
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.64,
+        "ny": 0.34,
+        "nz": -0.69
+      }
+    },
+    {
+      "id": "wall_plate7_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, screw 7 tip",
+      "name_ja": "後壁プレートのスクリュー 7 の先端",
+      "position": [
+        -73.29,
+        25.39,
+        8.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate8_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, point 8",
+      "name_ja": "後壁プレートの位置 8",
+      "position": [
+        -89.31,
+        40.4,
+        -20.56
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.59,
+        "ny": 0.48,
+        "nz": -0.64
+      }
+    },
+    {
+      "id": "wall_plate8_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall plate, screw 8 tip",
+      "name_ja": "後壁プレートのスクリュー 8 の先端",
+      "position": [
+        -66.82,
+        21.97,
+        3.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag1_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall lag screw 1, entry",
+      "name_ja": "後壁のラグスクリュー 1 の刺入点",
+      "position": [
+        -85.75,
+        1.6,
+        -29.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall lag screw 1, tip",
+      "name_ja": "後壁のラグスクリュー 1 の先端",
+      "position": [
+        -62.26,
+        30.3,
+        -21.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag2_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall lag screw 2, entry",
+      "name_ja": "後壁のラグスクリュー 2 の刺入点",
+      "position": [
+        -93.47,
+        12.14,
+        -26.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag2_tip_R",
+      "bone": "hip_R",
+      "name_en": "Posterior wall lag screw 2, tip",
+      "name_ja": "後壁のラグスクリュー 2 の先端",
+      "position": [
+        -63.41,
+        33.57,
+        -17.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate1_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 1",
+      "name_ja": "後壁プレートの位置 1",
+      "position": [
+        56.92,
+        -41.57,
+        -47.6
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.29,
+        "ny": -0.14,
+        "nz": -0.95
+      }
+    },
+    {
+      "id": "wall_plate1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, screw 1 tip",
+      "name_ja": "後壁プレートのスクリュー 1 の先端",
+      "position": [
+        58.72,
+        -14.55,
+        -20.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate2_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 2",
+      "name_ja": "後壁プレートの位置 2",
+      "position": [
+        64.33,
+        -31.88,
+        -50.07
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.01,
+        "ny": -0.06,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "wall_plate3_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 3",
+      "name_ja": "後壁プレートの位置 3",
+      "position": [
+        71.25,
+        -20.28,
+        -48.01
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.35,
+        "ny": 0.21,
+        "nz": -0.91
+      }
+    },
+    {
+      "id": "wall_plate3_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, screw 3 tip",
+      "name_ja": "後壁プレートのスクリュー 3 の先端",
+      "position": [
+        55.92,
+        -12.81,
+        -14.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate4_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 4",
+      "name_ja": "後壁プレートの位置 4",
+      "position": [
+        79.48,
+        -3.05,
+        -34.78
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.53,
+        "ny": 0.07,
+        "nz": -0.84
+      }
+    },
+    {
+      "id": "wall_plate5_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 5",
+      "name_ja": "後壁プレートの位置 5",
+      "position": [
+        86.12,
+        7.33,
+        -30.34
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.34,
+        "ny": -0.03,
+        "nz": -0.94
+      }
+    },
+    {
+      "id": "wall_plate6_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 6",
+      "name_ja": "後壁プレートの位置 6",
+      "position": [
+        91.77,
+        18.51,
+        -27.52
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.54,
+        "ny": 0.11,
+        "nz": -0.83
+      }
+    },
+    {
+      "id": "wall_plate7_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 7",
+      "name_ja": "後壁プレートの位置 7",
+      "position": [
+        92.73,
+        29.64,
+        -23.64
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.65,
+        "ny": 0.31,
+        "nz": -0.69
+      }
+    },
+    {
+      "id": "wall_plate7_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, screw 7 tip",
+      "name_ja": "後壁プレートのスクリュー 7 の先端",
+      "position": [
+        61.75,
+        25.12,
+        -2.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_plate8_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, point 8",
+      "name_ja": "後壁プレートの位置 8",
+      "position": [
+        89.11,
+        40.04,
+        -20.4
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.58,
+        "ny": 0.48,
+        "nz": -0.66
+      }
+    },
+    {
+      "id": "wall_plate8_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall plate, screw 8 tip",
+      "name_ja": "後壁プレートのスクリュー 8 の先端",
+      "position": [
+        66.96,
+        21.95,
+        4.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag1_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall lag screw 1, entry",
+      "name_ja": "後壁のラグスクリュー 1 の刺入点",
+      "position": [
+        85.63,
+        1.48,
+        -29.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall lag screw 1, tip",
+      "name_ja": "後壁のラグスクリュー 1 の先端",
+      "position": [
+        67.11,
+        33.69,
+        -21.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag2_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall lag screw 2, entry",
+      "name_ja": "後壁のラグスクリュー 2 の刺入点",
+      "position": [
+        93.32,
+        11.88,
+        -26.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wall_lag2_tip_L",
+      "bone": "hip_L",
+      "name_en": "Posterior wall lag screw 2, tip",
+      "name_ja": "後壁のラグスクリュー 2 の先端",
+      "position": [
+        67.33,
+        37.16,
+        -15.28
+      ],
+      "method": "auto"
+    },
+    {
       "id": "C1_spinous",
       "bone": "C1",
       "name_en": "C1 spinous process tip",
