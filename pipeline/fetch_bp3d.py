@@ -23,7 +23,7 @@ def main() -> None:
         print(f"downloading {URL}")
         urllib.request.urlretrieve(URL, CACHE)
     RAW.mkdir(parents=True, exist_ok=True)
-    wanted = {f"{b.fj}.obj" for b in BONES} | {f"{fj}.obj" for s in STRUCTURES for fj in s.parts}
+    wanted = {f"{fj}.obj" for b in BONES for fj in b.fj.split()} | {f"{fj}.obj" for s in STRUCTURES for fj in s.parts}
     count = len(wanted)
     with zipfile.ZipFile(CACHE) as z:
         for name in z.namelist():

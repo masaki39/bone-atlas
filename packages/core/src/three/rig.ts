@@ -75,7 +75,7 @@ export class Rig {
   frameOf(bone: string): THREE.Object3D {
     if (this.inner.has(bone)) return this.inner.get(bone)!;
     const group = this.atlas.bones.get(bone)?.group;
-    return group === "femur" || group === "leg" ? this.root : this.pelvis;
+    return group === "femur" || group === "leg" || group === "foot" ? this.root : this.pelvis;
   }
 
   /** 骨切り線より上の部分を置くグループ。 */

@@ -1,6 +1,6 @@
 """膝・下腿 (脛骨・腓骨) のランドマーク。
 
-膝の中心は脛骨の関節面の左右端の中点、足関節の中心は内果と外果の外側面の中点とする (推定。距骨は入っていない)。
+膝の中心は脛骨の関節面の左右端の中点、足関節の中心は内果と外果の外側面の中点とする (推定)。
 """
 
 from __future__ import annotations
@@ -67,3 +67,36 @@ def add_leg(lm, tibia: trimesh.Trimesh, fibula: trimesh.Trimesh, side: str) -> N
             o[2] = entry[2] + (canal(-60)[2] - entry[2]) * (-y - 13) / 47
         add(f"tibial_lock{i}_entry", t, f"Tibial nail locking screw {i} entry", f"脛骨髄内釘の横止め {i} の刺入点", _exit(tibia, o, across))
         add(f"tibial_lock{i}_tip", t, f"Tibial nail locking screw {i} tip", f"脛骨髄内釘の横止め {i} の先端", _exit(tibia, o, -across))
+
+    _ankle_fixation(add, tibia, fibula, ankle, k, t, f)
+
+
+def _ankle_fixation(add, tibia: trimesh.Trimesh, fibula: trimesh.Trimesh, ankle: np.ndarray, k: float, t: str, f: str) -> None:
+    """足関節骨折の骨接合 (推定)。骨折の面は packages/core/src/fracture.ts の ankleFracture に合わせる。"""
+    down = np.array([0, 1.0, 0])
+    level = lambda y: _centroid(fibula, np.array([ankle[0] + k * 19, ankle[1] + y, ankle[2] - 12]), down)
+    # プレートは外果の外側 (やや後ろ) に沿わせる。1 が近位
+    out = np.array([k * 0.97, 0, -0.24])
+    out /= np.linalg.norm(out)
+    for i in range(1, 8):
+        o = level(58 - 13 * (i - 1))
+        add(f"fibular_plate{i}", f, f"Fibular plate, hole {i}", f"腓骨プレートの穴 {i}", _exit(fibula, o, out))
+        tip = _exit(fibula, o, -out)
+        if i > 5:  # 遠位は関節に出ないように手前で止める
+            tip = tip + out * 4
+        add(f"fibular_plate{i}_tip", f, f"Fibular plate, screw {i} tip", f"腓骨プレートのスクリュー {i} の先端", tip)
+    # ラグスクリュー: 骨折面に直角に、前上方から後下方へ
+    n = np.array([0, 0.643, 0.766])
+    o = level(5)
+    add("fibular_lag_entry", f, "Fibular lag screw entry", "腓骨ラグスクリューの刺入点", _exit(fibula, o, n))
+    add("fibular_lag_tip", f, "Fibular lag screw tip", "腓骨ラグスクリューの先端", _exit(fibula, o, -n))
+    # 内果: 先端から骨折面に直角に 2 本
+    n = np.array([k * 0.35, 0.937, 0])
+    n /= np.linalg.norm(n)
+    v = tibia.vertices
+    mm = v[np.argmin(v[:, 1])]
+    for i, z in ((1, -9.0), (2, 0.0)):
+        o = np.array([mm[0] - k * 2, ankle[1] - 5, mm[2] + z])
+        entry = _exit(tibia, o, -n)
+        add(f"medial_malleolar_screw{i}_entry", t, f"Medial malleolar screw {i} entry", f"内果スクリュー {i} の刺入点", entry)
+        add(f"medial_malleolar_screw{i}_tip", t, f"Medial malleolar screw {i} tip", f"内果スクリュー {i} の先端", entry + n * 40)

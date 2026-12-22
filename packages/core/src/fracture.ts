@@ -12,7 +12,7 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、脛骨・腓骨 (同じ座標系: 原点は膝の中心)。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、膝から下 (脛骨・腓骨・足の骨。どれも同じ座標系: 原点は膝の中心)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
@@ -22,7 +22,7 @@ export function limbAxes(atlas: Atlas, bone: string): Axes | null {
 
 function computeAxes(atlas: Atlas, bone: string): Axes | null {
   const [name, side] = bone.split("_");
-  if (name === "tibia" || name === "fibula") return legAxes(atlas, side as Side);
+  if (name === "tibia" || name === "fibula" || atlas.bones.get(bone)?.group === "foot") return legAxes(atlas, side as Side);
   if (name !== "femur" || !atlas.landmarks.has(`femoral_shaft_prox_${side}`)) return null;
   const p = (id: string) => atlas.landmark(`${id}_${side}`).position;
   const [head, neck, prox, dist] = [p("femoral_head_center"), p("femoral_neck_center"), p("femoral_shaft_prox"), p("femoral_shaft_dist")];
@@ -211,6 +211,29 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
   return [
     { bone: `tibia_${side}`, fragments: [{ planes: [TIBIAL_SHAFT] }, distal] },
     { bone: `fibula_${side}`, fragments: [{ planes: [FIBULAR_SHAFT] }, distal] },
+    ...movedFoot(side, distal),
+  ];
+}
+
+const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2, 3].map((i) => `cuneiform${i}`), ...[1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}`, `toe${i}`])];
+
+/** 足の骨を、下腿の骨片といっしょに動かす */
+const movedFoot = (side: Side, m: FragmentSpec): FractureSpec[] => FOOT_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [m] }));
+
+/** 外果: 天蓋の高さで、前下方から後上方へ向かう斜めの骨折 (Weber B)。内果: 天蓋の高さの横骨折 */
+const LATERAL_MALLEOLUS: CutPlane = { n: [0, 0.643, 0.766], k: -231.4 };
+const MEDIAL_MALLEOLUS: CutPlane = { n: [-0.35, -0.937, 0], k: 341 };
+
+/**
+ * 足関節の両果骨折。外果・内果の骨片は、距骨と足に付いて動く。
+ * external: 足の外旋、valgus: 外反 (度)、lateral・posterior: 外側・後方へのずれ、shortening: 外果の短縮 (mm)。
+ */
+export function ankleFracture(side: Side, m: { external?: number; valgus?: number; lateral?: number; posterior?: number; shortening?: number } = {}): FractureSpec[] {
+  const foot: FragmentSpec = { planes: [], pivot: [0, -358, -2], rotate: [0, m.external ?? 0, m.valgus ?? 0], shift: [m.lateral ?? 0, 0, -(m.posterior ?? 0)] };
+  return [
+    { bone: `tibia_${side}`, fragments: [{ ...foot, planes: [MEDIAL_MALLEOLUS] }, { planes: [] }] },
+    { bone: `fibula_${side}`, fragments: [{ planes: [LATERAL_MALLEOLUS] }, { ...foot, shift: [m.lateral ?? 0, m.shortening ?? 0, -(m.posterior ?? 0)] }] },
+    ...movedFoot(side, foot),
   ];
 }
 
