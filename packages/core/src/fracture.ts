@@ -12,7 +12,7 @@ import { add, cross, distance, dot, normalize, scale, sub } from "./vec";
 
 const cache = new WeakMap<Atlas, Map<string, Axes | null>>();
 
-/** 四肢の骨の局所座標系。ランドマークが足りなければ null。いまは大腿骨だけ。 */
+/** 四肢の骨の局所座標系。ランドマークが足りなければ null。大腿骨と、脛骨・腓骨 (同じ座標系: 原点は膝の中心)。 */
 export function limbAxes(atlas: Atlas, bone: string): Axes | null {
   let m = cache.get(atlas);
   if (!m) cache.set(atlas, (m = new Map()));
@@ -22,6 +22,7 @@ export function limbAxes(atlas: Atlas, bone: string): Axes | null {
 
 function computeAxes(atlas: Atlas, bone: string): Axes | null {
   const [name, side] = bone.split("_");
+  if (name === "tibia" || name === "fibula") return legAxes(atlas, side as Side);
   if (name !== "femur" || !atlas.landmarks.has(`femoral_shaft_prox_${side}`)) return null;
   const p = (id: string) => atlas.landmark(`${id}_${side}`).position;
   const [head, neck, prox, dist] = [p("femoral_head_center"), p("femoral_neck_center"), p("femoral_shaft_prox"), p("femoral_shaft_dist")];
@@ -33,6 +34,27 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
   const w = sub(head, prox);
   const origin = add(prox, scale(up, dot(w, up) - (dot(w, left) * dot(d, up)) / dot(d, left)));
   return { origin, left, up, ant };
+}
+
+function legAxes(atlas: Atlas, side: Side): Axes | null {
+  const ids = ["knee_center", "ankle_center", "tibial_plateau_medial", "tibial_plateau_lateral"].map((x) => `${x}_${side}`);
+  if (!ids.every((id) => atlas.landmarks.has(id))) return null;
+  const [knee, ankle, med, lat] = ids.map((id) => atlas.landmark(id).position);
+  const up = normalize(sub(knee, ankle));
+  const w = sub(lat, med);
+  const left = normalize(sub(w, scale(up, dot(w, up))));
+  return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
+}
+
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend`)。 */
+export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
+  const b = spec.bend;
+  if (!b?.angle) return p;
+  const [l, u, a] = toLocal(f, p);
+  const t = Math.max(0, Math.min(1, (b.from - u) / (b.from - b.to)));
+  const r = (b.angle * t * t * (3 - 2 * t) * Math.PI) / 180;
+  const mid = (b.from + b.to) / 2;
+  return fromLocal(f, [l * Math.cos(r) - (u - mid) * Math.sin(r), mid + l * Math.sin(r) + (u - mid) * Math.cos(r), a]);
 }
 
 const flip = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], -n[1], -n[2]], k: -k });
@@ -65,13 +87,14 @@ export function moveFragment(m: FragmentSpec, f: Axes, p: Vec3): Vec3 {
   return fromLocal(f, [l + pivot[0] + s[0], u + pivot[1] + s[1], a + pivot[2] + s[2]]);
 }
 
-/** 骨折のあとの点の位置。 */
+/** 骨折 (と曲がり) のあとの点の位置。 */
 export function fracturedPoint(specs: FractureSpec[], atlas: Atlas, bone: string, p: Vec3): Vec3 {
   const spec = specs.find((x) => x.bone === bone);
   const f = spec ? limbAxes(atlas, bone) : null;
   if (!spec || !f) return p;
-  const i = fragmentAt(spec, f, p);
-  return i < 0 ? p : moveFragment(spec.fragments[i], f, p);
+  const q = bendPoint(spec, f, p);
+  const i = fragmentAt(spec, f, q);
+  return i < 0 ? q : moveFragment(spec.fragments[i], f, q);
 }
 
 const mix = (a: Local | undefined, b: Local | undefined, t: number): Local => [0, 1, 2].map((i) => (a?.[i] ?? 0) + ((b?.[i] ?? 0) - (a?.[i] ?? 0)) * t) as Local;
@@ -85,8 +108,11 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
   const bones = new Set([...from, ...to].map((x) => x.bone));
   return [...bones].map((bone) => {
     const [a, b] = [from.find((x) => x.bone === bone), to.find((x) => x.bone === bone)];
+    const bend = b?.bend ?? a?.bend;
+    const angle = (a?.bend?.angle ?? 0) + ((b?.bend?.angle ?? 0) - (a?.bend?.angle ?? 0)) * t;
     return {
       bone,
+      ...(bend && { bend: { ...bend, angle } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
         const [p, q] = [partOf(a, base), partOf(b, base)];
         return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
@@ -169,6 +195,26 @@ export const hipResection = (side: Side, { head, shaft }: { head?: Local; shaft?
   bone: `femur_${side}`,
   fragments: [{ planes: NECK_OSTEOTOMY, shift: head, removed: true }, { planes: [], shift: shaft }],
 });
+
+// ------------------------------------------------------------ 脛骨近位部
+
+/** 高位脛骨骨切りの線: 内側の関節面の 35 mm 下から、腓骨頭の先端の高さの近くへ。外側の皮質の手前が支点 (hinge) */
+const HTO_HINGE: Local = [25, -17, 0];
+const HTO_PLANE: CutPlane = { n: [-0.327, 0.945, 0], k: -24.2 };
+
+/**
+ * 内反膝と、内側開大式の高位脛骨骨切り術。脛骨と腓骨をいっしょに動かす。
+ * varus: 脛骨近位の内反 (度)、opening: 骨切り部を内側へ開く角度 (度。省略すると骨切りしない)。
+ */
+export function proximalTibia(side: Side, { varus = 0, opening }: { varus?: number; opening?: number } = {}): FractureSpec[] {
+  const bend = { from: -6, to: -60, angle: -varus };
+  const distal: FragmentSpec = { planes: [], pivot: HTO_HINGE, rotate: [0, 0, opening ?? 0] };
+  const cut = opening !== undefined;
+  return [
+    { bone: `tibia_${side}`, bend, osteotomy: true, fragments: cut ? [{ planes: [HTO_PLANE] }, distal] : [distal] },
+    { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [distal] },
+  ];
+}
 
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
 export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {

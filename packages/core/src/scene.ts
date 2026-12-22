@@ -90,7 +90,11 @@ export interface FragmentSpec {
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
 export interface FractureSpec {
   bone: string;
+  /** 骨片に分ける前に、骨を前額面で滑らかに曲げる (内反膝など)。from から to (u 座標) の間で曲がり、angle +: 遠位が外側へ (外反) */
+  bend?: { from: number; to: number; angle: number };
   fragments: FragmentSpec[];
+  /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
+  osteotomy?: boolean;
 }
 
 // ------------------------------------------------------------ 軟部組織・靱帯骨化
@@ -251,6 +255,7 @@ export type ImplantSpec =
   | { kind: "femoralShaftLock"; side: Side; /** 1: 近位 (斜め), 2・3: 遠位 */ index: 1 | 2 | 3 } // その横止めスクリュー
   | { kind: "femoralLag"; side: Side } // 髄内釘を通って骨頭へ入るラグスクリュー
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
+  | { kind: "tibialPlate"; side: Side } // 高位脛骨骨切り術の内側プレート
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }
   | { kind: "tube"; joint: string; approach: ApproachKind; side?: Side; diameter?: number };
@@ -264,7 +269,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL";
 
 export interface SceneSpec {
   pose?: Pose;

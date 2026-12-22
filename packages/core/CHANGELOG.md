@@ -18,6 +18,8 @@
 - New scenario `cbt-plif`, with the screw technique `cbt` (cortical bone trajectory, L4 and L5).
 - Fractures outside the spine: `SceneSpec.fractures` splits a bone into fragments that move on their own (`fracture.ts`, femur only so far). New scenarios `intertrochanteric-fracture` and `intertrochanteric-nailing`, implants `femoralNail` / `femoralLag` / `femoralLock`, measures `NSA-L` / `NSA-R` and `tipApexDistance`. `frameScenes` also takes landmark IDs.
 - Scenarios are classified by `category` (now with `trauma`), `topic` and `region`. `groupScenarios()` groups them for a list; `TOPICS` and `TOPIC_NAME` hold the order and the names.
+- Tibia, fibula and patella on both sides (group `leg`), with landmarks for the knee, the ankle and the tibial plateau. Loading an atlas without `groups` now includes them.
+- New scenarios `varus-knee` and `high-tibial-osteotomy`, the measurements `HKA-L/R` and `WBL-L/R`, the overlay `legAxisL`, `proximalTibia()` and a smooth `bend` for limb bones.
 - New scenarios `femoral-shaft-fracture` and `femoral-shaft-nailing`, with `femoralShaftFracture()` and the implants `femoralShaftNail` and `femoralShaftLock`.
 - New scenarios `hip-osteoarthritis` and `total-hip-arthroplasty`: `soft.hips` draws the hip cartilage and osteophytes, the implant `acetabularCup` a cup and liner at a radiographic inclination and anteversion, and `section.plane: "coronal"` cuts in the coronal plane.
 - New scenarios `femoral-neck-fracture`, `femoral-neck-screws` and `hip-hemiarthroplasty`, with the implants `femoralNeckScrew`, `hipStem` and `hipHead` and the measure `LLD`. Resected bone fades out when the next state has `showResected: false`.

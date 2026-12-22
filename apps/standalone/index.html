@@ -76,7 +76,7 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
 {
   const B = window.BoneAtlas, D = window.BONE_ATLAS_DATA;
   const $ = (id) => document.getElementById(id);
-  const ALL = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
+  const ALL = ["pelvis", "femur", "leg", "lumbar", "thoracic", "cervical"];
   const UI = {
     en: { title: "Spine disease and surgery 3D atlas", lede: "Pick a case: the skeleton moves from normal to disease, or from before to after surgery, and the measurements update live.", play: "▶ Play", loop: "Loop", measure: "Measure", now: "Now", points: "Key points", estimates: "Estimated values (no source)", fit: "Fit", views: { right: "Right", left: "Left", anterior: "Front", posterior: "Back", superior: "Top" }, note: "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for measuring real patients, diagnosis or surgical planning. Drag to rotate, scroll to zoom.", loading: "Loading 3D models…", failed: "Could not load: " },
     ja: { title: "脊椎の疾患と術式 3D アトラス", lede: "症例を選ぶと、正常 → 病態、術前 → 術後へ骨格が動く。計測値はその場で再計算される。", play: "▶ 再生", loop: "くり返し", measure: "計測", now: "現在", points: "要点", estimates: "推定値 (出典なし)", fit: "合わせる", views: { right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }, note: "教育用の模式図。BodyParts3D の 1 体の骨格を規則で変形したもので、実際の患者の計測・診断・手術計画には使えない。ドラッグで回転、ホイールで拡大。", loading: "3D モデルを読み込み中…", failed: "読み込めなかった: " },

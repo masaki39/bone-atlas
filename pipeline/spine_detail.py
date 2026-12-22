@@ -110,6 +110,12 @@ def body_and_coronal(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         rc = rect.mean(0)
         f = _frame(lm, vid, center)
         up2 = _unit(np.array([f.up[0], f.up[1]]))
+        if vid == "C2":  # 上へ歯突起が続き、四角形では角を取れない。下縁のすぐ上での幅を使う
+            y = _mid(lm, "C2_inf_ant", "C2_inf_post")[1] + 2
+            x0, _, x1, _ = body.intersection(LineString([(-60, y), (60, y)])).bounds
+            rect = np.array([[x0, y], [x1, y]])
+            up2 = np.array([0, 1.0])
+            rc = np.array([(x0 + x1) / 2, y + 1])
         for c in rect:
             d = c - rc
             pos = "sup" if d @ up2 > 0 else "inf"

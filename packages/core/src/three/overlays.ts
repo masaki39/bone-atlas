@@ -1,4 +1,4 @@
-import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis } from "../measures";
+import { atlantodentalInterval, cervicalLordosis, cervicalSva, derivedPoints, hipKneeAnkle, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, length, midpoint, normalize, scale, sub } from "../vec";
@@ -168,6 +168,20 @@ export function addNeckShaftOverlays(viewer: AtlasViewer, side: Side): () => voi
   return () => {
     for (const id of ["nsa-neck", "nsa-shaft"]) viewer.removeOverlay(id);
     viewer.removeLabel("NSA");
+  };
+}
+
+/** 下肢の荷重線 (骨頭の中心から足関節の中心) と、脛骨の関節面を通る位置。 */
+export function addLegAxisOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`${x}_${side}`);
+  const out = side === "L" ? 1 : -1;
+  viewer.addOverlay("leg-axis", (g) => [p(g, "femoral_head_center"), p(g, "ankle_center")], { color: 0xffa940 });
+  viewer.addOverlay("leg-plateau", (g) => [p(g, "tibial_plateau_medial"), p(g, "tibial_plateau_lateral")], { color: 0x40c4ff });
+  viewer.addLabel("WBL", (g) => add(p(g, "tibial_plateau_lateral"), [out * 45, 25, 0]), (g) => `${viewer.locale === "ja" ? "荷重線" : "Weight-bearing line"} ${weightBearingRatio(g, side).toFixed(0)}%`, undefined, (g) => weightBearingPoint(g, side));
+  viewer.addLabel("HKA", (g) => add(p(g, "tibial_plateau_lateral"), [out * 45, -45, 0]), (g) => `HKA ${hipKneeAnkle(g, side).toFixed(0)}°`, undefined, (g) => p(g, "knee_center"));
+  return () => {
+    for (const id of ["leg-axis", "leg-plateau"]) viewer.removeOverlay(id);
+    for (const id of ["WBL", "HKA"]) viewer.removeLabel(id);
   };
 }
 

@@ -344,6 +344,31 @@ export function neckShaftAngle(get: PointLookup, side: Side): number {
   return angleBetween(sub(p("head_center"), p("neck_center")), sub(p("shaft_dist"), p("shaft_prox")));
 }
 
+/** 正面から見た (x: 外側, y: 上) 座標 */
+const frontal = (p: Vec3, side: Side): [number, number] => [side === "L" ? p[0] : -p[0], p[1]];
+
+/** 股・膝・足関節の中心のなす角 (正面、度)。180° がまっすぐで、小さいと内反、大きいと外反。 */
+export function hipKneeAnkle(get: PointLookup, side: Side): number {
+  const [h, n, a] = ["femoral_head_center", "knee_center", "ankle_center"].map((x) => frontal(get(`${x}_${side}`), side));
+  const thigh = Math.atan2(n[0] - h[0], h[1] - n[1]);
+  const shank = Math.atan2(a[0] - n[0], n[1] - a[1]);
+  return 180 + ((shank - thigh) * 180) / Math.PI;
+}
+
+/** 荷重線 (骨頭の中心と足関節の中心を結ぶ線) が脛骨の関節面を通る点 (正面)。 */
+export function weightBearingPoint(get: PointLookup, side: Side): Vec3 {
+  const [h, a, m, l] = ["femoral_head_center", "ankle_center", "tibial_plateau_medial", "tibial_plateau_lateral"].map((x) => get(`${x}_${side}`));
+  const [dx, dy, ex, ey] = [a[0] - h[0], a[1] - h[1], l[0] - m[0], l[1] - m[1]];
+  const s = ((m[0] - h[0]) * dy - (m[1] - h[1]) * dx) / (ey * dx - ex * dy);
+  return [m[0] + ex * s, m[1] + ey * s, m[2] + (l[2] - m[2]) * s];
+}
+
+/** その点の位置 (内側縁 0%、外側縁 100%)。 */
+export function weightBearingRatio(get: PointLookup, side: Side): number {
+  const [m, l] = [get(`tibial_plateau_medial_${side}`), get(`tibial_plateau_lateral_${side}`)];
+  return (100 * (weightBearingPoint(get, side)[0] - m[0])) / (l[0] - m[0]);
+}
+
 const S1 = ["S1_sup_ant", "S1_sup_post"];
 const HIPS = ["femoral_head_center_R", "femoral_head_center_L"];
 const ep = (p: string) => [`${p}_ant`, `${p}_post`];
@@ -368,10 +393,26 @@ const neckShaft = (side: Side): MeasureDef => ({
   compute: (g) => neckShaftAngle(g, side), normal: "≈ 127°", source: "Suzuki M, et al. J Orthop Surg Res 2022 (127.3 ± 5.4°, CT)",
 });
 
+const legSide = (side: Side) => ({ ja: side === "L" ? "左" : "右", en: side === "L" ? "left" : "right" });
+const legAxis = (side: Side): MeasureDef[] => [
+  {
+    id: `HKA-${side}`, abbr: "HKA", name_ja: `股関節・膝・足関節のなす角 (${legSide(side).ja}。180° 未満が内反)`, name_en: `Hip–knee–ankle angle (${legSide(side).en}; below 180° is varus)`, unit: "°",
+    requires: ["femoral_head_center", "knee_center", "ankle_center"].map((x) => `${x}_${side}`),
+    compute: (g) => hipKneeAnkle(g, side), normal: "≈ 179°", source: "Nam D, et al. J Arthroplasty 2014 (men 178.5 ± 2.9°, women 180.1 ± 2.3°, standing)",
+  },
+  {
+    id: `WBL-${side}`, abbr: "Weight-bearing line", abbr_ja: "荷重線の位置", name_ja: `荷重線が脛骨の関節面を通る位置 (${legSide(side).ja}。内側縁 0%、外側縁 100%)`, name_en: `Where the weight-bearing line crosses the tibial plateau (${legSide(side).en}; medial edge 0%, lateral edge 100%)`, unit: "%",
+    requires: ["femoral_head_center", "ankle_center", "tibial_plateau_medial", "tibial_plateau_lateral"].map((x) => `${x}_${side}`),
+    compute: (g) => weightBearingRatio(g, side),
+  },
+];
+
 export const MEASURES: MeasureDef[] = [
   { id: "LLD", abbr: "Leg shortening (left)", abbr_ja: "左の短縮", name_ja: "大腿骨の高さの左右差 (外側上顆。左が短いと正)", name_en: "Side difference in the height of the lateral epicondyles (positive: left shorter)", unit: "mm", requires: ["lateral_epicondyle_L", "lateral_epicondyle_R"], compute: (g) => g("lateral_epicondyle_L")[1] - g("lateral_epicondyle_R")[1] },
   neckShaft("L"),
   neckShaft("R"),
+  ...legAxis("L"),
+  ...legAxis("R"),
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },
   { id: "PT", abbr: "PT", name_ja: "骨盤傾斜角", name_en: "Pelvic tilt", unit: "°", requires: [...S1, ...HIPS], compute: pelvicTilt, normal: "< 20°", source: SRC.schwab },
   { id: "SS", abbr: "SS", name_ja: "仙骨傾斜角", name_en: "Sacral slope", unit: "°", requires: S1, compute: sacralSlope },

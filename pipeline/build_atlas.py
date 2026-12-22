@@ -25,6 +25,7 @@ from shapely.geometry import Polygon
 sys.path.insert(0, str(Path(__file__).parent))
 from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
 import femur  # noqa: E402
+import leg  # noqa: E402
 import spine_detail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +57,7 @@ class Landmarks:
         self.items: list[dict] = []
 
     def add(self, lid: str, bone: str, en: str, ja: str, pos, **meta) -> None:
+        assert not self.has(lid), f"ランドマーク {lid} が重複"
         item = {
             "id": lid,
             "bone": bone,
@@ -259,6 +261,7 @@ def main() -> None:
         c, r = heads[s]
         femur_landmarks(lm, meshes[f"femur_{s}"], s, c, r)
         femur.add_femur(lm, meshes[f"femur_{s}"], s)
+        leg.add_leg(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
     sacrum_landmarks(lm, meshes["sacrum"])
     vertebra_landmarks(lm, meshes)
