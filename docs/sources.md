@@ -205,6 +205,8 @@
 | 肘の内側側副靱帯の再建 | 骨の橋 約 1 cm、約 30° 屈曲で張る、マウンドからの投球は約 7 か月。復帰 93% (162 例)、まとめた報告で約 80% | 一致 (全文)。約 80% は検索の抜粋のみ ([PMC11616627](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616627))。骨孔の太さ・深さ・向きは推定 | [PMC11881000](https://pmc.ncbi.nlm.nih.gov/articles/PMC11881000), [PMC8562628](https://pmc.ncbi.nlm.nih.gov/articles/PMC8562628) |
 | 上腕二頭筋遠位腱断裂 | 10 万人あたり 1.2〜3 件、中年の男性、喫煙。付着部での剥離が最多。reverse Popeye 変形。手術なしでは回外力 40%・屈曲力 30% の低下 (Morrey ら)。腱の長さ 63 mm・幅 6 mm・厚さ 3 mm | 一致 (全文。力の低下は総説での引用)。hook test で外側から指を掛けることは一般的な知識。筋が縮む量 45 mm は推定 | [PMC11483819](https://pmc.ncbi.nlm.nih.gov/articles/PMC11483819), [PMC11957816](https://pmc.ncbi.nlm.nih.gov/articles/PMC11957816), [PMC12126042](https://pmc.ncbi.nlm.nih.gov/articles/PMC12126042), [PMC4622363](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622363) |
 | 上腕二頭筋遠位腱縫着術 | 数週間以内。術後の屈曲力 96%・回外力 91%。外側前腕皮神経の症状が最多 (8.6%)、後骨間神経の一時的な麻痺 3.8%、異所性骨化、再断裂 | 一致 (全文)。孔の太さ・向き・深さとボタンの大きさは推定 | [PMC6766377](https://pmc.ncbi.nlm.nih.gov/articles/PMC6766377), [PMC4972921](https://pmc.ncbi.nlm.nih.gov/articles/PMC4972921), [PMC11483819](https://pmc.ncbi.nlm.nih.gov/articles/PMC11483819) |
+| 母指 MP 関節の尺側側副靱帯損傷 | 母指の付け根のけがの 86%、遠位端での断裂が多い、35° 超か左右差 15° 以上で完全断裂を考える、Stener 病変は完全断裂の 64〜87%、健常者にも左右差 | 一致 (全文)。付着部の位置と靱帯の大きさは検索の抜粋 ([PMC5344852](https://pmc.ncbi.nlm.nih.gov/articles/PMC5344852))。厚さは推定 | [PMC3765347](https://pmc.ncbi.nlm.nih.gov/articles/PMC3765347), [PMC2839319](https://pmc.ncbi.nlm.nih.gov/articles/PMC2839319) |
+| 母指 MP 関節の尺側側副靱帯修復術 | 30° 屈曲で張りを合わせる、内転筋腱膜を開く。握力・つまむ力 83〜101%。腱移植での再建 | 一致 (全文)。アンカーの太さ・長さ・向きと糸の掛け方は推定 | [PMC12800987](https://pmc.ncbi.nlm.nih.gov/articles/PMC12800987), [PMC12310245](https://pmc.ncbi.nlm.nih.gov/articles/PMC12310245) |
 
 ## 作者が確認した推定値
 

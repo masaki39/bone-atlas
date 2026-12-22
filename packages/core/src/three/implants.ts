@@ -437,6 +437,9 @@ export class Implants {
       case "quadricepsSuture":
       case "patellarTunnels":
       case "patellarSuture":
+      case "thumbUcl":
+      case "thumbUclAnchor":
+      case "thumbUclSuture":
       case "distalBiceps":
       case "bicepsTunnel":
       case "bicepsButton":
@@ -649,6 +652,11 @@ export class Implants {
         return this.addPatellarSuture(ctx, spec.side, "patellar");
       case "quadricepsSuture":
         return this.addPatellarSuture(ctx, spec.side, "quadriceps");
+      case "thumbUcl":
+        return this.addSheetLigament(ctx, "thumb_ucl", ["metacarpal1", "finger1"], spec.side, spec.torn ? [0.6, 0.84] : null, [0.2, 1.3]);
+      case "thumbUclAnchor":
+      case "thumbUclSuture":
+        return this.addThumbRepair(ctx, spec.side, spec.kind === "thumbUclSuture");
       case "distalBiceps":
         return this.addDistalBiceps(ctx, spec.side, !!spec.torn, this.dockedBiceps.has(spec.side));
       case "bicepsTunnel":
@@ -1144,8 +1152,8 @@ export class Implants {
     return out;
   }
 
-  /** 上縁と下縁の線の間に張った薄い膜の靱帯。torn は断裂の両端 (長さの割合) で、2 つの断端に分かれる (切れる場所と厚さは推定) */
-  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null): void {
+  /** 上縁と下縁の線の間に張った薄い膜の靱帯。torn は断裂の両端 (長さの割合) で、2 つの断端に分かれる (切れる場所と厚さは推定)。inner・outer: 骨の面に沿う線から、膜の内と外の面までの距離 (mm) */
+  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [inner, outer] = [0.5, 2.1]): void {
     const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${key}_${k}`, side));
     if (upper.length < 2 || upper.length !== lower.length) return;
     const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
@@ -1160,7 +1168,7 @@ export class Implants {
           return a.getPoint(t).lerp(b.getPoint(t), j / (ragged.length - 1));
         });
       });
-      const mesh = new THREE.Mesh(sheet(rows, 0.5, 2.1), this.materials.membrane);
+      const mesh = new THREE.Mesh(sheet(rows, inner, outer), this.materials.membrane);
       mesh.name = `${key}-${bone}`;
       this.attach(ctx, bone, rows[4][0].toArray(), mesh);
     };
@@ -1487,6 +1495,28 @@ export class Implants {
     if (torn) this.addFrays(g, line[line.length - 1], -1);
     const [bone, at] = torn ? [`humerus_${side}`, path[2]] : [`radius_${side}`, path[8]];
     this.attach(ctx, bone, at.p.toArray(), g);
+  }
+
+  /** 母指の基節骨の底のアンカー (suture でなければ)。suture なら、アンカーから靱帯の途中まで通して折り返した糸と結び目 (掛け方は模式) */
+  private addThumbRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    const [entry, tip] = [`thumb_ucl_anchor_${side}`, `thumb_ucl_anchor_tip_${side}`];
+    const lines = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `thumb_ucl_${k}`, side));
+    if (!ctx.atlas.landmarks.has(entry) || !lines[0].length) return;
+    const [p, end] = [v3(ctx.local(entry)), v3(ctx.local(tip))];
+    const out = p.clone().sub(end).normalize();
+    const g = new THREE.Group();
+    g.name = `thumb-ucl-${suture ? "suture" : "anchor"}-${side}`;
+    g.userData.axis = out;
+    if (suture) {
+      const [a, b] = lines.map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
+      const on = (t: number, v: number) => a.getPoint(t).lerp(b.getPoint(t), v).addScaledVector(out, 1.4);
+      const loop = [on(0.92, 0.5), on(0.85, 0.3), on(0.6, 0.22), on(0.4, 0.3), on(0.36, 0.5), on(0.4, 0.7), on(0.6, 0.78), on(0.85, 0.7), on(0.92, 0.5)];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.28), 8, 8), this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.7, 14, 10), this.materials.polyethylene);
+      knot.position.copy(loop[0]);
+      g.add(knot);
+    } else g.add(cylinderBetween(p, end, 0.9, this.materials.ti));
+    this.attach(ctx, `finger1_${side}`, p.toArray(), g);
   }
 
   /** 橈骨粗面の太い孔と反対側の皮質の細い孔。button なら、反対側に掛けたボタンと、腱につなぐ糸 (太さは推定) */
