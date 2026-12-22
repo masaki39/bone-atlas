@@ -2551,6 +2551,446 @@
       }
     },
     {
+      "id": "meniscus_medial1_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 1",
+      "name_ja": "内側半月板の外縁 1",
+      "position": [
+        -66.16,
+        -441.22,
+        23.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.0,
+        "h": 2.5,
+        "nx": 0.31,
+        "nz": -0.95,
+        "dy": 0.86,
+        "s": 0.0,
+        "ds": 0.76
+      }
+    },
+    {
+      "id": "meniscus_medial2_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 2",
+      "name_ja": "内側半月板の外縁 2",
+      "position": [
+        -58.83,
+        -441.78,
+        24.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.43,
+        "h": 3.97,
+        "nx": -0.05,
+        "nz": -1.0,
+        "dy": 2.01,
+        "s": 0.0,
+        "ds": 1.91
+      }
+    },
+    {
+      "id": "meniscus_medial3_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 3",
+      "name_ja": "内側半月板の外縁 3",
+      "position": [
+        -51.62,
+        -442.53,
+        22.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.2,
+        "h": 5.0,
+        "nx": -0.4,
+        "nz": -0.92,
+        "dy": 1.29,
+        "s": 3.36,
+        "ds": 2.58
+      }
+    },
+    {
+      "id": "meniscus_medial4_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 4",
+      "name_ja": "内側半月板の外縁 4",
+      "position": [
+        -45.49,
+        -444.35,
+        18.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.3,
+        "h": 5.0,
+        "nx": -0.7,
+        "nz": -0.71,
+        "dy": 0.18,
+        "s": 9.19,
+        "ds": 4.27
+      }
+    },
+    {
+      "id": "meniscus_medial5_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 5",
+      "name_ja": "内側半月板の外縁 5",
+      "position": [
+        -41.22,
+        -446.2,
+        12.71
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.4,
+        "h": 5.0,
+        "nx": -0.91,
+        "nz": -0.42,
+        "dy": -0.23,
+        "s": 12.56,
+        "ds": 5.71
+      }
+    },
+    {
+      "id": "meniscus_medial6_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 6",
+      "name_ja": "内側半月板の外縁 6",
+      "position": [
+        -39.38,
+        -448.36,
+        5.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 5.0,
+        "nx": -1.0,
+        "nz": -0.07,
+        "dy": 0.16,
+        "s": 12.56,
+        "ds": 6.58
+      }
+    },
+    {
+      "id": "meniscus_medial7_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 7",
+      "name_ja": "内側半月板の外縁 7",
+      "position": [
+        -40.2,
+        -450.47,
+        -1.67
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 5.2,
+        "nx": -0.96,
+        "nz": 0.3,
+        "dy": 1.37,
+        "s": 9.19,
+        "ds": 3.93
+      }
+    },
+    {
+      "id": "meniscus_medial8_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 8",
+      "name_ja": "内側半月板の外縁 8",
+      "position": [
+        -43.59,
+        -451.38,
+        -8.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 5.4,
+        "nx": -0.78,
+        "nz": 0.62,
+        "dy": 1.92,
+        "s": 3.36,
+        "ds": 2.84
+      }
+    },
+    {
+      "id": "meniscus_medial9_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 9",
+      "name_ja": "内側半月板の外縁 9",
+      "position": [
+        -49.09,
+        -450.89,
+        -12.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 5.6,
+        "nx": -0.51,
+        "nz": 0.86,
+        "dy": 2.49,
+        "s": 0.0,
+        "ds": 2.39
+      }
+    },
+    {
+      "id": "meniscus_medial10_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 10",
+      "name_ja": "内側半月板の外縁 10",
+      "position": [
+        -55.99,
+        -448.77,
+        -15.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.34,
+        "h": 4.61,
+        "nx": -0.18,
+        "nz": 0.98,
+        "dy": 1.97,
+        "s": 0.0,
+        "ds": 1.87
+      }
+    },
+    {
+      "id": "meniscus_medial11_R",
+      "bone": "tibia_R",
+      "name_en": "Medial meniscus, outer edge 11",
+      "name_ja": "内側半月板の外縁 11",
+      "position": [
+        -63.39,
+        -451.58,
+        -15.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.5,
+        "h": 3.0,
+        "nx": 0.17,
+        "nz": 0.99,
+        "dy": 5.04,
+        "s": 0.0,
+        "ds": 4.9
+      }
+    },
+    {
+      "id": "meniscus_lateral1_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 1",
+      "name_ja": "外側半月板の外縁 1",
+      "position": [
+        -82.55,
+        -442.03,
+        12.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.75,
+        "h": 2.25,
+        "nx": -0.88,
+        "nz": -0.47,
+        "dy": 0.88
+      }
+    },
+    {
+      "id": "meniscus_lateral2_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 2",
+      "name_ja": "外側半月板の外縁 2",
+      "position": [
+        -87.47,
+        -441.2,
+        17.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.54,
+        "h": 3.57,
+        "nx": -0.54,
+        "nz": -0.84,
+        "dy": 1.1
+      }
+    },
+    {
+      "id": "meniscus_lateral3_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 3",
+      "name_ja": "外側半月板の外縁 3",
+      "position": [
+        -93.87,
+        -441.33,
+        19.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": 0.05,
+        "nz": -1.0,
+        "dy": 1.58
+      }
+    },
+    {
+      "id": "meniscus_lateral4_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 4",
+      "name_ja": "外側半月板の外縁 4",
+      "position": [
+        -100.14,
+        -442.54,
+        17.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": 0.62,
+        "nz": -0.79,
+        "dy": 4.09
+      }
+    },
+    {
+      "id": "meniscus_lateral5_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 5",
+      "name_ja": "外側半月板の外縁 5",
+      "position": [
+        -104.68,
+        -442.37,
+        11.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": 0.92,
+        "nz": -0.4,
+        "dy": 4.04
+      }
+    },
+    {
+      "id": "meniscus_lateral6_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 6",
+      "name_ja": "外側半月板の外縁 6",
+      "position": [
+        -106.33,
+        -441.67,
+        3.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": 1.0,
+        "nz": -0.0,
+        "dy": 1.6
+      }
+    },
+    {
+      "id": "meniscus_lateral7_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 7",
+      "name_ja": "外側半月板の外縁 7",
+      "position": [
+        -104.68,
+        -440.57,
+        -4.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.6,
+        "h": 4.6,
+        "nx": 0.91,
+        "nz": 0.41,
+        "dy": -0.51
+      }
+    },
+    {
+      "id": "meniscus_lateral8_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 8",
+      "name_ja": "外側半月板の外縁 8",
+      "position": [
+        -100.14,
+        -442.12,
+        -10.52
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.7,
+        "h": 4.7,
+        "nx": 0.6,
+        "nz": 0.8,
+        "dy": 0.36
+      }
+    },
+    {
+      "id": "meniscus_lateral9_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 9",
+      "name_ja": "外側半月板の外縁 9",
+      "position": [
+        -93.87,
+        -443.46,
+        -12.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.8,
+        "h": 4.8,
+        "nx": 0.05,
+        "nz": 1.0,
+        "dy": 1.49
+      }
+    },
+    {
+      "id": "meniscus_lateral10_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 10",
+      "name_ja": "外側半月板の外縁 10",
+      "position": [
+        -87.47,
+        -443.93,
+        -11.17
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.86,
+        "h": 3.89,
+        "nx": -0.53,
+        "nz": 0.85,
+        "dy": 1.54
+      }
+    },
+    {
+      "id": "meniscus_lateral11_R",
+      "bone": "tibia_R",
+      "name_en": "Lateral meniscus, outer edge 11",
+      "name_ja": "外側半月板の外縁 11",
+      "position": [
+        -82.55,
+        -442.05,
+        -5.84
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.5,
+        "nx": -0.88,
+        "nz": 0.48,
+        "dy": -0.4
+      }
+    },
+    {
       "id": "distal_plate1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral plate, point 1",
@@ -7997,6 +8437,446 @@
       "method": "auto",
       "meta": {
         "clearance": 5.03
+      }
+    },
+    {
+      "id": "meniscus_medial1_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 1",
+      "name_ja": "内側半月板の外縁 1",
+      "position": [
+        65.97,
+        -441.11,
+        23.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.0,
+        "h": 2.5,
+        "nx": -0.31,
+        "nz": -0.95,
+        "dy": 0.34,
+        "s": 0.0,
+        "ds": 0.24
+      }
+    },
+    {
+      "id": "meniscus_medial2_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 2",
+      "name_ja": "内側半月板の外縁 2",
+      "position": [
+        58.64,
+        -441.96,
+        24.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.43,
+        "h": 3.97,
+        "nx": 0.05,
+        "nz": -1.0,
+        "dy": 2.34,
+        "s": 0.0,
+        "ds": 2.24
+      }
+    },
+    {
+      "id": "meniscus_medial3_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 3",
+      "name_ja": "内側半月板の外縁 3",
+      "position": [
+        51.43,
+        -442.41,
+        23.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.2,
+        "h": 5.0,
+        "nx": 0.4,
+        "nz": -0.92,
+        "dy": 0.94,
+        "s": 3.36,
+        "ds": 2.49
+      }
+    },
+    {
+      "id": "meniscus_medial4_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 4",
+      "name_ja": "内側半月板の外縁 4",
+      "position": [
+        45.3,
+        -444.43,
+        18.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.3,
+        "h": 5.0,
+        "nx": 0.7,
+        "nz": -0.71,
+        "dy": 0.46,
+        "s": 9.19,
+        "ds": 4.59
+      }
+    },
+    {
+      "id": "meniscus_medial5_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 5",
+      "name_ja": "内側半月板の外縁 5",
+      "position": [
+        41.03,
+        -446.21,
+        12.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.4,
+        "h": 5.0,
+        "nx": 0.91,
+        "nz": -0.42,
+        "dy": 0.03,
+        "s": 12.56,
+        "ds": 5.79
+      }
+    },
+    {
+      "id": "meniscus_medial6_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 6",
+      "name_ja": "内側半月板の外縁 6",
+      "position": [
+        39.19,
+        -448.47,
+        5.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 5.0,
+        "nx": 1.0,
+        "nz": -0.07,
+        "dy": 0.58,
+        "s": 12.56,
+        "ds": 6.89
+      }
+    },
+    {
+      "id": "meniscus_medial7_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 7",
+      "name_ja": "内側半月板の外縁 7",
+      "position": [
+        40.01,
+        -450.43,
+        -1.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 5.2,
+        "nx": 0.96,
+        "nz": 0.3,
+        "dy": 1.45,
+        "s": 9.19,
+        "ds": 4.31
+      }
+    },
+    {
+      "id": "meniscus_medial8_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 8",
+      "name_ja": "内側半月板の外縁 8",
+      "position": [
+        43.4,
+        -451.46,
+        -7.95
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 5.4,
+        "nx": 0.78,
+        "nz": 0.62,
+        "dy": 2.27,
+        "s": 3.36,
+        "ds": 2.96
+      }
+    },
+    {
+      "id": "meniscus_medial9_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 9",
+      "name_ja": "内側半月板の外縁 9",
+      "position": [
+        48.9,
+        -450.6,
+        -12.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 5.6,
+        "nx": 0.51,
+        "nz": 0.86,
+        "dy": 2.08,
+        "s": 0.0,
+        "ds": 1.98
+      }
+    },
+    {
+      "id": "meniscus_medial10_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 10",
+      "name_ja": "内側半月板の外縁 10",
+      "position": [
+        55.8,
+        -448.95,
+        -15.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.34,
+        "h": 4.61,
+        "nx": 0.18,
+        "nz": 0.98,
+        "dy": 2.41,
+        "s": 0.0,
+        "ds": 2.31
+      }
+    },
+    {
+      "id": "meniscus_medial11_L",
+      "bone": "tibia_L",
+      "name_en": "Medial meniscus, outer edge 11",
+      "name_ja": "内側半月板の外縁 11",
+      "position": [
+        63.2,
+        -451.33,
+        -15.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.5,
+        "h": 3.0,
+        "nx": -0.17,
+        "nz": 0.99,
+        "dy": 4.62,
+        "s": 0.0,
+        "ds": 4.52
+      }
+    },
+    {
+      "id": "meniscus_lateral1_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 1",
+      "name_ja": "外側半月板の外縁 1",
+      "position": [
+        82.36,
+        -442.11,
+        12.48
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 4.75,
+        "h": 2.25,
+        "nx": 0.88,
+        "nz": -0.47,
+        "dy": 0.93
+      }
+    },
+    {
+      "id": "meniscus_lateral2_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 2",
+      "name_ja": "外側半月板の外縁 2",
+      "position": [
+        87.28,
+        -441.51,
+        17.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.54,
+        "h": 3.57,
+        "nx": 0.54,
+        "nz": -0.84,
+        "dy": 1.29
+      }
+    },
+    {
+      "id": "meniscus_lateral3_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 3",
+      "name_ja": "外側半月板の外縁 3",
+      "position": [
+        93.68,
+        -441.24,
+        19.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": -0.05,
+        "nz": -1.0,
+        "dy": 1.25
+      }
+    },
+    {
+      "id": "meniscus_lateral4_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 4",
+      "name_ja": "外側半月板の外縁 4",
+      "position": [
+        99.95,
+        -442.24,
+        17.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": -0.62,
+        "nz": -0.79,
+        "dy": 3.24
+      }
+    },
+    {
+      "id": "meniscus_lateral5_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 5",
+      "name_ja": "外側半月板の外縁 5",
+      "position": [
+        104.49,
+        -442.3,
+        11.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": -0.92,
+        "nz": -0.4,
+        "dy": 3.64
+      }
+    },
+    {
+      "id": "meniscus_lateral6_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 6",
+      "name_ja": "外側半月板の外縁 6",
+      "position": [
+        106.14,
+        -441.34,
+        3.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 4.5,
+        "nx": -1.0,
+        "nz": -0.0,
+        "dy": 0.98
+      }
+    },
+    {
+      "id": "meniscus_lateral7_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 7",
+      "name_ja": "外側半月板の外縁 7",
+      "position": [
+        104.49,
+        -440.65,
+        -4.56
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.6,
+        "h": 4.6,
+        "nx": -0.91,
+        "nz": 0.41,
+        "dy": -0.56
+      }
+    },
+    {
+      "id": "meniscus_lateral8_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 8",
+      "name_ja": "外側半月板の外縁 8",
+      "position": [
+        99.95,
+        -441.96,
+        -10.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.7,
+        "h": 4.7,
+        "nx": -0.6,
+        "nz": 0.8,
+        "dy": 0.2
+      }
+    },
+    {
+      "id": "meniscus_lateral9_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 9",
+      "name_ja": "外側半月板の外縁 9",
+      "position": [
+        93.68,
+        -443.25,
+        -12.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.8,
+        "h": 4.8,
+        "nx": -0.05,
+        "nz": 1.0,
+        "dy": 1.31
+      }
+    },
+    {
+      "id": "meniscus_lateral10_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 10",
+      "name_ja": "外側半月板の外縁 10",
+      "position": [
+        87.28,
+        -443.82,
+        -11.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.86,
+        "h": 3.89,
+        "nx": 0.53,
+        "nz": 0.85,
+        "dy": 1.47
+      }
+    },
+    {
+      "id": "meniscus_lateral11_L",
+      "bone": "tibia_L",
+      "name_en": "Lateral meniscus, outer edge 11",
+      "name_ja": "外側半月板の外縁 11",
+      "position": [
+        82.36,
+        -442.06,
+        -5.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.5,
+        "nx": 0.88,
+        "nz": 0.48,
+        "dy": -0.47
       }
     },
     {

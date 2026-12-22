@@ -185,6 +185,10 @@
 | PI・SVA・TPA | PI は成長期に増え成人ではほぼ一定。SVA は骨盤の後傾と膝の屈曲で小さくなりうる。TPA は体幹の傾きと骨盤の後傾を合わせた値 | 一致 (全文) | [PMC7302896](https://pmc.ncbi.nlm.nih.gov/articles/PMC7302896), [PMC5853192](https://pmc.ncbi.nlm.nih.gov/articles/PMC5853192) |
 | 腱板断裂 | 痛みのない断裂のほうが多い (約 2 倍)、全層の断裂は自然に治らない、5 年で 5 mm 以上広がった全層断裂 50%、Cofield 分類の大きさ | 一致 (全文)。図の断裂の大きさと腱の太さは推定 | [PMC5730646](https://pmc.ncbi.nlm.nih.gov/articles/PMC5730646), [PMC6389433](https://pmc.ncbi.nlm.nih.gov/articles/PMC6389433), [PMC8408924](https://pmc.ncbi.nlm.nih.gov/articles/PMC8408924) |
 | 腱板修復術 | 二列は付着部を広く覆い固定が強い。再断裂は 3 cm 未満で 19% と 7%、3 cm 超で 45% と 26%。機能の差は一定しない | 一致 (全文)。別のメタ解析では一列と二列の再断裂に有意差がない ([PMC8408924](https://pmc.ncbi.nlm.nih.gov/articles/PMC8408924)) | [PMC6294008](https://pmc.ncbi.nlm.nih.gov/articles/PMC6294008) |
+| `meniscal-tear` | 荷重の半分以上を伝える。血管は大人で外縁の 10〜25%。全摘で接触面が約 50% 減り、力が 2〜3 倍 | [PMC3161498](https://pmc.ncbi.nlm.nih.gov/articles/PMC3161498) (全文) |
+| `meniscal-tear` | バケツ柄状断裂は半月板損傷の約 10%。ロッキングを起こす | [PMC11250138](https://pmc.ncbi.nlm.nih.gov/articles/PMC11250138)、[PMC13086614](https://pmc.ncbi.nlm.nih.gov/articles/PMC13086614) (全文) |
+| `meniscal-tear` | 内側は C 字形、外側はより丸い | [PMC9463428](https://pmc.ncbi.nlm.nih.gov/articles/PMC9463428) (検索の抜粋のみ) |
+| `meniscal-repair` | 失敗 14.8〜29.3%、ほかの形より失敗しやすい。切除より縫合が成績がよく関節症が遅い。固定は平均 11 か所。前十字靱帯の同時再建の効果は結論が出ていない | [PMC11250138](https://pmc.ncbi.nlm.nih.gov/articles/PMC11250138) (全文) |
 
 ## 作者が確認した推定値
 

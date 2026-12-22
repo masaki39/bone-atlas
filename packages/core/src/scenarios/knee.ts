@@ -46,6 +46,11 @@ const PCL_FOCUS = ["pcl_femur_L", "pcl_femur_exit_L", "pcl_tibia_entry_L"];
 const PCL_HIDDEN = ["patella_R", "patella_L", "femur_R", "tibia_R", "fibula_R"];
 const pclTorn: SceneSpec = { fractures: anteriorTibialTranslation("L", -10), soft: none, jointLigaments: [{ kind: "pcl", side: "L", torn: true }] };
 
+/** 半月板 (左)。大腿骨を隠して、脛骨の関節面を上から見る */
+const MENISCUS_FOCUS = ["meniscus_medial6_L", "meniscus_lateral6_L", "meniscus_medial1_L", "meniscus_medial11_L"];
+const MENISCUS_HIDDEN = ["femur_L", "patella_L", ...["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`)];
+const meniscusTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", torn: true }] };
+
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
     id: "varus-knee",
@@ -575,6 +580,86 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape of the tear and the backward slide of the tibia (10 mm)", "The direction of the tunnels (8 mm wide) is the one with the most bone around it. The knee is drawn straight, but surgery is done with it bent", "The thickness of the graft (7 mm) and the size of the button and screw"],
+    },
+  },
+  {
+    id: "meniscal-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "半月板断裂 (左内側、バケツ柄状)",
+    name_en: "Meniscal tear (left medial, bucket-handle)",
+    summary: "大腿骨を外して、脛骨の関節面を上から見た図 (下が前、左が内側)。内側半月板が縦に裂け、内側の部分 (赤) がバケツの柄のように関節の中央へ外れる。",
+    points: [
+      "半月板は外縁が厚く内縁が薄いくさび形で、丸い大腿骨と平らな脛骨のすき間を埋める。膝にかかる荷重の半分以上を伝える",
+      "内側半月板は C 字形で、外側はより丸い",
+      "バケツ柄状断裂は半月板損傷の約 1 割。外れた部分がはさまると、膝が伸ばせなくなる (ロッキング)",
+      "大人の半月板で血管があるのは外縁の 10〜25% だけ。外縁に近い裂け目ほど治りやすい",
+      "半月板をすべて取り除くと、骨どうしの接触面は約半分になり、関節軟骨にかかる力は 2〜3 倍になる。変形性膝関節症につながりやすい",
+    ],
+    groups: GROUPS,
+    focus: MENISCUS_FOCUS,
+    hidden: MENISCUS_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "menisci", side: "L" }] },
+    after: meniscusTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["半月板の輪郭・幅・高さは、このモデルの脛骨の関節面に合わせて決めた値", "裂ける位置 (外縁から幅の 36%) と範囲、外れる量 (最大 13 mm) は図示のために決めた値", "関節軟骨と靱帯は描いていない"],
+    en: {
+      name: "Meniscal tear (left medial, bucket-handle)",
+      summary: "The top of the tibia seen from above with the femur removed (front at the bottom, medial on the left). The medial meniscus splits lengthwise, and its inner part (red) flips to the middle of the joint like the handle of a bucket.",
+      points: [
+        "The menisci are wedges, thick at the outer edge and thin at the inner edge, that fill the gap between the round femur and the flat tibia. They carry more than half of the load across the knee",
+        "The medial meniscus is C-shaped; the lateral one is more circular",
+        "Bucket-handle tears make up about 10% of meniscal injuries. If the displaced part is caught in the joint, the knee cannot be straightened (locking)",
+        "In adults only the outer 10–25% of the meniscus has blood vessels, so tears near the outer edge heal better",
+        "Removing the whole meniscus halves the contact area and raises the contact forces on the cartilage 2–3 times, which favors later osteoarthritis",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The outline, width and height of the menisci are chosen to fit the tibial surface of this model", "The position of the tear (36% of the width from the outer edge), its extent and the displacement (up to 13 mm) are chosen for illustration", "Joint cartilage and ligaments are not drawn"],
+    },
+  },
+  {
+    id: "meniscal-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "半月板縫合術 (左内側)",
+    name_en: "Meniscal repair (left medial)",
+    summary: "外れた部分を元の位置に戻し、裂け目をまたぐ縦の糸で外縁に縫い合わせる。大腿骨を外して上から見た図。",
+    points: [
+      "関節鏡で行う。糸を関節の中だけで掛ける方法、内から外へ通す方法、外から内へ通す方法がある",
+      "切除するより縫合して残すほうが成績がよく、変形性関節症への進行も遅いと報告されている",
+      "うまくいかない割合は 15〜29% (系統的レビュー)。バケツ柄状断裂は、ほかの形の断裂より失敗しやすい",
+      "前十字靱帯の損傷を伴うことがあり、同時に再建する。再建が半月板の治りをよくするかは、結論が出ていない",
+      "血管のない内縁だけの断裂は治りにくく、傷んだ部分だけを切除することが多い",
+    ],
+    groups: GROUPS,
+    focus: MENISCUS_FOCUS,
+    hidden: MENISCUS_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: meniscusTorn,
+    after: { soft: none, jointLigaments: [{ kind: "menisci", side: "L" }], implants: [{ kind: "meniscusSutures", side: "L" }] },
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: ["糸の本数 (5 本)・位置・掛け方は模式。報告では、固定具と糸を合わせて平均 11 か所を留めている", "裂ける位置と範囲、外れる量", "半月板の輪郭・幅・高さは、このモデルの脛骨の関節面に合わせて決めた値"],
+    en: {
+      name: "Meniscal repair (left medial)",
+      summary: "The displaced part is put back, and sutures placed across the tear hold it to the outer rim. Seen from above with the femur removed.",
+      points: [
+        "Done arthroscopically. Sutures are placed entirely inside the joint, from inside out, or from outside in",
+        "Repair is reported to give better results and slower progression to osteoarthritis than removal",
+        "Failure is reported in 15–29% (systematic reviews), more often for bucket-handle tears than for other types",
+        "The anterior cruciate ligament may be torn too and is reconstructed at the same time. Whether this helps the meniscus heal is not settled",
+        "Tears confined to the inner edge, which has no blood supply, heal poorly; often only the damaged part is removed",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: ["The number (five), position and pattern of the sutures are schematic; one series used 11 fixation points on average", "The position and extent of the tear and the displacement", "The outline, width and height of the menisci are chosen to fit the tibial surface of this model"],
     },
   },
 ];
