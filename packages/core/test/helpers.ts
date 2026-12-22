@@ -1,0 +1,61 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { Atlas } from "../src/atlas";
+import type { BoneGeometry } from "../src/flavum";
+import type { Manifest, Vec3 } from "../src/types";
+
+const root = new URL("../../../assets/", import.meta.url);
+export const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("manifest.json", root)), "utf8")) as Manifest;
+export const atlas = new Atlas(manifest, "/atlas");
+
+/** glb から位置と添字だけを読む。 */
+export function geometry(bone: string): BoneGeometry {
+  const b = readFileSync(fileURLToPath(new URL(`models/${bone}.glb`, root)));
+  const jsonLen = b.readUInt32LE(12);
+  const gltf = JSON.parse(b.subarray(20, 20 + jsonLen).toString("utf8"));
+  const bin = b.subarray(20 + jsonLen + 8);
+  const prim = gltf.meshes[0].primitives[0];
+  const read = (i: number) => {
+    const acc = gltf.accessors[i];
+    const view = gltf.bufferViews[acc.bufferView];
+    const off = bin.byteOffset + (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const n = acc.count * (acc.type === "VEC3" ? 3 : 1);
+    const buf = bin.buffer.slice(off, off + n * 4);
+    return acc.componentType === 5126 ? new Float32Array(buf) : acc.componentType === 5125 ? new Uint32Array(buf) : new Uint16Array(bin.buffer.slice(off, off + n * 2));
+  };
+  return { positions: read(prim.attributes.POSITION), index: read(prim.indices) };
+}
+
+/** 点から骨の表面までの距離 (mm)。三角形ごとの最近点 (Ericson) で求める。 */
+export function distanceToSurface(g: BoneGeometry, p: Vec3): number {
+  const P = g.positions;
+  const I = g.index;
+  let best = Infinity;
+  const sub = (a: number[], b: number[]) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  for (let i = 0; i < I.length; i += 3) {
+    const a = [P[I[i] * 3], P[I[i] * 3 + 1], P[I[i] * 3 + 2]];
+    const b = [P[I[i + 1] * 3], P[I[i + 1] * 3 + 1], P[I[i + 1] * 3 + 2]];
+    const c = [P[I[i + 2] * 3], P[I[i + 2] * 3 + 1], P[I[i + 2] * 3 + 2]];
+    const ab = sub(b, a), ac = sub(c, a), ap = sub(p, a);
+    const d1 = dot(ab, ap), d2 = dot(ac, ap);
+    let q: number[];
+    if (d1 <= 0 && d2 <= 0) q = a;
+    else {
+      const bp = sub(p, b), d3 = dot(ab, bp), d4 = dot(ac, bp);
+      if (d3 >= 0 && d4 <= d3) q = b;
+      else {
+        const cp = sub(p, c), d5 = dot(ab, cp), d6 = dot(ac, cp);
+        const vc = d1 * d4 - d3 * d2, vb = d5 * d2 - d1 * d6, va = d3 * d6 - d5 * d4;
+        if (d6 >= 0 && d5 <= d6) q = c;
+        else if (vc <= 0 && d1 >= 0 && d3 <= 0) { const v = d1 / (d1 - d3); q = [a[0] + ab[0] * v, a[1] + ab[1] * v, a[2] + ab[2] * v]; }
+        else if (vb <= 0 && d2 >= 0 && d6 <= 0) { const w = d2 / (d2 - d6); q = [a[0] + ac[0] * w, a[1] + ac[1] * w, a[2] + ac[2] * w]; }
+        else if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const w = (d4 - d3) / (d4 - d3 + (d5 - d6)); q = [b[0] + (c[0] - b[0]) * w, b[1] + (c[1] - b[1]) * w, b[2] + (c[2] - b[2]) * w]; }
+        else { const den = 1 / (va + vb + vc), v = vb * den, w = vc * den; q = [a[0] + ab[0] * v + ac[0] * w, a[1] + ab[1] * v + ac[1] * w, a[2] + ab[2] * v + ac[2] * w]; }
+      }
+    }
+    const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+    if (d < best) best = d;
+  }
+  return best;
+}

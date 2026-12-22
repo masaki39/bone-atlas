@@ -1,32 +1,7 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { below, toLocal, vertebraFrame } from "../src/anatomy";
-import { Atlas } from "../src/atlas";
-import { flavumColumns, flavumHalf, type BoneGeometry } from "../src/flavum";
-import type { Manifest } from "../src/types";
-
-const root = new URL("../../../assets/", import.meta.url);
-const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("manifest.json", root)), "utf8")) as Manifest;
-const atlas = new Atlas(manifest, "/atlas");
-
-/** glb から位置と添字だけを読む。 */
-function geometry(bone: string): BoneGeometry {
-  const b = readFileSync(fileURLToPath(new URL(`models/${bone}.glb`, root)));
-  const jsonLen = b.readUInt32LE(12);
-  const gltf = JSON.parse(b.subarray(20, 20 + jsonLen).toString("utf8"));
-  const bin = b.subarray(20 + jsonLen + 8);
-  const prim = gltf.meshes[0].primitives[0];
-  const read = (i: number) => {
-    const acc = gltf.accessors[i];
-    const view = gltf.bufferViews[acc.bufferView];
-    const off = bin.byteOffset + (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
-    const n = acc.count * (acc.type === "VEC3" ? 3 : 1);
-    const buf = bin.buffer.slice(off, off + n * 4);
-    return acc.componentType === 5126 ? new Float32Array(buf) : acc.componentType === 5125 ? new Uint32Array(buf) : new Uint16Array(bin.buffer.slice(off, off + n * 2));
-  };
-  return { positions: read(prim.attributes.POSITION), index: read(prim.indices) };
-}
+import { flavumColumns, flavumHalf } from "../src/flavum";
+import { atlas, geometry } from "./helpers";
 
 describe("flavum attachment", () => {
   for (const joint of ["L3", "L4", "C4", "C5", "T10"]) {

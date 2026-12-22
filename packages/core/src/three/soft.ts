@@ -6,6 +6,16 @@ import { flavumColumns, flavumHalf, flavumLateralProfile } from "../flavum";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
 
 const RING = 28;
+
+/**
+ * 硬膜管の半径 (mm)。level は椎骨 ID か "top" (延髄側) / "bottom" (仙骨側)、squeeze は圧迫後に残る径の割合。
+ * 腰椎は脊柱管の前後壁から 1 mm ほど離して、正常では脊柱管が開いて見えるようにする。
+ */
+export function duraRadius(level: string, squeeze = 1): number {
+  const region = regionOf(level === "top" ? "C1" : level === "bottom" ? "sacrum" : level);
+  const base = region === "lumbar" || level === "bottom" ? 5.5 : region === "thoracic" ? 6.2 : 7.2;
+  return base * Math.max(0.45, squeeze);
+}
 /** 黄色靱帯の、上下の椎弓のあいだの行数 */
 const FLAVUM_SPAN = 6;
 
@@ -150,7 +160,7 @@ export class SoftTissue {
     const pts = [first, ...centers, last];
     const levels = ["top", ...c.anchors.map((x) => x.level), "bottom"];
     const squeeze = (lv: string) => shift[lv] ?? 1;
-    const duraR = levels.map((lv) => (regionOf(lv === "top" ? "C1" : lv === "bottom" ? "sacrum" : lv) === "lumbar" || lv === "bottom" ? 7 : lv.startsWith("T") ? 6.2 : 7.2) * Math.max(0.45, squeeze(lv)));
+    const duraR = levels.map((lv) => duraRadius(lv, squeeze(lv)));
     // 脊髄は L1 で終わる (脊髄円錐)
     const endIdx = levels.indexOf("L1") >= 0 ? levels.indexOf("L1") + 1 : levels.length - 1;
     const cordPts = pts.slice(0, endIdx + 1);
