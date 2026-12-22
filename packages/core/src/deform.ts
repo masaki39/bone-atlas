@@ -119,8 +119,8 @@ function frenchHinge(f: VertebraFrame): { l: number; a: number } {
 }
 
 /**
- * 切り口が平面になる切除を、平面の木で表す (三角形の途中で切って、断面にふたができる)。
- * ここにない切除は null で、三角形ごとに classifyPoint で分ける。
+ * 切除を平面の木で表す (three/solid.ts が三角形の途中で切って、断面にふたをする)。
+ * 三角形ごとに残す / 除くを選ぶと断面がギザギザになるので、新しい切除も必ずここに平面で書く。
  */
 export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
   if (cut.kind === "parsDefect") {
@@ -179,7 +179,77 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
       above: "keep",
     };
   }
-  return null;
+  const h = f.height;
+  const s = cut.side === "R" ? -1 : 1;
+  // 椎弓の後ろの面から脊柱管の中まで (脊柱管の前半分・椎体には届かない)
+  const behind: CutPlane = { n: [0, 0, 1], k: f.aCanalPost + 3 };
+  const arch: CutPlane = { n: [0, 0, 1], k: f.aPost - 1 };
+  /** 椎骨の下部 (inferior) か上部 (superior) を、u の深さ d (椎体高に対する割合) まで */
+  const level = (inf: number, sup: number): { plane: CutPlane; edge: number; dir: number } =>
+    cut.part === "superior"
+      ? { plane: { n: [0, -1, 0], k: -(f.uSup - sup * h) }, edge: f.uSup - sup * h, dir: -1 }
+      : { plane: { n: [0, 1, 0], k: f.uInf + inf * h }, edge: f.uInf + inf * h, dir: 1 };
+  /** 内側 l0 から外側 l1 までの窓。骨に残る側の角を斜めに落として、縁をなだらかなアーチにする (推定: 見て合わせた形) */
+  const window = (l0: number, l1: number, lv: ReturnType<typeof level>): CutPlane[] => {
+    const r = Math.min(0.32 * (l1 - l0), 0.3 * h);
+    const corner = (l: number, out: number): CutPlane[] =>
+      [22.5, 45, 67.5].map((deg) => {
+        const [c, d] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
+        // 角の内側に中心を置いた半径 r の円に接する平面
+        const [cl, cu] = [l - out * r, lv.edge - lv.dir * r];
+        return { n: [s * out * c, lv.dir * d, 0], k: out * c * cl + lv.dir * d * cu + r };
+      });
+    return [lv.plane, { n: [-s, 0, 0], k: -l0 }, { n: [s, 0, 0], k: l1 }, ...corner(l0, -1), ...corner(l1, 1)];
+  };
+
+  switch (cut.kind) {
+    case "laminectomy":
+      return region([behind, { n: [1, 0, 0], k: f.laminaHalf }, { n: [-1, 0, 0], k: f.laminaHalf }]);
+    case "hemilaminectomy":
+      return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 11) }, { n: [-s, 0, 0], k: 1 }, { n: [s, 0, 0], k: f.laminaHalf }]);
+    case "laminotomy":
+      // 棘突起は残す
+      return region([behind, { n: [0, 0, -1], k: -(f.aCanalPost - 13) }, ...window(1, f.laminaHalf * 1.05, level(0.4, 0.25))]);
+    case "facetectomy":
+      return region([arch, ...window(f.laminaHalf * 0.55, f.laminaHalf * 2, level(0.35, 0.3))]);
+    case "ponte":
+      return region([arch, level(0.4, 0.25).plane]);
+    case "pso": {
+      // 前縁を頂点にした楔と、椎弓根より後ろ
+      const slope = Math.tan((((cut.angle ?? 30) / 2) * Math.PI) / 180);
+      const uc = (f.uSup + f.uInf) / 2 + 0.1 * h;
+      const lip = slope * (f.aAnt + 1);
+      return {
+        plane: arch,
+        below: "removed",
+        above: {
+          plane: { n: [0, 1, slope], k: uc + lip },
+          below: { plane: { n: [0, -1, slope], k: -uc + lip }, below: "removed", above: "keep" },
+          above: "upper",
+        },
+      };
+    }
+    case "chance":
+      return { plane: { n: [0, 1, 0], k: (f.uSup + f.uInf) / 2 + 0.05 * h }, below: "keep", above: "upper" };
+    case "corpectomy":
+      return region([{ n: [0, 0, -1], k: -(f.aPost - 1) }, { n: [1, 0, 0], k: f.halfWidth * 1.3 }, { n: [-1, 0, 0], k: f.halfWidth * 1.3 }]);
+    case "vcr":
+      return "removed";
+    case "laminoplastyOpen":
+      // 開く側の溝は切り離す。反対側 (ヒンジ) は残す。
+      return region([behind, { n: [1, 0, 0], k: f.laminaHalf }, { n: [-1, 0, 0], k: f.laminaHalf }], {
+        plane: { n: [s, 0, 0], k: f.laminaHalf - 2.2 },
+        below: s > 0 ? "flapL" : "flapR",
+        above: "removed",
+      });
+    default:
+      return null;
+  }
+}
+
+/** すべての平面の below 側 (凸の領域) を inside、ほかを残す木。 */
+function region(planes: CutPlane[], inside: CutTree = "removed"): CutTree {
+  return planes.reduceRight<CutTree>((tree, plane) => ({ plane, below: tree, above: "keep" }), inside);
 }
 
 function labelInTree(tree: CutTree, [l, u, a]: Local): PieceLabel {
@@ -189,56 +259,8 @@ function labelInTree(tree: CutTree, [l, u, a]: Local): PieceLabel {
 }
 
 export function classifyPoint(cut: CutSpec, f: VertebraFrame, p: Vec3): PieceLabel {
-  const local = toLocal(f, p);
   const tree = cutTree(cut, f);
-  if (tree) return labelInTree(tree, local);
-  const [l, u, a] = local;
-  const h = f.height;
-  const s = cut.side === "R" ? -1 : 1;
-  const lamina = a < f.aCanalPost + 3 && Math.abs(l) < f.laminaHalf;
-  const arch = a < f.aPost - 1;
-
-  switch (cut.kind) {
-    case "laminectomy":
-      return lamina ? "removed" : "keep";
-    case "hemilaminectomy":
-      return a < f.aCanalPost + 3 && a > f.aCanalPost - 11 && s * l > -1 && s * l < f.laminaHalf ? "removed" : "keep";
-    case "laminotomy": {
-      const zone = a < f.aCanalPost + 3 && a > f.aCanalPost - 13 && s * l > -1 && s * l < f.laminaHalf * 1.05;
-      const level = cut.part === "superior" ? u > f.uSup - 0.25 * h : u < f.uInf + 0.4 * h;
-      return zone && level ? "removed" : "keep";
-    }
-    case "facetectomy": {
-      const zone = arch && s * l > f.laminaHalf * 0.55 && s * l < f.laminaHalf * 2.0;
-      const level = cut.part === "superior" ? u > f.uSup - 0.3 * h : u < f.uInf + 0.35 * h;
-      return zone && level ? "removed" : "keep";
-    }
-    case "ponte": {
-      const level = cut.part === "superior" ? u > f.uSup - 0.25 * h : u < f.uInf + 0.4 * h;
-      return arch && level ? "removed" : "keep";
-    }
-    case "pso": {
-      if (arch) return "removed";
-      const half = ((cut.angle ?? 30) / 2) * (Math.PI / 180);
-      const uc = (f.uSup + f.uInf) / 2 + 0.1 * h;
-      const phi = Math.atan2(u - uc, f.aAnt + 1 - a);
-      return Math.abs(phi) < half ? "removed" : phi > 0 ? "upper" : "keep";
-    }
-    case "chance":
-      return u > (f.uSup + f.uInf) / 2 + 0.05 * h ? "upper" : "keep";
-    case "corpectomy":
-      return a > f.aPost - 1 && Math.abs(l) < f.halfWidth * 1.3 ? "removed" : "keep";
-    case "vcr":
-      return "removed";
-    case "laminoplastyOpen": {
-      if (!lamina) return "keep";
-      // 開く側の溝は切り離す。反対側 (ヒンジ) は残す。
-      if (s * l > f.laminaHalf - 2.2) return "removed";
-      return s > 0 ? "flapL" : "flapR";
-    }
-    default:
-      return "keep";
-  }
+  return tree ? labelInTree(tree, toLocal(f, p)) : "keep";
 }
 
 /** 複数の切除をまとめる: removed が最優先、次に移動する部分。 */

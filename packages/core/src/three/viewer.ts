@@ -27,7 +27,7 @@ import {
 import { Rig } from "./rig";
 import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
-import { cutSolid } from "./solid";
+import { cutSolidAll } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
@@ -673,54 +673,26 @@ export class AtlasViewer {
       }
       full.removeFromParent();
       const rest = this.restPositions.get(id)!;
-      const index = full.geometry.index!;
       if (this.buildSolidPieces(id, full, rest, myCuts)) continue;
-      const groups = new Map<PieceLabel, number[]>();
-      const tri: Vec3 = [0, 0, 0];
-      for (let i = 0; i < index.count; i += 3) {
-        const a = index.getX(i) * 3;
-        const b = index.getX(i + 1) * 3;
-        const c = index.getX(i + 2) * 3;
-        tri[0] = (rest[a] + rest[b] + rest[c]) / 3;
-        tri[1] = (rest[a + 1] + rest[b + 1] + rest[c + 1]) / 3;
-        tri[2] = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
-        const label = classifyPointAll(myCuts, this.boneFrame, id, tri);
-        let arr = groups.get(label);
-        if (!arr) groups.set(label, (arr = []));
-        arr.push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
-      }
-      const list: THREE.Mesh[] = [];
-      for (const [label, idx] of groups) {
-        if (label === "removed" && !this.showResected) continue;
-        const g = new THREE.BufferGeometry();
-        g.setAttribute("position", full.geometry.getAttribute("position"));
-        g.setAttribute("normal", full.geometry.getAttribute("normal"));
-        g.setIndex(idx);
-        const mesh = new THREE.Mesh(g, label === "removed" ? this.resectedMaterial : full.material);
-        mesh.name = `${id}:${label}`;
-        mesh.userData.bone = id;
-        mesh.userData.piece = label;
-        mesh.visible = !this.hidden.has(id);
-        if (label === "removed") mesh.renderOrder = 3;
-        this.segmentForLabel(id, label).add(mesh);
-        list.push(mesh);
-      }
-      this.pieces.set(id, list);
+      rig.frameOf(id).add(full);
+      full.visible = !this.hidden.has(id);
+      this.pieces.set(id, [full]);
     }
   }
 
-  /** 平面で切れる切除 (cutTree) がある骨を、断面にふたのある部分に分ける。なければ false。 */
+  /** 骨を切除の平面で切り、断面にふたのある部分に分ける。切る平面がなければ false。 */
   private buildSolidPieces(id: string, full: THREE.Mesh, rest: Float32Array, cuts: CutSpec[]): boolean {
     const f = this.boneFrame(id);
-    const cut = f && cuts.find((c) => cutTree(c, f));
-    if (!f || !cut) return false;
-    const others = cuts.filter((c) => c !== cut);
+    if (!f) return false;
+    const trees = cuts.map((c) => cutTree(c, f)).filter((t) => t !== null);
+    if (!trees.length) return false;
+    const french = cuts.some((c) => c.kind === "laminoplastyFrench");
     const normals = full.geometry.getAttribute("normal").array;
     const morph = this.morphs.get(id);
     const list: THREE.Mesh[] = [];
-    for (const [label, g] of cutSolid(rest, normals, full.geometry.index!.array, cutTree(cut, f)!, f, (p) => classifyPointAll(others, this.boneFrame, id, p))) {
+    for (const [label, g] of cutSolidAll(rest, normals, full.geometry.index!.array, trees, f)) {
       // 椎弓形成の溝と割れ目は、開いた椎弓に重なるので赤く残さない
-      if (label === "removed" && (!this.showResected || cut.kind === "laminoplastyFrench")) continue;
+      if (label === "removed" && (!this.showResected || french)) continue;
       const mesh = new THREE.Mesh(g, label === "removed" ? this.resectedMaterial : full.material);
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;

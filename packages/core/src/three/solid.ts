@@ -178,7 +178,6 @@ function addCap(s: Soup, tris: number[], n: Vec3, flip: boolean): void {
 
 /**
  * 骨 (閉じたメッシュ) を木の平面で切り、ラベルごとの閉じた形にする。
- * extra は平面で表せないほかの切除で、三角形ごとに当てる。
  */
 export function cutSolid(
   positions: ArrayLike<number>,
@@ -186,7 +185,6 @@ export function cutSolid(
   index: ArrayLike<number>,
   tree: CutTree,
   f: VertebraFrame,
-  extra: (p: Vec3) => PieceLabel = () => "keep",
 ): Map<PieceLabel, THREE.BufferGeometry> {
   const whole = empty();
   for (let i = 0; i < index.length; i++) {
@@ -240,13 +238,9 @@ export function cutSolid(
   const center = (s: Soup, t: number): Vec3 => [0, 1, 2].map((i) => (s.pos[t * 9 + i] + s.pos[t * 9 + 3 + i] + s.pos[t * 9 + 6 + i]) / 3) as Vec3;
   for (const [label, s] of leaves) {
     let caps = empty();
-    const merged = (t: number, from: Soup) => {
-      const other = extra(center(from, t));
-      return label === "removed" || other === "removed" ? "removed" : other !== "keep" ? other : label;
-    };
     for (let t = 0; t < s.cap.length; t++) {
       if (!s.cap[t]) {
-        push(merged(t, s), s, t);
+        push(label, s, t);
         continue;
       }
       for (let i = t * 9; i < t * 9 + 9; i++) {
@@ -263,7 +257,7 @@ export function cutSolid(
     for (let t = 0; t < caps.cap.length; t++) {
       const c = center(caps, t);
       const beyond: Vec3 = [c[0] + caps.nor[t * 9] * 0.01, c[1] + caps.nor[t * 9 + 1] * 0.01, c[2] + caps.nor[t * 9 + 2] * 0.01];
-      if (at(beyond) !== label) push(merged(t, caps), caps, t);
+      if (at(beyond) !== label) push(label, caps, t);
     }
   }
   const out = new Map<PieceLabel, THREE.BufferGeometry>();
@@ -274,6 +268,54 @@ export function cutSolid(
     out.set(label, geom);
   }
   return out;
+}
+
+/**
+ * 同じ骨の複数の切除を順に当てる。除いた部分はそれ以上切らず、動く部分 (upper など) の残りはその部分のまま。
+ */
+export function cutSolidAll(
+  positions: ArrayLike<number>,
+  normals: ArrayLike<number>,
+  index: ArrayLike<number>,
+  trees: CutTree[],
+  f: VertebraFrame,
+): Map<PieceLabel, THREE.BufferGeometry> {
+  const [first, ...rest] = trees;
+  let out = cutSolid(positions, normals, index, first, f);
+  for (const tree of rest) {
+    const parts = new Map<PieceLabel, THREE.BufferGeometry[]>();
+    const add = (label: PieceLabel, g: THREE.BufferGeometry) => {
+      const at = parts.get(label);
+      if (at) at.push(g);
+      else parts.set(label, [g]);
+    };
+    for (const [label, g] of out) {
+      if (label === "removed") {
+        add(label, g);
+        continue;
+      }
+      const pos = g.getAttribute("position").array;
+      for (const [l, piece] of cutSolid(pos, g.getAttribute("normal").array, Uint32Array.from({ length: pos.length / 3 }, (_, i) => i), tree, f)) add(l === "keep" ? label : l, piece);
+    }
+    out = new Map([...parts].map(([label, list]) => [label, join(list)]));
+  }
+  return out;
+}
+
+function join(list: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  if (list.length === 1) return list[0];
+  const g = new THREE.BufferGeometry();
+  for (const name of ["position", "normal"]) {
+    const arrays = list.map((x) => x.getAttribute(name).array as Float32Array);
+    const all = new Float32Array(arrays.reduce((n, a) => n + a.length, 0));
+    let at = 0;
+    for (const a of arrays) {
+      all.set(a, at);
+      at += a.length;
+    }
+    g.setAttribute(name, new THREE.BufferAttribute(all, 3));
+  }
+  return g;
 }
 
 /** メッシュ (ワールド行列を当てたあと) を高さ y で切った線分。 */

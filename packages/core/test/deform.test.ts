@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { fromLocal, toLocal, vertebraFrame, type VertebraFrame } from "../src/anatomy";
 import { classifyPoint, cutTree, GROOVE, laminoplastyHinges, PARS_GAP, type PieceLabel } from "../src/deform";
 import type { CutSpec } from "../src/scene";
-import { cutSolid, fillSection, sliceAtHeight } from "../src/three/solid";
+import { cutSolid, cutSolidAll, fillSection, sliceAtHeight } from "../src/three/solid";
 import * as THREE from "three";
+import { SCENARIOS } from "../src/scenarios";
 import type { Vec3 } from "../src/types";
 import { atlas, geometry } from "./helpers";
 
@@ -73,6 +74,50 @@ describe("cutSolid", () => {
       }
     });
   }
+});
+
+describe("resections in the scenarios", () => {
+  // 骨と切除の組み合わせごとに 1 回
+  const sets = new Map<string, CutSpec[]>();
+  for (const sc of SCENARIOS) {
+    for (const spec of [sc.before, sc.after]) {
+      for (const bone of new Set((spec.cuts ?? []).map((c) => c.bone))) {
+        const cuts = spec.cuts!.filter((c) => c.bone === bone);
+        sets.set(JSON.stringify(cuts), cuts);
+      }
+    }
+  }
+  const byKind = new Map<string, CutSpec[][]>();
+  for (const cuts of sets.values()) {
+    const name = [...new Set(cuts.map((c) => c.kind))].sort().join(" + ");
+    byKind.set(name, [...(byKind.get(name) ?? []), cuts]);
+  }
+  for (const [name, list] of byKind) {
+    it(`${name}: clean, closed cuts that add up to the whole bone`, () => {
+      for (const cuts of list) {
+        const { bone } = cuts[0];
+        const f = vertebraFrame(atlas, bone)!;
+        const g = geometry(bone);
+        const trees = cuts.map((c) => cutTree(c, f));
+        expect(trees.every(Boolean), `${bone} is cut by planes`).toBe(true);
+        const out = cutSolidAll(g.positions, g.positions, g.index, trees.map((t) => t!), f);
+        const total = volume(whole(g), f.origin);
+        const parts = [...out].map(([label, geom]) => [label, geom.getAttribute("position").array as Float32Array] as const);
+        expect(parts.reduce((s, [, p]) => s + volume(p, f.origin), 0) / total, bone).toBeCloseTo(1, 2);
+        // ふたが欠けると、体積が原点の取り方で変わる
+        for (const [label, p] of parts) expect(Math.abs(volume(p, [f.origin[0] + 100, f.origin[1] - 80, f.origin[2] + 60]) - volume(p, f.origin)) / total, `${bone} ${label}`).toBeLessThan(0.01);
+      }
+    });
+  }
+
+  it("a bilateral laminotomy keeps the spinous process", () => {
+    const f = vertebraFrame(atlas, "L4")!;
+    const at = (side: "L" | "R", l: number, u: number, a: number) => classifyPoint({ bone: "L4", kind: "laminotomy", side, part: "inferior" }, f, fromLocal(f, [l, u, a]));
+    for (const side of ["L", "R"] as const) {
+      expect(at(side, 0, f.uInf, f.aCanalPost - 8)).toBe("keep");
+      expect(at(side, (side === "L" ? 1 : -1) * f.laminaHalf * 0.5, f.uInf, f.aCanalPost - 2)).toBe("removed");
+    }
+  });
 });
 
 /** 三角形が切る平面の上に寝ているか */

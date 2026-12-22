@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Cervical OPLL is drawn as one smooth ridge, thickest in the midline, instead of blocks; it pushes the cord backwards. Mixed type: continuous above, segmental below.
+- Every resection and osteotomy is cut by planes with filled cut faces (it used to pick whole triangles, which left jagged edges); laminotomy and facetectomy windows have rounded corners, and laminotomy keeps the spinous process.
 - `ScenarioText.assumptions`: values that were estimated or chosen for illustration.
 
 ## 0.1.0
