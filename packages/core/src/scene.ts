@@ -1,3 +1,4 @@
+import type { CutPlane } from "./deform";
 import type { Pose } from "./pose";
 import type { Side } from "./types";
 
@@ -69,6 +70,27 @@ export interface CutSpec {
   angle?: number;
   /** dens: 歯突起の前方 (+) / 後方 (−) への転位、jefferson: 片側の外側塊の外方への転位、spinousSplit: 片側の棘突起を外へよける距離 (mm) */
   displacement?: number;
+}
+
+// ------------------------------------------------------------ 椎骨以外の骨折
+
+/** 骨片。数値は骨の局所座標 (l: 外側, u: 近位, a: 前。`limbAxes`)、mm と度。 */
+export interface FragmentSpec {
+  /** 骨片の範囲: すべての平面の表側 (n·p > k)。空なら残り全部 */
+  planes: CutPlane[];
+  /** 回転の中心 (既定は局所座標の原点) */
+  pivot?: [l: number, u: number, a: number];
+  /** l・u・a 軸まわりの回転。u +: 前面が外側へ (外旋)、a +: 外側が近位へ (骨頭側の骨片なら内反) */
+  rotate?: [l: number, u: number, a: number];
+  shift?: [l: number, u: number, a: number];
+  /** 切除する (赤い半透明で残す) */
+  removed?: boolean;
+}
+
+/** 四肢の骨の骨折。fragments は前のものほど優先する。 */
+export interface FractureSpec {
+  bone: string;
+  fragments: FragmentSpec[];
 }
 
 // ------------------------------------------------------------ 軟部組織・靱帯骨化
@@ -207,6 +229,9 @@ export type ImplantSpec =
   | { kind: "plate"; from: string; to: string }
   | { kind: "corpectomyCage"; above: string; below: string; /** 入れる向き (動きの見せ方だけ)。省略で前方 */ approach?: "anterior" | "lateral" | "posterolateral" }
   | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
+  | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
+  | { kind: "femoralLag"; side: Side } // 髄内釘を通って骨頭へ入るラグスクリュー
+  | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }
   | { kind: "tube"; joint: string; approach: ApproachKind; side?: Side; diameter?: number };
@@ -220,12 +245,14 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL";
 
 export interface SceneSpec {
   pose?: Pose;
   morphs?: MorphSpec[];
   cuts?: CutSpec[];
+  /** 四肢の骨の骨折 */
+  fractures?: FractureSpec[];
   soft?: SoftTissueSpec;
   implants?: ImplantSpec[];
   arrows?: ArrowSpec[];

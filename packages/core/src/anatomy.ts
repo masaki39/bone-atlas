@@ -42,16 +42,21 @@ export const endplateKey = (bone: string) => (bone === "sacrum" ? "S1" : bone);
 export const regionOf = (id: string): "cervical" | "thoracic" | "lumbar" | "sacral" =>
   id === "sacrum" ? "sacral" : id[0] === "C" ? "cervical" : id[0] === "T" ? "thoracic" : "lumbar";
 
+/** 骨の局所座標系の軸と原点 (atlas 座標)。 */
+export interface Axes {
+  origin: Vec3;
+  /** 椎骨では患者の左、四肢の骨では外側 */
+  left: Vec3;
+  up: Vec3;
+  ant: Vec3;
+}
+
 /**
  * 椎骨の局所座標系 (静止姿勢、atlas 座標)。
  * left = 患者の左, up = 頭側, ant = 前方。原点 = 椎体中心 (仙骨は S1 上終板中点)。
  */
-export interface VertebraFrame {
+export interface VertebraFrame extends Axes {
   bone: string;
-  origin: Vec3;
-  left: Vec3;
-  up: Vec3;
-  ant: Vec3;
   /** 椎体高 (mm) */
   height: number;
   /** 椎体の前後径 (mm) */
@@ -71,17 +76,17 @@ export interface VertebraFrame {
 
 export type Local = [l: number, u: number, a: number];
 
-export function toLocal(f: VertebraFrame, p: Vec3): Local {
+export function toLocal(f: Axes, p: Vec3): Local {
   const d = sub(p, f.origin);
   return [dot(d, f.left), dot(d, f.up), dot(d, f.ant)];
 }
 
-export function fromLocal(f: VertebraFrame, [l, u, a]: Local): Vec3 {
+export function fromLocal(f: Axes, [l, u, a]: Local): Vec3 {
   return add(f.origin, add(scale(f.left, l), add(scale(f.up, u), scale(f.ant, a))));
 }
 
 /** 局所座標の向きを atlas 座標に。 */
-export function dirFromLocal(f: VertebraFrame, [l, u, a]: Local): Vec3 {
+export function dirFromLocal(f: Axes, [l, u, a]: Local): Vec3 {
   return add(scale(f.left, l), add(scale(f.up, u), scale(f.ant, a)));
 }
 

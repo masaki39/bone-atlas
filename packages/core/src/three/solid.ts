@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { dirFromLocal, type VertebraFrame } from "../anatomy";
+import { dirFromLocal, type Axes } from "../anatomy";
 import type { CutPlane, CutTree, PieceLabel } from "../deform";
 import type { Vec3 } from "../types";
 
@@ -184,7 +184,7 @@ export function cutSolid(
   normals: ArrayLike<number>,
   index: ArrayLike<number>,
   tree: CutTree,
-  f: VertebraFrame,
+  f: Axes,
 ): Map<PieceLabel, THREE.BufferGeometry> {
   const whole = empty();
   for (let i = 0; i < index.length; i++) {
@@ -278,7 +278,7 @@ export function cutSolidAll(
   normals: ArrayLike<number>,
   index: ArrayLike<number>,
   trees: CutTree[],
-  f: VertebraFrame,
+  f: Axes,
 ): Map<PieceLabel, THREE.BufferGeometry> {
   const [first, ...rest] = trees;
   let out = cutSolid(positions, normals, index, first, f);

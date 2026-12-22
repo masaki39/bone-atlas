@@ -26,6 +26,7 @@
 | `pose.ts` | 椎間ごとの動き (`Pose`) と作り方 (`changeLordosis` / `spondylolisthesis` / `scoliosis` …) |
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
+| `fracture.ts` | 椎骨以外の骨の骨折の純関数。骨の局所座標 (`limbAxes`。l: 外側, u: 近位, a: 前。左右同じ数で書ける)、骨片の分け方と動き (`SceneSpec.fractures`)、TAD。ほかの骨に広げるときは `limbAxes` にその骨の座標系を足す |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
@@ -33,6 +34,7 @@
 | `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`、骨切りと後方除圧固定は `osteotomySteps`、骨を切らない整復固定は `fixationSteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
+| `scenarios/hip.ts` | 股関節・大腿骨のシナリオ (整形外科一般・外傷の最初の分野) |
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
@@ -65,6 +67,8 @@ npm への publish はユーザーが行う (`cd packages/core && pnpm publish`)
 
 Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` はしない）。
 
+大腿骨の軸と髄内釘のランドマークは `pipeline/femur.py` が作る。
+
 スクリューの軌道は `pipeline/screws.py` が、軸が骨に収まるように探す (余裕は `meta.clearance`)。描画の太さもこの余裕に合わせて細くなる。
 
 ## 進め方 (自律開発)
@@ -72,7 +76,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 1. はじめに `docs/PROGRESS.md` と、開いている Issue を読む。順番は `review-comment` (ユーザーのコメント) → 着手中の PR → `agent-proposed`。**リポジトリは公開なので、作成者が `masaki39` (OWNER) か自分の Issue だけを扱う。**
 2. 自分で選んだ改善は、着手前に `agent-proposed` の Issue にする。ユーザーが閉じた Issue には着手せず、出し直さない。
 3. Issue 1 件につき PR 1 件。`main` に直接 push しない。PR の本文に `Fixes #番号`、Vercel のプレビューで見る場所、推定した値を書く。手元で `pnpm check` を通し、画像を見てから出す。
-4. CI (test・typecheck・demo build・site:build・cdn) と Vercel がすべて成功したら、自分で squash マージする。失敗したら直す。テストは飛ばさない。マージしたら `main` からブランチを切り直す。
+4. CI (test・typecheck・demo build・site:build・cdn) と Vercel がすべて成功したら、自分でマージする (squash ではなくマージコミット。作業ブランチを `main` に早送りでき、強制プッシュが要らない)。失敗したら直す。テストは飛ばさない。
 5. 文献だけで決められず専門医の目が要るものは `要確認` の Issue に箇条書きでまとめる (1 件に数項目、開いているのは 3 件まで。それ以上たまったら新しく作らず、既存に足す)。返事を待たずに進めてよいが、画面には「推定値」と出す。
 6. 区切りごとに `docs/PROGRESS.md` を同じ PR の中で直す。新しいセッションがそれだけで続きから始められるように書く。
 

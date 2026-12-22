@@ -24,6 +24,7 @@ from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
 from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
+import femur  # noqa: E402
 import spine_detail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -257,6 +258,7 @@ def main() -> None:
     for s in ("R", "L"):
         c, r = heads[s]
         femur_landmarks(lm, meshes[f"femur_{s}"], s, c, r)
+        femur.add_femur(lm, meshes[f"femur_{s}"], s)
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
     sacrum_landmarks(lm, meshes["sacrum"])
     vertebra_landmarks(lm, meshes)

@@ -221,6 +221,9 @@ export class Implants {
     switch (s.kind) {
       case "screw":
       case "parsScrew":
+      case "femoralNail":
+      case "femoralLag":
+      case "femoralLock":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
         break;
       case "cage":
@@ -291,6 +294,12 @@ export class Implants {
         return this.addCorpectomyCage(ctx, spec.above, spec.below);
       case "interspinous":
         return this.addInterspinous(ctx, spec.joint);
+      case "femoralNail":
+        return this.addFemoralNail(ctx, spec.side);
+      case "femoralLag":
+        return this.addFemoralScrew(ctx, spec.side, "lag", 10.5);
+      case "femoralLock":
+        return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "siImplant":
         return this.addSiImplants(ctx, spec.side);
       case "cement":
@@ -532,6 +541,57 @@ export class Implants {
     add(a, b, 13, 11);
     // 羽根は棘突起の横に 8 mm ずつかかる
     for (const l of [6.5, -6.5]) add(shift(fu, a, l, 8), shift(fl, b, l, -8), 2.2, 13);
+  }
+
+  // ------------------------------------------------------------ 大腿骨の髄内釘
+
+  /** 短い髄内釘。寸法は代表的な製品に近い推定 (近位の径 16 mm、遠位の径 11 mm)。 */
+  private addFemoralNail(ctx: SceneContext, side: Side): void {
+    const ids = ["top", "bend", "end"].map((x) => `femoral_nail_${x}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const [top, bend, end] = ids.map((id) => v3(ctx.local(id)));
+    const g = new THREE.Group();
+    // 曲がりの前後をなめらかにつなぐ
+    const at = (a: THREE.Vector3, b: THREE.Vector3, mm: number) => a.clone().add(b.clone().sub(a).setLength(mm));
+    const curve = new THREE.QuadraticBezierCurve3(at(bend, top, 18), bend.clone(), at(bend, end, 18));
+    const pts = [top, ...curve.getPoints(10), at(end, bend, 4)];
+    const radii = pts.map((_, i) => (i <= 1 ? 8 : 8 - 2.5 * Math.min(1, (i - 1) / 10)));
+    pts.push(end);
+    radii.push(3.5);
+    pts.slice(1).forEach((p, i) => {
+      g.add(cylinderBetween(pts[i], p, radii[i], this.materials.ti, radii[i + 1]));
+    });
+    const mesh = new THREE.Group();
+    mesh.name = `femoral-nail-${side}`;
+    mesh.userData.axis = top.clone().sub(bend).normalize();
+    mesh.add(mergeParts(g, this.materials.ti));
+    this.attach(ctx, `femur_${side}`, ctx.local(ids[2]), mesh);
+  }
+
+  /** 髄内釘に通すスクリュー (骨頭へのラグスクリューか、遠位の横止め)。 */
+  private addFemoralScrew(ctx: SceneContext, side: Side, which: "lag" | "lock", d: number): void {
+    const [eid, tid] = [`femoral_${which}_entry_${side}`, `femoral_${which}_tip_${side}`];
+    if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
+    const [entry, tip] = [v3(ctx.local(eid)), v3(ctx.local(tid))];
+    const dir = tip.clone().sub(entry).normalize();
+    const len = entry.distanceTo(tip);
+    const at = (x: number) => entry.clone().addScaledVector(dir, x);
+    const lag = which === "lag";
+    const g = new THREE.Group();
+    g.add(cylinderBetween(at(-3), at(len - d * 0.25), d * 0.42, this.materials.rod));
+    g.add(cylinderBetween(at(len - d * 0.25), tip, d * 0.42, this.materials.rod, d * 0.25));
+    for (let x = lag ? len - 26 : 1; x < len - 2; x += lag ? 3 : 2) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.43, d * 0.08, 6, 20), this.materials.rod);
+      ring.position.copy(at(x));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+      g.add(ring);
+    }
+    if (!lag) g.add(cylinderBetween(at(-3), at(0), d * 0.8, this.materials.rod));
+    const body = new THREE.Group();
+    body.name = `femoral-${which}-${side}`;
+    body.userData.axis = dir.clone().negate();
+    body.add(mergeParts(g, this.materials.rod));
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_nail_end_${side}`), body);
   }
 
   // ------------------------------------------------------------ 仙腸関節固定
