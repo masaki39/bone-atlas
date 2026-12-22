@@ -301,6 +301,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Closing wedge about the anterior cortex (the front is not lengthened)", "Long fusion from T10 to the pelvis (S2AI)", "Watch for bleeding and neurological deficit"],
     "Flatback",
     "After PSO",
+    [STEP_ASSUMPTION_EN],
+    ["Pedicle screws", "Wedge of posterior elements, pedicles and body removed", "Closed about the anterior cortex", "Rods"],
   ),
   "asd-long-fusion": t(
     "ASD correction with LLIF and posterior fusion",
@@ -315,6 +317,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Closing posteriorly (the front opens)", "Correct to a TK of about 40°", "Fuse beyond the ends of the kyphosis"],
     "Kyphosis",
     "After correction",
+    [STEP_ASSUMPTION_EN],
+    ["Pedicle screws", "Facets and part of the laminae removed at each level", "Shortened from behind to correct", "Rods"],
   ),
   "ais-psf": t(
     "Posterior spinal fusion for scoliosis (Lenke 1)",
@@ -329,6 +333,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The most powerful osteotomy (Schwab grade 5)", "Watch the cord for shortening and buckling", "For old fractures or congenital kyphosis"],
     "Angular kyphosis",
     "After VCR",
+    [STEP_ASSUMPTION_EN],
+    ["Screws and a temporary rod on one side", "The whole vertebra removed", "Kyphosis corrected", "Vertebral body cage", "Rod on the other side"],
   ),
   bkp: t(
     "Balloon kyphoplasty (BKP)",

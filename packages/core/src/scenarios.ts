@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, interbodySteps, L, LUMBAR, m, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, interbodySteps, L, LUMBAR, m, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -863,8 +863,11 @@ const DEFS: ScenarioDef[] = [
       implants: fusion(["T10", "T11", "T12", "L1", "L2", "L4", "L5"], { pelvis: true }),
       overlays: ["sva", "pelvic"],
     },
+    steps: (before, after) => osteotomySteps(before, after),
+    stepLabels: ["椎弓根スクリューを挿入", "後方要素・椎弓根・椎体を楔状に切除", "前縁を支点に閉じる", "ロッドで固定"],
     beforeLabel: "フラットバック",
     afterLabel: "PSO 後",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "asd-long-fusion",
@@ -912,8 +915,11 @@ const DEFS: ScenarioDef[] = [
       implants: fusion(vertebraRange("T3", "L1")),
       overlays: ["kyphosis"],
     },
+    steps: (before, after) => osteotomySteps(before, after),
+    stepLabels: ["椎弓根スクリューを挿入", "椎間関節と椎弓の一部を多椎間で切除", "後方を縮めて矯正", "ロッドで固定"],
     beforeLabel: "後弯",
     afterLabel: "矯正後",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "ais-psf",
@@ -954,11 +960,14 @@ const DEFS: ScenarioDef[] = [
       morphs: RIGID_KYPHOSIS.morphs,
       pose: { joints: { T11: { flexion: -4 }, T12: { flexion: -4 } } },
       cuts: [{ bone: "T12", kind: "vcr" }],
-      implants: [{ kind: "corpectomyCage", above: "T11", below: "L1" }, ...fusion(["T9", "T10", "T11", "L1", "L2", "L3"])],
+      implants: [{ kind: "corpectomyCage", above: "T11", below: "L1", approach: "posterolateral" }, ...fusion(["T9", "T10", "T11", "L1", "L2", "L3"])],
       overlays: ["sva"],
     },
+    steps: (before, after) => osteotomySteps(before, after, { temporaryRod: true }),
+    stepLabels: ["スクリューと片側の仮ロッド", "椎骨を 1 つまるごと切除", "後弯を矯正", "椎体置換ケージを挿入", "反対側のロッドで固定"],
     beforeLabel: "角状後弯",
     afterLabel: "VCR 後",
+    assumptions: [STEP_ASSUMPTION],
   },
   {
     id: "bkp",

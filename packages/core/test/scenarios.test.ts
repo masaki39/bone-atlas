@@ -1,12 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { vertebraFrame } from "../src/anatomy";
 import { classifyPointAll, morphPoint } from "../src/deform";
-import { measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIOS, stageAt } from "../src/scenarios";
+import { measureById, scenarioFromJSON, scenarioStages, scenarioToJSON, SCENARIO_BY_ID, SCENARIOS, stageAt } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 // アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
 import { atlas } from "./helpers";
 
 describe("scenarios", () => {
+  it("osteotomies: the screws come first, the shape changes only after the resection, and the rods hold it last", () => {
+    for (const id of ["pso", "vcr", "ponte-scheuermann"]) {
+      const s = SCENARIO_BY_ID[id];
+      const [screwed, resected, corrected] = s.steps!;
+      expect(screwed.cuts, id).toBeUndefined();
+      expect(screwed.implants!.some((i) => i.kind === "screw"), id).toBe(true);
+      expect(resected.pose, id).toEqual(s.before.pose);
+      expect(resected.cuts!.map((c) => c.bone), id).toEqual(s.after.cuts!.map((c) => c.bone));
+      expect(corrected.pose, id).toEqual(s.after.pose);
+      expect(s.steps!.at(-1)!.implants!.length, id).toBeLessThan(s.after.implants!.length);
+    }
+  });
+
   it("steps: every move has a label in both languages, and an implant never leaves again", () => {
     const stepped = SCENARIOS.filter((s) => s.steps);
     expect(stepped.map((s) => s.id)).toContain("acdf");

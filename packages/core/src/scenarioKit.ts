@@ -1,4 +1,5 @@
 import { vertebraRange } from "./anatomy";
+import { replacedDiscs } from "./discfit";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import type { ScenarioText } from "./scenarios.en";
@@ -80,6 +81,25 @@ export function interbodySteps(before: SceneSpec, after: SceneSpec, joints: stri
   if (!after.cuts?.length) return steps;
   // 骨を切除した時点では椎間板はまだある
   return [{ ...excised, soft: { ...after.soft, degenerated: before.soft?.degenerated } }, ...steps];
+}
+
+/**
+ * 骨切り術の途中の状態: スクリュー → 骨を切除 (形はまだ動かない) → 矯正 → (ケージ) 。最後の動き (after) でロッドが入る。
+ * temporaryRod: 切除の前に片側 (左) の仮ロッドを入れ、そのまま残す (前後の柱が離れる VCR 用)。
+ */
+export function osteotomySteps(before: SceneSpec, after: SceneSpec, opts: { temporaryRod?: boolean } = {}): SceneSpec[] {
+  const all = after.implants ?? [];
+  const kind = (k: ImplantSpec["kind"]) => all.filter((i) => i.kind === k);
+  const rod = opts.temporaryRod ? kind("rod").slice(0, 1) : [];
+  const cages = [...kind("corpectomyCage"), ...kind("cage")];
+  const held = [...kind("screw"), ...rod];
+  // 椎骨をまるごと切除すると、上下の椎間板も一緒になくなる
+  const removed = replacedDiscs(after);
+  const soft = removed.length ? { ...after.soft, removed } : after.soft;
+  const screwed: SceneSpec = { ...before, ghost: after.ghost, implants: held };
+  const resected: SceneSpec = { ...after, soft, pose: before.pose, morphs: before.morphs, cuts: after.cuts?.map((c) => (c.kind === "pso" ? { ...c, angle: 0 } : c)), implants: held };
+  const corrected: SceneSpec = { ...after, soft, implants: held };
+  return [screwed, resected, corrected, ...(cages.length ? [{ ...corrected, implants: [...cages, ...held] }] : [])];
 }
 
 /** 手順のあるシナリオに共通の但し書き */

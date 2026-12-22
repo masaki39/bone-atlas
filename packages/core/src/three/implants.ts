@@ -214,8 +214,14 @@ export class Implants {
       case "siImplant":
         local("sacrum", lateral(s.side));
         break;
-      case "plate":
       case "corpectomyCage":
+        if (s.approach === "posterolateral") {
+          local(s.above, approachDirection("posterolateral", "L").dir);
+          break;
+        }
+        out.set(0, 0, 1);
+        break;
+      case "plate":
         out.copy((object.userData.axis as THREE.Vector3 | undefined) ?? new THREE.Vector3(0, 0, 1));
         break;
       case "rod":
