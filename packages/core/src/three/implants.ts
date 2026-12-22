@@ -441,6 +441,8 @@ export class Implants {
         });
       case "brimPlate":
         return this.addContouredPlate(ctx, { bone: `hip_${spec.side}`, prefix: "brim_plate", side: spec.side, points: 9, screws: [1, 2, 8, 9], ends: [5, 5], radius: 1.75, name: "brim-plate", lift: 0.8 }, () => ({ half: 5 }));
+      case "ccButtons":
+        return this.addCoracoclavicularButtons(ctx, spec.side);
       case "latarjetScrews":
         // 刺入点は移したあとの骨片の上にあるので、動かない肩甲骨の側の先端に付ける
         return this.addPegs(ctx, `scapula_${spec.side}`, "latarjet_screw", spec.side, 2, 2, "latarjet-screw", true);
@@ -880,6 +882,24 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(out, 1), h.clone().addScaledVector(out, 2.8), radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
+  }
+
+  /** 烏口鎖骨間の固定: 鎖骨の上と烏口突起の下のボタンを、孔に通したテープでつなぐ */
+  private addCoracoclavicularButtons(ctx: SceneContext, side: Side): void {
+    const [clavicle, scapula] = [`clavicle_${side}`, `scapula_${side}`];
+    const [top, under] = [`cc_clavicle_top_${side}`, `cc_coracoid_under_${side}`];
+    if (![top, under].every((id) => ctx.atlas.landmarks.has(id))) return;
+    const [a, b] = [ctx.local(top), ctx.local(under)];
+    for (const [bone, p, up] of [[clavicle, a, 1], [scapula, b, -1]] as const) {
+      const g = new THREE.Group();
+      g.name = `cc-button-${bone}`;
+      g.add(cylinderBetween(v3(p).add(new THREE.Vector3(0, -0.4 * up, 0)), v3(p).add(new THREE.Vector3(0, 1.4 * up, 0)), 5, this.materials.ti));
+      this.attach(ctx, bone, p, g);
+    }
+    const tape = new Strut({ a: { bone: clavicle, p: a }, b: { bone: scapula, p: b }, normal: [0, 0, 1], width: 2.4, thickness: 2.4, material: this.materials.polyethylene, round: true });
+    tape.mesh.name = `cc-tape-${side}`;
+    this.struts.push(tape);
+    this.addHeld(tape.mesh);
   }
 
   private addTibialPlate(ctx: SceneContext, side: Side): void {

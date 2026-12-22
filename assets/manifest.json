@@ -5439,6 +5439,54 @@
       "method": "auto"
     },
     {
+      "id": "cc_clavicle_top_R",
+      "bone": "clavicle_R",
+      "name_en": "Coracoclavicular tunnel, top of clavicle",
+      "name_ja": "烏口鎖骨間の孔 (鎖骨の上面)",
+      "position": [
+        -120.38,
+        541.76,
+        -4.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_clavicle_under_R",
+      "bone": "clavicle_R",
+      "name_en": "Coracoclavicular tunnel, underside of clavicle",
+      "name_ja": "烏口鎖骨間の孔 (鎖骨の下面)",
+      "position": [
+        -120.38,
+        534.55,
+        -4.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_coracoid_top_R",
+      "bone": "scapula_R",
+      "name_en": "Coracoclavicular tunnel, top of coracoid base",
+      "name_ja": "烏口鎖骨間の孔 (烏口突起の上面)",
+      "position": [
+        -120.38,
+        526.45,
+        -4.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_coracoid_under_R",
+      "bone": "scapula_R",
+      "name_en": "Coracoclavicular tunnel, underside of coracoid base",
+      "name_ja": "烏口鎖骨間の孔 (烏口突起の下面)",
+      "position": [
+        -120.38,
+        508.62,
+        -4.04
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -9598,6 +9646,54 @@
         140.3,
         484.76,
         -27.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_clavicle_top_L",
+      "bone": "clavicle_L",
+      "name_en": "Coracoclavicular tunnel, top of clavicle",
+      "name_ja": "烏口鎖骨間の孔 (鎖骨の上面)",
+      "position": [
+        118.84,
+        542.76,
+        -7.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_clavicle_under_L",
+      "bone": "clavicle_L",
+      "name_en": "Coracoclavicular tunnel, underside of clavicle",
+      "name_ja": "烏口鎖骨間の孔 (鎖骨の下面)",
+      "position": [
+        118.84,
+        533.33,
+        -7.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_coracoid_top_L",
+      "bone": "scapula_L",
+      "name_en": "Coracoclavicular tunnel, top of coracoid base",
+      "name_ja": "烏口鎖骨間の孔 (烏口突起の上面)",
+      "position": [
+        118.84,
+        525.48,
+        -7.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cc_coracoid_under_L",
+      "bone": "scapula_L",
+      "name_en": "Coracoclavicular tunnel, underside of coracoid base",
+      "name_ja": "烏口鎖骨間の孔 (烏口突起の下面)",
+      "position": [
+        118.84,
+        506.57,
+        -7.82
       ],
       "method": "auto"
     },

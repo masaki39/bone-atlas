@@ -287,6 +287,7 @@ def main() -> None:
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
+        scapula.add_coracoclavicular(lm, meshes[f"clavicle_{s}"], meshes[f"scapula_{s}"], s)
     sacrum_landmarks(lm, meshes["sacrum"])
     pelvis.add_pelvis(lm, meshes)
     for s in ("R", "L"):

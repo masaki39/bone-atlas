@@ -512,6 +512,16 @@ export function clavicleShaftFracture(side: Side, m: { shortening?: number; drop
   ];
 }
 
+/** 肩鎖関節脱臼。鎖骨は残り、肩甲骨と腕が下がる。drop: 下がる量、medial: 内側へ寄る量 (mm)、elevation: 鎖骨が胸鎖関節を中心に上がる角度 (度) */
+export function acromioclavicularDislocation(side: Side, m: { drop?: number; medial?: number; elevation?: number } = {}): FractureSpec[] {
+  const frame = `clavicle_${side}`;
+  const shift: Local = [-(m.medial ?? 0), -(m.drop ?? 0), 0];
+  return [
+    { bone: frame, fragments: [{ planes: [], pivot: [-72, 0, 0], rotate: [0, 0, m.elevation ?? 0] }] },
+    ...["scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 // ------------------------------------------------------------ 膝蓋骨・肘頭
 
 /** 膝蓋骨の横骨折。gap: 大腿四頭筋に引かれて近位の骨片が上がる量、forward: 大腿骨の前面に乗って前へ出る量 (mm)、tilt: 前が開く角度 (度)。 */

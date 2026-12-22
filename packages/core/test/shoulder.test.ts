@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { fractureAxes, fragmentAt, latarjetScapula, moveFragment, shoulderDislocation } from "../src/fracture";
+import { acromioclavicularDislocation, fractureAxes, fragmentAt, latarjetScapula, moveFragment, shoulderDislocation } from "../src/fracture";
 import { toLocal } from "../src/anatomy";
+import { SCENARIOS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
+import { coracoclavicularDistance } from "../src/measures";
 import { distance, dot, normalize } from "../src/vec";
 import type { Vec3 } from "../src/types";
 import { atlas, geometry, insideMesh } from "./helpers";
@@ -76,6 +78,29 @@ describe("Latarjet procedure", () => {
         const bed = (toLocal(f, a)[2] - 5) / (toLocal(f, a)[2] - toLocal(f, b)[2]);
         for (let t = bed; t < 0.93; t += 0.05) expect(insideMesh(geometry(`scapula_${s}`), on(t)), `${s} ${i} ${t}`).toBe(true);
         expect(toLocal(f, b)[0]).toBeLessThan(-6);
+      }
+    }
+  });
+});
+
+describe("acromioclavicular dislocation", () => {
+  it("widens the coracoclavicular space by 100–300% (Rockwood type V) and closes it again", () => {
+    const [scenario] = SCENARIOS.filter((x) => x.id === "ac-joint-dislocation");
+    const normal = coracoclavicularDistance(at, "L");
+    const wide = coracoclavicularDistance(posedLookup(atlas, {}, [], scenario.after.fractures), "L");
+    expect(wide / normal - 1).toBeGreaterThan(1);
+    expect(wide / normal - 1).toBeLessThan(3);
+    for (const s of SIDES) expect(coracoclavicularDistance(posedLookup(atlas, {}, [], acromioclavicularDislocation(s)), s)).toBeCloseTo(coracoclavicularDistance(at, s), 6);
+  });
+
+  it("the tunnel is vertical, 25 mm from the end of the clavicle, and inside both bones", () => {
+    for (const s of SIDES) {
+      const [a, b, c, d] = ["clavicle_top", "clavicle_under", "coracoid_top", "coracoid_under"].map((x) => at(`cc_${x}_${s}`));
+      const end = Math.max(...points(`clavicle_${s}`).map((p) => Math.abs(p[0])));
+      expect(end - Math.abs(a[0])).toBeCloseTo(25, 0);
+      for (const [bone, p, q] of [["clavicle", a, b], ["scapula", c, d]] as const) {
+        expect(p[1] - q[1]).toBeGreaterThan(6);
+        for (const t of [0.1, 0.5, 0.9]) expect(insideMesh(geometry(`${bone}_${s}`), [p[0], p[1] + (q[1] - p[1]) * t, p[2]]), `${bone} ${s} ${t}`).toBe(true);
       }
     }
   });

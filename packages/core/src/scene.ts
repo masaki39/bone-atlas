@@ -289,6 +289,7 @@ export type ImplantSpec =
   | { kind: "transsacralScrew"; diameter?: number; /** 通す高さ (既定は S1) */ level?: "S1" | "S2" } // 左の腸骨から仙骨の椎体を通って右の腸骨へ抜けるスクリュー
   | { kind: "distalFemoralPlate"; side: Side } // 大腿骨遠位の外側ロッキングプレート
   | { kind: "condyleScrews"; side: Side } // そのプレートの顆部のスクリュー
+  | { kind: "ccButtons"; side: Side } // 鎖骨と烏口突起の孔に通したテープと、両端のボタン
   | { kind: "latarjetScrews"; side: Side } // 移した烏口突起を関節窩の前縁に留める 2 本のスクリュー
   | { kind: "brimPlate"; side: Side } // 骨盤の分界線に沿うプレート (仙腸関節の前から恥骨体)
   | { kind: "columnScrews"; side: Side } // 後柱のスクリューと、前下腸骨棘から関節の上を通るスクリュー
@@ -311,7 +312,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "shoulderCenterL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "coracoclavicularL" | "shoulderCenterL";
 
 export interface SceneSpec {
   pose?: Pose;

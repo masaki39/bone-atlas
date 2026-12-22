@@ -112,6 +112,7 @@
 - Eleven diseases and injuries of the spinal canal are shown in a midsagittal section, as on MRI (cervical myelopathy, OPLL, epidural hematoma and abscess, burst fracture, discitis, thoracic herniation, lumbar stenosis). Tinted bones keep their tint on the cut face.
 - New scenarios `anterior-shoulder-dislocation` (with a Hill–Sachs lesion) and `latarjet`, the `latarjetScrews` implant, and the fracture frame `glenoid_L` / `glenoid_R`.
 - French-door laminoplasty no longer claims less bleeding than the open-door method; comparisons found no difference.
+- New scenarios `ac-joint-dislocation` and `coracoclavicular-fixation`, the `ccButtons` implant, the measure `CCD-L` / `CCD-R` (coracoclavicular distance) and the overlay `coracoclavicularL`.
 
 ## 0.1.0
 

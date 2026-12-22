@@ -1,4 +1,4 @@
-import { clavicleShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation } from "../fracture";
+import { acromioclavicularDislocation, clavicleShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -17,6 +17,10 @@ const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shor
 const JOINT: SceneSpec = { soft: none, heading: -28 };
 const JOINT_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberosity_L", "humeral_plate5_L"];
 const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5 })], overlays: ["acromiohumeralL"] };
+
+/** Rockwood V 型: 烏口鎖骨間が反対側より 100〜300% 広い */
+const acDislocated: SceneSpec = { fractures: acromioclavicularDislocation("L", { drop: 13, medial: 2, elevation: 1 }), soft: none, overlays: ["coracoclavicularL"] };
+const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 側面から見ると重なる反対側の肩 */
 const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
@@ -277,6 +281,85 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Front rim missing",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The size of the defect (about a quarter of the front-to-back width of the glenoid), the length of coracoid cut (24 mm), the position of the graft and how much of its underside is flattened are chosen for illustration", "The position and direction of the 4 mm screws (10° medial to the joint surface) are fitted to this model", "The tendons and ligaments of the coracoid, the subscapularis and the capsule are not drawn"],
+    },
+  },
+  {
+    id: "ac-joint-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "肩鎖関節脱臼 (左、Rockwood V 型)",
+    name_en: "Acromioclavicular joint dislocation (left, Rockwood type V)",
+    summary: "鎖骨と肩峰、鎖骨と烏口突起をつなぐ靱帯が切れ、腕の重みで肩甲骨ごと下がる。取り残された鎖骨の外側端が、皮膚の下で浮き上がって見える。",
+    points: [
+      "肩から落ちるなどして肩峰に強い力がかかると起こる。肩の外傷の約 9% で、20〜40 歳の男性に多い",
+      "烏口突起と鎖骨の間の広がりで重さを分ける (Rockwood 分類)。反対側より 25〜100% 広いものが III 型、100〜300% 広いものが V 型",
+      "I・II 型は三角巾などで治す。III 型は、手術をしてもしなくても肩の機能に差がなかったと報告されている",
+      "鎖骨が後ろへずれる IV 型と、V 型では手術を考える",
+    ],
+    groups: GROUPS,
+    focus: AC_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: m("CCD-L"),
+    before: { soft: none, overlays: ["coracoclavicularL"] },
+    after: acDislocated,
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["肩甲骨と腕が下がる量 (13 mm)・内側へ寄る量 (2 mm) と、鎖骨の上がる角度 (1°) は、V 型の範囲に入るように決めた値", "烏口鎖骨間距離は、鎖骨の外側端から 25 mm の位置で骨どうしの間を測った値。X 線での測り方とは少し違う", "靱帯、関節円板、筋肉は描いていない"],
+    en: {
+      name: "Acromioclavicular joint dislocation (left, Rockwood type V)",
+      summary: "The ligaments joining the clavicle to the acromion and to the coracoid are torn, and the weight of the arm pulls the scapula down. The outer end of the clavicle is left behind and stands out under the skin.",
+      points: [
+        "It happens when a strong force hits the acromion, as in a fall onto the shoulder. It makes up about 9% of shoulder injuries and is most common in men aged 20–40",
+        "Severity is graded by how far the space between coracoid and clavicle widens (Rockwood). Compared with the other side, 25–100% wider is type III and 100–300% wider is type V",
+        "Types I and II are treated in a sling. For type III, shoulder function was reported to be no different with or without surgery",
+        "Surgery is considered for type IV, where the clavicle moves backwards, and for type V",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["The drop (13 mm) and medial shift (2 mm) of the scapula and arm and the 1° rise of the clavicle are chosen to fall within type V", "The coracoclavicular distance is measured between the bones 25 mm from the outer end of the clavicle, which differs slightly from the radiographic method", "The ligaments, articular disc and muscles are not drawn"],
+    },
+  },
+  {
+    id: "coracoclavicular-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "肩鎖関節脱臼のスーチャーボタン固定 (左)",
+    name_en: "Suture-button fixation of an acromioclavicular dislocation (left)",
+    summary: "下がった肩を持ち上げて関節を合わせ、鎖骨と烏口突起の付け根に縦の孔を開ける。孔に通した強いテープを、上下のボタンで留める。",
+    points: [
+      "切れた靱帯の代わりにテープが鎖骨と烏口突起をつなぎとめ、靱帯が治るのを待つ",
+      "鎖骨にフックプレートを掛ける方法と比べて、肩峰の下が削れず、抜去の手術も要らない",
+      "弱点は、テープの緩みやボタンの沈み込みで再びずれること (文献のまとめで約 27%)。鎖骨や烏口突起の骨折も約 5% に起こる",
+      "烏口突起のすぐ内側を腕の神経と血管が通るため、孔を内側へ外さない",
+    ],
+    groups: GROUPS,
+    focus: AC_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: m("CCD-L"),
+    before: acDislocated,
+    after: { fractures: acromioclavicularDislocation("L"), soft: none, overlays: ["coracoclavicularL"], ghost: ["clavicle_L", "scapula_L"], implants: [{ kind: "ccButtons", side: "L" }] },
+    steps: (_, after) => [{ ...after, implants: [], ghost: [] }],
+    stepLabels: ["肩を持ち上げ、鎖骨の外側端と肩峰を合わせる", "鎖骨と烏口突起の孔にテープを通し、ボタンで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "肩が下がる量などの脱臼の程度", "孔の位置 (鎖骨の外側端から 25 mm、真下へ) と、ボタン (直径 10 mm)・テープの太さは、このモデルの骨に合わせて決めた値", "靱帯と、肩鎖関節を直接縫う操作は描いていない"],
+    en: {
+      name: "Suture-button fixation of an acromioclavicular dislocation (left)",
+      summary: "The drooping shoulder is lifted to bring the joint together, and a vertical tunnel is drilled through the clavicle and the base of the coracoid. A strong tape passed through it is held by a button at each end.",
+      points: [
+        "The tape holds the clavicle to the coracoid in place of the torn ligaments while they heal",
+        "Unlike a hook plate on the clavicle, it does not erode the underside of the acromion and needs no second operation for removal",
+        "Its weak point is that the joint can shift again as the tape loosens or a button sinks (about 27% in one review). The clavicle or coracoid fractures in about 5%",
+        "The nerves and vessels of the arm run just medial to the coracoid, so the tunnel must not stray medially",
+      ],
+      steps: ["Lift the shoulder and bring the end of the clavicle to the acromion", "Pass the tape through the clavicle and coracoid and hold it with buttons"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The degree of dislocation, such as how far the shoulder drops", "The position of the tunnel (25 mm from the outer end of the clavicle, straight down), the 10 mm buttons and the thickness of the tape are chosen to fit this model", "The ligaments and direct repair of the joint are not drawn"],
     },
   },
 ];
