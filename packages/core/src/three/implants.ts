@@ -60,7 +60,7 @@ function cylinderBetween(a: THREE.Vector3, b: THREE.Vector3, radius: number, mat
 }
 
 /** C1 外側塊スクリューの、骨の外に出るネジ山のない軸の長さ (mm)。ヘッドが後弓に当たらない長さにした推定 */
-export const C1_SHANK = 9;
+export const C1_SHANK = 10;
 
 /** 同じ材料の部品を 1 つのメッシュにまとめる (長い固定では部品が数百になり、描画の回数が増えるため)。 */
 function mergeParts(group: THREE.Group, material: THREE.Material): THREE.Mesh {
