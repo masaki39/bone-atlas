@@ -2396,13 +2396,13 @@ export class Implants {
         g.add(mesh);
       };
       const [belly, tendon] = clear ? [this.materials.veiledMuscle, this.materials.veiledTendon] : [this.materials.muscle, this.materials.paleTendon];
-      add("belly", q.slice(clear ? 0 : 1, 7), belly, [clear ? 3 : 10, 34]); // 長橈側手根伸筋は筋のまま骨から起こる
+      add("belly", q.slice(clear ? 0 : 2, 7), belly, [clear ? 3 : 6, 34]); // 長橈側手根伸筋は筋のまま骨から起こる
       add("distal", q.slice(5), tendon, [30, 2], 0.97);
       if (clear) return;
-      if (key !== "ecrb" || state === "whole") return add("origin", q.slice(0, 4), tendon, [1, 34], 0.97);
+      if (key !== "ecrb" || state === "whole") return add("origin", q.slice(0, 4), tendon, [1, 34], 0.9);
       const [from, to] = [q[0], q[1]];
       const part = (t: number): BellyPoint => ({ p: from.p.clone().lerp(to.p, t), w: from.w + (to.w - from.w) * t, h: from.h + (to.h - from.h) * t });
-      add("origin", [part(0.5), ...q.slice(1, 4)], tendon, [1.5, 34], 0.97);
+      add("origin", [part(0.5), ...q.slice(1, 4)], tendon, [1.5, 34], 0.9);
       if (state === "torn") {
         const out = new THREE.Vector3(Math.cos(a) * k, 0, -Math.sin(a));
         const thick = (x: BellyPoint, lift: number, grow: number): BellyPoint => ({ p: x.p.clone().addScaledVector(out, lift), w: x.w * grow, h: x.h * grow });
