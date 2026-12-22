@@ -429,6 +429,9 @@ export class Implants {
       case "pclGraft":
       case "achilles":
       case "achillesSuture":
+      case "patellarTendon":
+      case "patellarTunnels":
+      case "patellarSuture":
       case "mcl":
       case "mclTunnels":
       case "mclGraft":
@@ -625,6 +628,12 @@ export class Implants {
         return this.addAchilles(ctx, spec.side, !!spec.torn);
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
+      case "patellarTendon":
+        return this.addPatellarTendon(ctx, spec.side, !!spec.torn);
+      case "patellarTunnels":
+        return this.addPatellarTunnels(ctx, spec.side);
+      case "patellarSuture":
+        return this.addPatellarSuture(ctx, spec.side);
       case "mcl":
         return this.addSheetLigament(ctx, "mcl", ["femur", "tibia"], spec.side, spec.torn ? [0.09, 0.2] : null);
       case "mclTunnels":
@@ -1331,20 +1340,83 @@ export class Implants {
       const low = tendonAt(a.path, a.rupture);
       part([...tendon.filter((x) => x.p.y > top.p.y + 4), top], this.materials.tendon, [40, 5], 0.97);
       part([low, ...tendon.filter((x) => x.p.y < low.p.y - 4)], this.materials.tendon, [5, 3], 0.97);
-      // ほつれた線維
-      for (const [end, dir] of [[top, -1], [low, 1]] as const) {
-        for (let i = 0; i < 9; i++) {
-          const x = (i - 4) / 4;
-          const z = i % 2 ? 0.35 : -0.35;
-          const len = 6 + ((i * 5) % 7);
-          const root = end.p.clone().add(new THREE.Vector3(x * end.w * 0.75, -dir * 4, z * end.h));
-          const tip = root.clone().add(new THREE.Vector3(x * 3, dir * (4 + len), z * 5));
-          const mid = root.clone().lerp(tip, 0.5).add(new THREE.Vector3(0, 0, z * 2));
-          g.add(new THREE.Mesh(buildTube([root, mid, tip], [1.2, 1, 0.3], 7, 6), this.materials.tendon));
-        }
-      }
+      this.addFrays(g, top, -1);
+      this.addFrays(g, low, 1);
     }
     this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
+  }
+
+  /** 断端からほつれた線維 (dir: 上へ 1、下へ -1) */
+  private addFrays(g: THREE.Group, end: BellyPoint, dir: 1 | -1): void {
+    for (let i = 0; i < 9; i++) {
+      const x = (i - 4) / 4;
+      const z = i % 2 ? 0.35 : -0.35;
+      const len = 6 + ((i * 5) % 7);
+      const root = end.p.clone().add(new THREE.Vector3(x * end.w * 0.75, -dir * 4, z * end.h));
+      const tip = root.clone().add(new THREE.Vector3(x * 3, dir * (4 + len), z * 5));
+      const mid = root.clone().lerp(tip, 0.5).add(new THREE.Vector3(0, 0, z * 2));
+      g.add(new THREE.Mesh(buildTube([root, mid, tip], [1.2, 1, 0.3], 7, 6), this.materials.tendon));
+    }
+  }
+
+  private bellyPath(ctx: SceneContext, key: string, n: number, side: Side): BellyPoint[] {
+    const ids = Array.from({ length: n }, (_, i) => `${key}${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return [];
+    return ids.map((id) => ({ p: v3(ctx.local(id)), ...(ctx.atlas.landmark(id).meta as { w: number; h: number }) }));
+  }
+
+  /** 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。断裂では膝蓋骨の下端で切れ、腱は脛骨の側に残る (太さと筋の形は推定) */
+  private addPatellarTendon(ctx: SceneContext, side: Side, torn: boolean): void {
+    const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side);
+    const quad = this.bellyPath(ctx, "quadriceps", 6, side);
+    if (!tendon.length || !quad.length) return;
+    const across = new THREE.Vector3(1, 0, 0);
+    const mesh = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => new THREE.Mesh(bellyTube(q, across, end, grow, 400), material);
+    const above = new THREE.Group();
+    above.name = `quadriceps-${side}`;
+    above.add(mesh(quad.slice(0, 4), this.materials.muscle, [20, 22]), mesh(quad.slice(2), this.materials.tendon, [25, 3], 0.97));
+    const below = new THREE.Group();
+    below.name = `patellar-tendon-${side}`;
+    if (torn) {
+      const low = tendonAt(tendon, tendon[1].p.y - 5);
+      below.add(mesh([low, ...tendon.slice(2)], this.materials.tendon, [4, 3]));
+      this.addFrays(below, low, 1);
+    } else below.add(mesh(tendon, this.materials.tendon, [3, 3]));
+    this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), above);
+    this.attach(ctx, `tibia_${side}`, tendon[4].p.toArray(), below);
+  }
+
+  private addPatellarTunnels(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`patellar_tunnel1_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `patellar-tunnels-${side}`;
+    for (const i of [1, 2]) g.add(cylinderBetween(v3(ctx.local(`patellar_tunnel${i}_${side}`)), v3(ctx.local(`patellar_tunnel${i}_tip_${side}`)), 1.25, this.materials.tube));
+    this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), g);
+  }
+
+  /** 膝蓋腱の両わきをかがり、膝蓋骨の孔を通って、上端で結んだ糸 (掛け方は模式) */
+  private addPatellarSuture(ctx: SceneContext, side: Side): void {
+    const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side);
+    if (!tendon.length || !ctx.atlas.landmarks.has(`patellar_knot_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `patellar-suture-${side}`;
+    const knot = v3(ctx.local(`patellar_knot_${side}`)).add(new THREE.Vector3(0, 0, 1));
+    const k = side === "L" ? 1 : -1;
+    const top = tendon[1].p.y;
+    for (const [i, v] of [[1, -k], [2, k]] as const) {
+      const [low, high] = [v3(ctx.local(`patellar_tunnel${i}_${side}`)), v3(ctx.local(`patellar_tunnel${i}_tip_${side}`))];
+      const loops = Array.from({ length: 8 }, (_, n) => {
+        const q = tendonAt(tendon, top - 25 + n * 3);
+        const x = v * (n % 2 ? 0.8 : 0.45);
+        return q.p.clone().add(new THREE.Vector3(x * q.w, 0, q.h * Math.sqrt(1 - x * x) + 0.5));
+      });
+      const pts = [...loops, low.clone().add(new THREE.Vector3(0, -1.5, 0)), low.clone().lerp(high, 0.1), low.clone().lerp(high, 0.5), low.clone().lerp(high, 0.95), high.clone().add(new THREE.Vector3(0, 1, 0)), new THREE.Vector3((high.x + knot.x) / 2, high.y - 1, knot.z), knot];
+      g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.5), 8, 6), this.materials.polyethylene));
+    }
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(1.4, 14, 10), this.materials.polyethylene);
+    ball.position.copy(knot);
+    g.add(ball);
+    this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), g);
   }
 
   /** 腱の後ろの面の両わきを、かがりながら進む 2 本の糸。断端の間は腱の中を渡し、断裂の高さで結ぶ (掛け方は模式) */
