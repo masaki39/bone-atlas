@@ -180,7 +180,7 @@ export interface RootSpec {
 }
 
 /** 骨のまわりの構造: 大腰筋、腹部大動脈と腸骨動脈、下大静脈と腸骨静脈 */
-export type StructureId = "psoas_L" | "psoas_R" | "arteries" | "veins";
+export type StructureId = "psoas_L" | "psoas_R" | "arteries" | "veins" | "vertebral_artery_L" | "vertebral_artery_R";
 
 /** 股関節の軟骨と骨棘。すり減ると、骨頭は 外上方へ動く (`HIP_MIGRATION`。fractures に `shiftedFemur` で書く) */
 export interface HipJointSpec {
@@ -244,7 +244,7 @@ export type ApproachKind =
   | "interlaminar"; // 椎弓間 (MED)
 
 export type ImplantSpec =
-  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number; /** 正しい軌道から内側へずらす量 (mm)。椎弓根の内壁を破る逸脱を見せる */ medialShift?: number; /** 経皮的スクリューのスリーブ (皮膚まで伸びる筒) を描く */ sleeve?: boolean }
+  | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number; /** 正しい軌道から内側へずらす量 (mm。負で外側)。椎弓根の壁を破る逸脱を見せる */ medialShift?: number; /** 経皮的スクリューのスリーブ (皮膚まで伸びる筒) を描く */ sleeve?: boolean }
   | { kind: "odontoidScrew"; diameter?: number }
   | { kind: "parsScrew"; bone: "L5"; side: Side; diameter?: number } // 分離部を貫くスクリュー (Buck 法)
   | { kind: "rod"; side: Side; diameter?: number }
@@ -274,6 +274,9 @@ export type ImplantSpec =
   | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)
   | { kind: "scaphoidScrew"; side: Side; diameter?: number } // 舟状骨骨折の、骨に埋まる頭のないスクリュー
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
+  | { kind: "glenoidBaseplate"; side: Side } // 反転型人工肩関節: 関節窩のベースプレートとスクリュー
+  | { kind: "glenosphere"; side: Side } // 反転型人工肩関節: 関節窩側の球
+  | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
   | { kind: "humeralHeadScrews"; side: Side } // その骨頭へのロッキングスクリュー (6 本)
   | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー
@@ -293,7 +296,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial" | "neckShaftL" | "tipApexL" | "legAxisL" | "centerEdgeL" | "wristL" | "humeralNeckL" | "boehlerL" | "halluxL" | "acromiohumeralL" | "shoulderCenterL";
 
 export interface SceneSpec {
   pose?: Pose;
@@ -311,6 +314,8 @@ export interface SceneSpec {
   ghost?: string[];
   /** 見せる部分の正面が、体の正面から患者の左へ向く角度 (度。足など)。前後左右の視点をこの分だけ回す */
   heading?: number;
+  /** 上から見るとき、つま先 (前) を画面の上にする */
+  toesUp?: boolean;
   /** 切除した骨を半透明の赤で残す (既定 true) */
   showResected?: boolean;
 }

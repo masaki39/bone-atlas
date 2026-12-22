@@ -3,7 +3,7 @@ import { dirFromLocal, toLocal, vertebraFrame } from "../src/anatomy";
 import { rayDistances } from "../src/discfit";
 import { SCENARIOS } from "../src/scenarios";
 import type { Vec3 } from "../src/types";
-import { atlas, geometry } from "./helpers";
+import { atlas, distanceToSurface, geometry } from "./helpers";
 
 const axis = (bone: string, side: "L" | "R") => ["entry", "tip"].map((e) => atlas.landmark(`${bone}_screw_${e}_${side}`).position);
 
@@ -54,5 +54,26 @@ describe("lumbar pedicle screws", () => {
     const breach = screw.medialShift + 2.5 - wall;
     expect(breach).toBeGreaterThan(2);
     expect(breach).toBeLessThan(4);
+  });
+});
+
+describe("cervical pedicle screws and the vertebral artery", () => {
+  /** スクリューの軸から椎骨動脈の面までの、いちばん短い距離 */
+  const gap = (side: "L" | "R", medialShift = 0) => {
+    const f = vertebraFrame(atlas, "C5")!;
+    const move = dirFromLocal(f, [(side === "L" ? -1 : 1) * medialShift, 0, 0]);
+    const [e, t] = axis("C5", side).map((p) => p.map((x, i) => x + move[i]) as Vec3);
+    const artery = geometry(`vertebral_artery_${side}`);
+    return Math.min(...Array.from({ length: 31 }, (_, i) => distanceToSurface(artery, e.map((x, j) => x + ((t[j] - x) * i) / 30) as Vec3)));
+  };
+
+  it("a correct C5 screw (3.5 mm) stays clear of the artery on both sides", () => {
+    for (const side of ["L", "R"] as const) expect(gap(side)).toBeGreaterThan(1.75 + 1);
+  });
+
+  it("the breach scenario touches the artery on the left", () => {
+    const screw = SCENARIOS.find((s) => s.id === "cervical-pedicle-screw-breach")!.after.implants!.find((i) => i.kind === "screw" && i.side === "L") as { medialShift: number };
+    expect(screw.medialShift).toBeLessThan(0);
+    expect(gap("L", screw.medialShift)).toBeLessThan(1.75);
   });
 });

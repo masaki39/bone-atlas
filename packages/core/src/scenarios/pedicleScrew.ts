@@ -2,7 +2,7 @@ import { bilateralScrews, type SceneSpec } from "../scene";
 import { L, LUMBAR, type ScenarioDef } from "../scenarioKit";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
-/** スクリューの軌道を軸に沿った断面で見せる (L4 の椎弓根・その逸脱・S2AI)。 */
+/** スクリューの軌道を軸に沿った断面で見せる (L4 と C5 の椎弓根・その逸脱・S2AI)。 */
 
 const ROOTS: SceneSpec = { soft: { roots: nerveRoots(["L4"]) } };
 /** 左のスクリューを内側へずらす量 (mm)。椎弓根の内壁を 3 mm ほど越える (test/pedicleScrew.test.ts) */
@@ -17,6 +17,20 @@ const AXIAL = {
   section: { landmark: "L4_screw_entry_L", toward: "L4_screw_tip_L", fill: true },
   measures: [L.canal("L4")],
 };
+
+/** C5 の左のスクリューを外側へずらす量 (mm)。横突孔の椎骨動脈に当たる (test/pedicleScrew.test.ts) */
+const LATERAL_SHIFT = 4.5;
+const ARTERIES: SceneSpec = { soft: { structures: ["vertebral_artery_L", "vertebral_artery_R"] } };
+const C5_SCREWS = bilateralScrews(["C5"], "pedicle");
+const C5_AXIAL = {
+  groups: ["cervical"],
+  focus: ["C5"],
+  view: "superior" as const,
+  section: { landmark: "C5_screw_entry_L", toward: "C5_screw_tip_L", fill: true },
+  measures: [L.canal("C5")],
+};
+const ARTERY_ASSUMPTION = "椎骨動脈は BodyParts3D のモデルで、C6 の手前までしかない (ふつうは C6 の横突孔から入る)";
+const ARTERY_ASSUMPTION_EN = "The vertebral artery comes from BodyParts3D and ends just above C6 (it usually enters the foramen at C6)";
 
 export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
   {
@@ -96,6 +110,54 @@ export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before insertion",
       afterLabel: "After insertion",
       assumptions: ["The screw length (85 mm) and diameter (up to 8 mm) are chosen to fit the bone of this model"],
+    },
+  },
+  {
+    id: "cervical-pedicle-screw",
+    category: "surgery",
+    topic: "trajectory",
+    region: "cervical",
+    name_ja: "頸椎椎弓根スクリューの軌道 (C5 水平断)",
+    name_en: "Cervical pedicle screw trajectory (axial, C5)",
+    summary: "C5 の水平断。外側塊の後面から入れ、内側へ大きく傾けて細い椎弓根を通し、椎体に進める。椎弓根のすぐ外側の横突孔を椎骨動脈が、内側を脊髄が通る。",
+    points: ["椎弓根は内側へ大きく傾く (C3–C6 で約 45°、C7 で約 33°)", "引き抜きの強さは外側塊スクリューの約 2〜4 倍 (677 N と 355 N、1214 N と 332 N という報告がある)", "椎弓根の幅は平均 5.4〜6.6 mm で、C3 では 4.5 mm とさらに細い。術前 CT で太さと椎骨動脈の走行を確かめる"],
+    ...C5_AXIAL,
+    before: ARTERIES,
+    after: { ...ARTERIES, implants: C5_SCREWS },
+    beforeLabel: "挿入前",
+    afterLabel: "挿入後",
+    assumptions: ["スクリューの向きと太さは、このモデルの骨に収まるように決めた値", ARTERY_ASSUMPTION],
+    en: {
+      name: "Cervical pedicle screw trajectory (axial, C5)",
+      summary: "Axial section of C5. The screw enters the back of the lateral mass and is angled strongly medially through the narrow pedicle into the body. The vertebral artery runs in the transverse foramen just lateral to the pedicle, and the cord lies medial to it.",
+      points: ["The pedicle is angled strongly medially (about 45° at C3–C6, 33° at C7)", "Pullout strength is roughly 2–4 times that of a lateral mass screw (677 N vs. 355 N and 1214 N vs. 332 N in two studies)", "The pedicle is only 5.4–6.6 mm wide on average, and as narrow as 4.5 mm at C3. Its size and the course of the vertebral artery are checked on preoperative CT"],
+      beforeLabel: "Before insertion",
+      afterLabel: "After insertion",
+      assumptions: ["The direction and diameter of the screws are chosen to fit the bone of this model", ARTERY_ASSUMPTION_EN],
+    },
+  },
+  {
+    id: "cervical-pedicle-screw-breach",
+    category: "surgery",
+    topic: "trajectory",
+    region: "cervical",
+    name_ja: "頸椎椎弓根スクリューの外側逸脱 (C5 水平断)",
+    name_en: "Lateral breach of a cervical pedicle screw (axial, C5)",
+    summary: "左の C5 スクリューが椎弓根の外壁を破り、横突孔に入っている。孔の中を通る椎骨動脈に当たる。",
+    points: ["椎弓根の壁を破る割合は 6.7〜30% と報告に幅があり、多くは外側への逸脱", "椎骨動脈は横突孔の断面の 35% ほどしか占めないので、逸脱しても動脈の損傷に至ることは少ない", "ナビゲーションを使うと逸脱が減る (従来法 6.7%、ナビゲーション 1.2% という報告がある)"],
+    ...C5_AXIAL,
+    before: { ...ARTERIES, implants: C5_SCREWS },
+    after: { ...ARTERIES, implants: C5_SCREWS.map((s) => (s.kind === "screw" && s.side === "L" ? { ...s, medialShift: -LATERAL_SHIFT } : s)) },
+    beforeLabel: "正しい位置",
+    afterLabel: "外側へ逸脱",
+    assumptions: ["逸脱の量 (外側へ 4.5 mm) は、動脈に当たるように決めた値", ARTERY_ASSUMPTION],
+    en: {
+      name: "Lateral breach of a cervical pedicle screw (axial, C5)",
+      summary: "The left C5 screw has broken through the lateral wall of the pedicle into the transverse foramen and touches the vertebral artery that runs through it.",
+      points: ["Reported perforation rates range from 6.7% to 30%, and most breaches are lateral", "The vertebral artery fills only about 35% of the foramen, so a breach seldom injures it", "Navigation lowers the rate (6.7% with the conventional technique and 1.2% with navigation in one report)"],
+      beforeLabel: "Correct position",
+      afterLabel: "Lateral breach",
+      assumptions: ["The amount of the breach (4.5 mm laterally) is chosen so that the screw touches the artery", ARTERY_ASSUMPTION_EN],
     },
   },
 ];

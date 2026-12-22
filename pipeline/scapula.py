@@ -1,0 +1,58 @@
+"""肩甲骨のランドマーク (関節窩・肩峰の下面) と、反転型人工肩関節の球の位置。
+
+関節窩は、上腕骨頭を向いた面 (骨頭の中心から骨頭の半径より少し外) として拾う。
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import trimesh
+
+from femur import _exit
+
+GLENOSPHERE = 18.0  # 球の半径。packages/core/src/fracture.ts の RSA と同じ (推定)
+OVERHANG = 3.5  # 球が関節窩の下縁より下に出る量 (推定)
+SCREW = (8.0, 15.0, 30.0)  # ベースプレートのスクリュー: 中心からの距離、開く角度 (度)、最大の長さ (推定)
+
+
+def add_scapula(lm, mesh: trimesh.Trimesh, side: str) -> None:
+    k = 1.0 if side == "L" else -1.0
+    b = f"scapula_{side}"
+    c = lm.get(f"humeral_head_center_{side}")
+    r = float(np.linalg.norm(lm.get(f"humeral_head_apex_{side}") - c))
+
+    def add(i: str, en: str, ja: str, p) -> None:
+        lm.add(f"{i}_{side}", b, en, ja, p)
+
+    t = mesh.triangles_center - c
+    d = np.linalg.norm(t, axis=1)
+    facing = -(t / d[:, None] * mesh.face_normals).sum(1)
+    on = (d < r * 1.5) & (facing > 0.8) & (t[:, 0] * k < -5) & (t[:, 1] < 14)
+    q, a = t[on], mesh.area_faces[on]
+    n = (mesh.face_normals[on] * a[:, None]).sum(0)
+    n /= np.linalg.norm(n)
+    u = np.array([0, 1.0, 0]) - n * n[1]
+    u /= np.linalg.norm(u)
+    g = (q * a[:, None]).sum(0) / a.sum()
+    sup, inf = q[(q @ u).argmax()], q[(q @ u).argmin()]
+    add("glenoid_center", "Center of glenoid", "関節窩の中央", c + g)
+    add("glenoid_superior", "Superior rim of glenoid", "関節窩の上縁", c + sup)
+    add("glenoid_inferior", "Inferior rim of glenoid", "関節窩の下縁", c + inf)
+    # 肩峰の下面で、骨頭にいちばん近い点
+    v = mesh.vertices - c
+    dv = np.linalg.norm(v, axis=1)
+    ok = (v[:, 1] > r * 0.7) & (np.hypot(v[:, 0], v[:, 2]) < 25) & (-(v / dv[:, None] * mesh.vertex_normals).sum(1) > 0.5)
+    add("acromion_inferior", "Underside of acromion (closest to the humeral head)", "肩峰の下面 (骨頭にいちばん近い点)", c + v[ok][dv[ok].argmin()])
+    add("shoulder_center", "Center of rotation of the shoulder (native)", "肩関節の回転中心 (もとの骨頭の中心)", c)
+
+    # 反転型人工肩関節: 球の中心は関節窩の面の上。下縁より下に張り出す高さに置く
+    base = c + g + u * ((inf @ u) + GLENOSPHERE - OVERHANG - g @ u)
+    add("glenosphere_center", "Center of glenosphere", "グレノスフィアの中心", base)
+    add("glenosphere_peg_tip", "Tip of the baseplate peg", "ベースプレートの中央の支柱の先端", base - n * 15)
+    off, deg, longest = SCREW
+    for name, en, ja, s in (("superior", "superior", "上", 1), ("inferior", "inferior", "下", -1)):
+        o = base + u * off * s
+        w = -n * np.cos(np.radians(deg)) + u * s * np.sin(np.radians(deg))
+        e = _exit(mesh, o - n * 3, w)
+        add(f"baseplate_screw_{name}", f"Baseplate screw, {en}", f"ベースプレートのスクリュー ({ja})", o)
+        add(f"baseplate_screw_{name}_tip", f"Baseplate screw tip, {en}", f"ベースプレートのスクリューの先端 ({ja})", o + w * min(longest, float((e - o) @ w)))

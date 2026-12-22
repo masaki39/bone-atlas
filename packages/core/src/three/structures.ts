@@ -15,6 +15,8 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string }> = {
   psoas_R: { at: "L3", en: "Psoas major", ja: "大腰筋" },
   arteries: { at: "L4", en: "Aorta", ja: "大動脈" },
   veins: { at: "L4", en: "Vena cava", ja: "下大静脈" },
+  vertebral_artery_L: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
+  vertebral_artery_R: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
 };
 
 interface Item {
@@ -40,7 +42,7 @@ export function levelWeights(levels: number[], y: number): [index: number, weigh
   return [[levels.length - 1, 1]];
 }
 
-/** 大腰筋・大血管。はじめて使うときに読み込み、姿勢に合わせて椎体と一緒に動かす。 */
+/** 大腰筋・大血管・椎骨動脈。はじめて使うときに読み込み、姿勢に合わせて椎体と一緒に動かす。 */
 export class Structures {
   readonly group = new THREE.Group();
   private readonly items = new Map<StructureId, Item>();
@@ -59,7 +61,7 @@ export class Structures {
   show(ids: StructureId[], locale: Locale): void {
     this.shown = ids;
     // 左右の両方を出すときは、ラベルは左だけ
-    const labelled = (id: StructureId) => !(id === "psoas_R" && ids.includes("psoas_L"));
+    const labelled = (id: StructureId) => !(id.endsWith("_R") && ids.includes(id.replace(/_R$/, "_L") as StructureId));
     for (const it of this.items.values()) {
       it.mesh.visible = ids.includes(it.id);
       it.label.visible = it.mesh.visible && labelled(it.id);
@@ -97,7 +99,7 @@ export class Structures {
     Object.assign(el.style, { font: "600 12px/1.3 system-ui, sans-serif", color: "#fff", background: LABEL_COLOR[kind], padding: "1px 5px", borderRadius: "3px", whiteSpace: "nowrap" });
     const label = new CSS2DObject(el);
     // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
-    label.center.set(kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
+    label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
     // ラベルは、その高さでいちばん前にある点に付ける
     const y = this.atlas.point(`${LABEL[id].at}_body_center`)[1];
     let labelAt: Vec3 = [0, y, -Infinity];
@@ -107,10 +109,15 @@ export class Structures {
     this.key = "";
   }
 
+  /** 断面に面を張る対象。椎骨動脈だけ (大きな血管は管のまま切り口を見せる) */
+  get sectionMeshes(): THREE.Mesh[] {
+    return [...this.items.values()].filter((i) => i.mesh.visible && i.id.startsWith("vertebral_artery")).map((i) => i.mesh);
+  }
+
   update(ctx: SceneContext): void {
     const items = [...this.items.values()].filter((i) => i.mesh.visible);
     if (!items.length) return;
-    const bones = [...VERTEBRAE.slice(VERTEBRAE.indexOf("T10")), "sacrum"];
+    const bones = [...VERTEBRAE.slice(VERTEBRAE.indexOf("C2")), "sacrum"];
     const centers = bones.map((b) => this.atlas.point(b === "sacrum" ? "S1_sup_ant" : `${b}_body_center`));
     const inv = new THREE.Matrix4().copy(ctx.root.matrixWorld).invert();
     const mats = bones.map((b, i) => {
