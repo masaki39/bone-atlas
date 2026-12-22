@@ -259,6 +259,7 @@ export class Implants {
     switch (s.kind) {
       case "screw":
       case "parsScrew":
+      case "epiphysisScrew":
       case "femoralNeckScrew":
       case "hipStem":
       case "hipHead":
@@ -381,6 +382,8 @@ export class Implants {
         return this.addCorpectomyCage(ctx, spec.above, spec.below);
       case "interspinous":
         return this.addInterspinous(ctx, spec.joint);
+      case "epiphysisScrew":
+        return this.addEpiphysisScrew(ctx, spec.side, spec.length);
       case "femoralNeckScrew":
         return this.addFemoralScrew(ctx, spec.side, `neck_screw${spec.index}`, 6.5, `femoral_neck_screw${spec.index}_tip_${spec.side}`);
       case "hipStem":
@@ -1063,6 +1066,26 @@ export class Implants {
   private addFemoralScrew(ctx: SceneContext, side: Side, which: string, d: number, anchor = `femoral_nail_end_${side}`): void {
     this.addLimbScrew(ctx, `femur_${side}`, `femoral_${which}`, side, d, anchor);
   }
+
+  /** 骨端の中心を通り、先端が骨頭の面から 8 mm のスクリュー。骨端に付けるので、すべった位置のまま前寄りの皮質へ出る。 */
+  private addEpiphysisScrew(ctx: SceneContext, side: Side, length: number): void {
+    const [head, neck, apex] = ["femoral_head_center", "femoral_neck_center", "femoral_head_apex"].map((x) => v3(ctx.local(`${x}_${side}`)));
+    const out = neck.sub(head).normalize();
+    const at = (d: number) => apex.clone().addScaledVector(out, d);
+    const g = new THREE.Group();
+    g.name = "epiphysis-screw";
+    g.userData.axis = out;
+    g.add(cylinderBetween(at(8), at(8 + length), 2.4, this.materials.ti));
+    for (let d = 9; d < 24; d += 1.8) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.55, 6, 20), this.materials.ti);
+      ring.position.copy(at(d));
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
+      g.add(ring);
+    }
+    g.add(cylinderBetween(at(8 + length - 1), at(8 + length + 3), 4.4, this.materials.ti));
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_head_center_${side}`), g);
+  }
+
   /** 頭のない圧迫スクリュー。両端だけにねじがあり、手前 (entry) の方が太い */
   private addHeadlessScrew(ctx: SceneContext, bone: string, prefix: string, side: Side, d: number): void {
     const [eid, tid] = [`${prefix}_entry_${side}`, `${prefix}_tip_${side}`];

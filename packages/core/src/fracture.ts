@@ -219,6 +219,48 @@ export function femoralNeckFracture(side: Side, m: { tilt?: number; external?: n
   };
 }
 
+/** 骨頭の中心 */
+const HEAD_CENTER: Local = [-36.4, 31, -8.7];
+/** 成長軟板: 頸部の軸の上に中心があり、骨頭へ向かってふくらんだドーム (位置と丸みは推定)。骨端はこの面に沿ってすべる */
+const PHYSIS_RADIUS = 30;
+const PHYSIS_CENTER: Local = [-9, 7.6, -8.7];
+/** ドームを、軸と 2 段の輪の向きの平面で近似する。すべて満たす側が頸部 */
+const PHYSIS: CutPlane[] = [[0, 1], [20, 6], [40, 9]].flatMap(([tilt, count]) =>
+  Array.from({ length: count }, (_, i): CutPlane => {
+    const [t, w] = [(tilt * Math.PI) / 180, (2 * Math.PI * i) / count];
+    const [c, p, a] = [Math.cos(t), Math.sin(t) * Math.cos(w), Math.sin(t) * Math.sin(w)];
+    const n: Local = [0.761 * c - 0.649 * p, -0.649 * c - 0.761 * p, -a]; // 頸部のほうを向く
+    return { n, k: n[0] * PHYSIS_CENTER[0] + n[1] * PHYSIS_CENTER[1] + n[2] * PHYSIS_CENTER[2] - PHYSIS_RADIUS };
+  }),
+);
+
+/**
+ * 大腿骨頭すべり症。骨端は寛骨臼に残り、頸部が前・上へずれる (骨端からみれば後方・下方へのすべり)。
+ * posterior・inferior: 骨端が頸部に対して後ろ・下へ傾く角度、external: 脚の外旋 (度)。
+ */
+export function slippedEpiphysis(side: Side, m: { posterior?: number; inferior?: number; external?: number } = {}): FractureSpec {
+  const [p, f, e] = [m.posterior ?? 0, m.inferior ?? 0, m.external ?? 0].map((x) => (x * Math.PI) / 180);
+  const about = (t: number, [l, u, a]: Local): Local => [l * Math.cos(t) + a * Math.sin(t), u, a * Math.cos(t) - l * Math.sin(t)];
+  /** 骨端の動き: 後ろへ、下へ、そのあと脚と一緒に外へ回す */
+  const slip = (q: Local): Local => {
+    const [l, u, a] = about(-p, q);
+    return about(e, [l * Math.cos(f) - u * Math.sin(f), l * Math.sin(f) + u * Math.cos(f), a]);
+  };
+  const [x, y, z] = [slip([1, 0, 0]), slip([0, 1, 0]), slip([0, 0, 1])];
+  // 回旋 → 内外反 → 屈曲の順の角度に直す
+  const rotate = [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((t) => (t * 180) / Math.PI) as Local;
+  // 骨頭の中心がもとの位置に残るように、全体をずらす
+  const arm = HEAD_CENTER.map((v, i) => v - PHYSIS_CENTER[i]) as Local;
+  const shift = slip(arm).map((v, i) => arm[i] - v) as Local;
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: PHYSIS, pivot: PHYSIS_CENTER, rotate: [0, m.external ?? 0, 0], shift },
+      { planes: [], pivot: PHYSIS_CENTER, rotate, shift },
+    ],
+  };
+}
+
 /** 骨幹部骨折の高さ (局所座標 u) と、内側の楔状骨片の頂点 (l) */
 const SHAFT_LEVEL = -160;
 const WEDGE_APEX = -1;
