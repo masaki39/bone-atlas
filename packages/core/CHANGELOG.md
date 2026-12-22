@@ -9,6 +9,7 @@
 - `fusion(..., { pelvis })` takes `"iliac"` or `"S2AI"`; the long fusions use iliac screws.
 - `tubular` cut: MED removes only the bone in line with the tube. `laminectomy` with `part: "inferior"` leaves the cranial lamina (PLIF). `facetectomy` with `part: "superior"` removes only the tip of the superior articular process, and spares the transverse process and the screw entry (TLIF).
 - Laminoplasty is shown step by step; the open-door type is cut where the lamina meets the lateral mass (it was cut through the middle of the lamina) and hinges on a groove on the other side. `corpectomy` with `side` works from that side and keeps a thin anterior shell and the far wall.
+- Cervical `laminectomy` stops where the lamina meets the lateral mass instead of cutting about 3 mm into it, and no longer leaves lamina stumps beside the canal.
 - `ponte` cuts are V-shaped (lowest in the midline) and take the superior articular processes of the lower vertebra (`part: "superior"`). `corpectomy` accepts `halfWidth`; ACCF keeps the side walls of the body.
 - Cement grows while the body is lifted (BKP). C2 pedicle screws stay clear of the transverse foramen.
 - `spinousSplit` cut: the spinous process is split in the midline, detached at its base and opened sideways (`displacement`, `angle`). The laminotomy scenario now goes through it step by step; `CutSpec.midline` opens the window across the midline.

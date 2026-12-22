@@ -310,9 +310,13 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
   switch (cut.kind) {
     case "laminectomy": {
       // 腰椎は開窓と同じく関節突起間部の外側を残し、奥 (脊柱管側) ほど広くする
-      const lumbar = regionOf(f.bone) === "lumbar" && cut.halfWidth === undefined;
-      const half = cut.halfWidth ?? (lumbar ? lateralLimit : f.laminaHalf);
+      const spineRegion = regionOf(f.bone);
+      const lumbar = spineRegion === "lumbar" && cut.halfWidth === undefined;
+      // 頸椎は椎弓形成と同じく、椎弓と外側塊の境目で切る (外側塊はスクリューのために残す)
+      const half = cut.halfWidth ?? (lumbar ? lateralLimit : spineRegion === "cervical" ? laminaHinge(f).l : f.laminaHalf);
       const sides: CutPlane[] = [{ n: [1, 0, 0], k: half }, { n: [-1, 0, 0], k: half }];
+      // 頸椎の椎弓は外側ほど前にあるので、境目の深さまで取らないと切り残しが脊柱管に残る
+      if (spineRegion === "cervical") return region([{ n: [0, 0, 1], k: laminaHinge(f).a + 1.5 }, ...sides]);
       if (!lumbar) return region([behind, ...sides]);
       // 椎弓の後面より後ろ (棘突起) は幅を変えずに丸ごと取り、そこから奥へ広げる
       const lower = cut.part === "inferior" ? [level(LAMINA_BRIDGE, 0).plane] : [];

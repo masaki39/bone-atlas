@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fromLocal, toLocal, vertebraFrame, type VertebraFrame } from "../src/anatomy";
-import { LAMINOTOMY, classifyPoint, cutTree, GROOVE, laminoplastyHinges, TUBE, PARS_GAP, type PieceLabel } from "../src/deform";
+import { LAMINOTOMY, classifyPoint, cutTree, GROOVE, laminaHinge, laminoplastyHinges, TUBE, PARS_GAP, type PieceLabel } from "../src/deform";
 import type { CutSpec } from "../src/scene";
 import { cutSolid, cutSolidAll, fillSection, sliceAtHeight } from "../src/three/solid";
 import * as THREE from "three";
@@ -256,6 +256,16 @@ describe("open-door laminoplasty and lateral corpectomy", () => {
       expect(at(-(l + 2), a - 2)).toBe("keep");
       expect(at(l, a - 3)).toBe("removed");
       expect(at(l + 6, a - 2)).toBe("keep");
+    }
+  });
+
+  it("a cervical laminectomy leaves the lateral mass and no lamina stump", () => {
+    for (const bone of ["C3", "C4", "C5", "C6"]) {
+      const cut: CutSpec = { bone, kind: "laminectomy" };
+      const f = vertebraFrame(atlas, bone)!;
+      const { l, a } = laminaHinge(f);
+      const at = (x: number) => classifyPoint(cut, f, fromLocal(f, [x, 0, a - 2]));
+      for (const s of [1, -1]) expect([at(s * (l - 1)), at(s * (l + 1))], bone).toEqual(["removed", "keep"]);
     }
   });
 
