@@ -4,12 +4,15 @@ import { spawn } from "node:child_process";
 
 const JOBS = [
   ["test", ["test"]],
-  ["typecheck", ["typecheck"]],
-  ["next build", ["--filter", "demo", "build"]],
+  ["typecheck (core)", ["--filter", "./packages/core", "typecheck"]],
+  // デモの型検査は .next/types を読むので、それを書き換える next build のあとに走らせる
+  ["next build", ["--filter", "demo", "build"], "typecheck (demo)", ["--filter", "demo", "typecheck"]],
   ["site:build", ["site:build"]],
 ];
 
-const run = ([name, args]) =>
+const run = async ([name, args, ...rest]) => (await one(name, args)) && (!rest.length || run(rest));
+
+const one = (name, args) =>
   new Promise((resolve) => {
     const t0 = Date.now();
     let out = "";
