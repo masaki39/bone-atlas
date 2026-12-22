@@ -227,3 +227,15 @@ describe("scenario text", () => {
     }
   });
 });
+
+describe("documents", () => {
+  it("state the real number of scenarios", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const f of ["README.md", "README.ja.md", "packages/core/README.md", "apps/demo/app/page.tsx"]) {
+      const text = readFileSync(new URL(`../../../${f}`, import.meta.url), "utf8");
+      const counts = [...text.matchAll(/(\d+) (?:scenarios|シナリオ)|疾患・術式 (\d+) 件/g)].map((m) => Number(m[1] ?? m[2]));
+      expect(counts.length, f).toBeGreaterThan(0);
+      for (const n of counts) expect(n, f).toBe(SCENARIOS.length);
+    }
+  });
+});

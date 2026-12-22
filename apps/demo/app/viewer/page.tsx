@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { formatMeasure, MEASURES, measureLabel, measureName, type Atlas } from "bone-atlas";
+import { formatMeasure, MEASURES, measureLabel, measureName, tiltPelvis, type Atlas } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { useLocale } from "@/lib/i18n";
@@ -102,7 +102,7 @@ export default function ViewerPage() {
           onChange={(e) => {
             const v = Number(e.target.value);
             setTilt(v);
-            viewer?.setPelvicTilt(v);
+            viewer?.setPose(tiltPelvis(v));
           }}
         />
         <div className="muted">{tilt > 0 ? t("Anteverted", "前傾") : tilt < 0 ? t("Retroverted", "後傾") : t("Neutral", "中間")} {Math.abs(tilt)}°</div>

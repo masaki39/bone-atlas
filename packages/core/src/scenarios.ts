@@ -1,6 +1,6 @@
 import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
-import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, type Pose } from "./pose";
+import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec } from "./scene";
@@ -153,16 +153,18 @@ const DEFS: ScenarioDef[] = [
     region: "pelvis",
     name_ja: "骨盤の後傾と PI = PT + SS",
     name_en: "Pelvic retroversion",
-    summary: "骨盤が股関節軸まわりに後傾すると PT が増え SS が減る。PI は骨盤の形で決まるので変わらない。",
-    points: ["PI = PT + SS は常に成り立つ", "後傾は前弯の不足を補う代償 (PT > 20° が目安)", "PI は姿勢で変わらない形態の指標"],
+    summary: "骨盤が股関節軸まわりに後傾すると PT が増え SS が減る。仙骨が起きた分だけ腰椎も前弯を失い、後弯方向へ動く。PI は骨盤の形で決まるので変わらない。",
+    points: ["PI = PT + SS は常に成り立つ", "SS が減ると腰椎の前弯 (LL) も減る。体幹を起こしたまま骨盤だけは後傾できない", "後傾は前弯の不足を補う代償 (PT > 20° が目安)", "PI は姿勢で変わらない形態の指標"],
     groups: ["pelvis", "femur", "lumbar"],
-    focus: ["hip_R", "hip_L", "sacrum", "L4", "L5"],
+    focus: ["hip_R", "hip_L", "sacrum", "L1", "L5"],
     view: "left",
-    measures: m("PI", "PT", "SS"),
-    before: { overlays: ["pelvic"] },
-    after: { pose: { pelvicTilt: -15 }, overlays: ["pelvic"] },
+    measures: m("PI", "PT", "SS", "LL"),
+    before: { overlays: ["pelvic", "lordosis"] },
+    // 後傾と同じ角度だけ腰椎を後弯方向へ動かす (L1 より上の向きは変わらない)
+    after: { pose: tiltPelvis(-20), overlays: ["pelvic", "lordosis"] },
+    assumptions: ["骨盤の後傾と腰椎の前弯の減少を 1:1 とした (L1 より上の傾きを保つため)"],
     beforeLabel: "中間位",
-    afterLabel: "後傾 15°",
+    afterLabel: "後傾 20°",
   },
   {
     id: "lumbopelvic-rhythm",

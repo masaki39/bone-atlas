@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { pelvicIncidence, pelvicTilt, sacralSlope } from "bone-atlas";
+import { lumbarLordosis, pelvicIncidence, pelvicTilt, sacralSlope, tiltPelvis } from "bone-atlas";
 import { addPelvicParameterOverlays, COLORS, type AtlasViewer } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { useLocale } from "@/lib/i18n";
@@ -20,14 +20,14 @@ export default function PelvicTiltSlide() {
     v.showLandmarks(["S1_sup_ant", "S1_sup_post", "femoral_head_center_R", "femoral_head_center_L"], { label: false, size: 2.5 });
     const remove = addPelvicParameterOverlays(v);
     v.setView("right");
-    v.frame(["hip_R", "hip_L", "sacrum", "L4", "L5"], 1.0);
+    v.frame(["hip_R", "hip_L", "sacrum", "L1", "L5"], 1.0);
     return () => {
       remove();
       setViewer(null);
     };
   }, []);
 
-  useEffect(() => viewer?.setPelvicTilt(tilt), [viewer, tilt]);
+  useEffect(() => viewer?.setPose(tiltPelvis(tilt)), [viewer, tilt]);
 
   // ?tilt=20 のように URL で初期角度を指定できる (スライドへの埋め込み用)
   useEffect(() => {
@@ -50,7 +50,7 @@ export default function PelvicTiltSlide() {
   };
 
   const read = useMemo(
-    () => (viewer ? () => ({ PI: pelvicIncidence(viewer.lookup), PT: pelvicTilt(viewer.lookup), SS: sacralSlope(viewer.lookup) }) : null),
+    () => (viewer ? () => ({ PI: pelvicIncidence(viewer.lookup), PT: pelvicTilt(viewer.lookup), SS: sacralSlope(viewer.lookup), LL: lumbarLordosis(viewer.lookup) }) : null),
     [viewer],
   );
   const v = useLiveValue(read, 50);
@@ -81,6 +81,7 @@ export default function PelvicTiltSlide() {
           <div style={{ color: hex(COLORS.SS) }}>SS<b>{v ? v.SS.toFixed(1) : "–"}°</b></div>
         </div>
         <div className="formula">PI = PT + SS</div>
+        <p className="muted">LL {v ? v.LL.toFixed(1) : "–"}°</p>
 
         <h3 className="muted">{t("Pelvic tilt", "骨盤の傾き")}</h3>
         <input type="range" min={-25} max={25} step={0.5} value={tilt} onChange={(e) => setTilt(Number(e.target.value))} />
@@ -91,8 +92,8 @@ export default function PelvicTiltSlide() {
         </div>
         <p className="muted" style={{ marginTop: 16 }}>
           {t(
-            "Retroversion makes PT larger and SS smaller (compensation for sagittal imbalance); anteversion does the opposite. PI is a property of the pelvis's shape and does not change with posture.",
-            "後傾すると PT が大きく SS が小さくなる（矢状面バランスの代償）。前傾ではその逆になる。PI は骨盤固有の形態で、姿勢では変わらない。",
+            "Retroversion makes PT larger and SS smaller (compensation for sagittal imbalance); anteversion does the opposite. The lumbar spine follows: it loses lordosis (LL) with retroversion and gains it with anteversion (drawn 1:1, an estimate). PI is a property of the pelvis's shape and does not change with posture.",
+            "後傾すると PT が大きく SS が小さくなる（矢状面バランスの代償）。前傾ではその逆になる。腰椎も連動し、後傾では前弯 (LL) が減って後弯方向へ、前傾では前弯が増える (1:1 の配分は推定)。PI は骨盤固有の形態で、姿勢では変わらない。",
           )}
         </p>
         <div className="row">

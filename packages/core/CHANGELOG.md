@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `tiltPelvis(deg)`: pelvic tilt with the lumbar spine following (retroversion loses lordosis). Used by the pelvic retroversion scenario.
+- Upper cervical and cervical trauma: seven scenarios (odontoid, hangman and Jefferson fractures, atlantoaxial subluxation, facet dislocation, C1–C2 fusion, odontoid screw), measures ADI, PADI, dens displacement and C1 overhang.
 - Cervical OPLL is drawn as one smooth ridge, thickest in the midline, instead of blocks; it pushes the cord backwards. Mixed type: continuous above, segmental below.
 - Every resection and osteotomy is cut by planes with filled cut faces (it used to pick whole triangles, which left jagged edges); laminotomy and facetectomy windows have rounded corners, and laminotomy keeps the spinous process.
 - `ScenarioText.assumptions`: values that were estimated or chosen for illustration.

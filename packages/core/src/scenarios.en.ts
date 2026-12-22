@@ -34,10 +34,11 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   // ---------------------------------------------------------------- normal
   "pelvic-tilt": t(
     "Pelvic retroversion and PI = PT + SS",
-    "When the pelvis rotates backwards about the hip axis, PT increases and SS decreases. PI is fixed by the shape of the pelvis and does not change.",
-    ["PI = PT + SS always holds", "Retroversion compensates for missing lordosis (PT > 20° is the usual threshold)", "PI is a morphological parameter, independent of posture"],
+    "When the pelvis rotates backwards about the hip axis, PT increases and SS decreases. As the sacrum becomes vertical, the lumbar spine loses the same amount of lordosis and moves towards kyphosis. PI is fixed by the shape of the pelvis and does not change.",
+    ["PI = PT + SS always holds", "Lumbar lordosis (LL) falls with SS: the pelvis cannot retrovert alone while the trunk stays upright", "Retroversion compensates for missing lordosis (PT > 20° is the usual threshold)", "PI is a morphological parameter, independent of posture"],
     "Neutral",
-    "Retroverted 15°",
+    "Retroverted 20°",
+    ["Pelvic retroversion and loss of lordosis are taken as 1:1, so that the spine above L1 keeps its inclination"],
   ),
   "lumbopelvic-rhythm": t(
     "Forward bending and lumbopelvic rhythm",

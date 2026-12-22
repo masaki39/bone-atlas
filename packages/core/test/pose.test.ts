@@ -8,12 +8,13 @@ import {
   meyerdingGrade,
   pelvicIncidence,
   pelvicTilt,
+  sacralSlope,
   segmentalLordosis,
   slipPercent,
   sva,
   thoracicKyphosis,
 } from "../src/measures";
-import { changeKyphosis, changeLordosis, distribute, jointsBetween, lerpPose, mergePoses, scoliosis, spondylolisthesis } from "../src/pose";
+import { changeKyphosis, changeLordosis, distribute, jointsBetween, lerpPose, mergePoses, scoliosis, spondylolisthesis, tiltPelvis } from "../src/pose";
 import { posedLookup } from "../src/three/rig";
 // アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
 import { atlas } from "./helpers";
@@ -114,5 +115,14 @@ describe("posed measures", () => {
   it("segmental lordosis and CL are finite", () => {
     for (const j of ["L1", "L2", "L3", "L4", "L5"]) expect(Number.isFinite(segmentalLordosis(rest, j))).toBe(true);
     expect(Number.isFinite(cervicalLordosis(rest))).toBe(true);
+  });
+});
+
+describe("tiltPelvis", () => {
+  it("lumbar lordosis follows the pelvis and the spine above L1 keeps its inclination", () => {
+    const back = posedLookup(atlas, tiltPelvis(-20));
+    expect(sacralSlope(back)).toBeCloseTo(sacralSlope(rest) - 20, 1);
+    expect(lumbarLordosis(back)).toBeCloseTo(lumbarLordosis(rest) - 20, 1);
+    expect(pelvicIncidence(back)).toBeCloseTo(pelvicIncidence(rest), 1);
   });
 });

@@ -111,6 +111,14 @@ export function changeLordosis(deg: number, from = "L1", to = "sacrum", shape: S
   return withField(distribute(-deg, jointsBetween(from, to), shape), "flexion");
 }
 
+/**
+ * 骨盤を傾け、腰椎を連動させる (度、前傾が正)。後傾すると腰椎は同じ角度だけ前弯を失い (後弯方向)、前傾すると前弯が増える。
+ * L1 より上の傾きは変わらない。1:1 の配分は推定 (体幹を起こしたまま骨盤を傾けたとき)。
+ */
+export function tiltPelvis(deg: number): Pose {
+  return mergePoses({ pelvicTilt: deg }, changeLordosis(deg));
+}
+
 /** 後弯を変える。deg > 0 で後弯が増える (屈曲)。 */
 export function changeKyphosis(deg: number, from = "T4", to = "T12", shape: Shape = "sine"): Pose {
   return withField(distribute(deg, jointsBetween(from, to), shape), "flexion");
