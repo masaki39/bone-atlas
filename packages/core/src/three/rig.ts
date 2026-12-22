@@ -1,7 +1,9 @@
 import * as THREE from "three";
 import { below, discInfo, VERTEBRAE, vertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
+import { classifyPointAll, osteotomyHinge } from "../deform";
 import type { JointPose, Pose } from "../pose";
+import type { CutSpec } from "../scene";
 import type { Vec3 } from "../types";
 
 /**
@@ -137,15 +139,24 @@ export class Rig {
  * 画面なしで、ポーズを当てたときのランドマーク位置を引く (計測の確認・テスト・サーバー側計算用)。
  *   const get = posedLookup(atlas, scoliosis([...]));
  *   maxCoronalCobb(get).angle
+ * cuts を渡すと、椎骨の中で角度を変える骨切り (PSO・Chance) も当てる。
  */
-export function posedLookup(atlas: Atlas, pose: Pose): (id: string) => Vec3 {
+export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = []): (id: string) => Vec3 {
   const root = new THREE.Group();
   const rig = new Rig(atlas, root);
   rig.applyPose(pose);
+  const frame = (bone: string) => vertebraFrame(atlas, bone);
+  const wedges = cuts.filter((c) => c.kind === "pso" || c.kind === "chance");
+  for (const c of wedges) {
+    const f = frame(c.bone);
+    const h = f && osteotomyHinge(c, f);
+    if (h) rig.setOsteotomy(c.bone, h.hinge, f.left, h.flexion);
+  }
   root.updateMatrixWorld(true);
   return (id: string) => {
     const l = atlas.landmark(id);
-    const v = new THREE.Vector3(...l.position).applyMatrix4(rig.frameOf(l.bone).matrixWorld);
+    const upper = classifyPointAll(wedges, frame, l.bone, l.position) === "upper";
+    const v = new THREE.Vector3(...l.position).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
     return [v.x, v.y, v.z];
   };
 }

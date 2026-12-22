@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Measures `L4-S1`, `LDI`, `L1PA`, `T4PA`, `GT` (global tilt), `SSA` and `T1S-CL`, with matching functions; `MeasureDef.source` names the publication behind a definition or cut-off.
+- `gapScore(get, age)`, `idealAlignment(pi)`, `ldiGrade`, `gapCategory`, `cervicalModifiers(get)`, `ageAdjustedTargets(age)` (PI−LL, SVA, TPA).
+- `compensatoryRetroversion(get, targetSva)`: the pelvic retroversion that brings SVA back. Its default limit `MAX_RETROVERSION` (25°) is an estimate.
+- `coronalCurves(get)`: every coronal curve with its end vertebrae and apex.
+- `posedLookup(atlas, pose, cuts)` applies PSO and Chance wedges.
+- `meyerdingGrade(percent, "en")` returns English.
+
+### Fixed
+
+- `t1PelvicAngle` was unsigned; it is now negative when T1 lies behind the line from the hips to S1.
+- The reference shown for TPA is the published target, < 14°. 20° is the value tied to severe disability.
+- `schwabCurveType` sorts curves by the level of their apex (T9 and above / T10 and below) instead of measuring overlapping ranges.
+- `meyerdingGrade`: grade V starts above 100%, and a backward shift under 5% is no longer called retrolisthesis. The 5% margin is an estimate.
+- `requires` of the coronal Cobb measures lists every landmark they read.
+- `formatMeasure` prints "–" for an undefined value.
+
 ## 0.1.0
 
 First release.

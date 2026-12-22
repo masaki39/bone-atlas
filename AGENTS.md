@@ -18,6 +18,7 @@
 |---|---|
 | `anatomy.ts` | 椎骨の並び、椎骨の局所座標系 (l: 左, u: 上, a: 前)、椎間板の寸法 |
 | `measures.ts` | 計測 (`MEASURES` と高位ごとの `levelMeasures`) |
+| `alignment.ts` | 矢状面の分類と目標 (GAP スコア・年齢調整目標・頸椎の修飾因子) と、骨盤後傾による代償 (`compensatoryRetroversion`) |
 | `pose.ts` | 椎間ごとの動き (`Pose`) と作り方 (`changeLordosis` / `spondylolisthesis` / `scoliosis` …) |
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
