@@ -75,7 +75,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbar-disc-herniation": t(
     "Lumbar disc herniation (L4/5, left paracentral)",
     "A paracentral herniation compresses the traversing root (L5); a foraminal herniation compresses the exiting root at the same level (L4).",
-    ["Most common at L4/5 and L5/S1", "Paracentral → lower root, foraminal → same-level root", "About 60% shrink with conservative treatment (extruded and sequestrated types more often)"],
+    ["L4/5 and L5/S1 account for about 90%", "Just beside the midline it presses on the root below (L5 at L4/5); out at the foramen it presses on the root of the same level (L4)", "About 60% shrink with conservative treatment (extruded and sequestrated types more often)"],
     "Normal",
     "Herniation",
     [ROOT_ASSUMPTION_EN],
@@ -91,7 +91,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbar-canal-stenosis": t(
     "Lumbar spinal canal stenosis (L3/4 and L4/5)",
     "Disc bulging, ligamentum flavum hypertrophy and facet hypertrophy narrow the dural sac from three sides.",
-    ["Neurogenic claudication, relieved by bending forward", "The ligamentum flavum spans from the underside of the upper lamina to the top edge of the lower one; thickest near the facets, it buckles into the canal as the disc loses height", "Hourglass narrowing of the dural sac"],
+    ["Walking brings on leg pain and numbness; resting bent forward relieves it and walking can resume (neurogenic claudication)", "The ligamentum flavum spans from the underside of the upper lamina to the top edge of the lower one; thickest near the facets, it buckles into the canal as the disc loses height", "Squeezed by the disc in front and the ligamentum flavum behind, the dural sac narrows like an hourglass"],
     "Normal",
     "Stenosis",
     [ROOT_ASSUMPTION_EN],
@@ -180,7 +180,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "burst-fracture": t(
     "Burst fracture (L1)",
     "Axial load crushes the whole body and a fragment of the posterior wall is pushed into the canal.",
-    ["Middle column (posterior wall) injury = unstable in Denis's three-column model", "Treatment depends on canal compromise and neurology", "AO type A3/A4"],
+    ["The back wall of the body breaks and a fragment is pushed into the canal (AO types A3 and A4), unlike a compression fracture, which collapses only in front", "Surgery is decided from the shape of the fracture, the neurology and injury to the posterior ligaments together (TLICS), not from canal narrowing alone", "In patients without neurological deficit, recovery of function was similar with or without surgery, and complications were more frequent with it"],
     "Normal",
     "Burst fracture",
   ),
@@ -260,7 +260,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   med: t(
     "Microendoscopic discectomy (MED)",
     "A 16–18 mm tubular retractor is placed on the interlaminar window, and the herniation is removed after a partial laminotomy.",
-    ["Only the bone in line with the tube is drilled: the lower edge of the L4 lamina (and the upper edge of L5)", "The herniation sits in the axilla or shoulder of the traversing (L5) root"],
+    ["Only the bone in line with the tube is drilled: the lower edge of the L4 lamina (and the upper edge of L5)", "The herniation sits at the shoulder or in the axilla of the L5 root (lateral or medial to it) and is removed with the root held aside", "Less muscle is detached. Reoperation for recurrent herniation was 8.5% with minimally invasive discectomy and 5.4% with open discectomy (not a significant difference)"],
     "Herniation",
     "After removal",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Direction of the tube (aimed 8 mm lateral to the midline, tilted about 11° laterally and 8° cranially)"],
@@ -305,7 +305,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   llif: t(
     "Lateral lumbar interbody fusion (XLIF / LLIF)",
     "With the patient on the side, a wide cage is inserted laterally through the psoas. Restoring disc height decompresses indirectly.",
-    ["The cage rests on the ring apophysis on both sides", "Beware the lumbar plexus in the psoas (neuromonitoring)", "L5/S1 cannot be reached past the iliac crest", "The ligamentum flavum is not removed; restoring disc height stretches it so it buckles less into the canal"],
+    ["A wide cage rests on the hard rim of the body (ring apophysis) on both sides, so it resists sinking", "The lumbar plexus runs inside the psoas, so nerves are monitored on the way through. Thigh numbness follows in about 14% and temporary weakness in about 13%; most recover", "L5/S1 cannot be reached past the iliac crest", "The ligamentum flavum is not removed; restoring disc height stretches it so it buckles less into the canal"],
     "Degenerative slip",
     "After LLIF (indirect decompression)",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN],

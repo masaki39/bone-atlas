@@ -221,12 +221,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     name_ja: "腰椎分離症 (L5)",
     name_en: "Lumbar spondylolysis L5",
     summary: "成長期に伸展と回旋の負荷が繰り返しかかり、L5 の関節突起間部 (pars) が疲労骨折で分離する。この段階では椎体はすべっていない。",
-    points: [
-      "L5 に多く、スポーツをする成長期の腰痛で疑う",
-      "早い段階で見つければ、運動の休止と装具で骨癒合が期待できる。裂け目が古くなると癒合しにくい",
-      "早期は X 線で写りにくい。MRI の骨髄浮腫と CT の骨折線で見る",
-      "両側が分離すると、椎体だけが前へすべることがある (分離すべり症)",
-    ],
+    points: ["L5 に多く、スポーツをする成長期の腰痛で疑う", "骨折線が CT に出る前に見つけて運動の休止と装具で治療すると、95% が癒合したと報告されている (片側はすべて、両側は 86%)", "古い裂け目は癒合しにくい。平均 9 年の CT で、癒合したのは 22%", "早期は X 線で写りにくい。MRI の骨髄浮腫と CT の骨折線で見る", "両側が分離すると、椎体だけが前へすべることがある (分離すべり症)"],
     groups: LUMBAR,
     focus: ["L5"],
     view: "posterior",
@@ -239,12 +234,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Lumbar spondylolysis (L5)",
       summary: "Repeated extension and rotation during growth cause a stress fracture through the pars interarticularis of L5. At this stage the body has not slipped.",
-      points: [
-        "Most common at L5; suspect it in growing athletes with back pain",
-        "Found early, it can heal with rest from sport and a brace; an old defect rarely unites",
-        "Early lesions are hard to see on radiographs: look for marrow oedema on MRI and the fracture line on CT",
-        "When both sides are broken the body may slip forward on its own (isthmic spondylolisthesis)",
-      ],
+      points: ["Most common at L5; suspect it in growing athletes with back pain", "Found before a fracture line shows on CT and treated with rest from sport and a brace, 95% healed in one report (all one-sided lesions and 86% of two-sided ones)", "An old defect seldom unites: 22% had fused on CT after 9 years on average", "Early lesions are hard to see on radiographs: look for marrow oedema on MRI and the fracture line on CT", "When both sides are broken the body may slip forward on its own (isthmic spondylolisthesis)"],
       beforeLabel: "Normal",
       afterLabel: "Defects on both sides",
       assumptions: ["The width and direction of the cleft are chosen for illustration"],

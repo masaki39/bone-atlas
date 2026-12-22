@@ -71,6 +71,11 @@
 | ACCF の C5 麻痺と支柱のずれ | C5 麻痺 3.0% (前方手術のまとめ)。長い切除で支柱がずれやすい | C5 麻痺は一致 (全文)。ずれは検索抜粋 (0%・4.2%・8.1% と、切除が長いほど多い) | [PMC11205077](https://pmc.ncbi.nlm.nih.gov/articles/PMC11205077), [PMC3508223](https://pmc.ncbi.nlm.nih.gov/articles/PMC3508223) |
 | 化膿性脊椎炎 | 腰椎 63%。黄色ブドウ球菌 64%・41.7%、血液培養の陽性 47%・55.5% | 一致 (全文) | [PMC12753542](https://pmc.ncbi.nlm.nih.gov/articles/PMC12753542), [PMC12471838](https://pmc.ncbi.nlm.nih.gov/articles/PMC12471838) |
 | 隣接椎間障害の頻度 | 画像の変性 5.2〜100%、症状のあるもの 5.2〜18.5%。危険因子は 3 椎間以上の固定、矢状面のずれ、頭側の椎間の変性、高齢 | 一致 (全文)。頭側に多いという点は一般的な知識で、未照合 | [PMC4671141](https://pmc.ncbi.nlm.nih.gov/articles/PMC4671141), [PMC4404539](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404539) |
+| 破裂骨折の手術の判断 | TLICS (骨折の形・神経症状・後方靱帯) 3 以下は保存、4 は術者の判断、5 以上は手術。神経症状のない人では機能は同等で、保存のほうが合併症が少ない | **修正** (「中央柱の損傷 = 不安定」→ TLICS。全文) | [PMC9588281](https://pmc.ncbi.nlm.nih.gov/articles/PMC9588281), [PMC4303483](https://pmc.ncbi.nlm.nih.gov/articles/PMC4303483), [PMC12226512](https://pmc.ncbi.nlm.nih.gov/articles/PMC12226512) |
+| 腰椎椎間板ヘルニアの高位 | L4/5 50.6%・L5/S1 40.8% (19 歳の男性) | 一致 (全文。13〜20 歳でも 2 つで 9 割を超える) | [PMC9381076](https://pmc.ncbi.nlm.nih.gov/articles/PMC9381076) |
+| ヘルニアの低侵襲摘出術の再手術 | 再発による再手術 8.50% と 5.35% (有意差なし) | 一致 (全文。MED 以外の低侵襲法も含む) | [PMC3618291](https://pmc.ncbi.nlm.nih.gov/articles/PMC3618291) |
+| LLIF の神経症状 | 太もものしびれ 14.4%、一時的な筋力低下 13.2%。多くは一過性 (545 例) | 一致 (全文。報告による幅が大きい) | [PMC13610711](https://pmc.ncbi.nlm.nih.gov/articles/PMC13610711), [PMC12549122](https://pmc.ncbi.nlm.nih.gov/articles/PMC12549122) |
+| 腰椎分離症の癒合 | 骨折線の出る前の段階で 95% (片側 100%、両側 86%)。成人の平均 9.1 年の追跡で 22.0% | 一致 (全文) | [PMC10151626](https://pmc.ncbi.nlm.nih.gov/articles/PMC10151626), [PMC11411009](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411009) |
 | 腰部脊柱管狭窄症の水平断の見方 | 硬膜管の形と髄液の残り、外側陥凹は別に見る。黄色靱帯の肥厚は外側陥凹狭窄の原因の一つ | 一致 (全文) | [PMC8784199](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784199), [PMC9750091](https://pmc.ncbi.nlm.nih.gov/articles/PMC9750091) |
 | 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) |
 | スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) |
