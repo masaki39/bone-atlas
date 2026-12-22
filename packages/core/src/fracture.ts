@@ -766,6 +766,28 @@ export function perilunateDislocation(side: Side, m: { back?: number; up?: numbe
   }));
 }
 
+const PROXIMAL_ROW = ["scaphoid", "lunate", "triquetrum"];
+
+/**
+ * SNAC wrist。舟状骨の遠位の骨片は掌側へ倒れ、近位の骨片と月状骨はまとまって背側を向き (DISI)、有頭骨とその先の手が近位・背側へ沈む (推定)。
+ * excised: 舟状骨を取り除いた状態。amount: 崩れの程度 0〜1
+ */
+export function snacWrist(side: Side, m: { amount?: number; excised?: boolean } = {}): FractureSpec[] {
+  const { amount: t = 1, excised: removed } = m;
+  const [distal] = scaphoidWaistFracture(side, { flexion: 35 * t, gap: 1.2 * t }).fragments;
+  const lunate: FragmentSpec = { planes: [], pivot: [-20, -53, 8], rotate: [18 * t, 0, 0], shift: [-0.6 * t, 0, t] };
+  return [
+    { bone: `scaphoid_${side}`, fragments: [{ ...distal, removed }, { ...lunate, removed }] },
+    ...HAND_BONES.filter((b) => b !== "scaphoid").map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [b === "lunate" ? lunate : { planes: [], shift: [0, 1.2 * t, -1.5 * t] }] })),
+  ];
+}
+
+/** 近位手根列切除術。近位の 3 つの手根骨を取り除き、有頭骨の頭が橈骨の月状骨窩に載るところまで手が近位へ動く (位置は推定)。seated: 0〜1 */
+export function proximalRowCarpectomy(side: Side, seated = 1): FractureSpec[] {
+  const hand: FragmentSpec = { planes: [], shift: [0, 8 * seated, 3 * seated] };
+  return HAND_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [PROXIMAL_ROW.includes(b) ? { planes: [], removed: true } : hand] }));
+}
+
 /** 遠位橈尺関節の不安定: 尺骨の遠位が背側へ浮く (back: mm)。肘の近くを支点に尺骨を傾ける */
 export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
   const lever = 240; // 支点から尺骨頭まで (mm)

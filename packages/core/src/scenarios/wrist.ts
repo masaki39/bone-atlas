@@ -1,4 +1,4 @@
-import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, scaphoidWaistFracture, scapholunateDissociation, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, scapholunateDissociation, snacWrist, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -21,6 +21,14 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+
+/** SNAC wrist (左)。掌側から見る。赤い所は傷んだ関節面 */
+const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
+const SNAC: SceneSpec = { soft: none, ghost: TRAPEZIUM };
+const worn = (...at: ("styloid" | "scaphocapitate" | "capitolunate")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
+const snac3: SceneSpec = { ...SNAC, fractures: snacWrist("L"), implants: worn("styloid", "scaphocapitate", "capitolunate") };
+const snac1: SceneSpec = { ...SNAC, fractures: snacWrist("L", { amount: 0.6 }), implants: worn("styloid") };
+const CORNER_SCREWS = (["capitolunate", "triquetrocapitate"] as const).map((at) => ({ kind: "fourCornerScrew" as const, side: "L" as const, at }));
 
 const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ulnar_styloid_L"];
 /** 横から見たときに重なる右腕 */
@@ -601,6 +609,137 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The width (1.8 mm), length (8 mm) and direction of the anchor and the pattern of the suture", "The width and thickness of the ligament", "The adductor aponeurosis and temporary wires across the joint are not drawn, nor is tensioning with the joint bent"],
+    },
+  },
+  {
+    id: "snac-wrist",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "SNAC wrist (左、舟状骨偽関節に続く変形性手関節症)",
+    name_en: "SNAC wrist (left, scaphoid nonunion advanced collapse)",
+    summary: "舟状骨の骨折がつかないまま年月がたつと、手根骨の並びが崩れ、決まった順に関節が傷む。赤い所が傷んだ関節面。遠位の骨片は掌側へ倒れ、近位の骨片と月状骨は背側を向く (DISI 変形)。掌側から見た図。",
+    points: [
+      "舟状骨骨折の約 12% は骨がつかない。症状がないまま長く気づかれないことがある",
+      "はじめに橈骨の茎状突起と遠位の骨片の間 (I 期)、次に舟状骨と有頭骨の間 (II 期)、最後に有頭骨と月状骨の間 (III 期) が傷む。図は III 期",
+      "橈骨と月状骨の間は、面の形がよく合うため最後まで保たれやすい。関節を残す手術は、ここを使う",
+      "舟状月状骨靱帯の断裂から始まるものは SLAC wrist と呼び、ほぼ同じ経過をたどる",
+      "症状がなければ、治療は要らないことが多い",
+    ],
+    groups: GROUPS,
+    focus: SNAC_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: SNAC,
+    after: snac3,
+    beforeLabel: "正常",
+    afterLabel: "SNAC wrist",
+    assumptions: ["骨片と手根骨が動く量 (遠位の骨片の屈曲 35°、月状骨の背屈 18°、有頭骨の沈み 1.2 mm など)", "傷んだ面の範囲 (目印として塗った)。骨棘と骨硬化は描いていない"],
+    en: {
+      name: "SNAC wrist (left, scaphoid nonunion advanced collapse)",
+      summary: "When a scaphoid fracture fails to unite, the carpal bones slowly collapse and the joints wear out in a set order. Worn surfaces are red. The distal fragment flexes toward the palm while the proximal fragment and the lunate tilt dorsally (DISI). Seen from the palm.",
+      points: [
+        "About 12% of scaphoid fractures do not unite. The nonunion may cause no symptoms and go unnoticed for a long time",
+        "Wear starts between the radial styloid and the distal fragment (stage I), then between the scaphoid and capitate (stage II), and finally between the capitate and lunate (stage III, shown here)",
+        "The joint between the radius and lunate fits closely and is usually spared. Motion-preserving operations rely on it",
+        "The same course after a scapholunate ligament tear is called a SLAC wrist",
+        "A wrist without symptoms usually needs no treatment",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "SNAC wrist",
+      assumptions: ["How far the fragments and carpal bones move (35° flexion of the distal fragment, 18° dorsal tilt of the lunate, 1.2 mm of capitate settling and so on)", "The extent of the worn surfaces, painted as markers. Bone spurs and sclerosis are not drawn"],
+    },
+  },
+  {
+    id: "four-corner-fusion",
+    category: "surgery",
+    topic: "fusion",
+    region: "wrist",
+    name_ja: "四隅固定術 (左、舟状骨の切除と手根中央関節の固定)",
+    name_en: "Four-corner fusion with scaphoid excision (left)",
+    summary: "傷んだ舟状骨を取り除き、背側を向いた月状骨を戻して、月状骨・三角骨・有頭骨・有鈎骨の 4 つを 1 つに固める。手首は、残した橈骨と月状骨の間で動く。",
+    points: [
+      "有頭骨の頭が傷んだ III 期でもできる。橈骨と月状骨の間が保たれていることが条件",
+      "月状骨の背屈を戻してから固定する",
+      "4 つの骨の向かい合う面の軟骨と皮質を削り、骨を詰めて、鋼線・スクリュー・ステープル・プレートのどれかで留める",
+      "もっとも多い合併症は、骨がつかないこと。近位手根列切除術より、金具の抜去などの再手術が多い",
+      "有頭骨と月状骨だけを固定する方法と比べて、可動域・癒合しない割合・再手術の割合に差はなかった (メタ解析)",
+    ],
+    groups: GROUPS,
+    focus: SNAC_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: snac3,
+    after: {
+      ...SNAC,
+      showResected: false,
+      fractures: snacWrist("L", { amount: 0, excised: true }),
+      ghost: ["lunate_L", "triquetrum_L", "capitate_L", "hamate_L", "pisiform_L", ...TRAPEZIUM],
+      implants: [{ kind: "fourCornerGraft", side: "L" }, ...CORNER_SCREWS],
+    },
+    steps: (_, after) => [
+      { ...SNAC, fractures: snacWrist("L", { excised: true }), implants: worn("capitolunate") },
+      { ...after, ghost: TRAPEZIUM, implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["舟状骨を取り除く", "背側を向いた月状骨を戻し、有頭骨とまっすぐ並べる", "骨の向かい合う面を削り、すき間に骨を詰める", "スクリュー 2 本で 4 つの骨を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの本数・位置・太さ (3 mm) と、移植骨の形", "骨片と手根骨が動く量、傷んだ面の範囲"],
+    en: {
+      name: "Four-corner fusion with scaphoid excision (left)",
+      summary: "The worn scaphoid is removed, the tilted lunate is brought back into line, and the lunate, triquetrum, capitate and hamate are fused into one block. The wrist then moves at the preserved joint between the radius and the lunate.",
+      points: [
+        "It can be done in stage III, when the head of the capitate is worn, provided the joint between the radius and lunate is preserved",
+        "The dorsal tilt of the lunate is corrected before fixation",
+        "Cartilage and cortex are removed from the facing surfaces, bone graft is packed in, and the block is held with wires, screws, staples or a plate",
+        "Nonunion is the most common complication. Further surgery such as hardware removal is more frequent than after proximal row carpectomy",
+        "A meta-analysis found no difference in motion, nonunion or reoperation compared with fusing only the capitate and lunate",
+      ],
+      steps: ["Remove the scaphoid", "Correct the tilt of the lunate and line it up with the capitate", "Prepare the facing surfaces and pack bone graft between them", "Hold the four bones with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, position and diameter (3 mm) of the screws and the shape of the graft", "How far the fragments and carpal bones move, and the extent of the worn surfaces"],
+    },
+  },
+  {
+    id: "proximal-row-carpectomy",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "近位手根列切除術 (左)",
+    name_en: "Proximal row carpectomy (left)",
+    summary: "舟状骨・月状骨・三角骨を取り除き、有頭骨の頭を橈骨の月状骨窩に載せて、新しい関節にする。手は全体に近位へ動く。",
+    points: [
+      "有頭骨の頭と橈骨の月状骨窩の軟骨が保たれていることが条件。有頭骨の頭が傷んだ III 期には、ふつう向かない",
+      "骨がつくのを待つ必要がなく、金具の合併症もない。術式も比較的やさしい",
+      "四隅固定術と成績はほぼ同じ。曲げ伸ばしはこちらが、握力と橈屈は四隅固定術がすこし良いとする報告がある",
+      "有頭骨の頭と月状骨窩は曲がり方が違うため、のちに変形性関節症が進みやすい。ただし多くは症状がない",
+    ],
+    groups: GROUPS,
+    focus: SNAC_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: snac1,
+    after: { ...SNAC, showResected: false, fractures: proximalRowCarpectomy("L") },
+    steps: () => [{ ...SNAC, fractures: proximalRowCarpectomy("L", 0) }],
+    stepLabels: ["舟状骨・月状骨・三角骨を取り除く", "有頭骨の頭を、橈骨の月状骨窩に載せる"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "手が近位へ動く量 (8 mm) は、有頭骨の頭が橈骨に約 1 mm まで近づく位置とした", "手術前の骨片の動きと、傷んだ面の範囲"],
+    en: {
+      name: "Proximal row carpectomy (left)",
+      summary: "The scaphoid, lunate and triquetrum are removed, and the head of the capitate settles into the lunate fossa of the radius to form a new joint. The whole hand moves proximally.",
+      points: [
+        "The cartilage of the capitate head and the lunate fossa must be intact, so it is generally unsuitable for stage III wrists, where the capitate head is worn",
+        "There is no fusion to wait for and no hardware to cause trouble, and the technique is relatively simple",
+        "Results are similar to four-corner fusion. Some reviews find slightly better flexion and extension after carpectomy, and better grip and radial deviation after fusion",
+        "The capitate head and the lunate fossa have different curvatures, so arthritis tends to develop later, though it is often without symptoms",
+      ],
+      steps: ["Remove the scaphoid, lunate and triquetrum", "Seat the head of the capitate in the lunate fossa of the radius"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After removal",
+      assumptions: [STEP_ASSUMPTION_EN, "The hand is moved 8 mm proximally, where the capitate head comes to about 1 mm from the radius", "The displacement of the fragments before surgery and the extent of the worn surface"],
     },
   },
   {
