@@ -129,7 +129,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "thoracic-oyl": t(
     "Thoracic OYL (T10/11)",
     "The ligamentum flavum of the lower thoracic spine ossifies and compresses the cord from behind.",
-    ["Most common at T10–T12", "Often coexists with OPLL", "Treated by posterior decompression (laminectomy)", "The bony canal AP diameter does not change: the ossified ligament fills the canal from behind, narrowing the space for the cord (the yellow tube)"],
+    ["Most common in the lower thoracic spine (T9–T12)", "Among people with cervical OPLL, 30–65% were reported to have thoracic OYL too, so the whole spine should be checked", "Treated from behind by laminectomy. When the ossification involves the dura, the dura is easily torn", "The bony canal AP diameter does not change: the ossified ligament fills the canal from behind, narrowing the space for the cord (the yellow tube)"],
     "Normal",
     "OYL",
   ),
@@ -323,7 +323,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   alif: t(
     "Anterior lumbar interbody fusion (ALIF, L5/S1)",
     "L5/S1 is reached from the front below the bifurcation of the great vessels, and a large lordotic cage restores much lordosis.",
-    ["L5/S1 lies below the bifurcation of the common iliac vessels", "Superior hypogastric plexus injury causes retrograde ejaculation", "Lordotic cages (8–12°, up to 20–30°)"],
+    ["L5/S1 lies below the point where the great vessels divide, so the disc can be reached without moving them far", "Vessels are injured in about 3%. Check the level of the bifurcation on imaging beforehand", "Injury to the autonomic nerves in front of the disc (superior hypogastric plexus) causes retrograde ejaculation in men: about 2% with a retroperitoneal approach and 12% with a transperitoneal one", "A lordotic cage (8–12°, up to 20–30°) restores lordosis"],
     "Disc degeneration",
     "After ALIF",
     [STEP_ASSUMPTION_EN],
@@ -432,7 +432,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   accf: t(
     "Anterior cervical corpectomy and fusion (ACCF, C5)",
     "The middle of the body is removed to take away compression behind it (OPLL, osteophytes) and the column is rebuilt with a cage and plate.",
-    ["OPLL behind the body is removed or floated directly", "The trough is about as wide as the dura (16 mm) and the side walls of the body stay; the vertebral artery lies only 2–3 mm lateral to the uncinate process", "Graft dislodgement"],
+    ["OPLL or osteophytes behind the body are removed directly from the front, or thinned and floated", "The trough is about as wide as the dura (16 mm) and the side walls of the body stay; the vertebral artery lies only 2–3 mm lateral to the uncinate process", "The longer the resection, the more likely the cage or graft is to shift or sink", "C5 palsy, which makes it hard to raise the arm, follows in about 3%"],
     "OPLL",
     "After ACCF",
     [STEP_ASSUMPTION_EN, "The vertebral artery comes from BodyParts3D and ends just above C6; its course varies between people"],
@@ -441,7 +441,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "laminoplasty-open-door": t(
     "Open-door laminoplasty (Hirabayashi)",
     "The laminae are cut through on one side and grooved on the other to form a hinge, then opened like a door to widen the canal.",
-    ["Open on the more symptomatic side", "Spacers or sutures keep the door open", "C5 palsy and axial neck pain after surgery", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
+    ["By custom the more symptomatic side is opened, but a pooled analysis found no difference in outcome when the other side was opened", "Spacers, plates or sutures hold the laminae open and keep them from closing", "C5 palsy, which makes it hard to raise the arm, or neck and shoulder pain (axial pain) can follow", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
     "Myelopathy",
     "After laminoplasty",
     [STEP_ASSUMPTION_EN, "Width and depth of the grooves"],
@@ -450,7 +450,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "laminoplasty-french-door": t(
     "French-door laminoplasty (Kurokawa)",
     "The spinous processes are split in the midline and a groove is cut on each side where the lamina meets the lateral mass. The thin bone left at the bottom of each groove bends as a hinge, and the halves are opened with spacers between them.",
-    ["Symmetric widening", "Less bleeding from the midline epidural venous plexus", "Spacers of bone or hydroxyapatite", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
+    ["Splitting in the midline and opening to both sides widens the canal symmetrically", "Studies comparing it with the open-door method found no difference in blood loss or C5 palsy. Neck pain afterwards was less in one trial and no different in other studies", "The spacer is the patient's own bone or artificial bone (hydroxyapatite)", "The anterior disc bulges and osteophytes remain; the cord is decompressed indirectly as it shifts backward"],
     "Myelopathy",
     "After laminoplasty",
     [STEP_ASSUMPTION_EN, "Width and depth of the grooves"],
