@@ -207,6 +207,8 @@
 | 上腕二頭筋遠位腱縫着術 | 数週間以内。術後の屈曲力 96%・回外力 91%。外側前腕皮神経の症状が最多 (8.6%)、後骨間神経の一時的な麻痺 3.8%、異所性骨化、再断裂 | 一致 (全文)。孔の太さ・向き・深さとボタンの大きさは推定 | [PMC6766377](https://pmc.ncbi.nlm.nih.gov/articles/PMC6766377), [PMC4972921](https://pmc.ncbi.nlm.nih.gov/articles/PMC4972921), [PMC11483819](https://pmc.ncbi.nlm.nih.gov/articles/PMC11483819) |
 | 母指 MP 関節の尺側側副靱帯損傷 | 母指の付け根のけがの 86%、遠位端での断裂が多い、35° 超か左右差 15° 以上で完全断裂を考える、Stener 病変は完全断裂の 64〜87%、健常者にも左右差 | 一致 (全文)。付着部の位置と靱帯の大きさは検索の抜粋 ([PMC5344852](https://pmc.ncbi.nlm.nih.gov/articles/PMC5344852))。厚さは推定 | [PMC3765347](https://pmc.ncbi.nlm.nih.gov/articles/PMC3765347), [PMC2839319](https://pmc.ncbi.nlm.nih.gov/articles/PMC2839319) |
 | 母指 MP 関節の尺側側副靱帯修復術 | 30° 屈曲で張りを合わせる、内転筋腱膜を開く。握力・つまむ力 83〜101%。腱移植での再建 | 一致 (全文)。アンカーの太さ・長さ・向きと糸の掛け方は推定 | [PMC12800987](https://pmc.ncbi.nlm.nih.gov/articles/PMC12800987), [PMC12310245](https://pmc.ncbi.nlm.nih.gov/articles/PMC12310245) |
+| 舟状月状骨解離 | 手根不安定症で最多。3 つの部分のうち背側が最強。すき間 > 3 mm・舟状月状骨角 > 60°、DISI、SLAC。Watson テストはけがのない人の最大 32% で陽性 | 一致 (全文)。正常な角度 30〜60° の下限は一般的な知識。骨の動きの量は推定 | [PMC5644424](https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424), [PMC6113079](https://pmc.ncbi.nlm.nih.gov/articles/PMC6113079), [PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294) |
+| 舟状月状骨靱帯修復術 | 途中の断裂は縫合、剥離はアンカー。背側の関節包固定で補強。長期にすき間 2.7→3.9 mm、角度 56→62° へ戻った報告 | 検索の抜粋で確認 ([PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294), [PMC7355074](https://pmc.ncbi.nlm.nih.gov/articles/PMC7355074))。鋼線で月状骨・有頭骨に留めることは一般的な知識。鋼線とアンカーの位置・太さは推定 | [PMC5644424](https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424), [PMC10050294](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050294) |
 
 ## 作者が確認した推定値
 
