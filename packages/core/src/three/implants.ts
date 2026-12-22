@@ -392,6 +392,9 @@ export class Implants {
       case "pcl":
       case "pclTunnels":
       case "pclGraft":
+      case "lateralAnkle":
+      case "ankleAnchors":
+      case "ankleSutures":
       case "mpfl":
       case "mpflAnchors":
       case "mpflGraft":
@@ -578,8 +581,15 @@ export class Implants {
       case "acl":
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
+      case "lateralAnkle":
+        this.addSheetLigament(ctx, "atfl", ["fibula", "talus"], spec.side, spec.torn ? [0.35, 0.6] : null);
+        return this.addSheetLigament(ctx, "cfl", ["fibula", "calcaneus"], spec.side, spec.torn ? [0.25, 0.55] : null);
+      case "ankleAnchors":
+        return this.addAnkleAnchors(ctx, spec.side);
+      case "ankleSutures":
+        return this.addAnkleSutures(ctx, spec.side);
       case "mpfl":
-        return this.addMpfl(ctx, spec.side, !!spec.torn);
+        return this.addSheetLigament(ctx, "mpfl", ["femur", "patella"], spec.side, spec.torn ? [0.2, 0.72] : null);
       case "mpflAnchors":
         return this.addMpflAnchors(ctx, spec.side);
       case "mpflGraft":
@@ -1045,15 +1055,15 @@ export class Implants {
     this.attach(ctx, bone, ctx.local(`${prefix}1_${atTip ? "tip_" : ""}${side}`), g);
   }
 
-  private mpflLine(ctx: SceneContext, key: string, side: Side): THREE.Vector3[] {
+  private ligamentLine(ctx: SceneContext, key: string, side: Side): THREE.Vector3[] {
     const out: THREE.Vector3[] = [];
-    for (let i = 1; ctx.atlas.landmarks.has(`mpfl_${key}${i}_${side}`); i++) out.push(v3(ctx.local(`mpfl_${key}${i}_${side}`)));
+    for (let i = 1; ctx.atlas.landmarks.has(`${key}${i}_${side}`); i++) out.push(v3(ctx.local(`${key}${i}_${side}`)));
     return out;
   }
 
-  /** 内側膝蓋大腿靱帯。上縁と下縁の間に張った薄い膜。断裂では大腿骨側と膝蓋骨側の断端に分かれる (切れる場所と厚さは推定) */
-  private addMpfl(ctx: SceneContext, side: Side, torn: boolean): void {
-    const [upper, lower] = ["upper", "lower"].map((k) => this.mpflLine(ctx, k, side));
+  /** 上縁と下縁の線の間に張った薄い膜の靱帯。torn は断裂の両端 (長さの割合) で、2 つの断端に分かれる (切れる場所と厚さは推定) */
+  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null): void {
+    const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${key}_${k}`, side));
     if (upper.length < 2 || upper.length !== lower.length) return;
     const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
     const ragged = [0, 0.5, -0.3, 0.7, 0.1, 0.8, -0.2, 0.4, 0];
@@ -1068,19 +1078,51 @@ export class Implants {
         });
       });
       const mesh = new THREE.Mesh(sheet(rows, 0.5, 2.1), this.materials.membrane);
-      mesh.name = `mpfl-${bone}`;
+      mesh.name = `${key}-${bone}`;
       this.attach(ctx, bone, rows[4][0].toArray(), mesh);
     };
-    if (!torn) band(`femur_${side}`, 0, 1, [0, 0]);
-    else {
-      band(`femur_${side}`, 0, 0.2, [0, 0.06]);
-      band(`patella_${side}`, 0.72, 1, [0.06, 0]);
+    if (!torn) return band(`${from}_${side}`, 0, 1, [0, 0]);
+    band(`${from}_${side}`, 0, torn[0], [0, 0.06]);
+    band(`${to}_${side}`, torn[1], 1, [0.06, 0]);
+  }
+
+  /** 腓骨の前下の縁の、2 つの靱帯の付着部に打つアンカー */
+  private addAnkleAnchors(ctx: SceneContext, side: Side): void {
+    const g = new THREE.Group();
+    g.name = `ankle-anchors-${side}`;
+    for (const key of ["atfl", "cfl"]) {
+      const [entry, tip] = [`${key}_anchor_${side}`, `${key}_anchor_tip_${side}`];
+      if (!ctx.atlas.landmarks.has(entry)) return;
+      const [p, end] = [v3(ctx.local(entry)), v3(ctx.local(tip))];
+      g.add(cylinderBetween(p, end, 1.5, this.materials.ti));
+      g.userData.axis = p.clone().sub(end).normalize();
     }
+    this.attach(ctx, `fibula_${side}`, ctx.local(`atfl_anchor_${side}`), g);
+  }
+
+  /** アンカーの糸を靱帯の途中まで通して折り返し、付着部へ引き寄せる (掛け方は模式) */
+  private addAnkleSutures(ctx: SceneContext, side: Side): void {
+    const g = new THREE.Group();
+    g.name = `ankle-sutures-${side}`;
+    for (const key of ["atfl", "cfl"]) {
+      const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${key}_${k}`, side));
+      const anchor = `${key}_anchor_${side}`;
+      if (!upper.length || !ctx.atlas.landmarks.has(anchor)) return;
+      const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
+      // 膜の外側の面に載せる
+      const out = a.getTangent(0.3).cross(b.getPoint(0.3).sub(a.getPoint(0.3))).normalize();
+      if (out.x * (side === "L" ? 1 : -1) < 0) out.negate();
+      const on = (t: number, v: number) => a.getPoint(t).lerp(b.getPoint(t), v).addScaledVector(out, 2.3);
+      const p = v3(ctx.local(anchor));
+      const loop = [p, on(0.08, 0.35), on(0.3, 0.25), on(0.52, 0.3), on(0.58, 0.5), on(0.52, 0.7), on(0.3, 0.75), on(0.08, 0.65), p.clone()];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.45), 8, 8), this.materials.polyethylene));
+    }
+    this.attach(ctx, `fibula_${side}`, ctx.local(`atfl_anchor_${side}`), g);
   }
 
   /** 膝蓋骨の内側の縁に打つ 2 本のアンカー */
   private addMpflAnchors(ctx: SceneContext, side: Side): void {
-    const at = [1, 2].map((i) => [this.mpflLine(ctx, `graft${i}_`, side).at(-1), `mpfl_anchor${i}_tip_${side}`] as const);
+    const at = [1, 2].map((i) => [this.ligamentLine(ctx, `mpfl_graft${i}_`, side).at(-1), `mpfl_anchor${i}_tip_${side}`] as const);
     const g = new THREE.Group();
     g.name = `mpfl-anchors-${side}`;
     for (const [p, tip] of at) {
@@ -1094,7 +1136,7 @@ export class Implants {
 
   /** 移植腱: 大腿骨の孔に折り返しを入れてスクリューで留め、2 本の脚を膝蓋骨のアンカーへ渡す (太さは推定) */
   private addMpflGraft(ctx: SceneContext, side: Side): void {
-    const legs = [1, 2].map((i) => this.mpflLine(ctx, `graft${i}_`, side));
+    const legs = [1, 2].map((i) => this.ligamentLine(ctx, `mpfl_graft${i}_`, side));
     const tip = `mpfl_tunnel_tip_${side}`;
     if (legs.some((l) => !l.length) || !ctx.atlas.landmarks.has(tip)) return;
     const [p, end] = [legs[0][0], v3(ctx.local(tip))];

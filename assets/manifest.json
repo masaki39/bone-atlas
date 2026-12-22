@@ -4108,6 +4108,438 @@
       "method": "auto"
     },
     {
+      "id": "atfl_upper1_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 1",
+      "name_ja": "前距腓靱帯の上縁 1",
+      "position": [
+        -96.72,
+        -819.05,
+        -4.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper2_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 2",
+      "name_ja": "前距腓靱帯の上縁 2",
+      "position": [
+        -95.03,
+        -819.19,
+        -2.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper3_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 3",
+      "name_ja": "前距腓靱帯の上縁 3",
+      "position": [
+        -93.34,
+        -819.34,
+        -0.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper4_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 4",
+      "name_ja": "前距腓靱帯の上縁 4",
+      "position": [
+        -91.64,
+        -819.48,
+        1.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper5_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 5",
+      "name_ja": "前距腓靱帯の上縁 5",
+      "position": [
+        -89.95,
+        -819.62,
+        3.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper6_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 6",
+      "name_ja": "前距腓靱帯の上縁 6",
+      "position": [
+        -88.26,
+        -819.77,
+        5.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper7_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, upper border 7",
+      "name_ja": "前距腓靱帯の上縁 7",
+      "position": [
+        -86.56,
+        -819.91,
+        7.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper8_R",
+      "bone": "talus_R",
+      "name_en": "Anterior talofibular ligament, upper border 8",
+      "name_ja": "前距腓靱帯の上縁 8",
+      "position": [
+        -84.87,
+        -820.06,
+        9.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower1_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 1",
+      "name_ja": "前距腓靱帯の下縁 1",
+      "position": [
+        -97.12,
+        -825.24,
+        -6.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower2_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 2",
+      "name_ja": "前距腓靱帯の下縁 2",
+      "position": [
+        -96.41,
+        -825.11,
+        -5.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower3_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 3",
+      "name_ja": "前距腓靱帯の下縁 3",
+      "position": [
+        -94.84,
+        -824.96,
+        -4.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower4_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 4",
+      "name_ja": "前距腓靱帯の下縁 4",
+      "position": [
+        -93.27,
+        -824.82,
+        -3.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower5_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 5",
+      "name_ja": "前距腓靱帯の下縁 5",
+      "position": [
+        -91.7,
+        -824.67,
+        -2.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower6_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 6",
+      "name_ja": "前距腓靱帯の下縁 6",
+      "position": [
+        -90.13,
+        -824.53,
+        -0.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower7_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, lower border 7",
+      "name_ja": "前距腓靱帯の下縁 7",
+      "position": [
+        -88.56,
+        -824.38,
+        0.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower8_R",
+      "bone": "talus_R",
+      "name_en": "Anterior talofibular ligament, lower border 8",
+      "name_ja": "前距腓靱帯の下縁 8",
+      "position": [
+        -86.99,
+        -824.23,
+        1.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_anchor_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, repair anchor",
+      "name_ja": "前距腓靱帯の修復のアンカー",
+      "position": [
+        -97.05,
+        -822.28,
+        -5.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_anchor_tip_R",
+      "bone": "fibula_R",
+      "name_en": "Anterior talofibular ligament, repair anchor tip",
+      "name_ja": "前距腓靱帯の修復のアンカーの先端",
+      "position": [
+        -97.05,
+        -815.48,
+        -17.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper1_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 1",
+      "name_ja": "踵腓靱帯の上縁 1",
+      "position": [
+        -97.64,
+        -830.92,
+        -11.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper2_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 2",
+      "name_ja": "踵腓靱帯の上縁 2",
+      "position": [
+        -97.06,
+        -833.83,
+        -13.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper3_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 3",
+      "name_ja": "踵腓靱帯の上縁 3",
+      "position": [
+        -95.23,
+        -836.46,
+        -15.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper4_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 4",
+      "name_ja": "踵腓靱帯の上縁 4",
+      "position": [
+        -93.39,
+        -839.08,
+        -16.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper5_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 5",
+      "name_ja": "踵腓靱帯の上縁 5",
+      "position": [
+        -91.55,
+        -841.7,
+        -18.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper6_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 6",
+      "name_ja": "踵腓靱帯の上縁 6",
+      "position": [
+        -89.72,
+        -844.32,
+        -20.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper7_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, upper border 7",
+      "name_ja": "踵腓靱帯の上縁 7",
+      "position": [
+        -87.88,
+        -846.95,
+        -22.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper8_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneofibular ligament, upper border 8",
+      "name_ja": "踵腓靱帯の上縁 8",
+      "position": [
+        -85.77,
+        -849.32,
+        -23.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower1_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 1",
+      "name_ja": "踵腓靱帯の下縁 1",
+      "position": [
+        -98.13,
+        -834.81,
+        -18.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower2_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 2",
+      "name_ja": "踵腓靱帯の下縁 2",
+      "position": [
+        -96.08,
+        -837.33,
+        -20.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower3_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 3",
+      "name_ja": "踵腓靱帯の下縁 3",
+      "position": [
+        -94.03,
+        -839.84,
+        -21.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower4_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 4",
+      "name_ja": "踵腓靱帯の下縁 4",
+      "position": [
+        -91.98,
+        -842.35,
+        -23.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower5_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 5",
+      "name_ja": "踵腓靱帯の下縁 5",
+      "position": [
+        -89.94,
+        -844.86,
+        -25.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower6_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 6",
+      "name_ja": "踵腓靱帯の下縁 6",
+      "position": [
+        -87.89,
+        -847.37,
+        -27.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower7_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, lower border 7",
+      "name_ja": "踵腓靱帯の下縁 7",
+      "position": [
+        -85.84,
+        -849.89,
+        -28.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower8_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneofibular ligament, lower border 8",
+      "name_ja": "踵腓靱帯の下縁 8",
+      "position": [
+        -83.66,
+        -852.32,
+        -30.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_anchor_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, repair anchor",
+      "name_ja": "踵腓靱帯の修復のアンカー",
+      "position": [
+        -98.1,
+        -833.37,
+        -14.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_anchor_tip_R",
+      "bone": "fibula_R",
+      "name_en": "Calcaneofibular ligament, repair anchor tip",
+      "name_ja": "踵腓靱帯の修復のアンカーの先端",
+      "position": [
+        -98.1,
+        -821.5,
+        -21.98
+      ],
+      "method": "auto"
+    },
+    {
       "id": "ASIS_R",
       "bone": "hip_R",
       "name_en": "Anterior superior iliac spine",
@@ -10413,6 +10845,438 @@
         69.18,
         -829.2,
         -24.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper1_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 1",
+      "name_ja": "前距腓靱帯の上縁 1",
+      "position": [
+        95.89,
+        -818.75,
+        -4.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper2_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 2",
+      "name_ja": "前距腓靱帯の上縁 2",
+      "position": [
+        94.35,
+        -818.97,
+        -2.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper3_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 3",
+      "name_ja": "前距腓靱帯の上縁 3",
+      "position": [
+        92.81,
+        -819.19,
+        -0.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper4_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 4",
+      "name_ja": "前距腓靱帯の上縁 4",
+      "position": [
+        91.28,
+        -819.42,
+        2.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper5_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 5",
+      "name_ja": "前距腓靱帯の上縁 5",
+      "position": [
+        89.74,
+        -819.64,
+        4.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper6_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 6",
+      "name_ja": "前距腓靱帯の上縁 6",
+      "position": [
+        88.2,
+        -819.86,
+        6.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper7_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, upper border 7",
+      "name_ja": "前距腓靱帯の上縁 7",
+      "position": [
+        86.67,
+        -820.09,
+        8.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_upper8_L",
+      "bone": "talus_L",
+      "name_en": "Anterior talofibular ligament, upper border 8",
+      "name_ja": "前距腓靱帯の上縁 8",
+      "position": [
+        85.13,
+        -820.31,
+        10.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower1_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 1",
+      "name_ja": "前距腓靱帯の下縁 1",
+      "position": [
+        96.54,
+        -824.53,
+        -6.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower2_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 2",
+      "name_ja": "前距腓靱帯の下縁 2",
+      "position": [
+        95.66,
+        -824.45,
+        -4.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower3_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 3",
+      "name_ja": "前距腓靱帯の下縁 3",
+      "position": [
+        94.03,
+        -824.36,
+        -3.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower4_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 4",
+      "name_ja": "前距腓靱帯の下縁 4",
+      "position": [
+        92.4,
+        -824.28,
+        -2.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower5_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 5",
+      "name_ja": "前距腓靱帯の下縁 5",
+      "position": [
+        90.76,
+        -824.19,
+        -1.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower6_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 6",
+      "name_ja": "前距腓靱帯の下縁 6",
+      "position": [
+        89.13,
+        -824.1,
+        0.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower7_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, lower border 7",
+      "name_ja": "前距腓靱帯の下縁 7",
+      "position": [
+        87.49,
+        -824.02,
+        1.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_lower8_L",
+      "bone": "talus_L",
+      "name_en": "Anterior talofibular ligament, lower border 8",
+      "name_ja": "前距腓靱帯の下縁 8",
+      "position": [
+        85.86,
+        -823.93,
+        2.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_anchor_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, repair anchor",
+      "name_ja": "前距腓靱帯の修復のアンカー",
+      "position": [
+        96.3,
+        -821.77,
+        -5.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "atfl_anchor_tip_L",
+      "bone": "fibula_L",
+      "name_en": "Anterior talofibular ligament, repair anchor tip",
+      "name_ja": "前距腓靱帯の修復のアンカーの先端",
+      "position": [
+        96.3,
+        -814.97,
+        -17.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper1_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 1",
+      "name_ja": "踵腓靱帯の上縁 1",
+      "position": [
+        97.17,
+        -830.2,
+        -10.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper2_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 2",
+      "name_ja": "踵腓靱帯の上縁 2",
+      "position": [
+        96.74,
+        -833.06,
+        -12.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper3_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 3",
+      "name_ja": "踵腓靱帯の上縁 3",
+      "position": [
+        95.14,
+        -835.8,
+        -14.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper4_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 4",
+      "name_ja": "踵腓靱帯の上縁 4",
+      "position": [
+        93.53,
+        -838.54,
+        -15.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper5_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 5",
+      "name_ja": "踵腓靱帯の上縁 5",
+      "position": [
+        91.92,
+        -841.28,
+        -17.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper6_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 6",
+      "name_ja": "踵腓靱帯の上縁 6",
+      "position": [
+        90.31,
+        -844.01,
+        -18.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper7_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, upper border 7",
+      "name_ja": "踵腓靱帯の上縁 7",
+      "position": [
+        88.7,
+        -846.75,
+        -20.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_upper8_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneofibular ligament, upper border 8",
+      "name_ja": "踵腓靱帯の上縁 8",
+      "position": [
+        86.92,
+        -849.38,
+        -22.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower1_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 1",
+      "name_ja": "踵腓靱帯の下縁 1",
+      "position": [
+        97.73,
+        -834.42,
+        -17.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower2_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 2",
+      "name_ja": "踵腓靱帯の下縁 2",
+      "position": [
+        95.89,
+        -837.05,
+        -18.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower3_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 3",
+      "name_ja": "踵腓靱帯の下縁 3",
+      "position": [
+        94.04,
+        -839.69,
+        -20.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower4_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 4",
+      "name_ja": "踵腓靱帯の下縁 4",
+      "position": [
+        92.19,
+        -842.32,
+        -22.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower5_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 5",
+      "name_ja": "踵腓靱帯の下縁 5",
+      "position": [
+        90.34,
+        -844.95,
+        -24.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower6_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 6",
+      "name_ja": "踵腓靱帯の下縁 6",
+      "position": [
+        88.49,
+        -847.59,
+        -25.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower7_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, lower border 7",
+      "name_ja": "踵腓靱帯の下縁 7",
+      "position": [
+        86.64,
+        -850.22,
+        -27.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_lower8_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneofibular ligament, lower border 8",
+      "name_ja": "踵腓靱帯の下縁 8",
+      "position": [
+        84.31,
+        -852.38,
+        -29.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_anchor_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, repair anchor",
+      "name_ja": "踵腓靱帯の修復のアンカー",
+      "position": [
+        97.7,
+        -832.74,
+        -13.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cfl_anchor_tip_L",
+      "bone": "fibula_L",
+      "name_en": "Calcaneofibular ligament, repair anchor tip",
+      "name_ja": "踵腓靱帯の修復のアンカーの先端",
+      "position": [
+        97.7,
+        -820.86,
+        -21.03
       ],
       "method": "auto"
     },

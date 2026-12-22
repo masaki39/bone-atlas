@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lisfrancInjury, talarNeckFracture } from "../fracture";
+import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, talarNeckFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -38,6 +38,11 @@ const TALUS_FOCUS = ["calcaneal_tuberosity_R", "talar_medial_screw_entry_R", "me
 const TALUS_HIDDEN = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
 const talusBroken: SceneSpec = { ...TALUS, fractures: talarNeckFracture("R", { plantar: 14, medial: 3, distal: 3, forward: 1 }) };
 const TALAR_SCREWS: ImplantSpec[] = (["medial", "lateral"] as const).map((at) => ({ kind: "talarScrew", side: "R", at }));
+
+/** 外側靱帯の損傷 (左)。外果の前の靱帯が見えるように、斜め前の外側から見る */
+const SPRAIN: SceneSpec = { soft: none, heading: -30 };
+const SPRAIN_FOCUS = ["lateral_malleolus_L", "atfl_upper8_L", "cfl_lower8_L", "medial_malleolus_L", "calcaneal_ant_process_L"];
+const sprained: SceneSpec = { ...SPRAIN, fractures: lateralAnkleInstability("L", { tilt: 15, forward: 6 }), jointLigaments: [{ kind: "lateralAnkle", side: "L", torn: true }] };
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -338,6 +343,92 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The displacement", "The position, diameter (3.5 mm) and length of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "lateral-ankle-ligament-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "足関節の外側靱帯損傷 (左)",
+    name_en: "Lateral ankle ligament injury (left)",
+    summary: "足を内側へひねって、外果の前と下の靱帯が切れる。距骨が前へずれ、外側が開くように傾く。左足を外側の斜め前から見た図。",
+    points: [
+      "前距腓靱帯 (ATFL) は外果の前から距骨へ、踵腓靱帯 (CFL) は外果の先から踵骨の外側へ張る。ひねると、ふつう前距腓靱帯が先に切れる",
+      "前距腓靱帯は距骨が前へ出るのを、踵腓靱帯は内がえしを止める。前へ引く検査と、内へ傾ける検査でゆるみを調べる",
+      "足関節の外傷の中でもっとも多く、最大 85% を占めるとされる",
+      "多くは装具と運動療法で治る。約 20% は、くり返しひねる慢性の不安定が残る",
+      "外果や第 5 中足骨の骨折、脛骨と腓骨をつなぐ靱帯の損傷を見落とさない",
+    ],
+    groups: GROUPS,
+    focus: SPRAIN_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: { ...SPRAIN, jointLigaments: [{ kind: "lateralAnkle", side: "L" }] },
+    after: sprained,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["距骨の傾き (15°) と前へのずれ (6 mm) は、力を加えて調べたときの状態を想定して決めた値。力がかかっていなければ、ほぼ元の位置に戻る", "靱帯の付着部・幅・厚さと、切れる場所。このモデルの骨の面に合わせて決めた", "足の骨はまとまって動くものとして描いた。後距腓靱帯と関節包は描いていない"],
+    en: {
+      name: "Lateral ankle ligament injury (left)",
+      summary: "The foot rolls inwards and the ligaments in front of and below the lateral malleolus tear. The talus slides forward and tilts, opening the outer side of the joint. The left foot is seen obliquely from the front and outer side.",
+      points: [
+        "The anterior talofibular ligament (ATFL) runs from the front of the lateral malleolus to the talus, and the calcaneofibular ligament (CFL) from its tip to the outer side of the calcaneus. The ATFL usually tears first",
+        "The ATFL stops the talus from moving forward and the CFL resists inversion. Laxity is checked by drawing the foot forward and by tilting it inwards",
+        "This is the most common ankle injury, making up as many as 85% of them",
+        "Most heal with a brace and exercises. About 20% go on to chronic instability with repeated sprains",
+        "Do not miss fractures of the lateral malleolus or fifth metatarsal, or injury of the ligaments between the tibia and fibula",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The tilt (15°) and forward shift (6 mm) of the talus represent the ankle under stress testing and are chosen for illustration. Without load the talus returns almost to its place", "The attachments, width and thickness of the ligaments and the site of the tear, fitted to the bone surfaces of this model", "The bones of the foot are shown moving as one. The posterior talofibular ligament and the capsule are not drawn"],
+    },
+  },
+  {
+    id: "lateral-ankle-ligament-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "足関節の外側靱帯修復術 (左、Broström 法)",
+    name_en: "Lateral ankle ligament repair (left, Broström)",
+    summary: "距骨を元の位置に戻し、外果に打ったアンカーの糸で、切れてゆるんだ靱帯を元の付着部へ縫い付ける。",
+    points: [
+      "慢性の不安定があり、装具と運動療法で改善しないときに行う。靱帯の質がよければ第一選択",
+      "下伸筋支帯を重ねて縫い、補強することが多い (Broström-Gould 法。この図では描いていない)",
+      "関節鏡でも直視下でも、術後の安定性は同じくらいと報告されている",
+      "靱帯が薄い、全身の関節がゆるい、再手術などの場合は、移植腱による再建や人工のテープによる補強を考える",
+      "94 例にテープの補強を加えた報告では、距骨の傾きが 15.4° から 2.7° に減り、再発は 2.1% だった",
+    ],
+    groups: GROUPS,
+    focus: SPRAIN_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: sprained,
+    after: { ...SPRAIN, ghost: ["fibula_L"], jointLigaments: [{ kind: "lateralAnkle", side: "L" }], implants: [{ kind: "ankleAnchors", side: "L" }, { kind: "ankleSutures", side: "L" }] },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["距骨を元の位置に戻す", "外果の前と先にアンカーを打つ", "靱帯に糸を掛け、付着部へ引き寄せて縫う"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの数・位置・向き・太さ (3 mm) と、糸の掛け方", "距骨の傾きと前へのずれ。力を加えて調べたときの状態を想定した値", "靱帯の付着部・幅・厚さ"],
+    en: {
+      name: "Lateral ankle ligament repair (left, Broström)",
+      summary: "The talus is put back in place, and sutures from anchors in the lateral malleolus pull the torn, slack ligaments back to their attachments.",
+      points: [
+        "Done for chronic instability that does not improve with a brace and exercises. It is the first choice when the ligament tissue is good",
+        "The inferior extensor retinaculum is often sewn over the repair to reinforce it (Broström-Gould, not drawn here)",
+        "Arthroscopic and open repair are reported to give similar stability",
+        "Reconstruction with a tendon graft or reinforcement with a suture tape is considered for thin tissue, general joint laxity or revision surgery",
+        "In 94 patients with added suture tape the talar tilt fell from 15.4° to 2.7°, and instability recurred in 2.1%",
+      ],
+      steps: ["Put the talus back in place", "Place anchors in the front and the tip of the lateral malleolus", "Pass the sutures through the ligaments and pull them to their attachments"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, position, direction and thickness (3 mm) of the anchors and the pattern of the sutures", "The tilt and forward shift of the talus, which represent the ankle under stress testing", "The attachments, width and thickness of the ligaments"],
     },
   },
 ];
