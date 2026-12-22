@@ -31,7 +31,7 @@
 - New scenarios `fragility-h-fracture` and `double-transsacral-fixation`, with `fragilityHFracture()` and `transsacralScrew` at `level: "S2"`.
 - New scenarios `both-column-acetabular-fracture` and `both-column-fixation`, with `bothColumnFracture()` and the implants `brimPlate` and `columnScrews`.
 - C1 lateral mass screws aim 25° cranially instead of 32° and are about 19 mm long in bone, closer to published values.
-- The key points of 36 early scenarios are full sentences with sourced figures. Scheuermann disease no longer says it is more common in boys.
+- The key points of 42 early scenarios are full sentences with sourced figures. Scheuermann disease no longer says it is more common in boys.
 - Cervical OPLL: it is the continuous and mixed types that tend to grow after surgery, not the segmental type. Each type has its own key points.
 - New scenarios `fragility-pelvic-fracture` and `transsacral-screw-fixation`, with `fragilityPelvicFracture()`, the implant `transsacralScrew` and the landmarks `transsacral_screw_L` / `_R`.
 - New scenarios `sacral-fracture` and `iliosacral-screw-fixation`, with `pelvicRingInjury()`, the implants `iliosacralScrew` and `symphysealPlate`, and their landmarks.
@@ -113,6 +113,7 @@
 - New scenarios `anterior-shoulder-dislocation` (with a Hill–Sachs lesion) and `latarjet`, the `latarjetScrews` implant, and the fracture frame `glenoid_L` / `glenoid_R`.
 - French-door laminoplasty no longer claims less bleeding than the open-door method; comparisons found no difference.
 - New scenarios `ac-joint-dislocation` and `coracoclavicular-fixation`, the `ccButtons` implant, the measure `CCD-L` / `CCD-R` (coracoclavicular distance) and the overlay `coracoclavicularL`.
+- Burst fractures: the decision to operate is explained with TLICS instead of the three-column model.
 
 ## 0.1.0
 
