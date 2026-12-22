@@ -12,6 +12,11 @@ import trimesh
 TIP_TO_APEX = 10.0  # ラグスクリューの先端から骨頭の頂点まで (mm)。正面・側面とも中央なので TAD はこの 2 倍
 
 
+# 頸部骨折のスクリュー 3 本 (逆三角形)。頸部の軸からのずれ (上, 前) mm と、先端から骨頭の面までの距離
+NECK_SCREWS = {1: (-9.0, 0.0), 2: (8.0, -6.5), 3: (8.0, 6.5)}
+SUBCHONDRAL = 7.0
+
+
 def _centroid(mesh: trimesh.Trimesh, o: np.ndarray, n: np.ndarray) -> np.ndarray:
     """平面 (o, n) の断面のうち、o にいちばん近い輪の重心。"""
     x = np.cross(n, [0, 0, 1.0])
@@ -73,6 +78,16 @@ def add_femur(lm, mesh: trimesh.Trimesh, side: str) -> None:
     add("femoral_shaft_dist", "Femoral shaft axis (distal)", "大腿骨骨幹の軸 (遠位)", dist)
     add("femoral_head_apex", "Apex of femoral head", "大腿骨頭の頂点", apex)
     add("lesser_trochanter", "Lesser trochanter", "小転子", lt)
+
+    # 頸部の軸に平行なスクリュー
+    v_up = axis - d * (axis @ d)
+    v_up /= np.linalg.norm(v_up)
+    v_ant = np.cross(d, v_up)
+    v_ant *= np.sign(v_ant[2])
+    for i, (u, a) in NECK_SCREWS.items():
+        o = neck + v_up * u + v_ant * a
+        add(f"femoral_neck_screw{i}_entry", f"Femoral neck screw {i} entry", f"頸部のスクリュー {i} の刺入点", _exit(mesh, o, d))
+        add(f"femoral_neck_screw{i}_tip", f"Femoral neck screw {i} tip", f"頸部のスクリュー {i} の先端", _exit(mesh, o, -d) + d * SUBCHONDRAL)
 
     # 髄内釘: ラグスクリューと交わる点を通す
     bend, end = canal(-80), canal(-175)

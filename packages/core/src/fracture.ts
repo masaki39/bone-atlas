@@ -76,6 +76,10 @@ export function fracturedPoint(specs: FractureSpec[], atlas: Atlas, bone: string
 
 const mix = (a: Local | undefined, b: Local | undefined, t: number): Local => [0, 1, 2].map((i) => (a?.[i] ?? 0) + ((b?.[i] ?? 0) - (a?.[i] ?? 0)) * t) as Local;
 
+/** f にあたる骨片。範囲が同じものがなければ、残り全部の骨片の一部だったとみなす。 */
+const partOf = (spec: FractureSpec | undefined, f: FragmentSpec): FragmentSpec | undefined =>
+  spec?.fragments.find((x) => JSON.stringify(x.planes) === JSON.stringify(f.planes)) ?? spec?.fragments.find((x) => !x.planes.length);
+
 /** 2 つの状態の間。片方にしかない骨折は、転位のない所から (所へ) 動く。骨折線は to のもの。 */
 export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: number): FractureSpec[] {
   const bones = new Set([...from, ...to].map((x) => x.bone));
@@ -83,8 +87,8 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const [a, b] = [from.find((x) => x.bone === bone), to.find((x) => x.bone === bone)];
     return {
       bone,
-      fragments: (b ?? a)!.fragments.map((base, i): FragmentSpec => {
-        const [p, q] = [a?.fragments[i], b?.fragments[i]];
+      fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
+        const [p, q] = [partOf(a, base), partOf(b, base)];
         return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
       }),
     };
@@ -108,6 +112,28 @@ export function intertrochantericFracture(side: Side, m: { varus?: number; exter
         shift: [-lesser * 0.8, lesser * 0.6, -lesser * 0.2],
       },
       { planes: [], rotate: [0, external, 0], shift: [lateral, shortening, 0] },
+    ],
+  };
+}
+
+/** 頸部骨折の面 (頸部の軸に直角) と、人工骨頭のための頸部の骨切り (小転子の上 1 cm あまり。大転子は残す) */
+const NECK_FRACTURE: CutPlane = { n: [-0.761, 0.649, 0], k: 26.5 };
+const NECK_OSTEOTOMY: CutPlane[] = [{ n: [-0.707, 0.707, 0], k: 3.5 }, { n: [-1, 0, 0], k: 4 }];
+
+/**
+ * 大腿骨頸部骨折 (骨頭と骨幹)。
+ * tilt: 骨頭の内反 (+) / 外反 (−)、external: 骨幹の外旋 (度)、shortening: 骨幹の上方への転位、lateral: 外側への転位 (mm)。
+ * resected: 人工骨頭のために、骨頭と頸部の残りを切除する。
+ */
+export function femoralNeckFracture(side: Side, m: { tilt?: number; external?: number; shortening?: number; lateral?: number; resected?: boolean } = {}): FractureSpec {
+  const shaft: Pick<FragmentSpec, "rotate" | "shift"> = { rotate: [0, m.external ?? 0, 0], shift: [m.lateral ?? 0, m.shortening ?? 0, 0] };
+  const removed = m.resected && { removed: true };
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [NECK_FRACTURE], pivot: [-37, 32, 0], rotate: [0, 0, m.tilt ?? 0], ...removed },
+      ...(m.resected ? [{ planes: NECK_OSTEOTOMY, ...shaft, removed: true }] : []),
+      { planes: [], ...shaft },
     ],
   };
 }

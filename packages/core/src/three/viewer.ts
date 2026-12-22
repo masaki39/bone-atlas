@@ -138,6 +138,8 @@ interface Tween {
 /** 半透明の骨の濃さと、動きのうち濃さを切り替えるのに使う割合 */
 const GHOST_OPACITY = 0.3;
 const GHOST_FADE = 0.25;
+/** 切除した骨の濃さ (MATERIALS.resected と同じ) */
+const RESECTED_OPACITY = 0.36;
 
 const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
@@ -621,6 +623,7 @@ export class AtlasViewer {
     this.sceneDirty = false;
     this.currentScene = spec;
     this.showResected = spec.showResected ?? true;
+    this.resectedMaterial.opacity = RESECTED_OPACITY;
     this.morphs = new Map((spec.morphs ?? []).map((m) => [m.bone, m]));
     this.cuts = spec.cuts ?? [];
     this.fractures = spec.fractures ?? [];
@@ -727,9 +730,10 @@ export class AtlasViewer {
     const had = from.implants ?? [];
     // セメントは、椎体が持ち上がるのに合わせてふくらむ
     const entering = (to.implants ?? []).filter((i) => (still || i.kind === "cement") && !had.some((j) => same(i, j)));
-    if (!entering.length) return;
+    // 骨を分け直すと、骨片に付いていたインプラントも外れるので作り直す
+    if (!entering.length && !had.length) return;
     this.implants?.dispose();
-    this.implants = new Implants(this.ctx, [...had, ...entering], to.arrows ?? [], this.locale, new Set(entering));
+    this.implants = new Implants(this.ctx, [...had, ...entering], (entering.length ? to : from).arrows ?? [], this.locale, new Set(entering));
     this.root.add(this.implants.group);
   }
 
@@ -788,6 +792,8 @@ export class AtlasViewer {
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
     this.soft?.setBlend(e);
+    // 取り出した骨 (骨頭など) は、次の段階で見せないなら薄れて消える
+    if (a.to.showResected === false) this.resectedMaterial.opacity = RESECTED_OPACITY * (1 - e);
     if (this.grafting) this.graftMaterial.opacity = e;
     this.blendTint(a.from, a.to, e);
     this.blendGhost(a.from, a.to, e);

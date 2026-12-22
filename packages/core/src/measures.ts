@@ -369,6 +369,7 @@ const neckShaft = (side: Side): MeasureDef => ({
 });
 
 export const MEASURES: MeasureDef[] = [
+  { id: "LLD", abbr: "Leg shortening (left)", abbr_ja: "左の短縮", name_ja: "大腿骨の高さの左右差 (外側上顆。左が短いと正)", name_en: "Side difference in the height of the lateral epicondyles (positive: left shorter)", unit: "mm", requires: ["lateral_epicondyle_L", "lateral_epicondyle_R"], compute: (g) => g("lateral_epicondyle_L")[1] - g("lateral_epicondyle_R")[1] },
   neckShaft("L"),
   neckShaft("R"),
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },

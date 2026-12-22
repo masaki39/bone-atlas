@@ -221,6 +221,9 @@ export class Implants {
     switch (s.kind) {
       case "screw":
       case "parsScrew":
+      case "femoralNeckScrew":
+      case "hipStem":
+      case "hipHead":
       case "femoralNail":
       case "femoralLag":
       case "femoralLock":
@@ -294,6 +297,12 @@ export class Implants {
         return this.addCorpectomyCage(ctx, spec.above, spec.below);
       case "interspinous":
         return this.addInterspinous(ctx, spec.joint);
+      case "femoralNeckScrew":
+        return this.addFemoralScrew(ctx, spec.side, `neck_screw${spec.index}`, 6.5, `femoral_neck_screw${spec.index}_tip_${spec.side}`);
+      case "hipStem":
+        return this.addHipStem(ctx, spec.side);
+      case "hipHead":
+        return this.addHipHead(ctx, spec.side);
       case "femoralNail":
         return this.addFemoralNail(ctx, spec.side);
       case "femoralLag":
@@ -569,29 +578,89 @@ export class Implants {
   }
 
   /** 髄内釘に通すスクリュー (骨頭へのラグスクリューか、遠位の横止め)。 */
-  private addFemoralScrew(ctx: SceneContext, side: Side, which: "lag" | "lock", d: number): void {
+  private addFemoralScrew(ctx: SceneContext, side: Side, which: string, d: number, anchor = `femoral_nail_end_${side}`): void {
     const [eid, tid] = [`femoral_${which}_entry_${side}`, `femoral_${which}_tip_${side}`];
     if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
     const [entry, tip] = [v3(ctx.local(eid)), v3(ctx.local(tid))];
     const dir = tip.clone().sub(entry).normalize();
     const len = entry.distanceTo(tip);
     const at = (x: number) => entry.clone().addScaledVector(dir, x);
-    const lag = which === "lag";
+    const lag = which !== "lock";
     const g = new THREE.Group();
     g.add(cylinderBetween(at(-3), at(len - d * 0.25), d * 0.42, this.materials.rod));
     g.add(cylinderBetween(at(len - d * 0.25), tip, d * 0.42, this.materials.rod, d * 0.25));
-    for (let x = lag ? len - 26 : 1; x < len - 2; x += lag ? 3 : 2) {
+    for (let x = lag ? len - (d > 8 ? 26 : 17) : 1; x < len - 2; x += lag ? 3 : 2) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.43, d * 0.08, 6, 20), this.materials.rod);
       ring.position.copy(at(x));
       ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
       g.add(ring);
     }
-    if (!lag) g.add(cylinderBetween(at(-3), at(0), d * 0.8, this.materials.rod));
+    if (d < 8) g.add(cylinderBetween(at(-3), at(0), d * 0.8, this.materials.rod));
     const body = new THREE.Group();
     body.name = `femoral-${which}-${side}`;
     body.userData.axis = dir.clone().negate();
     body.add(mergeParts(g, this.materials.rod));
-    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_nail_end_${side}`), body);
+    this.attach(ctx, `femur_${side}`, ctx.local(anchor), body);
+  }
+
+  // ------------------------------------------------------------ 人工骨頭
+
+  /** ステムの座標系: 原点は首の付け根 (骨幹の軸の上)、x: 内側 (骨頭のほう)、y: 骨幹の軸 (上)。 */
+  private hipFrame(ctx: SceneContext, side: Side) {
+    const ids = ["nail_bend", "nail_end", "head_center"].map((x) => `femoral_${x}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return null;
+    // 骨頭中心はもとの位置 (骨折で動いた骨頭ではなく、骨幹から見た位置) を使う
+    const [bend, end, head] = ids.map((id) => v3(ctx.local(id)));
+    const y = bend.clone().sub(end).normalize();
+    const origin = bend.clone().addScaledVector(y, 46);
+    const x = head.clone().sub(origin);
+    x.addScaledVector(y, -x.dot(y)).normalize();
+    return { origin, head, axis: y, at: ctx.local(ids[1]), basis: new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)).setPosition(origin) };
+  }
+
+  /** 先細りのステム。形と寸法は代表的なものに近い推定で、このモデルの髄腔 (骨幹の太さ) に合わせた。 */
+  private addHipStem(ctx: SceneContext, side: Side): void {
+    const f = this.hipFrame(ctx, side);
+    if (!f) return;
+    const T = 9;
+    const shape = new THREE.Shape();
+    shape.moveTo(-6, 3);
+    shape.lineTo(3, 1);
+    shape.lineTo(17, -13);
+    shape.quadraticCurveTo(9, -28, 6.5, -55);
+    shape.lineTo(3.5, -128);
+    shape.quadraticCurveTo(0, -134, -3.5, -128);
+    shape.lineTo(-6.5, -40);
+    shape.closePath();
+    const body = new THREE.ExtrudeGeometry(shape, { depth: T, bevelEnabled: true, bevelThickness: 1.8, bevelSize: 1.8, bevelOffset: -0.5, bevelSegments: 4, curveSegments: 16 }).translate(0, 0, -T / 2);
+    const g = new THREE.Group();
+    const stem = new THREE.Mesh(body, this.materials.plate);
+    stem.applyMatrix4(f.basis);
+    const neck = cylinderBetween(new THREE.Vector3(4, -4, 0).applyMatrix4(f.basis), f.head, 7.5, this.materials.plate, 5.5);
+    g.add(stem, neck);
+    g.name = `hip-stem-${side}`;
+    g.userData.axis = f.axis.clone();
+    this.attach(ctx, `femur_${side}`, f.at, g);
+  }
+
+  private addHipHead(ctx: SceneContext, side: Side): void {
+    const f = this.hipFrame(ctx, side);
+    if (!f) return;
+    const r = ctx.atlas.landmark(`femoral_head_center_${side}`).meta?.radius ?? 23;
+    // 首の側は平らに開いた球
+    const geom = new THREE.SphereGeometry(r, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.74);
+    const rim = r * Math.sin(Math.PI * 0.74);
+    const floor = new THREE.CircleGeometry(rim, 48).rotateX(Math.PI / 2).translate(0, r * Math.cos(Math.PI * 0.74), 0);
+    const dir = f.head.clone().sub(f.origin).normalize();
+    const g = new THREE.Group();
+    for (const m of [new THREE.Mesh(geom, this.materials.rod), new THREE.Mesh(floor, this.materials.plate)]) {
+      m.position.copy(f.head);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      g.add(m);
+    }
+    g.name = `hip-head-${side}`;
+    g.userData.axis = dir;
+    this.attach(ctx, `femur_${side}`, f.at, g);
   }
 
   // ------------------------------------------------------------ 仙腸関節固定

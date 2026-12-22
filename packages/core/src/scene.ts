@@ -229,6 +229,9 @@ export type ImplantSpec =
   | { kind: "plate"; from: string; to: string }
   | { kind: "corpectomyCage"; above: string; below: string; /** 入れる向き (動きの見せ方だけ)。省略で前方 */ approach?: "anterior" | "lateral" | "posterolateral" }
   | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
+  | { kind: "femoralNeckScrew"; side: Side; /** 1: 下 (内側皮質の上), 2: 上後方, 3: 上前方 */ index: 1 | 2 | 3 } // 頸部骨折のスクリュー
+  | { kind: "hipStem"; side: Side } // 人工骨頭・人工股関節の大腿骨ステム
+  | { kind: "hipHead"; side: Side } // 人工骨頭 (もとの骨頭と同じ大きさ)
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
   | { kind: "femoralLag"; side: Side } // 髄内釘を通って骨頭へ入るラグスクリュー
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー

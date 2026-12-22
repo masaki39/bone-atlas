@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { fractureTree, fracturedPoint, fragmentAt, intertrochantericFracture, lerpFractures, limbAxes, tipApexDistance } from "../src/fracture";
+import { femoralNeckFracture, fractureTree, fracturedPoint, fragmentAt, intertrochantericFracture, lerpFractures, limbAxes, tipApexDistance } from "../src/fracture";
 import { MEASURE_BY_ID } from "../src/measures";
 import { SCENARIO_BY_ID } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import type { Vec3 } from "../src/types";
+import { distance, dot, normalize, sub } from "../src/vec";
 import { atlas } from "./helpers";
 
 const nsa = (side: string, fractures = [] as Parameters<typeof posedLookup>[3]) => MEASURE_BY_ID[`NSA-${side}`].compute(posedLookup(atlas, {}, [], fractures));
@@ -56,5 +57,68 @@ describe("femoral fractures", () => {
     expect(nsa("L", before.fractures)).toBeLessThan(115);
     expect(nsa("L", after.fractures)).toBeCloseTo(nsa("L"), 6);
     for (const side of ["L", "R"] as const) expect(tipApexDistance(posedLookup(atlas, {}), side)).toBeCloseTo(20, 0);
+  });
+});
+
+describe("femoral neck fractures", () => {
+  const sides = ["L", "R"] as const;
+  const injured = SCENARIO_BY_ID["femoral-neck-fracture"].after;
+  const lld = (fractures = [] as Parameters<typeof posedLookup>[3]) => MEASURE_BY_ID["LLD"].compute(posedLookup(atlas, {}, [], fractures));
+  const pos = (id: string) => atlas.landmark(id).position;
+
+  it("the head is in the first fragment, the trochanters and distal femur in the shaft", () => {
+    for (const side of sides) {
+      for (const resected of [false, true]) {
+        const spec = femoralNeckFracture(side, { resected });
+        const f = limbAxes(atlas, `femur_${side}`)!;
+        const at = (id: string) => fragmentAt(spec, f, pos(`${id}_${side}`));
+        const last = spec.fragments.length - 1;
+        expect(["femoral_head_center", "femoral_head_apex"].map(at)).toEqual([0, 0]);
+        expect(["greater_trochanter", "lesser_trochanter", "femoral_nail_end", "lateral_epicondyle"].map(at)).toEqual([last, last, last, last]);
+        if (!resected) continue;
+        expect(spec.fragments).toHaveLength(3);
+        expect(spec.fragments.map((x) => !!x.removed)).toEqual([true, true, false]);
+        for (const id of ["greater_trochanter", "lesser_trochanter"]) expect(spec.fragments[at(id)].removed, id).toBeFalsy();
+      }
+    }
+  });
+
+  it("the fracture shortens the leg and hemiarthroplasty restores its length", () => {
+    expect(Math.abs(lld())).toBeLessThan(2);
+    expect(lld(injured.fractures) - lld()).toBeGreaterThan(12);
+    expect(lld(SCENARIO_BY_ID["hip-hemiarthroplasty"].after.fractures)).toBeCloseTo(lld(), 6);
+  });
+
+  it("the shaft does not jump when the neck is split off", () => {
+    const { before, steps } = SCENARIO_BY_ID["hip-hemiarthroplasty"];
+    const from = before.fractures!;
+    const to = steps![0].fractures!;
+    expect(from[0].fragments).toHaveLength(2);
+    expect(to[0].fragments).toHaveLength(3);
+    const p = pos("lateral_epicondyle_L");
+    const want = fracturedPoint(from, atlas, "femur_L", p);
+    for (const t of [0, 0.5]) {
+      const got = fracturedPoint(lerpFractures(from, to, t), atlas, "femur_L", p);
+      got.forEach((x, i) => expect(x).toBeCloseTo(want[i], 6));
+    }
+  });
+
+  it("the three neck screws are parallel, form an inverted triangle and stay inside the head", () => {
+    for (const side of sides) {
+      const spec = femoralNeckFracture(side);
+      const f = limbAxes(atlas, `femur_${side}`)!;
+      const screws = [1, 2, 3].map((i) => ({ entry: pos(`femoral_neck_screw${i}_entry_${side}`), tip: pos(`femoral_neck_screw${i}_tip_${side}`) }));
+      const dirs = screws.map((s) => normalize(sub(s.tip, s.entry)));
+      for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) expect((Math.acos(Math.min(1, dot(dirs[i], dirs[j]))) * 180) / Math.PI).toBeLessThan(1);
+      const head = atlas.landmark(`femoral_head_center_${side}`);
+      for (const s of screws) {
+        expect(fragmentAt(spec, f, s.tip)).toBe(0);
+        expect(fragmentAt(spec, f, s.entry)).toBe(spec.fragments.length - 1);
+        expect(distance(s.tip, head.position)).toBeLessThan((head.meta!.radius as number) - 4);
+      }
+      // 1 本目が下
+      expect(screws[0].entry[1]).toBeLessThan(screws[1].entry[1]);
+      expect(screws[0].entry[1]).toBeLessThan(screws[2].entry[1]);
+    }
   });
 });

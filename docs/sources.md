@@ -52,3 +52,4 @@
 | 胸椎・頸椎の椎弓根の水平面での角度 | T1 34°、T3 20°、T5 16°、T8 14°、T10 12°、T12 9°。C3–C6 約 45°、C7 33° (図の軌道) | おおむね一致 (全文。図は T1 38°、T5 20°、T10 18°、C3–C6 39–48°、C7 30°) | [PMC8119906](https://pmc.ncbi.nlm.nih.gov/articles/PMC8119906), [PMC7246229](https://pmc.ncbi.nlm.nih.gov/articles/PMC7246229) |
 | 大腿骨の頸体角 | 約 127° (計測の目安) | 一致 (全文。CT で 127.3 ± 5.4°。このモデルは 130°) | [PMC9464406](https://pmc.ncbi.nlm.nih.gov/articles/PMC9464406) |
 | 転子部骨折の髄内釘 | 刺入点は大転子の頂部かすこし内側、TAD は 25 mm 未満を目安 | 一致 (全文。30 mm 前後を境とする報告もある (検索の抜粋)。図の TAD は 20 mm)。骨折の形と内側の支えについての要点は一般的な知識で、未照合 | [PMC12348001](https://pmc.ncbi.nlm.nih.gov/articles/PMC12348001), [PMC5579311](https://pmc.ncbi.nlm.nih.gov/articles/PMC5579311) |
+| 頸部骨折のスクリュー固定 | 転位の少ない骨折に 3 本を逆三角形に、間隔を広くとる。上後方の 1 本は頸部の後ろの皮質を破りやすい | 一致 (全文)。Garden 分類、骨頭の血流、人工骨頭の手順についての要点は一般的な知識で、未照合 | [PMC10069476](https://pmc.ncbi.nlm.nih.gov/articles/PMC10069476) |
