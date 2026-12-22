@@ -106,16 +106,18 @@ export class Rig {
       if (jp.discHeight) t.addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(base), jp.discHeight * info.height);
     }
     if (jp.lateralShift) t.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(base), jp.lateralShift);
+    // C1 と C2 の椎体中心を結ぶ線は後ろへ傾いているので、下位椎そのものの前方向に動かす
+    if (jp.anteriorShift) t.addScaledVector(new THREE.Vector3(...(vertebraFrame(this.atlas, below(v)!)?.ant ?? [0, 0, 1])), jp.anteriorShift);
     J.position.copy(this.pivots.get(v)!).add(t);
   }
 
-  /** 椎骨内の回転 (骨切り・骨折)。hinge を通る axis まわりに angle 度、そのあと drop mm 下げる。 */
-  setOsteotomy(bone: string, hinge: Vec3, axis: Vec3, angle: number, drop = 0): void {
+  /** 椎骨内の回転 (骨切り・骨折)。hinge を通る axis まわりに angle 度、そのあと drop mm 下げ、shift だけずらす。 */
+  setOsteotomy(bone: string, hinge: Vec3, axis: Vec3, angle: number, drop = 0, shift: Vec3 = [0, 0, 0]): void {
     const O = this.osteo.get(bone);
     const U = this.upper.get(bone);
     if (!O || !U) return;
     const h = new THREE.Vector3(...hinge);
-    O.position.copy(h);
+    O.position.copy(h).add(new THREE.Vector3(...shift));
     U.position.copy(h).negate();
     O.quaternion.setFromAxisAngle(new THREE.Vector3(...axis).normalize(), THREE.MathUtils.degToRad(angle));
     if (drop) {

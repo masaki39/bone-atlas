@@ -166,7 +166,7 @@ export class SoftTissue {
     const anchors: { a: Anchor; b: Anchor; level: string }[] = [];
     for (const v of VERTEBRAE) {
       if (!ctx.atlas.landmarks.has(`${v}_canal_ant`) || !ctx.visible(v)) continue;
-      anchors.push({ a: { bone: v, p: ctx.local(`${v}_canal_ant`) }, b: { bone: v, p: ctx.local(`${v}_canal_post`) }, level: v });
+      anchors.push({ a: { bone: ctx.atlas.landmark(`${v}_canal_ant`).bone, p: ctx.local(`${v}_canal_ant`) }, b: { bone: v, p: ctx.local(`${v}_canal_post`) }, level: v });
     }
     if (anchors.length < 3) return;
     this.cord = { anchors, key: "" };
@@ -180,8 +180,8 @@ export class SoftTissue {
     const key = centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|");
     if (key === c.key) return;
     c.key = key;
-    // 上下に延長 (延髄側・仙骨側)
-    const first = centers[0].clone().add(centers[0].clone().sub(centers[1]).setLength(22));
+    // 上下に延長 (延髄側・仙骨側)。C1 があるときは C1–C3 の向きに延ばす (C1 だけのずれで大きく傾かないように)
+    const first = centers[0].clone().add(centers[0].clone().sub(centers[c.anchors[0].level === "C1" ? 2 : 1]).setLength(22));
     const last = centers[centers.length - 1].clone().add(centers[centers.length - 1].clone().sub(centers[centers.length - 2]).setLength(30));
     const pts = [first, ...centers, last];
     const levels = ["top", ...c.anchors.map((x) => x.level), "bottom"];

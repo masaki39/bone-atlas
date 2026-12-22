@@ -17,6 +17,7 @@ import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
 import { Implants } from "./implants";
 import {
+  addAtlantoaxialOverlays,
   addCervicalOverlays,
   addCoronalCobbOverlays,
   addKyphosisOverlays,
@@ -519,8 +520,9 @@ export class AtlasViewer {
       const t = a.to.cuts?.find((d) => d.bone === c.bone && d.kind === c.kind);
       const f = a.from.cuts?.find((d) => d.bone === c.bone && d.kind === c.kind);
       const fa = f?.angle ?? 0;
-      const ta = t ? t.angle ?? (c.kind === "pso" ? 30 : c.kind === "chance" ? 15 : 35) : 0;
-      return { ...c, angle: fa + (ta - fa) * e };
+      const ta = t ? t.angle ?? (c.kind === "pso" ? 30 : c.kind === "chance" ? 15 : c.kind === "dens" ? 0 : 35) : 0;
+      const [fd, td] = [f?.displacement ?? 0, t?.displacement ?? 0];
+      return { ...c, angle: fa + (ta - fa) * e, displacement: fd + (td - fd) * e };
     });
     this.applyCutAngles(cuts);
     this.applyMorphMotion();
@@ -563,6 +565,8 @@ export class AtlasViewer {
         return addCoronalCobbOverlays(this);
       case "cervical":
         return addCervicalOverlays(this);
+      case "atlantoaxial":
+        return addAtlantoaxialOverlays(this);
     }
   }
 
@@ -625,13 +629,14 @@ export class AtlasViewer {
     for (const c of cuts) {
       const f = this.boneFrame(c.bone);
       if (!f) continue;
-      const cut = override === undefined ? c : { ...c, angle: override };
+      const cut = override === undefined ? c : { ...c, angle: override, displacement: 0 };
       const os = osteotomyHinge(cut, f);
-      if (os) rig.setOsteotomy(c.bone, os.hinge, f.left, os.flexion);
+      if (os) rig.setOsteotomy(c.bone, os.hinge, f.left, os.flexion, 0, os.shift);
       for (const h of laminoplastyHinges(cut, f)) {
         const flap = this.flaps.find((x) => x.bone === c.bone && x.label === h.label);
         if (!flap) continue;
         flap.outer.quaternion.setFromAxisAngle(new THREE.Vector3(...f.up), THREE.MathUtils.degToRad(h.rotation));
+        flap.outer.position.set(...h.hinge).add(new THREE.Vector3(...(h.shift ?? [0, 0, 0])));
       }
     }
   }

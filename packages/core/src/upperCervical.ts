@@ -1,0 +1,36 @@
+import type { Landmark, Vec3 } from "./types";
+
+/*
+ * 上位頸椎 (C1・C2) の派生ランドマーク。
+ * pipeline は C1 の前弓・外側塊や歯突起の点を出さないので、骨のメッシュから引いた点をここに持つ
+ * (test/upperCervical.test.ts が、骨の表面・内側にあることを確かめる)。
+ * manifest.json か landmarks.manual.json に同じ ID があれば、そちらを使う。
+ */
+
+const p = (id: string, bone: string, name_en: string, name_ja: string, position: Vec3): Landmark => ({ id, bone, name_en, name_ja, position, method: "auto" });
+
+/** 正中 (x = −1) と、スクリュー・関節面の左右の点。mm、atlas 座標。 */
+export const UPPER_CERVICAL_LANDMARKS: Landmark[] = [
+  // 正中矢状面と骨の表面の交点。歯突起と前弓は同じ高さ (y = 659) で測る
+  p("C1_arch_post", "C1", "C1 anterior arch, posterior surface", "C1前弓後面", [-1, 659, 3.5]),
+  p("C2_dens_ant", "C2", "Dens, anterior surface", "歯突起前面", [-1, 659, 2.6]),
+  // C1 高位の脊柱管の前壁は歯突起の後面 (骨は C2)
+  p("C1_canal_ant", "C2", "Dens, posterior surface (anterior canal wall at C1)", "歯突起後面 (C1高位の脊柱管前壁)", [-1, 659, -8.5]),
+  p("C1_canal_post", "C1", "C1 posterior arch, anterior surface", "C1後弓前面", [-1, 658, -30]),
+  // 歯突起基部の骨折線の上と下 (後面)
+  p("C2_dens_base_post", "C2", "Dens base, posterior surface", "歯突起基部後面", [-1, 657, -7.6]),
+  p("C2_neck_post", "C2", "C2 body below the dens, posterior surface", "C2椎体上部後面", [-1, 650, -7.5]),
+  // 環軸関節の外側縁 (C1 下関節面 / C2 上関節面)
+  p("C1_facet_lat_L", "C1", "C1 lateral mass, lateral edge, left", "C1外側塊外側縁(左)", [22.5, 652.8, -6]),
+  p("C1_facet_lat_R", "C1", "C1 lateral mass, lateral edge, right", "C1外側塊外側縁(右)", [-24, 652.8, -6]),
+  p("C2_facet_lat_L", "C2", "C2 superior facet, lateral edge, left", "C2上関節面外側縁(左)", [20.7, 648, -4]),
+  p("C2_facet_lat_R", "C2", "C2 superior facet, lateral edge, right", "C2上関節面外側縁(右)", [-22.3, 648, -4]),
+  // C1 外側塊スクリュー: 後弓の付け根の下から入り、内側 20°・頭側 30°、骨内 18 mm (向きと長さは、このモデルの骨に収まるように決めた推定)
+  p("C1_lateral_mass_L", "C1", "C1 lateral mass screw entry, left", "C1外側塊スクリュー刺入点(左)", [19, 655.5, -14.5]),
+  p("C1_lms_tip_L", "C1", "C1 lateral mass screw tip, left", "C1外側塊スクリュー先端(左)", [13.67, 664.5, 0.15]),
+  p("C1_lateral_mass_R", "C1", "C1 lateral mass screw entry, right", "C1外側塊スクリュー刺入点(右)", [-20.6, 655.5, -14.5]),
+  p("C1_lms_tip_R", "C1", "C1 lateral mass screw tip, right", "C1外側塊スクリュー先端(右)", [-15.27, 664.5, 0.15]),
+  // 歯突起スクリュー: C2 椎体の前下縁から歯突起の先端へ (位置は、このモデルの骨に収まるように決めた推定)
+  p("odontoid_screw_entry", "C2", "Odontoid screw entry", "歯突起スクリュー刺入点", [-1, 635.2, 6]),
+  p("odontoid_screw_tip", "C2", "Odontoid screw tip", "歯突起スクリュー先端", [-1, 665, -5]),
+];

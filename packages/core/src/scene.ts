@@ -32,6 +32,9 @@ export type CutKind =
   | "corpectomy" // 椎体亜全摘
   | "vcr" // 全脊椎骨切り (椎骨ごと切除)
   | "parsDefect" // 分離 (関節突起間部の欠損)
+  | "dens" // 歯突起骨折 (Anderson–D'Alonzo II 型。C2 だけ)
+  | "hangman" // C2 の両側の関節突起間部骨折 (C2 だけ)
+  | "jefferson" // 環椎破裂骨折 (前弓・後弓が両側で折れ、外側塊が外へ開く。C1 だけ)
   | "laminoplastyOpen" // 片開き式椎弓形成術 (平林法)
   | "laminoplastyFrench"; // 棘突起縦割式椎弓形成術 (黒川法)
 
@@ -42,8 +45,10 @@ export interface CutSpec {
   side?: Side;
   /** laminotomy / facetectomy / ponte: 上位椎の下部 ("inferior") か下位椎の上部 ("superior") か */
   part?: "inferior" | "superior";
-  /** pso の矯正角・chance の開大角・椎弓形成の開大角 (度) */
+  /** pso の矯正角・chance の開大角・椎弓形成の開大角・dens の屈曲 (+) / 伸展 (−) (度) */
   angle?: number;
+  /** dens: 歯突起の前方 (+) / 後方 (−) への転位、jefferson: 片側の外側塊の外方への転位 (mm) */
+  displacement?: number;
 }
 
 // ------------------------------------------------------------ 軟部組織・靱帯骨化
@@ -124,6 +129,7 @@ export type ApproachKind =
 
 export type ImplantSpec =
   | { kind: "screw"; bone: string; side: Side; technique?: ScrewTechnique; diameter?: number }
+  | { kind: "odontoidScrew"; diameter?: number }
   | { kind: "rod"; side: Side; diameter?: number }
   | { kind: "cage"; joint: string; type: CageType; side?: Side; lordosis?: number }
   | { kind: "plate"; from: string; to: string }
@@ -140,7 +146,7 @@ export interface ArrowSpec {
 
 // ------------------------------------------------------------ 状態
 
-export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical";
+export type OverlayKind = "pelvic" | "lordosis" | "kyphosis" | "sva" | "coronal" | "cervical" | "atlantoaxial";
 
 export interface SceneSpec {
   pose?: Pose;
@@ -162,6 +168,7 @@ export interface SceneSpec {
 export const SCREW_DIAMETER: Record<string, number> = {
   cervicalPedicle: 3.5,
   lateralMass: 3.5,
+  odontoid: 3.5,
   thoracic: 5.5,
   lumbar: 6.5,
   S1: 7.0,
