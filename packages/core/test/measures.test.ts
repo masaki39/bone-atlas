@@ -1,9 +1,7 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Atlas, MEASURES, pelvicIncidence, pelvicTilt, sacralSlope, lumbarLordosis, type Manifest, type PointLookup, type Vec3 } from "../src";
-
-const manifest = JSON.parse(readFileSync(new URL("../../../assets/manifest.json", import.meta.url), "utf8")) as Manifest;
-const atlas = new Atlas(manifest, "/atlas");
+import { Atlas, MEASURES, pelvicIncidence, pelvicTilt, sacralSlope, lumbarLordosis, type PointLookup, type Vec3 } from "../src";
+// アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
+import { atlas, manifest } from "./helpers";
 
 /** 原点 (股関節軸中心) を通る X 軸まわりに回転 (正 = 前傾)。 */
 function rotX(get: PointLookup, deg: number): PointLookup {

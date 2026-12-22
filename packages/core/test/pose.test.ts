@@ -1,7 +1,4 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { Atlas } from "../src/atlas";
 import { discInfo, vertebraFrame, VERTEBRAE } from "../src/anatomy";
 import {
   cervicalLordosis,
@@ -18,10 +15,9 @@ import {
 } from "../src/measures";
 import { changeKyphosis, changeLordosis, distribute, jointsBetween, lerpPose, mergePoses, scoliosis, spondylolisthesis } from "../src/pose";
 import { posedLookup } from "../src/three/rig";
-import type { Manifest } from "../src/types";
+// アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
+import { atlas } from "./helpers";
 
-const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../../assets/manifest.json", import.meta.url)), "utf8")) as Manifest;
-const atlas = new Atlas(manifest, "/atlas");
 const rest = posedLookup(atlas, {});
 
 describe("anatomy", () => {

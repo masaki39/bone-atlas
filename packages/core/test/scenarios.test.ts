@@ -1,15 +1,10 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { vertebraFrame } from "../src/anatomy";
-import { Atlas } from "../src/atlas";
 import { classifyPointAll, morphPoint } from "../src/deform";
 import { measureById, scenarioFromJSON, scenarioToJSON, SCENARIOS } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
-import type { Manifest } from "../src/types";
-
-const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../../../assets/manifest.json", import.meta.url)), "utf8")) as Manifest;
-const atlas = new Atlas(manifest, "/atlas");
+// アプリと同じく landmarks.manual.json の手動修正を重ねた atlas
+import { atlas } from "./helpers";
 
 describe("scenarios", () => {
   it("isthmic spondylolisthesis does not narrow the dural sac (the canal widens)", () => {
