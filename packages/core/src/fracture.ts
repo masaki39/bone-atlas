@@ -31,8 +31,10 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const get = (id: string) => atlas.landmark(id).position;
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
-  if (name === MC5_FRAME && atlas.landmarks.has(`metacarpal5_head_${side}`)) {
-    const [origin, base, radial] = ["head", "base", "radial"].map((x) => atlas.landmark(`metacarpal5_${x}_${side}`).position);
+  // 手の骨の長軸に沿った座標系: 原点・近位・橈側の 3 点から作る (a は掌側)
+  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : null;
+  if (ray && atlas.landmarks.has(`${ray[0]}_${side}`)) {
+    const [origin, base, radial] = ray.map((x) => atlas.landmark(`${x}_${side}`).position);
     const up = normalize(sub(base, origin));
     const w = sub(radial, origin);
     const left = normalize(sub(w, scale(up, dot(w, up))));
@@ -631,6 +633,15 @@ export function metacarpalNeckFracture(side: Side, m: { angulation?: number } = 
     { bone: `metacarpal5_${side}`, frame, fragments: [{ planes: [MC5_NECK] }, { planes: [], pivot, rotate: [-deg, 0, 0] }] },
     { bone: `finger5_${side}`, frame, fragments: [{ planes: [], shift: [0, u * c - a * s - u, u * s + a * c - a] }] },
   ];
+}
+
+// ------------------------------------------------------------ 母指
+
+const THUMB_FRAME = "thumbAxis";
+
+/** 母指の尺側側副靱帯の断裂で、MP 関節の橈側の縁を支点に、母指が橈側へ開く (radial: 角度。度)。指節骨はまとまって動く。 */
+export function thumbUlnarOpening(side: Side, radial: number): FractureSpec {
+  return { bone: `finger1_${side}`, frame: `${THUMB_FRAME}_${side}`, fragments: [{ planes: [], pivot: [6, 0, 0], rotate: [0, 0, radial] }] };
 }
 
 // ------------------------------------------------------------ 鎖骨

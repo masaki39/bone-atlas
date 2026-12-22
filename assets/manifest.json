@@ -7911,6 +7911,258 @@
       "method": "auto"
     },
     {
+      "id": "thumb_mp_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Metacarpophalangeal joint of the thumb",
+      "name_ja": "母指の中手指節関節",
+      "position": [
+        -303.85,
+        -47.7,
+        69.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_axis_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Long axis of the thumb, proximal",
+      "name_ja": "母指の長軸 (近位)",
+      "position": [
+        -283.76,
+        -17.08,
+        53.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_radial_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Radial side of the thumb joint",
+      "name_ja": "母指の関節の橈側",
+      "position": [
+        -309.57,
+        -41.27,
+        74.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper1_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 1",
+      "name_ja": "母指の尺側側副靱帯の背側縁 1",
+      "position": [
+        -302.2,
+        -47.01,
+        59.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper2_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 2",
+      "name_ja": "母指の尺側側副靱帯の背側縁 2",
+      "position": [
+        -301.62,
+        -48.19,
+        59.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper3_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 3",
+      "name_ja": "母指の尺側側副靱帯の背側縁 3",
+      "position": [
+        -301.56,
+        -49.36,
+        60.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper4_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 4",
+      "name_ja": "母指の尺側側副靱帯の背側縁 4",
+      "position": [
+        -301.5,
+        -50.53,
+        61.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper5_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 5",
+      "name_ja": "母指の尺側側副靱帯の背側縁 5",
+      "position": [
+        -301.44,
+        -51.71,
+        62.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper6_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 6",
+      "name_ja": "母指の尺側側副靱帯の背側縁 6",
+      "position": [
+        -301.38,
+        -52.88,
+        63.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper7_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 7",
+      "name_ja": "母指の尺側側副靱帯の背側縁 7",
+      "position": [
+        -301.42,
+        -53.94,
+        64.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper8_R",
+      "bone": "finger1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 8",
+      "name_ja": "母指の尺側側副靱帯の背側縁 8",
+      "position": [
+        -301.86,
+        -54.5,
+        65.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower1_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 1",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 1",
+      "position": [
+        -298.64,
+        -47.63,
+        63.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower2_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 2",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 2",
+      "position": [
+        -297.97,
+        -48.94,
+        62.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower3_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 3",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 3",
+      "position": [
+        -297.9,
+        -50.23,
+        63.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower4_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 4",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 4",
+      "position": [
+        -298.02,
+        -51.38,
+        64.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower5_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 5",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 5",
+      "position": [
+        -298.15,
+        -52.53,
+        65.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower6_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 6",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 6",
+      "position": [
+        -298.28,
+        -53.69,
+        66.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower7_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 7",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 7",
+      "position": [
+        -298.5,
+        -54.66,
+        67.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower8_R",
+      "bone": "finger1_R",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 8",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 8",
+      "position": [
+        -299.33,
+        -54.53,
+        68.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_anchor_R",
+      "bone": "finger1_R",
+      "name_en": "Suture anchor, base of the proximal phalanx",
+      "name_ja": "基節骨の底のアンカーの刺入点",
+      "position": [
+        -300.32,
+        -54.82,
+        66.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_anchor_tip_R",
+      "bone": "finger1_R",
+      "name_en": "Suture anchor, tip",
+      "name_ja": "基節骨の底のアンカーの先端",
+      "position": [
+        -306.08,
+        -52.4,
+        71.91
+      ],
+      "method": "auto"
+    },
+    {
       "id": "humeral_head_center_R",
       "bone": "humerus_R",
       "name_en": "Center of humeral head",
@@ -16016,6 +16268,258 @@
         236.2,
         -39.62,
         46.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_mp_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Metacarpophalangeal joint of the thumb",
+      "name_ja": "母指の中手指節関節",
+      "position": [
+        303.88,
+        -47.3,
+        69.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_axis_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Long axis of the thumb, proximal",
+      "name_ja": "母指の長軸 (近位)",
+      "position": [
+        284.02,
+        -17.41,
+        52.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_radial_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Radial side of the thumb joint",
+      "name_ja": "母指の関節の橈側",
+      "position": [
+        309.71,
+        -40.66,
+        74.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper1_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 1",
+      "name_ja": "母指の尺側側副靱帯の背側縁 1",
+      "position": [
+        302.29,
+        -47.15,
+        60.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper2_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 2",
+      "name_ja": "母指の尺側側副靱帯の背側縁 2",
+      "position": [
+        301.56,
+        -48.42,
+        60.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper3_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 3",
+      "name_ja": "母指の尺側側副靱帯の背側縁 3",
+      "position": [
+        301.42,
+        -49.58,
+        60.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper4_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 4",
+      "name_ja": "母指の尺側側副靱帯の背側縁 4",
+      "position": [
+        301.27,
+        -50.73,
+        61.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper5_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 5",
+      "name_ja": "母指の尺側側副靱帯の背側縁 5",
+      "position": [
+        301.12,
+        -51.88,
+        62.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper6_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 6",
+      "name_ja": "母指の尺側側副靱帯の背側縁 6",
+      "position": [
+        300.98,
+        -53.04,
+        63.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper7_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 7",
+      "name_ja": "母指の尺側側副靱帯の背側縁 7",
+      "position": [
+        301.07,
+        -53.94,
+        64.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_upper8_L",
+      "bone": "finger1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, dorsal border 8",
+      "name_ja": "母指の尺側側副靱帯の背側縁 8",
+      "position": [
+        301.29,
+        -54.7,
+        66.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower1_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 1",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 1",
+      "position": [
+        298.4,
+        -47.94,
+        63.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower2_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 2",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 2",
+      "position": [
+        297.76,
+        -49.3,
+        63.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower3_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 3",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 3",
+      "position": [
+        297.67,
+        -50.48,
+        64.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower4_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 4",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 4",
+      "position": [
+        297.77,
+        -51.57,
+        65.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower5_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 5",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 5",
+      "position": [
+        297.88,
+        -52.65,
+        66.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower6_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 6",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 6",
+      "position": [
+        297.98,
+        -53.74,
+        67.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower7_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 7",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 7",
+      "position": [
+        298.38,
+        -54.3,
+        68.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_lower8_L",
+      "bone": "finger1_L",
+      "name_en": "Ulnar collateral ligament of the thumb, volar border 8",
+      "name_ja": "母指の尺側側副靱帯の掌側縁 8",
+      "position": [
+        299.22,
+        -54.03,
+        69.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_anchor_L",
+      "bone": "finger1_L",
+      "name_en": "Suture anchor, base of the proximal phalanx",
+      "name_ja": "基節骨の底のアンカーの刺入点",
+      "position": [
+        299.82,
+        -54.86,
+        67.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "thumb_ucl_anchor_tip_L",
+      "bone": "finger1_L",
+      "name_en": "Suture anchor, tip",
+      "name_ja": "基節骨の底のアンカーの先端",
+      "position": [
+        305.65,
+        -52.24,
+        72.22
       ],
       "method": "auto"
     },

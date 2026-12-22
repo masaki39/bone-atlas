@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, scaphoidWaistFracture } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, scaphoidWaistFracture, thumbUlnarOpening } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -24,6 +24,12 @@ const shaftBroken: SceneSpec = { fractures: forearmShaftFracture("L", { shorteni
 const MC5_FOCUS = ["metacarpal5_head_R", "metacarpal5_base_R"];
 const LEFT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_L`);
 const mc5Broken: SceneSpec = { fractures: metacarpalNeckFracture("R", { angulation: 45 }), soft: none };
+
+/** 右の母指の尺側 (示指の側) を、患者の左から見る。手前に重なる示指から小指までは隠す */
+const THUMB: SceneSpec = { soft: none, heading: 5 };
+const THUMB_FOCUS = ["thumb_mp_R", "thumb_axis_R", "thumb_ucl_anchor_R"];
+const THUMB_HIDDEN = [...LEFT_ARM, ...[2, 3, 4, 5].flatMap((i) => [`metacarpal${i}_R`, `finger${i}_R`])];
+const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)], jointLigaments: [{ kind: "thumbUcl", side: "R", torn: true }] };
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -280,6 +286,92 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the fracture and the tilt of the head (45°)", "The position, length (40 mm) and diameter (3 mm) of the screw are chosen to fit the canal of this model. It is inserted with the finger bent, but the finger is drawn extended"],
+    },
+  },
+  {
+    id: "thumb-ucl-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "母指 MP 関節の尺側側副靱帯損傷 (右)",
+    name_en: "Thumb ulnar collateral ligament tear (right)",
+    summary: "母指が外へ強く開かれ、付け根の関節 (MP 関節) の示指側の靱帯が切れる。スキーヤー母指とも呼ばれる。右の母指を示指の側から見た図で、示指から小指までは隠してある。",
+    points: [
+      "スキーのストックを握ったまま転ぶほか、球技や転倒でも起こる。母指の付け根のけがの 86% を占めるという報告がある",
+      "多くは、基節骨に付く側の端で切れる",
+      "MP 関節を伸ばした位置と 30° 曲げた位置で、外へ開くゆるみを調べる。35° を超える、または反対側より 15° 以上大きいと完全断裂を考える",
+      "切れた端が内転筋の腱膜の外へ出て挟まると (Stener 病変)、骨に届かず自然には治らない。完全断裂の 64〜87% にみられる",
+      "左右差はけがのない人にもあるので、角度だけで決めず、超音波や MRI も合わせて判断する",
+    ],
+    groups: ["hand"],
+    hidden: THUMB_HIDDEN,
+    focus: THUMB_FOCUS,
+    view: "left",
+    measures: [],
+    before: { ...THUMB, jointLigaments: [{ kind: "thumbUcl", side: "R" }] },
+    after: thumbTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["開いた角度 (35°) は、完全断裂とみなす目安の値", "靱帯の幅 (4〜5 mm) と厚さ、切れる場所と断端の形", "内転筋の腱膜・副靱帯・掌側板は描いていない (Stener 病変の重なりは示していない)"],
+    en: {
+      name: "Thumb ulnar collateral ligament tear (right)",
+      summary: "The thumb is forced outwards and the ligament on the index side of its base joint (MP joint) tears. Also called skier's thumb. The right thumb is seen from the index side, with the other fingers hidden.",
+      points: [
+        "Caused by falling with a ski pole in the hand, and by ball games and other falls. It makes up 86% of injuries to the base of the thumb in one report",
+        "It usually tears at the end attached to the proximal phalanx",
+        "Laxity is tested with the MP joint straight and bent to 30°. More than 35°, or 15° more than the other side, suggests a complete tear",
+        "If the torn end slips outside the adductor aponeurosis and is trapped there (Stener lesion), it cannot reach the bone and does not heal by itself. This is found in 64–87% of complete tears",
+        "Healthy people also differ between sides, so the angle is weighed together with ultrasound or MRI",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The opening (35°) is the usual threshold for a complete tear", "The width (4–5 mm) and thickness of the ligament, and the site and shape of the tear", "The adductor aponeurosis, accessory ligament and volar plate are not drawn, so the overlap of a Stener lesion is not shown"],
+    },
+  },
+  {
+    id: "thumb-ucl-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "母指 MP 関節の尺側側副靱帯修復術 (右、アンカー)",
+    name_en: "Thumb ulnar collateral ligament repair (right, anchor)",
+    summary: "基節骨の底の付着部にアンカーを入れ、切れた靱帯の端を糸で骨に引き寄せる。右の母指を示指の側から見た図で、示指から小指までは隠してある。",
+    points: [
+      "完全断裂、とくに Stener 病変があるときと、保存療法でゆるみが残るときに行う",
+      "示指側を切開し、内転筋の腱膜を開いて靱帯の端を探す。腱膜は最後に縫い直す",
+      "関節を 30° ほど曲げた位置で張りを合わせる",
+      "ある報告では、術後の握力とつまむ力は反対側の 83〜101% だった",
+      "時間がたって靱帯が使えないときは、腱の移植で作り直す",
+    ],
+    groups: ["hand"],
+    hidden: THUMB_HIDDEN,
+    focus: THUMB_FOCUS,
+    view: "left",
+    measures: [],
+    before: thumbTorn,
+    after: { ...THUMB, ghost: ["finger1_R"], jointLigaments: [{ kind: "thumbUcl", side: "R" }], implants: [{ kind: "thumbUclAnchor", side: "R" }, { kind: "thumbUclSuture", side: "R" }] },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, jointLigaments: before.jointLigaments, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["開いた関節を戻す", "基節骨の付着部にアンカーを入れる", "靱帯に糸をかがり、骨に引き寄せて結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの太さ (1.8 mm)・長さ (8 mm)・向きと、糸の掛け方", "靱帯の幅と厚さ", "内転筋の腱膜と、関節を一時的に留める鋼線は描いていない。関節を曲げて張る場面も描いていない"],
+    en: {
+      name: "Thumb ulnar collateral ligament repair (right, anchor)",
+      summary: "A suture anchor is placed at the attachment on the base of the proximal phalanx, and the torn end of the ligament is pulled back to the bone. The right thumb is seen from the index side, with the other fingers hidden.",
+      points: [
+        "Done for complete tears, above all with a Stener lesion, and when laxity remains after nonoperative treatment",
+        "Through a cut on the index side the adductor aponeurosis is opened to find the end of the ligament, and is sewn back at the end",
+        "The ligament is tensioned with the joint bent to about 30°",
+        "In one report, grip and pinch strength after surgery were 83–101% of the other hand",
+        "When the ligament is too old to use, it is rebuilt with a tendon graft",
+      ],
+      steps: ["Close the opened joint", "Place an anchor at the attachment on the proximal phalanx", "Weave the suture into the ligament, pull it to the bone and tie it"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The width (1.8 mm), length (8 mm) and direction of the anchor and the pattern of the suture", "The width and thickness of the ligament", "The adductor aponeurosis and temporary wires across the joint are not drawn, nor is tensioning with the joint bent"],
     },
   },
 ];

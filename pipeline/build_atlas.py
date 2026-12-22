@@ -48,6 +48,7 @@ import both_column  # noqa: E402
 import distal_humerus  # noqa: E402
 import biceps  # noqa: E402
 import tension  # noqa: E402
+import thumb  # noqa: E402
 import ucl  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -308,6 +309,7 @@ def main() -> None:
         biceps.add_biceps(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
+        thumb.add_thumb(lm, meshes, s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
