@@ -1,4 +1,4 @@
-import { distalHumerusFracture, olecranonFracture } from "../fracture";
+import { distalHumerusFracture, HAND_BONES, medialElbowOpening, olecranonFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -14,6 +14,12 @@ const DISTAL_FOCUS = ["dh_lateral_plate7_L", "olecranon_tip_L", "humeral_epicond
 const distalBroken: SceneSpec = { fractures: [distalHumerusFracture("L", { spread: 5, up: 5, turn: 14 })], soft: none };
 /** 肘頭を切って上へよけ、関節面を見せる */
 const LIFTED = olecranonFracture("L", { gap: 42, back: 16, tilt: -35 });
+
+/** 肘の内側側副靱帯 (左)。内側の斜め前から見るので、手前に重なる右腕を隠す */
+const UCL: SceneSpec = { soft: none, heading: -60 };
+const UCL_FOCUS = ["elbow_ucl_exit2_L", "elbow_ucl_upper8_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band8_L"];
+const UCL_HIDDEN = [...HIDDEN, ...["scapula", "clavicle", "humerus", "ulna", "radius", ...HAND_BONES].map((b) => `${b}_R`)];
+const uclTorn: SceneSpec = { ...UCL, fractures: medialElbowOpening("L", 9), jointLigaments: [{ kind: "elbowUcl", side: "L", torn: true }] };
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -141,6 +147,92 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The olecranon is drawn with a flat cut (a V-shaped cut is common in practice). The triceps and the ulnar nerve are not drawn", "The shape and length of the plates, and the number and position of the screws (3.5 mm), are chosen to fit this model"],
+    },
+  },
+  {
+    id: "elbow-ucl-tear",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "肘の内側側副靱帯損傷 (左)",
+    name_en: "Elbow ulnar collateral ligament tear (left)",
+    summary: "投球などで肘に外反の力がかかり、内側が開いて内側側副靱帯 (前斜走線維、赤い膜) が切れる。左肘を内側の斜め前から見た図。",
+    points: [
+      "前斜走線維は、内側上顆の下の面から尺骨の鉤状結節へ張る。外反を止める主役で、いちばん傷つきやすい",
+      "投球では、腕を後ろへ引ききってから加速し始めるころに、いちばん大きな力がかかる",
+      "上腕骨側の付着部で切れることがもっとも多い",
+      "外反させながら肘を曲げ伸ばしして、120° から 70° の間の痛みをみる (moving valgus stress test)。尺骨神経の症状も調べる",
+      "部分的な損傷は、まず投球を休んで運動療法を行う。競技に戻れた割合は 42% という報告がある",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: UCL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...UCL, jointLigaments: [{ kind: "elbowUcl", side: "L" }] },
+    after: uclTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["外反の角度 (9°) と外側へのずれ (1 mm) は、開きが見えるように実際より大きくした値", "靱帯の付着部と幅、切れる場所と断端の形", "後斜走線維・横走線維・関節包・回内屈筋群は描いていない", "このモデルは肘を伸ばした姿勢。投球で切れるときは曲がっている"],
+    en: {
+      name: "Elbow ulnar collateral ligament tear (left)",
+      summary: "Valgus load on the elbow, as in throwing, opens the inner side and tears the ulnar collateral ligament (anterior bundle, the red sheet). The left elbow is seen obliquely from the front and inner side.",
+      points: [
+        "The anterior bundle runs from the under-surface of the medial epicondyle to the sublime tubercle of the ulna. It is the main restraint against valgus and the part most often injured",
+        "In throwing, the load peaks in late cocking and early acceleration",
+        "The usual site of the tear is the attachment on the humerus",
+        "The elbow is moved under valgus load to look for pain between 120° and 70° (moving valgus stress test). Ulnar nerve symptoms are checked too",
+        "Partial injuries are first treated with rest from throwing and exercises. One report found that 42% returned to sport",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The valgus angle (9°) and outward shift (1 mm) are larger than in reality so that the opening can be seen", "The attachments and width of the ligament, and the site and shape of the tear", "The posterior and transverse bundles, capsule and flexor-pronator muscles are not drawn", "This model has a straight elbow. In throwing the ligament tears with the elbow bent"],
+    },
+  },
+  {
+    id: "elbow-ucl-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "肘の内側側副靱帯の再建 (左、ドッキング法)",
+    name_en: "Elbow ulnar collateral ligament reconstruction (left, docking)",
+    summary: "尺骨の孔に移植腱を通し、2 本の端を内側上顆の孔に引き込んで糸で留める。トミー・ジョン手術として知られる。",
+    points: [
+      "投球を続けたい人で、運動療法でも痛みやゆるみが残るときに考える",
+      "移植腱には長掌筋腱やハムストリングの腱を使う",
+      "尺骨では鉤状結節の前後から孔を掘ってつなぐ。上腕骨では 1 つの孔に両端を入れ、糸を約 1 cm の骨の橋の上で結ぶ",
+      "同じかそれより上のレベルに戻れた割合は、162 例の報告で 93%、いくつかの報告をまとめたものでは約 80%",
+      "実戦に戻るまで長くかかり、マウンドからの投球は術後約 7 か月から。尺骨神経の障害に注意する",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: UCL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: uclTorn,
+    after: { ...UCL, ghost: ["humerus_L", "ulna_L"], implants: [{ kind: "uclTunnels", side: "L" }, { kind: "uclGraft", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["開いた内側を閉じる", "尺骨と上腕骨の付着部に孔を作る", "移植腱を通し、端を上腕骨の孔に引き込んで結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "孔の位置・向き・太さ (尺骨 3.5 mm、上腕骨 4.5 mm)・深さと、移植腱の太さ", "残った靱帯・回内屈筋群・尺骨神経は描いていない", "このモデルは肘を伸ばした姿勢で、約 30° 曲げて張る場面は描いていない"],
+    en: {
+      name: "Elbow ulnar collateral ligament reconstruction (left, docking)",
+      summary: "A tendon graft is passed through tunnels in the ulna, and its two ends are drawn into a socket in the medial epicondyle and held with sutures. Known as Tommy John surgery.",
+      points: [
+        "Considered for people who want to keep throwing when pain or laxity remains after exercises",
+        "The palmaris longus or a hamstring tendon is used as the graft",
+        "In the ulna, holes drilled in front of and behind the sublime tubercle meet. In the humerus both ends enter one socket, and the sutures are tied over a bone bridge of about 1 cm",
+        "Return to the same or a higher level was 93% in one report of 162 athletes and about 80% in pooled reports",
+        "Recovery is long, with throwing from a mound from about 7 months after surgery. The ulnar nerve needs care",
+      ],
+      steps: ["Close the inner side of the joint", "Make tunnels at the attachments on the ulna and humerus", "Pass the graft, draw its ends into the humerus and tie the sutures"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, direction, width (3.5 mm in the ulna, 4.5 mm in the humerus) and depth of the tunnels and the thickness of the graft", "The remaining ligament, flexor-pronator muscles and ulnar nerve are not drawn", "This model has a straight elbow, so tensioning at about 30° of flexion is not shown"],
     },
   },
 ];

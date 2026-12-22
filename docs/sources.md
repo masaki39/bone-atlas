@@ -199,6 +199,8 @@
 | 膝の内側側副靱帯の再建 | 大腿骨の付着部は内側上顆の近位 3.2 mm・後方 4.8 mm。前十字靱帯との合併で急性期の手術が優れるとは示されていない | 一致 (全文)。後斜靱帯の再建を合わせることと保存療法のあとの適応は、検索の抜粋。骨孔の太さ・深さ・向きは推定 | [PMC6129956](https://pmc.ncbi.nlm.nih.gov/articles/PMC6129956), [PMC13627243](https://pmc.ncbi.nlm.nih.gov/articles/PMC13627243) |
 | 膝蓋腱断裂 | 年間 10 万人あたり 0.68 件、40 歳未満 (大腿四頭筋腱は 40 歳超)。膝蓋骨の下端・中央・脛骨粗面の順。Insall-Salvati 比 1.2 超で高位 | 一致 (全文)。膝蓋骨の動き (28 mm) と腱の太さは推定。このモデルの膝蓋骨は低めで、比は計測に出していない | [PMC12598257](https://pmc.ncbi.nlm.nih.gov/articles/PMC12598257), [PMC8527585](https://pmc.ncbi.nlm.nih.gov/articles/PMC8527585), [PMC13110907](https://pmc.ncbi.nlm.nih.gov/articles/PMC13110907), [PMC10327612](https://pmc.ncbi.nlm.nih.gov/articles/PMC10327612) |
 | 膝蓋腱縫合術 | 2 週以内の修復、孔かアンカー。再断裂はアンカー 0%・孔 7.5%。引き寄せすぎると低位になる | 一致 (全文。割合は症例報告の中の引用)。孔の位置と糸の掛け方は模式。反対側と高さを比べることは一般的な知識 | [PMC13110907](https://pmc.ncbi.nlm.nih.gov/articles/PMC13110907), [PMC5765631](https://pmc.ncbi.nlm.nih.gov/articles/PMC5765631), [PMC12255407](https://pmc.ncbi.nlm.nih.gov/articles/PMC12255407) |
+| 肘の内側側副靱帯損傷 | 前斜走線維が外反を止める主役で、もっとも傷つきやすい。上腕骨側で切れることが多い。moving valgus stress test は 120〜70°。保存療法での復帰 42% (31 例) | 一致 (全文)。靱帯の幅 6〜7 mm は検索の抜粋 ([PMC7509733](https://pmc.ncbi.nlm.nih.gov/articles/PMC7509733), [PMC9283635](https://pmc.ncbi.nlm.nih.gov/articles/PMC9283635))。外反 9° は、見えるように大きくした値 | [PMC4622381](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622381), [PMC8137781](https://pmc.ncbi.nlm.nih.gov/articles/PMC8137781) |
+| 肘の内側側副靱帯の再建 | 骨の橋 約 1 cm、約 30° 屈曲で張る、マウンドからの投球は約 7 か月。復帰 93% (162 例)、まとめた報告で約 80% | 一致 (全文)。約 80% は検索の抜粋のみ ([PMC11616627](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616627))。骨孔の太さ・深さ・向きは推定 | [PMC11881000](https://pmc.ncbi.nlm.nih.gov/articles/PMC11881000), [PMC8562628](https://pmc.ncbi.nlm.nih.gov/articles/PMC8562628) |
 
 ## 作者が確認した推定値
 
