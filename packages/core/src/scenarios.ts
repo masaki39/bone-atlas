@@ -2,7 +2,8 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec } from "./scene";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
+import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec } from "./scene";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
 
 /*
@@ -13,30 +14,7 @@ import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
  * 形は教育用の模式であり、実際の症例の計測・診断・手術計画には使えない。
  */
 
-export type ScenarioCategory = "normal" | "disease" | "surgery";
-export type ScenarioRegion = "cervical" | "thoracic" | "lumbar" | "global" | "pelvis";
-export type ScenarioView = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
-
-/** 組み込みシナリオの定義 (日本語の文はここ、英語は scenarios.en.ts)。 */
-interface ScenarioDef {
-  id: string;
-  category: ScenarioCategory;
-  region: ScenarioRegion;
-  name_ja: string;
-  name_en: string;
-  summary: string;
-  points: string[];
-  groups: string[];
-  focus?: string[];
-  hidden?: string[];
-  section?: { landmark: string; offset?: number; fill?: boolean };
-  view: ScenarioView;
-  measures: MeasureDef[];
-  before: SceneSpec;
-  after: SceneSpec;
-  beforeLabel: string;
-  afterLabel: string;
-}
+export type { ScenarioCategory, ScenarioRegion, ScenarioView };
 
 /** A teaching scenario: two scenes (before / after) with text in every language. */
 export interface Scenario {
@@ -61,39 +39,6 @@ export interface Scenario {
 }
 
 export type { ScenarioText };
-
-// ------------------------------------------------------------ 部品
-
-const ALL = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
-const LUMBAR = ["pelvis", "lumbar"];
-const TL = ["thoracic", "lumbar", "pelvis"];
-const CERVICAL = ["cervical", "thoracic"];
-
-const m = (...ids: string[]) => ids.map((id) => MEASURE_BY_ID[id]);
-const L = levelMeasures;
-
-/** 両側スクリュー + 両側ロッド */
-function fusion(bones: string[], opts: { pelvis?: boolean; rod?: number } = {}): ImplantSpec[] {
-  const screws = bilateralScrews(bones);
-  if (opts.pelvis) screws.push(...bilateralScrews(["sacrum"]), ...bilateralScrews(["sacrum"], "S2AI"));
-  return [...screws, ...bilateralRods(opts.rod)];
-}
-
-/** 頸椎後方固定: C2 椎弓根、C3–C6 外側塊、C7 椎弓根 */
-function cervicalFusion(from: string, to: string): ImplantSpec[] {
-  const bones = vertebraRange(from, to);
-  return [
-    ...bones.flatMap((b) =>
-      (["L", "R"] as const).map((side): ImplantSpec => ({ kind: "screw", bone: b, side, technique: ["C3", "C4", "C5", "C6"].includes(b) ? "lateralMass" : "pedicle" })),
-    ),
-    ...bilateralRods(3.5),
-  ];
-}
-
-const both = (bone: string, kind: CutSpec["kind"], part?: CutSpec["part"]): CutSpec[] => [
-  { bone, kind, side: "L", part },
-  { bone, kind, side: "R", part },
-];
 
 // ------------------------------------------------------------ 病態 (術式の「前」にも使う)
 
@@ -1190,9 +1135,9 @@ const DEFS: ScenarioDef[] = [
 ];
 
 function toScenario(d: ScenarioDef): Scenario {
-  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, ...rest } = d;
-  const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel };
-  const en = SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
+  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, en: enText, ...rest } = d;
+  const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }) };
+  const en = enText ?? SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
   return { ...rest, text: { en, ja } };
 }
 

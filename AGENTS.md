@@ -22,6 +22,7 @@
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。before / after の `SceneSpec` と要点・計測 |
+| `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
@@ -34,10 +35,12 @@ pnpm install
 pnpm dev               # http://localhost:3939
 pnpm test              # vitest (packages/core)
 pnpm typecheck
+pnpm check             # test・typecheck・next build・site:build を並列に (main に入れる前に必ず)
+pnpm shots [id ...]    # シナリオの前後を並べた画像 (site:build のあとに。Playwright が要る)
 pnpm assets:fetch      # BodyParts3D をダウンロードして assets/raw/ へ
 pnpm assets:build      # assets/models と assets/manifest.json を再生成
 pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/debug/ へ
-pnpm --filter bone-atlas build   # npm 用ビルド (dist/)
+pnpm --filter ./packages/core build   # npm 用ビルド (dist/)
 pnpm pack:dry          # 配布物の中身を確認
 pnpm site:build        # 単一ページ版
 ```
@@ -63,6 +66,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 自動推定ランドマークを直すときは pipeline を変えるか、デモの `/editor` で `landmarks.manual.json` に上書きを保存する。
 - モデルは BodyParts3D（CC BY 4.0）。表示するページにはクレジットを入れる。
 - 新しい疾患・術式は、まず `SceneSpec` で書けるか考え、足りなければ `scene.ts` に型、`deform.ts` / `three/*` に描画を足す。シナリオは `scenarios.ts` に追加し、`test/scenarios.test.ts` が計測可能かを確かめる。
+- 解剖・疾患・術式の数値で出典がなく推定したものは、シナリオなら `assumptions` (英日とも) に書いて画面に「推定値」として出し、それ以外はコードのコメントに「推定」と書く。
 - 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。

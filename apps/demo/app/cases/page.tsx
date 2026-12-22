@@ -184,6 +184,16 @@ function Cases() {
             <li key={p}>{p}</li>
           ))}
         </ul>
+        {tx.assumptions && (
+          <>
+            <h3>{t("Estimated values (no source)", "推定値 (出典なし)")}</h3>
+            <ul className="points muted small">
+              {tx.assumptions.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </>
+        )}
         <div className="row">
           {(["right", "left", "anterior", "posterior", "superior"] as const).map((v) => (
             <button key={v} onClick={() => viewer?.setView(v)}>

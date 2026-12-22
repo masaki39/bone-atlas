@@ -221,6 +221,8 @@ describe("scenario text", () => {
         expect(t.summary, `${s.id} ${loc}`).toBeTruthy();
         expect(t.points.length, `${s.id} ${loc}`).toBeGreaterThan(0);
       }
+      // 推定値の但し書きは片方の言語だけに書かない
+      expect(s.text.en.assumptions?.length ?? 0, `${s.id} assumptions`).toBe(s.text.ja.assumptions?.length ?? 0);
       expect(/[ぁ-んァ-ン一-龥]/.test(s.text.en.name + s.text.en.summary), `${s.id} en has Japanese`).toBe(false);
     }
   });

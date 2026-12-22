@@ -64,6 +64,7 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
 <table><thead><tr><th id="hM"></th><th id="hB"></th><th id="hA"></th><th id="hN"></th></tr></thead><tbody id="meas"></tbody></table>
 <h3 id="hP"></h3>
 <ul id="points"></ul>
+<div id="est" hidden><h3 id="hE"></h3><ul id="assume" class="note"></ul></div>
 <div class="row" id="views"></div>
 <p class="note" id="note"></p>
 </aside>
@@ -77,8 +78,8 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
   const $ = (id) => document.getElementById(id);
   const ALL = ["pelvis", "femur", "lumbar", "thoracic", "cervical"];
   const UI = {
-    en: { title: "Spine disease and surgery 3D atlas", lede: "Pick a case: the skeleton moves from normal to disease, or from before to after surgery, and the measurements update live.", play: "▶ Play", loop: "Loop", measure: "Measure", now: "Now", points: "Key points", fit: "Fit", views: { right: "Right", left: "Left", anterior: "Front", posterior: "Back", superior: "Top" }, note: "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for measuring real patients, diagnosis or surgical planning. Drag to rotate, scroll to zoom.", loading: "Loading 3D models…", failed: "Could not load: " },
-    ja: { title: "脊椎の疾患と術式 3D アトラス", lede: "症例を選ぶと、正常 → 病態、術前 → 術後へ骨格が動く。計測値はその場で再計算される。", play: "▶ 再生", loop: "くり返し", measure: "計測", now: "現在", points: "要点", fit: "合わせる", views: { right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }, note: "教育用の模式図。BodyParts3D の 1 体の骨格を規則で変形したもので、実際の患者の計測・診断・手術計画には使えない。ドラッグで回転、ホイールで拡大。", loading: "3D モデルを読み込み中…", failed: "読み込めなかった: " },
+    en: { title: "Spine disease and surgery 3D atlas", lede: "Pick a case: the skeleton moves from normal to disease, or from before to after surgery, and the measurements update live.", play: "▶ Play", loop: "Loop", measure: "Measure", now: "Now", points: "Key points", estimates: "Estimated values (no source)", fit: "Fit", views: { right: "Right", left: "Left", anterior: "Front", posterior: "Back", superior: "Top" }, note: "Schematic for teaching: one BodyParts3D skeleton deformed by rules. Not for measuring real patients, diagnosis or surgical planning. Drag to rotate, scroll to zoom.", loading: "Loading 3D models…", failed: "Could not load: " },
+    ja: { title: "脊椎の疾患と術式 3D アトラス", lede: "症例を選ぶと、正常 → 病態、術前 → 術後へ骨格が動く。計測値はその場で再計算される。", play: "▶ 再生", loop: "くり返し", measure: "計測", now: "現在", points: "要点", estimates: "推定値 (出典なし)", fit: "合わせる", views: { right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }, note: "教育用の模式図。BodyParts3D の 1 体の骨格を規則で変形したもので、実際の患者の計測・診断・手術計画には使えない。ドラッグで回転、ホイールで拡大。", loading: "3D モデルを読み込み中…", failed: "読み込めなかった: " },
   };
   const VIEWS = ["right", "left", "anterior", "posterior", "superior"];
   let lang = "en";
@@ -115,6 +116,8 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     $("hA").textContent = s.afterLabel;
     $("points").innerHTML = s.points.map(() => `<li></li>`).join("");
     [...$("points").children].forEach((li, i) => (li.textContent = s.points[i]));
+    $("est").hidden = !s.assumptions;
+    $("assume").replaceChildren(...(s.assumptions || []).map((a) => Object.assign(document.createElement("li"), { textContent: a })));
     renderMeasures();
   }
 
@@ -195,6 +198,7 @@ footer{font-size:11px;color:var(--mut);padding:4px 16px;border-top:1px solid var
     $("hM").textContent = u.measure;
     $("hN").textContent = u.now;
     $("hP").textContent = u.points;
+    $("hE").textContent = u.estimates;
     $("note").textContent = u.note;
     $("lEn").className = lang === "en" ? "on" : "";
     $("lJa").className = lang === "ja" ? "on" : "";

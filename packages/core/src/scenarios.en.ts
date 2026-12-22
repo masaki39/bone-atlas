@@ -7,9 +7,18 @@ export interface ScenarioText {
   points: string[];
   beforeLabel: string;
   afterLabel: string;
+  /** numbers in this scenario that were estimated or chosen for illustration, not taken from a source (shown to the reader as such) */
+  assumptions?: string[];
 }
 
-const t = (name: string, summary: string, points: string[], beforeLabel: string, afterLabel: string): ScenarioText => ({ name, summary, points, beforeLabel, afterLabel });
+const t = (name: string, summary: string, points: string[], beforeLabel: string, afterLabel: string, assumptions?: string[]): ScenarioText => ({
+  name,
+  summary,
+  points,
+  beforeLabel,
+  afterLabel,
+  ...(assumptions && { assumptions }),
+});
 
 const OPLL_POINTS = [
   "Common in East Asian populations",
