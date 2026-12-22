@@ -340,7 +340,8 @@ function Cases() {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       if (controlUses(e.target, e.key)) return;
-      if (help.current?.open && e.key !== "?") return;
+      // ヘルプや全体へのコメントを開いている間は、後ろの画面を動かさない
+      if (document.querySelector("dialog[open]") && !(help.current?.open && e.key === "?")) return;
       const act = (() => {
         switch (e.key) {
           case " ":

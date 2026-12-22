@@ -1,4 +1,4 @@
-import type { NewComment, ReviewComment } from "@/lib/comments";
+import { GENERAL_PAGE, type NewComment, type ReviewComment } from "@/lib/comments";
 import { github, GitHubError } from "./github";
 
 /** レビューコメントの Issue に付けるラベル。クラウドの Claude は `gh issue list --label review-comment` で読む。 */
@@ -52,7 +52,7 @@ export async function addIssue({ body, ...meta }: NewComment): Promise<ReviewCom
   const link = meta.label ? `\n\n---\n[${meta.label}](${SITE}${meta.page}?${new URLSearchParams({ id: meta.target, phase: meta.phase ?? "", view: meta.view ?? "" })})` : "";
   return toComment(
     await github<Issue>("/issues", "POST", {
-      title: `[${meta.target || meta.page}] ${first.length > 60 ? `${first.slice(0, 60)}…` : first}`,
+      title: `[${meta.target || (meta.page === GENERAL_PAGE ? "general" : meta.page)}] ${first.length > 60 ? `${first.slice(0, 60)}…` : first}`,
       body: `<!-- bone-atlas ${JSON.stringify(meta)} -->\n\n${body}${link}`,
       labels: [LABEL],
     }),

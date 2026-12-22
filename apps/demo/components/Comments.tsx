@@ -10,7 +10,7 @@ import type { CommentStore } from "@/lib/useComments";
  * 保存先は /api/comments → 公開版は GitHub の Issue (合言葉が要る)、開発サーバーは review-comments.json。
  * context は投稿したときに見えていたもの。コメントに添えて保存し、あとで同じ画面を開けるようにする。
  */
-export function Comments({ page, target = "", context, comments }: { page: string; target?: string; context?: () => CommentContext; comments: CommentStore }) {
+export function Comments({ page, target = "", context, comments, placeholder }: { page: string; target?: string; context?: () => CommentContext; comments: CommentStore; placeholder?: string }) {
   const { t, locale } = useLocale();
   const { all, busy, error, locked, send } = comments;
   const [text, setText] = useState("");
@@ -67,7 +67,7 @@ export function Comments({ page, target = "", context, comments }: { page: strin
         value={text}
         rows={3}
         aria-label={t("Review comment", "レビューコメント")}
-        placeholder={t("What should be fixed here?", "直してほしい点を書く")}
+        placeholder={placeholder ?? t("What should be fixed here?", "直してほしい点を書く")}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key !== "Enter" || !(e.metaKey || e.ctrlKey) || e.nativeEvent.isComposing) return;

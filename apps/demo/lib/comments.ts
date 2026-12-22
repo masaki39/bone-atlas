@@ -1,3 +1,6 @@
+/** 特定の画面に結び付かないコメントの page (target は "") */
+export const GENERAL_PAGE = "/";
+
 /** 投稿したときに見えていたもの */
 export interface CommentContext {
   /** /cases の phase (before / after / 百分率) */
@@ -10,7 +13,7 @@ export interface CommentContext {
 /** レビューコメント 1 件 (/api/comments)。公開版では id は Issue 番号。 */
 export interface ReviewComment extends CommentContext {
   id: number;
-  /** ページのパス (例: "/cases") */
+  /** ページのパス (例: "/cases")。全体へのコメントは "/" */
   page: string;
   /** ページ内の対象 (例: シナリオ ID)。なければ "" */
   target: string;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GeneralComments } from "@/components/GeneralComments";
 import { LocaleProvider, LocaleSwitch, T } from "@/lib/i18n";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link key={n.href} href={n.href}><T en={n.en} ja={n.ja} /></Link>
               ))}
             </nav>
+            <GeneralComments />
             <LocaleSwitch />
           </header>
           <main>{children}</main>
