@@ -138,6 +138,8 @@ export interface CurveSpec {
   convex: "R" | "L";
   /** 頂椎の回旋 (度)。既定は Cobb 角の 0.4 倍。 */
   apicalRotation?: number;
+  /** 代償のうちカーブの下 (尾側) が受け持つ割合 0–1。既定 0.5。残りは頭側。 */
+  lowerShare?: number;
 }
 
 /**
@@ -181,14 +183,16 @@ export function scoliosis(curves: CurveSpec[], opts: { thoracicHypokyphosis?: nu
     const js = jointsBetween(c.upper, c.lower);
     const prev = all[all.indexOf(js[0]) - 1];
     const next = all[all.indexOf(js[js.length - 1]) + 1];
+    const lowerShare = c.lowerShare ?? 0.5;
     for (const nb of [prev, next]) {
       const r = nb ? regionOf(nb) : undefined;
       if (!r) continue;
+      const share = nb === next ? lowerShare : 1 - lowerShare;
       // 代償カーブはカーブのすぐ隣に置く。隣の領域がカーブの 2 倍より長いときは、カーブと同じ長さに縮める
       // (腰椎カーブの代償を胸椎・頸椎全体に広げると、体幹が横へずれ続ける)
       const k = r.length > 2 * js.length ? js.length : r.length;
       const near = nb === prev ? r.slice(-k) : r.slice(0, k);
-      for (const [j, v] of Object.entries(distribute((-c.cobb * sign) / 2, near, "sine"))) bend[j] += v;
+      for (const [j, v] of Object.entries(distribute(-c.cobb * sign * share, near, "sine"))) bend[j] += v;
     }
   }
   // 頭部が骨盤の上に来るよう、残りを最上位の領域で打ち消す

@@ -167,7 +167,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-lenke5": t(
     "Adolescent idiopathic scoliosis (Lenke 5)",
     "The main curve is a left-convex thoracolumbar / lumbar curve.",
-    ["Apex at T12/L1 or below", "Candidate for selective thoracolumbar fusion (anterior or posterior)"],
+    ["Apex at T12/L1 or below", "Candidate for selective thoracolumbar fusion (anterior or posterior)", "The trunk (C7) tends to shift toward the convex left side (positive C7–CSVL)"],
     "Normal",
     "Lenke 5",
   ),

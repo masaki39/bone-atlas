@@ -79,6 +79,18 @@ describe("scenarios", () => {
     }
   });
 
+  it("Lenke 5: the trunk shifts toward the convex (left) side", () => {
+    const s = SCENARIOS.find((x) => x.id === "ais-lenke5")!;
+    const get = posedLookup(atlas, s.after.pose ?? {});
+    // 修正前は −20.8 mm (凹側の右)
+    expect(measureById("C7-CSVL").compute(get)).toBeGreaterThan(5);
+    // 主カーブ (T11–L3) が最大のまま、Cobb 角はほぼ 50° (修正前 49.8°)
+    const cobb = measureById("Cobb").compute(get);
+    expect(cobb).toBeGreaterThan(45);
+    expect(cobb).toBeLessThan(55);
+    expect(s.text.ja.points).toHaveLength(s.text.en.points.length);
+  });
+
   it("ids are unique", () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
   });
