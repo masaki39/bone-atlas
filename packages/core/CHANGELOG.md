@@ -18,6 +18,8 @@
 - Lighting follows the camera, so superior and section views no longer blow out to white. Resected bone is easier to see on a dark background.
 - Fixed: GPU buffers and materials leaked at each `applyScene`; `load` finishing after `dispose`; metal losing its reflections after a WebGL context loss; bones staying double-sided after `setSection(null)`. `dispose` settles a running `animateScene` and frees the WebGL context at once.
 - Screws are drawn as one mesh each (fewer draw calls).
+- `AtlasViewer.seekScene(from, to, t)`: show any point between two scenes (for a slider), with the same interpolation as `animateScene` and no rebuild between steps.
+- Changing the label language or bone visibility part-way between two scenes keeps the position instead of jumping back to the first scene.
 
 ### Added
 

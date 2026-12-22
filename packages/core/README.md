@@ -36,7 +36,10 @@ pelvicIncidence(viewer.lookup);     // PI in the current pose
 viewer.applyScene({ pose: spondylolisthesis("L4", 20), soft: { degenerated: ["L4"] } });
 const plif = SCENARIO_BY_ID["plif"];
 await viewer.animateScene(plif.before, plif.after, 2000);
+viewer.seekScene(plif.before, plif.after, 0.4);
 ```
+
+`seekScene(from, to, t)` stops at any point between two scenes, for a slider or your own timeline. `t` is the fraction of the movement (0–1, not eased time); 0 and 1 are the same as `applyScene(from)` and `applyScene(to)`. Pass the same `from` and `to` objects on every call: nothing is rebuilt between steps while they stay the same.
 
 Text is in English by default. For Japanese, pass `{ locale: "ja" }` to `AtlasViewer` and read scenario text with `scenarioText(scenario, "ja")`; measurement labels come from `measureLabel(m, "ja")`.
 
@@ -102,5 +105,6 @@ Code: MIT. Models and landmark data: CC BY 4.0. See `LICENSE`.
 - 術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
 - シナリオ: `SCENARIOS` に疾患・術式 77 件 (前 → 後のアニメーション、要点、計測項目つき)
 - 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
+- 途中で止める: `viewer.seekScene(before, after, 0.4)` (0–1)。スライダーから続けて呼ぶときは同じ `before` / `after` のオブジェクトを渡す (作り直しが起きない)
 
 **教育用。** 1 体の標準骨格を規則で変形した模式であり、実際の患者の計測・診断・手術計画には使えない。

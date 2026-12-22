@@ -122,6 +122,14 @@ const ENVIRONMENT_INTENSITY = 0.35;
 /** 主光源の向き (視点の座標: 右・上・手前) */
 const KEY_DIRECTION: Vec3 = [0.5, 1, 1];
 
+/** 2 つの状態の途中を見せている間の準備済みの組 (animateScene と seekScene が共有する)。 */
+interface Tween {
+  from: SceneSpec;
+  to: SceneSpec;
+  /** 補間の割合 0–1 */
+  at: number;
+}
+
 const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
 /**
@@ -170,6 +178,7 @@ export class AtlasViewer {
   private currentScene: SceneSpec = {};
   private pose: Pose = {};
   private animation: Animation | null = null;
+  private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
   private showResected = true;
   /** Language of labels */
@@ -573,6 +582,7 @@ export class AtlasViewer {
     if (!this.atlas || !this.rig) throw new Error("load() first");
     this.animation?.resolve();
     this.animation = null;
+    this.tween = null;
     this.clearScene();
     this.sceneDirty = false;
     this.currentScene = spec;
@@ -613,7 +623,7 @@ export class AtlasViewer {
   setLocale(locale: Locale): void {
     if (locale === this.locale) return;
     this.locale = locale;
-    if (this.atlas) this.applyScene(this.currentScene);
+    if (this.atlas) this.redrawScene();
   }
 
   /** 正常 (何もない) 状態に戻す。 */
@@ -627,6 +637,28 @@ export class AtlasViewer {
    */
   animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
     if (this.disposed) return Promise.resolve();
+    this.prepareTween(from, to);
+    return new Promise((resolve) => {
+      this.animation = { from, to, t0: performance.now(), ms, resolve };
+      this.requestRender();
+    });
+  }
+
+  /**
+   * from と to の間の、割合 t (0–1) の状態で止める (スライダー用)。補間は animateScene と同じ (t は時間ではなく動きの割合)。
+   * t = 0 / 1 は applyScene(from) / applyScene(to) と同じ。同じ from / to (同一のオブジェクト) で続けて呼ぶ間は、骨や軟部組織を作り直さない。
+   */
+  seekScene(from: SceneSpec, to: SceneSpec, t: number): void {
+    if (!(t > 0)) return this.applyScene(from);
+    if (t >= 1) return this.applyScene(to);
+    this.animation?.resolve();
+    this.animation = null;
+    if (this.tween?.from !== from || this.tween.to !== to) this.prepareTween(from, to);
+    this.applyTween(t);
+  }
+
+  /** 途中を見せる準備: from の部品に、to で加わる切除を足しておく。 */
+  private prepareTween(from: SceneSpec, to: SceneSpec): void {
     // 半透明の骨は動いている間も両方の分を見せる
     this.applyScene({ ...from, ghost: [...new Set([...(from.ghost ?? []), ...(to.ghost ?? [])])] });
     // to で新しく加わる切除は最初から見せる (角度は 0 から)
@@ -637,16 +669,33 @@ export class AtlasViewer {
       this.applyCutAngles(this.cuts, 0);
       this.refreshMarkers();
     }
-    return new Promise((resolve) => {
-      this.animation = { from, to, t0: performance.now(), ms, resolve };
-      this.requestRender();
-    });
+    this.tween = { from, to, at: 0 };
+  }
+
+  /** 今の状態を作り直す (骨の表示・言語が変わったとき)。途中で止めているならその位置を保つ。 */
+  private redrawScene(): void {
+    const w = this.tween;
+    if (!w) return this.applyScene(this.currentScene);
+    const playing = this.animation;
+    this.animation = null;
+    this.prepareTween(w.from, w.to);
+    this.applyTween(w.at);
+    this.animation = playing;
   }
 
   private stepAnimation(now: number): void {
     const a = this.animation!;
     const k = Math.min(1, (now - a.t0) / a.ms);
-    const e = easeInOut(k);
+    if (k < 1) return this.applyTween(easeInOut(k));
+    this.animation = null;
+    this.applyScene(a.to);
+    a.resolve();
+  }
+
+  /** prepareTween した 2 つの状態の間の、割合 e の形にする。 */
+  private applyTween(e: number): void {
+    const a = this.tween!;
+    a.at = e;
     // 変形の補間
     const bones = new Set([...(a.from.morphs ?? []), ...(a.to.morphs ?? [])].map((m) => m.bone));
     const morphs = new Map<string, MorphSpec>();
@@ -670,12 +719,7 @@ export class AtlasViewer {
     this.applyCutAngles(cuts);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
-    if (k >= 1) {
-      const done = a.resolve;
-      this.animation = null;
-      this.applyScene(a.to);
-      done();
-    }
+    if (this.markers.size) this.refreshMarkers();
   }
 
   private clearScene(): void {
@@ -1066,6 +1110,7 @@ export class AtlasViewer {
       }
     }
     setRig(morphs, cuts, this.pose);
+    if (this.tween) this.applyTween(this.tween.at);
     this.fitBox(box, margin);
   }
 
@@ -1160,7 +1205,7 @@ export class AtlasViewer {
 
   private tick(): void {
     if (this.animation) this.stepAnimation(performance.now());
-    else if (this.sceneDirty && this.atlas) this.applyScene(this.currentScene);
+    else if (this.sceneDirty && this.atlas) this.redrawScene();
     this.controls.update();
     for (const cb of this.frameCallbacks) cb();
     // コールバックが骨やシーンを直接動かすかもしれない
