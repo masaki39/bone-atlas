@@ -70,5 +70,5 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。
-- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID) が入る。未対応は `gh issue list --label review-comment` などで読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
+- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID) が入る。**作業の最初に必ず未対応の Issue を確認し、ほかの改善より先に直す。** 未対応は `gh issue list --label review-comment` (クラウドでは `gh api "repos/masaki39/bone-atlas/issues?labels=review-comment&state=open"`) で読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
 - 表示文は英語が既定で日本語にも対応する。新しい文言は両方を書く: シナリオは `scenarios.ts` (日本語) と `scenarios.en.ts` (英語)、デモは `useLocale().t(en, ja)`、単一ページ版は `UI` 表。

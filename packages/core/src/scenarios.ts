@@ -321,6 +321,7 @@ const DEFS: ScenarioDef[] = [
       after: opll(type),
       beforeLabel: "正常",
       afterLabel: "OPLL",
+      assumptions: ["骨化巣の厚み (最大 5–6 mm)・幅 (約 12 mm)・高位ごとの厚みの配分は図示のために決めた値"],
     }),
   ),
   {

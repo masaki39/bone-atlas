@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Cervical OPLL is drawn as one smooth ridge, thickest in the midline, instead of blocks; it pushes the cord backwards. Mixed type: continuous above, segmental below.
+- `ScenarioText.assumptions`: values that were estimated or chosen for illustration.
+
 ## 0.1.0
 
 First release.

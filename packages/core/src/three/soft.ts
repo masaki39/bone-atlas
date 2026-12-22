@@ -3,6 +3,7 @@ import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, 
 import type { SoftTissueSpec } from "../scene";
 import type { Vec3 } from "../types";
 import { flavumColumns, flavumHalf, flavumLateralProfile } from "../flavum";
+import { OPLL_HALF_WIDTH, opllMasses, opllSection, opllTaper } from "../opll";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
 
 const RING = 28;
@@ -43,6 +44,11 @@ export function duraWidth(level: string): number {
 
 /** 黄色靱帯の、上下の椎弓のあいだの行数 */
 const FLAVUM_SPAN = 6;
+/** 骨化巣 (OPLL) の面の分割数 (上下・左右) */
+const OPLL_ROWS = 48;
+const OPLL_COLS = 14;
+/** 稜線をならす幅 (mm) */
+const OPLL_SMOOTH = 7;
 
 /** 椎間板・脊髄・ヘルニア・靱帯骨化などをまとめて作り、毎フレーム骨に合わせる。 */
 export class SoftTissue {
@@ -177,6 +183,24 @@ export class SoftTissue {
     if (!c) return;
     const shift = this.spec.cordCompression ?? {};
     const centers = c.anchors.map(({ a, b }) => anchorWorld(ctx, a).add(anchorWorld(ctx, b)).multiplyScalar(0.5));
+    // OPLL があると、脊髄と硬膜管は後ろへ押される (椎弓との間が残る範囲で)
+    const o = this.spec.opll;
+    if (o) {
+      const at = new Map<string, number>();
+      for (const mass of opllMasses(o.type, vertebraRange(o.from, o.to), o.thickness)) {
+        const n = mass.stations.length - 1;
+        mass.stations.forEach((st, i) => at.set(st.bone, Math.max(at.get(st.bone) ?? 0, st.thickness * opllTaper(i / n, mass.taper))));
+      }
+      c.anchors.forEach(({ a, b, level }, i) => {
+        const t = at.get(level);
+        if (!t) return;
+        const back = anchorWorld(ctx, b).sub(anchorWorld(ctx, a));
+        const half = back.length() / 2;
+        const r = duraRadius(level, shift[level] ?? 1);
+        const d = Math.min(t + 0.3 + r - half, half - r - 0.5);
+        if (d > 0) centers[i].addScaledVector(back.normalize(), d);
+      });
+    }
     const key = centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|");
     if (key === c.key) return;
     c.key = key;
@@ -244,33 +268,97 @@ export class SoftTissue {
 
   // ------------------------------------------------------------ 後縦靱帯骨化 (OPLL)
 
+  /** 骨化巣: 椎体後面に沿う隆起 (形は opll.ts)。毎フレーム骨に合わせて張り直す。 */
+  private readonly opll: { geom: THREE.BufferGeometry; anchors: Anchor[]; frames: { back: Vec3; left: Vec3 }[]; thickness: number[]; taper: number }[] = [];
+
   private buildOpll(ctx: SceneContext, o: NonNullable<SoftTissueSpec["opll"]>): void {
-    const verts = vertebraRange(o.from, o.to);
     const mat = this.mat(MATERIALS.ossification());
-    const n = verts.length;
-    const thick = (i: number) => o.thickness * (0.55 + 0.45 * Math.sin((Math.PI * (i + 0.5)) / n));
-    verts.forEach((v, i) => {
-      const f = ctx.frame(v);
-      if (!f || !ctx.atlas.landmarks.has(`${v}_inf_post`)) return;
-      const supId = ctx.atlas.landmarks.has(`${v}_sup_post`) ? `${v}_sup_post` : null;
-      const back: Vec3 = [-f.ant[0], -f.ant[1], -f.ant[2]];
-      const t = thick(i);
-      const bodySpan = o.type === "continuous" || o.type === "segmental" || (o.type === "mixed" && i % 2 === 0);
-      if (bodySpan && supId) {
-        this.addStrut(ctx, { bone: v, p: ctx.local(supId) }, { bone: v, p: ctx.local(`${v}_inf_post`) }, back, 11, t, mat);
+    for (const mass of opllMasses(o.type, vertebraRange(o.from, o.to), o.thickness)) {
+      const anchors: Anchor[] = [];
+      const frames: { back: Vec3; left: Vec3 }[] = [];
+      const thickness: number[] = [];
+      for (const st of mass.stations) {
+        const f = ctx.frame(st.bone);
+        // C2 の上縁は歯突起なので使わない
+        const id = `${st.bone}_${st.at === "mid" ? "canal_ant" : `${st.at}_post`}`;
+        if (!f || !ctx.atlas.landmarks.has(id)) continue;
+        const [l, u, a] = toLocal(f, ctx.local(id));
+        anchors.push({ bone: st.bone, p: fromLocal(f, [l, u + (st.at === "inf" ? 1 : -1) * (st.inset ?? 0), a]) });
+        frames.push({ back: [-f.ant[0], -f.ant[1], -f.ant[2]], left: f.left });
+        thickness.push(st.thickness);
       }
-      const next = verts[i + 1];
-      const discSpan = next && (o.type === "continuous" || (o.type === "mixed" && i % 2 === 0) || (o.type === "circumscribed" && i === Math.floor((n - 1) / 2)));
-      if (discSpan) {
-        const fn = ctx.frame(next);
-        const a = ctx.local(`${v}_inf_post`);
-        const b = ctx.local(`${next}_sup_post`);
-        const ext = o.type === "circumscribed" ? 4 : 0;
-        const aa: Vec3 = [a[0] + f.up[0] * ext, a[1] + f.up[1] * ext, a[2] + f.up[2] * ext];
-        const bb: Vec3 = fn ? [b[0] - fn.up[0] * ext, b[1] - fn.up[1] * ext, b[2] - fn.up[2] * ext] : b;
-        this.addStrut(ctx, { bone: v, p: aa }, { bone: next, p: bb }, back, 10, o.type === "circumscribed" ? o.thickness : t * 0.9, mat);
+      if (anchors.length < 2) continue;
+      const [R, C] = [OPLL_ROWS + 1, OPLL_COLS + 1];
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(2 * R * C * 3), 3));
+      const idx: number[] = [];
+      const quad = (p: number, q: number, r: number, t: number) => idx.push(p, q, r, q, t, r);
+      for (let i = 0; i < R - 1; i++) {
+        for (let j = 0; j < C - 1; j++) {
+          const k = i * C + j;
+          quad(k, k + 1, k + C, k + C + 1); // 後面
+          const m = R * C + k;
+          quad(m, m + C, m + 1, m + C + 1); // 椎体側の面
+        }
       }
-    });
+      geom.setIndex(idx);
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.name = "ossification";
+      mesh.frustumCulled = false;
+      this.group.add(mesh);
+      this.opll.push({ geom, anchors, frames, thickness, taper: mass.taper });
+    }
+  }
+
+  private updateOpll(ctx: SceneContext): void {
+    for (const o of this.opll) {
+      const pts = o.anchors.map((a) => anchorWorld(ctx, a));
+      const backs = o.anchors.map((a, i) => anchorDir(ctx, a.bone, a.p, o.frames[i].back));
+      const lefts = o.anchors.map((a, i) => anchorDir(ctx, a.bone, a.p, o.frames[i].left));
+      const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
+      const pos = o.geom.getAttribute("position") as THREE.BufferAttribute;
+      const C = OPLL_COLS + 1;
+      const front = (OPLL_ROWS + 1) * C;
+      const p = new THREE.Vector3();
+      // 稜線は椎体後面の段差 (終板の縁・椎間のずれ) を拾わないよう、経路をならしたものに沿わせる
+      const base = curve.getSpacedPoints(OPLL_ROWS);
+      const sigma = Math.min(OPLL_SMOOTH, curve.getLength() / 5) / (curve.getLength() / OPLL_ROWS);
+      const smooth = base.map((_, i) => {
+        const q = new THREE.Vector3();
+        let sum = 0;
+        for (let j = 0; j <= OPLL_ROWS; j++) {
+          const g = Math.exp(-0.5 * ((i - j) / sigma) ** 2);
+          q.addScaledVector(base[j], g);
+          sum += g;
+        }
+        return q.divideScalar(sum);
+      });
+      for (let i = 0; i <= OPLL_ROWS; i++) {
+        const k = i / OPLL_ROWS;
+        // 弧長で等間隔に並べ、向きと厚みは隣り合う点のあいだで補間する
+        const t = curve.getUtoTmapping(k, 0) * (pts.length - 1);
+        const s = Math.min(pts.length - 2, Math.floor(t));
+        const w = t - s;
+        const c = base[i];
+        const back = backs[s].clone().lerp(backs[s + 1], w).normalize();
+        const left = lefts[s].clone().lerp(lefts[s + 1], w).normalize();
+        const end = opllTaper(k, o.taper);
+        const t0 = o.thickness[s] + (o.thickness[s + 1] - o.thickness[s]) * w;
+        const h = Math.max(0.4 * t0, t0 + p.copy(smooth[i]).sub(c).dot(back)) * end;
+        const half = OPLL_HALF_WIDTH * (0.15 + 0.85 * end);
+        for (let j = 0; j < C; j++) {
+          const x = (j / OPLL_COLS) * 2 - 1;
+          // 縁と裏面は椎体の中へわずかに沈めて、すき間を見せない
+          p.copy(c).addScaledVector(left, -x * half).addScaledVector(back, h * opllSection(x) - 0.4);
+          pos.setXYZ(i * C + j, p.x, p.y, p.z);
+          p.copy(c).addScaledVector(left, -x * half).addScaledVector(back, -0.5);
+          pos.setXYZ(front + i * C + j, p.x, p.y, p.z);
+        }
+      }
+      pos.needsUpdate = true;
+      o.geom.computeVertexNormals();
+      o.geom.computeBoundingSphere();
+    }
   }
 
   private addStrut(ctx: SceneContext, a: Anchor, b: Anchor, normal: Vec3, width: number, thickness: number, material: THREE.Material, offset?: number): void {
@@ -391,15 +479,17 @@ export class SoftTissue {
     }
   }
 
-  /** 水平断で切り口に面を張るもの (脊髄)。 */
+  /** 水平断で切り口に面を張るもの (脊髄・骨化巣)。 */
   get sectionMeshes(): THREE.Mesh[] {
-    return this.cord?.cord ? [this.cord.cord] : [];
+    const opll = this.group.children.filter((o): o is THREE.Mesh => o.name === "ossification" && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
+    return this.cord?.cord ? [this.cord.cord, ...opll] : opll;
   }
 
   update(ctx: SceneContext): void {
     this.updateDiscs(ctx);
     this.updateCord(ctx);
     this.updateFlavum(ctx);
+    this.updateOpll(ctx);
     for (const s of this.struts) s.update(ctx);
   }
 

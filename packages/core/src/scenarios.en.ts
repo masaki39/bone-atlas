@@ -26,6 +26,8 @@ const OPLL_POINTS = [
   "Segmental and mixed types can keep progressing after surgery",
 ];
 
+const OPLL_ASSUMPTIONS = ["Thickness (up to 5–6 mm), width (about 12 mm) and the distribution of thickness by level were chosen for illustration"];
+
 export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   // ---------------------------------------------------------------- normal
   "pelvic-tilt": t(
@@ -95,10 +97,10 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     "Normal",
     "Myelopathy",
   ),
-  "opll-continuous": t("Cervical OPLL (continuous)", "Ossification runs continuously over bodies and discs, and the segments lose motion.", OPLL_POINTS, "Normal", "OPLL"),
-  "opll-segmental": t("Cervical OPLL (segmental)", "Ossification sits behind each body and spares the discs. Dynamic compression remains.", OPLL_POINTS, "Normal", "OPLL"),
-  "opll-mixed": t("Cervical OPLL (mixed)", "A mixture of the continuous and segmental types.", OPLL_POINTS, "Normal", "OPLL"),
-  "opll-circumscribed": t("Cervical OPLL (circumscribed)", "Ossification is confined to the level of a disc.", OPLL_POINTS, "Normal", "OPLL"),
+  "opll-continuous": t("Cervical OPLL (continuous)", "Ossification runs continuously over bodies and discs, and the segments lose motion.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-segmental": t("Cervical OPLL (segmental)", "Ossification sits behind each body and spares the discs. Dynamic compression remains.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-mixed": t("Cervical OPLL (mixed)", "A mixture of the continuous and segmental types.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
+  "opll-circumscribed": t("Cervical OPLL (circumscribed)", "Ossification is confined to the level of a disc.", OPLL_POINTS, "Normal", "OPLL", OPLL_ASSUMPTIONS),
   "cervical-kyphosis": t(
     "Cervical kyphosis",
     "Degeneration or laminectomy removes cervical lordosis and the neck becomes kyphotic. The head moves forward and cSVA increases.",
