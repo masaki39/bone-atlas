@@ -53,13 +53,32 @@ describe("screw trajectories", () => {
         for (let d = 6; d <= len; d += 4) {
           const p = at(e.position, t.position, d / len);
           expect(insideMesh(g, p), `${side} ${d}`).toBe(true);
-          expect(signedDepth(g, p), `${side} ${d}`).toBeGreaterThan(room - 0.5);
+          // 腸骨スクリューは内側の面から斜めに入るので、はじめの 16 mm は余裕に数えていない (pipeline/iliac.py)
+          if (bone !== "iliac" || d >= 16) expect(signedDepth(g, p), `${side} ${d}`).toBeGreaterThan(room - 0.5);
         }
       }
     });
   }
 
-  it("the iliac screws enter where the ilium is most prominent posteriorly", () => {
-    for (const s of ["L", "R"]) expect(Math.abs(atlas.point(`iliac_screw_entry_${s}`)[1] - atlas.point(`PSIS_${s}`)[1])).toBeLessThan(6);
+  it("the iliac screws enter medially, near the most posterior level of the ilium, with the head sunk to the sacrum", () => {
+    const sacrum = geometry("sacrum");
+    for (const s of ["L", "R"]) {
+      const [e, t] = [atlas.point(`iliac_screw_entry_${s}`), atlas.point(`iliac_screw_tip_${s}`)];
+      const pos = geometry(`hip_${s}`).positions;
+      const rim = (y: number) => {
+        let z = Infinity;
+        for (let i = 0; i < pos.length; i += 3) if (Math.abs(pos[i + 1] - y) < 4) z = Math.min(z, pos[i + 2]);
+        return z;
+      };
+      const psis = atlas.point(`PSIS_${s}`);
+      expect(rim(e[1]) - rim(psis[1])).toBeLessThan(4);
+      expect(Math.abs(e[0])).toBeLessThan(Math.abs(psis[0]));
+      // ヘッドの後ろの端 (刺入点から 10 mm) は腸骨のうしろの縁より前で、仙骨の面のすぐそば (ヘッドの半径 5.2 mm)
+      const head = at(e, t, -10 / Math.hypot(...e.map((x, i) => x - t[i])));
+      expect(head[2]).toBeGreaterThan(rim(e[1]));
+      const gaps = [-1, 2, 4, 6, 8, 10].map((d) => -signedDepth(sacrum, at(e, head, d / 10)));
+      expect(Math.min(...gaps)).toBeGreaterThan(4);
+      expect(Math.min(...gaps)).toBeLessThan(8);
+    }
   });
 });
