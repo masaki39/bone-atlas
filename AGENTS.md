@@ -98,7 +98,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 
 ## デプロイ
 
-公開版は https://bone-atlas.vercel.app (Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。サイト内の絶対 URL は `apps/demo/lib/site.ts` が Vercel の本番ドメインから取るので、独自ドメインを付けて再デプロイすれば切り替わる。
+公開版は https://bone-atlas.vercel.app (Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。Vercel bot の PR コメントは通知メールになるので `apps/demo/vercel.json` で止めてある (プレビューの URL は PR のチェック欄から開く)。サイト内の絶対 URL は `apps/demo/lib/site.ts` が Vercel の本番ドメインから取るので、独自ドメインを付けて再デプロイすれば切り替わる。
 
 - 閲覧は誰でもできる。このサイトからの保存 (`/api/comments`、`/api/landmarks`) には合言葉が要る。
 - 環境変数: `EDIT_PASSWORD` (合言葉)、`GITHUB_TOKEN` (このリポジトリだけの fine-grained PAT。Contents と Issues の読み書き)。ないときは保存だけが 503 になる。
