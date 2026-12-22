@@ -79,7 +79,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbar-disc-herniation": t(
     "Lumbar disc herniation (L4/5, left paracentral)",
     "A paracentral herniation compresses the traversing root (L5); a foraminal herniation compresses the exiting root at the same level (L4).",
-    ["Most common at L4/5 and L5/S1", "Paracentral → lower root, foraminal → same-level root", "Most resorb spontaneously"],
+    ["Most common at L4/5 and L5/S1", "Paracentral → lower root, foraminal → same-level root", "About 60% shrink with conservative treatment (extruded and sequestrated types more often)"],
     "Normal",
     "Herniation",
     [ROOT_ASSUMPTION_EN],
@@ -147,7 +147,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   scheuermann: t(
     "Scheuermann disease",
     "Three or more adjacent bodies are wedged by 5° or more, and thoracic kyphosis increases (Sorensen criteria).",
-    ["Adolescent boys", "TK > 45° is abnormal; surgery is considered above 70–75°"],
+    ["Adolescent boys", "Normal TK is about 20–45°; surgery is considered above 70–75°"],
     "Normal",
     "Scheuermann",
   ),
@@ -290,7 +290,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   alif: t(
     "Anterior lumbar interbody fusion (ALIF, L5/S1)",
     "L5/S1 is reached from the front below the bifurcation of the great vessels, and a large lordotic cage restores much lordosis.",
-    ["L5/S1 lies below the bifurcation of the common iliac vessels", "Superior hypogastric plexus injury causes retrograde ejaculation", "12–20° lordotic cages"],
+    ["L5/S1 lies below the bifurcation of the common iliac vessels", "Superior hypogastric plexus injury causes retrograde ejaculation", "Lordotic cages (8–12°, up to 20–30°)"],
     "Disc degeneration",
     "After ALIF",
     [STEP_ASSUMPTION_EN],
@@ -319,7 +319,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ponte-scheuermann": t(
     "Ponte osteotomies for Scheuermann kyphosis",
     "Facets and part of the laminae are removed at several levels around the apex, shortening the back to correct kyphosis: up to about 10° per level.",
-    ["The cuts form a V, lowest in the midline, and run out through both foramina", "Closing posteriorly (the front opens)", "Correct to a TK of about 40°", "Fuse beyond the ends of the kyphosis"],
+    ["The cuts form a V, lowest in the midline, and run out through both foramina", "Closing posteriorly (the front opens)", "Correction targets vary (e.g. a TK of about 40°); overcorrection may contribute to proximal junctional kyphosis (PJK)", "Fuse beyond the ends of the kyphosis"],
     "Kyphosis",
     "After correction",
     [STEP_ASSUMPTION_EN, "Height and slope of the V-shaped cuts (rising 0.5 mm per mm from the midline)"],

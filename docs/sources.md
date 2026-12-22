@@ -2,7 +2,7 @@
 
 シナリオの要点 (`points`・`summary`) に書いた数値を、文献と照らした記録。2026-12-22 に確認。
 
-**確認の範囲:** Web 検索で出た抄録・本文の抜粋と突き合わせたもので、論文の全文は読んでいない。ここにない数値は未照合。図のために決めた量は各シナリオの「推定値」にある。
+**確認の範囲:** Web 検索で出た抄録・本文の抜粋と突き合わせたもので、論文の全文は読んでいない。ただし「全文」と書いた行は、本文を開いて数値を確かめた (PMC の公開データ `pmc-oa-opendata.s3.amazonaws.com` から読める)。ここにない数値は未照合。図のために決めた量は各シナリオの「推定値」にある。
 
 | 項目 | 記述 | 照合の結果 | 出典 |
 |---|---|---|---|
@@ -26,3 +26,14 @@
 | 棘突起間スペーサーの再手術 | 除圧術より多い | 一致 (8.3% と 3.9%) | [PMC7435320](https://pmc.ncbi.nlm.nih.gov/articles/PMC7435320), [PMC10659713](https://pmc.ncbi.nlm.nih.gov/articles/PMC10659713/) |
 | 腰椎椎弓切除の幅 | 椎間関節の内側まで、関節突起間部の外側を 5 mm 以上残す | 一致 (6–7 mm 以上を残すとする報告、切除は椎間関節の内側部までとする教科書) | [StatPearls NBK542274](https://www.ncbi.nlm.nih.gov/books/NBK542274/) |
 | 棘突起縦割式の除圧 | 正中で割り、付け根で離し、筋を付けたまま左右へよけ、最後に縫合する | 一致 (Watanabe 2005) | [Thieme](https://www.thieme-connect.de/products/ejournals/html/10.1055/s-0037-1608871), [PMC4278982](https://pmc.ncbi.nlm.nih.gov/articles/PMC4278982) |
+| 矢状面の目標 (SRS-Schwab) | PI−LL < 10°、SVA < 40 mm、PT < 20° | 一致 (全文) | [PMC6698560](https://pmc.ncbi.nlm.nih.gov/articles/PMC6698560) |
+| 胸椎後弯の正常 | 20–45° ほど | **修正** (「45° 超で異常」→ 境は 40°・45°・50° と出典で違う) | [SRS](https://www.srs.org/Patients/Conditions/Kyphosis), [OrthoInfo](https://www.orthoinfo.org/diseases--conditions/kyphosis-roundback-of-the-spine), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK558945/) |
+| Scheuermann 病の矯正目標 | TK 40° 前後など、報告によって違う | **修正** (「40° 程度まで」→ 目標は時代とともに変わり、骨盤形態に合わせる考えもある。戻しすぎが PJK に関わる可能性。全文) | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238) |
+| OPLL で前方法を考える目安 | 占拠率 60% 以上、K-line (−) | 一致 (全文) | [PMC7957409](https://pmc.ncbi.nlm.nih.gov/articles/PMC7957409), [PMC9210231](https://pmc.ncbi.nlm.nih.gov/articles/PMC9210231) |
+| PJK の定義 (Glattes) | PJA 10° 以上、かつ術前より 10° 以上 | 一致 (全文。15°・20° とする著者もいる) | [PMC9260397](https://pmc.ncbi.nlm.nih.gov/articles/PMC9260397), [PMC8837553](https://pmc.ncbi.nlm.nih.gov/articles/PMC8837553) |
+| 頸椎椎間孔拡大術の椎間関節切除 | 半分まで | 一致 (AO。25% 未満が安全とする総説もある) | [AO Surgery Reference](https://surgeryreference.aofoundation.org/spine/degenerative/cervical/disc-herniation/posterior-microscopic-tubular-cervical-foraminotomy), [Spinal Cord](https://www.nature.com/articles/3101477) |
+| 腰椎椎間板ヘルニアの自然退縮 | 保存療法で 6 割ほど | **修正** (「多くは」→ メタ解析で 63%、全文。型別の膨隆 13%・遊離 93% は抄録) | [PMC7419225](https://pmc.ncbi.nlm.nih.gov/articles/PMC7419225), [PubMed 37486886](https://pubmed.ncbi.nlm.nih.gov/37486886/) |
+| ALIF ケージの前弯角 | 8–12°、大きいもので 20–30° | **修正** (12–20° →。15° を超えると角度どおりの前弯が得られず、沈下が多いとする報告がある) | [PubMed 34798612](https://pubmed.ncbi.nlm.nih.gov/34798612/) (角度の比較。沈下の報告は検索の抜粋で見ただけで、論文は特定できていない) |
+| MED の円筒レトラクター | 16–18 mm | 一致 (全文) | [PMC3931158](https://pmc.ncbi.nlm.nih.gov/articles/PMC3931158), [PMC6136013](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136013) |
+| FESS の器具 | 8 mm | 一致 (作業用の筒の外径。機種により 9 mm 前後) | [PMC6126677](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126677), [JoVE 66124](https://www.jove.com/t/66124) |
+| 変性側弯の側方すべり | L3/4 に多い | 一致 (一般の X 線で側方すべりの 48% が L3/4) | [PMC3048241](https://pmc.ncbi.nlm.nih.gov/articles/PMC3048241) |
