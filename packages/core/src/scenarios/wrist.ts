@@ -1,4 +1,4 @@
-import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, scaphoidWaistFracture } from "../fracture";
+import { distalRadiusFracture, forearmShaftFracture, HAND_BONES, metacarpalNeckFracture, scaphoidWaistFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -19,6 +19,11 @@ const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ul
 /** 横から見たときに重なる右腕 */
 const RIGHT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_R`);
 const shaftBroken: SceneSpec = { fractures: forearmShaftFracture("L", { shortening: 12, dorsal: 9, medial: 8, angulation: 10 }), soft: none };
+
+/** 小指の側 (内側) が見えるように、右手を患者の左から見る */
+const MC5_FOCUS = ["metacarpal5_head_R", "metacarpal5_base_R"];
+const LEFT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_L`);
+const mc5Broken: SceneSpec = { fractures: metacarpalNeckFracture("R", { angulation: 45 }), soft: none };
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -192,6 +197,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The position, length and diameter of the screw are chosen to fit this model"],
+    },
+  },
+  {
+    id: "metacarpal-neck-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "第5中手骨頸部骨折 (右、ボクサー骨折)",
+    name_en: "Fifth metacarpal neck fracture (right, boxer's fracture)",
+    summary: "小指の中手骨が骨頭のすぐ近位で折れ、骨頭が掌側へ倒れる。小指の側から見た図で、画面の左が掌側。",
+    points: [
+      "握りこぶしで硬い物を打ったときに起こる、手の骨折で特に多いもの",
+      "掌側の皮質が砕けることと骨間筋の引く力で、骨頭が掌側へ倒れ、背側に角ができる",
+      "多くは手術をしない。小指と薬指をテープで留めてすぐ動かす方法と、副子やギプスで固定する方法で、成績はほぼ同じ",
+      "許容できる角度には議論がある。70° までとする報告が多いが、30° で握力や動きが落ちるという実験もある",
+      "指が回旋して重なるもの、開放骨折、角度が 70° を超えるものは手術を考える",
+    ],
+    groups: GROUPS,
+    focus: MC5_FOCUS,
+    hidden: LEFT_ARM,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: mc5Broken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨頭の倒れる角度 (45°) は図示のために決めた値。手術例の平均は約 41°", "掌側の皮質の粉砕は描かず、骨片の重なりで示している", "小指は骨頭と一緒に動かし、向きは変えていない"],
+    en: {
+      name: "Fifth metacarpal neck fracture (right, boxer's fracture)",
+      summary: "The little finger metacarpal breaks just proximal to its head, and the head tips towards the palm. Seen from the little finger side; the palm is on the left of the screen.",
+      points: [
+        "Caused by striking a hard object with a clenched fist; one of the most common fractures of the hand",
+        "Crushing of the palmar cortex and the pull of the interosseous muscles tip the head towards the palm, leaving a dorsal angle",
+        "Most are treated without surgery. Taping the little and ring fingers together with early motion gives results similar to a splint or cast",
+        "The acceptable angle is debated. Many authors accept up to 70°, but one experiment found weaker grip and less motion at 30°",
+        "Surgery is considered for rotated or overlapping fingers, open fractures and angulation over 70°",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The level of the fracture and the tilt of the head (45°) are chosen for illustration; the average in a surgical series was about 41°", "Crushing of the palmar cortex is not drawn; the fragments overlap instead", "The little finger moves with the head but keeps its direction"],
+    },
+  },
+  {
+    id: "metacarpal-neck-screw",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "第5中手骨頸部骨折の髄内スクリュー固定 (右)",
+    name_en: "Intramedullary screw fixation of a fifth metacarpal neck fracture (right)",
+    summary: "倒れた骨頭を起こし、骨頭の背側寄りから髄内へ、頭のないスクリューを入れる。スクリューの端は関節面の下に埋める。",
+    points: [
+      "小さな切開から、中手指節関節を曲げてガイドワイヤーを骨頭に入れ、透視で髄内の中央を通す",
+      "スクリューは直径 2.4〜3.0 mm、長さ 32〜50 mm のものが使われている",
+      "外固定なしで早くから指を動かせ、鋼線と違って抜く必要がない",
+      "37 例の報告では、平均 41° の変形が 0.2° に整復され、平均 5.6 週で骨が癒合した。2 例でスクリューを抜いている",
+      "骨頭の関節面を通すので、端が関節に出ないように埋める",
+    ],
+    groups: GROUPS,
+    focus: MC5_FOCUS,
+    hidden: LEFT_ARM,
+    view: "left",
+    measures: [],
+    before: mc5Broken,
+    after: { fractures: metacarpalNeckFracture("R"), soft: none, implants: [{ kind: "metacarpalScrew", side: "R" }], ghost: ["metacarpal5_R"] },
+    steps: (_, after) => [{ ...after, implants: [], ghost: [] }],
+    stepLabels: ["倒れた骨頭を起こす", "骨頭から髄内へスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と、骨頭の倒れる角度 (45°)", "スクリューの位置・長さ (40 mm)・太さ (3 mm) は、このモデルの骨の髄内に収まるように決めた値。手術では指を曲げて入れるが、伸ばした位置で描いている"],
+    en: {
+      name: "Intramedullary screw fixation of a fifth metacarpal neck fracture (right)",
+      summary: "The tipped head is lifted back, and a headless screw is passed from the dorsal part of the head into the canal. Its end is buried beneath the joint surface.",
+      points: [
+        "Through a small incision, with the knuckle bent, a guide wire enters the head and is passed along the middle of the canal under fluoroscopy",
+        "Screws 2.4–3.0 mm wide and 32–50 mm long have been used",
+        "The finger can be moved early without a splint, and unlike wires the screw need not be removed",
+        "In a series of 37 patients, an average angulation of 41° was corrected to 0.2° and the bone healed in 5.6 weeks on average; two needed screw removal",
+        "The screw passes through the joint surface of the head, so its end is buried to keep it out of the joint",
+      ],
+      steps: ["Lift the tipped head back into place", "Pass the screw from the head into the canal"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the fracture and the tilt of the head (45°)", "The position, length (40 mm) and diameter (3 mm) of the screw are chosen to fit the canal of this model. It is inserted with the finger bent, but the finger is drawn extended"],
     },
   },
 ];

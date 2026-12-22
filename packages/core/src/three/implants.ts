@@ -278,6 +278,7 @@ export class Implants {
       case "metatarsal1Plate":
       case "calcanealPlate":
       case "calcanealFacetScrews":
+      case "metacarpalScrew":
       case "scaphoidScrew":
       case "forearmPlate":
       case "talarScrew":
@@ -434,6 +435,8 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `calcaneus_${spec.side}`, prefix: "calcaneal_plate", side: spec.side, points: 6, screws: [1, 2, 5, 6], ends: [5, 4], radius: 1.6, name: "calcaneal-plate", lift: 2.4 }, () => ({ half: 4.5 }));
       case "calcanealFacetScrews":
         return this.addPegs(ctx, `calcaneus_${spec.side}`, "calcaneal_facet_screw", spec.side, 2, 1.6, "calcaneal-facet-screws");
+      case "metacarpalScrew":
+        return this.addHeadlessScrew(ctx, `metacarpal5_${spec.side}`, "metacarpal5_screw", spec.side, spec.diameter ?? 3);
       case "scaphoidScrew":
         return this.addHeadlessScrew(ctx, `scaphoid_${spec.side}`, "scaphoid_screw", spec.side, spec.diameter ?? 3);
       case "talarScrew":

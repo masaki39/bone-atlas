@@ -290,6 +290,7 @@ def main() -> None:
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
+        arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)

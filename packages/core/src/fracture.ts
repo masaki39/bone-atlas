@@ -31,6 +31,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const get = (id: string) => atlas.landmark(id).position;
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
+  if (name === MC5_FRAME && atlas.landmarks.has(`metacarpal5_head_${side}`)) {
+    const [origin, base, radial] = ["head", "base", "radial"].map((x) => atlas.landmark(`metacarpal5_${x}_${side}`).position);
+    const up = normalize(sub(base, origin));
+    const w = sub(radial, origin);
+    const left = normalize(sub(w, scale(up, dot(w, up))));
+    return { origin, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
+  }
   if (name === "humerus" && atlas.landmarks.has(`humeral_shaft_prox_${side}`)) {
     const [head, prox, dist] = ["head_center", "shaft_prox", "shaft_dist"].map((x) => atlas.landmark(`humeral_${x}_${side}`).position);
     const up = normalize(sub(prox, dist));
@@ -593,6 +600,29 @@ export function scaphoidWaistFracture(side: Side, m: { flexion?: number; gap?: n
     bone: `scaphoid_${side}`,
     fragments: [{ planes: [SCAPHOID_WAIST], pivot: [-4, -56, 12], rotate: [-flexion * 0.29, -flexion * 0.95, 0], shift: SCAPHOID_WAIST.n.map((v) => v * gap) as Local }, { planes: [] }],
   };
+}
+
+// ------------------------------------------------------------ 第5中手骨
+
+/** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */
+const MC5_FRAME = "metacarpal5Axis";
+/** 頸部の骨折面 (骨頭の中心の 9 mm 近位)。表側が近位 */
+const MC5_NECK: CutPlane = { n: [0, 1, 0], k: 9 };
+
+/**
+ * 第5中手骨の頸部骨折 (ボクサー骨折)。背側の皮質をちょうつがいに、骨頭が掌側へ倒れる。angulation: 背側凸の角度 (度)。
+ * 小指は骨頭と一緒に動くが、向きは変えない (中手指節関節が伸びて補う)。
+ */
+export function metacarpalNeckFracture(side: Side, m: { angulation?: number } = {}): FractureSpec[] {
+  const deg = m.angulation ?? 0;
+  const frame = `${MC5_FRAME}_${side}`;
+  const pivot: Local = [0, 9, -6.3];
+  const [s, c] = [Math.sin((-deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+  const [u, a] = [-pivot[1], -pivot[2]];
+  return [
+    { bone: `metacarpal5_${side}`, frame, fragments: [{ planes: [MC5_NECK] }, { planes: [], pivot, rotate: [-deg, 0, 0] }] },
+    { bone: `finger5_${side}`, frame, fragments: [{ planes: [], shift: [0, u * c - a * s - u, u * s + a * c - a] }] },
+  ];
 }
 
 // ------------------------------------------------------------ 鎖骨

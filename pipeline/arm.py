@@ -6,6 +6,8 @@ packages/core/src/fracture.ts の limbAxes と同じで、原点は遠位端か�
 
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 import trimesh
 
@@ -20,6 +22,11 @@ SHAFT_LEVEL = {"radius": 68.0, "ulna": 76.0}
 SHAFT_PLATE = (42.0, 30.0, 18.0, 0.0, -18.0, -30.0, -42.0)
 SHAFT_SIDE = {"radius": (90.0, 40), "ulna": (225.0, 45)}  # 当てる面の向き (外側 0°・掌側 90°・内側 180°) と探す幅
 DORSAL_GAP = 3.0  # 遠位のスクリューの先端から背側の皮質の面まで (伸筋腱に当たらないように手前で止める)
+
+
+# 第5中手骨のスクリュー: 軌道を決める範囲 (骨頭の中心から近位へ mm) と長さ。文献の長さは 32〜50 mm (PMC5636507)
+MC5_SCREW = (6.0, 36.0)
+MC5_LENGTH = 40.0
 
 
 def add_arm(lm, radius: trimesh.Trimesh, ulna: trimesh.Trimesh, metacarpal3: trimesh.Trimesh, side: str) -> None:
@@ -124,3 +131,40 @@ def add_scaphoid(lm, scaphoid: trimesh.Trimesh, side: str) -> None:
     gap = float(trimesh.proximity.closest_point(scaphoid, line[4:-4])[1].min())
     lm.add(f"scaphoid_screw_entry_{side}", b, "Scaphoid screw, distal end", "舟状骨スクリューの遠位端", entry, clearance=round(gap, 1))
     lm.add(f"scaphoid_screw_tip_{side}", b, "Scaphoid screw, proximal end", "舟状骨スクリューの近位端", tip)
+
+
+def add_metacarpal5(lm, mc5: trimesh.Trimesh, mc2: trimesh.Trimesh, side: str) -> None:
+    """第5中手骨の座標系の 3 点と、骨頭の背側から髄内へ入れる頭のないスクリュー (推定)。"""
+    k = 1.0 if side == "L" else -1.0
+    b = f"metacarpal5_{side}"
+    v = mc5.vertices
+    up = np.linalg.svd(v - v.mean(0), full_matrices=False)[2][0]
+    up *= np.sign(up[1])
+    t = v @ up
+    head = v[t < t.min() + 10].mean(0)
+    h2 = mc2.vertices[mc2.vertices[:, 1] < mc2.vertices[:, 1].min() + 10].mean(0)
+    lat = h2 - head
+    lat -= (lat @ up) * up
+    lat /= np.linalg.norm(lat)
+    ant = np.cross(lat, up) * k
+    lm.add(f"metacarpal5_head_{side}", b, "Head of fifth metacarpal, centre", "第5中手骨頭の中心", head)
+    lm.add(f"metacarpal5_base_{side}", b, "Long axis of fifth metacarpal, near the base", "第5中手骨の長軸 (底の側)", head + up * 45)
+    lm.add(f"metacarpal5_radial_{side}", b, "Radial side of the fifth metacarpal head", "第5中手骨頭の橈側", _exit(mc5, head, lat))
+    # 骨幹の断面の中央を通る線のまわりで、いちばん余裕のある軌道を選ぶ
+    mids = []
+    for u in (MC5_SCREW[0], MC5_SCREW[1] - 2):
+        p = np.vstack(mc5.section(plane_origin=head + up * u, plane_normal=up).discrete) - head
+        mids.append([(p @ e).min() / 2 + (p @ e).max() / 2 for e in (lat, ant)])
+    grid = np.arange(-1.0, 1.01, 0.5)
+    best = None
+    for dl, da, dl2, da2 in itertools.product(grid, repeat=4):
+        p = head + up * MC5_SCREW[0] + lat * (mids[0][0] + dl) + ant * (mids[0][1] + da)
+        q = head + up * (MC5_SCREW[1] - 2) + lat * (mids[1][0] + dl2) + ant * (mids[1][1] + da2)
+        line = np.linspace(p, q, 9)
+        room = float(trimesh.proximity.closest_point(mc5, line)[1].min())
+        if best is None or room > best[0]:
+            best = (room, p, (q - p) / np.linalg.norm(q - p))
+    room, p, d = best
+    entry = _exit(mc5, p, -d) + d * 2
+    lm.add(f"metacarpal5_screw_entry_{side}", b, "Fifth metacarpal screw, distal end", "第5中手骨スクリューの遠位端", entry, clearance=round(room, 1))
+    lm.add(f"metacarpal5_screw_tip_{side}", b, "Fifth metacarpal screw, proximal end", "第5中手骨スクリューの近位端", entry + d * MC5_LENGTH)
