@@ -71,6 +71,7 @@ export const MATERIALS = {
   synovium: () => new THREE.MeshStandardMaterial({ color: 0xe7a8a4, roughness: 0.5 }),
   nerve: () => new THREE.MeshStandardMaterial({ color: 0xf2cf5b, roughness: 0.55 }),
   pressedNerve: () => new THREE.MeshStandardMaterial({ color: 0xff7a00, roughness: 0.5, emissive: 0x4a2200, emissiveIntensity: 0.5 }),
+  thickPulley: () => new THREE.MeshStandardMaterial({ color: 0xe9b23c, roughness: 0.6, transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide }),
   membrane: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.65, side: THREE.DoubleSide }),
   titanium: () => new THREE.MeshStandardMaterial({ color: 0xa9b4be, metalness: 0.85, roughness: 0.3 }),
   /** 広い平らな面。鏡のように光って白く飛ばないように粗くする */

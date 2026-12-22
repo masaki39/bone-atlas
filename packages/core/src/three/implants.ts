@@ -325,6 +325,20 @@ function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number]
   return buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => across), widths: at.map((x) => x.h) });
 }
 
+/** 通り道の、at の近くだけを size mm ふくらませる (腱のこぶ)。dir: 腱の向き */
+function knot(q: BellyPoint[], at: THREE.Vector3, dir: THREE.Vector3, size: number): BellyPoint[] {
+  const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
+  const n = (q.length - 1) * 12;
+  return Array.from({ length: n + 1 }, (_, k) => {
+    const [i, f] = [Math.min(q.length - 2, Math.floor(k / 12)), k / 12];
+    const t = f - i;
+    const p = curve.getPoint(k / n);
+    const d = p.clone().sub(at).dot(dir) / 2.6;
+    const grow = size * Math.exp(-d * d);
+    return { p, w: q[i].w + (q[i + 1].w - q[i].w) * t + grow, h: q[i].h + (q[i + 1].h - q[i].h) * t + grow };
+  });
+}
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -342,6 +356,7 @@ export class Implants {
     ligament: MATERIALS.ligament(),
     membrane: MATERIALS.membrane(),
     pulley: MATERIALS.pulley(),
+    thickPulley: MATERIALS.thickPulley(),
     synovium: MATERIALS.synovium(),
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
@@ -730,7 +745,7 @@ export class Implants {
       case "flexorRetinaculum":
         return this.addRetinaculum(ctx, spec.side, !!spec.torn);
       case "fingerFlexor":
-        return this.addFingerFlexor(ctx, spec.side, this.suturedFlexor.has(spec.side) ? "sutured" : spec.torn ? "torn" : "whole");
+        return this.addFingerFlexor(ctx, spec.side, this.suturedFlexor.has(spec.side) ? "sutured" : spec.torn ? "torn" : "whole", !!spec.swollen, !!spec.released);
       case "flexorCoreSuture":
       case "flexorEdgeSuture":
         return this.addFlexorSuture(ctx, spec.side, spec.kind === "flexorCoreSuture");
@@ -1418,7 +1433,7 @@ export class Implants {
   }
 
   /** 示指の深指屈筋腱・浅指屈筋腱と輪状滑車。torn: A2 と A3 の間で切れ、中枢の端が手のひらへ戻る (戻る量は推定) */
-  private addFingerFlexor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "sutured"): void {
+  private addFingerFlexor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "sutured", swollen = false, released = false): void {
     const deep = this.bellyPath(ctx, "fdp", 14, side);
     const trunk = this.bellyPath(ctx, "fds", 7, side);
     const slips = ["fds_radial", "fds_ulnar"].map((key) => this.bellyPath(ctx, key, 7, side));
@@ -1434,8 +1449,12 @@ export class Implants {
       tube([...trunk.slice(0, 3), cut(trunk[2], trunk[3], 0.6)], this.materials.membrane);
       for (const q of slips) tube([cut(q[3], q[4], 0.12), ...q.slice(4)], this.materials.membrane, [1, 3]);
     } else {
-      tube(deep, this.materials.tendon, [1, 4]);
-      tube(trunk, this.materials.membrane, [1, 7]);
+      // ばね指のこぶ: A1 滑車の手前。滑車を開くと、その下を通れる (大きさと位置は推定)
+      const [a, b] = ["a", "b"].map((x) => v3(ctx.local(`flexor_A1_${x}_${side}`)));
+      const at = a.clone().lerp(b, released ? 0.5 : -0.48);
+      const lump = (q: BellyPoint[], size: number) => (swollen ? knot(q, at, b.clone().sub(a).normalize(), size) : q);
+      tube(lump(deep, 0.35), this.materials.tendon, [1, 4]);
+      tube(lump(trunk, 1.6), this.materials.membrane, [1, 7]);
       for (const q of slips) tube(q, this.materials.membrane, [1, 3]);
     }
     for (const key of ["A1", "A2", "A3", "A4"]) {
@@ -1445,13 +1464,17 @@ export class Implants {
       const up = top.clone().sub(a.clone().lerp(b, 0.5));
       const beside = b.clone().sub(a).cross(up).normalize().multiplyScalar(w);
       // 骨の両わきから腱をまたぐ弧
-      const rows = [0, 0.25, 0.5, 0.75, 1].map((t) => Array.from({ length: 17 }, (_, i) => {
-        const x = -0.12 * Math.PI + (i / 16) * 1.24 * Math.PI;
+      const arc = (from: number, to: number) => [0, 0.25, 0.5, 0.75, 1].map((t) => Array.from({ length: 17 }, (_, i) => {
+        const x = (from + (i / 16) * (to - from)) * Math.PI;
         return a.clone().lerp(b, t).addScaledVector(beside, Math.cos(x)).addScaledVector(up, Math.sin(x));
       }));
-      const mesh = new THREE.Mesh(sheet(rows, -0.3, 0.3), this.materials.pulley);
-      mesh.name = `flexor-pulley-${key}-${side}`;
-      g.add(mesh);
+      const thick = swollen && key === "A1";
+      // 切り開いた A1 は、まん中があいて両わきに残る (開く幅は推定)
+      for (const [from, to] of released && key === "A1" ? [[-0.12, 0.3], [0.7, 1.12]] : [[-0.12, 1.12]]) {
+        const mesh = new THREE.Mesh(thick ? sheet(arc(from, to), -0.7, 0.4, from < 0 && to > 1 ? undefined : beside.clone().multiplyScalar(from < 0 ? 1 : -1).add(up)) : sheet(arc(from, to), -0.3, 0.3), thick ? this.materials.thickPulley : this.materials.pulley);
+        mesh.name = `flexor-pulley-${key}-${side}`;
+        g.add(mesh);
+      }
     }
     this.attach(ctx, `finger2_${side}`, deep[7].p.toArray(), g);
   }
