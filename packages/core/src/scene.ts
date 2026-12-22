@@ -307,6 +307,8 @@ export type ImplantSpec =
   | { kind: "radialHeadProsthesis"; side: Side } // 人工橈骨頭 (金属の頭と、頸部の中へ入る軸)
   | { kind: "coreDecompression"; side: Side } // 大腿骨頭の圧迫除去: 大転子の下の外側から壊死部へあけた 3 本の孔
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
+  | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
+  | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "phalanxWire"; side: Side; index: 1 | 2 } // 示指の基節骨骨折を留める交差鋼線。1: 橈側から、2: 尺側から
   | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線

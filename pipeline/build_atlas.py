@@ -47,6 +47,7 @@ import achilles  # noqa: E402
 import acl  # noqa: E402
 import radial_head  # noqa: E402
 import labrum  # noqa: E402
+import pilon  # noqa: E402
 import popliteal  # noqa: E402
 import ankle_ligaments  # noqa: E402
 import patellar_tendon  # noqa: E402
@@ -305,6 +306,7 @@ def main() -> None:
         meniscus.add_menisci(lm, meshes[f"tibia_{s}"], s)
         femur.add_distal_plate(lm, meshes[f"femur_{s}"], s)
         foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
+        pilon.add_pilon(lm, meshes[f"tibia_{s}"], meshes[f"calcaneus_{s}"], s)
         foot.add_forefoot(lm, meshes[f"metatarsal1_{s}"], meshes[f"metatarsal2_{s}"], meshes[f"toe1_{s}"], s)
         lisfranc.add_lisfranc(lm, meshes, s)
         talus.add_talus(lm, meshes, s)
