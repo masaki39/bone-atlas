@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GeneralComments } from "@/components/GeneralComments";
 import { LocaleProvider, LocaleSwitch, T } from "@/lib/i18n";
+import { ogImage } from "@/lib/cases";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "bone-atlas review",
-  description: "Check the models and scenarios of the bone-atlas library, and turn comments into GitHub issues",
+  metadataBase: new URL(SITE),
+  title: { default: "bone-atlas: 3D models of orthopaedic disease and surgery | 整形外科の疾患・術式の 3D モデル", template: "%s | bone-atlas" },
+  description:
+    "Free 3D animations of spine, hip, knee, shoulder and trauma surgery for teaching and slides. 整形外科の疾患・外傷・手術を 3D で見られる、教育・スライド用の無料ライブラリ。",
+  openGraph: { siteName: "bone-atlas", type: "website", images: [ogImage()] },
+  twitter: { card: "summary_large_image" },
 };
 
 const NAV = [
-  { href: "/cases", en: "Review cases", ja: "症例の確認" },
+  { href: "/cases", en: "Cases", ja: "症例" },
   { href: "/editor", en: "Fix landmarks", ja: "ランドマークの修正" },
 ];
 

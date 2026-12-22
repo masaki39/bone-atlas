@@ -94,7 +94,7 @@ viewer.seekScene(plif.before, plif.after, 0.4); // or stop anywhere between the 
 
 ## Review site
 
-https://bone-atlas.vercel.app is a tool for improving the library, not a showcase: look at a case, write what is wrong, and it becomes a GitHub issue.
+https://bone-atlas.vercel.app shows every case at its own URL (`/cases/<id>`) and is where the library gets corrected: look at a case, write what is wrong, and it becomes a GitHub issue. The library is developed by AI and may contain errors. Agents can start from [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt).
 
 ```sh
 pnpm install
@@ -106,7 +106,7 @@ pnpm dev   # http://localhost:3939  (EN / 日本語 switch in the top bar, or ?l
 
 Saving on the deployed site needs a passphrase. The dev server saves comments to `review-comments.json` (git-ignored).
 
-`/cases?id=pso&phase=after&view=posterior&lang=ja` opens a case in a given state (`phase`: `before`, `after`, or `1`–`99`).
+`/cases/pso?phase=after&view=posterior&lang=ja` opens a case in a given state (`phase`: `before`, `after`, or `1`–`99`).
 
 `pnpm site:build` writes a self-contained page (no network) to `apps/standalone/dist`.
 

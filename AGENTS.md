@@ -9,7 +9,7 @@
 | `pipeline/` | Python。BodyParts3D の OBJ から glb とランドマークを作る |
 | `assets/` | 生成物。`models/*.glb`、`manifest.json`（骨とランドマークの自動推定）、`landmarks.manual.json`（手動修正。エディタが書く） |
 | `packages/core` | npm パッケージ `bone-atlas`。データ層・計測・姿勢・シーン・シナリオ (`.`) と three.js ビューア (`./three`) |
-| `apps/demo` | Next.js の確認用サイト。**目的は「表示を確かめる → コメントする → Issue になる」だけ。鑑賞・発表・共有用の機能は足さない。** `/cases` が疾患・術式の確認とコメント、`/editor` がランドマークの修正。`/atlas/*` で `assets/` を配信し、`/api/landmarks` と `/api/comments` で保存する |
+| `apps/demo` | Next.js の確認用サイト。**目的は「症例を見る → コメントする → Issue になる」だけ。発表用などの機能は足さない。** `/` が紹介 (AI エージェントへの渡し方と、AI が開発している旨)、`/cases/<id>` が疾患・術式の確認とコメント (説明を英日で HTML に入れてある)、`/llms.txt` がエージェント向けの説明、`public/og` が共有用の画像 (`pnpm og`)、`/editor` がランドマークの修正。`/atlas/*` で `assets/` を配信し、`/api/landmarks` と `/api/comments` で保存する |
 | `cdn/bone-atlas.js` | リポジトリを公開するだけで使えるようにした配布物 (three.js 同梱の ESM と `<bone-atlas>` 要素)。`packages/core/src/cdn.ts` から作る生成物だが git に入れる。モデルは隣の `assets/` を読む |
 | `docs/sources.md` | 要点に書いた臨床の数値を文献と照らした記録。数値を足す・変えるときはここにも書く |
 | `docs/PROGRESS.md` | 自律開発の進み具合と次の候補 (引き継ぎ用) |
@@ -53,6 +53,7 @@ pnpm test              # vitest (packages/core)
 pnpm typecheck
 pnpm check             # test・typecheck・next build・site:build・cdn:build を並列に (main に入れる前に必ず)
 pnpm shots [id ...]    # シナリオの前後を並べた画像 (site:build のあとに。Playwright が要る)
+pnpm og                # 共有用の画像 (site:build のあとに。画像のない症例だけ作る。見た目を変えた症例は `pnpm og <id>`)
 pnpm assets:fetch      # BodyParts3D をダウンロードして assets/raw/ へ
 pnpm assets:build      # assets/models と assets/manifest.json を再生成
 pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/debug/ へ
@@ -88,7 +89,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 
 ## デプロイ
 
-公開版は https://bone-atlas.vercel.app (Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。
+公開版は https://bone-atlas.vercel.app (Vercel プロジェクト `bone-atlas`、Root Directory は `apps/demo`)。GitHub 連携で、`main` への push が本番、ほかのブランチがプレビューになる。手元の CLI は要らない。サイト内の絶対 URL は `apps/demo/lib/site.ts` が Vercel の本番ドメインから取るので、独自ドメインを付けて再デプロイすれば切り替わる。
 
 - 閲覧は誰でもできる。保存 (`/api/comments`、`/api/landmarks`) には合言葉が要る。
 - 環境変数: `EDIT_PASSWORD` (合言葉)、`GITHUB_TOKEN` (このリポジトリだけの fine-grained PAT。Contents と Issues の読み書き)。ないときは保存だけが 503 になる。
@@ -107,5 +108,5 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。
 - 椎間の動きの符号: 屈曲 (+) は上位椎が前へ、側屈 (+) は患者の左へ、回旋 (+) は前面が患者の左を向く。骨盤の前傾が +。
 - 教育用の模式であり、診断・手術計画には使わない旨を UI と README に残す。
-- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID)、見えていた `phase`・`view`・`label` (段階の名前) が入る。同じ画面は `/cases?id=…&phase=…&view=…` で開ける。`page` が `/` で `target` が空のもの (題名は `[general]`) は、上部の「全体へのコメント」から来た、特定の画面に結び付かない要望。**作業の最初に必ず未対応の Issue を確認し、ほかの改善より先に直す。** 未対応は `gh issue list --label review-comment` (クラウドでは `gh api "repos/masaki39/bone-atlas/issues?labels=review-comment&state=open"`) で読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
+- レビューコメント (`/cases` のコメント欄): 公開版は GitHub の Issue (ラベル `review-comment`、開いていれば未対応) に保存される。本文 1 行目の HTML コメントに `page` と `target` (シナリオ ID)、見えていた `phase`・`view`・`label` (段階の名前) が入る。同じ画面は `/cases/<id>?phase=…&view=…` で開ける。`page` が `/` で `target` が空のもの (題名は `[general]`) は、上部の「全体へのコメント」から来た、特定の画面に結び付かない要望。**作業の最初に必ず未対応の Issue を確認し、ほかの改善より先に直す。** 未対応は `gh issue list --label review-comment` (クラウドでは `gh api "repos/masaki39/bone-atlas/issues?labels=review-comment&state=open"`) で読み、直したコミットか PR に `Fixes #番号` と書く (main に入ると閉じて対応済みになる)。開発サーバーでは `review-comments.json` (リポジトリ直下、git 管理外、`[{ id, page, target, body, createdAt, done }]`) に保存される。
 - 表示文は英語が既定で日本語にも対応する。新しい文言は両方を書く: シナリオは `scenarios.ts` (日本語) と `scenarios.en.ts` (英語)、デモは `useLocale().t(en, ja)`、単一ページ版は `UI` 表。

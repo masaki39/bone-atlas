@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { casePath } from "@/lib/caseUrl";
 import type { CommentContext, ReviewComment } from "@/lib/comments";
 import { useLocale } from "@/lib/i18n";
 import type { CommentStore } from "@/lib/useComments";
@@ -36,7 +37,7 @@ export function Comments({ page, target = "", context, comments, placeholder }: 
       </label>
       <div className="body">{c.body}</div>
       {c.label && (
-        <a className="small" href={`${c.page}?${new URLSearchParams({ id: c.target, phase: c.phase ?? "", view: c.view ?? "" })}`}>
+        <a className="small" href={`${casePath(c.target)}?${new URLSearchParams({ phase: c.phase ?? "", view: c.view ?? "" })}`}>
           {c.label}
         </a>
       )}

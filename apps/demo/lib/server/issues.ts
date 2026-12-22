@@ -1,4 +1,6 @@
 import { GENERAL_PAGE, type NewComment, type ReviewComment } from "@/lib/comments";
+import { casePath } from "@/lib/caseUrl";
+import { SITE } from "@/lib/site";
 import { github, GitHubError } from "./github";
 
 /** レビューコメントの Issue に付けるラベル。クラウドの Claude は `gh issue list --label review-comment` で読む。 */
@@ -6,7 +8,6 @@ const LABEL = "review-comment";
 const META = /^<!-- bone-atlas (\{.*?\}) -->\n+/;
 /** 本文の終わりに付ける、同じ画面を開くリンク */
 const LINK = /\n+---\n\[[^\n]*\]\([^\n]*\)\s*$/;
-const SITE = "https://bone-atlas.vercel.app";
 
 interface Issue {
   number: number;
@@ -49,7 +50,7 @@ export async function listIssues(): Promise<ReviewComment[]> {
 
 export async function addIssue({ body, ...meta }: NewComment): Promise<ReviewComment> {
   const first = body.split("\n")[0];
-  const link = meta.label ? `\n\n---\n[${meta.label}](${SITE}${meta.page}?${new URLSearchParams({ id: meta.target, phase: meta.phase ?? "", view: meta.view ?? "" })})` : "";
+  const link = meta.label ? `\n\n---\n[${meta.label}](${SITE}${casePath(meta.target)}?${new URLSearchParams({ phase: meta.phase ?? "", view: meta.view ?? "" })})` : "";
   return toComment(
     await github<Issue>("/issues", "POST", {
       title: `[${meta.target || (meta.page === GENERAL_PAGE ? "general" : meta.page)}] ${first.length > 60 ? `${first.slice(0, 60)}…` : first}`,

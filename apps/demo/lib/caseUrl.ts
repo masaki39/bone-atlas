@@ -1,6 +1,6 @@
 import type { ViewName } from "bone-atlas/three";
 
-/** /cases の URL パラメータ。 */
+/** 症例の画面 (/cases/<id>?phase=&view=) の URL。 */
 export interface CaseUrl {
   id: string | null;
   /** 開いたときに見せる位置 (0 = 前、1 = 後)。null なら前から再生する */
@@ -10,14 +10,19 @@ export interface CaseUrl {
 
 const VIEW_NAMES: readonly ViewName[] = ["anterior", "posterior", "right", "left", "superior", "inferior"];
 
-export function readCaseUrl(params: { get(name: string): string | null }): CaseUrl {
+export const casePath = (id: string) => `/cases/${id}`;
+
+/** 古い形の /cases?id=<id> も読む。 */
+export function readCaseUrl(pathname: string, params: { get(name: string): string | null }): CaseUrl {
   const view = params.get("view");
   return {
-    id: params.get("id"),
+    id: /^\/cases\/([\w-]+)\/?$/.exec(pathname)?.[1] ?? params.get("id"),
     phase: parsePhase(params.get("phase")),
     view: VIEW_NAMES.find((v) => v === view) ?? null,
   };
 }
+
+export const readLocation = () => readCaseUrl(window.location.pathname, new URLSearchParams(window.location.search));
 
 function parsePhase(p: string | null): number | null {
   if (p === "before") return 0;
@@ -38,13 +43,18 @@ type Patch = Record<string, string | null>;
 function patched(patch: Patch): URL {
   const url = new URL(window.location.href);
   for (const [k, v] of Object.entries(patch)) {
+    if (k === "id" && v !== null) {
+      url.pathname = casePath(v);
+      url.searchParams.delete(k);
+      continue;
+    }
     if (v === null) url.searchParams.delete(k);
     else url.searchParams.set(k, v);
   }
   return url;
 }
 
-/** アドレスバーを書き換える。push は履歴を増やす (症例の切り替え)。Next の useSearchParams も追従する。 */
+/** アドレスバーを書き換える。push は履歴を増やす (症例の切り替え)。Next の usePathname と useSearchParams も追従する。 */
 export function writeCaseUrl(patch: Patch, mode: "push" | "replace" = "replace"): void {
   const url = patched(patch);
   if (url.href === window.location.href) return;
