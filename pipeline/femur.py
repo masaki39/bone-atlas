@@ -112,3 +112,35 @@ def add_femur(lm, mesh: trimesh.Trimesh, side: str) -> None:
         n = n / np.linalg.norm(n)
         add(f"femoral_shaft_lock{i}_entry", f"Shaft nail locking screw {i} entry", f"骨幹の髄内釘の横止め {i} の刺入点", _exit(mesh, o, n))
         add(f"femoral_shaft_lock{i}_tip", f"Shaft nail locking screw {i} tip", f"骨幹の髄内釘の横止め {i} の先端", _exit(mesh, o, -n))
+
+
+# ---------------------------------------------------------------- 遠位部骨折の外側プレート
+
+# 高さ (膝の中心から上へ) と前後の位置 (mm)。1 が外側顆、7〜10 が骨幹のスクリューの穴 (推定)
+DISTAL_PLATE = ((29.0, 5.0), (43.0, 7.0), (57.0, 10.0), (73.0, 14.0), (91.0, 17.0), (109.0, 18.0), (127.0, 18.0), (145.0, 18.0), (163.0, 18.0), (181.0, 18.0))
+# 顆部のロッキングスクリュー。プレートの幅の中に並べる
+CONDYLE = ((31.0, -1.0), (31.0, 10.0), (42.0, 2.0), (42.0, 13.0), (54.0, 10.0))
+
+
+def add_distal_plate(lm, mesh: trimesh.Trimesh, side: str) -> None:
+    b, k = f"femur_{side}", 1.0 if side == "L" else -1.0
+    epi = (lm.get(f"lateral_epicondyle_{side}") + lm.get(f"medial_epicondyle_{side}")) / 2
+    base = np.array([epi[0], lm.get(f"knee_center_{side}")[1], epi[2] + 3.5])
+    lat = np.array([k, 0, 0])
+    for i, (h, a) in enumerate(DISTAL_PLATE, 1):
+        o = _centroid(mesh, base + [0, h, 0], np.array([0, 1.0, 0]))
+        o[2] = base[2] + a
+        p = _exit(mesh, o, lat)
+        _, _, tri = trimesh.proximity.closest_point(mesh, [p, p + [0, 5, 0], p - [0, 5, 0], p + [0, 0, 4], p - [0, 0, 4]])
+        n = mesh.face_normals[tri].mean(0)
+        n /= np.linalg.norm(n)
+        lm.add(f"distal_plate{i}_{side}", b, f"Distal femoral plate, point {i}", f"大腿骨遠位プレートの位置 {i}", p, **{f"n{c}": round(float(v), 3) for c, v in zip("xyz", n)})
+        if i > 6:
+            lm.add(f"distal_plate{i}_tip_{side}", b, f"Distal femoral plate, screw {i} tip", f"大腿骨遠位プレートのスクリュー {i} の先端", _exit(mesh, o, -lat))
+    for i, (h, a) in enumerate(CONDYLE, 1):
+        o = base + [k * 25, h, a]
+        entry = _exit(mesh, o, lat)
+        hits = mesh.ray.intersects_location([o], [-lat])[0]
+        tip = hits[np.argmin((hits - o) @ -lat)] + lat * 5  # 内側の皮質の手前で止める
+        lm.add(f"condyle_screw{i}_{side}", b, f"Condylar locking screw {i} entry", f"顆部のロッキングスクリュー {i} の刺入点", entry)
+        lm.add(f"condyle_screw{i}_tip_{side}", b, f"Condylar locking screw {i} tip", f"顆部のロッキングスクリュー {i} の先端", tip)

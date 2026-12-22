@@ -26,6 +26,7 @@
 - New scenario `epidural-hematoma-evacuation`.
 - Fixed: the TLIF cage was angled the wrong way round. It now runs from the back of the approach side to the front of the other side.
 - New scenarios `patella-fracture`, `patella-tension-band`, `olecranon-fracture` and `olecranon-tension-band` (new region `elbow`), with `patellaFracture()`, `olecranonFracture()` and the implant `tensionBand` (two pins and a figure-of-eight wire).
+- New scenarios `distal-femur-fracture` and `distal-femur-plating`, with `distalFemurFracture()` and the implants `distalFemoralPlate` and `condyleScrews`.
 - New scenarios `fragility-pelvic-fracture` and `transsacral-screw-fixation`, with `fragilityPelvicFracture()`, the implant `transsacralScrew` and the landmarks `transsacral_screw_L` / `_R`.
 - New scenarios `sacral-fracture` and `iliosacral-screw-fixation`, with `pelvicRingInjury()`, the implants `iliosacralScrew` and `symphysealPlate`, and their landmarks.
 - New scenarios `scaphoid-fracture` and `scaphoid-screw`, with `scaphoidWaistFracture()` and the implant `scaphoidScrew`.

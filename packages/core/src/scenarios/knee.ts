@@ -1,4 +1,4 @@
-import { kneeFemur, kneeTibia, patellaFracture, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { distalFemurFracture, kneeFemur, kneeTibia, patellaFracture, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -25,6 +25,9 @@ const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, o
 
 const PATELLA_FOCUS = ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const patellaBroken: SceneSpec = { fractures: [patellaFracture("L", { gap: 12, forward: 4, tilt: 8 })], soft: none };
+
+const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
+const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
 /** 外側の脛骨高原骨折。関節面を通る前額断で見せる */
 const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression: 8, widening: 6, tilt: 4 })], soft: none };
@@ -338,6 +341,63 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The pins (1.6 mm) and the wire (1.2 mm) are fitted to this model's patella by calculation. The twist that tightens the wire is not drawn"],
+    },
+  },
+  {
+    id: "distal-femur-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "大腿骨遠位部骨折 (左、顆上部)",
+    name_en: "Distal femur fracture (left, supracondylar)",
+    summary: "膝のすぐ上で大腿骨が折れる。遠位の骨片は腓腹筋に引かれて後ろへ傾き、骨幹が前に残って脚が短くなる。",
+    points: ["大腿骨の骨折の 3〜6%、全骨折の 0.4% を占める", "若い男性の高エネルギー外傷と、高齢の女性の低エネルギーの転倒に多い", "骨折線が関節面に及ぶ型も多いので、CT で関節面を確かめる", "骨片の後ろを膝窩動脈が通る。足の脈と血流を必ず確かめる"],
+    groups: GROUPS,
+    focus: DISTAL_FOCUS,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: distalBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折の高さ (膝の関節面から約 7 cm 上) と、骨片の動き (20° 後ろへ傾き、上へ 12 mm、後ろへ 6 mm) は図示のために決めた値", "骨片の間の粉砕と、関節面に及ぶ骨折線は描いていない"],
+    en: {
+      name: "Distal femur fracture (left, supracondylar)",
+      summary: "The femur breaks just above the knee. The gastrocnemius tips the distal fragment backwards, the shaft is left in front, and the leg shortens.",
+      points: ["It makes up 3–6% of femoral fractures and 0.4% of all fractures", "Typical patients are younger men after high-energy trauma and older women after a low-energy fall", "The fracture often extends into the joint, so check the joint surface on CT", "The popliteal artery runs just behind the fragment. Always check the pulses and the circulation of the foot"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The level of the fracture (about 7 cm above the joint surface) and the displacement (20° backward tilt, 12 mm up, 6 mm back) are chosen for illustration", "Comminution and extension into the joint are not drawn"],
+    },
+  },
+  {
+    id: "distal-femur-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "大腿骨遠位部骨折の外側ロッキングプレート固定 (左)",
+    name_en: "Lateral locked plating of a distal femur fracture (left)",
+    summary: "長さと向きを戻し、外側に当てた長いプレートで骨折部をまたぐ。顆部はスクリューを並べて固定し、骨折部の近くにはスクリューを入れない。",
+    points: ["プレートと固定されるスクリューが、遠位の骨片の内反への倒れ込みを防ぐ", "骨癒合が得られないものが 6〜20% と報告されている。開放骨折・肥満・粉砕で多い", "近位の穴をすべてスクリューで埋めると、固定が硬くなりすぎて癒合しにくい", "骨折の型により、逆行性の髄内釘や、釘とプレートの併用も選ぶ"],
+    groups: GROUPS,
+    focus: DISTAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: distalBroken,
+    after: { fractures: distalFemurFracture("L"), soft: none, ghost: ["femur_L", "patella_L"], implants: [{ kind: "condyleScrews", side: "L" }, { kind: "distalFemoralPlate", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["牽引して長さを戻し、後ろへの傾きを直す", "外側にプレートを当て、顆部と骨幹をスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "プレートの形・長さと、スクリュー (太さ 4.5 mm) の本数・位置は、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Lateral locked plating of a distal femur fracture (left)",
+      summary: "Length and alignment are restored, and a long plate on the lateral side bridges the fracture. A group of screws holds the condyles, and no screws are placed close to the fracture.",
+      points: ["Screws locked to the plate stop the distal fragment from collapsing into varus", "Nonunion is reported in 6–20%, more often with open fractures, obesity and comminution", "Filling every proximal hole with a screw makes the fixation too stiff and healing less likely", "Depending on the fracture, a retrograde nail or a nail combined with a plate is used"],
+      steps: ["Restore the length with traction and correct the backward tilt", "Place the plate on the lateral side and fix it to the condyles and the shaft with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape and length of the plate, and the number and position of the screws (4.5 mm), are chosen to fit this model"],
     },
   },
 ];
