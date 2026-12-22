@@ -1,4 +1,4 @@
-import { acetabularDysplasia, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis } from "../fracture";
+import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -54,6 +54,18 @@ const slipped: SceneSpec = { fractures: [SLIP], soft: none, ghost: ["hip_L"], ov
 const necrotic: SceneSpec = { fractures: [femoralHeadNecrosis("L")], soft: none };
 const NECROSIS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L"];
 const CORE_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "klein1_L"];
+
+/** 大腿骨寛骨臼インピンジメント (FAI) */
+const FAI_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "acetabular_edge_L"];
+const hipLabrum = (torn = false) => [{ kind: "hipLabrum" as const, side: "L" as const, ...(torn && { torn }) }];
+/** 深く曲げて内へひねった姿勢 (度)。正常では縁に当たらず、cam 型では膨らみが当たる */
+const FLEXED = { flexion: 85, internal: 20 };
+/** 当たる所が見えるように、後ろ外側から見る */
+const FAI_BACK: SceneSpec = { soft: none, heading: 140 };
+const FAI_CONTACT = ["klein1_L", "greater_trochanter_L", "acetabular_edge_L", "hip_labrum19_L"];
+const camTorn: SceneSpec = { soft: none, heading: 15, fractures: [camFemur("L")], jointLigaments: hipLabrum(true) };
+/** 寛骨臼が骨頭を余分に覆う角度 (度) */
+const OVERCOVERAGE = 14;
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -485,6 +497,165 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The cuts are approximated by flat planes. The 18° rotation is chosen to bring the LCE angle into the normal range", "The fragment is only rotated laterally about the centre of the femoral head. In practice the anterior coverage is adjusted as well", "The number, position and diameter of the screws"],
+    },
+  },
+  {
+    id: "cam-morphology",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "大腿骨寛骨臼インピンジメント: cam 型の形 (左)",
+    name_en: "Femoroacetabular impingement: cam morphology (left)",
+    summary: "大腿骨頭と頸部の境のくびれが骨の膨らみで埋まり、骨頭の丸みが途中で途切れている。黄色は骨頭の円、青は頸部の軸、橙は円から外れはじめる点への線。",
+    points: [
+      "α 角は、頸部の軸と、輪郭が骨頭の円から外れる点への線の角度。55° を超えると cam 型の目安とする。境の値は 50〜60° と報告により違う",
+      "膨らみは骨頭の前上方に多い。正面の X 線では見えにくいので、Dunn 像や CT・MRI でも測る",
+      "成長期に激しいスポーツをした人に多く、男性に多い",
+      "症状のない若い成人でも 14% に見られる。形だけでは病気といわず、症状と診察の所見が揃ってはじめて診断する",
+      "α 角が 60° を超える人は、末期の変形性股関節症になる危険が約 3.7 倍だったという報告がある",
+    ],
+    groups: GROUPS,
+    focus: FAI_FOCUS,
+    view: "anterior",
+    measures: m("ALPHA-L"),
+    before: { soft: none, overlays: ["alphaL"] },
+    after: { soft: none, overlays: ["alphaL"], fractures: [camFemur("L")] },
+    beforeLabel: "正常",
+    afterLabel: "cam 型",
+    assumptions: ["膨らみの場所・広がり・高さは、α 角が 70° 台になるように決めた値", "α 角は正面から見た面で測っている。実際には Dunn 像や斜めの断面で測ることが多く、値は面によって変わる"],
+    en: {
+      name: "Femoroacetabular impingement: cam morphology (left)",
+      summary: "A bump of bone fills the waist between the femoral head and neck, so the head stops being round. Yellow: circle of the head. Blue: axis of the neck. Orange: line to the point where the outline leaves the circle.",
+      points: [
+        "The alpha angle lies between the neck axis and the line to the point where the outline leaves the circle. More than 55° suggests cam morphology; published cut-offs range from 50° to 60°",
+        "The bump usually lies at the front and top. It is easily missed on a frontal X-ray, so a Dunn view, CT or MRI is used as well",
+        "It is more common in men and in people who played intense sport while growing",
+        "It is found in 14% of young adults without symptoms. Shape alone is not a disease: the diagnosis also needs symptoms and clinical signs",
+        "In one study an alpha angle above 60° went with about 3.7 times the odds of end-stage hip osteoarthritis",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Cam morphology",
+      assumptions: ["The place, extent and height of the bump were chosen to give an alpha angle in the seventies", "The angle is measured here in the frontal plane. In practice it is often measured on a Dunn view or an oblique slice, and the value depends on the plane"],
+    },
+  },
+  {
+    id: "cam-impingement",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "大腿骨寛骨臼インピンジメント: 曲げたときの衝突 (左)",
+    name_en: "Femoroacetabular impingement: contact in flexion (left)",
+    summary: "股関節を 85° 曲げて内へ 20° ひねった姿勢。正常ではくびれのおかげで縁に当たらないが、cam 型では膨らみが寛骨臼の縁に当たり、関節唇 (縁を囲む膜) が剥がれる。左の股関節を後ろ外側から見た図 (左が前)。",
+    points: [
+      "深く曲げて内へひねると痛む。この動きを使う診察 (FADIR テスト) が手がかりになる",
+      "膨らみがくり返し縁に押し込まれ、関節唇が裂け、となりの軟骨が骨から剥がれる",
+      "傷つくのは縁の前上方が多い",
+      "しゃがむ、低い椅子に長く座る、車の乗り降りなどで、鼠径部が痛むことが多い",
+      "まず動作の工夫とリハビリを試し、続くときに手術を考える",
+    ],
+    groups: GROUPS,
+    focus: FAI_CONTACT,
+    view: "anterior",
+    measures: [],
+    before: { ...FAI_BACK, fractures: [camFemur("L", { cam: 0, ...FLEXED })], jointLigaments: hipLabrum() },
+    after: { ...FAI_BACK, fractures: [camFemur("L", FLEXED)], jointLigaments: hipLabrum(true) },
+    beforeLabel: "正常 (曲げた姿勢)",
+    afterLabel: "cam 型 (同じ姿勢)",
+    assumptions: ["膨らみの場所と高さ、当たる姿勢 (屈曲 85°・内旋 20°)", "関節唇の形・厚さと、剥がれる範囲", "軟骨・関節包・筋は描いていない"],
+    en: {
+      name: "Femoroacetabular impingement: contact in flexion (left)",
+      summary: "The hip is flexed 85° and turned inward 20°. Normally the waist of the neck keeps clear of the socket, but the cam bump strikes the acetabular rim and the labrum (the seal around the rim) is pulled off. The left hip is seen from behind and the outer side (front on the left).",
+      points: [
+        "Deep flexion with inward rotation hurts; an examination using this movement (the FADIR test) is a clue",
+        "The bump is driven into the rim again and again, tearing the labrum and peeling the neighboring cartilage off the bone",
+        "The front upper part of the rim is damaged most often",
+        "Groin pain is typical when squatting, sitting long in a low chair, or getting in and out of a car",
+        "Changes in activity and rehabilitation come first; surgery is considered if pain persists",
+      ],
+      beforeLabel: "Normal (flexed)",
+      afterLabel: "Cam (same position)",
+      assumptions: ["The place and height of the bump and the position of contact (85° of flexion, 20° of internal rotation)", "The shape and thickness of the labrum and the extent of the tear", "Cartilage, capsule and muscles are not drawn"],
+    },
+  },
+  {
+    id: "pincer-morphology",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "大腿骨寛骨臼インピンジメント: pincer 型の形 (左)",
+    name_en: "Femoroacetabular impingement: pincer morphology (left)",
+    summary: "寛骨臼の外側の縁が張り出し、骨頭を余分に覆っている。曲げると、頸部が早く縁に当たって関節唇を挟む。",
+    points: [
+      "LCE 角が 40° を超えると覆いすぎの目安とする",
+      "寛骨臼の全体が深いもの、前だけが張り出すもの、寛骨臼が後ろを向くものがある。正面像で前と後ろの縁が交わる所見 (cross-over sign) は、後ろ向きの手がかり",
+      "女性に多い。cam 型と両方をあわせ持つ人も多い",
+      "手術を受けた 1076 人の調査では、cam 型 48%、両方 45%、pincer 型だけは 8% だった",
+      "縁を削りすぎると、今度は覆いが足りなくなって関節が不安定になる",
+    ],
+    groups: GROUPS,
+    focus: PAO_FOCUS,
+    view: "anterior",
+    measures: m("LCE-L"),
+    before: { soft: none, overlays: ["centerEdgeL"], jointLigaments: hipLabrum() },
+    after: { soft: none, overlays: ["centerEdgeL"], fractures: [acetabularDysplasia("L", { dysplasia: -OVERCOVERAGE })], jointLigaments: hipLabrum() },
+    beforeLabel: "もとの形",
+    afterLabel: "pincer 型",
+    assumptions: ["寛骨臼を骨頭の中心のまわりに 14° 回して、外側の被覆を増やしたもの。実際の形は人によって違う", "関節唇の形と厚さ"],
+    en: {
+      name: "Femoroacetabular impingement: pincer morphology (left)",
+      summary: "The outer rim of the acetabulum projects and covers too much of the femoral head. In flexion the neck meets the rim early and pinches the labrum.",
+      points: [
+        "An LCE angle above 40° suggests over-coverage",
+        "The whole socket may be deep, only the front may project, or the socket may face backward. A cross-over of the front and back rims on a frontal X-ray is a sign of the last",
+        "It is more common in women, and many people have both cam and pincer morphology",
+        "Of 1076 patients treated surgically, 48% had cam, 45% combined and 8% pincer type alone",
+        "Trimming too much of the rim leaves the head uncovered and the joint unstable",
+      ],
+      beforeLabel: "Original shape",
+      afterLabel: "Pincer morphology",
+      assumptions: ["The acetabulum is rotated by 14° about the center of the femoral head to add lateral coverage. The real shape differs between people", "The shape and thickness of the labrum"],
+    },
+  },
+  {
+    id: "cam-osteoplasty",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "cam 型の骨切除と関節唇の縫合 (左)",
+    name_en: "Cam osteoplasty and labral repair (left)",
+    summary: "関節鏡で、剥がれた関節唇を寛骨臼の縁に縫い付け、頸部の膨らみを削ってくびれを取り戻す。少し外側の前から見た図。",
+    points: [
+      "縁にアンカーを打ち、付いた糸で関節唇を留める。残せる関節唇は、切り取らずに縫う",
+      "削ったら、手術中に股関節を曲げて内へひねり、当たらないことを確かめる",
+      "削り残しは再手術の最も多い理由。再手術した 50 股を調べた研究では、90% に形の異常が残っていた",
+      "削りすぎると、頸部が折れやすくなったり、関節の密閉が失われたりする。頸部の太さの 30% までが目安とされてきた",
+      "英国の比較試験では、8 か月後の日常動作の点数が、手術のほうが理学療法より平均 10 点高かった",
+    ],
+    groups: GROUPS,
+    focus: FAI_FOCUS,
+    view: "anterior",
+    measures: m("ALPHA-L"),
+    before: camTorn,
+    after: { ...camTorn, ghost: ["hip_L"], fractures: [camFemur("L", { cam: 0 })], implants: [{ kind: "hipLabrumAnchors", side: "L" }], jointLigaments: hipLabrum() },
+    steps: (before, after) => [{ ...before, ghost: after.ghost, implants: after.implants, jointLigaments: after.jointLigaments }],
+    stepLabels: ["寛骨臼の縁にアンカーを打ち、関節唇を縫い付ける", "頸部の膨らみを削り、くびれを取り戻す"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "膨らみの場所と高さ。削ったあとは、もとの骨の形に戻るとして描いた", "アンカーの数と位置、糸の掛け方", "関節唇の形・厚さと、剥がれる範囲", "関節包・筋・関節鏡は描いていない"],
+    en: {
+      name: "Cam osteoplasty and labral repair (left)",
+      summary: "Through an arthroscope, the detached labrum is sewn back to the acetabular rim and the bump on the neck is shaved to restore the waist. Seen from the front and slightly from the outer side.",
+      points: [
+        "Anchors in the rim carry sutures that hold the labrum. A labrum that can be saved is repaired rather than cut away",
+        "After shaving, the hip is flexed and turned inward during the operation to confirm that it no longer strikes the rim",
+        "Bone left behind is the most common reason for reoperation: in a study of 50 revision hips, 90% had residual deformity",
+        "Shaving too much weakens the neck and can break the joint seal. Up to 30% of the neck has been the usual limit",
+        "In a British randomized trial, daily-activity scores at 8 months were on average 10 points higher after surgery than after physiotherapy",
+      ],
+      steps: ["Place anchors in the acetabular rim and sew the labrum back", "Shave the bump on the neck to restore the waist"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The place and height of the bump. After shaving, the bone is drawn with its original shape", "The number and position of the anchors and the suture pattern", "The shape and thickness of the labrum and the extent of the tear", "The capsule, muscles and arthroscope are not drawn"],
     },
   },
   {

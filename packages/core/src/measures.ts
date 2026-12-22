@@ -446,6 +446,23 @@ export function lateralCenterEdge(get: PointLookup, side: Side): number {
   return (Math.atan2(s * (e[0] - c[0]), e[1] - c[1]) + s * tilt) * (180 / Math.PI);
 }
 
+/** 骨頭と頸部の上の輪郭の点の数と、頸部の軸からの角度 (pipeline/fai.py の CONTOUR) */
+const CONTOUR = Array.from({ length: 27 }, (_, i) => 40 + 3 * i);
+/** 輪郭が骨頭の円から外れたとみなす距離 (mm) */
+const OFF_ROUND = 0.6;
+
+/** α 角: 頸部の軸と、骨頭の輪郭が円から外れはじめる点へ引いた線の角度 (度。正面から見た面で測る)。 */
+export function alphaAngle(get: PointLookup, side: Side): number {
+  const c = get(`femoral_head_center_${side}`);
+  const r = CONTOUR.map((_, i) => distance(get(`femoral_contour${i + 1}_${side}`), c));
+  const round = r.slice(-8).sort((a, b) => a - b)[4] + OFF_ROUND;
+  let i = r.length - 1;
+  while (i > 0 && r[i] <= round) i--;
+  const next = Math.min(i + 1, r.length - 1);
+  const k = r[i] > r[next] ? Math.max(0, Math.min(1, (r[i] - round) / (r[i] - r[next]))) : 0;
+  return CONTOUR[i] + 3 * k;
+}
+
 const S1 = ["S1_sup_ant", "S1_sup_post"];
 const HIPS = ["femoral_head_center_R", "femoral_head_center_L"];
 const ep = (p: string) => [`${p}_ant`, `${p}_post`];
@@ -513,6 +530,11 @@ export const MEASURES: MeasureDef[] = [
     id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral centre–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
     requires: [...HIPS, `acetabular_edge_${side}`],
     compute: (g) => lateralCenterEdge(g, side), normal: "25–40°", source: "Zhang D, et al. BMC Musculoskelet Disord 2020",
+  })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `ALPHA-${side}`, abbr: "α angle", abbr_ja: "α 角", name_ja: `大腿骨頭と頸部の境の丸み (${legSide(side).ja}、α 角)`, name_en: `Alpha angle (${legSide(side).en}): roundness of the femoral head–neck junction`, unit: "°",
+    requires: [`femoral_head_center_${side}`, ...CONTOUR.map((_, i) => `femoral_contour${i + 1}_${side}`)],
+    compute: (g) => alphaAngle(g, side), normal: "< 55°", source: "Welton KL, et al. Arthrosc Tech 2017",
   })),
   ...(["L", "R"] as const).map((side): MeasureDef => ({
     id: `AHD-${side}`, abbr: "AHD", name_ja: `肩峰骨頭間距離 (${legSide(side).ja})`, name_en: `Acromiohumeral distance (${legSide(side).en})`, unit: "mm",

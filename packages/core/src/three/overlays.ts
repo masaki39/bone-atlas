@@ -1,4 +1,4 @@
-import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
@@ -308,6 +308,28 @@ export function addCenterEdgeOverlays(viewer: AtlasViewer, side: Side): () => vo
   return () => {
     for (const id of ["lce-vertical", "lce-edge"]) viewer.removeOverlay(id);
     viewer.removeLabel("LCE");
+  };
+}
+
+/** α 角: 骨頭の円、頸部の軸、輪郭が円から外れはじめる点への線。骨頭に隠れないよう、前へずらして描く。 */
+export function addAlphaOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const c = (g: PointLookup) => g(`femoral_head_center_${side}`);
+  const front = (p: Vec3): Vec3 => add(p, [0, 0, 32]);
+  /** 頸部の軸から上へ deg 回した向き (正面の面) */
+  const ray = (g: PointLookup, deg: number, r: number): Vec3 => {
+    const w = sub(g(`femoral_neck_center_${side}`), c(g));
+    const [x, t] = [normalize([w[0], w[1], 0]), (deg * Math.PI) / 180];
+    const up: Vec3 = side === "L" ? [-x[1], x[0], 0] : [x[1], -x[0], 0];
+    return front(add(c(g), add(scale(x, r * Math.cos(t)), scale(up, r * Math.sin(t)))));
+  };
+  const R = (g: PointLookup) => Math.hypot(...sub(g(`femoral_contour24_${side}`), c(g)));
+  viewer.addOverlay("alpha-circle", (g) => Array.from({ length: 61 }, (_, i) => ray(g, i * 6, R(g))), { color: 0xffd666 });
+  viewer.addOverlay("alpha-axis", (g) => [ray(g, 0, 0), ray(g, 0, 46)], { color: 0x40c4ff });
+  viewer.addOverlay("alpha-edge", (g) => [ray(g, 0, 0), ray(g, alphaAngle(g, side), 40)], { color: 0xffa940 });
+  viewer.addLabel("Alpha", (g) => ray(g, alphaAngle(g, side) - 4, 66), (g) => `α ${alphaAngle(g, side).toFixed(0)}°`, undefined, (g) => ray(g, alphaAngle(g, side), 40));
+  return () => {
+    for (const id of ["alpha-circle", "alpha-axis", "alpha-edge"]) viewer.removeOverlay(id);
+    viewer.removeLabel("Alpha");
   };
 }
 

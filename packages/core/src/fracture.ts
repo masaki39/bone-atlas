@@ -106,9 +106,19 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn } = spec;
+  const { bend: b, turn, bump } = spec;
+  if (bump?.amount) {
+    const q = toLocal(f, p);
+    const r = Math.hypot(...q);
+    if (r > 1 && r < 2 * bump.radius) {
+      const psi = (Math.acos(Math.max(-1, Math.min(1, dot(q, bump.dir) / r / Math.hypot(...bump.dir)))) * 180) / Math.PI;
+      const t = Math.max(0, 1 - psi / bump.half);
+      const top = bump.radius - 4 + (4 + bump.rise) * t * t * (3 - 2 * t);
+      if (top > r) p = fromLocal(f, scale(q, 1 + ((top - r) * bump.amount) / r));
+    }
+  }
   if (turn?.angle) {
     const [l, u, a] = toLocal(f, p);
     const t = Math.max(0, Math.min(1, (turn.to - Math.hypot(l, u, a)) / (turn.to - turn.from)));
@@ -178,12 +188,15 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const angle = (a?.bend?.angle ?? 0) + ((b?.bend?.angle ?? 0) - (a?.bend?.angle ?? 0)) * t;
     const turn = b?.turn ?? a?.turn;
     const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
+    const bump = b?.bump ?? a?.bump;
+    const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
     const frame = (b ?? a)!.frame;
     return {
       bone,
       ...(frame && { frame }),
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
+      ...(bump && { bump: { ...bump, amount } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
         const [p, q] = [partOf(a, base), partOf(b, base)];
         return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
@@ -337,6 +350,19 @@ export function femoralHeadNecrosis(side: Side, m: { collapse?: number } = {}): 
       ...(collapse ? [{ planes: [...crushed, ON_HEAD], removed: true }] : []),
       { planes: [] },
     ],
+  };
+}
+
+/**
+ * cam 型の大腿骨 (骨頭と頸部の境の、前上外側の膨らみ)。cam: 0 で正常、1 で膨らんだ形。
+ * flexion・internal: 骨頭の中心のまわりに股関節を曲げる角度と内へひねる角度 (度)。膨らみの場所と高さは、α 角が 70° 台になるように決めた値 (推定)。
+ */
+export function camFemur(side: Side, m: { cam?: number; flexion?: number; internal?: number } = {}): FractureSpec {
+  return {
+    bone: `femur_${side}`,
+    frame: `hip_${side}`,
+    bump: { dir: [0.848, 0.098, 0.498], half: 60, radius: 22.7, rise: 9, amount: m.cam ?? 1 },
+    fragments: [{ planes: [], rotate: [-(m.flexion ?? 0), -(m.internal ?? 0), 0] }],
   };
 }
 
