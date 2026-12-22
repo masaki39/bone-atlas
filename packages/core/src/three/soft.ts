@@ -8,6 +8,8 @@ import type { Vec3 } from "../types";
 import { FLAVUM_COVER, flavumColumns, flavumEdge, flavumHalf, flavumLateralProfile, lastExit } from "../flavum";
 import { EPIDURAL_HALF_WIDTH, epiduralMass, OPLL_HALF_WIDTH, opllMasses, opllSection, opllTaper } from "../opll";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, type Anchor, type SceneContext } from "./context";
+import { blendHips, type HipShape } from "../hip";
+import { HipJoints } from "./hip";
 import { HERNIA_BASE, NerveRoots, type HerniaBody } from "./roots";
 
 const RING = 28;
@@ -133,6 +135,9 @@ export class SoftTissue {
 
   private readonly roots: NerveRoots | null = null;
 
+  private readonly hips: HipJoints | null = null;
+  private readonly hipsAt: (k: number) => HipShape[];
+
   private readonly blend: SoftBlend | null;
   private k = 0;
   /** 大きさや濃さを変えるものの名前 (SoftBlend と同じ) → メッシュ */
@@ -164,6 +169,11 @@ export class SoftTissue {
       }
       this.roots = new NerveRoots(ctx, spec.roots, bodies, duraWidth, locale);
       this.group.add(this.roots.group);
+    }
+    this.hipsAt = (k) => blendHips(from, next, k);
+    if (from.hips?.length || next?.hips?.length) {
+      this.hips = new HipJoints(ctx, this.hipsAt(0));
+      this.group.add(this.hips.group);
     }
     if (this.blend) this.setLeaving(this.blend.leaving);
     this.setBlend(0);
@@ -208,6 +218,7 @@ export class SoftTissue {
       material.roughness = a.roughness + (next.roughness - a.roughness) * k;
       d.bulge = d.change.bulge[0] + (d.change.bulge[1] - d.change.bulge[0]) * k;
     }
+    this.hips?.set(this.hipsAt(k));
     this.roots?.setBlend(k, b.press, this.herniaSizes());
   }
 
@@ -807,7 +818,7 @@ export class SoftTissue {
 
   /** 水平断で、半透明でも切り口を不透明に張るもの (椎間板・ヘルニア・黄色靱帯)。 */
   get solidSectionMeshes(): THREE.Mesh[] {
-    return [...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hernia|flavum|oyl|epidural-abscess)-?/.test(o.name));
+    return [...(this.hips?.cartilage ?? []), ...this.group.children, ...this.extra].filter((o): o is THREE.Mesh => /^(disc|hip-cartilage|hernia|flavum|oyl|epidural-abscess)-?/.test(o.name));
   }
 
   /** 水平断で、ほかの切り口の下に張るもの (硬膜管)。 */
@@ -818,7 +829,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {
@@ -827,11 +838,13 @@ export class SoftTissue {
     this.updateFlavum(ctx);
     this.updateOpll(ctx);
     this.roots?.update(ctx);
+    this.hips?.update(ctx);
     this.updateDish(ctx);
   }
 
   dispose(): void {
     this.roots?.dispose();
+    this.hips?.dispose();
     this.group.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose();
     });

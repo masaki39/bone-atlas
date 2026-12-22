@@ -7,6 +7,7 @@ export * from "./pose";
 export * from "./scene";
 export * from "./deform";
 export * from "./fracture";
+export * from "./hip";
 export * from "./discfit";
 export { exitingRoot, NERVE_ROOTS, rootExit, rootPath, rootRadius, traversingRoot } from "./roots";
 export type { RootExit, RootId, RootSource, RootStation, RootZone } from "./roots";

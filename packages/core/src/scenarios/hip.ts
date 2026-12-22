@@ -1,4 +1,5 @@
-import { femoralNeckFracture, intertrochantericFracture } from "../fracture";
+import { femoralNeckFracture, hipResection, intertrochantericFracture, shiftedFemur } from "../fracture";
+import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -27,6 +28,16 @@ const NECK_DISPLACED = { tilt: 12, external: 40, shortening: 18, lateral: 4 };
 const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DISPLACED)], soft: none, ghost: ["hip_L"] };
 /** 骨頭がわずかに外反してはまり込んだ骨折 */
 const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -6 })], soft: none, ghost: ["hip_L"] };
+
+/** 股関節を大きく写す */
+const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
+const arthritis: SceneSpec = {
+  fractures: [shiftedFemur("L", HIP_MIGRATION)],
+  soft: { ...none, hips: [{ side: "L", wear: 1, femurSpurs: 1, rimSpurs: 1 }] },
+  ghost: ["hip_L"],
+};
+/** カップを入れる間、大腿骨をよける量 (外側, 上, 前) */
+const RETRACTED: [number, number, number] = [16, -14, 6];
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -179,6 +190,72 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the centre and size of the head match the original"],
+    },
+  },
+  {
+    id: "hip-osteoarthritis",
+    category: "disease",
+    region: "hip",
+    name_ja: "変形性股関節症 (左)",
+    name_en: "Hip osteoarthritis (left)",
+    summary: "骨頭の中心を通る前額断。荷重のかかる外上方の軟骨がすり減って関節裂隙が狭くなり、骨頭が外上方へ寄る。骨頭と臼蓋の縁には骨棘ができる。",
+    points: ["X 線像では、関節裂隙の狭小化・骨棘・骨硬化・骨嚢胞を見る", "裂隙がいちばん狭い所で 2 mm 以下になると、股関節の痛みと関連するという報告が多い", "日本では、寛骨臼形成不全に続いて起こるものが多い"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: { ...none, hips: [{ side: "L" }] } },
+    after: { ...arthritis, ghost: [] },
+    beforeLabel: "正常",
+    afterLabel: "変形性股関節症",
+    assumptions: ["軟骨の形と厚さ、すり減る範囲、骨頭の移動 (約 2.4 mm)、骨棘の形と大きさは図示のために決めた値", "骨頭の扁平化、骨硬化、骨嚢胞は描いていない"],
+    en: {
+      name: "Hip osteoarthritis (left)",
+      summary: "Coronal section through the centre of the head. Cartilage wears away in the superolateral, weight-bearing part of the joint. The joint space narrows, the head drifts up and outwards, and osteophytes form along the margins of the head and the acetabulum.",
+      points: ["Radiographs show joint space narrowing, osteophytes, sclerosis and cysts", "A minimum joint space of 2 mm or less is associated with hip pain in many reports", "In Japan it often follows acetabular dysplasia"],
+      beforeLabel: "Normal",
+      afterLabel: "Osteoarthritis",
+      assumptions: ["The shape and thickness of the cartilage, the area of wear, the migration of the head (about 2.4 mm) and the osteophytes are chosen for illustration", "Flattening of the head, sclerosis and cysts are not drawn"],
+    },
+  },
+  {
+    id: "total-hip-arthroplasty",
+    category: "surgery",
+    region: "hip",
+    name_ja: "人工股関節全置換術 (左)",
+    name_en: "Total hip arthroplasty (left)",
+    summary: "骨頭と頸部を切除し、臼蓋を削ってカップとライナーを、大腿骨の髄腔にステムを入れる。骨頭をつけて整復する。",
+    points: ["カップの角度は外転角 40 ± 10°・前捻角 15 ± 10° (Lewinnek の範囲) が目安によく使われる", "ただし、この範囲に入っていても脱臼は起こる。脊椎と骨盤の動きや、ステムの前捻も合わせて考える", "ステムの深さと骨頭の長さで、脚長とオフセットを整える"],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: arthritis,
+    after: {
+      fractures: [hipResection("L")],
+      showResected: false,
+      soft: none,
+      ghost: ["hip_L", "femur_L"],
+      implants: [{ kind: "acetabularCup", side: "L", head: 32, label: true }, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }],
+    },
+    steps: (before, after) => {
+      const cut: SceneSpec = { ...before, ghost: after.ghost, fractures: [hipResection("L", { head: HIP_MIGRATION, shaft: HIP_MIGRATION })], soft: { ...none, hips: [{ side: "L", wear: 1, rimSpurs: 1 }] } };
+      const open: SceneSpec = { ...after, fractures: [hipResection("L", { head: HIP_MIGRATION, shaft: RETRACTED })], implants: [] };
+      return [cut, open, ...[1, 2, 3].map((n) => ({ ...open, implants: after.implants!.slice(0, n) }))];
+    },
+    stepLabels: ["頸部を切り、骨頭を取り出す", "大腿骨をよけ、臼蓋の軟骨と骨棘を削る", "臼蓋にカップとライナーを入れる", "髄腔にステムを入れる", "ステムに骨頭をつける", "整復して脚長を確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "頸部を切る高さと角度、手術中に大腿骨をよける量", "カップ (外径約 52 mm)・ステム・骨頭 (32 mm) の形と寸法は、このモデルの骨に合わせて決めた値。関節の中心はもとの骨頭の中心と同じにした", "カップの角度は、このモデルの骨盤の向きを基準にした値"],
+    en: {
+      name: "Total hip arthroplasty (left)",
+      summary: "The head and neck are removed. The acetabulum is reamed for a cup and liner, a stem goes into the femoral canal, and the hip is reduced with a new head.",
+      points: ["An inclination of 40 ± 10° and an anteversion of 15 ± 10° (the Lewinnek zone) are commonly used targets for the cup", "Dislocation still happens inside this zone, so spinopelvic motion and the anteversion of the stem are considered as well", "The depth of the stem and the length of the head set the leg length and the offset"],
+      steps: ["Cut the neck and remove the head", "Retract the femur and ream away the acetabular cartilage and osteophytes", "Insert the cup and liner", "Insert the stem into the canal", "Fit the head on the stem", "Reduce the hip and check the leg length"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the centre of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
     },
   },
 ];

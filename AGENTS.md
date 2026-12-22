@@ -27,6 +27,7 @@
 | `scene.ts` | 疾患・術式の宣言的な状態 (`SceneSpec`: 変形・切除・軟部組織・インプラント・矢印・作図) |
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
 | `fracture.ts` | 椎骨以外の骨の骨折の純関数。骨の局所座標 (`limbAxes`。l: 外側, u: 近位, a: 前。左右同じ数で書ける)、骨片の分け方と動き (`SceneSpec.fractures`)、TAD。ほかの骨に広げるときは `limbAxes` にその骨の座標系を足す |
+| `hip.ts` / `three/hip.ts` | 股関節のカップの向きと、軟骨・骨棘の状態 (`soft.hips`) の補間 / その描画 |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
@@ -40,7 +41,7 @@
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
 | `three/structures.ts` | 大腰筋・大血管 (`soft.structures`。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
-| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
+| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/labels.ts` | ラベルをステージ内に収め、重ならないようにずらす純関数 |
 
 ## コマンド
