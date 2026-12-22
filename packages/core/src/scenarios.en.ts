@@ -233,7 +233,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Resect only as far as the medial facets; leave at least 5 mm of the pars laterally to avoid fracture and instability", "The posterior tension band is lost; add fusion if there is a slip"],
     "Stenosis",
     "After laminectomy",
-    [ROOT_ASSUMPTION_EN, "Width of the resection (9.5 mm on each side of the midline at the back, widening by 0.45 mm per mm of depth)"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Width of the resection (9.5 mm on each side of the midline at the back, widening by 0.45 mm per mm of depth)"],
+    ["Remove the central laminae and spinous processes", "Remove the thickened ligamentum flavum to decompress"],
   ),
   med: t(
     "Microendoscopic discectomy (MED)",
@@ -241,7 +242,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Only the bone in line with the tube is drilled: the lower edge of the L4 lamina (and the upper edge of L5)", "The herniation sits in the axilla or shoulder of the traversing (L5) root"],
     "Herniation",
     "After removal",
-    [ROOT_ASSUMPTION_EN, "Direction of the tube (aimed 8 mm lateral to the midline, tilted about 11° laterally and 8° cranially)"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Direction of the tube (aimed 8 mm lateral to the midline, tilted about 11° laterally and 8° cranially)"],
+    ["Place the tube on the interlaminar window", "Drill the edge of the lamina inside the tube", "Remove the herniation"],
   ),
   fess: t(
     "Full-endoscopic transforaminal discectomy (FESS)",
@@ -249,7 +251,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["Possible under local anaesthesia", "Good for foraminal and extraforaminal herniations", "At L5/S1 the iliac crest may be in the way"],
     "Foraminal herniation",
     "After removal",
-    [ROOT_ASSUMPTION_EN, "The 10 mm herniation and its 4 mm upward migration are chosen for illustration"],
+    [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 10 mm herniation and its 4 mm upward migration are chosen for illustration"],
+    ["Pass the endoscope into the foramen from posterolateral", "Remove the herniation"],
   ),
   plif: t(
     "Posterior lumbar interbody fusion (PLIF)",

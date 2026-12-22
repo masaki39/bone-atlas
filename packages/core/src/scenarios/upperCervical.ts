@@ -322,9 +322,12 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     measures: m("DensDisp"),
     before: { ...DENS_FRACTURE, ghost: ["C1", "C2"] },
     after: { cuts: [{ bone: "C2", kind: "dens", displacement: 0, angle: 0 }], implants: [{ kind: "odontoidScrew" }], ghost: ["C1", "C2"] },
+    steps: (before, after) => [{ ...after, implants: [] }],
+    stepLabels: ["骨折を整復", "スクリューで引き寄せて固定"],
     beforeLabel: "II 型骨折",
     afterLabel: "整復固定後",
     assumptions: [
+      STEP_ASSUMPTION,
       "術前の後方転位 5 mm・伸展 8° は推定値 (歯突起骨折のシナリオと同じ)",
       "スクリューの位置と長さ (約 32 mm) は、このモデルの骨に収まるように決めた推定値。1 本だけ描いた",
       "骨折線は水平な平面の模式で、骨折線の傾きによる適応の違いは描いていない",
@@ -340,7 +343,9 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       ],
       beforeLabel: "Type II fracture",
       afterLabel: "Reduced and fixed",
+      steps: ["Reduce the fracture", "Compress and fix it with the screw"],
       assumptions: [
+        STEP_ASSUMPTION_EN,
         "The preoperative 5 mm posterior displacement and 8° extension are estimates (same as the odontoid fracture scenario)",
         "The screw position and length (about 32 mm) are estimates chosen to stay inside the bone of this model; only one screw is drawn",
         "The fracture is a schematic horizontal plane, so the effect of fracture obliquity on the indication is not shown",

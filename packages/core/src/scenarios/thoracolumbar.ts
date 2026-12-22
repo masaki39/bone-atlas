@@ -525,6 +525,8 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         { bone: "C6", kind: "foraminotomy", side: "L", part: "superior" },
       ],
     },
+    steps: (before, after) => [{ ...before, showResected: false, cuts: after.cuts }],
+    stepLabels: ["椎弓と椎間関節の内側を丸く削る", "ヘルニアを摘出"],
     beforeLabel: "外側ヘルニア",
     afterLabel: "椎間孔拡大後",
     en: {
@@ -533,8 +535,9 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["For one-sided radiculopathy (lateral herniation, foraminal spur)", "The C6 root is seen running outwards in the depth of the window", "Remove no more than half of the facet joint to avoid instability", "Motion is kept and the complications of anterior surgery (dysphagia, recurrent nerve palsy) are avoided", "Not suited to midline compression or kyphosis"],
       beforeLabel: "Lateral herniation",
       afterLabel: "After foraminotomy",
-      assumptions: [ROOT_ASSUMPTION_EN, "Size (5 mm radius) and position of the bone window, and size (6 mm) and downward migration (1.5 mm) of the herniation"],
+      steps: ["Drill a round window in the lamina and medial facet", "Remove the herniation"],
+      assumptions: [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Size (5 mm radius) and position of the bone window, and size (6 mm) and downward migration (1.5 mm) of the herniation"],
     },
-    assumptions: [ROOT_ASSUMPTION, "骨の窓の大きさ (半径 5 mm) と位置、ヘルニアの大きさ (6 mm) と尾側への移動 (1.5 mm)"],
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "骨の窓の大きさ (半径 5 mm) と位置、ヘルニアの大きさ (6 mm) と尾側への移動 (1.5 mm)"],
   },
 ];
