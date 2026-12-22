@@ -84,9 +84,9 @@ function Cases() {
     for (const g of ALL_GROUPS) viewer.setGroupVisible(g, s.groups.includes(g));
     for (const b of s.hidden ?? []) viewer.setBoneVisible(b, false);
     viewer.applyScene(s.before);
-    viewer.setSection(s.section ? viewer.landmarkWorld(s.section.landmark)[1] + (s.section.offset ?? 0) : null, { fill: s.section?.fill });
+    viewer.setSection(s.section ?? null);
     viewer.setView(s.view);
-    viewer.frame(focusOf(viewer, s), s.focus ? 1.25 : 1.05);
+    frameScenario(viewer, s);
     setSnap({});
     play(s, viewer);
     const url = new URL(window.location.href);
@@ -200,7 +200,7 @@ function Cases() {
               {locale === "ja" ? { right: "右", left: "左", anterior: "前", posterior: "後", superior: "上" }[v] : { right: "Right", left: "Left", anterior: "Front", posterior: "Back", superior: "Top" }[v]}
             </button>
           ))}
-          <button onClick={() => viewer && viewer.frame(focusOf(viewer, s), s.focus ? 1.25 : 1.05)}>{t("Fit", "合わせる")}</button>
+          <button onClick={() => viewer && frameScenario(viewer, s)}>{t("Fit", "合わせる")}</button>
         </div>
         {!embed && <Comments page="/cases" target={s.id} />}
         <p className="muted small">
@@ -214,9 +214,10 @@ function Cases() {
   );
 }
 
-/** カメラを合わせる骨: 指定がなければ大腿骨以外の表示中の骨 */
-function focusOf(v: AtlasViewer, s: Scenario): string[] {
-  return s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur"));
+/** 前と後の両方が収まるようにカメラを合わせる。骨の指定がなければ大腿骨以外の表示中の骨 */
+function frameScenario(v: AtlasViewer, s: Scenario) {
+  const bones = s.focus ?? v.loadedBones.filter((b) => v.isBoneVisible(b) && !b.startsWith("femur"));
+  v.frameScenes([s.before, s.after], bones, s.focus ? 1.25 : 1.05);
 }
 
 function fmt(m: Scenario["measures"][number], v: number | undefined) {

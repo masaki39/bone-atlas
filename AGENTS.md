@@ -28,7 +28,8 @@
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
-| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断) |
+| `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
+| `three/labels.ts` | ラベルをステージ内に収め、重ならないようにずらす純関数 |
 
 ## コマンド
 

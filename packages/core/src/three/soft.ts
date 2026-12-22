@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, vertebraRange } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { SoftTissueSpec } from "../scene";
@@ -549,6 +550,11 @@ export class SoftTissue {
       const n: Vec3 = [f.ant[0] - 0.4 * f.left[0], f.ant[1] - 0.4 * f.left[1], f.ant[2] - 0.4 * f.left[2]];
       this.addStrut(ctx, pts[i], pts[i + 1], n, 13, 5, mat, 2);
     }
+  }
+
+  /** 神経根の名前 (重ならないようにビューアが置き直す)。 */
+  get labels(): CSS2DObject[] {
+    return this.roots?.labels ?? [];
   }
 
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */

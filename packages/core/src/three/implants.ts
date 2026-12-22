@@ -2,12 +2,13 @@ import * as THREE from "three";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, HEX_FACES, rayDistances, type DiscClearance } from "../discfit";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type ImplantSpec } from "../scene";
 import type { Side, Vec3 } from "../types";
-import { anchorWorld, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
+import { anchorWorld, markMaterial, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
 
 const v3 = (p: Vec3) => new THREE.Vector3(...p);
 
@@ -29,6 +30,18 @@ function cylinderBetween(a: THREE.Vector3, b: THREE.Vector3, radius: number, mat
 
 /** C1 外側塊スクリューの、骨の外に出るネジ山のない軸の長さ (mm)。ヘッドが後弓に当たらない長さにした推定 */
 export const C1_SHANK = 9;
+
+/** 同じ材料の部品を 1 つのメッシュにまとめる (長い固定では部品が数百になり、描画の回数が増えるため)。 */
+function mergeParts(group: THREE.Group, material: THREE.Material): THREE.Mesh {
+  const parts = group.children as THREE.Mesh[];
+  const geoms = parts.map((p) => {
+    p.updateMatrix();
+    return p.geometry.applyMatrix4(p.matrix);
+  });
+  const mesh = new THREE.Mesh(mergeGeometries(geoms), material);
+  mesh.name = group.name;
+  return mesh;
+}
 
 interface ScrewInfo {
   side: Side;
@@ -158,6 +171,8 @@ export class Implants {
   };
   private readonly lineMaterials: LineMaterial[] = [];
 
+  /** 進入路の名前 */
+  readonly labels: CSS2DObject[] = [];
   private readonly locale: "en" | "ja";
 
   constructor(ctx: SceneContext, specs: ImplantSpec[], arrows: ArrowSpec[] = [], locale: "en" | "ja" = "en") {
@@ -248,13 +263,15 @@ export class Implants {
     const headCenter = entry.clone().addScaledVector(dir, -hh / 2 + 1 - standoff);
     if (standoff) g.add(cylinderBetween(headCenter, entry, d / 2, this.materials.ti));
     g.add(cylinderBetween(headCenter.clone().addScaledVector(dir, hh / 2), headCenter.clone().addScaledVector(dir, -hh / 2), hr, this.materials.ti));
+    const body = new THREE.Group();
+    body.add(mergeParts(g, this.materials.ti));
     if (spec.sleeve) {
       const top = headCenter.clone().addScaledVector(dir, -hh / 2);
       const tube = cylinderBetween(top, top.clone().addScaledVector(dir, -60), hr + 1.2, this.materials.tube);
       tube.name = `sleeve-${bone}-${side}`;
-      g.add(tube);
+      body.add(tube);
     }
-    this.attach(ctx, ownerBone, ctx.local(eid), g);
+    this.attach(ctx, ownerBone, ctx.local(eid), body);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical });
   }
@@ -495,12 +512,14 @@ export class Implants {
       const tip = t.at.clone().add(off).addScaledVector(t.dir, 14);
       const tail = tip.clone().addScaledVector(t.dir, regionOf(a.joint) === "cervical" ? 55 : 90);
       const mat = new LineMaterial({ color: 0xffa940, linewidth: 4, depthTest: false, transparent: true });
+      // 進入路は断面より上を通ることがあるので、断面で切らない
+      mat.clipping = false;
       this.lineMaterials.push(mat);
       const geom = new LineGeometry();
       geom.setPositions([tail.x, tail.y, tail.z, tip.x, tip.y, tip.z]);
       const line = new Line2(geom, mat);
       line.renderOrder = 12;
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(4, 12, 16), new THREE.MeshBasicMaterial({ color: 0xffa940, depthTest: false }));
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(4, 12, 16), markMaterial(0xffa940));
       cone.renderOrder = 12;
       cone.position.copy(tip);
       cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), t.dir.clone().negate());
@@ -514,11 +533,17 @@ export class Implants {
         Object.assign(el.style, { font: "600 13px/1.3 system-ui, sans-serif", color: "#111", background: "#ffa940", padding: "2px 6px", borderRadius: "4px", whiteSpace: "nowrap" });
         const lbl = new CSS2DObject(el);
         lbl.position.copy(tail);
+        this.labels.push(lbl);
         g.add(lbl);
       }
       t.ds.seg.add(g);
       this.attached.push(g);
     }
+  }
+
+  /** 断面で切り口に面を張るもの (ケージ・人工椎間板)。 */
+  get sectionMeshes(): THREE.Mesh[] {
+    return this.attached.filter((o): o is THREE.Mesh => (o as THREE.Mesh).isMesh && o.name.startsWith("cage-"));
   }
 
   update(ctx: SceneContext): void {
@@ -530,7 +555,11 @@ export class Implants {
     const dispose = (o: THREE.Object3D) =>
       o.traverse((x) => {
         if (x instanceof CSS2DObject) x.element.remove();
-        if ((x as THREE.Mesh).geometry) (x as THREE.Mesh).geometry.dispose();
+        if (!(x as THREE.Mesh).isMesh) return;
+        const m = x as THREE.Mesh;
+        m.geometry.dispose();
+        // 材料はどれもこのインスタンスのもの (複製したものも含めてここで捨てる)
+        (m.material as THREE.Material).dispose();
       });
     for (const o of this.attached) {
       dispose(o);

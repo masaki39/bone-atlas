@@ -58,9 +58,19 @@ export const MATERIALS = {
   rod: () => new THREE.MeshStandardMaterial({ color: 0xc4ccd4, metalness: 0.9, roughness: 0.25 }),
   peek: () => new THREE.MeshStandardMaterial({ color: 0x35a899, roughness: 0.45 }),
   cement: () => new THREE.MeshStandardMaterial({ color: 0xf2f6fa, roughness: 0.85 }),
-  resected: () => new THREE.MeshStandardMaterial({ color: 0xff4d4f, roughness: 0.6, transparent: true, opacity: 0.3, depthWrite: false }),
+  resected: () => new THREE.MeshStandardMaterial({ color: 0xff4d4f, roughness: 0.6, emissive: 0x801a1c, transparent: true, opacity: 0.36, depthWrite: false }),
   tube: () => new THREE.MeshStandardMaterial({ color: 0xb8c4d0, metalness: 0.7, roughness: 0.35, transparent: true, opacity: 0.55 }),
 };
+
+/** 単色で塗り、断面 (clippingPlanes) でも切らない材料。骨の手前に重ねる印に使う。 */
+export function markMaterial(color: number): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: { color: { value: new THREE.Color(color) } },
+    vertexShader: "void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 color; void main() { gl_FragColor = vec4(color, 1.0);\n#include <colorspace_fragment>\n}",
+    depthTest: false,
+  });
+}
 
 /** 2 つの点を結ぶ直方体を毎フレーム合わせる。 */
 export class Strut {

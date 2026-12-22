@@ -11,6 +11,13 @@
 - `rootExit`, `exitingRoot`, `traversingRoot`, `rootPath`, `rootRadius`, `NERVE_ROOTS`.
 - Four new scenarios: lumbar and cervical nerve roots, foraminal and extraforaminal L4/5 herniation. Roots are also shown in the lumbar and cervical herniation, stenosis, isthmic slip, MED, FESS, PLIF, TLIF, ACDF and cervical disc replacement scenarios.
 - Paracentral cervical herniations sit further lateral, next to the exiting root. The lumbar herniation scenario now opens in the posterior view.
+- `AtlasViewer` renders on demand: a frame is drawn only when the camera, scene, pose, visibility, markers, overlays or size change, and not while the element is off screen. Code that edits `viewer.scene`, a material or the camera directly must call the new `viewer.requestRender()`, or use the `continuous` option. `onFrame` still runs every frame while subscribed.
+- `viewer.frameScenes(specs, bones?, margin?)` frames several scenes at once, so that nothing leaves the stage between before and after.
+- `viewer.setSection` also takes a `SectionSpec` (`{ landmark, offset, toward, fill }`): the plane can follow an endplate, and `fill` now covers discs and cages. `Scenario.section` has this type. Approach arrows are not cut by the section.
+- Labels stay inside the stage and move apart when they overlap; `addLabel` takes an `awayFrom` point to keep the text off the bone.
+- Lighting follows the camera, so superior and section views no longer blow out to white. Resected bone is easier to see on a dark background.
+- Fixed: GPU buffers and materials leaked at each `applyScene`; `load` finishing after `dispose`; metal losing its reflections after a WebGL context loss; bones staying double-sided after `setSection(null)`. `dispose` settles a running `animateScene` and frees the WebGL context at once.
+- Screws are drawn as one mesh each (fewer draw calls).
 
 ## 0.1.0
 

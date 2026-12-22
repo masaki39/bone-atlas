@@ -192,6 +192,10 @@ export class NerveRoots {
     }
   }
 
+  get labels(): CSS2DObject[] {
+    return this.items.flatMap((x) => x.label ?? []);
+  }
+
   get meshes(): THREE.Mesh[] {
     return this.items.map((x) => x.mesh);
   }

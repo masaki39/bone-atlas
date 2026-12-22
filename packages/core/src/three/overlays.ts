@@ -71,7 +71,7 @@ export function addPelvicParameterOverlays(viewer: AtlasViewer, opts: { labels?:
 export function addLumbarLordosisOverlays(viewer: AtlasViewer): () => void {
   viewer.addOverlay("ll-l1", (g) => extend(g("L1_sup_post"), g("L1_sup_ant"), 30, 40), { color: COLORS.LL });
   viewer.addOverlay("ll-s1", (g) => extend(g("S1_sup_post"), g("S1_sup_ant"), 30, 40), { color: COLORS.LL });
-  viewer.addLabel("LL", (g) => add(g("L3_sup_ant"), [0, 0, 60]), (g) => `LL ${fmt(lumbarLordosis(g))}`);
+  viewer.addLabel("LL", (g) => add(g("L3_sup_ant"), [0, 0, 60]), (g) => `LL ${fmt(lumbarLordosis(g))}`, undefined, (g) => g("L3_sup_ant"));
   return () => {
     viewer.removeOverlay("ll-l1");
     viewer.removeOverlay("ll-s1");
@@ -88,7 +88,10 @@ export function addSvaOverlays(viewer: AtlasViewer): () => void {
     const y = g("S1_sup_post")[1] - 6;
     return [[0, y, g("S1_sup_post")[2]], [0, y, g("C7_body_center")[2]]];
   }, { color: c });
-  viewer.addLabel("SVA", (g) => [0, (g("S1_sup_post")[1] * 2 + g("C7_body_center")[1]) / 3, g("C7_body_center")[2] + 18], (g) => `SVA ${sva(g).toFixed(0)} mm`);
+  // 垂線が腰椎に重なる (SVA が小さい) ときも、文字は椎体の前に出す
+  const front = (g: PointLookup) => Math.max(g("C7_body_center")[2], ...["T12_inf_ant", "L1_sup_ant", "L2_sup_ant"].map((id) => g(id)[2]));
+  const height = (g: PointLookup) => (g("S1_sup_post")[1] * 2 + g("C7_body_center")[1]) / 3;
+  viewer.addLabel("SVA", (g) => [0, height(g), front(g) + 18], (g) => `SVA ${sva(g).toFixed(0)} mm`, undefined, (g) => [0, height(g), front(g) - 30]);
   return () => {
     for (const id of ["sva-plumb", "sva-s1", "sva-dist"]) viewer.removeOverlay(id);
     viewer.removeLabel("SVA");
@@ -114,6 +117,9 @@ export function addCoronalCobbOverlays(viewer: AtlasViewer, range: [string, stri
   }, (g) => {
     const m = maxCoronalCobb(g, ...range);
     return `Cobb ${m.angle.toFixed(1)}° (${m.upper}–${m.lower})`;
+  }, undefined, (g) => {
+    const m = maxCoronalCobb(g, ...range);
+    return midpoint(g(`${m.upper}_sup_L`), g(`${m.lower}_inf_L`));
   });
   return () => {
     viewer.removeOverlay("cobb-upper");
@@ -126,7 +132,8 @@ export function addCoronalCobbOverlays(viewer: AtlasViewer, range: [string, stri
 export function addSagittalCobbOverlays(viewer: AtlasViewer, id: string, upper: string, lower: string, label: (g: PointLookup) => string, color = 0x73d13d): () => void {
   viewer.addOverlay(`${id}-u`, (g) => extend(g(`${upper}_post`), g(`${upper}_ant`), 30, 40), { color });
   viewer.addOverlay(`${id}-l`, (g) => extend(g(`${lower}_post`), g(`${lower}_ant`), 30, 40), { color });
-  viewer.addLabel(id, (g) => add(midpoint(g(`${upper}_ant`), g(`${lower}_ant`)), [0, 0, 70]), label);
+  const front = (g: PointLookup) => midpoint(g(`${upper}_ant`), g(`${lower}_ant`));
+  viewer.addLabel(id, (g) => add(front(g), [0, 0, 70]), label, undefined, front);
   return () => {
     viewer.removeOverlay(`${id}-u`);
     viewer.removeOverlay(`${id}-l`);
