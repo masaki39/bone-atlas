@@ -4,6 +4,7 @@ import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spon
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { ALL, both, CERVICAL, cervicalFusion, fusion, L, LUMBAR, m, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioView } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec } from "./scene";
+import { nerveRoots, ROOT_ASSUMPTION, ROOT_SCENARIOS, withRoots } from "./scenarios/roots";
 import { SCENARIO_TEXT_EN, type ScenarioText } from "./scenarios.en";
 
 /*
@@ -55,7 +56,7 @@ const ISTHMIC: SceneSpec = {
 };
 
 const LDH_L45: SceneSpec = {
-  soft: { degenerated: ["L4"], hernias: [{ joint: "L4", location: "paracentral", side: "L", size: 9 }] },
+  soft: { degenerated: ["L4"], hernias: [{ joint: "L4", location: "paracentral", side: "L", size: 9 }], roots: nerveRoots(["L4", "L5"], [{ root: "L5", by: "hernia", side: "L" }]) },
   pose: discHeight("L4", -0.2),
 };
 
@@ -79,7 +80,7 @@ const LSS: SceneSpec = {
 
 const CDH_C56: SceneSpec = {
   pose: discHeight("C5", -0.35),
-  soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "paracentral", side: "L", size: 6 }], cordCompression: { C5: 0.7, C6: 0.85 } },
+  soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "paracentral", side: "L", size: 8, migration: -1.5 }], roots: nerveRoots(["C5", "C6", "C7"], [{ root: "C6", by: "hernia", side: "L" }]), cordCompression: { C5: 0.7, C6: 0.85 } },
 };
 
 const CSM: SceneSpec = {
@@ -224,10 +225,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["L4", "L5", "sacrum"],
     view: "left",
     measures: [L.slip("L5"), ...m("PI", "SS")],
-    before: { cuts: [{ bone: "L5", kind: "parsDefect" }] },
-    after: ISTHMIC,
+    before: withRoots({ cuts: [{ bone: "L5", kind: "parsDefect" }] }, ["L4", "L5"]),
+    after: withRoots(ISTHMIC, ["L4", "L5"], [{ root: "L5", by: "foramen" }]),
     beforeLabel: "分離のみ",
     afterLabel: "すべり",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "lumbar-disc-herniation",
@@ -239,12 +241,13 @@ const DEFS: ScenarioDef[] = [
     points: ["L4/5、L5/S1 に多い", "傍正中型 → 下位の根、外側型 → 同高位の根", "多くは自然退縮する"],
     groups: LUMBAR,
     focus: ["L3", "L4", "L5"],
-    view: "left",
+    view: "posterior",
     measures: [L.discHeight("L4")],
-    before: { ghost: ["L4", "L5"] },
+    before: withRoots({ ghost: ["L4", "L5"] }, ["L4", "L5"]),
     after: { ...LDH_L45, ghost: ["L4", "L5"] },
     beforeLabel: "正常",
     afterLabel: "ヘルニア",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "lumbar-canal-stenosis",
@@ -258,10 +261,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["L2", "L3", "L4", "L5"],
     view: "left",
     measures: [L.discHeight("L3"), L.discHeight("L4")],
-    before: { soft: { flavum: LSS_NORMAL_FLAVUM }, ghost: ["L3", "L4", "L5"] },
-    after: { ...LSS, ghost: ["L3", "L4", "L5"] },
+    before: withRoots({ soft: { flavum: LSS_NORMAL_FLAVUM }, ghost: ["L3", "L4", "L5"] }, ["L4", "L5"]),
+    after: withRoots({ ...LSS, ghost: ["L3", "L4", "L5"] }, ["L4", "L5"], [{ root: "L4", by: "recess" }, { root: "L5", by: "recess" }]),
     beforeLabel: "正常",
     afterLabel: "狭窄",
+    assumptions: [ROOT_ASSUMPTION],
   },
 
   // ======================================================== 頸椎の疾患
@@ -277,10 +281,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["C3", "C4", "C5", "C6", "C7"],
     view: "left",
     measures: [L.discHeight("C5"), ...m("CL")],
-    before: { ghost: ["C5", "C6"] },
+    before: withRoots({ ghost: ["C5", "C6"] }, ["C5", "C6", "C7"]),
     after: { ...CDH_C56, ghost: ["C5", "C6"] },
     beforeLabel: "正常",
     afterLabel: "ヘルニア",
+    assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
   },
   {
     id: "cervical-myelopathy",
@@ -644,7 +649,7 @@ const DEFS: ScenarioDef[] = [
     before: LDH_L45,
     after: {
       pose: LDH_L45.pose,
-      soft: { degenerated: ["L4"] },
+      soft: { degenerated: ["L4"], roots: nerveRoots(["L4", "L5"]) },
       cuts: [
         { bone: "L4", kind: "laminotomy", side: "L", part: "inferior" },
         { bone: "L5", kind: "laminotomy", side: "L", part: "superior" },
@@ -653,6 +658,7 @@ const DEFS: ScenarioDef[] = [
     },
     beforeLabel: "ヘルニア",
     afterLabel: "摘出後",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "fess",
@@ -666,14 +672,15 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5"],
     view: "left",
     measures: [L.discHeight("L4")],
-    before: { soft: { degenerated: ["L4"], hernias: [{ joint: "L4", location: "foraminal", side: "L", size: 8 }] } },
+    before: { soft: { degenerated: ["L4"], hernias: [{ joint: "L4", location: "foraminal", side: "L", size: 10, migration: 4 }], roots: nerveRoots(["L4", "L5"], [{ root: "L4", by: "hernia", side: "L" }]) } },
     after: {
-      soft: { degenerated: ["L4"] },
+      soft: { degenerated: ["L4"], roots: nerveRoots(["L4", "L5"]) },
       implants: [{ kind: "tube", joint: "L4", approach: "transforaminal", side: "L", diameter: 8 }],
       arrows: [{ joint: "L4", approach: "transforaminal", side: "L" }],
     },
     beforeLabel: "外側ヘルニア",
     afterLabel: "摘出後",
+    assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 10 mm と頭側への移動 4 mm は図示のために決めた値"],
   },
   {
     id: "plif",
@@ -687,15 +694,17 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5", "sacrum"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
-    before: DEGEN_SPONDY,
+    before: withRoots(DEGEN_SPONDY, ["L4", "L5"], [{ root: "L5", by: "recess" }]),
     after: {
       pose: { joints: { L4: { flexion: -3, discHeight: 0.1 } } },
+      soft: { roots: nerveRoots(["L4", "L5"]) },
       cuts: [{ bone: "L4", kind: "laminectomy" }, ...both("L4", "facetectomy", "inferior")],
       implants: [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
     },
     beforeLabel: "変性すべり",
     afterLabel: "PLIF 後",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "tlif",
@@ -709,11 +718,11 @@ const DEFS: ScenarioDef[] = [
     focus: ["L3", "L4", "L5", "sacrum"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
-    before: DEGEN_SPONDY,
+    before: withRoots(DEGEN_SPONDY, ["L4", "L5"], [{ root: "L5", by: "recess" }]),
     after: {
       pose: { joints: { L4: { flexion: -4, discHeight: 0.1 } } },
       // 進入側 (左) の黄色靱帯だけを切除し、反対側は残す
-      soft: { flavum: DEGEN_SPONDY.soft!.flavum!.map((f) => ({ ...f, side: "R" as const })) },
+      soft: { flavum: DEGEN_SPONDY.soft!.flavum!.map((f) => ({ ...f, side: "R" as const })), roots: nerveRoots(["L4", "L5"]) },
       cuts: [
         { bone: "L4", kind: "facetectomy", side: "L", part: "inferior" },
         { bone: "L5", kind: "facetectomy", side: "L", part: "superior" },
@@ -723,6 +732,7 @@ const DEFS: ScenarioDef[] = [
     },
     beforeLabel: "変性すべり",
     afterLabel: "TLIF 後",
+    assumptions: [ROOT_ASSUMPTION],
   },
   {
     id: "llif",
@@ -985,6 +995,7 @@ const DEFS: ScenarioDef[] = [
     before: CDH_C56,
     after: {
       ghost: ["C5", "C6"],
+      soft: { roots: nerveRoots(["C5", "C6", "C7"]) },
       // 椎間を開いて高さ 5–7 mm のケージを入れる (この骨格の C5/6 椎間板は 4.2 mm と薄い)
       pose: { joints: { C5: { discHeight: 0.55, flexion: -3 } } },
       implants: [{ kind: "cage", joint: "C5", type: "ACDF" }, { kind: "plate", from: "C5", to: "C6" }],
@@ -992,6 +1003,7 @@ const DEFS: ScenarioDef[] = [
     },
     beforeLabel: "ヘルニア",
     afterLabel: "ACDF 後",
+    assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
   },
   {
     id: "acdf-2level",
@@ -1031,12 +1043,14 @@ const DEFS: ScenarioDef[] = [
     before: CDH_C56,
     after: {
       ghost: ["C5", "C6"],
+      soft: { roots: nerveRoots(["C5", "C6", "C7"]) },
       pose: { joints: { C5: { discHeight: 0.55 } } },
       implants: [{ kind: "cage", joint: "C5", type: "TDR" }],
       arrows: [{ joint: "C5", approach: "anterior" }],
     },
     beforeLabel: "ヘルニア",
     afterLabel: "人工椎間板",
+    assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 8 mm と尾側への移動 1.5 mm は、C6 の根に当たるように決めた値"],
   },
   {
     id: "accf",
@@ -1132,6 +1146,7 @@ const DEFS: ScenarioDef[] = [
     beforeLabel: "脊髄症",
     afterLabel: "除圧固定後",
   },
+  ...ROOT_SCENARIOS,
 ];
 
 function toScenario(d: ScenarioDef): Scenario {

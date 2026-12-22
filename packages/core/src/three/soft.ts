@@ -1,9 +1,11 @@
 import * as THREE from "three";
 import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, vertebraRange } from "../anatomy";
+import type { Locale } from "../i18n";
 import type { SoftTissueSpec } from "../scene";
 import type { Vec3 } from "../types";
 import { flavumColumns, flavumHalf, flavumLateralProfile } from "../flavum";
 import { anchorDir, anchorWorld, buildTube, MATERIALS, Strut, type Anchor, type SceneContext } from "./context";
+import { NerveRoots, type HerniaBody } from "./roots";
 
 const RING = 28;
 
@@ -41,6 +43,32 @@ export function duraWidth(level: string): number {
   return duraRadius(level) * (region === "cervical" ? 1.5 : 1);
 }
 
+/** ヘルニアの位置と大きさ。椎骨の座標系の向きで扁平な楕円体にする (下位椎のローカル座標)。 */
+export function herniaBody(ctx: Pick<SceneContext, "atlas" | "frame" | "local">, h: NonNullable<SoftTissueSpec["hernias"]>[number]): HerniaBody | null {
+  const info = discInfo(ctx.atlas, h.joint);
+  const lower = below(h.joint);
+  const f = lower ? ctx.frame(lower) : null;
+  if (!info || !lower || !f) return null;
+  const post = toLocal(f, ctx.local(`${endplateKey(lower)}_sup_post`));
+  const size = h.size ?? 8;
+  const s = h.side === "R" ? -1 : 1;
+  const outer = h.location === "foraminal" || h.location === "extraforaminal";
+  // 頸椎では根が硬膜管のすぐ横から出るので、傍正中の突出も外側 (鉤状突起の内側) に置く (推定)
+  const paracentral = regionOf(h.joint) === "cervical" ? 0.55 : 0.32;
+  const lOff = { central: 0, paracentral, foraminal: 0.78, extraforaminal: 1.08 }[h.location] * f.halfWidth * s;
+  const u = post[1] + info.posteriorHeight / 2 + (h.migration ?? 0);
+  const a = post[2] - size * 0.25 + (outer ? 3 : 0);
+  const mul = (v: Vec3, k: number): Vec3 => [v[0] * k, v[1] * k, v[2] * k];
+  return {
+    bone: lower,
+    // 正中は左右どちらの根にも当たりうる
+    side: h.location === "central" ? undefined : h.side ?? "L",
+    center: fromLocal(f, [lOff, u, a]),
+    axes: [mul(f.left, size * 0.6), mul(f.up, size * 0.55), mul(f.ant, size * 0.4)],
+    push: outer ? "radial" : "back",
+  };
+}
+
 /** 黄色靱帯の、上下の椎弓のあいだの行数 */
 const FLAVUM_SPAN = 6;
 
@@ -53,7 +81,9 @@ export class SoftTissue {
   private readonly spec: SoftTissueSpec;
   private readonly materials: THREE.Material[] = [];
 
-  constructor(ctx: SceneContext, spec: SoftTissueSpec, boneMaterial: THREE.Material) {
+  private readonly roots: NerveRoots | null = null;
+
+  constructor(ctx: SceneContext, spec: SoftTissueSpec, boneMaterial: THREE.Material, locale: Locale = "en") {
     this.spec = spec;
     this.group.name = "soft-tissue";
     if (spec.discs !== false) this.buildDiscs(ctx, boneMaterial);
@@ -62,6 +92,11 @@ export class SoftTissue {
     if (spec.opll) this.buildOpll(ctx, spec.opll);
     for (const f of spec.flavum ?? []) this.buildFlavum(ctx, f, boneMaterial);
     if (spec.dish) this.buildDish(ctx, spec.dish);
+    if (spec.roots?.length) {
+      const bodies = (spec.hernias ?? []).map((h) => herniaBody(ctx, h)).filter((h) => h !== null);
+      this.roots = new NerveRoots(ctx, spec.roots, bodies, duraWidth, locale);
+      this.group.add(this.roots.group);
+    }
     this.update(ctx);
   }
 
@@ -216,27 +251,15 @@ export class SoftTissue {
   // ------------------------------------------------------------ ヘルニア
 
   private buildHernia(ctx: SceneContext, h: NonNullable<SoftTissueSpec["hernias"]>[number]): void {
-    const info = discInfo(ctx.atlas, h.joint);
-    const lower = below(h.joint);
-    if (!info || !lower) return;
-    const f = ctx.frame(lower);
-    if (!f) return;
-    const lk = endplateKey(lower);
-    const post = toLocal(f, ctx.local(`${lk}_sup_post`));
-    const size = h.size ?? 8;
-    const s = h.side === "R" ? -1 : 1;
-    const lOff = { central: 0, paracentral: 0.32, foraminal: 0.78, extraforaminal: 1.08 }[h.location] * f.halfWidth * s;
-    const u = post[1] + info.posteriorHeight / 2 + (h.migration ?? 0);
-    const a = post[2] - size * 0.25 + (h.location === "foraminal" || h.location === "extraforaminal" ? 3 : 0);
-    const p = fromLocal(f, [lOff, u, a]);
+    const body = herniaBody(ctx, h);
+    if (!body) return;
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.mat(MATERIALS.hernia()));
     mesh.name = `hernia-${h.joint}`;
-    // 椎骨の座標系の向きで扁平な楕円体にする
-    const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(...f.left).multiplyScalar(size * 0.6), new THREE.Vector3(...f.up).multiplyScalar(size * 0.55), new THREE.Vector3(...f.ant).multiplyScalar(size * 0.4));
-    basis.setPosition(...p);
+    const [l, u, a] = body.axes.map((v) => new THREE.Vector3(...v));
+    const basis = new THREE.Matrix4().makeBasis(l, u, a).setPosition(...body.center);
     mesh.matrixAutoUpdate = false;
     mesh.matrix.copy(basis);
-    ctx.segmentFor(lower, p).add(mesh);
+    ctx.segmentFor(body.bone, body.center).add(mesh);
     this.extra.push(mesh);
   }
 
@@ -391,19 +414,21 @@ export class SoftTissue {
     }
   }
 
-  /** 水平断で切り口に面を張るもの (脊髄)。 */
+  /** 水平断で切り口に面を張るもの (脊髄・神経根)。 */
   get sectionMeshes(): THREE.Mesh[] {
-    return this.cord?.cord ? [this.cord.cord] : [];
+    return [...(this.cord?.cord ? [this.cord.cord] : []), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {
     this.updateDiscs(ctx);
     this.updateCord(ctx);
     this.updateFlavum(ctx);
+    this.roots?.update(ctx);
     for (const s of this.struts) s.update(ctx);
   }
 
   dispose(): void {
+    this.roots?.dispose();
     this.group.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose();
     });
