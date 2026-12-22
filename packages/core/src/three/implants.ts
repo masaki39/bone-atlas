@@ -502,6 +502,8 @@ export class Implants {
       case "kneeFixatorBars":
       case "poplitealArtery":
       case "carpalTendons":
+      case "ulnarNerve":
+      case "osborne":
       case "medianNerve":
       case "flexorRetinaculum":
       case "fingerFlexor":
@@ -782,6 +784,10 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
+      case "ulnarNerve":
+        return this.addUlnarNerve(ctx, spec.side, !!spec.swollen, !!spec.moved);
+      case "osborne":
+        return this.addSheetLigament(ctx, "osborne", ["humerus", "ulna"], spec.side, spec.torn ? [0.3, 0.8] : null, [0.1, 1.1], undefined, true);
       case "medianNerve":
         return this.addMedianNerve(ctx, spec.side, !!spec.swollen);
       case "flexorRetinaculum":
@@ -1295,11 +1301,11 @@ export class Implants {
   }
 
   /** 上縁と下縁の線の間に張った薄い膜の靱帯。torn は断裂の両端 (長さの割合) で、2 つの断端に分かれる (切れる場所と厚さは推定)。inner・outer: 骨の面に沿う線から、膜の内と外の面までの距離 (mm) */
-  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [inner, outer] = [0.5, 2.1], out?: THREE.Vector3): void {
+  private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [inner, outer] = [0.5, 2.1], out?: THREE.Vector3, /** 手術で切ったまっすぐな端 */ clean = false): void {
     const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${key}_${k}`, side));
     if (upper.length < 2 || upper.length !== lower.length) return;
     const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
-    const ragged = [0, 0.5, -0.3, 0.7, 0.1, 0.8, -0.2, 0.4, 0];
+    const ragged = [0, 0.5, -0.3, 0.7, 0.1, 0.8, -0.2, 0.4, 0].map((r) => (clean ? 0 : r));
     const n = 24;
     /** 長さの t0〜t1 の部分。jag は端をぎざぎざにする量 */
     const band = (bone: string, t0: number, t1: number, jag: [number, number]) => {
@@ -1668,6 +1674,22 @@ export class Implants {
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 3]), material));
     for (const key of ["thumb", "web23", "web34", "motor"]) g.add(new THREE.Mesh(bellyTube(this.bellyPath(ctx, `median_${key}`, 4, side), across, [1, 1]), material));
     this.attach(ctx, `capitate_${side}`, ctx.local(`carpal_tunnel_${side}`), g);
+  }
+
+  /** 肘の尺骨神経。pressed: Osborne 靱帯の下でつぶれ、手前がふくらむ (断面積 約 7 → 15 mm2。PMC10382899。形は推定)、moved: 内側上顆の前へ移した通り道 */
+  private addUlnarNerve(ctx: SceneContext, side: Side, pressed: boolean, moved: boolean): void {
+    const q = this.bellyPath(ctx, moved ? "ulnar_nerve_front" : "ulnar_nerve", 11, side);
+    if (!q.length) return;
+    if (pressed) {
+      const size: [number, number, number][] = [[2, 1.8, 1.5], [3, 2.5, 1.95], [4, 1.35, 0.95], [5, 1.15, 0.8], [6, 1.6, 1.25]];
+      for (const [i, w, h] of size) [q[i].w, q[i].h] = [w, h];
+    }
+    const g = new THREE.Group();
+    g.name = `ulnar-nerve-${side}`;
+    // つぶれる向き: 靱帯に沿って平たくなるので、幅は内側上顆と肘頭を結ぶ向き
+    const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
+    g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
+    this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
   }
 
   /** 屈筋支帯 (横手根靱帯)。cut: 尺側で縦に切り開いた状態 (切る位置と開く幅は推定) */

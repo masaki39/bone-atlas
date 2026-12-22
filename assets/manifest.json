@@ -8978,6 +8978,550 @@
       "method": "auto"
     },
     {
+      "id": "ulnar_nerve1_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, point 1",
+      "name_ja": "尺骨神経 1",
+      "position": [
+        -197.69,
+        343.21,
+        -24.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve2_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, point 2",
+      "name_ja": "尺骨神経 2",
+      "position": [
+        -195.76,
+        313.17,
+        -24.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve3_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, point 3",
+      "name_ja": "尺骨神経 3",
+      "position": [
+        -192.76,
+        283.17,
+        -26.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve4_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, point 4",
+      "name_ja": "尺骨神経 4",
+      "position": [
+        -190.76,
+        259.17,
+        -26.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve5_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, point 5",
+      "name_ja": "尺骨神経 5",
+      "position": [
+        -190.26,
+        243.17,
+        -24.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve6_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, point 6",
+      "name_ja": "尺骨神経 6",
+      "position": [
+        -191.76,
+        234.17,
+        -24.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve7_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, point 7",
+      "name_ja": "尺骨神経 7",
+      "position": [
+        -193.26,
+        224.17,
+        -21.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve8_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, point 8",
+      "name_ja": "尺骨神経 8",
+      "position": [
+        -193.76,
+        211.17,
+        -16.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve9_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, point 9",
+      "name_ja": "尺骨神経 9",
+      "position": [
+        -196.76,
+        195.17,
+        -13.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve10_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, point 10",
+      "name_ja": "尺骨神経 10",
+      "position": [
+        -200.76,
+        171.17,
+        -10.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve11_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, point 11",
+      "name_ja": "尺骨神経 11",
+      "position": [
+        -202.76,
+        139.17,
+        -8.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front1_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, moved to the front, point 1",
+      "name_ja": "尺骨神経 (前へ移したあと) 1",
+      "position": [
+        -197.69,
+        343.21,
+        -24.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front2_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, moved to the front, point 2",
+      "name_ja": "尺骨神経 (前へ移したあと) 2",
+      "position": [
+        -193.71,
+        313.17,
+        -22.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front3_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, moved to the front, point 3",
+      "name_ja": "尺骨神経 (前へ移したあと) 3",
+      "position": [
+        -187.76,
+        283.17,
+        -16.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front4_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, moved to the front, point 4",
+      "name_ja": "尺骨神経 (前へ移したあと) 4",
+      "position": [
+        -183.76,
+        261.17,
+        -6.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front5_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, moved to the front, point 5",
+      "name_ja": "尺骨神経 (前へ移したあと) 5",
+      "position": [
+        -185.76,
+        243.17,
+        0.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front6_R",
+      "bone": "humerus_R",
+      "name_en": "Ulnar nerve, moved to the front, point 6",
+      "name_ja": "尺骨神経 (前へ移したあと) 6",
+      "position": [
+        -188.76,
+        231.17,
+        1.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front7_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, moved to the front, point 7",
+      "name_ja": "尺骨神経 (前へ移したあと) 7",
+      "position": [
+        -190.76,
+        220.17,
+        0.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front8_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, moved to the front, point 8",
+      "name_ja": "尺骨神経 (前へ移したあと) 8",
+      "position": [
+        -192.76,
+        208.17,
+        -2.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front9_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, moved to the front, point 9",
+      "name_ja": "尺骨神経 (前へ移したあと) 9",
+      "position": [
+        -195.76,
+        193.17,
+        -6.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front10_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, moved to the front, point 10",
+      "name_ja": "尺骨神経 (前へ移したあと) 10",
+      "position": [
+        -200.76,
+        171.17,
+        -9.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front11_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar nerve, moved to the front, point 11",
+      "name_ja": "尺骨神経 (前へ移したあと) 11",
+      "position": [
+        -202.76,
+        139.17,
+        -8.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "osborne_upper1_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 1",
+      "name_ja": "Osborne 靱帯の近位の縁 1",
+      "position": [
+        -183.0,
+        239.96,
+        -16.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper2_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 2",
+      "name_ja": "Osborne 靱帯の近位の縁 2",
+      "position": [
+        -184.75,
+        239.42,
+        -19.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper3_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 3",
+      "name_ja": "Osborne 靱帯の近位の縁 3",
+      "position": [
+        -186.49,
+        238.88,
+        -22.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper4_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 4",
+      "name_ja": "Osborne 靱帯の近位の縁 4",
+      "position": [
+        -188.24,
+        238.34,
+        -26.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper5_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 5",
+      "name_ja": "Osborne 靱帯の近位の縁 5",
+      "position": [
+        -191.18,
+        237.76,
+        -27.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper6_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 6",
+      "name_ja": "Osborne 靱帯の近位の縁 6",
+      "position": [
+        -194.82,
+        237.24,
+        -27.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper7_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, proximal edge 7",
+      "name_ja": "Osborne 靱帯の近位の縁 7",
+      "position": [
+        -198.46,
+        236.72,
+        -27.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper8_R",
+      "bone": "ulna_R",
+      "name_en": "Osborne ligament, proximal edge 8",
+      "name_ja": "Osborne 靱帯の近位の縁 8",
+      "position": [
+        -202.09,
+        236.19,
+        -27.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower1_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 1",
+      "name_ja": "Osborne 靱帯の遠位の縁 1",
+      "position": [
+        -182.74,
+        231.8,
+        -15.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower2_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 2",
+      "name_ja": "Osborne 靱帯の遠位の縁 2",
+      "position": [
+        -184.81,
+        230.43,
+        -17.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower3_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 3",
+      "name_ja": "Osborne 靱帯の遠位の縁 3",
+      "position": [
+        -186.87,
+        229.06,
+        -19.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower4_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 4",
+      "name_ja": "Osborne 靱帯の遠位の縁 4",
+      "position": [
+        -188.93,
+        227.69,
+        -22.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower5_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 5",
+      "name_ja": "Osborne 靱帯の遠位の縁 5",
+      "position": [
+        -191.03,
+        226.32,
+        -24.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower6_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 6",
+      "name_ja": "Osborne 靱帯の遠位の縁 6",
+      "position": [
+        -193.8,
+        224.89,
+        -25.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower7_R",
+      "bone": "humerus_R",
+      "name_en": "Osborne ligament, distal edge 7",
+      "name_ja": "Osborne 靱帯の遠位の縁 7",
+      "position": [
+        -196.62,
+        223.47,
+        -27.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower8_R",
+      "bone": "ulna_R",
+      "name_en": "Osborne ligament, distal edge 8",
+      "name_ja": "Osborne 靱帯の遠位の縁 8",
+      "position": [
+        -199.45,
+        222.04,
+        -28.48
+      ],
+      "method": "auto"
+    },
+    {
       "id": "biceps1_R",
       "bone": "humerus_R",
       "name_en": "Biceps brachii, point 1",
@@ -23521,6 +24065,550 @@
         187.12,
         251.19,
         -14.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_nerve1_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, point 1",
+      "name_ja": "尺骨神経 1",
+      "position": [
+        197.52,
+        341.24,
+        -24.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve2_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, point 2",
+      "name_ja": "尺骨神経 2",
+      "position": [
+        195.51,
+        311.19,
+        -24.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve3_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, point 3",
+      "name_ja": "尺骨神経 3",
+      "position": [
+        192.51,
+        281.19,
+        -26.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve4_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, point 4",
+      "name_ja": "尺骨神経 4",
+      "position": [
+        190.51,
+        257.19,
+        -26.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve5_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, point 5",
+      "name_ja": "尺骨神経 5",
+      "position": [
+        190.01,
+        241.19,
+        -24.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve6_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, point 6",
+      "name_ja": "尺骨神経 6",
+      "position": [
+        191.51,
+        232.19,
+        -24.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve7_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, point 7",
+      "name_ja": "尺骨神経 7",
+      "position": [
+        193.01,
+        222.19,
+        -21.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve8_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, point 8",
+      "name_ja": "尺骨神経 8",
+      "position": [
+        193.51,
+        209.19,
+        -16.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve9_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, point 9",
+      "name_ja": "尺骨神経 9",
+      "position": [
+        196.51,
+        193.19,
+        -13.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve10_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, point 10",
+      "name_ja": "尺骨神経 10",
+      "position": [
+        200.51,
+        169.19,
+        -10.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve11_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, point 11",
+      "name_ja": "尺骨神経 11",
+      "position": [
+        202.51,
+        137.19,
+        -8.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front1_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, moved to the front, point 1",
+      "name_ja": "尺骨神経 (前へ移したあと) 1",
+      "position": [
+        197.52,
+        341.24,
+        -24.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front2_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, moved to the front, point 2",
+      "name_ja": "尺骨神経 (前へ移したあと) 2",
+      "position": [
+        193.42,
+        311.19,
+        -22.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front3_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, moved to the front, point 3",
+      "name_ja": "尺骨神経 (前へ移したあと) 3",
+      "position": [
+        187.51,
+        281.19,
+        -16.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front4_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, moved to the front, point 4",
+      "name_ja": "尺骨神経 (前へ移したあと) 4",
+      "position": [
+        183.51,
+        259.19,
+        -6.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front5_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, moved to the front, point 5",
+      "name_ja": "尺骨神経 (前へ移したあと) 5",
+      "position": [
+        185.51,
+        241.19,
+        0.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front6_L",
+      "bone": "humerus_L",
+      "name_en": "Ulnar nerve, moved to the front, point 6",
+      "name_ja": "尺骨神経 (前へ移したあと) 6",
+      "position": [
+        188.51,
+        229.19,
+        1.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front7_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, moved to the front, point 7",
+      "name_ja": "尺骨神経 (前へ移したあと) 7",
+      "position": [
+        190.51,
+        218.19,
+        0.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front8_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, moved to the front, point 8",
+      "name_ja": "尺骨神経 (前へ移したあと) 8",
+      "position": [
+        192.51,
+        206.19,
+        -2.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front9_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, moved to the front, point 9",
+      "name_ja": "尺骨神経 (前へ移したあと) 9",
+      "position": [
+        195.51,
+        191.19,
+        -6.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front10_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, moved to the front, point 10",
+      "name_ja": "尺骨神経 (前へ移したあと) 10",
+      "position": [
+        200.51,
+        169.19,
+        -9.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "ulnar_nerve_front11_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar nerve, moved to the front, point 11",
+      "name_ja": "尺骨神経 (前へ移したあと) 11",
+      "position": [
+        202.51,
+        137.19,
+        -8.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.65,
+        "h": 1.35
+      }
+    },
+    {
+      "id": "osborne_upper1_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 1",
+      "name_ja": "Osborne 靱帯の近位の縁 1",
+      "position": [
+        182.1,
+        238.17,
+        -16.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper2_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 2",
+      "name_ja": "Osborne 靱帯の近位の縁 2",
+      "position": [
+        183.93,
+        237.72,
+        -19.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper3_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 3",
+      "name_ja": "Osborne 靱帯の近位の縁 3",
+      "position": [
+        185.76,
+        237.28,
+        -22.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper4_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 4",
+      "name_ja": "Osborne 靱帯の近位の縁 4",
+      "position": [
+        187.6,
+        236.83,
+        -25.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper5_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 5",
+      "name_ja": "Osborne 靱帯の近位の縁 5",
+      "position": [
+        190.36,
+        236.35,
+        -27.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper6_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 6",
+      "name_ja": "Osborne 靱帯の近位の縁 6",
+      "position": [
+        193.96,
+        235.91,
+        -27.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper7_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, proximal edge 7",
+      "name_ja": "Osborne 靱帯の近位の縁 7",
+      "position": [
+        197.57,
+        235.46,
+        -27.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_upper8_L",
+      "bone": "ulna_L",
+      "name_en": "Osborne ligament, proximal edge 8",
+      "name_ja": "Osborne 靱帯の近位の縁 8",
+      "position": [
+        201.18,
+        235.01,
+        -27.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower1_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 1",
+      "name_ja": "Osborne 靱帯の遠位の縁 1",
+      "position": [
+        182.6,
+        230.53,
+        -14.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower2_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 2",
+      "name_ja": "Osborne 靱帯の遠位の縁 2",
+      "position": [
+        184.62,
+        229.1,
+        -17.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower3_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 3",
+      "name_ja": "Osborne 靱帯の遠位の縁 3",
+      "position": [
+        186.64,
+        227.67,
+        -19.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower4_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 4",
+      "name_ja": "Osborne 靱帯の遠位の縁 4",
+      "position": [
+        188.66,
+        226.23,
+        -22.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower5_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 5",
+      "name_ja": "Osborne 靱帯の遠位の縁 5",
+      "position": [
+        190.77,
+        224.79,
+        -24.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower6_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 6",
+      "name_ja": "Osborne 靱帯の遠位の縁 6",
+      "position": [
+        193.72,
+        223.29,
+        -25.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower7_L",
+      "bone": "humerus_L",
+      "name_en": "Osborne ligament, distal edge 7",
+      "name_ja": "Osborne 靱帯の遠位の縁 7",
+      "position": [
+        196.72,
+        221.78,
+        -27.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "osborne_lower8_L",
+      "bone": "ulna_L",
+      "name_en": "Osborne ligament, distal edge 8",
+      "name_ja": "Osborne 靱帯の遠位の縁 8",
+      "position": [
+        199.73,
+        220.28,
+        -28.18
       ],
       "method": "auto"
     },
