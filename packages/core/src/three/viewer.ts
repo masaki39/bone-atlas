@@ -1125,7 +1125,7 @@ export class AtlasViewer {
     const solid = this.soft?.solidSectionMeshes ?? [];
     const under = this.soft?.underSectionMeshes ?? [];
     this.sectionCaps.update(
-      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...solid, ...under, ...(this.implants?.sectionMeshes ?? [])],
+      [...bones, ...(this.spacers as THREE.Mesh[]), ...(this.soft?.sectionMeshes ?? []), ...solid, ...under, ...(this.structures?.sectionMeshes ?? []), ...(this.implants?.sectionMeshes ?? [])],
       new Set(solid),
       new Set(under),
     );

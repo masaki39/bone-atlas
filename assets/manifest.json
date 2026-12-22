@@ -1252,6 +1252,26 @@
       "fma": "FMA10951",
       "file": "models/veins.glb",
       "vertices": 2183
+    },
+    {
+      "id": "vertebral_artery_R",
+      "name_en": "Right vertebral artery",
+      "name_ja": "椎骨動脈(右)",
+      "kind": "artery",
+      "side": "R",
+      "fma": "FMA3958",
+      "file": "models/vertebral_artery_R.glb",
+      "vertices": 489
+    },
+    {
+      "id": "vertebral_artery_L",
+      "name_en": "Left vertebral artery",
+      "name_ja": "椎骨動脈(左)",
+      "kind": "artery",
+      "side": "L",
+      "fma": "FMA4066",
+      "file": "models/vertebral_artery_L.glb",
+      "vertices": 489
     }
   ],
   "landmarks": [

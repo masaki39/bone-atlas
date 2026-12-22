@@ -164,4 +164,7 @@ STRUCTURES: list[Structure] = [
     Structure("arteries", ("FJ1932", "FJ3464", "FJ3565", "FJ3466", "FJ3567", "FJ3468", "FJ3569"), "FMA3789", "Abdominal aorta and iliac arteries", "腹部大動脈・腸骨動脈", "artery"),
     # 下大静脈 (腎静脈より下)、左右の総腸骨・外腸骨静脈
     Structure("veins", ("FJ3659", "FJ3465", "FJ3566", "FJ3484", "FJ3568"), "FMA10951", "Inferior vena cava and iliac veins", "下大静脈・腸骨静脈", "vein"),
+    # 椎骨動脈の本幹 (C7 の下から C1 まで)
+    Structure("vertebral_artery_R", ("FJ1725",), "FMA3958", "Right vertebral artery", "椎骨動脈(右)", "artery", "R"),
+    Structure("vertebral_artery_L", ("FJ1725M",), "FMA4066", "Left vertebral artery", "椎骨動脈(左)", "artery", "L"),
 ]
