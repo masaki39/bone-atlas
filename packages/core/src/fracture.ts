@@ -965,6 +965,18 @@ export function supracondylarFracture(side: Side, m: { back?: number; medial?: n
   ];
 }
 
+/** 上腕骨外側顆骨折の面: 外側の骨幹端から斜め下へ進み、滑車の溝で関節に出る (Milch II 型。推定)。これより外側が骨片 */
+const LATERAL_CONDYLE: CutPlane = { n: [0.79, -0.61, 0], k: 9 };
+
+/** 小児の上腕骨外側顆骨折。out・down・front: 骨片の外・下・前へのずれ (mm)、turn: 伸筋に引かれて骨折面が上を向く回転 (度)。 */
+export function lateralCondyleFracture(side: Side, m: { out?: number; down?: number; front?: number; turn?: number } = {}): FractureSpec {
+  return {
+    bone: `humerus_${side}`,
+    frame: `elbow_${side}`,
+    fragments: [{ planes: [LATERAL_CONDYLE], pivot: [24, 6, 6], rotate: [0, 0, -(m.turn ?? 0)], shift: [m.out ?? 0, -(m.down ?? 0), m.front ?? 0] }, { planes: [] }],
+  };
+}
+
 // ------------------------------------------------------------ 骨盤輪
 
 /** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */

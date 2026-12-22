@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lateral-condyle-fracture` and `lateral-condyle-pinning`: the second most common elbow fracture in children (`lateralCondyleFracture`, `lateralCondylePin`).
 - `supracondylar-fracture` and `supracondylar-pinning`: the most common elbow fracture in children, with the anterior humeral line (`humeralLineL`) and three wires from the outer side (`supracondylarPin`).
 - `leg-compartment-syndrome` and `leg-fasciotomy`: a cross-section of the leg with its four compartments, fascia, skin, nerves and arteries (`legSection`, joint ligament `legCompartments`).
 - The carpal tunnel cross-section is shown with the palm up.

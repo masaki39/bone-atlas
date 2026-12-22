@@ -319,6 +319,7 @@ export type ImplantSpec =
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
+  | { kind: "lateralCondylePin"; side: Side; index: 1 | 2 } // 上腕骨外側顆骨折を外側から留める鋼線。1: 斜め上へ、2: 滑車へ
   | { kind: "phalanxWire"; side: Side; index: 1 | 2 } // 示指の基節骨骨折を留める交差鋼線。1: 橈側から、2: 尺側から
   | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線
   | { kind: "flexorCoreSuture" | "flexorEdgeSuture"; side: Side } // 示指の屈筋腱の縫合: 腱の芯を通る糸 / 縁をぐるりと縫う糸
