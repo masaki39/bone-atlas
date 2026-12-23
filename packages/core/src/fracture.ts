@@ -331,6 +331,24 @@ export function distalFemurFracture(side: Side, m: { extension?: number; shorten
   ];
 }
 
+/** 小児の大腿骨遠位の成長軟骨 (下腿の座標系での近位の面の高さと、厚さ。推定)。実際の面は波打つが、平らに描く */
+export const DISTAL_FEMORAL_PHYSIS = { level: 53, thickness: 2 };
+
+/**
+ * 小児の大腿骨遠位骨端線損傷 (Salter-Harris II 型)。成長軟骨の近位の面で離れ、外側に三角形の骨幹端の骨片が付く。下腿と足は骨端と一緒に動く。
+ * valgus: 外反 (度。内側が開く)、lateral: 外側へのずれ (mm)。骨片の形は推定
+ */
+export function distalFemoralPhysealFracture(side: Side, m: { valgus?: number; lateral?: number } = {}): FractureSpec[] {
+  const { level } = DISTAL_FEMORAL_PHYSIS;
+  const frame = `tibia_${side}`;
+  const distal: FragmentSpec = { planes: [], pivot: [26, level, 5], rotate: [0, 0, m.valgus ?? 0], shift: [m.lateral ?? 0, 0, 0] };
+  const shaft: CutPlane[] = [{ n: [0, 1, 0], k: level }, { n: [-0.853, 0.521, 0], k: 0.521 * level - 0.853 * 6 }];
+  return [
+    { bone: `femur_${side}`, frame, fragments: [{ planes: shaft }, distal] },
+    ...["tibia", "fibula", "patella", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [distal] })),
+  ];
+}
+
 /** 骨頭壊死の範囲 (骨頭の中心を原点とする寛骨の座標): 荷重のかかる上・前・外側の、下へ細くなるくさび形 (推定)。大転子は含めない */
 const NECROSIS = [[0.5, 0.82, 0.28], [-0.5, 0.82, 0.28]].map((n) => ({ n: n as Local, k: 5 }));
 const ON_HEAD: CutPlane = { n: [-1, 0, 0], k: -21 };
@@ -475,9 +493,10 @@ export function triplaneFracture(side: Side, amount = 0): FractureSpec[] {
  * center: 骨の面からはみ出させるときに広げる中心 (外側, 前)。移行期の脛骨は、最後まで開いている外側だけを描く (範囲は推定)
  */
 export const GROWTH_PLATES = {
-  radius: { bone: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
-  tillaux: { bone: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [TILLAUX, [{ n: [1, 0, 0], k: 4 }, flip(TILLAUX[1])]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
-  triplane: { bone: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [[TRIPLANE]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
+  femur: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
+  radius: { bone: "radius", frame: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
+  tillaux: { bone: "tibia", frame: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [TILLAUX, [{ n: [1, 0, 0], k: 4 }, flip(TILLAUX[1])]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
+  triplane: { bone: "tibia", frame: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [[TRIPLANE]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
 };
 
 /**

@@ -819,6 +819,8 @@ export class Implants {
         return this.addHeadlessScrew(ctx, `${spec.at === "capitolunate" ? "capitate" : "triquetrum"}_${spec.side}`, `four_corner_${spec.at}`, spec.side, 3);
       case "fourCornerGraft":
         return this.addFourCornerGraft(ctx, spec.side);
+      case "metaphysealScrew":
+        return this.addLagScrew(ctx, `femoral_metaphyseal_screw${spec.index}_${spec.side}`, `femoral_metaphyseal_screw${spec.index}_tip_${spec.side}`, 6.5, `metaphyseal-screw-${spec.index}-${spec.side}`);
       case "epiphysealScrew":
         return this.addLagScrew(ctx, `epiphyseal_screw_${spec.side}`, `epiphyseal_screw_tip_${spec.side}`, 4, `epiphyseal-screw-${spec.side}`);
       case "radiusPhysisPin":
@@ -1616,9 +1618,9 @@ export class Implants {
 
   /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */
   private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES): void {
-    const { bone: name, level, thickness, cells, center } = GROWTH_PLATES[at];
+    const { bone: name, frame, level, thickness, cells, center } = GROWTH_PLATES[at];
     const bone = `${name}_${side}`;
-    const f = limbAxes(ctx.atlas, bone);
+    const f = limbAxes(ctx.atlas, `${frame}_${side}`);
     const g = ctx.geometry?.(bone);
     if (!f || !g) return;
     const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Float32Array.from(g.positions), 3)).setIndex([...Array.from(g.index)]);
