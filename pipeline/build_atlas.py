@@ -42,6 +42,7 @@ import peroneal  # noqa: E402
 import plantar_fascia  # noqa: E402
 import morton  # noqa: E402
 import subtalar  # noqa: E402
+import triple  # noqa: E402
 import tarsal_coalition  # noqa: E402
 import first_compartment  # noqa: E402
 import hallux_rigidus  # noqa: E402
@@ -365,6 +366,7 @@ def main() -> None:
         navicular.add_navicular(lm, meshes, s)
         navicular.add_accessory_navicular(lm, meshes, s)
         subtalar.add_subtalar(lm, meshes, s)
+        triple.add_triple(lm, meshes, s)
         hallux_rigidus.add_hallux_rigidus(lm, meshes[f"metatarsal1_{s}"], meshes[f"toe1_{s}"], s)
         hammertoe.add_hammertoe(lm, meshes[f"toe2_{s}"], s)
         charcot.add_charcot(lm, meshes, s)
