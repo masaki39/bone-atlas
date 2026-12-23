@@ -638,6 +638,10 @@
 | 骨棘の再発 | X 線で再び出ても機能の点数は良いまま | 一致 (全文での引用。再発しなかったという報告もある) | [PMC6053762](https://pmc.ncbi.nlm.nih.gov/articles/PMC6053762) |
 | 三角骨の頻度 | まとめた報告で 10.3%、CT で 32.5% という報告もある | 一致 (全文での引用) | [PMC11817386](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817386) |
 | 三角骨の切除の成績 | 26 人 (多くはバレエダンサー) のうち 25 人が競技に復帰、神経の合併症なし | 一致 (全文) | [PMC13558935](https://pmc.ncbi.nlm.nih.gov/articles/PMC13558935) |
+| 大結節骨折の割合 | 上腕骨近位の骨折の 1〜14% (別の報告は 20%)。前方脱臼を伴うもの 5〜57% | 一致 (全文) | [PMC12295549](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295549)、[PMC12058725](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058725) |
+| 大結節骨折の手術の目安 | 5 mm 以上。上・後上方へのずれは 3 mm、腕を上げて使う選手は 2 mm | 一致 (全文) | [PMC12295549](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295549) |
+| 大結節骨折の保存治療 | 肩峰下インピンジメントが最大 48% | 一致 (全文) | [PMC12295549](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295549) |
+| 大結節の 2 mm の上方転位 | 腕を上げる力が増え、肩峰の下でぶつかる | 一致 (全文での引用) | [PMC11411342](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411342) |
 
 ## 作者が確認した推定値
 

@@ -424,6 +424,7 @@ export type ImplantSpec =
   | { kind: "bicepsTunnel" | "bicepsButton"; side: Side } // 上腕二頭筋遠位腱の縫着: 橈骨粗面の孔と、反対側の皮質に掛けたボタン・糸
   | { kind: "epicondyleScrew"; side: Side } // 上腕骨内側上顆の骨折を留めるスクリュー
   | { kind: "uclTunnels" | "uclGraft"; side: Side } // 肘の内側側副靱帯の再建 (ドッキング法): 尺骨と上腕骨の骨孔と、通した移植腱・糸
+  | { kind: "tuberosityAnchors" | "tuberositySutures"; side: Side } // 大結節骨折を挟んで打つアンカー (骨片の内側と下) と、骨片を押さえる糸
   | { kind: "cuffAnchors" | "cuffSutures"; side: Side } // 腱板修復術のアンカー (内側列と外側列) と、腱を押さえる糸
   | { kind: "jonesScrew"; side: Side } // 第5中足骨基部骨折の髄内スクリュー
   | { kind: "varusOsteotomyPlate"; side: Side } // 大腿骨近位の内反骨切りのプレートとスクリュー
