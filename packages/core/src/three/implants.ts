@@ -505,6 +505,7 @@ export class Implants {
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
+    ganglion: new THREE.MeshStandardMaterial({ color: 0x8fc7d8, roughness: 0.25, transparent: true, opacity: 0.72 }),
     stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
@@ -1202,6 +1203,8 @@ export class Implants {
         return this.addFemoralShaftCallus(ctx, spec.side, !!spec.torn);
       case "stemMembrane":
         return this.addStemMembrane(ctx, spec.side);
+      case "wristGanglion":
+        return this.addWristGanglion(ctx, spec.side, !!spec.torn);
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn);
       case "gluteusMedius":
@@ -4943,6 +4946,34 @@ export class Implants {
     g.name = `hip-stem-${side}`;
     g.userData.axis = f.axis.clone();
     this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, f.at, g);
+  }
+
+  /** 手関節背側のガングリオン。舟状月状骨靱帯の背側から茎が出て、皮下で袋になる (大きさと形は推定)。stalkOnly: 袋だけを取った状態 */
+  private addWristGanglion(ctx: SceneContext, side: Side, stalkOnly: boolean): void {
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const g = new THREE.Group();
+    g.name = `wrist-ganglion-${side}`;
+    const path = [at(-17.2, -52.5, 0), at(-17.4, -52.8, -3), at(-16.4, -54, -5.5), at(-15.5, -55, -8)];
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path), 24, 2, 14), this.materials.ganglion));
+    if (stalkOnly) {
+      const end = new THREE.Mesh(new THREE.SphereGeometry(2, 16, 12), this.materials.ganglion);
+      end.position.copy(path[3]);
+      g.add(end);
+    } else {
+      const geo = new THREE.SphereGeometry(1, 64, 44);
+      const p = geo.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+        const r = 1 + 0.07 * Math.sin(3.2 * x + 1.5 * y) + 0.06 * Math.sin(4 * y - 2 * z);
+        p.setXYZ(i, ...fromLocal(f, [-15 + 9.5 * x * r, -56.5 + 11 * y * r, -11.5 + 6 * z * r]));
+      }
+      if (side === "R") geo.setIndex(Array.from(geo.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, this.materials.ganglion));
+    }
+    this.attach(ctx, `lunate_${side}`, ctx.local(`sl_gap_lunate_${side}`), g);
   }
 
   /** ゆるんだステム (骨盤の側に残る) を包む、骨が溶けたすき間と線維の膜。厚さは推定で、近位と先端で厚い */

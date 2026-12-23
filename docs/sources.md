@@ -563,6 +563,9 @@
 | 人工股関節のゆるみの画像の目安 | 2 mm を超える透亮像。1 mm 未満は意味が乏しい。ステムの沈み込みは 5 mm または 10 mm を超えるもの (文献で違う) | 一致 (全文) | [PMC11885930](https://pmc.ncbi.nlm.nih.gov/articles/PMC11885930)、[PMC6591276](https://pmc.ncbi.nlm.nih.gov/articles/PMC6591276) |
 | 先細りのステムによる再置換の成績 | 115 例、約 5.1 年で無菌性の大腿骨側の再置換なし 99.1% | 一致 (全文) | [PMC12861558](https://pmc.ncbi.nlm.nih.gov/articles/PMC12861558) |
 | 再置換のあとの脱臼 | 1.2〜12% (モジュラー型のステムの総説) | 一致 (全文) | [PMC10929368](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929368) |
+| 手関節のガングリオンの部位 | 60〜80% が背側。背側のものは舟状月状骨靱帯の所から出ることが多い | 一致 (全文) | [PMC9812920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812920)、[PMC13839588](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839588) |
+| ガングリオンの年齢・性別、自然に消える割合 | 20〜40 歳代の女性に多い。49% が自然に消える | 一致 (検索結果の要約) | [PMC2682407](https://pmc.ncbi.nlm.nih.gov/articles/PMC2682407)、[PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) |
+| ガングリオンの再発率 | 吸引 7〜72%、切開 6〜41%、関節鏡 0〜16% | 一致 (検索結果の要約) | [PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) |
 
 ## 作者が確認した推定値
 
