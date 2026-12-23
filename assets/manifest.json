@@ -19595,6 +19595,126 @@
       "method": "auto"
     },
     {
+      "id": "elbow_axis_R",
+      "bone": "humerus_R",
+      "name_en": "Elbow flexion axis, center",
+      "name_ja": "肘の軸の中央",
+      "position": [
+        -212.72,
+        232.6,
+        -9.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_axis_lateral_R",
+      "bone": "humerus_R",
+      "name_en": "Elbow flexion axis, lateral",
+      "name_ja": "肘の軸の外側",
+      "position": [
+        -223.62,
+        232.09,
+        -10.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_humerus1_R",
+      "bone": "humerus_R",
+      "name_en": "Humeral canal above the elbow 1",
+      "name_ja": "肘の上の上腕骨の髄腔 1",
+      "position": [
+        -211.61,
+        264.6,
+        -17.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_humerus2_R",
+      "bone": "humerus_R",
+      "name_en": "Humeral canal above the elbow 2",
+      "name_ja": "肘の上の上腕骨の髄腔 2",
+      "position": [
+        -205.93,
+        294.6,
+        -17.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_humerus3_R",
+      "bone": "humerus_R",
+      "name_en": "Humeral canal above the elbow 3",
+      "name_ja": "肘の上の上腕骨の髄腔 3",
+      "position": [
+        -200.36,
+        332.6,
+        -13.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_ulna1_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar canal below the elbow 1",
+      "name_ja": "肘の下の尺骨の髄腔 1",
+      "position": [
+        -212.95,
+        204.6,
+        -16.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_ulna2_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar canal below the elbow 2",
+      "name_ja": "肘の下の尺骨の髄腔 2",
+      "position": [
+        -217.99,
+        182.6,
+        -14.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_ulna3_R",
+      "bone": "ulna_R",
+      "name_en": "Ulnar canal below the elbow 3",
+      "name_ja": "肘の下の尺骨の髄腔 3",
+      "position": [
+        -222.52,
+        157.6,
+        -8.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_wear_trochlea_R",
+      "bone": "humerus_R",
+      "name_en": "Worn joint surface, trochlea",
+      "name_ja": "傷んだ関節面 (滑車)",
+      "position": [
+        -208.76,
+        228.9,
+        -1.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_wear_capitellum_R",
+      "bone": "humerus_R",
+      "name_en": "Worn joint surface, capitellum",
+      "name_ja": "傷んだ関節面 (小頭)",
+      "position": [
+        -229.05,
+        228.89,
+        -5.61
+      ],
+      "method": "auto"
+    },
+    {
       "id": "fdp1_R",
       "bone": "lunate_R",
       "name_en": "Flexor digitorum profundus tendon, index, point 1",
@@ -45973,6 +46093,126 @@
         235.22,
         19.14,
         26.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_axis_L",
+      "bone": "humerus_L",
+      "name_en": "Elbow flexion axis, center",
+      "name_ja": "肘の軸の中央",
+      "position": [
+        212.48,
+        232.42,
+        -9.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_axis_lateral_L",
+      "bone": "humerus_L",
+      "name_en": "Elbow flexion axis, lateral",
+      "name_ja": "肘の軸の外側",
+      "position": [
+        223.38,
+        231.99,
+        -10.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_humerus1_L",
+      "bone": "humerus_L",
+      "name_en": "Humeral canal above the elbow 1",
+      "name_ja": "肘の上の上腕骨の髄腔 1",
+      "position": [
+        211.4,
+        264.42,
+        -17.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_humerus2_L",
+      "bone": "humerus_L",
+      "name_en": "Humeral canal above the elbow 2",
+      "name_ja": "肘の上の上腕骨の髄腔 2",
+      "position": [
+        205.68,
+        294.42,
+        -17.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_humerus3_L",
+      "bone": "humerus_L",
+      "name_en": "Humeral canal above the elbow 3",
+      "name_ja": "肘の上の上腕骨の髄腔 3",
+      "position": [
+        200.14,
+        332.42,
+        -13.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_ulna1_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar canal below the elbow 1",
+      "name_ja": "肘の下の尺骨の髄腔 1",
+      "position": [
+        212.96,
+        204.42,
+        -15.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_ulna2_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar canal below the elbow 2",
+      "name_ja": "肘の下の尺骨の髄腔 2",
+      "position": [
+        217.83,
+        182.42,
+        -14.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_canal_ulna3_L",
+      "bone": "ulna_L",
+      "name_en": "Ulnar canal below the elbow 3",
+      "name_ja": "肘の下の尺骨の髄腔 3",
+      "position": [
+        221.99,
+        157.42,
+        -8.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_wear_trochlea_L",
+      "bone": "humerus_L",
+      "name_en": "Worn joint surface, trochlea",
+      "name_ja": "傷んだ関節面 (滑車)",
+      "position": [
+        208.51,
+        228.74,
+        -1.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_wear_capitellum_L",
+      "bone": "humerus_L",
+      "name_en": "Worn joint surface, capitellum",
+      "name_ja": "傷んだ関節面 (小頭)",
+      "position": [
+        228.77,
+        228.9,
+        -5.68
       ],
       "method": "auto"
     },

@@ -704,6 +704,7 @@ export class Implants {
       case "rootTunnel":
       case "rootSuture":
       case "discoidSutures":
+      case "elbowProsthesis":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -868,6 +869,8 @@ export class Implants {
       case "rootTunnel":
       case "rootSuture":
         return this.addRootRepair(ctx, spec.side, spec.kind === "rootSuture");
+      case "elbowProsthesis":
+        return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "discoidSutures":
         return this.addDiscoidSutures(ctx, spec.side);
       case "calcificNeedle":
@@ -970,6 +973,8 @@ export class Implants {
       case "wornJoint":
         if (spec.at === "impactionLunate" || spec.at === "impactionUlna") return this.addWornJoint(ctx, spec.side, `${spec.at === "impactionUlna" ? "ulnar_head" : "lunate_axis_prox"}_${spec.side}`, 5);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
+        if (spec.at === "elbowRadius") return this.addWornJoint(ctx, spec.side, `radial_head_center_${spec.side}`, 11, [0, 0.62, 0]);
+        if (spec.at === "elbowTrochlea" || spec.at === "elbowCapitellum") return this.addWornJoint(ctx, spec.side, `elbow_wear_${spec.at.slice(5).toLowerCase()}_${spec.side}`, spec.at === "elbowTrochlea" ? 10 : 8, [0, -0.45, 0.89]);
         if (spec.at === "patella" || spec.at === "trochlea") return this.addWornJoint(ctx, spec.side, `patellofemoral_wear_${spec.at}_${spec.side}`, 10, [0, 0, spec.at === "patella" ? -1 : 1]);
         if (spec.at === "subtalarCalcaneus" || spec.at === "subtalarTalus") return this.addWornJoint(ctx, spec.side, `subtalar_wear_${spec.at.slice(8).toLowerCase()}_${spec.side}`, 16, [0, spec.at === "subtalarTalus" ? -1 : 1, 0]);
         return ["plafond", "dome"].includes(spec.at) ? this.addWornJoint(ctx, spec.side, `ankle_wear_${spec.at}_${spec.side}`, 7) : this.addWornJoint(ctx, spec.side, `wrist_wear_${spec.at}_${spec.side}`);
@@ -4253,6 +4258,45 @@ export class Implants {
     g.name = `anatomic-head-${side}`;
     g.userData.axis = n;
     this.attach(ctx, `humerus_${side}`, ctx.local(`humeral_shaft_dist_${side}`), g);
+  }
+
+  /**
+   * 連結型の人工肘関節。上腕骨側はステムと、軸をはさむ 2 本の腕。尺骨側はステムと、軸を通す輪 (内側はポリエチレン)。
+   * 位置は肘の軸と髄腔のランドマーク、太さと形は推定。
+   */
+  private addElbowProsthesis(ctx: SceneContext, side: Side, part: "humeral" | "ulnar"): void {
+    if (!ctx.atlas.landmarks.has(`elbow_canal_ulna3_${side}`)) return;
+    const at = (id: string) => v3(ctx.atlas.landmark(`${id}_${side}`).position);
+    const c = at("elbow_axis");
+    const d = at("elbow_axis_lateral").sub(c).normalize();
+    const g = new THREE.Group();
+    g.name = `elbow-${part}-${side}`;
+    const ball = (p: THREE.Vector3, radius: number, material: THREE.Material) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 16), material);
+      m.position.copy(p);
+      g.add(m);
+    };
+    const { plate, rod, polyethylene } = this.materials;
+    if (part === "humeral") {
+      const canal = [1, 2, 3].map((i) => at(`elbow_canal_humerus${i}`));
+      const neck = c.clone().lerp(canal[0], 0.62);
+      const stem = [neck, ...canal];
+      g.add(new THREE.Mesh(buildTube(stem, [5.5, 4.8, 4.6, 3.6], 20, 8), plate));
+      ball(canal[2], 3.6, plate);
+      for (const k of [-1, 1]) {
+        const arm = [neck.clone().addScaledVector(d, k * 3), neck.clone().lerp(c, 0.35).addScaledVector(d, k * 9.2), c.clone().addScaledVector(d, k * 9.2)];
+        g.add(new THREE.Mesh(buildTube(arm, [4, 3, 3], 16, 8), plate));
+        g.add(cylinderBetween(c.clone().addScaledVector(d, k * 7.4), c.clone().addScaledVector(d, k * 11.2), 6, plate));
+      }
+      g.add(cylinderBetween(c.clone().addScaledVector(d, -12), c.clone().addScaledVector(d, 12), 2.6, rod));
+    } else {
+      const canal = [1, 2, 3].map((i) => at(`elbow_canal_ulna${i}`));
+      g.add(cylinderBetween(c.clone().addScaledVector(d, -6.8), c.clone().addScaledVector(d, 6.8), 7.6, plate));
+      for (const k of [-1, 1]) g.add(cylinderBetween(c.clone().addScaledVector(d, k * 6.8), c.clone().addScaledVector(d, k * 7.3), 5.4, polyethylene));
+      g.add(new THREE.Mesh(buildTube([c.clone().lerp(canal[0], 0.18), ...canal], [5.2, 4.2, 3.4, 2.6], 20, 10), plate));
+      ball(canal[2], 2.6, plate);
+    }
+    this.attach(ctx, `${part === "humeral" ? "humerus" : "ulna"}_${side}`, ctx.local(`elbow_canal_${part === "humeral" ? "humerus" : "ulna"}3_${side}`), g);
   }
 
   /** 関節窩のポリエチレンの部品: うしろが平ら、前が骨頭よりすこしゆるい凹面の楕円の板と、4 本の支柱。 */

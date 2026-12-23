@@ -1,4 +1,4 @@
-import { capitellarOcd, comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture } from "../fracture";
+import { capitellarOcd, comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -54,6 +54,14 @@ const condyleBroken: SceneSpec = { soft: none, fractures: [lateralCondyleFractur
 /** 外側上顆炎 (左)。外側から見る */
 const EPICONDYLE_FOCUS = ["ecrl1_L", "ecrb3_L", "edc3_L", "olecranon_tip_L", "humeral_epicondyle_lateral_L"];
 const extensors = (state: { torn?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 100, jointLigaments: [{ kind: "wristExtensors", side: "L", ...state }] });
+
+/** 関節リウマチの肘 (左)。前から見る。右腕は隠す */
+const RHEUMATOID: SceneSpec = {
+  soft: none,
+  implants: (["elbowTrochlea", "elbowCapitellum", "elbowRadius"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })),
+};
+const RHEUMATOID_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_tip_L", "radial_neck_axis_L", "elbow_canal_humerus1_L"];
+const TEA_FOCUS = ["elbow_canal_humerus3_L", "elbow_canal_ulna3_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
 
 /** 肘部管 (左)。内側の斜め後ろから見る */
 const CUBITAL: SceneSpec = { soft: none, heading: -118 };
@@ -1168,6 +1176,100 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Transplanted",
       assumptions: [STEP_ASSUMPTION_EN, "The site and size of the lesion, and the diameter (9 mm) and depth (about 8 mm) of the plug. Several plugs are used side by side for large lesions", CHILD_EN, "In surgery the elbow is bent deeply to expose the lesion; it is drawn straight here. Cartilage and the donor site in the knee are not drawn"],
+    },
+  },
+  {
+    id: "elbow-rheumatoid-arthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "elbow",
+    name_ja: "関節リウマチの肘 (左)",
+    name_en: "Rheumatoid arthritis of the elbow (left)",
+    summary: "関節をおおう滑膜の炎症が続き、軟骨と骨が削られていく。上腕骨の滑車と小頭、橈骨頭の傷んだ関節面を赤で示す。左肘を前から見た図。",
+    points: [
+      "関節リウマチが 10 年以上続いた人の 32〜61% で、肘にも及ぶと報告されている",
+      "滑膜のはれと痛みから始まり、進むと骨が削れて、動きの制限やぐらつきが出る",
+      "手の小指側がしびれるときは、肘部管での尺骨神経の圧迫も考える",
+      "X線では Larsen 分類で壊れ方を分ける。IV・V は骨の破壊が強い段階",
+      "治療の柱は抗リウマチ薬。薬の進歩で手術は減った。痛みが残るときは、滑膜を取り除く手術も行われる",
+    ],
+    groups: GROUPS,
+    focus: RHEUMATOID_FOCUS,
+    hidden: UCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: RHEUMATOID,
+    beforeLabel: "正常",
+    afterLabel: "関節リウマチ",
+    assumptions: ["赤く示した範囲は模式。骨が削れた形や、関節のすき間が狭くなる様子は表していない", "はれた滑膜と靱帯は描いていない"],
+    en: {
+      name: "Rheumatoid arthritis of the elbow (left)",
+      summary: "Long-standing inflammation of the joint lining wears away cartilage and bone. Red marks the damaged surfaces of the trochlea, the capitellum and the radial head. The left elbow is seen from the front.",
+      points: [
+        "The elbow is reported to be affected in 32–61% of people who have had rheumatoid arthritis for more than 10 years",
+        "It starts with swelling of the lining and pain; later, bone loss limits motion or makes the elbow unstable",
+        "Numbness on the little-finger side of the hand suggests compression of the ulnar nerve at the cubital tunnel",
+        "The Larsen classification grades the damage on radiographs; grades IV and V mean marked bone destruction",
+        "Antirheumatic drugs are the mainstay, and fewer operations are needed as they improve. The inflamed lining may be removed if pain persists",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Rheumatoid arthritis",
+      assumptions: ["The red areas are schematic. The loss of bone and the narrowing of the joint space are not shown", "The swollen joint lining and the ligaments are not drawn"],
+    },
+  },
+  {
+    id: "total-elbow-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "elbow",
+    name_ja: "人工肘関節置換術 (左、連結型)",
+    name_en: "Total elbow arthroplasty (left, linked)",
+    summary: "上腕骨の滑車のある中央と橈骨頭を切り取り、上腕骨と尺骨の髄腔にステムを入れて、軸でつなぐ。ステムが見えるように骨を透かしている。左肘を前から見た図。",
+    points: [
+      "痛みが強く、骨の破壊が進んだ肘 (Larsen IV・V) がおもな対象。高齢者の粉砕した上腕骨遠位部骨折にも使う",
+      "いま多いのは連結型の半拘束型。軸に 5〜10° の遊びがあり、骨とセメントの境目にかかる力を逃がす",
+      "手術した腕では 5 kg を超える物を持たないようにする。もっと厳しく制限することもある",
+      "オランダの登録では 5 年で 91%、フィンランドの関節リウマチの登録では 10 年で 83% が、入れ替えずに使えていた",
+      "入れ替えの理由は、ゆるみ (34%)、感染と不安定性 (各 23%) の順に多い",
+      "尺骨神経が手術の場所のすぐ横を通るので、見つけて守る",
+    ],
+    groups: GROUPS,
+    focus: TEA_FOCUS,
+    hidden: UCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: RHEUMATOID,
+    after: {
+      soft: none,
+      showResected: false,
+      ghost: ["humerus_L", "ulna_L"],
+      fractures: totalElbowCuts("L"),
+      implants: [{ kind: "elbowProsthesis", side: "L", part: "humeral" }, { kind: "elbowProsthesis", side: "L", part: "ulnar" }],
+    },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["上腕骨の中央と橈骨頭を切り取り、内外の柱を残す", "上腕骨の髄腔にステムを入れる", "尺骨にステムを入れ、軸でつなぐ"],
+    beforeLabel: "関節リウマチ",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "人工関節の形・太さ・ステムの長さ (上腕骨 約 10 cm、尺骨 約 7.5 cm) は模式", "骨を切り取る範囲。橈骨頭を残すこともある。尺骨の関節面を削る量は示していない", "骨セメント・上腕三頭筋・尺骨神経は描いていない", "うしろから行う手術だが、部品が見えるように前から示している"],
+    en: {
+      name: "Total elbow arthroplasty (left, linked)",
+      summary: "The middle of the lower humerus with the trochlea and the radial head are removed. Stems are placed in the canals of the humerus and ulna and joined by an axle. The bones are transparent to show the stems. The left elbow is seen from the front.",
+      points: [
+        "Mainly for painful elbows with advanced destruction (Larsen IV and V). Also used for comminuted fractures of the distal humerus in older people",
+        "Most current designs are linked and semi-constrained: 5–10° of play at the axle spares the bond between cement and bone",
+        "Lifting more than 5 kg with the operated arm should be avoided; some surgeons set a lower limit",
+        "91% were still in place at 5 years in the Dutch registry, and 83% at 10 years in the Finnish registry of rheumatoid arthritis",
+        "The leading reasons for revision are loosening (34%), then infection and instability (23% each)",
+        "The ulnar nerve runs right beside the joint, so it is found and protected",
+      ],
+      steps: ["Remove the middle of the lower humerus and the radial head, keeping the two columns", "Insert the stem into the humeral canal", "Insert the ulnar stem and join the two with the axle"],
+      beforeLabel: "Rheumatoid arthritis",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape, thickness and stem length of the implant (about 10 cm in the humerus and 7.5 cm in the ulna) are schematic", "The amount of bone removed. The radial head is sometimes kept. Shaping of the ulnar joint surface is not shown", "The bone cement, the triceps and the ulnar nerve are not drawn", "The operation is done from behind; it is shown from the front so the parts can be seen"],
     },
   },
 ];

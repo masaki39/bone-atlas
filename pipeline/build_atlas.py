@@ -86,6 +86,7 @@ import bennett  # noqa: E402
 import thumb_cmc  # noqa: E402
 import discoid  # noqa: E402
 import meniscus_root  # noqa: E402
+import total_elbow  # noqa: E402
 import ulnar_impaction  # noqa: E402
 import trapezius  # noqa: E402
 import ucl  # noqa: E402
@@ -386,6 +387,7 @@ def main() -> None:
         thumb_cmc.add_thumb_cmc(lm, meshes, s)
         bennett.add_bennett(lm, meshes, s)
         ulnar_impaction.add_ulnar_impaction(lm, meshes, s)
+        total_elbow.add_total_elbow(lm, meshes[f"humerus_{s}"], meshes[f"ulna_{s}"], s)
         flexor.add_flexor(lm, meshes, s)
         dupuytren.add_dupuytren(lm, meshes, s)
         carpal.add_carpal_tunnel(lm, meshes, s)

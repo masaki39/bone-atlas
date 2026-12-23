@@ -1705,6 +1705,12 @@ export function distalHumerusFracture(side: Side, m: { spread?: number; up?: num
   };
 }
 
+/** 人工肘関節の骨切り: 上腕骨は内外の柱を残して滑車のある中央を四角く切り取り、橈骨頭も切る (範囲は推定) */
+export function totalElbowCuts(side: Side): FractureSpec[] {
+  const middle: FragmentSpec = { planes: [{ n: [1, 0, 0], k: -8.5 }, { n: [-1, 0, 0], k: -17.5 }, { n: [0, -1, 0], k: -25 }], removed: true };
+  return [{ bone: `humerus_${side}`, frame: `elbow_${side}`, osteotomy: true, fragments: [middle, { planes: [] }] }, comminutedRadialHead(side, { resected: true })];
+}
+
 /** 上腕骨骨幹部の遠位 1/3 の斜めの骨折 (Holstein-Lewis 骨折)。外側ほど高いので、遠位の骨片の先が外側に残る (高さと傾きは推定) */
 const HUMERAL_SHAFT: CutPlane = { n: [-0.74, 0.62, 0.26], k: -112 };
 
