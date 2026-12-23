@@ -4,13 +4,16 @@ import { join } from "node:path";
 
 export const { chromium } = createRequire(import.meta.url)("playwright");
 
+/** 1 枚を組み立てる時間の上限 (ms)。ふだんは 0.5 秒以内で、混み合う CI で最初の 1 枚を描くときでも十数秒までの見込み。超えるなら、開いた人の画面が固まる */
+const SLOW = 25_000;
+
 /** dist: apps/standalone/dist の場所。戻り値の画面では window.shot(id, "before" | "after", view?) が使える。 */
 export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560, 460], errors = [] } = {}) {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   for (const f of ["data.js", "bone-atlas.standalone.js"]) await page.addScriptTag({ path: join(dist, f) });
-  await page.evaluate(async (lang) => {
+  await page.evaluate(async ([lang, SLOW]) => {
     document.body.innerHTML = '<div id="v" style="position:fixed;inset:0"></div>';
     const B = window.BoneAtlas, D = window.BONE_ATLAS_DATA;
     const v = new B.AtlasViewer(document.getElementById("v"), { background: 0x16131b, locale: lang });
@@ -22,6 +25,7 @@ export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560
       return { ...s, before: see(s.before), after: see(s.after) };
     });
     window.shot = (id, phase, view) => {
+      const start = performance.now();
       const s = display(B.SCENARIO_BY_ID[id]);
       for (const b of v.loadedBones) v.setBoneVisible(b, s.groups.includes(v.atlas.bone(b).group) && !s.hidden?.includes(b));
       v.applyScene(s.before);
@@ -31,7 +35,9 @@ export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560
       v.applyScene(s[phase]);
       v.tick();
       v.tick();
+      const ms = Math.round(performance.now() - start);
+      if (ms > SLOW) console.error(`${id} (${phase}) took ${ms} ms to draw`);
     };
-  }, lang);
+  }, [lang, SLOW]);
   return page;
 }

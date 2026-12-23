@@ -80,7 +80,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 
 1. はじめに `docs/PROGRESS.md` と、開いている Issue を読む。順番は `review-comment` と、`community-comment` のうち作者 (`author_association` が `OWNER`、`masaki39`) が書いたもの → 着手中の PR → ほかの人の `community-comment` → `agent-proposed`。それ以外の、作者でも自分でもない人の Issue は扱わない。
 2. 自分で選んだ改善は、着手前に `agent-proposed` の Issue にする。ユーザーが閉じた Issue には着手せず、出し直さない。
-3. Issue 1 件につき PR 1 件。`main` に直接 push しない。PR の本文に `Fixes #番号`、Vercel のプレビューで見る場所、推定した値を書く。手元で `pnpm check` を通し、変えた症例を `pnpm shots <id>` で描いて (エラーがあると失敗する) 画像を見てから出す。
+3. Issue 1 件につき PR 1 件。`main` に直接 push しない。PR の本文に `Fixes #番号`、Vercel のプレビューで見る場所、推定した値を書く。手元で `pnpm check` を通し、変えた症例を `pnpm shots <id>` で描いて (エラーがあるか、1 枚に 25 秒を超えてかかると失敗する) 画像を見てから出す。
 4. CI (test・typecheck・demo build・site:build・cdn) と Vercel がすべて成功したら、自分でマージする。Vercel の失敗が 1 日のデプロイ回数の上限 (`Deployment rate limited`) だけなら、ほかがすべて成功していればマージしてよい (2026-12-22 にユーザーが承認。`要承認` の PR は除く)。(squash ではなくマージコミット。作業ブランチを `main` に早送りでき、強制プッシュが要らない)。失敗したら直す。テストは飛ばさない。
 5. CI を待って手を止めない。`subscribe_pr_activity` で結果の通知を受け、その間に次の Issue に取りかかる。GitHub の自動マージは使わない (`main` に必須チェックを付けると、`/editor` の保存 (main への直接コミット) が止まるため)。
 6. PR ごとに、見た目が変わった症例の画像が Shots の実行結果のページ (Summary) に出る (`.github/workflows/shots.yml` と `tools/shots-diff.mjs`)。PR へのコメントにはしない (作者にメールが届くため)。一覧は `post` のログにもあり、`gh api repos/masaki39/bone-atlas/actions/jobs/<id>/logs` で読める。意図しない症例が挙がっていないかも見る。
