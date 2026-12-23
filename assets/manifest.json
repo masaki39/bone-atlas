@@ -19217,6 +19217,326 @@
       }
     },
     {
+      "id": "infraspinatus1_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 1",
+      "name_ja": "棘下筋の通り道 1",
+      "position": [
+        -77.53,
+        450.3,
+        -77.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 22.0,
+        "h": 2.5
+      }
+    },
+    {
+      "id": "infraspinatus2_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 2",
+      "name_ja": "棘下筋の通り道 2",
+      "position": [
+        -95.0,
+        458.56,
+        -71.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 25.0,
+        "h": 5.0
+      }
+    },
+    {
+      "id": "infraspinatus3_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 3",
+      "name_ja": "棘下筋の通り道 3",
+      "position": [
+        -108.85,
+        468.75,
+        -59.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 22.0,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "infraspinatus4_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 4",
+      "name_ja": "棘下筋の通り道 4",
+      "position": [
+        -121.66,
+        479.91,
+        -45.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 16.0,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "infraspinatus5_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 5",
+      "name_ja": "棘下筋の通り道 5",
+      "position": [
+        -134.86,
+        488.59,
+        -35.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "infraspinatus6_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 6",
+      "name_ja": "棘下筋の通り道 6",
+      "position": [
+        -148.42,
+        496.75,
+        -30.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "infraspinatus7_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 7",
+      "name_ja": "棘下筋の通り道 7",
+      "position": [
+        -158.89,
+        501.9,
+        -27.15
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "infraspinatus8_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 8",
+      "name_ja": "棘下筋の通り道 8",
+      "position": [
+        -168.58,
+        506.51,
+        -26.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 2.5
+      }
+    },
+    {
+      "id": "infraspinatus9_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 9",
+      "name_ja": "棘下筋の通り道 9",
+      "position": [
+        -176.82,
+        512.08,
+        -22.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "infraspinatus10_R",
+      "bone": "scapula_R",
+      "name_en": "Infraspinatus, point 10",
+      "name_ja": "棘下筋の通り道 10",
+      "position": [
+        -183.49,
+        515.47,
+        -17.35
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "capsule_graft1_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 1",
+      "name_ja": "上方関節包の移植した膜 1",
+      "position": [
+        -135.62,
+        520.2,
+        -14.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "capsule_graft2_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 2",
+      "name_ja": "上方関節包の移植した膜 2",
+      "position": [
+        -140.73,
+        521.8,
+        -11.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft3_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 3",
+      "name_ja": "上方関節包の移植した膜 3",
+      "position": [
+        -147.04,
+        522.22,
+        -8.09
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft4_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 4",
+      "name_ja": "上方関節包の移植した膜 4",
+      "position": [
+        -153.24,
+        526.84,
+        -4.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft5_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 5",
+      "name_ja": "上方関節包の移植した膜 5",
+      "position": [
+        -160.29,
+        527.98,
+        -1.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft6_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 6",
+      "name_ja": "上方関節包の移植した膜 6",
+      "position": [
+        -166.87,
+        527.31,
+        2.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft7_R",
+      "bone": "scapula_R",
+      "name_en": "Superior capsule graft, point 7",
+      "name_ja": "上方関節包の移植した膜 7",
+      "position": [
+        -172.97,
+        524.9,
+        5.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "capsule_anchor1_R",
+      "bone": "scapula_R",
+      "name_en": "Superior glenoid anchor 1",
+      "name_ja": "関節窩の上のアンカー 1",
+      "position": [
+        -131.03,
+        519.98,
+        -9.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "capsule_anchor1_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Superior glenoid anchor tip 1",
+      "name_ja": "関節窩の上のアンカーの先端 1",
+      "position": [
+        -127.18,
+        508.79,
+        -11.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "capsule_anchor2_R",
+      "bone": "scapula_R",
+      "name_en": "Superior glenoid anchor 2",
+      "name_ja": "関節窩の上のアンカー 2",
+      "position": [
+        -138.78,
+        513.25,
+        -20.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "capsule_anchor2_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Superior glenoid anchor tip 2",
+      "name_ja": "関節窩の上のアンカーの先端 2",
+      "position": [
+        -134.94,
+        502.07,
+        -22.45
+      ],
+      "method": "auto"
+    },
+    {
       "id": "subscapularis_anchor1_R",
       "bone": "humerus_R",
       "name_en": "Subscapularis anchor 1",
@@ -37644,6 +37964,326 @@
         "w": 12.0,
         "h": 1.2
       }
+    },
+    {
+      "id": "infraspinatus1_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 1",
+      "name_ja": "棘下筋の通り道 1",
+      "position": [
+        77.4,
+        450.15,
+        -77.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 22.0,
+        "h": 2.5
+      }
+    },
+    {
+      "id": "infraspinatus2_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 2",
+      "name_ja": "棘下筋の通り道 2",
+      "position": [
+        94.82,
+        458.44,
+        -71.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 25.0,
+        "h": 5.0
+      }
+    },
+    {
+      "id": "infraspinatus3_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 3",
+      "name_ja": "棘下筋の通り道 3",
+      "position": [
+        108.69,
+        468.66,
+        -59.32
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 22.0,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "infraspinatus4_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 4",
+      "name_ja": "棘下筋の通り道 4",
+      "position": [
+        121.46,
+        479.84,
+        -45.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 16.0,
+        "h": 6.5
+      }
+    },
+    {
+      "id": "infraspinatus5_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 5",
+      "name_ja": "棘下筋の通り道 5",
+      "position": [
+        134.68,
+        488.55,
+        -36.0
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 13.0,
+        "h": 5.5
+      }
+    },
+    {
+      "id": "infraspinatus6_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 6",
+      "name_ja": "棘下筋の通り道 6",
+      "position": [
+        148.19,
+        496.72,
+        -30.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 4.0
+      }
+    },
+    {
+      "id": "infraspinatus7_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 7",
+      "name_ja": "棘下筋の通り道 7",
+      "position": [
+        158.65,
+        501.89,
+        -27.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 3.0
+      }
+    },
+    {
+      "id": "infraspinatus8_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 8",
+      "name_ja": "棘下筋の通り道 8",
+      "position": [
+        168.34,
+        506.51,
+        -25.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 2.5
+      }
+    },
+    {
+      "id": "infraspinatus9_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 9",
+      "name_ja": "棘下筋の通り道 9",
+      "position": [
+        176.62,
+        512.1,
+        -22.78
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.5,
+        "h": 2.2
+      }
+    },
+    {
+      "id": "infraspinatus10_L",
+      "bone": "scapula_L",
+      "name_en": "Infraspinatus, point 10",
+      "name_ja": "棘下筋の通り道 10",
+      "position": [
+        183.22,
+        515.49,
+        -17.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 1.3
+      }
+    },
+    {
+      "id": "capsule_graft1_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 1",
+      "name_ja": "上方関節包の移植した膜 1",
+      "position": [
+        135.47,
+        520.12,
+        -14.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "capsule_graft2_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 2",
+      "name_ja": "上方関節包の移植した膜 2",
+      "position": [
+        140.56,
+        521.81,
+        -11.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft3_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 3",
+      "name_ja": "上方関節包の移植した膜 3",
+      "position": [
+        146.86,
+        522.31,
+        -8.22
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft4_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 4",
+      "name_ja": "上方関節包の移植した膜 4",
+      "position": [
+        153.06,
+        526.94,
+        -4.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft5_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 5",
+      "name_ja": "上方関節包の移植した膜 5",
+      "position": [
+        160.14,
+        527.97,
+        -1.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft6_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 6",
+      "name_ja": "上方関節包の移植した膜 6",
+      "position": [
+        166.69,
+        527.48,
+        2.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 2.8
+      }
+    },
+    {
+      "id": "capsule_graft7_L",
+      "bone": "scapula_L",
+      "name_en": "Superior capsule graft, point 7",
+      "name_ja": "上方関節包の移植した膜 7",
+      "position": [
+        172.77,
+        525.16,
+        5.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 11.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "capsule_anchor1_L",
+      "bone": "scapula_L",
+      "name_en": "Superior glenoid anchor 1",
+      "name_ja": "関節窩の上のアンカー 1",
+      "position": [
+        130.88,
+        519.94,
+        -9.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "capsule_anchor1_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Superior glenoid anchor tip 1",
+      "name_ja": "関節窩の上のアンカーの先端 1",
+      "position": [
+        127.04,
+        508.75,
+        -11.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "capsule_anchor2_L",
+      "bone": "scapula_L",
+      "name_en": "Superior glenoid anchor 2",
+      "name_ja": "関節窩の上のアンカー 2",
+      "position": [
+        138.63,
+        513.21,
+        -20.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "capsule_anchor2_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Superior glenoid anchor tip 2",
+      "name_ja": "関節窩の上のアンカーの先端 2",
+      "position": [
+        134.79,
+        502.02,
+        -22.53
+      ],
+      "method": "auto"
     },
     {
       "id": "subscapularis_anchor1_L",

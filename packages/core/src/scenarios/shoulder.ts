@@ -37,6 +37,11 @@ const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
 const CUFF_GHOST = ["scapula_L", "humerus_L"];
 const cuffTorn: SceneSpec = { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true }] };
 
+/** 広範囲断裂: 棘下筋も見えるように、うしろから見る。骨頭は 4.5 mm 上がる */
+const MASSIVE_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"], overlays: ["acromiohumeralL"] };
+const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
+const massiveTorn: SceneSpec = { ...MASSIVE_VIEW, fractures: [shoulderArthropathy("L", { rise: 4.5 })], jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true, retracted: true }, { kind: "infraspinatus", side: "L", torn: true, retracted: true }] };
+
 /** 肩甲下筋: 肩甲骨の前の面にあるので、骨は透かさない。肩甲骨の面に正対して見る */
 const SUBSCAP_FOCUS = ["subscapularis2_L", "subscapularis10_L", "acromion_inferior_L", "greater_tuberosity_L"];
 const SUBSCAP_VIEW: SceneSpec = { soft: none, heading: -28 };
@@ -547,6 +552,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (four), position, direction and size of the anchors and the course of the sutures are schematic", "In practice the lateral anchors are placed after the tendon has been brought back", "The thickness of the muscle and tendon, and the size of the tear (about 2 cm)"],
+    },
+  },
+  {
+    id: "massive-cuff-tear",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "広範囲腱板断裂 (左、棘上筋と棘下筋)",
+    name_en: "Massive rotator cuff tear (left, supraspinatus and infraspinatus)",
+    summary: "棘上筋と棘下筋の腱がまとめて大結節から外れ、関節窩の近くまで縮む。骨頭を押さえる力が減り、上腕骨が肩峰のほうへ上がる。うしろから見た図。",
+    points: [
+      "腱が 2 本以上切れたもの、または断裂の大きさが 5 cm を超えるものをいう。腱板断裂の約 40% を占めるとされる",
+      "棘下筋は肩甲棘の下から大結節のうしろ寄りに付き、腕を外へ回す。切れると、外へ回す力が弱くなる",
+      "修復が難しいことを示す所見: 肩峰と骨頭の距離が 6 mm 未満、筋肉の脂肪への置き換わり (Goutallier 分類 3〜4)、長く続く偽性麻痺",
+      "引き戻して縫えても、再び切れやすい",
+      "長く続くと、関節の変形が加わって腱板断裂性関節症に進むことがある",
+    ],
+    groups: GROUPS,
+    focus: MASSIVE_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "posterior",
+    measures: m("AHD-L"),
+    before: { ...MASSIVE_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L" }, { kind: "infraspinatus", side: "L" }] },
+    after: massiveTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["筋と腱の太さ・形、断端が縮む量 (関節窩の縁まで)", "骨頭が上へ寄る量 (4.5 mm)", "小円筋と肩甲下筋は描いていない。どちらも残っているものとする"],
+    en: {
+      name: "Massive rotator cuff tear (left, supraspinatus and infraspinatus)",
+      summary: "The supraspinatus and infraspinatus tendons come off the greater tuberosity together and retract almost to the glenoid. With less force holding the head down, the humerus rises towards the acromion. Seen from behind.",
+      points: [
+        "Defined as a tear of two or more tendons, or one larger than 5 cm. It is said to make up about 40% of cuff tears",
+        "The infraspinatus runs from below the scapular spine to the back of the greater tuberosity and turns the arm outwards. When it tears, external rotation weakens",
+        "Signs that repair will be difficult: an acromiohumeral distance below 6 mm, fatty change in the muscle (Goutallier grade 3–4) and long-standing pseudoparalysis",
+        "Even when the tendons can be brought back and repaired, retears are common",
+        "Over time, arthritis may develop and lead to cuff tear arthropathy",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The thickness and shape of the muscles and tendons, and how far the ends retract (to the glenoid rim)", "The upward migration of the head (4.5 mm)", "The teres minor and subscapularis are not drawn; both are assumed intact"],
+    },
+  },
+  {
+    id: "superior-capsular-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "上方関節包再建術 (左)",
+    name_en: "Superior capsular reconstruction (left)",
+    summary: "縫い戻せない広範囲断裂で、関節窩の上の縁と大結節の間に移植した膜 (橙) を張り、骨頭が上がらないように押さえる。",
+    points: [
+      "腱を縫い戻せず、関節の変形が少なく、肩甲下筋と三角筋が働いている肩が対象",
+      "移植には自分の太ももの筋膜 (大腿筋膜) や、加工したヒトの皮膚を使う。筋膜は折り重ねて厚さ 6〜8 mm にする",
+      "関節窩側は 2 本、大結節側は内外 2 列のアンカーで留める。膜は残った腱板とも縫い合わせる",
+      "肩峰と骨頭の距離は、手術前の平均 3.4〜7.1 mm から 6.0〜9.7 mm に広がった (系統的レビュー)",
+      "移植した膜の断裂などの不成功は 13.9%、再手術は 6.9%。変形が進んだ肩では、リバース型人工肩関節を考える",
+    ],
+    groups: GROUPS,
+    focus: MASSIVE_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "posterior",
+    measures: m("AHD-L"),
+    before: { ...massiveTorn, ghost: CUFF_GHOST },
+    after: { ...massiveTorn, ghost: CUFF_GHOST, fractures: undefined, implants: [{ kind: "cuffAnchors", side: "L" }, { kind: "capsuleAnchors", side: "L" }, { kind: "capsuleGraft", side: "L" }, { kind: "capsuleSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["関節窩の上の縁と大結節にアンカーを打つ", "骨頭を下げ、膜を張って糸で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "膜の幅 (22 mm) と、肩峰の下に収まるように決めた厚さ (5.6 mm)", "アンカーの位置・向き・大きさと、糸の通り方", "実際は腕を開いた位置で膜の張りを決める。膜と残った腱板を縫う糸は描いていない"],
+    en: {
+      name: "Superior capsular reconstruction (left)",
+      summary: "For a massive tear that cannot be repaired, a graft (orange) is stretched between the upper rim of the glenoid and the greater tuberosity to keep the head from riding up.",
+      points: [
+        "For shoulders with an irreparable tear, little arthritis, and a working subscapularis and deltoid",
+        "The graft is the patient's own fascia lata from the thigh, or processed human dermis. Fascia is folded to a thickness of 6–8 mm",
+        "Two anchors hold it to the glenoid and two rows of anchors to the greater tuberosity. It is also sewn to the remaining cuff",
+        "The mean acromiohumeral distance widened from 3.4–7.1 mm before surgery to 6.0–9.7 mm after it (systematic review)",
+        "The graft failed in 13.9% and 6.9% needed revision. Shoulders with advanced arthritis are considered for reverse shoulder arthroplasty",
+      ],
+      steps: ["Place anchors in the upper glenoid rim and the greater tuberosity", "Bring the head down, stretch the graft and tie it down"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The width of the graft (22 mm) and its thickness (5.6 mm), chosen to fit under the acromion", "The position, direction and size of the anchors and the course of the sutures", "In practice the graft is tensioned with the arm abducted. Sutures between the graft and the remaining cuff are not drawn"],
     },
   },
   {
