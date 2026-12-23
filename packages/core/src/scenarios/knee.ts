@@ -1,4 +1,4 @@
-import { blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -91,6 +91,9 @@ const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFr
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
+/** 大腿骨外側顆の骨巨細胞腫 (左) */
+const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
+const giantCell = (cleared?: boolean): SceneSpec => ({ ...GCT_BASE, ...(cleared && { fractures: [condylarWindow("L")] }), jointLigaments: [{ kind: "femoralGiantCellTumor", side: "L", ...(cleared && { torn: true }) }] });
 const femoralTumor: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], implants: [{ kind: "femoralTumor", side: "L" }] };
 
 /** 外側の脛骨高原骨折。関節面を通る前額断で見せる */
@@ -2741,6 +2744,91 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After excision",
       assumptions: [STEP_ASSUMPTION_EN, "The site, shape and size of the tumour and the level of the cut. The bone surface after the cut is drawn as the original bone"],
+    },
+  },
+  {
+    id: "giant-cell-tumor",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "骨巨細胞腫 (左、大腿骨外側顆)",
+    name_en: "Giant cell tumour of bone (left, lateral femoral condyle)",
+    summary: "成長の終わった大人の骨端に、関節のすぐ近くまで骨を溶かして広がる腫瘍 (紫)。大腿骨を透かして前から見た図。",
+    points: [
+      "原発性の骨腫瘍の約 5%。ふつうは良性だが、まわりの骨を強く壊す",
+      "20〜40 代に多い。成長軟骨の閉じた長い骨の端にでき、膝のまわりが最も多い",
+      "関節に近い所の痛みと腫れで気づく。9〜17% は病的骨折を起こす",
+      "骨を溶かすのは、腫瘍細胞に集められた巨細胞 (破骨細胞に似た細胞)",
+      "1〜9% で肺に転移するので、胸も調べる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: COZEN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: GCT_BASE,
+    after: giantCell(),
+    beforeLabel: "正常",
+    afterLabel: "骨巨細胞腫",
+    assumptions: ["腫瘍の位置・大きさ (上下・前後とも約 4 cm、左右約 3 cm) と形", "皮質が薄くなって膨らむ様子と、骨の外へ出た部分は描いていない"],
+    en: {
+      name: "Giant cell tumour of bone (left, lateral femoral condyle)",
+      summary: "In an adult whose growth has ended, the tumour (purple) dissolves the end of the bone almost up to the joint. Seen from the front through a transparent femur.",
+      points: [
+        "About 5% of primary bone tumours. It is usually benign but destroys the bone around it",
+        "Most common between the ages of 20 and 40, at the ends of long bones after the growth plate has closed, above all around the knee",
+        "It is noticed as pain and swelling near a joint. A pathological fracture occurs in 9–17%",
+        "The bone is dissolved by giant cells, similar to osteoclasts, that the tumour cells attract",
+        "It spreads to the lungs in 1–9%, so the chest is examined as well",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Giant cell tumour",
+      assumptions: ["The site, size (about 4 cm in height and depth and 3 cm in width) and shape of the tumour", "Thinning and expansion of the cortex and any part outside the bone are not drawn"],
+    },
+  },
+  {
+    id: "giant-cell-tumor-curettage",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "骨巨細胞腫の掻爬とセメント充填 (左、大腿骨外側顆)",
+    name_en: "Curettage and cementing of a giant cell tumour (left, lateral femoral condyle)",
+    summary: "外側の皮質に大きな窓を開けて腫瘍を掻き出し、空洞の壁を削ってから骨セメントを詰める。関節は残る。左膝を外側から見た図。",
+    points: [
+      "関節を残せるのが利点。掻き出すだけでは再発が多いので、高速ドリルで壁を削り、薬剤やセメントを加える",
+      "高速ドリル・セメント・フェノールを使うと、掻き出すだけの場合より再発がほぼ半分に減るという総説がある。一方、掻爬とセメントの 90 例で 42% が再発したという報告もある",
+      "セメントはすぐ体重を支えられ、固まるときの熱が残った腫瘍細胞を減らすとされる。境目に透ける部分が出れば再発に気づきやすい",
+      "デノスマブは、切除できない腫瘍などに使う。掻爬の前に使うと再発が増えるという報告が多い",
+      "関節や骨の外まで壊れているときは、切除して人工関節などで作り直す",
+      "再発の多くは早い時期に起こるので、肺とともに定期的に調べる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: COZEN_FOCUS,
+    view: "left",
+    measures: [],
+    before: giantCell(),
+    steps: () => [giantCell(true)],
+    after: { ...GCT_BASE, fractures: [condylarWindow("L")], implants: [{ kind: "condylarCement", side: "L" }] },
+    stepLabels: ["外側の皮質に窓を開け、腫瘍を掻き出す", "空洞に骨セメントを詰める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "腫瘍の位置と大きさ、窓の大きさ (約 2.2 × 2.4 cm)。実際には、腫瘍全体が見えるまで広く開ける", "補強のプレートやスクリューは描いていない"],
+    en: {
+      name: "Curettage and cementing of a giant cell tumour (left, lateral femoral condyle)",
+      summary: "A large window is opened in the lateral cortex, the tumour is scraped out, the cavity wall is burred, and the space is filled with bone cement. The joint is kept. The left knee is seen from its outer side.",
+      points: [
+        "The joint is preserved. Scraping alone leaves a high risk of recurrence, so the wall is burred and chemicals or cement are added",
+        "One review found that a high-speed burr, cement or phenol roughly halved recurrence compared with scraping alone. In another series, 42% of 90 patients treated with curettage and cement had a recurrence",
+        "Cement supports weight at once, and its heat while setting is thought to kill remaining tumour cells. A lucent zone at its edge makes recurrence easier to see",
+        "Denosumab is used for tumours that cannot be removed. Many reports found more recurrence when it was given before curettage",
+        "If the joint or the soft tissue outside the bone is destroyed, the bone is resected and rebuilt, for example with a tumour prosthesis",
+        "Most recurrences come early, so the site and the lungs are checked regularly",
+      ],
+      steps: ["Open a window in the lateral cortex and scrape out the tumour", "Fill the cavity with bone cement"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The site and size of the tumour and the size of the window (about 2.2 × 2.4 cm). In practice it is opened until the whole tumour can be seen", "Reinforcing plates and screws are not drawn"],
     },
   },
   {
