@@ -1,4 +1,4 @@
-import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -70,6 +70,11 @@ const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { 
 const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
 const TMT_PLATES: ImplantSpec[] = ([2, 3] as const).map((ray) => ({ kind: "tmtPlate", side: "L", ray }));
 const TMT_WIRES: ImplantSpec[] = ([4, 5] as const).map((ray) => ({ kind: "tmtWire", side: "L", ray }));
+
+/** 距骨下関節の脱臼 (左)。前から見る */
+const OUT_BASE: SceneSpec = { soft: none, heading: 12 };
+const subtalar = (medial: number, traction = 0): SceneSpec => ({ ...OUT_BASE, fractures: subtalarDislocation("L", { medial, traction }) });
+const OUT_FOCUS = ["lateral_malleolus_L", "medial_malleolus_L", "calcaneal_tuberosity_L", "metatarsal1_head_L", "tmt5_wire_entry_L"];
 
 /** 変形性足関節症 (左)。前から見る */
 const ARTHRITIS_FOCUS = ["pilon_anterolateral5_L", "lateral_malleolus_L", "medial_malleolus_L", "talar_medial_screw_entry_L"];
@@ -1214,6 +1219,131 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The displacement", "The position and diameter of the screw, plates and wires are chosen to fit this model", "The first ray is taken to be stable and is left unfixed"],
+    },
+  },
+  {
+    id: "medial-subtalar-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "距骨下関節の内側脱臼 (左)",
+    name_en: "Medial subtalar dislocation (left)",
+    summary: "距骨は足関節に残ったまま、踵骨と舟状骨から先の足全体が内側へ外れる。距骨の頭が足の甲の外側に突き出る。",
+    points: [
+      "距骨の下の関節 (距骨下関節と距舟関節) が同時に外れる。脱臼全体の 1〜2% とまれで、そのうち内側が 68〜85% を占める",
+      "つま先が下がった足を強く内へひねって起こる",
+      "足が内を向いて固まった形から、「後天性の内反足」とも呼ばれる",
+      "足や足首の骨折、腱・血管・神経の損傷を約 36% に伴う。整復のあとに CT で確かめる",
+      "皮膚が内から押されて傷むので、早く整復する",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: OUT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: OUT_BASE,
+    after: subtalar(1),
+    beforeLabel: "受傷前",
+    afterLabel: "内側脱臼",
+    assumptions: ["足のずれの量と向き (横へ 24 mm・下へ 4 mm、内がえしと内転 20° ずつ、底屈 6°)", "靱帯・腱と、伴うことの多い小さな骨折は描いていない"],
+    en: {
+      name: "Medial subtalar dislocation (left)",
+      summary: "The talus stays in the ankle while the rest of the foot, from the calcaneus and navicular onwards, is displaced medially. The head of the talus becomes prominent on the outer side of the dorsum.",
+      points: [
+        "The two joints around the talus (subtalar and talonavicular) dislocate together. It makes up 1–2% of all dislocations, and 68–85% of these are medial",
+        "Caused by forced inversion of the plantarflexed foot",
+        "The fixed, inward-pointing foot gives it the name 'acquired clubfoot'",
+        "About 36% have other injuries to the bones, tendons, vessels or nerves of the foot and ankle. CT is done after reduction",
+        "The skin is stretched over the bone from within, so it is reduced early",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Medial dislocation",
+      assumptions: ["The displacement and direction of the foot (24 mm sideways, 4 mm down, 20° each of inversion and adduction, 6° of plantarflexion)", "Ligaments, tendons and the small fractures that often accompany the injury are not drawn"],
+    },
+  },
+  {
+    id: "lateral-subtalar-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "距骨下関節の外側脱臼 (左)",
+    name_en: "Lateral subtalar dislocation (left)",
+    summary: "足全体が外側へ外れ、距骨の頭が内側に突き出る。内側脱臼より強い力で起こり、皮膚が破れることも多い。",
+    points: [
+      "距骨下関節の脱臼の 15〜28%。内側脱臼の次に多い",
+      "つま先が上がった足を強く外へひねって起こる",
+      "足が外を向いて固まった形から、「後天性の扁平足」とも呼ばれる",
+      "後脛骨筋腱などが距骨の頭に引っかかると、手では戻せない。約半数で手術による整復が要る",
+      "皮膚が破れて外に開くのは約 42% (内側脱臼では約 22%)。骨折などを約 45% に伴い、内側脱臼より成績が悪い",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: OUT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: OUT_BASE,
+    after: subtalar(-1),
+    beforeLabel: "受傷前",
+    afterLabel: "外側脱臼",
+    assumptions: ["足のずれの量と向き (横へ 24 mm・下へ 4 mm、外がえしと外転 20° ずつ、底屈 6°)", "靱帯・腱と、伴うことの多い小さな骨折は描いていない"],
+    en: {
+      name: "Lateral subtalar dislocation (left)",
+      summary: "The whole foot is displaced laterally and the head of the talus becomes prominent on the inner side. It takes more force than a medial dislocation, and the skin is often broken.",
+      points: [
+        "It accounts for 15–28% of subtalar dislocations, second to medial dislocation",
+        "Caused by forced eversion of the dorsiflexed foot",
+        "The fixed, outward-pointing foot gives it the name 'acquired flatfoot'",
+        "If the tibialis posterior or another tendon is caught around the head of the talus, closed reduction fails. About half need open reduction",
+        "About 42% are open injuries, against 22% for medial dislocation. About 45% have other injuries, and the results are worse",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Lateral dislocation",
+      assumptions: ["The displacement and direction of the foot (24 mm sideways, 4 mm down, 20° each of eversion and abduction, 6° of plantarflexion)", "Ligaments, tendons and the small fractures that often accompany the injury are not drawn"],
+    },
+  },
+  {
+    id: "subtalar-dislocation-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "距骨下関節脱臼の徒手整復 (左、内側脱臼)",
+    name_en: "Closed reduction of a subtalar dislocation (left, medial)",
+    summary: "膝を曲げて足を引き、いったん内がえしを強めて引っかかりを外してから、外がえしと外転で足を戻す。",
+    points: [
+      "膝を曲げるとアキレス腱がゆるみ、戻しやすい。鎮静か麻酔をかけて行う",
+      "足を引きながら変形をいったん強め、距骨の頭を指で押しながら逆の向きへ戻す",
+      "内側脱臼の約 4 分の 1 は手で戻らず、切開して整復する。足の甲の伸筋支帯や短趾伸筋に距骨の頭がはまることがある",
+      "戻ったあとは CT で、関節の中の骨片と、合い具合を確かめる",
+      "安定していれば 3〜6 週ほど固定する (期間は定まっていない)。不安定なら鋼線や創外固定を加える",
+      "長い目では、距骨下関節の動きが減ったり、関節症になったりすることがある",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: OUT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: subtalar(1),
+    steps: () => [subtalar(1.12, 12), subtalar(0.4, 12)],
+    stepLabels: ["引きながら内がえしを強め、引っかかりを外す", "外がえしと外転で、足を外へ戻す", "引く力をゆるめ、関節を合わせる"],
+    after: OUT_BASE,
+    beforeLabel: "脱臼",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "足のずれの量と向き、引く量 (12 mm)", "足を引く手と、固定のギプスは描いていない"],
+    en: {
+      name: "Closed reduction of a subtalar dislocation (left, medial)",
+      summary: "With the knee bent, the foot is pulled, the inversion is first increased to unlock it, and the foot is then brought back with eversion and abduction.",
+      points: [
+        "Bending the knee relaxes the Achilles tendon. It is done under sedation or anaesthesia",
+        "The deformity is first increased under traction, then reversed while a thumb presses on the head of the talus",
+        "About a quarter of medial dislocations cannot be reduced closed and need open reduction. The head of the talus may be trapped in the extensor retinaculum or extensor digitorum brevis",
+        "After reduction, CT is used to look for fragments in the joint and to check that it is congruent",
+        "A stable joint is immobilised for about 3–6 weeks (the duration is debated). Wires or an external fixator are added if it is unstable",
+        "In the long term the subtalar joint may stiffen or become arthritic",
+      ],
+      steps: ["Pull and increase the inversion to unlock the joint", "Bring the foot back with eversion and abduction", "Release the traction so that the joints seat"],
+      beforeLabel: "Dislocated",
+      afterLabel: "Reduced",
+      assumptions: [STEP_ASSUMPTION_EN, "The displacement of the foot and the amount of traction (12 mm)", "The hands and the cast are not drawn"],
     },
   },
   {
