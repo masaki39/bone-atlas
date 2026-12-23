@@ -599,6 +599,11 @@
 | フライバーグ病の楔状骨切りの角度・位置・後療法 | 15° (必要なら大きく)、傷んだ部分の 2〜3 mm 近位で切る、鋼線は 6 週で抜去 | 一致 (全文) | [PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009) |
 | 楔状骨切りによる中足骨の短縮 | 平均 2 mm と 3.4 mm の報告 (文中では 2〜3 mm) | 一致 (全文) | [PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009)、[PMC3504695](https://pmc.ncbi.nlm.nih.gov/articles/PMC3504695) |
 | フライバーグ病の骨切りの成績 | 20 例の 95% が優か良。段階による差は「ある」「ない」の両方 | 一致 (全文) | [PMC3504695](https://pmc.ncbi.nlm.nih.gov/articles/PMC3504695)、[PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009) |
+| 単純性骨嚢腫の部位・年齢・性別 | 上腕骨 59.2%、3〜14 歳、男女比 2.2:1 | 一致 (全文) | [PMC3965764](https://pmc.ncbi.nlm.nih.gov/articles/PMC3965764)、[PMC6138978](https://pmc.ncbi.nlm.nih.gov/articles/PMC6138978) |
+| 骨嚢腫が骨折しやすい条件 | 骨の太さの 85% を超える、壁が 0.5 mm 未満 | 一致 (全文) | [PMC6138978](https://pmc.ncbi.nlm.nih.gov/articles/PMC6138978) |
+| 骨嚢腫の弾性髄内釘の成績 | メタ解析ではほぼ 100%、22 例の報告では完全治癒 13.64%・有効 50% | 一致 (全文)。報告による差が大きい | [PMC3965764](https://pmc.ncbi.nlm.nih.gov/articles/PMC3965764)、[PMC12894267](https://pmc.ncbi.nlm.nih.gov/articles/PMC12894267) |
+| 活動期の骨嚢腫が再発しやすいこと、成長の終わりに小さくなること | — | 一致 (全文) | [PMC13126734](https://pmc.ncbi.nlm.nih.gov/articles/PMC13126734) |
+| 弾性髄内釘のあと早くから腕を動かせること | — | 未照合 (一般的な記載) | — |
 
 ## 作者が確認した推定値
 

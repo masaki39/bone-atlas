@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -510,6 +510,7 @@ export class Implants {
     porous: new THREE.MeshStandardMaterial({ color: 0x5f6b78, roughness: 0.95, metalness: 0.3, side: THREE.DoubleSide }),
     exostosis: new THREE.MeshStandardMaterial({ color: 0xe6d9bd, roughness: 0.7 }),
     cartilageCap: new THREE.MeshStandardMaterial({ color: 0x9fc4e0, roughness: 0.45 }),
+    cystFluid: new THREE.MeshStandardMaterial({ color: 0xe8c35a, roughness: 0.25, transparent: true, opacity: 0.55, depthWrite: false }),
     cavity: new THREE.MeshStandardMaterial({ color: 0xc9a67c, roughness: 0.9, side: THREE.BackSide }),
     stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
@@ -666,6 +667,7 @@ export class Implants {
       case "ankleFixatorBars":
       case "pilonPlate":
       case "blountWires":
+      case "humeralElasticNail":
       case "freibergWires":
       case "phalanxGraft":
       case "condylarCement":
@@ -1171,6 +1173,8 @@ export class Implants {
         return this.addPelvicFixatorBars(ctx);
       case "blountWires":
         return this.addBlountWires(ctx, spec.side);
+      case "humeralElasticNail":
+        return this.addHumeralElasticNail(ctx, spec.side, spec.index);
       case "freibergWires":
         return this.addFreibergWires(ctx, spec.side);
       case "phalanxGraft":
@@ -1230,6 +1234,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "humeralBoneCyst":
+        return this.addBoneCyst(ctx, spec.side);
       case "phalangealEnchondroma":
         return this.addEnchondroma(ctx, spec.side, spec.torn ? "cavity" : "tumor");
       case "femoralGiantCellTumor":
@@ -1938,6 +1944,39 @@ export class Implants {
     const wires: [Vec3, Vec3][] = [[[-24, -98, 10], [18, -28, 4]], [[24, -98, 6], [-14, -28, 12]]];
     for (const [a, b] of wires) g.add(cylinderBetween(at(a), at(b), 1.2, this.materials.ti));
     this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -30, 5]), g);
+  }
+
+  /** 上腕骨近位の単純性骨嚢腫。中の液が見えるように透かす */
+  private addBoneCyst(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const { center, size, lean } = BONE_CYST;
+    const bag = new THREE.SphereGeometry(1, 48, 40);
+    const p = bag.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const r = 0.96 + 0.04 * Math.sin(3 * x + 1) * Math.cos(5 * y + 2 * z);
+      // 上下の端を丸くふくらませ、筒に近い形にする
+      const w = Math.min(1.35, 1 / Math.max(0.5, Math.sqrt(1 - 0.55 * y * y)));
+      p.setXYZ(i, ...fromLocal(f, [center[0] - lean * y * size[1] + x * r * w * size[0] * 0.92, center[1] + y * size[1], center[2] + z * r * w * size[2] * 0.92]));
+    }
+    if (side === "R") bag.setIndex(Array.from(bag.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+    bag.computeVertexNormals();
+    const mesh = new THREE.Mesh(bag, this.materials.cystFluid);
+    mesh.name = `bone-cyst-${side}`;
+    this.attach(ctx, `humerus_${side}`, fromLocal(f, [15, -150, 0]), mesh);
+  }
+
+  /** 上腕骨の弾性髄内釘 (太さ 3 mm) */
+  private addHumeralElasticNail(ctx: SceneContext, side: Side, index: 1 | 2): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const pts = new THREE.CatmullRomCurve3(HUMERAL_ELASTIC_NAILS[index - 1].map((q) => v3(fromLocal(f, q)))).getSpacedPoints(80);
+    const g = new THREE.Group();
+    g.name = `humeral-elastic-nail${index}-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 77 ? 1 : 1.5)), 14, 1), this.materials.ti));
+    this.attach(ctx, `humerus_${side}`, fromLocal(f, [15, -150, 0]), g);
   }
 
   /** フライバーグ病の楔状骨切りを留める 2 本の鋼線。中足骨の背側から骨頭の底側へ (位置と太さは推定) */

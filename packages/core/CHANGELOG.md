@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `simple-bone-cyst` and `bone-cyst-elastic-nailing`, with `cysticHumerus`, `humeralBoneCyst` and `humeralElasticNail`.
 - `freiberg-disease` and `freiberg-osteotomy`, with `freibergDisease` and `freibergWires`.
 - `finger-enchondroma` and `enchondroma-curettage`, with `enchondromaPhalanx`, `phalangealEnchondroma` and `phalanxGraft`. A negative `waist.amount` expands the bone.
 - `lumbar-facet-cyst` and `facet-cyst-decompression`, with `MassSpec` tissue `cyst` and site `facet`.

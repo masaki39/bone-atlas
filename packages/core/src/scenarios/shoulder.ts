@@ -1,4 +1,4 @@
-import { posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -18,6 +18,11 @@ const SHAFT_VIEW: SceneSpec = { soft: none, heading: 25 };
 const shaftBroken: SceneSpec = { ...SHAFT_VIEW, fractures: humeralShaftFracture("L", { lateral: 9, up: 12, back: 3, varus: 8 }), jointLigaments: [{ kind: "radialNerve", side: "L", swollen: true }] };
 const shaftReduced: SceneSpec = { ...SHAFT_VIEW, fractures: humeralShaftFracture("L"), jointLigaments: [{ kind: "radialNerve", side: "L", moved: true }] };
 const shaftPlated: SceneSpec = { ...shaftReduced, implants: [{ kind: "humeralShaftPlate", side: "L" }] };
+
+/** 単純性骨嚢腫 (左の上腕骨近位)。骨を透かして前から見る */
+const CYST_FOCUS = ["greater_tuberosity_L", "humeral_head_apex_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L"];
+const CYST_BASE: SceneSpec = { soft: none, ghost: ["humerus_L"] };
+const boneCyst: SceneSpec = { ...CYST_BASE, fractures: cysticHumerus("L"), jointLigaments: [{ kind: "humeralBoneCyst", side: "L" }] };
 
 const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
 const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
@@ -236,6 +241,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and the displacement", "The length (about 15 cm), width (11 mm) and position of the plate and the direction of the screws", "The thickness of the nerve and how it crosses over the plate", "Lag screws between the fragments and the triceps are not drawn"],
+    },
+  },
+  {
+    id: "simple-bone-cyst",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "単純性骨嚢腫 (左の上腕骨近位)",
+    name_en: "Simple (unicameral) bone cyst (left proximal humerus)",
+    summary: "成長期の子どもの骨の中に、液のたまった袋 (黄色) ができて皮質を内側から薄くする。上腕骨を透かして前から見た図。",
+    points: [
+      "上腕骨近位 (約 6 割) と大腿骨近位に多い。3〜14 歳に多く、男子が女子の約 2 倍",
+      "痛みがないまま、軽いけがで骨折して見つかることが多い。折れて落ちた骨のかけらが袋の底に見えれば、中が液体だと分かる",
+      "成長軟骨に接しているもの (活動期) は、離れたものより治療のあとに再発しやすい",
+      "袋の幅が骨の太さの 85% を超えるものや、壁が 0.5 mm より薄いものは骨折しやすい",
+      "骨の成長が終わるころに、自然に小さくなることが多い",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: ["greater_tuberosity_L", "humeral_head_apex_L", "humeral_shaft_prox_L", "humeral_plate6_L"],
+    view: "anterior",
+    measures: [],
+    before: CYST_BASE,
+    after: boneCyst,
+    beforeLabel: "正常",
+    afterLabel: "骨嚢腫",
+    assumptions: ["嚢腫の位置・大きさ (長さ約 7 cm) と形、骨の膨らむ量", "大人の骨を使って描いているので、成長軟骨は描いていない", "病的骨折と、落ちた骨のかけらは描いていない"],
+    en: {
+      name: "Simple (unicameral) bone cyst (left proximal humerus)",
+      summary: "A fluid-filled cavity (yellow) forms inside the bone of a growing child and thins the cortex from within. The humerus is translucent and seen from the front.",
+      points: [
+        "Most common in the proximal humerus (about 60%) and proximal femur, between the ages of 3 and 14, and about twice as often in boys",
+        "It is often painless until the bone breaks after a minor injury. A bone fragment that has fallen to the bottom of the cyst shows that it is filled with fluid",
+        "A cyst touching the growth plate (active) recurs after treatment more often than one that has moved away from it",
+        "It is more likely to break when the cyst is wider than 85% of the bone or its wall is thinner than 0.5 mm",
+        "It often shrinks by itself as growth ends",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Bone cyst",
+      assumptions: ["The site, size (about 7 cm long) and shape of the cyst, and how far the bone expands", "An adult bone is used, so the growth plate is not drawn", "The pathological fracture and the fallen fragment are not drawn"],
+    },
+  },
+  {
+    id: "bone-cyst-elastic-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "単純性骨嚢腫の弾性髄内釘 (左の上腕骨)",
+    name_en: "Elastic nailing of a simple bone cyst (left humerus)",
+    summary: "肘の上の外側から細くしなる釘を 2 本入れ、嚢腫を貫いて骨頭まで通す。骨を内側から支えながら、嚢腫の中の液の圧を逃がす。上腕骨を透かして前から見た図。",
+    points: [
+      "骨折した嚢腫や、折れそうな大きな嚢腫で行う。骨折を支え、早くから腕を動かせる",
+      "嚢腫と髄腔をつなぎ、液の圧が下がった状態を保つことで治るのを助けると考えられている",
+      "成績の幅は広い。ほぼ全例で治ったとするまとめがある一方、22 例の報告では完全に治ったのは 14%、効果があったのは 50% だった",
+      "ほかに、経過をみる、ステロイドなどを注射する、掻き出して骨を詰める方法がある。掻爬と釘を組み合わせることもある",
+      "治ったように見えても再発することがあるので、X 線で経過をみる",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: CYST_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: boneCyst,
+    after: { ...boneCyst, implants: [{ kind: "humeralElasticNail", side: "L", index: 1 }, { kind: "humeralElasticNail", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["外側の肘の上から 1 本目を入れ、嚢腫を貫いて骨頭へ進める", "2 本目を反対に曲げて入れ、骨を内側から支える"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: ["釘の太さ (3 mm)・入れる位置・通り道", "嚢腫の位置・大きさと、骨の膨らむ量", "大人の骨を使って描いているので、成長軟骨は描いていない", "手術で嚢腫が小さくなる様子は描いていない"],
+    en: {
+      name: "Elastic nailing of a simple bone cyst (left humerus)",
+      summary: "Two thin flexible nails are passed from the lateral side above the elbow, through the cyst and into the humeral head. They support the bone from inside and relieve the pressure of the fluid. The humerus is translucent and seen from the front.",
+      points: [
+        "Done for a cyst that has fractured or a large one likely to break. It supports the fracture so that the arm can move early",
+        "The nails join the cyst to the marrow canal. Keeping the pressure low is thought to help healing",
+        "Results vary widely. One pooled review reported healing in almost all, while in a series of 22 only 14% healed completely and 50% responded",
+        "Other choices are observation, injection of steroid or other agents, and curettage with bone graft. Curettage and nailing may be combined",
+        "The cyst can recur after it appears healed, so it is followed with radiographs",
+      ],
+      steps: ["Pass the first nail from the lateral side above the elbow, through the cyst into the head", "Pass the second nail with the opposite curve to support the bone from inside"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After nailing",
+      assumptions: ["The thickness (3 mm), entry and course of the nails", "The site and size of the cyst and how far the bone expands", "An adult bone is used, so the growth plate is not drawn", "The cyst is not shown shrinking after surgery"],
     },
   },
   {
