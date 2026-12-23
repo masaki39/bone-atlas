@@ -566,6 +566,9 @@
 | 手関節のガングリオンの部位 | 60〜80% が背側。背側のものは舟状月状骨靱帯の所から出ることが多い | 一致 (全文) | [PMC9812920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812920)、[PMC13839588](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839588) |
 | ガングリオンの年齢・性別、自然に消える割合 | 20〜40 歳代の女性に多い。49% が自然に消える | 一致 (検索結果の要約) | [PMC2682407](https://pmc.ncbi.nlm.nih.gov/articles/PMC2682407)、[PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) |
 | ガングリオンの再発率 | 吸引 7〜72%、切開 6〜41%、関節鏡 0〜16% | 一致 (検索結果の要約) | [PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) |
+| 先天性脛骨偽関節の頻度 | 出生 14〜25 万に 1 | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511)、[PMC10997800](https://pmc.ncbi.nlm.nih.gov/articles/PMC10997800) |
+| 先天性脛骨偽関節の手術の成績 | 骨癒合は平均 72% (21〜100%)。全例が癒合した報告でも再骨折 40% | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511) |
+| 後内側への弯曲の自然経過 | 自然に良くなることが多く、先天性脛骨偽関節とは分ける | 未照合 (一般的な記載) | — |
 
 ## 作者が確認した推定値
 

@@ -135,9 +135,14 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, waist } = spec;
+  if (waist?.amount) {
+    const [l, u, a] = toLocal(f, p);
+    const w = 1 - waist.amount * Math.max(0, 1 - ((u - waist.at[1]) / waist.half) ** 2) ** 2;
+    if (w < 1) p = fromLocal(f, [waist.at[0] + (l - waist.at[0]) * w, u, waist.at[2] + (a - waist.at[2]) * w]);
+  }
   if (twist?.angle) {
     const [l, u, a] = toLocal(f, p);
     const r = (twist.angle * Math.max(0, Math.min(1, (twist.from - u) / (twist.from - twist.to))) * Math.PI) / 180;
@@ -248,6 +253,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
     const tether = b?.tether ?? a?.tether;
     const twist = b?.twist ?? a?.twist;
+    const waist = b?.waist ?? a?.waist;
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
@@ -260,6 +266,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
+      ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
       ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),
       ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
       ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
@@ -536,6 +543,25 @@ export function tibialBoneTransport(side: Side, m: { resected?: boolean; moved?:
       { planes: [] },
     ],
   }];
+}
+
+/** 先天性脛骨偽関節の高さと、やせた範囲 (推定) */
+export const CPT = { level: -255, half: 26, tibia: [3, -255, 11] as Local, fibula: [23.5, -255, -15.5] as Local };
+
+/**
+ * 先天性脛骨偽関節。骨端がやせて先細りになり、遠位が内側うしろへ傾いて、前外側に凸に曲がる。
+ * angle: 前額面と矢状面で傾く角度 (度)、resected: 偽関節のまわり 16 mm を切り取る、gap: 切り取ったすき間を詰める量 (mm)
+ */
+export function congenitalTibialPseudarthrosis(side: Side, m: { angle?: number; resected?: boolean; closed?: number } = {}): FractureSpec[] {
+  const { angle = 0, resected = false, closed = 0 } = m;
+  const distal: FragmentSpec = { planes: [], pivot: CPT.tibia, rotate: [angle * 1.1, 0, -angle], shift: [0, closed, 0] };
+  const cuts: FragmentSpec[] = resected
+    ? [{ planes: [{ n: [0, 1, 0], k: CPT.level - 8 }, { n: [0, -1, 0], k: -(CPT.level + 8) }], removed: true }, { planes: [{ n: [0, 1, 0], k: CPT.level }] }]
+    : [{ planes: [{ n: [0, 1, 0], k: CPT.level - 0.6 }, { n: [0, -1, 0], k: -(CPT.level + 0.6) }], removed: true }, { planes: [{ n: [0, 1, 0], k: CPT.level }] }];
+  return [
+    ...(["tibia", "fibula"] as const).map((b): FractureSpec => ({ bone: `${b}_${side}`, osteotomy: resected, waist: { at: CPT[b], half: CPT.half, amount: 0.72 }, fragments: [...cuts, distal] })),
+    ...movedFoot(side, distal),
+  ];
 }
 
 const METAPHYSEAL_LEVEL = -40;

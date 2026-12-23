@@ -1,4 +1,4 @@
-import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -27,6 +27,7 @@ const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus
 const FRAME_FOCUS = [...SHANK, "plantar_fascia1_5_L"];
 const RIGHT_LEG = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const RING = { kind: "ringFixator" as const, side: "L" as const };
+const CPT_BROKEN: SceneSpec = { fractures: congenitalTibialPseudarthrosis("L", { angle: 14 }), showResected: false, soft: none, jointLigaments: [{ kind: "tibialHamartoma", side: "L" }] };
 const TRANSPORT_RING = { ...RING, transport: true };
 const regenerate = (mature?: boolean) => ({ kind: "tibialRegenerate" as const, side: "L" as const, ...(mature && { mature }) });
 const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, external: 10, shortening: 12, lateral: 9, posterior: 5 }), soft: none };
@@ -423,6 +424,94 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Lengthened",
       assumptions: [STEP_ASSUMPTION_EN, "The leg before surgery is simply this model's bone, taken as the shorter side. The amount of lengthening (40 mm)", "The level of the cuts, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone"],
+    },
+  },
+  {
+    id: "congenital-tibial-pseudarthrosis",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "先天性脛骨偽関節 (左)",
+    name_en: "Congenital pseudarthrosis of the tibia (left)",
+    summary: "脛骨の遠位が細くやせて前外側へ曲がり、折れてつながらない。まわりを厚くなった骨膜と線維の組織 (赤) が取り巻く。",
+    points: [
+      "14〜25 万人の出生に 1 人のまれな病気。神経線維腫症 1 型を伴うことが多い",
+      "まわりの線維の組織が骨を吸収する細胞を増やし、骨を作る働きを弱めると考えられている",
+      "生まれたときから脛骨が前外側へ曲がっている。後内側への弯曲は自然に良くなることが多く、別の病気として扱う",
+      "まだ折れていなければ、装具で骨折を防ぐのが基本",
+      "腓骨も偽関節になることがあり、足首が外反する。脚の長さの差も出る",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: FRAME_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: CPT_BROKEN,
+    beforeLabel: "正常",
+    afterLabel: "偽関節",
+    assumptions: ["骨がやせた範囲と太さ、曲がりの角度 (前額面 14°・矢状面 15°)、偽関節の高さ", "線維の組織の大きさと形", "子どもの病気だが、大人の骨で描いている"],
+    en: {
+      name: "Congenital pseudarthrosis of the tibia (left)",
+      summary: "The lower tibia is thin and bowed forwards and outwards, and has broken without uniting. Thickened periosteum and fibrous tissue (red) surround it.",
+      points: [
+        "A rare condition, in 1 of 140,000–250,000 births. Many patients have neurofibromatosis type 1",
+        "The fibrous tissue is thought to increase bone resorption and weaken bone formation",
+        "The tibia is bowed forwards and outwards from birth. Bowing backwards and inwards is a different condition that usually improves by itself",
+        "As long as the bone has not broken, a brace is used to prevent a fracture",
+        "The fibula may be affected as well, and the ankle then drifts into valgus. The leg also becomes shorter",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Pseudarthrosis",
+      assumptions: ["The extent and degree of thinning, the angles of the bow (14° frontal, 15° sagittal) and the level", "The size and shape of the fibrous tissue", "This is a disease of children, but adult bones are used"],
+    },
+  },
+  {
+    id: "congenital-pseudarthrosis-surgery",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "先天性脛骨偽関節の手術 (左、切除・ロッド・骨移植)",
+    name_en: "Surgery for congenital pseudarthrosis of the tibia (left, resection, rod and graft)",
+    summary: "まわりの線維の組織とやせた骨の端を切り取り、曲がりを直して髄内にロッドを通し、つなぎ目を移植骨 (橙) で包む。",
+    points: [
+      "折れたあとは手術が要る。どの方法がもっとも良いか、何歳で行うのがよいかは、まだ決まっていない",
+      "骨が付く割合は総説の平均で 72% (21〜100%)。付いても再び折れることが多く、全例が付いて 40% が再骨折したという報告がある",
+      "髄内のロッドは骨を中から支え、再骨折を減らす目的で成長が終わるまで残すことが多い",
+      "ロッドだけでは回旋が止まらないので、ギプスか輪状の創外固定を合わせる (図には描いていない)",
+      "切り取った分だけ脚が短くなる。あとから近位で骨を延ばすことがある",
+      "腓骨も偽関節なら一緒に治し、足首の外反を防ぐ",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: FRAME_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: CPT_BROKEN,
+    steps: (_, after) => [
+      { fractures: congenitalTibialPseudarthrosis("L", { angle: 14, resected: true }), showResected: false, soft: none },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    after: { fractures: congenitalTibialPseudarthrosis("L", { resected: true, closed: 16 }), showResected: false, soft: none, ghost: ["tibia_L"], implants: [{ kind: "tibialRod", side: "L" }, { kind: "tibialCuffGraft", side: "L" }] },
+    stepLabels: ["線維の組織と、やせた骨の端を切り取る", "曲がりを直して骨を寄せ、ロッドを通す", "つなぎ目を移植骨で包む"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "切り取る長さ (脛骨・腓骨とも 16 mm)、骨がやせた範囲と太さ、曲がりの角度", "ロッドの太さ (5 mm)・長さと、移植骨の大きさ・形。成長に合わせて伸びるロッドや、足首を貫く入れ方もある", "子どもの手術だが、大人の骨で描いている"],
+    en: {
+      name: "Surgery for congenital pseudarthrosis of the tibia (left, resection, rod and graft)",
+      summary: "The fibrous tissue and the thin bone ends are removed, the bow is corrected, a rod is passed down the canal, and the junction is wrapped in bone graft (orange).",
+      points: [
+        "Surgery is needed once the bone has broken. The best method and the best age are not settled",
+        "The mean union rate in a review was 72% (21–100%). The bone often breaks again after it has united: in one report all united but 40% broke again",
+        "The rod supports the bone from inside. It is often left until growth ends to reduce refracture",
+        "A rod alone does not stop rotation, so a cast or a ring fixator is added (not drawn)",
+        "The leg becomes shorter by the length removed. The bone may be lengthened near its upper end later",
+        "If the fibula is affected it is treated at the same time to prevent valgus of the ankle",
+      ],
+      steps: ["Remove the fibrous tissue and the thin bone ends", "Correct the bow, bring the bones together and pass a rod", "Wrap the junction in bone graft"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The length removed (16 mm from both tibia and fibula), the extent and degree of thinning and the angles of the bow", "The diameter (5 mm) and length of the rod and the size and shape of the graft. Rods that lengthen with growth or that cross the ankle are also used", "This is an operation in children, but adult bones are used"],
     },
   },
   {

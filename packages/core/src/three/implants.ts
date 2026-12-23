@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { CPT, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -506,6 +506,7 @@ export class Implants {
     meniscus: MATERIALS.meniscus(),
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
     ganglion: new THREE.MeshStandardMaterial({ color: 0x8fc7d8, roughness: 0.25, transparent: true, opacity: 0.72 }),
+    cuffGraft: new THREE.MeshStandardMaterial({ color: 0xe8a24a, roughness: 0.9, transparent: true, opacity: 0.8, side: THREE.DoubleSide }),
     stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
@@ -664,6 +665,7 @@ export class Implants {
       case "lesserTuberosityScrews":
       case "hamstringAnchors":
       case "femoralAugmentationPlate":
+      case "tibialRod":
       case "ringFixator":
       case "tibialRegenerate":
       case "kneeFixatorPins":
@@ -1166,6 +1168,10 @@ export class Implants {
         return this.addHamstringAnchors(ctx, spec.side);
       case "femoralAugmentationPlate":
         return this.addFemoralAugmentationPlate(ctx, spec.side);
+      case "tibialRod":
+        return this.addTibialRod(ctx, spec.side);
+      case "tibialCuffGraft":
+        return this.addTibialCuff(ctx, spec.side, true);
       case "ringFixator":
         return this.addRingFixator(ctx, spec.side, !!spec.transport);
       case "tibialRegenerate":
@@ -1205,6 +1211,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "tibialHamartoma":
+        return this.addTibialCuff(ctx, spec.side, false);
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn);
       case "gluteusMedius":
@@ -2804,6 +2812,37 @@ export class Implants {
       rods.add(cylinderBetween(first.clone().addScaledVector(dir, -9), last.clone().addScaledVector(dir, 9), 2.8, this.materials.rod));
     }
     this.attach(ctx, bone, fromLocal(f, [0, levels[0], 8]), rods);
+  }
+
+  /** 先天性脛骨偽関節を貫く細いロッド (直径 5 mm。推定)。髄内釘と同じ通り道で、近位の骨片に付ける */
+  private addTibialRod(ctx: SceneContext, side: Side): void {
+    const pts = new THREE.CatmullRomCurve3([1, 2, 3, 4, 5].map((i) => v3(ctx.local(`tibial_nail${i}_${side}`)))).getSpacedPoints(50);
+    const g = new THREE.Group();
+    for (let i = 0; i < 50; i++) g.add(cylinderBetween(pts[i], pts[i + 1], 2.5, this.materials.ti, i === 49 ? 1.5 : 2.5));
+    const mesh = new THREE.Group();
+    mesh.name = `tibial-rod-${side}`;
+    mesh.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    mesh.add(mergeParts(g, this.materials.ti));
+    this.attach(ctx, `tibia_${side}`, ctx.local(`tibial_nail1_${side}`), mesh);
+  }
+
+  /** 先天性脛骨偽関節を包むもの。graft: つなぎ目を包む移植骨、それ以外は、厚くなった骨膜と線維の組織 (大きさと形は推定) */
+  private addTibialCuff(ctx: SceneContext, side: Side, graft: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const [l0, u0, a0] = CPT.tibia;
+    const [mid, half, thick] = graft ? [u0 + 8, 20, 6] : [u0, 19, 5];
+    const rings = Array.from({ length: 29 }, (_, i) => {
+      const t = i / 14 - 1;
+      return Array.from({ length: 48 }, (_, j) => {
+        const q = (j / 48) * 2 * Math.PI;
+        const r = 5 + thick * Math.sqrt(Math.max(0, 1 - t ** 4)) * (1 + 0.09 * Math.sin(3 * q + 4 * t) + 0.06 * Math.sin(5 * q - 6 * t));
+        return v3(fromLocal(f, [l0 + r * Math.cos(q), mid + half * t, a0 + r * Math.sin(q)]));
+      });
+    });
+    const mesh = new THREE.Mesh(loft(rings), graft ? this.materials.cuffGraft : this.materials.stemMembrane);
+    mesh.name = `tibial-${graft ? "cuff-graft" : "hamartoma"}-${side}`;
+    this.attach(ctx, `tibia_${side}`, ctx.local(`tibial_nail1_${side}`), mesh);
   }
 
   /** 骨延長でできる新しい骨。骨切りの断面 (このモデルの脛骨から測った) を、開いた骨片の間につなぐ */
