@@ -1,4 +1,4 @@
-import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -16,6 +16,8 @@ const MEDIAL: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "malleol
 
 /** 踵骨は足の真横から見る。外果が関節面に重なるので腓骨を透かす */
 const HEEL: SceneSpec = { soft: none, heading: 32, ghost: ["fibula_L"], overlays: ["boehlerL"] };
+/** 踵骨を縦に切った断面 */
+const STRESS_HEEL_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "plantar_fascia1_1_L"];
 const HEEL_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "calcaneal_plate1_L", "ankle_center_L"];
 /** 真横から見ると背後に重なる右足 */
 const OTHER_FOOT = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
@@ -1811,6 +1813,47 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The length of bone removed (about 6 mm in all) and the width (1.6 mm) and position of the wire", "The wire stops in the proximal phalanx. It may be passed into the metatarsal if the base is unstable", "Treatment of the tendons and capsule is not drawn"],
+    },
+  },
+  {
+    id: "calcaneal-stress-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "踵骨の疲労骨折 (左)",
+    name_en: "Calcaneal stress fracture (left)",
+    summary: "走る・行進するなどのくり返しの負担で、踵の骨の後ろ寄りに細かい骨折ができる。骨の梁 (骨梁) を横切る帯 (赤) として見える。踵骨を縦に切った断面を、外側から見た図。",
+    points: [
+      "長距離走、バスケットボール、行進をくり返す新兵に多い。急に練習量を増やしたとき、骨が弱い人に起こりやすい",
+      "踵を両側からつまむように押すと痛む (スクイーズテスト)。底の内側が痛む足底腱膜炎と見分ける",
+      "踵骨の後ろの上寄りにできることがいちばん多い。前方突起や内側の結節にもできる",
+      "はじめの X 線では写らないことが多い。のちに、骨梁に直角の白い線 (硬化) が見える。早く見つけるには MRI",
+      "治りやすい部位で、ふつう手術はしない。数週間は体重をかけるのを控え、痛みがなくなってから少しずつ運動に戻る",
+    ],
+    groups: GROUPS,
+    focus: STRESS_HEEL_FOCUS,
+    hidden: OTHER_FOOT,
+    section: { landmark: "calcaneal_tuberosity_L", plane: "sagittal", offset: 6, fill: true },
+    view: "left",
+    measures: [],
+    before: { ...HEEL, overlays: [] },
+    after: { ...HEEL, overlays: [], fractures: [calcanealStressFracture("L")] },
+    beforeLabel: "正常",
+    afterLabel: "疲労骨折",
+    assumptions: ["骨折の帯の位置 (踵の後ろの面の約 14 mm 前)・傾き・深さ・幅 (2.4 mm)。見分けやすいように太くしている", "骨の中のむくみ (MRI で写る) と、骨梁の向きは描いていない"],
+    en: {
+      name: "Calcaneal stress fracture (left)",
+      summary: "Repeated load from running or marching produces a fine fracture in the back part of the heel bone. It appears as a band (red) across the trabeculae. The heel bone is cut lengthwise and seen from the lateral side.",
+      points: [
+        "Common in long-distance runners, basketball players and military recruits who march repeatedly, after a sudden rise in training or in weak bone",
+        "Squeezing the heel from both sides is painful (squeeze test). Plantar fasciitis hurts on the medial underside instead",
+        "The upper back part of the calcaneus is the usual site. The anterior process and the medial tuberosity can also be affected",
+        "Early radiographs are often normal. Later a white (sclerotic) line appears at right angles to the trabeculae. MRI shows it early",
+        "It heals readily and rarely needs surgery. Weight-bearing is limited for some weeks, and sport is resumed gradually once the pain has gone",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Stress fracture",
+      assumptions: ["The position (about 14 mm in front of the back of the heel), tilt, depth and width (2.4 mm) of the band. It is drawn thick to make it easy to see", "Marrow oedema (visible on MRI) and the direction of the trabeculae are not drawn"],
     },
   },
   {

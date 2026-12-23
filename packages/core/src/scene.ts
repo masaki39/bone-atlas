@@ -88,7 +88,7 @@ export interface FragmentSpec {
   /** 切除する (赤い半透明で残す) */
   removed?: boolean;
   /** 骨ではなく人工関節の部品や、詰めた移植骨、壊死した骨、軟骨として描く (もとの骨の形のまま、材料だけを変える) */
-  material?: "metal" | "polyethylene" | "graft" | "necrotic" | "cartilage";
+  material?: "metal" | "polyethylene" | "graft" | "necrotic" | "cartilage" | "stress";
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
