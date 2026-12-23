@@ -1,4 +1,4 @@
-import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -104,6 +104,17 @@ const phalanxBroken: SceneSpec = { soft: none, fractures: proximalPhalanxFractur
 /** 骨の中の鋼線が見えるように指の骨を透かし、曲がりも分かるように親指の側へ回って見る */
 const PHALANX_CLEAR = { ghost: ["finger2_L"], heading: 40 };
 const PHALANX_FOCUS = ["finger2_pp_L", "finger2_dip_L", "phalanx_wire1_L"];
+
+/** デュピュイトラン拘縮 (右の薬指)。小指の側から見る。手前に来る小指は透かす */
+const palm = (mp: number, pip: number, state?: "swollen" | "released"): SceneSpec => ({
+  soft: none,
+  heading: 25,
+  ghost: ["finger5_R", "metacarpal5_R"],
+  ...((mp || pip) && { fractures: [ringFingerFlexion("R", { mp, pip })] }),
+  jointLigaments: [{ kind: "palmarCord", side: "R", ...(state && { [state]: true }) }],
+});
+const DUPUYTREN_HIDDEN = [...LEFT_ARM, "humerus_R"];
+const DUPUYTREN_FOCUS = ["palmar_cord1_R", "finger4_pip_R", "palmar_cord8_R", "finger4_mp_R"];
 
 /** 骨性槌指 (左の示指)。ほかの指を隠し、親指の側から DIP 関節を見る */
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
@@ -1708,6 +1719,91 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The depth of the wires and the length left outside (they are cut short outside the skin). They are drawn 0.9 mm thick", "The bend during surgery (60°) and the movement of the fragment", "Skin and nail are not drawn"],
+    },
+  },
+  {
+    id: "dupuytren-contracture",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "デュピュイトラン拘縮 (右の薬指)",
+    name_en: "Dupuytren contracture (right ring finger)",
+    summary: "手のひらの腱膜が縄のように太く縮み (索)、薬指が曲がったまま伸びなくなる。右手を小指の側から見た図。",
+    points: [
+      "手のひらの皮膚のすぐ下に、指へ向かう縦の線維の束 (手掌腱膜) がある。ここに結節ができ、やがて太く縮んだ索になって、指を手のひらへ引き込む",
+      "腱の病気ではない。索は屈筋腱より浅い所にあり、指はほかの手で押しても伸びきらない",
+      "薬指と小指に多い。世界の有病率は 8.2% と見積もられ、年齢とともに増える。男性は女性の 3.5〜9 倍だが、80 歳を過ぎると差がなくなる",
+      "家族歴・糖尿病・飲酒・喫煙との関連が報告されている。若くして始まる人や家族歴のある人は、進みが速く、再発もしやすい",
+      "まっすぐ指へ向かう索は、おもに付け根の MP 関節を曲げる。らせん状の索は PIP 関節を曲げ、指の神経と血管を中央の浅い所へ押し出すので、手術で傷つけやすい",
+      "手のひらと指を机にぴったり付けられなければ陽性 (テーブルトップテスト)。結節や索だけで指が伸びるうちは、様子をみる",
+    ],
+    groups: GROUPS,
+    focus: DUPUYTREN_FOCUS,
+    hidden: DUPUYTREN_HIDDEN,
+    view: "left",
+    measures: [],
+    before: palm(0, 0),
+    after: palm(45, 50, "swollen"),
+    beforeLabel: "正常",
+    afterLabel: "拘縮",
+    assumptions: ["曲がりの角度 (MP 関節 45°、PIP 関節 50°)", "索と結節の太さ・長さ・付く場所。1 本のまっすぐな索として単純にした (らせん状の索や、隣の指へつながる索は描いていない)", "皮膚・屈筋腱・神経は描いていない"],
+    en: {
+      name: "Dupuytren contracture (right ring finger)",
+      summary: "The fascia of the palm thickens and shortens into a rope-like cord, and the ring finger can no longer be straightened. The right hand is seen from the little finger side.",
+      points: [
+        "Lengthwise bands of fibres (the palmar fascia) run toward the fingers just under the skin of the palm. Nodules form in them and mature into thick, shortened cords that draw the finger into the palm",
+        "This is not a tendon disease. The cord lies superficial to the flexor tendons, and the finger cannot be fully straightened even with the other hand",
+        "The ring and little fingers are most often affected. Worldwide prevalence is estimated at 8.2% and rises with age. Men are affected 3.5–9 times as often as women, but the difference disappears after the age of 80",
+        "Family history, diabetes, alcohol and smoking are associated. Disease that starts young or runs in the family progresses faster and recurs more often",
+        "A cord running straight to the finger mainly bends the MP joint. A spiral cord bends the PIP joint and pushes the digital nerve and vessels toward the midline and the surface, where surgery can injure them",
+        "The tabletop test is positive when the palm and fingers cannot be laid flat on a table. Nodules or cords alone are observed while the finger still straightens",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Contracture",
+      assumptions: ["The angles of the contracture (45° at the MP joint, 50° at the PIP joint)", "Thickness, length and attachments of the cord and nodule. It is simplified to one straight cord (spiral cords and cords to the neighbouring fingers are not drawn)", "Skin, flexor tendons and nerves are not drawn"],
+    },
+  },
+  {
+    id: "limited-fasciectomy",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "部分腱膜切除 (デュピュイトラン拘縮。右の薬指)",
+    name_en: "Limited fasciectomy (Dupuytren contracture, right ring finger)",
+    summary: "太く縮んだ索だけを切り取り、薬指を伸ばす。右手を小指の側から見た図。",
+    points: [
+      "MP 関節が 30° を超えて曲がったとき、または PIP 関節が少しでも曲がって伸びないときが、手術を考える目安",
+      "病気の索と結節だけを切り取り、周りの正常な腱膜は残す。皮膚はジグザグに切るなどして、縫い目が縮んで指を引かないようにする",
+      "索を切る前に、指の両わきの神経と血管を見つけて守る。指の神経の損傷は 3.4%、血管の損傷は 2% という報告がある",
+      "PIP 関節は、長く曲がっていると関節そのものも硬くなり、MP 関節より伸びにくく、再発も多い",
+      "治る病気ではなく、手術のあとも再び曲がることがある。5 年での再発は、部分腱膜切除で 20.9%、皮膚の上から針で索を切る方法で 84.9% という比較試験がある。針は傷が小さく回復が早い",
+    ],
+    groups: GROUPS,
+    focus: DUPUYTREN_FOCUS,
+    hidden: DUPUYTREN_HIDDEN,
+    view: "left",
+    measures: [],
+    before: palm(45, 50, "swollen"),
+    steps: () => [palm(45, 50, "released")],
+    after: palm(0, 8, "released"),
+    stepLabels: ["索の切除", "指を伸ばす"],
+    beforeLabel: "術前",
+    afterLabel: "術後",
+    assumptions: [STEP_ASSUMPTION, "切り取る範囲と、手首側に残る腱膜の長さ", "術前の曲がりの角度と、術後に PIP 関節に残る曲がり (8°)", "皮膚・屈筋腱・神経・血管は描いていない"],
+    en: {
+      name: "Limited fasciectomy (Dupuytren contracture, right ring finger)",
+      summary: "Only the thickened, shortened cord is removed and the ring finger is straightened. The right hand is seen from the little finger side.",
+      points: [
+        "Surgery is considered when the MP joint is bent by more than 30°, or when the PIP joint has any contracture",
+        "Only the diseased cord and nodules are removed and the healthy fascia around them is kept. The skin is cut in a zigzag or similar pattern so that the scar does not shorten and pull on the finger",
+        "The nerves and vessels on both sides of the finger are found and protected before the cord is cut. Digital nerve injury in 3.4% and vascular injury in 2% have been reported",
+        "A PIP joint that has been bent for long becomes stiff itself, so it straightens less well than the MP joint and recurs more often",
+        "Surgery is not a cure and the finger may bend again. In one trial, recurrence at five years was 20.9% after limited fasciectomy and 84.9% after dividing the cord through the skin with a needle, which leaves a smaller wound and recovers faster",
+      ],
+      steps: ["Cord removed", "Finger straightened"],
+      beforeLabel: "Before",
+      afterLabel: "After",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of the excision and the length of fascia left on the wrist side", "The angles before surgery and the 8° left at the PIP joint afterwards", "Skin, flexor tendons, nerves and vessels are not drawn"],
     },
   },
 ];

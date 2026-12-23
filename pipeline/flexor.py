@@ -15,12 +15,12 @@ SLIP = ((1, 0.28, 5.2, 0.7), (1, 0.41, 4.5, 1.3), (1, 0.56, 3.0, 3.0), (1, 0.74,
 PULLEYS = {"A1": 9.7, "A2": 15.7, "A3": 3.3, "A4": 7.3}
 
 
-def index_chain(meshes: dict[str, trimesh.Trimesh], side: str) -> list[tuple]:
-    """第2中手骨と示指の指骨 3 つの (メッシュ, 重心, 指先の向き, 橈側, 掌側, 近位の端, 長さ)"""
+def index_chain(meshes: dict[str, trimesh.Trimesh], side: str, finger: int = 2) -> list[tuple]:
+    """中手骨と指 (既定は示指) の指骨 3 つの (メッシュ, 重心, 指先の向き, 橈側, 掌側, 近位の端, 長さ)"""
     k = 1.0 if side == "L" else -1.0
-    parts = sorted(meshes[f"finger2_{side}"].split(only_watertight=False), key=lambda p: -p.area)[:3]  # 指骨 3 つ
+    parts = sorted(meshes[f"finger{finger}_{side}"].split(only_watertight=False), key=lambda p: -p.area)[:3]  # 指骨 3 つ
     frames = []
-    for m in [meshes[f"metacarpal2_{side}"], *sorted(parts, key=lambda p: -p.vertices[:, 1].mean())]:
+    for m in [meshes[f"metacarpal{finger}_{side}"], *sorted(parts, key=lambda p: -p.vertices[:, 1].mean())]:
         v = m.vertices
         c = v.mean(0)
         d = np.linalg.svd(v - c, full_matrices=False)[2][0]
