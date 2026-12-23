@@ -404,7 +404,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     name_ja: "踵骨骨折のプレート固定 (左)",
     name_en: "Plating of a calcaneal fracture (left)",
     summary: "踵骨隆起の向きを戻し、沈んだ関節面を持ち上げる。関節面のすぐ下を内側の載距突起へ向かうスクリューで留め、外側のプレートで前後をつなぐ。",
-    points: ["載距突起の骨片は距骨に付いてずれにくいので、スクリューを効かせる足場になる", "外側の L 字形の大きな切開では、創の合併症が最大 37%、感染が最大 20% と報告されている。小さな切開で行う方法が増えている", "手術をするかどうかは意見が分かれる。英国の試験では手術の利点が示されず、合併症と再手術は手術をした群に多かった"],
+    points: ["載距突起の骨片は靱帯で距骨とつながり、整復の基準とスクリューの足場にする。ただし「ずれない」とは限らず、CT の研究では 30〜44% でずれていた", "外側の L 字形の大きな切開では、創の合併症が最大 37%、感染が最大 20% と報告されている。小さな切開で行う方法が増えている", "手術をするかどうかは意見が分かれる。英国の試験では手術の利点が示されず、合併症と再手術は手術をした群に多かった"],
     groups: GROUPS,
     focus: HEEL_FOCUS,
     hidden: OTHER_FOOT,
@@ -424,7 +424,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Plating of a calcaneal fracture (left)",
       summary: "The tuberosity is realigned and the depressed facet is lifted. Screws just under the facet, aimed at the sustentaculum tali on the medial side, hold it, and a lateral plate joins the front and back of the bone.",
-      points: ["The sustentacular fragment tends to stay with the talus, so it gives the screws a firm hold", "Wound complications of up to 37% and infection of up to 20% are reported after the L-shaped extensile lateral approach. Smaller incisions are increasingly used", "Whether to operate is debated. A UK trial showed no benefit from surgery, with more complications and reoperations in the operated group"],
+      points: ["The sustentacular fragment is tied to the talus by ligaments, so it serves as the reference for reduction and as a hold for the screws. It is not always in place, though: CT studies found it displaced in 30–44%", "Wound complications of up to 37% and infection of up to 20% are reported after the L-shaped extensile lateral approach. Smaller incisions are increasingly used", "Whether to operate is debated. A UK trial showed no benefit from surgery, with more complications and reoperations in the operated group"],
       steps: ["Correct the shift and varus of the tuberosity", "Lift the depressed facet", "Hold the facet with screws aimed at the sustentaculum tali", "Join the front and back with a lateral plate"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
@@ -708,7 +708,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     points: [
       "踵骨の付着部から 2〜6 cm 上で切れやすい。血流が乏しい所とされる",
       "うつ伏せでふくらはぎを握っても足先が下がらない (Thompson テスト)。くぼみを触れることと合わせ、診察で診断できる",
-      "ほかの筋で足首を下へ動かせるため、歩けることもあり、見逃されやすい",
+      "ほかの筋で足首を下へ動かせるため、歩けることもある。最初の診察で最大 25% が見逃される",
       "年間 10 万人あたり 7〜40 件で、増えている。若年から中年の男性に多い",
       "手術をしない場合は、つま先を下げた位置で固定し、装具で早くから体重をかけていく",
     ],
@@ -728,7 +728,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       points: [
         "The usual site is 2 to 6 cm above the insertion on the calcaneus, where the blood supply is said to be poor",
         "With the patient face down, squeezing the calf does not move the foot (Thompson test). Together with a palpable gap this makes the diagnosis at the bedside",
-        "Other muscles can still push the foot down, so some patients can walk and the injury is easily missed",
+        "Other muscles can still push the foot down, so some patients can walk. Up to 25% are missed at the first visit",
         "It affects 7 to 40 people per 100,000 a year and is increasing, mostly in young to middle-aged men",
         "Without surgery the foot is held pointing down, then loaded early in a brace",
       ],
