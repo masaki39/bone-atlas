@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `patellofemoral-osteoarthritis` and `patellofemoral-arthroplasty`: an axial slice of the lateral type, and replacement of the trochlea and patella (`patellofemoralJoint`).
 - `subtalar-arthritis` and `subtalar-arthrodesis`: worn posterior facets and a two-screw fusion (`subtalarFusionScrew`).
 - `tarsal-coalition` and `tarsal-coalition-resection`: a calcaneonavicular bar and its resection with a fat graft (`tarsalCoalition`, `coalitionResection`).
 - `developmental-hip-dislocation` and `ddh-closed-reduction`: a dislocated hip in developmental dysplasia and the flexed, abducted position that keeps it reduced (`dislocatedHip`).

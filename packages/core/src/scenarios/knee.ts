@@ -1,4 +1,4 @@
-import { partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -131,6 +131,14 @@ const kneeDislocated: SceneSpec = {
   fractures: anteriorKneeDislocation("L", { forward: 34, up: 12, hyper: 6 }),
   jointLigaments: [{ kind: "poplitealArtery", side: "L", torn: true }, { kind: "acl", side: "L", torn: true }, { kind: "pcl", side: "L", torn: true }],
 };
+
+/** 膝蓋大腿関節 (左)。膝蓋骨の高さの輪切りを、上から見る (X 線の軸位像と同じ向き) */
+const PF_FOCUS = ["patella_center_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const PF_HIDDEN = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
+const PF_SECTION: ScenarioDef["section"] = { landmark: "patella_center_L", offset: 6, fill: true };
+const PF: SceneSpec = { soft: none, toesUp: true };
+const PF_WORN = { lateral: 5, narrowing: 1.5, tilt: 0 };
+const pfWorn: SceneSpec = { ...PF, fractures: patellofemoralJoint("L", PF_WORN), implants: (["patella", "trochlea"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -1918,6 +1926,90 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: ["The level of the cut and the shape, length and thickness of the body and stem. No specific product is shown", "The axle linking the femoral and tibial components and the bone cement are not drawn", "The tibial component is drawn as in the original knee replacement (in practice it is often changed to one with a longer stem)"],
+    },
+  },
+  {
+    id: "patellofemoral-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    name_ja: "膝蓋大腿関節症 (左、外側型)",
+    name_en: "Patellofemoral osteoarthritis (left, lateral type)",
+    summary: "膝蓋骨が外側へずれ、大腿骨の溝 (滑車) の外側とのすき間がなくなる (赤)。左膝の輪切りを上から見た図で、上が前。X 線の軸位像と同じ向き。",
+    points: [
+      "膝蓋骨と大腿骨のあいだだけが傷む関節症。いちばん多いのは外側の関節面が傷む型",
+      "55 歳を超えた人では、女性の 8%、男性の 2% という報告がある",
+      "滑車の溝が浅い人 (滑車形成不全) に起こりやすい。578 例の調査では、78% の側面像にその所見があった",
+      "膝のお皿のうしろが痛み、階段、坂道、しゃがみ込み、長く座ったあとの立ち上がりでつらくなる",
+      "はじめは、運動療法、活動の調整、薬や注射で治療する",
+    ],
+    groups: GROUPS,
+    focus: PF_FOCUS,
+    hidden: PF_HIDDEN,
+    section: PF_SECTION,
+    view: "superior",
+    measures: [],
+    before: PF,
+    after: pfWorn,
+    beforeLabel: "正常",
+    afterLabel: "膝蓋大腿関節症",
+    assumptions: ["膝蓋骨が外側へずれる量 (5 mm) と、すき間が狭くなる量 (1.5 mm)", "傷んだ関節面の位置と広さ", "膝を伸ばした位置で描いている (X 線の軸位像は膝を曲げて撮る)。軟骨・骨棘・滑車の溝の浅さは描いていない"],
+    en: {
+      name: "Patellofemoral osteoarthritis (left, lateral type)",
+      summary: "The patella shifts laterally and the space between it and the lateral side of the femoral groove (trochlea) is lost (red). A slice of the left knee seen from above with the front at the top, as in an axial radiograph.",
+      points: [
+        "Arthritis limited to the joint between the patella and femur. The lateral type is the most common",
+        "Over the age of 55 it is reported in 8% of women and 2% of men",
+        "A shallow groove (trochlear dysplasia) is a strong risk factor. In a review of 578 patients, 78% showed its sign on the lateral radiograph",
+        "Pain is felt behind the kneecap and is worse on stairs and hills, on squatting and on standing up after sitting for a long time",
+        "Treatment starts with exercise, activity changes, medication and injections",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Patellofemoral osteoarthritis",
+      assumptions: ["The lateral shift of the patella (5 mm) and the narrowing (1.5 mm)", "The site and extent of the worn surfaces", "Drawn with the knee straight (axial radiographs are taken with the knee bent). Cartilage, bone spurs and a shallow groove are not drawn"],
+    },
+  },
+  {
+    id: "patellofemoral-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "人工膝蓋大腿関節置換術 (左)",
+    name_en: "Patellofemoral arthroplasty (left)",
+    summary: "大腿骨の溝の前を薄く切って金属の部品をかぶせ、膝蓋骨のうしろをポリエチレン (水色) に置き換える。脛骨との関節と靱帯は残す。正面から見て、膝蓋骨を透かした図。",
+    points: [
+      "手術によらない治療で良くならない、膝蓋大腿関節だけの関節症に行う",
+      "大腿骨と脛骨のあいだにも関節症があるときは向かず、人工膝関節全置換術を選ぶ",
+      "滑車の前を平らに切る今の型は、もとの溝の浅さもいっしょに直せる",
+      "10 年後に残っている割合は、登録データで 85%。全置換術の 95% より低い",
+      "入れ直しの理由でいちばん多いのは、残した脛骨との関節に関節症が進むこと (42%)",
+    ],
+    groups: GROUPS,
+    focus: PF_FOCUS,
+    hidden: PF_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...pfWorn, toesUp: false, ghost: ["patella_L"] },
+    after: { soft: none, ghost: ["patella_L"], showResected: false, fractures: patellofemoralJoint("L", { stage: "implant" }) },
+    steps: (before) => [{ ...before, implants: [], showResected: true, fractures: patellofemoralJoint("L", { stage: "cut" }) }],
+    stepLabels: ["大腿骨の溝の前と、膝蓋骨のうしろを平らに切る (赤い部分)", "金属とポリエチレンの部品を入れ、膝蓋骨を溝の中央に戻す"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る位置と厚さ、部品の大きさと輪郭は、このモデルの骨に合わせて決めた値", "部品の表面は、もとの骨の形をそのまま使っている。実際の膝蓋骨の部品は丸いドーム形が多い"],
+    en: {
+      name: "Patellofemoral arthroplasty (left)",
+      summary: "A thin slice is cut from the front of the femoral groove and covered with metal, and the back of the patella is replaced with polyethylene (light blue). The joint with the tibia and the ligaments are kept. Seen from the front with the patella made transparent.",
+      points: [
+        "Done for arthritis limited to the patellofemoral joint when treatment without surgery has failed",
+        "It is not suited to knees that also have arthritis between the femur and tibia, for which total knee arthroplasty is chosen",
+        "Current designs replace the front of the trochlea with a flat cut, which also removes a shallow groove",
+        "In registry data 85% are still in place after 10 years, lower than the 95% of total knee arthroplasty",
+        "The most common reason for revision is arthritis developing in the joint with the tibia that was kept (42%)",
+      ],
+      steps: ["Cut the front of the femoral groove and the back of the patella flat (red)", "Fit the metal and polyethylene parts and centre the patella in the groove"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and thickness of the cuts and the size and outline of the parts are chosen to fit this model", "The surfaces of the parts keep the shape of the original bone. Real patellar parts are usually round domes"],
     },
   },
 ];

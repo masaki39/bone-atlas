@@ -1989,6 +1989,27 @@ export function partialKnee(side: Side, { varus = 0, narrowing = 0, stage }: { v
   ];
 }
 
+// ------------------------------------------------------------ 膝蓋大腿関節
+
+/** 滑車を前の皮質と段差なく切る面と、部品の上の縁・上の角の丸み (mm。このモデルの骨に合わせて決めた値) */
+const TROCHLEAR_COMPONENT: CutPlane[] = [kneePlane([0, -0.147, 0.989], 14.6), kneePlane([0, -1, 0], -52), kneePlane([-0.6, -0.8, 0], -52), kneePlane([0.6, -0.8, 0], -46)];
+/** 膝蓋骨のうしろを平らに切る深さ (膝蓋骨の中心から後ろへ mm) */
+const PATELLAR_CUT: CutPlane = { n: [0, 0, -1], k: 0.5 };
+
+/**
+ * 膝蓋大腿関節症と、膝蓋大腿関節だけの人工関節。
+ * lateral: 膝蓋骨が外側へずれる量 (mm)、narrowing: 関節の隙間が狭くなる量 (mm)、tilt: 外側へ傾く角度 (度)。
+ * stage: cut は骨を切った状態、implant は部品をかぶせた状態。
+ */
+export function patellofemoralJoint(side: Side, { lateral = 0, narrowing = 0, tilt = 0, stage }: { lateral?: number; narrowing?: number; tilt?: number; stage?: "cut" | "implant" } = {}): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], rotate: [0, tilt, 0], shift: [lateral, 0, -narrowing] };
+  const part = (planes: CutPlane[], material: FragmentSpec["material"], base: FragmentSpec): FragmentSpec => ({ ...base, planes, ...(stage === "cut" ? { removed: true } : { material }) });
+  return [
+    { bone: `femur_${side}`, osteotomy: true, fragments: [...(stage ? [part(TROCHLEAR_COMPONENT, "metal", { planes: [] })] : []), { planes: [] }] },
+    { bone: `patella_${side}`, osteotomy: true, fragments: [...(stage ? [part([PATELLAR_CUT], "polyethylene", move)] : []), move] },
+  ];
+}
+
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
 export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   const [tip, apex, head, prox, dist] = ["femoral_lag_tip", "femoral_head_apex", "femoral_head_center", "femoral_shaft_prox", "femoral_shaft_dist"].map((id) => get(`${id}_${side}`));
