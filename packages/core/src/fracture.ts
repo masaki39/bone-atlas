@@ -1827,6 +1827,23 @@ export function monteggiaFracture(side: Side, amount = 1): FractureSpec[] {
   ];
 }
 
+/** 前腕の回旋の軸 (肘の局所座標): 橈骨頭の中心と、尺骨頭へ向かう向き */
+export const FOREARM_AXIS = { head: [23.2, -12.5, 11.9] as Vec3, dir: normalize([14.1, -216.7, 43.5]) as Vec3 };
+
+/** 前腕の回内 (度。0 はモデルの回外位)。橈骨と手が、橈骨頭と尺骨頭を結ぶ軸のまわりに回る (尺骨は動かさない) */
+export function forearmPronation(side: Side, deg: number): FractureSpec[] {
+  const [x, y, z] = FOREARM_AXIS.dir;
+  const t = (deg * Math.PI) / 180;
+  const [c, s, k] = [Math.cos(t), Math.sin(t), 1 - Math.cos(t)];
+  // 軸まわりの回転行列を、moveFragment の順 (u → a → l) の角度に分ける
+  const deg3 = (v: number) => (v * 180) / Math.PI;
+  const ra = -Math.asin(k * x * y - s * z);
+  const ru = Math.atan2(k * x * z + s * y, c + k * x * x);
+  const rl = Math.atan2(k * z * y + s * x, c + k * y * y);
+  const all: FragmentSpec = { planes: [], pivot: FOREARM_AXIS.head, rotate: [deg3(rl), deg3(ru), deg3(ra)] };
+  return ["radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, osteotomy: true, fragments: [all] }));
+}
+
 /**
  * ガレアッツィ骨折。橈骨が遠位寄りで折れて短縮し、遠位の骨片と手が掌側へずれる。残った尺骨の頭が背側へ外れる。
  * amount: 0 で整復位、1 で受傷後。動く量は推定。

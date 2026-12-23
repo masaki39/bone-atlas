@@ -656,6 +656,10 @@
 | 肩峰下の痛みの割合と手術の始まり | 肩の痛みの最大 70%。手術は 1972 年から | 一致 (全文) | [PMC5803129](https://pmc.ncbi.nlm.nih.gov/articles/PMC5803129) |
 | 肩峰下除圧術の効果 | 見せかけの手術と差がない (6 か月・10 年)。運動療法とも 10 年で差がない。2019 年の BMJ の推奨と Cochrane は行わないよう強く推奨 | 一致 (全文) | [PMC5803129](https://pmc.ncbi.nlm.nih.gov/articles/PMC5803129)、[PMC12670246](https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246) |
 | 腕を上げる途中の痛みの範囲 | 60〜120° くらい | 未照合 (教科書的な説明) |  |
+| 肘内障の年齢と起こり方 | 6 か月〜6 歳。伸ばして回内した腕を引かれ、輪状靱帯が関節に入り込む | 一致 (全文) | [PMC13437855](https://pmc.ncbi.nlm.nih.gov/articles/PMC13437855)、[PMC12088284](https://pmc.ncbi.nlm.nih.gov/articles/PMC12088284) |
+| 肘内障の 1 回目の整復の割合 | 116 人で、回内法 85%、回外・屈曲法 53% | 一致 (全文) | [PMC6394198](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394198) |
+| 肘内障の再発 | 1359 人で、回内法 4.0%、回外・屈曲法 7.7% | 一致 (全文) | [PMC13437855](https://pmc.ncbi.nlm.nih.gov/articles/PMC13437855) |
+| 肘内障で X 線を撮る場面 | 転倒・腫れ・骨の圧痛があるとき | 未照合 (一般的な説明) |  |
 
 ## 作者が確認した推定値
 
