@@ -15135,6 +15135,54 @@
       "method": "auto"
     },
     {
+      "id": "femoral_head_screw1_entry_R",
+      "bone": "femur_R",
+      "name_en": "Femoral head fragment screw 1, entry",
+      "name_ja": "大腿骨頭の骨片のスクリュー 1 の刺入点",
+      "position": [
+        -76.16,
+        -5.17,
+        18.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Femoral head fragment screw 1, tip",
+      "name_ja": "大腿骨頭の骨片のスクリュー 1 の先端",
+      "position": [
+        -93.75,
+        12.41,
+        -1.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw2_entry_R",
+      "bone": "femur_R",
+      "name_en": "Femoral head fragment screw 2, entry",
+      "name_ja": "大腿骨頭の骨片のスクリュー 2 の刺入点",
+      "position": [
+        -76.27,
+        -17.12,
+        7.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Femoral head fragment screw 2, tip",
+      "name_ja": "大腿骨頭の骨片のスクリュー 2 の先端",
+      "position": [
+        -93.85,
+        0.46,
+        -12.54
+      ],
+      "method": "auto"
+    },
+    {
       "id": "radial_head_center_R",
       "bone": "radius_R",
       "name_en": "Center of the radial head",
@@ -40678,6 +40726,54 @@
         58.64,
         -418.48,
         -0.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw1_entry_L",
+      "bone": "femur_L",
+      "name_en": "Femoral head fragment screw 1, entry",
+      "name_ja": "大腿骨頭の骨片のスクリュー 1 の刺入点",
+      "position": [
+        76.23,
+        -17.35,
+        7.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Femoral head fragment screw 1, tip",
+      "name_ja": "大腿骨頭の骨片のスクリュー 1 の先端",
+      "position": [
+        93.82,
+        0.23,
+        -12.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw2_entry_L",
+      "bone": "femur_L",
+      "name_en": "Femoral head fragment screw 2, entry",
+      "name_ja": "大腿骨頭の骨片のスクリュー 2 の刺入点",
+      "position": [
+        76.08,
+        -5.46,
+        18.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_head_screw2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Femoral head fragment screw 2, tip",
+      "name_ja": "大腿骨頭の骨片のスクリュー 2 の先端",
+      "position": [
+        93.66,
+        12.13,
+        -1.88
       ],
       "method": "auto"
     },

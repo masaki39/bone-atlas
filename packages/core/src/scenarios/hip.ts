@@ -1,4 +1,4 @@
-import { dislocatedHip, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { dislocatedHip, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -83,6 +83,15 @@ const FAI_CONTACT = ["klein1_L", "greater_trochanter_L", "acetabular_edge_L", "h
 const camTorn: SceneSpec = { soft: none, heading: 15, fractures: [camFemur("L")], jointLigaments: hipLabrum(true) };
 /** 寛骨臼が骨頭を余分に覆う角度 (度) */
 const OVERCOVERAGE = 14;
+
+/** 外傷性の後方脱臼 (左)。骨頭が寛骨臼のうしろの上にあり、股関節は屈曲・内転・内旋している */
+const POSTERIOR: HipPosture = { shift: [11, 24, -51], flexion: 25, adduction: 12, internal: 30 };
+const DISLOCATED_FOCUS = ["femoral_head_center_L", "greater_trochanter_L", "ASIS_L", "ischial_tuberosity_L"];
+const outOfJoint = (p: HipPosture): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", p)] });
+/** 大腿骨頭骨折 (左)。骨片が見えるように、寛骨を透かす */
+const headSplit = (m: Parameters<typeof femoralHeadFracture>[1]): SceneSpec => ({ soft: none, heading: 0, ghost: ["hip_L"], fractures: [femoralHeadFracture("L", m)] });
+const HEAD_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_head_screw1_entry_L"];
+const HEAD_SCREWS: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "femoralHeadScrew", side: "L", index }));
 
 /** 発育性股関節形成不全の脱臼 (左)。右の股関節と比べられるように、骨盤の前から見る */
 const DDH_SHIFT = { lateral: 24, up: 40, posterior: 14 };
@@ -1174,6 +1183,132 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The diameter (3.6 mm), bow, entry level and tip position of the nails. The canal is estimated from the outer contour of the bone", "The level and displacement of the fracture", CHILD_BONES[1]],
+    },
+  },
+  {
+    id: "femoral-head-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨頭骨折と股関節後方脱臼 (左、Pipkin II 型)",
+    name_en: "Femoral head fracture with posterior hip dislocation (left, Pipkin II)",
+    summary: "骨頭が後ろへ外れるときに、寛骨臼の縁で骨頭の前内下方が割れる。骨片は寛骨臼に残り、残りの骨頭がうしろの上にある。寛骨は透かしている。",
+    points: [
+      "後方脱臼の 5〜15% に合併する。車の事故で膝をダッシュボードに打つものが多い",
+      "Pipkin 分類: I 型は骨頭窩より下 (体重を受けない所)、II 型は骨頭窩より上に及ぶ。III 型は頸部骨折、IV 型は寛骨臼骨折を伴うもの",
+      "骨片は前内側にあることが多い。この図の II 型では、骨頭窩に付く大腿骨頭靱帯が骨片につながっている",
+      "まず 6 時間以内を目安に整復し、整復後の CT で骨片のずれと、関節の中の遊離片を確かめる",
+      "頸部骨折を見落としたまま徒手整復をすると、頸部がずれることがある。整復の前に必ず確かめる",
+    ],
+    groups: GROUPS,
+    focus: HEAD_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: ["hip_L"] },
+    after: headSplit({ displaced: 5, posture: POSTERIOR }),
+    beforeLabel: "受傷前",
+    afterLabel: "骨折・脱臼",
+    assumptions: ["骨片の大きさと割れ目の向き (骨頭の中心から 7 mm の面)、骨片のずれ (約 5 mm)", "骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°)", "大腿骨頭靱帯・関節唇・関節包・坐骨神経は描いていない"],
+    en: {
+      name: "Femoral head fracture with posterior hip dislocation (left, Pipkin II)",
+      summary: "As the head is driven backwards, the rim of the acetabulum shears off its anterior, medial and lower part. The fragment stays in the socket while the rest of the head lies behind and above it. The hip bone is drawn transparent.",
+      points: [
+        "It accompanies 5–15% of posterior dislocations, often when the knee strikes the dashboard in a car crash",
+        "Pipkin classification: type I lies below the fovea (not weight-bearing) and type II extends above it. Type III adds a femoral neck fracture and type IV an acetabular fracture",
+        "The fragment is usually anteromedial. In the type II shown here, the ligament of the head, attached at the fovea, still holds the fragment",
+        "Reduce the hip first, within about 6 hours, then use CT to check the displacement of the fragment and look for loose bodies in the joint",
+        "Closed reduction with an unrecognised femoral neck fracture can displace the neck. Always check for one beforehand",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured and dislocated",
+      assumptions: ["The size of the fragment and the direction of the fracture (a plane 7 mm from the centre of the head), and its displacement (about 5 mm)", "The position of the head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The ligament of the head, the labrum, the capsule and the sciatic nerve are not drawn"],
+    },
+  },
+  {
+    id: "femoral-head-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨頭骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a femoral head fracture (left)",
+    summary: "脱臼を整復したあとも骨片がずれているときは、手術で骨頭の丸みを戻し、頭のないスクリューで留める。固定後は大腿骨も透かしている。",
+    points: [
+      "整復後のずれが 1 mm 以内で、関節がきちんとはまり、遊離片もなければ、手術をしないこともある",
+      "大きい骨片や、体重を受ける所の骨片は固定する。小さい (2 cm 未満など) もの、粉々のもの、体重を受けない所のものは取り除くこともある",
+      "スクリューの頭は軟骨の面より沈める。飛び出すと寛骨臼の軟骨を傷つける",
+      "前方からの進入か、大転子を切って骨頭を安全に外す方法 (surgical hip dislocation) で、骨片を直接見て留める",
+      "異所性骨化、骨頭壊死、変形性関節症が主な合併症。1 年以上みた報告では、異所性骨化 40%、骨頭壊死 9%",
+    ],
+    groups: GROUPS,
+    focus: HEAD_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: headSplit({ displaced: 5 }),
+    after: { ...headSplit({}), ghost: ["hip_L", "femur_L"], implants: HEAD_SCREWS },
+    steps: () => [headSplit({})],
+    stepLabels: ["骨片を戻し、骨頭の丸みを合わせる", "頭のないスクリュー 2 本で留め、軟骨の面より沈める"],
+    beforeLabel: "整復後 (骨片がずれている)",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の大きさ・割れ目の向き・ずれ (約 5 mm)", "スクリューの径 3.5 mm・長さ 32 mm・位置 (割れ目に垂直に 2 本)・沈める深さ (1 mm)", "骨片まで進入する道と、骨頭を外す操作は描いていない"],
+    en: {
+      name: "Screw fixation of a femoral head fracture (left)",
+      summary: "When the fragment is still displaced after the dislocation is reduced, surgery restores the round head and holds the fragment with headless screws. The femur is also transparent after fixation.",
+      points: [
+        "Surgery may be avoided when the fragment is within 1 mm of its place, the joint is congruent and there are no loose bodies",
+        "Large fragments and those in the weight-bearing area are fixed. Small ones (for example under 2 cm), comminuted ones and those outside the weight-bearing area may be removed",
+        "The screw heads are buried below the cartilage. A proud screw damages the cartilage of the socket",
+        "The fragment is seen directly through an anterior approach or by a safe surgical dislocation with a trochanteric osteotomy",
+        "The main complications are heterotopic ossification, osteonecrosis and osteoarthritis. A series with at least 1 year of follow-up reported heterotopic ossification in 40% and osteonecrosis in 9%",
+      ],
+      steps: ["Put the fragment back and restore the round head", "Fix it with two headless screws, buried below the cartilage"],
+      beforeLabel: "After reduction (fragment displaced)",
+      afterLabel: "After fixation",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment (about 5 mm) and the direction of the fracture", "The screws: 3.5 mm in diameter, 32 mm long, two at right angles to the fracture, buried 1 mm", "The approach to the fragment and the dislocation of the head during surgery are not drawn"],
+    },
+  },
+  {
+    id: "hip-dislocation-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "外傷性股関節後方脱臼の徒手整復 (左、Allis 法)",
+    name_en: "Closed reduction of a traumatic posterior hip dislocation (left, Allis manoeuvre)",
+    summary: "骨頭が寛骨臼のうしろの上に外れている。膝を曲げたまま股関節を 90° まで曲げ、大腿骨を前へ引き上げて、骨頭を寛骨臼に戻す。左の外側から見た図。",
+    points: [
+      "外傷性の脱臼の大半 (約 95%) は後方。脚は屈曲・内転・内旋し、短く見える",
+      "整復は 6 時間以内を目指す。骨頭壊死は 6 時間以内で 4.8%、それを超えると 50% を超えたという報告がある",
+      "うしろへ出た骨頭で坐骨神経 (とくに腓骨神経の成分) が引き伸ばされる。足首が反らせるかを、整復の前とあとに確かめる",
+      "徒手整復は 2 回まで。くり返すと骨頭を傷つける。戻らないときは手術で整復する",
+      "整復の前に頸部骨折がないことを確かめ、整復のあとは CT で関節の中の骨片を探す",
+    ],
+    groups: GROUPS,
+    focus: DISLOCATED_FOCUS,
+    hidden: [...DDH_HIDDEN, "femur_R"],
+    view: "left",
+    measures: [],
+    before: outOfJoint(POSTERIOR),
+    after: outOfJoint({}),
+    steps: () => [outOfJoint({ shift: [14, -2, -46], flexion: 90, adduction: 10, internal: 15 }), outOfJoint({ shift: [20, -6, -24], flexion: 90, adduction: 8, internal: 5 }), outOfJoint({ flexion: 90 })],
+    stepLabels: ["骨盤を押さえ、引っぱりながら股関節を 90° まで曲げる", "大腿骨を前へ引き上げ、骨頭が寛骨臼のうしろの縁を越える", "骨頭が寛骨臼に戻る (コツンと感じることが多い)", "引っぱったまま、ゆっくり伸ばす"],
+    beforeLabel: "脱臼",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "脱臼した骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°)", "整復の途中での骨頭の通り道", "坐骨神経・関節包・筋と、下腿は描いていない"],
+    en: {
+      name: "Closed reduction of a traumatic posterior hip dislocation (left, Allis manoeuvre)",
+      summary: "The head lies behind and above the acetabulum. With the knee bent, the hip is flexed to 90° and the femur is pulled forwards to bring the head back into the socket. Seen from the left side.",
+      points: [
+        "Most traumatic dislocations (about 95%) are posterior. The limb is flexed, adducted, internally rotated and looks short",
+        "Aim to reduce within 6 hours. Osteonecrosis was reported in 4.8% of hips reduced within 6 hours and in more than 50% after that",
+        "The displaced head stretches the sciatic nerve, especially its peroneal division. Check ankle dorsiflexion before and after the reduction",
+        "Closed reduction is tried no more than twice, because repeated attempts damage the head. If it fails, the hip is reduced by open surgery",
+        "Rule out a femoral neck fracture beforehand, and look for fragments in the joint with CT afterwards",
+      ],
+      steps: ["Hold the pelvis and flex the hip to 90° under traction", "Pull the femur forwards so that the head clears the posterior rim", "The head returns to the socket, often with a clunk", "Extend the hip slowly, keeping the traction"],
+      beforeLabel: "Dislocated",
+      afterLabel: "Reduced",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the dislocated head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The path of the head during the reduction", "The sciatic nerve, the capsule, the muscles and the lower leg are not drawn"],
     },
   },
 ];
