@@ -706,6 +706,7 @@ export class Implants {
       case "discoidSutures":
       case "elbowProsthesis":
       case "hammertoeWire":
+      case "charcotBeam":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -874,6 +875,8 @@ export class Implants {
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
+      case "charcotBeam":
+        return this.addLongBolt(ctx, spec.side, `charcot_${spec.column}`, spec.column === "medial" ? 3.25 : 2.75);
       case "discoidSutures":
         return this.addDiscoidSutures(ctx, spec.side);
       case "calcificNeedle":
@@ -1832,6 +1835,25 @@ export class Implants {
     g.name = `${key.replace("_", "-")}-wire-${side}`;
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
+    this.attach(ctx, ctx.atlas.landmark(`${key}_tip_${side}`).bone, b.toArray(), g);
+  }
+
+  /** 頭のない長いボルト。先と手元の 1/5 にねじ山を付ける (太さは推定) */
+  private addLongBolt(ctx: SceneContext, side: Side, key: string, radius: number): void {
+    if (!ctx.atlas.landmarks.has(`${key}_tip_${side}`)) return;
+    const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`${key}${x}_${side}`)));
+    const dir = b.clone().sub(a).normalize();
+    const len = a.distanceTo(b);
+    const g = new THREE.Group();
+    g.name = `${key.replace("_", "-")}-beam-${side}`;
+    g.userData.axis = dir;
+    g.add(cylinderBetween(a, b, radius * 0.82, this.materials.ti));
+    for (const [from, to] of [[0.8, len * 0.2], [len * 0.8, len - 0.8]]) for (let x = from; x < to; x += 1.8) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.84, radius * 0.16, 6, 24), this.materials.ti);
+      ring.position.copy(a).addScaledVector(dir, x);
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+      g.add(ring);
+    }
     this.attach(ctx, ctx.atlas.landmark(`${key}_tip_${side}`).bone, b.toArray(), g);
   }
 

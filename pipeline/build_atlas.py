@@ -86,6 +86,7 @@ import bennett  # noqa: E402
 import thumb_cmc  # noqa: E402
 import discoid  # noqa: E402
 import meniscus_root  # noqa: E402
+import charcot  # noqa: E402
 import hammertoe  # noqa: E402
 import total_elbow  # noqa: E402
 import ulnar_impaction  # noqa: E402
@@ -355,6 +356,7 @@ def main() -> None:
         subtalar.add_subtalar(lm, meshes, s)
         hallux_rigidus.add_hallux_rigidus(lm, meshes[f"metatarsal1_{s}"], meshes[f"toe1_{s}"], s)
         hammertoe.add_hammertoe(lm, meshes[f"toe2_{s}"], s)
+        charcot.add_charcot(lm, meshes, s)
         femoral_physis.add_femoral_physis(lm, meshes[f"femur_{s}"], s)
         tibial_tubercle.add_tibial_tubercle(lm, meshes[f"tibia_{s}"], s)
         tibial_physis.add_tibial_physis(lm, meshes[f"tibia_{s}"], s)

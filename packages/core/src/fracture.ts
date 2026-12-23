@@ -1093,6 +1093,28 @@ export function adultFlatfoot(side: Side, m: { collapse?: number; slide?: number
   });
 }
 
+// ------------------------------------------------------------ シャルコー足
+
+/** 足根中足関節のまん中と、柱がまっすぐになるように中足骨を起こす角度 (度)。pipeline/charcot.py の PIVOT・RAISE と同じ */
+const TMT_CENTER: Local = [0, -14, 62];
+const CHARCOT_RAISE = 7;
+
+/**
+ * シャルコー足 (中足部)。距骨と踵骨が底屈し、足根骨が足の裏へ落ち、中足骨から先が背屈して、足の裏が舟の底のように出る。
+ * collapse: 変形の程度 (0〜1。1 での角度とずれは推定)、aligned: 手術で柱をまっすぐにそろえた状態。
+ */
+export function charcotFoot(side: Side, m: { collapse?: number; aligned?: boolean } = {}): FractureSpec[] {
+  const c = m.aligned ? 0 : (m.collapse ?? 0);
+  const hind: FragmentSpec = { planes: [], pivot: [-12, 2, 13], rotate: [22 * c, 0, 0] };
+  const mid: FragmentSpec = { planes: [], pivot: [-20, 0, 40], rotate: [4 * c, 4 * c, 0], shift: [0, -20 * c, -7 * c] };
+  const fore: FragmentSpec = { planes: [], pivot: TMT_CENTER, rotate: [-(m.aligned ? CHARCOT_RAISE : 18 * c), 8 * c, 0], shift: [2 * c, -16 * c, -11 * c] };
+  return FOOT_BONES.map((b) => ({
+    bone: `${b}_${side}`,
+    frame: `heel_${side}`,
+    fragments: [b === "talus" || b === "calcaneus" ? hind : b.startsWith("metatarsal") || b.startsWith("toe") ? fore : mid],
+  }));
+}
+
 // ------------------------------------------------------------ 先天性内反足
 
 type Turn = Pick<FragmentSpec, "pivot" | "rotate" | "shift">;

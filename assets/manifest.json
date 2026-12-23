@@ -9856,6 +9856,66 @@
       "method": "auto"
     },
     {
+      "id": "charcot_medial_R",
+      "bone": "talus_R",
+      "name_en": "Medial column beam, distal end",
+      "name_ja": "内側柱のボルトの遠位の端",
+      "position": [
+        -96.14,
+        -859.73,
+        112.81
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.67
+      }
+    },
+    {
+      "id": "charcot_medial_tip_R",
+      "bone": "talus_R",
+      "name_en": "Medial column beam, proximal end",
+      "name_ja": "内側柱のボルトの近位の端",
+      "position": [
+        -66.0,
+        -819.64,
+        -1.19
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.67
+      }
+    },
+    {
+      "id": "charcot_lateral_R",
+      "bone": "calcaneus_R",
+      "name_en": "Lateral column beam, distal end",
+      "name_ja": "外側柱のボルトの遠位の端",
+      "position": [
+        -127.47,
+        -852.44,
+        61.02
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.42
+      }
+    },
+    {
+      "id": "charcot_lateral_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Lateral column beam, proximal end",
+      "name_ja": "外側柱のボルトの近位の端",
+      "position": [
+        -73.37,
+        -855.09,
+        -7.32
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.42
+      }
+    },
+    {
       "id": "femoral_metaphyseal_screw1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral metaphyseal screw 1, entry",
@@ -36395,6 +36455,66 @@
         109.1
       ],
       "method": "auto"
+    },
+    {
+      "id": "charcot_medial_L",
+      "bone": "talus_L",
+      "name_en": "Medial column beam, distal end",
+      "name_ja": "内側柱のボルトの遠位の端",
+      "position": [
+        97.87,
+        -859.89,
+        112.34
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.69
+      }
+    },
+    {
+      "id": "charcot_medial_tip_L",
+      "bone": "talus_L",
+      "name_en": "Medial column beam, proximal end",
+      "name_ja": "内側柱のボルトの近位の端",
+      "position": [
+        64.56,
+        -820.45,
+        -0.61
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.69
+      }
+    },
+    {
+      "id": "charcot_lateral_L",
+      "bone": "calcaneus_L",
+      "name_en": "Lateral column beam, distal end",
+      "name_ja": "外側柱のボルトの遠位の端",
+      "position": [
+        119.61,
+        -847.94,
+        49.69
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.96
+      }
+    },
+    {
+      "id": "charcot_lateral_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Lateral column beam, proximal end",
+      "name_ja": "外側柱のボルトの近位の端",
+      "position": [
+        77.55,
+        -857.66,
+        -10.69
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.96
+      }
     },
     {
       "id": "femoral_metaphyseal_screw1_L",
