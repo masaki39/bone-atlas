@@ -133,7 +133,11 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
     const shorter = 1 - w * (loss + lateral * smooth((l + 4) / 16));
     p = fromLocal(f, add(center, [l * (l > 0 ? 1 + widen * w : 1), u > base ? base + (u - base) * shorter : u, a * (1 + widen * w)]));
   }
-  if (bump?.amount) {
+  if (bump?.amount && bump.swell) {
+    // 皮質の肥厚: center (骨の表面) から radius までを dir の向きへ厚くし、縁へ向けてなだらかに消す
+    const w = Math.max(0, 1 - (Math.hypot(...sub(toLocal(f, p), bump.center ?? [0, 0, 0])) / bump.radius) ** 2) ** 2;
+    if (w) p = fromLocal(f, add(toLocal(f, p), scale(normalize(bump.dir), bump.rise * bump.amount * w)));
+  } else if (bump?.amount) {
     const c = bump.center ?? [0, 0, 0];
     const q = sub(toLocal(f, p), c);
     const r = Math.hypot(...q);
@@ -343,6 +347,29 @@ export function femoralShaftFracture(side: Side, m: { flexion?: number; abductio
       { planes: [{ n: [0, 1, 0], k: SHAFT_LEVEL }], pivot: [-37, 32, 0], rotate: [-(m.flexion ?? 0), m.external ?? 0, m.abduction ?? 0] },
       { planes: [], shift: [0, shortening, -posterior] },
     ],
+  };
+}
+
+/** 非定型大腿骨骨折の高さ (小転子の数 cm 下。推定)。外側は横に、中央から内側は下へ 35° 傾く (内側のとげは近位の骨片に付く) */
+const ATYPICAL_LEVEL = -110;
+const ATYPICAL: CutPlane[] = [{ n: [0, -1, 0], k: -ATYPICAL_LEVEL }, { n: [Math.sin((35 * Math.PI) / 180), -Math.cos((35 * Math.PI) / 180), 0], k: Math.cos((35 * Math.PI) / 180) * -ATYPICAL_LEVEL }];
+
+/**
+ * 非定型大腿骨骨折。beak: 外側の皮質の限局した肥厚 (0〜1)、crack: 外側の皮質だけの不完全骨折 (横の裂け目)。
+ * broken: 完全骨折。flexion・abduction・external は近位骨片の角度 (度)、shortening・medial は遠位骨片のずれ (mm)。
+ */
+export function atypicalFemoralFracture(side: Side, m: { beak?: number; crack?: boolean; broken?: { flexion?: number; abduction?: number; external?: number; shortening?: number; medial?: number } } = {}): FractureSpec {
+  const b = m.broken;
+  const crack: FragmentSpec = { planes: [{ n: [0, 1, 0], k: ATYPICAL_LEVEL - 0.7 }, { n: [0, -1, 0], k: -ATYPICAL_LEVEL - 0.7 }, { n: [1, 0, 0], k: 8 }], removed: true };
+  return {
+    bone: `femur_${side}`,
+    bump: { center: [14, ATYPICAL_LEVEL, 0], dir: [1, 0, 0], half: 90, radius: 22, rise: 4, swell: true, amount: m.beak ?? 1, fine: true },
+    fragments: b
+      ? [
+          { planes: ATYPICAL, shift: [-(b.medial ?? 0), b.shortening ?? 0, 0] },
+          { planes: [], pivot: [-37, 32, 0], rotate: [-(b.flexion ?? 0), b.external ?? 0, b.abduction ?? 0] },
+        ]
+      : [...(m.crack ? [crack] : []), { planes: [] }],
   };
 }
 

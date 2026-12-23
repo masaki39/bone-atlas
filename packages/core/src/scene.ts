@@ -105,7 +105,7 @@ export interface FractureSpec {
    * center があれば原点の代わりにそこから測る (踵骨の後上方の突出など)。
    * 面を半径 radius − 4 から radius + rise まで (中心ほど高く) 埋める。もとから外にある面は動かない。amount: 0 でもとの形、1 で膨らんだ形
    */
-  bump?: { center?: [number, number, number]; dir: [number, number, number]; half: number; radius: number; rise: number; amount: number; /** 骨の面が粗い所で、膨らむ範囲だけを細かく割って滑らかにする */ fine?: boolean };
+  bump?: { center?: [number, number, number]; dir: [number, number, number]; half: number; radius: number; rise: number; amount: number; /** 円錐の範囲を球に膨らませるかわりに、center (骨の表面) から radius までを dir の向きへなだらかに厚くする (half は使わない) */ swell?: boolean; /** 骨の面が粗い所で、膨らむ範囲だけを細かく割って滑らかにする */ fine?: boolean };
   /**
    * 骨頭を平たくする (ペルテス病)。center: 骨頭の中心、base: center からの高さ (mm)。これより上を縮める。
    * loss: 高さの減る割合、lateral: 外側の柱でさらに減る割合、widen: 外側と前後へ広がる割合。amount: 0 でもとの形、1 で平たい形
