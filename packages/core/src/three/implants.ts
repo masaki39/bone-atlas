@@ -949,7 +949,7 @@ export class Implants {
         return this.addIliosacralScrew(ctx, spec.side, spec.diameter ?? 7.3);
       case "distalFemoralPlate":
         // 骨幹は細く、顆部で広がる
-        return this.addContouredPlate(ctx, { bone: `femur_${spec.side}`, prefix: "distal_plate", side: spec.side, points: 10, screws: [10, 9, 7], ends: [7, 7], radius: 2.25, name: "distal-femoral-plate", lift: 0.8 }, (q, p) => {
+        return this.addContouredPlate(ctx, { bone: `femur_${spec.side}`, prefix: "distal_plate", side: spec.side, points: 10, screws: [10, 9, 7], ends: [7, 7], radius: 2.25, name: "distal-femoral-plate", lift: 0.8, posed: true }, (q, p) => {
           const t = Math.min(1, Math.max(0, (p[4].y - q.y) / (p[4].y - p[1].y)));
           return { half: 6.5 + 4.5 * t * t * (3 - 2 * t) };
         });

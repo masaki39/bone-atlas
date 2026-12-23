@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `valgus-knee` and `distal-femoral-osteotomy`: valgus of the distal femur and its lateral opening-wedge correction (`distalFemoralValgus()`).
 - `total-wrist-arthroplasty`: bone cuts (`totalWristCuts()`) and components (`wristProsthesis`) of a total wrist replacement.
 - `metatarsal-stress-fracture`: a stress fracture of the second metatarsal shaft and its callus (`metatarsalStressFracture()`, `metatarsalCallus`).
 - `floating-shoulder` and `floating-shoulder-fixation`: clavicle and scapular neck fractures (`floatingShoulder()`) and a posterior scapular neck plate (`scapularNeckPlate`).

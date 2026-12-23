@@ -2282,6 +2282,24 @@ export function proximalTibia(side: Side, { varus = 0, opening }: { varus?: numb
   ];
 }
 
+/** 大腿骨遠位の骨切りの線: 外側の骨幹端の広がりのすぐ上から、内側の皮質の約 7 mm 手前 (内転筋結節の高さの近く) へ。そこが支点 (推定) */
+const DFO_HINGE: Local = [-26, -364, -18];
+const DFO_PLANE: CutPlane = { n: [-0.387, 0.922, 0], k: -325.5 };
+
+/**
+ * 外反膝と、外側開大式の大腿骨遠位骨切り術。大腿骨の遠位・膝蓋骨・下腿・足をいっしょに動かす。
+ * valgus: 大腿骨遠位の外反 (度)、opening: 骨切り部を外側へ開く角度 (度。省略すると骨切りしない)。
+ */
+export function distalFemoralValgus(side: Side, { valgus = 0, opening }: { valgus?: number; opening?: number } = {}): FractureSpec[] {
+  const frame = `femur_${side}`;
+  const bend = { from: -340, to: -385, angle: valgus };
+  const distal: FragmentSpec = { planes: [], pivot: DFO_HINGE, rotate: [0, 0, -(opening ?? 0)] };
+  return [
+    { bone: frame, bend, osteotomy: true, fragments: opening === undefined ? [distal] : [{ planes: [DFO_PLANE] }, distal] },
+    ...["patella", "tibia", "fibula", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, bend, osteotomy: true, fragments: [distal] })),
+  ];
+}
+
 // ------------------------------------------------------------ 寛骨臼
 
 /**
