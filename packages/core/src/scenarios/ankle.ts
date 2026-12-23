@@ -1,4 +1,4 @@
-import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -139,6 +139,12 @@ const SUBTALAR_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "su
 const SUBTALAR_HIDDEN = [...OTHER_FOOT, "fibula_L"];
 const subtalarWorn: SceneSpec = { ...SUBTALAR, implants: (["subtalarCalcaneus", "subtalarTalus"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
 const SUBTALAR_SCREWS: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "subtalarFusionScrew", side: "L", index }));
+
+/** 先天性内反足 (左)。前の外側寄りから見る */
+const CLUB: SceneSpec = { soft: none, heading: 20, jointLigaments: [{ kind: "achilles", side: "L" }] };
+const CLUB_FOCUS = ["achilles7_L", "ankle_center_L", "calcaneal_tuberosity_L", "metatarsal5_head_L", "metatarsal5_tuberosity_L"];
+const club = (m: Parameters<typeof clubfoot>[1]): SceneSpec => ({ ...CLUB, fractures: clubfoot("L", m) });
+const CAVE = { cavus: 14, adductus: 50, varus: 28, equinus: 40 };
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -1862,6 +1868,94 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The number, diameter (6.5 mm) and direction of the screws. They can also be placed from the talus, and bone graft may be added", "How much cartilage is removed and correction of heel alignment are not drawn"],
+    },
+  },
+  {
+    id: "clubfoot",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "先天性内反足 (左)",
+    name_en: "Congenital clubfoot (left)",
+    summary: "生まれつき、足が内と下を向いて固まっている。4 つの変形 (凹足・前足部の内転・かかとの内反・尖足) が重なったもので、1 つずつ足して見せる。左足を前から見た図。",
+    points: [
+      "生まれる子ども 1000 人に 1〜2 人。男の子に 2〜3 倍多く、約半数は両足にある",
+      "4 つの変形が重なる。凹足 (土踏まずが高い)、前足部の内転 (内を向く)、かかとの内反 (内へ傾く)、尖足 (つま先が下がる)",
+      "手で押しても正しい形まで戻らない。戻るものは、おなかの中の姿勢による一時的なくせのことがある",
+      "治療は、ギプスで少しずつ直す Ponseti 法が標準",
+    ],
+    groups: GROUPS,
+    focus: CLUB_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: CLUB,
+    after: club(CAVE),
+    steps: () => [club({ cavus: 14 }), club({ cavus: 14, adductus: 50 }), club({ cavus: 14, adductus: 50, varus: 28 })],
+    stepLabels: ["凹足: 第1列が下を向き、土踏まずが高くなる", "内転: 前足部が、距骨の頭のまわりで内を向く", "内反: かかとが内へ傾き、足の裏が内を向く", "尖足: アキレス腱が短く、足全体が下を向く"],
+    beforeLabel: "正常",
+    afterLabel: "内反足",
+    assumptions: ["それぞれの変形の角度 (凹足 14°・内転 50°・内反 28°・尖足 40°)", "大人の骨の形で描いている。赤ちゃんの足の骨はまだ大部分が軟骨で、距骨などの形も変わっている", "変形は同時にあるもので、足していく順番は見せるためのもの"],
+    en: {
+      name: "Congenital clubfoot (left)",
+      summary: "The foot is fixed pointing inwards and downwards from birth. Four deformities are combined (cavus, forefoot adductus, hindfoot varus and equinus) and are added here one at a time. The left foot is seen from the front.",
+      points: [
+        "It affects 1–2 in 1,000 births, is two to three times as common in boys, and involves both feet in about half",
+        "Four deformities are combined: cavus (a high arch), adductus (the forefoot points inwards), varus (the heel tilts inwards) and equinus (the foot points down)",
+        "It cannot be pushed back to a normal shape by hand. One that can may be a temporary effect of the position in the womb",
+        "The standard treatment is the Ponseti method, which corrects the foot gradually in casts",
+      ],
+      steps: ["Cavus: the first ray points down and the arch is high", "Adductus: the forefoot turns inwards around the talar head", "Varus: the heel tilts inwards and the sole faces inwards", "Equinus: the Achilles tendon is short and the whole foot points down"],
+      beforeLabel: "Normal",
+      afterLabel: "Clubfoot",
+      assumptions: ["The angle of each deformity (cavus 14°, adductus 50°, varus 28°, equinus 40°)", "Drawn with adult bones. A baby’s foot bones are still mostly cartilage, and the shape of the talus and other bones is also altered", "The deformities exist together; the order in which they are added is only for illustration"],
+    },
+  },
+  {
+    id: "clubfoot-ponseti",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "先天性内反足の Ponseti 法 (左)",
+    name_en: "Ponseti method for clubfoot (left)",
+    summary: "毎週ギプスを巻き替えて、凹足、内転と内反、尖足の順に直す。最後に残った尖足は、アキレス腱を皮膚の上から切って直す。左足を後ろから見た図で、ギプスは描いていない。",
+    points: [
+      "手で少しずつ伸ばし、つま先から太ももまでのギプスで保つ。巻き替えは週 1 回で、平均 6 回ほど",
+      "直す順番が決まっている。凹足、前足部の内転、かかとの内反、尖足の順",
+      "足を外へ開くときは、距骨の頭の外側を支点にして押す。前足部を回内してはいけない",
+      "ほかの変形が直っても足首が 10° まで反らないときは、アキレス腱を切り (約 90% で必要)、3 週間ギプスで保つ。腱はつながって伸びる",
+      "そのあとの装具が大切。はじめの 3 か月は 1 日 23 時間、その後は寝るときに 4〜5 歳まで着ける。再発は、続けた子で 6%、やめた子で 80% という報告がある",
+    ],
+    groups: GROUPS,
+    focus: CLUB_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "posterior",
+    measures: [],
+    before: club(CAVE),
+    after: club({}),
+    steps: () => [
+      club({ ...CAVE, cavus: 0 }),
+      club({ equinus: 32, adductus: -28, varus: -4 }),
+      { ...club({ equinus: -12, adductus: -28, varus: -4 }), jointLigaments: [{ kind: "achilles", side: "L", released: true }] },
+    ],
+    stepLabels: ["1 回目のギプス: 第1列を持ち上げ、凹足を直す", "2 回目から: 距骨の頭を支点に足を外へ開き、内転と内反をいっしょに直す", "アキレス腱を切り、足首を反らせて尖足を直す", "腱がつながったら、装具で形を保つ"],
+    beforeLabel: "治療前",
+    afterLabel: "治療後",
+    assumptions: [STEP_ASSUMPTION, "それぞれの段階の角度 (外へ開く量は 28°、足首の背屈は 12°)", "腱を切る高さ (付着部の約 25 mm 上。大人の大きさで) と、離れる量 (14 mm)", "大人の骨の形で描いている。赤ちゃんの骨はまだ大部分が軟骨"],
+    en: {
+      name: "Ponseti method for clubfoot (left)",
+      summary: "Casts are changed every week to correct the cavus, then the adductus and varus, and finally the equinus. The equinus that remains is corrected by cutting the Achilles tendon through the skin. The left foot is seen from behind; the casts are not drawn.",
+      points: [
+        "The foot is gently stretched by hand and held in a cast from the toes to the thigh. Casts are changed weekly, about six on average",
+        "The order is fixed: cavus, forefoot adductus, hindfoot varus, then equinus",
+        "The foot is abducted against counter-pressure on the lateral side of the talar head. The forefoot must not be pronated",
+        "If the ankle still does not dorsiflex 10° once the rest is corrected, the Achilles tendon is cut (needed in about 90%) and a cast is worn for 3 weeks. The tendon heals longer",
+        "Bracing afterwards is vital: 23 hours a day for the first 3 months, then during sleep until 4–5 years of age. Recurrence is reported in 6% of those who continue and up to 80% of those who stop",
+      ],
+      steps: ["First cast: raise the first ray to correct the cavus", "Next casts: abduct the foot around the talar head to correct the adductus and varus together", "Cut the Achilles tendon and dorsiflex the ankle to correct the equinus", "Once the tendon has healed, keep the shape with a brace"],
+      beforeLabel: "Before treatment",
+      afterLabel: "After treatment",
+      assumptions: [STEP_ASSUMPTION_EN, "The angles at each stage (28° of abduction and 12° of ankle dorsiflexion)", "The level of the tendon cut (about 25 mm above its insertion, at adult size) and the gap (14 mm)", "Drawn with adult bones. A baby’s bones are still mostly cartilage"],
     },
   },
 ];

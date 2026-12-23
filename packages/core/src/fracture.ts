@@ -1037,6 +1037,44 @@ export function adultFlatfoot(side: Side, m: { collapse?: number; slide?: number
   });
 }
 
+// ------------------------------------------------------------ 先天性内反足
+
+type Turn = Pick<FragmentSpec, "pivot" | "rotate" | "shift">;
+/** いくつかの回転を順に重ねて、1 つの回転とずれ (原点が支点) にまとめる */
+function composeTurns(turns: Turn[]): Required<Turn> {
+  const spin = (v: Local, r: Local): Local => {
+    const [[sx, cx], [sy, cy], [sz, cz]] = r.map((d) => [Math.sin((d * Math.PI) / 180), Math.cos((d * Math.PI) / 180)]);
+    const a: Local = [v[0] * cy + v[2] * sy, v[1], -v[0] * sy + v[2] * cy]; // 回旋 (u)
+    const b: Local = [a[0] * cz - a[1] * sz, a[0] * sz + a[1] * cz, a[2]]; // 内外反 (a)
+    return [b[0], b[1] * cx - b[2] * sx, b[1] * sx + b[2] * cx]; // 屈曲 (l)
+  };
+  const move = (v: Local, point: boolean): Local => turns.reduce<Local>((p, t) => {
+    const c: Local = point ? (t.pivot ?? [0, 0, 0]) : [0, 0, 0];
+    const q = spin([p[0] - c[0], p[1] - c[1], p[2] - c[2]], t.rotate ?? [0, 0, 0]);
+    return [0, 1, 2].map((i) => q[i] + c[i] + (point ? (t.shift?.[i] ?? 0) : 0)) as Local;
+  }, v);
+  const [x, y, z] = [move([1, 0, 0], false), move([0, 1, 0], false), move([0, 0, 1], false)];
+  return { pivot: [0, 0, 0], rotate: [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((r) => (r * 180) / Math.PI) as Local, shift: move([0, 0, 0], true) };
+}
+
+/**
+ * 先天性内反足。それぞれ角度 (度。推定) で、0 なら正常。
+ * equinus: 尖足 (足全体が足関節で底屈。負は背屈)、varus: かかとの内反、adductus: 距骨の頭のまわりで前足部が内を向く (負は外転)、cavus: 第1列だけが下を向いて土踏まずが高くなる。
+ */
+export function clubfoot(side: Side, m: { equinus?: number; varus?: number; adductus?: number; cavus?: number } = {}): FractureSpec[] {
+  const { equinus = 0, varus = 0, adductus = 0, cavus = 0 } = m;
+  const ankle: Turn = { pivot: TALAR_DOME, rotate: [equinus, 0, 0] };
+  const heel: Turn = { pivot: [-8, -2, 4], rotate: [0, -adductus * 0.35, -varus] };
+  const mid: Turn = { pivot: TALAR_HEAD, rotate: [0, -adductus * 0.65, 0] };
+  const ray: Turn = { pivot: [-24, 0, 50], rotate: [cavus, 0, 0] };
+  const all = (...t: Turn[]) => ({ planes: [], ...composeTurns([...t, ankle]) });
+  return FOOT_BONES.map((b): FractureSpec => {
+    const first = ["cuneiform1", "metatarsal1", "toe1"].includes(b);
+    const fragment = b === "talus" ? all() : b === "calcaneus" ? all(heel) : first ? all(ray, mid, heel) : all(mid, heel);
+    return { bone: `${b}_${side}`, frame: `heel_${side}`, fragments: [fragment] };
+  });
+}
+
 // ------------------------------------------------------------ 中足部
 
 /** 第2中足骨の基部の内側の角 (リスフラン靱帯が付く所) の裂離骨片 */

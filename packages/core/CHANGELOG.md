@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `clubfoot` and `clubfoot-ponseti`: the four deformities added one at a time, and their correction with a percutaneous Achilles tenotomy (`clubfoot`, `achilles` with `released`). The Achilles tendon now follows a moved heel.
 - `pediatric-femoral-shaft-fracture` and `pediatric-femoral-elastic-nailing`: a transverse shaft fracture and two bowed elastic nails (`pediatricFemoralShaftFracture`, `elasticNail`).
 - `knee-osteochondritis-dissecans` and `knee-osteochondritis-fixation`: a loosening piece of the medial femoral condyle and its fixation with two headless screws (`kneeOsteochondritis`, `kneeOcdScrew`).
 - `patellofemoral-osteoarthritis` and `patellofemoral-arthroplasty`: an axial slice of the lateral type, and replacement of the trochlea and patella (`patellofemoralJoint`).
