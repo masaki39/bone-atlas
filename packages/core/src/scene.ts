@@ -315,6 +315,7 @@ export type ImplantSpec =
   | { kind: "charcotBeam"; side: Side; column: "medial" | "lateral" } // 足の柱を縦に貫くボルト
   | { kind: "salterGraft"; side: Side } // Salter 骨盤骨切りの開いた所に入れるくさび形の骨
   | { kind: "salterWire"; side: Side; index: 1 | 2 }
+  | { kind: "radiusWedgeGraft"; side: Side } // 橈骨遠位の矯正骨切りで開いた所に入れる骨
   | { kind: "calcificNeedle"; side: Side } // 石灰性腱炎: 棘上筋腱の石灰に刺した針
   | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー

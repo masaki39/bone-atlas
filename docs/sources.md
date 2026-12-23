@@ -462,6 +462,10 @@
 | Salter 骨盤骨切りの前後の臼蓋角 | 44.5° → 19.0° (平均) | 一致 (全文) | [PMC13797400](https://pmc.ncbi.nlm.nih.gov/articles/PMC13797400) |
 | Salter の最初の 80 関節の人工股関節への置換 | 33 年で 3.8% | 一致 (全文。総説の引用) | [PMC6090183](https://pmc.ncbi.nlm.nih.gov/articles/PMC6090183) |
 | 観血整復を妨げるもの | 関節包の狭窄、線維脂肪組織、肥厚した大腿骨頭靱帯、内反した関節唇 | 一致 (全文) | [PMC3491789](https://pmc.ncbi.nlm.nih.gov/articles/PMC3491789) |
+| 橈骨遠位端骨折の変形治癒の頻度 | 保存治療の 24% まで、手術の 11% (別の報告では保存治療の 17% まで) | 一致 (全文) | [PMC11846579](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846579)、[PMC8343722](https://pmc.ncbi.nlm.nih.gov/articles/PMC8343722) |
+| 変形治癒で大切な指標 | 掌側傾斜と尺骨の相対的な長さ | 一致 (全文) | [PMC8343722](https://pmc.ncbi.nlm.nih.gov/articles/PMC8343722) |
+| 移植をしない矯正骨切り (20 人) | 傾き 23° → 11°、尺骨の相対的な長さ 3.6 → 0.9 mm、偽関節なし | 一致 (全文) | [PMC4244554](https://pmc.ncbi.nlm.nih.gov/articles/PMC4244554) |
+| 矯正骨切りの開いた量と癒合の時間 | 弱い正の相関 | 一致 (全文) | [PMC11846579](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846579) |
 
 ## 作者が確認した推定値
 

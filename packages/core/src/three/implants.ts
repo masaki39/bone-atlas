@@ -709,6 +709,7 @@ export class Implants {
       case "charcotBeam":
       case "salterGraft":
       case "salterWire":
+      case "radiusWedgeGraft":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -877,6 +878,8 @@ export class Implants {
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
+      case "radiusWedgeGraft":
+        return this.addRadiusWedge(ctx, spec.side);
       case "salterGraft":
         return this.addSalterGraft(ctx, spec.side);
       case "salterWire":
@@ -1842,6 +1845,16 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, ctx.atlas.landmark(`${key}_tip_${side}`).bone, b.toArray(), g);
+  }
+
+  /** 橈骨遠位の矯正骨切りの移植骨。掌側が薄く背側が厚いくさび */
+  private addRadiusWedge(ctx: SceneContext, side: Side): void {
+    const [upper, lower] = ["upper", "lower"].map((x) => Array.from({ length: 10 }, (_, i) => `radius_wedge_${x}${i + 1}_${side}`));
+    if (![...upper, ...lower].every((id) => ctx.atlas.landmarks.has(id))) return;
+    const rings = [upper, lower].map((ids) => ids.map((id) => v3(ctx.local(id))));
+    const mesh = new THREE.Mesh(solidBand(side === "L" ? rings : rings.reverse()), this.materials.graft);
+    mesh.name = `radius-wedge-graft-${side}`;
+    this.attach(ctx, `radius_${side}`, ctx.local(`volar_plate1_${side}`), mesh);
   }
 
   /** Salter 骨盤骨切りの移植骨。上の切り口と、寛骨臼の側の骨片と一緒に動いた下の切り口のあいだを埋める */

@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,8 @@ const FOCUS = ["volar_plate1_L", "ulnar_styloid_L", "metacarpal3_head_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["wristL"];
 const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, radial: 8, shift: 3, shortening: 2 }), soft: none, overlays: OVERLAYS };
+/** 変形治癒した橈骨遠位端 (closed: 1) と、くさびを開いて矯正した形 (0) */
+const malunited = (closed: number): SceneSpec => ({ fractures: distalRadiusMalunion("L", closed), showResected: false, soft: none, overlays: OVERLAYS });
 
 /** 小児の橈骨遠位骨端線損傷 (左)。青い板は成長軟骨 */
 const PLATE = { kind: "growthPlate", side: "L" } as const;
@@ -349,6 +351,85 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "distal-radius-malunion",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "橈骨遠位端骨折の変形治癒 (左)",
+    name_en: "Distal radius malunion (left)",
+    summary: "橈骨遠位端骨折が、背側へ傾いて短くなったまま癒合した状態。つぶれた背側の骨の分だけ関節面が背側を向き、尺骨が相対的に長くなる。",
+    points: [
+      "橈骨遠位端骨折でいちばん多い合併症。手術をしなかった骨折の 24% まで、手術をした骨折の 11% という報告がある",
+      "手の働きにいちばん響くのは、関節面の掌側への傾きと、橈骨と尺骨の長さの差とされる",
+      "痛み、握力の低下、動きの制限、神経の圧迫を起こすことがある",
+      "変形があっても症状のない人もいる。画像だけで手術を決めるものではない",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "left",
+    measures: m("VT-L", "RI-L", "UV-L"),
+    before: { soft: none, overlays: OVERLAYS },
+    after: malunited(1),
+    beforeLabel: "正常",
+    afterLabel: "変形治癒",
+    assumptions: ["変形の量 (背側への傾き 30°、短縮 2 mm)。背側の骨がくさび形につぶれて無くなったものとして描いた", "橈側への傾きの変化、手前後のずれ、仮骨、手根骨の並びの変化は描いていない"],
+    en: {
+      name: "Distal radius malunion (left)",
+      summary: "A distal radius fracture that healed tilted dorsally and shortened. The joint surface faces dorsally by the amount of dorsal bone that was crushed, and the ulna becomes relatively long.",
+      points: [
+        "The most common complication of a distal radius fracture, reported in up to 24% of fractures treated without surgery and 11% of those operated on",
+        "The volar tilt of the joint surface and the difference in length between radius and ulna are thought to matter most for function",
+        "It can cause pain, a weak grip, loss of motion and nerve compression",
+        "Some people have no symptoms despite the deformity, so images alone do not decide on surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Malunited",
+      assumptions: ["The amount of deformity (30° of dorsal tilt and 2 mm of shortening), drawn as a wedge of dorsal bone that was crushed away", "Changes in radial inclination, translation, callus and secondary malalignment of the carpal bones are not drawn"],
+    },
+  },
+  {
+    id: "distal-radius-corrective-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "橈骨遠位端の矯正骨切り (左、掌側プレート)",
+    name_en: "Corrective osteotomy of the distal radius (left, volar plate)",
+    summary: "変形して癒合した所で橈骨を切り、背側をくさび形に開いて関節面の傾きと長さを戻す。掌側のロッキングプレートで固定し、開いた所に骨を入れる。",
+    points: [
+      "痛みや動きの制限が続くときに考える。手術を必ず勧める基準は決まっていない",
+      "プレートを先に遠位の骨片へ付け、骨幹に合わせることで傾きを戻す方法もある",
+      "角度の安定したロッキングプレートを使えば、骨を移植しなくても癒合するという報告が多い。この図では、開いた形が分かるように移植骨を入れている",
+      "移植をしなかった 20 人の報告では、傾きが平均 23° から 11° に、尺骨の相対的な長さが 3.6 mm から 0.9 mm になり、全員が癒合した",
+      "開いた所が大きいと、癒合がやや遅れる傾向がある",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "left",
+    measures: m("VT-L", "RI-L", "UV-L"),
+    before: malunited(1),
+    after: { ...malunited(0), ghost: ["radius_L"], implants: [{ kind: "volarPlate", side: "L" }, { kind: "volarPegs", side: "L" }, { kind: "radiusWedgeGraft", side: "L" }] },
+    steps: (_, after) => [malunited(0.9), malunited(0), { ...after, implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["変形して癒合した所で橈骨を切る", "背側を開き、関節面の傾きと長さを戻す", "掌側にロッキングプレートを当てて固定する", "開いた所に骨を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの位置と、開く角度 30°・長さ 2 mm。もとの形へ完全に戻るものとして描いた", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Corrective osteotomy of the distal radius (left, volar plate)",
+      summary: "The radius is cut where it healed in a bad position and opened dorsally as a wedge to restore the tilt and length of the joint surface. A volar locking plate holds it and bone fills the gap.",
+      points: [
+        "Considered when pain or loss of motion persists. There is no absolute indication for surgery",
+        "The plate can also be fixed to the distal fragment first and then used to bring the tilt back as it is applied to the shaft",
+        "With a fixed-angle locking plate many reports find that the bone heals without a graft. A graft is drawn here to show the shape of the gap",
+        "In a report of 20 patients without a graft, the tilt went from an average of 23° to 11° and ulnar variance from 3.6 to 0.9 mm, and every osteotomy healed",
+        "A larger gap tends to heal a little more slowly",
+      ],
+      steps: ["Cut the radius at the site of the malunion", "Open the dorsal side to restore the tilt and length of the joint surface", "Fix it with a locking plate on the volar surface", "Fill the gap with bone"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut and the opening of 30° and 2 mm. The original shape is drawn as fully restored", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
   {
