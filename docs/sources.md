@@ -324,6 +324,13 @@
 | 外果のうしろの溝の形 (MRI) | 凹 28%、平ら 43%、凸 18% | 一致 (全文。残り 11% は不整) | [PMC11558277](https://pmc.ncbi.nlm.nih.gov/articles/PMC11558277) |
 | 腓骨筋腱脱臼の保存療法 | 50〜76% でうまくいかない | 一致 (全文。別の文献では 44〜74% が手術になる) | [PMC4823328](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823328)、[PMC9984787](https://pmc.ncbi.nlm.nih.gov/articles/PMC9984787) |
 | 上腓骨筋支帯の修復の成績 | 再脱臼 1.5% 未満 (長期)。溝を深くする手術を加えた方が復帰が多い | 一致 (全文。p = 0.022)。支帯の修復だけで十分とする報告もある | [PMC4823328](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823328)、[PMC8702941](https://pmc.ncbi.nlm.nih.gov/articles/PMC8702941) |
+| 強剛母趾の頻度 | 50 歳を超える人の約 2.5%、女性に多い | 一致 (全文)。別の文献では、症状のあるものが 7.8% | [PMC5444234](https://pmc.ncbi.nlm.nih.gov/articles/PMC5444234)、[PMC5434342](https://pmc.ncbi.nlm.nih.gov/articles/PMC5434342)、[PMC9040205](https://pmc.ncbi.nlm.nih.gov/articles/PMC9040205) |
+| 強剛母趾の背景 | 両側 79% まで、家族歴 約 3 分の 2 | 一致 (全文) | [PMC5444234](https://pmc.ncbi.nlm.nih.gov/articles/PMC5444234) |
+| 母趾 MTP 関節の動き | 背屈 約 75° | 一致 (全文) | [PMC5444234](https://pmc.ncbi.nlm.nih.gov/articles/PMC5444234) |
+| 骨棘切除の範囲と目標 | 骨頭の背側 30% まで、手術中の背屈 70° 以上 | 一致 (全文) | [PMC5434342](https://pmc.ncbi.nlm.nih.gov/articles/PMC5434342) |
+| 骨棘切除の成績 | 満足 90% 超、骨棘の再発 31%、グレード 3 は 25〜56% が固定術へ | 一致 (全文。25% は Hattrup–Johnson、56% は Coughlin–Shurnas のグレード) | [PMC10369095](https://pmc.ncbi.nlm.nih.gov/articles/PMC10369095) |
+| 母趾 MTP 関節固定の位置 | 床に対し背屈 10〜15° (第 1 中足骨に対し 20〜25°)、外反 5〜15° | 一致 (全文) | [PMC5444234](https://pmc.ncbi.nlm.nih.gov/articles/PMC5444234) |
+| 母趾 MTP 関節固定の癒合 | 約 96% | 一致 (全文。全体で 95.7%。固定法の優劣は報告が分かれる) | [PMC9040205](https://pmc.ncbi.nlm.nih.gov/articles/PMC9040205) |
 
 ## 作者が確認した推定値
 

@@ -520,6 +520,8 @@ export class Implants {
       case "malleolarScrew":
       case "lateralTibialPlate":
       case "raftScrews":
+      case "mtp1Plate":
+      case "mtp1LagScrew":
       case "metatarsal1Plate":
       case "calcanealPlate":
       case "calcanealFacetScrews":
@@ -790,6 +792,10 @@ export class Implants {
         return this.addLateralTibialPlate(ctx, spec.side);
       case "raftScrews":
         return this.addPegs(ctx, `tibia_${spec.side}`, "raft_screw", spec.side, 4, 1.5, "raft-screws");
+      case "mtp1Plate":
+        return this.addContouredPlate(ctx, { bone: `metatarsal1_${spec.side}`, prefix: "mtp1_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [3.5, 3.5], radius: 1.2, name: "mtp1-plate", lift: 0.6 }, () => ({ half: 3.6 }));
+      case "mtp1LagScrew":
+        return this.addLagScrew(ctx, `mtp1_lag_entry_${spec.side}`, `mtp1_lag_tip_${spec.side}`, 2.7, `mtp1-lag-screw-${spec.side}`);
       case "metatarsal1Plate":
         return this.addContouredPlate(ctx, { bone: `metatarsal1_${spec.side}`, prefix: "metatarsal1_plate", side: spec.side, points: 5, screws: [5, 4, 2, 1], ends: [3.5, 3.5], radius: 1.2, name: "metatarsal1-plate", posed: true }, () => ({ half: 3.2 }));
       case "calcanealPlate":

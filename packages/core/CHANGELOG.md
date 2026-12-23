@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hallux-rigidus`, `hallux-cheilectomy` and `hallux-mtp-arthrodesis`: a dorsal spur that blocks the big toe, its removal, and fusion with a lag screw and dorsal plate (`halluxRigidus`, `mtp1LagScrew`, `mtp1Plate`). `bump` takes `fine` to refine a coarse mesh where it swells.
 - `peroneal-tendon-dislocation` and `peroneal-retinaculum-repair`: the peroneus longus tendon riding over the lateral malleolus under the stripped retinaculum, and its repair with anchors (`peronealTendons`, `retinaculumAnchors`, `retinaculumSutures`).
 - Fixed a freeze of about a minute when a bone is cut by many planes (`talar-osteochondral-*`, `capitellar-*`; a few seconds in `perthes-*`): each plane is now applied once.
 - `periprosthetic-hip-fracture` and `periprosthetic-stem-revision`: a Vancouver B2 fracture around a loose stem, and revision to a long tapered stem with wires (`periprostheticHipFracture`, `hipStem` with `long` / `loose`).

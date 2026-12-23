@@ -7574,6 +7574,224 @@
       "method": "auto"
     },
     {
+      "id": "mtp1_plate1_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 1",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 1",
+      "position": [
+        -90.13,
+        -850.9,
+        89.86
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": 0.84,
+        "nz": 0.55
+      }
+    },
+    {
+      "id": "mtp1_plate1_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, screw 1 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 1 の先端",
+      "position": [
+        -89.91,
+        -861.05,
+        83.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate2_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 2",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 2",
+      "position": [
+        -91.38,
+        -854.43,
+        95.21
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": 0.83,
+        "nz": 0.55
+      }
+    },
+    {
+      "id": "mtp1_plate2_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, screw 2 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 2 の先端",
+      "position": [
+        -91.15,
+        -864.31,
+        88.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate3_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 3",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 3",
+      "position": [
+        -92.72,
+        -858.29,
+        100.95
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.9,
+        "nz": 0.44
+      }
+    },
+    {
+      "id": "mtp1_plate3_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, screw 3 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 3 の先端",
+      "position": [
+        -92.8,
+        -870.02,
+        95.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate4_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 4",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 4",
+      "position": [
+        -95.03,
+        -861.65,
+        110.17
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.04,
+        "ny": 0.96,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "mtp1_plate5_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 5",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 5",
+      "position": [
+        -97.55,
+        -862.95,
+        118.14
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.05,
+        "ny": 0.98,
+        "nz": 0.2
+      }
+    },
+    {
+      "id": "mtp1_plate5_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, screw 5 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 5 の先端",
+      "position": [
+        -98.23,
+        -875.28,
+        115.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate6_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 6",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 6",
+      "position": [
+        -99.78,
+        -864.11,
+        123.37
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.05,
+        "ny": 0.98,
+        "nz": 0.2
+      }
+    },
+    {
+      "id": "mtp1_plate6_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, screw 6 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 6 の先端",
+      "position": [
+        -100.29,
+        -873.53,
+        121.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate7_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, point 7",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 7",
+      "position": [
+        -101.72,
+        -864.85,
+        128.3
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.98,
+        "nz": 0.17
+      }
+    },
+    {
+      "id": "mtp1_plate7_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion plate, screw 7 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 7 の先端",
+      "position": [
+        -102.17,
+        -872.37,
+        127.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_lag_entry_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion lag screw entry",
+      "name_ja": "母趾 MTP 関節固定の引き寄せスクリューの刺入点",
+      "position": [
+        -91.85,
+        -875.66,
+        114.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_lag_tip_R",
+      "bone": "metatarsal1_R",
+      "name_en": "First MTP fusion lag screw tip",
+      "name_ja": "母趾 MTP 関節固定の引き寄せスクリューの先端",
+      "position": [
+        -97.91,
+        -866.43,
+        96.98
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.67
+      }
+    },
+    {
       "id": "femoral_metaphyseal_screw1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral metaphyseal screw 1, entry",
@@ -30599,6 +30817,224 @@
         -38.47
       ],
       "method": "auto"
+    },
+    {
+      "id": "mtp1_plate1_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 1",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 1",
+      "position": [
+        89.95,
+        -851.02,
+        89.82
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.02,
+        "ny": 0.83,
+        "nz": 0.56
+      }
+    },
+    {
+      "id": "mtp1_plate1_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, screw 1 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 1 の先端",
+      "position": [
+        89.71,
+        -860.84,
+        83.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate2_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 2",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 2",
+      "position": [
+        91.2,
+        -854.63,
+        95.13
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.02,
+        "ny": 0.84,
+        "nz": 0.55
+      }
+    },
+    {
+      "id": "mtp1_plate2_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, screw 2 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 2 の先端",
+      "position": [
+        90.99,
+        -864.36,
+        88.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate3_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 3",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 3",
+      "position": [
+        92.55,
+        -858.34,
+        100.94
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.01,
+        "ny": 0.91,
+        "nz": 0.41
+      }
+    },
+    {
+      "id": "mtp1_plate3_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, screw 3 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 3 の先端",
+      "position": [
+        92.7,
+        -870.32,
+        95.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate4_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 4",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 4",
+      "position": [
+        94.86,
+        -861.47,
+        110.29
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.04,
+        "ny": 0.96,
+        "nz": 0.27
+      }
+    },
+    {
+      "id": "mtp1_plate5_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 5",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 5",
+      "position": [
+        97.38,
+        -863.03,
+        118.13
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.05,
+        "ny": 0.98,
+        "nz": 0.21
+      }
+    },
+    {
+      "id": "mtp1_plate5_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, screw 5 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 5 の先端",
+      "position": [
+        98.05,
+        -875.41,
+        115.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate6_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 6",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 6",
+      "position": [
+        99.62,
+        -864.08,
+        123.42
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.05,
+        "ny": 0.98,
+        "nz": 0.21
+      }
+    },
+    {
+      "id": "mtp1_plate6_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, screw 6 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 6 の先端",
+      "position": [
+        100.13,
+        -873.55,
+        121.38
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_plate7_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, point 7",
+      "name_ja": "母趾 MTP 関節固定のプレートの位置 7",
+      "position": [
+        101.56,
+        -864.99,
+        128.27
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.05,
+        "ny": 0.98,
+        "nz": 0.21
+      }
+    },
+    {
+      "id": "mtp1_plate7_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion plate, screw 7 tip",
+      "name_ja": "母趾 MTP 関節固定のプレートのスクリュー 7 の先端",
+      "position": [
+        101.98,
+        -872.49,
+        126.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_lag_entry_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion lag screw entry",
+      "name_ja": "母趾 MTP 関節固定の引き寄せスクリューの刺入点",
+      "position": [
+        91.71,
+        -875.73,
+        114.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "mtp1_lag_tip_L",
+      "bone": "metatarsal1_L",
+      "name_en": "First MTP fusion lag screw tip",
+      "name_ja": "母趾 MTP 関節固定の引き寄せスクリューの先端",
+      "position": [
+        97.74,
+        -866.46,
+        96.94
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.71
+      }
     },
     {
       "id": "femoral_metaphyseal_screw1_L",
