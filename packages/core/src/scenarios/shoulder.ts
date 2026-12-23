@@ -1,4 +1,4 @@
-import { acromioclavicularDislocation, clavicleShaftFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation } from "../fracture";
+import { acromioclavicularDislocation, clavicleShaftFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -25,6 +25,9 @@ const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shor
 /** 関節窩の面に沿って見る (肩甲骨は体の正面より前外側を向く) */
 const JOINT: SceneSpec = { soft: none, heading: -28 };
 const JOINT_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberosity_L", "humeral_plate5_L"];
+/** 変形性肩関節症 (左) */
+const OA_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberosity_L", "glenoid_inferior_L", "humeral_shaft_prox_L"];
+const shoulderOa: SceneSpec = { ...JOINT, fractures: [shoulderOsteoarthritis("L", { worn: 1, spur: 1 })], implants: [{ kind: "wornJoint", side: "L", at: "glenoid" }] };
 const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5 })], overlays: ["acromiohumeralL"] };
 
 /** Rockwood V 型: 烏口鎖骨間が反対側より 100〜300% 広い */
@@ -327,6 +330,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The 36 mm sphere, the 145° humeral neck–shaft angle, and the shape, size and position of the baseplate and stem are chosen to fit this model", "The distance the humerus is held aside in the middle steps, chosen to show the glenoid", "Reaming of the glenoid, the rotator cuff and the deltoid are not drawn"],
+    },
+  },
+  {
+    id: "shoulder-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "変形性肩関節症 (左)",
+    name_en: "Shoulder osteoarthritis (left)",
+    summary: "軟骨がすり減って、上腕骨頭と関節窩のすき間が無くなる。骨頭の下の縁には骨棘が垂れ下がるように伸びる。赤は傷んだ関節面。",
+    points: [
+      "55 歳より上で人工肩関節を入れる主な理由の一つ。年齢とともに増え、女性にやや多い",
+      "多くは腱板が保たれている。腱板が切れて骨頭が上へずれる「腱板断裂性関節症」とは、選ぶ人工関節が変わる",
+      "骨頭が後ろへ寄り、関節窩の後ろ側が片減りすることがある。二つの面ができた形は Walch 分類の B2 と呼ばれ、治療が難しい",
+      "骨棘と縮んだ関節包のため、腕を外へ回す動きから硬くなりやすい",
+    ],
+    groups: GROUPS,
+    focus: OA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: JOINT,
+    after: shoulderOa,
+    beforeLabel: "正常",
+    afterLabel: "変形性肩関節症",
+    assumptions: ["骨頭の動き (内側へ 1.3 mm、後ろへ 1.5 mm) と、骨棘の大きさ (8 mm) と形", "傷んだ関節面の範囲", "関節窩の後ろ側の片減りと、軟骨・関節包・腱板は描いていない"],
+    en: {
+      name: "Shoulder osteoarthritis (left)",
+      summary: "The cartilage wears away and the space between the humeral head and the glenoid is lost. A bone spur hangs down from the lower edge of the head. Red marks the damaged joint surface.",
+      points: [
+        "One of the main reasons for shoulder replacement over the age of 55. It becomes more common with age and is slightly more common in women",
+        "The rotator cuff is usually intact. This differs from cuff tear arthropathy, where the head rides up, and changes which prosthesis is chosen",
+        "The head may shift backward and wear the back of the glenoid. A glenoid worn into two surfaces is type B2 in the Walch classification and is hard to treat",
+        "Because of the spurs and a tight capsule, turning the arm outward tends to stiffen first",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Shoulder osteoarthritis",
+      assumptions: ["The movement of the head (1.3 mm medially and 1.5 mm backward), and the size (8 mm) and shape of the spur", "The extent of the damaged surface", "Wear of the back of the glenoid, the cartilage, the capsule and the rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "anatomic-shoulder-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "shoulder",
+    name_ja: "解剖学的人工肩関節全置換術 (左)",
+    name_en: "Anatomic total shoulder arthroplasty (left)",
+    summary: "上腕骨頭を金属の球に、関節窩をポリエチレンの浅い受け皿に置き換え、もとの肩と同じ形に戻す。腕を動かすのは腱板なので、腱板が働いている肩に行う。部品が見えるように骨を透かしている。",
+    points: [
+      "骨頭は、もとの大きさ・向き・傾きに合わせて解剖頸で切り、球に置き換える",
+      "腱板が切れていると骨頭が上へずれて受け皿が緩むので、反転型人工肩関節を選ぶ",
+      "最も多い合併症は、関節窩の部品の緩み",
+      "各国の登録をまとめた解析では、13 年で約 92%、15 年で約 91% が入れ替えずに保たれていた",
+      "前方から入るときに肩甲下筋を外し、最後に縫い直す。ここがつかないと、痛みや不安定さ、腕を内へ回す力の低下が残る",
+    ],
+    groups: GROUPS,
+    focus: OA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: shoulderOa,
+    after: { ...JOINT, fractures: [shoulderOsteoarthritis("L", { cut: true, reduced: true })], showResected: false, ghost: ["scapula_L", "humerus_L"], implants: [{ kind: "glenoidLiner", side: "L" }, { kind: "anatomicHead", side: "L" }] },
+    steps: (_, after) => {
+      const cut: SceneSpec = { ...JOINT, fractures: [shoulderOsteoarthritis("L", { worn: 1, cut: true })] };
+      const open: SceneSpec = { ...JOINT, fractures: [shoulderOsteoarthritis("L", { cut: true, aside: 24 })], showResected: false, ghost: ["scapula_L"], implants: after.implants!.slice(0, 1) };
+      return [cut, open, { ...open, ghost: after.ghost, implants: after.implants }];
+    },
+    stepLabels: ["骨棘を取り、上腕骨頭を解剖頸で切除する", "関節窩の面を整え、ポリエチレンの部品を付ける", "上腕骨にステムと骨頭を入れる", "骨頭を受け皿に合わせる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨頭の部品の半径 22 mm (もとの骨頭と同じ)、受け皿の厚さ 4 mm と曲がり、支柱とステムの形・大きさ・位置は、このモデルの骨に合わせて決めた値", "途中の段階で上腕骨を外側へよける量 (関節窩が見えるように決めた値)", "関節窩を削る操作、骨セメント、肩甲下筋は描いていない"],
+    en: {
+      name: "Anatomic total shoulder arthroplasty (left)",
+      summary: "The humeral head is replaced with a metal sphere and the glenoid with a shallow polyethylene socket, restoring the shape of the normal shoulder. The rotator cuff still moves the arm, so it is done in shoulders with a working cuff. The bones are drawn transparent to show the parts.",
+      points: [
+        "The head is cut at the anatomic neck and replaced to match its original size, direction and tilt",
+        "With a torn cuff the head rides up and loosens the socket, so a reverse prosthesis is chosen instead",
+        "The most common complication is loosening of the glenoid component",
+        "In pooled national registry data, about 92% were still in place without revision at 13 years and about 91% at 15 years",
+        "The subscapularis is taken down to enter from the front and repaired at the end. If it does not heal, pain, instability and weak internal rotation may remain",
+      ],
+      steps: ["Remove the spurs and cut the humeral head at the anatomic neck", "Prepare the glenoid and fix the polyethylene component", "Insert the stem and head into the humerus", "Bring the head onto the socket"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The 22 mm radius of the head (the same as the original head), the 4 mm thickness and curvature of the socket, and the shape, size and position of the pegs and stem are chosen to fit this model", "The distance the humerus is held aside in the middle steps, chosen to show the glenoid", "Reaming of the glenoid, bone cement and the subscapularis are not drawn"],
     },
   },
   {

@@ -808,6 +808,28 @@ export function shoulderArthropathy(side: Side, m: { rise?: number; cut?: boolea
   return { bone: `humerus_${side}`, osteotomy: true, fragments: [...(m.cut ? [{ planes: RSA_CUT, removed: true, shift }] : []), { planes: [], shift }] };
 }
 
+/**
+ * 解剖学的人工肩関節の寸法 (上腕骨の座標系、mm。すべて推定)。radius: 骨頭の半径 (もとの骨頭と同じ)、neck: 解剖頸の向き、
+ * cut: 骨頭の中心から切る面まで、liner: 関節窩の部品の厚さ、shift: 部品の厚さのぶん上腕骨が外側へ動く量
+ */
+export const TSA = { radius: 22, neck: normalize([-0.768, 0.64, 0.05]) as Local, cut: 5, liner: 4, shift: [2.4, 0.45, 0] as Local };
+const TSA_CUT: CutPlane[] = [{ n: TSA.neck, k: TSA.cut }];
+
+/**
+ * 変形性肩関節症と解剖学的人工肩関節での上腕骨。worn: すき間が狭くなり骨頭が後ろへ寄る度合い (0〜1)、spur: 骨頭の下の骨棘 (0〜1)、
+ * cut: 骨頭を解剖頸で切除する、aside: 関節窩を見せるために外側下方へよける量 (mm)、reduced: 部品を入れた位置
+ */
+export function shoulderOsteoarthritis(side: Side, m: { worn?: number; spur?: number; cut?: boolean; aside?: number; reduced?: boolean } = {}): FractureSpec {
+  const [w, a] = [m.worn ?? 0, m.aside ?? 0];
+  const shift: Local = m.reduced ? TSA.shift : [-1.3 * w + a * 0.9, -0.2 * w - a * 0.45, -1.5 * w];
+  return {
+    bone: `humerus_${side}`,
+    osteotomy: true,
+    bump: { center: [-9, -20, 0], dir: [-0.35, -0.94, 0], half: 60, radius: 13, rise: 8, swell: true, amount: m.spur ?? 0, fine: true },
+    fragments: [...(m.cut ? [{ planes: TSA_CUT, removed: true, shift }] : []), { planes: [], shift }],
+  };
+}
+
 // ------------------------------------------------------------ 肩関節の前方脱臼
 
 /** Hill–Sachs 損傷 (推定): 骨頭の後ろ外側のくさび形のへこみ。dir: 骨頭の中心からの向き、along: へこみの底の向き、floor: 中心から底まで (mm) */
