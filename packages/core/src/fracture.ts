@@ -632,6 +632,44 @@ export function femoralHeadNecrosis(side: Side, m: { collapse?: number } = {}): 
   };
 }
 
+/** 軟骨下脆弱性骨折の線: 関節面に沿う面の、骨頭の中心からの距離 (mm。場所ごとに少しずらして不規則にする) と、垂線からの傾きの範囲 (度、外側が正)。推定 */
+const INSUFFICIENCY = [
+  { from: -14, to: 6, r: 18.2 },
+  { from: 6, to: 26, r: 19 },
+  { from: 26, to: 46, r: 17.9 },
+];
+const INSUFFICIENCY_HALF = 14;
+
+/**
+ * 大腿骨頭の軟骨下脆弱性骨折。関節面のすぐ下に、関節面に沿った線 (stress) が入る。collapse: 線より上の薄い骨がつぶれて、関節面がへこむ量 (mm)。
+ */
+export function insufficiencyFracture(side: Side, m: { collapse?: number } = {}): FractureSpec {
+  const at = (deg: number): Local => [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180), 0];
+  const top = at(16);
+  return {
+    bone: `femur_${side}`,
+    frame: `hip_${side}`,
+    bump: { dir: [0, 1, 0], half: 0, center: [top[0] * 24, top[1] * 24, 0], radius: 19, rise: -(m.collapse ?? 0), amount: m.collapse ? 1 : 0, swell: true, fine: true },
+    fragments: [
+      ...INSUFFICIENCY.map(({ from, to, r }): FragmentSpec => {
+        const [a, b, n] = [at(from), at(to), at((from + to) / 2)];
+        return {
+          planes: [
+            { n, k: r - 1.3 },
+            { n: [-n[0], -n[1], 0], k: -r },
+            { n: [a[1], -a[0], 0], k: 0 },
+            { n: [-b[1], b[0], 0], k: 0 },
+            { n: [0, 0, 1], k: -INSUFFICIENCY_HALF },
+            { n: [0, 0, -1], k: -INSUFFICIENCY_HALF },
+          ],
+          material: "stress",
+        };
+      }),
+      { planes: [] },
+    ],
+  };
+}
+
 /** ペルテス病の骨端の柱の境目 (外側 15〜30% と、中央・内側。推定)。片側へ gap だけずらした面との間は、骨が吸収された隙間 */
 const PILLARS = [-25, -43].map((k): CutPlane => ({ n: [1, 0, 0], k }));
 const PILLAR_GAP = 1.6;
