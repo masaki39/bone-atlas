@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -653,6 +653,8 @@ export class Implants {
       case "terminalExtensor":
       case "supracondylarPin":
       case "lateralCondylePin":
+      case "rolandoPlate":
+      case "rolandoScrews":
       case "bennettWire":
       case "phalanxWire":
       case "malletBlockWire":
@@ -1172,6 +1174,9 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 7, 0.8);
       case "lateralCondylePin":
         return this.addElbowPin(ctx, spec.side, `lateral_condyle_pin${spec.index}`);
+      case "rolandoPlate":
+      case "rolandoScrews":
+        return this.addRolandoFixation(ctx, spec.side, spec.kind === "rolandoPlate");
       case "bennettWire":
         return this.addFingerWire(ctx, spec.side, `bennett_wire${spec.index}`, 0.5);
       case "phalanxWire":
@@ -2231,6 +2236,21 @@ export class Implants {
   }
 
   /** 髄内釘を残したまま大腿骨の外側に当てるプレート。スクリューは釘の前とうしろを交互に通る (長さ・孔の位置は推定) */
+  private addRolandoFixation(ctx: SceneContext, side: Side, plate: boolean): void {
+    const bone = `metacarpal1_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    if (!plate) {
+      ROLANDO_PLATE.head.forEach(([a, b], i) => this.addLagScrewAlong(ctx, bone, v3(fromLocal(f, a)), v3(fromLocal(f, b)), 1.5, `rolando-screw${i + 1}-${side}`));
+      return;
+    }
+    const spots: Record<string, Vec3> = {};
+    ROLANDO_PLATE.points.forEach((p, i) => (spots[`rolando_plate${i + 1}_${side}`] = fromLocal(f, p)));
+    ROLANDO_PLATE.tips.forEach((p, i) => (spots[`rolando_plate${i + 3}_tip_${side}`] = fromLocal(f, p)));
+    // 近位で T 字に広がる
+    this.addContouredPlate(ctx, { bone, prefix: "rolando_plate", side, points: 5, screws: [3, 4, 5], ends: [2, 3], radius: 0.75, name: "rolando-plate", spots }, (q, p) => ({ half: 5 - 2.6 * THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 3, 6.5) }));
+  }
+
   private addFemoralAugmentationPlate(ctx: SceneContext, side: Side): void {
     const f = limbAxes(ctx.atlas, `femur_${side}`);
     if (!f) return;

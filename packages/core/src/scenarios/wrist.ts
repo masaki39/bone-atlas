@@ -1,4 +1,4 @@
-import { volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -102,6 +102,10 @@ const bennett = (m: Parameters<typeof bennettFracture>[1]): SceneSpec => ({ ...C
 const BENNETT_DISPLACED = bennett({ lateral: 3.5, dorsal: 2.5, proximal: 4, adduction: 14 });
 const BENNETT_FOCUS = ["trapezium_center_L", "thumb_mp_L", "cmc_tunnel_exit_L", "cmc_wrap_L"];
 const BENNETT_WIRES: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "bennettWire", side: "L", index }));
+/** ローランド骨折 (左) */
+const rolando = (m?: Parameters<typeof rolandoFracture>[1], heading = 25): SceneSpec => ({ ...CMC, heading, fractures: rolandoFracture("L", m) });
+const ROLANDO_OUT = { sink: 3.5, spread: 2.5, adduction: 10 };
+const ROLANDO_SCREWS: SceneSpec["implants"] = [{ kind: "rolandoScrews", side: "L" }];
 const cmcWorn: SceneSpec = { ...CMC, fractures: thumbCmcArthritis("L", { lateral: 5, dorsal: 2.5, proximal: 1, adduction: 14, hyperextension: 25 }), implants: worn("trapezium", "metacarpal1") };
 
 /** 舟状骨と月状骨 (左)。背側の靱帯が見えるように、手の甲の側から見る */
@@ -3181,5 +3185,73 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The size, slope and displacement of the fracture", "The diameter (1 mm), number, level, direction and depth of the wires", "The cast is not drawn"],
     },
+  },
+  {
+    id: "rolando-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "ローランド骨折 (左の母指)",
+    name_en: "Rolando fracture (left thumb)",
+    summary: "母指の付け根の関節 (CM 関節) の面が Y 字に割れ、背側と掌側の 2 つの骨片と骨幹の、3 つに分かれる。骨幹がめり込んで 2 つの骨片を押し開く。左の母指を手のひらの側から見た図。",
+    points: [
+      "曲げた親指に、先から軸の向きの力がかかって起こる。ベネット骨折より少なく、より重い",
+      "もとは T 字か Y 字に割れる 3 つの骨片の骨折を指した。いまは、付け根の関節面が 3 つ以上に割れた骨折をまとめてこう呼ぶ",
+      "ベネット骨折は掌側の骨片が 1 つ残るだけだが、ローランド骨折は背側の関節面も骨幹から離れる",
+      "不安定で、整復がずれ直しやすい。関節面の段差が残ると変形性関節症になりやすい",
+      "ギプスや、皮膚の上からの鋼線だけでは、整復も手の働きも良くなかったという報告がある。骨片が大きければ開いて固定する",
+    ],
+    groups: GROUPS,
+    focus: BENNETT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...CMC, heading: 25 },
+    after: rolando(ROLANDO_OUT),
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置 (分かれ目は関節から 9 mm) と向き", "ずれの量 (骨幹のめり込み 3.5 mm、背側の骨片の開き 2.5 mm、内転 10°)", "靱帯と、骨片を引く筋・腱は描いていない"],
+    en: { name: "Rolando fracture (left thumb)", summary: "The joint surface at the base of the thumb (the CMC joint) breaks in a Y shape into three parts: a dorsal fragment, a volar fragment and the shaft. The shaft is driven in and pushes the two fragments apart. The left thumb is seen from the palm side.", points: [
+        "It follows a force along a flexed thumb. It is less common and more severe than a Bennett fracture",
+        "The name first meant a three-part fracture in a T or Y shape. It now covers any fracture of the thumb base into the joint with three or more fragments",
+        "In a Bennett fracture only one volar fragment is left behind. In a Rolando fracture the dorsal joint surface also separates from the shaft",
+        "It is unstable and tends to slip after reduction. A remaining step in the joint can lead to osteoarthritis",
+        "Casts, or wires through the skin alone, were reported to give poor reduction and function. When the fragments are large enough, open fixation is used",
+      ], beforeLabel: "Before the injury", afterLabel: "Fractured", assumptions: ["The position (fork 9 mm from the joint) and direction of the fracture lines", "The displacement (shaft driven in 3.5 mm, dorsal fragment spread 2.5 mm, 10° of adduction)", "The ligaments, and the muscles and tendons that pull the fragments, are not drawn"] },
+  },
+  {
+    id: "rolando-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "ローランド骨折のプレート固定 (左の母指)",
+    name_en: "Plating of a Rolando fracture (left thumb)",
+    summary: "親指を引いて長さを戻し、関節面の 2 つの骨片をスクリューで寄せてから、背側に当てた T 字の小さなプレートで骨幹につなぐ。左の母指を親指の側から見た図。鋼材が見えるように骨を透かしている。",
+    points: [
+      "まず関節面を合わせ、そのあと関節面のまとまりを骨幹につなぐ",
+      "背側から、長母指外転筋腱と短母指伸筋腱のあいだを分けて入る",
+      "プレートで留められるのは、スクリューが効くだけの大きさの骨片のとき。細かく砕けているときは、創外固定などで引っ張って長さを保つ方法が選ばれる",
+      "小さな T 字プレートの 9 人の報告では、6 人が優か良、2 人が可、1 人が不良だった",
+      "しっかり留まれば早くから動かせる。プレートの所が痛み、抜くことがある",
+    ],
+    groups: GROUPS,
+    focus: BENNETT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: rolando(ROLANDO_OUT, 72),
+    after: { ...rolando({}, 72), ghost: ["metacarpal1_L"], implants: [...ROLANDO_SCREWS!, { kind: "rolandoPlate", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: ROLANDO_SCREWS }],
+    stepLabels: ["親指を引いて長さを戻し、関節面の 2 つの骨片を合わせる", "関節面のすぐ下にスクリューを通し、2 つの骨片を寄せる", "T 字のプレートで、関節面のまとまりを骨幹につなぐ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "プレートの形と、スクリューの本数・位置・太さ (直径 1.5 mm)"],
+    en: { name: "Plating of a Rolando fracture (left thumb)", summary: "The thumb is pulled out to length, the two joint fragments are drawn together with screws, and a small T-plate on the dorsal side joins them to the shaft. The left thumb is seen from the thumb side, with the bone drawn transparent to show the implants.", points: [
+        "The joint surface is restored first, and then joined to the shaft",
+        "The approach is from the dorsal side, between the abductor pollicis longus and extensor pollicis brevis tendons",
+        "A plate works only when the fragments are large enough to hold screws. When the base is shattered, traction with an external fixator or similar is chosen to keep the length",
+        "In a report of nine patients treated with a mini T-plate, six had excellent or good results, two fair and one poor",
+        "Stable fixation allows early movement. The plate can be tender and may need removal",
+      ], steps: ["Pull the thumb out to length and fit the two joint fragments together", "Pass screws just beneath the joint surface to draw the two fragments together", "Join the restored joint surface to the shaft with a T-plate"], beforeLabel: "Before surgery", afterLabel: "After fixation", assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The shape of the plate and the number, position and diameter (1.5 mm) of the screws"] },
   },
 ];
