@@ -392,6 +392,9 @@ function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number]
   return buildTube(at.map((x) => x.p), at.map((x) => x.w), 24, 2, { ap: at.map(() => across), widths: at.map((x) => x.h) });
 }
 
+/** 大腿骨遠位の腫瘍 (大腿骨の局所座標): 骨の中の病巣と、骨の外のかたまりの、中心と半径 (mm。推定) */
+const FEMORAL_TUMOR: [Vec3, Vec3][] = [[[-4, -371, -2], [23, 23, 12]], [[-29, -367, -7], [19, 20, 19]]];
+
 const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
 
 /** 同じ点の数の輪を順につなぎ、両端をふさいだ立体 */
@@ -480,6 +483,7 @@ export class Implants {
     skin: legMaterial(0xe3bd9a),
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
+    tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
     tornMeniscus: MATERIALS.tornMeniscus(),
   };
   private readonly lineMaterials: LineMaterial[] = [];
@@ -726,6 +730,7 @@ export class Implants {
       case "vickers":
       case "siliconeMcp":
       case "extensorHood":
+      case "femoralTumor":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -837,6 +842,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "medialTibialTray":
         return this.addMedialTibialTray(ctx, spec.side, spec.part);
+      case "femoralTumor":
+        return this.addFemoralTumor(ctx, spec.side);
       case "distalFemoralReplacement":
         return this.addDistalFemoralReplacement(ctx, spec.side);
       case "tibialKeel":
@@ -1567,6 +1574,28 @@ export class Implants {
     const tip = v3(fromLocal(f, [0, DFR_LEVEL + 115, -1]));
     g.add(cylinderBetween(cut, tip, 5.5, this.materials.ti, 5));
     this.attach(ctx, bone, fromLocal(f, [0, DFR_LEVEL + 20, 0]), g);
+  }
+
+  /** 大腿骨遠位の骨幹端の腫瘍。骨の中の病巣と、内側のうしろの皮質を破って出たかたまり (位置・大きさ・形は推定) */
+  private addFemoralTumor(ctx: SceneContext, side: Side): void {
+    const bone = `femur_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `femoral-tumor-${side}`;
+    for (const [q, size] of FEMORAL_TUMOR) {
+      const lump = new THREE.SphereGeometry(1, 40, 28);
+      const p = lump.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const v = new THREE.Vector3().fromBufferAttribute(p, i).normalize();
+        const r = 1 + 0.05 * Math.sin(4 * v.x + 3 * v.y + 1) + 0.04 * Math.sin(5 * v.z - 4 * v.y + 2 * v.x);
+        p.setXYZ(i, ...fromLocal(f, [q[0] + v.x * r * size[0], q[1] + v.y * r * size[1], q[2] + v.z * r * size[2]]));
+      }
+      if (side === "R") lump.setIndex(Array.from(lump.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+      lump.computeVertexNormals();
+      g.add(new THREE.Mesh(lump, this.materials.tumor));
+    }
+    this.attach(ctx, bone, fromLocal(f, FEMORAL_TUMOR[0][0]), g);
   }
 
   private addTibialKeel(ctx: SceneContext, side: Side): void {

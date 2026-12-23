@@ -1,4 +1,4 @@
-import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -63,6 +63,10 @@ const KEEL = { kind: "tibialKeel", side: "L" } as const;
 const PERIKNEE: SceneSpec = { soft: none, showResected: false, implants: [KEEL] };
 const PERIKNEE_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFracture("L", { extension: 20, shortening: 12, posterior: 6 }) };
+
+/** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
+const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
+const femoralTumor: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], implants: [{ kind: "femoralTumor", side: "L" }] };
 
 /** 外側の脛骨高原骨折。関節面を通る前額断で見せる */
 const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression: 8, widening: 6, tilt: 4 })], soft: none };
@@ -2113,6 +2117,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: ["The level of the cut and the shape, length and thickness of the body and stem. No specific product is shown", "The axle linking the femoral and tibial components and the bone cement are not drawn", "The tibial component is drawn as in the original knee replacement (in practice it is often changed to one with a longer stem)"],
+    },
+  },
+  {
+    id: "distal-femoral-osteosarcoma",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "大腿骨遠位の骨肉腫 (左)",
+    name_en: "Osteosarcoma of the distal femur (left)",
+    summary: "膝のすぐ上の骨幹端にできた悪性の骨腫瘍 (紫) が、骨の皮質を破って外のやわらかい組織へ広がる。大腿骨を透かして前から見た図。",
+    points: [
+      "骨から発生する悪性腫瘍で最も多い。10 代に多く、膝のまわり (大腿骨遠位と脛骨近位) によくできる",
+      "続く痛みと腫れで気づくことが多い。けがや成長痛と思われて、見つかるのが遅れることがある",
+      "X 線では、骨が溶けた所と新しくできた骨が混じり、持ち上がった骨膜が三角に見える (コッドマン三角) ことがある",
+      "疑ったら、生検の前に専門施設へ紹介する。生検の通り道も、あとの手術で一緒に切除するため",
+      "手術の前後に抗がん剤を使い、腫瘍を正常な組織で包んで取り除く。転移のない例の 5 年生存率は約 70%",
+    ],
+    groups: GROUPS,
+    focus: TUMOR_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: { ...femoralTumor, implants: [] },
+    after: femoralTumor,
+    beforeLabel: "正常",
+    afterLabel: "骨肉腫",
+    assumptions: ["腫瘍の位置・大きさ・形と、骨の外へ出たかたまりの向き (内側のうしろ)", "大人の骨の形で描いている。骨の溶けた所、新しくできた骨、骨膜の反応は描いていない"],
+    en: {
+      name: "Osteosarcoma of the distal femur (left)",
+      summary: "A malignant bone tumour (purple) in the metaphysis just above the knee breaks through the cortex into the surrounding soft tissue. The femur is translucent. Seen from the front.",
+      points: [
+        "The most common primary malignant tumour of bone. It mainly affects teenagers and often arises around the knee (distal femur and proximal tibia)",
+        "Persistent pain and swelling are the usual signs. Mistaking them for an injury or growing pains can delay the diagnosis",
+        "Radiographs may show mixed bone destruction and new bone, and a triangle of lifted periosteum (Codman triangle)",
+        "A suspected case is referred to a specialist centre before biopsy, because the biopsy track is removed in the later operation",
+        "Chemotherapy is given before and after surgery, which removes the tumour inside a cuff of normal tissue. Five-year survival without metastasis at diagnosis is about 70%",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Osteosarcoma",
+      assumptions: ["The position, size and shape of the tumour and the direction of the mass outside the bone (posteromedial)", "Drawn with adult bones. Bone destruction, new bone and the periosteal reaction are not drawn"],
+    },
+  },
+  {
+    id: "distal-femoral-tumor-resection",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "大腿骨遠位の骨腫瘍の広範切除と腫瘍用人工関節 (左)",
+    name_en: "Wide resection and endoprosthesis for a distal femoral tumour (left)",
+    summary: "腫瘍 (紫) に触れないよう、離れた高さで大腿骨を切り、関節ごと一かたまりで取り除く。空いた所を、骨幹に差し込むステムの付いた金属の部品で埋める。大腿骨を透かして前から見た図。",
+    points: [
+      "腫瘍を正常な組織で包んだまま取り除く (広範切除)。骨を切る高さは MRI で見た腫瘍の広がりから決める",
+      "足を残す手術 (患肢温存) ができるのは、腫瘍を取りきれて、主な神経と血管を残せるとき",
+      "側副靱帯と十字靱帯の付く骨ごと取り除くので、大腿骨と脛骨の部品を軸でつなぐ形 (蝶番型) を使う",
+      "大腿骨遠位の骨肉腫の報告では、人工関節が残っていた割合は 5 年で 68%、10 年で 52%。足は 10 年で 99% が残っていた",
+      "同じ報告の合併症は、感染によらないゆるみ (19.5%) と感染 (15.9%) が多い",
+    ],
+    groups: GROUPS,
+    focus: TUMOR_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: femoralTumor,
+    after: { soft: none, showResected: false, ghost: ["femur_L", "patella_L"], fractures: periprostheticKneeFracture("L", { replaced: true }), implants: [KEEL, { kind: "distalFemoralReplacement", side: "L" }] },
+    steps: (before) => [{ ...before, fractures: distalFemoralResection("L") }],
+    stepLabels: ["腫瘍の上端から離して大腿骨を切り、脛骨の関節面も薄く切る (赤い部分)", "腫瘍を骨ごと取り除き、部品に置き換える"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る高さ (腫瘍の上端から約 2 cm)。実際に切除する長さは平均約 17 cm という報告があり、この図は短め", "胴とステムの形・長さ・太さ。特定の製品ではない。部品をつなぐ軸、骨セメント、一緒に切除する筋は描いていない"],
+    en: {
+      name: "Wide resection and endoprosthesis for a distal femoral tumour (left)",
+      summary: "The femur is cut well away from the tumour (purple), which is removed in one piece with the joint without being exposed. A metal implant with a stem inside the shaft fills the gap. The femur is translucent. Seen from the front.",
+      points: [
+        "The tumour is removed inside a cuff of normal tissue (wide resection). MRI shows its extent and sets the level of the cut",
+        "The limb can be saved when the tumour can be removed completely and the main nerves and vessels can be kept",
+        "The bone carrying the collateral and cruciate ligaments is removed, so a design that links the femoral and tibial components with an axle (hinge) is used",
+        "In a series of distal femoral osteosarcoma, 68% of the implants were in place at 5 years and 52% at 10 years, while 99% of the limbs were kept at 10 years",
+        "The most common complications in that series were aseptic loosening (19.5%) and infection (15.9%)",
+      ],
+      steps: ["Cut the femur away from the upper end of the tumour, and take a thin cut from the tibial joint surface (red)", "Remove the tumour with the bone and implant the components"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (about 2 cm above the tumour). A reported mean resection length is about 17 cm, so this drawing is on the short side", "The shape, length and thickness of the body and stem. No specific product is shown. The axle, bone cement and the muscle removed with the tumour are not drawn"],
     },
   },
   {
