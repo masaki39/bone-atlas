@@ -489,6 +489,13 @@
 | 肩鎖関節症の保存治療の期間 | 手術の前に 6 か月以上 | 一致 (全文) | [PMC2684214](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684214) |
 | 鎖骨外側端を取る量 | 8〜10 mm。4〜7 mm の報告もある | 一致 (全文) | [PMC7917026](https://pmc.ncbi.nlm.nih.gov/articles/PMC7917026)、[PMC4964770](https://pmc.ncbi.nlm.nih.gov/articles/PMC4964770)、[PMC10638592](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638592) |
 | 鎖骨外側端切除術の成績 (59 人) | SPADI 62.65 → 6.13 (24 か月) | 一致 (全文) | [PMC10638592](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638592) |
+| 大腿骨顆部骨壊死の年齢と性別 | 55 歳より上、女性に多い | 一致 (全文) | [PMC9737125](https://pmc.ncbi.nlm.nih.gov/articles/PMC9737125)、[PMC12584164](https://pmc.ncbi.nlm.nih.gov/articles/PMC12584164) |
+| 同、荷重を控える期間と成績 | 4〜8 週。約 6 週の免荷で 40 人中 39 人が改善 | 一致 (全文) | [PMC9718128](https://pmc.ncbi.nlm.nih.gov/articles/PMC9718128) |
+| 同、潰れやすい大きさ | 5 cm² より大きい、顆の 50% 超 | 一致 (全文) | [PMC9737125](https://pmc.ncbi.nlm.nih.gov/articles/PMC9737125)、[PMC12584164](https://pmc.ncbi.nlm.nih.gov/articles/PMC12584164) |
+| 骨軟骨柱移植に向く傷の大きさ | 2〜3 cm² まで | 一致 (全文) | [PMC4000472](https://pmc.ncbi.nlm.nih.gov/articles/PMC4000472) |
+| 同、柱の太さと長さ | 6〜10 mm、15 mm | 一致 (全文) | [PMC2847821](https://pmc.ncbi.nlm.nih.gov/articles/PMC2847821) |
+| 同、取った所の長引く症状 | 5% | 一致 (全文。サッカー選手) | [PMC4297169](https://pmc.ncbi.nlm.nih.gov/articles/PMC4297169)、[PMC11569537](https://pmc.ncbi.nlm.nih.gov/articles/PMC11569537) |
+| 同、荷重の時期 | 2 週以内に部分荷重、4〜6 週で全荷重 | 一致 (全文) | [PMC2847821](https://pmc.ncbi.nlm.nih.gov/articles/PMC2847821) |
 
 ## 作者が確認した推定値
 

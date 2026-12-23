@@ -2394,6 +2394,78 @@ export function kneeOsteochondritis(side: Side, stage: "loose" | "lifted" | "fix
   return { bone: `femur_${side}`, osteotomy: true, fragments: [flake, { planes: kneeOcdCylinder(radius, bottom), removed: true }, { planes: [] }] };
 }
 
+// ------------------------------------------------------------ 大腿骨内側顆の骨壊死・骨軟骨柱移植
+
+/** 膝の向きの柱 (中心軸は u または a の向き)。half: 横と、もう一方の向きの半径、bottom: 骨の中の底の位置 (膝の中心から mm) */
+function kneeColumn(axis: "u" | "a", center: [number, number], half: [number, number], bottom: number): CutPlane[] {
+  return [
+    ...Array.from({ length: 12 }, (_, i): CutPlane => {
+      const [c, s] = [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)];
+      return kneePlane(axis === "u" ? [-c, 0, -s] : [-c, -s, 0], -(c * center[0] + s * center[1]) - Math.hypot(half[0] * c, half[1] * s));
+    }),
+    axis === "u" ? kneePlane([0, -1, 0], -bottom) : kneePlane([0, 0, 1], bottom),
+  ];
+}
+
+/** 大腿骨内側顆の荷重面の壊死の範囲。底は中心ほど深い (膝の中心から mm。推定) */
+const KNEE_NECROSIS = { l: -21, a: -2, half: [9.5, 12] as [number, number], apex: 18 };
+const kneeNecrosis = (lower: number, grow = 0): CutPlane[] => {
+  const { l, a, half, apex } = KNEE_NECROSIS;
+  return [
+    ...kneeColumn("u", [l, a], [half[0] + grow, half[1] + grow], 99),
+    ...Array.from({ length: 12 }, (_, i): CutPlane => {
+      const n = normalize([0.35 * Math.cos((i * Math.PI) / 6), -1, 0.35 * Math.sin((i * Math.PI) / 6)]) as Local;
+      return kneePlane(n, n[0] * l + n[1] * (apex - lower) + n[2] * a);
+    }),
+  ];
+};
+
+/** 大腿骨内側顆の骨壊死 (軟骨下脆弱性骨折)。collapse: 壊死した部分が潰れて、関節面が沈む量 (mm) */
+export function kneeOsteonecrosis(side: Side, collapse = 0): FractureSpec {
+  const [l, u, a] = KNEE_AXES[1];
+  return {
+    bone: `femur_${side}`,
+    osteotomy: true,
+    fragments: [
+      { planes: kneeNecrosis(collapse), material: "necrotic", shift: [l * collapse, u * collapse, a * collapse] },
+      ...(collapse ? [{ planes: kneeNecrosis(0), removed: true }] : []),
+      { planes: [] },
+    ],
+  };
+}
+
+/** 骨軟骨柱移植。大腿骨内側顆の軟骨の傷に、滑車の外側の縁から取った 2 本の柱を植える (膝の中心から mm。場所と大きさは推定) */
+const CARTILAGE_DEFECT = { l: -19, a: -0.5, half: [5, 9.5] as [number, number], bottom: 10.5 };
+const PLUGS = [
+  { from: [21, 36.5, 30.9], to: [-19, 8.1, 4.3] },
+  { from: [21, 27, 29], to: [-19, 7, -5.3] },
+] as { from: Local; to: Local }[];
+const PLUG = { radius: 4, length: 15 };
+const alongKnee = (p: Local): [Local, Local] => [p, add(p, KNEE_AXES[0]) as Local];
+
+/**
+ * 大腿骨内側顆の軟骨の傷と、骨軟骨柱移植。膝を flexion 度曲げて、大腿骨の関節面を前に向けた姿勢。
+ * intact: 傷のない状態、defect: 軟骨の傷、cored: 傷に 2 つの孔をあけ、柱を滑車から抜いた状態、grafted: 柱を孔に植えた状態。
+ */
+export function kneeOsteochondralAutograft(side: Side, stage: "intact" | "defect" | "cored" | "grafted", flexion = 55): FractureSpec {
+  const bend = turnAbout(alongKnee(KNEE_ORIGIN), -flexion);
+  const [c, d] = [CARTILAGE_DEFECT, PLUG];
+  const plugs = PLUGS.map(({ from, to }): FragmentSpec => {
+    const planes = kneeColumn("a", [from[0], from[1]], [d.radius, d.radius], from[2] - d.length);
+    const [p, q] = [kneePoint(from), kneePoint(to)];
+    const move: Turn = stage === "grafted" ? { ...turnAbout(alongKnee(p), 90) } : { shift: KNEE_AXES[2].map((v) => v * 22) as Local };
+    return { planes, material: "graft", ...composeTurns([move, ...(stage === "grafted" ? [{ shift: sub(q, p) as Local }] : []), bend]) };
+  });
+  // 柱を抜いたあとの孔は、柱が動くことでそのまま空く。傷の側の孔は、柱が収まるようにわずかに広い
+  const holes = PLUGS.map(({ to }): FragmentSpec => ({ planes: kneeColumn("u", [to[0], to[2]], [d.radius + 0.15, d.radius + 0.15], to[1] + d.length + 0.2), removed: true }));
+  const operated = stage === "cored" || stage === "grafted";
+  return {
+    bone: `femur_${side}`,
+    osteotomy: true,
+    fragments: [...(operated ? [...plugs, ...holes] : []), ...(stage === "intact" ? [] : [{ planes: kneeColumn("u", [c.l, c.a], c.half, c.bottom), removed: true }]), { planes: [], ...bend }],
+  };
+}
+
 // ------------------------------------------------------------ 膝蓋大腿関節
 
 /** 滑車を前の皮質と段差なく切る面と、部品の上の縁・上の角の丸み (mm。このモデルの骨に合わせて決めた値) */

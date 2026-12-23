@@ -1,4 +1,4 @@
-import { kneeOsteochondritis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -150,6 +150,11 @@ const OCD_HIDDEN = ["patella_L", "tibia_L", "fibula_L", ...PF_HIDDEN];
 const OCD: SceneSpec = { soft: none, showResected: false };
 const ocd = (stage: Parameters<typeof kneeOsteochondritis>[1]): SceneSpec => ({ ...OCD, fractures: [kneeOsteochondritis("L", stage)] });
 const OCD_SCREWS: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "kneeOcdScrew", side: "L", index }));
+
+/** 大腿骨内側顆の骨壊死 (左)。病巣を通る前額断 */
+const necrosis = (collapse: number): SceneSpec => ({ ...OCD, fractures: [kneeOsteonecrosis("L", collapse)] });
+/** 骨軟骨柱移植 (左)。膝を曲げ、大腿骨の関節面を前から見る */
+const autograft = (stage: Parameters<typeof kneeOsteochondralAutograft>[1]): SceneSpec => ({ ...OCD, fractures: [kneeOsteochondralAutograft("L", stage)] });
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -2276,6 +2281,97 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The number, diameter (3 mm), length (22 mm) and direction of the screws, and how deep the heads are sunk (1 mm)", "The site, size and shape of the lesion. The fine holes in the bed and bone graft are not drawn", "Drawn with an adult bone. Before growth is complete the screws must stay clear of the growth plate"],
+    },
+  },
+  {
+    id: "knee-osteonecrosis",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "大腿骨顆部骨壊死 (左、内側顆)",
+    name_en: "Osteonecrosis of the knee (left, medial condyle)",
+    summary: "大腿骨の内側顆の、体重がかかる所の軟骨のすぐ下で骨がもろくなり (紫)、進むと潰れて関節面が沈む。左膝を、病巣を通る前額断で前から見た図。",
+    points: [
+      "55 歳より上の女性に多い。思い当たるきっかけなしに、膝の内側が急に痛みだし、夜や安静にしていても痛むことがある",
+      "「特発性骨壊死」と呼ばれてきたが、今は、もろくなった骨に起こる軟骨下の脆弱性骨折が始まりと考えられている",
+      "内側半月板の後根の断裂を伴うことが多い。輪のように荷重を受ける働きがなくなり、内側顆に負担が集まる",
+      "はじめは X 線に写らず、MRI で見つかる。その後、軟骨下が透けて見え、潰れ、変形性関節症へ進む",
+      "潰れる前なら荷重を 4〜8 週控える。約 6 週の免荷で、早期の 40 人のうち 39 人が良くなったという報告がある",
+      "病巣が 5 cm² より大きい、または顆の幅の半分を超えると潰れやすい。潰れたあとは、内側だけの人工関節などを考える",
+    ],
+    groups: GROUPS,
+    focus: OCD_FOCUS,
+    hidden: ["patella_L", ...PF_HIDDEN],
+    section: { landmark: "knee_center_L", plane: "coronal", offset: -2, fill: true },
+    view: "anterior",
+    measures: [],
+    before: OCD,
+    after: necrosis(3),
+    steps: () => [necrosis(0)],
+    stepLabels: ["軟骨の下の骨がもろくなる (紫)。関節面の形はまだ保たれている", "病巣が潰れ、関節面が 3 mm 沈む"],
+    beforeLabel: "正常",
+    afterLabel: "潰れた病巣",
+    assumptions: ["病巣の場所・大きさ (幅 19 mm、前後 24 mm、深さ 10 mm ほど)・形と、沈む量 (3 mm)", "骨の中のむくみ、軟骨、半月板は描いていない"],
+    en: {
+      name: "Osteonecrosis of the knee (left, medial condyle)",
+      summary: "Just beneath the cartilage of the weight-bearing medial femoral condyle the bone weakens (purple), and as it progresses it collapses and the joint surface sinks. A coronal slice of the left knee through the lesion, seen from the front.",
+      points: [
+        "Most common in women over 55. Pain on the inner side of the knee starts suddenly without a clear cause, and may be felt at night or at rest",
+        "Long called \"spontaneous osteonecrosis\", it is now thought to begin as an insufficiency fracture beneath the cartilage of weakened bone",
+        "A tear of the posterior root of the medial meniscus is often present. The meniscus no longer carries load as a ring, and stress concentrates on the medial condyle",
+        "Early on radiographs are normal and MRI finds it. A lucent area beneath the cartilage, collapse and then osteoarthritis follow",
+        "Before collapse, weight bearing is limited for 4–8 weeks. In one report 39 of 40 patients with early disease improved after about 6 weeks",
+        "Lesions larger than 5 cm² or wider than half the condyle tend to collapse. After collapse, options include a partial knee replacement",
+      ],
+      steps: ["The bone beneath the cartilage weakens (purple). The joint surface still keeps its shape", "The lesion collapses and the joint surface sinks by 3 mm"],
+      beforeLabel: "Normal",
+      afterLabel: "Collapsed lesion",
+      assumptions: ["The position, size (about 19 mm wide, 24 mm front to back and 10 mm deep) and shape of the lesion, and how far it sinks (3 mm)", "Swelling inside the bone, cartilage and menisci are not drawn"],
+    },
+  },
+  {
+    id: "knee-osteochondral-autograft",
+    category: "surgery",
+    topic: "fusion",
+    region: "knee",
+    name_ja: "骨軟骨柱移植 (左膝、内側顆)",
+    name_en: "Osteochondral autograft transfer (left knee, medial condyle)",
+    summary: "体重がかかる内側顆の軟骨の傷に、あまり体重のかからない滑車の外側の縁から取った、軟骨と骨の柱 (だいだい色) を植える。膝を曲げ、脛骨と膝蓋骨を外して前から見た図。",
+    points: [
+      "若く活動的な人の、まわりの軟骨が健康な、2〜3 cm² までの傷に向く",
+      "自分の硝子軟骨をそのまま移せるのが利点。骨に孔をあけるだけの方法 (マイクロフラクチャー) では、弱い線維軟骨で埋まる",
+      "柱は太さ 6〜10 mm、長さ 15 mm ほど。関節面に垂直に取り、垂直に植える",
+      "柱の頭は、まわりの軟骨と同じ高さか、わずかに低くする",
+      "取った所の痛みなどが長く残ることがある (サッカー選手の報告で 5%)。取れる柱の数に限りがあり、大きな傷には向かない",
+      "体重は 2 週ごろから少しずつかけ、4〜6 週で全部かける方法が報告されている。O 脚などがあれば、先に、または同時に直す",
+    ],
+    groups: ["femur"],
+    focus: OCD_FOCUS,
+    hidden: OCD_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: autograft("defect"),
+    after: autograft("grafted"),
+    steps: () => [autograft("cored")],
+    stepLabels: ["傷に 2 つの孔をあけ、滑車の外側の縁から柱 (だいだい色) を 2 本抜く", "柱を 90° 回して、傷の孔に植える"],
+    beforeLabel: "軟骨の傷",
+    afterLabel: "移植後",
+    assumptions: [STEP_ASSUMPTION, "傷の場所・大きさ (10 × 19 mm、約 1.5 cm²)・深さ (3 mm ほど)", "柱を取る場所と、本数・太さ (8 mm)・長さ (15 mm)", "軟骨と骨は分けて描いていない。膝を曲げた角度 (55°) は、両方の場所が見えるように決めた"],
+    en: {
+      name: "Osteochondral autograft transfer (left knee, medial condyle)",
+      summary: "Plugs of cartilage and bone (orange) from the outer edge of the trochlea, which carries little load, fill a cartilage defect on the weight-bearing medial condyle. The knee is bent and seen from the front without the tibia and patella.",
+      points: [
+        "Suited to young, active people with a defect of up to 2–3 cm² surrounded by healthy cartilage",
+        "Its advantage is that the patient's own hyaline cartilage is moved intact. Simply making holes in the bone (microfracture) fills the defect with weaker fibrocartilage",
+        "Plugs are 6–10 mm wide and about 15 mm long. They are taken and planted perpendicular to the joint surface",
+        "The top of each plug sits level with, or very slightly below, the surrounding cartilage",
+        "Symptoms at the donor site can persist (5% in a report on soccer players). The number of plugs is limited, so it does not suit large defects",
+        "One reported plan starts partial weight bearing within two weeks and reaches full weight at 4–6 weeks. Malalignment such as bow legs is corrected before or at the same time",
+      ],
+      steps: ["Drill two holes in the defect and take two plugs (orange) from the outer edge of the trochlea", "Turn the plugs by 90° and plant them in the holes"],
+      beforeLabel: "Cartilage defect",
+      afterLabel: "Grafted",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, size (10 × 19 mm, about 1.5 cm²) and depth (about 3 mm) of the defect", "Where the plugs are taken, and their number, width (8 mm) and length (15 mm)", "Cartilage and bone are not drawn separately. The knee flexion (55°) is chosen so that both sites can be seen"],
     },
   },
 ];

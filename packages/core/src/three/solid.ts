@@ -240,8 +240,25 @@ export function cutSolid(
     return plane;
   };
   const leaves: [PieceLabel, Soup][] = [];
-  const walk = (s: Soup, t: CutTree) => {
+  /** すべての頂点が平面の表側 (above) にあるか */
+  const allAbove = (s: Soup, p: Plane): boolean => {
+    for (let i = 0; i < s.pos.length; i += 3) if (side(p, s.pos[i], s.pos[i + 1], s.pos[i + 2]) < 0) return false;
+    return true;
+  };
+  /** 外れたときの行き先 (above) が同じ平面の列は 1 つの骨片を囲む。その骨片に届かない部分は切らずに先へ送る (柱のように平面の多い骨片が並ぶと、枝が掛け算で増えるため) */
+  const skipMissed = (s: Soup, t: CutTree, missed: (s: Soup, p: Plane) => boolean): CutTree => {
+    while (typeof t !== "string") {
+      const miss: CutTree = t.above;
+      let q: CutTree = t;
+      while (typeof q !== "string" && q.above === miss && !missed(s, toPlane(q.plane))) q = q.below;
+      if (typeof q === "string" || q.above !== miss) return t;
+      t = miss;
+    }
+    return t;
+  };
+  const walk = (s: Soup, from: CutTree) => {
     if (!s.cap.length) return;
+    const t = skipMissed(s, from, allAbove);
     if (typeof t === "string") {
       leaves.push([t, s]);
       return;
@@ -257,14 +274,6 @@ export function cutSolid(
   };
   walk(whole, tree);
 
-  const at = (p: Vec3): PieceLabel => {
-    let t = tree;
-    while (typeof t !== "string") {
-      const q = toPlane(t.plane);
-      t = q.n[0] * p[0] + q.n[1] * p[1] + q.n[2] * p[2] < q.d ? t.below : t.above;
-    }
-    return t;
-  };
   const groups = new Map<PieceLabel, { pos: number[]; nor: number[] }>();
   const push = (label: PieceLabel, s: Soup, t: number) => {
     let g = groups.get(label);
@@ -274,9 +283,53 @@ export function cutSolid(
       g.nor.push(s.nor[i]);
     }
   };
-  const center = (s: Soup, t: number): Vec3 => [0, 1, 2].map((i) => (s.pos[t * 9 + i] + s.pos[t * 9 + 3 + i] + s.pos[t * 9 + 6 + i]) / 3) as Vec3;
+  /** 切り口の三角形が平面に乗っているとき、その向こう側 (法線の向き) が表側なら 1、裏側なら -1。乗っていなければ 0 */
+  const facing = (s: Soup, t: number, p: Plane): number => {
+    const o = t * 9;
+    const c = s.nor[o] * p.n[0] + s.nor[o + 1] * p.n[1] + s.nor[o + 2] * p.n[2];
+    if (Math.abs(c) < 0.9999) return 0;
+    for (let i = o; i < o + 9; i += 3) if (Math.abs(p.n[0] * s.pos[i] + p.n[1] * s.pos[i + 1] + p.n[2] * s.pos[i + 2] - p.d) > 1e-3) return 0;
+    return Math.sign(c);
+  };
+  const capAbove = (s: Soup, p: Plane): boolean => {
+    for (let t = 0; t < s.cap.length; t++) {
+      const f = facing(s, t, p);
+      if (f < 0) return false;
+      if (!f) for (let i = t * 9; i < t * 9 + 9; i += 3) if (side(p, s.pos[i], s.pos[i + 1], s.pos[i + 2]) < 0) return false;
+    }
+    return true;
+  };
+  /** 切り口を、向こう側がどちらになるかで 2 つに分ける */
+  const splitCap = (s: Soup, p: Plane): [Soup, Soup] => {
+    const [below, above, rest] = [empty(), empty(), empty()];
+    for (let t = 0; t < s.cap.length; t++) {
+      const to = [below, rest, above][facing(s, t, p) + 1];
+      for (let i = t * 9; i < t * 9 + 9; i++) {
+        to.pos.push(s.pos[i]);
+        to.nor.push(s.nor[i]);
+      }
+      to.cap.push(true);
+    }
+    return split(rest, p).map((x, i) => {
+      const y = [below, above][i];
+      return { pos: x.pos.concat(y.pos), nor: x.nor.concat(y.nor), cap: x.cap.concat(y.cap) };
+    }) as [Soup, Soup];
+  };
+  /** 切り口の列を木に通し、label 以外の部分に接する所だけを描く */
+  const exposed = (s: Soup, from: CutTree, label: PieceLabel) => {
+    if (!s.cap.length) return;
+    const t = skipMissed(s, from, capAbove);
+    if (typeof t === "string") {
+      if (t === label) return;
+      for (let i = 0; i < s.cap.length; i++) push(label, s, i);
+      return;
+    }
+    const [below, above] = splitCap(s, toPlane(t.plane));
+    exposed(below, t.below, label);
+    exposed(above, t.above, label);
+  };
   for (const [label, s] of leaves) {
-    let caps = empty();
+    const caps = empty();
     for (let t = 0; t < s.cap.length; t++) {
       if (!s.cap[t]) {
         push(label, s, t);
@@ -288,16 +341,8 @@ export function cutSolid(
       }
       caps.cap.push(true);
     }
-    // 同じ部分どうしの間にできた仕切りは取り除く (向こう側のラベルが同じ切り口)
-    for (const p of [...planes.values()]) {
-      const [a, b] = split(caps, p);
-      caps = { pos: a.pos.concat(b.pos), nor: a.nor.concat(b.nor), cap: a.cap.concat(b.cap) };
-    }
-    for (let t = 0; t < caps.cap.length; t++) {
-      const c = center(caps, t);
-      const beyond: Vec3 = [c[0] + caps.nor[t * 9] * 0.01, c[1] + caps.nor[t * 9 + 1] * 0.01, c[2] + caps.nor[t * 9 + 2] * 0.01];
-      if (at(beyond) !== label) push(label, caps, t);
-    }
+    // 同じ部分どうしの間にできた仕切りは取り除く (少し向こう側のラベルが同じ切り口)
+    exposed(caps, tree, label);
   }
   const out = new Map<PieceLabel, THREE.BufferGeometry>();
   for (const [label, g] of groups) {
