@@ -51,6 +51,9 @@ export function duraWidth(level: string): number {
 /** 硬膜の内の腫瘍 (size 1) の、横への位置と半径 (左右・上下・前後)、脊髄を押す距離、脊髄が細くなる割合、硬膜管がふくらむ割合。すべて推定 */
 const INTRADURAL = { at: 3.1, half: [3.4, 9.5, 4.4] as Vec3, push: 3, thin: 0.3, swell: 0.33 };
 
+/** 脊髄の中心の傷の半径 (左右・上下・前後、mm)。推定 */
+const CONTUSION: Vec3 = [2.8, 6.5, 1.2];
+
 /** ヘルニアの位置と大きさ。椎骨の座標系の向きで扁平な楕円体にする (下位椎のローカル座標)。 */
 export function herniaBody(ctx: Pick<SceneContext, "atlas" | "frame" | "local">, h: NonNullable<SoftTissueSpec["hernias"]>[number]): HerniaBody | null {
   const info = discInfo(ctx.atlas, h.joint);
@@ -437,6 +440,8 @@ export class SoftTissue {
       c.cord = new THREE.Mesh(undefined, this.mat(MATERIALS.cord()));
       c.dura.name = "dura";
       c.cord.name = "spinal-cord";
+      // 脊髄の中の傷があるときは、その切り口が上に見えるように脊髄の切り口を少し下げる
+      if (this.spec.masses?.some((m) => m.site === "intramedullary")) c.cord.userData.drop = 0.1;
       this.group.add(c.cord, c.dura);
     }
     c.dura.geometry.dispose();
@@ -508,6 +513,10 @@ export class SoftTissue {
       case "epidural": {
         const t = m.size ?? 5;
         return put([0, uc, f.aPost + 1 - t / 2], [f.laminaHalf * 0.85, h * 0.5, t / 2 + 1]);
+      }
+      case "intramedullary": {
+        const [a, b] = ["canal_ant", "canal_post"].map((x) => toLocal(f, restPoint(ctx, `${m.bone}_${x}`)));
+        return put([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], CONTUSION.map((r) => r * k) as Vec3);
       }
       case "dens": {
         // 歯突起の後面 (環椎横靱帯の所) から後ろへ張り出す。上下・左右の広がりは推定
@@ -867,7 +876,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|tumor-intradural)/.test(o.name)), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {
