@@ -86,6 +86,13 @@ const tuberosity = (amount?: number, implants?: SceneSpec["implants"]): SceneSpe
 });
 const TUBEROSITY_FOCUS = ["supraspinatus5_L", "acromion_inferior_L", "humeral_plate3_L", "humeral_plate1_L"];
 
+/** 肩甲上神経 (左)。肩甲骨の上の縁を、上から見る */
+const SSN_FOCUS = ["supraspinatus3_L", "supraspinatus5_L", "cc_coracoid_top_L", "glenoid_superior_L"];
+const suprascapular = (state: { swollen?: boolean; torn?: boolean } = {}): SceneSpec => ({
+  soft: none,
+  jointLigaments: [{ kind: "suprascapularNerve", side: "L", swollen: state.swollen }, { kind: "transverseScapularLigament", side: "L", torn: state.torn }],
+});
+
 /** 石灰性腱炎 (左) */
 const CALCIFIC_FOCUS = ["supraspinatus6_L", "acromion_inferior_L", "cuff_lateral1_L", "glenoid_center_L"];
 const calcific = (left = false): SceneSpec => ({ ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", swollen: true, released: left }] });
@@ -1918,5 +1925,49 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (two), thickness (3 mm), length, position and direction of the anchors. Some surgeons add one in front of the tendon", "The suture pattern is schematic. Sutures may also be laid flat so that the knots do not rub on the humeral head", "The extent and amount of the detachment, and the shape of the labrum and tendon"],
     },
+  },
+  {
+    id: "suprascapular-neuropathy",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "肩甲上神経の絞扼 (左、肩甲切痕)",
+    name_en: "Suprascapular nerve entrapment (left, at the suprascapular notch)",
+    summary: "肩甲上神経 (黄。押されると橙) は、肩甲骨の上の縁の切れ込み (肩甲切痕) を、上肩甲横靱帯 (うす赤い帯) の下でくぐる。そこで押さえられ、手前が腫れる。左の肩甲骨を上から見た図で、図の下が前。",
+    points: ["棘上筋への枝を出したあと、肩甲棘の外側の縁 (棘窩切痕) を回って棘下筋へ行く。動脈 (赤) は靱帯の上を通る", "肩のうしろが痛み、腕を外へ上げる力と、外へひねる力が落ちる。長く続くと筋がやせる", "肩甲切痕で押さえられると棘上筋と棘下筋の両方、棘窩切痕では棘下筋だけが弱くなる", "腕を上げて使う動作のくり返し、関節唇の損傷に伴うガングリオン、骨や靱帯の形、引き込まれた腱板の断裂などが原因。スポーツ選手では棘窩切痕のほうが多い", "MRI で筋のやせとガングリオンを、筋電図で神経の障害を確かめる。まずは手術をしないで治療する"],
+    groups: GROUPS,
+    focus: SSN_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "superior",
+    measures: [],
+    before: suprascapular(),
+    after: suprascapular({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "神経が押さえられる",
+    assumptions: ["神経と動脈の通り道・太さと、枝分かれの位置", "靱帯の形と太さ", "押さえられた所のくびれと、手前の腫れの大きさ"],
+    en: { name: "Suprascapular nerve entrapment (left, at the suprascapular notch)", summary: "The suprascapular nerve (yellow, orange where pressed) passes through a notch in the upper edge of the scapula, beneath the transverse scapular ligament (pale red band). It is pressed there and swells just before it. The left scapula is seen from above, with the front at the bottom of the picture.", points: ["After giving a branch to the supraspinatus, it turns around the outer edge of the scapular spine (spinoglenoid notch) to the infraspinatus. The artery (red) passes over the ligament", "The back of the shoulder hurts, and raising the arm sideways and turning it outwards become weak. The muscles waste if it lasts", "Compression at the suprascapular notch weakens both supraspinatus and infraspinatus. At the spinoglenoid notch only the infraspinatus is affected", "Causes include repeated overhead use, ganglion cysts with labral tears, the shape of the bone or ligament and retracted cuff tears. In athletes the spinoglenoid notch is the more common site", "MRI shows muscle wasting and cysts, and electromyography confirms the nerve problem. Treatment without surgery comes first"], beforeLabel: "Normal", afterLabel: "Nerve compressed", assumptions: ["The course and thickness of the nerve and artery and where the nerve divides", "The shape and thickness of the ligament", "The size of the narrowing and of the swelling before it"] },
+  },
+  {
+    id: "suprascapular-nerve-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "肩甲上神経の除圧 (左)",
+    name_en: "Suprascapular nerve decompression (left)",
+    summary: "肩甲切痕の上に張る上肩甲横靱帯 (うす赤い帯) を切り、神経をゆるめる。左の肩甲骨を上から見た図で、図の下が前。",
+    points: ["ガングリオンなど、押しているものがあるときや、手術をしない治療で良くならないときに行う。多くは関節鏡で行う", "靱帯の上を通る動脈をよけて、靱帯だけを切る", "ガングリオンが原因なら、それを取り除き、関節唇の損傷を直す", "730 人をまとめた報告では、痛みと機能の点数が良くなり、スポーツや軍務には 92 人中 90 人が戻った", "同じ報告では 12% で症状が残り、合併症は 11% (ほかの手術を一緒に行ったものを含む)。腱板の修復に、決まって加える必要はない"],
+    groups: GROUPS,
+    focus: SSN_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "superior",
+    measures: [],
+    before: suprascapular({ swollen: true }),
+    after: suprascapular({ torn: true }),
+    steps: () => [suprascapular({ swollen: true, torn: true })],
+    stepLabels: ["靱帯を切る", "神経の腫れが引く (時間がたってから)"],
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: [STEP_ASSUMPTION, "神経と動脈の通り道・太さと、腫れの大きさ", "靱帯の形と、切ったあとに開く幅", "神経の回復には時間がかかる。図は良くなった場合"],
+    en: { name: "Suprascapular nerve decompression (left)", summary: "The transverse scapular ligament (pale red band) across the suprascapular notch is divided to free the nerve. The left scapula is seen from above, with the front at the bottom of the picture.", points: ["Done when something such as a ganglion presses on the nerve or when treatment without surgery has not helped, usually arthroscopically", "The artery passing over the ligament is moved aside and only the ligament is cut", "If a ganglion is the cause, it is removed and the torn labrum is repaired", "In a pooled report of 730 patients, pain and function scores improved, and 90 of 92 returned to sport or military duty", "In the same report symptoms remained in 12% and complications occurred in 11% (including operations combined with others). It need not be added routinely to rotator cuff repair"], steps: ["Divide the ligament", "The swelling of the nerve settles (over time)"], beforeLabel: "Before surgery", afterLabel: "Decompressed", assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the nerve and artery and the size of the swelling", "The shape of the ligament and the gap after it is cut", "Nerve recovery takes time. A good recovery is shown"] },
   },
 ];
