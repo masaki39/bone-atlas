@@ -775,6 +775,7 @@ export class Implants {
       case "posteriorMalleolarPlate":
       case "metacarpalPlate":
       case "elbowSpur":
+      case "ankleSpur":
       case "acSpur":
       case "pelvicFixatorPin":
       case "pelvicFixatorBars":
@@ -975,6 +976,8 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
       case "elbowSpur":
         return this.addElbowSpur(ctx, spec.side, spec.at);
+      case "ankleSpur":
+        return this.addAnkleSpur(ctx, spec.side, spec.at);
       case "acSpur":
         return this.addSpur(ctx, `ac_spur_${spec.at}_${spec.side}`, [3.4, 3, 6]);
       case "metacarpalPlate":
@@ -2791,6 +2794,23 @@ export class Implants {
     m.position.copy(v3(ctx.local(id))).addScaledVector(n, tall * 0.25);
     m.name = id.replaceAll("_", "-");
     this.attach(ctx, bone, ctx.local(id), m);
+  }
+
+  /** 足関節の前の骨棘。脛骨は前の縁から前下へ、距骨は頸部の背側から上へ出る (位置と大きさは推定) */
+  private addAnkleSpur(ctx: SceneContext, side: Side, at: "tibia" | "talus"): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const [center, out, size] = (at === "tibia" ? [[-4, -354.6, 23], [0, -0.62, 0.78], [8.5, 5.6, 3.6]] : [[-3, -365.8, 25.6], [0, 0.95, -0.3], [7, 3.8, 4.4]]) as [Vec3, Vec3, Vec3];
+    const p = v3(fromLocal(f, center));
+    const n = v3(fromLocal(f, [center[0] + out[0], center[1] + out[1], center[2] + out[2]])).sub(p).normalize();
+    const x = v3(fromLocal(f, [center[0] + 1, center[1], center[2]])).sub(p);
+    x.addScaledVector(n, -x.dot(n)).normalize();
+    const m = this.spurLump(1, at.length);
+    m.scale.set(...size);
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, n, new THREE.Vector3().crossVectors(x, n)));
+    m.position.copy(p);
+    m.name = `ankle-spur-${at}-${side}`;
+    this.attach(ctx, `${at}_${side}`, p.toArray(), m);
   }
 
   /** 変形性肘関節症の骨棘と、関節の中の遊離体 */
