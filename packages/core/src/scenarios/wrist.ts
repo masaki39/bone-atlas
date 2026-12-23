@@ -1,4 +1,4 @@
-import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, scapholunateDissociation, snacWrist, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -21,6 +21,12 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+
+/** キーンベック病 (左)。掌側から見る */
+const KIENBOCK_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "lunate_axis_prox_L", "lunate_axis_dist_L"];
+const SHORTENING_FOCUS = ["galeazzi_plate1_L", "radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L"];
+const kienbock: SceneSpec = { soft: none, showResected: false, fractures: kienbockWrist("L") };
+const SHORTENING = 2;
 
 /** SNAC wrist (左)。掌側から見る。赤い所は傷んだ関節面 */
 const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
@@ -609,6 +615,92 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The width (1.8 mm), length (8 mm) and direction of the anchor and the pattern of the suture", "The width and thickness of the ligament", "The adductor aponeurosis and temporary wires across the joint are not drawn, nor is tensioning with the joint bent"],
+    },
+  },
+  {
+    id: "kienbock-disease",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "キーンベック病 (左、月状骨の壊死)",
+    name_en: "Kienböck disease (left, osteonecrosis of the lunate)",
+    summary: "月状骨の血の流れが途絶えて骨が壊死し (色の変わった骨)、力に耐えられずにつぶれていく。図は、つぶれても手根骨の並びは保たれている IIIA 期。掌側から見た図。",
+    points: [
+      "人口 10 万人あたり約 7 人のまれな病気で、20〜40 歳の男性に多い。原因はわかっていない",
+      "尺骨が橈骨より短い手首、月状骨の形、血管の入り方などが関係するとされる",
+      "Lichtman の分類: I 期は MRI だけに変化、II 期は硬化、IIIA 期は圧潰、IIIB 期は舟状骨が倒れて手根骨が崩れる、IV 期は関節症",
+      "IIIC 期は、月状骨が掌側と背側に割れて長くたったもの",
+      "画像の進み方と痛みの強さは、必ずしも一致しない",
+    ],
+    groups: GROUPS,
+    focus: KIENBOCK_FOCUS,
+    view: "anterior",
+    measures: m("UV-L"),
+    before: { soft: none, fractures: [shortUlna("L")] },
+    after: kienbock,
+    beforeLabel: "発症前",
+    afterLabel: "キーンベック病",
+    assumptions: ["月状骨のつぶれ方 (近位の面が最大 1.8 mm 落ち込む) と、割れる位置", "尺骨は、橈骨より 2 mm 短くなるように短くして描いた (もとのモデルはほぼ同じ長さ)"],
+    en: {
+      name: "Kienböck disease (left, osteonecrosis of the lunate)",
+      summary: "The lunate loses its blood supply, dies (discoloured bone) and gradually collapses under load. The drawing shows stage IIIA, in which the lunate has collapsed but the carpal bones are still aligned. Seen from the palm.",
+      points: [
+        "A rare disease, about 7 per 100,000 people, mostly in men aged 20–40. The cause is unknown",
+        "An ulna shorter than the radius, the shape of the lunate and its pattern of blood supply are thought to contribute",
+        "Lichtman classification: stage I, changes on MRI only; II, sclerosis; IIIA, collapse; IIIB, the scaphoid flexes and the carpus collapses; IV, osteoarthritis",
+        "Stage IIIC is a chronic split of the lunate into palmar and dorsal halves",
+        "How far the images have progressed does not always match how much it hurts",
+      ],
+      beforeLabel: "Before onset",
+      afterLabel: "Kienböck disease",
+      assumptions: ["How the lunate collapses (the proximal surface sinks by up to 1.8 mm) and where it splits", "The ulna is drawn shortened so that it ends 2 mm short of the radius (in the original model they are almost level)"],
+    },
+  },
+  {
+    id: "radial-shortening-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "橈骨短縮骨切り術 (左、キーンベック病)",
+    name_en: "Radial shortening osteotomy (left, Kienböck disease)",
+    summary: "橈骨から厚さ 2 mm の骨を抜いて短くし、尺骨との長さの差をなくす。橈骨から月状骨にかかっていた力の一部が尺骨の側へ移る。",
+    points: [
+      "尺骨が短く、手根骨の並びが保たれている II〜IIIA 期がよい適応とされる",
+      "手関節から 6〜7 cm の高さで平行に 2 回切り、2 mm の骨を抜いてプレートで留めた報告がある",
+      "同じ報告では平均 7 年で、痛み・可動域・握力が良くなった",
+      "画像の上では 19〜44% で進行する。どの治療が自然経過より優れるかは、まだはっきりしない",
+      "短くしすぎると、尺骨が月状骨や三角骨に突き当たって痛む",
+      "尺骨が短くない手首では、有頭骨を短くする方法などを選ぶ",
+    ],
+    groups: GROUPS,
+    focus: SHORTENING_FOCUS,
+    view: "anterior",
+    measures: m("UV-L"),
+    before: kienbock,
+    after: { ...kienbock, fractures: kienbockWrist("L", { cut: SHORTENING, closed: true }), ghost: ["radius_L"], implants: [{ kind: "forearmPlate", side: "L", bone: "radius", for: "shortening" }] },
+    steps: (before) => [
+      { ...before, showResected: true, fractures: kienbockWrist("L", { cut: SHORTENING }) },
+      { ...before, fractures: kienbockWrist("L", { cut: SHORTENING, closed: true }) },
+    ],
+    stepLabels: ["橈骨を平行に 2 回切り、2 mm の骨を抜く", "手と遠位の橈骨を近位へ寄せて、骨切り部を閉じる", "掌側にプレートを当て、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "短縮後",
+    assumptions: [STEP_ASSUMPTION, "プレートの位置・長さとスクリューの本数・太さは、このモデルの骨に合わせた値", "月状骨のつぶれ方と割れる位置", "尺骨は、橈骨より 2 mm 短くなるように短くして描いた"],
+    en: {
+      name: "Radial shortening osteotomy (left, Kienböck disease)",
+      summary: "A 2 mm slice is removed from the radius so that it matches the length of the ulna. Part of the load that the radius put on the lunate moves to the ulnar side.",
+      points: [
+        "Best suited to stages II–IIIA with a short ulna and preserved carpal alignment",
+        "One series made two parallel cuts 6–7 cm from the wrist joint, removed 2 mm of bone and fixed it with a plate",
+        "In that series pain, motion and grip had improved at a mean of 7 years",
+        "Radiographs still progress in 19–44%. Whether any treatment is better than the natural course is not settled",
+        "Too much shortening makes the ulna press painfully on the lunate and triquetrum",
+        "When the ulna is not short, other options such as shortening the capitate are considered",
+      ],
+      steps: ["Make two parallel cuts in the radius and remove 2 mm of bone", "Bring the distal radius and hand proximally to close the gap", "Place a plate on the palmar side and fix it with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After shortening",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and length of the plate and the number and diameter of the screws fit this model's bone", "How the lunate collapses and where it splits", "The ulna is drawn shortened so that it ends 2 mm short of the radius (in the original model they are almost level)"],
     },
   },
   {
