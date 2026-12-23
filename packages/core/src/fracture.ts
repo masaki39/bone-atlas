@@ -1673,6 +1673,23 @@ export function metacarpalNeckFracture(side: Side, m: { angulation?: number } = 
   ];
 }
 
+/** 示指の PIP 関節と DIP 関節の回転の中心 (PIP 関節の座標系。推定) と、中節骨と末節骨の境 */
+const INDEX_PIP: Local = [0, 4, 0];
+const INDEX_DIP: Local = [0.3, -19.2, 0.2];
+/** モデルの指は PIP 関節が約 21° 曲がっている */
+export const INDEX_REST = 21;
+
+/** 示指の PIP 関節と DIP 関節の角度 (度。まっすぐが 0、曲げると正、反ると負)。スワンネック変形とボタン穴変形 */
+export function indexFingerPosture(side: Side, m: { pip: number; dip: number }): FractureSpec {
+  const pip = { pivot: INDEX_PIP, rotate: [INDEX_REST - m.pip, 0, 0] as Local };
+  const dip = { pivot: INDEX_DIP, rotate: [-m.dip, 0, 0] as Local };
+  return {
+    bone: `finger2_${side}`,
+    frame: `${PIP_FRAME}_${side}`,
+    fragments: [{ planes: ABOVE_PIP, whole: true }, { planes: [{ n: [0, 1, 0], k: -21.6 }], whole: true, ...pip }, { planes: [], whole: true, ...composeTurns([dip, pip]) }],
+  };
+}
+
 /** 薬指の MP 関節の中心 (中手骨頭) を原点とする、基節骨の長軸の座標系と、その中での PIP 関節の中心 */
 const RING_FRAME = "finger4Mp";
 const RING_PIP: Local = [0, -44.4, 3.9];
