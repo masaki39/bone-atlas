@@ -1502,6 +1502,18 @@ export function thumbCmcArthritis(side: Side, m: { lateral?: number; dorsal?: nu
   ];
 }
 
+/** ベネット骨折の面: 第1中手骨の基部の掌尺側の角を、関節面から遠位へ斜めに割る (関節面の 3 割ほど。推定) */
+const BENNETT: CutPlane = { n: [-0.8173, 0.3903, 0.4252], k: -27.2 };
+
+/**
+ * ベネット骨折。掌尺側の骨片は靱帯で大菱形骨につながって残り、中手骨の残りが橈側・背側・近位へずれて内転する。
+ * lateral・dorsal・proximal: 基部のずれ (mm)、adduction: 内転 (度)。0 なら整復された状態。
+ */
+export function bennettFracture(side: Side, m: { lateral?: number; dorsal?: number; proximal?: number; adduction?: number } = {}): FractureSpec[] {
+  const [, shaft, finger] = thumbCmcArthritis(side, m);
+  return [{ ...shaft, fragments: [{ planes: [BENNETT] }, ...shaft.fragments] }, finger];
+}
+
 // ------------------------------------------------------------ 鎖骨
 
 /** 鎖骨骨幹部の斜骨折の面 (表側が内側の骨片) */

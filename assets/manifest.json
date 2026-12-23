@@ -18808,6 +18808,54 @@
       }
     },
     {
+      "id": "bennett_wire1_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Bennett fracture, wire 1, outer end",
+      "name_ja": "ベネット骨折: 鋼線 1 の外の端",
+      "position": [
+        -299.4,
+        -32.49,
+        54.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "bennett_wire1_tip_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Bennett fracture, wire 1, tip",
+      "name_ja": "ベネット骨折: 鋼線 1 の先",
+      "position": [
+        -271.79,
+        -14.44,
+        46.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "bennett_wire2_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Bennett fracture, wire 2, outer end",
+      "name_ja": "ベネット骨折: 鋼線 2 の外の端",
+      "position": [
+        -305.37,
+        -25.74,
+        65.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "bennett_wire2_tip_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Bennett fracture, wire 2, tip",
+      "name_ja": "ベネット骨折: 鋼線 2 の先",
+      "position": [
+        -271.2,
+        -45.49,
+        43.59
+      ],
+      "method": "auto"
+    },
+    {
       "id": "fdp1_R",
       "bone": "lunate_R",
       "name_en": "Flexor digitorum profundus tendon, index, point 1",
@@ -44401,6 +44449,54 @@
         "w": 2.0,
         "h": 0.9
       }
+    },
+    {
+      "id": "bennett_wire1_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Bennett fracture, wire 1, outer end",
+      "name_ja": "ベネット骨折: 鋼線 1 の外の端",
+      "position": [
+        299.18,
+        -32.32,
+        54.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "bennett_wire1_tip_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Bennett fracture, wire 1, tip",
+      "name_ja": "ベネット骨折: 鋼線 1 の先",
+      "position": [
+        271.55,
+        -14.45,
+        46.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "bennett_wire2_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Bennett fracture, wire 2, outer end",
+      "name_ja": "ベネット骨折: 鋼線 2 の外の端",
+      "position": [
+        305.15,
+        -25.56,
+        65.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "bennett_wire2_tip_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Bennett fracture, wire 2, tip",
+      "name_ja": "ベネット骨折: 鋼線 2 の先",
+      "position": [
+        271.08,
+        -45.49,
+        43.83
+      ],
+      "method": "auto"
     },
     {
       "id": "fdp1_L",

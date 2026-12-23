@@ -1,4 +1,4 @@
-import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -56,6 +56,11 @@ const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)]
 const CMC: SceneSpec = { soft: none, heading: 35 };
 const CMC_FOCUS = ["radial_styloid_L", "thumb_mp_L", "fcr8_L", "fcr6_L", "thumb_ucl_anchor_L"];
 const CMC_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[2, 3, 4, 5].map((i) => `finger${i}_L`)];
+/** ベネット骨折 (左) */
+const bennett = (m: Parameters<typeof bennettFracture>[1]): SceneSpec => ({ ...CMC, heading: 5, fractures: bennettFracture("L", m) });
+const BENNETT_DISPLACED = bennett({ lateral: 3.5, dorsal: 2.5, proximal: 4, adduction: 14 });
+const BENNETT_FOCUS = ["trapezium_center_L", "thumb_mp_L", "cmc_tunnel_exit_L", "cmc_wrap_L"];
+const BENNETT_WIRES: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "bennettWire", side: "L", index }));
 const cmcWorn: SceneSpec = { ...CMC, fractures: thumbCmcArthritis("L", { lateral: 5, dorsal: 2.5, proximal: 1, adduction: 14, hyperextension: 25 }), implants: worn("trapezium", "metacarpal1") };
 
 /** 舟状骨と月状骨 (左)。背側の靱帯が見えるように、手の甲の側から見る */
@@ -1889,6 +1894,87 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Released",
       assumptions: ["Where the retinaculum is divided and how wide it opens", "The thickness of the retinaculum, and where and how much the tendons swell", "The course and thickness of the tendons and of the superficial radial nerve. Retraction of the nerve is not drawn"],
+    },
+  },
+  {
+    id: "bennett-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "ベネット骨折 (左の母指)",
+    name_en: "Bennett fracture (left thumb)",
+    summary: "母指の付け根の関節 (CM 関節) に入る骨折。掌尺側の小さな骨片は靱帯で大菱形骨につながって残り、中手骨の残り全体が外れて親指の側へずれる。",
+    points: [
+      "軽く曲げた親指に、先から軸の向きの力がかかって起こる。母指の付け根の骨折で最も多い",
+      "小さな骨片には掌側の斜走靱帯 (beak ligament) が付いていて、動かない",
+      "残りの中手骨は、長母指外転筋に近位・橈側へ引かれ、母指内転筋に内転させられる。手で戻してもすぐずれる不安定な骨折",
+      "ずれの大きさは関節面の段差で評価する。段差が 1 mm 以内に収まった人のほうが、長い目での成績が良いという報告がある",
+    ],
+    groups: GROUPS,
+    focus: BENNETT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...CMC, heading: 5 },
+    after: BENNETT_DISPLACED,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨片の大きさ (関節面の 3 割ほど) と割れ目の傾き", "中手骨のずれ (橈側へ 3.5 mm、背側へ 2.5 mm、近位へ 4 mm、内転 14°)", "靱帯と、骨片を引く筋・腱は描いていない"],
+    en: {
+      name: "Bennett fracture (left thumb)",
+      summary: "A fracture into the joint at the base of the thumb (the CMC joint). A small volar-ulnar fragment stays with the trapezium, held by its ligament, while the rest of the metacarpal slips off to the radial side.",
+      points: [
+        "It follows a force along a slightly flexed thumb, and is the most common fracture of the thumb base",
+        "The small fragment carries the volar oblique (beak) ligament and stays in place",
+        "The abductor pollicis longus pulls the rest of the metacarpal proximally and radially, and the adductor pollicis adducts it. The fracture is unstable and slips again after reduction",
+        "Displacement is judged by the step in the joint surface. Long-term results were reported to be better when the step was 1 mm or less",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Fractured",
+      assumptions: ["The size of the fragment (about 30% of the joint surface) and the slope of the fracture", "The displacement of the metacarpal (3.5 mm radial, 2.5 mm dorsal and 4 mm proximal, with 14° of adduction)", "The ligaments, and the muscles and tendons that pull the fragments, are not drawn"],
+    },
+  },
+  {
+    id: "bennett-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "ベネット骨折の鋼線固定 (左の母指)",
+    name_en: "Pinning of a Bennett fracture (left thumb)",
+    summary: "親指を引き、付け根を押さえて整復する。小さな骨片は狙わず、中手骨を大菱形骨と第2中手骨に鋼線で留めて、整復した位置を保つ。鋼線が見えるように骨を透かしている。",
+    points: [
+      "整復は、親指を軸の向きに引いて開き、付け根を橈側から押す",
+      "皮膚の上から入れる鋼線で、関節面の段差が 1 mm 以内になれば、切り開かずに済む。戻らなければ切開して整復する",
+      "骨片が関節面の 20〜25% より大きいときは、切開してスクリューで直接留める方法も選ばれる",
+      "比べた研究のまとめでは、切開固定のほうが握力やつまむ力は良かったが、合併症は多かった",
+      "4〜6 週ほどで骨がつき、鋼線を抜く。段差が残ると、変形性関節症になりやすいとする報告が多い",
+    ],
+    groups: GROUPS,
+    focus: BENNETT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: BENNETT_DISPLACED,
+    after: { ...bennett({}), ghost: ["metacarpal1_L", "trapezium_L", "metacarpal2_L"], implants: BENNETT_WIRES },
+    steps: (_, after) => [0, 1].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["親指を引いて開き、付け根を押して整復する", "第1中手骨から大菱形骨へ鋼線を通す", "第1中手骨から第2中手骨へもう 1 本通す"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の大きさ・割れ目の傾き・ずれ", "鋼線の径 (1 mm)・本数・入れる高さと向き・深さ", "ギプスは描いていない"],
+    en: {
+      name: "Pinning of a Bennett fracture (left thumb)",
+      summary: "The thumb is pulled and its base pressed to reduce the fracture. The wires do not aim at the small fragment; they hold the metacarpal to the trapezium and the second metacarpal so that the reduction is kept. The bones are drawn transparent to show the wires.",
+      points: [
+        "To reduce it, pull along the thumb, spread it and press its base from the radial side",
+        "If the step in the joint is 1 mm or less, wires through the skin are enough. If not, the fracture is opened and reduced",
+        "When the fragment is larger than 20–25% of the joint surface, open fixation with screws is another choice",
+        "In a pooled comparison, open fixation gave better grip and pinch strength but more complications",
+        "It heals in about 4–6 weeks and the wires are removed. Many reports link a remaining step to later osteoarthritis",
+      ],
+      steps: ["Pull and spread the thumb and press its base to reduce it", "Pass a wire from the first metacarpal into the trapezium", "Pass a second wire from the first to the second metacarpal"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After fixation",
+      assumptions: [STEP_ASSUMPTION_EN, "The size, slope and displacement of the fracture", "The diameter (1 mm), number, level, direction and depth of the wires", "The cast is not drawn"],
     },
   },
 ];
