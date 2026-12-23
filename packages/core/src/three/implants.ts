@@ -480,6 +480,7 @@ export class Implants {
     capsule: new THREE.MeshStandardMaterial({ color: 0xd8a184, roughness: 0.6, side: THREE.DoubleSide }),
     frozenCapsule: new THREE.MeshStandardMaterial({ color: 0xcf5a45, roughness: 0.65, side: THREE.DoubleSide }),
     silicone: new THREE.MeshStandardMaterial({ color: 0x6fb7e6, roughness: 0.4 }),
+    ossicle: new THREE.MeshStandardMaterial({ color: 0xf0c98a, roughness: 0.8 }),
     paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
@@ -1037,6 +1038,10 @@ export class Implants {
         return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
       case "femoralHeadScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `femoral_head_screw${spec.index}`, spec.side, 3.5);
+      case "accessoryNavicular":
+        return this.addAccessoryNavicular(ctx, spec.side, !!spec.inflamed);
+      case "accessoryNavicularAnchor":
+        return this.addAccessoryNavicularAnchor(ctx, spec.side);
       case "navicularScrew":
         return this.addHeadlessScrew(ctx, `navicular_${spec.side}`, `navicular_screw${spec.index}`, spec.side, 3.5);
       case "kneeOcdScrew":
@@ -1165,7 +1170,7 @@ export class Implants {
       case "palmarCord":
         return this.addPalmarCord(ctx, spec.side, spec.released ? "released" : spec.swollen ? "cord" : "band");
       case "tibialisPosterior":
-        return this.addMedialAnkleTendon(ctx, spec.side, [["tibialis_posterior", 8]], spec.swollen ? this.materials.inflamed : this.materials.paleTendon, spec.swollen ? 1.45 : 1, "tibialis-posterior");
+        return this.addMedialAnkleTendon(ctx, spec.side, spec.accessory ? [["tibialis_posterior", 6], ["accessory_navicular", 1]] : [["tibialis_posterior", 8]], spec.swollen ? this.materials.inflamed : this.materials.paleTendon, spec.swollen ? 1.45 : 1, "tibialis-posterior");
       case "flexorDigitorum":
         return this.addMedialAnkleTendon(ctx, spec.side, [["flexor_digitorum", 6], spec.moved ? ["flexor_digitorum_navicular", 4] : ["flexor_digitorum_sole", 4]], this.materials.tendon, 1, "flexor-digitorum");
       case "peroneusBrevis":
@@ -2884,6 +2889,63 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 0.3, 1).normalize(), [1, 1]), material);
     mesh.name = `${name}-${side}`;
     this.attach(ctx, `tibia_${side}`, ctx.local(ids[0]), mesh);
+  }
+
+  /** 外脛骨: 舟状骨に向いた面が平らな半球の骨と、間の軟骨 (形と大きさは推定) */
+  private addAccessoryNavicular(ctx: SceneContext, side: Side, inflamed: boolean): void {
+    const id = `accessory_navicular1_${side}`;
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const c = v3(ctx.local(id));
+    const m = ctx.atlas.landmark(id).meta as { nx: number; ny: number; nz: number };
+    const n = new THREE.Vector3(m.nx, m.ny, m.nz).normalize();
+    // 長い向きは腱の引く向き
+    const long = v3(ctx.local(`tibialis_posterior5_${side}`)).sub(c);
+    long.addScaledVector(n, -long.dot(n)).normalize();
+    const turn = new THREE.Matrix4().makeBasis(long, n, long.clone().cross(n));
+    const g = new THREE.Group();
+    g.name = `accessory-navicular-${side}`;
+    const bone = new THREE.SphereGeometry(1, 32, 22);
+    const p = bone.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const r = 1 + 0.05 * Math.sin(4 * x + 2 * z) + 0.04 * Math.sin(5 * z - 3 * y);
+      p.setXYZ(i, x * r * 6.2, Math.max(y * r * 4.6, -3.6), z * r * 5);
+    }
+    bone.computeVertexNormals();
+    const add = (geo: THREE.BufferGeometry, material: THREE.Material, at: number) => {
+      const mesh = new THREE.Mesh(geo, material);
+      mesh.setRotationFromMatrix(turn);
+      mesh.position.copy(c).addScaledVector(n, at);
+      g.add(mesh);
+    };
+    add(bone, this.materials.ossicle, 0);
+    const disc = new THREE.CylinderGeometry(1, 1, 3, 32).scale(5.2, 1, 4.2);
+    add(disc, inflamed ? this.materials.inflamed : this.materials.coalition, -4.6);
+    this.attach(ctx, `navicular_${side}`, ctx.local(id), g);
+  }
+
+  /** 後脛骨筋腱を舟状骨へ縫い付けるアンカーと、腱を回る糸 */
+  private addAccessoryNavicularAnchor(ctx: SceneContext, side: Side): void {
+    const [entry, tip] = [`accessory_navicular_anchor_${side}`, `accessory_navicular_anchor_tip_${side}`];
+    if (!ctx.atlas.landmarks.has(entry)) return;
+    const [a, b] = [v3(ctx.local(entry)), v3(ctx.local(tip))];
+    const out = a.clone().sub(b).normalize();
+    const [q, r] = [7, 8].map((i) => v3(ctx.local(`tibialis_posterior${i}_${side}`)));
+    const along = r.clone().sub(q).normalize();
+    const across = along.clone().cross(out).normalize();
+    const g = new THREE.Group();
+    g.name = `accessory-navicular-anchor-${side}`;
+    g.userData.axis = out;
+    g.add(cylinderBetween(a, b, 1.5, this.materials.ti));
+    for (const d of [-1.5, 2.5]) {
+      const o = q.clone().addScaledVector(along, d);
+      const loop = Array.from({ length: 17 }, (_, i) => {
+        const w = (i / 16) * 2 * Math.PI;
+        return o.clone().addScaledVector(across, Math.cos(w) * 3.1).addScaledVector(out, Math.sin(w) * 2.5);
+      });
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.5), 24, 8), this.materials.silicone));
+    }
+    this.attach(ctx, `navicular_${side}`, ctx.local(entry), g);
   }
 
   private addPeroneusBrevis(ctx: SceneContext, side: Side): void {
