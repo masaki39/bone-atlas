@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -647,6 +647,7 @@ export class Implants {
       case "ankleFixatorBars":
       case "pilonPlate":
       case "revisionStem":
+      case "lesserTuberosityScrews":
       case "ringFixator":
       case "tibialRegenerate":
       case "kneeFixatorPins":
@@ -1135,6 +1136,8 @@ export class Implants {
         return this.addPelvicFixatorBars(ctx);
       case "revisionStem":
         return this.addRevisionStem(ctx, spec.side, spec.bone);
+      case "lesserTuberosityScrews":
+        return this.addLesserTuberosityScrews(ctx, spec.side);
       case "ringFixator":
         return this.addRingFixator(ctx, spec.side, !!spec.transport);
       case "tibialRegenerate":
@@ -1689,6 +1692,22 @@ export class Implants {
     mesh.userData.axis = v3(f.up);
     mesh.add(...g.children);
     this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), mesh);
+  }
+
+  /** 骨頭のへこみへ移した小結節を留める 2 本のスクリュー (位置・長さ・太さは推定) */
+  private addLesserTuberosityScrews(ctx: SceneContext, side: Side): void {
+    const bone = `humerus_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const at = (r: number, u: number) => v3(fromLocal(f, [REVERSE_HILL_SACHS.dir[0] * r, u, REVERSE_HILL_SACHS.dir[2] * r]));
+    const g = new THREE.Group();
+    g.name = `lesser-tuberosity-screws-${side}`;
+    g.userData.axis = at(1, 0).sub(at(0, 0));
+    for (const [u, r] of [[-3, 22.5], [7, 21]]) {
+      g.add(cylinderBetween(at(r, u), at(-6, u), 1.75, this.materials.ti));
+      g.add(cylinderBetween(at(r + 1.8, u), at(r - 0.6, u), 3.2, this.materials.ti));
+    }
+    this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), g);
   }
 
   /** 再置換の長いステム。髄腔の中心へ向ける (長さと太さは推定) */

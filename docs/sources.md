@@ -549,6 +549,8 @@
 | 人工膝関節の再置換後の再感染 | 1 期的 12.7% (7.0〜19.7)、2 期的 16.2% (13.7〜19.0)。別の総説では 7.6% と 8.8% | 一致 (全文) | [PMC9925475](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925475)、[PMC4788419](https://pmc.ncbi.nlm.nih.gov/articles/PMC4788419) |
 | スペーサーの型と再感染 | 動かせる型 7%、動かない型 12% (二次引用) | 一致 (全文) | [PMC6357668](https://pmc.ncbi.nlm.nih.gov/articles/PMC6357668) |
 | 2 期的再置換の間隔 | 指針は 2〜4 週 (短い) と 6〜8 週 (長い)。報告の多くはそれより長い | 一致 (全文) | [PMC9981955](https://pmc.ncbi.nlm.nih.gov/articles/PMC9981955) |
+| 肩の後方脱臼の割合と見逃し | 肩の脱臼の 2〜5%。見逃し 50〜79% (別の総説で 205 肩の 73.2%) | 一致 (全文) | [PMC13382454](https://pmc.ncbi.nlm.nih.gov/articles/PMC13382454)、[PMC8528979](https://pmc.ncbi.nlm.nih.gov/articles/PMC8528979)、[PMC6540946](https://pmc.ncbi.nlm.nih.gov/articles/PMC6540946) |
+| reverse Hill–Sachs 損傷の大きさと治療 | 25% 未満は保存、25〜40% は McLaughlin 変法 (50% までとする報告もある)、40〜50% を超えると人工関節 | 一致 (全文) | [PMC13382454](https://pmc.ncbi.nlm.nih.gov/articles/PMC13382454)、[PMC6197171](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197171)、[PMC11012447](https://pmc.ncbi.nlm.nih.gov/articles/PMC11012447) |
 
 ## 作者が確認した推定値
 

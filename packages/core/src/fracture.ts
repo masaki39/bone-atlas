@@ -907,6 +907,40 @@ export function shoulderDislocation(side: Side, m: { out?: number; hillSachs?: b
   return { bone: `humerus_${side}`, fragments: [...(m.hillSachs ? [{ planes: HILL_SACHS_CUT, removed: true, ...move }] : []), { planes: [], ...move }] };
 }
 
+/**
+ * 後方脱臼の骨頭のへこみ (reverse Hill–Sachs 損傷) と、そこへ移す小結節 (どちらも推定)。同じ形のくさびなので、
+ * 小結節を上腕骨の軸まわりに turn 度回すと、へこみにはまる。dir: 骨頭の中心から見たへこみの向き (前内側)、floor: 中心から底まで (mm)
+ */
+export const REVERSE_HILL_SACHS = { dir: normalize([-0.36, 0.05, 0.93]), floor: 13.5, turn: 53 };
+const wedgeAt = (dir: Local, floor: number): CutPlane[] => [1, -1].map((k) => {
+  const n = normalize(add(dir, scale(normalize(cross(dir, [0, 1, 0])), k)));
+  return { n, k: floor * dot(n, dir) };
+});
+const LESSER_TUBEROSITY: CutPlane[] = (() => {
+  const { dir: [l, u, a], floor, turn } = REVERSE_HILL_SACHS;
+  const [c, d] = [Math.cos((turn * Math.PI) / 180), Math.sin((turn * Math.PI) / 180)];
+  return [...wedgeAt([l * c + a * d, u, a * c - l * d], floor), { n: [0, 1, 0], k: -12 }];
+})();
+
+/**
+ * 後方脱臼の上腕骨と、小結節の移行 (McLaughlin 変法)。out: 1 で骨頭が関節窩のうしろへ外れ、腕が内旋する (推定)。
+ * dent: 骨頭の前内側のへこみ、tuberosity: 小結節を切る ("cut") か、へこみへ移す ("moved")
+ */
+export function posteriorShoulderDislocation(side: Side, m: { out?: number; dent?: boolean; tuberosity?: "cut" | "moved" } = {}): FractureSpec {
+  const t = m.out ?? 0;
+  const move = { rotate: [0, -35 * t, 0] as Local, shift: [-8.5 * t, -t, -20.7 * t] as Local };
+  const { dir, floor, turn } = REVERSE_HILL_SACHS;
+  return {
+    bone: `humerus_${side}`,
+    osteotomy: true,
+    fragments: [
+      ...(m.dent ? [{ planes: wedgeAt(dir, floor), removed: true, ...move }] : []),
+      ...(m.tuberosity ? [{ planes: LESSER_TUBEROSITY, rotate: [0, m.tuberosity === "moved" ? -turn : 0, 0] as Local }] : []),
+      { planes: [], ...move },
+    ],
+  };
+}
+
 /** 関節窩の前縁の欠損 (前後径 26 mm の約 4 分の 1。推定) */
 const GLENOID_LOSS: CutPlane[] = [{ n: [0, 0, 1], k: 6 }, { n: [1, 0, 0], k: -14 }, { n: [0, -1, 0], k: -8.5 }];
 /** 烏口突起の先端 24 mm (推定)。骨切りの面は突起の軸に垂直 */
