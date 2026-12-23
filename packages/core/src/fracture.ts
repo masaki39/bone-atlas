@@ -32,7 +32,7 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
   // 手の骨の長軸に沿った座標系: 原点・近位・橈側の 3 点から作る (a は掌側)
-  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PIP_FRAME ? ["finger2_pip", "finger2_pip_axis", "finger2_pip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : name === RING_FRAME ? ["finger4_mp", "finger4_mp_axis", "finger4_mp_radial"] : null;
+  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === MC4_FRAME ? ["metacarpal4_head", "metacarpal4_base", "metacarpal4_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PIP_FRAME ? ["finger2_pip", "finger2_pip_axis", "finger2_pip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : name === RING_FRAME ? ["finger4_mp", "finger4_mp_axis", "finger4_mp_radial"] : null;
   if (ray && atlas.landmarks.has(`${ray[0]}_${side}`)) {
     const [origin, base, radial] = ray.map((x) => atlas.landmark(`${x}_${side}`).position);
     const up = normalize(sub(base, origin));
@@ -1541,6 +1541,24 @@ export function comminutedRadialHead(side: Side, m: { resected?: boolean } = {})
 
 /** 第5中手骨の長軸に合わせた座標系の名前 (手の骨は、ふだんは前腕の座標系で動かす)。原点は骨頭の中心。l: 橈側、a: 掌側 */
 const MC5_FRAME = "metacarpal5Axis";
+/** 第4中手骨の長軸に合わせた座標系。向きは MC5_FRAME と同じ */
+const MC4_FRAME = "metacarpal4Axis";
+/** 第4中手骨の骨幹部の短い斜骨折 (骨頭の中心の約 22 mm 近位)。表側が近位 (推定。pipeline/metacarpal_shaft.py) */
+const MC4_SHAFT: CutPlane = { n: [0.55, 0.835, 0], k: 18.1 };
+
+/**
+ * 第4中手骨の骨幹部骨折。遠位の骨片が薬指ごと動く。曲がりの分は、中手指節関節が伸びて補う。
+ * angulation: 骨間筋に引かれてできる背側凸の角度、rotation: 長軸のまわりの回旋 (+ で指先が尺側へ向く) (度)、shortening: 短縮 (mm)。
+ */
+export function metacarpalShaftFracture(side: Side, m: { angulation?: number; rotation?: number; shortening?: number } = {}): FractureSpec[] {
+  const { angulation = 0, rotation = 0, shortening = 0 } = m;
+  const frame = `${MC4_FRAME}_${side}`;
+  const move: FragmentSpec = { planes: [], pivot: [0, 22, -5], rotate: [-angulation, -rotation, 0], shift: [-shortening * 0.35, shortening, 0] };
+  return [
+    { bone: `metacarpal4_${side}`, frame, fragments: [{ planes: [MC4_SHAFT] }, move] },
+    { bone: `finger4_${side}`, frame, fragments: [{ planes: [], ...composeTurns([{ pivot: [0, 0, 0], rotate: [angulation, 0, 0] }, move]) }] },
+  ];
+}
 const PP_FRAME = "finger2Pp";
 /**
  * 示指の基節骨の付け根寄りの横骨折。extension: 先の骨片が背側へ起きる角度 (掌側に凸に曲がる)、shortening: 近位への食い込み、dorsal: 背側へのずれ (mm)。

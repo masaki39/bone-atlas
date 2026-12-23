@@ -19615,6 +19615,216 @@
       "method": "auto"
     },
     {
+      "id": "metacarpal4_head_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Head of fourth metacarpal, centre",
+      "name_ja": "第4中手骨頭の中心",
+      "position": [
+        -247.23,
+        -80.71,
+        55.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_base_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Long axis of fourth metacarpal, near the base",
+      "name_ja": "第4中手骨の長軸 (底の側)",
+      "position": [
+        -249.29,
+        -37.37,
+        43.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_radial_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Radial side of the fourth metacarpal head",
+      "name_ja": "第4中手骨頭の橈側",
+      "position": [
+        -251.93,
+        -80.89,
+        56.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate1_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, point 1",
+      "name_ja": "第4中手骨のプレートの位置 1",
+      "position": [
+        -247.62,
+        -78.17,
+        50.09
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": -0.27,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate1_tip_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, screw 1 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 1 の先",
+      "position": [
+        -247.33,
+        -74.98,
+        61.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate2_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, point 2",
+      "name_ja": "第4中手骨のプレートの位置 2",
+      "position": [
+        -247.81,
+        -72.54,
+        47.93
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": -0.27,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate2_tip_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, screw 2 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 2 の先",
+      "position": [
+        -247.57,
+        -69.86,
+        57.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate3_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, point 3",
+      "name_ja": "第4中手骨のプレートの位置 3",
+      "position": [
+        -247.88,
+        -66.87,
+        45.94
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": -0.27,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate3_tip_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, screw 3 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 3 の先",
+      "position": [
+        -247.68,
+        -64.68,
+        53.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate4_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, point 4",
+      "name_ja": "第4中手骨のプレートの位置 4",
+      "position": [
+        -248.02,
+        -55.01,
+        41.89
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": -0.27,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate4_tip_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, screw 4 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 4 の先",
+      "position": [
+        -247.83,
+        -52.9,
+        49.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate5_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, point 5",
+      "name_ja": "第4中手骨のプレートの位置 5",
+      "position": [
+        -248.23,
+        -49.09,
+        40.8
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": -0.27,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate5_tip_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, screw 5 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 5 の先",
+      "position": [
+        -248.04,
+        -46.99,
+        48.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate6_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, point 6",
+      "name_ja": "第4中手骨のプレートの位置 6",
+      "position": [
+        -248.96,
+        -43.06,
+        40.21
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": -0.27,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate6_tip_R",
+      "bone": "metacarpal4_R",
+      "name_en": "Fourth metacarpal plate, screw 6 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 6 の先",
+      "position": [
+        -248.77,
+        -40.94,
+        47.89
+      ],
+      "method": "auto"
+    },
+    {
       "id": "thumb_mp_R",
       "bone": "metacarpal1_R",
       "name_en": "Metacarpophalangeal joint of the thumb",
@@ -46907,6 +47117,216 @@
         236.2,
         -39.62,
         46.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_head_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Head of fourth metacarpal, centre",
+      "name_ja": "第4中手骨頭の中心",
+      "position": [
+        247.94,
+        -81.3,
+        55.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_base_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Long axis of fourth metacarpal, near the base",
+      "name_ja": "第4中手骨の長軸 (底の側)",
+      "position": [
+        248.97,
+        -37.92,
+        43.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_radial_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Radial side of the fourth metacarpal head",
+      "name_ja": "第4中手骨頭の橈側",
+      "position": [
+        251.67,
+        -81.38,
+        55.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate1_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, point 1",
+      "name_ja": "第4中手骨のプレートの位置 1",
+      "position": [
+        247.13,
+        -78.59,
+        50.41
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.0,
+        "ny": -0.26,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate1_tip_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, screw 1 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 1 の先",
+      "position": [
+        247.11,
+        -75.44,
+        61.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate2_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, point 2",
+      "name_ja": "第4中手骨のプレートの位置 2",
+      "position": [
+        247.51,
+        -73.0,
+        48.16
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.0,
+        "ny": -0.26,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate2_tip_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, screw 2 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 2 の先",
+      "position": [
+        247.5,
+        -70.27,
+        58.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate3_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, point 3",
+      "name_ja": "第4中手骨のプレートの位置 3",
+      "position": [
+        247.56,
+        -67.38,
+        45.94
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.0,
+        "ny": -0.26,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate3_tip_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, screw 3 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 3 の先",
+      "position": [
+        247.55,
+        -65.12,
+        54.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate4_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, point 4",
+      "name_ja": "第4中手骨のプレートの位置 4",
+      "position": [
+        247.72,
+        -55.51,
+        41.95
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.0,
+        "ny": -0.26,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate4_tip_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, screw 4 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 4 の先",
+      "position": [
+        247.71,
+        -53.41,
+        49.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate5_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, point 5",
+      "name_ja": "第4中手骨のプレートの位置 5",
+      "position": [
+        247.95,
+        -49.63,
+        40.75
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.0,
+        "ny": -0.26,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate5_tip_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, screw 5 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 5 の先",
+      "position": [
+        247.94,
+        -47.5,
+        48.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metacarpal4_plate6_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, point 6",
+      "name_ja": "第4中手骨のプレートの位置 6",
+      "position": [
+        248.63,
+        -43.64,
+        39.96
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.0,
+        "ny": -0.26,
+        "nz": -0.96
+      }
+    },
+    {
+      "id": "metacarpal4_plate6_tip_L",
+      "bone": "metacarpal4_L",
+      "name_en": "Fourth metacarpal plate, screw 6 tip",
+      "name_ja": "第4中手骨のプレートのスクリュー 6 の先",
+      "position": [
+        248.61,
+        -41.5,
+        47.74
       ],
       "method": "auto"
     },
