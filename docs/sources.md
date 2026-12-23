@@ -676,6 +676,8 @@
 | 先天性側弯症の合併 | 脊髄の異常 20–40%、尿路の異常 最大 20% | 一致 (全文) | [PMC12653983](https://pmc.ncbi.nlm.nih.gov/articles/PMC12653983) |
 | 半椎体切除の矯正率 | 局所の側弯 65.9% (27 例、5 年以上) | 一致 (全文) | [PMC7993516](https://pmc.ncbi.nlm.nih.gov/articles/PMC7993516) |
 | 短い固定のあとの再手術 | 35 人中 18 人 (51%)、平均 5.2 年 | 一致 (全文) | [PMC13323214](https://pmc.ncbi.nlm.nih.gov/articles/PMC13323214) |
+| 膝蓋骨スリーブ骨折の年齢・男女比・割合 | 最多は 12.7 歳、男女 3:1、16 歳未満の膝蓋骨骨折の 57% | 一致 (全文) | [PMC7549850](https://pmc.ncbi.nlm.nih.gov/articles/PMC7549850) |
+| 膝蓋骨スリーブ骨折を手術しない条件 | ずれ 2 mm 未満、関節面が保たれ、膝を伸ばせる | 一致 (全文) | [PMC9537542](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537542) |
 
 ## 作者が確認した推定値
 

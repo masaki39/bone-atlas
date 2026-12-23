@@ -1,4 +1,4 @@
-import { hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -184,6 +184,7 @@ const plcTorn: SceneSpec = { soft: none, heading: PLC_HEADING, fractures: latera
 const EXTENSOR: SceneSpec = { soft: none, heading: -40 };
 const EXTENSOR_FOCUS = ["quadriceps5_L", "patellar_tendon6_L", "lateral_epicondyle_L"];
 const extensorTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: 28, forward: 6, tilt: 6 })], jointLigaments: [{ kind: "patellarTendon", side: "L", torn: true }] };
+const sleeveTorn: SceneSpec = { ...EXTENSOR, fractures: [patellarSleeveFracture("L", { up: 13, forward: 2, tilt: 5 })], jointLigaments: [{ kind: "patellarTendon", side: "L" }] };
 const QUAD_FOCUS = [...EXTENSOR_FOCUS, "quadriceps2_L"];
 const quadTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: -4, forward: 1 })], jointLigaments: [{ kind: "quadricepsTendon", side: "L", torn: true }] };
 
@@ -2762,6 +2763,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The position (14 mm apart), width (2.5 mm) and number of the tunnels and the pattern of the sutures", "The width, thickness and shape of the tendons and muscle", "Reinforcing sutures or wires and repair of the retinacula are not drawn"],
+    },
+  },
+  {
+    id: "patellar-sleeve-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "膝蓋骨のスリーブ骨折 (成長期、左)",
+    name_en: "Patellar sleeve fracture in a child (left)",
+    summary: "ジャンプなどで太ももの筋肉が強く縮み、膝蓋骨の下の端から、骨のかけらと軟骨が袖 (スリーブ) のようにはがれる。はがれた部分は膝蓋腱に付いたまま残り、膝蓋骨の本体が上がる。左膝を外側の斜め前から見た図。",
+    points: [
+      "いちばん多い年齢は 12.7 歳で、男子が女子の 3 倍。16 歳未満の膝蓋骨骨折の 57% を占める",
+      "直接ぶつけていないのに、急に膝が腫れて自分で伸ばせないときに疑う",
+      "はがれるのは大部分が軟骨なので、X 線像では小さな骨片しか写らないか、何も写らない。膝蓋骨が高いことが手がかりになり、見逃されやすい",
+      "MRI で、はがれた軟骨の大きさと、膝蓋腱がどこに付いているかを確かめる",
+      "ずれが 2 mm 未満で膝を伸ばせるものは固定で治し、それよりずれたものは手術で戻す",
+    ],
+    groups: GROUPS,
+    focus: EXTENSOR_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...EXTENSOR, fractures: [patellarSleeveFracture("L")], jointLigaments: [{ kind: "patellarTendon", side: "L" }] },
+    after: sleeveTorn,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["はがれる範囲 (下の端の約 7 mm と、下半分の関節面の軟骨) と厚さ", "膝蓋骨の動き (上へ 13 mm、前へ 2 mm、傾き 5°)", "骨は大人のモデル。子どもの膝蓋骨はまわりの軟骨が厚い", "はがれた骨膜と、左右の膝蓋支帯の裂け目は描いていない"],
+    en: {
+      name: "Patellar sleeve fracture in a child (left)",
+      summary: "A strong pull of the quadriceps, as in jumping, strips a fleck of bone and a sleeve of cartilage from the lower pole of the patella. The sleeve stays on the patellar tendon while the patella rides up. The left knee is seen obliquely from the front and outer side.",
+      points: [
+        "The peak age is 12.7 years, with three boys to every girl. It makes up 57% of patellar fractures under 16 years",
+        "Suspect it when the knee swells suddenly and cannot be straightened, without a direct blow",
+        "Most of the sleeve is cartilage, so X-rays show only a small fleck or nothing. A high patella is the clue, and the injury is easily missed",
+        "MRI shows the size of the cartilage sleeve and where the tendon is attached",
+        "With less than 2 mm of displacement and a knee that can straighten, a cast is used; with more, the sleeve is put back by surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fracture",
+      assumptions: ["The extent of the sleeve (about 7 mm of the lower pole and the cartilage of the lower half of the joint surface) and its thickness", "The movement of the patella (13 mm up, 2 mm forward, 5° of tilt)", "The bones are an adult model; a child's patella has thicker cartilage around it", "The stripped periosteum and the tears of the retinacula are not drawn"],
+    },
+  },
+  {
+    id: "patellar-sleeve-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝蓋骨のスリーブ骨折の縫合固定 (左)",
+    name_en: "Suture fixation of a patellar sleeve fracture (left)",
+    summary: "上がった膝蓋骨を引き下げて、はがれた軟骨と骨のかけらに合わせる。腱にかがった糸を膝蓋骨の縦の孔に通し、上の端で結ぶ。",
+    points: [
+      "関節面の軟骨の段差をなくすことが目標。直接見て合わせる",
+      "骨のかけらが小さくスクリューが効きにくいので、糸で腱ごと引き寄せることが多い。アンカー、鋼線の引き寄せ締結も使われる",
+      "裂けた左右の膝蓋支帯も縫う",
+      "手術のあとは膝を伸ばした位置で守り、少しずつ曲げる",
+      "ずれたまま治ると、膝蓋骨が高いまま伸び、膝を伸ばしきる力が弱くなる",
+    ],
+    groups: GROUPS,
+    focus: EXTENSOR_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: sleeveTorn,
+    after: { ...EXTENSOR, fractures: [patellarSleeveFracture("L")], ghost: ["patella_L"], jointLigaments: [{ kind: "patellarTendon", side: "L" }], implants: [{ kind: "patellarTunnels", side: "L" }, { kind: "patellarSuture", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["膝蓋骨を引き下げ、はがれた軟骨に合わせる", "膝蓋骨に縦の孔を 2 本通す", "腱に糸をかがり、孔に通して上の端で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "はがれた範囲と膝蓋骨の動きは骨折の図と同じ推定", "孔の位置・太さ・本数と、糸の掛け方", "骨は大人のモデル。膝蓋支帯の縫合は描いていない"],
+    en: {
+      name: "Suture fixation of a patellar sleeve fracture (left)",
+      summary: "The patella is brought down to meet the sleeve of cartilage and bone. Sutures woven into the tendon are passed through vertical tunnels in the patella and tied over its upper pole.",
+      points: [
+        "The aim is a joint surface without a step, matched under direct vision",
+        "The bony fleck is often too small to hold a screw, so sutures pull it up together with the tendon. Anchors and tension band wiring are also used",
+        "The torn retinacula on both sides are repaired too",
+        "Afterwards the knee is protected in extension and bent gradually",
+        "If it heals displaced, the patella stays high and long, and the knee loses power at the end of extension",
+      ],
+      steps: ["Bring the patella down to the cartilage sleeve", "Drill two vertical tunnels through the patella", "Weave sutures into the tendon, pass them through the tunnels and tie them over the upper pole"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of the sleeve and the movement of the patella are the same estimates as in the fracture scenario", "The position, width and number of the tunnels and the pattern of the sutures", "The bones are an adult model; repair of the retinacula is not drawn"],
     },
   },
   {
