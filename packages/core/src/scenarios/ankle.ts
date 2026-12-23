@@ -1,4 +1,4 @@
-import { haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -31,6 +31,17 @@ const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { 
 const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
 const TMT_PLATES: ImplantSpec[] = ([2, 3] as const).map((ray) => ({ kind: "tmtPlate", side: "L", ray }));
 const TMT_WIRES: ImplantSpec[] = ([4, 5] as const).map((ray) => ({ kind: "tmtWire", side: "L", ray }));
+
+/** 変形性足関節症 (左)。前から見る */
+const ARTHRITIS_FOCUS = ["pilon_anterolateral5_L", "lateral_malleolus_L", "medial_malleolus_L", "talar_medial_screw_entry_L"];
+const arthritis: SceneSpec = {
+  soft: none,
+  heading: 26,
+  fractures: ankleArthritis("L", { varus: 9, narrowing: 1.5, spur: 1 }),
+  implants: (["plafond", "dome"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })),
+};
+const FUSION_SCREWS: ImplantSpec[] = (["posterior", "medial", "lateral"] as const).map((at) => ({ kind: "ankleFusionScrew", side: "L", at }));
+const TAR_PARTS: ImplantSpec[] = (["tibia", "talus", "insert"] as const).map((part) => ({ kind: "ankleProsthesis", side: "L", part }));
 
 /** 第5中足骨を、上の外側から見る */
 const RAY5: SceneSpec = { soft: none, heading: 32, toesUp: true, jointLigaments: [{ kind: "peroneusBrevis", side: "L" }] };
@@ -500,6 +511,132 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the osteotomy, the angle of correction (10°), the amount of bone removed and the direction of the toe", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "ankle-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "変形性足関節症 (左、内反型)",
+    name_en: "Ankle osteoarthritis (left, varus type)",
+    summary: "足が内側へ傾き、内側の関節面 (赤) がすり減って骨どうしが当たる。脛骨の前の縁には骨棘が出る。",
+    points: [
+      "世界の人口のおよそ 1% にみられる。股関節や膝と違い、75〜80% はけがのあとに起こる",
+      "いちばん多い原因は足関節の骨折。治っていない外側靱帯の損傷も原因になる",
+      "けがのあとに起こるので、股関節や膝の関節症より若い人に多い",
+      "けがのあとの関節症では、最大 70% が内反する",
+      "はじめは装具・薬・注射で治療する。傾きだけが問題なら骨切りで荷重を移し、進んだものには固定術か人工足関節を行う",
+    ],
+    groups: GROUPS,
+    focus: ARTHRITIS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, heading: 26, fractures: ankleArthritis("L") },
+    after: arthritis,
+    beforeLabel: "正常",
+    afterLabel: "進行した関節症",
+    assumptions: ["内反の角度 (9°) と、関節の隙間が狭くなる量 (1.5 mm)", "傷んだ関節面の位置と広さ、骨棘の場所と大きさ", "軟骨と靱帯は描いていない"],
+    en: {
+      name: "Ankle osteoarthritis (left, varus type)",
+      summary: "The foot tilts inwards, and the medial joint surfaces (red) wear down until bone meets bone. A bone spur grows from the front edge of the tibia.",
+      points: [
+        "It affects about 1% of the world's population. Unlike hip and knee osteoarthritis, 75–80% follows an injury",
+        "Ankle fractures are the most common cause. Untreated lateral ligament injuries also lead to it",
+        "Because it follows injury, patients tend to be younger than those with hip or knee osteoarthritis",
+        "Up to 70% of post-traumatic cases tilt into varus",
+        "Treatment starts with braces, medication and injections. Osteotomy shifts the load when the tilt is the main problem; advanced cases have a fusion or a replacement",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Advanced arthritis",
+      assumptions: ["The varus tilt (9°) and the narrowing (1.5 mm)", "The site and extent of the worn surfaces and the size of the spur", "Cartilage and ligaments are not drawn"],
+    },
+  },
+  {
+    id: "ankle-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "足関節固定術 (左、スクリュー 3 本)",
+    name_en: "Ankle arthrodesis (left, three screws)",
+    summary: "残った軟骨を取り、傾きを直して脛骨と距骨を合わせ、3 本のスクリューで締めて 1 つの骨にする。骨を半透明にして、スクリューを見せる。",
+    points: [
+      "痛みを取るために関節の動きをなくす手術。進んだ関節症に行う",
+      "足首は底背屈 0°、かかとの外反 5〜10°、外旋 5〜10° で固定する。悪い位置でつくと歩きにくく、隣の関節に負担がかかる",
+      "骨がつかないのは、直視下で 11%、関節鏡で 12% という比較がある。喫煙する人では起こりやすい",
+      "足首の動きは距骨下関節などが一部を補う。そのため、年月とともに隣の関節がすり減ることがある",
+      "人工足関節と比べた無作為化試験では、2 年後の歩行と立位の点数に明らかな差はなかった",
+    ],
+    groups: GROUPS,
+    focus: ARTHRITIS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: arthritis,
+    after: { soft: none, heading: 26, ghost: ["tibia_L", "fibula_L", "talus_L"], fractures: ankleArthritis("L", { narrowing: 3 }), implants: FUSION_SCREWS },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: FUSION_SCREWS.slice(0, 1) }],
+    stepLabels: ["軟骨と骨棘を取り、傾きを直して骨を合わせる", "後ろから距骨の前へ 1 本目を入れる", "内側と外側から 2 本を交差させて入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "軟骨を取って距骨が上がる量 (3 mm)", "スクリューの本数・太さ (6.5 mm)・向き。施設や器械によって違い、プレートを使うこともある", "かかとの外反と外旋は、もとの骨の向きのまま描いている。骨移植は描いていない"],
+    en: {
+      name: "Ankle arthrodesis (left, three screws)",
+      summary: "The remaining cartilage is removed, the tilt is corrected, and the tibia and talus are compressed with three screws so that they heal as one bone. The bones are translucent to show the screws.",
+      points: [
+        "Motion is given up to relieve pain. Done for advanced arthritis",
+        "The ankle is fused in neutral dorsiflexion with 5–10° of hindfoot valgus and 5–10° of external rotation. A poor position makes walking difficult and overloads the neighbouring joints",
+        "In one comparison, 11% of open and 12% of arthroscopic fusions did not unite. Smoking raises the risk",
+        "The subtalar and other joints make up for part of the lost motion, and may wear out over the years",
+        "In a randomised trial against ankle replacement, walking and standing scores did not clearly differ after 2 years",
+      ],
+      steps: ["Remove the cartilage and spur, correct the tilt and bring the bones together", "Insert the first screw from behind into the front of the talus", "Cross two more screws from the medial and lateral sides"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "How far the talus rises after the cartilage is removed (3 mm)", "The number, diameter (6.5 mm) and direction of the screws. Techniques vary, and plates are also used", "Hindfoot valgus and rotation are drawn as in the original bones. Bone graft is not drawn"],
+    },
+  },
+  {
+    id: "total-ankle-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "ankle",
+    name_ja: "人工足関節全置換術 (左)",
+    name_en: "Total ankle arthroplasty (left)",
+    summary: "前から関節を開き、脛骨の天蓋と距骨の滑車を平らに切る。金属の部品をかぶせ、間にポリエチレンを入れて、痛みを取りながら動きを残す。",
+    points: [
+      "固定術と違って足首の動きが残り、隣の関節への負担が少ないと期待される。ただし英国の登録研究では、25 年間に隣の関節の固定術を受けた割合に明らかな差はなかった (6.8% と 8.6%)",
+      "初期の人工足関節は 10 年で 29〜90% がゆるんだ。その反省から、骨を切る量が少なく、セメントを使わない形へ移った",
+      "ポリエチレンには、脛骨の部品に固定する型と、間で動く型がある",
+      "無作為化試験では、固定術より創の治りの問題と神経の損傷が多く、血栓は固定術に多かった",
+      "内反や靱帯のゆるみは、同じ手術の中で直してバランスを合わせる",
+    ],
+    groups: GROUPS,
+    focus: ARTHRITIS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: arthritis,
+    after: { soft: none, heading: 26, showResected: false, fractures: ankleArthritis("L", { resected: true }), implants: TAR_PARTS },
+    steps: (_, after) => [{ ...after, implants: [] }, { ...after, implants: TAR_PARTS.slice(0, 2) }],
+    stepLabels: ["傾きを直し、天蓋と滑車を平らに切る", "脛骨と距骨に金属の部品を入れる", "間にポリエチレンを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る高さ (足関節の中心から上へ 5 mm、下へ 11 mm) と、部品の形・大きさ。特定の製品ではない", "靱帯のバランスを合わせる処置は描いていない"],
+    en: {
+      name: "Total ankle arthroplasty (left)",
+      summary: "The joint is opened from the front, and the tibial plafond and talar dome are cut flat. Metal components cover the bone with polyethylene between them, relieving pain while keeping motion.",
+      points: [
+        "Unlike fusion it keeps the ankle moving, which is hoped to spare the neighbouring joints. In an English registry, however, later fusion of a neighbouring joint did not clearly differ over 25 years (6.8% vs 8.6%)",
+        "In the first generation, 29–90% were loose at 10 years. Designs then moved to smaller bone cuts and uncemented fixation",
+        "The polyethylene is either fixed to the tibial component or free to move between the two",
+        "In a randomised trial, wound problems and nerve injuries were more common than after fusion, while blood clots were more common after fusion",
+        "Varus and ligament laxity are corrected and balanced in the same operation",
+      ],
+      steps: ["Correct the tilt and cut the plafond and talar dome flat", "Place the metal components on the tibia and talus", "Insert the polyethylene between them"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cuts (5 mm above and 11 mm below the centre of the ankle) and the shape and size of the components. No specific product is shown", "Ligament balancing is not drawn"],
     },
   },
   {

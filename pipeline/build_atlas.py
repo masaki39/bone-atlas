@@ -52,6 +52,7 @@ import radial_head  # noqa: E402
 import labrum  # noqa: E402
 import pilon  # noqa: E402
 import popliteal  # noqa: E402
+import ankle_arthritis  # noqa: E402
 import ankle_ligaments  # noqa: E402
 import patellar_tendon  # noqa: E402
 import pelvis  # noqa: E402
@@ -319,6 +320,7 @@ def main() -> None:
         lisfranc.add_lisfranc(lm, meshes, s)
         talus.add_talus(lm, meshes, s)
         ankle_ligaments.add_ankle_ligaments(lm, meshes, s)
+        ankle_arthritis.add_ankle_arthritis(lm, meshes, s)
         transitional.add_transitional(lm, meshes, s)
         femoral_physis.add_femoral_physis(lm, meshes[f"femur_{s}"], s)
         tibial_tubercle.add_tibial_tubercle(lm, meshes[f"tibia_{s}"], s)
