@@ -579,6 +579,10 @@
 | 距骨下関節脱臼の合併損傷と開放性 | 合併損傷は内側 35.5%・外側 44.5%、開放性は内側 21.9%・外側 41.8% | 一致 (全文) | [PMC9617962](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617962) |
 | 距骨下関節脱臼の観血的整復 | 内側 25.4%、外側 48.2%。腱や伸筋支帯が挟まる | 一致 (全文)。徒手整復の失敗は全体で最大 14% とする総説もある | [PMC9617962](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617962)、[PMC8701958](https://pmc.ncbi.nlm.nih.gov/articles/PMC8701958) |
 | 距骨下関節脱臼の固定期間 | 3〜6 週 | 一致 (全文。3〜4 週と 6 週の記載。期間は定まっていない) | [PMC9617962](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617962)、[PMC8701958](https://pmc.ncbi.nlm.nih.gov/articles/PMC8701958) |
+| ブラント病と肥満 | BMI の分かる例の 56% が肥満。早く歩き始めた子に多い | 一致 (全文) | [PMC10607610](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607610) |
+| ブラント病の手術後の再発 | 4 歳半より前 7%、4 歳半〜11 歳 39% | 一致 (全文)。古い報告では 31% と 76% (検索の要約のみ) | [PMC10607610](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607610) |
+| ブラント病の過矯正 | 外反 5〜10° を勧めるものが多いが、効果がないという報告もある | 10° を勧める記載は一致 (全文)。5〜10° と、効果がないという報告は検索の要約のみ | [PMC8578239](https://pmc.ncbi.nlm.nih.gov/articles/PMC8578239)、[PMC4115124](https://pmc.ncbi.nlm.nih.gov/articles/PMC4115124) |
+| 生理的な O 脚との見分けと、骨切りの合併症 (血管・神経・区画症候群) | 左右差、2 歳を過ぎた進行など | 区画症候群の危険は一致 (全文)。ほかは未照合 (一般的な記載) | [PMC11181882](https://pmc.ncbi.nlm.nih.gov/articles/PMC11181882) |
 
 ## 作者が確認した推定値
 

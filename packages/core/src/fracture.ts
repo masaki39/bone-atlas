@@ -2713,6 +2713,31 @@ export function looseTibialTray(side: Side, collapse: number, stage: "loose" | "
   return [{ ...tibia, fragments: [insert, tray, cut, { ...rest, planes: [{ n: bone.n, k: bone.k - AUGMENT.thickness }, { n: [-1, 0, 0], k: -AUGMENT.edge }], material: "metal" }, { ...rest, planes: [worn], material: "cement" }, rest] }, fibula];
 }
 
+/** ブラント病の骨切り (脛骨結節の下) の高さ、くさびの支点になる内側の皮質、腓骨を切る高さ (mm。推定) */
+const BLOUNT = { cut: -64, hinge: [-14, -64, 10] as Local, fibula: -105 };
+
+/**
+ * ブラント病 (小児の脛骨内反)。脛骨近位の内側の成長が止まり、関節面の内側が沈んで、成長軟骨のすぐ下で内反し、内旋する。
+ * amount: 変形の程度 (0〜1。1 で骨幹端の内反 14°・関節の傾き 4°・内旋 14°。推定)、
+ * wedge: 外側を底辺に骨のくさびを抜いて外反させる角度 (度)、external: 遠位を外旋させる角度 (度)、stage: open はくさびを抜いただけ、closed は閉じた状態
+ */
+export function blountTibia(side: Side, m: { amount?: number; wedge?: number; external?: number; stage?: "open" | "closed" } = {}): FractureSpec[] {
+  const { amount = 0, wedge = 0, external = 0, stage } = m;
+  const shape = { bend: { from: PROXIMAL_TIBIAL_PHYSIS.level, to: -40, angle: -14 * amount }, twist: { from: -20, to: -58, angle: -14 * amount } };
+  const held: Turn = { pivot: LATERAL_CONTACT, rotate: [0, 0, -4 * amount] };
+  const top: FragmentSpec = { planes: [], ...held };
+  const moved: FragmentSpec = stage === "closed" ? { planes: [], ...composeTurns([{ pivot: BLOUNT.hinge, rotate: [0, external, wedge] }, held]) } : top;
+  const r = (wedge * Math.PI) / 180;
+  const low: Local = [Math.sin(r), Math.cos(r), 0]; // くさびの下の面。閉じると上の面に合う
+  const cut: FragmentSpec[] = stage ? [{ ...top, planes: [{ n: [0, 1, 0], k: BLOUNT.cut }] }, { ...top, planes: [{ n: low, k: low[0] * BLOUNT.hinge[0] + low[1] * BLOUNT.hinge[1] }], removed: true }] : [];
+  const frame = `tibia_${side}`;
+  return [
+    { bone: frame, ...shape, osteotomy: true, bump: { center: [-26, 2, -2], dir: [0, -1, 0], half: 60, radius: 30, rise: 8, swell: true, amount, fine: true }, fragments: [...cut, moved] },
+    { bone: `fibula_${side}`, frame, ...shape, osteotomy: true, fragments: stage ? [{ ...top, planes: [{ n: [0, 1, 0], k: BLOUNT.fibula }] }, moved] : [top] },
+    ...FOOT_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, ...shape, osteotomy: true, fragments: [moved] })),
+  ];
+}
+
 // ------------------------------------------------------------ 単顆置換 (内側)
 
 /** 内側の顆だけの骨切り: 遠位・後方・その間の斜め。顆間窩より内側で、前は膝蓋骨と向き合う面の手前まで (mm。推定) */

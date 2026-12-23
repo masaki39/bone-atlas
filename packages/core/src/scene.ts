@@ -370,6 +370,7 @@ export type ImplantSpec =
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
+  | { kind: "blountWires"; side: Side } // ブラント病の脛骨の骨切りを留める、交差する 2 本の鋼線
   | { kind: "tibialCone"; side: Side } // 人工膝関節の再置換で、脛骨の骨幹端の欠損を埋める多孔質の金属の筒
   | { kind: "revisionStem"; side: Side; bone: "femur" | "tibia" } // 人工膝関節の再置換で、骨幹まで届かせる長いステム
   | { kind: "lesserTuberosityScrews"; side: Side } // 骨頭のへこみへ移した小結節を留める 2 本のスクリュー

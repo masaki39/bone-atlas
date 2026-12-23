@@ -1,4 +1,4 @@
-import { looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -76,6 +76,9 @@ const COZEN = { opening: 8, valgus: 12 };
 const COZEN_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "popliteal_artery8_L"];
 const cozen = (m: { opening?: number; valgus?: number } = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], fractures: proximalTibialValgus("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
 const withPlate = (spec: SceneSpec): SceneSpec => ({ ...spec, ghost: ["patella_L", "tibia_L"], implants: [...spec.implants!, { kind: "guidedGrowthPlate", side: "L" }] });
+/** ブラント病 (左) と骨切り。角度は推定 */
+const blount = (m: Parameters<typeof blountTibia>[1] = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], showResected: false, fractures: blountTibia("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
+const BLOUNT_CUT = { amount: 1, wedge: 26, external: 14 };
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
@@ -1338,6 +1341,91 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "About 1 year later",
       assumptions: [CHILD_BONES[1], "The level of the fracture and how far the medial side opens (8°)", "The part of the growth plate that runs down to the tubercle is not drawn", "The valgus angle (12°). Reported differences from the other leg are about 1–15°; a marked case is drawn", "The extra length after the fracture is not drawn. The bone is shown bending just below the growth plate"],
+    },
+  },
+  {
+    id: "blount-disease",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "ブラント病 (左、小児の脛骨内反)",
+    name_en: "Blount disease (left, tibia vara in a child)",
+    summary: "脛骨近位の成長軟骨の内側だけが育たず、関節面の内側が沈み、膝のすぐ下で O 脚に曲がる。下腿は内へねじれる。",
+    points: [
+      "内側の成長軟骨に体重が集まると、そこの成長が抑えられ、内反がさらに進む",
+      "幼い時期に始まる型 (乳幼児型) と、遅れて始まる型 (若年型・思春期型) に分ける。乳幼児型がもっとも強く曲がりやすい",
+      "肥満と、早く歩き始めた子に多い。総説では 56% に肥満があった",
+      "内反のほか、膝の前への曲がり、下腿の内旋、脚の長さの差を伴う",
+      "幼児の O 脚の多くは自然に治る生理的なもの。左右差がある、急に曲がる、2 歳を過ぎても進むときに疑う",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: COZEN_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: blount(),
+    after: blount({ amount: 1 }),
+    beforeLabel: "正常",
+    afterLabel: "ブラント病",
+    assumptions: [CHILD_BONES[0], "曲がりの角度 (骨幹端の内反 14°、関節の傾き 4°)、内旋の角度 (14°)、関節面の内側が沈む深さ (8 mm)", "膝の前への曲がりと、脚の長さの差は描いていない"],
+    en: {
+      name: "Blount disease (left, tibia vara in a child)",
+      summary: "Only the medial part of the upper tibial growth plate fails to grow. The medial joint surface sinks, the leg bows just below the knee, and the shin twists inwards.",
+      points: [
+        "Load concentrated on the medial growth plate slows its growth, which makes the varus worse",
+        "It is divided into an infantile type and later-onset (juvenile and adolescent) types. The infantile type tends to be the most severe",
+        "More common in obese children and early walkers. In one review 56% were obese",
+        "Besides varus, there is forward bowing, inward twist of the tibia and a leg length difference",
+        "Most bow legs in toddlers are physiological and resolve. Asymmetry, a sharp bend or worsening after the age of 2 raises suspicion",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Blount disease",
+      assumptions: [CHILD_BONES[1], "The angles of the bow (14° in the metaphysis, 4° in the joint) and twist (14°) and the depth of the medial depression (8 mm)", "Forward bowing and the leg length difference are not drawn"],
+    },
+  },
+  {
+    id: "blount-tibial-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "ブラント病の脛骨骨切り術 (左)",
+    name_en: "Tibial osteotomy for Blount disease (left)",
+    summary: "脛骨結節の下で外側から骨のくさびを抜き、腓骨も切る。遠位を外反・外旋させて閉じ、交差する鋼線で留める。",
+    points: [
+      "幼いうちは、昼間に脚を伸ばす装具で様子を見ることがある。進むときに手術を考える",
+      "4 歳半より前の手術は再発が 7% と少なく、4 歳半〜11 歳では 39% という総説がある",
+      "再発を見込んで、外反 5〜10° まで直しすぎておくことが多い。直しすぎに効果がないという報告もある",
+      "ねじれも同じ手術で直す",
+      "前脛骨動脈と腓骨神経の損傷、コンパートメント症候群に注意し、筋膜を予防的に切ることがある",
+      "成長が残り、変形が軽ければ、外側の成長軟骨をまたぐプレートで成長を誘導する方法もある",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: COZEN_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: blount({ amount: 1 }),
+    steps: () => [blount({ ...BLOUNT_CUT, stage: "open" }), blount({ ...BLOUNT_CUT, stage: "closed" })],
+    after: { ...blount({ ...BLOUNT_CUT, stage: "closed" }), ghost: ["patella_L", "tibia_L"], implants: [{ kind: "growthPlate", side: "L", at: "tibia" }, { kind: "blountWires", side: "L" }] },
+    stepLabels: ["脛骨から外側のくさびを抜き、腓骨を切る", "遠位を外反・外旋させて閉じる", "交差する 2 本の鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "変形の角度と、骨を切る高さ、くさびの角度 (26°)、外旋の角度 (14°)", "鋼線の位置と太さ (2.4 mm)。年長の子や体の大きい子では、プレートや創外固定を使う", "腓骨は切ってずらした。実際には一部を取り除くこともある"],
+    en: {
+      name: "Tibial osteotomy for Blount disease (left)",
+      summary: "A wedge of bone is removed from the lateral side below the tibial tubercle and the fibula is cut. The lower part is turned into valgus and external rotation, the gap is closed and crossed wires hold it.",
+      points: [
+        "Young children may first be treated with a brace that keeps the knee straight. Surgery is considered when the deformity progresses",
+        "In a systematic review, recurrence was 7% after surgery before the age of 4.5 years and 39% between 4.5 and 11 years",
+        "The leg is often overcorrected to 5–10° of valgus to allow for recurrence. Some report no benefit from overcorrection",
+        "The twist is corrected at the same operation",
+        "The anterior tibial artery and peroneal nerve are at risk, as is compartment syndrome. The fascia may be released as a precaution",
+        "With growth remaining and a mild deformity, a plate across the lateral growth plate can guide growth instead",
+      ],
+      steps: ["Remove a lateral wedge from the tibia and cut the fibula", "Close it by turning the lower part into valgus and external rotation", "Fix it with two crossed wires"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The angles of the deformity, the level of the cut, the wedge (26°) and the external rotation (14°)", "The position and thickness of the wires (2.4 mm). A plate or external fixator is used in older or larger children", "The fibula is cut and shifted. In practice a segment is sometimes removed"],
     },
   },
   {
