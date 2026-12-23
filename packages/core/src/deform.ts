@@ -17,8 +17,12 @@ const FRAGMENT = { full: 0.3, edge: 0.55 };
 /** 変形を当てる前に面を細かく割っておく範囲 (椎体) と、辺の長さの上限 (mm)。wedge / crush は一様な縮みなので要らない */
 export function morphRefinement(spec: MorphSpec, f: VertebraFrame): { inside: (p: Vec3) => boolean; maxEdge: number } | null {
   if (spec.kind === "wedge" || spec.kind === "crush") return null;
+  if (spec.kind === "hemivertebra") return { inside: () => true, maxEdge: 3 };
   return { inside: (p) => toLocal(f, p)[2] > f.aPost - 4, maxEdge: 2.5 };
 }
+
+/** 半椎体: 無い側の骨を寄せる位置 (正中から反対側へ mm) と、寄せたあとに残す幅の割合。推定 (見て合わせた形) */
+export const HEMIVERTEBRA = { edge: 2, rest: 0.12 };
 
 /** 変形後の点 (atlas 座標)。 */
 export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
@@ -59,6 +63,18 @@ export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
       nu = inf ? u + d : u - d;
       break;
     }
+    case "hemivertebra": {
+      // 凸側の高さは保たれ、反対側の縁で 0 になる楔。反対側の半分は正中のすぐ横へ寄せて無くす
+      const c = spec.side === "L" ? 1 : -1;
+      const x = l * c;
+      const far = -HEMIVERTEBRA.edge;
+      if (x < far) nl = c * (x + (far + (x - far) * HEMIVERTEBRA.rest - x) * spec.amount);
+      const lost = spec.amount * clamp01((f.halfWidth - (nl * c)) / (2 * f.halfWidth));
+      // 椎弓は縮めずに、上下の椎骨の間の中ほどへ下げる
+      const t = clamp01((a - f.aPost + 8) / 7);
+      nu = t * (f.uInf + (u - f.uInf) * (1 - lost)) + (1 - t) * (u - 0.5 * lost * h);
+      break;
+    }
     case "crush":
     case "burst": {
       // 椎弓側は半分だけ下がる。椎弓根の付け根で段にならないように、なだらかにつなぐ
@@ -81,11 +97,16 @@ export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
 }
 
 /** 変形によって、その椎骨より上が受ける動き (上位の脊柱は潰れた上終板に乗る)。 */
-export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Vec3; flexion: number; drop: number } {
+export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Vec3; flexion: number; drop: number; /** 前後の軸まわりの傾き (度)。+: 右が下がる */ lateral?: number } {
   const h = f.height;
   switch (spec.kind) {
     case "wedge":
       return { hinge: fromLocal(f, [0, f.uSup, f.aPost]), flexion: (Math.atan2(spec.amount * h, f.depth) * 180) / Math.PI, drop: 0 };
+    case "hemivertebra": {
+      const c = spec.side === "L" ? 1 : -1;
+      const closed = spec.closed ?? 0;
+      return { hinge: fromLocal(f, [c * f.halfWidth, f.uSup, 0]), flexion: 0, drop: closed * h, lateral: ((c * Math.atan2(spec.amount * h, 2 * f.halfWidth) * 180) / Math.PI) * (1 - closed) };
+    }
     case "crush":
       return { hinge: fromLocal(f, [0, f.uSup, f.aPost]), flexion: 0, drop: spec.amount * h };
     case "burst":

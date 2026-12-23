@@ -1,7 +1,8 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { isVertebra, vertebraFrame } from "../src/anatomy";
-import { classifyPointAll, morphPoint, morphUpperMotion, osteotomyHinge } from "../src/deform";
+import { fromLocal, toLocal, vertebraFrame } from "../src/anatomy";
+import { classifyPointAll, morphPoint, osteotomyHinge } from "../src/deform";
+import { levelMeasures } from "../src/measures";
 import { measureById, SCENARIO_BY_ID } from "../src/scenarios";
 import type { SceneSpec } from "../src/scene";
 import { THORACOLUMBAR } from "../src/scenarios/thoracolumbar";
@@ -15,12 +16,7 @@ const frame = (b: string) => vertebraFrame(atlas, b);
 function posed(spec: SceneSpec) {
   const root = new THREE.Group();
   const rig = new Rig(atlas, root);
-  for (const m of spec.morphs ?? []) {
-    const f = frame(m.bone)!;
-    if (!isVertebra(m.bone)) continue;
-    const mo = morphUpperMotion(m, f);
-    rig.setOsteotomy(m.bone, mo.hinge, f.left, mo.flexion, mo.drop);
-  }
+  for (const m of spec.morphs ?? []) rig.setMorph(m);
   for (const c of spec.cuts ?? []) {
     const f = frame(c.bone)!;
     const o = osteotomyHinge(c, f);
@@ -206,5 +202,28 @@ describe("thoracolumbar scenarios", () => {
       expect(removed, bone).toBeGreaterThan(0);
       expect(removed / (g.positions.length / 3), bone).toBeLessThan(0.15);
     }
+  });
+});
+
+describe("hemivertebra", () => {
+  const byId = (id: string) => SCENARIO_BY_ID[id];
+  const local = (s: SceneSpec) => levelMeasures.coronalCobb("T12", "L2").compute(lookup(s));
+
+  it("wedges the spine at L1 and the resection takes most of the curve away", () => {
+    const [disease, op] = [byId("congenital-scoliosis-hemivertebra"), byId("hemivertebra-resection")];
+    expect(local(disease.before)).toBeLessThan(5);
+    expect(local(disease.after)).toBeGreaterThan(25);
+    expect(local(op.after)).toBeLessThan(12);
+  });
+
+  it("keeps the height on the convex side only, and mirrors for the left side", () => {
+    const f = frame("L1")!;
+    const height = (side: "L" | "R", x: number) => {
+      const at = (u: number) => morphPoint({ bone: "L1", kind: "hemivertebra", amount: 1, side }, f, fromLocal(f, [x, u, f.aAnt]));
+      return toLocal(f, at(f.uSup))[1] - toLocal(f, at(f.uInf))[1];
+    };
+    expect(height("R", -f.halfWidth)).toBeCloseTo(f.height, 3);
+    expect(height("L", f.halfWidth)).toBeCloseTo(f.height, 3);
+    expect(height("R", f.halfWidth)).toBeLessThan(0.55 * f.height);
   });
 });

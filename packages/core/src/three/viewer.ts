@@ -6,10 +6,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
-import { fromLocal, isVertebra, vertebraFrame, type VertebraFrame } from "../anatomy";
+import { fromLocal, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
-import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, morphUpperMotion, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type CutTree, type PieceLabel } from "../deform";
+import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type CutTree, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, fractureAxes, moveFragment } from "../fracture";
@@ -793,7 +793,7 @@ export class AtlasViewer {
       const f = a.from.morphs?.find((m) => m.bone === b);
       const t = a.to.morphs?.find((m) => m.bone === b);
       const base = t ?? f!;
-      morphs.set(b, { ...base, amount: (f?.amount ?? 0) + ((t?.amount ?? 0) - (f?.amount ?? 0)) * e, retropulsion: (f?.retropulsion ?? 0) + ((t?.retropulsion ?? 0) - (f?.retropulsion ?? 0)) * e });
+      morphs.set(b, { ...base, amount: (f?.amount ?? 0) + ((t?.amount ?? 0) - (f?.amount ?? 0)) * e, retropulsion: (f?.retropulsion ?? 0) + ((t?.retropulsion ?? 0) - (f?.retropulsion ?? 0)) * e, closed: (f?.closed ?? 0) + ((t?.closed ?? 0) - (f?.closed ?? 0)) * e });
     }
     this.morphs = morphs;
     this.updateMorphGeometry();
@@ -988,10 +988,7 @@ export class AtlasViewer {
     const rig = this.rig!;
     for (const [bone, m] of this.morphs) {
       if (this.cuts.some((c) => c.bone === bone && (c.kind === "pso" || c.kind === "chance"))) continue;
-      const f = this.boneFrame(bone);
-      if (!f || !isVertebra(bone)) continue;
-      const mo = morphUpperMotion(m, f);
-      rig.setOsteotomy(bone, mo.hinge, f.left, mo.flexion, mo.drop);
+      rig.setMorph(m);
     }
   }
 
