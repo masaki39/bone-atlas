@@ -6498,6 +6498,1082 @@
       }
     },
     {
+      "id": "peroneal_brevis1_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 1",
+      "name_ja": "外果のうしろの短腓骨筋腱 1",
+      "position": [
+        -93.63,
+        -753.32,
+        -33.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis2_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 2",
+      "name_ja": "外果のうしろの短腓骨筋腱 2",
+      "position": [
+        -94.63,
+        -775.32,
+        -33.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis3_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 3",
+      "name_ja": "外果のうしろの短腓骨筋腱 3",
+      "position": [
+        -95.13,
+        -795.32,
+        -34.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis4_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 4",
+      "name_ja": "外果のうしろの短腓骨筋腱 4",
+      "position": [
+        -95.63,
+        -811.32,
+        -34.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis5_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 5",
+      "name_ja": "外果のうしろの短腓骨筋腱 5",
+      "position": [
+        -97.63,
+        -825.32,
+        -36.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis6_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 6",
+      "name_ja": "外果のうしろの短腓骨筋腱 6",
+      "position": [
+        -99.13,
+        -837.32,
+        -33.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis7_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 7",
+      "name_ja": "外果のうしろの短腓骨筋腱 7",
+      "position": [
+        -100.63,
+        -845.32,
+        -23.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis8_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 8",
+      "name_ja": "外果のうしろの短腓骨筋腱 8",
+      "position": [
+        -105.63,
+        -851.32,
+        -7.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis9_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 9",
+      "name_ja": "外果のうしろの短腓骨筋腱 9",
+      "position": [
+        -119.82,
+        -859.36,
+        14.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis10_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 10",
+      "name_ja": "外果のうしろの短腓骨筋腱 10",
+      "position": [
+        -121.71,
+        -860.67,
+        17.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_longus1_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 1",
+      "name_ja": "長腓骨筋腱 1",
+      "position": [
+        -95.63,
+        -753.32,
+        -38.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus2_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 2",
+      "name_ja": "長腓骨筋腱 2",
+      "position": [
+        -96.63,
+        -775.32,
+        -38.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus3_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 3",
+      "name_ja": "長腓骨筋腱 3",
+      "position": [
+        -98.13,
+        -795.32,
+        -39.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus4_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 4",
+      "name_ja": "長腓骨筋腱 4",
+      "position": [
+        -98.63,
+        -811.32,
+        -39.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus5_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 5",
+      "name_ja": "長腓骨筋腱 5",
+      "position": [
+        -100.63,
+        -825.32,
+        -40.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus6_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 6",
+      "name_ja": "長腓骨筋腱 6",
+      "position": [
+        -101.63,
+        -840.32,
+        -37.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus7_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 7",
+      "name_ja": "長腓骨筋腱 7",
+      "position": [
+        -101.63,
+        -851.32,
+        -26.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus8_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 8",
+      "name_ja": "長腓骨筋腱 8",
+      "position": [
+        -103.63,
+        -858.32,
+        -11.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus9_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 9",
+      "name_ja": "長腓骨筋腱 9",
+      "position": [
+        -109.63,
+        -863.32,
+        4.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus10_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 10",
+      "name_ja": "長腓骨筋腱 10",
+      "position": [
+        -110.33,
+        -867.64,
+        13.19
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus11_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 11",
+      "name_ja": "長腓骨筋腱 11",
+      "position": [
+        -98.63,
+        -866.32,
+        22.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus12_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 12",
+      "name_ja": "長腓骨筋腱 12",
+      "position": [
+        -84.63,
+        -861.32,
+        36.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus13_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus longus tendon, point 13",
+      "name_ja": "長腓骨筋腱 13",
+      "position": [
+        -83.63,
+        -858.32,
+        50.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out2_R",
+      "bone": "fibula_R",
+      "name_en": "Dislocated peroneus longus tendon, point 2",
+      "name_ja": "脱臼した長腓骨筋腱 2",
+      "position": [
+        -99.63,
+        -775.32,
+        -29.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out3_R",
+      "bone": "fibula_R",
+      "name_en": "Dislocated peroneus longus tendon, point 3",
+      "name_ja": "脱臼した長腓骨筋腱 3",
+      "position": [
+        -105.63,
+        -795.32,
+        -22.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out4_R",
+      "bone": "fibula_R",
+      "name_en": "Dislocated peroneus longus tendon, point 4",
+      "name_ja": "脱臼した長腓骨筋腱 4",
+      "position": [
+        -107.63,
+        -811.32,
+        -19.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out5_R",
+      "bone": "fibula_R",
+      "name_en": "Dislocated peroneus longus tendon, point 5",
+      "name_ja": "脱臼した長腓骨筋腱 5",
+      "position": [
+        -108.13,
+        -824.32,
+        -18.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out6_R",
+      "bone": "fibula_R",
+      "name_en": "Dislocated peroneus longus tendon, point 6",
+      "name_ja": "脱臼した長腓骨筋腱 6",
+      "position": [
+        -106.63,
+        -838.32,
+        -17.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out7_R",
+      "bone": "fibula_R",
+      "name_en": "Dislocated peroneus longus tendon, point 7",
+      "name_ja": "脱臼した長腓骨筋腱 7",
+      "position": [
+        -104.13,
+        -850.32,
+        -16.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "spr1_1_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 1, point 1",
+      "name_ja": "上腓骨筋支帯 1 列目の点 1",
+      "position": [
+        -98.97,
+        -807.74,
+        -27.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_2_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 1, point 2",
+      "name_ja": "上腓骨筋支帯 1 列目の点 2",
+      "position": [
+        -102.63,
+        -808.32,
+        -34.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_3_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 1, point 3",
+      "name_ja": "上腓骨筋支帯 1 列目の点 3",
+      "position": [
+        -103.63,
+        -809.82,
+        -39.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_4_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 1, point 4",
+      "name_ja": "上腓骨筋支帯 1 列目の点 4",
+      "position": [
+        -100.13,
+        -812.32,
+        -44.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_5_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 1, point 5",
+      "name_ja": "上腓骨筋支帯 1 列目の点 5",
+      "position": [
+        -76.37,
+        -836.98,
+        -33.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor1_R",
+      "bone": "fibula_R",
+      "name_en": "Retinaculum anchor 1",
+      "name_ja": "支帯のアンカー 1",
+      "position": [
+        -98.7,
+        -807.86,
+        -26.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor1_tip_R",
+      "bone": "fibula_R",
+      "name_en": "Retinaculum anchor 1, tip",
+      "name_ja": "支帯のアンカー 1 の先端",
+      "position": [
+        -94.66,
+        -806.96,
+        -18.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_1_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 2, point 1",
+      "name_ja": "上腓骨筋支帯 2 列目の点 1",
+      "position": [
+        -99.72,
+        -816.4,
+        -28.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_2_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 2, point 2",
+      "name_ja": "上腓骨筋支帯 2 列目の点 2",
+      "position": [
+        -102.63,
+        -817.32,
+        -34.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_3_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 2, point 3",
+      "name_ja": "上腓骨筋支帯 2 列目の点 3",
+      "position": [
+        -103.63,
+        -818.82,
+        -39.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_4_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 2, point 4",
+      "name_ja": "上腓骨筋支帯 2 列目の点 4",
+      "position": [
+        -100.13,
+        -821.32,
+        -44.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_5_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 2, point 5",
+      "name_ja": "上腓骨筋支帯 2 列目の点 5",
+      "position": [
+        -77.25,
+        -843.96,
+        -37.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor2_R",
+      "bone": "fibula_R",
+      "name_en": "Retinaculum anchor 2",
+      "name_ja": "支帯のアンカー 2",
+      "position": [
+        -99.46,
+        -816.5,
+        -28.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor2_tip_R",
+      "bone": "fibula_R",
+      "name_en": "Retinaculum anchor 2, tip",
+      "name_ja": "支帯のアンカー 2 の先端",
+      "position": [
+        -95.42,
+        -815.6,
+        -20.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_1_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 3, point 1",
+      "name_ja": "上腓骨筋支帯 3 列目の点 1",
+      "position": [
+        -100.0,
+        -825.31,
+        -29.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_2_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 3, point 2",
+      "name_ja": "上腓骨筋支帯 3 列目の点 2",
+      "position": [
+        -102.63,
+        -826.32,
+        -34.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_3_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 3, point 3",
+      "name_ja": "上腓骨筋支帯 3 列目の点 3",
+      "position": [
+        -103.63,
+        -827.82,
+        -39.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_4_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 3, point 4",
+      "name_ja": "上腓骨筋支帯 3 列目の点 4",
+      "position": [
+        -100.13,
+        -830.32,
+        -44.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_5_R",
+      "bone": "fibula_R",
+      "name_en": "Superior peroneal retinaculum, row 3, point 5",
+      "name_ja": "上腓骨筋支帯 3 列目の点 5",
+      "position": [
+        -77.91,
+        -850.0,
+        -39.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor3_R",
+      "bone": "fibula_R",
+      "name_en": "Retinaculum anchor 3",
+      "name_ja": "支帯のアンカー 3",
+      "position": [
+        -100.28,
+        -825.28,
+        -29.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor3_tip_R",
+      "bone": "fibula_R",
+      "name_en": "Retinaculum anchor 3, tip",
+      "name_ja": "支帯のアンカー 3 の先端",
+      "position": [
+        -96.24,
+        -824.38,
+        -21.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_1_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 1",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 1",
+      "position": [
+        -102.85,
+        -808.2,
+        -10.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_2_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 2",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 2",
+      "position": [
+        -111.13,
+        -807.32,
+        -17.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_3_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 3",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 3",
+      "position": [
+        -110.63,
+        -808.32,
+        -25.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_4_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 4",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 4",
+      "position": [
+        -105.13,
+        -811.32,
+        -39.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_5_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 5",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 5",
+      "position": [
+        -76.37,
+        -836.98,
+        -33.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_1_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 1",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 1",
+      "position": [
+        -103.92,
+        -816.44,
+        -10.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_2_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 2",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 2",
+      "position": [
+        -111.13,
+        -816.32,
+        -17.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_3_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 3",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 3",
+      "position": [
+        -110.63,
+        -817.32,
+        -25.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_4_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 4",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 4",
+      "position": [
+        -105.13,
+        -820.32,
+        -39.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_5_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 5",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 5",
+      "position": [
+        -77.25,
+        -843.96,
+        -37.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_1_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 1",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 1",
+      "position": [
+        -103.18,
+        -824.21,
+        -11.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_2_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 2",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 2",
+      "position": [
+        -111.13,
+        -825.32,
+        -17.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_3_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 3",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 3",
+      "position": [
+        -110.63,
+        -826.32,
+        -25.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_4_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 4",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 4",
+      "position": [
+        -105.13,
+        -829.32,
+        -39.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_5_R",
+      "bone": "fibula_R",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 5",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 5",
+      "position": [
+        -77.91,
+        -850.0,
+        -39.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_1_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 1",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 1",
+      "position": [
+        -107.63,
+        -803.32,
+        -67.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_2_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 2",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 2",
+      "position": [
+        -105.63,
+        -805.32,
+        -61.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_3_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 3",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 3",
+      "position": [
+        -102.63,
+        -808.32,
+        -55.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_4_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 4",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 4",
+      "position": [
+        -97.63,
+        -813.32,
+        -50.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_5_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 5",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 5",
+      "position": [
+        -76.37,
+        -836.98,
+        -33.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_1_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 1",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 1",
+      "position": [
+        -107.63,
+        -812.32,
+        -67.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_2_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 2",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 2",
+      "position": [
+        -105.63,
+        -814.32,
+        -61.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_3_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 3",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 3",
+      "position": [
+        -102.63,
+        -817.32,
+        -55.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_4_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 4",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 4",
+      "position": [
+        -97.63,
+        -822.32,
+        -50.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_5_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 5",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 5",
+      "position": [
+        -77.25,
+        -843.96,
+        -37.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_1_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 1",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 1",
+      "position": [
+        -107.63,
+        -821.32,
+        -67.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_2_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 2",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 2",
+      "position": [
+        -105.63,
+        -823.32,
+        -61.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_3_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 3",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 3",
+      "position": [
+        -102.63,
+        -826.32,
+        -55.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_4_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 4",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 4",
+      "position": [
+        -97.63,
+        -831.32,
+        -50.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_5_R",
+      "bone": "fibula_R",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 5",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 5",
+      "position": [
+        -77.91,
+        -850.0,
+        -39.29
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_metaphyseal_screw1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral metaphyseal screw 1, entry",
@@ -28447,6 +29523,1082 @@
       "meta": {
         "clearance": 4.95
       }
+    },
+    {
+      "id": "peroneal_brevis1_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 1",
+      "name_ja": "外果のうしろの短腓骨筋腱 1",
+      "position": [
+        93.52,
+        -753.38,
+        -32.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis2_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 2",
+      "name_ja": "外果のうしろの短腓骨筋腱 2",
+      "position": [
+        94.52,
+        -775.38,
+        -32.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis3_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 3",
+      "name_ja": "外果のうしろの短腓骨筋腱 3",
+      "position": [
+        95.02,
+        -795.38,
+        -32.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis4_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 4",
+      "name_ja": "外果のうしろの短腓骨筋腱 4",
+      "position": [
+        95.52,
+        -811.38,
+        -33.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis5_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 5",
+      "name_ja": "外果のうしろの短腓骨筋腱 5",
+      "position": [
+        97.52,
+        -825.38,
+        -34.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis6_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 6",
+      "name_ja": "外果のうしろの短腓骨筋腱 6",
+      "position": [
+        99.02,
+        -837.38,
+        -32.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis7_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 7",
+      "name_ja": "外果のうしろの短腓骨筋腱 7",
+      "position": [
+        100.52,
+        -845.38,
+        -22.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis8_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 8",
+      "name_ja": "外果のうしろの短腓骨筋腱 8",
+      "position": [
+        105.52,
+        -851.38,
+        -6.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis9_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 9",
+      "name_ja": "外果のうしろの短腓骨筋腱 9",
+      "position": [
+        120.05,
+        -858.52,
+        15.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_brevis10_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon behind the malleolus, point 10",
+      "name_ja": "外果のうしろの短腓骨筋腱 10",
+      "position": [
+        121.93,
+        -860.01,
+        19.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.4
+      }
+    },
+    {
+      "id": "peroneal_longus1_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 1",
+      "name_ja": "長腓骨筋腱 1",
+      "position": [
+        95.52,
+        -753.38,
+        -37.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus2_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 2",
+      "name_ja": "長腓骨筋腱 2",
+      "position": [
+        96.52,
+        -775.38,
+        -37.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus3_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 3",
+      "name_ja": "長腓骨筋腱 3",
+      "position": [
+        98.02,
+        -795.38,
+        -37.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus4_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 4",
+      "name_ja": "長腓骨筋腱 4",
+      "position": [
+        98.52,
+        -811.38,
+        -38.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus5_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 5",
+      "name_ja": "長腓骨筋腱 5",
+      "position": [
+        100.52,
+        -825.38,
+        -39.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus6_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 6",
+      "name_ja": "長腓骨筋腱 6",
+      "position": [
+        101.52,
+        -840.38,
+        -36.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus7_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 7",
+      "name_ja": "長腓骨筋腱 7",
+      "position": [
+        101.52,
+        -851.38,
+        -25.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus8_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 8",
+      "name_ja": "長腓骨筋腱 8",
+      "position": [
+        103.52,
+        -858.38,
+        -10.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus9_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 9",
+      "name_ja": "長腓骨筋腱 9",
+      "position": [
+        109.52,
+        -863.38,
+        5.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus10_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 10",
+      "name_ja": "長腓骨筋腱 10",
+      "position": [
+        109.84,
+        -868.14,
+        14.67
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus11_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 11",
+      "name_ja": "長腓骨筋腱 11",
+      "position": [
+        98.52,
+        -866.38,
+        23.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus12_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 12",
+      "name_ja": "長腓骨筋腱 12",
+      "position": [
+        84.52,
+        -861.38,
+        37.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus13_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus longus tendon, point 13",
+      "name_ja": "長腓骨筋腱 13",
+      "position": [
+        83.52,
+        -858.38,
+        51.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out2_L",
+      "bone": "fibula_L",
+      "name_en": "Dislocated peroneus longus tendon, point 2",
+      "name_ja": "脱臼した長腓骨筋腱 2",
+      "position": [
+        99.52,
+        -775.38,
+        -28.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out3_L",
+      "bone": "fibula_L",
+      "name_en": "Dislocated peroneus longus tendon, point 3",
+      "name_ja": "脱臼した長腓骨筋腱 3",
+      "position": [
+        105.52,
+        -795.38,
+        -21.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out4_L",
+      "bone": "fibula_L",
+      "name_en": "Dislocated peroneus longus tendon, point 4",
+      "name_ja": "脱臼した長腓骨筋腱 4",
+      "position": [
+        107.52,
+        -811.38,
+        -18.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out5_L",
+      "bone": "fibula_L",
+      "name_en": "Dislocated peroneus longus tendon, point 5",
+      "name_ja": "脱臼した長腓骨筋腱 5",
+      "position": [
+        108.02,
+        -824.38,
+        -17.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out6_L",
+      "bone": "fibula_L",
+      "name_en": "Dislocated peroneus longus tendon, point 6",
+      "name_ja": "脱臼した長腓骨筋腱 6",
+      "position": [
+        106.52,
+        -838.38,
+        -16.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "peroneal_longus_out7_L",
+      "bone": "fibula_L",
+      "name_en": "Dislocated peroneus longus tendon, point 7",
+      "name_ja": "脱臼した長腓骨筋腱 7",
+      "position": [
+        104.02,
+        -850.38,
+        -14.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.8
+      }
+    },
+    {
+      "id": "spr1_1_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 1, point 1",
+      "name_ja": "上腓骨筋支帯 1 列目の点 1",
+      "position": [
+        99.21,
+        -807.54,
+        -27.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_2_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 1, point 2",
+      "name_ja": "上腓骨筋支帯 1 列目の点 2",
+      "position": [
+        102.52,
+        -808.38,
+        -32.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_3_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 1, point 3",
+      "name_ja": "上腓骨筋支帯 1 列目の点 3",
+      "position": [
+        103.52,
+        -809.88,
+        -38.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_4_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 1, point 4",
+      "name_ja": "上腓骨筋支帯 1 列目の点 4",
+      "position": [
+        100.02,
+        -812.38,
+        -43.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr1_5_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 1, point 5",
+      "name_ja": "上腓骨筋支帯 1 列目の点 5",
+      "position": [
+        77.48,
+        -837.05,
+        -32.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor1_L",
+      "bone": "fibula_L",
+      "name_en": "Retinaculum anchor 1",
+      "name_ja": "支帯のアンカー 1",
+      "position": [
+        98.78,
+        -807.66,
+        -26.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor1_tip_L",
+      "bone": "fibula_L",
+      "name_en": "Retinaculum anchor 1, tip",
+      "name_ja": "支帯のアンカー 1 の先端",
+      "position": [
+        94.74,
+        -806.76,
+        -18.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_1_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 2, point 1",
+      "name_ja": "上腓骨筋支帯 2 列目の点 1",
+      "position": [
+        99.54,
+        -816.44,
+        -27.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_2_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 2, point 2",
+      "name_ja": "上腓骨筋支帯 2 列目の点 2",
+      "position": [
+        102.52,
+        -817.38,
+        -32.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_3_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 2, point 3",
+      "name_ja": "上腓骨筋支帯 2 列目の点 3",
+      "position": [
+        103.52,
+        -818.88,
+        -38.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_4_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 2, point 4",
+      "name_ja": "上腓骨筋支帯 2 列目の点 4",
+      "position": [
+        100.02,
+        -821.38,
+        -43.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr2_5_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 2, point 5",
+      "name_ja": "上腓骨筋支帯 2 列目の点 5",
+      "position": [
+        76.88,
+        -841.93,
+        -35.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor2_L",
+      "bone": "fibula_L",
+      "name_en": "Retinaculum anchor 2",
+      "name_ja": "支帯のアンカー 2",
+      "position": [
+        100.0,
+        -816.34,
+        -27.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor2_tip_L",
+      "bone": "fibula_L",
+      "name_en": "Retinaculum anchor 2, tip",
+      "name_ja": "支帯のアンカー 2 の先端",
+      "position": [
+        95.96,
+        -815.44,
+        -19.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_1_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 3, point 1",
+      "name_ja": "上腓骨筋支帯 3 列目の点 1",
+      "position": [
+        100.73,
+        -825.27,
+        -28.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_2_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 3, point 2",
+      "name_ja": "上腓骨筋支帯 3 列目の点 2",
+      "position": [
+        102.52,
+        -826.38,
+        -32.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_3_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 3, point 3",
+      "name_ja": "上腓骨筋支帯 3 列目の点 3",
+      "position": [
+        103.52,
+        -827.88,
+        -38.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_4_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 3, point 4",
+      "name_ja": "上腓骨筋支帯 3 列目の点 4",
+      "position": [
+        100.02,
+        -830.38,
+        -43.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr3_5_L",
+      "bone": "fibula_L",
+      "name_en": "Superior peroneal retinaculum, row 3, point 5",
+      "name_ja": "上腓骨筋支帯 3 列目の点 5",
+      "position": [
+        77.48,
+        -847.51,
+        -38.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor3_L",
+      "bone": "fibula_L",
+      "name_en": "Retinaculum anchor 3",
+      "name_ja": "支帯のアンカー 3",
+      "position": [
+        101.21,
+        -825.21,
+        -28.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_anchor3_tip_L",
+      "bone": "fibula_L",
+      "name_en": "Retinaculum anchor 3, tip",
+      "name_ja": "支帯のアンカー 3 の先端",
+      "position": [
+        97.17,
+        -824.31,
+        -20.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_1_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 1",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 1",
+      "position": [
+        102.38,
+        -808.4,
+        -9.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_2_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 2",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 2",
+      "position": [
+        111.02,
+        -807.38,
+        -16.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_3_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 3",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 3",
+      "position": [
+        110.52,
+        -808.38,
+        -24.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_4_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 4",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 4",
+      "position": [
+        105.02,
+        -811.38,
+        -38.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out1_5_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 1, point 5",
+      "name_ja": "はがれた上腓骨筋支帯 1 列目の点 5",
+      "position": [
+        77.48,
+        -837.05,
+        -32.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_1_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 1",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 1",
+      "position": [
+        103.57,
+        -816.24,
+        -9.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_2_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 2",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 2",
+      "position": [
+        111.02,
+        -816.38,
+        -16.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_3_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 3",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 3",
+      "position": [
+        110.52,
+        -817.38,
+        -24.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_4_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 4",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 4",
+      "position": [
+        105.02,
+        -820.38,
+        -38.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out2_5_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 2, point 5",
+      "name_ja": "はがれた上腓骨筋支帯 2 列目の点 5",
+      "position": [
+        76.88,
+        -841.93,
+        -35.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_1_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 1",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 1",
+      "position": [
+        102.54,
+        -823.89,
+        -10.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_2_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 2",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 2",
+      "position": [
+        111.02,
+        -825.38,
+        -16.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_3_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 3",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 3",
+      "position": [
+        110.52,
+        -826.38,
+        -24.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_4_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 4",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 4",
+      "position": [
+        105.02,
+        -829.38,
+        -38.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_out3_5_L",
+      "bone": "fibula_L",
+      "name_en": "Stripped superior peroneal retinaculum, row 3, point 5",
+      "name_ja": "はがれた上腓骨筋支帯 3 列目の点 5",
+      "position": [
+        77.48,
+        -847.51,
+        -38.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_1_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 1",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 1",
+      "position": [
+        107.52,
+        -803.38,
+        -66.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_2_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 2",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 2",
+      "position": [
+        105.52,
+        -805.38,
+        -60.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_3_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 3",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 3",
+      "position": [
+        102.52,
+        -808.38,
+        -54.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_4_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 4",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 4",
+      "position": [
+        97.52,
+        -813.38,
+        -49.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open1_5_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 1, point 5",
+      "name_ja": "開いた上腓骨筋支帯 1 列目の点 5",
+      "position": [
+        77.48,
+        -837.05,
+        -32.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_1_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 1",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 1",
+      "position": [
+        107.52,
+        -812.38,
+        -66.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_2_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 2",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 2",
+      "position": [
+        105.52,
+        -814.38,
+        -60.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_3_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 3",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 3",
+      "position": [
+        102.52,
+        -817.38,
+        -54.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_4_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 4",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 4",
+      "position": [
+        97.52,
+        -822.38,
+        -49.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open2_5_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 2, point 5",
+      "name_ja": "開いた上腓骨筋支帯 2 列目の点 5",
+      "position": [
+        76.88,
+        -841.93,
+        -35.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_1_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 1",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 1",
+      "position": [
+        107.52,
+        -821.38,
+        -66.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_2_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 2",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 2",
+      "position": [
+        105.52,
+        -823.38,
+        -60.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_3_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 3",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 3",
+      "position": [
+        102.52,
+        -826.38,
+        -54.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_4_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 4",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 4",
+      "position": [
+        97.52,
+        -831.38,
+        -49.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "spr_open3_5_L",
+      "bone": "fibula_L",
+      "name_en": "Opened superior peroneal retinaculum, row 3, point 5",
+      "name_ja": "開いた上腓骨筋支帯 3 列目の点 5",
+      "position": [
+        77.48,
+        -847.51,
+        -38.47
+      ],
+      "method": "auto"
     },
     {
       "id": "femoral_metaphyseal_screw1_L",

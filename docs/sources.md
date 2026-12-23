@@ -319,6 +319,11 @@
 | Scheuermann 病の年齢 | 12〜16 歳 | 一致 (全文) | [PMC12194637](https://pmc.ncbi.nlm.nih.gov/articles/PMC12194637) |
 | 分離症の癒合 (長期) | 平均 9 年の CT で 22% | 一致 (全文。39 人中 9 人、平均 9.1 年) | [PMC11411009](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411009) |
 | すべりの程度 (Meyerding) | III 度 50〜75%、IV 度 75〜100%。III 度以上が高度すべり | 一致 (全文) | [PMC10276366](https://pmc.ncbi.nlm.nih.gov/articles/PMC10276366) |
+| 腓骨筋腱脱臼の頻度 | 足関節の外傷の 0.3〜0.5% | 一致 (全文) | [PMC4823328](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823328)、[PMC11558277](https://pmc.ncbi.nlm.nih.gov/articles/PMC11558277) |
+| 腓骨筋腱脱臼の型と画像 | 支帯が骨膜ごとはがれる型が 51%。X 線で分かるのは裂離骨折の型だけ | 一致 (全文。裂離骨折の型は 13%) | [PMC11558277](https://pmc.ncbi.nlm.nih.gov/articles/PMC11558277) |
+| 外果のうしろの溝の形 (MRI) | 凹 28%、平ら 43%、凸 18% | 一致 (全文。残り 11% は不整) | [PMC11558277](https://pmc.ncbi.nlm.nih.gov/articles/PMC11558277) |
+| 腓骨筋腱脱臼の保存療法 | 50〜76% でうまくいかない | 一致 (全文。別の文献では 44〜74% が手術になる) | [PMC4823328](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823328)、[PMC9984787](https://pmc.ncbi.nlm.nih.gov/articles/PMC9984787) |
+| 上腓骨筋支帯の修復の成績 | 再脱臼 1.5% 未満 (長期)。溝を深くする手術を加えた方が復帰が多い | 一致 (全文。p = 0.022)。支帯の修復だけで十分とする報告もある | [PMC4823328](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823328)、[PMC8702941](https://pmc.ncbi.nlm.nih.gov/articles/PMC8702941) |
 
 ## 作者が確認した推定値
 

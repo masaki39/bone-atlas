@@ -613,6 +613,9 @@ export class Implants {
       case "tibialisPosterior":
       case "flexorDigitorum":
       case "palmarCord":
+      case "peronealTendons":
+      case "retinaculumAnchors":
+      case "retinaculumSutures":
       case "heelSlideScrew":
       case "humeralShaftPlate":
       case "varusOsteotomyPlate":
@@ -980,6 +983,11 @@ export class Implants {
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "peronealTendons":
+        return this.addPeronealTendons(ctx, spec.side, spec.torn ? "out" : spec.released ? "open" : "whole");
+      case "retinaculumAnchors":
+      case "retinaculumSutures":
+        return this.addRetinaculumRepair(ctx, spec.side, spec.kind === "retinaculumSutures");
       case "palmarCord":
         return this.addPalmarCord(ctx, spec.side, spec.released ? "released" : spec.swollen ? "cord" : "band");
       case "tibialisPosterior":
@@ -2163,6 +2171,53 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 上腓骨筋支帯の 3 本の線 (前の縁から踵骨へ) */
+  private sprRows(ctx: SceneContext, side: Side, key: string): THREE.CatmullRomCurve3[] {
+    return [1, 2, 3].map((r) => new THREE.CatmullRomCurve3([1, 2, 3, 4, 5].map((i) => v3(ctx.local(`${key}${r}_${i}_${side}`))), false, "centripetal"));
+  }
+
+  /** 腓骨筋腱と上腓骨筋支帯。out: 支帯が骨膜ごと前へはがれ、長腓骨筋腱が外果の外側へ乗り上げる、open: 腱を溝へ戻し、支帯をめくった状態 */
+  private addPeronealTendons(ctx: SceneContext, side: Side, state: "whole" | "out" | "open"): void {
+    if (!ctx.atlas.landmarks.has(`peroneal_longus1_${side}`)) return;
+    const point = (id: string): BellyPoint => {
+      const { w, h } = ctx.atlas.landmark(id).meta as { w: number; h: number };
+      return { p: v3(ctx.local(id)), w, h };
+    };
+    const line = (key: string, n: number) => Array.from({ length: n }, (_, i) => {
+      const moved = `${key}_out${i + 1}_${side}`;
+      return point(state === "out" && ctx.atlas.landmarks.has(moved) ? moved : `${key}${i + 1}_${side}`);
+    });
+    const g = new THREE.Group();
+    g.name = `peroneal-tendons-${side}`;
+    for (const q of [line("peroneal_brevis", 10), line("peroneal_longus", 13)]) g.add(new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 1]), this.materials.tendon));
+    const rows = this.sprRows(ctx, side, state === "whole" ? "spr" : `spr_${state}`).map((c) => c.getPoints(24));
+    const grid = Array.from({ length: 13 }, (_, j) => rows[0].map((_, i) => new THREE.CatmullRomCurve3(rows.map((r) => r[i])).getPoint(j / 12)));
+    g.add(new THREE.Mesh(sheet(grid, 0, 0.7, new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize(), true), this.materials.pulley));
+    this.attach(ctx, `fibula_${side}`, ctx.local(`peroneal_longus4_${side}`), g);
+  }
+
+  /** 外果のうしろの縁のアンカー (suture でなければ)。suture なら、支帯の縁を押さえる糸 */
+  private addRetinaculumRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    if (!ctx.atlas.landmarks.has(`spr_anchor1_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `retinaculum-${suture ? "sutures" : "anchors"}-${side}`;
+    const rows = this.sprRows(ctx, side, "spr");
+    const out = new THREE.Vector3(side === "L" ? 0.8 : -0.8, 0, -0.6);
+    [1, 2, 3].forEach((r) => {
+      const [p, tip] = ["", "_tip"].map((x) => v3(ctx.local(`spr_anchor${r}${x}_${side}`)));
+      g.userData.axis = p.clone().sub(tip).normalize();
+      if (!suture) return void g.add(cylinderBetween(p, tip, 1.1, this.materials.ti));
+      const c = rows[r - 1];
+      const on = (t: number, y: number) => c.getPoint(t).addScaledVector(out, 1.2).add(new THREE.Vector3(0, y, 0));
+      const loop = [on(0, 0), on(0.05, 1.6), on(0.14, 1.8), on(0.19, 0), on(0.14, -1.8), on(0.05, -1.6), on(0, 0)];
+      g.add(new THREE.Mesh(buildTube(loop, loop.map(() => 0.32), 8, 8), this.materials.polyethylene));
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.8, 14, 10), this.materials.polyethylene);
+      knot.position.copy(loop[0]);
+      g.add(knot);
+    });
+    this.attach(ctx, `fibula_${side}`, ctx.local(`spr_anchor1_${side}`), g);
   }
 
   /** 薬指へ向かう手掌腱膜の束。band: 薄い帯、cord: 太く縮んだ索 (指が曲がると、点の間をまっすぐ張る)、released: 手首側の端だけ */
