@@ -66,6 +66,7 @@ import acl  # noqa: E402
 import radial_head  # noqa: E402
 import salter  # noqa: E402
 import labrum  # noqa: E402
+import acromioclavicular  # noqa: E402
 import elbow_osteoarthritis  # noqa: E402
 import metacarpal_shaft  # noqa: E402
 import pilon  # noqa: E402
@@ -417,6 +418,7 @@ def main() -> None:
         supracondylar.add_supracondylar(lm, meshes[f"humerus_{s}"], s)
         cubitus_varus.add_cubitus_varus(lm, meshes[f"humerus_{s}"], s)
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
+        acromioclavicular.add_acromioclavicular(lm, meshes[f"clavicle_{s}"], meshes[f"scapula_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
         labrum.add_labrum(lm, meshes[f"scapula_{s}"], s)
         cuff.add_cuff(lm, meshes[f"scapula_{s}"], meshes[f"humerus_{s}"], s)

@@ -1,6 +1,6 @@
-import { acromioclavicularDislocation, clavicleShaftFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis } from "../fracture";
+import { acromioclavicularDislocation, clavicleShaftFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
-import type { SceneSpec } from "../scene";
+import type { ImplantSpec, SceneSpec } from "../scene";
 
 /** 肩・上腕 (左)。 */
 
@@ -33,6 +33,12 @@ const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { r
 /** Rockwood V 型: 烏口鎖骨間が反対側より 100〜300% 広い */
 const acDislocated: SceneSpec = { fractures: acromioclavicularDislocation("L", { drop: 13, medial: 2, elevation: 1 }), soft: none, overlays: ["coracoclavicularL"] };
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
+
+/** 肩鎖関節症 (左)。関節を前から大きく写す */
+const AC_WORN: ImplantSpec[] = [{ kind: "wornJoint", side: "L", at: "acClavicle" }];
+const AC_SPURS: ImplantSpec[] = (["clavicle", "acromion"] as const).map((at) => ({ kind: "acSpur", side: "L", at }));
+const acArthritis: SceneSpec = { soft: none, implants: [...AC_WORN, ...AC_SPURS] };
+const AC_JOINT_FOCUS = ["ac_joint_L", "acromion_inferior_L", "cc_clavicle_top_L", "cc_coracoid_top_L", "greater_tuberosity_L"];
 
 /** 側面から見ると重なる反対側の肩 */
 const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
@@ -656,6 +662,91 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The degree of dislocation, such as how far the shoulder drops", "The position of the tunnel (25 mm from the outer end of the clavicle, straight down), the 10 mm buttons and the thickness of the tape are chosen to fit this model", "The ligaments and direct repair of the joint are not drawn"],
+    },
+  },
+  {
+    id: "ac-joint-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "肩鎖関節症 (左)",
+    name_en: "Acromioclavicular osteoarthritis (left)",
+    summary: "鎖骨の外側端と肩峰の間の小さな関節がすり減り (赤)、下へ向かって骨棘 (だいだい色) が伸びる。左肩を前から見た図。",
+    points: [
+      "年齢とともに増え、画像での変化は珍しくない。症状のない人でも MRI で 48〜82% にみられるので、画像だけでは診断しない",
+      "肩の上を指さす痛みで、腕を胸の前で反対側へ回すと強くなる。関節を押すと痛い",
+      "関節に局所麻酔薬を注射して痛みが消えるかどうかで、痛みの出どころを確かめる",
+      "下へ伸びた骨棘が、下を通る滑液包や腱板を刺激することがある",
+      "重い物を持ち上げる運動では、鎖骨の外側端が溶ける病気 (骨融解) が若い人にも起こり、似た痛みを出す",
+      "まず安静・薬・注射・運動療法を行う。手術の前に 6 か月は続けるのがよいとされる",
+    ],
+    groups: GROUPS,
+    focus: AC_JOINT_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: acArthritis,
+    beforeLabel: "正常",
+    afterLabel: "肩鎖関節症",
+    assumptions: ["傷んだ範囲と、骨棘の場所・大きさ・形", "関節の隙間の狭まり、関節円板、靱帯は描いていない"],
+    en: {
+      name: "Acromioclavicular osteoarthritis (left)",
+      summary: "The small joint between the outer end of the clavicle and the acromion wears out (red), and osteophytes (orange) grow downward. The left shoulder is seen from the front.",
+      points: [
+        "It becomes more common with age, and changes on imaging are frequent. MRI shows them in 48–82% of people without symptoms, so imaging alone does not make the diagnosis",
+        "Pain is felt on top of the shoulder and gets worse when the arm is brought across the chest. The joint is tender to touch",
+        "Relief after a local anesthetic injection into the joint confirms the source of the pain",
+        "Osteophytes growing downward can irritate the bursa and rotator cuff beneath",
+        "Weightlifting can cause a related condition in younger people, osteolysis of the outer end of the clavicle, with similar pain",
+        "Rest, medication, injections and exercise come first. At least 6 months is advised before surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Osteoarthritis",
+      assumptions: ["The worn area and the position, size and shape of the osteophytes", "Narrowing of the joint space, the articular disc and the ligaments are not drawn"],
+    },
+  },
+  {
+    id: "distal-clavicle-excision",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "shoulder",
+    name_ja: "鎖骨外側端切除術 (左)",
+    name_en: "Distal clavicle excision (left)",
+    summary: "傷んだ鎖骨の外側端を 8 mm ほど取り、骨どうしが当たらないようにする。下へ伸びた骨棘も削る。左肩を前から見た図。",
+    points: [
+      "保存治療で治まらない肩鎖関節の痛みが対象。関節鏡でも、小さく切開しても行える",
+      "取る量は 8〜10 mm がよく使われるが、決まった値はなく、4〜7 mm でよいとする報告もある",
+      "取り残しがあると痛みが残る。前後と上下で均等に取れているかを確かめる",
+      "取りすぎたり、上と後ろの靱帯や烏口鎖骨靱帯を傷つけたりすると、鎖骨がぐらつく",
+      "59 人の報告では、肩の痛みと働きの点数 (SPADI。低いほどよい) が 62.7 から 2 年後に 6.1 になった",
+    ],
+    groups: GROUPS,
+    focus: AC_JOINT_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: acArthritis,
+    after: { soft: none, fractures: [distalClavicleExcision("L")], showResected: false },
+    steps: () => [{ soft: none, implants: AC_WORN }, { soft: none, fractures: [distalClavicleExcision("L")] }],
+    stepLabels: ["肩峰と鎖骨の下へ伸びた骨棘を削る", "鎖骨の外側端を 8 mm 切る (ピンク)", "切った骨を取り出し、隙間が均等なことを確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "切る量 (8 mm) と向き", "傷んだ範囲と、骨棘の場所・大きさ・形", "靱帯と関節包は描いていない"],
+    en: {
+      name: "Distal clavicle excision (left)",
+      summary: "About 8 mm of the worn outer end of the clavicle is removed so that the bones no longer touch. Osteophytes growing downward are shaved off too. The left shoulder is seen from the front.",
+      points: [
+        "For acromioclavicular pain that persists despite nonoperative care. It can be done through an arthroscope or a small incision",
+        "Removing 8–10 mm is common, but there is no agreed amount and some report that 4–7 mm is enough",
+        "Bone left behind can keep hurting, so the surgeon checks that the gap is even from front to back and top to bottom",
+        "Taking too much, or damaging the superior and posterior ligaments or the coracoclavicular ligaments, makes the clavicle unstable",
+        "In a series of 59 patients, a shoulder pain and disability score (SPADI, lower is better) fell from 62.7 to 6.1 at two years",
+      ],
+      steps: ["Shave the osteophytes growing under the acromion and clavicle", "Cut 8 mm from the outer end of the clavicle (pink)", "Take the piece out and check that the gap is even"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After excision",
+      assumptions: [STEP_ASSUMPTION_EN, "The amount (8 mm) and direction of the cut", "The worn area and the position, size and shape of the osteophytes", "The ligaments and joint capsule are not drawn"],
     },
   },
   {

@@ -26891,6 +26891,52 @@
       "method": "auto"
     },
     {
+      "id": "ac_joint_R",
+      "bone": "clavicle_R",
+      "name_en": "Acromioclavicular joint",
+      "name_ja": "肩鎖関節",
+      "position": [
+        -143.27,
+        534.39,
+        -13.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ac_spur_clavicle_R",
+      "bone": "clavicle_R",
+      "name_en": "Osteophyte under the distal clavicle",
+      "name_ja": "鎖骨の外側端の下の骨棘",
+      "position": [
+        -139.1,
+        531.53,
+        -16.44
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": -0.88,
+        "nz": 0.48
+      }
+    },
+    {
+      "id": "ac_spur_acromion_R",
+      "bone": "scapula_R",
+      "name_en": "Osteophyte under the acromion",
+      "name_ja": "肩峰の下の骨棘",
+      "position": [
+        -148.5,
+        528.95,
+        -14.67
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.3,
+        "ny": -0.93,
+        "nz": 0.22
+      }
+    },
+    {
       "id": "glenoid_center_R",
       "bone": "scapula_R",
       "name_en": "Center of glenoid",
@@ -54499,6 +54545,52 @@
         -9.81
       ],
       "method": "auto"
+    },
+    {
+      "id": "ac_joint_L",
+      "bone": "clavicle_L",
+      "name_en": "Acromioclavicular joint",
+      "name_ja": "肩鎖関節",
+      "position": [
+        142.03,
+        533.78,
+        -15.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ac_spur_clavicle_L",
+      "bone": "clavicle_L",
+      "name_en": "Osteophyte under the distal clavicle",
+      "name_ja": "鎖骨の外側端の下の骨棘",
+      "position": [
+        137.29,
+        531.04,
+        -17.09
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.12,
+        "ny": -0.93,
+        "nz": 0.35
+      }
+    },
+    {
+      "id": "ac_spur_acromion_L",
+      "bone": "scapula_L",
+      "name_en": "Osteophyte under the acromion",
+      "name_ja": "肩峰の下の骨棘",
+      "position": [
+        147.97,
+        528.72,
+        -16.07
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.3,
+        "ny": -0.93,
+        "nz": 0.22
+      }
     },
     {
       "id": "glenoid_center_L",
