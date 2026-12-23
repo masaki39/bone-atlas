@@ -501,6 +501,12 @@
 | 骨盤骨折の出血の由来と死亡率 | 静脈が最大 80%、死亡率 30〜60% | 一致 (全文。引用) | [PMC7793992](https://pmc.ncbi.nlm.nih.gov/articles/PMC7793992) |
 | 創外固定・帯の容積を減らす効果 | 約 10% | 一致 (全文。引用) | [PMC7793992](https://pmc.ncbi.nlm.nih.gov/articles/PMC7793992) |
 | 骨盤の帯を使う時間の上限 | 48 時間 | 一致 (全文) | [PMC13541790](https://pmc.ncbi.nlm.nih.gov/articles/PMC13541790) |
+| 凍結肩の頻度と年齢 | 2〜5% (2〜10% とする文献もある)、40〜60 歳の女性 | 一致 (全文) | [PMC10670865](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670865)、[PMC7787893](https://pmc.ncbi.nlm.nih.gov/articles/PMC7787893)、[PMC11333403](https://pmc.ncbi.nlm.nih.gov/articles/PMC11333403) |
+| 糖尿病の人の凍結肩 | 1 型 10.3%、2 型 22.4% | 一致 (全文。引用) | [PMC10670865](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670865) |
+| 凍結肩の最初の痛みの時期 | 3 か月 | 一致 (全文) | [PMC10670865](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670865)、[PMC7787893](https://pmc.ncbi.nlm.nih.gov/articles/PMC7787893) |
+| 下の関節包を切る範囲 | 関節窩の縁から 10 mm 以内 | 一致 (検索結果の要約) | [PMC8084753](https://pmc.ncbi.nlm.nih.gov/articles/PMC8084753) |
+| 関節包を一周切った成績 | ASES 約 29.5 → 約 91 (24 か月) | 一致 (検索結果の要約) | [PMC11733610](https://pmc.ncbi.nlm.nih.gov/articles/PMC11733610) |
+| 切る範囲と成績 | 広く切るほど良いとは言えない | 一致 (検索結果の要約) | [PMC12698360](https://pmc.ncbi.nlm.nih.gov/articles/PMC12698360) |
 
 ## 作者が確認した推定値
 

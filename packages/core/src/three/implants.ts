@@ -465,6 +465,8 @@ export class Implants {
     graft: MATERIALS.graft(),
     spur: new THREE.MeshStandardMaterial({ color: 0xe39a45, roughness: 0.75 }),
     inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
+    capsule: new THREE.MeshStandardMaterial({ color: 0xd8a184, roughness: 0.6, side: THREE.DoubleSide }),
+    frozenCapsule: new THREE.MeshStandardMaterial({ color: 0xcf5a45, roughness: 0.65, side: THREE.DoubleSide }),
     paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
@@ -615,6 +617,7 @@ export class Implants {
       case "radialHeadScrew":
       case "radialHeadProsthesis":
       case "coreDecompression":
+      case "shoulderCapsule":
       case "labrum":
       case "labrumAnchors":
       case "labrumSutures":
@@ -1050,6 +1053,8 @@ export class Implants {
         return this.addRadialHead(ctx, spec.side);
       case "coreDecompression":
         return this.addCoreDecompression(ctx, spec.side);
+      case "shoulderCapsule":
+        return this.addShoulderCapsule(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "labrum":
         return this.addLabrum(ctx, spec.side, !!spec.torn, !!spec.superior);
       case "labrumAnchors":
@@ -2162,6 +2167,52 @@ export class Implants {
     const root3 = new THREE.Mesh(bellyTube(tendon, across, [2, 2], 1, 40), this.materials.tendon);
     root3.name = `biceps-root-${side}`;
     this.attach(ctx, `scapula_${side}`, f.at(0, 0, 0).toArray(), root3);
+  }
+
+  /**
+   * 肩の関節包。関節窩の縁から上腕骨の解剖頸まで、骨頭を包む袋 (厚みとゆるみは推定)。
+   * 正常は下がたるんで腋窩陥凹を作る。swollen: 厚く縮み、たるみが無い凍結肩。released: 関節窩の縁のすぐ外で一周切り離した状態。
+   */
+  private addShoulderCapsule(ctx: SceneContext, side: Side, frozen: boolean, released: boolean): void {
+    const f = this.labrumFrame(ctx, side);
+    const need = [`humeral_head_center_${side}`, `humeral_head_apex_${side}`];
+    if (!f || !need.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const [c, apex] = need.map((id) => v3(ctx.local(id)));
+    const radius = apex.distanceTo(c);
+    const axis = apex.clone().sub(c).normalize();
+    const up = new THREE.Vector3(0, 1, 0).addScaledVector(axis, -axis.y).normalize();
+    const front = new THREE.Vector3().crossVectors(up, axis).multiplyScalar(side === "L" ? 1 : -1);
+    const [turns, steps, thick] = [96, 20, frozen ? 3 : 1.4];
+    /** 角度 deg (上から前へ) の、関節窩 (t = 0) から解剖頸 (t = 1) までの点。d: 袋の内側の面からの距離 */
+    const at = (deg: number, t: number, d: number): THREE.Vector3 => {
+      const r = (deg * Math.PI) / 180;
+      const low = Math.max(0, -Math.cos(r)); // 下で 1
+      const from = f.at(deg, 2.2, 0.4).sub(c);
+      const neck = -0.12 - 0.26 * low;
+      const to = axis.clone().multiplyScalar(neck).addScaledVector(up, Math.cos(r) * Math.sqrt(1 - neck * neck)).addScaledVector(front, Math.sin(r) * Math.sqrt(1 - neck * neck)).multiplyScalar(radius + 0.6 + 2.2 * Math.max(0, Math.cos(r)));
+      const [a, b] = [from.clone().normalize(), to.clone().normalize()];
+      const angle = a.angleTo(b);
+      const dir = angle < 1e-3 ? a : a.clone().multiplyScalar(Math.sin((1 - t) * angle)).addScaledVector(b, Math.sin(t * angle)).normalize();
+      const arch = Math.sin(Math.PI * t);
+      const slack = frozen ? 0 : 14 * low ** 1.2 * arch ** 0.45 + 1.2 * arch;
+      const reach = Math.max(from.length() + (to.length() - from.length()) * t, radius + 0.8 * Math.min(1, arch * 3));
+      return c.clone().addScaledVector(dir, reach + slack + d);
+    };
+    const g = new THREE.Group();
+    g.name = `shoulder-capsule-${side}`;
+    const shell = (t0: number, t1: number) => {
+      const ring = (t: number, d: number) => Array.from({ length: turns }, (_, i) => at((i * 360) / turns, t, d));
+      const n = Math.max(2, Math.round(steps * (t1 - t0)));
+      const ts = Array.from({ length: n + 1 }, (_, i) => t0 + ((t1 - t0) * i) / n);
+      const taper = (t: number) => thick * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, t))) ** 0.5);
+      const rings = [...ts.map((t) => ring(t, taper(t))), ...ts.reverse().map((t) => ring(t, 0))];
+      g.add(new THREE.Mesh(loft([...rings, rings[0]]), frozen ? this.materials.frozenCapsule : this.materials.capsule));
+    };
+    if (released) {
+      shell(0, 0.1);
+      shell(0.3, 1);
+    } else shell(0, 1);
+    this.attach(ctx, `scapula_${side}`, f.at(180, 0, 0).toArray(), g);
   }
 
   /** 縁に打つアンカー (直径 3 mm ほど) か、そこから関節唇を回す糸。結び目は関節の外側に置く */

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `frozen-shoulder` and `shoulder-capsular-release`: a thick, shrunken shoulder capsule without its axillary fold, and a 360° release along the glenoid rim (`shoulderCapsule`).
 - `open-book-pelvic-injury` and `pelvic-external-fixation`: an APC II pelvic ring injury and supra-acetabular external fixation (`openBookInjury()`, `pelvicFixatorPin`, `pelvicFixatorBars`, measure `PSD`).
 - `knee-osteonecrosis` and `knee-osteochondral-autograft`: collapse of the medial femoral condyle, and osteochondral plugs moved from the trochlea to a cartilage defect (`kneeOsteonecrosis()`, `kneeOsteochondralAutograft()`).
 - `ac-joint-osteoarthritis` and `distal-clavicle-excision`: a worn acromioclavicular joint with osteophytes, and removal of the outer 8 mm of the clavicle (`acSpur`, `distalClavicleExcision()`).

@@ -40,6 +40,10 @@ const AC_SPURS: ImplantSpec[] = (["clavicle", "acromion"] as const).map((at) => 
 const acArthritis: SceneSpec = { soft: none, implants: [...AC_WORN, ...AC_SPURS] };
 const AC_JOINT_FOCUS = ["ac_joint_L", "acromion_inferior_L", "cc_clavicle_top_L", "cc_coracoid_top_L", "greater_tuberosity_L"];
 
+/** 肩の関節包 (左) */
+const capsule = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: -20, jointLigaments: [{ kind: "shoulderCapsule", side: "L", ...state }] });
+const CAPSULE_FOCUS = ["acromion_inferior_L", "greater_tuberosity_L", "glenoid_inferior_L", "humeral_plate4_L", "cc_coracoid_top_L"];
+
 /** 側面から見ると重なる反対側の肩 */
 const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
 /** 関節窩を正面に見る (側面像で、体を回して関節窩を手前に向ける) */
@@ -747,6 +751,90 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After excision",
       assumptions: [STEP_ASSUMPTION_EN, "The amount (8 mm) and direction of the cut", "The worn area and the position, size and shape of the osteophytes", "The ligaments and joint capsule are not drawn"],
+    },
+  },
+  {
+    id: "frozen-shoulder",
+    category: "disease",
+    topic: "ossification",
+    region: "shoulder",
+    name_ja: "凍結肩 (左、癒着性関節包炎)",
+    name_en: "Frozen shoulder (left, adhesive capsulitis)",
+    summary: "肩の関節を包む袋 (関節包) が、炎症のあとに厚く硬くなって縮む (赤)。正常で下にたるんでいる部分 (腋窩陥凹) がなくなり、腕が上がらず、ひねれなくなる。左肩を前から見た図。",
+    points: [
+      "人口の 2〜5% に起こり、40〜60 歳の女性に多い。糖尿病の人に起こりやすい (1 型で約 10%、2 型で約 22%)",
+      "自分で動かしても、人に動かしてもらっても、同じように動かない。とくに腕を外へひねる動き (外旋) が悪くなる。腱板断裂では、人が動かせば上がることが多い",
+      "はじめの 3 か月ほどは夜の痛みが強い。続いて硬くなり、その後ゆっくりほぐれる",
+      "厚くなるのは、前上方の腱板疎部と烏口上腕靱帯、下の腋窩陥凹。MRI や超音波で見える",
+      "骨の X 線は正常なことが多い。関節症や石灰沈着と見分けるために撮る",
+      "関節内へのステロイド注射、運動療法、水を入れて袋を広げる方法 (ハイドロダイラテーション) で治療する",
+    ],
+    groups: GROUPS,
+    focus: CAPSULE_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: capsule(),
+    after: capsule({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "凍結肩",
+    assumptions: ["関節包の形・厚み (正常 1.4 mm、凍結肩 3 mm) と、下のたるみの大きさ。見分けやすいように厚くしている", "靱帯・腱板・上腕二頭筋長頭腱と、関節包の自然な孔は描いていない"],
+    en: {
+      name: "Frozen shoulder (left, adhesive capsulitis)",
+      summary: "The sac around the shoulder joint (capsule) becomes thick and stiff after inflammation and shrinks (red). The fold that normally hangs below (axillary recess) disappears, and the arm can no longer be raised or rotated. The left shoulder is seen from the front.",
+      points: [
+        "It affects 2–5% of people, most often women aged 40–60, and is more common with diabetes (about 10% in type 1 and 22% in type 2)",
+        "Movement is lost to the same degree whether the patient or the examiner moves the arm, external rotation above all. In a rotator cuff tear the examiner can often still raise the arm",
+        "Night pain dominates for the first three months or so. Stiffness follows, and then the shoulder slowly loosens",
+        "The parts that thicken are the rotator interval and coracohumeral ligament at the front and top, and the axillary recess below. MRI and ultrasound show them",
+        "Radiographs are often normal. They are taken to exclude arthritis and calcific deposits",
+        "Treatment includes steroid injection into the joint, exercise, and stretching the capsule with fluid (hydrodilatation)",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Frozen shoulder",
+      assumptions: ["The shape and thickness of the capsule (1.4 mm normal, 3 mm frozen) and the size of the fold below. It is drawn thick to make the change easy to see", "Ligaments, rotator cuff, long head of biceps and the natural openings of the capsule are not drawn"],
+    },
+  },
+  {
+    id: "shoulder-capsular-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "鏡視下関節包切離術 (左、凍結肩)",
+    name_en: "Arthroscopic capsular release (left, frozen shoulder)",
+    summary: "関節鏡で、厚く縮んだ関節包を関節窩の縁に沿って一周切り離し、肩が動くようにする。左肩を前から見た図。",
+    points: [
+      "注射や運動療法を続けても硬さが残る人に行う",
+      "まず前上方の腱板疎部と烏口上腕靱帯を、続いて前・下・後ろの関節包を切る",
+      "下では腋窩神経がすぐ近くを通る。関節窩の縁から 10 mm 以内で切ると避けやすい",
+      "どこまで切るかは意見が分かれる。一周切る方法のほか、下と後ろを残す方法もあり、広く切るほど良いとは示されていない",
+      "一周切った報告では、肩の点数 (ASES。100 点満点で高いほどよい) が約 30 から 2 年後に約 91 になった",
+      "手術のあとは、また硬くならないように、早くから動かす",
+    ],
+    groups: GROUPS,
+    focus: CAPSULE_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: capsule({ swollen: true }),
+    after: capsule({ swollen: true, released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "切離後",
+    assumptions: ["関節包の形・厚みと、切る位置・切れ目の幅", "一周切る方法を描いた。関節鏡の入口、靱帯、腋窩神経は描いていない"],
+    en: {
+      name: "Arthroscopic capsular release (left, frozen shoulder)",
+      summary: "Through an arthroscope the thick, shrunken capsule is cut all the way around along the glenoid rim so that the shoulder can move. The left shoulder is seen from the front.",
+      points: [
+        "For stiffness that persists despite injections and exercise",
+        "The rotator interval and coracohumeral ligament at the front and top are released first, then the anterior, inferior and posterior capsule",
+        "The axillary nerve runs close below. Staying within 10 mm of the glenoid rim helps to avoid it",
+        "How much to release is debated. Besides the full 360° release, the inferior and posterior capsule can be left, and a wider release has not been shown to be better",
+        "In a series of 360° releases, the ASES shoulder score (0–100, higher is better) rose from about 30 to about 91 at two years",
+        "The shoulder is moved early after surgery so that it does not stiffen again",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Released",
+      assumptions: ["The shape and thickness of the capsule, and the position and width of the cut", "A full 360° release is shown. The arthroscope portals, ligaments and axillary nerve are not drawn"],
     },
   },
   {
