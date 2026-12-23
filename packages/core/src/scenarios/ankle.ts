@@ -1,4 +1,4 @@
-import { freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -82,6 +82,9 @@ const subtalar = (medial: number, traction = 0): SceneSpec => ({ ...OUT_BASE, fr
 const OUT_FOCUS = ["lateral_malleolus_L", "medial_malleolus_L", "calcaneal_tuberosity_L", "metatarsal1_head_L", "tmt5_wire_entry_L"];
 
 /** 変形性足関節症 (左)。前から見る */
+/** 足関節の前方インピンジメント (左)。足首を反らした所を外側から見る。deg: 背屈の角度 */
+const impinged = (deg: number, ...at: ("tibia" | "talus")[]): SceneSpec => ({ soft: none, fractures: ankleDorsiflexion("L", deg), implants: at.map((x) => ({ kind: "ankleSpur", side: "L", at: x })) });
+const IMPINGE_FOCUS = ["ankle_center_L", "pilon_anterolateral3_L", "talar_medial_screw_entry_L", "calcaneal_facet_L", "navicular_screw1_entry_L"];
 const ARTHRITIS_FOCUS = ["pilon_anterolateral5_L", "lateral_malleolus_L", "medial_malleolus_L", "talar_medial_screw_entry_L"];
 const arthritis: SceneSpec = {
   soft: none,
@@ -786,6 +789,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the osteotomy, the angle of correction (10°), the amount of bone removed and the direction of the toe", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "anterior-ankle-impingement",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "足関節の前方インピンジメント (左)",
+    name_en: "Anterior ankle impingement (left)",
+    summary: "脛骨の前の縁と距骨の頸部に骨棘 (橙) ができ、足首を反らすとぶつかる。左の足首を反らした所を、外側から見た図。",
+    points: [
+      "サッカー選手に多く、「フットボーラーズ・アンクル」とも呼ばれる。バレエでも起こる",
+      "ボールが当たる衝撃や、反らす動作・捻挫のくり返しが原因と考えられている。関節包に引かれてできるという説には反論がある",
+      "骨棘のほか、間にはさまって厚くなった軟部組織も痛みのもとになる",
+      "足首の前が痛み、深くしゃがむ・坂を上るなどの反らす動作がしにくい",
+      "脛骨の骨棘がこすって距骨の軟骨に溝ができることがある。手術を受けた選手 34 人の報告では 77%",
+    ],
+    groups: GROUPS,
+    focus: IMPINGE_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: impinged(9),
+    after: impinged(9, "tibia", "talus"),
+    beforeLabel: "正常",
+    afterLabel: "前方インピンジメント",
+    assumptions: ["骨棘の大きさ (幅 14〜17 mm、高さ 5 mm ほど) と位置", "足首を反らす角度 (どちらも 9°) と回る軸", "はさまる軟部組織と、軟骨の溝は描いていない"],
+    en: {
+      name: "Anterior ankle impingement (left)",
+      summary: "Bone spurs (orange) on the front edge of the tibia and the neck of the talus meet when the ankle bends upwards. The left ankle is seen from the outer side in dorsiflexion.",
+      points: [
+        "Common in soccer players and also known as footballer's ankle. It occurs in ballet dancers too",
+        "Repeated ball impact, dorsiflexion and sprains are thought to cause it. The idea that pull from the joint capsule forms the spurs is disputed",
+        "Thickened soft tissue caught between the bones also causes pain, not only the spurs",
+        "The front of the ankle hurts, and movements that bend it upwards, such as deep squatting or walking uphill, become difficult",
+        "The tibial spur can scrape a groove in the cartilage of the talus. This was found in 77% of 34 athletes who had surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Anterior impingement",
+      assumptions: ["The size (14–17 mm wide and about 5 mm high) and position of the spurs", "The angle of dorsiflexion (9° in both) and its axis", "The trapped soft tissue and the grooves in the cartilage are not drawn"],
+    },
+  },
+  {
+    id: "anterior-ankle-debridement",
+    category: "surgery",
+    topic: "decompression",
+    region: "ankle",
+    name_ja: "足関節前方の骨棘の切除 (左、関節鏡)",
+    name_en: "Arthroscopic removal of anterior ankle spurs (left)",
+    summary: "足首の前から関節鏡を入れ、脛骨と距骨の骨棘 (橙) を削り取る。ぶつからなくなり、足首を反らせるようになる。左の足首を外側から見た図。",
+    points: [
+      "安静・リハビリ・薬などを続けても良くならないときに行う",
+      "はさまった軟部組織を取り、骨棘を正常な骨と軟骨の境まで削る。最後に足首を反らして、ぶつからないことを確かめる",
+      "いくつかの報告をまとめたものでは、約 81% で良い結果",
+      "骨棘が X 線でまた出てくることがあるが、症状は良いままだったという報告がある",
+      "捻挫をくり返すゆるい足首では、靱帯の修復も同時に考える",
+    ],
+    groups: GROUPS,
+    focus: IMPINGE_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: impinged(9, "tibia", "talus"),
+    after: impinged(17),
+    steps: () => [impinged(0, "talus"), impinged(0)],
+    stepLabels: ["足首を戻し、脛骨の骨棘を削る", "距骨の骨棘を削る", "足首を反らして、ぶつからないことを確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "骨棘の大きさと位置", "手術の前後の、足首を反らす角度 (9° と 17°)"],
+    en: {
+      name: "Arthroscopic removal of anterior ankle spurs (left)",
+      summary: "An arthroscope is passed into the front of the ankle, and the spurs (orange) on the tibia and talus are shaved away. They no longer meet, and the ankle can bend further. The left ankle is seen from the outer side.",
+      points: [
+        "Done when rest, rehabilitation and medication have not helped",
+        "Trapped soft tissue is cleared, and the spurs are shaved back to normal bone and cartilage. The ankle is then bent upwards to check that nothing meets",
+        "Pooled reports give good results in about 81%",
+        "Spurs can come back on X-ray, though one report found that symptoms stayed better",
+        "In a loose ankle with repeated sprains, ligament repair is considered at the same time",
+      ],
+      steps: ["Lower the foot and shave the tibial spur", "Shave the talar spur", "Bend the ankle upwards to check that nothing meets"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Spurs removed",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and position of the spurs", "The angles of dorsiflexion before and after surgery (9° and 17°)"],
     },
   },
   {

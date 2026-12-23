@@ -760,6 +760,9 @@ export const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2
 /** 足の骨を、下腿の骨片といっしょに動かす */
 const movedFoot = (side: Side, m: FragmentSpec): FractureSpec[] => FOOT_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [m] }));
 
+/** 足首を反らす (背屈。度)。距骨の滑車の中心を軸に、足の骨がまとまって回る。軸の位置は推定 */
+export const ankleDorsiflexion = (side: Side, deg: number): FractureSpec[] => movedFoot(side, { planes: [], pivot: [0, -380, 4], rotate: [-deg, 0, 0] });
+
 /** 第5中足骨の骨幹端と骨幹の境の横骨折 (Zone 2)。内側は第4中足骨との関節面に出る (高さと傾きは推定) */
 const JONES: CutPlane = { n: [-0.12, 0, -1], k: -18.5 };
 

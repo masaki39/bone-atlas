@@ -337,6 +337,7 @@ export type ImplantSpec =
   | { kind: "posteriorMalleolarPlate"; side: Side } // 後果の骨片をうしろから支えるプレート
   | { kind: "metacarpalPlate"; side: Side } // 第4中手骨の背側のプレート
   | { kind: "elbowSpur"; side: Side; at: "olecranon" | "coronoid" | "olecranon_fossa" | "coronoid_fossa" | "loose" } // 変形性肘関節症の骨棘と遊離体 (loose。3 個)。入れる物ではなく病変
+  | { kind: "ankleSpur"; side: Side; at: "tibia" | "talus" } // 足関節の前方インピンジメントの骨棘 (脛骨の前の縁と距骨の頸部)。入れる物ではなく病変
   | { kind: "acSpur"; side: Side; at: "clavicle" | "acromion" } // 肩鎖関節症の、下へ伸びる骨棘。入れる物ではなく病変
   | { kind: "calcificNeedle"; side: Side } // 石灰性腱炎: 棘上筋腱の石灰に刺した針
   | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
