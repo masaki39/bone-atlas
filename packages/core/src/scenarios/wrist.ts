@@ -1,4 +1,4 @@
-import { rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -39,6 +39,10 @@ const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
 
 /** 尺骨突き上げ症候群 (左) */
+/** 遠位橈尺関節症と 2 つの手術 (左)。手の甲の側から見る */
+const DRUJ_FOCUS = ["ulnar_shortening_plate5_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
+const drujWorn: SceneSpec = { soft: none, showResected: false, fractures: drujArthritis("L", { wear: 1 }), implants: (["drujRadius", "drujUlna"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
+const sauveKapandji = (closed: boolean, screws: number): SceneSpec => ({ soft: none, showResected: false, fractures: drujArthritis("L", { wear: 1, cut: "fusion", closed }), implants: ([1, 2] as const).slice(0, screws).map((index) => ({ kind: "drujScrew", side: "L", index })) });
 const IMPACTION_FOCUS = ["ulnar_shortening_plate1_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
 const USO_CUT = 3;
 const impaction: SceneSpec = {
@@ -972,6 +976,102 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After shortening",
       assumptions: [STEP_ASSUMPTION_EN, "The level (about 6 cm from the wrist) and thickness (3 mm) of the cut", "The position and length of the plate and the number and size of the screws are chosen to fit this model", "The cut is drawn straight across (an oblique cut is also common)", "The TFCC is not drawn"],
     },
+  },
+  {
+    id: "druj-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "遠位橈尺関節症 (左)",
+    name_en: "Distal radioulnar joint osteoarthritis (left)",
+    summary: "尺骨の頭と橈骨のくぼみがつくる、前腕を回す関節 (遠位橈尺関節) がすり減る (赤)。隙間が狭くなり、骨の縁に骨棘が出る。左手首を手の甲の側から見た図。",
+    points: [
+      "前腕を回す (手のひらを返す) ときに、手首の小指側が痛む。握力が落ち、回せる範囲も狭くなる",
+      "橈骨遠位端骨折が曲がってついたあと、関節がゆるんだあと、関節リウマチなどで起こる",
+      "はじめは、装具・薬・注射・リハビリで治療する",
+      "続くときは、尺骨頭を取り除く手術 (ダラー法)、関節を固定して尺骨の途中を抜く手術 (ソーヴェ・カパンジー法)、人工の尺骨頭などを考える",
+    ],
+    groups: GROUPS,
+    focus: DRUJ_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: drujWorn,
+    beforeLabel: "正常",
+    afterLabel: "関節症",
+    assumptions: ["隙間が狭くなる量 (約 2 mm。尺骨をわずかに傾けて描いている)", "傷んだ面の位置と広さ、骨棘の場所と大きさ (約 3 mm)", "軟骨・三角線維軟骨・靱帯は描いていない"],
+    en: { name: "Distal radioulnar joint osteoarthritis (left)", summary: "The joint between the head of the ulna and the notch of the radius, where the forearm rotates (distal radioulnar joint), wears out (red). The gap narrows and spurs form at the bone edges. The left wrist is seen from the back of the hand.", points: [
+        "The little-finger side of the wrist hurts when the forearm turns the palm up or down. Grip weakens and rotation becomes limited",
+        "It follows a distal radius fracture that healed out of shape, instability of the joint, or rheumatoid arthritis",
+        "Treatment starts with a splint, medication, injections and therapy",
+        "If it persists, options include removing the ulnar head (Darrach procedure), fusing the joint and removing a segment of the ulna above it (Sauvé–Kapandji procedure), and an artificial ulnar head",
+      ], beforeLabel: "Normal", afterLabel: "Osteoarthritis", assumptions: ["The narrowing (about 2 mm), drawn by tilting the ulna slightly", "The site and extent of the worn surfaces and the position and size of the spurs (about 3 mm)", "Cartilage, the triangular fibrocartilage and ligaments are not drawn"] },
+  },
+  {
+    id: "sauve-kapandji",
+    category: "surgery",
+    topic: "fusion",
+    region: "wrist",
+    name_ja: "ソーヴェ・カパンジー法 (左)",
+    name_en: "Sauvé–Kapandji procedure (left)",
+    summary: "傷んだ遠位橈尺関節を固定し、そのすぐ近位で尺骨を抜いて、わざと骨のつながらない所 (偽関節) を作る。前腕は、この新しいすき間で回る。左手首を手の甲の側から見た図。最後は橈骨を半透明にして、スクリューを見せる。",
+    points: [
+      "痛む関節の動きを止めながら、前腕を回す動きは残す手術",
+      "ダラー法と違って尺骨頭が残るので、手根骨を尺骨の側で支え続けられる。手根骨が尺側へずれやすい関節リウマチや、手をよく使う人で選ばれてきた",
+      "尺骨頭を 1〜1.5 cm 残し、すき間は 8〜10 mm にするのが今の一般的なやり方。抜きすぎると、残った尺骨の端がぐらつく",
+      "すき間が狭すぎると、また骨がつながって回らなくなる。すき間に筋 (方形回内筋) をはさんで防ぐ方法がある",
+      "平均 13 年追った 16 手首では、固定した関節は全例で骨がついた。一方、15 人中 6 人が、尺骨の端のぐらつきで再手術を受けた",
+    ],
+    groups: GROUPS,
+    focus: DRUJ_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: drujWorn,
+    after: { ...sauveKapandji(true, 2), ghost: ["radius_L"] },
+    steps: () => [sauveKapandji(false, 0), sauveKapandji(true, 0)],
+    stepLabels: ["尺骨頭のすぐ近位で、尺骨を 10 mm 抜く", "関節の軟骨と骨棘を取り、尺骨頭を橈骨へ寄せる", "尺骨頭を橈骨に、2 本のスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "尺骨を切る高さと、抜く長さ (10 mm)", "スクリューの位置・長さ・太さ (3.5 mm)。1 本のスクリューと鋼線、頭のないスクリューを使う方法もある", "残った尺骨の端の動き、間にはさむ筋、移植骨は描いていない"],
+    en: { name: "Sauvé–Kapandji procedure (left)", summary: "The worn distal radioulnar joint is fused, and a segment of the ulna just above it is removed to create a deliberate gap (pseudarthrosis). The forearm then rotates through this gap. The left wrist is seen from the back of the hand. At the end the radius is translucent to show the screws.", points: [
+        "Stops motion in the painful joint while keeping rotation of the forearm",
+        "Unlike the Darrach procedure it keeps the ulnar head, which goes on supporting the carpus. It has been favoured in rheumatoid wrists at risk of ulnar shift of the carpus and in people with high demands",
+        "Current practice keeps 1–1.5 cm of the ulnar head and leaves a gap of 8–10 mm. Removing too much makes the ulnar stump unstable",
+        "If the gap is too small, bone may bridge it again and block rotation. Muscle (pronator quadratus) can be placed in the gap to prevent this",
+        "In 16 wrists followed for a mean of 13 years, every fusion healed, but 6 of the 15 patients had further surgery for an unstable ulnar stump",
+      ], steps: ["Remove 10 mm of the ulna just above its head", "Remove the joint cartilage and spurs, and bring the ulnar head against the radius", "Fix the ulnar head to the radius with two screws"], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: [STEP_ASSUMPTION_EN, "The level of the cut and the length removed (10 mm)", "The position, length and diameter (3.5 mm) of the screws. One screw with a wire, or headless screws, are also used", "Movement of the ulnar stump, the muscle placed in the gap and bone graft are not drawn"] },
+  },
+  {
+    id: "darrach-procedure",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "ダラー法 (左、尺骨頭の切除)",
+    name_en: "Darrach procedure (left, resection of the ulnar head)",
+    summary: "尺骨の頭を、橈骨のくぼみの上の端の高さで切って取り除く。すり減った関節がなくなり、骨どうしが当たらなくなる。左手首を手の甲の側から見た図。",
+    points: [
+      "痛みのもとの関節を取り除くだけの、簡潔な手術。前腕を回す動きは残る",
+      "尺骨側の支えがなくなるので、手根骨の尺側へのずれ、残った尺骨の端のぐらつき、橈骨と尺骨が寄って当たること、握力の低下が問題になる",
+      "そのため、手をあまり使わない高齢の人に向くとされてきた。ただし、この使い分けの根拠は少ない",
+      "尺骨の端のぐらつきによる症状は、まとめた検討で 12.5%。ソーヴェ・カパンジー法では 6.8% だった",
+      "尺側手根伸筋の腱などで、残った端を安定させる処置を加えることがある",
+    ],
+    groups: GROUPS,
+    focus: DRUJ_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: drujWorn,
+    after: { soft: none, showResected: false, fractures: drujArthritis("L", { cut: "resection" }) },
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: ["尺骨を切る高さ (尺骨頭と茎状突起を含めて約 18 mm を取る)", "残った尺骨の端の動きと、それを安定させる処置、縫い合わせる関節包は描いていない"],
+    en: { name: "Darrach procedure (left, resection of the ulnar head)", summary: "The head of the ulna is cut at the level of the upper end of the notch in the radius and removed. The worn joint is gone and the bones no longer rub. The left wrist is seen from the back of the hand.", points: [
+        "A simple operation that only removes the painful joint. Rotation of the forearm is kept",
+        "Without support on the ulnar side, the carpus may shift towards the ulna, the ulnar stump may be unstable, the radius and ulna may converge and rub, and grip may weaken",
+        "It has therefore been thought to suit older people with low demands, although there is little evidence for this rule",
+        "In a pooled review, symptoms from an unstable stump occurred in 12.5%, against 6.8% after the Sauvé–Kapandji procedure",
+        "The stump may be stabilized, for example with the extensor carpi ulnaris tendon",
+      ], beforeLabel: "Before surgery", afterLabel: "After resection", assumptions: ["The level of the cut (about 18 mm is removed, including the head and styloid)", "Movement of the ulnar stump, procedures to stabilize it and the repaired capsule are not drawn"] },
   },
   {
     id: "metacarpal-neck-fracture",
