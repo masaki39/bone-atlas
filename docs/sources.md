@@ -453,6 +453,10 @@
 | PIP 関節固定の鋼線を抜く時期 | 5〜6 週。3 週では 6 週より変形して付くことが多い | 一致 (全文) | [PMC8702909](https://pmc.ncbi.nlm.nih.gov/articles/PMC8702909)、[PMC11461019](https://pmc.ncbi.nlm.nih.gov/articles/PMC11461019) |
 | PIP 関節固定の鋼線での癒合率 | 7〜93%、8 研究 604 趾の平均 61% | 一致 (全文) | [PMC8564933](https://pmc.ncbi.nlm.nih.gov/articles/PMC8564933) |
 | 髄内の固定具と鋼線の比較 | 満足度・癒合・合併症・再手術はほぼ同じ | 一致 (全文) | [PMC4633419](https://pmc.ncbi.nlm.nih.gov/articles/PMC4633419) |
+| シャルコー足の好発部位 | 中足部が 60%、多いものでは 77% | 一致 (全文) | [PMC10103930](https://pmc.ncbi.nlm.nih.gov/articles/PMC10103930)、[PMC13711758](https://pmc.ncbi.nlm.nih.gov/articles/PMC13711758) |
+| シャルコー足の切断の危険 | 年 3% (潰瘍なし)、23% (潰瘍あり) | 一致 (全文。総説の引用) | [PMC13711758](https://pmc.ncbi.nlm.nih.gov/articles/PMC13711758) |
+| シャルコー足の内固定の成績 | 歩行 94.1%、感染 21.8%、固定具の不具合 31.6%、再手術 31.7% | 一致 (全文) | [PMC13711758](https://pmc.ncbi.nlm.nih.gov/articles/PMC13711758) |
+| 髄内ボルトの使い方 | 第1中足骨頭から距骨へ逆行性。1 本だけでは移動しやすく、プレートやスクリューを足す | 一致 (全文) | [PMC10929278](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929278)、[PMC10103930](https://pmc.ncbi.nlm.nih.gov/articles/PMC10103930) |
 
 ## 作者が確認した推定値
 

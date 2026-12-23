@@ -1,4 +1,4 @@
-import { adultFlatfoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -66,6 +66,11 @@ const flatfoot: SceneSpec = {
   fractures: adultFlatfoot("R", { collapse: 1 }),
   jointLigaments: [{ kind: "tibialisPosterior", side: "R", swollen: true }, { kind: "flexorDigitorum", side: "R" }],
 };
+
+/** シャルコー足 (右)。扁平足と同じく土踏まずの側から見る */
+const CHARCOT: SceneSpec = { soft: none, heading: -24 };
+const CHARCOT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal1_base_R"];
+const charcot: SceneSpec = { ...CHARCOT, fractures: charcotFoot("R", { collapse: 1 }) };
 
 /** 第5中足骨を、上の外側から見る */
 const RAY5: SceneSpec = { soft: none, heading: 32, toesUp: true, jointLigaments: [{ kind: "peroneusBrevis", side: "L" }] };
@@ -789,6 +794,97 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The site and slope of the osteotomy, the diameter (6.5 mm) and direction of the screw, and the site of the hole in the navicular", "That the foot returns fully to its original shape. In practice some deformity may remain or be overcorrected", "The posterior tibial tendon is drawn as fully removed. It may also be kept and sutured to the transfer"],
+    },
+  },
+  {
+    id: "charcot-foot",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "シャルコー足 (右、中足部)",
+    name_en: "Charcot foot (right, midfoot)",
+    summary: "感覚の鈍った足で骨と関節が壊れ、土踏まずがつぶれる。足根骨が足の裏へ落ち、舟の底のような形 (rocker bottom) になる。右足を内側から見た図。",
+    points: [
+      "多くは糖尿病による神経障害で起こる",
+      "いちばん多いのは中足部で、60〜77% を占める",
+      "はじめは足が赤くはれて熱をもつ。痛みが軽いので、感染や捻挫とまちがえて見のがしやすい",
+      "落ちた骨が足の裏に当たって潰瘍ができる。切断の危険は、潰瘍がないと年 3%、あると 23% という報告がある",
+      "急性期の治療は、全接触ギプスなどで固定して体重を分散させること",
+    ],
+    groups: GROUPS,
+    focus: CHARCOT_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: CHARCOT,
+    after: charcot,
+    beforeLabel: "正常",
+    afterLabel: "シャルコー足",
+    assumptions: ["骨がずれる向きと量 (足根骨が下へ約 20 mm、中足骨から先の背屈 18°、距骨と踵骨の底屈 22°)", "骨が砕けたり溶けたりする様子は表していない", "皮膚と潰瘍は描いていない"],
+    en: {
+      name: "Charcot foot (right, midfoot)",
+      summary: "In a foot with poor sensation, bones and joints break down and the arch collapses. The midfoot bones drop toward the sole, giving a rocker-bottom shape. The right foot is seen from the inner side.",
+      points: [
+        "Most cases come from diabetic neuropathy",
+        "The midfoot is affected most often, in 60–77% of cases",
+        "At first the foot is red, swollen and warm. Because it hurts little, it is easily mistaken for infection or a sprain",
+        "The dropped bones press on the sole and cause ulcers. One report gives a yearly amputation risk of 3% without an ulcer and 23% with one",
+        "In the acute phase the foot is immobilized and offloaded, for example in a total contact cast",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Charcot foot",
+      assumptions: ["The direction and amount of displacement (midfoot bones about 20 mm down, forefoot 18° up, talus and calcaneus 22° down)", "Fragmentation and resorption of the bones are not shown", "The skin and ulcers are not drawn"],
+    },
+  },
+  {
+    id: "charcot-midfoot-beaming",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "シャルコー足の再建 (右、髄内ボルト)",
+    name_en: "Charcot midfoot reconstruction (right, beaming)",
+    summary: "つぶれた土踏まずを戻し、足の内側と外側の柱を縦に貫く長いボルトで固定する (beaming)。内側は第1中足骨頭から距骨へ、外側は第4中足骨から踵骨へ入れる。ボルトが見えるように骨を透かしている。",
+    points: [
+      "装具でおさえられない変形、ぐらつき、くり返す潰瘍があるときに考える",
+      "変形に合わせて骨をくさび形に切り取り、アキレス腱を延ばすことが多い",
+      "壊れた範囲より先の丈夫な骨まで固定を延ばす考え方を superconstruct と呼ぶ",
+      "ボルト 1 本だけではゆるんで動きやすいので、プレートやスクリューを足す",
+      "内固定をまとめた報告では、94% が歩けるようになった一方、感染 22%、固定具の破損やゆるみ 32%、再手術 32% と合併症が多い",
+    ],
+    groups: GROUPS,
+    focus: CHARCOT_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: charcot,
+    after: {
+      ...CHARCOT,
+      ghost: FOOT_BONES.map((b) => `${b}_R`),
+      fractures: charcotFoot("R", { aligned: true }),
+      implants: [{ kind: "charcotBeam", side: "R", column: "medial" }, { kind: "charcotBeam", side: "R", column: "lateral" }],
+    },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["土踏まずを戻し、足の骨をまっすぐに並べる", "第1中足骨頭から距骨へ、内側のボルトを入れる", "第4中足骨から踵骨へ、外側のボルトを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "ボルトの位置と太さ (内側 6.5 mm、外側 5.5 mm)。中足骨から先を 7° 背屈させて、柱をまっすぐにした", "骨の切り取り、関節の軟骨を取る操作、追加のプレート、アキレス腱の延長は描いていない"],
+    en: {
+      name: "Charcot midfoot reconstruction (right, beaming)",
+      summary: "The collapsed arch is restored and long bolts are passed lengthwise through the inner and outer columns of the foot (beaming): from the first metatarsal head to the talus, and from the fourth metatarsal to the calcaneus. The bones are transparent to show the bolts.",
+      points: [
+        "Considered for a deformity that a brace cannot control, for instability, or for ulcers that keep returning",
+        "A wedge of bone is usually removed to match the deformity, and the Achilles tendon is often lengthened",
+        "Extending fixation past the damaged zone into sound bone is called a superconstruct",
+        "A single bolt tends to loosen and migrate, so plates or screws are added",
+        "In a pooled report on internal fixation 94% walked again, but complications were common: infection 22%, hardware failure 32% and revision 32%",
+      ],
+      steps: ["Restore the arch and line up the bones of the foot", "Insert the medial bolt from the first metatarsal head to the talus", "Insert the lateral bolt from the fourth metatarsal to the calcaneus"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and width of the bolts (6.5 mm medial, 5.5 mm lateral). The forefoot is raised by 7° to straighten the columns", "Bone resection, removal of the joint cartilage, additional plates and lengthening of the Achilles tendon are not drawn"],
     },
   },
   {
