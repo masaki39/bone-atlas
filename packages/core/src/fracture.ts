@@ -1336,6 +1336,27 @@ export function kienbockWrist(side: Side, m: { collapse?: number; cut?: number; 
   ];
 }
 
+/** 尺骨短縮骨切りの高さ (pipeline/ulnar_impaction.py の LEVEL と同じ) */
+const USO_LEVEL = 20;
+/** 尺骨を遠位へ出す量。もとの +0.35 mm に足して +3 mm になる */
+const ULNA_PLUS = 2.65;
+
+/** 尺骨が長い手首 (ulnar plus variant) と尺骨短縮骨切り。cut: 抜く骨の厚さ (mm)、closed: 骨切り部を閉じた状態。長くした分は、尺骨全体を遠位へ寄せて表す */
+export function longUlna(side: Side, m: { cut?: number; closed?: boolean } = {}): FractureSpec {
+  const { cut = 0, closed } = m;
+  const shift: Local = [0, -ULNA_PLUS, 0];
+  if (!cut) return { bone: `ulna_${side}`, fragments: [{ planes: [], shift }] };
+  return {
+    bone: `ulna_${side}`,
+    osteotomy: true,
+    fragments: [
+      { planes: [{ n: [0, 1, 0], k: USO_LEVEL + cut / 2 }], shift },
+      { planes: [{ n: [0, 1, 0], k: USO_LEVEL - cut / 2 }], shift, removed: true },
+      { planes: [], shift: [0, (closed ? cut : 0) - ULNA_PLUS, 0] },
+    ],
+  };
+}
+
 const PROXIMAL_ROW = ["scaphoid", "lunate", "triquetrum"];
 
 /**
