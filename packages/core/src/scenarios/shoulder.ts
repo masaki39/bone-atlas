@@ -1,4 +1,4 @@
-import { greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { acromioplasty, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -91,6 +91,20 @@ const SSN_FOCUS = ["supraspinatus3_L", "supraspinatus5_L", "cc_coracoid_top_L", 
 const suprascapular = (state: { swollen?: boolean; torn?: boolean } = {}): SceneSpec => ({
   soft: none,
   jointLigaments: [{ kind: "suprascapularNerve", side: "L", swollen: state.swollen }, { kind: "transverseScapularLigament", side: "L", torn: state.torn }],
+});
+
+/** 肩峰下インピンジメント (左)。前から、肩甲骨の面に向かって見る */
+const IMPINGE_FOCUS = ["supraspinatus5_L", "acromion_inferior_L", "humeral_plate2_L", "supraspinatus10_L"];
+const impinging = (m: { deg?: number; spur?: boolean; bursa?: boolean; shaved?: boolean }): SceneSpec => ({
+  soft: none,
+  heading: -45,
+  showResected: false,
+  fractures: [shoulderAbduction("L", m.deg ?? 0), ...(m.shaved ? [acromioplasty("L")] : [])],
+  jointLigaments: [
+    { kind: "supraspinatus", side: "L", moved: true },
+    ...(m.spur ? [{ kind: "acromialSpur" as const, side: "L" as const }] : []),
+    ...(m.bursa ? [{ kind: "subacromialBursa" as const, side: "L" as const }] : []),
+  ],
 });
 
 /** 石灰性腱炎 (左) */
@@ -1969,5 +1983,88 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     afterLabel: "除圧後",
     assumptions: [STEP_ASSUMPTION, "神経と動脈の通り道・太さと、腫れの大きさ", "靱帯の形と、切ったあとに開く幅", "神経の回復には時間がかかる。図は良くなった場合"],
     en: { name: "Suprascapular nerve decompression (left)", summary: "The transverse scapular ligament (pale red band) across the suprascapular notch is divided to free the nerve. The left scapula is seen from above, with the front at the bottom of the picture.", points: ["Done when something such as a ganglion presses on the nerve or when treatment without surgery has not helped, usually arthroscopically", "The artery passing over the ligament is moved aside and only the ligament is cut", "If a ganglion is the cause, it is removed and the torn labrum is repaired", "In a pooled report of 730 patients, pain and function scores improved, and 90 of 92 returned to sport or military duty", "In the same report symptoms remained in 12% and complications occurred in 11% (including operations combined with others). It need not be added routinely to rotator cuff repair"], steps: ["Divide the ligament", "The swelling of the nerve settles (over time)"], beforeLabel: "Before surgery", afterLabel: "Decompressed", assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the nerve and artery and the size of the swelling", "The shape of the ligament and the gap after it is cut", "Nerve recovery takes time. A good recovery is shown"] },
+  },
+  {
+    id: "subacromial-impingement",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    name_ja: "肩峰下インピンジメント (左)",
+    name_en: "Subacromial impingement (left)",
+    summary: "腕を外へ上げると、腱板 (棘上筋の腱) と肩峰の間にある滑液包 (赤) がはさまって腫れる。肩峰の前の下の縁に骨棘 (橙) ができていることもある。左肩を前から、肩甲骨の面に向かって見た図。",
+    points: [
+      "肩の痛みの原因としていちばん多く、最大で 70% を占めるとされる。いまは「肩峰下の痛み」とまとめて呼ぶことが多い",
+      "腕を外へ上げる途中 (60〜120° くらい) で痛む。夜の痛みもある",
+      "骨棘が腱にこすれて痛むという考えで名前が付いたが、骨棘だけが原因とは限らない。腱そのものの傷みや、肩甲骨の動きもかかわる",
+      "腱板断裂・石灰性腱炎・凍結肩と見分ける。超音波や MRI で腱を確かめる",
+      "まず運動療法と痛み止め。滑液包への注射を使うこともある",
+    ],
+    groups: GROUPS,
+    focus: IMPINGE_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: impinging({ deg: 35 }),
+    after: impinging({ deg: 35, spur: true, bursa: true }),
+    beforeLabel: "正常 (腕を上げた所)",
+    afterLabel: "インピンジメント",
+    assumptions: ["滑液包の形と腫れの大きさ", "骨棘の大きさと位置", "腕を上げる角度 (35°)。肩甲骨はいっしょに動かしていない"],
+    en: {
+      name: "Subacromial impingement (left)",
+      summary: "As the arm is raised sideways, the bursa (red) between the rotator cuff (supraspinatus tendon) and the acromion is pinched and swells. A bone spur (orange) may form at the lower front edge of the acromion. The left shoulder is seen from the front, facing the scapula.",
+      points: [
+        "It is the most common source of shoulder pain, said to account for up to 70%. It is now often called subacromial pain",
+        "Pain comes on part of the way through raising the arm sideways (about 60–120°), and often at night",
+        "The name comes from the idea that a spur rubs on the tendon, but the spur is not always the cause. Wear of the tendon itself and the way the scapula moves also matter",
+        "It is told apart from cuff tears, calcific tendinitis and frozen shoulder. Ultrasound or MRI shows the tendon",
+        "Treatment starts with exercise and pain relief. An injection into the bursa may be used",
+      ],
+      beforeLabel: "Normal (arm raised)",
+      afterLabel: "Impingement",
+      assumptions: ["The shape and swelling of the bursa", "The size and position of the spur", "How far the arm is raised (35°). The scapula does not move with it"],
+    },
+  },
+  {
+    id: "subacromial-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "肩峰下除圧術 (左、肩峰形成術)",
+    name_en: "Subacromial decompression (left, acromioplasty)",
+    summary: "関節鏡で、腫れた滑液包 (赤) を取り除き、肩峰の前の下面を骨棘 (橙) ごと削って、腱の上のすき間を広げる。左肩を前から、肩甲骨の面に向かって見た図。",
+    points: [
+      "1972 年に始まり、整形外科でよく行われる手術の 1 つになった",
+      "滑液包の切除、烏口肩峰靱帯の切り離し、骨棘と肩峰の下面の切除を組み合わせる",
+      "見せかけの手術 (関節鏡で中を見るだけ) と比べた試験では、痛みと機能の差がなかった (6 か月、10 年)",
+      "運動療法と比べても、10 年で差がなかった。2019 年の BMJ の推奨と Cochrane のレビューは行わないよう強く勧めたが、残している学会の指針もある",
+      "腱板の断裂を修復するときなどに、一緒に行うことがある",
+    ],
+    groups: GROUPS,
+    focus: IMPINGE_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: impinging({ deg: 35, spur: true, bursa: true }),
+    after: impinging({ deg: 35, shaved: true }),
+    steps: () => [impinging({ spur: true, bursa: true }), impinging({ spur: true }), impinging({ shaved: true })],
+    stepLabels: ["腕を下ろす", "滑液包を取り除く", "骨棘と、肩峰の前の下面を削る", "腕を上げて、すき間を確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: [STEP_ASSUMPTION, "滑液包と骨棘の大きさ・形", "肩峰を削る範囲と厚さ (前の縁で約 4 mm)", "烏口肩峰靱帯は描いていない"],
+    en: {
+      name: "Subacromial decompression (left, acromioplasty)",
+      summary: "Working through an arthroscope, the swollen bursa (red) is removed and the lower front surface of the acromion is shaved together with the spur (orange) to widen the space above the tendon. The left shoulder is seen from the front, facing the scapula.",
+      points: [
+        "It was introduced in 1972 and became one of the most common orthopaedic operations",
+        "It combines removal of the bursa, release of the coracoacromial ligament and removal of the spur and the under-surface of the acromion",
+        "In trials against placebo surgery (looking inside with an arthroscope only), pain and function did not differ, at 6 months or at 10 years",
+        "It was also no better than exercise at 10 years. A BMJ recommendation and a Cochrane review in 2019 advised strongly against it, though some society guidelines still allow it",
+        "It is sometimes done together with other surgery such as rotator cuff repair",
+      ],
+      steps: ["Lower the arm", "Remove the bursa", "Shave the spur and the lower front of the acromion", "Raise the arm to check the space"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Decompressed",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the bursa and spur", "How much of the acromion is shaved (about 4 mm at the front edge)", "The coracoacromial ligament is not drawn"],
+    },
   },
 ];

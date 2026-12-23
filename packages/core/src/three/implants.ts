@@ -1318,6 +1318,10 @@ export class Implants {
         return this.addSuprascapularNerve(ctx, spec.side, !!spec.swollen);
       case "transverseScapularLigament":
         return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
+      case "subacromialBursa":
+        return this.addSubacromialBursa(ctx, spec.side);
+      case "acromialSpur":
+        return this.addAcromialSpur(ctx, spec.side);
       case "guyonCanal":
         return this.addGuyonCanal(ctx, spec.side, !!spec.torn);
       case "flexorRetinaculum":
@@ -4271,6 +4275,47 @@ export class Implants {
       flap(0.72, 1);
     } else flap(0, 1);
     this.attach(ctx, `scapula_${side}`, fromLocal(f, [-30, 21, 5]), g);
+  }
+
+  /** 腫れた肩峰下滑液包。肩峰と腱板の間に広がる平たい袋 (形と大きさは推定) */
+  private addSubacromialBursa(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `glenoid_${side}`);
+    if (!f) return;
+    const geo = new THREE.SphereGeometry(1, 56, 36);
+    const p = geo.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const l = 21 + 15 * x;
+      const a = 1 + 11 * z;
+      // 骨頭の丸みに沿って、外側と前後で下がる
+      const drop = 0.011 * (l - 17) ** 2 + 0.018 * a * a;
+      p.setXYZ(i, ...fromLocal(f, [l, 26 - drop + 2.5 * y * (1 + 0.12 * Math.sin(5 * x + 3 * z)), a]));
+    }
+    if (side === "R") geo.setIndex(Array.from(geo.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+    geo.computeVertexNormals();
+    const g = new THREE.Group();
+    g.name = `subacromial-bursa-${side}`;
+    g.add(new THREE.Mesh(geo, this.materials.inflamed));
+    this.attach(ctx, `scapula_${side}`, fromLocal(f, [20, 27, 0]), g);
+  }
+
+  /** 肩峰の前の下の縁の骨棘。靱帯の付く向き (前下内側) へのびる (大きさと位置は推定) */
+  private addAcromialSpur(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `glenoid_${side}`);
+    if (!f) return;
+    const m = this.spurLump(1, 5);
+    const p = m.geometry.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const t = (z + 1) / 2; // 先ほど細く、下へ曲がる
+      p.setXYZ(i, ...fromLocal(f, [17.5 + 7.5 * x * (1.1 - 0.5 * t), 31.2 + 2.3 * y - 4 * t * t, 7.5 + 5 * z]));
+    }
+    if (side === "R") m.geometry.setIndex(Array.from(m.geometry.index!.array).reverse());
+    m.geometry.computeVertexNormals();
+    const g = new THREE.Group();
+    g.name = `acromial-spur-${side}`;
+    g.add(m);
+    this.attach(ctx, `scapula_${side}`, fromLocal(f, [17, 30, 6]), g);
   }
 
   /** ギヨン管: 尺骨動脈と、豆状骨から屈筋支帯の上へ渡る天井の膜 (掌側手根靱帯)。open: 天井を縦に開いた状態 (形は推定) */

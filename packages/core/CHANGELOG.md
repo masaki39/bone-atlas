@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `subacromial-impingement` and `subacromial-decompression`, with `shoulderAbduction`, `acromioplasty`, `subacromialBursa` and `acromialSpur`.
 - `suprascapular-neuropathy` and `suprascapular-nerve-decompression`, with `suprascapularNerve` and `transverseScapularLigament`.
 - `patellar-tendinopathy` and `patellar-tendon-debridement`, with `trimmedPatellarPole`. `patellarTendon` with `released` is translucent, and shows the damaged core when `swollen` is also set.
 - `common-peroneal-neuropathy` and `common-peroneal-nerve-decompression`, with `commonPeronealNerve` and `peronealTunnel`.
