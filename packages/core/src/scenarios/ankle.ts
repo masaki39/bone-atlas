@@ -122,6 +122,11 @@ const FASCIA_FOCUS = ["calcaneal_tuberosity_R", "plantar_fascia1_1_R", "plantar_
 const SOLE_FOCUS = ["calcaneal_tuberosity_R", "plantar_fascia1_5_R", "plantar_fascia5_5_R"];
 const LEFT_LEG = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
 
+/** 前足部 (左) を足の裏から見る */
+const MORTON = (state: { swollen?: boolean; torn?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 0, jointLigaments: [{ kind: "mortonNerve", side: "L", ...state }] });
+const MORTON_FOCUS = ["morton_nerve1_L", "morton_branch_a4_L", "transverse_metatarsal2_a_L", "transverse_metatarsal4_b_L"];
+const MORTON_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L", "patella_L", "patella_R"];
+
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
     id: "ankle-fracture",
@@ -1596,6 +1601,93 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Partly released",
       assumptions: ["How much is divided (about the medial 40%, in line with a report of 40–50%), where, and how far the ends separate", "The width and course of the fascia. Its thickness near the heel is set to about 6 mm", "Any change in arch height after release, the nerves, and the muscles and fat of the sole are not drawn"],
+    },
+  },
+  {
+    id: "morton-neuroma",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "モートン病 (左)",
+    name_en: "Morton neuroma (left)",
+    summary: "中足骨の頭のあいだを通る指の神経が、くり返す圧迫でふくらんで痛む。もっとも多い第3・4 趾のあいだ。左足を足の裏から見た図。",
+    points: [
+      "神経は、中足骨の頭どうしを結ぶ靱帯 (深横中足靱帯、赤い帯) の足の裏側を通り、その先で 2 本に分かれて隣り合う指の皮膚へ向かう",
+      "第3・4 趾のあいだにもっとも多く、次が第2・3 趾のあいだ。40 代後半から 50 代前半の女性に多い",
+      "足の前のほうの裏が焼けるように痛み、「小石を踏んでいるよう」と訴える。指先のしびれを伴うこともある",
+      "足を両側から握ると痛み、痛みを伴う「コクッ」という音がする (Mulder のクリック)",
+      "神経の腫瘍ではない。取り出した「神経腫」の組織は、痛みのない人の神経と変わらなかったという報告もあり、前足部への負担のかたよりが重くみられている",
+      "きつい靴とハイヒールを避け、足底板やふくらはぎのストレッチ、ステロイド注射で治療する。注射を受けた人の約 30% は、のちに手術を受けた",
+    ],
+    groups: GROUPS,
+    focus: MORTON_FOCUS,
+    hidden: MORTON_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: MORTON(),
+    after: MORTON({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "モートン病",
+    assumptions: ["神経のふくらみの大きさ (最大の幅 約 7 mm) と位置", "神経の通り道と太さ、深横中足靱帯の幅と高さ", "ほかの指へ向かう神経、足底腱膜、足の裏の筋と脂肪は描いていない"],
+    en: {
+      name: "Morton neuroma (left)",
+      summary: "A digital nerve running between the metatarsal heads swells and becomes painful from repeated compression. The third web space, the most common site, is shown. The left foot is seen from the sole.",
+      points: [
+        "The nerve passes on the plantar side of the deep transverse metatarsal ligament (red bands) that joins the metatarsal heads, then divides to the skin of two neighbouring toes",
+        "The third web space is affected most often, then the second. It is most common in women in their late forties and early fifties",
+        "Burning pain under the forefoot is described as walking on a pebble, sometimes with numb toe tips",
+        "Squeezing the forefoot from both sides is painful and may give a painful click (Mulder’s click)",
+        "It is not a tumour of the nerve. In one report the excised “neuromas” looked no different from nerves of people without pain, and uneven load on the forefoot is thought to be important",
+        "Tight shoes and high heels are avoided, and insoles, calf stretching and steroid injection are used. About 30% of those injected later had surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Morton neuroma",
+      assumptions: ["The size (up to about 7 mm wide) and position of the swelling", "The course and thickness of the nerve, and the width and height of the deep transverse metatarsal ligament", "The nerves to the other toes, the plantar fascia, and the muscles and fat of the sole are not drawn"],
+    },
+  },
+  {
+    id: "morton-neurectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "ankle",
+    name_ja: "モートン病の神経切除 (左)",
+    name_en: "Morton neurectomy (left)",
+    summary: "深横中足靱帯を切り、ふくらんだ神経を取り除く。神経の切り口は、体重のかからない所まで手前へ引っ込める。左足を足の裏から見た図。",
+    points: [
+      "靴の工夫、足底板、注射で良くならないときに行う",
+      "足の甲から入る方法と、足の裏から入る方法がある。甲から入るときは、神経に届くために深横中足靱帯を切る",
+      "足の裏から入ると靱帯を切らずに神経へ届くが、体重のかかる所に傷ができる",
+      "神経の幹を手前へ 3〜4 cm 追って切り、切り口が体重のかかる所に残らないようにする。切り口が刺激されると、痛みが続くことがある",
+      "神経を取るので、2 本の指の向かい合う側の感覚が鈍くなる",
+      "神経を残し、靱帯だけを切る方法や、中足骨を短くする骨切りで負担を減らす方法もある",
+    ],
+    groups: GROUPS,
+    focus: MORTON_FOCUS,
+    hidden: MORTON_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: MORTON({ swollen: true }),
+    after: MORTON({ torn: true, released: true }),
+    steps: () => [MORTON({ swollen: true, released: true })],
+    stepLabels: ["靱帯を切る", "神経を取り除く"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: ["神経を切る位置と、靱帯が開く幅", "神経のふくらみの大きさと位置、神経の通り道と太さ", "足の甲の傷と、神経に届くまでの操作は描いていない"],
+    en: {
+      name: "Morton neurectomy (left)",
+      summary: "The deep transverse metatarsal ligament is divided and the swollen nerve is removed. The cut end is left well behind the weight-bearing area. The left foot is seen from the sole.",
+      points: [
+        "Done when changes of footwear, insoles and injection do not help",
+        "The nerve is reached from the top of the foot or from the sole. From the top, the deep transverse metatarsal ligament has to be divided to reach it",
+        "A plantar approach reaches the nerve without dividing the ligament, but leaves a scar on the weight-bearing sole",
+        "The nerve is followed proximally for 3–4 cm before it is cut, so that its end does not lie under load. Irritation of the stump can cause lasting pain",
+        "Because the nerve is removed, the facing sides of the two toes lose feeling",
+        "Alternatives keep the nerve: division of the ligament alone, or metatarsal shortening osteotomy to reduce the load",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "After removal",
+      steps: ["Divide the ligament", "Remove the nerve"],
+      assumptions: ["Where the nerve is cut and how wide the ligament opens", "The size and position of the swelling, and the course and thickness of the nerve", "The wound on the top of the foot and the dissection down to the nerve are not drawn"],
     },
   },
 ];

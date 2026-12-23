@@ -8214,6 +8214,374 @@
       }
     },
     {
+      "id": "morton_nerve1_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 1",
+      "name_ja": "総底側趾神経 1",
+      "position": [
+        -110.62,
+        -867.02,
+        42.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve2_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 2",
+      "name_ja": "総底側趾神経 2",
+      "position": [
+        -116.2,
+        -869.52,
+        55.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve3_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 3",
+      "name_ja": "総底側趾神経 3",
+      "position": [
+        -121.79,
+        -872.42,
+        68.48
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve4_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 4",
+      "name_ja": "総底側趾神経 4",
+      "position": [
+        -126.57,
+        -874.82,
+        79.49
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve5_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 5",
+      "name_ja": "総底側趾神経 5",
+      "position": [
+        -130.16,
+        -875.82,
+        87.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve6_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 6",
+      "name_ja": "総底側趾神経 6",
+      "position": [
+        -133.75,
+        -876.02,
+        95.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve7_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Common plantar digital nerve, point 7",
+      "name_ja": "総底側趾神経 7",
+      "position": [
+        -136.15,
+        -875.82,
+        101.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_branch_a1_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve a, point 1",
+      "name_ja": "固有底側趾神経 a 1",
+      "position": [
+        -136.15,
+        -875.82,
+        101.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a2_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve a, point 2",
+      "name_ja": "固有底側趾神経 a 2",
+      "position": [
+        -137.61,
+        -874.94,
+        104.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a3_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve a, point 3",
+      "name_ja": "固有底側趾神経 a 3",
+      "position": [
+        -139.4,
+        -873.86,
+        109.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a4_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve a, point 4",
+      "name_ja": "固有底側趾神経 a 4",
+      "position": [
+        -144.47,
+        -876.22,
+        115.78
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a5_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve a, point 5",
+      "name_ja": "固有底側趾神経 a 5",
+      "position": [
+        -148.13,
+        -877.04,
+        124.0
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b1_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve b, point 1",
+      "name_ja": "固有底側趾神経 b 1",
+      "position": [
+        -136.15,
+        -875.82,
+        101.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b2_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve b, point 2",
+      "name_ja": "固有底側趾神経 b 2",
+      "position": [
+        -140.94,
+        -877.16,
+        104.11
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b3_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve b, point 3",
+      "name_ja": "固有底側趾神経 b 3",
+      "position": [
+        -146.8,
+        -878.78,
+        107.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b4_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve b, point 4",
+      "name_ja": "固有底側趾神経 b 4",
+      "position": [
+        -151.41,
+        -877.78,
+        114.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b5_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Proper digital nerve b, point 5",
+      "name_ja": "固有底側趾神経 b 5",
+      "position": [
+        -154.72,
+        -879.39,
+        122.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "transverse_metatarsal1_a_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 1, a",
+      "name_ja": "深横中足靱帯 1 a",
+      "position": [
+        -94.51,
+        -870.61,
+        106.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal1_b_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 1, b",
+      "name_ja": "深横中足靱帯 1 b",
+      "position": [
+        -114.77,
+        -871.6,
+        101.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal2_a_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 2, a",
+      "name_ja": "深横中足靱帯 2 a",
+      "position": [
+        -114.77,
+        -871.6,
+        101.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal2_b_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 2, b",
+      "name_ja": "深横中足靱帯 2 b",
+      "position": [
+        -127.11,
+        -871.66,
+        95.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal3_a_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 3, a",
+      "name_ja": "深横中足靱帯 3 a",
+      "position": [
+        -127.11,
+        -871.66,
+        95.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal3_b_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 3, b",
+      "name_ja": "深横中足靱帯 3 b",
+      "position": [
+        -135.6,
+        -872.62,
+        83.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal4_a_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 4, a",
+      "name_ja": "深横中足靱帯 4 a",
+      "position": [
+        -135.6,
+        -872.62,
+        83.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal4_b_R",
+      "bone": "metatarsal3_R",
+      "name_en": "Deep transverse metatarsal ligament 4, b",
+      "name_ja": "深横中足靱帯 4 b",
+      "position": [
+        -144.09,
+        -875.1,
+        69.24
+      ],
+      "method": "auto"
+    },
+    {
       "id": "mtp1_plate1_R",
       "bone": "metatarsal1_R",
       "name_en": "First MTP fusion plate, point 1",
@@ -32845,6 +33213,374 @@
         "w": 2.6,
         "h": 0.5
       }
+    },
+    {
+      "id": "morton_nerve1_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 1",
+      "name_ja": "総底側趾神経 1",
+      "position": [
+        110.2,
+        -867.07,
+        42.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve2_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 2",
+      "name_ja": "総底側趾神経 2",
+      "position": [
+        115.84,
+        -869.57,
+        55.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve3_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 3",
+      "name_ja": "総底側趾神経 3",
+      "position": [
+        121.49,
+        -872.47,
+        68.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve4_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 4",
+      "name_ja": "総底側趾神経 4",
+      "position": [
+        126.33,
+        -874.87,
+        79.25
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve5_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 5",
+      "name_ja": "総底側趾神経 5",
+      "position": [
+        129.96,
+        -875.87,
+        87.48
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve6_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 6",
+      "name_ja": "総底側趾神経 6",
+      "position": [
+        133.59,
+        -876.07,
+        95.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_nerve7_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Common plantar digital nerve, point 7",
+      "name_ja": "総底側趾神経 7",
+      "position": [
+        136.01,
+        -875.87,
+        101.21
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.0,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "morton_branch_a1_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve a, point 1",
+      "name_ja": "固有底側趾神経 a 1",
+      "position": [
+        136.01,
+        -875.87,
+        101.21
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a2_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve a, point 2",
+      "name_ja": "固有底側趾神経 a 2",
+      "position": [
+        137.41,
+        -874.97,
+        104.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a3_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve a, point 3",
+      "name_ja": "固有底側趾神経 a 3",
+      "position": [
+        139.12,
+        -873.86,
+        109.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a4_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve a, point 4",
+      "name_ja": "固有底側趾神経 a 4",
+      "position": [
+        144.01,
+        -876.08,
+        115.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_a5_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve a, point 5",
+      "name_ja": "固有底側趾神経 a 5",
+      "position": [
+        147.92,
+        -876.97,
+        123.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b1_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve b, point 1",
+      "name_ja": "固有底側趾神経 b 1",
+      "position": [
+        136.01,
+        -875.87,
+        101.21
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b2_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve b, point 2",
+      "name_ja": "固有底側趾神経 b 2",
+      "position": [
+        140.78,
+        -877.09,
+        103.82
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b3_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve b, point 3",
+      "name_ja": "固有底側趾神経 b 3",
+      "position": [
+        146.61,
+        -878.58,
+        107.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b4_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve b, point 4",
+      "name_ja": "固有底側趾神経 b 4",
+      "position": [
+        151.16,
+        -877.86,
+        113.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "morton_branch_b5_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Proper digital nerve b, point 5",
+      "name_ja": "固有底側趾神経 b 5",
+      "position": [
+        154.41,
+        -879.24,
+        122.15
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.7,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "transverse_metatarsal1_a_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 1, a",
+      "name_ja": "深横中足靱帯 1 a",
+      "position": [
+        94.41,
+        -870.66,
+        106.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal1_b_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 1, b",
+      "name_ja": "深横中足靱帯 1 b",
+      "position": [
+        114.58,
+        -871.44,
+        101.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal2_a_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 2, a",
+      "name_ja": "深横中足靱帯 2 a",
+      "position": [
+        114.58,
+        -871.44,
+        101.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal2_b_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 2, b",
+      "name_ja": "深横中足靱帯 2 b",
+      "position": [
+        126.91,
+        -871.78,
+        94.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal3_a_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 3, a",
+      "name_ja": "深横中足靱帯 3 a",
+      "position": [
+        126.91,
+        -871.78,
+        94.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal3_b_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 3, b",
+      "name_ja": "深横中足靱帯 3 b",
+      "position": [
+        135.42,
+        -872.67,
+        83.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal4_a_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 4, a",
+      "name_ja": "深横中足靱帯 4 a",
+      "position": [
+        135.42,
+        -872.67,
+        83.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "transverse_metatarsal4_b_L",
+      "bone": "metatarsal3_L",
+      "name_en": "Deep transverse metatarsal ligament 4, b",
+      "name_ja": "深横中足靱帯 4 b",
+      "position": [
+        144.23,
+        -875.09,
+        69.2
+      ],
+      "method": "auto"
     },
     {
       "id": "mtp1_plate1_L",

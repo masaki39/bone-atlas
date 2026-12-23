@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `morton-neuroma` and `morton-neurectomy`: the swollen digital nerve of the third web space and its removal (`mortonNerve`).
 - `plantar-fasciitis` and `plantar-fasciotomy`: the thickened plantar fascia and partial division of its medial part (`plantarFascia`).
 - `de-quervain` and `first-compartment-release`: the thickened first extensor compartment and its release (`firstCompartment`).
 - `periprosthetic-knee-fracture`, `periprosthetic-knee-plating` and `distal-femoral-replacement`: a fracture above a stable knee replacement, locked plating, and replacement of the distal femur (`periprostheticKneeFracture`, `distalFemoralReplacement`).

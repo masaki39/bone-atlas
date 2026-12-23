@@ -619,6 +619,7 @@ export class Implants {
       case "peronealTendons":
       case "firstCompartment":
       case "plantarFascia":
+      case "mortonNerve":
       case "retinaculumAnchors":
       case "retinaculumSutures":
       case "heelSlideScrew":
@@ -995,6 +996,8 @@ export class Implants {
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "mortonNerve":
+        return this.addMortonNerve(ctx, spec.side, !!spec.swollen, !!spec.torn, !!spec.released);
       case "plantarFascia":
         return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "firstCompartment":
@@ -2206,6 +2209,40 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** モートン病の神経と深横中足靱帯。こぶは最大の幅 約 7 mm (大きさと位置は推定) */
+  private addMortonNerve(ctx: SceneContext, side: Side, swollen: boolean, resected: boolean, released: boolean): void {
+    if (!ctx.atlas.landmarks.has(`morton_nerve1_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `morton-nerve-${side}`;
+    const [ax, bx] = ["a", "b"].map((x) => v3(ctx.local(`transverse_metatarsal3_${x}_${side}`)));
+    const across = bx.clone().sub(ax).setY(0).normalize();
+    const material = swollen ? this.materials.pressedNerve : this.materials.nerve;
+    const at = v3(ctx.local(`morton_nerve6_${side}`));
+    const lump = (p: THREE.Vector3) => 1 + (swollen ? 2.5 * Math.exp(-((p.distanceTo(at) / 5.5) ** 2)) : 0);
+    const path = (key: string, n: number): BellyPoint[] => {
+      const { w, h } = ctx.atlas.landmark(`${key}1_${side}`).meta as { w: number; h: number };
+      return new THREE.CatmullRomCurve3(Array.from({ length: n }, (_, i) => v3(ctx.local(`${key}${i + 1}_${side}`))), false, "centripetal").getSpacedPoints(n * 7).map((p) => ({ p, w: w * lump(p), h: h * (1 + (lump(p) - 1) * 0.8) }));
+    };
+    const trunk = path("morton_nerve", 7);
+    if (resected) g.add(new THREE.Mesh(bellyTube(trunk.slice(0, 20), across, [1, 1], 1, 6), this.materials.nerve));
+    else {
+      g.add(new THREE.Mesh(bellyTube(trunk, across, [1, 1], 1, 6), material));
+      for (const x of ["a", "b"]) g.add(new THREE.Mesh(bellyTube(path(`morton_branch_${x}`, 5), across, [0.5, 1], 1, 6), material));
+    }
+    for (let ray = 1; ray <= 4; ray++) {
+      const [a, b] = ["a", "b"].map((x) => v3(ctx.local(`transverse_metatarsal${ray}_${x}_${side}`)));
+      const dir = b.clone().sub(a).setY(0).normalize();
+      const along = new THREE.Vector3(-dir.z, 0, dir.x);
+      if (along.z < 0) along.negate();
+      const band = (from: number, to: number) => g.add(new THREE.Mesh(bellyTube([from, (from + to) / 2, to].map((t) => ({ p: a.clone().lerp(b, t), w: 5, h: 0.8 })), along, [0.4, 0.4]), this.materials.tendon));
+      if (released && ray === 3) {
+        band(0, 0.4);
+        band(0.6, 1);
+      } else band(0, 1);
+    }
+    this.attach(ctx, `metatarsal3_${side}`, ctx.local(`morton_nerve6_${side}`), g);
   }
 
   /** 足底腱膜。swollen: 踵の骨に付く所が約 3 → 6 mm に厚くなる。released: 内側の 2 本を踵のすぐ先で切り、端が離れる (切る幅と離れる量は推定) */
