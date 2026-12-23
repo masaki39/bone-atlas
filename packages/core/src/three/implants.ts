@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -1322,6 +1322,8 @@ export class Implants {
         return this.addSubacromialBursa(ctx, spec.side);
       case "acromialSpur":
         return this.addAcromialSpur(ctx, spec.side);
+      case "annularLigament":
+        return this.addAnnularLigament(ctx, spec.side, !!spec.moved);
       case "guyonCanal":
         return this.addGuyonCanal(ctx, spec.side, !!spec.torn);
       case "flexorRetinaculum":
@@ -4316,6 +4318,40 @@ export class Implants {
     g.name = `acromial-spur-${side}`;
     g.add(m);
     this.attach(ctx, `scapula_${side}`, fromLocal(f, [17, 30, 6]), g);
+  }
+
+  /**
+   * 橈骨頭をとめる輪状靱帯。尺骨の橈骨切痕の前の縁から、橈骨頭と頸部を回ってうしろの縁へ付く帯。
+   * slipped: 前外側が橈骨頭の縁を越えて、関節のすき間に入り込む (幅・厚さと、入り込む範囲は推定)
+   */
+  private addAnnularLigament(ctx: SceneContext, side: Side, slipped: boolean): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const { head, dir } = FOREARM_AXIS;
+    const up = new THREE.Vector3(...dir).negate();
+    const x = new THREE.Vector3(1, 0, 0).addScaledVector(up, -up.x).normalize();
+    const y = new THREE.Vector3().crossVectors(x, up); // 前向き
+    if (y.z < 0) y.negate();
+    const place = [[3.2, 11.5], [0, 11.6], [-3, 11], [-6, 9.6], [-9, 8.8]]; // [軸に沿う高さ, 半径]
+    const caught = [[8.4, 4.5], [8, 7.5], [7, 10], [4, 11.7], [0.5, 11.7]];
+    const rows = Array.from({ length: 17 }, (_, j) => Array.from({ length: 61 }, (_, i) => {
+      const deg = -135 + (275 * i) / 60;
+      const w = slipped ? THREE.MathUtils.smoothstep(Math.cos(((deg - 45) * Math.PI) / 180), -0.35, 0.55) : 0;
+      const t = (j / 16) * 4;
+      const k = Math.min(3, Math.floor(t));
+      const at = (q: number[][], c: number) => q[k][c] + (q[k + 1][c] - q[k][c]) * (t - k);
+      const [h, r] = [0, 1].map((c) => at(place, c) + (at(caught, c) - at(place, c)) * w);
+      const a = (deg * Math.PI) / 180;
+      const wide = r + 5 * w * (1 - w); // 縁を越える途中は、骨頭の角にかかって広がる
+      const q = new THREE.Vector3(...head).addScaledVector(up, h).addScaledVector(x, wide * Math.cos(a)).addScaledVector(y, wide * Math.sin(a));
+      return v3(fromLocal(f, [q.x, q.y, q.z]));
+    }));
+    const mesh = new THREE.Mesh(sheet(rows, 0, 1, undefined, true), this.materials.ligament);
+    mesh.userData.part = true;
+    const g = new THREE.Group();
+    g.name = `annular-ligament-${side}`;
+    g.add(mesh);
+    this.attach(ctx, `ulna_${side}`, fromLocal(f, head), g);
   }
 
   /** ギヨン管: 尺骨動脈と、豆状骨から屈筋支帯の上へ渡る天井の膜 (掌側手根靱帯)。open: 天井を縦に開いた状態 (形は推定) */

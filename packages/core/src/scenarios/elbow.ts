@@ -1,4 +1,4 @@
-import { capitellarOcd, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -105,6 +105,15 @@ const TRIAD_IMPLANTS: SceneSpec["implants"] = [{ kind: "coronoidScrew", side: "L
 const MONTEGGIA: SceneSpec = { soft: none, heading: 92, overlays: ["radiocapitellarL"] };
 const MONTEGGIA_FOCUS = ["olecranon_tip_L", "humeral_epicondyle_lateral_L", "monteggia_plate1_L", "monteggia_plate7_L", "elbow_ucl_exit2_L"];
 const monteggia: SceneSpec = { ...MONTEGGIA, fractures: monteggiaFracture("L") };
+
+/** 肘内障 (左)。前外側から見る。deg: 前腕の回内 */
+const PULLED_FOCUS = ["radial_head_center_L", "radial_neck_axis_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L"];
+const pulled = (deg: number, slipped: boolean): SceneSpec => ({
+  soft: none,
+  heading: 50,
+  fractures: forearmPronation("L", deg),
+  jointLigaments: [{ kind: "annularLigament", side: "L", moved: slipped }],
+});
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -1535,6 +1544,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The position, size, shape and number of the osteophytes and loose bodies", "The loss of extension before surgery (20°). Full extension is drawn after surgery, although a small loss often remains", "The capsule, arthroscope and ulnar nerve are not drawn"],
+    },
+  },
+  {
+    id: "pulled-elbow",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "肘内障 (左)",
+    name_en: "Pulled elbow (left, nursemaid's elbow)",
+    summary: "幼い子どもが手を引っぱられたときに、橈骨頭をとめる輪状靱帯 (うす赤い帯) が橈骨頭の縁を越え、上腕骨との間に入り込む。左肘を前外側から見た図。",
+    points: [
+      "6 か月〜6 歳の子どもに多い。肘を伸ばし、前腕を内へひねった (回内) 状態で手を引かれて起こる",
+      "骨が外れるのではなく、靱帯が関節に入り込む。骨の位置はほとんど変わらない",
+      "痛がって腕を使わなくなる。肘を少し曲げ、前腕を回内したまま、体の横に下げている",
+      "引っぱられたことがはっきりしていて、腫れや変形がなければ、多くは診察だけで分かる",
+      "転んだ・ぶつけた、腫れがある、押して痛む骨があるときは、骨折を疑って X 線を撮る",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: PULLED_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: pulled(0, false),
+    after: pulled(60, true),
+    beforeLabel: "正常 (回外位)",
+    afterLabel: "肘内障 (回内位)",
+    assumptions: ["輪状靱帯の幅・厚さと、関節に入り込む範囲", "前腕の回内の角度 (60°)", "骨は大人のモデル。肘は伸ばしたまま描いている"],
+    en: {
+      name: "Pulled elbow (left, nursemaid's elbow)",
+      summary: "When a young child is pulled by the hand, the annular ligament (pale red band) that holds the radial head slips over its rim and is caught between it and the humerus. The left elbow is seen from the front and outer side.",
+      points: [
+        "Most cases occur between 6 months and 6 years. The hand is pulled while the elbow is straight and the forearm is turned inward (pronated)",
+        "The bones do not dislocate. The ligament slips into the joint, and the bones hardly change position",
+        "The child is in pain and stops using the arm, holding it beside the body with the elbow slightly bent and the forearm pronated",
+        "With a clear history of a pull and no swelling or deformity, examination alone is usually enough",
+        "After a fall or a blow, or with swelling or a tender bone, a fracture is suspected and X-rays are taken",
+      ],
+      beforeLabel: "Normal (supinated)",
+      afterLabel: "Pulled elbow (pronated)",
+      assumptions: ["The width and thickness of the annular ligament and how much of it enters the joint", "How far the forearm is pronated (60°)", "The bones are an adult's. The elbow is drawn straight throughout"],
+    },
+  },
+  {
+    id: "pulled-elbow-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "elbow",
+    name_ja: "肘内障の徒手整復 (左、回内法)",
+    name_en: "Reduction of a pulled elbow (left, hyperpronation)",
+    summary: "肘を支えて前腕をさらに内へひねる (回内) と、関節に入り込んだ輪状靱帯 (うす赤い帯) が橈骨頭の縁を越えてもとの位置へ戻る。左肘を前外側から見た図。",
+    points: [
+      "片手で肘を支えて橈骨頭に指を当て、もう一方の手で前腕を強く回内する。戻るときにコクッという感じがある",
+      "前腕を外へひねりながら (回外) 肘を曲げる方法もある",
+      "1 回目で戻った割合は、116 人の比較試験で回内法 85%、回外・屈曲法 53%",
+      "戻ると、多くはまもなく腕を使い始める。戻らないときはもう一方の方法を試し、それでも使わなければ X 線で骨折を確かめる",
+      "くり返すことがある。1359 人の調査で、回内法のあと 4.0%、回外・屈曲法のあと 7.7%。手を引っぱらないように伝える",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: PULLED_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: pulled(60, true),
+    after: pulled(0, false),
+    steps: () => [pulled(90, true), pulled(90, false)],
+    stepLabels: ["前腕を強く回内する", "輪状靱帯がもとの位置へ戻る", "前腕を楽な位置へ戻す"],
+    beforeLabel: "整復前",
+    afterLabel: "整復後",
+    assumptions: ["輪状靱帯の幅・厚さと、関節に入り込む範囲", "前腕の回内の角度 (整復前 60°、整復のとき 90°)", "骨は大人のモデル。肘は伸ばしたまま描いている (実際は曲げて行うことが多い)"],
+    en: {
+      name: "Reduction of a pulled elbow (left, hyperpronation)",
+      summary: "With the elbow supported, turning the forearm further inward (pronation) lets the trapped annular ligament (pale red band) slip back over the rim of the radial head. The left elbow is seen from the front and outer side.",
+      points: [
+        "One hand supports the elbow with a finger on the radial head; the other firmly pronates the forearm. A click is felt as the ligament goes back",
+        "The alternative is to turn the forearm outward (supination) while bending the elbow",
+        "In a trial of 116 children the first attempt succeeded in 85% with hyperpronation and 53% with supination–flexion",
+        "Most children soon use the arm again. If not, the other maneuver is tried, and if the arm is still not used X-rays are taken to look for a fracture",
+        "It can happen again: in a series of 1,359 children, in 4.0% after hyperpronation and 7.7% after supination–flexion. Parents are told not to pull the child by the hand",
+      ],
+      steps: ["Firmly pronate the forearm", "The annular ligament slips back", "Return the forearm to a relaxed position"],
+      beforeLabel: "Before reduction",
+      afterLabel: "Reduced",
+      assumptions: ["The width and thickness of the annular ligament and how much of it enters the joint", "How far the forearm is pronated (60° before, 90° during reduction)", "The bones are an adult's. The elbow is drawn straight, although it is usually bent for the maneuver"],
     },
   },
 ];
