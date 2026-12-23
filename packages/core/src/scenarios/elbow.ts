@@ -1,4 +1,4 @@
-import { comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture } from "../fracture";
+import { capitellarOcd, comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture } from "../fracture";
 import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -14,6 +14,10 @@ const DISTAL_FOCUS = ["dh_lateral_plate7_L", "olecranon_tip_L", "humeral_epicond
 const distalBroken: SceneSpec = { fractures: [distalHumerusFracture("L", { spread: 5, up: 5, turn: 14 })], soft: none };
 /** 肘頭を切って上へよけ、関節面を見せる */
 const LIFTED = olecranonFracture("L", { gap: 42, back: 16, tilt: -35 });
+
+/** 上腕骨小頭の離断性骨軟骨炎 (左)。疾患は前から、移植は病巣を通る矢状断を外側から見る */
+const ocd = (stage: Parameters<typeof capitellarOcd>[1]): SceneSpec => ({ soft: none, fractures: [capitellarOcd("L", stage)] });
+const OCD_FOCUS = ["capitellum_center_L", "radial_head_center_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L"];
 
 /** 肘の内側側副靱帯 (左)。内側の斜め前から見るので、手前に重なる右腕を隠す */
 const UCL: SceneSpec = { soft: none, heading: -60 };
@@ -1075,6 +1079,95 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The position, direction and width of the holes (7 mm in the tuberosity, 3.2 mm in the far cortex), the depth of the tendon and the size of the button (12 × 4 mm)", "The shape of the muscle and the course of the tendon", "The posterior interosseous and lateral antebrachial cutaneous nerves and the brachialis are not drawn"],
+    },
+  },
+  {
+    id: "capitellar-ocd",
+    category: "disease",
+    topic: "lesion",
+    region: "elbow",
+    name_ja: "上腕骨小頭の離断性骨軟骨炎 (左)",
+    name_en: "Osteochondritis dissecans of the capitellum (left)",
+    summary: "肘の外側の丸い関節面 (上腕骨小頭) の一部 (紫) が、軟骨と骨ごと離れていく。進むと外れて、関節の中を動く (遊離体)。肘を伸ばした左肘を前から見た図。",
+    points: [
+      "成長期に肘を繰り返し使うスポーツ (野球・体操など) に多い。10〜17 歳が中心",
+      "投げるたびに橈骨頭が小頭へ押し付けられることと、骨端の血の巡りの乏しさが関わると考えられている",
+      "少年野球では、1 年に 1.8% の選手に新しく見つかる。見つかった人のうち痛みがあったのは 35% だけで、症状のないうちに画像で見つかることも多い",
+      "安定型は、成長軟骨が開いていて、X 線の変化が軽く、肘の動きが保たれている。投げるのを休めば治ることが多く、安定型の 17 人のうち 16 人が治ったという報告がある。不安定型では 22 人のうち 11 人だった",
+      "不安定型は、成長軟骨が閉じ、動きが 20° を超えて減り、X 線の変化も進んでいる。引っかかりや、急に動かなくなる症状は遊離体を疑う",
+      "肘を 45° 曲げて前から撮る X 線で見つけやすい。10 歳より下で小頭全体が変わるパンナー病は、自然に治る別の病気",
+    ],
+    groups: GROUPS,
+    focus: OCD_FOCUS,
+    hidden: HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => [ocd("loose")],
+    after: ocd("displaced"),
+    stepLabels: ["かけらのまわりに隙間ができる (不安定)", "外れて関節の中を動く (遊離体)"],
+    beforeLabel: "正常",
+    afterLabel: "遊離体",
+    assumptions: ["病巣の場所と大きさ (直径 9 mm、深さ 2.5 mm ほど)、かけらの動き", CHILD, "軟骨は描いていない"],
+    en: {
+      name: "Osteochondritis dissecans of the capitellum (left)",
+      summary: "Part of the rounded joint surface on the outer side of the elbow (capitellum, purple) separates with its cartilage and bone. In time it comes off and moves within the joint (loose body). The straight left elbow is seen from the front.",
+      points: [
+        "Common in growing athletes who load the elbow repeatedly, as in baseball and gymnastics. Most are 10–17 years old",
+        "The radial head pressing on the capitellum with every throw and the poor blood supply of the growing end of the bone are thought to play a part",
+        "It is newly found in 1.8% of youth baseball players each year. Only 35% of those found had pain, so many are found on imaging before they cause symptoms",
+        "Stable lesions have an open growth plate, mild changes on X-ray and preserved motion. Most heal with rest from throwing: 16 of 17 patients with stable lesions healed in one report, against 11 of 22 with unstable ones",
+        "Unstable lesions have a closed growth plate, more than 20° of lost motion and advanced changes on X-ray. Catching or sudden locking suggests a loose body",
+        "It is easier to see on a front X-ray taken with the elbow bent 45°. Panner disease, which affects the whole capitellum in children under 10, is a separate condition that heals by itself",
+      ],
+      steps: ["A gap forms around the fragment (unstable)", "The fragment comes off and moves in the joint (loose body)"],
+      beforeLabel: "Normal",
+      afterLabel: "Loose body",
+      assumptions: ["The site and size of the lesion (9 mm across, about 2.5 mm deep) and the movement of the fragment", CHILD_EN, "Cartilage is not drawn"],
+    },
+  },
+  {
+    id: "capitellar-osteochondral-transplantation",
+    category: "surgery",
+    topic: "correction",
+    region: "elbow",
+    name_ja: "上腕骨小頭への自家骨軟骨柱移植 (左)",
+    name_en: "Osteochondral autograft transplantation to the capitellum (left)",
+    summary: "傷んだ部分を円柱形にくり抜き、膝から採った軟骨付きの骨の柱 (オレンジ) をはめる。病巣を通る矢状断を外側から見た図。",
+    points: [
+      "直径 10 mm を超える大きい不安定な病巣や、小頭の外側の壁まで及ぶもの、ほかの治療で良くならないものに行う",
+      "小さい病巣では、かけらを取り除いて底に小さな孔をあけ、線維軟骨で埋める方法が選ばれる。離れていないかけらを留める方法もある",
+      "もとの競技レベルに戻れた割合は、骨軟骨柱移植で 94%、かけらの切除と骨への孔あけで 71%、かけらの固定で 64% というまとめがある。症例の集まりどうしの比較で、病巣の重さはそろっていない",
+      "柱の面は、まわりの軟骨の面と高さをそろえる",
+      "柱を採った膝に問題が残ることがある。1 本の太さは 9 mm までが勧められ、広い病巣には肋骨から採った骨と軟骨を使う方法もある",
+    ],
+    groups: GROUPS,
+    focus: OCD_FOCUS,
+    hidden: HIDDEN,
+    section: { landmark: "capitellum_center_L", plane: "sagittal", offset: 1, fill: true },
+    view: "left",
+    measures: [],
+    before: ocd("loose"),
+    steps: () => [ocd("bed")],
+    after: ocd("graft"),
+    stepLabels: ["傷んだ部分を円柱形にくり抜く", "膝から採った骨軟骨柱を、面の高さをそろえてはめる"],
+    beforeLabel: "手術前",
+    afterLabel: "移植後",
+    assumptions: [STEP_ASSUMPTION, "病巣の場所と大きさ、柱の太さ (9 mm) と深さ (8 mm ほど)。大きい病巣では数本を並べる", CHILD, "実際は肘を深く曲げて病巣を出す。図は伸ばしたまま。軟骨と、膝の採取部は描いていない"],
+    en: {
+      name: "Osteochondral autograft transplantation to the capitellum (left)",
+      summary: "The damaged area is cored out as a cylinder and a plug of bone with its cartilage from the knee (orange) is fitted. A sagittal slice through the lesion, seen from the outer side.",
+      points: [
+        "Used for unstable lesions over 10 mm across, those reaching the lateral wall of the capitellum, and those that do not improve with other treatment",
+        "For small lesions the fragment is removed and small holes are made in the base so that it fills with fibrocartilage. A fragment still in place can also be fixed",
+        "In a pooled analysis, 94% returned to their previous level of sport after this operation, 71% after removing the fragment and stimulating the marrow, and 64% after fixing the fragment. These are comparisons between case series, and the severity of the lesions was not matched",
+        "The surface of the plug is set level with the surrounding cartilage",
+        "Problems may remain in the donor knee. Plugs no wider than 9 mm each are advised, and bone with cartilage from a rib can be used for wide lesions",
+      ],
+      steps: ["Core out the damaged area as a cylinder", "Fit the osteochondral plug from the knee, level with the surface"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Transplanted",
+      assumptions: [STEP_ASSUMPTION_EN, "The site and size of the lesion, and the diameter (9 mm) and depth (about 8 mm) of the plug. Several plugs are used side by side for large lesions", CHILD_EN, "In surgery the elbow is bent deeply to expose the lesion; it is drawn straight here. Cartilage and the donor site in the knee are not drawn"],
     },
   },
 ];
