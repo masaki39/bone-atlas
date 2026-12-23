@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -14,6 +14,12 @@ const malunited = (closed: number): SceneSpec => ({ fractures: distalRadiusMalun
 
 /** マーデルング変形。tight: Vickers 靱帯が残る。corrected: ドーム状に切って戻した角度 */
 const madelungScene = (corrected: number | null, tight = false): SceneSpec => ({ fractures: madelung("L", corrected), soft: none, overlays: OVERLAYS, ...(tight && { jointLigaments: [{ kind: "vickers", side: "L" }] }) });
+
+/** 示指〜小指の MP 関節の関節リウマチの変形 (手の甲から見る) */
+const LONG = [2, 3, 4, 5] as const;
+const RHEUMATOID = { drift: 32, flexion: 22, volar: 7, proximal: 5 };
+const RA_FOCUS = ["metacarpal3_head_L", "finger2_pip_L", "finger4_pip_L", "finger5_mp_L", "ulnar_styloid_L"];
+const raHand = (m: Parameters<typeof rheumatoidFingers>[1]): SceneSpec => ({ fractures: rheumatoidFingers("L", m), soft: none });
 
 /** 小児の橈骨遠位骨端線損傷 (左)。青い板は成長軟骨 */
 const PLATE = { kind: "growthPlate", side: "L" } as const;
@@ -2156,6 +2162,87 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The depth of the wires and the length left outside (they are cut short outside the skin). They are drawn 0.9 mm thick", "The bend during surgery (60°) and the movement of the fragment", "Skin and nail are not drawn"],
+    },
+  },
+  {
+    id: "rheumatoid-hand",
+    category: "disease",
+    topic: "ossification",
+    region: "wrist",
+    name_ja: "手指の関節リウマチの変形 (左、MP 関節の尺側偏位)",
+    name_en: "Rheumatoid hand deformity (left, ulnar drift at the MCP joints)",
+    summary: "関節リウマチの炎症で指の付け根 (MP 関節) の靱帯と関節包がゆるみ、示指から小指までが小指の側へ流れる。基節骨は手のひらの側へずれ、指が伸ばしにくくなる。左手を手の甲から見た図。",
+    points: [
+      "MP 関節の変形は、小指の側への傾き (尺側偏位)、掌側への亜脱臼、曲がったまま伸びないこと (伸展不全) の組み合わせ",
+      "手指の変形のなかで尺側偏位がいちばん多い",
+      "スワンネック変形 (PIP 関節が反り、DIP 関節が曲がる) やボタン穴変形 (その逆) を伴うことがある",
+      "薬 (メトトレキサートや生物学的製剤など) で炎症を早く抑えることが、変形を防ぐ基本",
+      "伸筋腱が切れて指が伸びなくなることもある。急に伸びなくなったときは早めに手外科で診る",
+    ],
+    groups: GROUPS,
+    focus: RA_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: raHand(RHEUMATOID),
+    beforeLabel: "正常",
+    afterLabel: "関節リウマチ",
+    assumptions: ["指の傾き (尺側へ 32°)・屈曲 (22°) と、基節骨のずれ (掌側へ 7 mm、近位へ 5 mm)。4 本とも同じ量にしている", "骨のびらん、腫れた滑膜、伸筋腱のずれ、手首の変形、スワンネック変形・ボタン穴変形は描いていない"],
+    en: {
+      name: "Rheumatoid hand deformity (left, ulnar drift at the MCP joints)",
+      summary: "Inflammation in rheumatoid arthritis loosens the ligaments and capsule at the base of the fingers (MCP joints), and the index to little fingers drift towards the little-finger side. The proximal phalanges slip towards the palm and the fingers become hard to straighten. The left hand is seen from the back.",
+      points: [
+        "The MCP deformity combines a tilt towards the little finger (ulnar drift), palmar subluxation and an inability to straighten fully (extensor lag)",
+        "Ulnar drift is the most common deformity of the rheumatoid hand",
+        "Swan-neck deformity (the PIP joint hyperextends and the DIP joint flexes) or boutonnière deformity (the reverse) may accompany it",
+        "Early control of the inflammation with drugs such as methotrexate and biologics is the basis of prevention",
+        "Extensor tendons may rupture. A sudden loss of finger extension needs early review by a hand surgeon",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Rheumatoid arthritis",
+      assumptions: ["The tilt (32° ulnar) and flexion (22°) of the fingers and the shift of the proximal phalanges (7 mm palmar and 5 mm proximal), the same in all four fingers", "Bone erosions, swollen synovium, displaced extensor tendons, wrist deformity, and swan-neck or boutonnière deformities are not drawn"],
+    },
+  },
+  {
+    id: "mcp-silicone-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "MP 関節のシリコン人工関節置換 (左、示指〜小指)",
+    name_en: "Silicone MCP joint arthroplasty (left, index to little fingers)",
+    summary: "変形した中手骨の頭を切り取り、中手骨と基節骨の中に軸を差し込む一体型のシリコンの部品 (水色) を入れて、指の向きを戻す。左手を手の甲から見た図。",
+    points: [
+      "MP 関節の亜脱臼と尺側偏位が強く、指が伸ばせずに困っている人に行う",
+      "骨頭を切り取ってゆとりを作り、ゆるんだ橈側を締め、硬くなった尺側をゆるめて、指をまっすぐにする",
+      "指の傾きは手術前の平均 37° から 1 年後に 14° になり、7 年後も改善が保たれた。握力とつまむ力は良くならない",
+      "部品は年数とともに折れることがある。平均 14 年で 63% が折れていたという報告があるが、折れても困らず、入れ替えずに済む人が多い (入れ替えは 7%)",
+      "手術のあとは、装具で指の向きを保ちながら動かす",
+    ],
+    groups: GROUPS,
+    focus: RA_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: raHand(RHEUMATOID),
+    after: { ...raHand({ resected: true }), showResected: false, ghost: LONG.flatMap((k) => [`metacarpal${k}_L`, `finger${k}_L`]), implants: LONG.map((k) => ({ kind: "siliconeMcp" as const, side: "L" as const, finger: k })) },
+    steps: () => [{ ...raHand({ ...RHEUMATOID, resected: true }), showResected: false }, { ...raHand({ resected: true }), showResected: false }],
+    stepLabels: ["中手骨の頭を切り取る", "指の向きをまっすぐに戻す", "シリコンの人工関節を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "切り取る骨の量 (約 11 mm) と、部品の形・大きさ・軸の長さ。基節骨の側は削っていない", "指が完全にまっすぐに戻るものとして描いた。実際には少し傾きが残ることが多い。靱帯や腱の処置は描いていない"],
+    en: {
+      name: "Silicone MCP joint arthroplasty (left, index to little fingers)",
+      summary: "The deformed metacarpal heads are removed and one-piece silicone implants (light blue), whose stems slide into the metacarpal and the proximal phalanx, realign the fingers. The left hand is seen from the back.",
+      points: [
+        "For marked subluxation and ulnar drift at the MCP joints with fingers that cannot be opened",
+        "Removing the metacarpal heads makes room. The loose radial side is tightened and the tight ulnar side released to straighten the fingers",
+        "Mean ulnar drift fell from 37° before surgery to 14° at one year, and the improvement was maintained at seven years. Grip and pinch strength do not improve",
+        "Implants can break with time. One series found 63% broken at a mean of 14 years, but most cause no trouble and are not replaced (7% were revised)",
+        "After surgery the fingers are moved in a splint that keeps them in line",
+      ],
+      steps: ["The metacarpal heads are removed", "The fingers are brought back into line", "The silicone implants are inserted"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The amount of bone removed (about 11 mm) and the shape, size and stem length of the implants. The base of the proximal phalanx is not trimmed", "The fingers are drawn perfectly straight; some drift usually remains. Ligament and tendon work is not drawn"],
     },
   },
   {

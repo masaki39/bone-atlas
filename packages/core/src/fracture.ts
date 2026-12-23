@@ -32,7 +32,7 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
   // 手の骨の長軸に沿った座標系: 原点・近位・橈側の 3 点から作る (a は掌側)
-  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === MC4_FRAME ? ["metacarpal4_head", "metacarpal4_base", "metacarpal4_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PIP_FRAME ? ["finger2_pip", "finger2_pip_axis", "finger2_pip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : name === RING_FRAME ? ["finger4_mp", "finger4_mp_axis", "finger4_mp_radial"] : null;
+  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === MC4_FRAME ? ["metacarpal4_head", "metacarpal4_base", "metacarpal4_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PIP_FRAME ? ["finger2_pip", "finger2_pip_axis", "finger2_pip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : /^finger[2-5]Mp$/.test(name) ? ["mp", "mp_axis", "mp_radial"].map((x) => `${name.slice(0, 7)}_${x}`) : null;
   if (ray && atlas.landmarks.has(`${ray[0]}_${side}`)) {
     const [origin, base, radial] = ray.map((x) => atlas.landmark(`${x}_${side}`).position);
     const up = normalize(sub(base, origin));
@@ -1679,6 +1679,26 @@ export function ringFingerFlexion(side: Side, m: { mp?: number; pip?: number } =
     frame: `${RING_FRAME}_${side}`,
     fragments: [{ planes: [{ n: [0, 1, 0], k: RING_PIP[1] + 2 }], whole: true, rotate: [-mp, 0, 0] }, { planes: [], whole: true, pivot: RING_PIP, rotate: [-mp - pip, 0, 0], shift }],
   };
+}
+
+// ------------------------------------------------------------ 手指の関節リウマチ
+
+const LONG_FINGERS = [2, 3, 4, 5] as const;
+/** 中手骨の近位の向き (基節骨の座標系) と、人工関節のために切る高さ (骨頭の中心から近位へ mm。推定) */
+export const MCP_CUT: CutPlane = { n: [0.034, 0.972, 0.23], k: 6 };
+
+/**
+ * 示指〜小指の MP 関節の関節リウマチの変形。drift: 尺側への傾き、flexion: 屈曲 (度)、volar: 基節骨の付け根が掌側へ、proximal: 近位へずれる量 (mm)。
+ * resected: 人工関節のために中手骨頭を切り取る
+ */
+export function rheumatoidFingers(side: Side, m: { drift?: number; flexion?: number; volar?: number; proximal?: number; resected?: boolean } = {}): FractureSpec[] {
+  return LONG_FINGERS.flatMap((k): FractureSpec[] => {
+    const frame = `finger${k}Mp_${side}`;
+    return [
+      { bone: `finger${k}_${side}`, frame, fragments: [{ planes: [], pivot: [0, 0, 0], rotate: [-(m.flexion ?? 0), 0, -(m.drift ?? 0)], shift: [0, m.proximal ?? 0, m.volar ?? 0] }] },
+      ...(m.resected ? [{ bone: `metacarpal${k}_${side}`, frame, osteotomy: true, fragments: [{ planes: [MCP_CUT] }, { planes: [], removed: true }] }] : []),
+    ];
+  });
 }
 
 // ------------------------------------------------------------ 母指

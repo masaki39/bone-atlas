@@ -372,6 +372,7 @@ export type ImplantSpec =
   | { kind: "metaphysealScrew"; side: Side; index: 1 | 2 } // 大腿骨遠位の骨幹端の骨片を、成長軟骨に平行に留めるスクリュー
   | { kind: "hemiHamateScrew"; side: Side; index: 1 | 2 } // 中節骨にはめた有鈎骨の移植骨を留めるスクリュー
   | { kind: "epiphysealScrew"; side: Side } // 脛骨遠位の骨端を、成長軟骨に平行に留めるスクリュー
+  | { kind: "siliconeMcp"; side: Side; finger: 2 | 3 | 4 | 5 } // MP 関節のシリコン人工関節
   | { kind: "madelungPin"; side: Side; index: 1 | 2 } // マーデルング変形のドーム状骨切りを留める鋼線
   | { kind: "radiusPhysisPin"; side: Side; index: 1 | 2 } // 橈骨遠位骨端線損傷を茎状突起から留める鋼線
   | { kind: "lateralCondylePin"; side: Side; index: 1 | 2 } // 上腕骨外側顆骨折を外側から留める鋼線。1: 斜め上へ、2: 滑車へ

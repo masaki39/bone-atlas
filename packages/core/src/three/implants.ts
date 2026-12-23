@@ -467,6 +467,7 @@ export class Implants {
     inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
     capsule: new THREE.MeshStandardMaterial({ color: 0xd8a184, roughness: 0.6, side: THREE.DoubleSide }),
     frozenCapsule: new THREE.MeshStandardMaterial({ color: 0xcf5a45, roughness: 0.65, side: THREE.DoubleSide }),
+    silicone: new THREE.MeshStandardMaterial({ color: 0x6fb7e6, roughness: 0.4 }),
     paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
@@ -723,6 +724,7 @@ export class Implants {
       case "pelvicFixatorBars":
       case "madelungPin":
       case "vickers":
+      case "siliconeMcp":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -1039,6 +1041,8 @@ export class Implants {
         return this.addLagScrew(ctx, `hemi_hamate_screw${spec.index}_${spec.side}`, `hemi_hamate_screw${spec.index}_tip_${spec.side}`, 1.3, `hemi-hamate-screw-${spec.index}-${spec.side}`);
       case "epiphysealScrew":
         return this.addLagScrew(ctx, `epiphyseal_screw_${spec.side}`, `epiphyseal_screw_tip_${spec.side}`, 4, `epiphyseal-screw-${spec.side}`);
+      case "siliconeMcp":
+        return this.addSiliconeMcp(ctx, spec.side, spec.finger);
       case "madelungPin":
         return this.addElbowPin(ctx, spec.side, `madelung_pin${spec.index}`, "radius", 7, 1.1);
       case "radiusPhysisPin":
@@ -2083,6 +2087,38 @@ export class Implants {
     g.userData.axis = axis;
     g.add(cylinderBetween(a.clone().addScaledVector(axis, out), b, radius, this.materials.ti));
     this.attach(ctx, `${bone}_${side}`, b.toArray(), g);
+  }
+
+  /** MP 関節のシリコン人工関節。1 つの柔らかい部品で、2 本の軸のあいだの、背側が開いた薄い蝶番で曲がる (大きさは推定) */
+  private addSiliconeMcp(ctx: SceneContext, side: Side, finger: number): void {
+    const axes = limbAxes(ctx.atlas, `finger${finger}Mp_${side}`);
+    const ids = ["prox", "dist"].map((x) => `mcp_stem${finger}_${x}_${side}`);
+    if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const [rad, up, vol] = [axes.left, axes.up, axes.ant].map((a) => v3(a));
+    const o = v3(axes.origin);
+    const at = (l: number, u: number, a: number) => o.clone().addScaledVector(rad, l).addScaledVector(up, u).addScaledVector(vol, a);
+    const size = finger === 5 ? 0.82 : finger === 4 ? 0.88 : 1;
+    /** 角の丸い四角の輪。c: 中心、w・a0・a1: 幅の半分と、背側・掌側の縁 */
+    const ring = (c: THREE.Vector3, w: number, a0: number, a1: number) =>
+      Array.from({ length: 24 }, (_, i) => {
+        const t = (i / 24) * Math.PI * 2;
+        const [x, y] = [Math.cos(t), Math.sin(t)].map((v) => Math.sign(v) * Math.abs(v) ** 0.5);
+        return c.clone().addScaledVector(rad, x * w).addScaledVector(vol, (a0 + a1) / 2 + (y * (a1 - a0)) / 2);
+      });
+    const body = (u: number, w: number, a0: number, a1: number) => ring(at(0, u, 1), w * size, a0 * size, a1 * size);
+    const [tipP, tipD] = ids.map((id) => v3(ctx.local(id)));
+    const stem = (from: THREE.Vector3, tip: THREE.Vector3, t: number, r: number) => ring(from.clone().lerp(tip, t), r * size, -r * 0.85 * size, r * 0.85 * size);
+    const rings = [
+      stem(at(0, 5.2, 1), tipP, 1, 1.2), stem(at(0, 5.2, 1), tipP, 0.02, 2.6),
+      body(5.1, 5.6, -4.6, 4.6), body(1.8, 5.6, -4.6, 4.6), body(1, 5.4, 1.4, 4.4), body(0, 5.4, 1.6, 4.2), body(-0.6, 5.4, -4.2, 4.4), body(-3.2, 5.4, -4.2, 4.4),
+      stem(at(0, -3.3, 1), tipD, 0.02, 2.4), stem(at(0, -3.3, 1), tipD, 1, 1.1),
+    ];
+    // 両端のふた (中心へ縮める)
+    const close = (r: THREE.Vector3[]) => { const c = r.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(r.length); return r.map(() => c.clone()); };
+    const all = [close(rings[0]), ...rings, close(rings[rings.length - 1])];
+    const mesh = new THREE.Mesh(toCreasedNormals(loft(side === "L" ? all : all.reverse()), Math.PI / 5), this.materials.silicone);
+    mesh.name = `silicone-mcp${finger}-${side}`;
+    this.attach(ctx, `metacarpal${finger}_${side}`, tipP.toArray(), mesh);
   }
 
   /** 人工橈骨頭。頭の大きさと高さは、もとの橈骨頭に合わせる (軸の長さと太さは推定) */
