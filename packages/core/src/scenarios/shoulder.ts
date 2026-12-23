@@ -53,6 +53,8 @@ const LHB_VIEW: SceneSpec = { soft: none, heading: 40, ghost: ["scapula_L"] };
 /** 腱固定術: 筋腹と骨の間にあるアンカーが見えるように、外側のやや前から寄って見る */
 const TENODESIS_VIEW: SceneSpec = { soft: none, heading: -20, ghost: ["scapula_L", "humerus_L"] };
 const TENODESIS_FOCUS = ["acromion_inferior_L", "biceps_long13_L", "biceps_short1_L", "biceps_tenodesis_tip_L"];
+// 下部僧帽筋の移行術: 筋の全体が見えるように、真うしろに近い向きから見る
+const TRAPEZIUS_TORN: SceneSpec = { ...massiveTorn, heading: -12 };
 const LHB_HIDDEN = ["clavicle_L", ...OTHER_SHOULDER, ...["radius", "ulna"].map((b) => `${b}_R`)];
 const LHB_GROUPS = ["shoulder", "forearm"];
 
@@ -635,6 +637,69 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The width of the graft (22 mm) and its thickness (5.6 mm), chosen to fit under the acromion", "The position, direction and size of the anchors and the course of the sutures", "In practice the graft is tensioned with the arm abducted. Sutures between the graft and the remaining cuff are not drawn"],
+    },
+  },
+  {
+    id: "lower-trapezius-transfer",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "下部僧帽筋の移行術 (左)",
+    name_en: "Lower trapezius tendon transfer (left)",
+    summary: "縫い戻せない広範囲断裂で、肩甲棘に付く下部僧帽筋の腱を外し、アキレス腱の移植腱 (橙) を継ぎ足して大結節へつなぐ。棘下筋の代わりに腕を外へ回す。",
+    points: [
+      "棘上筋と棘下筋が縫い戻せず、腕を外へ回す力が弱い、関節の変形が少ない肩が対象。肩甲下筋が残っているか修復できること、三角筋と僧帽筋が働くことが条件",
+      "下部僧帽筋は T4〜T12 から起こり、肩甲棘に付く。引く向きが棘下筋に近く、腕を下ろした位置では、広背筋の移行より外へ回す力の効率がよい",
+      "腱が短く大結節まで届かないため、移植腱を継ぎ足す。移植腱は棘下筋と三角筋の間を通し、大結節に内外 2 列のアンカーで留める",
+      "副神経が肩甲骨の内側 3〜4 cm を通るので、筋を内側へはがすときに傷つけない",
+      "17 肩の報告で、挙上は平均 30°、外旋は平均 35° 改善した。大結節側で移植腱がはがれたものが 6 肩 (35%) あった",
+    ],
+    groups: ["shoulder", "thoracic"],
+    focus: ["T3_spinous", "T9_spinous", "acromion_inferior_L", "cuff_lateral1_L"],
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "posterior",
+    measures: m("AHD-L"),
+    before: { ...TRAPEZIUS_TORN, jointLigaments: [...massiveTorn.jointLigaments!, { kind: "lowerTrapezius", side: "L" }] },
+    after: {
+      ...TRAPEZIUS_TORN,
+      fractures: undefined,
+      jointLigaments: [...massiveTorn.jointLigaments!, { kind: "lowerTrapezius", side: "L", moved: true }],
+      implants: [{ kind: "cuffAnchors", side: "L" }, { kind: "trapeziusGraft", side: "L" }, { kind: "trapeziusGraftSutures", side: "L" }, { kind: "trapeziusWeave", side: "L" }],
+    },
+    steps: (before, after) => {
+      const released: SceneSpec = { ...before, jointLigaments: [...massiveTorn.jointLigaments!, { kind: "lowerTrapezius", side: "L", released: true }] };
+      return [released, { ...released, fractures: undefined, implants: after.implants!.slice(0, 3) }];
+    },
+    stepLabels: ["下部僧帽筋の腱を肩甲棘から外す", "移植腱を大結節に留める", "移植腱と下部僧帽筋の腱を縫い合わせる"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [
+      STEP_ASSUMPTION,
+      "下部僧帽筋の輪郭と厚さ、肩甲棘に付く範囲、移したあとの腱の端の位置",
+      "移植腱の幅 (11〜19 mm) と厚さ (4 mm)、通り道、縫い合わせる長さ (約 3 cm) と糸の数",
+      "骨頭が上がった量 (4.5 mm) と、手術で元の高さに戻ること。実際の戻り方は肩によって違う",
+      "実際は腕を大きく外へ回した位置で縫い合わせる。僧帽筋の上部・中部、三角筋、小円筋、肋骨は描いていない",
+    ],
+    en: {
+      name: "Lower trapezius tendon transfer (left)",
+      summary: "For a massive tear that cannot be repaired, the lower trapezius tendon is taken off the scapular spine, lengthened with an Achilles tendon graft (orange) and joined to the greater tuberosity. It turns the arm outwards in place of the infraspinatus.",
+      points: [
+        "For shoulders with an irreparable supraspinatus and infraspinatus, weak external rotation and little arthritis. The subscapularis must be intact or repairable, and the deltoid and trapezius must work",
+        "The lower trapezius runs from T4–T12 to the scapular spine. It pulls in nearly the same direction as the infraspinatus, and with the arm at the side it has better leverage for external rotation than a latissimus dorsi transfer",
+        "The tendon is too short to reach the greater tuberosity, so a graft is added. It passes between the infraspinatus and the deltoid and is held to the tuberosity with two rows of anchors",
+        "The spinal accessory nerve runs 3–4 cm medial to the scapula and must be protected when the muscle is freed medially",
+        "In a series of 17 shoulders, elevation improved by a mean of 30° and external rotation by 35°. The graft pulled off the tuberosity in 6 (35%)",
+      ],
+      steps: ["Take the lower trapezius tendon off the scapular spine", "Fix the graft to the greater tuberosity", "Sew the graft to the lower trapezius tendon"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Transferred",
+      assumptions: [
+        STEP_ASSUMPTION_EN,
+        "The outline and thickness of the lower trapezius, the extent of its attachment to the scapular spine, and where the tendon ends after the transfer",
+        "The width (11–19 mm) and thickness (4 mm) of the graft, its course, the length of the overlap (about 3 cm) and the number of stitches",
+        "The upward migration of the head (4.5 mm) and its return to the normal height after surgery. How far it really comes down varies",
+        "In practice the tendons are sewn with the arm turned well outwards. The upper and middle trapezius, deltoid, teres minor and ribs are not drawn",
+      ],
     },
   },
   {

@@ -63,6 +63,7 @@ import scapholunate  # noqa: E402
 import tfcc  # noqa: E402
 import tension  # noqa: E402
 import thumb  # noqa: E402
+import trapezius  # noqa: E402
 import ucl  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -364,6 +365,8 @@ def main() -> None:
         both_column.add_both_column(lm, meshes[f"hip_{s}"], s)
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
+    for s in ("R", "L"):
+        trapezius.add_trapezius(lm, meshes, s)
     lm.translate(origin)
     for j in joints:
         j["pivot"] = [round(float(c - o), 2) for c, o in zip(j["pivot"], origin)]

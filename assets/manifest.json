@@ -46172,6 +46172,1032 @@
         3.18
       ],
       "method": "auto"
+    },
+    {
+      "id": "trapezius_graft1_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 1",
+      "name_ja": "下部僧帽筋の移行の移植腱 1",
+      "position": [
+        -92.99,
+        475.32,
+        -79.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.5,
+        "h": 2.0,
+        "ax": 0.23,
+        "ay": 0.96,
+        "az": -0.15
+      }
+    },
+    {
+      "id": "trapezius_graft2_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 2",
+      "name_ja": "下部僧帽筋の移行の移植腱 2",
+      "position": [
+        -102.99,
+        478.82,
+        -72.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 2.0,
+        "ax": 0.2,
+        "ay": 0.96,
+        "az": -0.17
+      }
+    },
+    {
+      "id": "trapezius_graft3_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 3",
+      "name_ja": "下部僧帽筋の移行の移植腱 3",
+      "position": [
+        -116.99,
+        483.82,
+        -59.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.5,
+        "h": 2.0,
+        "ax": 0.22,
+        "ay": 0.95,
+        "az": -0.2
+      }
+    },
+    {
+      "id": "trapezius_graft4_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 4",
+      "name_ja": "下部僧帽筋の移行の移植腱 4",
+      "position": [
+        -130.99,
+        490.82,
+        -47.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 2.0,
+        "ax": 0.29,
+        "ay": 0.93,
+        "az": -0.22
+      }
+    },
+    {
+      "id": "trapezius_graft5_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 5",
+      "name_ja": "下部僧帽筋の移行の移植腱 5",
+      "position": [
+        -143.99,
+        496.82,
+        -39.48
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 2.0,
+        "ax": 0.42,
+        "ay": 0.85,
+        "az": -0.31
+      }
+    },
+    {
+      "id": "trapezius_graft6_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 6",
+      "name_ja": "下部僧帽筋の移行の移植腱 6",
+      "position": [
+        -162.02,
+        514.24,
+        -24.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.0,
+        "ax": 0.85,
+        "ay": 0.45,
+        "az": 0.27
+      }
+    },
+    {
+      "id": "trapezius_graft7_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 7",
+      "name_ja": "下部僧帽筋の移行の移植腱 7",
+      "position": [
+        -166.16,
+        524.17,
+        -14.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 2.0,
+        "ax": 0.92,
+        "ay": 0.29,
+        "az": 0.27
+      }
+    },
+    {
+      "id": "trapezius_graft8_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 8",
+      "name_ja": "下部僧帽筋の移行の移植腱 8",
+      "position": [
+        -172.07,
+        526.12,
+        -2.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 2.0,
+        "ax": 0.72,
+        "ay": 0.28,
+        "az": 0.64
+      }
+    },
+    {
+      "id": "trapezius_graft9_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius graft, point 9",
+      "name_ja": "下部僧帽筋の移行の移植腱 9",
+      "position": [
+        -180.66,
+        525.17,
+        0.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 1.2,
+        "ax": 0.4,
+        "ay": 0.16,
+        "az": 0.9
+      }
+    },
+    {
+      "id": "lower_trapezius1_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 1",
+      "name_ja": "下部僧帽筋 1",
+      "position": [
+        -1.33,
+        361.0,
+        -67.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 113.7,
+        "h": 1.0,
+        "ax": 0.01,
+        "ay": 1.0,
+        "az": -0.1
+      }
+    },
+    {
+      "id": "lower_trapezius2_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 2",
+      "name_ja": "下部僧帽筋 2",
+      "position": [
+        -12.66,
+        378.04,
+        -69.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 95.08,
+        "h": 2.5,
+        "ax": 0.03,
+        "ay": 0.99,
+        "az": -0.1
+      }
+    },
+    {
+      "id": "lower_trapezius3_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 3",
+      "name_ja": "下部僧帽筋 3",
+      "position": [
+        -23.99,
+        395.08,
+        -71.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 78.12,
+        "h": 3.03,
+        "ax": 0.05,
+        "ay": 0.99,
+        "az": -0.11
+      }
+    },
+    {
+      "id": "lower_trapezius4_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 4",
+      "name_ja": "下部僧帽筋 4",
+      "position": [
+        -35.32,
+        412.12,
+        -73.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 62.93,
+        "h": 3.31,
+        "ax": 0.08,
+        "ay": 0.99,
+        "az": -0.11
+      }
+    },
+    {
+      "id": "lower_trapezius5_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 5",
+      "name_ja": "下部僧帽筋 5",
+      "position": [
+        -46.66,
+        429.16,
+        -77.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 49.26,
+        "h": 3.6,
+        "ax": 0.14,
+        "ay": 0.98,
+        "az": -0.12
+      }
+    },
+    {
+      "id": "lower_trapezius6_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 6",
+      "name_ja": "下部僧帽筋 6",
+      "position": [
+        -57.99,
+        446.2,
+        -82.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 36.67,
+        "h": 2.9,
+        "ax": 0.22,
+        "ay": 0.96,
+        "az": -0.14
+      }
+    },
+    {
+      "id": "lower_trapezius7_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 7",
+      "name_ja": "下部僧帽筋 7",
+      "position": [
+        -69.32,
+        463.24,
+        -86.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 24.89,
+        "h": 2.2,
+        "ax": 0.4,
+        "ay": 0.9,
+        "az": -0.16
+      }
+    },
+    {
+      "id": "lower_trapezius8_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 8",
+      "name_ja": "下部僧帽筋 8",
+      "position": [
+        -80.66,
+        480.28,
+        -82.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.21,
+        "h": 1.75,
+        "ax": 0.78,
+        "ay": 0.59,
+        "az": -0.2
+      }
+    },
+    {
+      "id": "lower_trapezius9_R",
+      "bone": "scapula_R",
+      "name_en": "Lower trapezius, point 9",
+      "name_ja": "下部僧帽筋 9",
+      "position": [
+        -91.99,
+        497.32,
+        -78.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.18,
+        "h": 1.3,
+        "ax": 0.92,
+        "ay": -0.36,
+        "az": -0.14
+      }
+    },
+    {
+      "id": "trapezius_moved1_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 1",
+      "name_ja": "移した下部僧帽筋 1",
+      "position": [
+        -1.33,
+        361.0,
+        -69.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 113.7,
+        "h": 1.0,
+        "ax": 0.01,
+        "ay": 1.0,
+        "az": -0.1
+      }
+    },
+    {
+      "id": "trapezius_moved2_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 2",
+      "name_ja": "移した下部僧帽筋 2",
+      "position": [
+        -15.72,
+        375.97,
+        -73.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 96.73,
+        "h": 2.5,
+        "ax": 0.0,
+        "ay": 1.0,
+        "az": -0.09
+      }
+    },
+    {
+      "id": "trapezius_moved3_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 3",
+      "name_ja": "移した下部僧帽筋 3",
+      "position": [
+        -30.12,
+        390.95,
+        -76.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 81.28,
+        "h": 3.03,
+        "ax": 0.0,
+        "ay": 1.0,
+        "az": -0.09
+      }
+    },
+    {
+      "id": "trapezius_moved4_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 4",
+      "name_ja": "移した下部僧帽筋 4",
+      "position": [
+        -44.51,
+        405.93,
+        -80.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 67.48,
+        "h": 3.31,
+        "ax": -0.01,
+        "ay": 1.0,
+        "az": -0.08
+      }
+    },
+    {
+      "id": "trapezius_moved5_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 5",
+      "name_ja": "移した下部僧帽筋 5",
+      "position": [
+        -58.91,
+        420.91,
+        -84.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 55.12,
+        "h": 3.6,
+        "ax": -0.01,
+        "ay": 1.0,
+        "az": -0.07
+      }
+    },
+    {
+      "id": "trapezius_moved6_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 6",
+      "name_ja": "移した下部僧帽筋 6",
+      "position": [
+        -73.3,
+        435.89,
+        -87.56
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 43.7,
+        "h": 2.9,
+        "ax": -0.03,
+        "ay": 1.0,
+        "az": -0.06
+      }
+    },
+    {
+      "id": "trapezius_moved7_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 7",
+      "name_ja": "移した下部僧帽筋 7",
+      "position": [
+        -87.7,
+        450.86,
+        -83.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 32.61,
+        "h": 2.2,
+        "ax": -0.05,
+        "ay": 1.0,
+        "az": -0.03
+      }
+    },
+    {
+      "id": "trapezius_moved8_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 8",
+      "name_ja": "移した下部僧帽筋 8",
+      "position": [
+        -102.09,
+        465.84,
+        -79.32
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 21.28,
+        "h": 1.75,
+        "ax": -0.09,
+        "ay": 1.0,
+        "az": 0.03
+      }
+    },
+    {
+      "id": "trapezius_moved9_R",
+      "bone": "scapula_R",
+      "name_en": "Transferred lower trapezius, point 9",
+      "name_ja": "移した下部僧帽筋 9",
+      "position": [
+        -116.49,
+        480.82,
+        -74.86
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.62,
+        "h": 1.3,
+        "ax": -0.26,
+        "ay": 0.94,
+        "az": 0.24
+      }
+    },
+    {
+      "id": "trapezius_graft1_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 1",
+      "name_ja": "下部僧帽筋の移行の移植腱 1",
+      "position": [
+        92.86,
+        475.3,
+        -79.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.5,
+        "h": 2.0,
+        "ax": -0.23,
+        "ay": 0.96,
+        "az": -0.15
+      }
+    },
+    {
+      "id": "trapezius_graft2_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 2",
+      "name_ja": "下部僧帽筋の移行の移植腱 2",
+      "position": [
+        102.86,
+        478.8,
+        -72.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 2.0,
+        "ax": -0.2,
+        "ay": 0.96,
+        "az": -0.17
+      }
+    },
+    {
+      "id": "trapezius_graft3_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 3",
+      "name_ja": "下部僧帽筋の移行の移植腱 3",
+      "position": [
+        116.86,
+        483.8,
+        -59.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.5,
+        "h": 2.0,
+        "ax": -0.22,
+        "ay": 0.95,
+        "az": -0.2
+      }
+    },
+    {
+      "id": "trapezius_graft4_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 4",
+      "name_ja": "下部僧帽筋の移行の移植腱 4",
+      "position": [
+        130.86,
+        490.8,
+        -47.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.0,
+        "h": 2.0,
+        "ax": -0.29,
+        "ay": 0.93,
+        "az": -0.22
+      }
+    },
+    {
+      "id": "trapezius_graft5_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 5",
+      "name_ja": "下部僧帽筋の移行の移植腱 5",
+      "position": [
+        143.86,
+        496.8,
+        -39.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 7.5,
+        "h": 2.0,
+        "ax": -0.42,
+        "ay": 0.85,
+        "az": -0.31
+      }
+    },
+    {
+      "id": "trapezius_graft6_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 6",
+      "name_ja": "下部僧帽筋の移行の移植腱 6",
+      "position": [
+        161.38,
+        514.13,
+        -24.28
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 2.0,
+        "ax": -0.86,
+        "ay": 0.44,
+        "az": 0.27
+      }
+    },
+    {
+      "id": "trapezius_graft7_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 7",
+      "name_ja": "下部僧帽筋の移行の移植腱 7",
+      "position": [
+        165.56,
+        524.21,
+        -14.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 2.0,
+        "ax": -0.92,
+        "ay": 0.29,
+        "az": 0.27
+      }
+    },
+    {
+      "id": "trapezius_graft8_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 8",
+      "name_ja": "下部僧帽筋の移行の移植腱 8",
+      "position": [
+        171.53,
+        526.25,
+        -3.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.5,
+        "h": 2.0,
+        "ax": -0.72,
+        "ay": 0.28,
+        "az": 0.64
+      }
+    },
+    {
+      "id": "trapezius_graft9_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius graft, point 9",
+      "name_ja": "下部僧帽筋の移行の移植腱 9",
+      "position": [
+        180.0,
+        525.01,
+        0.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 1.2,
+        "ax": -0.4,
+        "ay": 0.16,
+        "az": 0.9
+      }
+    },
+    {
+      "id": "lower_trapezius1_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 1",
+      "name_ja": "下部僧帽筋 1",
+      "position": [
+        -1.33,
+        361.0,
+        -67.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 113.7,
+        "h": 1.0,
+        "ax": 0.01,
+        "ay": 1.0,
+        "az": -0.1
+      }
+    },
+    {
+      "id": "lower_trapezius2_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 2",
+      "name_ja": "下部僧帽筋 2",
+      "position": [
+        10.32,
+        378.03,
+        -69.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 95.05,
+        "h": 2.5,
+        "ax": -0.01,
+        "ay": 0.99,
+        "az": -0.1
+      }
+    },
+    {
+      "id": "lower_trapezius3_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 3",
+      "name_ja": "下部僧帽筋 3",
+      "position": [
+        21.97,
+        395.07,
+        -71.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 78.07,
+        "h": 3.03,
+        "ax": -0.03,
+        "ay": 0.99,
+        "az": -0.11
+      }
+    },
+    {
+      "id": "lower_trapezius4_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 4",
+      "name_ja": "下部僧帽筋 4",
+      "position": [
+        33.62,
+        412.11,
+        -73.87
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 62.86,
+        "h": 3.31,
+        "ax": -0.07,
+        "ay": 0.99,
+        "az": -0.11
+      }
+    },
+    {
+      "id": "lower_trapezius5_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 5",
+      "name_ja": "下部僧帽筋 5",
+      "position": [
+        45.27,
+        429.15,
+        -77.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 49.17,
+        "h": 3.6,
+        "ax": -0.12,
+        "ay": 0.99,
+        "az": -0.12
+      }
+    },
+    {
+      "id": "lower_trapezius6_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 6",
+      "name_ja": "下部僧帽筋 6",
+      "position": [
+        56.92,
+        446.19,
+        -82.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 36.55,
+        "h": 2.9,
+        "ax": -0.21,
+        "ay": 0.97,
+        "az": -0.14
+      }
+    },
+    {
+      "id": "lower_trapezius7_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 7",
+      "name_ja": "下部僧帽筋 7",
+      "position": [
+        68.56,
+        463.22,
+        -86.19
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 24.74,
+        "h": 2.2,
+        "ax": -0.39,
+        "ay": 0.91,
+        "az": -0.16
+      }
+    },
+    {
+      "id": "lower_trapezius8_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 8",
+      "name_ja": "下部僧帽筋 8",
+      "position": [
+        80.21,
+        480.26,
+        -82.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.05,
+        "h": 1.75,
+        "ax": -0.78,
+        "ay": 0.6,
+        "az": -0.21
+      }
+    },
+    {
+      "id": "lower_trapezius9_L",
+      "bone": "scapula_L",
+      "name_en": "Lower trapezius, point 9",
+      "name_ja": "下部僧帽筋 9",
+      "position": [
+        91.86,
+        497.3,
+        -78.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.18,
+        "h": 1.3,
+        "ax": -0.92,
+        "ay": -0.36,
+        "az": -0.14
+      }
+    },
+    {
+      "id": "trapezius_moved1_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 1",
+      "name_ja": "移した下部僧帽筋 1",
+      "position": [
+        -1.33,
+        361.0,
+        -69.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 113.7,
+        "h": 1.0,
+        "ax": 0.01,
+        "ay": 1.0,
+        "az": -0.1
+      }
+    },
+    {
+      "id": "trapezius_moved2_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 2",
+      "name_ja": "移した下部僧帽筋 2",
+      "position": [
+        13.39,
+        375.97,
+        -73.49
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 96.74,
+        "h": 2.5,
+        "ax": 0.01,
+        "ay": 1.0,
+        "az": -0.09
+      }
+    },
+    {
+      "id": "trapezius_moved3_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 3",
+      "name_ja": "移した下部僧帽筋 3",
+      "position": [
+        28.1,
+        390.95,
+        -77.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 81.28,
+        "h": 3.03,
+        "ax": 0.01,
+        "ay": 1.0,
+        "az": -0.09
+      }
+    },
+    {
+      "id": "trapezius_moved4_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 4",
+      "name_ja": "移した下部僧帽筋 4",
+      "position": [
+        42.81,
+        405.92,
+        -80.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 67.49,
+        "h": 3.31,
+        "ax": 0.02,
+        "ay": 1.0,
+        "az": -0.08
+      }
+    },
+    {
+      "id": "trapezius_moved5_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 5",
+      "name_ja": "移した下部僧帽筋 5",
+      "position": [
+        57.52,
+        420.9,
+        -84.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 55.13,
+        "h": 3.6,
+        "ax": 0.03,
+        "ay": 1.0,
+        "az": -0.07
+      }
+    },
+    {
+      "id": "trapezius_moved6_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 6",
+      "name_ja": "移した下部僧帽筋 6",
+      "position": [
+        72.23,
+        435.87,
+        -87.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 43.72,
+        "h": 2.9,
+        "ax": 0.04,
+        "ay": 1.0,
+        "az": -0.06
+      }
+    },
+    {
+      "id": "trapezius_moved7_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 7",
+      "name_ja": "移した下部僧帽筋 7",
+      "position": [
+        86.94,
+        450.85,
+        -83.75
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 32.63,
+        "h": 2.2,
+        "ax": 0.06,
+        "ay": 1.0,
+        "az": -0.03
+      }
+    },
+    {
+      "id": "trapezius_moved8_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 8",
+      "name_ja": "移した下部僧帽筋 8",
+      "position": [
+        101.65,
+        465.82,
+        -79.27
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 21.3,
+        "h": 1.75,
+        "ax": 0.1,
+        "ay": 0.99,
+        "az": 0.03
+      }
+    },
+    {
+      "id": "trapezius_moved9_L",
+      "bone": "scapula_L",
+      "name_en": "Transferred lower trapezius, point 9",
+      "name_ja": "移した下部僧帽筋 9",
+      "position": [
+        116.36,
+        480.8,
+        -74.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.62,
+        "h": 1.3,
+        "ax": 0.26,
+        "ay": 0.94,
+        "az": 0.24
+      }
     }
   ],
   "joints": [
