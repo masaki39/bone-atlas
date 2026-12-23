@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `guyon-canal-syndrome` and `guyon-canal-release`, with `guyonCanal` and `guyonNerve.swollen`.
 - `hook-of-hamate-fracture` and `hook-of-hamate-excision`, with `hookOfHamateFracture` and `guyonNerve`.
 - `medial-epicondyle-fracture` and `medial-epicondyle-screw-fixation`, with `medialEpicondyleFracture` and `epicondyleScrew`.
 - `tibial-eminence-fracture` and `tibial-eminence-suture-fixation`, with `tibialEminenceFracture`, `eminenceTunnel` and `eminenceSuture`.
