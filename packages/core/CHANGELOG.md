@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `knee-osteochondritis-dissecans` and `knee-osteochondritis-fixation`: a loosening piece of the medial femoral condyle and its fixation with two headless screws (`kneeOsteochondritis`, `kneeOcdScrew`).
 - `patellofemoral-osteoarthritis` and `patellofemoral-arthroplasty`: an axial slice of the lateral type, and replacement of the trochlea and patella (`patellofemoralJoint`).
 - `subtalar-arthritis` and `subtalar-arthrodesis`: worn posterior facets and a two-screw fusion (`subtalarFusionScrew`).
 - `tarsal-coalition` and `tarsal-coalition-resection`: a calcaneonavicular bar and its resection with a fat graft (`tarsalCoalition`, `coalitionResection`).

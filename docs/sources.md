@@ -376,6 +376,11 @@
 | 人工膝蓋大腿関節の 10 年後の残存 | 登録データで 85%、全置換術 95% | 一致 (全文) | [PMC12901212](https://pmc.ncbi.nlm.nih.gov/articles/PMC12901212) |
 | 人工膝蓋大腿関節の再置換の理由 | 脛骨との関節の関節症の進行 42% | 一致 (全文。続いて痛み 16%、ゆるみ 13%) | [PMC12167627](https://pmc.ncbi.nlm.nih.gov/articles/PMC12167627) |
 | 人工膝蓋大腿関節が向かない膝 | 大腿骨と脛骨のあいだの関節症 | 一致 (全文) | [PMC8897539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897539) |
+| 膝離断性骨軟骨炎の部位 | 内側顆 約 64〜85%、外側顆 15〜33%、両膝 15〜30% | 一致 (全文。63.6〜85%、15〜32.5%) | [PMC13241550](https://pmc.ncbi.nlm.nih.gov/articles/PMC13241550) |
+| 膝離断性骨軟骨炎の、手術によらない治療 | 安定していて成長が終わる前なら 3〜6 か月 | 一致 (全文) | [PMC13241550](https://pmc.ncbi.nlm.nih.gov/articles/PMC13241550) |
+| 引っかかり・ロッキングの意味 | 不安定な病巣か遊離体 | 一致 (全文) | [PMC11049496](https://pmc.ncbi.nlm.nih.gov/articles/PMC11049496)、[PMC11346800](https://pmc.ncbi.nlm.nih.gov/articles/PMC11346800) |
+| 離断性骨軟骨炎の固定の対象と方法 | 割れておらず戻せるかけら。線維を取り、孔をあけ、必要なら骨移植 | 一致 (全文) | [PMC13241550](https://pmc.ncbi.nlm.nih.gov/articles/PMC13241550) |
+| 吸収される素材の欠点 | 折れる、腫れが続く (6 か月の MRI で 37%・39%) | 一致 (全文) | [PMC13241550](https://pmc.ncbi.nlm.nih.gov/articles/PMC13241550) |
 
 ## 作者が確認した推定値
 
