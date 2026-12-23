@@ -743,6 +743,11 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
   ];
 }
 
+/** 膝蓋骨の下の端の、うしろ寄りを少し削る (膝蓋腱炎の手術。範囲は推定) */
+export function trimmedPatellarPole(side: Side): FractureSpec {
+  return { bone: `patella_${side}`, osteotomy: true, fragments: [{ planes: [{ n: [0, -0.8, -0.6], k: 13.2 }, { n: [0, -1, 0], k: 11 }], removed: true }, { planes: [] }] };
+}
+
 /** オスグッド病で張り出した脛骨結節。amount: 1 で張り出し、0 で平ら (張り出しの量は推定) */
 export function prominentTubercle(side: Side, amount = 1): FractureSpec {
   return { bone: `tibia_${side}`, fragments: [], bump: { center: [13, -25, 31], dir: [0, 0.15, 1], half: 60, radius: 17, rise: 6, swell: true, amount, fine: true } };
