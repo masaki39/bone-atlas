@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lumbar-facet-cyst` and `facet-cyst-decompression`, with `MassSpec` tissue `cyst` and site `facet`.
 - `giant-cell-tumor` and `giant-cell-tumor-curettage`, with `condylarWindow`, `femoralGiantCellTumor` and `condylarCement`.
 - `blount-disease` and `blount-tibial-osteotomy`, with `blountTibia` and `blountWires`.
 - `medial-subtalar-dislocation`, `lateral-subtalar-dislocation` and `subtalar-dislocation-reduction`, with `subtalarDislocation`.

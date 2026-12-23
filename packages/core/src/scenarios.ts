@@ -130,6 +130,12 @@ const overTheTop = (upper: string, lower: string, contralateral: boolean): CutSp
 
 const LSS_ROOTS = withRoots(LSS, ["L4", "L5"], [{ root: "L4", by: "recess" }, { root: "L5", by: "recess" }]);
 
+/** 椎間関節嚢腫 (L4/5 左)。硬膜管がつぶれる割合は推定 */
+const FACET_CYST = withRoots({
+  pose: discHeight("L4", -0.25),
+  soft: { degenerated: ["L4"], flavum: LSS_NORMAL_FLAVUM, masses: [{ bone: "L4", tissue: "cyst", site: "facet", side: "L" }], cordCompression: { L4: 0.75 } },
+}, ["L4", "L5"], [{ root: "L5", by: "recess", side: "L" }]);
+
 const CDH_C56: SceneSpec = {
   pose: discHeight("C5", -0.35),
   soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "paracentral", side: "L", size: 8, migration: -1.5 }], roots: nerveRoots(["C5", "C6", "C7"], [{ root: "C6", by: "hernia", side: "L" }]), cordCompression: { C5: 0.7, C6: 0.85 } },
@@ -354,6 +360,62 @@ const DEFS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "狭窄",
     assumptions: [ROOT_ASSUMPTION],
+  },
+  {
+    id: "lumbar-facet-cyst",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    name_ja: "腰椎の椎間関節嚢腫 (L4/5 左)",
+    name_en: "Lumbar facet (synovial) cyst, L4/5 left",
+    summary: "L4/5 の水平断。傷んだ椎間関節の内側から袋 (青緑) がふくらみ、外側陥凹で L5 の根を、後ろの外側から硬膜管を圧迫する。",
+    points: [
+      "約 3 分の 2 が L4/5 にできる。腰椎でもっともよく動き、負担のかかる高さ",
+      "椎間関節の変形性関節症に伴う。変性すべり症を 30〜40% に合併する",
+      "症状の多くは片側の神経根症 (92%)。ヘルニアとよく似るが、袋は神経の後ろにある",
+      "袋が破れて自然に消えることがある",
+      "MRI で椎間関節につながる袋を確かめ、すべりの動きを立位の側面像や前後屈の像で調べる",
+    ],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L4"],
+    view: "superior",
+    section: { landmark: "L4_inf_post", offset: 1, fill: true },
+    measures: [L.discHeight("L4"), L.slip("L4")],
+    before: withRoots({ soft: { flavum: LSS_NORMAL_FLAVUM } }, ["L4", "L5"]),
+    after: FACET_CYST,
+    beforeLabel: "正常",
+    afterLabel: "嚢腫",
+    assumptions: [ROOT_ASSUMPTION, "嚢腫の位置と大きさ (左右 10 mm・上下 16 mm・前後 11 mm)"],
+  },
+  {
+    id: "facet-cyst-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "椎間関節嚢腫の摘出術 (L4/5 左)",
+    name_en: "Excision of a lumbar facet cyst, L4/5 left",
+    summary: "左の椎弓の縁と関節の内側を削って入り、硬膜からていねいに剥がして嚢腫を取る。L5 の根と硬膜管の圧迫がなくなる。",
+    points: [
+      "神経の症状が続くときに行う。背部痛と下肢痛は、固定の有無によらず約 9 割で良くなったと報告されている",
+      "嚢腫は硬膜に癒着していることがあり、剥がすときの硬膜の損傷に注意する",
+      "関節を削りすぎると不安定になるので、外側の半分以上を残す",
+      "固定を加えると嚢腫の再発が減るという報告と、変わらないという報告がある。すべりの動きが大きいときに固定を考える",
+      "針で吸い出す方法は、うまくいかない割合が 50〜100% と高い",
+    ],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L4"],
+    view: "superior",
+    section: { landmark: "L4_inf_post", offset: 1, fill: true },
+    measures: [L.slip("L4")],
+    before: FACET_CYST,
+    after: { ...withRoots({ pose: FACET_CYST.pose, soft: { degenerated: ["L4"], flavum: [{ joint: "L3", thickness: 2.5 }] } }, ["L4", "L5"]), cuts: overTheTop("L4", "L5", false) },
+    steps: (before, after) => [{ ...before, cuts: after.cuts }],
+    stepLabels: ["左の椎弓の縁と関節の内側を削る", "嚢腫と黄色靱帯を取り、神経の圧迫をなくす"],
+    beforeLabel: "嚢腫",
+    afterLabel: "摘出後",
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "嚢腫の位置と大きさ、骨を削る範囲"],
   },
 
   // ======================================================== 頸椎の疾患
