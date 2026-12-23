@@ -2168,6 +2168,32 @@ export function proximalPhalanxFracture(side: Side, m: { extension?: number; sho
   return [{ bone: `finger2_${side}`, frame: `${PP_FRAME}_${side}`, fragments: [{ planes: [{ n: [0.08, 1, 0.12], k: 0 }] }, { planes: [], pivot: [0, 0, 0], rotate: [extension, 0, 0], shift: [0, shortening, -dorsal] }] }];
 }
 
+/** 基節骨の骨幹の粉砕: 付け根側と先の骨片の境目 (高さ)。間が 4 つに割れる (位置・割れ方は推定) */
+const PP_CRUSH: [CutPlane, CutPlane] = [{ n: [0.18, 1, 0.12], k: -5 }, { n: [0.15, -1, 0.1], k: 17 }];
+const PP_VOLAR: CutPlane = { n: [0.35, 0, 1], k: -0.8 };
+const PP_SPLIT: CutPlane = { n: [1, 0.25, 0], k: -2.6 };
+
+/** 示指の基節骨の骨幹部粉砕骨折。amount: 1 で短縮して曲がり、砕けた骨片が散った状態、0 で長さと向きを戻した状態 */
+export function comminutedPhalanxFracture(side: Side, amount = 1): FractureSpec[] {
+  const t = amount;
+  const piece = (planes: CutPlane[], shift: Local, rotate: Local): FragmentSpec => ({ planes, pivot: [0, -11, 0], shift: shift.map((v) => v * (0.12 + 0.88 * t)) as Local, rotate: rotate.map((v) => v * t) as Local });
+  const other = (p: CutPlane): CutPlane => ({ n: p.n.map((v) => -v) as Local, k: -p.k });
+  return [{
+    bone: `finger2_${side}`,
+    frame: `${PP_FRAME}_${side}`,
+    fragments: [
+      { planes: [PP_CRUSH[0]] },
+      { planes: [PP_CRUSH[1]], pivot: [0, -17, 0], rotate: [18 * t, 0, 9 * t], shift: [-1.5 * t, 5 * t, -1.5 * t] },
+      piece([PP_VOLAR, PP_SPLIT], [1.6, 1, 3], [-22, 0, -14]),
+      piece([PP_VOLAR], [-1.8, 2, 2.4], [14, 0, 20]),
+      piece([other(PP_VOLAR), PP_SPLIT], [3.6, 1.5, -1], [0, 20, -24]),
+      piece([], [-2.6, 2.5, -2.2], [12, -14, 12]),
+    ],
+  }];
+}
+/** 基節骨の創外固定 (基節骨の座標)。levels: 付け根側と先の 2 本ずつのピンの高さ、center: 通る中心、dir: 外へ出る向き (橈背側)、depth: 反対の皮質までの深さ、length: 外へ出る長さ、bar: 棒までの距離 (mm)。推定 */
+export const PHALANX_FIXATOR = { frame: PP_FRAME, levels: [5, 0, -21.5, -26.5], center: [-0.2, 0.9] as [number, number], dir: [0.8, 0, -0.6] as Local, depth: 4.5, length: 27, bar: 21 };
+
 /** 示指の基節骨の内軟骨腫: 中心と、左右・長さ・掌背の半径 (基節骨の座標。mm。膨らんだ骨の中に収まるように決めた推定) */
 export const ENCHONDROMA = { frame: PP_FRAME, center: [-0.3, -6, -0.8] as Local, size: [5.9, 11.5, 4.4] as Local };
 

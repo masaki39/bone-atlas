@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `phalanx-external-fixation`, with `comminutedPhalanxFracture` and the implants `phalanxFixatorPins` and `phalanxFixatorBar`.
 - `rheumatoid-forefoot` and `rheumatoid-forefoot-reconstruction`, with `rheumatoidLesserToes` and the implant `lesserRayWires`.
 - `talar-osteonecrosis` and `total-talar-replacement`, with `talarNecrosis` and the fragment material `ceramic`.
 - `femoral-head-insufficiency-fracture`, with `insufficiencyFracture`.

@@ -34,8 +34,10 @@ jobs:
           node-version: 24
       # 必要なライブラリは実行環境に入っている。--with-deps は apt の配布が遅い日に 8 分かかったので付けない
       - run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 && "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --only-shell chromium
+      # インストールは順番に行う (同時だと pnpm の同じ保管場所への書き込みがぶつかって失敗することがある)。2 回目は保管場所から写すだけなので速い
       - run: |
-          for d in base head; do (cd $d && pnpm install --frozen-lockfile && pnpm site:build) & pids="$pids $!"; done
+          for d in base head; do (cd $d && pnpm install --frozen-lockfile); done
+          for d in base head; do (cd $d && pnpm site:build) & pids="$pids $!"; done
           for p in $pids; do wait $p; done
       - run: node head/tools/shots-diff.mjs base/apps/standalone/dist head/apps/standalone/dist shots
         env:
