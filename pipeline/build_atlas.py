@@ -51,7 +51,7 @@ import humeral_shaft  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import compartments, cubitus_varus, extensor_hood, fai, femoral_physis, forearm_dislocation, guided_growth, lucl, madelung, pip, radius_malunion, radius_physis, rheumatoid, supracondylar, tibial_physis, tibial_tubercle, transitional, wrist_arthritis, wrist_extensors  # noqa: E402
+import compartments, cubitus_varus, extensor_hood, fai, femoral_physis, forearm_dislocation, guided_growth, lucl, madelung, pip, radius_malunion, radius_physis, rheumatoid, supracondylar, tibial_physis, tibial_tubercle, transitional, wrist_arthritis, wrist_extensors, wrist_fusion  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -412,6 +412,7 @@ def main() -> None:
         phalanx.add_phalanx(lm, meshes, s)
         scapholunate.add_scapholunate(lm, meshes, s)
         wrist_arthritis.add_wrist_arthritis(lm, meshes, s)
+        wrist_fusion.add_wrist_fusion(lm, meshes, s)
         tfcc.add_tfcc(lm, meshes, s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
         humeral_shaft.add_humeral_shaft(lm, meshes[f"humerus_{s}"], s)
