@@ -457,6 +457,11 @@
 | シャルコー足の切断の危険 | 年 3% (潰瘍なし)、23% (潰瘍あり) | 一致 (全文。総説の引用) | [PMC13711758](https://pmc.ncbi.nlm.nih.gov/articles/PMC13711758) |
 | シャルコー足の内固定の成績 | 歩行 94.1%、感染 21.8%、固定具の不具合 31.6%、再手術 31.7% | 一致 (全文) | [PMC13711758](https://pmc.ncbi.nlm.nih.gov/articles/PMC13711758) |
 | 髄内ボルトの使い方 | 第1中足骨頭から距骨へ逆行性。1 本だけでは移動しやすく、プレートやスクリューを足す | 一致 (全文) | [PMC10929278](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929278)、[PMC10103930](https://pmc.ncbi.nlm.nih.gov/articles/PMC10103930) |
+| Salter 骨盤骨切りの年齢 | 1 歳半から 6 歳まで | 一致 (全文) | [PMC4511625](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511625)、[PMC6090183](https://pmc.ncbi.nlm.nih.gov/articles/PMC6090183) |
+| Salter 骨盤骨切りの支点・移植骨・固定 | 恥骨結合を支点に回す。くさびの底は上前腸骨棘と下前腸骨棘の距離ほど。鋼線 2 本 | 一致 (全文) | [PMC13797400](https://pmc.ncbi.nlm.nih.gov/articles/PMC13797400)、[PMC6090183](https://pmc.ncbi.nlm.nih.gov/articles/PMC6090183)、[PMC3491789](https://pmc.ncbi.nlm.nih.gov/articles/PMC3491789) |
+| Salter 骨盤骨切りの前後の臼蓋角 | 44.5° → 19.0° (平均) | 一致 (全文) | [PMC13797400](https://pmc.ncbi.nlm.nih.gov/articles/PMC13797400) |
+| Salter の最初の 80 関節の人工股関節への置換 | 33 年で 3.8% | 一致 (全文。総説の引用) | [PMC6090183](https://pmc.ncbi.nlm.nih.gov/articles/PMC6090183) |
+| 観血整復を妨げるもの | 関節包の狭窄、線維脂肪組織、肥厚した大腿骨頭靱帯、内反した関節唇 | 一致 (全文) | [PMC3491789](https://pmc.ncbi.nlm.nih.gov/articles/PMC3491789) |
 
 ## 作者が確認した推定値
 

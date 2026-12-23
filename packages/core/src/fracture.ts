@@ -1132,8 +1132,10 @@ function composeTurns(turns: Turn[]): Required<Turn> {
     return [0, 1, 2].map((i) => q[i] + c[i] + (point ? (t.shift?.[i] ?? 0) : 0)) as Local;
   }, v);
   const [x, y, z] = [move([1, 0, 0], false), move([0, 1, 0], false), move([0, 0, 1], false)];
-  return { pivot: [0, 0, 0], rotate: [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((r) => (r * 180) / Math.PI) as Local, shift: move([0, 0, 0], true) };
+  return { pivot: [0, 0, 0], rotate: eulerOf(x, y, z), shift: move([0, 0, 0], true) };
 }
+/** 回したあとの 3 つの軸 (l・u・a) から、FragmentSpec の rotate の角度 (度) を求める */
+const eulerOf = (x: Vec3, y: Vec3, z: Vec3): Local => [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((r) => (r * 180) / Math.PI) as Local;
 
 /**
  * 先天性内反足。それぞれ角度 (度。推定) で、0 なら正常。
@@ -2089,6 +2091,32 @@ export function acetabularDysplasia(side: Side, { dysplasia = 0, correction }: {
 export function dislocatedHip(side: Side, m: { lateral?: number; up?: number; posterior?: number; flexion?: number; abduction?: number } = {}): FractureSpec {
   const { lateral = 0, up = 0, posterior = 0, flexion = 0, abduction = 0 } = m;
   return { bone: `femur_${side}`, osteotomy: true, fragments: [{ planes: [], pivot: HEAD_CENTER, rotate: [-flexion, 0, abduction], shift: [lateral, up, -posterior] }] };
+}
+
+/** Salter 骨盤骨切りの面 (下が寛骨臼の側) と、支点になる恥骨結合・坐骨切痕の縁。pipeline/salter.py と同じ (推定) */
+const SALTER_PLANE: CutPlane = { n: [0, -1, 0.113], k: -45 };
+const SALTER_HINGE: [Local, Local] = [[-81, -6, 46], [-24, 42, -27]];
+
+/** 2 点を通る軸のまわりの回転 (度) を、原点を支点にした回転とずれにする */
+function turnAbout([p, q]: [Local, Local], angle: number): Required<Turn> {
+  const d = normalize(sub(q, p));
+  const [s, c] = [Math.sin((angle * Math.PI) / 180), Math.cos((angle * Math.PI) / 180)];
+  const spin = (v: Vec3): Vec3 => add(add(scale(v, c), scale(cross(d, v), s)), scale(d, dot(d, v) * (1 - c)));
+  const [x, y, z] = [spin([1, 0, 0]), spin([0, 1, 0]), spin([0, 0, 1])];
+  return { pivot: [0, 0, 0], rotate: eulerOf(x, y, z), shift: add(p, spin(scale(p, -1))) as Local };
+}
+
+/**
+ * 発育性股関節形成不全の浅い寛骨臼と、Salter 骨盤骨切り。腸骨を坐骨切痕から前へ横に切り、
+ * 寛骨臼の側を恥骨結合と坐骨切痕を結ぶ軸のまわりに angle 度倒す。大腿骨は寛骨臼といっしょに動く。
+ */
+export function salterOsteotomy(side: Side, { dysplasia, angle }: { dysplasia: number; angle: number }): FractureSpec[] {
+  const swing = turnAbout(SALTER_HINGE, angle);
+  const [lateral, up, a] = swing.shift; // 骨頭の中心 (寛骨の原点) の動き
+  return [
+    { bone: `hip_${side}`, turn: { from: 34, to: 72, angle: dysplasia }, osteotomy: true, fragments: [{ planes: [SALTER_PLANE], ...swing }, { planes: [] }] },
+    dislocatedHip(side, { lateral, up, posterior: -a }),
+  ];
 }
 
 /** 大腿骨頭が寛骨臼から外れた位置と、股関節の角度。shift は寛骨の座標 (外側・上・前。mm)、角度は度 */

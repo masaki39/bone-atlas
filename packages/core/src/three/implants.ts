@@ -707,6 +707,8 @@ export class Implants {
       case "elbowProsthesis":
       case "hammertoeWire":
       case "charcotBeam":
+      case "salterGraft":
+      case "salterWire":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -875,6 +877,10 @@ export class Implants {
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
+      case "salterGraft":
+        return this.addSalterGraft(ctx, spec.side);
+      case "salterWire":
+        return this.addFingerWire(ctx, spec.side, `salter_wire${spec.index}`, 1.5);
       case "charcotBeam":
         return this.addLongBolt(ctx, spec.side, `charcot_${spec.column}`, spec.column === "medial" ? 3.25 : 2.75);
       case "discoidSutures":
@@ -1836,6 +1842,24 @@ export class Implants {
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
     this.attach(ctx, ctx.atlas.landmark(`${key}_tip_${side}`).bone, b.toArray(), g);
+  }
+
+  /** Salter 骨盤骨切りの移植骨。上の切り口と、寛骨臼の側の骨片と一緒に動いた下の切り口のあいだを埋める */
+  private addSalterGraft(ctx: SceneContext, side: Side): void {
+    const bone = `hip_${side}`;
+    const ids = Array.from({ length: 12 }, (_, i) => `salter_cut${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const base = ctx.segmentFor(bone, ctx.local(ids[0]));
+    const upper = ids.map((id) => v3(ctx.local(id)));
+    const lower = upper.map((p) => {
+      const q = p.clone().add(new THREE.Vector3(0, -1, 0));
+      const seg = ctx.segmentFor(bone, q.toArray());
+      for (const g of [seg, base]) g.updateWorldMatrix(true, false);
+      return base.worldToLocal(seg.localToWorld(q));
+    });
+    const mesh = new THREE.Mesh(solidBand(side === "L" ? [upper, lower] : [lower, upper]), this.materials.graft);
+    mesh.name = `salter-graft-${side}`;
+    this.attach(ctx, bone, ctx.local(ids[0]), mesh);
   }
 
   /** 頭のない長いボルト。先と手元の 1/5 にねじ山を付ける (太さは推定) */
