@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -658,6 +658,7 @@ export class Implants {
       case "volarPlate":
       case "volarPegs":
       case "tibialPlate":
+      case "medialTibialTray":
       case "tibialKeel":
       case "tibialNail":
       case "tibialLock":
@@ -755,6 +756,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lag", 10.5);
       case "femoralLock":
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
+      case "medialTibialTray":
+        return this.addMedialTibialTray(ctx, spec.side, spec.part);
       case "tibialKeel":
         return this.addTibialKeel(ctx, spec.side);
       case "paoScrew":
@@ -2215,6 +2218,37 @@ export class Implants {
       g.add(profile([...arc(R + 0.3, -12, 13), [13, top], [-12, top]], -12.5, 12.5, this.materials.polyethylene));
     }
     this.attach(ctx, `tibia_${side}`, ctx.local(id), g);
+  }
+
+  /** 単顆置換の脛骨の部品。骨切りの面の輪郭を、面に直角に押し出す (厚さは推定) */
+  private addMedialTibialTray(ctx: SceneContext, side: Side, part: "tray" | "insert"): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    const ids = Array.from({ length: 24 }, (_, i) => `uka_tray${i + 1}_${side}`);
+    if (!f || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const t = THREE.MathUtils.degToRad(UKA_SLOPE);
+    const up = v3(f.up).multiplyScalar(Math.cos(t)).addScaledVector(v3(f.ant), -Math.sin(t));
+    const x = v3(f.left);
+    const y = up.clone().cross(x);
+    const p = ids.map((id) => v3(ctx.local(id)));
+    const o = p.reduce((s, q) => s.add(q), new THREE.Vector3()).divideScalar(p.length);
+    const basis = new THREE.Matrix4().makeBasis(x, y, up).setPosition(o);
+    const shrink = part === "insert" ? 0.95 : 1;
+    const flat = p.map((q) => new THREE.Vector2(q.clone().sub(o).dot(x) * shrink, q.clone().sub(o).dot(y) * shrink));
+    // 受け皿は骨切りの面から 3 mm、インサートはその上から大腿骨の部品に触れる高さまで
+    const [from, to] = part === "tray" ? [0, 3] : [3, 7.2 - UKA_CUT];
+    const body = new THREE.ExtrudeGeometry(new THREE.Shape(new THREE.SplineCurve([...flat, flat[0]]).getPoints(72)), { depth: to - from - 1, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 2 }).translate(0, 0, from + 0.5);
+    const g = new THREE.Group();
+    g.name = `medial-tibial-${part}-${side}`;
+    g.userData.axis = v3(f.ant);
+    g.add(new THREE.Mesh(body, part === "tray" ? this.materials.ti : this.materials.polyethylene));
+    if (part === "tray") {
+      // 骨に差し込む前後に長いひれ
+      const fore = v3(f.ant).multiplyScalar(Math.cos(t)).addScaledVector(v3(f.up), Math.sin(t));
+      for (const a of [-9, -3, 3, 9]) g.add(cylinderBetween(new THREE.Vector3().addScaledVector(fore, a), new THREE.Vector3().addScaledVector(fore, a).addScaledVector(up, -8), 1.8, this.materials.ti, 1.2));
+      for (const m of g.children.slice(1)) m.position.add(o);
+    }
+    g.children[0].applyMatrix4(basis);
+    this.attach(ctx, `tibia_${side}`, p[0].toArray(), g);
   }
 
   /** 橈側手根屈筋腱。half: 半分を採ったあと */

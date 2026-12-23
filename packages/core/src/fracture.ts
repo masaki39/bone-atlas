@@ -1690,6 +1690,35 @@ export function kneeTibia(side: Side, { varus = 0, narrowing = 0, correction = 0
   ];
 }
 
+// ------------------------------------------------------------ 単顆置換 (内側)
+
+/** 内側の顆だけの骨切り: 遠位・後方・その間の斜め。顆間窩より内側で、前は膝蓋骨と向き合う面の手前まで (mm。推定) */
+const MEDIAL_CONDYLE = kneePlane([-1, 0, 0], 8);
+const UKA_FEMUR: CutPlane[][] = [
+  [kneePlane([0, -1, 0], -14), MEDIAL_CONDYLE, kneePlane([0, 0, -1], -19)],
+  [kneePlane([0, 0, -1], 22), MEDIAL_CONDYLE, kneePlane([0, -1, 0], -40)],
+  [kneePlane([0, -DIAG, -DIAG], -4 * DIAG), MEDIAL_CONDYLE],
+];
+/** 脛骨の内側: 関節面を後ろへ 5° 下がるように切る面と、前十字靱帯の付着部のすぐ内側を縦に切る面。pipeline/uka.py と同じ */
+export const UKA_SLOPE = 5;
+export const UKA_CUT = -5.5;
+const UKA_TIBIA: CutPlane[] = [{ n: [0, Math.cos((UKA_SLOPE * Math.PI) / 180), -Math.sin((UKA_SLOPE * Math.PI) / 180)], k: UKA_CUT }, { n: [-1, 0, 0], k: 12 }];
+
+/**
+ * 内側型の変形性膝関節症と、内側だけの人工膝関節 (単顆置換)。脛骨の部品は `medialTibialTray` で描く。
+ * varus: 脛骨近位の内反 (手術でも変えない)、narrowing: 内側の裂隙が狭くなった分の内反 (度)。
+ * stage: cut は骨を切った状態、implant は大腿骨の部品をかぶせた状態。
+ */
+export function partialKnee(side: Side, { varus = 0, narrowing = 0, stage }: { varus?: number; narrowing?: number; stage?: "cut" | "implant" } = {}): FractureSpec[] {
+  const bend = { from: -6, to: -60, angle: -varus };
+  const move: FragmentSpec = { planes: [], ...tilted(-narrowing) };
+  return [
+    { bone: `femur_${side}`, osteotomy: true, fragments: [...(stage ? UKA_FEMUR.map((planes): FragmentSpec => ({ planes, ...(stage === "cut" ? { removed: true } : { material: "metal" }) })) : []), { planes: [] }] },
+    { bone: `tibia_${side}`, bend, osteotomy: true, fragments: [...(stage ? [{ ...move, planes: UKA_TIBIA, removed: true }] : []), move] },
+    { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [move] },
+  ];
+}
+
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
 export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   const [tip, apex, head, prox, dist] = ["femoral_lag_tip", "femoral_head_apex", "femoral_head_center", "femoral_shaft_prox", "femoral_shaft_dist"].map((id) => get(`${id}_${side}`));
