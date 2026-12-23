@@ -146,6 +146,13 @@ const hook = (fracture?: Parameters<typeof hookOfHamateFracture>[1]): SceneSpec 
   jointLigaments: (["carpalTendons", "medianNerve", "flexorRetinaculum", "guyonNerve"] as const).map((kind) => ({ kind, side: "L" })),
 });
 
+/** ギヨン管での尺骨神経の圧迫 (左)。手のひらの側から、小指側を大きく見る */
+const guyon = (swollen = false, torn = false): SceneSpec => ({
+  soft: none,
+  jointLigaments: [{ kind: "flexorRetinaculum", side: "L" }, { kind: "guyonNerve", side: "L", ...(swollen && { swollen }) }, { kind: "guyonCanal", side: "L", ...(torn && { torn }) }],
+});
+const GUYON_FOCUS = ["retinaculum1_1_L", "retinaculum1_6_L", "median_web232_L", "metacarpal5_base_L"];
+
 /** ばね指 (左の示指)。手のひらの側から、A1 滑車のまわりを大きく見る */
 const triggerFinger = (released: boolean): SceneSpec => ({ ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", swollen: true, ...(released && { released }) }] });
 const TRIGGER_HIDDEN = [...FLEXOR_HIDDEN, "metacarpal1_L", "finger1_L"];
@@ -2027,6 +2034,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Hook removed",
       assumptions: ["The size and displacement of the fragment", "The thickness and course of the ulnar nerve, tendons and median nerve", "The end of the flexor retinaculum that was attached to the hook is drawn in its original place"],
+    },
+  },
+  {
+    id: "guyon-canal-syndrome",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "ギヨン管症候群 (左、ガングリオン)",
+    name_en: "Guyon canal syndrome (left, ganglion)",
+    summary: "手首の小指側にあるギヨン管で、尺骨神経 (黄) の深い枝がガングリオン (水色) に押される (橙)。左の手のひらの側から見た図で、天井の膜は透かしてある。",
+    points: [
+      "ギヨン管は豆状骨と有鈎骨の鉤の間の通り道で、尺骨神経と尺骨動脈 (赤) が通り、神経は中で浅い枝と深い枝に分かれる",
+      "原因はガングリオンが多い。ほかに、自転車のハンドルなどによるくり返しの圧迫、有鈎骨の鉤骨折、尺骨動脈の瘤がある",
+      "分かれる前で押されると筋力と感覚の両方、深い枝だけなら筋力だけ、浅い枝だけなら感覚だけが落ちる",
+      "指を開く・閉じる力が落ち、進むと骨間筋がやせて鉤爪のような手になる",
+      "手の甲の小指側の感覚は、手首より手前で分かれる枝が担うので保たれる。肘部管症候群と見分ける手がかりになる",
+    ],
+    groups: GROUPS,
+    focus: GUYON_FOCUS,
+    hidden: CARPAL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: guyon(),
+    after: guyon(true),
+    beforeLabel: "正常",
+    afterLabel: "ギヨン管症候群",
+    assumptions: ["ガングリオンの大きさ (約 9 × 11 × 8 mm) と位置、神経が押される量", "尺骨神経・尺骨動脈の通り道と太さ、天井の膜の形", "指の屈筋腱と、天井の一部になる短掌筋は描いていない"],
+    en: {
+      name: "Guyon canal syndrome (left, ganglion)",
+      summary: "In Guyon's canal, on the little-finger side of the wrist, the deep branch of the ulnar nerve (yellow) is pressed (orange) by a ganglion (light blue). The left hand is seen from the palm, with the roof of the canal translucent.",
+      points: [
+        "The canal runs between the pisiform and the hook of the hamate. It carries the ulnar nerve and artery (red), and the nerve divides inside it into superficial and deep branches",
+        "A ganglion is a common cause. Others are repeated pressure, as from a bicycle handlebar, a fracture of the hook of the hamate and an aneurysm of the ulnar artery",
+        "Pressure before the division affects both strength and feeling. Pressure on the deep branch alone affects strength, and on the superficial branch alone, feeling",
+        "Spreading and closing the fingers becomes weak. Later the interosseous muscles waste and the hand can claw",
+        "Feeling on the back of the hand on the little-finger side is spared, because its branch leaves the nerve above the wrist. This helps to tell it from cubital tunnel syndrome",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Guyon canal syndrome",
+      assumptions: ["The size (about 9 × 11 × 8 mm) and position of the ganglion, and how far it pushes the nerve", "The course and thickness of the ulnar nerve and artery, and the shape of the roof", "The finger flexor tendons and the palmaris brevis, which forms part of the roof, are not drawn"],
+    },
+  },
+  {
+    id: "guyon-canal-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "ギヨン管の開放とガングリオンの切除 (左)",
+    name_en: "Guyon canal release and ganglion excision (left)",
+    summary: "ギヨン管の天井の膜を縦に開き、深い枝を指先側までたどって、押しているガングリオンを取り除く。左の手のひらの側から見た図。",
+    points: [
+      "筋力の低下が進むときや、押しているものが画像で見つかったときに行う",
+      "天井の膜を開いて、尺骨神経と尺骨動脈をよけて守る",
+      "深い枝が鉤のまわりから手のひらの深くへ入る所まで、押すものが残っていないか確かめる",
+      "神経が分かれる前で押され、鉤爪のような手になった 11 人の報告では、全例で筋力が良くなり、8 人 (73%) は正常の力に戻った",
+      "筋肉がやせてからでは戻りにくいので、長く待たない",
+    ],
+    groups: GROUPS,
+    focus: GUYON_FOCUS,
+    hidden: CARPAL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: guyon(true),
+    after: guyon(false, true),
+    steps: () => [guyon(true, true)],
+    stepLabels: ["天井の膜を縦に開く", "ガングリオンを取り除く"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "ガングリオンの大きさと位置", "膜を切る位置と、切ったあとに開く幅", "神経の色と形は手術の直後に戻るように描いたが、実際の回復には何か月もかかる"],
+    en: {
+      name: "Guyon canal release and ganglion excision (left)",
+      summary: "The roof of Guyon's canal is opened lengthwise, the deep branch is followed towards the fingers and the ganglion pressing on it is removed. The left hand is seen from the palm.",
+      points: [
+        "Done when weakness is progressing or imaging shows something pressing on the nerve",
+        "The roof is opened, and the ulnar nerve and artery are held aside and protected",
+        "The deep branch is checked for anything still pressing on it, from the hook to where it enters the deep palm",
+        "In a report of 11 patients with compression before the division and a clawed hand, strength improved in all and returned to normal in 8 (73%)",
+        "Recovery is less likely once the muscles have wasted, so surgery should not be left too long",
+      ],
+      steps: ["Open the roof lengthwise", "Remove the ganglion"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and position of the ganglion", "Where the roof is cut and how far it opens", "The nerve is drawn as normal straight after surgery, but real recovery takes months"],
     },
   },
   {

@@ -1302,7 +1302,9 @@ export class Implants {
       case "medianNerve":
         return this.addMedianNerve(ctx, spec.side, !!spec.swollen);
       case "guyonNerve":
-        return this.addGuyonNerve(ctx, spec.side);
+        return this.addGuyonNerve(ctx, spec.side, !!spec.swollen);
+      case "guyonCanal":
+        return this.addGuyonCanal(ctx, spec.side, !!spec.torn);
       case "flexorRetinaculum":
         return this.addRetinaculum(ctx, spec.side, !!spec.torn);
       case "fingerFlexor":
@@ -4064,21 +4066,58 @@ export class Implants {
   }
 
   /** 屈筋支帯 (横手根靱帯)。cut: 尺側で縦に切り開いた状態 (切る位置と開く幅は推定) */
-  /** 手首の尺骨神経。豆状骨の橈側を通って屈筋支帯の上を進み、浅い枝と、有鈎骨の鉤をまわって手のひらの深くへ入る枝に分かれる (通り道と太さは推定) */
-  private addGuyonNerve(ctx: SceneContext, side: Side): void {
+  /** 手首の尺骨神経。豆状骨の橈側を通って屈筋支帯の上を進み、浅い枝と、有鈎骨の鉤をまわって手のひらの深くへ入る枝に分かれる (通り道と太さは推定)。pressed: 床から出たガングリオンが深い枝を押す */
+  private addGuyonNerve(ctx: SceneContext, side: Side, pressed: boolean): void {
     const f = limbAxes(ctx.atlas, `hamate_${side}`);
     if (!f) return;
     const g = new THREE.Group();
     g.name = `guyon-nerve-${side}`;
-    const tube = (q: Vec3[], a: number, b: number) => {
+    const tube = (q: Vec3[], a: number, b: number, material: THREE.Material = this.materials.nerve) => {
       const pts = new THREE.CatmullRomCurve3(q.map((x) => v3(fromLocal(f, x))), false, "centripetal").getSpacedPoints(60);
-      const mesh = new THREE.Mesh(buildTube(pts, pts.map((_, i) => a + ((b - a) * i) / 60), 14, 2), this.materials.nerve);
+      const mesh = new THREE.Mesh(buildTube(pts, pts.map((_, i) => a + ((b - a) * i) / 60), 14, 2), material);
       mesh.userData.part = true;
       g.add(mesh);
     };
     tube([[-20, 40, 15], [-21, 5, 17], [-23, -25, 20], [-24.5, -45, 25], [-25.5, -57, 28.6], [-26.7, -65, 25]], 1.8, 1.3);
     tube([[-26.7, -64, 25.4], [-27.5, -70, 23.5], [-29, -82, 21.5], [-33, -104, 23], [-36, -122, 26]], 1.3, 0.8);
-    tube([[-26.7, -64, 25.4], [-28, -70, 20.5], [-26.5, -76, 17.6], [-20, -80, 13.5], [-8, -82, 12.5]], 1.2, 0.7);
+    if (pressed) {
+      tube([[-26.7, -64, 25.4], [-25, -68, 24.6], [-23.2, -73, 22], [-22, -78, 17.6], [-18, -81, 13.5], [-8, -82, 12.5]], 1.1, 0.7, this.materials.pressedNerve);
+      const geo = new THREE.SphereGeometry(1, 48, 36);
+      const p = geo.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+        const r = 1 + 0.07 * Math.sin(3.2 * x + 1.5 * y) + 0.05 * Math.sin(4 * y - 2 * z);
+        p.setXYZ(i, ...fromLocal(f, [-28.6 + 4.4 * x * r, -73.5 + 5.6 * y * r, 18.3 + 4 * z * r]));
+      }
+      if (side === "R") geo.setIndex(Array.from(geo.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, this.materials.ganglion));
+    } else tube([[-26.7, -64, 25.4], [-28, -70, 20.5], [-26.5, -76, 17.6], [-20, -80, 13.5], [-8, -82, 12.5]], 1.2, 0.7);
+    this.attach(ctx, `capitate_${side}`, fromLocal(f, [-26, -64, 25]), g);
+  }
+
+  /** ギヨン管: 尺骨動脈と、豆状骨から屈筋支帯の上へ渡る天井の膜 (掌側手根靱帯)。open: 天井を縦に開いた状態 (形は推定) */
+  private addGuyonCanal(ctx: SceneContext, side: Side, open: boolean): void {
+    const f = limbAxes(ctx.atlas, `hamate_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `guyon-canal-${side}`;
+    const artery = new THREE.CatmullRomCurve3(([[-16.5, 40, 16], [-17.5, 5, 18], [-19.5, -25, 21.5], [-21, -45, 26.5], [-21.8, -57, 28.6], [-22.5, -68, 26], [-21, -82, 23.5], [-13, -94, 23], [-2, -98, 24]] as Vec3[]).map((x) => v3(fromLocal(f, x))), false, "centripetal").getSpacedPoints(80);
+    g.add(new THREE.Mesh(buildTube(artery, artery.map((_, i) => 1.5 - (0.5 * i) / 80), 14, 2), this.materials.artery));
+    const axis = v3(fromLocal(f, [0, 0, 1])).sub(v3(fromLocal(f, [0, 0, 0])));
+    const flap = (s0: number, s1: number, lift: number) => {
+      const rows = Array.from({ length: 13 }, (_, j) => Array.from({ length: 21 }, (_, i) => {
+        const s = s0 + ((s1 - s0) * i) / 20;
+        const free = Math.abs(s - (s0 === 0 ? s0 : s1)) / (s1 - s0);
+        const t = j / 12;
+        return v3(fromLocal(f, [-34 + 18.5 * s, -51 - 21 * t, 25.5 - 2.5 * t + 7.2 * Math.sin(Math.PI * s) ** 0.6 + lift * free ** 2]));
+      }));
+      g.add(new THREE.Mesh(sheet(rows, 0, 0.6, axis), this.materials.retinaculum));
+    };
+    if (open) {
+      flap(0, 0.24, 3);
+      flap(0.8, 1, 3);
+    } else flap(0, 1, 0);
     this.attach(ctx, `capitate_${side}`, fromLocal(f, [-26, -64, 25]), g);
   }
 
