@@ -116,6 +116,8 @@ export interface FractureSpec {
    * edge (l, a) から内側へ 1 mm ごとに slope[0]、掌側へ 1 mm ごとに slope[1] だけ近位へ寄る。amount: 0 でもとの形、1 で変形した形
    */
   tether?: { from: number; to: number; edge: [number, number]; slope: [number, number]; amount: number };
+  /** 骨の長軸のまわりのねじれ (大腿骨の前捻の過大など)。u 座標が from から to へ向けてねじれ、to より遠位は angle 度回る。+: 遠位の前面が外側へ (外旋) */
+  twist?: { from: number; to: number; angle: number };
   fragments: FragmentSpec[];
   /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
   osteotomy?: boolean;

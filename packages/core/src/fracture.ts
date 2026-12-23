@@ -135,9 +135,14 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist } = spec;
+  if (twist?.angle) {
+    const [l, u, a] = toLocal(f, p);
+    const r = (twist.angle * Math.max(0, Math.min(1, (twist.from - u) / (twist.from - twist.to))) * Math.PI) / 180;
+    p = fromLocal(f, [l * Math.cos(r) + a * Math.sin(r), u, a * Math.cos(r) - l * Math.sin(r)]);
+  }
   if (tether?.amount) {
     const [l, u, a] = toLocal(f, p);
     const t = Math.max(0, Math.min(1, (tether.from - u) / (tether.from - tether.to)));
@@ -242,6 +247,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const bump = b?.bump ?? a?.bump;
     const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
     const tether = b?.tether ?? a?.tether;
+    const twist = b?.twist ?? a?.twist;
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
@@ -254,6 +260,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
+      ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),
       ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
       ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
@@ -657,6 +664,25 @@ export function periprostheticHipFracture(side: Side, m: { open?: number; distal
       { planes: [], pivot: [0, -140, 0], rotate: [0, 15 * d, -5 * d], shift: [-4 * d, 22 * d, -3 * d] },
     ],
   };
+}
+
+// ------------------------------------------------------------ 大腿骨の回旋変形
+
+/** 骨幹でねじれが起こる範囲 (大腿骨の u 座標。推定) */
+const TORSION = { from: -70, to: -290 };
+
+/**
+ * 大腿骨の前捻の過大と、骨幹での減捻骨切り。excess: 前捻が増える角度 (度。遠位が内旋する)、
+ * correction: 骨切りで遠位を外旋させる角度 (度。省くと骨を切らない)。膝から下はいっしょに回る。
+ */
+export function femoralTorsion(side: Side, m: { excess?: number; correction?: number } = {}): FractureSpec[] {
+  const twist = { ...TORSION, angle: -(m.excess ?? 0) };
+  const cut = m.correction !== undefined;
+  const distal: FragmentSpec = { planes: [], rotate: [0, m.correction ?? 0, 0] };
+  return [
+    { bone: `femur_${side}`, twist, osteotomy: true, fragments: cut ? [{ planes: [{ n: [0, 1, 0], k: SHAFT_LEVEL }] }, distal] : [distal] },
+    ...["patella", "tibia", "fibula", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `femur_${side}`, twist, osteotomy: true, fragments: [distal] })),
+  ];
 }
 
 // ------------------------------------------------------------ 下腿

@@ -499,6 +499,21 @@ const neckShaft = (side: Side): MeasureDef => ({
 });
 
 const legSide = (side: Side) => ({ ja: side === "L" ? "左" : "右", en: side === "L" ? "left" : "right" });
+/** 大腿骨の前捻角 (度)。骨幹の軸に沿って見た、頸部の軸と、内外の上顆を結ぶ線のなす角。頸部が前を向くと正 */
+export function femoralAnteversion(get: PointLookup, side: Side): number {
+  const [head, neck, prox, dist, lat, med] = ["femoral_head_center", "femoral_neck_center", "femoral_shaft_prox", "femoral_shaft_dist", "lateral_epicondyle", "medial_epicondyle"].map((x) => get(`${x}_${side}`));
+  const up = normalize(sub(prox, dist));
+  const flat = (v: Vec3) => normalize(sub(v, scale(up, dot(v, up))));
+  const [n, c] = [flat(sub(neck, head)), flat(sub(lat, med))];
+  return (Math.atan2(dot(cross(n, up), c) * (side === "R" ? -1 : 1), dot(n, c)) * 180) / Math.PI;
+}
+
+const femurTorsion = (side: Side): MeasureDef => ({
+  id: `FAV-${side}`, abbr: "Femoral anteversion", abbr_ja: "大腿骨の前捻角", name_ja: `大腿骨の前捻角 (${legSide(side).ja}。頸部の軸と、内外の上顆を結ぶ線のなす角)`, name_en: `Femoral anteversion (${legSide(side).en}; femoral neck axis against the epicondylar line)`, unit: "°",
+  requires: ["femoral_head_center", "femoral_neck_center", "femoral_shaft_prox", "femoral_shaft_dist", "lateral_epicondyle", "medial_epicondyle"].map((x) => `${x}_${side}`),
+  compute: (g) => femoralAnteversion(g, side), normal: "5–20°", source: "PMC13186616 (measured on CT against the posterior condyles)",
+});
+
 const legAxis = (side: Side): MeasureDef[] => [
   {
     id: `HKA-${side}`, abbr: "HKA", name_ja: `股関節・膝・足関節のなす角 (${legSide(side).ja}。180° 未満が内反)`, name_en: `Hip–knee–ankle angle (${legSide(side).en}; below 180° is varus)`, unit: "°",
@@ -583,8 +598,8 @@ export const MEASURES: MeasureDef[] = [
   }),
   ...wrist("L"),
   ...wrist("R"),
-  ...legAxis("L"),
-  ...legAxis("R"),
+  ...legAxis("L"), femurTorsion("L"),
+  ...legAxis("R"), femurTorsion("R"),
   { id: "PI", abbr: "PI", name_ja: "骨盤形態角", name_en: "Pelvic incidence", unit: "°", requires: [...S1, ...HIPS], compute: pelvicIncidence },
   { id: "PT", abbr: "PT", name_ja: "骨盤傾斜角", name_en: "Pelvic tilt", unit: "°", requires: [...S1, ...HIPS], compute: pelvicTilt, normal: "< 20°", source: SRC.schwab },
   { id: "SS", abbr: "SS", name_ja: "仙骨傾斜角", name_en: "Sacral slope", unit: "°", requires: S1, compute: sacralSlope },
