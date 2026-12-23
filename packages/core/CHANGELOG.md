@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `humeral-shaft-fracture` and `humeral-shaft-plating`: a distal-third (Holstein-Lewis) fracture (`humeralShaftFracture`), the radial nerve, which bends with the fragments (`radialNerve`), and a posterior plate passed under it (`humeralShaftPlate`).
 - `lower-trapezius-transfer`: the lower trapezius (`lowerTrapezius`, with `released` and `moved`), an Achilles tendon graft to the greater tuberosity (`trapeziusGraft`, `trapeziusGraftSutures`) and the stitches that join them (`trapeziusWeave`).
 - `proximal-tibial-metaphyseal-fracture` and `proximal-tibial-guided-growth`: a greenstick fracture with late valgus (`proximalTibialValgus`), a flat proximal tibial growth plate (`growthPlate` at `"tibia"`), and a two-hole plate across it (`guidedGrowthPlate`). Implants now follow a bone while its bend changes.
 - `viewer.capture()` copies the current picture with its labels onto a 2D canvas, and `viewer.setPixelRatio()` sets its sharpness.

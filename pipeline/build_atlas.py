@@ -30,6 +30,7 @@ import arm  # noqa: E402
 import clavicle  # noqa: E402
 import cuff
 import foot  # noqa: E402
+import humeral_shaft  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
@@ -349,6 +350,7 @@ def main() -> None:
         wrist_arthritis.add_wrist_arthritis(lm, meshes, s)
         tfcc.add_tfcc(lm, meshes, s)
         humerus.add_humerus(lm, meshes[f"humerus_{s}"], s)
+        humeral_shaft.add_humeral_shaft(lm, meshes[f"humerus_{s}"], s)
         distal_humerus.add_distal_humerus(lm, meshes[f"humerus_{s}"], s)
         radius_physis.add_radius_physis(lm, meshes[f"radius_{s}"], s)
         supracondylar.add_supracondylar(lm, meshes[f"humerus_{s}"], s)

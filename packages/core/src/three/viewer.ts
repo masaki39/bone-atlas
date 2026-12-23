@@ -818,6 +818,8 @@ export class AtlasViewer {
       this.addEntering(a.from, a.to);
     }
     this.moveFragments(fractures);
+    // 骨片をまたぐ神経は、骨片が動くたびに結び直す
+    if (a.from.jointLigaments?.some((x) => x.kind === "radialNerve") && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
