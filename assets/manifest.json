@@ -5504,6 +5504,111 @@
       "method": "auto"
     },
     {
+      "id": "ankle_wear_plafond_R",
+      "bone": "tibia_R",
+      "name_en": "Worn joint surface of the tibia",
+      "name_ja": "脛骨の傷んだ関節面",
+      "position": [
+        -66.69,
+        -805.96,
+        -1.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_wear_dome_R",
+      "bone": "talus_R",
+      "name_en": "Worn joint surface of the talus",
+      "name_ja": "距骨の傷んだ関節面",
+      "position": [
+        -66.71,
+        -808.79,
+        -1.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_medial_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fusion, medial screw entry",
+      "name_ja": "足関節固定術の内側のスクリューの刺入点",
+      "position": [
+        -60.63,
+        -770.08,
+        -7.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_medial_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fusion, medial screw tip",
+      "name_ja": "足関節固定術の内側のスクリューの先端",
+      "position": [
+        -75.47,
+        -823.48,
+        -2.07
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.0
+      }
+    },
+    {
+      "id": "ankle_fusion_lateral_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fusion, anterolateral screw entry",
+      "name_ja": "足関節固定術の前外側のスクリューの刺入点",
+      "position": [
+        -90.34,
+        -782.92,
+        1.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_lateral_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fusion, anterolateral screw tip",
+      "name_ja": "足関節固定術の前外側のスクリューの先端",
+      "position": [
+        -70.74,
+        -823.91,
+        -14.72
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.0
+      }
+    },
+    {
+      "id": "ankle_fusion_posterior_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fusion, posterior screw entry",
+      "name_ja": "足関節固定術の後方のスクリューの刺入点",
+      "position": [
+        -76.41,
+        -796.74,
+        -24.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_posterior_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Ankle fusion, posterior screw tip",
+      "name_ja": "足関節固定術の後方のスクリューの先端",
+      "position": [
+        -60.84,
+        -824.99,
+        1.32
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.35
+      }
+    },
+    {
       "id": "aitfl_upper1_R",
       "bone": "tibia_R",
       "name_en": "Anterior inferior tibiofibular ligament, upper border 1",
@@ -26279,6 +26384,111 @@
         -21.03
       ],
       "method": "auto"
+    },
+    {
+      "id": "ankle_wear_plafond_L",
+      "bone": "tibia_L",
+      "name_en": "Worn joint surface of the tibia",
+      "name_ja": "脛骨の傷んだ関節面",
+      "position": [
+        66.07,
+        -806.04,
+        -0.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_wear_dome_L",
+      "bone": "talus_L",
+      "name_en": "Worn joint surface of the talus",
+      "name_ja": "距骨の傷んだ関節面",
+      "position": [
+        66.09,
+        -808.76,
+        -0.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_medial_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fusion, medial screw entry",
+      "name_ja": "足関節固定術の内側のスクリューの刺入点",
+      "position": [
+        58.57,
+        -775.53,
+        3.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_medial_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fusion, medial screw tip",
+      "name_ja": "足関節固定術の内側のスクリューの先端",
+      "position": [
+        80.44,
+        -823.43,
+        -4.93
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.0
+      }
+    },
+    {
+      "id": "ankle_fusion_lateral_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fusion, anterolateral screw entry",
+      "name_ja": "足関節固定術の前外側のスクリューの刺入点",
+      "position": [
+        89.49,
+        -783.15,
+        3.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_lateral_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fusion, anterolateral screw tip",
+      "name_ja": "足関節固定術の前外側のスクリューの先端",
+      "position": [
+        71.27,
+        -823.78,
+        -18.86
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.94
+      }
+    },
+    {
+      "id": "ankle_fusion_posterior_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fusion, posterior screw entry",
+      "name_ja": "足関節固定術の後方のスクリューの刺入点",
+      "position": [
+        77.02,
+        -793.84,
+        -23.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ankle_fusion_posterior_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Ankle fusion, posterior screw tip",
+      "name_ja": "足関節固定術の後方のスクリューの先端",
+      "position": [
+        63.98,
+        -821.73,
+        2.14
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.0
+      }
     },
     {
       "id": "aitfl_upper1_L",

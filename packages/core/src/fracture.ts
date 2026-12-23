@@ -602,6 +602,36 @@ export function lateralAnkleInstability(side: Side, m: { tilt?: number; forward?
   return movedFoot(side, { planes: [], pivot: [-16, -368, 0], rotate: [0, 0, -(m.tilt ?? 0)], shift: [0, 0, m.forward ?? 0] });
 }
 
+/** 足関節の中心の高さ (下腿の局所座標 u) */
+const ANKLE = -353.6;
+/** 足関節の軸 (滑車の円柱の軸) の、膝の横軸に対する外旋 (度)。モデルの滑車に円柱を当てはめた値 (左 29°・右 38° の間) */
+export const ANKLE_TURN = 33;
+const [TURN_COS, TURN_SIN] = [Math.cos((ANKLE_TURN * Math.PI) / 180), Math.sin((ANKLE_TURN * Math.PI) / 180)];
+/** 人工足関節の骨切りの高さ (足関節の中心から)。脛骨は内果を残して切る (厚さと位置は推定) */
+export const TAR_TIBIA = 5;
+export const TAR_TALUS = -11;
+const TAR_TIBIAL_CUT: CutPlane[] = [{ n: [0, -1, 0], k: -(ANKLE + TAR_TIBIA) }, { n: [TURN_COS, 0, -TURN_SIN], k: -18.5 }];
+const TAR_TALAR_CUT: CutPlane = { n: [0, 1, 0], k: ANKLE + TAR_TALUS };
+
+/**
+ * 変形性足関節症 (内反型)。距骨の内側の角を支点に足が内反し、関節の隙間が狭くなる。天蓋の前の縁に骨棘が出る。
+ * varus: 内反 (度)、narrowing: 足が上がる量 (mm。固定術では軟骨を取って骨どうしを合わせる量)、spur: 骨棘 (0〜1)、
+ * resected: 人工足関節のために天蓋と滑車を切り取った状態。
+ */
+export function ankleArthritis(side: Side, m: { varus?: number; narrowing?: number; spur?: number; resected?: boolean } = {}): FractureSpec[] {
+  const foot: FragmentSpec = { planes: [], pivot: [-14, ANKLE - 5, 0], rotate: [0, 0, -(m.varus ?? 0)], shift: [0, m.narrowing ?? 0, 0] };
+  const cut = m.resected;
+  return [
+    {
+      bone: `tibia_${side}`,
+      osteotomy: true,
+      bump: { center: [-2, ANKLE + 6, 4], dir: [TURN_SIN, -0.3, TURN_COS], half: 42, radius: 19, rise: 6, amount: m.spur ?? 0 },
+      fragments: [...(cut ? [{ planes: TAR_TIBIAL_CUT, removed: true }] : []), { planes: [] }],
+    },
+    ...movedFoot(side, foot).map((x) => (cut && x.bone === `talus_${side}` ? { ...x, osteotomy: true, fragments: [{ ...foot, planes: [TAR_TALAR_CUT], removed: true }, foot] } : x)),
+  ];
+}
+
 // ------------------------------------------------------------ 上腕骨近位部
 
 /** 外科頸 (内側は骨頭のすぐ下) と、結節間溝のすぐ外側で大結節を分ける面 */

@@ -272,6 +272,8 @@ export type ImplantSpec =
   | { kind: "femoralShaftLock"; side: Side; /** 1: 近位 (斜め), 2・3: 遠位 */ index: 1 | 2 | 3 } // その横止めスクリュー
   | { kind: "cmcTendonStrip"; side: Side } // 第1中手骨の骨孔に通した橈側手根屈筋腱の半分
   | { kind: "cmcTendonBall"; side: Side } // 大菱形骨を取った所に入れる、丸めた腱
+  | { kind: "ankleFusionScrew"; side: Side; at: "medial" | "lateral" | "posterior" } // 足関節固定術のスクリュー (脛骨から距骨へ)
+  | { kind: "ankleProsthesis"; side: Side; part: "tibia" | "talus" | "insert" } // 人工足関節の部品
   | { kind: "femoralCerclage"; side: Side; /** 1: 上, 2: 下 */ index: 1 | 2 } // 転子下骨折を束ねる締結ワイヤー
   | { kind: "femoralLag"; side: Side } // 髄内釘を通って骨頭へ入るラグスクリュー
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
@@ -325,7 +327,7 @@ export type ImplantSpec =
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
   | { kind: "growthPlate"; side: Side; at?: "femur" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle" } // 成長軟骨 (骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" } // 手関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" } // 手関節・足関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー

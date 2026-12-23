@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ankle-osteoarthritis`, `ankle-arthrodesis` and `total-ankle-arthroplasty`: varus ankle osteoarthritis with an anterior spur (`ankleArthritis`, `wornJoint` at `"plafond"` and `"dome"`), three crossed fusion screws (`ankleFusionScrew`), and the tibial, talar and polyethylene parts of a replacement (`ankleProsthesis`).
 - `thumb-cmc-arthritis` and `trapeziectomy-lrti`: osteoarthritis at the base of the thumb with a Z deformity (`thumbCmcArthritis`, `wornJoint` at `"trapezium"` and `"metacarpal1"`), the flexor carpi radialis tendon (`flexorCarpiRadialis`), and its strip and roll that replace the trapezium (`cmcTendonStrip`, `cmcTendonBall`).
 - `subtrochanteric-fracture` and `subtrochanteric-nailing`: an oblique fracture below the lesser trochanter (`subtrochantericFracture`), the iliopsoas and gluteus medius that displace it and follow the fragment (`hipMuscles`), cerclage wires (`femoralCerclage`), and a long nail with a lag screw.
 - `jones-fracture` and `jones-fracture-screw`: a zone 2 fracture of the base of the fifth metatarsal (`jonesFracture`), the peroneus brevis tendon (`peroneusBrevis`), and an intramedullary lag screw (`jonesScrew`).

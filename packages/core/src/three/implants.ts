@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -594,6 +594,8 @@ export class Implants {
       case "radialNerve":
       case "jonesScrew":
       case "hipMuscles":
+      case "ankleFusionScrew":
+      case "ankleProsthesis":
       case "flexorCarpiRadialis":
       case "cmcTendonStrip":
       case "cmcTendonBall":
@@ -880,7 +882,11 @@ export class Implants {
       case "growthPlate":
         return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
       case "wornJoint":
-        return this.addWornJoint(ctx, spec.side, `wrist_wear_${spec.at}_${spec.side}`);
+        return ["plafond", "dome"].includes(spec.at) ? this.addWornJoint(ctx, spec.side, `ankle_wear_${spec.at}_${spec.side}`, 7) : this.addWornJoint(ctx, spec.side, `wrist_wear_${spec.at}_${spec.side}`);
+      case "ankleFusionScrew":
+        return this.addLagScrew(ctx, `ankle_fusion_${spec.at}_entry_${spec.side}`, `ankle_fusion_${spec.at}_tip_${spec.side}`, 6.5, `ankle-fusion-${spec.at}-${spec.side}`);
+      case "ankleProsthesis":
+        return this.addAnkleProsthesis(ctx, spec.side, spec.part);
       case "fourCornerScrew":
         return this.addHeadlessScrew(ctx, `${spec.at === "capitolunate" ? "capitate" : "triquetrum"}_${spec.side}`, `four_corner_${spec.at}`, spec.side, 3);
       case "fourCornerGraft":
@@ -1685,13 +1691,12 @@ export class Implants {
   }
 
   /** 傷んだ関節面。目印の点のまわりの骨の面を細かく割り、すこし浮かせて赤く塗る (範囲は推定) */
-  private addWornJoint(ctx: SceneContext, side: Side, id: string): void {
+  private addWornJoint(ctx: SceneContext, side: Side, id: string, radius = 4.5): void {
     if (!ctx.atlas.landmarks.has(id)) return;
     const { bone } = ctx.atlas.landmark(id);
     const g = ctx.geometry?.(bone);
     if (!g) return;
     const c = v3(ctx.local(id));
-    const radius = 4.5;
     const p = new THREE.Vector3();
     const near = (x: ArrayLike<number>, r: number) => p.set(x[0], x[1], x[2]).distanceTo(c) < r;
     const fine = refineMesh(g, (x) => near(x, radius + 4), 0.3);
@@ -2125,6 +2130,65 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 1, 0.3).normalize(), [1, 2]), this.materials.tendon);
     mesh.name = `peroneus-brevis-${side}`;
     this.attach(ctx, `metatarsal5_${side}`, q[8].p.toArray(), mesh);
+  }
+
+  /**
+   * 人工足関節。滑車の丸みに合わせた距骨の部品、その上を滑るポリエチレン、脛骨の板。骨切りの面 (TAR_TIBIA・TAR_TALUS) に載る。
+   * 形と寸法は代表的なものに近い推定で、このモデルの骨に合わせた。
+   */
+  private addAnkleProsthesis(ctx: SceneContext, side: Side, part: "tibia" | "talus" | "insert"): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    const id = `ankle_center_${side}`;
+    if (!f || !ctx.atlas.landmarks.has(id)) return;
+    const c = toLocal(f, ctx.local(id));
+    const R = 20.3; // モデルの滑車に当てはめた円柱
+    const drop = -5.5 - R; // 滑車の丸みの中心の高さ
+    // 滑車の軸に沿った座標 (l: 軸の外側へ、滑車の中央から。a: 軸に直角に前へ)
+    const [cos, sin] = [Math.cos(THREE.MathUtils.degToRad(ANKLE_TURN)), Math.sin(THREE.MathUtils.degToRad(ANKLE_TURN))];
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [c[0] + (l - 4) * cos + a * sin, c[1] + u, c[2] - (l - 4) * sin + a * cos]));
+    const [o, x, y, z] = [at(0, 0, 0), at(0, 0, 1), at(0, 1, 0), at(1, 0, 0)];
+    // 横から見た輪郭 (前後 a, 高さ u) を、内外側へ押し出す
+    const basis = new THREE.Matrix4().makeBasis(x.sub(o), y.sub(o), z.sub(o)).setPosition(o);
+    const flip = basis.determinant() < 0;
+    const profile = (points: [number, number][], from: number, to: number, material: THREE.Material) => {
+      const s = new THREE.Shape(points.map(([a, u]) => new THREE.Vector2(a, u)));
+      let g: THREE.BufferGeometry = new THREE.ExtrudeGeometry(s, { depth: to - from - 1, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 2 }).translate(0, 0, from + 0.5);
+      g.applyMatrix4(basis);
+      if (flip) {
+        // 右足は鏡映しになるので、面の向きを裏返す
+        g = g.index ? g.toNonIndexed() : g;
+        const p = g.getAttribute("position");
+        for (let i = 0; i < p.count; i += 3) {
+          const [b, d] = [i + 1, i + 2].map((j) => new THREE.Vector3().fromBufferAttribute(p, j));
+          p.setXYZ(i + 1, d.x, d.y, d.z);
+          p.setXYZ(i + 2, b.x, b.y, b.z);
+        }
+        g.computeVertexNormals();
+      }
+      return new THREE.Mesh(g, material);
+    };
+    const arc = (r: number, a0: number, a1: number) => Array.from({ length: 25 }, (_, i): [number, number] => {
+      const a = a0 + ((a1 - a0) * i) / 24;
+      return [a, drop + Math.sqrt(r * r - a * a)];
+    });
+    const g = new THREE.Group();
+    g.name = `ankle-prosthesis-${part}-${side}`;
+    g.userData.axis = at(0, 0, 1).sub(at(0, 0, 0)); // 前から入れる
+    if (part === "talus") {
+      const half = Math.sqrt(R * R - (TAR_TALUS - drop) ** 2) - 0.4;
+      g.add(profile([...arc(R, -half, half), [half, TAR_TALUS], [-half, TAR_TALUS]], -13, 13, this.materials.plate));
+      g.add(cylinderBetween(at(-1, TAR_TALUS, 0), at(-1, TAR_TALUS - 8, 3), 3, this.materials.ti, 2.2));
+      this.attach(ctx, `talus_${side}`, ctx.local(`ankle_wear_dome_${side}`), g);
+      return;
+    }
+    if (part === "tibia") {
+      g.add(profile([[-15, TAR_TIBIA], [18, TAR_TIBIA], [18, TAR_TIBIA - 2.5], [-15, TAR_TIBIA - 2.5]], -14, 15, this.materials.ti));
+      for (const l of [-7, 6]) g.add(cylinderBetween(at(l, TAR_TIBIA - 0.5, -9), at(l, TAR_TIBIA + 3, 15), 2.6, this.materials.ti));
+    } else {
+      const top = TAR_TIBIA - 2.5;
+      g.add(profile([...arc(R + 0.3, -12, 13), [13, top], [-12, top]], -12.5, 12.5, this.materials.polyethylene));
+    }
+    this.attach(ctx, `tibia_${side}`, ctx.local(id), g);
   }
 
   /** 橈側手根屈筋腱。half: 半分を採ったあと */
