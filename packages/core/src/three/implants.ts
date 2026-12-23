@@ -1301,6 +1301,8 @@ export class Implants {
         return this.addSheetLigament(ctx, "osborne", ["humerus", "ulna"], spec.side, spec.torn ? [0.3, 0.8] : null, [0.1, 1.1], undefined, true);
       case "medianNerve":
         return this.addMedianNerve(ctx, spec.side, !!spec.swollen);
+      case "guyonNerve":
+        return this.addGuyonNerve(ctx, spec.side);
       case "flexorRetinaculum":
         return this.addRetinaculum(ctx, spec.side, !!spec.torn);
       case "fingerFlexor":
@@ -4062,6 +4064,24 @@ export class Implants {
   }
 
   /** 屈筋支帯 (横手根靱帯)。cut: 尺側で縦に切り開いた状態 (切る位置と開く幅は推定) */
+  /** 手首の尺骨神経。豆状骨の橈側を通って屈筋支帯の上を進み、浅い枝と、有鈎骨の鉤をまわって手のひらの深くへ入る枝に分かれる (通り道と太さは推定) */
+  private addGuyonNerve(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `hamate_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `guyon-nerve-${side}`;
+    const tube = (q: Vec3[], a: number, b: number) => {
+      const pts = new THREE.CatmullRomCurve3(q.map((x) => v3(fromLocal(f, x))), false, "centripetal").getSpacedPoints(60);
+      const mesh = new THREE.Mesh(buildTube(pts, pts.map((_, i) => a + ((b - a) * i) / 60), 14, 2), this.materials.nerve);
+      mesh.userData.part = true;
+      g.add(mesh);
+    };
+    tube([[-20, 40, 15], [-21, 5, 17], [-23, -25, 20], [-24.5, -45, 25], [-25.5, -57, 28.6], [-26.7, -65, 25]], 1.8, 1.3);
+    tube([[-26.7, -64, 25.4], [-27.5, -70, 23.5], [-29, -82, 21.5], [-33, -104, 23], [-36, -122, 26]], 1.3, 0.8);
+    tube([[-26.7, -64, 25.4], [-28, -70, 20.5], [-26.5, -76, 17.6], [-20, -80, 13.5], [-8, -82, 12.5]], 1.2, 0.7);
+    this.attach(ctx, `capitate_${side}`, fromLocal(f, [-26, -64, 25]), g);
+  }
+
   private addRetinaculum(ctx: SceneContext, side: Side, cut: boolean): void {
     if (!ctx.atlas.landmarks.has(`retinaculum1_1_${side}`)) return;
     const rows = [1, 2, 3, 4].map((r) => new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => v3(ctx.local(`retinaculum${r}_${i + 1}_${side}`)))));

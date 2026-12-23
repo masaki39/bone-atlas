@@ -1,4 +1,4 @@
-import { enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -136,6 +136,15 @@ const carpalTunnel = (swollen: boolean, torn = false): SceneSpec => ({
 const CARPAL_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[1, 2, 3, 4, 5].map((i) => `finger${i}_L`)];
 const CARPAL_SECTION_FOCUS = ["retinaculum3_1_L", "retinaculum2_1_L", "retinaculum3_9_L", "carpal_tunnel_L"];
 const CARPAL_FOCUS = ["retinaculum1_1_L", "retinaculum4_9_L", "median_nerve2_L", "median_web233_L"];
+
+/** 有鈎骨の鉤骨折 (左)。鉤の高さの輪切りを、前腕の側から指先へ向かって見る */
+const hook = (fracture?: Parameters<typeof hookOfHamateFracture>[1]): SceneSpec => ({
+  soft: none,
+  toesUp: true,
+  showResected: false,
+  ...(fracture && { fractures: [hookOfHamateFracture("L", fracture)] }),
+  jointLigaments: (["carpalTendons", "medianNerve", "flexorRetinaculum", "guyonNerve"] as const).map((kind) => ({ kind, side: "L" })),
+});
 
 /** ばね指 (左の示指)。手のひらの側から、A1 滑車のまわりを大きく見る */
 const triggerFinger = (released: boolean): SceneSpec => ({ ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", swollen: true, ...(released && { released }) }] });
@@ -1936,6 +1945,88 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The pattern of the sutures. Core sutures actually run inside the tendon and are drawn on its surface to be visible", "The suture of the FDS slips (two strands each) and the extent of the opened sheath", "Skin, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "hook-of-hamate-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "有鈎骨の鉤骨折 (左)",
+    name_en: "Hook of hamate fracture (left)",
+    summary: "手のひらの小指側に突き出た有鈎骨の鉤が、付け根で折れる。左の手首を鉤の高さで輪切りにし、前腕の側から指先へ向かって見た図 (上が手のひら)。",
+    points: [
+      "手根骨の骨折の 2〜4%。野球のバット、ゴルフのクラブ、ラケットを握る手に、柄の端から力が伝わって折れる",
+      "手のひらの小指側の痛みと、鉤を押したときの痛みがある。普通の正面・側面の X 線では見えにくい",
+      "手根管を通して撮る X 線や CT で確かめる。CT がもっとも確実",
+      "鉤のすぐ橈側を薬指・小指の屈筋腱が、尺側から遠位 (指先側) を尺骨神経 (黄) が通る。つかない骨片でこすれて、腱が切れたり神経が麻痺したりすることがある",
+      "ずれのない新しい骨折はギプスでも治るが、つきにくいことが多い",
+    ],
+    groups: GROUPS,
+    focus: CARPAL_SECTION_FOCUS,
+    hidden: CARPAL_HIDDEN,
+    section: { landmark: "carpal_tunnel_L", fill: true },
+    view: "superior",
+    measures: [],
+    before: hook(),
+    after: hook({}),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨片のずれ (約 2 mm 離れ、9° 傾く)", "尺骨神経の通り道と太さ。並んで走る尺骨動脈は描いていない", "腱と正中神経の太さ・並び方"],
+    en: {
+      name: "Hook of hamate fracture (left)",
+      summary: "The hook of the hamate, which projects into the little-finger side of the palm, breaks at its base. The left wrist is cut across at the level of the hook and seen from the forearm towards the fingertips, palm side up.",
+      points: [
+        "2–4% of carpal fractures. It happens in the hand that grips a baseball bat, golf club or racket, when force passes through the end of the handle",
+        "There is pain on the little-finger side of the palm and tenderness over the hook. It is hard to see on ordinary front and side X-rays",
+        "A carpal tunnel X-ray view or CT shows it. CT is the most reliable",
+        "The flexor tendons of the ring and little fingers run against the radial side of the hook, and the ulnar nerve (yellow) runs past its ulnar and distal sides. Rubbing on an ununited fragment can rupture a tendon or cause nerve palsy",
+        "A fresh undisplaced fracture can heal in a cast, but union is often difficult",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The position of the fracture and the displacement of the fragment (about 2 mm apart and tilted 9°)", "The course and thickness of the ulnar nerve. The ulnar artery beside it is not drawn", "The thickness and arrangement of the tendons and the median nerve"],
+    },
+  },
+  {
+    id: "hook-of-hamate-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "有鈎骨の鉤の切除 (左)",
+    name_en: "Excision of the hook of the hamate (left)",
+    summary: "折れた鉤の骨片を取り除き、付け根をなめらかにする。左の手首を鉤の高さで輪切りにした図 (上が手のひら)。",
+    points: [
+      "骨がつかないときや、早くスポーツに戻りたいときに行う",
+      "手のひらの小指側を切開し、尺骨神経、とくに鉤の遠位 (指先側) をまわる深い枝を見つけて守る",
+      "骨片を骨膜から外して取り除く。残った付け根の角は、腱がこすれないように削る",
+      "鉤がなくても、多くの人がスポーツに戻る。ある報告では、戻るまでの中央値が 6 週 (1〜36 週)",
+      "同じ報告で合併症は 25%。多くは一時的な尺骨神経の障害 (しびれや力の入りにくさ)",
+    ],
+    groups: GROUPS,
+    focus: CARPAL_SECTION_FOCUS,
+    hidden: CARPAL_HIDDEN,
+    section: { landmark: "carpal_tunnel_L", fill: true },
+    view: "superior",
+    measures: [],
+    before: hook({}),
+    after: hook({ amount: 0, removed: true }),
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: ["骨片の大きさとずれ", "尺骨神経・腱・正中神経の太さと通り道", "鉤に付いていた屈筋支帯の端は、もとの位置に残して描いた"],
+    en: {
+      name: "Excision of the hook of the hamate (left)",
+      summary: "The broken hook is removed and its base smoothed. The left wrist is cut across at the level of the hook, palm side up.",
+      points: [
+        "Done when the fracture does not unite, or for an early return to sport",
+        "Through an incision on the little-finger side of the palm, the ulnar nerve is found and protected, especially its deep branch, which turns around the distal side of the hook",
+        "The fragment is freed from its periosteum and removed. The edge of the base is smoothed so that the tendons do not rub on it",
+        "Many people return to sport without the hook, after a median of 6 weeks (range 1–36) in one report",
+        "Complications occurred in 25% in the same report, mostly temporary ulnar nerve symptoms (numbness or weakness)",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Hook removed",
+      assumptions: ["The size and displacement of the fragment", "The thickness and course of the ulnar nerve, tendons and median nerve", "The end of the flexor retinaculum that was attached to the hook is drawn in its original place"],
     },
   },
   {

@@ -2279,6 +2279,12 @@ export function medialEpicondyleFracture(side: Side, m: { valgus?: number; front
   return [{ bone: `humerus_${side}`, frame: `elbow_${side}`, fragments: [{ ...move, planes: [MEDIAL_EPICONDYLE], shift: [valgus ? 1 : 0, 0, m.front ?? 0] }, { planes: [] }] }, ...arm];
 }
 
+/** 有鈎骨の鉤骨折。鉤の付け根で折れ、骨片が手のひらの側へ少し離れて橈側へ傾く (amount: 1。量は推定)。removed で骨片を取り除いた状態 */
+export function hookOfHamateFracture(side: Side, m: { amount?: number; removed?: boolean } = {}): FractureSpec {
+  const t = m.amount ?? 1;
+  return { bone: `hamate_${side}`, fragments: [{ planes: [{ n: [0, 0, 1], k: 10.5 }], pivot: [-25, -67, 10.5], rotate: [0, 9 * t, 0], shift: [0.8 * t, 0, 1.8 * t], ...(m.removed && { removed: true }) }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 骨盤輪
 
 /** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */
