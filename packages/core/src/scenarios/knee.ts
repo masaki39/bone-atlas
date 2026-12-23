@@ -1,4 +1,4 @@
-import { proximalTibialPhysealFracture, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -45,6 +45,11 @@ const tibialPhysis = (torn: boolean): SceneSpec => ({ ...TUBERCLE_CHILD, jointLi
 /** 固定術では、鋼線の交差が見えるように膝蓋腱を描かない */
 const withoutTendon = (spec: SceneSpec): SceneSpec => ({ ...spec, heading: TIBIAL_PIN_HEADING, jointLigaments: spec.jointLigaments!.filter((x) => x.kind !== "patellarTendon") });
 const tibialPhysisBroken: SceneSpec = { ...tibialPhysis(true), fractures: proximalTibialPhysealFracture("L", { posterior: 13, hyper: 9 }) };
+/** 小児の脛骨近位骨幹端骨折 (左、Cozen 骨折) と、そのあとの外反。正面から、荷重線といっしょに見せる */
+const COZEN = { opening: 8, valgus: 12 };
+const COZEN_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "popliteal_artery8_L"];
+const cozen = (m: { opening?: number; valgus?: number } = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], fractures: proximalTibialValgus("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
+const withPlate = (spec: SceneSpec): SceneSpec => ({ ...spec, ghost: ["patella_L", "tibia_L"], implants: [...spec.implants!, { kind: "guidedGrowthPlate", side: "L" }] });
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
@@ -753,6 +758,100 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (2.2 mm) of the wires, drawn from the metaphysis into the epiphysis", "Drawn as if reduction restored the blood flow", "The patellar tendon is left out so that the wires can be seen"],
+    },
+  },
+  {
+    id: "proximal-tibial-metaphyseal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "小児の脛骨近位骨幹端骨折と、そのあとの外反 (左、Cozen 骨折)",
+    name_en: "Proximal tibial metaphyseal fracture and late valgus in a child (left, Cozen fracture)",
+    summary: "膝の外側から力がかかり、脛骨の内側の皮質が開く。きれいについたあと、1 年ほどかけて膝が外反していくことがある。左膝を正面から見た図。",
+    points: [
+      "3〜6 歳に多い。外側の皮質がつながったままの若木骨折が典型で、トランポリンが代表的な原因",
+      "ずれが小さければ、長下肢ギプスで 4〜8 週固定する。曲がっていれば、先に内反の向きへ戻す",
+      "きれいについても、あとから外反が進むことがある (Cozen 現象)。33 例の報告では 15 例に起こり、平均 12.5 か月で最大になった",
+      "原因ははっきりしない。骨折の刺激で、成長軟骨の内側がよけいに伸びるという説が有力",
+      "多くは自然に軽くなる。同じ報告では、外反は最大で平均 5.8°、平均 8.8 年後には 3.1° だった",
+      "約 4 分の 3 で、折れた側の脛骨が少し長くなる (平均 0.6 cm)",
+      "治療を始めるときに、あとから外反が出るかもしれないことと、多くは自然に軽くなることを家族に伝える",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: COZEN_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: cozen(),
+    after: cozen({ valgus: COZEN.valgus }),
+    steps: () => [cozen({ opening: COZEN.opening }), cozen({ opening: 0 })],
+    stepLabels: ["外側から力がかかり、内側の皮質が開く", "向きを戻してギプスで固定し、骨がつく", "約 1 年のあいだに、内側が余分に伸びて外反する"],
+    beforeLabel: "骨折前",
+    afterLabel: "約 1 年後",
+    assumptions: [CHILD_BONES[0], "骨折の高さと、内側が開く角度 (8°)", "成長軟骨のうち、結節へ続く部分は描いていない", "外反の角度 (12°)。報告された反対側との差は 1〜15° ほどで、目立つ例として描いた", "骨折のあとに伸びた分の長さは描いていない。成長軟骨のすぐ下で骨が曲がる形にした"],
+    en: {
+      name: "Proximal tibial metaphyseal fracture and late valgus in a child (left, Cozen fracture)",
+      summary: "A force from the outer side of the knee opens the medial cortex of the tibia. After sound healing, the knee may drift into valgus over about a year. The left knee is seen from the front.",
+      points: [
+        "Most common at 3–6 years. A greenstick fracture with an intact lateral cortex is typical, and trampolines are a classic cause",
+        "A fracture with little displacement is held in a long leg cast for 4–8 weeks. If it is angulated, it is first corrected towards varus",
+        "Valgus can still develop after sound healing (Cozen phenomenon). In one series it occurred in 15 of 33 patients and peaked at 12.5 months on average",
+        "The cause is unclear. A leading theory is that the fracture stimulates extra growth on the medial side of the growth plate",
+        "It usually improves by itself. In the same series, valgus averaged 5.8° at its worst and 3.1° after a mean of 8.8 years",
+        "In about three quarters, the injured tibia ends up slightly longer (0.6 cm on average)",
+        "Tell the family at the start that valgus may appear later, and that it usually improves by itself",
+      ],
+      steps: ["A force from the outer side opens the medial cortex", "Alignment is restored, and the bone heals in a cast", "Over about a year, extra medial growth produces valgus"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "About 1 year later",
+      assumptions: [CHILD_BONES[1], "The level of the fracture and how far the medial side opens (8°)", "The part of the growth plate that runs down to the tubercle is not drawn", "The valgus angle (12°). Reported differences from the other leg are about 1–15°; a marked case is drawn", "The extra length after the fracture is not drawn. The bone is shown bending just below the growth plate"],
+    },
+  },
+  {
+    id: "proximal-tibial-guided-growth",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "小児の脛骨近位の外反に対する成長の誘導 (左、内側の 2 穴プレート)",
+    name_en: "Guided growth for proximal tibial valgus in a child (left, medial two-hole plate)",
+    summary: "骨は切らない。内側の成長軟骨をまたぐ小さなプレートで内側の成長を抑え、外側が伸びるのに合わせて脚をまっすぐにする。左膝を正面から見た図。",
+    points: [
+      "骨折のあとの外反は自然に軽くなることが多い。まず 1 年以上待ち、残って症状があるときに考える",
+      "プレートは骨膜の外に置き、骨端と骨幹端に 1 本ずつスクリューを入れる。術後の固定や安静は要らない",
+      "19 例の報告では、脛骨近位の内側の角 (MPTA) が平均 107° から 87° に戻った。プレートを入れていた期間は平均 16 か月",
+      "3 か月ごとに確かめ、荷重線が膝の中央に戻ったら抜く。受診が途切れた 2 例は、反対の内反になった",
+      "抜いたあとに外反が戻ることがある (19 例中 4 例)。骨幹端のスクリューだけを抜いておけば、入れ直しやすい",
+      "成長がほとんど残っていなければ効かない",
+      "骨切りは、神経や血管の損傷、コンパートメント症候群、再発が多いので避ける",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: COZEN_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: cozen({ valgus: COZEN.valgus }),
+    after: withPlate(cozen()),
+    steps: () => [withPlate(cozen({ valgus: COZEN.valgus }))],
+    stepLabels: ["内側の成長軟骨をまたいで、プレートを 2 本のスクリューで留める", "1〜2 年かけて外側が伸び、脚がまっすぐになる (スクリューの先が開く)"],
+    beforeLabel: "手術前",
+    afterLabel: "矯正後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "外反の角度 (12°)", "プレートの大きさ、スクリューの位置・太さ (4.5 mm)・長さ (26 mm)", "伸びた分の長さは描いていない。成長軟骨のすぐ下の曲がりが戻る形にした"],
+    en: {
+      name: "Guided growth for proximal tibial valgus in a child (left, medial two-hole plate)",
+      summary: "No bone is cut. A small plate across the medial growth plate restrains medial growth, and the leg straightens as the lateral side grows. The left knee is seen from the front.",
+      points: [
+        "Valgus after the fracture often improves by itself. Wait at least a year, and consider surgery if it persists and causes symptoms",
+        "The plate lies outside the periosteum, with one screw in the epiphysis and one in the metaphysis. No immobilization or rest is needed afterwards",
+        "In a series of 19 patients, the medial proximal tibial angle (MPTA) returned from 107° to 87° on average. The plate stayed in for a mean of 16 months",
+        "Check every 3 months, and remove the implant once the weight-bearing line returns to the centre of the knee. Two patients who missed follow-up went into varus",
+        "Valgus can return after removal (4 of 19 patients). Removing only the metaphyseal screw makes it easy to put back",
+        "It does not work when little growth remains",
+        "Osteotomy is avoided because of nerve and vessel injury, compartment syndrome and frequent recurrence",
+      ],
+      steps: ["Fix a plate across the medial growth plate with two screws", "Over 1–2 years the lateral side grows and the leg straightens (the screw tips spread apart)"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Corrected",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The valgus angle (12°)", "The size of the plate and the position, diameter (4.5 mm) and length (26 mm) of the screws", "Growth in length is not drawn. The bend just below the growth plate is shown straightening"],
     },
   },
   {

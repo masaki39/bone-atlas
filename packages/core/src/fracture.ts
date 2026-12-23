@@ -383,6 +383,24 @@ export function proximalTibialPhysealFracture(side: Side, m: { posterior?: numbe
   ];
 }
 
+/** 脛骨近位の骨幹端の骨折の高さ (結節の高さ) と、折れずに残る外側の皮質 (推定) */
+const METAPHYSEAL_LEVEL = -40;
+const LATERAL_CORTEX: Local = [24, METAPHYSEAL_LEVEL, 0];
+
+/**
+ * 小児の脛骨近位骨幹端骨折と、そのあとの外反 (Cozen 現象)。
+ * opening: 若木骨折で内側の皮質が開く角度 (度。外側の皮質がちょうつがい)、valgus: 内側の成長が進んで曲がる角度 (度。成長軟骨のすぐ下で曲がる)
+ */
+export function proximalTibialValgus(side: Side, m: { opening?: number; valgus?: number } = {}): FractureSpec[] {
+  const { opening, valgus = 0 } = m;
+  const bend = { from: PROXIMAL_TIBIAL_PHYSIS.level - PROXIMAL_TIBIAL_PHYSIS.thickness, to: -37, angle: valgus };
+  const shaft: FragmentSpec = { planes: [], pivot: LATERAL_CORTEX, rotate: [0, 0, opening ?? 0] };
+  return [
+    { bone: `tibia_${side}`, bend, fragments: opening === undefined ? [shaft] : [{ planes: [{ n: [0, 1, 0], k: METAPHYSEAL_LEVEL }] }, shaft] },
+    ...["fibula", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `tibia_${side}`, bend, fragments: [shaft] })),
+  ];
+}
+
 /** 骨頭壊死の範囲 (骨頭の中心を原点とする寛骨の座標): 荷重のかかる上・前・外側の、下へ細くなるくさび形 (推定)。大転子は含めない */
 const NECROSIS = [[0.5, 0.82, 0.28], [-0.5, 0.82, 0.28]].map((n) => ({ n: n as Local, k: 5 }));
 const ON_HEAD: CutPlane = { n: [-1, 0, 0], k: -21 };
@@ -533,6 +551,7 @@ export const GROWTH_PLATES = {
   femur: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   radius: { bone: "radius", frame: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   tubercle: { bone: "tibia", frame: "tibia", ...PROXIMAL_TIBIAL_PHYSIS, cells: [[flip(TUBERCLE[0])]] as CutPlane[][], center: null as [number, number] | null },
+  tibia: { bone: "tibia", frame: "tibia", ...PROXIMAL_TIBIAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   tillaux: { bone: "tibia", frame: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [TILLAUX, [{ n: [1, 0, 0], k: 4 }, flip(TILLAUX[1])]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
   triplane: { bone: "tibia", frame: "tibia", level: TIBIAL_PHYSIS, thickness: 1.6, cells: [[TRIPLANE]] as CutPlane[][], center: [-3, 3] as [number, number] | null },
 };

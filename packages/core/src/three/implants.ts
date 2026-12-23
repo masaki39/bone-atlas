@@ -835,6 +835,8 @@ export class Implants {
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
       case "tibialPhysisPin":
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
+      case "guidedGrowthPlate":
+        return this.addGuidedGrowthPlate(ctx, spec.side);
       case "metaphysealScrew":
         return this.addLagScrew(ctx, `femoral_metaphyseal_screw${spec.index}_${spec.side}`, `femoral_metaphyseal_screw${spec.index}_tip_${spec.side}`, 6.5, `metaphyseal-screw-${spec.index}-${spec.side}`);
       case "hemiHamateScrew":
@@ -1668,6 +1670,36 @@ export class Implants {
       mesh.name = `growth-plate-${name}-${label}-${side}`;
       this.attach(ctx, bone, fromLocal(f, [mid[0], tongue ? mid[1] : level - thickness / 2, mid[2] + (tongue ? 5 : 0)]), mesh);
     }
+  }
+
+  /** 成長軟骨をまたぐ 2 穴のプレート。スクリューは骨端と骨幹端に 1 本ずつ (大きさは推定) */
+  private addGuidedGrowthPlate(ctx: SceneContext, side: Side): void {
+    const ids = [1, 2].map((i) => `guided_growth_screw${i}_${side}`);
+    if (!ids.every((x) => ctx.atlas.landmarks.has(x))) return;
+    ids.forEach((x, i) => this.addLagScrew(ctx, x, `guided_growth_screw${i + 1}_tip_${side}`, 4.5, `guided-growth-screw-${i + 1}-${side}`));
+    const [a, b] = ids.map((x) => v3(ctx.local(x)));
+    const tip = v3(ctx.local(`guided_growth_screw1_tip_${side}`));
+    const along = b.clone().sub(a);
+    const length = along.length();
+    along.normalize();
+    const out = a.clone().sub(tip);
+    out.addScaledVector(along, -out.dot(along)).normalize();
+    const wide = new THREE.Vector3().crossVectors(along, out);
+    // 上から見た輪郭: 2 つの穴のまわりが丸く、間がくびれる
+    const shape = new THREE.Shape();
+    const [R, waist] = [5.2, 3.4];
+    shape.absarc(0, 0, R, Math.PI / 2 + 0.7, (3 * Math.PI) / 2 - 0.7, false);
+    shape.quadraticCurveTo(length / 2, -waist + 1.2, length + R * Math.sin(0.7), -R * Math.cos(0.7));
+    shape.absarc(length, 0, R, -Math.PI / 2 + 0.7, Math.PI / 2 - 0.7, false);
+    shape.quadraticCurveTo(length / 2, waist - 1.2, -R * Math.sin(0.7), R * Math.cos(0.7));
+    const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 1.4, bevelEnabled: true, bevelThickness: 0.4, bevelSize: 0.4, bevelSegments: 2, curveSegments: 24 }), this.materials.rod);
+    mesh.applyMatrix4(new THREE.Matrix4().makeBasis(along, wide, out).setPosition(a.clone().addScaledVector(out, 0.4)));
+    mesh.updateMatrix();
+    const g = new THREE.Group();
+    g.name = `guided-growth-plate-${side}`;
+    g.userData.axis = out.clone();
+    g.add(mesh);
+    this.attach(ctx, `tibia_${side}`, a.toArray(), g);
   }
 
   /** 小児の骨折の鋼線 (肘は太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm (外側顆では 7 mm) 延ばす (推定) */

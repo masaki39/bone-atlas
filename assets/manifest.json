@@ -5687,6 +5687,66 @@
       }
     },
     {
+      "id": "guided_growth_screw1_R",
+      "bone": "tibia_R",
+      "name_en": "Guided growth screw 1, entry",
+      "name_ja": "成長を抑えるプレートのスクリュー 1 の刺入点",
+      "position": [
+        -38.01,
+        -461.04,
+        -1.99
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.15
+      }
+    },
+    {
+      "id": "guided_growth_screw1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Guided growth screw 1, tip",
+      "name_ja": "成長を抑えるプレートのスクリュー 1 の先端",
+      "position": [
+        -64.01,
+        -460.86,
+        -2.14
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.15
+      }
+    },
+    {
+      "id": "guided_growth_screw2_R",
+      "bone": "tibia_R",
+      "name_en": "Guided growth screw 2, entry",
+      "name_ja": "成長を抑えるプレートのスクリュー 2 の刺入点",
+      "position": [
+        -63.73,
+        -492.54,
+        -2.82
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": -1.71
+      }
+    },
+    {
+      "id": "guided_growth_screw2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Guided growth screw 2, tip",
+      "name_ja": "成長を抑えるプレートのスクリュー 2 の先端",
+      "position": [
+        -89.33,
+        -497.11,
+        -3.07
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": -1.71
+      }
+    },
+    {
       "id": "achilles1_R",
       "bone": "tibia_R",
       "name_en": "Triceps surae and Achilles tendon, point 1",
@@ -24613,6 +24673,66 @@
       "method": "auto",
       "meta": {
         "clearance": 6.72
+      }
+    },
+    {
+      "id": "guided_growth_screw1_L",
+      "bone": "tibia_L",
+      "name_en": "Guided growth screw 1, entry",
+      "name_ja": "成長を抑えるプレートのスクリュー 1 の刺入点",
+      "position": [
+        36.63,
+        -458.56,
+        -0.88
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.14
+      }
+    },
+    {
+      "id": "guided_growth_screw1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Guided growth screw 1, tip",
+      "name_ja": "成長を抑えるプレートのスクリュー 1 の先端",
+      "position": [
+        62.59,
+        -458.43,
+        0.68
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.14
+      }
+    },
+    {
+      "id": "guided_growth_screw2_L",
+      "bone": "tibia_L",
+      "name_en": "Guided growth screw 2, entry",
+      "name_ja": "成長を抑えるプレートのスクリュー 2 の刺入点",
+      "position": [
+        57.81,
+        -489.06,
+        -0.45
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.76
+      }
+    },
+    {
+      "id": "guided_growth_screw2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Guided growth screw 2, tip",
+      "name_ja": "成長を抑えるプレートのスクリュー 2 の先端",
+      "position": [
+        83.36,
+        -493.66,
+        0.96
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.76
       }
     },
     {
