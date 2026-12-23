@@ -1,4 +1,4 @@
-import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture } from "../fracture";
+import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -9,6 +9,12 @@ const FOCUS = ["iliac_crest_top_L", "iliac_crest_top_R", "ischial_tuberosity_L",
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const MOVE = { up: 15, back: 6, open: 9 };
 const unstable: SceneSpec = { fractures: pelvicRingInjury("L", MOVE), soft: none };
+
+/** 恥骨結合が開いた骨盤 (左、APC II 型) */
+const OPEN = 14;
+const openBook: SceneSpec = { fractures: openBookInjury("L", OPEN), soft: none };
+const PINS: SceneSpec["implants"] = (["L", "R"] as const).map((side) => ({ kind: "pelvicFixatorPin", side }));
+const FIXATOR_FOCUS = [...FOCUS, "pelvic_fixator_end_L", "pelvic_fixator_end_R"];
 
 /** 股関節を後ろ外側から見る */
 const HIP_GROUPS = ["pelvis", "femur"];
@@ -115,6 +121,91 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement of the hemipelvis", "The screw (7.3 mm wide, about 76 mm long) follows the path with the most room inside this model's bone, found by calculation. The plate shape and the number, direction and length of its screws are also fitted to this model", "The order and method of fixation depend on the case. With marked vertical instability, more screws or lumbopelvic fixation are added"],
+    },
+  },
+  {
+    id: "open-book-pelvic-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "オープンブック型の骨盤輪損傷 (左、APC II 型)",
+    name_en: "Open-book pelvic ring injury (left, APC type II)",
+    summary: "前後から強く押されて恥骨結合が離れ、左の半骨盤が、本を開くように外へ回っている。後ろは仙腸関節の前だけが開き、後ろ側の靱帯は残る。",
+    points: [
+      "恥骨結合が 2.5 cm より広く離れると、仙腸関節の前の靱帯なども切れている目安とされる (Young-Burgess 分類の APC II 型)",
+      "後ろの靱帯が残るので、回旋には不安定でも、上下にはずれにくい。後ろの靱帯まで切れると APC III 型になる",
+      "骨盤の中が広がり、血がたまりやすくなる。3 cm の開きで容積が 1.5 L 増えるとされる",
+      "出血の最大 8 割は静脈から。血圧が保てない骨盤骨折の死亡率は 30〜60% と報告されている",
+      "まず骨盤の帯 (ペルビックバインダー) を、腸骨稜ではなく左右の大転子の高さに巻いて閉じる",
+      "膀胱や尿道の損傷を伴うことがある",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: m("PSD"),
+    before: { soft: none },
+    after: openBook,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["半骨盤が外へ回る角度 (14°) と、回る中心 (仙腸関節の後ろの縁)", "恥骨結合の幅は、左右の上縁の目印どうしの距離。このモデルでは正常でも約 13 mm あるので、開いた量は受傷前との差で見る", "両側が開くこともあるが、左だけを動かした。靱帯・血管・膀胱は描いていない"],
+    en: {
+      name: "Open-book pelvic ring injury (left, APC type II)",
+      summary: "A strong front-to-back force has torn the pubic symphysis apart, and the left half of the pelvis has swung outward like an opening book. Behind, only the front of the sacroiliac joint opens and the posterior ligaments hold.",
+      points: [
+        "A symphysis more than 2.5 cm wide is taken as a sign that the anterior sacroiliac ligaments are also torn (Young-Burgess type APC II)",
+        "With the posterior ligaments intact, the pelvis is unstable in rotation but resists vertical shift. If they tear too, it is type APC III",
+        "The space inside the pelvis grows and blood collects easily. A 3 cm displacement is said to add 1.5 L",
+        "Up to 80% of the bleeding is venous. Mortality of 30–60% is reported when a pelvic fracture causes shock",
+        "A pelvic binder is applied first to close the ring. It goes around the greater trochanters, not the iliac crests",
+        "The bladder or urethra may also be injured",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Injured",
+      assumptions: ["The angle of outward rotation (14°) and its center (the back edge of the sacroiliac joint)", "The symphysis gap is measured between markers on the superior margins, which are about 13 mm apart in this model even when normal. Read the widening as the difference from before", "Both sides can open, but only the left is moved here. Ligaments, vessels and the bladder are not drawn"],
+    },
+  },
+  {
+    id: "pelvic-external-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "骨盤の創外固定 (寛骨臼の上のピン)",
+    name_en: "External fixation of the pelvis (supra-acetabular pins)",
+    summary: "左右の下前腸骨棘から、寛骨臼の上の厚い骨へピンを 1 本ずつ入れる。ピンを持って開いた骨盤を閉じ、お腹の前で棒につなぐ。",
+    points: [
+      "全身の状態が悪いときに、骨盤を閉じて出血の広がりを抑える。帯 (バインダー) を長く巻いておけない人で、帯の代わりにする (帯は 48 時間を超えて使わない)",
+      "骨盤の容積を減らす効果は約 10% で、帯と同じくらい",
+      "寛骨臼の上のピンは腸骨稜のピンより強く留まるが、X 線の透視が要る。腸骨稜は透視なしで早く入れられるが、抜けやすい",
+      "ピンは、下は股関節と坐骨切痕、入口の外側では外側大腿皮神経を避ける",
+      "前だけの固定なので、後ろの輪まで壊れて上下に不安定な損傷 (C 型) は支えきれない",
+      "出血が続けば、骨盤のガーゼ圧迫 (パッキング) や血管の塞栓を加える。状態が落ち着いてから、プレートなどの固定に替えることが多い",
+    ],
+    groups: GROUPS,
+    focus: FIXATOR_FOCUS,
+    view: "anterior",
+    measures: m("PSD"),
+    before: openBook,
+    after: { fractures: openBookInjury("L", 0), soft: none, ghost: ["hip_L", "hip_R"], implants: [...PINS!, { kind: "pelvicFixatorBars" }] },
+    steps: () => [{ ...openBook, implants: PINS }, { fractures: openBookInjury("L", 0), soft: none, implants: PINS }],
+    stepLabels: ["左右の下前腸骨棘から、寛骨臼の上へピンを入れる", "ピンを持って半骨盤を内へ回し、恥骨結合を閉じる", "ピンに棒を留め、お腹の前でつなぐ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "半骨盤が開いた角度 (14°)", "ピンの本数 (左右 1 本ずつ)・太さ (6 mm)・骨の中の長さ (70 mm) と、このモデルの骨の中で余裕がもっとも大きくなるように選んだ通り道", "棒と留め具の形。皮膚とお腹の厚みは描いていない"],
+    en: {
+      name: "External fixation of the pelvis (supra-acetabular pins)",
+      summary: "One pin is placed on each side from the anterior inferior iliac spine into the thick bone above the acetabulum. The pins are used as handles to close the pelvis and are joined by bars in front of the abdomen.",
+      points: [
+        "Used in unstable patients to close the pelvis and limit bleeding. It replaces a binder when one would be needed for long (binders are not worn beyond 48 hours)",
+        "It reduces the pelvic volume by about 10%, much the same as a binder",
+        "Supra-acetabular pins hold better than iliac crest pins but need fluoroscopy. Crest pins go in quickly without it but pull out more easily",
+        "The pin must avoid the hip joint and the sciatic notch below, and the lateral femoral cutaneous nerve near its entry",
+        "Because it holds only the front, it cannot control injuries whose posterior ring is also broken and vertically unstable (type C)",
+        "If bleeding continues, pelvic packing or embolization is added. Once the patient is stable it is often exchanged for plates or screws",
+      ],
+      steps: ["Insert a pin on each side from the anterior inferior iliac spine to above the acetabulum", "Use the pins to turn the hemipelvis inward and close the symphysis", "Clamp bars to the pins and join them in front of the abdomen"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The angle to which the hemipelvis is open (14°)", "The number (one per side), width (6 mm) and length in bone (70 mm) of the pins, and their path, chosen for the most room inside this model's bone", "The shape of the bars and clamps. Skin and the thickness of the abdomen are not drawn"],
     },
   },
   {
