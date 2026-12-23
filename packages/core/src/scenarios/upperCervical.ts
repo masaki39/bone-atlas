@@ -1,3 +1,4 @@
+import { cervicalTeardrop } from "../fracture";
 import { changeLordosis, mergePoses, type Pose } from "../pose";
 import { fixationSteps, L, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
@@ -14,6 +15,14 @@ const DENS_FRACTURE: SceneSpec = {
   cuts: [{ bone: "C2", kind: "dens", displacement: -5, angle: -8 }],
   ghost: ["C1"],
 };
+
+/** 頸椎の屈曲型の涙滴骨折 (C5)。骨片は C6 の側に残り、椎体が後ろへずれて脊髄を押す */
+const TEARDROP: SceneSpec = {
+  pose: { joints: { C5: { flexion: 11, slip: -0.24, discHeight: -0.25 }, C4: { flexion: 2 } } },
+  fractures: [cervicalTeardrop()],
+  soft: { degenerated: ["C5"], cordCompression: { C5: 0.55, C6: 0.65 } },
+};
+const TEARDROP_REDUCED: SceneSpec = { fractures: [cervicalTeardrop(0.25)], soft: { degenerated: ["C5"] } };
 
 /** 環軸椎亜脱臼: C1 が前へずれ、少し前へ傾く。 */
 const AAS: SceneSpec = {
@@ -341,6 +350,97 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The screw position and length (about 32 mm) are estimates chosen to stay inside the bone of this model; only one screw is drawn",
         "The fracture is a schematic horizontal plane, so the effect of fracture obliquity on the indication is not shown",
       ],
+    },
+  },
+  {
+    id: "cervical-teardrop-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    name_ja: "頸椎の涙滴骨折 (C5、屈曲型)",
+    name_en: "Cervical teardrop fracture C5 (flexion type)",
+    summary: "首を前へ曲げた状態で頭から強い力を受け、C5 の椎体の前下の角が三角形に割れる。残った椎体は後ろへずれて、脊髄を押す。正中で切って左から見た図。",
+    points: [
+      "小さな骨片が涙のしずくの形に見えることから名前が付いた。骨片が小さくても、うしろの靱帯と椎間板まで切れた不安定な損傷",
+      "屈曲型は C5 に最も多い (最大 74%)。C4 が 16%、C6 が 10%",
+      "椎体が後ろへずれて脊柱管が狭くなり、まとまった報告では半数以上に神経の障害がある",
+      "CT で、椎体の縦の割れ目と椎間関節の開きも見る。MRI で靱帯と脊髄を見る",
+      "首を反らして起こる伸展型は別のけが。主に C2 の前下の角がはがれ、多くは安定していて装具で治す",
+    ],
+    groups: ["cervical"],
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "left",
+    section: { landmark: "C5_sup_ant", plane: "sagittal", offset: 0.5, fill: true },
+    measures: [L.segmentalLordosis("C5")],
+    before: {},
+    after: TEARDROP,
+    beforeLabel: "正常",
+    afterLabel: "涙滴骨折",
+    assumptions: ["骨片の形と大きさ、ずれ (前へ 3 mm、下へ 1.5 mm)", "C5 の後ろへのずれ、C5/6 の屈曲 (11°)、椎間板高の減少", "脊髄の圧迫の強さ", "椎体の縦の割れ目と、靱帯の断裂は描いていない"],
+    en: {
+      name: "Cervical teardrop fracture C5 (flexion type)",
+      summary: "A blow to the head with the neck bent forward breaks off the lower front corner of the C5 body as a triangle. The rest of the body is driven back against the cord. Cut in the midline and seen from the left.",
+      points: [
+        "The name comes from the drop-like shape of the fragment. Even when it is small, the ligaments at the back and the disc are torn and the injury is unstable",
+        "The flexion type is most common at C5 (up to 74%), then C4 (16%) and C6 (10%)",
+        "The body moves backwards and narrows the canal; more than half have a neurological deficit in larger series",
+        "CT also shows a vertical split of the body and gaping facet joints. MRI shows the ligaments and cord",
+        "The extension type is a different injury: the lower front corner of C2 is usually pulled off as the neck bends back, and most are stable and heal in a brace",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Teardrop fracture",
+      assumptions: ["The shape, size and displacement of the fragment (3 mm forward, 1.5 mm down)", "The backward shift of C5, the C5/6 flexion (11°) and the loss of disc height", "The degree of cord compression", "The vertical split of the body and the torn ligaments are not drawn"],
+    },
+  },
+  {
+    id: "cervical-teardrop-corpectomy",
+    category: "surgery",
+    topic: "fixation",
+    region: "cervical",
+    name_ja: "頸椎の涙滴骨折の前方固定 (C5 椎体切除、C4–C6)",
+    name_en: "Anterior fixation of a cervical teardrop fracture (C5 corpectomy, C4–C6)",
+    summary: "牽引で並びを戻したあと、前から C5 の椎体を骨片ごと取り除いて脊髄の圧迫を解く。ケージで置き換え、C4 から C6 までプレートで留める。正中で切って左から見た図。",
+    points: [
+      "屈曲型では前からの手術がいちばん多い。脊髄を押しているのが椎体の後ろの角だから",
+      "首を曲げず、軽く引っぱって並びを戻す。神経の状態と脊髄の働きを見張りながら行う",
+      "うしろの靱帯の損傷が大きいときや、骨がもろいときは、うしろからの固定を足すことがある",
+      "手術をしない治療では、あとで後弯が残ることが多いという報告がある",
+      "麻痺があれば、全身の状態が許すかぎり早く圧迫を解く",
+    ],
+    groups: ["cervical"],
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "left",
+    section: { landmark: "C5_sup_ant", plane: "sagittal", offset: 0.5, fill: true },
+    measures: m("CL"),
+    before: TEARDROP,
+    after: {
+      cuts: [{ bone: "C5", kind: "corpectomy", halfWidth: 8 }],
+      implants: [{ kind: "corpectomyCage", above: "C4", below: "C6" }, { kind: "plate", from: "C4", to: "C6" }],
+      showResected: false,
+    },
+    steps: (_, after) => [
+      TEARDROP_REDUCED,
+      { ...after, soft: { removed: ["C4", "C5"] }, implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["牽引で並びを戻す", "C5 の椎体と骨片、上下の椎間板を取り除く", "ケージで椎体を置き換える", "C4 から C6 までプレートで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の形と、C5 のずれ・屈曲・脊髄の圧迫の強さは骨折の図と同じ推定", "椎体を切除する幅 (16 mm) と、ケージ・プレートの寸法"],
+    en: {
+      name: "Anterior fixation of a cervical teardrop fracture (C5 corpectomy, C4–C6)",
+      summary: "After traction restores alignment, the C5 body is removed from the front with the fragment to free the cord. A cage replaces it and a plate joins C4 to C6. Cut in the midline and seen from the left.",
+      points: [
+        "Surgery from the front is the most common choice for the flexion type, because the back corner of the body is what presses on the cord",
+        "Alignment is restored with gentle traction, without bending the neck, while nerve and cord function are monitored",
+        "Fixation from behind may be added when the posterior ligaments are badly torn or the bone is weak",
+        "Without surgery, late kyphosis has been reported to be common",
+        "With paralysis, the cord is freed as early as the patient's general condition allows",
+      ],
+      steps: ["Restore alignment with traction", "Remove the C5 body with the fragment and the discs above and below", "Replace the body with a cage", "Plate C4 to C6"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the fragment, and the shift, flexion and cord compression, are the same estimates as in the fracture scenario", "The width of the corpectomy (16 mm) and the size of the cage and plate"],
     },
   },
 ];

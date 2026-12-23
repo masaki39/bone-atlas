@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `cervical-teardrop-fracture` and `cervical-teardrop-corpectomy`, with `cervicalTeardrop`; `limbAxes` also returns the frame of a vertebra (C1–L5), so `fractures` can split one.
 - `hoffa-fracture` and `hoffa-fracture-fixation`, with `hoffaFracture` and `hoffaScrew`.
 - `ischial-apophyseal-avulsion` and `ischial-avulsion-fixation`, with `ischialAvulsion` and `ischialScrew`; `hamstrings` with `moved` follows the fragment.
 - `intradural-extramedullary-tumor` and `intradural-tumor-resection`, with the mass site `intradural` (pushes the cord to the other side inside the dura).

@@ -1,4 +1,4 @@
-import { fromLocal, toLocal, type Axes, type Local } from "./anatomy";
+import { fromLocal, toLocal, vertebraFrame, type Axes, type Local } from "./anatomy";
 import type { Atlas } from "./atlas";
 import type { CutPlane, CutTree, PieceLabel } from "./deform";
 import { forearmAxes } from "./measures";
@@ -25,6 +25,9 @@ export function limbAxes(atlas: Atlas, bone: string): Axes | null {
 export const fractureAxes = (atlas: Atlas, spec: FractureSpec): Axes | null => limbAxes(atlas, spec.frame ?? spec.bone);
 
 function computeAxes(atlas: Atlas, bone: string): Axes | null {
+  // 椎骨は椎体の中心を原点とする局所座標 (l: 左, u: 上, a: 前)
+  const vertebra = /^[CTL]\d+$/.test(bone) ? vertebraFrame(atlas, bone) : null;
+  if (vertebra) return { origin: vertebra.origin, left: vertebra.left, up: vertebra.up, ant: vertebra.ant };
   const [name, side] = bone.split("_");
   if (name === "tibia" || name === "fibula" || atlas.bones.get(bone)?.group === "foot") return legAxes(atlas, side as Side);
   if (["forearm", "hand"].includes(atlas.bones.get(bone)?.group ?? "")) {
@@ -954,6 +957,14 @@ export const ISCHIAL_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-31, -50.5, 
 export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
   const t = amount;
   return { bone: `hip_${side}`, fragments: [{ planes: ISCHIAL_APOPHYSIS, pivot: [-32, -48, -42], rotate: [14 * t, 0, 0], shift: [3 * t, -22 * t, 0] }, { planes: [] }] };
+}
+
+/** C5 の椎体の前下の角の、三角形の骨片 (椎体の局所座標)。横突起は含めない (範囲は推定) */
+const TEARDROP: CutPlane[] = [{ n: [0, -0.68, 0.733], k: 4.4 }, { n: [1, 0, 0], k: -13 }, { n: [-1, 0, 0], k: -13 }];
+/** 頸椎の屈曲型の涙滴骨折 (C5)。amount: 1 で骨片が前へ 3 mm・下へ 1.5 mm 残り、傾く (推定)。0 で整復位 */
+export function cervicalTeardrop(amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: "C5", fragments: [{ planes: TEARDROP, pivot: [0, -4, 5], rotate: [5 * t, 0, 0], shift: [0, -1.5 * t, 3 * t] }, { planes: [] }] };
 }
 
 /** 上腕骨大結節骨折。骨片が腱板に引かれて後上方へずれる。amount: 1 で上へ 6 mm・後ろへ 5 mm・内へ 4 mm (推定)。0 で整復位 */
