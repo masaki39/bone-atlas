@@ -1,4 +1,4 @@
-import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -43,6 +43,12 @@ const LESSER_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_L", "toe2_axis_L"];
 /** 第2中足骨の疲労骨折 (左) */
 const STRESS_RAY_FOCUS = ["metatarsal2_base_L", "metatarsal2_head_L", "metatarsal1_head_L", "toe2_axis_L"];
 const STRESS_RAY: SceneSpec = { soft: none };
+/** 足の舟状骨の疲労骨折 (左)。足の甲から見る */
+const NAVICULAR_FOCUS = ["navicular_screw1_entry_L", "navicular_screw2_tip_L", "metatarsal2_base_L", "tibialis_posterior8_L"];
+const NAVICULAR_FRONT = ["navicular_screw1_entry_L", "navicular_screw2_tip_L", "tibialis_posterior6_L", "calcaneonavicular_a_L"];
+/** 骨折の深さが見えるように、舟状骨より前の骨を外す */
+const FOREFOOT = [...[1, 2, 3].map((i) => `cuneiform${i}_L`), ...[1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}_L`, `toe${i}_L`])];
+const navicularBroken = (depth: "dorsal" | "body" | "through"): SceneSpec => ({ soft: none, fractures: [navicularStressFracture("L", depth)] });
 const LESSER_HIDDEN = [...OTHER_FOOT, ...[3, 4, 5].flatMap((i) => [`metatarsal${i}_L`, `toe${i}_L`])];
 const bentToe = { mtp: 28, pip: 65, dip: 12 };
 const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
@@ -1859,6 +1865,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Callus stage",
       assumptions: ["The position (20 mm proximal to the centre of the head), direction and width (1.2 mm) of the line. It is drawn thick to make it easy to see", "The size and shape of the callus"],
+    },
+  },
+  {
+    id: "navicular-stress-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "足の舟状骨の疲労骨折 (左)",
+    name_en: "Navicular stress fracture (left foot)",
+    summary: "走る・跳ぶなどのくり返しの負担で、足の舟状骨の中央 1/3 に縦の骨折の線 (赤) ができる。足の甲の側から始まり、足の裏へ向かって深くなる。前にある骨を外して、舟状骨を正面から見た図。",
+    points: [
+      "陸上競技 (短距離・跳躍) やバスケットボールの選手に多い",
+      "中央 1/3 は血のめぐりが乏しく、内側と外側から反対向きの力 (せん断力) がかかるので、折れやすく治りにくい",
+      "足の甲の、舟状骨の真上 (N spot) を押すと痛む。痛みがあいまいで X 線に写りにくく、診断まで平均 9 か月を超えるという報告がある",
+      "疑ったら CT や MRI を撮る。CT は骨折の深さを分けるのに使う",
+      "放っておくと、骨がつかないままになったり、距骨との間の関節が傷んだりする",
+    ],
+    groups: GROUPS,
+    focus: NAVICULAR_FRONT,
+    hidden: [...OTHER_FOOT, ...FOREFOOT],
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: navicularBroken("through"),
+    steps: () => [navicularBroken("dorsal"), navicularBroken("body")],
+    stepLabels: ["足の甲の側の皮質だけの骨折", "骨の中まで進んだ骨折", "反対側の皮質まで達した骨折"],
+    beforeLabel: "正常",
+    afterLabel: "完全な骨折",
+    assumptions: ["骨折の位置・向きと、段階ごとの深さ", "線の幅 (1.2 mm)。見分けやすいように太くしている"],
+    en: {
+      name: "Navicular stress fracture (left foot)",
+      summary: "Repeated load from running and jumping produces a vertical fracture line (red) in the central third of the navicular. It starts at the top of the foot and deepens towards the sole. Seen from the front with the bones ahead of it removed.",
+      points: [
+        "Common in track and field (sprinting and jumping) and basketball",
+        "The central third has a poor blood supply and is sheared between opposite forces from the medial and lateral sides, so it breaks easily and heals poorly",
+        "Pressing directly over the navicular on the top of the foot (the N spot) is painful. Pain is vague and radiographs often look normal; an average delay of more than nine months to diagnosis has been reported",
+        "CT or MRI is done when it is suspected. CT is used to grade the depth of the fracture",
+        "Left untreated it can fail to unite or lead to arthritis of the joint with the talus",
+      ],
+      steps: ["Fracture of the dorsal cortex only", "Fracture extending into the body", "Fracture reaching the opposite cortex"],
+      beforeLabel: "Normal",
+      afterLabel: "Complete fracture",
+      assumptions: ["The position and direction of the fracture and its depth at each stage", "The width of the line (1.2 mm). It is drawn thick to make it easy to see"],
+    },
+  },
+  {
+    id: "navicular-stress-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "足の舟状骨の疲労骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a navicular stress fracture (left foot)",
+    summary: "外側の足の甲から内側へ、骨折の線を横切る 2 本のスクリューを入れ、骨折部を押し付けて留める。",
+    points: [
+      "スポーツ選手や、ずれた骨折、体重をかけない治療で治らなかった骨折に行う。骨がつきにくいものには骨を移植する",
+      "体重をかけない固定 (ギプス) も標準の治療で、まず行うことも多い",
+      "まとめた報告では、再骨折は手術 1.3%・保存 23.5%、骨がつかないものは手術 3.2%・保存 21.6%",
+      "競技に戻れた割合は手術 99%・保存 73%、戻るまでの期間は 4.2 か月と 4.7 か月。この 2 つには、はっきりした差は示されていない",
+      "スクリューの先や頭が、距骨や楔状骨との関節に出ないようにする",
+    ],
+    groups: GROUPS,
+    focus: NAVICULAR_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "superior",
+    measures: [],
+    before: navicularBroken("body"),
+    after: { ...navicularBroken("body"), ghost: ["navicular_L"], implants: [{ kind: "navicularScrew", side: "L", index: 1 }, { kind: "navicularScrew", side: "L", index: 2 }] },
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: ["骨折の位置・向き・深さ", "スクリューの本数・位置・向き・太さ (3.5 mm)。骨の中に収まり、骨折の面をほぼ垂直に横切るように選んだ。内側から入れる方法もある"],
+    en: {
+      name: "Screw fixation of a navicular stress fracture (left foot)",
+      summary: "Two screws are passed across the fracture line from the dorsolateral side of the foot to the medial side, compressing the fracture.",
+      points: [
+        "Used in athletes, for displaced fractures and for fractures that have not healed without weight-bearing. Bone graft is added when healing is doubtful",
+        "Immobilisation without weight-bearing is also a standard treatment and is often tried first",
+        "In a meta-analysis, refracture was 1.3% after surgery and 23.5% without it, and nonunion was 3.2% and 21.6%",
+        "Return to sport was 99% and 73%, after 4.2 and 4.7 months. No clear difference was shown for either",
+        "The screws must not enter the joints with the talus or cuneiforms",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: ["The position, direction and depth of the fracture", "The number, position, direction and diameter (3.5 mm) of the screws, chosen to stay in the bone and cross the fracture almost at right angles. They can also be inserted from the medial side"],
     },
   },
   {

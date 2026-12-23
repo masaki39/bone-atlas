@@ -1037,6 +1037,8 @@ export class Implants {
         return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
       case "femoralHeadScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `femoral_head_screw${spec.index}`, spec.side, 3.5);
+      case "navicularScrew":
+        return this.addHeadlessScrew(ctx, `navicular_${spec.side}`, `navicular_screw${spec.index}`, spec.side, 3.5);
       case "kneeOcdScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `knee_ocd_screw${spec.index}`, spec.side, 3);
       case "subtalarFusionScrew":

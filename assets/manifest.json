@@ -9688,6 +9688,62 @@
       "method": "auto"
     },
     {
+      "id": "navicular_screw1_entry_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular screw 1, entry",
+      "name_ja": "舟状骨のスクリュー 1 の刺入点",
+      "position": [
+        -92.53,
+        -825.26,
+        25.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_screw1_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular screw 1, tip",
+      "name_ja": "舟状骨のスクリュー 1 の先端",
+      "position": [
+        -68.36,
+        -833.47,
+        37.89
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.15,
+        "outside": 10.5
+      }
+    },
+    {
+      "id": "navicular_screw2_entry_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular screw 2, entry",
+      "name_ja": "舟状骨のスクリュー 2 の刺入点",
+      "position": [
+        -94.14,
+        -830.32,
+        20.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_screw2_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular screw 2, tip",
+      "name_ja": "舟状骨のスクリュー 2 の先端",
+      "position": [
+        -64.66,
+        -836.58,
+        35.2
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.26,
+        "outside": 5.0
+      }
+    },
+    {
       "id": "subtalar_wear_calcaneus_R",
       "bone": "calcaneus_R",
       "name_en": "Worn posterior facet of the calcaneus",
@@ -38465,6 +38521,62 @@
         18.31
       ],
       "method": "auto"
+    },
+    {
+      "id": "navicular_screw1_entry_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular screw 1, entry",
+      "name_ja": "舟状骨のスクリュー 1 の刺入点",
+      "position": [
+        93.13,
+        -826.1,
+        26.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_screw1_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular screw 1, tip",
+      "name_ja": "舟状骨のスクリュー 1 の先端",
+      "position": [
+        64.81,
+        -835.91,
+        35.91
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.34,
+        "outside": 10.5
+      }
+    },
+    {
+      "id": "navicular_screw2_entry_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular screw 2, entry",
+      "name_ja": "舟状骨のスクリュー 2 の刺入点",
+      "position": [
+        94.23,
+        -830.68,
+        20.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_screw2_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular screw 2, tip",
+      "name_ja": "舟状骨のスクリュー 2 の先端",
+      "position": [
+        64.49,
+        -837.44,
+        34.77
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.3,
+        "outside": 4.3
+      }
     },
     {
       "id": "subtalar_wear_calcaneus_L",

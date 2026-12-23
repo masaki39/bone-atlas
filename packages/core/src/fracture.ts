@@ -1018,6 +1018,15 @@ export function metatarsalStressFracture(side: Side): FractureSpec {
   return { bone: `metatarsal2_${side}`, frame: `ray2_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: back, k: -k - 0.6 }], material: "stress" }] };
 }
 
+/** 足の舟状骨の疲労骨折の面: 骨の長い向き (内側から外側) に垂直で、中央 1/3 を通る (位置・向きは推定。pipeline/navicular.py と同じ) */
+export const NAVICULAR_STRESS: CutPlane = { n: [0.94, 0, -0.34], k: -8 };
+/** 折れる深さ: 背側の皮質だけ・骨の中まで・反対の皮質まで (下腿の局所座標の高さ。推定) */
+const NAVICULAR_DEPTH = { dorsal: -373.5, body: -382, through: -400 };
+export function navicularStressFracture(side: Side, depth: keyof typeof NAVICULAR_DEPTH): FractureSpec {
+  const { n, k } = NAVICULAR_STRESS;
+  return { bone: `navicular_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: scale(n, -1) as Local, k: -k - 0.6 }, { n: [0, 1, 0], k: NAVICULAR_DEPTH[depth] }], material: "stress" }] };
+}
+
 /** 後距踵関節面の外側の骨片。底は関節面に平行 */
 const HEEL_FACET: CutPlane[] = [{ n: [1, 0, 0], k: -9 }, { n: [0, 0.83, 0.558], k: -7.5 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -17 }];
 /** 載距突起を含む内側の骨片 (距骨に付いて動かない) */

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `navicular-stress-fracture` and `navicular-stress-fixation`: stress fracture of the navicular at three depths (`navicularStressFracture()`) and two screws (`navicularScrew`, landmarks `navicular_screw1`–`2`).
 - `total-wrist-arthrodesis`: dorsal plate from the radius to the third metacarpal (`wristFusionPlate`, landmarks `wrist_fusion_plate1`–`11`) and bone graft (`wristFusionGraft`).
 - `valgus-knee` and `distal-femoral-osteotomy`: valgus of the distal femur and its lateral opening-wedge correction (`distalFemoralValgus()`).
 - `total-wrist-arthroplasty`: bone cuts (`totalWristCuts()`) and components (`wristProsthesis`) of a total wrist replacement.
