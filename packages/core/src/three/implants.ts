@@ -917,7 +917,10 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
         return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
+      case "subtalarFusionScrew":
+        return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":
+        if (spec.at === "subtalarCalcaneus" || spec.at === "subtalarTalus") return this.addWornJoint(ctx, spec.side, `subtalar_wear_${spec.at.slice(8).toLowerCase()}_${spec.side}`, 16, spec.at === "subtalarTalus" ? -1 : 1);
         return ["plafond", "dome"].includes(spec.at) ? this.addWornJoint(ctx, spec.side, `ankle_wear_${spec.at}_${spec.side}`, 7) : this.addWornJoint(ctx, spec.side, `wrist_wear_${spec.at}_${spec.side}`);
       case "ankleFusionScrew":
         return this.addLagScrew(ctx, `ankle_fusion_${spec.at}_entry_${spec.side}`, `ankle_fusion_${spec.at}_tip_${spec.side}`, 6.5, `ankle-fusion-${spec.at}-${spec.side}`);
@@ -1772,7 +1775,7 @@ export class Implants {
   }
 
   /** 傷んだ関節面。目印の点のまわりの骨の面を細かく割り、すこし浮かせて赤く塗る (範囲は推定) */
-  private addWornJoint(ctx: SceneContext, side: Side, id: string, radius = 4.5): void {
+  private addWornJoint(ctx: SceneContext, side: Side, id: string, radius = 4.5, facing = 0): void {
     if (!ctx.atlas.landmarks.has(id)) return;
     const { bone } = ctx.atlas.landmark(id);
     const g = ctx.geometry?.(bone);
@@ -1780,16 +1783,18 @@ export class Implants {
     const c = v3(ctx.local(id));
     const p = new THREE.Vector3();
     const near = (x: ArrayLike<number>, r: number) => p.set(x[0], x[1], x[2]).distanceTo(c) < r;
-    const fine = refineMesh(g, (x) => near(x, radius + 4), 0.3);
+    const fine = refineMesh(g, (x) => near(x, radius + (facing ? 14 : 4)), 0.3);
     const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(fine.positions, 3)).setIndex([...Array.from(fine.index)]);
     src.computeVertexNormals();
     const [P, N] = ["position", "normal"].map((x) => src.getAttribute(x).array);
     const keep: number[] = [];
     for (let i = 0; i < fine.index.length; i += 3) {
       const t = [0, 1, 2].map((k) => fine.index[i + k] * 3);
+      // facing: 上 (1) か下 (-1) を向く面だけを塗る
+      if (facing && (N[t[0] + 1] + N[t[1] + 1] + N[t[2] + 1]) * facing < 1.2) continue;
       if (near([0, 1, 2].map((k) => (P[t[0] + k] + P[t[1] + k] + P[t[2] + k]) / 3), radius)) keep.push(...t.map((x) => x / 3));
     }
-    const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Array.from(P, (x, i) => x + N[i] * 0.3), 3)).setAttribute("normal", src.getAttribute("normal")).setIndex(keep);
+    const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Array.from(P, (x, i) => x + N[i] * (facing ? 0.6 : 0.3)), 3)).setAttribute("normal", src.getAttribute("normal")).setIndex(keep);
     const mesh = new THREE.Mesh(geom, this.materials.inflamed);
     mesh.name = `worn-${id}`;
     this.attach(ctx, bone, ctx.local(id), mesh);

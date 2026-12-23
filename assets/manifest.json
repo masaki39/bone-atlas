@@ -8606,6 +8606,84 @@
       "method": "auto"
     },
     {
+      "id": "subtalar_wear_calcaneus_R",
+      "bone": "calcaneus_R",
+      "name_en": "Worn posterior facet of the calcaneus",
+      "name_ja": "踵骨の傷んだ後関節面",
+      "position": [
+        -72.84,
+        -833.43,
+        -16.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_wear_talus_R",
+      "bone": "talus_R",
+      "name_en": "Worn posterior facet of the talus",
+      "name_ja": "距骨の傷んだ後関節面",
+      "position": [
+        -72.93,
+        -832.96,
+        -16.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_screw1_entry_R",
+      "bone": "talus_R",
+      "name_en": "Subtalar fusion screw 1, entry",
+      "name_ja": "距骨下関節固定術のスクリュー 1 の刺入点",
+      "position": [
+        -53.72,
+        -865.71,
+        -46.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_screw1_tip_R",
+      "bone": "talus_R",
+      "name_en": "Subtalar fusion screw 1, tip",
+      "name_ja": "距骨下関節固定術のスクリュー 1 の先端",
+      "position": [
+        -74.28,
+        -825.3,
+        -1.75
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.02
+      }
+    },
+    {
+      "id": "subtalar_screw2_entry_R",
+      "bone": "talus_R",
+      "name_en": "Subtalar fusion screw 2, entry",
+      "name_ja": "距骨下関節固定術のスクリュー 2 の刺入点",
+      "position": [
+        -62.83,
+        -866.85,
+        -52.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_screw2_tip_R",
+      "bone": "talus_R",
+      "name_en": "Subtalar fusion screw 2, tip",
+      "name_ja": "距骨下関節固定術のスクリュー 2 の先端",
+      "position": [
+        -74.28,
+        -821.77,
+        -14.45
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.09
+      }
+    },
+    {
       "id": "mtp1_plate1_R",
       "bone": "metatarsal1_R",
       "name_en": "First MTP fusion plate, point 1",
@@ -33629,6 +33707,84 @@
         18.31
       ],
       "method": "auto"
+    },
+    {
+      "id": "subtalar_wear_calcaneus_L",
+      "bone": "calcaneus_L",
+      "name_en": "Worn posterior facet of the calcaneus",
+      "name_ja": "踵骨の傷んだ後関節面",
+      "position": [
+        72.32,
+        -833.57,
+        -17.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_wear_talus_L",
+      "bone": "talus_L",
+      "name_en": "Worn posterior facet of the talus",
+      "name_ja": "距骨の傷んだ後関節面",
+      "position": [
+        72.43,
+        -833.03,
+        -16.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_screw1_entry_L",
+      "bone": "talus_L",
+      "name_en": "Subtalar fusion screw 1, entry",
+      "name_ja": "距骨下関節固定術のスクリュー 1 の刺入点",
+      "position": [
+        52.69,
+        -868.42,
+        -46.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_screw1_tip_L",
+      "bone": "talus_L",
+      "name_en": "Subtalar fusion screw 1, tip",
+      "name_ja": "距骨下関節固定術のスクリュー 1 の先端",
+      "position": [
+        74.12,
+        -821.83,
+        -1.66
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.26
+      }
+    },
+    {
+      "id": "subtalar_screw2_entry_L",
+      "bone": "talus_L",
+      "name_en": "Subtalar fusion screw 2, entry",
+      "name_ja": "距骨下関節固定術のスクリュー 2 の刺入点",
+      "position": [
+        63.27,
+        -868.62,
+        -51.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "subtalar_screw2_tip_L",
+      "bone": "talus_L",
+      "name_en": "Subtalar fusion screw 2, tip",
+      "name_ja": "距骨下関節固定術のスクリュー 2 の先端",
+      "position": [
+        74.12,
+        -821.83,
+        -14.38
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.53
+      }
     },
     {
       "id": "mtp1_plate1_L",

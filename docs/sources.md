@@ -366,6 +366,11 @@
 | 癒合の切除後の再発 | 全体で 9% (45/485)、踵舟状骨に筋・腱をはさむと 17% | 一致 (全文) | [PMC11594538](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594538) |
 | 何もはさまない切除の再発 | 66% | 一致 (全文。Mitchell と Gibson の古い報告) | [PMC7047898](https://pmc.ncbi.nlm.nih.gov/articles/PMC7047898) |
 | 関節が傷んでいるときの固定術 | 切除ではなく関節固定を考える | 一致 (全文。距踵骨癒合についての記載) | [PMC13027673](https://pmc.ncbi.nlm.nih.gov/articles/PMC13027673) |
+| 距骨下関節症の原因 | 60〜80% が踵骨骨折などのけがのあと | 一致 (全文) | [PMC13167702](https://pmc.ncbi.nlm.nih.gov/articles/PMC13167702) |
+| 距骨下関節固定術の骨癒合 (踵骨骨折のあと) | 6 か月以内に 65%、癒合せず 19% (119 例)。2 本は 1 本より癒合しやすい | 一致 (全文。77 例・23 例) | [PMC10398992](https://pmc.ncbi.nlm.nih.gov/articles/PMC10398992) |
+| 距骨下関節固定術の骨癒合 (多施設) | 91%、骨移植の有無で差なし | 一致 (全文。90.9%、p = 0.612) | [PMC13167702](https://pmc.ncbi.nlm.nih.gov/articles/PMC13167702) |
+| 距骨下関節固定術のかかとの角度 | 外反 約 5° | 一致 (全文。遺体の足での手順) | [PMC7046341](https://pmc.ncbi.nlm.nih.gov/articles/PMC7046341) |
+| 骨がつきにくい原因 | 喫煙・糖尿病・足関節固定術の既往 | 一致 (全文) | [PMC10398992](https://pmc.ncbi.nlm.nih.gov/articles/PMC10398992) |
 
 ## 作者が確認した推定値
 

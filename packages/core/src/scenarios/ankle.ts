@@ -133,6 +133,13 @@ const COALITION_FOCUS = ["calcaneal_ant_process_L", "calcaneal_facet_L", "calcan
 const COALITION_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const coalition: SceneSpec = { ...COALITION, jointLigaments: [{ kind: "tarsalCoalition", side: "L" }] };
 
+/** 距骨下関節 (左)。外側から見て、手前に重なる腓骨を隠し、関節面が見えるように距骨を透かす */
+const SUBTALAR: SceneSpec = { soft: none, heading: 32, ghost: ["talus_L"] };
+const SUBTALAR_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "subtalar_wear_talus_L", "ankle_center_L", "subtalar_screw2_entry_L"];
+const SUBTALAR_HIDDEN = [...OTHER_FOOT, "fibula_L"];
+const subtalarWorn: SceneSpec = { ...SUBTALAR, implants: (["subtalarCalcaneus", "subtalarTalus"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
+const SUBTALAR_SCREWS: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "subtalarFusionScrew", side: "L", index }));
+
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
     id: "ankle-fracture",
@@ -1774,6 +1781,87 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Resected with fat",
       assumptions: ["How much bone is removed, the width of the gap (about 1 cm) and the size of the fat graft", "The size and shape of the bridge", "The extensor digitorum brevis and the skin wound are not drawn"],
+    },
+  },
+  {
+    id: "subtalar-arthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "距骨下関節症 (左)",
+    name_en: "Subtalar arthritis (left)",
+    summary: "距骨と踵骨のあいだの後関節面 (赤) がすり減る。踵骨骨折のあとに多い。左足を外側から見て、距骨を透かし、腓骨を隠した図。",
+    points: [
+      "距骨下関節は、足を内と外へ傾け、でこぼこの地面に足裏を合わせる関節",
+      "60〜80% は踵骨骨折などのけがのあとに起こる。後足部の傾き、関節リウマチなどの炎症、肥満も原因になる",
+      "後足部の奥が痛み、でこぼこ道や長く歩くとつらくなる",
+      "はじめは、活動の調整、薬、後足部を支える装具、関節内へのステロイド注射で治療する",
+    ],
+    groups: GROUPS,
+    focus: SUBTALAR_FOCUS,
+    hidden: SUBTALAR_HIDDEN,
+    view: "left",
+    measures: [],
+    before: SUBTALAR,
+    after: subtalarWorn,
+    beforeLabel: "正常",
+    afterLabel: "距骨下関節症",
+    assumptions: ["傷んだ関節面の位置と広さ", "関節の隙間が狭くなる様子は描いていない (このモデルの骨どうしのすき間は、はじめから 0.5 mm ほどしかない)", "踵骨骨折のあとに残る踵の変形、骨棘、軟骨は描いていない"],
+    en: {
+      name: "Subtalar arthritis (left)",
+      summary: "The posterior facets between the talus and calcaneus (red) wear out, often after a calcaneal fracture. The left foot is seen from the lateral side with the talus made transparent and the fibula hidden.",
+      points: [
+        "The subtalar joint tilts the foot in and out and lets the sole adapt to uneven ground",
+        "About 60–80% follow an injury such as a calcaneal fracture. Hindfoot malalignment, inflammatory arthritis and obesity also contribute",
+        "Pain is felt deep in the hindfoot and is worse on uneven ground and after long walks",
+        "Treatment starts with activity changes, medication, orthoses that support the hindfoot and steroid injection into the joint",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Subtalar arthritis",
+      assumptions: ["The site and extent of the worn surfaces", "Narrowing of the joint is not drawn (the bones of this model are only about 0.5 mm apart to begin with)", "Deformity left by a calcaneal fracture, bone spurs and cartilage are not drawn"],
+    },
+  },
+  {
+    id: "subtalar-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "距骨下関節固定術 (左、スクリュー 2 本)",
+    name_en: "Subtalar arthrodesis (left, two screws)",
+    summary: "残った軟骨を取り、踵の後ろから距骨へ 2 本のスクリューを入れて締め、距骨と踵骨を 1 つの骨にする。骨を半透明にして、スクリューを見せる。",
+    points: [
+      "装具や注射で良くならない距骨下関節症に行う。足首の上下の動きは残り、足を内と外へ傾ける動きがなくなる",
+      "かかとは軽い外反 (約 5°) で固定する",
+      "踵骨骨折のあとの 119 例では、6 か月以内に骨がついたのは 65%、つかなかったのは 19%。2 本のスクリューは 1 本より骨がつきやすかった",
+      "別の多施設の報告では、骨がついたのは 91% で、骨移植の有無で明らかな差はなかった",
+      "喫煙、糖尿病、足関節固定術の既往は、骨がつきにくくなる原因とされる",
+    ],
+    groups: GROUPS,
+    focus: SUBTALAR_FOCUS,
+    hidden: SUBTALAR_HIDDEN,
+    view: "left",
+    measures: [],
+    before: subtalarWorn,
+    after: { ...SUBTALAR, ghost: ["talus_L", "calcaneus_L"], implants: SUBTALAR_SCREWS },
+    steps: (_, after) => [SUBTALAR, { ...after, implants: SUBTALAR_SCREWS.slice(0, 1) }],
+    stepLabels: ["傷んだ軟骨を取り、骨の面どうしを合わせる", "踵の後ろから、距骨の前寄りへ 1 本目を入れて締める", "距骨の体部へ 2 本目を入れ、回らないようにする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの本数・太さ (6.5 mm)・向き。距骨の側から打つ方法や、骨移植を加える方法もある", "軟骨を取る量と、かかとの傾きの矯正は描いていない"],
+    en: {
+      name: "Subtalar arthrodesis (left, two screws)",
+      summary: "The remaining cartilage is removed and two screws from the back of the heel compress the calcaneus against the talus so that they heal as one bone. The bones are translucent to show the screws.",
+      points: [
+        "Done when orthoses and injections do not help. The up and down motion of the ankle is kept, and tilting the foot in and out is lost",
+        "The heel is fused in slight valgus (about 5°)",
+        "In 119 cases after calcaneal fracture, 65% united within 6 months and 19% did not unite. Two screws were more likely to unite than one",
+        "Another multicentre study reported union in 91%, with no clear difference with or without bone graft",
+        "Smoking, diabetes and a previous ankle fusion are reported risk factors for nonunion",
+      ],
+      steps: ["Remove the worn cartilage and bring the bone surfaces together", "Insert and tighten the first screw from the back of the heel towards the front of the talus", "Add a second screw into the talar body to prevent rotation"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, diameter (6.5 mm) and direction of the screws. They can also be placed from the talus, and bone graft may be added", "How much cartilage is removed and correction of heel alignment are not drawn"],
     },
   },
 ];
