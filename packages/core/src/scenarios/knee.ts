@@ -1,6 +1,6 @@
-import { condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
-import type { SceneSpec } from "../scene";
+import type { ImplantSpec, SceneSpec } from "../scene";
 
 /** 膝・下腿 (左)。 */
 
@@ -91,6 +91,11 @@ const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFr
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
+/** 髄内釘のあとの、脛骨骨幹部の偽関節 (左) */
+const TIBIAL_NONUNION_FOCUS = ["tibial_nail1_L", "tibial_lock2_tip_L", "tibial_lock4_tip_L", "medial_malleolus_L"];
+const tibialNail = (state: { thick?: boolean; loose?: boolean }): ImplantSpec[] => [{ kind: "tibialNail", side: "L", ...state }, ...([1, 2, 3, 4] as const).map((index): ImplantSpec => ({ kind: "tibialLock", side: "L", index, ...(state.loose && { loose: true }) }))];
+const tibialUnhealed = (callus: boolean, loose?: boolean): SceneSpec => ({ fractures: [tibialNonunion("L")], soft: none, ghost: ["tibia_L"], showResected: false, implants: tibialNail(loose ? { loose } : {}), ...(callus && { jointLigaments: [{ kind: "tibialShaftCallus", side: "L" }] }) });
+
 /** 大腿骨外側顆の骨巨細胞腫 (左) */
 const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
 const giantCell = (cleared?: boolean): SceneSpec => ({ ...GCT_BASE, ...(cleared && { fractures: [condylarWindow("L")] }), jointLigaments: [{ kind: "femoralGiantCellTumor", side: "L", ...(cleared && { torn: true }) }] });
@@ -385,6 +390,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length, diameter (10 mm in the shaft) and proximal bend of the nail and the position of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "tibial-shaft-nonunion",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "脛骨骨幹部の偽関節 (左、髄内釘のあと)",
+    name_en: "Tibial shaft nonunion after nailing (left)",
+    summary: "髄内釘で固定した脛骨の骨折がつながらず、すき間が残る。図は肥厚性で、骨折線の上下に仮骨 (橙) が張り出すが、橋渡しになっていない。脛骨は透かしてある。",
+    points: [
+      "髄内釘のあとの偽関節は、皮膚の破れない骨折で 0〜7%、開放骨折で 8〜32%。重い開放骨折ほど多い",
+      "脛骨は前内側に筋がなく、まわりからの血流が乏しいので、治りにくい骨とされる",
+      "受傷から 9 か月たっても治らず、3 か月続けて進みがないものをいうことが多い",
+      "肥厚性は血流があるが固定が足りない。萎縮性は仮骨がほとんどできない",
+      "手術の前に、感染が隠れていないかを必ず調べる",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: TIBIAL_NONUNION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: tibialUnhealed(false),
+    after: tibialUnhealed(true),
+    beforeLabel: "固定した直後",
+    afterLabel: "偽関節",
+    assumptions: ["骨折線の位置と、すき間 (2.6 mm)", "仮骨の大きさと形", "髄内釘の太さ・長さと横止めの位置", "腓骨は治ったものとして描いた"],
+    en: {
+      name: "Tibial shaft nonunion after nailing (left)",
+      summary: "A tibial fracture fixed with a nail has not united and a gap remains. This is the hypertrophic type: callus (orange) flares out above and below the fracture line but does not bridge it. The tibia is translucent.",
+      points: [
+        "Nonunion after nailing occurs in 0–7% of closed and 8–32% of open fractures, and more often in severe open fractures",
+        "The tibia has no muscle over its anteromedial side and little blood supply from around it, so it is considered slow to heal",
+        "Commonly defined as no union 9 months after the injury, with no progress for 3 months",
+        "A hypertrophic nonunion has blood supply but lacks stability. An atrophic one forms almost no callus",
+        "Hidden infection must be looked for before surgery",
+      ],
+      beforeLabel: "Just after fixation",
+      afterLabel: "Nonunion",
+      assumptions: ["The position of the fracture line and the gap (2.6 mm)", "The size and shape of the callus", "The diameter and length of the nail and the position of the locking screws", "The fibula is drawn as healed"],
+    },
+  },
+  {
+    id: "tibial-exchange-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "脛骨偽関節の髄内釘の入れ替え (左)",
+    name_en: "Exchange nailing of a tibial nonunion (left)",
+    summary: "古い釘を抜き、髄腔をさらに削って太い釘に入れ替える。固定が強くなり、削ったときに出る骨のくずが骨折部で移植骨の役目をする。脛骨は透かしてある。",
+    points: [
+      "感染のない肥厚性の偽関節によい適応。骨折部を開かずにできる",
+      "前に削った太さより 2 mm 以上太く髄腔を削る。髄腔を削ると、骨のまわりの血流も増える",
+      "骨癒合率は 76〜96% とされてきた。新しい多施設の 63 例では 75% で、つながるまで平均 9.8 か月だった",
+      "骨どうしの接触が 50% より少ないと、失敗が増える。骨の欠損が大きいときは、骨移植や骨延長を考える",
+      "治っている腓骨の一部を切るかどうかは、意見が分かれる",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: TIBIAL_NONUNION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: tibialUnhealed(true, true),
+    after: { ...tibialUnhealed(true), fractures: [tibialNonunion("L", true)], implants: tibialNail({ thick: true }) },
+    steps: (before, after) => [{ ...before, implants: [] }, { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["横止めと古い釘を抜く", "髄腔を削り、太い釘を通す", "上と下を横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "入れ替え後",
+    assumptions: [STEP_ASSUMPTION, "釘の太さ (骨幹部で 10 mm から 12 mm へ)・長さと横止めの位置", "骨折線のすき間と、仮骨の大きさ・形", "削った骨のくずは、すき間をちょうど埋める形に描いた"],
+    en: {
+      name: "Exchange nailing of a tibial nonunion (left)",
+      summary: "The old nail is removed, the canal is reamed further and a thicker nail is inserted. Fixation becomes stronger, and the bone debris from reaming acts as graft at the fracture. The tibia is translucent.",
+      points: [
+        "Best suited to a hypertrophic nonunion without infection. The fracture itself is not opened",
+        "The canal is reamed at least 2 mm wider than before. Reaming also increases blood flow around the bone",
+        "Union rates of 76–96% have been reported. In a recent multicentre series of 63, 75% united, after an average of 9.8 months",
+        "Failure is more common when less than 50% of the bone ends are in contact. Bone graft or bone transport is considered for a large defect",
+        "Opinions differ on whether to remove a segment of a healed fibula",
+      ],
+      steps: ["Remove the locking screws and the old nail", "Ream the canal and pass a thicker nail", "Lock the nail at both ends"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After exchange",
+      assumptions: [STEP_ASSUMPTION_EN, "The diameter (from 10 mm to 12 mm in the shaft) and length of the nail and the position of the locking screws", "The gap at the fracture and the size and shape of the callus", "The reaming debris is drawn to fill the gap exactly"],
     },
   },
   {

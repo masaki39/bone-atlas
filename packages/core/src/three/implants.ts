@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -879,7 +879,7 @@ export class Implants {
       case "femoralShaftNail":
         return this.addLongNail(ctx, `femur_${spec.side}`, ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${spec.side}`), `femoral-shaft-nail-${spec.side}`, 6.5);
       case "tibialNail":
-        return this.addLongNail(ctx, `tibia_${spec.side}`, [1, 2, 3, 4, 5].map((i) => `tibial_nail${i}_${spec.side}`), `tibial-nail-${spec.side}`, 5.5);
+        return this.addLongNail(ctx, `tibia_${spec.side}`, [1, 2, 3, 4, 5].map((i) => `tibial_nail${i}_${spec.side}`), `tibial-nail-${spec.side}`, spec.thick ? 6.3 : 5.5, spec.thick ? 6 : 5);
       case "tibialLock":
         return this.addLimbScrew(ctx, `tibia_${spec.side}`, `tibial_lock${spec.index}`, spec.side, 4.5, `tibial_lock${spec.index}_tip_${spec.side}`);
       case "femoralShaftLock":
@@ -1234,6 +1234,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "tibialShaftCallus":
+        return this.addTibialShaftCallus(ctx, spec.side);
       case "humeralBoneCyst":
         return this.addBoneCyst(ctx, spec.side);
       case "phalangealEnchondroma":
@@ -1862,6 +1864,31 @@ export class Implants {
       const mesh = new THREE.Mesh(loft(rings), this.materials.nonunionCallus);
       mesh.name = `femoral-shaft-callus${end > 0 ? 1 : 2}-${side}`;
       this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_${end > 0 ? "prox" : "dist"}_${side}`), mesh);
+    }
+  }
+
+  /** 脛骨の偽関節の仮骨。斜めの骨折線の上下に張り出すが、橋渡しにはなっていない (大きさと形は推定) */
+  private addTibialShaftCallus(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const { plane: { n, k }, gap } = TIBIAL_NONUNION;
+    for (const end of [1, -1]) {
+      const rings = Array.from({ length: 25 }, (_, i) => {
+        const t = i / 24; // 0: 骨折線の側、1: 離れた端
+        return Array.from({ length: 64 }, (_, j) => {
+          const q = (j / 64) * 2 * Math.PI;
+          const wave = 1 + 0.12 * Math.sin(3 * q + 1.2 * end) + 0.07 * Math.sin(5 * q - 7 * t);
+          const r = 8.5 - 6 * t ** 3 + 8.5 * wave * (1 - t * t) ** 1.5 * (0.8 + 0.2 * Math.min(1, t * 8));
+          const [l, a] = [4 + r * Math.cos(q), 13 + r * Math.sin(q)];
+          // 骨折線の側は骨折の面に沿い、離れるほど水平になる
+          const face = (k - (end < 0 ? gap : 0) - n[0] * l - n[2] * a) / n[1];
+          const flat = (k - n[0] * 4 - n[2] * 13) / n[1];
+          return v3(fromLocal(f, [l, face * (1 - t) + flat * t + end * 28 * t, a]));
+        });
+      });
+      const mesh = new THREE.Mesh(loft(rings), this.materials.nonunionCallus);
+      mesh.name = `tibial-shaft-callus${end > 0 ? 1 : 2}-${side}`;
+      this.attach(ctx, `tibia_${side}`, fromLocal(f, [4, end > 0 ? -150 : -330, 13]), mesh);
     }
   }
 
@@ -5060,11 +5087,11 @@ export class Implants {
     });
   }
   /** 髄腔の弯曲に沿う長い髄内釘。ids: 近位から順に通る点、top: 近位の太い所の半径 (骨幹部は 5 mm) */
-  private addLongNail(ctx: SceneContext, bone: string, ids: string[], name: string, top: number): void {
+  private addLongNail(ctx: SceneContext, bone: string, ids: string[], name: string, top: number, shaft = 5): void {
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
     const pts = new THREE.CatmullRomCurve3(ids.map((id) => v3(ctx.local(id)))).getSpacedPoints(60);
     const n = pts.length - 1;
-    const radius = (i: number) => (i === n ? 3 : 5 + (top - 5) * Math.max(0, Math.min(1, (18 - i) / 6)));
+    const radius = (i: number) => (i === n ? shaft - 2 : shaft + (top - shaft) * Math.max(0, Math.min(1, (18 - i) / 6)));
     const g = new THREE.Group();
     for (let i = 0; i < n; i++) g.add(cylinderBetween(pts[i], pts[i + 1], radius(i), this.materials.ti, radius(i + 1)));
     const mesh = new THREE.Group();

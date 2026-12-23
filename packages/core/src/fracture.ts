@@ -735,6 +735,13 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
   ];
 }
 
+/** 脛骨骨幹部の偽関節。骨折線にすき間 (mm。推定) が残り、腓骨は治っている。grafted: 髄腔を削って出た骨のくずが、すき間を埋めた状態 */
+export const TIBIAL_NONUNION = { plane: TIBIAL_SHAFT, gap: 2.6 };
+export function tibialNonunion(side: Side, grafted?: boolean): FractureSpec {
+  const { plane, gap } = TIBIAL_NONUNION;
+  return { bone: `tibia_${side}`, fragments: [{ planes: [plane] }, { planes: [{ ...plane, k: plane.k - gap }], ...(grafted ? { material: "graft" as const } : { removed: true }) }, { planes: [] }] };
+}
+
 export const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2, 3].map((i) => `cuneiform${i}`), ...[1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}`, `toe${i}`])];
 
 /** 足の骨を、下腿の骨片といっしょに動かす */
