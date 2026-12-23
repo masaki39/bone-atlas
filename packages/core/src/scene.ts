@@ -9,7 +9,7 @@ import type { Side } from "./types";
 
 // ------------------------------------------------------------ 骨の変形 (骨折など)
 
-export type MorphKind = "wedge" | "biconcave" | "crush" | "burst" | "erosion";
+export type MorphKind = "wedge" | "biconcave" | "crush" | "burst" | "erosion" | "hemivertebra";
 
 export interface MorphSpec {
   bone: string;
@@ -20,6 +20,10 @@ export interface MorphSpec {
   retropulsion?: number;
   /** erosion (感染による終板破壊): 壊れる側の終板。amount はいちばん深い所の深さ / 椎体高。省略で "sup" */
   endplate?: "sup" | "inf";
+  /** hemivertebra (半椎体。先天性の楔形の椎骨): 育っている側 (側弯の凸側)。amount は 1 で半分が無い形。省略で "R" */
+  side?: Side;
+  /** hemivertebra: 切除したあとに隙間を閉じた割合 (0–1)。1 で、上の椎骨が半椎体の高さだけ下がり、傾きが無くなる */
+  closed?: number;
 }
 
 // ------------------------------------------------------------ 骨切り・除圧

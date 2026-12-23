@@ -672,6 +672,10 @@
 | 頸椎の屈曲型涙滴骨折の高位 | C5 が最大 74%、C4 16%、C6 10% | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533) |
 | 涙滴骨折の神経障害と、保存治療後の後弯 | まとまった報告で半数以上に神経障害。保存治療で遅れて後弯が残る例が多い (最大 100% とする報告) | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533) |
 | 屈曲型の手術の入り方 | 前方が最も多い。伸展型は C2 に多く、多くは保存 | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533)、[PMC2852077](https://pmc.ncbi.nlm.nih.gov/articles/PMC2852077) |
+| 先天性側弯症の進み方 | 25% は進まない、25% はゆっくり、50% は早く進む | 一致 (全文) | [PMC12653983](https://pmc.ncbi.nlm.nih.gov/articles/PMC12653983) |
+| 先天性側弯症の合併 | 脊髄の異常 20–40%、尿路の異常 最大 20% | 一致 (全文) | [PMC12653983](https://pmc.ncbi.nlm.nih.gov/articles/PMC12653983) |
+| 半椎体切除の矯正率 | 局所の側弯 65.9% (27 例、5 年以上) | 一致 (全文) | [PMC7993516](https://pmc.ncbi.nlm.nih.gov/articles/PMC7993516) |
+| 短い固定のあとの再手術 | 35 人中 18 人 (51%)、平均 5.2 年 | 一致 (全文) | [PMC13323214](https://pmc.ncbi.nlm.nih.gov/articles/PMC13323214) |
 
 ## 作者が確認した推定値
 

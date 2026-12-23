@@ -1,10 +1,10 @@
 import * as THREE from "three";
-import { below, discInfo, VERTEBRAE, vertebraFrame } from "../anatomy";
+import { below, discInfo, isVertebra, VERTEBRAE, vertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
-import { classifyPointAll, osteotomyHinge } from "../deform";
+import { classifyPointAll, morphPoint, morphUpperMotion, osteotomyHinge } from "../deform";
 import type { JointPose, Pose } from "../pose";
 import { fracturedPoint } from "../fracture";
-import type { CutSpec, FractureSpec } from "../scene";
+import type { CutSpec, FractureSpec, MorphSpec } from "../scene";
 import type { Vec3 } from "../types";
 
 /** 骨盤を傾けても動かさない骨 (四肢) */
@@ -132,6 +132,14 @@ export class Rig {
     }
   }
 
+  /** 変形した椎骨の上の脊柱を、潰れた (傾いた) 上終板に乗せる。 */
+  setMorph(m: MorphSpec): void {
+    const f = isVertebra(m.bone) ? vertebraFrame(this.atlas, m.bone) : null;
+    if (!f) return;
+    const mo = morphUpperMotion(m, f);
+    this.setOsteotomy(m.bone, mo.hinge, mo.lateral === undefined ? f.left : f.ant, mo.lateral ?? mo.flexion, mo.drop);
+  }
+
   resetOsteotomies(): void {
     for (const [v, O] of this.osteo) {
       O.position.set(0, 0, 0);
@@ -145,13 +153,14 @@ export class Rig {
  * 画面なしで、ポーズを当てたときのランドマーク位置を引く (計測の確認・テスト・サーバー側計算用)。
  *   const get = posedLookup(atlas, scoliosis([...]));
  *   maxCoronalCobb(get).angle
- * cuts を渡すと、椎骨の中で角度を変える骨切り (PSO・Chance) と歯突起骨折も当てる。fractures は四肢の骨折。
+ * cuts を渡すと、椎骨の中で角度を変える骨切り (PSO・Chance) と歯突起骨折も当てる。fractures は四肢の骨折、morphs は椎体の変形 (圧迫骨折・半椎体など)。
  */
-export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = [], fractures: FractureSpec[] = []): (id: string) => Vec3 {
+export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = [], fractures: FractureSpec[] = [], morphs: MorphSpec[] = []): (id: string) => Vec3 {
   const root = new THREE.Group();
   const rig = new Rig(atlas, root);
   rig.applyPose(pose);
   const frame = (bone: string) => vertebraFrame(atlas, bone);
+  for (const m of morphs) rig.setMorph(m);
   const wedges = cuts.filter((c) => c.kind === "pso" || c.kind === "chance" || c.kind === "dens");
   for (const c of wedges) {
     const f = frame(c.bone);
@@ -162,7 +171,9 @@ export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = [], frac
   return (id: string) => {
     const l = atlas.landmark(id);
     const upper = classifyPointAll(wedges, frame, l.bone, l.position) === "upper";
-    const v = new THREE.Vector3(...fracturedPoint(fractures, atlas, l.bone, l.position)).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
+    const m = morphs.find((x) => x.bone === l.bone);
+    const f = m && frame(l.bone);
+    const v = new THREE.Vector3(...fracturedPoint(fractures, atlas, l.bone, m && f ? morphPoint(m, f, l.position) : l.position)).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
     return [v.x, v.y, v.z];
   };
 }

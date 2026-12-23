@@ -10,6 +10,14 @@ import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
  * 姿勢・変形の数値は図示のために決めた推定値で、各シナリオの assumptions に書く。
  */
 
+/** 上下の代償のカーブ (度)。半椎体で左へ傾いた体幹を、上と下で右へ戻す。k: 残る割合 */
+const compensation = (k: number) => ({
+  ...Object.fromEntries(["T6", "T7", "T8", "T9", "T10", "T11"].map((id) => [id, { lateralBend: -2.5 * k }])),
+  ...Object.fromEntries(["L2", "L3", "L4", "L5"].map((id) => [id, { lateralBend: -4 * k }])),
+});
+/** L1 の右の半椎体による先天性側弯症 */
+const HEMIVERTEBRA_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "hemivertebra", amount: 1, side: "R" }], pose: { joints: compensation(1) } };
+
 const BONE_TINT = "#f2b8a0";
 
 /** 経皮的椎弓根スクリュー (スリーブつき) と両側ロッド */
@@ -555,5 +563,98 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Size (5 mm radius) and position of the bone window, and size (6 mm) and downward migration (1.5 mm) of the herniation"],
     },
     assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "骨の窓の大きさ (半径 5 mm) と位置、ヘルニアの大きさ (6 mm) と尾側への移動 (1.5 mm)"],
+  },
+  {
+    id: "congenital-scoliosis-hemivertebra",
+    category: "disease",
+    topic: "deformity",
+    region: "thoracic",
+    name_ja: "先天性側弯症 (L1 の半椎体)",
+    name_en: "Congenital scoliosis (L1 hemivertebra)",
+    summary: "生まれつき椎骨の左半分が作られず、右半分だけがくさびのように残っている。その高さで背骨が曲がり、上と下が反対へ曲がってつり合いを取る。前から見た図なので、患者の右が画面の左になる。",
+    points: [
+      "上下の椎間板が両方とも育っている型 (完全分節型) は、くさびの側だけが伸び続けるので進みやすい。上下とつながった型は進みにくい",
+      "およそ 4 分の 1 は進まず、4 分の 1 はゆっくり進み、半分は早く進んで治療が要る",
+      "脊髄の異常 (係留脊髄・空洞・割髄) を 20–40% に伴うので、手術の前に MRI を撮る",
+      "腎臓・尿路の異常が最大 20% にあり、心臓の異常もあるため、超音波で調べる",
+      "骨の形が原因なので、装具で曲がりそのものを治すことはできない",
+    ],
+    groups: ["thoracic", "lumbar", "pelvis"],
+    focus: vertebraRange("T8", "L5"),
+    view: "anterior",
+    measures: [L.coronalCobb("T12", "L2"), ...m("C7-CSVL")],
+    before: {},
+    after: HEMIVERTEBRA_L1,
+    beforeLabel: "正常",
+    afterLabel: "半椎体",
+    assumptions: ["半椎体の形とくさびの角度。もとの L1 を変形させて作ったもので、余分な椎骨としては描いていない", "上と下の代償のカーブの大きさ。後弯と椎骨のねじれは描いていない", "骨は大人のモデル。実際は子どもで見つかることが多い"],
+    en: {
+      name: "Congenital scoliosis (L1 hemivertebra)",
+      summary: "The left half of a vertebra never formed, and the right half remains as a wedge. The spine bends there, and the parts above and below bend the other way to keep balance. Seen from the front, so the patient's right is on the left of the picture.",
+      points: [
+        "When the discs above and below are both present (fully segmented), only the wedge side keeps growing and the curve tends to progress. When the bone is joined to its neighbours, it progresses less",
+        "About a quarter do not progress, a quarter progress slowly, and half progress quickly and need treatment",
+        "20–40% also have an abnormality of the cord (tethered cord, syrinx, split cord), so MRI is done before surgery",
+        "Up to 20% have a kidney or urinary tract abnormality, and heart defects also occur, so ultrasound is used to look for them",
+        "The cause is the shape of the bone, so a brace cannot correct the curve itself",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Hemivertebra",
+      assumptions: ["The shape and wedge angle of the hemivertebra. It is made by deforming the original L1, not drawn as an extra vertebra", "The size of the compensating curves. Kyphosis and rotation are not drawn", "The bones are an adult model; most cases are found in children"],
+    },
+  },
+  {
+    id: "hemivertebra-resection",
+    category: "surgery",
+    topic: "correction",
+    region: "thoracic",
+    name_ja: "半椎体切除と短い範囲の固定 (T12–L2)",
+    name_en: "Hemivertebra resection with short fusion (T12–L2)",
+    summary: "後ろから半椎体を上下の椎間板ごと取り除き、右側を縮めて隙間を閉じる。T12 と L2 をスクリューとロッドで固定する。後ろから見た図。",
+    points: [
+      "曲がりの原因を直接取り除くので、短い範囲の固定で大きく矯正できる。5 年以上みた報告では、局所の側弯の矯正率は約 66%",
+      "くさびの側を縮めて閉じるとき、小さな椎弓根に力がかかって折れることがある。力が大きいときは固定を 1–2 椎延ばす",
+      "閉じるときに硬膜や神経根をはさまないよう、椎弓を十分に広げておき、脊髄の働きを見張る",
+      "低い年齢で短く固定した子どもでは、成長とともに曲がりが加わり、再手術が要ることがある (35 人中 18 人とする報告)",
+    ],
+    groups: ["thoracic", "lumbar", "pelvis"],
+    focus: vertebraRange("T9", "L4"),
+    view: "posterior",
+    measures: [L.coronalCobb("T12", "L2")],
+    before: HEMIVERTEBRA_L1,
+    after: {
+      morphs: [{ bone: "L1", kind: "hemivertebra", amount: 1, side: "R", closed: 1 }],
+      pose: { joints: { ...compensation(0.2), T12: { discHeight: -0.85, lateralBend: 3 }, L1: { discHeight: -0.85, lateralBend: 3 } } },
+      cuts: [{ bone: "L1", kind: "vcr" }],
+      soft: { removed: ["T12", "L1"] },
+      implants: fusion(["T12", "L2"]),
+      showResected: false,
+    },
+    steps: (before, after) => {
+      const screws = after.implants!.filter((i) => i.kind !== "rod");
+      return [
+        { ...before, implants: screws },
+        { ...before, implants: screws, cuts: after.cuts, soft: after.soft, showResected: false },
+        { ...after, implants: screws },
+      ];
+    },
+    stepLabels: ["T12 と L2 にスクリューを入れる", "半椎体と上下の椎間板を取り除く", "右側を縮めて隙間を閉じる", "ロッドで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "残る曲がり (局所 6°) と、上下のカーブが戻る割合", "半椎体の形は病気の図と同じ推定。切除中の仮の固定と移植骨は描いていない", "骨とスクリューは大人の大きさ。子どもでは細いものを使う"],
+    en: {
+      name: "Hemivertebra resection with short fusion (T12–L2)",
+      summary: "The hemivertebra is removed from behind with the discs above and below, and the right side is compressed to close the gap. Screws and rods join T12 to L2. Seen from behind.",
+      points: [
+        "Removing the cause directly gives a large correction with a short fusion: about 66% of the segmental curve in a series followed for over 5 years",
+        "Compressing the wedge side loads small pedicles, which can break. When much force is needed, the fixation is extended by one or two levels",
+        "The laminae are opened widely so that the dura and roots are not pinched as the gap closes, and cord function is monitored",
+        "In young children with a short fusion, the curve may increase with growth and need another operation (18 of 35 in one report)",
+      ],
+      steps: ["Place screws in T12 and L2", "Remove the hemivertebra and the discs above and below", "Compress the right side to close the gap", "Fix with rods"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The remaining curve (6° at the level) and how far the curves above and below recover", "The shape of the hemivertebra is the same estimate as in the disease scenario. Temporary fixation during the resection and bone graft are not drawn", "Bones and screws are adult size; smaller ones are used in children"],
+    },
   },
 ];

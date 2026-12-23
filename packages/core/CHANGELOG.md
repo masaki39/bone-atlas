@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `congenital-scoliosis-hemivertebra` and `hemivertebra-resection`, with the morph kind `hemivertebra` (`side`, `closed`). `posedLookup` takes `morphs` as its fifth argument, so vertebral deformities count in the measures.
 - `cervical-teardrop-fracture` and `cervical-teardrop-corpectomy`, with `cervicalTeardrop`; `limbAxes` also returns the frame of a vertebra (C1–L5), so `fractures` can split one.
 - `hoffa-fracture` and `hoffa-fracture-fixation`, with `hoffaFracture` and `hoffaScrew`.
 - `ischial-apophyseal-avulsion` and `ischial-avulsion-fixation`, with `ischialAvulsion` and `ischialScrew`; `hamstrings` with `moved` follows the fragment.
