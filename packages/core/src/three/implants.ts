@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -646,6 +646,8 @@ export class Implants {
       case "ankleFixatorPins":
       case "ankleFixatorBars":
       case "pilonPlate":
+      case "ringFixator":
+      case "tibialRegenerate":
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
@@ -1130,6 +1132,10 @@ export class Implants {
         return this.addPelvicFixatorPin(ctx, spec.side);
       case "pelvicFixatorBars":
         return this.addPelvicFixatorBars(ctx);
+      case "ringFixator":
+        return this.addRingFixator(ctx, spec.side, !!spec.transport);
+      case "tibialRegenerate":
+        return this.addTibialRegenerate(ctx, spec.side, !!spec.mature);
       case "kneeFixatorPins":
       case "kneeFixatorBars":
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
@@ -2537,6 +2543,96 @@ export class Implants {
   }
 
   /** 膝をまたぐ創外固定。ピンは太さ 5 mm、棒は 11 mm。ピンは両側の骨に 2 本ずつ (棒と留め具の形は推定) */
+  /** 脛骨の座標の点 p が、at の骨片といっしょに動いたあとの位置 (いちばん近位の骨片の中での座標) */
+  private carried(ctx: SceneContext, side: Side, p: Vec3, at: Vec3, home: THREE.Object3D): THREE.Vector3 {
+    const seg = ctx.segmentFor(`tibia_${side}`, at);
+    seg.updateWorldMatrix(true, false);
+    return home.worldToLocal(seg.localToWorld(v3(p)));
+  }
+
+  /** 下腿の輪状の創外固定。輪は骨片に鋼線で留め、輪どうしをねじ棒でつなぐ (輪の高さ・大きさと鋼線の向きは推定) */
+  private addRingFixator(ctx: SceneContext, side: Side, transport: boolean): void {
+    const bone = `tibia_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const [inner, outer] = [76, 89];
+    const mid = (inner + outer) / 2;
+    const levels = transport ? [-20, -54, -150, -288, -332] : [-20, -54, -232, -326];
+    // 骨の軸 (輪ごと) と、輪の中心。下腿の筋がうしろと外側にあるので、輪は骨よりうしろにずらす
+    const shaft = (u: number): [number, number] => [THREE.MathUtils.mapLinear(u, -80, -330, 9, -1), THREE.MathUtils.mapLinear(u, -80, -330, 16, 8)];
+    const center = (u: number): Vec3 => [6, u, -8];
+    const home = ctx.segmentFor(bone, fromLocal(f, [0, levels[0], 8]));
+    home.updateWorldMatrix(true, false);
+    const shape = new THREE.Shape().absarc(0, 0, outer, 0, Math.PI * 2);
+    shape.holes.push(new THREE.Path().absarc(0, 0, inner, 0, Math.PI * 2));
+    for (let i = 0; i < 28; i++) {
+      const t = ((i + 0.5) / 28) * Math.PI * 2;
+      shape.holes.push(new THREE.Path().absarc(Math.cos(t) * mid, Math.sin(t) * mid, 3, 0, Math.PI * 2));
+    }
+    const disc = new THREE.ExtrudeGeometry(shape, { depth: 5, bevelEnabled: false, curveSegments: 48 });
+    const basis = new THREE.Matrix4().makeBasis(v3(f.left), v3(f.ant), v3(f.left).cross(v3(f.ant)));
+    levels.forEach((u, i) => {
+      const [l, a] = shaft(u);
+      const at = fromLocal(f, [l, u, a]);
+      const g = new THREE.Group();
+      g.name = `ring-fixator-${i + 1}-${side}`;
+      const ring = new THREE.Mesh(disc, this.materials.plate);
+      ring.quaternion.setFromRotationMatrix(basis);
+      ring.position.copy(v3(fromLocal(f, center(u)))).addScaledVector(v3(f.left).cross(v3(f.ant)), -2.5);
+      g.add(ring);
+      // 骨の中心で交わる 2 本の鋼線。端は輪の上で留める
+      [-28, 32].forEach((deg, j) => {
+        const [c, s] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
+        const [x, z] = [l - 6, a + 8];
+        const b = x * c + z * s;
+        const r = Math.sqrt(b * b - (x * x + z * z - mid * mid));
+        const y = u + (j ? 4 : -4);
+        const ends = [-b - r, -b + r].map((t) => v3(fromLocal(f, [l + c * t, y, a + s * t])));
+        g.add(cylinderBetween(ends[0], ends[1], 1.2, this.materials.ti));
+        for (const e of ends) g.add(cylinderBetween(e.clone().addScaledVector(v3(f.up), -4), e.clone().addScaledVector(v3(f.up), 4), 4, this.materials.ti));
+      });
+      this.attach(ctx, bone, at, g);
+    });
+    const rods = new THREE.Group();
+    rods.name = `ring-fixator-rods-${side}`;
+    for (const deg of [35, 145, 215, 325]) {
+      const t = (deg * Math.PI) / 180;
+      const [first, last] = [levels[0], levels[levels.length - 1]].map((u) => this.carried(ctx, side, fromLocal(f, [6 + Math.cos(t) * mid, u, -8 + Math.sin(t) * mid]), fromLocal(f, [shaft(u)[0], u, shaft(u)[1]]), home));
+      const dir = last.clone().sub(first).normalize();
+      rods.add(cylinderBetween(first.clone().addScaledVector(dir, -9), last.clone().addScaledVector(dir, 9), 2.8, this.materials.rod));
+    }
+    this.attach(ctx, bone, fromLocal(f, [0, levels[0], 8]), rods);
+  }
+
+  /** 骨延長でできる新しい骨。骨切りの断面 (このモデルの脛骨から測った) を、開いた骨片の間につなぐ */
+  private addTibialRegenerate(ctx: SceneContext, side: Side, mature: boolean): void {
+    const bone = `tibia_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const outline = [13.1, 15, 18.6, 19.8, 16.9, 14.2, 12.2, 11.4, 12, 13.3, 14.7, 15.8, 16.3, 16.8, 17.2, 16.3, 15.2, 14, 13.6, 12.8];
+    const [cl, ca] = side === "L" ? [9.2, 14.1] : [8, 17.8];
+    const above = fromLocal(f, [cl, CORTICOTOMY + 6, ca]);
+    const below = fromLocal(f, [cl, CORTICOTOMY - 6, ca]);
+    const home = ctx.segmentFor(bone, above);
+    home.updateWorldMatrix(true, false);
+    const middle = fromLocal(f, [cl, CORTICOTOMY, ca]);
+    const gap = this.carried(ctx, side, middle, below, home).distanceTo(v3(middle));
+    if (gap < 1) return;
+    const N = 12;
+    const rows = Array.from({ length: N + 1 }, (_, i) => {
+      const t = i / N;
+      const waist = (mature ? 1.02 : 1) - (mature ? 0.03 : 0.1) * Math.sin(t * Math.PI); // 硬くなった骨は、やわらかい骨を包む
+      return outline.map((r, j) => {
+        const q = (j / outline.length) * Math.PI * 2;
+        const p = fromLocal(f, [cl + Math.cos(q) * r * waist, CORTICOTOMY, ca + Math.sin(q) * r * waist]);
+        return v3(p).lerp(this.carried(ctx, side, p, below, home), t);
+      });
+    });
+    const mesh = new THREE.Mesh(loft(rows), mature ? this.materials.ossicle : this.materials.callus);
+    mesh.name = `tibial-regenerate-${side}`;
+    this.attach(ctx, bone, above, mesh);
+  }
+
   private addKneeFixator(ctx: SceneContext, side: Side, pins: boolean): void {
     const at = (bone: string, i: number, tip = "") => v3(ctx.local(`fixator_${bone}_pin${i}${tip}_${side}`));
     if (!ctx.atlas.landmarks.has(`fixator_femur_pin1_${side}`)) return;

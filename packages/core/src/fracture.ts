@@ -497,6 +497,40 @@ export function proximalTibialPhysealFracture(side: Side, m: { posterior?: numbe
 }
 
 /** 脛骨近位の骨幹端の骨折の高さ (結節の高さ) と、折れずに残る外側の皮質 (推定) */
+/** 骨延長と骨移送: 脛骨の骨切りの高さ、腓骨の骨切り、切除する感染部の範囲 (u。推定) */
+export const CORTICOTOMY = -82;
+const FIBULAR_OSTEOTOMY: CutPlane = { n: [-0.5, 0.866, 0], k: -219 };
+export const BONE_DEFECT = { top: -215, bottom: -255 };
+
+/** 下腿の骨延長。脛骨の近位骨幹端と腓骨の遠位 1/3 で切り、length mm だけ足といっしょに下げる。 */
+export function tibialLengthening(side: Side, length = 0): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], shift: [0, -length, 0] };
+  return [
+    { bone: `tibia_${side}`, osteotomy: true, fragments: [{ planes: [{ n: [0, 1, 0], k: CORTICOTOMY }] }, distal] },
+    { bone: `fibula_${side}`, osteotomy: true, fragments: [{ planes: [FIBULAR_OSTEOTOMY] }, distal] },
+    ...movedFoot(side, distal),
+  ];
+}
+
+/**
+ * 脛骨の感染した偽関節と、骨移送。moved を渡さない間は、近位の骨切りをしていない。
+ * resected: 感染した部分を切除する、moved: 骨切りした中間の骨片を下へ運ぶ量 (mm。欠損の長さで遠位の骨に届く)
+ */
+export function tibialBoneTransport(side: Side, m: { resected?: boolean; moved?: number } = {}): FractureSpec[] {
+  const { top, bottom } = BONE_DEFECT;
+  const sick = m.resected ? { removed: true } : { material: "necrotic" as const };
+  return [{
+    bone: `tibia_${side}`,
+    osteotomy: true,
+    fragments: [
+      ...(m.moved === undefined ? [] : [{ planes: [{ n: [0, 1, 0] as Local, k: CORTICOTOMY }] }]),
+      { planes: [{ n: [0, -1, 0], k: -top }, { n: [0, 1, 0], k: bottom }], ...sick },
+      { planes: [{ n: [0, 1, 0], k: (top + bottom) / 2 }], shift: [0, -(m.moved ?? 0), 0] },
+      { planes: [] },
+    ],
+  }];
+}
+
 const METAPHYSEAL_LEVEL = -40;
 const LATERAL_CORTEX: Local = [24, METAPHYSEAL_LEVEL, 0];
 
