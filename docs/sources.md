@@ -636,6 +636,8 @@
 | 前方インピンジメントの軟骨の溝 | 手術を受けた選手 34 人のうち 26 人 (76.5%) | 一致 (要旨) | [PMC10230799](https://pmc.ncbi.nlm.nih.gov/articles/PMC10230799) |
 | 前方インピンジメントの関節鏡の成績 | 平均の成功率 81.04% | 一致 (要旨。復帰までの期間は、似た 2 つの要旨で 8 週と 8 か月に食い違うので書いていない) | [PMC8795043](https://pmc.ncbi.nlm.nih.gov/articles/PMC8795043)、[PMC8704851](https://pmc.ncbi.nlm.nih.gov/articles/PMC8704851) |
 | 骨棘の再発 | X 線で再び出ても機能の点数は良いまま | 一致 (全文での引用。再発しなかったという報告もある) | [PMC6053762](https://pmc.ncbi.nlm.nih.gov/articles/PMC6053762) |
+| 三角骨の頻度 | まとめた報告で 10.3%、CT で 32.5% という報告もある | 一致 (全文での引用) | [PMC11817386](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817386) |
+| 三角骨の切除の成績 | 26 人 (多くはバレエダンサー) のうち 25 人が競技に復帰、神経の合併症なし | 一致 (全文) | [PMC13558935](https://pmc.ncbi.nlm.nih.gov/articles/PMC13558935) |
 
 ## 作者が確認した推定値
 
