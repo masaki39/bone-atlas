@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `metacarpal-shaft-fracture` and `metacarpal-shaft-plating`: a malrotated fourth metacarpal shaft fracture, fixed with a dorsal plate (`metacarpalShaftFracture()`, `metacarpalPlate`).
 - `trimalleolar-fracture` and `trimalleolar-fixation`: an ankle fracture with a posterolateral posterior malleolar fragment, held with a posterior plate (`ankleFracture(side, { back })`, `posteriorMalleolarPlate`).
 - `cubitus-varus` and `cubitus-varus-osteotomy`: a varus elbow after a supracondylar fracture, corrected with a lateral closing wedge and three wires (`cubitusVarus()`, `cubitusPin`). New measure `CA` (carrying angle) and overlay `carryingL`.
 - `distal-radius-malunion` and `distal-radius-corrective-osteotomy`: a radius healed in dorsal tilt, then opened with a dorsal wedge and held by a volar plate (`distalRadiusMalunion()`, `radiusWedgeGraft`).

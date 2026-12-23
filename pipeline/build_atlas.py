@@ -66,6 +66,7 @@ import acl  # noqa: E402
 import radial_head  # noqa: E402
 import salter  # noqa: E402
 import labrum  # noqa: E402
+import metacarpal_shaft  # noqa: E402
 import pilon  # noqa: E402
 import posterior_malleolus  # noqa: E402
 import popliteal  # noqa: E402
@@ -392,6 +393,7 @@ def main() -> None:
         first_compartment.add_first_compartment(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
+        metacarpal_shaft.add_metacarpal_shaft(lm, meshes[f"metacarpal4_{s}"], meshes[f"metacarpal2_{s}"], s)
         thumb.add_thumb(lm, meshes, s)
         thumb_cmc.add_thumb_cmc(lm, meshes, s)
         bennett.add_bennett(lm, meshes, s)

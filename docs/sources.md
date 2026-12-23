@@ -477,6 +477,10 @@
 | 後果の固定の適応 | 25% の基準から、形・ずれ・安定性へ | 一致 (全文) | [PMC13859950](https://pmc.ncbi.nlm.nih.gov/articles/PMC13859950)、[PMC8697079](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697079) |
 | 後果の固定と脛腓靱帯結合の硬さ | 70% 対 40% (屍体) | 一致 (全文。Gardner らの引用) | [PMC5961269](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961269) |
 | 中くらいの後果骨片の無作為化試験 | 短期の差なし (POSTFIX) | 一致 (全文。総説の引用) | [PMC13859950](https://pmc.ncbi.nlm.nih.gov/articles/PMC13859950) |
+| 中手骨骨幹部骨折の割合 | 中手骨骨折の最大 44% | 一致 (全文) | [PMC12043361](https://pmc.ncbi.nlm.nih.gov/articles/PMC12043361) |
+| 中手骨骨幹部骨折の手術の理由 | 回旋変形が 90% (英国の調査) | 一致 (全文) | [PMC12043361](https://pmc.ncbi.nlm.nih.gov/articles/PMC12043361) |
+| 中手骨骨幹部骨折で許容する角度と短縮 | 示指・中指 10°、薬指 20°、小指 30°。短縮 5 mm まで (使う人の 47%) | 一致 (全文。角度は PMC11734841、短縮は PMC12043361) | [PMC11734841](https://pmc.ncbi.nlm.nih.gov/articles/PMC11734841)、[PMC12043361](https://pmc.ncbi.nlm.nih.gov/articles/PMC12043361) |
+| 中手骨のプレート固定の再手術 | 最大 14% | 一致 (全文。引用) | [PMC6394543](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394543) |
 
 ## 作者が確認した推定値
 

@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -59,6 +59,10 @@ const shaftBroken: SceneSpec = { fractures: forearmShaftFracture("L", { shorteni
 const MC5_FOCUS = ["metacarpal5_head_R", "metacarpal5_base_R"];
 const LEFT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_L`);
 const mc5Broken: SceneSpec = { fractures: metacarpalNeckFracture("R", { angulation: 45 }), soft: none };
+
+/** 第4中手骨の骨幹部骨折 (右)。手の甲から見る */
+const MC4_FOCUS = ["metacarpal4_head_R", "metacarpal4_base_R", "finger4_pip_R", "metacarpal5_head_R", "metacarpal3_head_R"];
+const mc4Broken: SceneSpec = { fractures: metacarpalShaftFracture("R", { angulation: 20, rotation: 20, shortening: 4 }), soft: none };
 
 /** 右の母指の尺側 (示指の側) を、患者の左から見る。手前に重なる示指から小指までは隠す */
 const THUMB: SceneSpec = { soft: none, heading: 5 };
@@ -814,6 +818,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the fracture and the tilt of the head (45°)", "The position, length (40 mm) and diameter (3 mm) of the screw are chosen to fit the canal of this model. It is inserted with the finger bent, but the finger is drawn extended"],
+    },
+  },
+  {
+    id: "metacarpal-shaft-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "第4中手骨骨幹部骨折 (右、回旋変形)",
+    name_en: "Fourth metacarpal shaft fracture with malrotation (right)",
+    summary: "薬指の中手骨が骨幹で斜めに折れ、背側に凸に曲がり、短くなって回旋する。指を曲げると薬指が小指に重なる。右手を甲の側から見た図。",
+    points: [
+      "骨幹部の骨折は、中手骨骨折の最大 44% を占める。多くは手術をせずに治る",
+      "骨間筋などに引かれて、遠位の骨片が掌側へ曲がり、背側に凸の変形になる",
+      "回旋は少しでも、指を曲げたときに隣の指と重なる (交差指)。伸ばしただけでは見逃すので、握らせて爪と指先の向きを見る",
+      "英国の手外科医の調査では、手術を決める理由として回旋変形を挙げた人が 90% だった",
+      "許容できる曲がりは指によって違い、示指・中指は 10°、薬指は 20°、小指は 30° までとする報告がある。短縮は 5 mm まで許すという意見が多い",
+    ],
+    groups: GROUPS,
+    hidden: LEFT_ARM,
+    focus: MC4_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: mc4Broken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と向き", "変形の量 (背側凸 20°、回旋 20°、短縮 4 mm) と回旋の向き", "指は軽く曲げた形で、握った形ではないので、重なるところまでは見えない (薬指が小指へ寄る)。曲がりの分は中手指節関節が伸びて補うものとした。骨間筋と伸筋腱は描いていない"],
+    en: {
+      name: "Fourth metacarpal shaft fracture with malrotation (right)",
+      summary: "The ring finger metacarpal is broken obliquely through its shaft. It bends with its apex toward the back of the hand, shortens and rotates, so the bent ring finger overlaps the little finger. The right hand is seen from the back.",
+      points: [
+        "Shaft fractures make up as many as 44% of metacarpal fractures. Most heal without surgery",
+        "The interossei and other muscles pull the distal fragment toward the palm, leaving the apex of the bend on the back of the hand",
+        "Even slight rotation makes the finger overlap its neighbor when bent (scissoring). It is easily missed with the fingers straight, so the patient is asked to make a fist and the nails and fingertips are checked",
+        "In a survey of UK hand surgeons, 90% named rotational deformity as the main reason to operate",
+        "Acceptable angulation differs by finger. One report gives 10° for the index and middle, 20° for the ring and 30° for the little finger. Many surgeons accept up to 5 mm of shortening",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The position and direction of the fracture line", "The deformity (20° apex dorsal, 20° of rotation, 4 mm of shortening) and the direction of rotation", "The fingers are only slightly bent, not in a fist, so the ring finger leans toward the little finger but does not yet overlap it. The knuckle joint is drawn extended to make up for the angulation. The interossei and extensor tendons are not drawn"],
+    },
+  },
+  {
+    id: "metacarpal-shaft-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "第4中手骨骨幹部骨折のプレート固定 (右)",
+    name_en: "Plate fixation of a fourth metacarpal shaft fracture (right)",
+    summary: "手の甲から入り、長さと回旋を戻して、背側に当てた小さなプレートとスクリューで固定する。右手を甲の側から見た図。",
+    points: [
+      "回旋変形、大きな曲がりや短縮、開放骨折、複数の中手骨の骨折などで考える",
+      "伸筋腱をよけて骨折を出し、指を曲げて隣の指と重ならないことを確かめてから固定する",
+      "英国の調査では、背側のプレートがいちばん多く使われていた。長い斜骨折やらせん骨折では、骨片どうしを締めるスクリューだけの固定が好まれる",
+      "しっかり留まるので早くから指を動かせる。一方で、こわばり、腱の癒着、再手術 (最大 14%) が問題になる",
+      "髄内の鋼線やスクリューもある。どの方法が優れているかは決まっていない",
+    ],
+    groups: GROUPS,
+    hidden: LEFT_ARM,
+    focus: MC4_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: mc4Broken,
+    after: { fractures: metacarpalShaftFracture("R"), soft: none, implants: [{ kind: "metacarpalPlate", side: "R" }] },
+    steps: (_, after) => [{ ...after, implants: [] }],
+    stepLabels: ["長さと回旋を戻し、指が重ならないことを確かめる", "背側にプレートを当て、骨折の上下を 3 本ずつのスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と変形の量", "プレートの長さと幅、スクリューの太さ (2 mm)・本数・位置"],
+    en: {
+      name: "Plate fixation of a fourth metacarpal shaft fracture (right)",
+      summary: "The fracture is approached from the back of the hand. Length and rotation are restored and held with a small dorsal plate and screws. The right hand is seen from the back.",
+      points: [
+        "Considered for malrotation, marked angulation or shortening, open fractures and fractures of several metacarpals",
+        "The extensor tendon is moved aside to expose the fracture. Before fixation, the fingers are bent to check that they do not overlap",
+        "In a UK survey a dorsal plate was the most common method. Screws alone, compressing the fragments, were favored for long oblique and spiral fractures",
+        "Stable fixation allows early finger motion, but stiffness, tendon adhesions and reoperation (up to 14%) are concerns",
+        "Intramedullary wires and screws are alternatives. No method has been shown to be best",
+      ],
+      steps: ["Restore length and rotation and check that the fingers do not overlap", "Place a plate on the back of the bone with three screws on each side of the fracture"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the amount of deformity", "The length and width of the plate and the diameter (2 mm), number and position of the screws"],
     },
   },
   {
