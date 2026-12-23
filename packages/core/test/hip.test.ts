@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { acetabularDysplasia, fragmentAt, hipResection, limbAxes } from "../src/fracture";
+import { acetabularDysplasia, bendPoint, fracturedPoint, fragmentAt, hipResection, limbAxes } from "../src/fracture";
 import { blendHips, cupOpening, HIP_JOINT_SPACE, HIP_MIGRATION } from "../src/hip";
 import { lateralCenterEdge } from "../src/measures";
 import type { HipJointSpec, SoftTissueSpec } from "../src/scene";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 import { distance } from "../src/vec";
-import { atlas } from "./helpers";
+import type { Vec3 } from "../src/types";
+import { atlas, geometry, signedDepth } from "./helpers";
 
 const deg = (r: number) => (r * 180) / Math.PI;
 const soft = (...hips: HipJointSpec[]): SoftTissueSpec => ({ hips });
@@ -111,6 +112,27 @@ describe("acetabular dysplasia", () => {
       const at = (id: string) => fragmentAt(spec, limbAxes(atlas, spec.bone)!, atlas.landmark(`${id}_${side}`).position);
       expect(at("acetabular_edge")).toBe(0);
       for (const id of ["ASIS", "PSIS", "iliac_crest_top", "pubic_tubercle", "ischial_tuberosity", "ischial_spine", "pao_screw1_entry", "pao_screw2_entry", "pao_screw3_entry"]) expect(at(id), id).toBe(1);
+    }
+  });
+
+  it("the drawn screws run inside the dysplastic, corrected bone", () => {
+    for (const side of ["L", "R"] as const) {
+      const spec = acetabularDysplasia(side, { dysplasia: 20, correction: 18 });
+      const g = geometry(`hip_${side}`);
+      // 骨全体をそれぞれの骨片として動かし、どちらかの骨片の中にあるかを見る
+      const [turned, still] = spec.fragments.map((f) => {
+        const positions = new Float32Array(g.positions.length);
+        for (let i = 0; i < positions.length; i += 3)
+          positions.set(fracturedPoint([{ ...spec, fragments: [{ ...f, planes: [] }] }], atlas, spec.bone, [g.positions[i], g.positions[i + 1], g.positions[i + 2]]), i);
+        return { ...g, positions };
+      });
+      for (const i of [1, 2, 3]) {
+        const [a, b] = ["entry", "tip"].map((x) => bendPoint(spec, limbAxes(atlas, spec.bone)!, atlas.landmark(`pao_screw${i}_${x}_${side}`).position));
+        for (let t = 0.05; t <= 1; t += 0.05) {
+          const p = a.map((x, k) => x + (b[k] - x) * t) as Vec3;
+          expect(Math.max(signedDepth(turned, p), signedDepth(still, p)), `${side}${i} ${t.toFixed(2)}`).toBeGreaterThan(1.5);
+        }
+      }
     }
   });
 

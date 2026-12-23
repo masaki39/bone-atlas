@@ -11,6 +11,15 @@ TIP_HEIGHT = 34.0
 TIPS = [(float(l), float(a)) for l in range(-14, 13, 4) for a in range(-6, 23, 4)]
 # 刺入点どうし・先端どうしの間隔 (mm)
 APART = (11.0, 7.0)
+DYSPLASIA = 20.0  # scenarios/hip.ts と同じ (度)
+
+
+def bend(q: np.ndarray, deg: float) -> np.ndarray:
+    """形成不全の変形。q は骨頭の中心からの (外側, 上, 前)。中心からの距離が変わらないので、-deg で元に戻る"""
+    w = np.clip((72 - np.linalg.norm(q, axis=-1)) / 38, 0, 1)
+    r = np.radians(deg) * w * w * (3 - 2 * w)
+    c, s = np.cos(r), np.sin(r)
+    return np.stack([q[..., 0] * c - q[..., 1] * s, q[..., 0] * s + q[..., 1] * c, q[..., 2]], -1)
 
 
 def add_acetabulum(lm, hip: trimesh.Trimesh, side: str) -> None:
@@ -33,11 +42,7 @@ def add_acetabulum(lm, hip: trimesh.Trimesh, side: str) -> None:
     lm.add(f"acetabular_edge_{side}", b, "Lateral edge of the acetabulum", "寛骨臼の外側縁", edge)
 
     # スクリューは、形成不全の形 (fracture.ts の acetabularDysplasia の turn と同じ) にした骨で決める
-    q = (hip.vertices - c) * [k, 1, 1]
-    w = np.clip((72 - np.linalg.norm(q, axis=1)) / 38, 0, 1)
-    r = np.radians(20) * w * w * (3 - 2 * w)
-    q = np.c_[q[:, 0] * np.cos(r) - q[:, 1] * np.sin(r), q[:, 0] * np.sin(r) + q[:, 1] * np.cos(r), q[:, 2]]
-    hip = trimesh.Trimesh(q * [k, 1, 1] + c, hip.faces, process=False)
+    hip = trimesh.Trimesh(bend((hip.vertices - c) * [k, 1, 1], DYSPLASIA) * [k, 1, 1] + c, hip.faces, process=False)
 
     # 腸骨稜の前方から骨片へ。骨の中をいちばん余裕をもって通る向きを探す
     np.random.seed(0)
@@ -66,7 +71,10 @@ def add_acetabulum(lm, hip: trimesh.Trimesh, side: str) -> None:
         if len(used) == 3:
             break
     assert len(used) == 3 and used[2][0] > 2, f"寛骨臼のスクリューの通り道が足りない {[round(x[0], 1) for x in used]}"
+    # 描くときに形成不全の変形がもう一度かかるので、変形を戻した位置で書く
+    rest = lambda p: bend((p - c) * [k, 1, 1], -DYSPLASIA) * [k, 1, 1] + c
     for i, (clear, entry, tip) in enumerate(used, 1):
+        entry, tip = rest(entry), rest(tip)
         meta = {"clearance": round(float(clear), 1)}
         lm.add(f"pao_screw{i}_entry_{side}", b, f"Periacetabular osteotomy screw {i} entry", f"寛骨臼周囲骨切り術のスクリュー {i} の刺入点", entry, **meta)
         lm.add(f"pao_screw{i}_tip_{side}", b, f"Periacetabular osteotomy screw {i} tip", f"寛骨臼周囲骨切り術のスクリュー {i} の先端", tip)

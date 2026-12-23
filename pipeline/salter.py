@@ -9,20 +9,13 @@ from __future__ import annotations
 
 import numpy as np
 import trimesh
+from acetabulum import DYSPLASIA, bend
 
-DYSPLASIA = 20.0
 CUT = (np.array([0.0, 1.0, -0.113]) / np.hypot(1, 0.113), 45 / np.hypot(1, 0.113))  # n·p > k が近位
 HINGE = (np.array([-81.0, -6.0, 46.0]), np.array([-24.0, 42.0, -27.0]))  # 恥骨結合と、坐骨切痕の縁
 ANGLE = 20.0
 DEEP = 18.0  # 鋼線が寛骨臼の側に入る長さ (mm)
 STATIONS = np.array([0.34, 0.47, 0.6, 0.73, 0.86, 0.96])  # 移植骨の輪郭を取る所 (支点の側が 0、前が 1)
-
-
-def _bend(q: np.ndarray, deg: float) -> np.ndarray:
-    w = np.clip((72 - np.linalg.norm(q, axis=-1)) / 38, 0, 1)
-    r = np.radians(deg) * w * w * (3 - 2 * w)
-    c, s = np.cos(r), np.sin(r)
-    return np.stack([q[..., 0] * c - q[..., 1] * s, q[..., 0] * s + q[..., 1] * c, q[..., 2]], -1)
 
 
 def _swing(p: np.ndarray, angle: float = ANGLE) -> np.ndarray:
@@ -91,8 +84,8 @@ def add_salter(lm, hip: trimesh.Trimesh, side: str) -> None:
     b = f"hip_{side}"
     m = np.array([1.0 if side == "L" else -1.0, 1, 1])
     c = np.asarray(lm.get(f"femoral_head_center_{side}"))
-    bent = trimesh.Trimesh(_bend((hip.vertices - c) * m, DYSPLASIA), hip.faces if side == "L" else hip.faces[:, ::-1])
-    at = lambda p: _bend(np.asarray(p), -DYSPLASIA) * m + c
+    bent = trimesh.Trimesh(bend((hip.vertices - c) * m, DYSPLASIA), hip.faces if side == "L" else hip.faces[:, ::-1])
+    at = lambda p: bend(np.asarray(p), -DYSPLASIA) * m + c
     for i, p in enumerate(_outline(bent), 1):
         lm.add(f"salter_cut{i}_{side}", b, f"Salter osteotomy outline {i}", f"Salter 骨切りの切り口 {i}", at(p + CUT[0] * 0.2))
     wires = _wires(bent)
