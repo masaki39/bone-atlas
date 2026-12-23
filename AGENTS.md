@@ -83,7 +83,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 3. Issue 1 件につき PR 1 件。`main` に直接 push しない。PR の本文に `Fixes #番号`、Vercel のプレビューで見る場所、推定した値を書く。手元で `pnpm check` を通し、変えた症例を `pnpm shots <id>` で描いて (エラーがあると失敗する) 画像を見てから出す。
 4. CI (test・typecheck・demo build・site:build・cdn) と Vercel がすべて成功したら、自分でマージする。Vercel の失敗が 1 日のデプロイ回数の上限 (`Deployment rate limited`) だけなら、ほかがすべて成功していればマージしてよい (2026-12-22 にユーザーが承認。`要承認` の PR は除く)。(squash ではなくマージコミット。作業ブランチを `main` に早送りでき、強制プッシュが要らない)。失敗したら直す。テストは飛ばさない。
 5. CI を待って手を止めない。`subscribe_pr_activity` で結果の通知を受け、その間に次の Issue に取りかかる。GitHub の自動マージは使わない (`main` に必須チェックを付けると、`/editor` の保存 (main への直接コミット) が止まるため)。
-6. PR には、見た目が変わった症例の画像が自動で付く (`.github/workflows/shots.yml` と `tools/shots-diff.mjs`)。意図しない症例が挙がっていないかも見る。
+6. PR ごとに、見た目が変わった症例の画像が Shots の実行結果のページ (Summary) に出る (`.github/workflows/shots.yml` と `tools/shots-diff.mjs`)。PR へのコメントにはしない (作者にメールが届くため)。一覧は `post` のログにもあり、`gh api repos/masaki39/bone-atlas/actions/jobs/<id>/logs` で読める。意図しない症例が挙がっていないかも見る。
 7. テストの追加・文言の置き換え・単純な修正などの機械的な作業は、軽いモデル (Sonnet) のサブエージェントに任せる。設計と医学的な内容の判断は任せない。任せた結果は自分で確かめる。
 8. 文献だけで決められず専門医の目が要るものは `要確認` の Issue に箇条書きでまとめる (1 件に数項目、開いているのは 3 件まで。それ以上たまったら新しく作らず、既存に足す)。返事を待たずに進めてよいが、画面には「推定値」と出す。
 9. 区切りごとに `docs/PROGRESS.md` を同じ PR の中で直す。新しいセッションがそれだけで続きから始められるように書く。
