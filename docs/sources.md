@@ -610,6 +610,9 @@
 | オスグッド病の年齢 | 8〜15 歳の運動をする子に多い。山は男子 12 歳、女子 11 歳 | 一致 (全文) | [PMC8869186](https://pmc.ncbi.nlm.nih.gov/articles/PMC8869186) |
 | オスグッド病の経過 | 成長の終わりに治まることが多い。約 10% で骨片が残る。9 年後に 24% で症状が残った | 一致 (全文。24% は引用された数値で、もとの論文は未読) | [PMC5063719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5063719)、[PMC6823982](https://pmc.ncbi.nlm.nih.gov/articles/PMC6823982) |
 | オスグッド病の手術 | 成長期の手術は利点が乏しい。骨片の摘出が標準で結節の切除は任意。日常動作への復帰 79〜100%、合併症 0〜75.8% | 一致 (全文) | [PMC5063719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5063719)、[PMC12957582](https://pmc.ncbi.nlm.nih.gov/articles/PMC12957582) |
+| ベーカー嚢胞の頻度と成り立ち | MRI で大人の約 5%。腓腹筋内側頭と半膜様筋の間。関節の中の病気に伴い、弁の働きで液がたまる。子どもは関節とつながらないものが多い | 一致 (全文) | [PMC4799332](https://pmc.ncbi.nlm.nih.gov/articles/PMC4799332)、[PMC6561675](https://pmc.ncbi.nlm.nih.gov/articles/PMC6561675) |
+| ベーカー嚢胞の破裂 | ふくらはぎの急な痛みと腫れで深部静脈血栓症と紛らわしい。超音波で血栓を除外する | 一致 (全文) | [PMC12810733](https://pmc.ncbi.nlm.nih.gov/articles/PMC12810733) |
+| ベーカー嚢胞の手術と再発 | 袋を取った群 0%・取らない群 6.4%、別の 97 例で 12.4% (症状を伴うもの 2.1%)、切開だけでは 63% まで | 一致 (全文。取らない群は本文の別の所に 8.0% ともある。合併症の差は有意でない p=0.08) | [PMC6561675](https://pmc.ncbi.nlm.nih.gov/articles/PMC6561675)、[PMC10199846](https://pmc.ncbi.nlm.nih.gov/articles/PMC10199846) |
 
 ## 作者が確認した推定値
 

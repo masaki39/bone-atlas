@@ -1234,6 +1234,10 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "bakerCyst":
+        return this.addBakerCyst(ctx, spec.side, !!spec.moved);
+      case "posteromedialMuscles":
+        return this.addPosteromedialMuscles(ctx, spec.side);
       case "tubercleOssicles":
         return this.addTubercleOssicles(ctx, spec.side);
       case "tibialShaftCallus":
@@ -1867,6 +1871,50 @@ export class Implants {
       mesh.name = `femoral-shaft-callus${end > 0 ? 1 : 2}-${side}`;
       this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_${end > 0 ? "prox" : "dist"}_${side}`), mesh);
     }
+  }
+
+  /** ベーカー嚢胞。関節の後内側から細い首で出て、腓腹筋内側頭と半膜様筋の間から垂れる。empty: 中の液が抜けてしぼんだ状態 (大きさと形は推定) */
+  private addBakerCyst(ctx: SceneContext, side: Side, empty: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    // 首から袋の底まで: 中心の l・u・a と、幅・厚さの半分
+    const path = [[-20, 15, -25, 2.4, 2.4], [-21.5, 16, -31, 2.6, 2.6], [-22.5, 14, -36, 4, 3.4], [-23, 8, -41, 8, 5.5], [-23, -1, -44, 11, 7.5], [-22.5, -12, -45.5, 12.5, 8.5], [-22, -22, -45, 12, 8], [-21.5, -31, -43, 8, 5.5], [-21.5, -35, -42, 1, 1]];
+    const curve = new THREE.CatmullRomCurve3(path.map(([l, u, a]) => new THREE.Vector3(l, u, a)), false, "centripetal");
+    const n = 72;
+    const rings = Array.from({ length: n + 1 }, (_, i) => {
+      const t = i / n;
+      const c = curve.getPoint(t);
+      const d = curve.getTangent(t);
+      const k = t * (path.length - 1);
+      const i0 = Math.min(path.length - 2, Math.floor(k));
+      const e = (k - i0) ** 2 * (3 - 2 * (k - i0));
+      const shrink = empty ? 1 - 0.5 * Math.min(1, t * 2.5) : 1;
+      const at = (j: number) => (path[i0][j] + (path[i0 + 1][j] - path[i0][j]) * e) * shrink;
+      const deep = new THREE.Vector3(1, 0, 0).cross(d).normalize();
+      return Array.from({ length: 40 }, (_, j) => {
+        const q = ((side === "L" ? 1 : -1) * j * 2 * Math.PI) / 40;
+        const wave = 1 + 0.05 * Math.sin(3 * q + 9 * t) * Math.min(1, t * 3);
+        return v3(fromLocal(f, c.clone().add(new THREE.Vector3(at(3) * wave * Math.cos(q), 0, 0)).addScaledVector(deep, at(4) * wave * Math.sin(q)).toArray()));
+      });
+    });
+    const mesh = new THREE.Mesh(loft(rings), this.materials.ganglion);
+    mesh.name = `baker-cyst-${side}`;
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [-20, -10, 0]), mesh);
+  }
+
+  /** 腓腹筋の内側頭と半膜様筋。ベーカー嚢胞はこの間から出る (通り道と太さは推定) */
+  private addPosteromedialMuscles(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `posteromedial-muscles-${side}`;
+    const across = v3(f.left);
+    const path = (q: readonly (readonly [number, number, number, number, number])[]): BellyPoint[] => q.map(([l, u, a, w, h]) => ({ p: v3(fromLocal(f, [l, u, a])), w, h }));
+    const gastroc = path([[-20, 46, -19, 5, 1.6], [-16, 34, -32, 5.5, 2.4], [-12.5, 18, -34, 6, 3.4], [-13, 0, -31, 8, 4.4], [-15, -25, -29, 12, 6], [-16, -55, -25, 14, 8], [-16, -90, -22, 13, 8]]);
+    const semi = path([[-24, 120, -30, 9, 6], [-29, 90, -32, 8, 5.5], [-33, 62, -33, 5, 3.6], [-35, 38, -34, 3.4, 2.4], [-35, 15, -31, 3, 2.2], [-31, -8, -24, 3.4, 1.8]]);
+    g.add(new THREE.Mesh(bellyTube(gastroc.slice(0, 4), across, [3, 6]), this.materials.paleTendon), new THREE.Mesh(bellyTube(gastroc.slice(2), across, [14, 8]), this.materials.muscle));
+    g.add(new THREE.Mesh(bellyTube(semi.slice(0, 4), across, [8, 18]), this.materials.muscle), new THREE.Mesh(bellyTube(semi.slice(2), across, [6, 3]), this.materials.paleTendon));
+    this.attach(ctx, `femur_${side}`, fromLocal(f, [-20, 60, 0]), g);
   }
 
   /** オスグッド病の骨片。脛骨結節の上で、膝蓋腱の裏にある (数・大きさ・位置は推定) */
