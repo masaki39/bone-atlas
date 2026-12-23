@@ -50,6 +50,9 @@ const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 const GLUTEUS_FOCUS = ["iliac_crest_top_L", "ASIS_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const GLUTEUS_HIDDEN = ["hip_R", "femur_R"];
 const gluteus = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "gluteusMedius", side: "L", torn }] });
+/** ハムストリングの付着部断裂 (左)。うしろから見る */
+const HAMSTRING_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L", "femoral_shaft_dist_L"];
+const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "hamstrings", side: "L", torn }] });
 const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const arthritis: SceneSpec = {
   fractures: [shiftedFemur("L", HIP_MIGRATION)],
@@ -1414,6 +1417,88 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: ["The course, width and thickness of the muscle and the amount of retraction", "The number (two), diameter (4.8 mm), position and direction of the anchors and the path of the sutures"],
+    },
+  },
+  {
+    id: "hamstring-avulsion",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "ハムストリングの付着部断裂 (左、坐骨結節)",
+    name_en: "Proximal hamstring avulsion (left, ischial tuberosity)",
+    summary: "太ももの裏の 3 本の筋 (大腿二頭筋長頭・半腱様筋・半膜様筋) の腱が、坐骨結節からはがれて下へ縮む。すぐ外側を坐骨神経 (黄) が通る。うしろから見た図。",
+    points: [
+      "膝を伸ばしたまま股関節が急に曲げられて起こる。水上スキー、足がすべって開いたとき、全力疾走など",
+      "裂ける音と、お尻の下の強い痛みがある。数日で太ももの裏に大きな皮下出血が出て、椅子に座ると痛む",
+      "大腿二頭筋長頭と半腱様筋は 1 本の共通の腱で付き、半膜様筋はそのすぐ外側に付く。MRI ではがれた腱の数と縮んだ距離を見る",
+      "ハムストリングのけがの大部分は筋腹や筋と腱の境の肉ばなれで、手術は要らない。付着部の断裂とは治し方が違う",
+      "坐骨神経が癒着や血腫で引っぱられ、坐骨神経痛に似た症状が出ることがある",
+      "成長期には、腱ではなく坐骨結節の骨端がはがれることがある",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: HAMSTRING_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: hamstrings(false),
+    after: hamstrings(true),
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["3 本の筋と坐骨神経の通り道・太さ", "腱が縮む量 (45 mm) と、はがれた跡の大きさ。大腿二頭筋の短頭・大内転筋・大殿筋と血腫は描いていない"],
+    en: {
+      name: "Proximal hamstring avulsion (left, ischial tuberosity)",
+      summary: "The tendons of the three muscles at the back of the thigh (long head of biceps femoris, semitendinosus and semimembranosus) come off the ischial tuberosity and retract downwards. The sciatic nerve (yellow) runs just lateral to them. Seen from behind.",
+      points: [
+        "It happens when the hip is suddenly flexed with the knee straight: water-skiing, slipping into the splits, or sprinting",
+        "There is a tearing sound and severe pain below the buttock. A large bruise appears on the back of the thigh within days, and sitting is painful",
+        "The long head of biceps and semitendinosus share one tendon, and semimembranosus attaches just lateral to it. MRI shows how many tendons are off and how far they have retracted",
+        "Most hamstring injuries are strains of the muscle or its junction with the tendon and do not need surgery. Avulsions are treated differently",
+        "Scar or haematoma can tether the sciatic nerve and cause sciatica-like symptoms",
+        "In adolescents, the growth plate of the ischial tuberosity may be pulled off instead of the tendon",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Avulsed",
+      assumptions: ["The course and thickness of the three muscles and the sciatic nerve", "The amount of retraction (45 mm) and the size of the bare area. The short head of biceps, adductor magnus, gluteus maximus and the haematoma are not drawn"],
+    },
+  },
+  {
+    id: "hamstring-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "ハムストリング付着部の修復 (左、アンカーによる縫い付け)",
+    name_en: "Proximal hamstring repair (left, suture anchors)",
+    summary: "縮んだ腱を坐骨結節まで引き戻し、アンカーの糸で縫い付ける。坐骨神経を見つけて守りながら行う。",
+    points: [
+      "3 本すべての断裂、または 2 本の断裂で 2 cm より大きく縮んだものに勧められることが多い",
+      "けがから 4〜6 週までに行うと腱を戻しやすい。遅れると再断裂と坐骨神経の症状が増え、届かなければ移植腱でつなぐ",
+      "総説 (1530 例) では、92.6% が結果に満足し、再断裂は 1.2%、坐骨神経の障害は 3.5% だった",
+      "術後しばらくは、股関節を深く曲げたまま膝を伸ばす姿勢を避け、縫った腱を守る",
+      "活動の少ない人や縮みの小さいものでは、手術をせずに治すことも選べる",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: HAMSTRING_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: hamstrings(true),
+    after: { ...hamstrings(false), ghost: ["hip_L"], implants: [{ kind: "hamstringAnchors", side: "L" }] },
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: ["3 本の筋と坐骨神経の通り道・太さと、縮む量 (45 mm)", "アンカーの本数 (3 本)・太さ・位置・向きと、糸のかけ方"],
+    en: {
+      name: "Proximal hamstring repair (left, suture anchors)",
+      summary: "The retracted tendons are brought back to the ischial tuberosity and tied down with sutures from anchors, while the sciatic nerve is identified and protected.",
+      points: [
+        "Often recommended when all three tendons are off, or two with more than 2 cm of retraction",
+        "Within 4–6 weeks of the injury the tendons are easier to bring back. Later repair has more re-ruptures and sciatic nerve symptoms, and a graft is needed if the tendons do not reach",
+        "In a review of 1,530 repairs, 92.6% of patients were satisfied, 1.2% had a re-rupture and 3.5% sciatic nerve dysfunction",
+        "For some weeks, straightening the knee with the hip deeply flexed is avoided to protect the repair",
+        "Non-operative treatment is an option for less active people and for small retraction",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: ["The course and thickness of the three muscles and the sciatic nerve, and the amount of retraction (45 mm)", "The number (three), diameter, position and direction of the anchors and the path of the sutures"],
     },
   },
   {
