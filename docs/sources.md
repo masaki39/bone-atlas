@@ -538,6 +538,8 @@
 | 外脛骨の手術の成績 | 26 研究・614 足で AOFAS 49.9 → 88.9 点、合併症 9.02%、再手術 2.7%。術式の間に差はない | 一致 (学会抄録) | [PMC10752170](https://pmc.ncbi.nlm.nih.gov/articles/PMC10752170) |
 | 関節窩の骨折が肩甲骨骨折に占める割合 | 10〜15% | 一致 (全文) | [PMC11488237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11488237)、[PMC12338208](https://pmc.ncbi.nlm.nih.gov/articles/PMC12338208) |
 | 関節窩の骨折の手術の目安 | 段差・離れが 3〜5 mm を超える、骨頭の不安定。報告によって幅がある (5 mm を超える、2〜10 mm など) | 一致 (全文) | [PMC10277370](https://pmc.ncbi.nlm.nih.gov/articles/PMC10277370)、[PMC11488237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11488237)、[PMC12050170](https://pmc.ncbi.nlm.nih.gov/articles/PMC12050170) |
+| 中殿筋腱の断裂に対するトレンデレンブルグ徴候 | 感度 73%、特異度 77% | 一致 (全文) | [PMC8182177](https://pmc.ncbi.nlm.nih.gov/articles/PMC8182177) |
+| 中殿筋腱の修復後の再断裂 | 8.7〜16.7%。対象の 89% が女性。研究の質は低い | 一致 (全文) | [PMC12958556](https://pmc.ncbi.nlm.nih.gov/articles/PMC12958556) |
 
 ## 作者が確認した推定値
 

@@ -1,4 +1,4 @@
-"""大腿骨転子下骨折: 近位の骨片を引く腸腰筋と中殿筋の通り道、骨折部を巻く締結ワイヤーの輪。
+"""大腿骨転子下骨折: 近位の骨片を引く腸腰筋と中殿筋の通り道、骨折部を巻く締結ワイヤーの輪。中殿筋腱を大転子に縫い付けるアンカー。
 
 筋の通り道・幅・厚さは推定 (腸腰筋は腸骨窩から関節の前を通って小転子へ、中殿筋は腸骨の外側の面から大転子へ)。
 筋の点は、膜の横線の中央・横の向き (meta.ax, ay, az)・半分の幅 (w)・半分の厚さ (h) を持つ。
@@ -55,6 +55,13 @@ def add_subtrochanteric(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> No
         add(names[0], i, "hip", *names[1:], o0 + [k * (max(x, line) + h + 0.5), y, z], [0, 0, 1], w, h)
     hit = femur.ray.intersects_location([[o0[0] + k * 250, great[1] - 8, great[2]]], [[-k, 0, 0]])[0]
     add(names[0], len(GLUTEUS) + 1, "femur", *names[1:], hit[np.argmax(hit[:, 0] * k)] + [k * 0.8, 0, 0], [0, 0, 1], 10, 1.5)
+
+    # 中殿筋腱の断裂の修復: 大転子の外側の面に、前後に並べる 2 本のアンカー (位置・向き・長さは推定)
+    for i, z in enumerate((-8.0, 7.0), 1):
+        hit = femur.ray.intersects_location([[o0[0] + k * 250, great[1] - 10, great[2] + z]], [[-k, 0, 0]])[0]
+        entry = hit[np.argmax(hit[:, 0] * k)]
+        lm.add(f"gluteus_anchor{i}_{side}", f"femur_{side}", f"Gluteus medius repair, anchor {i}", f"中殿筋腱のアンカー {i}", entry)
+        lm.add(f"gluteus_anchor{i}_tip_{side}", f"femur_{side}", f"Gluteus medius repair, anchor {i} tip", f"中殿筋腱のアンカー {i} の先", entry + np.array([-k * 0.8, -0.6, 0]) * 16)
 
     axis = np.asarray(lm.get(f"femoral_shaft_prox_{side}")) - np.asarray(lm.get(f"femoral_shaft_dist_{side}"))
     axis /= np.linalg.norm(axis)
