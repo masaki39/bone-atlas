@@ -56,7 +56,7 @@ export function blendSoft(from: SoftTissueSpec, to: SoftTissueSpec): SoftBlend {
 
   const hernias = merge<HerniaSpec>(from.hernias, to.hernias, (x, y) => x.joint === y.joint, (x) => `hernia-${x.joint}`, (x) => x.size ?? 8);
   const flavum = merge<LigamentSpec>(from.flavum, to.flavum, (x, y) => x.joint === y.joint, (x) => `flavum-${x.joint}`, (x) => x.thickness);
-  const masses = merge<MassSpec>(from.masses, to.masses, (x, y) => x.bone === y.bone && x.site === y.site && x.side === y.side, (_, i) => `mass-${i}`, (x) => x.size ?? (x.site === "epidural" ? 5 : 1));
+  const masses = merge<MassSpec>(from.masses, to.masses, (x, y) => x.bone === y.bone && x.site === y.site && x.side === y.side, (_, i) => `mass-${i}`, (x) => x.size ?? (x.site === "epidural" || x.site === "dens" ? 5 : 1));
   const [opll] = merge(from.opll ? [from.opll] : [], to.opll ? [to.opll] : [], () => true, () => "opll", (x) => x.thickness);
   const [epidural] = merge(from.epidural ? [from.epidural] : [], to.epidural ? [to.epidural] : [], () => true, () => "epidural", (x) => x.thickness);
   const [dish] = merge(from.dish ? [from.dish] : [], to.dish ? [to.dish] : [], () => true, () => "dish", () => 1);

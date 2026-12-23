@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `retro-odontoid-pseudotumor` and `retro-odontoid-pseudotumor-fusion`, with the mass site `dens`, the tissue `pannus`, and C1 laminectomy that removes the posterior arch.
 - `basilar-invagination` and `occipitocervical-fusion`, with the occipital bone (`soft.structures: ["occiput"]`), the measure `McRae`, the overlay `mcrae`, the implant `occipitalPlate` and `cranialShift` in `JointPose`.
 - `coxa-vara` and `coxa-vara-valgus-osteotomy`, with `coxaVara`, a bend of the femoral neck (`FractureSpec.neck`) and the implant `valgusOsteotomyPlate`.
 - `essex-lopresti-injury` and `essex-lopresti-repair`, with `essexLopresti`, the tissue `interosseousMembrane` (`torn`) and the implant `drujPins`.

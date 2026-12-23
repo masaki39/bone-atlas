@@ -57,6 +57,8 @@ export const MATERIALS = {
   dura: () => new THREE.MeshStandardMaterial({ color: 0x9cc9ff, roughness: 0.4, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.BackSide }),
   hernia: () => new THREE.MeshStandardMaterial({ color: 0xe0716f, roughness: 0.5 }),
   tumor: () => new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
+  /** 関節や靱帯のまわりで増えた、腫瘍ではない組織 */
+  pannus: () => new THREE.MeshStandardMaterial({ color: 0xd98a6b, roughness: 0.7 }),
   cyst: () => new THREE.MeshStandardMaterial({ color: 0x35b8a6, roughness: 0.35 }),
   abscess: () => new THREE.MeshStandardMaterial({ color: 0xb9c24a, roughness: 0.6, transparent: true, opacity: 0.9 }),
   graft: () => new THREE.MeshStandardMaterial({ color: 0xd9824a, roughness: 0.9, transparent: true }),
