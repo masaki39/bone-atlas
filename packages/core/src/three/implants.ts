@@ -573,6 +573,10 @@ export class Implants {
       case "subscapularis":
       case "subscapularisAnchors":
       case "subscapularisSutures":
+      case "infraspinatus":
+      case "capsuleGraft":
+      case "capsuleAnchors":
+      case "capsuleSutures":
       case "supraspinatus":
       case "cuffAnchors":
       case "cuffSutures":
@@ -908,7 +912,15 @@ export class Implants {
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
-        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? 8 : null);
+        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
+      case "infraspinatus":
+        return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
+      case "capsuleGraft":
+        return this.addCapsuleGraft(ctx, spec.side);
+      case "capsuleAnchors":
+        return this.addCapsuleAnchors(ctx, spec.side);
+      case "capsuleSutures":
+        return this.addCuffSutures(ctx, spec.side, ["capsule_graft6", "capsule_graft7"], "capsule-sutures");
       case "longBiceps":
         return this.addLongBiceps(ctx, spec.side, spec.torn ? "torn" : this.tenodesed.has(spec.side) ? "fixed" : "whole");
       case "bicepsTenodesisAnchor":
@@ -2280,7 +2292,7 @@ export class Implants {
   }
 
   /** 棘上筋・肩甲下筋。5 点目までが筋腹、その先が腱。torn: 断裂で引き込まれた腱の端の点の番号 (端は薄い。形は推定) */
-  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "subscapularis", side: Side, torn: number | null): void {
+  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null): void {
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
     const ids = Array.from({ length: 10 }, (_, i) => `${name}${i + 1}_${side}`);
     if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
@@ -2296,6 +2308,25 @@ export class Implants {
     part(path.slice(0, 6), this.materials.muscle, [12, 14]);
     part(path.slice(3), this.materials.tendon, [14, torn ? 5 : 3], 0.97);
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
+  }
+
+  /** 上方関節包再建術の移植した膜 */
+  private addCapsuleGraft(ctx: SceneContext, side: Side): void {
+    const path = this.bellyPath(ctx, "capsule_graft", 7, side);
+    const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
+    if (!path.length || !axes) return;
+    const g = new THREE.Group();
+    g.name = `capsule-graft-${side}`;
+    g.add(new THREE.Mesh(bellyTube(path, v3(axes.ant), [2, 2]), this.materials.graft));
+    this.attach(ctx, `scapula_${side}`, path[0].p.toArray(), g);
+  }
+
+  private addCapsuleAnchors(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`capsule_anchor2_tip_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `capsule-anchors-${side}`;
+    for (const i of [1, 2]) this.addThreadedAnchor(g, v3(ctx.local(`capsule_anchor${i}_${side}`)), v3(ctx.local(`capsule_anchor${i}_tip_${side}`)));
+    this.attach(ctx, `scapula_${side}`, ctx.local(`capsule_anchor1_${side}`), g);
   }
 
   /** アキレス腱の通り道 (上から) と、断裂の高さ (踵骨の付着部の上端から 45 mm。文献の 2〜6 cm の中) と断端の間隔 (30 mm、推定) */
@@ -2753,14 +2784,14 @@ export class Implants {
   }
 
   /** 内側のアンカーの糸を腱に通し、腱の上で交差させて外側のアンカーで留める (suture bridge) */
-  private addCuffSutures(ctx: SceneContext, side: Side): void {
+  private addCuffSutures(ctx: SceneContext, side: Side, over = ["supraspinatus9", "supraspinatus10"], name = "cuff-sutures"): void {
     const c = this.cuffPoints(ctx, side);
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
-    const [prev, last] = [9, 10].map((i) => `supraspinatus${i}_${side}`);
+    const [prev, last] = over.map((x) => `${x}_${side}`);
     if (!c || !axes || !ctx.atlas.landmarks.has(last)) return;
     const up = v3(axes.up);
     const g = new THREE.Group();
-    g.name = `cuff-sutures-${side}`;
+    g.name = `${name}-${side}`;
     // 腱の上の面の高さ (腱の中心線から厚さの半分だけ上)
     const lift = (id: string, q: THREE.Vector3) => {
       const p = v3(ctx.local(id));
