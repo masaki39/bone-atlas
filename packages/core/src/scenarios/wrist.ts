@@ -1461,7 +1461,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     after: pipDislocated,
     beforeLabel: "受傷前",
     afterLabel: "受傷後",
-    assumptions: ["骨片の大きさ (関節面の掌側の約 55%) と数、骨のずれの量", "掌側板・側副靱帯・腱は描いていない"],
+    assumptions: ["骨片の大きさ (関節面の掌側の約 60%) と数、骨のずれの量", "掌側板・側副靱帯・腱は描いていない"],
     en: {
       name: "Dorsal fracture-dislocation of the PIP joint (left index finger)",
       summary: "A blow to the fingertip or forced hyperextension breaks the palmar base of the middle phalanx, and the phalanx slips dorsally. The palmar lip normally acts as a buttress against this. Seen from the radial side (palm to the left).",
@@ -1474,7 +1474,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Before the injury",
       afterLabel: "After the injury",
-      assumptions: ["The size of the broken part (the palmar 55% of the joint surface), the number of pieces and the displacement", "The volar plate, collateral ligaments and tendons are not drawn"],
+      assumptions: ["The size of the broken part (the palmar 60% of the joint surface), the number of pieces and the displacement", "The volar plate, collateral ligaments and tendons are not drawn"],
     },
   },
   {

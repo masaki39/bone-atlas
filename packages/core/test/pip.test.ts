@@ -22,9 +22,10 @@ describe("PIP joint fracture-dislocation", () => {
       const [spec] = pipFractureDislocation(s);
       const f = fractureAxes(atlas, spec)!;
       const [proximal, middle, distal] = phalanges(s);
-      // 平面で囲むので、関節面のごく一部だけが反対側に入る
-      expect(proximal.filter((p) => fragmentAt(spec, f, p) !== 0).length / proximal.length).toBeLessThan(0.02);
-      expect(middle.filter((p) => fragmentAt(spec, f, p) === 0).length / middle.length).toBeLessThan(0.02);
+      // 骨の点は、関節の境の平面から 0.45 mm を超えて反対側に入らない
+      const inside = (p: Vec3) => Math.min(...spec.fragments[0].planes.map(({ n, k }) => (toLocal(f, p).reduce((t, x, i) => t + x * n[i], 0) - k) / Math.hypot(...n)));
+      expect(Math.min(...proximal.map(inside))).toBeGreaterThan(-0.45);
+      expect(Math.max(...middle.map(inside))).toBeLessThan(0.45);
       expect(distal.every((p) => fragmentAt(spec, f, p) === 3)).toBe(true);
       const o = at(`finger2_pip_${s}`);
       const moved = toLocal(f, moveFragment(spec.fragments[3], f, o));
@@ -40,7 +41,7 @@ describe("PIP joint fracture-dislocation", () => {
       const depth = (p: Vec3) => toLocal(f, p);
       const rim = phalanges(s)[1].map(depth).filter((q) => q[1] > -2);
       const [lo, hi] = [Math.min(...rim.map((q) => q[2])), Math.max(...rim.map((q) => q[2]))];
-      const edge = -0.19 / 0.936; // 骨折線が関節の高さを横切る所
+      const edge = -0.5 / 0.936; // 骨折線が関節の高さを横切る所
       expect((hi - edge) / (hi - lo)).toBeGreaterThan(0.5);
       expect((hi - edge) / (hi - lo)).toBeLessThan(0.65);
       const [back] = pipFractureDislocation(s, { amount: 0 });

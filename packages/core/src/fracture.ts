@@ -923,10 +923,10 @@ export function proximalPhalanxFracture(side: Side, m: { extension?: number; sho
 }
 
 const PIP_FRAME = "finger2Pip";
-/** 示指の基節骨の側。PIP 関節の丸い頭を、背側と掌側の 2 枚の平面で囲む (骨の点からの当てはめ) */
-const ABOVE_PIP: CutPlane[] = [{ n: [0, 1, 0.45], k: 0.9 }, { n: [0, 1, -0.2], k: 0.2 }];
-/** 中節骨の掌側の骨片: 関節面の掌側の約 55% から、掌側の皮質へ抜ける。2 つに割れる (推定) */
-const PIP_LIP: CutPlane = { n: [0, 0.351, 0.936], k: -0.19 };
+/** 示指の基節骨の側。PIP 関節の丸い頭を、背側と掌側の 2 枚の平面で囲む (骨の点からの当てはめ。食い違いは 0.45 mm 以内) */
+const ABOVE_PIP: CutPlane[] = [{ n: [-0.128, 1, 0.884], k: -0.252 }, { n: [0.053, 1, -0.442], k: -0.372 }];
+/** 中節骨の掌側の骨片: 関節面の掌側の約 60% から、掌側の皮質へ抜ける。2 つに割れる (推定) */
+const PIP_LIP: CutPlane = { n: [0, 0.351, 0.936], k: -0.5 };
 const PIP_SPLIT: CutPlane = { n: [1, 0, 0], k: 0.4 };
 /** 移植骨をはめる段 (骨片より少し大きく、角ばった形に整える) */
 const PIP_BED: CutPlane[] = [{ n: [0, 0, 1], k: -0.5 }, { n: [0, 1, 0], k: -8.8 }];
