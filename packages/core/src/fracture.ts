@@ -1834,6 +1834,15 @@ export function acetabularDysplasia(side: Side, { dysplasia = 0, correction }: {
   };
 }
 
+/**
+ * 発育性股関節形成不全の脱臼。大腿骨全体が、骨頭の中心から外・上・後ろへずれる (mm)。
+ * flexion・abduction: 骨頭の中心のまわりに股関節を曲げる・開く角度 (度)。整復した肢位を示すのに使う。
+ */
+export function dislocatedHip(side: Side, m: { lateral?: number; up?: number; posterior?: number; flexion?: number; abduction?: number } = {}): FractureSpec {
+  const { lateral = 0, up = 0, posterior = 0, flexion = 0, abduction = 0 } = m;
+  return { bone: `femur_${side}`, osteotomy: true, fragments: [{ planes: [], pivot: HEAD_CENTER, rotate: [-flexion, 0, abduction], shift: [lateral, up, -posterior] }] };
+}
+
 // ------------------------------------------------------------ 人工膝関節
 
 /*

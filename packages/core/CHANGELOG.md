@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `developmental-hip-dislocation` and `ddh-closed-reduction`: a dislocated hip in developmental dysplasia and the flexed, abducted position that keeps it reduced (`dislocatedHip`).
 - `morton-neuroma` and `morton-neurectomy`: the swollen digital nerve of the third web space and its removal (`mortonNerve`).
 - `plantar-fasciitis` and `plantar-fasciotomy`: the thickened plantar fascia and partial division of its medial part (`plantarFascia`).
 - `de-quervain` and `first-compartment-release`: the thickened first extensor compartment and its release (`firstCompartment`).
