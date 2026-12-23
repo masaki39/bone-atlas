@@ -1,4 +1,4 @@
-import { proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -22,6 +22,11 @@ const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, ext
 /** 内側型の変形性膝関節症 (脛骨近位の内反と、内側の裂隙の狭小化) と、人工関節での矯正 (度) */
 const OA = { varus: 5, narrowing: 3, correction: 2 };
 const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, overlays: OVERLAYS };
+
+/** 内側だけの関節症 (単顆置換の対象)。前十字靱帯は残っている */
+const MEDIAL_OA = { varus: 4, narrowing: 4 };
+const PARTIAL: SceneSpec = { soft: none, overlays: OVERLAYS, showResected: true, jointLigaments: [{ kind: "acl", side: "L" }] };
+const PARTIAL_TRAY: SceneSpec["implants"] = [{ kind: "medialTibialTray", side: "L", part: "tray" }, { kind: "medialTibialTray", side: "L", part: "insert" }];
 
 const PATELLA_FOCUS = ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const BIPARTITE_FOCUS = ["patella_pin1_L", "patella_pin1_tip_L", "patella_pin2_L", "patella_pin2_tip_L", "patella_center_L", "lateral_epicondyle_L"];
@@ -303,6 +308,49 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The position and thickness of the cuts and the thickness of the components are chosen to fit this model", "The joint surfaces of the components keep the shape of the original bone. Real components are smoother and their condyles are more even. Treatment of the patella, the ligaments and bone cement are not drawn"],
+    },
+  },
+  {
+    id: "unicompartmental-knee-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "人工膝関節単顆置換術 (左、内側)",
+    name_en: "Unicompartmental knee arthroplasty (left, medial)",
+    summary: "内側の関節面だけを薄く切り、大腿骨に金属、脛骨に金属の受け皿とポリエチレンを入れる。前十字靱帯 (前から見て中央の帯) と、外側の関節面はそのまま残す。",
+    points: [
+      "骨どうしが当たるまで進んだ内側だけの関節症で、外側の軟骨と前十字靱帯が保たれ、内反を手で戻せる膝に行う",
+      "全置換術より骨と靱帯が残り、合併症が少なく、入院が短い",
+      "一方で再置換は全置換術のおよそ 2 倍。再置換の線引きが低いことも理由の 1 つとされる",
+      "やり直しの主な原因は、部品のゆるみと、残した外側や膝蓋大腿関節の関節症が進むこと",
+      "外反まで直しすぎると外側の関節症が進むおそれがあり、1〜5° の内反を残すことを目標にした報告がある。術後の向きと進行に関連がなかったという研究もある",
+    ],
+    groups: GROUPS,
+    focus: KNEE,
+    hidden: ["patella_L"],
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: { ...PARTIAL, fractures: partialKnee("L", MEDIAL_OA) },
+    after: { ...PARTIAL, showResected: false, fractures: partialKnee("L", { varus: MEDIAL_OA.varus, stage: "implant" }), implants: PARTIAL_TRAY },
+    steps: (before, after) => [{ ...before, fractures: partialKnee("L", { ...MEDIAL_OA, stage: "cut" }) }, { ...after, fractures: partialKnee("L", { varus: MEDIAL_OA.varus, stage: "implant" }), implants: PARTIAL_TRAY!.slice(0, 1) }],
+    stepLabels: ["内側の関節面だけを切る (赤い部分)", "大腿骨の部品と、脛骨の受け皿を入れる", "すき間に合う厚さのポリエチレンを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "裂隙の狭小化による内反 4° と、もとからある脛骨の内反 4°", "骨切りの位置と厚さ、脛骨を後ろへ傾ける角度 (5°)、部品の形と厚さ。特定の製品ではない", "大腿骨の部品の表面は、もとの骨の形をそのまま使っている。軟骨・半月板・骨棘は描いていない。膝蓋骨は、前十字靱帯が見えるように外してある"],
+    en: {
+      name: "Unicompartmental knee arthroplasty (left, medial)",
+      summary: "Only the medial joint surfaces are cut thinly and replaced: metal on the femur, a metal tray with a polyethylene bearing on the tibia. The anterior cruciate ligament (the band in the middle) and the lateral joint surfaces are kept.",
+      points: [
+        "For bone-on-bone arthritis confined to the medial side, with intact lateral cartilage and anterior cruciate ligament and a varus that can be corrected by hand",
+        "It keeps more bone and ligament than a total replacement, with fewer complications and a shorter hospital stay",
+        "Revision is about twice as common as after total replacement, partly because the threshold for revising it is lower",
+        "The main reasons for revision are loosening and progression of arthritis in the lateral or patellofemoral joint",
+        "Overcorrection into valgus may speed up lateral arthritis, and one group aimed to leave 1–5° of varus. Another study found no link between alignment and progression",
+      ],
+      steps: ["Cut only the medial joint surfaces (red)", "Place the femoral component and the tibial tray", "Insert a polyethylene bearing that fits the gap"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The 4° of varus from joint space narrowing and the 4° of pre-existing tibial varus", "The position and thickness of the cuts, the 5° posterior slope, and the shape and thickness of the components. No specific product is shown", "The surface of the femoral component keeps the shape of the original bone. Cartilage, menisci and osteophytes are not drawn. The patella is left out to show the anterior cruciate ligament"],
     },
   },
   {
