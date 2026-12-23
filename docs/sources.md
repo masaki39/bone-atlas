@@ -389,6 +389,12 @@
 | 弾性髄内釘の太さ | 髄腔のいちばん狭い所の 40%、2 本 | 一致 (全文) | [PMC7461699](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461699)、[PMC6456152](https://pmc.ncbi.nlm.nih.gov/articles/PMC6456152) |
 | 弾性髄内釘の結果 | 全例で癒合、平均 8.5 週 (5〜15 週)。多い合併症は刺入部の刺激 | 一致 (全文) | [PMC6555214](https://pmc.ncbi.nlm.nih.gov/articles/PMC6555214) |
 | 小児の大腿骨骨折の、ねじれの自然矯正 | 思春期では見込めない。幼い子では意見が分かれる | 一致 (全文) | [PMC5850068](https://pmc.ncbi.nlm.nih.gov/articles/PMC5850068) |
+| 先天性内反足の頻度 | 1000 人に 1〜2 人、男の子に 2〜3 倍、約半数が両側 | 一致 (全文) | [PMC9965124](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965124)、[PMC13234441](https://pmc.ncbi.nlm.nih.gov/articles/PMC13234441) |
+| Ponseti 法で直す順番 | 凹足 → 内転 → 内反 → 尖足。距骨の頭の外側を支点にする | 一致 (全文) | [PMC9856779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856779) |
+| Ponseti 法のギプスの回数 | 週 1 回、平均 6 回 | 一致 (全文) | [PMC9965124](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965124) |
+| アキレス腱を切る目安 | 背屈が 10° に届かないとき。約 90% で行い、切ったあと 3 週のギプス | 一致 (全文) | [PMC9965124](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965124) |
+| 内反足の装具と再発 | はじめの 3 か月は 23 時間、4〜5 歳まで。再発は続けた例で 6%、やめた例で 80% まで | 一致 (全文) | [PMC9965124](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965124)、[PMC9856779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856779)、[PMC13234441](https://pmc.ncbi.nlm.nih.gov/articles/PMC13234441) |
+| 手で戻る内反足 (姿勢によるもの) | おなかの中の姿勢による、柔らかい足 (positional) | 一致 (全文) | [PMC9856779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856779) |
 
 ## 作者が確認した推定値
 

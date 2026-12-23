@@ -857,7 +857,7 @@ export class Implants {
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
       case "achilles":
-        return this.addAchilles(ctx, spec.side, !!spec.torn, !!spec.swollen);
+        return this.addAchilles(ctx, spec.side, !!spec.torn || !!spec.released, !!spec.swollen, !!spec.released);
       case "heelBursa":
         return this.addHeelBursa(ctx, spec.side);
       case "heelAnchors":
@@ -3052,13 +3052,25 @@ export class Implants {
     const ids = Array.from({ length: 11 }, (_, i) => `achilles${i + 1}_${side}`);
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return null;
     const path = ids.map((id) => ({ p: v3(ctx.local(id)), ...(ctx.atlas.landmark(id).meta as { w: number; h: number }) }));
-    return { path, rupture: path[9].p.y + 45, gap: 30 };
+    // 踵が下腿に対して動いているとき (内反足など) は、付着部が踵に付いて動き、上へ行くほど動きが小さくなる
+    const tibia = ctx.segmentFor(`tibia_${side}`, ctx.local(ids[6]));
+    tibia.updateWorldMatrix(true, false);
+    const end = path[9].p.clone();
+    const heel = ctx.segmentFor(`calcaneus_${side}`, ctx.local(ids[9]));
+    if (heel !== tibia) {
+      heel.updateWorldMatrix(true, false);
+      const move = tibia.matrixWorld.clone().invert().multiply(heel.matrixWorld);
+      for (const [i, w] of [[3, 0.04], [4, 0.12], [5, 0.24], [6, 0.38], [7, 0.55], [8, 0.78], [9, 1], [10, 1]] as const) path[i].p.lerp(path[i].p.clone().applyMatrix4(move), w);
+    }
+    return { path, rupture: end.y + 45, gap: 30 };
   }
 
   /** 下腿三頭筋とアキレス腱。断裂では近位の断端が引き上げられ、両方の端がほつれる (形は推定) */
-  private addAchilles(ctx: SceneContext, side: Side, torn: boolean, insertional = false): void {
+  private addAchilles(ctx: SceneContext, side: Side, torn: boolean, insertional = false, cut = false): void {
     const a = this.achillesPath(ctx, side);
     if (!a) return;
+    // 皮下腱切り: 付着部の 25 mm ほど上を横に切る。端はほつれず、足を起こした分だけ離れる (量は推定)
+    if (cut) Object.assign(a, { rupture: a.rupture - 20, gap: 14 });
     if (insertional) {
       // 付着部症: 突出に押されてうしろへ張り出し、付着部の近くが太くなる (量は推定)
       const mid = tendonAt(a.path, a.path[9].p.y + 9);
@@ -3080,8 +3092,10 @@ export class Implants {
       const low = tendonAt(a.path, a.rupture);
       part([...tendon.filter((x) => x.p.y > top.p.y + 4), top], this.materials.tendon, [40, 5], 0.97);
       part([low, ...tendon.filter((x) => x.p.y < low.p.y - 4)], this.materials.tendon, [5, 3], 0.97);
-      this.addFrays(g, top, -1);
-      this.addFrays(g, low, 1);
+      if (!cut) {
+        this.addFrays(g, top, -1);
+        this.addFrays(g, low, 1);
+      }
     }
     if (insertional) {
       // 腱の中の石灰化 (うしろの面からすこし見える。数と大きさは推定)
