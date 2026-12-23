@@ -719,7 +719,7 @@
 | ローランド骨折の定義と重さ | もとは T・Y 字の 3 骨片。いまは 3 つ以上の関節内骨折。ベネット骨折より少なく重い | 一致 (全文) | [PMC4519440](https://pmc.ncbi.nlm.nih.gov/articles/PMC4519440) |
 | ローランド骨折の起こり方と治療 | 曲げた CM 関節への軸の圧迫。保存・経皮鋼線は整復も働きも悪かった。背側から APL と EPB のあいだ | 一致 (全文) | [PMC9733042](https://pmc.ncbi.nlm.nih.gov/articles/PMC9733042) |
 | 小型 T 字プレートの成績 | 9 人中 6 人が優・良、2 人が可、1 人が不良 | 検索の要約で確認 | [PMC5018985](https://pmc.ncbi.nlm.nih.gov/articles/PMC5018985) |
-| 粉砕したローランド骨折の創外固定 | 骨片が小さすぎて留められないときは、牽引か創外固定 | 一致 (全文) | [PMC10764075](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764075) |
+| 粉砕したローランド骨折の創外固定 | 骨片が小さすぎて留められないときは、牽引か創外固定 | 検索の要約で確認 (全文は読めていない) | [PMC3954132](https://pmc.ncbi.nlm.nih.gov/articles/PMC3954132)、[PMC10411102](https://pmc.ncbi.nlm.nih.gov/articles/PMC10411102) |
 
 ## 作者が確認した推定値
 
