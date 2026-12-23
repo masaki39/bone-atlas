@@ -1234,6 +1234,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "halluxSesamoids":
+        return this.addHalluxSesamoids(ctx, spec.side, spec.moved ? "sutured" : spec.released ? "excised" : spec.torn ? "broken" : "whole");
       case "bakerCyst":
         return this.addBakerCyst(ctx, spec.side, !!spec.moved);
       case "posteromedialMuscles":
@@ -1871,6 +1873,51 @@ export class Implants {
       mesh.name = `femoral-shaft-callus${end > 0 ? 1 : 2}-${side}`;
       this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_${end > 0 ? "prox" : "dist"}_${side}`), mesh);
     }
+  }
+
+  /** 母趾の種子骨 (内側と外側) と腱。元のモデルに種子骨がないので、形・大きさ・位置は推定 (第1中足骨の骨頭の底側に合わせた) */
+  private addHalluxSesamoids(ctx: SceneContext, side: Side, state: "whole" | "broken" | "excised" | "sutured"): void {
+    const f = limbAxes(ctx.atlas, `mtp1_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `hallux-sesamoids-${side}`;
+    // 全体を骨頭の底側へ寄せる量をここで足す
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u + 1.4, a - 1.5]));
+    const excised = state === "excised" || state === "sutured";
+    // 種子骨。from・to: 長さの向き (a) の範囲。骨折では、まん中で横に割れる
+    const bone = (l: number, [w, h, len]: number[], from: number, to: number, shift: number) => {
+      const n = 30;
+      const rings = Array.from({ length: n + 1 }, (_, i) => {
+        const z = -Math.cos(((i / n) * (Math.acos(-to) - Math.acos(-from)) + Math.acos(-from)));
+        const r = Math.max(0.02, Math.sqrt(Math.max(0, 1 - Math.abs(z) ** 2.3)));
+        return Array.from({ length: 36 }, (_, j) => {
+          const q = ((side === "L" ? -1 : 1) * j * 2 * Math.PI) / 36;
+          const jag = from > -1 || to < 1 ? 0.35 * Math.sin(3 * q + 1) : 0; // 折れた面のでこぼこ
+          return at(l + w * r * Math.cos(q), -13.4 + h * r * Math.sin(q), -2.5 + len * z + shift + (Math.abs(z) < 0.2 ? jag : 0));
+        });
+      });
+      g.add(new THREE.Mesh(loft(rings), this.materials.ossicle));
+    };
+    const medial = [4.6, 3.1, 6.6];
+    bone(6.4, [4, 2.9, 5.6], -1, 1, 0);
+    if (state === "broken") {
+      bone(-5.6, medial, -1, -0.02, -0.9);
+      bone(-5.6, medial, 0.02, 1, 0.9);
+    } else if (!excised) bone(-5.6, medial, -1, 1, 0);
+    // 短母趾屈筋の腱: 種子骨を包んで、基節骨の基部の底側に付く
+    const strip = (q: number[][], w: number, h: number, end: [number, number]) => g.add(new THREE.Mesh(bellyTube(q.map(([l, u, a, k = 1]) => ({ p: at(l, u, a), w: w * k, h })), v3(f.left), end), this.materials.paleTendon));
+    strip([[4, -13, -46], [5, -13.5, -28], [6.2, -13.2, -12], [6.4, -12.4, -6]], 3, 1.3, [3, 2]);
+    strip([[6.4, -12, 0.5], [6, -10.6, 6], [5.2, -8.4, 11]], 3, 1.3, [2, 2]);
+    if (state === "sutured") {
+      strip([[-1.5, -13, -46], [-3.8, -13.5, -28], [-5.2, -13, -12], [-5.4, -12.6, -3, 0.85], [-5, -10.8, 5], [-3.6, -8.4, 11]], 3.2, 1.3, [3, 2]);
+      for (const a of [-6.5, -3.5, -0.5]) g.add(new THREE.Mesh(buildTube([at(-8.4, -13, a), at(-6.6, -14.3, a + 0.8), at(-4.2, -14.3, a + 1.6), at(-2.4, -12.9, a + 2.2)], [0.35, 0.35, 0.35, 0.35], 8, 6), this.materials.polyethylene));
+    } else {
+      strip([[-1.5, -13, -46], [-3.8, -13.5, -28], [-5.2, -13.2, -13], excised ? [-5.3, -13.1, -10.5] : [-5.5, -12.4, -7]], 3.2, 1.3, [3, 2]);
+      strip([excised ? [-5.2, -11, 4.5] : [-5.5, -12, 1.5], [-4.8, -10.2, 7], [-3.6, -8.4, 11]], 3.2, 1.3, [2, 2]);
+    }
+    // 長母趾屈筋の腱: 2 つの種子骨の間を通って末節骨へ
+    g.add(new THREE.Mesh(bellyTube([[-2, -17, -48], [0.6, -16.6, -20], [0.6, -16.4, -3], [0.8, -12, 9], [3, -4.5, 23], [6.5, 1.5, 36]].map(([l, u, a]) => ({ p: at(l, u, a), w: 2.1, h: 1.5 })), v3(f.left), [3, 3]), this.materials.tendon));
+    this.attach(ctx, `metatarsal1_${side}`, f.origin, g);
   }
 
   /** ベーカー嚢胞。関節の後内側から細い首で出て、腓腹筋内側頭と半膜様筋の間から垂れる。empty: 中の液が抜けてしぼんだ状態 (大きさと形は推定) */

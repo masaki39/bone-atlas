@@ -26,6 +26,8 @@ const heelBroken: SceneSpec = { ...HEEL, fractures: [calcanealFracture("L", { de
 /** 前足部を上から見る */
 const TOES: SceneSpec = { soft: none, heading: 32, toesUp: true, overlays: ["halluxL"] };
 const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L", "metatarsal1_head_L"];
+const SESAMOID_FOCUS = ["metatarsal1_base_L", "hallux_neck_L", "metatarsal2_head_L"];
+const sesamoids = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "halluxSesamoids", side: "L", ...state }] });
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
 
@@ -635,6 +637,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "hallux-sesamoid-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "母趾の種子骨の骨折 (左、内側)",
+    name_en: "Hallux sesamoid fracture (left, medial)",
+    summary: "足の裏から見る。第 1 中足骨の骨頭の下にある 2 つの種子骨 (黄) のうち、内側のものが横に割れている。赤は種子骨の間を通る長母趾屈筋の腱。",
+    points: [
+      "種子骨は短母趾屈筋の腱に包まれ、滑車のように母趾を押し下げる力を強める。蹴り出すときに体重の 3 倍ほどの力がかかる",
+      "走る・跳ぶ・踊る動きのくり返しによる疲労骨折と、踏み外しや転落による骨折がある",
+      "母趾の付け根の裏が痛み、足を蹴り出すときに強くなる",
+      "生まれつき 2 つに分かれた種子骨 (二分種子骨) と紛らわしい。骨折の縁はぎざぎざで皮質がなく、二分種子骨の縁は皮質に覆われる。決めにくいときは MRI などで確かめる",
+      "まず、固定と、付け根にかかる力を減らす装具で治す。治りが遅れて偽関節になることがあり、報告された 80 例の 77.5% が内側だった",
+    ],
+    groups: ["foot"],
+    focus: SESAMOID_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: sesamoids(),
+    after: sesamoids({ torn: true }),
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["もとのモデルに種子骨がないので、2 つの種子骨の形・大きさ・位置はすべて推定", "骨折線の位置と、骨片の離れ (約 2 mm)", "腱の通り道と太さ"],
+    en: {
+      name: "Hallux sesamoid fracture (left, medial)",
+      summary: "The foot seen from below. Of the two sesamoid bones (yellow) under the head of the first metatarsal, the medial one is split across. The flexor hallucis longus tendon (red) runs between them.",
+      points: [
+        "The sesamoids lie within the flexor hallucis brevis tendons and, like pulleys, strengthen the push of the big toe. They carry about three times body weight at push-off",
+        "Fractures come from repeated running, jumping or dancing (stress fracture), or from a misstep or fall",
+        "Pain is felt under the base of the big toe and worsens at push-off",
+        "It can be confused with a bipartite sesamoid, which is divided from birth. A fracture has serrated edges without cortex, whereas the edges of a bipartite sesamoid are covered by cortex. MRI helps when in doubt",
+        "Treatment starts with immobilisation and orthoses that take load off the area. Healing may fail: of 80 reported nonunions, 77.5% were in the medial sesamoid",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fractured",
+      assumptions: ["The source model has no sesamoids, so the shape, size and position of both are estimates", "The position of the fracture and the separation of the fragments (about 2 mm)", "The course and thickness of the tendons"],
+    },
+  },
+  {
+    id: "medial-sesamoidectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "ankle",
+    name_ja: "内側種子骨の摘出 (左)",
+    name_en: "Medial sesamoidectomy (left)",
+    summary: "治らない種子骨の骨折に対し、割れた内側の種子骨を取り出し、とぎれた短母趾屈筋の腱を縫い合わせる。足の裏から見た図。",
+    points: [
+      "装具などの治療を十分に続けても痛みが残るときに考える",
+      "腱のつながりを保つことが大切。ゆるむと母趾の力が落ち、内側を取ったあとは外反母趾になりやすい",
+      "総説では、運動をする人の 9 割以上が 3 か月ほどで競技に戻った。約 16% は手術前の水準まで戻れなかった",
+      "合併症には、母趾の変形、関節の硬さ、趾の神経の痛み、力の低下がある",
+      "骨を残す方法 (骨移植やスクリュー固定) もあり、骨癒合率は 90.5〜100% と報告されている。どちらがよいかは、少ない症例の報告しかなく決まっていない",
+    ],
+    groups: ["foot"],
+    focus: SESAMOID_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: sesamoids({ torn: true }),
+    after: sesamoids({ moved: true }),
+    steps: () => [sesamoids({ released: true })],
+    stepLabels: ["割れた種子骨を取り出す", "短母趾屈筋の腱を縫い合わせる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "2 つの種子骨の形・大きさ・位置 (もとのモデルにない)", "腱の通り道・太さと、縫う糸の数と位置"],
+    en: {
+      name: "Medial sesamoidectomy (left)",
+      summary: "For a sesamoid fracture that does not heal, the broken medial sesamoid is taken out and the gap in the flexor hallucis brevis tendon is sewn together. The foot is seen from below.",
+      points: [
+        "Considered when pain persists despite a full course of orthoses and other conservative treatment",
+        "Keeping the tendon continuous is essential. If it is lax the toe loses strength, and removing the medial sesamoid favours hallux valgus",
+        "In a review, over 90% of athletically active people returned to sport within about 3 months, but about 16% did not regain their previous level",
+        "Complications include deformity of the toe, joint stiffness, nerve pain and weakness",
+        "The bone can also be preserved with bone graft or a screw, with reported union of 90.5–100%. Only small series exist, so which is better is not settled",
+      ],
+      steps: ["Take out the broken sesamoid", "Sew the flexor hallucis brevis tendon together"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape, size and position of both sesamoids, which the source model lacks", "The course and thickness of the tendons, and the number and position of the sutures"],
     },
   },
   {
