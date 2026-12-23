@@ -1,5 +1,5 @@
 import type { SceneSpec } from "../scene";
-import { CERVICAL, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { CERVICAL, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 
 const HEMATOMA_GHOST = ["C5", "C6", "C7", "T1", "T2", "T3"];
 const HEMATOMA: SceneSpec = {
@@ -7,6 +7,11 @@ const HEMATOMA: SceneSpec = {
   ghost: HEMATOMA_GHOST,
 };
 const HEMATOMA_CUTS: SceneSpec["cuts"] = ["C6", "C7", "T1", "T2"].map((bone) => ({ bone, kind: "laminectomy" }));
+
+/** 硬膜の内、脊髄の左の腫瘍 (T9) */
+const IDEM_LEVELS = ["T8", "T9", "T10"];
+const IDEM: SceneSpec = { soft: { masses: [{ bone: "T9", tissue: "tumor", site: "intradural", side: "L" }] } };
+const IDEM_CUTS: SceneSpec["cuts"] = ["T8", "T9"].map((bone) => ({ bone, kind: "laminectomy" }));
 
 /** 脊柱管の後方に広がる硬膜外の血腫・膿瘍。文献の数値の出どころは docs/sources.md */
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
@@ -127,6 +132,89 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Epidural abscess",
       assumptions: ["The extent (L2–L4), thickness (8 mm at most) and degree of compression are chosen for illustration"],
+    },
+  },
+  {
+    id: "intradural-extramedullary-tumor",
+    category: "disease",
+    topic: "lesion",
+    region: "thoracic",
+    name_ja: "硬膜内髄外腫瘍 (T9 左)",
+    name_en: "Intradural extramedullary tumor (left, T9)",
+    summary: "硬膜の内側で、脊髄の外にできる腫瘍。ゆっくり大きくなり、脊髄を反対側へ押して細くする。T9 の高さで切って、上から見た図 (図の右が患者の左)。",
+    points: [
+      "神経鞘腫と髄膜腫が多く、ほとんどが良性。ある報告では神経鞘腫 47%、髄膜腫 31%",
+      "髄膜腫は胸椎と女性に多い。神経鞘腫は神経の根からできる",
+      "ゆっくり大きくなるので、背中や脇腹の痛み、しびれ、歩きにくさが少しずつ出る",
+      "造影 MRI で、硬膜の内か外か、脊髄の中か外か、どの高さかを見分ける",
+      "腰の MRI で症状の説明がつかないときは、胸椎も調べる。腰の病気とまちがわれることがある",
+    ],
+    groups: ["thoracic"],
+    hidden: ["T10", "T11", "T12"],
+    focus: ["T9"],
+    view: "superior",
+    section: { landmark: "T9_canal_ant", offset: -3, fill: true },
+    measures: [],
+    before: {},
+    after: IDEM,
+    beforeLabel: "正常",
+    afterLabel: "硬膜内髄外腫瘍",
+    assumptions: ["腫瘍の大きさ (左右 7 mm、前後 9 mm、上下 19 mm) と位置", "脊髄が押される距離と細くなる割合、硬膜管のふくらみ"],
+    en: {
+      name: "Intradural extramedullary tumor (left, T9)",
+      summary: "A tumor inside the dura but outside the spinal cord. It grows slowly, pushing the cord to the other side and thinning it. The spine is cut at T9 and seen from above (the patient's left is on the right).",
+      points: [
+        "Schwannomas and meningiomas are the most common and nearly all are benign: 47% and 31% in one series",
+        "Meningiomas favor the thoracic spine and women. Schwannomas arise from a nerve root",
+        "Because growth is slow, back or flank pain, numbness and trouble walking come on gradually",
+        "Contrast MRI shows whether it is inside or outside the dura, inside or outside the cord, and at what level",
+        "If a lumbar MRI does not explain the symptoms, the thoracic spine is examined too. It can be mistaken for lumbar disease",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Intradural tumor",
+      assumptions: ["The size (7 mm wide, 9 mm front to back, 19 mm tall) and position of the tumor", "How far the cord is pushed and thinned, and how much the dural sac bulges"],
+    },
+  },
+  {
+    id: "intradural-tumor-resection",
+    category: "surgery",
+    topic: "decompression",
+    region: "thoracic",
+    name_ja: "硬膜内髄外腫瘍の摘出 (T8・T9 椎弓切除)",
+    name_en: "Resection of an intradural extramedullary tumor (T8–T9 laminectomy)",
+    summary: "後ろから椎弓を切除し、硬膜を開いて、脊髄の横の腫瘍を取り除く。押されていた脊髄がもとの位置に戻る。後ろから見た図 (左が患者の左)。",
+    points: [
+      "腫瘍の高さの椎弓を切除し、硬膜を正中で縦に開く。腫瘍を取ったら、髄液がもれないように硬膜を縫い閉じる",
+      "脊髄を引っぱらずに、腫瘍の中身を減らしながら、脊髄との境をはがす。神経の働きを手術中に見張る",
+      "全部取れることが多い (249 人の調査で 84%)。髄液もれによる再手術は 2%",
+      "髄膜腫は硬膜に付いた所も処理する。神経鞘腫はもとの神経の束を切ることが多い",
+      "片側の椎弓だけを切る方法でも、取れる割合は変わらないとする報告がある",
+    ],
+    groups: TL,
+    focus: IDEM_LEVELS,
+    view: "posterior",
+    measures: [],
+    before: { ...IDEM, ghost: IDEM_LEVELS },
+    after: { cuts: IDEM_CUTS, showResected: false },
+    steps: () => [{ ...IDEM, cuts: IDEM_CUTS, showResected: false }],
+    stepLabels: ["T8 と T9 の椎弓を切除する", "硬膜を開き、腫瘍を取り除いて縫い閉じる"],
+    beforeLabel: "手術前",
+    afterLabel: "摘出後",
+    assumptions: [STEP_ASSUMPTION, "腫瘍の大きさと位置、脊髄が押される距離は疾患の図と同じ推定", "椎弓を切除する範囲。硬膜の切り口と縫い目は描いていない", "術直後に脊髄が完全に戻る様子は図示のためのもの"],
+    en: {
+      name: "Resection of an intradural extramedullary tumor (T8–T9 laminectomy)",
+      summary: "The laminae are removed from behind, the dura is opened and the tumor beside the cord is taken out. The displaced cord returns to its place. Seen from behind (the patient's left is on the left).",
+      points: [
+        "The laminae over the tumor are removed and the dura is opened lengthwise in the midline. After removal it is stitched closed to prevent leakage of cerebrospinal fluid",
+        "The tumor is reduced from inside and separated from the cord without pulling on the cord, while nerve function is monitored",
+        "Complete removal is usual (84% of 249 patients). Reoperation for a fluid leak was needed in 2%",
+        "For a meningioma, its attachment to the dura is also treated. For a schwannoma, the nerve fascicle it arises from is often divided",
+        "Removing the lamina on one side only has been reported to be equally effective",
+      ],
+      steps: ["Remove the laminae of T8 and T9", "Open the dura, remove the tumor and stitch the dura closed"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Tumor removed",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and position of the tumor and the shift of the cord are the same estimates as in the disease scenario", "The extent of the laminectomy. The dural opening and stitches are not drawn", "Full recovery of the cord's shape right after surgery is for illustration"],
     },
   },
 ];

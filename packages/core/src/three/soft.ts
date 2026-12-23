@@ -48,6 +48,9 @@ export function duraWidth(level: string): number {
   return duraRadius(level) * (region === "cervical" ? 1.5 : 1);
 }
 
+/** 硬膜の内の腫瘍 (size 1) の、横への位置と半径 (左右・上下・前後)、脊髄を押す距離、脊髄が細くなる割合、硬膜管がふくらむ割合。すべて推定 */
+const INTRADURAL = { at: 3.1, half: [3.4, 9.5, 4.4] as Vec3, push: 3, thin: 0.3, swell: 0.33 };
+
 /** ヘルニアの位置と大きさ。椎骨の座標系の向きで扁平な楕円体にする (下位椎のローカル座標)。 */
 export function herniaBody(ctx: Pick<SceneContext, "atlas" | "frame" | "local">, h: NonNullable<SoftTissueSpec["hernias"]>[number]): HerniaBody | null {
   const info = discInfo(ctx.atlas, h.joint);
@@ -389,7 +392,13 @@ export class SoftTissue {
         if (d > 0) centers[i].addScaledVector(ant.normalize(), d * grown);
       });
     }
-    const key = centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
+    // 硬膜の内の腫瘍があると、脊髄だけが反対側へ押されて細くなり、硬膜管は少しふくらむ (動く量は推定)
+    const aside: Record<string, number> = {};
+    (this.spec.masses ?? []).forEach((m, i) => {
+      if (m.site === "intradural") aside[m.bone] = (m.side === "R" ? -1 : 1) * this.size(`mass-${i}`) * (m.size ?? 1);
+    });
+    const push = c.anchors.map(({ level }) => aside[level] ?? 0);
+    const key = push.join() + centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
     if (key === c.key) return;
     c.key = key;
     // 上下に延長 (延髄側・仙骨側)。C1 があるときは C1–C3 の向きに延ばす (C1 だけのずれで大きく傾かないように)
@@ -401,7 +410,12 @@ export class SoftTissue {
     const duraR = levels.map((lv) => duraRadius(lv, squeeze(lv)));
     // 脊髄は L1 で終わる (脊髄円錐)
     const endIdx = levels.indexOf("L1") >= 0 ? levels.indexOf("L1") + 1 : levels.length - 1;
-    const cordPts = pts.slice(0, endIdx + 1);
+    const cordPts = pts.slice(0, endIdx + 1).map((q, i) => {
+      const d = push[i - 1];
+      const v = d ? ctx.frame(levels[i]) : null;
+      if (!v) return q;
+      return q.clone().addScaledVector(anchorDir(ctx, levels[i], c.anchors[i - 1].b.p, v.left), -INTRADURAL.push * d);
+    });
     const cordR = levels.slice(0, endIdx + 1).map((lv, i) => {
       const base = cordRadius(lv);
       const taper = i === endIdx ? 0.6 : i === endIdx - 1 ? 2.8 : base;
@@ -420,8 +434,8 @@ export class SoftTissue {
     // 断面の前方向 (各高位の脊柱管の後壁 → 前壁)。延長した両端は隣の高位と同じ
     const aps = c.anchors.map(({ a, b }) => anchorWorld(ctx, a).sub(anchorWorld(ctx, b)).normalize());
     const ap = [aps[0], ...aps, aps[aps.length - 1]];
-    const cordW = levels.slice(0, endIdx + 1).map((lv, i) => (i >= endIdx - 1 ? cordR[i] : cordWidth(lv)));
-    c.dura.geometry = buildTube(pts, duraR, 14, 6, { ap, widths: levels.map(duraWidth) });
+    const cordW = levels.slice(0, endIdx + 1).map((lv, i) => (i >= endIdx - 1 ? cordR[i] : cordWidth(lv) * (1 - INTRADURAL.thin * Math.abs(aside[lv] ?? 0))));
+    c.dura.geometry = buildTube(pts, duraR, 14, 6, { ap, widths: levels.map((lv) => duraWidth(lv) * (1 + INTRADURAL.swell * Math.abs(aside[lv] ?? 0))) });
     c.cord!.geometry = buildTube(cordPts, cordR, 14, 6, { ap: ap.slice(0, endIdx + 1), widths: cordW });
   }
 
@@ -488,6 +502,10 @@ export class SoftTissue {
       case "paravertebral":
         for (const side of m.side ? [s] : [1, -1]) put([side * (f.halfWidth + 3 * k), inf, ac - 2], [7 * k, h * 0.8 * k, f.depth * 0.36 * k]);
         return;
+      case "intradural": {
+        const [a, b] = ["canal_ant", "canal_post"].map((x) => toLocal(f, restPoint(ctx, `${m.bone}_${x}`)));
+        return put([s * INTRADURAL.at * k, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], INTRADURAL.half.map((r) => r * k) as Vec3);
+      }
       case "facet":
         // 椎間関節の内側の縁から、外側陥凹と硬膜管の後外側へ張り出す (位置と形は推定)
         return put([s * 9.5, inf + 1, f.aPost - 12.5], [5 * k, 8 * k, 5.5 * k]);
@@ -829,10 +847,10 @@ export class SoftTissue {
     return this.cord?.dura ? [this.cord.dura] : [];
   }
 
-  /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫)。 */
+  /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => o.name.startsWith("cyst-")), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|tumor-intradural)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {
