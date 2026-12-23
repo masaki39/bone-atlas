@@ -1,4 +1,4 @@
-import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -40,6 +40,9 @@ const MTP_PLATE: ImplantSpec = { kind: "mtp1Plate", side: "R" };
 /** ハンマー趾 (左の第2趾)。足の外側から見る。手前に重なる第3〜5趾の列は隠す */
 const LESSER: SceneSpec = { soft: none, heading: 23, ghost: ["toe1_L", "metatarsal1_L"] };
 const LESSER_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_L", "toe2_axis_L"];
+/** 第2中足骨の疲労骨折 (左) */
+const STRESS_RAY_FOCUS = ["metatarsal2_base_L", "metatarsal2_head_L", "metatarsal1_head_L", "toe2_axis_L"];
+const STRESS_RAY: SceneSpec = { soft: none };
 const LESSER_HIDDEN = [...OTHER_FOOT, ...[3, 4, 5].flatMap((i) => [`metatarsal${i}_L`, `toe${i}_L`])];
 const bentToe = { mtp: 28, pip: 65, dip: 12 };
 const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
@@ -1813,6 +1816,49 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The length of bone removed (about 6 mm in all) and the width (1.6 mm) and position of the wire", "The wire stops in the proximal phalanx. It may be passed into the metatarsal if the base is unstable", "Treatment of the tendons and capsule is not drawn"],
+    },
+  },
+  {
+    id: "metatarsal-stress-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "中足骨の疲労骨折 (左の第2中足骨)",
+    name_en: "Metatarsal stress fracture (left second metatarsal)",
+    summary: "走る・行進するなどのくり返しの負担で、第2中足骨の骨幹部に細い骨折の線 (赤) ができる。数週間たつと、まわりに新しい骨 (仮骨) がふくらむ。足を上から見た図。",
+    points: [
+      "長距離走の選手、バレエダンサー、新兵に多い。練習量を急に増やしたときに起こりやすい",
+      "第2中足骨にいちばん多く、第3・第4が続く。第2中足骨は長く、根元がしっかり固定されていて、しなる力が集まりやすい",
+      "足の甲の、骨の真上を押すと痛む。はじめの X 線では写らないことがあり、診断が遅れやすい",
+      "骨幹部の骨折は治りやすい。負担を減らして痛みが取れるのを待つ。競技への復帰は、第2中足骨で平均 10 週という報告がある",
+      "第2中足骨の根元と、第5中足骨の根元寄りの疲労骨折は治りにくく、手術が必要になることがある",
+    ],
+    groups: GROUPS,
+    focus: STRESS_RAY_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "superior",
+    measures: [],
+    before: STRESS_RAY,
+    after: { ...STRESS_RAY, fractures: [metatarsalStressFracture("L")], implants: [{ kind: "metatarsalCallus", side: "L" }] },
+    steps: () => [{ ...STRESS_RAY, fractures: [metatarsalStressFracture("L")] }],
+    stepLabels: ["はじめの数週間: 細い線だけで、X 線では見えにくい", "数週間後: 骨折のまわりに仮骨ができる"],
+    beforeLabel: "正常",
+    afterLabel: "仮骨ができた時期",
+    assumptions: ["骨折の位置 (骨頭の中心から 20 mm 近位)・向きと、線の幅 (1.2 mm)。見分けやすいように太くしている", "仮骨の大きさと形"],
+    en: {
+      name: "Metatarsal stress fracture (left second metatarsal)",
+      summary: "Repeated load from running or marching produces a fine fracture line (red) in the shaft of the second metatarsal. After some weeks new bone (callus) swells around it. The foot seen from above.",
+      points: [
+        "Common in distance runners, ballet dancers and military recruits, especially after a sudden rise in training",
+        "The second metatarsal is affected most often, followed by the third and fourth. It is long and firmly held at its base, so bending load concentrates in it",
+        "Pressing on the bone from the top of the foot is painful. Initial radiographs may look normal, which can delay the diagnosis",
+        "Shaft fractures heal readily. Load is reduced until the pain settles. A mean return to sport of 10 weeks has been reported for the second metatarsal",
+        "Stress fractures at the base of the second metatarsal and near the base of the fifth heal poorly and may need surgery",
+      ],
+      steps: ["First weeks: only a fine line, hard to see on radiographs", "Some weeks later: callus forms around the fracture"],
+      beforeLabel: "Normal",
+      afterLabel: "Callus stage",
+      assumptions: ["The position (20 mm proximal to the centre of the head), direction and width (1.2 mm) of the line. It is drawn thick to make it easy to see", "The size and shape of the callus"],
     },
   },
   {

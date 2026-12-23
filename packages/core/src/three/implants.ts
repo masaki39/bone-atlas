@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, METATARSAL_STRESS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -484,6 +484,7 @@ export class Implants {
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
+    callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
     tornMeniscus: MATERIALS.tornMeniscus(),
   };
   private readonly lineMaterials: LineMaterial[] = [];
@@ -568,6 +569,7 @@ export class Implants {
       case "tmtPlate":
       case "tmtWire":
       case "scapularNeckPlate":
+      case "metatarsalCallus":
       case "claviclePlate":
       case "iliosacralScrew":
       case "transsacralScrew":
@@ -891,6 +893,8 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for === "shortening" ? (spec.bone === "ulna" ? "ulnar_shortening" : "galeazzi") : (spec.for ?? spec.bone)}_plate`, posed: spec.for === "shortening", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
       case "scapularNeckPlate":
         return this.addContouredPlate(ctx, { bone: `scapula_${spec.side}`, prefix: "scapular_plate", side: spec.side, points: 6, screws: [1, 2, 3, 5, 6], ends: [5, 4], radius: 1.35, name: "scapular-neck-plate", lift: 1.3 }, () => ({ half: 4 }));
+      case "metatarsalCallus":
+        return this.addMetatarsalCallus(ctx, spec.side);
       case "claviclePlate":
         return this.addContouredPlate(ctx, { bone: `clavicle_${spec.side}`, prefix: "clavicle_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.75, name: "clavicle-plate", lift: 0.8 }, () => ({ half: 4.5 }));
       case "glenoidBaseplate":
@@ -1577,6 +1581,25 @@ export class Implants {
     const tip = v3(fromLocal(f, [0, DFR_LEVEL + 115, -1]));
     g.add(cylinderBetween(cut, tip, 5.5, this.materials.ti, 5));
     this.attach(ctx, bone, fromLocal(f, [0, DFR_LEVEL + 20, 0]), g);
+  }
+
+  /** 第2中足骨の疲労骨折を囲む、紡錘形の仮骨。線が透けて見える */
+  private addMetatarsalCallus(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `ray2_${side}`);
+    if (!f) return;
+    const g = new THREE.SphereGeometry(1, 40, 28);
+    const p = g.getAttribute("position");
+    const [l, u, a] = METATARSAL_STRESS;
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const r = 1 + 0.05 * Math.sin(5 * z + 3 * x) + 0.04 * Math.sin(4 * x - 5 * y);
+      p.setXYZ(i, ...fromLocal(f, [l + x * r * 5.2, u + y * r * 5.1, a + z * 11]));
+    }
+    if (side === "R") g.setIndex(Array.from(g.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+    g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, this.materials.callus);
+    mesh.name = `metatarsal-callus-${side}`;
+    this.attach(ctx, `metatarsal2_${side}`, ctx.local(`metatarsal2_base_${side}`), mesh);
   }
 
   /** 大腿骨遠位の骨幹端の腫瘍。骨の中の病巣と、内側のうしろの皮質を破って出たかたまり (位置・大きさ・形は推定) */

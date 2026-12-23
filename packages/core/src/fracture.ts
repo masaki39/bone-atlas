@@ -84,6 +84,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const up = cross(ant, left);
     return { origin: base, left: scale(left, side === "R" ? -1 : 1), up, ant };
   }
+  // 第2中足骨の長軸に沿った座標系: 原点は骨頭の中心、a は遠位、u は背側
+  if (name === "ray2" && atlas.landmarks.has(`metatarsal2_head_${side}`)) {
+    const [base, head] = ["base", "head"].map((x) => atlas.landmark(`metatarsal2_${x}_${side}`).position);
+    const ant = normalize(sub(head, base));
+    const left = normalize(sub([1, 0, 0], scale(ant, ant[0])));
+    return { origin: head, left: scale(left, side === "R" ? -1 : 1), up: cross(ant, left), ant };
+  }
   // 膝蓋骨と肘: 向きは体の軸、原点は膝蓋骨の中心と滑車切痕の底
   const center = name === "patella" ? `patella_center_${side}` : name === "elbow" ? `trochlear_notch_${side}` : "";
   if (center && atlas.landmarks.has(center)) {
@@ -1001,6 +1008,14 @@ export function calcanealStressFracture(side: Side): FractureSpec {
   const n: Local = [0, -0.12, 0.993];
   const mid = 0.993 * -21 + 0.12 * 22;
   return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [{ n, k: mid - 1.2 }, { n: [0, 0.12, -0.993], k: -mid - 1.2 }, { n: [0, 1, 0], k: -37 }], material: "stress" }] };
+}
+
+/** 第2中足骨の疲労骨折の中心 (骨頭の中心から近位へ 20 mm。骨幹部の遠位寄り。推定) と、線の幅の半分 */
+export const METATARSAL_STRESS: Local = [0.5, 4.2, -20];
+export function metatarsalStressFracture(side: Side): FractureSpec {
+  const [n, back]: Local[] = [[0, 0.1, 0.995], [0, -0.1, -0.995]];
+  const k = dot(n, METATARSAL_STRESS);
+  return { bone: `metatarsal2_${side}`, frame: `ray2_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: back, k: -k - 0.6 }], material: "stress" }] };
 }
 
 /** 後距踵関節面の外側の骨片。底は関節面に平行 */
