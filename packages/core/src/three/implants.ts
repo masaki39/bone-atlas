@@ -683,6 +683,7 @@ export class Implants {
       case "lesserTuberosityScrews":
       case "drujPins":
       case "capitellarScrew":
+      case "tripleScrew":
       case "transferScrew":
       case "syndesmoticScrew":
       case "hoffaScrew":
@@ -1132,6 +1133,10 @@ export class Implants {
         return this.addHeadlessScrew(ctx, `navicular_${spec.side}`, `navicular_screw${spec.index}`, spec.side, 3.5);
       case "kneeOcdScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `knee_ocd_screw${spec.index}`, spec.side, 3);
+      case "tripleScrew": {
+        const name = spec.at === "calcaneocuboid" ? "calcaneocuboid_screw" : `talonavicular_screw${spec.at.slice(-1)}`;
+        return this.addLagScrew(ctx, `${name}_entry_${spec.side}`, `${name}_tip_${spec.side}`, 4.5, `${name}-${spec.side}`);
+      }
       case "subtalarFusionScrew":
         return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":

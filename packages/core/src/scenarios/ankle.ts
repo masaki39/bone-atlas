@@ -122,6 +122,13 @@ const flatfoot: SceneSpec = {
   jointLigaments: [{ kind: "tibialisPosterior", side: "R", swollen: true }, { kind: "flexorDigitorum", side: "R" }],
 };
 
+/** 三関節固定術 (右)。固まった扁平足から、形を戻して 5 本のスクリューで留める */
+const TRIPLE: SceneSpec = { soft: none, heading: -24, fractures: adultFlatfoot("R") };
+const TRIPLE_SCREWS: ImplantSpec[] = [
+  ...([1, 2] as const).map((index): ImplantSpec => ({ kind: "subtalarFusionScrew", side: "R", index })),
+  ...(["talonavicular1", "talonavicular2", "calcaneocuboid"] as const).map((at): ImplantSpec => ({ kind: "tripleScrew", side: "R", at })),
+];
+
 /** 足根管 (右)。土踏まずの側から見る */
 const TARSAL_TUNNEL_FOCUS = ["tibialis_posterior3_R", "calcaneal_tuberosity_R", "tibialis_posterior8_R", "flexor_digitorum_sole2_R"];
 const tarsalTunnel = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "tibialisPosterior", side: "R" }, { kind: "flexorDigitorum", side: "R" }, { kind: "tarsalTunnel", side: "R", ...state }] });
@@ -1506,6 +1513,43 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The site and slope of the osteotomy, the diameter (6.5 mm) and direction of the screw, and the site of the hole in the navicular", "That the foot returns fully to its original shape. In practice some deformity may remain or be overcorrected", "The posterior tibial tendon is drawn as fully removed. It may also be kept and sutured to the transfer"],
     },
+  },
+  {
+    id: "triple-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "三関節固定術 (右、固まった扁平足)",
+    name_en: "Triple arthrodesis (right, rigid flatfoot)",
+    summary: "手で戻せなくなった扁平足で、距骨下関節・距舟関節・踵立方関節の 3 つの軟骨を取り、足の形を戻してスクリューで 1 つにつなぐ。右足を土踏まずの側から見た図。固定後は 4 つの骨を半透明にして、スクリューを見せる。",
+    points: [
+      "後脛骨筋腱の機能不全が進み、変形が固まった段階 (ステージ III) に行う。変形が手で戻せるうちは、関節を残す手術を考える",
+      "かかとの外反、前足部の外転、つぶれた土踏まずを、固定する前に戻す。戻しきれないと、あとで足首が外反することがある",
+      "足首の上下の動きは残り、足を内と外へ傾ける動きはなくなる",
+      "422 例の報告では、症状のある偽関節が 4.5%、予定外の再手術が 13.7%。喫煙は偽関節の危険を 2.7 倍にするとされる",
+      "となりの足関節や中足部に負担が移り、長い年月のあとで関節症が進むことがある",
+      "踵立方関節を残す二関節固定術もある。23 足の比較では、どちらも全例で骨がつき、手術時間は二関節のほうが短かった",
+    ],
+    groups: GROUPS,
+    focus: FLAT_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...flatfoot, jointLigaments: [] },
+    after: { ...TRIPLE, ghost: ["talus_R", "calcaneus_R", "navicular_R", "cuboid_R"], implants: TRIPLE_SCREWS },
+    steps: (_, after) => [TRIPLE, { ...after, implants: TRIPLE_SCREWS.slice(0, 2) }, { ...after, implants: TRIPLE_SCREWS.slice(0, 4) }],
+    stepLabels: ["3 つの関節の軟骨を取り、足の形を戻す", "踵のうしろから距骨へ 2 本入れ、距骨下関節を留める", "舟状骨から距骨へ 2 本入れ、距舟関節を留める", "踵骨から立方骨へ 1 本入れ、踵立方関節を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "変形の角度 (かかとの外反 11°、前足部の外転 15° など) と、もとの形まで戻ること", "スクリューの位置と向き (距骨下は 6.5 mm、ほかは 4.5 mm で描いた)。プレートやステープルを使う方法もある", "取る軟骨の量、骨移植、関節の傷みは描いていない。後脛骨筋腱も省いている"],
+    en: { name: "Triple arthrodesis (right, rigid flatfoot)", summary: "In a flatfoot that can no longer be corrected by hand, the cartilage of the subtalar, talonavicular and calcaneocuboid joints is removed, the foot is put back into shape and the bones are joined with screws. The right foot is seen from the arch side. After fusion the four bones are translucent to show the screws.", points: [
+        "Done when posterior tibial tendon dysfunction has progressed to a rigid deformity (stage III). While the deformity can still be corrected by hand, joint-preserving surgery is considered",
+        "Heel valgus, forefoot abduction and the collapsed arch are corrected before fixation. Undercorrection may be followed by valgus of the ankle",
+        "The up and down motion of the ankle is kept, and tilting the foot in and out is lost",
+        "In a series of 422 cases, symptomatic nonunion occurred in 4.5% and an unplanned return to surgery in 13.7%. Smoking is reported to raise the risk of nonunion 2.7 times",
+        "Load shifts to the ankle and midfoot, and arthritis may progress there over the years",
+        "Double arthrodesis leaves the calcaneocuboid joint alone. In a comparison of 23 feet, all united with either method and the double fusion was quicker",
+      ], steps: ["Remove the cartilage of the three joints and restore the shape of the foot", "Insert two screws from the back of the heel into the talus to fix the subtalar joint", "Insert two screws from the navicular into the talus to fix the talonavicular joint", "Insert one screw from the calcaneus into the cuboid to fix the calcaneocuboid joint"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The angles of the deformity (heel valgus 11°, forefoot abduction 15° and so on), and the full return to the original shape", "The position and direction of the screws (drawn at 6.5 mm for the subtalar joint and 4.5 mm for the others). Plates or staples are also used", "The amount of cartilage removed, bone graft and joint damage are not drawn. The posterior tibial tendon is also left out"] },
   },
   {
     id: "charcot-foot",
