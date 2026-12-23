@@ -18856,6 +18856,190 @@
       "method": "auto"
     },
     {
+      "id": "ulnar_shortening_plate1_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 1",
+      "name_ja": "尺骨の骨幹のプレートの位置 1",
+      "position": [
+        -223.7,
+        101.28,
+        13.69
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate1_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 1 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 1 の先端",
+      "position": [
+        -228.08,
+        100.48,
+        5.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate2_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 2",
+      "name_ja": "尺骨の骨幹のプレートの位置 2",
+      "position": [
+        -224.23,
+        89.57,
+        16.83
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate2_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 2 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 2 の先端",
+      "position": [
+        -228.71,
+        88.75,
+        8.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate3_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 3",
+      "name_ja": "尺骨の骨幹のプレートの位置 3",
+      "position": [
+        -224.95,
+        77.89,
+        20.04
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate3_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 3 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 3 の先端",
+      "position": [
+        -229.37,
+        77.08,
+        11.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate4_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 4",
+      "name_ja": "尺骨の骨幹のプレートの位置 4",
+      "position": [
+        -226.61,
+        60.49,
+        24.95
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate5_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 5",
+      "name_ja": "尺骨の骨幹のプレートの位置 5",
+      "position": [
+        -228.9,
+        43.17,
+        29.72
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate5_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 5 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 5 の先端",
+      "position": [
+        -233.56,
+        42.32,
+        20.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate6_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 6",
+      "name_ja": "尺骨の骨幹のプレートの位置 6",
+      "position": [
+        -231.21,
+        31.62,
+        32.22
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate6_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 6 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 6 の先端",
+      "position": [
+        -235.63,
+        30.81,
+        23.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate7_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, point 7",
+      "name_ja": "尺骨の骨幹のプレートの位置 7",
+      "position": [
+        -233.53,
+        20.16,
+        35.06
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 115.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate7_tip_R",
+      "bone": "ulna_R",
+      "name_en": "Ulna shaft plate, screw 7 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 7 の先端",
+      "position": [
+        -237.83,
+        19.38,
+        26.96
+      ],
+      "method": "auto"
+    },
+    {
       "id": "fdp1_R",
       "bone": "lunate_R",
       "name_en": "Flexor digitorum profundus tendon, index, point 1",
@@ -44495,6 +44679,190 @@
         271.08,
         -45.49,
         43.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate1_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 1",
+      "name_ja": "尺骨の骨幹のプレートの位置 1",
+      "position": [
+        226.04,
+        101.97,
+        13.56
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate1_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 1 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 1 の先端",
+      "position": [
+        226.35,
+        100.28,
+        3.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate2_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 2",
+      "name_ja": "尺骨の骨幹のプレートの位置 2",
+      "position": [
+        226.55,
+        90.28,
+        16.69
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate2_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 2 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 2 の先端",
+      "position": [
+        226.85,
+        88.64,
+        7.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate3_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 3",
+      "name_ja": "尺骨の骨幹のプレートの位置 3",
+      "position": [
+        227.09,
+        78.58,
+        19.88
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate3_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 3 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 3 の先端",
+      "position": [
+        227.39,
+        76.96,
+        10.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate4_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 4",
+      "name_ja": "尺骨の骨幹のプレートの位置 4",
+      "position": [
+        228.59,
+        61.22,
+        25.29
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate5_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 5",
+      "name_ja": "尺骨の骨幹のプレートの位置 5",
+      "position": [
+        230.95,
+        43.85,
+        29.78
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate5_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 5 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 5 の先端",
+      "position": [
+        231.24,
+        42.26,
+        20.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate6_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 6",
+      "name_ja": "尺骨の骨幹のプレートの位置 6",
+      "position": [
+        232.92,
+        32.37,
+        33.02
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate6_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 6 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 6 の先端",
+      "position": [
+        233.23,
+        30.69,
+        23.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ulnar_shortening_plate7_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, point 7",
+      "name_ja": "尺骨の骨幹のプレートの位置 7",
+      "position": [
+        234.91,
+        20.86,
+        35.93
+      ],
+      "method": "auto",
+      "meta": {
+        "facing": 90.0,
+        "flat": 0.99
+      }
+    },
+    {
+      "id": "ulnar_shortening_plate7_tip_L",
+      "bone": "ulna_L",
+      "name_en": "Ulna shaft plate, screw 7 tip",
+      "name_ja": "尺骨の骨幹のプレートのスクリュー 7 の先端",
+      "position": [
+        235.22,
+        19.14,
+        26.1
       ],
       "method": "auto"
     },

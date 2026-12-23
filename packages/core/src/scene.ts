@@ -344,7 +344,7 @@ export type ImplantSpec =
   | { kind: "femoralHeadScrew"; side: Side; index: 1 | 2 } // 大腿骨頭骨折の骨片を留める、頭のないスクリュー
   | { kind: "kneeOcdScrew"; side: Side; index: 1 | 2 } // 膝離断性骨軟骨炎のかけらを留める、頭のないスクリュー
   | { kind: "subtalarFusionScrew"; side: Side; index: 1 | 2 } // 距骨下関節固定術。踵の後ろから距骨の頸部 (1) と体部 (2) へ
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "patella" | "trochlea" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "impactionLunate" | "impactionUlna" | "patella" | "trochlea" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー

@@ -424,6 +424,11 @@
 | 舟状骨偽関節の自然経過 | 症状の軽い例でも関節の変性が進む | 一致 (全文) | [PMC5770926](https://pmc.ncbi.nlm.nih.gov/articles/PMC5770926)、[PMC3976175](https://pmc.ncbi.nlm.nih.gov/articles/PMC3976175) |
 | 血管を付けない骨移植の癒合率 (舟状骨偽関節) | 60〜95% | 一致 (全文) | [PMC7708029](https://pmc.ncbi.nlm.nih.gov/articles/PMC7708029) |
 | 舟状骨偽関節の術後の固定期間 | 6〜12 週 | 一致 (全文) | [PMC7708029](https://pmc.ncbi.nlm.nih.gov/articles/PMC7708029)、[PMC10449721](https://pmc.ncbi.nlm.nih.gov/articles/PMC10449721)、[PMC13476606](https://pmc.ncbi.nlm.nih.gov/articles/PMC13476606) |
+| 尺骨突き上げ症候群の経過 | TFCC の変性、月状骨・尺骨頭の軟骨の傷み、月状三角骨靱帯の断裂、関節症 | 一致 (全文) | [PMC10545262](https://pmc.ncbi.nlm.nih.gov/articles/PMC10545262)、[PMC10198107](https://pmc.ncbi.nlm.nih.gov/articles/PMC10198107) |
+| 尺骨突き上げ症候群を誘発する動き | 回内と強い握り、尺屈。尺骨が長くない例もある | 一致 (全文) | [PMC10545262](https://pmc.ncbi.nlm.nih.gov/articles/PMC10545262)、[PMC3162198](https://pmc.ncbi.nlm.nih.gov/articles/PMC3162198)、[PMC10198107](https://pmc.ncbi.nlm.nih.gov/articles/PMC10198107) |
+| 尺骨短縮の量 | 66 手首で中央値 4 mm (四分位 3〜4) | 一致 (全文) | [PMC9134835](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134835) |
+| 尺骨短縮骨切りの再手術と偽関節 | 平均 6 年でプレート抜去 42/66 (64%)、偽関節 8/66 (12%) | 一致 (全文) | [PMC9134835](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134835) |
+| ウェハー法と尺骨短縮骨切りの比較 | 痛みと機能は同等、合併症は短縮骨切りに多い | 一致 (全文) | [PMC10545262](https://pmc.ncbi.nlm.nih.gov/articles/PMC10545262) |
 
 ## 作者が確認した推定値
 

@@ -831,7 +831,7 @@ export class Implants {
       case "tmtWire":
         return this.addPin(ctx, `metatarsal${spec.ray}_${spec.side}`, `tmt${spec.ray}_wire_entry_${spec.side}`, `tmt${spec.ray}_wire_tip_${spec.side}`, 0.8, `tmt${spec.ray}-wire`, 9);
       case "forearmPlate":
-        return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for === "shortening" ? "galeazzi" : (spec.for ?? spec.bone)}_plate`, posed: spec.for === "shortening", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
+        return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for === "shortening" ? (spec.bone === "ulna" ? "ulnar_shortening" : "galeazzi") : (spec.for ?? spec.bone)}_plate`, posed: spec.for === "shortening", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
       case "claviclePlate":
         return this.addContouredPlate(ctx, { bone: `clavicle_${spec.side}`, prefix: "clavicle_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.75, name: "clavicle-plate", lift: 0.8 }, () => ({ half: 4.5 }));
       case "glenoidBaseplate":
@@ -934,6 +934,7 @@ export class Implants {
       case "subtalarFusionScrew":
         return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":
+        if (spec.at === "impactionLunate" || spec.at === "impactionUlna") return this.addWornJoint(ctx, spec.side, `${spec.at === "impactionUlna" ? "ulnar_head" : "lunate_axis_prox"}_${spec.side}`, 5);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
         if (spec.at === "patella" || spec.at === "trochlea") return this.addWornJoint(ctx, spec.side, `patellofemoral_wear_${spec.at}_${spec.side}`, 10, [0, 0, spec.at === "patella" ? -1 : 1]);
         if (spec.at === "subtalarCalcaneus" || spec.at === "subtalarTalus") return this.addWornJoint(ctx, spec.side, `subtalar_wear_${spec.at.slice(8).toLowerCase()}_${spec.side}`, 16, [0, spec.at === "subtalarTalus" ? -1 : 1, 0]);

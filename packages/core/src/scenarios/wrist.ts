@@ -1,4 +1,4 @@
-import { bennettFracture, scaphoidNonunion, distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -21,6 +21,14 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+
+/** 尺骨突き上げ症候群 (左) */
+const IMPACTION_FOCUS = ["ulnar_shortening_plate1_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
+const USO_CUT = 3;
+const impaction: SceneSpec = {
+  soft: none, showResected: false, fractures: [longUlna("L")],
+  implants: (["impactionLunate", "impactionUlna"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })),
+};
 
 /** 舟状骨偽関節 (左) */
 const nonunion = (m: Parameters<typeof scaphoidNonunion>[1]): SceneSpec => ({ soft: none, showResected: false, ghost: TRAPEZIUM, fractures: scaphoidNonunion("L", m) });
@@ -558,6 +566,90 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape and size of the wedge, and the tilt of the fragments and the lunate", "The position, length and diameter of the screw are chosen to fit this model", "Temporary wires holding the lunate and the donor site are not drawn"],
+    },
+  },
+  {
+    id: "ulnar-impaction-syndrome",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "尺骨突き上げ症候群 (左)",
+    name_en: "Ulnar impaction syndrome (left)",
+    summary: "尺骨が橈骨より長く、尺骨頭が三角線維軟骨 (TFCC) をはさんで月状骨に突き当たる。軟骨と TFCC がすり減り、手首の小指側が痛む。手の甲の側から見た図で、赤は傷んだ所。",
+    points: [
+      "手のひらを下に向けて強く握ると、尺骨が相対的に長くなって当たりやすい。手首を小指側へ曲げても痛む",
+      "TFCC がすり減って穴があき、月状骨・三角骨・尺骨頭の軟骨が傷み、進むと月状三角骨靱帯も切れて関節症になる",
+      "生まれつき尺骨が長い人のほか、橈骨遠位端骨折が短くついたあとにも起こる",
+      "尺骨が長くなくても起こることがある",
+      "まず、手首を休ませるなどの手術以外の治療をする",
+    ],
+    groups: GROUPS,
+    focus: ["radial_styloid_L", "ulnar_styloid_L", "lunate_axis_dist_L", "scaphoid_screw_entry_L"],
+    view: "posterior",
+    measures: m("UV-L"),
+    before: { soft: none },
+    after: impaction,
+    beforeLabel: "正常",
+    afterLabel: "尺骨突き上げ症候群",
+    assumptions: ["尺骨の長さ (橈骨より 3 mm 長い)。尺骨全体を遠位へ寄せて描いている", "傷んだ面の位置と広さ", "TFCC と軟骨は描いていない (尺骨頭と月状骨の間にある)"],
+    en: {
+      name: "Ulnar impaction syndrome (left)",
+      summary: "The ulna is longer than the radius, and its head presses on the lunate through the triangular fibrocartilage (TFCC). The cartilage and TFCC wear, and the little-finger side of the wrist hurts. Seen from the back of the hand; red marks the damaged areas.",
+      points: [
+        "Gripping hard with the palm down makes the ulna relatively longer and brings on the contact. Bending the wrist toward the little finger also hurts",
+        "The TFCC wears through, the cartilage of the lunate, triquetrum and ulnar head is damaged, and later the lunotriquetral ligament fails and arthritis follows",
+        "Some people are born with a long ulna; it also follows a distal radius fracture that healed short",
+        "It can occur even when the ulna is not long",
+        "Treatment starts without surgery, such as resting the wrist",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Ulnar impaction syndrome",
+      assumptions: ["The length of the ulna (3 mm longer than the radius), drawn by moving the whole ulna distally", "The position and size of the damaged areas", "The TFCC and cartilage, which lie between the ulnar head and the lunate, are not drawn"],
+    },
+  },
+  {
+    id: "ulnar-shortening-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "尺骨短縮骨切り術 (左)",
+    name_en: "Ulnar shortening osteotomy (left)",
+    summary: "尺骨から厚さ 3 mm の骨を抜いて短くし、尺骨頭を月状骨から離す。骨切り部はプレートで圧迫して留める。",
+    points: [
+      "短くする量は、手術前の尺骨の長さの差に合わせて決める。66 手首を調べた研究では中央値 4 mm だった",
+      "尺骨頭の先を薄く削る方法 (ウェハー法) もある。痛みと機能の改善は同じくらいで、短縮骨切りのほうが合併症が多いとされる",
+      "最も多い合併症はプレートの違和感。平均 6 年の追跡では 64% がプレートを抜き、12% で骨がつかなかった",
+      "すり減って不安定になった TFCC は、関節鏡で切り取ることがある",
+      "遠位橈尺関節の噛み合わせが変わるため、長い目では関節症に注意する",
+    ],
+    groups: GROUPS,
+    focus: IMPACTION_FOCUS,
+    view: "anterior",
+    measures: m("UV-L"),
+    before: impaction,
+    after: { ...impaction, fractures: [longUlna("L", { cut: USO_CUT, closed: true })], ghost: ["ulna_L"], implants: [...impaction.implants!, { kind: "forearmPlate", side: "L", bone: "ulna", for: "shortening" }] },
+    steps: (before) => [
+      { ...before, showResected: true, fractures: [longUlna("L", { cut: USO_CUT })] },
+      { ...before, fractures: [longUlna("L", { cut: USO_CUT, closed: true })] },
+    ],
+    stepLabels: ["尺骨を平行に 2 回切り、3 mm の骨を抜く", "遠位の尺骨を近位へ寄せて、骨切り部を閉じる", "掌側にプレートを当て、圧迫して留める"],
+    beforeLabel: "手術前",
+    afterLabel: "短縮後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの高さ (手関節から約 6 cm) と厚さ 3 mm", "プレートの位置・長さとスクリューの本数・太さは、このモデルの骨に合わせた値", "切り口は横にまっすぐ描いている (斜めに切る方法も多い)", "TFCC は描いていない"],
+    en: {
+      name: "Ulnar shortening osteotomy (left)",
+      summary: "A 3 mm slice is removed from the ulna to shorten it and move its head away from the lunate. A plate compresses and holds the cut.",
+      points: [
+        "The amount is chosen from the ulnar variance before surgery. In a study of 66 wrists the median was 4 mm",
+        "A thin slice of the end of the ulnar head can be removed instead (wafer procedure). Pain and function improve about equally, and shortening is reported to have more complications",
+        "The most common complication is discomfort from the plate. At a mean of six years, 64% had the plate removed and 12% had a nonunion",
+        "A worn, unstable TFCC flap may be trimmed by arthroscopy",
+        "The fit of the distal radioulnar joint changes, so watch for arthritis there over the long term",
+      ],
+      steps: ["Make two parallel cuts and remove a 3 mm slice of the ulna", "Move the distal ulna proximally to close the cut", "Fix it under compression with a plate on the palm side"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After shortening",
+      assumptions: [STEP_ASSUMPTION_EN, "The level (about 6 cm from the wrist) and thickness (3 mm) of the cut", "The position and length of the plate and the number and size of the screws are chosen to fit this model", "The cut is drawn straight across (an oblique cut is also common)", "The TFCC is not drawn"],
     },
   },
   {

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ulnar-impaction-syndrome` and `ulnar-shortening-osteotomy`: a long ulna pressing on the lunate, then a 3 mm slice removed and plated (`longUlna`).
 - `scaphoid-nonunion` and `scaphoid-nonunion-grafting`: humpback collapse into a volar defect with a dorsally tilted lunate, then a wedge graft and screw (`scaphoidNonunion`).
 - `shoulder-osteoarthritis` and `anatomic-shoulder-arthroplasty`: joint space loss with an inferior humeral spur, then a stemmed head and a pegged polyethylene glenoid (`shoulderOsteoarthritis`, `anatomicHead`, `glenoidLiner`).
 - `bennett-fracture` and `bennett-pinning`: the volar-ulnar fragment stays with the trapezium while the thumb metacarpal subluxes, then two wires (`bennettFracture`, `bennettWire`).
