@@ -698,6 +698,9 @@
 | 中心性脊髄損傷の起こり方 | 過伸展で、前の骨棘と後ろのたわんだ黄色靱帯にはさまれる | 一致 (全文) | [PMC4431046](https://pmc.ncbi.nlm.nih.gov/articles/PMC4431046) |
 | 24 時間以内の除圧 | 腕の運動の回復がよい (186 人の比較) | 検索の要約で確認 | [PMC9520438](https://pmc.ncbi.nlm.nih.gov/articles/PMC9520438) |
 | 高齢者の早い手術 | 神経の回復に差がなかった (日本の多施設研究) | 一致 (全文) | [PMC11571412](https://pmc.ncbi.nlm.nih.gov/articles/PMC11571412) |
+| 大腿骨頭の軟骨下脆弱性骨折の起こる人と MRI | 高齢の女性・骨粗鬆症。関節面に凸の、とぎれた低信号の線 | 一致 (全文) | [PMC9715932](https://pmc.ncbi.nlm.nih.gov/articles/PMC9715932) |
+| 体重をかけない期間 | 6〜8 週で治るものが多い | 一致 (全文) | [PMC7195931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7195931) |
+| はじめからつぶれていた割合と、人工股関節になった割合 | 31 関節中 13 関節と 15 関節 | 一致 (全文) | [PMC3991806](https://pmc.ncbi.nlm.nih.gov/articles/PMC3991806) |
 
 ## 作者が確認した推定値
 

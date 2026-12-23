@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `femoral-head-insufficiency-fracture`, with `insufficiencyFracture`.
 - `central-cord-injury`, with the mass site `intramedullary` and the tissue `contusion`.
 - `retro-odontoid-pseudotumor` and `retro-odontoid-pseudotumor-fusion`, with the mass site `dens`, the tissue `pannus`, and C1 laminectomy that removes the posterior arch.
 - `basilar-invagination` and `occipitocervical-fusion`, with the occipital bone (`soft.structures: ["occiput"]`), the measure `McRae`, the overlay `mcrae`, the implant `occipitalPlate` and `cranialShift` in `JointPose`.

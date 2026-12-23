@@ -1,4 +1,4 @@
-import { coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { insufficiencyFracture, coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -637,6 +637,49 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Collapse",
       assumptions: ["The extent and shape of the necrosis (a wedge in the upper, front and outer part) and the depth of collapse (4 mm)", "The real border is gradual, with a band of sclerotic bone", "Cartilage is not drawn (its thickness is kept until collapse)"],
+    },
+  },
+  {
+    id: "femoral-head-insufficiency-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨頭の軟骨下脆弱性骨折 (左)",
+    name_en: "Subchondral insufficiency fracture of the femoral head (left)",
+    summary: "骨頭の中心を通る前額断。骨の弱った人で、ふだんの生活の力だけで、軟骨のすぐ下の骨が折れる (赤)。線は関節面に沿って走る。休ませて治ることもあるが、つぶれて股関節が急に壊れることもある。",
+    points: [
+      "骨粗鬆症のある高齢の女性に多い。はっきりしたけがなしに、股関節が急に痛み出す。ステロイドの使用や臓器移植のあとにも起こる",
+      "はじめの X 線は正常なことが多い。MRI で、軟骨の下のとぎれとぎれの低信号の線と、広い骨髄のむくみを見る",
+      "骨頭壊死と間違えやすい。脆弱性骨折の線は関節面に沿って上へ凸、壊死の境は下へくぼむ形 (凹) が典型。ただし例外もあるので、造影で線より上の骨に血が通っているかを見ることもある",
+      "多くは体重をかけない期間 (6〜8 週) をおくと治る。骨粗鬆症の治療も一緒に始める",
+      "高齢者 31 関節の報告では、はじめから 13 関節で骨頭がつぶれていて、15 関節が人工股関節になった",
+    ],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, showResected: false, fractures: [insufficiencyFracture("L", { collapse: 3 })] },
+    steps: () => [{ soft: none, showResected: false, fractures: [insufficiencyFracture("L")] }],
+    stepLabels: ["軟骨のすぐ下の骨が折れる。形はまだ保たれている", "治らずに進むと、線より上の薄い骨がつぶれる"],
+    beforeLabel: "正常",
+    afterLabel: "つぶれた骨頭",
+    assumptions: ["折れた線の場所・深さ (関節面の 6〜7 mm 下)・長さ・太さ", "関節面がへこむ量 (3 mm) と形", "骨髄のむくみと軟骨は描いていない"],
+    en: {
+      name: "Subchondral insufficiency fracture of the femoral head (left)",
+      summary: "Coronal section through the centre of the head. In weakened bone, everyday loads alone break the bone just under the cartilage (red). The line runs along the joint surface. It may heal with rest, but the head may also collapse and the hip can be destroyed quickly.",
+      points: [
+        "Typical in older women with osteoporosis: sudden hip pain without a clear injury. It also follows steroid use and organ transplantation",
+        "The first radiographs are often normal. MRI shows a broken low-signal line under the cartilage and widespread marrow oedema",
+        "It is easily mistaken for osteonecrosis. The fracture line follows the joint surface and is convex toward it, while the border of necrosis is typically concave. There are exceptions, so contrast MRI may be used to see whether the bone above the line is still alive",
+        "Most heal after a period without weight-bearing (6–8 weeks). Osteoporosis is treated at the same time",
+        "In a series of 31 hips in older patients, 13 heads had already collapsed at the start and 15 hips went on to replacement",
+      ],
+      steps: ["The bone just under the cartilage breaks while the shape is still kept", "If it does not heal, the thin layer above the line collapses"],
+      beforeLabel: "Normal",
+      afterLabel: "Collapsed head",
+      assumptions: ["The site, depth (6–7 mm below the joint surface), length and thickness of the fracture line", "The depth (3 mm) and shape of the collapse", "Marrow oedema and cartilage are not drawn"],
     },
   },
   {
