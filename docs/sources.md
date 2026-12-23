@@ -429,6 +429,11 @@
 | 尺骨短縮の量 | 66 手首で中央値 4 mm (四分位 3〜4) | 一致 (全文) | [PMC9134835](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134835) |
 | 尺骨短縮骨切りの再手術と偽関節 | 平均 6 年でプレート抜去 42/66 (64%)、偽関節 8/66 (12%) | 一致 (全文) | [PMC9134835](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134835) |
 | ウェハー法と尺骨短縮骨切りの比較 | 痛みと機能は同等、合併症は短縮骨切りに多い | 一致 (全文) | [PMC10545262](https://pmc.ncbi.nlm.nih.gov/articles/PMC10545262) |
+| 石灰性腱炎の場所 | 棘上筋腱のみ 63%、付着部から 1.5〜2 cm | 一致 (全文) | [PMC7726362](https://pmc.ncbi.nlm.nih.gov/articles/PMC7726362) |
+| 石灰性腱炎の年齢・性・両側例 | 50 歳前後、女性が約 2 倍、両側 10% | 一致 (全文) | [PMC7726362](https://pmc.ncbi.nlm.nih.gov/articles/PMC7726362) |
+| 石灰性腱炎の無症状例 | 2.7〜20%。偶然見つかった例の 35〜45% が発症 | 一致 (全文) | [PMC7726362](https://pmc.ncbi.nlm.nih.gov/articles/PMC7726362) |
+| 石灰性腱炎の痛む時期と経過 | 吸収期に激しく痛み、自然に治ることが多い | 一致 (全文) | [PMC13355310](https://pmc.ncbi.nlm.nih.gov/articles/PMC13355310)、[PMC11841982](https://pmc.ncbi.nlm.nih.gov/articles/PMC11841982) |
+| 石灰の吸引洗浄の成績 | 70% で満足。偽の処置と長期の差なし (Moosmayer ら) | 一致 (総説の全文) | [PMC7726362](https://pmc.ncbi.nlm.nih.gov/articles/PMC7726362)、[PMC13355310](https://pmc.ncbi.nlm.nih.gov/articles/PMC13355310) |
 
 ## 作者が確認した推定値
 

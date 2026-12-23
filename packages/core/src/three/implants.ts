@@ -678,6 +678,7 @@ export class Implants {
       case "glenoidBaseplate":
       case "glenosphere":
       case "anatomicHead":
+      case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
       case "humeralPlate":
@@ -838,6 +839,8 @@ export class Implants {
         return this.addBaseplate(ctx, spec.side);
       case "glenosphere":
         return this.addGlenosphere(ctx, spec.side);
+      case "calcificNeedle":
+        return this.addCalcificNeedle(ctx, spec.side);
       case "anatomicHead":
         return this.addAnatomicHead(ctx, spec.side);
       case "glenoidLiner":
@@ -1086,7 +1089,7 @@ export class Implants {
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
-        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
+        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0);
       case "infraspinatus":
         return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
       case "lowerTrapezius":
@@ -2975,7 +2978,7 @@ export class Implants {
   }
 
   /** 棘上筋・肩甲下筋。5 点目までが筋腹、その先が腱。torn: 断裂で引き込まれた腱の端の点の番号 (端は薄い。形は推定) */
-  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null): void {
+  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null, calcium = 0): void {
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
     const ids = Array.from({ length: 10 }, (_, i) => `${name}${i + 1}_${side}`);
     if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
@@ -2984,13 +2987,59 @@ export class Implants {
       return { p: v3(ctx.local(id)), w: meta.w, h: meta.h };
     });
     if (torn) path = path.slice(0, torn);
+    const deposit = calcium ? this.calcificSite(ctx, side) : null;
+    if (deposit) {
+      // 石灰のある所で腱をふくらませる
+      const mid = { p: deposit.p.clone().addScaledVector(deposit.up, 1.6 * calcium), w: 8, h: 2.1 + 1.6 * calcium };
+      path = [...path.slice(0, 8), mid, ...path.slice(8)];
+    }
     const across = v3(name === "supraspinatus" ? axes.ant : axes.up);
     const g = new THREE.Group();
     g.name = `${name}-${side}`;
     const part = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => g.add(new THREE.Mesh(bellyTube(q, across, end, grow), material));
     part(path.slice(0, 6), this.materials.muscle, [12, 14]);
-    part(path.slice(3), this.materials.tendon, [14, torn ? 5 : 3], 0.97);
+    part(path.slice(3), deposit ? Object.assign(this.materials.tendon.clone(), { transparent: true, opacity: 0.5, depthWrite: false }) : this.materials.tendon, [14, torn ? 5 : 3], 0.97);
+    if (deposit) {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 5), this.materials.cement);
+      const at = m.geometry.getAttribute("position");
+      // なめらかなこぶを重ねて、白墨のような不整な塊にする (形と大きさは推定)
+      for (let i = 0; i < at.count; i++) {
+        const [x, y, z] = [at.getX(i), at.getY(i), at.getZ(i)];
+        const r = 1 + 0.09 * Math.sin(4 * x + 1) * Math.cos(5 * z) + 0.06 * Math.sin(7 * y + 3 * x);
+        at.setXYZ(i, x * r * 5.5 * calcium, y * r * 2.9 * Math.sqrt(calcium), z * r * 4.5 * calcium);
+      }
+      m.geometry.computeVertexNormals();
+      m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(deposit.along, deposit.up, new THREE.Vector3().crossVectors(deposit.along, deposit.up)));
+      m.position.copy(deposit.p).addScaledVector(deposit.up, 1.6 * calcium);
+      m.name = `calcific-deposit-${side}`;
+      g.add(m);
+    }
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
+  }
+
+  /** 棘上筋腱の石灰の場所: 付着部から約 1.5 cm 手前 */
+  private calcificSite(ctx: SceneContext, side: Side): { p: THREE.Vector3; along: THREE.Vector3; up: THREE.Vector3 } | null {
+    const [axes, a, b] = [limbAxes(ctx.atlas, `glenoid_${side}`), ...["8", "9"].map((i) => ctx.atlas.landmarks.has(`supraspinatus${i}_${side}`) ? v3(ctx.local(`supraspinatus${i}_${side}`)) : null)] as const;
+    if (!axes || !a || !b) return null;
+    const along = b.clone().sub(a).normalize();
+    const up = v3(axes.ant).cross(along).normalize();
+    if (up.y < 0) up.negate();
+    return { p: a.clone().lerp(b, 0.5), along, up };
+  }
+
+  /** 石灰に刺した針。肩峰の前外側の下から入る (向きは推定) */
+  private addCalcificNeedle(ctx: SceneContext, side: Side): void {
+    const site = this.calcificSite(ctx, side);
+    if (!site) return;
+    const tip = site.p.clone().addScaledVector(site.up, 1);
+    const out = new THREE.Vector3(side === "L" ? 0.72 : -0.72, 0.22, 0.66).normalize();
+    const hub = tip.clone().addScaledVector(out, 34);
+    const g = new THREE.Group();
+    g.name = `calcific-needle-${side}`;
+    g.userData.axis = out;
+    g.add(cylinderBetween(tip, hub, 0.7, this.materials.ti));
+    g.add(cylinderBetween(hub, hub.clone().addScaledVector(out, 9), 2.2, this.materials.polyethylene, 3));
+    this.attach(ctx, `scapula_${side}`, tip.toArray(), g);
   }
 
   private sheetPath(ctx: SceneContext, key: string, side: Side, n = 9): SheetPoint[] {
