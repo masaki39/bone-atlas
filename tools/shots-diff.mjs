@@ -1,7 +1,7 @@
 // main と PR で全シナリオを描き比べ、見た目が変わったものだけを画像にする (.github/workflows/shots.yml が使う)。
 //   node tools/shots-diff.mjs BASE_DIST HEAD_DIST OUT
 // OUT に <id>.png (上が main、下が PR。左が前、右が後) と summary.json ({ changed, added, removed, shown }) を書く。
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
 import { join } from "node:path";
 import { chromium, openPage } from "./shot-page.mjs";
@@ -15,6 +15,14 @@ const SHARE = 0.0005;
 const WORKERS = Math.max(2, Math.min(4, cpus().length));
 mkdirSync(out, { recursive: true });
 
+/** 描くのに使うファイルが main とまったく同じなら (サイトや文書だけの変更)、絵も同じなので描かない */
+if (["data.js", "bone-atlas.standalone.js"].every((f) => readFileSync(join(base, f)).equals(readFileSync(join(head, f))))) {
+  const summary = { changed: [], added: [], removed: [], shown: [], errors: [] };
+  writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 2));
+  console.log("same build, nothing to draw");
+  process.exit(0);
+}
+
 const browser = await chromium.launch();
 const errors = [];
 const pairs = await Promise.all(Array.from({ length: WORKERS }, async () => ({ base: await openPage(browser, base, { size: SIZE }), head: await openPage(browser, head, { size: SIZE, errors }) })));
@@ -24,7 +32,8 @@ const shoot = async (page, id) => {
   const img = [];
   for (const phase of ["before", "after"]) {
     await page.evaluate(([id, p]) => window.shot(id, p), [id, phase]);
-    img.push((await page.screenshot()).toString("base64"));
+    // CPU で描くので、混み合うと既定の 30 秒を超えることがある
+    img.push((await page.screenshot({ timeout: 120_000 })).toString("base64"));
   }
   return img;
 };
