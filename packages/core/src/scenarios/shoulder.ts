@@ -1,4 +1,4 @@
-import { acromioclavicularDislocation, clavicleShaftFracture, floatingShoulder, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { acromioclavicularDislocation, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -26,6 +26,10 @@ const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shor
 const FLOATING_FOCUS = ["clavicle_plate2_L", "scapular_plate1_L", "acromion_inferior_L", "humeral_plate5_L"];
 const NECK = { medial: 9, down: 5, tilt: 22 };
 const floating: SceneSpec = { fractures: floatingShoulder("L", { clavicle: { shortening: 15, drop: 12, forward: 4, elevation: 6 }, ...NECK }), soft: none };
+
+/** 関節窩の骨折 (左、Ideberg II 型)。うしろから見る */
+const GLENOID_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "greater_tuberosity_L", "cc_coracoid_top_L"];
+const glenoidBroken: SceneSpec = { soft: none, ghost: ["humerus_L"], fractures: glenoidFracture("L", { down: 7, medial: 2, tilt: 8 }) };
 
 /** 関節窩の面に沿って見る (肩甲骨は体の正面より前外側を向く) */
 const JOINT: SceneSpec = { soft: none, heading: -28 };
@@ -288,6 +292,87 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "glenoid-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "関節窩の骨折 (左、Ideberg II 型)",
+    name_en: "Glenoid fracture (left, Ideberg type II)",
+    summary: "肩甲骨の関節窩の下半分が、外側縁の三角の骨といっしょに割れて下へずれる。上腕骨頭も骨片を追って下がり、関節面に段差ができる。上腕骨を透かして、うしろから見た図。",
+    points: [
+      "関節窩の骨折は、肩甲骨骨折の 10〜15%。交通事故や転落などの強い力で起こることが多い",
+      "Ideberg 分類は骨折線の抜ける向きで分ける。I 型は前か後ろの縁、II 型は下 (外側縁)、III 型は上 (烏口突起の側)、IV 型は内側縁、V 型はその組み合わせ",
+      "前の縁が割れる I a 型がいちばん多く、肩の前方脱臼に伴うことが多い",
+      "段差・すき間・骨片の大きさと、骨頭が中心に収まっているかを CT で調べる",
+      "段差が残ると変形性関節症に、骨片が大きいと肩の不安定につながる",
+    ],
+    groups: GROUPS,
+    focus: GLENOID_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none, ghost: ["humerus_L"] },
+    after: glenoidBroken,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と向き (平面で近似)", "骨片のずれ (下へ 7 mm、内側へ 2 mm、傾き 8°) と、上腕骨頭が付いて動く量"],
+    en: {
+      name: "Glenoid fracture (left, Ideberg type II)",
+      summary: "The lower half of the glenoid breaks off with a triangle of the lateral border and moves down. The humeral head follows the fragment, leaving a step in the joint surface. Seen from behind with the humerus made transparent.",
+      points: [
+        "Glenoid fractures make up 10–15% of scapular fractures and usually follow high-energy trauma such as road accidents and falls from a height",
+        "The Ideberg classification follows the direction in which the fracture exits: type I the anterior or posterior rim, type II inferiorly (lateral border), type III superiorly (towards the coracoid), type IV the medial border, and type V combinations",
+        "Type Ia, a fracture of the anterior rim, is the most common and often accompanies anterior shoulder dislocation",
+        "CT shows the step, the gap, the size of the fragment and whether the humeral head is centred",
+        "A remaining step can lead to osteoarthritis, and a large fragment to instability",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fractured",
+      assumptions: ["The position and direction of the fracture lines, approximated by planes", "The displacement of the fragment (7 mm down, 2 mm medially, 8° of tilt) and how far the humeral head follows it"],
+    },
+  },
+  {
+    id: "glenoid-fracture-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "関節窩の骨折の固定 (左、うしろからのプレート)",
+    name_en: "Fixation of a glenoid fracture (left, posterior plate)",
+    summary: "うしろから入って関節面の段差を戻し、骨片をスクリューで引き寄せて、肩甲骨の外側縁のうしろにプレートを当てる。",
+    points: [
+      "手術の目安は、段差や離れが 3〜5 mm を超える、骨片が大きく骨頭が不安定、骨頭が中心に収まらない、など。報告によって幅がある",
+      "棘下筋と小円筋のあいだから入る。わきの下 (腋窩) から入る方法もある",
+      "肩甲骨は薄いので、スクリューは骨の厚い所 (外側縁・頸部) に入れる",
+      "肩甲上神経と腋窩神経を傷つけないようにする",
+      "前の縁の骨折 (I a 型) は前から、または関節鏡で、スクリューやアンカーで留める",
+    ],
+    groups: GROUPS,
+    focus: GLENOID_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: glenoidBroken,
+    after: { soft: none, ghost: ["humerus_L", "scapula_L"], fractures: glenoidFracture("L"), implants: [{ kind: "glenoidLagScrew", side: "L" }, { kind: "glenoidPlate", side: "L" }] },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["関節面の段差を戻し、骨片をスクリューで引き寄せる", "外側縁のうしろにプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と、骨片のずれ", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Fixation of a glenoid fracture (left, posterior plate)",
+      summary: "Through a posterior approach the joint surface is realigned, the fragment is drawn in with a screw, and a plate is placed on the back of the lateral border of the scapula.",
+      points: [
+        "Common reasons for surgery are a step or displacement of more than 3–5 mm, a large fragment with instability, or a humeral head that is not centred. Reported thresholds vary",
+        "The approach passes between infraspinatus and teres minor. An axillary approach has also been described",
+        "The scapula is thin, so screws are placed where the bone is thick, in the lateral border and neck",
+        "The suprascapular and axillary nerves must be protected",
+        "Anterior rim fractures (type Ia) are fixed from the front or arthroscopically with screws or anchors",
+      ],
+      steps: ["Realign the joint surface and draw the fragment in with a screw", "Place a plate on the back of the lateral border"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement of the fragment", "The shape of the plate and the number, position and diameter of the screws were chosen to fit this model"],
     },
   },
   {

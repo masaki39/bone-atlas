@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `glenoid-fracture` and `glenoid-fracture-fixation`: Ideberg type II glenoid fracture (`glenoidFracture()`) with a lag screw and posterior plate (`glenoidLagScrew`, `glenoidPlate`).
 - `accessory-navicular` and `kidner-procedure`: type II accessory navicular (`accessoryNavicular`), its tendon insertion (`tibialisPosterior` with `accessory`) and reattachment with an anchor (`accessoryNavicularAnchor`).
 - `navicular-stress-fracture` and `navicular-stress-fixation`: stress fracture of the navicular at three depths (`navicularStressFracture()`) and two screws (`navicularScrew`, landmarks `navicular_screw1`–`2`).
 - `total-wrist-arthrodesis`: dorsal plate from the radius to the third metacarpal (`wristFusionPlate`, landmarks `wrist_fusion_plate1`–`11`) and bone graft (`wristFusionGraft`).

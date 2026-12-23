@@ -1862,6 +1862,19 @@ export function floatingShoulder(side: Side, m: { clavicle?: Parameters<typeof c
   ];
 }
 
+/** 関節窩の下 1/2 と、つながる外側縁の三角の骨片 (Ideberg II 型)。上の面は関節窩の中央から内下へ、内側の面は外側縁へ抜ける (位置と向きは推定) */
+const GLENOID_INFERIOR: CutPlane[] = [{ n: [0.482, -0.876, 0], k: 0.9 }, { n: [0.96, -0.275, 0], k: -21.5 }];
+
+/** 関節窩の骨折 (Ideberg II 型)。down・medial: 骨片が下・内側へずれる量 (mm)、tilt: 下を向く角度 (度)。上腕骨頭は骨片を追って下へずれる */
+export function glenoidFracture(side: Side, m: { down?: number; medial?: number; tilt?: number } = {}): FractureSpec[] {
+  const { down = 0, medial = 0, tilt = 0 } = m;
+  const frame = `glenoid_${side}`;
+  return [
+    { bone: `scapula_${side}`, frame, fragments: [{ planes: GLENOID_INFERIOR, pivot: [-14, -14, 0], rotate: [0, 0, -tilt], shift: [-medial, -down, 0] }, { planes: [] }] },
+    { bone: `humerus_${side}`, frame, fragments: [{ planes: [], shift: [-medial * 0.6, -down * 0.8, 0] }] },
+  ];
+}
+
 /** 肩鎖関節脱臼。鎖骨は残り、肩甲骨と腕が下がる。drop: 下がる量、medial: 内側へ寄る量 (mm)、elevation: 鎖骨が胸鎖関節を中心に上がる角度 (度) */
 export function acromioclavicularDislocation(side: Side, m: { drop?: number; medial?: number; elevation?: number } = {}): FractureSpec[] {
   const frame = `clavicle_${side}`;
