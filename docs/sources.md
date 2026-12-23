@@ -419,6 +419,11 @@
 | 解剖学的人工肩関節で最も多い合併症 | 関節窩の部品の緩み | 一致 (全文) | [PMC5676003](https://pmc.ncbi.nlm.nih.gov/articles/PMC5676003)、[PMC13268757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13268757) |
 | 解剖学的人工肩関節の生存率 | 登録の統合で 13 年 91.50%、15 年 90.82% | 一致 (全文) | [PMC13388502](https://pmc.ncbi.nlm.nih.gov/articles/PMC13388502) |
 | 肩甲下筋の機能不全 | 痛み・不安定さ・自動内旋の低下 | 一致 (全文) | [PMC5676003](https://pmc.ncbi.nlm.nih.gov/articles/PMC5676003) |
+| 舟状骨骨折の偽関節率 | 10〜15% | 一致 (全文) | [PMC3976175](https://pmc.ncbi.nlm.nih.gov/articles/PMC3976175)、[PMC10449721](https://pmc.ncbi.nlm.nih.gov/articles/PMC10449721) |
+| DISI の目安 | 橈骨月状骨角 15° 以上 (正常 10° 以下) | 一致 (全文) | [PMC5770926](https://pmc.ncbi.nlm.nih.gov/articles/PMC5770926) |
+| 舟状骨偽関節の自然経過 | 症状の軽い例でも関節の変性が進む | 一致 (全文) | [PMC5770926](https://pmc.ncbi.nlm.nih.gov/articles/PMC5770926)、[PMC3976175](https://pmc.ncbi.nlm.nih.gov/articles/PMC3976175) |
+| 血管を付けない骨移植の癒合率 (舟状骨偽関節) | 60〜95% | 一致 (全文) | [PMC7708029](https://pmc.ncbi.nlm.nih.gov/articles/PMC7708029) |
+| 舟状骨偽関節の術後の固定期間 | 6〜12 週 | 一致 (全文) | [PMC7708029](https://pmc.ncbi.nlm.nih.gov/articles/PMC7708029)、[PMC10449721](https://pmc.ncbi.nlm.nih.gov/articles/PMC10449721)、[PMC13476606](https://pmc.ncbi.nlm.nih.gov/articles/PMC13476606) |
 
 ## 作者が確認した推定値
 

@@ -1245,6 +1245,41 @@ export function scaphoidWaistFracture(side: Side, m: { flexion?: number; gap?: n
   };
 }
 
+/** 偽関節で骨が吸収された所のくさび: 腰部の背側を頂点に、掌側が開く。apex: 頂点、axis: 頂点を通る回転の軸、angle: 開く角度 (度)。推定 */
+const NONUNION = { apex: [-3.6, -52.3, 2.3] as Local, axis: [-0.29, -0.95, 0] as Local, angle: 24 };
+const NONUNION_CUTS: [CutPlane, CutPlane] = (() => {
+  const n = normalize(SCAPHOID_WAIST.n);
+  const volar = normalize([-0.349, 0.106, 0.924]);
+  const half = (NONUNION.angle * Math.PI) / 360;
+  const plane = (k: 1 | -1): CutPlane => {
+    const m = normalize(sub(scale(n, k * Math.cos(half)), scale(volar, Math.sin(half))));
+    return { n: m, k: dot(m, NONUNION.apex) + 0.4 };
+  };
+  return [plane(1), plane(-1)];
+})();
+
+/**
+ * 舟状骨腰部の偽関節。掌側の骨が吸収され、遠位の骨片が掌側へ倒れてそのすき間を埋める (humpback 変形)。近位の骨片は月状骨といっしょに背側を向く。
+ * collapse: つぶれの度合い (0 なら整復)、wedge: くさびの部分 (void: 空、graft: 移植骨)
+ */
+export function scaphoidNonunion(side: Side, m: { collapse?: number; wedge?: "void" | "graft" } = {}): FractureSpec[] {
+  const { collapse = 0, wedge = "void" } = m;
+  const extend: Turn = { pivot: [-20, -53, 8], rotate: [14 * collapse, 0, 0], shift: [-0.45 * collapse, 0, 0.75 * collapse] };
+  const flex: Turn = { pivot: NONUNION.apex, rotate: NONUNION.axis.map((v) => v * (NONUNION.angle - 3) * collapse) as Local, shift: [1.1 * collapse, 0, 1.1 * collapse] };
+  const proximal = composeTurns([extend]);
+  return [
+    {
+      bone: `scaphoid_${side}`,
+      fragments: [
+        { planes: [NONUNION_CUTS[0]], ...composeTurns([flex, extend]) },
+        { planes: [NONUNION_CUTS[1]], ...proximal },
+        { planes: [], ...proximal, ...(wedge === "graft" ? { material: "graft" } : { removed: true }) },
+      ],
+    },
+    { bone: `lunate_${side}`, fragments: [{ planes: [], ...proximal }] },
+  ];
+}
+
 /**
  * 舟状月状骨解離。舟状骨は近位極を支点に掌側へ倒れ (flexion)、月状骨は遠位の面が背側を向く (extension。どちらも度)。gap: 舟状骨が橈側へ離れる量 (mm)。
  * 舟状骨は、橈骨と有頭骨に当たりにくいように少し背側へも動かす (推定)。
