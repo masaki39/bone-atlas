@@ -129,6 +129,11 @@ const GALEAZZI: SceneSpec = { soft: none, heading: -70 };
 const GALEAZZI_FOCUS = ["galeazzi_plate1_L", "ulnar_styloid_L", "radial_styloid_L", "metacarpal3_head_L"];
 const galeazzi: SceneSpec = { ...GALEAZZI, fractures: galeazziFracture("L") };
 
+/** 背側第1区画 (左)。手首の橈側から見る */
+const QUERVAIN = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 30, jointLigaments: [{ kind: "firstCompartment", side: "L", ...state }] });
+const QUERVAIN_FOCUS = ["epb3_L", "epb8_L", "radial_styloid_L", "first_compartment1_3_L"];
+const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
+
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
     id: "forearm-shaft-fracture",
@@ -1804,6 +1809,86 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before",
       afterLabel: "After",
       assumptions: [STEP_ASSUMPTION_EN, "The extent of the excision and the length of fascia left on the wrist side", "The angles before surgery and the 8° left at the PIP joint afterwards", "Skin, flexor tendons, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "de-quervain",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "ドケルバン病 (左)",
+    name_en: "De Quervain tenosynovitis (left)",
+    summary: "母指へ向かう 2 本の腱が、手首の橈側のトンネル (背側第1区画) で締めつけられる。トンネルの屋根の支帯が厚くなり、腱がふくらむ。左の手首を親指の側から見た図。",
+    points: [
+      "通るのは長母指外転筋腱 (APL) と短母指伸筋腱 (EPB)。橈骨茎状突起の上で、伸筋支帯の下のトンネルをくぐる",
+      "支帯と腱鞘が厚くなって腱が滑りにくくなり、母指を動かすと橈骨茎状突起のあたりが痛む。炎症より、使いすぎによる変性が主と考えられている",
+      "女性の 1.3%、男性の 0.5% にあるとされ、40〜50 代に多い。妊娠や、くり返す手作業も関わる",
+      "母指を曲げたまま手首を小指側へ倒すと、強く痛む (Finkelstein テスト、Eichhoff テスト)",
+      "はじめは、腱鞘へのステロイド注射と、母指まで固定する装具を 3〜4 週間。区画の中が隔壁で分かれている人では、片方にしか薬が届かず効きにくいことがある",
+    ],
+    groups: GROUPS,
+    focus: QUERVAIN_FOCUS,
+    hidden: QUERVAIN_HIDDEN,
+    view: "left",
+    measures: [],
+    before: QUERVAIN(),
+    after: QUERVAIN({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "ドケルバン病",
+    assumptions: ["支帯の厚さと範囲、腱がふくらむ場所と大きさ", "腱と橈骨神経浅枝の通り道と太さ", "長母指外転筋腱は 1 本で描いている (実際は何本かに分かれていることが多い)。区画の中の隔壁は描いていない"],
+    en: {
+      name: "De Quervain tenosynovitis (left)",
+      summary: "Two tendons to the thumb are squeezed in a tunnel on the radial side of the wrist (first extensor compartment). The roof of the tunnel thickens and the tendons swell. The left wrist is seen from the thumb side.",
+      points: [
+        "The tendons are the abductor pollicis longus (APL) and extensor pollicis brevis (EPB). They pass under the extensor retinaculum over the radial styloid",
+        "The retinaculum and tendon sheath thicken and the tendons no longer glide, so moving the thumb hurts around the radial styloid. Degeneration from overuse is thought to matter more than inflammation",
+        "It is estimated to affect 1.3% of women and 0.5% of men, most often in their forties and fifties. Pregnancy and repetitive manual work are risk factors",
+        "Bending the wrist towards the little finger with the thumb flexed causes sharp pain (Finkelstein and Eichhoff tests)",
+        "Treatment starts with a steroid injection into the sheath and a splint including the thumb for 3–4 weeks. When a septum divides the compartment the drug may reach only one tendon and work less well",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "De Quervain",
+      assumptions: ["The thickness and extent of the retinaculum, and where and how much the tendons swell", "The course and thickness of the tendons and of the superficial radial nerve", "The APL is drawn as a single tendon (it often has several slips). The septum inside the compartment is not drawn"],
+    },
+  },
+  {
+    id: "first-compartment-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "ドケルバン病の腱鞘切開 (左)",
+    name_en: "First extensor compartment release (left)",
+    summary: "厚くなった支帯を縦に切り開き、2 本の腱を締めつけから解放する。左の手首を親指の側から見た図。",
+    points: [
+      "注射と装具で良くならないときに行う。最大 95% で症状がなくなるとされる",
+      "支帯のすぐ上を橈骨神経浅枝 (細い黄色の線) が通る。傷つけると手の甲がしびれ、痛みが残るので、まず見つけてよける",
+      "隔壁で短母指伸筋腱が別の部屋に入っていることがある。手術を受けた人の 62% に隔壁があったという報告もあるので、2 本とも解放されたかを確かめる",
+      "支帯の背側寄りで切り、掌側の支帯を残すと、腱が掌側へ外れにくいとされる。ただし、はっきりした証拠はない",
+      "切る向きや内視鏡を使うかどうかで、効果に大きな差は示されていない",
+    ],
+    groups: GROUPS,
+    focus: QUERVAIN_FOCUS,
+    hidden: QUERVAIN_HIDDEN,
+    view: "left",
+    measures: [],
+    before: QUERVAIN({ swollen: true }),
+    after: QUERVAIN({ swollen: true, released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "切開後",
+    assumptions: ["支帯を切る位置と、開く幅", "支帯の厚さ、腱がふくらむ場所と大きさ", "腱と橈骨神経浅枝の通り道と太さ。神経をよける操作は描いていない"],
+    en: {
+      name: "First extensor compartment release (left)",
+      summary: "The thickened retinaculum is divided lengthwise to free the two tendons. The left wrist is seen from the thumb side.",
+      points: [
+        "Done when injection and splinting fail. Symptoms resolve in up to 95%",
+        "The superficial radial nerve (thin yellow line) runs just above the retinaculum. Injury causes numbness on the back of the hand and lasting pain, so it is found and protected first",
+        "The EPB may lie in its own tunnel behind a septum. A septum was found in 62% of patients having surgery, so both tendons must be seen to be free",
+        "Dividing the retinaculum towards its dorsal side leaves a volar flap that is thought to keep the tendons from slipping forwards, although firm evidence is lacking",
+        "No large difference in results has been shown between incision types or with endoscopic surgery",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Released",
+      assumptions: ["Where the retinaculum is divided and how wide it opens", "The thickness of the retinaculum, and where and how much the tendons swell", "The course and thickness of the tendons and of the superficial radial nerve. Retraction of the nerve is not drawn"],
     },
   },
 ];

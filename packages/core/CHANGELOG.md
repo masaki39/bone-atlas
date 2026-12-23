@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `de-quervain` and `first-compartment-release`: the thickened first extensor compartment and its release (`firstCompartment`).
 - `periprosthetic-knee-fracture`, `periprosthetic-knee-plating` and `distal-femoral-replacement`: a fracture above a stable knee replacement, locked plating, and replacement of the distal femur (`periprostheticKneeFracture`, `distalFemoralReplacement`).
 - `hallux-rigidus`, `hallux-cheilectomy` and `hallux-mtp-arthrodesis`: a dorsal spur that blocks the big toe, its removal, and fusion with a lag screw and dorsal plate (`halluxRigidus`, `mtp1LagScrew`, `mtp1Plate`). `bump` takes `fine` to refine a coarse mesh where it swells.
 - `peroneal-tendon-dislocation` and `peroneal-retinaculum-repair`: the peroneus longus tendon riding over the lateral malleolus under the stripped retinaculum, and its repair with anchors (`peronealTendons`, `retinaculumAnchors`, `retinaculumSutures`).
