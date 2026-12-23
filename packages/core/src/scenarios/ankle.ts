@@ -101,6 +101,10 @@ const flatfoot: SceneSpec = {
   jointLigaments: [{ kind: "tibialisPosterior", side: "R", swollen: true }, { kind: "flexorDigitorum", side: "R" }],
 };
 
+/** 足根管 (右)。土踏まずの側から見る */
+const TARSAL_TUNNEL_FOCUS = ["tibialis_posterior3_R", "calcaneal_tuberosity_R", "tibialis_posterior8_R", "flexor_digitorum_sole2_R"];
+const tarsalTunnel = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "tibialisPosterior", side: "R" }, { kind: "flexorDigitorum", side: "R" }, { kind: "tarsalTunnel", side: "R", ...state }] });
+
 /** シャルコー足 (右)。扁平足と同じく土踏まずの側から見る */
 const CHARCOT: SceneSpec = { soft: none, heading: -24 };
 const CHARCOT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal1_base_R"];
@@ -988,6 +992,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reattached",
       assumptions: ["The size, shape and position of the extra bone", "The number, diameter (3 mm) and direction of the anchor and the path of the sutures. The trimming of the navicular is not drawn"],
+    },
+  },
+  {
+    id: "tarsal-tunnel-syndrome",
+    category: "disease",
+    topic: "lesion",
+    region: "ankle",
+    name_ja: "足根管症候群 (右、ガングリオンによる)",
+    name_en: "Tarsal tunnel syndrome (right, caused by a ganglion)",
+    summary: "内果のうしろで、屈筋支帯 (薄い膜) に覆われたトンネルの中の脛骨神経 (黄。押されると橙) が障害される。図は、距踵関節から出たガングリオン (青) が神経を押し上げた例。",
+    points: [
+      "トンネルには後脛骨筋腱・長趾屈筋腱・長母趾屈筋腱と、後脛骨動脈・静脈、脛骨神経が通る",
+      "神経はトンネルの中で内側足底神経・外側足底神経・踵への枝に分かれる。足の裏や踵に、焼けるような痛みとしびれが出る",
+      "原因が見つかるのは 60〜80%。ガングリオンなどのかたまり、外からの圧迫、足の変形による神経の引っぱりなどがある",
+      "内果のうしろをたたくと足の裏へ響く (Tinel 徴候)。神経伝導検査は半分近くで異常が出ないので、正常でも否定できない",
+      "足底腱膜炎や糖尿病の神経障害と紛らわしい。超音波や MRI でかたまりを探す",
+    ],
+    groups: GROUPS,
+    focus: TARSAL_TUNNEL_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: tarsalTunnel(),
+    after: tarsalTunnel({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "足根管症候群",
+    assumptions: ["神経・動脈の通り道と太さ、枝分かれの位置", "屈筋支帯の範囲と厚さ", "ガングリオンの大きさ (長さ約 20 mm) と位置、神経が押される量", "長母趾屈筋腱と静脈は描いていない"],
+    en: {
+      name: "Tarsal tunnel syndrome (right, caused by a ganglion)",
+      summary: "Behind the medial malleolus the tibial nerve (yellow, orange when compressed) is trapped in a tunnel roofed by the flexor retinaculum (thin sheet). Here a ganglion (blue) from the talocalcaneal joint pushes the nerve up.",
+      points: [
+        "The tunnel holds the tibialis posterior, flexor digitorum longus and flexor hallucis longus tendons, the posterior tibial artery and veins, and the tibial nerve",
+        "Inside it the nerve divides into the medial and lateral plantar nerves and a branch to the heel. Burning pain and numbness are felt in the sole or heel",
+        "A cause is found in 60–80%: a mass such as a ganglion, pressure from outside, or traction on the nerve from foot deformity",
+        "Tapping behind the malleolus sends tingling into the sole (Tinel’s sign). Nerve conduction studies miss nearly half of cases, so a normal result does not exclude it",
+        "It can be confused with plantar fasciitis or diabetic neuropathy. Ultrasound or MRI is used to look for a mass",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Tarsal tunnel syndrome",
+      assumptions: ["The course and thickness of the nerve and artery and where they branch", "The extent and thickness of the flexor retinaculum", "The size (about 20 mm long) and position of the ganglion and how far the nerve is pushed", "The flexor hallucis longus tendon and the veins are not drawn"],
+    },
+  },
+  {
+    id: "tarsal-tunnel-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "ankle",
+    name_ja: "足根管の開放とガングリオンの摘出 (右)",
+    name_en: "Tarsal tunnel release and ganglion excision (right)",
+    summary: "屈筋支帯を切り開いて神経をゆるめ、神経を押していたガングリオンを取る。",
+    points: [
+      "装具・注射・運動療法を続けても治まらないとき、または、かたまりが神経を押しているときに行う",
+      "支帯を切るだけでなく、内側足底神経・外側足底神経・踵への枝も、その先までたどってゆるめることが勧められている",
+      "うまくいく割合は 44〜95% と報告の差が大きい。比較のない少数の報告がほとんどで、診断の基準もそろっていない",
+      "ガングリオンのように原因がはっきりしている例は成績がよい",
+      "感覚は戻りやすいが、筋の力は戻りにくい。長く続く前に診断することが大切",
+    ],
+    groups: GROUPS,
+    focus: TARSAL_TUNNEL_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: tarsalTunnel({ swollen: true }),
+    after: tarsalTunnel({ released: true }),
+    steps: () => [tarsalTunnel({ swollen: true, released: true })],
+    stepLabels: ["屈筋支帯を切り開く", "ガングリオンを取る"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "神経・動脈の通り道と、支帯の範囲・切り口の開き方", "ガングリオンの大きさと位置", "足底の枝をゆるめる操作は描いていない。神経はすぐ元の位置と色に戻るように描いた"],
+    en: {
+      name: "Tarsal tunnel release and ganglion excision (right)",
+      summary: "The flexor retinaculum is divided to free the nerve, and the ganglion that pressed on it is removed.",
+      points: [
+        "Done when orthoses, injections and physiotherapy fail, or when a mass presses on the nerve",
+        "Besides dividing the retinaculum, tracing and freeing the medial and lateral plantar nerves and the heel branch further down is recommended",
+        "Reported success varies from 44 to 95%. Most reports are small and uncontrolled, and diagnostic criteria differ",
+        "Results are good when there is a clear cause such as a ganglion",
+        "Sensation recovers more reliably than muscle strength, so early diagnosis matters",
+      ],
+      steps: ["Divide the flexor retinaculum", "Remove the ganglion"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The course of the nerve and artery, and the extent of the retinaculum and how its cut edges part", "The size and position of the ganglion", "Freeing of the plantar branches is not drawn. The nerve is drawn as returning at once to its normal place and colour"],
     },
   },
   {

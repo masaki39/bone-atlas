@@ -474,6 +474,7 @@ export class Implants {
     tube: MATERIALS.tube(),
     ligament: MATERIALS.ligament(),
     membrane: MATERIALS.membrane(),
+    retinaculum: new THREE.MeshStandardMaterial({ color: 0xdfe6ea, roughness: 0.6, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false }), // 中の神経が見えるように透かす
     plantar: MATERIALS.plantar(),
     coalition: MATERIALS.coalition(),
     fat: MATERIALS.fat(),
@@ -1234,6 +1235,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "tarsalTunnel":
+        return this.addTarsalTunnel(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "halluxSesamoids":
         return this.addHalluxSesamoids(ctx, spec.side, spec.moved ? "sutured" : spec.released ? "excised" : spec.torn ? "broken" : "whole");
       case "bakerCyst":
@@ -1873,6 +1876,69 @@ export class Implants {
       mesh.name = `femoral-shaft-callus${end > 0 ? 1 : 2}-${side}`;
       this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_${end > 0 ? "prox" : "dist"}_${side}`), mesh);
     }
+  }
+
+  /** 足根管。内果の先を原点に、外側・上・前の向きの mm で書く (通り道・太さ・支帯の範囲・ガングリオンの大きさはすべて推定) */
+  private addTarsalTunnel(ctx: SceneContext, side: Side, pressed: boolean, open: boolean): void {
+    const id = `medial_malleolus_${side}`;
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const o = v3(ctx.local(id));
+    const out = side === "L" ? 1 : -1;
+    const at = ([x, y, z]: readonly number[]) => new THREE.Vector3(o.x + out * x, o.y + y, o.z + z);
+    const g = new THREE.Group();
+    g.name = `tarsal-tunnel-${side}`;
+    const lump = new THREE.Vector3(-7, -8, -27); // ガングリオンの中心
+    // 押された神経は、ガングリオンの上を内側へ回りこむ
+    const pushed = (q: readonly number[], by: number) => {
+      const d = Math.hypot(q[1] - lump.y, q[2] - lump.z);
+      return pressed ? [q[0] - by * Math.max(0, 1 - (d / 24) ** 2) ** 2, q[1], q[2]] : q;
+    };
+    const tube = (q: readonly (readonly number[])[], r: (t: number) => number, material: THREE.Material, by: number) => {
+      const pts = new THREE.CatmullRomCurve3(q.map((x) => at(x)), false, "centripetal").getSpacedPoints(80).map((p) => {
+        const [x, y, z] = pushed([(p.x - o.x) * out, p.y - o.y, p.z - o.z], by);
+        return at([x, y, z]);
+      });
+      g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => r(i / 80)), 14, 2), material));
+    };
+    const nerve = pressed ? this.materials.pressedNerve : this.materials.nerve;
+    tube([[7, 100, -38], [1, 55, -36], [-5, 25, -32], [-9, 8, -28], [-10.5, -8, -24], [-10, -16, -20]], (t) => 2.1 + (pressed ? 0.7 * Math.exp(-(((t - 0.72) / 0.1) ** 2)) - 0.5 * Math.exp(-(((t - 0.92) / 0.07) ** 2)) : 0), nerve, 8);
+    tube([[-10, -14, -21], [-7.5, -22, -11], [0, -31, 4], [10, -39, 22], [21, -46, 42]], (t) => 1.6 - 0.5 * t, nerve, 8); // 内側足底神経
+    tube([[-10, -14, -21], [-9.5, -25, -19], [-5, -36, -9], [6, -44, 6], [20, -49, 24], [32, -52, 44]], (t) => 1.5 - 0.5 * t, nerve, 8); // 外側足底神経
+    tube([[-4, 28, -32.4], [-8, 8, -37], [-11, -14, -42], [-13, -32, -45], [-12.5, -44, -45]], (t) => 1 - 0.4 * t, nerve, 2); // 踵への枝
+    tube([[8, 100, -34], [1.5, 55, -31], [-5.5, 26, -27], [-9.5, 8, -23], [-10.5, -8, -18.5], [-9, -18, -14]], (t) => 1.5 - 0.3 * t, this.materials.artery, 6);
+    // 屈筋支帯: 内果から踵骨の内側へ渡る帯。開いたときは、まん中で切れて両側へめくれる
+    const flap = (s0: number, s1: number, lift: number) => {
+      const rows = Array.from({ length: 13 }, (_, j) => Array.from({ length: 21 }, (_, i) => {
+        const s = s0 + ((s1 - s0) * i) / 20;
+        const t = j / 12;
+        const from = [-1.5 - 7 * (1 - t), 10 - 15 * t, -5 + 9 * t];
+        const to = [-2 - 8 * t, -22 - 22 * t, -47 + 10 * t];
+        const bulge = Math.sin(Math.PI * s) ** 0.6 * (8.5 - 1.5 * t);
+        const free = Math.abs(s - (s0 === 0 ? s0 : s1)) / Math.abs(s1 - s0);
+        const p = from.map((v, k) => v + (to[k] - v) * s);
+        p[0] -= bulge + lift * free ** 2;
+        return at(pushed(p, 6));
+      }));
+      const axis = new THREE.Vector3(-out, 0, 0);
+      g.add(new THREE.Mesh(sheet(rows, 0, 0.7, axis, side === "R"), this.materials.retinaculum));
+    };
+    if (open) {
+      flap(0, 0.3, 5);
+      flap(0.76, 1, 5);
+    } else flap(0, 1, 0);
+    if (pressed) {
+      const geo = new THREE.SphereGeometry(1, 48, 36);
+      const p = geo.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+        const r = 1 + 0.06 * Math.sin(3.2 * x + 1.5 * y) + 0.05 * Math.sin(4 * y - 2 * z);
+        p.setXYZ(i, ...at([lump.x + 6 * x * r, lump.y + 10 * y * r, lump.z + 7.5 * z * r]).toArray());
+      }
+      if (side === "R") geo.setIndex(Array.from(geo.index!.array).reverse()); // 鏡映しなので面の向きを直す
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, this.materials.ganglion));
+    }
+    this.attach(ctx, `talus_${side}`, ctx.local(`medial_malleolus_${side}`), g);
   }
 
   /** 母趾の種子骨 (内側と外側) と腱。元のモデルに種子骨がないので、形・大きさ・位置は推定 (第1中足骨の骨頭の底側に合わせた) */
