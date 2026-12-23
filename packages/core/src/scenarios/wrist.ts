@@ -1,4 +1,4 @@
-import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -31,7 +31,7 @@ const SHORTENING = 2;
 /** SNAC wrist (左)。掌側から見る。赤い所は傷んだ関節面 */
 const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
 const SNAC: SceneSpec = { soft: none, ghost: TRAPEZIUM };
-const worn = (...at: ("styloid" | "scaphocapitate" | "capitolunate")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
+const worn = (...at: ("styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
 const snac3: SceneSpec = { ...SNAC, fractures: snacWrist("L"), implants: worn("styloid", "scaphocapitate", "capitolunate") };
 const snac1: SceneSpec = { ...SNAC, fractures: snacWrist("L", { amount: 0.6 }), implants: worn("styloid") };
 const CORNER_SCREWS = (["capitolunate", "triquetrocapitate"] as const).map((at) => ({ kind: "fourCornerScrew" as const, side: "L" as const, at }));
@@ -51,6 +51,12 @@ const THUMB: SceneSpec = { soft: none, heading: 5 };
 const THUMB_FOCUS = ["thumb_mp_R", "thumb_axis_R", "thumb_ucl_anchor_R"];
 const THUMB_HIDDEN = [...LEFT_ARM, ...[2, 3, 4, 5].flatMap((i) => [`metacarpal${i}_R`, `finger${i}_R`])];
 const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)], jointLigaments: [{ kind: "thumbUcl", side: "R", torn: true }] };
+
+/** 母指 CM 関節 (左)。手のひらの側を、親指の側へ回って見る */
+const CMC: SceneSpec = { soft: none, heading: 35 };
+const CMC_FOCUS = ["radial_styloid_L", "thumb_mp_L", "fcr8_L", "fcr6_L", "thumb_ucl_anchor_L"];
+const CMC_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[2, 3, 4, 5].map((i) => `finger${i}_L`)];
+const cmcWorn: SceneSpec = { ...CMC, fractures: thumbCmcArthritis("L", { lateral: 5, dorsal: 2.5, proximal: 1, adduction: 14, hyperextension: 25 }), implants: worn("trapezium", "metacarpal1") };
 
 /** 舟状骨と月状骨 (左)。背側の靱帯が見えるように、手の甲の側から見る */
 const SL_FOCUS = ["sl_wire1_L", "radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", "sl_gap_lunate_L"];
@@ -617,6 +623,99 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The width (1.8 mm), length (8 mm) and direction of the anchor and the pattern of the suture", "The width and thickness of the ligament", "The adductor aponeurosis and temporary wires across the joint are not drawn, nor is tensioning with the joint bent"],
+    },
+  },
+  {
+    id: "thumb-cmc-arthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "母指 CM 関節症 (左)",
+    name_en: "Osteoarthritis of the thumb carpometacarpal joint (left)",
+    summary: "親指の付け根で、大菱形骨と第1中手骨の間の関節 (CM 関節) がすり減る。中手骨の基部は手の甲と親指の側へずれ、骨は示指へ寄る。つまむために次の MP 関節が反り返り、親指が Z の形になる。赤い所は傷んだ関節面。",
+    points: [
+      "閉経後の女性に多い。女性の 16〜22%、男性の 2〜5% という報告がある",
+      "掌側の靱帯 (beak ligament) がゆるみ、長母指外転筋に引かれて基部が背橈側へずれると考えられている",
+      "先の方は母指内転筋に引き留められるので、中手骨が内転し、親指を開きにくくなる",
+      "中手骨を押しながら回すと痛みが出る (grind test)。X 線では Eaton 分類の 4 段階で表し、4 は舟状骨との関節も傷んだもの",
+      "はじめは装具と薬、注射で治療する。装具と手の訓練を 7 年追った 33 人では、70% が手術をせずに済んだ",
+    ],
+    groups: GROUPS,
+    focus: CMC_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: CMC,
+    after: cmcWorn,
+    beforeLabel: "正常",
+    afterLabel: "進行した関節症",
+    assumptions: ["ずれの量 (橈側 5 mm・背側 2.5 mm)、中手骨の内転 14°、MP 関節の過伸展 25°", "傷んだ関節面の位置と広さ。骨棘と軟骨は描いていない", "靱帯・筋は描いていない。Z 変形の程度は人によって違い、起こらないことも多い"],
+    en: {
+      name: "Osteoarthritis of the thumb carpometacarpal joint (left)",
+      summary: "The joint between the trapezium and the first metacarpal wears out. The base of the metacarpal slides dorsally and radially, and the bone tilts towards the index finger. The next joint (MP) bends backwards to make room for pinching, giving the thumb a Z shape. Worn joint surfaces are red.",
+      points: [
+        "Common in women after menopause. One review gives 16–22% of women and 2–5% of men",
+        "The volar beak ligament is thought to loosen, and the abductor pollicis longus then pulls the base dorsoradially",
+        "The far end is held back by the adductor pollicis, so the metacarpal becomes adducted and the thumb is hard to open",
+        "Pressing and turning the metacarpal is painful (grind test). Radiographs are graded in four Eaton stages; in stage 4 the joint with the scaphoid is worn too",
+        "Treatment starts with a splint, medication and injections. Among 33 people followed for 7 years with splinting and hand therapy, 70% avoided surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Advanced arthritis",
+      assumptions: ["The shift (5 mm radial, 2.5 mm dorsal), 14° of metacarpal adduction and 25° of MP hyperextension", "The site and extent of the worn surfaces. Osteophytes and cartilage are not drawn", "Ligaments and muscles are not drawn. The Z deformity varies and often does not develop"],
+    },
+  },
+  {
+    id: "trapeziectomy-lrti",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "母指 CM 関節症の大菱形骨切除・靱帯再建術 (左、LRTI)",
+    name_en: "Trapeziectomy with ligament reconstruction and tendon interposition (left, LRTI)",
+    summary: "傷んだ大菱形骨を取り出し、手首の腱 (橈側手根屈筋腱) の半分を第1中手骨の基部の孔に通して、骨が沈まないように吊る。残りの腱は丸めて、空いた所に詰める。",
+    points: [
+      "装具や注射で痛みが取れない、進んだ関節症に行う",
+      "腱は第2中手骨の付着部につないだまま使い、ゆるんだ掌側の靱帯の代わりにする",
+      "大菱形骨を取るだけの手術と比べて、痛みと機能がよくなるとはいえず、合併症は多いとする報告がある。どの方法がよいかは決着していない",
+      "ほかに、糸とボタンで吊る方法、人工関節、関節固定がある",
+      "術後 4〜6 週は、鋼線や装具で親指を休ませることが多い",
+    ],
+    groups: GROUPS,
+    focus: CMC_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...cmcWorn, jointLigaments: [{ kind: "flexorCarpiRadialis", side: "L" }] },
+    after: {
+      ...CMC,
+      showResected: false,
+      ghost: ["metacarpal1_L"],
+      fractures: thumbCmcArthritis("L", { proximal: 2, excised: true }),
+      jointLigaments: [{ kind: "flexorCarpiRadialis", side: "L", released: true }],
+      implants: [{ kind: "cmcTendonStrip", side: "L" }, { kind: "cmcTendonBall", side: "L" }],
+    },
+    steps: (before, after) => [
+      { ...after, ghost: [], jointLigaments: before.jointLigaments, implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["大菱形骨を取り出し、中手骨の向きを戻す", "腱の半分を中手骨の孔に通して吊る", "残りの腱を丸めて、空いた所に詰める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "腱の太さと通り道、丸めた腱の大きさ", "骨の孔の位置と向き (出口は関節面から約 1 cm 遠位の背橈側)", "手術後に中手骨が沈む量 (2 mm)。鋼線による仮固定と、反った MP 関節に足す処置は描いていない"],
+    en: {
+      name: "Trapeziectomy with ligament reconstruction and tendon interposition (left, LRTI)",
+      summary: "The worn trapezium is removed. Half of a wrist tendon (flexor carpi radialis) is passed through a hole in the base of the first metacarpal to suspend it, and the rest of the strip is rolled up to fill the space.",
+      points: [
+        "Done for advanced arthritis when splints and injections no longer control the pain",
+        "The strip stays attached to the second metacarpal and replaces the loose volar ligament",
+        "It has not been shown to give better pain relief or function than removing the trapezium alone, and some reports find more complications. The best method is not settled",
+        "Alternatives are suspension with a suture button, joint replacement and fusion",
+        "The thumb is usually rested for 4–6 weeks with a wire or splint",
+      ],
+      steps: ["Remove the trapezium and realign the metacarpal", "Pass half of the tendon through the metacarpal to suspend it", "Roll up the rest of the tendon and fill the space"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness and course of the tendon and the size of the rolled tendon", "The position and direction of the bone tunnel (it leaves dorsoradially about 1 cm from the joint surface)", "How far the metacarpal settles (2 mm). Temporary wires and additional procedures for the hyperextended MP joint are not drawn"],
     },
   },
   {

@@ -594,6 +594,9 @@ export class Implants {
       case "radialNerve":
       case "jonesScrew":
       case "hipMuscles":
+      case "flexorCarpiRadialis":
+      case "cmcTendonStrip":
+      case "cmcTendonBall":
       case "femoralCerclage":
       case "peroneusBrevis":
       case "humeralShaftPlate":
@@ -939,6 +942,12 @@ export class Implants {
         return this.addLagScrew(ctx, `jones_screw_entry_${spec.side}`, `jones_screw_tip_${spec.side}`, 4.5, `jones-screw-${spec.side}`);
       case "femoralCerclage":
         return this.addFemoralCerclage(ctx, spec.side, spec.index);
+      case "flexorCarpiRadialis":
+        return this.addFcr(ctx, spec.side, !!spec.released);
+      case "cmcTendonStrip":
+        return this.addCmcStrip(ctx, spec.side);
+      case "cmcTendonBall":
+        return this.addCmcBall(ctx, spec.side);
       case "hipMuscles":
         return this.addHipMuscles(ctx, spec.side);
       case "peroneusBrevis":
@@ -2116,6 +2125,51 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 1, 0.3).normalize(), [1, 2]), this.materials.tendon);
     mesh.name = `peroneus-brevis-${side}`;
     this.attach(ctx, `metatarsal5_${side}`, q[8].p.toArray(), mesh);
+  }
+
+  /** 橈側手根屈筋腱。half: 半分を採ったあと */
+  private addFcr(ctx: SceneContext, side: Side, half: boolean): void {
+    const q = this.bellyPath(ctx, "fcr", 8, side);
+    if (!q.length) return;
+    const mesh = new THREE.Mesh(bellyTube(half ? q.map((x) => ({ ...x, w: x.w * 0.6 })) : q, new THREE.Vector3(0, 0, 1), [1, 2]), this.materials.paleTendon);
+    mesh.name = `flexor-carpi-radialis-${side}`;
+    this.attach(ctx, `metacarpal2_${side}`, q[7].p.toArray(), mesh);
+  }
+
+  /** 腱の半分を、第2中手骨の付着部から第1中手骨の骨孔へ通し、基部を回して戻す。中手骨のいまの位置に合わせる */
+  private addCmcStrip(ctx: SceneContext, side: Side): void {
+    const [mc1, mc2] = [`metacarpal1_${side}`, `metacarpal2_${side}`];
+    if (!ctx.atlas.landmarks.has(`cmc_tunnel_entry_${side}`)) return;
+    const from = v3(ctx.local(`fcr8_${side}`));
+    const home = ctx.segmentFor(mc2, from.toArray());
+    const seg = ctx.segmentFor(mc1, ctx.local(`cmc_tunnel_entry_${side}`));
+    home.updateWorldMatrix(true, false);
+    seg.updateWorldMatrix(true, false);
+    const [entry, exit, wrap] = ["tunnel_entry", "tunnel_exit", "wrap"].map((x) => home.worldToLocal(seg.localToWorld(v3(ctx.local(`cmc_${x}_${side}`)))));
+    const over = exit.clone().lerp(wrap, 0.5).add(exit.clone().sub(entry).setLength(1.2));
+    const back = wrap.clone().lerp(v3(ctx.local(`trapezium_center_${side}`)), 0.45);
+    const curve = new THREE.CatmullRomCurve3([from, from.clone().lerp(entry, 0.6), entry, entry.clone().lerp(exit, 0.5), exit, over, wrap, back], false, "centripetal");
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 1.3, 12), this.materials.graft);
+    mesh.name = `cmc-tendon-strip-${side}`;
+    this.attach(ctx, mc2, from.toArray(), mesh);
+  }
+
+  /** 丸めた腱。球のまわりに巻いた形で描く (大きさは推定) */
+  private addCmcBall(ctx: SceneContext, side: Side): void {
+    const id = `trapezium_center_${side}`;
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const c = v3(ctx.local(id));
+    const pts = Array.from({ length: 121 }, (_, i) => {
+      const [t, a] = [(i / 120) * Math.PI, (i / 120) * Math.PI * 9];
+      return new THREE.Vector3(Math.sin(t) * Math.cos(a), Math.cos(t), Math.sin(t) * Math.sin(a)).multiplyScalar(4.4).add(c);
+    });
+    const g = new THREE.Group();
+    g.name = `cmc-tendon-ball-${side}`;
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 240, 1.25, 10), this.materials.graft));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(4.6, 24, 16), this.materials.graft);
+    core.position.copy(c);
+    g.add(core);
+    this.attach(ctx, `scaphoid_${side}`, c.toArray(), g);
   }
 
   /** 近位の大腿骨を引く腸腰筋と中殿筋。大腿骨に付く端は、骨片のいまの位置へ動かす */
