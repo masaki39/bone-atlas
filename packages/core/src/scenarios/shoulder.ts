@@ -52,6 +52,10 @@ const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
 const CUFF_GHOST = ["scapula_L", "humerus_L"];
 const cuffTorn: SceneSpec = { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true }] };
 
+/** 石灰性腱炎 (左) */
+const CALCIFIC_FOCUS = ["supraspinatus6_L", "acromion_inferior_L", "cuff_lateral1_L", "glenoid_center_L"];
+const calcific = (left = false): SceneSpec => ({ ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", swollen: true, released: left }] });
+
 /** 広範囲断裂: 棘下筋も見えるように、うしろから見る。骨頭は 4.5 mm 上がる */
 const MASSIVE_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"], overlays: ["acromiohumeralL"] };
 const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
@@ -652,6 +656,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The degree of dislocation, such as how far the shoulder drops", "The position of the tunnel (25 mm from the outer end of the clavicle, straight down), the 10 mm buttons and the thickness of the tape are chosen to fit this model", "The ligaments and direct repair of the joint are not drawn"],
+    },
+  },
+  {
+    id: "calcific-tendinitis",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "石灰性腱炎 (左、棘上筋腱)",
+    name_en: "Calcific tendinitis (left, supraspinatus)",
+    summary: "腱板の中にリン酸カルシウムの結晶がたまる。白い塊が石灰で、腱を透かして描いている。大結節の付着部より手前にできる。肩甲骨を透かし、鎖骨を隠して前から見た図。",
+    points: [
+      "棘上筋腱だけにできるものが 63% と最も多く、付着部から 1.5〜2 cm 手前にできやすい",
+      "50 歳前後に多く、女性は男性の約 2 倍。10% は両方の肩にできる",
+      "石灰ができる時期・休む時期・吸収される時期をたどる。できる時期は痛みが軽く、吸収される時期に急に激しく痛む",
+      "2.7〜20% は症状がない。たまたま見つかった人の 35〜45% は、のちに痛みが出たとされる",
+      "多くは自然に吸収されて治る。まず薬・注射・運動療法で治療する",
+    ],
+    groups: GROUPS,
+    focus: CALCIFIC_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L" }] },
+    after: calcific(),
+    beforeLabel: "正常",
+    afterLabel: "石灰の沈着",
+    assumptions: ["石灰の大きさ (約 11 × 9 × 6 mm) と形、腱のふくらみ", "筋と腱の太さ", "吸収される時期の炎症と、肩峰下滑液包は描いていない"],
+    en: {
+      name: "Calcific tendinitis (left, supraspinatus)",
+      summary: "Calcium phosphate crystals build up inside the rotator cuff. The white lump, shown through the tendon, is the deposit. It forms short of the insertion on the greater tuberosity. Seen from the front with the scapula transparent and the clavicle hidden.",
+      points: [
+        "The supraspinatus alone is the most common site (63%), typically 1.5–2 cm short of its insertion",
+        "It is most common around the age of 50 and about twice as common in women. Both shoulders are affected in 10%",
+        "The deposit forms, rests and is then resorbed. Pain is mild while it forms and suddenly severe while it is resorbed",
+        "2.7–20% have no symptoms. Of people whose deposit was found by chance, 35–45% are said to develop pain later",
+        "Most deposits are resorbed and the pain settles. Treatment starts with medication, injections and exercise",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Calcium deposit",
+      assumptions: ["The size (about 11 × 9 × 6 mm) and shape of the deposit, and the bulge of the tendon", "The thickness of the muscle and tendon", "Inflammation during resorption and the subacromial bursa are not drawn"],
+    },
+  },
+  {
+    id: "calcific-tendinitis-lavage",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "石灰性腱炎の吸引洗浄 (左、超音波ガイド下)",
+    name_en: "Ultrasound-guided lavage of calcific tendinitis (left)",
+    summary: "超音波で見ながら石灰に針を刺し、生理食塩水などで洗って吸い出す。切開は要らない。残った石灰は、体が吸収していくのを待つ。",
+    points: [
+      "薬や運動療法で良くならないときに考える。吸収される時期の石灰は軟らかく、吸い出しやすい",
+      "18 か 22 ゲージの針を使い、最後に肩峰下滑液包へステロイドを注射することが多い",
+      "満足できる結果は 70% という報告がある",
+      "一方、偽の処置と比べた大きな試験では、長い目での痛みと動きに意味のある差は無かった",
+      "それでも強い痛みが続くときは、関節鏡で石灰を取り除く手術もある",
+    ],
+    groups: GROUPS,
+    focus: CALCIFIC_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: calcific(),
+    after: { ...calcific(true), implants: [{ kind: "calcificNeedle", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants }],
+    stepLabels: ["超音波で見ながら、石灰に針を刺す", "洗っては吸い出すのを繰り返し、石灰を減らす"],
+    beforeLabel: "治療前",
+    afterLabel: "吸い出したあと",
+    assumptions: [STEP_ASSUMPTION, "石灰の大きさと形、吸い出したあとに残る量", "針を刺す向きと太さ (見えるように太く描いている)", "超音波の器具と注射は描いていない"],
+    en: {
+      name: "Ultrasound-guided lavage of calcific tendinitis (left)",
+      summary: "Under ultrasound, a needle is passed into the deposit, which is flushed with saline and sucked out. No incision is needed. The body is left to resorb what remains.",
+      points: [
+        "Considered when medication and exercise do not help. A deposit being resorbed is soft and easier to draw out",
+        "An 18- or 22-gauge needle is used, often followed by a steroid injection into the subacromial bursa",
+        "One report found satisfactory results in 70%",
+        "However, a large trial against a sham procedure found no meaningful difference in long-term pain and function",
+        "If severe pain persists, the deposit can be removed by arthroscopy",
+      ],
+      steps: ["Pass a needle into the deposit under ultrasound", "Flush and draw out the calcium repeatedly to shrink it"],
+      beforeLabel: "Before treatment",
+      afterLabel: "After lavage",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the deposit, and how much remains", "The direction and thickness of the needle (drawn thicker so that it can be seen)", "The ultrasound probe and the injection are not drawn"],
     },
   },
   {
