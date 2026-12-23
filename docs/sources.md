@@ -604,6 +604,9 @@
 | 骨嚢腫の弾性髄内釘の成績 | メタ解析ではほぼ 100%、22 例の報告では完全治癒 13.64%・有効 50% | 一致 (全文)。報告による差が大きい | [PMC3965764](https://pmc.ncbi.nlm.nih.gov/articles/PMC3965764)、[PMC12894267](https://pmc.ncbi.nlm.nih.gov/articles/PMC12894267) |
 | 活動期の骨嚢腫が再発しやすいこと、成長の終わりに小さくなること | — | 一致 (全文) | [PMC13126734](https://pmc.ncbi.nlm.nih.gov/articles/PMC13126734) |
 | 弾性髄内釘のあと早くから腕を動かせること | — | 未照合 (一般的な記載) | — |
+| 脛骨骨幹部の偽関節の頻度 | 髄内釘のあと、閉鎖骨折 0〜7%・開放骨折 8〜32% | 一致 (全文) | [PMC13171982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171982) |
+| 脛骨偽関節の髄内釘の入れ替えの成績 | 骨癒合 76〜96%、多施設の 63 例では 75% (平均 9.8 か月) | 一致 (全文) | [PMC7431313](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431313)、[PMC13171982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171982) |
+| 髄内釘の入れ替えの方法と条件 | 前より 2 mm 以上太く削る。骨の接触が 50% 未満だと失敗が増える。腓骨の部分切除は意見が分かれる | 一致 (全文) | [PMC7431313](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431313) |
 
 ## 作者が確認した推定値
 
