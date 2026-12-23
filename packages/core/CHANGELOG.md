@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `adult-flatfoot` and `calcaneal-osteotomy-fdl-transfer`: a collapsed arch with heel valgus and forefoot abduction (`adultFlatfoot`), the posterior tibial and flexor digitorum longus tendons, which follow the bones (`tibialisPosterior`, `flexorDigitorum`, with `moved` for the transfer to the navicular), and a medial slide of the heel with its screw (`heelSlideScrew`).
 - `ankle-osteoarthritis`, `ankle-arthrodesis` and `total-ankle-arthroplasty`: varus ankle osteoarthritis with an anterior spur (`ankleArthritis`, `wornJoint` at `"plafond"` and `"dome"`), three crossed fusion screws (`ankleFusionScrew`), and the tibial, talar and polyethylene parts of a replacement (`ankleProsthesis`).
 - `thumb-cmc-arthritis` and `trapeziectomy-lrti`: osteoarthritis at the base of the thumb with a Z deformity (`thumbCmcArthritis`, `wornJoint` at `"trapezium"` and `"metacarpal1"`), the flexor carpi radialis tendon (`flexorCarpiRadialis`), and its strip and roll that replace the trapezium (`cmcTendonStrip`, `cmcTendonBall`).
 - `subtrochanteric-fracture` and `subtrochanteric-nailing`: an oblique fracture below the lesser trochanter (`subtrochantericFracture`), the iliopsoas and gluteus medius that displace it and follow the fragment (`hipMuscles`), cerclage wires (`femoralCerclage`), and a long nail with a lag screw.

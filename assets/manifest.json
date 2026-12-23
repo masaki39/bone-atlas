@@ -4677,6 +4677,385 @@
       }
     },
     {
+      "id": "tibialis_posterior1_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior tibial tendon, point 1",
+      "name_ja": "後脛骨筋腱 1",
+      "position": [
+        -61.99,
+        -690.64,
+        -18.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior2_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior tibial tendon, point 2",
+      "name_ja": "後脛骨筋腱 2",
+      "position": [
+        -57.14,
+        -735.73,
+        -16.45
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior3_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior tibial tendon, point 3",
+      "name_ja": "後脛骨筋腱 3",
+      "position": [
+        -51.92,
+        -775.85,
+        -12.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior4_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior tibial tendon, point 4",
+      "name_ja": "後脛骨筋腱 4",
+      "position": [
+        -44.9,
+        -798.27,
+        -8.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior5_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior tibial tendon, point 5",
+      "name_ja": "後脛骨筋腱 5",
+      "position": [
+        -46.04,
+        -817.17,
+        -0.71
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior6_R",
+      "bone": "talus_R",
+      "name_en": "Posterior tibial tendon, point 6",
+      "name_ja": "後脛骨筋腱 6",
+      "position": [
+        -50.06,
+        -827.36,
+        9.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior7_R",
+      "bone": "navicular_R",
+      "name_en": "Posterior tibial tendon, point 7",
+      "name_ja": "後脛骨筋腱 7",
+      "position": [
+        -52.52,
+        -832.65,
+        23.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior8_R",
+      "bone": "navicular_R",
+      "name_en": "Posterior tibial tendon, point 8",
+      "name_ja": "後脛骨筋腱 8",
+      "position": [
+        -59.18,
+        -835.71,
+        35.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "flexor_digitorum1_R",
+      "bone": "tibia_R",
+      "name_en": "Flexor digitorum longus tendon, point 1",
+      "name_ja": "長趾屈筋腱 1",
+      "position": [
+        -62.83,
+        -690.5,
+        -24.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum2_R",
+      "bone": "tibia_R",
+      "name_en": "Flexor digitorum longus tendon, point 2",
+      "name_ja": "長趾屈筋腱 2",
+      "position": [
+        -57.47,
+        -735.57,
+        -23.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum3_R",
+      "bone": "tibia_R",
+      "name_en": "Flexor digitorum longus tendon, point 3",
+      "name_ja": "長趾屈筋腱 3",
+      "position": [
+        -52.25,
+        -775.69,
+        -20.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum4_R",
+      "bone": "tibia_R",
+      "name_en": "Flexor digitorum longus tendon, point 4",
+      "name_ja": "長趾屈筋腱 4",
+      "position": [
+        -47.44,
+        -798.84,
+        -15.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum5_R",
+      "bone": "tibia_R",
+      "name_en": "Flexor digitorum longus tendon, point 5",
+      "name_ja": "長趾屈筋腱 5",
+      "position": [
+        -45.87,
+        -819.99,
+        -8.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum6_R",
+      "bone": "calcaneus_R",
+      "name_en": "Flexor digitorum longus tendon, point 6",
+      "name_ja": "長趾屈筋腱 6",
+      "position": [
+        -52.34,
+        -836.22,
+        3.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole1_R",
+      "bone": "navicular_R",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 1",
+      "name_ja": "足の裏の長趾屈筋腱 1",
+      "position": [
+        -59.8,
+        -845.48,
+        17.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole2_R",
+      "bone": "navicular_R",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 2",
+      "name_ja": "足の裏の長趾屈筋腱 2",
+      "position": [
+        -71.69,
+        -851.7,
+        31.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole3_R",
+      "bone": "cuneiform2_R",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 3",
+      "name_ja": "足の裏の長趾屈筋腱 3",
+      "position": [
+        -85.47,
+        -856.93,
+        46.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole4_R",
+      "bone": "metatarsal2_R",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 4",
+      "name_ja": "足の裏の長趾屈筋腱 4",
+      "position": [
+        -96.5,
+        -862.17,
+        60.34
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular1_R",
+      "bone": "navicular_R",
+      "name_en": "Transferred flexor digitorum longus tendon, point 1",
+      "name_ja": "移した長趾屈筋腱 1",
+      "position": [
+        -68.31,
+        -843.98,
+        31.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular2_R",
+      "bone": "navicular_R",
+      "name_en": "Transferred flexor digitorum longus tendon, point 2",
+      "name_ja": "移した長趾屈筋腱 2",
+      "position": [
+        -68.29,
+        -839.98,
+        31.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular3_R",
+      "bone": "navicular_R",
+      "name_en": "Transferred flexor digitorum longus tendon, point 3",
+      "name_ja": "移した長趾屈筋腱 3",
+      "position": [
+        -68.24,
+        -833.09,
+        31.7
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular4_R",
+      "bone": "navicular_R",
+      "name_en": "Transferred flexor digitorum longus tendon, point 4",
+      "name_ja": "移した長趾屈筋腱 4",
+      "position": [
+        -68.19,
+        -824.4,
+        31.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "heel_slide_screw_entry_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal osteotomy screw entry",
+      "name_ja": "踵骨骨切りのスクリューの刺入点",
+      "position": [
+        -56.03,
+        -859.36,
+        -50.36
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.43
+      }
+    },
+    {
+      "id": "heel_slide_screw_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneal osteotomy screw tip",
+      "name_ja": "踵骨骨切りのスクリューの先端",
+      "position": [
+        -91.02,
+        -852.71,
+        -8.58
+      ],
+      "method": "auto"
+    },
+    {
       "id": "lisfranc_screw_entry_R",
       "bone": "cuneiform1_R",
       "name_en": "Lisfranc screw entry",
@@ -25557,6 +25936,385 @@
         "w": 2.6,
         "h": 1.0
       }
+    },
+    {
+      "id": "tibialis_posterior1_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior tibial tendon, point 1",
+      "name_ja": "後脛骨筋腱 1",
+      "position": [
+        61.21,
+        -690.63,
+        -17.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior2_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior tibial tendon, point 2",
+      "name_ja": "後脛骨筋腱 2",
+      "position": [
+        56.6,
+        -735.73,
+        -15.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior3_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior tibial tendon, point 3",
+      "name_ja": "後脛骨筋腱 3",
+      "position": [
+        51.72,
+        -775.88,
+        -11.56
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior4_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior tibial tendon, point 4",
+      "name_ja": "後脛骨筋腱 4",
+      "position": [
+        44.65,
+        -798.05,
+        -6.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior5_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior tibial tendon, point 5",
+      "name_ja": "後脛骨筋腱 5",
+      "position": [
+        46.76,
+        -817.27,
+        0.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior6_L",
+      "bone": "talus_L",
+      "name_en": "Posterior tibial tendon, point 6",
+      "name_ja": "後脛骨筋腱 6",
+      "position": [
+        51.51,
+        -827.51,
+        10.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior7_L",
+      "bone": "navicular_L",
+      "name_en": "Posterior tibial tendon, point 7",
+      "name_ja": "後脛骨筋腱 7",
+      "position": [
+        54.92,
+        -832.85,
+        24.02
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "tibialis_posterior8_L",
+      "bone": "navicular_L",
+      "name_en": "Posterior tibial tendon, point 8",
+      "name_ja": "後脛骨筋腱 8",
+      "position": [
+        59.3,
+        -835.43,
+        35.71
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.9
+      }
+    },
+    {
+      "id": "flexor_digitorum1_L",
+      "bone": "tibia_L",
+      "name_en": "Flexor digitorum longus tendon, point 1",
+      "name_ja": "長趾屈筋腱 1",
+      "position": [
+        61.61,
+        -690.45,
+        -23.93
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum2_L",
+      "bone": "tibia_L",
+      "name_en": "Flexor digitorum longus tendon, point 2",
+      "name_ja": "長趾屈筋腱 2",
+      "position": [
+        56.43,
+        -735.54,
+        -22.52
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum3_L",
+      "bone": "tibia_L",
+      "name_en": "Flexor digitorum longus tendon, point 3",
+      "name_ja": "長趾屈筋腱 3",
+      "position": [
+        51.54,
+        -775.69,
+        -18.76
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum4_L",
+      "bone": "tibia_L",
+      "name_en": "Flexor digitorum longus tendon, point 4",
+      "name_ja": "長趾屈筋腱 4",
+      "position": [
+        47.12,
+        -798.87,
+        -13.73
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum5_L",
+      "bone": "tibia_L",
+      "name_en": "Flexor digitorum longus tendon, point 5",
+      "name_ja": "長趾屈筋腱 5",
+      "position": [
+        46.04,
+        -820.05,
+        -7.34
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum6_L",
+      "bone": "calcaneus_L",
+      "name_en": "Flexor digitorum longus tendon, point 6",
+      "name_ja": "長趾屈筋腱 6",
+      "position": [
+        53.37,
+        -836.33,
+        4.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole1_L",
+      "bone": "navicular_L",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 1",
+      "name_ja": "足の裏の長趾屈筋腱 1",
+      "position": [
+        61.8,
+        -845.64,
+        17.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole2_L",
+      "bone": "navicular_L",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 2",
+      "name_ja": "足の裏の長趾屈筋腱 2",
+      "position": [
+        74.64,
+        -851.9,
+        30.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole3_L",
+      "bone": "cuneiform2_L",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 3",
+      "name_ja": "足の裏の長趾屈筋腱 3",
+      "position": [
+        89.43,
+        -857.18,
+        44.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_sole4_L",
+      "bone": "metatarsal2_L",
+      "name_en": "Flexor digitorum longus tendon in the sole, point 4",
+      "name_ja": "足の裏の長趾屈筋腱 4",
+      "position": [
+        101.44,
+        -862.46,
+        57.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular1_L",
+      "bone": "navicular_L",
+      "name_en": "Transferred flexor digitorum longus tendon, point 1",
+      "name_ja": "移した長趾屈筋腱 1",
+      "position": [
+        68.16,
+        -844.25,
+        31.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular2_L",
+      "bone": "navicular_L",
+      "name_en": "Transferred flexor digitorum longus tendon, point 2",
+      "name_ja": "移した長趾屈筋腱 2",
+      "position": [
+        68.13,
+        -840.25,
+        31.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular3_L",
+      "bone": "navicular_L",
+      "name_en": "Transferred flexor digitorum longus tendon, point 3",
+      "name_ja": "移した長趾屈筋腱 3",
+      "position": [
+        68.09,
+        -833.23,
+        31.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "flexor_digitorum_navicular4_L",
+      "bone": "navicular_L",
+      "name_en": "Transferred flexor digitorum longus tendon, point 4",
+      "name_ja": "移した長趾屈筋腱 4",
+      "position": [
+        68.03,
+        -824.41,
+        31.66
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.8,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "heel_slide_screw_entry_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal osteotomy screw entry",
+      "name_ja": "踵骨骨切りのスクリューの刺入点",
+      "position": [
+        53.78,
+        -859.35,
+        -48.78
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.66
+      }
+    },
+    {
+      "id": "heel_slide_screw_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneal osteotomy screw tip",
+      "name_ja": "踵骨骨切りのスクリューの先端",
+      "position": [
+        86.56,
+        -852.53,
+        -16.95
+      ],
+      "method": "auto"
     },
     {
       "id": "lisfranc_screw_entry_L",
