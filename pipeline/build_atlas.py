@@ -29,6 +29,7 @@ import femur  # noqa: E402
 import acetabulum  # noqa: E402
 import arm  # noqa: E402
 import clavicle  # noqa: E402
+import scapular_neck  # noqa: E402
 import cuff
 import fifth_metatarsal  # noqa: E402
 import flatfoot  # noqa: E402
@@ -424,6 +425,7 @@ def main() -> None:
         clavicle.add_clavicle(lm, meshes[f"clavicle_{s}"], s)
         acromioclavicular.add_acromioclavicular(lm, meshes[f"clavicle_{s}"], meshes[f"scapula_{s}"], s)
         scapula.add_scapula(lm, meshes[f"scapula_{s}"], s)
+        scapular_neck.add_scapular_neck(lm, meshes[f"scapula_{s}"], s)
         labrum.add_labrum(lm, meshes[f"scapula_{s}"], s)
         cuff.add_cuff(lm, meshes[f"scapula_{s}"], meshes[f"humerus_{s}"], s)
         long_head.add_long_head(lm, meshes[f"scapula_{s}"], meshes[f"humerus_{s}"], s)

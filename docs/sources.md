@@ -521,6 +521,9 @@
 | 骨肉腫のよくできる場所と、生検の通り道の切除 | 大腿骨遠位・脛骨近位。通り道も一緒に切除 | 一致 (全文) | [PMC5890448](https://pmc.ncbi.nlm.nih.gov/articles/PMC5890448)、[PMC12659466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12659466) |
 | 転移のない骨肉腫の 5 年生存率 | 約 70% | 一致 (全文) | [PMC12659466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12659466)、[PMC11817002](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817002) |
 | 大腿骨遠位の骨肉腫の腫瘍用人工関節の成績 | 部品が残る割合 5 年 67.7%・10 年 52.4%、足が残る割合 10 年 98.8%、ゆるみ 19.5%、感染 15.9%、切除の長さ平均 16.7 cm | 一致 (全文) | [PMC10319677](https://pmc.ncbi.nlm.nih.gov/articles/PMC10319677) |
+| 浮遊肩の頻度 | 外傷の患者の約 0.1% | 一致 (全文) | [PMC4559540](https://pmc.ncbi.nlm.nih.gov/articles/PMC4559540) |
+| 浮遊肩の治療と関節窩の角度 (GPA) | 両方の固定 15.1° → 35.5°、鎖骨だけ 25.9° → 28.2°、手術なし 24.9° → 25.2° | 一致 (全文) | [PMC4314750](https://pmc.ncbi.nlm.nih.gov/articles/PMC4314750) |
+| 肩甲骨の関節外骨折の手術と保存療法 | 26 研究・601 例で有意差なし | 検索の要約で確認 | [PMC12969824](https://pmc.ncbi.nlm.nih.gov/articles/PMC12969824) |
 
 ## 作者が確認した推定値
 
