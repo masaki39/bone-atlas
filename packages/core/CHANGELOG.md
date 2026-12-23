@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `dupuytren-contracture` and `limited-fasciectomy`: a palmar cord that bends the MP and PIP joints of the ring finger, and its removal (`palmarCord`, `ringFingerFlexion`).
 - `talar-osteochondral-lesion` and `talar-osteochondral-transplantation`: a loose or displaced fragment of the medial talar dome, and a bone and cartilage plug placed through a medial malleolar osteotomy (`talarDomeLesion`).
 - `slap-lesion` and `slap-repair`: the upper labrum lifted off with the root of the biceps (`labrum` with `superior`), and two anchors with sutures behind it (`slapAnchors`, `slapSutures`).
 - `perthes-disease` and `perthes-varus-osteotomy`: necrosis, fragmentation and flattening of the femoral head (`perthesFemur`, with the new `flatten` of `FractureSpec`), and a femoral varus osteotomy held with a plate (`varusOsteotomyPlate`).

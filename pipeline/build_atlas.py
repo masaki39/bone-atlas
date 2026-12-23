@@ -32,6 +32,7 @@ import cuff
 import fifth_metatarsal  # noqa: E402
 import flatfoot  # noqa: E402
 import uka  # noqa: E402
+import dupuytren  # noqa: E402
 import perthes  # noqa: E402
 import foot  # noqa: E402
 import humeral_shaft  # noqa: E402
@@ -356,6 +357,7 @@ def main() -> None:
         thumb.add_thumb(lm, meshes, s)
         thumb_cmc.add_thumb_cmc(lm, meshes, s)
         flexor.add_flexor(lm, meshes, s)
+        dupuytren.add_dupuytren(lm, meshes, s)
         carpal.add_carpal_tunnel(lm, meshes, s)
         mallet.add_mallet(lm, meshes, s)
         pip.add_pip(lm, meshes, s)

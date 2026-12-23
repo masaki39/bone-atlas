@@ -612,6 +612,7 @@ export class Implants {
       case "peroneusBrevis":
       case "tibialisPosterior":
       case "flexorDigitorum":
+      case "palmarCord":
       case "heelSlideScrew":
       case "humeralShaftPlate":
       case "varusOsteotomyPlate":
@@ -979,6 +980,8 @@ export class Implants {
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "palmarCord":
+        return this.addPalmarCord(ctx, spec.side, spec.released ? "released" : spec.swollen ? "cord" : "band");
       case "tibialisPosterior":
         return this.addMedialAnkleTendon(ctx, spec.side, [["tibialis_posterior", 8]], spec.swollen ? this.materials.inflamed : this.materials.paleTendon, spec.swollen ? 1.45 : 1, "tibialis-posterior");
       case "flexorDigitorum":
@@ -2160,6 +2163,25 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 薬指へ向かう手掌腱膜の束。band: 薄い帯、cord: 太く縮んだ索 (指が曲がると、点の間をまっすぐ張る)、released: 手首側の端だけ */
+  private addPalmarCord(ctx: SceneContext, side: Side, state: "band" | "cord" | "released"): void {
+    const ids = Array.from({ length: 9 }, (_, i) => `palmar_cord${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const base = ctx.segmentFor(`metacarpal4_${side}`, ctx.local(ids[0]));
+    base.updateWorldMatrix(true, false);
+    const q = ids.map((id): BellyPoint => {
+      const seg = ctx.segmentFor(ctx.atlas.landmark(id).bone, ctx.local(id));
+      seg.updateWorldMatrix(true, false);
+      const { w, h } = ctx.atlas.landmark(id).meta as { w: number; h: number };
+      return { p: base.worldToLocal(seg.localToWorld(v3(ctx.local(id)))), w: state === "band" ? 2.2 : w, h: state === "band" ? 0.5 : h };
+    });
+    // 縮んだ索は関節の凹みに沿わず、手のひらから中節骨の付け根までほぼまっすぐ張る
+    if (state === "cord") for (const [i, t] of [[3, 0.24], [4, 0.46], [5, 0.66], [6, 0.85]]) q[i].p.lerp(q[2].p.clone().lerp(q[7].p, t), 0.8);
+    const mesh = new THREE.Mesh(bellyTube(state === "released" ? q.slice(0, 2) : q, new THREE.Vector3(1, 0, 0), [1, 1]), this.materials.tendon); // 淡い色では骨に紛れる
+    mesh.name = `palmar-cord-${side}`;
+    this.attach(ctx, `metacarpal4_${side}`, ctx.local(ids[0]), mesh);
   }
 
   /** 外果のうしろを回り、第5中足骨の基部の外側に付く短腓骨筋腱 */

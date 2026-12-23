@@ -32,7 +32,7 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     return atlas.landmarks.has(`radial_shaft_lateral_${side}`) ? forearmAxes(get, side as Side) : null;
   }
   // 手の骨の長軸に沿った座標系: 原点・近位・橈側の 3 点から作る (a は掌側)
-  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PIP_FRAME ? ["finger2_pip", "finger2_pip_axis", "finger2_pip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : null;
+  const ray = name === MC5_FRAME ? ["metacarpal5_head", "metacarpal5_base", "metacarpal5_radial"] : name === THUMB_FRAME ? ["thumb_mp", "thumb_axis", "thumb_radial"] : name === DIP_FRAME ? ["finger2_dip", "finger2_dip_axis", "finger2_dip_radial"] : name === PIP_FRAME ? ["finger2_pip", "finger2_pip_axis", "finger2_pip_radial"] : name === PP_FRAME ? ["finger2_pp", "finger2_pp_axis", "finger2_pp_radial"] : name === RING_FRAME ? ["finger4_mp", "finger4_mp_axis", "finger4_mp_radial"] : null;
   if (ray && atlas.landmarks.has(`${ray[0]}_${side}`)) {
     const [origin, base, radial] = ray.map((x) => atlas.landmark(`${x}_${side}`).position);
     const up = normalize(sub(base, origin));
@@ -1251,6 +1251,24 @@ export function metacarpalNeckFracture(side: Side, m: { angulation?: number } = 
     { bone: `metacarpal5_${side}`, frame, fragments: [{ planes: [MC5_NECK] }, { planes: [], pivot, rotate: [-deg, 0, 0] }] },
     { bone: `finger5_${side}`, frame, fragments: [{ planes: [], shift: [0, u * c - a * s - u, u * s + a * c - a] }] },
   ];
+}
+
+/** 薬指の MP 関節の中心 (中手骨頭) を原点とする、基節骨の長軸の座標系と、その中での PIP 関節の中心 */
+const RING_FRAME = "finger4Mp";
+const RING_PIP: Local = [0, -44.4, 3.9];
+
+/** 薬指の MP 関節と PIP 関節を曲げる (度)。基準は、モデルの伸ばした指 */
+export function ringFingerFlexion(side: Side, m: { mp?: number; pip?: number } = {}): FractureSpec {
+  const { mp = 0, pip = 0 } = m;
+  const r = (-mp * Math.PI) / 180;
+  const [, u, a] = RING_PIP;
+  // 中節骨から先は、基節骨の動きで運ばれた PIP 関節のまわりに、2 つの角度の和だけ回る
+  const shift: Local = [0, u * Math.cos(r) - a * Math.sin(r) - u, u * Math.sin(r) + a * Math.cos(r) - a];
+  return {
+    bone: `finger4_${side}`,
+    frame: `${RING_FRAME}_${side}`,
+    fragments: [{ planes: [{ n: [0, 1, 0], k: RING_PIP[1] + 2 }], whole: true, rotate: [-mp, 0, 0] }, { planes: [], whole: true, pivot: RING_PIP, rotate: [-mp - pip, 0, 0], shift }],
+  };
 }
 
 // ------------------------------------------------------------ 母指
