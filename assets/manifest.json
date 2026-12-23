@@ -3681,6 +3681,534 @@
       }
     },
     {
+      "id": "discoid_meniscus1_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 1",
+      "name_ja": "外側円板状半月の外縁 1",
+      "position": [
+        -106.33,
+        -441.67,
+        3.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 13.5,
+        "cz": 0.0,
+        "b1": 2.59,
+        "b2": 2.42,
+        "b3": 1.99,
+        "b4": 1.51,
+        "b5": 1.03,
+        "b6": 0.55
+      }
+    },
+    {
+      "id": "discoid_meniscus2_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 2",
+      "name_ja": "外側円板状半月の外縁 2",
+      "position": [
+        -105.87,
+        -441.69,
+        7.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 13.04,
+        "cz": -4.14,
+        "b1": 2.32,
+        "b2": 2.85,
+        "b3": 2.27,
+        "b4": 1.76,
+        "b5": 1.17,
+        "b6": 0.58
+      }
+    },
+    {
+      "id": "discoid_meniscus3_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 3",
+      "name_ja": "外側円板状半月の外縁 3",
+      "position": [
+        -104.52,
+        -442.2,
+        11.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 11.69,
+        "cz": -8.0,
+        "b1": 2.26,
+        "b2": 3.56,
+        "b3": 2.92,
+        "b4": 2.36,
+        "b5": 1.75,
+        "b6": 1.08
+      }
+    },
+    {
+      "id": "discoid_meniscus4_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 4",
+      "name_ja": "外側円板状半月の外縁 4",
+      "position": [
+        -102.38,
+        -441.83,
+        14.42
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 9.55,
+        "cz": -11.31,
+        "b1": 1.88,
+        "b2": 3.15,
+        "b3": 2.58,
+        "b4": 2.01,
+        "b5": 1.41,
+        "b6": 0.72
+      }
+    },
+    {
+      "id": "discoid_meniscus5_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 5",
+      "name_ja": "外側円板状半月の外縁 5",
+      "position": [
+        -99.58,
+        -441.88,
+        16.96
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 6.75,
+        "cz": -13.86,
+        "b1": 2.16,
+        "b2": 3.08,
+        "b3": 2.55,
+        "b4": 2.01,
+        "b5": 1.45,
+        "b6": 0.77
+      }
+    },
+    {
+      "id": "discoid_meniscus6_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 6",
+      "name_ja": "外側円板状半月の外縁 6",
+      "position": [
+        -96.32,
+        -441.74,
+        18.56
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 3.49,
+        "cz": -15.45,
+        "b1": 2.03,
+        "b2": 2.68,
+        "b3": 2.2,
+        "b4": 1.73,
+        "b5": 1.24,
+        "b6": 0.62
+      }
+    },
+    {
+      "id": "discoid_meniscus7_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 7",
+      "name_ja": "外側円板状半月の外縁 7",
+      "position": [
+        -92.83,
+        -440.92,
+        19.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 0.0,
+        "cz": -16.0,
+        "b1": 0.79,
+        "b2": 1.13,
+        "b3": 1.1,
+        "b4": 0.72,
+        "b5": 0.31,
+        "b6": -0.19
+      }
+    },
+    {
+      "id": "discoid_meniscus8_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 8",
+      "name_ja": "外側円板状半月の外縁 8",
+      "position": [
+        -89.98,
+        -441.02,
+        18.56
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -2.85,
+        "cz": -15.45,
+        "b1": 0.43,
+        "b2": 0.6,
+        "b3": 0.78,
+        "b4": 0.62,
+        "b5": 0.3,
+        "b6": -0.09
+      }
+    },
+    {
+      "id": "discoid_meniscus9_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 9",
+      "name_ja": "外側円板状半月の外縁 9",
+      "position": [
+        -87.33,
+        -441.33,
+        16.96
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -5.5,
+        "cz": -13.86,
+        "b1": 0.14,
+        "b2": 0.35,
+        "b3": 0.65,
+        "b4": 0.68,
+        "b5": 0.46,
+        "b6": 0.21
+      }
+    },
+    {
+      "id": "discoid_meniscus10_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 10",
+      "name_ja": "外側円板状半月の外縁 10",
+      "position": [
+        -85.05,
+        -441.88,
+        14.42
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -7.78,
+        "cz": -11.31,
+        "b1": 0.29,
+        "b2": 0.59,
+        "b3": 0.88,
+        "b4": 0.93,
+        "b5": 0.85,
+        "b6": 0.77
+      }
+    },
+    {
+      "id": "discoid_meniscus11_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 11",
+      "name_ja": "外側円板状半月の外縁 11",
+      "position": [
+        -83.3,
+        -441.52,
+        11.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -9.53,
+        "cz": -8.0,
+        "b1": 0.33,
+        "b2": 0.55,
+        "b3": 0.59,
+        "b4": 0.3,
+        "b5": 0.33,
+        "b6": 0.41
+      }
+    },
+    {
+      "id": "discoid_meniscus12_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 12",
+      "name_ja": "外側円板状半月の外縁 12",
+      "position": [
+        -82.2,
+        -440.77,
+        7.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -10.63,
+        "cz": -4.14,
+        "b1": -0.2,
+        "b2": -0.17,
+        "b3": -0.29,
+        "b4": -0.67,
+        "b5": -0.55,
+        "b6": -0.34
+      }
+    },
+    {
+      "id": "discoid_meniscus13_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 13",
+      "name_ja": "外側円板状半月の外縁 13",
+      "position": [
+        -81.83,
+        -440.6,
+        3.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -11.0,
+        "cz": 0.0,
+        "b1": -0.33,
+        "b2": -0.42,
+        "b3": -0.84,
+        "b4": -1.06,
+        "b5": -0.85,
+        "b6": -0.51
+      }
+    },
+    {
+      "id": "discoid_meniscus14_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 14",
+      "name_ja": "外側円板状半月の外縁 14",
+      "position": [
+        -82.2,
+        -440.99,
+        -1.03
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -10.63,
+        "cz": 4.14,
+        "b1": -0.31,
+        "b2": -0.61,
+        "b3": -0.88,
+        "b4": -0.86,
+        "b5": -0.56,
+        "b6": -0.12
+      }
+    },
+    {
+      "id": "discoid_meniscus15_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 15",
+      "name_ja": "外側円板状半月の外縁 15",
+      "position": [
+        -83.3,
+        -442.05,
+        -4.89
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -9.53,
+        "cz": 8.0,
+        "b1": -0.13,
+        "b2": -0.23,
+        "b3": -0.22,
+        "b4": 0.06,
+        "b5": 0.43,
+        "b6": 0.94
+      }
+    },
+    {
+      "id": "discoid_meniscus16_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 16",
+      "name_ja": "外側円板状半月の外縁 16",
+      "position": [
+        -85.05,
+        -443.1,
+        -8.21
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -7.78,
+        "cz": 11.31,
+        "b1": 0.14,
+        "b2": 0.28,
+        "b3": 0.59,
+        "b4": 1.01,
+        "b5": 1.43,
+        "b6": 1.99
+      }
+    },
+    {
+      "id": "discoid_meniscus17_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 17",
+      "name_ja": "外側円板状半月の外縁 17",
+      "position": [
+        -87.33,
+        -443.85,
+        -10.75
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -5.5,
+        "cz": 13.86,
+        "b1": 0.4,
+        "b2": 0.84,
+        "b3": 1.28,
+        "b4": 1.72,
+        "b5": 2.17,
+        "b6": 2.73
+      }
+    },
+    {
+      "id": "discoid_meniscus18_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 18",
+      "name_ja": "外側円板状半月の外縁 18",
+      "position": [
+        -89.98,
+        -443.82,
+        -12.35
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -2.85,
+        "cz": 15.45,
+        "b1": 0.43,
+        "b2": 0.86,
+        "b3": 1.29,
+        "b4": 1.71,
+        "b5": 2.18,
+        "b6": 2.71
+      }
+    },
+    {
+      "id": "discoid_meniscus19_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 19",
+      "name_ja": "外側円板状半月の外縁 19",
+      "position": [
+        -92.83,
+        -443.58,
+        -12.89
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 0.0,
+        "cz": 16.0,
+        "b1": 0.39,
+        "b2": 0.78,
+        "b3": 1.17,
+        "b4": 1.56,
+        "b5": 2.0,
+        "b6": 2.47
+      }
+    },
+    {
+      "id": "discoid_meniscus20_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 20",
+      "name_ja": "外側円板状半月の外縁 20",
+      "position": [
+        -96.32,
+        -443.1,
+        -12.35
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 3.49,
+        "cz": 15.45,
+        "b1": 0.33,
+        "b2": 0.66,
+        "b3": 0.98,
+        "b4": 1.31,
+        "b5": 1.64,
+        "b6": 1.98
+      }
+    },
+    {
+      "id": "discoid_meniscus21_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 21",
+      "name_ja": "外側円板状半月の外縁 21",
+      "position": [
+        -99.58,
+        -442.26,
+        -10.75
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 6.75,
+        "cz": 13.86,
+        "b1": 0.19,
+        "b2": 0.38,
+        "b3": 0.56,
+        "b4": 0.75,
+        "b5": 0.94,
+        "b6": 1.14
+      }
+    },
+    {
+      "id": "discoid_meniscus22_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 22",
+      "name_ja": "外側円板状半月の外縁 22",
+      "position": [
+        -102.38,
+        -441.23,
+        -8.21
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 9.55,
+        "cz": 11.31,
+        "b1": 0.02,
+        "b2": 0.04,
+        "b3": 0.06,
+        "b4": 0.08,
+        "b5": 0.1,
+        "b6": 0.12
+      }
+    },
+    {
+      "id": "discoid_meniscus23_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 23",
+      "name_ja": "外側円板状半月の外縁 23",
+      "position": [
+        -104.52,
+        -440.58,
+        -4.89
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 11.69,
+        "cz": 8.0,
+        "b1": 0.27,
+        "b2": 0.11,
+        "b3": -0.05,
+        "b4": -0.21,
+        "b5": -0.37,
+        "b6": -0.53
+      }
+    },
+    {
+      "id": "discoid_meniscus24_R",
+      "bone": "tibia_R",
+      "name_en": "Discoid lateral meniscus, outer edge 24",
+      "name_ja": "外側円板状半月の外縁 24",
+      "position": [
+        -105.87,
+        -440.94,
+        -1.03
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 13.04,
+        "cz": 4.14,
+        "b1": 1.37,
+        "b2": 1.15,
+        "b3": 0.82,
+        "b4": 0.49,
+        "b5": 0.15,
+        "b6": -0.18
+      }
+    },
+    {
       "id": "distal_plate1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral plate, point 1",
@@ -29532,6 +30060,534 @@
       "method": "auto",
       "meta": {
         "clearance": 7.5
+      }
+    },
+    {
+      "id": "discoid_meniscus1_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 1",
+      "name_ja": "外側円板状半月の外縁 1",
+      "position": [
+        106.14,
+        -441.34,
+        3.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -13.5,
+        "cz": 0.0,
+        "b1": 2.37,
+        "b2": 2.12,
+        "b3": 1.55,
+        "b4": 0.92,
+        "b5": 0.42,
+        "b6": 0.05
+      }
+    },
+    {
+      "id": "discoid_meniscus2_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 2",
+      "name_ja": "外側円板状半月の外縁 2",
+      "position": [
+        105.68,
+        -441.51,
+        7.39
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -13.04,
+        "cz": -4.14,
+        "b1": 2.21,
+        "b2": 2.68,
+        "b3": 2.03,
+        "b4": 1.33,
+        "b5": 0.67,
+        "b6": 0.21
+      }
+    },
+    {
+      "id": "discoid_meniscus3_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 3",
+      "name_ja": "外側円板状半月の外縁 3",
+      "position": [
+        104.33,
+        -442.15,
+        11.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -11.69,
+        "cz": -8.0,
+        "b1": 2.23,
+        "b2": 3.37,
+        "b3": 2.84,
+        "b4": 2.12,
+        "b5": 1.36,
+        "b6": 0.85
+      }
+    },
+    {
+      "id": "discoid_meniscus4_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 4",
+      "name_ja": "外側円板状半月の外縁 4",
+      "position": [
+        102.19,
+        -442.0,
+        14.56
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -9.55,
+        "cz": -11.31,
+        "b1": 1.97,
+        "b2": 3.16,
+        "b3": 2.69,
+        "b4": 2.0,
+        "b5": 1.22,
+        "b6": 0.7
+      }
+    },
+    {
+      "id": "discoid_meniscus5_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 5",
+      "name_ja": "外側円板状半月の外縁 5",
+      "position": [
+        99.39,
+        -441.71,
+        17.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -6.75,
+        "cz": -13.86,
+        "b1": 1.94,
+        "b2": 2.77,
+        "b3": 2.28,
+        "b4": 1.64,
+        "b5": 0.92,
+        "b6": 0.42
+      }
+    },
+    {
+      "id": "discoid_meniscus6_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 6",
+      "name_ja": "外側円板状半月の外縁 6",
+      "position": [
+        96.13,
+        -441.41,
+        18.7
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -3.49,
+        "cz": -15.45,
+        "b1": 1.65,
+        "b2": 2.27,
+        "b3": 1.72,
+        "b4": 1.14,
+        "b5": 0.57,
+        "b6": 0.12
+      }
+    },
+    {
+      "id": "discoid_meniscus7_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 7",
+      "name_ja": "外側円板状半月の外縁 7",
+      "position": [
+        92.64,
+        -440.98,
+        19.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 0.0,
+        "cz": -16.0,
+        "b1": 0.98,
+        "b2": 1.18,
+        "b3": 0.92,
+        "b4": 0.43,
+        "b5": 0.06,
+        "b6": -0.31
+      }
+    },
+    {
+      "id": "discoid_meniscus8_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 8",
+      "name_ja": "外側円板状半月の外縁 8",
+      "position": [
+        89.79,
+        -440.89,
+        18.7
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 2.85,
+        "cz": -15.45,
+        "b1": 0.21,
+        "b2": 0.39,
+        "b3": 0.44,
+        "b4": 0.15,
+        "b5": -0.12,
+        "b6": -0.4
+      }
+    },
+    {
+      "id": "discoid_meniscus9_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 9",
+      "name_ja": "外側円板状半月の外縁 9",
+      "position": [
+        87.14,
+        -441.43,
+        17.11
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 5.5,
+        "cz": -13.86,
+        "b1": 0.27,
+        "b2": 0.55,
+        "b3": 0.78,
+        "b4": 0.5,
+        "b5": 0.31,
+        "b6": 0.14
+      }
+    },
+    {
+      "id": "discoid_meniscus10_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 10",
+      "name_ja": "外側円板状半月の外縁 10",
+      "position": [
+        84.86,
+        -441.81,
+        14.56
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 7.78,
+        "cz": -11.31,
+        "b1": 0.39,
+        "b2": 0.7,
+        "b3": 0.96,
+        "b4": 0.69,
+        "b5": 0.59,
+        "b6": 0.52
+      }
+    },
+    {
+      "id": "discoid_meniscus11_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 11",
+      "name_ja": "外側円板状半月の外縁 11",
+      "position": [
+        83.11,
+        -441.49,
+        11.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 9.53,
+        "cz": -8.0,
+        "b1": 0.37,
+        "b2": 0.29,
+        "b3": 0.39,
+        "b4": 0.2,
+        "b5": 0.16,
+        "b6": 0.2
+      }
+    },
+    {
+      "id": "discoid_meniscus12_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 12",
+      "name_ja": "外側円板状半月の外縁 12",
+      "position": [
+        82.01,
+        -440.77,
+        7.39
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 10.63,
+        "cz": -4.14,
+        "b1": -0.07,
+        "b2": -0.28,
+        "b3": -0.61,
+        "b4": -0.71,
+        "b5": -0.66,
+        "b6": -0.52
+      }
+    },
+    {
+      "id": "discoid_meniscus13_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 13",
+      "name_ja": "外側円板状半月の外縁 13",
+      "position": [
+        81.64,
+        -440.6,
+        3.25
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 11.0,
+        "cz": 0.0,
+        "b1": -0.35,
+        "b2": -0.75,
+        "b3": -1.09,
+        "b4": -1.09,
+        "b5": -0.93,
+        "b6": -0.69
+      }
+    },
+    {
+      "id": "discoid_meniscus14_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 14",
+      "name_ja": "外側円板状半月の外縁 14",
+      "position": [
+        82.01,
+        -441.11,
+        -0.89
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 10.63,
+        "cz": 4.14,
+        "b1": -0.4,
+        "b2": -0.8,
+        "b3": -0.9,
+        "b4": -0.79,
+        "b5": -0.51,
+        "b6": -0.19
+      }
+    },
+    {
+      "id": "discoid_meniscus15_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 15",
+      "name_ja": "外側円板状半月の外縁 15",
+      "position": [
+        83.11,
+        -442.12,
+        -4.75
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 9.53,
+        "cz": 8.0,
+        "b1": -0.22,
+        "b2": -0.26,
+        "b3": -0.17,
+        "b4": 0.07,
+        "b5": 0.44,
+        "b6": 0.82
+      }
+    },
+    {
+      "id": "discoid_meniscus16_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 16",
+      "name_ja": "外側円板状半月の外縁 16",
+      "position": [
+        84.86,
+        -443.04,
+        -8.06
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 7.78,
+        "cz": 11.31,
+        "b1": 0.08,
+        "b2": 0.23,
+        "b3": 0.51,
+        "b4": 0.92,
+        "b5": 1.33,
+        "b6": 1.75
+      }
+    },
+    {
+      "id": "discoid_meniscus17_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 17",
+      "name_ja": "外側円板状半月の外縁 17",
+      "position": [
+        87.14,
+        -443.75,
+        -10.61
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 5.5,
+        "cz": 13.86,
+        "b1": 0.36,
+        "b2": 0.78,
+        "b3": 1.19,
+        "b4": 1.61,
+        "b5": 2.03,
+        "b6": 2.45
+      }
+    },
+    {
+      "id": "discoid_meniscus18_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 18",
+      "name_ja": "外側円板状半月の外縁 18",
+      "position": [
+        89.79,
+        -443.68,
+        -12.21
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 2.85,
+        "cz": 15.45,
+        "b1": 0.4,
+        "b2": 0.79,
+        "b3": 1.19,
+        "b4": 1.58,
+        "b5": 1.98,
+        "b6": 2.38
+      }
+    },
+    {
+      "id": "discoid_meniscus19_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 19",
+      "name_ja": "外側円板状半月の外縁 19",
+      "position": [
+        92.64,
+        -443.39,
+        -12.75
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": 0.0,
+        "cz": 16.0,
+        "b1": 0.35,
+        "b2": 0.69,
+        "b3": 1.04,
+        "b4": 1.39,
+        "b5": 1.74,
+        "b6": 2.09
+      }
+    },
+    {
+      "id": "discoid_meniscus20_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 20",
+      "name_ja": "外側円板状半月の外縁 20",
+      "position": [
+        96.13,
+        -442.84,
+        -12.21
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -3.49,
+        "cz": 15.45,
+        "b1": 0.26,
+        "b2": 0.52,
+        "b3": 0.77,
+        "b4": 1.03,
+        "b5": 1.29,
+        "b6": 1.55
+      }
+    },
+    {
+      "id": "discoid_meniscus21_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 21",
+      "name_ja": "外側円板状半月の外縁 21",
+      "position": [
+        99.39,
+        -442.09,
+        -10.61
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -6.75,
+        "cz": 13.86,
+        "b1": 0.13,
+        "b2": 0.26,
+        "b3": 0.4,
+        "b4": 0.53,
+        "b5": 0.66,
+        "b6": 0.79
+      }
+    },
+    {
+      "id": "discoid_meniscus22_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 22",
+      "name_ja": "外側円板状半月の外縁 22",
+      "position": [
+        102.19,
+        -441.28,
+        -8.06
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -9.55,
+        "cz": 11.31,
+        "b1": -0.0,
+        "b2": -0.01,
+        "b3": -0.01,
+        "b4": -0.01,
+        "b5": -0.01,
+        "b6": -0.02
+      }
+    },
+    {
+      "id": "discoid_meniscus23_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 23",
+      "name_ja": "外側円板状半月の外縁 23",
+      "position": [
+        104.33,
+        -440.63,
+        -4.75
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -11.69,
+        "cz": 8.0,
+        "b1": 0.27,
+        "b2": 0.0,
+        "b3": -0.25,
+        "b4": -0.39,
+        "b5": -0.53,
+        "b6": -0.67
+      }
+    },
+    {
+      "id": "discoid_meniscus24_L",
+      "bone": "tibia_L",
+      "name_en": "Discoid lateral meniscus, outer edge 24",
+      "name_ja": "外側円板状半月の外縁 24",
+      "position": [
+        105.68,
+        -440.86,
+        -0.89
+      ],
+      "method": "auto",
+      "meta": {
+        "cx": -13.04,
+        "cz": 4.14,
+        "b1": 1.42,
+        "b2": 1.03,
+        "b3": 0.57,
+        "b4": 0.1,
+        "b5": -0.17,
+        "b6": -0.44
       }
     },
     {

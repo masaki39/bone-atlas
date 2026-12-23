@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `discoid-meniscus` and `discoid-meniscus-saucerization`: a disc-shaped lateral meniscus, trimmed to an 8 mm rim and sutured at the front (`menisci` with `swollen`, `discoidSutures`).
 - `meniscus-root-tear` and `meniscus-root-repair`: the medial meniscus loses its posterior root and extrudes, then sutures through a tibial tunnel (`menisci` with `retracted` / `moved`, `rootTunnel`, `rootSuture`).
 - `calcific-tendinitis` and `calcific-tendinitis-lavage`: a calcium deposit in the supraspinatus tendon (`supraspinatus` with `swollen`), then needling and lavage (`calcificNeedle`).
 - `ulnar-impaction-syndrome` and `ulnar-shortening-osteotomy`: a long ulna pressing on the lunate, then a 3 mm slice removed and plated (`longUlna`).

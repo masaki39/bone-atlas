@@ -97,6 +97,8 @@ const pclTorn: SceneSpec = { fractures: anteriorTibialTranslation("L", -10), sof
 const MENISCUS_FOCUS = ["meniscus_medial6_L", "meniscus_lateral6_L", "meniscus_medial1_L", "meniscus_medial11_L"];
 const MENISCUS_HIDDEN = ["femur_L", "patella_L", ...["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`)];
 const meniscusTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", torn: true }] };
+/** 外側円板状半月 (左) */
+const discoid: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", swollen: true }] };
 /** 内側半月板の後根断裂 (左) */
 const rootTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", retracted: true }] };
 
@@ -1311,6 +1313,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The angle (about 50° to the joint surface) and width (4.5 mm) of the tunnel, the number and position of the sutures and the size of the button", "The extrusion that remains after surgery (up to 1.5 mm)", "The cartilage, the cruciate ligaments and the arthroscope are not drawn"],
+    },
+  },
+  {
+    id: "discoid-meniscus",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "外側円板状半月 (左)",
+    name_en: "Discoid lateral meniscus (left)",
+    summary: "生まれつき外側の半月板が厚い円板の形をしていて、脛骨の外側の関節面をおおう。大腿骨を外して上から見た図 (下が前、左が内側)。関節面をすべておおう完全型を示す。",
+    points: [
+      "ほとんどが外側にでき、頻度は 0.4〜17% と報告に幅がある。日本や韓国に多い",
+      "症状のない人が多い。両膝にあることもあるので、反対の膝も確かめる",
+      "厚くて血管と線維の並びも正常と違うため、裂けやすい",
+      "子どもの膝の痛み、引っかかり、曲げ伸ばしのときの「コクッ」という音や、伸びにくさで見つかる",
+      "形で分ける Watanabe 分類がよく使われる: 完全型、不完全型、うしろの付着がない Wrisberg 型",
+    ],
+    groups: GROUPS,
+    focus: MENISCUS_FOCUS,
+    hidden: MENISCUS_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "menisci", side: "L" }] },
+    after: discoid,
+    beforeLabel: "正常",
+    afterLabel: "円板状半月",
+    assumptions: ["大人の骨で示している", "円板の輪郭と厚み (外縁 5 mm、中央 3.5 mm)。実際にはもっと厚いことがある", "関節軟骨と靱帯は描いていない"],
+    en: {
+      name: "Discoid lateral meniscus (left)",
+      summary: "The lateral meniscus is a thick disc from birth and covers the outer joint surface of the tibia. Seen from above with the femur removed (front at the bottom, medial on the left). The complete type, which covers the whole surface, is shown.",
+      points: [
+        "Nearly all are lateral. The reported frequency varies from 0.4% to 17% and is higher in Japan and Korea",
+        "Many people have no symptoms. Both knees may be affected, so the other knee should be checked",
+        "It is thick, and its blood supply and fibers are not arranged normally, so it tears easily",
+        "In children it shows up as pain, catching, a clunk on bending and straightening, or loss of full extension",
+        "The Watanabe classification by shape is widely used: complete, incomplete, and the Wrisberg type without a posterior attachment",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Discoid meniscus",
+      assumptions: ["Shown on adult bones", "The outline and thickness of the disc (5 mm at the edge, 3.5 mm at the center); real ones can be thicker", "The cartilage and the ligaments are not drawn"],
+    },
+  },
+  {
+    id: "discoid-meniscus-saucerization",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "円板状半月の形成術と縫合 (左)",
+    name_en: "Saucerization and repair of a discoid meniscus (left)",
+    summary: "関節鏡で円板の中央 (赤) を切り取り、外の縁を残して三日月形に整える (saucerization)。縁がゆるいときは、関節包に縫い留める。大腿骨を外して上から見た図。",
+    points: [
+      "症状があるときに行う。症状のないものは手術をせずに経過をみる",
+      "残す縁の幅は 6〜8 mm がすすめられてきた",
+      "昔は半月板をすべて取り除いたが、外側の変形性膝関節症が多かったため、いまは縁を残す",
+      "子ども 56 膝の研究では 44 膝で縁がゆるく、前側のゆるみが最も多かった。切ったあとに縁の安定を確かめ、必要なら縫う",
+      "同じ研究では 17.9% が再手術を受けた。15 年以上追った別の研究では、半数近くが再手術を受けた",
+    ],
+    groups: GROUPS,
+    focus: MENISCUS_FOCUS,
+    hidden: MENISCUS_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: discoid,
+    after: { soft: none, jointLigaments: [{ kind: "menisci", side: "L", swollen: true, released: true }], implants: [{ kind: "discoidSutures", side: "L" }] },
+    steps: (before, after) => [
+      { ...before, jointLigaments: [{ kind: "menisci", side: "L", swollen: true, torn: true }] },
+      { ...after, implants: [] },
+    ],
+    stepLabels: ["切り取る中央の範囲 (赤) を決める", "中央を切り取り、縁を三日月形に整える", "ゆるい前の縁を、関節包に縫い留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "大人の骨で示している", "残す縁の幅は 8 mm とした。円板の輪郭と厚みは図示のために決めた値", "糸の本数と位置", "関節軟骨・関節包・関節鏡は描いていない"],
+    en: {
+      name: "Saucerization and repair of a discoid meniscus (left)",
+      summary: "Through an arthroscope, the middle of the disc (red) is cut away and the outer rim is left in a crescent shape (saucerization). If the rim is loose, it is sutured to the joint capsule. Seen from above with the femur removed.",
+      points: [
+        "Done when there are symptoms. A discoid meniscus without symptoms is observed",
+        "Leaving a rim of 6–8 mm has been the usual advice",
+        "The whole meniscus used to be removed, but osteoarthritis of the outer side was common, so the rim is now kept",
+        "In a study of 56 knees in children, the rim was loose in 44, most often at the front. Its stability is checked after trimming, and it is sutured if needed",
+        "In the same study 17.9% had another operation. In another study followed for 15 years or more, nearly half did",
+      ],
+      steps: ["Mark the central part to be removed (red)", "Cut away the middle and shape the rim into a crescent", "Suture the loose front edge to the joint capsule"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "Shown on adult bones", "The rim is left 8 mm wide. The outline and thickness of the disc are chosen for illustration", "The number and position of the sutures", "The cartilage, the joint capsule and the arthroscope are not drawn"],
     },
   },
   {
