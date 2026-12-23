@@ -1,4 +1,4 @@
-import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -14,6 +14,12 @@ const OVERLAYS: SceneSpec["overlays"] = ["legAxisL"];
 const VARUS = 9;
 const CORRECTION = 9;
 const varus: SceneSpec = { fractures: proximalTibia("L", { varus: VARUS }), soft: none, overlays: OVERLAYS };
+
+/** 大腿骨遠位の外反と、荷重線を膝の中央へ戻す矯正 (度) */
+const VALGUS = 8;
+const VARUS_OPENING = 11;
+const valgus: SceneSpec = { fractures: distalFemoralValgus("L", { valgus: VALGUS }), soft: none, overlays: OVERLAYS };
+const DFO_FOCUS = ["distal_plate10_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 
 /** 下腿の全長を写す */
 const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus_L", "medial_malleolus_L"];
@@ -216,6 +222,85 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Corrected",
       assumptions: [STEP_ASSUMPTION_EN, "The cut, the position of the hinge and the 9° opening are chosen so that the weight-bearing line comes close to the target in this model", "The shape and position of the plate and screws. The second, anterior cut behind the tibial tuberosity (biplanar osteotomy) is not drawn, and a faint line of the cut is visible on the lateral cortex that is kept"],
+    },
+  },
+  {
+    id: "valgus-knee",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "外反膝と荷重線 (左、X 脚)",
+    name_en: "Valgus knee and the weight-bearing line (left, knock knee)",
+    summary: "大腿骨の遠位が外反すると、骨頭の中心と足関節の中心を結ぶ荷重線が膝の外側へ移り、外側の関節面に荷重が集まる。",
+    points: [
+      "HKA (股関節・膝・足関節の中心のなす角) は 180° がまっすぐで、180° を超えると外反",
+      "内反膝では脛骨の近位に、外反膝では大腿骨の遠位に、変形のもとがあることが多い",
+      "外側の軟骨と半月板に負担がかかり、外側型の変形性膝関節症につながる",
+      "膝蓋骨が外側へ引かれやすくなる",
+    ],
+    groups: GROUPS,
+    focus: WHOLE_LEG,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: { soft: none, overlays: OVERLAYS },
+    after: valgus,
+    beforeLabel: "もとの形",
+    afterLabel: "外反膝",
+    assumptions: ["大腿骨遠位の外反 8° は図示のために決めた値。実際には、外側顆の形や関節裂隙の狭小化も加わる", "もとの形は臥位の 1 体のもので、約 2° の外反。立って荷重したときの値とは異なる"],
+    en: {
+      name: "Valgus knee and the weight-bearing line (left, knock knee)",
+      summary: "When the distal femur bends into valgus, the line from the centre of the femoral head to the centre of the ankle moves to the lateral side of the knee, and the load concentrates there.",
+      points: [
+        "HKA is the angle between the centres of the hip, knee and ankle: 180° is straight and more than 180° is valgus",
+        "The deformity is usually in the proximal tibia in a varus knee and in the distal femur in a valgus knee",
+        "The lateral cartilage and meniscus are overloaded, which leads to lateral osteoarthritis",
+        "The patella tends to be pulled laterally",
+      ],
+      beforeLabel: "Original shape",
+      afterLabel: "Valgus knee",
+      assumptions: ["The 8° valgus of the distal femur is chosen for illustration. In patients, the shape of the lateral condyle and joint space narrowing also contribute", "The original shape comes from one person lying down and is about 2° valgus; values differ when standing"],
+    },
+  },
+  {
+    id: "distal-femoral-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "大腿骨遠位骨切り術 (左、外側開大式)",
+    name_en: "Lateral opening-wedge distal femoral osteotomy (left)",
+    summary: "大腿骨の外側から内転筋結節の近くへ向けて骨を切り、内側の皮質を残して外側を開く。荷重線を膝の中央へ戻し、外側のプレートで固定する。",
+    points: [
+      "外反膝に外側型の関節症や軟骨・半月板の傷みを伴い、内側が保たれている、比較的若い人に行う",
+      "ふつうは荷重線が膝の中央を通る、まっすぐな下肢を目標にする",
+      "内側の皮質は 5〜10 mm 残して支点にする。骨のすき間には、骨や人工骨を詰めることが多い",
+      "内側からくさび形に骨を取って閉じる方法 (閉鎖式) もある。まとめた報告では、成績にはっきりした差はない",
+      "人工関節に換えずに済んでいる割合は、5 年で 74〜88%、10 年で 74〜90%、15 年で 45〜79%。プレートが当たって抜くことが多い",
+    ],
+    groups: GROUPS,
+    focus: DFO_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: valgus,
+    after: { fractures: distalFemoralValgus("L", { valgus: VALGUS, opening: VARUS_OPENING }), soft: none, overlays: OVERLAYS, ghost: ["patella_L"], implants: [{ kind: "condyleScrews", side: "L" }, { kind: "distalFemoralPlate", side: "L" }] },
+    steps: (before, after) => [{ ...before, ghost: ["patella_L"], fractures: distalFemoralValgus("L", { valgus: VALGUS, opening: 0 }) }, { ...after, implants: [] }],
+    stepLabels: ["外側から、内側の皮質の手前まで骨を切る", "外側を開いて、荷重線を膝の中央へ戻す", "外側のプレートで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "矯正後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの線と支点の位置、開く角度 11° は、このモデルで荷重線が膝の中央を通るように決めた値", "プレートとスクリューの形と位置は、大腿骨遠位部骨折のものと同じ。前方の 2 つめの骨切りと、詰める骨は描いていない"],
+    en: {
+      name: "Lateral opening-wedge distal femoral osteotomy (left)",
+      summary: "The femur is cut from the lateral side towards the adductor tubercle, leaving the medial cortex intact, and opened laterally. This brings the weight-bearing line back to the centre of the knee, and a lateral plate holds the correction.",
+      points: [
+        "For relatively young patients with a valgus knee and lateral osteoarthritis or lateral cartilage or meniscal damage, whose medial side is preserved",
+        "The usual target is a straight limb, with the weight-bearing line through the centre of the knee",
+        "The last 5–10 mm of the medial cortex is kept as a hinge. The gap is often filled with bone graft or a substitute",
+        "The alternative is to remove a wedge from the medial side and close it. Systematic reviews show no clear difference in results",
+        "Reported survival without conversion to a knee replacement is 74–88% at 5 years, 74–90% at 10 years and 45–79% at 15 years. Plates are often removed because of irritation",
+      ],
+      steps: ["Cut from the lateral side, stopping short of the medial cortex", "Open the lateral side to bring the weight-bearing line to the centre of the knee", "Fix with a lateral plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Corrected",
+      assumptions: [STEP_ASSUMPTION_EN, "The cut, the position of the hinge and the 11° opening are chosen so that the weight-bearing line passes through the centre of the knee in this model", "The plate and screws are those of the distal femoral fracture case. The second, anterior cut and the bone graft are not drawn"],
     },
   },
   {
