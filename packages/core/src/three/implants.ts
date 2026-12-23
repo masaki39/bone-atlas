@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -505,6 +505,7 @@ export class Implants {
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
+    nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
     tornMeniscus: MATERIALS.tornMeniscus(),
   };
@@ -660,6 +661,7 @@ export class Implants {
       case "revisionStem":
       case "lesserTuberosityScrews":
       case "hamstringAnchors":
+      case "femoralAugmentationPlate":
       case "ringFixator":
       case "tibialRegenerate":
       case "kneeFixatorPins":
@@ -1152,6 +1154,8 @@ export class Implants {
         return this.addLesserTuberosityScrews(ctx, spec.side);
       case "hamstringAnchors":
         return this.addHamstringAnchors(ctx, spec.side);
+      case "femoralAugmentationPlate":
+        return this.addFemoralAugmentationPlate(ctx, spec.side);
       case "ringFixator":
         return this.addRingFixator(ctx, spec.side, !!spec.transport);
       case "tibialRegenerate":
@@ -1185,6 +1189,8 @@ export class Implants {
         return this.addCmcBall(ctx, spec.side);
       case "kneeEffusion":
         return this.addKneeEffusion(ctx, spec.side);
+      case "femoralShaftCallus":
+        return this.addFemoralShaftCallus(ctx, spec.side, !!spec.torn);
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn);
       case "gluteusMedius":
@@ -1780,6 +1786,57 @@ export class Implants {
       }
     }
     this.attach(ctx, `hip_${side}`, ctx.local(`ischial_tuberosity_${side}`), g);
+  }
+
+  /** 大腿骨骨幹部の肥厚性の偽関節の仮骨。骨折線の上下で太く張り出すが、すき間はつながらない (象の足) */
+  private addFemoralShaftCallus(ctx: SceneContext, side: Side, cleared: boolean): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    for (const end of [1, -1]) {
+      const rings = Array.from({ length: 25 }, (_, i) => {
+        const t = i / 24; // 0: 骨折線の側、1: 離れた端
+        const u = femoralNonunion(side).fragments[0].planes[0].k + end * (0.6 + 30 * t);
+        return Array.from({ length: 64 }, (_, j) => {
+          const q = (j / 64) * 2 * Math.PI;
+          const wave = 1 + 0.12 * Math.sin(3 * q + 1.2 * end) + 0.07 * Math.sin(5 * q - 7 * t);
+          const r = 12 + 10 * wave * (1 - t * t) ** 1.5 * (0.8 + 0.2 * Math.min(1, t * 8));
+          const l = r * Math.cos(q);
+          return v3(fromLocal(f, [cleared ? Math.min(l, 14.4) : l, u, r * Math.sin(q)]));
+        });
+      });
+      const mesh = new THREE.Mesh(loft(rings), this.materials.nonunionCallus);
+      mesh.name = `femoral-shaft-callus${end > 0 ? 1 : 2}-${side}`;
+      this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_${end > 0 ? "prox" : "dist"}_${side}`), mesh);
+    }
+  }
+
+  /** 髄内釘を残したまま大腿骨の外側に当てるプレート。スクリューは釘の前とうしろを交互に通る (長さ・孔の位置は推定) */
+  private addFemoralAugmentationPlate(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const g = new THREE.Group();
+    g.name = `femoral-augmentation-plate-${side}`;
+    g.userData.axis = at(-1, 0, 0).sub(at(0, 0, 0));
+    const half = 8.5;
+    const [top, bottom] = [-92, -230];
+    // 端を丸めた板。骨に沿うように、内側の面を骨幹の丸みに合わせる
+    const rings = Array.from({ length: 41 }, (_, i) => {
+      const u = top + ((bottom - top) * i) / 40;
+      const w = half * Math.sqrt(Math.max(0.05, 1 - Math.max(0, 1 - Math.min(top - u, u - bottom) / 6) ** 2));
+      const arc = (r: number, dir: number) => Array.from({ length: 9 }, (_, k) => {
+        const a = dir * w * (k / 4 - 1);
+        return at(Math.sqrt(r * r - a * a), u, a);
+      });
+      return [...arc(15.2, 1), ...arc(19.4, -1)];
+    });
+    g.add(new THREE.Mesh(loft(rings), this.materials.plate));
+    [-101, -115, -129, -193, -207, -221].forEach((u, i) => {
+      const way = i % 2 ? -1 : 1; // 釘 (半径 5 mm) の前とうしろを交互に通す
+      g.add(cylinderBetween(at(19, u, way * 5.4), at(-12.5, u, way * 9.2), 2, this.materials.ti));
+      g.add(cylinderBetween(at(19.6, u, way * 5.3), at(16.8, u, way * 5.7), 3, this.materials.ti));
+    });
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_prox_${side}`), g);
   }
 
   /** 再置換の長いステム。髄腔の中心へ向ける (長さと太さは推定) */

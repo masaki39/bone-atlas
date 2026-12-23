@@ -1,4 +1,4 @@
-import { atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -56,6 +56,10 @@ const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: 
 /** 大腿骨の前捻の過大 (左)。右脚と見比べる */
 const TORSION_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "greater_trochanter_R", "medial_malleolus_L", "plantar_fascia1_5_L"];
 const ANTEVERTED: SceneSpec = { soft: none, fractures: femoralTorsion("L", { excess: 25 }) };
+/** 髄内釘のあとの、大腿骨骨幹部の偽関節 (左) */
+const NONUNION_FOCUS = ["femoral_shaft_prox_L", "femoral_canal2_L", "femoral_shaft_dist_L"];
+const FEMORAL_NAIL = [{ kind: "femoralShaftNail" as const, side: "L" as const }, ...([1, 2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))];
+const nonunion = (callus?: "whole" | "cleared"): SceneSpec => ({ fractures: [femoralNonunion("L")], soft: none, ghost: ["femur_L", "hip_L"], implants: FEMORAL_NAIL, ...(callus && { jointLigaments: [{ kind: "femoralShaftCallus", side: "L", torn: callus === "cleared" }] }) });
 const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const arthritis: SceneSpec = {
   fractures: [shiftedFemur("L", HIP_MIGRATION)],
@@ -1504,6 +1508,87 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: ["The course, width and thickness of the muscle and the amount of retraction", "The number (two), diameter (4.8 mm), position and direction of the anchors and the path of the sutures"],
+    },
+  },
+  {
+    id: "femoral-shaft-nonunion",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨骨幹部の偽関節 (左、髄内釘のあと)",
+    name_en: "Femoral shaft nonunion after nailing (left)",
+    summary: "髄内釘で固定した骨折がつながらず、骨折線にすき間が残る。図は肥厚性で、骨折線の上下に仮骨 (橙) が張り出すが、橋渡しになっていない。",
+    points: [
+      "受傷から 9 か月たっても治りきらない、または 3 か月続けて X 線像に治る変化がないものを偽関節とすることが多い",
+      "髄内釘で治した大腿骨骨幹部骨折の 1〜14% に起こると報告されている",
+      "肥厚性は仮骨が豊かで、固定の不安定 (細い釘・横止めの不足・回旋のぐらつき) が主な原因。萎縮性は仮骨が乏しく、血流や骨を作る力が足りない",
+      "体重をかけると太ももが痛む。釘や横止めスクリューが疲労で折れて見つかることもある",
+      "手術の前に、血液検査などで感染がないかを必ず調べる。感染があると治し方が変わる",
+    ],
+    groups: GROUPS,
+    focus: NONUNION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: nonunion(),
+    after: nonunion("whole"),
+    beforeLabel: "固定した直後",
+    afterLabel: "偽関節",
+    assumptions: ["骨折線のすき間 (3 mm) と高さ", "仮骨の大きさ (半径で約 8 mm の張り出し) と形", "髄内釘の長さ・太さと横止めの位置は、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Femoral shaft nonunion after nailing (left)",
+      summary: "A fracture fixed with a nail has not united and a gap remains. This is the hypertrophic type: callus (orange) flares out above and below the fracture line but does not bridge it.",
+      points: [
+        "Commonly defined as incomplete healing 9 months after the injury, or no progress on radiographs for 3 months",
+        "Reported in 1–14% of femoral shaft fractures treated with a nail",
+        "Hypertrophic nonunion has abundant callus and is mainly caused by instability (a thin nail, too few locking screws, rotational play). Atrophic nonunion has little callus and lacks blood supply or bone-forming capacity",
+        "The thigh hurts on weight bearing. It may also come to light when the nail or a locking screw breaks from fatigue",
+        "Infection must be looked for with blood tests and other studies before surgery, because it changes the treatment",
+      ],
+      beforeLabel: "Just after fixation",
+      afterLabel: "Nonunion",
+      assumptions: ["The gap (3 mm) and the level of the fracture", "The size (about 8 mm of flare in radius) and shape of the callus", "The length and diameter of the nail and the position of the locking screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "femoral-nonunion-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨偽関節に対するプレートの追加 (左)",
+    name_en: "Augmentation plating of a femoral nonunion (left)",
+    summary: "髄内釘を残したまま、外側にプレートを足して回旋のぐらつきを止める。スクリューは釘の前とうしろを通す。",
+    points: [
+      "感染のない偽関節に、骨折部のぐらつきを止める目的で行う。釘を抜かないので長さと軸が保たれる",
+      "総説 (21 論文) の骨癒合率は、プレートの追加で 99.8%、太い髄内釘への入れ替えで 74% だった。無作為化試験 (術後 12 か月) では 100% と 89.65% で、差は小さい",
+      "骨折部の線維の組織を取り除き、張り出した仮骨を削ってプレートを当てる。削った骨は移植に使える",
+      "萎縮性では、腸骨などからの骨移植を合わせることが多い",
+      "髄内釘の入れ替えは、髄腔をさらに削って 1〜2 mm ほど太い釘にする方法で、骨折部を開かずにできる",
+    ],
+    groups: GROUPS,
+    focus: NONUNION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: nonunion("whole"),
+    steps: () => [nonunion("cleared")],
+    after: { ...nonunion("cleared"), implants: [...FEMORAL_NAIL, { kind: "femoralAugmentationPlate", side: "L" }] },
+    stepLabels: ["外側の仮骨を削る", "プレートを当て、釘をよけてスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨折線のすき間 (3 mm) と仮骨の大きさ・形", "プレートの長さ (138 mm)・幅・位置と、スクリューの本数・太さ・向き。移植した骨は描いていない"],
+    en: {
+      name: "Augmentation plating of a femoral nonunion (left)",
+      summary: "The nail is left in place and a plate is added on the lateral side to stop rotational play. The screws pass in front of and behind the nail.",
+      points: [
+        "Used for nonunion without infection, to stop motion at the fracture. The nail stays in, so length and alignment are kept",
+        "In a review of 21 papers, 99.8% united after augmentation plating and 74% after exchange for a larger nail. In a randomised trial the difference at 12 months was smaller: 100% against 89.65%",
+        "Fibrous tissue is removed from the fracture and the flared callus is trimmed for the plate. The trimmed bone can be used as graft",
+        "Bone graft, for example from the iliac crest, is often added in atrophic nonunion",
+        "Exchange nailing reams the canal further and uses a nail about 1–2 mm thicker, without opening the fracture",
+      ],
+      steps: ["Trim the lateral callus", "Apply the plate with screws that avoid the nail"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The gap (3 mm) and the size and shape of the callus", "The length (138 mm), width and position of the plate, and the number, diameter and direction of the screws. The bone graft is not drawn"],
     },
   },
   {
