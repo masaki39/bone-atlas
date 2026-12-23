@@ -365,6 +365,7 @@ export type ImplantSpec =
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "revisionStem"; side: Side; bone: "femur" | "tibia" } // 人工膝関節の再置換で、骨幹まで届かせる長いステム
+  | { kind: "lesserTuberosityScrews"; side: Side } // 骨頭のへこみへ移した小結節を留める 2 本のスクリュー
   | { kind: "ringFixator"; side: Side; transport?: boolean } // 下腿の輪状の創外固定 (輪・鋼線・ねじ棒)。transport: 骨移送用に、中間の骨片にも輪を付ける
   | { kind: "tibialRegenerate"; side: Side; mature?: boolean } // 脛骨の骨切りの隙間にできる新しい骨。骨片の開きに合わせて伸びる。mature: 硬くなった骨 (やわらかい骨に重ねる)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
