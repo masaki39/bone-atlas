@@ -907,6 +907,8 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `scapula_${spec.side}`, prefix: "glenoid_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 4], radius: 1.2, name: "glenoid-plate", lift: 1.3 }, () => ({ half: 3.5 }));
       case "glenoidLagScrew":
         return this.addLagScrew(ctx, `glenoid_lag_entry_${spec.side}`, `glenoid_lag_tip_${spec.side}`, 3.5, `glenoid-lag-screw-${spec.side}`);
+      case "gluteusAnchors":
+        return this.addGluteusAnchors(ctx, spec.side);
       case "scapularNeckPlate":
         return this.addContouredPlate(ctx, { bone: `scapula_${spec.side}`, prefix: "scapular_plate", side: spec.side, points: 6, screws: [1, 2, 3, 5, 6], ends: [5, 4], radius: 1.35, name: "scapular-neck-plate", lift: 1.3 }, () => ({ half: 4 }));
       case "wristProsthesis":
@@ -1155,6 +1157,8 @@ export class Implants {
         return this.addCmcStrip(ctx, spec.side);
       case "cmcTendonBall":
         return this.addCmcBall(ctx, spec.side);
+      case "gluteusMedius":
+        return this.addGluteusMedius(ctx, spec.side, !!spec.torn);
       case "hipMuscles":
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
@@ -3158,6 +3162,55 @@ export class Implants {
       g.add(new THREE.Mesh(sheetTube(q.slice(n - 2), 1.01), this.materials.paleTendon));
       this.attach(ctx, `hip_${side}`, rest[0].p.toArray(), g);
     }
+  }
+
+  /** 中殿筋。torn: 腱が大転子からはがれ、上へ縮む (縮む量と、はがれた跡の大きさは推定) */
+  private addGluteusMedius(ctx: SceneContext, side: Side, torn: boolean): void {
+    const q = this.sheetPath(ctx, "gluteus_medius", side, 8);
+    if (!q.length) return;
+    const g = new THREE.Group();
+    g.name = `gluteus-medius-${side}`;
+    const [end, foot] = [q[6], q[7]];
+    if (torn) {
+      const up = end.p.clone().sub(foot.p);
+      const slack = q.slice(0, 7).map((x, i): SheetPoint => ({ ...x, p: x.p.clone().addScaledVector(up, 0.3 * (i / 6) ** 2), h: x.h * (1 + 0.12 * Math.sin((i / 6) * Math.PI)) }));
+      const stump = slack[6];
+      g.add(new THREE.Mesh(sheetTube(slack), this.materials.muscle));
+      g.add(new THREE.Mesh(sheetTube([stump, { ...foot, p: stump.p.clone().addScaledVector(up, -0.35), w: 9, h: 2 }], 1.01), this.materials.paleTendon));
+      const out = v3(ctx.local(`gluteus_anchor1_${side}`)).sub(v3(ctx.local(`gluteus_anchor1_tip_${side}`))).normalize();
+      const bare = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), this.materials.inflamed);
+      bare.scale.set(1.8, 6.5, 11);
+      bare.position.copy(foot.p).addScaledVector(out, -0.6);
+      g.add(bare);
+    } else {
+      g.add(new THREE.Mesh(sheetTube(q.slice(0, 7)), this.materials.muscle));
+      g.add(new THREE.Mesh(sheetTube(q.slice(6), 1.01), this.materials.paleTendon));
+    }
+    this.attach(ctx, `hip_${side}`, q[0].p.toArray(), g);
+  }
+
+  /** 中殿筋腱の修復: 大転子に入れた 2 本のアンカーと、腱を押さえる糸 */
+  private addGluteusAnchors(ctx: SceneContext, side: Side): void {
+    const ids = [1, 2].flatMap((i) => [`gluteus_anchor${i}_${side}`, `gluteus_anchor${i}_tip_${side}`]);
+    const q = this.sheetPath(ctx, "gluteus_medius", side, 8);
+    if (!q.length || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const p = ids.map((id) => v3(ctx.local(id)));
+    const out = p[0].clone().sub(p[1]).normalize();
+    const g = new THREE.Group();
+    g.name = `gluteus-anchors-${side}`;
+    g.userData.axis = out;
+    const [a, b] = [q[7], q[6]];
+    // 腱の外側の面で、付着部から上へ t の所
+    const over = (t: number, z: number) => a.p.clone().lerp(b.p, t).add(new THREE.Vector3(0, 0, z)).add(new THREE.Vector3(side === "L" ? 1 : -1, 0, 0).multiplyScalar(THREE.MathUtils.lerp(a.h, b.h, t) + 0.6));
+    for (const [e, t, other] of [[p[0], p[1], p[2]], [p[2], p[3], p[0]]]) {
+      g.add(cylinderBetween(e, t, 2.4, this.materials.ti));
+      const [z, zo] = [e.z - a.p.z, other.z - a.p.z];
+      for (const to of [z, zo]) {
+        const line = [e.clone().addScaledVector(out, 1), over(0.05, z), over(0.3, (z * 2 + to) / 3), over(0.5, to)];
+        g.add(new THREE.Mesh(buildTube(new THREE.CatmullRomCurve3(line).getPoints(16), Array.from({ length: 17 }, () => 0.7), 32, 8), this.materials.silicone));
+      }
+    }
+    this.attach(ctx, `femur_${side}`, ctx.local(ids[0]), g);
   }
 
   /** 大腿骨を巻いて締めるワイヤー。前で撚り合わせる */

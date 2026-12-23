@@ -46,6 +46,10 @@ const STEM_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaf
 const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 
 /** 股関節を大きく写す */
+/** 中殿筋腱の断裂 (左)。外側から見る */
+const GLUTEUS_FOCUS = ["iliac_crest_top_L", "ASIS_L", "greater_trochanter_L", "lesser_trochanter_L"];
+const GLUTEUS_HIDDEN = ["hip_R", "femur_R"];
+const gluteus = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "gluteusMedius", side: "L", torn }] });
 const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const arthritis: SceneSpec = {
   fractures: [shiftedFemur("L", HIP_MIGRATION)],
@@ -1330,6 +1334,86 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "After reduction (fragment displaced)",
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment (about 5 mm) and the direction of the fracture", "The screws: 3.5 mm in diameter, 32 mm long, two at right angles to the fracture, buried 1 mm", "The approach to the fragment and the dislocation of the head during surgery are not drawn"],
+    },
+  },
+  {
+    id: "gluteus-medius-tear",
+    category: "disease",
+    topic: "degenerative",
+    region: "hip",
+    name_ja: "中殿筋腱の断裂 (左、股関節の外転筋腱)",
+    name_en: "Gluteus medius tendon tear (left, hip abductor)",
+    summary: "腸骨の外側から大転子に付く中殿筋の腱がすり切れて、大転子からはがれる。筋は上へ縮み、はがれた跡 (赤) が残る。外側から見た図。",
+    points: [
+      "大転子の外側の痛み (大転子疼痛症候群) の原因の 1 つ。中年以降の女性に多く、肩の腱板断裂と似ている",
+      "多くは、腱がゆっくり傷んで起こる。部分断裂から始まり、進むと全体がはがれて縮む",
+      "片足で立つと、反対側の骨盤が下がる (トレンデレンブルグ徴候)。中殿筋腱の断裂に対する感度は 73%、特異度は 77% という報告がある",
+      "大転子を押すと痛み、痛い側を下にして眠れない。腰の病気の痛みと見分けにくいことがある",
+      "MRI で、断裂の範囲・縮み具合・筋がやせて脂肪に置き換わっていないかを見る",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: GLUTEUS_FOCUS,
+    view: "left",
+    measures: [],
+    before: gluteus(false),
+    after: gluteus(true),
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["中殿筋の通り道・幅・厚さ", "腱が縮む量と、はがれた跡の大きさ。小殿筋・大殿筋・腸脛靱帯は描いていない"],
+    en: {
+      name: "Gluteus medius tendon tear (left, hip abductor)",
+      summary: "The tendon of gluteus medius, which runs from the outer ilium to the greater trochanter, wears through and comes off the trochanter. The muscle retracts upwards and leaves a bare area (red). Seen from the side.",
+      points: [
+        "One cause of pain over the greater trochanter (greater trochanteric pain syndrome). It is most common in women from middle age and resembles a rotator cuff tear of the shoulder",
+        "Most tears develop slowly in a degenerating tendon. They start as partial tears, and later the whole tendon may detach and retract",
+        "When the patient stands on the affected leg, the opposite side of the pelvis drops (Trendelenburg sign). Its reported sensitivity for a gluteus medius tear is 73% and specificity 77%",
+        "The trochanter is tender and lying on that side is painful. It can be hard to tell apart from pain arising in the lumbar spine",
+        "MRI shows the extent of the tear, the retraction, and whether the muscle has wasted and turned to fat",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torn",
+      assumptions: ["The course, width and thickness of the muscle", "The amount of retraction and the size of the bare area. Gluteus minimus, gluteus maximus and the iliotibial band are not drawn"],
+    },
+  },
+  {
+    id: "gluteus-medius-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "中殿筋腱の修復 (左、アンカーによる縫い付け)",
+    name_en: "Gluteus medius repair (left, suture anchors)",
+    summary: "縮んだ腱を大転子まで引き戻し、大転子に入れたアンカーの糸で縫い付ける。",
+    points: [
+      "運動療法や注射などで良くならない断裂に行う。切開して行う方法と、内視鏡で行う方法がある",
+      "大転子の面を新しくしてから、アンカーを 1 列か 2 列に入れて腱を押さえる",
+      "再断裂は 8.7〜16.7% と報告されている。研究の質は低く、手術と保存治療を比べたものは少ない",
+      "筋がやせて脂肪に置き換わっていると、直しても力が戻りにくい。大殿筋の移行などを考える",
+      "術後しばらくは体重のかけ方を減らし、股関節を自分で外へ開く運動と、内側へ閉じる動きを避ける",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: GLUTEUS_FOCUS,
+    view: "left",
+    measures: [],
+    before: gluteus(true),
+    after: { ...gluteus(false), ghost: ["femur_L"], implants: [{ kind: "gluteusAnchors", side: "L" }] },
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: ["中殿筋の通り道・幅・厚さと、縮む量", "アンカーの本数 (2 本)・太さ (4.8 mm)・位置・向きと、糸のかけ方"],
+    en: {
+      name: "Gluteus medius repair (left, suture anchors)",
+      summary: "The retracted tendon is brought back to the greater trochanter and tied down with sutures from anchors in the bone.",
+      points: [
+        "For tears that do not improve with exercise therapy or injections. It can be done through an open incision or endoscopically",
+        "The surface of the trochanter is freshened, and the tendon is held down with one or two rows of anchors",
+        "Reported re-tear rates range from 8.7 to 16.7%. The evidence is of low quality and few studies compare surgery with non-operative treatment",
+        "If the muscle has wasted and turned to fat, strength may not return after repair. Transfer of gluteus maximus is one option",
+        "Weight-bearing is limited for some weeks, and active abduction and adduction across the midline are avoided",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: ["The course, width and thickness of the muscle and the amount of retraction", "The number (two), diameter (4.8 mm), position and direction of the anchors and the path of the sutures"],
     },
   },
   {

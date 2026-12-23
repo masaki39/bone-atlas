@@ -13078,6 +13078,54 @@
       }
     },
     {
+      "id": "gluteus_anchor1_R",
+      "bone": "femur_R",
+      "name_en": "Gluteus medius repair, anchor 1",
+      "name_ja": "中殿筋腱のアンカー 1",
+      "position": [
+        -143.46,
+        -12.26,
+        -15.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "gluteus_anchor1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Gluteus medius repair, anchor 1 tip",
+      "name_ja": "中殿筋腱のアンカー 1 の先",
+      "position": [
+        -130.66,
+        -21.86,
+        -15.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "gluteus_anchor2_R",
+      "bone": "femur_R",
+      "name_en": "Gluteus medius repair, anchor 2",
+      "name_ja": "中殿筋腱のアンカー 2",
+      "position": [
+        -145.61,
+        -12.26,
+        -0.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "gluteus_anchor2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Gluteus medius repair, anchor 2 tip",
+      "name_ja": "中殿筋腱のアンカー 2 の先",
+      "position": [
+        -132.81,
+        -21.86,
+        -0.58
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_cerclage1_1_R",
       "bone": "femur_R",
       "name_en": "Femoral cerclage wire 1, point 1",
@@ -42135,6 +42183,54 @@
         "ay": 0.0,
         "az": 1.0
       }
+    },
+    {
+      "id": "gluteus_anchor1_L",
+      "bone": "femur_L",
+      "name_en": "Gluteus medius repair, anchor 1",
+      "name_ja": "中殿筋腱のアンカー 1",
+      "position": [
+        138.63,
+        -12.25,
+        -21.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "gluteus_anchor1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Gluteus medius repair, anchor 1 tip",
+      "name_ja": "中殿筋腱のアンカー 1 の先",
+      "position": [
+        125.83,
+        -21.85,
+        -21.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "gluteus_anchor2_L",
+      "bone": "femur_L",
+      "name_en": "Gluteus medius repair, anchor 2",
+      "name_ja": "中殿筋腱のアンカー 2",
+      "position": [
+        145.66,
+        -12.25,
+        -6.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "gluteus_anchor2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Gluteus medius repair, anchor 2 tip",
+      "name_ja": "中殿筋腱のアンカー 2 の先",
+      "position": [
+        132.86,
+        -21.85,
+        -6.46
+      ],
+      "method": "auto"
     },
     {
       "id": "femoral_cerclage1_1_L",
