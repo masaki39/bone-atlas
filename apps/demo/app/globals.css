@@ -61,7 +61,10 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* 文章のページ (トップページと、症例の画面が出るまでの説明) */
 .doc { flex: 1; overflow-y: auto; padding: 32px max(20px, calc(50% - 380px)) 48px; }
-.doc h1 { font-size: 28px; line-height: 1.3; margin: 0 0 12px; }
+/* スマホでも 1 行に収まる大きさにし、折り返すときは行の長さをそろえる (最後の 1 文字だけが次の行に残らないように) */
+.doc h1 { font-size: clamp(19px, 6vw, 28px); line-height: 1.3; margin: 0 0 12px; }
+.doc :is(h1, h2), .case-info h1 { text-wrap: balance; }
+.doc p, .points li { text-wrap: pretty; }
 .doc h2 { font-size: 18px; margin: 36px 0 8px; }
 .doc h3 { font-size: 13px; color: var(--muted); margin: 16px 0 4px; }
 .doc a { color: var(--accent); }
