@@ -748,9 +748,9 @@ export class Implants {
       case "femoralNeckScrew":
         return this.addFemoralScrew(ctx, spec.side, `neck_screw${spec.index}`, 6.5, `femoral_neck_screw${spec.index}_tip_${spec.side}`);
       case "hipStem":
-        return this.addHipStem(ctx, spec.side);
+        return spec.long ? this.addLongHipStem(ctx, spec.side) : this.addHipStem(ctx, spec.side, spec.loose);
       case "hipHead":
-        return this.addHipHead(ctx, spec.side, spec.diameter);
+        return this.addHipHead(ctx, spec.side, spec.diameter, spec.loose);
       case "acetabularCup":
         return this.addCup(ctx, spec);
       case "femoralNail":
@@ -3581,7 +3581,7 @@ export class Implants {
   }
 
   /** 先細りのステム。形と寸法は代表的なものに近い推定で、このモデルの髄腔 (骨幹の太さ) に合わせた。 */
-  private addHipStem(ctx: SceneContext, side: Side): void {
+  private addHipStem(ctx: SceneContext, side: Side, loose?: boolean): void {
     const f = this.hipFrame(ctx, side);
     if (!f) return;
     const T = 9;
@@ -3602,10 +3602,45 @@ export class Implants {
     g.add(stem, neck);
     g.name = `hip-stem-${side}`;
     g.userData.axis = f.axis.clone();
-    this.attach(ctx, `femur_${side}`, f.at, g);
+    this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, f.at, g);
   }
 
-  private addHipHead(ctx: SceneContext, side: Side, diameter?: number): void {
+  /**
+   * 再置換用の長いステム。溝のある先細りの軸が、骨折を越えて骨幹の髄腔 (髄内釘と同じ通り道) に収まる。長さ・太さ・溝の形は、このモデルの骨に合わせた推定。
+   */
+  private addLongHipStem(ctx: SceneContext, side: Side): void {
+    const f = this.hipFrame(ctx, side);
+    const [prox, dist] = ["prox", "dist"].map((x) => `femoral_shaft_${x}_${side}`);
+    if (!f || !ctx.atlas.landmarks.has(prox)) return;
+    const [bend, end, p, d] = [`femoral_nail_bend_${side}`, `femoral_nail_end_${side}`, prox, dist].map((id) => v3(ctx.local(id)));
+    const curve = new THREE.CatmullRomCurve3([f.origin.clone().addScaledVector(f.axis, -2), bend, p, end, end.clone().lerp(d, 0.5)]);
+    const pts = curve.getSpacedPoints(48);
+    const g = new THREE.Group();
+    const m = this.materials.plate;
+    const radius = (i: number) => (i < 14 ? 9.5 - i * 0.12 : 7.2 - ((i - 14) / 34) * 2.4);
+    for (let i = 0; i < 48; i++) {
+      const [a, b] = [pts[i], pts[i + 1]];
+      g.add(cylinderBetween(a, b, radius(i), m, radius(i + 1)));
+      if (i < 15 || i > 45) continue;
+      // 骨に食い込んで回旋を止める縦のひれ
+      const along = b.clone().sub(a).normalize();
+      const x = new THREE.Vector3(1, 0, 0).addScaledVector(along, -along.x).normalize();
+      const y = along.clone().cross(x);
+      for (let k = 0; k < 8; k++) {
+        const t = (k * Math.PI) / 4;
+        const out = x.clone().multiplyScalar(Math.cos(t)).addScaledVector(y, Math.sin(t)).multiplyScalar(radius(i) + 0.2);
+        g.add(cylinderBetween(a.clone().add(out), b.clone().add(out), 0.75, m));
+      }
+    }
+    g.add(cylinderBetween(pts[0].clone().addScaledVector(f.axis, -6), f.head, 7.5, m, 5.5));
+    const mesh = new THREE.Group();
+    mesh.name = `hip-stem-long-${side}`;
+    mesh.userData.axis = f.axis.clone();
+    mesh.add(mergeParts(g, m));
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_dist_${side}`), mesh);
+  }
+
+  private addHipHead(ctx: SceneContext, side: Side, diameter?: number, loose?: boolean): void {
     const f = this.hipFrame(ctx, side);
     if (!f) return;
     const r = diameter ? diameter / 2 : ctx.atlas.landmark(`femoral_head_center_${side}`).meta?.radius ?? 23;
@@ -3622,7 +3657,7 @@ export class Implants {
     }
     g.name = `hip-head-${side}`;
     g.userData.axis = dir;
-    this.attach(ctx, `femur_${side}`, f.at, g);
+    this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, f.at, g);
   }
 
   /** 関節窩のベースプレート: 円盤と中央の支柱、上下のスクリュー。 */

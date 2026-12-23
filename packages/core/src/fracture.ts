@@ -530,6 +530,28 @@ export const hipResection = (side: Side, { head, shaft }: { head?: Local; shaft?
   fragments: [{ planes: NECK_OSTEOTOMY, shift: head, removed: true }, { planes: [], shift: shaft }],
 });
 
+/** ステム周囲骨折の面: 外側の上から、ステムの先のすぐ下の内側へ斜めに下りる面と、内側に割れて離れる小転子側の骨片 (推定) */
+const STEM_FRACTURE: CutPlane = { n: [-0.8, 0.55, 0.24], k: -53 };
+const STEM_MEDIAL: CutPlane[] = [{ n: [-1, 0, 0.35], k: 3 }, { n: [0.35, 0.94, 0], k: -92 }, { n: [0, -1, 0], k: 4 }];
+
+/**
+ * 人工股関節のステム周囲骨折 (Vancouver B2)。頸部は切除済み。骨盤とステムに対して、骨折した大腿骨が動く。
+ * open: 骨片が開いて上へずれる程度 (0 で整復位)、distal: 遠位の骨片のずれの程度 (省略で open と同じ)
+ */
+export function periprostheticHipFracture(side: Side, m: { open?: number; distal?: number } = {}): FractureSpec {
+  const t = m.open ?? 1;
+  const d = m.distal ?? t;
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: NECK_OSTEOTOMY, removed: true },
+      { planes: STEM_MEDIAL, pivot: [-8, -90, 0], rotate: [0, 0, 12 * t], shift: [-9 * t, 6 * t, 3 * t] },
+      { planes: [STEM_FRACTURE], pivot: [0, 0, 0], rotate: [0, 0, 0], shift: [4 * t, 8 * t, 0] },
+      { planes: [], pivot: [0, -140, 0], rotate: [0, 15 * d, -5 * d], shift: [-4 * d, 22 * d, -3 * d] },
+    ],
+  };
+}
+
 // ------------------------------------------------------------ 下腿
 
 /** 脛骨 (遠位 1/3 寄りの斜骨折) と腓骨の骨折の面。腓骨はすこし高い所で折れる */
