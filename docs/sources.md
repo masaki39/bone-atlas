@@ -716,6 +716,10 @@
 | 月状骨窩の骨片と再転位 | 押さえきれないと手根骨が掌側へずれ直す | 検索の要約で確認 | [PMC9276061](https://pmc.ncbi.nlm.nih.gov/articles/PMC9276061) |
 | 上腕骨小頭骨折の割合と合併損傷 | 全骨折の約 1%、肘の近くの骨折の約 6%。27 人中 10 人 (37%) に橈骨頭骨折 | 一致 (全文) | [PMC5834574](https://pmc.ncbi.nlm.nih.gov/articles/PMC5834574) |
 | 上腕骨小頭骨折の型・画像・治療 | Bryan–Morrey 分類、double arc sign、保存治療はこわばり・痛み・関節症の危険が高い、前からのスクリューのほうが固定が強い、合併症はこわばりが最多 | 一致 (全文) | [PMC8788494](https://pmc.ncbi.nlm.nih.gov/articles/PMC8788494) |
+| ローランド骨折の定義と重さ | もとは T・Y 字の 3 骨片。いまは 3 つ以上の関節内骨折。ベネット骨折より少なく重い | 一致 (全文) | [PMC4519440](https://pmc.ncbi.nlm.nih.gov/articles/PMC4519440) |
+| ローランド骨折の起こり方と治療 | 曲げた CM 関節への軸の圧迫。保存・経皮鋼線は整復も働きも悪かった。背側から APL と EPB のあいだ | 一致 (全文) | [PMC9733042](https://pmc.ncbi.nlm.nih.gov/articles/PMC9733042) |
+| 小型 T 字プレートの成績 | 9 人中 6 人が優・良、2 人が可、1 人が不良 | 検索の要約で確認 | [PMC5018985](https://pmc.ncbi.nlm.nih.gov/articles/PMC5018985) |
+| 粉砕したローランド骨折の創外固定 | 骨片が小さすぎて留められないときは、牽引か創外固定 | 一致 (全文) | [PMC10764075](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764075) |
 
 ## 作者が確認した推定値
 

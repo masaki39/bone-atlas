@@ -2410,6 +2410,40 @@ export function bennettFracture(side: Side, m: { lateral?: number; dorsal?: numb
   return [{ ...shaft, fragments: [{ planes: [BENNETT] }, ...shaft.fragments] }, finger];
 }
 
+/** 第1中手骨の向き (前腕の局所座標。モデルから読んだ値)。x: CM 関節から遠位へ、r: 背橈側へ、p: それに直角 (掌橈側へ) */
+const thumbRay = (x: number, r: number, p: number): Local =>
+  [0.4907 * x + 0.6832 * r + 0.5407 * p, -0.8078 * x + 0.1242 * r + 0.5762 * p, 0.3265 * x - 0.7196 * r + 0.6129 * p];
+/** 第1中手骨の上の点 (CM 関節の中心から) */
+export const thumbRayPoint = (x: number, r: number, p: number): Local => add(CMC_JOINT, thumbRay(x, r, p));
+const thumbPlane = (n: Local, at: Local): CutPlane => ({ n, k: dot(n, at) });
+/** Y 字の幹 (関節面を背橈側と掌尺側に分ける) と、2 本の枝の分かれ目 (関節から 9 mm。推定) */
+const ROLANDO_FORK = thumbRayPoint(9, 0, 0);
+const ROLANDO_ARM = (way: 1 | -1): CutPlane => thumbPlane(normalize(thumbRay(-1, 0.5 * way, 0)), ROLANDO_FORK);
+
+/**
+ * ローランド骨折。第1中手骨の基部の関節面が Y 字に割れて、背橈側と掌尺側の 2 つの骨片と骨幹に分かれる。
+ * 骨幹がめり込み (sink: mm)、2 つの骨片を押し開く (spread: mm、背橈側の骨片。掌尺側は靱帯で留まるのでその 4 割)。adduction: 骨幹の内転 (度)。
+ */
+export function rolandoFracture(side: Side, m: { sink?: number; spread?: number; adduction?: number } = {}): FractureSpec[] {
+  const { sink = 0, spread = 0 } = m;
+  const [l, u, a] = thumbRay(-sink, 0, 0);
+  const [, shaft, finger] = thumbCmcArthritis(side, { lateral: l, proximal: u, dorsal: -a, adduction: m.adduction });
+  const part = (way: 1 | -1, open: number): FragmentSpec => ({
+    planes: [thumbPlane(thumbRay(0, way, 0), ROLANDO_FORK), ROLANDO_ARM(way)],
+    pivot: thumbRayPoint(1, 3 * way, 0),
+    rotate: thumbRay(0, 0, open * 4 * way), // 遠位の端ほど開く (小さい角度なので、軸の向きの成分をそのまま使う)
+    shift: thumbRay(0, open * way, 0),
+  });
+  return [{ ...shaft, fragments: [part(1, spread), part(-1, spread * 0.4), ...shaft.fragments] }, finger];
+}
+
+/** ローランド骨折の T 字プレート: 帯の点 (背橈側の面)、骨幹のスクリューの先、関節面を寄せる 2 本のスクリュー (入口, 先)。モデルの左右の骨の面の平均 (推定) */
+export const ROLANDO_PLATE = {
+  points: ([[4, 6], [8.5, 6.6], [16, 6.6], [23, 7], [30, 7.1]] as const).map(([x, r]) => thumbRayPoint(x, r, 0.8)),
+  tips: ([[16, -1.2], [23, 0], [30, 0]] as const).map(([x, r]) => thumbRayPoint(x, r, 0.8)),
+  head: ([-2.4, 3.6] as const).map((p) => [thumbRayPoint(5, 7, p), thumbRayPoint(5, -3.5, p)] as [Local, Local]),
+};
+
 // ------------------------------------------------------------ 鎖骨
 
 /** 鎖骨骨幹部の斜骨折の面 (表側が内側の骨片) */
