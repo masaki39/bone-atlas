@@ -64,6 +64,7 @@ import biceps  # noqa: E402
 import scapholunate  # noqa: E402
 import tfcc  # noqa: E402
 import tension  # noqa: E402
+import subtrochanteric  # noqa: E402
 import thumb  # noqa: E402
 import trapezius  # noqa: E402
 import ucl  # noqa: E402
@@ -328,6 +329,7 @@ def main() -> None:
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         fai.add_fai(lm, meshes, s)
+        subtrochanteric.add_subtrochanteric(lm, meshes, s)
         compartments.add_compartments(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)
