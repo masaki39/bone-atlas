@@ -664,6 +664,7 @@ export class Implants {
       case "ankleFixatorPins":
       case "ankleFixatorBars":
       case "pilonPlate":
+      case "blountWires":
       case "tibialCone":
       case "revisionStem":
       case "lesserTuberosityScrews":
@@ -1164,6 +1165,8 @@ export class Implants {
         return this.addPelvicFixatorPin(ctx, spec.side);
       case "pelvicFixatorBars":
         return this.addPelvicFixatorBars(ctx);
+      case "blountWires":
+        return this.addBlountWires(ctx, spec.side);
       case "tibialCone":
         return this.addTibialCone(ctx, spec.side);
       case "revisionStem":
@@ -1909,6 +1912,18 @@ export class Implants {
     cap.push(cap[cap.length - 1].map((p) => p.clone().lerp(at([-51.5, 106.8, 5]), 0.7)));
     g.add(new THREE.Mesh(loft(rings(cut ? 0.16 : 0, () => 0)), this.materials.exostosis), new THREE.Mesh(loft(cap), this.materials.cartilageCap));
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), g);
+  }
+
+  /** ブラント病の骨切りを留める 2 本の鋼線 (直径 2.4 mm)。骨幹の内外から、骨切り部を越えて骨端の手前まで斜めに入れる (位置は推定) */
+  private addBlountWires(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const at = (q: Vec3) => v3(fromLocal(f, q));
+    const g = new THREE.Group();
+    g.name = `blount-wires-${side}`;
+    const wires: [Vec3, Vec3][] = [[[-24, -98, 10], [18, -28, 4]], [[24, -98, 6], [-14, -28, 12]]];
+    for (const [a, b] of wires) g.add(cylinderBetween(at(a), at(b), 1.2, this.materials.ti));
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -30, 5]), g);
   }
 
   /** ゆるんだ脛骨の部品のキールと羽根を包む線維の膜。部品といっしょに動く (厚さは推定) */
