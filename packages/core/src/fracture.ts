@@ -2738,6 +2738,15 @@ export function blountTibia(side: Side, m: { amount?: number; wedge?: number; ex
   ];
 }
 
+/** 骨巨細胞腫 (大腿骨外側顆) の中心と、左右・上下・前後の半径 (膝の向きの座標。mm。骨の中に収まるように決めた推定) */
+export const GIANT_CELL_TUMOR = { center: [20.5, 33, 0] as Local, size: [14.5, 18.5, 18] as Local };
+
+/** 骨巨細胞腫の掻爬: 外側の皮質に開ける窓 (上下 22 mm、前後 24 mm) */
+export function condylarWindow(side: Side): FractureSpec {
+  const planes = [kneePlane([1, 0, 0], 24), kneePlane([0, 1, 0], 20), kneePlane([0, -1, 0], -42), kneePlane([0, 0, 1], -11), kneePlane([0, 0, -1], -13)];
+  return { bone: `femur_${side}`, osteotomy: true, fragments: [{ planes, removed: true }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 単顆置換 (内側)
 
 /** 内側の顆だけの骨切り: 遠位・後方・その間の斜め。顆間窩より内側で、前は膝蓋骨と向き合う面の手前まで (mm。推定) */

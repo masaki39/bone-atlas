@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { CPT, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { CPT, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -510,6 +510,7 @@ export class Implants {
     porous: new THREE.MeshStandardMaterial({ color: 0x5f6b78, roughness: 0.95, metalness: 0.3, side: THREE.DoubleSide }),
     exostosis: new THREE.MeshStandardMaterial({ color: 0xe6d9bd, roughness: 0.7 }),
     cartilageCap: new THREE.MeshStandardMaterial({ color: 0x9fc4e0, roughness: 0.45 }),
+    cavity: new THREE.MeshStandardMaterial({ color: 0xc9a67c, roughness: 0.9, side: THREE.BackSide }),
     stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
@@ -665,6 +666,7 @@ export class Implants {
       case "ankleFixatorBars":
       case "pilonPlate":
       case "blountWires":
+      case "condylarCement":
       case "tibialCone":
       case "revisionStem":
       case "lesserTuberosityScrews":
@@ -1167,6 +1169,8 @@ export class Implants {
         return this.addPelvicFixatorBars(ctx);
       case "blountWires":
         return this.addBlountWires(ctx, spec.side);
+      case "condylarCement":
+        return this.addCondylarLesion(ctx, spec.side, "cement");
       case "tibialCone":
         return this.addTibialCone(ctx, spec.side);
       case "revisionStem":
@@ -1220,6 +1224,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "femoralGiantCellTumor":
+        return this.addCondylarLesion(ctx, spec.side, spec.torn ? "cavity" : "tumor");
       case "femoralOsteochondroma":
         return this.addOsteochondroma(ctx, spec.side, !!spec.torn);
       case "keelMembrane":
@@ -1924,6 +1930,25 @@ export class Implants {
     const wires: [Vec3, Vec3][] = [[[-24, -98, 10], [18, -28, 4]], [[24, -98, 6], [-14, -28, 12]]];
     for (const [a, b] of wires) g.add(cylinderBetween(at(a), at(b), 1.2, this.materials.ti));
     this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -30, 5]), g);
+  }
+
+  /** 大腿骨外側顆の骨巨細胞腫と、掻き出したあとの空洞、詰めたセメント。どれも同じ形で描く */
+  private addCondylarLesion(ctx: SceneContext, side: Side, kind: "tumor" | "cavity" | "cement"): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const { center, size } = GIANT_CELL_TUMOR;
+    const lump = new THREE.SphereGeometry(1, 56, 40);
+    const p = lump.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const r = 0.95 + 0.05 * Math.sin(5 * x + 3 * y + 1) * Math.cos(4 * z - 2 * y);
+      p.setXYZ(i, ...fromLocal(f, kneePoint([center[0] + x * r * size[0], center[1] + y * r * size[1], center[2] + z * r * size[2]])));
+    }
+    if (side === "R") lump.setIndex(Array.from(lump.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+    lump.computeVertexNormals();
+    const mesh = new THREE.Mesh(lump, { tumor: this.materials.tumor, cavity: this.materials.cavity, cement: this.materials.cement }[kind]);
+    mesh.name = `condylar-${kind}-${side}`;
+    this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([-10, 60, 0])), mesh);
   }
 
   /** ゆるんだ脛骨の部品のキールと羽根を包む線維の膜。部品といっしょに動く (厚さは推定) */

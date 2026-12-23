@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `giant-cell-tumor` and `giant-cell-tumor-curettage`, with `condylarWindow`, `femoralGiantCellTumor` and `condylarCement`.
 - `blount-disease` and `blount-tibial-osteotomy`, with `blountTibia` and `blountWires`.
 - `medial-subtalar-dislocation`, `lateral-subtalar-dislocation` and `subtalar-dislocation-reduction`, with `subtalarDislocation`.
 - `distal-femoral-osteochondroma` and `osteochondroma-excision`, with the `femoralOsteochondroma` tissue.
