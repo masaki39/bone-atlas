@@ -488,6 +488,9 @@ export class SoftTissue {
       case "paravertebral":
         for (const side of m.side ? [s] : [1, -1]) put([side * (f.halfWidth + 3 * k), inf, ac - 2], [7 * k, h * 0.8 * k, f.depth * 0.36 * k]);
         return;
+      case "facet":
+        // 椎間関節の内側の縁から、外側陥凹と硬膜管の後外側へ張り出す (位置と形は推定)
+        return put([s * 9.5, inf + 1, f.aPost - 12.5], [5 * k, 8 * k, 5.5 * k]);
       case "disc": {
         const info = discInfo(ctx.atlas, m.bone);
         return put([0, inf - (info?.height ?? 6) * 0.3, ac + 1], [f.halfWidth * 0.8 * k, (info?.height ?? 6) * 0.75 * k, f.depth * 0.46 * k]);
@@ -826,10 +829,10 @@ export class SoftTissue {
     return this.cord?.dura ? [this.cord.dura] : [];
   }
 
-  /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣)。 */
+  /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => o.name.startsWith("cyst-")), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {

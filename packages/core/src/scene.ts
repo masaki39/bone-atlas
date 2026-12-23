@@ -145,9 +145,9 @@ export interface HerniaSpec {
 /** 腫瘍・膿瘍のかたまり。椎体の大きさに合わせて置く。 */
 export interface MassSpec {
   bone: string;
-  tissue: "tumor" | "abscess";
-  /** body: 椎体の中 / epidural: 椎体後面から脊柱管へ / paravertebral: 椎体の横 (side で片側) / disc: 下の椎間 */
-  site: "body" | "epidural" | "paravertebral" | "disc";
+  tissue: "tumor" | "abscess" | "cyst";
+  /** body: 椎体の中 / epidural: 椎体後面から脊柱管へ / paravertebral: 椎体の横 (side で片側) / disc: 下の椎間 / facet: 下の椎間関節の内側から脊柱管へ (side で左右) */
+  site: "body" | "epidural" | "paravertebral" | "disc" | "facet";
   side?: Side;
   /** 大きさの倍率 (既定 1)。epidural は厚み (mm、既定 5) */
   size?: number;
