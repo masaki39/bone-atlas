@@ -141,7 +141,7 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
   if (waist?.amount) {
     const [l, u, a] = toLocal(f, p);
     const w = 1 - waist.amount * Math.max(0, 1 - ((u - waist.at[1]) / waist.half) ** 2) ** 2;
-    if (w < 1) p = fromLocal(f, [waist.at[0] + (l - waist.at[0]) * w, u, waist.at[2] + (a - waist.at[2]) * w]);
+    if (w !== 1) p = fromLocal(f, [waist.at[0] + (l - waist.at[0]) * w, u, waist.at[2] + (a - waist.at[2]) * w]);
   }
   if (twist?.angle) {
     const [l, u, a] = toLocal(f, p);
@@ -1789,6 +1789,15 @@ const PP_FRAME = "finger2Pp";
 export function proximalPhalanxFracture(side: Side, m: { extension?: number; shortening?: number; dorsal?: number } = {}): FractureSpec[] {
   const { extension = 0, shortening = 0, dorsal = 0 } = m;
   return [{ bone: `finger2_${side}`, frame: `${PP_FRAME}_${side}`, fragments: [{ planes: [{ n: [0.08, 1, 0.12], k: 0 }] }, { planes: [], pivot: [0, 0, 0], rotate: [extension, 0, 0], shift: [0, shortening, -dorsal] }] }];
+}
+
+/** 示指の基節骨の内軟骨腫: 中心と、左右・長さ・掌背の半径 (基節骨の座標。mm。膨らんだ骨の中に収まるように決めた推定) */
+export const ENCHONDROMA = { frame: PP_FRAME, center: [-0.3, -6, -0.8] as Local, size: [5.9, 11.5, 4.4] as Local };
+
+/** 内軟骨腫で膨らんだ基節骨 (膨らみは waist の負の値)。opened: 橈側の皮質に窓を開けた状態 (大きさは推定) */
+export function enchondromaPhalanx(side: Side, opened?: boolean): FractureSpec[] {
+  const window: CutPlane[] = [{ n: [1, 0, 0], k: 3.2 }, { n: [0, 1, 0], k: -12 }, { n: [0, -1, 0], k: 0 }, { n: [0, 0, 1], k: -3 }, { n: [0, 0, -1], k: -1.6 }];
+  return [{ bone: `finger2_${side}`, frame: `${PP_FRAME}_${side}`, osteotomy: opened, waist: { at: ENCHONDROMA.center, half: 17, amount: -0.5 }, fragments: [...(opened ? [{ planes: window, removed: true }] : []), { planes: [] }] }];
 }
 
 const PIP_FRAME = "finger2Pip";

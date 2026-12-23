@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -147,6 +147,9 @@ const phalanxBroken: SceneSpec = { soft: none, fractures: proximalPhalanxFractur
 /** 骨の中の鋼線が見えるように指の骨を透かし、曲がりも分かるように親指の側へ回って見る */
 const PHALANX_CLEAR = { ghost: ["finger2_L"], heading: 40 };
 const PHALANX_FOCUS = ["finger2_pp_L", "finger2_dip_L", "phalanx_wire1_L"];
+
+/** 内軟骨腫 (左の示指の基節骨)。親指の側から骨を透かして見る */
+const enchondroma = (cleared?: boolean): SceneSpec => ({ soft: none, ...PHALANX_CLEAR, showResected: false, fractures: enchondromaPhalanx("L", cleared), jointLigaments: [{ kind: "phalangealEnchondroma", side: "L", ...(cleared && { torn: true }) }] });
 
 /** デュピュイトラン拘縮 (右の薬指)。小指の側から見る。手前に来る小指は透かす */
 const palm = (mp: number, pip: number, state?: "swollen" | "released"): SceneSpec => ({
@@ -1590,7 +1593,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       "手根骨の並びがくずれる不安定症のなかで、もっとも多い。手を伸ばしてつき、手首が反って起こる",
       "靱帯は掌側・中央の膜・背側の 3 つの部分からなり、背側がいちばん強い",
       "正面の X 線像ですき間が 3 mm を超え、側面像で舟状月状骨角が 60° を超えると疑う。受傷の直後には出ないことも多く、握りこぶしの像を反対側と比べる",
-      "舟状骨の遠位を掌側から押さえて手首を動かす (Watson テスト)。けがのない人の最大 32% でも陽性になる",
+      "舟状骨の遠位を掌側から押さえて手首を動かす (Watson テスト)。けがのない人の最大 50% でも陽性になる",
       "放っておくと、橈骨の茎状突起の側から関節症が進む (SLAC wrist)",
     ],
     groups: GROUPS,
@@ -1610,7 +1613,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "The commonest form of carpal instability, caused by a fall on the outstretched hand with the wrist bent back",
         "The ligament has a volar, a membranous and a dorsal part. The dorsal part is the strongest",
         "Suspected when the gap exceeds 3 mm on the frontal radiograph and the scapholunate angle exceeds 60° on the lateral one. These are often absent at first, so clenched-fist views of both sides are compared",
-        "The distal scaphoid is pressed from the palm while the wrist is moved (Watson test). It is positive in up to 32% of uninjured people",
+        "The distal scaphoid is pressed from the palm while the wrist is moved (Watson test). It is positive in up to 50% of uninjured people",
         "If untreated, arthritis spreads from the radial styloid (SLAC wrist)",
       ],
       beforeLabel: "Normal",
@@ -2177,6 +2180,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Fractured",
       afterLabel: "Fixed",
       assumptions: ["The thickness of the wires (1.0 mm), their entry points and depth", "The level of the fracture, the angle and the shift", "The knuckle joint is drawn straight (in reality it is bent for the procedure)", "The tendons are not drawn"],
+    },
+  },
+  {
+    id: "finger-enchondroma",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "手指の内軟骨腫 (左の示指の基節骨)",
+    name_en: "Enchondroma of the finger (left index, proximal phalanx)",
+    summary: "指の骨の中に、軟骨の良性腫瘍 (水色) ができて骨を内側から薄くし、膨らませる。白い点は石灰化。骨を透かし、手のひらと親指の間の斜めから見た図。",
+    points: [
+      "手の骨の腫瘍でもっとも多い。基節骨にいちばん多く、中手骨がそれに次ぐ",
+      "指の腫れや変形、痛みで気づくか、ほかの理由で撮った X 線で見つかる",
+      "手術を受けた 57 例の報告では、約半数が病的骨折を起こしていた。そのほとんどが軽いけがによる",
+      "X 線では、境目のはっきりした透ける部分と、中の点状の石灰化が見える。皮質は薄くなって膨らむ",
+      "悪性に変わることはまれ。いくつもの骨にできる病気 (オリエ病・マフッチ症候群) では注意する",
+    ],
+    groups: GROUPS,
+    focus: PHALANX_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ...PHALANX_CLEAR },
+    after: enchondroma(),
+    beforeLabel: "正常",
+    afterLabel: "内軟骨腫",
+    assumptions: ["腫瘍の位置・大きさ (長さ約 23 mm) と形、石灰化の点の数と並び", "骨の膨らむ量 (最大 50%)"],
+    en: {
+      name: "Enchondroma of the finger (left index, proximal phalanx)",
+      summary: "A benign cartilage tumour (light blue) grows inside the finger bone, thinning it from within and expanding it. The white dots are calcification. The bone is translucent and seen obliquely, between the palm and the thumb side.",
+      points: [
+        "The most common bone tumour of the hand. The proximal phalanx is affected most often, followed by the metacarpals",
+        "It is noticed as swelling, deformity or pain in the finger, or found by chance on a radiograph",
+        "In a report of 57 treated patients, about half had a pathological fracture, nearly always after a minor injury",
+        "Radiographs show a well-defined lucent area with dots of calcification inside. The cortex is thin and expanded",
+        "Malignant change is rare. More care is needed in diseases with many lesions (Ollier disease and Maffucci syndrome)",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Enchondroma",
+      assumptions: ["The site, size (about 23 mm long) and shape of the tumour, and the number and pattern of the calcified dots", "How far the bone expands (up to 50%)"],
+    },
+  },
+  {
+    id: "enchondroma-curettage",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "内軟骨腫の掻爬と骨移植 (左の示指の基節骨)",
+    name_en: "Curettage and grafting of an enchondroma (left index, proximal phalanx)",
+    summary: "指の側面の皮質に小さな窓を開けて腫瘍を掻き出し、空洞に骨のかけらを詰める。骨を透かし、手のひらと親指の間の斜めから見た図。",
+    points: [
+      "痛み、骨折、骨が薄くて折れそうなときに行う。取ったものは病理検査に出す",
+      "折れているときは、骨折が治ってから掻爬することが多い。同時に固定する方法もある",
+      "空洞に骨を詰めなくても治る。詰めずに掻き出しただけの 57 例では、再発がなかった",
+      "骨を詰めた 88 例では、再発は 1 例だけだった。自分の骨を採ると、採った所の痛みが加わる",
+      "再発は 2〜15% と報告されている。骨が弱いときは、隣の関節とともに 4〜6 週固定する",
+    ],
+    groups: GROUPS,
+    focus: PHALANX_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: enchondroma(),
+    after: { ...enchondroma(true), jointLigaments: [], implants: [{ kind: "phalanxGraft", side: "L" }] },
+    steps: () => [enchondroma(true)],
+    stepLabels: ["側面の皮質に窓を開け、腫瘍を掻き出す", "空洞に骨のかけらを詰める"],
+    beforeLabel: "手術前",
+    afterLabel: "移植後",
+    assumptions: ["窓の位置と大きさ (長さ 12 mm・幅 4.6 mm)", "腫瘍の位置・大きさと、骨のかけらの大きさ・数", "骨の膨らみは手術のあとも残して描いた"],
+    en: {
+      name: "Curettage and grafting of an enchondroma (left index, proximal phalanx)",
+      summary: "A small window is opened in the side of the bone, the tumour is scraped out, and the cavity is packed with bone chips. The bone is translucent and seen obliquely, between the palm and the thumb side.",
+      points: [
+        "Done for pain, a fracture, or bone so thin that it may break. The tissue is sent for pathology",
+        "If the bone is broken, curettage is often delayed until the fracture heals. Fixation in the same operation is another choice",
+        "The cavity can heal without filling. None of 57 patients treated by curettage alone had a recurrence",
+        "In 88 patients treated with bone chips, only one had a recurrence. Taking the patient's own bone adds pain at the donor site",
+        "Recurrence is reported in 2–15%. If the bone is weak, it is immobilised with the adjacent joints for 4–6 weeks",
+      ],
+      steps: ["Open a window in the side of the bone and scrape out the tumour", "Pack the cavity with bone chips"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After grafting",
+      assumptions: ["The site and size of the window (12 mm long, 4.6 mm wide)", "The site and size of the tumour, and the size and number of the bone chips", "The bone is still drawn expanded after surgery"],
     },
   },
   {
