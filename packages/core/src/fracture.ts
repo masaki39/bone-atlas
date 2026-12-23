@@ -1866,6 +1866,36 @@ export const kneeFemur = (side: Side, stage: "cut" | "implant"): FractureSpec =>
   fragments: [...FEMORAL_CUTS.map((planes): FragmentSpec => ({ planes, ...(stage === "cut" ? { removed: true } : { material: "metal" }) })), { planes: [] }],
 });
 
+/** 膝の向き (外側・機能軸の近位・前) で書いた点を、大腿骨の局所座標へ */
+export const kneePoint = (q: Local): Local => [0, 1, 2].map((i) => KNEE_ORIGIN[i] + q[0] * KNEE_AXES[0][i] + q[1] * KNEE_AXES[1][i] + q[2] * KNEE_AXES[2][i]) as Local;
+
+/** 人工膝関節の大腿骨の部品のすぐ上の骨折面 (大腿骨の局所座標。高さと傾きは推定) */
+export const PERIPROSTHETIC_KNEE_LEVEL = -350;
+const PERIPROSTHETIC_KNEE: CutPlane = { n: [0.12, 0.985, 0.12], k: PERIPROSTHETIC_KNEE_LEVEL };
+/** 大腿骨遠位置換で骨幹を切る高さ (大腿骨の局所座標。推定) */
+export const DFR_LEVEL = -325;
+
+/**
+ * 人工膝関節の大腿骨の部品のすぐ上の骨折。部品はゆるまず、遠位の骨片と一緒に後ろへ傾く。脛骨の部品・腓骨・膝蓋骨は一緒に動く。
+ * extension・shortening・posterior は `distalFemurFracture` と同じ。intact: 折れていない状態。
+ * replaced: 遠位の骨片を取り除き、骨幹を平らに切る (大腿骨遠位置換)
+ */
+export function periprostheticKneeFracture(side: Side, m: { extension?: number; shortening?: number; posterior?: number; replaced?: boolean } = {}): FractureSpec[] {
+  const { extension = 0, shortening = 0, posterior = 0, replaced } = m;
+  const shift: Local = [0, shortening, -posterior];
+  const distal = { pivot: KNEE_ORIGIN, rotate: [-extension, 0, 0] as Local, shift };
+  const frame = `femur_${side}`;
+  const parts = kneeFemur(side, "implant").fragments.slice(0, -1).map((x): FragmentSpec => ({ ...x, ...distal }));
+  const shaft: CutPlane = replaced ? { n: [0, 1, 0], k: DFR_LEVEL } : PERIPROSTHETIC_KNEE;
+  // 脛骨は下腿の座標系で書いてあるので、ずれの向きを膝の軸に直す
+  const turned = KNEE_AXES.map((x) => x[0] * shift[0] + x[1] * shift[1] + x[2] * shift[2]) as Local;
+  return [
+    { bone: frame, fragments: [...parts, { planes: [shaft] }, { planes: [], ...distal, ...(replaced && { removed: true }) }] },
+    ...kneeTibia(side, { stage: "implant" }).map((x) => ({ ...x, fragments: x.fragments.map((y) => ({ ...y, shift: (y.shift ?? [0, 0, 0]).map((v, i) => v + turned[i]) as Local })) })),
+    { bone: `patella_${side}`, frame, fragments: [{ planes: [], shift }] },
+  ];
+}
+
 /** 脛骨の部品の底の面 (大腿骨の機能軸に直角で、後ろへ 3° 下がる) と、受け皿の厚さ */
 const TRAY: CutPlane = { n: [0.04, 0.998, -0.052], k: -4 };
 const TRAY_THICKNESS = 3.5;

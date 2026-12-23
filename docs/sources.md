@@ -331,6 +331,11 @@
 | 骨棘切除の成績 | 満足 90% 超、骨棘の再発 31%、グレード 3 は 25〜56% が固定術へ | 一致 (全文。25% は Hattrup–Johnson、56% は Coughlin–Shurnas のグレード) | [PMC10369095](https://pmc.ncbi.nlm.nih.gov/articles/PMC10369095) |
 | 母趾 MTP 関節固定の位置 | 床に対し背屈 10〜15° (第 1 中足骨に対し 20〜25°)、外反 5〜15° | 一致 (全文) | [PMC5444234](https://pmc.ncbi.nlm.nih.gov/articles/PMC5444234) |
 | 母趾 MTP 関節固定の癒合 | 約 96% | 一致 (全文。全体で 95.7%。固定法の優劣は報告が分かれる) | [PMC9040205](https://pmc.ncbi.nlm.nih.gov/articles/PMC9040205) |
+| 人工膝関節の上の骨折の頻度 | 0.3〜2.5% | 一致 (全文) | [PMC3954369](https://pmc.ncbi.nlm.nih.gov/articles/PMC3954369)、[PMC12999137](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999137) |
+| 人工膝関節の上の骨折の死亡率 | 約 14% | 一致 (全文。骨接合・置換とも統合値 14%。追跡の期間は研究により違う) | [PMC12999137](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999137) |
+| Lewis–Rorabeck II 型の治療の成功 | ロッキングプレート 87%、逆行性髄内釘 84% | 一致 (全文) | [PMC6254877](https://pmc.ncbi.nlm.nih.gov/articles/PMC6254877) |
+| 大腿骨遠位置換と骨接合の比較 | 再手術 7% と 12%、荷重開始まで 2 日と 78 日 | 一致 (全文。別の統合では 7〜10% と 18〜24%) | [PMC12999137](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999137)、[PMC13420835](https://pmc.ncbi.nlm.nih.gov/articles/PMC13420835) |
+| 大腿骨遠位置換に蝶番型を使う | 側副靱帯の付く骨を取り除くため | 未照合 (一般的な知識として記載) |  |
 
 ## 作者が確認した推定値
 

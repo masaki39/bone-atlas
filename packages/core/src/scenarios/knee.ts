@@ -1,4 +1,4 @@
-import { partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -57,6 +57,12 @@ const cozen = (m: { opening?: number; valgus?: number } = {}): SceneSpec => ({ s
 const withPlate = (spec: SceneSpec): SceneSpec => ({ ...spec, ghost: ["patella_L", "tibia_L"], implants: [...spec.implants!, { kind: "guidedGrowthPlate", side: "L" }] });
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
+
+/** 人工膝関節の上の骨折 (左) */
+const KEEL = { kind: "tibialKeel", side: "L" } as const;
+const PERIKNEE: SceneSpec = { soft: none, showResected: false, implants: [KEEL] };
+const PERIKNEE_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
+const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFracture("L", { extension: 20, shortening: 12, posterior: 6 }) };
 
 /** 外側の脛骨高原骨折。関節面を通る前額断で見せる */
 const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression: 8, widening: 6, tilt: 4 })], soft: none };
@@ -1789,6 +1795,129 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Released",
       assumptions: ["The position of the incisions and how widely the wounds gape", "How far the muscle bulges through the openings", "The thickness of the muscles, the distance to the skin and the position of the nerves and vessels", "The veins under the skin and the saphenous nerve are not shown"],
+    },
+  },
+  {
+    id: "periprosthetic-knee-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "人工膝関節の上の大腿骨骨折 (左)",
+    name_en: "Periprosthetic femoral fracture above a knee replacement (left)",
+    summary: "人工膝関節の大腿骨の部品のすぐ上で骨が折れる。部品はゆるまず、遠位の骨片と一緒に後ろへ傾く。左膝を外側から見た図。",
+    points: [
+      "人工膝関節の手術のあと 0.3〜2.5% に起こる。人工膝関節のまわりの骨折では、大腿骨の顆上部がいちばん多い",
+      "多くは、高齢で骨粗鬆症のある人が、転倒のような弱い力で折る",
+      "大腿骨の前の皮質を手術のときに削り込むと (notching)、そこが弱くなって折れる一因になるとされる",
+      "Lewis–Rorabeck 分類は、ずれと部品のゆるみで分ける。I はずれがなく部品も安定、II はずれがあるが部品は安定 (この図)、III は部品がゆるんでいる",
+      "命にもかかわる骨折で、手術の方法によらず約 14% が亡くなっている (研究をまとめた値。追跡の期間は研究により違う)",
+    ],
+    groups: GROUPS,
+    focus: PERIKNEE_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "left",
+    measures: [],
+    before: { ...PERIKNEE, fractures: periprostheticKneeFracture("L") },
+    after: perikneeBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折の高さ (部品のすぐ上) と、骨片の動き (20° 後ろへ傾き、上へ 12 mm、後ろへ 6 mm)", "部品の関節面は、もとの骨の形をそのまま使っている。特定の製品ではない", "骨片の間の粉砕と、骨粗鬆症による骨の薄さは描いていない"],
+    en: {
+      name: "Periprosthetic femoral fracture above a knee replacement (left)",
+      summary: "The bone breaks just above the femoral component of a knee replacement. The component stays fixed to the distal fragment and tips backwards with it. The left knee is seen from the outer side.",
+      points: [
+        "Occurs in 0.3–2.5% after knee replacement. The supracondylar femur is the most common site of fracture around a knee replacement",
+        "Most patients are elderly with osteoporosis, and a low-energy injury such as a fall is enough",
+        "Cutting into the anterior cortex during the replacement (notching) weakens the bone there and is thought to contribute",
+        "The Lewis–Rorabeck classification uses displacement and loosening. Type I is undisplaced with a stable component, type II is displaced with a stable component (shown here), and in type III the component is loose",
+        "The fracture is a threat to life: about 14% of patients died whichever operation was used (pooled over studies with different follow-up)",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The level of the fracture (just above the component) and the displacement (20° backward tilt, 12 mm up, 6 mm back)", "The joint surfaces of the components keep the shape of the original bones. No specific product is shown", "Comminution and thinning of the bone by osteoporosis are not drawn"],
+    },
+  },
+  {
+    id: "periprosthetic-knee-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "人工膝関節の上の骨折のプレート固定 (左)",
+    name_en: "Plating of a fracture above a knee replacement (left)",
+    summary: "部品がゆるんでいない骨折で、人工膝関節を残したまま骨折を整復し、外側のロッキングプレートで固定する。骨を透かして前から見た図。",
+    points: [
+      "部品がゆるんでおらず、遠位の骨片にスクリューを効かせる骨が残っているときに選ぶ",
+      "スクリューがプレートに固定されるロッキングプレートは、弱い骨や短い骨片でも抜けにくい。ロッキングでないプレートより、骨がつかない例と再手術が少ない",
+      "遠位のスクリューは、部品と、顆間の金属の箱をよけて入れる",
+      "逆行性の髄内釘も使える。ただし、部品の顆間が開いていて、釘が通る広さのある型に限られる",
+      "Lewis–Rorabeck II 型をまとめた報告では、うまく治ったのはロッキングプレートで 87%、逆行性髄内釘で 84%",
+    ],
+    groups: GROUPS,
+    focus: PERIKNEE_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: perikneeBroken,
+    after: { ...PERIKNEE, fractures: periprostheticKneeFracture("L"), ghost: ["femur_L", "patella_L"], implants: [KEEL, { kind: "condyleScrews", side: "L" }, { kind: "distalFemoralPlate", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [KEEL] }],
+    stepLabels: ["牽引して長さを戻し、後ろへの傾きを直す", "外側にプレートを当て、顆部と骨幹をスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "プレートの形・長さと、スクリュー (太さ 4.5 mm) の本数・位置は、このモデルの骨に合わせて決めた値。実際はもっと長いプレートを使うことが多い", "顆間の箱は描いていない"],
+    en: {
+      name: "Plating of a fracture above a knee replacement (left)",
+      summary: "When the component is not loose, the knee replacement is kept, the fracture is reduced and a lateral locking plate holds it. The bone is translucent. Seen from the front.",
+      points: [
+        "Chosen when the component is well fixed and enough bone is left in the distal fragment to hold screws",
+        "In a locking plate the screws are fixed to the plate and hold better in weak bone and short fragments. Nonunion and reoperation are less common than with non-locking plates",
+        "The distal screws must avoid the component and its metal box between the condyles",
+        "A retrograde nail is an alternative, but only if the component is open between the condyles and wide enough for the nail",
+        "In a review of Lewis–Rorabeck type II fractures, treatment succeeded in 87% with locking plates and 84% with retrograde nails",
+      ],
+      steps: ["Restore the length with traction and correct the backward tilt", "Place the plate on the lateral side and fix it to the condyles and the shaft with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape and length of the plate, and the number and position of the screws (4.5 mm), are chosen to fit this model. Longer plates are often used", "The box between the condyles is not drawn"],
+    },
+  },
+  {
+    id: "distal-femoral-replacement",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "大腿骨遠位置換術 (左)",
+    name_en: "Distal femoral replacement (left)",
+    summary: "折れた大腿骨の遠位を部品ごと取り除き、骨幹に差し込むステムの付いた金属の部品に置き換える。骨幹を透かして前から見た図。",
+    points: [
+      "部品がゆるんでいるとき (Lewis–Rorabeck III 型) や、骨片が小さく弱くて固定が効かないときに選ぶ",
+      "すぐに体重をかけられるのが利点。荷重を始めるまでの平均は、置換で 2 日、骨接合で 78 日だった",
+      "まとめた報告では、再手術は骨接合の 12% に対して 7% と少ない。一方、長い目で見た歩行の力や死亡率に、はっきりした差は出ていない",
+      "側副靱帯の付く骨ごと取り除くので、大腿骨と脛骨の部品を軸でつなぐ形 (蝶番型) を使う",
+      "部品がゆるんでおらず、骨片を固定できる骨折では骨接合を選ぶ",
+    ],
+    groups: GROUPS,
+    focus: PERIKNEE_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: perikneeBroken,
+    after: { ...PERIKNEE, ghost: ["femur_L", "patella_L"], fractures: periprostheticKneeFracture("L", { replaced: true }), implants: [KEEL, { kind: "distalFemoralReplacement", side: "L" }] },
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: ["骨幹を切る高さ、胴とステムの形・長さ・太さ。特定の製品ではない", "大腿骨と脛骨の部品をつなぐ軸と、骨セメントは描いていない", "脛骨の部品は、もとの人工膝関節と同じ形で描いている (実際は長いステムの付いたものに替えることが多い)"],
+    en: {
+      name: "Distal femoral replacement (left)",
+      summary: "The broken distal femur is removed together with the component and replaced by a metal implant with a stem inside the shaft. The shaft is translucent. Seen from the front.",
+      points: [
+        "Chosen when the component is loose (Lewis–Rorabeck type III) or the distal fragment is too small or weak to hold screws",
+        "The advantage is immediate weight bearing. The mean time to weight bearing was 2 days after replacement and 78 days after fixation",
+        "In a pooled analysis reoperation was less common than after fixation (7% vs 12%). Long-term walking ability and mortality did not clearly differ",
+        "The bone carrying the collateral ligaments is removed, so a design that links the femoral and tibial components with an axle (hinge) is used",
+        "Fixation is chosen when the component is well fixed and the fracture can be reconstructed",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Replaced",
+      assumptions: ["The level of the cut and the shape, length and thickness of the body and stem. No specific product is shown", "The axle linking the femoral and tibial components and the bone cement are not drawn", "The tibial component is drawn as in the original knee replacement (in practice it is often changed to one with a longer stem)"],
     },
   },
 ];
