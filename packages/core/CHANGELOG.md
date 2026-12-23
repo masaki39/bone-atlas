@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pediatric-femoral-shaft-fracture` and `pediatric-femoral-elastic-nailing`: a transverse shaft fracture and two bowed elastic nails (`pediatricFemoralShaftFracture`, `elasticNail`).
 - `knee-osteochondritis-dissecans` and `knee-osteochondritis-fixation`: a loosening piece of the medial femoral condyle and its fixation with two headless screws (`kneeOsteochondritis`, `kneeOcdScrew`).
 - `patellofemoral-osteoarthritis` and `patellofemoral-arthroplasty`: an axial slice of the lateral type, and replacement of the trochlea and patella (`patellofemoralJoint`).
 - `subtalar-arthritis` and `subtalar-arthrodesis`: worn posterior facets and a two-screw fusion (`subtalarFusionScrew`).

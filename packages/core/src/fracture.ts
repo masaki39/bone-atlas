@@ -346,6 +346,23 @@ export function femoralShaftFracture(side: Side, m: { flexion?: number; abductio
   };
 }
 
+/** 小児の骨幹部骨折の面: 骨幹の中ほどの、ほぼ横の骨折 (推定)。高さは pipeline/femoral_esin.py の FRACTURE と同じ */
+const CHILD_SHAFT: CutPlane = { n: [0.22, 0.975, 0], k: -186 };
+
+/**
+ * 小児の大腿骨骨幹部骨折 (第 3 骨片のない横骨折)。
+ * flexion・abduction・external: 近位の骨片の屈曲・外転・外旋 (度)、shortening・posterior: 遠位の骨片が上・うしろへずれる量 (mm)。
+ */
+export function pediatricFemoralShaftFracture(side: Side, m: { flexion?: number; abduction?: number; external?: number; shortening?: number; posterior?: number } = {}): FractureSpec {
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [CHILD_SHAFT], pivot: [-37, 32, 0], rotate: [-(m.flexion ?? 0), m.external ?? 0, m.abduction ?? 0] },
+      { planes: [], shift: [0, m.shortening ?? 0, -(m.posterior ?? 0)] },
+    ],
+  };
+}
+
 /** 転子下骨折の面: 小転子の下 1〜4 cm を、外側の上から内側の下へ斜めに走る (推定) */
 const SUBTROCHANTERIC: CutPlane = { n: [-0.6, 0.76, 0.25], k: -51 };
 

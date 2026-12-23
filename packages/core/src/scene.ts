@@ -273,6 +273,7 @@ export type ImplantSpec =
   | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number; /** ゆるんだステムと一緒に骨盤の側に残る */ loose?: boolean }
   | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; label?: boolean } // 人工股関節の臼蓋カップとライナー
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
+  | { kind: "elasticNail"; side: Side; from: "lateral" | "medial" } // 小児の大腿骨骨幹部骨折の弾性髄内釘。膝の上の外側か内側から入れる
   | { kind: "femoralShaftNail"; side: Side } // 大腿骨骨幹部の長い髄内釘
   | { kind: "femoralShaftLock"; side: Side; /** 1: 近位 (斜め), 2・3: 遠位 */ index: 1 | 2 | 3 } // その横止めスクリュー
   | { kind: "cmcTendonStrip"; side: Side } // 第1中手骨の骨孔に通した橈側手根屈筋腱の半分
