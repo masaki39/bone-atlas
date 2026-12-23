@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tibial-tubercle-transfer`, with `tubercleTransfer` and the `transferScrew` implant. The patellar tendon accepts `moved` for a sideways-shifted patella or tubercle.
 - `maisonneuve-fracture` and `syndesmotic-fixation`, with `maisonneuveFracture` and the `syndesmoticScrew` implant.
 - `rolando-fracture` and `rolando-plating`, with `rolandoFracture` and the `rolandoPlate` and `rolandoScrews` implants.
 - `capitellar-fracture` and `capitellar-fracture-fixation`, with `capitellarFracture` and the `capitellarScrew` implant.
