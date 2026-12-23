@@ -5533,9 +5533,9 @@
       "name_en": "Ankle fusion, medial screw entry",
       "name_ja": "足関節固定術の内側のスクリューの刺入点",
       "position": [
-        -61.64,
-        -766.11,
-        -7.91
+        -60.63,
+        -770.08,
+        -7.5
       ],
       "method": "auto"
     },
@@ -5545,13 +5545,13 @@
       "name_en": "Ankle fusion, medial screw tip",
       "name_ja": "足関節固定術の内側のスクリューの先端",
       "position": [
-        -72.81,
-        -823.5,
-        -2.06
+        -75.47,
+        -823.48,
+        -2.07
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.45
+        "clearance": 5.0
       }
     },
     {
@@ -5560,9 +5560,9 @@
       "name_en": "Ankle fusion, anterolateral screw entry",
       "name_ja": "足関節固定術の前外側のスクリューの刺入点",
       "position": [
-        -82.11,
-        -784.37,
-        11.76
+        -90.34,
+        -782.92,
+        1.71
       ],
       "method": "auto"
     },
@@ -5572,13 +5572,13 @@
       "name_en": "Ankle fusion, anterolateral screw tip",
       "name_ja": "足関節固定術の前外側のスクリューの先端",
       "position": [
-        -70.72,
-        -825.12,
-        -20.08
+        -70.74,
+        -823.91,
+        -14.72
       ],
       "method": "auto",
       "meta": {
-        "clearance": 3.74
+        "clearance": 5.0
       }
     },
     {
@@ -5587,9 +5587,9 @@
       "name_en": "Ankle fusion, posterior screw entry",
       "name_ja": "足関節固定術の後方のスクリューの刺入点",
       "position": [
-        -80.46,
-        -793.01,
-        -23.43
+        -76.41,
+        -796.74,
+        -24.68
       ],
       "method": "auto"
     },
@@ -5599,13 +5599,13 @@
       "name_en": "Ankle fusion, posterior screw tip",
       "name_ja": "足関節固定術の後方のスクリューの先端",
       "position": [
-        -60.78,
-        -821.54,
-        -3.94
+        -60.84,
+        -824.99,
+        1.32
       ],
       "method": "auto",
       "meta": {
-        "clearance": 3.79
+        "clearance": 4.35
       }
     },
     {
@@ -26415,9 +26415,9 @@
       "name_en": "Ankle fusion, medial screw entry",
       "name_ja": "足関節固定術の内側のスクリューの刺入点",
       "position": [
-        59.89,
-        -773.55,
-        5.52
+        58.57,
+        -775.53,
+        3.13
       ],
       "method": "auto"
     },
@@ -26427,9 +26427,9 @@
       "name_en": "Ankle fusion, medial screw tip",
       "name_ja": "足関節固定術の内側のスクリューの先端",
       "position": [
-        81.02,
-        -826.18,
-        -14.33
+        80.44,
+        -823.43,
+        -4.93
       ],
       "method": "auto",
       "meta": {
@@ -26442,9 +26442,9 @@
       "name_en": "Ankle fusion, anterolateral screw entry",
       "name_ja": "足関節固定術の前外側のスクリューの刺入点",
       "position": [
-        84.75,
-        -778.82,
-        8.44
+        89.49,
+        -783.15,
+        3.12
       ],
       "method": "auto"
     },
@@ -26454,13 +26454,13 @@
       "name_en": "Ankle fusion, anterolateral screw tip",
       "name_ja": "足関節固定術の前外側のスクリューの先端",
       "position": [
-        70.29,
-        -821.56,
-        -2.82
+        71.27,
+        -823.78,
+        -18.86
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.82
+        "clearance": 4.94
       }
     },
     {
@@ -26469,9 +26469,9 @@
       "name_en": "Ankle fusion, posterior screw entry",
       "name_ja": "足関節固定術の後方のスクリューの刺入点",
       "position": [
-        78.49,
-        -797.15,
-        -25.44
+        77.02,
+        -793.84,
+        -23.47
       ],
       "method": "auto"
     },
@@ -26481,13 +26481,13 @@
       "name_en": "Ankle fusion, posterior screw tip",
       "name_ja": "足関節固定術の後方のスクリューの先端",
       "position": [
-        60.31,
-        -821.61,
-        -3.42
+        63.98,
+        -821.73,
+        2.14
       ],
       "method": "auto",
       "meta": {
-        "clearance": 4.4
+        "clearance": 5.0
       }
     },
     {

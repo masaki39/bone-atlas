@@ -12,7 +12,7 @@ import numpy as np
 import trimesh
 
 LIFT = 3.0
-SPACE = 7.8
+SPACE = 7.2
 # 名前: (関節面を通る点の範囲, 先端の範囲, 関節から入口までの向きの英語名・日本語名)
 SCREWS = {
     "medial": (((-9, -1), (-4, -4), (-4, 6)), ((-2, 6), (-26, -20), (-6, 8)), "medial", "内側"),
@@ -47,7 +47,7 @@ def add_ankle_arthritis(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> No
     inside = [trimesh.proximity.ProximityQuery(m) for m in (tibia, lifted)]
     found = []
     for name, (joint, tips, *_) in SCREWS.items():
-        pairs = np.array([(j, t) for j in _grid(joint, 3) for t in _grid(tips, 3)])
+        pairs = np.array([(j, t) for j in _grid(joint, 4) for t in _grid(tips, 4)])
         j, t = world(pairs[:, 0].reshape(-1, 3)), world(pairs[:, 1].reshape(-1, 3))
         w = (j - t) / np.linalg.norm(j - t, axis=1)[:, None]
         # 先端から脛骨の皮質 (近位の出口) まで
@@ -67,7 +67,9 @@ def add_ankle_arthritis(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> No
         near = np.abs((line - c) @ up + 3) < 5
         depth[near] = np.inf
         score = np.minimum(depth[:12].min(0), 5)
-        best = np.argsort(-score)[:80]
+        # 軸が骨に収まるもの (余裕 3.4 mm 以上) から、まんべんなく選ぶ
+        best = np.flatnonzero(score >= 3.4)
+        best = best[:: max(1, len(best) // 200)]
         found.append((score[best], entry[best], t[best]))
     # 3 本の組: いちばん余裕の少ないスクリューの余裕が最大で、互いに SPACE 以上離れるもの
     s = np.linspace(0, 1, 25)[:, None]
@@ -76,7 +78,7 @@ def add_ankle_arthritis(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> No
     g01, g02, g12 = gap(lines[0], lines[1]), gap(lines[0], lines[2]), gap(lines[1], lines[2])
     apart = np.minimum(np.minimum(g01[:, :, None], g02[:, None, :]), g12[None])
     room = np.minimum(np.minimum(found[0][0][:, None, None], found[1][0][None, :, None]), found[2][0][None, None])
-    pick = np.unravel_index(np.argmax(room + np.minimum(apart - SPACE, 0) * 2), room.shape)
+    pick = np.unravel_index(np.argmax(room + np.minimum(apart - SPACE, 0) * 4), room.shape)
     for (name, (*_, en, ja)), (score, entry, t), i in zip(SCREWS.items(), found, pick):
         for key, p, e2, j2 in (("entry", entry[i], "entry", "刺入点"), ("tip", t[i], "tip", "先端")):
             lm.add(f"ankle_fusion_{name}_{key}_{side}", f"tibia_{side}", f"Ankle fusion, {en} screw {e2}", f"足関節固定術の{ja}のスクリューの{j2}", p, **({"clearance": round(float(score[i]), 2)} if key == "tip" else {}))

@@ -2173,7 +2173,7 @@ export class Implants {
     });
     const g = new THREE.Group();
     g.name = `ankle-prosthesis-${part}-${side}`;
-    g.userData.axis = v3(f.up).multiplyScalar(part === "talus" ? 1 : -1);
+    g.userData.axis = at(0, 0, 1).sub(at(0, 0, 0)); // 前から入れる
     if (part === "talus") {
       const half = Math.sqrt(R * R - (TAR_TALUS - drop) ** 2) - 0.4;
       g.add(profile([...arc(R, -half, half), [half, TAR_TALUS], [-half, TAR_TALUS]], -13, 13, this.materials.plate));
