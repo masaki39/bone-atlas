@@ -15,7 +15,7 @@ describe("adult flatfoot", () => {
       const specs = adultFlatfoot(s, { collapse: 1 });
       const moved = (id: string) => {
         const spec = specs.find((x) => x.bone === atlas.landmark(id).bone)!;
-        const [p, q] = [at(id), fracturedPoint(atlas, [spec], spec.bone, at(id))].map((x) => toLocal(f, x));
+        const [p, q] = [at(id), fracturedPoint([spec], atlas, spec.bone, at(id))].map((x) => toLocal(f, x));
         return q.map((v, i) => v - p[i]);
       };
       expect(moved(`tibialis_posterior8_${s}`)[1], s).toBeLessThan(-3);
@@ -33,7 +33,7 @@ describe("adult flatfoot", () => {
       expect(fragmentAt(spec, f, at(`heel_anchor1_${s}`))).toBe(0);
       expect(fragmentAt(spec, f, at(`calcaneal_facet_${s}`))).toBe(1);
       expect(fragmentAt(spec, f, at(`calcaneal_ant_process_${s}`))).toBe(1);
-      expect(toLocal(f, fracturedPoint(atlas, [spec], spec.bone, at(`heel_anchor1_${s}`)))[0] - toLocal(f, at(`heel_anchor1_${s}`))[0]).toBeCloseTo(-9, 5);
+      expect(toLocal(f, fracturedPoint([spec], atlas, spec.bone, at(`heel_anchor1_${s}`)))[0] - toLocal(f, at(`heel_anchor1_${s}`))[0]).toBeCloseTo(-9, 5);
     }
   });
 

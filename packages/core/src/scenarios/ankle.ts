@@ -43,13 +43,13 @@ const arthritis: SceneSpec = {
 const FUSION_SCREWS: ImplantSpec[] = (["posterior", "medial", "lateral"] as const).map((at) => ({ kind: "ankleFusionScrew", side: "L", at }));
 const TAR_PARTS: ImplantSpec[] = (["tibia", "talus", "insert"] as const).map((part) => ({ kind: "ankleProsthesis", side: "L", part }));
 
-/** 扁平足 (左)。土踏まずの側から見る */
-const FLAT_FOCUS = ["medial_malleolus_L", "calcaneal_tuberosity_L", "metatarsal1_head_L", "tibialis_posterior3_L"];
+/** 扁平足 (右)。土踏まずの側から見る */
+const FLAT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "tibialis_posterior3_R"];
 const flatfoot: SceneSpec = {
   soft: none,
-  heading: 24,
-  fractures: adultFlatfoot("L", { collapse: 1 }),
-  jointLigaments: [{ kind: "tibialisPosterior", side: "L", swollen: true }, { kind: "flexorDigitorum", side: "L" }],
+  heading: -24,
+  fractures: adultFlatfoot("R", { collapse: 1 }),
+  jointLigaments: [{ kind: "tibialisPosterior", side: "R", swollen: true }, { kind: "flexorDigitorum", side: "R" }],
 };
 
 /** 第5中足骨を、上の外側から見る */
@@ -653,8 +653,8 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     category: "disease",
     topic: "deformity",
     region: "ankle",
-    name_ja: "成人の扁平足 (左、後脛骨筋腱の機能不全)",
-    name_en: "Adult flatfoot (left, posterior tibial tendon dysfunction)",
+    name_ja: "成人の扁平足 (右、後脛骨筋腱の機能不全)",
+    name_en: "Adult flatfoot (right, posterior tibial tendon dysfunction)",
     summary: "内果のうしろを通って土踏まずを支える後脛骨筋腱 (赤) が傷み、距骨の頭が内側へ倒れる。土踏まずがつぶれ、かかとは外へ傾き、前足部は外を向く。",
     points: [
       "中年以降の女性に多く、肥満・糖尿病・高血圧・ステロイドの使用が危険因子になる",
@@ -665,16 +665,16 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     ],
     groups: GROUPS,
     focus: FLAT_FOCUS,
-    hidden: OTHER_FOOT,
-    view: "right",
+    hidden: TALUS_HIDDEN,
+    view: "left",
     measures: [],
-    before: { soft: none, heading: 24, fractures: adultFlatfoot("L"), jointLigaments: [{ kind: "tibialisPosterior", side: "L" }, { kind: "flexorDigitorum", side: "L" }] },
+    before: { soft: none, heading: -24, fractures: adultFlatfoot("R"), jointLigaments: [{ kind: "tibialisPosterior", side: "R" }, { kind: "flexorDigitorum", side: "R" }] },
     after: flatfoot,
     beforeLabel: "正常",
     afterLabel: "扁平足",
     assumptions: ["それぞれの骨が動く角度 (かかとの外反 11°、前足部の外転 15°、距骨の底屈 14° など)", "腱の通り道と太さ、傷んで太くなる程度", "体重をかけた床の高さと、靱帯は描いていない"],
     en: {
-      name: "Adult flatfoot (left, posterior tibial tendon dysfunction)",
+      name: "Adult flatfoot (right, posterior tibial tendon dysfunction)",
       summary: "The posterior tibial tendon (red), which runs behind the medial malleolus and holds up the arch, fails and the head of the talus drops inwards. The arch collapses, the heel tilts outwards and the forefoot points outwards.",
       points: [
         "Most common in women from middle age. Obesity, diabetes, hypertension and steroid use are risk factors",
@@ -693,8 +693,8 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     category: "surgery",
     topic: "correction",
     region: "ankle",
-    name_ja: "踵骨の内側移動骨切りと長趾屈筋腱移行 (左)",
-    name_en: "Medial calcaneal osteotomy and FDL transfer (left)",
+    name_ja: "踵骨の内側移動骨切りと長趾屈筋腱移行 (右)",
+    name_en: "Medial calcaneal osteotomy and FDL transfer (right)",
     summary: "踵骨のうしろを斜めに切り、約 1 cm 内側へずらしてスクリューで固定する。傷んだ後脛骨筋腱の代わりに、すぐうしろの長趾屈筋腱を切り離して舟状骨の孔へ通す。",
     points: [
       "手で戻せる扁平足 (ステージ II) に行う、関節を残す手術",
@@ -705,21 +705,21 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     ],
     groups: GROUPS,
     focus: FLAT_FOCUS,
-    hidden: OTHER_FOOT,
-    view: "right",
+    hidden: TALUS_HIDDEN,
+    view: "left",
     measures: [],
-    before: { ...flatfoot, heading: 52 },
-    after: { soft: none, heading: 52, fractures: adultFlatfoot("L", { slide: 9 }), jointLigaments: [{ kind: "flexorDigitorum", side: "L", moved: true }], implants: [{ kind: "heelSlideScrew", side: "L" }] },
+    before: { ...flatfoot, heading: -52 },
+    after: { soft: none, heading: -52, fractures: adultFlatfoot("R", { slide: 9 }), jointLigaments: [{ kind: "flexorDigitorum", side: "R", moved: true }], implants: [{ kind: "heelSlideScrew", side: "R" }] },
     steps: (before, after) => [
-      { ...before, fractures: adultFlatfoot("L", { collapse: 1, slide: 0 }), jointLigaments: [{ kind: "flexorDigitorum", side: "L" }] },
-      { ...after, fractures: adultFlatfoot("L", { collapse: 0.4, slide: 9 }), jointLigaments: [{ kind: "flexorDigitorum", side: "L" }] },
+      { ...before, fractures: adultFlatfoot("R", { collapse: 1, slide: 0 }), jointLigaments: [{ kind: "flexorDigitorum", side: "R" }] },
+      { ...after, fractures: adultFlatfoot("R", { collapse: 0.4, slide: 9 }), jointLigaments: [{ kind: "flexorDigitorum", side: "R" }] },
     ],
     stepLabels: ["傷んだ腱を取り、踵骨を斜めに切る", "かかとを内側へずらし、スクリューで固定する", "長趾屈筋腱を舟状骨の孔へ通し、土踏まずを戻して留める"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
     assumptions: [STEP_ASSUMPTION, "骨切りの位置と傾き、スクリューの太さ (6.5 mm) と向き、舟状骨の孔の位置", "手術のあとに足がもとの形まで戻ること。実際には変形が残ることも、戻しすぎることもある", "後脛骨筋腱はすべて取り除いた形で描いている。残して縫い合わせることもある"],
     en: {
-      name: "Medial calcaneal osteotomy and FDL transfer (left)",
+      name: "Medial calcaneal osteotomy and FDL transfer (right)",
       summary: "The back of the calcaneus is cut obliquely, moved about 1 cm medially and fixed with a screw. The flexor digitorum longus, just behind the damaged posterior tibial tendon, is divided and passed through a hole in the navicular to replace it.",
       points: [
         "A joint-preserving operation for a flatfoot that can still be corrected by hand (stage II)",
