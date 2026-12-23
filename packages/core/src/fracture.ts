@@ -1904,17 +1904,42 @@ export function radialHeadFracture(side: Side, m: { drop?: number } = {}): Fract
   };
 }
 
-/** 橈骨頭の粉砕骨折 (Mason III 型)。resected: 橈骨頭を頸部で切って取り除いた状態 */
-export function comminutedRadialHead(side: Side, m: { resected?: boolean } = {}): FractureSpec {
+/** 橈骨頭の粉砕骨折 (Mason III 型)。resected: 橈骨頭を頸部で切って取り除いた状態。shaft: 橈骨の本体の動き (Essex-Lopresti 損傷) */
+export function comminutedRadialHead(side: Side, m: { resected?: boolean; shaft?: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> } = {}): FractureSpec {
+  // 本体が上がった分だけ骨片も押し上がるが、上腕骨小頭に当たるので頸部のまわりへつぶれる
+  const rise = (m.shaft?.shift?.[1] ?? 0) * 0.35;
   const pieces: FragmentSpec[] = m.resected
     ? [{ planes: [HEAD_BASE], removed: true }]
     : [
-        { planes: [HEAD_BASE, RADIAL_FRAGMENT], pivot: [5, -7, 6], rotate: [22, 0, -16], shift: [2.5, -5, 3.5] },
-        { planes: [HEAD_BASE, { n: [-0.9, 0, 0.44], k: 1 }], pivot: [-5, -7, 0], rotate: [4, 0, 12], shift: [-1.2, -2, 1] },
-        { planes: [HEAD_BASE], pivot: [2, -7, -5], rotate: [-14, 0, -4], shift: [0.8, -3, -2.4] },
+        { planes: [HEAD_BASE, RADIAL_FRAGMENT], pivot: [5, -7, 6], rotate: [22, 0, -16], shift: [2.5, -5 + rise, 3.5] },
+        { planes: [HEAD_BASE, { n: [-0.9, 0, 0.44], k: 1 }], pivot: [-5, -7, 0], rotate: [4, 0, 12], shift: [-1.2, -2 + rise, 1] },
+        { planes: [HEAD_BASE], pivot: [2, -7, -5], rotate: [-14, 0, -4], shift: [0.8, -3 + rise, -2.4] },
       ];
-  return { bone: `radius_${side}`, frame: `radialHead_${side}`, osteotomy: m.resected, fragments: [...pieces, { planes: [] }] };
+  return { bone: `radius_${side}`, frame: `radialHead_${side}`, osteotomy: m.resected, fragments: [...pieces, { planes: [], ...m.shaft }] };
 }
+
+/**
+ * Essex-Lopresti 損傷。橈骨頭が砕け、骨間膜と遠位橈尺関節が切れて、橈骨と手が近位へずれる。尺骨の頭は手首の背側へ残る。
+ * amount: 0 で長さが戻った位置、1 で受傷後 (近位へ 6 mm、手首は掌側へ)。resected: 砕けた橈骨頭を取り除いた状態。動く量は推定
+ */
+export function essexLopresti(side: Side, m: { amount?: number; resected?: boolean } = {}): FractureSpec[] {
+  const t = m.amount ?? 1;
+  const shaft = { pivot: [0, -9, 0] as Local, rotate: [-1.5 * t, 0, 0] as Local, shift: [0, 6 * t, 0] as Local };
+  return [
+    comminutedRadialHead(side, { resected: m.resected, shaft }),
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `radialHead_${side}`, fragments: [{ planes: [], ...shaft }] })),
+  ];
+}
+
+/** 前腕の骨間膜が付く縁 (前腕の座標 [高さ, 橈骨の l, 橈骨の a, 尺骨の l, 尺骨の a])。向かい合う骨の面のいちばん近い所を測った値 */
+export const INTEROSSEOUS_EDGES: [number, number, number, number, number][] = [
+  [-20, -11.3, 3.1, -20.8, 3.6], [0, -9, 1.4, -21.7, 1.5], [20, -7.5, 0.6, -21.5, 0.9], [40, -6.8, -0.4, -19.8, -0.9], [60, -7, -0.8, -16.8, 0.7],
+  [80, -7.5, 0.3, -13.8, 0.2], [100, -8.1, -0.3, -11.5, -2], [120, -6.5, -2, -10.6, -7], [140, -8.8, -0.1, -13.8, -4.6], [160, -7.9, -2.3, -12, -5.7],
+];
+/** 骨間膜の範囲: 橈骨側の高さの下端と上端、線維が尺骨側で下がる量、太い中央の束の橈骨側の下端と上端 (mm)。推定 */
+export const INTEROSSEOUS = { from: 2, to: 138, drop: 20, band: [84, 108] };
+/** 遠位橈尺関節を留める 2 本の鋼線 (前腕の座標。尺骨の側から橈骨の外側の皮質まで。推定) */
+export const DRUJ_PINS: [Local, Local][] = [[[-39, -26, 6], [9.5, -26, 1.6]], [[-39, -16, 5.6], [8.6, -16, 0.6]]];
 
 // ------------------------------------------------------------ 第5中手骨
 

@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -676,6 +676,7 @@ export class Implants {
       case "tibialCone":
       case "revisionStem":
       case "lesserTuberosityScrews":
+      case "drujPins":
       case "hoffaScrew":
       case "ischialScrew":
       case "hamstringAnchors":
@@ -1200,6 +1201,8 @@ export class Implants {
         return this.addRevisionStem(ctx, spec.side, spec.bone);
       case "lesserTuberosityScrews":
         return this.addLesserTuberosityScrews(ctx, spec.side);
+      case "drujPins":
+        return this.addDrujPins(ctx, spec.side);
       case "hoffaScrew": {
         const f = limbAxes(ctx.atlas, `tibia_${spec.side}`);
         const [entry, tip] = HOFFA_SCREWS[spec.index];
@@ -1338,6 +1341,8 @@ export class Implants {
         return this.addAcromialSpur(ctx, spec.side);
       case "annularLigament":
         return this.addAnnularLigament(ctx, spec.side, !!spec.moved);
+      case "interosseousMembrane":
+        return this.addInterosseousMembrane(ctx, spec.side, !!spec.torn);
       case "guyonCanal":
         return this.addGuyonCanal(ctx, spec.side, !!spec.torn);
       case "flexorRetinaculum":
@@ -4374,6 +4379,49 @@ export class Implants {
     g.name = `annular-ligament-${side}`;
     g.add(mesh);
     this.attach(ctx, `ulna_${side}`, fromLocal(f, head), g);
+  }
+
+  /** 遠位橈尺関節の鋼線 (太さ 1.6 mm)。尺骨から橈骨へ通す */
+  private addDrujPins(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `druj-pins-${side}`;
+    for (const [a, b] of DRUJ_PINS) g.add(cylinderBetween(v3(fromLocal(f, a)), v3(fromLocal(f, b)), 0.8, this.materials.ti));
+    this.attach(ctx, `ulna_${side}`, fromLocal(f, [-27, -20, 4]), g);
+  }
+
+  /** 前腕の骨間膜と、その中の太い中央の束。線維は橈骨から尺骨へ、遠位へ斜めに下りる。torn: 中ほどで裂け、両側がそれぞれの骨に残る (裂け方と厚さは推定) */
+  private addInterosseousMembrane(ctx: SceneContext, side: Side, torn: boolean): void {
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f) return;
+    const E = INTEROSSEOUS_EDGES;
+    const edge = (u: number, c: 1 | 3) => {
+      const i = Math.max(0, Math.min(E.length - 2, E.findIndex((e) => e[0] > u) - 1));
+      const t = (u - E[i][0]) / (E[i + 1][0] - E[i][0]);
+      return v3(fromLocal(f, [E[i][c] + (E[i + 1][c] - E[i][c]) * t, u, E[i][c + 1] + (E[i + 1][c + 1] - E[i][c + 1]) * t]));
+    };
+    const front = v3(fromLocal(f, [0, 0, 1])).sub(v3(fromLocal(f, [0, 0, 0])));
+    const { from, to, drop, band } = INTEROSSEOUS;
+    const thin = Object.assign(this.materials.ligament.clone(), { transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide });
+    // half: "radius" は橈骨側 (0) から、"ulna" は尺骨側 (1) から、裂け目まで
+    const piece = (u0: number, u1: number, thick: number, material: THREE.Material, half?: "radius" | "ulna") => {
+      const rows = Array.from({ length: 61 }, (_, j) => {
+        const u = u0 + ((u1 - u0) * j) / 60;
+        const [a, b] = [edge(u, 1), edge(u - drop, 3)];
+        const jag = 0.07 * Math.sin(j * 1.9) + 0.05 * Math.sin(j * 4.3 + 1);
+        const [t0, t1] = half === "radius" ? [0, 0.38 + jag] : half === "ulna" ? [0.62 + jag, 1] : [0, 1];
+        return Array.from({ length: 9 }, (_, i) => a.clone().lerp(b, t0 + ((t1 - t0) * i) / 8));
+      });
+      return new THREE.Mesh(sheet(rows, -thick / 2, thick / 2, front, true), material);
+    };
+    for (const half of torn ? (["radius", "ulna"] as const) : [undefined]) {
+      const g = new THREE.Group();
+      g.name = `interosseous-membrane-${side}`;
+      g.add(piece(from, to, 0.6, thin, half), piece(band[0], band[1], 1.8, this.materials.ligament, half));
+      const bone = half === "radius" ? "radius" : "ulna";
+      this.attach(ctx, `${bone}_${side}`, fromLocal(f, bone === "radius" ? [0, 60, 0] : [-25, 60, 0]), g);
+    }
   }
 
   /** ギヨン管: 尺骨動脈と、豆状骨から屈筋支帯の上へ渡る天井の膜 (掌側手根靱帯)。open: 天井を縦に開いた状態 (形は推定) */

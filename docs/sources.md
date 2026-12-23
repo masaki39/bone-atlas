@@ -678,6 +678,9 @@
 | 短い固定のあとの再手術 | 35 人中 18 人 (51%)、平均 5.2 年 | 一致 (全文) | [PMC13323214](https://pmc.ncbi.nlm.nih.gov/articles/PMC13323214) |
 | 膝蓋骨スリーブ骨折の年齢・男女比・割合 | 最多は 12.7 歳、男女 3:1、16 歳未満の膝蓋骨骨折の 57% | 一致 (全文) | [PMC7549850](https://pmc.ncbi.nlm.nih.gov/articles/PMC7549850) |
 | 膝蓋骨スリーブ骨折を手術しない条件 | ずれ 2 mm 未満、関節面が保たれ、膝を伸ばせる | 一致 (全文) | [PMC9537542](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537542) |
+| Essex-Lopresti 損傷の頻度と見逃し | 橈骨頭骨折の約 1%、見逃しは最大 60% | 一致 (全文) | [PMC13830607](https://pmc.ncbi.nlm.nih.gov/articles/PMC13830607)、[PMC4157731](https://pmc.ncbi.nlm.nih.gov/articles/PMC4157731) |
+| Essex-Lopresti 損傷の治療 | 急性期は橈骨頭の骨接合か置換と遠位橈尺関節の鋼線、慢性期は骨間膜の再建と尺骨短縮が多い。遅れると成績が悪い | 一致 (全文) | [PMC9619391](https://pmc.ncbi.nlm.nih.gov/articles/PMC9619391) |
+| Essex-Lopresti 損傷で鋼線だけに頼る治療の成績 | よくないとする意見 | 検索の要約だけで確認 (元の論文は未確認) | [PMC4959902](https://pmc.ncbi.nlm.nih.gov/articles/PMC4959902) |
 
 ## 作者が確認した推定値
 

@@ -1,4 +1,4 @@
-import { capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -38,6 +38,11 @@ const RADIAL_FOCUS = ["radial_head_center_L", "radial_neck_axis_L", "humeral_epi
 const RADIAL: SceneSpec = { soft: none, heading: 112 };
 const radialBroken: SceneSpec = { ...RADIAL, fractures: [radialHeadFracture("L", { drop: 3 })] };
 const radialShattered: SceneSpec = { ...RADIAL, fractures: [comminutedRadialHead("L")] };
+
+/** Essex-Lopresti 損傷 (左)。肘から手首までを前から見る */
+const ESSEX: SceneSpec = { soft: none, heading: -12 };
+const ESSEX_FOCUS = ["olecranon_tip_L", "radial_head_center_L", "ulnar_styloid_L", "radial_styloid_L"];
+const essex = (amount: number, resected = false): SceneSpec => ({ ...ESSEX, fractures: essexLopresti("L", { amount, resected }), showResected: false, jointLigaments: [{ kind: "interosseousMembrane", side: "L", torn: true }] });
 
 /** 小児の上腕骨顆上骨折 (左)。骨は成人のモデル。骨折は外側から、鋼線は前から見る */
 const SUPRA: SceneSpec = { soft: none, overlays: ["humeralLineL"] };
@@ -695,6 +700,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Comminuted fracture",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The fragment pattern and displacement, and the level of the neck cut", "The shape of the implant and the width and length of its stem. The head is sized to this model", "The collateral and annular ligaments and the interosseous membrane are not drawn (torn ones are repaired at the same time)"],
+    },
+  },
+  {
+    id: "essex-lopresti-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "Essex-Lopresti 損傷 (左)",
+    name_en: "Essex-Lopresti injury (left)",
+    summary: "手をついた力が前腕を縦に通り抜け、手首の関節 (遠位橈尺関節)、2 本の骨をつなぐ骨間膜、橈骨頭の 3 か所が続けて壊れる。支えを失った橈骨が肘のほうへずれる。左の前腕を前から見た図。",
+    points: [
+      "橈骨頭骨折の約 1% とまれ。肘の骨折だけに目が行き、最大 60% が見逃されるという報告がある",
+      "橈骨頭骨折では、手首と前腕の痛みを必ず確かめ、手首の X 線を反対側と比べる。尺骨が長く見えれば疑う",
+      "骨間膜の中央の束が、橈骨が近位へずれるのを止めるいちばん強い靱帯。MRI や超音波で切れたかどうかを見る",
+      "砕けた橈骨頭を取り除くだけにすると、支えがなくなって橈骨がさらにずれる",
+      "遅れて治療すると、早く治療したときより成績がかなり悪い",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ESSEX_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...ESSEX, jointLigaments: [{ kind: "interosseousMembrane", side: "L" }] },
+    after: essex(1),
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: ["橈骨が近位へずれる量 (6 mm) と、手首の側が掌側へずれる量。手は描いていない", "橈骨頭の割れ方", "骨間膜の範囲・厚さ・線維の傾きと、裂け方", "三角線維軟骨と関節包は描いていない (この損傷では傷ついている)"],
+    en: {
+      name: "Essex-Lopresti injury (left)",
+      summary: "The force of a fall on the hand travels along the forearm and breaks three places in turn: the joint at the wrist (distal radioulnar joint), the interosseous membrane between the bones, and the radial head. The unsupported radius shifts toward the elbow. The left forearm is seen from the front.",
+      points: [
+        "Rare: about 1% of radial head fractures. Attention goes to the elbow, and up to 60% are reported to be missed",
+        "With any radial head fracture, check for wrist and forearm pain and compare wrist X-rays with the other side. An ulna that looks long is suspicious",
+        "The central band of the membrane is the strongest restraint against the radius moving proximally. MRI or ultrasound shows whether it is torn",
+        "Removing the shattered radial head alone takes away the last support, and the radius shifts further",
+        "Late treatment gives substantially worse results than early treatment",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: ["How far the radius shifts proximally (6 mm) and to the palm side at the wrist. The hand is not drawn", "The fragment pattern of the radial head", "The extent, thickness and fiber angle of the membrane, and how it tears", "The triangular fibrocartilage and capsule are not drawn (they are damaged in this injury)"],
+    },
+  },
+  {
+    id: "essex-lopresti-repair",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "elbow",
+    name_ja: "Essex-Lopresti 損傷の人工橈骨頭と鋼線固定 (左)",
+    name_en: "Radial head replacement and wrist pinning for an Essex-Lopresti injury (left)",
+    summary: "橈骨を元の長さに引き戻し、砕けた橈骨頭を金属の橈骨頭に置き換えて支えを作る。手首の関節を合わせ、2 本の鋼線で尺骨と橈骨を留める。左の前腕を前から見た図。",
+    points: [
+      "橈骨頭は取り除いたままにしない。骨接合か人工橈骨頭で、橈骨が近位へずれるのを止める",
+      "人工橈骨頭の高さで橈骨の長さが決まる。手首の X 線で、尺骨との長さの差を反対側と比べて合わせる",
+      "手首の関節を合わせた位置で鋼線を通し、傷ついた靱帯が治るまで留める。鋼線だけに頼った治療では、成績がよくないという意見もある",
+      "骨間膜を縫う・作り直す手術を足すかどうかは、まだ意見が分かれている",
+      "時間がたったものでは、骨間膜の再建や尺骨の短縮骨切りも組み合わせる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ESSEX_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: essex(1),
+    after: { ...essex(0, true), ghost: ["radius_L", "ulna_L"], implants: [{ kind: "radialHeadProsthesis", side: "L" }, { kind: "drujPins", side: "L" }] },
+    steps: (_, after) => [essex(1, true), essex(0, true), { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["砕けた橈骨頭を取り出し、頸部を平らに切る", "橈骨を引いて元の長さに戻す", "金属の橈骨頭を入れて支えにする", "手首の関節を合わせ、2 本の鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "橈骨のずれと骨間膜の裂け方は損傷の図と同じ推定", "人工橈骨頭の形と軸の寸法", "鋼線の位置・太さ (1.6 mm)・本数", "骨間膜は裂けたまま描いた。治る途中や再建は描いていない"],
+    en: {
+      name: "Radial head replacement and wrist pinning for an Essex-Lopresti injury (left)",
+      summary: "The radius is pulled back to length and the shattered head is replaced with a metal one that acts as a strut. The joint at the wrist is reduced and two wires hold the ulna to the radius. The left forearm is seen from the front.",
+      points: [
+        "The radial head is not simply removed. Fixation or a metal head stops the radius from moving proximally",
+        "The height of the implant sets the length of the radius. Wrist X-rays are compared with the other side to match the length to the ulna",
+        "Wires hold the reduced wrist joint while the torn ligaments heal. Some authors report poor results when pinning is used alone",
+        "Whether to add repair or reconstruction of the membrane is still debated",
+        "In late cases, reconstruction of the membrane or shortening of the ulna may be combined",
+      ],
+      steps: ["Remove the shattered head and cut the neck flat", "Pull the radius back to length", "Seat a metal head as a strut", "Reduce the wrist joint and hold it with two wires"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The shift of the radius and the tear of the membrane are the same estimates as in the injury scenario", "The shape of the implant and the size of its stem", "The position, width (1.6 mm) and number of the wires", "The membrane is drawn still torn; healing or reconstruction is not shown"],
     },
   },
   {
