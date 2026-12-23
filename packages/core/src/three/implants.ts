@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING } from "../fracture";
+import { fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -819,6 +819,8 @@ export class Implants {
         return this.addHeadlessScrew(ctx, `${spec.at === "capitolunate" ? "capitate" : "triquetrum"}_${spec.side}`, `four_corner_${spec.at}`, spec.side, 3);
       case "fourCornerGraft":
         return this.addFourCornerGraft(ctx, spec.side);
+      case "tubercleScrew":
+        return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
       case "metaphysealScrew":
         return this.addLagScrew(ctx, `femoral_metaphyseal_screw${spec.index}_${spec.side}`, `femoral_metaphyseal_screw${spec.index}_tip_${spec.side}`, 6.5, `metaphyseal-screw-${spec.index}-${spec.side}`);
       case "hemiHamateScrew":
@@ -1628,11 +1630,12 @@ export class Implants {
     const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Float32Array.from(g.positions), 3)).setIndex([...Array.from(g.index)]);
     src.computeVertexNormals();
     const slab: CutPlane[] = [{ n: [0, -1, 0], k: -level }, { n: [0, 1, 0], k: level - thickness }];
-    const tree = fractureTree({ bone, fragments: cells.map((planes) => ({ planes: [...slab, ...planes] })) });
+    const tree = fractureTree({ bone, fragments: [...cells.map((planes) => ({ planes: [...slab, ...planes] })), ...(at === "tubercle" ? [{ planes: TUBERCLE_TONGUE }] : [])] });
     for (const [label, part] of cutSolid(g.positions, src.getAttribute("normal").array, g.index, tree, f)) {
       if (fragmentIndex(label) < 0) continue;
       part.computeBoundingBox();
       const mid = toLocal(f, part.boundingBox!.getCenter(new THREE.Vector3()).toArray());
+      const tongue = fragmentIndex(label) >= cells.length; // 結節のうしろへ続く部分は、前の骨片 (骨端の側) に付ける
       const [cl, ca] = center ?? [mid[0], mid[2]];
       const pos = part.getAttribute("position");
       for (let i = 0; i < pos.count; i++) {
@@ -1641,7 +1644,7 @@ export class Implants {
       }
       const mesh = new THREE.Mesh(part, this.materials.meniscus);
       mesh.name = `growth-plate-${name}-${label}-${side}`;
-      this.attach(ctx, bone, fromLocal(f, [mid[0], level - thickness / 2, mid[2]]), mesh);
+      this.attach(ctx, bone, fromLocal(f, [mid[0], tongue ? mid[1] : level - thickness / 2, mid[2] + (tongue ? 5 : 0)]), mesh);
     }
   }
 
@@ -2346,7 +2349,14 @@ export class Implants {
 
   /** 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。torn: 切れた腱。膝蓋腱は膝蓋骨の下端で、大腿四頭筋腱は膝蓋骨の 12 mm 上で切れて筋が 28 mm 縮む (太さと筋の形、高さと量は推定) */
   private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null): void {
-    const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side);
+    // 切れていない膝蓋腱は、膝蓋骨と、脛骨結節 (裂離していればその骨片) のいまの位置を結ぶ
+    const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side).map((q, i, all) => {
+      if (torn) return q;
+      const base = ctx.segmentFor(`tibia_${side}`, all[4].p.toArray());
+      const seg = ctx.segmentFor(i < 2 ? `patella_${side}` : `tibia_${side}`, i < 2 ? ctx.local(`patella_center_${side}`) : all[4].p.toArray());
+      for (const x of [seg, base]) x.updateWorldMatrix(true, false);
+      return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())) };
+    });
     const quad = this.bellyPath(ctx, "quadriceps", 6, side);
     if (!tendon.length || !quad.length) return;
     const across = new THREE.Vector3(1, 0, 0);
