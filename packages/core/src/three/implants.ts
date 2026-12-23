@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { CPT, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -666,6 +666,7 @@ export class Implants {
       case "ankleFixatorBars":
       case "pilonPlate":
       case "blountWires":
+      case "phalanxGraft":
       case "condylarCement":
       case "tibialCone":
       case "revisionStem":
@@ -1169,6 +1170,8 @@ export class Implants {
         return this.addPelvicFixatorBars(ctx);
       case "blountWires":
         return this.addBlountWires(ctx, spec.side);
+      case "phalanxGraft":
+        return this.addEnchondroma(ctx, spec.side, "graft");
       case "condylarCement":
         return this.addCondylarLesion(ctx, spec.side, "cement");
       case "tibialCone":
@@ -1224,6 +1227,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "phalangealEnchondroma":
+        return this.addEnchondroma(ctx, spec.side, spec.torn ? "cavity" : "tumor");
       case "femoralGiantCellTumor":
         return this.addCondylarLesion(ctx, spec.side, spec.torn ? "cavity" : "tumor");
       case "femoralOsteochondroma":
@@ -1930,6 +1935,39 @@ export class Implants {
     const wires: [Vec3, Vec3][] = [[[-24, -98, 10], [18, -28, 4]], [[24, -98, 6], [-14, -28, 12]]];
     for (const [a, b] of wires) g.add(cylinderBetween(at(a), at(b), 1.2, this.materials.ti));
     this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -30, 5]), g);
+  }
+
+  /** 示指の基節骨の内軟骨腫 (軟骨のかたまりと石灰化の点) と、掻き出したあとの空洞、詰めた移植骨のかけら */
+  private addEnchondroma(ctx: SceneContext, side: Side, kind: "tumor" | "cavity" | "graft"): void {
+    const f = limbAxes(ctx.atlas, `${ENCHONDROMA.frame}_${side}`);
+    if (!f) return;
+    const { center, size } = ENCHONDROMA;
+    const at = (d: number[], k = 1) => fromLocal(f, [0, 1, 2].map((i) => center[i] + d[i] * size[i] * k) as Vec3);
+    const lump = new THREE.SphereGeometry(1, 40, 32);
+    const p = lump.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      // 軟骨の腫瘍は小さな丸い房の集まりなので、表面を房の形にする
+      p.setXYZ(i, ...at([x, y, z], 0.95 + 0.05 * Math.sin(4 * x + 1) * Math.cos(9 * y) * Math.cos(4 * z)));
+    }
+    if (side === "R") lump.setIndex(Array.from(lump.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+    lump.computeVertexNormals();
+    const group = new THREE.Group();
+    if (kind !== "graft") group.add(new THREE.Mesh(lump, kind === "cavity" ? this.materials.cavity : this.materials.cartilageCap));
+    // 黄金角で散らした点。腫瘍では表面近くの石灰化、移植骨では空洞を埋めるかけら
+    const layers = kind === "graft" ? [[44, 0.76], [24, 0.42], [6, 0.1]] : kind === "tumor" ? [[34, 0.95]] : [];
+    for (const [n, k] of layers) {
+      for (let i = 0; i < n; i++) {
+        const y = 1 - (2 * i + 1) / n;
+        const [r, t] = [Math.sqrt(1 - y * y), i * 2.39996];
+        const chip = new THREE.Mesh(kind === "graft" ? new THREE.IcosahedronGeometry(1.35, 0) : new THREE.SphereGeometry(0.38 + 0.14 * Math.sin(i * 5), 10, 8), kind === "graft" ? this.materials.graft : this.materials.exostosis);
+        chip.position.set(...at([r * Math.cos(t), y, r * Math.sin(t)], k));
+        chip.rotation.set(i * 1.3, i * 2.1, i * 0.7);
+        group.add(chip);
+      }
+    }
+    group.name = `phalanx-${kind}-${side}`;
+    this.attach(ctx, `finger2_${side}`, fromLocal(f, [0, 8, 0]), group);
   }
 
   /** 大腿骨外側顆の骨巨細胞腫と、掻き出したあとの空洞、詰めたセメント。どれも同じ形で描く */
