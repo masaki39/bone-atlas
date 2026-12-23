@@ -507,6 +507,10 @@
 | 下の関節包を切る範囲 | 関節窩の縁から 10 mm 以内 | 一致 (検索結果の要約) | [PMC8084753](https://pmc.ncbi.nlm.nih.gov/articles/PMC8084753) |
 | 関節包を一周切った成績 | ASES 約 29.5 → 約 91 (24 か月) | 一致 (検索結果の要約) | [PMC11733610](https://pmc.ncbi.nlm.nih.gov/articles/PMC11733610) |
 | 切る範囲と成績 | 広く切るほど良いとは言えない | 一致 (検索結果の要約) | [PMC12698360](https://pmc.ncbi.nlm.nih.gov/articles/PMC12698360) |
+| マーデルング変形の起こる人 | 女の子に多く、両側が多い。6〜13 歳で気づくことが多い (画面は「10 歳前後から思春期」) | 一致 (全文) | [PMC4993032](https://pmc.ncbi.nlm.nih.gov/articles/PMC4993032)、[PMC8056710](https://pmc.ncbi.nlm.nih.gov/articles/PMC8056710) |
+| マーデルング変形の X 線の目安 | 尺側への傾き 33° 以上、月状骨の落ち込み 4 mm 以上、月状骨の関節面の傾き 40° 以上、掌側へのずれ 20 mm 以上 | 一致 (全文) | [PMC4993032](https://pmc.ncbi.nlm.nih.gov/articles/PMC4993032) |
+| Vickers 靱帯が見つかる割合 | 手術した 75 手首の 83% | 一致 (全文) | [PMC8056710](https://pmc.ncbi.nlm.nih.gov/articles/PMC8056710) |
+| ドーム状骨切りの矯正量 | 尺側への傾き 8.8°、月状骨の落ち込み 3 mm | 一致 (検索結果の要約と全文の断片) | [PMC8856862](https://pmc.ncbi.nlm.nih.gov/articles/PMC8856862) |
 
 ## 作者が確認した推定値
 

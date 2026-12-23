@@ -721,6 +721,8 @@ export class Implants {
       case "acSpur":
       case "pelvicFixatorPin":
       case "pelvicFixatorBars":
+      case "madelungPin":
+      case "vickers":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -960,6 +962,8 @@ export class Implants {
       case "tfccTunnel":
       case "tfccSuture":
         return this.addTfccRepair(ctx, spec.side, spec.kind === "tfccSuture");
+      case "vickers":
+        return this.addSheetLigament(ctx, "vickers", ["radius", "lunate"], spec.side, null, [0.2, 2]);
       case "scapholunate":
         return this.addSheetLigament(ctx, "sl_ligament", ["scaphoid", "lunate"], spec.side, spec.torn ? [0.14, 0.34] : null, [0.2, 1.8]);
       case "scapholunateWires":
@@ -1035,6 +1039,8 @@ export class Implants {
         return this.addLagScrew(ctx, `hemi_hamate_screw${spec.index}_${spec.side}`, `hemi_hamate_screw${spec.index}_tip_${spec.side}`, 1.3, `hemi-hamate-screw-${spec.index}-${spec.side}`);
       case "epiphysealScrew":
         return this.addLagScrew(ctx, `epiphyseal_screw_${spec.side}`, `epiphyseal_screw_tip_${spec.side}`, 4, `epiphyseal-screw-${spec.side}`);
+      case "madelungPin":
+        return this.addElbowPin(ctx, spec.side, `madelung_pin${spec.index}`, "radius", 7, 1.1);
       case "radiusPhysisPin":
         return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 7, 0.8);
       case "lateralCondylePin":
@@ -2065,7 +2071,7 @@ export class Implants {
   private addElbowPin(ctx: SceneContext, side: Side, id: string, bone = "humerus", out = id.startsWith("lateral") ? 7 : 12, radius = 0.9): void {
     if (!ctx.atlas.landmarks.has(`${id}_tip_${side}`)) return;
     const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`${id}${x}_${side}`)));
-    if (id.startsWith("cubitus")) {
+    if (/^(cubitus|madelung)/.test(id)) {
       // 骨切りで動いた遠位の骨片の上の刺入点を、鋼線を付ける骨幹の座標に直す
       const [seg, base] = [a, b].map((p) => ctx.segmentFor(`${bone}_${side}`, p.toArray()));
       for (const s of [seg, base]) s.updateWorldMatrix(true, false);
