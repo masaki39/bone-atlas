@@ -2944,3 +2944,19 @@ export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   const seen = (view: Vec3) => distance(d, scale(view, dot(d, view)));
   return seen(front) + seen(side2);
 }
+
+// ------------------------------------------------------------ 単純性骨嚢腫 (上腕骨近位)
+
+/** 上腕骨近位の単純性骨嚢腫: 中心と、左右・上下・前後の半径 (上腕骨の座標。mm)。lean は、下るほど外側へ寄る骨幹の傾き。骨の中に収まるように決めた推定 */
+export const BONE_CYST = { center: [13.2, -58, 0] as Local, size: [11.4, 34, 11] as Local, lean: 0.12 };
+
+/** 弾性髄内釘 2 本の通り道 (上腕骨の座標。外側顆の上から髄腔を上り、嚢腫を貫いて骨頭へ。位置は推定) */
+export const HUMERAL_ELASTIC_NAILS: Local[][] = [
+  [[38, -256, -5], [29, -240, -3], [15, -205, -1], [11.5, -170, -1], [12.5, -130, -1], [13, -95, 0], [9, -60, 2], [6, -30, 2], [2, -2, 3]],
+  [[33, -238, -5], [25, -221, -3], [18.5, -190, -2], [19.5, -155, -2], [22, -120, -2], [21.5, -90, -2], [18.5, -60, -2], [15.5, -30, -2], [14, -2, -3]],
+];
+
+/** 嚢腫で薄くなり、わずかに膨らんだ上腕骨 */
+export function cysticHumerus(side: Side): FractureSpec[] {
+  return [{ bone: `humerus_${side}`, waist: { at: BONE_CYST.center, half: 48, amount: -0.25 }, fragments: [{ planes: [] }] }];
+}
