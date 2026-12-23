@@ -32,6 +32,7 @@ import cuff
 import fifth_metatarsal  # noqa: E402
 import flatfoot  # noqa: E402
 import uka  # noqa: E402
+import perthes  # noqa: E402
 import foot  # noqa: E402
 import humeral_shaft  # noqa: E402
 import humerus  # noqa: E402
@@ -337,6 +338,7 @@ def main() -> None:
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
         fai.add_fai(lm, meshes, s)
         subtrochanteric.add_subtrochanteric(lm, meshes, s)
+        perthes.add_perthes(lm, meshes[f"femur_{s}"], s)
         compartments.add_compartments(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)

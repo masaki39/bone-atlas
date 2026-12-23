@@ -106,6 +106,11 @@ export interface FractureSpec {
    * 面を半径 radius − 4 から radius + rise まで (中心ほど高く) 埋める。もとから外にある面は動かない。amount: 0 でもとの形、1 で膨らんだ形
    */
   bump?: { center?: [number, number, number]; dir: [number, number, number]; half: number; radius: number; rise: number; amount: number };
+  /**
+   * 骨頭を平たくする (ペルテス病)。center: 骨頭の中心、base: center からの高さ (mm)。これより上を縮める。
+   * loss: 高さの減る割合、lateral: 外側の柱でさらに減る割合、widen: 外側と前後へ広がる割合。amount: 0 でもとの形、1 で平たい形
+   */
+  flatten?: { center: [number, number, number]; base: number; loss: number; lateral: number; widen: number; amount: number };
   fragments: FragmentSpec[];
   /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
   osteotomy?: boolean;
@@ -354,6 +359,7 @@ export type ImplantSpec =
   | { kind: "uclTunnels" | "uclGraft"; side: Side } // 肘の内側側副靱帯の再建 (ドッキング法): 尺骨と上腕骨の骨孔と、通した移植腱・糸
   | { kind: "cuffAnchors" | "cuffSutures"; side: Side } // 腱板修復術のアンカー (内側列と外側列) と、腱を押さえる糸
   | { kind: "jonesScrew"; side: Side } // 第5中足骨基部骨折の髄内スクリュー
+  | { kind: "varusOsteotomyPlate"; side: Side } // 大腿骨近位の内反骨切りのプレートとスクリュー
   | { kind: "humeralShaftPlate"; side: Side } // 上腕骨骨幹部のうしろのプレートとスクリュー
   | { kind: "trapeziusGraft" | "trapeziusGraftSutures" | "trapeziusWeave"; side: Side } // 下部僧帽筋の移行術: 大結節へつなぐ移植腱、大結節で押さえる糸、筋の腱と縫い合わせる糸
   | { kind: "capsuleGraft" | "capsuleAnchors" | "capsuleSutures"; side: Side } // 上方関節包再建術: 関節窩の上から大結節へ張る移植した膜、関節窩のアンカー、大結節側で膜を押さえる糸

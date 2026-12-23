@@ -605,6 +605,7 @@ export class Implants {
       case "flexorDigitorum":
       case "heelSlideScrew":
       case "humeralShaftPlate":
+      case "varusOsteotomyPlate":
       case "osborne":
       case "medianNerve":
       case "flexorRetinaculum":
@@ -948,6 +949,8 @@ export class Implants {
         return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
+      case "varusOsteotomyPlate":
+        return this.addContouredPlate(ctx, { bone: `femur_${spec.side}`, prefix: "varus_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.9, name: "varus-osteotomy-plate", lift: 1, posed: true }, () => ({ half: 6 }));
       case "humeralShaftPlate":
         return this.addContouredPlate(ctx, { bone: `humerus_${spec.side}`, prefix: "humeral_shaft_plate", side: spec.side, points: 10, screws: [1, 2, 3, 4, 7, 8, 9, 10], ends: [6, 6], radius: 1.75, name: "humeral-shaft-plate", lift: 0.8 }, () => ({ half: 5.5 }));
       case "jonesScrew":

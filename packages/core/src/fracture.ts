@@ -114,9 +114,18 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump } = spec;
+  const { bend: b, turn, bump, flatten } = spec;
+  if (flatten?.amount) {
+    const { center, base, loss, lateral, widen, amount } = flatten;
+    const [l, u, a] = sub(toLocal(f, p), center);
+    const smooth = (x: number) => Math.max(0, Math.min(1, x)) ** 2 * (3 - 2 * Math.max(0, Math.min(1, x)));
+    // 骨頭 (半径 25 mm まで) に効かせ、頸部と大転子へ向けて消す
+    const w = amount * smooth((38 - Math.hypot(l, u, a)) / 13);
+    const shorter = 1 - w * (loss + lateral * smooth((l + 4) / 16));
+    p = fromLocal(f, add(center, [l * (l > 0 ? 1 + widen * w : 1), u > base ? base + (u - base) * shorter : u, a * (1 + widen * w)]));
+  }
   if (bump?.amount) {
     const c = bump.center ?? [0, 0, 0];
     const q = sub(toLocal(f, p), c);
@@ -201,6 +210,11 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
     const bump = b?.bump ?? a?.bump;
     const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
+    const [flatA, flatB] = [a?.flatten, b?.flatten];
+    const flat = (k: "loss" | "lateral" | "widen") => {
+      const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
+      return x + (y - x) * t;
+    };
     const frame = (b ?? a)!.frame;
     return {
       bone,
@@ -208,6 +222,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
+      ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
         const [p, q] = [partOf(a, base), partOf(b, base)];
         return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
@@ -445,6 +460,51 @@ export function femoralHeadNecrosis(side: Side, m: { collapse?: number } = {}): 
       ...(collapse ? [{ planes: [...crushed, ON_HEAD], removed: true }] : []),
       { planes: [] },
     ],
+  };
+}
+
+/** ペルテス病の骨端の柱の境目 (外側 15〜30% と、中央・内側。推定)。片側へ gap だけずらした面との間は、骨が吸収された隙間 */
+const PILLARS = [-25, -43].map((k): CutPlane => ({ n: [1, 0, 0], k }));
+const PILLAR_GAP = 1.6;
+/** 内反骨切りの高さ (小転子のすぐ下) と、開かない内側の皮質 */
+const VARUS_CUT: CutPlane = { n: [0, -1, 0], k: 50 };
+const VARUS_HINGE: Local = [-15.6, -50, -6];
+
+export type PerthesStage = "necrosis" | "fragmentation" | "healed";
+const PERTHES_SHAPE: Record<PerthesStage, { loss: number; lateral: number; widen: number }> = {
+  necrosis: { loss: 0, lateral: 0, widen: 0 },
+  fragmentation: { loss: 0.17, lateral: 0.04, widen: 0.08 },
+  healed: { loss: 0.24, lateral: 0.04, widen: 0.2 },
+};
+
+/**
+ * ペルテス病の大腿骨。骨端 (成長軟板より上) が壊死し、分節化してつぶれ、平たく幅の広い骨頭で治る。
+ * extrusion: 骨頭が外上方へ寄る量 (mm)、varus: 小転子の下で骨を切り、骨頭の中心のまわりに近位を内反させる角度 (度)。
+ * 骨の減り方・柱の境目・寄る量は推定。
+ */
+export function perthesFemur(side: Side, m: { stage: PerthesStage; extrusion?: number; varus?: number }): FractureSpec {
+  const { stage, extrusion = 0, varus } = m;
+  const move = { pivot: HEAD_CENTER, rotate: [0, 0, varus ?? 0] as Local, shift: [extrusion, extrusion * 0.8, 0] as Local };
+  const r = ((varus ?? 0) * Math.PI) / 180;
+  const [l, u] = [VARUS_HINGE[0] - HEAD_CENTER[0], VARUS_HINGE[1] - HEAD_CENTER[1]];
+  // 骨幹は向きを変えず、内側の皮質で近位の骨片に付いたまま動く
+  const shaft: Local = [move.shift[0] + l * Math.cos(r) - u * Math.sin(r) - l, move.shift[1] + l * Math.sin(r) + u * Math.cos(r) - u, 0];
+  const past = ({ n, k }: CutPlane): CutPlane[] => [{ n, k: k - PILLAR_GAP }];
+  const epiphysis: FragmentSpec[] =
+    stage === "fragmentation"
+      ? [
+          { planes: [PILLARS[0]], material: "necrotic", ...move },
+          { planes: past(PILLARS[0]), removed: true, ...move },
+          { planes: [PILLARS[1]], material: "necrotic", ...move },
+          { planes: past(PILLARS[1]), removed: true, ...move },
+          { planes: [], material: "necrotic", ...move },
+        ]
+      : [{ planes: [], ...(stage === "necrosis" && { material: "necrotic" as const }), ...move }];
+  return {
+    bone: `femur_${side}`,
+    flatten: { center: HEAD_CENTER, base: -8, ...PERTHES_SHAPE[stage], amount: 1 },
+    ...(varus !== undefined && { osteotomy: true }),
+    fragments: [...(varus !== undefined ? [{ planes: [VARUS_CUT], shift: shaft }] : []), ...(stage === "healed" ? [] : [{ planes: PHYSIS, ...move }]), ...epiphysis],
   };
 }
 

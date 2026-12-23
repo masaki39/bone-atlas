@@ -67,8 +67,9 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   if (bends(before) || bends(after)) parts.push(ja ? "椎間の角度" : "joint angles");
   if (before.pose?.pelvicTilt || after.pose?.pelvicTilt) parts.push(ja ? "骨盤の傾き" : "pelvic tilt");
   const limbs = [before, after].flatMap((s) => s.fractures ?? []);
-  const moved = limbs.filter((x) => !x.bump && x.fragments.some((f) => [...(f.rotate ?? []), ...(f.shift ?? [])].some((v) => v)));
+  const moved = limbs.filter((x) => !x.bump && !(x.flatten && !x.osteotomy) && x.fragments.some((f) => [...(f.rotate ?? []), ...(f.shift ?? [])].some((v) => v)));
   if (limbs.some((x) => x.bump?.amount)) parts.push(ja ? "骨の膨らみの場所と高さ" : "place and height of the bump on the bone");
+  if (limbs.some((x) => x.flatten?.amount)) parts.push(ja ? "骨頭のつぶれ方と、外側へ寄る量" : "how much the femoral head flattens and moves laterally");
   if (limbs.some((x) => x.bend?.angle || x.turn?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
   if (moved.some((x) => x.osteotomy)) parts.push(ja ? "骨切り線の位置と開く角度" : "position of the osteotomy and its opening angle");
   if (moved.some((x) => !x.osteotomy)) parts.push(ja ? "骨折線の位置と骨片のずれ" : "position of the fracture lines and displacement of the fragments");
