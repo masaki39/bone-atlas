@@ -310,6 +310,7 @@ export type ImplantSpec =
   | { kind: "glenoidLiner"; side: Side } // 解剖学的人工肩関節: 関節窩のポリエチレンの部品
   | { kind: "rootTunnel" | "rootSuture"; side: Side } // 内側半月板の後根の引き抜き縫合: 脛骨の骨孔と、通した糸・ボタン
   | { kind: "discoidSutures"; side: Side } // 形を整えた円板状半月の、ゆるい前の縁を関節包に縫い留める糸
+  | { kind: "elbowProsthesis"; side: Side; part: "humeral" | "ulnar" } // 連結型 (半拘束型) の人工肘関節
   | { kind: "calcificNeedle"; side: Side } // 石灰性腱炎: 棘上筋腱の石灰に刺した針
   | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
@@ -347,7 +348,7 @@ export type ImplantSpec =
   | { kind: "femoralHeadScrew"; side: Side; index: 1 | 2 } // 大腿骨頭骨折の骨片を留める、頭のないスクリュー
   | { kind: "kneeOcdScrew"; side: Side; index: 1 | 2 } // 膝離断性骨軟骨炎のかけらを留める、頭のないスクリュー
   | { kind: "subtalarFusionScrew"; side: Side; index: 1 | 2 } // 距骨下関節固定術。踵の後ろから距骨の頸部 (1) と体部 (2) へ
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "impactionLunate" | "impactionUlna" | "patella" | "trochlea" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "impactionLunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー

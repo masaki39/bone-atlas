@@ -443,6 +443,11 @@
 | 円板状半月で残す縁の幅 | 6〜8 mm | 一致 (全文。10 mm 以上残した報告もある) | [PMC11894862](https://pmc.ncbi.nlm.nih.gov/articles/PMC11894862)、[PMC11212537](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212537)、[PMC10963204](https://pmc.ncbi.nlm.nih.gov/articles/PMC10963204) |
 | 円板状半月の縁のゆるみと再手術 | 56 膝のうち 44 膝でゆるみ (前 23、うしろ 17、後外側 4)。再手術 17.9% | 一致 (全文) | [PMC12276204](https://pmc.ncbi.nlm.nih.gov/articles/PMC12276204) |
 | 円板状半月の 15 年以上の成績 | 半数近くが再手術、3 分の 2 が満足 | 一致 (抄録) | [PMC9118476](https://pmc.ncbi.nlm.nih.gov/articles/PMC9118476) |
+| 関節リウマチの肘への広がり | 10 年以上で 32〜61% (3 分の 2 とする論文もある) | 一致 (全文) | [PMC12455034](https://pmc.ncbi.nlm.nih.gov/articles/PMC12455034)、[PMC2823192](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823192) |
+| 人工肘関節の対象と連結型の遊び | Larsen IV・V。内外反と回旋に 5〜10° | 一致 (全文) | [PMC2823192](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823192)、[PMC12455034](https://pmc.ncbi.nlm.nih.gov/articles/PMC12455034) |
+| 人工肘関節のあとの重さの制限 | 5 kg まで。5〜10 ポンドとする総説もある | 一致 (全文) | [PMC12455034](https://pmc.ncbi.nlm.nih.gov/articles/PMC12455034)、[PMC13092021](https://pmc.ncbi.nlm.nih.gov/articles/PMC13092021) |
+| 人工肘関節の生存率 | 5 年 91% (オランダ登録)、10 年 83% (フィンランドの関節リウマチ) | 一致 (全文) | [PMC9999123](https://pmc.ncbi.nlm.nih.gov/articles/PMC9999123)、[PMC2823192](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823192) |
+| 人工肘関節の入れ替えの理由 | ゆるみ 34%、感染 23%、不安定性 23% | 一致 (全文) | [PMC9999123](https://pmc.ncbi.nlm.nih.gov/articles/PMC9999123) |
 
 ## 作者が確認した推定値
 
