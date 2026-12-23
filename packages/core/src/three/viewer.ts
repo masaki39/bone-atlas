@@ -21,7 +21,7 @@ import { MATERIALS, type SceneContext } from "./context";
 import { Implants } from "./implants";
 import { layoutLabels } from "./labels";
 import {
-  addAtlantoaxialOverlays,
+  addAtlantoaxialOverlays, addMcRaeOverlays,
   addNeckShaftOverlays,
   addTipApexOverlays,
   addCenterEdgeOverlays, addAlphaOverlay, addKleinOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
@@ -888,6 +888,8 @@ export class AtlasViewer {
         return addCervicalOverlays(this);
       case "atlantoaxial":
         return addAtlantoaxialOverlays(this);
+      case "mcrae":
+        return addMcRaeOverlays(this);
       case "neckShaftL":
         return addNeckShaftOverlays(this, "L");
       case "tipApexL":

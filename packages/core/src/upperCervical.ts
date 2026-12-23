@@ -25,6 +25,10 @@ export const UPPER_CERVICAL_LANDMARKS: Landmark[] = [
   p("C1_facet_lat_R", "C1", "C1 lateral mass, lateral edge, right", "C1外側塊外側縁(右)", [-24, 652.8, -6]),
   p("C2_facet_lat_L", "C2", "C2 superior facet, lateral edge, left", "C2上関節面外側縁(左)", [20.7, 648, -4]),
   p("C2_facet_lat_R", "C2", "C2 superior facet, lateral edge, right", "C2上関節面外側縁(右)", [-22.3, 648, -4]),
+  p("C2_dens_tip", "C2", "Tip of the dens", "歯突起の先端", [-1, 667, -3.5]),
+  // 大後頭孔の前と後ろの縁。後頭骨 (soft.structures の occiput) は環椎と一緒に動くので、C1 の点として持つ
+  p("basion", "C1", "Basion (front edge of the foramen magnum)", "大後頭孔の前縁 (basion)", [-1, 677.1, 0]),
+  p("opisthion", "C1", "Opisthion (back edge of the foramen magnum)", "大後頭孔の後縁 (opisthion)", [-1, 671.6, -40]),
   // C1 外側塊スクリュー: 後弓の付け根の下から入り、内側 20°・頭側 30°、骨内 18 mm (向きと長さは、このモデルの骨に収まるように決めた推定)
   p("C1_lateral_mass_L", "C1", "C1 lateral mass screw entry, left", "C1外側塊スクリュー刺入点(左)", [18.96, 655.62, -14.67]),
   p("C1_lms_tip_L", "C1", "C1 lateral mass screw tip, left", "C1外側塊スクリュー先端(左)", [13.06, 663.19, 1.56]),
@@ -34,3 +38,16 @@ export const UPPER_CERVICAL_LANDMARKS: Landmark[] = [
   p("odontoid_screw_entry", "C2", "Odontoid screw entry", "歯突起スクリュー刺入点", [-1, 635.2, 6]),
   p("odontoid_screw_tip", "C2", "Odontoid screw tip", "歯突起スクリュー先端", [-1, 665, -5]),
 ];
+
+/** 後頭骨のプレート (正中)。骨の面の上の点と、外への向き。2〜4 にスクリューを入れる。位置は推定 */
+export const OCCIPITAL_PLATE: { at: Vec3; out: Vec3; screw?: boolean }[] = [
+  { at: [-1, 701, -87], out: [0, -0.68, -0.733] },
+  { at: [-1, 697, -83.1], out: [0, -0.659, -0.752], screw: true },
+  { at: [-1, 692.5, -79.7], out: [0, -0.65, -0.76], screw: true },
+  { at: [-1, 688, -73.8], out: [0, -0.878, -0.479], screw: true },
+  { at: [-1, 684, -66.4], out: [0, -0.86, -0.51] },
+];
+/** スクリューが骨に入る長さ (mm)。このモデルの正中の厚さ (7.7〜10.8 mm) に収まる値 (推定) */
+export const OCCIPITAL_SCREW = 7.5;
+/** ロッドの受けの、正中からの距離と、骨の面の上の点の高さ・前後 (mm)。推定 */
+export const OCCIPITAL_ARM = { l: 14, u: 688, a: -72, out: [0, -0.77, -0.638] as Vec3 };

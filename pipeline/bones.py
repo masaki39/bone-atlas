@@ -152,7 +152,7 @@ class Structure:
     fma: str
     name_en: str
     name_ja: str
-    kind: str  # muscle / artery / vein
+    kind: str  # muscle / artery / vein / bone
     side: str | None = None
 
 
@@ -167,4 +167,6 @@ STRUCTURES: list[Structure] = [
     # 椎骨動脈の本幹 (C7 の下から C1 まで)
     Structure("vertebral_artery_R", ("FJ1725",), "FMA3958", "Right vertebral artery", "椎骨動脈(右)", "artery", "R"),
     Structure("vertebral_artery_L", ("FJ1725M",), "FMA4066", "Left vertebral artery", "椎骨動脈(左)", "artery", "L"),
+    # 後頭骨。環椎と一緒に動かす
+    Structure("occiput", ("FJ3309",), "FMA52735", "Occipital bone", "後頭骨", "bone"),
 ]

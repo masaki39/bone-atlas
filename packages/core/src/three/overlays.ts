@@ -1,4 +1,4 @@
-import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
@@ -423,5 +423,19 @@ export function addAtlantoaxialOverlays(viewer: AtlasViewer): () => void {
   return () => {
     for (const id of ["adi", "padi"]) viewer.removeOverlay(id);
     for (const id of ["ADI", "PADI"]) viewer.removeLabel(id);
+  };
+}
+
+/** McRae 線 (大後頭孔の前縁と後縁) と、歯突起の先端の高さ。 */
+export function addMcRaeOverlays(viewer: AtlasViewer): () => void {
+  viewer.addOverlay("mcrae", (g) => [g("basion"), g("opisthion")], { color: 0x40c4ff });
+  viewer.addLabel("McRae", (g) => add(g("basion"), [0, 14, 10]), (g) => {
+    const h = densAboveMcRae(g);
+    const mm = Math.abs(h).toFixed(1);
+    return viewer.locale === "ja" ? `McRae 線の${h > 0 ? "上" : "下"} ${mm} mm` : `Dens ${mm} mm ${h > 0 ? "above" : "below"} McRae line`;
+  });
+  return () => {
+    viewer.removeOverlay("mcrae");
+    viewer.removeLabel("McRae");
   };
 }

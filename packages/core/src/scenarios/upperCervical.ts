@@ -1,6 +1,6 @@
 import { cervicalTeardrop } from "../fracture";
 import { changeLordosis, mergePoses, type Pose } from "../pose";
-import { fixationSteps, L, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
 
 /*
@@ -33,6 +33,12 @@ const AAS: SceneSpec = {
 };
 
 const ARTERIES = { structures: ["vertebral_artery_L", "vertebral_artery_R"] as StructureId[], structureLabelAt: "C1" };
+
+/** 頭蓋底陥入 (リウマチ): 環軸関節が潰れ、環椎と後頭骨が沈んで前へずれる (mm)。 */
+const OCCIPUT = { structures: ["occiput"] as StructureId[] };
+const SETTLED: SceneSpec = { pose: { joints: { C1: { cranialShift: -12, anteriorShift: 4 } } }, soft: { ...OCCIPUT, cordCompression: { C1: 0.7 } }, overlays: ["mcrae"] };
+/** 牽引と固定で戻したあとに残る沈み */
+const RESTORED: Pose = { joints: { C1: { cranialShift: -3, anteriorShift: 0.5 } } };
 
 const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
@@ -310,6 +316,88 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "Complete reduction is assumed; the bone graft is not drawn",
         "The vertebral artery comes from BodyParts3D, is moved with the bones and ends just above C6; its course varies between people",
       ],
+    },
+  },
+  {
+    id: "basilar-invagination",
+    category: "disease",
+    topic: "deformity",
+    region: "cervical",
+    name_ja: "頭蓋底陥入 (関節リウマチの垂直亜脱臼)",
+    name_en: "Basilar invagination (cranial settling in rheumatoid arthritis)",
+    summary: "リウマチで環軸関節の骨と軟骨が潰れ、頭蓋骨と環椎が沈む。歯突起が大後頭孔を通って頭蓋の中へ入り、延髄と脊髄を前から押す。正中で切って左から見た図。",
+    points: [
+      "青い線が McRae 線 (大後頭孔の前縁と後縁を結ぶ)。歯突起の先端はふつうこの線より下にある",
+      "X 線像では McGregor 線 (硬口蓋の後縁と後頭骨のもっとも低い点を結ぶ) もよく使う。先端が線より 4.5 mm を超えて上なら陥入を疑う",
+      "リウマチでは歯突起も溶けるので、単純 X 線の線だけでは見落とす。疑えば CT と MRI で確かめる",
+      "沈むにつれて環椎の前方へのずれが減り、よくなったように見えることがある (偽の安定化)。実際には予後が悪い",
+      "後頭部の痛み、手足のしびれや脱力に、飲み込みにくさ・話しにくさ・めまいが加わる。呼吸の障害や突然死もある",
+    ],
+    groups: ["cervical"],
+    focus: ["C1", "C2", "C3", "basion", "opisthion"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: m("McRae", "ADI"),
+    before: { soft: OCCIPUT, overlays: ["mcrae"] },
+    after: SETTLED,
+    beforeLabel: "正常",
+    afterLabel: "頭蓋底陥入",
+    assumptions: ["環椎と後頭骨の沈み (12 mm)、前へのずれ (4 mm)、脊髄の圧迫の程度", "環軸関節の骨の潰れと歯突起の骨びらんは描かず、骨どうしが重なっている", "後頭骨と環椎のあいだは動かないものとした", "延髄と、後頭骨のほかの頭蓋骨は描いていない"],
+    en: {
+      name: "Basilar invagination (cranial settling in rheumatoid arthritis)",
+      summary: "Rheumatoid arthritis destroys the joints between atlas and axis, and the skull and atlas sink. The dens passes through the foramen magnum into the skull and presses on the medulla and cord from the front. Cut in the midline and seen from the left.",
+      points: [
+        "The blue line is the McRae line, from the front to the back edge of the foramen magnum. The tip of the dens normally lies below it",
+        "The McGregor line (back of the hard palate to the lowest point of the occiput) is also common on X-ray. A tip more than 4.5 mm above it suggests invagination",
+        "Rheumatoid disease also erodes the dens, so plain X-ray lines alone can miss it. If suspected, confirm with CT and MRI",
+        "As the skull settles, the forward slip of the atlas may shrink and look better (pseudostabilization), but the outlook is in fact worse",
+        "Pain at the back of the head and numb or weak limbs are joined by trouble swallowing or speaking and vertigo. Breathing failure and sudden death can occur",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Basilar invagination",
+      assumptions: ["The settling (12 mm) and forward slip (4 mm) of the atlas and occiput, and the degree of cord compression", "Collapse of the atlantoaxial joints and erosion of the dens are not drawn, so the bones overlap", "No movement is assumed between occiput and atlas", "The medulla and the skull bones other than the occiput are not drawn"],
+    },
+  },
+  {
+    id: "occipitocervical-fusion",
+    category: "surgery",
+    topic: "fusion",
+    region: "cervical",
+    name_ja: "後頭頸椎固定術 (後頭骨–C3)",
+    name_en: "Occipitocervical fusion (occiput–C3)",
+    summary: "後頭骨の正中に留めたプレートと、C2・C3 のスクリューを、曲げたロッドでつなぐ。沈んだ頭蓋骨と環椎を引き上げて、歯突起を頭蓋の外へ戻す。",
+    points: [
+      "整復できない環軸椎のずれ、頭蓋底陥入、後頭骨と環椎のあいだの不安定が適応。ずれが C1/2 だけなら C1–C2 固定ですませる",
+      "後頭骨は正中の外後頭隆起のあたりがもっとも厚い (平均およそ 16 mm)。下と外側ほど薄いので、スクリューは正中に集める",
+      "頭の角度 (後頭骨と C2 のなす角) が術後の飲み込みを決める。手術前より小さくする (うつむかせて固定する) と、のどが狭くなる",
+      "術後早期に、およそ 4 人に 1 人が飲み込みにくさを訴える。C1–C2 固定より多い",
+      "うなずく動きと回す動きの多くが失われる",
+    ],
+    groups: ["cervical"],
+    focus: ["C1", "C2", "C3", "C4", "basion", "opisthion"],
+    view: "posterior",
+    measures: m("McRae", "ADI"),
+    before: { ...SETTLED, overlays: [] },
+    after: { pose: RESTORED, soft: OCCIPUT, implants: [{ kind: "occipitalPlate" }, ...bilateralScrews(["C2", "C3"]), ...bilateralRods(3.5)] },
+    steps: (before, after) => fixationSteps(before, after, "after"),
+    stepLabels: ["プレートとスクリューを設置", "頭を引き上げて整復", "ロッドを設置"],
+    beforeLabel: "頭蓋底陥入",
+    afterLabel: "整復固定後",
+    assumptions: [STEP_ASSUMPTION, "整復は手術前か手術中の頭の牽引で行い、3 mm の沈みが残るものとした", "固定の下端 (C3)、プレートの形・位置と、後頭骨のスクリューの長さ (7.5 mm。このモデルの骨の厚さに合わせた)", "後弓の切除や大後頭孔の除圧、移植骨は描いていない", "後頭骨と環椎のあいだは動かないものとし、環軸関節の骨の潰れは描いていない"],
+    en: {
+      name: "Occipitocervical fusion (occiput–C3)",
+      summary: "A plate fixed to the midline of the occiput is joined by bent rods to screws in C2 and C3. The settled skull and atlas are lifted so that the dens leaves the skull.",
+      points: [
+        "Used for atlantoaxial slips that cannot be reduced, basilar invagination, and instability between occiput and atlas. If only C1/2 is unstable, C1–C2 fusion is enough",
+        "The occiput is thickest in the midline near the external occipital protuberance (about 16 mm on average) and thins downwards and sideways, so the screws are kept in the midline",
+        "The angle between occiput and C2 decides swallowing after surgery. Fixing the head more flexed than before narrows the throat",
+        "About one in four patients has trouble swallowing early after surgery, more than after C1–C2 fusion",
+        "Most nodding and turning of the head is lost",
+      ],
+      beforeLabel: "Basilar invagination",
+      afterLabel: "Reduced and fused",
+      steps: ["Place the plate and screws", "Lift the head to reduce", "Place the rods"],
+      assumptions: [STEP_ASSUMPTION_EN, "Reduction is assumed to come from traction before or during surgery, leaving 3 mm of settling", "The lower end of the fusion (C3), the shape and position of the plate, and the length of the occipital screws (7.5 mm, to fit the bone of this model)", "Removal of the C1 arch, foramen magnum decompression and bone graft are not drawn", "No movement is assumed between occiput and atlas, and collapse of the atlantoaxial joints is not drawn"],
     },
   },
   {

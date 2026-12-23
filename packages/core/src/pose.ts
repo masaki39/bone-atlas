@@ -17,6 +17,8 @@ export interface JointPose {
   lateralShift?: number;
   /** 前方への移動 (mm)、下位椎の前方向。椎間板のない環軸関節 (C1/2) のずれに使う (ほかの高位は slip)。 */
   anteriorShift?: number;
+  /** 上への移動 (mm)、下位椎の上方向。環軸関節 (C1/2) が潰れて環椎が沈むとき (負) に使う。 */
+  cranialShift?: number;
   /** 椎間板高の変化の割合 (−0.5 = 50% 減少、+0.2 = 20% 増加)。 */
   discHeight?: number;
 }
@@ -27,7 +29,7 @@ export interface Pose {
   joints?: Partial<Record<string, JointPose>>;
 }
 
-const JOINT_KEYS: (keyof JointPose)[] = ["flexion", "lateralBend", "axialRotation", "slip", "lateralShift", "anteriorShift", "discHeight"];
+const JOINT_KEYS: (keyof JointPose)[] = ["flexion", "lateralBend", "axialRotation", "slip", "lateralShift", "anteriorShift", "cranialShift", "discHeight"];
 
 /** 複数のポーズを足し合わせる。 */
 export function mergePoses(...poses: (Pose | undefined)[]): Pose {
