@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -677,6 +677,8 @@ export class Implants {
       case "posteriorWallLag":
       case "glenoidBaseplate":
       case "glenosphere":
+      case "anatomicHead":
+      case "glenoidLiner":
       case "reverseStem":
       case "humeralPlate":
       case "humeralHeadScrews":
@@ -836,6 +838,10 @@ export class Implants {
         return this.addBaseplate(ctx, spec.side);
       case "glenosphere":
         return this.addGlenosphere(ctx, spec.side);
+      case "anatomicHead":
+        return this.addAnatomicHead(ctx, spec.side);
+      case "glenoidLiner":
+        return this.addGlenoidLiner(ctx, spec.side);
       case "reverseStem":
         return this.addReverseStem(ctx, spec.side);
       case "humeralPlate":
@@ -928,6 +934,7 @@ export class Implants {
       case "subtalarFusionScrew":
         return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":
+        if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
         if (spec.at === "patella" || spec.at === "trochlea") return this.addWornJoint(ctx, spec.side, `patellofemoral_wear_${spec.at}_${spec.side}`, 10, [0, 0, spec.at === "patella" ? -1 : 1]);
         if (spec.at === "subtalarCalcaneus" || spec.at === "subtalarTalus") return this.addWornJoint(ctx, spec.side, `subtalar_wear_${spec.at.slice(8).toLowerCase()}_${spec.side}`, 16, [0, spec.at === "subtalarTalus" ? -1 : 1, 0]);
         return ["plafond", "dome"].includes(spec.at) ? this.addWornJoint(ctx, spec.side, `ankle_wear_${spec.at}_${spec.side}`, 7) : this.addWornJoint(ctx, spec.side, `wrist_wear_${spec.at}_${spec.side}`);
@@ -4011,6 +4018,71 @@ export class Implants {
     g.name = `reverse-stem-${side}`;
     g.userData.axis = v3(f.up);
     this.attach(ctx, `humerus_${side}`, ctx.local(`humeral_shaft_dist_${side}`), g);
+  }
+
+  /** 解剖学的人工肩関節の上腕骨側: もとの骨頭と同じ大きさ・向きの球の一部と、髄腔に入るステム。 */
+  private addAnatomicHead(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a = 0) => v3(fromLocal(f, [l, u, a]));
+    const c = at(0, 0);
+    const n = at(...TSA.neck).sub(c);
+    const axis = v3(ctx.atlas.landmark(`humeral_shaft_prox_${side}`).position).sub(c).dot(v3(f.left));
+    const g = new THREE.Group();
+    const from = Math.acos(TSA.cut / TSA.radius);
+    const arc = Array.from({ length: 33 }, (_, i) => from * (1 - i / 32)).map((t) => new THREE.Vector2(TSA.radius * Math.sin(t), TSA.radius * Math.cos(t)));
+    const head = new THREE.Mesh(toCreasedNormals(new THREE.LatheGeometry([new THREE.Vector2(0, TSA.cut), ...arc], 64), Math.PI / 5), this.materials.rod);
+    head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+    head.position.copy(c);
+    g.add(head);
+    const collar = c.clone().addScaledVector(n, TSA.cut);
+    g.add(cylinderBetween(collar, at(axis, -36), 11, this.materials.plate, 6.5));
+    g.add(cylinderBetween(at(axis, -36), at(axis, -100), 6.5, this.materials.plate, 4.5));
+    for (const [u, r] of [[-36, 6.5], [-100, 4.5]] as const) {
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), this.materials.plate);
+      cap.position.copy(at(axis, u));
+      g.add(cap);
+    }
+    g.name = `anatomic-head-${side}`;
+    g.userData.axis = n;
+    this.attach(ctx, `humerus_${side}`, ctx.local(`humeral_shaft_dist_${side}`), g);
+  }
+
+  /** 関節窩のポリエチレンの部品: うしろが平ら、前が骨頭よりすこしゆるい凹面の楕円の板と、4 本の支柱。 */
+  private addGlenoidLiner(ctx: SceneContext, side: Side): void {
+    const [c, base, peg] = ["glenoid_center", "glenosphere_center", "glenosphere_peg_tip"].map((x) => v3(ctx.local(`${x}_${side}`)));
+    const n = base.clone().sub(peg).normalize();
+    const u = new THREE.Vector3(0, 1, 0).addScaledVector(n, -n.y).normalize();
+    const v = new THREE.Vector3().crossVectors(n, u); // 左では前、右では後ろ
+    const ant = side === "L" ? 1 : -1;
+    const at = (h: number, w: number, d: number) => c.clone().addScaledVector(u, h).addScaledVector(v, w * ant).addScaledVector(n, d);
+    const R = TSA.radius + 3; // 骨頭よりゆるい曲がり (推定)
+    const back = 3 - TSA.liner;
+    const [N, M] = [12, 64];
+    // 前の面 (内から外へ) → 縁 → うしろの面 (外から内へ)
+    const rings = [...Array.from({ length: N + 1 }, (_, i) => [i / N, 1]), ...Array.from({ length: N + 1 }, (_, i) => [1 - i / N, 0])];
+    const pos: number[] = [];
+    for (const [r, front] of rings) {
+      for (let j = 0; j < M; j++) {
+        const t = (2 * Math.PI * j) / M;
+        const [h, w] = [14 * r * Math.sin(t), 11.5 * r * Math.cos(t) * (1 - 0.14 * Math.sin(t))]; // 下が広い
+        pos.push(...at(0.9 + h, -0.8 + w, front ? 3 + R - Math.sqrt(R * R - h * h - w * w) : back).toArray());
+      }
+    }
+    const idx: number[] = [];
+    for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < M; j++) {
+      const [a, b, p, q] = [i * M + j, i * M + ((j + 1) % M), (i + 1) * M + j, (i + 1) * M + ((j + 1) % M)];
+      idx.push(a, p, b, b, p, q);
+    }
+    const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)).setIndex(idx);
+    const g = new THREE.Group();
+    const material = this.materials.polyethylene.clone();
+    material.side = THREE.DoubleSide;
+    g.add(new THREE.Mesh(toCreasedNormals(geom, Math.PI / 5), material));
+    for (const [h, w, l] of [[0.5, -0.5, 12], [8.5, 0, 8], [-7, 4, 8], [-7, -5, 8]]) g.add(cylinderBetween(at(h, w, back + 0.5), at(h, w, back - l), 2.4, this.materials.polyethylene, 2));
+    g.name = `glenoid-liner-${side}`;
+    g.userData.axis = n;
+    this.attach(ctx, `scapula_${side}`, ctx.local(`glenoid_center_${side}`), g);
   }
 
   /** 臼蓋カップ (金属の殻) とライナー (ポリエチレン)。中心はもとの骨頭の中心。大きさはこのモデルの臼蓋に合わせた推定。 */

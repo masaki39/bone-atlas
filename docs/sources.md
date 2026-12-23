@@ -413,6 +413,12 @@
 | ベネット骨折で切開固定を選ぶ目安 | 骨片が関節面の 20〜25% より大きい | 一致 (全文) | [PMC10764075](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764075)、[PMC9244948](https://pmc.ncbi.nlm.nih.gov/articles/PMC9244948) |
 | ベネット骨折の鋼線と切開固定の比較 | 切開固定は握力・つまむ力が良いが、合併症が多い | 一致 (全文・抄録) | [PMC10624576](https://pmc.ncbi.nlm.nih.gov/articles/PMC10624576) |
 | ベネット骨折の癒合 | 4〜6 週 | 一致 (全文) | [PMC9733783](https://pmc.ncbi.nlm.nih.gov/articles/PMC9733783) |
+| 変形性肩関節症の頻度 | 55 歳より上の人工肩関節の主な理由の一つ。年齢とともに増え、女性にやや多い | 一致 (全文) | [PMC13268757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13268757) |
+| 関節窩の後方の片減り (Walch B2) | 二つの面を持つ形で、治療が難しい | 一致 (全文) | [PMC12047568](https://pmc.ncbi.nlm.nih.gov/articles/PMC12047568)、[PMC5676003](https://pmc.ncbi.nlm.nih.gov/articles/PMC5676003) |
+| 解剖学的人工肩関節の適応 | 腱板が保たれていること | 一致 (全文) | [PMC5676003](https://pmc.ncbi.nlm.nih.gov/articles/PMC5676003)、[PMC13388502](https://pmc.ncbi.nlm.nih.gov/articles/PMC13388502) |
+| 解剖学的人工肩関節で最も多い合併症 | 関節窩の部品の緩み | 一致 (全文) | [PMC5676003](https://pmc.ncbi.nlm.nih.gov/articles/PMC5676003)、[PMC13268757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13268757) |
+| 解剖学的人工肩関節の生存率 | 登録の統合で 13 年 91.50%、15 年 90.82% | 一致 (全文) | [PMC13388502](https://pmc.ncbi.nlm.nih.gov/articles/PMC13388502) |
+| 肩甲下筋の機能不全 | 痛み・不安定さ・自動内旋の低下 | 一致 (全文) | [PMC5676003](https://pmc.ncbi.nlm.nih.gov/articles/PMC5676003) |
 
 ## 作者が確認した推定値
 
