@@ -60,8 +60,8 @@ describe("scenarios", () => {
     expect(stepped.map((s) => s.id)).toContain("acdf");
     for (const s of SCENARIOS) {
       for (const text of [s.text.en, s.text.ja]) expect(text.steps?.length ?? 0, s.id).toBe(s.steps ? s.steps.length + 1 : 0);
-      // wornJoint は入れる物ではなく、傷んだ関節面の目印
-      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => i.kind !== "wornJoint").map((i) => JSON.stringify(i)));
+      // wornJoint (傷んだ関節面の目印) と elbowSpur (骨棘と遊離体) は、入れる物ではなく病変
+      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => i.kind !== "wornJoint" && i.kind !== "elbowSpur").map((i) => JSON.stringify(i)));
       // 再置換で抜く、ゆるんだ部品 (loose) だけは途中で消える。手術のあとには残らない
       const loose = (k: string) => k.includes('"loose":true');
       for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1].filter((k) => !loose(k))) expect(placed[i], s.id).toContain(k);

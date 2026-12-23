@@ -1,4 +1,4 @@
-import { capitellarOcd, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { capitellarOcd, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -66,6 +66,16 @@ const RHEUMATOID: SceneSpec = {
 };
 const RHEUMATOID_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_tip_L", "radial_neck_axis_L", "elbow_canal_humerus1_L"];
 const TEA_FOCUS = ["elbow_canal_humerus3_L", "elbow_canal_ulna3_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
+
+/** 変形性肘関節症 (左)。外側から見て、上腕骨と橈骨を透かす。lag: 伸ばしきれない角度 */
+const elbowOa = (lag: number, ...at: ("olecranon" | "coronoid" | "olecranon_fossa" | "coronoid_fossa" | "loose")[]): SceneSpec => ({
+  soft: none,
+  ghost: ["humerus_L", "radius_L"],
+  fractures: elbowFlexion("L", lag),
+  implants: at.map((x) => ({ kind: "elbowSpur", side: "L", at: x })),
+});
+const ELBOW_OA = elbowOa(20, "olecranon", "olecranon_fossa", "coronoid", "coronoid_fossa", "loose");
+const ELBOW_OA_FOCUS = ["elbow_spur_olecranon_L", "elbow_spur_coronoid_L", "dh_lateral_plate4_L", "olecranon_band8_L", "radial_neck_axis_L"];
 
 /** 肘部管 (左)。内側の斜め後ろから見る */
 const CUBITAL: SceneSpec = { soft: none, heading: -118 };
@@ -1355,6 +1365,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Rheumatoid arthritis",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The shape, thickness and stem length of the implant (about 10 cm in the humerus and 7.5 cm in the ulna) are schematic", "The amount of bone removed. The radial head is sometimes kept. Shaping of the ulnar joint surface is not shown", "The bone cement, the triceps and the ulnar nerve are not drawn", "The operation is done from behind; it is shown from the front so the parts can be seen"],
+    },
+  },
+  {
+    id: "elbow-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "elbow",
+    name_ja: "変形性肘関節症 (左)",
+    name_en: "Primary osteoarthritis of the elbow (left)",
+    summary: "肘頭と鉤状突起の先、それがはまる上腕骨のくぼみに骨棘 (だいだい色) ができ、関節の中に遊離体がある。骨棘が当たって肘を伸ばしきれない。左肘を外側から見て、上腕骨と橈骨を透かした図。",
+    points: [
+      "一次性の変形性肘関節症は人口の最大 2% にみられ、男性は女性の 4 倍",
+      "手をよく使う仕事、投球などのスポーツ、松葉杖に頼る生活で多い",
+      "動かす範囲の端で痛むのが特徴。伸ばしきると肘頭の側で、曲げきると鉤状突起の側で骨棘が当たる",
+      "骨棘と遊離体に、関節包の縮みが重なって動きが狭くなる。遊離体は引っかかりの原因になる",
+      "日常生活の多くの動作に要る範囲は、伸展 −30° から屈曲 130° まで",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ELBOW_OA_FOCUS,
+    view: "left",
+    measures: [],
+    before: elbowOa(0),
+    after: ELBOW_OA,
+    beforeLabel: "正常",
+    afterLabel: "変形性肘関節症",
+    assumptions: ["骨棘と遊離体の場所・大きさ・形・数", "伸ばしきれない角度 (20°)", "軟骨の減り、腕橈関節の変化、関節包は描いていない"],
+    en: {
+      name: "Primary osteoarthritis of the elbow (left)",
+      summary: "Osteophytes (orange) form on the tips of the olecranon and coronoid and in the hollows of the humerus that receive them, and loose bodies lie in the joint. The osteophytes collide and block full extension. The left elbow is seen from the outer side with the humerus and radius faded.",
+      points: [
+        "Primary elbow osteoarthritis affects up to 2% of the population, men four times as often as women",
+        "It is more common with heavy manual work, throwing sports and dependence on crutches",
+        "Pain at the ends of the range of motion is typical. Osteophytes collide at the olecranon in full extension and at the coronoid in full flexion",
+        "Osteophytes, loose bodies and a contracted capsule together limit motion. Loose bodies can make the elbow catch",
+        "Most daily activities need an arc from 30° short of full extension to 130° of flexion",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Osteoarthritis",
+      assumptions: ["The position, size, shape and number of the osteophytes and loose bodies", "The loss of extension (20°)", "Cartilage loss, changes at the radiocapitellar joint and the capsule are not drawn"],
+    },
+  },
+  {
+    id: "elbow-osteocapsular-arthroplasty",
+    category: "surgery",
+    topic: "correction",
+    region: "elbow",
+    name_ja: "変形性肘関節症の骨棘切除と関節包の解離 (左、関節形成)",
+    name_en: "Osteocapsular arthroplasty for elbow osteoarthritis (left)",
+    summary: "関節鏡か小さな切開で、後ろと前の骨棘 (だいだい色) を削り、遊離体を取り、縮んだ関節包を切り離して動きを戻す。左肘を外側から見て、上腕骨と橈骨を透かした図。",
+    points: [
+      "保存治療で治まらない、動きの端での痛みや動きの制限が対象。関節を残せるので、人工関節に向かない活動的な人にも行える",
+      "はじめに後ろから、肘頭の先と肘頭窩の骨棘を削る。後ろの関節包を切り離すと曲がりやすくなる",
+      "次に前から、鉤状突起と鉤突窩の骨棘と遊離体を取る。前の関節包を切り離すと伸びやすくなる",
+      "曲げが強く制限された肘 (屈曲 90° 未満) では、術後の尺骨神経の障害を防ぐために、先に神経をゆるめることが勧められている",
+      "痛みと働きの改善は 2 年を過ぎても続くが、広がった動きは時間とともに少し減る。骨棘の再発もある",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: ELBOW_OA_FOCUS,
+    view: "left",
+    measures: [],
+    before: ELBOW_OA,
+    after: elbowOa(0),
+    steps: () => [elbowOa(20, "coronoid", "coronoid_fossa", "loose"), elbowOa(20)],
+    stepLabels: ["後ろから、肘頭の先と肘頭窩の骨棘を削る", "前から、鉤状突起と鉤突窩の骨棘を削り、遊離体を取る", "縮んだ関節包を切り離し、肘が伸びることを確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨棘と遊離体の場所・大きさ・形・数", "手術前に伸ばしきれない角度 (20°)。手術後は完全に伸びるものとして描いた (実際は少し残ることが多い)", "関節包・関節鏡・尺骨神経は描いていない"],
+    en: {
+      name: "Osteocapsular arthroplasty for elbow osteoarthritis (left)",
+      summary: "Through an arthroscope or a small incision, osteophytes (orange) at the back and front are shaved off, loose bodies are removed and the tight capsule is released to restore motion. The left elbow is seen from the outer side with the humerus and radius faded.",
+      points: [
+        "For pain at the ends of motion or stiffness that persists despite nonoperative care. It keeps the joint, so it suits active people for whom an elbow replacement is not a good option",
+        "The back is treated first, shaving the olecranon tip and olecranon fossa. Releasing the posterior capsule improves flexion",
+        "Then osteophytes on the coronoid and in the coronoid fossa and loose bodies are removed from the front. Releasing the anterior capsule improves extension",
+        "When flexion is severely limited (less than 90°), releasing the ulnar nerve first is recommended to prevent nerve problems after surgery",
+        "Pain and function keep improving beyond two years, but some of the regained motion is lost over time. Osteophytes can also return",
+      ],
+      steps: ["From the back, shave the osteophytes on the olecranon tip and in the olecranon fossa", "From the front, shave the osteophytes on the coronoid and in the coronoid fossa and remove the loose bodies", "Release the tight capsule and check that the elbow straightens"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, size, shape and number of the osteophytes and loose bodies", "The loss of extension before surgery (20°). Full extension is drawn after surgery, although a small loss often remains", "The capsule, arthroscope and ulnar nerve are not drawn"],
     },
   },
 ];

@@ -463,6 +463,7 @@ export class Implants {
     pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
     graft: MATERIALS.graft(),
+    spur: new THREE.MeshStandardMaterial({ color: 0xe39a45, roughness: 0.75 }),
     inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
     paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
@@ -713,6 +714,7 @@ export class Implants {
       case "cubitusPin":
       case "posteriorMalleolarPlate":
       case "metacarpalPlate":
+      case "elbowSpur":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -881,6 +883,8 @@ export class Implants {
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
+      case "elbowSpur":
+        return this.addElbowSpur(ctx, spec.side, spec.at);
       case "metacarpalPlate":
         return this.addContouredPlate(ctx, { bone: `metacarpal4_${spec.side}`, prefix: "metacarpal4_plate", side: spec.side, points: 6, screws: [6, 5, 4, 3, 2, 1], ends: [3, 3], radius: 1, name: "metacarpal-plate", lift: 0.4 }, () => ({ half: 2.6 }));
       case "posteriorMalleolarPlate":
@@ -1927,6 +1931,47 @@ export class Implants {
     const mesh = new THREE.Mesh(geom, this.materials.inflamed);
     mesh.name = `worn-${id}`;
     this.attach(ctx, bone, ctx.local(id), mesh);
+  }
+
+  /** 変形性肘関節症の骨棘 (骨の面から盛り上がる、でこぼこの塊) と、関節の中の遊離体。大きさと形は推定 */
+  private addElbowSpur(ctx: SceneContext, side: Side, at: Extract<ImplantSpec, { kind: "elbowSpur" }>["at"]): void {
+    const lump = (r: number, seed: number) => {
+      const g = new THREE.SphereGeometry(r, 20, 14);
+      const pos = g.getAttribute("position");
+      for (let i = 0; i < pos.count; i++) {
+        const [x, y, z] = [pos.getX(i) / r, pos.getY(i) / r, pos.getZ(i) / r];
+        const k = 1 + 0.1 * Math.sin(3 * x + seed) * Math.cos(2.5 * y - seed) + 0.06 * Math.sin(4 * z + 2 * seed + 2 * x);
+        pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k);
+      }
+      g.computeVertexNormals();
+      return new THREE.Mesh(g, this.materials.spur);
+    };
+    if (at === "loose") {
+      [2.6, 2, 1.6].forEach((r, i) => {
+        const id = `elbow_loose_body${i + 1}_${side}`;
+        if (!ctx.atlas.landmarks.has(id)) return;
+        const m = lump(r, i + 1);
+        m.position.copy(v3(ctx.local(id)));
+        m.name = `elbow-loose-body${i + 1}-${side}`;
+        this.attach(ctx, `humerus_${side}`, ctx.local(id), m);
+      });
+      return;
+    }
+    const id = `elbow_spur_${at}_${side}`;
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const { bone, meta } = ctx.atlas.landmark(id);
+    const n = new THREE.Vector3(meta!.nx, meta!.ny, meta!.nz).normalize();
+    // 骨の面に沿って横に広い塊
+    const [wide, tall, deep] = at.endsWith("fossa") ? [4.6, 2.2, 3.4] : [6, 3.6, 3.2];
+    const m = lump(1, at.length);
+    m.scale.set(wide, tall, deep);
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(...(() => {
+      const x = new THREE.Vector3(1, 0, 0).addScaledVector(n, -n.x).normalize();
+      return [x, n, new THREE.Vector3().crossVectors(x, n)] as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
+    })()));
+    m.position.copy(v3(ctx.local(id))).addScaledVector(n, tall * 0.25);
+    m.name = `elbow-spur-${at.replace("_", "-")}-${side}`;
+    this.attach(ctx, bone, ctx.local(id), m);
   }
 
   /** 四隅の骨が集まる所の移植骨 (形は模式) */

@@ -17730,6 +17730,110 @@
       "method": "auto"
     },
     {
+      "id": "elbow_spur_olecranon_R",
+      "bone": "ulna_R",
+      "name_en": "Olecranon tip osteophyte",
+      "name_ja": "肘頭の先の骨棘",
+      "position": [
+        -207.8,
+        240.29,
+        -17.22
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.17,
+        "ny": 0.98,
+        "nz": 0.14
+      }
+    },
+    {
+      "id": "elbow_spur_coronoid_R",
+      "bone": "ulna_R",
+      "name_en": "Coronoid tip osteophyte",
+      "name_ja": "鉤状突起の先の骨棘",
+      "position": [
+        -210.93,
+        222.72,
+        1.31
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.51,
+        "ny": 0.81,
+        "nz": 0.31
+      }
+    },
+    {
+      "id": "elbow_spur_olecranon_fossa_R",
+      "bone": "humerus_R",
+      "name_en": "Olecranon fossa osteophyte",
+      "name_ja": "肘頭窩の骨棘",
+      "position": [
+        -207.45,
+        252.24,
+        -18.24
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.24,
+        "ny": -0.71,
+        "nz": -0.66
+      }
+    },
+    {
+      "id": "elbow_spur_coronoid_fossa_R",
+      "bone": "humerus_R",
+      "name_en": "Coronoid fossa osteophyte",
+      "name_ja": "鉤突窩の骨棘",
+      "position": [
+        -207.07,
+        251.24,
+        -7.47
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.54,
+        "ny": -0.05,
+        "nz": 0.84
+      }
+    },
+    {
+      "id": "elbow_loose_body1_R",
+      "bone": "humerus_R",
+      "name_en": "Elbow loose body 1",
+      "name_ja": "肘の遊離体 1",
+      "position": [
+        -212.76,
+        247.17,
+        1.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_loose_body2_R",
+      "bone": "humerus_R",
+      "name_en": "Elbow loose body 2",
+      "name_ja": "肘の遊離体 2",
+      "position": [
+        -202.76,
+        242.17,
+        4.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_loose_body3_R",
+      "bone": "humerus_R",
+      "name_en": "Elbow loose body 3",
+      "name_ja": "肘の遊離体 3",
+      "position": [
+        -218.76,
+        240.17,
+        3.62
+      ],
+      "method": "auto"
+    },
+    {
       "id": "monteggia_plate1_R",
       "bone": "ulna_R",
       "name_en": "Ulna shaft plate, point 1",
@@ -45232,6 +45336,110 @@
         211.49,
         218.91,
         -0.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_spur_olecranon_L",
+      "bone": "ulna_L",
+      "name_en": "Olecranon tip osteophyte",
+      "name_ja": "肘頭の先の骨棘",
+      "position": [
+        207.9,
+        240.18,
+        -17.19
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.88,
+        "nz": 0.48
+      }
+    },
+    {
+      "id": "elbow_spur_coronoid_L",
+      "bone": "ulna_L",
+      "name_en": "Coronoid tip osteophyte",
+      "name_ja": "鉤状突起の先の骨棘",
+      "position": [
+        210.21,
+        222.21,
+        1.63
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.61,
+        "ny": 0.71,
+        "nz": 0.36
+      }
+    },
+    {
+      "id": "elbow_spur_olecranon_fossa_L",
+      "bone": "humerus_L",
+      "name_en": "Olecranon fossa osteophyte",
+      "name_ja": "肘頭窩の骨棘",
+      "position": [
+        207.51,
+        251.24,
+        -17.31
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.05,
+        "ny": -0.69,
+        "nz": -0.72
+      }
+    },
+    {
+      "id": "elbow_spur_coronoid_fossa_L",
+      "bone": "humerus_L",
+      "name_en": "Coronoid fossa osteophyte",
+      "name_ja": "鉤突窩の骨棘",
+      "position": [
+        206.83,
+        249.44,
+        -7.43
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.54,
+        "ny": -0.33,
+        "nz": 0.77
+      }
+    },
+    {
+      "id": "elbow_loose_body1_L",
+      "bone": "humerus_L",
+      "name_en": "Elbow loose body 1",
+      "name_ja": "肘の遊離体 1",
+      "position": [
+        212.51,
+        245.19,
+        1.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_loose_body2_L",
+      "bone": "humerus_L",
+      "name_en": "Elbow loose body 2",
+      "name_ja": "肘の遊離体 2",
+      "position": [
+        202.51,
+        240.19,
+        4.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "elbow_loose_body3_L",
+      "bone": "humerus_L",
+      "name_en": "Elbow loose body 3",
+      "name_ja": "肘の遊離体 3",
+      "position": [
+        218.51,
+        238.19,
+        3.64
       ],
       "method": "auto"
     },

@@ -319,6 +319,7 @@ export type ImplantSpec =
   | { kind: "cubitusPin"; side: Side; index: 1 | 2 | 3 } // 内反肘の矯正骨切りの鋼線
   | { kind: "posteriorMalleolarPlate"; side: Side } // 後果の骨片をうしろから支えるプレート
   | { kind: "metacarpalPlate"; side: Side } // 第4中手骨の背側のプレート
+  | { kind: "elbowSpur"; side: Side; at: "olecranon" | "coronoid" | "olecranon_fossa" | "coronoid_fossa" | "loose" } // 変形性肘関節症の骨棘と遊離体 (loose。3 個)。入れる物ではなく病変
   | { kind: "calcificNeedle"; side: Side } // 石灰性腱炎: 棘上筋腱の石灰に刺した針
   | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
