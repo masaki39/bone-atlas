@@ -110,13 +110,16 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
   const { bend: b, turn, bump } = spec;
   if (bump?.amount) {
-    const q = toLocal(f, p);
+    const c = bump.center ?? [0, 0, 0];
+    const q = sub(toLocal(f, p), c);
     const r = Math.hypot(...q);
     if (r > 1 && r < 2 * bump.radius) {
       const psi = (Math.acos(Math.max(-1, Math.min(1, dot(q, bump.dir) / r / Math.hypot(...bump.dir)))) * 180) / Math.PI;
       const t = Math.max(0, 1 - psi / bump.half);
       const top = bump.radius - 4 + (4 + bump.rise) * t * t * (3 - 2 * t);
-      if (top > r) p = fromLocal(f, scale(q, 1 + ((top - r) * bump.amount) / r));
+      // center を決めた膨らみは、範囲の外の点 (骨の中のアンカーなど) を動かさないように縁でならす
+      const edge = bump.center ? Math.min(1, t * 4) : 1;
+      if (top > r) p = fromLocal(f, add(c, scale(q, 1 + ((top - r) * bump.amount * edge) / r)));
     }
   }
   if (turn?.angle) {
@@ -697,6 +700,23 @@ export function calcanealFracture(side: Side, m: { depression?: number; tilt?: n
       { planes: [HEEL_BODY], pivot: [-5, -25, -10], rotate: [0, 0, -(m.varus ?? 0)], shift: [m.lateral ?? 0, m.rise ?? 0, 0] },
       { planes: [] },
     ],
+  };
+}
+
+/** 踵骨の後上方の角を斜めに落とす面 (アキレス腱の付着部より上。推定) */
+export const HEEL_RESECTION: CutPlane = { n: [0, 0.75, -0.66], k: 5 };
+
+/**
+ * 踵骨の後上方の突出 (Haglund 変形)。prominence: 0 で正常、1 で出っ張った形 (場所と高さは推定)。
+ * resected: 突出を角ごと切り取った状態。
+ */
+export function haglundHeel(side: Side, m: { prominence?: number; resected?: boolean } = {}): FractureSpec {
+  return {
+    bone: `calcaneus_${side}`,
+    frame: `heel_${side}`,
+    osteotomy: true,
+    bump: { center: [-3, -22, -18], dir: [0, 0.76, -0.65], half: 56, radius: 16, rise: 9.5, amount: m.prominence ?? 1 },
+    fragments: [...(m.resected ? [{ planes: [HEEL_RESECTION], removed: true }] : []), { planes: [] }],
   };
 }
 

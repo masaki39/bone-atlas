@@ -496,6 +496,9 @@ export class Implants {
       case "pclTunnels":
       case "pclGraft":
       case "achilles":
+      case "heelBursa":
+      case "heelAnchors":
+      case "heelSutures":
       case "achillesSuture":
       case "patellarTendon":
       case "quadricepsTendon":
@@ -759,7 +762,12 @@ export class Implants {
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
       case "achilles":
-        return this.addAchilles(ctx, spec.side, !!spec.torn);
+        return this.addAchilles(ctx, spec.side, !!spec.torn, !!spec.swollen);
+      case "heelBursa":
+        return this.addHeelBursa(ctx, spec.side);
+      case "heelAnchors":
+      case "heelSutures":
+        return this.addHeelFixation(ctx, spec.side, spec.kind === "heelSutures");
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "patellarTendon":
@@ -2340,9 +2348,18 @@ export class Implants {
   }
 
   /** 下腿三頭筋とアキレス腱。断裂では近位の断端が引き上げられ、両方の端がほつれる (形は推定) */
-  private addAchilles(ctx: SceneContext, side: Side, torn: boolean): void {
+  private addAchilles(ctx: SceneContext, side: Side, torn: boolean, insertional = false): void {
     const a = this.achillesPath(ctx, side);
     if (!a) return;
+    if (insertional) {
+      // 付着部症: 突出に押されてうしろへ張り出し、付着部の近くが太くなる (量は推定)
+      const mid = tendonAt(a.path, a.path[9].p.y + 9);
+      a.path.splice(9, 0, mid);
+      for (const [i, back, thick] of [[8, 2.6, 1.25], [9, 4.6, 1.6], [10, 1.8, 1.9], [11, 0.6, 1.7]] as const) {
+        const q = a.path[i];
+        a.path[i] = { p: q.p.clone().add(new THREE.Vector3(0, 0, -back)), w: q.w * 1.08, h: q.h * thick };
+      }
+    }
     const across = new THREE.Vector3(1, 0, 0);
     const g = new THREE.Group();
     g.name = `achilles-${side}`;
@@ -2358,7 +2375,55 @@ export class Implants {
       this.addFrays(g, top, -1);
       this.addFrays(g, low, 1);
     }
+    if (insertional) {
+      // 腱の中の石灰化 (うしろの面からすこし見える。数と大きさは推定)
+      for (const [x, y, r] of [[0.1, -1, 2.6], [-0.35, -6, 2.1], [0.45, -8, 1.8]]) {
+        const q = tendonAt(a.path, a.path[10].p.y + y);
+        const spot = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), this.materials.paleTendon);
+        spot.scale.set(1, 1.5, 0.8);
+        spot.position.copy(q.p).add(new THREE.Vector3(x * q.w, 0, -q.h * 0.72));
+        g.add(spot);
+      }
+    }
     this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
+  }
+
+  /** 踵骨の後上方の角とアキレス腱の間の、腫れた滑液包 (大きさは推定) */
+  private addHeelBursa(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `heel_${side}`);
+    const a = this.achillesPath(ctx, side);
+    if (!f || !a) return;
+    const at = tendonAt(a.path, a.path[9].p.y + 14);
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), this.materials.inflamed);
+    mesh.name = `heel-bursa-${side}`;
+    mesh.scale.set(7.5, 9, 3);
+    mesh.position.copy(at.p).add(new THREE.Vector3(0, 0, at.h - 0.6));
+    this.attach(ctx, `calcaneus_${side}`, mesh.position.toArray(), mesh);
+  }
+
+  /** アキレス腱の付着部を留める 2 列・4 本のアンカーと、上の列から下の列へ腱のうしろで交差して掛ける糸 */
+  private addHeelFixation(ctx: SceneContext, side: Side, sutures: boolean): void {
+    if (!ctx.atlas.landmarks.has(`heel_anchor4_tip_${side}`)) return;
+    const at = (i: number, x = "") => v3(ctx.local(`heel_anchor${i}${x}_${side}`));
+    const g = new THREE.Group();
+    g.name = `heel-${sutures ? "sutures" : "anchors"}-${side}`;
+    if (!sutures) for (const i of [1, 2, 3, 4]) this.addThreadedAnchor(g, at(i), at(i, "_tip"));
+    else {
+      const a = this.achillesPath(ctx, side)!;
+      // 腱のうしろの面の点 (腱の端より下では、そのまま骨の面へ)
+      const over = (p: THREE.Vector3) => {
+        const q = tendonAt(a.path, Math.max(p.y, a.path[10].p.y));
+        const v = Math.max(-0.95, Math.min(0.95, (p.x - q.p.x) / q.w));
+        return new THREE.Vector3(p.x, p.y, q.p.z - q.h * Math.sqrt(1 - v * v) - 0.6);
+      };
+      for (const i of [1, 2])
+        for (const j of [3, 4]) {
+          const [p, q] = [at(i), at(j)];
+          const line = [0, 0.25, 0.5, 0.75].map((t) => over(p.clone().lerp(q, t)));
+          g.add(new THREE.Mesh(buildTube([p, ...line, q], Array(6).fill(0.6), 8, 6), this.materials.polyethylene));
+        }
+    }
+    this.attach(ctx, `calcaneus_${side}`, ctx.local(`heel_anchor1_${side}`), g);
   }
 
   /** 断端からほつれた線維 (dir: 上へ 1、下へ -1) */

@@ -1,4 +1,4 @@
-import { ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -47,6 +47,10 @@ const sprained: SceneSpec = { ...SPRAIN, fractures: lateralAnkleInstability("L",
 /** アキレス腱 (左)。後ろの外側寄りから見る */
 const HEELCORD: SceneSpec = { soft: none, heading: 20 };
 const HEELCORD_FOCUS = ["achilles6_L", "achilles11_L", "ankle_center_L"];
+/** アキレス腱付着部症 (左)。踵骨の軸に合わせて、外側の真横から / うしろの外側から見る */
+const INSERTION_FOCUS = ["achilles8_L", "achilles11_L", "calcaneal_facet_L", "heel_anchor3_L"];
+const insertion: SceneSpec = { soft: none, heading: 12, ghost: ["tibia_L", "fibula_L"] };
+const insertionSick: SceneSpec = { ...insertion, fractures: [haglundHeel("L")], jointLigaments: [{ kind: "achilles", side: "L", swollen: true }, { kind: "heelBursa", side: "L" }] };
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
 
@@ -778,6 +782,94 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The thickness and number of the sutures and the number and extent of the loops", "The level of the tear (45 mm above the upper edge of the insertion) and the gap (30 mm)", "The ankle angle is unchanged. In reality the foot is pointed down to bring the ends together"],
+    },
+  },
+  {
+    id: "insertional-achilles-tendinopathy",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "アキレス腱付着部症と Haglund 変形 (左)",
+    name_en: "Insertional Achilles tendinopathy with Haglund deformity (left)",
+    summary: "踵骨の後上方の角が出っ張り (Haglund 変形)、アキレス腱との間で滑液包 (赤) がはさまれて腫れる。腱は付着部で太くなり、中に石灰化 (白) ができる。左足を外側から見た図。",
+    points: [
+      "アキレス腱の痛みのうち、約 3 分の 1 が付着部症",
+      "足首を強く反らすと、腱の付着部が踵骨に押しつけられる。坂道を走るときなどに負担が増える",
+      "かかとの硬い靴で痛みが強くなる",
+      "出っ張りや骨棘があっても痛みのない人は多い。画像だけで決めず、痛む場所と合わせて判断する",
+      "まず靴の工夫、かかとの補高、運動療法などで治療する。3〜6 か月で良くならないときに手術を考える",
+    ],
+    groups: GROUPS,
+    focus: INSERTION_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: { ...insertion, fractures: [haglundHeel("L", { prominence: 0 })], jointLigaments: [{ kind: "achilles", side: "L" }] },
+    after: insertionSick,
+    beforeLabel: "正常",
+    afterLabel: "付着部症",
+    assumptions: ["腱が太くなる量と、うしろへ押される量", "滑液包の大きさと、石灰化の数・大きさ・位置", "筋の形と腱の通り道"],
+    en: {
+      name: "Insertional Achilles tendinopathy with Haglund deformity (left)",
+      summary: "The upper back corner of the calcaneus is prominent (Haglund deformity), and the bursa (red) between it and the Achilles tendon is pinched and swells. The tendon thickens at its insertion and calcifies inside (white). The left foot is seen from the outer side.",
+      points: [
+        "About one third of Achilles tendon pain is insertional",
+        "Strong dorsiflexion presses the insertion against the calcaneus, so running uphill, for example, adds load",
+        "Shoes with a stiff heel counter make the pain worse",
+        "Many people have a prominence or spur without pain. Judge the images together with the site of tenderness",
+        "Treatment starts with shoe changes, heel lifts and exercise. Surgery is considered when 3–6 months of this fail",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Tendinopathy",
+      assumptions: ["How much the tendon thickens and is pushed back", "The size of the bursa and the number, size and position of the calcifications", "The shape of the muscle and the course of the tendon"],
+    },
+  },
+  {
+    id: "achilles-insertion-reattachment",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "アキレス腱付着部症の手術 (突出の切除と腱の再縫着、左)",
+    name_en: "Calcaneal resection and Achilles reattachment (left)",
+    summary: "腱を縦に割って開き、石灰化と傷んだ部分、滑液包、踵骨の出っ張りを取り除く。そのあと 4 本のアンカーと交差させた糸で、腱を骨に付け直す。",
+    points: [
+      "腱を真ん中で縦に割る方法がもっとも多い。外側から入る方法もあり、どちらが優れているかは決まっていない",
+      "付着部の内側と外側の端は、はがさずに残す",
+      "2 列の固定は、1 列より大きな力に耐える (模型や遺体での実験)。治療の成績に差があるかは、はっきりしない",
+      "腱の傷みが 50% を超えて取り除いたときは、長母趾屈筋腱の移行を加えることがある",
+      "ある報告では、術後はつま先を下げたギプスで 2 週は体重をかけず、6 週までに少しずつ全体重へ進めた",
+      "石灰化は手術のあとにまたできることが多い (50〜71%) が、症状とは関係しなかった",
+    ],
+    groups: GROUPS,
+    focus: INSERTION_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: insertionSick,
+    after: { ...insertion, ghost: [...insertion.ghost!, "calcaneus_L"], showResected: false, fractures: [haglundHeel("L", { resected: true })], jointLigaments: [{ kind: "achilles", side: "L" }], implants: [{ kind: "heelAnchors", side: "L" }, { kind: "heelSutures", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, showResected: true, ghost: insertion.ghost, jointLigaments: [], implants: [] },
+      { ...after, jointLigaments: [], implants: [{ kind: "heelAnchors", side: "L" }] },
+    ],
+    stepLabels: ["腱を開いて傷んだ部分を取り、踵骨の出っ張りを切り取る (暗い赤。腱は描いていない)", "付着部に 2 列・4 本のアンカーを入れる", "腱を戻し、糸を交差させて骨に押さえる"],
+    beforeLabel: "手術前",
+    afterLabel: "再縫着後",
+    assumptions: [STEP_ASSUMPTION, "踵骨を切る面の位置と角度", "アンカーの位置・長さ (14 mm)・太さと、糸の掛け方"],
+    en: {
+      name: "Calcaneal resection and Achilles reattachment (left)",
+      summary: "The tendon is split lengthwise and opened to remove the calcifications, diseased tissue, bursa and bony prominence. It is then reattached to the bone with four anchors and crossed sutures.",
+      points: [
+        "Splitting the tendon down the middle is the most common approach. A lateral approach is also used, and neither has been shown to be superior",
+        "The medial and lateral edges of the insertion are left attached",
+        "Double-row fixation withstands higher loads than a single row in laboratory tests. Whether patients do better is unclear",
+        "When more than 50% of the tendon has to be removed, a flexor hallucis longus transfer may be added",
+        "In one series the foot was casted pointing down without weight for 2 weeks, then progressed to full weight by 6 weeks",
+        "Calcification often returns after surgery (50–71%) but was not linked to symptoms",
+      ],
+      steps: ["Open the tendon, remove diseased tissue and resect the bony prominence (dark red; tendon not drawn)", "Place four anchors in two rows at the insertion", "Lay the tendon back and press it onto the bone with crossed sutures"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reattached",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and angle of the calcaneal cut", "The position, length (14 mm) and diameter of the anchors and the suture pattern"],
     },
   },
 ];
