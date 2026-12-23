@@ -1,4 +1,4 @@
-import { subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -40,6 +40,9 @@ const MTP_PLATE: ImplantSpec = { kind: "mtp1Plate", side: "R" };
 /** ハンマー趾 (左の第2趾)。足の外側から見る。手前に重なる第3〜5趾の列は隠す */
 const LESSER: SceneSpec = { soft: none, heading: 23, ghost: ["toe1_L", "metatarsal1_L"] };
 const LESSER_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_L", "toe2_axis_L"];
+/** フライバーグ病 (左の第2中足骨頭) */
+const FREIBERG_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_tip_L", "toe2_axis_L", "tmt2_plate5_L"];
+const freiberg: SceneSpec = { ...LESSER, fractures: freibergDisease("L") };
 /** 第2中足骨の疲労骨折 (左) */
 const STRESS_RAY_FOCUS = ["metatarsal2_base_L", "metatarsal2_head_L", "metatarsal1_head_L", "toe2_axis_L"];
 const STRESS_RAY: SceneSpec = { soft: none };
@@ -1956,6 +1959,92 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The angle of fusion (6° up and 5° inwards from the original direction) and how far the bones close after the cartilage is removed (2.5 mm)", "The shape and length of the plate and the number, diameter and direction of the screws. No specific product is shown", "Shaping of the bones into a ball and cup is not drawn"],
+    },
+  },
+  {
+    id: "freiberg-disease",
+    category: "disease",
+    topic: "lesion",
+    region: "ankle",
+    name_ja: "フライバーグ病 (左の第2中足骨頭)",
+    name_en: "Freiberg disease (left second metatarsal head)",
+    summary: "第2中足骨の骨頭の骨が壊死し、背側寄りの関節面 (色の違う部分) がつぶれて平らになる。左足を外側から見た図 (左が前) で、第3〜5趾は隠している。",
+    points: [
+      "第2中足骨に多く (68%)、第3 (27%)、第4 (3%) が続く。第2中足骨は長く、もっとも動きにくいので、骨頭に力が集まる",
+      "女性に約 5 倍多く、10〜18 歳に多い。大人になってから痛みで見つかることもある",
+      "くり返す負荷で軟骨の下の骨が折れ、血流が途絶えて壊死すると考えられている",
+      "歩くと前足部が痛む。足の裏に小さな固いものがあるように感じることもある",
+      "関節面の沈みと変形の程度で 5 段階に分ける (Smillie 分類)。早い段階では、足を保護して負担を減らす",
+    ],
+    groups: GROUPS,
+    focus: FREIBERG_FOCUS,
+    hidden: LESSER_HIDDEN,
+    view: "left",
+    measures: [],
+    before: LESSER,
+    after: freiberg,
+    beforeLabel: "正常",
+    afterLabel: "フライバーグ病",
+    assumptions: ["壊死した範囲と、関節面の沈む深さ (2 mm)", "骨棘・遊離体・軟骨の傷みは描いていない"],
+    en: {
+      name: "Freiberg disease (left second metatarsal head)",
+      summary: "The bone of the second metatarsal head dies, and the upper part of the joint surface (the area in a different colour) collapses and flattens. The left foot is seen from the lateral side (front on the left), with the third to fifth toes hidden.",
+      points: [
+        "The second metatarsal is affected most often (68%), then the third (27%) and the fourth (3%). The second is long and the least mobile, so load concentrates on its head",
+        "About five times more common in females, mostly between the ages of 10 and 18. It may also be found in adults who develop pain",
+        "Repeated load is thought to break the bone under the cartilage and cut off its blood supply",
+        "The forefoot hurts on walking. Some patients feel a small hard object under the sole",
+        "It is divided into five stages by the depression and deformity of the joint surface (Smillie classification). In the early stages the foot is protected and unloaded",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Freiberg disease",
+      assumptions: ["The extent of the dead bone and the depth of the depression (2 mm)", "Osteophytes, loose bodies and cartilage damage are not drawn"],
+    },
+  },
+  {
+    id: "freiberg-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "フライバーグ病の背側楔状骨切り術 (左の第2中足骨)",
+    name_en: "Dorsal closing wedge osteotomy for Freiberg disease (left second metatarsal)",
+    summary: "骨頭のすぐ近位で背側を底とする楔を切り取り、骨頭を背側へ起こして閉じる。傷んだ関節面が上へ逃げ、残っていた底側の関節面が趾の骨と向き合う。左足を外側から見た図 (左が前)。",
+    points: [
+      "進んだ段階 (4・5 期) で、骨頭の底側の軟骨が残っているときによい適応",
+      "楔の角度は 15° を目安に、足りなければ大きくする。遠位の切る面は、傷んだ部分の 2〜3 mm 近位に置く",
+      "鋼線やスクリュー、吸収されるピンなどで留める。鋼線は 6 週で抜く",
+      "中足骨は平均 2〜3 mm 短くなる",
+      "20 例の報告では、95% が結果を優または良と答えた。進んだ段階ほど成績が下がるという報告と、差がないという報告がある",
+    ],
+    groups: GROUPS,
+    focus: FREIBERG_FOCUS,
+    hidden: LESSER_HIDDEN,
+    view: "left",
+    measures: [],
+    before: freiberg,
+    after: { ...LESSER, showResected: false, ghost: [...LESSER.ghost!, "metatarsal2_L"], fractures: freibergDisease("L", "closed"), implants: [{ kind: "freibergWires", side: "L" }] },
+    steps: () => [
+      { ...LESSER, showResected: false, fractures: freibergDisease("L", "cut") },
+      { ...LESSER, showResected: false, fractures: freibergDisease("L", "closed") },
+    ],
+    stepLabels: ["骨頭のすぐ近位で、背側の骨を楔の形に切り取る", "楔を閉じて骨頭を背側へ起こす", "2 本の鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "切る位置と、楔の角度 (20°)", "鋼線の太さ (1.2 mm)・本数・位置", "壊死した範囲と、関節面の沈む深さ", "趾の骨は動かしていないので、骨が短くなった分だけ関節のすき間が広く見える"],
+    en: {
+      name: "Dorsal closing wedge osteotomy for Freiberg disease (left second metatarsal)",
+      summary: "A wedge with its base on top is removed just behind the head, and the head is tilted upwards to close it. The damaged surface moves up and away, and the preserved lower surface faces the toe. The left foot is seen from the lateral side (front on the left).",
+      points: [
+        "Best suited to advanced stages (4 and 5) in which the cartilage on the lower part of the head is preserved",
+        "The wedge is about 15°, or larger if more rotation is needed. The distal cut is placed 2–3 mm behind the damaged part",
+        "It is fixed with wires, a screw or absorbable pins. Wires are removed at 6 weeks",
+        "The metatarsal becomes 2–3 mm shorter on average",
+        "In a report of 20 cases, 95% rated the result excellent or good. One report found worse results in more advanced stages and another found no difference",
+      ],
+      steps: ["Remove a wedge of bone from the top, just behind the head", "Close the wedge, tilting the head upwards", "Fix it with two wires"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After fixation",
+      assumptions: [STEP_ASSUMPTION_EN, "The site of the cuts and the angle of the wedge (20°)", "The thickness (1.2 mm), number and position of the wires", "The extent of the dead bone and the depth of the depression", "The toe is not moved, so the joint looks wider by the amount the bone is shortened"],
     },
   },
   {

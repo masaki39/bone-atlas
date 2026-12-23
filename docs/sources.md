@@ -595,6 +595,10 @@
 | 内軟骨腫の掻爬だけの成績と固定期間 | 57 例で再発なし。骨が弱ければ隣の関節とともに 4〜6 週固定 | 一致 (全文) | [PMC12081090](https://pmc.ncbi.nlm.nih.gov/articles/PMC12081090) |
 | 内軟骨腫の掻爬と骨移植の再発 | 88 例中 1 例。ほかの報告では 2〜15% | 一致 (全文) | [PMC9902569](https://pmc.ncbi.nlm.nih.gov/articles/PMC9902569) |
 | 内軟骨腫が X 線で偶然見つかること、X 線の所見 | — | 未照合 (一般的な記載) | — |
+| フライバーグ病の部位・性別・年齢 | 第2中足骨 68%・第3 27%・第4 3%、女性に 5 倍、10〜18 歳 | 一致 (全文) | [PMC5516090](https://pmc.ncbi.nlm.nih.gov/articles/PMC5516090) |
+| フライバーグ病の楔状骨切りの角度・位置・後療法 | 15° (必要なら大きく)、傷んだ部分の 2〜3 mm 近位で切る、鋼線は 6 週で抜去 | 一致 (全文) | [PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009) |
+| 楔状骨切りによる中足骨の短縮 | 平均 2 mm と 3.4 mm の報告 (文中では 2〜3 mm) | 一致 (全文) | [PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009)、[PMC3504695](https://pmc.ncbi.nlm.nih.gov/articles/PMC3504695) |
+| フライバーグ病の骨切りの成績 | 20 例の 95% が優か良。段階による差は「ある」「ない」の両方 | 一致 (全文) | [PMC3504695](https://pmc.ncbi.nlm.nih.gov/articles/PMC3504695)、[PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009) |
 
 ## 作者が確認した推定値
 
