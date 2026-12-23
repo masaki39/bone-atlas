@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `maisonneuve-fracture` and `syndesmotic-fixation`, with `maisonneuveFracture` and the `syndesmoticScrew` implant.
 - `rolando-fracture` and `rolando-plating`, with `rolandoFracture` and the `rolandoPlate` and `rolandoScrews` implants.
 - `capitellar-fracture` and `capitellar-fracture-fixation`, with `capitellarFracture` and the `capitellarScrew` implant.
 - `smith-fracture`, `volar-barton-fracture` and `volar-barton-plating`, with `volarBartonFracture`.

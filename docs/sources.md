@@ -720,6 +720,10 @@
 | ローランド骨折の起こり方と治療 | 曲げた CM 関節への軸の圧迫。保存・経皮鋼線は整復も働きも悪かった。背側から APL と EPB のあいだ | 一致 (全文) | [PMC9733042](https://pmc.ncbi.nlm.nih.gov/articles/PMC9733042) |
 | 小型 T 字プレートの成績 | 9 人中 6 人が優・良、2 人が可、1 人が不良 | 検索の要約で確認 | [PMC5018985](https://pmc.ncbi.nlm.nih.gov/articles/PMC5018985) |
 | 粉砕したローランド骨折の創外固定 | 骨片が小さすぎて留められないときは、牽引か創外固定 | 検索の要約で確認 (全文は読めていない) | [PMC3954132](https://pmc.ncbi.nlm.nih.gov/articles/PMC3954132)、[PMC10411102](https://pmc.ncbi.nlm.nih.gov/articles/PMC10411102) |
+| メゾヌーヴ骨折の割合 | 足関節の骨折の約 7% | 一致 (全文。引用値) | [PMC9125267](https://pmc.ncbi.nlm.nih.gov/articles/PMC9125267) |
+| メゾヌーヴ骨折の壊れる順・見落とし・合併 | 回内・外旋。初診の見落とし 14.28〜44.4%。41 人中、内果骨折 30 人、後果骨折 34 人 | 一致 (全文) | [PMC7767678](https://pmc.ncbi.nlm.nih.gov/articles/PMC7767678) |
+| メゾヌーヴ骨折の治療の原則 | 内果は固定、三角靱帯は縫わなくてよい、スクリュー 1〜2 本、近位の腓骨は留めない | 一致 (全文) | [PMC8461909](https://pmc.ncbi.nlm.nih.gov/articles/PMC8461909) |
+| 脛腓靱帯結合の固定 | 貫く皮質の数・本数で差は示されていない。透視で良く見えてもずれていることがある。suture button は抜く予定が要らない | 一致 (全文) | [PMC4128849](https://pmc.ncbi.nlm.nih.gov/articles/PMC4128849) |
 
 ## 作者が確認した推定値
 
