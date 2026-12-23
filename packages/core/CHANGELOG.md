@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `thumb-cmc-arthritis` and `trapeziectomy-lrti`: osteoarthritis at the base of the thumb with a Z deformity (`thumbCmcArthritis`, `wornJoint` at `"trapezium"` and `"metacarpal1"`), the flexor carpi radialis tendon (`flexorCarpiRadialis`), and its strip and roll that replace the trapezium (`cmcTendonStrip`, `cmcTendonBall`).
 - `subtrochanteric-fracture` and `subtrochanteric-nailing`: an oblique fracture below the lesser trochanter (`subtrochantericFracture`), the iliopsoas and gluteus medius that displace it and follow the fragment (`hipMuscles`), cerclage wires (`femoralCerclage`), and a long nail with a lag screw.
 - `jones-fracture` and `jones-fracture-screw`: a zone 2 fracture of the base of the fifth metatarsal (`jonesFracture`), the peroneus brevis tendon (`peroneusBrevis`), and an intramedullary lag screw (`jonesScrew`).
 - `humeral-shaft-fracture` and `humeral-shaft-plating`: a distal-third (Holstein-Lewis) fracture (`humeralShaftFracture`), the radial nerve, which bends with the fragments (`radialNerve`), and a posterior plate passed under it (`humeralShaftPlate`).

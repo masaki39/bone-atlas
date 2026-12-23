@@ -66,6 +66,7 @@ import tfcc  # noqa: E402
 import tension  # noqa: E402
 import subtrochanteric  # noqa: E402
 import thumb  # noqa: E402
+import thumb_cmc  # noqa: E402
 import trapezius  # noqa: E402
 import ucl  # noqa: E402
 
@@ -345,6 +346,7 @@ def main() -> None:
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         thumb.add_thumb(lm, meshes, s)
+        thumb_cmc.add_thumb_cmc(lm, meshes, s)
         flexor.add_flexor(lm, meshes, s)
         carpal.add_carpal_tunnel(lm, meshes, s)
         mallet.add_mallet(lm, meshes, s)

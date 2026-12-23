@@ -1100,6 +1100,40 @@ export function thumbUlnarOpening(side: Side, radial: number): FractureSpec {
   return { bone: `finger1_${side}`, frame: `${THUMB_FRAME}_${side}`, fragments: [{ planes: [], pivot: [6, 0, 0], rotate: [0, 0, radial] }] };
 }
 
+/** 局所座標の軸 axis のまわりの回転行列 (右ねじ) */
+function turnMatrix(axis: Local, degrees: number): Vec3[] {
+  const [x, y, z] = normalize(axis);
+  const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+  const t = 1 - c;
+  return [[t * x * x + c, t * x * y - s * z, t * x * z + s * y], [t * x * y + s * z, t * y * y + c, t * y * z - s * x], [t * x * z - s * y, t * y * z + s * x, t * z * z + c]];
+}
+
+/** CM 関節と MP 関節の中心、MP 関節を曲げ伸ばしする軸 (前腕の局所座標。モデルから読んだ値) */
+const CMC_JOINT: Local = [8.6, -68.3, 13.8];
+const THUMB_MP: Local = [30.6, -104.9, 28.6];
+const THUMB_HINGE: Local = [6.8, 4.7, 5.5];
+
+/**
+ * 母指 CM 関節症の並び。第1中手骨の基部が背側・橈側へずれ、中手骨は内転し、MP 関節は過伸展する。
+ * lateral・dorsal・proximal: 基部のずれ (mm)、adduction: 内転 (度)、hyperextension: MP 関節の過伸展 (度)、excised: 大菱形骨を取り除いた状態。
+ */
+export function thumbCmcArthritis(side: Side, m: { lateral?: number; dorsal?: number; proximal?: number; adduction?: number; hyperextension?: number; excised?: boolean } = {}): FractureSpec[] {
+  const { adduction = 0, hyperextension = 0 } = m;
+  const shift: Local = [m.lateral ?? 0, m.proximal ?? 0, -(m.dorsal ?? 0)];
+  // 指節骨: MP 関節で反らせてから、中手骨と一緒に動かす
+  const [A, B] = [turnMatrix([0, 0, 1], -adduction), turnMatrix(THUMB_HINGE, hyperextension)];
+  const M = A.map((row) => [0, 1, 2].map((j) => row[0] * B[0][j] + row[1] * B[1][j] + row[2] * B[2][j]));
+  const deg = 180 / Math.PI;
+  const rotate: Local = [Math.atan2(M[2][1], M[1][1]) * deg, Math.atan2(M[0][2], M[0][0]) * deg, -Math.asin(M[0][1]) * deg];
+  const w = sub(THUMB_MP, CMC_JOINT);
+  const moved = A.map((row) => dot(row as Vec3, w)) as Vec3;
+  return [
+    { bone: `trapezium_${side}`, fragments: [{ planes: [], ...(m.excised && { removed: true }) }] },
+    { bone: `metacarpal1_${side}`, fragments: [{ planes: [], pivot: CMC_JOINT, rotate: [0, 0, -adduction], shift }] },
+    { bone: `finger1_${side}`, fragments: [{ planes: [], pivot: THUMB_MP, rotate, shift: add(shift, sub(moved, w)) }] },
+  ];
+}
+
 // ------------------------------------------------------------ 鎖骨
 
 /** 鎖骨骨幹部の斜骨折の面 (表側が内側の骨片) */

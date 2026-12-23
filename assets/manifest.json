@@ -14036,6 +14036,206 @@
       "method": "auto"
     },
     {
+      "id": "wrist_wear_trapezium_R",
+      "bone": "trapezium_R",
+      "name_en": "Worn joint surface of the trapezium",
+      "name_ja": "大菱形骨の傷んだ関節面",
+      "position": [
+        -277.33,
+        -17.68,
+        48.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_wear_metacarpal1_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Worn joint surface of the first metacarpal",
+      "name_ja": "第1中手骨の傷んだ関節面",
+      "position": [
+        -277.13,
+        -17.74,
+        49.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "trapezium_center_R",
+      "bone": "trapezium_R",
+      "name_en": "Centre of the trapezium",
+      "name_ja": "大菱形骨の中心",
+      "position": [
+        -273.43,
+        -15.51,
+        47.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc_tunnel_entry_R",
+      "bone": "metacarpal1_R",
+      "name_en": "First metacarpal tunnel, joint side",
+      "name_ja": "第1中手骨の骨孔 (関節側)",
+      "position": [
+        -277.13,
+        -17.74,
+        49.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc_tunnel_exit_R",
+      "bone": "metacarpal1_R",
+      "name_en": "First metacarpal tunnel, dorsoradial side",
+      "name_ja": "第1中手骨の骨孔 (背橈側)",
+      "position": [
+        -287.21,
+        -23.15,
+        48.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc_wrap_R",
+      "bone": "metacarpal1_R",
+      "name_en": "Tendon strip around the base of the first metacarpal",
+      "name_ja": "第1中手骨の基部を回る腱",
+      "position": [
+        -285.37,
+        -15.61,
+        48.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcr1_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 1",
+      "name_ja": "橈側手根屈筋腱 1",
+      "position": [
+        -251.08,
+        106.26,
+        29.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr2_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 2",
+      "name_ja": "橈側手根屈筋腱 2",
+      "position": [
+        -254.84,
+        82.3,
+        35.89
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr3_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 3",
+      "name_ja": "橈側手根屈筋腱 3",
+      "position": [
+        -257.56,
+        58.34,
+        43.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr4_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 4",
+      "name_ja": "橈側手根屈筋腱 4",
+      "position": [
+        -260.44,
+        33.88,
+        47.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr5_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 5",
+      "name_ja": "橈側手根屈筋腱 5",
+      "position": [
+        -263.07,
+        11.19,
+        50.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr6_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 6",
+      "name_ja": "橈側手根屈筋腱 6",
+      "position": [
+        -264.88,
+        -6.46,
+        53.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr7_R",
+      "bone": "radius_R",
+      "name_en": "Flexor carpi radialis tendon, point 7",
+      "name_ja": "橈側手根屈筋腱 7",
+      "position": [
+        -267.78,
+        -18.14,
+        54.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr8_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Flexor carpi radialis tendon, point 8",
+      "name_ja": "橈側手根屈筋腱 8",
+      "position": [
+        -268.95,
+        -29.41,
+        52.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 0.9
+      }
+    },
+    {
       "id": "fdp1_R",
       "bone": "lunate_R",
       "name_en": "Flexor digitorum profundus tendon, index, point 1",
@@ -34611,6 +34811,206 @@
         72.22
       ],
       "method": "auto"
+    },
+    {
+      "id": "wrist_wear_trapezium_L",
+      "bone": "trapezium_L",
+      "name_en": "Worn joint surface of the trapezium",
+      "name_ja": "大菱形骨の傷んだ関節面",
+      "position": [
+        277.13,
+        -17.84,
+        48.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_wear_metacarpal1_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Worn joint surface of the first metacarpal",
+      "name_ja": "第1中手骨の傷んだ関節面",
+      "position": [
+        276.75,
+        -17.95,
+        48.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "trapezium_center_L",
+      "bone": "trapezium_L",
+      "name_en": "Centre of the trapezium",
+      "name_ja": "大菱形骨の中心",
+      "position": [
+        273.19,
+        -15.51,
+        47.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc_tunnel_entry_L",
+      "bone": "metacarpal1_L",
+      "name_en": "First metacarpal tunnel, joint side",
+      "name_ja": "第1中手骨の骨孔 (関節側)",
+      "position": [
+        276.75,
+        -17.95,
+        48.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc_tunnel_exit_L",
+      "bone": "metacarpal1_L",
+      "name_en": "First metacarpal tunnel, dorsoradial side",
+      "name_ja": "第1中手骨の骨孔 (背橈側)",
+      "position": [
+        287.09,
+        -23.22,
+        48.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc_wrap_L",
+      "bone": "metacarpal1_L",
+      "name_en": "Tendon strip around the base of the first metacarpal",
+      "name_ja": "第1中手骨の基部を回る腱",
+      "position": [
+        284.95,
+        -15.88,
+        48.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "fcr1_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 1",
+      "name_ja": "橈側手根屈筋腱 1",
+      "position": [
+        251.24,
+        106.61,
+        29.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr2_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 2",
+      "name_ja": "橈側手根屈筋腱 2",
+      "position": [
+        255.09,
+        82.65,
+        35.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr3_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 3",
+      "name_ja": "橈側手根屈筋腱 3",
+      "position": [
+        257.91,
+        58.71,
+        43.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr4_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 4",
+      "name_ja": "橈側手根屈筋腱 4",
+      "position": [
+        260.84,
+        34.25,
+        47.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr5_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 5",
+      "name_ja": "橈側手根屈筋腱 5",
+      "position": [
+        263.48,
+        11.56,
+        50.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr6_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 6",
+      "name_ja": "橈側手根屈筋腱 6",
+      "position": [
+        265.31,
+        -6.09,
+        53.61
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr7_L",
+      "bone": "radius_L",
+      "name_en": "Flexor carpi radialis tendon, point 7",
+      "name_ja": "橈側手根屈筋腱 7",
+      "position": [
+        268.15,
+        -17.87,
+        54.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.7
+      }
+    },
+    {
+      "id": "fcr8_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Flexor carpi radialis tendon, point 8",
+      "name_ja": "橈側手根屈筋腱 8",
+      "position": [
+        269.03,
+        -29.34,
+        52.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.0,
+        "h": 0.9
+      }
     },
     {
       "id": "fdp1_L",
