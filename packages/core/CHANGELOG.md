@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tibiotalocalcaneal-arthrodesis`, with the `hindfootNail` and `hindfootLock` implants.
 - `triple-arthrodesis`, with the `tripleScrew` implant for the talonavicular and calcaneocuboid joints.
 - `tibial-tubercle-transfer`, with `tubercleTransfer` and the `transferScrew` implant. The patellar tendon accepts `moved` for a sideways-shifted patella or tubercle.
 - `maisonneuve-fracture` and `syndesmotic-fixation`, with `maisonneuveFracture` and the `syndesmoticScrew` implant.

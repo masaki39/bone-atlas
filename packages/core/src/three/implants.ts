@@ -811,6 +811,8 @@ export class Implants {
       case "medialTibialTray":
       case "distalFemoralReplacement":
       case "tibialKeel":
+      case "hindfootNail":
+      case "hindfootLock":
       case "tibialNail":
       case "tibialLock":
         if (object.userData.axis) out.copy(object.userData.axis as THREE.Vector3);
@@ -1133,6 +1135,10 @@ export class Implants {
         return this.addHeadlessScrew(ctx, `navicular_${spec.side}`, `navicular_screw${spec.index}`, spec.side, 3.5);
       case "kneeOcdScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `knee_ocd_screw${spec.index}`, spec.side, 3);
+      case "hindfootNail":
+        return this.addLongNail(ctx, `tibia_${spec.side}`, ["entry", "top"].map((x) => `hindfoot_nail_${x}_${spec.side}`), `hindfoot-nail-${spec.side}`, 5.5, 5);
+      case "hindfootLock":
+        return this.addLagScrew(ctx, `hindfoot_nail_${spec.at}_entry_${spec.side}`, `hindfoot_nail_${spec.at}_tip_${spec.side}`, 5, `hindfoot-lock-${spec.at}-${spec.side}`);
       case "tripleScrew": {
         const name = spec.at === "calcaneocuboid" ? "calcaneocuboid_screw" : `talonavicular_screw${spec.at.slice(-1)}`;
         return this.addLagScrew(ctx, `${name}_entry_${spec.side}`, `${name}_tip_${spec.side}`, 4.5, `${name}-${spec.side}`);

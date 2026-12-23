@@ -111,6 +111,10 @@ const arthritis: SceneSpec = {
   implants: (["plafond", "dome"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })),
 };
 const FUSION_SCREWS: ImplantSpec[] = (["posterior", "medial", "lateral"] as const).map((at) => ({ kind: "ankleFusionScrew", side: "L", at }));
+/** 脛骨・距骨・踵骨の固定術 (左)。足首と距骨下関節の両方が傷んだ状態から。外側から見るので腓骨は隠す */
+const HINDFOOT_FOCUS = ["hindfoot_nail_top_L", "calcaneal_tuberosity_L", "calcaneal_ant_process_L", "hindfoot_nail_entry_L"];
+const HINDFOOT_LOCKS: ImplantSpec[] = (["calcaneal", "talar", "tibial1", "tibial2"] as const).map((at) => ({ kind: "hindfootLock", side: "L", at }));
+const HINDFOOT_WORN: ImplantSpec[] = (["plafond", "dome", "subtalarCalcaneus", "subtalarTalus"] as const).map((at) => ({ kind: "wornJoint", side: "L", at }));
 const TAR_PARTS: ImplantSpec[] = (["tibia", "talus", "insert"] as const).map((part) => ({ kind: "ankleProsthesis", side: "L", part }));
 
 /** 扁平足 (右)。土踏まずの側から見る */
@@ -1221,6 +1225,41 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "How far the talus rises after the cartilage is removed (3 mm)", "The number, diameter (6.5 mm) and direction of the screws. Techniques vary, and plates are also used", "Hindfoot valgus and rotation are drawn as in the original bones. Bone graft is not drawn"],
     },
+  },
+  {
+    id: "tibiotalocalcaneal-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "脛骨・距骨・踵骨の固定術 (左、髄内釘)",
+    name_en: "Tibiotalocalcaneal arthrodesis with a retrograde nail (left)",
+    summary: "足首と距骨下関節の両方が傷んだとき (赤)、踵の底から髄内釘を通し、踵骨・距骨・脛骨を 1 本の柱としてつなぐ。左足を外側のやや前から見て、腓骨を隠した図。固定後は 3 つの骨を半透明にして、釘を見せる。",
+    points: [
+      "足関節と距骨下関節の両方の強い関節症、変形、人工足関節がうまくいかなかったあとなどに行う、最後の手段に近い手術",
+      "足首は底背屈 0°、かかとは約 5° の外反にし、外旋は反対の足に合わせる",
+      "骨がついた割合は、報告をまとめた検討で 89%。一方で合併症は多い。喫煙する人では骨がつきにくい",
+      "距骨下関節は足首より骨がつきにくい。6 か月で 27%、1 年で 73% まで増えたという報告がある (足首は 1 年で全例)",
+      "踵の底の入口の痛み、内側足底神経の損傷、釘の上端での脛骨の疲労骨折に注意する",
+    ],
+    groups: GROUPS,
+    focus: HINDFOOT_FOCUS,
+    hidden: SUBTALAR_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...arthritis, implants: HINDFOOT_WORN },
+    after: { soft: none, heading: 26, ghost: ["tibia_L", "talus_L", "calcaneus_L"], fractures: ankleArthritis("L", { narrowing: 2 }), implants: [{ kind: "hindfootNail", side: "L" }, ...HINDFOOT_LOCKS] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["2 つの関節の軟骨を取り、足首とかかとの向きを合わせる", "踵の底から、踵骨・距骨・脛骨の順に釘を通す", "踵骨・距骨・脛骨に横止めスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "足首の内反 (9°) と、傷んだ関節面の位置・広さ", "釘の通る軸・長さ (約 19 cm)・太さ (10 mm) と、横止めの位置・太さ (5 mm)。まっすぐな釘の例で、外反に曲がった釘もある", "軟骨を取って足が上がる量 (2 mm)。かかとの外反と外旋は、もとの骨の向きのまま", "腓骨を切って移植骨に使うことも多いが、描いていない"],
+    en: { name: "Tibiotalocalcaneal arthrodesis with a retrograde nail (left)", summary: "When both the ankle and the subtalar joint are destroyed (red), a nail is passed up from the sole of the heel to join the calcaneus, talus and tibia as one column. The left foot is seen from the lateral side, slightly from the front, with the fibula hidden. After fusion the three bones are translucent to show the nail.", points: [
+        "Close to a last resort: for severe arthritis of both the ankle and subtalar joints, deformity, or a failed ankle replacement",
+        "The ankle is set in neutral dorsiflexion with about 5° of heel valgus, and rotation is matched to the other foot",
+        "Pooled reports give union in 89%, but complications are frequent. Smokers are less likely to unite",
+        "The subtalar joint unites less readily than the ankle. In one series it rose from 27% at 6 months to 73% at 1 year, when every ankle had united",
+        "Watch for pain at the entry point in the heel, injury to the medial plantar nerve, and stress fracture of the tibia at the top of the nail",
+      ], steps: ["Remove the cartilage of both joints and align the ankle and heel", "Pass the nail from the sole of the heel through the calcaneus and talus into the tibia", "Add locking screws in the calcaneus, talus and tibia"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The varus of the ankle (9°) and the site and extent of the worn surfaces", "The axis, length (about 19 cm) and diameter (10 mm) of the nail and the position and diameter (5 mm) of the locking screws. This is a straight nail; nails with a valgus curve also exist", "The amount the foot moves up when the cartilage is removed (2 mm). Heel valgus and rotation are those of the original bones", "The fibula is often cut and used as bone graft, which is not drawn"] },
   },
   {
     id: "total-ankle-arthroplasty",
