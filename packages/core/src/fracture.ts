@@ -69,6 +69,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const left = normalize(sub([1, 0, 0], scale(ant, ant[0])));
     return { origin: head, left: scale(left, side === "R" ? -1 : 1), up: cross(ant, left), ant };
   }
+  // 第2趾の座標系: 原点は第2中足骨の骨頭の中心、a は基節骨の長軸の遠位、u は背側
+  if (name === "toe2Axis" && atlas.landmarks.has(`toe2_axis_${side}`)) {
+    const [head, tip] = [`metatarsal2_head_${side}`, `toe2_axis_${side}`].map((x) => atlas.landmark(x).position);
+    const ant = normalize(sub(tip, head));
+    const left = normalize(sub([1, 0, 0], scale(ant, ant[0])));
+    return { origin: head, left: scale(left, side === "R" ? -1 : 1), up: cross(ant, left), ant };
+  }
   // 第5中足骨の長軸に沿った座標系: a は基部から骨頭へ、原点は基部の端
   if (name === "ray5" && atlas.landmarks.has(`metatarsal5_base_${side}`)) {
     const [base, head] = ["base", "head"].map((x) => atlas.landmark(`metatarsal5_${x}_${side}`).position);
@@ -1228,6 +1235,36 @@ export function halluxRigidus(side: Side, m: { spur?: number; dorsiflexion?: num
       fragments: [...(trimmed ? [{ ...toe, planes: PHALANX_SPUR, removed: true }] : []), { planes: [], ...toe }],
     },
   ];
+}
+
+/** 第2趾の PIP 関節と DIP 関節の中心、固定術で切る範囲 (座標系 toe2Axis。pipeline/hammertoe.py の CUTS と同じ) */
+const TOE2_PIP: Local = [2, 0.6, 32];
+const TOE2_DIP: Local = [2.4, 0, 47.5];
+const TOE2_CUTS = [31, 37] as const;
+
+/**
+ * 第2趾のハンマー趾。mtp: 付け根が反る角度、pip: PIP 関節が曲がる角度、dip: DIP 関節が反る角度 (度)。
+ * cut: PIP 関節の両側を切り取った状態、fused: 切った面どうしを合わせた状態 (角度は 0 にする)。
+ */
+export function hammertoe(side: Side, m: { mtp?: number; pip?: number; dip?: number; cut?: boolean; fused?: boolean } = {}): FractureSpec {
+  const { mtp = 0, pip = 0, dip = 0, cut = false, fused = false } = m;
+  const root: Turn = { rotate: [-mtp, 0, 0] };
+  const back: Turn = { shift: [0, 0, fused ? TOE2_CUTS[0] - TOE2_CUTS[1] : 0] };
+  const middle: Turn[] = [{ pivot: TOE2_PIP, rotate: [pip, 0, 0] }, root, back];
+  const [proximal, mid, distal] = [composeTurns([root]), composeTurns(middle), composeTurns([{ pivot: TOE2_DIP, rotate: [-dip, 0, 0] }, ...middle])];
+  const beyond = (a: number): CutPlane => ({ n: [0, 0, 1], k: a });
+  return {
+    bone: `toe2_${side}`,
+    frame: `toe2Axis_${side}`,
+    osteotomy: true,
+    fragments: [
+      { planes: [beyond(TOE2_DIP[2] + 3)], whole: true, ...distal },
+      ...(cut || fused
+        ? [{ planes: [beyond(TOE2_CUTS[1])], ...mid }, { planes: [beyond(TOE2_CUTS[0])], ...proximal, removed: true }]
+        : [{ planes: [beyond(TOE2_PIP[2] + 3)], whole: true, ...mid }]),
+      { planes: [], ...proximal },
+    ],
+  };
 }
 
 // ------------------------------------------------------------ 舟状骨

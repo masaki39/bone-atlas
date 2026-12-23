@@ -705,6 +705,7 @@ export class Implants {
       case "rootSuture":
       case "discoidSutures":
       case "elbowProsthesis":
+      case "hammertoeWire":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -871,6 +872,8 @@ export class Implants {
         return this.addRootRepair(ctx, spec.side, spec.kind === "rootSuture");
       case "elbowProsthesis":
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
+      case "hammertoeWire":
+        return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
       case "discoidSutures":
         return this.addDiscoidSutures(ctx, spec.side);
       case "calcificNeedle":

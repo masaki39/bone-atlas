@@ -1,4 +1,4 @@
-import { adultFlatfoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -31,6 +31,13 @@ const RIGID = { spur: 1, dorsiflexion: 8 };
 const rigidus: SceneSpec = { ...MTP, fractures: halluxRigidus("R", RIGID) };
 const MTP_LAG: ImplantSpec = { kind: "mtp1LagScrew", side: "R" };
 const MTP_PLATE: ImplantSpec = { kind: "mtp1Plate", side: "R" };
+
+/** ハンマー趾 (左の第2趾)。足の外側から見る。手前に重なる第3〜5趾の列は隠す */
+const LESSER: SceneSpec = { soft: none, heading: 23, ghost: ["toe1_L", "metatarsal1_L"] };
+const LESSER_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_L", "toe2_axis_L"];
+const LESSER_HIDDEN = [...OTHER_FOOT, ...[3, 4, 5].flatMap((i) => [`metatarsal${i}_L`, `toe${i}_L`])];
+const bentToe = { mtp: 28, pip: 65, dip: 12 };
+const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
 
 /** 中足部を上から見る */
 const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
@@ -1536,6 +1543,92 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The angle of fusion (6° up and 5° inwards from the original direction) and how far the bones close after the cartilage is removed (2.5 mm)", "The shape and length of the plate and the number, diameter and direction of the screws. No specific product is shown", "Shaping of the bones into a ball and cup is not drawn"],
+    },
+  },
+  {
+    id: "hammertoe",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "ハンマー趾 (左第2趾)",
+    name_en: "Hammertoe (left second toe)",
+    summary: "第2趾が、付け根 (MTP 関節) で反り、まん中の PIP 関節で曲がったままになる。左足を外側から見た図 (左が前) で、第3〜5趾は隠している。",
+    points: [
+      "いちばん多いのは第2趾。女性に多く、3 人に 1 人にあるとする報告もある",
+      "曲がった PIP 関節の背中が靴に当たって痛む",
+      "先の DIP 関節は、ハンマー趾では伸びるか反る。DIP 関節も曲がるものは鉤爪趾 (claw toe) と呼ぶ",
+      "外反母趾、幅の狭い靴やかかとの高い靴、長い中足骨、関節リウマチ、神経や筋の病気などが関わる",
+      "手でまっすぐに戻せる柔らかいものと、戻せない硬いものに分け、治療を選ぶ",
+    ],
+    groups: GROUPS,
+    focus: LESSER_FOCUS,
+    hidden: LESSER_HIDDEN,
+    view: "left",
+    measures: [],
+    before: LESSER,
+    after: hammer,
+    beforeLabel: "正常",
+    afterLabel: "ハンマー趾",
+    assumptions: ["曲がる角度 (MTP 関節の反り 28°、PIP 関節 65°、DIP 関節の反り 12°)", "腱・皮膚・たこは描いていない"],
+    en: {
+      name: "Hammertoe (left second toe)",
+      summary: "The second toe is bent up at its base (MTP joint) and stays bent down at the middle PIP joint. The left foot is seen from the outer side (front on the left); the third to fifth toes are hidden.",
+      points: [
+        "The second toe is affected most often. It is more common in women, and one report puts it at one person in three",
+        "The top of the bent PIP joint rubs against the shoe and hurts",
+        "The last joint (DIP) is straight or bent up in a hammertoe. If it is bent down as well, the deformity is called a claw toe",
+        "Bunions, narrow or high-heeled shoes, a long metatarsal, rheumatoid arthritis, and nerve or muscle disease play a part",
+        "Treatment depends on whether the toe is flexible (can be straightened by hand) or rigid",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Hammertoe",
+      assumptions: ["The angles (MTP joint 28° up, PIP joint 65° down, DIP joint 12° up)", "The tendons, skin and corns are not drawn"],
+    },
+  },
+  {
+    id: "hammertoe-pip-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "ハンマー趾の PIP 関節固定術 (左第2趾)",
+    name_en: "PIP joint arthrodesis for hammertoe (left second toe)",
+    summary: "曲がったまま硬くなった PIP 関節の両側を切り取り、趾をまっすぐにして骨どうしを合わせ、趾の先から鋼線を通して留める。左足を外側から見た図。鋼線が見えるように趾を透かしている。",
+    points: [
+      "手でまっすぐに戻せない硬い変形に対する、標準的な手術",
+      "付け根が反ったままのときは、伸筋腱を延ばしたり、MTP 関節の関節包をゆるめたりする",
+      "鋼線は 5〜6 週で抜く。3 週で抜くと、6 週より曲がって付くことが多いという報告がある",
+      "鋼線で骨が付く割合は 7〜93% と報告の幅が広い (平均 61%)。付かなくても痛まないことが多い",
+      "鋼線の刺入部の感染、鋼線のずれや折れに注意する。骨の中に埋める固定具もあり、満足度や再手術の割合はほぼ同じ",
+    ],
+    groups: GROUPS,
+    focus: LESSER_FOCUS,
+    hidden: LESSER_HIDDEN,
+    view: "left",
+    measures: [],
+    before: hammer,
+    after: { ...LESSER, ghost: [...LESSER.ghost!, "toe2_L"], showResected: false, fractures: [hammertoe("L", { fused: true })], implants: [{ kind: "hammertoeWire", side: "L" }] },
+    steps: (before, after) => [
+      { ...before, showResected: false, fractures: [hammertoe("L", { ...bentToe, cut: true })] },
+      { ...after, ghost: LESSER.ghost, implants: [] },
+    ],
+    stepLabels: ["PIP 関節の両側の骨を切り取る", "趾をまっすぐにして、切った面を合わせる", "趾の先から鋼線を通して留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "切り取る骨の長さ (合わせて約 6 mm)、鋼線の太さ (1.6 mm) と位置", "鋼線を基節骨で止めている。付け根が不安定なときは、中足骨まで通すこともある", "腱と関節包の処置は描いていない"],
+    en: {
+      name: "PIP joint arthrodesis for hammertoe (left second toe)",
+      summary: "Both sides of the stiff, bent PIP joint are removed, the toe is straightened so the bone ends meet, and a wire passed from the tip of the toe holds them. The left foot is seen from the outer side, with the toe transparent to show the wire.",
+      points: [
+        "The standard operation for a rigid deformity that cannot be straightened by hand",
+        "If the base stays bent up, the extensor tendon is lengthened or the capsule of the MTP joint is released",
+        "The wire is removed at 5–6 weeks. In one report, removal at 3 weeks led to malalignment more often than at 6 weeks",
+        "Reported union with wires ranges widely, from 7% to 93% (mean 61%). A toe that does not unite is often painless",
+        "Watch for pin-site infection and for migration or breakage of the wire. Devices buried in the bone give similar satisfaction and revision rates",
+      ],
+      steps: ["Remove the bone on both sides of the PIP joint", "Straighten the toe and bring the cut surfaces together", "Pass a wire from the tip of the toe"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The length of bone removed (about 6 mm in all) and the width (1.6 mm) and position of the wire", "The wire stops in the proximal phalanx. It may be passed into the metatarsal if the base is unstable", "Treatment of the tendons and capsule is not drawn"],
     },
   },
   {

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hammertoe` and `hammertoe-pip-arthrodesis`: the second toe bends at its joints, then the PIP joint is resected, straightened and pinned (`hammertoe()`, `hammertoeWire`).
 - `elbow-rheumatoid-arthritis` and `total-elbow-arthroplasty`: worn elbow surfaces, then a linked prosthesis (`totalElbowCuts`, `elbowProsthesis`).
 - `discoid-meniscus` and `discoid-meniscus-saucerization`: a disc-shaped lateral meniscus, trimmed to an 8 mm rim and sutured at the front (`menisci` with `swollen`, `discoidSutures`).
 - `meniscus-root-tear` and `meniscus-root-repair`: the medial meniscus loses its posterior root and extrudes, then sutures through a tibial tunnel (`menisci` with `retracted` / `moved`, `rootTunnel`, `rootSuture`).

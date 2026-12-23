@@ -9817,6 +9817,45 @@
       }
     },
     {
+      "id": "toe2_axis_R",
+      "bone": "toe2_R",
+      "name_en": "Second toe, axis of the proximal phalanx",
+      "name_ja": "第2趾の基節骨の長軸の向き",
+      "position": [
+        -123.68,
+        -873.53,
+        117.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hammertoe_wire_R",
+      "bone": "metatarsal2_R",
+      "name_en": "PIP fusion wire of the second toe, end outside the toe",
+      "name_ja": "第2趾の PIP 関節固定の鋼線の外の端",
+      "position": [
+        -137.82,
+        -878.64,
+        145.97
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.65
+      }
+    },
+    {
+      "id": "hammertoe_wire_tip_R",
+      "bone": "metatarsal2_R",
+      "name_en": "PIP fusion wire of the second toe, tip",
+      "name_ja": "第2趾の PIP 関節固定の鋼線の先端",
+      "position": [
+        -119.54,
+        -868.16,
+        110.34
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_metaphyseal_screw1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral metaphyseal screw 1, entry",
@@ -36317,6 +36356,45 @@
       "meta": {
         "clearance": 2.71
       }
+    },
+    {
+      "id": "toe2_axis_L",
+      "bone": "toe2_L",
+      "name_en": "Second toe, axis of the proximal phalanx",
+      "name_ja": "第2趾の基節骨の長軸の向き",
+      "position": [
+        122.19,
+        -873.23,
+        118.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hammertoe_wire_L",
+      "bone": "metatarsal2_L",
+      "name_en": "PIP fusion wire of the second toe, end outside the toe",
+      "name_ja": "第2趾の PIP 関節固定の鋼線の外の端",
+      "position": [
+        141.34,
+        -880.91,
+        156.84
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.54
+      }
+    },
+    {
+      "id": "hammertoe_wire_tip_L",
+      "bone": "metatarsal2_L",
+      "name_en": "PIP fusion wire of the second toe, tip",
+      "name_ja": "第2趾の PIP 関節固定の鋼線の先端",
+      "position": [
+        121.72,
+        -868.66,
+        109.1
+      ],
+      "method": "auto"
     },
     {
       "id": "femoral_metaphyseal_screw1_L",
