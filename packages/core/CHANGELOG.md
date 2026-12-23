@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `coracoid-fracture` and `coracoid-fixation`, with `coracoidFracture`, `coracoidScrew` and `acWire`.
 - `femoral-shaft-nonunion` and `femoral-nonunion-plating`, with `femoralNonunion`, `femoralShaftCallus` and `femoralAugmentationPlate`.
 - `femoral-anteversion` and `femoral-derotation-osteotomy`, with `FractureSpec.twist` (twist of a bone about its long axis), `femoralTorsion` and the measurement `FAV-L` / `FAV-R` (femoral anteversion).
 - `hamstring-avulsion` and `hamstring-repair`: the three hamstrings with the sciatic nerve (`hamstrings`, optionally `torn`) and the repair (`hamstringAnchors`).

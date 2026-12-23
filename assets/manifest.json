@@ -30383,6 +30383,60 @@
       "method": "auto"
     },
     {
+      "id": "coracoid_screw_R",
+      "bone": "scapula_R",
+      "name_en": "Coracoid base screw, entry",
+      "name_ja": "烏口突起の基部のスクリューの刺入点",
+      "position": [
+        -118.94,
+        523.68,
+        1.89
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.6
+      }
+    },
+    {
+      "id": "coracoid_screw_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Coracoid base screw, tip",
+      "name_ja": "烏口突起の基部のスクリューの先端",
+      "position": [
+        -132.01,
+        495.99,
+        -21.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ac_wire_R",
+      "bone": "scapula_R",
+      "name_en": "Acromioclavicular wire, entry",
+      "name_ja": "肩鎖関節の鋼線の刺入点",
+      "position": [
+        -170.1,
+        530.34,
+        -23.38
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.2
+      }
+    },
+    {
+      "id": "ac_wire_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Acromioclavicular wire, tip",
+      "name_ja": "肩鎖関節の鋼線の先端",
+      "position": [
+        -121.31,
+        540.08,
+        -6.94
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_head_center_L",
       "bone": "femur_L",
       "name_en": "Femoral head center",
@@ -59486,6 +59540,60 @@
         118.84,
         506.57,
         -7.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "coracoid_screw_L",
+      "bone": "scapula_L",
+      "name_en": "Coracoid base screw, entry",
+      "name_ja": "烏口突起の基部のスクリューの刺入点",
+      "position": [
+        118.76,
+        523.79,
+        1.79
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.6
+      }
+    },
+    {
+      "id": "coracoid_screw_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Coracoid base screw, tip",
+      "name_ja": "烏口突起の基部のスクリューの先端",
+      "position": [
+        131.88,
+        495.95,
+        -21.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "ac_wire_L",
+      "bone": "scapula_L",
+      "name_en": "Acromioclavicular wire, entry",
+      "name_ja": "肩鎖関節の鋼線の刺入点",
+      "position": [
+        170.0,
+        530.56,
+        -20.8
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.3
+      }
+    },
+    {
+      "id": "ac_wire_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Acromioclavicular wire, tip",
+      "name_ja": "肩鎖関節の鋼線の先端",
+      "position": [
+        119.77,
+        539.97,
+        -10.72
       ],
       "method": "auto"
     },

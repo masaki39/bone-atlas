@@ -1,4 +1,4 @@
-import { posteriorShoulderDislocation, acromioclavicularDislocation, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -41,6 +41,7 @@ const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { r
 
 /** Rockwood V 型: 烏口鎖骨間が反対側より 100〜300% 広い */
 const acDislocated: SceneSpec = { fractures: acromioclavicularDislocation("L", { drop: 13, medial: 2, elevation: 1 }), soft: none, overlays: ["coracoclavicularL"] };
+const coracoidBroken: SceneSpec = { fractures: coracoidFracture("L", { drop: 12, medial: 2 }), soft: none, overlays: ["coracoclavicularL"] };
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 肩鎖関節症 (左)。関節を前から大きく写す */
@@ -844,6 +845,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Front rim missing",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The size of the defect (about a quarter of the front-to-back width of the glenoid), the length of coracoid cut (24 mm), the position of the graft and how much of its underside is flattened are chosen for illustration", "The position and direction of the 4 mm screws (10° medial to the joint surface) are fitted to this model", "The tendons and ligaments of the coracoid, the subscapularis and the capsule are not drawn"],
+    },
+  },
+  {
+    id: "coracoid-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "烏口突起骨折 (左、基部の骨折と肩鎖関節脱臼)",
+    name_en: "Coracoid fracture (left, base fracture with acromioclavicular dislocation)",
+    summary: "烏口突起が根もとで折れ、肩鎖関節も外れた状態。烏口突起は靱帯で鎖骨につながったまま残り、肩甲骨と腕が下がる。",
+    points: [
+      "烏口鎖骨靱帯より根もと側の骨折が Ogawa I 型、先側が II 型。総説 (197 例) では I 型が 77%、II 型が 19% だった",
+      "I 型の 69% は、肩を鎖骨から吊るす骨と靱帯の輪 (上肩懸垂複合体) が 2 か所以上で壊れていた。肩鎖関節脱臼、鎖骨骨折、肩峰の骨折などと重なる",
+      "靱帯が切れない肩鎖関節脱臼なので、烏口突起と鎖骨の距離は変わらない。肩鎖関節が外れているのに距離が正常なら、この骨折を疑う",
+      "II 型は、付着する筋 (上腕二頭筋短頭・烏口腕筋) に引かれて起こり、肩関節の前方脱臼に伴うことが多い",
+      "正面の X 線像では肋骨や鎖骨と重なって見落としやすく、軸写や CT で確かめる",
+    ],
+    groups: GROUPS,
+    focus: AC_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: m("CCD-L"),
+    before: { soft: none, overlays: ["coracoclavicularL"] },
+    after: coracoidBroken,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と向き", "肩甲骨と腕が下がる量 (12 mm)・内側へ寄る量 (2 mm)。靱帯と付着する筋は描いていない"],
+    en: {
+      name: "Coracoid fracture (left, base fracture with acromioclavicular dislocation)",
+      summary: "The coracoid has broken at its base and the acromioclavicular joint is dislocated. The coracoid stays attached to the clavicle by its ligaments while the scapula and arm drop.",
+      points: [
+        "Fractures behind the coracoclavicular ligaments are Ogawa type I and those in front are type II. In a review of 197 patients, 77% were type I and 19% type II",
+        "In 69% of type I fractures, the ring of bone and ligaments that suspends the shoulder from the clavicle (superior shoulder suspensory complex) was broken in two or more places, for example with an acromioclavicular dislocation or a fracture of the clavicle or acromion",
+        "The ligaments are intact, so the distance from coracoid to clavicle does not change. A dislocated joint with a normal distance suggests this fracture",
+        "Type II fractures are pulled off by the attached muscles (short head of biceps and coracobrachialis) and often accompany anterior shoulder dislocation",
+        "On a frontal radiograph the ribs and clavicle overlap it and it is easily missed. An axillary view or CT confirms it",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fractured",
+      assumptions: ["The position and direction of the fracture line", "How far the scapula and arm drop (12 mm) and move medially (2 mm). The ligaments and attached muscles are not drawn"],
+    },
+  },
+  {
+    id: "coracoid-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "烏口突起骨折の固定 (左、スクリューと肩鎖関節の仮止め)",
+    name_en: "Fixation of a coracoid fracture (left, screw and acromioclavicular wire)",
+    summary: "肩鎖関節を戻して鋼線で仮止めし、烏口突起の上から根もとを貫いて肩甲骨の頸部へスクリューを入れる。",
+    points: [
+      "肩鎖関節脱臼などが重なった I 型では手術が勧められる。総説では 76% が手術を受けていた",
+      "I 型でもほかの損傷がないもの、II 型は、三角巾などの手術をしない治療が勧められる",
+      "先に肩鎖関節を戻すと、靱帯でつながった烏口突起の位置も合いやすい",
+      "根もとのすぐ内側を肩甲上神経と血管が通る。スクリューの向きがずれると傷つける",
+      "肩鎖関節の固定には、鋼線のほかにフックプレートなども使われる。鋼線は折れや移動があるので、治ったら抜く",
+    ],
+    groups: GROUPS,
+    focus: AC_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: m("CCD-L"),
+    before: coracoidBroken,
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    after: { fractures: coracoidFracture("L"), soft: none, overlays: ["coracoclavicularL"], ghost: ["scapula_L", "clavicle_L", "humerus_L"], implants: [{ kind: "acWire", side: "L" }, { kind: "coracoidScrew", side: "L" }] },
+    stepLabels: ["肩鎖関節を戻し、鋼線で仮止めする", "烏口突起の根もとをスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と向き、肩甲骨のずれ", "スクリュー (直径 4 mm) と鋼線 (直径 2 mm) の位置・向き・本数は、このモデルの骨に収まるように決めた値"],
+    en: {
+      name: "Fixation of a coracoid fracture (left, screw and acromioclavicular wire)",
+      summary: "The acromioclavicular joint is reduced and held with a wire, and a screw is passed from the top of the coracoid through its base into the neck of the scapula.",
+      points: [
+        "Surgery is recommended for type I fractures combined with other injuries such as an acromioclavicular dislocation. In the review, 76% of these were operated on",
+        "Isolated type I fractures and type II fractures are usually treated without surgery, for example in a sling",
+        "Reducing the acromioclavicular joint first helps to bring back the coracoid, which is still attached by its ligaments",
+        "The suprascapular nerve and vessels pass just medial to the base and can be injured if the screw is misdirected",
+        "Hook plates and other devices are also used for the joint. Wires can break or migrate, so they are removed after healing",
+      ],
+      steps: ["Reduce the acromioclavicular joint and hold it with a wire", "Fix the base of the coracoid with a screw"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and direction of the fracture line and the displacement of the scapula", "The position, direction and number of the screw (4 mm) and wire (2 mm) were chosen to stay inside the bones of this model"],
     },
   },
   {
