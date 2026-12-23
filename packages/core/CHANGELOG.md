@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `essex-lopresti-injury` and `essex-lopresti-repair`, with `essexLopresti`, the tissue `interosseousMembrane` (`torn`) and the implant `drujPins`.
 - `patellar-sleeve-fracture` and `patellar-sleeve-repair`, with `patellarSleeveFracture`. The patellar tendon now follows the lower pole when it is a separate fragment.
 - `congenital-scoliosis-hemivertebra` and `hemivertebra-resection`, with the morph kind `hemivertebra` (`side`, `closed`). `posedLookup` takes `morphs` as its fifth argument, so vertebral deformities count in the measures.
 - `cervical-teardrop-fracture` and `cervical-teardrop-corpectomy`, with `cervicalTeardrop`; `limbAxes` also returns the frame of a vertebra (C1–L5), so `fractures` can split one.
