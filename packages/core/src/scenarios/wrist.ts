@@ -1,4 +1,4 @@
-import { bennettFracture, distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, scaphoidNonunion, distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -21,6 +21,10 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+
+/** 舟状骨偽関節 (左) */
+const nonunion = (m: Parameters<typeof scaphoidNonunion>[1]): SceneSpec => ({ soft: none, showResected: false, ghost: TRAPEZIUM, fractures: scaphoidNonunion("L", m) });
+const NONUNION_COLLAPSED = nonunion({ collapse: 1 });
 
 /** キーンベック病 (左)。掌側から見る */
 const KIENBOCK_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "lunate_axis_prox_L", "lunate_axis_dist_L"];
@@ -475,6 +479,85 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The position, length and diameter of the screw are chosen to fit this model"],
+    },
+  },
+  {
+    id: "scaphoid-nonunion",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "舟状骨偽関節 (左、humpback 変形)",
+    name_en: "Scaphoid nonunion (left, with humpback deformity)",
+    summary: "舟状骨の骨折がつかないまま残った状態。掌側の骨が吸収されて短くなり、遠位の骨片が掌側へ倒れる。近位の骨片は月状骨といっしょに背側を向き、手根骨の並びが崩れる。",
+    points: [
+      "舟状骨骨折の 10〜15% は骨がつかないとされる。近位の骨折、ずれ、固定の不足、近位の骨片の血流の低下が関わる",
+      "横から見ると舟状骨が背中を丸めた形になるので、humpback (猫背) 変形と呼ぶ",
+      "月状骨が背側を向いた並びは DISI と呼ぶ。橈骨と月状骨の角度が 15° 以上 (正常は 10° 以下) を目安とする報告がある",
+      "放っておくと関節が決まった順に傷み、SNAC wrist に進む。症状が軽くても、傷みは年月とともに進む",
+    ],
+    groups: GROUPS,
+    focus: SCAPHOID_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: TRAPEZIUM },
+    after: NONUNION_COLLAPSED,
+    beforeLabel: "正常",
+    afterLabel: "偽関節",
+    assumptions: ["骨の吸収の形と大きさ (掌側へ開く 24° のくさび)", "遠位の骨片が倒れる角度と、月状骨が背側を向く角度 (14°)", "ほかの手根骨の動き、骨の中の嚢胞と硬化は描いていない"],
+    en: {
+      name: "Scaphoid nonunion (left, with humpback deformity)",
+      summary: "A scaphoid fracture that never healed. Bone on the palm side is resorbed and shortened, and the distal fragment flexes toward the palm. The proximal fragment tilts backward with the lunate, and the carpal bones fall out of line.",
+      points: [
+        "About 10–15% of scaphoid fractures are said not to heal. A proximal fracture, displacement, inadequate immobilization and poor blood supply to the proximal fragment play a part",
+        "Seen from the side the scaphoid looks hunched, hence the name humpback deformity",
+        "The backward tilt of the lunate is called DISI. One report defines it as a radiolunate angle of 15° or more (normal 10° or less)",
+        "Left alone, the joints wear in a set order and it becomes a SNAC wrist. Wear advances over the years even when symptoms are mild",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Nonunion",
+      assumptions: ["The shape and size of the bone loss (a 24° wedge open toward the palm)", "How far the distal fragment flexes and the lunate tilts backward (14°)", "Movement of the other carpal bones, and cysts and sclerosis within the bone, are not drawn"],
+    },
+  },
+  {
+    id: "scaphoid-nonunion-grafting",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "舟状骨偽関節の骨移植とスクリュー固定 (左)",
+    name_en: "Bone grafting and screw fixation of a scaphoid nonunion (left)",
+    summary: "掌側から入り、傷んだ骨を取り除いて倒れた骨片を起こす。掌側にできるくさび形のすき間に、腸骨などから採った骨をはめ、スクリューで留める。橙色が移植した骨。",
+    points: [
+      "くさび形の骨は、舟状骨の長さと角度を戻すつっかえ棒になる。戻すと、月状骨の傾きも直る",
+      "骨の採り方には、腸骨や橈骨遠位から採る方法と、血管を付けたまま移す方法がある",
+      "近位の骨片の血流が悪いときや、前の手術でつかなかったときに、血管付きの骨が選ばれる",
+      "血管を付けない移植の骨癒合率は、60〜95% と報告に幅がある",
+      "手術のあとも 6〜12 週ほど固定する。関節の傷みが進んだ手首では、舟状骨を取り除く手術などを考える",
+    ],
+    groups: GROUPS,
+    focus: SCAPHOID_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: NONUNION_COLLAPSED,
+    after: { ...nonunion({ wedge: "graft" }), implants: [{ kind: "scaphoidScrew", side: "L" }], ghost: ["scaphoid_L", ...TRAPEZIUM] },
+    steps: () => [nonunion({}), nonunion({ wedge: "graft" })],
+    stepLabels: ["傷んだ骨を取り除き、倒れた骨片と月状骨の傾きを戻す", "掌側のすき間に、くさび形の骨をはめる", "長軸に沿ってスクリューを入れて留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "くさびの形と大きさ、骨片と月状骨の傾き", "スクリューの位置・長さ・太さは、このモデルの骨に合わせて決めた値", "月状骨を仮に留める鋼線と、骨を採る所は描いていない"],
+    en: {
+      name: "Bone grafting and screw fixation of a scaphoid nonunion (left)",
+      summary: "Through the palm side, damaged bone is removed and the flexed fragment is lifted. A wedge of bone taken from the iliac crest or elsewhere fills the gap on the palm side and is held with a screw. Orange marks the grafted bone.",
+      points: [
+        "The wedge props the scaphoid back to its length and angle, which also corrects the tilt of the lunate",
+        "The bone can come from the iliac crest or distal radius, or be moved with its own blood vessels",
+        "A graft with its own blood supply is chosen when the proximal fragment is poorly perfused or an earlier operation failed",
+        "Reported union rates for grafts without a blood supply range from 60 to 95%",
+        "The wrist is immobilized for about 6–12 weeks afterward. In a wrist with advanced wear, other operations such as removing the scaphoid are considered",
+      ],
+      steps: ["Remove the damaged bone and correct the flexed fragment and the lunate", "Fit a wedge of bone into the gap on the palm side", "Fix it with a screw along the long axis"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape and size of the wedge, and the tilt of the fragments and the lunate", "The position, length and diameter of the screw are chosen to fit this model", "Temporary wires holding the lunate and the donor site are not drawn"],
     },
   },
   {
