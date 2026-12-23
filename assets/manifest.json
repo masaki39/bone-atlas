@@ -8582,6 +8582,30 @@
       "method": "auto"
     },
     {
+      "id": "calcaneonavicular_a_R",
+      "bone": "calcaneus_R",
+      "name_en": "Calcaneonavicular gap, calcaneal side",
+      "name_ja": "踵舟状骨間の踵骨側",
+      "position": [
+        -84.14,
+        -838.3,
+        13.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneonavicular_b_R",
+      "bone": "navicular_R",
+      "name_en": "Calcaneonavicular gap, navicular side",
+      "name_ja": "踵舟状骨間の舟状骨側",
+      "position": [
+        -83.41,
+        -836.25,
+        18.14
+      ],
+      "method": "auto"
+    },
+    {
       "id": "mtp1_plate1_R",
       "bone": "metatarsal1_R",
       "name_en": "First MTP fusion plate, point 1",
@@ -33579,6 +33603,30 @@
         144.23,
         -875.09,
         69.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneonavicular_a_L",
+      "bone": "calcaneus_L",
+      "name_en": "Calcaneonavicular gap, calcaneal side",
+      "name_ja": "踵舟状骨間の踵骨側",
+      "position": [
+        83.09,
+        -838.69,
+        13.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "calcaneonavicular_b_L",
+      "bone": "navicular_L",
+      "name_en": "Calcaneonavicular gap, navicular side",
+      "name_ja": "踵舟状骨間の舟状骨側",
+      "position": [
+        82.61,
+        -836.96,
+        18.31
       ],
       "method": "auto"
     },

@@ -35,6 +35,7 @@ import uka  # noqa: E402
 import peroneal  # noqa: E402
 import plantar_fascia  # noqa: E402
 import morton  # noqa: E402
+import tarsal_coalition  # noqa: E402
 import first_compartment  # noqa: E402
 import hallux_rigidus  # noqa: E402
 import dupuytren  # noqa: E402
@@ -336,6 +337,7 @@ def main() -> None:
         peroneal.add_peroneal(lm, meshes, s)
         plantar_fascia.add_plantar_fascia(lm, meshes, s)
         morton.add_morton(lm, meshes, s)
+        tarsal_coalition.add_tarsal_coalition(lm, meshes, s)
         hallux_rigidus.add_hallux_rigidus(lm, meshes[f"metatarsal1_{s}"], meshes[f"toe1_{s}"], s)
         femoral_physis.add_femoral_physis(lm, meshes[f"femur_{s}"], s)
         tibial_tubercle.add_tibial_tubercle(lm, meshes[f"tibia_{s}"], s)

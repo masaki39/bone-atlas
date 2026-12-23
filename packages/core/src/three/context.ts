@@ -69,6 +69,9 @@ export const MATERIALS = {
   tornMeniscus: () => new THREE.MeshStandardMaterial({ color: 0xe0716f, roughness: 0.5, side: THREE.DoubleSide }),
   tendon: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.6 }),
   ligament: () => new THREE.MeshStandardMaterial({ color: 0xd8705c, roughness: 0.65 }),
+  /** 骨どうしをつなぐ癒合の橋 */
+  coalition: () => new THREE.MeshStandardMaterial({ color: 0xe8a55c, roughness: 0.7 }),
+  fat: () => new THREE.MeshStandardMaterial({ color: 0xf5d76e, roughness: 0.5 }),
   /** 頂点の色で塗る膜 (足底腱膜) */
   plantar: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide }),
   pulley: () => new THREE.MeshStandardMaterial({ color: 0xe8dcc0, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }),

@@ -1041,6 +1041,17 @@ export function lisfrancInjury(side: Side, m: { lateral?: number; dorsal?: numbe
   ]);
 }
 
+/** 踵舟状骨癒合の切除で落とす、踵骨の前方突起の角と舟状骨の角 (踵の座標系。範囲は推定) */
+const CN_BAR: Record<"calcaneus" | "navicular", CutPlane[]> = {
+  calcaneus: [{ n: [-0.63, 0.41, 0.65], k: 30.2 }, { n: [-0.72, 0, -0.69], k: -23 }],
+  navicular: [{ n: [0.63, -0.41, -0.65], k: -38.2 }, { n: [0.72, 0, 0.69], k: 5 }, { n: [0, -1, 0], k: -4 }],
+};
+
+/** 踵舟状骨癒合の切除: 橋の両端の骨を少し余分に落とし、すき間を広げる。 */
+export function coalitionResection(side: Side): FractureSpec[] {
+  return (["calcaneus", "navicular"] as const).map((b) => ({ bone: `${b}_${side}`, frame: `heel_${side}`, osteotomy: true, fragments: [{ planes: CN_BAR[b], removed: true }, { planes: [] }] }));
+}
+
 // ------------------------------------------------------------ 前足部
 
 /** 第 1 中足骨 (踵の座標系): 基部、近位骨切りの中心と面、母趾の MTP 関節の中心、骨頭の内側の出っ張り */

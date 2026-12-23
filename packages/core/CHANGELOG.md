@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tarsal-coalition` and `tarsal-coalition-resection`: a calcaneonavicular bar and its resection with a fat graft (`tarsalCoalition`, `coalitionResection`).
 - `developmental-hip-dislocation` and `ddh-closed-reduction`: a dislocated hip in developmental dysplasia and the flexed, abducted position that keeps it reduced (`dislocatedHip`).
 - `morton-neuroma` and `morton-neurectomy`: the swollen digital nerve of the third web space and its removal (`mortonNerve`).
 - `plantar-fasciitis` and `plantar-fasciotomy`: the thickened plantar fascia and partial division of its medial part (`plantarFascia`).
