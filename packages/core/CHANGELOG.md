@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pip-fracture-dislocation` and `hemi-hamate-arthroplasty`: a dorsal fracture-dislocation of the PIP joint and its reconstruction with a graft from the hamate (`pipFractureDislocation`, `hemiHamateScrew`).
 - `kienbock-disease` and `radial-shortening-osteotomy`: osteonecrosis of the lunate and joint levelling of the radius (`kienbockWrist`, `forearmPlate` with `for: "shortening"`).
 - `distal-femoral-physeal-fracture` and `distal-femoral-physeal-fixation`: a Salter-Harris II injury of the distal femur (`distalFemoralPhysealFracture`), with the growth plate and two metaphyseal screws that stay clear of it (`metaphysealScrew`).
 - `bipartite-patella` and `bipartite-patella-excision`: an unfused superolateral corner of the patella (`bipartitePatella`); fragments can be drawn as cartilage (`material: "cartilage"`).

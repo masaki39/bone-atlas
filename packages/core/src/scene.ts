@@ -324,6 +324,7 @@ export type ImplantSpec =
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "metaphysealScrew"; side: Side; index: 1 | 2 } // 大腿骨遠位の骨幹端の骨片を、成長軟骨に平行に留めるスクリュー
+  | { kind: "hemiHamateScrew"; side: Side; index: 1 | 2 } // 中節骨にはめた有鈎骨の移植骨を留めるスクリュー
   | { kind: "epiphysealScrew"; side: Side } // 脛骨遠位の骨端を、成長軟骨に平行に留めるスクリュー
   | { kind: "radiusPhysisPin"; side: Side; index: 1 | 2 } // 橈骨遠位骨端線損傷を茎状突起から留める鋼線
   | { kind: "lateralCondylePin"; side: Side; index: 1 | 2 } // 上腕骨外側顆骨折を外側から留める鋼線。1: 斜め上へ、2: 滑車へ

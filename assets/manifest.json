@@ -16002,6 +16002,90 @@
       "method": "auto"
     },
     {
+      "id": "finger2_pip_R",
+      "bone": "finger2_R",
+      "name_en": "PIP joint of the index finger, centre",
+      "name_ja": "示指の PIP 関節: 中節骨の付け根の中心",
+      "position": [
+        -299.45,
+        -124.06,
+        76.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pip_axis_R",
+      "bone": "finger2_R",
+      "name_en": "PIP joint of the index finger, axis",
+      "name_ja": "示指の PIP 関節: 中節骨の長軸の向き",
+      "position": [
+        -294.02,
+        -111.07,
+        62.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pip_radial_R",
+      "bone": "finger2_R",
+      "name_en": "PIP joint of the index finger, radial direction",
+      "name_ja": "示指の PIP 関節: 橈側の向き",
+      "position": [
+        -309.08,
+        -122.23,
+        74.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw1_R",
+      "bone": "finger2_R",
+      "name_en": "Hemi-hamate graft screw 1, entry",
+      "name_ja": "有鈎骨の移植骨のスクリュー 1 の刺入点",
+      "position": [
+        -302.01,
+        -124.14,
+        80.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw1_tip_R",
+      "bone": "finger2_R",
+      "name_en": "Hemi-hamate graft screw 1, tip",
+      "name_ja": "有鈎骨の移植骨のスクリュー 1 の先端",
+      "position": [
+        -302.01,
+        -128.45,
+        76.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw2_R",
+      "bone": "finger2_R",
+      "name_en": "Hemi-hamate graft screw 2, entry",
+      "name_ja": "有鈎骨の移植骨のスクリュー 2 の刺入点",
+      "position": [
+        -299.53,
+        -127.31,
+        81.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw2_tip_R",
+      "bone": "finger2_R",
+      "name_en": "Hemi-hamate graft screw 2, tip",
+      "name_ja": "有鈎骨の移植骨のスクリュー 2 の先端",
+      "position": [
+        -299.53,
+        -130.46,
+        78.76
+      ],
+      "method": "auto"
+    },
+    {
       "id": "finger2_pp_R",
       "bone": "finger2_R",
       "name_en": "Proximal phalanx of the index finger, fracture level",
@@ -34295,6 +34379,90 @@
         303.16,
         -128.7,
         82.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pip_L",
+      "bone": "finger2_L",
+      "name_en": "PIP joint of the index finger, centre",
+      "name_ja": "示指の PIP 関節: 中節骨の付け根の中心",
+      "position": [
+        299.09,
+        -123.83,
+        76.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pip_axis_L",
+      "bone": "finger2_L",
+      "name_en": "PIP joint of the index finger, axis",
+      "name_ja": "示指の PIP 関節: 中節骨の長軸の向き",
+      "position": [
+        293.7,
+        -111.06,
+        61.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "finger2_pip_radial_L",
+      "bone": "finger2_L",
+      "name_en": "PIP joint of the index finger, radial direction",
+      "name_ja": "示指の PIP 関節: 橈側の向き",
+      "position": [
+        308.72,
+        -122.04,
+        73.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw1_L",
+      "bone": "finger2_L",
+      "name_en": "Hemi-hamate graft screw 1, entry",
+      "name_ja": "有鈎骨の移植骨のスクリュー 1 の刺入点",
+      "position": [
+        301.64,
+        -123.29,
+        80.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw1_tip_L",
+      "bone": "finger2_L",
+      "name_en": "Hemi-hamate graft screw 1, tip",
+      "name_ja": "有鈎骨の移植骨のスクリュー 1 の先端",
+      "position": [
+        301.64,
+        -128.06,
+        76.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw2_L",
+      "bone": "finger2_L",
+      "name_en": "Hemi-hamate graft screw 2, entry",
+      "name_ja": "有鈎骨の移植骨のスクリュー 2 の刺入点",
+      "position": [
+        299.16,
+        -126.31,
+        81.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hemi_hamate_screw2_tip_L",
+      "bone": "finger2_L",
+      "name_en": "Hemi-hamate graft screw 2, tip",
+      "name_ja": "有鈎骨の移植骨のスクリュー 2 の先端",
+      "position": [
+        299.16,
+        -130.2,
+        78.1
       ],
       "method": "auto"
     },

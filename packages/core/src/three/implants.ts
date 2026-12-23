@@ -821,6 +821,8 @@ export class Implants {
         return this.addFourCornerGraft(ctx, spec.side);
       case "metaphysealScrew":
         return this.addLagScrew(ctx, `femoral_metaphyseal_screw${spec.index}_${spec.side}`, `femoral_metaphyseal_screw${spec.index}_tip_${spec.side}`, 6.5, `metaphyseal-screw-${spec.index}-${spec.side}`);
+      case "hemiHamateScrew":
+        return this.addLagScrew(ctx, `hemi_hamate_screw${spec.index}_${spec.side}`, `hemi_hamate_screw${spec.index}_tip_${spec.side}`, 1.3, `hemi-hamate-screw-${spec.index}-${spec.side}`);
       case "epiphysealScrew":
         return this.addLagScrew(ctx, `epiphyseal_screw_${spec.side}`, `epiphyseal_screw_tip_${spec.side}`, 4, `epiphyseal-screw-${spec.side}`);
       case "radiusPhysisPin":
@@ -1052,13 +1054,13 @@ export class Implants {
     g.add(cylinderBetween(at(0), at(len - d * 0.8), d * 0.36, this.materials.ti));
     g.add(cylinderBetween(at(len - d * 0.8), tip, d * 0.36, this.materials.ti, 0.3));
     // ネジ山は先端側だけ (ラグスクリューとして骨折部を引き寄せる)
-    for (let x = len - 9; x < len - 2; x += 1.5) {
+    for (let x = Math.max(len - 9, len * 0.4); x < len - Math.min(2, d); x += Math.min(1.5, d * 0.6)) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(d * 0.4, d * 0.1, 6, 16), this.materials.ti);
       ring.position.copy(at(x));
       ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
       g.add(ring);
     }
-    g.add(cylinderBetween(at(-2), at(0.5), d * 0.75, this.materials.ti));
+    g.add(cylinderBetween(at(-Math.min(2, d * 0.6)), at(0.5), d * 0.75, this.materials.ti));
     this.attach(ctx, ctx.atlas.landmark(eid).bone, ctx.local(eid), g);
   }
 

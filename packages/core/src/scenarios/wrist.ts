@@ -1,4 +1,4 @@
-import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { distalRadiusFracture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -102,6 +102,8 @@ const PHALANX_FOCUS = ["finger2_pp_L", "finger2_dip_L", "phalanx_wire1_L"];
 /** 骨性槌指 (左の示指)。ほかの指を隠し、親指の側から DIP 関節を見る */
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
 const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
+const PIP_FOCUS = ["finger2_pip_L", "hemi_hamate_screw1_L", "hemi_hamate_screw2_tip_L", "finger2_dip_L"];
+const pipDislocated: SceneSpec = { soft: none, fractures: pipFractureDislocation("L") };
 const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
@@ -1433,6 +1435,94 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Fractured",
       afterLabel: "Fixed",
       assumptions: ["The thickness of the wires (1.0 mm), their entry points and depth", "The level of the fracture, the angle and the shift", "The knuckle joint is drawn straight (in reality it is bent for the procedure)", "The tendons are not drawn"],
+    },
+  },
+  {
+    id: "pip-fracture-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "PIP 関節の背側脱臼骨折 (左示指)",
+    name_en: "Dorsal fracture-dislocation of the PIP joint (left index finger)",
+    summary: "指先を強く突いたり反らされたりして、中節骨の付け根の掌側が割れ、中節骨が背側へ外れる。掌側の縁は、骨が背側へ逃げるのを止める受けの役をしている。橈側から見た図 (左が掌側)。",
+    points: [
+      "指でもっとも起こりやすい PIP 関節の外傷。「突き指」として見過ごされ、治療が遅れやすい",
+      "安定性は、割れた関節面の割合で決まる: 30% 以下は安定、30〜50% はどちらともいえない、50% を超えると不安定",
+      "正しい側面の X 線で確かめる。わずかなずれは、背側の関節のすき間が V 字に開くこと (V サイン) でわかる",
+      "骨片が小さく安定していれば、伸ばしすぎない装具をつけて早くから動かす",
+      "ずれを残すと、関節がすべらずに骨折の縁で折れ曲がるように動き、こわばりと関節症につながる",
+    ],
+    groups: GROUPS,
+    focus: PIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: pipDislocated,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨片の大きさ (関節面の掌側の約 60%) と数、骨のずれの量", "掌側板・側副靱帯・腱は描いていない"],
+    en: {
+      name: "Dorsal fracture-dislocation of the PIP joint (left index finger)",
+      summary: "A blow to the fingertip or forced hyperextension breaks the palmar base of the middle phalanx, and the phalanx slips dorsally. The palmar lip normally acts as a buttress against this. Seen from the radial side (palm to the left).",
+      points: [
+        "Volar lip fractures with dorsal dislocation are the most common injury of the PIP joint. They are often dismissed as a jammed finger and treated late",
+        "Stability depends on the share of the joint surface that is broken: up to 30% is stable, 30–50% is tenuous and more than 50% is unstable",
+        "A true lateral radiograph is needed. A V-shaped gap at the dorsal side of the joint (V sign) reveals slight subluxation",
+        "Small, stable fractures are moved early in a splint that blocks full extension",
+        "If subluxation remains, the joint hinges on the fracture edge instead of gliding, which leads to stiffness and arthritis",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "After the injury",
+      assumptions: ["The size of the broken part (the palmar 60% of the joint surface), the number of pieces and the displacement", "The volar plate, collateral ligaments and tendons are not drawn"],
+    },
+  },
+  {
+    id: "hemi-hamate-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "有鈎骨の骨軟骨移植による PIP 関節の再建 (左示指)",
+    name_en: "Hemi-hamate arthroplasty of the PIP joint (left index finger)",
+    summary: "粉々になった中節骨の掌側の付け根を取り除き、有鈎骨の遠位の関節面から採った骨軟骨 (橙) をはめて、掌側の受けを作り直す。",
+    points: [
+      "関節面の掌側の 50% 以上が細かく割れて、骨片をそのまま留められないときに行う。古くなった脱臼骨折にも使える",
+      "中節骨の背側の皮質が保たれていることが条件",
+      "移植骨は、同じ手の第4・第5中手骨と向かい合う面から採る。中央の稜が、中節骨の関節面の形に似ている",
+      "掌側から関節を大きく反らして開き (ショットガン法)、スクリュー 2 本で背側の皮質まで留める",
+      "手術のあとは、伸ばしすぎない装具をつけて、数日のうちに動かし始める",
+      "18 例を平均 5 年追った報告では、可動域は平均 81°、握力は反対側の 92%",
+    ],
+    groups: GROUPS,
+    focus: PIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: pipDislocated,
+    after: { soft: none, ghost: ["finger2_L"], fractures: pipFractureDislocation("L", { amount: 0, stage: "graft" }), implants: [{ kind: "hemiHamateScrew", side: "L", index: 1 }, { kind: "hemiHamateScrew", side: "L", index: 2 }] },
+    steps: () => [
+      { soft: none, fractures: pipFractureDislocation("L", { stage: "bed" }) },
+      { soft: none, fractures: pipFractureDislocation("L", { amount: 0, stage: "graft" }) },
+    ],
+    stepLabels: ["割れた骨片を取り除き、移植骨をはめる段を作る", "有鈎骨から採った移植骨をはめ、関節を戻す", "掌側からスクリュー 2 本で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "移植骨は、もとの中節骨の形で描いた (実際の有鈎骨の形とは少し違う)", "骨を削る範囲と、スクリュー (太さ 1.3 mm) の位置", "関節を反らして開くところと、移植骨を採るところは描いていない"],
+    en: {
+      name: "Hemi-hamate arthroplasty of the PIP joint (left index finger)",
+      summary: "The shattered palmar base of the middle phalanx is removed and replaced with bone and cartilage from the distal joint surface of the hamate (orange), rebuilding the palmar buttress.",
+      points: [
+        "Used when 50% or more of the palmar joint surface is too fragmented to be fixed directly, and also for long-standing fracture-dislocations",
+        "The dorsal cortex of the middle phalanx must be intact",
+        "The graft comes from the surface of the hamate that faces the fourth and fifth metacarpals of the same hand. Its central ridge resembles the joint surface of the middle phalanx",
+        "The joint is opened from the palm by bending it far back (shotgun approach), and two screws hold the graft to the dorsal cortex",
+        "Movement starts within days in a splint that blocks full extension",
+        "In 18 patients followed for a mean of 5 years, motion averaged 81° and grip was 92% of the other hand",
+      ],
+      steps: ["Remove the fragments and prepare a step for the graft", "Set the hamate graft and reduce the joint", "Fix it with two screws from the palmar side"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The graft is drawn in the shape of the original phalanx, which differs slightly from the real hamate", "The amount of bone removed and the position of the screws (1.3 mm)", "Opening the joint and harvesting the graft are not drawn"],
     },
   },
   {
