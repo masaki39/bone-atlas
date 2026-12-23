@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `talar-osteochondral-lesion` and `talar-osteochondral-transplantation`: a loose or displaced fragment of the medial talar dome, and a bone and cartilage plug placed through a medial malleolar osteotomy (`talarDomeLesion`).
 - `slap-lesion` and `slap-repair`: the upper labrum lifted off with the root of the biceps (`labrum` with `superior`), and two anchors with sutures behind it (`slapAnchors`, `slapSutures`).
 - `perthes-disease` and `perthes-varus-osteotomy`: necrosis, fragmentation and flattening of the femoral head (`perthesFemur`, with the new `flatten` of `FractureSpec`), and a femoral varus osteotomy held with a plate (`varusOsteotomyPlate`).
 - `unicompartmental-knee-arthroplasty`: medial knee osteoarthritis and a partial replacement that keeps the anterior cruciate ligament (`partialKnee`), with a tibial tray and bearing shaped from the cut surface of the bone (`medialTibialTray`).

@@ -887,6 +887,53 @@ export function talarNeckFracture(side: Side, m: { plantar?: number; medial?: nu
   }));
 }
 
+/** 距骨滑車の内側の骨軟骨損傷: 中心 (外側・前) と、かけらの半径・底の高さ (滑車の面は 21 mm あまり)。場所と大きさは推定 */
+const DOME_LESION = { l: -25, a: 11, radius: 5.5, bottom: 16.5 };
+/** 移植する骨軟骨柱の半径と、底の高さ (深さ 11 mm ほど) */
+const DOME_PLUG = { radius: 5.5, bottom: 10.5 };
+/** 滑車の面に直角な円柱 (12 角形で近似) の内側 */
+const domeCylinder = (radius: number, bottom: number): CutPlane[] => [
+  ...Array.from({ length: 12 }, (_, i): CutPlane => {
+    const t = (i * Math.PI) / 6;
+    const n: Local = [-Math.cos(t), 0, -Math.sin(t)];
+    return { n, k: n[0] * DOME_LESION.l + n[2] * DOME_LESION.a - radius };
+  }),
+  { n: [0, 1, 0], k: bottom },
+];
+/** 内果の骨切り: 天蓋の、病巣のすぐ外側から、内側の皮質へ斜めに上がる面。反転の軸は三角靱帯が付く内果の先 */
+const MALLEOLAR_OSTEOTOMY: CutPlane = { n: [-0.8, -0.6, 0], k: 0.5 };
+const DELTOID: Local = [-35.5, 13, 17.5];
+/** 内果を体の前額面の中で開く角度。足は 30° ほど外を向くので、足の座標系では 3 つの軸の回転になる (回旋 → 内外反 → 屈曲の順に直す) */
+function openMalleolus(deg: number): Local {
+  const [t, e] = [(deg * Math.PI) / 180, [-0.5, 0, 0.866]];
+  const [c, s] = [Math.cos(t), Math.sin(t)];
+  const about = (v: Local): Local => {
+    const d = (v[0] * e[0] + v[2] * e[2]) * (1 - c);
+    return [v[0] * c - e[2] * v[1] * s + e[0] * d, v[1] * c + (e[2] * v[0] - e[0] * v[2]) * s, v[2] * c + e[0] * v[1] * s + e[2] * d];
+  };
+  const [x, y, z] = [about([1, 0, 0]), about([0, 1, 0]), about([0, 0, 1])];
+  return [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((r) => (r * 180) / Math.PI) as Local;
+}
+
+/**
+ * 距骨滑車の内側の骨軟骨損傷と、骨軟骨柱の移植。
+ * stage "loose": かけらの境目に隙間ができた状態、"displaced": 外れて関節の前へ動いた状態、"open": 病巣はそのままで内果だけ開く、
+ * "bed": 円柱の孔にした状態、"graft": 骨軟骨柱をはめた状態。
+ * malleolus: 内果を骨切りして開く角度 (度)。0 なら骨切り線だけ。省くと切らない
+ */
+export function talarDomeLesion(side: Side, m: { stage: "loose" | "displaced" | "open" | "bed" | "graft"; malleolus?: number }): FractureSpec[] {
+  const { stage, malleolus } = m;
+  const frame = `heel_${side}`;
+  const rim: FragmentSpec = { planes: domeCylinder(DOME_LESION.radius, DOME_LESION.bottom), removed: true };
+  const flake: FragmentSpec = { planes: domeCylinder(DOME_LESION.radius - 0.7, DOME_LESION.bottom + 1), material: "necrotic", ...(stage === "displaced" && { pivot: [DOME_LESION.l, 19, DOME_LESION.a], rotate: [24, 0, 0], shift: [1, 1.5, 20] }) };
+  const plug: FragmentSpec = { planes: domeCylinder(DOME_PLUG.radius, DOME_PLUG.bottom), ...(stage === "bed" ? { removed: true } : { material: "graft" }) };
+  const lesion = stage === "bed" || stage === "graft" ? [plug] : [flake, rim];
+  return [
+    { bone: `talus_${side}`, frame, fragments: [...lesion, { planes: [] }] },
+    ...(malleolus === undefined ? [] : [{ bone: `tibia_${side}`, frame, osteotomy: true, fragments: [{ planes: [MALLEOLAR_OSTEOTOMY], pivot: DELTOID, rotate: openMalleolus(malleolus), shift: [-malleolus * 0.05, -malleolus * 0.05, -malleolus * 0.03] as Local }, { planes: [] }] }]),
+  ];
+}
+
 // ------------------------------------------------------------ 扁平足
 
 /** 踵骨の内側移動骨切りの面 (後距踵関節のうしろから、前下方へ斜め。位置と傾きは推定)。pipeline/flatfoot.py の CUT と同じ */
