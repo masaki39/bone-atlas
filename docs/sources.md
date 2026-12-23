@@ -742,6 +742,13 @@
 | ダラー法の切る高さと問題点 | 橈骨のくぼみの近位の高さで切る。端の不安定・手根骨の尺側偏位・握力の低下・痛み | 一致 (全文) | [PMC12444793](https://pmc.ncbi.nlm.nih.gov/articles/PMC12444793) |
 | ダラー法とソーヴェ・カパンジー法の比較 | 端の不安定の症状 12.5% と 6.8%。高齢で使い分ける根拠は少ない | 検索の要約で確認 (全文は読めていない) | [PMC10786111](https://pmc.ncbi.nlm.nih.gov/articles/PMC10786111) |
 | 遠位橈尺関節症の症状とはじめの治療 | 動かすときの痛み・握力の低下。装具・薬・注射・リハビリ | 検索の要約で確認 (全文は読めていない) | [PMC9904983](https://pmc.ncbi.nlm.nih.gov/articles/PMC9904983) |
+| 結核性脊椎炎の頻度と部位 | 骨と関節の結核の約 50%。胸腰椎に多い | 一致 (全文) | [PMC11658241](https://pmc.ncbi.nlm.nih.gov/articles/PMC11658241) |
+| 同 椎間板が残りやすい理由 | たんぱく質を溶かす酵素を持たない。初期は化膿性より椎間板が保たれる | 一致 (全文) | [PMC3996349](https://pmc.ncbi.nlm.nih.gov/articles/PMC3996349)・[PMC4461740](https://pmc.ncbi.nlm.nih.gov/articles/PMC4461740) |
+| 同 MRI での化膿性との違い | 境目のはっきりした傍脊椎の信号、薄くなめらかな膿瘍の壁。1 つの所見では決められない | 前半は一致 (全文)、後半は検索の要約で確認 | [PMC10487270](https://pmc.ncbi.nlm.nih.gov/articles/PMC10487270)・[PMC13511338](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511338) |
+| 同 手術の適応 | 保存治療で取れない強い痛み、脊髄・神経の障害、大きな冷膿瘍、続く感染、後弯、不安定性 | 一致 (全文) | [PMC11658241](https://pmc.ncbi.nlm.nih.gov/articles/PMC11658241) |
+| 同 手術の前の抗結核薬 | 緊急の例を除き、多くの研究で 2 週間以上 | 一致 (全文) | [PMC10867033](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867033) |
+| 同 進入路の違い | 後弯の矯正率で明らかに優れた方法はない | 一致 (全文) | [PMC10867033](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867033) |
+| 同 前方の支柱 | 自家骨 (腸骨・肋骨) か骨を詰めたチタンのケージ。沈み込みが問題 | 一致 (全文) | [PMC11658241](https://pmc.ncbi.nlm.nih.gov/articles/PMC11658241) |
 
 ## 作者が確認した推定値
 
