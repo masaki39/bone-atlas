@@ -5579,6 +5579,54 @@
       }
     },
     {
+      "id": "tibial_tubercle_screw1_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial tubercle screw 1, entry",
+      "name_ja": "脛骨結節のスクリュー 1 の刺入点",
+      "position": [
+        -84.6,
+        -461.49,
+        32.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tubercle_screw1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial tubercle screw 1, tip",
+      "name_ja": "脛骨結節のスクリュー 1 の先端",
+      "position": [
+        -80.86,
+        -460.57,
+        -10.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tubercle_screw2_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial tubercle screw 2, entry",
+      "name_ja": "脛骨結節のスクリュー 2 の刺入点",
+      "position": [
+        -84.93,
+        -479.04,
+        34.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tubercle_screw2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Tibial tubercle screw 2, tip",
+      "name_ja": "脛骨結節のスクリュー 2 の先端",
+      "position": [
+        -81.75,
+        -478.25,
+        -2.06
+      ],
+      "method": "auto"
+    },
+    {
       "id": "achilles1_R",
       "bone": "tibia_R",
       "name_en": "Triceps surae and Achilles tendon, point 1",
@@ -23958,6 +24006,54 @@
       "meta": {
         "clearance": 7.16
       }
+    },
+    {
+      "id": "tibial_tubercle_screw1_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial tubercle screw 1, entry",
+      "name_ja": "脛骨結節のスクリュー 1 の刺入点",
+      "position": [
+        81.98,
+        -459.15,
+        32.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tubercle_screw1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial tubercle screw 1, tip",
+      "name_ja": "脛骨結節のスクリュー 1 の先端",
+      "position": [
+        81.09,
+        -457.94,
+        -12.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tubercle_screw2_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial tubercle screw 2, entry",
+      "name_ja": "脛骨結節のスクリュー 2 の刺入点",
+      "position": [
+        82.15,
+        -476.71,
+        34.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "tibial_tubercle_screw2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Tibial tubercle screw 2, tip",
+      "name_ja": "脛骨結節のスクリュー 2 の先端",
+      "position": [
+        81.42,
+        -475.72,
+        -2.46
+      ],
+      "method": "auto"
     },
     {
       "id": "achilles1_L",

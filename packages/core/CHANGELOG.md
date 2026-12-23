@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tibial-tubercle-avulsion` and `tibial-tubercle-fixation`: an Ogden type III fracture of adolescence (`tibialTubercleFracture`), with the growth plate running down behind the tubercle (`growthPlate` at `"tubercle"`) and two screws (`tubercleScrew`). An intact patellar tendon now follows the patella and the tubercle fragment.
 - `pip-fracture-dislocation` and `hemi-hamate-arthroplasty`: a dorsal fracture-dislocation of the PIP joint and its reconstruction with a graft from the hamate (`pipFractureDislocation`, `hemiHamateScrew`).
 - `kienbock-disease` and `radial-shortening-osteotomy`: osteonecrosis of the lunate and joint levelling of the radius (`kienbockWrist`, `forearmPlate` with `for: "shortening"`).
 - `distal-femoral-physeal-fracture` and `distal-femoral-physeal-fixation`: a Salter-Harris II injury of the distal femur (`distalFemoralPhysealFracture`), with the growth plate and two metaphyseal screws that stay clear of it (`metaphysealScrew`).

@@ -1,4 +1,4 @@
-import { anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -34,6 +34,9 @@ const PHYSIS: SceneSpec = { soft: none, ghost: ["patella_L"], implants: [{ kind:
 const physisBroken: SceneSpec = { ...PHYSIS, fractures: distalFemoralPhysealFracture("L", { valgus: 9, lateral: 7 }) };
 const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平らな板とした (実際は波打つ)", "Drawn with adult bones. The growth plate is shown flat; in reality it undulates"];
 
+const TUBERCLE_FOCUS = ["tibial_tubercle_screw1_L", "tibial_tubercle_screw2_tip_L", "patellar_tendon6_L", "quadriceps5_L", "lateral_epicondyle_L"];
+const TUBERCLE_CHILD: SceneSpec = { soft: none, jointLigaments: [{ kind: "patellarTendon", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] };
+const tubercleBroken: SceneSpec = { ...TUBERCLE_CHILD, fractures: tibialTubercleFracture("L") };
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
@@ -572,6 +575,91 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (6.5 mm) of the screws and the shape of the metaphyseal fragment"],
+    },
+  },
+  {
+    id: "tibial-tubercle-avulsion",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "小児の脛骨結節の裂離骨折 (左、Ogden III 型)",
+    name_en: "Tibial tubercle avulsion fracture in an adolescent (left, Ogden type III)",
+    summary: "ジャンプの踏み切りや着地で大腿四頭筋が強く縮み、膝蓋腱 (赤) が脛骨結節を引き剥がす。III 型では、骨折が成長軟骨 (青) から骨端を抜けて膝関節に達する。",
+    points: [
+      "14〜15 歳前後の男子に多い (90% 以上が男性)。成長軟骨の損傷の 1% 未満とまれ",
+      "脛骨近位の成長軟骨は、結節へ向かって順に閉じていく。閉じかけの時期の結節は、引っぱる力に弱い",
+      "Ogden 分類: I 型は結節の先だけ、II 型は成長軟骨を通るが関節には達しない、III 型は関節面に達する、IV 型は成長軟骨に沿ってうしろへ抜ける、V 型は III 型と IV 型が合わさる",
+      "膝を自力で伸ばせず、膝蓋骨が高く見える",
+      "コンパートメント症候群は 0.5〜2% 程度と多くないが、前脛骨反回動脈の枝が切れて起こりうる。はじめの数日は痛みと腫れに注意する",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: TUBERCLE_FOCUS,
+    view: "left",
+    measures: [],
+    before: TUBERCLE_CHILD,
+    after: tubercleBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: [CHILD_BONES[0], "成長軟骨の高さ・厚さ (2 mm) と、結節のうしろへ続く形", "骨片の大きさと動きの量"],
+    en: {
+      name: "Tibial tubercle avulsion fracture in an adolescent (left, Ogden type III)",
+      summary: "A forceful quadriceps contraction at take-off or landing pulls the tibial tubercle off through the patellar tendon (red). In type III the fracture runs from the growth plate (blue) through the epiphysis into the knee joint.",
+      points: [
+        "Typical in boys around 14–15 years old (over 90% are male). Rare: less than 1% of growth plate injuries",
+        "The proximal tibial growth plate closes progressively towards the tubercle. While it is closing, the tubercle is vulnerable to traction",
+        "Ogden types: I involves only the tip of the tubercle, II passes through the growth plate but not into the joint, III enters the joint, IV runs backwards along the growth plate, and V combines III and IV",
+        "The knee cannot be actively extended and the patella sits high",
+        "Compartment syndrome is uncommon (about 0.5–2%) but can follow tearing of branches of the anterior tibial recurrent artery. Watch pain and swelling over the first days",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: [CHILD_BONES[1], "The level, thickness (2 mm) and tongue-like extension of the growth plate behind the tubercle", "The size and movement of the fragment"],
+    },
+  },
+  {
+    id: "tibial-tubercle-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "小児の脛骨結節の裂離骨折の固定術 (左)",
+    name_en: "Fixation of a tibial tubercle avulsion fracture (left)",
+    summary: "膝を伸ばして骨片を戻し、前から後ろへスクリュー 2 本で留める。1 本は骨端、もう 1 本は骨幹端に入れる。",
+    points: [
+      "ずれのある骨折 (おもに II 型以上) は手術で戻して固定する。ずれのない I 型はギプスで治すことが多い",
+      "III 型では関節面の段差をなくし、半月板などの損傷がないかも確かめる",
+      "骨片のあいだにはさまった骨膜を取り除いてから戻す",
+      "うしろには膝窩動脈があるので、スクリューの先がうしろへ突き出ないようにする",
+      "もっとも多い合併症は、スクリューの頭が皮膚の下で当たる痛み (全体の約 13%)。抜くことがある",
+      "成長がかなり残っている子どもでは、前だけ成長が止まって膝が反る変形 (反張膝) に注意して追う",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: TUBERCLE_FOCUS,
+    view: "left",
+    measures: [],
+    before: tubercleBroken,
+    after: { ...TUBERCLE_CHILD, ghost: ["tibia_L", "fibula_L"], fractures: tibialTubercleFracture("L", 0), implants: [...TUBERCLE_CHILD.implants!, { kind: "tubercleScrew", side: "L", index: 1 }, { kind: "tubercleScrew", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...after, ghost: undefined, implants: TUBERCLE_CHILD.implants }],
+    stepLabels: ["膝を伸ばし、骨片を押し下げて関節面を合わせる", "前から後ろへ、関節面に平行にスクリュー 2 本を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "スクリューの位置・向き・太さ (4.5 mm)。膝蓋腱の線維を分けて入れる位置に描いた"],
+    en: {
+      name: "Fixation of a tibial tubercle avulsion fracture (left)",
+      summary: "With the knee extended the fragment is reduced and held with two screws from front to back, one in the epiphysis and one in the metaphysis.",
+      points: [
+        "Displaced fractures (mostly type II and above) are reduced and fixed. Undisplaced type I fractures are usually treated in a cast",
+        "In type III the joint surface is made level, and the menisci are checked for associated tears",
+        "Periosteum caught between the fragments is removed before reduction",
+        "The popliteal artery lies behind the tibia, so the screw tips must not project posteriorly",
+        "The most common complication is irritation from the screw heads under the skin (about 13% overall), which may require removal",
+        "In children with much growth left, follow for recurvatum caused by early closure of the front of the growth plate",
+      ],
+      steps: ["Extend the knee, push the fragment down and match the joint surface", "Place two screws from front to back, parallel to the joint surface"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (4.5 mm) of the screws, drawn as if placed between the fibres of the patellar tendon"],
     },
   },
   {
