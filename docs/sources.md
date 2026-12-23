@@ -518,6 +518,9 @@
 | 踵骨の疲労骨折のはじめの X 線 | 写らないことが多い | 一致 (全文)。検索結果の要約では 87% で写るとする総説もあり、割合は書いていない | [PMC12121967](https://pmc.ncbi.nlm.nih.gov/articles/PMC12121967)、[PMC10904895](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904895) |
 | ボタン穴変形を装具・ギプスで伸ばす期間 | 6〜12 週 | 一致 (全文) | [PMC4904247](https://pmc.ncbi.nlm.nih.gov/articles/PMC4904247) |
 | スワンネック変形の起こる場所と手術 | DIP・PIP・MP・手首のどこからも起こる。浅指屈筋腱による腱固定 | 一致 (全文) | [PMC3086569](https://pmc.ncbi.nlm.nih.gov/articles/PMC3086569)、[PMC5287134](https://pmc.ncbi.nlm.nih.gov/articles/PMC5287134)、[PMC4153347](https://pmc.ncbi.nlm.nih.gov/articles/PMC4153347) |
+| 骨肉腫のよくできる場所と、生検の通り道の切除 | 大腿骨遠位・脛骨近位。通り道も一緒に切除 | 一致 (全文) | [PMC5890448](https://pmc.ncbi.nlm.nih.gov/articles/PMC5890448)、[PMC12659466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12659466) |
+| 転移のない骨肉腫の 5 年生存率 | 約 70% | 一致 (全文) | [PMC12659466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12659466)、[PMC11817002](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817002) |
+| 大腿骨遠位の骨肉腫の腫瘍用人工関節の成績 | 部品が残る割合 5 年 67.7%・10 年 52.4%、足が残る割合 10 年 98.8%、ゆるみ 19.5%、感染 15.9%、切除の長さ平均 16.7 cm | 一致 (全文) | [PMC10319677](https://pmc.ncbi.nlm.nih.gov/articles/PMC10319677) |
 
 ## 作者が確認した推定値
 

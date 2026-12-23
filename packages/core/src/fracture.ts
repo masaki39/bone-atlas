@@ -2385,6 +2385,11 @@ export function periprostheticKneeFracture(side: Side, m: { extension?: number; 
   ];
 }
 
+/** 大腿骨遠位の腫瘍の切除: 骨幹を `DFR_LEVEL` で切って遠位を取り除く状態にし、脛骨の関節面も切る */
+export function distalFemoralResection(side: Side): FractureSpec[] {
+  return [{ bone: `femur_${side}`, osteotomy: true, fragments: [{ planes: [{ n: [0, 1, 0], k: DFR_LEVEL }] }, { planes: [], removed: true }] }, ...kneeTibia(side, { stage: "cut" })];
+}
+
 /** 脛骨の部品の底の面 (大腿骨の機能軸に直角で、後ろへ 3° 下がる) と、受け皿の厚さ */
 const TRAY: CutPlane = { n: [0.04, 0.998, -0.052], k: -4 };
 const TRAY_THICKNESS = 3.5;

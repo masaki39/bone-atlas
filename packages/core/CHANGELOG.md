@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `distal-femoral-osteosarcoma` and `distal-femoral-tumor-resection`: a bone tumour of the distal femur (`femoralTumor`) and its wide resection with an endoprosthesis (`distalFemoralResection()`).
 - `swan-neck-deformity` and `boutonniere-deformity`: the index finger with its extensor mechanism (`extensorHood`: central slip and lateral bands that follow the joints), and `indexFingerPosture()`.
 - `calcaneal-stress-fracture`: a band across the trabeculae at the back of the heel bone (`calcanealStressFracture()`, fragment material `stress`).
 - `rheumatoid-hand` and `mcp-silicone-arthroplasty`: ulnar drift and palmar subluxation of the index to little fingers at the MCP joints (`rheumatoidFingers()`), and one-piece silicone implants (`siliconeMcp`).
