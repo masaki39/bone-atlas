@@ -669,6 +669,9 @@
 | Hoffa 骨折の外側の割合 | 56 例で外側 83% | 一致 (全文) | [PMC10822794](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794) |
 | Hoffa 骨折の偽関節 | 群により 0〜14% | 一致 (全文) | [PMC10822794](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794) |
 | Hoffa 骨折のプレートの追加 | スクリューだけと比べた明らかな利点はまだ示されていない | 検索の要約で確認 | [PMC13769685](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769685) |
+| 頸椎の屈曲型涙滴骨折の高位 | C5 が最大 74%、C4 16%、C6 10% | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533) |
+| 涙滴骨折の神経障害と、保存治療後の後弯 | まとまった報告で半数以上に神経障害。保存治療で遅れて後弯が残る例が多い (最大 100% とする報告) | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533) |
+| 屈曲型の手術の入り方 | 前方が最も多い。伸展型は C2 に多く、多くは保存 | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533)、[PMC2852077](https://pmc.ncbi.nlm.nih.gov/articles/PMC2852077) |
 
 ## 作者が確認した推定値
 
