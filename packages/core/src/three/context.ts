@@ -93,6 +93,8 @@ export const MATERIALS = {
   titanium: () => new THREE.MeshStandardMaterial({ color: 0xa9b4be, metalness: 0.85, roughness: 0.3 }),
   /** 広い平らな面。鏡のように光って白く飛ばないように粗くする */
   plate: () => new THREE.MeshStandardMaterial({ color: 0x929da8, metalness: 0.6, roughness: 0.62 }),
+  /** アルミナセラミックの人工距骨 */
+  ceramic: () => new THREE.MeshStandardMaterial({ color: 0x9fc4dc, roughness: 0.15 }),
   rod: () => new THREE.MeshStandardMaterial({ color: 0xc4ccd4, metalness: 0.9, roughness: 0.25 }),
   peek: () => new THREE.MeshStandardMaterial({ color: 0x35a899, roughness: 0.45 }),
   polyethylene: () => new THREE.MeshStandardMaterial({ color: 0xe9e4d3, roughness: 0.5 }),
