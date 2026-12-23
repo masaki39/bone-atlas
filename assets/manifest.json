@@ -9483,6 +9483,162 @@
       "method": "auto"
     },
     {
+      "id": "varus_plate1_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 1",
+      "name_ja": "内反骨切りのプレートの位置 1",
+      "position": [
+        -140.04,
+        -48.89,
+        -6.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate1_tip_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, screw 1 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 1 の先端",
+      "position": [
+        -93.86,
+        -48.89,
+        -6.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate2_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 2",
+      "name_ja": "内反骨切りのプレートの位置 2",
+      "position": [
+        -135.72,
+        -58.89,
+        -6.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate2_tip_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, screw 2 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 2 の先端",
+      "position": [
+        -95.31,
+        -58.89,
+        -6.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate3_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 3",
+      "name_ja": "内反骨切りのプレートの位置 3",
+      "position": [
+        -133.49,
+        -68.89,
+        -5.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate3_tip_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, screw 3 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 3 の先端",
+      "position": [
+        -97.25,
+        -68.89,
+        -5.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate4_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 4",
+      "name_ja": "内反骨切りのプレートの位置 4",
+      "position": [
+        -130.8,
+        -80.89,
+        -0.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate5_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 5",
+      "name_ja": "内反骨切りのプレートの位置 5",
+      "position": [
+        -128.52,
+        -93.89,
+        2.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate5_tip_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, screw 5 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 5 の先端",
+      "position": [
+        -98.28,
+        -93.89,
+        2.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate6_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 6",
+      "name_ja": "内反骨切りのプレートの位置 6",
+      "position": [
+        -126.45,
+        -104.89,
+        5.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate6_tip_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, screw 6 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 6 の先端",
+      "position": [
+        -97.47,
+        -104.89,
+        5.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate7_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, point 7",
+      "name_ja": "内反骨切りのプレートの位置 7",
+      "position": [
+        -124.79,
+        -115.89,
+        7.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate7_tip_R",
+      "bone": "femur_R",
+      "name_en": "Varus osteotomy plate, screw 7 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 7 の先端",
+      "position": [
+        -96.35,
+        -115.89,
+        7.2
+      ],
+      "method": "auto"
+    },
+    {
       "id": "leg_crest1_R",
       "bone": "tibia_R",
       "name_en": "Anterior border of the tibia, level 1",
@@ -31028,6 +31184,162 @@
         104.62,
         -106.97,
         17.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate1_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 1",
+      "name_ja": "内反骨切りのプレートの位置 1",
+      "position": [
+        139.42,
+        -49.1,
+        -6.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate1_tip_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, screw 1 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 1 の先端",
+      "position": [
+        93.65,
+        -49.1,
+        -6.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate2_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 2",
+      "name_ja": "内反骨切りのプレートの位置 2",
+      "position": [
+        136.02,
+        -59.1,
+        -6.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate2_tip_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, screw 2 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 2 の先端",
+      "position": [
+        94.88,
+        -59.1,
+        -6.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate3_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 3",
+      "name_ja": "内反骨切りのプレートの位置 3",
+      "position": [
+        133.6,
+        -69.1,
+        -5.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate3_tip_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, screw 3 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 3 の先端",
+      "position": [
+        96.93,
+        -69.1,
+        -5.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate4_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 4",
+      "name_ja": "内反骨切りのプレートの位置 4",
+      "position": [
+        131.02,
+        -81.1,
+        -0.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate5_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 5",
+      "name_ja": "内反骨切りのプレートの位置 5",
+      "position": [
+        128.15,
+        -94.1,
+        2.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate5_tip_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, screw 5 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 5 の先端",
+      "position": [
+        98.29,
+        -94.1,
+        2.88
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate6_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 6",
+      "name_ja": "内反骨切りのプレートの位置 6",
+      "position": [
+        126.41,
+        -105.1,
+        5.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate6_tip_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, screw 6 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 6 の先端",
+      "position": [
+        97.16,
+        -105.1,
+        5.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate7_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, point 7",
+      "name_ja": "内反骨切りのプレートの位置 7",
+      "position": [
+        124.95,
+        -116.1,
+        7.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "varus_plate7_tip_L",
+      "bone": "femur_L",
+      "name_en": "Varus osteotomy plate, screw 7 tip",
+      "name_ja": "内反骨切りのプレートのスクリュー 7 の先端",
+      "position": [
+        96.04,
+        -116.1,
+        7.29
       ],
       "method": "auto"
     },

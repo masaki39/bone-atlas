@@ -1,4 +1,4 @@
-import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -49,6 +49,11 @@ const arthritis: SceneSpec = {
 const DYSPLASIA = 20;
 const PAO_FOCUS = ["ASIS_L", "iliac_crest_top_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 const dysplastic: SceneSpec = { fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA })], soft: none, overlays: ["centerEdgeL"] };
+/** ペルテス病: 骨頭が外上方へ寄る量 (mm) と、内反骨切りの角度 (度) */
+const EXTRUSION = 4;
+const VARUS = 15;
+const perthes = (m: Parameters<typeof perthesFemur>[1]): SceneSpec => ({ fractures: [perthesFemur("L", m)], soft: none, showResected: false });
+const PERTHES_OP_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L", "varus_plate7_L"];
 /** カップを入れる間、大腿骨をよける量 (外側, 上, 前) */
 const RETRACTED: [number, number, number] = [16, -14, 6];
 
@@ -804,6 +809,96 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: ["The size of the slip", "The diameter and length of the screw are chosen to fit this model", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
+    },
+  },
+  {
+    id: "perthes-disease",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "ペルテス病 (左)",
+    name_en: "Legg–Calvé–Perthes disease (left)",
+    summary: "骨頭の中心を通る前額断。成長期の子どもで大腿骨頭の骨端 (紫) の血流が途絶え、骨が吸収されて分かれ、つぶれる。数年かけて新しい骨に置き換わるが、平たく幅の広い骨頭が残ることがある。",
+    points: [
+      "発症は 3〜12 歳、多いのは 5〜7 歳。男児が女児の 3〜5 倍で、10〜24% は両側に起こる",
+      "股関節だけでなく膝を痛がることもある。股関節の外転と内旋が制限される",
+      "壊死期・分節期・再骨化期・治癒期と進む。壊死期と分節期は 6 か月ほど、再骨化期は 18 か月から 3 年 (幅が大きい)",
+      "分節期に、骨端の外側の柱の高さで重症度を分ける (Herring 分類)。A は保たれ、B は低下が 50% 未満、C は 50% を超える。外側の柱が残っているほど見通しがよい",
+      "発症が早いほど経過がよく、長期の見通しは全体の 60〜80% で良好。骨頭が球形でなく臼蓋とも合わないまま治ると、50 歳までに重い変形性股関節症になりやすい",
+    ],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: perthes({ stage: "healed", extrusion: EXTRUSION }),
+    steps: () => [perthes({ stage: "necrosis" }), perthes({ stage: "fragmentation", extrusion: EXTRUSION })],
+    stepLabels: ["壊死期: 骨端の血流が途絶える。形はまだ保たれている", "分節期: 骨端が分かれ、外側の柱がつぶれて骨頭が外へ寄る", "治癒期: 骨は置き換わるが、平たく幅の広い骨頭が残る"],
+    beforeLabel: "正常",
+    afterLabel: "治癒後の変形",
+    assumptions: ["骨端のつぶれ方と広がり方、柱の境目、骨頭が外上方へ寄る量 (外側へ 4 mm)", "モデルは成人の骨。成長軟骨の位置と丸みは推定で、線では描いていない", "実際の分節化は不規則で、骨の硬化と吸収が混じる。壊死の範囲も人によって違う", "軟骨は描いていない。子どもの骨頭は厚い軟骨に覆われている"],
+    en: {
+      name: "Legg–Calvé–Perthes disease (left)",
+      summary: "A coronal slice through the centre of the femoral head. In a growing child the epiphysis (purple) loses its blood supply, is resorbed in pieces and collapses. New bone replaces it over several years, but the head may stay flat and wide.",
+      points: [
+        "It begins between 3 and 12 years of age, most often between 5 and 7. Boys are affected three to five times as often as girls, and 10–24% of cases are bilateral",
+        "The child may complain of the knee as well as the hip. Abduction and internal rotation of the hip are limited",
+        "It passes through necrosis, fragmentation, reossification and healing. Necrosis and fragmentation last about 6 months and reossification 18 months to 3 years, with wide variation",
+        "Severity is graded during fragmentation by the height of the lateral pillar of the epiphysis (Herring). It is kept in group A, reduced by less than 50% in B and by more than 50% in C. The more of the pillar remains, the better the outlook",
+        "Younger children do better, and the long-term outlook is good in 60–80% overall. A head that heals out of round and does not match the socket carries a high risk of severe osteoarthritis before the age of 50",
+      ],
+      steps: ["Necrosis: the epiphysis loses its blood supply but keeps its shape", "Fragmentation: the epiphysis breaks up, the lateral pillar collapses and the head moves outward", "Healed: the bone has been replaced, but the head stays flat and wide"],
+      beforeLabel: "Normal",
+      afterLabel: "Healed with deformity",
+      assumptions: ["How the epiphysis flattens and widens, the borders of the pillars and how far the head moves (4 mm outward)", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn", "Real fragmentation is irregular, with dense and resorbed bone side by side, and the extent of necrosis varies", "Cartilage is not drawn. A child's femoral head is covered by thick cartilage"],
+    },
+  },
+  {
+    id: "perthes-varus-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "ペルテス病の大腿骨内反骨切り (左)",
+    name_en: "Femoral varus osteotomy for Perthes disease (left)",
+    summary: "骨頭がまだ軟らかいうちに、小転子の下で大腿骨を切って近位を内反させ、外へはみ出した骨頭を寛骨臼の中へ向け直す (containment)。丸い寛骨臼を型にして、骨頭が丸く治ることをねらう。",
+    points: [
+      "骨頭を寛骨臼で包む治療の代表で、骨盤側を切る Salter 骨切りや 3 か所の骨盤骨切りと並ぶ。重症では組み合わせる",
+      "8 歳を超えて発症した Herring B と B/C では、手術をしたほうが手術をしない場合より結果がよかった (多施設の前向き研究)",
+      "骨頭の外転が保たれていて、寛骨臼に入ることが前提。骨頭の縁が臼蓋の端に当たって入らない (hinge abduction) ときは別の手術を考える",
+      "脚が短くなる。ある報告では最終観察時の差は平均 8.2 mm で、8 歳未満は 4.1 mm、8 歳以上は 12.3 mm だった",
+      "大転子が相対的に高くなって外転筋の効きが落ち、体を揺らす歩き方になることがある",
+    ],
+    groups: GROUPS,
+    focus: PERTHES_OP_FOCUS,
+    view: "anterior",
+    measures: m("NSA-L"),
+    before: { ...perthes({ stage: "fragmentation", extrusion: EXTRUSION }), ghost: ["hip_L"], overlays: OVERLAYS },
+    after: {
+      ...perthes({ stage: "fragmentation", varus: VARUS }),
+      ghost: ["hip_L"],
+      overlays: OVERLAYS,
+      implants: [{ kind: "varusOsteotomyPlate", side: "L" }],
+    },
+    steps: (before, after) => [{ ...before, fractures: [perthesFemur("L", { stage: "fragmentation", extrusion: EXTRUSION, varus: 3 })] }, { ...after, implants: [] }],
+    stepLabels: ["小転子のすぐ下で大腿骨を切る", "近位を 15° 内反させ、骨頭を寛骨臼の中へ向ける", "曲げたプレートとスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの高さと、内側の皮質を支点に外側を開く形、プレートの形とスクリューの本数。内側から楔を抜く方法もある", "内反の角度 15° は、15〜20° に曲げたプレートを使った報告に合わせた値。回旋の矯正は加えていない", "成人の骨なので、頸体角はもともと子どもより小さい (子どもは平均で 130〜150° 台)", "骨端のつぶれ方と、骨頭が外上方へ寄る量 (4 mm)"],
+    en: {
+      name: "Femoral varus osteotomy for Perthes disease (left)",
+      summary: "While the head is still soft, the femur is cut below the lesser trochanter and its upper part is tilted into varus, turning the extruded head back into the acetabulum (containment). The round socket then acts as a mould for the healing head.",
+      points: [
+        "It is one of the main containment operations, alongside the Salter and triple osteotomies on the pelvic side. Severe hips may need both",
+        "In children over 8 with Herring B or B/C hips, surgery gave better results than nonoperative treatment in a prospective multicentre study",
+        "The hip must still abduct so that the head can enter the socket. If the edge of the head catches on the rim instead (hinge abduction), another operation is considered",
+        "The leg becomes shorter. In one series the final difference averaged 8.2 mm: 4.1 mm in children under 8 and 12.3 mm in those aged 8 or older",
+        "The greater trochanter ends up relatively high, which weakens the abductors and may cause a lurching gait",
+      ],
+      steps: ["Cut the femur just below the lesser trochanter", "Tilt the upper part 15° into varus to turn the head into the acetabulum", "Fix it with a bent plate and screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the wedge opening on the outer side around the medial cortex, the shape of the plate and the number of screws. A wedge may instead be removed from the medial side", "The 15° of varus follows a report that used plates bent by 15–20°. No rotational correction is added", "The bone is an adult one, so its neck–shaft angle is smaller to begin with than a child's (about 130–150° on average)", "How the epiphysis flattens and how far the head moves (4 mm outward)"],
     },
   },
 ];
