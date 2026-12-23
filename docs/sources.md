@@ -395,6 +395,15 @@
 | アキレス腱を切る目安 | 背屈が 10° に届かないとき。約 90% で行い、切ったあと 3 週のギプス | 一致 (全文) | [PMC9965124](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965124) |
 | 内反足の装具と再発 | はじめの 3 か月は 23 時間、4〜5 歳まで。再発は続けた例で 6%、やめた例で 80% まで | 一致 (全文) | [PMC9965124](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965124)、[PMC9856779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856779)、[PMC13234441](https://pmc.ncbi.nlm.nih.gov/articles/PMC13234441) |
 | 手で戻る内反足 (姿勢によるもの) | おなかの中の姿勢による、柔らかい足 (positional) | 一致 (全文) | [PMC9856779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856779) |
+| 大腿骨頭骨折の頻度 | 後方脱臼の 5〜15% | 一致 (全文) | [PMC12642180](https://pmc.ncbi.nlm.nih.gov/articles/PMC12642180) |
+| Pipkin 分類 | I: 骨頭窩より下、II: 上、III: 頸部骨折、IV: 寛骨臼骨折 | 一致 (全文) | [PMC8780341](https://pmc.ncbi.nlm.nih.gov/articles/PMC8780341)、[PMC12974760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12974760) |
+| 大腿骨頭骨折を手術しない目安 | 整復後のずれ 1 mm 以内・適合良好・遊離片なし | 一致 (全文) | [PMC12974760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12974760) |
+| 骨頭の骨片を取り除く目安 | 2 cm 未満・粉砕・荷重しない所 | 一致 (全文) | [PMC10234391](https://pmc.ncbi.nlm.nih.gov/articles/PMC10234391)、[PMC13220001](https://pmc.ncbi.nlm.nih.gov/articles/PMC13220001) |
+| 大腿骨頭骨折の手術の合併症 | 異所性骨化 40%、骨頭壊死 9% | 一致 (全文。1 つの施設の報告) | [PMC13220001](https://pmc.ncbi.nlm.nih.gov/articles/PMC13220001) |
+| 外傷性股関節脱臼の向き | 後方が約 95% | 一致 (全文。小児の総説) | [PMC9856617](https://pmc.ncbi.nlm.nih.gov/articles/PMC9856617) |
+| 股関節脱臼の整復までの時間と骨頭壊死 | 6 時間以内 4.8%、それ以降 50% 超 | 一致 (全文。元は Hougaard と Thomsen。それ以降の値は、引用する文献により 52.9% と 58.8%) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479)、[PMC11632479](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632479) |
+| 股関節脱臼の徒手整復の回数 | 2 回まで | 一致 (全文) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479) |
+| Allis 法 | 膝を曲げて牽引し、股関節を 90° まで曲げる。戻ったら牽引したまま伸ばす | 一致 (全文) | [PMC5965207](https://pmc.ncbi.nlm.nih.gov/articles/PMC5965207) |
 
 ## 作者が確認した推定値
 

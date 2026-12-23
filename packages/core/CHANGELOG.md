@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `femoral-head-fracture`, `femoral-head-fixation` and `hip-dislocation-reduction`: a Pipkin II fracture whose fragment stays in the socket, its headless screws (`femoralHeadScrew`) and the Allis manoeuvre (`traumaticHipDislocation`).
 - `clubfoot` and `clubfoot-ponseti`: the four deformities added one at a time, and their correction with a percutaneous Achilles tenotomy (`clubfoot`, `achilles` with `released`). The Achilles tendon now follows a moved heel.
 - `pediatric-femoral-shaft-fracture` and `pediatric-femoral-elastic-nailing`: a transverse shaft fracture and two bowed elastic nails (`pediatricFemoralShaftFracture`, `elasticNail`).
 - `knee-osteochondritis-dissecans` and `knee-osteochondritis-fixation`: a loosening piece of the medial femoral condyle and its fixation with two headless screws (`kneeOsteochondritis`, `kneeOcdScrew`).

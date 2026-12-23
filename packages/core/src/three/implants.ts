@@ -920,6 +920,8 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
         return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
+      case "femoralHeadScrew":
+        return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `femoral_head_screw${spec.index}`, spec.side, 3.5);
       case "kneeOcdScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `knee_ocd_screw${spec.index}`, spec.side, 3);
       case "subtalarFusionScrew":

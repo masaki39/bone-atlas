@@ -1909,6 +1909,36 @@ export function dislocatedHip(side: Side, m: { lateral?: number; up?: number; po
   return { bone: `femur_${side}`, osteotomy: true, fragments: [{ planes: [], pivot: HEAD_CENTER, rotate: [-flexion, 0, abduction], shift: [lateral, up, -posterior] }] };
 }
 
+/** 大腿骨頭が寛骨臼から外れた位置と、股関節の角度。shift は寛骨の座標 (外側・上・前。mm)、角度は度 */
+export type HipPosture = { shift?: Local; flexion?: number; adduction?: number; internal?: number };
+const hipPosture = ({ shift = [0, 0, 0], flexion = 0, adduction = 0, internal = 0 }: HipPosture): Turn => ({ rotate: [-flexion, -internal, -adduction], shift });
+
+/** 外傷性の股関節脱臼 (骨折のないもの)。大腿骨全体が動く。 */
+export function traumaticHipDislocation(side: Side, posture: HipPosture = {}): FractureSpec {
+  return { bone: `femur_${side}`, frame: `hip_${side}`, osteotomy: true, fragments: [{ planes: [], ...hipPosture(posture) }] };
+}
+
+/** 大腿骨頭骨折の割れ目 (推定)。骨頭窩を含む前内下方の骨片。pipeline/pipkin.py の NORMAL と同じ向き */
+const HEAD_SPLIT_N: Local = [-0.5494, -0.5494, 0.6294];
+/** 2 枚目は、骨片を骨頭の中に収める面 (頸部の軸に垂直。骨頭の中心から頸部側へ 9 mm) */
+const HEAD_SPLIT: CutPlane[] = [{ n: HEAD_SPLIT_N, k: 7 }, { n: [-0.752, 0.638, -0.166], k: -9 }];
+
+/**
+ * 大腿骨頭骨折 (Pipkin II 型)。displaced: 骨片がずれる量 (mm)、posture: 残りの大腿骨の位置。
+ * 骨片は骨頭窩を含み、大腿骨頭靱帯につながったまま寛骨臼に残る。
+ */
+export function femoralHeadFracture(side: Side, m: { displaced?: number; posture?: HipPosture } = {}): FractureSpec {
+  const d = m.displaced ?? 0;
+  return {
+    bone: `femur_${side}`,
+    frame: `hip_${side}`,
+    fragments: [
+      { planes: HEAD_SPLIT, rotate: [d * 2.2, 0, d * 1.6], shift: scale(HEAD_SPLIT_N, d * 0.4).map((v, i) => v + [0, -d * 0.6, 0][i]) as Local },
+      { planes: [], ...hipPosture(m.posture ?? {}) },
+    ],
+  };
+}
+
 // ------------------------------------------------------------ 人工膝関節
 
 /*
