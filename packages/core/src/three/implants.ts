@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -680,6 +680,7 @@ export class Implants {
       case "revisionStem":
       case "lesserTuberosityScrews":
       case "drujPins":
+      case "capitellarScrew":
       case "hoffaScrew":
       case "ischialScrew":
       case "hamstringAnchors":
@@ -1225,6 +1226,12 @@ export class Implants {
         return this.addLesserTuberosityScrews(ctx, spec.side);
       case "drujPins":
         return this.addDrujPins(ctx, spec.side);
+      case "capitellarScrew": {
+        const f = limbAxes(ctx.atlas, `humerus_${spec.side}`);
+        const [entry, tip] = CAPITELLAR_SCREWS[spec.index];
+        if (f) this.addHeadlessAlong(ctx, `humerus_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 3, `capitellar-screw${spec.index}-${spec.side}`);
+        return;
+      }
       case "hoffaScrew": {
         const f = limbAxes(ctx.atlas, `tibia_${spec.side}`);
         const [entry, tip] = HOFFA_SCREWS[spec.index];
@@ -5883,7 +5890,9 @@ export class Implants {
   private addHeadlessScrew(ctx: SceneContext, bone: string, prefix: string, side: Side, d: number): void {
     const [eid, tid] = [`${prefix}_entry_${side}`, `${prefix}_tip_${side}`];
     if (!ctx.atlas.landmarks.has(eid)) return;
-    const [entry, tip] = [v3(ctx.local(eid)), v3(ctx.local(tid))];
+    this.addHeadlessAlong(ctx, bone, v3(ctx.local(eid)), v3(ctx.local(tid)), d, `headless-screw-${bone}`);
+  }
+  private addHeadlessAlong(ctx: SceneContext, bone: string, entry: THREE.Vector3, tip: THREE.Vector3, d: number, name: string): void {
     const dir = tip.clone().sub(entry).normalize();
     const len = entry.distanceTo(tip);
     const at = (x: number) => entry.clone().addScaledVector(dir, x);
@@ -5900,9 +5909,9 @@ export class Implants {
     };
     thread(0, len * 0.25, (d / 2) * 1.2);
     thread(len * 0.65, len, d / 2);
-    g.name = `headless-screw-${bone}`;
+    g.name = name;
     g.userData.axis = dir.clone().negate();
-    this.attach(ctx, bone, ctx.local(eid), g);
+    this.attach(ctx, bone, entry.toArray() as Vec3, g);
   }
   /** 四肢の骨のスクリュー。which: ランドマークの名前 (`${which}_entry_L` から `${which}_tip_L` へ) */
   private addLimbScrew(ctx: SceneContext, bone: string, which: string, side: Side, d: number, anchor: string): void {

@@ -1537,6 +1537,31 @@ export function capitellarOcd(side: Side, stage: "loose" | "displaced" | "bed" |
   return { bone: `humerus_${side}`, fragments: [...(stage === "bed" || stage === "graft" ? [plug] : [flake, rim]), { planes: [] }] };
 }
 
+/** 肘の向き。上腕骨の座標系の前は肘の前から約 31° ずれている (両上顆を結ぶ線から)。e: 外側、u: 近位、f: 肘の前 */
+const ELBOW_TURN = 31;
+const elbowPoint = (e: number, u: number, f: number): Local => {
+  const [s, c] = [Math.sin((ELBOW_TURN * Math.PI) / 180), Math.cos((ELBOW_TURN * Math.PI) / 180)];
+  return [c * e + s * f, u, c * f - s * e];
+};
+/** 上腕骨小頭骨折 (Hahn-Steinthal 型) の面: 小頭の前の半分を、滑車との溝から外側だけ前額面で割る (推定) */
+const CAPITELLAR_SHEAR: CutPlane[] = [{ n: elbowPoint(0, 0, 1), k: 21 }, { n: elbowPoint(1, 0, 0), k: 21.5 }];
+/** 小頭骨折の骨片を前から留めるヘッドのないスクリュー (入口, 先)。入口は関節面のすぐ下、先は後ろの皮質の手前。上腕骨の座標系 (推定) */
+export const CAPITELLAR_SCREWS: Record<1 | 2, [Local, Local]> = {
+  1: [elbowPoint(26, -273, 29.5), elbowPoint(26, -269, 12.5)],
+  2: [elbowPoint(31.5, -269.5, 29.5), elbowPoint(31.5, -266, 13)],
+};
+
+/** 上腕骨小頭骨折。前の半分の関節面が割れ、橈骨頭に押されて前・近位へずれ、関節面が上を向く。up・front: ずれ (mm)、turn: 関節面が上を向く角度 (度) */
+export function capitellarFracture(side: Side, m: { up?: number; front?: number; turn?: number } = {}): FractureSpec {
+  const pivot = elbowPoint(28, -272, 25);
+  const turn = composeTurns([
+    { pivot, rotate: [0, -ELBOW_TURN, 0] },
+    { pivot, rotate: [-(m.turn ?? 0), 0, 0] },
+    { pivot, rotate: [0, ELBOW_TURN, 0], shift: elbowPoint(0, m.up ?? 0, m.front ?? 0) },
+  ]);
+  return { bone: `humerus_${side}`, fragments: [{ planes: CAPITELLAR_SHEAR, ...turn }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 扁平足
 
 /** 踵骨の内側移動骨切りの面 (後距踵関節のうしろから、前下方へ斜め。位置と傾きは推定)。pipeline/flatfoot.py の CUT と同じ */
