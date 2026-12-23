@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `bunionette` and `bunionette-osteotomy`, with the `bunionette` fracture helper.
 - `greater-tuberosity-fracture` and `greater-tuberosity-fixation`, with `greaterTuberosityFracture`, `tuberosityAnchors` and `tuberositySutures`. `supraspinatus` with `moved` follows the broken tuberosity.
 - `os-trigonum-syndrome` and `os-trigonum-excision`, with `osTrigonum`.
 - `anterior-ankle-impingement` and `anterior-ankle-debridement`, with `ankleSpur` and `ankleDorsiflexion`.

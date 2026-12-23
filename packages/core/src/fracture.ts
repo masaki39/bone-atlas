@@ -1523,6 +1523,41 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
   ];
 }
 
+/** 第 5 中足骨 (踵の座標系): 基部の中心、頸部の骨切りの中心、小趾の MTP 関節の中心 (推定) */
+const MT5_BASE: Local = [2, -28, 58];
+const MT5_CUT: Local = [0.5, -38.5, 105];
+const MTP5: Local = [1, -42, 123];
+/** 横から見て「く」の字に切る面 (頂点が前)。両方の面より前が遠位の骨片 */
+const MT5_CHEVRON: CutPlane[] = [1, -1].map((s) => ({ n: [0, 0.64 * s, 0.77], k: 0.64 * s * MT5_CUT[1] + 0.77 * MT5_CUT[2] }));
+
+/**
+ * 内反小趾。abduction: 第 5 中足骨が基部を中心に外側へ開く角度、varus: 小趾が内側へ傾く角度 (もとの向きから。度)。
+ * slide を与えると、頸部で切って骨頭を内側へ slide mm ずらす。tilt: そのとき骨頭の向きを戻す角度
+ */
+export function bunionette(side: Side, m: { abduction?: number; varus?: number; slide?: number; tilt?: number } = {}): FractureSpec[] {
+  const { abduction = 0, varus = 0, slide, tilt = 0 } = m;
+  const about = (c: Local, deg: number, p: Local): Local => {
+    const [t, l, a] = [(deg * Math.PI) / 180, p[0] - c[0], p[2] - c[2]];
+    return [c[0] + l * Math.cos(t) + a * Math.sin(t), p[1], c[2] + a * Math.cos(t) - l * Math.sin(t)];
+  };
+  const minus = (p: Local, q: Local) => p.map((v, i) => v - q[i]) as Local;
+  const at = about(MT5_BASE, abduction, MT5_CUT);
+  const t = (abduction * Math.PI) / 180;
+  const cut: Local = [at[0] - (slide ?? 0) * Math.cos(t), at[1], at[2] + (slide ?? 0) * Math.sin(t)];
+  const distal = { pivot: MT5_CUT, rotate: [0, abduction - tilt, 0] as Local, shift: minus(cut, MT5_CUT) };
+  const joint = about(cut, abduction - tilt, minus(MTP5, MT5_CUT).map((v, i) => v + cut[i]) as Local);
+  const frame = `heel_${side}`;
+  return [
+    {
+      bone: `metatarsal5_${side}`,
+      frame,
+      osteotomy: true,
+      fragments: [...(slide === undefined ? [] : MT5_CHEVRON.map((q) => ({ planes: [q], ...distal }))), { planes: [], pivot: MT5_BASE, rotate: [0, abduction, 0] as Local }],
+    },
+    { bone: `toe5_${side}`, frame, osteotomy: true, fragments: [{ planes: [], pivot: MTP5, rotate: [0, -varus, 0], shift: minus(joint, MTP5) }] },
+  ];
+}
+
 /** 強剛母趾 (座標系 "mtp1")。母趾が反る中心と、骨頭の背側 (約 1/4)・基節骨の背側の縁を切る面。pipeline/hallux_rigidus.py と同じ値 */
 const MTP1_CENTER: Local = [0.5, 0, -1];
 const CHEILECTOMY: CutPlane[] = [{ n: [0, 0.982, 0.19], k: 5.5 }, { n: [0, 0, 1], k: -16 }];
