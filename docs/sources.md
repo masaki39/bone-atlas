@@ -496,6 +496,11 @@
 | 同、柱の太さと長さ | 6〜10 mm、15 mm | 一致 (全文) | [PMC2847821](https://pmc.ncbi.nlm.nih.gov/articles/PMC2847821) |
 | 同、取った所の長引く症状 | 5% | 一致 (全文。サッカー選手) | [PMC4297169](https://pmc.ncbi.nlm.nih.gov/articles/PMC4297169)、[PMC11569537](https://pmc.ncbi.nlm.nih.gov/articles/PMC11569537) |
 | 同、荷重の時期 | 2 週以内に部分荷重、4〜6 週で全荷重 | 一致 (全文) | [PMC2847821](https://pmc.ncbi.nlm.nih.gov/articles/PMC2847821) |
+| APC II 型の恥骨結合の離開 | 2.5 cm より大きい (2 cm とする表もある) | 一致 (検索結果の要約) | [PMC4079881](https://pmc.ncbi.nlm.nih.gov/articles/PMC4079881)、[PMC5574843](https://pmc.ncbi.nlm.nih.gov/articles/PMC5574843) |
+| 骨盤の開きと容積 | 3 cm で 1.5 L 増える | 一致 (全文) | [PMC7793992](https://pmc.ncbi.nlm.nih.gov/articles/PMC7793992) |
+| 骨盤骨折の出血の由来と死亡率 | 静脈が最大 80%、死亡率 30〜60% | 一致 (全文。引用) | [PMC7793992](https://pmc.ncbi.nlm.nih.gov/articles/PMC7793992) |
+| 創外固定・帯の容積を減らす効果 | 約 10% | 一致 (全文。引用) | [PMC7793992](https://pmc.ncbi.nlm.nih.gov/articles/PMC7793992) |
+| 骨盤の帯を使う時間の上限 | 48 時間 | 一致 (全文) | [PMC13541790](https://pmc.ncbi.nlm.nih.gov/articles/PMC13541790) |
 
 ## 作者が確認した推定値
 

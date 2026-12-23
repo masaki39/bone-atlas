@@ -1920,6 +1920,12 @@ export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; op
   ];
 }
 
+/** 開くときの蝶番: 仙腸関節の後ろの縁 (後ろの靱帯が残っているため。推定) */
+const SI_HINGE: Local = [-38, 75, -60];
+
+/** 恥骨結合が離れ、半骨盤が本を開くように外へ回る損傷 (APC II 型)。open: 外へ開く角度 (度) */
+export const openBookInjury = (side: Side, open: number): FractureSpec[] => [{ bone: `hip_${side}`, fragments: [{ planes: [], pivot: SI_HINGE, rotate: [0, open, 0] }] }];
+
 /** 仙骨翼の縦の骨折: 仙骨孔より外側 (推定)。寛骨の局所座標で書く */
 const ALAR_SPLIT: CutPlane[] = [{ n: [0.964, -0.265, 0], k: -71.9 }, { n: [0.33, 0.944, 0], k: 3.7 }];
 /** 恥骨の上下の枝の骨折より内側 (推定) */

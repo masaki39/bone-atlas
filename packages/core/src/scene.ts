@@ -401,6 +401,8 @@ export type ImplantSpec =
   | { kind: "tensionBand"; bone: "patella" | "olecranon"; side: Side } // 引き寄せ締結法: 2 本のピンと 8 の字の鋼線
   | { kind: "posteriorWallPlate"; side: Side } // 寛骨臼の後壁を外から押さえるプレートと、坐骨・腸骨へのスクリュー
   | { kind: "posteriorWallLag"; side: Side } // 後壁の骨片を留めるスクリュー (2 本)
+  | { kind: "pelvicFixatorPin"; side: Side } // 骨盤の前方創外固定: 寛骨臼の上のピン
+  | { kind: "pelvicFixatorBars" } // 左右のピンをつなぐ棒と留め具
   | { kind: "symphysealPlate" } // 恥骨結合の上面のプレートとスクリュー
   | { kind: "siImplant"; side: Side } // 仙腸関節を貫く三角柱のインプラント (3 本)
   | { kind: "cement"; bone: string; fill?: number }

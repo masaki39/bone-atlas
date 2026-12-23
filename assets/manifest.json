@@ -57114,6 +57114,45 @@
       "method": "auto"
     },
     {
+      "id": "pelvic_fixator_entry_R",
+      "bone": "hip_R",
+      "name_en": "Supra-acetabular pin, entry, R",
+      "name_ja": "寛骨臼の上のピンの刺入点(右)",
+      "position": [
+        -103.36,
+        32.11,
+        31.61
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.91
+      }
+    },
+    {
+      "id": "pelvic_fixator_tip_R",
+      "bone": "hip_R",
+      "name_en": "Supra-acetabular pin, tip, R",
+      "name_ja": "寛骨臼の上のピンの先端(右)",
+      "position": [
+        -74.47,
+        64.44,
+        -23.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pelvic_fixator_end_R",
+      "bone": "hip_R",
+      "name_en": "Supra-acetabular pin, outer end, R",
+      "name_ja": "寛骨臼の上のピンの外の端(右)",
+      "position": [
+        -146.69,
+        -16.39,
+        114.03
+      ],
+      "method": "auto"
+    },
+    {
       "id": "brim_plate1_R",
       "bone": "hip_R",
       "name_en": "Pelvic brim plate, point 1",
@@ -57624,6 +57663,45 @@
         67.33,
         37.16,
         -15.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pelvic_fixator_entry_L",
+      "bone": "hip_L",
+      "name_en": "Supra-acetabular pin, entry, L",
+      "name_ja": "寛骨臼の上のピンの刺入点(左)",
+      "position": [
+        106.12,
+        35.9,
+        33.7
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 4.93
+      }
+    },
+    {
+      "id": "pelvic_fixator_tip_L",
+      "bone": "hip_L",
+      "name_en": "Supra-acetabular pin, tip, L",
+      "name_ja": "寛骨臼の上のピンの先端(左)",
+      "position": [
+        72.63,
+        60.18,
+        -22.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "pelvic_fixator_end_L",
+      "bone": "hip_L",
+      "name_en": "Supra-acetabular pin, outer end, L",
+      "name_ja": "寛骨臼の上のピンの外の端(左)",
+      "position": [
+        156.36,
+        -0.52,
+        118.41
       ],
       "method": "auto"
     },

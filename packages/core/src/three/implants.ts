@@ -716,6 +716,8 @@ export class Implants {
       case "metacarpalPlate":
       case "elbowSpur":
       case "acSpur":
+      case "pelvicFixatorPin":
+      case "pelvicFixatorBars":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -1061,6 +1063,10 @@ export class Implants {
         return this.addAnkleFixator(ctx, spec.side, spec.kind === "ankleFixatorPins");
       case "pilonPlate":
         return this.addPilonPlate(ctx, spec.side, spec.face);
+      case "pelvicFixatorPin":
+        return this.addPelvicFixatorPin(ctx, spec.side);
+      case "pelvicFixatorBars":
+        return this.addPelvicFixatorBars(ctx);
       case "kneeFixatorPins":
       case "kneeFixatorBars":
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
@@ -2264,6 +2270,36 @@ export class Implants {
     const front = face === "anterolateral";
     this.addContouredPlate(ctx, { bone: `tibia_${side}`, prefix: `pilon_${face}`, side, points: 7, screws: [5, 6, 7], ends: [front ? 4 : 5, 7], radius: 1.75, name: `pilon-${face}-plate`, lift: 0.8 }, (q, p) => ({ half: 5.5 + (front ? 8 : 1.5) * (1 - THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 5, 20)) }));
     if (front) for (const i of [1, 2, 3]) this.addLimbScrew(ctx, `tibia_${side}`, `pilon_raft${i}`, side, 3.5, `pilon_anterolateral5_${side}`);
+  }
+
+  /** 骨盤の前方創外固定のピン (太さ 6 mm) */
+  private addPelvicFixatorPin(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`pelvic_fixator_tip_${side}`)) return;
+    const [a, b] = ["end", "tip"].map((x) => v3(ctx.local(`pelvic_fixator_${x}_${side}`)));
+    const g = new THREE.Group();
+    g.name = `pelvic-fixator-pin-${side}`;
+    g.userData.axis = a.clone().sub(b).normalize();
+    g.add(cylinderBetween(a, b, 3, this.materials.ti));
+    this.attach(ctx, `hip_${side}`, b.toArray(), g);
+  }
+
+  /** 左右のピンの端から前へ出て、お腹の前でつなぐ棒 (形は推定) */
+  private addPelvicFixatorBars(ctx: SceneContext): void {
+    if (!ctx.atlas.landmarks.has("pelvic_fixator_end_L")) return;
+    const g = new THREE.Group();
+    g.name = "pelvic-fixator-bars";
+    const [left, right] = (["L", "R"] as const).map((s) => v3(ctx.local(`pelvic_fixator_end_${s}`)).lerp(v3(ctx.local(`pelvic_fixator_tip_${s}`)), 0.07));
+    const front = left.clone().add(right).multiplyScalar(0.5).add(new THREE.Vector3(0, 34, 58));
+    for (const p of [left, right]) {
+      const d = front.clone().sub(p).normalize();
+      const side = Math.sign(d.x);
+      // 2 本の棒は、前で上下にずらして交わらせる
+      const [a, b] = [p.clone().addScaledVector(d, -16), front.clone().addScaledVector(d, 18)].map((q) => q.add(new THREE.Vector3(0, side * 5.5, 0)));
+      g.add(cylinderBetween(a, b, 5, this.materials.carbon));
+      g.add(cylinderBetween(p.clone().addScaledVector(d, -9), p.clone().addScaledVector(d, 9), 9, this.materials.plate));
+    }
+    g.add(cylinderBetween(front.clone().add(new THREE.Vector3(0, -13, 0)), front.clone().add(new THREE.Vector3(0, 13, 0)), 9, this.materials.plate));
+    this.attach(ctx, "hip_R", ctx.local("pelvic_fixator_tip_R"), g);
   }
 
   /** 膝をまたぐ創外固定。ピンは太さ 5 mm、棒は 11 mm。ピンは両側の骨に 2 本ずつ (棒と留め具の形は推定) */

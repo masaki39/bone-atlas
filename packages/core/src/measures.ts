@@ -532,6 +532,7 @@ const carpal = (side: Side): MeasureDef[] => {
 };
 
 export const MEASURES: MeasureDef[] = [
+  { id: "PSD", abbr: "Symphysis gap", abbr_ja: "恥骨結合の幅", name_ja: "恥骨結合の幅 (左右の上縁の距離)", name_en: "Width of the pubic symphysis (between the superior margins)", unit: "mm", requires: ["symphysis_sup_L", "symphysis_sup_R"], compute: (g) => distance(g("symphysis_sup_L"), g("symphysis_sup_R")) },
   { id: "LLD", abbr: "Leg shortening (left)", abbr_ja: "左の短縮", name_ja: "大腿骨の高さの左右差 (外側上顆。左が短いと正)", name_en: "Side difference in the height of the lateral epicondyles (positive: left shorter)", unit: "mm", requires: ["lateral_epicondyle_L", "lateral_epicondyle_R"], compute: (g) => g("lateral_epicondyle_L")[1] - g("lateral_epicondyle_R")[1] },
   neckShaft("L"),
   neckShaft("R"),

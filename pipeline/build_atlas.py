@@ -75,6 +75,7 @@ import popliteal  # noqa: E402
 import ankle_arthritis  # noqa: E402
 import ankle_ligaments  # noqa: E402
 import patellar_tendon  # noqa: E402
+import pelvic_fixator  # noqa: E402
 import pelvis  # noqa: E402
 import scapula  # noqa: E402
 import spine_detail  # noqa: E402
@@ -428,6 +429,7 @@ def main() -> None:
     pelvis.add_pelvis(lm, meshes)
     for s in ("R", "L"):
         pelvis.add_posterior_wall(lm, meshes[f"hip_{s}"], s)
+        pelvic_fixator.add_pelvic_fixator(lm, meshes[f"hip_{s}"], s)
         both_column.add_both_column(lm, meshes[f"hip_{s}"], s)
     vertebra_landmarks(lm, meshes)
     joints = spine_detail.add_details(lm, meshes)
