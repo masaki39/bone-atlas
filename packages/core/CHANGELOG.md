@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `medial-subtalar-dislocation`, `lateral-subtalar-dislocation` and `subtalar-dislocation-reduction`, with `subtalarDislocation`.
 - `distal-femoral-osteochondroma` and `osteochondroma-excision`, with the `femoralOsteochondroma` tissue.
 - `knee-tray-loosening` and `revision-knee-arthroplasty`, with `looseTibialTray`, `keelMembrane` and `tibialCone`.
 - `congenital-tibial-pseudarthrosis` and `congenital-pseudarthrosis-surgery`, with `FractureSpec.waist` (a thinned part of a shaft), `congenitalTibialPseudarthrosis`, `tibialHamartoma`, `tibialRod` and `tibialCuffGraft`.

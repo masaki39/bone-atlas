@@ -1317,6 +1317,18 @@ export function adultFlatfoot(side: Side, m: { collapse?: number; slide?: number
   });
 }
 
+// ------------------------------------------------------------ 距骨下関節の脱臼
+
+/**
+ * 距骨下関節の脱臼 (距骨下関節と距舟関節が同時に外れる)。距骨は足関節に残り、踵骨・舟状骨から先がいっしょに動く。
+ * medial: 内側への脱臼の程度 (0〜1。負なら外側への脱臼)、traction: 足を下へ引く量 (mm)。1 での向きとずれは推定
+ */
+export function subtalarDislocation(side: Side, m: { medial?: number; traction?: number } = {}): FractureSpec[] {
+  const { medial = 0, traction = 0 } = m;
+  const foot: FragmentSpec = { planes: [], pivot: [0, 0, 8], rotate: [6 * Math.abs(medial), -20 * medial, -20 * medial], shift: [-24 * medial, -4 * Math.abs(medial) - traction, 0] };
+  return FOOT_BONES.filter((b) => b !== "talus").map((b) => ({ bone: `${b}_${side}`, frame: `heel_${side}`, fragments: [foot] }));
+}
+
 // ------------------------------------------------------------ シャルコー足
 
 /** 足根中足関節のまん中と、柱がまっすぐになるように中足骨を起こす角度 (度)。pipeline/charcot.py の PIVOT・RAISE と同じ */
