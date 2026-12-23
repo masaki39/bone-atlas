@@ -35,6 +35,11 @@ const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, ext
 const OA = { varus: 5, narrowing: 3, correction: 2 };
 const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, overlays: OVERLAYS };
 
+/** 人工膝関節の感染 (左) と、2 期的再置換の途中 */
+const replacedKnee = (stage: "implant" | "open" | "spacer"): SceneSpec => ({ fractures: [kneeFemur("L", stage), ...kneeTibia("L", { ...OA, stage })], soft: none, showResected: false });
+const REVISION_FOCUS = [...KNEE, "fixator_femur_pin2_tip_L", "fixator_tibia_pin2_tip_L"];
+const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
+
 /** 内側だけの関節症 (単顆置換の対象)。前十字靱帯は残っている */
 const MEDIAL_OA = { varus: 4, narrowing: 4 };
 const PARTIAL: SceneSpec = { soft: none, overlays: OVERLAYS, showResected: true, jointLigaments: [{ kind: "acl", side: "L" }] };
@@ -529,6 +534,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The position and thickness of the cuts and the thickness of the components are chosen to fit this model", "The joint surfaces of the components keep the shape of the original bone. Real components are smoother and their condyles are more even. Treatment of the patella, the ligaments and bone cement are not drawn"],
+    },
+  },
+  {
+    id: "infected-knee-arthroplasty",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "人工膝関節の感染 (左)",
+    name_en: "Infected knee replacement (left)",
+    summary: "人工関節のまわりに細菌が付き、滑膜が腫れて膿がたまる (赤)。膝蓋骨の上の袋まで広がる。",
+    points: [
+      "人工関節の手術後におよそ 2% に起こるとされる",
+      "術後 4 週までの早い感染は黄色ブドウ球菌など毒性の強い菌、1〜24 か月の遅い感染は表皮ブドウ球菌など弱い菌によることが多い。菌血症のあとに急に起こることもある",
+      "細菌は部品の表面で膜 (バイオフィルム) を作り、抗菌薬が効きにくくなる",
+      "痛み・腫れ・熱感のほか、皮膚に穴 (瘻孔) があれば感染とみなす。関節液の細胞数と培養で確かめ、抗菌薬はその前に始めない",
+      "起こってすぐなら部品を残して洗い、ポリエチレンを替える方法がある。時間がたったものは部品を抜く必要がある",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: KNEE,
+    view: "anterior",
+    measures: [],
+    before: replacedKnee("implant"),
+    after: INFECTED_KNEE,
+    beforeLabel: "人工関節",
+    afterLabel: "感染",
+    assumptions: ["腫れた滑膜と膿の範囲と形。骨の変化と部品のゆるみは描いていない", "部品の形は、人工膝関節全置換術の図と同じ"],
+    en: {
+      name: "Infected knee replacement (left)",
+      summary: "Bacteria settle around the implant. The synovium swells and pus collects (red), reaching the pouch above the patella.",
+      points: [
+        "Reported after about 2% of joint replacements",
+        "Early infections, within 4 weeks, are mostly caused by virulent organisms such as Staphylococcus aureus; delayed ones, at 1–24 months, by less virulent ones such as coagulase-negative staphylococci. Infection can also arrive suddenly through the bloodstream",
+        "Bacteria form a biofilm on the implant, where antibiotics work poorly",
+        "Besides pain, swelling and warmth, a sinus tract means the joint is infected. Joint fluid is taken for cell count and culture, and antibiotics are not started before that",
+        "Soon after onset, the joint can be washed out and the polyethylene exchanged with the implant kept. In long-standing infection the implant has to be removed",
+      ],
+      beforeLabel: "Knee replacement",
+      afterLabel: "Infected",
+      assumptions: ["The extent and shape of the swollen synovium and pus. Bone changes and loosening are not drawn", "The components have the same shape as in the total knee arthroplasty case"],
+    },
+  },
+  {
+    id: "two-stage-knee-revision",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "人工膝関節の感染に対する 2 期的再置換術 (左)",
+    name_en: "Two-stage revision for an infected knee replacement (left)",
+    summary: "感染した部品を抜いて洗い、抗菌薬を混ぜたセメントのスペーサーを入れて感染を治す。落ち着いてから、長いステムの付いた部品に入れ替える。",
+    points: [
+      "1 回目: 部品・セメント・傷んだ組織をすべて取り除き、培養を出してからスペーサーを入れる",
+      "スペーサーは隙間と靱帯の張りを保ち、抗菌薬を局所に出す。動かせる型と動かない型があり、再感染は 7% と 12% という報告がある",
+      "2 回目までの間隔は決まっていない。2〜4 週 (短い間隔) と 6〜8 週 (長い間隔) を示した指針があり、実際にはそれより長いことが多い",
+      "2 回目: スペーサーを抜いて骨を整え、骨の欠損を金属や移植骨で補い、髄腔に長いステムを入れて支える",
+      "再感染は 2 期的で 16.2%、1 回で入れ替える方法で 12.7% という総説があり、差ははっきりしない。研究の多くは患者の条件がそろっていない",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: REVISION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: INFECTED_KNEE,
+    steps: () => [replacedKnee("open"), replacedKnee("spacer")],
+    after: { ...replacedKnee("implant"), ghost: ["femur_L", "tibia_L"], implants: [{ kind: "tibialKeel", side: "L" }, { kind: "revisionStem", side: "L", bone: "tibia" }, { kind: "revisionStem", side: "L", bone: "femur" }] },
+    stepLabels: ["部品と感染した組織を取り除く", "抗菌薬を混ぜたセメントのスペーサーを入れる", "感染が治ってから、長いステムの付いた部品に替える"],
+    beforeLabel: "感染",
+    afterLabel: "再置換後",
+    assumptions: [STEP_ASSUMPTION, "部品とスペーサーの形は、もとの関節の形をそのまま使った。スペーサーの間は、実際には膝の動きを制限することがある", "骨の欠損と、それを補う部品は描いていない。ステムの長さと太さも推定"],
+    en: {
+      name: "Two-stage revision for an infected knee replacement (left)",
+      summary: "The infected components are removed, the joint is washed out, and a spacer of antibiotic-loaded cement is left in while the infection is treated. Once it has settled, new components with long stems are implanted.",
+      points: [
+        "First stage: all components, cement and damaged tissue are removed, samples are sent for culture, and the spacer is inserted",
+        "The spacer keeps the gap and the tension of the ligaments and releases antibiotic locally. It may be articulating or static, with reported reinfection rates of 7% and 12%",
+        "The interval before the second stage is not settled. One guideline gives 2–4 weeks (short) or 6–8 weeks (long), and in practice it is often longer",
+        "Second stage: the spacer is removed, bone defects are filled with metal or graft, and long stems in the canals support the components",
+        "One review found reinfection in 16.2% after two-stage and 12.7% after one-stage revision, with no clear difference. In most studies the patient groups are not comparable",
+      ],
+      steps: ["Remove the components and infected tissue", "Insert a spacer of antibiotic-loaded cement", "Once the infection has cleared, implant components with long stems"],
+      beforeLabel: "Infected",
+      afterLabel: "Revised",
+      assumptions: [STEP_ASSUMPTION_EN, "The components and spacer keep the shape of the original joint. Knee movement may be restricted while the spacer is in place", "Bone defects and the parts that fill them are not drawn. The length and thickness of the stems are also estimates"],
     },
   },
   {

@@ -2474,11 +2474,14 @@ const FEMORAL_CUTS: CutPlane[][] = [
   [kneePlane([0, -DIAG, DIAG], -7 * DIAG)],
 ];
 
-/** 人工膝関節の大腿骨側。cut: 骨切りだけ、implant: 大腿骨コンポーネントに置き換える */
-export const kneeFemur = (side: Side, stage: "cut" | "implant"): FractureSpec => ({
+/** 人工膝関節の段階。cut: 骨切りだけ、implant: 部品に置き換える、open: 部品を抜いたあと、spacer: 抗菌薬を混ぜたセメントのスペーサー */
+type KneeStage = "cut" | "implant" | "open" | "spacer";
+
+/** 人工膝関節の大腿骨側 */
+export const kneeFemur = (side: Side, stage: KneeStage): FractureSpec => ({
   bone: `femur_${side}`,
   osteotomy: true,
-  fragments: [...FEMORAL_CUTS.map((planes): FragmentSpec => ({ planes, ...(stage === "cut" ? { removed: true } : { material: "metal" }) })), { planes: [] }],
+  fragments: [...FEMORAL_CUTS.map((planes): FragmentSpec => ({ planes, ...(stage === "cut" || stage === "open" ? { removed: true } : { material: stage === "spacer" ? "cement" : "metal" }) })), { planes: [] }],
 });
 
 /** 膝の向き (外側・機能軸の近位・前) で書いた点を、大腿骨の局所座標へ */
@@ -2543,16 +2546,16 @@ function tilted(angle: number): Pick<FragmentSpec, "pivot" | "rotate" | "shift">
  * varus: 脛骨近位の内反 (`proximalTibia` と同じ)、narrowing: 内側の裂隙が狭くなった分の内反、correction: 骨切りで矯正する角度 (度)。
  * stage を省くと骨を切らない。骨は、矯正する角度だけ外側を多く切る。
  */
-export function kneeTibia(side: Side, { varus = 0, narrowing = 0, correction = 0, stage }: { varus?: number; narrowing?: number; correction?: number; stage?: "cut" | "implant" } = {}): FractureSpec[] {
+export function kneeTibia(side: Side, { varus = 0, narrowing = 0, correction = 0, stage }: { varus?: number; narrowing?: number; correction?: number; stage?: KneeStage } = {}): FractureSpec[] {
   const bend = { from: -6, to: -60, angle: -varus };
-  const implant = stage === "implant";
+  const implant = stage !== undefined && stage !== "cut";
   const held = implant ? {} : tilted(-narrowing);
   const rest: FragmentSpec = { planes: [], ...(implant ? { pivot: MEDIAL_EDGE, rotate: [0, 0, correction] as Local } : held) };
   const r = (correction * Math.PI) / 180;
   const [l, u, a] = TRAY.n;
   const n: Local = [l * Math.cos(r) + u * Math.sin(r), u * Math.cos(r) - l * Math.sin(r), a];
   const bone: CutPlane = { n, k: n[0] * MEDIAL_EDGE[0] + n[1] * MEDIAL_EDGE[1] };
-  const part = (material: FragmentSpec["material"]) => ({ ...held, ...(implant ? { material } : { removed: true }) });
+  const part = (material: FragmentSpec["material"]) => ({ ...held, ...(implant && stage !== "open" ? { material: stage === "spacer" ? "cement" as const : material } : { removed: true }) });
   const cuts: FragmentSpec[] = [{ planes: [{ ...TRAY, k: TRAY.k + TRAY_THICKNESS }], ...part("polyethylene") }, { planes: [TRAY], ...part("metal") }, { planes: [bone], ...held, removed: true }];
   return [
     { bone: `tibia_${side}`, bend, osteotomy: true, fragments: stage ? [...cuts, rest] : [rest] },
