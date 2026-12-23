@@ -308,6 +308,7 @@ export type ImplantSpec =
   | { kind: "tmtPlate"; side: Side; ray: 2 | 3 } // 足根中足関節をまたぐ背側プレート
   | { kind: "tmtWire"; side: Side; ray: 4 | 5 } // 中足骨から立方骨への鋼線
   | { kind: "forearmPlate"; side: Side; bone: "radius" | "ulna"; for?: "monteggia" | "galeazzi" | "shortening" } // 前腕の骨幹部骨折のプレートとスクリュー (for: 尺骨の近位 / 橈骨の遠位寄りに当てる)
+  | { kind: "scapularNeckPlate"; side: Side } // 肩甲骨頸部骨折の、外側縁のうしろのプレート
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "glenoidBaseplate"; side: Side } // 反転型人工肩関節: 関節窩のベースプレートとスクリュー
   | { kind: "glenosphere"; side: Side } // 反転型人工肩関節: 関節窩側の球

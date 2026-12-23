@@ -1,4 +1,4 @@
-import { acromioclavicularDislocation, clavicleShaftFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { acromioclavicularDislocation, clavicleShaftFracture, floatingShoulder, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -21,6 +21,11 @@ const shaftPlated: SceneSpec = { ...shaftReduced, implants: [{ kind: "humeralSha
 
 const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
 const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
+
+/** 浮遊肩 (左): 鎖骨骨幹部と肩甲骨頸部の骨折。うしろから見る */
+const FLOATING_FOCUS = ["clavicle_plate2_L", "scapular_plate1_L", "acromion_inferior_L", "humeral_plate5_L"];
+const NECK = { medial: 9, down: 5, tilt: 22 };
+const floating: SceneSpec = { fractures: floatingShoulder("L", { clavicle: { shortening: 15, drop: 12, forward: 4, elevation: 6 }, ...NECK }), soft: none };
 
 /** 関節窩の面に沿って見る (肩甲骨は体の正面より前外側を向く) */
 const JOINT: SceneSpec = { soft: none, heading: -28 };
@@ -283,6 +288,87 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "floating-shoulder",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "浮遊肩 (左、鎖骨と肩甲骨頸部の骨折)",
+    name_en: "Floating shoulder (left, clavicle and scapular neck fractures)",
+    summary: "鎖骨の骨幹部と肩甲骨の頸部が同時に折れ、関節窩と腕が体の骨とのつながりを失う。関節窩は内側と下へずれて、下を向く。うしろから見た図。",
+    points: [
+      "交通事故など強い力で起こるまれなけがで、外傷の患者の約 0.1% という報告がある。胸や頭のけがを伴うことが多い",
+      "肩を体につなぐ輪 (上肩甲懸垂複合体) が 2 か所で切れた状態。鎖骨・肩峰・烏口突起と、それらをつなぐ靱帯でできている",
+      "頸部骨折と鎖骨骨折だけでは不安定にならず、靱帯の損傷もそろって初めて不安定になるという考え方もある",
+      "関節窩の傾きは、X 線の関節窩と肩甲骨の軸の角度 (glenopolar angle) で測る。小さいほど関節窩が下を向いている",
+      "ずれが小さければ、三角巾などで手術をせずに治療する。どこまでずれたら手術するかは定まっていない",
+    ],
+    groups: GROUPS,
+    focus: FLOATING_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: floating,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["鎖骨と肩甲骨頸部の骨折線の位置と向き", "関節窩の骨片のずれ (内側へ 9 mm、下へ 5 mm、22° 下を向く)", "靱帯と筋、肋骨の骨折は描いていない"],
+    en: {
+      name: "Floating shoulder (left, clavicle and scapular neck fractures)",
+      summary: "The shaft of the clavicle and the neck of the scapula break together, so the glenoid and the arm lose their bony connection to the trunk. The glenoid moves medially and down and faces downwards. Seen from behind.",
+      points: [
+        "A rare high-energy injury, reported in about 0.1% of trauma patients. Chest and head injuries are often associated",
+        "The ring that suspends the shoulder (superior shoulder suspensory complex) is broken in two places. It consists of the clavicle, acromion, coracoid and the ligaments between them",
+        "Some argue that the two fractures alone are not unstable unless ligaments are torn as well",
+        "The tilt of the glenoid is measured on radiographs as the glenopolar angle. A smaller angle means that the glenoid faces further down",
+        "With little displacement it is treated without surgery, in a sling. There is no agreed amount of displacement at which to operate",
+      ],
+      beforeLabel: "Before the fractures",
+      afterLabel: "Fractured",
+      assumptions: ["The position and direction of the fracture lines in the clavicle and scapular neck", "The displacement of the glenoid fragment (9 mm medially, 5 mm down, 22° of downward tilt)", "Ligaments, muscles and rib fractures are not drawn"],
+    },
+  },
+  {
+    id: "floating-shoulder-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "浮遊肩の固定術 (左、鎖骨と肩甲骨頸部)",
+    name_en: "Fixation of a floating shoulder (left, clavicle and scapular neck)",
+    summary: "鎖骨をプレートで固定して肩の長さを戻し、残った関節窩の傾きは、うしろから肩甲骨の外側縁に当てたプレートで直す。うしろから見た図。",
+    points: [
+      "鎖骨だけを固定する方法と、肩甲骨頸部も固定する方法がある。どちらがよいかは定まっていない",
+      "3 つの治療を比べた研究では、関節窩の角度は両方の固定で 15° から 36° に戻り、鎖骨だけの固定では 26° から 28° とほとんど変わらなかった",
+      "鎖骨だけを固定した別の報告では、肩甲骨の変形が残っても、腕の働きはおおむね良かった",
+      "肩甲骨へはうしろから、棘下筋と小円筋のあいだを通って入る。肩甲上神経と腋窩神経を傷つけないようにする",
+      "601 例をまとめた解析では、手術と手術をしない治療の成績に、統計学的にはっきりした差は出ていない",
+    ],
+    groups: GROUPS,
+    focus: FLOATING_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: floating,
+    after: { fractures: floatingShoulder("L"), soft: none, implants: [{ kind: "claviclePlate", side: "L" }, { kind: "scapularNeckPlate", side: "L" }] },
+    steps: () => [{ fractures: floatingShoulder("L", NECK), soft: none, implants: [{ kind: "claviclePlate", side: "L" }] }],
+    stepLabels: ["鎖骨の長さを戻してプレートで固定する。関節窩の傾きは残る", "関節窩を戻し、外側縁のうしろにプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ。鎖骨を固定したあとも頸部のずれがそのまま残るとした (実際は一部戻ることがある)", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: {
+      name: "Fixation of a floating shoulder (left, clavicle and scapular neck)",
+      summary: "Plating the clavicle restores the length of the shoulder. The remaining tilt of the glenoid is corrected with a plate on the lateral border of the scapula, placed from behind. Seen from behind.",
+      points: [
+        "Either the clavicle alone or the scapular neck as well can be fixed. Which is better is not settled",
+        "In a study of three treatments the glenopolar angle recovered from 15° to 36° when both were fixed, but hardly changed (26° to 28°) when only the clavicle was fixed",
+        "Another series of clavicle-only fixation found mostly good function despite a persistent scapular deformity",
+        "The scapula is reached from behind between infraspinatus and teres minor, protecting the suprascapular and axillary nerves",
+        "A pooled analysis of 601 patients found no statistically clear difference between surgery and nonoperative treatment",
+      ],
+      steps: ["Restore the length of the clavicle and plate it. The glenoid stays tilted", "Reduce the glenoid and place a plate behind the lateral border"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement. The neck is assumed to stay displaced after the clavicle is fixed (in practice it may improve in part)", "The shape of the plates and the number, position and diameter of the screws are chosen to fit this model"],
     },
   },
   {

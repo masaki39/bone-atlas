@@ -27837,6 +27837,138 @@
       "method": "auto"
     },
     {
+      "id": "scapular_plate1_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, point 1",
+      "name_ja": "肩甲骨頸部のプレート 1",
+      "position": [
+        -122.67,
+        435.42,
+        -54.44
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate1_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, screw 1 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 1 の先端",
+      "position": [
+        -117.21,
+        435.42,
+        -44.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate2_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, point 2",
+      "name_ja": "肩甲骨頸部のプレート 2",
+      "position": [
+        -125.73,
+        446.51,
+        -46.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate2_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, screw 2 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 2 の先端",
+      "position": [
+        -120.8,
+        446.51,
+        -37.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate3_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, point 3",
+      "name_ja": "肩甲骨頸部のプレート 3",
+      "position": [
+        -129.64,
+        458.83,
+        -39.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate3_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, screw 3 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 3 の先端",
+      "position": [
+        -124.64,
+        458.83,
+        -30.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate4_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, point 4",
+      "name_ja": "肩甲骨頸部のプレート 4",
+      "position": [
+        -133.71,
+        471.14,
+        -32.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate5_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, point 5",
+      "name_ja": "肩甲骨頸部のプレート 5",
+      "position": [
+        -138.46,
+        484.43,
+        -27.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate5_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, screw 5 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 5 の先端",
+      "position": [
+        -131.59,
+        484.43,
+        -14.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate6_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, point 6",
+      "name_ja": "肩甲骨頸部のプレート 6",
+      "position": [
+        -141.93,
+        494.71,
+        -26.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate6_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Scapular neck plate, screw 6 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 6 の先端",
+      "position": [
+        -131.96,
+        494.71,
+        -7.6
+      ],
+      "method": "auto"
+    },
+    {
       "id": "labrum1_R",
       "bone": "scapula_R",
       "name_en": "Glenoid labrum, rim point 1",
@@ -56209,6 +56341,138 @@
         140.3,
         484.76,
         -27.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate1_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, point 1",
+      "name_ja": "肩甲骨頸部のプレート 1",
+      "position": [
+        122.56,
+        435.35,
+        -54.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate1_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, screw 1 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 1 の先端",
+      "position": [
+        117.09,
+        435.35,
+        -44.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate2_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, point 2",
+      "name_ja": "肩甲骨頸部のプレート 2",
+      "position": [
+        125.59,
+        446.44,
+        -46.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate2_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, screw 2 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 2 の先端",
+      "position": [
+        120.75,
+        446.44,
+        -37.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate3_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, point 3",
+      "name_ja": "肩甲骨頸部のプレート 3",
+      "position": [
+        129.49,
+        458.77,
+        -39.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate3_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, screw 3 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 3 の先端",
+      "position": [
+        124.57,
+        458.77,
+        -30.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate4_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, point 4",
+      "name_ja": "肩甲骨頸部のプレート 4",
+      "position": [
+        133.55,
+        471.1,
+        -32.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate5_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, point 5",
+      "name_ja": "肩甲骨頸部のプレート 5",
+      "position": [
+        138.29,
+        484.39,
+        -27.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate5_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, screw 5 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 5 の先端",
+      "position": [
+        131.43,
+        484.39,
+        -14.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate6_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, point 6",
+      "name_ja": "肩甲骨頸部のプレート 6",
+      "position": [
+        141.73,
+        494.68,
+        -26.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "scapular_plate6_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Scapular neck plate, screw 6 tip",
+      "name_ja": "肩甲骨頸部のプレートのスクリュー 6 の先端",
+      "position": [
+        131.77,
+        494.68,
+        -7.54
       ],
       "method": "auto"
     },

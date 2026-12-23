@@ -1801,6 +1801,29 @@ export function clavicleShaftFracture(side: Side, m: { shortening?: number; drop
   ];
 }
 
+/** 浮遊肩で動かない肩峰と、関節窩・烏口突起の骨片 (肩甲骨頸部骨折)。関節窩の座標系で、烏口突起の付け根の内側から関節窩の下へ抜ける面 (推定) */
+const ACROMION: CutPlane[] = [{ n: [1, 0, 0], k: 3 }, { n: [0, 1, 0], k: 20.5 }, { n: [0, 0, -1], k: -14 }];
+const SCAPULAR_NECK: CutPlane[] = [{ n: [0.97, 0.243, 0], k: -18.8 }, { n: [0, 0, 1], k: -15.5 }];
+/** 鎖骨の座標系で書いた向きを、関節窩の座標系へ直す行列 (モデルから計算した値。左右同じ) */
+const CLAVICLE_TO_GLENOID = [[0.543, 0.165, 0.824], [0.055, 0.971, -0.231], [-0.838, 0.171, 0.518]];
+
+/**
+ * 浮遊肩: 鎖骨骨幹部と肩甲骨頸部の骨折。clavicle は `clavicleShaftFracture` と同じ。
+ * medial・down: 関節窩の骨片が内側・下へずれる量 (mm)、tilt: 関節窩が下を向く角度 (度)。上腕骨は関節窩に付いて動く。
+ */
+export function floatingShoulder(side: Side, m: { clavicle?: Parameters<typeof clavicleShaftFracture>[1]; medial?: number; down?: number; tilt?: number } = {}): FractureSpec[] {
+  const [clavicle] = clavicleShaftFracture(side, m.clavicle);
+  const c = clavicle.fragments[1].shift!;
+  const body = CLAVICLE_TO_GLENOID.map((r) => dot(r as Vec3, c)) as Local;
+  const neck = add(body, [-(m.medial ?? 0), -(m.down ?? 0), 0]);
+  const frame = `glenoid_${side}`;
+  return [
+    clavicle,
+    { bone: `scapula_${side}`, frame, fragments: [{ planes: ACROMION, shift: body }, { planes: SCAPULAR_NECK, rotate: [0, 0, -(m.tilt ?? 0)], shift: neck }, { planes: [], shift: body }] },
+    { bone: `humerus_${side}`, frame, fragments: [{ planes: [], shift: neck }] },
+  ];
+}
+
 /** 肩鎖関節脱臼。鎖骨は残り、肩甲骨と腕が下がる。drop: 下がる量、medial: 内側へ寄る量 (mm)、elevation: 鎖骨が胸鎖関節を中心に上がる角度 (度) */
 export function acromioclavicularDislocation(side: Side, m: { drop?: number; medial?: number; elevation?: number } = {}): FractureSpec[] {
   const frame = `clavicle_${side}`;
