@@ -1,4 +1,4 @@
-import { hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -162,6 +162,9 @@ const TRIGGER_FOCUS = ["flexor_A1_a_L", "fdp3_L", "flexor_A2_a_L"];
 const phalanxBroken: SceneSpec = { soft: none, fractures: proximalPhalanxFracture("L", { extension: 28, shortening: 1.5, dorsal: 1 }) };
 /** 骨の中の鋼線が見えるように指の骨を透かし、曲がりも分かるように親指の側へ回って見る */
 const PHALANX_CLEAR = { ghost: ["finger2_L"], heading: 40 };
+/** 基節骨の骨幹部の粉砕骨折と創外固定 (左の示指) */
+const phalanxCrushed: SceneSpec = { soft: none, heading: 20, fractures: comminutedPhalanxFracture("L") };
+const PHALANX_FIXATOR_PARTS: SceneSpec["implants"] = [{ kind: "phalanxFixatorPins", side: "L" }, { kind: "phalanxFixatorBar", side: "L" }];
 const PHALANX_FOCUS = ["finger2_pp_L", "finger2_dip_L", "phalanx_wire1_L"];
 
 /** 内軟骨腫 (左の示指の基節骨)。親指の側から骨を透かして見る */
@@ -2361,6 +2364,52 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Fractured",
       afterLabel: "Fixed",
       assumptions: ["The thickness of the wires (1.0 mm), their entry points and depth", "The level of the fracture, the angle and the shift", "The knuckle joint is drawn straight (in reality it is bent for the procedure)", "The tendons are not drawn"],
+    },
+  },
+  {
+    id: "phalanx-external-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "基節骨の開放粉砕骨折の創外固定 (左の示指)",
+    name_en: "External fixation of an open comminuted phalanx fracture (left index)",
+    summary: "機械にはさまれるなどして砕けた基節骨を、骨折の両側に 2 本ずつ入れたピンと、皮膚の外の棒でつないで支える。砕けた所には触れずに、長さと向きを戻す。左の示指を親指の側から見た図。",
+    points: [
+      "傷の汚れや皮膚の損傷がひどい開放骨折や、砕けて中からは留められない骨折で選ぶ。まず傷を洗い、傷んだ組織を取り除く",
+      "ピンは、背側の伸筋腱と、掌側の両脇を通る神経・血管を避けて、斜めうしろの横から入れる",
+      "引いて長さを戻すと、まわりの組織に引かれて骨片も寄る。指を曲げたときの重なりを見て、ねじれを直してから棒を締める",
+      "関節をまたがないので、付け根と先の関節は早くから動かせる。ピンは 3〜6 週で抜く",
+      "手指と中手骨の骨折 45 例の報告では、動きがもっともよい評価になったのは閉鎖骨折で 57%、開放骨折で 27%。合併症では指のこわばりがもっとも多かった",
+    ],
+    groups: GROUPS,
+    focus: PHALANX_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: phalanxCrushed,
+    after: { ...phalanxCrushed, fractures: comminutedPhalanxFracture("L", 0), implants: PHALANX_FIXATOR_PARTS },
+    steps: (before, after) => [
+      { ...before, implants: PHALANX_FIXATOR_PARTS!.slice(0, 1) },
+      { ...after, implants: PHALANX_FIXATOR_PARTS!.slice(0, 1) },
+    ],
+    stepLabels: ["骨折の付け根側と先に、ピンを 2 本ずつ入れる", "ピンを持って指を引き、長さと向きを戻す", "皮膚の外の棒でピンをつなぎ、締める"],
+    beforeLabel: "骨折",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "砕けた範囲と骨片の数・動き、短縮 (5 mm) と曲がり", "ピンの太さ (1.5 mm)・位置・向きと、棒までの距離", "皮膚・腱・神経は描いていない。骨が欠けている場合の移植も描いていない"],
+    en: {
+      name: "External fixation of an open comminuted phalanx fracture (left index)",
+      summary: "A proximal phalanx shattered by, for example, a crush injury is held by two pins on each side of the fracture, joined by a bar outside the skin. Length and direction are restored without disturbing the broken zone. The left index finger is seen from the thumb side.",
+      points: [
+        "Chosen for open fractures with contamination or severe skin damage, and for fractures too shattered to fix from inside. The wound is first washed and damaged tissue removed",
+        "The pins enter obliquely from the back and side, avoiding the extensor tendon on the back and the nerves and vessels along both sides of the palm surface",
+        "Pulling the finger out to length lets the surrounding tissue draw the fragments together. Rotation is checked with the finger bent before the bar is tightened",
+        "The joints are not bridged, so the knuckle and the joints beyond can move early. The pins are removed at 3–6 weeks",
+        "In a report of 45 metacarpal and phalangeal fractures, motion was rated excellent in 57% of closed but 27% of open fractures. Stiffness was the most common complication",
+      ],
+      steps: ["Insert two pins on each side of the fracture", "Pull the finger by the pins to restore length and direction", "Join the pins with a bar outside the skin and tighten it"],
+      beforeLabel: "Fractured",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of the shattered zone, the number and movement of the fragments, the shortening (5 mm) and the angulation", "The thickness (1.5 mm), position and direction of the pins, and the distance to the bar", "Skin, tendons and nerves are not drawn, nor is bone grafting for missing bone"],
     },
   },
   {

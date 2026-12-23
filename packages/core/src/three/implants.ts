@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -666,6 +666,8 @@ export class Implants {
       case "labrumSutures":
       case "slapAnchors":
       case "slapSutures":
+      case "phalanxFixatorPins":
+      case "phalanxFixatorBar":
       case "ankleFixatorPins":
       case "ankleFixatorBars":
       case "pilonPlate":
@@ -1193,6 +1195,9 @@ export class Implants {
       case "slapAnchors":
       case "slapSutures":
         return this.addLabrumRepair(ctx, spec.side, "slap", 2, spec.kind === "slapSutures");
+      case "phalanxFixatorPins":
+      case "phalanxFixatorBar":
+        return this.addPhalanxFixator(ctx, spec.side, spec.kind === "phalanxFixatorPins");
       case "ankleFixatorPins":
       case "ankleFixatorBars":
         return this.addAnkleFixator(ctx, spec.side, spec.kind === "ankleFixatorPins");
@@ -3273,6 +3278,29 @@ export class Implants {
         mesh.geometry = buildTube(at.map((t) => curve.getPoint(t / (q.length - 1))), at.map((t) => radii[k(t)] + (radii[k(t) + 1] - radii[k(t)]) * (t - k(t))), 16, 2);
       }
     });
+  }
+
+  /** 示指の基節骨の創外固定。ピンは骨折の両側に 2 本ずつ、伸筋腱を避けて橈背側から入れる */
+  private addPhalanxFixator(ctx: SceneContext, side: Side, pins: boolean): void {
+    const { frame, levels, center, dir, depth, length, bar } = PHALANX_FIXATOR;
+    const f = limbAxes(ctx.atlas, `${frame}_${side}`);
+    if (!f) return;
+    const at = (u: number, out: number) => v3(fromLocal(f, [center[0] + dir[0] * out, u, center[1] + dir[2] * out]));
+    const bone = `finger2_${side}`;
+    if (pins) {
+      levels.forEach((u, i) => {
+        const g = new THREE.Group();
+        g.name = `phalanx-fixator-pin${i + 1}-${side}`;
+        g.add(cylinderBetween(at(u, -depth), at(u, length), 0.75, this.materials.ti));
+        this.attach(ctx, bone, at(u, 0).toArray() as Vec3, g);
+      });
+      return;
+    }
+    const g = new THREE.Group();
+    g.name = `phalanx-fixator-bar-${side}`;
+    g.add(cylinderBetween(at(levels[0] + 5, bar), at(levels[3] - 5, bar), 1.7, this.materials.carbon));
+    for (const u of levels) g.add(cylinderBetween(at(u + 1.7, bar), at(u - 1.7, bar), 3, this.materials.plate));
+    this.attach(ctx, bone, at(levels[0], 0).toArray() as Vec3, g);
   }
 
   /** 足関節をまたぐデルタ型の創外固定。棒は、脛骨のピンをつなぐ 1 本と、そこから踵骨のピンの両端へ下りる 2 本 */

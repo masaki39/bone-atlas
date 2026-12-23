@@ -378,6 +378,7 @@ export type ImplantSpec =
   | { kind: "coreDecompression"; side: Side } // 大腿骨頭の圧迫除去: 大転子の下の外側から壊死部へあけた 3 本の孔
   | { kind: "slapAnchors" | "slapSutures"; side: Side } // 上方の関節唇の修復: 二頭筋腱の付け根よりうしろのアンカー 2 本 / 関節唇を回す糸
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
+  | { kind: "phalanxFixatorPins" | "phalanxFixatorBar"; side: Side } // 示指の基節骨の創外固定: 橈背側から入れた 4 本のピン / つなぐ棒と留め具
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "blountWires"; side: Side } // ブラント病の脛骨の骨切りを留める、交差する 2 本の鋼線
