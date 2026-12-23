@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tibial-lengthening` and `tibial-bone-transport`: distraction osteogenesis with a ring fixator (`ringFixator`, `tibialRegenerate`, `tibialLengthening()`, `tibialBoneTransport()`). The frame and the new bone follow the fragments while they move.
 - `gluteus-medius-tear` and `gluteus-medius-repair`: the gluteus medius on its own (`gluteusMedius`, optionally `torn`) and its repair to the trochanter (`gluteusAnchors`).
 - `glenoid-fracture` and `glenoid-fracture-fixation`: Ideberg type II glenoid fracture (`glenoidFracture()`) with a lag screw and posterior plate (`glenoidLagScrew`, `glenoidPlate`).
 - `accessory-navicular` and `kidner-procedure`: type II accessory navicular (`accessoryNavicular`), its tendon insertion (`tibialisPosterior` with `accessory`) and reattachment with an anchor (`accessoryNavicularAnchor`).

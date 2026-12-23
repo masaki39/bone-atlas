@@ -364,6 +364,8 @@ export type ImplantSpec =
   | { kind: "labrumAnchors" | "labrumSutures"; side: Side } // バンカート修復: 関節窩の縁のアンカー 3 本 / 関節唇を回す糸
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
+  | { kind: "ringFixator"; side: Side; transport?: boolean } // 下腿の輪状の創外固定 (輪・鋼線・ねじ棒)。transport: 骨移送用に、中間の骨片にも輪を付ける
+  | { kind: "tibialRegenerate"; side: Side; mature?: boolean } // 脛骨の骨切りの隙間にできる新しい骨。骨片の開きに合わせて伸びる。mature: 硬くなった骨 (やわらかい骨に重ねる)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
   | { kind: "growthPlate"; side: Side; at?: "femur" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle" } // 成長軟骨 (骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位

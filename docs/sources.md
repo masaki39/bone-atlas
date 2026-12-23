@@ -540,6 +540,10 @@
 | 関節窩の骨折の手術の目安 | 段差・離れが 3〜5 mm を超える、骨頭の不安定。報告によって幅がある (5 mm を超える、2〜10 mm など) | 一致 (全文) | [PMC10277370](https://pmc.ncbi.nlm.nih.gov/articles/PMC10277370)、[PMC11488237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11488237)、[PMC12050170](https://pmc.ncbi.nlm.nih.gov/articles/PMC12050170) |
 | 中殿筋腱の断裂に対するトレンデレンブルグ徴候 | 感度 73%、特異度 77% | 一致 (全文) | [PMC8182177](https://pmc.ncbi.nlm.nih.gov/articles/PMC8182177) |
 | 中殿筋腱の修復後の再断裂 | 8.7〜16.7%。対象の 89% が女性。研究の質は低い | 一致 (全文) | [PMC12958556](https://pmc.ncbi.nlm.nih.gov/articles/PMC12958556) |
+| 骨延長・骨移送の待機期間と速さ | 骨切りから 5〜10 日 (5 日、1 週間、6〜10 日の報告)。1 日 1 mm、0.25 mm を 6 時間ごと | 一致 (全文) | [PMC13607127](https://pmc.ncbi.nlm.nih.gov/articles/PMC13607127)、[PMC6408636](https://pmc.ncbi.nlm.nih.gov/articles/PMC6408636)、[PMC12075981](https://pmc.ncbi.nlm.nih.gov/articles/PMC12075981) |
+| 骨移送で骨がつく割合 | 平均 90.2% (範囲 77〜100%)、別の総説で 97.26% | 一致 (全文) | [PMC6468024](https://pmc.ncbi.nlm.nih.gov/articles/PMC6468024)、[PMC4631548](https://pmc.ncbi.nlm.nih.gov/articles/PMC4631548) |
+| 骨移送の創外固定の期間 (1 cm あたり) | 平均 1.48 か月、別の総説で 1.70 か月 (脛骨は 1.64) | 一致 (全文) | [PMC6468024](https://pmc.ncbi.nlm.nih.gov/articles/PMC6468024)、[PMC4631548](https://pmc.ncbi.nlm.nih.gov/articles/PMC4631548) |
+| 骨移送の合併症 | 刺入部の感染が最も多い (46.6%)。ドッキング部に骨移植がよく要る | 一致 (全文) | [PMC6468024](https://pmc.ncbi.nlm.nih.gov/articles/PMC6468024) |
 
 ## 作者が確認した推定値
 

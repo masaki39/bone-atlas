@@ -1,4 +1,4 @@
-import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -23,6 +23,12 @@ const DFO_FOCUS = ["distal_plate10_L", "lateral_epicondyle_L", "medial_epicondyl
 
 /** 下腿の全長を写す */
 const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus_L", "medial_malleolus_L"];
+/** 下腿の骨延長と骨移送 (輪状の創外固定) */
+const FRAME_FOCUS = [...SHANK, "plantar_fascia1_5_L"];
+const RIGHT_LEG = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+const RING = { kind: "ringFixator" as const, side: "L" as const };
+const TRANSPORT_RING = { ...RING, transport: true };
+const regenerate = (mature?: boolean) => ({ kind: "tibialRegenerate" as const, side: "L" as const, ...(mature && { mature }) });
 const broken: SceneSpec = { fractures: tibialShaftFracture("L", { valgus: 8, external: 10, shortening: 12, lateral: 9, posterior: 5 }), soft: none };
 
 /** 内側型の変形性膝関節症 (脛骨近位の内反と、内側の裂隙の狭小化) と、人工関節での矯正 (度) */
@@ -363,6 +369,102 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length, diameter (10 mm in the shaft) and proximal bend of the nail and the position of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "tibial-lengthening",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "下腿の骨延長 (左、輪状の創外固定)",
+    name_en: "Tibial lengthening (left, ring fixator)",
+    summary: "輪状の創外固定を付けてから脛骨と腓骨を切り、少しずつ引き離す。開いた隙間に新しい骨ができ、脚が長くなる (この図では 40 mm)。",
+    points: [
+      "脚の長さの差が大きいときに行う。小さい差は補高などで様子を見ることが多く、成長期なら長いほうの成長を止める手術も選べる",
+      "骨を切ってから 5〜10 日ほど待ち、1 日 1 mm (0.25 mm を 4 回) の速さで延ばす。速すぎると骨ができにくく、遅すぎると途中で骨が付いてしまう",
+      "延ばし終わっても、新しい骨が硬くなるまで創外固定を続ける。延ばす期間より長くかかる",
+      "筋や腱は骨ほど延びないので、足関節の尖足と膝の屈曲拘縮が起こりやすい。訓練と装具で防ぎ、必要ならアキレス腱を延ばす",
+      "鋼線の刺入部の感染が多い。神経の症状が出たら、延ばす速さを落とす",
+      "髄内釘を併用する方法や、体の中で延びる髄内釘もある",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: FRAME_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { fractures: [], soft: none },
+    steps: () => [
+      { fractures: [], soft: none, implants: [RING] },
+      { fractures: tibialLengthening("L"), soft: none, implants: [RING, regenerate()] },
+      { fractures: tibialLengthening("L", 40), soft: none, implants: [RING, regenerate()] },
+    ],
+    after: { fractures: tibialLengthening("L", 40), soft: none, implants: [RING, regenerate(), regenerate(true)] },
+    stepLabels: ["輪を鋼線で骨に留める", "脛骨と腓骨を切る", "少しずつ引き離す", "新しい骨が硬くなるのを待つ"],
+    beforeLabel: "手術前",
+    afterLabel: "延長後",
+    assumptions: [STEP_ASSUMPTION, "手術前の下腿は、このモデルの骨をそのまま短い側として描いた。延ばす量 (40 mm)", "骨を切る高さと、輪の数・大きさ・高さ、鋼線とねじ棒の向き。新しい骨の形"],
+    en: {
+      name: "Tibial lengthening (left, ring fixator)",
+      summary: "A ring fixator is applied, the tibia and fibula are cut, and the ends are drawn apart little by little. New bone fills the gap and the leg becomes longer (40 mm in this picture).",
+      points: [
+        "Done for a large difference in leg length. Small differences are often managed with a shoe lift, and in a growing child growth of the longer leg can be stopped instead",
+        "After a wait of about 5–10 days, the bone is lengthened by 1 mm a day (0.25 mm four times). Too fast and bone does not form well; too slow and the gap heals early",
+        "The frame stays on after lengthening until the new bone has hardened, which takes longer than the lengthening itself",
+        "Muscles and tendons do not stretch as readily as bone, so ankle equinus and knee flexion contracture are common. Exercises and splints help prevent them, and the Achilles tendon is lengthened if necessary",
+        "Infection around the wires is common. If nerve symptoms appear, lengthening is slowed",
+        "A nail can be combined with the frame, and nails that lengthen inside the bone are also available",
+      ],
+      steps: ["Fix the rings to the bone with wires", "Cut the tibia and fibula", "Draw the ends apart little by little", "Wait for the new bone to harden"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Lengthened",
+      assumptions: [STEP_ASSUMPTION_EN, "The leg before surgery is simply this model's bone, taken as the shorter side. The amount of lengthening (40 mm)", "The level of the cuts, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone"],
+    },
+  },
+  {
+    id: "tibial-bone-transport",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "脛骨の感染性偽関節と骨移送 (左、イリザロフ法)",
+    name_en: "Bone transport for an infected tibial nonunion (left, Ilizarov method)",
+    summary: "感染して付かない骨 (紫) を切除し、残った骨の近位を切る。中間の骨片を輪状の創外固定で少しずつ下へ運び、欠損を埋める。骨片が通ったあとには新しい骨ができる。",
+    points: [
+      "脛骨の大きな骨欠損を、脚の長さを保ったまま、自分の骨で埋める方法。感染した骨と軟部組織を残さず取り除くことが前提",
+      "骨を切ってから 1 週間前後待ち、1 日 1 mm (0.25 mm を 4 回) の速さで運ぶ。4 cm の欠損なら運ぶだけで約 40 日",
+      "骨片が遠位の骨に届いた所 (ドッキング部) は付きにくく、骨移植が要ることが多い",
+      "骨がつく割合は、総説で平均 90% と 97% という報告がある",
+      "創外固定は長く、総説の平均で欠損 1 cm あたり約 1.5〜1.7 か月。刺入部の感染が最も多い合併症",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: FRAME_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { fractures: tibialBoneTransport("L"), soft: none },
+    steps: () => [
+      { fractures: tibialBoneTransport("L", { resected: true }), showResected: false, soft: none, implants: [TRANSPORT_RING] },
+      { fractures: tibialBoneTransport("L", { resected: true, moved: 0 }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate()] },
+      { fractures: tibialBoneTransport("L", { resected: true, moved: 40 }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate()] },
+    ],
+    after: { fractures: tibialBoneTransport("L", { resected: true, moved: 40 }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate(), regenerate(true)] },
+    stepLabels: ["感染した骨を切除し、輪を付ける", "近位で骨を切る", "中間の骨片を下へ運ぶ", "両方の骨が付くのを待つ"],
+    beforeLabel: "感染性偽関節",
+    afterLabel: "骨移送後",
+    assumptions: [STEP_ASSUMPTION, "感染した骨の範囲と切除する長さ (40 mm)。腓骨は折れていないものとした", "骨を切る高さと、輪の数・大きさ・高さ、鋼線とねじ棒の向き。新しい骨の形"],
+    en: {
+      name: "Bone transport for an infected tibial nonunion (left, Ilizarov method)",
+      summary: "The infected, ununited bone (purple) is removed and the healthy tibia is cut near its upper end. The middle segment is drawn down little by little by the ring fixator to fill the defect, and new bone forms behind it.",
+      points: [
+        "Fills a large tibial defect with the patient's own bone while keeping leg length. It depends on removing all infected bone and soft tissue first",
+        "After a wait of about a week, the segment moves 1 mm a day (0.25 mm four times). A 4 cm defect takes about 40 days of transport alone",
+        "The place where the segment meets the distal bone (docking site) heals poorly and often needs a bone graft",
+        "Reviews report mean union rates of 90% and 97%",
+        "The frame is worn for a long time: about 1.5–1.7 months per centimetre of defect on average in reviews. Pin-site infection is the most common complication",
+      ],
+      steps: ["Remove the infected bone and apply the rings", "Cut the bone near its upper end", "Move the middle segment down", "Wait for both sites to heal"],
+      beforeLabel: "Infected nonunion",
+      afterLabel: "After transport",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of infected bone and the length removed (40 mm). The fibula is taken to be intact", "The level of the cut, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone"],
     },
   },
   {
