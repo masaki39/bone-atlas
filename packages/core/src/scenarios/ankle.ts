@@ -1,4 +1,4 @@
-import { bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -13,6 +13,11 @@ const TRIMALLEOLAR: SceneSpec = { fractures: ankleFracture("L", { external: 10, 
 const TRIMALLEOLAR_FOCUS = [...FOCUS, "posterior_malleolus_plate7_L", "calcaneal_tuberosity_L"];
 const LATERAL: ImplantSpec[] = [{ kind: "fibularLag", side: "L" }, { kind: "fibularPlate", side: "L" }];
 const MEDIAL: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "malleolarScrew", side: "L", index }));
+
+/** メゾヌーヴ骨折 (左)。前下脛腓靱帯は切れたまま */
+const maisonneuve = (m?: Parameters<typeof maisonneuveFracture>[1], heading = 0): SceneSpec => ({ soft: none, heading, fractures: maisonneuveFracture("L", m), jointLigaments: [{ kind: "aitfl", side: "L", torn: true }] });
+const MAISONNEUVE_OUT = { external: 9, valgus: 3, lateral: 5, opening: 7, shortening: 4, step: 5 };
+const SYNDESMOTIC: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "syndesmoticScrew", side: "L", index }));
 
 /** 踵骨は足の真横から見る。外果が関節面に重なるので腓骨を透かす */
 const HEEL: SceneSpec = { soft: none, heading: 32, ghost: ["fibula_L"], overlays: ["boehlerL"] };
@@ -356,6 +361,73 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, length and diameter of the plates and screws are chosen to fit this model", "Surgeons differ on whether the posterior or the lateral malleolus is fixed first"],
     },
+  },
+  {
+    id: "maisonneuve-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "メゾヌーヴ骨折 (左)",
+    name_en: "Maisonneuve fracture (left)",
+    summary: "足首が外へひねられ、内果が割れ、脛骨と腓骨をつなぐ靱帯 (赤) が切れて、力が上へ抜け、腓骨が膝の近くで折れる。足首の骨折なのに、腓骨は遠く離れた所で折れている。左の下腿を斜め外側から見た図。",
+    points: [
+      "足関節の骨折の約 7%。足を外へひねる力 (多くは回内・外旋) で起こる",
+      "内側から順に壊れる。内果の骨折か三角靱帯の断裂、前下脛腓靱帯、骨間靱帯の断裂、腓骨の骨折と続く",
+      "痛がるのは足首なので、膝の近くの骨折は見落とされやすい。初診での見落としは 14〜44% という報告がある。足首をひねった人では、腓骨を膝まで触り、下腿全体の X 線を撮る",
+      "41 人を調べた報告では、30 人に内果の骨折、34 人に後果の骨折があった",
+      "腓骨の骨折そのものより、脛腓靱帯結合が離れて足首が不安定になることが問題",
+    ],
+    groups: GROUPS,
+    focus: ["fibular_head_L", "lateral_malleolus_L", "medial_malleolus_L"],
+    hidden: [...OTHER_FOOT, "femur_R", "patella_R", "femur_L", "patella_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none, heading: 35, jointLigaments: [{ kind: "aitfl", side: "L" }] },
+    after: maisonneuve(MAISONNEUVE_OUT, 35),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置 (腓骨頭の約 6 cm 遠位) と、ずれの量 (足の外旋 9°、距骨の外側 5 mm、足首の高さで腓骨の開き 7 mm、短縮 4 mm)", "伴うことの多い後果の骨折と、骨間膜・三角靱帯・後下脛腓靱帯は描いていない"],
+    en: { name: "Maisonneuve fracture (left)", summary: "The ankle is twisted outward. The medial malleolus breaks, the ligament joining the tibia and fibula (red) tears, and the force travels up the leg to break the fibula near the knee. The injury is at the ankle, but the fibula breaks far from it. The left leg is seen obliquely from the lateral side.", points: [
+        "About 7% of ankle fractures. It follows an external rotation force on the foot, usually in pronation",
+        "Damage starts on the medial side: a medial malleolar fracture or deltoid rupture, then the anterior inferior tibiofibular ligament, the interosseous ligament and finally the fibula",
+        "Pain is felt at the ankle, so the fracture near the knee is easily missed: 14–44% at the first visit in published reports. After a twisted ankle, the fibula is palpated up to the knee and the whole leg is X-rayed",
+        "In a study of 41 patients, 30 had a medial malleolar fracture and 34 a posterior malleolar fracture",
+        "The main problem is not the fibular fracture itself but the separated syndesmosis, which makes the ankle unstable",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The fracture line (about 6 cm below the fibular head) and the displacement (9° external rotation of the foot, 5 mm lateral talar shift, 7 mm opening of the fibula at the ankle, 4 mm shortening)", "The often associated posterior malleolar fracture, the interosseous membrane, and the deltoid and posterior tibiofibular ligaments are not drawn"] },
+  },
+  {
+    id: "syndesmotic-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "遠位脛腓関節の固定 (左、メゾヌーヴ骨折)",
+    name_en: "Syndesmotic fixation (left, Maisonneuve fracture)",
+    summary: "内果を留め、腓骨を脛骨のくぼみに戻して、腓骨から脛骨へスクリューを通して位置を保つ。靱帯 (赤) が治るまでの支えになる。左の足首を前から見た図。鋼材が見えるように骨を透かしている。",
+    points: [
+      "膝の近くの腓骨の骨折は、ふつう直接は留めない。足首で腓骨の長さと回旋を合わせれば足りる",
+      "内果の骨折は留める。三角靱帯の断裂は、必ずしも縫わなくてよい",
+      "いちばん難しいのは腓骨を正しい位置に戻すこと。手術中の透視で良く見えても、CT ではずれていることがある",
+      "スクリューは 1〜2 本。脛骨の片側の皮質まで通すか、両側を貫くかで、成績の差は示されていない",
+      "スクリューの代わりに、糸とボタンで留める方法 (suture button) もある。わずかな動きを許し、抜く手術が要らない",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: maisonneuve(MAISONNEUVE_OUT),
+    after: { ...maisonneuve(), ghost: ["tibia_L", "fibula_L"], implants: [...MEDIAL, ...SYNDESMOTIC] },
+    steps: (_, after) => [{ ...maisonneuve({ twist: 9, opening: 5, shortening: 4, step: 5 }), ghost: ["tibia_L", "fibula_L"], implants: MEDIAL }, { ...after, implants: MEDIAL }],
+    stepLabels: ["内果の骨片を戻し、2 本のスクリューで留める", "腓骨の長さと回旋を合わせ、脛骨のくぼみに戻す", "腓骨から脛骨へ 2 本のスクリューを入れ、合わせた位置を保つ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "スクリューの本数・高さ (関節面の約 2 cm と 3.5 cm 近位)・向き・太さ (直径 3.5 mm)", "後果の骨折がある場合の固定は描いていない"],
+    en: { name: "Syndesmotic fixation (left, Maisonneuve fracture)", summary: "The medial malleolus is fixed, the fibula is returned to its groove on the tibia, and screws from the fibula into the tibia hold it there while the ligaments (red) heal. The left ankle is seen from the front, with the bones drawn transparent to show the implants.", points: [
+        "The fibular fracture near the knee is usually not fixed directly. Restoring the length and rotation of the fibula at the ankle is enough",
+        "A medial malleolar fracture is fixed. A torn deltoid ligament need not always be repaired",
+        "The hardest part is putting the fibula back in the right place. A position that looks good on fluoroscopy during surgery may prove to be off on CT",
+        "One or two screws are used. No difference in results has been shown between screws that stop in the tibia and those that cross both of its cortices",
+        "A suture button can be used instead of screws. It allows slight motion and needs no planned removal",
+      ], steps: ["Reduce the medial malleolus and fix it with two screws", "Restore the length and rotation of the fibula and return it to its groove on the tibia", "Pass two screws from the fibula into the tibia to hold the position"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The number, level (about 2 and 3.5 cm above the joint), direction and diameter (3.5 mm) of the screws", "Fixation of an associated posterior malleolar fracture is not drawn"] },
   },
   {
     id: "tillaux-fracture",

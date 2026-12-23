@@ -916,6 +916,23 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
   ];
 }
 
+/** メゾヌーヴ骨折の腓骨の面: 腓骨頭の約 6 cm 遠位の長い斜骨折 (表側が近位。推定) */
+const MAISONNEUVE_FIBULA: CutPlane = { n: [0.2, 0.6, 0.775], k: -43.4 };
+/** 脛骨と腓骨をつなぐスクリュー (入口, 先)。関節面の約 2 cm と 3.5 cm 近位で、腓骨の外後ろから脛骨の中心へ (推定) */
+export const SYNDESMOTIC_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[25.6, -332, -15.6], [-1.3, -332, 7.1]], 2: [[26.3, -319, -16.3], [-0.3, -319, 7.8]] };
+
+/**
+ * メゾヌーヴ骨折。足が外旋して内果が割れ、脛腓靱帯結合が離れて、腓骨が膝の近くで折れる。遠位の腓骨は、折れた所を支点に外へ開く。
+ * external: 足の外旋、valgus: 外反 (度)、lateral: 距骨の外側へのずれ、opening: 足関節の高さで腓骨が外へ離れる量、shortening: 腓骨の短縮、step: 折れた所での外後ろへのずれ (mm)、twist: 腓骨の外旋 (度。省くと足と同じ)
+ */
+export function maisonneuveFracture(side: Side, m: { external?: number; valgus?: number; lateral?: number; opening?: number; shortening?: number; step?: number; twist?: number } = {}): FractureSpec[] {
+  const { step = 0 } = m;
+  const pivot: Local = [31, -60, -17.5];
+  const swing = (Math.asin(((m.opening ?? 0) - step * 0.6) / 290) * 180) / Math.PI;
+  const [tibia, , ...foot] = ankleFracture(side, m);
+  return [tibia, { bone: `fibula_${side}`, fragments: [{ planes: [MAISONNEUVE_FIBULA] }, { planes: [], pivot, rotate: [0, m.twist ?? m.external ?? 0, swing], shift: [step * 0.6, m.shortening ?? 0, -step * 0.8] }] }, ...foot];
+}
+
 // 天蓋 (関節面は -357 付近) を前外側・後外側・内側の 3 つに分ける面と、骨幹端で折れる高さ (推定)
 const PILON_MEDIAL: CutPlane = { n: [-0.97, 0, -0.22], k: 1.5 };
 const PILON_FRONT: CutPlane = { n: [-0.2, 0, 0.98], k: 1.5 };
