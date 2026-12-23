@@ -13,7 +13,7 @@ jobs:
     # フォークからの PR には書き込み権限が渡らず画像を置けないので、描かない
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25 # 描くだけで 7 分ほど。症例とともに延びる
     permissions:
       contents: read
     steps:
@@ -32,7 +32,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 && "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      # 必要なライブラリは実行環境に入っている。--with-deps は apt の配布が遅い日に 8 分かかったので付けない
+      - run: npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 && "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --only-shell chromium
       - run: |
           for d in base head; do (cd $d && pnpm install --frozen-lockfile && pnpm site:build) & pids="$pids $!"; done
           for p in $pids; do wait $p; done
