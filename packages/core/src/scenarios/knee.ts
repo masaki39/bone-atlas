@@ -91,6 +91,19 @@ const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFr
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
+/** ベーカー嚢胞 (左)。膝のうしろから見る */
+const BAKER_FOCUS = ["popliteal_artery3_L", "popliteal_artery7_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const baker = (cyst: "none" | "full" | "empty", torn: boolean, sutured?: boolean): SceneSpec => ({
+  soft: none,
+  jointLigaments: [
+    { kind: "posteromedialMuscles", side: "L" },
+    { kind: "poplitealArtery", side: "L" },
+    { kind: "menisci", side: "L", ...(torn && { torn: true }) },
+    ...(cyst === "none" ? [] : [{ kind: "bakerCyst" as const, side: "L" as const, ...(cyst === "empty" && { moved: true }) }]),
+  ],
+  ...(sutured && { implants: [{ kind: "meniscusSutures", side: "L" }] }),
+});
+
 /** オスグッド病 (左)。ossicles: 骨片が残る、tubercle: 結節の張り出し */
 const OSGOOD_FOCUS = ["patella_band1_L", "patellar_tendon6_L", "tibial_tubercle_screw2_tip_L", "lateral_epicondyle_L"];
 const osgood = (ossicles: boolean, tubercle: number): SceneSpec => ({ soft: none, fractures: [prominentTubercle("L", tubercle)], jointLigaments: [{ kind: "patellarTendon", side: "L", ...(ossicles && { swollen: true }) }, ...(ossicles ? [{ kind: "tubercleOssicles" as const, side: "L" as const }] : [])] });
@@ -1219,6 +1232,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (6.5 mm) of the screws and the shape of the metaphyseal fragment"],
+    },
+  },
+  {
+    id: "baker-cyst",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "ベーカー嚢胞 (左)",
+    name_en: "Baker’s cyst (left)",
+    summary: "膝のうしろの内側で、腓腹筋の内側頭と半膜様筋の腱の間から関節液の袋 (青) が張り出す。関節とは細い口でつながる。膝をうしろから見た図。",
+    points: [
+      "大人では、半月板の断裂や変形性膝関節症など、関節の中の病気に伴うことがほとんど。図には内側半月板の断裂を描いた",
+      "関節の口が弁のように働き、増えた関節液が袋へ流れ込んで戻りにくくなる",
+      "MRI では大人の約 5% に見つかり、年齢とともに増える。症状のないものも多い",
+      "破れるとふくらはぎが急に痛んで腫れ、深部静脈血栓症と紛らわしい。まず超音波で血栓がないかを確かめる",
+      "子どもの嚢胞は関節とつながらず、関節の病気を伴わないものが多い",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: BAKER_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: baker("none", false),
+    after: baker("full", true),
+    beforeLabel: "正常",
+    afterLabel: "ベーカー嚢胞",
+    assumptions: ["嚢胞の大きさ (長さ約 50 mm、幅約 25 mm) と形、首の位置", "腓腹筋の内側頭と半膜様筋の通り道と太さ。腓腹筋の外側頭やほかの筋は描いていない", "半月板の裂ける位置と外れる量"],
+    en: {
+      name: "Baker’s cyst (left)",
+      summary: "A sac of joint fluid (blue) bulges between the medial head of gastrocnemius and the semimembranosus tendon at the back of the knee. A narrow opening connects it to the joint. The knee is seen from behind.",
+      points: [
+        "In adults it almost always accompanies a problem inside the joint, such as a meniscal tear or osteoarthritis. A medial meniscal tear is drawn here",
+        "The opening acts like a valve: excess joint fluid flows into the sac and cannot easily return",
+        "MRI finds one in about 5% of adults, more often with age. Many cause no symptoms",
+        "A rupture causes sudden calf pain and swelling that mimics deep vein thrombosis. Ultrasound is used first to exclude a clot",
+        "In children most cysts do not communicate with the joint and are not linked to joint disease",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Baker’s cyst",
+      assumptions: ["The size (about 50 mm long and 25 mm wide) and shape of the cyst and the position of its neck", "The course and thickness of the medial gastrocnemius and semimembranosus. The lateral gastrocnemius and other muscles are not drawn", "The position of the meniscal tear and its displacement"],
+    },
+  },
+  {
+    id: "baker-cyst-arthroscopic-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "ベーカー嚢胞の関節鏡手術 (左)",
+    name_en: "Arthroscopic treatment of a Baker’s cyst (left)",
+    summary: "関節鏡で、原因になった半月板の断裂を治し、関節と嚢胞の間の弁を切り広げ、しぼんだ袋の壁を取る。膝をうしろから見た図。",
+    points: [
+      "痛みやつっぱりが保存治療で治まらないときに行う。関節の中の病気を合わせて治すことが大切",
+      "弁になっているひだを切り、口を広げて、液が一方向にたまらないようにする",
+      "袋の壁まで取るかどうかは意見が分かれる。まとめた報告の再発は、取った群で 0%、取らない群で 6.4%。合併症は取った群に多い傾向だったが、はっきりした差ではない",
+      "別の 97 例では、超音波での再発は 12.4%、症状を伴う再発は 2.1% だった。軟骨の傷みが強いほど再発しやすい",
+      "切開して袋だけを取る手術では、再発が 63% に上った報告がある",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: BAKER_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: baker("full", true),
+    after: baker("none", false, true),
+    steps: () => [baker("full", false, true), baker("empty", false, true)],
+    stepLabels: ["半月板の断裂を縫う", "弁を切り広げて液を抜く", "袋の壁を取る"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "嚢胞の大きさと形、液が抜けたあとのしぼみ方", "半月板は縫合したものとして描いた (傷んだ部分を切り取ることもある)", "関節鏡や器具と、切り広げた口は描いていない"],
+    en: {
+      name: "Arthroscopic treatment of a Baker’s cyst (left)",
+      summary: "Working through the arthroscope, the surgeon treats the meniscal tear that caused the cyst, cuts and widens the valve between joint and cyst, and removes the wall of the collapsed sac. The knee is seen from behind.",
+      points: [
+        "Done when pain or tightness does not settle with conservative treatment. Treating the problem inside the joint is essential",
+        "The fold that acts as a valve is cut and the opening widened, so fluid no longer collects one way",
+        "Whether to remove the wall as well is debated. In a pooled analysis the cyst recurred in 0% with removal and 6.4% without, while complications tended to be more common with removal, without a clear difference",
+        "In a separate series of 97, 12.4% recurred on ultrasound and 2.1% with symptoms. Severe cartilage damage made recurrence more likely",
+        "Open removal of the sac alone has been followed by recurrence in up to 63%",
+      ],
+      steps: ["Repair the meniscal tear", "Cut and widen the valve to drain the cyst", "Remove the cyst wall"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the cyst and how it collapses once drained", "The meniscus is drawn as repaired; the damaged part may be trimmed instead", "The arthroscope, instruments and widened opening are not drawn"],
     },
   },
   {
