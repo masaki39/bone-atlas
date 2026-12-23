@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `spinal-tuberculosis` and `spinal-tuberculosis-debridement`. Abscesses are now capped in section views.
 - `druj-osteoarthritis`, `sauve-kapandji` and `darrach-procedure`, with `drujArthritis`, `DRUJ_CUTS` and the `drujScrew` implant.
 - `tibiotalocalcaneal-arthrodesis`, with the `hindfootNail` and `hindfootLock` implants.
 - `triple-arthrodesis`, with the `tripleScrew` implant for the talonavicular and calcaneocuboid joints.

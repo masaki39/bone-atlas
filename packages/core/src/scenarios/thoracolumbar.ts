@@ -37,6 +37,29 @@ const METASTASIS_T10: SceneSpec = {
   ghost: ["T10"],
 };
 
+/** 結核性脊椎炎 (T11/12)。前の柱が壊れてくさび状につぶれ、膿が椎体の両側と脊柱管へ広がる */
+const TB_MORPHS: SceneSpec["morphs"] = [
+  { bone: "T11", kind: "erosion", endplate: "inf", amount: 0.34 },
+  { bone: "T12", kind: "wedge", amount: 0.45 },
+  { bone: "T12", kind: "erosion", endplate: "sup", amount: 0.3 },
+];
+const TB_T11: SceneSpec = {
+  pose: { joints: { T11: { discHeight: -0.75, flexion: 24 } } },
+  morphs: TB_MORPHS,
+  soft: {
+    removed: ["T11"],
+    masses: [
+      { bone: "T11", tissue: "abscess", site: "disc" },
+      { bone: "T11", tissue: "abscess", site: "paravertebral", size: 1.25 },
+      { bone: "T12", tissue: "abscess", site: "paravertebral", size: 1.35 },
+      { bone: "T11", tissue: "abscess", site: "epidural", size: 6 },
+      { bone: "T12", tissue: "abscess", site: "epidural", size: 6 },
+    ],
+    cordCompression: { T11: 0.5, T12: 0.5 },
+  },
+  tint: { T11: BONE_TINT, T12: BONE_TINT },
+};
+
 const HIGH_GRADE_L5: SceneSpec = {
   pose: mergePoses(spondylolisthesis("L5", 62), discHeight("L5", -0.45), { pelvicTilt: -16, joints: { L5: { flexion: 24 } } }, changeLordosis(26, "L1", "L5", "uniform")),
   cuts: [{ bone: "L5", kind: "parsDefect" }],
@@ -106,6 +129,86 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["Depth of endplate destruction (28% and 32% of the body height), disc collapse (80%) and added flexion (10°)", "Size and position of the abscess"],
     },
     assumptions: ["終板破壊の深さ (椎体高の 28%・32%)、椎間板高の減少 (80%)、加えた屈曲 (10°)", "膿瘍の大きさと位置"],
+  },
+  {
+    id: "spinal-tuberculosis",
+    category: "disease",
+    topic: "lesion",
+    region: "thoracic",
+    name_ja: "結核性脊椎炎 (T11/12)",
+    name_en: "Spinal tuberculosis T11/12",
+    summary: "結核菌が椎体の前の部分を壊し、つぶれた椎体で背骨が角のように前へ折れる (角状後弯)。膿は椎体の両側と脊柱管へ広がり、脊髄を押す。壊れ方が進んだ状態の図。",
+    points: [
+      "骨と関節の結核の約半分を占める。胸椎と腰椎、とくにその境目に多い",
+      "ゆっくり進む。背中の痛み、熱をもちにくい膿のかたまり (冷膿瘍)、後弯、神経の麻痺が現れる",
+      "結核菌はたんぱく質を溶かす酵素を持たないため、はじめのうちは椎間板が化膿性脊椎炎より残りやすいとされる",
+      "MRI で、境目のはっきりした椎体の横の病変と、壁の薄いなめらかな膿瘍があれば、化膿性より結核を疑う。1 つの所見だけでは決められず、組織や膿を採って確かめる",
+      "治療の柱は抗結核薬。脊髄の障害、強い後弯、不安定な背骨、大きな膿瘍、薬で抑えられない痛みや感染があれば手術を考える",
+    ],
+    groups: TL,
+    focus: vertebraRange("T9", "L2"),
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [L.localKyphosis("T11", "T12"), L.bodyHeight("T12")],
+    before: {},
+    after: TB_T11,
+    beforeLabel: "正常",
+    afterLabel: "結核による破壊",
+    assumptions: ["終板の破壊の深さ (椎体高の 34%・30%)、T12 の前方のつぶれ (45%)、椎間板高の減少 (75%)、加えた屈曲 (24°)", "膿瘍の大きさと位置、脊柱管へ出る厚さ (6 mm)、残った硬膜管の径 (50%)"],
+    en: { name: "Spinal tuberculosis T11/12", summary: "Tuberculosis destroys the front of the vertebral bodies, and the collapsed spine folds forward at a sharp angle (gibbus). Pus spreads to both sides of the bodies and into the canal, where it presses on the spinal cord. An advanced stage is drawn.", points: [
+        "Accounts for about half of bone and joint tuberculosis. The thoracic and lumbar spine are affected most, especially where they meet",
+        "It progresses slowly, with back pain, a cold abscess, kyphosis and neurological deficit",
+        "The bacteria lack proteolytic enzymes, which is thought to be why the disc is spared longer than in pyogenic infection",
+        "On MRI, a well-defined lesion beside the spine and an abscess with a thin, smooth wall suggest tuberculosis rather than pyogenic infection. No single sign is conclusive, so tissue or pus is sampled",
+        "Antituberculous drugs are the mainstay. Surgery is considered for cord deficit, severe kyphosis, instability, a large abscess, or pain or infection that drugs do not control",
+      ], beforeLabel: "Normal", afterLabel: "Tuberculosis", assumptions: ["Depth of endplate destruction (34% and 30% of the body height), anterior collapse of T12 (45%), loss of disc height (75%) and added flexion (24°)", "Size and position of the abscesses, their thickness in the canal (6 mm) and the remaining dural diameter (50%)"] },
+  },
+  {
+    id: "spinal-tuberculosis-debridement",
+    category: "surgery",
+    topic: "fusion",
+    region: "thoracic",
+    name_ja: "結核性脊椎炎の病巣掻爬と前後方固定 (T10–L2)",
+    name_en: "Debridement and combined fusion for spinal tuberculosis, T10–L2",
+    summary: "後方からスクリューとロッドで後弯を戻して固定し、横から膿と壊れた骨を取り除いて、椎体置換ケージと移植骨で前の柱を作り直す。",
+    points: [
+      "目的は、脊髄の圧迫を除くこと、病巣を取り除くこと、後弯を直して背骨を安定させること",
+      "手術だけでは治らない。緊急でなければ抗結核薬を先に 2 週間以上使い、手術のあとも続ける",
+      "前方は病巣を直接見て取り除け、大きな骨を移植できる。後方は後弯を直して保つ力が強い。両方を組み合わせると手術の負担が増える",
+      "病巣が短い範囲で、椎体の壊れ方が軽ければ、後方だけで掻爬と固定をする方法もある。どの方法が後弯をいちばんよく直すかは決まっていない",
+      "前の柱は、自分の骨 (腸骨や肋骨) か、骨を詰めたチタンのケージで支える。ケージは骨粗鬆症などで椎体に沈み込むことがある",
+    ],
+    groups: TL,
+    focus: vertebraRange("T9", "L2"),
+    view: "left",
+    measures: [L.localKyphosis("T11", "L1")],
+    before: TB_T11,
+    after: {
+      ghost: ["T11", "L1"],
+      pose: { joints: { T11: { flexion: 2 } } },
+      morphs: TB_MORPHS,
+      cuts: [{ bone: "T12", kind: "corpectomy", side: "L" }],
+      implants: [{ kind: "corpectomyCage", above: "T11", below: "L1", approach: "lateral" }, ...fusion(["T10", "T11", "L1", "L2"])],
+    },
+    steps: (before, after) => {
+      const rear = after.implants!.filter((i) => i.kind !== "corpectomyCage");
+      return [
+        { ...before, ghost: after.ghost, implants: rear.filter((i) => i.kind === "screw") },
+        { ...before, pose: after.pose, ghost: after.ghost, implants: rear },
+        { ...after, soft: { removed: ["T11", "T12"] }, implants: rear },
+      ];
+    },
+    stepLabels: ["後方から、上下の椎骨にスクリューを入れる", "後弯を戻して、ロッドで固定する", "横から膿と壊れた骨を取り、脊髄の圧迫を除く", "取ったあとを椎体置換ケージと移植骨で支える"],
+    beforeLabel: "手術前",
+    afterLabel: "掻爬・固定後",
+    assumptions: [STEP_ASSUMPTION, "固定する範囲 (上下 2 椎ずつ) と、T12 の椎体を取る範囲", "手術後の並び (結核になる前の骨格に近い角度にした)、ケージの寸法。ケージに詰める移植骨は描いていない"],
+    en: { name: "Debridement and combined fusion for spinal tuberculosis, T10–L2", summary: "Screws and rods placed from behind correct and hold the kyphosis. Pus and destroyed bone are then removed from the side, and the front column is rebuilt with a vertebral body replacement and bone graft.", points: [
+        "The aims are to decompress the cord, clear the infection, correct the kyphosis and stabilize the spine",
+        "Surgery alone does not cure the disease. Unless it is an emergency, antituberculous drugs are given for at least 2 weeks beforehand and continued afterwards",
+        "The front gives a direct view for debridement and room for a large graft; the back corrects and holds the kyphosis better. Combining them makes the operation more demanding",
+        "Debridement and fusion from the back alone is an option when the lesion is short and the bone loss mild. No approach has been shown to correct kyphosis best",
+        "The front column is supported with the patient's own bone (iliac crest or rib) or a titanium cage packed with bone. A cage may subside, for example in osteoporosis",
+      ], steps: ["Insert screws into the vertebrae above and below from behind", "Correct the kyphosis and fix it with rods", "Remove the pus and destroyed bone from the side and free the cord", "Support the gap with a vertebral body replacement and bone graft"], beforeLabel: "Before surgery", afterLabel: "Debrided and fused", assumptions: [STEP_ASSUMPTION_EN, "The levels fused (two above and two below) and the extent of T12 removed", "Alignment after surgery (set close to that of the uninfected model) and the size of the cage. The bone graft packed in the cage is not drawn"] },
   },
   {
     id: "vertebral-metastasis",
