@@ -33,7 +33,7 @@ import foot  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import compartments, fai, femoral_physis, forearm_dislocation, lucl, radius_physis, supracondylar, transitional, wrist_arthritis, wrist_extensors  # noqa: E402
+import compartments, fai, femoral_physis, forearm_dislocation, lucl, pip, radius_physis, supracondylar, transitional, wrist_arthritis, wrist_extensors  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -339,6 +339,7 @@ def main() -> None:
         flexor.add_flexor(lm, meshes, s)
         carpal.add_carpal_tunnel(lm, meshes, s)
         mallet.add_mallet(lm, meshes, s)
+        pip.add_pip(lm, meshes, s)
         phalanx.add_phalanx(lm, meshes, s)
         scapholunate.add_scapholunate(lm, meshes, s)
         wrist_arthritis.add_wrist_arthritis(lm, meshes, s)
