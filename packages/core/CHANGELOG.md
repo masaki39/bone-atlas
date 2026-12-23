@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `total-wrist-arthroplasty`: bone cuts (`totalWristCuts()`) and components (`wristProsthesis`) of a total wrist replacement.
 - `metatarsal-stress-fracture`: a stress fracture of the second metatarsal shaft and its callus (`metatarsalStressFracture()`, `metatarsalCallus`).
 - `floating-shoulder` and `floating-shoulder-fixation`: clavicle and scapular neck fractures (`floatingShoulder()`) and a posterior scapular neck plate (`scapularNeckPlate`).
 - `distal-femoral-osteosarcoma` and `distal-femoral-tumor-resection`: a bone tumour of the distal femur (`femoralTumor`) and its wide resection with an endoprosthesis (`distalFemoralResection()`).

@@ -1530,6 +1530,20 @@ export function proximalRowCarpectomy(side: Side, seated = 1): FractureSpec[] {
   return HAND_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [PROXIMAL_ROW.includes(b) ? { planes: [], removed: true } : hand] }));
 }
 
+/** 人工手関節で橈骨と手根骨を切る高さ (前腕の座標系の u。推定) */
+export const TWA_RADIUS = -42;
+export const TWA_CARPUS = -60;
+
+/** 人工手関節の骨切り。橈骨の関節面と、近位手根列、有頭骨と有鈎骨の頭を取り除く */
+export function totalWristCuts(side: Side): FractureSpec[] {
+  const cut = (planes: CutPlane[]): FragmentSpec[] => [{ planes, removed: true }, { planes: [] }];
+  return [
+    { bone: `radius_${side}`, osteotomy: true, fragments: cut([{ n: [0, -1, 0], k: -TWA_RADIUS }]) },
+    ...PROXIMAL_ROW.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [{ planes: [], removed: true }] })),
+    ...["capitate", "hamate", "trapezium"].map((b): FractureSpec => ({ bone: `${b}_${side}`, osteotomy: true, fragments: cut([{ n: [0, 1, 0], k: TWA_CARPUS }]) })),
+  ];
+}
+
 /** 遠位橈尺関節の不安定: 尺骨の遠位が背側へ浮く (back: mm)。肘の近くを支点に尺骨を傾ける */
 export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
   const lever = 240; // 支点から尺骨頭まで (mm)

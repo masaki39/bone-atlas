@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, METATARSAL_STRESS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -569,6 +569,7 @@ export class Implants {
       case "tmtPlate":
       case "tmtWire":
       case "scapularNeckPlate":
+      case "wristProsthesis":
       case "metatarsalCallus":
       case "claviclePlate":
       case "iliosacralScrew":
@@ -893,6 +894,8 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for === "shortening" ? (spec.bone === "ulna" ? "ulnar_shortening" : "galeazzi") : (spec.for ?? spec.bone)}_plate`, posed: spec.for === "shortening", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
       case "scapularNeckPlate":
         return this.addContouredPlate(ctx, { bone: `scapula_${spec.side}`, prefix: "scapular_plate", side: spec.side, points: 6, screws: [1, 2, 3, 5, 6], ends: [5, 4], radius: 1.35, name: "scapular-neck-plate", lift: 1.3 }, () => ({ half: 4 }));
+      case "wristProsthesis":
+        return this.addWristProsthesis(ctx, spec.side, spec.part);
       case "metatarsalCallus":
         return this.addMetatarsalCallus(ctx, spec.side);
       case "claviclePlate":
@@ -1031,6 +1034,7 @@ export class Implants {
         return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":
         if (spec.at === "impactionLunate" || spec.at === "impactionUlna") return this.addWornJoint(ctx, spec.side, `${spec.at === "impactionUlna" ? "ulnar_head" : "lunate_axis_prox"}_${spec.side}`, 5);
+        if (spec.at === "radiolunate") return this.addWornJoint(ctx, spec.side, `radial_ulnar_corner_${spec.side}`, 8);
         if (spec.at === "acClavicle") return this.addWornJoint(ctx, spec.side, `ac_joint_${spec.side}`, 9, [spec.side === "L" ? 1.1 : -1.1, -0.75, 0]);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
         if (spec.at === "elbowRadius") return this.addWornJoint(ctx, spec.side, `radial_head_center_${spec.side}`, 11, [0, 0.62, 0]);
@@ -2859,6 +2863,50 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 1, 0.3).normalize(), [1, 2]), this.materials.tendon);
     mesh.name = `peroneus-brevis-${side}`;
     this.attach(ctx, `metatarsal5_${side}`, q[8].p.toArray(), mesh);
+  }
+
+  /**
+   * 人工手関節。橈骨の部品 (くぼんだ受け皿とステム)、手根骨の部品 (板・有頭骨に入る柱・第2中手骨と有鈎骨へ入るスクリュー)、間のポリエチレン。
+   * 上から見ると楕円で、橈尺の向きに長い。寸法は推定で、特定の製品ではない
+   */
+  private addWristProsthesis(ctx: SceneContext, side: Side, part: "radius" | "carpus" | "insert"): void {
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const [cl, ca] = [-4, 6]; // 部品の中心 (外側・掌側)
+    const o = at(cl, 0, ca);
+    const basis = new THREE.Matrix4().makeBasis(at(cl + 1, 0, ca).sub(o), at(cl, 1, ca).sub(o), at(cl, 0, ca + 0.72).sub(o)).setPosition(o);
+    /** 輪郭 (中心からの距離, 高さ) を回して作る楕円の部品 */
+    const turned = (points: [number, number][], material: THREE.Material) => {
+      const g = new THREE.LatheGeometry(points.map(([r, u]) => new THREE.Vector2(Math.max(r, 0.001), u)), 56);
+      g.applyMatrix4(basis);
+      if (basis.determinant() < 0) g.setIndex(Array.from(g.index!.array).reverse());
+      g.computeVertexNormals();
+      return new THREE.Mesh(g, material);
+    };
+    /** 関節の面: 中心が u = -56 の楕円の、上の半分 */
+    const dome = (r: number, h: number, from: number) => Array.from({ length: 19 }, (_, i): [number, number] => {
+      const t = from * (1 - i / 18);
+      return [r * Math.sin(t), -56 + h * Math.cos(t)];
+    });
+    const g = new THREE.Group();
+    g.name = `wrist-prosthesis-${part}-${side}`;
+    if (part === "radius") {
+      g.userData.axis = v3(f.up).negate(); // 遠位から入れる
+      g.add(turned([...dome(12.3, 10.3, 0.95).reverse(), [13, -50], [13.5, -49.4], [13.5, TWA_RADIUS], [0, TWA_RADIUS]], this.materials.plate));
+      g.add(cylinderBetween(at(0, TWA_RADIUS + 36, 1), at(-2, TWA_RADIUS - 1, 5.5), 2.6, this.materials.ti, 5));
+      this.attach(ctx, `radius_${side}`, fromLocal(f, [0, TWA_RADIUS + 10, 4]), g);
+      return;
+    }
+    g.userData.axis = v3(f.up);
+    const bone = `capitate_${side}`;
+    if (part === "insert") g.add(turned([...dome(12, 10, Math.PI / 2).reverse(), [12, -57.4], [0, -57.4]], this.materials.polyethylene));
+    else {
+      g.add(turned([[0, -57.4], [12.6, -57.4], [13.2, -58], [13.2, TWA_CARPUS + 0.2], [0, TWA_CARPUS + 0.2]], this.materials.plate));
+      g.add(cylinderBetween(at(-11.5, TWA_CARPUS - 12, 5), at(-11.5, TWA_CARPUS + 1, 6), 2.2, this.materials.ti, 3));
+      for (const [a, b] of [[[1.5, -58, 7], [2.5, -92, 8]], [[-14, -58, 7], [-25, -70, 9]]] as [Vec3, Vec3][]) g.add(cylinderBetween(at(...b), at(...a), 1.75, this.materials.ti, 2));
+    }
+    this.attach(ctx, bone, fromLocal(f, [-11, -66, 5]), g);
   }
 
   /**
