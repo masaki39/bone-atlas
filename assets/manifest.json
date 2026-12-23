@@ -5627,6 +5627,66 @@
       "method": "auto"
     },
     {
+      "id": "tibial_physis_pin1_R",
+      "bone": "tibia_R",
+      "name_en": "Proximal tibial physis pin 1 entry",
+      "name_ja": "脛骨近位骨端線の鋼線 1 の刺入点",
+      "position": [
+        -62.94,
+        -512.53,
+        10.92
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.9
+      }
+    },
+    {
+      "id": "tibial_physis_pin1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Proximal tibial physis pin 1 tip",
+      "name_ja": "脛骨近位骨端線の鋼線 1 の先端",
+      "position": [
+        -100.95,
+        -459.26,
+        4.42
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 5.9
+      }
+    },
+    {
+      "id": "tibial_physis_pin2_R",
+      "bone": "tibia_R",
+      "name_en": "Proximal tibial physis pin 2 entry",
+      "name_ja": "脛骨近位骨端線の鋼線 2 の刺入点",
+      "position": [
+        -94.04,
+        -495.37,
+        4.94
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.73
+      }
+    },
+    {
+      "id": "tibial_physis_pin2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Proximal tibial physis pin 2 tip",
+      "name_ja": "脛骨近位骨端線の鋼線 2 の先端",
+      "position": [
+        -49.31,
+        -459.64,
+        5.98
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.73
+      }
+    },
+    {
       "id": "achilles1_R",
       "bone": "tibia_R",
       "name_en": "Triceps surae and Achilles tendon, point 1",
@@ -24374,6 +24434,66 @@
         -2.46
       ],
       "method": "auto"
+    },
+    {
+      "id": "tibial_physis_pin1_L",
+      "bone": "tibia_L",
+      "name_en": "Proximal tibial physis pin 1 entry",
+      "name_ja": "脛骨近位骨端線の鋼線 1 の刺入点",
+      "position": [
+        61.29,
+        -506.47,
+        9.96
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.56
+      }
+    },
+    {
+      "id": "tibial_physis_pin1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Proximal tibial physis pin 1 tip",
+      "name_ja": "脛骨近位骨端線の鋼線 1 の先端",
+      "position": [
+        101.2,
+        -456.83,
+        6.79
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.56
+      }
+    },
+    {
+      "id": "tibial_physis_pin2_L",
+      "bone": "tibia_L",
+      "name_en": "Proximal tibial physis pin 2 entry",
+      "name_ja": "脛骨近位骨端線の鋼線 2 の刺入点",
+      "position": [
+        95.37,
+        -493.2,
+        11.62
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.72
+      }
+    },
+    {
+      "id": "tibial_physis_pin2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Proximal tibial physis pin 2 tip",
+      "name_ja": "脛骨近位骨端線の鋼線 2 の先端",
+      "position": [
+        50.67,
+        -457.19,
+        7.38
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 6.72
+      }
     },
     {
       "id": "achilles1_L",
