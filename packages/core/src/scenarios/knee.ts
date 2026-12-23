@@ -1,4 +1,4 @@
-import { tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -213,6 +213,16 @@ const OCD_SCREWS: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ ki
 const necrosis = (collapse: number): SceneSpec => ({ ...OCD, fractures: [kneeOsteonecrosis("L", collapse)] });
 /** 骨軟骨柱移植 (左)。膝を曲げ、大腿骨の関節面を前から見る */
 const autograft = (stage: Parameters<typeof kneeOsteochondralAutograft>[1]): SceneSpec => ({ ...OCD, fractures: [kneeOsteochondralAutograft("L", stage)] });
+
+/** 膝蓋腱炎 (左)。外側から見る。released で腱を透かし、swollen も付けると傷んだ所が出る */
+const JUMPER_FOCUS = ["patella_band1_L", "patella_center_L", "patellar_tendon6_L", "lateral_epicondyle_L"];
+const jumper = (sick: boolean, trimmed = false): SceneSpec => ({
+  soft: none,
+  heading: -20,
+  showResected: false,
+  ...(trimmed && { fractures: [trimmedPatellarPole("L")] }),
+  jointLigaments: [{ kind: "patellarTendon", side: "L", released: true, ...(sick && { swollen: true }) }],
+});
 
 /** 腓骨頭の下のトンネル (左)。膝を外側から見る */
 const PERONEAL_FOCUS = ["popliteus1_L", "popliteal_artery5_L", "popliteal_artery8_L", "tibial_tuberosity_L"];
@@ -3619,6 +3629,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Decompressed",
       assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the nerve and the size of the swelling", "How widely the fibrous edge is opened and how far the muscle is moved", "Nerve recovery takes months. A good recovery is shown"],
+    },
+  },
+  {
+    id: "patellar-tendinopathy",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    name_ja: "膝蓋腱炎 (左、ジャンパー膝)",
+    name_en: "Patellar tendinopathy (left, jumper's knee)",
+    summary: "膝蓋骨の下の端のすぐ下で、膝蓋腱のうしろ寄りの中央が傷み (赤)、腱が厚くなる。左膝を外側のやや前から見た図で、腱は透かしてある。",
+    points: [
+      "ジャンプや急な方向転換をくり返すスポーツに多い。まとめた報告では運動選手の 18.3% にあり、一般の人では 0.1%",
+      "炎症よりも変性が主体で、コラーゲン線維の並びが乱れ、細い血管が入り込む",
+      "膝蓋骨の下の端を押すと痛く、ジャンプや着地、しゃがむ動作で痛む",
+      "超音波や MRI で腱の変化が見えるが、症状のない人にも見られる。画像だけでは診断しない",
+      "まず負荷を減らし、少しずつ負荷をかける運動療法を行う。台の上で片脚でゆっくりしゃがむ運動 (エキセントリック運動) などがある",
+    ],
+    groups: GROUPS,
+    focus: JUMPER_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: jumper(false),
+    after: jumper(true),
+    beforeLabel: "正常",
+    afterLabel: "膝蓋腱炎",
+    assumptions: ["傷んだ所の大きさ (約 12 × 15 × 5 mm) と位置", "腱が厚くなる量", "膝蓋下脂肪体と、入り込む血管は描いていない"],
+    en: {
+      name: "Patellar tendinopathy (left, jumper's knee)",
+      summary: "Just below the lower end of the kneecap, the central deep part of the patellar tendon degenerates (red) and the tendon thickens. The left knee is seen from the outer side, slightly in front, with the tendon translucent.",
+      points: [
+        "It is common in sports with repeated jumping and quick turns. In a pooled report it affected 18.3% of athletes and 0.1% of the general population",
+        "Degeneration rather than inflammation is the main change. The collagen fibres lose their order and small blood vessels grow in",
+        "The lower end of the kneecap is tender, with pain on jumping, landing and squatting",
+        "Ultrasound and MRI show the change, but it is also seen in people without symptoms, so imaging alone does not make the diagnosis",
+        "Treatment starts by reducing load and then building it up again with exercise, such as slow single-leg squats on a sloping board (eccentric training)",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Patellar tendinopathy",
+      assumptions: ["The size (about 12 × 15 × 5 mm) and position of the damaged area", "How much the tendon thickens", "The fat pad behind the tendon and the ingrowing vessels are not drawn"],
+    },
+  },
+  {
+    id: "patellar-tendon-debridement",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "膝蓋腱炎の病巣切除 (左)",
+    name_en: "Debridement for patellar tendinopathy (left)",
+    summary: "膝蓋腱のうしろの傷んだ所 (赤) を取り除き、膝蓋骨の下の端を少し削る。左膝を外側のやや前から見た図で、腱は透かしてある。",
+    points: [
+      "6 か月以上の運動療法などで良くならないときに考える。手術をしないで良くなる人が多い",
+      "関節鏡では腱のうしろ側から、切開では腱を縦に割って、傷んだ所に届く",
+      "膝蓋骨の下の端を削る操作を加えることがある",
+      "総説では、成功率は切開で 87%、関節鏡で 91%。競技に戻れた割合は 78% と 82%",
+      "健康な腱は残す。手術のあとも、少しずつ負荷をかけるリハビリが要る",
+    ],
+    groups: GROUPS,
+    focus: JUMPER_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: jumper(true),
+    after: jumper(false, true),
+    steps: () => [jumper(false)],
+    stepLabels: ["腱の傷んだ所を取り除く", "膝蓋骨の下の端を少し削る"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "傷んだ所の大きさと位置", "膝蓋骨を削る範囲", "取り除いたあとの腱は、もとの厚さに戻したように描いている (実際はくぼみや厚みが残る)"],
+    en: {
+      name: "Debridement for patellar tendinopathy (left)",
+      summary: "The damaged tissue on the deep side of the patellar tendon (red) is removed and the lower end of the kneecap is trimmed slightly. The left knee is seen from the outer side, slightly in front, with the tendon translucent.",
+      points: [
+        "Considered when at least 6 months of exercise and other treatment has not helped. Many people recover without surgery",
+        "The damaged area is reached from behind the tendon by arthroscopy, or by splitting the tendon lengthwise in open surgery",
+        "The lower end of the kneecap may be trimmed as well",
+        "A review gives success rates of 87% for open and 91% for arthroscopic surgery, with 78% and 82% returning to sport",
+        "Healthy tendon is preserved. Rehabilitation with gradual loading is still needed after surgery",
+      ],
+      steps: ["Remove the damaged tissue", "Trim the lower end of the kneecap"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After debridement",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and position of the damaged area", "How much of the kneecap is trimmed", "The tendon is drawn back at its original thickness after removal. In reality a hollow or some thickening remains"],
     },
   },
 ];

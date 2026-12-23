@@ -1035,7 +1035,7 @@ export class Implants {
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "patellarTendon":
-        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null, !!spec.swollen);
+        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null, !!spec.swollen && !spec.released, spec.released ? (spec.swollen ? "sick" : "clear") : undefined);
       case "quadricepsTendon":
         return this.addExtensorTendons(ctx, spec.side, spec.torn ? "quadriceps" : null);
       case "patellarTunnels":
@@ -4920,15 +4920,16 @@ export class Implants {
     return ids.map((id) => ({ p: v3(ctx.local(id)), ...(ctx.atlas.landmark(id).meta as { w: number; h: number }) }));
   }
 
-  /** 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。torn: 切れた腱。膝蓋腱は膝蓋骨の下端で、大腿四頭筋腱は膝蓋骨の 12 mm 上で切れて筋が 28 mm 縮む (太さと筋の形、高さと量は推定) */
-  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null, swollen = false): void {
+  /** core: 膝蓋腱炎。腱を透かし、"sick" では膝蓋骨の下の端のすぐ下でうしろへ厚くなり、中に傷んだ所がある (大きさと位置は推定)。
+   * 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。torn: 切れた腱。膝蓋腱は膝蓋骨の下端で、大腿四頭筋腱は膝蓋骨の 12 mm 上で切れて筋が 28 mm 縮む (太さと筋の形、高さと量は推定) */
+  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null, swollen = false, core?: "sick" | "clear"): void {
     // 切れていない膝蓋腱は、膝蓋骨と、脛骨結節 (裂離していればその骨片) のいまの位置を結ぶ
     const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side).map((q, i, all) => {
       if (torn) return q;
       const base = ctx.segmentFor(`tibia_${side}`, all[4].p.toArray());
       const seg = ctx.segmentFor(i < 2 ? `patella_${side}` : `tibia_${side}`, i < 2 ? ctx.local(`patella_center_${side}`) : all[4].p.toArray());
       for (const x of [seg, base]) x.updateWorldMatrix(true, false);
-      return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())).add(new THREE.Vector3(0, 0, swollen ? [0, 2.5, 6, 4, 1, 0][i] : 0)) };
+      return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())).add(new THREE.Vector3(0, 0, swollen ? [0, 2.5, 6, 4, 1, 0][i] : core === "sick" ? [0, -1.7, -1.1, 0, 0, 0][i] : 0)), h: q.h + (core === "sick" ? [0.3, 2, 1.3, 0.2, 0, 0][i] : 0) };
     });
     const quad = this.bellyPath(ctx, "quadriceps", 6, side);
     if (!tendon.length || !quad.length) return;
@@ -4958,11 +4959,33 @@ export class Implants {
     } else {
       // 大腿四頭筋腱が切れると膝蓋骨が下がるので (量は推定)、膝蓋骨に付く端もいっしょに下げてたるませる
       const slack = new THREE.Vector3(0, -4, 1);
-      below.add(mesh(torn ? tendon.map((q, i) => (i < 2 ? { ...q, p: q.p.clone().add(slack) } : q)) : tendon, this.materials.tendon, [3, 3]));
+      below.add(mesh(torn ? tendon.map((q, i) => (i < 2 ? { ...q, p: q.p.clone().add(slack) } : q)) : tendon, core ? Object.assign(this.materials.paleTendon.clone(), { transparent: true, opacity: 0.45, depthWrite: false }) : this.materials.tendon, [3, 3]));
+      if (core === "sick") below.add(this.tendonCore(tendon));
       if (swollen) below.add(mesh(tendon.slice(2, 5), this.materials.inflamed, [6, 6], 1.12));
     }
     this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), above);
     this.attach(ctx, `tibia_${side}`, tendon[4].p.toArray(), below);
+  }
+
+  /** 膝蓋腱炎で傷んだ所。腱の付け根の、うしろ寄りの中央 */
+  private tendonCore(tendon: BellyPoint[]): THREE.Mesh {
+    const geo = new THREE.SphereGeometry(1, 40, 30);
+    const p = geo.getAttribute("position");
+    const [a, b] = [tendon[1].p, tendon[2].p];
+    const along = b.clone().sub(a).normalize();
+    const deep = new THREE.Vector3(1, 0, 0).cross(along).normalize();
+    if (deep.z > 0) deep.negate();
+    const c = a.clone().lerp(b, 0.15).addScaledVector(deep, 1.3);
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const k = 1 + 0.1 * Math.sin(4 * x + 2 * y) * Math.cos(3 * y) + 0.06 * Math.sin(6 * y + z);
+      const q = c.clone().add(new THREE.Vector3(6 * x * k, 0, 0)).addScaledVector(along, -7.5 * y * k).addScaledVector(deep, -2.3 * z * k);
+      p.setXYZ(i, q.x, q.y, q.z);
+    }
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, Object.assign(this.materials.inflamed.clone(), { side: THREE.DoubleSide }));
+    mesh.name = "patellar-tendon-core";
+    return mesh;
   }
 
   /** 上腕二頭筋の長頭・短頭。長頭腱は関節窩の上縁から溝を通る。torn: 切れて筋腹が下がる、fixed: 溝の下に縫い付けて関節の中の部分は切り取る (形は推定) */
