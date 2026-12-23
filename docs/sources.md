@@ -371,6 +371,11 @@
 | 距骨下関節固定術の骨癒合 (多施設) | 91%、骨移植の有無で差なし | 一致 (全文。90.9%、p = 0.612) | [PMC13167702](https://pmc.ncbi.nlm.nih.gov/articles/PMC13167702) |
 | 距骨下関節固定術のかかとの角度 | 外反 約 5° | 一致 (全文。遺体の足での手順) | [PMC7046341](https://pmc.ncbi.nlm.nih.gov/articles/PMC7046341) |
 | 骨がつきにくい原因 | 喫煙・糖尿病・足関節固定術の既往 | 一致 (全文) | [PMC10398992](https://pmc.ncbi.nlm.nih.gov/articles/PMC10398992) |
+| 膝蓋大腿関節症の頻度 | 55 歳超で女性 8%、男性 2% | 一致 (全文。画像だけの調査では 20 歳超で約 25% とする総説もある: PMC12901212) | [PMC13036699](https://pmc.ncbi.nlm.nih.gov/articles/PMC13036699) |
+| 滑車形成不全との関係 | 578 例のうち 78% に crossing sign | 一致 (全文) | [PMC8897539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897539) |
+| 人工膝蓋大腿関節の 10 年後の残存 | 登録データで 85%、全置換術 95% | 一致 (全文) | [PMC12901212](https://pmc.ncbi.nlm.nih.gov/articles/PMC12901212) |
+| 人工膝蓋大腿関節の再置換の理由 | 脛骨との関節の関節症の進行 42% | 一致 (全文。続いて痛み 16%、ゆるみ 13%) | [PMC12167627](https://pmc.ncbi.nlm.nih.gov/articles/PMC12167627) |
+| 人工膝蓋大腿関節が向かない膝 | 大腿骨と脛骨のあいだの関節症 | 一致 (全文) | [PMC8897539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897539) |
 
 ## 作者が確認した推定値
 

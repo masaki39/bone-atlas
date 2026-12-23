@@ -14691,6 +14691,30 @@
       "method": "auto"
     },
     {
+      "id": "patellofemoral_wear_patella_R",
+      "bone": "patella_R",
+      "name_en": "Worn lateral facet of the patella",
+      "name_ja": "膝蓋骨の傷んだ外側の関節面",
+      "position": [
+        -89.55,
+        -430.14,
+        31.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellofemoral_wear_trochlea_R",
+      "bone": "femur_R",
+      "name_en": "Worn lateral trochlea",
+      "name_ja": "大腿骨滑車の傷んだ外側の関節面",
+      "position": [
+        -90.83,
+        -426.87,
+        27.88
+      ],
+      "method": "auto"
+    },
+    {
       "id": "radial_head_center_R",
       "bone": "radius_R",
       "name_en": "Center of the radial head",
@@ -39790,6 +39814,30 @@
         82.31,
         -437.15,
         38.84
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellofemoral_wear_patella_L",
+      "bone": "patella_L",
+      "name_en": "Worn lateral facet of the patella",
+      "name_ja": "膝蓋骨の傷んだ外側の関節面",
+      "position": [
+        89.31,
+        -430.15,
+        31.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "patellofemoral_wear_trochlea_L",
+      "bone": "femur_L",
+      "name_en": "Worn lateral trochlea",
+      "name_ja": "大腿骨滑車の傷んだ外側の関節面",
+      "position": [
+        90.39,
+        -427.1,
+        27.69
       ],
       "method": "auto"
     },
