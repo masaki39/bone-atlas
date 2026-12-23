@@ -1,4 +1,4 @@
-import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { dislocatedHip, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -83,6 +83,12 @@ const FAI_CONTACT = ["klein1_L", "greater_trochanter_L", "acetabular_edge_L", "h
 const camTorn: SceneSpec = { soft: none, heading: 15, fractures: [camFemur("L")], jointLigaments: hipLabrum(true) };
 /** 寛骨臼が骨頭を余分に覆う角度 (度) */
 const OVERCOVERAGE = 14;
+
+/** 発育性股関節形成不全の脱臼 (左)。右の股関節と比べられるように、骨盤の前から見る */
+const DDH_SHIFT = { lateral: 24, up: 40, posterior: 14 };
+const DDH = (m: Parameters<typeof dislocatedHip>[1]): SceneSpec => ({ soft: none, fractures: [acetabularDysplasia("L", { dysplasia: 20 }), dislocatedHip("L", m)] });
+const DDH_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "ASIS_L", "ASIS_R"];
+const DDH_HIDDEN = ["R", "L"].flatMap((x) => ["tibia", "fibula", "patella"].map((b) => `${b}_${x}`));
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -993,6 +999,91 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The length, thickness and flutes of the long stem, and the fracture lines and displacement", "The position and number of the wires. More are used according to the extent of the fracture, and a plate or bone graft may be added", "The cup is left in place"],
+    },
+  },
+  {
+    id: "developmental-hip-dislocation",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "発育性股関節形成不全の脱臼 (左)",
+    name_en: "Developmental dislocation of the hip (left)",
+    summary: "赤ちゃんの股関節で、大腿骨頭が浅い寛骨臼から後ろの上へ外れている。右の正常な股関節と見比べる図。",
+    points: [
+      "発育性股関節形成不全は出生 1000 人に 2〜6 人。浅いだけのもの、外れかけるもの、完全に外れるものまで幅がある",
+      "骨盤位 (逆子)、家族歴、女児が危険因子。左に多い",
+      "骨頭が上へ外れると、太ももが短く見え、股関節が開きにくくなる",
+      "新生児では、外れる向きに押す Barlow テストと、開いて戻す Ortolani テストで不安定さを調べる",
+      "骨頭が寛骨臼に収まっていることが、寛骨臼の発育を促す。骨がまだ写らない時期は超音波で、生後 4〜6 か月からは X 線で調べる",
+    ],
+    groups: GROUPS,
+    focus: DDH_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: DDH(DDH_SHIFT),
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["骨頭がずれる量 (外側へ 24 mm、上へ 40 mm、後ろへ 14 mm。成人の骨の大きさでの値)", "モデルは成人の骨。赤ちゃんの骨頭と寛骨臼は多くが軟骨で、形と割合が違う", "寛骨臼の浅さは、骨頭の中心のまわりに 20° 回して表したもの。関節包・関節唇・大腿骨頭靱帯は描いていない"],
+    en: {
+      name: "Developmental dislocation of the hip (left)",
+      summary: "In an infant, the femoral head lies outside a shallow acetabulum, behind and above it. Compare it with the normal right hip.",
+      points: [
+        "Developmental dysplasia of the hip affects 2–6 per 1,000 births and ranges from a shallow socket to an unstable hip and complete dislocation",
+        "Breech presentation, family history and female sex are risk factors. The left hip is affected more often",
+        "When the head rides up, the thigh looks short and the hip does not open fully",
+        "In newborns, instability is tested by pushing the head out (Barlow) and by abducting the hip to bring it back (Ortolani)",
+        "A head seated in the acetabulum drives the socket to grow. Ultrasound is used while the bone is still cartilage, and radiographs from 4–6 months of age",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["How far the head is displaced (24 mm lateral, 40 mm up and 14 mm back, at the size of an adult bone)", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The shallow socket is drawn by rotating it 20° about the centre of the head. The capsule, labrum and ligament of the head are not drawn"],
+    },
+  },
+  {
+    id: "ddh-closed-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "股関節脱臼の整復と、保つ肢位 (左)",
+    name_en: "Closed reduction of a dislocated hip (left)",
+    summary: "股関節を曲げて開くと、外れた骨頭が寛骨臼へ戻る。装具 (リーメンビューゲル) やギプスは、この曲げて開いた肢位を保つ。",
+    points: [
+      "生後まもなくは、リーメンビューゲル (Pavlik 装具) で治療を始める。股関節を曲げておくと自然に開き、骨頭が収まる",
+      "Ortolani テストで戻る股関節では、85〜92% が装具で整復される",
+      "装具でうまくいかないときは、麻酔をかけて徒手で整復し、両脚を含むギプスで保つ。ある施設では屈曲 100°・外転 45° とし、成功は 52% だった",
+      "開きすぎると骨頭の血流が妨げられ、骨頭壊死の危険が増す",
+      "内側へめくれ込んだ関節唇や大腿骨頭靱帯が、骨頭の戻る場所をふさいでいることがある。このようなときは手術で開いて整復する",
+      "整復できても、寛骨臼の浅さが残ることがある (装具で 19% まで、徒手・観血整復で 22〜33%)。成長が終わるまで見守る",
+    ],
+    groups: GROUPS,
+    focus: DDH_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: DDH(DDH_SHIFT),
+    after: DDH({ flexion: 100, abduction: 45 }),
+    steps: () => [DDH({ lateral: 26, up: 0, posterior: 30, flexion: 90, abduction: 5 })],
+    stepLabels: ["股関節を曲げる。骨頭は寛骨臼のうしろにある", "開きながら前へ押し上げると、骨頭が寛骨臼へ戻る"],
+    beforeLabel: "脱臼",
+    afterLabel: "整復して保つ肢位",
+    assumptions: ["途中の段階での骨頭の位置と、曲げる角度・開く角度", "モデルは成人の骨。赤ちゃんの骨頭と寛骨臼は多くが軟骨で、形と割合が違う", "装具とギプス、反対側の脚の肢位は描いていない (実際は両脚とも曲げて開く)"],
+    en: {
+      name: "Closed reduction of a dislocated hip (left)",
+      summary: "Flexing and abducting the hip brings the dislocated head back into the acetabulum. A Pavlik harness or a cast keeps this flexed, open position.",
+      points: [
+        "Treatment in early infancy starts with a Pavlik harness. With the hip kept flexed, it falls open by itself and the head settles in the socket",
+        "The harness reduces 85–92% of hips that can be brought back with the Ortolani test",
+        "If it fails, the hip is reduced by hand under anaesthesia and held in a cast that includes both legs. One centre used 100° of flexion and 45° of abduction, and succeeded in 52%",
+        "Too much abduction impairs the blood supply of the head and raises the risk of necrosis",
+        "An infolded labrum or the ligament of the head may block the way back. Such a hip is reduced by open surgery",
+        "A shallow socket can remain after reduction (up to 19% after a harness, 22–33% after closed or open reduction), so the hip is followed until growth ends",
+      ],
+      steps: ["Flex the hip. The head lies behind the acetabulum", "Abduct while lifting it forwards, and the head returns to the acetabulum"],
+      beforeLabel: "Dislocated",
+      afterLabel: "Reduced and held",
+      assumptions: ["The position of the head and the angles of flexion and abduction in the intermediate step", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The harness and cast are not drawn, nor is the position of the other leg (both legs are flexed and abducted in practice)"],
     },
   },
 ];

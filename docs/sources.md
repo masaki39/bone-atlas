@@ -354,6 +354,13 @@
 | 取り出した神経の組織 | 痛みのない人の神経と変わらない | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341) |
 | 神経を手前へ追う長さ | 3〜4 cm | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341) |
 | 足の甲から入るときの深横中足靱帯 | 切る。足の裏からは切らない | 一致 (全文) | [PMC9535891](https://pmc.ncbi.nlm.nih.gov/articles/PMC9535891) |
+| 発育性股関節形成不全の頻度 | 出生 1000 人に 2〜6 人 | 一致 (全文) | [PMC8688677](https://pmc.ncbi.nlm.nih.gov/articles/PMC8688677) |
+| 発育性股関節形成不全の危険因子 | 骨盤位・家族歴・女児、左に多い | 一致 (全文) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
+| リーメンビューゲルの整復率 | Ortolani 陽性の股関節で 85〜92% | 一致 (全文) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
+| 装具が無効だったあとの徒手整復 | 成功 52%、ギプスは屈曲 100°・外転 45° | 一致 (全文) | [PMC8384449](https://pmc.ncbi.nlm.nih.gov/articles/PMC8384449) |
+| 整復後に残る寛骨臼の浅さ | 装具で 19% まで、徒手・観血整復で 22〜33% | 一致 (全文) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
+| X 線で調べる時期 | 生後 4〜6 か月から | 一致 (全文) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
+| 開きすぎと骨頭壊死 | 外転が大きいと危険が増す | 一致 (全文。装具では外転 30〜60° に保ち、60° を超えると危険が増す) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
 
 ## 作者が確認した推定値
 
