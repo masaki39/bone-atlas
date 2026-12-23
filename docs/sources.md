@@ -466,6 +466,11 @@
 | 変形治癒で大切な指標 | 掌側傾斜と尺骨の相対的な長さ | 一致 (全文) | [PMC8343722](https://pmc.ncbi.nlm.nih.gov/articles/PMC8343722) |
 | 移植をしない矯正骨切り (20 人) | 傾き 23° → 11°、尺骨の相対的な長さ 3.6 → 0.9 mm、偽関節なし | 一致 (全文) | [PMC4244554](https://pmc.ncbi.nlm.nih.gov/articles/PMC4244554) |
 | 矯正骨切りの開いた量と癒合の時間 | 弱い正の相関 | 一致 (全文) | [PMC11846579](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846579) |
+| 内反肘の頻度 | 顆上骨折の 3〜58% | 一致 (全文。総説的な引用) | [PMC13162004](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162004) |
+| 内反肘の自然経過 | 伸展の変形は 10 歳未満なら直ることがあり、内反は直らない | 一致 (全文) | [PMC13162004](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162004)、[PMC11723758](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723758) |
+| 内反肘の続発症 | 痛み、遅発性尺骨神経麻痺、後外側不安定、外側顆骨折 | 一致 (全文) | [PMC12301707](https://pmc.ncbi.nlm.nih.gov/articles/PMC12301707)、[PMC13162004](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162004) |
+| 内反肘の矯正骨切りの適応と時期 | 内反 10° 超と外見の訴え。受傷から 1 年以上 | 一致 (全文。前者は PMC2740347、後者は PMC13162004) | [PMC2740347](https://pmc.ncbi.nlm.nih.gov/articles/PMC2740347)、[PMC13162004](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162004) |
+| 内反肘の矯正骨切りの合併症 | 13〜34% | 一致 (全文。引用) | [PMC9042831](https://pmc.ncbi.nlm.nih.gov/articles/PMC9042831) |
 
 ## 作者が確認した推定値
 

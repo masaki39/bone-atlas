@@ -710,6 +710,7 @@ export class Implants {
       case "salterGraft":
       case "salterWire":
       case "radiusWedgeGraft":
+      case "cubitusPin":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -878,6 +879,8 @@ export class Implants {
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
+      case "cubitusPin":
+        return this.addElbowPin(ctx, spec.side, `cubitus_pin${spec.index}`);
       case "radiusWedgeGraft":
         return this.addRadiusWedge(ctx, spec.side);
       case "salterGraft":
@@ -1997,6 +2000,12 @@ export class Implants {
   private addElbowPin(ctx: SceneContext, side: Side, id: string, bone = "humerus", out = id.startsWith("lateral") ? 7 : 12, radius = 0.9): void {
     if (!ctx.atlas.landmarks.has(`${id}_tip_${side}`)) return;
     const [a, b] = ["", "_tip"].map((x) => v3(ctx.local(`${id}${x}_${side}`)));
+    if (id.startsWith("cubitus")) {
+      // 骨切りで動いた遠位の骨片の上の刺入点を、鋼線を付ける骨幹の座標に直す
+      const [seg, base] = [a, b].map((p) => ctx.segmentFor(`${bone}_${side}`, p.toArray()));
+      for (const s of [seg, base]) s.updateWorldMatrix(true, false);
+      base.worldToLocal(seg.localToWorld(a));
+    }
     const axis = a.clone().sub(b).normalize();
     const g = new THREE.Group();
     g.name = `${id.replaceAll("_", "-")}-${side}`;

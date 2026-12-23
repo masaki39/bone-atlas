@@ -1,4 +1,4 @@
-import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { tipApexDistance } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
@@ -182,6 +182,25 @@ export function addLegAxisOverlays(viewer: AtlasViewer, side: Side): () => void 
   return () => {
     for (const id of ["leg-axis", "leg-plateau"]) viewer.removeOverlay(id);
     for (const id of ["WBL", "HKA"]) viewer.removeLabel(id);
+  };
+}
+
+/** 肘の外反角: 上腕の軸を肘の先まで延ばした線と、前腕の軸。 */
+export function addCarryingOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`${x}_${side}`);
+  const mid = (g: PointLookup, a: string, b: string) => scale(add(p(g, a), p(g, b)), 0.5);
+  const elbow = (g: PointLookup) => mid(g, "humeral_epicondyle_medial", "humeral_epicondyle_lateral");
+  const out = side === "L" ? 1 : -1;
+  viewer.addOverlay("carrying-arm", (g) => extend(p(g, "humeral_shaft_prox"), p(g, "humeral_shaft_dist"), 0, 190), { color: 0x40c4ff });
+  viewer.addOverlay("carrying-forearm", (g) => [elbow(g), mid(g, "radial_styloid", "ulnar_styloid")], { color: 0xffa940 });
+  viewer.addLabel("CA", (g) => add(elbow(g), [out * 75, 10, 0]), (g) => {
+    const a = carryingAngle(g, side);
+    const [ja, en] = a < 0 ? ["内反", "Varus"] : ["外反", "Valgus"];
+    return `${viewer.locale === "ja" ? ja : en} ${Math.abs(a).toFixed(0)}°`;
+  }, undefined, elbow);
+  return () => {
+    for (const id of ["carrying-arm", "carrying-forearm"]) viewer.removeOverlay(id);
+    viewer.removeLabel("CA");
   };
 }
 

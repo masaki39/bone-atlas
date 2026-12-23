@@ -28,7 +28,7 @@ import {
   addAcromiohumeralOverlay, addCoracoclavicularOverlay,
   addHalluxOverlays,
   addShoulderCenterOverlay,
-  addHumeralNeckOverlays,
+  addCarryingOverlays, addHumeralNeckOverlays,
   addWristOverlays,
   addLegAxisOverlays,
   addCervicalOverlays,
@@ -917,6 +917,8 @@ export class AtlasViewer {
         return addBoehlerOverlays(this, "L");
       case "humeralNeckL":
         return addHumeralNeckOverlays(this, "L");
+      case "carryingL":
+        return addCarryingOverlays(this, "L");
     }
   }
 

@@ -1,5 +1,5 @@
-import { capitellarOcd, comminutedRadialHead, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
-import { STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { capitellarOcd, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
 /** 肘 (左)。肘を伸ばした姿勢。 */
@@ -44,6 +44,10 @@ const SUPRA: SceneSpec = { soft: none, overlays: ["humeralLineL"] };
 const SUPRA_FOCUS = ["olecranon_tip_L", "humeral_front2_L", "dh_lateral_plate7_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band10_L"];
 const supracondylar: SceneSpec = { ...SUPRA, fractures: supracondylarFracture("L", { back: 14, medial: 6, up: 7, extend: 18 }) };
 const SUPRA_PINS: SceneSpec["implants"] = ([1, 3, 2] as const).map((index) => ({ kind: "supracondylarPin", side: "L", index }));
+/** 内反肘 (左)。closed: くさびを閉じた割合 */
+const cubitus = (closed?: number): SceneSpec => ({ soft: none, overlays: ["carryingL"], fractures: cubitusVarus("L", closed) });
+const CUBITUS_FOCUS = ["humeral_shaft_dist_L", "radial_styloid_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L"];
+const CUBITUS_PINS: SceneSpec["implants"] = ([1, 2, 3] as const).map((index) => ({ kind: "cubitusPin", side: "L", index }));
 const CHILD = "モデルは成人の骨。子どもの骨より大きく、成長軟骨と骨化の途中の小頭は表していない";
 const CHILD_EN = "The model is an adult bone. It is larger than a child's and does not show the growth plates or the partly ossified capitellum";
 
@@ -297,6 +301,87 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The entry points and directions of the wires and the length left outside the skin", "The operation is done with the elbow bent; it is drawn straight here"],
+    },
+  },
+  {
+    id: "cubitus-varus",
+    category: "disease",
+    topic: "deformity",
+    region: "elbow",
+    name_ja: "内反肘 (左、顆上骨折の変形治癒)",
+    name_en: "Cubitus varus (left, after a supracondylar fracture)",
+    summary: "小児の上腕骨顆上骨折が内側へ傾いたまま癒合し、肘を伸ばすと前腕が体の側へ向く (銃床変形)。左肘を前から見た図。",
+    points: [
+      "小児の上腕骨顆上骨折で、あとから起こる合併症としていちばん多い。頻度は報告によって 3〜58% と幅が広い",
+      "骨折がずれたまま治ることが主な原因。内旋や伸展の変形を伴うことがある",
+      "伸展の変形は 10 歳未満なら成長で直ることがあるが、内反は自然には直らない",
+      "見た目の問題とされることが多いが、痛み、遅れて出る尺骨神経の麻痺、肘の後外側の不安定、外側顆の骨折の原因にもなる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: CUBITUS_FOCUS,
+    view: "anterior",
+    measures: m("CA-L"),
+    before: { soft: none, overlays: ["carryingL"] },
+    after: cubitus(),
+    beforeLabel: "正常",
+    afterLabel: "内反肘",
+    assumptions: [CHILD, "変形の角度 (正常から内側へ 30°) と、曲がる高さ。このモデルの正常の外反は約 1° と小さいので、数字は前後の差を見る", "内旋と伸展の変形、尺骨神経は描いていない"],
+    en: {
+      name: "Cubitus varus (left, after a supracondylar fracture)",
+      summary: "A supracondylar fracture in a child healed tilted inward, so that the forearm points toward the body when the elbow is straight (gunstock deformity). The left elbow is seen from the front.",
+      points: [
+        "The most common late complication of a supracondylar fracture in children. Reported rates range widely, from 3 to 58%",
+        "It is mainly caused by healing in a displaced position. Internal rotation and extension deformity may accompany it",
+        "Extension deformity can remodel under 10 years of age, but varus does not correct by itself",
+        "Often regarded as cosmetic, it can also lead to pain, tardy ulnar nerve palsy, posterolateral instability of the elbow and fracture of the lateral condyle",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Cubitus varus",
+      assumptions: [CHILD_EN, "The angle (30° inward from normal) and the level of the bend. The normal elbow of this model has only about 1° of valgus, so read the change rather than the value", "Internal rotation, extension deformity and the ulnar nerve are not drawn"],
+    },
+  },
+  {
+    id: "cubitus-varus-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "elbow",
+    name_ja: "内反肘の矯正骨切り (左、外側閉じくさび)",
+    name_en: "Corrective osteotomy for cubitus varus (left, lateral closing wedge)",
+    summary: "上腕骨の遠位で、外側に底のあるくさび形の骨を抜き、閉じて前腕の向きを戻す。外側から鋼線を入れて留める。左肘を前から見た図。",
+    points: [
+      "内反が 10° を超え、見た目や働きに困っているときに考える。骨折から 1 年以上たち、成長の乱れがないことを確かめてから行うことが多い",
+      "切る線は、肘頭がはまるくぼみ (肘頭窩) より上に置く",
+      "内側の皮質を薄く残すと、蝶番になって安定し、尺骨神経も守られる",
+      "外側閉じくさびは簡単で安定した方法だが、外側の骨が出っ張って見えることがある。これを減らすドーム状や階段状の骨切りもある",
+      "合併症は 13〜34% と報告され、手技が複雑なほど多い",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: SUPRA_FOCUS,
+    view: "anterior",
+    measures: m("CA-L"),
+    before: cubitus(),
+    after: { ...cubitus(1), showResected: false, ghost: ["humerus_L"], implants: CUBITUS_PINS },
+    steps: () => [cubitus(0), { ...cubitus(1), showResected: false }],
+    stepLabels: ["肘頭窩の上で、外側からくさび形に骨を切る (ピンク)", "くさびを抜いて閉じ、前腕の向きを戻す", "外側から 3 本の鋼線を入れて留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, CHILD, "くさびの角度 (30°) と高さ。反対側の肘と同じ向きまで戻すものとして描いた", "鋼線の刺入点・向き・太さ・本数。プレートや、スクリューとワイヤーを使う方法もある"],
+    en: {
+      name: "Corrective osteotomy for cubitus varus (left, lateral closing wedge)",
+      summary: "A wedge of bone with its base on the outer side is removed from the distal humerus and the gap is closed to bring the forearm back into line. Wires from the outer side hold it. The left elbow is seen from the front.",
+      points: [
+        "Considered when varus is more than 10° and appearance or function is a problem. Surgeons often wait at least a year after the fracture to rule out a growth disturbance",
+        "The cuts are placed above the olecranon fossa",
+        "A thin hinge of medial cortex left intact adds stability and protects the ulnar nerve",
+        "The lateral closing wedge is simple and stable, but the lateral condyle may look prominent. Dome and step-cut osteotomies aim to reduce this",
+        "Complications are reported in 13–34%, more often with more complex techniques",
+      ],
+      steps: ["Cut a wedge from the outer side above the olecranon fossa (pink)", "Remove the wedge and close the gap to bring the forearm back into line", "Hold it with three wires from the outer side"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The angle (30°) and level of the wedge, drawn as restoring the alignment of the other elbow", "The entry points, directions, thickness and number of the wires. Plates, or screws with a wire loop, are also used"],
     },
   },
   {
