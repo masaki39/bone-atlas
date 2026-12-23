@@ -15,6 +15,7 @@ import { lerpPose, type Pose } from "../pose";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, fractureAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
+import { add, scale } from "../vec";
 import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
 import { Implants } from "./implants";
@@ -508,7 +509,7 @@ export class AtlasViewer {
   /** ランドマークの (変形後の) 骨ローカル座標。 */
   landmarkLocal = (id: string): Vec3 => {
     const l = this.atlas!.landmark(id);
-    const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn || x.bump || x.flatten || x.tether || x.twist || x.waist));
+    const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn || x.bump || x.flatten || x.tether || x.twist || x.waist || x.neck));
     const axes = bent ? fractureAxes(this.atlas!, bent) : null;
     if (bent && axes) return bendPoint(bent, axes, l.position);
     const m = this.morphs.get(l.bone);
@@ -810,7 +811,7 @@ export class AtlasViewer {
     const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e);
     // 骨の曲がりが変わる間は、形から作り直す
     const now = (x: FractureSpec) => this.fractures.find((y) => y.bone === x.bone);
-    if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.twist?.angle ?? 0) !== (now(x)?.twist?.angle ?? 0) || (x.waist?.amount ?? 0) !== (now(x)?.waist?.amount ?? 0) || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0) || (x.tether?.amount ?? 0) !== (now(x)?.tether?.amount ?? 0) || JSON.stringify(x.flatten) !== JSON.stringify(now(x)?.flatten))) {
+    if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.twist?.angle ?? 0) !== (now(x)?.twist?.angle ?? 0) || (x.neck?.angle ?? 0) !== (now(x)?.neck?.angle ?? 0) || (x.waist?.amount ?? 0) !== (now(x)?.waist?.amount ?? 0) || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0) || (x.tether?.amount ?? 0) !== (now(x)?.tether?.amount ?? 0) || JSON.stringify(x.flatten) !== JSON.stringify(now(x)?.flatten))) {
       this.fractures = fractures;
       this.rebuildPieces();
       this.moveFragments(fractures);
@@ -1090,8 +1091,8 @@ export class AtlasViewer {
     const list: THREE.Mesh[] = [];
     let index: ArrayLike<number> = full.geometry.index!.array;
     let normals: ArrayLike<number> = full.geometry.getAttribute("normal").array;
-    if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.waist?.amount) {
-      const bump = spec.bump?.fine ? spec.bump : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : null; // 面を細かく割る範囲
+    if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.waist?.amount || spec.neck?.angle) {
+      const bump = spec.bump?.fine ? spec.bump : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : spec.neck ? { center: add(spec.neck.pivot, scale(spec.neck.dir, (spec.neck.from + spec.neck.to) / 2)), radius: 18 } : null; // 面を細かく割る範囲
       if (bump) {
         const c = fromLocal(f, bump.center ?? [0, 0, 0]);
         const parents: number[] = [];

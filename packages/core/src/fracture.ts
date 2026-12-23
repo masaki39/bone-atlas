@@ -140,11 +140,17 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
 
 /** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist, waist } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, waist, neck } = spec;
   if (waist?.amount) {
     const [l, u, a] = toLocal(f, p);
     const w = 1 - waist.amount * Math.max(0, 1 - ((u - waist.at[1]) / waist.half) ** 2) ** 2;
     if (w !== 1) p = fromLocal(f, [waist.at[0] + (l - waist.at[0]) * w, u, waist.at[2] + (a - waist.at[2]) * w]);
+  }
+  if (neck?.angle) {
+    const q = sub(toLocal(f, p), neck.pivot);
+    const t = Math.max(0, Math.min(1, (dot(q, neck.dir) - neck.from) / (neck.to - neck.from)));
+    const r = (neck.angle * t * t * (3 - 2 * t) * Math.PI) / 180;
+    if (r) p = fromLocal(f, add(neck.pivot, [q[0] * Math.cos(r) - q[1] * Math.sin(r), q[0] * Math.sin(r) + q[1] * Math.cos(r), q[2]]));
   }
   if (twist?.angle) {
     const [l, u, a] = toLocal(f, p);
@@ -257,6 +263,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const tether = b?.tether ?? a?.tether;
     const twist = b?.twist ?? a?.twist;
     const waist = b?.waist ?? a?.waist;
+    const neck = b?.neck ?? a?.neck;
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
@@ -270,6 +277,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
       ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
+      ...(neck && { neck: { ...neck, angle: (a?.neck?.angle ?? 0) + ((b?.neck?.angle ?? 0) - (a?.neck?.angle ?? 0)) * t } }),
       ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),
       ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
       ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
@@ -668,6 +676,60 @@ export function perthesFemur(side: Side, m: { stage: PerthesStage; extrusion?: n
     fragments: [...(varus !== undefined ? [{ planes: [VARUS_CUT], shift: shaft }] : []), ...(stage === "healed" ? [] : [{ planes: PHYSIS, ...move }]), ...epiphysis],
   };
 }
+
+// 小児の内反股 (大腿骨の座標)。数値はすべて推定
+const COXA_NECK = { pivot: [-4, 3.5, -8.7] as Local, dir: [-0.762, 0.648, 0] as Local, from: 10, to: 34, angle: 35 };
+/** 曲がったあとの骨頭の中心 */
+const VARA_HEAD: Local = [-46.3, 7.1, -8.7];
+/** 縦に立った骨端線 (水平から 70°) と、逆 Y 字のもう片方の線。間が三角形の骨片 */
+const VARA_PHYSIS = { n: [-0.94, 0.342, 0] as Local, k: 33, thickness: 2.4 };
+const VARA_LIMB = { n: [-0.8, -0.6, 0] as Local, k: 25.4, thickness: 2 };
+const VARA_LOW: CutPlane[] = [{ n: [-1, 0, 0], k: 22 }, { n: [0, 1, 0], k: -24 }];
+/** 外反骨切り: 小転子の下を横に切り、その上から外側を底辺にした楔を抜く角度 (度) */
+export const COXA_VALGUS = 35;
+/** 楔を閉じるときに、骨幹を切り口に沿って外へずらす量 (mm)。骨幹が近位の骨片の真ん中の下に来る */
+export const COXA_SHAFT_OUT = 6;
+
+/**
+ * 小児の内反股。頸部が曲がって骨頭が下がり、骨端線が縦に立つ。骨頭は寛骨臼に残るので、大腿骨が上がって脚が短くなる。
+ * cut: 外反骨切り。"cut" で切ったところ、"wedge" で楔を抜いたところ、"closed" で楔を閉じて骨頭と骨端線の向きを戻したところ
+ */
+export function coxaVara(side: Side, m: { cut?: "cut" | "wedge" | "closed" } = {}): FractureSpec {
+  const turn = m.cut === "closed" ? -COXA_VALGUS : 0;
+  const move = { pivot: VARA_HEAD, rotate: [0, 0, turn] as Local, shift: HEAD_CENTER.map((v, i) => v - VARA_HEAD[i]) as Local };
+  const r = (turn * Math.PI) / 180;
+  const [l, u] = [VARUS_HINGE[0] - VARA_HEAD[0], VARUS_HINGE[1] - VARA_HEAD[1]];
+  // 骨幹は向きを変えず、近位の骨片の切り口に付いたまま、少し外へずらす
+  const shaft: Local = [COXA_SHAFT_OUT + move.shift[0] + l * Math.cos(r) - u * Math.sin(r) - l, move.shift[1] + l * Math.sin(r) + u * Math.cos(r) - u, 0];
+  const w = (COXA_VALGUS * Math.PI) / 180;
+  const top: Local = [Math.sin(w), -Math.cos(w), 0]; // 楔の上の面の、骨幹の側
+  const { n, k, thickness } = VARA_PHYSIS;
+  const limb = VARA_LIMB;
+  return {
+    bone: `femur_${side}`,
+    neck: COXA_NECK,
+    ...(m.cut && { osteotomy: true }),
+    fragments: [
+      ...(m.cut
+        ? [
+            { planes: [VARUS_CUT], shift: m.cut === "closed" ? shaft : (move.shift.map((v, i) => v - [0, 1.5, 0][i]) as Local) },
+            { planes: [{ n: top, k: dot(top, VARUS_HINGE) }, { n: [1, 0, 0] as Local, k: VARUS_HINGE[0] }], ...move, ...(m.cut === "cut" ? {} : { removed: true }) },
+          ]
+        : []),
+      { planes: [{ n, k }], ...move },
+      { planes: [{ n, k: k - thickness }], material: "cartilage", ...move },
+      { planes: [{ n: limb.n, k: limb.k }, ...VARA_LOW], ...move },
+      { planes: [{ n: limb.n, k: limb.k - limb.thickness }, ...VARA_LOW], material: "cartilage", ...move },
+      { planes: [], ...move },
+    ],
+  };
+}
+
+/** 外反骨切りのプレートの穴とスクリューの先 (大腿骨の座標、変形したあとの骨の上)。1〜3 は近位、4〜7 は骨幹。推定 */
+export const VALGUS_PLATE: [Local, Local][] = [
+  [[27, 6, -9], [-20, 6, -9]], [[24.5, -5, -9], [-20, -2, -9]], [[20, -17, -8], [-15, -12, -9]],
+  [[15.8, -60, -6], [-14, -60, -6]], [[15.1, -74, -6], [-13.5, -74, -6]], [[14.6, -88, -5], [-13.5, -88, -5]], [[14.3, -102, -4], [-13.2, -102, -4]],
+];
 
 /**
  * cam 型の大腿骨 (骨頭と頸部の境の、前上外側の膨らみ)。cam: 0 で正常、1 で膨らんだ形。

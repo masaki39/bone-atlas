@@ -1,4 +1,4 @@
-import { ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -81,6 +81,9 @@ const EXTRUSION = 4;
 const VARUS = 15;
 const perthes = (m: Parameters<typeof perthesFemur>[1]): SceneSpec => ({ fractures: [perthesFemur("L", m)], soft: none, showResected: false });
 const PERTHES_OP_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L", "varus_plate7_L"];
+/** 小児の内反股 (左) */
+const vara = (cut?: "cut" | "wedge" | "closed"): SceneSpec => ({ fractures: [coxaVara("L", { cut })], soft: none, showResected: false, ghost: ["hip_L"], overlays: OVERLAYS });
+const VARA_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L", "varus_plate7_L"];
 /** カップを入れる間、大腿骨をよける量 (外側, 上, 前) */
 const RETRACTED: [number, number, number] = [16, -14, 6];
 
@@ -1038,6 +1041,87 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the wedge opening on the outer side around the medial cortex, the shape of the plate and the number of screws. A wedge may instead be removed from the medial side", "The 15° of varus follows a report that used plates bent by 15–20°. No rotational correction is added", "The bone is an adult one, so its neck–shaft angle is smaller to begin with than a child's (about 130–150° on average)", "How the epiphysis flattens and how far the head moves (4 mm outward)"],
+    },
+  },
+  {
+    id: "coxa-vara",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "小児の内反股 (左、発育性)",
+    name_en: "Developmental coxa vara (left)",
+    summary: "大腿骨の頸部の内側で骨になる働きが弱く、体重がかかるうちに頸部が曲がって骨頭が下がる。骨端線 (水色) は縦に立ち、頸部の下に三角形の骨片ができる。大腿骨が上がるので脚が短くなる。前から見た図。",
+    points: [
+      "約 25,000 人に 1 人とまれ。頸体角が 110° 未満になったもの",
+      "痛みは少なく、歩き始めたあとに、体を揺らす歩き方や脚の長さの差で気づく。中殿筋の付く大転子が高くなり、筋の効きが落ちるため",
+      "骨端線と、左右の股関節を結ぶ水平線のなす角 (HE 角) で進みやすさを見る。正常は平均 16° (0〜25°)",
+      "HE 角が 45° 未満なら自然によくなることがある。45〜59° は経過をみる。60° を超えるか、進むものは手術を考える",
+      "頸部の下の三角形の骨片と、逆 Y 字の線が X 線像の特徴。ただし、はっきりしない例もある",
+    ],
+    groups: GROUPS,
+    focus: VARA_FOCUS,
+    view: "anterior",
+    measures: m("NSA-L"),
+    before: { soft: none, ghost: ["hip_L"], overlays: OVERLAYS },
+    after: vara(),
+    beforeLabel: "正常",
+    afterLabel: "内反股",
+    assumptions: ["頸部の曲がり (35°) と曲がる範囲", "骨端線の位置・傾き (水平から 70°)・厚さと、三角形の骨片の形", "骨は大人のモデル。子どもの骨頭・大転子の軟骨と、寛骨臼の変化は描いていない", "大腿骨の前後の傾き (前捻の減少) は描いていない"],
+    en: {
+      name: "Developmental coxa vara (left)",
+      summary: "Bone forms poorly on the inner side of the femoral neck, so the neck bends under body weight and the head drops. The growth plate (light blue) stands nearly upright and a triangular fragment appears under the neck. The femur rides up and the leg is short. Seen from the front.",
+      points: [
+        "Rare: about 1 in 25,000 children. The neck–shaft angle is below 110°",
+        "There is little pain. A waddling gait or unequal legs is noticed after walking begins, because the high greater trochanter weakens the abductors",
+        "The angle between the growth plate and the horizontal line through both hips (HE angle) shows the risk of progression. The normal mean is 16° (0–25°)",
+        "Below 45° the hip may improve by itself; 45–59° is watched; above 60°, or with progression, surgery is considered",
+        "The triangular fragment and the inverted-Y line under the neck are typical on X-ray, but not every hip shows them clearly",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Coxa vara",
+      assumptions: ["The bend of the neck (35°) and its extent", "The position, slope (70° from horizontal) and thickness of the growth plate, and the shape of the triangular fragment", "The bones are an adult model; the cartilage of a child's head and trochanter and changes of the socket are not drawn", "The reduced forward twist of the femur is not drawn"],
+    },
+  },
+  {
+    id: "coxa-vara-valgus-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "小児の内反股の外反骨切り (左)",
+    name_en: "Valgus osteotomy for coxa vara (left)",
+    summary: "小転子の下で大腿骨を切り、外側を底辺にした楔を抜いて閉じる。縦に立った骨端線が寝て、押しつぶす力を受ける向きに変わる。脚も長くなる。前から見た図。",
+    points: [
+      "ねらいは骨端線の向きを変えること。ずれる力が押しつける力に変わり、頸部が骨になりやすくなる",
+      "HE 角を 38° 以下に直せた子どもでは、95% で再発がなかったという報告がある",
+      "再発は多く、30〜70% とする文献がある。HE 角が十分に直っていないほど再発しやすい",
+      "プレートのほか、鋼線や創外固定でも留められる。スクリューは骨端線を越えないようにする",
+      "大転子が下がるので中殿筋の効きが戻り、歩き方もよくなる",
+    ],
+    groups: GROUPS,
+    focus: VARA_FOCUS,
+    view: "anterior",
+    measures: m("NSA-L"),
+    before: vara(),
+    after: { ...vara("closed"), implants: [{ kind: "valgusOsteotomyPlate", side: "L" }] },
+    steps: (_, after) => [vara("cut"), vara("wedge"), { ...after, implants: [] }],
+    stepLabels: ["小転子の下で大腿骨を切る", "外側を底辺にした楔を抜く", "楔を閉じて、骨端線を寝かせる", "プレートとスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "内反股の形は病気の図と同じ推定", "骨切りの高さと楔の角度 (35°)。この角度で骨端線の傾きが 70° から 35° になる。骨幹を外へずらす量 (6 mm)", "プレートの形と、スクリューの本数・長さ", "骨は大人のモデル。子どもでは小さいものを使う"],
+    en: {
+      name: "Valgus osteotomy for coxa vara (left)",
+      summary: "The femur is cut below the lesser trochanter, and a wedge based on the outer side is removed and closed. The upright growth plate is tipped toward horizontal, so that it is compressed instead of sheared. The leg also becomes longer. Seen from the front.",
+      points: [
+        "The aim is to turn the growth plate. Shear becomes compression, which helps the neck to form bone",
+        "When the HE angle was corrected to 38° or less, 95% of children had no recurrence in one report",
+        "Recurrence is common, 30–70% in the literature, and more likely when the HE angle is not fully corrected",
+        "Wires or an external fixator can be used instead of a plate. Screws must not cross the growth plate",
+        "The greater trochanter comes down, so the abductors work better and the gait improves",
+      ],
+      steps: ["Cut the femur below the lesser trochanter", "Remove a wedge based on the outer side", "Close the wedge to tip the growth plate toward horizontal", "Fix it with a plate and screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the coxa vara is the same estimate as in the disease scenario", "The level of the cut and the angle of the wedge (35°), which takes the slope of the growth plate from 70° to 35°. The outward shift of the shaft (6 mm)", "The shape of the plate and the number and length of the screws", "The bones are an adult model; smaller implants are used in children"],
     },
   },
   {

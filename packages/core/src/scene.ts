@@ -124,6 +124,8 @@ export interface FractureSpec {
   waist?: { at: [number, number, number]; half: number; amount: number };
   /** 骨の長軸のまわりのねじれ (大腿骨の前捻の過大など)。u 座標が from から to へ向けてねじれ、to より遠位は angle 度回る。+: 遠位の前面が外側へ (外旋) */
   twist?: { from: number; to: number; angle: number };
+  /** 大腿骨の頸部の曲がり (小児の内反股)。pivot: 頸部の付け根、dir: 骨頭への向き、その向きに from から to (mm) の間で曲がり、先は angle 度回る。angle +: 骨頭が下がる (内反) */
+  neck?: { pivot: [number, number, number]; dir: [number, number, number]; from: number; to: number; angle: number };
   fragments: FragmentSpec[];
   /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
   osteotomy?: boolean;
@@ -434,6 +436,7 @@ export type ImplantSpec =
   | { kind: "tuberosityAnchors" | "tuberositySutures"; side: Side } // 大結節骨折を挟んで打つアンカー (骨片の内側と下) と、骨片を押さえる糸
   | { kind: "cuffAnchors" | "cuffSutures"; side: Side } // 腱板修復術のアンカー (内側列と外側列) と、腱を押さえる糸
   | { kind: "jonesScrew"; side: Side } // 第5中足骨基部骨折の髄内スクリュー
+  | { kind: "valgusOsteotomyPlate"; side: Side } // 小児の内反股の外反骨切りのプレートとスクリュー
   | { kind: "varusOsteotomyPlate"; side: Side } // 大腿骨近位の内反骨切りのプレートとスクリュー
   | { kind: "humeralShaftPlate"; side: Side } // 上腕骨骨幹部のうしろのプレートとスクリュー
   | { kind: "trapeziusGraft" | "trapeziusGraftSutures" | "trapeziusWeave"; side: Side } // 下部僧帽筋の移行術: 大結節へつなぐ移植腱、大結節で押さえる糸、筋の腱と縫い合わせる糸
