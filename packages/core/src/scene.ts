@@ -421,6 +421,7 @@ export type ImplantSpec =
   | { kind: "thumbUclAnchor" | "thumbUclSuture"; side: Side } // 母指の尺側側副靱帯の修復: 基節骨の底に打つアンカーと、靱帯にかがる糸
   | { kind: "bicepsTenodesisAnchor" | "bicepsTenodesisSuture"; side: Side } // 長頭腱の固定: 上腕骨の溝の下のアンカーと、腱を留める糸
   | { kind: "bicepsTunnel" | "bicepsButton"; side: Side } // 上腕二頭筋遠位腱の縫着: 橈骨粗面の孔と、反対側の皮質に掛けたボタン・糸
+  | { kind: "epicondyleScrew"; side: Side } // 上腕骨内側上顆の骨折を留めるスクリュー
   | { kind: "uclTunnels" | "uclGraft"; side: Side } // 肘の内側側副靱帯の再建 (ドッキング法): 尺骨と上腕骨の骨孔と、通した移植腱・糸
   | { kind: "cuffAnchors" | "cuffSutures"; side: Side } // 腱板修復術のアンカー (内側列と外側列) と、腱を押さえる糸
   | { kind: "jonesScrew"; side: Side } // 第5中足骨基部骨折の髄内スクリュー

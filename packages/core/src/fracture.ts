@@ -2268,6 +2268,17 @@ export function lateralCondyleFracture(side: Side, m: { out?: number; down?: num
   };
 }
 
+/** 上腕骨内側上顆の裂離の面: 内側上顆の付け根を、骨端線に沿って斜めに通る (推定)。これより内側が骨片 */
+const MEDIAL_EPICONDYLE: CutPlane = { n: [-0.94, -0.33, 0.05], k: 17.5 };
+
+/** 小児の上腕骨内側上顆骨折。肘が外反し (valgus: 度)、内側側副靱帯の付いた内側上顆が前腕といっしょに下へ離れる。front: 屈筋に引かれて前へ動く量 (mm) */
+export function medialEpicondyleFracture(side: Side, m: { valgus?: number; front?: number } = {}): FractureSpec[] {
+  const valgus = m.valgus ?? 0;
+  const arm = valgus ? medialElbowOpening(side, valgus) : [];
+  const move = medialElbowOpening(side, valgus)[0].fragments[0];
+  return [{ bone: `humerus_${side}`, frame: `elbow_${side}`, fragments: [{ ...move, planes: [MEDIAL_EPICONDYLE], shift: [valgus ? 1 : 0, 0, m.front ?? 0] }, { planes: [] }] }, ...arm];
+}
+
 // ------------------------------------------------------------ 骨盤輪
 
 /** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */

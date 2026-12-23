@@ -1,4 +1,4 @@
-import { capitellarOcd, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, HAND_BONES, lateralCondyleFracture, medialElbowOpening, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { capitellarOcd, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -54,6 +54,10 @@ const CHILD_EN = "The model is an adult bone. It is larger than a child's and do
 /** 小児の上腕骨外側顆骨折 (左)。前から見る */
 const CONDYLE_FOCUS = ["olecranon_tip_L", "dh_lateral_plate5_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band8_L"];
 const condyleBroken: SceneSpec = { soft: none, fractures: [lateralCondyleFracture("L", { out: 11, down: 0, front: 3, turn: 35 })] };
+
+/** 小児の上腕骨内側上顆骨折 (左)。内側の斜め前から見る */
+const MEDIAL: SceneSpec = { soft: none, heading: -30, jointLigaments: [{ kind: "elbowUcl", side: "L" }] };
+const medialBroken: SceneSpec = { ...MEDIAL, fractures: medialEpicondyleFracture("L", { valgus: 11, front: 2 }) };
 
 /** 外側上顆炎 (左)。外側から見る */
 const EPICONDYLE_FOCUS = ["ecrl1_L", "ecrb3_L", "edc3_L", "olecranon_tip_L", "humeral_epicondyle_lateral_L"];
@@ -475,6 +479,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The entry points, directions and thickness (1.8 mm) of the wires and the length left outside the skin"],
+    },
+  },
+  {
+    id: "medial-epicondyle-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "小児の上腕骨内側上顆骨折 (左)",
+    name_en: "Medial epicondyle fracture of the humerus in a child (left)",
+    summary: "肘が外へ反る力で、内側側副靱帯 (赤) と前腕の屈筋が付く内側上顆が、上腕骨からはがれる。肘の内側が開いた瞬間を、左肘の内側の斜め前から見た図。",
+    points: [
+      "小児の肘の骨折の 11〜20%。9〜14 歳の男子に多い",
+      "約半数は肘の脱臼を伴う。はがれた骨片が関節の中にはさまることがあり (15〜18%)、脱臼が自然に戻ると見落としやすい",
+      "内側上顆のすぐうしろを尺骨神経が通る。小指のしびれや力の入りにくさを確かめる",
+      "関節にはさまっていなければ、ずれが 2 mm を超えていても 3〜4 週のギプスで、手術と変わらない成績だったという報告がある",
+      "ギプスで治すと骨がつかないことが多い (最大 90% という報告) が、症状が出るのは一部",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: UCL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: MEDIAL,
+    after: medialBroken,
+    beforeLabel: "正常",
+    afterLabel: "受傷の瞬間",
+    assumptions: [CHILD, "骨折線の位置と、骨片の動き (前腕といっしょに 11° 外反し、前へ 2 mm)", "骨片を引く前腕の屈筋と、尺骨神経は描いていない"],
+    en: {
+      name: "Medial epicondyle fracture of the humerus in a child (left)",
+      summary: "A valgus force pulls the medial epicondyle, where the ulnar collateral ligament (red) and the forearm flexors attach, off the humerus. The left elbow is drawn from the front and inner side at the moment its inner side opens.",
+      points: [
+        "11–20% of elbow fractures in children, most often in boys aged 9–14 years",
+        "About half come with an elbow dislocation. The fragment can be trapped in the joint (15–18%), and this is easily missed when the dislocation has reduced by itself",
+        "The ulnar nerve runs just behind the medial epicondyle. Check for numbness of the little finger and weakness of the hand",
+        "If the fragment is not trapped, 3–4 weeks in a cast gave results similar to surgery in one report, even with more than 2 mm of displacement",
+        "Without surgery the bone often does not unite (up to 90% in one report), but only some of these cause symptoms",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "At the moment of injury",
+      assumptions: [CHILD_EN, "The position of the fracture line, and the movement of the fragment (11° of valgus together with the forearm, and 2 mm forward)", "The forearm flexors that pull on the fragment and the ulnar nerve are not drawn"],
+    },
+  },
+  {
+    id: "medial-epicondyle-screw-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "上腕骨内側上顆骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a medial epicondyle fracture (left)",
+    summary: "はがれた内側上顆を元の位置に戻し、上腕骨の内側の柱へ向けたスクリュー 1 本で留める。靱帯の付け根が戻り、肘の内側が安定する。",
+    points: [
+      "骨片が関節にはさまったとき、開放骨折、尺骨神経の麻痺、肘が不安定なときは手術を考える",
+      "ずれが何 mm なら手術かは、意見が分かれている",
+      "尺骨神経をよけて守りながら骨片を戻す",
+      "スクリューは肘頭窩 (肘を伸ばしたときに肘頭が入るくぼみ) を避け、内側の柱に入れる。小さい子どもや割れた骨片では鋼線も使う",
+      "しっかり留まれば早く動かし始められる。スクリューの頭が当たって痛むときは抜く",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: UCL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: medialBroken,
+    after: { ...MEDIAL, fractures: medialEpicondyleFracture("L"), ghost: ["humerus_L"], implants: [{ kind: "epicondyleScrew", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["骨片を元の位置に戻す", "内側の柱へ向けてスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD, "骨片の大きさとずれ", "スクリューの位置・向き・長さ (直径 4 mm、約 32 mm)"],
+    en: {
+      name: "Screw fixation of a medial epicondyle fracture (left)",
+      summary: "The avulsed medial epicondyle is returned to its place and held with one screw directed up the medial column of the humerus. This restores the ligament's origin and steadies the inner side of the elbow.",
+      points: [
+        "Surgery is considered for a fragment trapped in the joint, an open fracture, ulnar nerve palsy or an unstable elbow",
+        "How many millimetres of displacement call for surgery is debated",
+        "The ulnar nerve is held aside and protected while the fragment is reduced",
+        "The screw stays in the medial column and avoids the olecranon fossa, the hollow that receives the olecranon in extension. Wires are also used in small children or for a broken fragment",
+        "Secure fixation allows early movement. The screw is removed if its head is painful",
+      ],
+      steps: ["Return the fragment to its place", "Fix it with a screw directed up the medial column"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The size and displacement of the fragment", "The position, direction and length of the screw (4 mm in diameter, about 32 mm long)"],
     },
   },
   {
