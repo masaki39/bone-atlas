@@ -1,4 +1,4 @@
-import { congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -39,6 +39,9 @@ const osteoarthritis: SceneSpec = { fractures: kneeTibia("L", OA), soft: none, o
 /** 人工膝関節の感染 (左) と、2 期的再置換の途中 */
 const replacedKnee = (stage: "implant" | "open" | "spacer"): SceneSpec => ({ fractures: [kneeFemur("L", stage), ...kneeTibia("L", { ...OA, stage })], soft: none, showResected: false });
 const REVISION_FOCUS = [...KNEE, "fixator_femur_pin2_tip_L", "fixator_tibia_pin2_tip_L"];
+/** 人工膝関節の脛骨の部品のゆるみ (左) と再置換。内反して沈む角度は推定 */
+const looseKnee = (stage: "loose" | "open" | "revised"): SceneSpec => ({ fractures: [kneeFemur("L", stage === "open" ? "open" : "implant"), ...looseTibialTray("L", 6, stage, OA)], soft: none, showResected: false });
+const LOOSE_KNEE: SceneSpec = { ...looseKnee("loose"), ghost: ["tibia_L"], implants: [{ kind: "tibialKeel", side: "L", loose: true }], jointLigaments: [{ kind: "keelMembrane", side: "L" }] };
 const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
 
 /** 内側だけの関節症 (単顆置換の対象)。前十字靱帯は残っている */
@@ -706,6 +709,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Infected",
       afterLabel: "Revised",
       assumptions: [STEP_ASSUMPTION_EN, "The components and spacer keep the shape of the original joint. Knee movement may be restricted while the spacer is in place", "Bone defects and the parts that fill them are not drawn. The length and thickness of the stems are also estimates"],
+    },
+  },
+  {
+    id: "knee-tray-loosening",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "人工膝関節のゆるみ (左、脛骨の部品)",
+    name_en: "Aseptic loosening of a knee replacement (left, tibial component)",
+    summary: "感染がないのに、脛骨の受け皿と骨の固定がはがれる。内側の骨がつぶれて受け皿が沈み、膝は内反に戻る。キールのまわりに線維の膜 (赤) ができる。",
+    points: [
+      "人工膝関節をやり直す主な理由の 1 つで、感染と並んで多い。登録制度では、やり直しの 38% (豪州)、26% (スウェーデン)、18.6% (米国) を占める。ここでは脛骨の部品を示す",
+      "体重をかけたときの痛みで気づくことが多い。歩き始めに強い",
+      "X 線で部品と骨のあいだの透ける線が広がっていく、または部品の位置が変わっていれば、ゆるみを考える。細くて変わらない線だけでは決められない",
+      "ゆるみに見えても感染のことがあるので、再置換の前に血液検査と関節液で確かめる",
+      "ポリエチレンの摩耗で出た粉が骨を溶かすことのほか、部品の向きや骨の質、体重も関わる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: KNEE,
+    view: "anterior",
+    measures: [],
+    before: { ...replacedKnee("implant"), ghost: ["tibia_L"], implants: [{ kind: "tibialKeel", side: "L" }] },
+    after: LOOSE_KNEE,
+    beforeLabel: "人工関節",
+    afterLabel: "ゆるみ",
+    assumptions: ["沈む向きと角度 (内反 6°)。前後への傾きや、大腿骨の部品のゆるみは描いていない", "骨とのすき間 (1.5 mm)、線維の膜の厚さと形", "部品の形は、人工膝関節全置換術の図と同じ"],
+    en: {
+      name: "Aseptic loosening of a knee replacement (left, tibial component)",
+      summary: "The bond between the tibial tray and the bone fails without infection. The medial bone collapses, the tray subsides and the knee returns to varus. A fibrous membrane (red) forms around the keel.",
+      points: [
+        "One of the main reasons for revision, along with infection. In national registries it accounts for 38% (Australia), 26% (Sweden) and 18.6% (United States) of revisions. The tibial component is shown here",
+        "It is usually noticed as pain on weight bearing, worst with the first steps",
+        "A radiolucent line that widens between implant and bone, or a change in the position of the implant, suggests loosening. A thin line that does not change is not enough",
+        "Infection can look the same, so blood tests and joint fluid are checked before revision",
+        "Bone is dissolved in response to polyethylene wear particles; the alignment of the parts, bone quality and body weight also matter",
+      ],
+      beforeLabel: "Knee replacement",
+      afterLabel: "Loose",
+      assumptions: ["The direction and angle of subsidence (6° of varus). Tilt to the front or back and loosening of the femoral component are not drawn", "The gap to the bone (1.5 mm) and the thickness and shape of the membrane", "The components have the same shape as in the total knee arthroplasty case"],
+    },
+  },
+  {
+    id: "revision-knee-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "knee",
+    name_ja: "ゆるんだ人工膝関節の再置換術 (左)",
+    name_en: "Revision of a loose knee replacement (left)",
+    summary: "ゆるんだ部品と膜を取り除き、骨幹端の欠損を金属の筒 (コーン)、内側の欠損を金属のかさ上げで埋める。長いステムの付いた部品に替えて、内反を直す。",
+    points: [
+      "部品を抜いて膜を取り除いてから、残った骨を見て欠損の補い方を決める",
+      "深さ 5 mm 未満の欠損はセメントだけでよく、5〜20 mm で受け皿の 25% 以上を支えられないときは金属のかさ上げが目安とされる",
+      "骨幹端まで大きく欠けたときは、多孔質の金属のコーンやスリーブで下から支える",
+      "長いステムは、傷んだ骨幹端から骨幹へ力を逃がす",
+      "靱帯がゆるんでいれば、左右の動きを制限する型の部品を選ぶ",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: REVISION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: LOOSE_KNEE,
+    steps: () => [looseKnee("open"), { ...looseKnee("open"), ghost: ["tibia_L"], implants: [{ kind: "tibialCone", side: "L" }] }],
+    after: { ...looseKnee("revised"), ghost: ["femur_L", "tibia_L"], implants: [{ kind: "tibialCone", side: "L" }, { kind: "tibialKeel", side: "L" }, { kind: "revisionStem", side: "L", bone: "tibia" }, { kind: "revisionStem", side: "L", bone: "femur" }] },
+    stepLabels: ["部品と膜を取り除き、骨の欠損を確かめる", "骨幹端の欠損にコーンを入れる", "内側をかさ上げし、長いステムの付いた部品に替える"],
+    beforeLabel: "ゆるみ",
+    afterLabel: "再置換後",
+    assumptions: [STEP_ASSUMPTION, "骨の欠損の深さ (内側の縁で約 9 mm) と範囲、かさ上げの厚さ (10 mm)", "コーンの大きさと形、ステムの長さと太さ。大腿骨の部品は、固定が良ければ残すこともある", "部品の形は、もとの関節の形をそのまま使った"],
+    en: {
+      name: "Revision of a loose knee replacement (left)",
+      summary: "The loose components and membrane are removed. A metal cone fills the metaphysis and a metal augment the medial defect. Components with long stems replace the old ones and correct the varus.",
+      points: [
+        "Once the components and membrane are out, the remaining bone decides how the defect is filled",
+        "Cement alone is enough for defects under 5 mm. Metal augments are considered for defects 5–20 mm deep that leave at least 25% of the tray unsupported",
+        "Large metaphyseal defects are supported from below with a porous metal cone or a sleeve",
+        "Long stems carry load past the damaged metaphysis to the shaft",
+        "If the ligaments are lax, a more constrained design is chosen",
+      ],
+      steps: ["Remove the components and membrane and assess the bone defect", "Insert a cone into the metaphyseal defect", "Augment the medial side and implant components with long stems"],
+      beforeLabel: "Loose",
+      afterLabel: "Revised",
+      assumptions: [STEP_ASSUMPTION_EN, "The depth (about 9 mm at the medial edge) and extent of the defect and the thickness of the augment (10 mm)", "The size and shape of the cone and the length and thickness of the stems. A well-fixed femoral component is sometimes kept", "The components keep the shape of the original joint"],
     },
   },
   {

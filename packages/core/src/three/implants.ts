@@ -507,6 +507,7 @@ export class Implants {
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
     ganglion: new THREE.MeshStandardMaterial({ color: 0x8fc7d8, roughness: 0.25, transparent: true, opacity: 0.72 }),
     cuffGraft: new THREE.MeshStandardMaterial({ color: 0xe8a24a, roughness: 0.9, transparent: true, opacity: 0.8, side: THREE.DoubleSide }),
+    porous: new THREE.MeshStandardMaterial({ color: 0x5f6b78, roughness: 0.95, metalness: 0.3, side: THREE.DoubleSide }),
     stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
@@ -661,6 +662,7 @@ export class Implants {
       case "ankleFixatorPins":
       case "ankleFixatorBars":
       case "pilonPlate":
+      case "tibialCone":
       case "revisionStem":
       case "lesserTuberosityScrews":
       case "hamstringAnchors":
@@ -1160,6 +1162,8 @@ export class Implants {
         return this.addPelvicFixatorPin(ctx, spec.side);
       case "pelvicFixatorBars":
         return this.addPelvicFixatorBars(ctx);
+      case "tibialCone":
+        return this.addTibialCone(ctx, spec.side);
       case "revisionStem":
         return this.addRevisionStem(ctx, spec.side, spec.bone);
       case "lesserTuberosityScrews":
@@ -1211,6 +1215,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "keelMembrane":
+        return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
       case "hamstrings":
@@ -1859,6 +1865,36 @@ export class Implants {
       g.add(cylinderBetween(at(19.6, u, way * 5.3), at(16.8, u, way * 5.7), 3, this.materials.ti));
     });
     this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_prox_${side}`), g);
+  }
+
+  /** ゆるんだ脛骨の部品のキールと羽根を包む線維の膜。部品といっしょに動く (厚さは推定) */
+  private addKeelMembrane(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    // 高さ・左右の半分の幅・前後の半分の幅
+    const rows = [[-49, 1, 1], [-48, 6, 6], [-44, 8, 8], [-30, 10.5, 9], [-22, 15, 9.5], [-12, 22, 10], [-5, 27, 11], [-4.4, 26, 10]];
+    const rings = rows.map(([u, w, h]) => Array.from({ length: 40 }, (_, i) => {
+      const t = (i / 40) * 2 * Math.PI;
+      return v3(fromLocal(f, [Math.cos(t) * w + 0.04 * u, u, 1.5 + Math.sin(t) * h - 0.05 * u]));
+    }));
+    const mesh = new THREE.Mesh(loft(rings), this.materials.stemMembrane);
+    mesh.name = `keel-membrane-${side}`;
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, 0, 0]), mesh);
+  }
+
+  /** 脛骨の骨幹端の欠損を埋める、多孔質の金属の筒 (下ほど細い。大きさは、このモデルの骨に収まるように決めた推定) */
+  private addTibialCone(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const ring = (t: number, wall: number) => Array.from({ length: 48 }, (_, i) => {
+      const q = (i / 48) * 2 * Math.PI;
+      const [w, h] = [11.5 + 8.5 * t - wall, 11 + 3 * t - wall];
+      return v3(fromLocal(f, [2 - 2 * t + Math.cos(q) * w, -40 + 28 * t, 10 - 5 * t + Math.sin(q) * h]));
+    });
+    const steps = Array.from({ length: 11 }, (_, i) => i / 10);
+    const mesh = new THREE.Mesh(loft([ring(0, 0.6), ring(0.01, 0), ...steps.slice(1).map((t) => ring(t, 0)), ...steps.reverse().map((t) => ring(Math.max(t, 0.08), 3))]), this.materials.porous);
+    mesh.name = `tibial-cone-${side}`;
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -60, 10]), mesh);
   }
 
   /** 再置換の長いステム。髄腔の中心へ向ける (長さと太さは推定) */

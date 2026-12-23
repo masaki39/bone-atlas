@@ -2670,6 +2670,37 @@ export function kneeTibia(side: Side, { varus = 0, narrowing = 0, correction = 0
   ];
 }
 
+/** 脛骨の部品のゆるみで、内側へ沈む支点 (外側の縁、受け皿の底の高さ) と、骨との間のすき間 (mm)、再置換で内側の欠損を埋める金属の厚さと外側の端 (mm)。いずれも推定 */
+const LATERAL_EDGE: Local = [34, (TRAY.k - 34 * TRAY.n[0]) / TRAY.n[1], 0];
+const LOOSE_GAP = 1.5;
+const AUGMENT = { thickness: 10, edge: -8 };
+
+/**
+ * 人工膝関節の脛骨の部品のゆるみと、再置換。collapse: 内側の骨がつぶれて、部品に対して脛骨が内反する角度 (度)。
+ * loose: ゆるんだ状態、open: 部品を抜いて向きを戻し、欠けた骨が見える状態、revised: 内側の欠損を金属のかさ上げ、残りをセメントで埋めた状態
+ */
+export function looseTibialTray(side: Side, collapse: number, stage: "loose" | "open" | "revised", m: { varus?: number; correction?: number } = {}): FractureSpec[] {
+  const correction = m.correction ?? 0;
+  const [tibia, fibula] = kneeTibia(side, { ...m, stage: stage === "open" ? "open" : "implant" });
+  const spin = ([l, u, a]: Local, deg: number): Local => {
+    const r = (deg * Math.PI) / 180;
+    return [l * Math.cos(r) - u * Math.sin(r), l * Math.sin(r) + u * Math.cos(r), a];
+  };
+  const about = (p: Local, c: Local, deg: number): Local => spin([p[0] - c[0], p[1] - c[1], p[2] - c[2]], deg).map((v, i) => v + c[i]) as Local;
+  // 矯正 (内側の縁が支点) のあとに、外側の縁を支点に内反する動き
+  const sunk = about(MEDIAL_EDGE, LATERAL_EDGE, -collapse);
+  const loose = { pivot: MEDIAL_EDGE, rotate: [0, 0, correction - collapse] as Local, shift: sunk.map((v, i) => v - MEDIAL_EDGE[i]) as Local };
+  // つぶれた骨の面: 沈んだ姿勢で受け皿の底に平行になる面を、もとの骨の座標に戻したもの
+  const n = spin(TRAY.n, collapse - correction);
+  const q = about(LATERAL_EDGE, MEDIAL_EDGE, -correction);
+  const worn: CutPlane = { n, k: n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - LOOSE_GAP };
+  const [insert, tray, cut, rest] = tibia.fragments;
+  if (stage === "loose") return [{ ...tibia, fragments: [insert, tray, { ...cut, planes: [worn] }, loose].map((x) => ({ planes: [], ...x })) }, { ...fibula, fragments: [{ planes: [], ...loose }] }];
+  if (stage === "open") return [{ ...tibia, fragments: [insert, tray, { ...cut, planes: [worn] }, rest] }, fibula];
+  const [bone] = cut.planes;
+  return [{ ...tibia, fragments: [insert, tray, cut, { ...rest, planes: [{ n: bone.n, k: bone.k - AUGMENT.thickness }, { n: [-1, 0, 0], k: -AUGMENT.edge }], material: "metal" }, { ...rest, planes: [worn], material: "cement" }, rest] }, fibula];
+}
+
 // ------------------------------------------------------------ 単顆置換 (内側)
 
 /** 内側の顆だけの骨切り: 遠位・後方・その間の斜め。顆間窩より内側で、前は膝蓋骨と向き合う面の手前まで (mm。推定) */
