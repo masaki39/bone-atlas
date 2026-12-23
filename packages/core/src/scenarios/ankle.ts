@@ -1,4 +1,4 @@
-import { bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -131,6 +131,10 @@ const TALUS: SceneSpec = { soft: none, heading: -32 };
 const TALUS_FOCUS = ["calcaneal_tuberosity_R", "talar_medial_screw_entry_R", "medial_malleolus_R", "ankle_center_R"];
 const TALUS_HIDDEN = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
 const talusBroken: SceneSpec = { ...TALUS, fractures: talarNeckFracture("R", { plantar: 14, medial: 3, distal: 3, forward: 1 }) };
+/** 距骨の壊死 (右)。滑車のまん中を通る矢状断を内側から見る */
+const talarDead = (m: Parameters<typeof talarNecrosis>[1]): SceneSpec => ({ ...TALUS, showResected: false, fractures: talarNecrosis("R", m) });
+const TALAR_COLLAPSED = talarDead({ stage: "necrosis", collapse: 4 });
+const TALAR_SECTION = { landmark: "ankle_wear_dome_R", plane: "sagittal", fill: true } as const;
 const TALAR_SCREWS: ImplantSpec[] = (["medial", "lateral"] as const).map((at) => ({ kind: "talarScrew", side: "R", at }));
 
 /** 距骨滑車の骨軟骨損傷 (右)。脛骨と腓骨を外して上から見る / 前額断で、内果の骨切りと移植の深さを見る */
@@ -2098,6 +2102,94 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reattached",
       assumptions: [STEP_ASSUMPTION_EN, "The position and angle of the calcaneal cut", "The position, length (14 mm) and diameter of the anchors and the suture pattern"],
+    },
+  },
+  {
+    id: "talar-osteonecrosis",
+    category: "disease",
+    topic: "lesion",
+    region: "ankle",
+    name_ja: "距骨の壊死 (右)",
+    name_en: "Osteonecrosis of the talus (right)",
+    summary: "距骨体の血流が途絶えて骨が死に (紫)、やがて滑車がつぶれて足首の関節が合わなくなる。滑車のまん中を通る矢状断を、内側から見た図。",
+    points: [
+      "多くは距骨頸部の骨折のあとに起こる。けがのない人では、ステロイドの使用、アルコール、全身性エリテマトーデス、鎌状赤血球症などが背景になる",
+      "骨折から 6〜12 週たっても、滑車の軟骨の下に透ける帯 (Hawkins 徴候) が見えなければ疑い、MRI で確かめる",
+      "Ficat–Arlet 分類は、I 期: X 線では分からない、II 期: 骨硬化や嚢胞があるが形は保たれる、III 期: 軟骨の下がつぶれる、IV 期: 関節症が進む",
+      "つぶれる前は、体重をかけない治療や、骨に孔をあけて圧を下げる手術 (圧迫除去) で関節を残すことを目指す",
+      "つぶれて痛みが強ければ、足関節から後足部の固定術か、人工距骨を考える",
+    ],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    section: TALAR_SECTION,
+    view: "left",
+    measures: [],
+    before: TALUS,
+    after: TALAR_COLLAPSED,
+    steps: () => [talarDead({ stage: "necrosis" })],
+    stepLabels: ["距骨体が壊死する。形はまだ保たれている", "滑車がつぶれ、脛骨が下がる"],
+    beforeLabel: "正常",
+    afterLabel: "圧潰",
+    assumptions: ["壊死の広さと形。実際は一部だけのことも、距骨全体に及ぶこともある", "つぶれる量 (4 mm) と形。脛骨と腓骨も同じだけ下げた", "軟骨と、脛骨の側の関節症は描いていない"],
+    en: {
+      name: "Osteonecrosis of the talus (right)",
+      summary: "The body of the talus loses its blood supply and dies (purple). Later the dome collapses and the ankle joint no longer fits. Sagittal section through the middle of the dome, seen from the inner side.",
+      points: [
+        "Most cases follow a talar neck fracture. Without an injury, steroid use, alcohol, systemic lupus erythematosus and sickle cell disease are among the causes",
+        "Suspect it if no lucent band appears beneath the cartilage of the dome (Hawkins sign) 6–12 weeks after a fracture, and confirm it with MRI",
+        "Ficat and Arlet stages: I not visible on radiographs, II sclerosis or cysts with the shape kept, III subchondral collapse, IV arthritis",
+        "Before collapse, the aim is to keep the joint by avoiding weight-bearing or by drilling the bone to lower its pressure (core decompression)",
+        "After collapse with severe pain, fusion of the ankle and hindfoot or a talar replacement is considered",
+      ],
+      steps: ["The body of the talus dies, but keeps its shape", "The dome collapses and the tibia sinks"],
+      beforeLabel: "Normal",
+      afterLabel: "Collapse",
+      assumptions: ["The extent and shape of the necrosis; it may involve only a part or the whole talus", "The amount (4 mm) and shape of the collapse. The tibia and fibula are lowered by the same amount", "Cartilage and arthritis on the tibial side are not drawn"],
+    },
+  },
+  {
+    id: "total-talar-replacement",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "ankle",
+    name_ja: "人工距骨置換術 (右)",
+    name_en: "Total talar replacement (right)",
+    summary: "つぶれた距骨を丸ごと取り除き、反対側の距骨の CT から作ったセラミックの人工距骨 (水色) に置き換える。足首と足の動きを残し、脚の長さも戻す。滑車のまん中を通る矢状断を、内側から見た図。",
+    points: [
+      "距骨の壊死で滑車がつぶれ、痛みの強い人が対象。固定術と違って関節の動きが残り、早くから体重をかけられる",
+      "健側の CT を左右反転して、一人ずつの形に作る。できあがるまで 4〜5 週かかる",
+      "距骨は靱帯を切り離し、いくつかに割って取り出す。人工距骨は骨に固定せず、まわりの骨の形と靱帯で支える",
+      "手術のあと 3 週は、歩けるギプスで固定する",
+      "55 足関節の報告では、足部の点数 (JSSF、100 点満点) が 42 点から 89 点に上がった。まわりの骨の関節面が傷むことがあり、脛骨の側も傷んでいれば人工足関節と組み合わせる",
+    ],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    section: TALAR_SECTION,
+    view: "left",
+    measures: [],
+    before: TALAR_COLLAPSED,
+    after: talarDead({ stage: "replaced" }),
+    steps: () => [talarDead({ stage: "removed" })],
+    stepLabels: ["距骨を丸ごと取り除く", "人工距骨をはめる。関節の高さが戻る"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "人工距骨は、このモデルのもとの距骨と同じ形にした", "手術前につぶれた量 (4 mm)。切り離す靱帯と軟骨は描いていない"],
+    en: {
+      name: "Total talar replacement (right)",
+      summary: "The collapsed talus is removed whole and replaced with a ceramic talus (light blue) made from a CT scan of the other side. Ankle and foot motion are kept and leg length is restored. Sagittal section through the middle of the dome, seen from the inner side.",
+      points: [
+        "For severe pain after collapse of the dome in osteonecrosis. Unlike fusion, it keeps motion and allows early weight-bearing",
+        "It is made for each patient from a mirrored CT scan of the healthy side, which takes 4–5 weeks",
+        "The talus is freed from its ligaments and taken out in pieces. The implant is not fixed to bone; the shape of the neighbouring bones and the ligaments hold it",
+        "A walking cast is worn for 3 weeks after surgery",
+        "In a report of 55 ankles, the JSSF foot score (out of 100) rose from 42 to 89. The joint surfaces of the neighbouring bones may wear; if the tibial side is also damaged, it is combined with an ankle replacement",
+      ],
+      steps: ["Remove the whole talus", "Insert the ceramic talus, which restores the joint height"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "The implant has the same shape as the original talus of this model", "The preoperative collapse (4 mm). Divided ligaments and cartilage are not drawn"],
     },
   },
   {

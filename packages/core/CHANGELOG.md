@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `talar-osteonecrosis` and `total-talar-replacement`, with `talarNecrosis` and the fragment material `ceramic`.
 - `femoral-head-insufficiency-fracture`, with `insufficiencyFracture`.
 - `central-cord-injury`, with the mass site `intramedullary` and the tissue `contusion`.
 - `retro-odontoid-pseudotumor` and `retro-odontoid-pseudotumor-fusion`, with the mass site `dens`, the tissue `pannus`, and C1 laminectomy that removes the posterior arch.

@@ -701,6 +701,10 @@
 | 大腿骨頭の軟骨下脆弱性骨折の起こる人と MRI | 高齢の女性・骨粗鬆症。関節面に凸の、とぎれた低信号の線 | 一致 (全文) | [PMC9715932](https://pmc.ncbi.nlm.nih.gov/articles/PMC9715932) |
 | 体重をかけない期間 | 6〜8 週で治るものが多い | 一致 (全文) | [PMC7195931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7195931) |
 | はじめからつぶれていた割合と、人工股関節になった割合 | 31 関節中 13 関節と 15 関節 | 一致 (全文) | [PMC3991806](https://pmc.ncbi.nlm.nih.gov/articles/PMC3991806) |
+| 骨頭壊死と軟骨下脆弱性骨折の線の形 | 壊死の境は関節面に対して凹、脆弱性骨折は凸 (例外あり) | 検索の要約で確認 | [PMC4596207](https://pmc.ncbi.nlm.nih.gov/articles/PMC4596207) |
+| 距骨の壊死の原因・病期・治療 | 距骨頸部骨折のあとが多い。Ficat–Arlet の I・II 期は関節を残し、III・IV 期は固定か置換 | 一致 (全文) | [PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
+| 人工距骨の作り方と術後 | 健側の CT から 4〜5 週で作る。歩けるギプスを 3 週 | 一致 (全文) | [PMC7111156](https://pmc.ncbi.nlm.nih.gov/articles/PMC7111156) |
+| 人工距骨の成績 | 55 足関節で JSSF が 42.2 点から 89.1 点 | 一致 (別の論文の全文にある引用で確認) | [PMC9929920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9929920) |
 
 ## 作者が確認した推定値
 

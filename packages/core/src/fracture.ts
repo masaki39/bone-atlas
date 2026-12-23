@@ -1418,6 +1418,31 @@ export function talarNeckFracture(side: Side, m: { plantar?: number; medial?: nu
   }));
 }
 
+/** 距骨体の壊死: 頸部の骨折の面より少しうしろで、距骨下関節の近くを残した上の部分 (推定) */
+const TALAR_NECROSIS: CutPlane[] = [{ n: [0.12, 0.12, -0.985], k: -25 }, { n: [0, 0.97, 0.24], k: 9 }];
+/** つぶれる範囲の中心 (滑車の面) */
+const TALAR_COLLAPSE: Local = [-14, 22, 9];
+
+/**
+ * 距骨の壊死と人工距骨。stage "necrosis": 壊死部の色だけ変わる (collapse: 滑車がつぶれて低くなる量 (mm)。脛骨と腓骨も同じだけ下がる)、
+ * "removed": 距骨を取り除いた状態、"replaced": 同じ形のセラミックに置き換えた状態
+ */
+export function talarNecrosis(side: Side, m: { stage: "necrosis" | "removed" | "replaced"; collapse?: number }): FractureSpec[] {
+  const { stage, collapse = 0 } = m;
+  const frame = `heel_${side}`;
+  const bone = `talus_${side}`;
+  if (stage !== "necrosis") return [{ bone, frame, fragments: [{ planes: [], whole: true, ...(stage === "removed" ? { removed: true } : { material: "ceramic" as const }) }] }];
+  return [
+    {
+      bone,
+      frame,
+      bump: { dir: [0, 1, 0], half: 0, center: TALAR_COLLAPSE, radius: 24, rise: -collapse, amount: collapse ? 1 : 0, swell: true, fine: true },
+      fragments: [{ planes: TALAR_NECROSIS, material: "necrotic" }, { planes: [] }],
+    },
+    ...["tibia", "fibula"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift: [0, -collapse, 0] }] })),
+  ];
+}
+
 /** 距骨滑車の内側の骨軟骨損傷: 中心 (外側・前) と、かけらの半径・底の高さ (滑車の面は 21 mm あまり)。場所と大きさは推定 */
 const DOME_LESION = { l: -25, a: 11, radius: 5.5, bottom: 16.5 };
 /** 移植する骨軟骨柱の半径と、底の高さ (深さ 11 mm ほど) */
