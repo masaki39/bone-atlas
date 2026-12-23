@@ -17,6 +17,7 @@ import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type 
 import type { Side, Vec3 } from "../types";
 import { anchorWorld, buildTube, markMaterial, MATERIALS, roundedHex, Strut, type Anchor, type SceneContext } from "./context";
 import { cutSolid } from "./solid";
+import { OCCIPITAL_ARM, OCCIPITAL_PLATE, OCCIPITAL_SCREW } from "../upperCervical";
 
 const v3 = (p: Vec3) => new THREE.Vector3(...p);
 
@@ -821,6 +822,7 @@ export class Implants {
       case "plate":
         out.copy((object.userData.axis as THREE.Vector3 | undefined) ?? new THREE.Vector3(0, 0, 1));
         break;
+      case "occipitalPlate":
       case "rod":
       case "interspinous":
         out.set(0, 0, -1);
@@ -861,6 +863,8 @@ export class Implants {
     switch (spec.kind) {
       case "screw":
         return this.addScrew(ctx, spec);
+      case "occipitalPlate":
+        return this.addOccipitalPlate(ctx);
       case "odontoidScrew":
         return this.addLagScrew(ctx, "odontoid_screw_entry", "odontoid_screw_tip", spec.diameter ?? SCREW_DIAMETER.odontoid, "screw-odontoid");
       case "parsScrew":
@@ -1542,6 +1546,31 @@ export class Implants {
     this.attach(ctx, ownerBone, ctx.local(eid), body);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical, tulip, home: tulip.position.clone() });
+  }
+
+  /** 後頭骨の正中のプレートとスクリュー、左右のロッドの受け。後頭骨と一緒に (環椎に付けて) 動かす。 */
+  private addOccipitalPlate(ctx: SceneContext): void {
+    const spots: Record<string, Vec3> = {};
+    OCCIPITAL_PLATE.forEach(({ at, out }, i) => {
+      spots[`occipital_plate${i + 1}`] = at;
+      spots[`occipital_plate${i + 1}_tip`] = at.map((v, k) => v - out[k] * OCCIPITAL_SCREW) as Vec3;
+    });
+    const screws = OCCIPITAL_PLATE.flatMap((x, i) => (x.screw ? [i + 1] : []));
+    this.addContouredPlate(ctx, { bone: "C1", prefix: "occipital_plate", points: OCCIPITAL_PLATE.length, screws, ends: [2, 2], radius: 2, name: "occipital-plate", lift: 1, spots }, () => ({ half: 5 }));
+    const { l, u, a, out } = OCCIPITAL_ARM;
+    const dir = v3(out).normalize();
+    for (const side of ["L", "R"] as const) {
+      const foot = new THREE.Vector3(-1 + (side === "L" ? l : -l), u, a);
+      const at = (d: number) => foot.clone().addScaledVector(dir, d);
+      const g = new THREE.Group();
+      g.name = `occipital-arm-${side}`;
+      g.userData.axis = dir.clone();
+      g.add(cylinderBetween(v3(OCCIPITAL_PLATE[3].at).addScaledVector(dir, 2), at(2.5), 2, this.materials.plate));
+      const tulip = cylinderBetween(at(1.5), at(9), 3.8, this.materials.ti);
+      g.add(tulip);
+      this.attach(ctx, "C1", foot.toArray(), g);
+      this.screws.push({ side, bone: "C1", head: { bone: "C1", p: at(6).toArray() }, cervical: true, tulip, home: tulip.position.clone() });
+    }
   }
 
   /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。ロッドとはつながない。 */

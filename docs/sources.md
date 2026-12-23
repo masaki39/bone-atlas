@@ -685,6 +685,11 @@
 | HE 角の正常値と手術の目安 | 正常 16° (0〜25°)、60° 超か進行で手術 | 一致 (全文) | [PMC6701436](https://pmc.ncbi.nlm.nih.gov/articles/PMC6701436) |
 | HE 角の 45° 未満・45〜59° の扱い | 45° 未満は自然によくなることがある。45〜59° は経過観察 | 検索の要約で確認 (元の論文は未確認) | [PMC6494758](https://pmc.ncbi.nlm.nih.gov/articles/PMC6494758) |
 | 外反骨切り後の再発 | 30〜70%。HE 角 38° 以下に直せた 95% で再発なし | 一致 (全文、引用された数値) | [PMC3800519](https://pmc.ncbi.nlm.nih.gov/articles/PMC3800519) |
+| 頭蓋底陥入の McGregor 線の目安 | 歯突起の先端が線より 4.5 mm を超えて上 | 一致 (全文) | [PMC13255112](https://pmc.ncbi.nlm.nih.gov/articles/PMC13255112) |
+| リウマチの偽の安定化 | 沈むにつれて環椎の前方へのずれが減るが、予後は悪い | 一致 (全文) | [PMC13255112](https://pmc.ncbi.nlm.nih.gov/articles/PMC13255112) |
+| 外後頭隆起の厚さ | 平均およそ 16 mm (16.1 mm と 16.15 mm) | 一致 (全文 2 件) | [PMC6197469](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197469)、[PMC9388808](https://pmc.ncbi.nlm.nih.gov/articles/PMC9388808) |
+| 後頭頸椎固定のあとの飲み込みにくさ | 早期に 26.4%。C1–C2 固定のおよそ 2 倍 | 一致 (全文 2 件) | [PMC10140007](https://pmc.ncbi.nlm.nih.gov/articles/PMC10140007)、[PMC12676245](https://pmc.ncbi.nlm.nih.gov/articles/PMC12676245) |
+| 頭の角度と飲み込みにくさ | 後頭骨と C2 のなす角が手術前より小さくなると起こりやすい | 一致 (全文。7 研究のうち 6 件) | [PMC10140007](https://pmc.ncbi.nlm.nih.gov/articles/PMC10140007) |
 
 ## 作者が確認した推定値
 

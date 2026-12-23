@@ -1272,6 +1272,16 @@
       "fma": "FMA4066",
       "file": "models/vertebral_artery_L.glb",
       "vertices": 489
+    },
+    {
+      "id": "occiput",
+      "name_en": "Occipital bone",
+      "name_ja": "後頭骨",
+      "kind": "bone",
+      "side": null,
+      "fma": "FMA52735",
+      "file": "models/occiput.glb",
+      "vertices": 6995
     }
   ],
   "landmarks": [

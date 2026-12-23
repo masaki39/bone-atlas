@@ -312,6 +312,14 @@ export const atlantodentalInterval = (get: PointLookup): number => dot(sub(get("
 /** 後方の環椎歯突起間距離 PADI (mm): 歯突起後面と C1 後弓前面の間隔 (脊髄の入る余地)。 */
 export const posteriorAtlantodentalInterval = (get: PointLookup): number => dot(sub(get("C1_canal_ant"), get("C1_canal_post")), densAxis(get));
 
+/** 歯突起の先端と McRae 線 (大後頭孔の前縁と後縁を結ぶ線) の距離 (mm)。先端が線より上 (頭蓋の中) のとき正。 */
+export const densAboveMcRae = (get: PointLookup): number => {
+  const [a, b, tip] = [get("basion"), get("opisthion"), get("C2_dens_tip")];
+  const line = normalize(sub(a, b));
+  const up = sub([0, 1, 0], scale(line, line[1]));
+  return dot(sub(tip, b), normalize(up));
+};
+
 /** 歯突起骨折の転位 (mm): 骨折線の上と下の後面のずれ。C2 椎体の前後方向に測り、前方が正。 */
 export const densDisplacement = (get: PointLookup): number =>
   dot(sub(get("C2_dens_base_post"), get("C2_neck_post")), normalize(sub(get("C2_body_center"), get("C2_canal_ant"))));
@@ -622,6 +630,7 @@ export const MEASURES: MeasureDef[] = [
   { id: "T1S-CL", abbr: "T1S−CL", name_ja: "T1 slope − 頸椎前弯", name_en: "T1 slope minus cervical lordosis", unit: "°", requires: [...ep("T1_sup"), ...ep("C2_inf"), ...ep("C7_inf")], compute: t1SlopeMinusCl, normal: "< 15°", source: SRC.ames },
   { id: "ADI", abbr: "ADI", name_ja: "環椎歯突起間距離", name_en: "Atlantodental interval", unit: "mm", requires: ["C1_arch_post", "C2_dens_ant", "C1_canal_ant"], compute: atlantodentalInterval, normal: "≤ 3 mm" },
   { id: "PADI", abbr: "PADI", name_ja: "後方環椎歯突起間距離", name_en: "Posterior atlantodental interval", unit: "mm", requires: ["C1_canal_ant", "C1_canal_post", "C2_dens_ant"], compute: posteriorAtlantodentalInterval, normal: "> 14 mm" },
+  { id: "McRae", abbr: "Dens to McRae line", abbr_ja: "歯突起と McRae 線", name_ja: "歯突起の先端の、McRae 線からの高さ (上が正)", name_en: "Height of the dens tip above the McRae line (positive = inside the skull)", unit: "mm", requires: ["basion", "opisthion", "C2_dens_tip"], compute: densAboveMcRae, normal: "< 0 mm" },
   { id: "DensDisp", abbr: "Dens displacement", abbr_ja: "歯突起の転位", name_ja: "歯突起骨折の転位 (前方が正)", name_en: "Displacement of the dens (anterior positive)", unit: "mm", requires: ["C2_dens_base_post", "C2_neck_post", "C2_body_center", "C2_canal_ant"], compute: densDisplacement },
   { id: "LMO", abbr: "C1 overhang", abbr_ja: "C1 外側塊のはみ出し", name_ja: "C1 外側塊のはみ出し (左右の合計)", name_en: "C1 lateral mass overhang on C2 (sum of both sides)", unit: "mm", requires: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_facet_lat_L", "C2_facet_lat_R"], compute: lateralMassOverhang },
   { id: "Cobb", abbr: "Cobb", name_ja: "最大 Cobb 角 (冠状面)", name_en: "Max coronal Cobb angle", unit: "°", requires: CORONAL, compute: (g) => maxCoronalCobb(g).angle, normal: "< 10°" },

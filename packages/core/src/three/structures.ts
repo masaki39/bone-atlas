@@ -7,8 +7,8 @@ import type { StructureId } from "../scene";
 import type { Vec3 } from "../types";
 import type { SceneContext } from "./context";
 
-const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8 };
-const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893" };
+const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9dfc9 };
+const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893", bone: "#6b5a36" };
 /** ラベルを付ける高さの椎体と、短い名前 */
 const LABEL: Record<StructureId, { at: string; en: string; ja: string }> = {
   psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
@@ -17,7 +17,11 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string }> = {
   veins: { at: "L4", en: "Vena cava", ja: "下大静脈" },
   vertebral_artery_L: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
   vertebral_artery_R: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
+  occiput: { at: "C1", en: "Occipital bone", ja: "後頭骨" },
 };
+
+/** 後頭骨の名前を付ける点 (後ろの左寄り。プレートとロッドを隠さない所) */
+const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
 
 interface Item {
   id: StructureId;
@@ -72,7 +76,7 @@ export class Structures {
       it.mesh.visible = ids.includes(it.id);
       it.label.visible = it.mesh.visible && labelled(it.id);
       it.label.element.textContent = LABEL[it.id][locale];
-      const labelAt = this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
+      const labelAt = it.id === "occiput" ? OCCIPUT_LABEL : this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
       if (labelAt.some((x, i) => x !== it.labelAt[i])) {
         it.labelAt = labelAt;
         this.key = "";
@@ -100,10 +104,11 @@ export class Structures {
   private add(id: StructureId, geom: THREE.BufferGeometry): void {
     const { kind } = this.atlas.structure(id)!;
     const muscle = kind === "muscle";
-    const mat = new THREE.MeshStandardMaterial({ color: COLOR[kind], roughness: muscle ? 0.8 : 0.45, side: THREE.DoubleSide, transparent: muscle, opacity: muscle ? 0.72 : 1 });
+    const mat = new THREE.MeshStandardMaterial({ color: COLOR[kind], roughness: muscle ? 0.8 : kind === "bone" ? 0.65 : 0.45, side: THREE.DoubleSide, transparent: muscle, opacity: muscle ? 0.72 : 1 });
     const rest = new Float32Array(geom.getAttribute("position").array);
     const mesh = new THREE.Mesh(geom, mat);
     mesh.name = id;
+    if (kind === "bone") mesh.userData.bony = true;
     mesh.frustumCulled = false;
     const el = document.createElement("div");
     el.className = "bone-atlas-label bone-atlas-label--structure";
@@ -111,7 +116,7 @@ export class Structures {
     const label = new CSS2DObject(el);
     // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
     label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
-    const labelAt = this.frontPoint(rest, LABEL[id].at);
+    const labelAt = id === "occiput" ? OCCIPUT_LABEL : this.frontPoint(rest, LABEL[id].at);
     this.group.add(mesh, label);
     this.items.set(id, { id, rest, mesh, label, labelAt });
     this.key = "";
@@ -125,9 +130,9 @@ export class Structures {
     return at;
   }
 
-  /** 断面に面を張る対象。椎骨動脈だけ (大きな血管は管のまま切り口を見せる) */
+  /** 断面に面を張る対象。椎骨動脈と後頭骨だけ (大きな血管は管のまま切り口を見せる) */
   get sectionMeshes(): THREE.Mesh[] {
-    return [...this.items.values()].filter((i) => i.mesh.visible && i.id.startsWith("vertebral_artery")).map((i) => i.mesh);
+    return [...this.items.values()].filter((i) => i.mesh.visible && (i.id.startsWith("vertebral_artery") || i.id === "occiput")).map((i) => i.mesh);
   }
 
   update(ctx: SceneContext): void {

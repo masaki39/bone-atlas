@@ -39,10 +39,10 @@
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`、骨切りと後方除圧固定は `osteotomySteps`、骨を切らない整復固定は `fixationSteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える。分類は `category` (正常・疾患・外傷・術式)・`topic` (小分類。一覧は `TOPICS`)・`region` (部位) の 3 つで、一覧の見出しと絞り込みに使う |
 | `scenarios/hip.ts` / `scenarios/knee.ts` | 股関節・大腿骨のシナリオ (整形外科一般・外傷の最初の分野) / 膝・下腿のシナリオ。足関節・足は `scenarios/ankle.ts`、肩・上腕は `scenarios/shoulder.ts`、前腕・手関節は `scenarios/wrist.ts`、肘は `scenarios/elbow.ts` |
 | `scenarios/pelvis.ts` | 骨盤の外傷のシナリオ (仙骨骨折・骨盤輪の固定・寛骨臼の後壁・横・両柱骨折・脊椎骨盤解離・脆弱性骨盤骨折) |
-| `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起の派生ランドマーク (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
+| `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起・大後頭孔の派生ランドマークと、後頭骨のプレートの位置 (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
-| `three/structures.ts` | 大腰筋・大血管・椎骨動脈 (`soft.structures`。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
+| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨 (`soft.structures`。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
 | `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断、`"sagittal"` で矢状断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/labels.ts` | ラベルをステージ内に収め、重ならないようにずらす純関数 |

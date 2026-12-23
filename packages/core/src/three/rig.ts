@@ -114,6 +114,7 @@ export class Rig {
     if (jp.lateralShift) t.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(base), jp.lateralShift);
     // C1 と C2 の椎体中心を結ぶ線は後ろへ傾いているので、下位椎そのものの前方向に動かす
     if (jp.anteriorShift) t.addScaledVector(new THREE.Vector3(...(vertebraFrame(this.atlas, below(v)!)?.ant ?? [0, 0, 1])), jp.anteriorShift);
+    if (jp.cranialShift) t.addScaledVector(new THREE.Vector3(...(vertebraFrame(this.atlas, below(v)!)?.up ?? [0, 1, 0])), jp.cranialShift);
     J.position.copy(this.pivots.get(v)!).add(t);
   }
 

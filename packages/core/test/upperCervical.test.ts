@@ -69,6 +69,8 @@ describe("upper cervical landmarks", () => {
     const g = { C1: geometry("C1"), C2: geometry("C2") };
     for (const l of UPPER_CERVICAL_LANDMARKS) {
       if (/tip|odontoid/.test(l.id)) continue;
+      // 大後頭孔の縁は後頭骨の点 (occiput.test.ts で確かめる)
+      if (l.id === "basion" || l.id === "opisthion") continue;
       expect(distanceToSurface(g[l.bone as "C1"], l.position), l.id).toBeLessThan(0.6);
     }
   });
