@@ -32,6 +32,7 @@ import cuff
 import fifth_metatarsal  # noqa: E402
 import flatfoot  # noqa: E402
 import uka  # noqa: E402
+import peroneal  # noqa: E402
 import dupuytren  # noqa: E402
 import perthes  # noqa: E402
 import foot  # noqa: E402
@@ -328,6 +329,7 @@ def main() -> None:
         ankle_ligaments.add_ankle_ligaments(lm, meshes, s)
         ankle_arthritis.add_ankle_arthritis(lm, meshes, s)
         transitional.add_transitional(lm, meshes, s)
+        peroneal.add_peroneal(lm, meshes, s)
         femoral_physis.add_femoral_physis(lm, meshes[f"femur_{s}"], s)
         tibial_tubercle.add_tibial_tubercle(lm, meshes[f"tibia_{s}"], s)
         tibial_physis.add_tibial_physis(lm, meshes[f"tibia_{s}"], s)

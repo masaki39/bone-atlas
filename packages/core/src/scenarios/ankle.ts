@@ -76,6 +76,11 @@ const SPRAIN: SceneSpec = { soft: none, heading: -30 };
 const SPRAIN_FOCUS = ["lateral_malleolus_L", "atfl_upper8_L", "cfl_lower8_L", "medial_malleolus_L", "calcaneal_ant_process_L"];
 const sprained: SceneSpec = { ...SPRAIN, fractures: lateralAnkleInstability("L", { tilt: 15, forward: 6 }), jointLigaments: [{ kind: "lateralAnkle", side: "L", torn: true }] };
 
+/** 腓骨筋腱 (左)。うしろの外側から見る */
+const PERONEAL_FOCUS = ["peroneal_longus2_L", "spr2_1_L", "calcaneal_tuberosity_L", "peroneal_longus8_L"];
+const peroneal = (state?: "torn" | "released"): SceneSpec => ({ soft: none, heading: 35, jointLigaments: [{ kind: "peronealTendons", side: "L", ...(state && { [state]: true }) }] });
+const SPR_ANCHORS: ImplantSpec = { kind: "retinaculumAnchors", side: "L" };
+
 /** アキレス腱 (左)。後ろの外側寄りから見る */
 const HEELCORD: SceneSpec = { soft: none, heading: 20 };
 const HEELCORD_FOCUS = ["achilles6_L", "achilles11_L", "ankle_center_L"];
@@ -1284,6 +1289,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Transplanted",
       assumptions: [STEP_ASSUMPTION_EN, "The site and size of the lesion. It is drawn 11 mm across and filled with a single plug for clarity", "The diameter (11 mm) and depth (about 11 mm) of the plug. Several plugs are used side by side for large lesions", "The position, direction and opening of the malleolar cut and the position of the screws. The part of the screws in front of the slice is cut away", "Cartilage and ligaments are not drawn, nor is the donor site in the knee"],
+    },
+  },
+  {
+    id: "peroneal-tendon-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "腓骨筋腱脱臼 (左)",
+    name_en: "Peroneal tendon dislocation (left)",
+    summary: "外果のうしろで腱を押さえている膜 (上腓骨筋支帯) が骨からはがれ、長腓骨筋腱が外果の外側へ乗り上げる。左足をうしろの外側から見た図。",
+    points: [
+      "短腓骨筋腱と長腓骨筋腱は、外果のうしろの溝を並んで通る。上腓骨筋支帯が、溝から外れないように押さえている",
+      "足首を反らした状態で腓骨筋が急に縮むと起こる。スキー・サッカー・バスケットボール・体操などに多く、足関節の外傷の 0.3〜0.5%",
+      "外果のまわりが腫れて痛むので、外側靱帯の捻挫と間違えられやすい。足首を反らして腓骨筋に力を入れたときに、腱が乗り上げるかを見る",
+      "いちばん多いのは、支帯が骨膜ごと腓骨の外側からはがれ、その袋に腱が入る型 (51%)。支帯が骨のかけらを付けて離れる型だけが X 線で分かる",
+      "溝の形は人により違い、MRI では凹んでいるもの 28%、平ら 43%、ふくらんだもの 18%。平らやふくらんだ溝では外れやすいと考えられている",
+    ],
+    groups: GROUPS,
+    focus: PERONEAL_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: peroneal(),
+    after: peroneal("torn"),
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["腱の通り道と太さ、支帯の範囲、はがれる広さ、腱のずれの量", "足首の角度は変えていない (実際は反らしたときに外れる)", "下腓骨筋支帯・筋・皮膚は描いていない"],
+    en: {
+      name: "Peroneal tendon dislocation (left)",
+      summary: "The band that holds the tendons behind the lateral malleolus (superior peroneal retinaculum) strips off the bone and the peroneus longus tendon rides up over the malleolus. The left foot is seen from behind and outside.",
+      points: [
+        "The peroneus brevis and longus tendons run side by side in a groove behind the lateral malleolus. The superior peroneal retinaculum keeps them in the groove",
+        "Happens when the peroneal muscles contract suddenly with the ankle dorsiflexed, as in skiing, soccer, basketball and gymnastics. It makes up 0.3–0.5% of ankle injuries",
+        "Swelling and pain around the malleolus make it easy to mistake for a sprain of the lateral ligaments. Check whether the tendon rides up when the peroneal muscles are tensed with the ankle dorsiflexed",
+        "In the most common type (51%) the retinaculum strips off the outer side of the fibula together with the periosteum, and the tendon slips into this pouch. Only the type with a flake of bone is visible on X-ray",
+        "The shape of the groove varies: on MRI 28% are concave, 43% flat and 18% convex. Flat and convex grooves are thought to favour dislocation",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Dislocated",
+      assumptions: ["The course and thickness of the tendons, the extent of the retinaculum and of the stripping, and how far the tendon moves", "The ankle angle is not changed (in reality the tendon slips out in dorsiflexion)", "The inferior peroneal retinaculum, muscles and skin are not drawn"],
+    },
+  },
+  {
+    id: "peroneal-retinaculum-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "上腓骨筋支帯の修復 (左)",
+    name_en: "Superior peroneal retinaculum repair (left)",
+    summary: "腱を外果のうしろの溝へ戻し、はがれた支帯を外果の縁へアンカーと糸で付け直す。左足をうしろの外側から見た図。",
+    points: [
+      "けがをしてすぐならギプスで治すこともできるが、50〜76% でうまくいかないと報告されている。スポーツをする人やくり返す人では手術を考える",
+      "はがれた支帯を開き、腱に縦の裂け目がないかを確かめてから、溝へ戻す",
+      "外果のうしろの縁の骨を新しくし、アンカーで支帯を付け直す。きつく縫いすぎると、腱の滑りが悪くなる",
+      "溝が浅いときは、溝を深くする手術を加えることがある。まとめた報告では、加えた方がスポーツへの復帰が多かったが、支帯の修復だけで十分とする報告もある",
+      "手術のあとに再び外れるのは、長い経過でも 1.5% 未満とされる。傷の近くを通る腓腹神経を傷つけないようにする",
+    ],
+    groups: GROUPS,
+    focus: PERONEAL_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: peroneal("torn"),
+    steps: () => [peroneal("released"), { ...peroneal("released"), implants: [SPR_ANCHORS] }],
+    after: { ...peroneal(), implants: [SPR_ANCHORS, { kind: "retinaculumSutures", side: "L" }] },
+    stepLabels: ["支帯を開き、腱を溝へ戻す", "外果のうしろの縁にアンカーを入れる", "支帯を縁へ付け直して縫う"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの数 (3 本)・位置・向きと、糸の掛け方", "腱の通り道と太さ、支帯の範囲と開き方", "溝を深くする手術は示していない"],
+    en: {
+      name: "Superior peroneal retinaculum repair (left)",
+      summary: "The tendon is returned to the groove behind the lateral malleolus and the stripped retinaculum is reattached to its edge with anchors and sutures. The left foot is seen from behind and outside.",
+      points: [
+        "A fresh injury can be treated in a cast, but failure is reported in 50–76%. Surgery is considered for athletes and for repeated dislocation",
+        "The stripped retinaculum is opened, the tendons are checked for lengthwise splits and then returned to the groove",
+        "The bone at the back edge of the malleolus is freshened and the retinaculum is reattached with anchors. Sewing it too tightly hinders the gliding of the tendons",
+        "When the groove is shallow it may also be deepened. In a pooled review more patients returned to sport when this was added, although others found repair of the retinaculum alone to be sufficient",
+        "Redislocation after surgery is reported in less than 1.5% at long-term follow-up. The sural nerve runs close to the incision and must be protected",
+      ],
+      steps: ["Open the retinaculum and return the tendon to the groove", "Place anchors in the back edge of the malleolus", "Reattach the retinaculum to the edge and tie the sutures"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number (three), position and direction of the anchors and how the sutures are passed", "The course and thickness of the tendons, and the extent and opening of the retinaculum", "Deepening of the groove is not shown"],
     },
   },
 ];
