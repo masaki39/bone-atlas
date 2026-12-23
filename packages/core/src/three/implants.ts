@@ -1245,6 +1245,8 @@ export class Implants {
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
       case "tarsalTunnel":
         return this.addTarsalTunnel(ctx, spec.side, !!spec.swollen, !!spec.released);
+      case "osTrigonum":
+        return this.addOsTrigonum(ctx, spec.side);
       case "halluxSesamoids":
         return this.addHalluxSesamoids(ctx, spec.side, spec.moved ? "sutured" : spec.released ? "excised" : spec.torn ? "broken" : "whole");
       case "bakerCyst":
@@ -2811,6 +2813,25 @@ export class Implants {
     m.position.copy(p);
     m.name = `ankle-spur-${at}-${side}`;
     this.attach(ctx, `${at}_${side}`, p.toArray(), m);
+  }
+
+  /** 三角骨。距骨の後ろの突起 (外側結節) のすぐ後ろにある余分な骨で、距骨といっしょに動く (大きさと位置は推定) */
+  private addOsTrigonum(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const geo = new THREE.SphereGeometry(1, 40, 28);
+    const p = geo.getAttribute("position");
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+      const r = 1 + 0.08 * Math.sin(3 * x + 1) * Math.cos(2.5 * y) + 0.05 * Math.sin(4 * z + 2 * x);
+      p.setXYZ(i, ...fromLocal(f, [-1 + 6.8 * x * r, -379 + (4.7 - 0.8 * z) * y * r, -23.6 + 5 * z * r]));
+    }
+    if (side === "R") geo.setIndex(Array.from(geo.index!.array).reverse()); // 座標系が鏡映しなので面の向きを直す
+    geo.computeVertexNormals();
+    const g = new THREE.Group();
+    g.name = `os-trigonum-${side}`;
+    g.add(new THREE.Mesh(geo, this.materials.ossicle));
+    this.attach(ctx, `talus_${side}`, fromLocal(f, [-1, -380, -21]), g);
   }
 
   /** 変形性肘関節症の骨棘と、関節の中の遊離体 */
