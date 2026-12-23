@@ -592,6 +592,8 @@ export class Implants {
       case "carpalTendons":
       case "ulnarNerve":
       case "radialNerve":
+      case "jonesScrew":
+      case "peroneusBrevis":
       case "humeralShaftPlate":
       case "osborne":
       case "medianNerve":
@@ -931,6 +933,10 @@ export class Implants {
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
       case "humeralShaftPlate":
         return this.addContouredPlate(ctx, { bone: `humerus_${spec.side}`, prefix: "humeral_shaft_plate", side: spec.side, points: 10, screws: [1, 2, 3, 4, 7, 8, 9, 10], ends: [6, 6], radius: 1.75, name: "humeral-shaft-plate", lift: 0.8 }, () => ({ half: 5.5 }));
+      case "jonesScrew":
+        return this.addLagScrew(ctx, `jones_screw_entry_${spec.side}`, `jones_screw_tip_${spec.side}`, 4.5, `jones-screw-${spec.side}`);
+      case "peroneusBrevis":
+        return this.addPeroneusBrevis(ctx, spec.side);
       case "radialNerve":
         return this.addRadialNerve(ctx, spec.side, !!spec.swollen, !!spec.moved);
       case "ulnarNerve":
@@ -2095,6 +2101,15 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 外果のうしろを回り、第5中足骨の基部の外側に付く短腓骨筋腱 */
+  private addPeroneusBrevis(ctx: SceneContext, side: Side): void {
+    const q = this.bellyPath(ctx, "peroneus_brevis", 9, side);
+    if (!q.length) return;
+    const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 1, 0.3).normalize(), [1, 2]), this.materials.tendon);
+    mesh.name = `peroneus-brevis-${side}`;
+    this.attach(ctx, `metatarsal5_${side}`, q[8].p.toArray(), mesh);
   }
 
   /** 上腕の橈骨神経。点ごとに、属する骨片のいまの位置へ動かしてから結ぶ */

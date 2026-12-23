@@ -1,4 +1,4 @@
-import { haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -31,6 +31,11 @@ const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { 
 const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
 const TMT_PLATES: ImplantSpec[] = ([2, 3] as const).map((ray) => ({ kind: "tmtPlate", side: "L", ray }));
 const TMT_WIRES: ImplantSpec[] = ([4, 5] as const).map((ray) => ({ kind: "tmtWire", side: "L", ray }));
+
+/** 第5中足骨を、上の外側から見る */
+const RAY5: SceneSpec = { soft: none, heading: 32, toesUp: true, jointLigaments: [{ kind: "peroneusBrevis", side: "L" }] };
+const RAY5_FOCUS = ["metatarsal5_tuberosity_L", "metatarsal5_head_L", "peroneus_brevis6_L", "metatarsal5_base_L"];
+const ray5Broken: SceneSpec = { ...RAY5, fractures: jonesFracture("L", { gap: 7, slip: 0.6 }) };
 
 // 距骨: 内側から見ると頸部が隠れないので、右足を患者の左から見る
 const TALUS: SceneSpec = { soft: none, heading: -32 };
@@ -495,6 +500,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the osteotomy, the angle of correction (10°), the amount of bone removed and the direction of the toe", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "jones-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "第5中足骨基部骨折 (左、Jones 骨折)",
+    name_en: "Fracture of the base of the fifth metatarsal (left, Jones fracture)",
+    summary: "足を上から見る。小趾の中足骨が、太い基部と細い骨幹の境で横に折れる。基部には短腓骨筋の腱 (赤) が付いていて、基部の骨片を引く。",
+    points: [
+      "基部の骨折は 3 つに分ける (Lawrence・Botte 分類)。粗面がはがれる Zone 1、第4・第5中足骨の間の関節に届く Zone 2 (Jones 骨折)、その先の骨幹の Zone 3 (疲労骨折が多い)",
+      "かかとを上げた姿勢で、足の前が内側へ強く向けられて起こる",
+      "折れる所は、基部からの血流と骨幹からの血流の境目にあたり、つきにくい",
+      "手術をしないときは、体重をかけずに短いギプスで 6〜8 週固定する。比較試験では 44% がうまくつかなかった",
+      "すぐ隣の Zone 1 は、ギプスで固めず早くから体重をかけてよく治る。治療が違うので、折れた高さを見分ける",
+    ],
+    groups: GROUPS,
+    focus: RAY5_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: RAY5,
+    after: ray5Broken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折線の高さ (基部の端から約 2 cm) と傾き", "開く量 (外側が 7° 開く)。実際はほとんどずれないことも多い", "腱の太さと通り道。足底腱膜・ほかの腱・靱帯は描いていない"],
+    en: {
+      name: "Fracture of the base of the fifth metatarsal (left, Jones fracture)",
+      summary: "The foot is seen from above. The metatarsal of the little toe breaks across the junction of its broad base and narrow shaft. The peroneus brevis tendon (red) attaches to the base and pulls on that fragment.",
+      points: [
+        "Fractures of the base fall into three zones (Lawrence and Botte): avulsion of the tuberosity (zone 1), fractures reaching the joint between the fourth and fifth metatarsals (zone 2, Jones fracture), and the shaft just beyond (zone 3, often a stress fracture)",
+        "It happens when the forefoot is forced inwards with the heel raised",
+        "The break lies at the watershed between the blood supply of the base and that of the shaft, so it heals poorly",
+        "Without surgery, a short leg cast is worn for 6–8 weeks without weight bearing. In a randomised trial this failed in 44%",
+        "Zone 1 fractures, right next to it, heal well with early weight bearing and no cast. The level of the break decides the treatment",
+      ],
+      beforeLabel: "Before the injury",
+      afterLabel: "Injured",
+      assumptions: ["The level (about 2 cm from the end of the base) and slope of the fracture", "The gap (7° open laterally). Many fractures are hardly displaced", "The thickness and course of the tendon. The plantar fascia, other tendons and ligaments are not drawn"],
+    },
+  },
+  {
+    id: "jones-fracture-screw",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "第5中足骨基部骨折の髄内スクリュー固定 (左)",
+    name_en: "Intramedullary screw fixation of a Jones fracture (left)",
+    summary: "骨折部を閉じ、基部の端から骨の中を通して 1 本のスクリューを入れ、骨折部を締める。骨を半透明にして、スクリューの位置を見せる。",
+    points: [
+      "早く復帰したいスポーツ選手や、つくのが遅れたもの、偽関節になったもので考える",
+      "ねじ山をすべて骨折線の先まで進めると、骨折部が締まる。ねじ山が骨折線にかかると締まらない",
+      "直径 4.5 mm 以上を使うことが多い。太すぎると骨幹が折れることがある",
+      "刺入点の近くを腓腹神経と短腓骨筋腱が通る。傷つけないように軟部組織をよける",
+      "手術を受けた選手は平均 7.5〜8.5 週で競技に戻った",
+    ],
+    groups: GROUPS,
+    focus: RAY5_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: ray5Broken,
+    after: { ...RAY5, ghost: ["metatarsal5_L"], fractures: jonesFracture("L"), implants: [{ kind: "jonesScrew", side: "L" }] },
+    steps: () => [{ ...RAY5, ghost: ["metatarsal5_L"], fractures: jonesFracture("L") }],
+    stepLabels: ["骨折部を閉じる", "基部から髄内にスクリューを入れて締める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の高さと傾き、開く量", "スクリューの向きと長さ (骨の長さの約 2/3 の所まで)、ねじ山の長さ (約 9 mm)", "骨の中の空洞 (髄腔) と、骨移植は描いていない"],
+    en: {
+      name: "Intramedullary screw fixation of a Jones fracture (left)",
+      summary: "The fracture is closed, and a single screw is passed from the end of the base along the inside of the bone to compress it. The bone is made translucent to show the screw.",
+      points: [
+        "Considered for athletes who want an early return, and for delayed union or nonunion",
+        "The fracture is compressed only when all the threads lie beyond it. Threads crossing the fracture prevent compression",
+        "Screws of 4.5 mm or more are common. One that is too thick can split the shaft",
+        "The sural nerve and the peroneus brevis tendon lie near the entry point and must be protected",
+        "Athletes who had surgery returned to sport after 7.5–8.5 weeks on average",
+      ],
+      steps: ["Close the fracture", "Pass the screw from the base along the canal and tighten it"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and the gap", "The direction and length of the screw (to about two thirds of the bone) and the length of its threads (about 9 mm)", "The medullary canal and bone graft are not drawn"],
     },
   },
   {
