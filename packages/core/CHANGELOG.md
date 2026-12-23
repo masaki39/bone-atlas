@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `knee-osteonecrosis` and `knee-osteochondral-autograft`: collapse of the medial femoral condyle, and osteochondral plugs moved from the trochlea to a cartilage defect (`kneeOsteonecrosis()`, `kneeOsteochondralAutograft()`).
 - `ac-joint-osteoarthritis` and `distal-clavicle-excision`: a worn acromioclavicular joint with osteophytes, and removal of the outer 8 mm of the clavicle (`acSpur`, `distalClavicleExcision()`).
 - `elbow-osteoarthritis` and `elbow-osteocapsular-arthroplasty`: osteophytes and loose bodies that block extension, and their removal (`elbowSpur`, `elbowFlexion()`). The automatic estimate text no longer mentions fracture lines when bones only move at a joint.
 - `metacarpal-shaft-fracture` and `metacarpal-shaft-plating`: a malrotated fourth metacarpal shaft fracture, fixed with a dorsal plate (`metacarpalShaftFracture()`, `metacarpalPlate`).
