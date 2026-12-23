@@ -5863,6 +5863,126 @@
       }
     },
     {
+      "id": "heel_anchor1_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 1",
+      "name_ja": "アキレス腱の付着部のアンカー 1",
+      "position": [
+        -55.63,
+        -853.32,
+        -50.08
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor1_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 1 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 1 の先端",
+      "position": [
+        -55.63,
+        -853.32,
+        -36.08
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor2_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 2",
+      "name_ja": "アキレス腱の付着部のアンカー 2",
+      "position": [
+        -67.63,
+        -853.32,
+        -52.75
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor2_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 2 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 2 の先端",
+      "position": [
+        -67.63,
+        -853.32,
+        -38.75
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor3_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 3",
+      "name_ja": "アキレス腱の付着部のアンカー 3",
+      "position": [
+        -55.63,
+        -865.32,
+        -48.95
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor3_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 3 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 3 の先端",
+      "position": [
+        -55.63,
+        -865.32,
+        -34.95
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor4_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 4",
+      "name_ja": "アキレス腱の付着部のアンカー 4",
+      "position": [
+        -67.63,
+        -865.32,
+        -52.23
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
+      "id": "heel_anchor4_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Achilles insertion, anchor 4 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 4 の先端",
+      "position": [
+        -67.63,
+        -865.32,
+        -38.23
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.21
+      }
+    },
+    {
       "id": "mcl_upper1_R",
       "bone": "femur_R",
       "name_en": "Medial collateral ligament, anterior border 1",
@@ -24669,6 +24789,126 @@
       "meta": {
         "w": 11.0,
         "h": 1.8
+      }
+    },
+    {
+      "id": "heel_anchor1_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 1",
+      "name_ja": "アキレス腱の付着部のアンカー 1",
+      "position": [
+        55.52,
+        -853.38,
+        -49.59
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor1_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 1 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 1 の先端",
+      "position": [
+        54.3,
+        -853.38,
+        -35.64
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor2_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 2",
+      "name_ja": "アキレス腱の付着部のアンカー 2",
+      "position": [
+        67.52,
+        -853.38,
+        -52.88
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor2_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 2 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 2 の先端",
+      "position": [
+        66.3,
+        -853.38,
+        -38.93
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor3_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 3",
+      "name_ja": "アキレス腱の付着部のアンカー 3",
+      "position": [
+        55.52,
+        -865.38,
+        -49.63
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor3_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 3 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 3 の先端",
+      "position": [
+        54.3,
+        -865.38,
+        -35.69
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor4_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 4",
+      "name_ja": "アキレス腱の付着部のアンカー 4",
+      "position": [
+        67.52,
+        -865.38,
+        -51.68
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
+      }
+    },
+    {
+      "id": "heel_anchor4_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Achilles insertion, anchor 4 tip",
+      "name_ja": "アキレス腱の付着部のアンカー 4 の先端",
+      "position": [
+        66.3,
+        -865.38,
+        -37.73
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.36
       }
     },
     {
