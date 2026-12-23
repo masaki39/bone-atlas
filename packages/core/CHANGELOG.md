@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `common-peroneal-neuropathy` and `common-peroneal-nerve-decompression`, with `commonPeronealNerve` and `peronealTunnel`.
 - `bunionette` and `bunionette-osteotomy`, with the `bunionette` fracture helper.
 - `greater-tuberosity-fracture` and `greater-tuberosity-fixation`, with `greaterTuberosityFracture`, `tuberosityAnchors` and `tuberositySutures`. `supraspinatus` with `moved` follows the broken tuberosity.
 - `os-trigonum-syndrome` and `os-trigonum-excision`, with `osTrigonum`.

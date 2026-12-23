@@ -1310,6 +1310,10 @@ export class Implants {
         return this.addMedianNerve(ctx, spec.side, !!spec.swollen);
       case "guyonNerve":
         return this.addGuyonNerve(ctx, spec.side, !!spec.swollen);
+      case "commonPeronealNerve":
+        return this.addCommonPeronealNerve(ctx, spec.side, !!spec.swollen);
+      case "peronealTunnel":
+        return this.addPeronealTunnel(ctx, spec.side, !!spec.torn);
       case "guyonCanal":
         return this.addGuyonCanal(ctx, spec.side, !!spec.torn);
       case "flexorRetinaculum":
@@ -4140,6 +4144,73 @@ export class Implants {
       g.add(new THREE.Mesh(geo, this.materials.ganglion));
     } else tube([[-26.7, -64, 25.4], [-28, -70, 20.5], [-26.5, -76, 17.6], [-20, -80, 13.5], [-8, -82, 12.5]], 1.2, 0.7);
     this.attach(ctx, `capitate_${side}`, fromLocal(f, [-26, -64, 25]), g);
+  }
+
+  /** 総腓骨神経。膝のうしろから腓骨の頸部をうしろ・外側・前と回り、浅い枝と深い枝に分かれる。pressed: 長腓骨筋の起始の縁の下でくびれ、手前が腫れる (通り道は推定) */
+  private addCommonPeronealNerve(ctx: SceneContext, side: Side, pressed: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `common-peroneal-nerve-${side}`;
+    const tube = (q: Vec3[], radius: (t: number) => number, material: THREE.Material = this.materials.nerve, from = 0, to = 1) => {
+      const curve = new THREE.CatmullRomCurve3(q.map((x) => v3(fromLocal(f, x))), false, "centripetal");
+      const n = Math.max(12, Math.round(120 * (to - from)));
+      const ts = Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
+      const mesh = new THREE.Mesh(buildTube(ts.map((t) => curve.getPointAt(t)), ts.map(radius), 16, 2), material);
+      mesh.userData.part = true;
+      g.add(mesh);
+    };
+    const main: Vec3[] = [[8, 105, -34], [16, 70, -42], [26, 38, -42], [35, 12, -38], [40.5, -8, -34.5], [43.5, -23, -29], [44.5, -35, -21.5], [43, -45, -13], [39.5, -53, -7.5]];
+    // 絞られる所は、道のりの 88% の所 (筋の起始の縁の下)
+    const radius = (t: number) => 2.3 - 0.4 * t + (pressed ? 1.3 * Math.exp(-(((t - 0.77) / 0.05) ** 2)) - 0.75 * Math.exp(-(((t - 0.88) / 0.045) ** 2)) : 0);
+    if (pressed) {
+      tube(main, radius, this.materials.nerve, 0, 0.67);
+      tube(main, radius, this.materials.pressedNerve, 0.67, 0.95);
+      tube(main, radius, this.materials.nerve, 0.95, 1);
+    } else tube(main, radius);
+    tube([[40.2, -51.5, -8.5], [38, -62, -6], [37.5, -85, -7], [37, -120, -8], [36, -165, -6]], (t) => 1.5 - 0.3 * t);
+    tube([[40.2, -51.5, -8.5], [34, -61, -4], [27, -76, -5], [22, -100, -8], [19, -135, -9], [18, -165, -8]], (t) => 1.5 - 0.3 * t);
+    this.attach(ctx, `fibula_${side}`, fromLocal(f, [44, -35, -21]), g);
+  }
+
+  /** 腓骨頭の下のトンネル: 長腓骨筋 (透かした筋腹) と、その起始の線維の縁。open: 縁を開き、筋を前へよけた状態 (形は推定) */
+  private addPeronealTunnel(ctx: SceneContext, side: Side, open: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `peroneal-tunnel-${side}`;
+    const at = (q: readonly number[]) => v3(fromLocal(f, q as Vec3));
+    const origin = at([0, 0, 0]);
+    const axis = at([1, 0, 0]).sub(origin);
+    const fwd = open ? 7 : 0;
+    const belly: BellyPoint[] = [
+      { p: at([43, -14, -9]), w: 5, h: 2.5 },
+      { p: at([47, -34, -11 + fwd * 0.6]), w: 9, h: 4.5 },
+      { p: at([47, -62, -13 + fwd]), w: 11, h: 7 },
+      { p: at([46, -100, -15 + fwd * 0.7]), w: 11, h: 7.5 },
+      { p: at([44, -145, -17]), w: 8.5, h: 6 },
+      { p: at([42, -185, -19]), w: 5, h: 3.5 },
+    ];
+    const material = Object.assign(this.materials.muscle.clone(), { transparent: true, opacity: 0.32, depthWrite: false });
+    g.add(new THREE.Mesh(bellyTube(belly, at([0, 0, 1]).sub(origin), [10, 30]), material));
+    // 起始の縁: 腓骨頭の前から頸部のうしろへ、神経の上を斜めにまたぐ。t: 神経に沿う向き
+    const [a, b, along] = [[41.5, -17, -11], [36, -54, -22], [-0.5, -8, 7]];
+    const flap = (s0: number, s1: number, lift: number) => {
+      const rows = Array.from({ length: 11 }, (_, j) => Array.from({ length: 25 }, (_, i) => {
+        const [s, t] = [s0 + ((s1 - s0) * i) / 24, j / 10 - 0.5];
+        const free = Math.abs(s - (s0 === 0 ? s0 : s1)) / (s1 - s0);
+        const q = [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * s + along[k] * t);
+        return at([q[0] + 9.2 * Math.sin(Math.PI * s) ** 0.7 + lift * free ** 2, q[1], q[2]]);
+      }));
+      const mesh = new THREE.Mesh(sheet(rows, 0, 0.9, axis, true), this.materials.paleTendon);
+      mesh.userData.part = true;
+      g.add(mesh);
+    };
+    if (open) {
+      flap(0, 0.24, 2.5);
+      flap(0.8, 1, 2.5);
+    } else flap(0, 1, 0);
+    this.attach(ctx, `fibula_${side}`, fromLocal(f, [44, -35, -21]), g);
   }
 
   /** ギヨン管: 尺骨動脈と、豆状骨から屈筋支帯の上へ渡る天井の膜 (掌側手根靱帯)。open: 天井を縦に開いた状態 (形は推定) */
