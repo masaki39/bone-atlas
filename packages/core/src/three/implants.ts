@@ -646,6 +646,7 @@ export class Implants {
       case "coronoidScrew":
       case "luclAnchor":
       case "elbowUcl":
+      case "epicondyleScrew":
       case "uclTunnels":
       case "uclGraft":
       case "terminalExtensor":
@@ -1078,6 +1079,8 @@ export class Implants {
         return this.addLuclAnchor(ctx, spec.side);
       case "elbowUcl":
         return this.addSheetLigament(ctx, "elbow_ucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.1, 0.3] : null);
+      case "epicondyleScrew":
+        return this.addEpicondyleScrew(ctx, spec.side);
       case "uclTunnels":
       case "uclGraft":
         return this.addUclReconstruction(ctx, spec.side, spec.kind === "uclGraft");
@@ -1490,8 +1493,17 @@ export class Implants {
   /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。ロッドとはつながない。 */
   private addLagScrew(ctx: SceneContext, eid: string, tid: string, d: number, name: string): void {
     if (!ctx.atlas.landmarks.has(eid) || !ctx.atlas.landmarks.has(tid)) return;
-    const entry = v3(ctx.local(eid));
-    const tip = v3(ctx.local(tid));
+    this.addLagScrewAlong(ctx, ctx.atlas.landmark(eid).bone, v3(ctx.local(eid)), v3(ctx.local(tid)), d, name);
+  }
+
+  /** 内側上顆の先から、上腕骨の内側の柱へ斜め上に向けるスクリュー (直径 4 mm。向きと長さは推定) */
+  private addEpicondyleScrew(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    this.addLagScrewAlong(ctx, `humerus_${side}`, v3(fromLocal(f, [-29.5, 7.5, 8])), v3(fromLocal(f, [-8.5, 31, 5])), 4, `epicondyle-screw-${side}`);
+  }
+
+  private addLagScrewAlong(ctx: SceneContext, bone: string, entry: THREE.Vector3, tip: THREE.Vector3, d: number, name: string): void {
     const dir = tip.clone().sub(entry).normalize();
     const len = entry.distanceTo(tip);
     const at = (x: number) => entry.clone().addScaledVector(dir, x);
@@ -1508,7 +1520,7 @@ export class Implants {
       g.add(ring);
     }
     g.add(cylinderBetween(at(-Math.min(2, d * 0.6)), at(0.5), d * 0.75, this.materials.ti));
-    this.attach(ctx, ctx.atlas.landmark(eid).bone, ctx.local(eid), g);
+    this.attach(ctx, bone, entry.toArray(), g);
   }
 
   private addRod(side: Side, diameter?: number): void {

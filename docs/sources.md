@@ -621,6 +621,10 @@
 | 小児の脛骨顆間隆起骨折 | 8〜14 歳、10 万人あたり年 3 人。半月板などのはさまりは最大 40% | 一致 (全文) | [PMC13361917](https://pmc.ncbi.nlm.nih.gov/articles/PMC13361917) |
 | Meyers–McKeever 分類と治療 | I 型は伸展位の固定、III 型・戻らない II 型は手術 | 一致 (全文) | [PMC10453829](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829)、[PMC11002092](https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092) |
 | 顆間隆起骨折の糸とスクリュー | 糸は膝の点数がよいが関節線維症が多く、スクリューは抜去が多い。差がないとする 68 人の報告もある | 一致 (全文。報告どうしで食い違う) | [PMC10453829](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829)、[PMC11002092](https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092) |
+| 小児の上腕骨内側上顆骨折 | 小児の肘の骨折の 11〜20%、9〜14 歳の男子に多い | 一致 (全文) | [PMC8991540](https://pmc.ncbi.nlm.nih.gov/articles/PMC8991540) |
+| 内側上顆骨折と肘の脱臼・骨片のはさまり | 約半数が脱臼を伴い、はさまりは 15〜18%。手術の絶対適応 (はさまり・尺骨神経麻痺・不安定・開放骨折) | 一致 (全文) | [PMC5293142](https://pmc.ncbi.nlm.nih.gov/articles/PMC5293142) |
+| 内側上顆骨折のギプスと手術 | 2 mm を超えるずれでも、はさまっていなければ 3〜4 週の固定で手術と変わらない | 一致 (全文。81 人の比較。手術を勧める報告もある) | [PMC7919892](https://pmc.ncbi.nlm.nih.gov/articles/PMC7919892) |
+| 内側上顆骨折の偽関節 | 保存治療の最大 90%。症状が出るのは 21% | 一致 (全文。もとの文献の引用) | [PMC6587518](https://pmc.ncbi.nlm.nih.gov/articles/PMC6587518) |
 
 ## 作者が確認した推定値
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `medial-epicondyle-fracture` and `medial-epicondyle-screw-fixation`, with `medialEpicondyleFracture` and `epicondyleScrew`.
 - `tibial-eminence-fracture` and `tibial-eminence-suture-fixation`, with `tibialEminenceFracture`, `eminenceTunnel` and `eminenceSuture`.
 - `tarsal-tunnel-syndrome` and `tarsal-tunnel-release`, with `tarsalTunnel`.
 - `hallux-sesamoid-fracture` and `medial-sesamoidectomy`, with `halluxSesamoids`.
