@@ -1827,6 +1827,31 @@ export function supracondylarFracture(side: Side, m: { back?: number; medial?: n
   ];
 }
 
+/** 内反肘と矯正骨切り。角度・曲がる範囲・内側の支点・くさびの面。pipeline/cubitus_varus.py と同じ (推定) */
+const CUBITUS_VARUS = 30;
+const CUBITUS_HINGE: Local = [-12, 50, 0];
+/** 支点を通り、外側が deg 度だけ上がる面の法線 */
+const cubitusPlane = (deg: number): CutPlane => {
+  const r = (deg * Math.PI) / 180;
+  const n: Local = [-Math.sin(r), Math.cos(r), 0];
+  return { n, k: n[0] * CUBITUS_HINGE[0] + n[1] * CUBITUS_HINGE[1] };
+};
+
+/**
+ * 内反肘 (顆上骨折の変形治癒) と、外側閉じくさび骨切り。上腕骨の遠位が内反に曲がり、前腕と手が付いてくる。
+ * closed: くさびを閉じた割合 (0: 切っただけ、1: 閉じた)。省略すると骨切りしない。
+ */
+export function cubitusVarus(side: Side, closed?: number): FractureSpec[] {
+  const frame = `elbow_${side}`;
+  const bend = { from: 60, to: 26, angle: -CUBITUS_VARUS };
+  const move: FragmentSpec = { planes: [], pivot: CUBITUS_HINGE, rotate: [0, 0, CUBITUS_VARUS * (closed ?? 0)] };
+  const cut: FragmentSpec[] = closed === undefined ? [] : [{ planes: [cubitusPlane(CUBITUS_VARUS / 2)] }, { planes: [cubitusPlane(-CUBITUS_VARUS / 2)], removed: true }];
+  return [
+    { bone: `humerus_${side}`, frame, bend, osteotomy: true, fragments: [...cut, move] },
+    ...["ulna", "radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, bend, osteotomy: true, fragments: [move] })),
+  ];
+}
+
 /** 上腕骨外側顆骨折の面: 外側の骨幹端から斜め下へ進み、滑車の溝で関節に出る (Milch II 型。推定)。これより外側が骨片 */
 const LATERAL_CONDYLE: CutPlane = { n: [0.79, -0.61, 0], k: 9 };
 

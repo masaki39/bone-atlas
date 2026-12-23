@@ -1,7 +1,7 @@
 import type { Locale } from "./i18n";
 import { below, endplateKey, toLocal, VERTEBRAE, type Axes } from "./anatomy";
 import type { PointLookup, Side, Vec3 } from "./types";
-import { angleBetween, coronalAngle, cross, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
+import { add, angleBetween, coronalAngle, cross, distance, dot, length, midpoint, normalize, RAD, sagittalAngle, scale, sub } from "./vec";
 
 /*
  * 角度はすべて atlas 座標系 (+X 左, +Y 上, +Z 前) の矢状面 / 冠状面へ射影して求める。
@@ -375,6 +375,17 @@ export function humeralNeckShaftAngle(get: PointLookup, side: Side): number {
   return angleBetween(sub(apex, head), sub(dist, prox));
 }
 
+/** 肘の外反角 (度。負なら内反): 肘を伸ばしたとき、上腕と前腕の軸を前額面で比べる。前額面は上腕の軸と内外の上顆を結ぶ線で決める。 */
+export function carryingAngle(get: PointLookup, side: Side): number {
+  const mid = (a: string, b: string) => scale(add(get(`${a}_${side}`), get(`${b}_${side}`)), 0.5);
+  const elbow = mid("humeral_epicondyle_medial", "humeral_epicondyle_lateral");
+  const arm = normalize(sub(get(`humeral_shaft_dist_${side}`), get(`humeral_shaft_prox_${side}`)));
+  const w = sub(get(`humeral_epicondyle_lateral_${side}`), get(`humeral_epicondyle_medial_${side}`));
+  const out = normalize(sub(w, scale(arm, dot(w, arm))));
+  const forearm = sub(mid("radial_styloid", "ulnar_styloid"), elbow);
+  return (Math.atan2(dot(forearm, out), dot(forearm, arm)) * 180) / Math.PI;
+}
+
 /** Böhler 角: 側面で、前方突起と後距踵関節面の最高点を結ぶ線と、関節面と踵骨隆起の最高点を結ぶ線の角度 (度。関節面が沈むと小さくなり、負にもなる)。 */
 export function boehlerAngle(get: PointLookup, side: Side): number {
   const [ant, facet, tub, knee, ankle] = ["calcaneal_ant_process", "calcaneal_facet", "calcaneal_tuberosity", "knee_center", "ankle_center"].map((x) => get(`${x}_${side}`));
@@ -550,6 +561,11 @@ export const MEASURES: MeasureDef[] = [
     id: `HNSA-${side}`, abbr: "Neck–shaft angle (humerus)", abbr_ja: "上腕骨の頸体角", name_ja: `上腕骨頸体角 (${legSide(side).ja})`, name_en: `Humeral neck–shaft angle (${legSide(side).en})`, unit: "°",
     requires: ["head_center", "head_apex", "shaft_prox", "shaft_dist"].map((x) => `humeral_${x}_${side}`),
     compute: (g) => humeralNeckShaftAngle(g, side),
+  })),
+  ...(["L", "R"] as const).map((side): MeasureDef => ({
+    id: `CA-${side}`, abbr: "Carrying angle", abbr_ja: "肘の外反角", name_ja: `肘の外反角 (${legSide(side).ja}、負は内反)`, name_en: `Carrying angle of the elbow (${legSide(side).en}, negative = varus)`, unit: "°",
+    requires: ["humeral_shaft_prox", "humeral_shaft_dist", "humeral_epicondyle_medial", "humeral_epicondyle_lateral", "radial_styloid", "ulnar_styloid"].map((x) => `${x}_${side}`),
+    compute: (g) => carryingAngle(g, side),
   })),
   ...(["L", "R"] as const).map((side): MeasureDef => ({
     id: `BA-${side}`, abbr: "Böhler angle", abbr_ja: "Böhler 角", name_ja: `踵骨の Böhler 角 (${legSide(side).ja})`, name_en: `Böhler angle of the calcaneus (${legSide(side).en})`, unit: "°",

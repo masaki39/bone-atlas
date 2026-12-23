@@ -26128,6 +26128,96 @@
       }
     },
     {
+      "id": "cubitus_pin1_R",
+      "bone": "humerus_R",
+      "name_en": "Cubitus varus osteotomy pin 1 entry",
+      "name_ja": "内反肘の矯正骨切りの鋼線 1 の刺入点",
+      "position": [
+        -231.02,
+        261.49,
+        -26.57
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.18
+      }
+    },
+    {
+      "id": "cubitus_pin1_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cubitus varus osteotomy pin 1 tip",
+      "name_ja": "内反肘の矯正骨切りの鋼線 1 の先端",
+      "position": [
+        -189.76,
+        337.49,
+        -15.24
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.18
+      }
+    },
+    {
+      "id": "cubitus_pin2_R",
+      "bone": "humerus_R",
+      "name_en": "Cubitus varus osteotomy pin 2 entry",
+      "name_ja": "内反肘の矯正骨切りの鋼線 2 の刺入点",
+      "position": [
+        -233.91,
+        258.04,
+        -24.69
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.0
+      }
+    },
+    {
+      "id": "cubitus_pin2_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cubitus varus osteotomy pin 2 tip",
+      "name_ja": "内反肘の矯正骨切りの鋼線 2 の先端",
+      "position": [
+        -191.08,
+        305.25,
+        -16.32
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.0
+      }
+    },
+    {
+      "id": "cubitus_pin3_R",
+      "bone": "humerus_R",
+      "name_en": "Cubitus varus osteotomy pin 3 entry",
+      "name_ja": "内反肘の矯正骨切りの鋼線 3 の刺入点",
+      "position": [
+        -239.75,
+        237.15,
+        -17.38
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.18
+      }
+    },
+    {
+      "id": "cubitus_pin3_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Cubitus varus osteotomy pin 3 tip",
+      "name_ja": "内反肘の矯正骨切りの鋼線 3 の先端",
+      "position": [
+        -192.02,
+        295.47,
+        -17.38
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.18
+      }
+    },
+    {
       "id": "clavicle_medial_end_R",
       "bone": "clavicle_R",
       "name_en": "Sternal end of clavicle",
@@ -53164,6 +53254,96 @@
       "method": "auto",
       "meta": {
         "clearance": 3.53
+      }
+    },
+    {
+      "id": "cubitus_pin1_L",
+      "bone": "humerus_L",
+      "name_en": "Cubitus varus osteotomy pin 1 entry",
+      "name_ja": "内反肘の矯正骨切りの鋼線 1 の刺入点",
+      "position": [
+        230.89,
+        259.32,
+        -26.58
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.29
+      }
+    },
+    {
+      "id": "cubitus_pin1_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cubitus varus osteotomy pin 1 tip",
+      "name_ja": "内反肘の矯正骨切りの鋼線 1 の先端",
+      "position": [
+        189.68,
+        335.23,
+        -15.26
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.29
+      }
+    },
+    {
+      "id": "cubitus_pin2_L",
+      "bone": "humerus_L",
+      "name_en": "Cubitus varus osteotomy pin 2 entry",
+      "name_ja": "内反肘の矯正骨切りの鋼線 2 の刺入点",
+      "position": [
+        233.95,
+        258.58,
+        -24.48
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.27
+      }
+    },
+    {
+      "id": "cubitus_pin2_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cubitus varus osteotomy pin 2 tip",
+      "name_ja": "内反肘の矯正骨切りの鋼線 2 の先端",
+      "position": [
+        191.13,
+        300.45,
+        -16.58
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.27
+      }
+    },
+    {
+      "id": "cubitus_pin3_L",
+      "bone": "humerus_L",
+      "name_en": "Cubitus varus osteotomy pin 3 entry",
+      "name_ja": "内反肘の矯正骨切りの鋼線 3 の刺入点",
+      "position": [
+        238.99,
+        235.7,
+        -17.36
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.27
+      }
+    },
+    {
+      "id": "cubitus_pin3_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Cubitus varus osteotomy pin 3 tip",
+      "name_ja": "内反肘の矯正骨切りの鋼線 3 の先端",
+      "position": [
+        192.07,
+        293.18,
+        -17.36
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.27
       }
     },
     {
