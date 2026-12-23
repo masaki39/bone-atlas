@@ -1,4 +1,4 @@
-import { prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -91,6 +91,10 @@ const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFr
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
+/** 小児の脛骨顆間隆起骨折 (左)。大腿骨を透かして前から見る */
+const EMINENCE_FOCUS = ["acl_femur_L", "tibial_tuberosity_L", "meniscus_medial6_L", "meniscus_lateral6_L"];
+const eminence = (amount?: number): SceneSpec => ({ soft: none, ghost: ["femur_L"], ...(amount !== undefined && { fractures: [tibialEminenceFracture("L", amount)] }), jointLigaments: [{ kind: "acl", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] });
+
 /** ベーカー嚢胞 (左)。膝のうしろから見る */
 const BAKER_FOCUS = ["popliteal_artery3_L", "popliteal_artery7_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
 const baker = (cyst: "none" | "full" | "empty", torn: boolean, sutured?: boolean): SceneSpec => ({
@@ -1804,6 +1808,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape and length of the plate, and the number and position of the screws (4.5 mm), are chosen to fit this model"],
+    },
+  },
+  {
+    id: "tibial-eminence-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "小児の脛骨顆間隆起骨折 (左、III 型)",
+    name_en: "Tibial eminence fracture in a child (left, type III)",
+    summary: "前十字靱帯 (赤) が切れる代わりに、靱帯の付いた骨が脛骨の関節面からはがれて浮き上がる。大腿骨は透かし、膝蓋骨は外してある。青は成長軟骨。",
+    points: [
+      "8〜14 歳に多く、子ども 10 万人あたり年に約 3 人。スポーツのほか、自転車での転倒でも起こる",
+      "子どもの顆間隆起はまだ骨になりきっておらず、靱帯より先に骨が負ける",
+      "Meyers–McKeever 分類: I 型はほとんどずれない、II 型は前が持ち上がりうしろはつながる、III 型は完全に離れる、IV 型は粉砕",
+      "骨片の下に半月板や靱帯がはさまると元に戻らない。最大 40% と報告されている",
+      "I 型は膝を伸ばした位置でのギプスなどで治す。III 型と、戻らない II 型は手術で固定することが多い",
+    ],
+    groups: GROUPS,
+    hidden: [...RIGHT_KNEE, "patella_L"],
+    focus: EMINENCE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: eminence(),
+    after: eminence(1),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: [CHILD_BONES[0], "骨片の大きさ (幅約 20 mm、前後約 28 mm) と、浮き上がる量 (4.5 mm、前の縁が 20° 起きる)", "靱帯が骨折の前に伸びて残るゆるみは描いていない"],
+    en: {
+      name: "Tibial eminence fracture in a child (left, type III)",
+      summary: "Instead of the anterior cruciate ligament (red) tearing, the bone it is attached to pulls off the top of the tibia. The femur is translucent and the patella removed. The growth plate is blue.",
+      points: [
+        "Most common at 8–14 years, in about 3 per 100,000 children a year. It happens in sport and in falls from a bicycle",
+        "The eminence is not yet fully ossified in children, so the bone fails before the ligament",
+        "Meyers–McKeever types: I is barely displaced, II is lifted at the front but hinged at the back, III is completely detached, IV is comminuted",
+        "A meniscus or ligament caught under the fragment prevents reduction. This is reported in up to 40%",
+        "Type I is treated with a cast or splint with the knee extended. Type III, and type II that cannot be reduced, are usually fixed surgically",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: [CHILD_BONES[1], "The size of the fragment (about 20 mm wide and 28 mm front to back) and how far it lifts (4.5 mm, with the front edge tilted up by 20°)", "Residual laxity from stretching of the ligament before the bone failed is not drawn"],
+    },
+  },
+  {
+    id: "tibial-eminence-suture-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "脛骨顆間隆起骨折の糸による固定 (左)",
+    name_en: "Suture fixation of a tibial eminence fracture (left)",
+    summary: "関節鏡で骨片を元の位置に戻し、骨片の上に渡した糸を 2 本の骨孔から脛骨の前へ引き出して結ぶ。図の骨孔は成長軟骨 (青) より上を通る。",
+    points: [
+      "はさまった半月板などをよけてから、骨片を戻す",
+      "糸・スクリュー・アンカーなどで固定する。総説では、糸のほうが膝の点数がよいが関節の硬さが多く、スクリューは抜去が多い。差がないとする報告もある",
+      "成長が残る子どもでは、成長軟骨を傷つけないように骨孔やスクリューの向きを選ぶ",
+      "もっとも多い合併症は関節が硬くなること (関節線維症)。早めに動かし始めることが予防になる",
+      "骨がついても靱帯のゆるみが少し残ることがあるが、日常や運動に困らない人が多い",
+    ],
+    groups: GROUPS,
+    hidden: [...RIGHT_KNEE, "patella_L"],
+    focus: EMINENCE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: eminence(1),
+    after: { ...eminence(0), ghost: ["femur_L", "tibia_L"], implants: [...eminence().implants!, { kind: "eminenceTunnel", side: "L" }, { kind: "eminenceSuture", side: "L" }] },
+    steps: (_, after) => [eminence(0), { ...after, implants: after.implants!.slice(0, 2) }],
+    stepLabels: ["骨片を元の位置に戻す", "骨片の両わきから骨孔をあける", "糸を渡し、脛骨の前で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "骨片の大きさとずれ", "骨孔の位置・太さ (2.6 mm) と、糸の本数・通し方"],
+    en: {
+      name: "Suture fixation of a tibial eminence fracture (left)",
+      summary: "Arthroscopically, the fragment is returned to its bed. Sutures passed over it are drawn through two bone tunnels and tied at the front of the tibia. The tunnels drawn here stay above the growth plate (blue).",
+      points: [
+        "Anything caught underneath, such as a meniscus, is moved aside before the fragment is reduced",
+        "Sutures, screws or anchors are used. In one review sutures gave better knee scores but more stiffness, and screws needed removal more often. Others found no difference",
+        "In a growing child the tunnels or screws are directed so as not to injure the growth plate",
+        "Stiffness (arthrofibrosis) is the most common complication. Starting movement early helps prevent it",
+        "Slight laxity can remain after the bone heals, but many have no trouble in daily life or sport",
+      ],
+      steps: ["Return the fragment to its bed", "Drill tunnels from both sides of the fragment", "Pass the sutures and tie them at the front of the tibia"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The size and displacement of the fragment", "The position and diameter (2.6 mm) of the tunnels, and the number and path of the sutures"],
     },
   },
   {

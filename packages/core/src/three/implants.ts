@@ -730,6 +730,8 @@ export class Implants {
       case "mpflAnchors":
       case "mpflGraft":
       case "menisci":
+      case "eminenceTunnel":
+      case "eminenceSuture":
       case "meniscusSutures":
       case "longBiceps":
       case "bicepsTenodesisAnchor":
@@ -1329,6 +1331,9 @@ export class Implants {
         return this.addMpflGraft(ctx, spec.side);
       case "menisci":
         return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null);
+      case "eminenceTunnel":
+      case "eminenceSuture":
+        return this.addEminenceRepair(ctx, spec.side, spec.kind === "eminenceSuture");
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
@@ -1984,6 +1989,29 @@ export class Implants {
     // 長母趾屈筋の腱: 2 つの種子骨の間を通って末節骨へ
     g.add(new THREE.Mesh(bellyTube([[-2, -17, -48], [0.6, -16.6, -20], [0.6, -16.4, -3], [0.8, -12, 9], [3, -4.5, 23], [6.5, 1.5, 36]].map(([l, u, a]) => ({ p: at(l, u, a), w: 2.1, h: 1.5 })), v3(f.left), [3, 3]), this.materials.tendon));
     this.attach(ctx, `metatarsal1_${side}`, f.origin, g);
+  }
+
+  /** 脛骨の顆間隆起骨折の糸による固定。骨孔は成長軟骨を通らないように、骨片の両わきから骨端の前へ出す (位置と太さは推定) */
+  private addEminenceRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const g = new THREE.Group();
+    g.name = `eminence-${suture ? "suture" : "tunnel"}-${side}`;
+    const holes = [[at(-12.5, 9.5, 8), at(-6, -9.5, 30.5)], [at(9.8, 9, 8), at(11, -9.5, 32.5)]];
+    if (!suture) for (const [a, b] of holes) g.add(cylinderBetween(a, b, 1.3, this.materials.tube));
+    else {
+      const r = 0.55;
+      const line = (q: THREE.Vector3[]) => g.add(new THREE.Mesh(buildTube(q, q.map(() => r), 10, 10), this.materials.polyethylene));
+      // 骨片の前と、靱帯の付け根のすぐうしろを通る 2 本
+      for (const a of [15, 2]) line([at(-12.5, 9.5, 8), at(-10, 12.8, (8 + a) / 2), at(-5, 13, a), at(3, 12, a), at(8, 11, (8 + a) / 2), at(9.8, 9, 8)]);
+      for (const [a, b] of holes) g.add(cylinderBetween(a, b, r, this.materials.polyethylene));
+      line([at(-6, -9.5, 30.5), at(-2, -10, 32.2), at(3, -10, 33.2), at(7.5, -10, 33.4), at(11, -9.5, 32.5)]);
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(1.4, 16, 12), this.materials.polyethylene);
+      knot.position.copy(at(3, -10, 33.6));
+      g.add(knot);
+    }
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -30, 5]), g);
   }
 
   /** ベーカー嚢胞。関節の後内側から細い首で出て、腓腹筋内側頭と半膜様筋の間から垂れる。empty: 中の液が抜けてしぼんだ状態 (大きさと形は推定) */

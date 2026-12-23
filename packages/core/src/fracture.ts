@@ -496,6 +496,14 @@ export function tibialTubercleFracture(side: Side, amount = 1): FractureSpec[] {
   ];
 }
 
+/** 脛骨の顆間隆起骨折で外れる骨片: 前十字靱帯の付着部を含む、下がすぼまった浅いかたまり (大きさは推定) */
+const EMINENCE: CutPlane[] = [{ n: [0, 1, 0.08], k: 4.2 }, { n: [0, 0.5, 1], k: -3.5 }, { n: [0, 0.8, -1], k: -11.8 }, { n: [1, 0.8, 0], k: -2.6 }, { n: [-1, 0.8, 0], k: -0.4 }, { n: [1, 0.8, -1], k: -16 }, { n: [-1, 0.8, -1], k: -13.5 }];
+
+/** 小児の脛骨顆間隆起骨折 (Meyers–McKeever III 型)。amount: 1 で前十字靱帯に引かれて浮き上がり、前の縁が起きる。0 で整復位 (動きの量は推定) */
+export function tibialEminenceFracture(side: Side, amount = 1): FractureSpec {
+  return { bone: `tibia_${side}`, fragments: [{ planes: EMINENCE, pivot: [-1, 5, -8], rotate: [-20 * amount, 0, 0], shift: [0, 4.5 * amount, 0] }] };
+}
+
 /**
  * 小児の脛骨近位骨端線損傷 (過伸展型。骨幹端の骨片のない Salter-Harris I 型)。骨端は結節とひとかたまりで残り、
  * 骨幹が腓骨・足といっしょにうしろへずれて反る (前の縁がちょうつがい)。
