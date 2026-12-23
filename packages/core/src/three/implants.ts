@@ -376,6 +376,17 @@ function sheetTube(q: SheetPoint[], grow = 1, radial = 32, per = 10): THREE.Buff
 }
 
 /** 太さの変わる筋・腱の管。曲線に沿って等間隔に取り直し、両端を丸める (end: 端が細くなり始める長さ、div: 点の間の刻み) */
+/** ハムストリングの通り道 (大腿骨の局所座標。l・u・a と、半分の幅・半分の厚さ) と、筋腹の始まりと終わりの点。坐骨結節の位置だけを骨に合わせ、ほかは推定 */
+const HAMSTRINGS: [string, [number, number, number, number, number][], number, number][] = [
+  ["biceps-femoris", [[-59, -9, -62, 6, 3], [-52, -45, -63, 7, 3.5], [-42, -90, -60, 11, 8], [-22, -160, -54, 17, 13], [2, -230, -52, 18, 14], [22, -300, -56, 14, 11], [34, -360, -60, 8, 6], [40, -400, -54, 5, 3], [42, -415, -44, 4, 2]], 1, 6],
+  ["semitendinosus", [[-61, -10, -62, 6, 3], [-57, -45, -64, 6, 3.5], [-53, -90, -64, 10, 8], [-46, -160, -66, 14, 11], [-41, -230, -67, 12, 9], [-41, -300, -68, 6, 5], [-43, -370, -68, 3, 3], [-38, -430, -54, 3, 2.5], [-28, -455, -28, 3, 1.5]], 1, 5],
+  ["semimembranosus", [[-50, -4, -62, 6, 2.5], [-49, -60, -50, 7, 3], [-45, -130, -42, 10, 5], [-38, -200, -40, 17, 9], [-36, -270, -44, 18, 11], [-36, -330, -54, 13, 9], [-36, -390, -67, 6, 5], [-34, -425, -50, 5, 3]], 1, 6],
+];
+/** 坐骨結節からはがれて縮む量 (mm。推定) */
+const HAMSTRING_GAP = 45;
+/** 坐骨神経。坐骨結節のすぐ外側を通り、大腿二頭筋の深い側を下りる */
+const SCIATIC = [[-46, 32, -46], [-32, 5, -58], [-28, -30, -58], [-24, -70, -46], [-14, -130, -32], [-2, -200, -28], [4, -270, -33], [6, -330, -46]] as const;
+
 function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number], grow = 1, div = 40): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
   const len = curve.getLengths((q.length - 1) * div);
@@ -648,6 +659,7 @@ export class Implants {
       case "pilonPlate":
       case "revisionStem":
       case "lesserTuberosityScrews":
+      case "hamstringAnchors":
       case "ringFixator":
       case "tibialRegenerate":
       case "kneeFixatorPins":
@@ -1138,6 +1150,8 @@ export class Implants {
         return this.addRevisionStem(ctx, spec.side, spec.bone);
       case "lesserTuberosityScrews":
         return this.addLesserTuberosityScrews(ctx, spec.side);
+      case "hamstringAnchors":
+        return this.addHamstringAnchors(ctx, spec.side);
       case "ringFixator":
         return this.addRingFixator(ctx, spec.side, !!spec.transport);
       case "tibialRegenerate":
@@ -1171,6 +1185,8 @@ export class Implants {
         return this.addCmcBall(ctx, spec.side);
       case "kneeEffusion":
         return this.addKneeEffusion(ctx, spec.side);
+      case "hamstrings":
+        return this.addHamstrings(ctx, spec.side, !!spec.torn);
       case "gluteusMedius":
         return this.addGluteusMedius(ctx, spec.side, !!spec.torn);
       case "hipMuscles":
@@ -1708,6 +1724,62 @@ export class Implants {
       g.add(cylinderBetween(at(r + 1.8, u), at(r - 0.6, u), 3.2, this.materials.ti));
     }
     this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), g);
+  }
+
+  /** ハムストリング (大腿二頭筋長頭・半腱様筋・半膜様筋) と坐骨神経。torn: 坐骨結節からはがれ、下へ縮む (通り道・太さ・縮む量は推定) */
+  private addHamstrings(ctx: SceneContext, side: Side, torn: boolean): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `hamstrings-${side}`;
+    for (const [name, points, from, to] of HAMSTRINGS) {
+      // 縮む量は、起始で最も大きく、停止で 0
+      const path = points.map(([l, u, a, w, h]): BellyPoint => {
+        const t = Math.max(0, Math.min(1, (u + 400) / 385));
+        const drop = torn ? HAMSTRING_GAP * t ** 1.5 : 0;
+        return { p: v3(fromLocal(f, [l, u - drop, a + (torn ? 6 * t ** 4 : 0)])), w, h: h * (torn && h > 6 ? 1.12 : 1) };
+      });
+      const across = v3(f.left);
+      const part = (q: BellyPoint[], material: THREE.Material, grow: number) => {
+        const mesh = new THREE.Mesh(bellyTube(q, across, [2, 2], grow), material);
+        mesh.name = `${name}-${side}`;
+        g.add(mesh);
+      };
+      // 腱は筋腹の中で細くして、面が重ならないようにする
+      const inside = (i: number): BellyPoint => ({ ...path[i], w: path[i].w * 0.35, h: path[i].h * 0.35 });
+      part([...path.slice(0, from + 1), inside(from + 1)], this.materials.paleTendon, 1);
+      part(path.slice(from, to + 1), this.materials.muscle, 1.05);
+      part([inside(to - 1), ...path.slice(to)], this.materials.paleTendon, 1);
+    }
+    const nerve = SCIATIC.map((q) => v3(fromLocal(f, q as unknown as Vec3)));
+    const line = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(nerve), 80, 4, 12), this.materials.nerve);
+    line.name = `sciatic-nerve-${side}`;
+    g.add(line);
+    if (torn) {
+      const bare = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), this.materials.inflamed);
+      bare.scale.set(10, 9, 3);
+      bare.position.copy(v3(fromLocal(f, [-55, -14, -59])));
+      g.add(bare);
+    }
+    this.attach(ctx, `hip_${side}`, ctx.local(`ischial_tuberosity_${side}`), g);
+  }
+
+  /** ハムストリングの修復: 坐骨結節の 3 本のアンカーと、腱を押さえる糸 (本数・位置・向きは推定) */
+  private addHamstringAnchors(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const g = new THREE.Group();
+    g.name = `hamstring-anchors-${side}`;
+    g.userData.axis = at(0, 0, -1).sub(at(0, 0, 0));
+    for (const [l, u, a] of [[-61, -17, -59], [-50, -8, -60], [-52, -20, -57]]) {
+      g.add(cylinderBetween(at(l, u, a), at(l - 2, u + 7, a + 17), 2.4, this.materials.ti));
+      for (const x of [-3, 3]) {
+        const line = [at(l, u, a), at(l + x * 0.4, u - 1, -66), at(l + x, u - 12, -68), at(l + x * 0.6 + 2, u - 22, -67.5)];
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line), 32, 0.8, 8), this.materials.silicone));
+      }
+    }
+    this.attach(ctx, `hip_${side}`, ctx.local(`ischial_tuberosity_${side}`), g);
   }
 
   /** 再置換の長いステム。髄腔の中心へ向ける (長さと太さは推定) */

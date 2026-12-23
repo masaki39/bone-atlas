@@ -551,6 +551,8 @@
 | 2 期的再置換の間隔 | 指針は 2〜4 週 (短い) と 6〜8 週 (長い)。報告の多くはそれより長い | 一致 (全文) | [PMC9981955](https://pmc.ncbi.nlm.nih.gov/articles/PMC9981955) |
 | 肩の後方脱臼の割合と見逃し | 肩の脱臼の 2〜5%。見逃し 50〜79% (別の総説で 205 肩の 73.2%) | 一致 (全文) | [PMC13382454](https://pmc.ncbi.nlm.nih.gov/articles/PMC13382454)、[PMC8528979](https://pmc.ncbi.nlm.nih.gov/articles/PMC8528979)、[PMC6540946](https://pmc.ncbi.nlm.nih.gov/articles/PMC6540946) |
 | reverse Hill–Sachs 損傷の大きさと治療 | 25% 未満は保存、25〜40% は McLaughlin 変法 (50% までとする報告もある)、40〜50% を超えると人工関節 | 一致 (全文) | [PMC13382454](https://pmc.ncbi.nlm.nih.gov/articles/PMC13382454)、[PMC6197171](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197171)、[PMC11012447](https://pmc.ncbi.nlm.nih.gov/articles/PMC11012447) |
+| ハムストリング付着部断裂の手術の目安 | 3 本の断裂、または 2 本の断裂で 2 cm を超える縮み。4〜6 週までが望ましい | 一致 (全文) | [PMC9134830](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134830)、[PMC12808587](https://pmc.ncbi.nlm.nih.gov/articles/PMC12808587) |
+| ハムストリング付着部の修復の成績 | 1530 例。満足 92.6%、再断裂 1.2%、坐骨神経の障害 3.5%。急性期の修復で少ない | 一致 (全文) | [PMC9134830](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134830) |
 
 ## 作者が確認した推定値
 
