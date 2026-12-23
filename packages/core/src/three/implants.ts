@@ -429,6 +429,8 @@ export class Implants {
     ligament: MATERIALS.ligament(),
     membrane: MATERIALS.membrane(),
     plantar: MATERIALS.plantar(),
+    coalition: MATERIALS.coalition(),
+    fat: MATERIALS.fat(),
     pulley: MATERIALS.pulley(),
     thickPulley: MATERIALS.thickPulley(),
     artery: MATERIALS.artery(),
@@ -620,6 +622,7 @@ export class Implants {
       case "firstCompartment":
       case "plantarFascia":
       case "mortonNerve":
+      case "tarsalCoalition":
       case "retinaculumAnchors":
       case "retinaculumSutures":
       case "heelSlideScrew":
@@ -996,6 +999,8 @@ export class Implants {
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "tarsalCoalition":
+        return this.addTarsalCoalition(ctx, spec.side, !!spec.released);
       case "mortonNerve":
         return this.addMortonNerve(ctx, spec.side, !!spec.swollen, !!spec.torn, !!spec.released);
       case "plantarFascia":
@@ -2209,6 +2214,20 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 踵骨と舟状骨の骨の橋 (幅 約 15 mm、厚さ 約 13 mm)。released: 切除したすき間に脂肪をはさむ (大きさは推定) */
+  private addTarsalCoalition(ctx: SceneContext, side: Side, resected: boolean): void {
+    if (!ctx.atlas.landmarks.has(`calcaneonavicular_a_${side}`)) return;
+    const [a, b] = ["a", "b"].map((x) => v3(ctx.local(`calcaneonavicular_${x}_${side}`)));
+    const mid = a.clone().lerp(b, 0.5);
+    const dir = b.clone().sub(a).normalize();
+    const across = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+    const rows: [number, number, number][] = resected ? [[-4.5, 7, 5], [0, 7.6, 5.4], [4.5, 7, 5]] : [[-10, 7.6, 7], [-4, 7.4, 6.4], [0, 7.2, 6.2], [4, 7.4, 6.4], [10, 7.6, 7]];
+    const g = new THREE.Group();
+    g.name = `tarsal-coalition-${side}`;
+    g.add(new THREE.Mesh(bellyTube(rows.map(([d, w, h]) => ({ p: mid.clone().addScaledVector(dir, d), w, h })), across, resected ? [2, 2] : [1, 1], 1, 8), resected ? this.materials.fat : this.materials.coalition));
+    this.attach(ctx, `calcaneus_${side}`, ctx.local(`calcaneonavicular_a_${side}`), g);
   }
 
   /** モートン病の神経と深横中足靱帯。こぶは最大の幅 約 7 mm (大きさと位置は推定) */

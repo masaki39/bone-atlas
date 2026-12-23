@@ -1,4 +1,4 @@
-import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxRigidus, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, coalitionResection, FOOT_BONES, halluxRigidus, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -126,6 +126,12 @@ const LEFT_LEG = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
 const MORTON = (state: { swollen?: boolean; torn?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 0, jointLigaments: [{ kind: "mortonNerve", side: "L", ...state }] });
 const MORTON_FOCUS = ["morton_nerve1_L", "morton_branch_a4_L", "transverse_metatarsal2_a_L", "transverse_metatarsal4_b_L"];
 const MORTON_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L", "patella_L", "patella_R"];
+
+/** 踵舟状骨癒合 (左)。足を上から見て、手前に重なる距骨を透かす */
+const COALITION: SceneSpec = { soft: none, heading: 32, toesUp: true, ghost: ["talus_L"], showResected: false };
+const COALITION_FOCUS = ["calcaneal_ant_process_L", "calcaneal_facet_L", "calcaneonavicular_b_L", "metatarsal1_base_L"];
+const COALITION_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
+const coalition: SceneSpec = { ...COALITION, jointLigaments: [{ kind: "tarsalCoalition", side: "L" }] };
 
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
@@ -1688,6 +1694,86 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After removal",
       steps: ["Divide the ligament", "Remove the nerve"],
       assumptions: ["Where the nerve is cut and how wide the ligament opens", "The size and position of the swelling, and the course and thickness of the nerve", "The wound on the top of the foot and the dissection down to the nerve are not drawn"],
+    },
+  },
+  {
+    id: "tarsal-coalition",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "足根骨癒合症 (踵舟状骨癒合、左)",
+    name_en: "Tarsal coalition (calcaneonavicular, left)",
+    summary: "踵骨と舟状骨が、生まれつき橋 (橙) でつながっている。左足を上から見て、手前に重なる距骨を透かした図。",
+    points: [
+      "足の骨どうしが、分かれきらずに残ったもの。橋は線維・軟骨・骨のどれかで、成長とともに硬くなる",
+      "踵骨と舟状骨のあいだ (約 53%) と、距骨と踵骨のあいだ (約 37%) で大部分を占める。約半数は両足にある",
+      "8〜16 歳ごろ、運動したときの痛み、足の硬さ、くり返す足首の捻挫で気づかれる。症状のない人もいる",
+      "斜めから撮った X 線で、踵骨の前方突起がアリクイの鼻のように長く見える (anteater nose sign)。骨でない橋は写りにくく、CT や MRI で確かめる",
+      "はじめは、運動を控える、足底板、ギプスなどで痛みをとる",
+    ],
+    groups: GROUPS,
+    focus: COALITION_FOCUS,
+    hidden: COALITION_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: COALITION,
+    after: coalition,
+    beforeLabel: "正常",
+    afterLabel: "踵舟状骨癒合",
+    assumptions: ["橋の太さと形 (幅 約 15 mm、厚さ 約 13 mm)", "モデルは成人の骨。前方突起の長さは変えていない", "見分けやすいように橋を橙色にした (実際は骨・軟骨・線維のどれか)"],
+    en: {
+      name: "Tarsal coalition (calcaneonavicular, left)",
+      summary: "The calcaneus and navicular are joined from birth by a bridge (orange). The left foot is seen from above with the overlying talus made transparent.",
+      points: [
+        "Two bones of the foot have failed to separate during development. The bridge is fibrous, cartilaginous or bony, and stiffens with growth",
+        "Most lie between the calcaneus and navicular (about 53%) or the talus and calcaneus (about 37%). About half are in both feet",
+        "It is noticed around 8–16 years of age through pain on activity, a stiff foot and repeated ankle sprains. Some people have no symptoms",
+        "On an oblique radiograph the anterior process of the calcaneus looks long, like an anteater’s nose. A bridge that is not bone is hard to see and is confirmed by CT or MRI",
+        "Treatment starts with rest from sport, insoles and a cast to settle the pain",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Calcaneonavicular coalition",
+      assumptions: ["The size and shape of the bridge (about 15 mm wide and 13 mm thick)", "The model is an adult bone, and the length of the anterior process is not changed", "The bridge is coloured orange to stand out; it is really bone, cartilage or fibrous tissue"],
+    },
+  },
+  {
+    id: "tarsal-coalition-resection",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "踵舟状骨癒合の切除 (左)",
+    name_en: "Resection of a calcaneonavicular coalition (left)",
+    summary: "橋を両端の骨ごと切り取り、またつながらないように、すき間へ脂肪 (黄) をはさむ。左足を上から見て、距骨を透かした図。",
+    points: [
+      "足底板やギプスで痛みがとれないときに行う",
+      "橋だけでなく両端の骨も落とし、はっきりしたすき間を作る。距骨の骨頭の軟骨を傷つけないように守る",
+      "何もはさまずに切除した古い報告では、66% で再びつながった。そのため、脂肪・骨ろう・短趾伸筋などをすき間にはさむ",
+      "18 の研究をまとめると、再びつながったのは 485 足のうち 45 足 (9%)。踵舟状骨癒合に筋や腱をはさんだものでは 17% と高かった",
+      "まわりの関節がすでに傷んでいるときは、切除ではなく関節固定を考える",
+    ],
+    groups: GROUPS,
+    focus: COALITION_FOCUS,
+    hidden: COALITION_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: coalition,
+    after: { ...COALITION, fractures: coalitionResection("L"), jointLigaments: [{ kind: "tarsalCoalition", side: "L", released: true }] },
+    beforeLabel: "手術前",
+    afterLabel: "切除して脂肪をはさむ",
+    assumptions: ["骨を落とす範囲とすき間の幅 (約 1 cm)、はさむ脂肪の大きさ", "橋の太さと形", "短趾伸筋と皮膚の傷は描いていない"],
+    en: {
+      name: "Resection of a calcaneonavicular coalition (left)",
+      summary: "The bridge is cut out with a little bone at each end, and fat (yellow) is placed in the gap to stop it joining again. The left foot is seen from above with the talus made transparent.",
+      points: [
+        "Done when insoles and a cast do not relieve the pain",
+        "Bone is removed at both ends as well as the bridge itself to leave a clear gap. The cartilage of the talar head is protected",
+        "In an old series without anything placed in the gap, the bridge formed again in 66%. Fat, bone wax or the extensor digitorum brevis is therefore interposed",
+        "Across 18 studies the coalition recurred in 45 of 485 feet (9%). The rate was higher, 17%, when muscle or tendon was used for a calcaneonavicular coalition",
+        "If the neighbouring joints are already worn, fusion is considered instead of resection",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Resected with fat",
+      assumptions: ["How much bone is removed, the width of the gap (about 1 cm) and the size of the fat graft", "The size and shape of the bridge", "The extensor digitorum brevis and the skin wound are not drawn"],
     },
   },
 ];

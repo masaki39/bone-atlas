@@ -361,6 +361,11 @@
 | 整復後に残る寛骨臼の浅さ | 装具で 19% まで、徒手・観血整復で 22〜33% | 一致 (全文) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
 | X 線で調べる時期 | 生後 4〜6 か月から | 一致 (全文) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
 | 開きすぎと骨頭壊死 | 外転が大きいと危険が増す | 一致 (全文。装具では外転 30〜60° に保ち、60° を超えると危険が増す) | [PMC6771078](https://pmc.ncbi.nlm.nih.gov/articles/PMC6771078) |
+| 足根骨癒合症の部位 | 踵舟状骨 53%、距踵骨 37%、約半数が両側 | 一致 (全文) | [PMC11594538](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594538)、[PMC7047898](https://pmc.ncbi.nlm.nih.gov/articles/PMC7047898) |
+| 足根骨癒合症に気づく年齢 | 8〜16 歳 | 一致 (全文。距踵骨では 12〜15 歳が多い) | [PMC11594538](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594538)、[PMC13027673](https://pmc.ncbi.nlm.nih.gov/articles/PMC13027673) |
+| 癒合の切除後の再発 | 全体で 9% (45/485)、踵舟状骨に筋・腱をはさむと 17% | 一致 (全文) | [PMC11594538](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594538) |
+| 何もはさまない切除の再発 | 66% | 一致 (全文。Mitchell と Gibson の古い報告) | [PMC7047898](https://pmc.ncbi.nlm.nih.gov/articles/PMC7047898) |
+| 関節が傷んでいるときの固定術 | 切除ではなく関節固定を考える | 一致 (全文。距踵骨癒合についての記載) | [PMC13027673](https://pmc.ncbi.nlm.nih.gov/articles/PMC13027673) |
 
 ## 作者が確認した推定値
 
