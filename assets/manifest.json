@@ -5692,13 +5692,13 @@
       "name_en": "Guided growth screw 1, entry",
       "name_ja": "成長を抑えるプレートのスクリュー 1 の刺入点",
       "position": [
-        -38.01,
-        -461.04,
-        -1.99
+        -39.4,
+        -461.25,
+        8.0
       ],
       "method": "auto",
       "meta": {
-        "clearance": 6.15
+        "clearance": 6.58
       }
     },
     {
@@ -5707,13 +5707,13 @@
       "name_en": "Guided growth screw 1, tip",
       "name_ja": "成長を抑えるプレートのスクリュー 1 の先端",
       "position": [
-        -64.01,
-        -460.86,
-        -2.14
+        -65.4,
+        -461.07,
+        7.85
       ],
       "method": "auto",
       "meta": {
-        "clearance": 6.15
+        "clearance": 6.58
       }
     },
     {
@@ -5722,13 +5722,13 @@
       "name_en": "Guided growth screw 2, entry",
       "name_ja": "成長を抑えるプレートのスクリュー 2 の刺入点",
       "position": [
-        -63.73,
-        -492.54,
-        -2.82
+        -55.55,
+        -491.29,
+        7.26
       ],
       "method": "auto",
       "meta": {
-        "clearance": -1.71
+        "clearance": 6.65
       }
     },
     {
@@ -5737,13 +5737,13 @@
       "name_en": "Guided growth screw 2, tip",
       "name_ja": "成長を抑えるプレートのスクリュー 2 の先端",
       "position": [
-        -89.33,
-        -497.11,
-        -3.07
+        -81.14,
+        -495.86,
+        7.01
       ],
       "method": "auto",
       "meta": {
-        "clearance": -1.71
+        "clearance": 6.65
       }
     },
     {
@@ -24681,13 +24681,13 @@
       "name_en": "Guided growth screw 1, entry",
       "name_ja": "成長を抑えるプレートのスクリュー 1 の刺入点",
       "position": [
-        36.63,
-        -458.56,
-        -0.88
+        37.51,
+        -458.74,
+        6.18
       ],
       "method": "auto",
       "meta": {
-        "clearance": 7.14
+        "clearance": 6.63
       }
     },
     {
@@ -24696,13 +24696,13 @@
       "name_en": "Guided growth screw 1, tip",
       "name_ja": "成長を抑えるプレートのスクリュー 1 の先端",
       "position": [
-        62.59,
-        -458.43,
-        0.68
+        63.47,
+        -458.61,
+        7.74
       ],
       "method": "auto",
       "meta": {
-        "clearance": 7.14
+        "clearance": 6.63
       }
     },
     {
@@ -24711,13 +24711,13 @@
       "name_en": "Guided growth screw 2, entry",
       "name_ja": "成長を抑えるプレートのスクリュー 2 の刺入点",
       "position": [
-        57.81,
-        -489.06,
-        -0.45
+        54.3,
+        -488.69,
+        6.37
       ],
       "method": "auto",
       "meta": {
-        "clearance": 3.76
+        "clearance": 6.61
       }
     },
     {
@@ -24726,13 +24726,13 @@
       "name_en": "Guided growth screw 2, tip",
       "name_ja": "成長を抑えるプレートのスクリュー 2 の先端",
       "position": [
-        83.36,
-        -493.66,
-        0.96
+        79.85,
+        -493.3,
+        7.78
       ],
       "method": "auto",
       "meta": {
-        "clearance": 3.76
+        "clearance": 6.61
       }
     },
     {
