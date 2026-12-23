@@ -82,6 +82,8 @@ viewer.frameScenes([plif.before, plif.after], plif.focus); // camera that fits b
 viewer.setSection({ landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true }); // axial cut along the L5 endplate
 ```
 
+`viewer.capture()` returns a canvas with the current picture, labels included (`snapshot()` leaves the labels out). Pass a canvas of your own to draw into it again and again, for example to record a video with `captureStream()` and `MediaRecorder`. `viewer.setPixelRatio(3)` makes the picture sharper, `setPixelRatio(null)` follows the screen again.
+
 ### Without a screen
 
 ```ts
@@ -115,6 +117,7 @@ Code: MIT. Models and landmark data: CC BY 4.0. See `LICENSE`.
 - 術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
 - シナリオ: `SCENARIOS` に 271 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごとにまとめる
 - 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
+- 画像・動画: `viewer.capture()` で、ラベルも入った今の画面を 2D のキャンバスに写す (同じキャンバスを渡して毎フレーム描けば `MediaRecorder` で録画できる)。モデルのクレジットを添える
 - 途中で止める: `viewer.seekScene(before, after, 0.4)` (0–1)。スライダーから続けて呼ぶときは同じ `before` / `after` のオブジェクトを渡す (作り直しが起きない)
 
 **教育用。** 1 体の標準骨格を規則で変形した模式であり、実際の患者の計測・診断・手術計画には使えない。

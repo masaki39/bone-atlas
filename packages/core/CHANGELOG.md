@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `viewer.capture()` copies the current picture with its labels onto a 2D canvas, and `viewer.setPixelRatio()` sets its sharpness.
 - `insertional-achilles-tendinopathy` and `achilles-insertion-reattachment`: a Haglund prominence of the calcaneus (`haglundHeel`), the thickened and calcified insertion (`achilles` with `swollen`), the bursa in front of it (`heelBursa`), and reattachment with four anchors (`heelAnchors`, `heelSutures`). `bump` accepts a `center`.
 - `proximal-tibial-physeal-fracture` and `proximal-tibial-physeal-pinning`: a hyperextension injury of the proximal tibial growth plate that threatens the popliteal artery (`proximalTibialPhysealFracture`), held with two crossed smooth wires (`tibialPhysisPin`).
 - `massive-cuff-tear` and `superior-capsular-reconstruction`: a torn and retracted supraspinatus and infraspinatus (`infraspinatus`, `retracted`), and the graft that replaces the superior capsule (`capsuleGraft`, `capsuleAnchors`, `capsuleSutures`).

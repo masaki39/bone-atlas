@@ -227,6 +227,7 @@ export class AtlasViewer {
   private disposed = false;
   private isContinuous: boolean;
   private stage = { width: 0, height: 0, dpr: 0 };
+  private pixelRatio: number | null = null;
   private readonly visibilityObserver: IntersectionObserver | null = null;
   private readonly labelSizes = new WeakMap<HTMLElement, { text: string; w: number; h: number }>();
 
@@ -1416,6 +1417,51 @@ export class AtlasViewer {
     return this.renderer.domElement.toDataURL("image/png");
   }
 
+  /**
+   * 今の画面をラベルごと 2D のキャンバスに写す (画像・動画の保存用)。target を渡すと、その大きさのまま描き直す。
+   * Copies the current picture, labels included, onto a 2D canvas. Remember the credit for the models.
+   */
+  capture(target?: HTMLCanvasElement): HTMLCanvasElement {
+    this.stale = true;
+    this.draw();
+    const from = this.renderer.domElement;
+    const out = target ?? Object.assign(document.createElement("canvas"), { width: from.width, height: from.height });
+    const g = out.getContext("2d");
+    if (!g) throw new Error("2D canvas is not available");
+    g.clearRect(0, 0, out.width, out.height);
+    g.drawImage(from, 0, 0, out.width, out.height);
+    const stage = this.labelRenderer.domElement.getBoundingClientRect();
+    if (!stage.width || !stage.height) return out;
+    g.save();
+    g.scale(out.width / stage.width, out.height / stage.height);
+    for (const el of this.labelRenderer.domElement.querySelectorAll<HTMLElement>(".bone-atlas-label")) {
+      const box = el.getBoundingClientRect();
+      if (!box.width || !el.textContent) continue;
+      const css = getComputedStyle(el);
+      const [x, y] = [box.left - stage.left, box.top - stage.top];
+      g.globalAlpha = Number(css.opacity);
+      g.fillStyle = css.backgroundColor;
+      g.beginPath();
+      g.roundRect(x, y, box.width, box.height, parseFloat(css.borderRadius) || 0);
+      g.fill();
+      g.fillStyle = css.color;
+      g.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(el.textContent, x + box.width / 2, y + box.height / 2);
+    }
+    g.restore();
+    return out;
+  }
+
+  /** Pixels drawn per CSS pixel, e.g. to capture a sharper picture. `null` follows the screen again (at most 2). */
+  setPixelRatio(ratio: number | null): void {
+    if (this.disposed) return;
+    this.pixelRatio = ratio;
+    this.stage.dpr = 0;
+    this.resize();
+  }
+
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
@@ -1452,7 +1498,7 @@ export class AtlasViewer {
     const { width, height } = this.size();
     const dpr = window.devicePixelRatio;
     if (width === this.stage.width && height === this.stage.height && dpr === this.stage.dpr) return;
-    if (dpr !== this.stage.dpr) this.renderer.setPixelRatio(Math.min(dpr, 2));
+    if (dpr !== this.stage.dpr) this.renderer.setPixelRatio(this.pixelRatio ?? Math.min(dpr, 2));
     this.stage = { width, height, dpr };
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();

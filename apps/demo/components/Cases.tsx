@@ -8,6 +8,7 @@ import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
+import { recordVideo, saveImage, videoType } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { DEFAULT_ID, embedCode } from "@/lib/cases";
@@ -21,6 +22,9 @@ const STEP_MS = 1500;
 const STEP_PAUSE_MS = 700;
 /** 再生の前に「前」の状態を見せておく時間 */
 const HOLD_MS = 600;
+/** 動画の最後に「後」の状態を見せておく時間 */
+const END_MS = 1200;
+const CREDIT = "bone-atlas.masaki39.net · 3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0)";
 /** この幅以下は縦に並べる (globals.css の @media と同じ値) */
 const NARROW = "(max-width: 760px)";
 
@@ -58,6 +62,10 @@ export function Cases() {
   /** 途中で見せている段階 (何番目の動きの途中・終わりか) */
   const [step, setStep] = useState(0);
   const [snap, setSnap] = useState<{ before?: number[]; after?: number[] }>({});
+
+  /** 画像・動画の保存の様子 */
+  const [saving, setSaving] = useState<"image" | "video" | null>(null);
+  const [saveError, setSaveError] = useState<"failed" | "unsupported" | "hidden" | null>(null);
 
   const stage = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLInputElement>(null);
@@ -125,7 +133,7 @@ export function Cases() {
   );
 
   const play = useCallback(
-    (from = 0) => {
+    (from = 0, onEnd?: (finished: boolean) => void) => {
       const id = ++run.current;
       seek(from);
       setMode("playing");
@@ -136,12 +144,15 @@ export function Cases() {
       let hold = from > 0 ? 0 : HOLD_MS;
       let t0: number | null = null;
       const frame = (now: number) => {
-        if (id !== run.current) return;
+        if (id !== run.current) return onEnd?.(false);
         t0 ??= now;
         const k = Math.min(1, k0 + Math.max(0, now - t0 - hold) / ms);
         if (k > k0) seek((move + ease(k)) / moves);
         if (k >= 1) {
-          if (++move >= moves) return setMode("after");
+          if (++move >= moves) {
+            setMode("after");
+            return onEnd?.(true);
+          }
           [k0, hold, t0] = [0, STEP_PAUSE_MS, now];
         }
         requestAnimationFrame(frame);
@@ -326,6 +337,68 @@ export function Cases() {
     return { phase: formatPhase(pos.current), view: url.view ?? s.view, label: phase };
   };
 
+  // ---------------------------------------------------------------- 画像・動画の保存
+
+  const captionRef = useRef({ title: "", phase: "", credit: CREDIT });
+  captionRef.current = { title: tx.name, phase: phaseText, credit: CREDIT };
+
+  const onSaveImage = async () => {
+    if (!viewer || saving) return;
+    setSaving("image");
+    setSaveError(null);
+    try {
+      const at = mode === "before" || mode === "after" ? mode : `${Math.round(pos.current * 100)}`;
+      await saveImage(viewer, captionRef.current, `${s.id}-${at}`);
+    } catch (e) {
+      console.error(e);
+      setSaveError("failed");
+    } finally {
+      setSaving(null);
+    }
+  };
+
+  /** 前から後まで再生しながら録画する。録画中にもう一度押すか、ほかの操作で再生が止まると取りやめる。 */
+  const onSaveVideo = async () => {
+    if (!viewer) return;
+    if (saving === "video") return stopAt(pos.current);
+    if (saving) return;
+    const type = videoType();
+    if (!type) return setSaveError("unsupported");
+    setSaving("video");
+    setSaveError(null);
+    // 隠れたタブでは描画が止まり、止まったままの動画になる
+    let hidden = false;
+    const onHide = () => {
+      if (!document.hidden) return;
+      hidden = true;
+      run.current++;
+    };
+    document.addEventListener("visibilitychange", onHide);
+    try {
+      // 1 コマ目から「前」の状態と、その段階の名前が写るように
+      stopAt(0);
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const playAll = async () => {
+        const finished = await new Promise<boolean>((resolve) => play(0, resolve));
+        if (!finished) return false;
+        const id = run.current;
+        await new Promise((resolve) => setTimeout(resolve, END_MS));
+        return id === run.current;
+      };
+      await recordVideo(viewer, type, () => captionRef.current, playAll, s.id);
+      if (hidden) {
+        stopAt(pos.current);
+        setSaveError("hidden");
+      }
+    } catch (e) {
+      console.error(e);
+      setSaveError("failed");
+    } finally {
+      document.removeEventListener("visibilitychange", onHide);
+      setSaving(null);
+    }
+  };
+
   // ---------------------------------------------------------------- キーボード
 
   useEffect(() => {
@@ -430,12 +503,29 @@ export function Cases() {
               ))}
               <button onClick={fit}>{t("Fit", "合わせる")}</button>
             </div>
+            <div className="row" role="group" aria-label={t("Download", "保存")}>
+              <button disabled={!viewer || saving !== null} onClick={onSaveImage} title={t("Download what you see now as a PNG", "今見えている画面を PNG で保存")}>
+                {t("Save image", "画像を保存")}
+              </button>
+              <button disabled={!viewer || saving === "image"} aria-pressed={saving === "video"} onClick={onSaveVideo} title={t("Play from before to after and download it as a video", "前から後まで再生して動画で保存")}>
+                {saving === "video" ? t("Recording… (cancel)", "録画中… (中止)") : t("Save video", "動画を保存")}
+              </button>
+            </div>
             <div className="row">
               <button onClick={() => goBy(-1)} title={t("Previous case (↑)", "前の症例 (↑)")}>{t("Previous", "前の症例")}</button>
               <button onClick={() => goBy(1)} title={t("Next case (↓)", "次の症例 (↓)")}>{t("Next", "次の症例")}</button>
               <button onClick={openHelp} title={t("Keyboard shortcuts (?)", "キーボード操作 (?)")} aria-label={t("Keyboard shortcuts", "キーボード操作")}>?</button>
             </div>
           </div>
+          {saveError && (
+            <p className="save-error small" role="alert">
+              {saveError === "unsupported"
+                ? t("This browser cannot record video. Try a recent Chrome, Edge or Safari.", "このブラウザでは動画を保存できません。新しい Chrome・Edge・Safari で試してください。")
+                : saveError === "hidden"
+                  ? t("Recording stopped because the tab was hidden. Keep it open while recording.", "タブが隠れたため録画を中止しました。録画中は開いたままにしてください。")
+                  : t("Could not save. Please try again.", "保存できませんでした。もう一度試してください。")}
+            </p>
+          )}
         </div>
       </div>
       <aside className="case-info">
