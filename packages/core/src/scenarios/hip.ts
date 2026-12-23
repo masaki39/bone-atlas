@@ -42,6 +42,9 @@ const PULLERS: SceneSpec["jointLigaments"] = [{ kind: "hipMuscles", side: "L" }]
 const CUP = { kind: "acetabularCup", side: "L", head: 32 } as const;
 const LOOSE: SceneSpec["implants"] = [CUP, { kind: "hipStem", side: "L", loose: true }, { kind: "hipHead", side: "L", diameter: 32, loose: true }];
 const periprosthetic = (m: Parameters<typeof periprostheticHipFracture>[1], implants: SceneSpec["implants"]): SceneSpec => ({ fractures: [periprostheticHipFracture("L", m)], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants });
+/** ゆるんだステム (左)。骨盤の側から見ると、大腿骨がステムに対して上へずれる */
+const STEM_SINK = 12;
+const loosened: SceneSpec = { fractures: [hipResection("L", { shaft: [0, STEM_SINK, 0] })], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: LOOSE, jointLigaments: [{ kind: "stemMembrane", side: "L" }] };
 const STEM_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaft_prox_L", "femoral_shaft_dist_L"];
 const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 
@@ -1032,6 +1035,93 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the wedge opening on the outer side around the medial cortex, the shape of the plate and the number of screws. A wedge may instead be removed from the medial side", "The 15° of varus follows a report that used plates bent by 15–20°. No rotational correction is added", "The bone is an adult one, so its neck–shaft angle is smaller to begin with than a child's (about 130–150° on average)", "How the epiphysis flattens and how far the head moves (4 mm outward)"],
+    },
+  },
+  {
+    id: "hip-stem-loosening",
+    category: "disease",
+    topic: "degenerative",
+    region: "hip",
+    name_ja: "人工股関節のステムのゆるみ (左、無菌性)",
+    name_en: "Aseptic loosening of a hip stem (left)",
+    summary: "ステムと骨のあいだの骨が溶けて線維の膜 (赤) に置き換わり、ステムが大腿骨の中へ沈む。骨盤と大腿骨を透かして前から見た図。",
+    points: [
+      "ポリエチレンなどの摩耗の粉を処理しようとする反応で、まわりの骨が吸収される。はじめから骨との固定が得られない場合もある",
+      "歩き始めや立ち上がりの太もも・鼠径部の痛みが典型。症状が出る前に X 線像で見つかることもある",
+      "X 線像で、ステムやカップを取り巻く 2 mm を超える透亮像がゆるみを疑う目安。1 mm 未満は問題にならないことが多い",
+      "ステムの沈み込みや傾きなど、位置が変わることがもっとも確かな徴候。沈み込みの目安は 5 mm または 10 mm と文献によって違うので、過去の X 線像と比べる",
+      "沈んだ分だけ脚が短くなる",
+      "感染によるゆるみと画像だけでは区別しにくい。手術の前に、血液検査と関節液の検査で感染を必ず調べる",
+    ],
+    groups: GROUPS,
+    focus: STEM_FOCUS,
+    hidden: STEM_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { fractures: [hipResection("L")], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: LOOSE },
+    after: loosened,
+    beforeLabel: "固定されたステム",
+    afterLabel: "ゆるみ",
+    assumptions: ["ステムが沈んだ量 (12 mm) と、膜の厚さ・範囲", "ステム・カップの形と寸法は、このモデルの骨に合わせて決めた値", "カップとステムは骨盤の側にとどまり、大腿骨がそれに対して上へずれるように描いた。ポリエチレンの摩耗とステムの傾きは描いていない"],
+    en: {
+      name: "Aseptic loosening of a hip stem (left)",
+      summary: "The bone around the stem has been resorbed and replaced by a fibrous membrane (red), and the stem sinks into the femur. The pelvis and femur are made transparent. Seen from the front.",
+      points: [
+        "The reaction that clears wear debris, such as polyethylene particles, also resorbs the surrounding bone. In other cases the stem never becomes fixed to the bone",
+        "Pain in the thigh or groin on starting to walk or standing up is typical. It may also be found on radiographs before symptoms appear",
+        "A radiolucent line of more than 2 mm around the stem or cup suggests loosening. Lines under 1 mm are unlikely to matter",
+        "A change of position, such as sinking or tilting of the stem, is the most reliable sign. The threshold for sinking is given as 5 mm or 10 mm depending on the source, so earlier radiographs are compared",
+        "The leg becomes shorter by the amount the stem has sunk",
+        "Loosening from infection is hard to tell apart on images. Blood tests and joint fluid must be checked for infection before surgery",
+      ],
+      beforeLabel: "Stem fixed",
+      afterLabel: "Loose",
+      assumptions: ["How far the stem has sunk (12 mm), and the thickness and extent of the membrane", "The shape and size of the stem and cup are chosen to fit this model", "The cup and stem are drawn staying with the pelvis while the femur moves upward around them. Polyethylene wear and tilting of the stem are not drawn"],
+    },
+  },
+  {
+    id: "revision-hip-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "hip",
+    name_ja: "人工股関節のステムの再置換術 (左)",
+    name_en: "Revision of a loose hip stem (left)",
+    summary: "ゆるんだステムと膜を取り除き、骨の残った骨幹に効く、溝のある先細りの長いステムに入れ替えて脚の長さを戻す。骨盤と大腿骨を透かして前から見た図。",
+    points: [
+      "ゆるんだステムのまわりは近位の骨が失われていることが多いので、骨幹で固定するステムを選ぶ",
+      "骨の失われ方は Paprosky 分類で分ける。骨幹の峡部がどれだけ残っているかで、使えるステムが変わる",
+      "溝のある先細りのチタンのステムは、無菌性の理由での再々置換を免れた割合が約 5 年で 99.1% という報告がある (115 例、初回の難しい例を含む)",
+      "再置換のあとの脱臼は 1.2〜12% と、初回の手術より注意が要る",
+      "ステムやセメントが抜けにくいときは、大転子を含む骨の窓を開ける (拡大転子部骨切り)",
+      "カップがゆるんでいなければ残し、ライナーと骨頭を取り替える",
+    ],
+    groups: GROUPS,
+    focus: STEM_FOCUS,
+    hidden: STEM_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: loosened,
+    steps: (_, after) => [{ ...after, fractures: loosened.fractures, implants: [CUP] }, { ...after, implants: after.implants!.slice(0, 2) }],
+    after: { fractures: [hipResection("L")], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: [CUP, { kind: "hipStem", side: "L", long: true }, { kind: "hipHead", side: "L", diameter: 32 }] },
+    stepLabels: ["ゆるんだステムと骨頭、膜を取り除く", "骨幹に効く長いステムを入れる", "骨頭をつけて整復し、脚の長さを確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "再置換後",
+    assumptions: [STEP_ASSUMPTION, "ステムが沈んだ量 (12 mm) と、膜の厚さ・範囲", "長いステムの長さ・太さ・ひれの形は、このモデルの骨に合わせて決めた値", "失われた近位の骨は描いていない。カップは残し、新しいライナーは同じ形で描いた"],
+    en: {
+      name: "Revision of a loose hip stem (left)",
+      summary: "The loose stem and membrane are removed and replaced by a long, fluted, tapered stem that grips the remaining bone of the shaft, restoring the length of the leg. The pelvis and femur are made transparent. Seen from the front.",
+      points: [
+        "Bone is often lost around the upper part of a loose stem, so a stem that is fixed in the shaft is chosen",
+        "The Paprosky classification describes the bone loss. How much of the isthmus of the shaft remains decides which stems can be used",
+        "With fluted, tapered titanium stems, 99.1% were free of another revision for aseptic reasons at about 5 years in one report (115 patients, including complex first replacements)",
+        "Dislocation after revision is reported in 1.2–12% and needs more care than after a first replacement",
+        "If the stem or cement is hard to remove, a window of bone including the greater trochanter is opened (extended trochanteric osteotomy)",
+        "A cup that is well fixed is kept, and its liner and the head are exchanged",
+      ],
+      steps: ["Remove the loose stem, head and membrane", "Insert a long stem that grips the shaft", "Fit the head, reduce the hip and check the leg length"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Revised",
+      assumptions: [STEP_ASSUMPTION_EN, "How far the stem had sunk (12 mm), and the thickness and extent of the membrane", "The length, thickness and flutes of the long stem are chosen to fit this model", "The lost proximal bone is not drawn. The cup is kept and the new liner is drawn with the same shape"],
     },
   },
   {
