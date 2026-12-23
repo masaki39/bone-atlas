@@ -1175,6 +1175,22 @@ export function distalHumerusFracture(side: Side, m: { spread?: number; up?: num
   };
 }
 
+/** 上腕骨骨幹部の遠位 1/3 の斜めの骨折 (Holstein-Lewis 骨折)。外側ほど高いので、遠位の骨片の先が外側に残る (高さと傾きは推定) */
+const HUMERAL_SHAFT: CutPlane = { n: [-0.74, 0.62, 0.26], k: -112 };
+
+/**
+ * 上腕骨骨幹部骨折。遠位の骨片が前腕ごと、上と外側へずれる。
+ * lateral・up・back: 外側・上・後ろへのずれ (mm)、varus: 内反 (度)。
+ */
+export function humeralShaftFracture(side: Side, m: { lateral?: number; up?: number; back?: number; varus?: number } = {}): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: [24, -165, 0], rotate: [0, 0, -(m.varus ?? 0)], shift: [m.lateral ?? 0, m.up ?? 0, -(m.back ?? 0)] };
+  const frame = `humerus_${side}`;
+  return [
+    { bone: frame, fragments: [{ planes: [HUMERAL_SHAFT] }, move] },
+    ...["ulna", "radius"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [move] })),
+  ];
+}
+
 /** 上腕骨顆上骨折の面: 肘頭窩を通り、前の下から後ろの上へ斜めに抜ける (推定。pipeline/supracondylar.py と同じ面)。これより上が骨幹 */
 const SUPRACONDYLAR: CutPlane = { n: [0, 0.94, 0.342], k: 28.6 };
 

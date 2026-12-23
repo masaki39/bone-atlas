@@ -591,6 +591,8 @@ export class Implants {
       case "legCompartments":
       case "carpalTendons":
       case "ulnarNerve":
+      case "radialNerve":
+      case "humeralShaftPlate":
       case "osborne":
       case "medianNerve":
       case "flexorRetinaculum":
@@ -927,6 +929,10 @@ export class Implants {
         return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
+      case "humeralShaftPlate":
+        return this.addContouredPlate(ctx, { bone: `humerus_${spec.side}`, prefix: "humeral_shaft_plate", side: spec.side, points: 10, screws: [1, 2, 3, 4, 7, 8, 9, 10], ends: [6, 6], radius: 1.75, name: "humeral-shaft-plate", lift: 0.8 }, () => ({ half: 5.5 }));
+      case "radialNerve":
+        return this.addRadialNerve(ctx, spec.side, !!spec.swollen, !!spec.moved);
       case "ulnarNerve":
         return this.addUlnarNerve(ctx, spec.side, !!spec.swollen, !!spec.moved);
       case "osborne":
@@ -2089,6 +2095,35 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 上腕の橈骨神経。点ごとに、属する骨片のいまの位置へ動かしてから結ぶ */
+  private addRadialNerve(ctx: SceneContext, side: Side, hurt: boolean, over: boolean): void {
+    const key = over ? "radial_nerve_over" : "radial_nerve";
+    const bone = `humerus_${side}`;
+    const rest = this.bellyPath(ctx, key, 14, side);
+    if (!rest.length) return;
+    const home = ctx.segmentFor(bone, rest[0].p.toArray());
+    home.updateWorldMatrix(true, false);
+    const q = rest.map((x) => {
+      const seg = ctx.segmentFor(bone, x.p.toArray());
+      seg.updateWorldMatrix(true, false);
+      return { ...x, p: home.worldToLocal(seg.localToWorld(x.p.clone())) };
+    });
+    if (hurt) {
+      // 上がってきた骨片の先に押し出され、その上を斜めに越える (量は推定)
+      const m = ctx.atlas.landmark(`${key}8_${side}`).meta as { ox: number; oz: number };
+      q[7].p.add(new THREE.Vector3(m.ox * 3.5, -9, m.oz * 3.5));
+    }
+    // 断面の幅は骨の面に沿う向き。骨のまわりを回るので、点ごとに向きを変える
+    const path = q.map((x, i): SheetPoint => {
+      const t = q[Math.min(i + 1, q.length - 1)].p.clone().sub(q[Math.max(i - 1, 0)].p).normalize();
+      const m = ctx.atlas.landmark(`${key}${i + 1}_${side}`).meta as { ox: number; oz: number };
+      return { ...x, across: new THREE.Vector3(m.ox, 0, m.oz).cross(t).normalize() };
+    });
+    const mesh = new THREE.Mesh(sheetTube(path, 1, 16, 12), hurt ? this.materials.pressedNerve : this.materials.nerve);
+    mesh.name = `radial-nerve-${side}`;
+    this.attach(ctx, bone, rest[0].p.toArray(), mesh);
   }
 
   /** 屈筋支帯 (横手根靱帯)。cut: 尺側で縦に切り開いた状態 (切る位置と開く幅は推定) */

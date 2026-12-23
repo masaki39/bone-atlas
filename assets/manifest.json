@@ -17463,6 +17463,776 @@
       "method": "auto"
     },
     {
+      "id": "radial_nerve1_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 1",
+      "name_ja": "橈骨神経 1",
+      "position": [
+        -150.35,
+        463.79,
+        1.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.99,
+        "oz": 0.14
+      }
+    },
+    {
+      "id": "radial_nerve_over1_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 1",
+      "name_ja": "橈骨神経 (プレートの上) 1",
+      "position": [
+        -150.35,
+        463.79,
+        1.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.99,
+        "oz": 0.14
+      }
+    },
+    {
+      "id": "radial_nerve2_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 2",
+      "name_ja": "橈骨神経 2",
+      "position": [
+        -163.39,
+        439.2,
+        -4.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 1.0,
+        "oz": -0.07
+      }
+    },
+    {
+      "id": "radial_nerve_over2_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 2",
+      "name_ja": "橈骨神経 (プレートの上) 2",
+      "position": [
+        -163.39,
+        439.2,
+        -4.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 1.0,
+        "oz": -0.07
+      }
+    },
+    {
+      "id": "radial_nerve3_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 3",
+      "name_ja": "橈骨神経 3",
+      "position": [
+        -172.55,
+        420.76,
+        -10.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.94,
+        "oz": -0.34
+      }
+    },
+    {
+      "id": "radial_nerve_over3_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 3",
+      "name_ja": "橈骨神経 (プレートの上) 3",
+      "position": [
+        -172.55,
+        420.76,
+        -10.88
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.94,
+        "oz": -0.34
+      }
+    },
+    {
+      "id": "radial_nerve4_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 4",
+      "name_ja": "橈骨神経 4",
+      "position": [
+        -183.09,
+        401.4,
+        -15.92
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.74,
+        "oz": -0.67
+      }
+    },
+    {
+      "id": "radial_nerve_over4_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 4",
+      "name_ja": "橈骨神経 (プレートの上) 4",
+      "position": [
+        -181.61,
+        401.4,
+        -17.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.74,
+        "oz": -0.67
+      }
+    },
+    {
+      "id": "radial_nerve5_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 5",
+      "name_ja": "橈骨神経 5",
+      "position": [
+        -190.52,
+        386.96,
+        -20.21
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.38,
+        "oz": -0.93
+      }
+    },
+    {
+      "id": "radial_nerve_over5_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 5",
+      "name_ja": "橈骨神経 (プレートの上) 5",
+      "position": [
+        -188.95,
+        386.96,
+        -24.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.38,
+        "oz": -0.93
+      }
+    },
+    {
+      "id": "radial_nerve6_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 6",
+      "name_ja": "橈骨神経 6",
+      "position": [
+        -198.28,
+        373.13,
+        -22.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.1,
+        "oz": -0.99
+      }
+    },
+    {
+      "id": "radial_nerve_over6_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 6",
+      "name_ja": "橈骨神経 (プレートの上) 6",
+      "position": [
+        -198.76,
+        373.13,
+        -26.95
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.1,
+        "oz": -0.99
+      }
+    },
+    {
+      "id": "radial_nerve7_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 7",
+      "name_ja": "橈骨神経 7",
+      "position": [
+        -204.82,
+        360.83,
+        -20.51
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.56,
+        "oz": -0.83
+      }
+    },
+    {
+      "id": "radial_nerve_over7_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 7",
+      "name_ja": "橈骨神経 (プレートの上) 7",
+      "position": [
+        -206.83,
+        360.83,
+        -23.5
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.56,
+        "oz": -0.83
+      }
+    },
+    {
+      "id": "radial_nerve8_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 8",
+      "name_ja": "橈骨神経 8",
+      "position": [
+        -208.87,
+        349.15,
+        -17.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.87,
+        "oz": -0.5
+      }
+    },
+    {
+      "id": "radial_nerve_over8_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 8",
+      "name_ja": "橈骨神経 (プレートの上) 8",
+      "position": [
+        -210.08,
+        349.15,
+        -18.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.87,
+        "oz": -0.5
+      }
+    },
+    {
+      "id": "radial_nerve9_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 9",
+      "name_ja": "橈骨神経 9",
+      "position": [
+        -212.38,
+        331.64,
+        -15.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.99,
+        "oz": -0.14
+      }
+    },
+    {
+      "id": "radial_nerve_over9_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 9",
+      "name_ja": "橈骨神経 (プレートの上) 9",
+      "position": [
+        -212.38,
+        331.64,
+        -15.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.99,
+        "oz": -0.14
+      }
+    },
+    {
+      "id": "radial_nerve10_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 10",
+      "name_ja": "橈骨神経 10",
+      "position": [
+        -214.66,
+        313.2,
+        -13.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.97,
+        "oz": 0.24
+      }
+    },
+    {
+      "id": "radial_nerve_over10_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 10",
+      "name_ja": "橈骨神経 (プレートの上) 10",
+      "position": [
+        -214.66,
+        313.2,
+        -13.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.97,
+        "oz": 0.24
+      }
+    },
+    {
+      "id": "radial_nerve11_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 11",
+      "name_ja": "橈骨神経 11",
+      "position": [
+        -216.64,
+        291.68,
+        -10.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.81,
+        "oz": 0.59
+      }
+    },
+    {
+      "id": "radial_nerve_over11_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 11",
+      "name_ja": "橈骨神経 (プレートの上) 11",
+      "position": [
+        -216.64,
+        291.68,
+        -10.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.81,
+        "oz": 0.59
+      }
+    },
+    {
+      "id": "radial_nerve12_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 12",
+      "name_ja": "橈骨神経 12",
+      "position": [
+        -220.97,
+        267.09,
+        -7.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.69,
+        "oz": 0.72
+      }
+    },
+    {
+      "id": "radial_nerve_over12_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 12",
+      "name_ja": "橈骨神経 (プレートの上) 12",
+      "position": [
+        -220.97,
+        267.09,
+        -7.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.69,
+        "oz": 0.72
+      }
+    },
+    {
+      "id": "radial_nerve13_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 13",
+      "name_ja": "橈骨神経 13",
+      "position": [
+        -223.16,
+        242.51,
+        -0.22
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.62,
+        "oz": 0.79
+      }
+    },
+    {
+      "id": "radial_nerve_over13_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 13",
+      "name_ja": "橈骨神経 (プレートの上) 13",
+      "position": [
+        -223.16,
+        242.51,
+        -0.22
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.62,
+        "oz": 0.79
+      }
+    },
+    {
+      "id": "radial_nerve14_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve, point 14",
+      "name_ja": "橈骨神経 14",
+      "position": [
+        -207.94,
+        220.99,
+        3.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.56,
+        "oz": 0.83
+      }
+    },
+    {
+      "id": "radial_nerve_over14_R",
+      "bone": "humerus_R",
+      "name_en": "Radial nerve lying over the plate, point 14",
+      "name_ja": "橈骨神経 (プレートの上) 14",
+      "position": [
+        -207.94,
+        220.99,
+        3.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.56,
+        "oz": 0.83
+      }
+    },
+    {
+      "id": "humeral_shaft_plate1_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 1",
+      "name_ja": "上腕骨のうしろのプレートの位置 1",
+      "position": [
+        -191.6,
+        410.01,
+        -17.34
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.1,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate1_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 1 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 1 の先端",
+      "position": [
+        -191.6,
+        410.01,
+        5.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate2_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 2",
+      "name_ja": "上腕骨のうしろのプレートの位置 2",
+      "position": [
+        -194.14,
+        396.18,
+        -18.65
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.04,
+        "ny": 0.08,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "humeral_shaft_plate2_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 2 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 2 の先端",
+      "position": [
+        -194.14,
+        396.18,
+        3.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate3_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 3",
+      "name_ja": "上腕骨のうしろのプレートの位置 3",
+      "position": [
+        -195.94,
+        382.35,
+        -19.86
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.02,
+        "ny": 0.07,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "humeral_shaft_plate3_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 3 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 3 の先端",
+      "position": [
+        -195.94,
+        382.35,
+        1.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate4_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 4",
+      "name_ja": "上腕骨のうしろのプレートの位置 4",
+      "position": [
+        -197.35,
+        368.52,
+        -20.54
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.05,
+        "ny": 0.06,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "humeral_shaft_plate4_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 4 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 4 の先端",
+      "position": [
+        -197.35,
+        368.52,
+        -0.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate5_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 5",
+      "name_ja": "上腕骨のうしろのプレートの位置 5",
+      "position": [
+        -199.22,
+        350.08,
+        -22.15
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.08,
+        "ny": 0.09,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate6_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 6",
+      "name_ja": "上腕骨のうしろのプレートの位置 6",
+      "position": [
+        -202.33,
+        328.56,
+        -24.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.17,
+        "ny": 0.06,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "humeral_shaft_plate7_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 7",
+      "name_ja": "上腕骨のうしろのプレートの位置 7",
+      "position": [
+        -206.62,
+        308.59,
+        -25.35
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.14,
+        "ny": -0.0,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate7_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 7 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 7 の先端",
+      "position": [
+        -206.62,
+        308.59,
+        -7.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate8_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 8",
+      "name_ja": "上腕骨のうしろのプレートの位置 8",
+      "position": [
+        -209.9,
+        294.76,
+        -25.41
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.14,
+        "ny": -0.03,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate8_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 8 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 8 の先端",
+      "position": [
+        -209.9,
+        294.76,
+        -10.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate9_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 9",
+      "name_ja": "上腕骨のうしろのプレートの位置 9",
+      "position": [
+        -213.42,
+        280.92,
+        -25.43
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.14,
+        "ny": -0.03,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate9_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 9 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 9 の先端",
+      "position": [
+        -213.42,
+        280.92,
+        -13.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate10_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, point 10",
+      "name_ja": "上腕骨のうしろのプレートの位置 10",
+      "position": [
+        -217.23,
+        267.09,
+        -25.29
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.22,
+        "ny": -0.02,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "humeral_shaft_plate10_tip_R",
+      "bone": "humerus_R",
+      "name_en": "Posterior humeral plate, screw 10 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 10 の先端",
+      "position": [
+        -217.23,
+        267.09,
+        -13.34
+      ],
+      "method": "auto"
+    },
+    {
       "id": "dh_medial_plate1_R",
       "bone": "humerus_R",
       "name_en": "Medial distal humeral plate, point 1",
@@ -36448,6 +37218,776 @@
         152.04,
         496.05,
         -12.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radial_nerve1_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 1",
+      "name_ja": "橈骨神経 1",
+      "position": [
+        150.23,
+        463.78,
+        1.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.99,
+        "oz": 0.14
+      }
+    },
+    {
+      "id": "radial_nerve_over1_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 1",
+      "name_ja": "橈骨神経 (プレートの上) 1",
+      "position": [
+        150.23,
+        463.78,
+        1.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.99,
+        "oz": 0.14
+      }
+    },
+    {
+      "id": "radial_nerve2_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 2",
+      "name_ja": "橈骨神経 2",
+      "position": [
+        163.01,
+        439.19,
+        -4.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -1.0,
+        "oz": -0.07
+      }
+    },
+    {
+      "id": "radial_nerve_over2_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 2",
+      "name_ja": "橈骨神経 (プレートの上) 2",
+      "position": [
+        163.01,
+        439.19,
+        -4.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -1.0,
+        "oz": -0.07
+      }
+    },
+    {
+      "id": "radial_nerve3_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 3",
+      "name_ja": "橈骨神経 3",
+      "position": [
+        172.71,
+        420.75,
+        -10.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.94,
+        "oz": -0.34
+      }
+    },
+    {
+      "id": "radial_nerve_over3_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 3",
+      "name_ja": "橈骨神経 (プレートの上) 3",
+      "position": [
+        172.71,
+        420.75,
+        -10.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.94,
+        "oz": -0.34
+      }
+    },
+    {
+      "id": "radial_nerve4_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 4",
+      "name_ja": "橈骨神経 4",
+      "position": [
+        182.83,
+        401.39,
+        -15.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.74,
+        "oz": -0.67
+      }
+    },
+    {
+      "id": "radial_nerve_over4_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 4",
+      "name_ja": "橈骨神経 (プレートの上) 4",
+      "position": [
+        181.34,
+        401.39,
+        -17.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.74,
+        "oz": -0.67
+      }
+    },
+    {
+      "id": "radial_nerve5_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 5",
+      "name_ja": "橈骨神経 5",
+      "position": [
+        190.3,
+        386.95,
+        -20.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.38,
+        "oz": -0.93
+      }
+    },
+    {
+      "id": "radial_nerve_over5_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 5",
+      "name_ja": "橈骨神経 (プレートの上) 5",
+      "position": [
+        188.73,
+        386.95,
+        -24.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": -0.38,
+        "oz": -0.93
+      }
+    },
+    {
+      "id": "radial_nerve6_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 6",
+      "name_ja": "橈骨神経 6",
+      "position": [
+        198.09,
+        373.12,
+        -22.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.1,
+        "oz": -0.99
+      }
+    },
+    {
+      "id": "radial_nerve_over6_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 6",
+      "name_ja": "橈骨神経 (プレートの上) 6",
+      "position": [
+        198.57,
+        373.12,
+        -26.87
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.1,
+        "oz": -0.99
+      }
+    },
+    {
+      "id": "radial_nerve7_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 7",
+      "name_ja": "橈骨神経 7",
+      "position": [
+        204.58,
+        360.83,
+        -20.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.56,
+        "oz": -0.83
+      }
+    },
+    {
+      "id": "radial_nerve_over7_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 7",
+      "name_ja": "橈骨神経 (プレートの上) 7",
+      "position": [
+        206.59,
+        360.83,
+        -23.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.56,
+        "oz": -0.83
+      }
+    },
+    {
+      "id": "radial_nerve8_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 8",
+      "name_ja": "橈骨神経 8",
+      "position": [
+        208.75,
+        349.15,
+        -17.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.87,
+        "oz": -0.5
+      }
+    },
+    {
+      "id": "radial_nerve_over8_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 8",
+      "name_ja": "橈骨神経 (プレートの上) 8",
+      "position": [
+        209.97,
+        349.15,
+        -18.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.87,
+        "oz": -0.5
+      }
+    },
+    {
+      "id": "radial_nerve9_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 9",
+      "name_ja": "橈骨神経 9",
+      "position": [
+        212.21,
+        331.63,
+        -15.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.99,
+        "oz": -0.14
+      }
+    },
+    {
+      "id": "radial_nerve_over9_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 9",
+      "name_ja": "橈骨神経 (プレートの上) 9",
+      "position": [
+        212.21,
+        331.63,
+        -15.72
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.99,
+        "oz": -0.14
+      }
+    },
+    {
+      "id": "radial_nerve10_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 10",
+      "name_ja": "橈骨神経 10",
+      "position": [
+        214.82,
+        313.2,
+        -13.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.97,
+        "oz": 0.24
+      }
+    },
+    {
+      "id": "radial_nerve_over10_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 10",
+      "name_ja": "橈骨神経 (プレートの上) 10",
+      "position": [
+        214.82,
+        313.2,
+        -13.29
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.97,
+        "oz": 0.24
+      }
+    },
+    {
+      "id": "radial_nerve11_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 11",
+      "name_ja": "橈骨神経 11",
+      "position": [
+        216.33,
+        291.68,
+        -10.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.81,
+        "oz": 0.59
+      }
+    },
+    {
+      "id": "radial_nerve_over11_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 11",
+      "name_ja": "橈骨神経 (プレートの上) 11",
+      "position": [
+        216.33,
+        291.68,
+        -10.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.81,
+        "oz": 0.59
+      }
+    },
+    {
+      "id": "radial_nerve12_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 12",
+      "name_ja": "橈骨神経 12",
+      "position": [
+        220.56,
+        267.1,
+        -8.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.69,
+        "oz": 0.72
+      }
+    },
+    {
+      "id": "radial_nerve_over12_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 12",
+      "name_ja": "橈骨神経 (プレートの上) 12",
+      "position": [
+        220.56,
+        267.1,
+        -8.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.69,
+        "oz": 0.72
+      }
+    },
+    {
+      "id": "radial_nerve13_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 13",
+      "name_ja": "橈骨神経 13",
+      "position": [
+        222.93,
+        242.51,
+        -0.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.62,
+        "oz": 0.79
+      }
+    },
+    {
+      "id": "radial_nerve_over13_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 13",
+      "name_ja": "橈骨神経 (プレートの上) 13",
+      "position": [
+        222.93,
+        242.51,
+        -0.18
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.62,
+        "oz": 0.79
+      }
+    },
+    {
+      "id": "radial_nerve14_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve, point 14",
+      "name_ja": "橈骨神経 14",
+      "position": [
+        207.84,
+        221.0,
+        3.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.56,
+        "oz": 0.83
+      }
+    },
+    {
+      "id": "radial_nerve_over14_L",
+      "bone": "humerus_L",
+      "name_en": "Radial nerve lying over the plate, point 14",
+      "name_ja": "橈骨神経 (プレートの上) 14",
+      "position": [
+        207.84,
+        221.0,
+        3.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 1.6,
+        "ox": 0.56,
+        "oz": 0.83
+      }
+    },
+    {
+      "id": "humeral_shaft_plate1_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 1",
+      "name_ja": "上腕骨のうしろのプレートの位置 1",
+      "position": [
+        191.45,
+        410.0,
+        -17.35
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.02,
+        "ny": 0.1,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate1_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 1 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 1 の先端",
+      "position": [
+        191.45,
+        410.0,
+        5.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate2_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 2",
+      "name_ja": "上腕骨のうしろのプレートの位置 2",
+      "position": [
+        193.91,
+        396.17,
+        -18.7
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.08,
+        "ny": 0.07,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate2_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 2 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 2 の先端",
+      "position": [
+        193.91,
+        396.17,
+        3.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate3_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 3",
+      "name_ja": "上腕骨のうしろのプレートの位置 3",
+      "position": [
+        195.75,
+        382.34,
+        -19.63
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.08,
+        "ny": 0.07,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate3_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 3 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 3 の先端",
+      "position": [
+        195.75,
+        382.34,
+        1.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate4_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 4",
+      "name_ja": "上腕骨のうしろのプレートの位置 4",
+      "position": [
+        197.18,
+        368.51,
+        -20.53
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.08,
+        "ny": 0.05,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate4_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 4 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 4 の先端",
+      "position": [
+        197.18,
+        368.51,
+        -0.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate5_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 5",
+      "name_ja": "上腕骨のうしろのプレートの位置 5",
+      "position": [
+        199.07,
+        350.07,
+        -22.0
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.15,
+        "ny": 0.08,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "humeral_shaft_plate6_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 6",
+      "name_ja": "上腕骨のうしろのプレートの位置 6",
+      "position": [
+        202.11,
+        328.56,
+        -24.02
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.16,
+        "ny": 0.06,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "humeral_shaft_plate7_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 7",
+      "name_ja": "上腕骨のうしろのプレートの位置 7",
+      "position": [
+        206.46,
+        308.59,
+        -25.28
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.11,
+        "ny": 0.01,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate7_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 7 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 7 の先端",
+      "position": [
+        206.46,
+        308.59,
+        -7.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate8_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 8",
+      "name_ja": "上腕骨のうしろのプレートの位置 8",
+      "position": [
+        209.63,
+        294.76,
+        -25.48
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.14,
+        "ny": -0.04,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate8_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 8 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 8 の先端",
+      "position": [
+        209.63,
+        294.76,
+        -10.26
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate9_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 9",
+      "name_ja": "上腕骨のうしろのプレートの位置 9",
+      "position": [
+        213.2,
+        280.93,
+        -25.25
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.14,
+        "ny": -0.05,
+        "nz": -0.99
+      }
+    },
+    {
+      "id": "humeral_shaft_plate9_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 9 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 9 の先端",
+      "position": [
+        213.2,
+        280.93,
+        -12.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "humeral_shaft_plate10_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, point 10",
+      "name_ja": "上腕骨のうしろのプレートの位置 10",
+      "position": [
+        217.0,
+        267.1,
+        -25.31
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.21,
+        "ny": -0.02,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "humeral_shaft_plate10_tip_L",
+      "bone": "humerus_L",
+      "name_en": "Posterior humeral plate, screw 10 tip",
+      "name_ja": "上腕骨のうしろのプレートのスクリュー 10 の先端",
+      "position": [
+        217.0,
+        267.1,
+        -13.73
       ],
       "method": "auto"
     },

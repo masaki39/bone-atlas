@@ -1,4 +1,4 @@
-import { acromioclavicularDislocation, clavicleShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation } from "../fracture";
+import { acromioclavicularDislocation, clavicleShaftFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,15 @@ const FOCUS = ["greater_tuberosity_L", "humeral_head_apex_L", "humeral_plate6_L"
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["humeralNeckL"];
 const broken: SceneSpec = { fractures: [proximalHumerusFracture("L", { varus: 25, tuberosity: 10, medial: 11, shortening: 5 })], soft: none, overlays: OVERLAYS };
+
+// 上腕骨の骨幹部: 神経の通るうしろの外側から見る
+const SHAFT_GROUPS = ["shoulder", "forearm"];
+const SHAFT_HIDDEN = ["clavicle_L", "humerus_R", "scapula_R", "clavicle_R", "radius_R", "ulna_R"];
+const SHAFT_FOCUS = ["radial_nerve2_L", "radial_nerve8_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L"];
+const SHAFT_VIEW: SceneSpec = { soft: none, heading: 25 };
+const shaftBroken: SceneSpec = { ...SHAFT_VIEW, fractures: humeralShaftFracture("L", { lateral: 9, up: 12, back: 3, varus: 8 }), jointLigaments: [{ kind: "radialNerve", side: "L", swollen: true }] };
+const shaftReduced: SceneSpec = { ...SHAFT_VIEW, fractures: humeralShaftFracture("L"), jointLigaments: [{ kind: "radialNerve", side: "L", moved: true }] };
+const shaftPlated: SceneSpec = { ...shaftReduced, implants: [{ kind: "humeralShaftPlate", side: "L" }] };
 
 const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
 const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
@@ -114,6 +123,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The shape of the plate and the number, direction, length and diameter of the screws are chosen to fit this model", "The sutures tying the rotator cuff to the plate are not drawn"],
+    },
+  },
+  {
+    id: "humeral-shaft-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "上腕骨骨幹部骨折と橈骨神経 (左、遠位 1/3)",
+    name_en: "Humeral shaft fracture and the radial nerve (left, distal third)",
+    summary: "上腕骨の下 1/3 が斜めに折れ、下の骨片が上と外側へずれる (Holstein-Lewis 骨折)。骨のうしろを回って外側へ出る橈骨神経 (黄色) が、骨片の先に押される。左腕をうしろの外側から見た図。",
+    points: [
+      "橈骨神経は、上腕骨の長さの約 40% の高さで骨のうしろに回り込み、約 57% で外側の縁から前へ出る。外側の筋間中隔を貫く所で動きにくく、下 1/3 の骨折で傷つきやすい",
+      "上腕骨骨幹部骨折の約 12% に橈骨神経麻痺が起こる。手首と指を起こせなくなる (下垂手) ので、治療の前後で必ず確かめる",
+      "骨折と同時に起きた麻痺は約 9 割が自然に回復する。10〜12 週で回復の兆しがなければ、筋電図をとって神経の展開を検討する",
+      "多くは手術をせず、装具で治せる。目安は前後の曲がり 20°、内反・外反 30°、短縮 3 cm まで。骨がつくまで平均 10〜12 週",
+      "装具では 16〜17% が偽関節になる (手術では 1〜5%)。1 年後の腕の働きの差は小さい",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: SHAFT_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { ...SHAFT_VIEW, jointLigaments: [{ kind: "radialNerve", side: "L" }] },
+    after: shaftBroken,
+    beforeLabel: "正常",
+    afterLabel: "受傷後",
+    assumptions: ["骨折線の高さと傾き (実際はらせん状。図は 1 つの平面で切っている)", "骨片の動き (外側へ 9 mm、上へ 12 mm、うしろへ 3 mm、内反 8°)", "神経の太さ、骨からの距離、骨片に押される形。骨のまわりを回る高さは解剖の計測に合わせた", "筋・筋間中隔・血管、神経の枝は描いていない"],
+    en: {
+      name: "Humeral shaft fracture and the radial nerve (left, distal third)",
+      summary: "The lower third of the humerus breaks obliquely and the lower fragment shifts upwards and laterally (Holstein-Lewis fracture). Its tip presses on the radial nerve (yellow), which winds behind the bone to the lateral side. The left arm is seen from behind and lateral.",
+      points: [
+        "The radial nerve passes behind the humerus at about 40% of its length and leaves its lateral border at about 57%. It is tethered where it pierces the lateral intermuscular septum, so fractures of the lower third put it at risk",
+        "Radial nerve palsy occurs in about 12% of humeral shaft fractures. The wrist and fingers cannot be lifted (wrist drop); check this before and after treatment",
+        "About 90% of palsies present at the time of injury recover on their own. If there is no recovery by 10–12 weeks, electromyography is done and exploration of the nerve is considered",
+        "Most heal in a brace without surgery. Accepted limits are 20° of anterior angulation, 30° of varus or valgus and 3 cm of shortening. Healing takes 10–12 weeks on average",
+        "Nonunion follows bracing in 16–17% and surgery in 1–5%. Arm function differs little after a year",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Injured",
+      assumptions: ["The level and slope of the fracture (in reality it is spiral; here a single plane is used)", "The displacement (9 mm lateral, 12 mm upwards, 3 mm backwards, 8° of varus)", "The thickness of the nerve, its distance from the bone and how the fragment bends it. The levels at which it winds around the bone follow anatomical measurements", "Muscles, the intermuscular septum, vessels and nerve branches are not drawn"],
+    },
+  },
+  {
+    id: "humeral-shaft-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "上腕骨骨幹部骨折のプレート固定 (左、後方)",
+    name_en: "Plating of a humeral shaft fracture (left, posterior)",
+    summary: "うしろから入って橈骨神経を見つけて守り、骨片を戻してから、神経と骨の間にプレートを通して上下 4 本ずつのスクリューで留める。",
+    points: [
+      "中央と下 1/3 の骨折はうしろから、上 1/3 と中央は前外側から入ることが多い",
+      "手術を考えるのは、重い開放骨折、血管の損傷、装具で保てないずれ、ほかの骨折を伴うときなど。橈骨神経麻痺だけでは手術の理由にならない",
+      "4.5 mm 用のプレートで、骨折の上下それぞれ 6 皮質以上 (できれば 8 皮質 = スクリュー 4 本) を留める",
+      "神経を筋間中隔から自由にして引っぱらないようにし、プレートの下や骨折部に挟まっていないことを確かめる",
+      "手術による橈骨神経麻痺は 3〜8%。90% 以上は自然に回復する",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: SHAFT_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: shaftBroken,
+    after: shaftPlated,
+    steps: () => [shaftReduced],
+    stepLabels: ["神経をよけて、骨片を戻す", "神経の下にプレートを通し、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の高さと傾き、骨片の動き", "プレートの長さ (約 15 cm)・幅 (11 mm)・位置と、スクリューの向き", "神経の太さと、プレートの上を越える形", "骨片どうしを留めるラグスクリューと、上腕三頭筋は描いていない"],
+    en: {
+      name: "Plating of a humeral shaft fracture (left, posterior)",
+      summary: "Through a posterior approach the radial nerve is found and protected and the fragments are reduced. A plate is then passed between the nerve and the bone and held with four screws above and four below.",
+      points: [
+        "Fractures of the middle and lower thirds are usually approached from behind, those of the upper and middle thirds from the front and side",
+        "Surgery is considered for severe open fractures, vascular injury, displacement a brace cannot control, or other fractures. Radial nerve palsy alone is not a reason to operate",
+        "A 4.5 mm plate or equivalent should hold at least 6 cortices on each side of the fracture, ideally 8 (four screws)",
+        "Free the nerve from the intermuscular septum to avoid stretching it, and check that it is not caught under the plate or in the fracture",
+        "Surgery causes radial nerve palsy in 3–8%. More than 90% recover on their own",
+      ],
+      steps: ["Protect the nerve and reduce the fragments", "Pass the plate under the nerve and fix it with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and the displacement", "The length (about 15 cm), width (11 mm) and position of the plate and the direction of the screws", "The thickness of the nerve and how it crosses over the plate", "Lag screws between the fragments and the triceps are not drawn"],
     },
   },
   {
