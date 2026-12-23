@@ -11392,8 +11392,8 @@
       "name_en": "Periacetabular osteotomy screw 1 tip",
       "name_ja": "寛骨臼周囲骨切り術のスクリュー 1 の先端",
       "position": [
-        -77.47,
-        34.11,
+        -89.61,
+        35.49,
         -5.97
       ],
       "method": "auto"
@@ -11419,8 +11419,8 @@
       "name_en": "Periacetabular osteotomy screw 2 tip",
       "name_ja": "寛骨臼周囲骨切り術のスクリュー 2 の先端",
       "position": [
-        -85.47,
-        34.11,
+        -97.21,
+        32.75,
         6.03
       ],
       "method": "auto"
@@ -11446,8 +11446,8 @@
       "name_en": "Periacetabular osteotomy screw 3 tip",
       "name_ja": "寛骨臼周囲骨切り術のスクリュー 3 の先端",
       "position": [
-        -77.47,
-        34.11,
+        -89.65,
+        35.48,
         2.03
       ],
       "method": "auto"
@@ -38191,8 +38191,8 @@
       "name_en": "Periacetabular osteotomy screw 1 tip",
       "name_ja": "寛骨臼周囲骨切り術のスクリュー 1 の先端",
       "position": [
-        77.46,
-        33.9,
+        89.6,
+        35.28,
         -6.04
       ],
       "method": "auto"
@@ -38218,8 +38218,8 @@
       "name_en": "Periacetabular osteotomy screw 2 tip",
       "name_ja": "寛骨臼周囲骨切り術のスクリュー 2 の先端",
       "position": [
-        85.46,
-        33.9,
+        97.2,
+        32.54,
         5.96
       ],
       "method": "auto"
@@ -38245,8 +38245,8 @@
       "name_en": "Periacetabular osteotomy screw 3 tip",
       "name_ja": "寛骨臼周囲骨切り術のスクリュー 3 の先端",
       "position": [
-        85.46,
-        33.9,
+        97.21,
+        32.53,
         -2.04
       ],
       "method": "auto"

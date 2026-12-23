@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed the tips of the periacetabular osteotomy screws, which were shifted medially (up to 1.1 mm outside the bone) because the dysplastic shape was applied to them twice.
 - `ddh-open-reduction-salter`: a dislocated hip reduced openly, with a Salter innominate osteotomy hinged at the pubic symphysis, a wedge graft and two wires (`salterOsteotomy()`, `salterGraft`, `salterWire`).
 - `charcot-foot` and `charcot-midfoot-beaming`: a rocker-bottom midfoot, realigned and held by long bolts through the medial and lateral columns (`charcotFoot()`, `charcotBeam`).
 - `hammertoe` and `hammertoe-pip-arthrodesis`: the second toe bends at its joints, then the PIP joint is resected, straightened and pinned (`hammertoe()`, `hammertoeWire`).
