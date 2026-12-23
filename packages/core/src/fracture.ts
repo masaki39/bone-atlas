@@ -461,6 +461,16 @@ export function distalFemurFracture(side: Side, m: { extension?: number; shorten
   ];
 }
 
+/** 外側顆の後ろの骨片の範囲 (下腿の局所座標): 冠状面に近い面の後ろで、顆間窩より外側 (推定) */
+const HOFFA_PLANES: CutPlane[] = [{ n: [0.05, -0.23, -0.972], k: 4.6 }, { n: [1, 0, 0], k: 2 }, { n: [0, -1, 0], k: -66 }];
+/** 前から後ろへ入れる 2 本のスクリューの入口と先 (下腿の局所座標。骨の中に収まることをメッシュで確かめた推定) */
+export const HOFFA_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[30, 30, 26.5], [23.5, 28, -24]], 2: [[29.5, 41.5, 24], [23.5, 35.6, -24]] };
+/** 大腿骨外側顆の冠状面の骨折 (Hoffa 骨折)。amount: 1 で後ろの骨片が上へ 7 mm・後ろへ 5 mm ずれる (推定)。0 で整復位 */
+export function hoffaFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `femur_${side}`, frame: `tibia_${side}`, fragments: [{ planes: HOFFA_PLANES, pivot: [22, 28, -18], rotate: [-10 * t, 0, 0], shift: [1.5 * t, 7 * t, -5 * t] }, { planes: [] }] };
+}
+
 /** 小児の大腿骨遠位の成長軟骨 (下腿の座標系での近位の面の高さと、厚さ。推定)。実際の面は波打つが、平らに描く */
 export const DISTAL_FEMORAL_PHYSIS = { level: 53, thickness: 2 };
 

@@ -1,4 +1,4 @@
-import { trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -79,6 +79,10 @@ const withPlate = (spec: SceneSpec): SceneSpec => ({ ...spec, ghost: ["patella_L
 /** ブラント病 (左) と骨切り。角度は推定 */
 const blount = (m: Parameters<typeof blountTibia>[1] = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], showResected: false, fractures: blountTibia("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
 const BLOUNT_CUT = { amount: 1, wedge: 26, external: 14 };
+/** 大腿骨外側顆の冠状面の骨折 (左)。外側のややうしろから見る */
+const HOFFA_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "knee_center_L"];
+const HOFFA_HIDDEN = ["hip_R", "femur_R", "tibia_R", "fibula_R", "patella_R", "foot_R"];
+const hoffa = (amount: number): SceneSpec => ({ soft: none, heading: 25, fractures: [hoffaFracture("L", amount)] });
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
@@ -3712,6 +3716,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After debridement",
       assumptions: [STEP_ASSUMPTION_EN, "The size and position of the damaged area", "How much of the kneecap is trimmed", "The tendon is drawn back at its original thickness after removal. In reality a hollow or some thickening remains"],
+    },
+  },
+  {
+    id: "hoffa-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "大腿骨外側顆の冠状面骨折 (左、Hoffa 骨折)",
+    name_en: "Coronal fracture of the lateral femoral condyle (left, Hoffa fracture)",
+    summary: "膝を曲げて強い力を受けたとき、大腿骨の外側顆のうしろの部分が、前額面に沿って縦に割れる。骨片は関節の中で、うしろ上へずれる。左膝を外側のややうしろから見た図。",
+    points: [
+      "膝を 90° 以上曲げた状態で、脛骨の側から強く突き上げられて起こる。バイクや車の事故に多い",
+      "外側顆に多い。膝はもともと軽い外反で、外側に力がかかりやすい。56 例の報告では外側が 83%",
+      "割れ目が X 線の正面像では見えにくく、側面像では左右の顆が重なる。ずれのないものは最大 30% が見落とされるという",
+      "疑ったら CT で確かめる。軟骨の剥離や外側半月板の損傷を伴うことがある",
+      "骨片は関節の中にあり、膝を曲げるたびにずれる力がかかる。ずれがなくても手術が選ばれることが多い",
+    ],
+    groups: GROUPS,
+    hidden: HOFFA_HIDDEN,
+    focus: HOFFA_FOCUS,
+    view: "left",
+    measures: [],
+    before: { soft: none, heading: 25 },
+    after: hoffa(1),
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と傾き", "骨片のずれ (上へ 7 mm、後ろへ 5 mm) と傾き (10°)", "膝は伸ばしたまま描いている"],
+    en: {
+      name: "Coronal fracture of the lateral femoral condyle (left, Hoffa fracture)",
+      summary: "When the bent knee takes a hard blow, the back of the lateral femoral condyle splits off along the coronal plane. The fragment lies inside the joint and shifts up and backwards. The left knee is seen from the outer side and slightly behind.",
+      points: [
+        "The tibia drives up hard against the condyle with the knee bent 90° or more, often in motorcycle or car accidents",
+        "The lateral condyle is affected more often, as the knee is normally in slight valgus and loads the outer side: 83% in a series of 56",
+        "The split is hard to see on a front X-ray, and the condyles overlap on a side view. Up to 30% of undisplaced fractures are said to be missed",
+        "CT confirms it. Flaked cartilage and a lateral meniscal tear may accompany it",
+        "The fragment is inside the joint and is pushed out of place each time the knee bends, so surgery is often chosen even without displacement",
+      ],
+      beforeLabel: "Before injury",
+      afterLabel: "Fracture",
+      assumptions: ["The position and tilt of the fracture line", "The displacement (7 mm up, 5 mm back) and tilt (10°) of the fragment", "The knee is drawn straight"],
+    },
+  },
+  {
+    id: "hoffa-fracture-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "Hoffa 骨折の固定 (左、前からのスクリュー)",
+    name_en: "Fixation of a Hoffa fracture (left, screws from the front)",
+    summary: "関節を開いて骨片をもとの位置に戻し、割れ目に直角に近い向きのスクリュー 2 本で、前からうしろへ締めて留める。左膝を外側のややうしろから見た図。",
+    points: [
+      "関節の面を段差なく戻すことがいちばん大事。直接見て合わせる",
+      "スクリューは割れ目に直角に近い向きで 2 本以上入れ、骨片が回らないようにする",
+      "単純な割れ方ならスクリューだけで留める。細かく割れたもの、骨片が小さいものはプレートを足すことがある",
+      "骨折の形により、前外側・外側・後外側から入る。うしろからスクリューを入れる方法もある",
+      "骨がつかないことがある (ある報告では 12〜14% の群があった)。体重をかけるのは、骨がつくのを見ながら始める",
+    ],
+    groups: GROUPS,
+    hidden: HOFFA_HIDDEN,
+    focus: HOFFA_FOCUS,
+    view: "left",
+    measures: [],
+    before: hoffa(1),
+    after: { ...hoffa(0), ghost: ["femur_L"], implants: [1, 2].map((index) => ({ kind: "hoffaScrew" as const, side: "L" as const, index: index as 1 | 2 })) },
+    steps: () => [hoffa(0)],
+    stepLabels: ["骨片をもとの位置に戻す", "前から 2 本のスクリューで締めて留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と、骨片のずれ", "スクリューの本数 (2 本)・太さ (4.5 mm)・長さ・位置・向き"],
+    en: {
+      name: "Fixation of a Hoffa fracture (left, screws from the front)",
+      summary: "The joint is opened, the fragment is put back and two screws, nearly at right angles to the split, clamp it from front to back. The left knee is seen from the outer side and slightly behind.",
+      points: [
+        "Restoring the joint surface without a step matters most, so the fragment is fitted under direct view",
+        "Two or more screws are placed nearly at right angles to the split so the fragment cannot rotate",
+        "A simple split is held with screws alone. A plate may be added when the bone is shattered or the fragment is small",
+        "The approach is from the front and outer side, the outer side or the back and outer side, depending on the fracture. Screws can also go in from behind",
+        "Some do not unite (12–14% in some groups of one series). Weight is allowed as healing is seen",
+      ],
+      steps: ["Put the fragment back", "Clamp it with two screws from the front"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement of the fragment", "The number (two), diameter (4.5 mm), length, position and direction of the screws"],
     },
   },
 ];

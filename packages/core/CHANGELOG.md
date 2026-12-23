@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hoffa-fracture` and `hoffa-fracture-fixation`, with `hoffaFracture` and `hoffaScrew`.
 - `ischial-apophyseal-avulsion` and `ischial-avulsion-fixation`, with `ischialAvulsion` and `ischialScrew`; `hamstrings` with `moved` follows the fragment.
 - `intradural-extramedullary-tumor` and `intradural-tumor-resection`, with the mass site `intradural` (pushes the cord to the other side inside the dura).
 - `pulled-elbow` and `pulled-elbow-reduction`, with `forearmPronation` and `annularLigament`.

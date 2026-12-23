@@ -665,6 +665,10 @@
 | 硬膜内髄外腫瘍の全摘出と再手術 | 249 人で全摘出 84.3%、髄液もれの再手術 2%。片側の椎弓切除でも同じくらい取れる | 一致 (全文) | [PMC7775672](https://pmc.ncbi.nlm.nih.gov/articles/PMC7775672) |
 | 坐骨結節の裂離骨折のずれと治療 | 15 mm 未満は多くが保存、15〜20 mm は意見が分かれ、20 mm 超で偽関節の危険が高いという報告 | 一致 (全文) | [PMC12718752](https://pmc.ncbi.nlm.nih.gov/articles/PMC12718752)、[PMC13529377](https://pmc.ncbi.nlm.nih.gov/articles/PMC13529377) |
 | 坐骨結節の裂離骨折の手術後の復帰 | 11 人中 10 人がもとの競技へ、63.6% がほぼもとの水準。1.5 cm を超えたら手術を相談 | 一致 (全文) | [PMC8266717](https://pmc.ncbi.nlm.nih.gov/articles/PMC8266717) |
+| Hoffa 骨折の起こり方と見落とし | 膝を 90° 以上曲げて軸圧。ずれのないものは最大 30% が見落とされる | 一致 (全文) | [PMC6408088](https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088) |
+| Hoffa 骨折の外側の割合 | 56 例で外側 83% | 一致 (全文) | [PMC10822794](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794) |
+| Hoffa 骨折の偽関節 | 群により 0〜14% | 一致 (全文) | [PMC10822794](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794) |
+| Hoffa 骨折のプレートの追加 | スクリューだけと比べた明らかな利点はまだ示されていない | 検索の要約で確認 | [PMC13769685](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769685) |
 
 ## 作者が確認した推定値
 
