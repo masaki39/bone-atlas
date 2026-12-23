@@ -1,4 +1,4 @@
-import { atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -56,6 +56,9 @@ const gluteus = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ 
 /** ハムストリングの付着部断裂 (左)。うしろから見る */
 const HAMSTRING_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L", "femoral_shaft_dist_L"];
 const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "hamstrings", side: "L", torn }] });
+/** 坐骨結節の骨端の裂離 (左)。amount: 1 で受傷後、0 で整復位 */
+const ischial = (amount: number): SceneSpec => ({ soft: none, fractures: [ischialAvulsion("L", amount)], jointLigaments: [{ kind: "hamstrings", side: "L", moved: true }] });
+const ISCHIAL_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 /** 大腿骨の前捻の過大 (左)。右脚と見比べる */
 const TORSION_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "greater_trochanter_R", "medial_malleolus_L", "plantar_fascia1_5_L"];
 const ANTEVERTED: SceneSpec = { soft: none, fractures: femoralTorsion("L", { excess: 25 }) };
@@ -1894,6 +1897,89 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The level, slope and displacement of the fracture and the size of the cortical thickening (4 mm)", "The length and diameter of the nail (10 mm in the shaft) and the position of the screws are fitted to this model. In reality the femur is often strongly bowed and may not match the nail"],
+    },
+  },
+  {
+    id: "ischial-apophyseal-avulsion",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "坐骨結節の裂離骨折 (左、成長期)",
+    name_en: "Ischial tuberosity avulsion fracture (left, adolescent)",
+    summary: "成長期に、太ももの裏の筋 (ハムストリング) が、付いている坐骨結節の骨端ごと引きはがす。骨片は筋に引かれて下へずれる。黄色は坐骨神経。うしろから見た図。",
+    points: [
+      "成長期は、腱より骨端の成長軟骨のほうが弱い。大人なら腱が切れる力で、骨端がはがれる",
+      "全力疾走、キック、開脚で起こり、お尻の下に急な痛みが出る。座ると痛む",
+      "骨盤の X 線を撮り、左右を比べる。ただの肉ばなれとまちがえやすい",
+      "ずれが 15 mm 未満なら、多くは手術をせずに治す。15〜20 mm は意見が分かれる",
+      "ずれが 20 mm を超えると、骨がつかずに残ることが増えるという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: ISCHIAL_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: ischial(0),
+    after: ischial(1),
+    beforeLabel: "受傷前",
+    afterLabel: "裂離骨折",
+    assumptions: ["骨片の形と厚さ、ずれる向きと距離 (下へ 22 mm)", "筋と坐骨神経の通り道・太さ", "骨は大人のモデル。成長軟骨は描いていない"],
+    en: {
+      name: "Ischial tuberosity avulsion fracture (left, adolescent)",
+      summary: "During growth, the hamstrings can pull off the apophysis of the ischial tuberosity they attach to. The muscles drag the fragment downwards. The sciatic nerve is yellow. Seen from behind.",
+      points: [
+        "During growth, the growth plate of the apophysis is weaker than the tendon. A force that would tear the tendon in an adult pulls off the apophysis",
+        "It happens in sprinting, kicking or the splits, with sudden pain below the buttock. Sitting is painful",
+        "A pelvic X-ray is taken and the two sides are compared. It is easily mistaken for a simple muscle strain",
+        "With less than 15 mm of displacement, most are treated without surgery. Opinion is divided between 15 and 20 mm",
+        "Beyond 20 mm, more fragments have been reported to stay ununited",
+      ],
+      beforeLabel: "Before injury",
+      afterLabel: "Avulsion fracture",
+      assumptions: ["The shape and thickness of the fragment, and the direction and amount of displacement (22 mm down)", "The course and thickness of the muscles and the sciatic nerve", "The bones are an adult's. The growth plate is not drawn"],
+    },
+  },
+  {
+    id: "ischial-avulsion-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "坐骨結節の裂離骨折の固定 (左、スクリュー)",
+    name_en: "Fixation of an ischial tuberosity avulsion (left, screws)",
+    summary: "下へずれた骨片を、付いている筋ごと坐骨結節まで引き戻し、2 本のスクリューで留める。すぐ外側の坐骨神経 (黄) を守りながら行う。うしろから見た図。",
+    points: [
+      "骨片が大きくずれたもの、坐骨神経の症状があるもの、骨がつかずに痛みが残るものが対象になる",
+      "ずれの基準は施設で違い、15 mm とするものと 20 mm とするものがある",
+      "骨片が大きければスクリュー、小さい・割れているときはアンカーの糸で留める",
+      "手術をした 11 人の報告では、10 人がもとの競技に戻り、63.6% はほぼもとの水準だった",
+      "早いうちのほうが骨片を戻しやすい。遅れると瘢痕をはがす必要がある",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: ISCHIAL_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: ischial(1),
+    after: { ...ischial(0), ghost: ["hip_L"], implants: [1, 2].map((index) => ({ kind: "ischialScrew" as const, side: "L" as const, index: index as 1 | 2 })) },
+    steps: () => [ischial(0)],
+    stepLabels: ["骨片を筋ごと引き戻す", "2 本のスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の形とずれ (下へ 22 mm)", "スクリューの本数 (2 本)・太さ (5 mm)・長さ・位置・向き", "骨は大人のモデル"],
+    en: {
+      name: "Fixation of an ischial tuberosity avulsion (left, screws)",
+      summary: "The displaced fragment is brought back to the ischial tuberosity together with its muscles and held with two screws, while the sciatic nerve (yellow) just lateral to it is protected. Seen from behind.",
+      points: [
+        "It is considered for widely displaced fragments, sciatic nerve symptoms, or a painful fragment that has not united",
+        "The threshold differs between centers: some use 15 mm, others 20 mm",
+        "Large fragments are held with screws; small or broken ones with sutures from anchors",
+        "In a report of 11 operated adolescents, 10 returned to their sport and 63.6% reached nearly their previous level",
+        "The fragment is easier to bring back early. Later on, scar has to be freed",
+      ],
+      steps: ["Bring the fragment back with its muscles", "Fix it with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment (22 mm down)", "The number (two), diameter (5 mm), length, position and direction of the screws", "The bones are an adult's"],
     },
   },
 ];
