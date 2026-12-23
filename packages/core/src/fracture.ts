@@ -827,6 +827,31 @@ export function talarNeckFracture(side: Side, m: { plantar?: number; medial?: nu
   }));
 }
 
+// ------------------------------------------------------------ 扁平足
+
+/** 踵骨の内側移動骨切りの面 (後距踵関節のうしろから、前下方へ斜め。位置と傾きは推定)。pipeline/flatfoot.py の CUT と同じ */
+export const HEEL_SLIDE: CutPlane = { n: [0, -0.649, -0.761], k: 18.1 };
+/** 距骨の頭の中心のやや外側 (前足部が外へ向く中心) */
+const TALAR_HEAD: Local = [-17, 4.5, 36];
+
+/**
+ * 成人の扁平足。距骨が底屈して内側へ倒れ、かかとが外反し、舟状骨から先が距骨の頭の所で外を向いて反る。
+ * collapse: 変形の程度 (0〜1。1 での角度は推定)、slide: 踵骨のうしろの骨片を内側へずらす量 (mm)。
+ */
+export function adultFlatfoot(side: Side, m: { collapse?: number; slide?: number } = {}): FractureSpec[] {
+  const c = m.collapse ?? 0;
+  const frame = `heel_${side}`;
+  const talus: FragmentSpec = { planes: [], pivot: [-12, 2, 13], rotate: [14 * c, -6 * c, 0] };
+  const heel: FragmentSpec = { planes: [], pivot: [-8, -2, 4], rotate: [6 * c, 0, 11 * c], shift: [0, -1.5 * c, 0] };
+  const front: FragmentSpec = { planes: [], pivot: TALAR_HEAD, rotate: [-5 * c, 15 * c, 4 * c], shift: [-2 * c, -6 * c, 0.5 * c] };
+  return FOOT_BONES.map((b): FractureSpec => {
+    const bone = `${b}_${side}`;
+    if (b === "talus") return { bone, frame, fragments: [talus] };
+    if (b !== "calcaneus") return { bone, frame, fragments: [front] };
+    return { bone, frame, osteotomy: true, fragments: m.slide === undefined ? [heel] : [{ ...heel, planes: [HEEL_SLIDE], shift: [-m.slide, -1.5 * c, 0] }, heel] };
+  });
+}
+
 // ------------------------------------------------------------ 中足部
 
 /** 第2中足骨の基部の内側の角 (リスフラン靱帯が付く所) の裂離骨片 */

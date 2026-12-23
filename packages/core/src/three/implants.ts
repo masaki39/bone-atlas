@@ -601,6 +601,9 @@ export class Implants {
       case "cmcTendonBall":
       case "femoralCerclage":
       case "peroneusBrevis":
+      case "tibialisPosterior":
+      case "flexorDigitorum":
+      case "heelSlideScrew":
       case "humeralShaftPlate":
       case "osborne":
       case "medianNerve":
@@ -956,6 +959,12 @@ export class Implants {
         return this.addCmcBall(ctx, spec.side);
       case "hipMuscles":
         return this.addHipMuscles(ctx, spec.side);
+      case "heelSlideScrew":
+        return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "tibialisPosterior":
+        return this.addMedialAnkleTendon(ctx, spec.side, [["tibialis_posterior", 8]], spec.swollen ? this.materials.inflamed : this.materials.paleTendon, spec.swollen ? 1.45 : 1, "tibialis-posterior");
+      case "flexorDigitorum":
+        return this.addMedialAnkleTendon(ctx, spec.side, [["flexor_digitorum", 6], spec.moved ? ["flexor_digitorum_navicular", 4] : ["flexor_digitorum_sole", 4]], this.materials.tendon, 1, "flexor-digitorum");
       case "peroneusBrevis":
         return this.addPeroneusBrevis(ctx, spec.side);
       case "radialNerve":
@@ -2124,6 +2133,23 @@ export class Implants {
   }
 
   /** 外果のうしろを回り、第5中足骨の基部の外側に付く短腓骨筋腱 */
+  private addMedialAnkleTendon(ctx: SceneContext, side: Side, parts: [string, number][], material: THREE.Material, grow: number, name: string): void {
+    // 点ごとに、属する骨のいまの位置へ動かしてから結ぶ
+    const ids = parts.flatMap(([key, n]) => Array.from({ length: n }, (_, i) => `${key}${i + 1}_${side}`));
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const base = ctx.segmentFor(`tibia_${side}`, ctx.local(ids[0]));
+    base.updateWorldMatrix(true, false);
+    const q = ids.map((id): BellyPoint => {
+      const seg = ctx.segmentFor(ctx.atlas.landmark(id).bone, ctx.local(id));
+      seg.updateWorldMatrix(true, false);
+      const { w, h } = ctx.atlas.landmark(id).meta as { w: number; h: number };
+      return { p: base.worldToLocal(seg.localToWorld(v3(ctx.local(id)))), w: w * grow, h: h * grow };
+    });
+    const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 0.3, 1).normalize(), [1, 1]), material);
+    mesh.name = `${name}-${side}`;
+    this.attach(ctx, `tibia_${side}`, ctx.local(ids[0]), mesh);
+  }
+
   private addPeroneusBrevis(ctx: SceneContext, side: Side): void {
     const q = this.bellyPath(ctx, "peroneus_brevis", 9, side);
     if (!q.length) return;
