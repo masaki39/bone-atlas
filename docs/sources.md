@@ -434,6 +434,11 @@
 | 石灰性腱炎の無症状例 | 2.7〜20%。偶然見つかった例の 35〜45% が発症 | 一致 (全文) | [PMC7726362](https://pmc.ncbi.nlm.nih.gov/articles/PMC7726362) |
 | 石灰性腱炎の痛む時期と経過 | 吸収期に激しく痛み、自然に治ることが多い | 一致 (全文) | [PMC13355310](https://pmc.ncbi.nlm.nih.gov/articles/PMC13355310)、[PMC11841982](https://pmc.ncbi.nlm.nih.gov/articles/PMC11841982) |
 | 石灰の吸引洗浄の成績 | 70% で満足。偽の処置と長期の差なし (Moosmayer ら) | 一致 (総説の全文) | [PMC7726362](https://pmc.ncbi.nlm.nih.gov/articles/PMC7726362)、[PMC13355310](https://pmc.ncbi.nlm.nih.gov/articles/PMC13355310) |
+| 内側半月板後根断裂の力学 | フープ応力を失い、全切除に近い。最大接触圧は約 25% 上がる | 一致 (全文) | [PMC10854085](https://pmc.ncbi.nlm.nih.gov/articles/PMC10854085)、[PMC13515412](https://pmc.ncbi.nlm.nih.gov/articles/PMC13515412) |
+| 内側半月板後根断裂の頻度と受傷 | 半月板断裂の 10〜21%。中年の女性に多く、階段の下りなどで起こる | 一致 (全文) | [PMC13515412](https://pmc.ncbi.nlm.nih.gov/articles/PMC13515412)、[PMC12576327](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576327)、[PMC10854085](https://pmc.ncbi.nlm.nih.gov/articles/PMC10854085) |
+| 手術をしない場合の人工膝関節への移行 | 平均 30 か月で 31% | 一致 (会議抄録の全文。別の論文は 5 年で約 31% と引用) | [PMC12475810](https://pmc.ncbi.nlm.nih.gov/articles/PMC12475810)、[PMC10854085](https://pmc.ncbi.nlm.nih.gov/articles/PMC10854085) |
+| 引き抜き縫合の適応 | K–L 0〜2、内反 5° 以下 | 一致 (全文) | [PMC12949494](https://pmc.ncbi.nlm.nih.gov/articles/PMC12949494)、[PMC12788781](https://pmc.ncbi.nlm.nih.gov/articles/PMC12788781) |
+| 引き抜き縫合の治り方 | 完全 62%、部分 34%、不成功 3%。76 例中 64 例 (84%) で関節症は進行 | 一致 (全文) | [PMC12576327](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576327) |
 
 ## 作者が確認した推定値
 

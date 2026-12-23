@@ -3654,6 +3654,33 @@
       }
     },
     {
+      "id": "meniscus_root_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior root of the medial meniscus",
+      "name_ja": "内側半月板の後根の付着部",
+      "position": [
+        -64.39,
+        -449.04,
+        -12.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "meniscus_root_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Tunnel to the posterior root, anterior opening",
+      "name_ja": "後根への骨孔の前の口",
+      "position": [
+        -60.72,
+        -488.48,
+        18.0
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.3
+      }
+    },
+    {
       "id": "distal_plate1_R",
       "bone": "femur_R",
       "name_en": "Distal femoral plate, point 1",
@@ -29478,6 +29505,33 @@
         "nx": 0.88,
         "nz": 0.48,
         "dy": -0.47
+      }
+    },
+    {
+      "id": "meniscus_root_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior root of the medial meniscus",
+      "name_ja": "内側半月板の後根の付着部",
+      "position": [
+        64.2,
+        -448.75,
+        -12.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "meniscus_root_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Tunnel to the posterior root, anterior opening",
+      "name_ja": "後根への骨孔の前の口",
+      "position": [
+        60.51,
+        -488.41,
+        18.32
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 7.5
       }
     },
     {
