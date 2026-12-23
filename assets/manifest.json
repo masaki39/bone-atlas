@@ -9957,6 +9957,129 @@
       }
     },
     {
+      "id": "hindfoot_nail_entry_R",
+      "bone": "calcaneus_R",
+      "name_en": "Hindfoot nail, lower end just inside the sole of the calcaneus",
+      "name_ja": "後足部の髄内釘の下端 (踵骨の底のすぐ奥)",
+      "position": [
+        -73.76,
+        -864.23,
+        -15.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_top_R",
+      "bone": "tibia_R",
+      "name_en": "Hindfoot nail, upper end",
+      "name_ja": "後足部の髄内釘の上端",
+      "position": [
+        -80.59,
+        -678.62,
+        8.59
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.1
+      }
+    },
+    {
+      "id": "hindfoot_nail_calcaneal_entry_R",
+      "bone": "calcaneus_R",
+      "name_en": "Hindfoot nail, calcaneal locking screw, entry",
+      "name_ja": "後足部の髄内釘の踵骨の横止めの刺入点",
+      "position": [
+        -74.13,
+        -850.5,
+        -43.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_calcaneal_tip_R",
+      "bone": "calcaneus_R",
+      "name_en": "Hindfoot nail, calcaneal locking screw, tip",
+      "name_ja": "後足部の髄内釘の踵骨の横止めの先端",
+      "position": [
+        -74.13,
+        -855.18,
+        -7.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_talar_entry_R",
+      "bone": "talus_R",
+      "name_en": "Hindfoot nail, talar locking screw, entry",
+      "name_ja": "後足部の髄内釘の距骨の横止めの刺入点",
+      "position": [
+        -88.33,
+        -822.21,
+        -10.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_talar_tip_R",
+      "bone": "talus_R",
+      "name_en": "Hindfoot nail, talar locking screw, tip",
+      "name_ja": "後足部の髄内釘の距骨の横止めの先端",
+      "position": [
+        -53.98,
+        -822.21,
+        -10.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial1_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Hindfoot nail, tibial locking screw 1, entry",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 1の刺入点",
+      "position": [
+        -66.5,
+        -711.1,
+        4.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Hindfoot nail, tibial locking screw 1, tip",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 1の先端",
+      "position": [
+        -88.11,
+        -711.88,
+        4.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial2_entry_R",
+      "bone": "tibia_R",
+      "name_en": "Hindfoot nail, tibial locking screw 2, entry",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 2の刺入点",
+      "position": [
+        -67.95,
+        -691.17,
+        6.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial2_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Hindfoot nail, tibial locking screw 2, tip",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 2の先端",
+      "position": [
+        -88.46,
+        -691.92,
+        6.85
+      ],
+      "method": "auto"
+    },
+    {
       "id": "mtp1_plate1_R",
       "bone": "metatarsal1_R",
       "name_en": "First MTP fusion plate, point 1",
@@ -39197,6 +39320,129 @@
       "meta": {
         "clearance": 2.44
       }
+    },
+    {
+      "id": "hindfoot_nail_entry_L",
+      "bone": "calcaneus_L",
+      "name_en": "Hindfoot nail, lower end just inside the sole of the calcaneus",
+      "name_ja": "後足部の髄内釘の下端 (踵骨の底のすぐ奥)",
+      "position": [
+        73.71,
+        -864.2,
+        -15.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_top_L",
+      "bone": "tibia_L",
+      "name_en": "Hindfoot nail, upper end",
+      "name_ja": "後足部の髄内釘の上端",
+      "position": [
+        79.94,
+        -678.71,
+        8.18
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 8.17
+      }
+    },
+    {
+      "id": "hindfoot_nail_calcaneal_entry_L",
+      "bone": "calcaneus_L",
+      "name_en": "Hindfoot nail, calcaneal locking screw, entry",
+      "name_ja": "後足部の髄内釘の踵骨の横止めの刺入点",
+      "position": [
+        74.04,
+        -850.58,
+        -43.28
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_calcaneal_tip_L",
+      "bone": "calcaneus_L",
+      "name_en": "Hindfoot nail, calcaneal locking screw, tip",
+      "name_ja": "後足部の髄内釘の踵骨の横止めの先端",
+      "position": [
+        74.04,
+        -855.18,
+        -6.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_talar_entry_L",
+      "bone": "talus_L",
+      "name_en": "Hindfoot nail, talar locking screw, entry",
+      "name_ja": "後足部の髄内釘の距骨の横止めの刺入点",
+      "position": [
+        88.15,
+        -822.51,
+        -9.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_talar_tip_L",
+      "bone": "talus_L",
+      "name_en": "Hindfoot nail, talar locking screw, tip",
+      "name_ja": "後足部の髄内釘の距骨の横止めの先端",
+      "position": [
+        53.91,
+        -822.51,
+        -9.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial1_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Hindfoot nail, tibial locking screw 1, entry",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 1の刺入点",
+      "position": [
+        66.13,
+        -711.22,
+        4.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Hindfoot nail, tibial locking screw 1, tip",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 1の先端",
+      "position": [
+        87.99,
+        -711.95,
+        4.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial2_entry_L",
+      "bone": "tibia_L",
+      "name_en": "Hindfoot nail, tibial locking screw 2, entry",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 2の刺入点",
+      "position": [
+        67.64,
+        -691.31,
+        6.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "hindfoot_nail_tibial2_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Hindfoot nail, tibial locking screw 2, tip",
+      "name_ja": "後足部の髄内釘の脛骨の横止め 2の先端",
+      "position": [
+        88.3,
+        -691.99,
+        6.51
+      ],
+      "method": "auto"
     },
     {
       "id": "mtp1_plate1_L",
