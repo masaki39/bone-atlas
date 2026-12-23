@@ -1,4 +1,4 @@
-import { ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -30,6 +30,11 @@ const SESAMOID_FOCUS = ["metatarsal1_base_L", "hallux_neck_L", "metatarsal2_head
 const sesamoids = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "halluxSesamoids", side: "L", ...state }] });
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
+
+/** 内反小趾 (左)。足を上から見て、小趾の側を大きく写す */
+const LITTLE_TOE: SceneSpec = { soft: none, heading: 32, toesUp: true };
+const LITTLE_TOE_FOCUS = ["metatarsal5_base_L", "metatarsal5_head_L", "metatarsal2_head_L", "toe2_axis_L"];
+const tailorsBunion: SceneSpec = { ...LITTLE_TOE, fractures: bunionette("L", { abduction: 6, varus: 14 }) };
 
 /** 強剛母趾 (右)。足の内側から見る。どれも、母趾を反らせるだけ反らした状態 */
 const MTP: SceneSpec = { soft: none, heading: -12 };
@@ -792,6 +797,92 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the osteotomy, the angle of correction (10°), the amount of bone removed and the direction of the toe", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "bunionette",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "内反小趾 (左)",
+    name_en: "Bunionette (tailor's bunion, left)",
+    summary: "足を上から見る。第 5 中足骨が外側へ開き、小趾が内側へ傾く。第 5 中足骨の骨頭が外側へ出っ張り、靴に当たって痛む。外反母趾の小趾側にあたる変形。",
+    points: [
+      "女性に男性の 2〜4 倍多く、思春期以降に起こる",
+      "あぐらで仕事をする仕立屋に多かったことから「テーラーズ・バニオン」とも呼ばれる",
+      "I 型は骨頭が大きい、II 型は骨幹の先が外側へ曲がる、III 型は第 4・第 5 中足骨の間が開く、IV 型はその組み合わせ。図は III 型",
+      "外反母趾を伴うことがある (手術をした 32 足の報告では 46%)",
+      "まず幅の広い靴、パッド、足底板、痛み止めで治す",
+    ],
+    groups: ["foot"],
+    focus: LITTLE_TOE_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: LITTLE_TOE,
+    after: tailorsBunion,
+    beforeLabel: "変形なし",
+    afterLabel: "内反小趾",
+    assumptions: ["第 5 中足骨が開く角度 (6°) と小趾の傾き (14°)", "骨だけを描き、骨頭の外側のたこや滑液包の腫れは描いていない"],
+    en: {
+      name: "Bunionette (tailor's bunion, left)",
+      summary: "The foot seen from above. The fifth metatarsal drifts outwards while the little toe leans inwards. The head of the fifth metatarsal becomes prominent on the outer side and hurts against the shoe. It is the little-toe counterpart of hallux valgus.",
+      points: [
+        "It is two to four times more common in women and appears from adolescence onwards",
+        "It is also called a tailor's bunion because it was common in tailors, who worked sitting cross-legged",
+        "In type I the head is enlarged, in type II the end of the shaft bows outwards, in type III the gap between the fourth and fifth metatarsals widens, and type IV is a combination. Type III is shown",
+        "It can accompany hallux valgus (46% in a report of 32 operated feet)",
+        "Treatment starts with wide shoes, pads, insoles and pain relief",
+      ],
+      beforeLabel: "No deformity",
+      afterLabel: "Bunionette",
+      assumptions: ["The drift of the fifth metatarsal (6°) and the lean of the little toe (14°)", "Only bone is drawn. The callus and swollen bursa over the head are not shown"],
+    },
+  },
+  {
+    id: "bunionette-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "内反小趾の遠位骨切り術 (左)",
+    name_en: "Distal osteotomy for bunionette (left)",
+    summary: "第 5 中足骨を骨頭のすぐ手前で切り、骨頭を内側へずらして外側の出っ張りをなくす。足を上から見た図。横から見ると「く」の字に切っている。",
+    points: [
+      "靴の工夫などで良くならないときに行う",
+      "骨切りの位置は、骨頭の近く (遠位)・骨幹・基部の近く (近位) がある。中足骨の間が大きく開いたものには骨幹や近位も選ばれる",
+      "小さな傷から切り、骨頭を骨の幅の約半分だけ内側へずらす方法がある。図はその形で、金具で固定しない",
+      "金具で固定する方法もある。スクリューやピンで留める",
+      "骨切り術をまとめた報告では大きな合併症は 6% で、近位や骨幹の骨切りのほうが遠位より多かった",
+    ],
+    groups: ["foot"],
+    focus: LITTLE_TOE_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: tailorsBunion,
+    after: { ...LITTLE_TOE, fractures: bunionette("L", { abduction: 6, varus: 0, slide: 4, tilt: 5 }) },
+    steps: () => [
+      { ...LITTLE_TOE, fractures: bunionette("L", { abduction: 6, varus: 14, slide: 0 }) },
+      { ...LITTLE_TOE, fractures: bunionette("L", { abduction: 6, varus: 14, slide: 4, tilt: 5 }) },
+    ],
+    stepLabels: ["骨頭の手前で「く」の字に切る", "骨頭を内側へずらす", "小趾をまっすぐに戻す"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの位置と角度、ずらす量 (4 mm) と骨頭の向きを戻す角度 (5°)", "手術の前と後の小趾の向き", "切った所にできる仮骨は描いていない"],
+    en: {
+      name: "Distal osteotomy for bunionette (left)",
+      summary: "The fifth metatarsal is cut just behind its head, and the head is shifted inwards to remove the bump on the outer side. The foot is seen from above. From the side, the cut is V-shaped.",
+      points: [
+        "Done when changes of footwear and similar measures have not helped",
+        "The cut can be near the head (distal), in the shaft or near the base (proximal). Shaft and proximal cuts are also chosen when the gap between the metatarsals is wide",
+        "One method makes the cut through a small wound and shifts the head inwards by about half the width of the bone. This is shown here, without any implant",
+        "Other methods hold the cut with a screw or pin",
+        "In pooled reports of osteotomy, major complications were seen in 6%, more often after proximal and shaft cuts than distal ones",
+      ],
+      steps: ["Make a V-shaped cut behind the head", "Shift the head inwards", "Straighten the little toe"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level and angle of the cut, the amount of shift (4 mm) and the turn of the head (5°)", "The direction of the little toe before and after surgery", "The callus that forms at the cut is not drawn"],
     },
   },
   {

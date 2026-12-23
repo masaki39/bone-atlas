@@ -642,6 +642,10 @@
 | 大結節骨折の手術の目安 | 5 mm 以上。上・後上方へのずれは 3 mm、腕を上げて使う選手は 2 mm | 一致 (全文) | [PMC12295549](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295549) |
 | 大結節骨折の保存治療 | 肩峰下インピンジメントが最大 48% | 一致 (全文) | [PMC12295549](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295549) |
 | 大結節の 2 mm の上方転位 | 腕を上げる力が増え、肩峰の下でぶつかる | 一致 (全文での引用) | [PMC11411342](https://pmc.ncbi.nlm.nih.gov/articles/PMC11411342) |
+| 内反小趾の頻度と分類 | 女性に 2〜4 倍、思春期以降。I〜IV 型 (Coughlin) | 一致 (全文) | [PMC9318869](https://pmc.ncbi.nlm.nih.gov/articles/PMC9318869)、[PMC11736747](https://pmc.ncbi.nlm.nih.gov/articles/PMC11736747) |
+| 内反小趾に外反母趾を伴う割合 | 手術した 32 足のうち 15 足 (46%) | 一致 (全文) | [PMC11624943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11624943) |
+| 内反小趾の遠位骨切り | 骨頭を骨の幅の約 50% ずらし、金具で固定しない。大きな合併症は 6% で、近位・骨幹のほうが多い | 一致 (全文。合併症は引用) | [PMC9125066](https://pmc.ncbi.nlm.nih.gov/articles/PMC9125066) |
+| 内反小趾の別名の由来 | あぐらで仕事をする仕立屋に多かった | 未照合 (広く知られた説明) |  |
 
 ## 作者が確認した推定値
 
