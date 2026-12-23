@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `dorsal-wrist-ganglion` and `ganglion-excision`, with `wristGanglion`.
 - `hip-stem-loosening` and `revision-hip-arthroplasty`, with `stemMembrane` (the resorbed gap and membrane around a loose hip stem).
 - `coracoid-fracture` and `coracoid-fixation`, with `coracoidFracture`, `coracoidScrew` and `acWire`.
 - `femoral-shaft-nonunion` and `femoral-nonunion-plating`, with `femoralNonunion`, `femoralShaftCallus` and `femoralAugmentationPlate`.
