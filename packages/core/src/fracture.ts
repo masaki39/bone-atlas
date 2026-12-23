@@ -668,6 +668,11 @@ export function periprostheticHipFracture(side: Side, m: { open?: number; distal
 
 // ------------------------------------------------------------ 大腿骨の回旋変形
 
+/** 大腿骨骨幹部の横骨折の偽関節。骨折線にすき間 (gap mm。推定) が残る。 */
+export function femoralNonunion(side: Side, gap = 3): FractureSpec {
+  return { bone: `femur_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: SHAFT_LEVEL }] }, { planes: [], shift: [0, -gap, 0] }] };
+}
+
 /** 骨幹でねじれが起こる範囲 (大腿骨の u 座標。推定) */
 const TORSION = { from: -70, to: -290 };
 
