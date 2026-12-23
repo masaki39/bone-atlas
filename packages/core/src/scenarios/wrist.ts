@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -54,10 +54,16 @@ const SHORTENING = 2;
 /** SNAC wrist (左)。掌側から見る。赤い所は傷んだ関節面 */
 const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
 const SNAC: SceneSpec = { soft: none, ghost: TRAPEZIUM };
-const worn = (...at: ("styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
+const worn = (...at: ("radiolunate" | "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
 const snac3: SceneSpec = { ...SNAC, fractures: snacWrist("L"), implants: worn("styloid", "scaphocapitate", "capitolunate") };
 const snac1: SceneSpec = { ...SNAC, fractures: snacWrist("L", { amount: 0.6 }), implants: worn("styloid") };
 const CORNER_SCREWS = (["capitolunate", "triquetrocapitate"] as const).map((at) => ({ kind: "fourCornerScrew" as const, side: "L" as const, at }));
+
+/** 手首全体の関節症と、人工手関節 (左) */
+const TWA_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", "wrist_wear_metacarpal1_L", "radial_shaft_dist_L"];
+const panArthritis: SceneSpec = { ...SNAC, implants: worn("styloid", "radiolunate", "scaphocapitate", "capitolunate") };
+const wristPart = (part: "radius" | "carpus" | "insert") => ({ kind: "wristProsthesis" as const, side: "L" as const, part });
+const wristReplaced: SceneSpec = { soft: none, showResected: false, fractures: totalWristCuts("L"), ghost: ["radius_L", "capitate_L", "hamate_L", "trapezoid_L", "metacarpal2_L", "metacarpal3_L", "pisiform_L", ...TRAPEZIUM], implants: [wristPart("radius"), wristPart("carpus"), wristPart("insert")] };
 
 const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ulnar_styloid_L"];
 /** 横から見たときに重なる右腕 */
@@ -1390,6 +1396,51 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After removal",
       assumptions: [STEP_ASSUMPTION_EN, "The hand is moved 8 mm proximally, where the capitate head comes to about 1 mm from the radius", "The displacement of the fragments before surgery and the extent of the worn surface"],
+    },
+  },
+  {
+    id: "total-wrist-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "人工手関節全置換術 (左)",
+    name_en: "Total wrist arthroplasty (left)",
+    summary: "傷んだ橈骨の関節面と近位の手根骨を取り除き、橈骨側の受け皿と手根骨側の板を金属で入れ、間にポリエチレンを挟む。痛みを取りながら、手首の動きを残す。骨を透かして手のひら側から見た図。",
+    points: [
+      "関節リウマチや変形性関節症で手首全体が傷み、手首の動きを残したい人に考える。力仕事をする人には固定術が向く",
+      "手首を固める固定術と比べて、動きが残るのが利点。関節リウマチの報告をまとめると、合併症は固定術 17%、人工関節 19% と近い",
+      "2,503 手首をまとめた報告では、合併症が 36.9%、入れ替えが 16.3% と多い。主なものはゆるみ、部品のまわりの骨折、腱の問題、感染",
+      "初期の製品はゆるみが多かった。いまの製品は、手根骨どうしを固め、橈骨と手根骨の 2 つの間だけで動かす考え方で作られている",
+      "橈骨側はステム、手根骨側は有頭骨に入る柱と 2 本のスクリューで支える",
+    ],
+    groups: GROUPS,
+    focus: TWA_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: panArthritis,
+    after: wristReplaced,
+    steps: () => [
+      { soft: none, fractures: totalWristCuts("L") },
+      { ...wristReplaced, implants: [wristPart("radius"), wristPart("carpus")] },
+    ],
+    stepLabels: ["橈骨の関節面と、舟状骨・月状骨・三角骨、有頭骨の頭を切り取る (赤い部分)", "橈骨にステムの付いた受け皿、手根骨に板と柱とスクリューを入れる", "間にポリエチレンを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る高さと、部品の形・大きさ・スクリューの向き。特定の製品ではない", "舟状骨は全部取り除いた形で描いた (遠位を残す製品もある)。尺骨頭の処置、手根骨どうしの固定、骨の変形とずれは描いていない"],
+    en: {
+      name: "Total wrist arthroplasty (left)",
+      summary: "The worn joint surface of the radius and the proximal carpal bones are removed. A metal cup is placed in the radius and a metal plate on the carpus, with polyethylene between them. It relieves pain and keeps the wrist moving. The bones are translucent. Palmar view.",
+      points: [
+        "Considered when rheumatoid arthritis or osteoarthritis has worn the whole wrist and motion matters to the patient. Fusion suits people who do heavy manual work",
+        "Its advantage over fusion is the remaining motion. In pooled reports on rheumatoid arthritis the complication rates were similar (17% for fusion, 19% for arthroplasty)",
+        "In a review of 2,503 wrists, complications (36.9%) and revisions (16.3%) were frequent. Loosening, fracture around the implant, tendon problems and infection were the main ones",
+        "Early designs often loosened. Current designs fuse the remaining carpal bones together, so that motion occurs only between the radius and the carpus",
+        "A stem holds the radial part. A peg in the capitate and two screws hold the carpal part",
+      ],
+      steps: ["Resect the joint surface of the radius, the scaphoid, lunate and triquetrum, and the head of the capitate (red)", "Insert the stemmed cup in the radius, and the plate, peg and screws in the carpus", "Place the polyethylene between them"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cuts, the shape and size of the components and the direction of the screws. No specific product is shown", "The whole scaphoid is removed here (some designs keep its distal part). Treatment of the ulnar head, fusion of the carpal bones, and bone deformity are not drawn"],
     },
   },
   {

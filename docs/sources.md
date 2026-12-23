@@ -526,6 +526,8 @@
 | 肩甲骨の関節外骨折の手術と保存療法 | 26 研究・601 例で有意差なし | 検索の要約で確認 | [PMC12969824](https://pmc.ncbi.nlm.nih.gov/articles/PMC12969824) |
 | 中足骨の疲労骨折の多い部位と復帰 | 第2が最も多く、第3・第4が続く。復帰は第2で 10 週 | 一致 (全文) | [PMC5359760](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359760)、[PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306) |
 | 足の疲労骨折のはじめの X 線 | 写らないことがあり、診断が遅れやすい | 一致 (全文) | [PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306) |
+| 人工手関節の合併症と入れ替え | 2,503 手首で合併症 36.9%、入れ替え 16.3% | 一致 (全文) | [PMC13195283](https://pmc.ncbi.nlm.nih.gov/articles/PMC13195283) |
+| 関節リウマチの手関節の固定術と人工関節の合併症 | 17% と 19% | 一致 (全文) | [PMC7897788](https://pmc.ncbi.nlm.nih.gov/articles/PMC7897788) |
 
 ## 作者が確認した推定値
 
