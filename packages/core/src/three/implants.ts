@@ -428,6 +428,7 @@ export class Implants {
     tube: MATERIALS.tube(),
     ligament: MATERIALS.ligament(),
     membrane: MATERIALS.membrane(),
+    plantar: MATERIALS.plantar(),
     pulley: MATERIALS.pulley(),
     thickPulley: MATERIALS.thickPulley(),
     artery: MATERIALS.artery(),
@@ -617,6 +618,7 @@ export class Implants {
       case "palmarCord":
       case "peronealTendons":
       case "firstCompartment":
+      case "plantarFascia":
       case "retinaculumAnchors":
       case "retinaculumSutures":
       case "heelSlideScrew":
@@ -993,6 +995,8 @@ export class Implants {
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "plantarFascia":
+        return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "firstCompartment":
         return this.addFirstCompartment(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "peronealTendons":
@@ -2202,6 +2206,67 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 足底腱膜。swollen: 踵の骨に付く所が約 3 → 6 mm に厚くなる。released: 内側の 2 本を踵のすぐ先で切り、端が離れる (切る幅と離れる量は推定) */
+  private addPlantarFascia(ctx: SceneContext, side: Side, swollen: boolean, released: boolean): void {
+    if (!ctx.atlas.landmarks.has(`plantar_fascia1_1_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `plantar-fascia-${side}`;
+    const N = 90;
+    const SPLIT = 58; // ここから先は 5 本に分かれる
+    const [pale, sick] = [new THREE.Color(0xe0c4ae), new THREE.Color(0xe0392b)];
+    type At = BellyPoint & { bad: number };
+    const bands = [1, 2, 3, 4, 5].map((ray) => {
+      const marks = Array.from({ length: 8 }, (_, i) => `plantar_fascia${ray}_${i + 1}_${side}`);
+      const curve = new THREE.CatmullRomCurve3(marks.map((id) => v3(ctx.local(id))), false, "centripetal");
+      const size = marks.map((id) => ctx.atlas.landmark(id).meta as { w: number; h: number });
+      const heel = curve.getPoint(0).z;
+      return Array.from({ length: N + 1 }, (_, k): At => {
+        const f = (k / N) * 7;
+        const i = Math.min(6, Math.floor(f));
+        const p = curve.getPoint(k / N);
+        const bad = swollen ? Math.exp(-(((p.z - heel) / 24) ** 2)) : 0;
+        const h = size[i].h + (size[i + 1].h - size[i].h) * (f - i);
+        p.y -= h * bad;
+        return { p, w: size[i].w + (size[i + 1].w - size[i].w) * (f - i), h: h * (1 + bad), bad };
+      });
+    });
+    const sx = side === "L" ? 1 : -1;
+    // k の位置で、帯 u (0 = 内側の縁, 5 = 外側の縁。帯 n は n〜n+1) を通る点
+    const point = (k: number, u: number): At => {
+      const f = Math.min(4, Math.max(0, u - 0.5));
+      const i = Math.min(3, Math.floor(f));
+      const [a, b] = [bands[i][k], bands[i + 1][k]];
+      const t = f - i;
+      const p = a.p.clone().lerp(b.p, t);
+      p.x += (u < 0.5 ? u - 0.5 : u > 4.5 ? u - 4.5 : 0) * 2 * a.w * sx;
+      return { p, w: 0, h: a.h + (b.h - a.h) * t, bad: a.bad + (b.bad - a.bad) * t };
+    };
+    // 帯 u0〜u1 の、k0〜k1 の範囲の膜。端と縁は丸める
+    const slab = (u0: number, u1: number, k0: number, k1: number, at = point) => {
+      const rings = Array.from({ length: k1 - k0 + 1 }, (_, n) => {
+        const end = Math.min(1, 0.35 + 0.3 * Math.min(n, k1 - k0 - n));
+        const row = Array.from({ length: 25 }, (_, i) => {
+          const q = at(k0 + n, u0 + ((u1 - u0) * i) / 24);
+          return { ...q, h: q.h * end * Math.min(1, 0.3 + 0.35 * Math.min(i, 24 - i)) };
+        });
+        const edge = (up: number) => row.map((q) => ({ p: q.p.clone().setY(q.p.y + up * q.h), bad: q.bad }));
+        return [...edge(1), ...edge(-1).reverse()];
+      });
+      const geometry = loft(rings.map((r) => r.map((x) => x.p)));
+      geometry.setAttribute("color", new THREE.Float32BufferAttribute(rings.flat().flatMap((x) => pale.clone().lerp(sick, Math.min(1, x.bad * 1.3)).toArray()), 3));
+      g.add(new THREE.Mesh(geometry, this.materials.plantar));
+    };
+    const cut = [8, 14]; // 切る所 (帯に沿った番号)
+    if (released) {
+      slab(0, 2, 0, cut[0]);
+      slab(2, 5, 0, cut[1] + 4);
+      slab(0, 5, cut[1], SPLIT);
+    } else slab(0, 5, 0, SPLIT);
+    // 先の 5 本。帯の中心から幅の分だけ広げる
+    for (let n = 0; n < 5; n++) slab(0, 1, SPLIT - 2, N, (k, u) => ({ ...bands[n][k], p: bands[n][k].p.clone().add(new THREE.Vector3((u - 0.5) * 2 * bands[n][k].w * sx, 0, 0)) }));
+    this.attach(ctx, `calcaneus_${side}`, ctx.local(`plantar_fascia3_1_${side}`), g);
   }
 
   /** 手首の背側第1区画。swollen: 支帯が厚くなり、手前で腱がふくらむ。released: 支帯を背側寄りで縦に切り開く (厚みと開く幅は推定) */
