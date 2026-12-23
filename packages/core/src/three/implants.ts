@@ -923,6 +923,14 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for === "shortening" ? (spec.bone === "ulna" ? "ulnar_shortening" : "galeazzi") : (spec.for ?? spec.bone)}_plate`, posed: spec.for === "shortening", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
       case "glenoidPlate":
         return this.addContouredPlate(ctx, { bone: `scapula_${spec.side}`, prefix: "glenoid_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 4], radius: 1.2, name: "glenoid-plate", lift: 1.3 }, () => ({ half: 3.5 }));
+      case "coracoidScrew":
+        return this.addLagScrew(ctx, `coracoid_screw_${spec.side}`, `coracoid_screw_tip_${spec.side}`, 4, `coracoid-screw-${spec.side}`);
+      case "acWire": {
+        const [entry, tip] = ["", "_tip"].map((x) => ctx.local(`ac_wire${x}_${spec.side}`));
+        const wire = cylinderBetween(v3(entry), v3(tip), 1, this.materials.ti);
+        wire.name = `ac-wire-${spec.side}`;
+        return this.attach(ctx, `scapula_${spec.side}`, entry, wire);
+      }
       case "glenoidLagScrew":
         return this.addLagScrew(ctx, `glenoid_lag_entry_${spec.side}`, `glenoid_lag_tip_${spec.side}`, 3.5, `glenoid-lag-screw-${spec.side}`);
       case "gluteusAnchors":

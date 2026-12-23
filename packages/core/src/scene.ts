@@ -313,6 +313,8 @@ export type ImplantSpec =
   | { kind: "wristProsthesis"; side: Side; part: "radius" | "carpus" | "insert" } // 人工手関節の部品 (特定の製品ではない)
   | { kind: "metatarsalCallus"; side: Side } // 第2中足骨の疲労骨折のまわりの仮骨 (大きさと形は推定)
   | { kind: "glenoidPlate"; side: Side } // 関節窩の骨折 (Ideberg II 型) で、外側縁のうしろに当てるプレート
+  | { kind: "coracoidScrew"; side: Side } // 烏口突起の基部の骨折を頸部へ留めるスクリュー
+  | { kind: "acWire"; side: Side } // 肩峰から鎖骨へ通し、肩鎖関節を仮止めする鋼線
   | { kind: "glenoidLagScrew"; side: Side } // 関節窩の下の骨片を頸部へ引き寄せるスクリュー
   | { kind: "gluteusAnchors"; side: Side } // 中殿筋腱を大転子に縫い付けるアンカーと糸
   | { kind: "scapularNeckPlate"; side: Side } // 肩甲骨頸部骨折の、外側縁のうしろのプレート

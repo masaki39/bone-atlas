@@ -1974,6 +1974,22 @@ export function glenoidFracture(side: Side, m: { down?: number; medial?: number;
   ];
 }
 
+/** 烏口突起の基部 (Ogawa I 型)。烏口鎖骨靱帯の付着部のうしろで、関節窩の上の縁を残して折れる (位置と向きは推定) */
+const CORACOID_BASE: CutPlane[] = [{ n: [0, 0.6, 0.8], k: 19 }, { n: [-0.6, 0, 0.8], k: 11.5 }, { n: [1, 0, 0], k: -30 }, { n: [0, 0, 1], k: 5 }];
+
+/**
+ * 烏口突起の基部の骨折に肩鎖関節脱臼が合わさった状態。烏口突起は靱帯で鎖骨とつながったまま残り、肩甲骨と腕が下がる。
+ * drop・medial: 肩甲骨と腕が下・内側へずれる量 (mm)
+ */
+export function coracoidFracture(side: Side, m: { drop?: number; medial?: number } = {}): FractureSpec[] {
+  const frame = `glenoid_${side}`;
+  const shift: Local = [-(m.medial ?? 0), -(m.drop ?? 0), 0];
+  return [
+    { bone: `scapula_${side}`, frame, fragments: [{ planes: CORACOID_BASE }, { planes: [], shift }] },
+    { bone: `humerus_${side}`, frame, fragments: [{ planes: [], shift }] },
+  ];
+}
+
 /** 肩鎖関節脱臼。鎖骨は残り、肩甲骨と腕が下がる。drop: 下がる量、medial: 内側へ寄る量 (mm)、elevation: 鎖骨が胸鎖関節を中心に上がる角度 (度) */
 export function acromioclavicularDislocation(side: Side, m: { drop?: number; medial?: number; elevation?: number } = {}): FractureSpec[] {
   const frame = `clavicle_${side}`;
