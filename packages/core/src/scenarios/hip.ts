@@ -295,7 +295,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     name_ja: "変形性股関節症 (左)",
     name_en: "Hip osteoarthritis (left)",
     summary: "骨頭の中心を通る前額断。荷重のかかる外上方の軟骨がすり減って関節裂隙が狭くなり、骨頭が外上方へ寄る。骨頭と臼蓋の縁には骨棘ができる。",
-    points: ["X 線像では、関節裂隙の狭小化・骨棘・骨硬化・骨嚢胞を見る", "裂隙がいちばん狭い所で 2 mm 以下になると、股関節の痛みと関連するという報告が多い", "日本では、寛骨臼形成不全に続いて起こるものが多い"],
+    points: ["X 線像では、関節裂隙の狭小化・骨棘・骨硬化・骨嚢胞を見る", "裂隙がいちばん狭い所で 2 mm 以下になると、股関節の痛みと関連するという報告が多い", "日本では、寛骨臼形成不全に続いて起こるものが多い (12 病院の調査で 73.8%)"],
     groups: GROUPS,
     focus: JOINT_FOCUS,
     section: { landmark: "femoral_head_center_L", plane: "coronal", fill: true },
@@ -309,7 +309,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Hip osteoarthritis (left)",
       summary: "Coronal section through the centre of the head. Cartilage wears away in the superolateral, weight-bearing part of the joint. The joint space narrows, the head drifts up and outwards, and osteophytes form along the margins of the head and the acetabulum.",
-      points: ["Radiographs show joint space narrowing, osteophytes, sclerosis and cysts", "A minimum joint space of 2 mm or less is associated with hip pain in many reports", "In Japan it often follows acetabular dysplasia"],
+      points: ["Radiographs show joint space narrowing, osteophytes, sclerosis and cysts", "A minimum joint space of 2 mm or less is associated with hip pain in many reports", "In Japan most cases follow acetabular dysplasia (73.8% of hips in a survey of 12 hospitals)"],
       beforeLabel: "Normal",
       afterLabel: "Osteoarthritis",
       assumptions: ["The shape and thickness of the cartilage, the area of wear, the migration of the head (about 2.4 mm) and the osteophytes are chosen for illustration", "Flattening of the head, sclerosis and cysts are not drawn"],
