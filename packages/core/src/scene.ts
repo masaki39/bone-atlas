@@ -321,12 +321,13 @@ export type ImplantSpec =
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
-  | { kind: "growthPlate"; side: Side; at?: "femur" | "radius" | "tillaux" | "triplane" | "tubercle" } // 成長軟骨 (骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
+  | { kind: "growthPlate"; side: Side; at?: "femur" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle" } // 成長軟骨 (骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
   | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" } // 手関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー
   | { kind: "tibialPhysisPin"; side: Side; index: 1 | 2 } // 脛骨近位骨端線損傷を、骨幹端の内側 (1) と外側 (2) から留める鋼線
+  | { kind: "guidedGrowthPlate"; side: Side } // 脛骨近位の内側の成長軟骨をまたぐ 2 穴のプレートとスクリュー (成長を抑えて外反を治す)
   | { kind: "metaphysealScrew"; side: Side; index: 1 | 2 } // 大腿骨遠位の骨幹端の骨片を、成長軟骨に平行に留めるスクリュー
   | { kind: "hemiHamateScrew"; side: Side; index: 1 | 2 } // 中節骨にはめた有鈎骨の移植骨を留めるスクリュー
   | { kind: "epiphysealScrew"; side: Side } // 脛骨遠位の骨端を、成長軟骨に平行に留めるスクリュー

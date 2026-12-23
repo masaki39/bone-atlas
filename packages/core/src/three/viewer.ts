@@ -813,6 +813,9 @@ export class AtlasViewer {
     if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0))) {
       this.fractures = fractures;
       this.rebuildPieces();
+      this.moveFragments(fractures);
+      // 骨片に付いていたインプラントと靱帯も、曲がった骨の上に置き直す
+      this.addEntering(a.from, a.to);
     }
     this.moveFragments(fractures);
     this.applyMorphMotion();
