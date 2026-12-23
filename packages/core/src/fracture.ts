@@ -1989,6 +1989,32 @@ export function partialKnee(side: Side, { varus = 0, narrowing = 0, stage }: { v
   ];
 }
 
+// ------------------------------------------------------------ 膝離断性骨軟骨炎
+
+/** 大腿骨内側顆の、顆間窩寄りの荷重面の病巣。膝の中心から外側・前へ mm、半径と、底の高さ (関節面は 8 mm ほど。推定)。中心は pipeline/knee_ocd.py と同じ */
+const KNEE_OCD = { l: -17, a: -2, radius: 9, bottom: 14 };
+const kneeOcdCylinder = (radius: number, bottom: number): CutPlane[] => [
+  ...Array.from({ length: 14 }, (_, i): CutPlane => {
+    const t = (i * 2 * Math.PI) / 14;
+    const n: Local = [-Math.cos(t), 0, -Math.sin(t)];
+    return kneePlane(n, n[0] * KNEE_OCD.l + n[2] * KNEE_OCD.a - radius);
+  }),
+  kneePlane([0, -1, 0], -bottom),
+];
+
+/**
+ * 膝離断性骨軟骨炎。loose: まわりに溝ができ、離れかけたかけら、lifted: かけらを起こして底を新しくした状態、fixed: もとの位置に戻した状態。
+ */
+export function kneeOsteochondritis(side: Side, stage: "loose" | "lifted" | "fixed"): FractureSpec {
+  const { l, a, radius, bottom } = KNEE_OCD;
+  const at = (p: Local): Local => [0, 1, 2].map((i) => p[0] * KNEE_AXES[0][i] + p[1] * KNEE_AXES[1][i] + p[2] * KNEE_AXES[2][i] + KNEE_ORIGIN[i]) as Local;
+  const flake: FragmentSpec = { planes: kneeOcdCylinder(radius - (stage === "fixed" ? 0.3 : 0.9), bottom - (stage === "fixed" ? 0.3 : 1)), ...(stage !== "fixed" && { material: "necrotic" as const }) };
+  // 前の縁を蝶番にして、本を開くように起こす
+  if (stage === "lifted") Object.assign(flake, { pivot: at([l, 9, a + radius]), rotate: [-100, 0, 0], shift: [0, -2, 2] });
+  if (stage === "loose") Object.assign(flake, { shift: [0, -0.8, 0] });
+  return { bone: `femur_${side}`, osteotomy: true, fragments: [flake, { planes: kneeOcdCylinder(radius, bottom), removed: true }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 膝蓋大腿関節
 
 /** 滑車を前の皮質と段差なく切る面と、部品の上の縁・上の角の丸み (mm。このモデルの骨に合わせて決めた値) */

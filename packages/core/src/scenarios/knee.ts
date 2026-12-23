@@ -1,4 +1,4 @@
-import { patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { kneeOsteochondritis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -139,6 +139,13 @@ const PF_SECTION: ScenarioDef["section"] = { landmark: "patella_center_L", offse
 const PF: SceneSpec = { soft: none, toesUp: true };
 const PF_WORN = { lateral: 5, narrowing: 1.5, tilt: 0 };
 const pfWorn: SceneSpec = { ...PF, fractures: patellofemoralJoint("L", PF_WORN), implants: (["patella", "trochlea"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
+
+/** 膝離断性骨軟骨炎 (左)。脛骨と膝蓋骨を外し、大腿骨の関節面を下から見る */
+const OCD_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "patellofemoral_wear_trochlea_L", "knee_ocd_L"];
+const OCD_HIDDEN = ["patella_L", "tibia_L", "fibula_L", ...PF_HIDDEN];
+const OCD: SceneSpec = { soft: none, showResected: false };
+const ocd = (stage: Parameters<typeof kneeOsteochondritis>[1]): SceneSpec => ({ ...OCD, fractures: [kneeOsteochondritis("L", stage)] });
+const OCD_SCREWS: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "kneeOcdScrew", side: "L", index }));
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -2010,6 +2017,90 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The position and thickness of the cuts and the size and outline of the parts are chosen to fit this model", "The surfaces of the parts keep the shape of the original bone. Real patellar parts are usually round domes"],
+    },
+  },
+  {
+    id: "knee-osteochondritis-dissecans",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "膝離断性骨軟骨炎 (左、内側顆)",
+    name_en: "Osteochondritis dissecans of the knee (left, medial condyle)",
+    summary: "大腿骨の関節面の一部 (紫) が、軟骨の下の骨ごと離れかけている。脛骨と膝蓋骨を外し、左の大腿骨を下から見た図。",
+    points: [
+      "成長期の子どもと若い人に多い。はっきりした原因は分かっておらず、スポーツなどのくり返しの小さな負担、血の巡り、体質が関わると考えられている",
+      "膝では内側顆がいちばん多く (約 64〜85%)、外側顆 (15〜33%) が続く。15〜30% は両膝にある",
+      "安定しているあいだは、動いたときの痛みと腫れだけのことが多い。引っかかりや、急に動かなくなる症状は、かけらが不安定か、外れたしるし",
+      "骨の成長が終わる前で、病巣が安定していれば、まずスポーツと荷重を控えて 3〜6 か月みる",
+      "それで治らない安定した病巣には、細い孔をあけて治りを促す (ドリリング)。不安定なものは、かけらを固定する",
+    ],
+    groups: ["femur"],
+    focus: OCD_FOCUS,
+    hidden: OCD_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: OCD,
+    after: ocd("loose"),
+    beforeLabel: "正常",
+    afterLabel: "離れかけた病巣",
+    assumptions: ["病巣の場所、大きさ (直径 18 mm、深さ 6 mm ほど)、丸い形", "まわりの溝は、見分けやすいように広げて描いている。実際は軟骨の表面がつながっていることも多い", "大人の骨の形で描いている。軟骨と成長軟骨は描いていない"],
+    en: {
+      name: "Osteochondritis dissecans of the knee (left, medial condyle)",
+      summary: "A piece of the femoral joint surface (purple) is coming loose together with the bone beneath the cartilage. The left femur is seen from below with the tibia and patella removed.",
+      points: [
+        "Most common in growing children and young people. The exact cause is unknown; repeated minor stress from sport, blood supply and inherited factors are thought to play a part",
+        "In the knee the medial condyle is most often affected (about 64–85%), followed by the lateral condyle (15–33%). Both knees are affected in 15–30%",
+        "While stable it may cause only pain on activity and swelling. Catching and locking suggest that the piece is unstable or has come off",
+        "If growth is not complete and the lesion is stable, sport and weight bearing are restricted for 3–6 months first",
+        "A stable lesion that does not heal is drilled with fine holes to promote healing. An unstable piece is fixed",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Loosening lesion",
+      assumptions: ["The site, size (about 18 mm across and 6 mm deep) and round shape of the lesion", "The groove around it is widened to make it visible. In reality the cartilage surface is often still continuous", "Drawn with an adult bone. Cartilage and the growth plate are not drawn"],
+    },
+  },
+  {
+    id: "knee-osteochondritis-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "膝離断性骨軟骨炎の固定 (左、スクリュー 2 本)",
+    name_en: "Fixation of knee osteochondritis dissecans (left, two screws)",
+    summary: "離れかけたかけら (紫) の下をきれいにして、もとの位置に戻し、頭のないスクリュー 2 本で留める。左膝の大腿骨を、病巣を通る前額断で前から見た図。",
+    points: [
+      "かけらが不安定でも、割れておらず、もとの位置に戻せるときに行う",
+      "かけらの下の線維を取り、底の骨に細い孔をあけて、骨がつきやすくする。くぼみが深ければ骨を移植する",
+      "スクリューの頭は、向かいの軟骨を傷つけないように、関節面より沈める",
+      "吸収される素材のピンやねじもある。抜く手術は要らないが、折れたり、腫れが長引いたりすることがある",
+      "かけらが砕けていたり、戻せなかったりするときは、骨軟骨の移植などで面を作り直す",
+    ],
+    groups: ["femur"],
+    focus: OCD_FOCUS,
+    hidden: OCD_HIDDEN,
+    section: { landmark: "knee_center_L", plane: "coronal", offset: -2, fill: true },
+    view: "anterior",
+    measures: [],
+    before: ocd("loose"),
+    after: { ...ocd("fixed"), implants: OCD_SCREWS },
+    steps: () => [ocd("lifted")],
+    stepLabels: ["かけらを前へ起こし (断面より手前なので見えない)、底をきれいにする", "もとの位置に戻し、2 本のスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの本数・太さ (3 mm)・長さ (22 mm)・向きと、頭を沈める深さ (1 mm)", "病巣の場所、大きさ、形。底にあける細い孔と、移植する骨は描いていない", "大人の骨の形で描いている。骨の成長が終わる前は、スクリューが成長軟骨に届かないようにする"],
+    en: {
+      name: "Fixation of knee osteochondritis dissecans (left, two screws)",
+      summary: "The bed under the loosening piece (purple) is cleaned, and the piece is put back and held with two headless screws. A coronal slice of the left femur through the lesion, seen from the front.",
+      points: [
+        "Done when the piece is unstable but still whole and can be put back in place",
+        "Fibrous tissue under the piece is removed and fine holes are made in the bed to help the bone heal. A deep defect is filled with bone graft",
+        "The screw heads are sunk below the joint surface so that they do not damage the opposite cartilage",
+        "Absorbable pins and screws are also used. They need no removal but can break or cause lasting swelling",
+        "If the piece is fragmented or cannot be put back, the surface is rebuilt, for example with an osteochondral graft",
+      ],
+      steps: ["Hinge the piece forward (in front of the slice, so not seen) and clean the bed", "Put the piece back and hold it with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, diameter (3 mm), length (22 mm) and direction of the screws, and how deep the heads are sunk (1 mm)", "The site, size and shape of the lesion. The fine holes in the bed and bone graft are not drawn", "Drawn with an adult bone. Before growth is complete the screws must stay clear of the growth plate"],
     },
   },
 ];
