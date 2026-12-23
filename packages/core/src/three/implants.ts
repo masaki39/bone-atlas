@@ -402,6 +402,13 @@ function knot(q: BellyPoint[], at: THREE.Vector3, dir: THREE.Vector3, size: numb
   });
 }
 
+/** 上方の関節唇の剥離 (SLAP 損傷): 縁から外へ・面から外へ浮く量 (mm) と、角度 (上が 0°、前が +) ごとの割合。推定 */
+const SLAP_MOVE = [2.2, 4.2] as const;
+const slapLift = (deg: number): number => {
+  const d = deg > 180 ? deg - 360 : deg;
+  return THREE.MathUtils.smoothstep(d, -66, -26) * (1 - THREE.MathUtils.smoothstep(d, 16, 46));
+};
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -580,6 +587,8 @@ export class Implants {
       case "labrum":
       case "labrumAnchors":
       case "labrumSutures":
+      case "slapAnchors":
+      case "slapSutures":
       case "ankleFixatorPins":
       case "ankleFixatorBars":
       case "pilonPlate":
@@ -927,10 +936,13 @@ export class Implants {
       case "coreDecompression":
         return this.addCoreDecompression(ctx, spec.side);
       case "labrum":
-        return this.addLabrum(ctx, spec.side, !!spec.torn);
+        return this.addLabrum(ctx, spec.side, !!spec.torn, !!spec.superior);
       case "labrumAnchors":
       case "labrumSutures":
-        return this.addLabrumRepair(ctx, spec.side, spec.kind === "labrumSutures");
+        return this.addLabrumRepair(ctx, spec.side, "labrum", 3, spec.kind === "labrumSutures");
+      case "slapAnchors":
+      case "slapSutures":
+        return this.addLabrumRepair(ctx, spec.side, "slap", 2, spec.kind === "slapSutures");
       case "ankleFixatorPins":
       case "ankleFixatorBars":
         return this.addAnkleFixator(ctx, spec.side, spec.kind === "ankleFixatorPins");
@@ -1862,9 +1874,10 @@ export class Implants {
 
   /**
    * 関節唇。関節窩の縁を囲む、くさび形の断面の輪 (幅 4 mm、高さ 3 mm ほど。推定)。
-   * torn: 前下方が縁から離れ、頸部の前へ落ちる (範囲と動く量は推定)
+   * torn: 前下方が縁から離れ、頸部の前へ落ちる (範囲と動く量は推定)。
+   * superior: 上に二頭筋長頭腱の付け根を描き、torn は腱に引かれて上方が浮き上がった状態にする (範囲と動く量は推定)
    */
-  private addLabrum(ctx: SceneContext, side: Side, torn: boolean): void {
+  private addLabrum(ctx: SceneContext, side: Side, torn: boolean, superior: boolean): void {
     const f = this.labrumFrame(ctx, side);
     if (!f) return;
     // 内側の薄い縁から、外側の厚い縁、骨に付く面へ一周する (r, h)
@@ -1875,8 +1888,9 @@ export class Implants {
     for (let i = 0; i < turns; i++) {
       const deg = (i * 360) / turns;
       // 剥がれるのは 80°〜172° (前から下)
-      const k = torn ? THREE.MathUtils.smoothstep(deg, 78, 100) * (1 - THREE.MathUtils.smoothstep(deg, 150, 174)) : 0;
-      for (const [r, h] of section) pos.push(...f.at(deg, r + 4.2 * k, h - 4.5 * k).toArray());
+      const k = torn && !superior ? THREE.MathUtils.smoothstep(deg, 78, 100) * (1 - THREE.MathUtils.smoothstep(deg, 150, 174)) : 0;
+      const lift = torn && superior ? slapLift(deg) : 0;
+      for (const [r, h] of section) pos.push(...f.at(deg, r + 4.2 * k + SLAP_MOVE[0] * lift, h - 4.5 * k + SLAP_MOVE[1] * lift).toArray());
       for (let j = 0; j < m; j++) {
         const [a, b, c, d] = [i * m + j, i * m + ((j + 1) % m), ((i + 1) % turns) * m + j, ((i + 1) % turns) * m + ((j + 1) % m)];
         if (side === "L") idx.push(a, c, b, b, c, d);
@@ -1890,16 +1904,26 @@ export class Implants {
     const mesh = new THREE.Mesh(geo, this.materials.meniscus);
     mesh.name = `labrum-${side}`;
     this.attach(ctx, `scapula_${side}`, f.at(90, 0, 0).toArray(), mesh);
+    const long = superior ? this.bellyPath(ctx, "biceps_long", 16, side) : [];
+    if (!long.length) return;
+    // 長頭腱: 関節唇のうしろ寄りと前へ広がって付き、骨頭の上へ向かう所で切って見せる
+    const moved = (p: THREE.Vector3, t: number) => (torn ? p.clone().add(f.at(0, SLAP_MOVE[0] * t, SLAP_MOVE[1] * t).sub(f.at(0, 0, 0))) : p);
+    const root = f.at(0, 0.2, 1);
+    const tendon: BellyPoint[] = [{ p: moved(root, 1), w: 5, h: 1.4 }, { p: moved(root.clone().lerp(long[1].p, 0.3), 1), w: 3.6, h: 1.5 }, ...long.slice(1, 4).map((q, i) => ({ ...q, p: moved(q.p, 0.6 - 0.3 * i) }))];
+    const across = f.at(90, 0, 0).sub(f.at(270, 0, 0)).normalize();
+    const root3 = new THREE.Mesh(bellyTube(tendon, across, [2, 2], 1, 40), this.materials.tendon);
+    root3.name = `biceps-root-${side}`;
+    this.attach(ctx, `scapula_${side}`, f.at(0, 0, 0).toArray(), root3);
   }
 
-  /** 縁に打つ 3 本のアンカー (直径 3 mm ほど) か、そこから関節唇を回す糸。結び目は関節の外側に置く */
-  private addLabrumRepair(ctx: SceneContext, side: Side, sutures: boolean): void {
+  /** 縁に打つアンカー (直径 3 mm ほど) か、そこから関節唇を回す糸。結び目は関節の外側に置く */
+  private addLabrumRepair(ctx: SceneContext, side: Side, key: "labrum" | "slap", count: number, sutures: boolean): void {
     const f = this.labrumFrame(ctx, side);
-    if (!f) return;
+    if (!f || !ctx.atlas.landmarks.has(`${key}_anchor${count}_${side}`)) return;
     const g = new THREE.Group();
-    g.name = `labrum-${sutures ? "sutures" : "anchors"}-${side}`;
-    for (const i of [1, 2, 3]) {
-      const id = `labrum_anchor${i}`;
+    g.name = `${key}-${sutures ? "sutures" : "anchors"}-${side}`;
+    for (let i = 1; i <= count; i++) {
+      const id = `${key}_anchor${i}`;
       const [p, tip] = [v3(ctx.local(`${id}_${side}`)), v3(ctx.local(`${id}_tip_${side}`))];
       g.userData.axis ??= p.clone().sub(tip).normalize();
       if (!sutures) {
@@ -1918,7 +1942,7 @@ export class Implants {
       knot.position.copy(f.at(deg, 2.9, 1));
       g.add(knot);
     }
-    this.attach(ctx, `scapula_${side}`, ctx.local(`labrum_anchor1_${side}`), g);
+    this.attach(ctx, `scapula_${side}`, ctx.local(`${key}_anchor1_${side}`), g);
   }
 
   /**
