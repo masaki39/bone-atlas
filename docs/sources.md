@@ -536,6 +536,8 @@
 | 足の舟状骨の疲労骨折から競技に戻る割合と期間 | 手術 99%・保存 73%、4.2 か月と 4.7 か月 (有意差なし)。診断まで平均 9 か月を超える | 一致 (全文) | [PMC8514373](https://pmc.ncbi.nlm.nih.gov/articles/PMC8514373) |
 | 外脛骨の頻度と II 型の軟骨の厚さ | 4〜21%、1〜2 mm | 一致 (全文) | [PMC6667607](https://pmc.ncbi.nlm.nih.gov/articles/PMC6667607) |
 | 外脛骨の手術の成績 | 26 研究・614 足で AOFAS 49.9 → 88.9 点、合併症 9.02%、再手術 2.7%。術式の間に差はない | 一致 (学会抄録) | [PMC10752170](https://pmc.ncbi.nlm.nih.gov/articles/PMC10752170) |
+| 関節窩の骨折が肩甲骨骨折に占める割合 | 10〜15% | 一致 (全文) | [PMC11488237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11488237)、[PMC12338208](https://pmc.ncbi.nlm.nih.gov/articles/PMC12338208) |
+| 関節窩の骨折の手術の目安 | 段差・離れが 3〜5 mm を超える、骨頭の不安定。報告によって幅がある (5 mm を超える、2〜10 mm など) | 一致 (全文) | [PMC10277370](https://pmc.ncbi.nlm.nih.gov/articles/PMC10277370)、[PMC11488237](https://pmc.ncbi.nlm.nih.gov/articles/PMC11488237)、[PMC12050170](https://pmc.ncbi.nlm.nih.gov/articles/PMC12050170) |
 
 ## 作者が確認した推定値
 

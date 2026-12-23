@@ -28340,6 +28340,186 @@
       "method": "auto"
     },
     {
+      "id": "glenoid_plate1_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 1",
+      "name_ja": "関節窩の骨折のプレート 1",
+      "position": [
+        -123.25,
+        440.08,
+        -51.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate1_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, screw 1 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 1 の先端",
+      "position": [
+        -118.04,
+        440.08,
+        -41.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate2_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 2",
+      "name_ja": "関節窩の骨折のプレート 2",
+      "position": [
+        -126.03,
+        449.93,
+        -45.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate2_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, screw 2 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 2 の先端",
+      "position": [
+        -120.87,
+        449.93,
+        -35.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate3_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 3",
+      "name_ja": "関節窩の骨折のプレート 3",
+      "position": [
+        -128.43,
+        459.52,
+        -39.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate3_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, screw 3 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 3 の先端",
+      "position": [
+        -123.04,
+        459.52,
+        -29.64
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate4_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 4",
+      "name_ja": "関節窩の骨折のプレート 4",
+      "position": [
+        -131.16,
+        468.14,
+        -34.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate5_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 5",
+      "name_ja": "関節窩の骨折のプレート 5",
+      "position": [
+        -134.42,
+        475.8,
+        -29.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate5_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, screw 5 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 5 の先端",
+      "position": [
+        -128.91,
+        475.8,
+        -19.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate6_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 6",
+      "name_ja": "関節窩の骨折のプレート 6",
+      "position": [
+        -139.62,
+        481.54,
+        -27.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate6_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, screw 6 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 6 の先端",
+      "position": [
+        -132.72,
+        481.54,
+        -14.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate7_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, point 7",
+      "name_ja": "関節窩の骨折のプレート 7",
+      "position": [
+        -145.56,
+        487.27,
+        -26.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate7_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fracture plate, screw 7 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 7 の先端",
+      "position": [
+        -134.87,
+        487.27,
+        -6.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_lag_entry_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fragment lag screw, entry",
+      "name_ja": "関節窩の骨片のラグスクリューの刺入点",
+      "position": [
+        -137.44,
+        477.31,
+        -17.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_lag_tip_R",
+      "bone": "scapula_R",
+      "name_en": "Glenoid fragment lag screw, tip",
+      "name_ja": "関節窩の骨片のラグスクリューの先端",
+      "position": [
+        -128.56,
+        502.46,
+        -21.31
+      ],
+      "method": "auto"
+    },
+    {
       "id": "labrum1_R",
       "bone": "scapula_R",
       "name_en": "Glenoid labrum, rim point 1",
@@ -57215,6 +57395,186 @@
         131.77,
         494.68,
         -7.54
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate1_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 1",
+      "name_ja": "関節窩の骨折のプレート 1",
+      "position": [
+        123.13,
+        440.01,
+        -51.65
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate1_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, screw 1 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 1 の先端",
+      "position": [
+        117.94,
+        440.01,
+        -41.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate2_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 2",
+      "name_ja": "関節窩の骨折のプレート 2",
+      "position": [
+        125.91,
+        449.87,
+        -45.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate2_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, screw 2 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 2 の先端",
+      "position": [
+        120.77,
+        449.87,
+        -35.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate3_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 3",
+      "name_ja": "関節窩の骨折のプレート 3",
+      "position": [
+        128.29,
+        459.46,
+        -39.79
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate3_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, screw 3 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 3 の先端",
+      "position": [
+        122.9,
+        459.46,
+        -29.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate4_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 4",
+      "name_ja": "関節窩の骨折のプレート 4",
+      "position": [
+        131.05,
+        468.09,
+        -34.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate5_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 5",
+      "name_ja": "関節窩の骨折のプレート 5",
+      "position": [
+        134.28,
+        475.76,
+        -29.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate5_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, screw 5 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 5 の先端",
+      "position": [
+        128.78,
+        475.76,
+        -19.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate6_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 6",
+      "name_ja": "関節窩の骨折のプレート 6",
+      "position": [
+        139.47,
+        481.5,
+        -27.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate6_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, screw 6 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 6 の先端",
+      "position": [
+        132.58,
+        481.5,
+        -14.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate7_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, point 7",
+      "name_ja": "関節窩の骨折のプレート 7",
+      "position": [
+        145.38,
+        487.24,
+        -26.56
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_plate7_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fracture plate, screw 7 tip",
+      "name_ja": "関節窩の骨折のプレートのスクリュー 7 の先端",
+      "position": [
+        134.67,
+        487.24,
+        -6.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_lag_entry_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fragment lag screw, entry",
+      "name_ja": "関節窩の骨片のラグスクリューの刺入点",
+      "position": [
+        137.33,
+        477.28,
+        -17.98
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "glenoid_lag_tip_L",
+      "bone": "scapula_L",
+      "name_en": "Glenoid fragment lag screw, tip",
+      "name_ja": "関節窩の骨片のラグスクリューの先端",
+      "position": [
+        128.42,
+        502.41,
+        -21.38
       ],
       "method": "auto"
     },

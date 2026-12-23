@@ -310,6 +310,8 @@ export type ImplantSpec =
   | { kind: "forearmPlate"; side: Side; bone: "radius" | "ulna"; for?: "monteggia" | "galeazzi" | "shortening" } // 前腕の骨幹部骨折のプレートとスクリュー (for: 尺骨の近位 / 橈骨の遠位寄りに当てる)
   | { kind: "wristProsthesis"; side: Side; part: "radius" | "carpus" | "insert" } // 人工手関節の部品 (特定の製品ではない)
   | { kind: "metatarsalCallus"; side: Side } // 第2中足骨の疲労骨折のまわりの仮骨 (大きさと形は推定)
+  | { kind: "glenoidPlate"; side: Side } // 関節窩の骨折 (Ideberg II 型) で、外側縁のうしろに当てるプレート
+  | { kind: "glenoidLagScrew"; side: Side } // 関節窩の下の骨片を頸部へ引き寄せるスクリュー
   | { kind: "scapularNeckPlate"; side: Side } // 肩甲骨頸部骨折の、外側縁のうしろのプレート
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "glenoidBaseplate"; side: Side } // 反転型人工肩関節: 関節窩のベースプレートとスクリュー
