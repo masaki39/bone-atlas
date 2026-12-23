@@ -1219,6 +1219,21 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+/** 掌側 Barton 骨折の面: 関節面の中ほどから、近位の掌側の皮質へ抜ける (推定) */
+const VOLAR_BARTON: CutPlane = { n: [0, -0.107, 0.994], k: 9.9 };
+
+/**
+ * 掌側 Barton 骨折。橈骨の関節面の掌側の縁が割れ、手 (手根骨) がその骨片に付いて掌側・近位へずれる。背側の関節面は残る。
+ * volar: 掌側へ、proximal: 近位へずれる量 (mm)、tilt: 掌側への傾き (度)
+ */
+export function volarBartonFracture(side: Side, m: { volar?: number; proximal?: number; tilt?: number } = {}): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: [0, -20, 8], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.proximal ?? 0, m.volar ?? 0] };
+  return [
+    { bone: `radius_${side}`, fragments: [{ ...move, planes: [VOLAR_BARTON, { n: [0, -1, 0], k: 0 }] }, { planes: [] }] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [move] })),
+  ];
+}
+
 /** 変形治癒した橈骨遠位端で、つぶれて無くなった骨の下の面と、掌側の皮質の支点。pipeline/radius_malunion.py の DORSAL・SHORT・HINGE と同じ (推定) */
 const MALUNION = { dorsal: 30, short: 2 };
 const MALUNION_HINGE: Local = [0, -22.87, 9];

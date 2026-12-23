@@ -1,4 +1,4 @@
-import { comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,11 @@ const FOCUS = ["volar_plate1_L", "ulnar_styloid_L", "metacarpal3_head_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["wristL"];
 const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, radial: 8, shift: 3, shortening: 2 }), soft: none, overlays: OVERLAYS };
+/** 掌側へずれる骨折: 関節外の Smith 骨折と、関節面の掌側の縁が割れる掌側 Barton 骨折 */
+const smith: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: -22, radial: 5, shift: -5, shortening: 3 }), soft: none, overlays: OVERLAYS };
+const barton: SceneSpec = { fractures: volarBartonFracture("L", { volar: 5, proximal: 6, tilt: 8 }), soft: none };
+const BARTON_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "volar_peg1_L", "volar_peg4_tip_L"];
+const VOLAR_PLATING: SceneSpec["implants"] = [{ kind: "volarPlate", side: "L" }, { kind: "volarPegs", side: "L" }];
 /** 変形治癒した橈骨遠位端 (closed: 1) と、くさびを開いて矯正した形 (0) */
 const malunited = (closed: number): SceneSpec => ({ fractures: distalRadiusMalunion("L", closed), showResected: false, soft: none, overlays: OVERLAYS });
 
@@ -401,6 +406,107 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
     },
+  },
+  {
+    id: "smith-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "橈骨遠位端骨折 (左、掌側転位。スミス骨折)",
+    name_en: "Smith fracture of the distal radius (left, volarly displaced)",
+    summary: "橈骨の遠位端が折れ、手の付いた骨片が掌側へずれて傾く。背側へずれる Colles 骨折とは逆の形になる。左の手首を親指の側から見た図。左が手のひら側。",
+    points: [
+      "手首を曲げて手の甲をつくように転んだり、掌側へ直接の力を受けたりして起こる",
+      "掌側への傾きが正常 (約 11°) より大きくなる。骨片が近位へずれて橈骨は短くなる",
+      "Colles 骨折より少ない。逆 Colles 骨折、Goyrand 骨折とも呼ぶ",
+      "骨折線が関節面に及び、掌側の縁だけが割れて手根骨ごとずれるものは、掌側バートン骨折という",
+      "掌側の骨片が正中神経を圧迫することがある。親指から薬指のしびれを確かめる。整復した位置が保てなければ、掌側からプレートで固定する",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "left",
+    measures: m("VT-L", "RI-L", "UV-L"),
+    before: { soft: none, overlays: OVERLAYS },
+    after: smith,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨片の動き (掌側へ 22° 回転、橈側へ 5° 回転、掌側へ 5 mm、短縮 3 mm) は図示のために決めた値", "尺骨茎状突起の骨折と、遠位橈尺関節の傷みは描いていない"],
+    en: { name: "Smith fracture of the distal radius (left, volarly displaced)", summary: "The distal radius breaks and the fragment carrying the hand shifts and tilts toward the palm, the reverse of a Colles fracture. The left wrist is seen from the thumb side, with the palm on the left.", points: [
+        "Caused by a fall onto the back of a flexed wrist or by a direct force toward the palm",
+        "The volar tilt exceeds the normal of about 11°. The fragment also moves proximally, which shortens the radius",
+        "Less common than a Colles fracture. It is also called a reverse Colles or Goyrand fracture",
+        "When the break enters the joint and only the volar rim is sheared off together with the carpus, it is called a volar Barton fracture",
+        "The volar fragment can press on the median nerve, so numbness from the thumb to the ring finger is checked. If the reduction does not hold, a volar plate is used",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The fracture line and the displacement (22° volar rotation, 5° radial rotation, 5 mm volar shift, 3 mm shortening) are chosen for illustration", "An ulnar styloid fracture and injury of the distal radioulnar joint are not drawn"] },
+  },
+  {
+    id: "volar-barton-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "掌側バートン骨折 (左)",
+    name_en: "Volar Barton fracture (left)",
+    summary: "橈骨の関節面の掌側の縁が斜めに割れ、手根骨がその骨片に付いたまま、掌側・近位へずれる。背側の関節面はもとの位置に残る。左の手首を親指の側から見た図。左が手のひら側。",
+    points: [
+      "手首を曲げて転んだときなど、手根骨が掌側の縁を押し割る力 (剪断力) で起こる",
+      "バートン骨折は橈骨遠位端骨折の 1.2〜4.2%。背側の縁が割れるものと、掌側の縁が割れるものがある。掌側のものを逆バートン骨折と呼ぶ人もいる",
+      "関節の中の骨折で、手首の亜脱臼を伴う。AO 分類では B3",
+      "不安定で、整復してギプスで固定しても、掌側へずれ直しやすい。残ったずれは関節症や動きの制限につながるので、多くは手術する",
+      "正中神経の症状がないかを確かめる",
+    ],
+    groups: GROUPS,
+    focus: BARTON_FOCUS,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: barton,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置 (関節面の掌側の約半分から、近位の掌側の皮質へ抜ける) と、ずれの量 (掌側へ 5 mm、近位へ 6 mm、傾き 8°)", "骨片は 1 つとして描いた。実際は尺側の角 (月状骨窩) が別に割れることがある"],
+    en: { name: "Volar Barton fracture (left)", summary: "The volar rim of the joint surface of the radius is sheared off obliquely, and the carpus shifts toward the palm and proximally, still attached to that fragment. The dorsal joint surface stays in place. The left wrist is seen from the thumb side, with the palm on the left.", points: [
+        "Caused by a shearing force as the carpus pushes off the volar rim, for example in a fall onto a flexed wrist",
+        "Barton fractures make up 1.2–4.2% of distal radius fractures and involve either the dorsal or the volar rim. Some call the volar type a reverse Barton fracture",
+        "It is a fracture into the joint with subluxation of the wrist, AO type B3",
+        "It is unstable and tends to slip again toward the palm in a cast. Remaining displacement leads to arthritis and stiffness, so most are operated on",
+        "Median nerve symptoms are checked",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The fracture line (from about half-way across the joint surface to the volar cortex more proximally) and the displacement (5 mm volar, 6 mm proximal, 8° tilt)", "A single fragment is drawn. In practice the ulnar corner (lunate facet) may break separately"] },
+  },
+  {
+    id: "volar-barton-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "掌側バートン骨折のプレート固定 (左)",
+    name_en: "Plating of a volar Barton fracture (left)",
+    summary: "ずれた骨片と手根骨を引いて戻し、掌側に当てたプレートを骨幹に締めつけて、骨片が掌側・近位へ滑らないように壁のように押さえる (バットレス)。左の手首を親指の側から見た図。",
+    points: [
+      "骨片が滑る向きに壁を作るのがねらい。骨幹にプレートを締めていくだけでも、骨片はもとの位置へ押し戻される",
+      "押さえるだけでは骨片が背側へ回って残り、関節面に V 字の段ができることがある。遠位のスクリューも入れて向きを直す",
+      "月状骨窩の小さな骨片を押さえきれないと、手術のあとに手根骨が掌側へずれ直す。プレートの届かない小さい骨片には、フックや鋼線などを使う",
+      "プレートを遠位に置きすぎると屈筋腱がこすれるので、骨片を押さえられる範囲で近位に置く",
+      "しっかり固定できれば、早くから手首を動かせる",
+    ],
+    groups: GROUPS,
+    focus: BARTON_FOCUS,
+    view: "left",
+    measures: [],
+    before: barton,
+    after: { fractures: volarBartonFracture("L"), soft: none, ghost: ["radius_L"], implants: VOLAR_PLATING },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [], fractures: volarBartonFracture("L", { volar: 1.5, proximal: 1 }) },
+      { ...after, implants: VOLAR_PLATING!.slice(0, 1) },
+    ],
+    stepLabels: ["手を引いて、骨片と手根骨をもとの高さへ戻す", "プレートを骨幹に締めつけ、骨片を掌側から押さえる", "関節面のすぐ下にスクリューを入れて支える"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: { name: "Plating of a volar Barton fracture (left)", summary: "The displaced fragment and carpus are pulled back, and a volar plate tightened onto the shaft acts as a wall that stops the fragment from sliding toward the palm and proximally (buttress). The left wrist is seen from the thumb side.", points: [
+        "The aim is a wall in the direction the fragment slides. Tightening the plate onto the shaft itself pushes the fragment back",
+        "With a buttress alone the fragment may stay rotated dorsally and leave a V-shaped step in the joint. Distal screws correct this",
+        "If a small lunate facet fragment is not held, the carpus slips volarly again after surgery. Hooks or wires are used for pieces the plate cannot reach",
+        "A plate placed too far distally rubs on the flexor tendons, so it is kept as proximal as holding the fragment allows",
+        "With stable fixation the wrist can move early",
+      ], steps: ["Pull the hand to bring the fragment and carpus back to height", "Tighten the plate onto the shaft so that it presses the fragment from the volar side", "Insert screws just beneath the joint surface to support it"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"] },
   },
   {
     id: "madelung-deformity",
