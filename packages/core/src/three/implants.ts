@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { ANKLE_TURN, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
+import { ANKLE_TURN, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -675,6 +675,7 @@ export class Implants {
       case "volarPegs":
       case "tibialPlate":
       case "medialTibialTray":
+      case "distalFemoralReplacement":
       case "tibialKeel":
       case "tibialNail":
       case "tibialLock":
@@ -774,6 +775,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "medialTibialTray":
         return this.addMedialTibialTray(ctx, spec.side, spec.part);
+      case "distalFemoralReplacement":
+        return this.addDistalFemoralReplacement(ctx, spec.side);
       case "tibialKeel":
         return this.addTibialKeel(ctx, spec.side);
       case "paoScrew":
@@ -1415,6 +1418,25 @@ export class Implants {
   }
 
   /** 脛骨コンポーネントのキール。受け皿と同じ骨片の座標系に置く */
+  /** 大腿骨遠位置換の胴とステム。関節の部品 (骨を切った形) の内側から骨幹の切り口まで。寸法は推定 */
+  private addDistalFemoralReplacement(ctx: SceneContext, side: Side): void {
+    const bone = `femur_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => fromLocal(f, kneePoint([l, u, a]));
+    const g = new THREE.Group();
+    g.name = `distal-femoral-replacement-${side}`;
+    g.userData.axis = v3(f.up);
+    const [lo, hi] = [15, 54];
+    g.add(new THREE.Mesh(roundedHex([at(-25, lo, -13), at(25, lo, -13), at(13, hi, 3), at(-13, hi, 3), at(-25, lo, 10), at(25, lo, 10), at(13, hi, 21), at(-13, hi, 21)] as Vec3[], 3, 0.5), this.materials.ti));
+    const [top, cut] = [v3(at(0, hi - 10, 10)), v3(fromLocal(f, [0, DFR_LEVEL, -6.5]))];
+    g.add(cylinderBetween(top, cut, 13, this.materials.ti));
+    g.add(cylinderBetween(v3(fromLocal(f, [0, DFR_LEVEL - 4, -6.5])), cut, 14.5, this.materials.ti));
+    const tip = v3(fromLocal(f, [0, DFR_LEVEL + 115, -1]));
+    g.add(cylinderBetween(cut, tip, 5.5, this.materials.ti, 5));
+    this.attach(ctx, bone, fromLocal(f, [0, DFR_LEVEL + 20, 0]), g);
+  }
+
   private addTibialKeel(ctx: SceneContext, side: Side): void {
     const bone = `tibia_${side}`;
     const f = limbAxes(ctx.atlas, bone);
