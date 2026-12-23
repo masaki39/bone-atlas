@@ -1,5 +1,5 @@
 import { cervicalTeardrop } from "../fracture";
-import { changeLordosis, mergePoses, type Pose } from "../pose";
+import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
 
@@ -45,6 +45,19 @@ const PSEUDOTUMOR = 8;
 const SHRUNK = 3.7;
 const pseudotumor = (size: number, cord: number): SceneSpec => ({ soft: { masses: [{ bone: "C2", tissue: "pannus", site: "dens", size }], cordCompression: { C1: cord } } });
 const PSEUDO_FIXED: SceneSpec = { cuts: [{ bone: "C1", kind: "laminectomy" }], implants: [...bilateralScrews(["C1"], "lateralMass"), ...bilateralScrews(["C2"]), ...bilateralRods(3.5)] };
+
+/** 脊柱管の狭い頸椎と、そこに反らす力が加わったとき (中心性脊髄損傷)。squeeze: C4・C5 の脊髄の残りの前後径 */
+const narrow = (flavum: number, squeeze: [number, number]): SceneSpec => ({
+  pose: discHeight(["C4", "C5"], -0.3),
+  soft: {
+    degenerated: ["C4", "C5"],
+    hernias: [{ joint: "C4", location: "central", size: 4 }, { joint: "C5", location: "central", size: 4 }],
+    flavum: [{ joint: "C4", thickness: flavum }, { joint: "C5", thickness: flavum }],
+    cordCompression: { C4: 0.5 + squeeze[0] / 2, C5: squeeze[0], C6: squeeze[1] },
+  },
+});
+const STENOTIC = narrow(2, [0.8, 0.85]);
+const EXTENDED: SceneSpec = { ...narrow(3.6, [0.5, 0.55]), pose: mergePoses(STENOTIC.pose!, changeLordosis(20, "C2", "C7", "cranial")) };
 
 const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
@@ -530,6 +543,49 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The screw position and length (about 32 mm) are estimates chosen to stay inside the bone of this model; only one screw is drawn",
         "The fracture is a schematic horizontal plane, so the effect of fracture obliquity on the indication is not shown",
       ],
+    },
+  },
+  {
+    id: "central-cord-injury",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    name_ja: "中心性脊髄損傷 (骨折のない頸髄損傷)",
+    name_en: "Central cord syndrome (cord injury without fracture)",
+    summary: "もともと脊柱管の狭い人が転んで顔や額を打ち、首が強く反る。前の椎間板・骨棘と後ろのたわんだ黄色靱帯に脊髄が一瞬はさまれ、中心部が傷つく (赤)。首は元に戻るので、骨には何も写らない。正中で切って左から見た図。",
+    points: [
+      "不全の脊髄損傷でもっとも多い型。頸椎症のある高齢者が転んで起こすことが多い",
+      "脚より腕と手の麻痺が強い。排尿の障害や、いろいろな程度の感覚の障害を伴う",
+      "X 線や CT で骨折がなくても否定できない。腕のしびれや脱力があれば MRI で脊髄を見る",
+      "歩けるようになり、排尿も戻る人が多いが、手の不自由は残りやすい",
+      "圧迫が残るときの手術の時期は、まだ決着していない。24 時間以内の除圧で腕の回復がよいとする報告と、高齢者で差がなかったとする日本の報告がある",
+    ],
+    groups: ["cervical", "thoracic"],
+    focus: ["C3", "C4", "C5", "C6", "C7"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [...m("CL"), L.canal("C5")],
+    before: STENOTIC,
+    after: { ...STENOTIC, soft: { ...STENOTIC.soft, masses: [{ bone: "C5", tissue: "contusion", site: "intramedullary" }] } },
+    steps: () => [EXTENDED],
+    stepLabels: ["首が強く反り、脊髄が前後からはさまれる", "首は元に戻るが、脊髄の中心に傷が残る"],
+    beforeLabel: "けがの前 (狭い脊柱管)",
+    afterLabel: "けがのあと",
+    assumptions: ["もとの狭さと、反ったときの角度 (合わせて 20°)・黄色靱帯のたわみ・脊髄の細くなり方", "傷の場所 (C5) と大きさ。実際の範囲は人によって違う", "けがのあとの脊髄の腫れと、椎間板・前縦靱帯の傷は描いていない"],
+    en: {
+      name: "Central cord syndrome (cord injury without fracture)",
+      summary: "A person with a narrow canal falls onto the face or forehead and the neck is forced into extension. For a moment the cord is pinched between disc and spurs in front and buckled ligamentum flavum behind, and its centre is damaged (red). The neck springs back, so the bones look normal. Cut in the midline and seen from the left.",
+      points: [
+        "The most common incomplete cord injury, typically an older person with cervical spondylosis who falls",
+        "The arms and hands are weaker than the legs, with bladder trouble and variable loss of feeling",
+        "Radiographs or CT without a fracture do not rule it out. With numb or weak arms, look at the cord on MRI",
+        "Walking and bladder control often return, but clumsy hands tend to remain",
+        "When compression persists, the best timing of surgery is unsettled: one study found better arm recovery with decompression within 24 hours, while a Japanese study found no difference in older patients",
+      ],
+      beforeLabel: "Before the injury (narrow canal)",
+      afterLabel: "After the injury",
+      steps: ["The neck is forced back and the cord is pinched from front and back", "The neck springs back, but the centre of the cord stays damaged"],
+      assumptions: ["The initial narrowing, and the extension (20° in total), ligament buckling and thinning of the cord", "The site (C5) and size of the damage; the real extent varies", "Cord swelling and damage to the disc and anterior longitudinal ligament are not drawn"],
     },
   },
   {

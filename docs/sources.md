@@ -694,6 +694,10 @@
 | 偽腫瘍とする厚さ | 4 mm 以上 | 一致 (全文) | [PMC12518895](https://pmc.ncbi.nlm.nih.gov/articles/PMC12518895) |
 | 固定のあとの偽腫瘍の厚さ | 3 か月 77%、6 か月 68%、12 か月 46% | 一致 (全文) | [PMC8021830](https://pmc.ncbi.nlm.nih.gov/articles/PMC8021830) |
 | 嚢胞のある偽腫瘍 | 縮むのが遅く、3 か月で変わらなくても 1 年で縮む | 一致 (全文) | [PMC12518895](https://pmc.ncbi.nlm.nih.gov/articles/PMC12518895) |
+| 中心性脊髄損傷の頻度と症状 | 不全損傷でもっとも多い。脚より腕と手が強く麻痺し、排尿の障害を伴う | 一致 (全文) | [PMC13636362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13636362) |
+| 中心性脊髄損傷の起こり方 | 過伸展で、前の骨棘と後ろのたわんだ黄色靱帯にはさまれる | 一致 (全文) | [PMC4431046](https://pmc.ncbi.nlm.nih.gov/articles/PMC4431046) |
+| 24 時間以内の除圧 | 腕の運動の回復がよい (186 人の比較) | 検索の要約で確認 | [PMC9520438](https://pmc.ncbi.nlm.nih.gov/articles/PMC9520438) |
+| 高齢者の早い手術 | 神経の回復に差がなかった (日本の多施設研究) | 一致 (全文) | [PMC11571412](https://pmc.ncbi.nlm.nih.gov/articles/PMC11571412) |
 
 ## 作者が確認した推定値
 
