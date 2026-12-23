@@ -311,6 +311,47 @@ interface BellyPoint {
   h: number;
 }
 
+/** 横の向きが点ごとに変わる膜状の筋・腱の 1 点 */
+type SheetPoint = BellyPoint & { across: THREE.Vector3 };
+
+/** 扇形の筋や平たい腱。断面は横に長い楕円で、横の向きは進む向きに直交しなくてよい */
+function sheetTube(q: SheetPoint[], grow = 1, radial = 32, per = 10): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
+  const n = (q.length - 1) * per;
+  const pos: number[] = [];
+  const idx: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const m = Math.min(q.length - 2, Math.floor(i / per));
+    const f = i / per - m;
+    const p = curve.getPoint(i / n);
+    const across = q[m].across.clone().lerp(q[m + 1].across, f).normalize();
+    const normal = curve.getTangent(i / n).cross(across).normalize();
+    const w = (q[m].w + (q[m + 1].w - q[m].w) * f) * grow;
+    const h = (q[m].h + (q[m + 1].h - q[m].h) * f) * grow;
+    for (let j = 0; j < radial; j++) {
+      const a = (j / radial) * Math.PI * 2;
+      const v = p.clone().addScaledVector(across, Math.cos(a) * w).addScaledVector(normal, Math.sin(a) * h);
+      pos.push(v.x, v.y, v.z);
+      const [b, c] = [i * radial + j, i * radial + ((j + 1) % radial)];
+      if (i < n) idx.push(b, c, b + radial, c, c + radial, b + radial);
+    }
+  }
+  for (const [ring, flip] of [[0, true], [n, false]] as const) {
+    const center = pos.length / 3;
+    const p = curve.getPoint(ring / n);
+    pos.push(p.x, p.y, p.z);
+    for (let j = 0; j < radial; j++) {
+      const [b, c] = [ring * radial + j, ring * radial + ((j + 1) % radial)];
+      idx.push(center, flip ? c : b, flip ? b : c);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
 /** 太さの変わる筋・腱の管。曲線に沿って等間隔に取り直し、両端を丸める (end: 端が細くなり始める長さ、div: 点の間の刻み) */
 function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number], grow = 1, div = 40): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
@@ -577,6 +618,10 @@ export class Implants {
       case "subscapularisAnchors":
       case "subscapularisSutures":
       case "infraspinatus":
+      case "lowerTrapezius":
+      case "trapeziusGraft":
+      case "trapeziusGraftSutures":
+      case "trapeziusWeave":
       case "capsuleGraft":
       case "capsuleAnchors":
       case "capsuleSutures":
@@ -927,6 +972,14 @@ export class Implants {
         return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
       case "infraspinatus":
         return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
+      case "lowerTrapezius":
+        return this.addLowerTrapezius(ctx, spec.side, spec.moved ? "moved" : spec.released ? "released" : "native");
+      case "trapeziusGraft":
+        return this.addTrapeziusGraft(ctx, spec.side);
+      case "trapeziusGraftSutures":
+        return this.addCuffSutures(ctx, spec.side, ["trapezius_graft8", "trapezius_graft9"], "trapezius-graft-sutures");
+      case "trapeziusWeave":
+        return this.addTrapeziusWeave(ctx, spec.side);
       case "capsuleGraft":
         return this.addCapsuleGraft(ctx, spec.side);
       case "capsuleAnchors":
@@ -2350,6 +2403,54 @@ export class Implants {
     part(path.slice(0, 6), this.materials.muscle, [12, 14]);
     part(path.slice(3), this.materials.tendon, [14, torn ? 5 : 3], 0.97);
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
+  }
+
+  private sheetPath(ctx: SceneContext, key: string, side: Side): SheetPoint[] {
+    return this.bellyPath(ctx, key, 9, side).map((q, i) => {
+      const m = ctx.atlas.landmark(`${key}${i + 1}_${side}`).meta as { ax: number; ay: number; az: number };
+      return { ...q, across: new THREE.Vector3(m.ax, m.ay, m.az) };
+    });
+  }
+
+  /** 下部僧帽筋。棘突起から起こる筋腹と、肩甲棘に付く三角形の腱。released: 腱を外して、まだ引き寄せていない状態 */
+  private addLowerTrapezius(ctx: SceneContext, side: Side, state: "native" | "released" | "moved"): void {
+    let q = this.sheetPath(ctx, state === "native" ? "lower_trapezius" : "trapezius_moved", side);
+    if (!q.length) return;
+    if (state === "released") q = q.slice(0, 8);
+    const g = new THREE.Group();
+    g.name = `lower-trapezius-${side}`;
+    g.add(new THREE.Mesh(sheetTube(q.slice(0, 7)), this.materials.muscle));
+    g.add(new THREE.Mesh(sheetTube(q.slice(6), 1.01), this.materials.tendon));
+    this.attach(ctx, `scapula_${side}`, q[q.length - 1].p.toArray(), g);
+  }
+
+  /** 下部僧帽筋の腱と大結節をつなぐアキレス腱の移植腱 */
+  private addTrapeziusGraft(ctx: SceneContext, side: Side): void {
+    const q = this.sheetPath(ctx, "trapezius_graft", side);
+    if (!q.length) return;
+    const mesh = new THREE.Mesh(sheetTube(q), this.materials.graft);
+    mesh.name = `trapezius-graft-${side}`;
+    this.attach(ctx, `scapula_${side}`, q[0].p.toArray(), mesh);
+  }
+
+  /** 筋の腱と移植腱を縫い合わせる糸 (本数と位置は推定) */
+  private addTrapeziusWeave(ctx: SceneContext, side: Side): void {
+    const q = this.sheetPath(ctx, "trapezius_moved", side);
+    const graft = this.sheetPath(ctx, "trapezius_graft", side);
+    if (!q.length || !graft.length) return;
+    const g = new THREE.Group();
+    g.name = `trapezius-weave-${side}`;
+    for (const i of [1, 2]) {
+      const c = graft[i];
+      const t = THREE.MathUtils.clamp((c.p.x - q[7].p.x) / (q[8].p.x - q[7].p.x), 0, 1);
+      const back = Math.min(THREE.MathUtils.lerp(q[7].p.z - q[7].h, q[8].p.z - q[8].h, t), c.p.z - c.h) - 0.8;
+      const along = graft[i + 1].p.clone().sub(graft[i - 1].p).normalize();
+      for (const d of [-1, 1]) {
+        const pts = [-0.8, 0, 0.8].map((t) => c.p.clone().addScaledVector(c.across, t * c.w).addScaledVector(along, t * d * 4).setZ(back));
+        g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.7), 8, 6), this.materials.polyethylene));
+      }
+    }
+    this.attach(ctx, `scapula_${side}`, graft[1].p.toArray(), g);
   }
 
   /** 上方関節包再建術の移植した膜 */
