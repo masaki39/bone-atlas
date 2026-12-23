@@ -584,6 +584,7 @@ export class Implants {
       case "terminalExtensor":
       case "supracondylarPin":
       case "lateralCondylePin":
+      case "bennettWire":
       case "phalanxWire":
       case "malletBlockWire":
       case "malletJointWire":
@@ -954,6 +955,8 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `radius_physis_pin${spec.index}`, "radius", 7, 0.8);
       case "lateralCondylePin":
         return this.addElbowPin(ctx, spec.side, `lateral_condyle_pin${spec.index}`);
+      case "bennettWire":
+        return this.addFingerWire(ctx, spec.side, `bennett_wire${spec.index}`, 0.5);
       case "phalanxWire":
         return this.addFingerWire(ctx, spec.side, `phalanx_wire${spec.index}`, 0.5);
       case "malletBlockWire":
@@ -1779,7 +1782,7 @@ export class Implants {
     g.name = `${key.replace("_", "-")}-wire-${side}`;
     g.userData.axis = a.clone().sub(b).normalize();
     g.add(cylinderBetween(a, b, radius, this.materials.ti));
-    this.attach(ctx, `finger2_${side}`, b.toArray(), g);
+    this.attach(ctx, ctx.atlas.landmark(`${key}_tip_${side}`).bone, b.toArray(), g);
   }
 
   /** 傷んだ関節面。目印の点のまわりの骨の面を細かく割り、すこし浮かせて赤く塗る (範囲は推定) */

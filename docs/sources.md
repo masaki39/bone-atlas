@@ -408,6 +408,11 @@
 | 非定型大腿骨骨折の頻度 | ビスホスホネート使用者 10 万人年あたり 3.2〜50 件、3 年超で増える | 一致 (全文) | [PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857)、[PMC12879135](https://pmc.ncbi.nlm.nih.gov/articles/PMC12879135) |
 | 非定型大腿骨骨折の癒合と再手術 | 834 骨折で癒合 85%、再手術 12.6% | 一致 (全文。Koh らの総説を引用) | [PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857) |
 | 非定型大腿骨骨折の治療 | 完全骨折は cephalomedullary nail、内反と外側・前方のすき間を避ける。不完全骨折は痛みがあれば予防的固定 | 一致 (全文) | [PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857)、[PMC12504398](https://pmc.ncbi.nlm.nih.gov/articles/PMC12504398) |
+| ベネット骨折の機序と骨片 | 軽く曲げた母指への軸圧。掌尺側の骨片は beak ligament で残り、長母指外転筋と母指内転筋が中手骨を引く | 一致 (全文) | [PMC10039289](https://pmc.ncbi.nlm.nih.gov/articles/PMC10039289)、[PMC10624576](https://pmc.ncbi.nlm.nih.gov/articles/PMC10624576) |
+| ベネット骨折の段差と成績 | 1 mm 以内のほうが長期成績が良い (相関なしとする報告もある) | 一致 (全文) | [PMC10039289](https://pmc.ncbi.nlm.nih.gov/articles/PMC10039289)、[PMC8041494](https://pmc.ncbi.nlm.nih.gov/articles/PMC8041494) |
+| ベネット骨折で切開固定を選ぶ目安 | 骨片が関節面の 20〜25% より大きい | 一致 (全文) | [PMC10764075](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764075)、[PMC9244948](https://pmc.ncbi.nlm.nih.gov/articles/PMC9244948) |
+| ベネット骨折の鋼線と切開固定の比較 | 切開固定は握力・つまむ力が良いが、合併症が多い | 一致 (全文・抄録) | [PMC10624576](https://pmc.ncbi.nlm.nih.gov/articles/PMC10624576) |
+| ベネット骨折の癒合 | 4〜6 週 | 一致 (全文) | [PMC9733783](https://pmc.ncbi.nlm.nih.gov/articles/PMC9733783) |
 
 ## 作者が確認した推定値
 
