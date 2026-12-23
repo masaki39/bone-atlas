@@ -934,6 +934,38 @@ export function talarDomeLesion(side: Side, m: { stage: "loose" | "displaced" | 
   ];
 }
 
+// ------------------------------------------------------------ 上腕骨小頭
+
+/** 小頭の中心と、病巣の軸 (前から 30° 下を向く)。関節面は中心から 6 mm ほど。上腕骨の座標系。左右の平均 */
+const CAPITELLUM: Local = [35.5, -277.5, 5.8];
+const OCD_AXIS: Local = [0, -0.5, 0.866];
+/** 病巣の半径と、底の中心からの高さ (推定。直径 9 mm、深さ 2.5 mm ほど)、移植する柱の底 (深さ 8 mm ほど) */
+const OCD = { radius: 4.5, bottom: 3.4, plug: -2 };
+/** 病巣の軸に沿った円柱 (12 角形で近似) の内側で、底より上 */
+const ocdCylinder = (radius: number, bottom: number): CutPlane[] => {
+  const at = (n: Local) => n[0] * CAPITELLUM[0] + n[1] * CAPITELLUM[1] + n[2] * CAPITELLUM[2];
+  const side: Local = [0, 0.866, 0.5];
+  return [
+    ...Array.from({ length: 12 }, (_, i): CutPlane => {
+      const [c, s] = [Math.cos((i * Math.PI) / 6), Math.sin((i * Math.PI) / 6)];
+      const n: Local = [-c, -s * side[1], -s * side[2]];
+      return { n, k: at(n) - radius };
+    }),
+    { n: OCD_AXIS, k: at(OCD_AXIS) + bottom },
+  ];
+};
+
+/**
+ * 上腕骨小頭の離断性骨軟骨炎。loose: 離れかけて溝ができたかけら、displaced: 外れて関節の前へ動いた遊離体、bed: 円柱形にくり抜いた孔、graft: 骨軟骨柱をはめた状態。
+ * 場所・大きさ・動きは推定
+ */
+export function capitellarOcd(side: Side, stage: "loose" | "displaced" | "bed" | "graft"): FractureSpec {
+  const flake: FragmentSpec = { planes: ocdCylinder(OCD.radius - 0.6, OCD.bottom + 0.8), material: "necrotic", ...(stage === "displaced" && { pivot: [CAPITELLUM[0], CAPITELLUM[1] - 2.5, CAPITELLUM[2] + 4.5], rotate: [35, 0, 15], shift: [2, 12, 8] }) };
+  const rim: FragmentSpec = { planes: ocdCylinder(OCD.radius, OCD.bottom), removed: true };
+  const plug: FragmentSpec = { planes: ocdCylinder(OCD.radius, OCD.plug), ...(stage === "bed" ? { removed: true } : { material: "graft" }) };
+  return { bone: `humerus_${side}`, fragments: [...(stage === "bed" || stage === "graft" ? [plug] : [flake, rim]), { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 扁平足
 
 /** 踵骨の内側移動骨切りの面 (後距踵関節のうしろから、前下方へ斜め。位置と傾きは推定)。pipeline/flatfoot.py の CUT と同じ */
