@@ -247,6 +247,29 @@ function meniscusPoint(r: RimPoint, f: number, level: number, displaced = false)
   return r.p.clone().addScaledVector(r.inward, r.w * f).add(new THREE.Vector3(displaced ? r.s * r.lateral : 0, 0.2 + base + thick * level, 0));
 }
 
+/** 円板状半月で残す縁の幅 (mm) と、残す範囲 (外側の中央から前後へ、外縁の点 24 個で数えた数。約 140°) */
+const DISCOID_RIM = 8;
+const DISCOID_ARC = 9.4;
+
+/** 断面の輪 (下の面を外から内へ、上の面を内から外へ) を並べて、両端にふたをした形 */
+function solidBand(rings: THREE.Vector3[][]): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const tri = (...q: THREE.Vector3[]) => q.forEach((p) => pos.push(p.x, p.y, p.z));
+  const m = rings[0].length;
+  for (let k = 0; k + 1 < rings.length; k++) for (let j = 0; j < m; j++) {
+    const [a, b, c, d] = [rings[k][j], rings[k][(j + 1) % m], rings[k + 1][j], rings[k + 1][(j + 1) % m]];
+    tri(a, b, c);
+    tri(b, d, c);
+  }
+  for (const s of [rings[0], rings[rings.length - 1]]) for (let j = 0; j + 1 < m / 2; j++) {
+    tri(s[j], s[j + 1], s[m - 1 - j]);
+    tri(s[j + 1], s[m - 2 - j], s[m - 1 - j]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  return toCreasedNormals(g, Math.PI / 6);
+}
+
 /** 半月板の一部 (幅の f0〜f1、弧の t0〜t1) の形 */
 function meniscusWedge(rim: RimPoint[], f0: number, f1: number, t0 = 0, t1 = rim.length - 1, displaced = false): THREE.BufferGeometry {
   const across = 6;
@@ -680,6 +703,7 @@ export class Implants {
       case "anatomicHead":
       case "rootTunnel":
       case "rootSuture":
+      case "discoidSutures":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -844,6 +868,8 @@ export class Implants {
       case "rootTunnel":
       case "rootSuture":
         return this.addRootRepair(ctx, spec.side, spec.kind === "rootSuture");
+      case "discoidSutures":
+        return this.addDiscoidSutures(ctx, spec.side);
       case "calcificNeedle":
         return this.addCalcificNeedle(ctx, spec.side);
       case "anatomicHead":
@@ -1090,7 +1116,7 @@ export class Implants {
       case "mpflGraft":
         return this.addMpflGraft(ctx, spec.side);
       case "menisci":
-        return this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null);
+        return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null);
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
@@ -2960,6 +2986,89 @@ export class Implants {
       g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1), this.materials.meniscus));
     }
     this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
+  }
+
+  /**
+   * 外側円板状半月の中の点を返す関数。t: 外縁の点の番号 (小数可、閉じている)、f: 外縁 0〜中心 1、level: 下の面 0〜上の面 1。
+   * 厚みは外縁 5 mm・中心 3.5 mm。trimmed は内側へ薄くなるくさび形で、幅は DISCOID_RIM (厚みは推定)
+   */
+  private discoidPoint(ctx: SceneContext, side: Side): ((t: number, f: number, level: number, trimmed?: boolean) => THREE.Vector3) | null {
+    const rim: { p: THREE.Vector3; b: number[] }[] = [];
+    let center = new THREE.Vector3();
+    for (let i = 1; ctx.atlas.landmarks.has(`discoid_meniscus${i}_${side}`); i++) {
+      const id = `discoid_meniscus${i}_${side}`;
+      const { cx, cz, b1, b2, b3, b4, b5, b6 } = ctx.atlas.landmark(id).meta!;
+      const p = v3(ctx.local(id));
+      if (i === 1) center = p.clone().add(new THREE.Vector3(cx, b6, cz));
+      rim.push({ p, b: [0, b1, b2, b3, b4, b5, b6] });
+    }
+    if (!rim.length) return null;
+    const n = rim.length;
+    const curve = new THREE.CatmullRomCurve3(rim.map((r) => r.p), true, "catmullrom");
+    return (t, f, level, trimmed = false) => {
+      const u = ((t % n) + n) % n;
+      const p = curve.getPoint(u / n);
+      const [i, k] = [Math.floor(u), u % 1];
+      const at = (r: { b: number[] }) => {
+        const j = Math.min(5, Math.floor(f * 6));
+        return r.b[j] + (r.b[j + 1] - r.b[j]) * (f * 6 - j);
+      };
+      const base = at(rim[i]) * (1 - k) + at(rim[(i + 1) % n]) * k;
+      const span = Math.hypot(center.x - p.x, center.z - p.z);
+      const thick = trimmed ? 0.6 + 4.4 * Math.max(0, 1 - (f * span) / DISCOID_RIM) : 5 - 1.5 * f;
+      return new THREE.Vector3(p.x + (center.x - p.x) * f, p.y + base + 0.4 + thick * level, p.z + (center.z - p.z) * f);
+    };
+  }
+
+  /** 外側円板状半月 (内側半月板は正常)。whole: 脛骨の外側をおおう円板、marked: 切り取る中央を赤くしたもの、trimmed: 縁を 8 mm 残したあと */
+  private addDiscoid(ctx: SceneContext, side: Side, state: "whole" | "marked" | "trimmed"): void {
+    const medial = this.meniscusRim(ctx, "medial", side);
+    const point = this.discoidPoint(ctx, side);
+    if (!medial.length || !point) return;
+    const g = new THREE.Group();
+    g.name = `discoid-${side}`;
+    g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1), this.materials.meniscus));
+    const center = point(0, 1, 0);
+    const inner = (t: number) => {
+      const p = point(t, 0, 0);
+      return DISCOID_RIM / Math.hypot(center.x - p.x, center.z - p.z);
+    };
+    const patch = (t0: number, t1: number, f0: (t: number) => number, f1: (t: number) => number, material: THREE.Material, trimmed = false) => {
+      const [across, n] = [8, Math.round((t1 - t0) * 4)];
+      const rings = Array.from({ length: n + 1 }, (_, k) => {
+        const t = t0 + ((t1 - t0) * k) / n;
+        const f = (i: number) => f0(t) + ((f1(t) - f0(t)) * i) / across;
+        return [...Array.from({ length: across + 1 }, (_, i) => point(t, f(i), 0, trimmed)), ...Array.from({ length: across + 1 }, (_, i) => point(t, f(across - i), 1, trimmed))];
+      });
+      g.add(new THREE.Mesh(solidBand(rings), material));
+    };
+    const [zero, one] = [() => 0, () => 1];
+    if (state === "whole") patch(0, 24, zero, one, this.materials.meniscus);
+    else {
+      patch(-DISCOID_ARC, DISCOID_ARC, zero, inner, this.materials.meniscus, state === "trimmed");
+      if (state === "marked") {
+        patch(-DISCOID_ARC, DISCOID_ARC, inner, one, this.materials.tornMeniscus);
+        patch(DISCOID_ARC, 24 - DISCOID_ARC, zero, one, this.materials.tornMeniscus);
+      }
+    }
+    this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
+  }
+
+  /** 円板状半月の前の縁を関節包に縫い留める 3 本の糸 (本数と位置は推定) */
+  private addDiscoidSutures(ctx: SceneContext, side: Side): void {
+    const point = this.discoidPoint(ctx, side);
+    if (!point) return;
+    const g = new THREE.Group();
+    g.name = `discoid-sutures-${side}`;
+    g.userData.axis = new THREE.Vector3(0, 1, 0);
+    for (const t of [2.6, 4.4, 6.2]) {
+      const [low, high] = [point(t, 0, 0.45, true), point(t, 0, 1, true)];
+      const out = low.clone().sub(point(t, 0.5, 0.45, true)).setY(0).normalize();
+      const up = new THREE.Vector3(0, 0.5, 0);
+      const pts = [low.clone().addScaledVector(out, 1.2), high.clone().addScaledVector(out, 0.5).add(up), point(t, 0.18, 1, true).add(up), point(t, 0.32, 1, true).add(up), point(t, 0.36, 0.3, true)];
+      g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.4), 8, 8), this.materials.polyethylene));
+    }
+    this.attach(ctx, `tibia_${side}`, point(0, 0, 0).toArray(), g);
   }
 
   /** 後根が切れて内側へはみ出した外縁 (最大 4 mm)。留めたあとも 1.5 mm 残る (どちらも推定) */

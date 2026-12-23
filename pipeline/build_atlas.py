@@ -84,6 +84,7 @@ import subtrochanteric  # noqa: E402
 import thumb  # noqa: E402
 import bennett  # noqa: E402
 import thumb_cmc  # noqa: E402
+import discoid  # noqa: E402
 import meniscus_root  # noqa: E402
 import ulnar_impaction  # noqa: E402
 import trapezius  # noqa: E402
@@ -332,6 +333,7 @@ def main() -> None:
         popliteal.add_popliteal(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], np.asarray(lm.get(f"knee_center_{s}")), s)
         meniscus.add_menisci(lm, meshes[f"tibia_{s}"], s)
         meniscus_root.add_meniscus_root(lm, meshes[f"tibia_{s}"], s)
+        discoid.add_discoid(lm, meshes[f"tibia_{s}"], s)
         femur.add_distal_plate(lm, meshes[f"femur_{s}"], s)
         foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
         pilon.add_pilon(lm, meshes[f"tibia_{s}"], meshes[f"calcaneus_{s}"], s)

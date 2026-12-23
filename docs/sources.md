@@ -439,6 +439,10 @@
 | 手術をしない場合の人工膝関節への移行 | 平均 30 か月で 31% | 一致 (会議抄録の全文。別の論文は 5 年で約 31% と引用) | [PMC12475810](https://pmc.ncbi.nlm.nih.gov/articles/PMC12475810)、[PMC10854085](https://pmc.ncbi.nlm.nih.gov/articles/PMC10854085) |
 | 引き抜き縫合の適応 | K–L 0〜2、内反 5° 以下 | 一致 (全文) | [PMC12949494](https://pmc.ncbi.nlm.nih.gov/articles/PMC12949494)、[PMC12788781](https://pmc.ncbi.nlm.nih.gov/articles/PMC12788781) |
 | 引き抜き縫合の治り方 | 完全 62%、部分 34%、不成功 3%。76 例中 64 例 (84%) で関節症は進行 | 一致 (全文) | [PMC12576327](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576327) |
+| 外側円板状半月の頻度 | 0.4〜17%。日本 17%、韓国 12.5% という報告がある。両膝の割合は 2〜97% と報告に大きな幅があり、画面には数値を書いていない | 一致 (全文) | [PMC10929324](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929324)、[PMC10963204](https://pmc.ncbi.nlm.nih.gov/articles/PMC10963204)、[PMC11212537](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212537)、[PMC13770258](https://pmc.ncbi.nlm.nih.gov/articles/PMC13770258) |
+| 円板状半月で残す縁の幅 | 6〜8 mm | 一致 (全文。10 mm 以上残した報告もある) | [PMC11894862](https://pmc.ncbi.nlm.nih.gov/articles/PMC11894862)、[PMC11212537](https://pmc.ncbi.nlm.nih.gov/articles/PMC11212537)、[PMC10963204](https://pmc.ncbi.nlm.nih.gov/articles/PMC10963204) |
+| 円板状半月の縁のゆるみと再手術 | 56 膝のうち 44 膝でゆるみ (前 23、うしろ 17、後外側 4)。再手術 17.9% | 一致 (全文) | [PMC12276204](https://pmc.ncbi.nlm.nih.gov/articles/PMC12276204) |
+| 円板状半月の 15 年以上の成績 | 半数近くが再手術、3 分の 2 が満足 | 一致 (抄録) | [PMC9118476](https://pmc.ncbi.nlm.nih.gov/articles/PMC9118476) |
 
 ## 作者が確認した推定値
 
