@@ -43,6 +43,16 @@ const LESSER_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_L", "toe2_axis_L"];
 /** 第2中足骨の疲労骨折 (左) */
 const STRESS_RAY_FOCUS = ["metatarsal2_base_L", "metatarsal2_head_L", "metatarsal1_head_L", "toe2_axis_L"];
 const STRESS_RAY: SceneSpec = { soft: none };
+/** 外脛骨 (右)。土踏まずの側から見る */
+const OSSICLE_FOCUS = ["medial_malleolus_R", "tibialis_posterior8_R", "tibialis_posterior5_R", "calcaneonavicular_a_R"];
+const ossicle: SceneSpec = {
+  soft: none,
+  heading: -24,
+  implants: [{ kind: "accessoryNavicular", side: "R", inflamed: true }],
+  jointLigaments: [{ kind: "tibialisPosterior", side: "R", accessory: true }],
+};
+const plainTendon: SceneSpec = { soft: none, heading: -24, jointLigaments: [{ kind: "tibialisPosterior", side: "R" }] };
+
 /** 足の舟状骨の疲労骨折 (左)。足の甲から見る */
 const NAVICULAR_FOCUS = ["navicular_screw1_entry_L", "navicular_screw2_tip_L", "metatarsal2_base_L", "tibialis_posterior8_L"];
 const NAVICULAR_FRONT = ["navicular_screw1_entry_L", "navicular_screw2_tip_L", "tibialis_posterior6_L", "calcaneonavicular_a_L"];
@@ -805,6 +815,86 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cuts (5 mm above and 11 mm below the centre of the ankle) and the shape and size of the components. No specific product is shown", "Ligament balancing is not drawn"],
+    },
+  },
+  {
+    id: "accessory-navicular",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "有痛性外脛骨 (右、II 型)",
+    name_en: "Symptomatic accessory navicular (right, type II)",
+    summary: "舟状骨の内側に、薄い軟骨でつながった余分な骨 (外脛骨) がある。後脛骨筋腱がこの骨に付いて引くので、つなぎ目の軟骨 (赤) が傷んで痛む。",
+    points: [
+      "生まれつきの骨の個人差で、4〜21% の人にある。多くは痛まない",
+      "I 型は腱の中の小さな骨、II 型は 1〜2 mm の軟骨で舟状骨とつながる骨、III 型は舟状骨とつながって出っ張ったもの。痛むのは II 型が多い",
+      "スポーツをする 10 代に多い。運動や捻挫がきっかけになり、出っ張りが靴に当たっても痛む",
+      "まず運動を減らし、足底板や靴の調整、固定で痛みが引くのを待つ",
+      "扁平足を伴うことがある",
+    ],
+    groups: GROUPS,
+    hidden: TALUS_HIDDEN,
+    focus: OSSICLE_FOCUS,
+    view: "left",
+    measures: [],
+    before: plainTendon,
+    after: ossicle,
+    beforeLabel: "外脛骨のない足",
+    afterLabel: "外脛骨 (II 型)",
+    assumptions: ["外脛骨の大きさ (約 12 × 10 × 8 mm)・形・位置と、軟骨の厚さ (見分けやすいようにすこし厚くしている)", "腱はすべて外脛骨に付く形で描いた。実際には、舟状骨や足の裏のほかの骨へも広がって付く"],
+    en: {
+      name: "Symptomatic accessory navicular (right, type II)",
+      summary: "An extra bone (accessory navicular) is joined to the medial side of the navicular by thin cartilage. The posterior tibial tendon inserts on it and pulls, so the cartilage junction (red) is injured and painful.",
+      points: [
+        "It is a normal variant present in 4–21% of people, and is usually painless",
+        "Type I is a small bone within the tendon, type II is joined to the navicular by 1–2 mm of cartilage, and type III is fused to it as a prominence. Type II is the one that usually hurts",
+        "Common in teenagers who play sport. It may start after exercise or a sprain, and the prominence can also rub against the shoe",
+        "Treatment starts with less activity, insoles, shoe changes and immobilisation until the pain settles",
+        "It may be accompanied by a flat foot",
+      ],
+      beforeLabel: "Foot without the extra bone",
+      afterLabel: "Accessory navicular (type II)",
+      assumptions: ["The size (about 12 × 10 × 8 mm), shape and position of the extra bone, and the thickness of the cartilage, drawn slightly thick to make it easy to see", "The whole tendon is drawn inserting on the extra bone. In reality it also spreads to the navicular and other bones of the sole"],
+    },
+  },
+  {
+    id: "kidner-procedure",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "外脛骨の切除と後脛骨筋腱の縫い付け (右、Kidner 変法)",
+    name_en: "Excision of the accessory navicular with tendon reattachment (right, modified Kidner)",
+    summary: "外脛骨を腱から外して取り除き、後脛骨筋腱を舟状骨にアンカーで縫い付ける。",
+    points: [
+      "数か月の保存治療で痛みが続くときに行う",
+      "26 研究・614 足のまとめで、足の点数 (AOFAS) は 50 点から 89 点になった。合併症は 9%、再手術は 2.7%",
+      "外脛骨を取るだけの方法や、舟状骨と癒合させる方法と、成績にはっきりした差はなかった",
+      "舟状骨に残った出っ張りも、平らに削る",
+      "扁平足が強いときは、骨切りなどを加えることがある。この手術だけで土踏まずが高くなるとは限らない",
+    ],
+    groups: GROUPS,
+    hidden: TALUS_HIDDEN,
+    focus: OSSICLE_FOCUS,
+    view: "left",
+    measures: [],
+    before: ossicle,
+    after: { ...plainTendon, ghost: ["navicular_R"], implants: [{ kind: "accessoryNavicularAnchor", side: "R" }] },
+    beforeLabel: "手術前",
+    afterLabel: "縫い付け後",
+    assumptions: ["外脛骨の大きさ・形・位置", "アンカーの本数・太さ (3 mm)・向きと、糸のかけ方。舟状骨の出っ張りを削る量は描いていない"],
+    en: {
+      name: "Excision of the accessory navicular with tendon reattachment (right, modified Kidner)",
+      summary: "The extra bone is freed from the tendon and removed, and the posterior tibial tendon is attached to the navicular with an anchor.",
+      points: [
+        "Done when pain persists after several months of non-operative treatment",
+        "In a review of 26 studies and 614 feet, the AOFAS score rose from 50 to 89. Complications occurred in 9% and 2.7% needed further surgery",
+        "Results did not clearly differ from simple excision or fusion to the navicular",
+        "Any remaining prominence of the navicular is trimmed flat",
+        "Osteotomy or other procedures may be added for a marked flat foot. This operation alone does not necessarily raise the arch",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Reattached",
+      assumptions: ["The size, shape and position of the extra bone", "The number, diameter (3 mm) and direction of the anchor and the path of the sutures. The trimming of the navicular is not drawn"],
     },
   },
   {

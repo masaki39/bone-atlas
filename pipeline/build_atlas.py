@@ -362,6 +362,7 @@ def main() -> None:
         morton.add_morton(lm, meshes, s)
         tarsal_coalition.add_tarsal_coalition(lm, meshes, s)
         navicular.add_navicular(lm, meshes, s)
+        navicular.add_accessory_navicular(lm, meshes, s)
         subtalar.add_subtalar(lm, meshes, s)
         hallux_rigidus.add_hallux_rigidus(lm, meshes[f"metatarsal1_{s}"], meshes[f"toe1_{s}"], s)
         hammertoe.add_hammertoe(lm, meshes[f"toe2_{s}"], s)

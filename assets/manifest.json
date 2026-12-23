@@ -9744,6 +9744,50 @@
       }
     },
     {
+      "id": "accessory_navicular1_R",
+      "bone": "navicular_R",
+      "name_en": "Accessory navicular (type II), centre",
+      "name_ja": "外脛骨 (II 型) の中心",
+      "position": [
+        -54.42,
+        -832.71,
+        23.9
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.93,
+        "ny": 0.03,
+        "nz": -0.38,
+        "w": 2.4,
+        "h": 1.8,
+        "talus": 6.8
+      }
+    },
+    {
+      "id": "accessory_navicular_anchor_R",
+      "bone": "navicular_R",
+      "name_en": "Anchor for the posterior tibial tendon",
+      "name_ja": "後脛骨筋腱を縫い付けるアンカーの位置",
+      "position": [
+        -59.42,
+        -832.85,
+        25.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "accessory_navicular_anchor_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Anchor for the posterior tibial tendon, tip",
+      "name_ja": "後脛骨筋腱を縫い付けるアンカーの先",
+      "position": [
+        -69.61,
+        -833.16,
+        30.06
+      ],
+      "method": "auto"
+    },
+    {
       "id": "subtalar_wear_calcaneus_R",
       "bone": "calcaneus_R",
       "name_en": "Worn posterior facet of the calcaneus",
@@ -38577,6 +38621,50 @@
         "clearance": 3.3,
         "outside": 4.3
       }
+    },
+    {
+      "id": "accessory_navicular1_L",
+      "bone": "navicular_L",
+      "name_en": "Accessory navicular (type II), centre",
+      "name_ja": "外脛骨 (II 型) の中心",
+      "position": [
+        53.9,
+        -832.96,
+        23.56
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.91,
+        "ny": -0.1,
+        "nz": -0.41,
+        "w": 2.4,
+        "h": 1.8,
+        "talus": 6.8
+      }
+    },
+    {
+      "id": "accessory_navicular_anchor_L",
+      "bone": "navicular_L",
+      "name_en": "Anchor for the posterior tibial tendon",
+      "name_ja": "後脛骨筋腱を縫い付けるアンカーの位置",
+      "position": [
+        58.81,
+        -832.44,
+        25.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "accessory_navicular_anchor_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Anchor for the posterior tibial tendon, tip",
+      "name_ja": "後脛骨筋腱を縫い付けるアンカーの先",
+      "position": [
+        68.8,
+        -831.37,
+        30.22
+      ],
+      "method": "auto"
     },
     {
       "id": "subtalar_wear_calcaneus_L",

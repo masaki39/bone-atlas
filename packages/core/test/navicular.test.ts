@@ -26,3 +26,22 @@ describe("navicular stress fracture", () => {
     }
   });
 });
+
+describe("accessory navicular", () => {
+  it("sits just off the navicular on the medial side, clear of the talus", () => {
+    for (const s of ["L", "R"] as const) {
+      const f = limbAxes(atlas, `navicular_${s}`)!;
+      const near = (bone: string, p: Vec3) => {
+        const { positions: P } = geometry(`${bone}_${s}`);
+        return Math.min(...Array.from({ length: P.length / 3 }, (_, i) => distance(p, [P[3 * i], P[3 * i + 1], P[3 * i + 2]])));
+      };
+      const c = atlas.landmark(`accessory_navicular1_${s}`).position;
+      expect(near("navicular", c)).toBeGreaterThan(5);
+      expect(near("navicular", c)).toBeLessThan(8);
+      expect(near("talus", c)).toBeGreaterThan(5);
+      const [entry, tip] = ["", "_tip"].map((x) => atlas.landmark(`accessory_navicular_anchor${x}_${s}`).position);
+      expect(toLocal(f, c)[0]).toBeLessThan(toLocal(f, entry)[0]); // 舟状骨より内側
+      expect(toLocal(f, entry)[0]).toBeLessThan(toLocal(f, tip)[0]); // アンカーは外側へ
+    }
+  });
+});
