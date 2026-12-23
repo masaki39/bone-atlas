@@ -342,6 +342,13 @@
 | 背側第1区画の隔壁 | 手術を受けた人の 62% | 一致 (全文。292/470、62.2%) | [PMC10500109](https://pmc.ncbi.nlm.nih.gov/articles/PMC10500109) |
 | 支帯を背側寄りで切る理由 | 腱の亜脱臼を防ぐ。はっきりした証拠はない | 一致 (全文) | [PMC10611995](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995) |
 | 橈骨神経浅枝の損傷 | 手の甲のしびれと痛みが残る | 損傷が主な合併症であることは一致 (全文)。症状の内容は未照合 (一般的な知識として記載) | [PMC10611995](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995) |
+| 足底腱膜炎の生涯の頻度 | 約 10% | 一致 (全文) | [PMC10802877](https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877)、[PMC9116678](https://pmc.ncbi.nlm.nih.gov/articles/PMC9116678) |
+| 足底腱膜の厚さ | 正常 2〜4 mm、足底腱膜炎 4 mm 超 | 一致 (全文) | [PMC7425221](https://pmc.ncbi.nlm.nih.gov/articles/PMC7425221)、[PMC8705263](https://pmc.ncbi.nlm.nih.gov/articles/PMC8705263) |
+| 足底腱膜炎の保存療法 | 約 80% が 12 か月以内によくなる | 一致 (全文) | [PMC10802877](https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877) |
+| 踵骨棘との関係 | 痛みが消えても残り、症状のない人にもある | 一致 (全文) | [PMC10802877](https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877)、[PMC5265197](https://pmc.ncbi.nlm.nih.gov/articles/PMC5265197) |
+| 足底腱膜を切る範囲 | 内側の約 40% | 一致 (全文。40〜50% を切る術式と、内側 1/3 に限る術式がある) | [PMC7903032](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903032)、[PMC12841794](https://pmc.ncbi.nlm.nih.gov/articles/PMC12841794) |
+| 足底腱膜の内視鏡手術の合併症 | 18.7%、しびれ 3.7% | 一致 (18.7% は 111/601) | [PMC8696496](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696496) |
+| 足底腱膜を切りすぎたとき | 土踏まずが下がり、足の外側へ負担が移る | 一致 (全文) | [PMC12841794](https://pmc.ncbi.nlm.nih.gov/articles/PMC12841794)、[PMC7903032](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903032) |
 
 ## 作者が確認した推定値
 

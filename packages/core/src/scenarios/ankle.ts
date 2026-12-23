@@ -116,6 +116,12 @@ const tillaux = (angle = 0, heading = 32): SceneSpec => ({ ...TEEN, heading, fra
 const triplane = (amount = 0): SceneSpec => ({ ...TEEN, heading: 58, ghost: ["fibula_L"], jointLigaments: [], fractures: triplaneFracture("L", amount), implants: [{ kind: "growthPlate", side: "L", at: "triplane" }] });
 const TEEN_BONES = ["大人の骨の形で描いている。成長軟骨の高さ・厚さと、開いて残っている範囲", "Drawn with adult bones. The level and thickness of the growth plate, and how much of it is still open"];
 
+/** 足底腱膜 (右)。内側から見る。手術は足の裏から見る */
+const FASCIA = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: -12, jointLigaments: [{ kind: "plantarFascia", side: "R", ...state }] });
+const FASCIA_FOCUS = ["calcaneal_tuberosity_R", "plantar_fascia1_1_R", "plantar_fascia3_6_R", "ankle_center_R"];
+const SOLE_FOCUS = ["calcaneal_tuberosity_R", "plantar_fascia1_5_R", "plantar_fascia5_5_R"];
+const LEFT_LEG = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
+
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
     id: "ankle-fracture",
@@ -1506,6 +1512,90 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The angle of fusion (6° up and 5° inwards from the original direction) and how far the bones close after the cartilage is removed (2.5 mm)", "The shape and length of the plate and the number, diameter and direction of the screws. No specific product is shown", "Shaping of the bones into a ball and cup is not drawn"],
+    },
+  },
+  {
+    id: "plantar-fasciitis",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "足底腱膜炎 (右)",
+    name_en: "Plantar fasciitis (right)",
+    summary: "踵の骨から足の指へ張る足底腱膜が、踵に付く所で傷んで厚くなる。右足を内側から見た図。",
+    points: [
+      "踵の内側の底が痛む。朝起きて最初の数歩がもっとも痛い",
+      "名前は「炎」だが、くり返す負担による変性が主で、炎症は目立たない",
+      "一生のうちに約 10% の人がかかるとされる。足首が反りにくいこと、肥満、立ち仕事が危険因子",
+      "超音波で測ると、正常は 2〜4 mm、足底腱膜炎では 4 mm を超えることが多い",
+      "踵の骨の棘 (踵骨棘) は一緒に見つかることが多いが、痛みが消えても残り、症状のない人にもある",
+      "約 80% は、手術をせずに 12 か月以内によくなる。足底腱膜やふくらはぎのストレッチ、足底板、体外衝撃波などを行う。ステロイド注射には、腱膜が切れる危険がある",
+    ],
+    groups: GROUPS,
+    focus: FASCIA_FOCUS,
+    hidden: LEFT_LEG,
+    view: "left",
+    measures: [],
+    before: FASCIA(),
+    after: FASCIA({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "足底腱膜炎",
+    assumptions: ["足底腱膜の幅と、土踏まずでの通り道。厚さは踵の近くで正常 約 3 mm、足底腱膜炎 約 6 mm とした", "赤く塗った範囲 (傷んだ所の長さ)", "踵骨棘、足の裏の筋と脂肪、指へ分かれた先の細かな枝は描いていない"],
+    en: {
+      name: "Plantar fasciitis (right)",
+      summary: "The plantar fascia, stretched from the heel to the toes, degenerates and thickens where it joins the heel bone. The right foot is seen from the medial side.",
+      points: [
+        "Pain is felt on the medial underside of the heel, and is worst with the first few steps in the morning",
+        "Despite its name it is mainly degeneration from repeated load, with little inflammation",
+        "About 10% of people are affected in their lifetime. Limited ankle dorsiflexion, obesity and work on the feet are risk factors",
+        "On ultrasound the normal fascia is 2–4 mm thick; in plantar fasciitis it is usually more than 4 mm",
+        "A heel spur is often found with it, but remains after the pain has gone and also occurs in people without symptoms",
+        "About 80% improve within 12 months without surgery, using fascia and calf stretching, insoles or shock wave therapy. Steroid injection carries a risk of rupture of the fascia",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Plantar fasciitis",
+      assumptions: ["The width of the fascia and its course under the arch. Its thickness near the heel is set to about 3 mm when normal and 6 mm in plantar fasciitis", "The length of the diseased part, drawn in red", "A heel spur, the muscles and fat of the sole, and the fine divisions to the toes are not drawn"],
+    },
+  },
+  {
+    id: "plantar-fasciotomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "ankle",
+    name_ja: "足底腱膜の部分切離 (右)",
+    name_en: "Partial plantar fasciotomy (right)",
+    summary: "厚くなった足底腱膜の内側の一部を、踵の近くで切り離して張りをゆるめる。右足を足の裏から見た図。",
+    points: [
+      "手術をせずに 6〜12 か月治療しても良くならない、一部の人に行う",
+      "小さな傷から内視鏡で見ながら切る方法が広まっている。切開して行うより痛みが少なく、満足度が高いという報告がある",
+      "切るのは内側の一部だけで、外側は残す。土踏まずを支える働きを保つため",
+      "切りすぎると土踏まずが下がり、足の外側へ負担が移って痛むことがある",
+      "内視鏡の手術をまとめた報告では、合併症は 18.7%。痛みの再発がもっとも多く、しびれは 3.7%",
+      "ふくらはぎの筋の腱膜を延ばす手術 (腓腹筋腱膜切離) を選ぶこともある。足底腱膜を切らずにすむ",
+    ],
+    groups: GROUPS,
+    focus: SOLE_FOCUS,
+    hidden: [...LEFT_LEG, "patella_L", "patella_R"],
+    view: "inferior",
+    measures: [],
+    before: { ...FASCIA({ swollen: true }), heading: 0 },
+    after: { ...FASCIA({ swollen: true, released: true }), heading: 0 },
+    beforeLabel: "手術前",
+    afterLabel: "部分切離後",
+    assumptions: ["切る幅 (腱膜の内側の約 40%。切除を 40〜50% とする報告に合わせた) と位置、切った端が離れる量", "足底腱膜の幅と通り道。厚さは踵の近くで約 6 mm とした", "切ったあとの土踏まずの高さの変化、神経、足の裏の筋と脂肪は描いていない"],
+    en: {
+      name: "Partial plantar fasciotomy (right)",
+      summary: "The medial part of the thickened plantar fascia is divided near the heel to relieve its tension. The right foot is seen from the sole.",
+      points: [
+        "Done in the minority who do not improve after 6–12 months without surgery",
+        "Division through small wounds under an endoscope has become common. Less pain and greater satisfaction than with open surgery have been reported",
+        "Only the medial part is divided and the lateral part is kept, so that the fascia still supports the arch",
+        "Dividing too much can lower the arch and shift load to the outer side of the foot, causing pain",
+        "In a review of endoscopic surgery, complications occurred in 18.7%. Recurrent pain was the most common, and numbness occurred in 3.7%",
+        "Lengthening the calf instead (gastrocnemius recession) is another option that leaves the plantar fascia intact",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Partly released",
+      assumptions: ["How much is divided (about the medial 40%, in line with a report of 40–50%), where, and how far the ends separate", "The width and course of the fascia. Its thickness near the heel is set to about 6 mm", "Any change in arch height after release, the nerves, and the muscles and fat of the sole are not drawn"],
     },
   },
 ];
