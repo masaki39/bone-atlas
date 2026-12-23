@@ -269,8 +269,8 @@ export type ImplantSpec =
   | { kind: "interspinous"; joint: string } // 棘突起間スペーサー
   | { kind: "epiphysisScrew"; side: Side; length: number } // 大腿骨頭すべり症の in situ 固定。骨端の中心を、成長軟板に直角に通る
   | { kind: "femoralNeckScrew"; side: Side; /** 1: 下 (内側皮質の上), 2: 上後方, 3: 上前方 */ index: 1 | 2 | 3 } // 頸部骨折のスクリュー
-  | { kind: "hipStem"; side: Side } // 人工骨頭・人工股関節の大腿骨ステム
-  | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number }
+  | { kind: "hipStem"; side: Side; /** long: 骨折を越える長い先細りのステム (再置換用) */ long?: boolean; /** ゆるんで大腿骨から離れ、骨盤の側に残る */ loose?: boolean } // 人工骨頭・人工股関節の大腿骨ステム
+  | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number; /** ゆるんだステムと一緒に骨盤の側に残る */ loose?: boolean }
   | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; label?: boolean } // 人工股関節の臼蓋カップとライナー
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
   | { kind: "femoralShaftNail"; side: Side } // 大腿骨骨幹部の長い髄内釘

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `periprosthetic-hip-fracture` and `periprosthetic-stem-revision`: a Vancouver B2 fracture around a loose stem, and revision to a long tapered stem with wires (`periprostheticHipFracture`, `hipStem` with `long` / `loose`).
 - `capitellar-ocd` and `capitellar-osteochondral-transplantation`: a fragment of the capitellum that separates into a loose body, and an osteochondral plug (`capitellarOcd`).
 - `dupuytren-contracture` and `limited-fasciectomy`: a palmar cord that bends the MP and PIP joints of the ring finger, and its removal (`palmarCord`, `ringFingerFlexion`).
 - `talar-osteochondral-lesion` and `talar-osteochondral-transplantation`: a loose or displaced fragment of the medial talar dome, and a bone and cartilage plug placed through a medial malleolar osteotomy (`talarDomeLesion`).

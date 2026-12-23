@@ -1,4 +1,4 @@
-import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -37,6 +37,13 @@ const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion
 const SUB_FOCUS = ["iliac_crest_top_L", "femoral_head_apex_L", "greater_trochanter_L", "femoral_nail_end_L"];
 const SUB_DISPLACED = subtrochantericFracture("L", { flexion: 30, abduction: 14, external: 15, shortening: 20, medial: 12 });
 const PULLERS: SceneSpec["jointLigaments"] = [{ kind: "hipMuscles", side: "L" }];
+
+/** 人工股関節のステム周囲骨折 (左)。骨盤と大腿骨を透かして、中のステムを見せる */
+const CUP = { kind: "acetabularCup", side: "L", head: 32 } as const;
+const LOOSE: SceneSpec["implants"] = [CUP, { kind: "hipStem", side: "L", loose: true }, { kind: "hipHead", side: "L", diameter: 32, loose: true }];
+const periprosthetic = (m: Parameters<typeof periprostheticHipFracture>[1], implants: SceneSpec["implants"]): SceneSpec => ({ fractures: [periprostheticHipFracture("L", m)], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants });
+const STEM_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaft_prox_L", "femoral_shaft_dist_L"];
+const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 
 /** 股関節を大きく写す */
 const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
@@ -899,6 +906,93 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the wedge opening on the outer side around the medial cortex, the shape of the plate and the number of screws. A wedge may instead be removed from the medial side", "The 15° of varus follows a report that used plates bent by 15–20°. No rotational correction is added", "The bone is an adult one, so its neck–shaft angle is smaller to begin with than a child's (about 130–150° on average)", "How the epiphysis flattens and how far the head moves (4 mm outward)"],
+    },
+  },
+  {
+    id: "periprosthetic-hip-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "人工股関節のステム周囲骨折 (左、Vancouver B2)",
+    name_en: "Periprosthetic femoral fracture around a hip stem (left, Vancouver B2)",
+    summary: "人工股関節のステムのまわりで大腿骨が割れ、ステムが骨から離れてゆるむ。骨盤と大腿骨を透かして前から見た図。",
+    points: [
+      "人工股関節の手術のあと 0.4〜3.5% に起こる。86% は、立った高さからの転倒のような弱い力による",
+      "骨粗鬆症、もとからあるステムのゆるみ、再置換の手術が関わる。手術中の骨折は、セメントを使わないステム (5.4%) が、使うステム (0.3%) より多い",
+      "Vancouver 分類は、場所・ステムのゆるみ・骨の質で分ける。A は転子部、B はステムのまわりか先端のすぐ下、C はそれより遠く",
+      "B はさらに、ステムがゆるんでいない B1、ゆるんでいる B2、ゆるんでいて骨も悪い B3 に分ける。治療の方針が変わるので、けがの前の X 線とも比べ、ゆるみを疑えば手術中にも確かめる",
+      "高齢の人に多く、命にもかかわる。B 型 203 人の報告では、1 年で 13%、5 年で 46% が亡くなった",
+    ],
+    groups: GROUPS,
+    focus: STEM_FOCUS,
+    hidden: STEM_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...periprosthetic({}, LOOSE), fractures: [hipResection("L")] },
+    after: periprosthetic({}, LOOSE),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と向き、骨片の数とずれ (遠位の骨片は 22 mm 上、近位の骨片は 8 mm 上)", "ステム・カップの形と寸法は、このモデルの骨に合わせて決めた値", "カップとステムは骨盤の側にとどまり、大腿骨がそれに対して上へずれるように描いた"],
+    en: {
+      name: "Periprosthetic femoral fracture around a hip stem (left, Vancouver B2)",
+      summary: "The femur breaks around the stem of a hip replacement and the stem comes loose from the bone. The pelvis and femur are made transparent. Seen from the front.",
+      points: [
+        "Occurs in 0.4–3.5% after hip replacement. In 86% the cause is a low-energy injury such as a fall from standing height",
+        "Osteoporosis, a stem that was already loose, and revision surgery play a part. Fractures during surgery are more common with uncemented stems (5.4%) than with cemented ones (0.3%)",
+        "The Vancouver classification uses the site, the fixation of the stem and the bone quality. Type A is at the trochanters, B around or just below the stem, and C farther down",
+        "Type B is divided into B1 (stem well fixed), B2 (stem loose) and B3 (stem loose and poor bone). Treatment depends on this, so earlier X-rays are compared and the stem is tested during surgery if loosening is suspected",
+        "Patients are often elderly and the risk to life is high: in a report of 203 patients with type B fractures, 13% had died at one year and 46% at five years",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "After the fracture",
+      assumptions: ["The position and direction of the fracture lines, the number of fragments and their displacement (distal fragment 22 mm upward, proximal fragment 8 mm upward)", "The shape and size of the stem and cup are chosen to fit this model", "The cup and stem are drawn staying with the pelvis while the femur moves upward around them"],
+    },
+  },
+  {
+    id: "periprosthetic-stem-revision",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "hip",
+    name_ja: "ステム周囲骨折に対する長いステムへの入れ替え (左)",
+    name_en: "Long-stem revision for a periprosthetic fracture (left)",
+    summary: "ゆるんだステムを抜き、骨折を越えて骨幹にしっかり効く長いステムに入れ替える。近位の骨片はステムのまわりに集め、ワイヤーで締める。骨盤と大腿骨を透かして前から見た図。",
+    points: [
+      "ステムがゆるんだ B2・B3 では、長いステムへの入れ替えが標準とされてきた。ゆるんでいない B1 は、ステムを残してプレートやワイヤーで骨を留める",
+      "新しいステムの先は、骨折より先へ、骨の太さの 2 倍以上進める",
+      "溝のある先細りのステムは、骨折より先の骨幹に食い込んで、縦の力と回旋を支える。近位の骨片はそのまわりにワイヤーで集める",
+      "B2・B3 の 1,064 骨折の調査では、再手術は骨接合だけで 22%、入れ替えで 13.5% だった。一方、体の負担が小さい骨接合でも、選んだ患者では良い成績が報告されている",
+      "カップがゆるんでいないか、すり減っていないかも、手術中に確かめる",
+    ],
+    groups: GROUPS,
+    focus: STEM_FOCUS,
+    hidden: STEM_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: periprosthetic({}, LOOSE),
+    steps: () => [
+      periprosthetic({}, [CUP]),
+      periprosthetic({ open: 1, distal: 0 }, [CUP, { kind: "hipStem", side: "L", long: true }]),
+      periprosthetic({ open: 1, distal: 0 }, [CUP, { kind: "hipStem", side: "L", long: true }, { kind: "hipHead", side: "L", diameter: 32 }]),
+    ],
+    after: periprosthetic({ open: 0 }, [CUP, { kind: "hipStem", side: "L", long: true }, { kind: "hipHead", side: "L", diameter: 32 }, { kind: "femoralCerclage", side: "L", index: 1 }, { kind: "femoralCerclage", side: "L", index: 2 }]),
+    stepLabels: ["ゆるんだステムと骨頭を抜く", "遠位の骨幹に、骨折を越える長いステムを入れる", "骨頭をつけて整復する", "近位の骨片をステムのまわりに集め、ワイヤーで締める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "長いステムの長さ・太さ・ひれの形と、骨折線・骨片のずれ", "ワイヤーの位置と本数。実際は骨折の広がりに合わせて増やし、プレートや移植骨を足すこともある", "カップはそのまま残した"],
+    en: {
+      name: "Long-stem revision for a periprosthetic fracture (left)",
+      summary: "The loose stem is removed and replaced by a long stem that passes the fracture and grips the shaft. The proximal fragments are gathered around it and held with wires. The pelvis and femur are made transparent. Seen from the front.",
+      points: [
+        "Revision to a long stem has been the standard when the stem is loose (B2 and B3). In B1, where it is well fixed, the stem is kept and the bone is held with a plate and wires",
+        "The new stem should pass the fracture by at least twice the diameter of the bone",
+        "A fluted, tapered stem wedges into the shaft beyond the fracture and resists sinking and rotation. The proximal fragments are then wired around it",
+        "In a study of 1,064 B2 and B3 fractures, reoperation was needed in 22% after fixation alone and 13.5% after revision. Fixation is a smaller operation, however, and good results are reported in selected patients",
+        "The cup is also checked for loosening and wear during surgery",
+      ],
+      steps: ["Remove the loose stem and head", "Insert a long stem past the fracture into the distal shaft", "Fit the head and reduce the hip", "Gather the proximal fragments around the stem and tighten the wires"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The length, thickness and flutes of the long stem, and the fracture lines and displacement", "The position and number of the wires. More are used according to the extent of the fracture, and a plate or bone graft may be added", "The cup is left in place"],
     },
   },
 ];

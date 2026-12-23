@@ -62,7 +62,10 @@ describe("scenarios", () => {
       for (const text of [s.text.en, s.text.ja]) expect(text.steps?.length ?? 0, s.id).toBe(s.steps ? s.steps.length + 1 : 0);
       // wornJoint は入れる物ではなく、傷んだ関節面の目印
       const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => i.kind !== "wornJoint").map((i) => JSON.stringify(i)));
-      for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1]) expect(placed[i], s.id).toContain(k);
+      // 再置換で抜く、ゆるんだ部品 (loose) だけは途中で消える。手術のあとには残らない
+      const loose = (k: string) => k.includes('"loose":true');
+      for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1].filter((k) => !loose(k))) expect(placed[i], s.id).toContain(k);
+      if (s.category === "surgery") expect((placed.at(-1) ?? []).filter(loose), s.id).toEqual([]);
     }
   });
 
