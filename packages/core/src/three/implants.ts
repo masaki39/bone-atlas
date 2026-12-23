@@ -1314,6 +1314,10 @@ export class Implants {
         return this.addCommonPeronealNerve(ctx, spec.side, !!spec.swollen);
       case "peronealTunnel":
         return this.addPeronealTunnel(ctx, spec.side, !!spec.torn);
+      case "suprascapularNerve":
+        return this.addSuprascapularNerve(ctx, spec.side, !!spec.swollen);
+      case "transverseScapularLigament":
+        return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
       case "guyonCanal":
         return this.addGuyonCanal(ctx, spec.side, !!spec.torn);
       case "flexorRetinaculum":
@@ -4211,6 +4215,62 @@ export class Implants {
       flap(0.8, 1, 2.5);
     } else flap(0, 1, 0);
     this.attach(ctx, `fibula_${side}`, fromLocal(f, [44, -35, -21]), g);
+  }
+
+  /** 肩甲上神経。肩甲骨の上の縁の切れ込み (肩甲切痕) を靱帯の下でくぐり、棘上筋への枝を出して、肩甲棘の外側の縁を回り棘下筋へ行く。動脈は靱帯の上を通る (通り道は推定) */
+  private addSuprascapularNerve(ctx: SceneContext, side: Side, pressed: boolean): void {
+    const f = limbAxes(ctx.atlas, `glenoid_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `suprascapular-nerve-${side}`;
+    const tube = (q: Vec3[], radius: (t: number) => number, material: THREE.Material = this.materials.nerve, from = 0, to = 1) => {
+      const curve = new THREE.CatmullRomCurve3(q.map((x) => v3(fromLocal(f, x))), false, "centripetal");
+      const n = Math.max(12, Math.round(120 * (to - from)));
+      const ts = Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
+      const mesh = new THREE.Mesh(buildTube(ts.map((t) => curve.getPointAt(t)), ts.map(radius), 14, 2), material);
+      mesh.userData.part = true;
+      g.add(mesh);
+    };
+    // 切痕まで (最後の点が靱帯の下)、そこから棘上窩、棘下窩へ
+    const proximal: Vec3[] = [[-56, 60, 46], [-46, 47, 34], [-37, 33, 21], [-31.5, 23.5, 11], [-30, 20.6, 5.5], [-28, 19.4, 0]];
+    const radius = (t: number) => 1.7 + (pressed ? 1.1 * Math.exp(-(((t - 0.68) / 0.09) ** 2)) - 0.6 * Math.exp(-(((t - 0.9) / 0.06) ** 2)) : 0);
+    if (pressed) {
+      tube(proximal, radius, this.materials.nerve, 0, 0.5);
+      tube(proximal, radius, this.materials.pressedNerve, 0.5, 1);
+    } else tube(proximal, radius);
+    tube([[-28, 19.4, 0.3], [-24.5, 18.4, -6], [-18.5, 17.6, -12.5], [-12.5, 12, -17], [-13, 4, -19.5], [-22, -5, -21.5], [-36, -13, -23.5]], (t) => 1.5 - 0.5 * t);
+    tube([[-28, 19.4, 0.3], [-33, 21, -5], [-42, 23, -8], [-54, 26, -10]], (t) => 1.1 - 0.4 * t);
+    const artery = new THREE.CatmullRomCurve3(([[-44, 60, 50], [-34, 47, 37], [-27, 36, 22], [-25, 31, 9], [-23.5, 25, 0], [-20, 20.8, -7.5], [-15, 18.5, -13]] as Vec3[]).map((x) => v3(fromLocal(f, x))), false, "centripetal").getSpacedPoints(80);
+    g.add(new THREE.Mesh(buildTube(artery, artery.map((_, i) => 1.3 - (0.4 * i) / 80), 12, 2), this.materials.artery));
+    this.attach(ctx, `scapula_${side}`, fromLocal(f, [-30, 21, 5]), g);
+  }
+
+  /** 上肩甲横靱帯: 肩甲切痕の上に張る。cut: まん中で切った状態 (形と太さは推定) */
+  private addTransverseScapularLigament(ctx: SceneContext, side: Side, cut: boolean): void {
+    const f = limbAxes(ctx.atlas, `glenoid_${side}`);
+    if (!f) return;
+    const [a, b] = [[-41, 27, 5], [-18, 26.5, 6.5]];
+    const g = new THREE.Group();
+    g.name = `transverse-scapular-ligament-${side}`;
+    const at = (q: readonly number[]) => v3(fromLocal(f, q as Vec3));
+    const axis = at([0, 1, 0]).sub(at([0, 0, 0]));
+    const flap = (s0: number, s1: number) => {
+      const rows = Array.from({ length: 9 }, (_, j) => Array.from({ length: 21 }, (_, i) => {
+        const [s, t] = [s0 + ((s1 - s0) * i) / 20, j / 8 - 0.5];
+        const w = 6 + 3 * (2 * s - 1) ** 2;
+        const free = cut ? Math.abs(s - (s0 === 0 ? 0 : 1)) / (s1 - s0) : 0;
+        const q = [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * s);
+        return at([q[0], q[1] - 1.4 * Math.sin(Math.PI * s) * (cut ? 0 : 1) + 0.35 * w * t + 2 * free ** 2, q[2] + w * t]);
+      }));
+      const mesh = new THREE.Mesh(sheet(rows, 0, 1.4, axis, true), this.materials.ligament);
+      mesh.userData.part = true;
+      g.add(mesh);
+    };
+    if (cut) {
+      flap(0, 0.3);
+      flap(0.72, 1);
+    } else flap(0, 1);
+    this.attach(ctx, `scapula_${side}`, fromLocal(f, [-30, 21, 5]), g);
   }
 
   /** ギヨン管: 尺骨動脈と、豆状骨から屈筋支帯の上へ渡る天井の膜 (掌側手根靱帯)。open: 天井を縦に開いた状態 (形は推定) */
