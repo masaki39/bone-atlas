@@ -749,6 +749,8 @@ export class Implants {
       case "capsuleAnchors":
       case "capsuleSutures":
       case "supraspinatus":
+      case "tuberosityAnchors":
+      case "tuberositySutures":
       case "cuffAnchors":
       case "cuffSutures":
       case "latarjetScrews":
@@ -1349,7 +1351,7 @@ export class Implants {
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
-        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0);
+        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0, !!spec.moved);
       case "infraspinatus":
         return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
       case "lowerTrapezius":
@@ -1377,6 +1379,9 @@ export class Implants {
         return this.addSubscapularisAnchors(ctx, spec.side);
       case "subscapularisSutures":
         return this.addSubscapularisSutures(ctx, spec.side);
+      case "tuberosityAnchors":
+      case "tuberositySutures":
+        return this.addTuberosityRepair(ctx, spec.side, spec.kind === "tuberositySutures");
       case "cuffAnchors":
         return this.addCuffAnchors(ctx, spec.side);
       case "cuffSutures":
@@ -4583,7 +4588,7 @@ export class Implants {
   }
 
   /** 棘上筋・肩甲下筋。5 点目までが筋腹、その先が腱。torn: 断裂で引き込まれた腱の端の点の番号 (端は薄い。形は推定) */
-  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null, calcium = 0): void {
+  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null, calcium = 0, follow = false): void {
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
     const ids = Array.from({ length: 10 }, (_, i) => `${name}${i + 1}_${side}`);
     if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
@@ -4591,6 +4596,16 @@ export class Implants {
       const meta = ctx.atlas.landmark(id).meta as { w: number; h: number };
       return { p: v3(ctx.local(id)), w: meta.w, h: meta.h };
     });
+    const f = follow ? limbAxes(ctx.atlas, `humerus_${side}`) : null;
+    if (f) {
+      // 腱の先は、折れて動いた大結節に付いていく
+      const home = ctx.segmentFor(`scapula_${side}`, path[4].p.toArray());
+      const seg = ctx.segmentFor(`humerus_${side}`, fromLocal(f, [22, 10, -4]));
+      home.updateWorldMatrix(true, false);
+      seg.updateWorldMatrix(true, false);
+      const share = [0, 0, 0, 0, 0, 0.1, 0.35, 0.7, 1, 1];
+      path = path.map((q, i) => ({ ...q, p: q.p.clone().lerp(home.worldToLocal(seg.localToWorld(q.p.clone())), share[i]) }));
+    }
     if (torn) path = path.slice(0, torn);
     const deposit = calcium ? this.calcificSite(ctx, side) : null;
     if (deposit) {
@@ -5226,6 +5241,29 @@ export class Implants {
     }
     g.userData.axis = ant.clone();
     this.attach(ctx, `humerus_${side}`, ctx.local(`subscapularis_anchor1_${side}`), g);
+  }
+
+  /** 大結節骨折の suture bridge。内側列は骨片の内側の骨頭の縁、外側列は骨折線より下の骨幹に打ち、糸で骨片を面で押さえる (位置は推定) */
+  private addTuberosityRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const at = (q: readonly number[]) => v3(fromLocal(f, q as Vec3));
+    const g = new THREE.Group();
+    g.name = `tuberosity-${suture ? "sutures" : "anchors"}-${side}`;
+    const medial = [[4, 21.5, -7], [3.5, 21.5, 4]];
+    const lateral = [[23.6, -17, -7], [22.5, -17, 4]];
+    if (!suture) {
+      for (const q of medial) this.addThreadedAnchor(g, at(q), at([q[0] - 4, q[1] - 14, q[2]]));
+      for (const q of lateral) this.addThreadedAnchor(g, at(q), at([q[0] - 14, q[1] - 2, q[2]]));
+    } else {
+      for (const a of medial) for (const b of lateral) {
+        const mix = (t: number) => a[2] + (b[2] - a[2]) * t;
+        const pts = [a, [4.6, 25.6, mix(0.04)], [12, 22.8, mix(0.25)], [18.2, 19, mix(0.4)], [23.4, 11, mix(0.6)], [25.4, 0, mix(0.78)], [25, -9, mix(0.92)], b].map(at);
+        g.add(new THREE.Mesh(buildTube(new THREE.CatmullRomCurve3(pts, false, "centripetal").getSpacedPoints(40), Array.from({ length: 41 }, () => 0.6), 8, 2), this.materials.polyethylene));
+      }
+    }
+    g.userData.axis = at([1, 0, 0]).sub(at([0, 0, 0]));
+    this.attach(ctx, `humerus_${side}`, fromLocal(f, [0, -20, 0]), g);
   }
 
   private addCuffAnchors(ctx: SceneContext, side: Side): void {

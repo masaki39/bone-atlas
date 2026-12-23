@@ -928,6 +928,15 @@ export function proximalHumerusFracture(side: Side, m: { varus?: number; tuberos
   };
 }
 
+/** 大結節の単独骨折の面: 腱板の付着部の内側の縁から、外側の皮質へ斜めに抜ける。結節間溝は骨頭の側に残す (推定) */
+const TUBEROSITY_SPLIT: CutPlane = { n: [0.85, 0.48, -0.22], k: 18 };
+
+/** 上腕骨大結節骨折。骨片が腱板に引かれて後上方へずれる。amount: 1 で上へ 6 mm・後ろへ 5 mm・内へ 4 mm (推定)。0 で整復位 */
+export function greaterTuberosityFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `humerus_${side}`, fragments: [{ planes: [TUBEROSITY_SPLIT], pivot: [20, 6, -3], rotate: [0, 0, 10 * t], shift: [-4 * t, 6 * t, -5 * t] }, { planes: [] }] };
+}
+
 /**
  * 反転型人工肩関節の寸法 (上腕骨の座標系、mm。すべて推定)。radius: 球の半径 (pipeline/scapula.py の GLENOSPHERE と同じ)、
  * neckShaft: 頸体角、tray: 受け皿の底の中心、thickness: 受け皿の底の厚さ、center: 球の中心 (`glenosphere_center`)

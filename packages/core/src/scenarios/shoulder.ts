@@ -1,4 +1,4 @@
-import { cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -76,6 +76,15 @@ const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
 /** 修復術では、上腕骨も透かして骨の中のアンカーを見せる */
 const CUFF_GHOST = ["scapula_L", "humerus_L"];
 const cuffTorn: SceneSpec = { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true }] };
+
+/** 上腕骨大結節骨折 (左)。棘上筋の腱は骨片に付いて動く */
+const tuberosity = (amount?: number, implants?: SceneSpec["implants"]): SceneSpec => ({
+  ...CUFF_VIEW,
+  ...(amount !== undefined && { fractures: [greaterTuberosityFracture("L", amount)] }),
+  jointLigaments: [{ kind: "supraspinatus", side: "L", moved: true }],
+  ...(implants && { ghost: CUFF_GHOST, implants }),
+});
+const TUBEROSITY_FOCUS = ["supraspinatus5_L", "acromion_inferior_L", "humeral_plate3_L", "humeral_plate1_L"];
 
 /** 石灰性腱炎 (左) */
 const CALCIFIC_FOCUS = ["supraspinatus6_L", "acromion_inferior_L", "cuff_lateral1_L", "glenoid_center_L"];
@@ -158,6 +167,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The shape of the plate and the number, direction, length and diameter of the screws are chosen to fit this model", "The sutures tying the rotator cuff to the plate are not drawn"],
+    },
+  },
+  {
+    id: "greater-tuberosity-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "上腕骨大結節骨折 (左)",
+    name_en: "Greater tuberosity fracture of the humerus (left)",
+    summary: "腱板の付く大結節だけが折れ、棘上筋などに引かれて後上方へずれる。肩峰 (透かした骨) の下が狭くなり、腕を上げるとぶつかる。左肩を前から見た図。",
+    points: [
+      "上腕骨近位の骨折の 1〜20% と、報告に幅がある。肩が前へ脱臼したときに一緒に起こることが多い (5〜57%)",
+      "ずれが小さいと X 線で見落としやすい。CT や MRI で確かめる",
+      "上へ 2 mm ずれただけでも、腕を上げるのに要る力が増え、肩峰の下でぶつかるという報告がある",
+      "手術の目安は 5 mm 以上のずれ。上や後上方へのずれは 3 mm、腕を上げて使う選手では 2 mm でも考える",
+      "ずれの小さいものは三角巾で治す。その場合も、最大 48% で肩峰の下の痛みが残ると報告されている",
+    ],
+    groups: GROUPS,
+    focus: TUBEROSITY_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: tuberosity(),
+    after: tuberosity(1),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨片の形と大きさ", "骨片のずれ (上へ 6 mm、後ろへ 5 mm、内へ 4 mm、10° 回転)", "棘下筋・小円筋も骨片を引くが、描いたのは棘上筋だけ"],
+    en: {
+      name: "Greater tuberosity fracture of the humerus (left)",
+      summary: "Only the greater tuberosity, where the rotator cuff attaches, breaks off. The supraspinatus and its neighbours pull it up and back, narrowing the space under the acromion (translucent bone), where it catches as the arm is raised. The left shoulder is seen from the front.",
+      points: [
+        "Reports range from 1% to 20% of proximal humerus fractures. It often accompanies an anterior shoulder dislocation (5–57%)",
+        "Small displacement is easily missed on X-ray. CT or MRI helps to confirm it",
+        "Even 2 mm of upward displacement is reported to increase the force needed to raise the arm and to cause contact under the acromion",
+        "Surgery is usually considered at 5 mm. For upward or up-and-back displacement 3 mm may be enough, and 2 mm in overhead athletes",
+        "Smaller displacement is treated in a sling, although pain under the acromion is reported in up to 48%",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The shape and size of the fragment", "Its displacement (6 mm up, 5 mm back, 4 mm inwards and 10° of rotation)", "The infraspinatus and teres minor also pull on the fragment, but only the supraspinatus is drawn"],
+    },
+  },
+  {
+    id: "greater-tuberosity-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "大結節骨折のアンカー固定 (左、二列)",
+    name_en: "Double-row anchor fixation of a greater tuberosity fracture (left)",
+    summary: "骨片を元の位置に戻し、骨片の内側と下に打ったアンカーの間に糸を渡して、骨片を面で押さえる。左肩を前から見た図で、骨は透かしてある。",
+    points: [
+      "アンカーと糸のほか、スクリューやプレートでも固定する。骨片の大きさ・砕け方・骨の強さで選ぶ",
+      "糸は腱と骨片の上をまたぐので、小さい骨片や砕けた骨片も押さえられる",
+      "骨片を元の高さに戻すことが大切。高いまま残ると肩峰の下でぶつかる",
+      "関節鏡でも、切開でも行える。脱臼を伴うときは、関節唇や腱板の損傷も調べる",
+      "合併症には、骨片が再びずれること、肩が硬くなること、固定の器具が肩峰に当たることがある",
+    ],
+    groups: GROUPS,
+    focus: TUBEROSITY_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: tuberosity(1),
+    after: tuberosity(0, [{ kind: "tuberosityAnchors", side: "L" }, { kind: "tuberositySutures", side: "L" }]),
+    steps: (_, after) => [tuberosity(0), { ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["骨片を元の位置に戻す", "骨片の内側と下にアンカーを打つ", "糸を骨片の上に渡して留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の形とずれ", "アンカーの数 (4 本)・位置・大きさと、糸の通し方", "実際は、内側のアンカーを打ってから骨片を戻すことが多い"],
+    en: {
+      name: "Double-row anchor fixation of a greater tuberosity fracture (left)",
+      summary: "The fragment is returned to its place and pressed down by sutures running between anchors on its inner side and below it. The left shoulder is seen from the front with the bones translucent.",
+      points: [
+        "Screws or a plate can be used instead of anchors and sutures. The choice depends on the size of the fragment, how broken it is and the strength of the bone",
+        "The sutures pass over the tendon and the fragment, so they can also hold small or broken fragments",
+        "Restoring the height of the tuberosity matters. If it is left high it catches under the acromion",
+        "It can be done arthroscopically or through an incision. After a dislocation, the labrum and rotator cuff are checked too",
+        "Complications include loss of position, stiffness and contact between the implant and the acromion",
+      ],
+      steps: ["Return the fragment to its place", "Place anchors on its inner side and below it", "Pass the sutures over the fragment and secure them"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment", "The number (4), position and size of the anchors and the path of the sutures", "In practice the inner anchors are often placed before the fragment is reduced"],
     },
   },
   {
