@@ -4470,6 +4470,213 @@
       "method": "auto"
     },
     {
+      "id": "metatarsal5_base_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Base of fifth metatarsal (axis)",
+      "name_ja": "第5中足骨の基部 (軸)",
+      "position": [
+        -108.21,
+        -856.06,
+        16.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal5_head_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Head of fifth metatarsal (axis)",
+      "name_ja": "第5中足骨の骨頭 (軸)",
+      "position": [
+        -144.08,
+        -874.01,
+        68.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "jones_screw_entry_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Fifth metatarsal intramedullary screw entry",
+      "name_ja": "第5中足骨の髄内スクリューの刺入点",
+      "position": [
+        -111.92,
+        -863.29,
+        12.17
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.35
+      }
+    },
+    {
+      "id": "jones_screw_tip_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Fifth metatarsal intramedullary screw tip",
+      "name_ja": "第5中足骨の髄内スクリューの先端",
+      "position": [
+        -133.71,
+        -867.5,
+        54.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal5_tuberosity_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Tuberosity of fifth metatarsal",
+      "name_ja": "第5中足骨粗面",
+      "position": [
+        -121.04,
+        -861.94,
+        17.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "peroneus_brevis1_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon, point 1",
+      "name_ja": "短腓骨筋腱 1",
+      "position": [
+        -101.63,
+        -758.32,
+        -29.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis2_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon, point 2",
+      "name_ja": "短腓骨筋腱 2",
+      "position": [
+        -101.63,
+        -781.32,
+        -32.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis3_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon, point 3",
+      "name_ja": "短腓骨筋腱 3",
+      "position": [
+        -100.63,
+        -803.32,
+        -34.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis4_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon, point 4",
+      "name_ja": "短腓骨筋腱 4",
+      "position": [
+        -99.63,
+        -823.32,
+        -35.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis5_R",
+      "bone": "fibula_R",
+      "name_en": "Peroneus brevis tendon, point 5",
+      "name_ja": "短腓骨筋腱 5",
+      "position": [
+        -99.63,
+        -837.32,
+        -29.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis6_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Peroneus brevis tendon, point 6",
+      "name_ja": "短腓骨筋腱 6",
+      "position": [
+        -102.63,
+        -845.32,
+        -18.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis7_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Peroneus brevis tendon, point 7",
+      "name_ja": "短腓骨筋腱 7",
+      "position": [
+        -107.63,
+        -851.32,
+        -6.63
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis8_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Peroneus brevis tendon, point 8",
+      "name_ja": "短腓骨筋腱 8",
+      "position": [
+        -119.82,
+        -859.36,
+        14.23
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis9_R",
+      "bone": "metatarsal5_R",
+      "name_en": "Peroneus brevis tendon, point 9",
+      "name_ja": "短腓骨筋腱 9",
+      "position": [
+        -121.71,
+        -860.67,
+        17.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.0
+      }
+    },
+    {
       "id": "lisfranc_screw_entry_R",
       "bone": "cuneiform1_R",
       "name_en": "Lisfranc screw entry",
@@ -24227,6 +24434,213 @@
         88.76
       ],
       "method": "auto"
+    },
+    {
+      "id": "metatarsal5_base_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Base of fifth metatarsal (axis)",
+      "name_ja": "第5中足骨の基部 (軸)",
+      "position": [
+        107.87,
+        -856.31,
+        16.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal5_head_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Head of fifth metatarsal (axis)",
+      "name_ja": "第5中足骨の骨頭 (軸)",
+      "position": [
+        144.01,
+        -873.91,
+        68.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "jones_screw_entry_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Fifth metatarsal intramedullary screw entry",
+      "name_ja": "第5中足骨の髄内スクリューの刺入点",
+      "position": [
+        112.1,
+        -863.4,
+        11.58
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.35
+      }
+    },
+    {
+      "id": "jones_screw_tip_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Fifth metatarsal intramedullary screw tip",
+      "name_ja": "第5中足骨の髄内スクリューの先端",
+      "position": [
+        133.07,
+        -867.6,
+        54.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "metatarsal5_tuberosity_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Tuberosity of fifth metatarsal",
+      "name_ja": "第5中足骨粗面",
+      "position": [
+        121.26,
+        -861.29,
+        19.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "peroneus_brevis1_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon, point 1",
+      "name_ja": "短腓骨筋腱 1",
+      "position": [
+        101.52,
+        -758.38,
+        -28.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis2_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon, point 2",
+      "name_ja": "短腓骨筋腱 2",
+      "position": [
+        101.52,
+        -781.38,
+        -31.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis3_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon, point 3",
+      "name_ja": "短腓骨筋腱 3",
+      "position": [
+        100.52,
+        -803.38,
+        -33.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis4_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon, point 4",
+      "name_ja": "短腓骨筋腱 4",
+      "position": [
+        99.52,
+        -823.38,
+        -34.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis5_L",
+      "bone": "fibula_L",
+      "name_en": "Peroneus brevis tendon, point 5",
+      "name_ja": "短腓骨筋腱 5",
+      "position": [
+        99.52,
+        -837.38,
+        -28.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis6_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Peroneus brevis tendon, point 6",
+      "name_ja": "短腓骨筋腱 6",
+      "position": [
+        102.52,
+        -845.38,
+        -17.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis7_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Peroneus brevis tendon, point 7",
+      "name_ja": "短腓骨筋腱 7",
+      "position": [
+        107.52,
+        -851.38,
+        -5.08
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis8_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Peroneus brevis tendon, point 8",
+      "name_ja": "短腓骨筋腱 8",
+      "position": [
+        120.05,
+        -858.52,
+        15.65
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.5
+      }
+    },
+    {
+      "id": "peroneus_brevis9_L",
+      "bone": "metatarsal5_L",
+      "name_en": "Peroneus brevis tendon, point 9",
+      "name_ja": "短腓骨筋腱 9",
+      "position": [
+        121.93,
+        -860.01,
+        19.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 1.0
+      }
     },
     {
       "id": "lisfranc_screw_entry_L",

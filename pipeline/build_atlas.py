@@ -29,6 +29,7 @@ import acetabulum  # noqa: E402
 import arm  # noqa: E402
 import clavicle  # noqa: E402
 import cuff
+import fifth_metatarsal  # noqa: E402
 import foot  # noqa: E402
 import humeral_shaft  # noqa: E402
 import humerus  # noqa: E402
@@ -312,6 +313,7 @@ def main() -> None:
         foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
         pilon.add_pilon(lm, meshes[f"tibia_{s}"], meshes[f"calcaneus_{s}"], s)
         foot.add_forefoot(lm, meshes[f"metatarsal1_{s}"], meshes[f"metatarsal2_{s}"], meshes[f"toe1_{s}"], s)
+        fifth_metatarsal.add_fifth_metatarsal(lm, meshes, s)
         lisfranc.add_lisfranc(lm, meshes, s)
         talus.add_talus(lm, meshes, s)
         ankle_ligaments.add_ankle_ligaments(lm, meshes, s)

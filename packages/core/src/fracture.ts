@@ -62,6 +62,14 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const fwd = normalize(sub(w, scale(leg.up, dot(w, leg.up))));
     return { origin: facet, left: scale(cross(leg.up, fwd), side === "R" ? -1 : 1), up: leg.up, ant: fwd };
   }
+  // 第5中足骨の長軸に沿った座標系: a は基部から骨頭へ、原点は基部の端
+  if (name === "ray5" && atlas.landmarks.has(`metatarsal5_base_${side}`)) {
+    const [base, head] = ["base", "head"].map((x) => atlas.landmark(`metatarsal5_${x}_${side}`).position);
+    const ant = normalize(sub(head, base));
+    const left = normalize(sub([1, 0, 0], scale(ant, ant[0])));
+    const up = cross(ant, left);
+    return { origin: base, left: scale(left, side === "R" ? -1 : 1), up, ant };
+  }
   // 膝蓋骨と肘: 向きは体の軸、原点は膝蓋骨の中心と滑車切痕の底
   const center = name === "patella" ? `patella_center_${side}` : name === "elbow" ? `trochlear_notch_${side}` : "";
   if (center && atlas.landmarks.has(center)) {
@@ -468,6 +476,19 @@ export const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2
 
 /** 足の骨を、下腿の骨片といっしょに動かす */
 const movedFoot = (side: Side, m: FragmentSpec): FractureSpec[] => FOOT_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [m] }));
+
+/** 第5中足骨の骨幹端と骨幹の境の横骨折 (Zone 2)。内側は第4中足骨との関節面に出る (高さと傾きは推定) */
+const JONES: CutPlane = { n: [-0.12, 0, -1], k: -18.5 };
+
+/** 第5中足骨基部骨折 (Jones 骨折)。gap: 外側が開く量に当たる、前足部が内側へ向く角度 (度)、slip: 骨折部の開き (mm)。基部の骨片は動かない。 */
+export function jonesFracture(side: Side, m: { gap?: number; slip?: number } = {}): FractureSpec[] {
+  const frame = `ray5_${side}`;
+  const move: FragmentSpec = { planes: [], pivot: [-9, 0, 19.5], rotate: [0, -(m.gap ?? 0), 0], shift: [0, 0, m.slip ?? 0] };
+  return [
+    { bone: `metatarsal5_${side}`, frame, fragments: [{ planes: [JONES] }, move] },
+    { bone: `toe5_${side}`, frame, fragments: [{ ...move }] },
+  ];
+}
 
 /** 外果: 天蓋の高さで、前下方から後上方へ向かう斜めの骨折 (Weber B)。内果: 天蓋の高さの横骨折 */
 const LATERAL_MALLEOLUS: CutPlane = { n: [0, 0.643, 0.766], k: -231.4 };
