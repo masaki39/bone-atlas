@@ -64,6 +64,9 @@ const TWA_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", 
 const panArthritis: SceneSpec = { ...SNAC, implants: worn("styloid", "radiolunate", "scaphocapitate", "capitolunate") };
 const wristPart = (part: "radius" | "carpus" | "insert") => ({ kind: "wristProsthesis" as const, side: "L" as const, part });
 const wristReplaced: SceneSpec = { soft: none, showResected: false, fractures: totalWristCuts("L"), ghost: ["radius_L", "capitate_L", "hamate_L", "trapezoid_L", "metacarpal2_L", "metacarpal3_L", "pisiform_L", ...TRAPEZIUM], implants: [wristPart("radius"), wristPart("carpus"), wristPart("insert")] };
+/** 手関節の全固定術 (左)。手の甲から見る */
+const FUSION_FOCUS = ["wrist_fusion_plate1_L", "wrist_fusion_plate11_L", "radial_styloid_L", "ulnar_styloid_L"];
+const wristFused: SceneSpec = { soft: none, ghost: ["radius_L", "capitate_L", "metacarpal3_L"], implants: [{ kind: "wristFusionGraft", side: "L" }, { kind: "wristFusionPlate", side: "L" }] };
 
 const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ulnar_styloid_L"];
 /** 横から見たときに重なる右腕 */
@@ -1441,6 +1444,49 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cuts, the shape and size of the components and the direction of the screws. No specific product is shown", "The whole scaphoid is removed here (some designs keep its distal part). Treatment of the ulnar head, fusion of the carpal bones, and bone deformity are not drawn"],
+    },
+  },
+  {
+    id: "total-wrist-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "wrist",
+    name_ja: "手関節の全固定術 (左、背側プレート)",
+    name_en: "Total wrist arthrodesis with a dorsal plate (left)",
+    summary: "手首全体が傷んだときに、橈骨・手根骨・第3中手骨を 1 つにつなげて固める。曲げ伸ばしはなくなるが、痛みがとれて力が入りやすくなる。",
+    points: [
+      "橈骨と舟状骨・月状骨、手根骨どうしの向かい合う面を削り、骨を詰める。背側から長いプレートを当てて留める",
+      "前腕を回す動き (回内・回外) は、遠位橈尺関節が保たれていれば残る",
+      "骨がつく割合は 96〜97%。握力は反対側の 64〜74% と報告されている",
+      "第3手根中手関節は、いっしょに固定するか、またぐだけにするか、またがない短いプレートを使うかの 3 通りがある。またぐだけの方法は、30 か月を過ぎてからの合併症が多かった (52% と 20%)",
+      "動きを残したい、手をあまり酷使しない人では、人工手関節も選べる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_ARM,
+    focus: FUSION_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: panArthritis,
+    after: wristFused,
+    steps: (_, after) => [{ ...after, ghost: [], implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["傷んだ関節面を削り、すき間に骨を詰める", "橈骨から第3中手骨まで、背側のプレートで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "プレートの長さ・幅と、スクリューの本数・位置・太さ (2.9 mm)。特定の製品ではない", "手首はモデルのもとの向き (ほぼまっすぐ) のまま固定した。実際には、すこし背屈させることが多い", "移植骨の位置と量。関節面を削る量と、橈骨の背側の高まり (リスター結節) を平らにする操作は描いていない"],
+    en: {
+      name: "Total wrist arthrodesis with a dorsal plate (left)",
+      summary: "When the whole wrist is worn, the radius, carpal bones and third metacarpal are joined into one solid block. Flexion and extension are lost, but pain is relieved and the hand can bear force.",
+      points: [
+        "The facing surfaces between the radius, scaphoid and lunate and between the carpal bones are prepared and packed with bone graft, and a long dorsal plate holds them",
+        "Forearm rotation is kept if the distal radioulnar joint is preserved",
+        "Union is reported in 96–97%, with a grip strength of 64–74% of the other side",
+        "The third carpometacarpal joint can be fused as well, only bridged, or left alone with a shorter plate. Bridging without fusion had more complications after 30 months (52% vs 20%)",
+        "A total wrist replacement is an alternative for people who want to keep motion and place low demands on the hand",
+      ],
+      steps: ["Prepare the worn surfaces and pack bone graft into the gaps", "Fix with a dorsal plate from the radius to the third metacarpal"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The length and width of the plate and the number, position and diameter (2.9 mm) of the screws; it is not a specific product", "The wrist is fused in the original posture of the model, which is nearly straight. In practice it is often set in slight extension", "The position and amount of bone graft. The bone removed from the joint surfaces and the flattening of Lister's tubercle are not drawn"],
     },
   },
   {

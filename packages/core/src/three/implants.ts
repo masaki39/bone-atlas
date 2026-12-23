@@ -435,6 +435,15 @@ const slapLift = (deg: number): number => {
   return THREE.MathUtils.smoothstep(d, -66, -26) * (1 - THREE.MathUtils.smoothstep(d, 16, 46));
 };
 
+/** 手関節の全固定術で骨のすき間に詰める移植骨の位置 (前腕の局所座標。背側の半分) */
+const WRIST_FUSION_GRAFT: Vec3[] = [
+  [-5, -49.2, 0.9], [-11.5, -47.2, 1.8], [-8, -48.1, 2], [-1.6, -50, 2.1], [-5.1, -47.8, 3.6], [-12.3, -46.1, 4.4], [-7.7, -46.4, 4.7],
+  [-16, -47, 1.5], [-19, -46.5, 2.5], [-17.5, -46.5, 5],
+  [-15.6, -57.6, 1.6], [-18.2, -56.9, 3.3], [-14.9, -54.9, 3.5], [-17.6, -54.9, 5.6],
+  [-11.8, -57.6, 1.9], [-8.8, -58.1, 2.3], [-14.5, -56.2, 2.7], [-5.6, -58.5, 4.4], [-7.3, -56.2, 5.2],
+  [-8.7, -73, -1.6], [-14.3, -74.2, -0.6], [-6.2, -71.8, -0.3], [-11.3, -73.4, 0.4], [-13.9, -73.6, 2],
+];
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -1048,6 +1057,10 @@ export class Implants {
         return this.addAnkleProsthesis(ctx, spec.side, spec.part);
       case "fourCornerScrew":
         return this.addHeadlessScrew(ctx, `${spec.at === "capitolunate" ? "capitate" : "triquetrum"}_${spec.side}`, `four_corner_${spec.at}`, spec.side, 3);
+      case "wristFusionPlate":
+        return this.addContouredPlate(ctx, { bone: `radius_${spec.side}`, prefix: "wrist_fusion_plate", side: spec.side, points: 11, screws: [1, 2, 3, 7, 9, 10, 11], ends: [6, 6], radius: 1.45, name: "wrist-fusion-plate", lift: 0.9 }, () => ({ half: 4.6 }));
+      case "wristFusionGraft":
+        return this.addWristFusionGraft(ctx, spec.side);
       case "fourCornerGraft":
         return this.addFourCornerGraft(ctx, spec.side);
       case "tubercleScrew":
@@ -2109,6 +2122,20 @@ export class Implants {
     };
     for (const a of [2, 4, 6, 8, 10]) for (const [l, u] of [[-17.5, -56.5], [-20.5, -57.5], [-23.5, -57.5]]) put(l + (a % 2) * 0.4, u + (a % 3) * 0.3, a, 1.2);
     this.attach(ctx, `capitate_${side}`, fromLocal(f, [-18, -58, 5]), g);
+  }
+
+  /** 手関節の全固定術の移植骨。橈骨・舟状骨・月状骨・有頭骨・第3中手骨の間のすき間に置いた粒 (位置と量は推定) */
+  private addWristFusionGraft(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `wrist-fusion-graft-${side}`;
+    WRIST_FUSION_GRAFT.forEach(([l, u, a], i) => {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5 + (i % 3) * 0.2, 1), this.materials.graft);
+      m.position.set(...fromLocal(f, [l, u, a]));
+      g.add(m);
+    });
+    this.attach(ctx, `radius_${side}`, fromLocal(f, [-8, -47, 3]), g);
   }
 
   /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */

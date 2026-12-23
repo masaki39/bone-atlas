@@ -24615,6 +24615,277 @@
       }
     },
     {
+      "id": "wrist_fusion_plate1_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, point 1",
+      "name_ja": "手関節固定のプレートの位置 1",
+      "position": [
+        -257.13,
+        51.14,
+        15.29
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate1_tip_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, screw 1 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 1 の先",
+      "position": [
+        -256.51,
+        53.04,
+        26.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate2_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, point 2",
+      "name_ja": "手関節固定のプレートの位置 2",
+      "position": [
+        -257.77,
+        39.36,
+        17.86
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate2_tip_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, screw 2 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 2 の先",
+      "position": [
+        -257.08,
+        41.47,
+        30.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate3_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, point 3",
+      "name_ja": "手関節固定のプレートの位置 3",
+      "position": [
+        -258.41,
+        27.61,
+        20.54
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate3_tip_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, screw 3 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 3 の先",
+      "position": [
+        -257.65,
+        29.92,
+        33.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate4_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, point 4",
+      "name_ja": "手関節固定のプレートの位置 4",
+      "position": [
+        -259.16,
+        13.89,
+        23.66
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate5_R",
+      "bone": "radius_R",
+      "name_en": "Wrist fusion plate, point 5",
+      "name_ja": "手関節固定のプレートの位置 5",
+      "position": [
+        -260.01,
+        -1.78,
+        27.27
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate6_R",
+      "bone": "capitate_R",
+      "name_en": "Wrist fusion plate, point 6",
+      "name_ja": "手関節固定のプレートの位置 6",
+      "position": [
+        -260.64,
+        -13.53,
+        29.97
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate7_R",
+      "bone": "capitate_R",
+      "name_en": "Wrist fusion plate, point 7",
+      "name_ja": "手関節固定のプレートの位置 7",
+      "position": [
+        -261.17,
+        -23.33,
+        32.22
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate7_tip_R",
+      "bone": "capitate_R",
+      "name_en": "Wrist fusion plate, screw 7 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 7 の先",
+      "position": [
+        -260.39,
+        -20.94,
+        46.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate8_R",
+      "bone": "capitate_R",
+      "name_en": "Wrist fusion plate, point 8",
+      "name_ja": "手関節固定のプレートの位置 8",
+      "position": [
+        -261.8,
+        -35.06,
+        35.07
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate9_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Wrist fusion plate, point 9",
+      "name_ja": "手関節固定のプレートの位置 9",
+      "position": [
+        -262.32,
+        -44.83,
+        37.45
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate9_tip_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Wrist fusion plate, screw 9 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 9 の先",
+      "position": [
+        -261.78,
+        -43.18,
+        46.99
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate10_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Wrist fusion plate, point 10",
+      "name_ja": "手関節固定のプレートの位置 10",
+      "position": [
+        -262.85,
+        -54.6,
+        39.83
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate10_tip_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Wrist fusion plate, screw 10 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 10 の先",
+      "position": [
+        -262.32,
+        -52.99,
+        49.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate11_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Wrist fusion plate, point 11",
+      "name_ja": "手関節固定のプレートの位置 11",
+      "position": [
+        -263.32,
+        -64.21,
+        43.15
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": -0.06,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate11_tip_R",
+      "bone": "metacarpal3_R",
+      "name_en": "Wrist fusion plate, screw 11 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 11 の先",
+      "position": [
+        -262.77,
+        -62.54,
+        52.82
+      ],
+      "method": "auto"
+    },
+    {
       "id": "tfcc_upper1_R",
       "bone": "radius_R",
       "name_en": "Triangular fibrocartilage, dorsal edge, point 1",
@@ -53121,6 +53392,277 @@
       "meta": {
         "clearance": 2.79
       }
+    },
+    {
+      "id": "wrist_fusion_plate1_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, point 1",
+      "name_ja": "手関節固定のプレートの位置 1",
+      "position": [
+        256.94,
+        51.57,
+        15.72
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate1_tip_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, screw 1 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 1 の先",
+      "position": [
+        256.58,
+        53.49,
+        26.69
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate2_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, point 2",
+      "name_ja": "手関節固定のプレートの位置 2",
+      "position": [
+        257.56,
+        39.75,
+        18.06
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate2_tip_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, screw 2 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 2 の先",
+      "position": [
+        257.19,
+        41.8,
+        29.76
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate3_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, point 3",
+      "name_ja": "手関節固定のプレートの位置 3",
+      "position": [
+        258.19,
+        27.93,
+        20.4
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate3_tip_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, screw 3 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 3 の先",
+      "position": [
+        257.76,
+        30.3,
+        33.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate4_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, point 4",
+      "name_ja": "手関節固定のプレートの位置 4",
+      "position": [
+        258.91,
+        14.21,
+        23.54
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate5_L",
+      "bone": "radius_L",
+      "name_en": "Wrist fusion plate, point 5",
+      "name_ja": "手関節固定のプレートの位置 5",
+      "position": [
+        259.73,
+        -1.47,
+        27.18
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate6_L",
+      "bone": "capitate_L",
+      "name_en": "Wrist fusion plate, point 6",
+      "name_ja": "手関節固定のプレートの位置 6",
+      "position": [
+        260.34,
+        -13.22,
+        29.9
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate7_L",
+      "bone": "capitate_L",
+      "name_en": "Wrist fusion plate, point 7",
+      "name_ja": "手関節固定のプレートの位置 7",
+      "position": [
+        260.86,
+        -23.02,
+        32.17
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate7_tip_L",
+      "bone": "capitate_L",
+      "name_en": "Wrist fusion plate, screw 7 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 7 の先",
+      "position": [
+        260.43,
+        -20.71,
+        45.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate8_L",
+      "bone": "capitate_L",
+      "name_en": "Wrist fusion plate, point 8",
+      "name_ja": "手関節固定のプレートの位置 8",
+      "position": [
+        261.47,
+        -34.76,
+        34.97
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate9_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Wrist fusion plate, point 9",
+      "name_ja": "手関節固定のプレートの位置 9",
+      "position": [
+        261.98,
+        -44.55,
+        37.3
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate9_tip_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Wrist fusion plate, screw 9 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 9 の先",
+      "position": [
+        261.67,
+        -42.87,
+        46.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate10_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Wrist fusion plate, point 10",
+      "name_ja": "手関節固定のプレートの位置 10",
+      "position": [
+        262.49,
+        -54.33,
+        39.63
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate10_tip_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Wrist fusion plate, screw 10 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 10 の先",
+      "position": [
+        262.19,
+        -52.71,
+        48.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "wrist_fusion_plate11_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Wrist fusion plate, point 11",
+      "name_ja": "手関節固定のプレートの位置 11",
+      "position": [
+        262.97,
+        -63.96,
+        42.88
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.03,
+        "ny": -0.17,
+        "nz": -0.98
+      }
+    },
+    {
+      "id": "wrist_fusion_plate11_tip_L",
+      "bone": "metacarpal3_L",
+      "name_en": "Wrist fusion plate, screw 11 tip",
+      "name_ja": "手関節固定のプレートのスクリュー 11 の先",
+      "position": [
+        262.66,
+        -62.28,
+        52.48
+      ],
+      "method": "auto"
     },
     {
       "id": "tfcc_upper1_L",

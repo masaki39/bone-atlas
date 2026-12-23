@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `total-wrist-arthrodesis`: dorsal plate from the radius to the third metacarpal (`wristFusionPlate`, landmarks `wrist_fusion_plate1`–`11`) and bone graft (`wristFusionGraft`).
 - `valgus-knee` and `distal-femoral-osteotomy`: valgus of the distal femur and its lateral opening-wedge correction (`distalFemoralValgus()`).
 - `total-wrist-arthroplasty`: bone cuts (`totalWristCuts()`) and components (`wristProsthesis`) of a total wrist replacement.
 - `metatarsal-stress-fracture`: a stress fracture of the second metatarsal shaft and its callus (`metatarsalStressFracture()`, `metatarsalCallus`).
