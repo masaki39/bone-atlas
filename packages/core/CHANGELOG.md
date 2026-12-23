@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `congenital-tibial-pseudarthrosis` and `congenital-pseudarthrosis-surgery`, with `FractureSpec.waist` (a thinned part of a shaft), `congenitalTibialPseudarthrosis`, `tibialHamartoma`, `tibialRod` and `tibialCuffGraft`.
 - `dorsal-wrist-ganglion` and `ganglion-excision`, with `wristGanglion`.
 - `hip-stem-loosening` and `revision-hip-arthroplasty`, with `stemMembrane` (the resorbed gap and membrane around a loose hip stem).
 - `coracoid-fracture` and `coracoid-fixation`, with `coracoidFracture`, `coracoidScrew` and `acWire`.
