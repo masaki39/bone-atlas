@@ -690,6 +690,10 @@
 | 外後頭隆起の厚さ | 平均およそ 16 mm (16.1 mm と 16.15 mm) | 一致 (全文 2 件) | [PMC6197469](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197469)、[PMC9388808](https://pmc.ncbi.nlm.nih.gov/articles/PMC9388808) |
 | 後頭頸椎固定のあとの飲み込みにくさ | 早期に 26.4%。C1–C2 固定のおよそ 2 倍 | 一致 (全文 2 件) | [PMC10140007](https://pmc.ncbi.nlm.nih.gov/articles/PMC10140007)、[PMC12676245](https://pmc.ncbi.nlm.nih.gov/articles/PMC12676245) |
 | 頭の角度と飲み込みにくさ | 後頭骨と C2 のなす角が手術前より小さくなると起こりやすい | 一致 (全文。7 研究のうち 6 件) | [PMC10140007](https://pmc.ncbi.nlm.nih.gov/articles/PMC10140007) |
+| 歯突起後方の偽腫瘍 (リウマチ以外) の年齢と厚さ | 平均 73 歳、厚さは平均 8.1 mm。19 人中 12 人に前・後縦靱帯の骨化 | 一致 (全文) | [PMC8021830](https://pmc.ncbi.nlm.nih.gov/articles/PMC8021830) |
+| 偽腫瘍とする厚さ | 4 mm 以上 | 一致 (全文) | [PMC12518895](https://pmc.ncbi.nlm.nih.gov/articles/PMC12518895) |
+| 固定のあとの偽腫瘍の厚さ | 3 か月 77%、6 か月 68%、12 か月 46% | 一致 (全文) | [PMC8021830](https://pmc.ncbi.nlm.nih.gov/articles/PMC8021830) |
+| 嚢胞のある偽腫瘍 | 縮むのが遅く、3 か月で変わらなくても 1 年で縮む | 一致 (全文) | [PMC12518895](https://pmc.ncbi.nlm.nih.gov/articles/PMC12518895) |
 
 ## 作者が確認した推定値
 

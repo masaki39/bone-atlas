@@ -377,6 +377,16 @@ export class SoftTissue {
         if (d > 0) centers[i].addScaledVector(back.normalize(), d * grown);
       });
     }
+    // 歯突起の後ろのかたまりも、C1 の高さで後ろへ押す。後弓を切除していれば、もとの後弓の位置まで動ける
+    (this.spec.masses ?? []).forEach((m, i) => {
+      const k = c.anchors.findIndex((x) => x.level === "C1");
+      if (m.site !== "dens" || k < 0) return;
+      const back = anchorWorld(ctx, c.anchors[k].b).sub(anchorWorld(ctx, c.anchors[k].a));
+      const half = back.length() / 2;
+      const r = duraRadius("C1", shift.C1 ?? 1);
+      const d = Math.min((m.size ?? 5) + 0.3 + r - half, half - r - 0.5);
+      if (d > 0) centers[k].addScaledVector(back.normalize(), d * this.size(`mass-${i}`));
+    });
     // 後方の血腫・膿瘍があると、逆に前へ押される
     const e = this.spec.epidural;
     if (e) {
@@ -490,7 +500,7 @@ export class SoftTissue {
       this.extra.push(mesh);
       this.name(id, mesh);
       // 脊柱管へ出るものは椎体の後面から、ほかは中心から大きくする
-      this.scaled.push({ name: id, mesh, full: mesh.matrix.clone(), from: new THREE.Vector3(0, 0, m.site === "epidural" ? 1 : 0) });
+      this.scaled.push({ name: id, mesh, full: mesh.matrix.clone(), from: new THREE.Vector3(0, 0, m.site === "epidural" || m.site === "dens" ? 1 : 0) });
     };
     switch (m.site) {
       case "body":
@@ -498,6 +508,13 @@ export class SoftTissue {
       case "epidural": {
         const t = m.size ?? 5;
         return put([0, uc, f.aPost + 1 - t / 2], [f.laminaHalf * 0.85, h * 0.5, t / 2 + 1]);
+      }
+      case "dens": {
+        // 歯突起の後面 (環椎横靱帯の所) から後ろへ張り出す。上下・左右の広がりは推定
+        if (!ctx.atlas.landmarks.has("C1_canal_ant")) return;
+        const t = m.size ?? 5;
+        const [l, w, a] = toLocal(f, ctx.local("C1_canal_ant"));
+        return put([l, w - 1, a + 1 - t / 2], [8.5, 9.5, t / 2 + 1]);
       }
       case "paravertebral":
         for (const side of m.side ? [s] : [1, -1]) put([side * (f.halfWidth + 3 * k), inf, ac - 2], [7 * k, h * 0.8 * k, f.depth * 0.36 * k]);
@@ -850,7 +867,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|tumor-intradural)/.test(o.name)), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|tumor-intradural)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {

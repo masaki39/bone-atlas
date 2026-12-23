@@ -145,6 +145,8 @@ export const OVER_THE_TOP = { depth: 5, lateral: 13, slope: 0.55 };
 /** Ponte 骨切りの V 字: 上位椎の縁 (下終板から下へ)・下位椎の縁 (上終板から下へ) の正中での高さ (椎体高に対する割合) と、外へ 1 mm につき上がる量。推定 (見て合わせた形) */
 export const PONTE = { lower: 0.1, upper: 0.1, slope: 0.5 };
 
+/** C1 の後弓を切除する、正中からの幅 (mm)。推定 */
+const C1_ARCH_HALF = 12;
 /** 椎弓の下部だけを切除するとき (laminectomy の part: "inferior") の上の縁: 下終板からの高さ (椎体高に対する割合)。頭側の椎弓は左右がつながったまま残る。推定 */
 export const LAMINA_BRIDGE = 0.28;
 
@@ -348,6 +350,8 @@ export function cutTree(cut: CutSpec, f: VertebraFrame): CutTree | null {
     case "laminectomy": {
       // 腰椎は開窓と同じく関節突起間部の外側を残し、奥 (脊柱管側) ほど広くする
       const spineRegion = regionOf(f.bone);
+      // C1 は後弓だけを取る。椎骨動脈が乗る溝 (正中から 15 mm あまり) の手前まで
+      if (f.bone === "C1") return region([{ n: [0, 0, 1], k: f.aCanalPost + 9 }, { n: [1, 0, 0], k: cut.halfWidth ?? C1_ARCH_HALF }, { n: [-1, 0, 0], k: cut.halfWidth ?? C1_ARCH_HALF }]);
       const lumbar = spineRegion === "lumbar" && cut.halfWidth === undefined;
       // 頸椎は椎弓形成と同じく、椎弓と外側塊の境目で切る (外側塊はスクリューのために残す)
       const half = cut.halfWidth ?? (lumbar ? lateralLimit : spineRegion === "cervical" ? laminaHinge(f).l : f.laminaHalf);

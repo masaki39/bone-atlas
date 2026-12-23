@@ -40,6 +40,12 @@ const SETTLED: SceneSpec = { pose: { joints: { C1: { cranialShift: -12, anterior
 /** 牽引と固定で戻したあとに残る沈み */
 const RESTORED: Pose = { joints: { C1: { cranialShift: -3, anteriorShift: 0.5 } } };
 
+/** 歯突起後方の偽腫瘍: 厚さ (mm) と、固定のあと 1 年で縮んだ厚さ */
+const PSEUDOTUMOR = 8;
+const SHRUNK = 3.7;
+const pseudotumor = (size: number, cord: number): SceneSpec => ({ soft: { masses: [{ bone: "C2", tissue: "pannus", site: "dens", size }], cordCompression: { C1: cord } } });
+const PSEUDO_FIXED: SceneSpec = { cuts: [{ bone: "C1", kind: "laminectomy" }], implants: [...bilateralScrews(["C1"], "lateralMass"), ...bilateralScrews(["C2"]), ...bilateralRods(3.5)] };
+
 const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
 /** 両側脱臼: 下関節突起が下位の上関節突起を乗り越えて前へ落ちる。後弯のぶん、下位頸椎を少し伸展して視線を保つ。 */
@@ -398,6 +404,92 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       afterLabel: "Reduced and fused",
       steps: ["Place the plate and screws", "Lift the head to reduce", "Place the rods"],
       assumptions: [STEP_ASSUMPTION_EN, "Reduction is assumed to come from traction before or during surgery, leaving 3 mm of settling", "The lower end of the fusion (C3), the shape and position of the plate, and the length of the occipital screws (7.5 mm, to fit the bone of this model)", "Removal of the C1 arch, foramen magnum decompression and bone graft are not drawn", "No movement is assumed between occiput and atlas, and collapse of the atlantoaxial joints is not drawn"],
+    },
+  },
+  {
+    id: "retro-odontoid-pseudotumor",
+    category: "disease",
+    topic: "lesion",
+    region: "cervical",
+    name_ja: "歯突起後方の偽腫瘍",
+    name_en: "Retro-odontoid pseudotumor",
+    summary: "環軸関節に負担がかかり続け、歯突起の後ろの靱帯のまわりに、腫瘍ではない組織 (橙) が増える。C1 の高さで脊髄を前から押す。正中で切って左から見た図。",
+    points: [
+      "リウマチのほか、下の頸椎が固まって環軸関節に動きが集まる人に多い。ある報告では、リウマチ以外の 19 人のうち 12 人に前縦靱帯か後縦靱帯の骨化があった",
+      "リウマチ以外では高齢者に多い (同じ報告で平均 73 歳)",
+      "MRI で歯突起の後ろの厚さが 4 mm 以上なら偽腫瘍とする定義がある。手術になった例の平均は約 8 mm",
+      "手の使いにくさや歩きにくさなど、頸髄症の症状で見つかる。下の頸椎の狭窄だけを見て見落とさないよう、C1 まで必ず見る",
+      "髄膜腫などの本物の腫瘍、感染、石灰の沈着 (CPPD) と見分ける",
+    ],
+    groups: ["cervical"],
+    focus: ["C1", "C2", "C3", "C4"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: m("PADI", "ADI"),
+    before: {},
+    after: pseudotumor(PSEUDOTUMOR, 0.68),
+    beforeLabel: "正常",
+    afterLabel: "偽腫瘍",
+    assumptions: ["かたまりの上下・左右の広がりと形。厚さ (8 mm) は報告の平均に合わせた", "脊髄の圧迫の程度", "環軸関節のゆるみと、下の頸椎の変化は描いていない"],
+    en: {
+      name: "Retro-odontoid pseudotumor",
+      summary: "Lasting stress on the atlantoaxial joint makes tissue that is not a tumour (orange) build up around the ligaments behind the dens. It presses on the cord from the front at C1. Cut in the midline and seen from the left.",
+      points: [
+        "Besides rheumatoid arthritis, it is common when the lower neck is stiff and motion is concentrated at C1/2. In one report 12 of 19 patients without rheumatoid arthritis had ossified anterior or posterior longitudinal ligaments",
+        "Patients without rheumatoid arthritis tend to be old (mean 73 years in the same report)",
+        "One definition is 4 mm or more of tissue behind the dens on MRI. The mean in operated patients was about 8 mm",
+        "It is found through myelopathy: clumsy hands or an unsteady gait. Always look up to C1 so that it is not missed behind stenosis lower down",
+        "Tell it from true tumours such as meningioma, infection and crystal deposits (CPPD)",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Pseudotumor",
+      assumptions: ["The height, width and shape of the mass. Its thickness (8 mm) follows the reported mean", "The degree of cord compression", "Laxity at C1/2 and changes in the lower neck are not drawn"],
+    },
+  },
+  {
+    id: "retro-odontoid-pseudotumor-fusion",
+    category: "surgery",
+    topic: "fusion",
+    region: "cervical",
+    name_ja: "歯突起後方の偽腫瘍の C1 後弓切除と C1–C2 固定",
+    name_en: "C1 laminectomy and C1–C2 fusion for retro-odontoid pseudotumor",
+    summary: "かたまりには触らず、C1 の後弓を切除して脊髄を後ろへ逃がし、C1 と C2 を固定する。動きが止まると、かたまりは自然に縮んでいく。正中で切って左から見た図。",
+    points: [
+      "前から取り出す手術は負担が大きい。後ろから除圧と固定をすれば、多くは縮むのを待てる",
+      "厚さは固定の 3 か月後に 77%、6 か月後に 68%、12 か月後に 46% になった (手術前を 100% として)。1 年を過ぎると、それ以上はあまり変わらない",
+      "嚢胞の成分があると縮むのが遅い。3 か月の MRI で変わらなくても、1 年で縮むことがある",
+      "環軸関節がゆるんでいなければ、後弓の切除だけで済ませることもある。ただし、縮まない例がある",
+      "C1/2 を固定すると、頸椎の回旋のおよそ半分が失われる",
+    ],
+    groups: ["cervical"],
+    focus: ["C1", "C2", "C3", "C4"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [],
+    before: pseudotumor(PSEUDOTUMOR, 0.68),
+    after: { ...PSEUDO_FIXED, ...pseudotumor(SHRUNK, 0.95), showResected: false },
+    steps: () => [
+      { ...pseudotumor(PSEUDOTUMOR, 0.8), cuts: PSEUDO_FIXED.cuts },
+      { ...pseudotumor(PSEUDOTUMOR, 0.8), ...PSEUDO_FIXED, showResected: false },
+    ],
+    stepLabels: ["C1 の後弓を切除して脊髄を逃がす", "C1 と C2 をスクリューとロッドで固定する", "1 年でかたまりが縮む"],
+    beforeLabel: "手術前",
+    afterLabel: "術後 1 年",
+    assumptions: [STEP_ASSUMPTION, "かたまりの形と、除圧の前後の脊髄の形", "縮んだあとの厚さ (3.7 mm) は、12 か月で 46% という報告に合わせた。縮み方には個人差がある", "後弓を切除する幅 (正中から左右 12 mm)。移植骨は描いていない"],
+    en: {
+      name: "C1 laminectomy and C1–C2 fusion for retro-odontoid pseudotumor",
+      summary: "The mass is left alone. The posterior arch of C1 is removed so that the cord can move back, and C1 is fixed to C2. Once motion stops, the mass shrinks by itself. Cut in the midline and seen from the left.",
+      points: [
+        "Removing it from the front is a demanding operation. With decompression and fusion from behind, most masses can be left to shrink",
+        "Thickness fell to 77% at 3 months, 68% at 6 months and 46% at 12 months after fixation (100% before surgery), with little further change after one year",
+        "Cystic masses shrink later: an unchanged MRI at 3 months may still improve by one year",
+        "If C1/2 is stable, laminectomy alone may be chosen, but some masses then fail to shrink",
+        "Fusing C1/2 removes about half of neck rotation",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "One year later",
+      steps: ["Remove the posterior arch of C1 to free the cord", "Fix C1 to C2 with screws and rods", "The mass shrinks over a year"],
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the mass and of the cord before and after decompression", "The final thickness (3.7 mm) follows a report of 46% at 12 months; shrinkage varies between people", "The width of the arch removed (12 mm on each side of the midline). The bone graft is not drawn"],
     },
   },
   {
