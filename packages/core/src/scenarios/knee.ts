@@ -1,4 +1,4 @@
-import { tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
+import { prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -91,6 +91,10 @@ const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFr
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
+/** オスグッド病 (左)。ossicles: 骨片が残る、tubercle: 結節の張り出し */
+const OSGOOD_FOCUS = ["patella_band1_L", "patellar_tendon6_L", "tibial_tubercle_screw2_tip_L", "lateral_epicondyle_L"];
+const osgood = (ossicles: boolean, tubercle: number): SceneSpec => ({ soft: none, fractures: [prominentTubercle("L", tubercle)], jointLigaments: [{ kind: "patellarTendon", side: "L", ...(ossicles && { swollen: true }) }, ...(ossicles ? [{ kind: "tubercleOssicles" as const, side: "L" as const }] : [])] });
+
 /** 髄内釘のあとの、脛骨骨幹部の偽関節 (左) */
 const TIBIAL_NONUNION_FOCUS = ["tibial_nail1_L", "tibial_lock2_tip_L", "tibial_lock4_tip_L", "medial_malleolus_L"];
 const tibialNail = (state: { thick?: boolean; loose?: boolean }): ImplantSpec[] => [{ kind: "tibialNail", side: "L", ...state }, ...([1, 2, 3, 4] as const).map((index): ImplantSpec => ({ kind: "tibialLock", side: "L", index, ...(state.loose && { loose: true }) }))];
@@ -1215,6 +1219,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (6.5 mm) of the screws and the shape of the metaphyseal fragment"],
+    },
+  },
+  {
+    id: "osgood-schlatter",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "オスグッド病 (左)",
+    name_en: "Osgood–Schlatter disease (left)",
+    summary: "成長期に、膝蓋腱がくり返し脛骨結節を引っぱって起こる。結節が前に張り出し、腱の付着部が腫れ (赤)、腱の裏に小さな骨片ができる。青は成長軟骨。",
+    points: [
+      "運動をよくする 8〜15 歳に多い。診断される年齢の山は、男子 12 歳、女子 11 歳",
+      "走る、跳ぶ、ひざまずく動きで結節が痛み、押しても痛い",
+      "安静・運動量の調整・太ももの裏の筋のストレッチと前の筋の強化が治療の中心",
+      "成長が終わるころに治まることが多いが、平均 9 年後にも 24% に症状が残ったという報告がある",
+      "約 10% では骨片がつかずに残り、大人になってもひざまずくと痛むことがある",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: OSGOOD_FOCUS,
+    view: "left",
+    measures: [],
+    before: { ...osgood(false, 0), implants: TUBERCLE_CHILD.implants },
+    after: { ...osgood(true, 1), implants: TUBERCLE_CHILD.implants },
+    beforeLabel: "正常 (成長期)",
+    afterLabel: "オスグッド病",
+    assumptions: [CHILD_BONES[0], "結節の張り出し (6 mm) と、骨片の数・大きさ・位置", "腱の腫れと、腱が前へ持ち上がる量"],
+    en: {
+      name: "Osgood–Schlatter disease (left)",
+      summary: "During growth, the patellar tendon pulls repeatedly on the tibial tubercle. The tubercle becomes prominent, the tendon insertion swells (red) and small ossicles form behind the tendon. The growth plate is blue.",
+      points: [
+        "Common in active children aged 8–15 years. Diagnosis peaks at 12 years in boys and 11 in girls",
+        "The tubercle hurts on running, jumping and kneeling, and is tender to touch",
+        "Treatment centres on rest, adjusting activity, and stretching the hamstrings and strengthening the quadriceps",
+        "It often settles as growth ends, but in one report 24% still had symptoms after a mean of 9 years",
+        "In about 10% the ossicle does not fuse, and kneeling may stay painful into adulthood",
+      ],
+      beforeLabel: "Normal (growing)",
+      afterLabel: "Osgood–Schlatter disease",
+      assumptions: [CHILD_BONES[1], "The prominence of the tubercle (6 mm) and the number, size and position of the ossicles", "The swelling of the tendon and how far it is lifted forwards"],
+    },
+  },
+  {
+    id: "tubercle-ossicle-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "オスグッド病の遺残骨片の摘出 (左、成人)",
+    name_en: "Ossicle excision for unresolved Osgood–Schlatter disease (left, adult)",
+    summary: "成長が終わっても痛みが残る例で、膝蓋腱の裏の骨片を取り、張り出した脛骨結節を削って平らにする。",
+    points: [
+      "保存治療を続けても、ひざまずくときの痛みが残る場合に行う",
+      "成長期の子どもには手術の利点が乏しいとされ、成長軟骨が閉じてから考える",
+      "骨片の摘出が基本で、いっしょに傷んだ滑液包を取る。結節を削るかどうかは例による",
+      "腱を縦に分けて開く方法と、関節鏡で行う方法がある",
+      "総説 (手術の 6 論文) では 79〜100% が日常の動作に戻った。合併症は 0〜75.8% と報告の差が大きく、感染や傷あとの問題が多い",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: OSGOOD_FOCUS,
+    view: "left",
+    measures: [],
+    before: osgood(true, 1),
+    after: osgood(false, 0.1),
+    steps: () => [osgood(false, 1)],
+    stepLabels: ["腱の裏の骨片と傷んだ滑液包を取る", "張り出した結節を削る"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "結節の張り出しと削る量", "骨片の数・大きさ・位置", "腱を分けた所や滑液包は描いていない。腫れは骨片を取ると同時に引くように描いた"],
+    en: {
+      name: "Ossicle excision for unresolved Osgood–Schlatter disease (left, adult)",
+      summary: "When pain persists after growth has ended, the ossicles behind the patellar tendon are removed and the prominent tibial tubercle is shaved flat.",
+      points: [
+        "Done when kneeling stays painful despite conservative treatment",
+        "Surgery seems to offer little benefit to a growing child, so it is considered after the growth plate has closed",
+        "Removing the ossicle is the standard step, along with the irritated bursa. Shaving the tubercle is optional",
+        "It can be done open, by splitting the tendon lengthwise, or arthroscopically",
+        "In a review of six surgical papers, 79–100% returned to daily activities. Complications varied widely, from 0 to 75.8%, with infection and scar problems common",
+      ],
+      steps: ["Remove the ossicles and the irritated bursa behind the tendon", "Shave the prominent tubercle"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The prominence of the tubercle and the amount shaved", "The number, size and position of the ossicles", "The split in the tendon and the bursa are not drawn. The swelling is drawn as settling when the ossicles are removed"],
     },
   },
   {

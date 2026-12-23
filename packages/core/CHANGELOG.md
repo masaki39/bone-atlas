@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `osgood-schlatter` and `tubercle-ossicle-excision`, with `prominentTubercle`, `tubercleOssicles` and `patellarTendon.swollen`.
 - `tibial-shaft-nonunion` and `tibial-exchange-nailing`, with `tibialNonunion`, `tibialShaftCallus` and `tibialNail.thick`.
 - `simple-bone-cyst` and `bone-cyst-elastic-nailing`, with `cysticHumerus`, `humeralBoneCyst` and `humeralElasticNail`.
 - `freiberg-disease` and `freiberg-osteotomy`, with `freibergDisease` and `freibergWires`.

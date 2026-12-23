@@ -735,6 +735,11 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
   ];
 }
 
+/** オスグッド病で張り出した脛骨結節。amount: 1 で張り出し、0 で平ら (張り出しの量は推定) */
+export function prominentTubercle(side: Side, amount = 1): FractureSpec {
+  return { bone: `tibia_${side}`, fragments: [], bump: { center: [13, -25, 31], dir: [0, 0.15, 1], half: 60, radius: 17, rise: 6, swell: true, amount, fine: true } };
+}
+
 /** 脛骨骨幹部の偽関節。骨折線にすき間 (mm。推定) が残り、腓骨は治っている。grafted: 髄腔を削って出た骨のくずが、すき間を埋めた状態 */
 export const TIBIAL_NONUNION = { plane: TIBIAL_SHAFT, gap: 2.6 };
 export function tibialNonunion(side: Side, grafted?: boolean): FractureSpec {

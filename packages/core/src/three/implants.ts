@@ -1026,7 +1026,7 @@ export class Implants {
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "patellarTendon":
-        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null);
+        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null, !!spec.swollen);
       case "quadricepsTendon":
         return this.addExtensorTendons(ctx, spec.side, spec.torn ? "quadriceps" : null);
       case "patellarTunnels":
@@ -1234,6 +1234,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "tubercleOssicles":
+        return this.addTubercleOssicles(ctx, spec.side);
       case "tibialShaftCallus":
         return this.addTibialShaftCallus(ctx, spec.side);
       case "humeralBoneCyst":
@@ -1865,6 +1867,26 @@ export class Implants {
       mesh.name = `femoral-shaft-callus${end > 0 ? 1 : 2}-${side}`;
       this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_${end > 0 ? "prox" : "dist"}_${side}`), mesh);
     }
+  }
+
+  /** オスグッド病の骨片。脛骨結節の上で、膝蓋腱の裏にある (数・大きさ・位置は推定) */
+  private addTubercleOssicles(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `tubercle-ossicles-${side}`;
+    for (const [c, r] of [[[15, -12, 36.4], [6.5, 4.6, 3]], [[9, -5.5, 34.2], [3.6, 2.8, 2.2]]] as const) {
+      const bone = new THREE.SphereGeometry(1, 32, 22);
+      const p = bone.getAttribute("position");
+      for (let i = 0; i < p.count; i++) {
+        const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+        const k = 1 + 0.06 * Math.sin(4 * x + 2 * z) + 0.05 * Math.sin(5 * z - 3 * y);
+        p.setXYZ(i, ...fromLocal(f, [c[0] + (side === "R" ? -1 : 1) * x * k * r[0], c[1] + y * k * r[1], c[2] + z * k * r[2]]));
+      }
+      bone.computeVertexNormals();
+      g.add(new THREE.Mesh(bone, this.materials.ossicle));
+    }
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [15, -12, 20]), g);
   }
 
   /** 脛骨の偽関節の仮骨。斜めの骨折線の上下に張り出すが、橋渡しにはなっていない (大きさと形は推定) */
@@ -4512,14 +4534,14 @@ export class Implants {
   }
 
   /** 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。torn: 切れた腱。膝蓋腱は膝蓋骨の下端で、大腿四頭筋腱は膝蓋骨の 12 mm 上で切れて筋が 28 mm 縮む (太さと筋の形、高さと量は推定) */
-  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null): void {
+  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null, swollen = false): void {
     // 切れていない膝蓋腱は、膝蓋骨と、脛骨結節 (裂離していればその骨片) のいまの位置を結ぶ
     const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side).map((q, i, all) => {
       if (torn) return q;
       const base = ctx.segmentFor(`tibia_${side}`, all[4].p.toArray());
       const seg = ctx.segmentFor(i < 2 ? `patella_${side}` : `tibia_${side}`, i < 2 ? ctx.local(`patella_center_${side}`) : all[4].p.toArray());
       for (const x of [seg, base]) x.updateWorldMatrix(true, false);
-      return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())) };
+      return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())).add(new THREE.Vector3(0, 0, swollen ? [0, 2.5, 6, 4, 1, 0][i] : 0)) };
     });
     const quad = this.bellyPath(ctx, "quadriceps", 6, side);
     if (!tendon.length || !quad.length) return;
@@ -4550,6 +4572,7 @@ export class Implants {
       // 大腿四頭筋腱が切れると膝蓋骨が下がるので (量は推定)、膝蓋骨に付く端もいっしょに下げてたるませる
       const slack = new THREE.Vector3(0, -4, 1);
       below.add(mesh(torn ? tendon.map((q, i) => (i < 2 ? { ...q, p: q.p.clone().add(slack) } : q)) : tendon, this.materials.tendon, [3, 3]));
+      if (swollen) below.add(mesh(tendon.slice(2, 5), this.materials.inflamed, [6, 6], 1.12));
     }
     this.attach(ctx, `patella_${side}`, ctx.local(`patella_center_${side}`), above);
     this.attach(ctx, `tibia_${side}`, tendon[4].p.toArray(), below);

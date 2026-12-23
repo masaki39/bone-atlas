@@ -607,6 +607,9 @@
 | 脛骨骨幹部の偽関節の頻度 | 髄内釘のあと、閉鎖骨折 0〜7%・開放骨折 8〜32% | 一致 (全文) | [PMC13171982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171982) |
 | 脛骨偽関節の髄内釘の入れ替えの成績 | 骨癒合 76〜96%、多施設の 63 例では 75% (平均 9.8 か月) | 一致 (全文) | [PMC7431313](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431313)、[PMC13171982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171982) |
 | 髄内釘の入れ替えの方法と条件 | 前より 2 mm 以上太く削る。骨の接触が 50% 未満だと失敗が増える。腓骨の部分切除は意見が分かれる | 一致 (全文) | [PMC7431313](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431313) |
+| オスグッド病の年齢 | 8〜15 歳の運動をする子に多い。山は男子 12 歳、女子 11 歳 | 一致 (全文) | [PMC8869186](https://pmc.ncbi.nlm.nih.gov/articles/PMC8869186) |
+| オスグッド病の経過 | 成長の終わりに治まることが多い。約 10% で骨片が残る。9 年後に 24% で症状が残った | 一致 (全文。24% は引用された数値で、もとの論文は未読) | [PMC5063719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5063719)、[PMC6823982](https://pmc.ncbi.nlm.nih.gov/articles/PMC6823982) |
+| オスグッド病の手術 | 成長期の手術は利点が乏しい。骨片の摘出が標準で結節の切除は任意。日常動作への復帰 79〜100%、合併症 0〜75.8% | 一致 (全文) | [PMC5063719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5063719)、[PMC12957582](https://pmc.ncbi.nlm.nih.gov/articles/PMC12957582) |
 
 ## 作者が確認した推定値
 
