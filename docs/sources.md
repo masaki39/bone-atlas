@@ -553,6 +553,9 @@
 | reverse Hill–Sachs 損傷の大きさと治療 | 25% 未満は保存、25〜40% は McLaughlin 変法 (50% までとする報告もある)、40〜50% を超えると人工関節 | 一致 (全文) | [PMC13382454](https://pmc.ncbi.nlm.nih.gov/articles/PMC13382454)、[PMC6197171](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197171)、[PMC11012447](https://pmc.ncbi.nlm.nih.gov/articles/PMC11012447) |
 | ハムストリング付着部断裂の手術の目安 | 3 本の断裂、または 2 本の断裂で 2 cm を超える縮み。4〜6 週までが望ましい | 一致 (全文) | [PMC9134830](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134830)、[PMC12808587](https://pmc.ncbi.nlm.nih.gov/articles/PMC12808587) |
 | ハムストリング付着部の修復の成績 | 1530 例。満足 92.6%、再断裂 1.2%、坐骨神経の障害 3.5%。急性期の修復で少ない | 一致 (全文) | [PMC9134830](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134830) |
+| 大腿骨の前捻角の正常 | 成人 5〜20° (CT) | 一致 (全文) | [PMC13186616](https://pmc.ncbi.nlm.nih.gov/articles/PMC13186616) |
+| 膝蓋骨の不安定に対する大腿骨の減捻骨切り | 12 研究・310 例・325 膝。手術の目安は 20〜30°、直した角度 14〜29°、再脱臼 0.3%、インプラント・骨切りの合併症 1.2% | 一致 (全文) | [PMC11106799](https://pmc.ncbi.nlm.nih.gov/articles/PMC11106799) |
+| 子どもの内股の自然経過 | 多くは成長とともに良くなり、装具や靴の効果の証拠は乏しい | 未照合 (一般的な記載) | — |
 
 ## 作者が確認した推定値
 
