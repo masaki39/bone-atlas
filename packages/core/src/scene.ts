@@ -105,7 +105,7 @@ export interface FractureSpec {
    * center があれば原点の代わりにそこから測る (踵骨の後上方の突出など)。
    * 面を半径 radius − 4 から radius + rise まで (中心ほど高く) 埋める。もとから外にある面は動かない。amount: 0 でもとの形、1 で膨らんだ形
    */
-  bump?: { center?: [number, number, number]; dir: [number, number, number]; half: number; radius: number; rise: number; amount: number };
+  bump?: { center?: [number, number, number]; dir: [number, number, number]; half: number; radius: number; rise: number; amount: number; /** 骨の面が粗い所で、膨らむ範囲だけを細かく割って滑らかにする */ fine?: boolean };
   /**
    * 骨頭を平たくする (ペルテス病)。center: 骨頭の中心、base: center からの高さ (mm)。これより上を縮める。
    * loss: 高さの減る割合、lateral: 外側の柱でさらに減る割合、widen: 外側と前後へ広がる割合。amount: 0 でもとの形、1 で平たい形
@@ -291,6 +291,7 @@ export type ImplantSpec =
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
+  | { kind: "mtp1Plate" | "mtp1LagScrew"; side: Side } // 母趾 MTP 関節固定術の背側プレートと、引き寄せスクリュー
   | { kind: "metatarsal1Plate"; side: Side } // 第 1 中足骨の近位骨切りの内側のプレートとスクリュー
   | { kind: "calcanealPlate"; side: Side } // 踵骨骨折の外側のプレートとスクリュー
   | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)

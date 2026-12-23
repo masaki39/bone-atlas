@@ -62,6 +62,13 @@ function computeAxes(atlas: Atlas, bone: string): Axes | null {
     const fwd = normalize(sub(w, scale(leg.up, dot(w, leg.up))));
     return { origin: facet, left: scale(cross(leg.up, fwd), side === "R" ? -1 : 1), up: leg.up, ant: fwd };
   }
+  // 母趾の MTP 関節 (強剛母趾を書く座標系): 原点は第1中足骨の骨頭の中心、a は中足骨の軸の遠位、u は背側
+  if (name === "mtp1" && atlas.landmarks.has(`metatarsal1_head_${side}`)) {
+    const [base, head] = ["base", "head"].map((x) => atlas.landmark(`metatarsal1_${x}_${side}`).position);
+    const ant = normalize(sub(head, base));
+    const left = normalize(sub([1, 0, 0], scale(ant, ant[0])));
+    return { origin: head, left: scale(left, side === "R" ? -1 : 1), up: cross(ant, left), ant };
+  }
   // 第5中足骨の長軸に沿った座標系: a は基部から骨頭へ、原点は基部の端
   if (name === "ray5" && atlas.landmarks.has(`metatarsal5_base_${side}`)) {
     const [base, head] = ["base", "head"].map((x) => atlas.landmark(`metatarsal5_${x}_${side}`).position);
@@ -1071,6 +1078,40 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
       ],
     },
     { bone: `toe1_${side}`, frame, osteotomy: true, fragments: [{ planes: [], pivot: MTP1, rotate: [0, valgus, 0], shift: minus(joint, MTP1) }] },
+  ];
+}
+
+/** 強剛母趾 (座標系 "mtp1")。母趾が反る中心と、骨頭の背側 (約 1/4)・基節骨の背側の縁を切る面。pipeline/hallux_rigidus.py と同じ値 */
+const MTP1_CENTER: Local = [0.5, 0, -1];
+const CHEILECTOMY: CutPlane[] = [{ n: [0, 0.982, 0.19], k: 5.5 }, { n: [0, 0, 1], k: -16 }];
+const PHALANX_SPUR: CutPlane[] = [{ n: [0, 0.986, -0.164], k: 7 }, { n: [0, 0, -1], k: -18 }];
+
+/** 母趾 MTP 関節固定術で固定する位置。pipeline/hallux_rigidus.py の FUSED と同じ値。骨棘は切ってあるので膨らみは 0 (残すと、プレートの点も一緒に持ち上がる) */
+export const MTP1_FUSED = { spur: 0, dorsiflexion: 6, valgus: -5, close: 2.5, trimmed: true };
+
+/**
+ * 強剛母趾。spur: 背側の骨棘 (0〜1)、dorsiflexion: 母趾を反らせる角度と valgus: 外側へ傾ける角度 (もとの向きから。度)、
+ * close: 関節の隙間が狭くなる量 (mm。負で広がる)、trimmed: 骨頭の背側と骨棘を切り取る (関節唇切除術)。
+ */
+export function halluxRigidus(side: Side, m: { spur?: number; dorsiflexion?: number; valgus?: number; close?: number; trimmed?: boolean } = {}): FractureSpec[] {
+  const { spur = 0, dorsiflexion = 0, valgus = 0, close = 0, trimmed = false } = m;
+  const toe = { pivot: MTP1_CENTER, rotate: [-dorsiflexion, valgus, 0] as Local, shift: [0, 0, -close] as Local };
+  const frame = `mtp1_${side}`;
+  return [
+    {
+      bone: `metatarsal1_${side}`,
+      frame,
+      osteotomy: true,
+      bump: { center: [0.5, 1, 0], dir: [0.1, 0.98, 0.1], half: 64, radius: 8.5, rise: 3.8, amount: spur, fine: true },
+      fragments: [...(trimmed ? [{ planes: CHEILECTOMY, removed: true }] : []), { planes: [] }],
+    },
+    {
+      bone: `toe1_${side}`,
+      frame,
+      osteotomy: true,
+      bump: { center: [1, 2, 11.5], dir: [0, 0.93, -0.36], half: 58, radius: 9, rise: 1.8, amount: spur, fine: true },
+      fragments: [...(trimmed ? [{ ...toe, planes: PHALANX_SPUR, removed: true }] : []), { planes: [], ...toe }],
+    },
   ];
 }
 

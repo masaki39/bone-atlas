@@ -1,4 +1,4 @@
-import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxRigidus, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -23,6 +23,14 @@ const TOES: SceneSpec = { soft: none, heading: 32, toesUp: true, overlays: ["hal
 const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L", "metatarsal1_head_L"];
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
+
+/** 強剛母趾 (右)。足の内側から見る。どれも、母趾を反らせるだけ反らした状態 */
+const MTP: SceneSpec = { soft: none, heading: -12 };
+const MTP_FOCUS = ["metatarsal1_base_R", "hallux_neck_R", "mtp1_plate7_R"];
+const RIGID = { spur: 1, dorsiflexion: 8 };
+const rigidus: SceneSpec = { ...MTP, fractures: halluxRigidus("R", RIGID) };
+const MTP_LAG: ImplantSpec = { kind: "mtp1LagScrew", side: "R" };
+const MTP_PLATE: ImplantSpec = { kind: "mtp1Plate", side: "R" };
 
 /** 中足部を上から見る */
 const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
@@ -1372,6 +1380,132 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (three), position and direction of the anchors and how the sutures are passed", "The course and thickness of the tendons, and the extent and opening of the retinaculum", "Deepening of the groove is not shown"],
+    },
+  },
+  {
+    id: "hallux-rigidus",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "強剛母趾 (右)",
+    name_en: "Hallux rigidus (right)",
+    summary: "母趾の付け根 (MTP 関節) の軟骨がすり減り、背側に骨棘が出る。母趾を反らすと骨棘と基節骨がぶつかり、それ以上反らない。右足を内側から、母趾を反らせた状態で見た図。",
+    points: [
+      "足でもっとも多い関節症。50 歳を超える人の約 2.5% にあり、女性に多い",
+      "母趾はふつう 75° ほど反る。強剛母趾では反りが減り、階段や走る動作、つま先立ちで痛む",
+      "両側に起こることが多く (最大 79%)、約 3 分の 2 に家族歴がある",
+      "骨棘と軟骨の傷みは、はじめ関節の背側に出て、進むと関節全体へ広がる",
+      "まず、底の硬い靴や母趾の動きをおさえる中敷きを使う。治らなければ、骨棘を切り取る手術や固定術を考える",
+    ],
+    groups: GROUPS,
+    focus: MTP_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...MTP, fractures: halluxRigidus("R", { dorsiflexion: 50, close: -1.5 }) },
+    after: rigidus,
+    beforeLabel: "正常 (よく反る)",
+    afterLabel: "強剛母趾 (反らない)",
+    assumptions: ["母趾を反らせた角度 (正常で 50°、強剛母趾で 8°。どちらも、このモデルのもとの向きから)", "関節の隙間が狭くなる量 (1.5 mm)", "軟骨とその傷み、種子骨、腱は描いていない。中足骨や足首の角度も変えていない"],
+    en: {
+      name: "Hallux rigidus (right)",
+      summary: "The cartilage at the base of the big toe (MTP joint) wears away and a bone spur grows on top. When the toe is bent up, the spur meets the phalanx and stops it. The right foot is seen from the inner side with the toe bent up.",
+      points: [
+        "The most common arthritis of the foot. It affects about 2.5% of people over 50, more often women",
+        "The big toe normally bends up by about 75°. In hallux rigidus this decreases, and stairs, running and standing on tiptoe hurt",
+        "It is often bilateral (up to 79%), and about two thirds have a family history",
+        "The spur and the cartilage damage begin on the dorsal side of the joint and spread to the whole joint",
+        "Stiff-soled shoes and insoles that limit motion of the toe come first. If they fail, removal of the spur or fusion is considered",
+      ],
+      beforeLabel: "Normal (bends freely)",
+      afterLabel: "Hallux rigidus (blocked)",
+      assumptions: ["How far the toe is bent up (50° when normal and 8° in hallux rigidus, both from its original direction in this model)", "The narrowing of the joint (1.5 mm)", "Cartilage and its damage, sesamoids and tendons are not drawn, and the angles of the metatarsal and ankle are not changed"],
+    },
+  },
+  {
+    id: "hallux-cheilectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "ankle",
+    name_ja: "強剛母趾の骨棘切除 (右、cheilectomy)",
+    name_en: "Cheilectomy for hallux rigidus (right)",
+    summary: "第 1 中足骨の骨頭の背側を骨棘ごと切り取り、母趾を反らしたときにぶつからないようにする。関節は残す。右足を内側から見た図。",
+    points: [
+      "関節の背側だけが傷んだ、軽度から中等度の強剛母趾に向く",
+      "骨頭の背側を切り取るのは 30% まで。それより多いと関節が不安定になり、基節骨がずれることがある",
+      "手術中に 70° 以上反ることを目安にする。足りないときは、基節骨をくさび形に切って反りを補う骨切り (Moberg 法) を加える",
+      "満足する人は 90% を超えるという報告が多い。骨棘は 31% で再び出る",
+      "関節全体が傷んだ例では、のちに固定術が必要になることが多い (グレード 3 で 25〜56%)",
+    ],
+    groups: GROUPS,
+    focus: MTP_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: rigidus,
+    after: { ...MTP, showResected: false, fractures: halluxRigidus("R", { spur: 1, dorsiflexion: 38, trimmed: true }) },
+    steps: () => [{ ...MTP, showResected: false, fractures: halluxRigidus("R", { ...RIGID, trimmed: true }) }],
+    stepLabels: ["骨頭の背側を骨棘ごと切り取る", "母趾が反ることを確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "切り取る面の位置 (骨頭の高さの約 4 分の 1) と、基節骨の縁を切る量", "手術後に母趾が反る角度 (このモデルのもとの向きから 38°)", "残った軟骨の傷みは描いていない"],
+    en: {
+      name: "Cheilectomy for hallux rigidus (right)",
+      summary: "The dorsal part of the first metatarsal head is removed together with the spur so that the toe no longer hits it when bent up. The joint is kept. The right foot is seen from the inner side.",
+      points: [
+        "Suited to mild or moderate hallux rigidus, in which only the dorsal part of the joint is damaged",
+        "No more than 30% of the head is removed. Beyond that the joint may become unstable and the phalanx may shift",
+        "The aim is at least 70° of dorsiflexion during surgery. If this is not reached, a wedge osteotomy of the proximal phalanx (Moberg) is added",
+        "Satisfaction is above 90% in many reports. The spur grows back in 31%",
+        "When the whole joint is damaged, many later need a fusion (25–56% in grade 3)",
+      ],
+      steps: ["Remove the dorsal part of the head with the spur", "Check that the toe bends up"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After removal",
+      assumptions: [STEP_ASSUMPTION_EN, "The plane of the cut (about a quarter of the height of the head) and how much of the edge of the phalanx is removed", "How far the toe bends up after surgery (38° from its original direction in this model)", "The remaining cartilage damage is not drawn"],
+    },
+  },
+  {
+    id: "hallux-mtp-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "母趾 MTP 関節固定術 (右)",
+    name_en: "First MTP joint arthrodesis (right)",
+    summary: "残った軟骨と骨棘を取り、母趾をすこし反らせた位置で第 1 中足骨と基節骨を合わせ、1 本の引き寄せスクリューと背側のプレートで固定する。右足を内側から見た図。",
+    points: [
+      "進んだ強剛母趾 (グレード 3・4) の標準の手術。付け根の動きをなくして痛みを取る",
+      "床に対して 10〜15° (第 1 中足骨に対して 20〜25°) 反らせ、5〜15° 外へ向けて固定する。反りが足りないと、先の指節間関節に負担がかかって傷みやすい",
+      "骨がつくのは、最近の方法をまとめた報告で約 96%。喫煙などでつきにくくなる",
+      "固定の方法には、交差させた 2 本のスクリュー、背側のプレート、ステープルなどがある。どれがいちばんよいかは決まっていない",
+      "関節の動きを残す人工関節もあるが、ゆるみや骨の溶けが多く、広くは使われていない",
+    ],
+    groups: GROUPS,
+    focus: MTP_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: rigidus,
+    after: { ...MTP, showResected: false, ghost: ["metatarsal1_R", "toe1_R"], fractures: halluxRigidus("R", MTP1_FUSED), implants: [MTP_LAG, MTP_PLATE] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [], fractures: halluxRigidus("R", { ...MTP1_FUSED, spur: 1 }) }, { ...after, implants: [MTP_LAG] }],
+    stepLabels: ["軟骨と骨棘を取り、固定する位置に合わせる", "引き寄せスクリューで締める", "背側にプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "母趾を固定する角度 (もとの向きから 6° 反らせ、5° 内へ戻す) と、軟骨を取って近づく量 (2.5 mm)", "プレートの形・長さと、スクリューの本数・太さ・向き。特定の製品ではない", "骨頭と基節骨を球と受け皿の形に整える処置は描いていない"],
+    en: {
+      name: "First MTP joint arthrodesis (right)",
+      summary: "The remaining cartilage and spur are removed, the first metatarsal and proximal phalanx are brought together with the toe slightly bent up, and a lag screw and dorsal plate hold them. The right foot is seen from the inner side.",
+      points: [
+        "The standard operation for advanced hallux rigidus (grades 3 and 4). Motion at the base of the toe is given up to relieve pain",
+        "The toe is fused in 10–15° of dorsiflexion relative to the floor (20–25° relative to the first metatarsal) and 5–15° of valgus. With too little dorsiflexion the interphalangeal joint is overloaded and tends to wear",
+        "About 96% unite in a review of modern techniques. Smoking and other factors lower the rate",
+        "Two crossed screws, a dorsal plate and staples are among the options. Which is best has not been settled",
+        "Joint replacements keep motion, but loosening and bone loss are common and they are not widely used",
+      ],
+      steps: ["Remove the cartilage and spur and set the position", "Compress with a lag screw", "Apply the dorsal plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The angle of fusion (6° up and 5° inwards from the original direction) and how far the bones close after the cartilage is removed (2.5 mm)", "The shape and length of the plate and the number, diameter and direction of the screws. No specific product is shown", "Shaping of the bones into a ball and cup is not drawn"],
     },
   },
 ];

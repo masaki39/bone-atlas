@@ -1089,24 +1089,48 @@ export class AtlasViewer {
     const f = spec ? fractureAxes(this.atlas!, spec) : null;
     if (!spec || !f) return false;
     const list: THREE.Mesh[] = [];
+    let index: ArrayLike<number> = full.geometry.index!.array;
+    let normals: ArrayLike<number> = full.geometry.getAttribute("normal").array;
     if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount) {
+      const bump = spec.bump?.fine ? spec.bump : null;
+      if (bump) {
+        const c = fromLocal(f, bump.center ?? [0, 0, 0]);
+        const parents: number[] = [];
+        ({ positions: rest, index } = refineMesh({ positions: rest, index }, (p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) < 1.6 * bump.radius, 1, parents));
+        const n = Array.from(normals);
+        for (let i = 0; i < parents.length; i += 2) for (let k = 0; k < 3; k++) n.push(n[parents[i] * 3 + k] + n[parents[i + 1] * 3 + k]);
+        normals = n;
+      }
       const src = rest;
       rest = new Float32Array(src.length);
       for (let i = 0; i < src.length; i += 3) rest.set(bendPoint(spec, f, [src[i], src[i + 1], src[i + 2]]), i);
+      if (bump) {
+        const g = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(rest, 3)).setIndex(Array.from(index));
+        g.computeVertexNormals();
+        // 動いた所だけ、膨らんだ面の向きにする (ほかは、もとの滑らかな陰影のまま)
+        const [raw, smooth, q] = [g.getAttribute("normal").array, normals, new THREE.Vector3()];
+        normals = Float32Array.from(raw, (_, i) => {
+          const [j, k] = [i - (i % 3), i % 3];
+          if (!k) {
+            const w = Math.min(1, Math.hypot(rest[j] - src[j], rest[j + 1] - src[j + 1], rest[j + 2] - src[j + 2]) / 0.6);
+            q.set(smooth[j], smooth[j + 1], smooth[j + 2]).normalize().multiplyScalar(1 - w).add(new THREE.Vector3(raw[j], raw[j + 1], raw[j + 2]).multiplyScalar(w)).normalize();
+          }
+          return q.getComponent(k);
+        });
+      }
     }
-    const normals = full.geometry.getAttribute("normal").array;
     const cut = (index: ArrayLike<number>, tree: CutTree) => [...cutSolid(rest, normals, index, tree, f)];
     let parts: [PieceLabel, THREE.BufferGeometry][];
     if (spec.fragments.some((x) => x.whole)) {
       const others: number[] = [];
-      parts = islands(rest, full.geometry.index!.array).flatMap(({ index, center }) => {
+      parts = islands(rest, index).flatMap(({ index, center }) => {
         const i = fragmentAt(spec, f, center);
         if (spec.fragments[i]?.whole) return cut(index, `frag${i}`);
         others.push(...index);
         return [];
       });
       parts.push(...cut(others, fractureTree(spec)));
-    } else parts = cut(full.geometry.index!.array, fractureTree(spec));
+    } else parts = cut(index, fractureTree(spec));
     for (const [label, g] of parts) {
       const part = spec.fragments[fragmentIndex(label)];
       const removed = !!part?.removed;
