@@ -381,6 +381,14 @@
 | 引っかかり・ロッキングの意味 | 不安定な病巣か遊離体 | 一致 (全文) | [PMC11049496](https://pmc.ncbi.nlm.nih.gov/articles/PMC11049496)、[PMC11346800](https://pmc.ncbi.nlm.nih.gov/articles/PMC11346800) |
 | 離断性骨軟骨炎の固定の対象と方法 | 割れておらず戻せるかけら。線維を取り、孔をあけ、必要なら骨移植 | 一致 (全文) | [PMC13241550](https://pmc.ncbi.nlm.nih.gov/articles/PMC13241550) |
 | 吸収される素材の欠点 | 折れる、腫れが続く (6 か月の MRI で 37%・39%) | 一致 (全文) | [PMC13241550](https://pmc.ncbi.nlm.nih.gov/articles/PMC13241550) |
+| 小児の大腿骨骨幹部骨折の年齢 | 幼児期と思春期の 2 つの山。男の子に多い | 一致 (全文) | [PMC6456152](https://pmc.ncbi.nlm.nih.gov/articles/PMC6456152) |
+| 歩かない子どもの大腿骨骨折 | 虐待の可能性を考える | 一致 (全文) | [PMC8233277](https://pmc.ncbi.nlm.nih.gov/articles/PMC8233277) |
+| 小児の大腿骨骨幹部骨折の、年齢ごとの治療 | 6 か月未満は Pavlik 装具、6 か月〜5 歳はギプス | 一致 (全文) | [PMC13161135](https://pmc.ncbi.nlm.nih.gov/articles/PMC13161135) |
+| 骨折後の過成長 | 困るほどの脚長差は少ない | 一致 (全文) | [PMC8233277](https://pmc.ncbi.nlm.nih.gov/articles/PMC8233277) |
+| 弾性髄内釘の対象 | 6〜12 歳で体重が重すぎない。11 歳・50 kg を超えると合併症が増える | 一致 (全文) | [PMC9784624](https://pmc.ncbi.nlm.nih.gov/articles/PMC9784624)、[PMC7461699](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461699) |
+| 弾性髄内釘の太さ | 髄腔のいちばん狭い所の 40%、2 本 | 一致 (全文) | [PMC7461699](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461699)、[PMC6456152](https://pmc.ncbi.nlm.nih.gov/articles/PMC6456152) |
+| 弾性髄内釘の結果 | 全例で癒合、平均 8.5 週 (5〜15 週)。多い合併症は刺入部の刺激 | 一致 (全文) | [PMC6555214](https://pmc.ncbi.nlm.nih.gov/articles/PMC6555214) |
+| 小児の大腿骨骨折の、ねじれの自然矯正 | 思春期では見込めない。幼い子では意見が分かれる | 一致 (全文) | [PMC5850068](https://pmc.ncbi.nlm.nih.gov/articles/PMC5850068) |
 
 ## 作者が確認した推定値
 

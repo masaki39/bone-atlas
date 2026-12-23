@@ -24,6 +24,7 @@ from shapely.geometry import Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
 from bones import BONES, GROUPS, STRUCTURES, VERTEBRA_IDS, Bone  # noqa: E402
+import femoral_esin  # noqa: E402
 import femur  # noqa: E402
 import acetabulum  # noqa: E402
 import arm  # noqa: E402
@@ -320,6 +321,7 @@ def main() -> None:
         c, r = heads[s]
         femur_landmarks(lm, meshes[f"femur_{s}"], s, c, r)
         femur.add_femur(lm, meshes[f"femur_{s}"], s)
+        femoral_esin.add_femoral_esin(lm, meshes[f"femur_{s}"], s)
         leg.add_leg(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         acl.add_acl(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], s)
         acl.add_pcl(lm, meshes[f"femur_{s}"], meshes[f"tibia_{s}"], s)

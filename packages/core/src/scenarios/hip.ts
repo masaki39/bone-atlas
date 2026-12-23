@@ -1,4 +1,4 @@
-import { dislocatedHip, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { dislocatedHip, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -89,6 +89,12 @@ const DDH_SHIFT = { lateral: 24, up: 40, posterior: 14 };
 const DDH = (m: Parameters<typeof dislocatedHip>[1]): SceneSpec => ({ soft: none, fractures: [acetabularDysplasia("L", { dysplasia: 20 }), dislocatedHip("L", m)] });
 const DDH_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "ASIS_L", "ASIS_R"];
 const DDH_HIDDEN = ["R", "L"].flatMap((x) => ["tibia", "fibula", "patella"].map((b) => `${b}_${x}`));
+
+/** 小児の骨幹部骨折 (左)。膝の上の成長軟骨 (青) も描く */
+const CHILD_FOCUS = ["greater_trochanter_L", "femoral_head_apex_L", "lateral_epicondyle_L", "medial_epicondyle_L", "femoral_esin_lateral1_L"];
+const CHILD_PLATE: SceneSpec["implants"] = [{ kind: "growthPlate", side: "L", at: "femur" }];
+const childBroken: SceneSpec = { soft: none, fractures: [pediatricFemoralShaftFracture("L", { flexion: 12, abduction: 5, external: 10, shortening: 15, posterior: 10 })], implants: CHILD_PLATE };
+const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平らな板とした (実際は波打つ)", "Drawn with adult bones. The growth plate is shown flat; in reality it undulates"];
 
 export const HIP_SCENARIOS: ScenarioDef[] = [
   {
@@ -1084,6 +1090,90 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Dislocated",
       afterLabel: "Reduced and held",
       assumptions: ["The position of the head and the angles of flexion and abduction in the intermediate step", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The harness and cast are not drawn, nor is the position of the other leg (both legs are flexed and abducted in practice)"],
+    },
+  },
+  {
+    id: "pediatric-femoral-shaft-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "小児の大腿骨骨幹部骨折 (左)",
+    name_en: "Paediatric femoral shaft fracture (left)",
+    summary: "骨幹の中ほどがほぼ横に折れ、近位の骨片は筋に引かれて屈曲・外転・外旋し、遠位は上へ引き上げられる。膝の上の水色は成長軟骨。",
+    points: [
+      "幼児期と思春期の 2 つの山があり、男の子に多い",
+      "まだ歩かない子どもでは、わざと加えられたけが (虐待) の可能性を必ず考える",
+      "治療は年齢で変わる。6 か月未満は Pavlik 装具、5 歳ごろまでは股関節から脚を包むギプス、それより上では手術が中心になる",
+      "短くなってついても、折れたあとに骨がよく伸びるため、困るほどの脚の長さの差が残ることは少ない。ねじれは、思春期では自然に治らず、幼い子でも意見が分かれる",
+    ],
+    groups: GROUPS,
+    focus: CHILD_FOCUS,
+    view: "anterior",
+    measures: m("LLD"),
+    before: { soft: none, implants: CHILD_PLATE },
+    after: childBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折の高さと向き、骨片のずれ (近位の屈曲 12°・外転 5°・外旋 10°、短縮 15 mm、後方 10 mm)", CHILD_BONES[0]],
+    en: {
+      name: "Paediatric femoral shaft fracture (left)",
+      summary: "The middle of the shaft breaks almost straight across. Muscles pull the proximal fragment into flexion, abduction and external rotation, and the distal fragment is drawn upwards. The light blue plate above the knee is the growth plate.",
+      points: [
+        "There are two peaks, in toddlers and in adolescence, and boys are affected more often",
+        "In a child who is not yet walking, always consider an inflicted injury (abuse)",
+        "Treatment depends on age: a Pavlik harness under 6 months, a hip spica cast up to about 5 years, and mainly surgery above that",
+        "Even if it heals short, the bone tends to overgrow after the fracture, so a troublesome leg length difference is unusual. Rotational deformity does not correct by itself in adolescents, and opinions differ in young children",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The level and direction of the fracture and the displacement (proximal fragment 12° flexion, 5° abduction and 10° external rotation; 15 mm shortening and 10 mm posterior)", CHILD_BONES[1]],
+    },
+  },
+  {
+    id: "pediatric-femoral-elastic-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "小児の大腿骨骨幹部骨折の弾性髄内釘固定 (左)",
+    name_en: "Elastic nailing of a paediatric femoral shaft fracture (left)",
+    summary: "膝の上の内側と外側から、弓なりに曲げた細い釘を 1 本ずつ入れる。2 本が骨折の高さで髄腔の両側の壁を押し合い、曲がりとずれを防ぐ。成長軟骨は傷つけない。",
+    points: [
+      "6〜12 歳で、体重の重すぎない子どもの標準的な治療",
+      "11 歳を超える子や、体重 50 kg を超える子では合併症が増えるため、プレートや固い髄内釘も考える",
+      "同じ太さの 2 本を使う。太さは、髄腔のいちばん狭い所の 40% を目安にする",
+      "いちばん多い困りごとは、膝の近くに出た釘の端による皮膚の刺激",
+      "15 年間の報告では、全例で骨がつき、平均 8.5 週 (5〜15 週) だった。骨がついたら釘を抜く",
+    ],
+    groups: GROUPS,
+    focus: CHILD_FOCUS,
+    view: "anterior",
+    measures: m("LLD"),
+    before: childBroken,
+    after: {
+      soft: none,
+      fractures: [pediatricFemoralShaftFracture("L")],
+      ghost: ["femur_L", "hip_L"],
+      implants: [...CHILD_PLATE!, { kind: "elasticNail", side: "L", from: "lateral" }, { kind: "elasticNail", side: "L", from: "medial" }],
+    },
+    steps: (_, after) => [1, 2].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["牽引して、長さ・向き・ねじれを合わせる", "膝の上の外側から、1 本目を大転子の近くまで通す", "内側から 2 本目を通し、骨折の高さで 1 本目と反対の壁に当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "釘の太さ (3.6 mm)・弓なりの量・入れる高さ・先端の位置。髄腔は骨の外形から見積もった", "骨折の高さと骨片のずれ", CHILD_BONES[0]],
+    en: {
+      name: "Elastic nailing of a paediatric femoral shaft fracture (left)",
+      summary: "One thin, bowed nail is passed from each side just above the knee. At the level of the fracture the two nails press against opposite walls of the canal and resist bending and displacement. The growth plate is not crossed.",
+      points: [
+        "The standard treatment for children of 6–12 years who are not overweight",
+        "Complications increase above 11 years or 50 kg, for whom a plate or rigid nail is also considered",
+        "Two nails of the same diameter are used, each about 40% of the narrowest part of the canal",
+        "The most common problem is skin irritation from the nail ends near the knee",
+        "In a 15-year series all fractures united, after a mean of 8.5 weeks (5–15). The nails are removed once the bone has healed",
+      ],
+      steps: ["Restore length, alignment and rotation with traction", "Pass the first nail from the lateral side above the knee to near the greater trochanter", "Pass the second nail from the medial side so that it presses on the opposite wall at the fracture"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The diameter (3.6 mm), bow, entry level and tip position of the nails. The canal is estimated from the outer contour of the bone", "The level and displacement of the fracture", CHILD_BONES[1]],
     },
   },
 ];

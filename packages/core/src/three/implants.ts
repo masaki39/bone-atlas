@@ -513,6 +513,7 @@ export class Implants {
       case "hipHead":
       case "acetabularCup":
       case "femoralNail":
+      case "elasticNail":
       case "femoralShaftNail":
       case "femoralShaftLock":
       case "femoralLag":
@@ -768,6 +769,8 @@ export class Implants {
         return this.addCup(ctx, spec);
       case "femoralNail":
         return this.addFemoralNail(ctx, spec.side);
+      case "elasticNail":
+        return this.addElasticNail(ctx, spec.side, spec.from);
       case "femoralShaftNail":
         return this.addLongNail(ctx, `femur_${spec.side}`, ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${spec.side}`), `femoral-shaft-nail-${spec.side}`, 6.5);
       case "tibialNail":
@@ -3738,6 +3741,17 @@ export class Implants {
     mesh.userData.axis = pts[0].clone().sub(pts[6]).normalize();
     mesh.add(mergeParts(g, this.materials.ti));
     this.attach(ctx, bone, ctx.local(ids[ids.length - 1]), mesh);
+  }
+  /** 弾性髄内釘 (太さ 3.6 mm)。先端は骨に入りやすいように、わずかに細い */
+  private addElasticNail(ctx: SceneContext, side: Side, from: "lateral" | "medial"): void {
+    const ids = Array.from({ length: 15 }, (_, i) => `femoral_esin_${from}${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const pts = new THREE.CatmullRomCurve3(ids.map((id) => v3(ctx.local(id)))).getSpacedPoints(80);
+    const g = new THREE.Group();
+    g.name = `elastic-nail-${from}-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 77 ? 1.2 : 1.8)), 14, 1), this.materials.ti));
+    this.attach(ctx, `femur_${side}`, ctx.local(ids[1]), g);
   }
   private addFemoralScrew(ctx: SceneContext, side: Side, which: string, d: number, anchor = `femoral_nail_end_${side}`): void {
     this.addLimbScrew(ctx, `femur_${side}`, `femoral_${which}`, side, d, anchor);
