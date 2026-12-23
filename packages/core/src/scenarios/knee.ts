@@ -1,4 +1,4 @@
-import { hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -168,6 +168,11 @@ const rootTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", si
 const MPFL_FOCUS = ["mpfl_upper1_L", "patella_center_L", "lateral_epicondyle_L", "tibial_tuberosity_L", "mpfl_tunnel_tip_L"];
 const MPFL_HIDDEN = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
 const MPFL_HEADING = -30;
+/** 膝蓋骨の不安定症と脛骨粗面の移行術 (左) */
+const TRANSFER_FOCUS = ["patella_band1_L", "lateral_epicondyle_L", "tibial_plateau_medial_L", "lateral_plate6_tip_L", "tibial_plate3_L"];
+const transfer = (m: Parameters<typeof tubercleTransfer>[1]): SceneSpec => ({ soft: none, heading: -12, fractures: tubercleTransfer("L", m), jointLigaments: [{ kind: "patellarTendon", side: "L", moved: true }] });
+const MALTRACKING = { lateral: 9, tilt: 18 };
+const TRANSFER_SCREW: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "transferScrew", side: "L", index }));
 const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [patellarDislocation("L")], jointLigaments: [{ kind: "mpfl", side: "L", torn: true }] };
 
 /** 内側側副靱帯 (左)。内側の斜め前から見る */
@@ -2417,6 +2422,41 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The thickness of the graft (two limbs of 3.6 mm), the width (7 mm) and depth (28 mm) of the tunnel, and the position and direction of the anchors", "Bone tunnels are also used at the patella; one example is shown", "This model has a straight knee, so fixation at 30° of flexion is not shown"],
     },
+  },
+  {
+    id: "tibial-tubercle-transfer",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "脛骨粗面の移行術 (左、膝蓋骨の不安定症)",
+    name_en: "Tibial tubercle transfer (left, patellar instability)",
+    summary: "膝蓋骨が外側へ寄り、外れやすい膝で、膝蓋腱 (赤) の付く脛骨粗面を切り、内側と前へ移して留める。膝蓋骨を引く向きが変わり、溝の中央を通るようになる。左膝を前のやや内側から見た図。",
+    points: [
+      "脛骨粗面と大腿骨の溝の、横方向の距離 (TT-TG) を CT で測って決める。20 mm 以上なら強く考え、15〜20 mm ではほかの危険因子も合わせて判断する。ただし 20 mm という境目の根拠は強くない",
+      "内側膝蓋大腿靱帯 (MPFL) の再建と組み合わせることが多い",
+      "斜めに切ると、内側へずらすだけで前にも出る (Fulkerson 法)。前に出ると、膝蓋骨と大腿骨の関節にかかる力が減る。平らに切って内側だけへずらす方法 (Elmslie-Trillat 法) もある",
+      "動かしすぎない。TT-TG を 10〜15 mm ほどに収め、内側へ寄せすぎない",
+      "合併症は、粗面や脛骨の骨折、癒合しないこと、感染など。スクリューの頭が当たって痛み、抜く手術が要ることもある",
+    ],
+    groups: GROUPS,
+    focus: TRANSFER_FOCUS,
+    hidden: MPFL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: transfer(MALTRACKING),
+    after: { ...transfer({ turn: 13 }), ghost: ["tibia_L"], implants: TRANSFER_SCREW },
+    steps: () => [transfer({ ...MALTRACKING, turn: 2 }), transfer({ turn: 13 })],
+    stepLabels: ["粗面を膝蓋腱が付いたまま、斜めに長さ約 6 cm 切る", "遠位を蝶番にして内側・前へ回し、膝蓋骨を溝の中央に戻す", "2 本のスクリューで、うしろの皮質まで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "膝蓋骨のずれ (外側へ 9 mm、傾き 18°)", "骨切りの長さ (約 6 cm)・傾き (35°) と、回す角度 (13°。粗面が内側へ約 10 mm、前へ約 7 mm 動く)", "スクリューの位置と太さ (直径 4.5 mm)", "もとの骨の粗面は外側へ寄っていない。TT-TG の値は再現していない。MPFL は描いていない"],
+    en: { name: "Tibial tubercle transfer (left, patellar instability)", summary: "In a knee whose patella tracks laterally and tends to dislocate, the tibial tubercle, where the patellar tendon (red) attaches, is cut, moved medially and forward, and fixed. This changes the line of pull so that the patella runs in the middle of its groove. The left knee is seen from the front and slightly from the medial side.", points: [
+        "The decision rests on the sideways distance between the tubercle and the femoral groove (TT-TG), measured on CT. Transfer is strongly considered at 20 mm or more, and at 15–20 mm depending on other risk factors. The evidence behind the 20 mm threshold is not strong",
+        "It is often combined with reconstruction of the medial patellofemoral ligament (MPFL)",
+        "With an oblique cut, sliding the tubercle medially also brings it forward (Fulkerson technique), which lowers the load on the patellofemoral joint. A flat cut moves it medially only (Elmslie-Trillat technique)",
+        "The tubercle must not be moved too far. The aim is a TT-TG of about 10–15 mm without excessive medial shift",
+        "Complications include fracture of the tubercle or tibia, nonunion and infection. The screw heads can be sore and may need removal",
+      ], steps: ["Make an oblique cut about 6 cm long, leaving the patellar tendon attached to the tubercle", "Turn the tubercle medially and forward on its distal hinge, bringing the patella back to the middle of the groove", "Fix it with two screws reaching the back of the tibia"], beforeLabel: "Before surgery", afterLabel: "After transfer", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the patella (9 mm lateral, 18° of tilt)", "The length (about 6 cm) and slope (35°) of the cut, and the turn (13°, which moves the tubercle about 10 mm medially and 7 mm forward)", "The position and diameter (4.5 mm) of the screws", "The tubercle of this model is not lateralized and no TT-TG value is reproduced. The MPFL is not drawn"] },
   },
   {
     id: "knee-dislocation",

@@ -517,6 +517,24 @@ export function tibialTubercleFracture(side: Side, amount = 1): FractureSpec[] {
   ];
 }
 
+/** 脛骨粗面の移行術の面: 膝蓋腱の付着部のすぐ上から約 6 cm。内側の前から外側のうしろへ 35° 傾き、遠位ほど薄くなって前の皮質へ抜ける (推定) */
+const TUBERCLE_TRANSFER: CutPlane[] = [{ n: [0.574, 0.13, 0.819], k: 24.1 }, { n: [0, -1, 0], k: 17 }, { n: [0, 1, 0], k: -85 }];
+const TRANSFER_HINGE: Local = [14, -76, 29];
+/** 移した粗面を前から後ろの皮質へ留める 2 本のスクリュー (入口, 先)。粗面の頂の前後の位置が 34 mm の骨での値 (推定) */
+export const TRANSFER_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[6.5, -43, 37.8], [9, -44, -3]], 2: [[10, -58, 34.8], [10.5, -58.5, -2]] };
+
+/**
+ * 膝蓋骨の外側への片寄りと、脛骨粗面の内側前方への移行 (Fulkerson 法)。
+ * lateral: 膝蓋骨の外側へのずれ (mm)、tilt: 膝蓋骨の外側への傾き (度)、turn: 遠位の蝶番を支点に、骨切りの面に沿って粗面を内側へ回す角度 (度。省くと切らない)
+ */
+export function tubercleTransfer(side: Side, m: { lateral?: number; tilt?: number; turn?: number } = {}): FractureSpec[] {
+  const patella: FractureSpec = { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [0, m.tilt ?? 0, 0], shift: [m.lateral ?? 0, 0, 0] }] };
+  if (m.turn === undefined) return [patella];
+  const M = turnMatrix(TUBERCLE_TRANSFER[0].n, m.turn);
+  const [x, y, z] = [0, 1, 2].map((j) => M.map((row) => row[j]) as Local);
+  return [patella, { bone: `tibia_${side}`, osteotomy: true, fragments: [{ planes: TUBERCLE_TRANSFER, pivot: TRANSFER_HINGE, rotate: eulerOf(x, y, z) }, { planes: [] }] }];
+}
+
 /** 脛骨の顆間隆起骨折で外れる骨片: 前十字靱帯の付着部を含む、下がすぼまった浅いかたまり (大きさは推定) */
 const EMINENCE: CutPlane[] = [{ n: [0, 1, 0.08], k: 4.2 }, { n: [0, 0.5, 1], k: -3.5 }, { n: [0, 0.8, -1], k: -11.8 }, { n: [1, 0.8, 0], k: -2.6 }, { n: [-1, 0.8, 0], k: -0.4 }, { n: [1, 0.8, -1], k: -16 }, { n: [-1, 0.8, -1], k: -13.5 }];
 

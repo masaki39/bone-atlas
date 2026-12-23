@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, TRANSFER_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -683,6 +683,7 @@ export class Implants {
       case "lesserTuberosityScrews":
       case "drujPins":
       case "capitellarScrew":
+      case "transferScrew":
       case "syndesmoticScrew":
       case "hoffaScrew":
       case "ischialScrew":
@@ -1061,7 +1062,7 @@ export class Implants {
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "patellarTendon":
-        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null, !!spec.swollen && !spec.released, spec.released ? (spec.swollen ? "sick" : "clear") : undefined);
+        return this.addExtensorTendons(ctx, spec.side, spec.torn ? "patellar" : null, !!spec.swollen && !spec.released, spec.released ? (spec.swollen ? "sick" : "clear") : undefined, !!spec.moved);
       case "quadricepsTendon":
         return this.addExtensorTendons(ctx, spec.side, spec.torn ? "quadriceps" : null);
       case "patellarTunnels":
@@ -1236,6 +1237,15 @@ export class Implants {
         const f = limbAxes(ctx.atlas, `tibia_${spec.side}`);
         const [entry, tip] = SYNDESMOTIC_SCREWS[spec.index];
         if (f) this.addLagScrewAlong(ctx, `fibula_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 3.5, `syndesmotic-screw${spec.index}-${spec.side}`);
+        return;
+      }
+      case "transferScrew": {
+        const f = limbAxes(ctx.atlas, `tibia_${spec.side}`);
+        if (!f) return;
+        // 粗面の前後の位置は左右の骨で違うので、入口だけ合わせる
+        const front = toLocal(f, ctx.local(`tibial_tuberosity_${spec.side}`))[2] - 34;
+        const [[l, u, a], tip] = TRANSFER_SCREWS[spec.index];
+        this.addLagScrewAlong(ctx, `tibia_${spec.side}`, v3(fromLocal(f, [l, u, a + front])), v3(fromLocal(f, tip)), 4.5, `transfer-screw${spec.index}-${spec.side}`, true);
         return;
       }
       case "capitellarScrew": {
@@ -1622,7 +1632,7 @@ export class Implants {
     this.addLagScrewAlong(ctx, `humerus_${side}`, v3(fromLocal(f, [-29.5, 7.5, 8])), v3(fromLocal(f, [-8.5, 31, 5])), 4, `epicondyle-screw-${side}`);
   }
 
-  private addLagScrewAlong(ctx: SceneContext, bone: string, entry: THREE.Vector3, tip: THREE.Vector3, d: number, name: string): void {
+  private addLagScrewAlong(ctx: SceneContext, bone: string, entry: THREE.Vector3, tip: THREE.Vector3, d: number, name: string, /** 先のある骨片に付ける (既定は入口の骨片) */ atTip = false): void {
     const dir = tip.clone().sub(entry).normalize();
     const len = entry.distanceTo(tip);
     const at = (x: number) => entry.clone().addScaledVector(dir, x);
@@ -1639,7 +1649,7 @@ export class Implants {
       g.add(ring);
     }
     g.add(cylinderBetween(at(-Math.min(2, d * 0.6)), at(0.5), d * 0.75, this.materials.ti));
-    this.attach(ctx, bone, entry.toArray(), g);
+    this.attach(ctx, bone, (atTip ? tip : entry).toArray(), g);
   }
 
   private addRod(side: Side, diameter?: number): void {
@@ -5244,7 +5254,7 @@ export class Implants {
 
   /** core: 膝蓋腱炎。腱を透かし、"sick" では膝蓋骨の下の端のすぐ下でうしろへ厚くなり、中に傷んだ所がある (大きさと位置は推定)。
    * 膝蓋腱と、膝蓋骨といっしょに動く大腿四頭筋。torn: 切れた腱。膝蓋腱は膝蓋骨の下端で、大腿四頭筋腱は膝蓋骨の 12 mm 上で切れて筋が 28 mm 縮む (太さと筋の形、高さと量は推定) */
-  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null, swollen = false, core?: "sick" | "clear"): void {
+  private addExtensorTendons(ctx: SceneContext, side: Side, torn: "patellar" | "quadriceps" | null, swollen = false, core?: "sick" | "clear", /** 膝蓋骨か粗面が横へ動いているので、間の点を両端の動きでならす */ smooth = false): void {
     // 切れていない膝蓋腱は、膝蓋骨と、脛骨結節 (裂離していればその骨片) のいまの位置を結ぶ
     const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side).map((q, i, all) => {
       if (torn) return q;
@@ -5252,6 +5262,12 @@ export class Implants {
       // 膝蓋骨の下の端が分かれていれば (スリーブ骨折)、その骨片に付いたまま残る
       const seg = ctx.segmentFor(i < 2 ? `patella_${side}` : `tibia_${side}`, all[i < 2 ? 1 : 4].p.toArray());
       for (const x of [seg, base]) x.updateWorldMatrix(true, false);
+      if (smooth) {
+        const knee = ctx.segmentFor(`patella_${side}`, all[1].p.toArray());
+        knee.updateWorldMatrix(true, false);
+        const t = THREE.MathUtils.clamp((all[1].p.y - q.p.y) / (all[1].p.y - all[4].p.y), 0, 1);
+        return { ...q, p: base.worldToLocal(knee.localToWorld(q.p.clone())).lerp(q.p, t).add(new THREE.Vector3(0, 0, [0, 2.8, 1.8, 0.5, 0, 0][i])) };
+      }
       return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())).add(new THREE.Vector3(0, 0, swollen ? [0, 2.5, 6, 4, 1, 0][i] : core === "sick" ? [0, -1.7, -1.1, 0, 0, 0][i] : 0)), h: q.h + (core === "sick" ? [0.3, 2, 1.3, 0.2, 0, 0][i] : 0) };
     });
     const quad = this.bellyPath(ctx, "quadriceps", 6, side);
