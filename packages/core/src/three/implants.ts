@@ -646,6 +646,7 @@ export class Implants {
       case "ankleFixatorPins":
       case "ankleFixatorBars":
       case "pilonPlate":
+      case "revisionStem":
       case "ringFixator":
       case "tibialRegenerate":
       case "kneeFixatorPins":
@@ -1132,6 +1133,8 @@ export class Implants {
         return this.addPelvicFixatorPin(ctx, spec.side);
       case "pelvicFixatorBars":
         return this.addPelvicFixatorBars(ctx);
+      case "revisionStem":
+        return this.addRevisionStem(ctx, spec.side, spec.bone);
       case "ringFixator":
         return this.addRingFixator(ctx, spec.side, !!spec.transport);
       case "tibialRegenerate":
@@ -1163,6 +1166,8 @@ export class Implants {
         return this.addCmcStrip(ctx, spec.side);
       case "cmcTendonBall":
         return this.addCmcBall(ctx, spec.side);
+      case "kneeEffusion":
+        return this.addKneeEffusion(ctx, spec.side);
       case "gluteusMedius":
         return this.addGluteusMedius(ctx, spec.side, !!spec.torn);
       case "hipMuscles":
@@ -1684,6 +1689,41 @@ export class Implants {
     mesh.userData.axis = v3(f.up);
     mesh.add(...g.children);
     this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), mesh);
+  }
+
+  /** 再置換の長いステム。髄腔の中心へ向ける (長さと太さは推定) */
+  private addRevisionStem(ctx: SceneContext, side: Side, bone: "femur" | "tibia"): void {
+    const id = `${bone}_${side}`;
+    const f = limbAxes(ctx.atlas, id);
+    if (!f) return;
+    const [from, to] = (bone === "femur" ? [kneePoint([0, 10, 0]), [0, DFR_LEVEL + 55, -4]] : [[0, -5, 4], [8, -150, 14]]).map((q) => v3(fromLocal(f, q as Vec3)));
+    // 脛骨は内反で曲がっていることがあるので、曲がりに付いて動く髄内釘の点から髄腔の中心を取る
+    if (bone === "tibia") to.copy(v3(ctx.local(`tibial_nail3_${side}`))).lerp(v3(ctx.local(`tibial_nail4_${side}`)), 0.33);
+    const g = new THREE.Group();
+    g.name = `revision-stem-${bone}-${side}`;
+    g.userData.axis = from.clone().sub(to).normalize();
+    const mid = from.clone().lerp(to, 0.35);
+    g.add(cylinderBetween(from, mid, 8.5, this.materials.ti, 7), cylinderBetween(mid, to, 6.5, this.materials.ti, 5.5));
+    this.attach(ctx, id, to.toArray(), g);
+  }
+
+  /** 感染した膝にたまった膿と、腫れた滑膜。膝蓋骨の上の袋まで広がる (形と大きさは推定) */
+  private addKneeEffusion(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    // 高さ・半分の幅・うしろの縁・前の縁 (膝の向きの座標)
+    const rows = [[-17, 30, -22, 26], [-8, 42, -32, 36], [6, 47, -36, 42], [22, 47, -30, 45], [38, 41, -8, 46], [54, 32, 8, 42], [68, 20, 15, 35], [75, 8, 20, 29]].map(([u, w, back, front]) =>
+      Array.from({ length: 40 }, (_, i) => {
+        const t = (i / 40) * Math.PI * 2;
+        return v3(fromLocal(f, kneePoint([Math.cos(t) * w, u, (back + front) / 2 + (Math.sin(t) * (front - back)) / 2])));
+      }));
+    // 段の間をなめらかにつなぐ
+    const paths = rows[0].map((_, i) => new THREE.CatmullRomCurve3(rows.map((r) => r[i])));
+    const rings = Array.from({ length: 41 }, (_, k) => paths.map((c) => c.getPoint(k / 40)));
+    const material = Object.assign(this.materials.inflamed.clone(), { transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(loft(rings), material);
+    mesh.name = `knee-effusion-${side}`;
+    this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
   }
 
   /** 骨切り部をまたぐ内側のプレート。骨片の動きに合わせて両端が動く */

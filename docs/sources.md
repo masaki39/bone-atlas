@@ -544,6 +544,11 @@
 | 骨移送で骨がつく割合 | 平均 90.2% (範囲 77〜100%)、別の総説で 97.26% | 一致 (全文) | [PMC6468024](https://pmc.ncbi.nlm.nih.gov/articles/PMC6468024)、[PMC4631548](https://pmc.ncbi.nlm.nih.gov/articles/PMC4631548) |
 | 骨移送の創外固定の期間 (1 cm あたり) | 平均 1.48 か月、別の総説で 1.70 か月 (脛骨は 1.64) | 一致 (全文) | [PMC6468024](https://pmc.ncbi.nlm.nih.gov/articles/PMC6468024)、[PMC4631548](https://pmc.ncbi.nlm.nih.gov/articles/PMC4631548) |
 | 骨移送の合併症 | 刺入部の感染が最も多い (46.6%)。ドッキング部に骨移植がよく要る | 一致 (全文) | [PMC6468024](https://pmc.ncbi.nlm.nih.gov/articles/PMC6468024) |
+| 人工関節の感染の頻度 | およそ 2% | 一致 (全文) | [PMC9925475](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925475) |
+| 人工関節の感染の時期と菌 | 4 週未満は黄色ブドウ球菌など、1〜24 か月は表皮ブドウ球菌など | 一致 (全文) | [PMC6357668](https://pmc.ncbi.nlm.nih.gov/articles/PMC6357668) |
+| 人工膝関節の再置換後の再感染 | 1 期的 12.7% (7.0〜19.7)、2 期的 16.2% (13.7〜19.0)。別の総説では 7.6% と 8.8% | 一致 (全文) | [PMC9925475](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925475)、[PMC4788419](https://pmc.ncbi.nlm.nih.gov/articles/PMC4788419) |
+| スペーサーの型と再感染 | 動かせる型 7%、動かない型 12% (二次引用) | 一致 (全文) | [PMC6357668](https://pmc.ncbi.nlm.nih.gov/articles/PMC6357668) |
+| 2 期的再置換の間隔 | 指針は 2〜4 週 (短い) と 6〜8 週 (長い)。報告の多くはそれより長い | 一致 (全文) | [PMC9981955](https://pmc.ncbi.nlm.nih.gov/articles/PMC9981955) |
 
 ## 作者が確認した推定値
 
