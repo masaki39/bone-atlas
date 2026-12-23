@@ -66,6 +66,7 @@ import acl  # noqa: E402
 import radial_head  # noqa: E402
 import salter  # noqa: E402
 import labrum  # noqa: E402
+import elbow_osteoarthritis  # noqa: E402
 import metacarpal_shaft  # noqa: E402
 import pilon  # noqa: E402
 import posterior_malleolus  # noqa: E402
@@ -387,6 +388,7 @@ def main() -> None:
         ucl.add_ucl(lm, meshes, s)
         cubital.add_cubital(lm, meshes, s)
         lucl.add_lucl(lm, meshes, s)
+        elbow_osteoarthritis.add_elbow_osteoarthritis(lm, meshes, s)
         forearm_dislocation.add_forearm_dislocation(lm, meshes, s)
         biceps.add_biceps(lm, meshes, s)
         wrist_extensors.add_wrist_extensors(lm, meshes, s)

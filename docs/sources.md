@@ -481,6 +481,10 @@
 | 中手骨骨幹部骨折の手術の理由 | 回旋変形が 90% (英国の調査) | 一致 (全文) | [PMC12043361](https://pmc.ncbi.nlm.nih.gov/articles/PMC12043361) |
 | 中手骨骨幹部骨折で許容する角度と短縮 | 示指・中指 10°、薬指 20°、小指 30°。短縮 5 mm まで (使う人の 47%) | 一致 (全文。角度は PMC11734841、短縮は PMC12043361) | [PMC11734841](https://pmc.ncbi.nlm.nih.gov/articles/PMC11734841)、[PMC12043361](https://pmc.ncbi.nlm.nih.gov/articles/PMC12043361) |
 | 中手骨のプレート固定の再手術 | 最大 14% | 一致 (全文。引用) | [PMC6394543](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394543) |
+| 変形性肘関節症の頻度と男女比 | 人口の最大 2%、男性が女性の 4 倍 | 一致 (全文) | [PMC10214057](https://pmc.ncbi.nlm.nih.gov/articles/PMC10214057) |
+| 日常生活に要る肘の範囲 | 30〜130° | 一致 (全文。引用) | [PMC6223086](https://pmc.ncbi.nlm.nih.gov/articles/PMC6223086) |
+| 肘の骨棘切除と関節包の解離の経過 | 痛みと機能は中期まで改善が続き、動きは短期より減る。骨棘の再発あり | 一致 (全文) | [PMC10214057](https://pmc.ncbi.nlm.nih.gov/articles/PMC10214057) |
+| 肘の拘縮の解離での尺骨神経 | 屈曲 90° 未満では先に除圧を勧める | 一致 (全文) | [PMC11520028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11520028) |
 
 ## 作者が確認した推定値
 

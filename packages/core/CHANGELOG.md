@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `elbow-osteoarthritis` and `elbow-osteocapsular-arthroplasty`: osteophytes and loose bodies that block extension, and their removal (`elbowSpur`, `elbowFlexion()`). The automatic estimate text no longer mentions fracture lines when bones only move at a joint.
 - `metacarpal-shaft-fracture` and `metacarpal-shaft-plating`: a malrotated fourth metacarpal shaft fracture, fixed with a dorsal plate (`metacarpalShaftFracture()`, `metacarpalPlate`).
 - `trimalleolar-fracture` and `trimalleolar-fixation`: an ankle fracture with a posterolateral posterior malleolar fragment, held with a posterior plate (`ankleFracture(side, { back })`, `posteriorMalleolarPlate`).
 - `cubitus-varus` and `cubitus-varus-osteotomy`: a varus elbow after a supracondylar fracture, corrected with a lateral closing wedge and three wires (`cubitusVarus()`, `cubitusPin`). New measure `CA` (carrying angle) and overlay `carryingL`.

@@ -1783,6 +1783,11 @@ export function elbowDislocation(side: Side, m: { amount?: number; triad?: boole
   return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: m.triad && left[b] ? [left[b], move] : [move] }));
 }
 
+/** 肘の曲げ伸ばし。滑車の中心を軸に、前腕と手を deg 度だけ曲げる (軸の位置は、モデルの滑車の矢状断に合わせた値)。 */
+export function elbowFlexion(side: Side, deg: number): FractureSpec[] {
+  return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [], pivot: [0, 3, 11], rotate: [-deg, 0, 0] }] }));
+}
+
 /** 上腕骨遠位部骨折の面 (肘の局所座標)。骨幹の下の端は肘頭窩のすぐ上でくさび形になり、その下は滑車の溝で内側と外側の柱に分かれる (推定) */
 const HUMERAL_WEDGE: CutPlane[] = [{ n: [0.42, 0.907, 0], k: 24.6 }, { n: [-0.42, 0.907, 0], k: 22.5 }];
 const TROCHLEAR_SPLIT: CutPlane = { n: [-1, 0, 0], k: -2.5 };

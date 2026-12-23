@@ -72,7 +72,9 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   if (limbs.some((x) => x.flatten?.amount)) parts.push(ja ? "骨頭のつぶれ方と、外側へ寄る量" : "how much the femoral head flattens and moves laterally");
   if (limbs.some((x) => x.bend?.angle || x.turn?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
   if (moved.some((x) => x.osteotomy)) parts.push(ja ? "骨切り線の位置と開く角度" : "position of the osteotomy and its opening angle");
-  if (moved.some((x) => !x.osteotomy)) parts.push(ja ? "骨折線の位置と骨片のずれ" : "position of the fracture lines and displacement of the fragments");
+  // どの骨も割れていなければ、骨折ではなく関節の動き
+  const broken = limbs.some((x) => x.fragments.some((f) => f.planes.length));
+  if (moved.some((x) => !x.osteotomy)) parts.push(broken ? (ja ? "骨折線の位置と骨片のずれ" : "position of the fracture lines and displacement of the fragments") : ja ? "関節の動きやずれの量" : "amount of joint motion or displacement");
   for (const kind of Object.keys(NAME) as Kind[]) {
     const { unit, signed } = NAME[kind];
     const fmt = (v: number) => `${signed && v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}${unit}`;
