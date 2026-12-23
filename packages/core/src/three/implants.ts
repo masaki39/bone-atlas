@@ -678,6 +678,8 @@ export class Implants {
       case "glenoidBaseplate":
       case "glenosphere":
       case "anatomicHead":
+      case "rootTunnel":
+      case "rootSuture":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -839,6 +841,9 @@ export class Implants {
         return this.addBaseplate(ctx, spec.side);
       case "glenosphere":
         return this.addGlenosphere(ctx, spec.side);
+      case "rootTunnel":
+      case "rootSuture":
+        return this.addRootRepair(ctx, spec.side, spec.kind === "rootSuture");
       case "calcificNeedle":
         return this.addCalcificNeedle(ctx, spec.side);
       case "anatomicHead":
@@ -1085,7 +1090,7 @@ export class Implants {
       case "mpflGraft":
         return this.addMpflGraft(ctx, spec.side);
       case "menisci":
-        return this.addMenisci(ctx, spec.side, !!spec.torn);
+        return this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null);
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
@@ -2928,14 +2933,23 @@ export class Implants {
   }
 
   /** 半月板。断面は外縁が高く内縁が薄いくさび形。断裂では、外縁を残して内側の部分が顆間へずれる (形と量は推定) */
-  private addMenisci(ctx: SceneContext, side: Side, torn: boolean): void {
+  private addMenisci(ctx: SceneContext, side: Side, torn: boolean, root: "torn" | "repaired" | null = null): void {
     const medial = this.meniscusRim(ctx, "medial", side);
     const lateral = this.meniscusRim(ctx, "lateral", side);
     if (!medial.length || !lateral.length) return;
     const g = new THREE.Group();
     g.name = `menisci-${side}`;
     g.add(new THREE.Mesh(meniscusWedge(lateral, 0, 1), this.materials.meniscus));
-    if (torn) {
+    if (root) {
+      const last = medial.length - 1;
+      const out = this.extrudedRim(medial, root);
+      if (root === "repaired") g.add(new THREE.Mesh(meniscusWedge(out, 0, 1), this.materials.meniscus));
+      else {
+        g.add(new THREE.Mesh(meniscusWedge(out, 0, 1, 0, last - 1.6), this.materials.meniscus));
+        g.add(new THREE.Mesh(meniscusWedge(out, 0, 1, last - 1.6, last - 0.6), this.materials.tornMeniscus));
+        g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1, last - 0.35, last), this.materials.tornMeniscus));
+      }
+    } else if (torn) {
       // 前角と後角の側は裂けていない
       const last = medial.length - 1;
       g.add(new THREE.Mesh(meniscusWedge(medial, 0, MENISCUS_SPLIT), this.materials.meniscus));
@@ -2946,6 +2960,40 @@ export class Implants {
       g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1), this.materials.meniscus));
     }
     this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
+  }
+
+  /** 後根が切れて内側へはみ出した外縁 (最大 4 mm)。留めたあとも 1.5 mm 残る (どちらも推定) */
+  private extrudedRim(rim: RimPoint[], root: "torn" | "repaired"): RimPoint[] {
+    const last = rim.length - 1;
+    return rim.map((r, i) => {
+      const t = i / last;
+      const e = root === "torn" ? 4 * Math.min(1, t * 1.8) ** 1.5 : 1.5 * Math.sin(Math.PI * t);
+      return { ...r, p: r.p.clone().add(new THREE.Vector3(-r.lateral * e, 0, 0)) };
+    });
+  }
+
+  /** 内側半月板の後根の引き抜き縫合。脛骨の前内側から後根の付着部への骨孔と、後角に掛けて骨孔へ引き込む 2 本の糸、前の口のボタン (太さは推定) */
+  private addRootRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    const rim = this.meniscusRim(ctx, "medial", side);
+    if (!rim.length || !ctx.atlas.landmarks.has(`meniscus_root_${side}`)) return;
+    const [root, entry] = ["meniscus_root", "meniscus_root_entry"].map((id) => v3(ctx.local(`${id}_${side}`)));
+    const d = entry.clone().sub(root).normalize();
+    const g = new THREE.Group();
+    g.name = `root-${suture ? "suture" : "tunnel"}-${side}`;
+    g.userData.axis = d;
+    if (suture) {
+      const out = this.extrudedRim(rim, "repaired");
+      const across = new THREE.Vector3().crossVectors(d, new THREE.Vector3(1, 0, 0)).normalize().multiplyScalar(0.8);
+      const button = entry.clone().addScaledVector(d, 0.8);
+      for (const [t, k] of [[rim.length - 2.6, 1], [rim.length - 1.9, -1]]) {
+        const r = rimAt(out, t);
+        const lift = new THREE.Vector3(0, 0.5, 0);
+        const pts = [meniscusPoint(r, 0.75, 1).add(lift), meniscusPoint(r, 0.4, 1).add(lift), root.clone().addScaledVector(across, k * 0.6).add(new THREE.Vector3(0, 2.4, 0)), root.clone().addScaledVector(d, 3).addScaledVector(across, k * 0.6), button.clone().addScaledVector(across, k)];
+        g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.45), 8, 10), this.materials.polyethylene));
+      }
+      g.add(cylinderBetween(button.clone().addScaledVector(d, -0.8), button.clone().addScaledVector(d, 0.8), 5, this.materials.ti));
+    } else g.add(cylinderBetween(root.clone().addScaledVector(d, -0.3), entry.clone().addScaledVector(d, 0.3), 2.25, this.materials.tube));
+    this.attach(ctx, `tibia_${side}`, root.toArray(), g);
   }
 
   /** 縦の糸: 外縁の外から半月板の上を通り、裂け目を越えて内側の部分に入る */

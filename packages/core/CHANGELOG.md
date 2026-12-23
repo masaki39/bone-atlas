@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `meniscus-root-tear` and `meniscus-root-repair`: the medial meniscus loses its posterior root and extrudes, then sutures through a tibial tunnel (`menisci` with `retracted` / `moved`, `rootTunnel`, `rootSuture`).
 - `calcific-tendinitis` and `calcific-tendinitis-lavage`: a calcium deposit in the supraspinatus tendon (`supraspinatus` with `swollen`), then needling and lavage (`calcificNeedle`).
 - `ulnar-impaction-syndrome` and `ulnar-shortening-osteotomy`: a long ulna pressing on the lunate, then a 3 mm slice removed and plated (`longUlna`).
 - `scaphoid-nonunion` and `scaphoid-nonunion-grafting`: humpback collapse into a volar defect with a dorsally tilted lunate, then a wedge graft and screw (`scaphoidNonunion`).
