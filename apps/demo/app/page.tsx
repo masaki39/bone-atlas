@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <div className="doc">
       <JsonLd data={{ "@type": "WebSite", name: "bone-atlas", url: SITE, inLanguage: ["en", "ja"], sameAs: REPO_URL, description: "3D animations of orthopaedic disease and surgery for teaching and slides" }} />
-      <h1><T en="Orthopaedic disease and surgery in 3D" ja="整形外科の疾患と手術を 3D で" /></h1>
+      <h1><T en="Orthopaedic disease and surgery in 3D" ja={"整形外科の疾患と手術を 3D\u00a0で"} /></h1>
       <p>
         <T
           en={`${SCENARIOS.length} diseases, injuries and operations that move from before to after, for teaching and slides. Free to use.`}
