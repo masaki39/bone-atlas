@@ -714,6 +714,8 @@
 | バートン骨折の割合と分類 | 橈骨遠位端骨折の 1.2〜4.2%。掌側は AO の B3。保存治療では保ちにくい | 一致 (全文) | [PMC9745101](https://pmc.ncbi.nlm.nih.gov/articles/PMC9745101) |
 | 掌側バートン骨折のプレート | 押さえるだけでは骨片が背側へ回り、V 字の段が残ることがある | 一致 (全文) | [PMC4840398](https://pmc.ncbi.nlm.nih.gov/articles/PMC4840398) |
 | 月状骨窩の骨片と再転位 | 押さえきれないと手根骨が掌側へずれ直す | 検索の要約で確認 | [PMC9276061](https://pmc.ncbi.nlm.nih.gov/articles/PMC9276061) |
+| 上腕骨小頭骨折の割合と合併損傷 | 全骨折の約 1%、肘の近くの骨折の約 6%。27 人中 10 人 (37%) に橈骨頭骨折 | 一致 (全文) | [PMC5834574](https://pmc.ncbi.nlm.nih.gov/articles/PMC5834574) |
+| 上腕骨小頭骨折の型・画像・治療 | Bryan–Morrey 分類、double arc sign、保存治療はこわばり・痛み・関節症の危険が高い、前からのスクリューのほうが固定が強い、合併症はこわばりが最多 | 一致 (全文) | [PMC8788494](https://pmc.ncbi.nlm.nih.gov/articles/PMC8788494) |
 
 ## 作者が確認した推定値
 

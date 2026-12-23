@@ -1,4 +1,4 @@
-import { capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -17,6 +17,11 @@ const LIFTED = olecranonFracture("L", { gap: 42, back: 16, tilt: -35 });
 
 /** 上腕骨小頭の離断性骨軟骨炎 (左)。疾患は前から、移植は病巣を通る矢状断を外側から見る */
 const ocd = (stage: Parameters<typeof capitellarOcd>[1]): SceneSpec => ({ soft: none, fractures: [capitellarOcd("L", stage)] });
+/** 上腕骨小頭骨折 (左)。前外側から見る */
+const capitellar = (m?: Parameters<typeof capitellarFracture>[1]): SceneSpec => ({ soft: none, heading: 40, fractures: [capitellarFracture("L", m)] });
+const CAPITELLAR_FOCUS = ["radial_head_center_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L", "dh_lateral_plate5_L"];
+const CAPITELLAR_OUT = { up: 13, front: 3, turn: 30 };
+const CAPITELLAR_SCREWED: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "capitellarScrew", side: "L", index }));
 const OCD_FOCUS = ["capitellum_center_L", "radial_head_center_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L"];
 
 /** 肘の内側側副靱帯 (左)。内側の斜め前から見るので、手前に重なる右腕を隠す */
@@ -1367,6 +1372,74 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The position, direction and width of the holes (7 mm in the tuberosity, 3.2 mm in the far cortex), the depth of the tendon and the size of the button (12 × 4 mm)", "The shape of the muscle and the course of the tendon", "The posterior interosseous and lateral antebrachial cutaneous nerves and the brachialis are not drawn"],
     },
+  },
+  {
+    id: "capitellar-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "上腕骨小頭骨折 (左)",
+    name_en: "Capitellar fracture (left)",
+    summary: "上腕骨の外側の丸い関節面 (小頭) の前の半分が、縦に割れて外れる。骨片は橈骨頭に押されて前・近位へずれ、関節面が上を向く。肘を伸ばした左肘を、前のやや外側から見た図。",
+    points: [
+      "まれな骨折で、全骨折の約 1%、肘の近くの骨折の約 6%",
+      "手をついた力が橈骨頭から小頭へ伝わって割れると考えられている。肘を直接ぶつけても起こる",
+      "図は小頭だけが大きな 1 つの骨片になる型 (ブライアン・モーリー分類の 1 型。ハーン・シュタインタール骨折)。薄い軟骨の殻だけがはがれる 2 型、細かく割れる 3 型、滑車まで割れる 4 型もある",
+      "側面の X 線で弧が 2 つ重なって見えたら (double arc sign)、滑車まで割れている。形を確かめるのに CT が役立つ",
+      "橈骨頭骨折を伴うことが多い (ある報告では 27 人中 10 人)。肘の脱臼や靱帯の損傷も確かめる",
+    ],
+    groups: GROUPS,
+    focus: CAPITELLAR_FOCUS,
+    hidden: HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, heading: 40 },
+    after: capitellar(CAPITELLAR_OUT),
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置 (滑車との溝から外側の、前の約 10 mm) と、ずれの量 (近位へ 13 mm、前へ 3 mm、傾き 30°)", "伴うことの多い橈骨頭骨折と、軟骨は描いていない"],
+    en: { name: "Capitellar fracture (left)", summary: "The front half of the rounded joint surface on the outer side of the humerus (capitellum) shears off in the coronal plane. The radial head pushes the fragment forward and proximally, and its joint surface turns upward. The straight left elbow is seen from the front and slightly from the lateral side.", points: [
+        "A rare injury: about 1% of all fractures and 6% of fractures near the elbow",
+        "Force from a fall on the hand is thought to travel through the radial head and shear off the capitellum. A direct blow to the elbow can also cause it",
+        "The figure shows a single large fragment of the capitellum alone (Bryan–Morrey type 1, Hahn–Steinthal fracture). Type 2 is a thin shell of cartilage, type 3 is comminuted, and type 4 extends into the trochlea",
+        "Two overlapping arcs on the lateral X-ray (double arc sign) mean that the trochlea is involved. CT helps to define the pattern",
+        "A radial head fracture is common (10 of 27 patients in one report). Dislocation and ligament injury are also looked for",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The fracture line (the front 10 mm or so, lateral to the groove next to the trochlea) and the displacement (13 mm proximal, 3 mm forward, 30° tilt)", "The often associated radial head fracture and the cartilage are not drawn"] },
+  },
+  {
+    id: "capitellar-fracture-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "上腕骨小頭骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a capitellar fracture (left)",
+    summary: "ずれた骨片をもとの位置へ下ろし、前から後ろへ 2 本のヘッドのないスクリューで締める。頭は関節面の下に埋める。肘を伸ばした左肘を、前のやや外側から見た図。",
+    points: [
+      "手術しないと、こわばり・痛み・関節症が残りやすいので、ずれた骨折は多くの場合、開いて直接合わせて固定する",
+      "頭のないスクリューは、前から入れても橈骨頭の通り道に出っ張らない",
+      "前から後ろへ入れるほうが実験では固定が強いが、関節面に孔があく。後ろから前へ入れると関節面は守れるが、骨片の血の巡りを傷めるおそれがある",
+      "うしろの骨まで細かくつぶれていると、骨壊死や固定の破綻が起こりやすい。プレートを足すことがある",
+      "最も多い合併症は肘のこわばり",
+    ],
+    groups: GROUPS,
+    focus: CAPITELLAR_FOCUS,
+    hidden: HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: capitellar(CAPITELLAR_OUT),
+    after: { ...capitellar(), ghost: ["humerus_L"], implants: CAPITELLAR_SCREWED },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: CAPITELLAR_SCREWED!.slice(0, 1) }],
+    stepLabels: ["ずれた骨片を下ろし、もとの位置に合わせる", "前から 1 本目のスクリューを入れる", "2 本目を入れ、頭を関節面の下に埋める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "スクリューの本数・位置・太さ (直径 3 mm) は、このモデルの骨に収まるように決めた値"],
+    en: { name: "Screw fixation of a capitellar fracture (left)", summary: "The displaced fragment is brought down to its place and compressed with two headless screws from front to back, with the heads buried beneath the joint surface. The straight left elbow is seen from the front and slightly from the lateral side.", points: [
+        "Without surgery, stiffness, pain and arthritis are likely, so most displaced fractures are opened, reduced under direct view and fixed",
+        "Headless screws can be placed from the front without standing proud in the path of the radial head",
+        "Front-to-back screws held better in a laboratory study but leave holes in the joint surface. Back-to-front screws spare the surface but may harm the blood supply of the fragment",
+        "When the bone behind is also crushed, osteonecrosis and loss of fixation are more likely, and a plate may be added",
+        "Elbow stiffness is the most common complication",
+      ], steps: ["Bring the displaced fragment down and fit it back in place", "Insert the first screw from the front", "Insert the second screw and bury the heads beneath the joint surface"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The number, position and diameter (3 mm) of the screws are chosen to fit this model"] },
   },
   {
     id: "capitellar-ocd",

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `capitellar-fracture` and `capitellar-fracture-fixation`, with `capitellarFracture` and the `capitellarScrew` implant.
 - `smith-fracture`, `volar-barton-fracture` and `volar-barton-plating`, with `volarBartonFracture`.
 - `phalanx-external-fixation`, with `comminutedPhalanxFracture` and the implants `phalanxFixatorPins` and `phalanxFixatorBar`.
 - `rheumatoid-forefoot` and `rheumatoid-forefoot-reconstruction`, with `rheumatoidLesserToes` and the implant `lesserRayWires`.

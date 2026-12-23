@@ -390,6 +390,7 @@ export type ImplantSpec =
   | { kind: "revisionStem"; side: Side; bone: "femur" | "tibia" } // 人工膝関節の再置換で、骨幹まで届かせる長いステム
   | { kind: "lesserTuberosityScrews"; side: Side } // 骨頭のへこみへ移した小結節を留める 2 本のスクリュー
   | { kind: "drujPins"; side: Side } // 遠位橈尺関節を整復した位置で留める 2 本の鋼線
+  | { kind: "capitellarScrew"; side: Side; index: 1 | 2 } // 上腕骨小頭の骨片を前から留める、ヘッドのないスクリュー
   | { kind: "hoffaScrew"; side: Side; index: 1 | 2 } // 大腿骨外側顆の後ろの骨片を、前から留めるスクリュー
   | { kind: "ischialScrew"; side: Side; index: 1 | 2 } // はがれた坐骨結節の骨端を留めるスクリュー
   | { kind: "hamstringAnchors"; side: Side } // ハムストリングの腱を坐骨結節に縫い付けるアンカーと糸
