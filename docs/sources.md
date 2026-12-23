@@ -560,6 +560,9 @@
 | 大腿骨偽関節に対するプレートの追加と髄内釘の入れ替え | 骨癒合率は総説で 99.8% と 74%、無作為化試験 (12 か月) で 100% と 89.65%。入れ替える釘は 1〜2 mm 太くする | 一致 (全文) | [PMC6249146](https://pmc.ncbi.nlm.nih.gov/articles/PMC6249146)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) |
 | 烏口突起骨折の型と合併損傷 | 197 例。I 型 77%、II 型 19%。I 型の 69% は上肩懸垂複合体が 2 か所以上で壊れ、その 76% が手術を受けた | 一致 (全文) | [PMC10426686](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426686) |
 | 烏口突起の基部のスクリューと肩甲上神経 | 基部のすぐ近くを神経と血管が通り、向きのわずかなずれで傷つく | 一致 (検索結果の要約) | [PMC12274602](https://pmc.ncbi.nlm.nih.gov/articles/PMC12274602) |
+| 人工股関節のゆるみの画像の目安 | 2 mm を超える透亮像。1 mm 未満は意味が乏しい。ステムの沈み込みは 5 mm または 10 mm を超えるもの (文献で違う) | 一致 (全文) | [PMC11885930](https://pmc.ncbi.nlm.nih.gov/articles/PMC11885930)、[PMC6591276](https://pmc.ncbi.nlm.nih.gov/articles/PMC6591276) |
+| 先細りのステムによる再置換の成績 | 115 例、約 5.1 年で無菌性の大腿骨側の再置換なし 99.1% | 一致 (全文) | [PMC12861558](https://pmc.ncbi.nlm.nih.gov/articles/PMC12861558) |
+| 再置換のあとの脱臼 | 1.2〜12% (モジュラー型のステムの総説) | 一致 (全文) | [PMC10929368](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929368) |
 
 ## 作者が確認した推定値
 

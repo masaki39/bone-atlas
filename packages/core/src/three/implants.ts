@@ -505,6 +505,7 @@ export class Implants {
     tendon: MATERIALS.tendon(),
     meniscus: MATERIALS.meniscus(),
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
+    stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
     tornMeniscus: MATERIALS.tornMeniscus(),
@@ -1199,6 +1200,8 @@ export class Implants {
         return this.addKneeEffusion(ctx, spec.side);
       case "femoralShaftCallus":
         return this.addFemoralShaftCallus(ctx, spec.side, !!spec.torn);
+      case "stemMembrane":
+        return this.addStemMembrane(ctx, spec.side);
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn);
       case "gluteusMedius":
@@ -4940,6 +4943,26 @@ export class Implants {
     g.name = `hip-stem-${side}`;
     g.userData.axis = f.axis.clone();
     this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, f.at, g);
+  }
+
+  /** ゆるんだステム (骨盤の側に残る) を包む、骨が溶けたすき間と線維の膜。厚さは推定で、近位と先端で厚い */
+  private addStemMembrane(ctx: SceneContext, side: Side): void {
+    const f = this.hipFrame(ctx, side);
+    if (!f) return;
+    const shape = new THREE.Shape();
+    shape.moveTo(-10, -4);
+    shape.lineTo(9, -9);
+    shape.lineTo(20, -17);
+    shape.quadraticCurveTo(13.5, -30, 10, -55);
+    shape.lineTo(8, -125);
+    shape.quadraticCurveTo(0, -145, -8, -125);
+    shape.lineTo(-9.5, -40);
+    shape.closePath();
+    const body = new THREE.ExtrudeGeometry(shape, { depth: 13, bevelEnabled: true, bevelThickness: 2.5, bevelSize: 2.5, bevelOffset: -1.5, bevelSegments: 5, curveSegments: 16 }).translate(0, 0, -6.5);
+    const mesh = new THREE.Mesh(body, this.materials.stemMembrane);
+    mesh.applyMatrix4(f.basis);
+    mesh.name = `stem-membrane-${side}`;
+    this.attach(ctx, `hip_${side}`, f.at, mesh);
   }
 
   /**
