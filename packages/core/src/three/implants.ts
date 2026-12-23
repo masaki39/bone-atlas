@@ -5090,7 +5090,8 @@ export class Implants {
     const tendon = this.bellyPath(ctx, "patellar_tendon", 6, side).map((q, i, all) => {
       if (torn) return q;
       const base = ctx.segmentFor(`tibia_${side}`, all[4].p.toArray());
-      const seg = ctx.segmentFor(i < 2 ? `patella_${side}` : `tibia_${side}`, i < 2 ? ctx.local(`patella_center_${side}`) : all[4].p.toArray());
+      // 膝蓋骨の下の端が分かれていれば (スリーブ骨折)、その骨片に付いたまま残る
+      const seg = ctx.segmentFor(i < 2 ? `patella_${side}` : `tibia_${side}`, all[i < 2 ? 1 : 4].p.toArray());
       for (const x of [seg, base]) x.updateWorldMatrix(true, false);
       return { ...q, p: base.worldToLocal(seg.localToWorld(q.p.clone())).add(new THREE.Vector3(0, 0, swollen ? [0, 2.5, 6, 4, 1, 0][i] : core === "sick" ? [0, -1.7, -1.1, 0, 0, 0][i] : 0)), h: q.h + (core === "sick" ? [0.3, 2, 1.3, 0.2, 0, 0][i] : 0) };
     });

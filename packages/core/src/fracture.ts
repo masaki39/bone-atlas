@@ -2220,6 +2220,14 @@ export function patellaFracture(side: Side, m: { gap?: number; forward?: number;
   return { bone: `patella_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: 0 }], pivot: [0, 0, -7], rotate: [-tilt, 0, 0], shift: [0, gap, forward] }, { planes: [] }] };
 }
 
+/** スリーブ骨折ではがれる範囲: 下の端の骨のかけらと、そこから続く下半分の関節軟骨の層 (膝蓋骨の局所座標。推定) */
+const SLEEVE = { fleck: [{ n: [0, -1, 0], k: 13.5 }], cartilage: [{ n: [0, 0, -1], k: 6.3 }, { n: [0, -1, 0], k: 2 }] } satisfies Record<string, CutPlane[]>;
+
+/** 膝蓋骨のスリーブ骨折。骨のかけらと軟骨は膝蓋腱に付いたまま残り、本体が大腿四頭筋に引かれて上がる。up: 上がる量、forward: 前へ出る量 (mm)、tilt: 下端が前へ起きる角度 (度) */
+export function patellarSleeveFracture(side: Side, m: { up?: number; forward?: number; tilt?: number } = {}): FractureSpec {
+  return { bone: `patella_${side}`, fragments: [{ planes: SLEEVE.fleck }, { planes: SLEEVE.cartilage, material: "cartilage" }, { planes: [], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.up ?? 0, m.forward ?? 0] }] };
+}
+
 /** 分裂膝蓋骨の骨片の境目。外上方の角 (Saupe III 型) を切り取る面で、骨片は正面の面積の約 1 割 (推定) */
 const BIPARTITE = { n: [0.8, 0.6, 0] as Local, k: 14.6, thickness: 1.8 };
 
