@@ -349,6 +349,11 @@
 | 足底腱膜を切る範囲 | 内側の約 40% | 一致 (全文。40〜50% を切る術式と、内側 1/3 に限る術式がある) | [PMC7903032](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903032)、[PMC12841794](https://pmc.ncbi.nlm.nih.gov/articles/PMC12841794) |
 | 足底腱膜の内視鏡手術の合併症 | 18.7%、しびれ 3.7% | 一致 (18.7% は 111/601) | [PMC8696496](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696496) |
 | 足底腱膜を切りすぎたとき | 土踏まずが下がり、足の外側へ負担が移る | 一致 (全文) | [PMC12841794](https://pmc.ncbi.nlm.nih.gov/articles/PMC12841794)、[PMC7903032](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903032) |
+| モートン病の起こりやすい所と人 | 第3・4 趾のあいだに多い。40 代後半〜50 代前半の女性 | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341)、[PMC9535891](https://pmc.ncbi.nlm.nih.gov/articles/PMC9535891) |
+| モートン病のステロイド注射のあとの手術 | 約 30% | 一致 (要旨。469 人中 140 人) | [PMC8792581](https://pmc.ncbi.nlm.nih.gov/articles/PMC8792581) |
+| 取り出した神経の組織 | 痛みのない人の神経と変わらない | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341) |
+| 神経を手前へ追う長さ | 3〜4 cm | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341) |
+| 足の甲から入るときの深横中足靱帯 | 切る。足の裏からは切らない | 一致 (全文) | [PMC9535891](https://pmc.ncbi.nlm.nih.gov/articles/PMC9535891) |
 
 ## 作者が確認した推定値
 
