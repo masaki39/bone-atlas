@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `metatarsal-stress-fracture`: a stress fracture of the second metatarsal shaft and its callus (`metatarsalStressFracture()`, `metatarsalCallus`).
 - `floating-shoulder` and `floating-shoulder-fixation`: clavicle and scapular neck fractures (`floatingShoulder()`) and a posterior scapular neck plate (`scapularNeckPlate`).
 - `distal-femoral-osteosarcoma` and `distal-femoral-tumor-resection`: a bone tumour of the distal femur (`femoralTumor`) and its wide resection with an endoprosthesis (`distalFemoralResection()`).
 - `swan-neck-deformity` and `boutonniere-deformity`: the index finger with its extensor mechanism (`extensorHood`: central slip and lateral bands that follow the joints), and `indexFingerPosture()`.
