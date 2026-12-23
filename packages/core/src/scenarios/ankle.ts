@@ -1,4 +1,4 @@
-import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { adultFlatfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, FOOT_BONES, halluxValgus, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -63,6 +63,13 @@ const TALUS_FOCUS = ["calcaneal_tuberosity_R", "talar_medial_screw_entry_R", "me
 const TALUS_HIDDEN = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
 const talusBroken: SceneSpec = { ...TALUS, fractures: talarNeckFracture("R", { plantar: 14, medial: 3, distal: 3, forward: 1 }) };
 const TALAR_SCREWS: ImplantSpec[] = (["medial", "lateral"] as const).map((at) => ({ kind: "talarScrew", side: "R", at }));
+
+/** 距骨滑車の骨軟骨損傷 (右)。脛骨と腓骨を外して上から見る / 前額断で、内果の骨切りと移植の深さを見る */
+const DOME: SceneSpec = { soft: none, showResected: false };
+const DOME_FOCUS = ["ankle_wear_dome_R", "medial_malleolus_R", "lateral_malleolus_R", "talar_medial_screw_entry_R", "calcaneal_facet_R"];
+const dome = (...a: Parameters<typeof talarDomeLesion> extends [unknown, ...infer R] ? R : never): SceneSpec => ({ ...DOME, fractures: talarDomeLesion("R", ...a) });
+/** 病巣の中心を通る前額断 */
+const DOME_SECTION = { landmark: "ankle_wear_dome_R", plane: "coronal", offset: 0.8, fill: true } as const;
 
 /** 外側靱帯の損傷 (左)。外果の前の靱帯が見えるように、斜め前の外側から見る */
 const SPRAIN: SceneSpec = { soft: none, heading: -30 };
@@ -1190,6 +1197,93 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reattached",
       assumptions: [STEP_ASSUMPTION_EN, "The position and angle of the calcaneal cut", "The position, length (14 mm) and diameter of the anchors and the suture pattern"],
+    },
+  },
+  {
+    id: "talar-osteochondral-lesion",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "距骨の骨軟骨損傷 (右)",
+    name_en: "Osteochondral lesion of the talus (right)",
+    summary: "距骨の滑車の内側で、軟骨とその下の骨 (紫) がかけらになって浮き、やがて外れて関節の中を動く。脛骨と腓骨を外して、右の足首を上から見た図 (下が足の前)。",
+    points: [
+      "多くは足首の捻挫や骨折がきっかけ。ただし、けがの覚えがない人も 24% いる",
+      "内側にも外側にも起こる。外側はほぼ必ずけがに続いて起こり、浅い薄片になりやすい。内側はけがの覚えがあるのは 6 割ほどで、深く、骨の中に空洞 (嚢胞) を作りやすい",
+      "足首の奥の痛み、ときどき起こる腫れ、動きの制限が続く。捻挫のあと長引く痛みでは、この損傷を疑う",
+      "X 線の段階 (Berndt–Harty 分類) は、I 圧迫、II 一部が離れる、III 完全に離れるが動かない、IV 外れて動く。広がりと骨の変化は MRI で見る",
+      "ずれのない小さいものは、まず安静や固定で治療する。続くときに手術を考える",
+    ],
+    groups: GROUPS,
+    focus: DOME_FOCUS,
+    hidden: [...TALUS_HIDDEN, "tibia_R", "fibula_R"],
+    view: "superior",
+    measures: [],
+    before: DOME,
+    after: dome({ stage: "displaced" }),
+    steps: () => [dome({ stage: "loose" })],
+    stepLabels: ["かけらのまわりに隙間ができる。位置は変わらない (III 期)", "かけらが外れ、関節の前のほうへ動く (IV 期)"],
+    beforeLabel: "正常",
+    afterLabel: "転位",
+    assumptions: ["損傷の場所と大きさ (直径 11 mm の円形、深さ 5 mm ほど) と、かけらが動く向き・量", "実際の形はふぞろいで、縁の軟骨がめくれたり、骨の中に空洞ができたりする", "軟骨は描いていない"],
+    en: {
+      name: "Osteochondral lesion of the talus (right)",
+      summary: "On the inner side of the talar dome, a piece of cartilage with the bone beneath it (purple) loosens, then breaks away and moves in the joint. The right ankle is seen from above with the tibia and fibula removed (the front of the foot is at the bottom).",
+      points: [
+        "Most follow an ankle sprain or fracture, although 24% of patients recall no injury",
+        "It occurs on either side of the dome. Lateral lesions almost always follow an injury and tend to be shallow flakes. Only about 60% of medial lesions do, and these are deeper and more often form cysts in the bone",
+        "Deep ankle pain, intermittent swelling and stiffness persist. Suspect it when pain lasts after a sprain",
+        "The radiographic stages (Berndt and Harty) are I compression, II partly detached, III detached but in place, and IV displaced. MRI shows the extent and the changes in the bone",
+        "Small lesions that have not moved are first treated with rest or a cast. Surgery is considered if symptoms persist",
+      ],
+      steps: ["A gap forms around the fragment, which stays in place (stage III)", "The fragment breaks away and moves to the front of the joint (stage IV)"],
+      beforeLabel: "Normal",
+      afterLabel: "Displaced",
+      assumptions: ["The site and size of the lesion (a circle 11 mm across and about 5 mm deep), and where the fragment moves", "Real lesions are irregular, with lifted cartilage at the edge or cysts in the bone", "Cartilage is not drawn"],
+    },
+  },
+  {
+    id: "talar-osteochondral-transplantation",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "距骨への自家骨軟骨柱移植 (右)",
+    name_en: "Osteochondral autograft transplantation to the talus (right)",
+    summary: "内果を斜めに切って開き、傷んだ部分を円柱形にくり抜いて、膝から採った軟骨付きの骨の柱 (オレンジ) をはめる。最後に内果を戻してスクリューで留める。病巣を通る前額断を前から見た図。",
+    points: [
+      "大きい損傷 (直径 15 mm、面積 150 mm² を超えるもの) や、骨の中に空洞があるもの、ほかの手術で治らなかったものなどで考える",
+      "小さい損傷には、骨に小さな孔をあけて血を出し、線維軟骨で埋める方法 (骨髄刺激法) が先に選ばれる。15 mm 未満の 73 関節はすべて良好、15 mm を超える 32 関節で良好だったのは 1 関節だけという報告がある",
+      "内側や後ろの病巣は脛骨の下に隠れるので、内果を切って開くことが多い。切る線は病巣のすぐ外側へ出す",
+      "移植する柱の面は、まわりの軟骨の面と高さをそろえる",
+      "柱を採った膝に痛みなどが残ることがある。26 研究のまとめでは 7〜11%",
+    ],
+    groups: GROUPS,
+    focus: ["ankle_wear_dome_R", "medial_malleolus_R", "lateral_malleolus_R", "medial_malleolar_screw1_tip_R", "calcaneal_facet_R"],
+    hidden: TALUS_HIDDEN,
+    section: DOME_SECTION,
+    view: "anterior",
+    measures: [],
+    before: dome({ stage: "loose" }),
+    after: { ...dome({ stage: "graft", malleolus: 0 }), implants: ([1, 2] as const).map((index) => ({ kind: "malleolarScrew", side: "R", index })) },
+    steps: () => [dome({ stage: "open", malleolus: 50 }), dome({ stage: "bed", malleolus: 50 }), dome({ stage: "graft", malleolus: 50 })],
+    stepLabels: ["内果を斜めに骨切りし、靱帯を付けたまま下へ開く", "傷んだ部分を円柱形にくり抜く", "膝から採った骨軟骨柱を、面の高さをそろえてはめる", "内果を戻し、2 本のスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "移植後",
+    assumptions: [STEP_ASSUMPTION, "損傷の場所と大きさ。図の病巣は直径 11 mm で、見やすいように 1 本の柱で埋めている", "柱の太さ (11 mm) と深さ (11 mm ほど)。大きい損傷では数本を並べる", "内果の骨切りの位置・向き・開く角度と、スクリューの位置。スクリューは断面より前の部分が切れて見える", "軟骨と靱帯は描いていない。膝の採取部も示していない"],
+    en: {
+      name: "Osteochondral autograft transplantation to the talus (right)",
+      summary: "The medial malleolus is cut obliquely and opened, the damaged area is cored out as a cylinder, and a plug of bone with its cartilage from the knee (orange) is fitted. The malleolus is then put back and held with screws. A coronal slice through the lesion, seen from the front.",
+      points: [
+        "Considered for large lesions (over 15 mm across or 150 mm²), lesions with a cyst in the bone, and those that failed other surgery",
+        "Small lesions are usually treated first by making small holes in the bone so that it bleeds and fills with fibrocartilage (bone marrow stimulation). In one series all 73 ankles with lesions under 15 mm did well, but only 1 of 32 with larger ones",
+        "Medial and posterior lesions lie hidden under the tibia, so the medial malleolus is often cut. The cut is aimed to exit just lateral to the lesion",
+        "The surface of the plug is set level with the surrounding cartilage",
+        "Pain or other problems may remain in the donor knee: 7–11% in a pooled analysis of 26 studies",
+      ],
+      steps: ["Cut the medial malleolus obliquely and open it downward on its ligament", "Core out the damaged area as a cylinder", "Fit the osteochondral plug from the knee, level with the surface", "Put the malleolus back and fix it with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Transplanted",
+      assumptions: [STEP_ASSUMPTION_EN, "The site and size of the lesion. It is drawn 11 mm across and filled with a single plug for clarity", "The diameter (11 mm) and depth (about 11 mm) of the plug. Several plugs are used side by side for large lesions", "The position, direction and opening of the malleolar cut and the position of the screws. The part of the screws in front of the slice is cut away", "Cartilage and ligaments are not drawn, nor is the donor site in the knee"],
     },
   },
 ];
