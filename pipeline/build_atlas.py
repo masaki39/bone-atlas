@@ -67,6 +67,7 @@ import radial_head  # noqa: E402
 import salter  # noqa: E402
 import labrum  # noqa: E402
 import pilon  # noqa: E402
+import posterior_malleolus  # noqa: E402
 import popliteal  # noqa: E402
 import ankle_arthritis  # noqa: E402
 import ankle_ligaments  # noqa: E402
@@ -341,6 +342,7 @@ def main() -> None:
         femur.add_distal_plate(lm, meshes[f"femur_{s}"], s)
         foot.add_calcaneus(lm, meshes[f"calcaneus_{s}"], s)
         pilon.add_pilon(lm, meshes[f"tibia_{s}"], meshes[f"calcaneus_{s}"], s)
+        posterior_malleolus.add_posterior_malleolus(lm, meshes[f"tibia_{s}"], s)
         foot.add_forefoot(lm, meshes[f"metatarsal1_{s}"], meshes[f"metatarsal2_{s}"], meshes[f"toe1_{s}"], s)
         fifth_metatarsal.add_fifth_metatarsal(lm, meshes, s)
         flatfoot.add_flatfoot(lm, meshes, s)

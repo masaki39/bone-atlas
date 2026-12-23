@@ -5205,6 +5205,173 @@
       "method": "auto"
     },
     {
+      "id": "posterior_malleolus_plate1_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 1",
+      "name_ja": "後果のプレートの位置 1",
+      "position": [
+        -75.51,
+        -799.86,
+        -25.85
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate1_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, screw 1 tip",
+      "name_ja": "後果のプレートのスクリュー 1 の先",
+      "position": [
+        -75.71,
+        -800.6,
+        8.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate2_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 2",
+      "name_ja": "後果のプレートの位置 2",
+      "position": [
+        -75.48,
+        -791.93,
+        -22.42
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate3_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 3",
+      "name_ja": "後果のプレートの位置 3",
+      "position": [
+        -75.44,
+        -783.01,
+        -18.72
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate4_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 4",
+      "name_ja": "後果のプレートの位置 4",
+      "position": [
+        -75.39,
+        -772.1,
+        -14.57
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate5_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 5",
+      "name_ja": "後果のプレートの位置 5",
+      "position": [
+        -75.33,
+        -760.16,
+        -11.65
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate5_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, screw 5 tip",
+      "name_ja": "後果のプレートのスクリュー 5 の先",
+      "position": [
+        -75.49,
+        -760.75,
+        15.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate6_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 6",
+      "name_ja": "後果のプレートの位置 6",
+      "position": [
+        -75.26,
+        -748.2,
+        -9.71
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate6_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, screw 6 tip",
+      "name_ja": "後果のプレートのスクリュー 6 の先",
+      "position": [
+        -75.41,
+        -748.75,
+        15.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate7_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, point 7",
+      "name_ja": "後果のプレートの位置 7",
+      "position": [
+        -75.19,
+        -736.23,
+        -8.07
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.01,
+        "ny": 0.02,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate7_tip_R",
+      "bone": "tibia_R",
+      "name_en": "Posterior malleolar plate, screw 7 tip",
+      "name_ja": "後果のプレートのスクリュー 7 の先",
+      "position": [
+        -75.33,
+        -736.76,
+        16.19
+      ],
+      "method": "auto"
+    },
+    {
       "id": "metatarsal1_base_R",
       "bone": "metatarsal1_R",
       "name_en": "Base of first metatarsal (axis)",
@@ -32330,6 +32497,173 @@
         0.62,
         -862.11,
         8.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate1_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 1",
+      "name_ja": "後果のプレートの位置 1",
+      "position": [
+        76.52,
+        -797.26,
+        -25.16
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate1_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, screw 1 tip",
+      "name_ja": "後果のプレートのスクリュー 1 の先",
+      "position": [
+        74.46,
+        -798.21,
+        9.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate2_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 2",
+      "name_ja": "後果のプレートの位置 2",
+      "position": [
+        76.24,
+        -789.37,
+        -21.14
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate3_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 3",
+      "name_ja": "後果のプレートの位置 3",
+      "position": [
+        75.99,
+        -780.46,
+        -17.82
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate4_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 4",
+      "name_ja": "後果のプレートの位置 4",
+      "position": [
+        75.68,
+        -769.57,
+        -13.63
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate5_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 5",
+      "name_ja": "後果のプレートの位置 5",
+      "position": [
+        75.47,
+        -757.64,
+        -11.06
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate5_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, screw 5 tip",
+      "name_ja": "後果のプレートのスクリュー 5 の先",
+      "position": [
+        73.85,
+        -758.38,
+        15.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate6_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 6",
+      "name_ja": "後果のプレートの位置 6",
+      "position": [
+        75.3,
+        -745.68,
+        -9.34
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate6_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, screw 6 tip",
+      "name_ja": "後果のプレートのスクリュー 6 の先",
+      "position": [
+        73.79,
+        -746.37,
+        15.81
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "posterior_malleolus_plate7_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, point 7",
+      "name_ja": "後果のプレートの位置 7",
+      "position": [
+        75.14,
+        -733.72,
+        -7.65
+      ],
+      "method": "auto",
+      "meta": {
+        "nx": 0.06,
+        "ny": 0.03,
+        "nz": -1.0
+      }
+    },
+    {
+      "id": "posterior_malleolus_plate7_tip_L",
+      "bone": "tibia_L",
+      "name_en": "Posterior malleolar plate, screw 7 tip",
+      "name_ja": "後果のプレートのスクリュー 7 の先",
+      "position": [
+        73.74,
+        -734.36,
+        15.56
       ],
       "method": "auto"
     },

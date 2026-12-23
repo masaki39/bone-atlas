@@ -35,6 +35,24 @@ describe("ankle fractures", () => {
     }
   });
 
+  it("the posterior fragment takes about 30% of the plafond, moves up and back, and is held by the lowest screw", () => {
+    for (const s of ["L", "R"] as const) {
+      const spec = ankleFracture(s, { back: {} })[0];
+      const f = limbAxes(atlas, `tibia_${s}`)!;
+      const part = (l: number, u: number, a: number) => fragmentAt(spec, f, f.origin.map((v, i) => v + f.left[i] * l + f.up[i] * u + f.ant[i] * a) as [number, number, number]);
+      const depth = Array.from({ length: 44 }, (_, i) => part(5, -350, i - 19)); // うしろの縁から前の縁まで
+      expect(depth.filter((x) => x === 1).length / 44).toBeGreaterThan(0.22);
+      expect(depth.filter((x) => x === 1).length / 44).toBeLessThan(0.35);
+      const frag = (id: string) => fragmentAt(spec, f, atlas.landmark(`posterior_malleolus_plate${id}_${s}`).position);
+      expect([frag("1"), frag("1_tip")]).toEqual([1, 2]);
+      for (const i of [5, 6, 7]) expect([frag(`${i}`), frag(`${i}_tip`)], `${s}${i}`).toEqual([2, 2]);
+    }
+    const [b, rest] = [look(SCENARIO_BY_ID["trimalleolar-fracture"].after.fractures), look()];
+    const [p, q] = [b("posterior_malleolus_plate1_L"), rest("posterior_malleolus_plate1_L")];
+    expect(p[1] - q[1]).toBeGreaterThan(2);
+    expect(p[2] - q[2]).toBeLessThan(-2);
+  });
+
   it("both malleoli move laterally with the talus and fixation restores them", () => {
     const { before, after } = SCENARIO_BY_ID["ankle-fixation"];
     const [b, a, rest] = [look(before.fractures), look(after.fractures), look()];

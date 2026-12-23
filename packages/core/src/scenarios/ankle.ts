@@ -8,6 +8,9 @@ const GROUPS = ["leg", "foot"];
 const FOCUS = ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
+/** 三果骨折 (左)。後ろから見る */
+const TRIMALLEOLAR: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 5, shortening: 2, back: { up: 4, out: 0.5, behind: 4 } }), soft: none };
+const TRIMALLEOLAR_FOCUS = [...FOCUS, "posterior_malleolus_plate7_L", "calcaneal_tuberosity_L"];
 const LATERAL: ImplantSpec[] = [{ kind: "fibularLag", side: "L" }, { kind: "fibularPlate", side: "L" }];
 const MEDIAL: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "malleolarScrew", side: "L", index }));
 
@@ -214,6 +217,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, length and diameter of the plate and screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "trimalleolar-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "足関節三果骨折 (左、後果の骨折を伴う)",
+    name_en: "Trimalleolar ankle fracture (left)",
+    summary: "外果と内果に加えて、脛骨の関節面のうしろの縁 (後果) も折れている。後果の骨片は腓骨に付いて上と後ろへずれ、距骨は後ろへ動く。左足を後ろから見た図。",
+    points: [
+      "後果の骨折は、足関節骨折の 7〜44% に伴う (数え方で幅が大きい)",
+      "後外側の骨片がいちばん多く、約 2/3 を占める。残りは内側へ広がる型と、縁が薄くはがれる型",
+      "後果には後下脛腓靱帯が付くので、折れると脛骨と腓骨のつながりも緩みやすい",
+      "単純 X 線だけでは骨片の形やつぶれを見落としやすい。CT で確かめて手術の計画を立てる",
+      "後果の骨折を伴うものは、伴わないものより成績が悪い。1 mm を超える段差が残ると、関節症が増える",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: TRIMALLEOLAR_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: TRIMALLEOLAR,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と向き。後果の骨片は、関節面の前後の長さの約 3 割とした", "ずれの量 (距骨は外側 6 mm・後方 5 mm、後果は上へ 4 mm・後ろへ 4 mm)", "靱帯は描いていない"],
+    en: {
+      name: "Trimalleolar ankle fracture (left)",
+      summary: "Besides the lateral and medial malleoli, the back edge of the tibial joint surface (posterior malleolus) is broken. The posterior fragment moves up and back with the fibula, and the talus shifts backward. The left ankle is seen from behind.",
+      points: [
+        "The posterior malleolus is involved in 7–44% of ankle fractures, a wide range that depends on how they are counted",
+        "A posterolateral fragment is the most common type, about two thirds. The others extend medially or are thin shells",
+        "The posterior inferior tibiofibular ligament attaches here, so the link between the tibia and fibula is often loose as well",
+        "Plain radiographs can miss the shape of the fragment and any impaction. CT is used to plan surgery",
+        "Results are worse than in ankle fractures without a posterior fragment. A remaining step of more than 1 mm is linked to more arthritis",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The position and direction of the fracture lines. The posterior fragment is drawn as about 30% of the front-to-back length of the joint surface", "The displacement (talus 6 mm lateral and 5 mm posterior, posterior fragment 4 mm up and 4 mm back)", "Ligaments are not drawn"],
+    },
+  },
+  {
+    id: "trimalleolar-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "足関節三果骨折の骨接合術 (左、後方プレート)",
+    name_en: "Fixation of a trimalleolar ankle fracture (left, posterior plate)",
+    summary: "後果の骨片を戻し、うしろから当てたプレートで支える。続けて外果をプレートで、内果をスクリューで固定する。左足を後ろから見た図。",
+    points: [
+      "以前は、骨片が関節面の 25% を超えるときに後果を固定していた。いまは大きさだけでなく、ずれ、関節面のつぶれ、腓骨のはまる溝にかかるか、距骨が後ろへずれるかで決める",
+      "後外側から、腓骨筋腱と長母趾屈筋の間を入る。骨片をじかに見て戻せ、同じ傷で外果も固定できる。腓腹神経を傷つけないように注意する",
+      "うしろから当てたプレートは、骨片が上へずれるのを押さえる。前から入れるスクリューだけの方法より勧められることが多い",
+      "後果を固定すると脛腓靱帯結合も安定しやすい。屍体の実験では、もとの硬さの 70% まで戻り、結合を貫くスクリューだけでは 40% だった",
+      "粉砕のない中くらいの骨片では、固定しても短期の成績は変わらなかったという無作為化試験もある",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: TRIMALLEOLAR_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: TRIMALLEOLAR,
+    after: { fractures: ankleFracture("L", { back: {} }), soft: none, ghost: ["tibia_L", "fibula_L"], implants: [{ kind: "posteriorMalleolarPlate", side: "L" }, ...LATERAL, ...MEDIAL] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, ghost: [], implants: after.implants!.slice(0, 1) }, { ...after, implants: after.implants!.slice(0, 3) }],
+    stepLabels: ["後外側から入り、後果と外果を戻して距骨を真下に収める", "後果の骨片を、うしろから当てたプレートで支える", "外果をラグスクリューとプレートで固定する", "内果を 2 本のスクリューで締める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "プレートとスクリューの位置・長さ・太さは、このモデルの骨に合わせて決めた値", "後果と外果のどちらを先に固定するかは、術者によって違う"],
+    en: {
+      name: "Fixation of a trimalleolar ankle fracture (left, posterior plate)",
+      summary: "The posterior fragment is put back and supported by a plate on the back of the tibia. The lateral malleolus is then fixed with a plate and the medial malleolus with screws. The left ankle is seen from behind.",
+      points: [
+        "The posterior malleolus used to be fixed when it carried more than 25% of the joint surface. The decision now also rests on displacement, impaction, involvement of the groove for the fibula and backward shift of the talus",
+        "The posterolateral approach passes between the peroneal tendons and flexor hallucis longus. It shows the fragment directly and allows the fibula to be fixed through the same incision. The sural nerve is at risk",
+        "A plate on the back stops the fragment from sliding up. It is often preferred to screws placed from the front alone",
+        "Fixing the posterior malleolus also helps stabilize the syndesmosis. In a cadaver study it restored 70% of the original stiffness, against 40% with a syndesmotic screw alone",
+        "In one randomized trial, fixing medium-sized fragments without comminution gave no short-term benefit",
+      ],
+      steps: ["Reduce the posterior and lateral malleoli through a posterolateral approach and bring the talus back under the tibia", "Support the posterior fragment with a plate on the back of the tibia", "Fix the lateral malleolus with a lag screw and a plate", "Compress the medial malleolus with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The position, length and diameter of the plates and screws are chosen to fit this model", "Surgeons differ on whether the posterior or the lateral malleolus is fixed first"],
     },
   },
   {

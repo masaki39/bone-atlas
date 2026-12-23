@@ -711,6 +711,7 @@ export class Implants {
       case "salterWire":
       case "radiusWedgeGraft":
       case "cubitusPin":
+      case "posteriorMalleolarPlate":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -879,6 +880,8 @@ export class Implants {
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
+      case "posteriorMalleolarPlate":
+        return this.addContouredPlate(ctx, { bone: `tibia_${spec.side}`, prefix: "posterior_malleolus_plate", side: spec.side, points: 7, screws: [6, 5, 7, 1], ends: [3, 6], radius: 1.75, name: "posterior-malleolus-plate", lift: 1.3 }, (q, p) => ({ half: 5 + 2 * (1 - THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 5, 18)) }));
       case "cubitusPin":
         return this.addElbowPin(ctx, spec.side, `cubitus_pin${spec.index}`);
       case "radiusWedgeGraft":

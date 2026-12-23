@@ -471,6 +471,12 @@
 | 内反肘の続発症 | 痛み、遅発性尺骨神経麻痺、後外側不安定、外側顆骨折 | 一致 (全文) | [PMC12301707](https://pmc.ncbi.nlm.nih.gov/articles/PMC12301707)、[PMC13162004](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162004) |
 | 内反肘の矯正骨切りの適応と時期 | 内反 10° 超と外見の訴え。受傷から 1 年以上 | 一致 (全文。前者は PMC2740347、後者は PMC13162004) | [PMC2740347](https://pmc.ncbi.nlm.nih.gov/articles/PMC2740347)、[PMC13162004](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162004) |
 | 内反肘の矯正骨切りの合併症 | 13〜34% | 一致 (全文。引用) | [PMC9042831](https://pmc.ncbi.nlm.nih.gov/articles/PMC9042831) |
+| 後果骨折の頻度 | 足関節骨折の 7〜44% | 一致 (全文) | [PMC11580813](https://pmc.ncbi.nlm.nih.gov/articles/PMC11580813)、[PMC12618896](https://pmc.ncbi.nlm.nih.gov/articles/PMC12618896) |
+| 後果骨折の型 | 後外側 67%、内側へ広がる型 19%、薄い型 14% | 一致 (全文。Haraguchi の引用) | [PMC12618896](https://pmc.ncbi.nlm.nih.gov/articles/PMC12618896)、[PMC8697079](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697079) |
+| 後果の段差と関節症 | 1 mm を超える段差で関節症が増える | 一致 (全文) | [PMC12618896](https://pmc.ncbi.nlm.nih.gov/articles/PMC12618896)、[PMC5620409](https://pmc.ncbi.nlm.nih.gov/articles/PMC5620409) |
+| 後果の固定の適応 | 25% の基準から、形・ずれ・安定性へ | 一致 (全文) | [PMC13859950](https://pmc.ncbi.nlm.nih.gov/articles/PMC13859950)、[PMC8697079](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697079) |
+| 後果の固定と脛腓靱帯結合の硬さ | 70% 対 40% (屍体) | 一致 (全文。Gardner らの引用) | [PMC5961269](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961269) |
+| 中くらいの後果骨片の無作為化試験 | 短期の差なし (POSTFIX) | 一致 (全文。総説の引用) | [PMC13859950](https://pmc.ncbi.nlm.nih.gov/articles/PMC13859950) |
 
 ## 作者が確認した推定値
 

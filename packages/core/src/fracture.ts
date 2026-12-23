@@ -651,14 +651,19 @@ export function jonesFracture(side: Side, m: { gap?: number; slip?: number } = {
 const LATERAL_MALLEOLUS: CutPlane = { n: [0, 0.643, 0.766], k: -231.4 };
 const MEDIAL_MALLEOLUS: CutPlane = { n: [-0.35, -0.937, 0], k: 341 };
 
+/** 後果の後外側の骨片: 腓骨切痕から後ろの内側へ斜めに抜ける面 (推定。天蓋の前後径の約 3 割)。pipeline/posterior_malleolus.py */
+const POSTERIOR_MALLEOLUS: CutPlane[] = [{ n: [0.423, 0, -0.906], k: 8.4 }, { n: [0, -1, 0], k: 312 }];
+
 /**
  * 足関節の両果骨折。外果・内果の骨片は、距骨と足に付いて動く。
  * external: 足の外旋、valgus: 外反 (度)、lateral・posterior: 外側・後方へのずれ、shortening: 外果の短縮 (mm)。
+ * back: 後果も折れた三果骨折にする。up・out・behind: 後果の骨片の上・外・後ろへのずれ (mm)。後下脛腓靱帯で腓骨に付いて動く。
  */
-export function ankleFracture(side: Side, m: { external?: number; valgus?: number; lateral?: number; posterior?: number; shortening?: number } = {}): FractureSpec[] {
+export function ankleFracture(side: Side, m: { external?: number; valgus?: number; lateral?: number; posterior?: number; shortening?: number; back?: { up?: number; out?: number; behind?: number } } = {}): FractureSpec[] {
+  const back: FragmentSpec[] = m.back ? [{ planes: POSTERIOR_MALLEOLUS, pivot: [6, -350, -14], rotate: [0, (m.external ?? 0) / 2, 0], shift: [m.back.out ?? 0, m.back.up ?? 0, -(m.back.behind ?? 0)] }] : [];
   const foot: FragmentSpec = { planes: [], pivot: [0, -358, -2], rotate: [0, m.external ?? 0, m.valgus ?? 0], shift: [m.lateral ?? 0, 0, -(m.posterior ?? 0)] };
   return [
-    { bone: `tibia_${side}`, fragments: [{ ...foot, planes: [MEDIAL_MALLEOLUS] }, { planes: [] }] },
+    { bone: `tibia_${side}`, fragments: [{ ...foot, planes: [MEDIAL_MALLEOLUS] }, ...back, { planes: [] }] },
     { bone: `fibula_${side}`, fragments: [{ planes: [LATERAL_MALLEOLUS] }, { ...foot, shift: [m.lateral ?? 0, m.shortening ?? 0, -(m.posterior ?? 0)] }] },
     ...movedFoot(side, foot),
   ];
