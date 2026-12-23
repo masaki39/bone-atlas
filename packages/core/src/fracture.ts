@@ -897,6 +897,29 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+/** 変形治癒した橈骨遠位端で、つぶれて無くなった骨の下の面と、掌側の皮質の支点。pipeline/radius_malunion.py の DORSAL・SHORT・HINGE と同じ (推定) */
+const MALUNION = { dorsal: 30, short: 2 };
+const MALUNION_HINGE: Local = [0, -22.87, 9];
+const MALUNION_BELOW: CutPlane = (() => {
+  const t = (MALUNION.dorsal * Math.PI) / 180;
+  const [, u, a] = DISTAL_RADIUS.n;
+  const n: Local = [0, u * Math.cos(t) + a * Math.sin(t), a * Math.cos(t) - u * Math.sin(t)];
+  return { n, k: n[1] * (MALUNION_HINGE[1] - MALUNION.short) + n[2] * MALUNION_HINGE[2] };
+})();
+
+/**
+ * 橈骨遠位端骨折の変形治癒と、矯正骨切り。背側の骨がくさび形につぶれて無くなり、その分だけ遠位が背側へ傾いて短くなって癒合したものとして描く。
+ * closed: 1 で癒合した形 (くさびが閉じている)、0 で矯正した形 (くさびが開いている)。
+ */
+export function distalRadiusMalunion(side: Side, closed = 1): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], pivot: [0, MALUNION_HINGE[1] - MALUNION.short, MALUNION_HINGE[2]], rotate: [MALUNION.dorsal * closed, 0, 0], shift: [0, MALUNION.short * closed, 0] };
+  const lost: FragmentSpec = { planes: [MALUNION_BELOW], removed: true };
+  return [
+    { bone: `radius_${side}`, osteotomy: true, fragments: [{ planes: [DISTAL_RADIUS] }, lost, distal] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
+  ];
+}
+
 /**
  * 小児の橈骨遠位骨端線損傷 (Salter-Harris II 型)。成長軟骨の近位の面で離れ、背側に三角形の骨幹端の骨片が付く。手は遠位の骨片と動く。
  * dorsal: 背側への傾き (度)、shift: 背側へのずれ、shortening: 短縮 (mm)。骨片の形は推定

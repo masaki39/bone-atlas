@@ -50,7 +50,7 @@ import humeral_shaft  # noqa: E402
 import humerus  # noqa: E402
 import leg  # noqa: E402
 import long_head  # noqa: E402
-import compartments, fai, femoral_physis, forearm_dislocation, guided_growth, lucl, pip, radius_physis, supracondylar, tibial_physis, tibial_tubercle, transitional, wrist_arthritis, wrist_extensors  # noqa: E402
+import compartments, fai, femoral_physis, forearm_dislocation, guided_growth, lucl, pip, radius_malunion, radius_physis, supracondylar, tibial_physis, tibial_tubercle, transitional, wrist_arthritis, wrist_extensors  # noqa: E402
 import meniscus  # noqa: E402
 import mcl  # noqa: E402
 import mpfl  # noqa: E402
@@ -373,6 +373,7 @@ def main() -> None:
         perthes.add_perthes(lm, meshes[f"femur_{s}"], s)
         compartments.add_compartments(lm, meshes[f"tibia_{s}"], meshes[f"fibula_{s}"], s)
         arm.add_arm(lm, meshes[f"radius_{s}"], meshes[f"ulna_{s}"], meshes[f"metacarpal3_{s}"], s)
+        radius_malunion.add_radius_malunion(lm, meshes[f"radius_{s}"], s)
         tension.add_tension(lm, meshes[f"patella_{s}"], meshes[f"ulna_{s}"], s)
         mpfl.add_mpfl(lm, meshes[f"femur_{s}"], meshes[f"patella_{s}"], s)
         patellar_tendon.add_patellar_tendon(lm, meshes, s)

@@ -14595,6 +14595,246 @@
       "method": "auto"
     },
     {
+      "id": "radius_wedge_upper1_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 1",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 1",
+      "position": [
+        -262.57,
+        24.12,
+        35.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper2_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 2",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 2",
+      "position": [
+        -270.18,
+        25.58,
+        32.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper3_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 3",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 3",
+      "position": [
+        -269.39,
+        25.7,
+        28.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper4_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 4",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 4",
+      "position": [
+        -267.37,
+        25.62,
+        25.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper5_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 5",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 5",
+      "position": [
+        -264.77,
+        25.4,
+        21.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper6_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 6",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 6",
+      "position": [
+        -260.21,
+        24.65,
+        21.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper7_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 7",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 7",
+      "position": [
+        -255.82,
+        23.72,
+        24.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper8_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 8",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 8",
+      "position": [
+        -251.94,
+        22.83,
+        28.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper9_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 9",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 9",
+      "position": [
+        -251.42,
+        22.49,
+        31.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper10_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, proximal outline 10",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 10",
+      "position": [
+        -253.4,
+        22.61,
+        34.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower1_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 1",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 1",
+      "position": [
+        -263.61,
+        22.0,
+        36.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower2_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 2",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 2",
+      "position": [
+        -272.07,
+        22.02,
+        33.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower3_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 3",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 3",
+      "position": [
+        -271.04,
+        20.21,
+        30.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower4_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 4",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 4",
+      "position": [
+        -268.66,
+        18.17,
+        26.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower5_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 5",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 5",
+      "position": [
+        -265.89,
+        16.34,
+        24.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower6_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 6",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 6",
+      "position": [
+        -261.1,
+        15.55,
+        23.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower7_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 7",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 7",
+      "position": [
+        -255.51,
+        16.01,
+        26.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower8_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 8",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 8",
+      "position": [
+        -251.26,
+        16.95,
+        29.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower9_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 9",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 9",
+      "position": [
+        -250.99,
+        18.55,
+        33.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower10_R",
+      "bone": "radius_R",
+      "name_en": "Distal radius osteotomy, distal outline 10",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 10",
+      "position": [
+        -253.16,
+        20.28,
+        35.85
+      ],
+      "method": "auto"
+    },
+    {
       "id": "patella_center_R",
       "bone": "patella_R",
       "name_en": "Center of the patella",
@@ -41390,6 +41630,246 @@
         270.29,
         10.65,
         31.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper1_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 1",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 1",
+      "position": [
+        262.83,
+        24.47,
+        35.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper2_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 2",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 2",
+      "position": [
+        270.17,
+        25.88,
+        32.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper3_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 3",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 3",
+      "position": [
+        269.23,
+        25.99,
+        28.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper4_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 4",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 4",
+      "position": [
+        266.14,
+        25.74,
+        24.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper5_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 5",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 5",
+      "position": [
+        263.62,
+        25.55,
+        21.62
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper6_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 6",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 6",
+      "position": [
+        260.37,
+        25.03,
+        21.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper7_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 7",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 7",
+      "position": [
+        254.96,
+        23.94,
+        24.68
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper8_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 8",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 8",
+      "position": [
+        251.57,
+        23.13,
+        28.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper9_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 9",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 9",
+      "position": [
+        251.16,
+        22.8,
+        32.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_upper10_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, proximal outline 10",
+      "name_ja": "橈骨遠位の矯正骨切りの近位の切り口 10",
+      "position": [
+        255.9,
+        23.35,
+        35.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower1_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 1",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 1",
+      "position": [
+        263.47,
+        22.4,
+        36.1
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower2_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 2",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 2",
+      "position": [
+        271.62,
+        22.29,
+        33.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower3_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 3",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 3",
+      "position": [
+        270.96,
+        20.49,
+        29.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower4_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 4",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 4",
+      "position": [
+        267.09,
+        18.17,
+        26.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower5_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 5",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 5",
+      "position": [
+        264.28,
+        16.29,
+        23.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower6_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 6",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 6",
+      "position": [
+        261.87,
+        15.9,
+        23.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower7_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 7",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 7",
+      "position": [
+        256.02,
+        16.38,
+        26.33
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower8_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 8",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 8",
+      "position": [
+        251.16,
+        17.29,
+        29.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower9_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 9",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 9",
+      "position": [
+        251.06,
+        18.97,
+        33.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "radius_wedge_lower10_L",
+      "bone": "radius_L",
+      "name_en": "Distal radius osteotomy, distal outline 10",
+      "name_ja": "橈骨遠位の矯正骨切りの遠位の切り口 10",
+      "position": [
+        256.48,
+        21.27,
+        36.07
       ],
       "method": "auto"
     },
