@@ -681,6 +681,10 @@
 | Essex-Lopresti 損傷の頻度と見逃し | 橈骨頭骨折の約 1%、見逃しは最大 60% | 一致 (全文) | [PMC13830607](https://pmc.ncbi.nlm.nih.gov/articles/PMC13830607)、[PMC4157731](https://pmc.ncbi.nlm.nih.gov/articles/PMC4157731) |
 | Essex-Lopresti 損傷の治療 | 急性期は橈骨頭の骨接合か置換と遠位橈尺関節の鋼線、慢性期は骨間膜の再建と尺骨短縮が多い。遅れると成績が悪い | 一致 (全文) | [PMC9619391](https://pmc.ncbi.nlm.nih.gov/articles/PMC9619391) |
 | Essex-Lopresti 損傷で鋼線だけに頼る治療の成績 | よくないとする意見 | 検索の要約だけで確認 (元の論文は未確認) | [PMC4959902](https://pmc.ncbi.nlm.nih.gov/articles/PMC4959902) |
+| 小児の内反股の定義と頻度 | 頸体角 110° 未満、約 25,000 人に 1 人 | 一致 (全文) | [PMC3800519](https://pmc.ncbi.nlm.nih.gov/articles/PMC3800519) |
+| HE 角の正常値と手術の目安 | 正常 16° (0〜25°)、60° 超か進行で手術 | 一致 (全文) | [PMC6701436](https://pmc.ncbi.nlm.nih.gov/articles/PMC6701436) |
+| HE 角の 45° 未満・45〜59° の扱い | 45° 未満は自然によくなることがある。45〜59° は経過観察 | 検索の要約で確認 (元の論文は未確認) | [PMC6494758](https://pmc.ncbi.nlm.nih.gov/articles/PMC6494758) |
+| 外反骨切り後の再発 | 30〜70%。HE 角 38° 以下に直せた 95% で再発なし | 一致 (全文、引用された数値) | [PMC3800519](https://pmc.ncbi.nlm.nih.gov/articles/PMC3800519) |
 
 ## 作者が確認した推定値
 

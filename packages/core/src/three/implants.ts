@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -714,6 +714,7 @@ export class Implants {
       case "retinaculumSutures":
       case "heelSlideScrew":
       case "humeralShaftPlate":
+      case "valgusOsteotomyPlate":
       case "varusOsteotomyPlate":
       case "osborne":
       case "medianNerve":
@@ -1240,6 +1241,12 @@ export class Implants {
         return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
         return this.addCarpalTendons(ctx, spec.side, !!spec.swollen);
+      case "valgusOsteotomyPlate": {
+        const f = limbAxes(ctx.atlas, `femur_${spec.side}`);
+        const spots = f && Object.fromEntries(VALGUS_PLATE.flatMap(([hole, tip], i) => [[`valgus_plate${i + 1}_${spec.side}`, fromLocal(f, hole)], [`valgus_plate${i + 1}_tip_${spec.side}`, fromLocal(f, tip)]]));
+        if (spots) this.addContouredPlate(ctx, { bone: `femur_${spec.side}`, prefix: "valgus_plate", side: spec.side, points: 7, screws: [1, 2, 3, 4, 5, 6, 7], ends: [6, 6], radius: 1.9, name: "valgus-osteotomy-plate", lift: 1, posed: true, spots }, () => ({ half: 6 }));
+        return;
+      }
       case "varusOsteotomyPlate":
         return this.addContouredPlate(ctx, { bone: `femur_${spec.side}`, prefix: "varus_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.9, name: "varus-osteotomy-plate", lift: 1, posed: true }, () => ({ half: 6 }));
       case "humeralShaftPlate":
@@ -2446,18 +2453,19 @@ export class Implants {
   /** 骨の面に沿うプレート (`<prefix>1`… の点を通る帯) と、`<prefix>N_tip` へ向かうスクリュー。shape: 位置ごとの幅の半分と、幅の向きのねじれ */
   private addContouredPlate(
     ctx: SceneContext,
-    o: { bone: string; prefix: string; side?: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean },
+    o: { bone: string; prefix: string; side?: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean; /** ランドマークの代わりに使う点 (変形したあとの骨の座標) */ spots?: Record<string, Vec3> },
     shape: (q: THREE.Vector3, points: THREE.Vector3[]) => { half: number; across?: THREE.Vector3; twist?: number },
   ): void {
     const suffix = o.side ? `_${o.side}` : "";
     const id = (i: number, tip = "") => `${o.prefix}${i}${tip}${suffix}`;
     const all = [...Array.from({ length: o.points }, (_, i) => id(i + 1)), ...o.screws.map((i) => id(i, "_tip"))];
-    if (!all.every((x) => ctx.atlas.landmarks.has(x))) return;
+    if (!o.spots && !all.every((x) => ctx.atlas.landmarks.has(x))) return;
+    const local = (x: string): Vec3 => o.spots?.[x] ?? ctx.local(x);
     // 点ごとに属する骨片のいまの位置へ動かしてから、プレートを付ける骨片の座標に戻す
     const at = (x: string): THREE.Vector3 => {
-      const q = v3(ctx.local(x));
+      const q = v3(local(x));
       if (!o.posed) return q;
-      const [seg, base] = [ctx.segmentFor(o.bone, ctx.local(x)), ctx.segmentFor(o.bone, ctx.local(id(o.screws[0])))];
+      const [seg, base] = [ctx.segmentFor(o.bone, local(x)), ctx.segmentFor(o.bone, local(id(o.screws[0])))];
       for (const g of [seg, base]) g.updateWorldMatrix(true, false);
       return base.worldToLocal(seg.localToWorld(q));
     };
@@ -2466,7 +2474,7 @@ export class Implants {
     const out = p[o.screws[0] - 1].clone().sub(at(id(o.screws[0], "_tip"))).normalize();
     // 骨の面の向きがランドマークにあれば (meta の nx・ny・nz)、プレートをその向きに合わせてねじる
     const normals = p.map((_, i) => {
-      const m = ctx.atlas.landmark(id(i + 1)).meta;
+      const m = o.spots ? undefined : ctx.atlas.landmark(id(i + 1)).meta;
       return m?.nx === undefined ? out.clone() : new THREE.Vector3(m.nx, m.ny, m.nz).normalize();
     });
     p.forEach((q, i) => q.addScaledVector(normals[i], o.lift ?? 0));
@@ -2486,7 +2494,7 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(up, 1.5), at(id(i, "_tip")), o.radius, this.materials.ti));
       g.add(cylinderBetween(h.clone().addScaledVector(up, 1.5), h.clone().addScaledVector(up, 2.8), o.radius * 1.7, this.materials.ti));
     }
-    this.attach(ctx, o.bone, ctx.local(id(o.screws[0])), g);
+    this.attach(ctx, o.bone, local(id(o.screws[0])), g);
   }
 
   /** プレートの穴から入る、頭の小さいロッキングスクリューの組 (`<prefix>N` から `<prefix>N_tip` へ)。 */
