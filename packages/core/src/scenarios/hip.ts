@@ -1,4 +1,4 @@
-import { dislocatedHip, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { atypicalFemoralFracture, dislocatedHip, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -83,6 +83,10 @@ const FAI_CONTACT = ["klein1_L", "greater_trochanter_L", "acetabular_edge_L", "h
 const camTorn: SceneSpec = { soft: none, heading: 15, fractures: [camFemur("L")], jointLigaments: hipLabrum(true) };
 /** 寛骨臼が骨頭を余分に覆う角度 (度) */
 const OVERCOVERAGE = 14;
+
+/** 非定型大腿骨骨折 (左)。外側の皮質の肥厚と裂け目が見えるように、すこし外側から見る */
+const atypical = (m: Parameters<typeof atypicalFemoralFracture>[1]): SceneSpec => ({ soft: none, heading: 25, fractures: [atypicalFemoralFracture("L", m)] });
+const ATYPICAL_DISPLACED = atypical({ broken: { flexion: 20, abduction: 12, external: 10, shortening: 14, medial: 8 } });
 
 /** 外傷性の後方脱臼 (左)。骨頭が寛骨臼のうしろの上にあり、股関節は屈曲・内転・内旋している */
 const POSTERIOR: HipPosture = { shift: [11, 24, -51], flexion: 25, adduction: 12, internal: 30 };
@@ -1309,6 +1313,96 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Dislocated",
       afterLabel: "Reduced",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the dislocated head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The path of the head during the reduction", "The sciatic nerve, the capsule, the muscles and the lower leg are not drawn"],
+    },
+  },
+  {
+    id: "atypical-femoral-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "非定型大腿骨骨折 (左)",
+    name_en: "Atypical femoral fracture (left)",
+    summary: "骨粗鬆症の薬 (ビスホスホネートなど) を長く使った人に多い疲労骨折。外側の皮質が厚くなり、そこに横の裂け目ができ、軽いきっかけで完全に折れる。",
+    points: [
+      "小転子のすぐ下から顆上部の手前までに起こる。立った高さからの転倒か、それより軽い力で折れる",
+      "特徴は、外側から始まる横の骨折線、内側のとげ、粉砕がないこと、外側の皮質の限局した肥厚。完全骨折は両側の皮質に及び、不完全骨折は外側だけ",
+      "ビスホスホネートを使う人でも 10 万人年あたり 3.2〜50 件とまれ。使う期間が 3 年を超えると危険が増す",
+      "折れる前に、太ももや足のつけ根の痛みが続くことがある。薬を使っている人の痛みは X 線で確かめる",
+      "反対側にも起こる。片方が見つかったら、必ず反対側も調べる",
+    ],
+    groups: GROUPS,
+    focus: ["greater_trochanter_L", "lesser_trochanter_L", "femoral_shaft_prox_L", "femoral_canal2_L"],
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, heading: 25 },
+    after: ATYPICAL_DISPLACED,
+    steps: () => [atypical({}), atypical({ crack: true })],
+    stepLabels: ["外側の皮質が限局して厚くなる", "不完全骨折: 厚くなった所に横の裂け目ができる", "完全骨折: 横に折れ、内側にとげが残る"],
+    beforeLabel: "正常",
+    afterLabel: "完全骨折",
+    assumptions: ["骨折の高さ (小転子の約 7 cm 下) と、内側で骨折線が傾く角度 (35°)", "皮質の肥厚の大きさ (4 mm) と裂け目の幅・深さ。見えやすいように大きく描いている", "骨片のずれ (近位の屈曲 20°・外転 12°・外旋 10°、短縮 14 mm)"],
+    en: {
+      name: "Atypical femoral fracture (left)",
+      summary: "A stress fracture seen mostly after long use of osteoporosis drugs such as bisphosphonates. The lateral cortex thickens, a transverse crack forms in it, and a minor event then breaks the bone completely.",
+      points: [
+        "It occurs between just below the lesser trochanter and just above the supracondylar flare, after a fall from standing height or less",
+        "It has a transverse line starting laterally, a medial spike, no comminution and a localised thickening of the lateral cortex. A complete fracture crosses both cortices; an incomplete one involves only the lateral cortex",
+        "It is rare even among bisphosphonate users: 3.2–50 per 100,000 person-years. The risk rises after more than 3 years of use",
+        "Thigh or groin pain may come first. Take radiographs when a patient on these drugs reports such pain",
+        "The other side can be affected too. Always image it once one side is found",
+      ],
+      steps: ["The lateral cortex thickens locally", "Incomplete fracture: a transverse crack in the thickened cortex", "Complete fracture: a transverse break with a medial spike"],
+      beforeLabel: "Normal",
+      afterLabel: "Complete fracture",
+      assumptions: ["The level of the fracture (about 7 cm below the lesser trochanter) and the slope of its medial part (35°)", "The size of the cortical thickening (4 mm) and the width and depth of the crack, drawn large to be visible", "The displacement (proximal fragment 20° flexion, 12° abduction and 10° external rotation; 14 mm shortening)"],
+    },
+  },
+  {
+    id: "atypical-femoral-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "非定型大腿骨骨折の長い髄内釘固定 (左)",
+    name_en: "Long cephalomedullary nailing of an atypical femoral fracture (left)",
+    summary: "骨片を合わせ、大転子の頂部から膝の近くまで届く髄内釘を通す。骨頭へのスクリューで頸部まで守り、遠位を横止めする。",
+    points: [
+      "完全骨折は、頸部まで支える長い髄内釘 (cephalomedullary nail) で固定する",
+      "内反を残さず、外側と前の皮質にすき間を残さない。すき間は、つくのが遅れることや偽関節と関係する",
+      "つきにくい骨折で、834 骨折をまとめた報告では 85% が癒合し、12.6% で再手術が必要だった",
+      "不完全骨折でも、痛みがあれば予防的に髄内釘を入れることが勧められる。痛みがなければ荷重を減らして様子をみる",
+      "原因になる薬は中止し、カルシウムとビタミン D を補う。骨粗鬆症の治療は、薬を選び直して続ける",
+    ],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: ATYPICAL_DISPLACED,
+    after: {
+      ...atypical({ broken: {} }),
+      ghost: ["femur_L", "hip_L"],
+      implants: [{ kind: "femoralShaftNail", side: "L" }, { kind: "femoralLag", side: "L" }, ...([2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))],
+    },
+    steps: (_, after) => [0, 1, 2].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["骨片を合わせ、内反と外側のすき間をなくす", "大転子の頂部から長い髄内釘を通す", "骨頭へラグスクリューを入れる", "遠位を 2 本で横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の高さ・傾き・ずれと、皮質の肥厚の大きさ (4 mm)", "髄内釘の長さ・太さ (骨幹部で 10 mm) とスクリューの位置は、このモデルの骨に合わせて決めた値。実際は大腿骨の弯曲が強く、釘と合わないことがある"],
+    en: {
+      name: "Long cephalomedullary nailing of an atypical femoral fracture (left)",
+      summary: "The fragments are reduced and a nail reaching close to the knee is passed from the tip of the greater trochanter. A screw into the head protects the neck as well, and the far end is locked.",
+      points: [
+        "Complete fractures are fixed with a long cephalomedullary nail, which also supports the femoral neck",
+        "Leave no varus and no gap at the lateral or anterior cortex. Gaps are linked to delayed union and nonunion",
+        "These fractures heal poorly: in a review of 834 fractures, 85% healed and 12.6% needed revision",
+        "An incomplete fracture that hurts is also nailed, to prevent a complete break. Without pain it may be watched, with less weight on the leg",
+        "Stop the causative drug and give calcium and vitamin D. Treatment of the osteoporosis continues with another drug",
+      ],
+      steps: ["Reduce the fracture, leaving no varus and no lateral gap", "Pass the long nail from the tip of the greater trochanter", "Insert the lag screw into the head", "Lock the nail distally with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After fixation",
+      assumptions: [STEP_ASSUMPTION_EN, "The level, slope and displacement of the fracture and the size of the cortical thickening (4 mm)", "The length and diameter of the nail (10 mm in the shaft) and the position of the screws are fitted to this model. In reality the femur is often strongly bowed and may not match the nail"],
     },
   },
 ];

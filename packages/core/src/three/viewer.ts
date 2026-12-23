@@ -1096,7 +1096,7 @@ export class AtlasViewer {
       if (bump) {
         const c = fromLocal(f, bump.center ?? [0, 0, 0]);
         const parents: number[] = [];
-        ({ positions: rest, index } = refineMesh({ positions: rest, index }, (p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) < 1.6 * bump.radius, 1, parents));
+        ({ positions: rest, index } = refineMesh({ positions: rest, index }, (p, half) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) - (half > bump.radius ? half : 0) < 1.6 * bump.radius, 1, parents));
         const n = Array.from(normals);
         for (let i = 0; i < parents.length; i += 2) for (let k = 0; k < 3; k++) n.push(n[parents[i] * 3 + k] + n[parents[i + 1] * 3 + k]);
         normals = n;

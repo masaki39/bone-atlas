@@ -5,9 +5,10 @@ import type { Vec3 } from "./types";
  * inside の中にある maxEdge (mm) より長い辺を、中点で割っていく。形は変わらず、頂点だけが増える。
  * 骨の面が粗い所に変形 (骨片の突出など) を当てると、頂点のない所の動きが抜け落ちて、計測値より小さく見えるため。
  * 割るかどうかは辺だけで決まるので、隣の三角形とのあいだにすき間はできない。
+ * inside には辺の中点と、辺の長さの半分を渡す (中点が外でも、長い辺が範囲を通り抜けることがある。骨幹の縦に長い三角形など)。
  * parents を渡すと、増えた頂点の順に、もとの 2 頂点の番号を書き込む (法線などを割り振るため)。
  */
-export function refineMesh(g: BoneGeometry, inside: (p: Vec3) => boolean, maxEdge: number, parents?: number[]): { positions: Float32Array; index: Uint32Array } {
+export function refineMesh(g: BoneGeometry, inside: (p: Vec3, half: number) => boolean, maxEdge: number, parents?: number[]): { positions: Float32Array; index: Uint32Array } {
   const P = Array.from(g.positions);
   let tris = Array.from(g.index);
   for (let pass = 0; pass < 8; pass++) {
@@ -18,9 +19,9 @@ export function refineMesh(g: BoneGeometry, inside: (p: Vec3) => boolean, maxEdg
       if (known !== undefined) return known;
       const [p, q] = [a * 3, b * 3];
       const m: Vec3 = [(P[p] + P[q]) / 2, (P[p + 1] + P[q + 1]) / 2, (P[p + 2] + P[q + 2]) / 2];
-      const long = Math.hypot(P[p] - P[q], P[p + 1] - P[q + 1], P[p + 2] - P[q + 2]) > maxEdge;
+      const edge = Math.hypot(P[p] - P[q], P[p + 1] - P[q + 1], P[p + 2] - P[q + 2]);
       let id = -1;
-      if (long && inside(m)) {
+      if (edge > maxEdge && inside(m, edge / 2)) {
         id = P.length / 3;
         P.push(...m);
         parents?.push(a, b);

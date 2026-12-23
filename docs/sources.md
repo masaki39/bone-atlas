@@ -404,6 +404,10 @@
 | 股関節脱臼の整復までの時間と骨頭壊死 | 6 時間以内 4.8%、それ以降 50% 超 | 一致 (全文。元は Hougaard と Thomsen。それ以降の値は、引用する文献により 52.9% と 58.8%) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479)、[PMC11632479](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632479) |
 | 股関節脱臼の徒手整復の回数 | 2 回まで | 一致 (全文) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479) |
 | Allis 法 | 膝を曲げて牽引し、股関節を 90° まで曲げる。戻ったら牽引したまま伸ばす | 一致 (全文) | [PMC5965207](https://pmc.ncbi.nlm.nih.gov/articles/PMC5965207) |
+| 非定型大腿骨骨折の定義 | 小転子の直下から顆上部の手前まで。軽い外力、横の骨折線、内側のとげ、粉砕なし、外側皮質の肥厚 | 一致 (全文。ASBMR 2013) | [PMC12879135](https://pmc.ncbi.nlm.nih.gov/articles/PMC12879135)、[PMC12504398](https://pmc.ncbi.nlm.nih.gov/articles/PMC12504398)、[PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857) |
+| 非定型大腿骨骨折の頻度 | ビスホスホネート使用者 10 万人年あたり 3.2〜50 件、3 年超で増える | 一致 (全文) | [PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857)、[PMC12879135](https://pmc.ncbi.nlm.nih.gov/articles/PMC12879135) |
+| 非定型大腿骨骨折の癒合と再手術 | 834 骨折で癒合 85%、再手術 12.6% | 一致 (全文。Koh らの総説を引用) | [PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857) |
+| 非定型大腿骨骨折の治療 | 完全骨折は cephalomedullary nail、内反と外側・前方のすき間を避ける。不完全骨折は痛みがあれば予防的固定 | 一致 (全文) | [PMC6174857](https://pmc.ncbi.nlm.nih.gov/articles/PMC6174857)、[PMC12504398](https://pmc.ncbi.nlm.nih.gov/articles/PMC12504398) |
 
 ## 作者が確認した推定値
 
