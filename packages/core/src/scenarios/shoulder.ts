@@ -557,7 +557,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
   {
     id: "massive-cuff-tear",
     category: "disease",
-    topic: "injury",
+    topic: "degenerative",
     region: "shoulder",
     name_ja: "広範囲腱板断裂 (左、棘上筋と棘下筋)",
     name_en: "Massive rotator cuff tear (left, supraspinatus and infraspinatus)",

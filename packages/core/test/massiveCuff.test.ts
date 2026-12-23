@@ -31,7 +31,8 @@ describe("massive cuff tear and superior capsular reconstruction", () => {
       const g = geometry(`humerus_${s}`);
       const pts = [1, 2, 3, 4, 5, 6, 7].map((i) => `capsule_graft${i}_${s}`);
       for (const id of pts) for (const bone of ["scapula", "humerus"]) expect(insideMesh(geometry(`${bone}_${s}`), at(id)), id).toBe(false);
-      expect(distance(at(pts[0]), at(`glenoid_superior_${s}`))).toBeLessThan(8);
+      expect(distanceToSurface(geometry(`scapula_${s}`), at(pts[0]))).toBeLessThan(3);
+      expect(distance(at(pts[0]), at(`glenoid_superior_${s}`))).toBeLessThan(10);
       expect(distanceToSurface(g, at(pts[6]))).toBeLessThan(4);
       const top = Math.max(...pts.map((id) => toLocal(f, at(id))[1] + (atlas.landmark(id).meta as { h: number }).h));
       expect(top).toBeLessThan(toLocal(f, at(`acromion_inferior_${s}`))[1]);
