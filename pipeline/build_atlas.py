@@ -33,6 +33,7 @@ import fifth_metatarsal  # noqa: E402
 import flatfoot  # noqa: E402
 import uka  # noqa: E402
 import peroneal  # noqa: E402
+import first_compartment  # noqa: E402
 import hallux_rigidus  # noqa: E402
 import dupuytren  # noqa: E402
 import perthes  # noqa: E402
@@ -356,6 +357,7 @@ def main() -> None:
         forearm_dislocation.add_forearm_dislocation(lm, meshes, s)
         biceps.add_biceps(lm, meshes, s)
         wrist_extensors.add_wrist_extensors(lm, meshes, s)
+        first_compartment.add_first_compartment(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         thumb.add_thumb(lm, meshes, s)

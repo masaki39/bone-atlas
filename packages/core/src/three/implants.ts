@@ -616,6 +616,7 @@ export class Implants {
       case "flexorDigitorum":
       case "palmarCord":
       case "peronealTendons":
+      case "firstCompartment":
       case "retinaculumAnchors":
       case "retinaculumSutures":
       case "heelSlideScrew":
@@ -992,6 +993,8 @@ export class Implants {
         return this.addHipMuscles(ctx, spec.side);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
+      case "firstCompartment":
+        return this.addFirstCompartment(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "peronealTendons":
         return this.addPeronealTendons(ctx, spec.side, spec.torn ? "out" : spec.released ? "open" : "whole");
       case "retinaculumAnchors":
@@ -2199,6 +2202,39 @@ export class Implants {
     const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, -0.6).normalize();
     g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), pressed ? this.materials.pressedNerve : this.materials.nerve));
     this.attach(ctx, `humerus_${side}`, ctx.local(`ulnar_nerve1_${side}`), g);
+  }
+
+  /** 手首の背側第1区画。swollen: 支帯が厚くなり、手前で腱がふくらむ。released: 支帯を背側寄りで縦に切り開く (厚みと開く幅は推定) */
+  private addFirstCompartment(ctx: SceneContext, side: Side, swollen: boolean, released: boolean): void {
+    if (!ctx.atlas.landmarks.has(`apl1_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `first-compartment-${side}`;
+    const entry = v3(ctx.local(`first_compartment1_3_${side}`));
+    for (const [key, n] of [["apl", 8], ["epb", 11]] as const) {
+      const curve = new THREE.CatmullRomCurve3(Array.from({ length: n }, (_, i) => v3(ctx.local(`${key}${i + 1}_${side}`))), false, "centripetal");
+      const { w, h } = ctx.atlas.landmark(`${key}1_${side}`).meta as { w: number; h: number };
+      // 支帯の入口の手前で、腱と腱鞘がふくらむ
+      const q = curve.getSpacedPoints(44).map((p): BellyPoint => {
+        const s = swollen ? 1 + 0.95 * Math.exp(-(((p.y - entry.y - 6) / 7) ** 2)) : 1;
+        return { p, w: w * s, h: h * s };
+      });
+      g.add(new THREE.Mesh(bellyTube(q, new THREE.Vector3(side === "L" ? 0.47 : -0.47, 0, 0.88), [1, 1]), swollen ? this.materials.inflamed : this.materials.tendon));
+    }
+    const nerve = new THREE.CatmullRomCurve3(Array.from({ length: 7 }, (_, i) => v3(ctx.local(`superficial_radial_nerve${i + 1}_${side}`))), false, "centripetal").getSpacedPoints(40);
+    g.add(new THREE.Mesh(buildTube(nerve, nerve.map(() => 0.8), 10, 40), this.materials.nerve));
+    const out = new THREE.Vector3(side === "L" ? 0.88 : -0.88, 0, -0.47);
+    const rows = [1, 2, 3, 4, 5].map((r) => new THREE.CatmullRomCurve3([1, 2, 3, 4, 5, 6].map((i) => v3(ctx.local(`first_compartment${r}_${i}_${side}`))), false, "centripetal"));
+    const thick = swollen ? 2.4 : 0.7;
+    const flap = (a: number, b: number, lift: (t: number) => number) => {
+      const lines = rows.map((c) => Array.from({ length: 21 }, (_, i) => c.getPoint(a + ((b - a) * i) / 20).addScaledVector(out, lift(i / 20))));
+      const grid = Array.from({ length: 17 }, (_, j) => lines[0].map((_, i) => new THREE.CatmullRomCurve3(lines.map((l) => l[i])).getPoint(j / 16)));
+      g.add(new THREE.Mesh(sheet(grid, 0, thick, out, true), swollen ? this.materials.thickPulley : this.materials.pulley));
+    };
+    if (released) {
+      flap(0, 0.32, (t) => 5 * t * t);
+      flap(0.72, 1, (t) => 4 * (1 - t) ** 2);
+    } else flap(0, 1, () => 0);
+    this.attach(ctx, `radius_${side}`, ctx.local(`first_compartment3_3_${side}`), g);
   }
 
   /** 上腓骨筋支帯の 3 本の線 (前の縁から踵骨へ) */

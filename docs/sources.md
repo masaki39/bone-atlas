@@ -336,6 +336,12 @@
 | Lewis–Rorabeck II 型の治療の成功 | ロッキングプレート 87%、逆行性髄内釘 84% | 一致 (全文) | [PMC6254877](https://pmc.ncbi.nlm.nih.gov/articles/PMC6254877) |
 | 大腿骨遠位置換と骨接合の比較 | 再手術 7% と 12%、荷重開始まで 2 日と 78 日 | 一致 (全文。別の統合では 7〜10% と 18〜24%) | [PMC12999137](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999137)、[PMC13420835](https://pmc.ncbi.nlm.nih.gov/articles/PMC13420835) |
 | 大腿骨遠位置換に蝶番型を使う | 側副靱帯の付く骨を取り除くため | 未照合 (一般的な知識として記載) |  |
+| ドケルバン病の有病率 | 女性 1.3%、男性 0.5%、40〜50 代 | 一致 (全文) | [PMC12965109](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965109)、[PMC4655850](https://pmc.ncbi.nlm.nih.gov/articles/PMC4655850) |
+| ドケルバン病のはじめの治療 | ステロイド注射と、母指まで固定する装具を 3〜4 週間 | 一致 (全文) | [PMC10611995](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995) |
+| ドケルバン病の手術の成績 | 最大 95% で症状がなくなる。切り方による差は示されていない | 一致 (全文) | [PMC10611995](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995) |
+| 背側第1区画の隔壁 | 手術を受けた人の 62% | 一致 (全文。292/470、62.2%) | [PMC10500109](https://pmc.ncbi.nlm.nih.gov/articles/PMC10500109) |
+| 支帯を背側寄りで切る理由 | 腱の亜脱臼を防ぐ。はっきりした証拠はない | 一致 (全文) | [PMC10611995](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995) |
+| 橈骨神経浅枝の損傷 | 手の甲のしびれと痛みが残る | 損傷が主な合併症であることは一致 (全文)。症状の内容は未照合 (一般的な知識として記載) | [PMC10611995](https://pmc.ncbi.nlm.nih.gov/articles/PMC10611995) |
 
 ## 作者が確認した推定値
 
