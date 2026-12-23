@@ -411,9 +411,10 @@ export type ImplantSpec =
   | { kind: "kneeOcdScrew"; side: Side; index: 1 | 2 } // 膝離断性骨軟骨炎のかけらを留める、頭のないスクリュー
   | { kind: "hindfootNail"; side: Side } // 脛骨・距骨・踵骨の固定術の髄内釘 (足底から逆行性に)
   | { kind: "hindfootLock"; side: Side; at: "calcaneal" | "talar" | "tibial1" | "tibial2" } // その横止めスクリュー
+  | { kind: "drujScrew"; side: Side; index: 1 | 2 } // 尺骨頭を橈骨に留めるスクリュー (ソーヴェ・カパンジー法)
   | { kind: "tripleScrew"; side: Side; at: "talonavicular1" | "talonavicular2" | "calcaneocuboid" } // 三関節固定術で、距骨下関節のほかの 2 つの関節を留める
   | { kind: "subtalarFusionScrew"; side: Side; index: 1 | 2 } // 距骨下関節固定術。踵の後ろから距骨の頸部 (1) と体部 (2) へ
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "impactionLunate" | "radiolunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "drujRadius" | "drujUlna" | "impactionLunate" | "radiolunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "wristFusionPlate"; side: Side } // 手関節の全固定術で、橈骨の背側から第3中手骨まで渡るプレート
   | { kind: "wristFusionGraft"; side: Side } // 手関節の全固定術で、骨のすき間に詰める移植骨

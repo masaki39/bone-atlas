@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, TRANSFER_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -685,6 +685,7 @@ export class Implants {
       case "capitellarScrew":
       case "tripleScrew":
       case "transferScrew":
+      case "drujScrew":
       case "syndesmoticScrew":
       case "hoffaScrew":
       case "ischialScrew":
@@ -1147,6 +1148,7 @@ export class Implants {
         return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":
         if (spec.at === "impactionLunate" || spec.at === "impactionUlna") return this.addWornJoint(ctx, spec.side, `${spec.at === "impactionUlna" ? "ulnar_head" : "lunate_axis_prox"}_${spec.side}`, 5);
+        if (spec.at === "drujUlna" || spec.at === "drujRadius") return this.addWornJoint(ctx, spec.side, `${spec.at === "drujUlna" ? "ulnar_head" : "radial_ulnar_corner"}_${spec.side}`, 6.5, [(spec.side === "L" ? 0.88 : -0.88) * (spec.at === "drujUlna" ? 1 : -1), 0, -0.47]);
         if (spec.at === "radiolunate") return this.addWornJoint(ctx, spec.side, `radial_ulnar_corner_${spec.side}`, 8);
         if (spec.at === "acClavicle") return this.addWornJoint(ctx, spec.side, `ac_joint_${spec.side}`, 9, [spec.side === "L" ? 1.1 : -1.1, -0.75, 0]);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
@@ -1249,6 +1251,12 @@ export class Implants {
         const [entry, tip] = SYNDESMOTIC_SCREWS[spec.index];
         if (f) this.addLagScrewAlong(ctx, `fibula_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 3.5, `syndesmotic-screw${spec.index}-${spec.side}`);
         return;
+      }
+      case "drujScrew": {
+        const f = limbAxes(ctx.atlas, `ulna_${spec.side}`);
+        if (!f) return;
+        const [entry, tip] = DRUJ_SCREWS[spec.index].map((q) => v3(fromLocal(f, q)));
+        return this.addLagScrewAlong(ctx, `ulna_${spec.side}`, entry, tip, 3.5, `druj-screw${spec.index}-${spec.side}`);
       }
       case "transferScrew": {
         const f = limbAxes(ctx.atlas, `tibia_${spec.side}`);

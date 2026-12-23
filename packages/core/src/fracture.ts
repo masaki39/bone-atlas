@@ -2106,6 +2106,33 @@ export function ulnarHeadSubluxation(side: Side, back: number): FractureSpec[] {
   return [{ bone: `ulna_${side}`, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [(Math.asin(back / lever) * 180) / Math.PI, 0, 0] }] }];
 }
 
+/** 遠位橈尺関節の手術で尺骨を切る高さ (前腕の局所座標。尺骨頭を約 15 mm 残し、その近位を 10 mm 抜く。推定) */
+export const DRUJ_CUTS = { head: -28, shaft: -18 };
+/** 尺骨頭と橈骨を留める 2 本のスクリュー (入口, 先。尺骨頭を寄せる前の座標。位置と長さは推定) */
+export const DRUJ_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-32.3, -39.5, 4.5], [4, -40.5, 6]], 2: [[-32.3, -32.5, 4.5], [1, -34, 4]] };
+
+/**
+ * 遠位橈尺関節症と、その手術。wear: 隙間の狭まりと骨棘の程度 (0〜1)。
+ * cut: "fusion" はソーヴェ・カパンジー法 (尺骨頭を残して橈骨へ寄せ、近位を 10 mm 抜く)、"resection" はダラー法 (尺骨頭を取り除く)。closed: 尺骨頭を橈骨へ寄せた状態
+ */
+export function drujArthritis(side: Side, m: { wear?: number; cut?: "fusion" | "resection"; closed?: boolean } = {}): FractureSpec[] {
+  const w = m.wear ?? 0;
+  const distal = (u: number): CutPlane[] => [{ n: [0, -1, 0], k: -u }];
+  const radius: FractureSpec = { bone: `radius_${side}`, bump: { center: [-13.5, -40, -0.5], dir: [-0.5, 0.2, -0.85], half: 60, radius: 6.5, rise: 3, swell: true, fine: true, amount: m.cut === "resection" || m.closed ? 0 : w }, fragments: [{ planes: [] }] };
+  const spur = { center: [-20.5, -32, 4] as Local, dir: [0.75, 0.45, -0.48] as Local, half: 60, radius: 6, rise: 3, swell: true, fine: true, amount: m.closed ? 0 : w };
+  if (!m.cut) return [radius, { bone: `ulna_${side}`, bump: spur, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [0, 0, 0.42 * w] }] }];
+  const removed = m.cut === "resection";
+  return [
+    radius,
+    {
+      bone: `ulna_${side}`,
+      osteotomy: true,
+      bump: spur,
+      fragments: [{ planes: distal(DRUJ_CUTS.head), removed, shift: [m.closed ? 2.8 : 1.6 * w, 0, 0] }, ...(removed ? [] : [{ planes: distal(DRUJ_CUTS.shaft), removed: true }]), { planes: [] }],
+    },
+  ];
+}
+
 // ------------------------------------------------------------ 片方の骨の骨折と、もう片方の脱臼
 
 const ULNA_PROXIMAL: CutPlane = { n: [0, 0.94, -0.34], k: 0 };
