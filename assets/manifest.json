@@ -26819,6 +26819,342 @@
       "method": "auto"
     },
     {
+      "id": "central_slip1_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Central slip of the index extensor, point 1",
+      "name_ja": "示指の伸筋腱の中央索 1",
+      "position": [
+        -282.92,
+        -78.94,
+        46.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "central_slip2_R",
+      "bone": "metacarpal2_R",
+      "name_en": "Central slip of the index extensor, point 2",
+      "name_ja": "示指の伸筋腱の中央索 2",
+      "position": [
+        -286.21,
+        -91.06,
+        52.78
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.8,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "central_slip3_R",
+      "bone": "finger2_R",
+      "name_en": "Central slip of the index extensor, point 3",
+      "name_ja": "示指の伸筋腱の中央索 3",
+      "position": [
+        -289.67,
+        -99.02,
+        55.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.8,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "central_slip4_R",
+      "bone": "finger2_R",
+      "name_en": "Central slip of the index extensor, point 4",
+      "name_ja": "示指の伸筋腱の中央索 4",
+      "position": [
+        -292.65,
+        -108.25,
+        60.43
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "central_slip5_R",
+      "bone": "finger2_R",
+      "name_en": "Central slip of the index extensor, point 5",
+      "name_ja": "示指の伸筋腱の中央索 5",
+      "position": [
+        -295.64,
+        -117.23,
+        65.79
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.3,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "central_slip6_R",
+      "bone": "finger2_R",
+      "name_en": "Central slip of the index extensor, point 6",
+      "name_ja": "示指の伸筋腱の中央索 6",
+      "position": [
+        -297.96,
+        -123.96,
+        70.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "central_slip7_R",
+      "bone": "finger2_R",
+      "name_en": "Central slip of the index extensor, point 7",
+      "name_ja": "示指の伸筋腱の中央索 7",
+      "position": [
+        -299.93,
+        -127.4,
+        73.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 0.45
+      }
+    },
+    {
+      "id": "lateral_band_radial1_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 1",
+      "name_ja": "示指の橈側の側索 1",
+      "position": [
+        -293.82,
+        -105.92,
+        59.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_radial2_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 2",
+      "name_ja": "示指の橈側の側索 2",
+      "position": [
+        -299.62,
+        -114.64,
+        66.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "lateral_band_radial3_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 3",
+      "name_ja": "示指の橈側の側索 3",
+      "position": [
+        -303.41,
+        -121.14,
+        72.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_radial4_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 4",
+      "name_ja": "示指の橈側の側索 4",
+      "position": [
+        -305.1,
+        -125.8,
+        75.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_radial5_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 5",
+      "name_ja": "示指の橈側の側索 5",
+      "position": [
+        -304.98,
+        -133.26,
+        80.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_radial6_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 6",
+      "name_ja": "示指の橈側の側索 6",
+      "position": [
+        -305.13,
+        -138.39,
+        86.31
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_radial7_R",
+      "bone": "finger2_R",
+      "name_en": "Radial lateral band of the index finger, point 7",
+      "name_ja": "示指の橈側の側索 7",
+      "position": [
+        -306.76,
+        -141.4,
+        91.24
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.45
+      }
+    },
+    {
+      "id": "lateral_band_ulnar1_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 1",
+      "name_ja": "示指の尺側の側索 1",
+      "position": [
+        -290.38,
+        -106.86,
+        60.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_ulnar2_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 2",
+      "name_ja": "示指の尺側の側索 2",
+      "position": [
+        -291.2,
+        -116.94,
+        67.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "lateral_band_ulnar3_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 3",
+      "name_ja": "示指の尺側の側索 3",
+      "position": [
+        -292.51,
+        -124.12,
+        73.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_ulnar4_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 4",
+      "name_ja": "示指の尺側の側索 4",
+      "position": [
+        -294.71,
+        -127.78,
+        77.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_ulnar5_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 5",
+      "name_ja": "示指の尺側の側索 5",
+      "position": [
+        -300.36,
+        -134.14,
+        81.38
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_ulnar6_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 6",
+      "name_ja": "示指の尺側の側索 6",
+      "position": [
+        -303.78,
+        -138.65,
+        86.59
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_ulnar7_R",
+      "bone": "finger2_R",
+      "name_en": "Ulnar lateral band of the index finger, point 7",
+      "name_ja": "示指の尺側の側索 7",
+      "position": [
+        -305.76,
+        -141.47,
+        91.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.45
+      }
+    },
+    {
       "id": "humeral_front1_R",
       "bone": "humerus_R",
       "name_en": "Anterior cortex of the distal humeral shaft, point 1",
@@ -54857,6 +55193,342 @@
         67.7
       ],
       "method": "auto"
+    },
+    {
+      "id": "central_slip1_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Central slip of the index extensor, point 1",
+      "name_ja": "示指の伸筋腱の中央索 1",
+      "position": [
+        282.79,
+        -78.8,
+        46.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "central_slip2_L",
+      "bone": "metacarpal2_L",
+      "name_en": "Central slip of the index extensor, point 2",
+      "name_ja": "示指の伸筋腱の中央索 2",
+      "position": [
+        285.89,
+        -90.95,
+        52.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.8,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "central_slip3_L",
+      "bone": "finger2_L",
+      "name_en": "Central slip of the index extensor, point 3",
+      "name_ja": "示指の伸筋腱の中央索 3",
+      "position": [
+        289.54,
+        -99.11,
+        55.49
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.8,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "central_slip4_L",
+      "bone": "finger2_L",
+      "name_en": "Central slip of the index extensor, point 4",
+      "name_ja": "示指の伸筋腱の中央索 4",
+      "position": [
+        292.46,
+        -108.37,
+        60.1
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.6,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "central_slip5_L",
+      "bone": "finger2_L",
+      "name_en": "Central slip of the index extensor, point 5",
+      "name_ja": "示指の伸筋腱の中央索 5",
+      "position": [
+        295.34,
+        -117.29,
+        65.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.3,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "central_slip6_L",
+      "bone": "finger2_L",
+      "name_en": "Central slip of the index extensor, point 6",
+      "name_ja": "示指の伸筋腱の中央索 6",
+      "position": [
+        297.77,
+        -123.8,
+        70.4
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "central_slip7_L",
+      "bone": "finger2_L",
+      "name_en": "Central slip of the index extensor, point 7",
+      "name_ja": "示指の伸筋腱の中央索 7",
+      "position": [
+        299.56,
+        -127.38,
+        73.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 2.2,
+        "h": 0.45
+      }
+    },
+    {
+      "id": "lateral_band_radial1_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 1",
+      "name_ja": "示指の橈側の側索 1",
+      "position": [
+        293.66,
+        -106.02,
+        59.3
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_radial2_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 2",
+      "name_ja": "示指の橈側の側索 2",
+      "position": [
+        299.33,
+        -114.68,
+        66.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "lateral_band_radial3_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 3",
+      "name_ja": "示指の橈側の側索 3",
+      "position": [
+        303.2,
+        -120.95,
+        72.36
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_radial4_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 4",
+      "name_ja": "示指の橈側の側索 4",
+      "position": [
+        304.98,
+        -125.7,
+        74.99
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_radial5_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 5",
+      "name_ja": "示指の橈側の側索 5",
+      "position": [
+        304.7,
+        -132.94,
+        80.64
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_radial6_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 6",
+      "name_ja": "示指の橈側の側索 6",
+      "position": [
+        304.91,
+        -138.28,
+        86.39
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_radial7_L",
+      "bone": "finger2_L",
+      "name_en": "Radial lateral band of the index finger, point 7",
+      "name_ja": "示指の橈側の側索 7",
+      "position": [
+        306.35,
+        -141.45,
+        91.49
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.45
+      }
+    },
+    {
+      "id": "lateral_band_ulnar1_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 1",
+      "name_ja": "示指の尺側の側索 1",
+      "position": [
+        290.23,
+        -107.0,
+        59.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_ulnar2_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 2",
+      "name_ja": "示指の尺側の側索 2",
+      "position": [
+        290.94,
+        -117.08,
+        67.2
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.55
+      }
+    },
+    {
+      "id": "lateral_band_ulnar3_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 3",
+      "name_ja": "示指の尺側の側索 3",
+      "position": [
+        292.33,
+        -124.06,
+        73.85
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_ulnar4_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 4",
+      "name_ja": "示指の尺側の側索 4",
+      "position": [
+        294.58,
+        -127.63,
+        77.17
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.6
+      }
+    },
+    {
+      "id": "lateral_band_ulnar5_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 5",
+      "name_ja": "示指の尺側の側索 5",
+      "position": [
+        300.08,
+        -133.8,
+        81.61
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_ulnar6_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 6",
+      "name_ja": "示指の尺側の側索 6",
+      "position": [
+        303.56,
+        -138.53,
+        86.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.5
+      }
+    },
+    {
+      "id": "lateral_band_ulnar7_L",
+      "bone": "finger2_L",
+      "name_en": "Ulnar lateral band of the index finger, point 7",
+      "name_ja": "示指の尺側の側索 7",
+      "position": [
+        305.36,
+        -141.54,
+        91.6
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 0.9,
+        "h": 0.45
+      }
     },
     {
       "id": "humeral_front1_L",

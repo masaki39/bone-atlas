@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -154,6 +154,9 @@ const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"]
 const PIP_FOCUS = ["finger2_pip_L", "hemi_hamate_screw1_L", "hemi_hamate_screw2_tip_L", "finger2_dip_L"];
 const pipDislocated: SceneSpec = { soft: none, fractures: pipFractureDislocation("L") };
 const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
+/** 示指の PIP・DIP 関節の変形と指背腱膜 */
+const HOOD_FOCUS = ["central_slip3_L", "finger2_pip_L", "finger2_dip_L", "mallet_joint_L"];
+const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
 /** ガレアッツィ骨折 (左)。尺骨頭が背側へ外れるのが見えるように、小指の側から見る */
@@ -2076,6 +2079,86 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The graft is drawn in the shape of the original phalanx, which differs slightly from the real hamate", "The amount of bone removed and the position of the screws (1.3 mm)", "Opening the joint and harvesting the graft are not drawn"],
+    },
+  },
+  {
+    id: "swan-neck-deformity",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "スワンネック変形 (左の示指)",
+    name_en: "Swan-neck deformity (left index)",
+    summary: "指の第2関節 (PIP 関節) が反り、指先の関節 (DIP 関節) が曲がって、白鳥の首のような形になる。PIP 関節の両脇を通る腱 (側索、青) が背側へずれて、反りを強める。ほかの指を隠し、左の示指を親指の側から見た図。",
+    points: [
+      "関節リウマチ、放置した槌指、PIP 関節の掌側の靱帯 (掌側板) のゆるみ、脳性麻痺などで起こる",
+      "もとになる場所は手首・MP・PIP・DIP のどの関節のこともあり、原因を探して治療を決める",
+      "反った PIP 関節を曲げ始められず、握る動きやつまむ動きが難しくなる",
+      "やわらかく戻せるうちは、反りすぎを止める 8 の字の装具を使う",
+      "手術では、浅指屈筋腱の片方を使って反りを止める腱固定などを行う。関節が固まっていれば関節固定も考える",
+    ],
+    groups: GROUPS,
+    focus: HOOD_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: hood(5, 0),
+    after: hood(-25, 45, { swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "スワンネック変形",
+    assumptions: ["関節の角度 (PIP 関節の反り 25°、DIP 関節の屈曲 45°) と、回転の中心の位置", "指背腱膜の幅・厚み・通り道と、側索が背側へずれる量。屈筋腱、掌側板、側索をつなぐ靱帯は描いていない"],
+    en: {
+      name: "Swan-neck deformity (left index)",
+      summary: "The middle finger joint (PIP) hyperextends and the fingertip joint (DIP) flexes, like the neck of a swan. The tendons that pass on either side of the PIP joint (lateral bands, blue) slip dorsally and keep the joint extended. The other fingers are hidden and the left index finger is seen from the thumb side.",
+      points: [
+        "Causes include rheumatoid arthritis, an untreated mallet finger, laxity of the palmar ligament of the PIP joint (volar plate) and cerebral palsy",
+        "It can start at the wrist, MCP, PIP or DIP joint, so treatment depends on finding the origin",
+        "The hyperextended PIP joint cannot start to bend, which makes gripping and pinching difficult",
+        "While the joint is still supple, a figure-of-eight splint blocks hyperextension",
+        "Surgery includes a tenodesis that uses one slip of the flexor digitorum superficialis to stop hyperextension. Fusion is considered for a stiff joint",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Swan-neck deformity",
+      assumptions: ["The joint angles (25° of PIP hyperextension and 45° of DIP flexion) and the centres of rotation", "The width, thickness and path of the extensor mechanism and how far the lateral bands slip. Flexor tendons, volar plate and the ligaments linking the bands are not drawn"],
+    },
+  },
+  {
+    id: "boutonniere-deformity",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "ボタン穴変形 (左の示指)",
+    name_en: "Boutonnière deformity (left index)",
+    summary: "中節骨の付け根に付く腱 (中央索) が切れるか伸びて、第2関節 (PIP 関節) が曲がったまま伸びず、指先の関節 (DIP 関節) が反る。両脇の側索 (青) は掌側へ落ち、関節を曲げる向きに働く。ほかの指を隠し、左の示指を親指の側から見た図。",
+    points: [
+      "突き指や切り傷、PIP 関節の掌側への脱臼、関節リウマチの滑膜炎で、中央索が傷んで起こる",
+      "けがの直後は変形が目立たず、あとから現れることがある。中央索のけがを見逃さず、早く PIP 関節を伸ばして固定する",
+      "側索のすき間から関節がボタン穴のように飛び出すことが名前の由来",
+      "多くは手術をしない。PIP 関節を伸ばした位置で固定し、DIP 関節は動かして側索を背側へ戻す",
+      "古い変形では、装具やギプスで 6〜12 週かけて伸ばしてから考える。手術の結果は予測しにくい",
+    ],
+    groups: GROUPS,
+    focus: HOOD_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: hood(5, 0),
+    after: hood(55, -20, { torn: true }),
+    beforeLabel: "正常",
+    afterLabel: "ボタン穴変形",
+    assumptions: ["関節の角度 (PIP 関節の屈曲 55°、DIP 関節の反り 20°) と、回転の中心の位置", "指背腱膜の幅・厚み・通り道、切れた所のすき間と、側索が掌側へ落ちる量。側索をつなぐ靱帯は描いていない"],
+    en: {
+      name: "Boutonnière deformity (left index)",
+      summary: "The tendon attached to the base of the middle phalanx (central slip) tears or stretches. The middle finger joint (PIP) stays flexed and the fingertip joint (DIP) hyperextends. The lateral bands (blue) fall to the palmar side and now flex the joint. The other fingers are hidden and the left index finger is seen from the thumb side.",
+      points: [
+        "Damage to the central slip follows a jammed finger, a cut, a palmar dislocation of the PIP joint or synovitis in rheumatoid arthritis",
+        "The deformity may be absent at first and appear later. Recognising the central slip injury and splinting the PIP joint straight early prevents it",
+        "The name comes from the joint pushing through the gap between the bands like a button through its hole",
+        "Most are treated without surgery. The PIP joint is held straight while the DIP joint is moved, which draws the bands back dorsally",
+        "An old deformity is first stretched with splints or casts over 6 to 12 weeks. The result of surgery is hard to predict",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Boutonnière deformity",
+      assumptions: ["The joint angles (55° of PIP flexion and 20° of DIP hyperextension) and the centres of rotation", "The width, thickness and path of the extensor mechanism, the gap in the torn slip and how far the lateral bands fall. The ligaments linking the bands are not drawn"],
     },
   },
   {

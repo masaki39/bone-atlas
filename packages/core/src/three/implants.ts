@@ -725,6 +725,7 @@ export class Implants {
       case "madelungPin":
       case "vickers":
       case "siliconeMcp":
+      case "extensorHood":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -964,6 +965,8 @@ export class Implants {
       case "tfccTunnel":
       case "tfccSuture":
         return this.addTfccRepair(ctx, spec.side, spec.kind === "tfccSuture");
+      case "extensorHood":
+        return this.addExtensorHood(ctx, spec.side, !!spec.torn, !!spec.swollen);
       case "vickers":
         return this.addSheetLigament(ctx, "vickers", ["radius", "lunate"], spec.side, null, [0.2, 2]);
       case "scapholunate":
@@ -1872,6 +1875,42 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 2]), this.materials.tendon);
     mesh.name = `terminal-extensor-${side}`;
     this.attach(ctx, `finger2_${side}`, q[4].p.toArray(), mesh);
+  }
+
+  /**
+   * 示指の指背腱膜 (中央索と 2 本の側索 (青))。指が曲がっても、点ごとに属する骨に付いて動く。
+   * torn: 中央索が付け根で切れ、側索が PIP 関節の軸より掌側へ落ちる (ボタン穴変形)。swollen: 側索が背側へずれて真ん中へ寄る (スワンネック変形)。ずれる量は推定
+   */
+  private addExtensorHood(ctx: SceneContext, side: Side, torn: boolean, dorsal: boolean): void {
+    const axes = limbAxes(ctx.atlas, `finger2Pip_${side}`);
+    const paths = (["central_slip", "lateral_band_radial", "lateral_band_ulnar"] as const).map((k) => this.bellyPath(ctx, k, 7, side));
+    if (!axes || paths.some((q) => !q.length)) return;
+    const base = ctx.segmentFor(`metacarpal2_${side}`, paths[0][0].p.toArray());
+    base.updateWorldMatrix(true, false);
+    const [rad, vol] = [v3(axes.left), v3(axes.ant)];
+    const moved = (q: BellyPoint[], key: string): BellyPoint[] => q.map((x, i) => {
+      const p = x.p.clone();
+      const band = key !== "central_slip";
+      const w = band && (i === 2 || i === 3) ? 1 : band && (i === 1 || i === 4) ? 0.45 : 0;
+      const out = key === "lateral_band_radial" ? 1 : -1;
+      if (w && torn) p.addScaledVector(vol, 5 * w).addScaledVector(rad, out * 0.9 * w);
+      if (w && dorsal) p.addScaledVector(vol, -2.6 * w).addScaledVector(rad, -out * 2.6 * w);
+      const bone = ctx.atlas.landmark(`${key}${i + 1}_${side}`).bone;
+      const seg = ctx.segmentFor(bone, x.p.toArray());
+      seg.updateWorldMatrix(true, false);
+      return { ...x, p: base.worldToLocal(seg.localToWorld(p)) };
+    });
+    const [central, radial, ulnar] = ["central_slip", "lateral_band_radial", "lateral_band_ulnar"].map((k, i) => moved(paths[i], k));
+    const g = new THREE.Group();
+    g.name = `extensor-hood-${side}`;
+    const tube = (q: BellyPoint[], material: THREE.Material) => g.add(new THREE.Mesh(bellyTube(q, rad, [1, 1]), material));
+    if (torn) {
+      tube(central.slice(0, 5), this.materials.tendon);
+      const [a, b] = [central[5], central[6]];
+      tube([{ ...b, p: b.p.clone().lerp(a.p, 0.3) }, b], this.materials.tendon);
+    } else tube(central, this.materials.tendon);
+    for (const q of [radial, ulnar]) tube(q, this.materials.meniscus);
+    this.attach(ctx, `metacarpal2_${side}`, paths[0][0].p.toArray(), g);
   }
 
   /** 示指の骨に入れる鋼線。先が入る骨と一緒に動く */

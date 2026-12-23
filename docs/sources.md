@@ -516,6 +516,8 @@
 | シリコン人工関節の破損と入れ替え | 平均 14 年で最大 63% が破損、入れ替え 7% | 一致 (全文。引用) | [PMC4804714](https://pmc.ncbi.nlm.nih.gov/articles/PMC4804714) |
 | 踵骨の疲労骨折の場所と写り方 | 後上方が最多。骨梁に直角の硬化。前方突起・内側結節にもできる | 一致 (全文) | [PMC5359760](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359760) |
 | 踵骨の疲労骨折のはじめの X 線 | 写らないことが多い | 一致 (全文)。検索結果の要約では 87% で写るとする総説もあり、割合は書いていない | [PMC12121967](https://pmc.ncbi.nlm.nih.gov/articles/PMC12121967)、[PMC10904895](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904895) |
+| ボタン穴変形を装具・ギプスで伸ばす期間 | 6〜12 週 | 一致 (全文) | [PMC4904247](https://pmc.ncbi.nlm.nih.gov/articles/PMC4904247) |
+| スワンネック変形の起こる場所と手術 | DIP・PIP・MP・手首のどこからも起こる。浅指屈筋腱による腱固定 | 一致 (全文) | [PMC3086569](https://pmc.ncbi.nlm.nih.gov/articles/PMC3086569)、[PMC5287134](https://pmc.ncbi.nlm.nih.gov/articles/PMC5287134)、[PMC4153347](https://pmc.ncbi.nlm.nih.gov/articles/PMC4153347) |
 
 ## 作者が確認した推定値
 
