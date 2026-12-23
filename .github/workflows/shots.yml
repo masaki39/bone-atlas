@@ -1,5 +1,6 @@
-# PR で見た目が変わった症例の画像を、PR のコメントに貼る。
-# render は PR のコードを動かすので読み取り権限だけ。書き込み権限を持つ post は、できた画像を貼るだけでリポジトリのコードを動かさない。
+# PR で見た目が変わった症例の画像を、実行結果のページ (Summary。PR のチェック欄の Shots から開く) に出す。
+# PR へのコメントにはしない (作者に毎回メールが届くため)。
+# render は PR のコードを動かすので読み取り権限だけ。書き込み権限を持つ post は、できた画像を置いて並べるだけでリポジトリのコードを動かさない。
 name: Shots
 on:
   pull_request:
@@ -9,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   render:
-    # フォークからの PR には書き込み権限が渡らず貼れないので、描かない
+    # フォークからの PR には書き込み権限が渡らず画像を置けないので、描かない
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -49,7 +50,6 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
-      pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
@@ -60,14 +60,13 @@ jobs:
         with:
           name: shots
           path: shots
-      - name: Store the images outside any branch and comment
+      - name: Store the images outside any branch and write the summary
         run: |
-          marker='<!-- bone-atlas-shots -->'
           # 症例の ID として正しいものだけを使う
           ids() { jq -r --arg k "$1" '.[$k][] | select(test("^[a-z0-9-]+$"))' shots/summary.json; }
           names() { ids "$1" | sed 's/.*/`&`/' | paste -sd ' ' -; }
           body="$RUNNER_TEMP/body.md"
-          { echo "$marker"; echo "**見た目が変わった症例** (${HEAD:0:7})"; echo; } > "$body"
+          { echo "**見た目が変わった症例** (${HEAD:0:7})"; echo; } > "$body"
           if [ -z "$(ids changed)$(ids added)$(ids removed)" ]; then
             echo "変わった症例はありません。" >> "$body"
           else
@@ -95,6 +94,6 @@ jobs:
               done
             } >> "$body"
           fi
-          old=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\")))][0].id // empty")
-          if [ -n "$old" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$old" -F body=@"$body" --jq .html_url
-          else gh api "repos/$REPO/issues/$PR/comments" -F body=@"$body" --jq .html_url; fi
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+          # 実行結果のページは API から読めないので、ログにも出す
+          cat "$body"

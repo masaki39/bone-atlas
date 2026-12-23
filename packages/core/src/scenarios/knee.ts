@@ -1,4 +1,4 @@
-import { anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
+import { proximalTibialPhysealFracture, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, tibialShaftFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -37,6 +37,14 @@ const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平�
 const TUBERCLE_FOCUS = ["tibial_tubercle_screw1_L", "tibial_tubercle_screw2_tip_L", "patellar_tendon6_L", "quadriceps5_L", "lateral_epicondyle_L"];
 const TUBERCLE_CHILD: SceneSpec = { soft: none, jointLigaments: [{ kind: "patellarTendon", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] };
 const tubercleBroken: SceneSpec = { ...TUBERCLE_CHILD, fractures: tibialTubercleFracture("L") };
+/** 小児の脛骨近位の骨端線損傷 (左)。結節へ続く成長軟骨と膝蓋腱は、脛骨結節の裂離骨折と同じものを描く */
+const TIBIAL_PHYSIS_FOCUS = ["popliteal_artery3_L", "popliteal_artery8_L", "patella_center_L", "tibial_tuberosity_L"];
+const TIBIAL_PIN_FOCUS = ["tibial_physis_pin1_L", "tibial_physis_pin2_L", "popliteal_artery4_L", "popliteal_artery7_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const TIBIAL_PIN_HEADING = 28;
+const tibialPhysis = (torn: boolean): SceneSpec => ({ ...TUBERCLE_CHILD, jointLigaments: [...TUBERCLE_CHILD.jointLigaments!, { kind: "poplitealArtery", side: "L", torn }] });
+/** 固定術では、鋼線の交差が見えるように膝蓋腱を描かない */
+const withoutTendon = (spec: SceneSpec): SceneSpec => ({ ...spec, heading: TIBIAL_PIN_HEADING, jointLigaments: spec.jointLigaments!.filter((x) => x.kind !== "patellarTendon") });
+const tibialPhysisBroken: SceneSpec = { ...tibialPhysis(true), fractures: proximalTibialPhysealFracture("L", { posterior: 13, hyper: 9 }) };
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
 
@@ -660,6 +668,91 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (4.5 mm) of the screws, drawn as if placed between the fibres of the patellar tendon"],
+    },
+  },
+  {
+    id: "proximal-tibial-physeal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "小児の脛骨近位骨端線損傷 (左、過伸展型)",
+    name_en: "Proximal tibial physeal fracture in a child (left, hyperextension type)",
+    summary: "膝が強く反って、脛骨の成長軟骨 (青) で骨が離れる。骨端と結節は残り、骨幹がうしろへずれて膝窩動脈を押す。左膝を外側から見た図。",
+    points: [
+      "成長軟骨の損傷の約 1% とまれ。Salter-Harris II 型がもっとも多い",
+      "過伸展では骨幹がうしろへ、屈曲では骨端がうしろへずれる",
+      "膝窩動脈は、成長軟骨のすぐ下で脛骨に留められていて逃げられない。血管の損傷は約 7〜10%",
+      "足の脈が触れても、血管の損傷は否定できない。膝の脱臼と同じように考え、足首と腕の血圧の比 (ABI) も測る",
+      "ずれが小さく見えても油断できない。コンパートメント症候群と腓骨神経の麻痺も、くり返し調べる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: TIBIAL_PHYSIS_FOCUS,
+    view: "left",
+    measures: [],
+    before: { ...tibialPhysis(false), ghost: ["fibula_L"] },
+    after: { ...tibialPhysisBroken, ghost: ["fibula_L"] },
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: [CHILD_BONES[0], "骨幹がうしろへずれる量 (13 mm) と反る角度 (9°)", "骨幹端の骨片のない I 型として描いた。II 型では骨幹端の三角形の骨片が骨端に付く", "膝窩動脈の太さと通り道、傷つく位置と細くなる程度"],
+    en: {
+      name: "Proximal tibial physeal fracture in a child (left, hyperextension type)",
+      summary: "The knee is forced backwards and the tibia separates through the growth plate (blue). The epiphysis and tubercle stay in place while the shaft moves back and presses on the popliteal artery. The left knee is seen from the outer side.",
+      points: [
+        "Rare: about 1% of growth plate injuries. Salter-Harris type II is the most common",
+        "Hyperextension displaces the shaft backwards; flexion displaces the epiphysis backwards",
+        "Just below the growth plate the popliteal artery is tethered to the tibia and cannot move away. Vascular injury occurs in about 7–10%",
+        "Palpable foot pulses do not rule out arterial injury. Treat it like a knee dislocation and measure the ankle-brachial index (ABI) as well",
+        "A small displacement can be deceptive. Check repeatedly for compartment syndrome and peroneal nerve palsy too",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: [CHILD_BONES[1], "How far the shaft moves back (13 mm) and the hyperextension angle (9°)", "Drawn as type I, without a metaphyseal fragment. In type II a triangular metaphyseal fragment stays with the epiphysis", "The thickness and course of the popliteal artery, where it is injured and how much it narrows"],
+    },
+  },
+  {
+    id: "proximal-tibial-physeal-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "小児の脛骨近位骨端線損傷の鋼線固定 (左)",
+    name_en: "Pinning of a proximal tibial physeal fracture (left)",
+    summary: "脚を引いて骨幹を前へ戻し、内側と外側から交差させた 2 本の滑らかな鋼線で留める。左膝を外側の斜め前から見た図。",
+    points: [
+      "血の流れが悪いときは、急いで整復する。整復だけで戻ることがある",
+      "整復しても足の血流が戻らなければ、造影などで調べ、血管外科と一緒に動脈を治す",
+      "整復のあいだ、膝を反らせすぎない・曲げすぎない",
+      "成長軟骨を横切るので、ねじ山のない滑らかな鋼線を使う",
+      "ギプスは 3 週、鋼線は 6 週で外した報告がある",
+      "成長が止まって脚の長さや向きが変わることがあるので、骨がついたあとも X 線で追う",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: TIBIAL_PIN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: withoutTendon(tibialPhysisBroken),
+    after: { ...withoutTendon(tibialPhysis(false)), ghost: ["tibia_L", "fibula_L"], fractures: proximalTibialPhysealFracture("L"), implants: [...TUBERCLE_CHILD.implants!, { kind: "tibialPhysisPin", side: "L", index: 1 }, { kind: "tibialPhysisPin", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...after, ghost: undefined, implants: TUBERCLE_CHILD.implants }],
+    stepLabels: ["脚を引き、骨幹を前へ戻して、足の血流を確かめる", "内側と外側から、鋼線を交差させて骨端まで入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "鋼線の位置・向き・太さ (2.2 mm)。骨幹端から骨端へ向けて入れる形に描いた", "整復で血の流れが戻ったものとして描いた", "膝蓋腱は、鋼線が見えるように描いていない"],
+    en: {
+      name: "Pinning of a proximal tibial physeal fracture (left)",
+      summary: "The leg is pulled and the shaft brought forward, then held with two smooth wires crossed from the inner and outer sides. The left knee is seen from the front and outer side.",
+      points: [
+        "If the circulation is impaired, reduce the fracture urgently. Reduction alone may restore the flow",
+        "If the foot stays poorly perfused after reduction, image the artery and repair it together with a vascular surgeon",
+        "Avoid hyperextending or hyperflexing the knee during reduction",
+        "The wires cross the growth plate, so smooth wires without threads are used",
+        "In one report the cast was removed at 3 weeks and the wires at 6 weeks",
+        "Growth arrest can change leg length or alignment, so follow with radiographs after healing",
+      ],
+      steps: ["Apply traction, bring the shaft forward and check the circulation of the foot", "Cross two wires from the inner and outer sides into the epiphysis"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (2.2 mm) of the wires, drawn from the metaphysis into the epiphysis", "Drawn as if reduction restored the blood flow", "The patellar tendon is left out so that the wires can be seen"],
     },
   },
   {

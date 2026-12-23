@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `proximal-tibial-physeal-fracture` and `proximal-tibial-physeal-pinning`: a hyperextension injury of the proximal tibial growth plate that threatens the popliteal artery (`proximalTibialPhysealFracture`), held with two crossed smooth wires (`tibialPhysisPin`).
 - `massive-cuff-tear` and `superior-capsular-reconstruction`: a torn and retracted supraspinatus and infraspinatus (`infraspinatus`, `retracted`), and the graft that replaces the superior capsule (`capsuleGraft`, `capsuleAnchors`, `capsuleSutures`).
 - `tibial-tubercle-avulsion` and `tibial-tubercle-fixation`: an Ogden type III fracture of adolescence (`tibialTubercleFracture`), with the growth plate running down behind the tubercle (`growthPlate` at `"tubercle"`) and two screws (`tubercleScrew`). An intact patellar tendon now follows the patella and the tubercle fragment.
 - `pip-fracture-dislocation` and `hemi-hamate-arthroplasty`: a dorsal fracture-dislocation of the PIP joint and its reconstruction with a graft from the hamate (`pipFractureDislocation`, `hemiHamateScrew`).

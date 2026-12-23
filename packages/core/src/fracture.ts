@@ -366,6 +366,20 @@ export function tibialTubercleFracture(side: Side, amount = 1): FractureSpec[] {
   ];
 }
 
+/**
+ * 小児の脛骨近位骨端線損傷 (過伸展型。骨幹端の骨片のない Salter-Harris I 型)。骨端は結節とひとかたまりで残り、
+ * 骨幹が腓骨・足といっしょにうしろへずれて反る (前の縁がちょうつがい)。
+ * posterior: うしろへのずれ (mm)、hyper: 過伸展の角度 (度)
+ */
+export function proximalTibialPhysealFracture(side: Side, m: { posterior?: number; hyper?: number } = {}): FractureSpec[] {
+  const base = PROXIMAL_TIBIAL_PHYSIS.level - PROXIMAL_TIBIAL_PHYSIS.thickness;
+  const shaft: FragmentSpec = { planes: [], pivot: [12, base, 16], rotate: [-(m.hyper ?? 0), 0, 0], shift: [0, 0, -(m.posterior ?? 0)] };
+  return [
+    { bone: `tibia_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: base }] }, { planes: [TUBERCLE[0]] }, shaft] },
+    ...["fibula", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `tibia_${side}`, fragments: [shaft] })),
+  ];
+}
+
 /** 骨頭壊死の範囲 (骨頭の中心を原点とする寛骨の座標): 荷重のかかる上・前・外側の、下へ細くなるくさび形 (推定)。大転子は含めない */
 const NECROSIS = [[0.5, 0.82, 0.28], [-0.5, 0.82, 0.28]].map((n) => ({ n: n as Local, k: 5 }));
 const ON_HEAD: CutPlane = { n: [-1, 0, 0], k: -21 };
