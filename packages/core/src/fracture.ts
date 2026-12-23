@@ -785,6 +785,38 @@ export function perilunateDislocation(side: Side, m: { back?: number; up?: numbe
   }));
 }
 
+/**
+ * 尺骨が短い手首 (ulnar minus variant)。尺骨の遠位を近位へ寄せる (mm)。つなぎ目は前腕の中ほどに置く。
+ * 既定の 2.35 mm で、左の尺骨の長さの差はこのモデルの +0.35 mm から −2 mm になる
+ */
+export const shortUlna = (side: Side, amount = 2.35): FractureSpec => ({ bone: `ulna_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: 120 }] }, { planes: [], shift: [0, amount, 0] }] });
+
+/** 橈骨短縮骨切りの高さ (プレートの中央の、スクリューのない穴)。手関節から約 7 cm */
+const SHORTENING_LEVEL = 24.1;
+
+/**
+ * キーンベック病 (Lichtman IIIA 期) と橈骨短縮骨切り。月状骨は壊死の色で描き、近位の面が落ち込んで掌側と背側に割れる (形と量は推定)。
+ * collapse: 近位の面が落ち込む量 (mm)、cut: 橈骨から取り除く骨の厚さ (mm)、closed: 骨切り部を閉じて手が近位へ動いた状態
+ */
+export function kienbockWrist(side: Side, m: { collapse?: number; cut?: number; closed?: boolean } = {}): FractureSpec[] {
+  const { collapse = 1.8, cut = 0, closed } = m;
+  const up = closed ? cut : 0;
+  const hand: FragmentSpec = { planes: [], shift: [0, up, 0] };
+  const material = "necrotic" as const;
+  const dome: CutPlane = { n: [0, 1, 0], k: -51 };
+  // つぶれた分は、近位の骨片を遠位の骨片に食い込ませて表す
+  const lunate: FragmentSpec[] = [
+    { planes: [dome, { n: [0.15, 0, 0.99], k: 6 }], material, shift: [0, up - collapse, 0.7] },
+    { planes: [dome], material, shift: [0, up - collapse * 0.7, -0.3] },
+    { ...hand, material },
+  ];
+  return [
+    shortUlna(side),
+    ...(cut ? [{ bone: `radius_${side}`, osteotomy: true, fragments: [{ planes: [{ n: [0, 1, 0], k: SHORTENING_LEVEL + cut / 2 }] }, { planes: [{ n: [0, 1, 0], k: SHORTENING_LEVEL - cut / 2 }], removed: true }, hand] } as FractureSpec] : []),
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: b === "lunate" ? lunate : [hand] })),
+  ];
+}
+
 const PROXIMAL_ROW = ["scaphoid", "lunate", "triquetrum"];
 
 /**

@@ -726,7 +726,7 @@ export class Implants {
       case "tmtWire":
         return this.addPin(ctx, `metatarsal${spec.ray}_${spec.side}`, `tmt${spec.ray}_wire_entry_${spec.side}`, `tmt${spec.ray}_wire_tip_${spec.side}`, 0.8, `tmt${spec.ray}-wire`, 9);
       case "forearmPlate":
-        return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for ?? spec.bone}_plate`, side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
+        return this.addContouredPlate(ctx, { bone: `${spec.bone}_${spec.side}`, prefix: `${spec.for === "shortening" ? "galeazzi" : (spec.for ?? spec.bone)}_plate`, posed: spec.for === "shortening", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [5, 5], radius: 1.6, name: `${spec.for ?? spec.bone}-plate`, lift: 0.8 }, () => ({ half: 4.8 }));
       case "claviclePlate":
         return this.addContouredPlate(ctx, { bone: `clavicle_${spec.side}`, prefix: "clavicle_plate", side: spec.side, points: 7, screws: [1, 2, 3, 5, 6, 7], ends: [6, 6], radius: 1.75, name: "clavicle-plate", lift: 0.8 }, () => ({ half: 4.5 }));
       case "glenoidBaseplate":
