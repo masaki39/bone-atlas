@@ -335,6 +335,7 @@ export type ImplantSpec =
   | { kind: "rootTunnel" | "rootSuture"; side: Side } // 内側半月板の後根の引き抜き縫合: 脛骨の骨孔と、通した糸・ボタン
   | { kind: "discoidSutures"; side: Side } // 形を整えた円板状半月の、ゆるい前の縁を関節包に縫い留める糸
   | { kind: "elbowProsthesis"; side: Side; part: "humeral" | "ulnar" } // 連結型 (半拘束型) の人工肘関節
+  | { kind: "lesserRayWires"; side: Side } // 第2〜5列を趾の先から中足骨まで貫く鋼線 (リウマチの前足部)
   | { kind: "hammertoeWire"; side: Side } // 第2趾の PIP 関節固定の鋼線
   | { kind: "charcotBeam"; side: Side; column: "medial" | "lateral" } // 足の柱を縦に貫くボルト
   | { kind: "salterGraft"; side: Side } // Salter 骨盤骨切りの開いた所に入れるくさび形の骨

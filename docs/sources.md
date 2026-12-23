@@ -705,6 +705,9 @@
 | 距骨の壊死の原因・病期・治療 | 距骨頸部骨折のあとが多い。Ficat–Arlet の I・II 期は関節を残し、III・IV 期は固定か置換 | 一致 (全文) | [PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
 | 人工距骨の作り方と術後 | 健側の CT から 4〜5 週で作る。歩けるギプスを 3 週 | 一致 (全文) | [PMC7111156](https://pmc.ncbi.nlm.nih.gov/articles/PMC7111156) |
 | 人工距骨の成績 | 55 足関節で JSSF が 42.2 点から 89.1 点 | 一致 (別の論文の全文にある引用で確認) | [PMC9929920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9929920) |
+| リウマチの足の痛みと MTP 関節 | 経過中に 90% 近くが足の痛み、3 年以内に約 65% で MTP 関節がおかされる | 一致 (全文) | [PMC10730808](https://pmc.ncbi.nlm.nih.gov/articles/PMC10730808) |
+| リウマチ前足部の再建の経過と成績 | 27 足。鋼線は 8 週、サンダルは 10〜12 週、平均 68 か月で 78% が無症状。プレートと鋼線で差なし | 一致 (全文) | [PMC4511664](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511664) |
+| 母趾 MTP 固定のあとの指節間関節症 | 38〜60% | 一致 (別の論文の全文にある引用で確認。要点には割合を書いていない) | [PMC11130625](https://pmc.ncbi.nlm.nih.gov/articles/PMC11130625) |
 
 ## 作者が確認した推定値
 

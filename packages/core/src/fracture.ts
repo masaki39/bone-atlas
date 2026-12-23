@@ -1792,6 +1792,76 @@ export function hammertoe(side: Side, m: { mtp?: number; pip?: number; dip?: num
   };
 }
 
+// ------------------------------------------------------------ リウマチの前足部
+
+/**
+ * 第2〜5列 (踵の座標系。骨の頂点から求めた中心)。shaft: 中足骨の骨幹、head: 中足骨頭、cut: 骨頭を切る位置 (a)、
+ * base: 基節骨の付け根、pip・dip: 関節の中心、tip: 趾の先
+ */
+interface LesserRay { shaft: Local; head: Local; cut: number; base: Local; pip: Local; dip: Local; tip: Local }
+const LESSER_RAYS: Record<Side, LesserRay[]> = {
+  R: [
+    { shaft: [-27.6, -17.8, 104], head: [-33.7, -36.8, 131], cut: 122, base: [-34.8, -38.1, 138], pip: [-36.3, -41, 161], dip: [-37.4, -43.6, 175.4], tip: [-38.2, -45.3, 187] },
+    { shaft: [-15.1, -22.2, 104], head: [-19.6, -37.1, 131], cut: 122, base: [-19.5, -39.9, 137.5], pip: [-20.6, -42.6, 160.7], dip: [-21.9, -44.5, 175.1], tip: [-22.6, -46, 185.5] },
+    { shaft: [-3.9, -28.5, 101], head: [-6.4, -39.3, 126], cut: 118, base: [-6, -40.8, 133.7], pip: [-4.7, -44.2, 153.7], dip: [-5, -44.8, 165.5], tip: [-5.7, -47, 175.8] },
+    { shaft: [6.8, -36.2, 95], head: [8.6, -41.8, 118.5], cut: 111, base: [9.4, -44, 125], pip: [9.9, -45.6, 146], dip: [10, -46, 151.5], tip: [9, -47.2, 161] },
+  ],
+  L: [
+    { shaft: [-34.6, -17.3, 103], head: [-42.4, -36.3, 130], cut: 121, base: [-43.9, -37.5, 136.4], pip: [-47.3, -40.3, 159.5], dip: [-49.5, -42.8, 173.5], tip: [-51, -44.3, 185.5] },
+    { shaft: [-22.0, -21.9, 104], head: [-28.2, -36.6, 131], cut: 122, base: [-28.9, -39.2, 137], pip: [-31.7, -41.8, 160.1], dip: [-33.9, -43.7, 174.5], tip: [-35.1, -45.2, 184.7] },
+    { shaft: [-10.7, -28.5, 102], head: [-14.4, -39.4, 126], cut: 118, base: [-15.1, -40.3, 133.8], pip: [-15.3, -43.4, 154.3], dip: [-16.3, -44, 165.9], tip: [-17.4, -45.9, 176.2] },
+    { shaft: [0.4, -35.9, 97], head: [0.9, -41.4, 120], cut: 112, base: [1, -43.5, 126.6], pip: [-0.2, -45, 147.6], dip: [-0.5, -45.7, 153.2], tip: [-2.1, -46.7, 162.8] },
+  ],
+};
+/** 中足骨の切り口の中心 */
+function lesserStump(r: LesserRay): Local {
+  const t = (r.cut - r.shaft[2]) / (r.head[2] - r.shaft[2]);
+  return r.shaft.map((v, k) => v + (r.head[k] - v) * t) as Local;
+}
+/** 骨頭を切ったあと、基節骨の付け根を切り口の中心にそろえ、3 mm の隙間を残して寄せる (推定)。base は付け根の端から 4.7 mm 先 */
+const lesserSeat = (r: LesserRay): Local => {
+  const s = lesserStump(r);
+  return [s[0] - r.base[0], s[1] - r.base[1], s[2] + 3 + 4.7 - r.base[2]];
+};
+
+/**
+ * リウマチの前足部の第2〜5趾。stage "dislocated": 基節骨が中足骨頭の背側へ外れ、趾が鉤爪のように曲がる。
+ * "resected": 中足骨頭を切り取り、趾をまっすぐに戻して切り口に寄せる。角度と量は推定
+ */
+export function rheumatoidLesserToes(side: Side, stage: "dislocated" | "resected"): FractureSpec[] {
+  const frame = `heel_${side}`;
+  return LESSER_RAYS[side].flatMap((r, i): FractureSpec[] => {
+    const root: Turn = stage === "dislocated"
+      ? { pivot: r.base, rotate: [-36, [16, 14, 10, 0][i], 0], shift: [0, 12.5, -13] }
+      : { shift: lesserSeat(r) };
+    const [pip, dip] = stage === "dislocated" ? [58, 20] : [0, 0];
+    const middle: Turn[] = [{ pivot: r.pip, rotate: [pip, 0, 0] }, root];
+    const beyond = (a: number): CutPlane => ({ n: [0, 0, 1], k: a });
+    return [
+      {
+        bone: `toe${i + 2}_${side}`,
+        frame,
+        osteotomy: true,
+        fragments: [
+          { planes: [beyond(r.dip[2] + 3)], whole: true, ...composeTurns([{ pivot: r.dip, rotate: [dip, 0, 0] }, ...middle]) },
+          { planes: [beyond(r.pip[2] + 3)], whole: true, ...composeTurns(middle) },
+          { planes: [], ...composeTurns([root]) },
+        ],
+      },
+      ...(stage === "resected" ? [{ bone: `metatarsal${i + 2}_${side}`, frame, osteotomy: true, fragments: [{ planes: [beyond(r.cut)], removed: true }, { planes: [] }] }] : []),
+    ];
+  });
+}
+
+/** 骨頭を切った第2〜5列を貫く鋼線の通り道 (踵の座標系。趾の先 → 中足骨の骨幹)。趾と中足骨の向きが違うぶん、鋼線はたわむ */
+export function lesserRayWires(side: Side): Local[][] {
+  return LESSER_RAYS[side].map((r) => {
+    const by = lesserSeat(r);
+    const seat = (p: Local, beyond = 0): Local => [p[0] + by[0], p[1] + by[1], p[2] + by[2] + beyond];
+    return [seat(r.tip, 6), seat(r.dip), seat(r.pip), seat(r.base), r.shaft];
+  });
+}
+
 // ------------------------------------------------------------ 舟状骨
 
 /** 腰部の骨折面 (長軸に垂直)。表側が遠位の骨片 */

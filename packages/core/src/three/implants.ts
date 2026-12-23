@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -773,6 +773,7 @@ export class Implants {
       case "rootSuture":
       case "discoidSutures":
       case "elbowProsthesis":
+      case "lesserRayWires":
       case "hammertoeWire":
       case "charcotBeam":
       case "salterGraft":
@@ -982,6 +983,17 @@ export class Implants {
         return this.addRootRepair(ctx, spec.side, spec.kind === "rootSuture");
       case "elbowProsthesis":
         return this.addElbowProsthesis(ctx, spec.side, spec.part);
+      case "lesserRayWires": {
+        const f = limbAxes(ctx.atlas, `heel_${spec.side}`)!;
+        lesserRayWires(spec.side).forEach((path, i) => {
+          const points = path.map((p) => new THREE.Vector3(...fromLocal(f, p)));
+          const at = points[points.length - 1].toArray() as Vec3;
+          const wire = new THREE.Mesh(buildTube(points, points.map(() => 0.8), 10), this.materials.ti);
+          wire.name = `lesser-ray-wire-${i + 2}`;
+          this.attach(ctx, `metatarsal${i + 2}_${spec.side}`, at, wire);
+        });
+        return;
+      }
       case "hammertoeWire":
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
       case "elbowSpur":

@@ -1,4 +1,4 @@
-import { bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -30,6 +30,11 @@ const SESAMOID_FOCUS = ["metatarsal1_base_L", "hallux_neck_L", "metatarsal2_head
 const sesamoids = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "halluxSesamoids", side: "L", ...state }] });
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
+
+/** リウマチの前足部 (左) を上から見る */
+const RA_FOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
+const RA_FOCUS = ["metatarsal1_base_L", "hallux_neck_L", "metatarsal2_head_L", "hammertoe_wire_L", "metatarsal5_head_L"];
+const raForefoot: SceneSpec = { ...RA_FOOT, fractures: [...halluxValgus("L", { adduction: 8, valgus: 24 }), ...rheumatoidLesserToes("L", "dislocated")] };
 
 /** 内反小趾 (左)。足を上から見て、小趾の側を大きく写す */
 const LITTLE_TOE: SceneSpec = { soft: none, heading: 32, toesUp: true };
@@ -2572,6 +2577,98 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The site of the cuts and the angle of the wedge (20°)", "The thickness (1.2 mm), number and position of the wires", "The extent of the dead bone and the depth of the depression", "The toe is not moved, so the joint looks wider by the amount the bone is shortened"],
+    },
+  },
+  {
+    id: "rheumatoid-forefoot",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "リウマチの前足部変形 (左)",
+    name_en: "Rheumatoid forefoot deformity (left)",
+    summary: "関節リウマチの炎症で趾の付け根 (MTP 関節) がゆるみ、母趾は外反し、第2〜5趾は中足骨頭の背側へ外れて鉤爪のように曲がる。左足を上から見た図。",
+    points: [
+      "関節リウマチでは、90% ほどの人が経過のどこかで足の痛みを訴える。はじめの 3 年のうちに約 65% で MTP 関節がおかされる",
+      "趾が背側へ外れると、中足骨頭が足の裏へ押し出される。骨頭の下にたこができ、歩くと痛む",
+      "曲がった趾の背中は靴に当たり、傷やたこになる",
+      "まず薬で炎症を抑え、足底板と、つま先の広く深い靴で圧を分ける",
+      "それでも痛みや傷が続けば手術を考える。関節が保たれていれば骨切りで関節を残し、壊れていれば関節の固定や骨頭の切除を選ぶ",
+    ],
+    groups: ["foot"],
+    focus: RA_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: m("HVA-L", "IMA-L"),
+    before: RA_FOOT,
+    after: raForefoot,
+    beforeLabel: "変形なし",
+    afterLabel: "前足部の変形",
+    assumptions: ["母趾の傾き (24°) と第1中足骨の開き (8°)、第2〜5趾が外れる量 (上へ 12.5 mm・うしろへ 13 mm) と曲がる角度", "骨のびらん、腱・皮膚・たこは描いていない"],
+    en: {
+      name: "Rheumatoid forefoot deformity (left)",
+      summary: "Inflammation in rheumatoid arthritis loosens the joints at the base of the toes (MTP joints). The big toe drifts into valgus, and the second to fifth toes dislocate onto the top of the metatarsal heads and curl like claws. The left foot is seen from above.",
+      points: [
+        "Nearly 90% of people with rheumatoid arthritis have foot pain at some time. The MTP joints are involved in about 65% within the first three years",
+        "As the toes dislocate upwards, the metatarsal heads are pushed into the sole. Calluses form under them and walking hurts",
+        "The tops of the bent toes rub against the shoe and develop sores and corns",
+        "Treatment starts with medication to control the inflammation, insoles, and shoes with a wide, deep toe box to spread the pressure",
+        "Surgery is considered if pain or sores persist. Osteotomy keeps joints that are still sound; destroyed joints are fused or the metatarsal heads are resected",
+      ],
+      beforeLabel: "No deformity",
+      afterLabel: "Forefoot deformity",
+      assumptions: ["The lean of the big toe (24°) and drift of the first metatarsal (8°), and how far the second to fifth toes dislocate (12.5 mm up and 13 mm back) and bend", "Bone erosions, tendons, skin and calluses are not drawn"],
+    },
+  },
+  {
+    id: "rheumatoid-forefoot-reconstruction",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "ankle",
+    name_ja: "リウマチ前足部の再建 (母趾 MTP 関節固定と中足骨頭切除、左)",
+    name_en: "Rheumatoid forefoot reconstruction (first MTP fusion and metatarsal head resection, left)",
+    summary: "第2〜5中足骨の骨頭を切り取って、外れた趾をまっすぐに戻し、母趾は付け根の関節を固定して前足部の支えにする。第2〜5趾は鋼線で仮に留める。左足を上から見た図。",
+    points: [
+      "MTP 関節が壊れたり外れたままになったりした、重い変形に行う。関節が保たれていれば、中足骨を短くする骨切りなどで関節を残す方法もある",
+      "骨頭は、切り口がなだらかな弧に並ぶように切る。1 本だけ長く残ると、そこに体重が集まって痛む",
+      "27 足の報告では、鋼線は 8 週で抜き、母趾がつく 10〜12 週まで術後用のサンダルを履いた",
+      "同じ報告では、平均 68 か月で 78% の足に症状がなかった。母趾の固定はプレートでも鋼線でも成績に差がなかった",
+      "母趾を固定すると、その先の指節間関節に負担がかかり、関節症が進むことがある",
+    ],
+    groups: ["foot"],
+    focus: RA_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: raForefoot,
+    after: {
+      ...RA_FOOT,
+      showResected: false,
+      ghost: [1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}_L`, `toe${i}_L`]),
+      fractures: [...halluxRigidus("L", MTP1_FUSED), ...rheumatoidLesserToes("L", "resected")],
+      implants: [{ kind: "mtp1LagScrew", side: "L" }, { kind: "mtp1Plate", side: "L" }, { kind: "lesserRayWires", side: "L" }],
+    },
+    steps: (before, after) => [
+      { ...before, showResected: false, fractures: [...halluxValgus("L", { adduction: 8, valgus: 24 }), ...rheumatoidLesserToes("L", "resected")] },
+      { ...after, ghost: ["metatarsal1_L", "toe1_L"], implants: after.implants!.slice(0, 2) },
+    ],
+    stepLabels: ["第2〜5中足骨の骨頭を切り取り、趾をまっすぐに戻す", "母趾の付け根をまっすぐに合わせ、スクリューとプレートで固定する", "趾の先から中足骨まで鋼線を通して留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨頭を切る位置 (先から 11〜15 mm) と、趾を寄せる量 (7〜8 mm)", "鋼線の太さ (1.6 mm) とたわみ、プレートとスクリューの形・位置", "母趾を固定すると、開いた第1中足骨も戻るものとして描いた"],
+    en: {
+      name: "Rheumatoid forefoot reconstruction (first MTP fusion and metatarsal head resection, left)",
+      summary: "The heads of the second to fifth metatarsals are removed so that the dislocated toes can be straightened, and the joint at the base of the big toe is fused to support the forefoot. Wires hold the lesser toes for a time. The left foot is seen from above.",
+      points: [
+        "For severe deformity with destroyed or permanently dislocated MTP joints. If the joints are sound, osteotomies that shorten the metatarsals can keep them",
+        "The heads are cut so that the ends form a smooth curve. A metatarsal left too long takes the load and hurts",
+        "In a report of 27 feet, the wires were removed at 8 weeks and a postoperative sandal was worn for 10–12 weeks until the big toe had fused",
+        "In the same report 78% of feet had no symptoms after a mean of 68 months, with no difference between plate and wire fixation of the big toe",
+        "Fusion of the big toe loads the interphalangeal joint beyond it, where arthritis may progress",
+      ],
+      steps: ["Resect the heads of the second to fifth metatarsals and straighten the toes", "Align the big toe and fix it with a screw and plate", "Pass wires from the tips of the toes into the metatarsals"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of resection (11–15 mm from the end) and how far the toes are brought back (7–8 mm)", "The diameter (1.6 mm) and bend of the wires, and the shape and position of the plate and screws", "The first metatarsal is drawn as returning to its place once the big toe is fused"],
     },
   },
   {
