@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tibial-eminence-fracture` and `tibial-eminence-suture-fixation`, with `tibialEminenceFracture`, `eminenceTunnel` and `eminenceSuture`.
 - `tarsal-tunnel-syndrome` and `tarsal-tunnel-release`, with `tarsalTunnel`.
 - `hallux-sesamoid-fracture` and `medial-sesamoidectomy`, with `halluxSesamoids`.
 - `baker-cyst` and `baker-cyst-arthroscopic-excision`, with `bakerCyst` and `posteromedialMuscles`.

@@ -618,6 +618,9 @@
 | 種子骨の骨折と二分種子骨の見分け方、骨折の起こり方 | 骨折の縁は不規則で皮質がない。二分種子骨は皮質に覆われる | 検索の抜粋でだけ確認 (全文は読めず)。骨折の起こり方は未照合 | [PMC5344861](https://pmc.ncbi.nlm.nih.gov/articles/PMC5344861) |
 | 足根管症候群の原因と検査 | 原因が見つかるのは 60〜80%、ガングリオンの多くは距踵関節から (神経の中にできるものについての記載)。神経伝導検査の偽陰性は約 50% | 一致 (全文) | [PMC13803715](https://pmc.ncbi.nlm.nih.gov/articles/PMC13803715) |
 | 足根管の開放の成績 | 44〜95%。原因となるかたまりがある例は良い。感覚は力より戻りやすい。枝までたどって開放する | 一致 (全文) | [PMC13803715](https://pmc.ncbi.nlm.nih.gov/articles/PMC13803715) |
+| 小児の脛骨顆間隆起骨折 | 8〜14 歳、10 万人あたり年 3 人。半月板などのはさまりは最大 40% | 一致 (全文) | [PMC13361917](https://pmc.ncbi.nlm.nih.gov/articles/PMC13361917) |
+| Meyers–McKeever 分類と治療 | I 型は伸展位の固定、III 型・戻らない II 型は手術 | 一致 (全文) | [PMC10453829](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829)、[PMC11002092](https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092) |
+| 顆間隆起骨折の糸とスクリュー | 糸は膝の点数がよいが関節線維症が多く、スクリューは抜去が多い。差がないとする 68 人の報告もある | 一致 (全文。報告どうしで食い違う) | [PMC10453829](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829)、[PMC11002092](https://pmc.ncbi.nlm.nih.gov/articles/PMC11002092) |
 
 ## 作者が確認した推定値
 
