@@ -448,6 +448,11 @@
 | 人工肘関節のあとの重さの制限 | 5 kg まで。5〜10 ポンドとする総説もある | 一致 (全文) | [PMC12455034](https://pmc.ncbi.nlm.nih.gov/articles/PMC12455034)、[PMC13092021](https://pmc.ncbi.nlm.nih.gov/articles/PMC13092021) |
 | 人工肘関節の生存率 | 5 年 91% (オランダ登録)、10 年 83% (フィンランドの関節リウマチ) | 一致 (全文) | [PMC9999123](https://pmc.ncbi.nlm.nih.gov/articles/PMC9999123)、[PMC2823192](https://pmc.ncbi.nlm.nih.gov/articles/PMC2823192) |
 | 人工肘関節の入れ替えの理由 | ゆるみ 34%、感染 23%、不安定性 23% | 一致 (全文) | [PMC9999123](https://pmc.ncbi.nlm.nih.gov/articles/PMC9999123) |
+| ハンマー趾の頻度と好発 | 3 人に 1 人とする引用がある。第2趾、女性に多い | 一致 (全文。頻度は引用の孫引き、趾と性別は鉤爪趾の総説と 25 例の試験) | [PMC8702909](https://pmc.ncbi.nlm.nih.gov/articles/PMC8702909)、[PMC11461019](https://pmc.ncbi.nlm.nih.gov/articles/PMC11461019)、[PMC8564933](https://pmc.ncbi.nlm.nih.gov/articles/PMC8564933) |
+| ハンマー趾の形 | MTP 関節の過伸展と PIP 関節の屈曲。鉤爪趾との違いは DIP 関節 | 一致 (全文) | [PMC8564933](https://pmc.ncbi.nlm.nih.gov/articles/PMC8564933)、[PMC11461019](https://pmc.ncbi.nlm.nih.gov/articles/PMC11461019) |
+| PIP 関節固定の鋼線を抜く時期 | 5〜6 週。3 週では 6 週より変形して付くことが多い | 一致 (全文) | [PMC8702909](https://pmc.ncbi.nlm.nih.gov/articles/PMC8702909)、[PMC11461019](https://pmc.ncbi.nlm.nih.gov/articles/PMC11461019) |
+| PIP 関節固定の鋼線での癒合率 | 7〜93%、8 研究 604 趾の平均 61% | 一致 (全文) | [PMC8564933](https://pmc.ncbi.nlm.nih.gov/articles/PMC8564933) |
+| 髄内の固定具と鋼線の比較 | 満足度・癒合・合併症・再手術はほぼ同じ | 一致 (全文) | [PMC4633419](https://pmc.ncbi.nlm.nih.gov/articles/PMC4633419) |
 
 ## 作者が確認した推定値
 
