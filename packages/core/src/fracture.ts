@@ -993,6 +993,16 @@ export function forearmShaftFracture(side: Side, m: { shortening?: number; dorsa
 
 // ------------------------------------------------------------ 踵骨
 
+/**
+ * 踵骨の疲労骨折。踵の後ろの面にほぼ平行で、骨梁を横切る帯。上の皮質から下へ、骨の途中まで伸びる。
+ * 位置 (後ろの面の約 14 mm 前)・傾き・幅 (2.4 mm)・深さは推定
+ */
+export function calcanealStressFracture(side: Side): FractureSpec {
+  const n: Local = [0, -0.12, 0.993];
+  const mid = 0.993 * -21 + 0.12 * 22;
+  return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [{ n, k: mid - 1.2 }, { n: [0, 0.12, -0.993], k: -mid - 1.2 }, { n: [0, 1, 0], k: -37 }], material: "stress" }] };
+}
+
 /** 後距踵関節面の外側の骨片。底は関節面に平行 */
 const HEEL_FACET: CutPlane[] = [{ n: [1, 0, 0], k: -9 }, { n: [0, 0.83, 0.558], k: -7.5 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -17 }];
 /** 載距突起を含む内側の骨片 (距骨に付いて動かない) */

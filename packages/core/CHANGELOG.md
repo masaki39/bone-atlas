@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `calcaneal-stress-fracture`: a band across the trabeculae at the back of the heel bone (`calcanealStressFracture()`, fragment material `stress`).
 - `rheumatoid-hand` and `mcp-silicone-arthroplasty`: ulnar drift and palmar subluxation of the index to little fingers at the MCP joints (`rheumatoidFingers()`), and one-piece silicone implants (`siliconeMcp`).
 - `madelung-deformity` and `madelung-dome-osteotomy`: a distal radius whose ulnar and palmar side stopped growing (`tether`), the Vickers ligament (`vickers`), and a dome osteotomy held with two wires (`madelungPin`).
 - `frozen-shoulder` and `shoulder-capsular-release`: a thick, shrunken shoulder capsule without its axillary fold, and a 360° release along the glenoid rim (`shoulderCapsule`).

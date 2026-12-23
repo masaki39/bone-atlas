@@ -514,6 +514,8 @@
 | 関節リウマチの手指でいちばん多い変形 | 尺側偏位 | 一致 (全文) | [PMC10324912](https://pmc.ncbi.nlm.nih.gov/articles/PMC10324912) |
 | MP 関節の人工関節の前後の尺側偏位 | 平均 37° → 1 年後 14°、7 年後も 18°。握力とつまむ力は改善しない | 一致 (全文の表) | [PMC5376377](https://pmc.ncbi.nlm.nih.gov/articles/PMC5376377) |
 | シリコン人工関節の破損と入れ替え | 平均 14 年で最大 63% が破損、入れ替え 7% | 一致 (全文。引用) | [PMC4804714](https://pmc.ncbi.nlm.nih.gov/articles/PMC4804714) |
+| 踵骨の疲労骨折の場所と写り方 | 後上方が最多。骨梁に直角の硬化。前方突起・内側結節にもできる | 一致 (全文) | [PMC5359760](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359760) |
+| 踵骨の疲労骨折のはじめの X 線 | 写らないことが多い | 一致 (全文)。検索結果の要約では 87% で写るとする総説もあり、割合は書いていない | [PMC12121967](https://pmc.ncbi.nlm.nih.gov/articles/PMC12121967)、[PMC10904895](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904895) |
 
 ## 作者が確認した推定値
 

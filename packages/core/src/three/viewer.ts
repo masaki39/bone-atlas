@@ -203,7 +203,7 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
-  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft(), necrotic: MATERIALS.necrotic(), cartilage: MATERIALS.meniscus() };
+  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft(), necrotic: MATERIALS.necrotic(), cartilage: MATERIALS.meniscus(), stress: MATERIALS.stress() };
   /** 分離部に詰めた移植骨 */
   private graftMaterial = MATERIALS.graft();
   private showResected = true;

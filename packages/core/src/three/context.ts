@@ -61,6 +61,8 @@ export const MATERIALS = {
   graft: () => new THREE.MeshStandardMaterial({ color: 0xd9824a, roughness: 0.9, transparent: true }),
   /** 血の通わない骨 */
   necrotic: () => new THREE.MeshStandardMaterial({ color: 0x8a6f9c, roughness: 0.85 }),
+  /** 疲労骨折の線 */
+  stress: () => new THREE.MeshStandardMaterial({ color: 0xc8321f, roughness: 0.8 }),
   hematoma: () => new THREE.MeshStandardMaterial({ color: 0xd02a38, roughness: 0.45, emissive: 0x500810, emissiveIntensity: 0.6 }),
   ossification: () => new THREE.MeshStandardMaterial({ color: 0xf4e7c4, roughness: 0.7, emissive: 0x2a1a00, emissiveIntensity: 0.25 }),
   flavum: () => new THREE.MeshStandardMaterial({ color: 0xe8c547, roughness: 0.6 }),
