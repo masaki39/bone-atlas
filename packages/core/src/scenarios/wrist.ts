@@ -1,4 +1,4 @@
-import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -11,6 +11,9 @@ const OVERLAYS: SceneSpec["overlays"] = ["wristL"];
 const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, radial: 8, shift: 3, shortening: 2 }), soft: none, overlays: OVERLAYS };
 /** 変形治癒した橈骨遠位端 (closed: 1) と、くさびを開いて矯正した形 (0) */
 const malunited = (closed: number): SceneSpec => ({ fractures: distalRadiusMalunion("L", closed), showResected: false, soft: none, overlays: OVERLAYS });
+
+/** マーデルング変形。tight: Vickers 靱帯が残る。corrected: ドーム状に切って戻した角度 */
+const madelungScene = (corrected: number | null, tight = false): SceneSpec => ({ fractures: madelung("L", corrected), soft: none, overlays: OVERLAYS, ...(tight && { jointLigaments: [{ kind: "vickers", side: "L" }] }) });
 
 /** 小児の橈骨遠位骨端線損傷 (左)。青い板は成長軟骨 */
 const PLATE = { kind: "growthPlate", side: "L" } as const;
@@ -355,6 +358,87 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "madelung-deformity",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "マーデルング変形 (左)",
+    name_en: "Madelung deformity (left)",
+    summary: "橈骨の手首側で、成長軟骨の尺側・掌側だけの伸びが止まり、関節面が尺側と掌側へ大きく傾く。手根骨は橈骨と尺骨のあいだへ落ち込み、尺骨の先が手の甲の側へ出っ張る。",
+    points: [
+      "女の子に多く、10 歳前後から思春期に目立ってくる。両側のことが多い",
+      "生まれつきの体質 (SHOX 遺伝子の変化。低身長を伴うレリ・ワイル症候群やターナー症候群) が関わることがある。体操などで手首に負担がかかり続けて似た形になることもある",
+      "橈骨から月状骨へ張る異常に太い靱帯 (Vickers 靱帯) が、伸びを妨げると考えられている。手術した手首の 83% で見つかった",
+      "X 線の目安は、尺側への傾き 33° 以上、月状骨の落ち込み 4 mm 以上、月状骨の関節面の傾き 40° 以上、手根骨の掌側へのずれ 20 mm 以上",
+      "痛みがなければ経過を見る。痛みや動きの制限があるときに手術を考える",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: m("RI-L", "VT-L"),
+    before: { soft: none, overlays: OVERLAYS },
+    after: madelungScene(null, true),
+    beforeLabel: "正常",
+    afterLabel: "マーデルング変形",
+    assumptions: ["橈骨の尺側・掌側が短くなる量と範囲、手根骨が関節面について動く量、尺骨が背側へ出る量", "Vickers 靱帯の位置・幅・厚み", "橈骨の骨幹の弯曲と、手根骨の並びがくさび形になる変化は描いていない。成人の骨で示している"],
+    en: {
+      name: "Madelung deformity (left)",
+      summary: "At the wrist end of the radius only the ulnar and palmar part of the growth plate stops growing, so the joint surface tilts steeply towards the ulna and the palm. The carpal bones sink between the radius and ulna, and the end of the ulna stands out on the back of the wrist.",
+      points: [
+        "Mostly seen in girls. It becomes apparent from about 10 years of age into adolescence, often on both sides",
+        "An inherited cause may be present (changes in the SHOX gene, as in Léri-Weill dyschondrosteosis with short stature, or Turner syndrome). Repeated load on the wrist, as in gymnastics, can produce a similar shape",
+        "An abnormally thick ligament from the radius to the lunate (Vickers ligament) is thought to tether growth. It was found in 83% of operated wrists",
+        "Radiographic criteria are ulnar tilt of at least 33°, lunate subsidence of at least 4 mm, a lunate fossa angle of at least 40° and palmar carpal displacement of at least 20 mm",
+        "Without pain it is observed. Surgery is considered for pain or loss of motion",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Madelung deformity",
+      assumptions: ["How much and over what length the ulnar and palmar side of the radius is shortened, how far the carpal bones follow the joint surface, and how far the ulna stands out dorsally", "The position, width and thickness of the Vickers ligament", "Bowing of the radial shaft and the wedge-shaped arrangement of the carpal bones are not drawn. Adult bones are used"],
+    },
+  },
+  {
+    id: "madelung-dome-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "橈骨のドーム状骨切りと Vickers 靱帯の切離 (左、マーデルング変形)",
+    name_en: "Radial dome osteotomy with Vickers ligament release (left, Madelung deformity)",
+    summary: "掌側から Vickers 靱帯を切り離し、橈骨の手首側を丸い屋根の形 (ドーム状) に切る。先の骨片を円に沿って回し、関節面の傾きを戻して鋼線で留める。",
+    points: [
+      "痛みや動きの制限がある、成長が終わりに近い人に行うことが多い",
+      "丸く切るので、骨片を回しても切り口が離れず、骨を足さずに向きを変えられる",
+      "成長の残る子どもでは、靱帯を切り、閉じた成長軟骨を取り除いて伸びを待つ方法もある",
+      "2 本の鋼線で留めた少数例の報告では、尺側への傾きの改善は平均 8.8°、月状骨の落ち込みの改善は 3 mm と控えめだったが、痛みと動きはよくなった",
+      "傾きは完全には戻らない。靱帯を切って月状骨への引っ張りをなくすことも、骨の矯正と同じくらい大切かもしれないとされる",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: m("RI-L", "VT-L"),
+    before: madelungScene(null, true),
+    after: { ...madelungScene(12), ghost: ["radius_L"], implants: [{ kind: "madelungPin", side: "L", index: 1 }, { kind: "madelungPin", side: "L", index: 2 }] },
+    steps: () => [madelungScene(0), madelungScene(12)],
+    stepLabels: ["靱帯を切り離し、橈骨をドーム状に切る", "先の骨片を円に沿って回し、傾きを戻す", "2 本の鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの円の位置と半径 (17 mm)、回す角度 (12°)。前から見た面の中だけで回しているので、掌側への傾きは変わらない", "鋼線の太さ (2.2 mm) と通り道。このモデルの骨に収まる所を探した"],
+    en: {
+      name: "Radial dome osteotomy with Vickers ligament release (left, Madelung deformity)",
+      summary: "From the palmar side the Vickers ligament is released and the wrist end of the radius is cut in the shape of a dome. The distal fragment is turned along the curve to restore the tilt of the joint surface and held with wires.",
+      points: [
+        "Used mostly when pain or loss of motion is present and growth is nearly finished",
+        "Because the cut is round, its surfaces stay in contact as the fragment turns, and the direction can be changed without a bone graft",
+        "In younger children the ligament can be released and the closed part of the growth plate removed so that growth can resume",
+        "In a small series fixed with two wires, correction was modest (a mean of 8.8° of ulnar tilt and 3 mm of lunate subsidence), yet pain and motion improved",
+        "The tilt does not return to normal. Releasing the pull of the ligament on the lunate may matter as much as correcting the bone",
+      ],
+      steps: ["The ligament is released and the radius is cut as a dome", "The distal fragment is turned along the curve to restore the tilt", "Two wires hold it"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and radius (17 mm) of the dome and the angle of rotation (12°). The turn is made only in the plane seen from the front, so the palmar tilt does not change", "The thickness (2.2 mm) and path of the wires, chosen to fit inside the bone of this model"],
     },
   },
   {

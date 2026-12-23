@@ -128,9 +128,15 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten } = spec;
+  const { bend: b, turn, bump, flatten, tether } = spec;
+  if (tether?.amount) {
+    const [l, u, a] = toLocal(f, p);
+    const t = Math.max(0, Math.min(1, (tether.from - u) / (tether.from - tether.to)));
+    const rise = tether.slope[0] * Math.max(0, tether.edge[0] - l) + tether.slope[1] * Math.max(0, a - tether.edge[1]);
+    p = fromLocal(f, [l, u + tether.amount * t * t * (3 - 2 * t) * rise, a]);
+  }
   if (flatten?.amount) {
     const { center, base, loss, lateral, widen, amount } = flatten;
     const [l, u, a] = sub(toLocal(f, p), center);
@@ -228,6 +234,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
     const bump = b?.bump ?? a?.bump;
     const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
+    const tether = b?.tether ?? a?.tether;
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
@@ -240,6 +247,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
+      ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
       ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
       fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
         const [p, q] = [partOf(a, base), partOf(b, base)];
@@ -934,6 +942,35 @@ export function distalRadiusPhysealFracture(side: Side, m: { dorsal?: number; sh
   const distal: FragmentSpec = { planes: [], pivot: [0, top, -5], rotate: [m.dorsal ?? 0, 0, 0], shift: [0, m.shortening ?? 0, -(m.shift ?? 0)] };
   const shaft: CutPlane[] = [{ n: [0, 1, 0], k: top }, { n: [0, 0.404, 0.915], k: 0.404 * top + 0.915 * 2 }];
   return [{ bone: `radius_${side}`, fragments: [{ planes: shaft }, distal] }, ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] }))];
+}
+
+// ------------------------------------------------------------ マーデルング変形
+
+/** 橈骨の尺側・掌側が短く育つ割合と、保たれる側の縁 (前腕の局所座標。推定)。pipeline/madelung.py と同じ */
+export const MADELUNG = { from: 2, to: -36, edge: [13, -7] as [number, number], slope: [0.42, 0.34] as [number, number] };
+/** ドーム状の骨切りの円の中心 (外側, 近位) と半径 (mm)。pipeline/madelung.py と同じ (推定) */
+export const DOME = { center: [2, -26] as [number, number], radius: 17 };
+
+/**
+ * マーデルング変形。橈骨遠位の尺側・掌側が短く、関節面が尺側と掌側を向く。手根骨は関節面について動き、尺骨は背側へ出る。
+ * corrected: ドーム状に切った遠位の骨片を回して戻した角度 (度。null は切っていない)
+ */
+export function madelung(side: Side, corrected: number | null = null): FractureSpec[] {
+  const [ul, vo] = MADELUNG.slope;
+  const carpus: FragmentSpec = { planes: [], pivot: [MADELUNG.edge[0], -44, MADELUNG.edge[1]], rotate: [-Math.atan(vo) * 0.8 * (180 / Math.PI), 0, -Math.atan(ul) * 0.8 * (180 / Math.PI)] };
+  const [c, r] = [DOME.center, DOME.radius];
+  // 遠位の骨片の近位側を、円柱に外接する多角形で囲む
+  const dome: CutPlane[] = Array.from({ length: 9 }, (_, i) => {
+    const t = ((i - 4) * 14 * Math.PI) / 180;
+    return { n: [-Math.sin(t), -Math.cos(t), 0], k: -(c[0] * Math.sin(t) + c[1] * Math.cos(t)) - r };
+  });
+  const turn = { pivot: [c[0], c[1], 0] as Local, rotate: [0, 0, corrected ?? 0] as Local };
+  const hand: FragmentSpec = corrected === null ? carpus : { planes: [], ...composeTurns([carpus, turn]) };
+  return [
+    { bone: `radius_${side}`, osteotomy: true, tether: { ...MADELUNG, amount: 1 }, fragments: corrected === null ? [] : [{ planes: dome, ...turn }, { planes: [] }] },
+    { bone: `ulna_${side}`, fragments: [{ planes: [], pivot: [-20, 195, 0], rotate: [2.2, 0, 0] }] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [hand] })),
+  ];
 }
 
 // ------------------------------------------------------------ 前腕の骨幹部
