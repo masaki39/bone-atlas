@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed a freeze of about a minute when a bone is cut by many planes (`talar-osteochondral-*`, `capitellar-*`; a few seconds in `perthes-*`): each plane is now applied once.
 - `periprosthetic-hip-fracture` and `periprosthetic-stem-revision`: a Vancouver B2 fracture around a loose stem, and revision to a long tapered stem with wires (`periprostheticHipFracture`, `hipStem` with `long` / `loose`).
 - `capitellar-ocd` and `capitellar-osteochondral-transplantation`: a fragment of the capitellum that separates into a loose body, and an osteochondral plug (`capitellarOcd`).
 - `dupuytren-contracture` and `limited-fasciectomy`: a palmar cord that bends the MP and PIP joints of the ring finger, and its removal (`palmarCord`, `ringFingerFlexion`).

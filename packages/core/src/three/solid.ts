@@ -227,11 +227,17 @@ export function cutSolid(
     whole.nor.push(normals[v], normals[v + 1], normals[v + 2]);
     if (i % 3 === 0) whole.cap.push(false);
   }
-  const planes: Plane[] = [];
-  const toPlane = ({ n, k }: CutPlane): Plane => {
+  // 骨片の多い骨折では、木の同じ枝 (同じ平面) を何度も通る。計算も、あとで切り口を分けるのも、平面ごとに 1 回だけにする
+  const planes = new Map<CutPlane, Plane>();
+  const toPlane = (cut: CutPlane): Plane => {
+    const known = planes.get(cut);
+    if (known) return known;
+    const { n, k } = cut;
     const len = Math.hypot(...n);
     const w = dirFromLocal(f, [n[0] / len, n[1] / len, n[2] / len]);
-    return { n: w, d: k / len + w[0] * f.origin[0] + w[1] * f.origin[1] + w[2] * f.origin[2] };
+    const plane = { n: w, d: k / len + w[0] * f.origin[0] + w[1] * f.origin[1] + w[2] * f.origin[2] };
+    planes.set(cut, plane);
+    return plane;
   };
   const leaves: [PieceLabel, Soup][] = [];
   const walk = (s: Soup, t: CutTree) => {
@@ -241,7 +247,6 @@ export function cutSolid(
       return;
     }
     const plane = toPlane(t.plane);
-    planes.push(plane);
     const segs: number[] = [];
     const [below, above] = split(s, plane, segs);
     const cap = fillSection(segs, plane.n);
@@ -284,7 +289,7 @@ export function cutSolid(
       caps.cap.push(true);
     }
     // 同じ部分どうしの間にできた仕切りは取り除く (向こう側のラベルが同じ切り口)
-    for (const p of planes) {
+    for (const p of [...planes.values()]) {
       const [a, b] = split(caps, p);
       caps = { pos: a.pos.concat(b.pos), nor: a.nor.concat(b.nor), cap: a.cap.concat(b.cap) };
     }
