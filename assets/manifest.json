@@ -21733,6 +21733,60 @@
       "method": "auto"
     },
     {
+      "id": "slap_anchor1_R",
+      "bone": "scapula_R",
+      "name_en": "SLAP repair, anchor 1 entry",
+      "name_ja": "上方の関節唇の修復: アンカー 1 の入口",
+      "position": [
+        -144.9,
+        506.66,
+        -20.78
+      ],
+      "method": "auto",
+      "meta": {
+        "deg": -42.0
+      }
+    },
+    {
+      "id": "slap_anchor1_tip_R",
+      "bone": "scapula_R",
+      "name_en": "SLAP repair, anchor 1 tip",
+      "name_ja": "上方の関節唇の修復: アンカー 1 の先",
+      "position": [
+        -136.37,
+        499.72,
+        -20.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "slap_anchor2_R",
+      "bone": "scapula_R",
+      "name_en": "SLAP repair, anchor 2 entry",
+      "name_ja": "上方の関節唇の修復: アンカー 2 の入口",
+      "position": [
+        -142.45,
+        511.51,
+        -16.7
+      ],
+      "method": "auto",
+      "meta": {
+        "deg": -14.0
+      }
+    },
+    {
+      "id": "slap_anchor2_tip_R",
+      "bone": "scapula_R",
+      "name_en": "SLAP repair, anchor 2 tip",
+      "name_ja": "上方の関節唇の修復: アンカー 2 の先",
+      "position": [
+        -135.53,
+        503.2,
+        -18.66
+      ],
+      "method": "auto"
+    },
+    {
       "id": "supraspinatus1_R",
       "bone": "scapula_R",
       "name_en": "Supraspinatus, point 1",
@@ -43434,6 +43488,60 @@
         136.48,
         489.73,
         -13.16
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "slap_anchor1_L",
+      "bone": "scapula_L",
+      "name_en": "SLAP repair, anchor 1 entry",
+      "name_ja": "上方の関節唇の修復: アンカー 1 の入口",
+      "position": [
+        144.71,
+        506.47,
+        -20.71
+      ],
+      "method": "auto",
+      "meta": {
+        "deg": -42.0
+      }
+    },
+    {
+      "id": "slap_anchor1_tip_L",
+      "bone": "scapula_L",
+      "name_en": "SLAP repair, anchor 1 tip",
+      "name_ja": "上方の関節唇の修復: アンカー 1 の先",
+      "position": [
+        136.19,
+        499.52,
+        -20.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "slap_anchor2_L",
+      "bone": "scapula_L",
+      "name_en": "SLAP repair, anchor 2 entry",
+      "name_ja": "上方の関節唇の修復: アンカー 2 の入口",
+      "position": [
+        142.29,
+        511.46,
+        -16.8
+      ],
+      "method": "auto",
+      "meta": {
+        "deg": -14.0
+      }
+    },
+    {
+      "id": "slap_anchor2_tip_L",
+      "bone": "scapula_L",
+      "name_en": "SLAP repair, anchor 2 tip",
+      "name_ja": "上方の関節唇の修復: アンカー 2 の先",
+      "position": [
+        135.37,
+        503.13,
+        -18.74
       ],
       "method": "auto"
     },

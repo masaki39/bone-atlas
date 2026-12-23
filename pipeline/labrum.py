@@ -11,6 +11,7 @@ import trimesh
 
 COUNT = 36
 ANCHORS = (95.0, 127.0, 158.0)  # 度
+SLAP = (-42.0, -14.0)  # 上方の修復のアンカー。二頭筋腱の付け根 (0°) よりうしろに 2 本 (PMC5754846)。角度と向きは推定
 INSET = 2.5
 LENGTH = 11.0
 
@@ -58,11 +59,12 @@ def add_labrum(lm, scapula: trimesh.Trimesh, side: str) -> None:
     height = sum(np.roll(height, d) * w for d, w in ((-1, 0.25), (0, 0.5), (1, 0.25)))
     for i, (w, r, h) in enumerate(zip(dirs, rim, height), 1):
         lm.add(f"labrum{i}_{side}", f"scapula_{side}", f"Glenoid labrum, rim point {i}", f"関節唇が付く関節窩の縁 {i}", g + w * r + n * h)
-    for i, deg in enumerate(ANCHORS, 1):
-        t = np.radians(deg)
+    repairs = [("labrum", "Bankart repair", "バンカート修復", i, d) for i, d in enumerate(ANCHORS, 1)] + [("slap", "SLAP repair", "上方の関節唇の修復", i, d) for i, d in enumerate(SLAP, 1)]
+    for key, en, ja, i, deg in repairs:
+        t = np.radians(deg % 360)
         w, h = profile(t)
-        r = float(np.interp(t, th, rim)) - INSET
+        r = float(np.interp(t, th, rim, period=2 * np.pi)) - INSET
         p = g + w * r + n * float(np.interp(r, radii, h))
         d = -n * np.cos(np.radians(35)) - w * np.sin(np.radians(35))
-        lm.add(f"labrum_anchor{i}_{side}", f"scapula_{side}", f"Bankart repair, anchor {i} entry", f"バンカート修復: アンカー {i} の入口", p, deg=deg)
-        lm.add(f"labrum_anchor{i}_tip_{side}", f"scapula_{side}", f"Bankart repair, anchor {i} tip", f"バンカート修復: アンカー {i} の先", p + d * LENGTH)
+        lm.add(f"{key}_anchor{i}_{side}", f"scapula_{side}", f"{en}, anchor {i} entry", f"{ja}: アンカー {i} の入口", p, deg=deg)
+        lm.add(f"{key}_anchor{i}_tip_{side}", f"scapula_{side}", f"{en}, anchor {i} tip", f"{ja}: アンカー {i} の先", p + d * LENGTH)

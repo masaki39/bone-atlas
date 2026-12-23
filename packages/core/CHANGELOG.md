@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `slap-lesion` and `slap-repair`: the upper labrum lifted off with the root of the biceps (`labrum` with `superior`), and two anchors with sutures behind it (`slapAnchors`, `slapSutures`).
 - `perthes-disease` and `perthes-varus-osteotomy`: necrosis, fragmentation and flattening of the femoral head (`perthesFemur`, with the new `flatten` of `FractureSpec`), and a femoral varus osteotomy held with a plate (`varusOsteotomyPlate`).
 - `unicompartmental-knee-arthroplasty`: medial knee osteoarthritis and a partial replacement that keeps the anterior cruciate ligament (`partialKnee`), with a tibial tray and bearing shaped from the cut surface of the bone (`medialTibialTray`).
 - `adult-flatfoot` and `calcaneal-osteotomy-fdl-transfer`: a collapsed arch with heel valgus and forefoot abduction (`adultFlatfoot`), the posterior tibial and flexor digitorum longus tendons, which follow the bones (`tibialisPosterior`, `flexorDigitorum`, with `moved` for the transfer to the navicular), and a medial slide of the heel with its screw (`heelSlideScrew`).

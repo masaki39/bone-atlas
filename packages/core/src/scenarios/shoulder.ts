@@ -36,6 +36,9 @@ const OTHER_SHOULDER = ["humerus_R", "scapula_R", "clavicle_R"];
 /** 関節窩を正面に見る (側面像で、体を回して関節窩を手前に向ける) */
 const EN_FACE_FOCUS = ["glenoid_superior_L", "glenoid_inferior_L", "acromion_inferior_L", "latarjet_screw1_L"];
 const LABRUM_FOCUS = ["labrum1_L", "labrum9_L", "labrum19_L", "labrum28_L", "latarjet_screw2_L"];
+/** 上方の関節唇: 上の縁と二頭筋腱の付け根を大きく写す */
+const SLAP_FOCUS = ["labrum1_L", "labrum7_L", "labrum19_L", "labrum30_L", "biceps_long3_L"];
+const slapTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true, torn: true }] };
 const labrumTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", torn: true }] };
 const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
@@ -958,6 +961,89 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The number (one), size, level and direction of the anchor and the pattern of the suture", "In practice the tendon is often cut before the anchor is placed", "The tendon is drawn as normal before surgery. The shape and thickness of the two bellies are estimated", "The pectoralis major and rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "slap-lesion",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "上方の関節唇損傷 (SLAP 損傷、左)",
+    name_en: "Superior labral tear (SLAP lesion, left)",
+    summary: "関節窩の上の縁で、関節唇が上腕二頭筋の長頭腱の付け根ごと骨から剥がれる (Snyder 分類の II 型)。関節窩を外側から見た図で、上腕骨は外してある (左が体の前)。",
+    points: [
+      "長頭腱は関節窩のすぐ上の骨と、上方の関節唇から起こる。腱が引かれると関節唇も引かれる",
+      "手をついて転ぶ、腕を急に引かれるといったけがのほか、投球などで腕を上げる動きを繰り返しても起こる。腕を開いて外へひねると腱がねじれ、うしろ寄りの関節唇をはがす (peel-back)",
+      "Snyder 分類は 4 つ。I 型はささくれ、II 型は腱の付け根ごとの剥離、III 型はバケツ柄状の断裂、IV 型は裂け目が腱に及ぶもの。II 型が最も多く、41〜55%",
+      "これだけで診断できる診察法はない。関節に造影剤を入れる MRI が役立つが、年齢による変化や、もともとある隙間 (sublabral recess) と見分けにくい",
+      "はじめは手術をしない治療を行う。肩甲骨まわりの運動などで約 3 分の 2 は症状が軽くなるとされる",
+    ],
+    groups: GROUPS,
+    focus: SLAP_FOCUS,
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true }] },
+    after: slapTorn,
+    beforeLabel: "正常",
+    afterLabel: "剥離",
+    assumptions: ["剥がれる範囲 (腱の付け根からうしろ寄り) と浮く量", "関節唇と腱の幅・厚さ。腱は骨頭の上へ向かう途中で切って見せている", "関節唇のささくれ、靱帯、関節包、腱板は描いていない"],
+    en: {
+      name: "Superior labral tear (SLAP lesion, left)",
+      summary: "At the top of the socket the labrum comes off the bone together with the root of the long head of the biceps (Snyder type II). The socket is seen from the outer side with the humerus removed (the front of the body is on the left).",
+      points: [
+        "The long head tendon arises from the bone just above the socket and from the upper labrum, so a pull on the tendon pulls on the labrum",
+        "It follows a fall on the hand or a sudden pull on the arm, and also repeated overhead activity such as throwing. With the arm raised and turned outward the tendon twists and peels the labrum off towards the back (peel-back)",
+        "Snyder described four types: I is fraying, II detachment with the biceps root, III a bucket-handle tear and IV a tear that runs into the tendon. Type II is the most common, at 41–55%",
+        "No single examination confirms it. MRI with contrast in the joint helps, but age-related change and a normal gap (the sublabral recess) can look alike",
+        "Treatment starts without surgery. Exercises for the shoulder blade and muscle balance are expected to relieve symptoms in about two thirds",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Detached",
+      assumptions: ["The extent of the detachment (from the biceps root towards the back) and how far it lifts", "The width and thickness of the labrum and tendon. The tendon is cut short on its way over the humeral head", "Fraying of the labrum, the ligaments, the capsule and the rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "slap-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "鏡視下 SLAP 修復術 (左)",
+    name_en: "Arthroscopic SLAP repair (left)",
+    summary: "浮いた上方の関節唇を、関節窩の上の縁に打ったアンカーの糸で留め直し、二頭筋腱の付け根を安定させる。関節窩を外側から見た図で、上腕骨は外してある (左が体の前)。",
+    points: [
+      "縁の骨を削って付きやすくしてから、アンカーを打つ。図は、腱の付け根よりうしろに 2 本打つ形",
+      "手術をしない治療で治まらず、けがのきっかけがはっきりした若い人が主な対象。35〜40 歳を超える人では、腱を切って上腕骨に固定する腱固定術を選ぶことが多い",
+      "118 人 (平均 40 歳) を、修復・腱固定・見せかけの手術に分けた比較試験では、6 か月でも 2 年でも成績に差がなかった。手術の適応はよく選ぶ必要がある",
+      "35 歳未満でオーバーヘッドの競技をする人の比較では、競技へ戻った割合は修復と腱固定で差がなかった",
+      "うまくいかない原因で多いのは、術後の肩のこわばり",
+    ],
+    groups: GROUPS,
+    focus: SLAP_FOCUS,
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: slapTorn,
+    after: { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true }], implants: [{ kind: "slapAnchors", side: "L" }, { kind: "slapSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["関節窩の上の縁に、アンカーを 2 本打つ", "糸を関節唇に回し、縁へ引き寄せて結ぶ"],
+    beforeLabel: "剥離",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "アンカーの本数 (2 本)・太さ (3 mm)・長さ・位置・向き。腱の前にも打つ方法がある", "糸の掛け方は模式。結び目が骨頭に当たらないように、面に平行に掛ける方法もある", "剥がれる範囲と浮く量、関節唇と腱の形"],
+    en: {
+      name: "Arthroscopic SLAP repair (left)",
+      summary: "The lifted upper labrum is tied back with sutures from anchors in the upper rim of the socket, which steadies the root of the biceps. The socket is seen from the outer side with the humerus removed (the front of the body is on the left).",
+      points: [
+        "The rim is roughened so that the labrum heals, and anchors are placed. Two anchors behind the biceps root are shown",
+        "It is mainly for young people with a clear injury whose symptoms persist without surgery. Over the age of 35 to 40, cutting the tendon and fixing it to the humerus (tenodesis) is often preferred",
+        "In a trial of 118 patients (mean age 40) assigned to repair, tenodesis or sham surgery, results did not differ at 6 months or 2 years. Patients need to be chosen carefully",
+        "Among overhead athletes under 35, the rate of return to sport did not differ between repair and tenodesis",
+        "Stiffness of the shoulder is the most common reason for a poor result",
+      ],
+      steps: ["Place two anchors in the upper rim of the socket", "Pass the sutures around the labrum, draw it to the rim and tie"],
+      beforeLabel: "Detached",
+      afterLabel: "Repaired",
+      assumptions: [STEP_ASSUMPTION_EN, "The number (two), thickness (3 mm), length, position and direction of the anchors. Some surgeons add one in front of the tendon", "The suture pattern is schematic. Sutures may also be laid flat so that the knots do not rub on the humeral head", "The extent and amount of the detachment, and the shape of the labrum and tendon"],
     },
   },
 ];
