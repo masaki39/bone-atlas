@@ -508,6 +508,8 @@ export class Implants {
     ganglion: new THREE.MeshStandardMaterial({ color: 0x8fc7d8, roughness: 0.25, transparent: true, opacity: 0.72 }),
     cuffGraft: new THREE.MeshStandardMaterial({ color: 0xe8a24a, roughness: 0.9, transparent: true, opacity: 0.8, side: THREE.DoubleSide }),
     porous: new THREE.MeshStandardMaterial({ color: 0x5f6b78, roughness: 0.95, metalness: 0.3, side: THREE.DoubleSide }),
+    exostosis: new THREE.MeshStandardMaterial({ color: 0xe6d9bd, roughness: 0.7 }),
+    cartilageCap: new THREE.MeshStandardMaterial({ color: 0x9fc4e0, roughness: 0.45 }),
     stemMembrane: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.8, transparent: true, opacity: 0.42, depthWrite: false }),
     nonunionCallus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     callus: new THREE.MeshStandardMaterial({ color: 0xe8b878, roughness: 0.9, transparent: true, opacity: 0.6 }),
@@ -1215,6 +1217,8 @@ export class Implants {
         return this.addStemMembrane(ctx, spec.side);
       case "wristGanglion":
         return this.addWristGanglion(ctx, spec.side, !!spec.torn);
+      case "femoralOsteochondroma":
+        return this.addOsteochondroma(ctx, spec.side, !!spec.torn);
       case "keelMembrane":
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
@@ -1865,6 +1869,46 @@ export class Implants {
       g.add(cylinderBetween(at(19.6, u, way * 5.3), at(16.8, u, way * 5.7), 3, this.materials.ti));
     });
     this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_prox_${side}`), g);
+  }
+
+  /** 大腿骨遠位の内側から、関節と反対の上へ伸びる骨軟骨腫。茎と頭は骨と同じ色で、頭の先を軟骨の帽子が覆う (形と大きさは推定) */
+  private addOsteochondroma(ctx: SceneContext, side: Side, cut: boolean): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    // 中心・太さ (前後 / それに直角) (膝の向きの座標)。はじめの点は骨の中
+    const path: [Vec3, number, number][] = [[[-15, 60, 8], 12.5, 19], [[-24, 63, 7], 10.5, 13], [[-32, 68, 6.5], 7.5, 8.5], [[-38, 76, 6], 7, 7.5], [[-42, 85, 5.5], 9, 9.5], [[-45, 93, 5], 10.5, 11], [[-48, 100, 5], 8.5, 9], [[-50, 104.5, 5], 3, 3]];
+    const away: Vec3 = cut ? [-24, 8, 0] : [0, 0, 0];
+    const at = (q: Vec3) => v3(fromLocal(f, kneePoint([q[0] + away[0], q[1] + away[1], q[2] + away[2]])));
+    const curve = new THREE.CatmullRomCurve3(path.map(([q]) => new THREE.Vector3(...q)), false, "centripetal");
+    const size = new THREE.CatmullRomCurve3(path.map(([, a, b], i) => new THREE.Vector3(a, b, i)), false, "centripetal");
+    const n = 56;
+    // 切り離したときは、骨の面の外側の部分だけ。骨の中に隠れる根元を除く
+    const rings = (from: number, grow: (t: number) => number) => {
+      const out: THREE.Vector3[][] = [];
+      for (let i = Math.round(from * n); i <= n; i++) {
+        const t = (i / n) * (path.length - 1);
+        const c = curve.getPoint(t / (path.length - 1));
+        const r = size.getPoint(t / (path.length - 1));
+        const dir = curve.getTangent(t / (path.length - 1));
+        const ant = new THREE.Vector3(0, 0, 1);
+        ant.addScaledVector(dir, -ant.dot(dir)).normalize();
+        const across = dir.clone().cross(ant);
+        out.push(Array.from({ length: 48 }, (_, j) => {
+          const q = (side === "L" ? -1 : 1) * (j / 48) * 2 * Math.PI; // 座標系が左右で鏡映しなので、面が外を向くように回る向きを変える
+          const head = Math.max(0, t - 3) / 4;
+          const bump = 1 + head * (0.07 * Math.sin(4 * q + 3 * t) + 0.05 * Math.sin(7 * q - 2 * t));
+          const k = (axis: number) => (axis + grow(t)) * bump;
+          return at(c.clone().addScaledVector(ant, Math.cos(q) * k(r.x)).addScaledVector(across, Math.sin(q) * k(r.y)).toArray() as Vec3);
+        }));
+      }
+      return out;
+    };
+    const g = new THREE.Group();
+    g.name = `osteochondroma-${side}`;
+    const cap = rings(0.6, (t) => -0.6 + 2.8 * Math.min(1, Math.max(0, (t - 4.2) / 0.5)));
+    cap.push(cap[cap.length - 1].map((p) => p.clone().lerp(at([-51.5, 106.8, 5]), 0.7)));
+    g.add(new THREE.Mesh(loft(rings(cut ? 0.16 : 0, () => 0)), this.materials.exostosis), new THREE.Mesh(loft(cap), this.materials.cartilageCap));
+    this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), g);
   }
 
   /** ゆるんだ脛骨の部品のキールと羽根を包む線維の膜。部品といっしょに動く (厚さは推定) */
