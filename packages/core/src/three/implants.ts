@@ -715,6 +715,7 @@ export class Implants {
       case "posteriorMalleolarPlate":
       case "metacarpalPlate":
       case "elbowSpur":
+      case "acSpur":
       case "calcificNeedle":
       case "glenoidLiner":
       case "reverseStem":
@@ -885,6 +886,8 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "hammertoe_wire", 0.8);
       case "elbowSpur":
         return this.addElbowSpur(ctx, spec.side, spec.at);
+      case "acSpur":
+        return this.addSpur(ctx, `ac_spur_${spec.at}_${spec.side}`, [3.4, 3, 6]);
       case "metacarpalPlate":
         return this.addContouredPlate(ctx, { bone: `metacarpal4_${spec.side}`, prefix: "metacarpal4_plate", side: spec.side, points: 6, screws: [6, 5, 4, 3, 2, 1], ends: [3, 3], radius: 1, name: "metacarpal-plate", lift: 0.4 }, () => ({ half: 2.6 }));
       case "posteriorMalleolarPlate":
@@ -1000,6 +1003,7 @@ export class Implants {
         return this.addLagScrew(ctx, `subtalar_screw${spec.index}_entry_${spec.side}`, `subtalar_screw${spec.index}_tip_${spec.side}`, 6.5, `subtalar-screw-${spec.index}-${spec.side}`);
       case "wornJoint":
         if (spec.at === "impactionLunate" || spec.at === "impactionUlna") return this.addWornJoint(ctx, spec.side, `${spec.at === "impactionUlna" ? "ulnar_head" : "lunate_axis_prox"}_${spec.side}`, 5);
+        if (spec.at === "acClavicle") return this.addWornJoint(ctx, spec.side, `ac_joint_${spec.side}`, 9, [spec.side === "L" ? 1.1 : -1.1, -0.75, 0]);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
         if (spec.at === "elbowRadius") return this.addWornJoint(ctx, spec.side, `radial_head_center_${spec.side}`, 11, [0, 0.62, 0]);
         if (spec.at === "elbowTrochlea" || spec.at === "elbowCapitellum") return this.addWornJoint(ctx, spec.side, `elbow_wear_${spec.at.slice(5).toLowerCase()}_${spec.side}`, spec.at === "elbowTrochlea" ? 10 : 8, [0, -0.45, 0.89]);
@@ -1933,45 +1937,44 @@ export class Implants {
     this.attach(ctx, bone, ctx.local(id), mesh);
   }
 
-  /** 変形性肘関節症の骨棘 (骨の面から盛り上がる、でこぼこの塊) と、関節の中の遊離体。大きさと形は推定 */
-  private addElbowSpur(ctx: SceneContext, side: Side, at: Extract<ImplantSpec, { kind: "elbowSpur" }>["at"]): void {
-    const lump = (r: number, seed: number) => {
-      const g = new THREE.SphereGeometry(r, 20, 14);
-      const pos = g.getAttribute("position");
-      for (let i = 0; i < pos.count; i++) {
-        const [x, y, z] = [pos.getX(i) / r, pos.getY(i) / r, pos.getZ(i) / r];
-        const k = 1 + 0.1 * Math.sin(3 * x + seed) * Math.cos(2.5 * y - seed) + 0.06 * Math.sin(4 * z + 2 * seed + 2 * x);
-        pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k);
-      }
-      g.computeVertexNormals();
-      return new THREE.Mesh(g, this.materials.spur);
-    };
-    if (at === "loose") {
-      [2.6, 2, 1.6].forEach((r, i) => {
-        const id = `elbow_loose_body${i + 1}_${side}`;
-        if (!ctx.atlas.landmarks.has(id)) return;
-        const m = lump(r, i + 1);
-        m.position.copy(v3(ctx.local(id)));
-        m.name = `elbow-loose-body${i + 1}-${side}`;
-        this.attach(ctx, `humerus_${side}`, ctx.local(id), m);
-      });
-      return;
+  /** 角の取れた、でこぼこの骨の塊 (骨棘と遊離体) */
+  private spurLump(r: number, seed: number): THREE.Mesh {
+    const g = new THREE.SphereGeometry(r, 20, 14);
+    const pos = g.getAttribute("position");
+    for (let i = 0; i < pos.count; i++) {
+      const [x, y, z] = [pos.getX(i) / r, pos.getY(i) / r, pos.getZ(i) / r];
+      const k = 1 + 0.1 * Math.sin(3 * x + seed) * Math.cos(2.5 * y - seed) + 0.06 * Math.sin(4 * z + 2 * seed + 2 * x);
+      pos.setXYZ(i, pos.getX(i) * k, pos.getY(i) * k, pos.getZ(i) * k);
     }
-    const id = `elbow_spur_${at}_${side}`;
+    g.computeVertexNormals();
+    return new THREE.Mesh(g, this.materials.spur);
+  }
+
+  /** 骨の面 (ランドマークの meta の法線) から盛り上がる骨棘。size: 面に沿う横・面からの高さ・面に沿う奥行きの半径 (mm)。大きさと形は推定 */
+  private addSpur(ctx: SceneContext, id: string, [wide, tall, deep]: [number, number, number]): void {
     if (!ctx.atlas.landmarks.has(id)) return;
     const { bone, meta } = ctx.atlas.landmark(id);
     const n = new THREE.Vector3(meta!.nx, meta!.ny, meta!.nz).normalize();
-    // 骨の面に沿って横に広い塊
-    const [wide, tall, deep] = at.endsWith("fossa") ? [4.6, 2.2, 3.4] : [6, 3.6, 3.2];
-    const m = lump(1, at.length);
+    const x = new THREE.Vector3(1, 0, 0).addScaledVector(n, -n.x).normalize();
+    const m = this.spurLump(1, id.length);
     m.scale.set(wide, tall, deep);
-    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(...(() => {
-      const x = new THREE.Vector3(1, 0, 0).addScaledVector(n, -n.x).normalize();
-      return [x, n, new THREE.Vector3().crossVectors(x, n)] as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
-    })()));
+    m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, n, new THREE.Vector3().crossVectors(x, n)));
     m.position.copy(v3(ctx.local(id))).addScaledVector(n, tall * 0.25);
-    m.name = `elbow-spur-${at.replace("_", "-")}-${side}`;
+    m.name = id.replaceAll("_", "-");
     this.attach(ctx, bone, ctx.local(id), m);
+  }
+
+  /** 変形性肘関節症の骨棘と、関節の中の遊離体 */
+  private addElbowSpur(ctx: SceneContext, side: Side, at: Extract<ImplantSpec, { kind: "elbowSpur" }>["at"]): void {
+    if (at !== "loose") return this.addSpur(ctx, `elbow_spur_${at}_${side}`, at.endsWith("fossa") ? [4.6, 2.2, 3.4] : [6, 3.6, 3.2]);
+    [2.6, 2, 1.6].forEach((r, i) => {
+      const id = `elbow_loose_body${i + 1}_${side}`;
+      if (!ctx.atlas.landmarks.has(id)) return;
+      const m = this.spurLump(r, i + 1);
+      m.position.copy(v3(ctx.local(id)));
+      m.name = `elbow-loose-body${i + 1}-${side}`;
+      this.attach(ctx, `humerus_${side}`, ctx.local(id), m);
+    });
   }
 
   /** 四隅の骨が集まる所の移植骨 (形は模式) */

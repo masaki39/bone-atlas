@@ -320,6 +320,7 @@ export type ImplantSpec =
   | { kind: "posteriorMalleolarPlate"; side: Side } // 後果の骨片をうしろから支えるプレート
   | { kind: "metacarpalPlate"; side: Side } // 第4中手骨の背側のプレート
   | { kind: "elbowSpur"; side: Side; at: "olecranon" | "coronoid" | "olecranon_fossa" | "coronoid_fossa" | "loose" } // 変形性肘関節症の骨棘と遊離体 (loose。3 個)。入れる物ではなく病変
+  | { kind: "acSpur"; side: Side; at: "clavicle" | "acromion" } // 肩鎖関節症の、下へ伸びる骨棘。入れる物ではなく病変
   | { kind: "calcificNeedle"; side: Side } // 石灰性腱炎: 棘上筋腱の石灰に刺した針
   | { kind: "reverseStem"; side: Side } // 反転型人工肩関節: 上腕骨のステムと受け皿
   | { kind: "humeralPlate"; side: Side } // 上腕骨近位の外側プレートと骨幹のスクリュー
@@ -357,7 +358,7 @@ export type ImplantSpec =
   | { kind: "femoralHeadScrew"; side: Side; index: 1 | 2 } // 大腿骨頭骨折の骨片を留める、頭のないスクリュー
   | { kind: "kneeOcdScrew"; side: Side; index: 1 | 2 } // 膝離断性骨軟骨炎のかけらを留める、頭のないスクリュー
   | { kind: "subtalarFusionScrew"; side: Side; index: 1 | 2 } // 距骨下関節固定術。踵の後ろから距骨の頸部 (1) と体部 (2) へ
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "impactionLunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "impactionLunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー

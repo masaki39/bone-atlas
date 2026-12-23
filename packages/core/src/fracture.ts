@@ -1727,6 +1727,14 @@ export function acromioclavicularDislocation(side: Side, m: { drop?: number; med
   ];
 }
 
+/** 鎖骨の外側端の切除。関節の面 (体の正中に平行な面) に沿って、外側端から 8 mm を取る */
+const DISTAL_CLAVICLE: CutPlane = { n: [0.84, -0.17, 0.52], k: 56 };
+
+/** 肩鎖関節症への鎖骨外側端切除術 */
+export function distalClavicleExcision(side: Side): FractureSpec {
+  return { bone: `clavicle_${side}`, osteotomy: true, fragments: [{ planes: [DISTAL_CLAVICLE], removed: true }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 膝蓋骨・肘頭
 
 /** 膝蓋骨の横骨折。gap: 大腿四頭筋に引かれて近位の骨片が上がる量、forward: 大腿骨の前面に乗って前へ出る量 (mm)、tilt: 前が開く角度 (度)。 */

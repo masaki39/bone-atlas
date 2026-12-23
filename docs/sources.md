@@ -485,6 +485,10 @@
 | 日常生活に要る肘の範囲 | 30〜130° | 一致 (全文。引用) | [PMC6223086](https://pmc.ncbi.nlm.nih.gov/articles/PMC6223086) |
 | 肘の骨棘切除と関節包の解離の経過 | 痛みと機能は中期まで改善が続き、動きは短期より減る。骨棘の再発あり | 一致 (全文) | [PMC10214057](https://pmc.ncbi.nlm.nih.gov/articles/PMC10214057) |
 | 肘の拘縮の解離での尺骨神経 | 屈曲 90° 未満では先に除圧を勧める | 一致 (全文) | [PMC11520028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11520028) |
+| 症状のない人の肩鎖関節症 (MRI) | 48〜82% | 一致 (全文。引用) | [PMC2684214](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684214) |
+| 肩鎖関節症の保存治療の期間 | 手術の前に 6 か月以上 | 一致 (全文) | [PMC2684214](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684214) |
+| 鎖骨外側端を取る量 | 8〜10 mm。4〜7 mm の報告もある | 一致 (全文) | [PMC7917026](https://pmc.ncbi.nlm.nih.gov/articles/PMC7917026)、[PMC4964770](https://pmc.ncbi.nlm.nih.gov/articles/PMC4964770)、[PMC10638592](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638592) |
+| 鎖骨外側端切除術の成績 (59 人) | SPADI 62.65 → 6.13 (24 か月) | 一致 (全文) | [PMC10638592](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638592) |
 
 ## 作者が確認した推定値
 
