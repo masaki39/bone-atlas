@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hallux-sesamoid-fracture` and `medial-sesamoidectomy`, with `halluxSesamoids`.
 - `baker-cyst` and `baker-cyst-arthroscopic-excision`, with `bakerCyst` and `posteromedialMuscles`.
 - `osgood-schlatter` and `tubercle-ossicle-excision`, with `prominentTubercle`, `tubercleOssicles` and `patellarTendon.swollen`.
 - `tibial-shaft-nonunion` and `tibial-exchange-nailing`, with `tibialNonunion`, `tibialShaftCallus` and `tibialNail.thick`.
