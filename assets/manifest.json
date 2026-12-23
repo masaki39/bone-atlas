@@ -11453,6 +11453,204 @@
       "method": "auto"
     },
     {
+      "id": "salter_cut1_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 1",
+      "name_ja": "Salter 骨切りの切り口 1",
+      "position": [
+        -97.04,
+        43.25,
+        -9.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut2_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 2",
+      "name_ja": "Salter 骨切りの切り口 2",
+      "position": [
+        -103.75,
+        42.21,
+        -2.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut3_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 3",
+      "name_ja": "Salter 骨切りの切り口 3",
+      "position": [
+        -107.42,
+        42.42,
+        6.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut4_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 4",
+      "name_ja": "Salter 骨切りの切り口 4",
+      "position": [
+        -109.82,
+        43.5,
+        15.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut5_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 5",
+      "name_ja": "Salter 骨切りの切り口 5",
+      "position": [
+        -111.7,
+        45.37,
+        24.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut6_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 6",
+      "name_ja": "Salter 骨切りの切り口 6",
+      "position": [
+        -113.29,
+        47.18,
+        30.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut7_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 7",
+      "name_ja": "Salter 骨切りの切り口 7",
+      "position": [
+        -108.36,
+        47.98,
+        33.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut8_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 8",
+      "name_ja": "Salter 骨切りの切り口 8",
+      "position": [
+        -102.51,
+        47.4,
+        30.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut9_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 9",
+      "name_ja": "Salter 骨切りの切り口 9",
+      "position": [
+        -97.98,
+        46.85,
+        23.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut10_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 10",
+      "name_ja": "Salter 骨切りの切り口 10",
+      "position": [
+        -92.67,
+        47.15,
+        16.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut11_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 11",
+      "name_ja": "Salter 骨切りの切り口 11",
+      "position": [
+        -85.61,
+        48.1,
+        10.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut12_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy outline 12",
+      "name_ja": "Salter 骨切りの切り口 12",
+      "position": [
+        -76.24,
+        49.16,
+        3.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_wire1_tip_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy wire 1 on the iliac crest",
+      "name_ja": "Salter 骨切りの鋼線 1 の腸骨稜の端",
+      "position": [
+        -142.69,
+        122.45,
+        17.99
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.5
+      }
+    },
+    {
+      "id": "salter_wire1_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy wire 1 tip",
+      "name_ja": "Salter 骨切りの鋼線 1 の先",
+      "position": [
+        -78.59,
+        22.5,
+        5.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_wire2_tip_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy wire 2 on the iliac crest",
+      "name_ja": "Salter 骨切りの鋼線 2 の腸骨稜の端",
+      "position": [
+        -139.05,
+        121.65,
+        29.25
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.6
+      }
+    },
+    {
+      "id": "salter_wire2_R",
+      "bone": "hip_R",
+      "name_en": "Salter osteotomy wire 2 tip",
+      "name_ja": "Salter 骨切りの鋼線 2 の先",
+      "position": [
+        -89.87,
+        18.39,
+        5.03
+      ],
+      "method": "auto"
+    },
+    {
       "id": "femoral_contour1_R",
       "bone": "femur_R",
       "name_en": "Superior outline of the femoral head and neck, point 1",
@@ -38050,6 +38248,204 @@
         85.46,
         33.9,
         -2.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut1_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 1",
+      "name_ja": "Salter 骨切りの切り口 1",
+      "position": [
+        96.06,
+        43.28,
+        -9.9
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut2_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 2",
+      "name_ja": "Salter 骨切りの切り口 2",
+      "position": [
+        103.21,
+        42.12,
+        -2.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut3_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 3",
+      "name_ja": "Salter 骨切りの切り口 3",
+      "position": [
+        107.27,
+        42.19,
+        6.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut4_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 4",
+      "name_ja": "Salter 骨切りの切り口 4",
+      "position": [
+        109.7,
+        43.26,
+        15.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut5_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 5",
+      "name_ja": "Salter 骨切りの切り口 5",
+      "position": [
+        111.61,
+        45.14,
+        23.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut6_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 6",
+      "name_ja": "Salter 骨切りの切り口 6",
+      "position": [
+        112.95,
+        47.01,
+        30.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut7_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 7",
+      "name_ja": "Salter 骨切りの切り口 7",
+      "position": [
+        107.45,
+        47.87,
+        34.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut8_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 8",
+      "name_ja": "Salter 骨切りの切り口 8",
+      "position": [
+        102.03,
+        47.2,
+        30.01
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut9_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 9",
+      "name_ja": "Salter 骨切りの切り口 9",
+      "position": [
+        97.11,
+        46.77,
+        23.22
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut10_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 10",
+      "name_ja": "Salter 骨切りの切り口 10",
+      "position": [
+        91.67,
+        47.11,
+        16.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut11_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 11",
+      "name_ja": "Salter 骨切りの切り口 11",
+      "position": [
+        84.51,
+        48.05,
+        9.29
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_cut12_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy outline 12",
+      "name_ja": "Salter 骨切りの切り口 12",
+      "position": [
+        74.43,
+        49.09,
+        3.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_wire1_tip_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy wire 1 on the iliac crest",
+      "name_ja": "Salter 骨切りの鋼線 1 の腸骨稜の端",
+      "position": [
+        141.19,
+        125.06,
+        12.89
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 3.3
+      }
+    },
+    {
+      "id": "salter_wire1_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy wire 1 tip",
+      "name_ja": "Salter 骨切りの鋼線 1 の先",
+      "position": [
+        78.58,
+        22.29,
+        4.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "salter_wire2_tip_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy wire 2 on the iliac crest",
+      "name_ja": "Salter 骨切りの鋼線 2 の腸骨稜の端",
+      "position": [
+        138.85,
+        115.06,
+        36.03
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.7
+      }
+    },
+    {
+      "id": "salter_wire2_L",
+      "bone": "hip_L",
+      "name_en": "Salter osteotomy wire 2 tip",
+      "name_ja": "Salter 骨切りの鋼線 2 の先",
+      "position": [
+        86.1,
+        19.55,
+        4.96
       ],
       "method": "auto"
     },

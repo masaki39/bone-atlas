@@ -1,4 +1,4 @@
-import { atypicalFemoralFracture, dislocatedHip, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -100,6 +100,9 @@ const HEAD_SCREWS: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ k
 /** 発育性股関節形成不全の脱臼 (左)。右の股関節と比べられるように、骨盤の前から見る */
 const DDH_SHIFT = { lateral: 24, up: 40, posterior: 14 };
 const DDH = (m: Parameters<typeof dislocatedHip>[1]): SceneSpec => ({ soft: none, fractures: [acetabularDysplasia("L", { dysplasia: 20 }), dislocatedHip("L", m)] });
+/** 観血整復と Salter 骨盤骨切り。angle: 寛骨臼の側の骨片を倒す角度 */
+const SALTER = (angle: number, implants: SceneSpec["implants"] = []): SceneSpec => ({ soft: none, fractures: salterOsteotomy("L", { dysplasia: 20, angle }), implants });
+const SALTER_GRAFT: SceneSpec["implants"] = [{ kind: "salterGraft", side: "L" }];
 const DDH_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "ASIS_L", "ASIS_R"];
 const DDH_HIDDEN = ["R", "L"].flatMap((x) => ["tibia", "fibula", "patella"].map((b) => `${b}_${x}`));
 
@@ -1103,6 +1106,63 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Dislocated",
       afterLabel: "Reduced and held",
       assumptions: ["The position of the head and the angles of flexion and abduction in the intermediate step", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The harness and cast are not drawn, nor is the position of the other leg (both legs are flexed and abducted in practice)"],
+    },
+  },
+  {
+    id: "ddh-open-reduction-salter",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "股関節脱臼の観血整復と Salter 骨盤骨切り (左)",
+    name_en: "Open reduction and Salter osteotomy for a dislocated hip (left)",
+    summary: "歩き始めてから見つかった股関節脱臼の手術。外れた骨頭を寛骨臼へ戻し、寛骨臼の上で腸骨を横に切る。寛骨臼を前と外側へ倒して骨頭を覆い、くさび形の骨をはさんで鋼線で留める。最後の段階は、鋼線が見えるように骨盤の左を透かしている。",
+    points: [
+      "1 歳半を過ぎると寛骨臼が自然に深くなりにくいため、整復に骨盤の骨切りを合わせることが多い。Salter 骨切りはおよそ 6 歳までが対象",
+      "骨頭を戻す前に、締めつける関節包、寛骨臼を埋める脂肪組織、太くなった大腿骨頭靱帯、内側へめくれ込んだ関節唇を処理する",
+      "骨頭を戻すと強く締まるときや年長の子では、大腿骨を短くする骨切りを足す",
+      "寛骨臼は恥骨結合を支点に回る。切った所に、腸骨稜から取ったくさび形の骨を入れ、2 本の鋼線で留める",
+      "寛骨臼の傾き (臼蓋角) は、ある報告で 44.5° から 19.0° に減った",
+      "骨頭壊死、再脱臼、感染などの合併症がある。Salter の最初の 80 関節では、33 年で人工股関節になったのは 3.8% だった",
+    ],
+    groups: GROUPS,
+    focus: DDH_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: DDH(DDH_SHIFT),
+    after: { ...SALTER(20, [...SALTER_GRAFT, { kind: "salterWire", side: "L", index: 1 }, { kind: "salterWire", side: "L", index: 2 }]), ghost: ["hip_L"] },
+    steps: () => [DDH({}), SALTER(2), SALTER(20, SALTER_GRAFT)],
+    stepLabels: ["関節包を開き、骨頭を寛骨臼へ戻す", "坐骨切痕から下前腸骨棘のすぐ上へ、腸骨を横に切る", "寛骨臼を前と外側へ倒し、開いた所にくさび形の骨を入れる", "腸骨稜から 2 本の鋼線を通して留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [
+      STEP_ASSUMPTION,
+      "骨切りの線は平面で近似したもの。寛骨臼を倒す角度は 20° とした",
+      "鋼線の位置と太さ",
+      "モデルは成人の骨。子どもの骨頭と寛骨臼は多くが軟骨で、形と割合が違う",
+      "関節包の縫い縮め、腸腰筋腱の切離、骨を取った腸骨稜の傷、大腿骨の短縮、手術後のギプスは描いていない",
+    ],
+    en: {
+      name: "Open reduction and Salter osteotomy for a dislocated hip (left)",
+      summary: "Surgery for a dislocated hip found after walking age. The head is put back into the acetabulum and the ilium is cut across above the socket. The socket is tilted forward and outward to cover the head, and the gap is held open by a wedge of bone fixed with wires. In the last stage the left hip bone is transparent to show the wires.",
+      points: [
+        "After about 18 months a shallow socket is less likely to deepen by itself, so a pelvic osteotomy is often added to the reduction. The Salter osteotomy is used up to about 6 years of age",
+        "Before the head can go back, the tight capsule, the fatty tissue filling the socket, the thickened ligament of the head and the infolded labrum are dealt with",
+        "If the reduced hip is under tension, or the child is older, the femur is also shortened",
+        "The socket turns about the pubic symphysis. A wedge of bone from the iliac crest is placed in the gap and held with two wires",
+        "In one report the slope of the socket (acetabular index) fell from 44.5° to 19.0°",
+        "Complications include necrosis of the head, redislocation and infection. In Salter's first 80 hips, 3.8% had been replaced at 33 years",
+      ],
+      steps: ["Open the capsule and put the head back into the acetabulum", "Cut across the ilium from the sciatic notch to just above the anterior inferior iliac spine", "Tilt the socket forward and outward and place a wedge of bone in the gap", "Pass two wires from the iliac crest to hold it"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [
+        STEP_ASSUMPTION_EN,
+        "The cut is approximated by a flat plane, and the socket is tilted by 20°",
+        "The position and thickness of the wires",
+        "The model is an adult bone. In a child the head and socket are mostly cartilage and differ in shape and proportion",
+        "Tightening of the capsule, release of the iliopsoas tendon, the donor site on the iliac crest, femoral shortening and the cast are not drawn",
+      ],
     },
   },
   {

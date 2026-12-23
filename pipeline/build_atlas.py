@@ -64,6 +64,7 @@ import talus  # noqa: E402
 import achilles  # noqa: E402
 import acl  # noqa: E402
 import radial_head  # noqa: E402
+import salter  # noqa: E402
 import labrum  # noqa: E402
 import pilon  # noqa: E402
 import popliteal  # noqa: E402
@@ -366,6 +367,7 @@ def main() -> None:
         plc.add_plc(lm, meshes, s)
         hip_bone_landmarks(lm, meshes[f"hip_{s}"], s, c)
         acetabulum.add_acetabulum(lm, meshes[f"hip_{s}"], s)
+        salter.add_salter(lm, meshes[f"hip_{s}"], s)
         fai.add_fai(lm, meshes, s)
         subtrochanteric.add_subtrochanteric(lm, meshes, s)
         perthes.add_perthes(lm, meshes[f"femur_{s}"], s)
