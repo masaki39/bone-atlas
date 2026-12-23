@@ -324,6 +324,23 @@ export function femoralShaftFracture(side: Side, m: { flexion?: number; abductio
   };
 }
 
+/** 転子下骨折の面: 小転子の下 1〜4 cm を、外側の上から内側の下へ斜めに走る (推定) */
+const SUBTROCHANTERIC: CutPlane = { n: [-0.6, 0.76, 0.25], k: -51 };
+
+/**
+ * 大腿骨転子下骨折。近位の骨片は骨頭を中心に動く。
+ * flexion・abduction・external: 近位骨片の屈曲・外転・外旋 (度)、shortening: 遠位骨片の上方への転位、medial: 内側への転位 (mm)。
+ */
+export function subtrochantericFracture(side: Side, m: { flexion?: number; abduction?: number; external?: number; shortening?: number; medial?: number } = {}): FractureSpec {
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [SUBTROCHANTERIC], pivot: [-37, 32, 0], rotate: [-(m.flexion ?? 0), m.external ?? 0, m.abduction ?? 0] },
+      { planes: [], shift: [-(m.medial ?? 0), m.shortening ?? 0, 0] },
+    ],
+  };
+}
+
 /** 遠位部骨折の高さ (局所座標 u) と、膝の中心 */
 const DISTAL_LEVEL = -343;
 const KNEE: Local = [4.6, -416.9, -24.9];

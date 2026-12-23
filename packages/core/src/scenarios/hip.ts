@@ -1,4 +1,4 @@
-import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis } from "../fracture";
+import { acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, hipResection, intertrochantericFracture, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -32,6 +32,11 @@ const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -
 /** 大腿骨の全長を写す */
 const SHAFT_FOCUS = ["femoral_nail_top_L", "greater_trochanter_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
 const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion: 14, abduction: 8, external: 12, shortening: 25, posterior: 6, wedge: 8 })], soft: none };
+
+/** 転子下骨折 (左)。近位の骨片を引く筋も写す */
+const SUB_FOCUS = ["iliac_crest_top_L", "femoral_head_apex_L", "greater_trochanter_L", "femoral_nail_end_L"];
+const SUB_DISPLACED = subtrochantericFracture("L", { flexion: 30, abduction: 14, external: 15, shortening: 20, medial: 12 });
+const PULLERS: SceneSpec["jointLigaments"] = [{ kind: "hipMuscles", side: "L" }];
 
 /** 股関節を大きく写す */
 const JOINT_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
@@ -223,6 +228,95 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the centre and size of the head match the original"],
+    },
+  },
+  {
+    id: "subtrochanteric-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨転子下骨折 (左)",
+    name_en: "Subtrochanteric fracture of the femur (left)",
+    summary: "小転子のすぐ下で、大腿骨が斜めに折れる。近位の骨片は、小転子に付く腸腰筋に引かれて曲がり、大転子に付く中殿筋に引かれて外へ開く。遠位は内側と上へ引かれる。",
+    points: [
+      "小転子からその 5 cm 下までの骨折をいう。股関節周囲の骨折のおよそ 25%",
+      "若い人の高エネルギー外傷と、高齢者の転倒の 2 つに分かれて多い",
+      "近位の骨片は屈曲・外転・外旋し、遠位は内転筋とハムストリングに引かれて内側と上へ動く。牽引だけでは整復しにくい",
+      "内側には圧迫、外側には引っ張りの大きな力がかかる。骨が硬く血流も乏しいので、つきにくく、固定具が折れやすい",
+      "ビスホスホネートを長く使っている人では、弱い力で外側から横に折れる非定型骨折もこの部位に起こる。反対側の大腿骨も確かめる",
+    ],
+    groups: GROUPS,
+    focus: SUB_FOCUS,
+    view: "anterior",
+    measures: m("LLD"),
+    before: { soft: none, jointLigaments: PULLERS },
+    after: { soft: none, jointLigaments: PULLERS, fractures: [SUB_DISPLACED] },
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の高さと傾き (実際はらせん状や粉砕も多い)", "骨片の動き (近位の屈曲 30°・外転 14°・外旋 15°、短縮 20 mm、遠位の内側への転位 12 mm)", "腸腰筋と中殿筋の太さと通り道。短外旋筋・内転筋・ハムストリングは描いていない"],
+    en: {
+      name: "Subtrochanteric fracture of the femur (left)",
+      summary: "The femur breaks obliquely just below the lesser trochanter. The iliopsoas, attached to the lesser trochanter, flexes the proximal fragment, and the gluteus medius, attached to the greater trochanter, pulls it outwards. The shaft is drawn medially and upwards.",
+      points: [
+        "Fractures between the lesser trochanter and 5 cm below it. They make up about 25% of hip fractures",
+        "There are two peaks: high-energy trauma in the young and falls in older people",
+        "The proximal fragment flexes, abducts and rotates externally, while the adductors and hamstrings pull the shaft medially and upwards. Traction alone rarely reduces it",
+        "The medial side carries high compression and the lateral side high tension. The bone is dense and poorly perfused, so it heals slowly and implants may break",
+        "With long-term bisphosphonate use, an atypical fracture can start at the lateral cortex here after little force and run straight across. Check the other femur too",
+      ],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Fractured",
+      assumptions: ["The level and slope of the fracture (many are spiral or comminuted)", "The displacement (proximal fragment 30° flexion, 14° abduction and 15° external rotation; 20 mm shortening; shaft 12 mm medial)", "The thickness and course of the iliopsoas and gluteus medius. The short external rotators, adductors and hamstrings are not drawn"],
+    },
+  },
+  {
+    id: "subtrochanteric-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨転子下骨折の長い髄内釘固定 (左)",
+    name_en: "Long cephalomedullary nailing of a subtrochanteric fracture (left)",
+    summary: "骨片を合わせてワイヤーで束ね、大転子の頂部から膝の近くまで届く髄内釘を通す。骨頭へラグスクリューを入れ、遠位を横止めする。",
+    points: [
+      "多くの転子下骨折で髄内釘が標準。プレートなどの髄外固定より偽関節が少ない (相対リスク 0.36)",
+      "釘を入れる前に整復する。釘を入れても骨片は合わず、内反や屈曲が残る",
+      "内反を残さず、内側の皮質を合わせる。5° を超える内反は偽関節の危険因子",
+      "牽引で合わないときは、骨折部を開いて鉗子やワイヤーで合わせる。ワイヤーを足した例は早くつく傾向があるが、手術時間は延び、偽関節の差ははっきりしない",
+    ],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    view: "anterior",
+    measures: m("LLD"),
+    before: { soft: none, fractures: [SUB_DISPLACED] },
+    after: {
+      fractures: [subtrochantericFracture("L")],
+      soft: none,
+      ghost: ["femur_L", "hip_L"],
+      implants: [
+        ...([1, 2] as const).map((index) => ({ kind: "femoralCerclage" as const, side: "L" as const, index })),
+        { kind: "femoralShaftNail", side: "L" },
+        { kind: "femoralLag", side: "L" },
+        ...([2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index })),
+      ],
+    },
+    steps: (_, after) => [0, 2, 3, 4].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["骨片を合わせる", "ワイヤー 2 本で束ねる", "大転子の頂部から長い髄内釘を通す", "骨頭へラグスクリューを入れる", "遠位を 2 本で横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の高さと傾き、骨片の動き", "ワイヤーの本数と位置 (必要な例だけに使う)", "髄内釘の長さ・太さ (骨幹部で 10 mm) とスクリューの位置は、このモデルの骨に合わせて決めた値。実物の弯曲とは異なる"],
+    en: {
+      name: "Long cephalomedullary nailing of a subtrochanteric fracture (left)",
+      summary: "The fragments are reduced and held with wires, and a nail reaching close to the knee is passed from the tip of the greater trochanter. A lag screw goes into the head, and the far end is locked.",
+      points: [
+        "Nailing is the standard for most subtrochanteric fractures. Nonunion is less frequent than with plates and other extramedullary fixation (relative risk 0.36)",
+        "Reduce the fracture before passing the nail. The nail does not reduce it, and varus or flexion will remain",
+        "Leave no varus and restore the medial cortex. Varus of more than 5° is a risk factor for nonunion",
+        "If traction fails, open the fracture and reduce it with clamps or wires. Fractures with added wires tend to unite sooner, but surgery takes longer and a difference in nonunion is not clear",
+      ],
+      steps: ["Reduce the fragments", "Hold them with two wires", "Pass the long nail from the tip of the greater trochanter", "Insert the lag screw into the head", "Lock the far end with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and its displacement", "The number and position of the wires (used only when needed)", "The length and diameter (10 mm in the shaft) of the nail and the position of the screws are chosen to fit this model. Its curve differs from real nails"],
     },
   },
   {

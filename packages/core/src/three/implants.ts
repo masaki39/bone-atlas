@@ -593,6 +593,8 @@ export class Implants {
       case "ulnarNerve":
       case "radialNerve":
       case "jonesScrew":
+      case "hipMuscles":
+      case "femoralCerclage":
       case "peroneusBrevis":
       case "humeralShaftPlate":
       case "osborne":
@@ -935,6 +937,10 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `humerus_${spec.side}`, prefix: "humeral_shaft_plate", side: spec.side, points: 10, screws: [1, 2, 3, 4, 7, 8, 9, 10], ends: [6, 6], radius: 1.75, name: "humeral-shaft-plate", lift: 0.8 }, () => ({ half: 5.5 }));
       case "jonesScrew":
         return this.addLagScrew(ctx, `jones_screw_entry_${spec.side}`, `jones_screw_tip_${spec.side}`, 4.5, `jones-screw-${spec.side}`);
+      case "femoralCerclage":
+        return this.addFemoralCerclage(ctx, spec.side, spec.index);
+      case "hipMuscles":
+        return this.addHipMuscles(ctx, spec.side);
       case "peroneusBrevis":
         return this.addPeroneusBrevis(ctx, spec.side);
       case "radialNerve":
@@ -2112,6 +2118,47 @@ export class Implants {
     this.attach(ctx, `metatarsal5_${side}`, q[8].p.toArray(), mesh);
   }
 
+  /** 近位の大腿骨を引く腸腰筋と中殿筋。大腿骨に付く端は、骨片のいまの位置へ動かす */
+  private addHipMuscles(ctx: SceneContext, side: Side): void {
+    for (const [key, n] of [["iliopsoas", 9], ["gluteus_medius", 8]] as const) {
+      const rest = this.sheetPath(ctx, key, side, n);
+      if (!rest.length) continue;
+      const home = ctx.segmentFor(`hip_${side}`, rest[0].p.toArray());
+      const seg = ctx.segmentFor(`femur_${side}`, rest[n - 1].p.toArray());
+      home.updateWorldMatrix(true, false);
+      seg.updateWorldMatrix(true, false);
+      const move = home.worldToLocal(seg.localToWorld(rest[n - 1].p.clone())).sub(rest[n - 1].p);
+      // 骨盤の近くは動かさず、付着部へ近づくほど一緒に動かす (推定)
+      const q = rest.map((x, i): SheetPoint => ({ ...x, p: x.p.clone().addScaledVector(move, Math.max(0, (i - n + 4) / 3) ** 1.5) }));
+      const g = new THREE.Group();
+      g.name = `${key.replace("_", "-")}-${side}`;
+      g.add(new THREE.Mesh(sheetTube(q.slice(0, n - 1)), this.materials.muscle));
+      g.add(new THREE.Mesh(sheetTube(q.slice(n - 2), 1.01), this.materials.paleTendon));
+      this.attach(ctx, `hip_${side}`, rest[0].p.toArray(), g);
+    }
+  }
+
+  /** 大腿骨を巻いて締めるワイヤー。前で撚り合わせる */
+  private addFemoralCerclage(ctx: SceneContext, side: Side, index: 1 | 2): void {
+    const ids = Array.from({ length: 12 }, (_, i) => `femoral_cerclage${index}_${i + 1}_${side}`);
+    if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const p = ids.map((id) => v3(ctx.local(id)));
+    const out = p[0].clone().sub(p[6]).normalize();
+    const along = p[0].clone().sub(p[6]).cross(p[3].clone().sub(p[9])).normalize();
+    const g = new THREE.Group();
+    g.name = `femoral-cerclage${index}-${side}`;
+    g.userData.axis = out;
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, true), 96, 0.8, 8, true), this.materials.rod));
+    for (const s of [0, Math.PI]) {
+      const twist = Array.from({ length: 25 }, (_, i) => {
+        const a = s + (i / 24) * Math.PI * 5;
+        return p[0].clone().addScaledVector(out, 0.8 + i * 0.05 + Math.cos(a) * 0.7).addScaledVector(along, Math.sin(a) * 0.7 + i * 0.12);
+      });
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(twist), 48, 0.6, 6), this.materials.rod));
+    }
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_nail_end_${side}`), g);
+  }
+
   /** 上腕の橈骨神経。点ごとに、属する骨片のいまの位置へ動かしてから結ぶ */
   private addRadialNerve(ctx: SceneContext, side: Side, hurt: boolean, over: boolean): void {
     const key = over ? "radial_nerve_over" : "radial_nerve";
@@ -2455,8 +2502,8 @@ export class Implants {
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
   }
 
-  private sheetPath(ctx: SceneContext, key: string, side: Side): SheetPoint[] {
-    return this.bellyPath(ctx, key, 9, side).map((q, i) => {
+  private sheetPath(ctx: SceneContext, key: string, side: Side, n = 9): SheetPoint[] {
+    return this.bellyPath(ctx, key, n, side).map((q, i) => {
       const m = ctx.atlas.landmark(`${key}${i + 1}_${side}`).meta as { ax: number; ay: number; az: number };
       return { ...q, across: new THREE.Vector3(m.ax, m.ay, m.az) };
     });

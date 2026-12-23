@@ -8100,6 +8100,617 @@
       "method": "auto"
     },
     {
+      "id": "iliopsoas1_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 1",
+      "name_ja": "腸腰筋 1",
+      "position": [
+        -89.97,
+        128.11,
+        4.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 1.5,
+        "ax": -0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas2_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 2",
+      "name_ja": "腸腰筋 2",
+      "position": [
+        -87.97,
+        116.11,
+        8.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 4.0,
+        "ax": -0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas3_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 3",
+      "name_ja": "腸腰筋 3",
+      "position": [
+        -85.97,
+        95.11,
+        14.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 19.0,
+        "h": 7.0,
+        "ax": -0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas4_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 4",
+      "name_ja": "腸腰筋 4",
+      "position": [
+        -85.97,
+        65.11,
+        30.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.0,
+        "h": 8.0,
+        "ax": -0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas5_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 5",
+      "name_ja": "腸腰筋 5",
+      "position": [
+        -87.97,
+        36.11,
+        44.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 7.0,
+        "ax": -1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas6_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 6",
+      "name_ja": "腸腰筋 6",
+      "position": [
+        -87.97,
+        10.11,
+        42.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 6.0,
+        "ax": -1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas7_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 7",
+      "name_ja": "腸腰筋 7",
+      "position": [
+        -87.97,
+        -17.89,
+        30.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 5.0,
+        "ax": -1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas8_R",
+      "bone": "hip_R",
+      "name_en": "Iliopsoas, point 8",
+      "name_ja": "腸腰筋 8",
+      "position": [
+        -86.97,
+        -41.89,
+        6.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 4.0,
+        "ax": -1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas9_R",
+      "bone": "femur_R",
+      "name_en": "Iliopsoas, point 9",
+      "name_ja": "腸腰筋 9",
+      "position": [
+        -96.12,
+        -65.53,
+        -20.77
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.0,
+        "ax": -1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "gluteus_medius1_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 1",
+      "name_ja": "中殿筋 1",
+      "position": [
+        -129.8,
+        139.11,
+        -9.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 1.0,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius2_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 2",
+      "name_ja": "中殿筋 2",
+      "position": [
+        -141.79,
+        128.11,
+        -7.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 32.0,
+        "h": 2.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius3_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 3",
+      "name_ja": "中殿筋 3",
+      "position": [
+        -149.36,
+        110.11,
+        -6.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 37.0,
+        "h": 4.0,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius4_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 4",
+      "name_ja": "中殿筋 4",
+      "position": [
+        -144.85,
+        86.11,
+        -6.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 34.0,
+        "h": 6.0,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius5_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 5",
+      "name_ja": "中殿筋 5",
+      "position": [
+        -147.07,
+        60.11,
+        -7.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 27.0,
+        "h": 7.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius6_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 6",
+      "name_ja": "中殿筋 6",
+      "position": [
+        -146.73,
+        36.11,
+        -8.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 20.0,
+        "h": 6.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius7_R",
+      "bone": "hip_R",
+      "name_en": "Gluteus medius, point 7",
+      "name_ja": "中殿筋 7",
+      "position": [
+        -145.28,
+        16.11,
+        -9.97
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 4.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius8_R",
+      "bone": "femur_R",
+      "name_en": "Gluteus medius, point 8",
+      "name_ja": "中殿筋 8",
+      "position": [
+        -145.55,
+        -10.26,
+        -7.58
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 1.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "femoral_cerclage1_1_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 1",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 1",
+      "position": [
+        -113.47,
+        -93.56,
+        16.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_2_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 2",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 2",
+      "position": [
+        -120.68,
+        -94.5,
+        15.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_3_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 3",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 3",
+      "position": [
+        -125.98,
+        -95.41,
+        10.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_4_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 4",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 4",
+      "position": [
+        -128.92,
+        -96.12,
+        2.96
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_5_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 5",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 5",
+      "position": [
+        -128.07,
+        -96.44,
+        -5.52
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_6_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 6",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 6",
+      "position": [
+        -120.34,
+        -95.67,
+        -9.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_7_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 7",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 7",
+      "position": [
+        -113.47,
+        -94.93,
+        -10.89
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_8_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 8",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 8",
+      "position": [
+        -106.45,
+        -94.0,
+        -9.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_9_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 9",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 9",
+      "position": [
+        -100.56,
+        -93.05,
+        -4.7
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_10_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 10",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 10",
+      "position": [
+        -97.67,
+        -92.33,
+        2.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_11_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 11",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 11",
+      "position": [
+        -99.17,
+        -92.1,
+        11.09
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_12_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 1, point 12",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 12",
+      "position": [
+        -106.17,
+        -92.73,
+        15.55
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_1_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 1",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 1",
+      "position": [
+        -111.82,
+        -107.51,
+        19.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_2_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 2",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 2",
+      "position": [
+        -118.84,
+        -108.43,
+        18.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_3_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 3",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 3",
+      "position": [
+        -123.99,
+        -109.31,
+        13.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_4_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 4",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 4",
+      "position": [
+        -126.26,
+        -109.94,
+        6.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_5_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 5",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 5",
+      "position": [
+        -126.61,
+        -110.4,
+        -2.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_6_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 6",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 6",
+      "position": [
+        -118.47,
+        -109.56,
+        -5.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_7_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 7",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 7",
+      "position": [
+        -111.82,
+        -108.86,
+        -7.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_8_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 8",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 8",
+      "position": [
+        -104.99,
+        -107.94,
+        -6.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_9_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 9",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 9",
+      "position": [
+        -99.15,
+        -107.01,
+        -1.53
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_10_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 10",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 10",
+      "position": [
+        -96.59,
+        -106.34,
+        5.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_11_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 11",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 11",
+      "position": [
+        -98.6,
+        -106.2,
+        13.51
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_12_R",
+      "bone": "femur_R",
+      "name_en": "Femoral cerclage wire 2, point 12",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 12",
+      "position": [
+        -104.86,
+        -106.74,
+        17.99
+      ],
+      "method": "auto"
+    },
+    {
       "id": "leg_crest1_R",
       "bone": "tibia_R",
       "name_en": "Anterior border of the tibia, level 1",
@@ -28062,6 +28673,617 @@
         84.43,
         24.93,
         21.18
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "iliopsoas1_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 1",
+      "name_ja": "腸腰筋 1",
+      "position": [
+        89.96,
+        127.9,
+        3.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 9.0,
+        "h": 1.5,
+        "ax": 0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas2_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 2",
+      "name_ja": "腸腰筋 2",
+      "position": [
+        87.96,
+        115.9,
+        7.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 4.0,
+        "ax": 0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas3_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 3",
+      "name_ja": "腸腰筋 3",
+      "position": [
+        85.96,
+        94.9,
+        13.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 19.0,
+        "h": 7.0,
+        "ax": 0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas4_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 4",
+      "name_ja": "腸腰筋 4",
+      "position": [
+        85.96,
+        64.9,
+        29.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 15.0,
+        "h": 8.0,
+        "ax": 0.91,
+        "ay": 0.0,
+        "az": 0.41
+      }
+    },
+    {
+      "id": "iliopsoas5_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 5",
+      "name_ja": "腸腰筋 5",
+      "position": [
+        87.96,
+        35.9,
+        43.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 12.0,
+        "h": 7.0,
+        "ax": 1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas6_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 6",
+      "name_ja": "腸腰筋 6",
+      "position": [
+        87.96,
+        9.9,
+        41.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 6.0,
+        "ax": 1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas7_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 7",
+      "name_ja": "腸腰筋 7",
+      "position": [
+        87.96,
+        -18.1,
+        29.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 8.0,
+        "h": 5.0,
+        "ax": 1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas8_L",
+      "bone": "hip_L",
+      "name_en": "Iliopsoas, point 8",
+      "name_ja": "腸腰筋 8",
+      "position": [
+        86.96,
+        -42.1,
+        5.96
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 6.0,
+        "h": 4.0,
+        "ax": 1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "iliopsoas9_L",
+      "bone": "femur_L",
+      "name_en": "Iliopsoas, point 9",
+      "name_ja": "腸腰筋 9",
+      "position": [
+        94.73,
+        -65.45,
+        -19.81
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 5.0,
+        "h": 2.0,
+        "ax": 1.0,
+        "ay": 0.0,
+        "az": 0.0
+      }
+    },
+    {
+      "id": "gluteus_medius1_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 1",
+      "name_ja": "中殿筋 1",
+      "position": [
+        130.13,
+        138.9,
+        -10.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 17.0,
+        "h": 1.0,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius2_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 2",
+      "name_ja": "中殿筋 2",
+      "position": [
+        141.46,
+        127.9,
+        -8.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 32.0,
+        "h": 2.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius3_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 3",
+      "name_ja": "中殿筋 3",
+      "position": [
+        148.51,
+        109.9,
+        -7.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 37.0,
+        "h": 4.0,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius4_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 4",
+      "name_ja": "中殿筋 4",
+      "position": [
+        144.29,
+        85.9,
+        -7.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 34.0,
+        "h": 6.0,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius5_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 5",
+      "name_ja": "中殿筋 5",
+      "position": [
+        145.49,
+        59.9,
+        -8.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 27.0,
+        "h": 7.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius6_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 6",
+      "name_ja": "中殿筋 6",
+      "position": [
+        144.2,
+        35.9,
+        -9.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 20.0,
+        "h": 6.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius7_L",
+      "bone": "hip_L",
+      "name_en": "Gluteus medius, point 7",
+      "name_ja": "中殿筋 7",
+      "position": [
+        141.96,
+        15.9,
+        -10.04
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 14.0,
+        "h": 4.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "gluteus_medius8_L",
+      "bone": "femur_L",
+      "name_en": "Gluteus medius, point 8",
+      "name_ja": "中殿筋 8",
+      "position": [
+        144.03,
+        -10.25,
+        -13.46
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 10.0,
+        "h": 1.5,
+        "ax": 0.0,
+        "ay": 0.0,
+        "az": 1.0
+      }
+    },
+    {
+      "id": "femoral_cerclage1_1_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 1",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 1",
+      "position": [
+        113.05,
+        -93.75,
+        16.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_2_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 2",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 2",
+      "position": [
+        120.22,
+        -94.69,
+        15.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_3_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 3",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 3",
+      "position": [
+        125.65,
+        -95.6,
+        10.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_4_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 4",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 4",
+      "position": [
+        128.51,
+        -96.31,
+        3.05
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_5_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 5",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 5",
+      "position": [
+        127.65,
+        -96.62,
+        -5.43
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_6_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 6",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 6",
+      "position": [
+        120.08,
+        -95.88,
+        -9.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_7_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 7",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 7",
+      "position": [
+        113.05,
+        -95.11,
+        -10.8
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_8_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 8",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 8",
+      "position": [
+        106.07,
+        -94.18,
+        -9.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_9_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 9",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 9",
+      "position": [
+        100.51,
+        -93.27,
+        -4.4
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_10_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 10",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 10",
+      "position": [
+        97.65,
+        -92.56,
+        2.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_11_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 11",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 11",
+      "position": [
+        99.02,
+        -92.33,
+        11.03
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage1_12_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 1, point 12",
+      "name_ja": "大腿骨の締結ワイヤー 1 の点 12",
+      "position": [
+        105.75,
+        -92.92,
+        15.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_1_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 1",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 1",
+      "position": [
+        111.41,
+        -107.7,
+        19.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_2_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 2",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 2",
+      "position": [
+        118.43,
+        -108.63,
+        18.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_3_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 3",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 3",
+      "position": [
+        123.52,
+        -109.5,
+        13.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_4_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 4",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 4",
+      "position": [
+        126.44,
+        -110.2,
+        6.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_5_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 5",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 5",
+      "position": [
+        126.02,
+        -110.56,
+        -2.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_6_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 6",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 6",
+      "position": [
+        118.09,
+        -109.76,
+        -5.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_7_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 7",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 7",
+      "position": [
+        111.41,
+        -109.05,
+        -7.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_8_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 8",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 8",
+      "position": [
+        104.63,
+        -108.13,
+        -5.82
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_9_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 9",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 9",
+      "position": [
+        98.77,
+        -107.2,
+        -1.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_10_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 10",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 10",
+      "position": [
+        96.21,
+        -106.53,
+        5.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_11_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 11",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 11",
+      "position": [
+        98.64,
+        -106.46,
+        13.37
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "femoral_cerclage2_12_L",
+      "bone": "femur_L",
+      "name_en": "Femoral cerclage wire 2, point 12",
+      "name_ja": "大腿骨の締結ワイヤー 2 の点 12",
+      "position": [
+        104.62,
+        -106.97,
+        17.81
       ],
       "method": "auto"
     },
