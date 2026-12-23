@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `intradural-extramedullary-tumor` and `intradural-tumor-resection`, with the mass site `intradural` (pushes the cord to the other side inside the dura).
 - `pulled-elbow` and `pulled-elbow-reduction`, with `forearmPronation` and `annularLigament`.
 - `subacromial-impingement` and `subacromial-decompression`, with `shoulderAbduction`, `acromioplasty`, `subacromialBursa` and `acromialSpur`.
 - `suprascapular-neuropathy` and `suprascapular-nerve-decompression`, with `suprascapularNerve` and `transverseScapularLigament`.
