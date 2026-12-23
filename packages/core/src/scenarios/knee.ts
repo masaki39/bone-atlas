@@ -214,6 +214,13 @@ const necrosis = (collapse: number): SceneSpec => ({ ...OCD, fractures: [kneeOst
 /** 骨軟骨柱移植 (左)。膝を曲げ、大腿骨の関節面を前から見る */
 const autograft = (stage: Parameters<typeof kneeOsteochondralAutograft>[1]): SceneSpec => ({ ...OCD, fractures: [kneeOsteochondralAutograft("L", stage)] });
 
+/** 腓骨頭の下のトンネル (左)。膝を外側から見る */
+const PERONEAL_FOCUS = ["popliteus1_L", "popliteal_artery5_L", "popliteal_artery8_L", "tibial_tuberosity_L"];
+const peronealTunnel = (state: { swollen?: boolean; torn?: boolean } = {}): SceneSpec => ({
+  soft: none,
+  jointLigaments: [{ kind: "commonPeronealNerve", side: "L", swollen: state.swollen }, { kind: "peronealTunnel", side: "L", torn: state.torn }],
+});
+
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
     id: "varus-knee",
@@ -3529,6 +3536,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Cartilage defect",
       afterLabel: "Grafted",
       assumptions: [STEP_ASSUMPTION_EN, "The position, size (10 × 19 mm, about 1.5 cm²) and depth (about 3 mm) of the defect", "Where the plugs are taken, and their number, width (8 mm) and length (15 mm)", "Cartilage and bone are not drawn separately. The knee flexion (55°) is chosen so that both sites can be seen"],
+    },
+  },
+  {
+    id: "common-peroneal-neuropathy",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "総腓骨神経の絞扼 (左、腓骨頭の下)",
+    name_en: "Common peroneal nerve entrapment (left, at the fibular neck)",
+    summary: "総腓骨神経 (黄。押されると橙) は、膝のうしろから腓骨の頸部を回って前へ出る。長腓骨筋の起始の線維の縁 (白い帯) の下で押さえられ、手前が腫れる。左膝を外側から見た図で、筋は透かしてある。",
+    points: [
+      "下肢でいちばん多い単神経の障害。骨のすぐ上の浅い所を通るので、外から押されやすい",
+      "足首と足の指を反らす力が落ち (下垂足)、足の外返しも弱くなる。すねの外側から足の甲がしびれる",
+      "足を組む癖、長くしゃがむ・ひざまずく姿勢、ギプス、急な体重の減少、膝の外傷、ガングリオンなどが原因になる",
+      "L5 の神経根の障害と紛らわしい。足の内返しと、股関節を外へ開く力が保たれていれば、総腓骨神経の障害を考える",
+      "まず膝の外側を押さえないようにし、リハビリと装具で待つ。3〜6 か月で良くならない、または悪くなるときは手術を考える",
+    ],
+    groups: GROUPS,
+    focus: PERONEAL_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: peronealTunnel(),
+    after: peronealTunnel({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "神経が押さえられる",
+    assumptions: ["神経の通り道・太さと、枝分かれの位置", "押さえられた所のくびれと、手前の腫れの大きさ", "線維の縁の形と、長腓骨筋の形"],
+    en: {
+      name: "Common peroneal nerve entrapment (left, at the fibular neck)",
+      summary: "The common peroneal nerve (yellow, orange where pressed) runs from behind the knee around the neck of the fibula to the front. It is pressed under the fibrous edge of the peroneus longus origin (white band) and swells just before it. The left knee is seen from the outer side with the muscle translucent.",
+      points: [
+        "This is the most common single-nerve problem of the leg. The nerve lies just over bone near the skin, so it is easily pressed from outside",
+        "Lifting the foot and toes becomes weak (foot drop), as does turning the foot outwards. The outer shin and top of the foot go numb",
+        "Causes include habitual leg crossing, long squatting or kneeling, casts, rapid weight loss, knee injury and ganglion cysts",
+        "It can look like an L5 nerve root problem. Normal strength in turning the foot inwards and moving the hip outwards points to the common peroneal nerve",
+        "Treatment starts by keeping pressure off the outer knee, with rehabilitation and a brace. Surgery is considered if there is no recovery after 3–6 months or it gets worse",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Nerve compressed",
+      assumptions: ["The course and thickness of the nerve and where it divides", "The size of the narrowing and of the swelling before it", "The shape of the fibrous edge and of the peroneus longus"],
+    },
+  },
+  {
+    id: "common-peroneal-nerve-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "総腓骨神経の除圧 (左)",
+    name_en: "Common peroneal nerve decompression (left)",
+    summary: "腓骨頭の下で、神経の上をまたぐ長腓骨筋の起始の線維の縁 (白い帯) を切り開き、筋を前へよけて神経をゆるめる。左膝を外側から見た図で、筋は透かしてある。",
+    points: [
+      "腓骨頭のすぐ下の外側を斜めに切開する。神経は浅い所にあるので、傷つけないように見つけてから進める",
+      "筋膜と、筋の起始の線維の縁を開く。神経が筋の下に入る所まで、しばられていないことを確かめる",
+      "47 件の手術をまとめた報告では、力が落ちていた 34 人のうち 29 人で筋力が 1 段階以上良くなった",
+      "同じ報告では、痛みは 37 人中 31 人で良くなったが、感覚が正常に戻ったのは 42 人中 19 人だった",
+      "けがから手術まで長くたつと、感覚が戻りにくい",
+    ],
+    groups: GROUPS,
+    focus: PERONEAL_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: peronealTunnel({ swollen: true }),
+    after: peronealTunnel({ torn: true }),
+    steps: () => [peronealTunnel({ swollen: true, torn: true })],
+    stepLabels: ["線維の縁を開き、筋を前へよける", "神経の腫れが引く (時間がたってから)"],
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: [STEP_ASSUMPTION, "神経の通り道・太さと、腫れの大きさ", "線維の縁を開く幅と、筋をよける量", "神経の回復には数か月かかる。図は良くなった場合"],
+    en: {
+      name: "Common peroneal nerve decompression (left)",
+      summary: "Just below the head of the fibula, the fibrous edge of the peroneus longus origin (white band) that crosses the nerve is divided, and the muscle is moved forwards to free the nerve. The left knee is seen from the outer side with the muscle translucent.",
+      points: [
+        "A slanting incision is made on the outer side just below the head of the fibula. The nerve lies near the skin, so it is found and protected first",
+        "The fascia and the fibrous edge of the muscle are opened, and the nerve is checked to be free up to where it passes under the muscle",
+        "In a report of 47 operations, strength improved by at least one grade in 29 of 34 patients with weakness",
+        "In the same report pain improved in 31 of 37 patients, but normal feeling returned in only 19 of 42",
+        "Feeling is less likely to return when surgery comes long after the injury",
+      ],
+      steps: ["Open the fibrous edge and move the muscle forwards", "The swelling of the nerve settles (over time)"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Decompressed",
+      assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the nerve and the size of the swelling", "How widely the fibrous edge is opened and how far the muscle is moved", "Nerve recovery takes months. A good recovery is shown"],
     },
   },
 ];
