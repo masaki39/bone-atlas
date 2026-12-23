@@ -1035,6 +1035,15 @@ export function posteriorShoulderDislocation(side: Side, m: { out?: number; dent
   };
 }
 
+/** 腕を外へ上げる (外転。度)。骨頭の中心で上腕骨だけを回す (肩甲骨の動きは入れない) */
+export const shoulderAbduction = (side: Side, deg: number): FractureSpec => ({ bone: `humerus_${side}`, osteotomy: true, fragments: [{ planes: [], rotate: [0, 0, deg] }] });
+
+/** 肩峰形成術: 肩峰の前の下面を、前ほど厚く (前の縁で約 4 mm) 削る (範囲は推定) */
+export function acromioplasty(side: Side): FractureSpec {
+  const planes: CutPlane[] = [{ n: [0, -0.936, 0.351], k: -27.6 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -14 }, { n: [0, 1, 0], k: 25.5 }, { n: [1, 0, 0], k: 5 }];
+  return { bone: `scapula_${side}`, frame: `glenoid_${side}`, osteotomy: true, fragments: [{ planes, removed: true }, { planes: [] }] };
+}
+
 /** 関節窩の前縁の欠損 (前後径 26 mm の約 4 分の 1。推定) */
 const GLENOID_LOSS: CutPlane[] = [{ n: [0, 0, 1], k: 6 }, { n: [1, 0, 0], k: -14 }, { n: [0, -1, 0], k: -8.5 }];
 /** 烏口突起の先端 24 mm (推定)。骨切りの面は突起の軸に垂直 */
