@@ -936,6 +936,16 @@ export function proximalHumerusFracture(side: Side, m: { varus?: number; tuberos
 /** 大結節の単独骨折の面: 腱板の付着部の内側の縁から、外側の皮質へ斜めに抜ける。結節間溝は骨頭の側に残す (推定) */
 const TUBEROSITY_SPLIT: CutPlane = { n: [0.85, 0.48, -0.22], k: 18 };
 
+/** 坐骨結節の骨端の範囲 (寛骨の局所座標): うしろ下の殻。厚さは最大 13 mm ほど (推定) */
+const ISCHIAL_APOPHYSIS: CutPlane[] = [{ n: [0, -0.552, -0.834], k: 52 }, { n: [0, -1, 0], k: 32 }];
+/** はがれた骨端をもどして留めるスクリュー 2 本の入口と先 (寛骨の局所座標。骨の中に収まることをメッシュで確かめた推定) */
+export const ISCHIAL_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-31, -50.5, -44.5], [-31, -18.9, -16.7]], 2: [[-24, -42.5, -48], [-24, -9.4, -18.8]] };
+/** 坐骨結節の骨端の裂離。ハムストリングに引かれて下へずれる。amount: 1 で下へ 22 mm (推定)。0 で整復位 */
+export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `hip_${side}`, fragments: [{ planes: ISCHIAL_APOPHYSIS, pivot: [-32, -48, -42], rotate: [14 * t, 0, 0], shift: [3 * t, -22 * t, 0] }, { planes: [] }] };
+}
+
 /** 上腕骨大結節骨折。骨片が腱板に引かれて後上方へずれる。amount: 1 で上へ 6 mm・後ろへ 5 mm・内へ 4 mm (推定)。0 で整復位 */
 export function greaterTuberosityFracture(side: Side, amount = 1): FractureSpec {
   const t = amount;

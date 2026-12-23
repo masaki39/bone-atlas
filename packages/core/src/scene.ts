@@ -380,6 +380,7 @@ export type ImplantSpec =
   | { kind: "tibialCone"; side: Side } // 人工膝関節の再置換で、脛骨の骨幹端の欠損を埋める多孔質の金属の筒
   | { kind: "revisionStem"; side: Side; bone: "femur" | "tibia" } // 人工膝関節の再置換で、骨幹まで届かせる長いステム
   | { kind: "lesserTuberosityScrews"; side: Side } // 骨頭のへこみへ移した小結節を留める 2 本のスクリュー
+  | { kind: "ischialScrew"; side: Side; index: 1 | 2 } // はがれた坐骨結節の骨端を留めるスクリュー
   | { kind: "hamstringAnchors"; side: Side } // ハムストリングの腱を坐骨結節に縫い付けるアンカーと糸
   | { kind: "femoralAugmentationPlate"; side: Side } // 髄内釘を残して外側に足すプレートと、釘をよけるスクリュー
   | { kind: "tibialRod"; side: Side } // 先天性脛骨偽関節に通す細い髄内のロッド

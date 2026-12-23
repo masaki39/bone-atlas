@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, ISCHIAL_SCREWS } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -676,6 +676,7 @@ export class Implants {
       case "tibialCone":
       case "revisionStem":
       case "lesserTuberosityScrews":
+      case "ischialScrew":
       case "hamstringAnchors":
       case "femoralAugmentationPlate":
       case "tibialRod":
@@ -1198,6 +1199,12 @@ export class Implants {
         return this.addRevisionStem(ctx, spec.side, spec.bone);
       case "lesserTuberosityScrews":
         return this.addLesserTuberosityScrews(ctx, spec.side);
+      case "ischialScrew": {
+        const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
+        const [entry, tip] = ISCHIAL_SCREWS[spec.index];
+        if (f) this.addLagScrewAlong(ctx, `hip_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 5, `ischial-screw${spec.index}-${spec.side}`);
+        return;
+      }
       case "hamstringAnchors":
         return this.addHamstringAnchors(ctx, spec.side);
       case "femoralAugmentationPlate":
@@ -1272,7 +1279,7 @@ export class Implants {
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
       case "hamstrings":
-        return this.addHamstrings(ctx, spec.side, !!spec.torn);
+        return this.addHamstrings(ctx, spec.side, !!spec.torn, !!spec.moved);
       case "gluteusMedius":
         return this.addGluteusMedius(ctx, spec.side, !!spec.torn);
       case "hipMuscles":
@@ -1846,17 +1853,25 @@ export class Implants {
   }
 
   /** ハムストリング (大腿二頭筋長頭・半腱様筋・半膜様筋) と坐骨神経。torn: 坐骨結節からはがれ、下へ縮む (通り道・太さ・縮む量は推定) */
-  private addHamstrings(ctx: SceneContext, side: Side, torn: boolean): void {
+  private addHamstrings(ctx: SceneContext, side: Side, torn: boolean, follow = false): void {
     const f = limbAxes(ctx.atlas, `femur_${side}`);
     if (!f) return;
     const g = new THREE.Group();
     g.name = `hamstrings-${side}`;
+    const hf = limbAxes(ctx.atlas, `hip_${side}`);
+    // follow: 起始は、はがれて動いた坐骨結節の骨端に付いていく
+    const frag = follow && hf ? ctx.segmentFor(`hip_${side}`, fromLocal(hf, [-32, -50, -42])) : null;
+    const home = ctx.segmentFor(`hip_${side}`, ctx.local(`ischial_spine_${side}`));
+    frag?.updateWorldMatrix(true, false);
+    home.updateWorldMatrix(true, false);
     for (const [name, points, from, to] of HAMSTRINGS) {
       // 縮む量は、起始で最も大きく、停止で 0
       const path = points.map(([l, u, a, w, h]): BellyPoint => {
         const t = Math.max(0, Math.min(1, (u + 400) / 385));
         const drop = torn ? HAMSTRING_GAP * t ** 1.5 : 0;
-        return { p: v3(fromLocal(f, [l, u - drop, a + (torn ? 6 * t ** 4 : 0)])), w, h: h * (torn && h > 6 ? 1.12 : 1) };
+        const p = v3(fromLocal(f, [l, u - drop, a + (torn ? 6 * t ** 4 : 0)]));
+        if (frag) p.lerp(home.worldToLocal(frag.localToWorld(p.clone())), t ** 1.5);
+        return { p, w, h: h * (torn && h > 6 ? 1.12 : 1) };
       });
       const across = v3(f.left);
       const part = (q: BellyPoint[], material: THREE.Material, grow: number) => {
@@ -1880,7 +1895,7 @@ export class Implants {
       bare.position.copy(v3(fromLocal(f, [-55, -14, -59])));
       g.add(bare);
     }
-    this.attach(ctx, `hip_${side}`, ctx.local(`ischial_tuberosity_${side}`), g);
+    this.attach(ctx, `hip_${side}`, ctx.local(`${follow ? "ischial_spine" : "ischial_tuberosity"}_${side}`), g);
   }
 
   /** ハムストリングの修復: 坐骨結節の 3 本のアンカーと、腱を押さえる糸 (本数・位置・向きは推定) */

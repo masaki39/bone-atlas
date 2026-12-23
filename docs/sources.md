@@ -663,6 +663,8 @@
 | 硬膜内髄外腫瘍の種類の割合 | 神経鞘腫 47%、髄膜腫 31% (1 施設の報告) | 一致 (全文) | [PMC13607898](https://pmc.ncbi.nlm.nih.gov/articles/PMC13607898) |
 | 髄膜腫の部位と性別 | 胸椎と女性に多い | 一致 (全文) | [PMC2766751](https://pmc.ncbi.nlm.nih.gov/articles/PMC2766751) |
 | 硬膜内髄外腫瘍の全摘出と再手術 | 249 人で全摘出 84.3%、髄液もれの再手術 2%。片側の椎弓切除でも同じくらい取れる | 一致 (全文) | [PMC7775672](https://pmc.ncbi.nlm.nih.gov/articles/PMC7775672) |
+| 坐骨結節の裂離骨折のずれと治療 | 15 mm 未満は多くが保存、15〜20 mm は意見が分かれ、20 mm 超で偽関節の危険が高いという報告 | 一致 (全文) | [PMC12718752](https://pmc.ncbi.nlm.nih.gov/articles/PMC12718752)、[PMC13529377](https://pmc.ncbi.nlm.nih.gov/articles/PMC13529377) |
+| 坐骨結節の裂離骨折の手術後の復帰 | 11 人中 10 人がもとの競技へ、63.6% がほぼもとの水準。1.5 cm を超えたら手術を相談 | 一致 (全文) | [PMC8266717](https://pmc.ncbi.nlm.nih.gov/articles/PMC8266717) |
 
 ## 作者が確認した推定値
 
