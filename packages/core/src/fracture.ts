@@ -1143,6 +1143,34 @@ export function metatarsalStressFracture(side: Side): FractureSpec {
   return { bone: `metatarsal2_${side}`, frame: `ray2_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: back, k: -k - 0.6 }], material: "stress" }] };
 }
 
+/** フライバーグ病の骨頭の傷んだ部分 (第2中足骨の座標。背側寄りの遠位) と、沈む深さ (mm。推定) */
+const FREIBERG: CutPlane = { n: [0, 0.45, 0.893], k: 5 };
+const FREIBERG_SINK = 2;
+/** 背側の楔状骨切り: 底側の頂点と、楔の角度 (文献は 15° か、それより大きく)。遠位の面は傷んだ部分の約 3 mm 近位を通る */
+const FREIBERG_WEDGE = { apex: [0, -7, -5] as Local, tilt: 15, angle: 20 };
+
+/** 第2中足骨頭のフライバーグ病。stage "cut": 頸部の背側を楔状に切り取った状態、"closed": 楔を閉じて骨頭を背側へ起こした状態 */
+export function freibergDisease(side: Side, stage?: "cut" | "closed"): FractureSpec[] {
+  const { apex, tilt, angle } = FREIBERG_WEDGE;
+  const face = (deg: number): CutPlane => {
+    const n: Local = [0, -Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+    return { n, k: dot(n, apex) };
+  };
+  const turn = stage === "closed" ? angle : 0;
+  const r = Math.atan2(FREIBERG.n[1], FREIBERG.n[2]) + (turn * Math.PI) / 180;
+  const move = { pivot: apex, rotate: [-turn, 0, 0] as Local };
+  return [{
+    bone: `metatarsal2_${side}`,
+    frame: `ray2_${side}`,
+    osteotomy: !!stage,
+    fragments: [
+      { planes: [FREIBERG], material: "necrotic", ...move, shift: [0, -FREIBERG_SINK * Math.sin(r), -FREIBERG_SINK * Math.cos(r)] },
+      ...(stage ? [{ planes: [face(tilt)], ...move }, { planes: [face(tilt - angle)], removed: true }] : []),
+      { planes: [] },
+    ],
+  }];
+}
+
 /** 足の舟状骨の疲労骨折の面: 骨の長い向き (内側から外側) に垂直で、中央 1/3 を通る (位置・向きは推定。pipeline/navicular.py と同じ) */
 export const NAVICULAR_STRESS: CutPlane = { n: [0.94, 0, -0.34], k: -8 };
 /** 折れる深さ: 背側の皮質だけ・骨の中まで・反対の皮質まで (下腿の局所座標の高さ。推定) */

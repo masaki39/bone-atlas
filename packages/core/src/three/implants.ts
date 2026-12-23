@@ -666,6 +666,7 @@ export class Implants {
       case "ankleFixatorBars":
       case "pilonPlate":
       case "blountWires":
+      case "freibergWires":
       case "phalanxGraft":
       case "condylarCement":
       case "tibialCone":
@@ -1170,6 +1171,8 @@ export class Implants {
         return this.addPelvicFixatorBars(ctx);
       case "blountWires":
         return this.addBlountWires(ctx, spec.side);
+      case "freibergWires":
+        return this.addFreibergWires(ctx, spec.side);
       case "phalanxGraft":
         return this.addEnchondroma(ctx, spec.side, "graft");
       case "condylarCement":
@@ -1935,6 +1938,17 @@ export class Implants {
     const wires: [Vec3, Vec3][] = [[[-24, -98, 10], [18, -28, 4]], [[24, -98, 6], [-14, -28, 12]]];
     for (const [a, b] of wires) g.add(cylinderBetween(at(a), at(b), 1.2, this.materials.ti));
     this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -30, 5]), g);
+  }
+
+  /** フライバーグ病の楔状骨切りを留める 2 本の鋼線。中足骨の背側から骨頭の底側へ (位置と太さは推定) */
+  private addFreibergWires(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `ray2_${side}`);
+    if (!f) return;
+    const at = (q: Vec3) => v3(fromLocal(f, q));
+    const g = new THREE.Group();
+    g.name = `freiberg-wires-${side}`;
+    for (const s of [1, -1]) g.add(cylinderBetween(at([s * 3 + 1, 11, -20]), at([-s * 2, -1, 2.5]), 0.6, this.materials.ti));
+    this.attach(ctx, `metatarsal2_${side}`, fromLocal(f, [1, 4, -20]), g);
   }
 
   /** 示指の基節骨の内軟骨腫 (軟骨のかたまりと石灰化の点) と、掻き出したあとの空洞、詰めた移植骨のかけら */

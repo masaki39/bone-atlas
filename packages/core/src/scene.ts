@@ -371,6 +371,7 @@ export type ImplantSpec =
   | { kind: "ankleFixatorPins" | "ankleFixatorBars"; side: Side } // 足関節をまたぐ創外固定: 脛骨の 2 本と踵骨を貫く 1 本のピン / ピンをつなぐ棒と留め具
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "blountWires"; side: Side } // ブラント病の脛骨の骨切りを留める、交差する 2 本の鋼線
+  | { kind: "freibergWires"; side: Side } // フライバーグ病の楔状骨切りを留める 2 本の鋼線
   | { kind: "phalanxGraft"; side: Side } // 内軟骨腫を掻き出したあとの空洞に詰める移植骨
   | { kind: "condylarCement"; side: Side } // 骨巨細胞腫を掻き出したあとの空洞に詰めるセメント
   | { kind: "tibialCone"; side: Side } // 人工膝関節の再置換で、脛骨の骨幹端の欠損を埋める多孔質の金属の筒
