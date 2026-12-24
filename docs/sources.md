@@ -827,6 +827,11 @@
 | 立方骨骨折の創外固定 | 踵骨と第4・第5中足骨のピン。6–8 週 | 一致 (全文) | [PMC5961267](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267) |
 | 立方骨骨折の保存治療 | ずれの無いものは免荷ギプス 4–6 週 | 一致 (全文) | [PMC5961267](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267) |
 | 立方骨をまたぐプレート | 踵骨前方突起から第4中足骨へ。4 か月で抜去した 1 例 | 一致 (全文) | [PMC12393304](https://pmc.ncbi.nlm.nih.gov/articles/PMC12393304) |
+| 足の舟状骨骨折の頻度 | 全骨折の 0.5% 未満 | 一致 (全文) | [PMC12058650](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650) |
+| 足の舟状骨の体部骨折の分類 | Sangeorzan 1–3 型。3 型は中央か外側の粉砕 | 一致 (全文) | [PMC12058650](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650)・[PMC13839640](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839640) |
+| 足の舟状骨骨折の手術の目安 | 関節面の不適合 ≥ 2 mm、内側柱の短縮 > 3 mm、開放骨折など | 一致 (全文) | [PMC6923641](https://pmc.ncbi.nlm.nih.gov/articles/PMC6923641) |
+| 足の舟状骨骨折の術後 (38 人) | 距舟関節症 7 (18.4%)、骨壊死 6 (15.8%)、アーチのつぶれ 7 (18.4%)。距舟関節をまたぐ固定で骨壊死 (P = 0.047) と再手術 (P = 0.007) が多い | 一致 (全文) | [PMC12058650](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650) |
+| 足の舟状骨骨折の荷重 | 8 週免荷、12 週で全荷重 (1 例) | 一致 (全文) | [PMC8707129](https://pmc.ncbi.nlm.nih.gov/articles/PMC8707129) |
 
 ## 作者が確認した推定値
 

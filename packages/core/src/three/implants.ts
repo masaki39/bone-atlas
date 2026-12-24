@@ -649,6 +649,7 @@ export class Implants {
       case "elbowLucl":
       case "hamateScrews":
       case "metacarpalBaseWire":
+      case "navicularPlate":
       case "cuboidPlate":
       case "coronoidScrew":
       case "luclAnchor":
@@ -1130,6 +1131,8 @@ export class Implants {
         this.attach(ctx, `metacarpal5_${spec.side}`, a, wire);
         return;
       }
+      case "navicularPlate":
+        return this.addContouredPlate(ctx, { bone: `navicular_${spec.side}`, prefix: "navicular_plate", side: spec.side, points: 5, screws: [1, 2, 4, 5], ends: [2.5, 2.5], radius: 1.1, name: "navicular-plate", lift: 1.3 }, () => ({ half: 2.6 }));
       case "cuboidPlate":
         return this.addContouredPlate(ctx, { bone: `cuboid_${spec.side}`, prefix: "cuboid_plate", side: spec.side, points: 5, screws: [1, 2, 4, 5], ends: [2.5, 2.5], radius: 1.1, name: "cuboid-plate", lift: 0.5 }, () => ({ half: 3 }));
       case "coronoidScrew":
