@@ -20207,6 +20207,518 @@
       "method": "auto"
     },
     {
+      "id": "epl1_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 1",
+      "name_ja": "長母指伸筋腱 1",
+      "position": [
+        -246.54,
+        76.77,
+        7.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl2_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 2",
+      "name_ja": "長母指伸筋腱 2",
+      "position": [
+        -251.78,
+        51.15,
+        15.16
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl3_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 3",
+      "name_ja": "長母指伸筋腱 3",
+      "position": [
+        -256.67,
+        29.84,
+        18.57
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl4_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 4",
+      "name_ja": "長母指伸筋腱 4",
+      "position": [
+        -260.04,
+        15.77,
+        21.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl5_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 5",
+      "name_ja": "長母指伸筋腱 5",
+      "position": [
+        -260.99,
+        4.95,
+        23.32
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl6_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 6",
+      "name_ja": "長母指伸筋腱 6",
+      "position": [
+        -263.73,
+        -3.57,
+        26.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl7_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 7",
+      "name_ja": "長母指伸筋腱 7",
+      "position": [
+        -269.22,
+        -10.99,
+        34.71
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl8_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 8",
+      "name_ja": "長母指伸筋腱 8",
+      "position": [
+        -279.85,
+        -22.6,
+        39.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl9_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 9",
+      "name_ja": "長母指伸筋腱 9",
+      "position": [
+        -290.96,
+        -32.15,
+        47.53
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl10_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 10",
+      "name_ja": "長母指伸筋腱 10",
+      "position": [
+        -299.54,
+        -39.73,
+        54.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl11_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 11",
+      "name_ja": "長母指伸筋腱 11",
+      "position": [
+        -305.04,
+        -44.43,
+        58.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl12_R",
+      "bone": "radius_R",
+      "name_en": "Extensor pollicis longus tendon, point 12",
+      "name_ja": "長母指伸筋腱 12",
+      "position": [
+        -309.04,
+        -48.23,
+        63.33
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl13_R",
+      "bone": "finger1_R",
+      "name_en": "Extensor pollicis longus tendon, point 13",
+      "name_ja": "長母指伸筋腱 13",
+      "position": [
+        -313.54,
+        -59.23,
+        68.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl14_R",
+      "bone": "finger1_R",
+      "name_en": "Extensor pollicis longus tendon, point 14",
+      "name_ja": "長母指伸筋腱 14",
+      "position": [
+        -318.54,
+        -71.73,
+        75.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl15_R",
+      "bone": "finger1_R",
+      "name_en": "Extensor pollicis longus tendon, point 15",
+      "name_ja": "長母指伸筋腱 15",
+      "position": [
+        -320.15,
+        -77.58,
+        80.06
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "eip1_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 1",
+      "name_ja": "示指伸筋腱 1",
+      "position": [
+        -243.54,
+        74.77,
+        8.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip2_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 2",
+      "name_ja": "示指伸筋腱 2",
+      "position": [
+        -249.99,
+        51.65,
+        16.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip3_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 3",
+      "name_ja": "示指伸筋腱 3",
+      "position": [
+        -253.64,
+        29.28,
+        20.54
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip4_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 4",
+      "name_ja": "示指伸筋腱 4",
+      "position": [
+        -255.54,
+        9.77,
+        24.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip5_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 5",
+      "name_ja": "示指伸筋腱 5",
+      "position": [
+        -260.05,
+        -4.14,
+        28.12
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip6_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 6",
+      "name_ja": "示指伸筋腱 6",
+      "position": [
+        -263.35,
+        -23.46,
+        30.94
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip7_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 7",
+      "name_ja": "示指伸筋腱 7",
+      "position": [
+        -273.48,
+        -42.99,
+        38.09
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip8_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 8",
+      "name_ja": "示指伸筋腱 8",
+      "position": [
+        -279.54,
+        -63.23,
+        41.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip9_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon, point 9",
+      "name_ja": "示指伸筋腱 9",
+      "position": [
+        -284.55,
+        -82.39,
+        48.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved1_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 1",
+      "name_ja": "母指へ移した示指伸筋腱 1",
+      "position": [
+        -243.54,
+        74.77,
+        8.83
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved2_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 2",
+      "name_ja": "母指へ移した示指伸筋腱 2",
+      "position": [
+        -249.99,
+        51.65,
+        16.55
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved3_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 3",
+      "name_ja": "母指へ移した示指伸筋腱 3",
+      "position": [
+        -253.75,
+        29.38,
+        20.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved4_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 4",
+      "name_ja": "母指へ移した示指伸筋腱 4",
+      "position": [
+        -259.77,
+        12.41,
+        22.0
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved5_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 5",
+      "name_ja": "母指へ移した示指伸筋腱 5",
+      "position": [
+        -267.26,
+        -2.13,
+        24.05
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved6_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 6",
+      "name_ja": "母指へ移した示指伸筋腱 6",
+      "position": [
+        -276.02,
+        -17.88,
+        37.01
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved7_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 7",
+      "name_ja": "母指へ移した示指伸筋腱 7",
+      "position": [
+        -286.34,
+        -26.28,
+        44.47
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved8_R",
+      "bone": "radius_R",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 8",
+      "name_ja": "母指へ移した示指伸筋腱 8",
+      "position": [
+        -294.97,
+        -35.01,
+        50.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
       "id": "scaphoid_screw_entry_R",
       "bone": "scaphoid_R",
       "name_en": "Scaphoid screw, distal end",
@@ -50634,6 +51146,518 @@
         35.32
       ],
       "method": "auto"
+    },
+    {
+      "id": "epl1_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 1",
+      "name_ja": "長母指伸筋腱 1",
+      "position": [
+        246.35,
+        76.88,
+        7.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl2_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 2",
+      "name_ja": "長母指伸筋腱 2",
+      "position": [
+        251.96,
+        51.3,
+        14.69
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl3_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 3",
+      "name_ja": "長母指伸筋腱 3",
+      "position": [
+        256.51,
+        30.0,
+        18.37
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl4_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 4",
+      "name_ja": "長母指伸筋腱 4",
+      "position": [
+        259.85,
+        15.88,
+        20.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl5_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 5",
+      "name_ja": "長母指伸筋腱 5",
+      "position": [
+        260.95,
+        5.14,
+        23.13
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl6_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 6",
+      "name_ja": "長母指伸筋腱 6",
+      "position": [
+        263.74,
+        -3.03,
+        26.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl7_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 7",
+      "name_ja": "長母指伸筋腱 7",
+      "position": [
+        269.08,
+        -10.4,
+        34.44
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl8_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 8",
+      "name_ja": "長母指伸筋腱 8",
+      "position": [
+        279.48,
+        -22.52,
+        39.02
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl9_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 9",
+      "name_ja": "長母指伸筋腱 9",
+      "position": [
+        290.69,
+        -32.01,
+        47.26
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl10_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 10",
+      "name_ja": "長母指伸筋腱 10",
+      "position": [
+        299.35,
+        -39.62,
+        53.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl11_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 11",
+      "name_ja": "長母指伸筋腱 11",
+      "position": [
+        304.85,
+        -44.32,
+        58.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl12_L",
+      "bone": "radius_L",
+      "name_en": "Extensor pollicis longus tendon, point 12",
+      "name_ja": "長母指伸筋腱 12",
+      "position": [
+        308.85,
+        -48.12,
+        62.91
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl13_L",
+      "bone": "finger1_L",
+      "name_en": "Extensor pollicis longus tendon, point 13",
+      "name_ja": "長母指伸筋腱 13",
+      "position": [
+        313.35,
+        -59.12,
+        68.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl14_L",
+      "bone": "finger1_L",
+      "name_en": "Extensor pollicis longus tendon, point 14",
+      "name_ja": "長母指伸筋腱 14",
+      "position": [
+        318.21,
+        -71.59,
+        75.62
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "epl15_L",
+      "bone": "finger1_L",
+      "name_en": "Extensor pollicis longus tendon, point 15",
+      "name_ja": "長母指伸筋腱 15",
+      "position": [
+        319.83,
+        -77.4,
+        79.76
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.7,
+        "h": 1.0
+      }
+    },
+    {
+      "id": "eip1_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 1",
+      "name_ja": "示指伸筋腱 1",
+      "position": [
+        243.35,
+        74.88,
+        8.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip2_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 2",
+      "name_ja": "示指伸筋腱 2",
+      "position": [
+        250.07,
+        51.86,
+        16.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip3_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 3",
+      "name_ja": "示指伸筋腱 3",
+      "position": [
+        253.6,
+        29.35,
+        20.14
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip4_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 4",
+      "name_ja": "示指伸筋腱 4",
+      "position": [
+        255.35,
+        9.88,
+        24.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip5_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 5",
+      "name_ja": "示指伸筋腱 5",
+      "position": [
+        259.79,
+        -3.53,
+        28.07
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip6_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 6",
+      "name_ja": "示指伸筋腱 6",
+      "position": [
+        263.06,
+        -23.38,
+        30.8
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip7_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 7",
+      "name_ja": "示指伸筋腱 7",
+      "position": [
+        273.43,
+        -42.75,
+        38.03
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip8_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 8",
+      "name_ja": "示指伸筋腱 8",
+      "position": [
+        279.35,
+        -63.03,
+        41.74
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip9_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon, point 9",
+      "name_ja": "示指伸筋腱 9",
+      "position": [
+        284.35,
+        -82.12,
+        48.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved1_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 1",
+      "name_ja": "母指へ移した示指伸筋腱 1",
+      "position": [
+        243.35,
+        74.88,
+        8.41
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved2_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 2",
+      "name_ja": "母指へ移した示指伸筋腱 2",
+      "position": [
+        250.07,
+        51.86,
+        16.42
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved3_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 3",
+      "name_ja": "母指へ移した示指伸筋腱 3",
+      "position": [
+        253.73,
+        29.47,
+        20.02
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved4_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 4",
+      "name_ja": "母指へ移した示指伸筋腱 4",
+      "position": [
+        259.46,
+        12.59,
+        21.98
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved5_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 5",
+      "name_ja": "母指へ移した示指伸筋腱 5",
+      "position": [
+        266.72,
+        -1.62,
+        23.68
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved6_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 6",
+      "name_ja": "母指へ移した示指伸筋腱 6",
+      "position": [
+        276.09,
+        -18.17,
+        36.9
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved7_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 7",
+      "name_ja": "母指へ移した示指伸筋腱 7",
+      "position": [
+        285.9,
+        -26.28,
+        44.22
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
+    },
+    {
+      "id": "eip_moved8_L",
+      "bone": "radius_L",
+      "name_en": "Extensor indicis proprius tendon rerouted to the thumb, point 8",
+      "name_ja": "母指へ移した示指伸筋腱 8",
+      "position": [
+        294.59,
+        -34.85,
+        50.22
+      ],
+      "method": "auto",
+      "meta": {
+        "w": 1.5,
+        "h": 0.9
+      }
     },
     {
       "id": "scaphoid_screw_entry_L",

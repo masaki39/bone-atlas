@@ -1,4 +1,4 @@
-import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -240,6 +240,10 @@ const dipWorn: SceneSpec = { soft: none, fractures: dipArthritis("L") };
 const GALEAZZI: SceneSpec = { soft: none, heading: -70 };
 const GALEAZZI_FOCUS = ["galeazzi_plate1_L", "ulnar_styloid_L", "radial_styloid_L", "metacarpal3_head_L"];
 const galeazzi: SceneSpec = { ...GALEAZZI, fractures: galeazziFracture("L") };
+
+/** 長母指伸筋腱と示指伸筋腱 (左)。手の甲から見る。droop: 母指の IP 関節が曲がる角度 (推定) */
+const THUMB_EXTENSOR = (state: { torn?: boolean; moved?: boolean } = {}, droop = 0): SceneSpec => ({ soft: none, heading: -25, jointLigaments: [{ kind: "thumbExtensor", side: "L", ...state }], fractures: [thumbDroop("L", droop)] });
+const THUMB_EXTENSOR_FOCUS = ["epl2_L", "epl15_L", "eip9_L", "radial_styloid_L"];
 
 /** 背側第1区画 (左)。手首の橈側から見る */
 const QUERVAIN = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 30, jointLigaments: [{ kind: "firstCompartment", side: "L", ...state }] });
@@ -3677,6 +3681,50 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After",
       assumptions: [STEP_ASSUMPTION_EN, "The extent of the excision and the length of fascia left on the wrist side", "The angles before surgery and the 8° left at the PIP joint afterwards", "Skin, flexor tendons, nerves and vessels are not drawn"],
     },
+  },
+  {
+    id: "epl-rupture",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "長母指伸筋腱の断裂 (左)",
+    name_en: "Extensor pollicis longus tendon rupture (left)",
+    summary: "母指の先を伸ばす腱 (EPL) が、手首の背側の骨の出っ張り (リスター結節) を回る所で切れ、母指の先が垂れる。青は示指伸筋腱。左手を手の甲から見た図。",
+    points: ["橈骨遠位端骨折のあとに起こることが多い。419 件を前向きに追った研究では 10 件 (2.4%) で、すべて 3 か月以内だった", "ずれの小さい骨折でも起こる。血流の乏しい所が、狭い腱の通り道で圧迫されたり擦れたりするためと考えられている", "掌側プレートのスクリューの先が背側へ出て、腱を傷めることもある。関節リウマチや腱鞘炎も原因になる", "手のひらを机に置いたまま母指を持ち上げられない。他人が動かせば母指は伸びる", "切れた端は縮んで傷んでいるので、端どうしを縫うのは難しいことが多く、腱の移行か移植で治す"],
+    groups: GROUPS,
+    focus: THUMB_EXTENSOR_FOCUS,
+    hidden: QUERVAIN_HIDDEN,
+    view: "posterior",
+    measures: [],
+    before: THUMB_EXTENSOR(),
+    after: THUMB_EXTENSOR({ torn: true }, 45),
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["腱の通り道と太さ", "切れた端の位置と、縮んだ量", "母指の先が垂れる角度 (45°)", "総指伸筋腱、伸筋支帯、橈骨の骨折は描いていない"],
+    en: { name: "Extensor pollicis longus tendon rupture (left)", summary: "The tendon that straightens the tip of the thumb (EPL) gives way where it turns around Lister’s tubercle on the back of the wrist, and the tip droops. The extensor indicis proprius is shown in blue. The left hand is seen from the back.", points: ["It most often follows a distal radius fracture. In a prospective study of 419 fractures it occurred in 10 (2.4%), all within 3 months", "It can happen even when the fracture is barely displaced. The poorly supplied part of the tendon is thought to be compressed or worn within its narrow tunnel", "Screw tips from a volar plate that protrude dorsally can also damage the tendon. Rheumatoid arthritis and tenosynovitis are other causes", "With the palm flat on a table the thumb cannot be lifted, although someone else can straighten it", "The torn ends retract and degenerate, so direct repair is often not possible. A tendon transfer or graft is used instead"], beforeLabel: "Normal", afterLabel: "Ruptured", assumptions: ["The course and thickness of the tendons", "The position of the torn ends and how far they retract", "The angle at which the tip of the thumb droops (45°)", "The extensor digitorum communis, the extensor retinaculum and the radius fracture are not drawn"] },
+  },
+  {
+    id: "eip-to-epl-transfer",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "示指伸筋腱の移行術 (長母指伸筋腱の再建・左)",
+    name_en: "Extensor indicis transfer for thumb extension (left)",
+    summary: "示指を伸ばす 2 本の腱のうち 1 本 (示指伸筋腱。青) を母指へ回し、切れた長母指伸筋腱の先へ編み込む。左手を手の甲から見た図。",
+    points: ["示指には総指伸筋からの腱も付いているので、1 本を移しても伸ばせる。示指だけを単独で伸ばす力は弱まることがある", "示指伸筋腱は、ほとんどの人で総指伸筋腱の尺側 (小指側) にある (標本 29 本中 28 本)。これを目印に見分ける", "示指の付け根で切り、手首の背側で引き出してから、皮膚の下を母指の中手骨の上まで通す", "張りの決め方が結果を左右する。手首をまっすぐにして、母指を伸ばした位置で縫う。緩いと伸びきらず、強すぎると曲げにくい", "示指と母指を伸ばす動きはふだんから一緒に行うので、新しい動きを覚えやすい"],
+    groups: GROUPS,
+    focus: THUMB_EXTENSOR_FOCUS,
+    hidden: QUERVAIN_HIDDEN,
+    view: "posterior",
+    measures: [],
+    before: THUMB_EXTENSOR({ torn: true }, 45),
+    after: THUMB_EXTENSOR({ moved: true }),
+    steps: () => [THUMB_EXTENSOR({ moved: true }, 45)],
+    stepLabels: ["示指伸筋腱を示指の付け根で切り、母指へ通して編み込む", "母指を伸ばした位置で張りを決めて縫う"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "腱の通り道と太さ", "示指伸筋腱を切る位置と、母指へ通す道筋", "編み込む位置と回数。縫い目は描いていない", "総指伸筋腱と伸筋支帯は描いていない"],
+    en: { name: "Extensor indicis transfer for thumb extension (left)", summary: "One of the two tendons that straighten the index finger (extensor indicis proprius, blue) is rerouted to the thumb and woven into the distal end of the ruptured tendon. The left hand is seen from the back.", points: ["The index finger also has a tendon from the extensor digitorum communis, so it can still straighten after the transfer. Straightening the index finger on its own may become weaker", "The extensor indicis lies on the ulnar side of the communis tendon in almost everyone (28 of 29 specimens), which helps to identify it", "It is cut at the base of the index finger, drawn out at the back of the wrist, and passed under the skin to the thumb metacarpal", "Setting the tension is critical. The tendon is sutured with the wrist straight and the thumb extended. Too loose and the thumb does not straighten fully; too tight and it does not bend well", "The index finger and thumb are normally extended together, so the new movement is easy to learn"], beforeLabel: "Before surgery", afterLabel: "Transferred", steps: ["Cut the extensor indicis at the base of the index finger, pass it to the thumb and weave it in", "Set the tension with the thumb extended and suture"], assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the tendons", "Where the extensor indicis is cut and its route to the thumb", "The site and number of weaves. The sutures are not drawn", "The extensor digitorum communis and extensor retinaculum are not drawn"] },
   },
   {
     id: "de-quervain",

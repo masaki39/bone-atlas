@@ -2970,6 +2970,8 @@ export function rheumatoidFingers(side: Side, m: { drift?: number; flexion?: num
 // ------------------------------------------------------------ 母指
 
 const THUMB_FRAME = "thumbAxis";
+/** 母指の IP 関節で末節骨を曲げる (長母指伸筋腱が切れると、自分では伸ばせなくなる)。flexion: 度 */
+export const thumbDroop = (side: Side, flexion: number): FractureSpec => ({ bone: `finger1_${side}`, frame: `${THUMB_FRAME}_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: -29 }], whole: true }, { planes: [], whole: true, pivot: [-3.5, -29.5, 2.5], rotate: [-flexion, 0, 0] }] });
 
 /** 母指の尺側側副靱帯の断裂で、MP 関節の橈側の縁を支点に、母指が橈側へ開く (radial: 角度。度)。指節骨はまとまって動く。 */
 export function thumbUlnarOpening(side: Side, radial: number): FractureSpec {

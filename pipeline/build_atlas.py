@@ -46,6 +46,7 @@ import triple  # noqa: E402
 import hindfoot_nail  # noqa: E402
 import tarsal_coalition  # noqa: E402
 import first_compartment  # noqa: E402
+import epl  # noqa: E402
 import hallux_rigidus  # noqa: E402
 import dupuytren  # noqa: E402
 import perthes  # noqa: E402
@@ -408,6 +409,7 @@ def main() -> None:
         biceps.add_biceps(lm, meshes, s)
         wrist_extensors.add_wrist_extensors(lm, meshes, s)
         first_compartment.add_first_compartment(lm, meshes, s)
+        epl.add_epl(lm, meshes, s)
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         metacarpal_shaft.add_metacarpal_shaft(lm, meshes[f"metacarpal4_{s}"], meshes[f"metacarpal2_{s}"], s)
