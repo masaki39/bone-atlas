@@ -1,4 +1,4 @@
-import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, shoulderGirdle, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -80,6 +80,14 @@ const outlet = (state: Omit<JointLigamentSpec, "kind" | "side"> = {}, girdle = f
   ghost: ["clavicle_L"],
 });
 const OUTLET_PRESSED = outlet({ swollen: true, moved: true }, true);
+/** 翼状肩甲。左右の肩甲骨を後ろから見比べる */
+const WING_FOCUS = ["T1_body_center", "T10_body_center", "greater_tuberosity_L", "greater_tuberosity_R"];
+const winging = (palsy: boolean, m: Parameters<typeof scapularWinging>[1] = {}, more: JointLigamentSpec[] = []): SceneSpec => ({
+  fractures: scapularWinging("L", m),
+  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "serratus_L"], ...(palsy ? { paralysed: ["serratus_L"] } : {}) },
+  jointLigaments: [{ kind: "longThoracicNerve", side: "L", ...(palsy ? { torn: true } : {}) }, ...more],
+});
+const WINGED = winging(true, { lift: 18, tilt: 12, medial: 16 });
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 肩鎖関節症 (左)。関節を前から大きく写す */
@@ -2392,6 +2400,87 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "How much rib is removed (from just behind the cartilage, leaving about 2 cm at the back) and how much of the scalenes", "The course and thickness of the scalenes and plexus, and the nerves returning to their shape"],
+    },
+  },
+  {
+    id: "scapular-winging",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "翼状肩甲 (左、長胸神経麻痺)",
+    name_en: "Scapular winging (left, long thoracic nerve palsy)",
+    summary: "前鋸筋は、肩甲骨の内側の縁を胸の壁に引き付けている。この筋を動かす長胸神経 (黄。傷むと橙) が麻痺すると、肩甲骨の内側の縁と下の角が、翼のように背中から浮き上がる。",
+    points: [
+      "長胸神経は C5〜C7 から出て、胸の横を前鋸筋の表面に沿って長く下る。浅い所を走るため、打撲や、引き伸ばされること、手術で傷つきやすい",
+      "肩甲骨は内側・上へ寄り、下の角が背骨に近づく。壁を手で押すと浮き上がりがはっきりする",
+      "腕を頭の上へ上げにくくなる。上げるときに肩甲骨を外へ回す力が足りないため",
+      "副神経の麻痺 (僧帽筋) では、逆に肩甲骨が外側・下へ寄る。浮き方の向きで見分ける",
+      "多くは半年から 2 年で自然に良くなる。それまでは可動域を保つ運動をし、弱った筋を引き伸ばさない",
+    ],
+    groups: TOS_GROUPS,
+    focus: WING_FOCUS,
+    hidden: ["C1", "C2"],
+    view: "posterior",
+    measures: [],
+    before: winging(false),
+    after: WINGED,
+    beforeLabel: "正常",
+    afterLabel: "翼状肩甲",
+    assumptions: ["肩甲骨の動く角度 (内側の縁が後ろへ 18°、下の角が後ろへ 12°・内側へ 16°)", "長胸神経の通り道と太さ。前鋸筋のモデルの表面に沿わせて引いた", "腕は下げたまま描いた。僧帽筋・菱形筋などは描いていない"],
+    en: {
+      name: "Scapular winging (left, long thoracic nerve palsy)",
+      summary: "Serratus anterior holds the inner border of the scapula against the chest wall. When its nerve, the long thoracic nerve (yellow, orange when damaged), is paralysed, the inner border and lower tip of the scapula lift off the back like a wing.",
+      points: [
+        "The long thoracic nerve arises from C5–C7 and runs a long way down the side of the chest on the surface of serratus anterior. Lying so shallow, it is easily hurt by a blow, by stretching or during surgery",
+        "The scapula shifts inwards and upwards and its lower tip moves towards the spine. Pushing against a wall makes the winging obvious",
+        "Raising the arm overhead becomes difficult because the scapula can no longer be rotated outwards",
+        "In accessory nerve palsy (trapezius) the scapula shifts outwards and downwards instead, so the direction of winging tells them apart",
+        "Most cases recover on their own between 6 months and 2 years. Until then, exercises keep the range of motion without stretching the weak muscle",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Winged",
+      assumptions: ["How far the scapula turns (inner border 18° back, lower tip 12° back and 16° inwards)", "The course and thickness of the long thoracic nerve, drawn along the surface of the serratus model", "The arm is drawn hanging down. Trapezius, the rhomboids and other muscles are not drawn"],
+    },
+  },
+  {
+    id: "pectoralis-transfer-winging",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "翼状肩甲への大胸筋移行術 (左)",
+    name_en: "Pectoralis major transfer for scapular winging (left)",
+    summary: "大胸筋のうち胸骨から起こる部分を上腕骨から外し、太ももの裏の腱で延ばして、肩甲骨の下の角に付け替える。麻痺した前鋸筋の代わりに、肩甲骨を胸の壁へ引き付ける。",
+    points: [
+      "長く続く麻痺で、待っても神経が戻らないときに考える。神経が押されているだけなら、先に神経をゆるめる手術を行うこともある",
+      "26 例の報告では、腕を前へ上げられる角度が平均 112° から 149° に良くなった",
+      "移した筋は、胸の壁と肩甲骨の間を通す。腱は下の角に開けた孔に通して結ぶ",
+      "移行術がうまくいかなかったときの最後の方法が、肩甲骨を肋骨に固定する手術。浮き上がりは無くなるが、腕の上がる範囲がせまくなる",
+    ],
+    groups: TOS_GROUPS,
+    focus: WING_FOCUS,
+    hidden: ["C1", "C2", "humerus_R", "scapula_R", "clavicle_R"],
+    view: "left",
+    measures: [],
+    before: WINGED,
+    steps: () => [winging(true)],
+    after: { ...winging(true, {}, [{ kind: "pectoralisTransfer", side: "L" }]), ghost: ["humerus_L", "scapula_L"] },
+    stepLabels: ["肩甲骨を胸の壁に押し戻す", "大胸筋の胸骨頭を腱で延ばし、肩甲骨の下の角に付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "移した筋と腱の通り道・幅・厚み", "肩甲骨の動く角度。手術後はもとの位置まで戻ると仮定した", "腱を通す孔と、残した鎖骨から起こる部分は描いていない"],
+    en: {
+      name: "Pectoralis major transfer for scapular winging (left)",
+      summary: "The part of pectoralis major that arises from the sternum is released from the humerus, lengthened with a hamstring tendon and attached to the lower tip of the scapula. It takes over from the paralysed serratus anterior and holds the scapula to the chest wall.",
+      points: [
+        "Considered for long-standing palsy when the nerve has not recovered. If the nerve is only compressed, it may be freed first",
+        "In a report of 26 patients, forward elevation of the arm improved from 112° to 149° on average",
+        "The transferred muscle passes between the chest wall and the scapula. The tendon is looped through a hole in the lower tip and tied",
+        "If the transfer fails, the last resort is fusing the scapula to the ribs. It stops the winging but limits how far the arm can be raised",
+      ],
+      steps: ["Push the scapula back onto the chest wall", "Lengthen the sternal head with a tendon and attach it to the lower tip of the scapula"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After transfer",
+      assumptions: [STEP_ASSUMPTION_EN, "The path, width and thickness of the transferred muscle and tendon", "How far the scapula turns. It is assumed to return to its normal position after surgery", "The hole for the tendon and the clavicular part left in place are not drawn"],
     },
   },
   {

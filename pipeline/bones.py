@@ -154,6 +154,7 @@ class Structure:
     name_ja: str
     kind: str  # muscle / artery / vein / bone / airway
     side: str | None = None
+    keep: float = 1  # 面を減らして残す割合
 
 
 # FJ 番号は isa_element_parts.txt (BodyParts3D 4.0, is_a ツリー) から
@@ -178,4 +179,7 @@ STRUCTURES: list[Structure] = [
     Structure("chest_arteries", ("FJ3411", "FJ3417", "FJ3564", "FJ3483", "FJ3579", "FJ3479"), "FMA3768", "Aortic arch and its branches", "大動脈弓とその枝", "artery"),
     # 上大静脈、左右の腕頭静脈、右の鎖骨下静脈 (左の鎖骨下静脈はこのデータにない)
     Structure("chest_veins", ("FJ3645", "FJ3583", "FJ3482", "FJ3587"), "FMA4720", "Superior vena cava and brachiocephalic veins", "上大静脈・腕頭静脈", "vein"),
+    # 第2〜12肋骨と第2〜7肋軟骨 (右、左)
+    Structure("ribs", tuple("FJ3336 FJ3338 FJ3340 FJ3342 FJ3344 FJ3346 FJ3347 FJ3348 FJ3330 FJ3331 FJ3332 FJ3335 FJ3337 FJ3339 FJ3341 FJ3343 FJ3345 FJ3229 FJ3230 FJ3231 FJ3232 FJ3233 FJ3234 FJ3235 FJ3236 FJ3225 FJ3226 FJ3227 FJ3242 FJ3245 FJ3248 FJ3251 FJ3254 FJ3255".split()), "FMA7480", "Ribs 2–12 and costal cartilages", "第2〜12肋骨・肋軟骨", "bone", None, 0.2),
+    Structure("serratus_L", ("FJ1459M",), "FMA13399", "Left serratus anterior", "前鋸筋(左)", "muscle", "L", 0.1),
 ]

@@ -13,6 +13,7 @@ import { boneClearance, discGap, discImplantParts, rayDistances, type DiscCleara
 import { TUBE, type CutPlane } from "../deform";
 import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
+import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
@@ -768,6 +769,8 @@ export class Implants {
       case "ccLigaments":
       case "sternoclavicular":
       case "thoracicOutlet":
+      case "longThoracicNerve":
+      case "pectoralisTransfer":
       case "aitfl":
       case "wristExtensors":
       case "elbowFlexors":
@@ -1621,6 +1624,24 @@ export class Implants {
         if (!f) return;
         for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
         return;
+      }
+      case "longThoracicNerve": {
+        const g = new THREE.Group();
+        g.name = `long-thoracic-nerve-${spec.side}`;
+        for (const [i, q] of [LONG_THORACIC, ...LONG_THORACIC_ROOTS].entries()) {
+          const line = new THREE.CatmullRomCurve3(q.map((p) => v3(sideOf(spec.side, p))), false, "centripetal").getSpacedPoints(i ? 20 : 90);
+          g.add(new THREE.Mesh(buildTube(line, line.map(() => (i ? 1 : 1.5)), 10, 2), spec.torn && !i ? this.materials.pressedNerve : this.materials.nerve));
+        }
+        return this.attach(ctx, "T1", LONG_THORACIC[0], g);
+      }
+      case "pectoralisTransfer": {
+        const g = new THREE.Group();
+        g.name = `pectoralis-transfer-${spec.side}`;
+        for (const [part, material, end] of [["belly", this.materials.muscle, [6, 14]], ["tendon", this.materials.paleTendon, [10, 1]]] as const) {
+          const q = PECTORALIS_TRANSFER[part].map((x): BellyPoint => ({ p: v3(sideOf(spec.side, x.p)), w: x.w, h: x.h }));
+          g.add(new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 0.92, part === "belly" ? -0.38 : 0).normalize(), [...end]), material));
+        }
+        return this.attach(ctx, "T1", LONG_THORACIC[0], g);
       }
       case "thoracicOutlet":
         return this.addThoracicOutlet(ctx, spec.side, spec.released ? "released" : spec.moved ? "girdle" : spec.swollen ? "tight" : "normal");
