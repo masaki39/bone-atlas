@@ -76,6 +76,7 @@ export const MATERIALS = {
   abscess: () => new THREE.MeshStandardMaterial({ color: 0xb9c24a, roughness: 0.6, transparent: true, opacity: 0.9 }),
   graft: () => new THREE.MeshStandardMaterial({ color: 0xd9824a, roughness: 0.9, transparent: true }),
   /** 血の通わない骨 */
+  fibrous: () => new THREE.MeshStandardMaterial({ color: 0xa9a3c4, roughness: 0.95 }),
   necrotic: () => new THREE.MeshStandardMaterial({ color: 0x8a6f9c, roughness: 0.85 }),
   /** 疲労骨折の線 */
   stress: () => new THREE.MeshStandardMaterial({ color: 0xc8321f, roughness: 0.8 }),

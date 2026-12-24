@@ -92,7 +92,7 @@ export interface FragmentSpec {
   /** 切除する (赤い半透明で残す) */
   removed?: boolean;
   /** 骨ではなく人工関節の部品や、詰めた移植骨、壊死した骨、軟骨として描く (もとの骨の形のまま、材料だけを変える) */
-  material?: "metal" | "polyethylene" | "graft" | "necrotic" | "cartilage" | "stress" | "cement" | "ceramic";
+  material?: "metal" | "polyethylene" | "graft" | "necrotic" | /** 線維性骨異形成の骨 */ "fibrous" | "cartilage" | "stress" | "cement" | "ceramic";
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
@@ -100,8 +100,8 @@ export interface FractureSpec {
   bone: string;
   /** 別の骨の局所座標で書くとき、その骨 (鎖骨骨折で、外側の骨片と一緒に動く肩甲骨と上腕骨など) */
   frame?: string;
-  /** 骨片に分ける前に、骨を前額面で滑らかに曲げる (内反膝など)。from から to (u 座標) の間で曲がり、angle +: 遠位が外側へ (外反) */
-  bend?: { from: number; to: number; angle: number };
+  /** 骨片に分ける前に、骨を前額面で滑らかに曲げる (内反膝など)。from から to (u 座標) の間で曲がり、angle +: 遠位が外側へ (外反)。fine: 曲がる所の面を細かく割る */
+  bend?: { from: number; to: number; angle: number; fine?: boolean };
   /** 骨片に分ける前に、原点のまわりを前額面で滑らかに回す (寛骨臼形成不全など)。原点から from までは angle だけ回り、to で 0 になる。angle +: 上の点が内側へ */
   turn?: { from: number; to: number; angle: number };
   /**

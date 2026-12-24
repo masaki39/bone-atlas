@@ -1,4 +1,4 @@
-import { PROTRUSIO_SHIFT, protrusioAcetabuli } from "../fracture";
+import { PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -93,6 +93,9 @@ const arthritis: SceneSpec = {
 };
 /** 寛骨臼形成不全: 被覆が減る角度と、骨切りで戻す角度 (度) */
 const DYSPLASIA = 20;
+/** 線維性骨異形成 */
+const shepherd = (stage?: "cut" | "closed"): SceneSpec => ({ fractures: [shepherdFemur("L", stage)], soft: none, showResected: false, overlays: OVERLAYS });
+const SHEPHERD_NAIL = [{ kind: "femoralShaftNail" as const, side: "L" as const }, { kind: "femoralLag" as const, side: "L" as const }, ...([2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))];
 /** 寛骨臼底突出 */
 const PROTRUSIO_FOCUS = ["ASIS_L", "pubic_tubercle_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 const protrusio: SceneSpec = { fractures: [protrusioAcetabuli("L"), shiftedFemur("L", PROTRUSIO_SHIFT)], soft: none, ghost: ["hip_L"], overlays: ["ilioischialL"] };
@@ -2679,6 +2682,50 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "焼灼",
     assumptions: [STEP_ASSUMPTION, "芯の位置と大きさ、まわりの硬くなった骨の範囲", "針を入れる位置と向き、太さ (3 mm)", "焼ける範囲 (直径 13 mm)。電極の種類で変わる"],
     en: { name: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)", summary: "Under CT guidance a needle is passed through the lateral cortex to the nidus, which is then heated with an electrode (orange: heated zone). The front half of the femur is removed; seen from the front.", points: ["Placing the needle in the centre of the nidus is critical. In a series of 87 patients, all 9 with poor needle position had a recurrence", "The electrode tip is kept at about 90 °C for around 6 minutes. A tissue sample is often taken first to confirm the diagnosis", "The needle is kept out of the joint to avoid damaging cartilage or causing joint inflammation", "In a long follow-up of 210 patients, 95.2% had no recurrence. Younger patients are more likely to have one", "If part of the nidus remains and the pain returns, ablation can be repeated"], beforeLabel: "Before treatment", afterLabel: "Ablation", steps: ["Advance the needle through the lateral cortex to the edge of the nidus", "Pass the electrode through the needle into the nidus and heat it"], assumptions: [STEP_ASSUMPTION_EN, "The position and size of the nidus and the extent of the dense bone", "The entry point, direction and size (3 mm) of the needle", "The heated zone (13 mm across), which depends on the electrode"] },
+  },
+  {
+    id: "fibrous-dysplasia-femur",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "線維性骨異形成 (左大腿骨、羊飼いの杖変形)",
+    name_en: "Fibrous dysplasia of the femur (left, shepherd's crook deformity)",
+    summary: "骨が線維の組織と未熟な骨に置き換わって弱くなり (紫がかった灰色)、体重で大腿骨の近位が外側へ曲がる。頸体角が小さくなり、脚が短くなる。左の大腿骨を前から見た図。",
+    points: ["GNAS 遺伝子の変異が受精のあとに起こる病気で、親から子へは伝わらない", "1 つの骨だけの型が多く、症状がないまま偶然見つかることもある。いくつもの骨に出る型は変形が進みやすい", "皮膚の色素斑や内分泌の異常を伴うものを McCune-Albright 症候群という", "羊飼いの杖変形は、大腿骨近位に病巣のある 75 例のうち 9 例。複数の骨に出る型に多い", "頸体角が 120° より小さいと、変形がさらに進みやすい"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    hidden: ["patella_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none, overlays: OVERLAYS },
+    after: shepherd(),
+    beforeLabel: "正常",
+    afterLabel: "羊飼いの杖変形",
+    assumptions: ["曲がりの角度と範囲、病巣の広さ", "骨の膨らみと、皮質が薄くなる変化は描いていない"],
+    en: { name: "Fibrous dysplasia of the femur (left, shepherd's crook deformity)", summary: "Bone is replaced by fibrous tissue and immature bone and becomes weak (purple-grey). Body weight bows the proximal femur outwards, reducing the neck-shaft angle and shortening the leg. The left femur is seen from the front.", points: ["It is caused by a GNAS mutation that arises after fertilisation, so it is not inherited", "Disease in a single bone is more common and is often found by chance. Disease in several bones is more likely to deform", "The combination with skin pigmentation and endocrine disease is called McCune-Albright syndrome", "A shepherd's crook deformity was present in 9 of 75 proximal femoral lesions, more often when several bones were involved", "Deformity tends to progress when the neck-shaft angle is below 120°"], beforeLabel: "Normal", afterLabel: "Shepherd's crook deformity", assumptions: ["The angle and extent of the bow and the size of the lesion", "Expansion of the bone and thinning of the cortex are not drawn"] },
+  },
+  {
+    id: "shepherds-crook-correction",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "羊飼いの杖変形の矯正骨切りと髄内釘 (左)",
+    name_en: "Corrective osteotomies and nailing of a shepherd's crook femur (left)",
+    summary: "曲がった大腿骨を 2 か所で切り、外側のくさびを抜いてまっすぐにする。骨頭までスクリューの届く長い髄内釘で、弱い骨の全長を支える。左の大腿骨を前から見た図。",
+    points: ["外反骨切りで頸体角を戻す。9 例の報告では平均 90.5° から 125.6° になった", "病巣は全体に広がっていることが多く、取り切ることより、骨を支えて変形と骨折を防ぐことを目指す", "頸部までスクリューの届く髄内釘が勧められる。プレートやスクリューだけの固定はゆるみやすい。角度付きのプレートで良い成績の報告もある", "髄腔がはっきりせず、出血も多いので難しい手術になる", "治っても病気は残る。上の 9 例のうち 3 例で変形が再発し、もう一度手術をした"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    hidden: ["patella_L"],
+    view: "anterior",
+    measures: [],
+    before: { ...shepherd(), ghost: ["femur_L", "hip_L"] },
+    after: { ...shepherd("closed"), ghost: ["femur_L", "hip_L"], implants: SHEPHERD_NAIL },
+    steps: (_, after) => [{ ...shepherd("cut"), ghost: after.ghost }, ...[0, 1, 2].map((n) => ({ ...after, implants: SHEPHERD_NAIL.slice(0, n) }))],
+    stepLabels: ["2 か所で切り、外側を底辺にしたくさびを抜く", "くさびを閉じて、大腿骨をまっすぐにする", "大転子の先から長い釘を通す", "骨頭へスクリューを入れる", "遠位を 2 本で横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "矯正・固定後",
+    assumptions: [STEP_ASSUMPTION, "曲がりの角度と範囲、病巣の広さ", "骨切りの高さとくさびの大きさ。切る数は変形によって違う", "閉じたあとは正常な骨の形に戻して描いた。実際には曲がりが少し残り、くさびを抜いた分だけ骨が短くなる", "釘とスクリューの位置と太さ。大腿骨骨幹部骨折の髄内釘と同じものを描いた"],
+    en: { name: "Corrective osteotomies and nailing of a shepherd's crook femur (left)", summary: "The bowed femur is cut at two levels and lateral wedges are removed to straighten it. A long nail with a screw into the femoral head supports the whole length of the weak bone. The left femur is seen from the front.", points: ["Valgus osteotomy restores the neck-shaft angle. In a report on nine patients it rose from a mean of 90.5° to 125.6°", "The lesion is often too extensive to remove. The aim is to support the bone and prevent deformity and fracture", "A nail with fixation into the neck is recommended, because screws or plates alone tend to fail. Good results have also been reported with angled blade plates", "It is demanding surgery because the canal is poorly defined and bleeding can be heavy", "The disease remains after surgery. In three of the nine patients the deformity recurred and needed another operation"], beforeLabel: "Before surgery", afterLabel: "Corrected and fixed", steps: ["Cut the bone at two levels and remove laterally based wedges", "Close the wedges to straighten the femur", "Pass a long nail from the tip of the greater trochanter", "Insert a screw into the femoral head", "Lock the nail distally with two screws"], assumptions: [STEP_ASSUMPTION_EN, "The angle and extent of the bow and the size of the lesion", "The levels of the osteotomies and the size of the wedges. The number of cuts depends on the deformity", "After closure the bone is drawn with its normal shape. In reality some bowing remains and the bone is shortened by the wedges removed", "The position and thickness of the nail and screws, which are the same as those drawn for a femoral shaft fracture"] },
   },
   {
     id: "femoral-metastasis",

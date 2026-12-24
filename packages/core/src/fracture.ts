@@ -4381,3 +4381,65 @@ export const FEMORAL_METASTASIS: { center: Local; size: Local } = { center: [8, 
 export function lyticFemur(side: Side): FractureSpec {
   return { bone: `femur_${side}`, fragments: [{ planes: [{ n: [1, 0, 0], k: 4 }, { n: [0.768, -0.64, 0], k: 38.5 }, { n: [0.768, 0.64, 0], k: -40.9 }], removed: true }, { planes: [] }] };
 }
+
+// ------------------------------------------------------------ 線維性骨異形成
+
+/** 羊飼いの杖変形: 大腿骨の近位が外側へ凸に曲がる範囲 (大腿骨の座標の高さ)・角度 (度)・病巣の下の端・膨らみ。推定 */
+export const SHEPHERD = { from: 30, to: -130, angle: -38, tilt: 28, lesion: -128 };
+/** 2 か所の骨切り。くさびの先 (内側の皮質。まっすぐな骨での位置) と角度 (度)。推定 */
+export const SHEPHERD_CUTS: { hinge: [number, number]; angle: number }[] = [{ hinge: [-22, -32], angle: 16 }, { hinge: [-14, -84], angle: 16 }];
+
+/**
+ * 線維性骨異形成の大腿骨 (羊飼いの杖変形)。骨頭は寛骨臼に残り、近位が外側へ曲がって頸体角が減る。
+ * stage: 省略で変形したまま、"cut" で 2 か所から外側を底辺にしたくさびを抜いたところ、
+ * "closed" で閉じたところ (もとの骨の形に戻し、切った線だけを残す。残る曲がりと短縮は描かない)
+ */
+export function shepherdFemur(side: Side, stage?: "cut" | "closed"): FractureSpec {
+  const { from, to, angle, tilt, lesion } = SHEPHERD;
+  const bone = `femur_${side}`;
+  const above = (u: number): CutPlane => ({ n: [0, 1, 0], k: u });
+  if (stage === "closed") {
+    const [a, b] = SHEPHERD_CUTS.map((c) => c.hinge[1]);
+    const gap = (n: number): Local => [0, n, 0]; // 切った線が見えるだけのすき間
+    return { bone, osteotomy: true, fragments: [
+      { planes: [above(a)], material: "fibrous", shift: gap(0.8) },
+      { planes: [above(b)], material: "fibrous" },
+      { planes: [above(lesion)], material: "fibrous", shift: gap(-0.8) },
+      { planes: [], shift: gap(-0.8) },
+    ] };
+  }
+  const mid = (from + to) / 2;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const spin = (l: number, u: number, d: number): Local => [l * Math.cos(rad(d)) - u * Math.sin(rad(d)), l * Math.sin(rad(d)) + u * Math.cos(rad(d)), 0];
+  const turned = (u: number) => {
+    const t = Math.max(0, Math.min(1, (from - u) / (from - to)));
+    return angle * t * t * (3 - 2 * t);
+  };
+  /** 曲げた形の上の点 (`bendPoint` の bend と同じ式) */
+  const bent = (l: number, u: number, a: number): Local => {
+    const p = spin(l, u - mid, turned(u));
+    return [p[0], p[1] + mid, a];
+  };
+  /** 曲げた形の上で、点 (l, u) を通り、骨の軸に垂直な面を extra 度傾けたもの */
+  const across = (l: number, u: number, extra = 0): CutPlane => {
+    const n = spin(0, 1, turned(u) + extra);
+    return { n, k: dot(n, bent(l, u, 0)) };
+  };
+  // 骨頭を元の位置に戻し、膝が体の下に来るように全体を傾ける
+  const head = bent(...HEAD_CENTER);
+  const whole: Turn = { pivot: head, rotate: [0, 0, tilt], shift: HEAD_CENTER.map((v, i) => v - head[i]) as Local };
+  const cuts = stage === "cut" ? SHEPHERD_CUTS : [];
+  return {
+    bone,
+    bend: { from, to, angle, fine: true },
+    ...(stage && { osteotomy: true }),
+    fragments: [
+      ...cuts.flatMap(({ hinge: [l, u], angle: w }): FragmentSpec[] => [
+        { planes: [across(l, u, w / 2)], material: "fibrous", ...whole },
+        { planes: [across(l, u, -w / 2)], removed: true, ...whole },
+      ]),
+      { planes: [across(0, lesion)], material: "fibrous", ...whole },
+      { planes: [], ...whole },
+    ],
+  };
+}

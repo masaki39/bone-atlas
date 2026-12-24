@@ -204,7 +204,7 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
-  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft(), cement: MATERIALS.cement(), ceramic: MATERIALS.ceramic(), necrotic: MATERIALS.necrotic(), cartilage: MATERIALS.meniscus(), stress: MATERIALS.stress() };
+  private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft(), cement: MATERIALS.cement(), ceramic: MATERIALS.ceramic(), necrotic: MATERIALS.necrotic(), fibrous: MATERIALS.fibrous(), cartilage: MATERIALS.meniscus(), stress: MATERIALS.stress() };
   /** 分離部に詰めた移植骨 */
   private graftMaterial = MATERIALS.graft();
   private showResected = true;
@@ -671,7 +671,7 @@ export class AtlasViewer {
     const tint = spec.tint ?? {};
     // 壊死した骨は、もとの骨を半透明にしたときに、中の孔が見えるように透かす
     const see = !!spec.fractures?.some((f) => spec.ghost?.includes(f.bone));
-    Object.assign(this.partMaterials.necrotic, { transparent: see, opacity: see ? 0.55 : 1, depthWrite: !see, needsUpdate: true });
+    for (const m of [this.partMaterials.necrotic, this.partMaterials.fibrous]) Object.assign(m, { transparent: see, opacity: see ? 0.55 : 1, depthWrite: !see, needsUpdate: true });
     for (const bone of new Set([...Object.keys(tint), ...(spec.ghost ?? [])])) {
       this.setBoneStyle(bone, { color: tint[bone], opacity: spec.ghost?.includes(bone) ? GHOST_OPACITY : 1 });
     }
@@ -1102,7 +1102,7 @@ export class AtlasViewer {
     let index: ArrayLike<number> = full.geometry.index!.array;
     let normals: ArrayLike<number> = full.geometry.getAttribute("normal").array;
     if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.waist?.amount || spec.neck?.angle || spec.protrude?.amount) {
-      const bump = spec.bump?.fine ? spec.bump : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : spec.neck ? { center: add(spec.neck.pivot, scale(spec.neck.dir, (spec.neck.from + spec.neck.to) / 2)), radius: 18 } : null; // 面を細かく割る範囲
+      const bump = spec.bump?.fine ? spec.bump : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : spec.neck ? { center: add(spec.neck.pivot, scale(spec.neck.dir, (spec.neck.from + spec.neck.to) / 2)), radius: 18 } : spec.bend?.fine ? { center: [0, (spec.bend.from + spec.bend.to) / 2, 0] as [number, number, number], radius: (spec.bend.from - spec.bend.to) / 2 } : null; // 面を細かく割る範囲
       if (bump) {
         const c = fromLocal(f, bump.center ?? [0, 0, 0]);
         const parents: number[] = [];
