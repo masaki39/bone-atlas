@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `external-tibial-torsion` and `tibial-derotation-osteotomy`, with `tibialTorsion`.
 - `clay-shoveler-fracture` and `spinous-fragment-excision`, with `spinousProcessFracture`.
 - `femoral-neck-stress-compression`, `femoral-neck-stress-tension` and `femoral-neck-stress-fixation`, with `femoralNeckStress`.
 - `scapular-body-fracture` and `scapular-body-plating`, with `scapularBodyFracture` and the `scapularBodyPlate` implant.

@@ -1,4 +1,4 @@
-import { tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -22,6 +22,8 @@ const valgus: SceneSpec = { fractures: distalFemoralValgus("L", { valgus: VALGUS
 const DFO_FOCUS = ["distal_plate10_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 
 /** 下腿の全長を写す */
+const TORSION_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "medial_malleolus_L", "medial_malleolus_R", "plantar_fascia1_5_L"];
+const TIBIAL_TORSION: SceneSpec = { soft: none, fractures: tibialTorsion("L", { excess: 20 }) };
 const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus_L", "medial_malleolus_L"];
 /** 下腿の骨延長と骨移送 (輪状の創外固定) */
 const FRAME_FOCUS = [...SHANK, "plantar_fascia1_5_L"];
@@ -2422,6 +2424,75 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The thickness of the graft (two limbs of 3.6 mm), the width (7 mm) and depth (28 mm) of the tunnel, and the position and direction of the anchors", "Bone tunnels are also used at the patella; one example is shown", "This model has a straight knee, so fixation at 30° of flexion is not shown"],
     },
+  },
+  {
+    id: "external-tibial-torsion",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "脛骨の過度な外旋 (外捻、左)",
+    name_en: "Excessive external tibial torsion (left)",
+    summary: "脛骨が長軸のまわりに強くねじれ、膝を前に向けると足が外を向く。右脚はモデルのもとの向き。",
+    points: [
+      "脛骨のねじれは、膝のうしろの縁の線と、内くるぶし・外くるぶしを結ぶ線のなす角を CT で測る。外向き 24〜30° ほどが正常とされるが、測り方で値が変わる",
+      "足を前に向けて歩くと、代わりに膝が内側を向く。膝蓋骨を外へ引く力が増え、膝の前の痛みや膝蓋骨の不安定の原因になる",
+      "うつ伏せで膝を曲げ、太ももに対する足の向きを見て疑う",
+      "大腿骨の前捻が大きい人にも合併するので、大腿骨と脛骨の両方のねじれを測る",
+      "ねじれだけで症状がなければ手術はしない。痛みがあっても、まず運動療法を続ける",
+    ],
+    groups: [...GROUPS, "foot"],
+    focus: TORSION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: TIBIAL_TORSION,
+    beforeLabel: "正常",
+    afterLabel: "過度な外旋",
+    assumptions: ["もとのモデルに足したねじれ (20°) と、ねじれが起こる範囲 (骨幹の全体に均等)", "もとのモデルの脛骨は、目印から測るとすでに約 35〜38° 外を向いていて、正常の範囲より大きい。CT の測り方とは違う"],
+    en: { name: "Excessive external tibial torsion (left)", summary: "The tibia is twisted strongly about its long axis, so the foot points outwards when the knee faces forwards. The right leg shows the original direction of the model.", points: [
+        "Tibial torsion is measured on CT between the back of the tibial plateau and the line through both malleoli. About 24–30° outwards is considered normal, but the value depends on the method",
+        "Walking with the foot forwards makes the knee point inwards instead. This increases the lateral pull on the patella and can cause pain at the front of the knee and patellar instability",
+        "It is suspected when the foot points outwards relative to the thigh with the patient prone and the knee bent",
+        "It can occur together with excessive femoral anteversion, so torsion is measured in both the femur and the tibia",
+        "Torsion without symptoms is not operated on. Even with pain, exercise therapy comes first",
+      ], beforeLabel: "Normal", afterLabel: "Excessive torsion", assumptions: ["The twist added to the original model (20°) and where it occurs (evenly along the shaft)", "Measured from landmarks, the tibia of the original model already points about 35–38° outwards, more than the normal range. This is not the CT method"] },
+  },
+  {
+    id: "tibial-derotation-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "脛骨の回旋骨切り術 (左、髄内釘)",
+    name_en: "Tibial derotation osteotomy (left, intramedullary nail)",
+    summary: "粗面より下で脛骨を横に切り、足首から下を内へ回してねじれを減らす。髄内釘と横止めスクリューで回旋を止める。",
+    points: [
+      "保存治療を 6 か月以上続けても痛みが強いときに考える。ねじれの目安は 30°・35°・40° 超と報告によって幅がある",
+      "切る高さは粗面の上・骨幹・足首の上から選ぶ。粗面の上で切ると粗面も内へ動くので、粗面が外へずれている人に向く。骨幹で切るなら髄内釘が合う",
+      "内へ回すと総腓骨神経が引き伸ばされる。手術中に神経の働きを見張るか、直す角度が大きいときは神経をゆるめておく",
+      "腓骨も切るかは決まっていない。直す角度が大きいときに考える。この図では切っていない",
+      "膝蓋骨の痛み・不安定に対する総説では、痛みと機能は良くなり、合併症は 12.8% だった。骨がつかない例、一時的な神経の麻痺、コンパートメント症候群の報告がある",
+    ],
+    groups: [...GROUPS, "foot"],
+    focus: TORSION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: TIBIAL_TORSION,
+    steps: (_, after) => [
+      { ...TIBIAL_TORSION, fractures: tibialTorsion("L", { excess: 20, correction: 0 }) },
+      { ...after, implants: [] },
+    ],
+    after: { soft: none, ghost: ["tibia_L"], fractures: tibialTorsion("L", { excess: 20, correction: 20 }), implants: [{ kind: "tibialNail", side: "L" }, ...([1, 2, 3, 4] as const).map((index) => ({ kind: "tibialLock" as const, side: "L" as const, index }))] },
+    stepLabels: ["粗面より下で脛骨を横に切る", "足首から下を内へ回す", "髄内釘を通して横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "もとのモデルに足したねじれと、直す角度 (どちらも 20°)、骨を切る高さ", "腓骨は、直した分だけ全体が少しずつ動くものとして描いた", "髄内釘の長さ・太さと横止めの位置は、このモデルの骨に合わせて決めた値"],
+    en: { name: "Tibial derotation osteotomy (left, intramedullary nail)", summary: "The tibia is cut across below the tubercle, and the leg is turned inwards below the cut to reduce the torsion. A locked nail holds the rotation.", points: [
+        "Considered for severe pain that persists after at least 6 months of conservative treatment. Reported torsion thresholds vary: above 30°, 35° or 40°",
+        "The cut can be made above the tubercle, in the shaft or above the ankle. A cut above the tubercle also moves the tubercle inwards, which suits patients whose tubercle lies too far laterally. A nail suits a cut in the shaft",
+        "Turning the leg inwards stretches the common peroneal nerve. The nerve is monitored during surgery, or released beforehand when the correction is large",
+        "There is no agreement on whether to cut the fibula as well. It is considered for large corrections. It is not cut here",
+        "In a review of patellofemoral pain and instability, pain and function improved and the complication rate was 12.8%. Nonunion, temporary nerve palsy and compartment syndrome have been reported",
+      ], steps: ["Cut the tibia across below the tubercle", "Turn the leg inwards below the cut", "Pass a nail and lock it"], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: [STEP_ASSUMPTION_EN, "The twist added to the original model and the correction (both 20°), and the level of the cut", "The fibula is drawn as if it follows the correction gradually along its whole length", "The length and diameter of the nail and the position of the screws are chosen to fit this model"] },
   },
   {
     id: "tibial-tubercle-transfer",
