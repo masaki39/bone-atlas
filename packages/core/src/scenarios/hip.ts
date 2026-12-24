@@ -1,4 +1,4 @@
-import { insufficiencyFracture, coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -117,6 +117,11 @@ const POSTERIOR: HipPosture = { shift: [11, 24, -51], flexion: 25, adduction: 12
 const OBTURATOR: HipPosture = { shift: [-36, -38, 24], flexion: 35, adduction: -40, internal: -40 };
 const DISLOCATED_FOCUS = ["femoral_head_center_L", "greater_trochanter_L", "ASIS_L", "ischial_tuberosity_L"];
 const outOfJoint = (p: HipPosture): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", p)] });
+/** 人工股関節の後方脱臼 (左) と、デュアルモビリティのカップへの入れ替え */
+const PROSTHESIS_OUT: HipPosture = { shift: [10, 20, -45], flexion: 30, adduction: 12, internal: 30 };
+const prosthesis = (p: HipPosture, implants: SceneSpec["implants"]): SceneSpec => ({ fractures: [prostheticHip("L", p)], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants });
+const THA: NonNullable<SceneSpec["implants"]> = [CUP, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }];
+const DUAL: NonNullable<SceneSpec["implants"]> = [{ kind: "hipStem", side: "L" }, { kind: "acetabularCup", side: "L", head: 44, dual: true }, { kind: "hipHead", side: "L", diameter: 28, dual: 44 }];
 /** 大腿骨頭骨折 (左)。骨片が見えるように、寛骨を透かす */
 const headSplit = (m: Parameters<typeof femoralHeadFracture>[1]): SceneSpec => ({ soft: none, heading: 0, ghost: ["hip_L"], fractures: [femoralHeadFracture("L", m)] });
 const HEAD_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_head_screw1_entry_L"];
@@ -1255,6 +1260,76 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Revised",
       assumptions: [STEP_ASSUMPTION_EN, "How far the stem had sunk (12 mm), and the thickness and extent of the membrane", "The length, thickness and flutes of the long stem are chosen to fit this model", "The lost proximal bone is not drawn. The cup is kept and the new liner is drawn with the same shape"],
     },
+  },
+  {
+    id: "prosthetic-hip-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "人工股関節の後方脱臼 (左)",
+    name_en: "Posterior dislocation of a total hip replacement (left)",
+    summary: "人工股関節の骨頭がカップから外れ、うしろの上へ出る。脚は曲がって内側へひねられ、短く見える。骨盤と大腿骨を透かして、左の外側から見た図。",
+    points: [
+      "後方脱臼が大半で、股関節を深く曲げて内へひねったときに起こる。前方脱臼は、伸ばして外へひねったときに起こる",
+      "頻度は、初回の手術のあとで 0.3〜10%、再置換のあとで最大 28% と報告に幅がある。多くは術後 3 か月以内に起こる",
+      "カップやステムの向き、小さい骨頭、外転筋の弱さ、部品や骨どうしの衝突、後方からの手術が関わる",
+      "腰椎を固定した人は、立つ・座るときに骨盤が動きにくく、脱臼の危険が約 2 倍",
+      "術後 3 か月以内で部品の向きに問題がなければ、徒手整復で治療する。くり返すときは原因を調べて再置換を考える",
+    ],
+    groups: GROUPS,
+    focus: DISLOCATED_FOCUS,
+    hidden: [...DDH_HIDDEN, "femur_R"],
+    view: "left",
+    measures: [],
+    before: prosthesis({}, THA),
+    after: prosthesis(PROSTHESIS_OUT, THA),
+    beforeLabel: "脱臼前",
+    afterLabel: "脱臼",
+    assumptions: ["脱臼した骨頭の位置と、下肢の角度 (屈曲 30°・内転 12°・内旋 30°)", "カップ・ステム・骨頭 (32 mm) の形と寸法", "関節包と筋は描いていない"],
+    en: { name: "Posterior dislocation of a total hip replacement (left)", summary: "The head of the hip replacement has come out of the cup and lies behind and above it. The limb is flexed, turned inwards and looks short. The pelvis and femur are transparent. Seen from the left side.", points: [
+        "Most dislocations are posterior and happen in deep flexion with internal rotation. Anterior dislocation happens in extension with external rotation",
+        "Reported rates vary widely: 0.3–10% after a first replacement and up to 28% after revision. Most happen within 3 months of surgery",
+        "Orientation of the cup and stem, a small head, weak abductors, impingement and a posterior approach all contribute",
+        "After lumbar fusion the pelvis moves less between standing and sitting, and the risk of dislocation is about double",
+        "Within 3 months of surgery, and with well-positioned components, closed reduction is the usual treatment. Recurrent dislocation calls for a search for the cause and possibly revision",
+      ], beforeLabel: "In place", afterLabel: "Dislocated", assumptions: ["The position of the dislocated head and the angles of the limb (30° flexion, 12° adduction, 30° internal rotation)", "The shape and size of the cup, stem and head (32 mm)", "The joint capsule and muscles are not drawn"] },
+  },
+  {
+    id: "dual-mobility-revision",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "hip",
+    name_ja: "くり返す脱臼に対するデュアルモビリティカップへの再置換 (左)",
+    name_en: "Revision to a dual mobility cup for recurrent dislocation (left)",
+    summary: "小さな骨頭が大きなポリエチレンの球の中で動き、その球がさらに金属のカップの中で動く、二重に動く関節に入れ替える。骨盤と大腿骨を透かして、左の外側から見た図。",
+    points: [
+      "外側の球が大きいので、縁を乗り越えるまでの距離 (ジャンプ距離) が長くなり、外れにくい。首が当たるまでの動きも広がる",
+      "ステムがゆるんでいなければ残し、骨頭とカップだけを替えられる。骨頭は 22 mm か 28 mm を使う",
+      "くり返す脱臼に使った報告のまとめでは、再び脱臼したのは 2.5%",
+      "小さな骨頭がポリエチレンの球から抜ける脱臼 (人工関節内脱臼) もあり、同じまとめで 1.6%。徒手整復では戻せず、球を取り替える手術が要る",
+      "人工関節内脱臼の 11 例では、8 例が徒手整復に失敗したあとに起きていた",
+      "ほかに、大きな骨頭、縁を高くしたライナー、部品の向きの修正などの方法がある",
+    ],
+    groups: GROUPS,
+    focus: DISLOCATED_FOCUS,
+    hidden: [...DDH_HIDDEN, "femur_R"],
+    view: "left",
+    measures: [],
+    before: prosthesis(PROSTHESIS_OUT, THA),
+    after: prosthesis({}, DUAL),
+    steps: () => [1, 2, 3].map((n) => prosthesis({ shift: RETRACTED }, DUAL.slice(0, n))),
+    stepLabels: ["骨頭とカップを取り外し、ゆるんでいないステムは残す", "内側を磨いた金属のカップを入れる", "小さな骨頭と、それを包む大きなポリエチレンの球をつける", "整復する"],
+    beforeLabel: "脱臼",
+    afterLabel: "再置換後",
+    assumptions: [STEP_ASSUMPTION, "手術中に大腿骨をよける量", "カップ・ポリエチレンの球 (44 mm)・骨頭 (28 mm) の形と寸法", "もとのカップの向きは正しいものとして、同じ向きに入れ替えた形で示している"],
+    en: { name: "Revision to a dual mobility cup for recurrent dislocation (left)", summary: "The replacement moves twice: a small head turns inside a large polyethylene ball, which in turn moves inside a metal cup. The pelvis and femur are transparent. Seen from the left side.", points: [
+        "The large outer ball has to travel further before it jumps over the rim, so it dislocates less easily. The range before the neck impinges also grows",
+        "A well-fixed stem can stay, and only the head and cup are changed. Heads of 22 or 28 mm are used",
+        "In a pooled analysis of patients revised for recurrent dislocation, 2.5% dislocated again",
+        "The small head can also escape from the polyethylene ball (intraprosthetic dislocation), in 1.6% of the same patients. It cannot be reduced by closed means and needs surgery to replace the ball",
+        "In a study of 11 intraprosthetic dislocations, 8 followed a failed closed reduction",
+        "Alternatives include a larger head, an elevated-rim liner and correcting the position of the components",
+      ], steps: ["Remove the head and cup, keeping the well-fixed stem", "Insert a metal cup with a polished inner surface", "Fit the small head and the large polyethylene ball around it", "Reduce the hip"], beforeLabel: "Dislocated", afterLabel: "Revised", assumptions: [STEP_ASSUMPTION_EN, "How far the femur is retracted during surgery", "The shape and size of the cup, the polyethylene ball (44 mm) and the head (28 mm)", "The new cup is shown in the same orientation, assuming that the original one was correct"] },
   },
   {
     id: "periprosthetic-hip-fracture",

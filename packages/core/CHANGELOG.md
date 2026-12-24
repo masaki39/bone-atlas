@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `prosthetic-hip-dislocation` and `dual-mobility-revision`, with `prostheticHip`. `acetabularCup` takes `dual` and `hipHead` takes `dual` (ball diameter) for dual mobility.
 - `radial-styloid-fracture` and `radial-styloid-screw-fixation`, with `radialStyloidFracture` and the implant `radialStyloidScrew`.
 - `calcaneal-tuberosity-avulsion` and `calcaneal-avulsion-fixation`, with `heelAvulsionFracture` and the implant `heelAvulsionScrew`.
 - `dip-osteoarthritis` and `dip-arthrodesis`, with `dipArthritis` and the implant `dipFusionScrew`.

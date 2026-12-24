@@ -3271,6 +3271,12 @@ export function traumaticHipDislocation(side: Side, posture: HipPosture = {}): F
   return { bone: `femur_${side}`, frame: `hip_${side}`, osteotomy: true, fragments: [{ planes: [], ...hipPosture(posture) }] };
 }
 
+/** 人工股関節 (頸部は切除済み) の大腿骨の位置。ステムと人工骨頭は大腿骨と一緒に動く */
+export function prostheticHip(side: Side, posture: HipPosture = {}): FractureSpec {
+  const base = hipResection(side);
+  return { ...base, fragments: [base.fragments[0], { ...base.fragments[1], ...hipPosture(posture) }] };
+}
+
 /** 大腿骨頭骨折の割れ目 (推定)。骨頭窩を含む前内下方の骨片。pipeline/pipkin.py の NORMAL と同じ向き */
 const HEAD_SPLIT_N: Local = [-0.5494, -0.5494, 0.6294];
 /** 2 枚目は、骨片を骨頭の中に収める面 (頸部の軸に垂直。骨頭の中心から頸部側へ 9 mm) */

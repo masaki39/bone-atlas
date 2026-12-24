@@ -911,7 +911,7 @@ export class Implants {
       case "hipStem":
         return spec.long ? this.addLongHipStem(ctx, spec.side) : this.addHipStem(ctx, spec.side, spec.loose);
       case "hipHead":
-        return this.addHipHead(ctx, spec.side, spec.diameter, spec.loose);
+        return this.addHipHead(ctx, spec.side, spec.diameter, spec.loose, spec.dual);
       case "acetabularCup":
         return this.addCup(ctx, spec);
       case "femoralNail":
@@ -6308,7 +6308,7 @@ export class Implants {
     this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_dist_${side}`), mesh);
   }
 
-  private addHipHead(ctx: SceneContext, side: Side, diameter?: number, loose?: boolean): void {
+  private addHipHead(ctx: SceneContext, side: Side, diameter?: number, loose?: boolean, dual?: number): void {
     const f = this.hipFrame(ctx, side);
     if (!f) return;
     const r = diameter ? diameter / 2 : ctx.atlas.landmark(`femoral_head_center_${side}`).meta?.radius ?? 23;
@@ -6322,6 +6322,15 @@ export class Implants {
       m.position.copy(f.head);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
       g.add(m);
+    }
+    if (dual) {
+      // 骨頭を半分より深く包んで外れないようにした球。首の側に口が開く
+      const [outer, inner, open] = [dual / 2, r + 0.1, Math.PI * 0.68];
+      const arc = (q: number, from: number, to: number) => Array.from({ length: 33 }, (_, i) => from + ((to - from) * i) / 32).map((t) => new THREE.Vector2(Math.max(0, q * Math.sin(t)), q * Math.cos(t)));
+      const ball = new THREE.Mesh(toCreasedNormals(new THREE.LatheGeometry([...arc(inner, 0, open), ...arc(outer, open, 0)], 64), Math.PI / 5), this.materials.polyethylene);
+      ball.position.copy(f.head);
+      ball.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      g.add(ball);
     }
     g.name = `hip-head-${side}`;
     g.userData.axis = dir;
@@ -6520,7 +6529,8 @@ export class Implants {
     };
     const g = new THREE.Group();
     const middle = outer - 3.5;
-    for (const m of [bowl(outer, middle, 0, this.materials.ti), bowl(middle, inner, 1.5, this.materials.polyethylene)]) g.add(m);
+    const shell = spec.dual ? [bowl(outer, inner, 1.5, this.materials.rod)] : [bowl(outer, middle, 0, this.materials.ti), bowl(middle, inner, 1.5, this.materials.polyethylene)];
+    for (const m of shell) g.add(m);
     const open = v3(cupOpening(side, inclination, anteversion));
     for (const m of g.children) {
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), open);
