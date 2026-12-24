@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `mcp-dorsal-dislocation`, `mcp-dislocation-open-reduction`. `mcpDislocation(side, {extension, proximal, dorsal})`; joint ligament kind `mcpVolarPlate` (`moved` / `released`).
 - `radioulnar-synostosis`, `synostosis-derotation-osteotomy`. `radioulnarSynostosis(side, pronation, derotated)`; implants `radioulnarBridge`, `synostosisWires`.
 - `femoral-neck-osteoid-osteoma`, `osteoid-osteoma-ablation`. Implants `osteoidOsteoma`, `ablationNeedle`, `ablationElectrode`; `neckWindow(side)` opens the front of the proximal femur.
 - `epl-rupture`, `eip-to-epl-transfer`. Joint ligament kind `thumbExtensor` (`torn` / `moved`), `thumbDroop(side, flexion)` and landmarks `epl1`–`epl15`, `eip1`–`eip9`, `eip_moved1`–`eip_moved8`.

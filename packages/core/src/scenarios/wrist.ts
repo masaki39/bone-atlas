@@ -1,4 +1,4 @@
-import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -240,6 +240,12 @@ const dipWorn: SceneSpec = { soft: none, fractures: dipArthritis("L") };
 const GALEAZZI: SceneSpec = { soft: none, heading: -70 };
 const GALEAZZI_FOCUS = ["galeazzi_plate1_L", "ulnar_styloid_L", "radial_styloid_L", "metacarpal3_head_L"];
 const galeazzi: SceneSpec = { ...GALEAZZI, fractures: galeazziFracture("L") };
+
+/** 示指の MP 関節の背側脱臼 (左)。橈側から見る */
+const MCP_FOCUS = ["finger2_mp_L", "finger2_mp_axis_L", "finger2_pip_L"];
+const mcp = (m: Parameters<typeof mcpDislocation>[1], plate: { moved?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, fractures: [mcpDislocation("L", m)], jointLigaments: [{ kind: "mcpVolarPlate", side: "L", ...plate }] });
+const MCP_HIDDEN = MALLET_HIDDEN;
+const MCP_OUT = { extension: 12, proximal: 8, dorsal: 12.5 };
 
 /** 長母指伸筋腱と示指伸筋腱 (左)。手の甲から見る。droop: 母指の IP 関節が曲がる角度 (推定) */
 const THUMB_EXTENSOR = (state: { torn?: boolean; moved?: boolean } = {}, droop = 0): SceneSpec => ({ soft: none, heading: -25, jointLigaments: [{ kind: "thumbExtensor", side: "L", ...state }], fractures: [thumbDroop("L", droop)] });
@@ -3088,6 +3094,50 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "A splint is worn for 2 weeks and a removable brace for 4 more. The wire is removed at about 6 weeks",
         "Results are generally good when the joint is restored within 3 weeks. Residual displacement leads to pain and a weaker grip",
       ], steps: ["Pull the fingers to bring the metacarpals back and fit the hamate fragment", "Hold the hamate with fine screws", "Pass a wire across the metacarpal bases to hold the joints"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The hamate fragment and the displacement of the bones", "The number, position and depth of the screws (1.5 mm) and the wire (1.1 mm)", "The reduction is shown as complete"] },
+  },
+  {
+    id: "mcp-dorsal-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "示指 MP 関節の背側脱臼 (左、カプラン病変)",
+    name_en: "Dorsal dislocation of the index MCP joint (left, Kaplan lesion)",
+    summary: "手をついて指が反らされ、基節骨が中手骨頭の背側へ外れる。関節の掌側を支える掌側板 (青) が中手骨から裂けて間にはさまると、手では戻せない。左手を橈側から見た図 (左が掌側)。",
+    points: ["示指に最も多い。手で戻せるものを単純脱臼、戻せないものを複雑脱臼と呼ぶ", "複雑脱臼では、基節骨が中手骨とほぼ平行に重なる (銃剣状)。単純脱臼では強く反り、中手骨にほぼ垂直になる", "手のひらの皮膚のくぼみは、複雑脱臼のしるし。中手骨頭は掌側に触れる", "中手骨頭は、橈側の虫様筋と尺側の屈筋腱の間に挟まれて抜けにくくなる", "強く引っぱると、掌側板が関節に引き込まれて単純脱臼が複雑脱臼に変わることがある。整復は、反らせたまま基節骨を押して試みる"],
+    groups: GROUPS,
+    focus: MCP_FOCUS,
+    hidden: MCP_HIDDEN,
+    view: "left",
+    measures: [],
+    before: mcp({}),
+    after: mcp(MCP_OUT, { moved: true }),
+    beforeLabel: "正常",
+    afterLabel: "複雑脱臼",
+    assumptions: ["ずれの量 (近位へ 8 mm、背側へ 12.5 mm) と反る角度 (12°)", "掌側板の幅・厚さと、はさまった位置", "虫様筋・屈筋腱・側副靱帯は描いていない"],
+    en: { name: "Dorsal dislocation of the index MCP joint (left, Kaplan lesion)", summary: "A fall on the outstretched hand bends the finger back, and the proximal phalanx dislocates onto the back of the metacarpal head. If the volar plate (blue) tears from the metacarpal and becomes trapped, the joint cannot be reduced by hand. The left hand is seen from the thumb side (palm on the left).", points: ["The index finger is affected most often. A dislocation that can be reduced by hand is called simple; one that cannot is complex", "In a complex dislocation the phalanx lies almost parallel to the metacarpal (bayonet position). In a simple one it is strongly extended, almost at right angles", "Dimpling of the palmar skin is a sign of a complex dislocation. The metacarpal head can be felt in the palm", "The metacarpal head is held between the lumbrical on the radial side and the flexor tendons on the ulnar side", "Strong traction can pull the volar plate into the joint and turn a simple dislocation into a complex one. Reduction is attempted by pushing the phalanx while the joint stays extended"], beforeLabel: "Normal", afterLabel: "Complex dislocation", assumptions: ["The displacement (8 mm proximally, 12.5 mm dorsally) and extension (12°)", "The width and thickness of the volar plate and where it is trapped", "The lumbrical, flexor tendons and collateral ligaments are not drawn"] },
+  },
+  {
+    id: "mcp-dislocation-open-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "示指 MP 関節脱臼の観血的整復 (左、背側から)",
+    name_en: "Open reduction of an index MCP dislocation (left, dorsal approach)",
+    summary: "背側から入り、はさまった掌側板 (青) を縦に割って両脇へよけ、基節骨を中手骨頭の上へ戻す。左手を橈側から見た図 (左が掌側)。",
+    points: ["背側からは神経と血管を傷めにくく、骨軟骨の骨折も一緒に治せる。はさまった掌側板がすぐ見える", "掌側からは掌側板を割らずに戻し、縫い直せる。ただし橈側の指神経が中手骨頭に押されて皮膚のすぐ下にあり、切開で傷めやすい", "背側だけで戻らないときは、掌側からの切開を加える", "術後は MP 関節を約 30° 曲げて 2 週間ほど固定し、そのあと伸ばしすぎを防ぐ装具で動かす", "くり返しの徒手整復、治療の遅れ、長い固定は、関節のこわばりにつながる"],
+    groups: GROUPS,
+    focus: MCP_FOCUS,
+    hidden: MCP_HIDDEN,
+    view: "left",
+    measures: [],
+    before: mcp(MCP_OUT, { moved: true }),
+    after: mcp({ extension: -30 }, { released: true }),
+    steps: () => [mcp(MCP_OUT, { moved: true, released: true }), mcp({}, { released: true })],
+    stepLabels: ["背側から入り、掌側板を縦に割って両脇へよける", "基節骨を中手骨頭の上へ戻す", "約 30° 曲げた位置で固定する"],
+    beforeLabel: "脱臼",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "ずれの量と反る角度、戻るときの骨の通り道", "掌側板の幅・厚さと、割れ目の開き", "屈筋腱・側副靱帯・伸筋腱は描いていない"],
+    en: { name: "Open reduction of an index MCP dislocation (left, dorsal approach)", summary: "Through a dorsal approach the trapped volar plate (blue) is split lengthwise and moved aside, and the proximal phalanx is returned onto the metacarpal head. The left hand is seen from the thumb side (palm on the left).", points: ["The dorsal approach avoids the nerves and vessels and also gives access to osteochondral fractures. The trapped plate is seen directly", "The palmar approach allows the plate to be freed without splitting it and to be repaired. However, the metacarpal head pushes the radial digital nerve up under the skin, where the incision can injure it", "If the joint cannot be reduced from the dorsal side alone, a palmar incision is added", "After surgery the joint is splinted in about 30° of flexion for about 2 weeks, then moved in a splint that blocks full extension", "Repeated closed attempts, delayed treatment and long immobilisation lead to stiffness"], beforeLabel: "Dislocated", afterLabel: "Reduced", steps: ["Split the volar plate lengthwise from the dorsal side and move it aside", "Return the phalanx onto the metacarpal head", "Splint in about 30° of flexion"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, extension and path of the phalanx during reduction", "The width and thickness of the volar plate and how far the split opens", "The flexor and extensor tendons and collateral ligaments are not drawn"] },
   },
   {
     id: "pip-dorsal-dislocation-reduction",
