@@ -1042,6 +1042,10 @@
 | 深指屈筋腱の裂離の型 (Leddy-Packer) | I: 手のひら・腱ひも断裂、II: A3 (PIP) の高さ・長い腱ひもは残る、III: A4・大きな骨片 | 一致 (全文) | [PMC13245644](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245644)・[PMC5111013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013) |
 | I 型を手術する時期 | 7〜10 日以内 | 一致 (全文) | [PMC8678645](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678645) |
 | 深指屈筋腱の付け直しの要点 | アンカーは 45° 逆行性、腱の前進は 1 cm まで (quadriga)、ボタン法の糸は 8 週で抜く | 一致 (全文) | [PMC13245644](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245644) |
+| 症状のある凹足の成人に神経の病気がある割合 | 約 3 分の 2 | 引用した報告の全文で確認 (原著は読めていない) | [PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
+| 両足の凹足がシャルコー・マリー・トゥース病である割合 | 78% | 引用した報告の全文で確認 (原著は読めていない) | [PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
+| コールマンのブロックテストの意味と、踵骨も切る条件 | かかとが戻れば前足部が原因。戻りきらないか、第1中足骨の骨切りのあとも内反が残れば踵骨も切る | 一致 (全文) | [PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
+| Dwyer 法の向き・不向き | 軽い内反に向く。1 つの面だけの矯正で、強い変形には足りないことがある | 一致 (全文) | [PMC5467681](https://pmc.ncbi.nlm.nih.gov/articles/PMC5467681)・[PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
 
 ## 作者が確認した推定値
 

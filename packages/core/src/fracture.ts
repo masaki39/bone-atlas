@@ -2064,6 +2064,69 @@ export function clubfoot(side: Side, m: { equinus?: number; varus?: number; addu
   });
 }
 
+// ------------------------------------------------------------ 凹足
+
+/** 踵骨と第1中足骨の骨切りを留めるスクリューの入口と先 (かかとの座標系。推定) */
+export const CAVUS_SCREWS: Record<"heel" | "ray", { bone: string; entry: Local; tip: Local; d: number }> = {
+  heel: { bone: "calcaneus", entry: [-13, -33, -30], tip: [-10, -14, 14], d: 6.5 },
+  ray: { bone: "metatarsal1", entry: [-41, -2.5, 83], tip: [-43.8, -20.5, 91.3], d: 3.5 },
+};
+/** 踵骨の外側を底辺にくさびを抜く骨切り (Dwyer 法) と、第1中足骨の付け根で甲の側のくさびを抜く骨切りの、面の向き・蝶番 (かかとの座標系。推定) */
+const DWYER = { n: HEEL_SLIDE.n, axis: [0, 0.761, -0.649] as Local, hinge: [-31, -21.5, -5.4] as Local };
+const RAY = { n: [0, -0.42, 0.908] as Local, axis: [1, 0, 0] as Local, hinge: [-36, -22.5, 85] as Local };
+const planeAt = (n: Local, p: Local): CutPlane => ({ n, k: n[0] * p[0] + n[1] * p[1] + n[2] * p[2] });
+/** 1 での変形の角度 (度)。plant: 足裏が床に付くように足全体を底屈させる分 */
+const CAVUS = { pitch: 13, talus: 5, mid: 7, adduct: 7, fore: 9, ray: 10, plant: 3 };
+/** 軸 (長さ 1) のまわりの回転 (度) */
+const axisTurn = (axis: Local, angle: number, pivot: Local): Turn & { spin: (v: Local) => Local } => {
+  const [c, s] = [Math.cos((angle * Math.PI) / 180), Math.sin((angle * Math.PI) / 180)];
+  const spin = (v: Local): Local => {
+    const d = axis[0] * v[0] + axis[1] * v[1] + axis[2] * v[2];
+    const x: Local = [axis[1] * v[2] - axis[2] * v[1], axis[2] * v[0] - axis[0] * v[2], axis[0] * v[1] - axis[1] * v[0]];
+    return [0, 1, 2].map((i) => v[i] * c + x[i] * s + axis[i] * d * (1 - c)) as Local;
+  };
+  return { pivot, rotate: eulerOf(spin([1, 0, 0]), spin([0, 1, 0]), spin([0, 0, 1])), spin };
+};
+
+/**
+ * 凹足 (内反凹足)。かかとが起きて内反し、第1列がもっとも強く下を向いて、土踏まずが高くなる。
+ * cavus: 土踏まずの高さの変形 (0〜1)、varus: かかとの内反 (度)、wedge・ray: 踵骨と第1中足骨から抜くくさびの角度 (度)、
+ * stage: open はくさびを抜いただけ、closed は閉じた状態。角度はどれも推定
+ */
+export function cavusFoot(side: Side, m: { cavus?: number; varus?: number; wedge?: number; ray?: number; stage?: "open" | "closed"; rayStage?: "open" | "closed" } = {}): FractureSpec[] {
+  const { cavus: c = 0, varus = 0, wedge = 0, ray = 0, stage, rayStage } = m;
+  const plant: Turn = { pivot: TALAR_DOME, rotate: [CAVUS.plant * c, 0, 0] };
+  const heel: Turn = { pivot: [-8, -2, 4], rotate: [-CAVUS.pitch * c, 0, -varus] };
+  const mid: Turn = { pivot: TALAR_HEAD, rotate: [CAVUS.mid * c, -CAVUS.adduct * c, varus * 0.55] };
+  const fore: Turn = { pivot: TMT_CENTER, rotate: [CAVUS.fore * c, 0, varus * 0.45] };
+  const first: Turn = { pivot: [-32, -12, 73], rotate: [CAVUS.ray * c, 0, 0] };
+  const of = (...t: Turn[]): FragmentSpec => ({ planes: [], ...composeTurns([...t, plant]) });
+  const talus = of({ pivot: [-12, 2, 13], rotate: [-CAVUS.talus * c, 0, 0] });
+  const frame = `heel_${side}`;
+  const dwyer = axisTurn(DWYER.axis, -wedge, DWYER.hinge);
+  const lift = axisTurn(RAY.axis, -ray, RAY.hinge);
+  /** 足の指は床に沿うように、中足骨の頭で反る */
+  const toeUp = (pivot: Local, deg: number): Turn => ({ pivot, rotate: [-deg, 0, 0] });
+  /** くさびを抜く骨: 動かない側・抜くくさび・動く側の順 */
+  const cut = (hold: FragmentSpec, n: Local, back: Local, hinge: Local, t: Turn, closed: boolean, rest: Turn[]): FragmentSpec[] => {
+    return [{ ...of(...(closed ? [t] : []), ...rest), planes: [planeAt(back, hinge)] }, { ...hold, planes: [planeAt(n, hinge)], removed: true }, hold];
+  };
+  return FOOT_BONES.map((b): FractureSpec => {
+    const bone = `${b}_${side}`;
+    const base = { bone, frame, osteotomy: true };
+    if (b === "talus") return { ...base, fragments: [talus] };
+    if (b === "calcaneus") return { ...base, fragments: stage ? cut(of(heel), DWYER.n, axisTurn(DWYER.axis, wedge, DWYER.hinge).spin(DWYER.n), DWYER.hinge, dwyer, stage === "closed", [heel]) : [of(heel)] };
+    if (b === "metatarsal1" || b === "toe1") {
+      const path = [first, fore, mid, heel];
+      const toe = b === "toe1" ? [toeUp([-48, -34, 124], 26 * c - (rayStage === "closed" ? ray : 0))] : [];
+      const moved = of(...toe, ...(rayStage === "closed" ? [lift] : []), ...path);
+      return { ...base, fragments: b === "toe1" || !rayStage ? [moved] : cut(of(...path), RAY.n, axisTurn(RAY.axis, ray, RAY.hinge).spin(RAY.n), RAY.hinge, lift, rayStage === "closed", path) };
+    }
+    const toe = b.startsWith("toe") ? [toeUp([-14, -38, 126], 18 * c)] : [];
+    return { ...base, fragments: [of(...toe, ...(/^(metatarsal|toe)/.test(b) ? [fore] : []), mid, heel)] };
+  });
+}
+
 // ------------------------------------------------------------ 中足部
 
 /** 第2中足骨の基部の内側の角 (リスフラン靱帯が付く所) の裂離骨片 */
