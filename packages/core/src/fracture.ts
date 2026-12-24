@@ -3036,6 +3036,17 @@ const THUMB_FRAME = "thumbAxis";
 /** 母指の IP 関節で末節骨を曲げる (長母指伸筋腱が切れると、自分では伸ばせなくなる)。flexion: 度 */
 export const thumbDroop = (side: Side, flexion: number): FractureSpec => ({ bone: `finger1_${side}`, frame: `${THUMB_FRAME}_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: -29 }], whole: true }, { planes: [], whole: true, pivot: [-3.5, -29.5, 2.5], rotate: [-flexion, 0, 0] }] });
 
+/** 母指の MP 関節の掌側板の通り道 (母指の座標系。[u, a]、最後が基節骨の側)。draped: 単純脱臼で骨頭の先にかかった位置、trapped: 骨頭の背側へ回り込んだ位置 (推定) */
+export const THUMB_VOLAR_PLATE = {
+  home: [[12, 3.4], [8, 5.6], [3.5, 7.4], [-0.5, 6.4], [-4, 5.4]],
+  draped: [[3, 7.6], [-0.8, 6], [-3.4, 1.5], [-3.9, -4], [-3.4, -9]],
+  trapped: [[15, -8.4], [11.5, -9], [7.5, -9.6], [3.5, -9.9], [0, -9.8]],
+} as const;
+/** 母指の MP 関節の背側脱臼。extension: 反る角度 (度)、proximal・dorsal: 基節骨の付け根が近位・背側へずれる量 (mm) */
+export function thumbMpDislocation(side: Side, m: { extension?: number; proximal?: number; dorsal?: number } = {}): FractureSpec {
+  return { bone: `finger1_${side}`, frame: `${THUMB_FRAME}_${side}`, osteotomy: true, fragments: [{ planes: [], pivot: [-0.7, -2, -0.9], rotate: [m.extension ?? 0, 0, 0], shift: [0, m.proximal ?? 0, -(m.dorsal ?? 0)] }] };
+}
+
 /** 母指の尺側側副靱帯の断裂で、MP 関節の橈側の縁を支点に、母指が橈側へ開く (radial: 角度。度)。指節骨はまとまって動く。 */
 export function thumbUlnarOpening(side: Side, radial: number): FractureSpec {
   return { bone: `finger1_${side}`, frame: `${THUMB_FRAME}_${side}`, fragments: [{ planes: [], pivot: [6, 0, 0], rotate: [0, 0, radial] }] };

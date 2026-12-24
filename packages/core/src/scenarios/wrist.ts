@@ -1,3 +1,4 @@
+import { thumbMpDislocation } from "../fracture";
 import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -105,6 +106,11 @@ const mc4Broken: SceneSpec = { fractures: metacarpalShaftFracture("R", { angulat
 const THUMB: SceneSpec = { soft: none, heading: 5 };
 const THUMB_FOCUS = ["thumb_mp_R", "thumb_axis_R", "thumb_ucl_anchor_R"];
 const THUMB_HIDDEN = [...LEFT_ARM, ...[2, 3, 4, 5].flatMap((i) => [`metacarpal${i}_R`, `finger${i}_R`])];
+/** 立った母指の先まで収まるように、末節骨と中手骨の基部を入れる */
+const THUMB_MP_FOCUS = ["thumb_mp_R", "thumb_axis_R", "epl15_R", "epl11_R"];
+const thumbMp = (m: Parameters<typeof thumbMpDislocation>[1], plate: "home" | "draped" | "trapped"): SceneSpec => ({ ...THUMB, fractures: [thumbMpDislocation("R", m)], jointLigaments: [{ kind: "thumbVolarPlate", side: "R", ...(plate === "draped" && { torn: true }), ...(plate === "trapped" && { moved: true }) }] });
+const THUMB_SIMPLE = thumbMp({ extension: 80, proximal: 3, dorsal: 9 }, "draped");
+const THUMB_COMPLEX = thumbMp({ extension: 12, proximal: 8, dorsal: 13.5 }, "trapped");
 const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)], jointLigaments: [{ kind: "thumbUcl", side: "R", torn: true }] };
 
 /** 母指 CM 関節 (左)。手のひらの側を、親指の側へ回って見る */
@@ -3138,6 +3144,52 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "ずれの量と反る角度、戻るときの骨の通り道", "掌側板の幅・厚さと、割れ目の開き", "屈筋腱・側副靱帯・伸筋腱は描いていない"],
     en: { name: "Open reduction of an index MCP dislocation (left, dorsal approach)", summary: "Through a dorsal approach the trapped volar plate (blue) is split lengthwise and moved aside, and the proximal phalanx is returned onto the metacarpal head. The left hand is seen from the thumb side (palm on the left).", points: ["The dorsal approach avoids the nerves and vessels and also gives access to osteochondral fractures. The trapped plate is seen directly", "The palmar approach allows the plate to be freed without splitting it and to be repaired. However, the metacarpal head pushes the radial digital nerve up under the skin, where the incision can injure it", "If the joint cannot be reduced from the dorsal side alone, a palmar incision is added", "After surgery the joint is splinted in about 30° of flexion for about 2 weeks, then moved in a splint that blocks full extension", "Repeated closed attempts, delayed treatment and long immobilisation lead to stiffness"], beforeLabel: "Dislocated", afterLabel: "Reduced", steps: ["Split the volar plate lengthwise from the dorsal side and move it aside", "Return the phalanx onto the metacarpal head", "Splint in about 30° of flexion"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, extension and path of the phalanx during reduction", "The width and thickness of the volar plate and how far the split opens", "The flexor and extensor tendons and collateral ligaments are not drawn"] },
+  },
+  {
+    id: "thumb-mcp-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "母指 MP 関節の背側脱臼 (右)",
+    name_en: "Dorsal dislocation of the thumb MCP joint (right)",
+    summary: "母指が強く反らされ、基節骨が中手骨頭の背側へ外れる。掌側板 (青) は中手骨から裂けて、基節骨と一緒に動く。右の母指を示指の側から見た図で、示指から小指までは隠してある。",
+    points: ["手で戻せる単純脱臼では、基節骨が中手骨とほぼ直角に立つ", "手で戻せない複雑脱臼では、基節骨が中手骨とほぼ平行に並ぶ。掌側板が関節にはさまっている", "単純脱臼をまっすぐ引っぱると、掌側板が関節に入り込んで戻せなくなることがある", "掌側板には 2 つの種子骨がある。X 線で関節の間に種子骨が見えたら、掌側板がはさまったと考える", "長母指屈筋腱や関節包が整復を妨げることもある。手で戻らなければ手術で、はさまったものをよける", "側副靱帯も傷めやすいので、戻したあとに横のゆるみを確かめる"],
+    groups: ["hand"],
+    focus: THUMB_MP_FOCUS,
+    hidden: THUMB_HIDDEN,
+    view: "left",
+    measures: [],
+    before: thumbMp({}, "home"),
+    after: THUMB_COMPLEX,
+    steps: () => [THUMB_SIMPLE],
+    stepLabels: ["強く反らされ、基節骨が背側へ外れて立つ (単純脱臼)", "まっすぐ引っぱると、掌側板が関節に入り込む (複雑脱臼)"],
+    beforeLabel: "正常",
+    afterLabel: "複雑脱臼",
+    assumptions: ["ずれの量と反る角度 (単純脱臼 80°、複雑脱臼 12°)", "掌側板の幅・厚さ・位置と、種子骨の大きさと位置", "屈筋腱・側副靱帯・関節包は描いていない"],
+    en: { name: "Dorsal dislocation of the thumb MCP joint (right)", summary: "The thumb is forced backwards and the proximal phalanx dislocates onto the back of the metacarpal head. The volar plate (blue) tears from the metacarpal and moves with the phalanx. The right thumb is seen from the index side, with the other fingers hidden.", points: ["In a simple dislocation, which can be reduced by hand, the phalanx stands almost at right angles to the metacarpal", "In a complex dislocation, which cannot, the phalanx lies almost parallel to the metacarpal and the volar plate is trapped in the joint", "Pulling a simple dislocation straight can draw the volar plate into the joint and make it irreducible", "The volar plate contains two sesamoid bones. Sesamoids seen within the joint on a radiograph suggest that the plate is trapped", "The flexor pollicis longus tendon or the capsule can also block reduction. If closed reduction fails, the trapped tissue is cleared at surgery", "The collateral ligaments are often injured too, so sideways stability is checked after reduction"], beforeLabel: "Normal", afterLabel: "Complex dislocation", steps: ["The thumb is forced back and the phalanx dislocates dorsally, standing upright (simple)", "Straight traction draws the volar plate into the joint (complex)"], assumptions: ["The displacement and the extension angle (80° simple, 12° complex)", "The width, thickness and position of the volar plate, and the size and position of the sesamoids", "The flexor tendon, collateral ligaments and capsule are not drawn"] },
+  },
+  {
+    id: "thumb-mcp-closed-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "母指 MP 関節脱臼の徒手整復 (右)",
+    name_en: "Closed reduction of a thumb MCP dislocation (right)",
+    summary: "まっすぐ引っぱらず、反らせたまま基節骨の付け根を背側から先へ押し、骨頭を越えてから曲げて戻す。掌側板 (青) が関節にはさまるのを防ぐため。右の母指を示指の側から見た図。",
+    points: ["反らせた角度を保つと、基節骨と中手骨頭が触れたまま動き、掌側板が間に入りにくい", "麻酔や鎮静をして力を抜く。関節に液を入れてふくらませる方法もある", "くり返し無理に戻そうとすると、骨頭を囲む腱や靱帯が締まり、かえって戻らなくなる", "戻ったら X 線で、すき間が広がっていないことと骨折がないことを確かめる", "母指を 2 週間ほど固定し、そのあと少しずつ動かす", "掌側板が治らず、痛みや反りすぎが残ったときは、縫い直すことがある"],
+    groups: ["hand"],
+    focus: THUMB_MP_FOCUS,
+    hidden: THUMB_HIDDEN,
+    view: "left",
+    measures: [],
+    before: THUMB_SIMPLE,
+    after: thumbMp({}, "home"),
+    steps: () => [thumbMp({ extension: 50, proximal: -1, dorsal: 5.5 }, "draped")],
+    stepLabels: ["反らせたまま、基節骨の付け根を背側から先へ押し、骨頭を越えさせる", "曲げながら、関節にはめる"],
+    beforeLabel: "単純脱臼",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "ずれの量と反る角度、戻るときの骨の通り道", "掌側板の幅・厚さ・位置と、種子骨の大きさと位置"],
+    en: { name: "Closed reduction of a thumb MCP dislocation (right)", summary: "Instead of pulling straight, the phalanx is kept extended while its base is pushed distally from behind. Once it clears the metacarpal head, the joint is flexed. This keeps the volar plate (blue) out of the joint. The right thumb is seen from the index side.", points: ["Keeping the joint extended holds the phalanx in contact with the metacarpal head, leaving little room for the plate to slip in", "The muscles are relaxed with anaesthesia or sedation. Distending the joint with fluid can also help", "Repeated forceful attempts tighten the tendons and ligaments around the head and make reduction harder", "After reduction, a radiograph confirms that the joint space is not widened and there is no fracture", "The thumb is splinted for about 2 weeks, then moved gradually", "If the volar plate fails to heal and pain or hyperextension persists, it may be repaired"], beforeLabel: "Simple dislocation", afterLabel: "Reduced", steps: ["Keeping it extended, push the base of the phalanx distally from behind until it clears the head", "Flex the joint to bring it back into place"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, the extension angle and the path of the bone during reduction", "The width, thickness and position of the volar plate, and the size and position of the sesamoids"] },
   },
   {
     id: "pip-dorsal-dislocation-reduction",

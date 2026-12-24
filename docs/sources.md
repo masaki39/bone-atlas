@@ -1101,6 +1101,10 @@
 | 線維性骨異形成の変形の進行 | 頸体角が 120° 未満だと進みやすい | 一致 (全文) | [PMC5382339](https://pmc.ncbi.nlm.nih.gov/articles/PMC5382339/) |
 | 線維性骨異形成の原因 | 受精後に起こる GNAS 遺伝子の変異 | 一致 (全文) | [PMC5932767](https://pmc.ncbi.nlm.nih.gov/articles/PMC5932767/) |
 | 羊飼いの杖変形の固定 | 頸部まで届く髄内釘が勧められる。角度付きのプレートでも良い成績の報告 | 一致 (全文) | [PMC8935334](https://pmc.ncbi.nlm.nih.gov/articles/PMC8935334/)・[PMC5932767](https://pmc.ncbi.nlm.nih.gov/articles/PMC5932767/) |
+| 母指 MP 関節の単純脱臼と複雑脱臼の見分け | 単純は中手骨とほぼ 90°、複雑はほぼ平行 | 一致 (全文) | [PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482/) |
+| 母指 MP 関節の徒手整復 | 反らせてから、基節骨の付け根を背側から押しながら曲げる。まっすぐ引くだけの整復は避ける | 一致 (全文) | [PMC6451795](https://pmc.ncbi.nlm.nih.gov/articles/PMC6451795/) |
+| 母指 MP 関節の整復後の固定 | 2 週間、そのあと少しずつ動かす | 一致 (全文) | [PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482/) |
+| 母指 MP 関節の整復を妨げるもの | 掌側板が主。長母指屈筋腱・種子骨・関節包もある | 一致 (全文) | [PMC4719401](https://pmc.ncbi.nlm.nih.gov/articles/PMC4719401/) |
 
 ## 作者が確認した推定値
 
