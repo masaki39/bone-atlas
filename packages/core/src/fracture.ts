@@ -3839,6 +3839,32 @@ export function tibialPlateauFracture(side: Side, m: { depression?: number; wide
   };
 }
 
+/** 両顆の骨折の線: 顆間隆起から内側・外側の皮質へ下りる 2 本 (逆さの Y) と、骨幹を切り離す斜めの線 (位置は推定) */
+const MEDIAL_PLATEAU: CutPlane = { n: [-0.974, 0.227, 0], k: 1.6 };
+const LATERAL_PLATEAU: CutPlane = { n: [0.947, 0.321, 0], k: 6.4 };
+const PLATEAU_SHAFT: CutPlane = { n: [0.2, -0.98, 0], k: 40 };
+
+export type SchatzkerType = 1 | 2 | 3 | 4 | 5 | 6;
+/**
+ * 脛骨高原骨折の Schatzker 分類。I: 外側の割裂、II: 外側の割裂と陥没、III: 外側の陥没だけ、IV: 内側、
+ * V: 両側 (中央の骨は骨幹とつながったまま)、VI: 両側で、骨幹が切り離される。骨片の動きの量は推定。
+ */
+export function schatzkerFracture(side: Side, type: SchatzkerType): FractureSpec {
+  const bone = `tibia_${side}`;
+  const depressed: FragmentSpec = { planes: [...PLATEAU_BLOCK, { n: [0, 1, 0], k: BLOCK_BOTTOM }], pivot: [10, 0, 0], rotate: [0, 0, -4.8], shift: [0, -8, 0] };
+  const split = tibialPlateauFracture(side, { widening: 6, tilt: 4, depression: 8 });
+  if (type === 1) return { ...split, fragments: split.fragments.slice(1) }; // 関節面の沈む骨片を除く
+  if (type === 2) return split;
+  if (type === 3) return { bone, fragments: [depressed, { planes: [] }] };
+  const medial: FragmentSpec = { planes: [MEDIAL_PLATEAU], pivot: [-14, -50, 0], rotate: [0, 0, 3], shift: [-4, -4, 0] };
+  if (type === 4) return { bone, fragments: [medial, { planes: [] }] };
+  const lateral: FragmentSpec = { planes: [LATERAL_PLATEAU], pivot: [22, -45, 0], rotate: [0, 0, -3], shift: [4, -3, 0] };
+  if (type === 5) return { bone, fragments: [medial, lateral, { planes: [] }] };
+  // 骨幹は足首を支点に傾いて上の端が外側へずれ、骨幹端との間がわずかに開く
+  const shaft: FragmentSpec = { planes: [PLATEAU_SHAFT], pivot: [0, -350, 0], rotate: [0, 0, -1.3], shift: [0, -3, 0] };
+  return { bone, fragments: [shaft, { ...medial, shift: [-4, -1, 0] }, { ...lateral, shift: [4, 0, 0] }, { planes: [] }] };
+}
+
 /** 十字靱帯の断裂で、下腿が足ごと大腿骨に対して前へずれる (mm。後十字靱帯なら負の値で後ろへ)。 */
 export function anteriorTibialTranslation(side: Side, forward: number): FractureSpec[] {
   const move: FragmentSpec = { planes: [], shift: [0, 0, forward] };

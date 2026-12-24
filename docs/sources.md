@@ -1114,6 +1114,8 @@
 | Garden index | 正面で正常 160°。III 型 110 例の平均 135° (±16°) | 一致 (全文) | [PMC8712223](https://pmc.ncbi.nlm.nih.gov/articles/PMC8712223)、[PMC10594693](https://pmc.ncbi.nlm.nih.gov/articles/PMC10594693) |
 | Garden 分類の一致度 | 4 型では見る人による一致が低い (κ 0.03–0.56)。2 群に分けると一致しやすい | κ は一致 (全文)。2 群で一致しやすいことは検索の抜粋 | [PMC12708817](https://pmc.ncbi.nlm.nih.gov/articles/PMC12708817) |
 | 転位のない頸部骨折の後ろへの傾き | 20° 以上で固定がうまくいきにくい | 一致 (全文) | [PMC10771782](https://pmc.ncbi.nlm.nih.gov/articles/PMC10771782) |
+| Schatzker 分類の 6 つの型 | I 外側の割裂、II 外側の割裂と陥没、III 外側の陥没だけ、IV 内側、V 両側 (さかさの Y)、VI 骨幹端と骨幹が離れる | 一致 (全文。原著の内容をまとめた表)。V 型で骨幹とつながることは PMC9371999 の全文。原著 (Schatzker 1979, Clin Orthop 138:94–104) は読めておらず未照合 | [PMC8858541](https://pmc.ncbi.nlm.nih.gov/articles/PMC8858541)、[PMC9371999](https://pmc.ncbi.nlm.nih.gov/articles/PMC9371999) |
+| Schatzker の型の割合 | 188 件の CT で I 12、II 74、III 29、IV 15、V 30、VI 28。同じ型でも前寄りと後ろ寄りがある | 一致 (全文)。原著の 70 件は II 25%・III 36% で、報告によって違う | [PMC5002333](https://pmc.ncbi.nlm.nih.gov/articles/PMC5002333)、[PMC8858541](https://pmc.ncbi.nlm.nih.gov/articles/PMC8858541) |
 
 ## 作者が確認した推定値
 
