@@ -690,6 +690,61 @@ export function hoffaFracture(side: Side, amount = 1): FractureSpec {
   return { bone: `femur_${side}`, frame: `tibia_${side}`, fragments: [{ planes: HOFFA_PLANES, pivot: [22, 28, -18], rotate: [-10 * t, 0, 0], shift: [1.5 * t, 7 * t, -5 * t] }, { planes: [] }] };
 }
 
+export type Ao33Type = "A1" | "A2" | "A3" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
+/** 大腿骨遠位部骨折の AO 分類の図の色: 主な骨片、内側の顆、3 つめの関節面の骨片、骨幹端の粉砕した骨片 */
+export const AO_33_TINTS = ["#e9b949", "#5b9bd5", "#7fb069", "#d9534f"] as const;
+/** 顆間窩から外側・内側の骨幹端の皮質へ抜ける面 (B1・B2)、顆間窩を通る縦の面 (C)。位置は推定 */
+const AO33_LATERAL: CutPlane = { n: [0.917, -0.398, 0], k: 163 };
+const AO33_MEDIAL: CutPlane = { n: [-0.917, -0.398, 0], k: 159.3 };
+const CONDYLE_SPLIT: CutPlane = { n: [1, 0, 0], k: 2 };
+/** 骨幹端の粉砕の上の端 */
+const DISTAL_CRUSH = -322;
+
+/**
+ * 大腿骨遠位部骨折の AO/OTA 分類 (33、2018 年版)。A: 関節外 (A1 裂離、A2 単純、A3 骨幹端の粉砕)。
+ * B: 関節面の一部 (B1 外側顆、B2 内側顆、B3 冠状面)。C: 関節面が骨幹からすべて離れる (C1 どちらも単純、C2 骨幹端が粉砕、C3 関節面も粉砕)。
+ * 膝から下は、A2 以降の骨幹から離れた骨片に付いて動く。骨片の形とずれは推定
+ */
+export function ao33Fracture(side: Side, type: Ao33Type): FractureSpec[] {
+  const [MAIN, MEDIAL, THIRD, CRUSHED] = AO_33_TINTS;
+  const bone = `femur_${side}`;
+  const one = (piece: FragmentSpec): FractureSpec[] => [{ bone, fragments: [{ ...piece, tint: MAIN }, { planes: [] }] }];
+  if (type === "A1") return one({ planes: [{ n: [-1, 0, 0], k: 32 }, { n: [0, 1, 0], k: -391 }, { n: [0, -1, 0], k: 362 }], shift: [-5, -5, 0] });
+  if (type === "B1") return one({ planes: [AO33_LATERAL], pivot: [25, -385, -20], rotate: [0, 0, 5], shift: [4, 6, 0] });
+  if (type === "B2") return one({ planes: [AO33_MEDIAL], pivot: [-25, -385, -20], rotate: [0, 0, -5], shift: [-4, 6, 0] });
+  if (type === "B3") {
+    const hoffa = hoffaFracture(side, 1);
+    return [{ ...hoffa, fragments: [{ ...hoffa.fragments[0], tint: MAIN }, ...hoffa.fragments.slice(1)] }];
+  }
+  const crushed = type === "A3" || type === "C2" || type === "C3";
+  const shift: Local = [0, crushed ? 6 : 3, crushed ? -4 : -3];
+  const distal: Omit<FragmentSpec, "planes"> = { pivot: KNEE, rotate: [-(crushed ? 10 : 7), 0, 0], shift };
+  const beside = (l: number, u: number, a = 0): Omit<FragmentSpec, "planes"> => ({ ...distal, shift: [shift[0] + l, shift[1] + u, shift[2] + a] });
+  const across: Local = [0.17, 0.985, 0];
+  const below: CutPlane = { n: across, k: DISTAL_LEVEL - 4 };
+  const pieces: FragmentSpec[] = crushed
+    ? [
+        { planes: [below, { n: [0.94, 0.34, 0], k: -112 }], pivot: [16, -335, -8], rotate: [0, 0, -14], shift: [6, 1, -3], tint: CRUSHED },
+        { planes: [below, { n: [0, 0, -1], k: 6 }], pivot: [-10, -335, -16], rotate: [12, 0, 10], shift: [-5, 0, -6], tint: CRUSHED },
+        { planes: [below], pivot: [-10, -335, 2], rotate: [0, 0, 10], shift: [-5, 1, 4], tint: CRUSHED },
+      ]
+    : [];
+  const joint: FragmentSpec[] =
+    type[0] === "A"
+      ? [{ planes: [], ...distal, tint: MAIN }]
+      : type === "C3"
+        ? [
+            { planes: [CONDYLE_SPLIT, { n: [0, 0, -1], k: 26 }], ...beside(5, 5, -3), tint: THIRD },
+            { planes: [CONDYLE_SPLIT], ...beside(3.5, 0), tint: MAIN },
+            { planes: [], ...beside(-3.5, 2), tint: MEDIAL },
+          ]
+        : [{ planes: [CONDYLE_SPLIT], ...beside(3, 0), tint: MAIN }, { planes: [], ...beside(-3, 2), tint: MEDIAL }];
+  return [
+    { bone, fragments: [{ planes: [{ n: across, k: crushed ? DISTAL_CRUSH : DISTAL_LEVEL }] }, ...pieces, ...joint] },
+    ...["tibia", "fibula", "patella"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: bone, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 /** 小児の大腿骨遠位の成長軟骨 (下腿の座標系での近位の面の高さと、厚さ。推定)。実際の面は波打つが、平らに描く */
 export const DISTAL_FEMORAL_PHYSIS = { level: 53, thickness: 2 };
 

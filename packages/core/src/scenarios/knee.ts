@@ -1,5 +1,5 @@
 import type { GustiloType } from "../compartments";
-import { openTibialFracture } from "../fracture";
+import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
 import { salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -162,6 +162,9 @@ const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft:
 
 /** 開放骨折の分類 (左の下腿)。皮膚を透かし、傷・骨膜・筋・動脈を型ごとに変える */
 const gustilo = (type?: GustiloType): SceneSpec => ({ soft: none, ...(type && { fractures: openTibialFracture("L", type) }), jointLigaments: [{ kind: "openWound", side: "L", wound: type }] });
+
+/** 大腿骨遠位部骨折の AO 分類 (左) */
+const ao33 = (type?: Ao33Type): SceneSpec => ({ soft: none, ...(type && { fractures: ao33Fracture("L", type) }) });
 
 /** 下腿の区画 (左)。ふくらはぎの太い所の輪切りを、膝の側から足先へ向かって見る */
 const compartments = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, toesUp: true, jointLigaments: [{ kind: "legCompartments", side: "L", ...state }] });
@@ -2149,6 +2152,60 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The level of the fracture (about 7 cm above the joint surface) and the displacement (20° backward tilt, 12 mm up, 6 mm back) are chosen for illustration", "Comminution and extension into the joint are not drawn"],
+    },
+  },
+  {
+    id: "distal-femur-ao-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "大腿骨遠位部骨折の AO 分類 (33、左)",
+    name_en: "AO/OTA classification of distal femur fractures (33, left)",
+    summary: "2018 年版の AO/OTA 分類。A は関節の外、B は関節面の一部だけが折れて残りは骨幹につながる、C は関節面がすべて骨幹から離れる。黄・青・緑が主な骨片、赤がつぶれた骨幹端の骨片。後ろから見た図で、左の膝の外側が画面の左。",
+    points: [
+      "A1: 靱帯などが付く所の裂離 (図は内側上顆)。A2: 関節の外で単純に折れる。A3: 関節の外で、骨幹端がくさび形に割れるか粉砕する",
+      "B1: 外側顆が縦に割れる。B2: 内側顆が縦に割れる。B3: 顆の後ろが冠状面で割れる (Hoffa 骨折)",
+      "C1: 関節面も骨幹端も単純 (T 字・Y 字)。C2: 関節面は単純で、骨幹端が粉砕。C3: 関節面も粉砕",
+      "B は一部の関節面が骨幹につながっているので、それを土台に骨片を合わせられる。C は関節面を合わせてから、骨幹につなぐ",
+      "B3 の骨折線は正面の X 線で見えにくい。C 型にも冠状面の骨折が隠れることがあるので、CT で確かめる",
+      "専門家どうしの一致は、型 (A・B・C) で κ 0.76〜0.85、1〜3 まで分けて 0.64〜0.76。骨幹部の骨折 (32) との境で迷いやすい",
+    ],
+    groups: GROUPS,
+    hidden: [...HOFFA_HIDDEN, "patella_L"],
+    focus: ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "distal_plate10_L"],
+    view: "posterior",
+    measures: [],
+    before: ao33(),
+    steps: () => (["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2"] as const).map((type) => ao33(type)),
+    after: ao33("C3"),
+    stepLabels: ["A1: 裂離", "A2: 関節外、単純", "A3: 関節外、骨幹端の粉砕", "B1: 外側顆", "B2: 内側顆", "B3: 冠状面 (Hoffa)", "C1: 関節面も骨幹端も単純", "C2: 骨幹端が粉砕", "C3: 関節面も粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3",
+    assumptions: [
+      "型を並べて見せるための図で、A1 から C3 へ順に進むという意味ではない",
+      "骨片の形と数、ずれと傾きは、各型の定義に合うように決めた例",
+      "B3 は外側顆の例。内側顆や両側のこともある。靱帯の損傷と膝蓋骨は描いていない",
+    ],
+    en: {
+      name: "AO/OTA classification of distal femur fractures (33, left)",
+      summary: "The 2018 AO/OTA classification. In A the break is outside the joint; in B only part of the joint surface breaks off; in C the whole joint surface is separated from the shaft. The main fragments are yellow, blue and green; crushed metaphyseal pieces are red. Seen from behind, with the lateral side of the left knee on the left of the screen.",
+      points: [
+        "A1: avulsion where ligaments attach (the medial epicondyle here). A2: a simple break outside the joint. A3: outside the joint, with a wedge or comminuted metaphysis",
+        "B1: a lengthwise split of the lateral condyle. B2: of the medial condyle. B3: the back of a condyle splits in the coronal plane (Hoffa fracture)",
+        "C1: both the joint surface and the metaphysis are simple (T or Y shape). C2: simple joint surface, comminuted metaphysis. C3: comminuted joint surface",
+        "In B, part of the joint surface still connects to the shaft and serves as a base for reduction. In C, the joint surface is put together first and then joined to the shaft",
+        "The B3 line is hard to see on a front X-ray, and type C can hide a coronal fracture, so check with CT",
+        "Agreement between experts was kappa 0.76–0.85 for types A, B and C and 0.64–0.76 for groups 1 to 3. The border with shaft fractures (32) is a common source of doubt",
+      ],
+      steps: ["A1: avulsion", "A2: extra-articular, simple", "A3: extra-articular, comminuted metaphysis", "B1: lateral condyle", "B2: medial condyle", "B3: coronal (Hoffa)", "C1: joint and metaphysis simple", "C2: comminuted metaphysis", "C3: comminuted joint surface"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from A1 to C3 in order",
+        "The shape, number, shift and tilt of the fragments are examples that meet each definition",
+        "B3 is shown in the lateral condyle; it can be medial or on both sides. Ligament injuries and the patella are not drawn",
+      ],
     },
   },
   {
