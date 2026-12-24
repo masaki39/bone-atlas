@@ -1,4 +1,4 @@
-import { cervicalTeardrop, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
+import { cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { CERVICAL, fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
@@ -10,6 +10,11 @@ import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from
 
 const UPPER = ["C1", "C2", "C3", "C4"];
 
+/** 軸椎関節突起間骨折の分類。II 型・IIa 型・III 型は C2/3 の椎間板も傷む */
+const hangman = (type: LevineEdwardsType): SceneSpec => {
+  const { joints, fracture } = levineEdwards(type);
+  return { pose: { joints }, fractures: [fracture], ...(type !== "I" && { soft: { degenerated: ["C2"] } }) };
+};
 /** 歯突起骨折の分類 */
 const odontoid = (type: OdontoidType): SceneSpec => ({ ghost: ["C1"], fractures: odontoidFracture(type) });
 /** 歯突起骨折 (II 型): 高齢者の転倒に多い後方転位・伸展型。 */
@@ -212,6 +217,61 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The forward shift of about 4.5 mm and 11° of flexion are estimates chosen within the type II range",
         "The fracture is schematic: one symmetric plane through both pars",
         "The recoloured C2/3 disc stands for disc injury (it reuses the degenerated-disc colour)",
+      ],
+    },
+  },
+  {
+    id: "hangman-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    classification: true,
+    name_ja: "ハングマン骨折の分類 (Levine–Edwards)",
+    name_en: "Classification of hangman's fractures (Levine–Edwards)",
+    summary: "軸椎の両側の関節突起間部の骨折を、椎体の前へのずれと前への傾き、椎間関節の脱臼で 4 つに分ける。黄色は後ろに残る椎弓の側。左から見た図で、前方が画面の左。",
+    points: [
+      "I 型: ずれは 3 mm 以下で、傾きはない。安定した骨折で、多くは外固定で治る",
+      "II 型: 3 mm を超えてずれ、傾きもある。C2/3 の椎間板と靱帯が傷んでいる",
+      "IIa 型: 傾きが強く、ずれは小さい。屈曲と伸延で起こる。牽引すると椎間板の後ろが広がるので、軽い圧迫と伸展で整復する",
+      "III 型: ずれと傾きに、C2/3 の椎間関節の脱臼が加わる。最も少なく、不安定。関節を整復する必要があり、手術の候補になる",
+      "II 型と IIa 型は牽引の扱いが逆になるので、見分けることが治療に直結する",
+      "II 型と IIa 型がどれだけ安定しているかは意見が分かれ、椎間板と靱帯の傷み方で変わる",
+    ],
+    groups: ["cervical"],
+    focus: ["C2_dens_tip", "C2_inf_ant", "C2_spinous", "C3_inf_ant"],
+    view: "left",
+    measures: [L.slip("C2"), L.segmentalLordosis("C2")],
+    before: {},
+    steps: () => (["I", "II", "IIa"] as const).map(hangman),
+    after: hangman("III"),
+    stepLabels: ["I 型: ずれ 3 mm 以下、傾きなし", "II 型: ずれと傾き", "IIa 型: 傾きが強く、ずれは小さい", "III 型: 椎間関節の脱臼を伴う"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から III 型へ順に進むという意味ではない",
+      "椎体のずれと傾き (I 型 2 mm・0°、II 型 5 mm・14°、IIa 型 1 mm・22°、III 型 7 mm・18°) は、各型の範囲から選んだ値",
+      "III 型の脱臼は、両側の椎間関節が前上へ乗り上げた状態を示した。片側だけのことや、完全に外れてかみ合うこともある",
+      "骨折線は左右対称な平らな面で表した模式。実際は左右で違うことが多い。色を変えた C2/3 椎間板は損傷を表す",
+    ],
+    en: {
+      name: "Classification of hangman's fractures (Levine–Edwards)",
+      summary: "Fractures through both pars of the axis, in four types by forward shift and forward tilt of the body and by facet dislocation. The arch left behind is yellow. Seen from the left, with the front on the left of the picture.",
+      points: [
+        "Type I: 3 mm of shift or less and no tilt. Stable; most heal in external immobilisation",
+        "Type II: more than 3 mm of shift, with tilt. The C2/3 disc and ligaments are injured",
+        "Type IIa: marked tilt with little shift, caused by flexion and distraction. Traction widens the back of the disc, so it is reduced with slight compression and extension",
+        "Type III: shift and tilt plus dislocation of the C2/3 facet joints. The least common type, and unstable. The facets must be reduced, and surgery is an option",
+        "Traction is handled in opposite ways in types II and IIa, so telling them apart directly affects treatment",
+        "How stable types II and IIa are is debated and depends on the damage to the disc and ligaments",
+      ],
+      steps: ["Type I: 3 mm or less, no tilt", "Type II: shift and tilt", "Type IIa: marked tilt, little shift", "Type III: with facet dislocation"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type III in order",
+        "The shift and tilt of the body (2 mm and 0° in type I, 5 mm and 14° in II, 1 mm and 22° in IIa, 7 mm and 18° in III) are values chosen within each type",
+        "The dislocation in type III is shown with both facet joints riding up and forward. It can also be one-sided, or fully locked",
+        "The fracture is a schematic flat plane, the same on both sides; real fractures often differ between the sides. The recoloured C2/3 disc stands for disc injury",
       ],
     },
   },

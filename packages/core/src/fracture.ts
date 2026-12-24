@@ -3932,6 +3932,44 @@ export function odontoidFracture(type: OdontoidType): FractureSpec[] {
   ];
 }
 
+export type LevineEdwardsType = "I" | "II" | "IIa" | "III";
+/** 軸椎関節突起間骨折の分類の図で、後ろに残る椎弓の側に付ける色 */
+export const HANGMAN_TINT = "#e9b949";
+/** C2/3 の関節の中心 (軸椎の椎体の中心からの座標)。Pose の屈曲と同じ軸 */
+const C2_JOINT: Local = [0.5, -9.2, 0.2];
+/** 各型の動き: 椎体の屈曲 (度) と前方転位 (mm)、椎弓の側が C3 に対して動く量 (III 型だけ。椎間関節が前上へ乗り上げる)。推定 */
+export const LEVINE_EDWARDS: Record<LevineEdwardsType, { flexion: number; shift: number; arch?: { flexion: number; shift: Local } }> = {
+  I: { flexion: 0, shift: 2 },
+  II: { flexion: 14, shift: 5 },
+  IIa: { flexion: 22, shift: 1 },
+  III: { flexion: 18, shift: 7, arch: { flexion: 14, shift: [0, 0, 8] } },
+};
+/**
+ * 軸椎関節突起間骨折 (ハングマン骨折) の Levine–Edwards 分類。椎体は歯突起・環椎ごと Pose で動き、
+ * 椎弓と下関節突起の骨片はその動きを打ち消して C3 の上に残る (III 型は乗り上げる)
+ */
+export function levineEdwards(type: LevineEdwardsType): { joints: { C2: { flexion: number; anteriorShift: number } }; fracture: FractureSpec } {
+  const { flexion, shift, arch } = LEVINE_EDWARDS[type];
+  const r = (-flexion * Math.PI) / 180;
+  const [l, u, a] = [arch?.shift[0] ?? 0, arch?.shift[1] ?? 0, (arch?.shift[2] ?? 0) - shift];
+  return {
+    joints: { C2: { flexion, anteriorShift: shift } },
+    fracture: {
+      bone: "C2",
+      fragments: [
+        {
+          planes: [{ n: [0, 0, -1], k: 8.1 }, { n: [0, -0.6, -0.8], k: 8.68 }],
+          pivot: C2_JOINT,
+          rotate: [(arch?.flexion ?? 0) - flexion, 0, 0],
+          shift: [l, u * Math.cos(r) - a * Math.sin(r), u * Math.sin(r) + a * Math.cos(r)],
+          tint: HANGMAN_TINT,
+        },
+        { planes: [] },
+      ],
+    },
+  };
+}
+
 /** 開くときの蝶番: 仙腸関節の後ろの縁 (後ろの靱帯が残っているため。推定) */
 const SI_HINGE: Local = [-38, 75, -60];
 
