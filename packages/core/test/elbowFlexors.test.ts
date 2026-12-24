@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fromLocal } from "../src/anatomy";
 import type { Local } from "../src/anatomy";
-import { FLEXORS, MEDIAN_FOREARM } from "../src/flexors";
+import { FLEXORS, MEDIAN_FOREARM, RADIAL_FOREARM } from "../src/flexors";
 import { limbAxes } from "../src/fracture";
 import type { Side } from "../src/types";
 import { atlas, geometry, insideMesh } from "./helpers";
@@ -40,6 +40,43 @@ describe.each(["L", "R"] as Side[])("円回内筋と橈側手根屈筋 (%s)", (s
     for (let i = 0; i + 1 < points.length; i++) for (const t of [0, 0.25, 0.5, 0.75, 1]) {
       const p = at(points[i].at.map((x, k) => x + (points[i + 1].at[k] - x) * t) as Local);
       for (const bone of ["humerus", "ulna", "radius"]) expect(insideMesh(geometry(`${bone}_${side}`), p), `${bone} ${i} ${t}`).toBe(false);
+    }
+  });
+});
+
+describe.each(["L", "R"] as Side[])("後骨間神経と回外筋 (%s)", (side) => {
+  const f = limbAxes(atlas, `elbow_${side}`)!;
+  it.each(Object.keys(RADIAL_FOREARM) as (keyof typeof RADIAL_FOREARM)[])("%s は骨を貫かない", (key) => {
+    const points = RADIAL_FOREARM[key];
+    for (let i = 0; i + 1 < points.length; i++) for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      const p = fromLocal(f, points[i].at.map((x, k) => x + (points[i + 1].at[k] - x) * t) as Local);
+      for (const bone of ["humerus", "ulna", "radius"]) expect(insideMesh(geometry(`${bone}_${side}`), p), `${bone} ${i} ${t}`).toBe(false);
+    }
+  });
+});
+
+describe("後骨間神経の深さ", () => {
+  // 回外筋は橈骨 (l = 29, a = 23 のまわり) を巻くので、中心から外へ引いた線との交点で内外を比べる
+  const radius = (points: { at: Local }[], angle: number) => {
+    const [c, s] = [Math.cos(angle), Math.sin(angle)];
+    for (let i = 0; i + 1 < points.length; i++) {
+      const rel = (p: Local) => [p[0] - 29, p[2] - 23];
+      const [a, b] = [rel(points[i].at), rel(points[i + 1].at)];
+      const [da, db] = [a[1] * c - a[0] * s, b[1] * c - b[0] * s];
+      if (da * db > 0) continue;
+      const t = da / (da - db);
+      const r = (a[0] + (b[0] - a[0]) * t) * c + (a[1] + (b[1] - a[1]) * t) * s;
+      if (r > 0) return r;
+    }
+    return NaN;
+  };
+  it("回外筋の 2 つの頭の間を通る", () => {
+    for (const i of [4, 5]) {
+      const [l, , a] = RADIAL_FOREARM.interosseous[i].at;
+      const angle = Math.atan2(a - 23, l - 29);
+      const nerve = Math.hypot(a - 23, l - 29);
+      expect(nerve, `${i}`).toBeGreaterThan(radius(RADIAL_FOREARM.deepHead, angle) + 1);
+      expect(nerve, `${i}`).toBeLessThan(radius(RADIAL_FOREARM.superficialHead, angle) - 1);
     }
   });
 });

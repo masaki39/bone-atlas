@@ -1018,6 +1018,9 @@
 | 円回内筋症候群の保存治療 | 3〜6 か月。多くで改善 | 一致 (全文) | [PMC11764074](https://pmc.ncbi.nlm.nih.gov/articles/PMC11764074) |
 | 肘の正中神経の除圧の根拠 | 無作為の比較試験がなく、保存治療との差は不明 | 一致 (全文) | [PMC9317082](https://pmc.ncbi.nlm.nih.gov/articles/PMC9317082) |
 | 前骨間神経麻痺の手術後の回復 | 24 人中 8 人が 3 か月以内、ほかは最長 2 年 | 一致 (全文) | [PMC9317082](https://pmc.ncbi.nlm.nih.gov/articles/PMC9317082) |
+| 後骨間神経が圧迫される所 | 5 か所。回外筋の入口 (Frohse のアーケード) が最も多い | 一致 (全文) | [PMC9925568](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925568)、[PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) |
+| 後骨間神経麻痺の所見 | しびれはなく、指を伸ばす力が落ち、手首は橈側へ傾く | 一致 (全文) | [PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) |
+| 後骨間神経の除圧を考える時期と経過 | 3 か月以上の保存治療で良くならないとき。経過は良く、術後何か月も改善が続くことがある | 一致 (全文) | [PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) |
 
 ## 作者が確認した推定値
 
