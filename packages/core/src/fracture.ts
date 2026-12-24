@@ -1752,6 +1752,16 @@ const domeCylinder = (radius: number, bottom: number): CutPlane[] => [
   }),
   { n: [0, 1, 0], k: bottom },
 ];
+/** 内果の疲労骨折の線 (下腿の局所座標)。at: 天蓋と内果の角。そこからほぼ垂直に、少し内側へ傾いて上がる (傾きは推定) */
+const MALLEOLAR_STRESS = { at: [-14.5, -355, 12] as Local, n: normalize([0.975, 0.22, -0.24]) };
+export function malleolarStressFracture(side: Side): FractureSpec {
+  const { at, n } = MALLEOLAR_STRESS;
+  const k = dot(n, at);
+  return { bone: `tibia_${side}`, fragments: [{ planes: [{ n, k: k - 0.7 }, { n: scale(n, -1) as Local, k: -k - 0.7 }, { n: [0, -1, 0], k: 315 }], material: "stress" }] };
+}
+/** 内果の疲労骨折を、線に直角に留めるスクリュー 2 本 [入口, 先] (下腿の局所座標。骨の中に収まることをメッシュで確かめた推定) */
+export const MALLEOLAR_STRESS_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-22.5, -341, 4], [13, -336, 4]], 2: [[-26, -348, 13], [9, -343, 11]] };
+
 /** 内果の骨切り: 天蓋の、病巣のすぐ外側から、内側の皮質へ斜めに上がる面。反転の軸は三角靱帯が付く内果の先 */
 const MALLEOLAR_OSTEOTOMY: CutPlane = { n: [-0.8, -0.6, 0], k: 0.5 };
 const DELTOID: Local = [-35.5, 13, 17.5];

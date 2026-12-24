@@ -983,6 +983,10 @@
 | 上前腸骨棘の裂離骨折のずれ | 下へ 2 cm、前へ 0.8 cm (手術した 1 例) | 一致 (全文) | [PMC9134483](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134483) |
 | 上前腸骨棘の裂離骨折の復帰 | 手術 16 週、保存 17 週 (23 例) | 引用した総説の全文で確認 (原著は読めていない) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) |
 | 骨盤の裂離骨折の手術と保存 | 競技復帰 92% と 80%、異所性骨化 8.2% と 2.4% | 一致 (全文) | [PMC5395880](https://pmc.ncbi.nlm.nih.gov/articles/PMC5395880) |
+| 内果の疲労骨折の年齢と向き | 平均 26.1 歳、男性 74%、垂直 93% (37/40) | 一致 (全文) | [PMC11639028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639028) |
+| 内果の疲労骨折の復帰 | 保存 18/18 が平均 2.8 か月、手術 39/40 が平均 3.5 か月 | 一致 (全文) | [PMC11639028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639028) |
+| 内果の疲労骨折の保存から手術への変更 | 38 例中 14 例 | 一致 (全文) | [PMC11639028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639028) |
+| 内果の疲労骨折と骨棘 | トップ選手 5 例全員に脛骨の骨棘 | 一致 (全文) | [PMC11605023](https://pmc.ncbi.nlm.nih.gov/articles/PMC11605023) |
 
 ## 作者が確認した推定値
 

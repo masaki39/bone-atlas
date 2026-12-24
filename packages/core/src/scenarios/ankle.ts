@@ -1,4 +1,4 @@
-import { metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -10,6 +10,9 @@ const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
 /** 三果骨折 (左)。後ろから見る */
 const TRIMALLEOLAR: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 5, shortening: 2, back: { up: 4, out: 0.5, behind: 4 } }), soft: none };
+/** 内果の疲労骨折 (左) */
+const MALLEOLUS_FOCUS = ["pilon_anterolateral5_L", "lateral_malleolus_L", "medial_malleolus_L"];
+const MALLEOLUS_TIRED: SceneSpec = { fractures: [malleolarStressFracture("L")], soft: none };
 const TRIMALLEOLAR_FOCUS = [...FOCUS, "posterior_malleolus_plate7_L", "calcaneal_tuberosity_L"];
 const LATERAL: ImplantSpec[] = [{ kind: "fibularLag", side: "L" }, { kind: "fibularPlate", side: "L" }];
 const MEDIAL: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "malleolarScrew", side: "L", index }));
@@ -287,6 +290,76 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fractured",
       assumptions: ["The fracture lines and the displacement (10° external rotation, 5° valgus, 6 mm lateral, 2 mm posterior, 2 mm shortening of the lateral malleolus) are chosen for illustration", "Ligaments and a posterior malleolar fracture are not drawn"],
     },
+  },
+  {
+    id: "medial-malleolar-stress-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "内果の疲労骨折 (左)",
+    name_en: "Medial malleolar stress fracture (left)",
+    summary: "走る・跳ぶ・切り返す動作のくり返しで、距骨が内果を押し続け、脛骨の関節面と内果の角からほぼ垂直にひびが上がる。赤い線がひび。前から見た図。",
+    points: [
+      "サッカー、陸上、バスケットボールなどの選手に起こる。まとめた報告では平均 26 歳、男性が 74%",
+      "運動すると内くるぶしが痛み、押すと痛い。腫れることもある",
+      "ひびは 93% が垂直で、関節面と内果の角から始まる。転んで折れる内果骨折は横に走ることが多い",
+      "はじめの X 線では写らないことが多い。続く痛みには MRI や CT を撮る",
+      "脛骨の前内側の骨棘が距骨とぶつかることや、O 脚が関わることがある",
+      "ずれのないものは、体重を減らしてギプスや装具で治せる。手術をしなかった 18 人は全員、平均 2.8 か月で復帰した",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: MALLEOLUS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: MALLEOLUS_TIRED,
+    beforeLabel: "正常",
+    afterLabel: "疲労骨折",
+    assumptions: ["ひびの傾きと高さ (関節面から約 2 cm 上まで)", "ひびの幅 (1.4 mm) は見やすいように広くした。骨棘と骨のむくみは描いていない"],
+    en: { name: "Medial malleolar stress fracture (left)", summary: "Repeated running, jumping and cutting make the talus press on the medial malleolus, and a crack rises almost vertically from the corner between the tibial joint surface and the malleolus. The red line is the crack. Seen from the front.", points: [
+        "It affects soccer players, runners, basketball players and others. In a review the mean age was 26 and 74% were male",
+        "The inner ankle hurts with exercise and is tender. It may swell",
+        "The crack is vertical in 93% and starts at the corner of the joint surface and the malleolus. Malleolar fractures from a twist more often run across",
+        "The first X-ray is often normal. MRI or CT is taken if pain persists",
+        "A spur on the front inner tibia that strikes the talus, or bow legs, can contribute",
+        "Undisplaced cracks can be treated with a cast or brace and less weight. All 18 patients treated without surgery returned after a mean of 2.8 months",
+      ], beforeLabel: "Normal", afterLabel: "Stress fracture", assumptions: ["The tilt and height of the crack (to about 2 cm above the joint surface)", "The crack is drawn wide (1.4 mm) so that it can be seen. Spurs and swelling in the bone are not drawn"] },
+  },
+  {
+    id: "medial-malleolar-stress-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "内果の疲労骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a medial malleolar stress fracture (left)",
+    summary: "内果の内側から、ひびに直角に 2 本のスクリューを入れて締める。脛骨を透かして、前から見た図。",
+    points: [
+      "X 線でひびが見えるもの、ずれたもの、休んでも治らないもの、早く戻りたい選手で考える",
+      "ひびが垂直なので、スクリューは関節面と平行に近い向きで入れると直角に締まる",
+      "関節に入らないように、関節面との間に骨を残す",
+      "足関節の前の骨棘がぶつかっていれば、関節鏡で一緒に削る。トップ選手 5 人の報告では全員に骨棘があった",
+      "手術をした 40 人では 39 人が、平均 3.5 か月で復帰した。手術のほうが早いとは限らない",
+      "一度は手術をせずに治しはじめた 38 人のうち、14 人はあとで手術を受けた",
+    ],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: MALLEOLUS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: MALLEOLUS_TIRED,
+    after: { ...MALLEOLUS_TIRED, ghost: ["tibia_L"], implants: ([1, 2] as const).map((index) => ({ kind: "malleolarStressScrew", side: "L", index })) },
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: ["スクリューの本数 (2 本)・太さ (4 mm)・長さ・位置", "ひびの傾きと高さ。骨棘を削る操作は描いていない"],
+    en: { name: "Screw fixation of a medial malleolar stress fracture (left)", summary: "Two screws are passed from the inner side of the malleolus at a right angle to the crack and tightened. The tibia is see-through, seen from the front.", points: [
+        "Considered when the crack shows on X-ray, is displaced or fails to heal with rest, or when an athlete wants to return early",
+        "Because the crack is vertical, screws nearly parallel to the joint surface compress it at a right angle",
+        "Bone is left between the screws and the joint surface so that they do not enter the joint",
+        "Spurs at the front of the ankle that strike the talus are removed by arthroscopy at the same time. In a report of 5 elite athletes, all had spurs",
+        "Of 40 operated patients, 39 returned, after a mean of 3.5 months. Surgery is not always faster",
+        "Of 38 patients first treated without surgery, 14 later had an operation",
+      ], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: ["The number (2), diameter (4 mm), length and position of the screws", "The tilt and height of the crack. Removal of the spur is not drawn"] },
   },
   {
     id: "ankle-fixation",
