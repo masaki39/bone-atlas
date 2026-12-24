@@ -941,6 +941,10 @@
 | 尾骨切除術の成績 | 16 人のうち優 12・良 2 (87.5%) | 一致 (全文) | [PMC5898092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5898092) |
 | 尾骨切除術の感染 | 従来の正中切開で 14〜30%。閉じ方の工夫で 0% の報告もある | 一致 (全文) | [PMC6882096](https://pmc.ncbi.nlm.nih.gov/articles/PMC6882096)、[PMC10556909](https://pmc.ncbi.nlm.nih.gov/articles/PMC10556909) |
 | 立位と座位の側面 X 線 | 不安定さを評価する | 一致 (全文) | [PMC13839605](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839605) |
+| 骨盤の裂離骨折での下前腸骨棘の割合 | 49%。蹴る動作が最も多い原因 | 一致 (全文) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) |
+| 下前腸骨棘の裂離骨折の手術と保存治療の比較 | 競技復帰 95% と 90%、異所性骨化 9% と 1.8% (骨盤の裂離骨折全体) | 一致 (全文) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) |
+| 下前腸骨棘の裂離骨折の保存治療と手術の基準 | 松葉杖 3〜6 週以上。1.5〜2 cm を超えるずれ | 一致 (全文) | [PMC10963683](https://pmc.ncbi.nlm.nih.gov/articles/PMC10963683) |
+| 下前腸骨棘の固定のスクリュー | 4.5 mm。股関節の屈曲で大腿直筋をゆるめる | 一致 (全文) | [PMC11890690](https://pmc.ncbi.nlm.nih.gov/articles/PMC11890690) |
 
 ## 作者が確認した推定値
 

@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -384,6 +384,8 @@ const HAMSTRINGS: [string, [number, number, number, number, number][], number, n
   ["semitendinosus", [[-61, -10, -62, 6, 3], [-57, -45, -64, 6, 3.5], [-53, -90, -64, 10, 8], [-46, -160, -66, 14, 11], [-41, -230, -67, 12, 9], [-41, -300, -68, 6, 5], [-43, -370, -68, 3, 3], [-38, -430, -54, 3, 2.5], [-28, -455, -28, 3, 1.5]], 1, 5],
   ["semimembranosus", [[-50, -4, -62, 6, 2.5], [-49, -60, -50, 7, 3], [-45, -130, -42, 10, 5], [-38, -200, -40, 17, 9], [-36, -270, -44, 18, 11], [-36, -330, -54, 13, 9], [-36, -390, -67, 6, 5], [-34, -425, -50, 5, 3]], 1, 6],
 ];
+/** 大腿直筋の通り道 (大腿骨の局所座標。HAMSTRINGS と同じ並び)。両端だけを骨に合わせ、ほかは推定 */
+const RECTUS_FEMORIS: [number, number, number, number, number][] = [[-26, 68, 29, 6, 3], [-25, 42, 36, 6, 4], [-22, 5, 38, 9, 7], [-16, -70, 37, 16, 11], [-10, -160, 36, 18, 12], [-3, -250, 34, 14, 9], [3, -320, 29, 9, 4], [6, -362, 24, 9, 3], [8, -384, 20, 9, 2.5]];
 /** 坐骨結節からはがれて縮む量 (mm。推定) */
 const HAMSTRING_GAP = 45;
 /** 坐骨神経。坐骨結節のすぐ外側を通り、大腿二頭筋の深い側を下りる */
@@ -713,6 +715,7 @@ export class Implants {
       case "anterolateral":
       case "hoffaScrew":
       case "ischialScrew":
+      case "aiisScrew":
       case "hamstringAnchors":
       case "femoralAugmentationPlate":
       case "tibialRod":
@@ -1415,6 +1418,12 @@ export class Implants {
         if (f) this.addLagScrewAlong(ctx, `femur_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 4.5, `hoffa-screw${spec.index}-${spec.side}`);
         return;
       }
+      case "aiisScrew": {
+        const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
+        const [entry, tip] = AIIS_SCREWS[spec.index];
+        if (f) this.addLagScrewAlong(ctx, `hip_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 4.5, `aiis-screw${spec.index}-${spec.side}`);
+        return;
+      }
       case "ischialScrew": {
         const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
         const [entry, tip] = ISCHIAL_SCREWS[spec.index];
@@ -1502,6 +1511,8 @@ export class Implants {
         return this.addTibialCuff(ctx, spec.side, false);
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn, !!spec.moved);
+      case "rectusFemoris":
+        return this.addRectusFemoris(ctx, spec.side, !!spec.moved);
       case "gluteusMedius":
         return this.addGluteusMedius(ctx, spec.side, !!spec.torn);
       case "hipMuscles":
@@ -2287,6 +2298,35 @@ export class Implants {
       g.add(bare);
     }
     this.attach(ctx, `hip_${side}`, ctx.local(`${follow ? "ischial_spine" : "ischial_tuberosity"}_${side}`), g);
+  }
+
+  /** 大腿直筋。follow: 起始は、はがれて動いた下前腸骨棘の骨片に付いていく (通り道・太さは推定) */
+  private addRectusFemoris(ctx: SceneContext, side: Side, follow: boolean): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    const hf = limbAxes(ctx.atlas, `hip_${side}`);
+    if (!f || !hf) return;
+    const g = new THREE.Group();
+    g.name = `rectus-femoris-${side}`;
+    const home = ctx.segmentFor(`hip_${side}`, ctx.local(`ischial_spine_${side}`));
+    const frag = follow ? ctx.segmentFor(`hip_${side}`, fromLocal(hf, [18, 40, 34])) : null;
+    frag?.updateWorldMatrix(true, false);
+    home.updateWorldMatrix(true, false);
+    const path = RECTUS_FEMORIS.map(([l, u, a, w, h]): BellyPoint => {
+      const p = v3(fromLocal(f, [l, u, a]));
+      // 骨片が動いた量は、起始で最も大きく、停止で 0
+      if (frag) p.lerp(home.worldToLocal(frag.localToWorld(p.clone())), Math.max(0, Math.min(1, (u + 384) / 452)) ** 1.5);
+      return { p, w, h };
+    });
+    const part = (name: string, q: BellyPoint[], material: THREE.Material, grow: number) => {
+      const mesh = new THREE.Mesh(bellyTube(q, v3(f.left), [2, 2], grow), material);
+      mesh.name = `rectus-femoris-${name}-${side}`;
+      g.add(mesh);
+    };
+    const inside = (i: number): BellyPoint => ({ ...path[i], w: path[i].w * 0.35, h: path[i].h * 0.35 });
+    part("origin", [path[0], path[1], inside(2)], this.materials.paleTendon, 1);
+    part("belly", path.slice(1, 7), this.materials.muscle, 1.05);
+    part("tendon", [inside(5), ...path.slice(6)], this.materials.paleTendon, 1);
+    this.attach(ctx, `hip_${side}`, ctx.local(`ischial_spine_${side}`), g);
   }
 
   /** ハムストリングの修復: 坐骨結節の 3 本のアンカーと、腱を押さえる糸 (本数・位置・向きは推定) */

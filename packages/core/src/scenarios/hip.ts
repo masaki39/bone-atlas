@@ -1,4 +1,4 @@
-import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -60,6 +60,9 @@ const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: 
 /** 坐骨結節の骨端の裂離 (左)。amount: 1 で受傷後、0 で整復位 */
 const ischial = (amount: number): SceneSpec => ({ soft: none, fractures: [ischialAvulsion("L", amount)], jointLigaments: [{ kind: "hamstrings", side: "L", moved: true }] });
 const ISCHIAL_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L"];
+/** 下前腸骨棘の裂離骨折 (左)。外側から見る */
+const aiis = (amount: number): SceneSpec => ({ soft: none, heading: 20, fractures: [aiisAvulsion("L", amount)], jointLigaments: [{ kind: "rectusFemoris", side: "L", moved: true }] });
+const AIIS_FOCUS = ["ASIS_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 /** 大腿骨の前捻の過大 (左)。右脚と見比べる */
 const TORSION_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "greater_trochanter_R", "medial_malleolus_L", "plantar_fascia1_5_L"];
 const ANTEVERTED: SceneSpec = { soft: none, fractures: femoralTorsion("L", { excess: 25 }) };
@@ -2319,5 +2322,75 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment (22 mm down)", "The number (two), diameter (5 mm), length, position and direction of the screws", "The bones are an adult's"],
     },
+  },
+  {
+    id: "aiis-avulsion-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "下前腸骨棘の裂離骨折 (左、成長期)",
+    name_en: "Anterior inferior iliac spine avulsion fracture (left, adolescent)",
+    summary: "成長期に、太ももの前の筋 (大腿直筋、赤) が、付いている下前腸骨棘の骨端ごと引きはがす。骨片は筋に引かれて下へずれる。左の股関節を外側から見た図。",
+    points: [
+      "成長期は骨端の成長軟骨が弱く、筋が強く縮む力や引き伸ばされる力ではがれる",
+      "ボールを蹴る、全力疾走、ジャンプで起こる。股関節が伸び、膝が曲がった姿勢で力がかかり、足のつけ根が急に痛む",
+      "骨盤の裂離骨折をまとめた報告では、下前腸骨棘がいちばん多く、約半分 (49%)",
+      "骨盤の正面 X 線で分かるが、ただの肉ばなれとまちがえやすい",
+      "多くは手術をしないで治す。松葉杖で 3〜6 週ほど負担を減らし、そのあとリハビリをする",
+      "下へずれたまま骨がつくと、股関節を曲げたときに大腿骨の頸部とぶつかって痛むことがある (下前腸骨棘下インピンジメント)",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: AIIS_FOCUS,
+    view: "left",
+    measures: [],
+    before: aiis(0),
+    after: aiis(1),
+    beforeLabel: "受傷前",
+    afterLabel: "裂離骨折",
+    assumptions: ["骨片の形と厚さ、ずれる向きと距離 (下へ 20 mm、前へ 6 mm)", "大腿直筋の通り道と太さ。寛骨臼の上の縁に付くもう 1 本の頭 (反回頭) は描いていない", "骨は大人のモデルで、下前腸骨棘の出っぱりが小さい。成長軟骨は描いていない"],
+    en: { name: "Anterior inferior iliac spine avulsion fracture (left, adolescent)", summary: "During growth, the muscle at the front of the thigh (rectus femoris, red) can pull off the apophysis of the anterior inferior iliac spine it attaches to. The muscle drags the fragment downwards. The left hip is seen from its outer side.", points: [
+        "During growth, the growth plate of the apophysis is weak and gives way when the muscle contracts hard or is stretched",
+        "It happens when kicking a ball, sprinting or jumping, with the hip extended and the knee bent. The groin suddenly hurts",
+        "In a review of pelvic avulsion fractures, this site was the most common, at about half (49%)",
+        "It shows on a frontal X-ray of the pelvis but is easily mistaken for a simple muscle strain",
+        "Most are treated without surgery: crutches for about 3–6 weeks, followed by rehabilitation",
+        "If the fragment heals too low, it can strike the femoral neck when the hip is flexed and cause pain (subspine impingement)",
+      ], beforeLabel: "Before injury", afterLabel: "Avulsion fracture", assumptions: ["The shape and thickness of the fragment, and the direction and amount of displacement (20 mm down and 6 mm forward)", "The course and thickness of the rectus femoris. Its second head, attached to the upper rim of the acetabulum, is not drawn", "The bones are an adult's and the anterior inferior iliac spine is small in this model. The growth plate is not drawn"] },
+  },
+  {
+    id: "aiis-avulsion-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "下前腸骨棘の裂離骨折の固定 (左、スクリュー)",
+    name_en: "Fixation of an anterior inferior iliac spine avulsion (left, screws)",
+    summary: "下へずれた骨片を大腿直筋ごと引き上げ、2 本のスクリューで腸骨に留める。寛骨は透かし、左の股関節を外側から見た図。",
+    points: [
+      "ずれが 1.5〜2 cm を超えるものや、早く競技に戻りたい選手で考える",
+      "股関節を曲げると大腿直筋がゆるみ、骨片を引き上げやすい",
+      "スクリューは、寛骨臼の上の厚い骨へ、関節に入らないように打つ",
+      "骨盤の裂離骨折をまとめた報告では、競技に戻れたのは手術で 95%、手術なしで 90%。手術のほうが骨がつかないことは少ないが、筋の中に骨ができる異所性骨化は多い (9% と 1.8%)",
+      "切開して行うと、太ももの外側の感覚をつかさどる外側大腿皮神経を傷めることがある。内視鏡を使う方法もある",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: AIIS_FOCUS,
+    view: "left",
+    measures: [],
+    before: aiis(1),
+    steps: () => [aiis(0)],
+    after: { ...aiis(0), ghost: ["hip_L"], implants: [1, 2].map((index) => ({ kind: "aiisScrew" as const, side: "L" as const, index: index as 1 | 2 })) },
+    stepLabels: ["股関節を曲げて筋をゆるめ、骨片を引き上げる", "2 本のスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の形とずれ (下へ 20 mm、前へ 6 mm)", "スクリューの長さ・位置・向き。太さ (4.5 mm) は報告に合わせた", "股関節を曲げる操作は描いていない。骨は大人のモデル"],
+    en: { name: "Fixation of an anterior inferior iliac spine avulsion (left, screws)", summary: "The displaced fragment is pulled up together with the rectus femoris and held to the ilium with two screws. The hip bone is transparent and the left hip is seen from its outer side.", points: [
+        "Considered when the displacement exceeds 1.5–2 cm, or for athletes who need to return quickly",
+        "Flexing the hip relaxes the rectus femoris and makes the fragment easier to bring up",
+        "The screws go into the thick bone above the acetabulum without entering the joint",
+        "In a review of pelvic avulsion fractures, 95% returned to sport with surgery and 90% without. Surgery had fewer nonunions but more heterotopic ossification, bone forming in the muscle (9% versus 1.8%)",
+        "Open surgery can injure the lateral femoral cutaneous nerve, which gives feeling to the outer thigh. Endoscopic techniques are also used",
+      ], steps: ["Flex the hip to relax the muscle and bring the fragment up", "Fix it with two screws"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment (20 mm down and 6 mm forward)", "The length, position and direction of the screws. The diameter (4.5 mm) follows a published report", "Flexing the hip is not drawn. The bones are an adult's"] },
   },
 ];
