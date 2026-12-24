@@ -789,6 +789,11 @@
 | 同 初期の治療 | 1 週間以内はカラーと鎮痛薬 | 一致 (全文) | [PMC11888030](https://pmc.ncbi.nlm.nih.gov/articles/PMC11888030) |
 | 同 牽引による整復 | 発症 3 か月未満で多くが整復できる (30 人の報告) | 一致 (全文) | [PMC9609537](https://pmc.ncbi.nlm.nih.gov/articles/PMC9609537) |
 | 同 固定術 | 3 か月で戻らない・不安定・神経症状 | 一致 (全文) | [PMC11888030](https://pmc.ncbi.nlm.nih.gov/articles/PMC11888030)・[PMC4472288](https://pmc.ncbi.nlm.nih.gov/articles/PMC4472288) |
+| ダンベル型腫瘍と神経鞘腫 | 約 70% が神経鞘腫。約 3/4 が硬膜外だけ (Eden III・IV) | 一致 (全文) | [PMC11234720](https://pmc.ncbi.nlm.nih.gov/articles/PMC11234720) |
+| Eden 分類 | I 硬膜内外、II さらに傍脊椎、III 硬膜外と傍脊椎、IV 椎間孔と傍脊椎 | 一致 (全文) | [PMC11234720](https://pmc.ncbi.nlm.nih.gov/articles/PMC11234720) |
+| 腰椎のダンベル型腫瘍の全摘 | 椎間関節切除 10/10、温存 1/9 (11%) | 一致 (全文) | [PMC9694687](https://pmc.ncbi.nlm.nih.gov/articles/PMC9694687) |
+| 同 関節切除と固定 | 腰椎の関節切除は不安定になりうるため固定を加える | 一致 (全文) | [PMC9694687](https://pmc.ncbi.nlm.nih.gov/articles/PMC9694687) |
+| 同 筒を使う方法 | 固定なしで不安定・再発なし (46 人) | 一致 (全文) | [PMC9678369](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678369) |
 
 ## 作者が確認した推定値
 
