@@ -1,4 +1,4 @@
-import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, lowSacrectomy } from "../fracture";
+import { anteriorColumnHemitransverse, bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -40,6 +40,7 @@ const hBroken: SceneSpec = { fractures: fragilityHFracture({ kyphosis: 9, down: 
 
 /** 左の股関節を前から */
 const COLUMN_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "symphysis_plate4"];
+const hemitransverse: SceneSpec = { fractures: anteriorColumnHemitransverse("L", { central: 11 }), soft: none };
 const columnsBroken: SceneSpec = { fractures: bothColumnFracture("L", { central: 13 }), soft: none };
 
 const transverseBroken: SceneSpec = { fractures: transverseAcetabularFracture("L", { displaced: 10 }), soft: none };
@@ -681,6 +682,75 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragments", "The reduction is shown as complete", "The position of the plate, and the number and position of the screws (6.5 mm for the long ones, 3.5 mm in the plate), are fitted to this model by calculation. Fixation of the iliac crest is not drawn"],
     },
+  },
+  {
+    id: "acetabular-acpht-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "寛骨臼の前柱 + 後方半横骨折 (左)",
+    name_en: "Anterior column with posterior hemitransverse acetabular fracture (left)",
+    summary: "前柱が腸骨から離れ、後柱も横に割れる。大腿骨頭は前柱を押しのけて、骨盤の内側へ入り込む。高齢者の寛骨臼骨折を代表する型。",
+    points: [
+      "横へ転んで大転子を打つと、骨頭が前の内側へ押し込まれて起こる。高齢者の寛骨臼骨折は、最大 70% が転倒などの弱い力による",
+      "前柱か前壁の骨折は、高齢者の寛骨臼骨折の 50–60% を占める",
+      "関節の屋根のうしろ半分は、体幹につながる腸骨に残る。ここが、関節面がすべて離れる両柱骨折との違い",
+      "屋根の内側が骨頭に押されてつぶれると、X 線でカモメの形に見える (gull sign)。固定がうまくいかない目印とされる",
+      "骨の中の壁 (四辺形面) が砕けることが多く、骨頭が内側へずれるのを止めにくい",
+    ],
+    groups: HIP_GROUPS,
+    focus: COLUMN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: hemitransverse,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折線の位置と、骨片の動き (骨頭が内側へ 11 mm)", "屋根のつぶれと、四辺形面の粉砕は描いていない"],
+    en: { name: "Anterior column with posterior hemitransverse acetabular fracture (left)", summary: "The anterior column separates from the ilium and the posterior column is also split across. The femoral head pushes the anterior column aside and moves into the pelvis. This is the classic acetabular fracture of older people.", points: [
+        "A sideways fall onto the greater trochanter drives the head forwards and inwards. In older people up to 70% of acetabular fractures follow a low-energy fall",
+        "Fractures of the anterior column or anterior wall make up 50–60% of acetabular fractures in older people",
+        "The posterior part of the roof stays on the ilium that is joined to the trunk. In a both-column fracture, by contrast, all of the joint surface is detached",
+        "When the head crushes the medial part of the roof, the radiograph shows a gull-wing shape (gull sign), which is regarded as a warning that fixation may fail",
+        "The inner wall (quadrilateral surface) is often comminuted, so it is hard to stop the head from drifting inwards",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The fracture lines and the displacement (femoral head 11 mm inwards)", "Crushing of the roof and comminution of the quadrilateral surface are not drawn"] },
+  },
+  {
+    id: "acetabular-acpht-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "寛骨臼の前柱 + 後方半横骨折の前方固定 (左)",
+    name_en: "Anterior fixation of an anterior column with posterior hemitransverse fracture (left)",
+    summary: "骨盤の内側から入り、骨頭を引き出して前柱を腸骨に合わせる。分界線に沿うプレートで前柱を押さえ、長いスクリューで後柱と関節の上を固定する。",
+    points: [
+      "前方の進入 (腸骨鼠径法や、骨盤の内側から入る方法) で、前柱と四辺形面に届く",
+      "分界線の上のプレートと、関節のまわりの長いスクリューの組み合わせが標準とされる。プレートを分界線の下へ移すと、固定が弱くなったという試験がある",
+      "四辺形面が砕けているときは、内側から支える専用のプレートも使われる",
+      "ずれが小さければ手術をしないことや、皮膚の小さな孔からスクリューだけで留めることもある",
+      "骨のつぶれや粉砕が強い高齢者では、固定と同時に人工股関節に換えることもある",
+    ],
+    groups: HIP_GROUPS,
+    focus: COLUMN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: hemitransverse,
+    after: { fractures: anteriorColumnHemitransverse("L"), soft: none, ghost: ["hip_L"], implants: [{ kind: "brimPlate", side: "L" }, { kind: "columnScrews", side: "L" }] },
+    steps: (_, after) => [
+      { ...after, ghost: [], implants: [] },
+      { ...after, implants: after.implants!.slice(0, 1) },
+    ],
+    stepLabels: ["骨頭を外へ引き出し、前柱を腸骨に合わせる", "分界線に沿ってプレートを当てる", "後柱と、関節の上に長いスクリューを通す"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ", "完全に整復した形で示している", "プレートとスクリューの本数・位置は、両柱骨折の固定と同じものを使った"],
+    en: { name: "Anterior fixation of an anterior column with posterior hemitransverse fracture (left)", summary: "Working from inside the pelvis, the head is pulled out and the anterior column is brought back to the ilium. A plate along the pelvic brim holds the anterior column, and long screws hold the posterior column and the bone above the joint.", points: [
+        "An anterior approach (ilioinguinal or intrapelvic) reaches the anterior column and the quadrilateral surface",
+        "A plate above the pelvic brim with long screws around the joint is regarded as the standard. In a laboratory test, moving the plate below the brim made the fixation weaker",
+        "When the quadrilateral surface is comminuted, special plates that support it from inside are also used",
+        "Fractures with little displacement may be treated without surgery or with percutaneous screws alone",
+        "In older people with severe crushing or comminution, the hip may be replaced at the same operation",
+      ], steps: ["Pull the head out and bring the anterior column back to the ilium", "Lay a plate along the pelvic brim", "Pass long screws down the posterior column and above the joint"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragments", "The reduction is shown as complete", "The plate and screws are the same as those used for the both-column fracture"] },
   },
   {
     id: "transverse-acetabular-fracture",
