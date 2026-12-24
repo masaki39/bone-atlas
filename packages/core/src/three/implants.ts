@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
 import { chondromatosisParts, KNEE_POUCH, LOOSE_BODIES, type MilgramStage, type Pebble, SYNOVIAL_NODULES } from "../kneePouch";
@@ -509,6 +510,8 @@ export class Implants {
     pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
     graft: MATERIALS.graft(),
+    /** 骨に付いて見分けにくくなった移植骨 */
+    healedGraft: Object.assign(MATERIALS.graft(), { opacity: 0.3, depthWrite: false }),
     spur: new THREE.MeshStandardMaterial({ color: 0xe39a45, roughness: 0.75 }),
     inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
     capsule: new THREE.MeshStandardMaterial({ color: 0xd8a184, roughness: 0.6, side: THREE.DoubleSide }),
@@ -797,6 +800,7 @@ export class Implants {
       case "polydactylyWire":
       case "radialPalsy":
       case "volkmann":
+      case "aclRevision":
       case "pectoralisTransfer":
       case "aitfl":
       case "wristExtensors":
@@ -1682,6 +1686,8 @@ export class Implants {
         return this.addExtraThumb(ctx, spec.side, spec.wassel ?? 4);
       case "thumbRadialFlap":
         return this.addThumbRadialFlap(ctx, spec.side);
+      case "aclRevision":
+        return this.addAclRevision(ctx, spec.side, spec.revision ?? "torn");
       case "volkmann":
         return this.addVolkmann(ctx, spec.side, spec.flexors);
       case "radialPalsy":
@@ -7605,6 +7611,53 @@ export class Implants {
   }
 
   /** 大腿骨の骨孔には腱を 20 mm 入れ、そこから外側のボタンまでは細いひもでつなぐ。脛骨は骨孔の中のスクリューで留める (推定) */
+  /** 失敗した前十字靱帯の再建: 広がった古い骨孔、切れた移植腱と金具、詰めた骨 */
+  private addAclRevision(ctx: SceneContext, side: Side, stage: AclRevisionStage): void {
+    const p = this.cruciatePoints(ctx, "acl", side);
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!p || !f) return;
+    const m = this.materials;
+    const [inner, exit] = [OLD_FEMORAL.inner, OLD_FEMORAL.exit].map((q) => v3(fromLocal(f, q)));
+    const between = exit.clone().lerp(p.entry, 0.5);
+    const middle = p.tibia.clone().sub(inner).normalize();
+    for (const [bone, a, b] of [["femur", inner, exit], ["tibia", p.tibia, p.entry]] as const) {
+      const g = new THREE.Group();
+      g.name = `acl-revision-${bone}-${side}`;
+      const steps = Array.from({ length: 21 }, (_, i) => i / 20);
+      const path = steps.map((t) => a.clone().lerp(b, t));
+      const radii = steps.map((t) => (stage === "vertical" ? DRILLED : widenedRadius(bone, t)));
+      const filled = stage === "grafted" || stage === "healed";
+      g.add(new THREE.Mesh(buildTube(path, radii, 28), stage === "healed" ? m.healedGraft : filled ? m.graft : m.tube));
+      const out = b.clone().sub(a).normalize();
+      if (stage === "vertical" || stage === "torn") {
+        if (bone === "femur") {
+          g.add(cylinderBetween(a, a.clone().addScaledVector(out, 24), 3.5, m.ligament), cylinderBetween(a.clone().addScaledVector(out, 24), b, 0.8, m.polyethylene));
+          const along = p.up.clone().addScaledVector(out, -p.up.dot(out)).normalize();
+          const seat = b.clone().addScaledVector(out, 1.2);
+          g.add(cylinderBetween(seat.clone().addScaledVector(along, -6), seat.clone().addScaledVector(along, 6), 1.8, m.ti));
+        } else {
+          const low = b.clone().addScaledVector(out, -2);
+          const beside = between.clone().sub(b);
+          beside.addScaledVector(out, -beside.dot(out)).normalize().multiplyScalar(3.4);
+          g.add(cylinderBetween(a, low, 3.5, m.ligament), cylinderBetween(low.clone().add(beside), low.clone().add(beside).addScaledVector(out, -22), 3.5, m.peek, 3));
+        }
+      }
+      if (stage === "torn") {
+        // 断端: 大腿骨側は短く、脛骨側は前へ倒れる
+        const to = bone === "femur" ? middle : middle.clone().negate();
+        const at = (along: number, down: number, ahead: number) => a.clone().addScaledVector(to, along).addScaledVector(p.up, -down).addScaledVector(p.ant, ahead);
+        const pts = bone === "femur" ? [at(-1, 0, 0), at(5, 0, 0), at(9, 1, 1), at(12, 4, 2)] : [at(-1, 0, 0), at(7, 0, 0), at(13, 2, 3), at(17, 7, 7)];
+        g.add(new THREE.Mesh(buildTube(pts, [3.5, 3.5, 2.8, 0.9]), m.ligament));
+      }
+      this.attach(ctx, `${bone}_${side}`, a.toArray(), g);
+    }
+    if (stage !== "vertical") return;
+    const band = new Strut({ a: { bone: `femur_${side}`, p: inner.toArray() }, b: { bone: `tibia_${side}`, p: p.tibia.toArray() }, normal: [0, 0, 1], width: 7, thickness: 7, material: m.ligament, round: true });
+    band.mesh.name = `acl-revision-graft-${side}`;
+    this.struts.push(band);
+    this.addHeld(band.mesh);
+  }
+
   private addCruciateGraft(ctx: SceneContext, which: "acl" | "pcl", side: Side): void {
     const p = this.cruciatePoints(ctx, which, side);
     if (!p) return;
