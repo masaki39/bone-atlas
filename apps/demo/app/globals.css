@@ -123,8 +123,11 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .scrub .play { min-width: 76px; }
 .scrub .phase { max-width: 26%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scrub output { width: 42px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-.steps { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.steps li { flex: 1 1 0; min-width: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.steps li { flex: 1 1 110px; min-width: 0; }
+/* 狭い列でもボタンがはみ出さないように折り返す */
+.case-controls { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.tools .row { flex-wrap: wrap; }
 .steps button { width: 100%; height: 100%; padding: 3px 8px; font-size: 12px; line-height: 1.35; text-align: left; }
 .steps span { font-weight: 700; margin-right: 2px; }
 .tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
@@ -178,6 +181,12 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .comments .error { color: #ff7875; }
 
 /* スマホ幅: 疾患・術式は縦に並べ、全体を 1 つのページとして送る */
+/* 中くらいの幅 (タブレット・分割した画面): 説明を骨の下へ回し、右の列だけを送る */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .cases { container-type: size; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: 85cqh auto; overflow-y: auto; }
+  .case-list { grid-row: 1 / 3; position: sticky; top: 0; height: 100cqh; }
+  .case-info { border-left: 0; border-top: 1px solid var(--border); overflow-y: visible; }
+}
 @media (max-width: 760px) {
   .topbar { flex-wrap: wrap; gap: 4px 16px; padding: 8px 12px; }
   .topbar .lang, .topbar .general-comment { order: 1; }
@@ -210,7 +219,8 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
   .scrub input { order: 5; flex: 1 0 70%; height: 36px; }
   .scrub output { order: 6; }
   .scrub .phase { flex: 1; max-width: none; min-width: 0; }
-  .steps { flex-direction: column; gap: 4px; }
+  .steps { flex-flow: column; gap: 4px; }
+  .steps li { flex-basis: auto; }
   .case-controls button { padding: 6px 10px; }
   .case-info { border-left: 0; overflow-y: visible; padding: 16px 12px; }
   .credit { padding: 4px 12px; font-size: 10px; line-height: 1.4; }
