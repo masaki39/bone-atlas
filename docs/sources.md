@@ -749,6 +749,15 @@
 | 同 手術の前の抗結核薬 | 緊急の例を除き、多くの研究で 2 週間以上 | 一致 (全文) | [PMC10867033](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867033) |
 | 同 進入路の違い | 後弯の矯正率で明らかに優れた方法はない | 一致 (全文) | [PMC10867033](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867033) |
 | 同 前方の支柱 | 自家骨 (腸骨・肋骨) か骨を詰めたチタンのケージ。沈み込みが問題 | 一致 (全文) | [PMC11658241](https://pmc.ncbi.nlm.nih.gov/articles/PMC11658241) |
+| キアリ奇形 I 型の定義 | 小脳扁桃が大後頭孔から 5 mm 以上下がる | 一致 (全文) | [PMC12888059](https://pmc.ncbi.nlm.nih.gov/articles/PMC12888059) |
+| 同 症状 | 咳・くしゃみ・いきみで強くなる後頭部の頭痛。無症状で偶然見つかることもある | 一致 (全文) | [PMC12888059](https://pmc.ncbi.nlm.nih.gov/articles/PMC12888059) |
+| 脊髄空洞症の感覚障害 | 交差する線維が傷み、両上肢の痛みと温度の感覚が落ちる | 一致 (全文) | [PMC12888059](https://pmc.ncbi.nlm.nih.gov/articles/PMC12888059) |
+| キアリ奇形と側弯 | 子どもの手術のきっかけは側弯が最多 (39%) | 一致 (全文) | [PMC13815757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815757) |
+| 大後頭孔減圧術のあとの空洞 | 子どもの 94.4%、大人の 85.0% で縮小 | 一致 (全文) | [PMC13815757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13815757) |
+| 同 硬膜形成の有無 | 広げるほうが縮みやすいとするまとめと、差がないとする研究がある | 一致 (全文) | [PMC12802366](https://pmc.ncbi.nlm.nih.gov/articles/PMC12802366)・[PMC12956393](https://pmc.ncbi.nlm.nih.gov/articles/PMC12956393)・[PMC6126299](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126299) |
+| 同 後頭骨を切る範囲 | 3 cm × 3 cm | 一致 (全文) | [PMC6126299](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126299) |
+| 同 合併症 | 髄液の漏れと貯留。おもに硬膜形成の例 | 一致 (全文) | [PMC12802366](https://pmc.ncbi.nlm.nih.gov/articles/PMC12802366) |
+| 空洞が縮むまでの期間 | 減圧後の中央値 3.6 か月 (画面では「数か月」) | 検索の要約で確認 (全文は読めていない) | [PMC4294217](https://pmc.ncbi.nlm.nih.gov/articles/PMC4294217) |
 
 ## 作者が確認した推定値
 
