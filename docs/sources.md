@@ -1096,6 +1096,11 @@
 | Dobbs 法の鋼線を抜く時期 | 4 週 | 一致 (全文) | [PMC2739479](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739479/) |
 | Dobbs 法のあとの装具 | 2 か月は終日、その後 2 年は夜間 | 一致 (全文) | [PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) |
 | Dobbs 法の再発 | 18 足のうち 6 足 | 一致 (全文) | [PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) |
+| 羊飼いの杖変形の頻度 | 大腿骨近位の病巣 75 例のうち 9 例。複数の骨に出る型に多い | 一致 (全文) | [PMC13374211](https://pmc.ncbi.nlm.nih.gov/articles/PMC13374211/) |
+| 羊飼いの杖変形の矯正 | 頸体角は平均 90.5° から 125.6°。9 例のうち 3 例で変形が再発し再手術 | 一致 (全文) | [PMC13374211](https://pmc.ncbi.nlm.nih.gov/articles/PMC13374211/) |
+| 線維性骨異形成の変形の進行 | 頸体角が 120° 未満だと進みやすい | 一致 (全文) | [PMC5382339](https://pmc.ncbi.nlm.nih.gov/articles/PMC5382339/) |
+| 線維性骨異形成の原因 | 受精後に起こる GNAS 遺伝子の変異 | 一致 (全文) | [PMC5932767](https://pmc.ncbi.nlm.nih.gov/articles/PMC5932767/) |
+| 羊飼いの杖変形の固定 | 頸部まで届く髄内釘が勧められる。角度付きのプレートでも良い成績の報告 | 一致 (全文) | [PMC8935334](https://pmc.ncbi.nlm.nih.gov/articles/PMC8935334/)・[PMC5932767](https://pmc.ncbi.nlm.nih.gov/articles/PMC5932767/) |
 
 ## 作者が確認した推定値
 

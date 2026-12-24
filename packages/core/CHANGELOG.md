@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `fibrous-dysplasia-femur`, `shepherds-crook-correction`. `shepherdFemur(side, stage)`, fragment material `fibrous`, `FractureSpec.bend.fine`.
 - `congenital-vertical-talus`, `vertical-talus-dobbs`. `verticalTalus(side, {severity, equinus})`.
 - `protrusio-acetabuli`, `protrusio-hip-arthroplasty`. `FractureSpec.protrude` and `protrusioAcetabuli(side)`; implant `protrusioGraft` and overlay `ilioischialL`.
 - `transtibial-amputation`, `transfemoral-amputation`. `transtibialAmputation(side, bevelled)`, `transfemoralAmputation(side)`; joint ligament kinds `posteriorFlap` and `adductorMagnus` (`moved`).
