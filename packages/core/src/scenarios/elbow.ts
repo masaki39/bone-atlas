@@ -79,6 +79,10 @@ const extensors = (state: { torn?: boolean; released?: boolean } = {}): SceneSpe
 const FLEXOR_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "ulnar_nerve9_L", "biceps9_L"];
 const flexors = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, heading: -40, jointLigaments: [{ kind: "elbowFlexors", side: "L", ...state }, { kind: "ulnarNerve", side: "L" }] });
 
+/** 後骨間神経と回外筋 (左)。前の外側から見る */
+const SUPINATOR_FOCUS = ["humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "ecrb5_L"];
+const supinator = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: -25, jointLigaments: [{ kind: "radialForearm", side: "L", ...state }] });
+
 /** 肘の正中神経 (左)。前から見る */
 const PRONATOR_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "ecrb5_L"];
 const pronator = (state: { swollen?: boolean; torn?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: -15, jointLigaments: [{ kind: "medianForearm", side: "L", ...state }] });
@@ -1486,6 +1490,74 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
         "It can recover by itself, so waiting is a common first step",
         "In a report of 24 patients who had surgery, 8 regained full function within 3 months, and the others took up to 2 years",
       ], beforeLabel: "Normal", afterLabel: "Anterior interosseous nerve palsy", assumptions: ["The extent of the damage and swelling. Finger movement is not drawn", "The course and size of the median and anterior interosseous nerves, muscles and bands", "The belly of the flexor digitorum superficialis, the brachial artery and the biceps are not drawn"] },
+  },
+  {
+    id: "posterior-interosseous-palsy",
+    category: "disease",
+    topic: "degenerative",
+    region: "elbow",
+    name_ja: "後骨間神経麻痺 (左)",
+    name_en: "Posterior interosseous nerve palsy (left)",
+    summary: "橈骨神経は肘の前で 2 本に分かれる。深いほうの後骨間神経 (橙色) は回外筋の中を通ってうしろへ回り、その入口の硬い縁 (Frohse のアーケード、白い帯) で押さえつけられる。指を伸ばせなくなる。回外筋の浅い側は透かした。左肘を外側のやや前から見た図。",
+    points: [
+      "圧迫される所は、腕橈関節の前の線維・橈骨頸部を横切る血管・短橈側手根伸筋の縁・回外筋の入口・回外筋の出口の 5 か所。入口が最も多い",
+      "指と親指を付け根から伸ばせない。運動の神経なので、しびれはない",
+      "手首は起こせるが、親指側へ傾く。橈側手根伸筋への枝が、多くは圧迫の手前で分かれるため。手首も垂れるなら、もっと上の橈骨神経麻痺を考える",
+      "脂肪腫やガングリオン、関節リウマチ、けがも原因になる。超音波や MRI で、かたまりがないかを見る",
+      "伸筋腱の断裂でも指が伸びなくなる。手首を曲げたときに指が自然に伸びるなら、腱はつながっている",
+      "まず少なくとも 3 か月、装具とリハビリで様子を見る",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: SUPINATOR_FOCUS,
+    view: "left",
+    measures: [],
+    before: supinator(),
+    after: supinator({ swollen: true }),
+    beforeLabel: "正常",
+    afterLabel: "後骨間神経麻痺",
+    assumptions: ["神経がふくらみ、細くなる程度。指の下がりは描いていない", "神経と回外筋の通り道・太さ・広がり", "長・短橈側手根伸筋、腕橈骨筋、神経の前を横切る血管は描いていない"],
+    en: { name: "Posterior interosseous nerve palsy (left)", summary: "In front of the elbow the radial nerve splits in two. The deep one, the posterior interosseous nerve (orange), passes through the supinator to the back of the forearm and is squeezed at the firm edge where it enters (the arcade of Frohse, white band). The fingers cannot be straightened. The superficial head of the supinator is see-through. The left elbow seen from the outer side and slightly in front.", points: [
+        "There are five sites of compression: fibrous tissue in front of the radiocapitellar joint, vessels crossing the radial neck, the edge of the extensor carpi radialis brevis, and the entrance and exit of the supinator. The entrance is the most common",
+        "The fingers and thumb cannot be extended at their bases. The nerve is motor, so there is no numbness",
+        "The wrist can be lifted but tilts towards the thumb, because the branches to the radial wrist extensors usually leave before the compression. If the wrist drops too, consider a radial nerve palsy higher up",
+        "Lipomas, ganglia, rheumatoid arthritis and injury can also be the cause. Ultrasound or MRI shows whether there is a mass",
+        "Ruptured extensor tendons also stop the fingers from straightening. If the fingers extend by themselves when the wrist is flexed, the tendons are intact",
+        "Start with at least 3 months of a splint and rehabilitation",
+      ], beforeLabel: "Normal", afterLabel: "Posterior interosseous nerve palsy", assumptions: ["The degree of swelling and narrowing of the nerve. The dropped fingers are not drawn", "The course, thickness and extent of the nerves and supinator", "The extensor carpi radialis longus and brevis, the brachioradialis and the vessels crossing the nerve are not drawn"] },
+  },
+  {
+    id: "radial-tunnel-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "elbow",
+    name_ja: "後骨間神経の除圧 (左、回外筋の入口を切り開く)",
+    name_en: "Posterior interosseous nerve release (left)",
+    summary: "回外筋の入口の硬い縁と、続く浅い側の筋を、神経に沿って切り開く。左肘を外側のやや前から見た図。",
+    points: [
+      "3 か月以上の手術をしない治療で良くならないときに考える。かたまりが神経を押しているときは、それを取り除く",
+      "入口だけでなく、ほかの圧迫の場所も順に確かめる。神経を横切る血管は縛って切る",
+      "切るのは浅い側の頭で、神経の下にある深い側の頭は残す",
+      "経過はおおむね良い。手術のあと何か月もかけて良くなり続けることがある",
+      "長く麻痺が続いて筋が戻らないときは、ほかの腱を移して指を伸ばせるようにする",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: SUPINATOR_FOCUS,
+    view: "left",
+    measures: [],
+    before: supinator({ swollen: true }),
+    after: supinator({ released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: ["切り開いた範囲と筋が離れる距離、神経の太さの戻り方", "神経と回外筋の通り道・太さ・広がり", "長・短橈側手根伸筋、腕橈骨筋、神経の前を横切る血管は描いていない"],
+    en: { name: "Posterior interosseous nerve release (left)", summary: "The firm edge at the entrance of the supinator and the superficial head beyond it are divided along the nerve. The left elbow seen from the outer side and slightly in front.", points: [
+        "Considered when at least 3 months of treatment without surgery have not helped. If a mass is pressing on the nerve, it is removed",
+        "The other sites of compression are checked in turn as well as the entrance. Vessels crossing the nerve are tied and divided",
+        "The superficial head is divided. The deep head beneath the nerve is left alone",
+        "The outlook is generally good, and improvement may continue for months after surgery",
+        "If the palsy is long-standing and the muscles do not recover, other tendons are transferred to straighten the fingers",
+      ], beforeLabel: "Before surgery", afterLabel: "Released", assumptions: ["The extent of the release, the gap in the muscle, and the recovery of the nerve's thickness", "The course, thickness and extent of the nerves and supinator", "The extensor carpi radialis longus and brevis, the brachioradialis and the vessels crossing the nerve are not drawn"] },
   },
   {
     id: "cubital-tunnel-syndrome",

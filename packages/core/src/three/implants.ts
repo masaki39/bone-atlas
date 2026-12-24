@@ -12,7 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
-import { FLEXORS, MEDIAN_FOREARM, type FlexorPoint } from "../flexors";
+import { FLEXORS, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -741,6 +741,7 @@ export class Implants {
       case "wristExtensors":
       case "elbowFlexors":
       case "medianForearm":
+      case "radialForearm":
       case "legCompartments":
       case "carpalTendons":
       case "ulnarNerve":
@@ -1519,6 +1520,8 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
+      case "radialForearm":
+        return this.addRadialForearm(ctx, spec.side, spec.swollen ? "pressed" : spec.released ? "released" : "normal");
       case "medianForearm":
         return this.addMedianForearm(ctx, spec.side, spec.swollen ? "pressed" : spec.torn ? "interosseous" : spec.released ? "released" : "normal");
       case "elbowFlexors":
@@ -6054,6 +6057,47 @@ export class Implants {
     muscle("ecrb", 40, false);
     muscle("ecrl", 14, true);
     this.attach(ctx, `radius_${side}`, ctx.local(`ecrb5_${side}`), g);
+  }
+
+  /**
+   * 肘の橈骨神経の枝と回外筋。pressed: 後骨間神経が回外筋の入口でつぶれ、手前がふくらむ。
+   * released: 入口の帯と浅い頭を神経に沿って切り開いた状態 (形と量は推定)
+   */
+  private addRadialForearm(ctx: SceneContext, side: Side, state: "normal" | "pressed" | "released"): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const dir = (p: Local) => at(p).sub(at([0, 0, 0])).normalize();
+    const g = new THREE.Group();
+    g.name = `radial-forearm-${side}`;
+    const line = (points: FlexorPoint[]) => points.map((x): BellyPoint => ({ p: at(x.at), w: x.w, h: x.h }));
+    const add = (name: string, q: BellyPoint[], across: Local, material: THREE.Material) => {
+      const mesh = new THREE.Mesh(bellyTube(q, dir(across), [1, 1]), material);
+      mesh.name = `${name}-${side}`;
+      g.add(mesh);
+    };
+    const pressed = state === "pressed";
+    add("radial-nerve", line(RADIAL_FOREARM.trunk), [1, 0, 0], this.materials.nerve);
+    add("superficial-branch", line(RADIAL_FOREARM.superficial), [1, 0, 0], this.materials.nerve);
+    const nerve = line(RADIAL_FOREARM.interosseous);
+    if (pressed) for (const [i, w, h] of [[1, 2, 1.7], [2, 2.5, 1.9], [3, 1, 0.8], [4, 1.1, 0.8]] as const) [nerve[i].w, nerve[i].h] = [w, h];
+    add("posterior-interosseous-nerve", nerve, [0.8, 0, -0.6], pressed ? this.materials.pressedNerve : this.materials.nerve);
+    // 筋の幅は前腕の軸に沿う
+    const along: Local = [-0.2, 0.98, 0];
+    add("supinator-deep", line(RADIAL_FOREARM.deepHead), along, this.materials.muscle);
+    const roof = line(RADIAL_FOREARM.superficialHead);
+    const arcade = line(RADIAL_FOREARM.arcade);
+    if (state !== "released") {
+      add("supinator-superficial", roof, along, this.materials.veiledMuscle);
+      add("arcade", arcade, along, this.materials.paleTendon);
+    } else {
+      // 神経の上で切り開いた浅い頭: うしろの部分と、前の部分に分かれる
+      add("supinator-superficial-back", roof.slice(0, 4), along, this.materials.veiledMuscle);
+      add("supinator-superficial-front", roof.slice(6), along, this.materials.veiledMuscle);
+      const mid = arcade[0].p.clone().lerp(arcade[1].p, 0.6);
+      add("arcade-a", [arcade[0], { ...arcade[0], p: arcade[0].p.clone().lerp(mid, 0.5) }, { ...arcade[1], p: mid }], along, this.materials.paleTendon);
+    }
+    this.attach(ctx, `radius_${side}`, at([0, 0, 0]).toArray(), g);
   }
 
   /**

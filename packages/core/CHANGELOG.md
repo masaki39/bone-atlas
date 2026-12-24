@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `posterior-interosseous-palsy` and `radial-tunnel-release`. New soft tissue `radialForearm`.
 - `pronator-syndrome`, `pronator-release` and `anterior-interosseous-palsy`. New soft tissue `medianForearm`.
 - `medial-epicondylitis` and `flexor-origin-debridement`. New soft tissue `elbowFlexors`.
 - `kohler-disease` and `sever-disease`.
