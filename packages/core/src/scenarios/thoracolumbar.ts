@@ -1,5 +1,6 @@
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
+import { spinousProcessTrim } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -97,6 +98,12 @@ const PERCUTANEOUS_LEVELS = ["L1", "L3"];
 const EXTENSION_STENOSIS: SceneSpec = {
   pose: mergePoses(discHeight("L4", -0.35), { joints: { L4: { flexion: -5 } } }),
   soft: { degenerated: ["L4"], flavum: [{ joint: "L4", thickness: 5 }], cordCompression: { L4: 0.55 } },
+};
+
+/** L4/5 の棘突起どうしの接触 (Baastrup 病)。角度と高さは、縁がちょうど触れるように決めた推定 */
+const BAASTRUP: SceneSpec = {
+  pose: mergePoses(discHeight("L4", -0.4), { joints: { L4: { flexion: -4.5 } } }),
+  soft: { degenerated: ["L4"], masses: [{ bone: "L4", site: "interspinous", tissue: "cyst" }] },
 };
 
 const L45_FUSION: ImplantSpec[] = [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])];
@@ -689,6 +696,76 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: [STEP_ASSUMPTION_EN, "Loss of disc height before surgery (50%), height (+35%) and extension (6°) after it", "Footprint of the implant (about 80% of the endplate)"],
     },
     assumptions: [STEP_ASSUMPTION, "術前の椎間板高の減少 (50%)、術後の高さ (+35%) と伸展 (6°)", "インプラントの大きさ (終板の約 80%)"],
+  },
+  {
+    id: "baastrup-disease",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    name_ja: "棘突起どうしの接触 (Baastrup 病、L4/5)",
+    name_en: "Baastrup disease (kissing spines) L4/5",
+    summary: "椎間板が低くなって腰が反り、L4 と L5 の棘突起がぶつかる。間に液のたまった袋 (滑液包) ができることがある。左の腸骨は隠して描いた。",
+    points: [
+      "L4/5 に最も多い。70 歳を超えると増え、男女の差はない",
+      "腰の真ん中が痛む。反らすと強くなり、前へ曲げると楽になる。棘突起の間を指で押すと痛む",
+      "X 線や CT では、向かい合う縁が触れ、白く硬くなって平らに広がる",
+      "MRI で棘突起の間に液が見えるのは、症状のある人の 10% 未満とされる",
+      "まれに袋が脊柱管の中へ広がり、間欠跛行を起こす",
+      "まず薬や理学療法を行い、次に棘突起の間への注射を考える。注射で痛みが消えるかどうかは診断にも使う",
+    ],
+    groups: LUMBAR,
+    focus: ["L4_spinous", "L5_spinous", "L4_sup_ant", "L5_inf_ant"],
+    hidden: ["hip_L"],
+    view: "left",
+    measures: [],
+    before: {},
+    after: BAASTRUP,
+    beforeLabel: "正常",
+    afterLabel: "接触",
+    assumptions: ["椎間板の低さ (40% 減) と反りの角度 (4.5°)。棘突起の縁が触れるように決めた", "滑液包の大きさと形", "縁が硬くなって広がる変化は描いていない"],
+    en: { name: "Baastrup disease (kissing spines) L4/5", summary: "The disc loses height, the segment extends, and the L4 and L5 spinous processes meet. A fluid-filled bursa may form between them. The left ilium is hidden.", points: [
+        "L4/5 is the most common level. It is more frequent after the age of 70, with no difference between the sexes",
+        "Midline low back pain that worsens with extension and eases with flexion. Finger pressure between the spinous processes is painful",
+        "X-ray and CT show the facing edges in contact, sclerotic, flattened and enlarged",
+        "MRI shows fluid between the spinous processes in fewer than 10% of patients with symptoms",
+        "Rarely the bursa extends into the spinal canal and causes neurogenic claudication",
+        "Medication and physiotherapy come first, then injection between the spinous processes. Relief after the injection also supports the diagnosis",
+      ], beforeLabel: "Normal", afterLabel: "Touching", assumptions: ["The loss of disc height (40%) and the extension (4.5°), chosen so that the edges just touch", "The size and shape of the bursa", "Sclerosis and enlargement of the edges are not drawn"] },
+  },
+  {
+    id: "spinous-process-partial-resection",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "棘突起の部分切除 (L4/5)",
+    name_en: "Partial spinous process resection L4/5",
+    summary: "うしろの正中から入り、袋を取り除いて、向かい合う棘突起の縁を約 1/3 ずつ削る。反らしても骨が触れなくなる。左の腸骨は隠して描いた。",
+    points: [
+      "薬・理学療法・注射で良くならないときに考える",
+      "手術を支える証拠は弱い。64 例の古い報告では、部分切除か全切除で完全に良くなったのは 11 例 (17%) で、残りは症状が残るか再発した",
+      "部分切除で 6 か月後も痛みがなかったという 1 例の報告がある",
+      "腰痛の原因はほかにあることが多い。椎間板や椎間関節の痛みでないことを、先に確かめる",
+      "椎弓と椎間関節には触れない",
+    ],
+    groups: LUMBAR,
+    focus: ["L4_spinous", "L5_spinous", "L4_sup_ant", "L5_inf_ant"],
+    hidden: ["hip_L"],
+    view: "left",
+    measures: [],
+    before: BAASTRUP,
+    steps: () => [{ ...BAASTRUP, soft: { degenerated: ["L4"] } }, { ...BAASTRUP, soft: { degenerated: ["L4"] }, fractures: [spinousProcessTrim("L4", "inf")], showResected: false }],
+    after: { ...BAASTRUP, soft: { degenerated: ["L4"] }, fractures: [spinousProcessTrim("L4", "inf"), spinousProcessTrim("L5", "sup")], showResected: false },
+    stepLabels: ["棘突起の間の袋を取り除く", "L4 の棘突起の下の縁を削る", "L5 の棘突起の上の縁を削る"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "椎間板の低さと反りの角度", "削る量と面の向き (縁の約 1/3)", "棘上靱帯・棘間靱帯と、その縫合は描いていない"],
+    en: { name: "Partial spinous process resection L4/5", summary: "Through a midline approach, the bursa is removed and about a third of each facing spinous process edge is trimmed, so that the bones no longer touch in extension. The left ilium is hidden.", points: [
+        "Considered when medication, physiotherapy and injections fail",
+        "The evidence for surgery is weak. In an older report of 64 patients, only 11 (17%) recovered completely after partial or total resection; the rest had remaining or returning complaints",
+        "One case report describes no pain six months after partial resection",
+        "Back pain often has another source, so disc and facet joint pain are ruled out first",
+        "The laminae and facet joints are left untouched",
+      ], steps: ["Remove the bursa between the spinous processes", "Trim the lower edge of the L4 spinous process", "Trim the upper edge of the L5 spinous process"], beforeLabel: "Before surgery", afterLabel: "Trimmed", assumptions: [STEP_ASSUMPTION_EN, "The loss of disc height and the extension", "The amount trimmed (about a third) and the direction of the cuts", "The supraspinous and interspinous ligaments and their repair are not drawn"] },
   },
   {
     id: "interspinous-spacer",

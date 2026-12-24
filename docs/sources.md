@@ -897,6 +897,9 @@
 | 小児の前腕骨折のリモデリングと許容角度 | 10 歳を過ぎると直りにくい。遠位・中央 15° 未満、近位 10° 未満 (一致した値はない) | 一致 (全文) | [PMC12782510](https://pmc.ncbi.nlm.nih.gov/articles/PMC12782510)、[PMC11514840](https://pmc.ncbi.nlm.nih.gov/articles/PMC11514840) |
 | 前腕の弾性髄内釘の適応と手順 | 開放骨折・コンパートメント症候群・モンテジア骨折など。橈骨は遠位外側、尺骨は肘頭から。太さは髄腔の 1/3 | 一致 (全文) | [PMC5406092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5406092) |
 | 前腕の弾性髄内釘の合併症と抜釘 | 202 例で再骨折 10、長母指伸筋腱断裂 3。3 か月以降、4 面の癒合後に抜く | 一致 (全文) | [PMC5406092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5406092) |
+| Baastrup 病の好発高位と症状 | L4/5 に最も多い。伸展で悪化、屈曲で軽快 | 一致 (全文) | [PMC4330238](https://pmc.ncbi.nlm.nih.gov/articles/PMC4330238) |
+| Baastrup 病の MRI で棘突起間の滑液包 | 症状のある人の 10% 未満 | 一致 (全文) | [PMC4330238](https://pmc.ncbi.nlm.nih.gov/articles/PMC4330238) |
+| Baastrup 病の棘突起切除の成績 | 64 例中、完全に良くなったのは 11 例 (17%)、53 例は症状が残るか再発。部分切除 (1/3) の 1 例は 6 か月後も無痛 | 一致 (全文) | [PMC9944191](https://pmc.ncbi.nlm.nih.gov/articles/PMC9944191) |
 
 ## 作者が確認した推定値
 
