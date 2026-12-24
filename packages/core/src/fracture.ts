@@ -3547,6 +3547,22 @@ export function elbowDislocation(side: Side, m: { amount?: number; triad?: boole
   return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: m.triad && left[b] ? [left[b], move] : [move] }));
 }
 
+/** Mason 分類の図の骨片の色 (前外側の骨片、内側の骨片、うしろの骨片) */
+export const MASON_TINTS = ["#e9b949", "#5fa8d3", "#d98e73"] as const;
+/**
+ * 橈骨頭骨折の Mason 分類 (IV 型は Johnston の追加)。
+ * 0: 骨折の前、1: ずれは 1 mm、2: 前外側の骨片が 3 mm 落ち込む、3: 橈骨頭の全体が砕ける、4: 肘の脱臼を伴う。動きの量は推定。
+ */
+export function masonFracture(side: Side, type: 0 | 1 | 2 | 3 | 4): FractureSpec[] {
+  const tint = (spec: FractureSpec): FractureSpec => ({ ...spec, fragments: spec.fragments.map((x, i) => (i < spec.fragments.length - 1 ? { ...x, tint: MASON_TINTS[i] } : x)) });
+  if (type === 0) return [];
+  if (type === 3) return [tint(comminutedRadialHead(side))];
+  if (type < 3) return [tint(radialHeadFracture(side, { drop: type === 1 ? 1 : 3 }))];
+  // 橈骨は骨片を残して外れ、尺骨は割れずに外れる
+  const plain = elbowDislocation(side);
+  return elbowDislocation(side, { triad: true }).map((x, i) => (x.bone === `radius_${side}` ? tint(x) : plain[i]));
+}
+
 /** 肘の曲げ伸ばし。滑車の中心を軸に、前腕と手を deg 度だけ曲げる (軸の位置は、モデルの滑車の矢状断に合わせた値)。 */
 export function elbowFlexion(side: Side, deg: number): FractureSpec[] {
   return ["ulna", "radius", ...HAND_BONES].map((b) => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [], pivot: [0, 3, 11], rotate: [-deg, 0, 0] }] }));

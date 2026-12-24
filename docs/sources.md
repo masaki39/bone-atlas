@@ -1123,6 +1123,8 @@
 | 同 割合と機序 | 3952 例で A 31%・B 42%・C 19%。A は回外・内転の力 | 一致 (全文) | [PMC7203210](https://pmc.ncbi.nlm.nih.gov/articles/PMC7203210) |
 | Hawkins 分類 | I 型はずれなし、II 型は距骨下関節、III 型は足関節も、IV 型は距舟関節も。IV 型は Canale と Kelly の追加でまれ | 一致 (全文)。原著 (Hawkins 1970、Canale と Kelly 1978) は読めておらず未照合 | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161)、[PMC11130635](https://pmc.ncbi.nlm.nih.gov/articles/PMC11130635) |
 | 同 骨壊死の割合 | I 型 0〜13%、II 型 20〜50%、III 型 20〜100%、IV 型 70〜100% | 一致 (全文)。まとめた解析では I 型 2.4%・II 型 28%・III 型 65%・IV 型 71% という値もある (検索の抜粋) | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161)、[PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
+| Mason 分類 | I 型はずれなし (2 mm 未満)、II 型はずれた縁の骨片、III 型は全体の粉砕。IV 型 (脱臼) は Johnston が 1962 年に加え、30% と 2 mm の条件は Broberg と Morrey (1987)、治療に合わせた直しは Hotchkiss (1997) | 一致 (全文)。原著 (Mason 1954、Johnston 1962) は読めておらず未照合 | [PMC11099579](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099579)、[PMC6431334](https://pmc.ncbi.nlm.nih.gov/articles/PMC6431334)、[PMC5721345](https://pmc.ncbi.nlm.nih.gov/articles/PMC5721345) |
+| 同 見る人による違い | 同じ人・別の人の間の一致は低いか中くらい | 一致 (全文) | [PMC6431334](https://pmc.ncbi.nlm.nih.gov/articles/PMC6431334) |
 
 ## 作者が確認した推定値
 

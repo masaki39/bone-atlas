@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `mason-classification` and `masonFracture(side, type)`.
 - `hawkins-classification` and `hawkinsFracture(side, type)`.
 - `weber-classification` and `weberFracture(side, type)`.
 - Transitions no longer pop. `animateScene` and `seekScene` first dissolve into the moving state, then move, then dissolve into the end state, so implants, see-through bones, resected parts and overlays fade in and out instead of appearing at once.
