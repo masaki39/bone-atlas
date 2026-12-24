@@ -832,6 +832,11 @@
 | 足の舟状骨骨折の手術の目安 | 関節面の不適合 ≥ 2 mm、内側柱の短縮 > 3 mm、開放骨折など | 一致 (全文) | [PMC6923641](https://pmc.ncbi.nlm.nih.gov/articles/PMC6923641) |
 | 足の舟状骨骨折の術後 (38 人) | 距舟関節症 7 (18.4%)、骨壊死 6 (15.8%)、アーチのつぶれ 7 (18.4%)。距舟関節をまたぐ固定で骨壊死 (P = 0.047) と再手術 (P = 0.007) が多い | 一致 (全文) | [PMC12058650](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650) |
 | 足の舟状骨骨折の荷重 | 8 週免荷、12 週で全荷重 (1 例) | 一致 (全文) | [PMC8707129](https://pmc.ncbi.nlm.nih.gov/articles/PMC8707129) |
+| DIP 関節の変形性関節症 | ヘバーデン結節 (DIP)・ブシャール結節 (PIP)。DIP は安定が要るため人工関節の適応でない | 一致 (全文) | [PMC3053090](https://pmc.ncbi.nlm.nih.gov/articles/PMC3053090)・[PMC8232729](https://pmc.ncbi.nlm.nih.gov/articles/PMC8232729) |
+| 指の粘液嚢腫 | DIP の骨棘と関節包を取り除いた 19 指で再発なし。嚢腫だけの切除は再発 10% 超 (引用) | 一致 (全文) | [PMC8821517](https://pmc.ncbi.nlm.nih.gov/articles/PMC8821517) |
+| DIP 関節の固定術 (埋め込み型スクリュー) | 35/36 指 (97.2%) が癒合。適応は KL 3 度以上か亜脱臼で痛みが続くもの | 一致 (全文) | [PMC11545980](https://pmc.ncbi.nlm.nih.gov/articles/PMC11545980) |
+| DIP 関節の固定術の癒合率 (まとめた報告) | スクリュー 96.1%、鋼線 91.6% | 引用元の全文で一致 (原著は要約だけ) | [PMC11545980](https://pmc.ncbi.nlm.nih.gov/articles/PMC11545980)・[PMC4235825](https://pmc.ncbi.nlm.nih.gov/articles/PMC4235825) |
+| DIP 関節を固める角度 | 10–25° (別の報告では完全伸展) | 一致 (全文) | [PMC10601124](https://pmc.ncbi.nlm.nih.gov/articles/PMC10601124)・[PMC11545980](https://pmc.ncbi.nlm.nih.gov/articles/PMC11545980) |
 
 ## 作者が確認した推定値
 

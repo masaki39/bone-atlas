@@ -2404,6 +2404,33 @@ export function malletFracture(side: Side, m: { flexion?: number; gap?: number; 
   const fragment = gap ? { pivot, rotate: [6, 0, 0] as Local, shift: [0, gap * 0.6, -gap * 0.8] as Local } : distal;
   return [{ bone: `finger2_${side}`, frame: `${DIP_FRAME}_${side}`, fragments: [{ planes: ABOVE_DIP, whole: true }, { planes: [MALLET_LINE], ...fragment }, { planes: [], ...distal }] }];
 }
+
+/** DIP 関節の固定で骨を平らに切る高さ (中節骨の頭・末節骨の底) と、2 つを合わせるために末節骨が近づく量 (mm。推定) */
+const [DIP_HEAD_CUT, DIP_BASE_CUT] = [0.9, -3.3];
+const DIP_CLOSE = DIP_HEAD_CUT - DIP_BASE_CUT;
+/** 埋め込み型スクリューの両端 (合わせたあとの位置。DIP 関節の座標系) */
+export const DIP_FUSION_SCREW: [Local, Local] = [[0.5, -13.6, -0.3], [0, 9, -0.5]];
+
+/**
+ * 示指の DIP 関節の変形性関節症。関節の背側に骨棘が盛り上がり (ヘバーデン結節)、すき間が狭くなって指先が曲がり、尺側へ傾く (量は推定)。
+ * stage "cut": 関節面を平らに切り除いた状態、"fused": 骨どうしを合わせた状態
+ */
+export function dipArthritis(side: Side, m: { wear?: number; stage?: "cut" | "fused" } = {}): FractureSpec[] {
+  const { wear = 1, stage } = m;
+  const w = stage ? 0 : wear;
+  const base = { bone: `finger2_${side}`, frame: `${DIP_FRAME}_${side}`, bump: { center: [0, -1, -4] as Local, dir: [0, 0, -1] as Local, half: 0, radius: 6.5, rise: 3, swell: true, amount: w, fine: true } };
+  if (!stage) return [{ ...base, fragments: [{ planes: ABOVE_DIP, whole: true }, { planes: [], pivot: [0, 2.5, 0], rotate: [-18 * w, 0, -12 * w], shift: [0, 0.7 * w, 0] }] }];
+  return [{
+    ...base,
+    osteotomy: true,
+    fragments: [
+      { planes: [{ n: [0, 1, 0], k: DIP_HEAD_CUT }] },
+      { planes: [{ n: [0, -1, 0], k: -DIP_BASE_CUT }], shift: [0, stage === "fused" ? DIP_CLOSE : 0, 0] },
+      { planes: [], removed: true },
+    ],
+  }];
+}
+
 /** 頸部の骨折面 (骨頭の中心の 9 mm 近位)。表側が近位 */
 const MC5_NECK: CutPlane = { n: [0, 1, 0], k: 9 };
 
