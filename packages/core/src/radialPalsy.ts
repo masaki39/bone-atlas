@@ -9,13 +9,19 @@ import type { Side } from "./types";
  */
 /** 手首の曲がる軸の点 (月状骨と有頭骨の間) と、示指〜小指の MP 関節の中心 */
 const WRIST: Local = [46, -239, 64];
-const MP: Record<number, Local> = { 2: [77.3, -316.2, 77.2], 3: [57.8, -315.2, 76.2], 4: [40.3, -310.8, 75.1], 5: [23.8, -304.1, 79.7] };
+export type Finger = 2 | 3 | 4 | 5;
+export const MP: Record<number, Local> = { 2: [77.3, -316.2, 77.2], 3: [57.8, -315.2, 76.2], 4: [40.3, -310.8, 75.1], 5: [23.8, -304.1, 79.7] };
+/** 示指〜小指の PIP 関節と DIP 関節の中心 (示指と環指の PIP は `finger*_pip`、ほかは指の骨の端のメッシュから) */
+export const PIP: Record<number, Local> = { 2: [91.6, -353, 95.4], 3: [65.6, -354.5, 101.5], 4: [41.1, -347.4, 100.2], 5: [18.8, -335.2, 97.6] };
+export const DIP: Record<number, Local> = { 2: [97.3, -367.1, 111.2], 3: [67.7, -376.2, 119.9], 4: [42, -368.4, 119.7], 5: [15.2, -352.2, 110.3] };
 const CARPUS = ["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate", "metacarpal1", "metacarpal2", "metacarpal3", "metacarpal4", "metacarpal5", "finger1"];
 
-/** wrist: 手首が手のひらの側へ曲がる角度、mp: 指の付け根が曲がる角度 (度。負は反る) */
+/** wrist: 手首が手のひらの側へ曲がる角度、mp: 指の付け根が曲がる角度 (度。負は反る)。pip・dip: 指の先の 2 つの関節 (書かなければ元のまま) */
 export interface Posture {
   wrist: number;
   mp: number;
+  pip?: number;
+  dip?: number;
 }
 /** 下垂手と、移行術のあとに手首と指を起こした形 (角度は推定) */
 export const DROPPED: Posture = { wrist: 60, mp: 30 };
@@ -27,34 +33,45 @@ const turn = (p: Local, about: Local, deg: number): Local => {
   return [p[0], about[1] + u * Math.cos(r) - a * Math.sin(r), about[2] + u * Math.sin(r) + a * Math.cos(r)];
 };
 
-/** 腱の点が、骨と一緒にどこへ動くか。to: 前腕・手首の関節の上 (半分だけ回る)・手の甲・指の付け根の関節の上・指 */
-export type Carrier = "forearm" | "wrist" | "hand" | `knuckle${2 | 3 | 4 | 5}` | `finger${2 | 3 | 4 | 5}`;
+/** 腱の点が、骨と一緒にどこへ動くか。to: 前腕・手首の関節の上 (半分だけ回る)・手の甲・指の付け根の関節の上・指 (基節骨)・PIP 関節の上・中節骨・DIP 関節の上・末節骨 */
+export type Carrier = "forearm" | "wrist" | "hand" | `knuckle${Finger}` | `finger${Finger}` | `pip${Finger}` | `middle${Finger}` | `dip${Finger}` | `tip${Finger}`;
 export function carried(m: Posture, to: Carrier, p: Local): Local {
   if (to === "forearm") return p;
   if (to === "wrist") return turn(p, WRIST, m.wrist / 2);
-  const mp = /\d/.test(to) ? MP[Number(to.at(-1))] : null;
+  const k = Number(to.at(-1));
+  if (/^(dip|tip)/.test(to)) p = turn(p, DIP[k], (m.dip ?? 0) / (to.startsWith("dip") ? 2 : 1));
+  if (/^(pip|middle|dip|tip)/.test(to)) p = turn(p, PIP[k], (m.pip ?? 0) / (to.startsWith("pip") ? 2 : 1));
+  const mp = /\d/.test(to) ? MP[k] : null;
   const q = mp ? turn(p, mp, to.startsWith("knuckle") ? m.mp / 2 : m.mp) : p;
   return turn(q, WRIST, m.wrist);
 }
 
 /** 手首と指の付け根の動き。前腕の骨は動かさない */
 export function handPosture(side: Side, m: Posture): FractureSpec[] {
-  const spec = (bone: string, f: FragmentSpec): FractureSpec => ({ bone: `${bone}_${side}`, frame: `elbow_${side}`, osteotomy: true, fragments: [f] });
+  const spec = (bone: string, ...fragments: FragmentSpec[]): FractureSpec => ({ bone: `${bone}_${side}`, frame: `elbow_${side}`, osteotomy: true, fragments });
   return [
     ...CARPUS.map((b) => spec(b, { planes: [], pivot: WRIST, rotate: [-m.wrist, 0, 0] })),
-    ...[2, 3, 4, 5].map((k) => {
-      const q = turn(MP[k], WRIST, m.wrist);
-      return spec(`finger${k}`, { planes: [], pivot: MP[k], rotate: [-m.wrist - m.mp, 0, 0], shift: q.map((x, i) => x - MP[k][i]) as Local });
+    ...([2, 3, 4, 5] as const).map((k) => {
+      const part = (to: Carrier, pivot: Local, angle: number): FragmentSpec => ({ planes: [], pivot, rotate: [-m.wrist - angle, 0, 0], shift: carried(m, to, pivot).map((x, i) => x - pivot[i]) as Local });
+      const [pip, dip] = [m.pip ?? 0, m.dip ?? 0];
+      const base = part(`finger${k}`, MP[k], m.mp);
+      if (m.pip === undefined && m.dip === undefined) return spec(`finger${k}`, base);
+      // 3 つの指骨は 1 つのモデルに入っているので、関節で丸ごと分ける
+      const beyond = (joint: Local) => [{ n: [0, -1, 0] as Local, k: 0.5 - joint[1] }];
+      return spec(`finger${k}`, { ...part(`tip${k}`, DIP[k], m.mp + pip + dip), planes: beyond(DIP[k]), whole: true }, { ...part(`middle${k}`, PIP[k], m.mp + pip), planes: beyond(PIP[k]), whole: true }, { ...base, whole: true });
     }),
   ];
 }
 
 /** 2 つの状態の間の手の形。角度を補って骨を置き直す (位置をまっすぐ補うと、指が手から離れて見えるため) */
 export function handBetween(from: SceneSpec, to: SceneSpec, t: number): FractureSpec[] {
-  const at = (s: SceneSpec) => s.jointLigaments?.find((x) => x.kind === "radialPalsy");
+  const at = (s: SceneSpec) => s.jointLigaments?.find((x) => x.kind === "radialPalsy" || x.kind === "volkmann");
   const [a, b] = [at(from), at(to)];
   if (!a?.posture || !b?.posture) return [];
-  return handPosture(a.side, { wrist: a.posture.wrist + (b.posture.wrist - a.posture.wrist) * t, mp: a.posture.mp + (b.posture.mp - a.posture.mp) * t });
+  const [p, q] = [a.posture, b.posture];
+  const mix = (x = 0, y = 0) => x + (y - x) * t;
+  const distal = p.pip === undefined && q.pip === undefined ? {} : { pip: mix(p.pip, q.pip), dip: mix(p.dip, q.dip) };
+  return handPosture(a.side, { wrist: mix(p.wrist, q.wrist), mp: mix(p.mp, q.mp), ...distal });
 }
 
 interface Guided extends FlexorPoint {

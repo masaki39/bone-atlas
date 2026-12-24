@@ -14,7 +14,8 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
-import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
+import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
+import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
 import { chondromatosisParts, KNEE_POUCH, LOOSE_BODIES, type MilgramStage, type Pebble, SYNOVIAL_NODULES } from "../kneePouch";
 import { EXTRA_THUMB, extraThumbPoint, POLYDACTYLY_WIRE, RADIAL_FLAP, THUMB_PARTS, thumbPartTriangles, type WasselType } from "../polydactyly";
 import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
@@ -795,6 +796,7 @@ export class Implants {
       case "thumbRadialFlap":
       case "polydactylyWire":
       case "radialPalsy":
+      case "volkmann":
       case "pectoralisTransfer":
       case "aitfl":
       case "wristExtensors":
@@ -1680,6 +1682,8 @@ export class Implants {
         return this.addExtraThumb(ctx, spec.side, spec.wassel ?? 4);
       case "thumbRadialFlap":
         return this.addThumbRadialFlap(ctx, spec.side);
+      case "volkmann":
+        return this.addVolkmann(ctx, spec.side, spec.flexors);
       case "radialPalsy":
         return this.addRadialPalsy(ctx, spec.side, !!spec.torn, spec.transfers ?? 0);
       case "longThoracicNerve": {
@@ -3655,6 +3659,39 @@ export class Implants {
   }
 
   /** 手首と指を起こす筋・橈骨神経と、麻痺したときに移す 3 本の筋。手首と指の動きは骨と同じ関数で当てる */
+  /** 前腕の深い屈筋と腱。腱は、いまの骨の向きから測った手首と指の角度に合わせて曲げる */
+  private addVolkmann(ctx: SceneContext, side: Side, state?: "infarcted" | "detached" | "slid"): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const g = new THREE.Group();
+    g.name = `volkmann-${side}`;
+    const base = ctx.segmentFor(`radius_${side}`, fromLocal(f, [40, -120, 25]));
+    base.updateWorldMatrix(true, false);
+    const bent = (bone: string, p: Local) => {
+      const seg = ctx.segmentFor(`${bone}_${side}`, fromLocal(f, p));
+      seg.updateWorldMatrix(true, false);
+      const now = (q: Local) => toLocal(f, base.worldToLocal(seg.localToWorld(at(q))).toArray());
+      const [a, b] = [now([0, 0, 0]), now([0, 1, 0])];
+      return THREE.MathUtils.radToDeg(Math.atan2(a[2] - b[2], b[1] - a[1]));
+    };
+    const wrist = bent("metacarpal3", MP[3]);
+    const [proximal, middle, tip] = [[60.5, -335, 86], [66, -365, 107], [68.4, -381, 126]].map((p) => bent("finger3", p as Local));
+    const posture: Posture = { wrist, mp: proximal - wrist, pip: middle - proximal, dip: tip - middle };
+    const add = (name: string, q: Pulled[], material: THREE.Material, end: [number, number], grow = 1) => {
+      const dir = at([0.9, 0.42, 0]).sub(at([0, 0, 0])).normalize();
+      const mesh = new THREE.Mesh(bellyTube(q.map((x): BellyPoint => ({ p: at(carried(posture, x.on, x.at)), w: x.w, h: x.h })), dir, end, grow), material);
+      mesh.name = `${name}-${side}`;
+      g.add(mesh);
+    };
+    const muscle = state ? this.materials.paralysed : this.materials.muscle;
+    for (const [name, belly] of [["profundus-belly", PROFUNDUS], ["pollicis-belly", POLLICIS]] as const)
+      add(name, slidMuscle(belly, state === "slid" ? FLEXOR_SLIDE : 0, state === "detached" ? 6 : state === "slid" ? 2 : 0), muscle, [6, 20]);
+    for (const [i, slip] of PROFUNDUS_SLIPS.entries()) add(`profundus-slip${i + 2}`, slip, this.materials.paleTendon, [1, 1]);
+    add("pollicis-tendon", POLLICIS_TENDON, this.materials.paleTendon, [1, 1]);
+    this.attach(ctx, `radius_${side}`, fromLocal(f, [40, -120, 25]), g);
+  }
+
   private addRadialPalsy(ctx: SceneContext, side: Side, palsy: boolean, transfers: number): void {
     const f = limbAxes(ctx.atlas, `elbow_${side}`);
     if (!f) return;

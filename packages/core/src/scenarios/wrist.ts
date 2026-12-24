@@ -1,4 +1,5 @@
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
+import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
@@ -283,6 +284,14 @@ const palsied = (posture: Posture, torn: boolean, transfers: 0 | 1 | 2 | 3 = 0):
   fractures: handPosture("L", posture),
   jointLigaments: [{ kind: "radialPalsy", side: "L", posture, ...(torn ? { torn } : {}), ...(transfers ? { transfers } : {}) }],
 });
+/** フォルクマン拘縮 (左)。手のひらを上にして尺側から見る */
+const deepFlexors = (posture: Posture, flexors?: "infarcted" | "detached" | "slid"): SceneSpec => ({
+  soft: none,
+  heading: 52,
+  fractures: handPosture("L", posture),
+  jointLigaments: [{ kind: "volkmann", side: "L", posture, ...(flexors ? { flexors } : {}) }],
+});
+const VOLKMANN = deepFlexors(CLAWED, "infarcted");
 const WRIST_DROP = palsied(DROPPED, true);
 
 /** 背側第1区画 (左)。手首の橈側から見る */
@@ -291,6 +300,94 @@ const QUERVAIN_FOCUS = ["epb3_L", "epb8_L", "radial_styloid_L", "first_compartme
 const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "volkmann-contracture",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "フォルクマン拘縮 (左前腕)",
+    name_en: "Volkmann ischemic contracture (left forearm)",
+    summary: "前腕の区画症候群などで血の流れが途絶え、手のひら側の深い筋が硬く縮んだまま固まったもの。手首を曲げれば指を伸ばせるが、手首を起こすと指が曲がってしまう。",
+    points: [
+      "最も傷みやすいのは、骨のすぐ前にある深指屈筋と長母指屈筋。軽いものは、環指・小指の深指屈筋だけなど一部にとどまる",
+      "小児の上腕骨顆上骨折や前腕の骨折のあと、きついギプスや副子でも起こる。急性期に区画症候群を見つけて筋膜を開くのが、いちばんの予防",
+      "関節そのものではなく筋の長さが足りないので、手首の向きで指の伸び方が変わる (手首を曲げると腱がゆるむ)",
+      "Tsuge の分類では、縮んだ筋の広がりで軽症・中等症・重症に分ける。中等症から上では、浅い筋や手首を曲げる筋と神経も傷む",
+      "変形は数週から数か月かけて進み、そのあと落ち着く",
+    ],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: PALSY_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: deepFlexors(STRAIGHT),
+    steps: () => [deepFlexors(WRIST_BENT, "infarcted")],
+    after: VOLKMANN,
+    stepLabels: ["筋が縮んだあと: 手首を曲げると指が伸びる", "手首を起こすと、指が曲がる"],
+    beforeLabel: "正常",
+    afterLabel: "手首を起こすと指が曲がる",
+    assumptions: ["手首と指の角度", "深指屈筋と長母指屈筋の通り道と太さ。浅い筋・神経・血管は描いていない", "親指の曲がりは描いていない"],
+    en: {
+      name: "Volkmann ischemic contracture (left forearm)",
+      summary: "After blood flow to the forearm is lost, as in compartment syndrome, the deep muscles on the palm side scar and stay short. The fingers can be straightened when the wrist is bent, but curl when the wrist is raised.",
+      points: [
+        "The muscles most at risk are flexor digitorum profundus and flexor pollicis longus, which lie directly on the bones. Mild cases involve only part of them, such as profundus to the ring and small fingers",
+        "It can follow supracondylar or forearm fractures in children, and tight casts or splints. The best prevention is to recognise acute compartment syndrome and open the fascia",
+        "The muscle is too short rather than the joints being stiff, so finger extension depends on wrist position (bending the wrist slackens the tendons)",
+        "Tsuge's classification grades it as mild, moderate or severe by how much muscle is involved. From moderate upwards the superficial muscles, wrist flexors and nerves are also affected",
+        "The deformity progresses over weeks to months and then settles",
+      ],
+      steps: ["After the muscles shorten: the fingers straighten with the wrist bent", "Raising the wrist makes the fingers curl"],
+      beforeLabel: "Normal",
+      afterLabel: "Fingers curl as the wrist is raised",
+      assumptions: ["The wrist and finger angles", "The course and thickness of flexor digitorum profundus and flexor pollicis longus. Superficial muscles, nerves and vessels are not drawn", "Bending of the thumb is not drawn"],
+    },
+  },
+  {
+    id: "volkmann-flexor-origin-slide",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "フォルクマン拘縮の屈筋起始部の前進術 (左前腕)",
+    name_en: "Flexor origin slide for Volkmann contracture (left forearm)",
+    summary: "屈筋の起始を骨からはがし、筋全体を手のほうへずらす手術 (muscle slide)。腱を延ばさずに足りない長さを補い、手首を起こしたまま指を伸ばせるようにする。",
+    points: [
+      "指を曲げる力がまだ残っている、軽症から中等症が対象",
+      "尺側から入り、内側上顆・尺骨・骨間膜・橈骨の前から起始をはがす。骨間膜の近くを通る総骨間動脈を守る",
+      "手首と指が同時にまっすぐ伸びるところまではがす。伸びきらなければ、手根管も開いて腱の癒着を外す",
+      "尺骨神経は、伸ばしたときに引っぱられないよう前へ移す",
+      "中等症 19 人の報告では 78% が良い結果だった。腱を延ばすだけの手術は、縮みがぶり返しやすい",
+      "筋がほとんど働いていない重症では、傷んだ筋を取り、薄筋などを血管と神経をつないで移す",
+    ],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: PALSY_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: VOLKMANN,
+    steps: () => [deepFlexors(CLAWED, "detached")],
+    after: deepFlexors(STRAIGHT, "slid"),
+    stepLabels: ["屈筋の起始を骨からはがす", "筋を手のほうへずらし、手首と指を伸ばす"],
+    beforeLabel: "手術前",
+    afterLabel: "前進後",
+    assumptions: [STEP_ASSUMPTION, "筋をずらす量 (15 mm。この図の指をまっすぐ伸ばすのに足りない長さ)", "手首と指の角度", "内側上顆から起こる浅い筋もいっしょにはがすが、描いていない。尺骨神経の移動と手根管の開放も省いた"],
+    en: {
+      name: "Flexor origin slide for Volkmann contracture (left forearm)",
+      summary: "The origins of the flexor muscles are freed from bone and the whole muscle mass is allowed to slide towards the hand. This makes up the missing length without lengthening the tendons, so the fingers can straighten with the wrist up.",
+      points: [
+        "It is used in mild to moderate cases that still have useful finger flexion",
+        "Through an ulnar approach, the origins are freed from the medial epicondyle, ulna, interosseous membrane and front of the radius. The common interosseous artery near the membrane is protected",
+        "Release continues until the wrist and fingers extend fully together. If they do not, the carpal tunnel is opened and tendon adhesions there are freed",
+        "The ulnar nerve is moved forward so that it is not stretched when the hand is straightened",
+        "In a report of 19 patients with moderate contracture, 78% had good results. Contracture often recurs after tendon lengthening alone",
+        "In severe cases with little working muscle, the scarred muscle is removed and a muscle such as gracilis is transferred with its vessels and nerve reconnected",
+      ],
+      steps: ["Free the flexor origins from bone", "Let the muscles slide towards the hand and straighten the wrist and fingers"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After the slide",
+      assumptions: [STEP_ASSUMPTION_EN, "The distance the muscles slide (15 mm, the length missing to straighten the fingers in this drawing)", "The wrist and finger angles", "The superficial muscles from the medial epicondyle are freed as well but are not drawn. Transposition of the ulnar nerve and opening of the carpal tunnel are also left out"],
+    },
+  },
   {
     id: "radial-nerve-palsy-wrist-drop",
     category: "disease",
