@@ -1264,6 +1264,17 @@ export function greaterTuberosityFracture(side: Side, amount = 1): FractureSpec 
   return { bone: `humerus_${side}`, fragments: [{ planes: [TUBEROSITY_SPLIT], pivot: [20, 6, -3], rotate: [0, 0, 10 * t], shift: [-4 * t, 6 * t, -5 * t] }, { planes: [] }] };
 }
 
+/** 小結節の骨折線 (骨片の底の面・骨頭との境・上下の端) と、留める 2 本のスクリュー [入口, 先] (上腕骨の座標系。推定) */
+const LESSER_TUBEROSITY_N = normalize([0.15, 0.06, 0.98]);
+const LESSER_TUBEROSITY_SPLIT: CutPlane[] = [{ n: LESSER_TUBEROSITY_N, k: 13.5 }, { n: normalize([0.95, 0, -0.3]), k: -3.5 }, { n: [0, 1, 0], k: -11.5 }, { n: [0, -1, 0], k: -12 }];
+export const LESSER_TUBEROSITY_CENTER: Local = [10, 1, 17.5];
+export const LESSER_TUBEROSITY_SCREWS: [Local, Local][] = ([[11, 6.5, 18.6], [12, -4, 19.2]] as Local[]).map((p) => [p, sub(p, scale(LESSER_TUBEROSITY_N, 32))]);
+/** 上腕骨小結節骨折。骨片が肩甲下筋に引かれて内側・前へずれ、内側を向く。amount: 1 で内へ 12 mm・前へ 8 mm・25° (推定)。0 で整復位 */
+export function lesserTuberosityFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `humerus_${side}`, fragments: [{ planes: LESSER_TUBEROSITY_SPLIT, pivot: LESSER_TUBEROSITY_CENTER, rotate: [0, -25 * t, 0], shift: [-12 * t, -t, 8 * t] }, { planes: [] }] };
+}
+
 /**
  * 反転型人工肩関節の寸法 (上腕骨の座標系、mm。すべて推定)。radius: 球の半径 (pipeline/scapula.py の GLENOSPHERE と同じ)、
  * neckShaft: 頸体角、tray: 受け皿の底の中心、thickness: 受け皿の底の厚さ、center: 球の中心 (`glenosphere_center`)

@@ -426,6 +426,7 @@ export type ImplantSpec =
   | { kind: "condylarCement"; side: Side } // 骨巨細胞腫を掻き出したあとの空洞に詰めるセメント
   | { kind: "tibialCone"; side: Side } // 人工膝関節の再置換で、脛骨の骨幹端の欠損を埋める多孔質の金属の筒
   | { kind: "revisionStem"; side: Side; bone: "femur" | "tibia" } // 人工膝関節の再置換で、骨幹まで届かせる長いステム
+  | { kind: "lesserTuberosityFractureScrews"; side: Side } // 小結節骨折を留める 2 本のスクリューと座金
   | { kind: "lesserTuberosityScrews"; side: Side } // 骨頭のへこみへ移した小結節を留める 2 本のスクリュー
   | { kind: "drujPins"; side: Side } // 遠位橈尺関節を整復した位置で留める 2 本の鋼線
   | { kind: "capitellarScrew"; side: Side; index: 1 | 2 } // 上腕骨小頭の骨片を前から留める、ヘッドのないスクリュー

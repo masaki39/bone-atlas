@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { FEMORAL_METASTASIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -711,6 +711,7 @@ export class Implants {
       case "condylarCement":
       case "tibialCone":
       case "revisionStem":
+      case "lesserTuberosityFractureScrews":
       case "lesserTuberosityScrews":
       case "drujPins":
       case "capitellarScrew":
@@ -1417,6 +1418,8 @@ export class Implants {
         return this.addTibialCone(ctx, spec.side);
       case "revisionStem":
         return this.addRevisionStem(ctx, spec.side, spec.bone);
+      case "lesserTuberosityFractureScrews":
+        return this.addLesserTuberosityFractureScrews(ctx, spec.side);
       case "lesserTuberosityScrews":
         return this.addLesserTuberosityScrews(ctx, spec.side);
       case "drujPins":
@@ -1755,7 +1758,7 @@ export class Implants {
       case "bicepsTenodesisSuture":
         return this.addBicepsTenodesis(ctx, spec.side, spec.kind === "bicepsTenodesisSuture");
       case "subscapularis":
-        return this.addCuffMuscle(ctx, "subscapularis", spec.side, spec.torn ? 7 : null);
+        return this.addCuffMuscle(ctx, "subscapularis", spec.side, spec.torn ? 7 : null, 0, !!spec.moved);
       case "subscapularisAnchors":
         return this.addSubscapularisAnchors(ctx, spec.side);
       case "subscapularisSutures":
@@ -2367,6 +2370,25 @@ export class Implants {
     mesh.userData.axis = v3(f.up);
     mesh.add(...g.children);
     this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), mesh);
+  }
+
+  /** 小結節骨折のスクリューと座金。頭は腱の付着部のすぐ外側に置く (位置・長さ・太さは推定) */
+  private addLesserTuberosityFractureScrews(ctx: SceneContext, side: Side): void {
+    const bone = `humerus_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `lesser-tuberosity-fracture-screws-${side}`;
+    for (const [entry, tip] of LESSER_TUBEROSITY_SCREWS) {
+      const [p, q] = [v3(fromLocal(f, entry)), v3(fromLocal(f, tip))];
+      const out = p.clone().sub(q).normalize();
+      const at = (x: number) => p.clone().addScaledVector(out, x);
+      g.userData.axis = out;
+      g.add(cylinderBetween(at(1.5), q, 1.6, this.materials.ti));
+      g.add(cylinderBetween(at(1.8), at(0.6), 4, this.materials.ti));
+      g.add(cylinderBetween(at(3.4), at(1.6), 2.8, this.materials.ti));
+    }
+    this.attach(ctx, bone, fromLocal(f, LESSER_TUBEROSITY_CENTER), g);
   }
 
   /** 骨頭のへこみへ移した小結節を留める 2 本のスクリュー (位置・長さ・太さは推定) */
@@ -5720,15 +5742,16 @@ export class Implants {
     });
     const f = follow ? limbAxes(ctx.atlas, `humerus_${side}`) : null;
     if (f) {
-      // 腱の先は、折れて動いた大結節に付いていく
+      // 腱の先は、折れて動いた大結節 (肩甲下筋は小結節) に付いていく
       const home = ctx.segmentFor(`scapula_${side}`, path[4].p.toArray());
-      const seg = ctx.segmentFor(`humerus_${side}`, fromLocal(f, [22, 10, -4]));
+      const seg = ctx.segmentFor(`humerus_${side}`, fromLocal(f, name === "subscapularis" ? LESSER_TUBEROSITY_CENTER : [22, 10, -4]));
       home.updateWorldMatrix(true, false);
       seg.updateWorldMatrix(true, false);
       const share = [0, 0, 0, 0, 0, 0.1, 0.35, 0.7, 1, 1];
       path = path.map((q, i) => ({ ...q, p: q.p.clone().lerp(home.worldToLocal(seg.localToWorld(q.p.clone())), share[i]) }));
     }
     if (torn) path = path.slice(0, torn);
+    else if (follow && name === "subscapularis") path = path.slice(0, 9); // 骨片が見えるように、腱を手前で終える
     const deposit = calcium ? this.calcificSite(ctx, side) : null;
     if (deposit) {
       // 石灰のある所で腱をふくらませる

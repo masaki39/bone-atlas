@@ -1,4 +1,4 @@
-import { proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -131,6 +131,9 @@ const massiveTorn: SceneSpec = { ...MASSIVE_VIEW, fractures: [shoulderArthropath
 const SUBSCAP_FOCUS = ["subscapularis2_L", "subscapularis10_L", "acromion_inferior_L", "greater_tuberosity_L"];
 const SUBSCAP_VIEW: SceneSpec = { soft: none, heading: -28 };
 const subscapTorn: SceneSpec = { ...SUBSCAP_VIEW, jointLigaments: [{ kind: "subscapularis", side: "L", torn: true }] };
+
+/** 上腕骨小結節骨折 (左)。肩甲下筋の腱は骨片に付いて動く */
+const lesserTuberosity = (amount?: number): SceneSpec => ({ ...SUBSCAP_VIEW, ...(amount !== undefined && { fractures: [lesserTuberosityFracture("L", amount)] }), jointLigaments: [{ kind: "subscapularis", side: "L", moved: true }] });
 
 /** 上腕二頭筋の長頭: 溝と筋の盛り上がりが見えるように斜め前から見る。肩甲骨は透かして、関節の中の腱を見せる */
 const LHB_FOCUS = ["acromion_inferior_L", "biceps_long13_L", "biceps_long16_L", "biceps_short1_L"];
@@ -2283,5 +2286,47 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "The hardware lies just under the skin and is sometimes removed later: 38% with screws and 88% with pins (Kirschner wires)",
         "The acromioclavicular joint supports the front fragment. Resecting the end of the clavicle may make it unstable or reduce its blood supply",
       ], steps: ["Clear the fibrous tissue, freshen the bone and lift the front fragment level", "Insert two cannulated screws from back to front", "Pass wires through the screws, cross them over the acromion and tighten"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position of the unfused line, the gap (3 mm) and the tilt (8°)", "The position, length and direction of the screws (4 mm in diameter) and the path of the wire", "Bone grafting and reattachment of the deltoid are not drawn"] },
+  },
+  {
+    id: "lesser-tuberosity-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "上腕骨小結節骨折 (左)",
+    name_en: "Lesser tuberosity fracture of the humerus (left)",
+    summary: "腕を外へ上げて外へひねられたとき、肩甲下筋 (赤) が強く縮み、付着部の小結節を骨ごと剥がす。骨片は筋に引かれて内側へずれる。左肩を前から見た図。",
+    points: ["単独で折れるのは上腕骨近位部骨折の約 2%、年間 10 万人あたり 0.46 件とまれ。若い人に多い", "正面の X 線では見えにくく、最大で半数が診断まで 6 週を超えるという報告がある。腋窩撮影と CT で確かめる", "肩の前が痛み、外へひねると強まる。belly-press・lift-off・bear-hug テストで、内へひねる力の弱さをみる", "石灰沈着性腱炎や、関節窩の骨折 (骨性バンカート) と間違えられることがある", "小結節は上腕二頭筋長頭腱を溝に留める支えの一部なので、腱が外れていないかも確かめる。肩の後方脱臼に伴うこともある"],
+    groups: GROUPS,
+    focus: SUBSCAP_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: lesserTuberosity(),
+    after: lesserTuberosity(1),
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨片の大きさ (約 23 × 14 mm) と、ずれの量・向き (内側へ 12 mm、前へ 8 mm、25° 回る)", "肩甲下筋の形と通り道。骨片が見えるように、腱は付着部の手前で終えて描いた", "上腕二頭筋長頭腱は描いていない"],
+    en: { name: "Lesser tuberosity fracture of the humerus (left)", summary: "When the raised arm is forced into external rotation, the subscapularis (red) contracts hard and pulls off the lesser tuberosity with its bone. The muscle draws the fragment medially. The left shoulder is seen from the front.", points: ["Isolated fractures are rare: about 2% of proximal humeral fractures, or 0.46 per 100,000 people a year. Most patients are young", "They are hard to see on a frontal radiograph, and up to half are reported to be diagnosed after more than 6 weeks. Confirm with an axillary view and CT", "The front of the shoulder hurts, more so in external rotation. The belly-press, lift-off and bear-hug tests show weak internal rotation", "It can be mistaken for calcific tendinitis or a bony Bankart lesion", "The tuberosity helps hold the long head of the biceps in its groove, so check that the tendon has not slipped out. The fracture can also accompany a posterior dislocation"], beforeLabel: "Normal", afterLabel: "Fractured", assumptions: ["The size of the fragment (about 23 × 14 mm) and its displacement (12 mm medially, 8 mm forwards, turned 25°)", "The shape and course of the subscapularis. The tendon is drawn ending short of its attachment so that the fragment can be seen", "The long head of the biceps is not drawn"] },
+  },
+  {
+    id: "lesser-tuberosity-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "小結節骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a lesser tuberosity fracture (left)",
+    summary: "骨片を肩甲下筋ごと外側へ戻し、座金を付けた 2 本のスクリューで上腕骨頭へ留める。左肩を前から見た図。",
+    points: ["ずれが 5 mm、傾きが 45° を超えるときに手術を勧めることが多い。小さなずれでも、あとからずれるのを防ぐために固定する考え方もある", "骨片が小さい、または割れているときは、アンカーと糸で留める。関節鏡で行う方法もある", "上腕二頭筋長頭腱が傷んでいるか外れているときは、切離するか上腕骨に固定し直す", "術後しばらくは、外へ大きくひねる動きと、力を入れて内へひねる動きを避ける", "治療が遅れると、骨がつかずに痛みと内へひねる力の弱さが残ることがある"],
+    groups: GROUPS,
+    focus: SUBSCAP_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: lesserTuberosity(1),
+    after: { ...lesserTuberosity(0), implants: [{ kind: "lesserTuberosityFractureScrews", side: "L" }] },
+    steps: () => [lesserTuberosity(0)],
+    stepLabels: ["骨片を外側へ引き、もとの位置へ戻す", "座金を付けた 2 本のスクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の大きさと、ずれの量・向き", "スクリューの位置・向き・太さ (3.2 mm の軸、長さ 32 mm) と、座金の大きさ", "肩甲下筋の形と通り道。腱は付着部の手前で終えて描いた"],
+    en: { name: "Screw fixation of a lesser tuberosity fracture (left)", summary: "The fragment is brought back laterally with the subscapularis attached and held against the humeral head with two screws and washers. The left shoulder is seen from the front.", points: ["Surgery is often advised when displacement exceeds 5 mm or angulation exceeds 45°. Some surgeons fix smaller displacements to prevent later shift", "Small or broken fragments are held with anchors and sutures. Arthroscopic techniques are also used", "If the long head of the biceps is damaged or out of its groove, it is released or fixed to the humerus", "For some weeks afterwards, avoid wide external rotation and forceful internal rotation", "Delayed treatment can lead to nonunion, with lasting pain and weak internal rotation"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment", "The position, direction and size of the screws (3.2 mm shaft, 32 mm long) and washers", "The shape and course of the subscapularis, drawn ending short of its attachment"], steps: ["Draw the fragment laterally into its bed", "Fix it with two screws and washers"] },
   },
 ];
