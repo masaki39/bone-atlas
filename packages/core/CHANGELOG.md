@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `metatarsal-shaft-fractures` and `metatarsal-shaft-pinning`, with `metatarsalShaftFractures` and the `metatarsalWire` implant.
 - `calcaneal-anterior-process-fracture` and `calcaneal-anterior-process-fixation`, with `calcanealProcessFracture` and the `calcanealProcessScrew` implant.
 - `talar-lateral-process-fracture` and `talar-lateral-process-fixation`, with `talarProcessFracture` and the `talarProcessScrew` implant.
 - `prosthetic-hip-dislocation` and `dual-mobility-revision`, with `prostheticHip`. `acetabularCup` takes `dual` and `hipHead` takes `dual` (ball diameter) for dual mobility.

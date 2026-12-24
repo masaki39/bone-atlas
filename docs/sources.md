@@ -862,6 +862,9 @@
 | 踵骨前方突起骨折の見逃し | 41 人中 12 人 (29.3%)。見逃したものは合併症が多い | 一致 (全文) | [PMC9615330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330) |
 | 踵骨前方突起骨折の分類 | Degan 変法。関節面の段差 2 mm 以上が IIIB | 一致 (全文) | [PMC9615330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330) |
 | 踵骨前方突起骨折の治療 | ずれなしは 6 週の荷重制限、IIIB の 14 骨折のうち 11 をプレートで固定し 1 つが偽関節 | 一致 (全文) | [PMC9615330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330) |
+| 中足骨骨折の頻度 | 足の骨折の 35%、中央の中足骨の骨折の 60% に隣の骨折 | 一致 (全文) | [PMC10408340](https://pmc.ncbi.nlm.nih.gov/articles/PMC10408340) |
+| 中央の中足骨骨折の手術の目安 | 骨頭の底側へのずれ 4 mm 以上、背側へのずれ、開放骨折、複数の骨折 | 一致 (全文) | [PMC10408340](https://pmc.ncbi.nlm.nih.gov/articles/PMC10408340) |
+| 中足骨の髄内鋼線の順行性と逆行性 | 順行性で中足骨痛が少ない | 一致 (全文) (総説が引用した研究) | [PMC11137647](https://pmc.ncbi.nlm.nih.gov/articles/PMC11137647) |
 
 ## 作者が確認した推定値
 

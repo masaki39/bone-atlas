@@ -1,4 +1,4 @@
-import { calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -198,6 +198,10 @@ const processBroken: SceneSpec = { ...PROCESS, fractures: [talarProcessFracture(
 const ANTERIOR_PROCESS: SceneSpec = { soft: none, heading: 35, ghost: ["fibula_L"] };
 const ANTERIOR_PROCESS_FOCUS = ["calcaneal_facet_L", "calcaneal_ant_process_L", "metatarsal5_base_L", "ankle_center_L"];
 const anteriorProcessBroken: SceneSpec = { ...ANTERIOR_PROCESS, fractures: [calcanealProcessFracture("L")] };
+/** 第2〜4中足骨の骨幹部骨折 (左)。遠位が底側へ下がるのが見えるように、外側の上から見る */
+const SHAFTS: SceneSpec = { soft: none, heading: 0 };
+const SHAFTS_FOCUS = ["metatarsal1_base_L", "metatarsal5_base_L", "toe2_axis_L", "metatarsal5_head_L"];
+const shaftsBroken: SceneSpec = { ...SHAFTS, fractures: metatarsalShaftFractures("L") };
 const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
@@ -2996,6 +3000,74 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The length of bone removed (about 6 mm in all) and the width (1.6 mm) and position of the wire", "The wire stops in the proximal phalanx. It may be passed into the metatarsal if the base is unstable", "Treatment of the tendons and capsule is not drawn"],
     },
+  },
+  {
+    id: "metatarsal-shaft-fractures",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "中足骨の骨幹部骨折 (左の第2〜4中足骨)",
+    name_en: "Metatarsal shaft fractures (left second to fourth)",
+    summary: "第2〜4中足骨の骨幹部が並んで折れ、骨頭の側が趾と一緒に底側と外側へずれて短くなる。左足を上から見た図。横から見ると、骨頭が下がっているのが分かる。",
+    points: [
+      "中足骨骨折は足の骨折の 35% を占める。重い物が落ちるなどの直接の力や、足をひねる力で起こる",
+      "中央の 3 本 (第2〜4) は靱帯で隣どうしがつながっていて、1 本折れると 60% で隣の骨も折れている",
+      "骨間筋や、趾を動かす筋に引かれて骨片がずれる",
+      "いちばん問題になるのは上下のずれ。骨頭が下がるとその下に体重が集まり、上がると隣の骨頭に負担が移って痛む (中足骨痛)",
+      "第1〜3中足骨の骨折では、関節の中の骨折やリスフラン関節の損傷がないかを必ず確かめる",
+    ],
+    groups: GROUPS,
+    focus: SHAFTS_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: SHAFTS,
+    after: shaftsBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の線の位置・向き", "骨片の動き (骨頭が底側へ傾き 8°、底側へ 3.5 mm、外側へ 2 mm、短縮 3 mm)。3 本とも同じ動きにした"],
+    en: { name: "Metatarsal shaft fractures (left second to fourth)", summary: "The shafts of the second to fourth metatarsals are broken side by side. The heads move with the toes towards the sole and laterally, and the bones shorten. The left foot seen from above. The side view shows that the heads have dropped.", points: [
+        "Metatarsal fractures make up 35% of foot fractures. They follow a direct blow, such as a falling object, or a twisting injury",
+        "Ligaments tie the three central metatarsals (second to fourth) together. When one is broken, a neighbour is also broken in 60%",
+        "The interossei and the muscles that move the toes displace the fragments",
+        "Displacement up or down matters most. A dropped head takes too much load, and a raised head transfers load to its neighbours. Both cause pain under the forefoot (metatarsalgia)",
+        "In fractures of the first to third metatarsals, always look for joint involvement and a Lisfranc injury",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines", "The displacement (heads tilted 8° and moved 3.5 mm towards the sole, 2 mm laterally, with 3 mm of shortening). All three rays move in the same way"] },
+  },
+  {
+    id: "metatarsal-shaft-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "中足骨の骨幹部骨折の髄内鋼線固定 (左の第2〜4中足骨)",
+    name_en: "Intramedullary wire fixation of metatarsal shaft fractures (left second to fourth)",
+    summary: "趾を引いて長さと骨頭の高さを戻し、中足骨の根元の背側から髄腔へ鋼線を通して骨頭まで進める。中足骨を透かして、左足を上から見た図。",
+    points: [
+      "ずれが小さければ、手術をせずに固い靴やブーツで治すことが多い。3 本折れていても、まとまって動くだけで安定していることが多い",
+      "手術を考えるのは、骨頭が底側へ 4 mm 以上下がったとき、背側へ上がったとき、開放骨折、ずれた複数の骨折など",
+      "鋼線は、根元から骨頭へ進める方法 (順行性。この図) と、骨頭の側から根元へ進める方法 (逆行性) がある。順行性のほうが中足骨痛が少なかったという報告がある",
+      "鋼線はまわりの組織を傷めにくいが、骨片を戻す力は弱く、刺入部の感染がある。横に折れた骨幹部の骨折に向く",
+      "プレートで留める方法は刺入部の感染を避けられ、MTP 関節をまたぐ鋼線で趾が固くなる心配も減る",
+    ],
+    groups: GROUPS,
+    focus: SHAFTS_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: shaftsBroken,
+    after: { ...SHAFTS, ghost: [2, 3, 4].map((i) => `metatarsal${i}_L`), fractures: metatarsalShaftFractures("L", 0), implants: ([2, 3, 4] as const).map((ray) => ({ kind: "metatarsalWire" as const, side: "L" as const, ray })) },
+    steps: () => [{ ...SHAFTS, fractures: metatarsalShaftFractures("L", 0) }],
+    stepLabels: ["趾を引いて長さを戻し、骨頭の高さをそろえる", "根元の背側から髄腔へ鋼線を入れ、骨頭まで進める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "鋼線の太さ (2 mm)・曲がり方・通り道", "皮膚から出る端は短く描いた。よける伸筋腱と神経は描いていない"],
+    en: { name: "Intramedullary wire fixation of metatarsal shaft fractures (left second to fourth)", summary: "The toes are pulled to restore the length and the level of the heads. A wire enters the canal through the dorsal side of each metatarsal base and is advanced to the head. The metatarsals are transparent. The left foot seen from above.", points: [
+        "With little displacement, most heal without surgery in a stiff shoe or boot. Even three broken metatarsals often move as one and stay stable",
+        "Surgery is considered when a head has dropped by 4 mm or more or has moved dorsally, and for open fractures or several displaced fractures",
+        "Wires can be passed from the base to the head (antegrade, shown here) or from the head to the base (retrograde). One report found less metatarsalgia after the antegrade technique",
+        "Wires do little harm to the soft tissues, but they reduce the fracture less precisely and the pin site can become infected. They suit transverse shaft fractures",
+        "A plate avoids pin site problems and lowers the risk of toe stiffness caused by wires that cross the MTP joint",
+      ], steps: ["Pull on the toes to restore the length and level the heads", "Insert a wire into each canal at the dorsal base and advance it to the head"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The diameter (2 mm), bend and path of the wires", "The ends outside the bone are drawn short. The extensor tendons and nerves that are retracted are not drawn"] },
   },
   {
     id: "metatarsal-stress-fracture",
