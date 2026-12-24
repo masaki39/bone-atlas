@@ -1148,6 +1148,9 @@
 | 橈骨遠位端骨折の AO/OTA 分類 (2R3、2018 年版) | A1 茎状突起の裂離、A2 単純、A3 くさび形か粉砕、B2 背側の縁 (Barton)、B3 掌側の縁、C2 骨幹端の粉砕、C3 関節面の粉砕 | 一致 (全文)。AO/OTA の本文 (2018) は読めておらず未照合 | [PMC11197943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11197943) |
 | 同 以前の版の A1 | 尺骨だけの骨折 | 一致 (全文) | [PMC4666234](https://pmc.ncbi.nlm.nih.gov/articles/PMC4666234) |
 | 同 見る人による違い | 型 (A・B・C) は κ 0.48〜0.76、群まで分けると 0.22〜0.48。C2 と A3 の違いは関節内の骨折線だけ | 一致 (全文) | [PMC8235642](https://pmc.ncbi.nlm.nih.gov/articles/PMC8235642) |
+| 頸椎の椎間関節の損傷の AO Spine 分類 (F 型) | F1 はずれがなく 1 cm 未満かつ外側塊の 40% 未満、F2 は 1 cm 超・40% 超・ずれのどれか、F3 は椎弓根と椎弓板が折れた floating lateral mass、F4 は亜脱臼・乗り上げ・脱臼 | 一致 (全文)。原著 (Vaccaro 2016) は読めておらず未照合 | [PMC10958245](https://pmc.ncbi.nlm.nih.gov/articles/PMC10958245)、[PMC9972275](https://pmc.ncbi.nlm.nih.gov/articles/PMC9972275) |
+| 同 両側の書き方 | 両側が同じ重さなら型のあとに BL、転位を伴えば C (F4 BL) | 検索の抜粋 | [PMC10943471](https://pmc.ncbi.nlm.nih.gov/articles/PMC10943471)、[PMC12440593](https://pmc.ncbi.nlm.nih.gov/articles/PMC12440593) |
+| 同 重さと治療 | 189 人の回答で、重さの点は F1 20・F2 40・F3 50・F4 100 (中央値)。F1 は多くが安定、F3 は多くで手術が要る | 一致 (全文) | [PMC8057527](https://pmc.ncbi.nlm.nih.gov/articles/PMC8057527)、[PMC12882831](https://pmc.ncbi.nlm.nih.gov/articles/PMC12882831) |
 
 ## 作者が確認した推定値
 

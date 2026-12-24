@@ -1,4 +1,4 @@
-import { cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
+import { cervicalFacetFracture, cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { CERVICAL, fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
@@ -81,6 +81,8 @@ const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
 /** 両側脱臼: 下関節突起が下位の上関節突起を乗り越えて前へ落ちる。後弯のぶん、下位頸椎を少し伸展して視線を保つ。 */
 const LOCKED: Pose = mergePoses({ joints: { C5: { slip: 0.6, flexion: 22, discHeight: -0.2 } } }, changeLordosis(6, "C2", "C5", "uniform"));
+/** 両側の椎間関節の先どうしが乗り上げた (perched) 状態。左の関節突起の先がめり込まずに 1 mm 以内で向き合う組み合わせ (推定) */
+const PERCHED: Pose = mergePoses({ joints: { C5: { slip: 0.4, flexion: 24 } } }, changeLordosis(6, "C2", "C5", "uniform"));
 
 export const UPPER_CERVICAL: ScenarioDef[] = [
   {
@@ -412,6 +414,61 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The slip, the 22° flexion and the 20% loss of disc height are estimates, chosen so that the facets of this model lock with almost no overlap (under 0.5 mm)",
         "The cord compression (60% of the AP diameter left) is an estimate for illustration",
         "The recoloured C5/6 disc stands for a torn disc (it reuses the degenerated-disc colour)",
+      ],
+    },
+  },
+  {
+    id: "cervical-facet-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    classification: true,
+    name_ja: "頸椎の椎間関節の損傷の分類 (AO Spine F1〜F4)",
+    name_en: "Classification of cervical facet injuries (AO Spine F1–F4)",
+    summary: "C3 から C7 の損傷の AO Spine 分類のうち、椎間関節の損傷を分ける F 型。骨片の大きさとずれ、外側塊が浮いているか、関節が外れているかで 4 つに分ける。黄色は C6 の左の骨片。左から見た図で、前方が画面の左。",
+    points: [
+      "F1: ずれのない骨折で、骨片は 1 cm 未満かつ外側塊の 40% 未満。多くは安定している",
+      "F2: 骨片が 1 cm を超えるか、外側塊の 40% を超えるか、ずれているもの。不安定になるおそれがある",
+      "F3: 椎弓根と椎弓板の両方が折れて、上下の関節突起を持つ外側塊が浮く (floating lateral mass)。不安定で、多くは手術を考える",
+      "F4: 関節の亜脱臼、先どうしの乗り上げ (perched)、完全な脱臼。最も重い",
+      "両側が同じ型で傷んだときは、型のあとに BL を付ける",
+      "椎体がずれた両側の脱臼は、転位の C 型と合わせて C (F4 BL) のように書く",
+    ],
+    groups: ["cervical"],
+    focus: ["C3_sup_ant", "C5_spinous", "C6_spinous", "C7_inf_ant"],
+    view: "left",
+    measures: [L.segmentalLordosis("C5")],
+    before: {},
+    steps: () => [...(["F1", "F2", "F3"] as const).map((type): SceneSpec => ({ fractures: [cervicalFacetFracture(type)] })), { pose: PERCHED, soft: { degenerated: ["C5"], cordCompression: { C5: 0.75, C6: 0.75 } } }],
+    after: { pose: LOCKED, soft: { degenerated: ["C5"], cordCompression: { C5: 0.6, C6: 0.6 } } },
+    stepLabels: ["F1: 小さく、ずれない", "F2: 大きいか、ずれている", "F3: 外側塊が浮く", "F4: 乗り上げ (両側)", "F4: 脱臼 (両側)"],
+    beforeLabel: "骨折前",
+    afterLabel: "F4: 脱臼 (両側)",
+    assumptions: [
+      "型を並べて見せるための図で、F1 から F4 へ順に進むという意味ではない",
+      "骨折は C6 の上関節突起と外側塊に置いた例。下関節突起が折れることもある",
+      "骨片の大きさとずれ、F3 の外側塊の傾き (16°)、F4 のすべりと傾き、脊髄の圧迫は、各型の定義に合うように決めた値",
+      "F4 は両側の例。片側だけのこともあり、そのときは回旋を伴い、椎体のずれは小さい。色を変えた C5/6 椎間板は損傷を表す",
+    ],
+    en: {
+      name: "Classification of cervical facet injuries (AO Spine F1–F4)",
+      summary: "The F types of the AO Spine classification of C3–C7 injuries. Facet injuries are divided into four types by the size and displacement of the fragment, a floating lateral mass, and loss of joint contact. Yellow is the fragment on the left of C6. Seen from the left, with the front on the left of the screen.",
+      points: [
+        "F1: not displaced, with a fragment under 1 cm and under 40% of the lateral mass. Usually stable",
+        "F2: a fragment over 1 cm, over 40% of the lateral mass, or displaced. It may become unstable",
+        "F3: the pedicle and lamina are both broken, so the lateral mass with both articular processes floats free. Unstable, and surgery is usually considered",
+        "F4: subluxed, perched (tip to tip) or fully dislocated facets. The most severe type",
+        "BL is added after the type when both sides have the same type",
+        "A dislocation of both sides with displacement of the body is written together with type C (translation), as C (F4 BL)",
+      ],
+      steps: ["F1: small, not displaced", "F2: large or displaced", "F3: floating lateral mass", "F4: perched (both sides)", "F4: dislocated (both sides)"],
+      beforeLabel: "Before the injury",
+      afterLabel: "F4: dislocated (both sides)",
+      assumptions: [
+        "The types are shown side by side; an injury does not progress from F1 to F4 in order",
+        "The fractures are placed in the superior articular process and lateral mass of C6 as an example. The inferior process can also break",
+        "The size and shift of the fragments, the tilt of the lateral mass in F3 (16°), the slip and tilt in F4 and the cord compression are chosen to meet each definition",
+        "F4 is shown on both sides. It can be one-sided, with rotation and a smaller shift of the body. The recoloured C5/6 disc stands for the injury",
       ],
     },
   },
