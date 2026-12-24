@@ -521,6 +521,8 @@ export type ImplantSpec =
   | { kind: "talarBodyScrew"; side: Side; index: 1 | 2 } // 距骨体部骨折をまたぐヘッドレススクリュー
   | { kind: "talarProcessScrew"; side: Side; index: 1 | 2 } // 距骨外側突起の骨折を留める小径のスクリュー
   | { kind: "calcanealProcessScrew"; side: Side; index: 1 | 2 } // 踵骨前方突起の骨折を留める小径のスクリュー
+  | { kind: "halluxPhalanxWire"; side: Side; index: 1 | 2 } // 母趾の基節骨骨折を留める交差鋼線。1: 内側から、2: 外側から
+  | { kind: "buddyTape"; side: Side } // 第5趾を第4趾にまとめて巻くテープ
   | { kind: "metatarsalWire"; side: Side; ray: 2 | 3 | 4 } // 中足骨の骨幹部骨折を、根元の背側から骨頭まで髄腔を通して留める鋼線
   | { kind: "siliconePip"; side: Side } // 示指の PIP 関節のシリコン人工関節
   | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線

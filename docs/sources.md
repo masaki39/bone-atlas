@@ -1183,6 +1183,12 @@
 | 同 神経の剥離・移植・縫合の時期 | 6〜12 か月以内 | 一致 (全文) | [PMC6136329](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136329/) |
 | Eden-Lange 変法の付け方 | 肩甲挙筋を肩甲棘の外側・小菱形筋を中央・大菱形筋を内側。肩甲挙筋は肩峰のうしろ外側の角から 5 cm 内側 | 一致 (全文) | [PMC11933890](https://pmc.ncbi.nlm.nih.gov/articles/PMC11933890/) |
 | 同 成績 | 22 例。外転 71° → 118°、屈曲 102° → 150° | 一致 (全文。ほかの論文による引用) | [PMC11329012](https://pmc.ncbi.nlm.nih.gov/articles/PMC11329012/) |
+| 足趾骨折の頻度 | 足の骨折でいちばん多い。母趾が足趾の骨折の約 38% | 一致 (全文) | [PMC13132624](https://pmc.ncbi.nlm.nih.gov/articles/PMC13132624/)、[PMC11231525](https://pmc.ncbi.nlm.nih.gov/articles/PMC11231525/) |
+| 同 テープと硬い底の靴の期間 | 4〜6 週 (成人 4〜5 週とする報告もある) | 一致 (全文) | [PMC11231525](https://pmc.ncbi.nlm.nih.gov/articles/PMC11231525/)、[PMC13132624](https://pmc.ncbi.nlm.nih.gov/articles/PMC13132624/) |
+| 母趾以外の趾を手術せずに治せる目安と、専門医へ紹介する目安 | ずれ 2 mm 未満・関節面 25% 未満。紹介は左右 10°・上下 20°・ねじれ 20° を超えるとき、ずれた関節内骨折 | 検索の抜粋 | [AFP 2016](https://www.aafp.org/afp/2016/0201/p183) |
+| 母趾の骨折の固定期間と、専門医が治療する条件 | 少なくとも 4 週。不安定、関節面 25% 超、ずれた関節内骨折 | 検索の抜粋 | [AFP 2003](https://www.aafp.org/afp/2003/1215/p2413) |
+| 母趾の基節骨骨折の鋼線 | ねじ切りのない鋼線を使う。スクリューの頭が出ると皮膚に当たる | 検索の抜粋 | [AO Surgery Reference](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/foot-phalanges/proximal-hallux-diaphyseal-and-extraarticular-fractures/k-wire-fixation) |
+| 同 創外固定の 1 例で鋼線を抜いた時期 | 4 週 | 一致 (全文) | [PMC11231525](https://pmc.ncbi.nlm.nih.gov/articles/PMC11231525/) |
 
 ## 作者が確認した推定値
 
