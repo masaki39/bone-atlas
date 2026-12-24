@@ -332,6 +332,25 @@ export function femoralNeckFracture(side: Side, m: { tilt?: number; external?: n
   };
 }
 
+/** 頸部の疲労骨折の線: 始まる縁の点と、骨折線の面に直角な向き・線の伸びる向き (前から見た面の中。位置と向きは推定) */
+const NECK_STRESS = {
+  /** 圧迫側: 下の縁 (内側皮質) から、斜め上へ */
+  compression: { at: [-29.5, -3, 0], n: [-0.72, 0.694, 0], along: [0.694, 0.72, 0] },
+  /** 緊張側: 上の縁から、縁にほぼ直角に下へ */
+  tension: { at: [-7, 28, 0], n: [-0.927, 0.375, 0], along: [-0.375, -0.927, 0] },
+} as const;
+/** 大腿骨頸部の疲労骨折。length: 縁から線の先までの長さ (mm。この線に沿った頸部の幅は、圧迫側で約 40 mm) */
+export function femoralNeckStress(side: Side, at: keyof typeof NECK_STRESS, length: number): FractureSpec {
+  const line = NECK_STRESS[at];
+  const [n, along] = [[...line.n], [...line.along]] as Local[];
+  const [k, end] = [dot(n, line.at as unknown as Local), dot(along, line.at as unknown as Local) + length];
+  const neg = (v: Local) => v.map((x) => -x) as Local;
+  return {
+    bone: `femur_${side}`,
+    fragments: [{ planes: [{ n, k: k - 0.7 }, { n: neg(n), k: -k - 0.7 }, { n: neg(along), k: -end }], material: "stress" }, { planes: [] }],
+  };
+}
+
 /** 骨頭の中心 */
 const HEAD_CENTER: Local = [-36.4, 31, -8.7];
 /** 成長軟板: 頸部の軸の上に中心があり、骨頭へ向かってふくらんだドーム (位置と丸みは推定)。骨端はこの面に沿ってすべる */

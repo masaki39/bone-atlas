@@ -871,6 +871,10 @@
 | 肩甲骨体部だけの骨折の治療 | 99% が手術なし、最大 86% で良好以上 | 一致 (全文) | [PMC7789406](https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406) |
 | 肩甲骨体部骨折の手術の目安 | 外側縁の離れ 25 mm 超、折れ曲がり 45° 超 | 一致 (全文)。20 mm とする報告は検索の要約で確認 | [PMC8246106](https://pmc.ncbi.nlm.nih.gov/articles/PMC8246106)、[PMC4935171](https://pmc.ncbi.nlm.nih.gov/articles/PMC4935171) |
 | 肩甲骨骨折の固定後 | 痛みに合わせて動かし、6 週までに制限をなくす | 一致 (全文) | [PMC8246106](https://pmc.ncbi.nlm.nih.gov/articles/PMC8246106) |
+| 大腿骨頸部の疲労骨折の割合 | スポーツの疲労骨折の約 3% | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
+| 大腿骨頸部の疲労骨折 (圧迫側) の安定と治療 | 頸部の幅の 50% まで安定、50% 以上は手術 | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
+| 大腿骨頸部の疲労骨折 (緊張側) の治療 | 完全骨折は手術、不全骨折は意見が分かれる、DHS を推奨 | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
+| 大腿骨頸部の疲労骨折の術後の荷重 | 6 週は免荷〜つま先接地、次の 6 週は部分荷重 | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
 
 ## 作者が確認した推定値
 
