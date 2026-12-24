@@ -1352,6 +1352,36 @@
       "fma": "FMA13399",
       "file": "models/serratus_L.glb",
       "vertices": 3076
+    },
+    {
+      "id": "levator_L",
+      "name_en": "Left levator scapulae",
+      "name_ja": "肩甲挙筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA32541",
+      "file": "models/levator_L.glb",
+      "vertices": 3324
+    },
+    {
+      "id": "rhomboid_minor_L",
+      "name_en": "Left rhomboid minor",
+      "name_ja": "小菱形筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA13384",
+      "file": "models/rhomboid_minor_L.glb",
+      "vertices": 1505
+    },
+    {
+      "id": "rhomboid_major_L",
+      "name_en": "Left rhomboid major",
+      "name_ja": "大菱形筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA13382",
+      "file": "models/rhomboid_major_L.glb",
+      "vertices": 5063
     }
   ],
   "landmarks": [

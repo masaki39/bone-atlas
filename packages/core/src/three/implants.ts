@@ -15,6 +15,7 @@ import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
+import { TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
@@ -519,6 +520,7 @@ export class Implants {
     heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
     // うしろの神経と動脈を見せながら、筋そのものも分かる濃さ
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
+    wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
     paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
     transfer: new THREE.MeshStandardMaterial({ color: 0x5b86b8, roughness: 0.65 }),
     transferTendon: new THREE.MeshStandardMaterial({ color: 0xa9c4e0, roughness: 0.55 }),
@@ -775,6 +777,7 @@ export class Implants {
       case "sternoclavicular":
       case "thoracicOutlet":
       case "longThoracicNerve":
+      case "trapezius":
       case "radialPalsy":
       case "pectoralisTransfer":
       case "aitfl":
@@ -1629,6 +1632,8 @@ export class Implants {
         for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
         return;
       }
+      case "trapezius":
+        return this.addWholeTrapezius(ctx, !!spec.torn);
       case "radialPalsy":
         return this.addRadialPalsy(ctx, spec.side, !!spec.torn, spec.transfers ?? 0);
       case "longThoracicNerve": {
@@ -3426,6 +3431,24 @@ export class Implants {
     const cut: [number, number] = keep ? halves[keep === "front" ? 1 : 0] : [0, last];
     band(id(from), 0, torn[0], [0, 0.06], cut);
     band(id(to), torn[1], 1, [0.06, 0], cut);
+  }
+
+  /** 左の僧帽筋。背骨の側は動かさず、鎖骨と肩甲骨に付く端は、いまの骨の位置へ結ぶ */
+  private addWholeTrapezius(ctx: SceneContext, palsy: boolean): void {
+    const base = ctx.segmentFor("T1", TRAPEZIUS[0].from);
+    base.updateWorldMatrix(true, false);
+    const lines = TRAPEZIUS.map((x) => {
+      const seg = ctx.segmentFor(`${x.on}_L`, x.to);
+      seg.updateWorldMatrix(true, false);
+      const to = base.worldToLocal(seg.localToWorld(v3(x.to)));
+      // 途中の点は、端の動きの半分だけ付いて動く
+      const mid = v3(x.mid).addScaledVector(to.clone().sub(v3(x.to)), 0.5);
+      return new THREE.CatmullRomCurve3([v3(x.from), mid, to], false, "centripetal").getPoints(16);
+    });
+    const rows = Array.from({ length: 17 }, (_, j) => new THREE.CatmullRomCurve3(lines.map((l) => l[j]), false, "centripetal").getPoints(50));
+    const mesh = new THREE.Mesh(sheet(rows, 0, palsy ? 1.2 : 3, new THREE.Vector3(0, 0, -1)), palsy ? this.materials.wastedMuscle : this.materials.sheerMuscle);
+    mesh.name = "trapezius-L";
+    this.attach(ctx, "T1", TRAPEZIUS[0].from, mesh);
   }
 
   /** 手首と指を起こす筋・橈骨神経と、麻痺したときに移す 3 本の筋。手首と指の動きは骨と同じ関数で当てる */

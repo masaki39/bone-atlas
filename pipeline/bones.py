@@ -182,4 +182,7 @@ STRUCTURES: list[Structure] = [
     # 第2〜12肋骨と第2〜7肋軟骨 (右、左)
     Structure("ribs", tuple("FJ3336 FJ3338 FJ3340 FJ3342 FJ3344 FJ3346 FJ3347 FJ3348 FJ3330 FJ3331 FJ3332 FJ3335 FJ3337 FJ3339 FJ3341 FJ3343 FJ3345 FJ3229 FJ3230 FJ3231 FJ3232 FJ3233 FJ3234 FJ3235 FJ3236 FJ3225 FJ3226 FJ3227 FJ3242 FJ3245 FJ3248 FJ3251 FJ3254 FJ3255".split()), "FMA7480", "Ribs 2–12 and costal cartilages", "第2〜12肋骨・肋軟骨", "bone", None, 0.2),
     Structure("serratus_L", ("FJ1459M",), "FMA13399", "Left serratus anterior", "前鋸筋(左)", "muscle", "L", 0.1),
+    Structure("levator_L", ("FJ1532M",), "FMA32541", "Left levator scapulae", "肩甲挙筋(左)", "muscle", "L"),
+    Structure("rhomboid_minor_L", ("FJ1537M",), "FMA13384", "Left rhomboid minor", "小菱形筋(左)", "muscle", "L"),
+    Structure("rhomboid_major_L", ("FJ1536M",), "FMA13382", "Left rhomboid major", "大菱形筋(左)", "muscle", "L"),
 ]

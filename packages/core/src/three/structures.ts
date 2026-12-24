@@ -7,6 +7,7 @@ import type { Locale } from "../i18n";
 import type { StructureId } from "../scene";
 import { firstRibCut } from "../thoracicOutlet";
 import type { Side, Vec3 } from "../types";
+import { alongMuscle, insertionShift, INSERTIONS, type MovedMuscle } from "../trapeziusPalsy";
 import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
 import { buildTube, MATERIALS, type SceneContext } from "./context";
@@ -33,6 +34,9 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: V
   chest_veins: { at: "T2", en: "Brachiocephalic vein", ja: "腕頭静脈", point: [-24, 538, 34] },
   ribs: { at: "T7", en: "Ribs", ja: "肋骨", point: [-122, 340, -40] },
   serratus_L: { at: "T7", en: "Serratus anterior", ja: "前鋸筋", point: [139, 330, 0] },
+  levator_L: { at: "C4", en: "Levator scapulae", ja: "肩甲挙筋", point: [35, 590, -20] },
+  rhomboid_minor_L: { at: "C7", en: "Rhomboid minor", ja: "小菱形筋", point: [10, 552, -62] },
+  rhomboid_major_L: { at: "T4", en: "Rhomboid major", ja: "大菱形筋", point: [18, 455, -76] },
 };
 
 /** 大後頭孔の減圧で後頭骨を切り取る範囲 (mm): 正中からの幅の半分、後縁から後ろへの長さ。3 cm × 3 cm (PMC6126299) */
@@ -93,7 +97,7 @@ export function ribResection(geom: THREE.BufferGeometry, side: Side): Map<string
   return cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, firstRibCut(side), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
 }
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; showResected?: boolean };
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -303,10 +307,10 @@ export class Structures {
     });
     const press = items.some((i) => PRESSED.includes(i.id)) ? this.clavicles(ctx, inv) : [];
     // 前鋸筋は、肋骨に付く前の側は動かさず、肩甲骨に付くうしろの側だけ肩甲骨と一緒に動かす
-    const scapula = items.some((i) => i.id === "serratus_L") ? ctx.segmentFor("scapula_L", SERRATUS_INSERTION) : null;
+    const scapula = items.some((i) => i.id === "serratus_L" || i.id in INSERTIONS) ? ctx.segmentFor("scapula_L", SERRATUS_INSERTION) : null;
     scapula?.updateWorldMatrix(true, false);
     const drag = scapula && new THREE.Matrix4().multiplyMatrices(inv, scapula.matrixWorld);
-    const key = (drag?.elements.map((x) => x.toFixed(3)).join() ?? "") + press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
+    const key = (this.opened.transferred ?? []).join() + (drag?.elements.map((x) => x.toFixed(3)).join() ?? "") + press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
     if (key === this.key) return;
     this.key = key;
     const ys = centers.map((c) => c[1]);
@@ -328,6 +332,12 @@ export class Structures {
         if (drag && id === "serratus_L") {
           const t = Math.min(1, Math.max(0, (-5 - rest[i + 2]) / 60));
           q.lerp(s.set(rest[i], rest[i + 1], rest[i + 2]).applyMatrix4(drag), t * t * (3 - 2 * t));
+        }
+        if (drag && id && id in INSERTIONS) {
+          const rests: Vec3 = [rest[i], rest[i + 1], rest[i + 2]];
+          const { t, v } = alongMuscle(id as MovedMuscle, rests);
+          const d = this.opened.transferred?.includes(id as MovedMuscle) ? insertionShift(id as MovedMuscle, v) : [0, 0, 0];
+          q.lerp(s.set(rests[0] + d[0], rests[1] + d[1], rests[2] + d[2]).applyMatrix4(drag), t);
         }
         attr.setXYZ(i / 3, q.x, q.y, q.z);
       }
