@@ -113,6 +113,8 @@ const ATYPICAL_DISPLACED = atypical({ broken: { flexion: 20, abduction: 12, exte
 
 /** 外傷性の後方脱臼 (左)。骨頭が寛骨臼のうしろの上にあり、股関節は屈曲・内転・内旋している */
 const POSTERIOR: HipPosture = { shift: [11, 24, -51], flexion: 25, adduction: 12, internal: 30 };
+/** 前方脱臼の閉鎖孔型 (左)。骨頭が閉鎖孔の前にあり、股関節は屈曲・外転・外旋している */
+const OBTURATOR: HipPosture = { shift: [-36, -38, 24], flexion: 35, adduction: -40, internal: -40 };
 const DISLOCATED_FOCUS = ["femoral_head_center_L", "greater_trochanter_L", "ASIS_L", "ischial_tuberosity_L"];
 const outOfJoint = (p: HipPosture): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", p)] });
 /** 大腿骨頭骨折 (左)。骨片が見えるように、寛骨を透かす */
@@ -1935,6 +1937,41 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Reduced",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the dislocated head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The path of the head during the reduction", "The sciatic nerve, the capsule, the muscles and the lower leg are not drawn"],
     },
+  },
+  {
+    id: "anterior-hip-dislocation-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "外傷性股関節前方脱臼の徒手整復 (左、閉鎖孔型)",
+    name_en: "Closed reduction of a traumatic anterior hip dislocation (left, obturator type)",
+    summary: "骨頭が寛骨臼の前の下へ外れ、閉鎖孔の前にある。曲がって開いた向きのまま引っぱり、ゆっくり閉じて内旋しながら寛骨臼に戻す。前から見た図。",
+    points: [
+      "前方脱臼は外傷性股関節脱臼の 1 割前後。脚は屈曲・外転・外旋し、後方脱臼 (内転・内旋) と逆を向く",
+      "曲げて開いた股関節に外旋の力がかかると、骨頭は下へ出る (閉鎖孔型)。伸ばした位置では上へ出る (恥骨型)",
+      "骨頭が骨の縁に当たって、へこむことがある (15–35%)。整復のあとに CT で、へこみ・骨折・関節の中の骨片を調べる",
+      "骨頭壊死を減らすため、6 時間以内の整復を目指す。整復の前に頸部骨折がないことを確かめる",
+      "手技は 1 つに定まっていない。戻らないときは、外旋を一度強めて骨頭を外す方法や、手術での整復がある",
+    ],
+    groups: GROUPS,
+    focus: DISLOCATED_FOCUS,
+    hidden: [...DDH_HIDDEN, "femur_R"],
+    view: "anterior",
+    measures: [],
+    before: outOfJoint(OBTURATOR),
+    after: outOfJoint({}),
+    steps: () => [outOfJoint({ ...OBTURATOR, shift: [-20, -46, 32] }), outOfJoint({ shift: [-4, -30, 24], flexion: 35, adduction: -30, internal: -25 }), outOfJoint({ flexion: 25, adduction: -12, internal: 0 })],
+    stepLabels: ["骨盤を押さえ、曲がって開いた向きのまま、大腿骨を長軸の方向に引く", "引きながらゆっくり閉じ、骨頭を寛骨臼の前下の縁の外へ出す", "内旋を加え、骨頭が寛骨臼に戻る", "引っぱったまま、ゆっくり伸ばす"],
+    beforeLabel: "脱臼",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "脱臼した骨頭の位置と下肢の角度 (屈曲 35°・外転 40°・外旋 40°)", "整復の途中での骨頭の通り道", "骨頭のへこみ、関節包・筋・大腿の血管と神経、下腿は描いていない"],
+    en: { name: "Closed reduction of a traumatic anterior hip dislocation (left, obturator type)", summary: "The head has left the socket forwards and downwards and lies in front of the obturator foramen. The flexed, abducted limb is pulled along its own line, then gently adducted and internally rotated to bring the head back. Seen from the front.", points: [
+        "Anterior dislocations make up roughly 10% of traumatic hip dislocations. The limb lies flexed, abducted and externally rotated, the opposite of a posterior dislocation (adducted and internally rotated)",
+        "External rotation of a flexed, abducted hip drives the head downwards (obturator type). In extension it goes upwards (pubic type)",
+        "The head can be dented against the edge of the bone (15–35%). CT after the reduction looks for a dent, a fracture and fragments in the joint",
+        "Aim to reduce within 6 hours to lower the risk of osteonecrosis. Rule out a femoral neck fracture beforehand",
+        "There is no single agreed manoeuvre. If the head does not go back, options include briefly exaggerating the external rotation to free it, or open reduction",
+      ], steps: ["Hold the pelvis and pull along the femur, keeping the hip flexed and abducted", "Adduct gently under traction to bring the head outside the anteroinferior rim", "Add internal rotation so that the head returns to the socket", "Extend the hip slowly, keeping the traction"], beforeLabel: "Dislocated", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The position of the dislocated head and the angles of the limb (35° flexion, 40° abduction, 40° external rotation)", "The path of the head during the reduction", "A dent in the head, the capsule, the muscles, the femoral vessels and nerve and the lower leg are not drawn"] },
   },
   {
     id: "atypical-femoral-fracture",

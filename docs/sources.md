@@ -800,6 +800,12 @@
 | 磁石型の成績 (504 人) | Cobb 68.2° → 36.6°、T1–S1 +27.1 mm | 一致 (全文) | [PMC9188689](https://pmc.ncbi.nlm.nih.gov/articles/PMC9188689) |
 | 磁石型の合併症 | 累積 42.4%、予定外の再手術 26.7% | 一致 (全文) | [PMC6908445](https://pmc.ncbi.nlm.nih.gov/articles/PMC6908445) |
 | ロッドの本数 | 1 本と 2 本で合併症・予定外手術に差なし | 一致 (全文) | [PMC10570638](https://pmc.ncbi.nlm.nih.gov/articles/PMC10570638) |
+| 股関節前方脱臼の割合 | 約 10% (別の報告は 10% 未満、12%、7–13%) | 一致 (全文)。報告で幅がある | [PMC12206095](https://pmc.ncbi.nlm.nih.gov/articles/PMC12206095)・[PMC13162109](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162109)・[PMC4511777](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511777)・[PMC11327686](https://pmc.ncbi.nlm.nih.gov/articles/PMC11327686) |
+| 前方脱臼の型と肢位 | 伸展・外転・外旋で恥骨型、屈曲・外転・外旋で閉鎖孔型 | 一致 (全文) | [PMC4511777](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511777) |
+| 骨頭のへこみ (前方脱臼) | 15–35%。CT で調べた報告では前方脱臼の 100% | 一致 (全文)。引用された数字 | [PMC11327686](https://pmc.ncbi.nlm.nih.gov/articles/PMC11327686) |
+| 前方脱臼の整復 | 変形の向きに引き、ゆっくり内転・内旋 | 一致 (全文) | [PMC4564414](https://pmc.ncbi.nlm.nih.gov/articles/PMC4564414) |
+| 前方脱臼の整復 (戻らないとき) | 外旋を強める | 一致 (全文)。1 例報告と 4 例の報告 | [PMC12206095](https://pmc.ncbi.nlm.nih.gov/articles/PMC12206095)・[PMC13162109](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162109) |
+| 前方脱臼の整復までの時間 | 6 時間以内 | 一致 (全文) | [PMC4564414](https://pmc.ncbi.nlm.nih.gov/articles/PMC4564414)・[PMC9669686](https://pmc.ncbi.nlm.nih.gov/articles/PMC9669686) |
 
 ## 作者が確認した推定値
 
