@@ -1,4 +1,4 @@
-import { cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -141,6 +141,11 @@ const flatfoot: SceneSpec = {
 const CAVUS_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal5_head_R"];
 const cavus = (m: Parameters<typeof cavusFoot>[1], implants: ("heel" | "ray")[] = [], heading = 22): SceneSpec => ({ soft: none, heading, showResected: m!.stage === "open", fractures: cavusFoot("R", m), implants: implants.map((at) => ({ kind: "cavusScrew", side: "R", at })) });
 const CAVUS = { cavus: 1, varus: 14 };
+
+/** ショパール関節の脱臼 (左)。足の甲の側から見る */
+const CHOPART_FOCUS = ["calcaneal_tuberosity_L", "metatarsal1_head_L", "metatarsal5_base_L", "ankle_center_L"];
+const chopart = (medial: number, traction = 0): SceneSpec => ({ ...MIDFOOT, fractures: chopartDislocation("L", { medial, traction }) });
+const CHOPART_WIRES: ImplantSpec[] = (["talonavicular1", "talonavicular2", "calcaneocuboid"] as const).map((at) => ({ kind: "chopartWire", side: "L", at }));
 
 /** 三関節固定術 (右)。固まった扁平足から、形を戻して 5 本のスクリューで留める */
 const TRIPLE: SceneSpec = { soft: none, heading: -24, fractures: adultFlatfoot("R") };
@@ -4274,5 +4279,49 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     afterLabel: "骨切りのあと",
     assumptions: [STEP_ASSUMPTION, "くさびの角度 (踵骨 8°、第1中足骨 9°) と切る位置", "スクリューの位置・太さ・長さ。実際にはプレートやステープルも使う", "第1中足骨を上げたときに、かかとが自然に戻る量 (8°)", "同時に行う腱の手術は描いていない"],
     en: { name: "Osteotomies for cavus foot (right, calcaneus and first metatarsal)", summary: "A wedge is removed from the outer side of the calcaneus and closed to correct the inward tilt of the heel (Dwyer osteotomy). A dorsal wedge is then removed from the base of the first metatarsal to raise its far end.", points: ["If the heel straightens on the block test, raising the first metatarsal alone may be enough. The calcaneus is also cut if the heel does not fully correct, or if tilt remains after the first osteotomy", "The Dwyer osteotomy suits mild varus. It corrects in one plane only, so severe deformity needs a lateral slide or a Z-shaped osteotomy", "Bone surgery alone does not remove the cause. Transferring the peroneus longus to the brevis reduces the pull on the first metatarsal and strengthens eversion", "Plantar fascia release, Achilles tendon lengthening or lateral ankle ligament repair may be added", "Triple arthrodesis is considered for severe arthritis or a severe rigid deformity"], beforeLabel: "Before surgery", afterLabel: "After the osteotomies", assumptions: [STEP_ASSUMPTION_EN, "The wedge angles (8° in the calcaneus, 9° in the first metatarsal) and the level of the cuts", "The position, diameter and length of the screws. Plates and staples are also used", "How far the heel corrects by itself once the first metatarsal is raised (8°)", "Tendon procedures done at the same time are not drawn"], steps: ["Remove a wedge from the calcaneus, thicker on the outer side (red)", "Close the wedge and fix it with a screw from behind", "Remove a wedge from the base of the first metatarsal, thicker on the dorsal side", "Close the wedge to raise the far end of the bone and fix it with a screw"] },
+  },
+  {
+    id: "chopart-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "ショパール関節の脱臼 (左、内側へ)",
+    name_en: "Chopart joint dislocation (left, medial)",
+    summary: "かかとと足の中ほどをつなぐショパール関節 (距骨と舟状骨、踵骨と立方骨の間) が外れ、前の足が内側へずれる。距骨と踵骨はもとの位置に残る。足の甲の側から見た図。",
+    points: ["交通事故や高い所からの転落で起こるほか、足をひねっただけでも起こる", "見落としや読み違いが最大で 40% と報告されている。正面・斜位・側面の X 線で 2 つの関節の並びを見て、疑えば CT を撮る", "Main と Jowett は、ずれた向きと力の向きから、内側・縦方向・外側・底側・圧挫の 5 つに分けた", "距舟関節の脱臼の 75〜90% に、まわりの骨折などを伴う。立方骨や踵骨の前方突起、舟状骨の骨折を探す", "距舟関節だけが外れ、踵立方関節が保たれるものは swivel dislocation と呼ぶ。ここでは両方が外れた形を描いた"],
+    groups: GROUPS,
+    focus: CHOPART_FOCUS,
+    hidden: MORTON_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: chopart(0),
+    after: chopart(1),
+    beforeLabel: "正常",
+    afterLabel: "脱臼",
+    assumptions: ["ずれの量と向き (内側へ約 2 cm、内向きに 16°)", "伴うことの多い骨折と、切れた靱帯は描いていない"],
+    en: { name: "Chopart joint dislocation (left, medial)", summary: "The Chopart joint joins the hindfoot to the midfoot, between the talus and navicular and between the calcaneus and cuboid. Here it is dislocated and the front of the foot is displaced medially, while the talus and calcaneus stay in place. Seen from the top of the foot.", points: ["Causes include road accidents and falls from a height, but a simple twist of the foot can also do it", "Up to 40% are reported to be missed or misread. Check the alignment of both joints on anteroposterior, oblique and lateral radiographs, and use CT if in doubt", "Main and Jowett described five types by the direction of force and displacement: medial, longitudinal, lateral, plantar and crush", "Other injuries accompany 75–90% of talonavicular dislocations. Look for fractures of the cuboid, the anterior process of the calcaneus and the navicular", "When only the talonavicular joint dislocates and the calcaneocuboid joint stays intact, it is called a swivel dislocation. Here both joints are dislocated"], beforeLabel: "Normal", afterLabel: "Dislocated", assumptions: ["The amount and direction of displacement (about 2 cm medially, turned 16° inwards)", "The fractures that often accompany it and the torn ligaments are not drawn"] },
+  },
+  {
+    id: "chopart-reduction-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "ショパール関節脱臼の整復と鋼線固定 (左)",
+    name_en: "Reduction and wire fixation of a Chopart dislocation (left)",
+    summary: "前の足を先へ引いて引っかかりを外し、外側へ戻す。舟状骨から距骨へ 2 本、踵骨と立方骨の間に 1 本の鋼線を通して留める。",
+    points: ["皮膚や血管が傷む前に、早く整復する。手で戻らないときは切開して戻す", "鋼線は、腫れが引くまでの仮の固定にも使う。骨折を伴うときは、あとからスクリューやプレートで骨を留める", "内側の柱 (距骨〜舟状骨〜第1列) と外側の柱 (踵骨〜立方骨) の長さをそろえることが、土踏まずの形と歩き方を保つのに大切", "鋼線は 6〜8 週で抜き、その間は体重をかけない。その後、少しずつ荷重する", "関節症や痛みが残り、あとから関節固定術が要ることがある (ある報告では 9.4%)"],
+    groups: GROUPS,
+    focus: CHOPART_FOCUS,
+    hidden: MORTON_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: chopart(1),
+    after: { ...chopart(0), ghost: ["navicular_L", "talus_L", "calcaneus_L", "cuboid_L"], implants: CHOPART_WIRES },
+    steps: () => [chopart(1, 13), chopart(0.15, 7)],
+    stepLabels: ["前の足を先へ引き、引っかかりを外す", "引いたまま、外側へ戻す", "関節を合わせ、3 本の鋼線で留める"],
+    beforeLabel: "脱臼",
+    afterLabel: "整復・固定後",
+    assumptions: [STEP_ASSUMPTION, "前の足を引く量 (13 mm) と、ずれの量・向き", "鋼線の位置・太さ (1.8 mm)。通り道は三関節固定術のスクリューと同じ", "ギプスと、伴う骨折の固定は描いていない"],
+    en: { name: "Reduction and wire fixation of a Chopart dislocation (left)", summary: "The front of the foot is pulled forwards to unlock it and moved back laterally. Two wires pass from the navicular into the talus and one crosses the calcaneocuboid joint.", points: ["Reduce it promptly, before the skin and vessels suffer. Open reduction is needed if it cannot be reduced by hand", "Wires can also hold the joint temporarily until swelling settles. Associated fractures are then fixed with screws or plates", "Restoring the length of both the medial column (talus, navicular and first ray) and the lateral column (calcaneus and cuboid) preserves the arch and gait", "The wires are removed at 6–8 weeks, with no weight on the foot until then. Loading is then increased gradually", "Arthritis or pain may persist and later require fusion (9.4% in one series)"], beforeLabel: "Dislocated", afterLabel: "Reduced and fixed", assumptions: [STEP_ASSUMPTION_EN, "How far the foot is pulled (13 mm) and the amount and direction of displacement", "The position and diameter of the wires (1.8 mm). They follow the screw paths of the triple arthrodesis", "The cast and fixation of associated fractures are not drawn"], steps: ["Pull the front of the foot forwards to unlock it", "Move it back laterally under traction", "Seat the joints and hold them with three wires"] },
   },
 ];

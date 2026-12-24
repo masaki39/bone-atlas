@@ -2002,6 +2002,18 @@ export function subtalarDislocation(side: Side, m: { medial?: number; traction?:
   return FOOT_BONES.filter((b) => b !== "talus").map((b) => ({ bone: `${b}_${side}`, frame: `heel_${side}`, fragments: [foot] }));
 }
 
+// ------------------------------------------------------------ ショパール関節の脱臼
+
+/**
+ * ショパール関節 (距舟関節と踵立方関節) の脱臼。距骨と踵骨は残り、舟状骨・立方骨から先がいっしょに動く。
+ * medial: 内側への脱臼の程度 (0〜1)、traction: 前足部を先へ引く量 (mm)。1 での向きとずれは推定
+ */
+export function chopartDislocation(side: Side, m: { medial?: number; traction?: number } = {}): FractureSpec[] {
+  const { medial = 0, traction = 0 } = m;
+  const foot: FragmentSpec = { planes: [], pivot: [-10, -8, 45], rotate: [0, -16 * medial, -6 * medial], shift: [-22 * medial, 5 * medial, -5 * medial + traction] };
+  return FOOT_BONES.filter((b) => b !== "talus" && b !== "calcaneus").map((b) => ({ bone: `${b}_${side}`, frame: `heel_${side}`, fragments: [foot] }));
+}
+
 // ------------------------------------------------------------ シャルコー足
 
 /** 足根中足関節のまん中と、柱がまっすぐになるように中足骨を起こす角度 (度)。pipeline/charcot.py の PIVOT・RAISE と同じ */
