@@ -51,6 +51,11 @@ export function duraWidth(level: string): number {
 /** 硬膜の内の腫瘍 (size 1) の、横への位置と半径 (左右・上下・前後)、脊髄を押す距離、脊髄が細くなる割合、硬膜管がふくらむ割合。すべて推定 */
 const INTRADURAL = { at: 3.1, half: [3.4, 9.5, 4.4] as Vec3, push: 3, thin: 0.3, swell: 0.33 };
 
+/** 仙骨の腫瘍を書く座標系 (体の軸。長さは使わないので 0) */
+const SACRAL_FRAME = { origin: [0, 0, 0] as Vec3, left: [1, 0, 0] as Vec3, up: [0, 1, 0] as Vec3, ant: [0, 0, 1] as Vec3, uSup: 0, uInf: 0, aAnt: 0, aPost: 0, halfWidth: 0, depth: 0, laminaHalf: 0 };
+/** S4 から尾骨にかけての腫瘍。骨から前の骨盤の中へ張り出す (位置と大きさは推定) */
+const SACRAL_TUMOR = { center: [-1, -3, -57] as Vec3, half: [23, 20, 22] as Vec3 };
+
 /** 脊髄の中心の傷の半径 (左右・上下・前後、mm)。推定 */
 const CONTUSION: Vec3 = [2.8, 6.5, 1.2];
 
@@ -594,7 +599,8 @@ export class SoftTissue {
 
   /** でこぼこした楕円体を椎体に合わせて置く。椎体が潰れていれば (morph) その高さに合わせる。 */
   private buildMass(ctx: SceneContext, m: NonNullable<SoftTissueSpec["masses"]>[number], id: string): void {
-    const f = ctx.frame(m.bone);
+    // 仙骨には椎体の座標系がないので、S1 上終板の前縁を通る体の軸で書く
+    const f = m.site === "sacral" ? SACRAL_FRAME : ctx.frame(m.bone);
     if (!f) return;
     const u = (id: string) => (ctx.atlas.landmarks.has(`${m.bone}_${id}`) ? toLocal(f, ctx.local(`${m.bone}_${id}`))[1] : null);
     const sup = ((u("sup_ant") ?? f.uSup) + (u("sup_post") ?? f.uSup)) / 2;
@@ -625,6 +631,8 @@ export class SoftTissue {
       this.scaled.push({ name: id, mesh, full: mesh.matrix.clone(), from: new THREE.Vector3(0, 0, m.site === "epidural" || m.site === "dens" ? 1 : 0) });
     };
     switch (m.site) {
+      case "sacral":
+        return put(SACRAL_TUMOR.center, SACRAL_TUMOR.half.map((r) => r * k) as Vec3);
       case "body":
         return put([0, uc, ac - 0.12 * f.depth], [f.halfWidth * 0.72 * k, h * 0.42 * k, f.depth * 0.38 * k]);
       case "epidural": {
@@ -993,7 +1001,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tumor-sacral|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {
