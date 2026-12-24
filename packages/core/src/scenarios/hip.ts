@@ -1,4 +1,4 @@
-import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -27,6 +27,7 @@ const nailed: SceneSpec = {
 const NECK_DISPLACED = { tilt: 12, external: 40, shortening: 18, lateral: 4 };
 const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DISPLACED)], soft: none, ghost: ["hip_L"] };
 /** 骨頭がわずかに外反してはまり込んだ骨折 */
+const NECK_STRESS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_screw1_entry_L"];
 const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -6 })], soft: none, ghost: ["hip_L"] };
 
 /** 大腿骨の全長を写す */
@@ -259,6 +260,104 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture and valgus tilt of the head (6°)", "The spread of the screws and the distance of the tips from the surface of the head (7 mm) are chosen to fit this model"],
     },
+  },
+  {
+    id: "femoral-neck-stress-compression",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨頸部の疲労骨折 (左、圧迫側)",
+    name_en: "Femoral neck stress fracture (left, compression side)",
+    summary: "走る・行進するなどの負荷をくり返して、頸部の下の縁 (押しつぶす力がかかる側) から骨折線 (赤) が入る。左の股関節を前から見た図。",
+    points: [
+      "スポーツの疲労骨折の約 3%。長距離走の選手や、訓練中の兵士に多い",
+      "運動すると鼠径部が痛み、休むと治まる。股関節を深く動かすと痛む",
+      "X 線には何週間も写らないことがある。疑ったら体重をかけるのをやめ、MRI で調べる",
+      "圧迫側の骨折線は斜めで、頸部の幅の 50% くらいまでは安定している。50% 未満なら、松葉杖で体重を減らして治す",
+      "食事の不足・無月経・骨密度の低下が重なると起こりやすい",
+    ],
+    groups: GROUPS,
+    focus: NECK_STRESS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [femoralNeckStress("L", "compression", 14)] },
+    beforeLabel: "正常",
+    afterLabel: "疲労骨折",
+    assumptions: ["骨折線の位置・向きと長さ (この線に沿った頸部の幅の約 1/3)", "骨折線は見えるように赤く、太く描いた"],
+    en: { name: "Femoral neck stress fracture (left, compression side)", summary: "Repeated loading such as running or marching starts a fracture line (red) at the lower edge of the femoral neck, the side under compression. The left hip seen from the front.", points: [
+        "About 3% of stress fractures in sport, mainly in distance runners and military recruits",
+        "Groin pain comes with exercise and settles with rest. The ends of hip motion are painful",
+        "Radiographs can stay normal for weeks. When it is suspected, weight-bearing is stopped and an MRI is taken",
+        "A compression-side fracture line is oblique and stays stable up to about 50% of the neck width. Below 50% it is treated on crutches with reduced weight-bearing",
+        "Low energy intake, absent periods and low bone density together raise the risk",
+      ], beforeLabel: "Normal", afterLabel: "Stress fracture", assumptions: ["The position, direction and length of the fracture line (about one third of the neck width along the line)", "The line is drawn red and thick so that it can be seen"] },
+  },
+  {
+    id: "femoral-neck-stress-tension",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "大腿骨頸部の疲労骨折 (左、緊張側)",
+    name_en: "Femoral neck stress fracture (left, tension side)",
+    summary: "頸部の上の縁 (引っ張る力がかかる側) から骨折線 (赤) が入る。ずれやすく、圧迫側より危険な型。左の股関節を前から見た図。",
+    points: [
+      "ふだんは中殿筋などが引っ張る力を打ち消している。筋が疲れると、上の縁に大きな力がかかる",
+      "骨折線は縁に直角に進み、圧迫側の骨折より不安定で、ずれやすい",
+      "完全に割れたものは手術で固定する。途中までのものは意見が分かれるが、多くは手術を勧める",
+      "固定は、頑丈なダイナミックヒップスクリュー (DHS) が勧められている",
+      "ずれてしまうと、骨頭壊死や再手術が大きく増え、元の競技に戻れない人も多い",
+    ],
+    groups: GROUPS,
+    focus: NECK_STRESS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [femoralNeckStress("L", "tension", 13)] },
+    beforeLabel: "正常",
+    afterLabel: "疲労骨折",
+    assumptions: ["骨折線の位置・向きと長さ (約 13 mm)", "骨折線は見えるように赤く、太く描いた"],
+    en: { name: "Femoral neck stress fracture (left, tension side)", summary: "A fracture line (red) starts at the upper edge of the femoral neck, the side under tension. This type displaces easily and is more dangerous than the compression type. The left hip seen from the front.", points: [
+        "Gluteus medius and minimus normally offset the tension. When they tire, high forces act on the upper edge",
+        "The line runs at right angles to the cortex, is less stable than a compression fracture and displaces more easily",
+        "Complete fractures are fixed surgically. Opinions differ on incomplete ones, but most authors advise surgery",
+        "A dynamic hip screw is recommended because it gives a more robust fixation",
+        "Once displaced, osteonecrosis and further surgery become much more common, and many athletes do not return to their previous level",
+      ], beforeLabel: "Normal", afterLabel: "Stress fracture", assumptions: ["The position, direction and length of the fracture line (about 13 mm)", "The line is drawn red and thick so that it can be seen"] },
+  },
+  {
+    id: "femoral-neck-stress-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨頸部の疲労骨折のスクリュー固定 (左、圧迫側)",
+    name_en: "Screw fixation of a femoral neck stress fracture (left, compression side)",
+    summary: "骨折線が頸部の幅の半分を超えた圧迫側の疲労骨折を、頸部に平行な 3 本のスクリューで固定する。骨を透かして、前から見た図。",
+    points: [
+      "圧迫側でも、骨折線が頸部の幅の 50% 以上に広がったものは手術の対象になる",
+      "50% 未満でも、強い痛みが続くときや、脚を伸ばしたまま上げられないときは固定を考える",
+      "手術までは安静にする。体重をかけなくても、骨盤を支える筋の力でずれることがある",
+      "ずれる前に固定するのが大切。ずれた骨折では骨頭壊死が増える",
+      "手術のあと 6 週は、体重をかけないか、つま先を触れるだけにする。次の 6 週で少しずつかける",
+    ],
+    groups: GROUPS,
+    focus: NECK_STRESS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, fractures: [femoralNeckStress("L", "compression", 25)] },
+    after: { ...{ soft: none, fractures: [femoralNeckStress("L", "compression", 25)] }, ghost: ["hip_L", "femur_L"], implants: ([1, 2, 3] as const).map((index) => ({ kind: "femoralNeckScrew", side: "L", index })) },
+    steps: (_, after) => [1, 2].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["下の 1 本を内側皮質の近くに入れる", "上後方の 1 本を入れる", "上前方の 1 本を入れて逆三角形にする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置・向きと長さ (この線に沿った頸部の幅の約 60%)", "スクリューの間隔と先端の位置は、このモデルの骨に収まるように決めた値"],
+    en: { name: "Screw fixation of a femoral neck stress fracture (left, compression side)", summary: "A compression-side stress fracture that has spread across more than half of the neck is fixed with three screws parallel to the neck. The bones are transparent. Seen from the front.", points: [
+        "Compression-side fractures are operated on when the line reaches 50% or more of the neck width",
+        "Below 50%, fixation is considered when pain stays severe or the straight leg cannot be raised",
+        "The patient rests in bed until surgery. Even without weight-bearing, the muscles that steady the pelvis can displace the fracture",
+        "Fixing it before it displaces matters, because osteonecrosis is more common after displacement",
+        "For 6 weeks after surgery the leg bears no weight or only touches the ground, followed by 6 weeks of partial weight-bearing",
+      ], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position, direction and length of the fracture line (about 60% of the neck width along the line)", "The spread of the screws and the position of their tips are chosen to fit this model"], steps: ["Place the lower screw close to the medial cortex", "Add the posterosuperior screw", "Add the anterosuperior screw to complete the inverted triangle"] },
   },
   {
     id: "hip-hemiarthroplasty",
