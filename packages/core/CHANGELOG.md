@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `iliotibial-band-syndrome` and `iliotibial-band-release`. New `kneeFlexion` (bends the knee) and soft tissue `iliotibialBand`.
 - `posterior-interosseous-palsy` and `radial-tunnel-release`. New soft tissue `radialForearm`.
 - `pronator-syndrome`, `pronator-release` and `anterior-interosseous-palsy`. New soft tissue `medianForearm`.
 - `medial-epicondylitis` and `flexor-origin-debridement`. New soft tissue `elbowFlexors`.

@@ -12,7 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
-import { FLEXORS, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
+import { FLEXORS, ILIOTIBIAL_BAND, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -502,6 +502,8 @@ export class Implants {
     ossicle: new THREE.MeshStandardMaterial({ color: 0xf0c98a, roughness: 0.8 }),
     paleTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55 }),
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
+    // 骨の上に広がる帯。骨と見分けられるように青く透かす
+    veiledBand: new THREE.MeshStandardMaterial({ color: 0x5fa3d0, roughness: 0.55, transparent: true, opacity: 0.55, depthWrite: false }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
     // 下腿の区画の塗り分け
     muscleA: legMaterial(0xc8453f),
@@ -741,6 +743,7 @@ export class Implants {
       case "wristExtensors":
       case "elbowFlexors":
       case "medianForearm":
+      case "iliotibialBand":
       case "radialForearm":
       case "legCompartments":
       case "carpalTendons":
@@ -1520,6 +1523,8 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
+      case "iliotibialBand":
+        return this.addIliotibialBand(ctx, spec.side, !!spec.moved, !!spec.swollen, !!spec.released);
       case "radialForearm":
         return this.addRadialForearm(ctx, spec.side, spec.swollen ? "pressed" : spec.released ? "released" : "normal");
       case "medianForearm":
@@ -6057,6 +6062,31 @@ export class Implants {
     muscle("ecrb", 40, false);
     muscle("ecrl", 14, true);
     this.attach(ctx, `radius_${side}`, ctx.local(`ecrb5_${side}`), g);
+  }
+
+  /** 腸脛靱帯の下半分。下の組織が見えるように透かす。released: 外側上顆の上で、うしろの縁を三角に切り取る (大きさは推定) */
+  private addIliotibialBand(ctx: SceneContext, side: Side, bent: boolean, swollen: boolean, released: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const dir = (p: Local) => at(p).sub(at([0, 0, 0])).normalize();
+    const g = new THREE.Group();
+    g.name = `iliotibial-band-${side}`;
+    const points = ILIOTIBIAL_BAND[bent ? "bent" : "straight"].map((x) => ({ ...x }));
+    // 三角の切り取り: いちばん深い所 (33 mm の高さ) で、前の 1/3 だけを残す
+    if (released) for (const x of points) if (x.at[1] === 33) [x.at, x.w] = [[x.at[0], x.at[1], x.at[2] + x.w * 0.65], x.w * 0.35];
+    const band = new THREE.Mesh(bellyTube(points.map((x): BellyPoint => ({ p: at(x.at), w: x.w, h: x.h })), dir([0, 0, 1]), [1, 1]), this.materials.veiledBand);
+    band.name = `iliotibial-band-sheet-${side}`;
+    g.add(band);
+    if (swollen) {
+      const sore = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), this.materials.inflamed);
+      sore.name = `iliotibial-sore-${side}`;
+      sore.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(dir([1, 0, 0]), dir([0, 1, 0]), dir([1, 0, 0]).cross(dir([0, 1, 0]))));
+      sore.scale.set(2.2, 9, 7.5);
+      sore.position.copy(at([39.6, 33, -5]));
+      g.add(sore);
+    }
+    this.attach(ctx, `femur_${side}`, at([0, 0, 0]).toArray(), g);
   }
 
   /**

@@ -1021,6 +1021,10 @@
 | 後骨間神経が圧迫される所 | 5 か所。回外筋の入口 (Frohse のアーケード) が最も多い | 一致 (全文) | [PMC9925568](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925568)、[PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) |
 | 後骨間神経麻痺の所見 | しびれはなく、指を伸ばす力が落ち、手首は橈側へ傾く | 一致 (全文) | [PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) |
 | 後骨間神経の除圧を考える時期と経過 | 3 か月以上の保存治療で良くならないとき。経過は良く、術後何か月も改善が続くことがある | 一致 (全文) | [PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) |
+| 腸脛靱帯炎の頻度と痛む角度 | 走る人の膝痛で 2 番目、ランニングのけがの約 1 割。膝 20〜30° の屈曲で痛む | 一致 (全文) | [PMC11377285](https://pmc.ncbi.nlm.nih.gov/articles/PMC11377285) |
+| 腸脛靱帯炎の保存治療 | 股関節外転筋の訓練を 4〜8 週。6〜8 週で競技に戻れたのは 44% | 一致 (全文) | [PMC11377285](https://pmc.ncbi.nlm.nih.gov/articles/PMC11377285) |
+| 腸脛靱帯炎のしくみ | こすれるという考えから、下の組織の圧迫という考えへ | 一致 (全文) | [PMC13641109](https://pmc.ncbi.nlm.nih.gov/articles/PMC13641109) |
+| 腸脛靱帯炎の手術 | 保存治療を 3〜6 か月したあと。競技復帰は 81〜100%、三角に切り取る方法は 100% (平均 7 週) | 一致 (全文) | [PMC7451906](https://pmc.ncbi.nlm.nih.gov/articles/PMC7451906) |
 
 ## 作者が確認した推定値
 
