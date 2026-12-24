@@ -1072,6 +1072,11 @@
 | 回旋骨切りの鋼線を抜く時期 | 約 4 週 | 一致 (全文) | [PMC13544674](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544674)・[PMC12149165](https://pmc.ncbi.nlm.nih.gov/articles/PMC12149165) |
 | MP 関節の脱臼の見分け方 | 単純は中手骨にほぼ垂直、複雑はほぼ平行。皮膚のくぼみは複雑脱臼のしるし | 一致 (全文) | [PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482)・[PMC8930320](https://pmc.ncbi.nlm.nih.gov/articles/PMC8930320) |
 | MP 関節の観血的整復後の固定 | 30° 屈曲で 2 週間 | 一致 (全文) | [PMC8930320](https://pmc.ncbi.nlm.nih.gov/articles/PMC8930320)・[PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482) |
+| 大胸筋腱断裂 | 原因の 49% (300/608) がベンチプレス。341 件のうち両頭 55%、胸骨頭だけ 44%、鎖骨頭だけ 1% | 一致 (全文) | [PMC6391551](https://pmc.ncbi.nlm.nih.gov/articles/PMC6391551/) (系統的レビュー) |
+| 大胸筋腱断裂 | 若い男性に多く、ベンチプレスなどで起こる。大結節の稜に付く。6 週を超えると慢性 | 一致 (全文) | [PMC11723760](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723760/) |
+| 大胸筋腱断裂 | 胸骨頭が先に切れる。伸張性の収縮。縮んだ胸骨頭は鎖骨頭の内側の縁の下にもぐる。適応 | 一致 (全文) | [PMC11752762](https://pmc.ncbi.nlm.nih.gov/articles/PMC11752762/) |
+| 大胸筋腱の縫着 | 付着部は結節間溝のすぐ外側。三角巾 6 週、筋力訓練 3 か月、全面復帰 6 か月。骨の溝とボタンで成績に差なし (小規模) | 一致 (全文) | [PMC13156725](https://pmc.ncbi.nlm.nih.gov/articles/PMC13156725/) |
+| 大胸筋腱断裂の症状 | ブチッという感覚、皮下出血、内転と内旋の筋力低下 | 未照合 | — |
 
 ## 作者が確認した推定値
 

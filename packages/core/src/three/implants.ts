@@ -11,6 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
+import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
 import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
@@ -302,14 +303,14 @@ function meniscusWedge(rim: RimPoint[], f0: number, f1: number, t0 = 0, t1 = rim
 }
 
 /** 点の格子から、厚みのある膜の形を作る。inner と outer は、面の外向き (行 × 列) に沿った 2 つの面の位置 (mm)。closed: 三角形の向きをそろえる (輪切りの切り口を張るのに要る) */
-function sheet(rows: THREE.Vector3[][], inner: number, outer: number, out?: THREE.Vector3, closed = false): THREE.BufferGeometry {
+function sheet(rows: THREE.Vector3[][], inner: number, outer: number | ((j: number, i: number) => number), out?: THREE.Vector3, closed = false): THREE.BufferGeometry {
   const [m, n] = [rows.length, rows[0].length];
   const at = (j: number, i: number) => rows[Math.min(m - 1, Math.max(0, j))][Math.min(n - 1, Math.max(0, i))];
   const normal = (j: number, i: number) => at(j, i + 1).clone().sub(at(j, i - 1)).cross(at(j + 1, i).clone().sub(at(j - 1, i))).normalize();
   // 外向きは、弧のふくらむ側 (平らな膜は out で決める)
   const bulge = out ?? at(m >> 1, n >> 1).clone().multiplyScalar(2).sub(at(m >> 1, 0)).sub(at(m >> 1, n - 1));
   const sign = normal(m >> 1, n >> 1).dot(bulge) < 0 ? -1 : 1;
-  const layer = (d: number) => rows.map((r, j) => r.map((p, i) => p.clone().addScaledVector(normal(j, i), d * sign)));
+  const layer = (d: number | ((j: number, i: number) => number)) => rows.map((r, j) => r.map((p, i) => p.clone().addScaledVector(normal(j, i), (typeof d === "number" ? d : d(j, i)) * sign)));
   const [lo, hi] = [layer(inner), layer(outer)];
   const pos: number[] = [];
   const quad = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, d: THREE.Vector3, back = false) => (closed && back ? [a, c, b, b, c, d] : [a, b, c, b, d, c]).forEach((p) => pos.push(p.x, p.y, p.z));
@@ -776,6 +777,7 @@ export class Implants {
       case "flexorDigitorum":
       case "palmarCord":
       case "peronealTendons":
+      case "pectoralisMajor":
       case "mcpVolarPlate":
       case "thumbExtensor":
       case "firstCompartment":
@@ -863,6 +865,7 @@ export class Implants {
       case "vickers":
       case "siliconeMcp":
       case "extensorHood":
+      case "pectoralisButtons":
       case "radioulnarBridge":
       case "synostosisWires":
       case "osteoidOsteoma":
@@ -996,6 +999,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "medialTibialTray":
         return this.addMedialTibialTray(ctx, spec.side, spec.part);
+      case "pectoralisButtons":
+        return this.addPectoralisButtons(ctx, spec.side);
       case "radioulnarBridge":
       case "synostosisWires":
         return this.addSynostosis(ctx, spec.side, spec.kind === "synostosisWires");
@@ -1669,6 +1674,8 @@ export class Implants {
         return this.addPlantarPlate(ctx, spec.side, !!spec.torn);
       case "plantarFascia":
         return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
+      case "pectoralisMajor":
+        return this.addPectoralis(ctx, spec.side, !!spec.torn);
       case "mcpVolarPlate":
         return this.addMcpVolarPlate(ctx, spec.side, !!spec.moved, !!spec.released);
       case "thumbExtensor":
@@ -4604,6 +4611,54 @@ export class Implants {
       flap(0.72, 1, (t) => 4 * (1 - t) ** 2);
     } else flap(0, 1, () => 0);
     this.attach(ctx, `radius_${side}`, ctx.local(`first_compartment3_3_${side}`), g);
+  }
+
+  /** 大胸筋の線維の上の点。s: 胸の側から付着部まで、t: 上の端から下の端まで */
+  private pectoralisAt(ctx: SceneContext, side: Side, head: PectoralisHead, s: number, t: number): THREE.Vector3 {
+    const [l, u, a] = pectoralisPoint(head, s, t);
+    return v3(ctx.local(`humeral_head_center_${side}`)).add(new THREE.Vector3(side === "L" ? l : -l, u, a));
+  }
+
+  /** 大胸筋。鎖骨頭が前、胸骨頭がその下にもぐる。torn: 胸骨頭の腱だけが剥がれて胸の側へ縮む (形・厚さ・縮む量は推定) */
+  private addPectoralis(ctx: SceneContext, side: Side, torn: boolean): void {
+    if (!ctx.atlas.landmarks.has(`humeral_head_center_${side}`)) return;
+    const front = new THREE.Vector3(0, 0, 1);
+    const g = new THREE.Group();
+    g.name = `pectoralis-major-${side}`;
+    for (const head of ["sternal", "clavicular"] as const) {
+      const cut = torn && head === "sternal";
+      const reach = cut ? 1 - PECTORALIS_RETRACTION : 1;
+      const belly = cut ? 9 : 7;
+      const N = 48;
+      const T = PECTORALIS_TENDON;
+      // 縁は薄く丸める
+      const thick = (s: number) => (s > T ? 2.2 : 2.2 + (belly - 2.2) * Math.sin((Math.PI * Math.min(1, s / T + 0.18)) / 1.18) ** 0.8);
+      for (const [from, to, material] of [[0, T, this.materials.muscle], [T, 1, this.materials.tendon]] as const) {
+        const n = Math.round(N * (to - from));
+        const rows = Array.from({ length: n + 1 }, (_, j) => Array.from({ length: 19 }, (_, i) => this.pectoralisAt(ctx, side, head, (from + ((to - from) * j) / n) * reach, i / 18)));
+        g.add(new THREE.Mesh(sheet(rows, 0, (j, i) => 0.4 + (thick(from + ((to - from) * j) / n) - 0.4) * Math.sqrt(1 - Math.abs(i / 9 - 1) ** 5), front, true), !from && head === "clavicular" ? this.materials.muscleD : material));
+      }
+    }
+    this.attach(ctx, `humerus_${side}`, ctx.local(`humeral_head_center_${side}`), g);
+  }
+
+  /** 大胸筋の胸骨頭を留める 3 個の皮質ボタン (骨の中) と、腱に掛けた糸 (位置・大きさ・掛け方は推定) */
+  private addPectoralisButtons(ctx: SceneContext, side: Side): void {
+    if (!ctx.atlas.landmarks.has(`humeral_head_center_${side}`)) return;
+    const g = new THREE.Group();
+    g.name = `pectoralis-buttons-${side}`;
+    const on = (s: number, t: number, lift = 2.7) => this.pectoralisAt(ctx, side, "sternal", s, t).add(new THREE.Vector3(0, 0, lift));
+    for (const t of [0.14, 0.5, 0.86]) {
+      const hole = on(0.99, t, 0);
+      const deep = hole.clone().add(new THREE.Vector3(side === "L" ? -4 : 4, 0, -7));
+      const dir = new THREE.Vector3(0, 1, 0);
+      g.add(cylinderBetween(deep.clone().addScaledVector(dir, 4), deep.clone().addScaledVector(dir, -4), 1.3, this.materials.ti));
+      for (const k of [-1, 1]) {
+        const line = [on(0.995, t, 0.5), on(0.985, t + 0.02 * k), on(0.95, t + 0.09 * k), on(0.92, t + 0.02 * k), on(0.89, t + 0.09 * k), on(0.86, t + 0.02 * k)];
+        g.add(new THREE.Mesh(buildTube(new THREE.CatmullRomCurve3([deep, ...line], false, "centripetal").getSpacedPoints(50), Array.from({ length: 51 }, () => 0.55), 8, 50), this.materials.meniscus));
+      }
+    }
+    this.attach(ctx, `humerus_${side}`, ctx.local(`humeral_head_center_${side}`), g);
   }
 
   /** 示指の MP 関節の掌側板 (青)。trapped: 骨頭の背側へ回ってはさまる。split: 縦に割って左右に分ける (幅・厚さ・位置は推定) */
