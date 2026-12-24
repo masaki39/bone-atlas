@@ -1137,6 +1137,9 @@
 | 転子部骨折の AO/OTA 分類 (31A、2018 年版) | 外側壁の厚さが 20.5 mm を超えれば A1、以下なら A2。測り方は隆起の 3 cm 下から 135°。A3.1 は逆斜、A3.2 は横、A3.3 は粉砕。2018 年版では小転子の骨片を分け方に使わない | 一致 (全文)。AO/OTA の本文 (2018) は読めておらず未照合 | [PMC9471135](https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135)、[PMC10954081](https://pmc.ncbi.nlm.nih.gov/articles/PMC10954081)、[PMC10014568](https://pmc.ncbi.nlm.nih.gov/articles/PMC10014568) |
 | 同 安定性 | A1 は整復後に安定、A3 は不安定 | 一致 (全文) | [PMC7407850](https://pmc.ncbi.nlm.nih.gov/articles/PMC7407850) |
 | 同 CT による型の変更 | 単純 X 線で A1 とした骨折の 22% が、CT で A2 になった | 検索の抜粋 | [PMC8568429](https://pmc.ncbi.nlm.nih.gov/articles/PMC8568429) |
+| 歯突起骨折の Grauer 分類 | IIA はずれ 1 mm 未満の横骨折、IIB は前上から後下か 1 mm を超えるずれ、IIC は前下から後上か粉砕。勧められた治療は順に外固定・前方スクリュー・後方の環軸椎固定 | 一致 (全文)。原著 (Anderson–D'Alonzo 1974、Grauer 2005) は読めておらず未照合 | [PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) |
+| 同 I 型と III 型 | I 型は環椎の前弓の下の縁より上。海綿骨で折れるので付きやすい | 一致 (全文) | [PMC11415952](https://pmc.ncbi.nlm.nih.gov/articles/PMC11415952)、[PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) |
+| 同 前方スクリューと骨折線の角度 | IIB は直角に近く、IIC は平行に近い | 未照合 (この図の形からの説明) | — |
 
 ## 作者が確認した推定値
 
