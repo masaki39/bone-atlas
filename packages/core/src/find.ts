@@ -136,7 +136,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "distal-femur-plating": ["distal-femur-ao-classification"],
   "volar-plating": ["distal-radius-ao-classification"],
   "femoral-neck-screws": ["femoral-neck-fracture", "garden-classification", "pauwels-classification"],
-  "intertrochanteric-nailing": ["trochanteric-ao-classification"],
+  "intertrochanteric-nailing": ["trochanteric-ao-classification", "evans-jensen-classification"],
   "hip-hemiarthroplasty": ["garden-classification"],
   "femoral-neck-stress-fixation": ["femoral-neck-stress-tension", "femoral-neck-stress-compression"],
   "subtrochanteric-nailing": ["subtrochanteric-fracture"],

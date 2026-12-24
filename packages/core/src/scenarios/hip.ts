@@ -1,4 +1,4 @@
-import { type Ao31AType, ao31AFracture, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
+import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -29,6 +29,7 @@ const nailed: SceneSpec = {
 
 /** Garden 分類: 骨を透かし、骨梁の線を重ねる */
 /** 転子部骨折の AO 分類 (左)。外側壁の厚さは、壁が残る A1 と A2 だけで測る */
+const evansJensen = (type: EvansJensenType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [evansJensenFracture("L", type)] });
 const ao31A = (type: Ao31AType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [ao31AFracture("L", type)], ...((type === "A1" || type === "A2") && { overlays: [`lateralWall${type}L`] }) });
 /** Pauwels 分類 (左) */
 const pauwels = (type: PauwelsType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [pauwelsFracture("L", type)], overlays: [`pauwels${type}L`] });
@@ -200,6 +201,49 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture lines and the displacement (20° varus, 30° external rotation of the shaft, 12 mm shortening) are chosen for illustration"],
+    },
+  },
+  {
+    id: "evans-jensen-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "大腿骨転子部骨折の Evans 分類 (Jensen の改変、左)",
+    name_en: "Evans classification of trochanteric fractures (Jensen modification, left)",
+    summary: "転子部骨折を、骨片の数・ずれと、小転子・大転子の支えが残っているかで 5 つに分ける。1・2 型は安定、3〜5 型は不安定とみなす。黄色が骨頭の側、青が大転子、赤が小転子の骨片。",
+    points: [
+      "1 型と 2 型は骨片が 2 つ。1 型はずれがなく、2 型はずれている",
+      "3 型は大転子が離れ、うしろ外側の支えがない。4 型は小転子が離れ、内側の支えがない。5 型は両方が離れて 4 つに割れる",
+      "内側の支えがないと、体重がかかったときに骨頭が内反しやすい",
+      "Evans のもとの分類では、骨折線の向きで 2 つに分け、内側の上から外側の下へ走る逆斜骨折を別の型 (II 型) にしている。Jensen の 5 つの型には入らない",
+      "見る人による違いがある。X 線で見た医師どうしの一致は κ 0.50 前後で、CT で見直すと安定から不安定に変わることも多い",
+    ],
+    groups: GROUPS,
+    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_bend_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: ["hip_L"] },
+    steps: () => ([1, 2, 3, 4] as const).map(evansJensen),
+    after: evansJensen(5),
+    stepLabels: ["1 型: 2 つに割れ、ずれなし", "2 型: 2 つに割れ、ずれあり", "3 型: 大転子の骨片", "4 型: 小転子の骨片", "5 型: 4 つに割れる"],
+    beforeLabel: "骨折前",
+    afterLabel: "5 型",
+    assumptions: ["型を並べて見せるための図で、1 型から 5 型へ順に進むという意味ではない", "骨折線は各型の定義に合う平らな面で切った例", "骨片のずれと内反の角度 (2〜5 型で 12〜18°)。脚の外旋は、正面像で比べやすいように省いた"],
+    en: {
+      name: "Evans classification of trochanteric fractures (Jensen modification, left)",
+      summary: "Trochanteric fractures are divided into five types by the number and displacement of fragments and by whether the greater and lesser trochanters still give support. Types 1 and 2 are regarded as stable and 3 to 5 as unstable. The head side is yellow, the greater trochanter blue and the lesser trochanter red.",
+      points: [
+        "Types 1 and 2 have two fragments: undisplaced in type 1 and displaced in type 2",
+        "In type 3 the greater trochanter is separate and posterolateral support is lost. In type 4 the lesser trochanter is separate and medial support is lost. In type 5 both are separate, making four parts",
+        "Without medial support, the head tends to tilt into varus under load",
+        "Evans's original scheme first splits fractures by direction and puts the reverse oblique fracture, running from high medial to low lateral, in its own type (type II). It is not among Jensen's five types",
+        "Observers differ. Agreement between doctors reading X-rays was about κ 0.50, and CT often changes a stable reading to unstable",
+      ],
+      steps: ["Type 1: two parts, undisplaced", "Type 2: two parts, displaced", "Type 3: greater trochanter fragment", "Type 4: lesser trochanter fragment", "Type 5: four parts"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 5",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type 1 to 5 in order", "The fracture lines are flat example cuts that meet each definition", "The displacement and varus tilt (12–18° in types 2 to 5). External rotation of the leg is left out so that the frontal views can be compared"],
     },
   },
   {
