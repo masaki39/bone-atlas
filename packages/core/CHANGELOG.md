@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `triceps-tendon-rupture`, `triceps-tendon-repair`. New soft tissue `triceps`; new implants `tricepsTunnels` and `tricepsSutures`.
 - `physeal-bar`, `physeal-bar-resection`. New implant kind `physealBar`; `guidedGrowthPlate` takes `bone: "femur"`; growth plates follow a bent bone.
 - `pes-anserine-bursitis`. New soft tissue `pesAnserinus`.
 - `external-snapping-hip` and `snapping-hip-release`. New soft tissue `snappingBand`.

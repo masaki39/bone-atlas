@@ -1033,6 +1033,11 @@
 | 骨の橋の切除を考える条件 | 成長軟骨の面積の 50% 未満で、成長が 2 年または 2 cm 以上残る | 一致 (全文) | [PMC9885557](https://pmc.ncbi.nlm.nih.gov/articles/PMC9885557)・[PMC13436197](https://pmc.ncbi.nlm.nih.gov/articles/PMC13436197) |
 | 骨端線損傷のあとの成長停止 | 10% まで | 引用した報告の全文で確認 (原著は読めていない) | [PMC9885557](https://pmc.ncbi.nlm.nih.gov/articles/PMC9885557) |
 | 橋の切除と成長の誘導の矯正角度 | 27 例。切除だけ −0.77 ± 6.3°、成長の誘導を加えて 7.6 ± 6.2° | 一致 (全文) | [PMC11189535](https://pmc.ncbi.nlm.nih.gov/articles/PMC11189535) |
+| 上腕三頭筋腱断裂の頻度 | 年間 10 万人あたり 0.46〜1.1 件。腱の損傷の 1% 未満 | 引用した報告の全文で確認 (原著は読めていない) | [PMC13521082](https://pmc.ncbi.nlm.nih.gov/articles/PMC13521082)・[PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) |
+| 三頭筋腱を直接付け直しやすい時期 | けがから 3 週間以内 | 一致 (全文) | [PMC13521082](https://pmc.ncbi.nlm.nih.gov/articles/PMC13521082)・[PMC13869832](https://pmc.ncbi.nlm.nih.gov/articles/PMC13869832) |
+| 三頭筋腱の留め方と再断裂 | 骨の孔 6.1%、アンカー 4.4%、組み合わせ 12.5% (P = .260) | 引用した報告の全文で確認 (原著は読めていない) | [PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) |
+| 三頭筋腱の縫着後のスポーツ復帰 | 277 人、93% が平均 5.2 か月で復帰。再断裂 4.4%、再手術 7.8% | 一致 (全文) | [PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) |
+| 三頭筋腱の縫着後に残る痛み・しびれ | 69 人中 11.6% | 一致 (全文) | [PMC6492365](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492365) |
 
 ## 作者が確認した推定値
 

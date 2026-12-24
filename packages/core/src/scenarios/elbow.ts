@@ -33,6 +33,11 @@ const UCL_HIDDEN = [...HIDDEN, ...["scapula", "clavicle", "humerus", "ulna", "ra
 const uclTorn: SceneSpec = { ...UCL, fractures: medialElbowOpening("L", 9), jointLigaments: [{ kind: "elbowUcl", side: "L", torn: true }] };
 
 /** 上腕二頭筋の遠位の腱 (左)。橈骨粗面が見えるように、少し内側から見る */
+/** 上腕三頭筋腱の断裂と縫着 (左)。うしろの外側から見る */
+const TRICEPS: SceneSpec = { soft: none, heading: 12 };
+const TRICEPS_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L", "biceps4_L"];
+const TRICEPS_REPAIR_FOCUS = ["elbow_ucl_upper8_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L", "biceps6_L"];
+const tricepsTorn: SceneSpec = { ...TRICEPS, jointLigaments: [{ kind: "triceps", side: "L", torn: true }] };
 const BICEPS: SceneSpec = { soft: none, heading: -25 };
 const BICEPS_FOCUS = ["biceps2_L", "biceps10_L", "radial_shaft_prox_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
 const bicepsTorn: SceneSpec = { ...BICEPS, jointLigaments: [{ kind: "distalBiceps", side: "L", torn: true }] };
@@ -1682,6 +1687,50 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Transposed",
       assumptions: [STEP_ASSUMPTION_EN, "The new course of the nerve and the length moved", "The nerve does not regain its size at once. It is drawn as it would be after recovery", "The flexor-pronator muscles and the fascial sling that keeps the nerve in place are not drawn"],
     },
+  },
+  {
+    id: "triceps-tendon-rupture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "上腕三頭筋腱断裂 (左)",
+    name_en: "Triceps tendon rupture (left)",
+    summary: "転んで肘を突いたときや、ベンチプレスで重りを下ろすときに、上腕三頭筋の腱が肘頭 (肘の先) から剥がれ、筋が上へ縮む。端に骨の薄片 (橙) が付くことがある。左肘をうしろから見た図。",
+    points: ["まれなけがで、年間 10 万人あたり 0.46〜1.1 件、腱の損傷の 1% 未満。中年の男性に多い", "肘を伸ばすと痛く、伸ばす力が落ちる。肘頭のすぐ上にへこみを触れることがあるが、触れない人もいる", "側面の X 線で、肘頭の上に小さな骨片 (flake sign) が見えれば強く疑う。切れた範囲は超音波か MRI で確かめる", "腫れて分かりにくく、肘頭の滑液包炎と間違えることもある。力を入れて肘を伸ばせるかを必ず確かめる", "蛋白同化ステロイドの使用、ステロイドの注射、慢性の腎不全などで切れやすくなる"],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: TRICEPS_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { ...TRICEPS, jointLigaments: [{ kind: "triceps", side: "L" }] },
+    after: tricepsTorn,
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["筋と腱の通り道・太さ。3 つの頭は分けずに描いた", "縮んだ量 (約 3 cm) と、骨の薄片の大きさ"],
+    en: { name: "Triceps tendon rupture (left)", summary: "A fall onto the elbow, or lowering the bar in a bench press, pulls the triceps tendon off the olecranon (the point of the elbow) and the muscle retracts upwards. A thin flake of bone (orange) may come with it. The left elbow is seen from behind.", points: ["It is rare: 0.46–1.1 per 100,000 people a year and under 1% of tendon injuries. Most patients are middle-aged men", "Straightening the elbow is painful and weak. A gap may be felt just above the olecranon, but not in everyone", "A small fragment above the olecranon on the lateral radiograph (flake sign) strongly suggests it. Ultrasound or MRI shows how much is torn", "Swelling can hide it, and it can be mistaken for olecranon bursitis. Always test active extension of the elbow", "Anabolic steroids, steroid injections and chronic kidney failure make rupture more likely"], beforeLabel: "Normal", afterLabel: "Ruptured", assumptions: ["The course and thickness of the muscle and tendon. The three heads are not drawn separately", "The amount of retraction (about 3 cm) and the size of the bone flake"] },
+  },
+  {
+    id: "triceps-tendon-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "上腕三頭筋腱の縫着術 (左、骨孔に通す方法)",
+    name_en: "Triceps tendon repair through bone tunnels (left)",
+    summary: "腱の端に糸をかがり、肘頭を貫いて交差する 2 本の孔に通して、尺骨のうしろで結ぶ。腱はもとの付着部に押さえられる。左肘をうしろから見た図。",
+    points: ["完全に切れたときと、部分断裂でも伸ばす力が落ちたときに行う。部分断裂では 50% を超えるかどうかも目安になる", "けがから 3 週間以内なら、腱を直接骨に付け直しやすい。時間がたつと縮んで癒着し、移植腱が要ることがある", "留め方は骨の孔、アンカー、両方の組み合わせがある。再断裂は 6.1%・4.4%・12.5% で、はっきりした差はなかった", "スポーツ選手 277 人のまとめでは、93% が平均 5.2 か月で復帰した。再断裂は 4.4%、再手術は 7.8%", "手術した所の痛みやしびれが残ることがある (69 人の報告で 11.6%)"],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: TRICEPS_REPAIR_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: tricepsTorn,
+    after: { ...TRICEPS, ghost: ["ulna_L"], jointLigaments: [{ kind: "triceps", side: "L" }], implants: [{ kind: "tricepsTunnels", side: "L" }, { kind: "tricepsSutures", side: "L" }] },
+    steps: (before, after) => [{ ...before, ghost: after.ghost, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["肘頭に、交差する 2 本の細い孔をあける", "腱を引き下ろし、かがった糸を孔に通して尺骨のうしろで結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "縫着後",
+    assumptions: [STEP_ASSUMPTION, "孔の位置・向き・太さ (2.6 mm) と、糸の掛け方 (模式)", "筋と腱の通り道・太さ", "尺骨神経は描いていない。実際は内側のすぐ脇を通るので、よけて守る"],
+    en: { name: "Triceps tendon repair through bone tunnels (left)", summary: "Stitches run through the end of the tendon, pass through two crossing tunnels in the olecranon and are tied behind the ulna. This holds the tendon on its original attachment. The left elbow is seen from behind.", points: ["Done for complete ruptures and for partial tears that weaken extension. Involvement of more than 50% of the tendon is another guide", "Within 3 weeks of injury the tendon can usually be fixed straight back to bone. Later it retracts and scars, and a graft may be needed", "It is held with bone tunnels, anchors or both. Rerupture rates were 6.1%, 4.4% and 12.5%, with no clear difference", "In a review of 277 athletes, 93% returned to sport after a mean of 5.2 months. Rerupture was 4.4% and reoperation 7.8%", "Pain or numbness can remain at the operation site (11.6% in a report of 69 patients)"], steps: ["Drill two narrow crossing tunnels through the olecranon", "Draw the tendon down, pass the stitches through the tunnels and tie them behind the ulna"], beforeLabel: "Before surgery", afterLabel: "Repaired", assumptions: [STEP_ASSUMPTION_EN, "The position, direction and width (2.6 mm) of the tunnels, and the stitch pattern (schematic)", "The course and thickness of the muscle and tendon", "The ulnar nerve is not drawn. It runs just to the inner side and must be protected"] },
   },
   {
     id: "distal-biceps-rupture",

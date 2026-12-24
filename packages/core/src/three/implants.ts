@@ -12,7 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
-import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
+import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -485,6 +485,7 @@ export class Implants {
     plantar: MATERIALS.plantar(),
     coalition: MATERIALS.coalition(),
     fat: MATERIALS.fat(),
+    vacuum: MATERIALS.vacuum(),
     pulley: MATERIALS.pulley(),
     thickPulley: MATERIALS.thickPulley(),
     artery: MATERIALS.artery(),
@@ -652,6 +653,8 @@ export class Implants {
       case "thumbUclSuture":
       case "distalBiceps":
       case "bicepsTunnel":
+      case "tricepsTunnels":
+      case "tricepsSutures":
       case "bicepsButton":
       case "hipLabrum":
       case "hipLabrumAnchors":
@@ -743,6 +746,7 @@ export class Implants {
       case "wristExtensors":
       case "elbowFlexors":
       case "medianForearm":
+      case "triceps":
       case "pesAnserinus":
       case "snappingBand":
       case "iliotibialBand":
@@ -1276,6 +1280,10 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
       case "guidedGrowthPlate":
         return this.addGuidedGrowthPlate(ctx, spec.side, spec.bone);
+      case "tricepsTunnels":
+        return this.addTricepsTunnels(ctx, spec.side);
+      case "tricepsSutures":
+        return this.addTricepsSutures(ctx, spec.side);
       case "physealBar":
         return this.addPhysealBar(ctx, spec.side, !!spec.fat);
       case "metaphysealScrew":
@@ -1527,6 +1535,8 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
+      case "triceps":
+        return this.addTriceps(ctx, spec.side, !!spec.torn);
       case "pesAnserinus":
         return this.addPesAnserinus(ctx, spec.side, !!spec.swollen);
       case "snappingBand":
@@ -6096,6 +6106,64 @@ export class Implants {
     muscle("ecrb", 40, false);
     muscle("ecrl", 14, true);
     this.attach(ctx, `radius_${side}`, ctx.local(`ecrb5_${side}`), g);
+  }
+
+  /** 上腕三頭筋の下の端と腱。torn: 肘頭から剥がれて縮み、端に骨の薄片が付いた状態 (形と量は推定) */
+  private addTriceps(ctx: SceneContext, side: Side, torn: boolean): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const across = at([1, 0, 0]).sub(at([0, 0, 0])).normalize();
+    const line = (torn ? TRICEPS.torn : TRICEPS.whole).map((x): SheetPoint => ({ p: at(x.at), w: x.w, h: x.h, across }));
+    const g = new THREE.Group();
+    g.name = `triceps-${side}`;
+    g.add(new THREE.Mesh(sheetTube(line.slice(0, TRICEPS.belly + 1), 1), this.materials.muscle));
+    g.add(new THREE.Mesh(sheetTube(line.slice(TRICEPS.belly), 1.01), this.materials.paleTendon));
+    if (torn) {
+      const flake = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), this.materials.ossicle);
+      flake.name = `triceps-flake-${side}`;
+      flake.scale.set(5, 2.6, 2.4);
+      flake.position.copy(line.at(-1)!.p);
+      flake.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), across);
+      g.add(flake);
+    }
+    this.attach(ctx, `humerus_${side}`, at([0, 60, 0]).toArray(), g);
+  }
+
+  /** 肘頭を貫いて交差する 2 本の孔 (暗い管で描く) */
+  private addTricepsTunnels(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `triceps-tunnels-${side}`;
+    for (const ends of TRICEPS_TUNNELS) {
+      const [a, b] = ends.map((p) => v3(fromLocal(f, p)));
+      const d = b.clone().sub(a).normalize();
+      g.add(cylinderBetween(a.clone().addScaledVector(d, -2.5), b.clone().addScaledVector(d, 2.5), 1.3, this.materials.vacuum));
+    }
+    this.attach(ctx, `ulna_${side}`, fromLocal(f, [0, -15, -5]), g);
+  }
+
+  /** 腱の両側をかがり、交差する孔に通して尺骨のうしろで結ぶ糸 (掛け方は模式) */
+  private addTricepsSutures(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const g = new THREE.Group();
+    g.name = `triceps-sutures-${side}`;
+    const thread = (line: THREE.Vector3[]) => g.add(new THREE.Mesh(buildTube(line, line.map(() => 0.6), 8, 8), this.materials.meniscus));
+    TRICEPS_TUNNELS.forEach(([a, b], i) => {
+      const s = i ? -1 : 1;
+      // 腱のうしろの面を、縁をまたぎながら下りる
+      const lock = [44, 37, 30, 23, 16].flatMap((u) => [at(s * 2.5, u + 2, -18.9), at(s * 7, u, -18.5), at(s * 7, u - 3, -18.5)]);
+      thread([...lock, at(s * 4, 8, -18), at(a[0], 5, -16), at(...a), at(...b), at(b[0], b[1] - 2, b[2] - 4)]);
+    });
+    const [p, q] = TRICEPS_TUNNELS.map(([, b]) => at(b[0], b[1] - 2, b[2] - 4));
+    thread([p, p.clone().lerp(q, 0.5).add(at(0, 0, -1.5).sub(at(0, 0, 0))), q]);
+    const knot = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10), this.materials.meniscus);
+    knot.position.copy(p.clone().lerp(q, 0.5)).add(at(0, 0, -1.5).sub(at(0, 0, 0)));
+    g.add(knot);
+    this.attach(ctx, `ulna_${side}`, fromLocal(f, [0, -15, -5]), g);
   }
 
   /** 鵞足: 膝の内側のうしろから前へ回り込む 3 本と、その下の滑液包 (形と量は推定) */
