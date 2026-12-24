@@ -900,6 +900,9 @@
 | Baastrup 病の好発高位と症状 | L4/5 に最も多い。伸展で悪化、屈曲で軽快 | 一致 (全文) | [PMC4330238](https://pmc.ncbi.nlm.nih.gov/articles/PMC4330238) |
 | Baastrup 病の MRI で棘突起間の滑液包 | 症状のある人の 10% 未満 | 一致 (全文) | [PMC4330238](https://pmc.ncbi.nlm.nih.gov/articles/PMC4330238) |
 | Baastrup 病の棘突起切除の成績 | 64 例中、完全に良くなったのは 11 例 (17%)、53 例は症状が残るか再発。部分切除 (1/3) の 1 例は 6 か月後も無痛 | 一致 (全文) | [PMC9944191](https://pmc.ncbi.nlm.nih.gov/articles/PMC9944191) |
+| 三日月骨折の頻度・Day 分類・安定性 | 骨盤骨折の 10〜15%。I 型 1/3 まで、II 型 1/3〜2/3、III 型ほとんど。回旋に不安定で上下に安定、大きな後腹膜出血はまれ | 一致 (全文) | [PMC4971147](https://pmc.ncbi.nlm.nih.gov/articles/PMC4971147) |
+| 三日月骨折と恥骨枝骨折の合併、切開固定 | 常に恥骨枝骨折を伴うとされる。骨片間スクリューとプレート | 一致 (全文) | [PMC7114278](https://pmc.ncbi.nlm.nih.gov/articles/PMC7114278) |
+| 三日月骨折の経皮的交差スクリュー | 66 例 (40 対 26)。出血 18 mL 対 325 mL、部分荷重 3 か月、全荷重 4〜6 か月 | 一致 (全文) | [PMC7797106](https://pmc.ncbi.nlm.nih.gov/articles/PMC7797106) |
 
 ## 作者が確認した推定値
 

@@ -610,6 +610,7 @@ export class Implants {
       case "wristProsthesis":
       case "metatarsalCallus":
       case "claviclePlate":
+      case "posteriorIliacScrew":
       case "iliosacralScrew":
       case "transsacralScrew":
       case "tensionBand":
@@ -1073,6 +1074,11 @@ export class Implants {
         return this.addPegs(ctx, `humerus_${spec.side}`, "humeral_head_screw", spec.side, 6, 1.6, "humeral-head-screws");
       case "tibialPlate":
         return this.addTibialPlate(ctx, spec.side);
+      case "posteriorIliacScrew": {
+        const [e, t] = ["entry", "tip"].map((x) => `iliac_screw_${x}_${spec.side}`);
+        if (!ctx.atlas.landmarks.has(e) || !ctx.atlas.landmarks.has(t)) return;
+        return this.addLagScrewAlong(ctx, `hip_${spec.side}`, v3(ctx.local(e)), v3(ctx.local(t)), 7.3, `posterior-iliac-screw-${spec.side}`, true);
+      }
       case "iliosacralScrew":
         return this.addIliosacralScrew(ctx, spec.side, spec.diameter ?? 7.3);
       case "distalFemoralPlate":

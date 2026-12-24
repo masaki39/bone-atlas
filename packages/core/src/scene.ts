@@ -385,6 +385,7 @@ export type ImplantSpec =
   | { kind: "distalFemoralReplacement"; side: Side } // 大腿骨遠位置換: 関節の部品と骨幹をつなぐ金属の胴と、髄腔に入れるステム
   | { kind: "tibialKeel"; side: Side; loose?: boolean } // 人工膝関節の脛骨コンポーネントのキール (受け皿は fractures の material で描く)
   | { kind: "tibialPlate"; side: Side } // 高位脛骨骨切り術の内側プレート
+  | { kind: "posteriorIliacScrew"; side: Side } // 三日月骨折: 上後腸骨棘の近くから下前腸骨棘へ向かう、頭のある中空スクリュー
   | { kind: "iliosacralScrew"; side: Side; diameter?: number } // 腸骨の外側から S1 の椎体へ入るスクリュー
   | { kind: "transsacralScrew"; diameter?: number; /** 通す高さ (既定は S1) */ level?: "S1" | "S2" } // 左の腸骨から仙骨の椎体を通って右の腸骨へ抜けるスクリュー
   | { kind: "distalFemoralPlate"; side: Side } // 大腿骨遠位の外側ロッキングプレート

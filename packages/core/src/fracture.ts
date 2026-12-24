@@ -3125,6 +3125,20 @@ export function fragilityPelvicFracture(side: Side, m: { inward?: number; up?: n
   ];
 }
 
+/** 三日月骨折 (LC-II 型) のうしろの骨片: 腸骨稜から仙腸関節の中ほどを通り、大坐骨切痕へ抜ける面よりうしろ。上後腸骨棘を含み、仙骨に付いたまま残る (推定) */
+const CRESCENT: CutPlane[] = [{ n: [-0.506, 0.11, -0.86], k: 55.6 }, { n: [0, 1, 0], k: 35 }];
+
+/**
+ * 横から押されて起こる骨盤輪の損傷 (三日月骨折、LC-II 型)。腸骨のうしろの骨片は仙骨に付いて残り、前の部分が内へ回る。同じ側の恥骨の上下の枝も折れる。
+ * inward: 内へ回る角度 (度)、medial: 内へのずれ、up: 上へのずれ (mm)。
+ */
+export function crescentFracture(side: Side, m: { inward?: number; medial?: number; up?: number } = {}): FractureSpec {
+  return {
+    bone: `hip_${side}`,
+    fragments: [{ planes: CRESCENT }, { planes: PUBIC_BODY }, { planes: [], pivot: [-28, 75, -34], rotate: [0, -(m.inward ?? 0), 0], shift: [-(m.medial ?? 0), m.up ?? 0, 0] }],
+  };
+}
+
 /** 左右の仙骨孔を通る縦の骨折の内側で、S2 の高さの横骨折より上 (S1 と S2 の上半分)。左の寛骨の局所座標で書く (推定) */
 const UPPER_SACRUM: CutPlane[] = [{ n: [-0.964, 0.265, 0], k: 80.6 }, { n: [0.964, 0.265, 0], k: -87.9 }, { n: [0, 0.84, 0.54], k: 14 }];
 

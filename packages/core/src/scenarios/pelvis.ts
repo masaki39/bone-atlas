@@ -1,4 +1,4 @@
-import { anteriorColumnHemitransverse, bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, lowSacrectomy } from "../fracture";
+import { anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -9,6 +9,9 @@ const FOCUS = ["iliac_crest_top_L", "iliac_crest_top_R", "ischial_tuberosity_L",
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const MOVE = { up: 15, back: 6, open: 9 };
 const unstable: SceneSpec = { fractures: pelvicRingInjury("L", MOVE), soft: none };
+
+/** 横から押された骨盤 (左、LC-II 型) */
+const crescent: SceneSpec = { fractures: [crescentFracture("L", { inward: 9, medial: 3, up: 3 })], soft: none };
 
 /** 恥骨結合が開いた骨盤 (左、APC II 型) */
 const OPEN = 14;
@@ -168,6 +171,72 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Injured",
       assumptions: ["The angle of outward rotation (14°) and its center (the back edge of the sacroiliac joint)", "The symphysis gap is measured between markers on the superior margins, which are about 13 mm apart in this model even when normal. Read the widening as the difference from before", "Both sides can open, but only the left is moved here. Ligaments, vessels and the bladder are not drawn"],
     },
+  },
+  {
+    id: "crescent-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "側方圧迫による骨盤輪損傷 (三日月骨折、左、LC-II 型)",
+    name_en: "Lateral compression pelvic injury (crescent fracture, left, LC-II)",
+    summary: "横から押されて左の腸骨が仙腸関節の所で割れ、前の部分が内へ回る。うしろの骨片は三日月の形で、仙骨に付いたまま残る。骨盤を上から見た図 (下が前)。",
+    points: [
+      "骨盤骨折の 10〜15% とされる。同じ側の恥骨の枝も折れる",
+      "うしろの強い靱帯は残り、上後腸骨棘を含む骨片は動かない。回旋には不安定だが、上下にはずれにくい",
+      "Day 分類は、仙腸関節がどれだけ外れたかで分ける。I 型は 1/3 まで (骨片が大きい)、II 型は 1/3〜2/3、III 型はほとんど (骨片が小さい)",
+      "典型では血圧が保たれ、骨盤のうしろの大きな出血はまれとされる",
+      "骨折線が仙腸関節に入るかどうかは CT の水平断で確かめる",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "superior",
+    measures: [],
+    before: { soft: none },
+    after: crescent,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折線の位置と向き", "前の骨片の動き (内へ 9° 回り、内へ 3 mm、上へ 3 mm)", "恥骨の枝の骨折の位置"],
+    en: { name: "Lateral compression pelvic injury (crescent fracture, left, LC-II)", summary: "A blow from the side splits the left ilium at the sacroiliac joint, and the front part turns inward. The crescent-shaped back fragment stays attached to the sacrum. The pelvis is seen from above, with the front at the bottom.", points: [
+        "Reported in 10 to 15% of pelvic fractures. The pubic rami on the same side also break",
+        "The strong posterior ligaments survive and the fragment with the posterior superior iliac spine does not move. The pelvis is unstable in rotation but resists vertical shift",
+        "The Day classification grades how much of the sacroiliac joint is dislocated: type I up to a third (large fragment), type II one to two thirds, type III most of it (small fragment)",
+        "Patients are typically haemodynamically stable, and major retroperitoneal bleeding is said to be rare",
+        "Axial CT shows whether the fracture enters the sacroiliac joint",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines", "The movement of the front fragment (9° inward rotation, 3 mm medial and 3 mm upward shift)", "The position of the ramus fractures"] },
+  },
+  {
+    id: "crescent-fracture-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "pelvis",
+    name_ja: "三日月骨折の経皮的スクリュー固定 (左)",
+    name_en: "Percutaneous screw fixation of a crescent fracture (left)",
+    summary: "前の骨片を外へ回して戻し、2 本のスクリューを交差させて留める。1 本は上後腸骨棘の近くから骨折線を貫き、もう 1 本は腸骨の外側から仙腸関節を貫く。骨盤を上から見た図 (下が前)。",
+    points: [
+      "うしろのスクリューは、下前腸骨棘へ向けて腸骨の中を通す",
+      "腸骨仙骨スクリューは、外れた仙腸関節を留める。仙骨孔と、仙骨翼の前の L5 神経根を避ける",
+      "Day II 型の 66 例では、経皮的な固定 (40 例) は切開した固定 (26 例) より、手術と入院が短く、出血が少なかった (平均 18 mL と 325 mL)",
+      "閉じたまま整復できないときは、切開してプレートなどで固定する",
+      "同じ報告では、3 か月から部分荷重を始め、4〜6 か月で全荷重にしている",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "superior",
+    measures: [],
+    before: { ...crescent, ghost: ["hip_L", "sacrum"] },
+    steps: (_, after) => [0, 1].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    after: { soft: none, ghost: ["hip_L", "sacrum"], fractures: [crescentFracture("L")], implants: [{ kind: "posteriorIliacScrew", side: "L" }, { kind: "iliosacralScrew", side: "L" }] },
+    stepLabels: ["前の骨片を外へ回して戻す", "上後腸骨棘の近くから、骨折線を貫くスクリューを入れる", "腸骨の外側から S1 の椎体へスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片の動き", "スクリューの太さ (7.3 mm)・長さ・通り道。このモデルの骨の中に収まる通り道を計算で選んだ", "恥骨の枝は固定していない状態で描いた"],
+    en: { name: "Percutaneous screw fixation of a crescent fracture (left)", summary: "The front fragment is rotated back outward and held by two crossed screws. One runs from near the posterior superior iliac spine across the fracture, the other from the outer ilium across the sacroiliac joint. The pelvis is seen from above, with the front at the bottom.", points: [
+        "The posterior screw runs inside the ilium towards the anterior inferior iliac spine",
+        "The iliosacral screw holds the dislocated sacroiliac joint. It must avoid the sacral foramina and the L5 root in front of the ala",
+        "In 66 Day type II injuries, percutaneous fixation (40) needed less operating time and hospital stay than open fixation (26), with less blood loss (mean 18 vs 325 mL)",
+        "If closed reduction fails, the fracture is opened and fixed, for example with plates",
+        "In the same report, partial weight bearing began at 3 months and full weight bearing at 4 to 6 months",
+      ], steps: ["Rotate the front fragment outward to reduce it", "Insert a screw from near the posterior superior iliac spine across the fracture", "Insert a screw from the outer ilium into the S1 body"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The diameter (7.3 mm), length and path of the screws, chosen by calculation to stay inside the bone of this model", "The pubic rami are shown without fixation"] },
   },
   {
     id: "pelvic-external-fixation",
