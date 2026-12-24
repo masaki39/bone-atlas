@@ -859,6 +859,9 @@
 | 距骨外側突起骨折の見逃し | 単純 X 線で約 50% | 一致 (全文) | [PMC6521553](https://pmc.ncbi.nlm.nih.gov/articles/PMC6521553) |
 | 距骨外側突起骨折の手術後 | 22 人中 50% に症状のある距骨下関節症 | 一致 (全文) | [PMC6521553](https://pmc.ncbi.nlm.nih.gov/articles/PMC6521553) |
 | 距骨外側突起骨折の圧痛と手術の目安 | 外果の先の 1 cm 遠位、1 型で 2 mm を超えるずれ | 一致 (全文) | [PMC4427645](https://pmc.ncbi.nlm.nih.gov/articles/PMC4427645) |
+| 踵骨前方突起骨折の見逃し | 41 人中 12 人 (29.3%)。見逃したものは合併症が多い | 一致 (全文) | [PMC9615330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330) |
+| 踵骨前方突起骨折の分類 | Degan 変法。関節面の段差 2 mm 以上が IIIB | 一致 (全文) | [PMC9615330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330) |
+| 踵骨前方突起骨折の治療 | ずれなしは 6 週の荷重制限、IIIB の 14 骨折のうち 11 をプレートで固定し 1 つが偽関節 | 一致 (全文) | [PMC9615330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9615330) |
 
 ## 作者が確認した推定値
 

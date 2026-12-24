@@ -464,6 +464,7 @@ export type ImplantSpec =
   | { kind: "dipFusionScrew"; side: Side } // 示指の DIP 関節固定の埋め込み型スクリュー (指先から中節骨へ)
   | { kind: "radialStyloidScrew"; side: Side; index: 1 | 2 } // 橈骨茎状突起の骨折を留める中空スクリュー
   | { kind: "talarProcessScrew"; side: Side; index: 1 | 2 } // 距骨外側突起の骨折を留める小径のスクリュー
+  | { kind: "calcanealProcessScrew"; side: Side; index: 1 | 2 } // 踵骨前方突起の骨折を留める小径のスクリュー
   | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線
   | { kind: "flexorCoreSuture" | "flexorEdgeSuture"; side: Side } // 示指の屈筋腱の縫合: 腱の芯を通る糸 / 縁をぐるりと縫う糸
   | { kind: "plcTunnels" | "plcGraft"; side: Side } // 膝の後外側支持組織の再建: 大腿骨 2・腓骨 1・脛骨 1 の骨孔と、スクリューで留めた 2 本の移植腱

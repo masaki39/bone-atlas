@@ -1479,6 +1479,19 @@ export function heelAvulsionFracture(side: Side, amount = 1): FractureSpec {
   };
 }
 
+/** 踵骨前方突起骨折 (Degan 変法 IIIB 型) の面: 突起の付け根から立方骨との関節面へ抜ける面と、載距突起の側を残す面 (推定) */
+const CALCANEAL_PROCESS: CutPlane[] = [{ n: [0, 0.88, 0.47], k: 3 }, { n: [0.5, 0, 0.866], k: 14 }];
+/** 突起の上の面から、骨折面をほぼ垂直に横切って踵骨の足底側へ入るスクリューの両端 (かかとの座標系。推定) */
+export const CALCANEAL_PROCESS_SCREWS: Record<1 | 2, [Local, Local]> = {
+  1: [[-2, -4, 34], [-2, -28, 21]],
+  2: [[-10, -7, 28.5], [-10, -28, 17]],
+};
+/** 踵骨前方突起骨折。二分靱帯に引かれて骨片が上・前へ離れる。amount: 0 で整復位 */
+export function calcanealProcessFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [{ planes: CALCANEAL_PROCESS, pivot: [-7, -9, 23], rotate: [-6 * t, 0, 0], shift: [1 * t, 1 * t, 0] }, { planes: [] }] };
+}
+
 /** 踵骨の後上方の角を斜めに落とす面 (アキレス腱の付着部より上。推定) */
 export const HEEL_RESECTION: CutPlane = { n: [0, 0.75, -0.66], k: 5 };
 

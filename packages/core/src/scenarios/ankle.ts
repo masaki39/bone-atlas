@@ -1,4 +1,4 @@
-import { talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -194,6 +194,10 @@ const beakOpen: SceneSpec = { ...beak, fractures: [heelAvulsionFracture("L")] };
 const PROCESS: SceneSpec = { soft: none, heading: 25, ghost: ["fibula_L"] };
 const PROCESS_FOCUS = ["calcaneal_facet_L", "calcaneal_ant_process_L", "ankle_center_L", "lateral_malleolus_L"];
 const processBroken: SceneSpec = { ...PROCESS, fractures: [talarProcessFracture("L")] };
+/** 踵骨前方突起骨折 (左)。外側のやや前から見る */
+const ANTERIOR_PROCESS: SceneSpec = { soft: none, heading: 35, ghost: ["fibula_L"] };
+const ANTERIOR_PROCESS_FOCUS = ["calcaneal_facet_L", "calcaneal_ant_process_L", "metatarsal5_base_L", "ankle_center_L"];
+const anteriorProcessBroken: SceneSpec = { ...ANTERIOR_PROCESS, fractures: [calcanealProcessFracture("L")] };
 const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
@@ -3256,6 +3260,74 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: ["The position, direction and depth of the fracture", "The number, position, direction and diameter (3.5 mm) of the screws, chosen to stay in the bone and cross the fracture almost at right angles. They can also be inserted from the medial side"],
     },
+  },
+  {
+    id: "calcaneal-anterior-process-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "踵骨前方突起骨折 (左)",
+    name_en: "Fracture of the anterior process of the calcaneus (left)",
+    summary: "踵骨の前の上へ突き出た部分が折れる。大きな骨片では、折れ目が立方骨との関節面にかかり、段差ができる。腓骨を透かして、左足を外側のやや前から見た図。",
+    points: [
+      "足首をひねったときに起こることが多い。突起には舟状骨と立方骨へ向かう二分靱帯が付いていて、強く引かれるとはがれる。まわりの骨とぶつかって折れることもある",
+      "捻挫とまちがえやすい。41 人の報告では 29% がはじめに見逃され、見逃されたものは合併症が多かった",
+      "Degan 分類とその変法: I 型はずれのない小さな骨片、II 型はずれた小さな骨片で、どちらも関節面にかからない。III 型は関節面にかかる大きな骨片で、段差が 2 mm 未満を IIIA、2 mm 以上を IIIB (この図) とする",
+      "X 線では分かりにくいので、疑ったら CT で確かめる",
+      "ショパール関節 (距舟関節と踵立方関節) のほかの骨折を伴うことが多い",
+    ],
+    groups: GROUPS,
+    focus: ANTERIOR_PROCESS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: ANTERIOR_PROCESS,
+    after: anteriorProcessBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の線の位置・向きと、骨片の大きさ", "骨片の動き (前が開くように 6° 傾き、上と外側へ 1 mm)", "二分靱帯は描いていない"],
+    en: { name: "Fracture of the anterior process of the calcaneus (left)", summary: "The part of the calcaneus that projects upwards at its front end is broken. A large fragment involves the joint with the cuboid and leaves a step in it. The fibula is transparent. The left foot is seen from the lateral side and slightly in front.", points: [
+        "Usually a twisting injury. The bifurcate ligament runs from the process to the navicular and cuboid, and a strong pull can avulse it. The process can also be crushed against the neighbouring bones",
+        "Easily mistaken for a sprain. In a series of 41 patients, 29% were missed at first, and the missed fractures had more complications",
+        "Degan classification and its modification: type I is a small undisplaced fragment and type II a small displaced one, both outside the joint. Type III is a large fragment involving the joint, with a step of less than 2 mm (IIIA) or 2 mm or more (IIIB, shown here)",
+        "It is hard to see on radiographs, so confirm it with CT when suspected",
+        "Other fractures around the Chopart joint (talonavicular and calcaneocuboid joints) are common",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line and the size of the fragment", "The displacement of the fragment (tilted 6° so that the front opens, and 1 mm upwards and laterally)", "The bifurcate ligament is not drawn"] },
+  },
+  {
+    id: "calcaneal-anterior-process-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "踵骨前方突起骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a calcaneal anterior process fracture (left)",
+    summary: "骨片を戻して立方骨との関節面をそろえ、突起の上から踵骨の本体へスクリューで留める。腓骨と踵骨を透かして、左足を外側のやや前から見た図。",
+    points: [
+      "関節面に 2 mm 以上の段差がある大きな骨片 (IIIB 型) が、手術で留める対象になる",
+      "ずれのない骨折と小さな骨片は、6 週間ほど体重のかけ方を減らして治す",
+      "IIIB 型の 14 人の報告では 11 人をプレートで固定し、1 人で骨がつかなかった。この図のスクリューは、骨片が大きく割れていないときの方法",
+      "小さな骨片の痛みが続くときは、骨片を取り除く方法もある",
+      "見逃されて踵立方関節の変形が進むと、関節の固定が必要になることがある",
+    ],
+    groups: GROUPS,
+    focus: ANTERIOR_PROCESS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: anteriorProcessBroken,
+    after: { ...ANTERIOR_PROCESS, ghost: ["fibula_L", "calcaneus_L"], fractures: [calcanealProcessFracture("L", 0)], implants: [{ kind: "calcanealProcessScrew", side: "L", index: 1 }, { kind: "calcanealProcessScrew", side: "L", index: 2 }] },
+    steps: () => [{ ...ANTERIOR_PROCESS, fractures: [calcanealProcessFracture("L", 0)] }],
+    stepLabels: ["骨片を下へ戻し、踵立方関節の面の段差をなくす", "突起の上からスクリュー 2 本で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの太さ (2.7 mm)・本数・向き", "皮膚の切開と、よける腱は描いていない"],
+    en: { name: "Screw fixation of a calcaneal anterior process fracture (left)", summary: "The fragment is reduced to restore the joint surface facing the cuboid and fixed with screws from the top of the process into the body of the calcaneus. The fibula and calcaneus are transparent. The left foot is seen from the lateral side and slightly in front.", points: [
+        "Surgical fixation is for a large fragment with a joint step of 2 mm or more (type IIIB)",
+        "Undisplaced fractures and small fragments heal with reduced weight bearing for about 6 weeks",
+        "In a series of 14 type IIIB fractures, 11 were fixed with a plate and one did not unite. The screws shown here suit a large fragment that is not comminuted",
+        "A small fragment that stays painful can be removed",
+        "If a missed fracture leads to arthritis of the calcaneocuboid joint, fusion of the joint may be needed",
+      ], steps: ["Push the fragment back down and remove the step in the calcaneocuboid joint", "Fix it with two screws from the top of the process"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The diameter (2.7 mm), number and direction of the screws", "The skin incision and the tendons that are retracted are not drawn"] },
   },
   {
     id: "calcaneal-tuberosity-avulsion",
