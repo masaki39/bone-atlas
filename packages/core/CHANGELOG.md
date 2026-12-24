@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `cmc45-fracture-dislocation` and `cmc45-fixation`, with `cmc45FractureDislocation` and the implants `hamateScrews` and `metacarpalBaseWire`.
 - `acetabular-acpht-fracture` and `acetabular-acpht-fixation`, with `anteriorColumnHemitransverse`.
 - `pip-dorsal-dislocation-reduction`, with `pipDislocation`.
 - `anterior-hip-dislocation-reduction`.

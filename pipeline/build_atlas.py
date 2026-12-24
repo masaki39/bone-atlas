@@ -73,6 +73,7 @@ import labrum  # noqa: E402
 import acromioclavicular  # noqa: E402
 import elbow_osteoarthritis  # noqa: E402
 import metacarpal_shaft  # noqa: E402
+import cmc45  # noqa: E402
 import pilon  # noqa: E402
 import posterior_malleolus  # noqa: E402
 import popliteal  # noqa: E402
@@ -406,6 +407,7 @@ def main() -> None:
         arm.add_scaphoid(lm, meshes[f"scaphoid_{s}"], s)
         arm.add_metacarpal5(lm, meshes[f"metacarpal5_{s}"], meshes[f"metacarpal2_{s}"], s)
         metacarpal_shaft.add_metacarpal_shaft(lm, meshes[f"metacarpal4_{s}"], meshes[f"metacarpal2_{s}"], s)
+        cmc45.add_cmc45(lm, meshes, s)
         thumb.add_thumb(lm, meshes, s)
         thumb_cmc.add_thumb_cmc(lm, meshes, s)
         bennett.add_bennett(lm, meshes, s)

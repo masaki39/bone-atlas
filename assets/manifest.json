@@ -20291,6 +20291,78 @@
       "method": "auto"
     },
     {
+      "id": "cmc45_screw1_R",
+      "bone": "hamate_R",
+      "name_en": "Hamate body fracture, screw 1",
+      "name_ja": "有鈎骨体部骨折のスクリュー 1",
+      "position": [
+        -244.97,
+        -27.22,
+        35.15
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw1_tip_R",
+      "bone": "hamate_R",
+      "name_en": "Hamate body fracture, screw 1 tip",
+      "name_ja": "有鈎骨体部骨折のスクリュー 1 の先",
+      "position": [
+        -244.96,
+        -21.45,
+        42.06
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw2_R",
+      "bone": "hamate_R",
+      "name_en": "Hamate body fracture, screw 2",
+      "name_ja": "有鈎骨体部骨折のスクリュー 2",
+      "position": [
+        -250.51,
+        -26.52,
+        35.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw2_tip_R",
+      "bone": "hamate_R",
+      "name_en": "Hamate body fracture, screw 2 tip",
+      "name_ja": "有鈎骨体部骨折のスクリュー 2 の先",
+      "position": [
+        -250.49,
+        -20.75,
+        41.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_wire1_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Wire across the metacarpal bases, outer end",
+      "name_ja": "中手骨の底を貫く鋼線の外の端",
+      "position": [
+        -225.72,
+        -30.04,
+        49.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_wire1_tip_R",
+      "bone": "metacarpal5_R",
+      "name_en": "Wire across the metacarpal bases, tip",
+      "name_ja": "中手骨の底を貫く鋼線の先",
+      "position": [
+        -259.54,
+        -31.84,
+        43.19
+      ],
+      "method": "auto"
+    },
+    {
       "id": "thumb_mp_R",
       "bone": "metacarpal1_R",
       "name_en": "Metacarpophalangeal joint of the thumb",
@@ -49652,6 +49724,78 @@
         248.61,
         -41.5,
         47.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw1_L",
+      "bone": "hamate_L",
+      "name_en": "Hamate body fracture, screw 1",
+      "name_ja": "有鈎骨体部骨折のスクリュー 1",
+      "position": [
+        244.26,
+        -27.61,
+        35.41
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw1_tip_L",
+      "bone": "hamate_L",
+      "name_en": "Hamate body fracture, screw 1 tip",
+      "name_ja": "有鈎骨体部骨折のスクリュー 1 の先",
+      "position": [
+        244.33,
+        -21.85,
+        42.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw2_L",
+      "bone": "hamate_L",
+      "name_en": "Hamate body fracture, screw 2",
+      "name_ja": "有鈎骨体部骨折のスクリュー 2",
+      "position": [
+        249.78,
+        -27.04,
+        34.87
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_screw2_tip_L",
+      "bone": "hamate_L",
+      "name_en": "Hamate body fracture, screw 2 tip",
+      "name_ja": "有鈎骨体部骨折のスクリュー 2 の先",
+      "position": [
+        249.85,
+        -21.28,
+        41.78
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_wire1_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Wire across the metacarpal bases, outer end",
+      "name_ja": "中手骨の底を貫く鋼線の外の端",
+      "position": [
+        225.79,
+        -31.0,
+        49.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cmc45_wire1_tip_L",
+      "bone": "metacarpal5_L",
+      "name_en": "Wire across the metacarpal bases, tip",
+      "name_ja": "中手骨の底を貫く鋼線の先",
+      "position": [
+        259.1,
+        -32.21,
+        42.8
       ],
       "method": "auto"
     },
