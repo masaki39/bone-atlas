@@ -438,6 +438,9 @@ export type ImplantSpec =
   | { kind: "trapeziumScrew"; side: Side; index: 1 | 2 } // 大菱形骨の割れ目をまたぐヘッドレススクリュー
   | { kind: "weilScrew"; side: Side } // ワイル骨切りを留めるスクリュー
   | { kind: "plantarPlateSutures"; side: Side } // 足底板を基節骨へ縫い付ける糸
+  | { kind: "sttSpurs"; side: Side } // STT 関節の縁の骨棘
+  | { kind: "sttStaple"; side: Side; at: "trapezium" | "trapezoid" } // STT 関節の固定に使うステープル
+  | { kind: "sttFiller"; side: Side; graft?: boolean } // 舟状骨の遠位を切り取ったすき間に詰めた腱 (graft は固定に使う移植骨)
   | { kind: "ischialScrew"; side: Side; index: 1 | 2 } // はがれた坐骨結節の骨端を留めるスクリュー
   | { kind: "hamstringAnchors"; side: Side } // ハムストリングの腱を坐骨結節に縫い付けるアンカーと糸
   | { kind: "femoralAugmentationPlate"; side: Side } // 髄内釘を残して外側に足すプレートと、釘をよけるスクリュー
@@ -458,7 +461,7 @@ export type ImplantSpec =
   | { kind: "drujScrew"; side: Side; index: 1 | 2 } // 尺骨頭を橈骨に留めるスクリュー (ソーヴェ・カパンジー法)
   | { kind: "tripleScrew"; side: Side; at: "talonavicular1" | "talonavicular2" | "calcaneocuboid" } // 三関節固定術で、距骨下関節のほかの 2 つの関節を留める
   | { kind: "subtalarFusionScrew"; side: Side; index: 1 | 2 } // 距骨下関節固定術。踵の後ろから距骨の頸部 (1) と体部 (2) へ
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "drujRadius" | "drujUlna" | "impactionLunate" | "radiolunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "drujRadius" | "drujUlna" | "impactionLunate" | "radiolunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "wristFusionPlate"; side: Side } // 手関節の全固定術で、橈骨の背側から第3中手骨まで渡るプレート
   | { kind: "wristFusionGraft"; side: Side } // 手関節の全固定術で、骨のすき間に詰める移植骨

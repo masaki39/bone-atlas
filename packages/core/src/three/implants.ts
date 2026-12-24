@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -715,6 +715,9 @@ export class Implants {
       case "anterolateral":
       case "hoffaScrew":
       case "ischialScrew":
+      case "sttSpurs":
+      case "sttStaple":
+      case "sttFiller":
       case "weilScrew":
       case "plantarPlateSutures":
       case "trapeziumScrew":
@@ -1228,6 +1231,12 @@ export class Implants {
       case "wornJoint":
         if (spec.at === "impactionLunate" || spec.at === "impactionUlna") return this.addWornJoint(ctx, spec.side, `${spec.at === "impactionUlna" ? "ulnar_head" : "lunate_axis_prox"}_${spec.side}`, 5);
         if (spec.at === "drujUlna" || spec.at === "drujRadius") return this.addWornJoint(ctx, spec.side, `${spec.at === "drujUlna" ? "ulnar_head" : "radial_ulnar_corner"}_${spec.side}`, 6.5, [(spec.side === "L" ? 0.88 : -0.88) * (spec.at === "drujUlna" ? 1 : -1), 0, -0.47]);
+        if (spec.at === "sttScaphoid" || spec.at === "sttTrapezium" || spec.at === "sttTrapezoid") {
+          const at = spec.at.slice(3) as keyof typeof STT_WEAR;
+          const bone = `${at.toLowerCase()}_${spec.side}`;
+          const f = limbAxes(ctx.atlas, bone);
+          return f ? this.addWornSpot(ctx, bone, fromLocal(f, STT_WEAR[at].p), `stt-${at.toLowerCase()}-${spec.side}`, STT_WEAR[at].r) : undefined;
+        }
         if (spec.at === "radiolunate") return this.addWornJoint(ctx, spec.side, `radial_ulnar_corner_${spec.side}`, 8);
         if (spec.at === "acClavicle") return this.addWornJoint(ctx, spec.side, `ac_joint_${spec.side}`, 9, [spec.side === "L" ? 1.1 : -1.1, -0.75, 0]);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);
@@ -1448,6 +1457,12 @@ export class Implants {
       }
       case "plantarPlateSutures":
         return this.addPlantarPlateSutures(ctx, spec.side);
+      case "sttSpurs":
+        return this.addSttSpurs(ctx, spec.side);
+      case "sttStaple":
+        return this.addSttStaple(ctx, spec.side, spec.at);
+      case "sttFiller":
+        return this.addSttFiller(ctx, spec.side, !!spec.graft);
       case "ischialScrew": {
         const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
         const [entry, tip] = ISCHIAL_SCREWS[spec.index];
@@ -3318,11 +3333,13 @@ export class Implants {
 
   /** 傷んだ関節面。目印の点のまわりの骨の面を細かく割り、すこし浮かせて赤く塗る (範囲は推定) */
   private addWornJoint(ctx: SceneContext, side: Side, id: string, radius = 4.5, facing?: [number, number, number]): void {
-    if (!ctx.atlas.landmarks.has(id)) return;
-    const { bone } = ctx.atlas.landmark(id);
+    if (ctx.atlas.landmarks.has(id)) this.addWornSpot(ctx, ctx.atlas.landmark(id).bone, ctx.local(id), id, radius, facing);
+  }
+
+  private addWornSpot(ctx: SceneContext, bone: string, at: Vec3, id: string, radius: number, facing?: [number, number, number]): void {
     const g = ctx.geometry?.(bone);
     if (!g) return;
-    const c = v3(ctx.local(id));
+    const c = v3(at);
     const p = new THREE.Vector3();
     const near = (x: ArrayLike<number>, r: number) => p.set(x[0], x[1], x[2]).distanceTo(c) < r;
     const fine = refineMesh(g, (x) => near(x, radius + (facing ? 14 : 4)), 0.3);
@@ -3339,7 +3356,58 @@ export class Implants {
     const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Array.from(P, (x, i) => x + N[i] * (facing ? 0.6 : 0.3)), 3)).setAttribute("normal", src.getAttribute("normal")).setIndex(keep);
     const mesh = new THREE.Mesh(geom, this.materials.inflamed);
     mesh.name = `worn-${id}`;
-    this.attach(ctx, bone, ctx.local(id), mesh);
+    this.attach(ctx, bone, at, mesh);
+  }
+
+  /** STT 関節の縁の骨棘 */
+  private addSttSpurs(ctx: SceneContext, side: Side): void {
+    STT_SPURS.forEach(([name, p, size], i) => {
+      const bone = `${name}_${side}`;
+      const f = limbAxes(ctx.atlas, bone);
+      if (!f) return;
+      const m = this.spurLump(1, i + 2);
+      m.scale.set(...size);
+      m.position.set(...fromLocal(f, p));
+      m.name = `stt-spur${i + 1}-${side}`;
+      this.attach(ctx, bone, fromLocal(f, p), m);
+    });
+  }
+
+  /** STT 関節の固定に使うステープル。背側の橋と、骨に入る 2 本の足 */
+  private addSttStaple(ctx: SceneContext, side: Side, at: keyof typeof STT_STAPLES): void {
+    const f = limbAxes(ctx.atlas, `scaphoid_${side}`);
+    if (!f) return;
+    const [a, b, tipA, tipB] = STT_STAPLES[at].map((p) => v3(fromLocal(f, p)));
+    const g = new THREE.Group();
+    g.name = `stt-staple-${at}-${side}`;
+    for (const [p, q] of [[a, b], [a, tipA], [b, tipB]]) g.add(cylinderBetween(p, q, 0.75, this.materials.ti));
+    for (const p of [a, b]) {
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 12), this.materials.ti);
+      ball.position.copy(p);
+      g.add(ball);
+    }
+    this.attach(ctx, `scaphoid_${side}`, tipA.toArray(), g);
+  }
+
+  /** 舟状骨と、大菱形骨・小菱形骨のすき間に詰めた腱か移植骨の粒 */
+  private addSttFiller(ctx: SceneContext, side: Side, graft: boolean): void {
+    const f = limbAxes(ctx.atlas, `scaphoid_${side}`);
+    if (!f) return;
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [l, u, a]));
+    const g = new THREE.Group();
+    g.name = `stt-filler-${side}`;
+    if (graft) {
+      const spots = [[2.6, -58.6, 9.4], [4.2, -57.6, 11.4], [1, -60, 11.4], [2.6, -58.4, 13.6], [0.6, -61.4, 9], [-1.4, -63.4, 7.6], [-1.6, -63.4, 9.8], [0, -62, 7], [-0.4, -61.8, 12], [4.6, -57, 14]];
+      spots.forEach(([l, u, a], i) => {
+        const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25 + (i % 3) * 0.15, 1), this.materials.graft);
+        m.position.copy(at(l, u, a));
+        g.add(m);
+      });
+    } else {
+      const roll = [[4.6, -56, 13.6], [1.6, -58.8, 11.6], [-1.6, -62, 8.6]].map(([l, u, a], i) => ({ p: at(l, u, a), w: i === 1 ? 5 : 4, h: 1.7 }));
+      g.add(new THREE.Mesh(bellyTube(roll, v3(fromLocal(f, [0.1, -0.48, -0.88])).sub(v3(f.origin)).normalize(), [2, 2]), this.materials.paleTendon));
+    }
+    this.attach(ctx, `scaphoid_${side}`, fromLocal(f, [0, -54, 9]), g);
   }
 
   /** 角の取れた、でこぼこの骨の塊 (骨棘と遊離体) */

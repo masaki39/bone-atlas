@@ -964,6 +964,12 @@
 | 足底板の修復の成績と荷重の時期 | 引き出しテスト陽性 96% → 2 年後 2% (53 関節)。普段の靴 10〜12 週、全荷重の運動 12〜16 週 | 一致 (全文) | [PMC13688609](https://pmc.ncbi.nlm.nih.gov/articles/PMC13688609) |
 | ワイル骨切りの浮き趾 | 平均 36% | 一致 (全文) | [PMC4653840](https://pmc.ncbi.nlm.nih.gov/articles/PMC4653840) |
 | 重い足底板の断裂での長趾屈筋腱移行 | III・IV 度の慢性例で選ばれる | 一致 (全文) | [PMC12199964](https://pmc.ncbi.nlm.nih.gov/articles/PMC12199964) |
+| STT 関節症の頻度と診断 | 16〜84%。X 線の変化は実際の傷みと一致しないことがある | 一致 (全文) | [PMC12537139](https://pmc.ncbi.nlm.nih.gov/articles/PMC12537139) |
+| STT 関節固定術の骨癒合不全 | 平均 6.3%、幅は 4〜31% | 一致 (全文) | [PMC12537139](https://pmc.ncbi.nlm.nih.gov/articles/PMC12537139)、[PMC13461946](https://pmc.ncbi.nlm.nih.gov/articles/PMC13461946) |
+| STT 関節固定術の動きと後療法 | 反対側の 75%。2 週で装具、6 週から可動域、8 週から筋力 (ステープル) | 一致 (全文) | [PMC12537139](https://pmc.ncbi.nlm.nih.gov/articles/PMC12537139) |
+| 舟状骨遠位の切除量と DISI | 3 mm を超えると手根骨の並びがくずれやすい | 検索の要約で確認 (全文は読めていない) | [PMC9465796](https://pmc.ncbi.nlm.nih.gov/articles/PMC9465796) |
+| 手根骨の並びがくずれているときは固定術が向く | 安定した構造になるため | 検索の要約で確認 (全文は読めていない) | [PMC7112996](https://pmc.ncbi.nlm.nih.gov/articles/PMC7112996) |
+| 舟状骨遠位の切除のあとの腱の挿入と早期の運動 | 腱を詰めて掌側の関節包を補強。骨癒合を待たない | 一致 (全文) | [PMC13461946](https://pmc.ncbi.nlm.nih.gov/articles/PMC13461946) |
 
 ## 作者が確認した推定値
 
