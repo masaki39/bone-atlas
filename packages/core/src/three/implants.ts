@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
@@ -1387,6 +1388,8 @@ export class Implants {
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
       case "tibialPhysisPin":
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
+      case "centralizationWire":
+        return this.addCentralizationWire(ctx, spec.side);
       case "epiphysiodesisScrews":
         return this.addEpiphysiodesisScrews(ctx, spec.side);
       case "guidedGrowthPlate":
@@ -4232,6 +4235,16 @@ export class Implants {
   }
 
   /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */
+  private addCentralizationWire(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `centralization-wire-${side}`;
+    const path = new THREE.CatmullRomCurve3(centralizationWire().map((p) => v3(fromLocal(f, p))), false, "centripetal").getSpacedPoints(60);
+    g.add(new THREE.Mesh(buildTube(path, path.map(() => 1)), this.materials.ti));
+    this.attach(ctx, `humerus_${side}`, fromLocal(f, [0, 40, 0]), g);
+  }
+
   /** 成長を止めるスクリュー: 頭は骨幹端の皮質に、ねじ山は成長軟骨の両側に効かせる (太さ 7.3 mm、先の 32 mm にねじ山) */
   private addEpiphysiodesisScrews(ctx: SceneContext, side: Side): void {
     const f = limbAxes(ctx.atlas, `tibia_${side}`);

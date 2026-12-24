@@ -2563,7 +2563,7 @@ function composeTurns(turns: Turn[]): Required<Turn> {
   return { pivot: [0, 0, 0], rotate: eulerOf(x, y, z), shift: move([0, 0, 0], true) };
 }
 /** 回したあとの 3 つの軸 (l・u・a) から、FragmentSpec の rotate の角度 (度) を求める */
-const eulerOf = (x: Vec3, y: Vec3, z: Vec3): Local => [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((r) => (r * 180) / Math.PI) as Local;
+export const eulerOf = (x: Vec3, y: Vec3, z: Vec3): Local => [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((r) => (r * 180) / Math.PI) as Local;
 
 /**
  * 先天性内反足。それぞれ角度 (度。推定) で、0 なら正常。
