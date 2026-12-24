@@ -865,6 +865,9 @@
 | 中足骨骨折の頻度 | 足の骨折の 35%、中央の中足骨の骨折の 60% に隣の骨折 | 一致 (全文) | [PMC10408340](https://pmc.ncbi.nlm.nih.gov/articles/PMC10408340) |
 | 中央の中足骨骨折の手術の目安 | 骨頭の底側へのずれ 4 mm 以上、背側へのずれ、開放骨折、複数の骨折 | 一致 (全文) | [PMC10408340](https://pmc.ncbi.nlm.nih.gov/articles/PMC10408340) |
 | 中足骨の髄内鋼線の順行性と逆行性 | 順行性で中足骨痛が少ない | 一致 (全文) (総説が引用した研究) | [PMC11137647](https://pmc.ncbi.nlm.nih.gov/articles/PMC11137647) |
+| PIP 関節のシリコン人工関節の可動域 | 40–60° | 一致 (全文) | [PMC6598614](https://pmc.ncbi.nlm.nih.gov/articles/PMC6598614) |
+| PIP 関節のシリコン人工関節の破損と再置換 | 長期で 10–30% が破損、再置換 2–13% | 一致 (全文) | [PMC6598614](https://pmc.ncbi.nlm.nih.gov/articles/PMC6598614) |
+| PIP 関節の固定を考える目安 | 横への傾きが 30° を超える、強い不安定 | 一致 (全文) | [PMC6598614](https://pmc.ncbi.nlm.nih.gov/articles/PMC6598614) |
 
 ## 作者が確認した推定値
 
