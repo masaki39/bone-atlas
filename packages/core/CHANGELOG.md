@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `garden-classification`, the first of the classifications (`Scenario.classification`: the stages are types). `gardenFracture(side, type)`, `TRABECULAE` and the implant `trabeculae`.
 - `groupByRegion()`, `searchScenarios(query)` (abbreviations and lay terms in English and Japanese; matches in the name first) and `relatedScenarios(id)` (disease ↔ operation).
 - `lunotriquetral-dissociation`, `lunotriquetral-arthrodesis`. `lunotriquetralDissociation(side, {flexion, step})`, joint ligament `lunotriquetral`, implants `lunotriquetralScrew` and `lunotriquetralGraft`; landmarks `lt_ligament_*`, `lt_fusion*`, `lt_joint_*`.
 - `thumb-mcp-dislocation`, `thumb-mcp-closed-reduction`. `thumbMpDislocation(side, {extension, proximal, dorsal})`, joint ligament `thumbVolarPlate`.

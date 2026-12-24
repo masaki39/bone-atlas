@@ -323,7 +323,7 @@ export function Cases() {
 
   const steps = moves > 1 ? tx.steps : undefined;
   const phaseText =
-    mode === "before" ? tx.beforeLabel : mode === "after" ? tx.afterLabel : steps ? `${step + 1}/${moves} ${steps[step]}` : `${tx.beforeLabel} → ${tx.afterLabel}`;
+    mode === "before" ? tx.beforeLabel : mode === "after" ? tx.afterLabel : steps ? (s.classification ? steps[step] : `${step + 1}/${moves} ${steps[step]}`) : `${tx.beforeLabel} → ${tx.afterLabel}`;
 
   const openHelp = useCallback(() => {
     const d = help.current;
@@ -490,13 +490,13 @@ export function Cases() {
             <output ref={percent} aria-live="off">0%</output>
           </div>
           {steps && (
-            <ol className="steps" aria-label={t("Steps of the operation", "手術の手順")}>
+            <ol className="steps" aria-label={s.classification ? t("Types", "型") : t("Steps of the operation", "手術の手順")}>
               {steps.map((label, i) => {
                 const current = mode !== "before" && step === i;
                 return (
                   <li key={label}>
                     <button className={current ? "active" : undefined} disabled={!viewer} aria-current={current ? "step" : undefined} title={label} onClick={() => show((i + 1) / moves)}>
-                      <span>{i + 1}</span> {label}
+                      {!s.classification && <span>{i + 1}</span>} {label}
                     </button>
                   </li>
                 );
@@ -544,6 +544,7 @@ export function Cases() {
         <div className="muted">
           {CATEGORY_NAME[locale][s.category]}
           {s.topic && <> · {TOPIC_NAME[locale][s.topic]}</>} · {REGION_NAME[locale][s.region]}
+          {s.classification && <b className="mark">{t("Types", "分類")}</b>}
         </div>
         <h1>{tx.name}</h1>
         <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>

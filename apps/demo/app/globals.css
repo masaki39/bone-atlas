@@ -158,6 +158,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .topbar .lang { display: flex; gap: 4px; }
 .topbar .lang button { padding: 2px 8px; font-size: 12px; }
 
+.mark { margin-left: 6px; padding: 0 6px; border: 1px solid currentColor; border-radius: 9px; font-size: 11px; font-weight: 400; white-space: nowrap; opacity: .8; }
 .badge { margin-left: 6px; padding: 0 6px; border-radius: 9px; background: #ffa940; color: #111; font-size: 11px; }
 .primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
 

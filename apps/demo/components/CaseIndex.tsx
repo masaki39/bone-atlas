@@ -22,6 +22,7 @@ export function CaseIndex() {
                   {scenarios.map((s) => (
                     <li key={s.id}>
                       <a href={casePath(s.id)}><T en={s.text.en.name} ja={s.text.ja.name} /></a>
+                      {s.classification && <b className="mark"><T en="Types" ja="分類" /></b>}
                     </li>
                   ))}
                 </ul>

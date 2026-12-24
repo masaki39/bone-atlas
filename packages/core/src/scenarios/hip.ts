@@ -1,7 +1,7 @@
 import { PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
-import { neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -26,6 +26,9 @@ const nailed: SceneSpec = {
   implants: [{ kind: "femoralNail", side: "L" }, { kind: "femoralLag", side: "L" }, { kind: "femoralLock", side: "L" }],
   overlays: ["neckShaftL", "tipApexL"],
 };
+
+/** Garden 分類: 骨を透かし、骨梁の線を重ねる */
+const GARDEN: SceneSpec = { soft: none, ghost: ["hip_L", "femur_L"], implants: (["pelvis", "head", "neck"] as const).map((part) => ({ kind: "trabeculae", side: "L", part })) };
 
 const NECK_DISPLACED = { tilt: 12, external: 40, shortening: 18, lateral: 4 };
 const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DISPLACED)], soft: none, ghost: ["hip_L"] };
@@ -253,6 +256,59 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture and the displacement (12° varus of the head, 40° external rotation of the shaft, 18 mm shortening) are chosen for illustration"],
+    },
+  },
+  {
+    id: "garden-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Garden 分類 (大腿骨頸部骨折、左)",
+    name_en: "Garden classification of femoral neck fractures (left)",
+    summary: "正面の X 線で、折れ方が完全か、どれだけずれたかを見て 4 つに分ける。橙の線は体重を支える骨梁の向きで、骨盤・骨頭・頸部の線が一直線かどうかが手がかりになる。",
+    points: [
+      "I 型: 不完全な骨折か、骨頭が外反してはまり込んだ骨折。骨頭の線が外側へ傾く",
+      "II 型: 完全に折れているが、ずれはない。3 つの線は一直線のまま",
+      "III 型: 完全に折れて、一部がずれる。骨頭が内反し、骨頭の線が骨盤の線と合わなくなる",
+      "IV 型: 完全に折れて、完全にずれる。骨頭は寛骨臼の中で元の向きに戻るので、骨頭と骨盤の線は再びそろい、頸部の線だけが離れる",
+      "4 つの型を見分けるのは、見る人によって一致しにくい。転位なし (I・II) と転位あり (III・IV) の 2 つに分けると一致しやすく、治療もおもにこの 2 つで考える",
+      "正面像だけの分類なので、骨頭の後ろへの傾きは入っていない。転位なしでも、後ろへの傾きが 20° 以上あると固定がうまくいきにくいとされる",
+    ],
+    groups: GROUPS,
+    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_center_L"],
+    view: "anterior",
+    measures: m("LLD"),
+    before: { ...GARDEN },
+    steps: () => ([1, 2, 3] as const).map((type) => ({ ...GARDEN, fractures: [gardenFracture("L", type)] })),
+    after: { ...GARDEN, fractures: [gardenFracture("L", 4)] },
+    stepLabels: ["I 型: 不完全、外反してはまり込む", "II 型: 完全、ずれなし", "III 型: 完全、一部がずれる", "IV 型: 完全、完全にずれる"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から IV 型へ順に進むという意味ではない",
+      "骨頭の傾き (I 型は外反 12°、III 型は内反 25°) と骨幹のずれ (III 型は上へ 10 mm・外旋 15°、IV 型は上へ 24 mm・外旋 45°) は図示のために決めた値。III 型の内反は、報告された Garden index の平均 135° (正常 160°) に合わせた",
+      "骨梁の線は向きを示す模式で、本数と位置は実際の骨梁と異なる。赤は骨折線",
+    ],
+    en: {
+      name: "Garden classification of femoral neck fractures (left)",
+      summary: "Four types on the frontal radiograph, by whether the break is complete and how far it has shifted. The orange lines show the direction of the weight-bearing trabeculae: whether those of the pelvis, head and neck line up is the clue.",
+      points: [
+        "Type I: incomplete, or impacted with the head in valgus. The lines of the head lean outwards",
+        "Type II: complete but not displaced. The three sets of lines stay in one row",
+        "Type III: complete and partly displaced. The head tilts into varus, so its lines no longer match those of the pelvis",
+        "Type IV: complete and fully displaced. The head returns to its normal position in the socket, so its lines match the pelvis again and only the neck lies apart",
+        "Observers often disagree on the four types. They agree better on two groups, undisplaced (I and II) and displaced (III and IV), and treatment mostly follows these two",
+        "Only the frontal view is used, so backward tilt of the head is not included. Even in undisplaced fractures, a posterior tilt of 20° or more is linked to failure of fixation",
+      ],
+      steps: ["Type I: incomplete, impacted in valgus", "Type II: complete, undisplaced", "Type III: complete, partly displaced", "Type IV: complete, fully displaced"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type IV in order",
+        "The tilt of the head (12° valgus in type I, 25° varus in type III) and the shift of the shaft (10 mm up and 15° external rotation in type III, 24 mm and 45° in type IV) are chosen for illustration. The varus in type III follows the reported mean Garden index of 135° (normal 160°)",
+        "The trabecular lines only show direction; their number and position are schematic. Red marks the fracture line",
+      ],
     },
   },
   {
