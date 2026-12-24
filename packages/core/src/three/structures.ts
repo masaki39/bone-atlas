@@ -5,6 +5,7 @@ import type { CutTree } from "../deform";
 import { VERTEBRAE } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { StructureId } from "../scene";
+import { firstRibCut } from "../thoracicOutlet";
 import type { Side, Vec3 } from "../types";
 import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
@@ -25,7 +26,7 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: V
   vertebral_artery_R: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
   occiput: { at: "C1", en: "Occipital bone", ja: "後頭骨", point: OCCIPUT_LABEL },
   sternum: { at: "T3", en: "Sternum", ja: "胸骨", point: [-8, 480, 97] },
-  first_ribs: { at: "T1", en: "First rib", ja: "第1肋骨", point: [62, 512, 36] },
+  first_ribs: { at: "T1", en: "First rib", ja: "第1肋骨", point: [46, 500, 57] },
   trachea: { at: "T1", en: "Trachea", ja: "気管", point: [0, 584, 12] },
   chest_arteries: { at: "T2", en: "Common carotid", ja: "総頸動脈", point: [18, 562, 14] },
   chest_veins: { at: "T2", en: "Brachiocephalic vein", ja: "腕頭静脈", point: [-24, 538, 34] },
@@ -82,7 +83,12 @@ export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<str
 /** 後ろへ外れた鎖骨の内側端に押される血管 */
 const PRESSED: StructureId[] = ["chest_arteries", "chest_veins"];
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; showResected?: boolean };
+/** 第1肋骨を、残る部分と切り取る部分に分ける */
+export function ribResection(geom: THREE.BufferGeometry, side: Side): Map<string, THREE.BufferGeometry> {
+  return cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, firstRibCut(side), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
+}
+
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -152,7 +158,7 @@ export class Structures {
         this.key = "";
       }
     }
-    this.openOcciput();
+    this.open();
     this.showAlar();
     for (const id of ids) {
       if (this.items.has(id) || this.loading.has(id) || !this.atlas.structure(id)) continue;
@@ -169,27 +175,32 @@ export class Structures {
     }
   }
 
-  /** 大後頭孔の減圧や後頭顆の骨折があれば、後頭骨を切り分けた形に替える */
-  private openOcciput(): void {
-    const it = this.items.get("occiput");
+  /** 切除や骨折のある構造を、切り分けた形に替える */
+  private open(): void {
+    const { craniectomy: open, condyles, ribResection: rib } = this.opened;
+    this.openItem("occiput", open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}` : "", !!open, (g) => (open ? craniectomy(this.atlas, g) : condyleAvulsion(g, condyles!.fractured!)));
+    this.openItem("first_ribs", rib ? `resection_${rib}` : "", true, (g) => ribResection(g, rib!));
+  }
+
+  /** key: 切り方の名前 (空なら切らない)。resected: 分けた部分が切除されるか (骨片として残るか) */
+  private openItem(id: StructureId, key: string, resected: boolean, cut: (g: THREE.BufferGeometry) => Map<string, THREE.BufferGeometry>): void {
+    const it = this.items.get(id);
     if (!it) return;
-    const { craniectomy: open, condyles } = this.opened;
-    const key = open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}` : "";
     if (key && !it.cuts?.has(key)) {
       const whole = (it.whole ??= it.mesh.geometry);
       // 姿勢で動かす前の位置で切る
       const src = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(restOf(whole), 3)).setIndex(whole.index);
       src.computeVertexNormals();
-      const parts = open ? craniectomy(this.atlas, src) : condyleAvulsion(src, condyles!.fractured!);
+      const parts = cut(src);
       const [keep, part] = [parts.get("keep"), parts.get("removed")];
       if (!keep || !part) return;
       for (const g of [keep, part]) {
         restOf(g);
         g.userData.normal = new Float32Array(g.getAttribute("normal").array);
       }
-      const mesh = new THREE.Mesh(part, open ? MATERIALS.resected() : it.mesh.material);
-      mesh.name = open ? "occiput-removed" : "occiput-fragment";
-      if (!open) mesh.userData.bony = true;
+      const mesh = new THREE.Mesh(part, resected ? MATERIALS.resected() : it.mesh.material);
+      mesh.name = resected ? `${id}-removed` : `${id}-fragment`;
+      if (!resected) mesh.userData.bony = true;
       mesh.frustumCulled = false;
       this.group.add(mesh);
       (it.cuts ??= new Map()).set(key, { keep, part: mesh });
@@ -201,7 +212,7 @@ export class Structures {
       it.rest = restOf(geom);
       this.key = "";
     }
-    for (const [k, c] of it.cuts) c.part.visible = k === key && it.mesh.visible && (k !== "craniectomy" || this.opened.showResected !== false);
+    for (const [k, c] of it.cuts) c.part.visible = k === key && it.mesh.visible && (!resected || this.opened.showResected !== false);
   }
 
   /** 翼状靱帯。骨折した側は、骨片に付いたまま一緒にずれる */

@@ -12,6 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
+import { brachialPlexus, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
@@ -514,6 +515,8 @@ export class Implants {
     veiledBand: new THREE.MeshStandardMaterial({ color: 0x5fa3d0, roughness: 0.55, transparent: true, opacity: 0.55, depthWrite: false }),
     sclerosis: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), // 病巣のまわりで硬くなった骨
     heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
+    // うしろの神経と動脈を見せながら、筋そのものも分かる濃さ
+    sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
     // 下腿の区画の塗り分け
     muscleA: legMaterial(0xc8453f),
@@ -764,6 +767,7 @@ export class Implants {
       case "acLigament":
       case "ccLigaments":
       case "sternoclavicular":
+      case "thoracicOutlet":
       case "aitfl":
       case "wristExtensors":
       case "elbowFlexors":
@@ -1618,6 +1622,8 @@ export class Implants {
         for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
         return;
       }
+      case "thoracicOutlet":
+        return this.addThoracicOutlet(ctx, spec.side, spec.released ? "released" : spec.moved ? "girdle" : spec.swollen ? "tight" : "normal");
       case "sternoclavicular":
         // 胸骨と第1肋骨は骨の一覧にない構造物なので、同じ高さの椎骨に付けて一緒に動かす
         for (const b of STERNOCLAVICULAR_BANDS) this.addBand(ctx, `sternoclavicular-${b.name}`, ["clavicle", "T2"], spec.side, spec.torn ? [0.3, 0.72] : null, [b.front, b.back].map((l) => l.map((p) => v3(sideOf(spec.side, p)))) as [THREE.Vector3[], THREE.Vector3[]], [0.7, 0.7]);
@@ -3393,6 +3399,20 @@ export class Implants {
     const cut: [number, number] = keep ? halves[keep === "front" ? 1 : 0] : [0, last];
     band(id(from), 0, torn[0], [0, 0.06], cut);
     band(id(to), torn[1], 1, [0.06, 0], cut);
+  }
+
+  /** 斜角筋と腕神経叢。頸椎と第1肋骨は動かさない場面でだけ使うので、T1 にまとめて付ける */
+  private addThoracicOutlet(ctx: SceneContext, side: Side, state: OutletState): void {
+    const g = new THREE.Group();
+    g.name = `thoracic-outlet-${side}`;
+    const add = (name: string, points: OutletPoint[], material: THREE.Material, end: [number, number]) => {
+      const mesh = new THREE.Mesh(bellyTube(points.map((x): BellyPoint => ({ p: v3(sideOf(side, x.p)), w: x.w, h: x.h })), new THREE.Vector3(side === "L" ? 1 : -1, 0, 0), end), material);
+      mesh.name = `${name}-${side}`;
+      g.add(mesh);
+    };
+    for (const n of brachialPlexus(state)) add(`plexus-${n.name}`, n.points, n.pressed ? this.materials.pressedNerve : this.materials.nerve, [1, 1]);
+    for (const m of ["anterior", "middle"] as const) add(`scalenus-${m}`, scalene(m, state), m === "anterior" ? this.materials.sheerMuscle : this.materials.muscle, [3, 3]);
+    this.attach(ctx, "T1", sideOf(side, [20, 543, -15]), g);
   }
 
   /** 腓骨の前下の縁の、2 つの靱帯の付着部に打つアンカー */
