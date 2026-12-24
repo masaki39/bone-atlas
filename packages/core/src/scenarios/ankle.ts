@@ -1,4 +1,4 @@
-import { malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -212,6 +212,8 @@ const anteriorProcessBroken: SceneSpec = { ...ANTERIOR_PROCESS, fractures: [calc
 const SHAFTS: SceneSpec = { soft: none, heading: 0 };
 const SHAFTS_FOCUS = ["metatarsal1_base_L", "metatarsal5_base_L", "toe2_axis_L", "metatarsal5_head_L"];
 const shaftsBroken: SceneSpec = { ...SHAFTS, fractures: metatarsalShaftFractures("L") };
+/** 踵骨の骨端症 (左)。アキレス腱と足底腱膜が、骨端を上と前へ引く */
+const sever = (inflamed: boolean): SceneSpec => ({ soft: none, heading: 12, fractures: [calcanealApophysis("L", inflamed)], jointLigaments: [{ kind: "achilles", side: "L" }, { kind: "plantarFascia", side: "L" }] });
 const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
@@ -2884,6 +2886,74 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The angle of fusion (6° up and 5° inwards from the original direction) and how far the bones close after the cartilage is removed (2.5 mm)", "The shape and length of the plate and the number, diameter and direction of the screws. No specific product is shown", "Shaping of the bones into a ball and cup is not drawn"],
     },
+  },
+  {
+    id: "kohler-disease",
+    category: "disease",
+    topic: "lesion",
+    region: "ankle",
+    name_ja: "ケーラー病 (左の舟状骨、子ども)",
+    name_en: "Köhler disease (left navicular, child)",
+    summary: "子どもの足の舟状骨 (色の違う部分) の血流が一時的に悪くなり、骨が前後に薄くつぶれる。自然に治り、骨の形も戻る。左足を上から見た図。",
+    points: [
+      "幼児から小学生の低学年の年ごろに多い。男の子に 3〜5 倍多い",
+      "舟状骨は足の骨のうち最後に骨になる。やわらかいうちに、先に硬くなったまわりの骨に挟まれて押されるためと考えられている",
+      "足の内側のアーチの頂点が痛み、足の外側をついて歩く",
+      "X 線では、舟状骨が薄く、白く濃く見え、かけらに分かれることもある",
+      "痛みに合わせて休ませる。短いギプスを約 6 週巻くと、痛みは約 3 か月で消えた (巻かないと約 10 か月)",
+      "ふつう手術はしない。大人になってから舟状骨がつぶれるミュラー・ワイス病とは別の病気",
+    ],
+    groups: GROUPS,
+    focus: NAVICULAR_FOCUS,
+    view: "superior",
+    before: { soft: none },
+    after: { soft: none, fractures: [kohlerDisease("L")] },
+    measures: [],
+    beforeLabel: "正常",
+    afterLabel: "ケーラー病",
+    assumptions: ["骨が薄くなる量 (5 mm) と、つぶれ方が前後に均等なこと", "骨は大人のモデル。子どもの舟状骨はもっと小さく丸く、まわりの軟骨が厚い"],
+    en: { name: "Köhler disease (left navicular, child)", summary: "The blood supply to a child's navicular (the area in a different colour) is temporarily disturbed, and the bone collapses into a thin plate. It heals by itself and regains its shape. The left foot seen from above.", points: [
+        "Common in preschool and early primary-school children, and 3–5 times more frequent in boys",
+        "The navicular is the last bone of the foot to ossify. It is thought to be squeezed, while still soft, between neighbours that have already hardened",
+        "The top of the inner arch hurts, and the child walks on the outer side of the foot",
+        "On X-ray the navicular looks thin and dense, sometimes broken into pieces",
+        "Rest according to pain. With a short leg cast for about 6 weeks the pain went away in about 3 months, compared with about 10 months without a cast",
+        "Surgery is not normally needed. It is a different condition from Müller-Weiss disease, in which the navicular collapses in adults",
+      ], beforeLabel: "Normal", afterLabel: "Köhler disease", assumptions: ["The amount of thinning (5 mm), and its being even from front to back", "The bones are an adult's. A child's navicular is smaller and rounder, with thicker cartilage around it"] },
+  },
+  {
+    id: "sever-disease",
+    category: "disease",
+    topic: "lesion",
+    region: "ankle",
+    name_ja: "セーバー病 (左の踵骨の骨端症、子ども)",
+    name_en: "Sever disease (left calcaneal apophysitis, child)",
+    summary: "成長期の踵骨のうしろには、まだ踵骨とついていない骨 (骨端) がある。上へ引くアキレス腱と前へ引く足底腱膜、着地の衝撃がくり返しかかり、間の成長軟骨 (青) が痛む (赤)。左足を外側から見た図。",
+    points: [
+      "子どものかかとの痛みの原因で最も多い。8〜15 歳、とくに 10〜12 歳に多い",
+      "走る・跳ぶスポーツで痛み、休むと楽になる。かかとを内外から挟んで押すと痛い (スクイーズテスト)",
+      "診断は診察でつける。X 線で骨端が白く濃かったり分かれていたりするのは、正常な子どもにも見られる",
+      "運動を減らし、かかとを高くする中敷きや、ふくらはぎのストレッチを行う",
+      "様子を見る・中敷き・理学療法を比べた試験では、3 か月後の痛みはどれも同じように減った",
+      "骨端が踵骨とつけば、痛みは出なくなる",
+    ],
+    groups: GROUPS,
+    focus: BEAK_FOCUS,
+    view: "left",
+    before: sever(false),
+    after: sever(true),
+    measures: [],
+    beforeLabel: "成長期の踵骨",
+    afterLabel: "セーバー病",
+    assumptions: ["成長軟骨の位置・傾き・厚さ (1.8 mm)", "骨は大人のモデル。赤い線は痛む所の目印で、骨折ではない"],
+    en: { name: "Sever disease (left calcaneal apophysitis, child)", summary: "At the back of a growing calcaneus is a piece of bone (the apophysis) not yet fused to it. The Achilles tendon pulls it up, the plantar fascia pulls it forward, and landing adds impact. The growth plate between (blue) becomes painful (red). The left foot seen from the lateral side.", points: [
+        "The most common cause of heel pain in children. Seen at 8–15 years, especially 10–12 years",
+        "It hurts with running and jumping and eases with rest. Squeezing the heel from both sides is painful (squeeze test)",
+        "It is diagnosed by examination. A dense or divided apophysis on X-ray is also seen in healthy children",
+        "Treatment is less sport, a heel raise and calf stretching",
+        "In a trial comparing wait-and-see, heel raises and physiotherapy, pain fell similarly in all groups at 3 months",
+        "The pain no longer occurs once the apophysis has fused with the calcaneus",
+      ], beforeLabel: "Growing calcaneus", afterLabel: "Sever disease", assumptions: ["The position, tilt and thickness (1.8 mm) of the growth plate", "The bones are an adult's. The red line marks the painful area and is not a fracture"] },
   },
   {
     id: "freiberg-disease",
