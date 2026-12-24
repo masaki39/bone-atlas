@@ -3143,6 +3143,20 @@ export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; op
 const L5_TRANSVERSE: CutPlane = { n: [1, 0, 0], k: -56 };
 
 /**
+ * 腰仙部の移行椎 (Castellvi IIa 型、左)。第5腰椎の左の横突起が下へ大きくなり、仙骨翼に触れて関節のようになる。
+ * amount: 大きさ (0 で正常、1 で仙骨翼に触れる。形は推定)、resected: 横突起を付け根の外側で切り取ったあと。
+ */
+export function transitionalVertebra(amount = 1, m: { resected?: boolean } = {}): FractureSpec {
+  return {
+    bone: "L5",
+    frame: "hip_L",
+    osteotomy: true,
+    bump: { center: [-43, 113, -22], dir: [0, -1, 0], half: 0, radius: 27, rise: 14.5, swell: true, amount, fine: true },
+    fragments: [...(m.resected ? [{ planes: [L5_TRANSVERSE], removed: true }] : []), { planes: [] }],
+  };
+}
+
+/**
  * 垂直剪断型の骨盤輪損傷 (左)。仙腸関節と恥骨結合が外れて半骨盤が真上へずれ、腸腰靱帯に引かれて第5腰椎の横突起がはがれる。
  * up: 上へのずれ、back: 後ろへのずれ (mm)。
  */
