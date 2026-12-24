@@ -1,11 +1,13 @@
 import * as THREE from "three";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import type { Atlas } from "../atlas";
+import type { CutTree } from "../deform";
 import { VERTEBRAE } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { StructureId } from "../scene";
-import type { Vec3 } from "../types";
-import { MATERIALS, type SceneContext } from "./context";
+import type { Side, Vec3 } from "../types";
+import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
+import { buildTube, MATERIALS, type SceneContext } from "./context";
 import { cutSolid } from "./solid";
 
 const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9dfc9 };
@@ -51,14 +53,38 @@ export function craniectomy(atlas: Atlas, geom: THREE.BufferGeometry): Map<strin
   );
 }
 
+/** 後頭骨を、残る部分と、翼状靱帯に引かれてはがれる後頭顆の内側の骨片に分ける。骨片 (removed) はずらした位置で返す */
+export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<string, THREE.BufferGeometry> {
+  const c = CONDYLE_CHIP;
+  const s = side === "L" ? 1 : -1;
+  const mx = side === "L" ? 0 : -1.5;
+  const front: CutTree = { plane: { n: [0, 0, 1] as Vec3, k: c.front }, below: "removed", above: "keep" };
+  const back: CutTree = { plane: { n: [0, 0, 1] as Vec3, k: c.back }, below: "keep", above: front };
+  const top: CutTree = { plane: { n: [0, 1, 0] as Vec3, k: c.y }, below: back, above: "keep" };
+  // 右は x → −1.5 − x に映した面で切る
+  const inner: CutTree = { plane: { n: [s, 0, 0] as Vec3, k: c.x - mx }, below: "keep", above: top };
+  const parts = cutSolid(
+    geom.getAttribute("position").array,
+    geom.getAttribute("normal").array,
+    geom.index!.array,
+    { plane: { n: [s * c.n[0], c.n[1], c.n[2]], k: c.k - c.n[0] * mx }, below: "keep", above: inner },
+    { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] },
+  );
+  parts.get("removed")?.translate(s * c.shift[0], c.shift[1], c.shift[2]);
+  return parts;
+}
+
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; showResected?: boolean };
+
 interface Item {
   id: StructureId;
   rest: Float32Array;
   mesh: THREE.Mesh;
   label: CSS2DObject;
   labelAt: Vec3;
-  /** 大後頭孔の減圧で切り分けた後頭骨 (はじめて使うときに作る) */
-  cut?: { whole: THREE.BufferGeometry; keep: THREE.BufferGeometry; gone: THREE.Mesh };
+  /** 切り分ける前の後頭骨と、切り分けたもの (はじめて使うときに作る)。part は切り取る部分か骨片 */
+  whole?: THREE.BufferGeometry;
+  cuts?: Map<string, { keep: THREE.BufferGeometry; part: THREE.Mesh }>;
 }
 
 const restOf = (g: THREE.BufferGeometry): Float32Array => (g.userData.rest ??= new Float32Array(g.getAttribute("position").array));
@@ -89,7 +115,9 @@ export class Structures {
   private shown: StructureId[] = [];
   private labelLevel?: string;
   private key = "";
-  private opened: { craniectomy?: boolean; showResected?: boolean } = {};
+  private opened: Opened = {};
+  /** 翼状靱帯。名前は `L`・`R`・骨片と一緒にずれた `L-moved` など */
+  private readonly alar = new Map<string, THREE.Mesh>();
 
   constructor(
     private readonly atlas: Atlas,
@@ -100,7 +128,7 @@ export class Structures {
   }
 
   /** labelLevel: 名前を付ける高さの椎骨。省くと構造ごとの既定 */
-  show(ids: StructureId[], locale: Locale, labelLevel?: string, opened: { craniectomy?: boolean; showResected?: boolean } = {}): void {
+  show(ids: StructureId[], locale: Locale, labelLevel?: string, opened: Opened = {}): void {
     this.shown = ids;
     this.opened = opened;
     this.labelLevel = labelLevel;
@@ -117,6 +145,7 @@ export class Structures {
       }
     }
     this.openOcciput();
+    this.showAlar();
     for (const id of ids) {
       if (this.items.has(id) || this.loading.has(id) || !this.atlas.structure(id)) continue;
       this.loading.add(id);
@@ -132,37 +161,63 @@ export class Structures {
     }
   }
 
-  /** 大後頭孔の減圧があれば、後頭骨を切り取ったあとの形に替える */
+  /** 大後頭孔の減圧や後頭顆の骨折があれば、後頭骨を切り分けた形に替える */
   private openOcciput(): void {
     const it = this.items.get("occiput");
     if (!it) return;
-    const open = !!this.opened.craniectomy;
-    if (open && !it.cut) {
-      const whole = it.mesh.geometry;
+    const { craniectomy: open, condyles } = this.opened;
+    const key = open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}` : "";
+    if (key && !it.cuts?.has(key)) {
+      const whole = (it.whole ??= it.mesh.geometry);
       // 姿勢で動かす前の位置で切る
-      const src = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(it.rest, 3)).setIndex(whole.index);
+      const src = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(restOf(whole), 3)).setIndex(whole.index);
       src.computeVertexNormals();
-      const parts = craniectomy(this.atlas, src);
-      const [keep, removed] = [parts.get("keep"), parts.get("removed")];
-      if (!keep || !removed) return;
-      for (const g of [keep, removed]) {
+      const parts = open ? craniectomy(this.atlas, src) : condyleAvulsion(src, condyles!.fractured!);
+      const [keep, part] = [parts.get("keep"), parts.get("removed")];
+      if (!keep || !part) return;
+      for (const g of [keep, part]) {
         restOf(g);
         g.userData.normal = new Float32Array(g.getAttribute("normal").array);
       }
-      const gone = new THREE.Mesh(removed, MATERIALS.resected());
-      gone.name = "occiput-removed";
-      gone.frustumCulled = false;
-      this.group.add(gone);
-      it.cut = { whole, keep, gone };
+      const mesh = new THREE.Mesh(part, open ? MATERIALS.resected() : it.mesh.material);
+      mesh.name = open ? "occiput-removed" : "occiput-fragment";
+      if (!open) mesh.userData.bony = true;
+      mesh.frustumCulled = false;
+      this.group.add(mesh);
+      (it.cuts ??= new Map()).set(key, { keep, part: mesh });
     }
-    if (!it.cut) return;
-    const geom = open ? it.cut.keep : it.cut.whole;
+    if (!it.cuts) return;
+    const geom = it.cuts.get(key)?.keep ?? it.whole!;
     if (it.mesh.geometry !== geom) {
       it.mesh.geometry = geom;
       it.rest = restOf(geom);
       this.key = "";
     }
-    it.cut.gone.visible = open && it.mesh.visible && this.opened.showResected !== false;
+    for (const [k, c] of it.cuts) c.part.visible = k === key && it.mesh.visible && (k !== "craniectomy" || this.opened.showResected !== false);
+  }
+
+  /** 翼状靱帯。骨折した側は、骨片に付いたまま一緒にずれる */
+  private showAlar(): void {
+    const { condyles } = this.opened;
+    const want = condyles ? (["L", "R"] as Side[]).map((s) => (condyles.fractured === s ? `${s}-moved` : s)) : [];
+    for (const key of want) {
+      if (this.alar.has(key)) continue;
+      const end = key.endsWith("-moved") ? (ALAR.to.map((x, i) => x + CONDYLE_CHIP.shift[i]) as Vec3) : ALAR.to;
+      const pts = [ALAR.from, end].map((x) => new THREE.Vector3(...(key[0] === "L" ? x : mirrorAtDens(x))));
+      const geom = buildTube([pts[0], pts[0].clone().lerp(pts[1], 0.5), pts[1]], [ALAR.radius, ALAR.radius * 0.85, ALAR.radius]);
+      restOf(geom);
+      const mesh = new THREE.Mesh(geom, MATERIALS.ligament());
+      mesh.name = `alar-${key}`;
+      mesh.frustumCulled = false;
+      this.group.add(mesh);
+      this.alar.set(key, mesh);
+      this.key = "";
+    }
+    for (const [k, m] of this.alar) {
+      const visible = want.includes(k);
+      if (visible && !m.visible) this.key = "";
+      m.visible = visible;
+    }
   }
 
   get labels(): CSS2DObject[] {
@@ -200,7 +255,7 @@ export class Structures {
 
   /** 断面に面を張る対象。椎骨動脈と後頭骨だけ (大きな血管は管のまま切り口を見せる) */
   get sectionMeshes(): THREE.Mesh[] {
-    return [...this.items.values()].filter((i) => i.mesh.visible && (i.id.startsWith("vertebral_artery") || i.id === "occiput")).map((i) => i.mesh);
+    return [...this.items.values()].filter((i) => i.mesh.visible && (i.id.startsWith("vertebral_artery") || i.id === "occiput")).flatMap((i) => [i.mesh, ...[...(i.cuts?.values() ?? [])].map((c) => c.part).filter((m) => m.visible && m.userData.bony)]);
   }
 
   update(ctx: SceneContext): void {
@@ -245,19 +300,25 @@ export class Structures {
     };
     for (const it of items) {
       move(it.mesh.geometry);
-      if (it.cut?.gone.visible) move(it.cut.gone.geometry);
+      for (const c of it.cuts?.values() ?? []) if (c.part.visible) move(c.part.geometry);
       place(...it.labelAt, it.label.position);
     }
+    for (const m of this.alar.values()) if (m.visible) move(m.geometry);
   }
 
   dispose(): void {
     this.group.removeFromParent();
     for (const it of this.items.values()) {
-      for (const g of it.cut ? [it.cut.whole, it.cut.keep, it.cut.gone.geometry] : [it.mesh.geometry]) g.dispose();
-      (it.cut?.gone.material as THREE.Material | undefined)?.dispose();
+      for (const g of [it.whole ?? it.mesh.geometry, ...[...(it.cuts?.values() ?? [])].flatMap((c) => [c.keep, c.part.geometry])]) g.dispose();
+      for (const c of it.cuts?.values() ?? []) (c.part.material as THREE.Material).dispose();
       (it.mesh.material as THREE.Material).dispose();
       it.label.element.remove();
     }
     this.items.clear();
+    for (const m of this.alar.values()) {
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+    }
+    this.alar.clear();
   }
 }

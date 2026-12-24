@@ -51,3 +51,12 @@ export const OCCIPITAL_PLATE: { at: Vec3; out: Vec3; screw?: boolean }[] = [
 export const OCCIPITAL_SCREW = 7.5;
 /** ロッドの受けの、正中からの距離と、骨の面の上の点の高さ・前後 (mm)。推定 */
 export const OCCIPITAL_ARM = { l: 14, u: 688, a: -72, out: [0, -0.77, -0.638] as Vec3 };
+
+/**
+ * 左の翼状靱帯の通り道 (歯突起の先の横 → 後頭顆の内側) と太さの半径、
+ * 裂離する後頭顆の内側の範囲 (箱と斜めの面 n·p > k) とずれ。位置・大きさ・ずれは、このモデルの骨に合わせた推定
+ */
+export const ALAR = { from: [2, 663.5, -6.4] as Vec3, to: [14, 672.8, -6.8] as Vec3, radius: 2 };
+export const CONDYLE_CHIP = { n: [-0.865, -0.5, 0] as Vec3, k: -348.8, x: 6, y: 677.5, back: -16, front: -2.5, shift: [-3, -1.6, 0] as Vec3 };
+/** 左の点を、歯突起の中心 (x = −0.75) で右へ映す */
+export const mirrorAtDens = ([x, y, z]: Vec3): Vec3 => [-1.5 - x, y, z];

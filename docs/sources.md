@@ -886,6 +886,9 @@
 | 三角骨の背側の骨折の頻度 | 三角骨の骨折は手根骨の骨折の 19%、舟状骨に次ぐ。大部分が背側の骨片 | 一致 (全文) | [PMC12373524](https://pmc.ncbi.nlm.nih.gov/articles/PMC12373524) |
 | 三角骨の背側の骨折のしくみと画像 | 伸展で尺骨の茎状突起が当たる、または屈曲で靱帯が引きはがす。側面像の骨片 (pooping duck sign) | 一致 (全文) | [PMC12169939](https://pmc.ncbi.nlm.nih.gov/articles/PMC12169939)、[PMC10381215](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215) |
 | 三角骨の背側の骨折の治療 | 装具かギプスで 4〜6 週。成績に差なし | 一致 (全文) | [PMC12373524](https://pmc.ncbi.nlm.nih.gov/articles/PMC12373524) |
+| 後頭顆骨折の分類と安定性 | I 型 圧迫・II 型 頭蓋底から・III 型 翼状靱帯の裂離。III 型は不安定になりうる (とくに両側) | 一致 (全文) | [PMC3864441](https://pmc.ncbi.nlm.nih.gov/articles/PMC3864441)、[PMC12176786](https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786) |
+| 後頭顆骨折の治療の分かれ目 | 後頭顆と C1 の間が 2 mm を超えると固定術かハローベスト、それ以外はカラー | 一致 (全文) | [PMC12176786](https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786)、[PMC3864441](https://pmc.ncbi.nlm.nih.gov/articles/PMC3864441) |
+| 後頭顆骨折と下位脳神経 | 舌下神経管・頸静脈孔に近く IX〜XII が障害されうる。遅れて出ることもある | 一致 (全文) | [PMC3899382](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899382) |
 
 ## 作者が確認した推定値
 
