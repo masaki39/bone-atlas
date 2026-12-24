@@ -1516,6 +1516,19 @@ export function talarNeckFracture(side: Side, m: { plantar?: number; medial?: nu
   }));
 }
 
+/** 距骨外側突起骨折 (Hawkins I 型) の面: 腓骨との関節面から、後距骨下関節の面へ抜ける (推定) */
+const TALAR_PROCESS: CutPlane = { n: [0.8, -0.6, 0], k: 2 };
+/** 突起の先から、骨折面をほぼ垂直に横切って距骨体へ入るスクリューの両端 (かかとの座標系。推定) */
+export const TALAR_PROCESS_SCREWS: Record<1 | 2, [Local, Local]> = {
+  1: [[6.2, -3, 9], [-16, 12, 6]],
+  2: [[5.8, -5, 14.5], [-16, 10, 16]],
+};
+/** 距骨外側突起骨折。骨片が外側・下へずれて傾く。amount: 0 で整復位 */
+export function talarProcessFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `talus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [TALAR_PROCESS], pivot: [1, -3, 11], rotate: [0, 0, 12 * t], shift: [4 * t, -1 * t, 1 * t] }, { planes: [] }] };
+}
+
 /** 距骨体の壊死: 頸部の骨折の面より少しうしろで、距骨下関節の近くを残した上の部分 (推定) */
 const TALAR_NECROSIS: CutPlane[] = [{ n: [0.12, 0.12, -0.985], k: -25 }, { n: [0, 0.97, 0.24], k: 9 }];
 /** つぶれる範囲の中心 (滑車の面) */

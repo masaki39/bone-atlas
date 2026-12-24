@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `talar-lateral-process-fracture` and `talar-lateral-process-fixation`, with `talarProcessFracture` and the `talarProcessScrew` implant.
 - `prosthetic-hip-dislocation` and `dual-mobility-revision`, with `prostheticHip`. `acetabularCup` takes `dual` and `hipHead` takes `dual` (ball diameter) for dual mobility.
 - `radial-styloid-fracture` and `radial-styloid-screw-fixation`, with `radialStyloidFracture` and the implant `radialStyloidScrew`.
 - `calcaneal-tuberosity-avulsion` and `calcaneal-avulsion-fixation`, with `heelAvulsionFracture` and the implant `heelAvulsionScrew`.
