@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `scapular-body-fracture` and `scapular-body-plating`, with `scapularBodyFracture` and the `scapularBodyPlate` implant.
 - Fixed inside-out surfaces on contoured plates, silicone MCP implants, the wrist prosthesis, hip osteophytes, OPLL and epidural collections. Implant geometry is now turned outward when it is attached.
 - `pip-osteoarthritis` and `pip-silicone-arthroplasty`, with `pipArthritis` and the `siliconePip` implant.
 - `metatarsal-shaft-fractures` and `metatarsal-shaft-pinning`, with `metatarsalShaftFractures` and the `metatarsalWire` implant.

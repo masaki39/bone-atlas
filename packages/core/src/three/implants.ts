@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -605,6 +605,7 @@ export class Implants {
       case "tmtPlate":
       case "tmtWire":
       case "glenoidPlate":
+      case "scapularBodyPlate":
       case "scapularNeckPlate":
       case "wristProsthesis":
       case "metatarsalCallus":
@@ -1002,6 +1003,8 @@ export class Implants {
         return this.addLagScrew(ctx, `glenoid_lag_entry_${spec.side}`, `glenoid_lag_tip_${spec.side}`, 3.5, `glenoid-lag-screw-${spec.side}`);
       case "gluteusAnchors":
         return this.addGluteusAnchors(ctx, spec.side);
+      case "scapularBodyPlate":
+        return this.addScapularBodyPlate(ctx, spec.side, spec.border);
       case "scapularNeckPlate":
         return this.addContouredPlate(ctx, { bone: `scapula_${spec.side}`, prefix: "scapular_plate", side: spec.side, points: 6, screws: [1, 2, 3, 5, 6], ends: [5, 4], radius: 1.35, name: "scapular-neck-plate", lift: 1.3 }, () => ({ half: 4 }));
       case "wristProsthesis":
@@ -1795,6 +1798,20 @@ export class Implants {
       this.attach(ctx, "C1", foot.toArray(), g);
       this.screws.push({ side, bone: "C1", head: { bone: "C1", p: at(6).toArray() }, cervical: true, tulip, home: tulip.position.clone() });
     }
+  }
+
+  /** 肩甲骨体部骨折の、外側縁・内側縁のうしろに当てるプレート (点は SCAPULAR_BODY_PLATES) */
+  private addScapularBodyPlate(ctx: SceneContext, side: Side, border: "lateral" | "medial"): void {
+    const f = limbAxes(ctx.atlas, `glenoid_${side}`);
+    if (!f) return;
+    const { points, screws, half, radius } = SCAPULAR_BODY_PLATES[border];
+    const prefix = `scapular_body_${border}`;
+    const spots: Record<string, Vec3> = {};
+    points.forEach(([l, u, a, depth], i) => {
+      spots[`${prefix}${i + 1}_${side}`] = fromLocal(f, [l, u, a]);
+      spots[`${prefix}${i + 1}_tip_${side}`] = fromLocal(f, [l, u, a + depth + 1]);
+    });
+    this.addContouredPlate(ctx, { bone: `scapula_${side}`, prefix, side, points: points.length, screws: [...screws], ends: [4, 4], radius, name: `scapular-body-plate-${border}`, lift: 1, spots }, () => ({ half }));
   }
 
   /** 骨折部・分離部を貫いて引き寄せるスクリュー (歯突起・分離部)。ロッドとはつながない。 */

@@ -1,4 +1,4 @@
-import { acromioplasty, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { acromioplasty, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -35,6 +35,10 @@ const floating: SceneSpec = { fractures: floatingShoulder("L", { clavicle: { sho
 /** 関節窩の骨折 (左、Ideberg II 型)。うしろから見る */
 const GLENOID_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "greater_tuberosity_L", "cc_coracoid_top_L"];
 const glenoidBroken: SceneSpec = { soft: none, ghost: ["humerus_L"], fractures: glenoidFracture("L", { down: 7, medial: 2, tilt: 8 }) };
+
+/** 肩甲骨体部骨折 */
+const BODY_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "T7_inf_post"];
+const bodyBroken: SceneSpec = { soft: none, ghost: ["humerus_L"], fractures: [scapularBodyFracture("L", { lateral: 25, up: 6, back: 5, angle: 25 })] };
 
 /** 関節窩の面に沿って見る (肩甲骨は体の正面より前外側を向く) */
 const JOINT: SceneSpec = { soft: none, heading: -28 };
@@ -576,6 +580,72 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement of the fragment", "The shape of the plate and the number, position and diameter of the screws were chosen to fit this model"],
     },
+  },
+  {
+    id: "scapular-body-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "肩甲骨体部骨折 (左)",
+    name_en: "Scapular body fracture (left)",
+    summary: "肩甲骨の平たい部分 (体部) が、棘の下で横に割れる。下の骨片が外側へずれて上の骨と重なり、先が前へ折れ曲がる。上腕骨を透かして、うしろから見た図。",
+    points: [
+      "若い人では交通事故などの強い力で起こり、胸・脊椎・頭・腹のけがを伴うことが多い。高齢者では弱い力でも起こる",
+      "強い力のけがでは CT で全身を調べ、そのときに見つかることが多い",
+      "まわりを筋が厚く包んでいて血のめぐりがよく、骨がつかないことはまれ",
+      "体部だけの骨折は、99% が手術をせずに治療され、最大 86% で良好以上の結果だったという報告がある",
+      "ずれは、外側縁の離れ (正面) と折れ曲がりの角度 (横から) で測る",
+    ],
+    groups: GROUPS,
+    focus: BODY_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none, ghost: ["humerus_L"] },
+    after: bodyBroken,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と向き (平面で近似。実際は何本にも割れることが多い)", "下の骨片のずれ (外側へ 25 mm、上へ 6 mm、うしろへ 5 mm) と、折れ曲がりの角度 (25°) と向き", "肋骨と、肩甲骨を包む筋は描いていない"],
+    en: { name: "Scapular body fracture (left)", summary: "The flat part of the scapula (the body) breaks transversely below the spine. The lower fragment moves laterally, overlaps the bone above and tilts with its tip forwards. Seen from behind with the humerus made transparent.", points: [
+        "In young people it follows high-energy trauma such as road accidents, often with injuries to the chest, spine, head or abdomen. In older people a low-energy fall can be enough",
+        "After high-energy trauma it is often found on the whole-body CT scan",
+        "Thick muscles with a good blood supply surround the bone, so nonunion is rare",
+        "One report found that 99% of isolated body fractures were treated without surgery, with good or excellent results in up to 86%",
+        "Displacement is measured as the offset of the lateral border (frontal view) and the angulation (lateral view)",
+      ], assumptions: ["The position and direction of the fracture line, approximated by a plane. Real fractures often have several lines","The displacement of the lower fragment (25 mm laterally, 6 mm up, 5 mm back) and the amount (25°) and direction of the angulation","The ribs and the muscles around the scapula are not drawn"], beforeLabel: "Normal", afterLabel: "Fractured" },
+  },
+  {
+    id: "scapular-body-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "肩甲骨体部骨折のプレート固定 (左)",
+    name_en: "Plating of a scapular body fracture (left)",
+    summary: "うしろから入って骨片を戻し、骨の厚い外側縁と、内側縁にプレートを当てる。上腕骨を透かして、うしろから見た図。",
+    points: [
+      "手術の目安としてよく挙げられるのは、外側縁の離れが 25 mm を超える、折れ曲がりが 45° を超える、など。20 mm とする報告もあり、定まっていない",
+      "外側縁へは、棘下筋と小円筋のあいだから入る",
+      "棘下筋を大きくはがす方法は、広く見えるが、あとで腕を外へ回す力が弱くなることがある。外側と内側の縁を小さく別々に開く方法もある",
+      "体部の中央は紙のように薄い。プレートとスクリューは、厚い縁に置く",
+      "固定したあとは、痛みに合わせて早くから動かし、6 週までに制限をなくすことを目指す",
+    ],
+    groups: GROUPS,
+    focus: BODY_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: bodyBroken,
+    after: { soft: none, ghost: ["humerus_L"], fractures: [scapularBodyFracture("L")], implants: [{ kind: "scapularBodyPlate", side: "L", border: "lateral" }, { kind: "scapularBodyPlate", side: "L", border: "medial" }] },
+    steps: (_, after) => [{ ...after, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["骨片を戻し、外側縁にプレートを当てる", "内側縁にもプレートを当てる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と、骨片のずれ", "プレートの形・長さと、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
+    en: { name: "Plating of a scapular body fracture (left)", summary: "Through a posterior approach the fragments are realigned, and plates are placed on the thick lateral border and on the medial border. Seen from behind with the humerus made transparent.", points: [
+        "Commonly quoted reasons for surgery are a lateral border offset of more than 25 mm or angulation of more than 45°. Some use 20 mm, and there is no agreed threshold",
+        "The lateral border is reached between infraspinatus and teres minor",
+        "Detaching infraspinatus widely gives a broad view but can weaken external rotation. Small separate windows over the lateral and medial borders are an alternative",
+        "The centre of the body is paper-thin, so plates and screws are placed along the thicker borders",
+        "After fixation the shoulder is moved as soon as pain allows, aiming to lift all restrictions by six weeks",
+      ], assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement of the fragment","The shape and length of the plates and the number, position and diameter of the screws were chosen to fit this model"], beforeLabel: "Before surgery", afterLabel: "Fixed", steps: ["Realign the fragments and plate the lateral border", "Add a plate on the medial border"] },
   },
   {
     id: "floating-shoulder",
