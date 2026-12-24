@@ -1,4 +1,4 @@
-import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -156,6 +156,10 @@ const COMPARTMENT: Pick<ScenarioDef, "region" | "groups" | "focus" | "hidden" | 
 const PCL_FOCUS = ["pcl_femur_L", "pcl_femur_exit_L", "pcl_tibia_entry_L"];
 const PCL_HIDDEN = ["patella_R", "patella_L", "femur_R", "tibia_R", "fibula_R"];
 const pclTorn: SceneSpec = { fractures: anteriorTibialTranslation("L", -10), soft: none, jointLigaments: [{ kind: "pcl", side: "L", torn: true }] };
+
+/** 後十字靱帯の脛骨付着部の裂離骨折 (左) */
+const PCL_GHOST = ["femur_L", "tibia_L", "fibula_L"];
+const pclAvulsed: SceneSpec = { fractures: pclAvulsionFracture("L"), soft: none, jointLigaments: [{ kind: "pcl", side: "L" }] };
 
 /** 半月板 (左)。大腿骨を隠して、脛骨の関節面を上から見る */
 const MENISCUS_FOCUS = ["meniscus_medial6_L", "meniscus_lateral6_L", "meniscus_medial1_L", "meniscus_medial11_L"];
@@ -2042,6 +2046,75 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Torn",
       assumptions: ["The backward slide of the tibia (10 mm), the thickness of the ligament, and the site and shape of the tear are chosen for illustration", "The attachments are fitted to this model from average proportions in the literature", "The patella, anterior cruciate ligament and menisci are not drawn. The slide is largest with the knee bent, but the knee is drawn straight"],
     },
+  },
+  {
+    id: "pcl-avulsion-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "後十字靱帯の脛骨付着部の裂離骨折 (左)",
+    name_en: "Tibial avulsion fracture of the posterior cruciate ligament (left)",
+    summary: "後十字靱帯 (赤) は切れず、付いている脛骨のうしろの縁の骨がはがれる。膝の外側半分を取り除き、外側から見た矢状断。",
+    points: [
+      "骨片が靱帯に引かれて上がり、支えを失った脛骨がうしろへ落ちる",
+      "Meyers–McKeever 分類: I 型はずれがない、II 型は一部がずれる、III 型は完全に離れる",
+      "II 型と III 型は手術で戻して固定することが多い。ずれたまま治すと、骨がつかない、膝が後ろへゆるむといった問題が残りやすい",
+      "後十字靱帯そのものの断裂と違い、骨を元の位置につければ靱帯の働きが戻る",
+      "小さい骨片は正面の X 線では見えにくい。側面像と CT で骨片の大きさとずれを確かめる",
+    ],
+    groups: GROUPS,
+    focus: PCL_FOCUS,
+    hidden: PCL_HIDDEN,
+    section: { landmark: "pcl_tibia_L", plane: "sagittal", fill: true },
+    view: "left",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "pcl", side: "L" }] },
+    after: pclAvulsed,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨片の大きさ (幅約 18 mm)", "骨片の動き (脛骨に対して上へ 5 mm、10° 傾く) と、脛骨がうしろへ落ちる量 (3 mm)", "靱帯そのものの伸びは描いていない"],
+    en: { name: "Tibial avulsion fracture of the posterior cruciate ligament (left)", summary: "The posterior cruciate ligament (red) stays intact, but the bone at its attachment on the back edge of the tibia pulls off. Sagittal section seen from the lateral side, with the lateral half of the knee removed.", points: [
+        "The ligament pulls the fragment up, and the tibia sags backwards without its support",
+        "Meyers–McKeever types: I is not displaced, II is partly displaced, III is completely detached",
+        "Types II and III are usually reduced and fixed. Left displaced, they tend to end in nonunion or posterior laxity",
+        "Unlike a tear within the ligament, healing of the bone in its original position restores the function of the ligament",
+        "A small fragment is hard to see on the front X-ray. The lateral view and CT show its size and displacement",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The size of the fragment (about 18 mm wide)", "The movement of the fragment (5 mm up and 10° of tilt relative to the tibia) and the backward sag of the tibia (3 mm)", "Stretching of the ligament itself is not drawn"] },
+  },
+  {
+    id: "pcl-avulsion-screw-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "後十字靱帯付着部の裂離骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a posterior cruciate ligament avulsion fracture (left)",
+    summary: "膝のうしろ内側から入り、骨片を元の位置に戻して、うしろから前へスクリューで留める。骨を透かして外側から見た図。",
+    points: [
+      "うしろ内側から筋の間を通って入ると、膝窩の動脈・静脈・神経をはがさずに骨片へ届く",
+      "関節鏡で糸を骨孔に通して留める方法もある。総説 (切開 134 例、関節鏡 174 例) では、どちらも 9 割以上が正常かほぼ正常と評価された",
+      "主な合併症は膝が曲げ伸ばししにくくなること。同じ総説では、関節線維症は切開のほうが少なかった",
+      "骨片が小さいときや砕けているときは、スクリューだけでは留めにくい。小さなプレートと糸を使う方法がある",
+      "その方法の報告では、手術の翌々日から 60° まで曲げ始め、8 週から全荷重にしている",
+    ],
+    groups: GROUPS,
+    focus: PCL_FOCUS,
+    hidden: PCL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...pclAvulsed, ghost: PCL_GHOST },
+    steps: (_, after) => [{ ...after, implants: [] }],
+    after: { ...pclAvulsed, ghost: PCL_GHOST, fractures: pclAvulsionFracture("L", 0), implants: [{ kind: "pclChipScrew", side: "L" }] },
+    stepLabels: ["下腿を前へ戻し、骨片を元の位置に押さえる", "うしろから前へスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の大きさとずれ", "スクリューの太さ (4 mm)・長さ (約 36 mm)・向き・本数"],
+    en: { name: "Screw fixation of a posterior cruciate ligament avulsion fracture (left)", summary: "Through a posteromedial approach the fragment is returned to its bed and fixed with a screw from back to front. Seen from the lateral side with the bones drawn transparent.", points: [
+        "A posteromedial approach between the muscles reaches the fragment without dissecting the popliteal vessels and nerves",
+        "Alternatively, sutures are passed through bone tunnels arthroscopically. In a review (134 open, 174 arthroscopic), at least 90% were rated normal or nearly normal with either method",
+        "Loss of motion is the main complication. In the same review, arthrofibrosis was less frequent after open surgery",
+        "Small or comminuted fragments are hard to hold with a screw alone. A mini plate combined with sutures is one option",
+        "In a report of that method, passive flexion to 60° began on the second day after surgery and full weight bearing after 8 weeks",
+      ], steps: ["Bring the tibia forward and press the fragment back into its bed", "Insert a screw from back to front"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment", "The diameter (4 mm), length (about 36 mm), direction and number of screws"] },
   },
   {
     id: "pcl-reconstruction",
