@@ -1,4 +1,4 @@
-import { coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -42,6 +42,10 @@ const dissociated: SceneSpec = { fractures: spinopelvicDissociation({ kyphosis: 
 const HIPS = ["hip_L", "hip_R"];
 const UPPER_LUMBAR = ["L1", "L2", "L3"];
 const SACRUM_FOCUS = ["L4_sup_ant", "transsacral_screw_L", "transsacral_screw_R", "ischial_spine_L"];
+/** 仙骨に寄って見る */
+const DENIS_FOCUS = ["L5_sup_ant", "S1_screw_entry_L", "S1_screw_entry_R", "S2AI_entry_L", "S2AI_entry_R"];
+/** Denis 分類。0 は 3 つの区域の色分け */
+const denis = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ fractures: denisFracture(type), soft: none, ghost: HIPS });
 const hBroken: SceneSpec = { fractures: fragilityHFracture({ kyphosis: 9, down: 5, back: 3, apart: 2 }), soft: none, ghost: HIPS };
 
 /** 左の股関節を前から */
@@ -92,6 +96,60 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement of the hemipelvis (15 mm up, 6 mm back, 9° of external rotation) are chosen for illustration", "Ligaments, vessels, sacral nerves and the L5 transverse process fracture that often accompanies this injury are not drawn"],
+    },
+  },
+  {
+    id: "denis-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    classification: true,
+    name_ja: "Denis 分類 (仙骨骨折)",
+    name_en: "Denis classification of sacral fractures",
+    summary: "仙骨を、神経の出る孔 (仙骨孔) との位置で 3 つの区域に分け、骨折がいちばん内側でどこに達するかを見る。はじめの図の青が区域 I、黄が II、赤茶が III。内側ほど神経を損傷しやすい。骨盤を前から見る。",
+    points: [
+      "区域 I (仙骨翼): 仙骨孔より外側。仙骨骨折の約 50% で最も多く、多くは安定。神経の損傷は約 6% で、L5 神経根が多い",
+      "区域 II (仙骨孔): 仙骨孔を通る縦の骨折。約 35%。神経の損傷は約 28%",
+      "区域 III (仙骨管): 仙骨孔より内側に達する。神経の損傷は約 56% で、膀胱や直腸の働きが落ちることもある",
+      "区域 III の多くは、両側の縦の骨折を横骨折がつなぐ U 型や H 型で、腰椎と骨盤が切り離される (脊椎骨盤解離)。縦だけの骨折はまれで、神経の損傷は約 10% と少ない",
+      "横骨折の高さや、骨折が腰仙椎の関節にかかるかは分類に入っていない。安定性は別に確かめる (Isler 分類、AO Spine 分類など)",
+    ],
+    groups: [...GROUPS, "lumbar"],
+    focus: DENIS_FOCUS,
+    hidden: UPPER_LUMBAR,
+    view: "anterior",
+    measures: [],
+    before: denis(0),
+    steps: () => ([1, 2, 3] as const).map(denis),
+    after: denis(4),
+    stepLabels: ["区域 I: 仙骨翼", "区域 II: 仙骨孔", "区域 III: 縦の骨折", "区域 III: 横骨折つき (U 型)"],
+    beforeLabel: "3 つの区域",
+    afterLabel: "区域 III (U 型)",
+    assumptions: [
+      "型を並べて見せるための図で、区域 I から III へ順に進むという意味ではない",
+      "区域の境は、このモデルの仙骨孔の位置に合わせて平らな面で引いた推定。S4 より下は色分けしていない",
+      "骨折線の位置と、骨片の動き (区域 I は外へ 4 mm、II は上へ 9 mm、III の縦の骨折は前が 9° 開く、U 型は 20° 前へ倒れる) は図示のために決めた値",
+      "神経、靱帯、前の骨盤輪の骨折は描いていない",
+    ],
+    en: {
+      name: "Denis classification of sacral fractures",
+      summary: "The sacrum is divided into three zones by the holes where the nerves leave (foramina), and a fracture is graded by the most medial zone it reaches. In the first picture zone I is blue, zone II yellow and zone III reddish brown. The more medial the fracture, the more often nerves are injured. The pelvis is seen from the front.",
+      points: [
+        "Zone I (ala): lateral to the foramina. The most common, about 50% of sacral fractures, and mostly stable. Nerves are injured in about 6%, usually the L5 root",
+        "Zone II (foramina): a vertical fracture through the foramina, about 35%. Nerves are injured in about 28%",
+        "Zone III (central canal): reaches medial to the foramina. Nerves are injured in about 56%, sometimes with loss of bladder and bowel function",
+        "Most zone III fractures are U- or H-shaped, with a transverse fracture joining vertical fractures on both sides, so the lumbar spine is separated from the pelvis (spinopelvic dissociation). A purely vertical zone III fracture is rare and injures nerves in only about 10%",
+        "The level of the transverse fracture and involvement of the lumbosacral facet are not part of the system. Stability is judged separately (Isler, AO Spine and others)",
+      ],
+      steps: ["Zone I: ala", "Zone II: foramina", "Zone III: vertical", "Zone III: with a transverse fracture (U-shaped)"],
+      beforeLabel: "The three zones",
+      afterLabel: "Zone III (U-shaped)",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from zone I to zone III in order",
+        "The borders of the zones are flat planes placed by the foramina of this model, and are estimates. The part below S4 is not divided",
+        "The fracture lines and movements (4 mm outward in zone I, 9 mm up in zone II, 9° of opening in the vertical zone III fracture, 20° of forward tilt in the U-shaped fracture) are chosen for illustration",
+        "Nerves, ligaments and fractures of the front of the pelvic ring are not drawn",
+      ],
     },
   },
   {
