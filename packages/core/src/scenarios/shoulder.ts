@@ -1,4 +1,5 @@
-import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import type { MovedMuscle } from "../trapeziusPalsy";
+import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -90,6 +91,16 @@ const winging = (palsy: boolean, m: Parameters<typeof scapularWinging>[1] = {}, 
   jointLigaments: [{ kind: "longThoracicNerve", side: "L", ...(palsy ? { torn: true } : {}) }, ...more],
 });
 const WINGED = winging(true, { lift: 18, tilt: 12, medial: 16 });
+/** 僧帽筋の麻痺 (左)。後ろから左右を見比べる */
+const DROOP_FOCUS = ["C5_body_center", "T9_body_center", "greater_tuberosity_L", "greater_tuberosity_R"];
+const EDEN_FOCUS = ["C5_body_center", "T7_body_center", "greater_tuberosity_L"];
+const drooped = (palsy: boolean, m: Parameters<typeof droopedShoulder>[1] = {}, transferred: MovedMuscle[] = []): SceneSpec => ({
+  fractures: droopedShoulder("L", m),
+  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "occiput", "levator_L", "rhomboid_minor_L", "rhomboid_major_L"], ...(transferred.length ? { transferred } : {}) },
+  jointLigaments: [{ kind: "trapezius", side: "L", ...(palsy ? { torn: true } : {}) }],
+});
+const DROOP = { down: 8, forward: 6, turn: 8, lift: 10, tilt: 5 };
+const DROOPED = drooped(true, DROOP);
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 肩鎖関節症 (左)。関節を前から大きく写す */
@@ -2568,6 +2579,88 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The path, width and thickness of the transferred muscle and tendon", "How far the scapula turns. It is assumed to return to its normal position after surgery", "The hole for the tendon and the clavicular part left in place are not drawn"],
+    },
+  },
+  {
+    id: "trapezius-palsy-winging",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "僧帽筋麻痺による翼状肩甲 (左、副神経麻痺)",
+    name_en: "Scapular winging from trapezius palsy (left, accessory nerve)",
+    summary: "僧帽筋は、首と背中から鎖骨と肩甲棘に付き、肩をつり上げている。副神経が傷んでこの筋が麻痺すると、肩が下がり、肩甲骨が外側へずれて浮く。",
+    points: [
+      "原因でいちばん多いのは手術。首のリンパ節の生検や、頸部郭清のときに副神経が傷つく",
+      "肩甲骨は外側へずれ、上の角が下の角より外へ倒れる。長胸神経麻痺では逆に内側へ寄る",
+      "浮き上がりは、腕を横へ上げるとはっきりする。長胸神経麻痺では前へ上げるとはっきりする",
+      "肩が下がって首から腕への神経が引っぱられ、痛みやしびれが出ることもある",
+      "神経の剥離・縫合・移植は、傷んでから 6〜12 か月以内なら試みることがある",
+    ],
+    groups: TOS_GROUPS,
+    focus: DROOP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: drooped(false),
+    after: DROOPED,
+    beforeLabel: "正常",
+    afterLabel: "僧帽筋麻痺",
+    assumptions: ["肩の下がる角度と肩甲骨の動く角度 (鎖骨が下へ 8°・前へ 6°、肩甲骨の上の角が外へ 8°・内側の縁が後ろへ 10°・下の角が後ろへ 5°)", "僧帽筋の形と厚み。元のデータにないので、付く骨の位置に合わせて引いた", "腕は下げたまま描いた。副神経は描いていない"],
+    en: {
+      name: "Scapular winging from trapezius palsy (left, accessory nerve)",
+      summary: "Trapezius runs from the neck and back to the clavicle and the scapular spine and holds the shoulder up. When the accessory nerve is injured and the muscle is paralysed, the shoulder droops and the scapula slides outwards and lifts.",
+      points: [
+        "Surgery is the most common cause: the accessory nerve is injured during neck lymph node biopsy or neck dissection",
+        "The scapula slides outwards and its upper corner tips further out than its lower tip. In long thoracic nerve palsy it moves inwards instead",
+        "Winging shows most when the arm is raised sideways. In long thoracic nerve palsy it shows most when the arm is raised forwards",
+        "The drooping shoulder can stretch the nerves from neck to arm, causing pain or numbness",
+        "Freeing, suturing or grafting the nerve may be tried within 6–12 months of injury",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Trapezius palsy",
+      assumptions: ["How far the shoulder drops and the scapula turns (clavicle 8° down and 6° forward; upper corner of the scapula 8° outwards, inner border 10° back, lower tip 5° back)", "The shape and thickness of trapezius. It is not in the source data and was drawn to fit the bones it attaches to", "The arm is drawn hanging down. The accessory nerve is not drawn"],
+    },
+  },
+  {
+    id: "eden-lange-transfer",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "Eden-Lange 変法 (左、僧帽筋麻痺)",
+    name_en: "Modified Eden-Lange transfer (left, trapezius palsy)",
+    summary: "働いている 3 本の筋 (肩甲挙筋・小菱形筋・大菱形筋) の付着を、肩甲骨の内側の縁から肩甲棘へ移し、僧帽筋の上・中・下の線維の代わりにする。",
+    points: [
+      "肩甲挙筋を肩甲棘の外側へ、小菱形筋を中央へ、大菱形筋を内側へ付ける。もとの Eden-Lange 法では、菱形筋を棘下窩へ移す",
+      "肩甲挙筋を外側へ寄せすぎると、首の付け根に水かきのような張りができる。肩峰のうしろの角から約 5 cm 内側に付ける",
+      "神経の修復の時期を過ぎた麻痺や、修復してもうまくいかなかったときに考える",
+      "22 例の報告では、腕を横へ上げる角度が平均 71° から 118° に、前へ上げる角度が 102° から 150° に良くなった",
+      "移す筋が働いていることが条件。菱形筋の神経 (肩甲背神経) を傷つけないように離す",
+    ],
+    groups: TOS_GROUPS,
+    focus: EDEN_FOCUS,
+    hidden: ["humerus_R", "scapula_R", "clavicle_R"],
+    view: "posterior",
+    measures: [],
+    before: DROOPED,
+    steps: () => [drooped(true, {}, ["levator_L"]), drooped(true, {}, ["levator_L", "rhomboid_minor_L"])],
+    after: drooped(true, {}, ["levator_L", "rhomboid_minor_L", "rhomboid_major_L"]),
+    stepLabels: ["肩をもとの高さへ戻し、肩甲挙筋を肩甲棘の外側へ", "小菱形筋を肩甲棘の中央へ", "大菱形筋を肩甲棘の内側へ"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "移した筋の形と、肩甲棘に付く幅", "肩の位置。手術後はもとの位置まで戻ると仮定した", "骨に開ける孔と糸は描いていない"],
+    en: {
+      name: "Modified Eden-Lange transfer (left, trapezius palsy)",
+      summary: "Three working muscles (levator scapulae, rhomboid minor and rhomboid major) are moved from the inner border of the scapula to the scapular spine, where they stand in for the upper, middle and lower fibres of trapezius.",
+      points: [
+        "Levator scapulae goes to the outer part of the scapular spine, rhomboid minor to the centre and rhomboid major to the inner part. The original Eden-Lange procedure moves the rhomboids to the infraspinous fossa",
+        "Attaching levator scapulae too far out gives the neck a webbed look. It is placed about 5 cm in from the back corner of the acromion",
+        "Considered when the time for nerve repair has passed or repair has failed",
+        "In a report of 22 patients, raising the arm sideways improved from 71° to 118° and forwards from 102° to 150° on average",
+        "The transferred muscles must be working. The nerve to the rhomboids (dorsal scapular nerve) has to be protected while they are freed",
+      ],
+      steps: ["Lift the shoulder back up and attach levator scapulae to the outer scapular spine", "Attach rhomboid minor to the centre of the scapular spine", "Attach rhomboid major to the inner scapular spine"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After transfer",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the transferred muscles and the width of their new attachments", "The shoulder position. It is assumed to return to normal after surgery", "The bone tunnels and sutures are not drawn"],
     },
   },
   {

@@ -1177,6 +1177,12 @@
 | 橈骨神経麻痺の腱移行術の組み合わせ | 円回内筋 → 短橈側手根伸筋、橈側 (か尺側) 手根屈筋 → 総指伸筋、長掌筋 → 移した長母指伸筋。手首を先に縫う | 一致 (全文) | [PMC7458847](https://pmc.ncbi.nlm.nih.gov/articles/PMC7458847)、[PMC5920251](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920251) |
 | 同 成績 | 20 例で 6 か月までに握力と、手首・指の伸展の筋力が改善 | 一致 (全文) | [PMC5920251](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920251) |
 | 後骨間神経だけの麻痺 | 長橈側手根伸筋が残り、手首は橈側へ反る | 未照合 (教科書の一般的な記載) | |
+| 僧帽筋麻痺の原因 | 首のリンパ節の生検・頸部郭清など、手術による副神経の損傷が多い | 一致 (全文) | [PMC7587927](https://pmc.ncbi.nlm.nih.gov/articles/PMC7587927/)、[PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151/) |
+| 同 肩甲骨のずれと、浮きがはっきりする動き | 外側へずれる (前鋸筋の麻痺は内側)。横へ上げると増える (前鋸筋の麻痺は前へ上げると増える) | 一致 (全文) | [PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151/)、[PMC6136329](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136329/) |
+| 同 上の角が下の角より外へ倒れる | — | 未照合 (教科書の一般的な記載) | |
+| 同 神経の剥離・移植・縫合の時期 | 6〜12 か月以内 | 一致 (全文) | [PMC6136329](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136329/) |
+| Eden-Lange 変法の付け方 | 肩甲挙筋を肩甲棘の外側・小菱形筋を中央・大菱形筋を内側。肩甲挙筋は肩峰のうしろ外側の角から 5 cm 内側 | 一致 (全文) | [PMC11933890](https://pmc.ncbi.nlm.nih.gov/articles/PMC11933890/) |
+| 同 成績 | 22 例。外転 71° → 118°、屈曲 102° → 150° | 一致 (全文。ほかの論文による引用) | [PMC11329012](https://pmc.ncbi.nlm.nih.gov/articles/PMC11329012/) |
 
 ## 作者が確認した推定値
 
