@@ -4087,6 +4087,24 @@ export function levineEdwards(type: LevineEdwardsType): { joints: { C2: { flexio
   };
 }
 
+export type FacetFractureType = "F1" | "F2" | "F3";
+export const FACET_TINT = "#e9b949";
+/** 左の外側塊 (椎体の中心を原点とする座標): 椎弓板の外側で、椎弓根より後ろ (推定) */
+const LATERAL_MASS: CutPlane[] = [{ n: [1, 0, 0], k: 12.5 }, { n: [0, 0, -1], k: 10.5 }];
+/**
+ * 中下位頸椎の椎間関節の骨折 (AO Spine の F 型)。C6 の左。F1: 上関節突起の先の小さな骨片でずれない。
+ * F2: 外側塊の高さの 40% を超える骨片がずれる。F3: 椎弓根と椎弓板で折れ、外側塊が浮く。骨片の大きさとずれは推定
+ */
+export function cervicalFacetFracture(type: FacetFractureType): FractureSpec {
+  const [l, a]: CutPlane[] = [{ n: [1, 0, 0], k: 12.5 }, { n: [0, 0, -1], k: 7 }];
+  const pieces: Record<FacetFractureType, FragmentSpec> = {
+    F1: { planes: [l, a, { n: [0, 0.94, 0.34], k: 3 }], pivot: [18, 6, -13], shift: [0.2, 0.7, 0.2] },
+    F2: { planes: [l, a, { n: [0, 0.94, 0.34], k: -2.5 }], pivot: [18, 2, -13], rotate: [14, 0, 0], shift: [0.5, 2, 2.5] },
+    F3: { planes: LATERAL_MASS, pivot: [18, 0, -15], rotate: [16, 0, 0], shift: [2.5, 0, -1.5] },
+  };
+  return { bone: "C6", fragments: [{ ...pieces[type], tint: FACET_TINT }, { planes: [] }] };
+}
+
 /** 開くときの蝶番: 仙腸関節の後ろの縁 (後ろの靱帯が残っているため。推定) */
 const SI_HINGE: Local = [-38, 75, -60];
 
