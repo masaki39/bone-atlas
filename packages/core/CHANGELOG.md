@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `gustilo-classification`, `openTibialFracture(side, type)`, and the `openWound` tissue (skin with a wound, periosteum, damaged muscle, torn artery).
 - `cervical-facet-classification` and `cervicalFacetFracture(type)`.
 - `distal-radius-ao-classification` and `ao2r3Fracture(side, type)`.
 - `thoracolumbar-ao-classification` and `aoSpineInjury(type)`.

@@ -1,3 +1,5 @@
+import type { GustiloType } from "../compartments";
+import { openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
 import { salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -157,6 +159,9 @@ const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
 /** 膝蓋骨と反対側の脚は、靱帯に重なるので出さない */
 const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
 const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
+
+/** 開放骨折の分類 (左の下腿)。皮膚を透かし、傷・骨膜・筋・動脈を型ごとに変える */
+const gustilo = (type?: GustiloType): SceneSpec => ({ soft: none, ...(type && { fractures: openTibialFracture("L", type) }), jointLigaments: [{ kind: "openWound", side: "L", wound: type }] });
 
 /** 下腿の区画 (左)。ふくらはぎの太い所の輪切りを、膝の側から足先へ向かって見る */
 const compartments = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, toesUp: true, jointLigaments: [{ kind: "legCompartments", side: "L", ...state }] });
@@ -454,6 +459,64 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position and direction of the fracture lines and the displacement (8° valgus, 10° external rotation, 12 mm shortening, 9 mm lateral, 5 mm posterior) are chosen for illustration"],
+    },
+  },
+  {
+    id: "gustilo-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "開放骨折の分類 (Gustilo–Anderson、左の下腿)",
+    name_en: "Classification of open fractures (Gustilo–Anderson, left leg)",
+    summary: "骨折した所が皮膚の傷で外とつながった開放骨折を、傷の大きさ、軟部組織の傷み、骨を覆えるか、動脈の損傷で分ける。皮膚は透かしてあり、赤い線が傷の縁、薄い赤が骨を覆う骨膜と軟部組織、透けた赤紫が傷んだ筋、その奥の赤い管が前脛骨動脈。",
+    points: [
+      "I 型: 傷は 1 cm 未満で、きれい。骨折は単純",
+      "II 型: 傷は 1 cm を超えるが、軟部組織の大きな傷みや皮弁状の剥離はない",
+      "IIIA 型: 軟部組織が広く傷むが、骨を覆うだけは残っている。粉砕骨折や分節骨折、ひどい汚染は、傷が小さくても III 型にする",
+      "IIIB 型: 骨膜がはがれて骨が露出し、皮弁などで覆う手術が要る。ひどく汚染されていることが多い",
+      "IIIC 型: 修復の要る動脈の損傷を伴う。傷の大きさは問わない",
+      "1 年以内の手術部位の感染は、I 型 5.1%、II 型 9.7%、IIIA 型 13.8%、IIIB 型 28.9%、IIIC 型 26.2% と報告されている",
+      "245 人の整形外科医の一致は 60% にとどまった。見た目の傷だけでは決めきれないので、傷を洗って傷んだ組織を取り除いた (デブリドマン) あとに決める",
+    ],
+    groups: ["leg"],
+    focus: ["leg_crest4_L", "leg_medial6_L", "leg_fibula_back6_L", "leg_crest8_L"],
+    hidden: ["tibia_R", "fibula_R"],
+    view: "anterior",
+    measures: [],
+    before: gustilo(),
+    steps: () => (["I", "II", "IIIA", "IIIB"] as const).map((type) => gustilo(type)),
+    after: gustilo("IIIC"),
+    stepLabels: ["I 型: 1 cm 未満", "II 型: 1 cm 超", "IIIA 型: 骨を覆える", "IIIB 型: 骨が露出する", "IIIC 型: 動脈の修復が要る"],
+    beforeLabel: "骨折前",
+    afterLabel: "IIIC 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から IIIC 型へ順に進むという意味ではない",
+      "傷の長さと開き (I 型 8 mm、II 型 45 mm、IIIA 型 105 mm、IIIB・IIIC 型 120 mm)、傷んだ筋の範囲は、各型の例として決めた値",
+      "骨折線と骨片のずれは、傷が見えるように小さくした。分類は脛骨で作られ、ほかの部位の開放骨折にも使われる",
+      "IIIC 型では前脛骨動脈が途切れた例を示した。皮膚・筋・動脈の形は模式で、汚染と出血は描いていない",
+    ],
+    en: {
+      name: "Classification of open fractures (Gustilo–Anderson, left leg)",
+      summary: "In an open fracture, a wound connects the break to the outside. The types depend on the size of the wound, the soft tissue damage, whether the bone can be covered, and arterial injury. The skin is see-through. The red line is the edge of the wound, pale red is the periosteum and soft tissue over the bone, see-through purple is damaged muscle, and the red tube behind it is the anterior tibial artery.",
+      points: [
+        "Type I: a clean wound under 1 cm with a simple fracture",
+        "Type II: a wound over 1 cm without extensive soft tissue damage, flaps or avulsions",
+        "Type IIIA: extensive soft tissue damage, but enough remains to cover the bone. Comminuted or segmental fractures and heavy contamination are type III even when the wound is small",
+        "Type IIIB: the periosteum is stripped, the bone is exposed and a flap or similar cover is needed. Often heavily contaminated",
+        "Type IIIC: an arterial injury that needs repair, whatever the size of the wound",
+        "Reported surgical site infection within a year: 5.1% in type I, 9.7% in II, 13.8% in IIIA, 28.9% in IIIB and 26.2% in IIIC",
+        "Agreement among 245 orthopaedic surgeons was only 60%. The visible wound is not enough, so the type is decided after debridement (washing out the wound and removing damaged tissue)",
+      ],
+      steps: ["Type I: under 1 cm", "Type II: over 1 cm", "Type IIIA: bone can be covered", "Type IIIB: bone exposed", "Type IIIC: artery needs repair"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type IIIC",
+      assumptions: [
+        "The types are shown side by side; an injury does not progress from type I to IIIC in order",
+        "The length and opening of the wounds (8 mm in I, 45 mm in II, 105 mm in IIIA, 120 mm in IIIB and IIIC) and the extent of damaged muscle are examples of each type",
+        "The displacement is kept small so that the wound can be seen. The classification was developed for the tibia and is also used for open fractures elsewhere",
+        "Type IIIC is shown with a gap in the anterior tibial artery. The skin, muscles and arteries are schematic; contamination and bleeding are not drawn",
+      ],
     },
   },
   {
