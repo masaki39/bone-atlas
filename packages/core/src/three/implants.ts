@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { PROTRUSIO } from "../fracture";
+import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
 import { TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
@@ -753,6 +753,8 @@ export class Implants {
       case "kneeFixatorPins":
       case "kneeFixatorBars":
       case "poplitealArtery":
+      case "acLigament":
+      case "ccLigaments":
       case "aitfl":
       case "wristExtensors":
       case "elbowFlexors":
@@ -1599,6 +1601,13 @@ export class Implants {
         return this.addKneeFixator(ctx, spec.side, spec.kind === "kneeFixatorPins");
       case "poplitealArtery":
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
+      case "acLigament":
+      case "ccLigaments": {
+        const f = limbAxes(ctx.atlas, `clavicle_${spec.side}`);
+        if (!f) return;
+        for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
+        return;
+      }
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
       case "ringFlexor":
@@ -3331,12 +3340,18 @@ export class Implants {
   private addSheetLigament(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [inner, outer] = [0.5, 2.1], out?: THREE.Vector3, /** 手術で切ったまっすぐな端 */ clean = false): void {
     const [upper, lower] = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `${key}_${k}`, side));
     if (upper.length < 2 || upper.length !== lower.length) return;
+    this.addBand(ctx, key, [from, to], side, torn, [upper, lower], [inner, outer], out, clean);
+  }
+
+  /** 2 本の縁の間に張る膜。torn: 切れて離れた範囲 (長さの割合)、keep: 幅の半分だけが切れたときに残る縁 */
+  private addBand(ctx: SceneContext, key: string, [from, to]: [string, string], side: Side, torn: [number, number] | null, [upper, lower]: [THREE.Vector3[], THREE.Vector3[]], [inner, outer]: [number, number], out?: THREE.Vector3, clean = false, keep: "front" | "back" | null = null): void {
     const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
     const ragged = [0, 0.5, -0.3, 0.7, 0.1, 0.8, -0.2, 0.4, 0].map((r) => (clean ? 0 : r));
     const n = 24;
     /** 長さの t0〜t1 の部分。jag は端をぎざぎざにする量 */
-    const band = (bone: string, t0: number, t1: number, jag: [number, number]) => {
-      const rows = ragged.map((r, j) => {
+    const band = (bone: string, t0: number, t1: number, jag: [number, number], [j0, j1] = [0, ragged.length - 1]) => {
+      const rows = ragged.slice(j0, j1 + 1).map((r, i) => {
+        const j = i + j0;
         const [from, to] = [t0 + jag[0] * r, t1 + jag[1] * r];
         return Array.from({ length: n + 1 }, (_, i) => {
           const t = from + ((to - from) * i) / n;
@@ -3345,11 +3360,15 @@ export class Implants {
       });
       const mesh = new THREE.Mesh(sheet(rows, inner, outer, out), this.materials.membrane);
       mesh.name = `${key}-${bone}`;
-      this.attach(ctx, bone, rows[4][0].toArray(), mesh);
+      this.attach(ctx, bone, rows[rows.length >> 1][0].toArray(), mesh);
     };
     if (!torn) return band(`${from}_${side}`, 0, 1, [0, 0]);
-    band(`${from}_${side}`, 0, torn[0], [0, 0.06]);
-    band(`${to}_${side}`, torn[1], 1, [0.06, 0]);
+    const last = ragged.length - 1;
+    const halves: [number, number][] = [[0, last / 2], [last / 2, last]];
+    if (keep) band(`${from}_${side}`, 0, 1, [0, 0], halves[keep === "front" ? 0 : 1]);
+    const cut: [number, number] = keep ? halves[keep === "front" ? 1 : 0] : [0, last];
+    band(`${from}_${side}`, 0, torn[0], [0, 0.06], cut);
+    band(`${to}_${side}`, torn[1], 1, [0.06, 0], cut);
   }
 
   /** 腓骨の前下の縁の、2 つの靱帯の付着部に打つアンカー */

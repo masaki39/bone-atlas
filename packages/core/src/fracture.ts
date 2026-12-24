@@ -3466,6 +3466,29 @@ export function acromioclavicularDislocation(side: Side, m: { drop?: number; med
   ];
 }
 
+/**
+ * 肩鎖関節のまわりの靱帯 (鎖骨の座標系)。前の縁と後ろの縁の点を、先頭の骨から順に並べる。
+ * 骨の面を測って付着部を決めた。幅と範囲は推定
+ */
+export const SHOULDER_STRAPS: Record<"acLigament" | "ccLigaments", { name: string; bones: [string, string]; front: Local[]; back: Local[]; /** 半分切れるときに残る縁 */ keep: "front" | "back" }[]> = {
+  acLigament: [{ name: "ac", bones: ["clavicle", "scapula"], front: [[63, 5.4, 1], [70, 3.6, 1], [75, 0.8, 1], [80, -3.9, 1], [86, -5.7, 2]], back: [[63, 5.6, -11], [70, 2.6, -11], [75, -0.4, -10], [81, -6.3, -9], [86, -6.5, -8]], keep: "front" }],
+  ccLigaments: [
+    { name: "trapezoid", bones: ["scapula", "clavicle"], front: [[49, -13, 2], [53, -9, 1], [58, -5, 0]], back: [[49, -10.5, -11], [53, -7.5, -12], [58, -5, -13]], keep: "back" },
+    { name: "conoid", bones: ["scapula", "clavicle"], front: [[44, -13, -14], [43, -10, -16], [41, -6, -18]], back: [[45, -17, -22], [43, -12, -24], [40, -6, -27]], keep: "back" },
+  ],
+};
+
+export type RockwoodType = 1 | 2 | 3 | 4 | 5 | 6;
+/** Rockwood 分類の図で、鎖骨に付ける色 */
+export const ROCKWOOD_TINT = "#e9b949";
+/**
+ * 肩鎖関節脱臼の Rockwood 分類。I 型はずれなし、II 型はわずか、III 型は肩甲骨と腕が下がる、IV 型は鎖骨の外側端が後ろへ、V 型は大きく下がる、VI 型は鎖骨が烏口突起の下へ入る。動きの量は推定。
+ */
+export function rockwoodDislocation(side: Side, type: RockwoodType): FractureSpec[] {
+  const { rotate = [0, 0, 0], ...m }: { drop?: number; medial?: number; rotate?: Local } = { 1: {}, 2: { drop: 1.5 }, 3: { drop: 5, medial: 1 }, 4: { drop: 3, rotate: [0, 11, 0] as Local }, 5: { drop: 13, medial: 2, rotate: [0, 0, 1] as Local }, 6: { rotate: [0, -3, -18] as Local } }[type];
+  return acromioclavicularDislocation(side, m).map((x) => (x.bone === `clavicle_${side}` ? { ...x, fragments: [{ ...x.fragments[0], rotate }] } : x));
+}
+
 /** 鎖骨の外側端の切除。関節の面 (体の正中に平行な面) に沿って、外側端から 8 mm を取る */
 const DISTAL_CLAVICLE: CutPlane = { n: [0.84, -0.17, 0.52], k: 56 };
 

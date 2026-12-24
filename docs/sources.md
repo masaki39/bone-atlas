@@ -1125,6 +1125,9 @@
 | 同 骨壊死の割合 | I 型 0〜13%、II 型 20〜50%、III 型 20〜100%、IV 型 70〜100% | 一致 (全文)。まとめた解析では I 型 2.4%・II 型 28%・III 型 65%・IV 型 71% という値もある (検索の抜粋) | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161)、[PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
 | Mason 分類 | I 型はずれなし (2 mm 未満)、II 型はずれた縁の骨片、III 型は全体の粉砕。IV 型 (脱臼) は Johnston が 1962 年に加え、30% と 2 mm の条件は Broberg と Morrey (1987)、治療に合わせた直しは Hotchkiss (1997) | 一致 (全文)。原著 (Mason 1954、Johnston 1962) は読めておらず未照合 | [PMC11099579](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099579)、[PMC6431334](https://pmc.ncbi.nlm.nih.gov/articles/PMC6431334)、[PMC5721345](https://pmc.ncbi.nlm.nih.gov/articles/PMC5721345) |
 | 同 見る人による違い | 同じ人・別の人の間の一致は低いか中くらい | 一致 (全文) | [PMC6431334](https://pmc.ncbi.nlm.nih.gov/articles/PMC6431334) |
+| Rockwood 分類 | I 型は肩鎖靱帯の部分損傷、II 型は断裂と烏口鎖骨靱帯の部分損傷、III 型は両方の断裂、IV 型は後方 (僧帽筋へ)、V 型は 100〜300%、VI 型は肩峰か烏口突起の下 | 一致 (全文)。原著 (Rockwood 1984) は読めておらず未照合 | [PMC7062404](https://pmc.ncbi.nlm.nih.gov/articles/PMC7062404) |
+| 同 II 型と III 型の境 | 烏口鎖骨間の広がりが 25% 未満は II 型、25〜100% は III 型 | 一致 (全文) | [PMC13756458](https://pmc.ncbi.nlm.nih.gov/articles/PMC13756458) |
+| 同 治療 | I・II 型は手術なし、III 型は議論があるがまず手術なし、IV〜VI 型は手術が一般的。V 型でも手術なしの試みがある | 一致 (全文) | [PMC7062404](https://pmc.ncbi.nlm.nih.gov/articles/PMC7062404)、[PMC13756458](https://pmc.ncbi.nlm.nih.gov/articles/PMC13756458) |
 
 ## 作者が確認した推定値
 
