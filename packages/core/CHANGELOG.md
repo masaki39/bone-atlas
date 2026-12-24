@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `cavovarus-foot`, `cavovarus-osteotomies`. `cavusFoot(side, …)` and the implant `cavusScrew`.
 - `fdp-avulsion`, `fdp-reattachment`. Ring finger flexor tendon landmarks (`ring_fdp1_L` …), soft tissue `ringFlexor`, implants `ringFdpAnchor` and `ringFdpSuture`.
 - `triceps-tendon-rupture`, `triceps-tendon-repair`. New soft tissue `triceps`; new implants `tricepsTunnels` and `tricepsSutures`.
 - `physeal-bar`, `physeal-bar-resection`. New implant kind `physealBar`; `guidedGrowthPlate` takes `bone: "femur"`; growth plates follow a bent bone.

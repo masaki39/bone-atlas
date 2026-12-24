@@ -502,6 +502,7 @@ export type ImplantSpec =
   | { kind: "tfccTunnel" | "tfccSuture"; side: Side } // 三角線維軟骨の縫い付け: 尺側から小窩への 2 本の骨孔と、通した糸
   | { kind: "thumbUclAnchor" | "thumbUclSuture"; side: Side } // 母指の尺側側副靱帯の修復: 基節骨の底に打つアンカーと、靱帯にかがる糸
   | { kind: "bicepsTenodesisAnchor" | "bicepsTenodesisSuture"; side: Side } // 長頭腱の固定: 上腕骨の溝の下のアンカーと、腱を留める糸
+  | { kind: "cavusScrew"; side: Side; at: "heel" | "ray" } // 凹足の骨切りのスクリュー: heel は踵骨、ray は第1中足骨の付け根
   | { kind: "bicepsTunnel" | "bicepsButton"; side: Side } // 上腕二頭筋遠位腱の縫着: 橈骨粗面の孔と、反対側の皮質に掛けたボタン・糸
   | { kind: "epicondyleScrew"; side: Side } // 上腕骨内側上顆の骨折を留めるスクリュー
   | { kind: "uclTunnels" | "uclGraft"; side: Side } // 肘の内側側副靱帯の再建 (ドッキング法): 尺骨と上腕骨の骨孔と、通した移植腱・糸

@@ -1,4 +1,4 @@
-import { malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -136,6 +136,11 @@ const flatfoot: SceneSpec = {
   fractures: adultFlatfoot("R", { collapse: 1 }),
   jointLigaments: [{ kind: "tibialisPosterior", side: "R", swollen: true }, { kind: "flexorDigitorum", side: "R" }],
 };
+
+/** 凹足 (右)。土踏まずの側の、少しうしろから見る */
+const CAVUS_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal5_head_R"];
+const cavus = (m: Parameters<typeof cavusFoot>[1], implants: ("heel" | "ray")[] = [], heading = 22): SceneSpec => ({ soft: none, heading, showResected: m!.stage === "open", fractures: cavusFoot("R", m), implants: implants.map((at) => ({ kind: "cavusScrew", side: "R", at })) });
+const CAVUS = { cavus: 1, varus: 14 };
 
 /** 三関節固定術 (右)。固まった扁平足から、形を戻して 5 本のスクリューで留める */
 const TRIPLE: SceneSpec = { soft: none, heading: -24, fractures: adultFlatfoot("R") };
@@ -4221,5 +4226,53 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After treatment",
       assumptions: [STEP_ASSUMPTION_EN, "The angles at each stage (28° of abduction and 12° of ankle dorsiflexion)", "The level of the tendon cut (about 25 mm above its insertion, at adult size) and the gap (14 mm)", "Drawn with adult bones. A baby’s bones are still mostly cartilage"],
     },
+  },
+  {
+    id: "cavovarus-foot",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "凹足 (右、内反凹足)",
+    name_en: "Cavus foot (right, cavovarus)",
+    summary: "土踏まずが高くなり、第1中足骨が強く下を向き、かかとは内側へ傾く。親指の付け根が先に床に当たるため、足全体が外側へ倒され、外側の縁に体重がかかる。土踏まずの側から見た図。",
+    points: ["症状のある成人の約 3 分の 2 に神経の病気がある。両足なら、シャルコー・マリー・トゥース病の割合は 78% と報告されている。脊髄の腫瘍や生まれつきの異常が隠れていることもある", "長腓骨筋が前脛骨筋より強いと第1中足骨が下を向き、後脛骨筋が短腓骨筋より強いとかかとが内側へ傾く", "親指と小指の付け根の下にたこができる。足首の捻挫をくり返し、第5中足骨の疲労骨折も起こしやすい", "コールマンのブロックテスト: かかとと足の外側だけを台に乗せ、第1中足骨を台の外へ下ろす。かかとの傾きが戻れば、原因は前足部にあり、かかとは柔らかい", "はじめは足底板や靴で外側の負担を減らす。続くときは、腱の移行と骨切りを組み合わせる"],
+    groups: GROUPS,
+    focus: CAVUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: cavus({}, [], 0),
+    after: cavus(CAVUS, [], 0),
+    beforeLabel: "正常",
+    afterLabel: "凹足",
+    assumptions: ["それぞれの骨が動く角度 (かかとの内反 14°、第1列の底屈 10° など)", "腱と足底腱膜は描いていない", "体重をかけた床の高さは描いていない"],
+    en: { name: "Cavus foot (right, cavovarus)", summary: "The arch is high, the first metatarsal points steeply down and the heel tilts inwards. Because the base of the big toe meets the floor first, the foot is tipped outwards and weight falls on its outer border. Seen from the arch side.", points: ["About two thirds of adults with symptoms have a neurological condition. When both feet are affected, the reported probability of Charcot-Marie-Tooth disease is 78%. Spinal cord tumours and birth defects must also be considered", "A peroneus longus stronger than the tibialis anterior pulls the first metatarsal down, and a tibialis posterior stronger than the peroneus brevis tilts the heel inwards", "Calluses form under the bases of the big and little toes. Repeated ankle sprains and stress fractures of the fifth metatarsal are common", "Coleman block test: the heel and outer border stand on a block and the first metatarsal hangs off it. If the heel straightens, the forefoot is driving the deformity and the heel is flexible", "Insoles and shoes that unload the outer border come first. If symptoms persist, tendon transfers and osteotomies are combined"], beforeLabel: "Normal", afterLabel: "Cavus foot", assumptions: ["The angle each bone moves (14° of heel varus, 10° of first ray plantarflexion and so on)", "The tendons and plantar fascia are not drawn", "The level of the floor under load is not drawn"] },
+  },
+  {
+    id: "cavovarus-osteotomies",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "凹足の骨切り (右、踵骨と第1中足骨)",
+    name_en: "Osteotomies for cavus foot (right, calcaneus and first metatarsal)",
+    summary: "踵骨の外側からくさびを抜いて閉じ、かかとの内側への傾きを直す (Dwyer 法)。続けて第1中足骨の付け根で甲の側のくさびを抜き、骨の先を持ち上げる。",
+    points: ["ブロックテストでかかとが戻るなら、第1中足骨を上げるだけで足りることがある。戻りきらないとき、骨切りのあとも傾きが残るときに踵骨も切る", "Dwyer 法は軽い内反に向く。1 つの面でしか直せないので、強い変形には外側へずらす骨切りや Z 形の骨切りを使う", "骨だけでは再発を防げない。長腓骨筋腱を短腓骨筋腱へ移すと、第1中足骨を下げる力が減り、足を外へ返す力が増える", "足底腱膜の切離、アキレス腱の延長、足首の外側靱帯の修復を加えることがある", "関節の傷みが強いときや、固まった強い変形では三関節固定術を考える"],
+    groups: GROUPS,
+    focus: CAVUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: cavus(CAVUS),
+    after: cavus({ cavus: 1, varus: 6, wedge: 8, ray: 9, stage: "closed", rayStage: "closed" }, ["heel", "ray"]),
+    steps: () => [
+      cavus({ ...CAVUS, wedge: 8, stage: "open" }, [], 122),
+      cavus({ ...CAVUS, wedge: 8, stage: "closed" }, ["heel"], 122),
+      cavus({ ...CAVUS, wedge: 8, ray: 9, stage: "closed", rayStage: "open" }, ["heel"], -20),
+    ],
+    stepLabels: ["踵骨の外側から、外側ほど厚いくさびを抜く (赤)", "くさびを閉じ、うしろからスクリューで固定する", "第1中足骨の付け根で、甲の側ほど厚いくさびを抜く", "くさびを閉じて骨の先を持ち上げ、スクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "骨切りのあと",
+    assumptions: [STEP_ASSUMPTION, "くさびの角度 (踵骨 8°、第1中足骨 9°) と切る位置", "スクリューの位置・太さ・長さ。実際にはプレートやステープルも使う", "第1中足骨を上げたときに、かかとが自然に戻る量 (8°)", "同時に行う腱の手術は描いていない"],
+    en: { name: "Osteotomies for cavus foot (right, calcaneus and first metatarsal)", summary: "A wedge is removed from the outer side of the calcaneus and closed to correct the inward tilt of the heel (Dwyer osteotomy). A dorsal wedge is then removed from the base of the first metatarsal to raise its far end.", points: ["If the heel straightens on the block test, raising the first metatarsal alone may be enough. The calcaneus is also cut if the heel does not fully correct, or if tilt remains after the first osteotomy", "The Dwyer osteotomy suits mild varus. It corrects in one plane only, so severe deformity needs a lateral slide or a Z-shaped osteotomy", "Bone surgery alone does not remove the cause. Transferring the peroneus longus to the brevis reduces the pull on the first metatarsal and strengthens eversion", "Plantar fascia release, Achilles tendon lengthening or lateral ankle ligament repair may be added", "Triple arthrodesis is considered for severe arthritis or a severe rigid deformity"], beforeLabel: "Before surgery", afterLabel: "After the osteotomies", assumptions: [STEP_ASSUMPTION_EN, "The wedge angles (8° in the calcaneus, 9° in the first metatarsal) and the level of the cuts", "The position, diameter and length of the screws. Plates and staples are also used", "How far the heel corrects by itself once the first metatarsal is raised (8°)", "Tendon procedures done at the same time are not drawn"], steps: ["Remove a wedge from the calcaneus, thicker on the outer side (red)", "Close the wedge and fix it with a screw from behind", "Remove a wedge from the base of the first metatarsal, thicker on the dorsal side", "Close the wedge to raise the far end of the bone and fix it with a screw"] },
   },
 ];
