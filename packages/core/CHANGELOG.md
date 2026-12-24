@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pronator-syndrome`, `pronator-release` and `anterior-interosseous-palsy`. New soft tissue `medianForearm`.
 - `medial-epicondylitis` and `flexor-origin-debridement`. New soft tissue `elbowFlexors`.
 - `kohler-disease` and `sever-disease`.
 - `ring-apophysis-fracture` and `ring-apophysis-excision`.
