@@ -1,3 +1,4 @@
+import type { AclRevisionStage } from "../aclRevision";
 import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
@@ -168,6 +169,16 @@ const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
 /** 膝蓋骨と反対側の脚は、靱帯に重なるので出さない */
 const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
 const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
+
+/** 前十字靱帯の再再建 (右)。古い骨孔が見えるように骨を透かす */
+const aclRevision = (revision: AclRevisionStage, implants: SceneSpec["implants"] = []): SceneSpec => ({
+  soft: none,
+  ghost: ["femur_R", "tibia_R"],
+  ...(revision === "torn" && { fractures: anteriorTibialTranslation("R", 7) }),
+  jointLigaments: [{ kind: "aclRevision", side: "R", revision }],
+  ...(implants.length && { implants }),
+});
+const ACL_REVISION_FOCUS = ["femoral_canal4_R", "acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R", "lateral_epicondyle_R"];
 
 /** 開放骨折の分類 (左の下腿)。皮膚を透かし、傷・骨膜・筋・動脈を型ごとに変える */
 const gustilo = (type?: GustiloType): SceneSpec => ({ soft: none, ...(type && { fractures: openTibialFracture("L", type) }), jointLigaments: [{ kind: "openWound", side: "L", wound: type }] });
@@ -2506,6 +2517,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "Poor placement can lead to renewed instability. Rebuilding the ligaments with a tendon graft is another option",
         "Evidence for suture buttons comes mainly from case reports, and whether they are better than screws is not settled",
       ], steps: ["Protect the nerve and push the fibular head back into place", "Drill from the fibular head through the tibia, pass the cord and secure a button at each end"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the fibular head", "The position and direction of the hole and the size of the buttons and cord", "The path of the common peroneal nerve. Moving the nerve aside during surgery is not drawn"] },
+  },
+  {
+    id: "acl-graft-failure",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "前十字靱帯再建後の再断裂 (右)",
+    name_en: "Failed anterior cruciate ligament graft (right)",
+    summary: "大腿骨の骨孔がもとの付着部より前で高いため、移植腱が立った向きに走っていた例。腱が切れて膝がまた不安定になり、古い骨孔は太く広がっている。",
+    points: [
+      "再再建を受けた 460 膝の登録研究では、失敗の原因はけが 32%、手術の技術 24%、生物学的なもの 7%、組み合わせ 37%",
+      "技術による失敗では、大腿骨の骨孔の位置のずれが 80% と最も多く、脛骨側は 37% (重なりあり)",
+      "立った向きの移植腱は、膝のねじれを抑える力が弱い。前寄りの骨孔では、膝を曲げ伸ばしする間に張り方が大きく変わる",
+      "骨孔は時間とともに広がることがあり、骨付きの腱より、腱だけの移植で起こりやすい。広がりと位置は CT で確かめる",
+      "脛骨の関節面の後ろ下がりの傾きが 12° を超える膝は、移植腱が切れやすい",
+    ],
+    groups: GROUPS,
+    focus: ACL_REVISION_FOCUS,
+    hidden: ACL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: aclRevision("vertical"),
+    after: aclRevision("torn"),
+    beforeLabel: "前の再建 (骨孔が前寄り)",
+    afterLabel: "再断裂と骨孔の拡大",
+    assumptions: ["前の大腿骨の骨孔の位置と向き。もとの付着部より約 10 mm 前と上にずれた例", "広がった骨孔の太さ (いちばん太い所で大腿骨 11 mm、脛骨 13 mm)", "脛骨の前方へのずれ (7 mm) と、切れた腱の形"],
+    en: {
+      name: "Failed anterior cruciate ligament graft (right)",
+      summary: "An example in which the femoral tunnel sits higher and further forward than the original attachment, so the graft runs too upright. The graft has torn, the knee is unstable again, and the old tunnels have widened.",
+      points: [
+        "In a registry of 460 revision knees, failure was attributed to trauma in 32%, surgical technique in 24%, biology in 7% and a combination in 37%",
+        "Among technical failures, a misplaced femoral tunnel was the most common (80%), followed by the tibial tunnel (37%); these overlap",
+        "An upright graft resists rotation poorly. With a femoral tunnel too far forward, graft tension changes greatly as the knee bends and straightens",
+        "Tunnels can widen with time, more often with soft-tissue grafts than with grafts carrying bone. CT shows their size and position",
+        "Grafts fail more often when the tibial plateau slopes backwards by more than 12°",
+      ],
+      beforeLabel: "First reconstruction (tunnel too far forward)",
+      afterLabel: "Graft torn, tunnels widened",
+      assumptions: ["The position and direction of the old femoral tunnel, in an example about 10 mm forward and above the original attachment", "The width of the enlarged tunnels (at most 11 mm in the femur and 13 mm in the tibia)", "The forward slide of the tibia (7 mm) and the shape of the torn graft"],
+    },
+  },
+  {
+    id: "acl-revision-two-stage",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "前十字靱帯の再再建術 (2 期的、右)",
+    name_en: "Two-stage revision of anterior cruciate ligament reconstruction (right)",
+    summary: "1 回目の手術で切れた腱と金具を除き、広がった古い骨孔に骨を詰める。骨が付いてから、2 回目の手術で正しい位置に骨孔を作り直して腱を通す。",
+    points: [
+      "骨孔が 12〜14 mm を超えて広がったとき、古い骨孔が新しい骨孔と一部だけ重なるとき、感染や膝の動きの制限があるときは 2 回に分ける",
+      "古い骨孔が正しい位置にあるか、まったく離れていて、広がりも小さければ、1 回で作り直せる",
+      "骨を詰めてから 2 回目までは 6 か月ほど待ち、CT で骨が埋まったことを確かめる",
+      "成績は初回の再建に及ばない。成功は 70〜80% ほどで、もとの水準のスポーツに戻れる人も少ない",
+      "回旋の不安定が強いときは外側の補強 (腸脛靱帯を使う腱固定) を、脛骨の後ろ下がりの傾きが強いときは骨切りを加えることがある",
+    ],
+    groups: GROUPS,
+    focus: ACL_REVISION_FOCUS,
+    hidden: ACL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: aclRevision("torn"),
+    steps: () => [aclRevision("cleared"), aclRevision("grafted"), aclRevision("healed", [{ kind: "aclTunnels", side: "R" }])],
+    after: aclRevision("healed", [{ kind: "aclTunnels", side: "R" }, { kind: "aclGraft", side: "R" }]),
+    stepLabels: ["1 回目: 切れた腱と金具を除き、古い骨孔をさらう", "広がった骨孔に骨を詰める", "2 回目 (約 6 か月後): 付着部の中心へ骨孔を作り直す", "新しい腱を通し、両端を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "再再建後",
+    assumptions: [STEP_ASSUMPTION, "古い骨孔の位置・向き・太さは図示のための例", "付いた移植骨は、新しい骨孔が見えるように薄く残して描いた", "新しい骨孔 (直径 8 mm) と移植腱の太さ (7 mm) は、初回の再建の図と同じ"],
+    en: {
+      name: "Two-stage revision of anterior cruciate ligament reconstruction (right)",
+      summary: "The first operation removes the torn graft and hardware and packs bone into the widened tunnels. After the bone has healed, the second operation drills new tunnels in the correct place and passes a new graft.",
+      points: [
+        "Two stages are used when the tunnels are wider than 12–14 mm, when an old tunnel partly overlaps the new one, or when there is infection or loss of knee motion",
+        "One operation is enough when the old tunnels are correctly placed or completely clear of the new ones and are not much widened",
+        "The second stage waits about 6 months after bone grafting, once CT shows that the tunnels have filled",
+        "Results fall short of a first reconstruction. About 70–80% succeed, and fewer people return to their previous level of sport",
+        "A lateral reinforcement using the iliotibial band may be added when rotation is very unstable, and an osteotomy when the tibial plateau slopes steeply backwards",
+      ],
+      steps: ["First stage: remove the torn graft and hardware and clean the old tunnels", "Pack bone into the widened tunnels", "Second stage (about 6 months later): drill new tunnels at the centre of each attachment", "Pass the new graft and fix both ends"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After revision",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, direction and width of the old tunnels are an example", "Healed bone graft is drawn faintly so that the new tunnels can be seen", "The new tunnels (8 mm) and graft (7 mm) are the same size as in the first reconstruction case"],
+    },
   },
   {
     id: "acl-reconstruction",
