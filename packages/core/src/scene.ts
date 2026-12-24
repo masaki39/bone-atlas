@@ -331,6 +331,7 @@ export type ImplantSpec =
   | { kind: "paoScrew"; side: Side; index: 1 | 2 | 3 } // 腸骨稜から寛骨臼の骨片へのスクリュー
   | { kind: "fibularPlate"; side: Side } // 腓骨遠位の外側プレートとスクリュー
   | { kind: "fibularLag"; side: Side } // 腓骨の骨折面を締めるラグスクリュー
+  | { kind: "malleolarStressScrew"; side: Side; index: 1 | 2 } // 内果の疲労骨折のスクリュー
   | { kind: "malleolarScrew"; side: Side; index: 1 | 2 } // 内果のスクリュー
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
