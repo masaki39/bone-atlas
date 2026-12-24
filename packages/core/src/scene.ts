@@ -441,6 +441,7 @@ export type ImplantSpec =
   | { kind: "sttSpurs"; side: Side } // STT 関節の縁の骨棘
   | { kind: "sttStaple"; side: Side; at: "trapezium" | "trapezoid" } // STT 関節の固定に使うステープル
   | { kind: "sttFiller"; side: Side; graft?: boolean } // 舟状骨の遠位を切り取ったすき間に詰めた腱 (graft は固定に使う移植骨)
+  | { kind: "olecranonStressScrew"; side: Side; index: 1 | 2 } // 肘頭の疲労骨折のヘッドレススクリュー
   | { kind: "ischialScrew"; side: Side; index: 1 | 2 } // はがれた坐骨結節の骨端を留めるスクリュー
   | { kind: "hamstringAnchors"; side: Side } // ハムストリングの腱を坐骨結節に縫い付けるアンカーと糸
   | { kind: "femoralAugmentationPlate"; side: Side } // 髄内釘を残して外側に足すプレートと、釘をよけるスクリュー

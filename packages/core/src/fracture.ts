@@ -3045,6 +3045,15 @@ export function patellaAlta(side: Side, m: { up?: number; forward?: number; tilt
   return { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, m.up ?? 0, m.forward ?? 0] }] };
 }
 
+/** 肘頭の疲労骨折 (斜めの型) の線の中心と向き。内側の関節面から、背側・外側の近位へ上がる (推定) */
+const OLECRANON_STRESS = { at: [-2, -1, -4] as Local, n: normalize([-0.42, 0.85, 0.32]) };
+export function olecranonStressFracture(side: Side): FractureSpec {
+  const { at, n } = OLECRANON_STRESS;
+  const k = dot(n, at);
+  return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n, k: k - 0.7 }, { n: scale(n, -1) as Local, k: -k - 0.7 }], material: "stress" }] };
+}
+/** 肘頭の先から尺骨の髄腔へ入れるヘッドレススクリュー 2 本 [入口, 先] (推定。骨の中に収まることをメッシュで確かめた) */
+export const OLECRANON_STRESS_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-1.8, 7.5, -4.5], [3, -27, -0.8]], 2: [[4, 7, -5], [8, -26, 0]] };
 /** 肘頭骨折の面: 滑車切痕の底から、後ろの皮質へ少し下りる (推定)。表側が肘頭の骨片 */
 const OLECRANON_SPLIT: CutPlane = { n: [0, 0.94, -0.34], k: 0 };
 

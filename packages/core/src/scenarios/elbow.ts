@@ -1,4 +1,4 @@
-import { capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -10,6 +10,8 @@ const FOCUS = ["olecranon_tip_L", "olecranon_band10_L", "humeral_epicondyle_medi
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: [olecranonFracture("L", { gap: 10, back: 4, tilt: -12 })], soft: none };
 
+/** 肘頭の疲労骨折 (左) */
+const OLECRANON_TIRED: SceneSpec = { fractures: [olecranonStressFracture("L")], soft: none };
 const DISTAL_FOCUS = ["dh_lateral_plate7_L", "olecranon_tip_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L"];
 const distalBroken: SceneSpec = { fractures: [distalHumerusFracture("L", { spread: 5, up: 5, turn: 14 })], soft: none };
 /** 肘頭を切って上へよけ、関節面を見せる */
@@ -184,6 +186,76 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The pins (1.6 mm) and the wire (1.2 mm) are fitted to this model's ulna by calculation. The hole for the wire is 36 mm distal to the bottom of the trochlear notch. The twist that tightens the wire is not drawn"],
     },
+  },
+  {
+    id: "olecranon-stress-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    name_ja: "肘頭の疲労骨折 (左)",
+    name_en: "Olecranon stress fracture (left)",
+    summary: "投げる動作で肘が外へ開きながら伸びるたびに、肘頭が上腕骨のくぼみの内側にぶつかる。三頭筋にも引かれ、肘頭にずれのないひびが入る。赤い線がひび。うしろから見た図。",
+    points: [
+      "野球の投手に多い。やり投げや体操、重量挙げの選手にも起こる",
+      "投げるときの肘のうしろの痛みで気づく。X 線で写らないことがあり、MRI で骨の中のむくみを探す",
+      "骨端線・移行・古典・硬化・遠位の 5 つの型に分けられる。骨端線の型は平均 14 歳、古典の型は平均 19 歳で始まる",
+      "内側側副靱帯のゆるみや、肘頭の内側の骨棘を伴うことが多いので、合わせて調べる",
+      "はじめは投げるのを 4〜6 週休み、肘を外へ開く力を避ける",
+      "肘の疲労骨折のまとめでは、手術をしなかった 12 例のうち 11 例が競技に戻った (残る 1 例は経過を追えなかった)",
+    ],
+    groups: GROUPS,
+    hidden: HIDDEN,
+    focus: FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: OLECRANON_TIRED,
+    beforeLabel: "正常",
+    afterLabel: "疲労骨折",
+    assumptions: ["ひびの位置と向きは、内側の関節面から外側の上へ斜めに上がる型を想定した推定値", "ひびの幅 (1.4 mm) は見やすいように広くした。骨のむくみと三頭筋、靱帯は描いていない"],
+    en: { name: "Olecranon stress fracture (left)", summary: "With every throw the elbow is forced open on its inner side as it straightens, and the olecranon hits the inner wall of its fossa on the humerus. The triceps pulls on it as well, and an undisplaced crack forms. The red line is the crack. Seen from behind.", points: [
+        "Most common in baseball pitchers. It also occurs in javelin throwers, gymnasts and weight lifters",
+        "It shows as pain at the back of the elbow when throwing. X-rays can be normal, and MRI is used to look for swelling in the bone",
+        "Five types are described: physeal, transitional, classic, sclerotic and distal. The physeal type starts at a mean age of 14 and the classic type at 19",
+        "A loose medial collateral ligament or a spur on the inner side of the olecranon is often present and is looked for as well",
+        "Treatment starts with 4 to 6 weeks without throwing, avoiding forces that open the inner side of the elbow",
+        "In a review of elbow stress fractures, 11 of 12 patients treated without surgery returned to sport (the other was lost to follow-up)",
+      ], beforeLabel: "Normal", afterLabel: "Stress fracture", assumptions: ["The site and direction of the crack are estimates, based on the type that slopes up from the inner joint surface to the outer side", "The crack is drawn wide (1.4 mm) so that it can be seen. Swelling in the bone, the triceps and the ligaments are not drawn"] },
+  },
+  {
+    id: "olecranon-stress-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "肘頭の疲労骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of an olecranon stress fracture (left)",
+    summary: "肘頭の先から髄腔へ向けて、頭のないスクリューを 2 本、ひびをまたいで入れて締める。骨を透かして、うしろから見た図。",
+    points: [
+      "約 3 か月休んでも治らないとき、ひびがずれたとき、骨端線がくっつかないときに考える",
+      "手術ではスクリューがもっとも多く使われ、40 例中 31 例 (78%) だった",
+      "頭のあるスクリューは肘のうしろに当たりやすい。18 例の報告では 6 例が金属の問題で抜いた",
+      "頭のないスクリューは骨の中に埋まる。三頭筋の腱を傷めないよう、遠位から逆向きに入れる方法もある",
+      "その方法の 5 例は、平均 5.8 か月 (3〜8 か月) で元の水準以上の競技に戻った",
+      "手術した 40 例のまとめでは、競技に戻るまで平均 26 週。再び折れることや感染もある",
+    ],
+    groups: GROUPS,
+    hidden: HIDDEN,
+    focus: FOCUS,
+    view: "posterior",
+    measures: [],
+    before: OLECRANON_TIRED,
+    after: { ...OLECRANON_TIRED, ghost: ["ulna_L"], implants: ([1, 2] as const).map((index) => ({ kind: "olecranonStressScrew", side: "L", index })) },
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: ["スクリューの位置・太さ (3.5 mm)・長さ (約 35 mm) は、このモデルの尺骨に収まるように決めた", "ひびの位置と向きは推定値"],
+    en: { name: "Screw fixation of an olecranon stress fracture (left)", summary: "Two headless screws are passed from the tip of the olecranon down the canal, across the crack, and tightened. The bone is shown see-through, from behind.", points: [
+        "Considered when about 3 months of rest fails, when the crack displaces, or when the growth plate does not unite",
+        "Screws are the most common operation, used in 31 of 40 patients (78%)",
+        "Screws with a head can press on the back of the elbow. In a report of 18 patients, 6 had them removed because of hardware problems",
+        "Headless screws are buried in the bone. They can also be placed backwards from the distal side to spare the triceps tendon",
+        "With that method, 5 athletes returned at the same level or higher after a mean of 5.8 months (3 to 8)",
+        "In a review of 40 operated patients, return to sport took a mean of 26 weeks. Refracture and infection can occur",
+      ], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: ["The position, diameter (3.5 mm) and length (about 35 mm) of the screws were chosen to fit inside this model's ulna", "The site and direction of the crack are estimates"] },
   },
   {
     id: "distal-humerus-fracture",
