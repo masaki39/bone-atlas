@@ -383,6 +383,7 @@ export type ImplantSpec =
   | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー
   | { kind: "volarPegs"; side: Side } // その遠位のロッキングスクリュー (4 本)
   | { kind: "medialTibialTray"; side: Side; part: "tray" | "insert" } // 単顆置換の脛骨の受け皿 / ポリエチレン
+  | { kind: "femoralMetastasis"; side: Side } // 大腿骨の転子下の外側の皮質を溶かす転移
   | { kind: "femoralTumor"; side: Side } // 大腿骨遠位の骨幹端の骨腫瘍と、骨の外へ出たかたまり (大きさと形は推定)
   | { kind: "distalFemoralReplacement"; side: Side } // 大腿骨遠位置換: 関節の部品と骨幹をつなぐ金属の胴と、髄腔に入れるステム
   | { kind: "tibialKeel"; side: Side; loose?: boolean } // 人工膝関節の脛骨コンポーネントのキール (受け皿は fractures の material で描く)

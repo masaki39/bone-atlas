@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `femoral-metastasis`, `prophylactic-femoral-nailing`. `lyticFemur(side)` and `femoralMetastasis`.
 - `chopart-dislocation`, `chopart-reduction-pinning`. `chopartDislocation(side, …)` and the implant `chopartWire`.
 - `cavovarus-foot`, `cavovarus-osteotomies`. `cavusFoot(side, …)` and the implant `cavusScrew`.
 - `fdp-avulsion`, `fdp-reattachment`. Ring finger flexor tendon landmarks (`ring_fdp1_L` …), soft tissue `ringFlexor`, implants `ringFdpAnchor` and `ringFdpSuture`.
