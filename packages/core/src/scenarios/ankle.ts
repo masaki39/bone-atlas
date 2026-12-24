@@ -1,4 +1,4 @@
-import { verticalTalus, weberFracture, type WeberType } from "../fracture";
+import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -176,6 +176,8 @@ const TALUS: SceneSpec = { soft: none, heading: -32 };
 const TALUS_FOCUS = ["calcaneal_tuberosity_R", "talar_medial_screw_entry_R", "medial_malleolus_R", "ankle_center_R"];
 const TALUS_HIDDEN = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_L`);
 const talusBroken: SceneSpec = { ...TALUS, fractures: talarNeckFracture("R", { plantar: 14, medial: 3, distal: 3, forward: 1 }) };
+/** Hawkins 分類 (右)。0 は骨折の前 */
+const hawkins = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ ...TALUS, fractures: hawkinsFracture("R", type) });
 /** 距骨の壊死 (右)。滑車のまん中を通る矢状断を内側から見る */
 const talarDead = (m: Parameters<typeof talarNecrosis>[1]): SceneSpec => ({ ...TALUS, showResected: false, fractures: talarNecrosis("R", m) });
 const TALAR_COLLAPSED = talarDead({ stage: "necrosis", collapse: 4 });
@@ -2145,6 +2147,58 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the injury",
       afterLabel: "Injured",
       assumptions: ["The displacement (body plantarflexed 14°; foot 3 mm medial, 3 mm down and 1 mm forwards) is chosen for illustration", "The fracture is drawn as a flat plane. In practice the dorsomedial neck is often comminuted"],
+    },
+  },
+  {
+    id: "hawkins-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Hawkins 分類 (距骨頸部骨折、右)",
+    name_en: "Hawkins classification of talar neck fractures (right)",
+    summary: "距骨の頸部が折れたとき、まわりの関節がいくつ外れているかで分ける。黄色が距骨体、青が骨頭。右足を内側から見る。型が進むほど距骨へ入る血管が切れ、骨壊死が増える。",
+    points: [
+      "I 型: ずれがない。骨壊死は 0〜13%",
+      "II 型: 距骨下関節 (距骨と踵骨の間) がずれるか外れる。骨壊死は 20〜50%",
+      "III 型: 足関節も外れ、距骨体が脛骨の下から出る。骨壊死は 20〜100% と報告の幅が広い",
+      "IV 型: 骨頭も舟状骨から外れる。Canale と Kelly があとから加えた型で、まれ。骨壊死は 70〜100%",
+      "骨壊死の割合は報告による差が大きい。型は見通しの目安で、1 人ひとりの経過を決めるものではない",
+    ],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: hawkins(0),
+    steps: () => ([1, 2, 3] as const).map(hawkins),
+    after: hawkins(4),
+    stepLabels: ["I 型: ずれなし", "II 型: 距骨下関節", "III 型: 足関節も", "IV 型: 距舟関節も"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から IV 型へ順に進むという意味ではない",
+      "骨折の面と骨片の動き (II 型の距骨体の底屈 14°、III・IV 型の距骨体は後ろの内側へ約 36 mm、IV 型の骨頭は上へ約 17 mm など) は、図示のために決めた値。外れる向きは実際にはさまざま",
+      "骨頭と距骨体の砕け、内果の骨折、靱帯と血管は描いていない",
+    ],
+    en: {
+      name: "Hawkins classification of talar neck fractures (right)",
+      summary: "Talar neck fractures are grouped by how many of the surrounding joints are dislocated. The body is yellow and the head blue; the right foot is seen from its inner side. With each type more vessels to the talus are torn, and osteonecrosis becomes more common.",
+      points: [
+        "Type I: undisplaced. Osteonecrosis in 0–13%",
+        "Type II: the subtalar joint (between talus and calcaneus) is subluxed or dislocated. Osteonecrosis in 20–50%",
+        "Type III: the ankle is dislocated too, and the body comes out from under the tibia. Reports of osteonecrosis range widely, from 20 to 100%",
+        "Type IV: the head is also dislocated from the navicular. A rare type added later by Canale and Kelly. Osteonecrosis in 70–100%",
+        "Rates of osteonecrosis differ greatly between reports. The type is a guide to prognosis and does not decide the course in one person",
+      ],
+      steps: ["Type I: undisplaced", "Type II: subtalar joint", "Type III: ankle as well", "Type IV: talonavicular joint as well"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type IV in order",
+        "The fracture plane and movements (body plantarflexed 14° in type II; body about 36 mm backwards and medially in types III and IV; head about 17 mm up in type IV, and so on) are chosen for illustration. The direction of dislocation varies",
+        "Comminution of the head and body, medial malleolar fractures, ligaments and vessels are not drawn",
+      ],
     },
   },
   {
