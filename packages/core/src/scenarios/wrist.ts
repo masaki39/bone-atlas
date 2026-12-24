@@ -1,4 +1,4 @@
-import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -39,6 +39,10 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+const CAPITATE_TINT = { capitate_L: "#8fc3e8" };
+/** 舟状骨と有頭骨の骨折。有頭骨の頭が 180 度回る (左) */
+const SCAPHOCAPITATE: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 10, gap: 1.5 }), capitateNeckFracture("L", 180)], soft: none, tint: CAPITATE_TINT };
+const SCAPHOCAPITATE_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "carpal_tunnel_L"];
 
 /** 尺骨突き上げ症候群 (左) */
 /** 遠位橈尺関節症と 2 つの手術 (左)。手の甲の側から見る */
@@ -972,6 +976,76 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The position, length and diameter of the screw are chosen to fit this model"],
     },
+  },
+  {
+    id: "scaphocapitate-syndrome",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "舟状骨有頭骨症候群 (左、有頭骨の頭の 180° 回転)",
+    name_en: "Scaphocapitate syndrome (left, capitate head rotated 180°)",
+    summary: "手首を強く反らす外力で舟状骨と有頭骨が折れ、有頭骨の頭がその場で上下さかさまになる。丸い関節面が指の側を、折れた面が手首の側を向く。水色が有頭骨。手のひらの側から見た図。",
+    points: [
+      "手根骨の骨折の約 0.6% とまれ。月状骨のまわりの脱臼の一種で、高い所からの転落や交通事故で起こる",
+      "反った手首で、有頭骨の首が橈骨の背側の縁に当たって折れ、手首が戻るときに頭がさらに回ると考えられている",
+      "Fenton 症候群ともいう。脱臼が自然に戻り、X 線では舟状骨の骨折だけに見えることがある",
+      "有頭骨の近位の端が丸くなく、四角く見えたら疑う。CT で頭の向きを確かめる",
+      "さかさまの頭は、ギプスでは戻らない。骨がつかないことや、のちの関節症につながる",
+      "有頭骨の単独の骨折はさらに少なく、手根骨の骨折の約 0.3%",
+    ],
+    groups: GROUPS,
+    focus: SCAPHOCAPITATE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, tint: CAPITATE_TINT },
+    after: SCAPHOCAPITATE,
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["有頭骨の骨折線の高さ (近位から約 8 mm)", "頭はその場で 180° 回し、ほかの向きのずれは付けていない", "舟状骨の骨折線と、遠位の骨片の傾き (10°)・開き (1.5 mm)。靱帯の損傷は描いていない"],
+    en: { name: "Scaphocapitate syndrome (left, capitate head rotated 180°)", summary: "A force that bends the wrist far back breaks the scaphoid and the capitate, and the capitate head turns upside down in place. Its round joint surface faces the fingers and its broken surface faces the forearm. The capitate is light blue. Seen from the palm.", points: [
+        "Rare, about 0.6% of carpal fractures. It is a variant of perilunate injury, caused by falls from height or traffic accidents",
+        "The capitate neck is thought to break against the dorsal rim of the radius in the extended wrist, and the head turns further as the wrist comes back",
+        "Also called Fenton syndrome. The dislocation may reduce by itself, leaving what looks like a scaphoid fracture alone on X-ray",
+        "Suspect it when the proximal end of the capitate looks square rather than round. CT confirms which way the head faces",
+        "A head that is upside down does not return in a cast. It can lead to nonunion and later arthritis",
+        "Isolated capitate fractures are even rarer, about 0.3% of carpal fractures",
+      ], beforeLabel: "Before injury", afterLabel: "Fractured", assumptions: ["The level of the capitate fracture (about 8 mm from the proximal end)", "The head is turned 180° in place, without other displacement", "The scaphoid fracture line and the tilt (10°) and gap (1.5 mm) of its distal fragment. Ligament injuries are not drawn"] },
+  },
+  {
+    id: "scaphocapitate-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "舟状骨有頭骨症候群の整復とスクリュー固定 (左)",
+    name_en: "Reduction and screw fixation of scaphocapitate syndrome (left)",
+    summary: "手の甲の側から開き、さかさまになった有頭骨の頭を元の向きへ戻す。有頭骨と舟状骨を、骨に埋まる頭のないスクリューで留める。2 つの骨を透かして、手の甲の側から見た図。",
+    points: [
+      "頭には軟部組織がほとんど付いていないので、残ったつながりを傷めないように戻す",
+      "有頭骨を先に合わせると、舟状骨を合わせる土台になる",
+      "スクリューは遠位から入れると、月状骨と向き合う頭の関節軟骨を傷めない",
+      "骨片が小さければ鋼線で留める。切れた靱帯があれば縫う",
+      "頭は血流が乏しく、骨の壊死や骨がつかないことがある。ただし、壊死は思われていたより少ないという見方もある",
+      "手術のあと約 5 年追った 1 例では、有頭骨にも舟状骨にも壊死はなかった",
+    ],
+    groups: GROUPS,
+    focus: SCAPHOCAPITATE_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: SCAPHOCAPITATE,
+    after: { fractures: [scaphoidWaistFracture("L"), capitateNeckFracture("L")], soft: none, tint: CAPITATE_TINT, ghost: ["scaphoid_L", "capitate_L"], implants: [{ kind: "capitateScrew", side: "L" }, { kind: "scaphoidScrew", side: "L" }] },
+    steps: (_, after) => [0, 1].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["有頭骨の頭を 180° 戻し、舟状骨も合わせる", "有頭骨に、遠位から頭へ向けてスクリューを入れる", "舟状骨にもスクリューを入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの本数 (有頭骨 1 本)・太さ (有頭骨 2.5 mm)・長さ・位置。有頭骨に 2 本使った報告もある", "有頭骨の骨折線の高さ"],
+    en: { name: "Reduction and screw fixation of scaphocapitate syndrome (left)", summary: "The wrist is opened from the back of the hand and the upside-down capitate head is turned back. The capitate and scaphoid are held with headless screws buried in the bone. Both bones are see-through, seen from the back of the hand.", points: [
+        "The head has hardly any soft tissue attached, so remaining connections are spared while it is turned back",
+        "Aligning the capitate first gives a base for aligning the scaphoid",
+        "Passing the screw from the distal side spares the cartilage of the head that faces the lunate",
+        "Small fragments are held with wires. Torn ligaments are repaired",
+        "The head has a poor blood supply, so bone death or nonunion can occur, although bone death may be less common than once thought",
+        "One patient followed for about 5 years after surgery had no bone death in the capitate or the scaphoid",
+      ], steps: ["Turn the capitate head back 180° and align the scaphoid", "Place a screw in the capitate, from distal towards the head", "Place a screw in the scaphoid too"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The number (one in the capitate), diameter (2.5 mm in the capitate), length and position of the screws. Two in the capitate have also been reported", "The level of the capitate fracture"] },
   },
   {
     id: "scaphoid-nonunion",
