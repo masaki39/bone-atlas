@@ -433,6 +433,7 @@ export type ImplantSpec =
   | { kind: "pclChipScrew"; side: Side } // 後十字靱帯の付着部の骨片を、うしろから留めるスクリュー
   | { kind: "hoffaScrew"; side: Side; index: 1 | 2 } // 大腿骨外側顆の後ろの骨片を、前から留めるスクリュー
   | { kind: "aiisScrew"; side: Side; index: 1 | 2 } // はがれた下前腸骨棘の骨端を留めるスクリュー
+  | { kind: "osAcromialeFixation"; side: Side; part: "screws" | "wire" } // 肩峰骨を留める 2 本の中空スクリューと、中を通して 8 の字に締めた鋼線
   | { kind: "ischialScrew"; side: Side; index: 1 | 2 } // はがれた坐骨結節の骨端を留めるスクリュー
   | { kind: "hamstringAnchors"; side: Side } // ハムストリングの腱を坐骨結節に縫い付けるアンカーと糸
   | { kind: "femoralAugmentationPlate"; side: Side } // 髄内釘を残して外側に足すプレートと、釘をよけるスクリュー

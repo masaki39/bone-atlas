@@ -1,4 +1,4 @@
-import { proximalHumeralPhysealFracture, acromioplasty, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -113,6 +113,10 @@ const impinging = (m: { deg?: number; spur?: boolean; bursa?: boolean; shaved?: 
     ...(m.bursa ? [{ kind: "subacromialBursa" as const, side: "L" as const }] : []),
   ],
 });
+
+/** 肩峰骨 (左)。真上から見る */
+const OS_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "cc_coracoid_top_L", "greater_tuberosity_L"];
+const osAcromion = (m?: { gap?: number; tilt?: number }): SceneSpec => ({ soft: none, showResected: false, fractures: [osAcromiale("L", m)] });
 
 /** 石灰性腱炎 (左) */
 const CALCIFIC_FOCUS = ["supraspinatus6_L", "acromion_inferior_L", "cuff_lateral1_L", "glenoid_center_L"];
@@ -2207,5 +2211,77 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Decompressed",
       assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the bursa and spur", "How much of the acromion is shaved (about 4 mm at the front edge)", "The coracoacromial ligament is not drawn"],
     },
+  },
+  {
+    id: "os-acromiale",
+    category: "disease",
+    topic: "deformity",
+    region: "shoulder",
+    name_ja: "肩峰骨 (左、メソ型)",
+    name_en: "Os acromiale (left, meso type)",
+    summary: "成長とともに 1 つになるはずの肩峰の骨が癒合せず、前の部分が線維や軟骨でつながったまま残る。左肩を真上から見た図で、上が背中の側。",
+    points: [
+      "肩峰は 15〜18 歳に現れるいくつかの骨の核が、25 歳ごろまでに癒合してできる。癒合しなかった場所で、前からプレ型・メソ型・メタ型に分ける。メソ型 (この図) がいちばん多い",
+      "見つかる割合は 1〜15% と、集団によって幅がある。両側にあることも多い (33〜62%)",
+      "多くは症状がなく、偶然見つかる",
+      "三角筋に引かれて前の骨が動くと、下を通る腱板がはさまれて痛む。腕を上げる動作や、夜に痛みが出る",
+      "正面の X 線では見落としやすい。脇の下から撮る軸位像でよく見える。肩峰の骨折とまちがえないようにする",
+      "まず手術以外の治療を 6 か月以上続ける",
+    ],
+    groups: GROUPS,
+    focus: OS_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "superior",
+    measures: [],
+    before: osAcromion(),
+    after: osAcromion({ gap: 3, tilt: 8 }),
+    beforeLabel: "癒合した肩峰",
+    afterLabel: "肩峰骨",
+    assumptions: ["癒合していない線の位置と向き、すき間の幅 (3 mm)。実際は線維や軟骨で埋まっている", "前の骨の下がり (8°)"],
+    en: { name: "Os acromiale (left, meso type)", summary: "The bone centres of the acromion should join into one during growth. Here they have not, and the front part stays attached only by fibrous tissue and cartilage. The left shoulder is seen from directly above, with the back at the top.", points: [
+        "The acromion forms from several bone centres that appear at 15–18 years and join by about 25. Depending on where they fail to join, it is called pre, meso or meta type from front to back. The meso type (shown here) is the most common",
+        "It is found in 1–15% of people, depending on the population, and is often on both sides (33–62%)",
+        "Most have no symptoms and it is found by chance",
+        "When the deltoid pulls on a mobile front fragment, the rotator cuff below is pinched. It hurts when raising the arm and at night",
+        "It is easily missed on a frontal X-ray. The axillary view, taken through the armpit, shows it best. It should not be mistaken for an acromion fracture",
+        "Treatment without surgery is tried first for at least 6 months",
+      ], beforeLabel: "Fused acromion", afterLabel: "Os acromiale", assumptions: ["The position and direction of the unfused line and the width of the gap (3 mm). In reality it is filled with fibrous tissue and cartilage", "The downward tilt of the front fragment (8°)"] },
+  },
+  {
+    id: "os-acromiale-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "肩峰骨の固定術 (左、スクリューと鋼線)",
+    name_en: "Fixation of an os acromiale (left, screws and wire)",
+    summary: "癒合していない所を新しくし、うしろから前へ 2 本の中空スクリューを入れる。その中に鋼線を通し、肩峰の上で交差させて締める。肩甲骨は透かし、左肩を真上から見た図。上が背中の側。",
+    points: [
+      "手術以外の治療で痛みがとれないときや、前の骨の動きが大きく腱板断裂を伴うときに考える",
+      "小さいプレ型は取り除くことが多い。大きいメソ型を取ると三角筋の付く所を失うので、留めて癒合させることが多い",
+      "鋼線は、三角筋が前の骨を下へ引く力に抵抗する",
+      "癒合の割合は、スクリューと鋼線を組み合わせた報告で 7 肩のうち 6 肩。鋼線だけでは 5 肩のうち 1 肩だった (少数の報告)",
+      "金具が皮膚のすぐ下にあり、あとで抜くことがある。スクリューで 38%、ピン (キルシュナー鋼線) で 88%",
+      "肩鎖関節は前の骨を支えている。鎖骨の端を切り取ると、不安定になったり血の流れが悪くなったりするおそれがある",
+    ],
+    groups: GROUPS,
+    focus: OS_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "superior",
+    measures: [],
+    before: osAcromion({ gap: 3, tilt: 8 }),
+    steps: () => [osAcromion(), { ...osAcromion(), ghost: ["scapula_L"], implants: [{ kind: "osAcromialeFixation", side: "L", part: "screws" }] }],
+    after: { ...osAcromion(), ghost: ["scapula_L"], implants: [{ kind: "osAcromialeFixation", side: "L", part: "screws" }, { kind: "osAcromialeFixation", side: "L", part: "wire" }] },
+    stepLabels: ["すき間の線維を取り除いて骨の面を新しくし、前の骨を元の高さに戻す", "中が空洞のスクリュー 2 本を、うしろから前へ入れる", "スクリューの中に鋼線を通し、肩峰の上で交差させて締める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "癒合していない線の位置、すき間 (3 mm) と傾き (8°)", "スクリューの位置・長さ・向き (太さは 4 mm) と、鋼線の通り道", "骨移植と三角筋の縫い付けは描いていない"],
+    en: { name: "Fixation of an os acromiale (left, screws and wire)", summary: "The unfused surfaces are freshened and two cannulated screws are placed from back to front. Wires are passed through them, crossed over the acromion and tightened. The scapula is transparent and the left shoulder is seen from directly above, with the back at the top.", points: [
+        "Considered when pain persists despite other treatment, or when a very mobile fragment comes with a rotator cuff tear",
+        "Small pre-type fragments are often removed. Removing a large meso-type fragment costs the deltoid its attachment, so it is usually fixed until it joins",
+        "The wire resists the downward pull of the deltoid on the front fragment",
+        "Union was reported in 6 of 7 shoulders with screws and wire together, but in 1 of 5 with wire alone (small series)",
+        "The hardware lies just under the skin and is sometimes removed later: 38% with screws and 88% with pins (Kirschner wires)",
+        "The acromioclavicular joint supports the front fragment. Resecting the end of the clavicle may make it unstable or reduce its blood supply",
+      ], steps: ["Clear the fibrous tissue, freshen the bone and lift the front fragment level", "Insert two cannulated screws from back to front", "Pass wires through the screws, cross them over the acromion and tighten"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position of the unfused line, the gap (3 mm) and the tilt (8°)", "The position, length and direction of the screws (4 mm in diameter) and the path of the wire", "Bone grafting and reattachment of the deltoid are not drawn"] },
   },
 ];
