@@ -3338,6 +3338,23 @@ export function anteriorTibialTranslation(side: Side, forward: number): Fracture
   return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
 }
 
+/** Segond 骨折の骨片: 脛骨の外側の縁の、関節面のすぐ下。ガーディ結節と腓骨頭の間 (大きさは推定) */
+const SEGOND_CHIP: CutPlane[] = [{ n: [0.949, -0.316, 0], k: 32.6 }, { n: [0, -1, 0], k: -1 }, { n: [0, 1, 0], k: -13 }, { n: [0, 0, 1], k: -6 }, { n: [0, 0, -1], k: -9 }];
+/** 前外側靱帯: 大腿骨の外側上顆のすぐ上うしろから、脛骨の外側の縁まで (脛骨の座標。推定) */
+export const ANTEROLATERAL_LIGAMENT: [Local, Local] = [[41.2, 36, -9], [37.6, -5, 1.5]];
+/** 骨片を外側から留めるスクリュー (入口, 先)。推定 */
+export const SEGOND_SCREW: [Local, Local] = [[36.6, -7, 1.5], [6, -10, -1]];
+
+/**
+ * Segond 骨折: 膝が内へねじれ、前外側靱帯に引かれて脛骨の外側の縁がはがれる。前十字靱帯の断裂を伴い、下腿が前へずれる。
+ * amount: 骨片の動き (1 で外へ 4 mm・上へ 4 mm、上の縁が外へ 8° 開く)、forward: 下腿の前へのずれ (mm)。動きの量は推定
+ */
+export function segondFracture(side: Side, m: { amount?: number; forward?: number } = {}): FractureSpec[] {
+  const { amount = 1, forward = 0 } = m;
+  const [tibia, ...rest] = anteriorTibialTranslation(side, forward);
+  return [{ ...tibia, fragments: [{ planes: SEGOND_CHIP, pivot: [36, -6, 1.5], rotate: [0, 0, -8 * amount], shift: [4 * amount, 4 * amount, forward] }, ...tibia.fragments] }, ...rest];
+}
+
 /** 後十字靱帯の付着部の骨片: 脛骨のうしろの縁の、左右の関節面の間のくぼみ (大きさは推定) */
 const PCL_CHIP: CutPlane[] = [{ n: [0, 0.641, -0.769], k: 9 }, { n: [0, 0, -1], k: 8 }, { n: [0, 1, 0], k: -10 }, { n: [1, 0, 0], k: -9.5 }, { n: [-1, 0, 0], k: -8.5 }];
 /** 骨片をうしろから留めるスクリュー (入口, 先)。脛骨の座標。推定 */

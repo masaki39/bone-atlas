@@ -1,4 +1,4 @@
-import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -156,6 +156,11 @@ const COMPARTMENT: Pick<ScenarioDef, "region" | "groups" | "focus" | "hidden" | 
 const PCL_FOCUS = ["pcl_femur_L", "pcl_femur_exit_L", "pcl_tibia_entry_L"];
 const PCL_HIDDEN = ["patella_R", "patella_L", "femur_R", "tibia_R", "fibula_R"];
 const pclTorn: SceneSpec = { fractures: anteriorTibialTranslation("L", -10), soft: none, jointLigaments: [{ kind: "pcl", side: "L", torn: true }] };
+
+/** Segond 骨折 (左) */
+const SEGOND_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "acl_femur_exit_L"];
+const segond = (amount: number): SceneSpec => ({ soft: none, fractures: segondFracture("L", { amount, forward: 6 * amount }), jointLigaments: [{ kind: "anterolateral", side: "L" }, amount ? { kind: "acl", side: "L", torn: true } : { kind: "acl", side: "L" }] });
+const segondBroken = segond(1);
 
 /** 後十字靱帯の脛骨付着部の裂離骨折 (左) */
 const PCL_GHOST = ["femur_L", "tibia_L", "fibula_L"];
@@ -1964,6 +1969,72 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Torn",
       assumptions: ["The forward slide of the tibia (7 mm), the thickness of the ligament, and the site and shape of the tear are chosen for illustration", "The attachments are fitted to this model from average proportions in the literature", "The patella, posterior cruciate ligament and menisci are not drawn"],
     },
+  },
+  {
+    id: "segond-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "Segond 骨折 (脛骨外側縁の裂離骨折、左)",
+    name_en: "Segond fracture (left)",
+    summary: "膝が内へねじれ、外側の靱帯 (前外側靱帯) に引かれて、脛骨の外側の縁が薄くはがれる。前十字靱帯も切れて、脛骨が前へずれている。膝蓋骨は外してある。",
+    points: [
+      "この小さな骨片は、前十字靱帯断裂の目印。X 線で見つけたら MRI で関節の中を調べる",
+      "骨片があるとき前十字靱帯も切れている割合は、75% までとする報告から、ほぼ全例とする報告まである。逆に、前十字靱帯断裂の中でこの骨折があるのは 2.4〜9% と少ない",
+      "骨片は、ガーディ結節のすぐうしろ、関節面のすぐ下にある。膝の正面の X 線で見える",
+      "外側半月板の断裂を伴うことが多い",
+      "どの組織に引かれてはがれるかは、まだ意見が分かれている (前外側靱帯、腸脛靱帯の深い層、関節包)",
+    ],
+    groups: GROUPS,
+    focus: SEGOND_FOCUS,
+    hidden: PCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: segond(0),
+    after: segondBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨片の大きさ (上下約 12 mm、前後約 15 mm) と動き (外へ 4 mm、上へ 4 mm)", "脛骨が前へずれる量 (6 mm)。内へのねじれは描いていない", "前外側靱帯の太さと付着部の位置"],
+    en: { name: "Segond fracture (left)", summary: "As the knee twists inward, the anterolateral ligament pulls a thin flake of bone off the outer edge of the tibia. The anterior cruciate ligament is also torn and the tibia has slid forward. The patella is removed.", points: [
+        "This small fragment is a sign of an anterior cruciate ligament tear. When it is seen on X-ray, MRI is used to look inside the joint",
+        "With the fragment present, reports of a cruciate tear range from up to 75% to almost always. Conversely, only 2.4 to 9% of cruciate tears have this fracture",
+        "The fragment lies just behind Gerdy's tubercle and just below the joint surface. It is seen on the front X-ray of the knee",
+        "Lateral meniscal tears are often associated",
+        "Which tissue pulls the fragment off is still debated: the anterolateral ligament, the deep layer of the iliotibial band or the capsule",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The size (about 12 mm high and 15 mm from front to back) and movement (4 mm outward and 4 mm up) of the fragment", "The forward slide of the tibia (6 mm). Its inward rotation is not drawn", "The width and attachments of the anterolateral ligament"] },
+  },
+  {
+    id: "segond-fixation-acl-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "Segond 骨折の固定と前十字靱帯再建術 (左)",
+    name_en: "Segond fracture fixation with anterior cruciate ligament reconstruction (left)",
+    summary: "前十字靱帯を再建するときに、外側の骨片も元の位置に戻してスクリューで留める。膝蓋骨は外し、骨は透かして描いた。",
+    points: [
+      "中心になるのは前十字靱帯の再建。骨片を直さなくても、再建後の安定性や再手術の割合は悪くならないとする総説があり、固定は必須ではない",
+      "骨片が 2 cm² 以下なら糸やアンカー、それより大きければ中空スクリューで留める、という目安がある",
+      "手術の前に膝の回旋の不安定さが強かった 12 人の報告では、骨片の修復と再建を合わせて行い、2 年後まで再断裂がなかった",
+      "半月板の断裂があれば同時に治療する",
+    ],
+    groups: GROUPS,
+    focus: SEGOND_FOCUS,
+    hidden: PCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...segondBroken, ghost: PCL_GHOST },
+    steps: (_, after) => [1, 2].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    after: { ...segond(0), jointLigaments: [{ kind: "anterolateral", side: "L" }], ghost: PCL_GHOST, implants: [{ kind: "segondScrew", side: "L" }, { kind: "aclTunnels", side: "L" }, { kind: "aclGraft", side: "L" }] },
+    stepLabels: ["骨片を戻し、外側からスクリューで留める", "前十字靱帯の付着部へ骨孔を作る", "腱を通し、両端を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定と再建のあと",
+    assumptions: [STEP_ASSUMPTION, "骨片の大きさとずれ", "スクリューの太さ (4 mm)・長さ (約 31 mm)・向き。図の骨片はアンカーで留めることも多い大きさ", "骨孔と移植腱の太さ、ボタンとスクリューの大きさ", "膝を伸ばした姿勢で描いているが、手術では曲げて行う"],
+    en: { name: "Segond fracture fixation with anterior cruciate ligament reconstruction (left)", summary: "When the anterior cruciate ligament is reconstructed, the lateral fragment is also put back and fixed with a screw. The patella is removed and the bones are drawn transparent.", points: [
+        "Reconstruction of the cruciate ligament is the main step. A systematic review found no worse stability or revision rate when the fragment was left unrepaired, so fixing it is optional",
+        "One guide is to use sutures or an anchor for fragments of 2 cm² or less and cannulated screws for larger ones",
+        "In a report of 12 patients with marked rotational instability before surgery, fragment repair was combined with reconstruction, and none had torn the graft again at two years",
+        "Meniscal tears are treated in the same operation",
+      ], steps: ["Return the fragment and fix it with a screw from the lateral side", "Drill tunnels at the attachments of the anterior cruciate ligament", "Pass the tendon and fix both ends"], beforeLabel: "Before surgery", afterLabel: "Fixed and reconstructed", assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment", "The diameter (4 mm), length (about 31 mm) and direction of the screw. A fragment of this size is often held with an anchor instead", "The width of the tunnels and graft, and the size of the button and screw", "The knee is drawn straight, but surgery is done with it bent"] },
   },
   {
     id: "acl-reconstruction",

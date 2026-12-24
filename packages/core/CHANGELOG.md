@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `segond-fracture` and `segond-fixation-acl-reconstruction`, with `segondFracture`, the `anterolateral` ligament and the `segondScrew` implant.
 - `pcl-avulsion-fracture` and `pcl-avulsion-screw-fixation`, with `pclAvulsionFracture` and the `pclChipScrew` implant.
 - `crescent-fracture` and `crescent-fracture-fixation`, with `crescentFracture` and the `posteriorIliacScrew` implant.
 - `baastrup-disease` and `spinous-process-partial-resection`, with `spinousProcessTrim` and the `interspinous` mass site.
