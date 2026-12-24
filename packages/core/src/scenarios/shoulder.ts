@@ -128,6 +128,9 @@ const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferi
 const massiveTorn: SceneSpec = { ...MASSIVE_VIEW, fractures: [shoulderArthropathy("L", { rise: 4.5 })], jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true, retracted: true }, { kind: "infraspinatus", side: "L", torn: true, retracted: true }] };
 
 /** 肩甲下筋: 肩甲骨の前の面にあるので、骨は透かさない。肩甲骨の面に正対して見る */
+/** 大胸筋 (左)。前から見る */
+const PEC_FOCUS = ["clavicle_medial_end_L", "greater_tuberosity_L", "acromion_inferior_L", "biceps_long14_L"];
+const pec = (state: { torn?: boolean } = {}, fixed = false): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "pectoralisMajor", side: "L", ...state }], ...(fixed && { implants: [{ kind: "pectoralisButtons", side: "L" }] }) });
 const SUBSCAP_FOCUS = ["subscapularis2_L", "subscapularis10_L", "acromion_inferior_L", "greater_tuberosity_L"];
 const SUBSCAP_VIEW: SceneSpec = { soft: none, heading: -28 };
 const subscapTorn: SceneSpec = { ...SUBSCAP_VIEW, jointLigaments: [{ kind: "subscapularis", side: "L", torn: true }] };
@@ -2286,6 +2289,50 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "The hardware lies just under the skin and is sometimes removed later: 38% with screws and 88% with pins (Kirschner wires)",
         "The acromioclavicular joint supports the front fragment. Resecting the end of the clavicle may make it unstable or reduce its blood supply",
       ], steps: ["Clear the fibrous tissue, freshen the bone and lift the front fragment level", "Insert two cannulated screws from back to front", "Pass wires through the screws, cross them over the acromion and tighten"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position of the unfused line, the gap (3 mm) and the tilt (8°)", "The position, length and direction of the screws (4 mm in diameter) and the path of the wire", "Bone grafting and reattachment of the deltoid are not drawn"] },
+  },
+  {
+    id: "pectoralis-major-rupture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "大胸筋腱断裂 (左、胸骨頭)",
+    name_en: "Pectoralis major tendon rupture (left, sternal head)",
+    summary: "ベンチプレスでバーを下ろすときなど、伸ばされながら強く力を入れたときに、大胸筋の腱が上腕骨から剥がれる。胸骨から来る部分が先に切れて胸の側へ縮む。左胸を前から見た図 (濃い赤が胸骨頭、うすい赤が鎖骨頭)。",
+    points: ["若い男性に多い。608 件の集計では、原因の 49% がベンチプレス", "341 件のうち、胸骨頭と鎖骨頭の両方が 55%、胸骨頭だけが 44%、鎖骨頭だけは 1%", "2 つの頭は 1 本の腱になって、大結節から下りる骨の稜 (結節間溝のすぐ外側) に付く", "急に「ブチッ」と感じ、胸や腕に皮下出血が出る。脇の前のふくらみがなくなり、腕を内へ寄せる力とひねる力が落ちる", "どこで切れたか (筋、筋と腱の境目、骨の付着部) を MRI で確かめる。骨の付着部で剥がれたものは縫い付けやすい"],
+    groups: GROUPS,
+    focus: PEC_FOCUS,
+    hidden: ["clavicle_R", "scapula_R", "humerus_R"],
+    view: "anterior",
+    measures: [],
+    before: pec(),
+    after: pec({ torn: true }),
+    beforeLabel: "正常",
+    afterLabel: "断裂 (胸骨頭)",
+    assumptions: ["筋の形・厚さと、胸の側の付く位置。胸骨と肋骨のモデルがないので宙に浮いて見える", "縮む量 (約 45 mm)", "腱のねじれ (下の線維ほど上に付く) は描いていない"],
+    en: { name: "Pectoralis major tendon rupture (left, sternal head)", summary: "The tendon pulls off the humerus when the muscle contracts hard while being stretched, for example as the bar is lowered in a bench press. The part from the sternum tears first and retracts towards the chest. The left chest is seen from the front (dark red: sternal head, light red: clavicular head).", points: ["Most patients are young men. In pooled data on 608 injuries, 49% were caused by the bench press", "Of 341 ruptures, 55% involved both heads, 44% only the sternal head and 1% only the clavicular head", "The two heads join into one tendon that inserts on the crest below the greater tuberosity, just lateral to the bicipital groove", "A sudden pop is followed by bruising of the chest and arm. The front fold of the armpit is lost, and adduction and internal rotation become weak", "MRI shows where the tear is: in the muscle, at the muscle-tendon junction or at the bone. Avulsions from the bone are the easiest to reattach"], beforeLabel: "Normal", afterLabel: "Ruptured (sternal head)", assumptions: ["The shape and thickness of the muscle and its attachment to the chest. The model has no sternum or ribs, so the muscle appears to float", "How far the tendon retracts (about 45 mm)", "The twist of the tendon (lower fibres inserting higher) is not drawn"] },
+  },
+  {
+    id: "pectoralis-major-repair",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "大胸筋腱の縫着術 (左、皮質ボタン)",
+    name_en: "Pectoralis major tendon repair (left, cortical buttons)",
+    summary: "縮んだ胸骨頭の腱を鎖骨頭の下から引き出し、上腕骨の付着部へ糸 (青) と 3 個のボタンで留める。左胸を前から見た図 (濃い赤が胸骨頭、うすい赤が鎖骨頭)。",
+    points: ["若く活動的な人の完全断裂と、胸骨頭が付着部から剥がれたものでよく行う。体力の必要が少ない人では手術をしないこともある", "三角筋と大胸筋の間から入る。縮んだ胸骨頭は、残った鎖骨頭の内側の縁の下にもぐっている", "骨への留め方は、骨の溝と孔に糸を通す方法、アンカー、皮質ボタンがある。どれが優れるかは定まっていない", "6 週を超えて慢性になると癒着して引き出しにくく、移植腱が要ることがある", "術後は 6 週ほど三角巾で守り、力を入れる運動は 3 か月ごろから、全面的な復帰は 6 か月ごろを目安にする"],
+    groups: GROUPS,
+    focus: PEC_FOCUS,
+    hidden: ["clavicle_R", "scapula_R", "humerus_R"],
+    view: "anterior",
+    measures: [],
+    before: pec({ torn: true }),
+    after: pec({}, true),
+    steps: () => [pec()],
+    stepLabels: ["縮んだ胸骨頭を引き出し、付着部まで寄せる", "3 個のボタンと糸で上腕骨に留める"],
+    beforeLabel: "断裂",
+    afterLabel: "縫着後",
+    assumptions: [STEP_ASSUMPTION, "筋の形・厚さと、縮む量", "ボタンの位置・大きさと、糸の掛け方", "胸骨と肋骨は描いていない"],
+    en: { name: "Pectoralis major tendon repair (left, cortical buttons)", summary: "The retracted sternal head is drawn out from beneath the clavicular head and fixed to its attachment on the humerus with sutures (blue) and three buttons. The left chest is seen from the front (dark red: sternal head, light red: clavicular head).", points: ["Commonly done for complete ruptures and avulsions of the sternal head in young, active people. Those with low demands may be treated without surgery", "The approach is between the deltoid and pectoralis major. The retracted sternal head lies beneath the medial border of the intact clavicular head", "The tendon can be fixed through a bone trough and tunnels, with anchors or with cortical buttons. None has been shown to be clearly best", "After about 6 weeks the tear is considered chronic. Adhesions make the tendon hard to mobilise, and a graft may be needed", "The arm is kept in a sling for about 6 weeks. Strengthening starts at about 3 months, with full activity at about 6 months"], beforeLabel: "Ruptured", afterLabel: "Repaired", steps: ["Mobilise the retracted sternal head and bring it to its attachment", "Fix it to the humerus with three buttons and sutures"], assumptions: [STEP_ASSUMPTION_EN, "The shape and thickness of the muscle and how far it retracts", "The position and size of the buttons and the suture pattern", "The sternum and ribs are not drawn"] },
   },
   {
     id: "lesser-tuberosity-fracture",

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pectoralis-major-rupture`, `pectoralis-major-repair`. `pectoralisPoint(head, s, t)`; joint ligament kind `pectoralisMajor` (`torn` / `moved`) and the implant `pectoralisButtons`.
 - `mcp-dorsal-dislocation`, `mcp-dislocation-open-reduction`. `mcpDislocation(side, {extension, proximal, dorsal})`; joint ligament kind `mcpVolarPlate` (`moved` / `released`).
 - `radioulnar-synostosis`, `synostosis-derotation-osteotomy`. `radioulnarSynostosis(side, pronation, derotated)`; implants `radioulnarBridge`, `synostosisWires`.
 - `femoral-neck-osteoid-osteoma`, `osteoid-osteoma-ablation`. Implants `osteoidOsteoma`, `ablationNeedle`, `ablationElectrode`; `neckWindow(side)` opens the front of the proximal femur.
