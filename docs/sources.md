@@ -821,6 +821,12 @@
 | 有鈎骨骨折と手根中手関節の不安定性の手術 | 細いスクリュー、不安定なら鋼線。45 例中 39 例で鋼線を追加 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
 | 同じ手術の後療法 | シーネ 2 週、装具 4 週、鋼線は 6 週で抜去 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
 | 同じ手術の成績 | 3 週以内の整復でおおむね良好。亜脱臼が残った 1 例は成績不良 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
+| 立方骨骨折の頻度 | 10 万人に年 1.8 人 (英国) | 一致 (全文) | [PMC6379735](https://pmc.ncbi.nlm.nih.gov/articles/PMC6379735) |
+| くるみ割り骨折の機序 | 底屈・前足部の外転と軸圧で、踵骨と第4・第5中足骨にはさまれる | 一致 (全文) | [PMC6379735](https://pmc.ncbi.nlm.nih.gov/articles/PMC6379735)・[PMC5961267](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267) |
+| 立方骨骨折の手術の目安 | 外側柱の短縮 > 3 mm、関節面のずれ > 1 mm。短縮 1 mm からとする意見もある | 一致 (全文) | [PMC6379735](https://pmc.ncbi.nlm.nih.gov/articles/PMC6379735)・[PMC4899596](https://pmc.ncbi.nlm.nih.gov/articles/PMC4899596) |
+| 立方骨骨折の創外固定 | 踵骨と第4・第5中足骨のピン。6–8 週 | 一致 (全文) | [PMC5961267](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267) |
+| 立方骨骨折の保存治療 | ずれの無いものは免荷ギプス 4–6 週 | 一致 (全文) | [PMC5961267](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961267) |
+| 立方骨をまたぐプレート | 踵骨前方突起から第4中足骨へ。4 か月で抜去した 1 例 | 一致 (全文) | [PMC12393304](https://pmc.ncbi.nlm.nih.gov/articles/PMC12393304) |
 
 ## 作者が確認した推定値
 
