@@ -509,12 +509,17 @@ export class AtlasViewer {
   /** ランドマークの (変形後の) 骨ローカル座標。 */
   landmarkLocal = (id: string): Vec3 => {
     const l = this.atlas!.landmark(id);
-    const bent = this.fractures.find((x) => x.bone === l.bone && (x.bend || x.turn || x.bump || x.flatten || x.tether || x.twist || x.waist || x.neck));
-    const axes = bent ? fractureAxes(this.atlas!, bent) : null;
-    if (bent && axes) return bendPoint(bent, axes, l.position);
     const m = this.morphs.get(l.bone);
     const f = m ? this.boneFrame(l.bone) : null;
-    return m && f ? morphPoint(m, f, l.position) : l.position;
+    const bent = this.bent(l.bone, l.position);
+    return bent === l.position && m && f ? morphPoint(m, f, l.position) : bent;
+  };
+
+  /** 骨の曲がりのあとの骨ローカル座標。 */
+  private bent = (bone: string, p: Vec3): Vec3 => {
+    const bent = this.fractures.find((x) => x.bone === bone && (x.bend || x.turn || x.bump || x.flatten || x.tether || x.twist || x.waist || x.neck));
+    const axes = bent ? fractureAxes(this.atlas!, bent) : null;
+    return bent && axes ? bendPoint(bent, axes, p) : p;
   };
 
   /** 骨の上の点が乗っている座標系 (切除で分かれた部分を考える)。 */
@@ -611,6 +616,7 @@ export class AtlasViewer {
     return {
       atlas: this.atlas!,
       local: this.landmarkLocal,
+      bend: this.bent,
       segmentFor: this.segmentFor,
       frame: this.boneFrame,
       morph: (b, p) => {

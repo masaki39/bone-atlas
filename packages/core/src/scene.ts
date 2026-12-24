@@ -454,7 +454,7 @@ export type ImplantSpec =
   | { kind: "tibialRegenerate"; side: Side; mature?: boolean } // 脛骨の骨切りの隙間にできる新しい骨。骨片の開きに合わせて伸びる。mature: 硬くなった骨 (やわらかい骨に重ねる)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
-  | { kind: "growthPlate"; side: Side; at?: "humerus" | "femur" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle" } // 成長軟骨 (骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
+  | { kind: "growthPlate"; side: Side; at?: "humerus" | "femur" | "femurBar" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle" } // 成長軟骨 (骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
   | { kind: "femoralHeadScrew"; side: Side; index: 1 | 2 } // 大腿骨頭骨折の骨片を留める、頭のないスクリュー
   | { kind: "accessoryNavicular"; side: Side; /** つなぎ目の軟骨が傷んでいる */ inflamed?: boolean } // 外脛骨 (II 型)。舟状骨結節に薄い軟骨でつながる小さな骨
   | { kind: "accessoryNavicularAnchor"; side: Side } // 外脛骨を取ったあと、後脛骨筋腱を舟状骨に縫い付けるアンカーと糸
@@ -472,7 +472,8 @@ export type ImplantSpec =
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー
   | { kind: "tibialPhysisPin"; side: Side; index: 1 | 2 } // 脛骨近位骨端線損傷を、骨幹端の内側 (1) と外側 (2) から留める鋼線
-  | { kind: "guidedGrowthPlate"; side: Side } // 脛骨近位の内側の成長軟骨をまたぐ 2 穴のプレートとスクリュー (成長を抑えて外反を治す)
+  | { kind: "physealBar"; side: Side; fat?: boolean } // 大腿骨遠位の成長軟骨の外側をまたぐ骨の橋 (fat: 橋を削った穴に詰めた脂肪)。成長軟骨の残りは growthPlate の femurBar
+  | { kind: "guidedGrowthPlate"; side: Side; bone?: "femur" } // 脛骨近位 (bone: "femur" なら大腿骨遠位)の内側の成長軟骨をまたぐ 2 穴のプレートとスクリュー (成長を抑えて外反を治す)
   | { kind: "metaphysealScrew"; side: Side; index: 1 | 2 } // 大腿骨遠位の骨幹端の骨片を、成長軟骨に平行に留めるスクリュー
   | { kind: "hemiHamateScrew"; side: Side; index: 1 | 2 } // 中節骨にはめた有鈎骨の移植骨を留めるスクリュー
   | { kind: "epiphysealScrew"; side: Side } // 脛骨遠位の骨端を、成長軟骨に平行に留めるスクリュー

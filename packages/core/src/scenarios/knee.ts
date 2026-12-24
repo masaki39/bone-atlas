@@ -1,4 +1,4 @@
-import { anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -78,6 +78,15 @@ const COZEN = { opening: 8, valgus: 12 };
 const COZEN_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "popliteal_artery8_L"];
 const cozen = (m: { opening?: number; valgus?: number } = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], fractures: proximalTibialValgus("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
 const withPlate = (spec: SceneSpec): SceneSpec => ({ ...spec, ghost: ["patella_L", "tibia_L"], implants: [...spec.implants!, { kind: "guidedGrowthPlate", side: "L" }] });
+/** 大腿骨遠位の外側の骨の橋 (左) と、その切除。角度は推定 */
+const BAR_VALGUS = 12;
+/** 矯正のあとに残る外反。報告された矯正の量 (平均 7.6° と 10.0°) に合わせて、完全には戻さない */
+const BAR_LEFT = 3;
+const BAR_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "femoral_metaphyseal_screw2_L"];
+const barKnee = (m: { valgus?: number; resected?: boolean; bar?: boolean; fat?: boolean; plate?: boolean } = {}): SceneSpec => ({
+  soft: none, overlays: OVERLAYS, ghost: m.plate ? ["patella_L", "femur_L"] : ["patella_L"], showResected: false, fractures: physealBar("L", m),
+  implants: [{ kind: "growthPlate", side: "L", at: m.bar || m.resected ? "femurBar" : "femur" }, ...(m.bar || m.fat ? [{ kind: "physealBar" as const, side: "L" as const, ...(m.fat ? { fat: true } : {}) }] : []), ...(m.plate ? [{ kind: "guidedGrowthPlate" as const, side: "L" as const, bone: "femur" as const }] : [])],
+});
 /** ブラント病 (左) と骨切り。角度は推定 */
 const blount = (m: Parameters<typeof blountTibia>[1] = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], showResected: false, fractures: blountTibia("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
 const BLOUNT_CUT = { amount: 1, wedge: 26, external: 14 };
@@ -1369,6 +1378,50 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The position, direction and diameter (6.5 mm) of the screws and the shape of the metaphyseal fragment"],
     },
+  },
+  {
+    id: "physeal-bar",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "骨端線の早期閉鎖による外反膝 (左、大腿骨遠位)",
+    name_en: "Physeal bar with progressive valgus (left distal femur)",
+    summary: "けがのあと、成長軟骨 (青) の外側に骨の橋 (橙) ができ、そこだけ伸びなくなる。内側は伸び続けるので、膝がしだいに外反する。左膝を正面から見た図。",
+    points: ["橋の場所で変形が決まる。外側なら外反、内側なら内反し、成長軟骨の全体が閉じれば脚が短くなる", "原因は骨折、感染、腫瘍、放射線、成長軟骨を貫いた金属など", "骨端線の損傷のうち、成長が止まるのは 10% まで。大腿骨の遠位と脛骨の近位は起こりやすく、伸びる量も大きいので変形が目立つ", "X 線では、成長軟骨を横切る骨や、傾いた成長停止線で気づく。橋の場所と広さは CT か MRI で調べる", "骨端線のけがのあとは、骨がついたあとも X 線で追う。早く見つけるほど、残った成長を治療に使える"],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: BAR_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: barKnee(),
+    after: barKnee({ bar: true, valgus: BAR_VALGUS }),
+    beforeLabel: "骨折が治ったころ",
+    afterLabel: "橋ができて外反が進んだ状態",
+    assumptions: [CHILD_BONES[0], "橋の位置・大きさ・形と、外反の角度 (12°)", "伸びた分の長さは描いていない。成長軟骨のすぐ上で曲げて表した"],
+    en: { name: "Physeal bar with progressive valgus (left distal femur)", summary: "After an injury, a bridge of bone (orange) forms across the outer part of the growth plate (blue) and that part stops growing. The inner side keeps growing, so the knee drifts into valgus. The left knee is seen from the front.", points: ["The position of the bar decides the deformity: valgus on the lateral side, varus on the medial side, and shortening when the whole plate closes", "Causes include fracture, infection, tumour, radiation and metal passed through the growth plate", "Growth arrest follows up to 10% of growth plate injuries. It is more likely at the distal femur and proximal tibia, and because these grow the most the deformity is more marked", "Radiographs may show bone crossing the plate or a tilted growth arrest line. CT or MRI shows where the bar is and how large it is", "After a growth plate injury, radiographs continue even once the bone has healed. The earlier a bar is found, the more remaining growth can be used for treatment"], beforeLabel: "When the fracture has healed", afterLabel: "Bar formed, valgus progressed", assumptions: [CHILD_BONES[1], "The position, size and shape of the bar and the valgus angle (12°)", "Growth in length is not drawn. The deformity is shown as a bend just above the growth plate"] },
+  },
+  {
+    id: "physeal-bar-resection",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "骨の橋の切除と成長の誘導 (左、大腿骨遠位)",
+    name_en: "Physeal bar resection with guided growth (left distal femur)",
+    summary: "成長軟骨をまたぐ骨の橋を外側から削り取り、また橋ができないように脂肪 (黄) を詰める。内側には 2 穴のプレートを当てて成長を抑え、外側が伸びるのを待つ。左膝を正面から見た図。",
+    points: ["橋が成長軟骨の面積の 50% 未満で、成長が 2 年以上 (または 2 cm 以上) 残っているときに考える", "詰めるものは脂肪のほか、骨セメントや骨ろうも使う。脂肪は支える力が弱い", "27 例の比較では、切除だけだと角度はほとんど変わらず (平均 −0.8°)、成長の誘導を加えると平均 7.6° 戻った", "外反が 10° を超えるなら、成長の誘導を加えるという意見がある。骨切りを同時に行うかは意見が分かれる", "橋が再びできることがある。成長が終わるまで、脚の向きと長さを追う", "橋が 50% を超えるか、成長がほとんど残っていなければ、残りの成長軟骨を閉じるか、骨切りで治す"],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: BAR_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: barKnee({ bar: true, valgus: BAR_VALGUS }),
+    after: barKnee({ resected: true, fat: true, plate: true, valgus: BAR_LEFT }),
+    steps: () => [barKnee({ resected: true, valgus: BAR_VALGUS }), barKnee({ resected: true, fat: true, valgus: BAR_VALGUS }), barKnee({ resected: true, fat: true, plate: true, valgus: BAR_VALGUS })],
+    stepLabels: ["外側から、骨の橋を正常な成長軟骨が見えるまで削り取る", "削った穴に脂肪を詰める", "内側の成長軟骨をまたいで、プレートを 2 本のスクリューで留める", "外側が伸びるにつれて、外反が戻る"],
+    beforeLabel: "手術前",
+    afterLabel: "成長で戻った状態",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "橋と削る範囲の形・大きさ。実際は、橋だけを小さな窓から削る", "プレートとスクリューの位置・太さ・長さ", "外反の角度 (12°) と、成長のあとに残る角度 (3°)。伸びた分の長さは描いていない"],
+    en: { name: "Physeal bar resection with guided growth (left distal femur)", summary: "The bridge of bone across the growth plate is removed from the lateral side, and fat (yellow) is packed in to keep it from forming again. A two-hole plate on the medial side restrains growth there while the lateral side catches up. The left knee is seen from the front.", points: ["Considered when the bar covers less than 50% of the growth plate and at least 2 years (or 2 cm) of growth remain", "Besides fat, bone cement or bone wax is used as filler. Fat gives little structural support", "In a comparison of 27 patients, resection alone hardly changed the angle (mean −0.8°), whereas adding guided growth corrected it by a mean of 7.6°", "Some surgeons add guided growth when the deformity exceeds 10°. Whether to do an osteotomy at the same time is debated", "The bar can form again. Alignment and leg length are followed until growth ends", "If the bar covers more than 50% or little growth remains, the rest of the growth plate is closed or the bone is cut and realigned"], steps: ["Remove the bar from the lateral side until healthy growth plate is seen", "Pack fat into the cavity", "Fix a plate across the medial growth plate with two screws", "The valgus corrects as the lateral side grows"], beforeLabel: "Before surgery", afterLabel: "After growth has corrected it", assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The shape and size of the bar and of the bone removed. In practice only the bar is removed, through a small window", "The position, diameter and length of the plate and screws", "The valgus angle (12°) and the angle left after growth (3°). Growth in length is not drawn"] },
   },
   {
     id: "baker-cyst",

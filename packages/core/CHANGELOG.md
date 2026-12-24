@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `physeal-bar`, `physeal-bar-resection`. New implant kind `physealBar`; `guidedGrowthPlate` takes `bone: "femur"`; growth plates follow a bent bone.
 - `pes-anserine-bursitis`. New soft tissue `pesAnserinus`.
 - `external-snapping-hip` and `snapping-hip-release`. New soft tissue `snappingBand`.
 - `iliotibial-band-syndrome` and `iliotibial-band-release`. New `kneeFlexion` (bends the knee) and soft tissue `iliotibialBand`.
