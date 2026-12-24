@@ -1070,6 +1070,8 @@
 | 先天性橈尺骨癒合症の手術の目安 | 回内 60° を超えるもの | 一致 (全文) | [PMC11593211](https://pmc.ncbi.nlm.nih.gov/articles/PMC11593211)・[PMC13081135](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081135) |
 | 橈尺骨癒合症の Cleary–Omer 分類 | 1 型 線維性、2 型 骨性、3 型 後方脱臼、4 型 前方脱臼 | 一致 (全文) | [PMC12149165](https://pmc.ncbi.nlm.nih.gov/articles/PMC12149165) |
 | 回旋骨切りの鋼線を抜く時期 | 約 4 週 | 一致 (全文) | [PMC13544674](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544674)・[PMC12149165](https://pmc.ncbi.nlm.nih.gov/articles/PMC12149165) |
+| MP 関節の脱臼の見分け方 | 単純は中手骨にほぼ垂直、複雑はほぼ平行。皮膚のくぼみは複雑脱臼のしるし | 一致 (全文) | [PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482)・[PMC8930320](https://pmc.ncbi.nlm.nih.gov/articles/PMC8930320) |
+| MP 関節の観血的整復後の固定 | 30° 屈曲で 2 週間 | 一致 (全文) | [PMC8930320](https://pmc.ncbi.nlm.nih.gov/articles/PMC8930320)・[PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482) |
 
 ## 作者が確認した推定値
 

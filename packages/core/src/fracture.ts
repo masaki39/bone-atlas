@@ -2993,6 +2993,15 @@ export function rheumatoidFingers(side: Side, m: { drift?: number; flexion?: num
   });
 }
 
+// ------------------------------------------------------------ 示指の MP 関節の背側脱臼
+
+/** 掌側板の通り道 (示指の MP 関節の座標系。[u, a])。home: もとの位置、trapped: 中手骨頭の背側へ回り込んで、関節にはさまった位置 (推定) */
+export const MCP_VOLAR_PLATE = { home: [[13, 5.4], [8, 6.9], [2, 7.9], [-3, 6.4], [-7, 5]], trapped: [[17, -5.6], [13, -5.9], [8.5, -6.3], [4.5, -6.9], [1, -7.2]] } as const;
+/** 示指の MP 関節の背側脱臼。extension: 反る角度 (度)、proximal・dorsal: 基節骨が近位・背側へずれる量 (mm) */
+export function mcpDislocation(side: Side, m: { extension?: number; proximal?: number; dorsal?: number } = {}): FractureSpec {
+  return { bone: `finger2_${side}`, frame: `finger2Mp_${side}`, osteotomy: true, fragments: [{ planes: [], pivot: [1, -4, 0], rotate: [m.extension ?? 0, 0, 0], shift: [0, m.proximal ?? 0, -(m.dorsal ?? 0)] }] };
+}
+
 // ------------------------------------------------------------ 母指
 
 const THUMB_FRAME = "thumbAxis";

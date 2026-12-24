@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -776,6 +776,7 @@ export class Implants {
       case "flexorDigitorum":
       case "palmarCord":
       case "peronealTendons":
+      case "mcpVolarPlate":
       case "thumbExtensor":
       case "firstCompartment":
       case "plantarFascia":
@@ -1668,6 +1669,8 @@ export class Implants {
         return this.addPlantarPlate(ctx, spec.side, !!spec.torn);
       case "plantarFascia":
         return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
+      case "mcpVolarPlate":
+        return this.addMcpVolarPlate(ctx, spec.side, !!spec.moved, !!spec.released);
       case "thumbExtensor":
         return this.addThumbExtensor(ctx, spec.side, spec.moved ? "moved" : spec.torn ? "torn" : "whole");
       case "firstCompartment":
@@ -4601,6 +4604,24 @@ export class Implants {
       flap(0.72, 1, (t) => 4 * (1 - t) ** 2);
     } else flap(0, 1, () => 0);
     this.attach(ctx, `radius_${side}`, ctx.local(`first_compartment3_3_${side}`), g);
+  }
+
+  /** 示指の MP 関節の掌側板 (青)。trapped: 骨頭の背側へ回ってはさまる。split: 縦に割って左右に分ける (幅・厚さ・位置は推定) */
+  private addMcpVolarPlate(ctx: SceneContext, side: Side, trapped: boolean, split: boolean): void {
+    const f = limbAxes(ctx.atlas, `finger2Mp_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `mcp-volar-plate-${side}`;
+    const line = trapped ? MCP_VOLAR_PLATE.trapped : MCP_VOLAR_PLATE.home;
+    // 割れ目は、はさまっている間だけ骨頭の両脇へ広がる
+    for (const s of split ? [-1, 1] : [0]) {
+      const q = line.map(([u, a], i): BellyPoint => {
+        const open = !split ? 0 : trapped ? 3 + 2.6 * Math.sin((Math.PI * i) / (line.length - 1)) : 2.9;
+        return { p: v3(fromLocal(f, [1 + s * open, u, a])), w: split ? 2.3 : 5.2, h: 0.9 };
+      });
+      g.add(new THREE.Mesh(bellyTube(q, v3(f.left), [1, 1]), this.materials.meniscus));
+    }
+    this.attach(ctx, `metacarpal2_${side}`, fromLocal(f, [1, 4, 0]), g);
   }
 
   /** 長母指伸筋腱 (EPL) と示指伸筋腱 (EIP。青)。末節骨に付く側は、骨に付いて動く。切れた端の位置・編み込みの幅は推定 */
