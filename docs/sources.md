@@ -794,6 +794,12 @@
 | 腰椎のダンベル型腫瘍の全摘 | 椎間関節切除 10/10、温存 1/9 (11%) | 一致 (全文) | [PMC9694687](https://pmc.ncbi.nlm.nih.gov/articles/PMC9694687) |
 | 同 関節切除と固定 | 腰椎の関節切除は不安定になりうるため固定を加える | 一致 (全文) | [PMC9694687](https://pmc.ncbi.nlm.nih.gov/articles/PMC9694687) |
 | 同 筒を使う方法 | 固定なしで不安定・再発なし (46 人) | 一致 (全文) | [PMC9678369](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678369) |
+| 早期発症側弯症の定義 | 10 歳より前 | 一致 (全文) | [PMC10570638](https://pmc.ncbi.nlm.nih.gov/articles/PMC10570638)・[PMC11721779](https://pmc.ncbi.nlm.nih.gov/articles/PMC11721779) |
+| 幼い時期の固定 | 胸郭不全・呼吸不全のおそれ | 一致 (全文) | [PMC11721779](https://pmc.ncbi.nlm.nih.gov/articles/PMC11721779) |
+| 成長ロッドの延長の間隔 | 従来型は約 6 か月ごとに手術。磁石型は平均 2 か月ごと (別の報告は約 3 か月) | 一致 (全文)。3 か月は検索の要約 | [PMC11721779](https://pmc.ncbi.nlm.nih.gov/articles/PMC11721779)・[PMC6908445](https://pmc.ncbi.nlm.nih.gov/articles/PMC6908445) |
+| 磁石型の成績 (504 人) | Cobb 68.2° → 36.6°、T1–S1 +27.1 mm | 一致 (全文) | [PMC9188689](https://pmc.ncbi.nlm.nih.gov/articles/PMC9188689) |
+| 磁石型の合併症 | 累積 42.4%、予定外の再手術 26.7% | 一致 (全文) | [PMC6908445](https://pmc.ncbi.nlm.nih.gov/articles/PMC6908445) |
+| ロッドの本数 | 1 本と 2 本で合併症・予定外手術に差なし | 一致 (全文) | [PMC10570638](https://pmc.ncbi.nlm.nih.gov/articles/PMC10570638) |
 
 ## 作者が確認した推定値
 

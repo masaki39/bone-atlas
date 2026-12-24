@@ -188,6 +188,11 @@ const AIS_LENKE1: Pose = scoliosis([{ upper: "T5", lower: "T12", cobb: 50, conve
 const tethered = (cobb: number): Pose => scoliosis([{ upper: "T5", lower: "T12", cobb, convex: "R" }], { thoracicHypokyphosis: 22 });
 const TETHER: ImplantSpec[] = [...vertebraRange("T5", "T12").map((bone): ImplantSpec => ({ kind: "tetherScrew", bone, side: "R" })), { kind: "tether", side: "R" }];
 
+/** 早期発症側弯症と、上下の端だけを留める成長ロッド */
+const early = (cobb: number): Pose => scoliosis([{ upper: "T5", lower: "T12", cobb, convex: "R" }], { thoracicHypokyphosis: 12 });
+const GROWING_ANCHORS = bilateralScrews(["T3", "T4", "L2", "L3"]).filter((x) => x.kind === "screw" && x.side === "L");
+const GROWING_RODS: ImplantSpec[] = [{ kind: "rod", side: "L", diameter: 4.5, growing: true }];
+
 const OVF_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "wedge", amount: 0.45 }], tint: { L1: "#f2b8a0" } };
 const BURST_L1: SceneSpec = {
   morphs: [{ bone: "L1", kind: "burst", amount: 0.4, retropulsion: 6 }],
@@ -1222,6 +1227,43 @@ const DEFS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION],
     beforeLabel: "Cobb 50°",
     afterLabel: "矯正後",
+  },
+  {
+    id: "growing-rods",
+    category: "surgery",
+    topic: "correction",
+    region: "thoracic",
+    name_ja: "早期発症側弯症の成長ロッド (磁石で伸ばす型)",
+    name_en: "Growing rods for early-onset scoliosis (magnetically controlled)",
+    summary: "10 歳より前に始まる側弯症で、背骨をつながずに成長を残して矯正する。カーブの上と下の端だけを留めたロッドを、途中の筒 (磁石で伸びる部分) で少しずつ伸ばす。うしろから見た図。",
+    points: [
+      "幼いうちに長く固定すると、胸と肺が育たず呼吸の障害につながる。そのため、成長が終わるころまで固定を待つ",
+      "上下の端だけを骨に留め、途中の背骨には触れない。触れると骨がついて、伸びなくなりやすい",
+      "手術で伸ばす型は約 6 か月ごとに手術が要る。磁石の型は、外来で約 2–3 か月ごとに体の外から伸ばす",
+      "504 人をまとめた報告では、カーブは平均 68° から 37° になり、T1–S1 の長さは 27 mm 伸びた",
+      "合併症は多く、磁石の型の集計で約 42%。留めた所のゆるみ、ロッドの破損、伸びなくなることがある。約 4 人に 1 人が予定外の再手術を受けた",
+    ],
+    groups: ["thoracic", "lumbar", "pelvis", "cervical"],
+    focus: vertebraRange("T2", "L4"),
+    view: "posterior",
+    measures: m("Cobb", "TK", "C7-CSVL"),
+    before: { pose: early(56), overlays: ["coronal"] },
+    after: { pose: early(34), implants: [...GROWING_ANCHORS, ...GROWING_RODS], overlays: ["coronal"] },
+    steps: (before, after) => [
+      { ...before, implants: GROWING_ANCHORS },
+      { ...after, pose: early(42) },
+    ],
+    stepLabels: ["カーブの上と下の椎骨だけにスクリューを入れる", "皮膚の下にロッドを通し、上下を引き離して矯正する", "体の外から磁石で、少しずつロッドを伸ばす"],
+    beforeLabel: "Cobb 56°",
+    afterLabel: "数年後",
+    assumptions: [STEP_ASSUMPTION, "戻る角度 (56° → 42° → 34°)", "ロッドの通り道と、筒の太さ (9 mm)・長さ (70 mm)・位置", "大人の骨の形で描いている。椎骨の成長と、胸郭は描いていない", "凹側 (左) に 1 本だけ入れた形。左右に 2 本入れることも多い"],
+    en: { name: "Growing rods for early-onset scoliosis (magnetically controlled)", summary: "Corrects scoliosis that begins before age 10 without fusing the spine, so that it can keep growing. A rod fixed only at the top and bottom of the curve is lengthened little by little through a housing (the part a magnet extends). Seen from behind.", points: [
+        "A long fusion at a young age stunts the chest and lungs and can lead to respiratory failure, so fusion is delayed until growth is nearly over",
+        "Only the two ends are fixed to bone and the spine between is left untouched. Exposing it tends to make it fuse and stop lengthening",
+        "Traditional rods need an operation about every 6 months. Magnetic rods are lengthened from outside the body in clinic about every 2–3 months",
+        "In a pooled report of 504 patients the mean curve went from 68° to 37°, and T1–S1 grew by 27 mm",
+        "Complications are common: about 42% in a pooled analysis of magnetic rods. They include loosening at the anchors, rod breakage and failure to lengthen. About 1 in 4 needed an unplanned reoperation",
+      ], steps: ["Insert screws only at the top and bottom of the curve", "Pass the rod under the skin and distract the ends to correct the curve", "Lengthen the rod little by little with a magnet outside the body"], beforeLabel: "Cobb 56°", afterLabel: "Years later", assumptions: [STEP_ASSUMPTION_EN, "The correction (56° → 42° → 34°)", "The path of the rod and the diameter (9 mm), length (70 mm) and position of the housing", "Drawn with adult bones. Growth of the vertebrae and the rib cage are not drawn", "A single rod on the concave (left) side. Two rods are also commonly used"] },
   },
   {
     id: "vertebral-body-tethering",

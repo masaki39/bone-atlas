@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `growing-rods`, with a `growing` option on `rod`.
 - `dumbbell-schwannoma` and `dumbbell-schwannoma-resection`, with a `dumbbell` mass site.
 - `atlantoaxial-rotatory-fixation` and `atlantoaxial-traction-reduction`.
 - `vertebral-nonunion` and `vertebral-nonunion-fixation`, with a `cleft` mass site and `vacuum` tissue.
