@@ -848,6 +848,12 @@
 | 橈骨茎状突起の骨片を引く腱 | 腕橈骨筋。近位・外側へ | 一致 (全文) | [PMC2925339](https://pmc.ncbi.nlm.nih.gov/articles/PMC2925339) |
 | 橈骨茎状突起骨折の手術の目安 | ずれ、または関節面の不適合 > 2 mm | 検索の要約で確認 (全文は読めていない) | [PMC7113003](https://pmc.ncbi.nlm.nih.gov/articles/PMC7113003) |
 | 橈骨茎状突起骨折の中空スクリュー | 鋼線で仮固定し、関節鏡と透視で確かめて中空スクリューに置き換える | 検索の要約で確認 (全文は読めていない) | [PMC2504683](https://pmc.ncbi.nlm.nih.gov/articles/PMC2504683) |
+| 人工股関節の脱臼の頻度 | 初回 0.3–10%、再置換で最大 28%。多くは術後 3 か月以内 | 一致 (全文) | [PMC6676097](https://pmc.ncbi.nlm.nih.gov/articles/PMC6676097) |
+| 人工股関節の脱臼の起こる動き | 後方は屈曲と内旋、前方は伸展と外旋 | 一致 (全文) | [PMC6676097](https://pmc.ncbi.nlm.nih.gov/articles/PMC6676097) |
+| 腰椎固定と人工股関節の脱臼 | 相対危険 2.03 | 一致 (全文) | [PMC6676097](https://pmc.ncbi.nlm.nih.gov/articles/PMC6676097) |
+| デュアルモビリティ (くり返す脱臼への再置換) | 再脱臼 2.5%、人工関節内脱臼 1.6% | 一致 (全文) | [PMC8204435](https://pmc.ncbi.nlm.nih.gov/articles/PMC8204435) |
+| デュアルモビリティの骨頭 | 22 か 28 mm。ジャンプ距離と可動域が広がる | 一致 (全文) | [PMC6131116](https://pmc.ncbi.nlm.nih.gov/articles/PMC6131116) |
+| 人工関節内脱臼 | 11 例中 8 例は徒手整復の失敗のあと。徒手整復では治せない | 一致 (全文) | [PMC11732184](https://pmc.ncbi.nlm.nih.gov/articles/PMC11732184) |
 
 ## 作者が確認した推定値
 

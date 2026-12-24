@@ -55,6 +55,7 @@ describe("scenarios", () => {
     expect(opened.morphs).toBeUndefined();
   });
 
+  const EXCHANGED: Record<string, string[]> = { "dual-mobility-revision": ["acetabularCup", "hipHead"] };
   it("steps: every move has a label in both languages, and an implant never leaves again", () => {
     const stepped = SCENARIOS.filter((s) => s.steps);
     expect(stepped.map((s) => s.id)).toContain("acdf");
@@ -64,7 +65,10 @@ describe("scenarios", () => {
       const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => !["wornJoint", "elbowSpur", "acSpur", "ankleSpur", "femoralTumor"].includes(i.kind)).map((i) => JSON.stringify(i)));
       // 再置換で抜く、ゆるんだ部品 (loose) だけは途中で消える。手術のあとには残らない
       const loose = (k: string) => k.includes('"loose":true');
-      for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1].filter((k) => !loose(k))) expect(placed[i], s.id).toContain(k);
+      // ゆるんでいない部品を入れ替える再置換では、最初の段階で決まった部品だけが抜ける
+      const swapped = (i: number, k: string) => i === 1 && (EXCHANGED[s.id] ?? []).includes(JSON.parse(k).kind);
+      for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1].filter((k) => !loose(k) && !swapped(i, k))) expect(placed[i], s.id).toContain(k);
+      if (EXCHANGED[s.id]) expect(placed[0].filter((k) => !placed[1].includes(k)).map((k) => JSON.parse(k).kind), s.id).toEqual(EXCHANGED[s.id]);
       if (s.category === "surgery") expect((placed.at(-1) ?? []).filter(loose), s.id).toEqual([]);
     }
   });

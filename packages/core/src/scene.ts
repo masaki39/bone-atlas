@@ -310,8 +310,8 @@ export type ImplantSpec =
   | { kind: "epiphysisScrew"; side: Side; length: number } // 大腿骨頭すべり症の in situ 固定。骨端の中心を、成長軟板に直角に通る
   | { kind: "femoralNeckScrew"; side: Side; /** 1: 下 (内側皮質の上), 2: 上後方, 3: 上前方 */ index: 1 | 2 | 3 } // 頸部骨折のスクリュー
   | { kind: "hipStem"; side: Side; /** long: 骨折を越える長い先細りのステム (再置換用) */ long?: boolean; /** ゆるんで大腿骨から離れ、骨盤の側に残る */ loose?: boolean } // 人工骨頭・人工股関節の大腿骨ステム
-  | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number; /** ゆるんだステムと一緒に骨盤の側に残る */ loose?: boolean }
-  | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; label?: boolean } // 人工股関節の臼蓋カップとライナー
+  | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number; /** ゆるんだステムと一緒に骨盤の側に残る */ loose?: boolean; /** デュアルモビリティ: 小さな骨頭を包む、動くポリエチレンの大きな球の直径 mm */ dual?: number }
+  | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; /** デュアルモビリティ: 内側を磨いた金属の殻だけのカップ (head はポリエチレンの球の直径) */ dual?: boolean; label?: boolean } // 人工股関節の臼蓋カップとライナー
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
   | { kind: "elasticNail"; side: Side; from: "lateral" | "medial" } // 小児の大腿骨骨幹部骨折の弾性髄内釘。膝の上の外側か内側から入れる
   | { kind: "femoralShaftNail"; side: Side } // 大腿骨骨幹部の長い髄内釘
