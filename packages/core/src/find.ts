@@ -155,6 +155,8 @@ const MORE_LINKS: Record<string, string[]> = {
   latarjet: ["anterior-shoulder-dislocation", "bankart-lesion"],
   "lower-trapezius-transfer": ["massive-cuff-tear"],
   "proximal-humerus-plating": ["neer-classification"],
+  "ankle-fixation": ["weber-classification"],
+  "syndesmotic-fixation": ["weber-classification"],
   "biceps-tenodesis": ["biceps-long-head-rupture", "slap-lesion"],
   "radial-head-arthroplasty": ["radial-head-fracture"],
   "capitellar-osteochondral-transplantation": ["capitellar-ocd"],

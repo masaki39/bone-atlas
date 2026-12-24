@@ -1112,6 +1112,31 @@ export function ankleFracture(side: Side, m: { external?: number; valgus?: numbe
   ];
 }
 
+/** 前下脛腓靱帯の付着部 (約 -357〜-365) より下の横骨折と、上の短い斜骨折 (位置と向きは推定) */
+const WEBER_A: CutPlane = { n: [-0.1, 0.995, 0], k: -370.5 };
+const WEBER_C: CutPlane = { n: [-0.35, 0.937, 0], k: -293.5 };
+/** Weber 分類の図で、折れた外果の側に付ける色 */
+export const WEBER_TINT = "#e9b949";
+
+export type WeberType = "A" | "B" | "bimalleolar" | "C";
+/**
+ * 外果骨折の Weber 分類。腓骨が折れる高さが、脛腓靱帯結合より下なら A、同じ高さなら B、上なら C。
+ * bimalleolar は、内果も折れて不安定になった B。動きの量は推定。
+ */
+export function weberFracture(side: Side, type: WeberType): FractureSpec[] {
+  const tint = WEBER_TINT;
+  const fibula = (...fragments: FragmentSpec[]): FractureSpec => ({ bone: `fibula_${side}`, fragments });
+  if (type === "A") {
+    const foot: FragmentSpec = { planes: [], pivot: [0, -358, -2], rotate: [0, 0, -7], shift: [-1, -0.5, 0] };
+    return [fibula({ planes: [WEBER_A] }, { ...foot, tint }), ...movedFoot(side, foot)];
+  }
+  if (type === "B") return [fibula({ planes: [LATERAL_MALLEOLUS] }, { planes: [], pivot: [20, -365, -10], rotate: [0, 6, 0], shift: [1, 1.5, -2.5], tint })];
+  if (type === "bimalleolar") return ankleFracture(side, { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }).map((x) => (x.bone === `fibula_${side}` ? fibula(x.fragments[0], { ...x.fragments[1], tint }) : x));
+  const move = { external: 10, valgus: 4, lateral: 7 };
+  const [tibia, , ...foot] = ankleFracture(side, move);
+  return [tibia, fibula({ planes: [WEBER_C] }, { planes: [], pivot: [22, -305, -15], rotate: [0, move.external, 8], shift: [2.5, 3, -2.5], tint }), ...foot];
+}
+
 /** メゾヌーヴ骨折の腓骨の面: 腓骨頭の約 6 cm 遠位の長い斜骨折 (表側が近位。推定) */
 const MAISONNEUVE_FIBULA: CutPlane = { n: [0.2, 0.6, 0.775], k: -43.4 };
 /** 脛骨と腓骨をつなぐスクリュー (入口, 先)。関節面の約 2 cm と 3.5 cm 近位で、腓骨の外後ろから脛骨の中心へ (推定) */

@@ -1118,6 +1118,9 @@
 | Schatzker の型の割合 | 188 件の CT で I 12、II 74、III 29、IV 15、V 30、VI 28。同じ型でも前寄りと後ろ寄りがある | 一致 (全文)。原著の 70 件は II 25%・III 36% で、報告によって違う | [PMC5002333](https://pmc.ncbi.nlm.nih.gov/articles/PMC5002333)、[PMC8858541](https://pmc.ncbi.nlm.nih.gov/articles/PMC8858541) |
 | Neer 分類 | 骨頭・大結節・小結節・骨幹の 4 つのうち、1 cm を超えて離れるか 45° を超えて傾いた部分の数で分ける。線の本数は数えない | 一致 (全文)。基準が便宜上の値であることも同じ総説の記述。原著 (Neer 1970, J Bone Joint Surg Am 52:1077–89) は読めておらず未照合 | [PMC12532694](https://pmc.ncbi.nlm.nih.gov/articles/PMC12532694)、[PMC12756843](https://pmc.ncbi.nlm.nih.gov/articles/PMC12756843) |
 | Neer 分類の外反陥入型 | 骨頭が結節の間にはまり込み、結節が開く。関節窩との接触は残り、骨頭壊死は 26% | 一致 (全文) | [PMC12532694](https://pmc.ncbi.nlm.nih.gov/articles/PMC12532694) |
+| Weber 分類 | 腓骨の骨折が脛腓靱帯結合より下は A、同じ高さは B、上は C。メゾヌーヴ骨折は C。内果・後果は見ない | 一致 (全文)。原著 (Danis 1949、Weber 1966) は読めておらず未照合 | [PMC8152437](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152437)、[PMC13663405](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663405) |
+| 同 靱帯結合の損傷 | A は 1% 未満、B は 40〜52%、C は 80〜92% | 一致 (全文)。2 つの総説の値を幅で書いた (8152437 は「最大」40%・80%) | [PMC13663405](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663405)、[PMC8152437](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152437) |
+| 同 割合と機序 | 3952 例で A 31%・B 42%・C 19%。A は回外・内転の力 | 一致 (全文) | [PMC7203210](https://pmc.ncbi.nlm.nih.gov/articles/PMC7203210) |
 
 ## 作者が確認した推定値
 
