@@ -60,6 +60,13 @@ const TB_T11: SceneSpec = {
   tint: { T11: BONE_TINT, T12: BONE_TINT },
 };
 
+/** 骨のつかない L1 の椎体。立つとつぶれ (wedge)、寝るとすき間 (cleft) が開く */
+const nonunionL1 = (wedge: number, cleft: number): SceneSpec => ({
+  morphs: [{ bone: "L1", kind: "wedge", amount: wedge }],
+  tint: { L1: BONE_TINT },
+  soft: { masses: [{ bone: "L1", site: "cleft", tissue: "vacuum", size: cleft }] },
+});
+
 /** 強直性脊椎炎の背骨 (胸椎の後弯が強く、腰椎の前弯が減っている)。gap: T11/12 が前へ口を開いた角度 */
 const bamboo = (gap: number): SceneSpec => ({
   pose: mergePoses(changeLordosis(-22), changeKyphosis(12), { joints: { T11: { flexion: -gap, discHeight: gap * 0.05 } } }),
@@ -139,6 +146,77 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["Depth of endplate destruction (28% and 32% of the body height), disc collapse (80%) and added flexion (10°)", "Size and position of the abscess"],
     },
     assumptions: ["終板破壊の深さ (椎体高の 28%・32%)、椎間板高の減少 (80%)、加えた屈曲 (10°)", "膿瘍の大きさと位置"],
+  },
+  {
+    id: "vertebral-nonunion",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    name_ja: "椎体偽関節 (キュンメル病、L1)",
+    name_en: "Vertebral nonunion of L1 (Kümmell disease)",
+    summary: "骨粗鬆症で折れた椎体の骨がつかず、中にすき間 (黒) が残った状態。寝るとすき間が開いて高さが戻り、立つとつぶれて背中が曲がる。正中で切って左から見た図。",
+    points: [
+      "軽いけがのあと、数週から数か月たってから椎体がつぶれてくる。血の通わなくなった骨が治らないためと考えられている",
+      "起き上がる、立つ、歩くときに痛みが強い。椎体の中が動くため",
+      "寝た姿勢と立った姿勢の X 線を比べると、動きが分かる。1 枚だけでは見逃しやすい",
+      "すき間には気体か液体がたまる。CT や MRI で、すき間の広がりと後ろの壁を確かめる",
+      "後ろの壁が壊れると、骨片が脊髄を押して麻痺が出ることがある (III 期)",
+    ],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
+    before: nonunionL1(0.22, 1),
+    after: nonunionL1(0.55, 0.55),
+    beforeLabel: "寝たとき",
+    afterLabel: "立ったとき",
+    assumptions: ["つぶれ方 (前壁の高さが、寝て 22%、立って 55% 減る) と、すき間の大きさ・位置", "後ろの壁は保たれた形で描いている (II 期にあたる)"],
+    en: { name: "Vertebral nonunion of L1 (Kümmell disease)", summary: "An osteoporotic fracture has failed to heal, leaving a cleft (black) inside the vertebra. Lying down opens the cleft and restores height; standing collapses it and bends the back. Cut in the midline and seen from the left.", points: [
+        "The vertebra collapses weeks to months after a minor injury. The usual explanation is that bone without a blood supply does not heal",
+        "Pain is worst on getting up, standing and walking, because the inside of the vertebra moves",
+        "Comparing radiographs taken lying down and standing shows the movement. A single film can miss it",
+        "The cleft holds gas or fluid. CT and MRI show how far it extends and whether the posterior wall is intact",
+        "If the posterior wall breaks, fragments can press on the cord and cause paralysis (stage III)",
+      ], beforeLabel: "Lying down", afterLabel: "Standing", assumptions: ["The collapse (loss of anterior height of 22% lying and 55% standing) and the size and position of the cleft", "The posterior wall is drawn intact (corresponding to stage II)"] },
+  },
+  {
+    id: "vertebral-nonunion-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "thoracic",
+    name_ja: "椎体偽関節の椎体形成術と後方固定 (T12–L2)",
+    name_en: "Vertebroplasty with posterior fixation for vertebral nonunion, T12–L2",
+    summary: "つぶれた椎体を体位で起こし、すき間に骨セメントを詰めて、上下の椎体を後ろからスクリューとロッドで留める。ぐらつきの大きい椎体偽関節に行う。",
+    points: [
+      "すき間を埋めて椎体の中の動きを止めることが、痛みの軽くなるおもな仕組みとされる",
+      "ぐらつきが小さく後ろの壁が保たれていれば、セメントを詰めるだけのことも多い",
+      "姿勢による角度の差が 10° を超える、後弯が 30° を超える、神経の症状があるときに、固定や除圧を考えるとする報告がある",
+      "すき間の形によってはセメントが漏れやすい。椎体の外や脊柱管へ出ないように、固めのものをゆっくり入れる",
+      "骨がもろく、スクリューがゆるみやすい。骨粗鬆症の治療を続ける",
+    ],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "left",
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
+    before: { ...nonunionL1(0.55, 0.55), ghost: ["L1"] },
+    after: { morphs: [{ bone: "L1", kind: "wedge", amount: 0.22 }], ghost: ["T12", "L1", "L2"], implants: [{ kind: "cement", bone: "L1", fill: 0.95 }, ...percutaneous(["T12", "L2"])] },
+    steps: (before, after) => [
+      { ...nonunionL1(0.22, 1), ghost: ["L1"] },
+      { ...after, implants: [{ kind: "cement", bone: "L1", fill: 0.95 }] },
+      { ...after, implants: after.implants!.filter((x) => x.kind !== "rod") },
+    ],
+    stepLabels: ["うつ伏せで背を反らし、つぶれた椎体を起こす", "すき間に骨セメントを詰める", "上下の椎体に、小さな切開からスクリューを入れる", "ロッドでつなぐ"],
+    beforeLabel: "手術前 (立位)",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "起こせる高さ (前壁の減りが 55% → 22%)", "セメントの量と形", "固定する範囲 (T12–L2)。骨のもろさによっては、もっと長く固定する"],
+    en: { name: "Vertebroplasty with posterior fixation for vertebral nonunion, T12–L2", summary: "Positioning raises the collapsed vertebra, bone cement fills the cleft, and screws and rods hold the vertebrae above and below from behind. It is used when a vertebral nonunion is markedly unstable.", points: [
+        "Filling the cleft stops the movement inside the vertebra, which is thought to be the main way it relieves pain",
+        "With little instability and an intact posterior wall, cement alone is often enough",
+        "One report considers fixation or decompression when the angle changes by more than 10° with posture, when kyphosis exceeds 30°, or when there are neurological signs",
+        "Some cleft shapes make cement more likely to leak. Thick cement is injected slowly to keep it inside the vertebra and out of the canal",
+        "The bone is fragile and screws loosen easily, so treatment for osteoporosis continues",
+      ], steps: ["Raise the collapsed vertebra by extending the back in the prone position", "Fill the cleft with bone cement", "Insert screws above and below through small incisions", "Join them with rods"], beforeLabel: "Before surgery (standing)", afterLabel: "After surgery", assumptions: [STEP_ASSUMPTION_EN, "The height regained (loss of anterior height from 55% to 22%)", "The amount and shape of the cement", "The levels fixed (T12–L2). Fragile bone may need a longer construct"] },
   },
   {
     id: "ankylosed-spine-fracture",

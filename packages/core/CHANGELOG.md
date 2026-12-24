@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vertebral-nonunion` and `vertebral-nonunion-fixation`, with a `cleft` mass site and `vacuum` tissue.
 - `sacral-chordoma` and `low-sacrectomy`, with a `sacral` mass site and `lowSacrectomy`.
 - `ankylosed-spine-fracture` and `ankylosed-spine-long-fixation`.
 - `vertebral-body-tethering`, with the `tetherScrew` and `tether` implants.
