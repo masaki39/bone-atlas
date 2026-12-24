@@ -979,6 +979,10 @@
 | 肘頭の疲労骨折の手術 | 40 例中スクリュー 31 例 (77.5%)、復帰まで平均 25.7 週。約 3 か月の保存治療のあとに考える | 一致 (全文) | [PMC6176543](https://pmc.ncbi.nlm.nih.gov/articles/PMC6176543) |
 | 頭のあるスクリューの金属の問題 | 18 例中 6 例 | 一致 (全文) | [PMC12573636](https://pmc.ncbi.nlm.nih.gov/articles/PMC12573636) |
 | 遠位から入れるヘッドレススクリュー | 5 例が平均 5.8 か月 (3〜8) で同じ水準以上に復帰 | 一致 (全文) | [PMC10837725](https://pmc.ncbi.nlm.nih.gov/articles/PMC10837725) |
+| 上前腸骨棘の裂離骨折の頻度 | 骨盤の裂離骨折の 32% (下前腸骨棘 46%) | 一致 (全文) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) |
+| 上前腸骨棘の裂離骨折のずれ | 下へ 2 cm、前へ 0.8 cm (手術した 1 例) | 一致 (全文) | [PMC9134483](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134483) |
+| 上前腸骨棘の裂離骨折の復帰 | 手術 16 週、保存 17 週 (23 例) | 引用した総説の全文で確認 (原著は読めていない) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104) |
+| 骨盤の裂離骨折の手術と保存 | 競技復帰 92% と 80%、異所性骨化 8.2% と 2.4% | 一致 (全文) | [PMC5395880](https://pmc.ncbi.nlm.nih.gov/articles/PMC5395880) |
 
 ## 作者が確認した推定値
 

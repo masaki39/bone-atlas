@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `asis-avulsion-fracture` and `asis-avulsion-fixation`. New soft tissue `asisMuscles` (sartorius and tensor fasciae latae) and implant `asisScrew`.
 - `olecranon-stress-fracture` and `olecranon-stress-fixation`. New implant `olecranonStressScrew`.
 - `thoracolumbar-fracture-dislocation` and `fracture-dislocation-fixation`.
 - `stt-arthritis`, `distal-scaphoid-excision` and `stt-arthrodesis`, with `sttResection` and the `sttSpurs`, `sttStaple` and `sttFiller` implants.

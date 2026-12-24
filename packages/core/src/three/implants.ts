@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -725,6 +725,7 @@ export class Implants {
       case "trochlearTape":
       case "osAcromialeFixation":
       case "aiisScrew":
+      case "asisScrew":
       case "hamstringAnchors":
       case "femoralAugmentationPlate":
       case "tibialRod":
@@ -1434,6 +1435,12 @@ export class Implants {
         if (f) this.addLagScrewAlong(ctx, `femur_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 4.5, `hoffa-screw${spec.index}-${spec.side}`);
         return;
       }
+      case "asisScrew": {
+        const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
+        const [entry, tip] = ASIS_SCREWS[spec.index];
+        if (f) this.addLagScrewAlong(ctx, `hip_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 4, `asis-screw${spec.index}-${spec.side}`);
+        return;
+      }
       case "aiisScrew": {
         const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
         const [entry, tip] = AIIS_SCREWS[spec.index];
@@ -1557,6 +1564,8 @@ export class Implants {
         return this.addTibialCuff(ctx, spec.side, false);
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn, !!spec.moved);
+      case "asisMuscles":
+        return this.addAsisMuscles(ctx, spec.side, !!spec.moved);
       case "rectusFemoris":
         return this.addRectusFemoris(ctx, spec.side, !!spec.moved);
       case "gluteusMedius":
@@ -2346,6 +2355,38 @@ export class Implants {
       g.add(bare);
     }
     this.attach(ctx, `hip_${side}`, ctx.local(`${follow ? "ischial_spine" : "ischial_tuberosity"}_${side}`), g);
+  }
+
+  /** 縫工筋と大腿筋膜張筋。follow: 起始は、はがれて動いた上前腸骨棘の骨片に付いていく (通り道・太さは推定) */
+  private addAsisMuscles(ctx: SceneContext, side: Side, follow: boolean): void {
+    const f = limbAxes(ctx.atlas, `hip_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `asis-muscles-${side}`;
+    const home = ctx.segmentFor(`hip_${side}`, ctx.local(`ischial_spine_${side}`));
+    const frag = follow ? ctx.segmentFor(`hip_${side}`, fromLocal(f, [40, 80, 53])) : null;
+    frag?.updateWorldMatrix(true, false);
+    home.updateWorldMatrix(true, false);
+    for (const { name, path } of ASIS_MUSCLES) {
+      const top = path[0][1], bottom = path[path.length - 1][1];
+      const q = path.map(([l, u, a, w, h]): BellyPoint => {
+        const p = v3(fromLocal(f, [l, u, a]));
+        // 骨片が動いた量は、起始で最も大きく、停止で 0
+        if (frag) p.lerp(home.worldToLocal(frag.localToWorld(p.clone())), ((u - bottom) / (top - bottom)) ** 1.5);
+        return { p, w, h };
+      });
+      const n = q.length;
+      const inside = (i: number): BellyPoint => ({ ...q[i], w: q[i].w * 0.35, h: q[i].h * 0.35 });
+      const part = (label: string, points: BellyPoint[], material: THREE.Material, grow: number) => {
+        const mesh = new THREE.Mesh(bellyTube(points, v3(f.left), [2, 2], grow), material);
+        mesh.name = `${name}-${label}-${side}`;
+        g.add(mesh);
+      };
+      part("origin", [q[0], q[1], inside(2)], this.materials.paleTendon, 1);
+      part("belly", q.slice(1, n - 1), this.materials.muscle, 1.05);
+      part("tendon", [inside(n - 3), ...q.slice(n - 2)], this.materials.paleTendon, 1);
+    }
+    this.attach(ctx, `hip_${side}`, ctx.local(`ischial_spine_${side}`), g);
   }
 
   /** 大腿直筋。follow: 起始は、はがれて動いた下前腸骨棘の骨片に付いていく (通り道・太さは推定) */
