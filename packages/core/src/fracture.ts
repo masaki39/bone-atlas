@@ -3712,6 +3712,19 @@ export const SHOULDER_STRAPS: Record<"acLigament" | "ccLigaments", { name: strin
   ],
 };
 
+/**
+ * 胸鎖関節脱臼。鎖骨が外側端を中心に水平に回り、内側端が前か後ろへ外れる。
+ * angle: 回る角度 (度。+ で内側端が前へ)、medial: 肩ごと内側へ寄る量、up: 内側端が上がる量 (mm)。どれも推定
+ */
+export function sternoclavicularDislocation(side: Side, m: { angle?: number; medial?: number; up?: number } = {}): FractureSpec[] {
+  const frame = `clavicle_${side}`;
+  const shift: Local = [-(m.medial ?? 0), 0, 0];
+  return [
+    { bone: frame, fragments: [{ planes: [], pivot: [78, -3, -5], rotate: [0, m.angle ?? 0, -((m.up ?? 0) * 180) / Math.PI / 150], shift }] },
+    ...["scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 export type RockwoodType = 1 | 2 | 3 | 4 | 5 | 6;
 /** Rockwood 分類の図で、鎖骨に付ける色 */
 export const ROCKWOOD_TINT = "#e9b949";

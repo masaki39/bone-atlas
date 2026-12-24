@@ -34,7 +34,7 @@ export interface StructureInfo {
   id: string;
   name_en: string;
   name_ja: string;
-  kind: "muscle" | "artery" | "vein" | "bone";
+  kind: "muscle" | "artery" | "vein" | "bone" | "airway";
   side: Side | null;
   fma: string;
   file: string;

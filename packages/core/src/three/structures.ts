@@ -6,25 +6,30 @@ import { VERTEBRAE } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { StructureId } from "../scene";
 import type { Side, Vec3 } from "../types";
+import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
 import { buildTube, MATERIALS, type SceneContext } from "./context";
 import { cutSolid } from "./solid";
 
-const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9dfc9 };
-const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893", bone: "#6b5a36" };
-/** ラベルを付ける高さの椎体と、短い名前 */
-const LABEL: Record<StructureId, { at: string; en: string; ja: string }> = {
+const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9dfc9, airway: 0x9fc4c9 };
+const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893", bone: "#6b5a36", airway: "#3f6b72" };
+/** 後頭骨の名前を付ける点 (後ろの左寄り。プレートとロッドを隠さない所) */
+const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
+/** ラベルを付ける高さの椎体 (point があればその点) と、短い名前 */
+const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: Vec3 }> = {
   psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
   psoas_R: { at: "L3", en: "Psoas major", ja: "大腰筋" },
   arteries: { at: "L4", en: "Aorta", ja: "大動脈" },
   veins: { at: "L4", en: "Vena cava", ja: "下大静脈" },
   vertebral_artery_L: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
   vertebral_artery_R: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },
-  occiput: { at: "C1", en: "Occipital bone", ja: "後頭骨" },
+  occiput: { at: "C1", en: "Occipital bone", ja: "後頭骨", point: OCCIPUT_LABEL },
+  sternum: { at: "T3", en: "Sternum", ja: "胸骨", point: [-8, 480, 97] },
+  first_ribs: { at: "T1", en: "First rib", ja: "第1肋骨", point: [62, 512, 36] },
+  trachea: { at: "T1", en: "Trachea", ja: "気管", point: [0, 584, 12] },
+  chest_arteries: { at: "T2", en: "Common carotid", ja: "総頸動脈", point: [18, 562, 14] },
+  chest_veins: { at: "T2", en: "Brachiocephalic vein", ja: "腕頭静脈", point: [-24, 538, 34] },
 };
-
-/** 後頭骨の名前を付ける点 (後ろの左寄り。プレートとロッドを隠さない所) */
-const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
 
 /** 大後頭孔の減圧で後頭骨を切り取る範囲 (mm): 正中からの幅の半分、後縁から後ろへの長さ。3 cm × 3 cm (PMC6126299) */
 export const CRANIECTOMY = { half: 15, length: 30 };
@@ -73,6 +78,9 @@ export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<str
   parts.get("removed")?.translate(s * c.shift[0], c.shift[1], c.shift[2]);
   return parts;
 }
+
+/** 後ろへ外れた鎖骨の内側端に押される血管 */
+const PRESSED: StructureId[] = ["chest_arteries", "chest_veins"];
 
 type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; showResected?: boolean };
 
@@ -138,7 +146,7 @@ export class Structures {
       it.mesh.visible = ids.includes(it.id);
       it.label.visible = it.mesh.visible && labelled(it.id);
       it.label.element.textContent = LABEL[it.id][locale];
-      const labelAt = it.id === "occiput" ? OCCIPUT_LABEL : this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
+      const labelAt = LABEL[it.id].point ?? this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
       if (labelAt.some((x, i) => x !== it.labelAt[i])) {
         it.labelAt = labelAt;
         this.key = "";
@@ -239,7 +247,7 @@ export class Structures {
     const label = new CSS2DObject(el);
     // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
     label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
-    const labelAt = id === "occiput" ? OCCIPUT_LABEL : this.frontPoint(rest, LABEL[id].at);
+    const labelAt = LABEL[id].point ?? this.frontPoint(rest, LABEL[id].at);
     this.group.add(mesh, label);
     this.items.set(id, { id, rest, mesh, label, labelAt });
     this.key = "";
@@ -255,7 +263,7 @@ export class Structures {
 
   /** 断面に面を張る対象。椎骨動脈と後頭骨だけ (大きな血管は管のまま切り口を見せる) */
   get sectionMeshes(): THREE.Mesh[] {
-    return [...this.items.values()].filter((i) => i.mesh.visible && (i.id.startsWith("vertebral_artery") || i.id === "occiput")).flatMap((i) => [i.mesh, ...[...(i.cuts?.values() ?? [])].map((c) => c.part).filter((m) => m.visible && m.userData.bony)]);
+    return [...this.items.values()].filter((i) => i.mesh.visible && (i.id.startsWith("vertebral_artery") || i.id === "occiput" || i.id === "sternum" || i.id === "first_ribs")).flatMap((i) => [i.mesh, ...[...(i.cuts?.values() ?? [])].map((c) => c.part).filter((m) => m.visible && m.userData.bony)]);
   }
 
   update(ctx: SceneContext): void {
@@ -269,7 +277,8 @@ export class Structures {
       seg.updateWorldMatrix(true, false);
       return new THREE.Matrix4().multiplyMatrices(inv, seg.matrixWorld);
     });
-    const key = items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
+    const press = items.some((i) => PRESSED.includes(i.id)) ? this.clavicles(ctx, inv) : [];
+    const key = press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
     if (key === this.key) return;
     this.key = key;
     const ys = centers.map((c) => c[1]);
@@ -280,11 +289,12 @@ export class Structures {
       return out;
     };
     const q = new THREE.Vector3();
-    const move = (geom: THREE.BufferGeometry) => {
+    const move = (geom: THREE.BufferGeometry, pressed = false) => {
       const rest = restOf(geom);
       const attr = geom.getAttribute("position") as THREE.BufferAttribute;
       for (let i = 0; i < rest.length; i += 3) {
         place(rest[i], rest[i + 1], rest[i + 2], q);
+        if (pressed) for (const c of press) q.set(...pressedBehindClavicle([q.x, q.y, q.z], c));
         attr.setXYZ(i / 3, q.x, q.y, q.z);
       }
       attr.needsUpdate = true;
@@ -299,11 +309,23 @@ export class Structures {
       out.needsUpdate = true;
     };
     for (const it of items) {
-      move(it.mesh.geometry);
+      move(it.mesh.geometry, PRESSED.includes(it.id));
       for (const c of it.cuts?.values() ?? []) if (c.part.visible) move(c.part.geometry);
       place(...it.labelAt, it.label.position);
     }
     for (const m of this.alar.values()) if (m.visible) move(m.geometry);
+  }
+
+  /** 左右の鎖骨の芯のいまの位置と、初期の位置から後ろへ動いた量 */
+  private clavicles(ctx: SceneContext, inv: THREE.Matrix4): ClaviclePoint[][] {
+    return (["L", "R"] as Side[]).map((s) =>
+      clavicleAxis(this.atlas, s).map((rest) => {
+        const seg = ctx.segmentFor(`clavicle_${s}`, rest);
+        seg.updateWorldMatrix(true, false);
+        const p = new THREE.Vector3(...rest).applyMatrix4(seg.matrixWorld).applyMatrix4(inv).toArray() as Vec3;
+        return { p, back: rest[2] - p[2] };
+      }),
+    );
   }
 
   dispose(): void {

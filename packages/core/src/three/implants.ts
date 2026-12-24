@@ -8,10 +8,11 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
+import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange, VERTEBRAE } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
+import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
 import { TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
@@ -762,6 +763,7 @@ export class Implants {
       case "poplitealArtery":
       case "acLigament":
       case "ccLigaments":
+      case "sternoclavicular":
       case "aitfl":
       case "wristExtensors":
       case "elbowFlexors":
@@ -1616,6 +1618,10 @@ export class Implants {
         for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
         return;
       }
+      case "sternoclavicular":
+        // 胸骨と第1肋骨は骨の一覧にない構造物なので、同じ高さの椎骨に付けて一緒に動かす
+        for (const b of STERNOCLAVICULAR_BANDS) this.addBand(ctx, `sternoclavicular-${b.name}`, ["clavicle", "T2"], spec.side, spec.torn ? [0.3, 0.72] : null, [b.front, b.back].map((l) => l.map((p) => v3(sideOf(spec.side, p)))) as [THREE.Vector3[], THREE.Vector3[]], [0.7, 0.7]);
+        return;
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
       case "ringFlexor":
@@ -1853,6 +1859,13 @@ export class Implants {
       case "aclGraft":
       case "pclGraft":
         return this.addCruciateGraft(ctx, spec.kind === "aclGraft" ? "acl" : "pcl", spec.side);
+      case "sternoclavicularGraft": {
+        const q = FIGURE_OF_EIGHT.map((p) => v3(sideOf(spec.side, p)));
+        const line = new THREE.CatmullRomCurve3(q, false, "centripetal").getSpacedPoints(160);
+        const mesh = new THREE.Mesh(buildTube(line, line.map(() => 1.9), 14, 6), this.materials.ligament);
+        mesh.name = `sternoclavicular-graft-${spec.side}`;
+        return this.attach(ctx, "T2", q[0].toArray(), mesh);
+      }
       case "ccButtons":
         return this.addCoracoclavicularButtons(ctx, spec.side);
       case "latarjetScrews":
@@ -3358,6 +3371,7 @@ export class Implants {
     const [a, b] = [upper, lower].map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
     const ragged = [0, 0.5, -0.3, 0.7, 0.1, 0.8, -0.2, 0.4, 0].map((r) => (clean ? 0 : r));
     const n = 24;
+    const id = (bone: string) => ((VERTEBRAE as readonly string[]).includes(bone) ? bone : `${bone}_${side}`);
     /** 長さの t0〜t1 の部分。jag は端をぎざぎざにする量 */
     const band = (bone: string, t0: number, t1: number, jag: [number, number], [j0, j1] = [0, ragged.length - 1]) => {
       const rows = ragged.slice(j0, j1 + 1).map((r, i) => {
@@ -3372,13 +3386,13 @@ export class Implants {
       mesh.name = `${key}-${bone}`;
       this.attach(ctx, bone, rows[rows.length >> 1][0].toArray(), mesh);
     };
-    if (!torn) return band(`${from}_${side}`, 0, 1, [0, 0]);
+    if (!torn) return band(id(from), 0, 1, [0, 0]);
     const last = ragged.length - 1;
     const halves: [number, number][] = [[0, last / 2], [last / 2, last]];
-    if (keep) band(`${from}_${side}`, 0, 1, [0, 0], halves[keep === "front" ? 0 : 1]);
+    if (keep) band(id(from), 0, 1, [0, 0], halves[keep === "front" ? 0 : 1]);
     const cut: [number, number] = keep ? halves[keep === "front" ? 1 : 0] : [0, last];
-    band(`${from}_${side}`, 0, torn[0], [0, 0.06], cut);
-    band(`${to}_${side}`, torn[1], 1, [0.06, 0], cut);
+    band(id(from), 0, torn[0], [0, 0.06], cut);
+    band(id(to), torn[1], 1, [0.06, 0], cut);
   }
 
   /** 腓骨の前下の縁の、2 つの靱帯の付着部に打つアンカー */

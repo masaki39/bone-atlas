@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `sternoclavicular-dislocation`, `sternoclavicular-reconstruction`, `sternoclavicularDislocation(side, m)`, and new structures for `soft.structures`: `sternum`, `first_ribs`, `trachea`, `chest_arteries`, `chest_veins`. The vessels flatten behind a clavicle that moves back.
 - `distal-femur-ao-classification` and `ao33Fracture(side, type)`.
 - `gustilo-classification`, `openTibialFracture(side, type)`, and the `openWound` tissue (skin with a wound, periosteum, damaged muscle, torn artery).
 - `cervical-facet-classification` and `cervicalFacetFracture(type)`.

@@ -1282,6 +1282,56 @@
       "fma": "FMA52735",
       "file": "models/occiput.glb",
       "vertices": 6995
+    },
+    {
+      "id": "sternum",
+      "name_en": "Sternum",
+      "name_ja": "胸骨",
+      "kind": "bone",
+      "side": null,
+      "fma": "FMA7485",
+      "file": "models/sternum.glb",
+      "vertices": 5632
+    },
+    {
+      "id": "first_ribs",
+      "name_en": "First ribs and costal cartilages",
+      "name_ja": "第1肋骨・肋軟骨",
+      "kind": "bone",
+      "side": null,
+      "fma": "FMA7597",
+      "file": "models/first_ribs.glb",
+      "vertices": 4137
+    },
+    {
+      "id": "trachea",
+      "name_en": "Trachea",
+      "name_ja": "気管",
+      "kind": "airway",
+      "side": null,
+      "fma": "FMA7394",
+      "file": "models/trachea.glb",
+      "vertices": 2607
+    },
+    {
+      "id": "chest_arteries",
+      "name_en": "Aortic arch and its branches",
+      "name_ja": "大動脈弓とその枝",
+      "kind": "artery",
+      "side": null,
+      "fma": "FMA3768",
+      "file": "models/chest_arteries.glb",
+      "vertices": 1724
+    },
+    {
+      "id": "chest_veins",
+      "name_en": "Superior vena cava and brachiocephalic veins",
+      "name_ja": "上大静脈・腕頭静脈",
+      "kind": "vein",
+      "side": null,
+      "fma": "FMA4720",
+      "file": "models/chest_veins.glb",
+      "vertices": 1179
     }
   ],
   "landmarks": [
