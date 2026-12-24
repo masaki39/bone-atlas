@@ -9698,6 +9698,114 @@
       "method": "auto"
     },
     {
+      "id": "cuboid_plate1_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, point 1",
+      "name_ja": "立方骨のプレートの位置 1",
+      "position": [
+        -103.58,
+        -842.61,
+        9.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate1_tip_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, screw 1 tip",
+      "name_ja": "立方骨のプレートのスクリュー 1 の先",
+      "position": [
+        -93.13,
+        -847.23,
+        15.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate2_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, point 2",
+      "name_ja": "立方骨のプレートの位置 2",
+      "position": [
+        -105.34,
+        -842.8,
+        12.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate2_tip_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, screw 2 tip",
+      "name_ja": "立方骨のプレートのスクリュー 2 の先",
+      "position": [
+        -94.89,
+        -847.43,
+        18.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate3_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, point 3",
+      "name_ja": "立方骨のプレートの位置 3",
+      "position": [
+        -106.99,
+        -843.17,
+        17.0
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate4_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, point 4",
+      "name_ja": "立方骨のプレートの位置 4",
+      "position": [
+        -109.44,
+        -843.3,
+        21.36
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate4_tip_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, screw 4 tip",
+      "name_ja": "立方骨のプレートのスクリュー 4 の先",
+      "position": [
+        -98.99,
+        -847.93,
+        27.57
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate5_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, point 5",
+      "name_ja": "立方骨のプレートの位置 5",
+      "position": [
+        -111.05,
+        -843.68,
+        25.63
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate5_tip_R",
+      "bone": "cuboid_R",
+      "name_en": "Cuboid plate, screw 5 tip",
+      "name_ja": "立方骨のプレートのスクリュー 5 の先",
+      "position": [
+        -100.61,
+        -848.31,
+        31.84
+      ],
+      "method": "auto"
+    },
+    {
       "id": "navicular_screw1_entry_R",
       "bone": "navicular_R",
       "name_en": "Navicular screw 1, entry",
@@ -39131,6 +39239,114 @@
         82.61,
         -836.96,
         18.31
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate1_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, point 1",
+      "name_ja": "立方骨のプレートの位置 1",
+      "position": [
+        103.07,
+        -843.49,
+        7.71
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate1_tip_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, screw 1 tip",
+      "name_ja": "立方骨のプレートのスクリュー 1 の先",
+      "position": [
+        93.09,
+        -848.17,
+        14.61
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate2_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, point 2",
+      "name_ja": "立方骨のプレートの位置 2",
+      "position": [
+        105.01,
+        -843.74,
+        11.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate2_tip_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, screw 2 tip",
+      "name_ja": "立方骨のプレートのスクリュー 2 の先",
+      "position": [
+        95.03,
+        -848.41,
+        18.13
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate3_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, point 3",
+      "name_ja": "立方骨のプレートの位置 3",
+      "position": [
+        106.75,
+        -844.21,
+        15.5
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate4_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, point 4",
+      "name_ja": "立方骨のプレートの位置 4",
+      "position": [
+        108.67,
+        -844.75,
+        20.24
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate4_tip_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, screw 4 tip",
+      "name_ja": "立方骨のプレートのスクリュー 4 の先",
+      "position": [
+        98.69,
+        -849.43,
+        27.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate5_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, point 5",
+      "name_ja": "立方骨のプレートの位置 5",
+      "position": [
+        110.79,
+        -845.05,
+        24.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "cuboid_plate5_tip_L",
+      "bone": "cuboid_L",
+      "name_en": "Cuboid plate, screw 5 tip",
+      "name_ja": "立方骨のプレートのスクリュー 5 の先",
+      "position": [
+        100.82,
+        -849.73,
+        31.14
       ],
       "method": "auto"
     },

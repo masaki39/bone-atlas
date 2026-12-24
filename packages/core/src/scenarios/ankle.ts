@@ -1,4 +1,4 @@
-import { maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -85,6 +85,9 @@ const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
 
 /** 中足部を上から見る */
 const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
+const CUBOID: SceneSpec = { soft: none, heading: 32, toesUp: true };
+const CUBOID_FOCUS = ["calcaneal_ant_process_L", "metatarsal5_tuberosity_L", "metatarsal2_head_L", "calcaneal_facet_L"];
+const cuboidCrushed: SceneSpec = { ...CUBOID, fractures: cuboidNutcracker("L"), tint: { cuboid_L: "#f2b8a0" } };
 const MIDFOOT_FOCUS = ["calcaneal_ant_process_L", "metatarsal1_head_L", "tmt5_wire_entry_L", "metatarsal2_head_L"];
 const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { lateral: 6, dorsal: 3, abduction: 6 }) };
 const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
@@ -2954,6 +2957,74 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Callus stage",
       assumptions: ["The position (20 mm proximal to the centre of the head), direction and width (1.2 mm) of the line. It is drawn thick to make it easy to see", "The size and shape of the callus"],
     },
+  },
+  {
+    id: "cuboid-nutcracker-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "立方骨の圧迫骨折 (左、くるみ割り骨折)",
+    name_en: "Nutcracker fracture of the cuboid (left)",
+    summary: "前足部が無理に外へ向けられ、立方骨 (色の付いた骨) が踵骨と第4・第5中足骨にはさまれてつぶれる。足の外側が短くなり、前足部が外を向く。足の甲から見た図。",
+    points: [
+      "くるみ割りにはさまれたようにつぶれるので、くるみ割り骨折と呼ばれる。底屈した足で前足部が外を向き、縦に力がかかって起こる",
+      "立方骨の骨折は 10 万人に年 1.8 人とまれ。多くは、舟状骨・楔状骨の骨折や、リスフラン・ショパール関節のけがに伴う",
+      "はじめの診察で見逃されやすい。X 線の変化が小さいこともある",
+      "外側柱が短いまま治ると、前足部が外を向いて扁平足になり、痛みや関節症につながる",
+      "外側柱が 3 mm を超えて短いか、関節面が 1 mm を超えてずれていれば手術を勧める報告が多い",
+    ],
+    groups: GROUPS,
+    focus: CUBOID_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: CUBOID,
+    after: cuboidCrushed,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["つぶれた範囲と、前足部が外を向く角度 (11°。外側で約 4 mm の短縮)", "骨の粉砕と関節面のずれ、ほかの骨の骨折は描いていない"],
+    en: { name: "Nutcracker fracture of the cuboid (left)", summary: "Forced abduction of the forefoot crushes the cuboid (coloured) between the calcaneus and the fourth and fifth metatarsals. The lateral side of the foot shortens and the forefoot turns outwards. Seen from above.", points: [
+        "The bone is crushed like a nut in a nutcracker. It happens when the foot is plantar flexed, the forefoot is abducted and a force runs along the foot",
+        "Cuboid fractures are rare (1.8 per 100,000 people a year) and usually accompany navicular or cuneiform fractures or Lisfranc and Chopart injuries",
+        "The injury is easily missed at first, and radiographic changes may be subtle",
+        "If the lateral column heals short, the forefoot stays abducted and the foot flattens, which leads to pain and arthritis",
+        "Surgery is often advised when the lateral column is shortened by more than 3 mm or the joint surface is displaced by more than 1 mm",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The extent of the crushed bone and the angle of the forefoot (11°, about 4 mm of shortening on the lateral side)", "Comminution, displacement of the joint surfaces and fractures of other bones are not drawn"] },
+  },
+  {
+    id: "cuboid-bone-graft-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "立方骨の圧迫骨折の骨移植とプレート固定 (左)",
+    name_en: "Bone grafting and plating of a cuboid nutcracker fracture (left)",
+    summary: "縮んだ外側を引き伸ばして立方骨の長さを戻し、できたすき間 (くさび) に骨を移植して、外側のプレートで保つ。外側から見た図。",
+    points: [
+      "目的は、外側柱の長さと、立方骨の前後の関節面を元に戻すこと",
+      "踵骨と第4・第5中足骨にピンを入れ、創外固定器などで引き伸ばすと長さを戻しやすい。そのまま 6–8 週つけておくこともある",
+      "海綿骨がつぶれて足りなくなるので、骨の移植が要ることが多い",
+      "粉砕が強いときは、踵骨から中足骨へ関節をまたぐプレートを一時的に当て、骨がついたら抜く",
+      "ずれの無い骨折は、体重をかけずにギプスで 4–6 週固定する",
+    ],
+    groups: GROUPS,
+    focus: CUBOID_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "left",
+    measures: [],
+    before: cuboidCrushed,
+    after: { ...CUBOID, fractures: cuboidNutcracker("L", { collapse: 0, stage: "graft" }), implants: [{ kind: "cuboidPlate", side: "L" }] },
+    steps: (_, after) => [{ ...CUBOID, fractures: cuboidNutcracker("L", { collapse: 0 }) }, { ...after, implants: [] }],
+    stepLabels: ["外側を引き伸ばし、立方骨の長さを戻す", "できたすき間に骨を移植する", "外側にプレートを当てて長さを保つ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "つぶれた範囲と、移植する骨の形", "プレートとスクリュー (2.2 mm) の位置・本数・長さ", "完全に長さを戻した形で示している。引き伸ばす器械は描いていない"],
+    en: { name: "Bone grafting and plating of a cuboid nutcracker fracture (left)", summary: "The shortened lateral side is distracted to restore the length of the cuboid, the wedge-shaped gap is filled with bone graft, and a lateral plate holds it. Seen from the lateral side.", points: [
+        "The aim is to restore the length of the lateral column and the joint surfaces at both ends of the cuboid",
+        "Distraction between pins in the calcaneus and the fourth or fifth metatarsal helps to regain length. An external fixator may stay on for 6–8 weeks",
+        "The cancellous bone is crushed, so bone graft is often needed",
+        "In severe comminution a temporary plate can bridge the joints from the calcaneus to the metatarsal, and is removed once the bone has healed",
+        "Undisplaced fractures are treated in a cast without weight bearing for 4–6 weeks",
+      ], steps: ["Distract the lateral side to restore the length of the cuboid", "Fill the gap with bone graft", "Apply a lateral plate to hold the length"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The extent of the crushed bone and the shape of the graft", "The position, number and length of the plate and screws (2.2 mm)", "The length is shown fully restored. The distraction device is not drawn"] },
   },
   {
     id: "navicular-stress-fracture",

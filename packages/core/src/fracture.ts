@@ -1622,6 +1622,30 @@ export function adultFlatfoot(side: Side, m: { collapse?: number; slide?: number
   });
 }
 
+// ------------------------------------------------------------ 立方骨の圧迫骨折
+
+/** 前足部が外を向く角度 (度) と、つぶれて無くなるくさびの頂点 (立方骨の内側の縁。かかとの座標系)。くさびは外側へ広がる (推定。pipeline/cuboid.py) */
+const CUBOID_ANGLE = 11;
+const [CUBOID_L, CUBOID_A] = [-18, 52];
+const [CUBOID_S, CUBOID_C] = [Math.sin((CUBOID_ANGLE * Math.PI) / 360), Math.cos((CUBOID_ANGLE * Math.PI) / 360)];
+const CUBOID_PROXIMAL: CutPlane = { n: [-CUBOID_S, 0, -CUBOID_C], k: -CUBOID_S * CUBOID_L - CUBOID_C * CUBOID_A };
+const CUBOID_DISTAL: CutPlane = { n: [-CUBOID_S, 0, CUBOID_C], k: -CUBOID_S * CUBOID_L + CUBOID_C * CUBOID_A };
+
+/**
+ * 立方骨の圧迫骨折 (くるみ割り骨折)。踵骨と第4・第5中足骨にはさまれて立方骨がつぶれ、舟状骨から先が距骨の頭のまわりで外を向く。
+ * collapse: つぶれの程度 (0〜1)、stage "graft": 長さを戻し、すき間に骨を移植した状態。
+ */
+export function cuboidNutcracker(side: Side, m: { collapse?: number; stage?: "graft" } = {}): FractureSpec[] {
+  const { collapse = 1, stage } = m;
+  const frame = `heel_${side}`;
+  const front: FragmentSpec = { planes: [], pivot: TALAR_HEAD, rotate: [0, CUBOID_ANGLE * collapse, 0] };
+  const gap: FragmentSpec = { planes: [], ...(stage ? { material: "graft" as const } : { removed: true }) };
+  return FOOT_BONES.filter((b) => !["talus", "calcaneus"].includes(b)).map((b): FractureSpec => {
+    if (b !== "cuboid") return { bone: `${b}_${side}`, frame, osteotomy: true, fragments: [front] };
+    return { bone: `cuboid_${side}`, frame, osteotomy: true, fragments: [{ planes: [CUBOID_PROXIMAL] }, { ...front, planes: [CUBOID_DISTAL] }, gap] };
+  });
+}
+
 // ------------------------------------------------------------ 距骨下関節の脱臼
 
 /**

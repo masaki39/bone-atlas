@@ -72,6 +72,7 @@ import salter  # noqa: E402
 import labrum  # noqa: E402
 import acromioclavicular  # noqa: E402
 import elbow_osteoarthritis  # noqa: E402
+import cuboid  # noqa: E402
 import metacarpal_shaft  # noqa: E402
 import cmc45  # noqa: E402
 import pilon  # noqa: E402
@@ -365,6 +366,7 @@ def main() -> None:
         plantar_fascia.add_plantar_fascia(lm, meshes, s)
         morton.add_morton(lm, meshes, s)
         tarsal_coalition.add_tarsal_coalition(lm, meshes, s)
+        cuboid.add_cuboid(lm, meshes[f"cuboid_{s}"], s)
         navicular.add_navicular(lm, meshes, s)
         navicular.add_accessory_navicular(lm, meshes, s)
         subtalar.add_subtalar(lm, meshes, s)
