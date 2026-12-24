@@ -1,4 +1,4 @@
-import { dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -12,6 +12,8 @@ const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, r
 /** 掌側へずれる骨折: 関節外の Smith 骨折と、関節面の掌側の縁が割れる掌側 Barton 骨折 */
 const smith: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: -22, radial: 5, shift: -5, shortening: 3 }), soft: none, overlays: OVERLAYS };
 const barton: SceneSpec = { fractures: volarBartonFracture("L", { volar: 5, proximal: 6, tilt: 8 }), soft: none };
+const STYLOID_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"];
+const styloidBroken: SceneSpec = { soft: none, fractures: [radialStyloidFracture("L")] };
 const BARTON_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "volar_peg1_L", "volar_peg4_tip_L"];
 const VOLAR_PLATING: SceneSpec["implants"] = [{ kind: "volarPlate", side: "L" }, { kind: "volarPegs", side: "L" }];
 /** 変形治癒した橈骨遠位端 (closed: 1) と、くさびを開いて矯正した形 (0) */
@@ -453,6 +455,74 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "When the break enters the joint and only the volar rim is sheared off together with the carpus, it is called a volar Barton fracture",
         "The volar fragment can press on the median nerve, so numbness from the thumb to the ring finger is checked. If the reduction does not hold, a volar plate is used",
       ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The fracture line and the displacement (22° volar rotation, 5° radial rotation, 5 mm volar shift, 3 mm shortening) are chosen for illustration", "An ulnar styloid fracture and injury of the distal radioulnar joint are not drawn"] },
+  },
+  {
+    id: "radial-styloid-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "橈骨茎状突起骨折 (左、ショーファー骨折)",
+    name_en: "Radial styloid fracture (left, chauffeur fracture)",
+    summary: "橈骨の先の外側 (茎状突起) が、関節面から斜めに割れて外れる。関節の中の骨折で、手首の靱帯のけがを伴いやすい。左手首を前 (手のひら側) から見た図。",
+    points: [
+      "ショーファー (運転手) 骨折、ハッチンソン骨折とも呼ぶ。20 世紀初めの車で、手回しのクランクが逆に回って起こったことによる名前",
+      "骨折の線は、舟状骨と月状骨がのる面の境のあたりから外側の皮質へ斜めに走る",
+      "舟状月状骨靱帯の損傷に注意する。橈骨遠位端骨折の平均 40% に伴い、とくにこの骨折に多い",
+      "舟状骨と月状骨の間が開いていないか、手根骨がずれていないかを確かめる。月状骨周囲脱臼や橈骨手根関節の脱臼の一部のこともある",
+      "腕橈骨筋の腱が茎状突起に付いているため、骨片は近位・外側へ引かれる",
+    ],
+    groups: GROUPS,
+    focus: STYLOID_FOCUS,
+    hidden: ["humerus_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: styloidBroken,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折の線の位置・向き", "骨片のずれ (近位へ 2.5 mm、外側へ 1.5 mm、傾き 7°)", "靱帯の損傷と手根骨のずれは描いていない"],
+    en: { name: "Radial styloid fracture (left, chauffeur fracture)", summary: "The lateral tip of the radius (the styloid) breaks off obliquely from the joint surface. It is a fracture into the joint and often comes with ligament injuries of the wrist. The left wrist from the front (palm side).", points: [
+        "Also called a chauffeur or Hutchinson fracture. The name comes from the hand cranks of early 20th-century cars, which kicked back when the engine backfired",
+        "The line runs obliquely from about the ridge between the scaphoid and lunate facets to the lateral cortex",
+        "Look for a scapholunate ligament injury. It accompanies 40% of distal radius fractures on average, and this fracture in particular",
+        "Check for a widened scapholunate gap and carpal displacement. The fracture can be part of a perilunate or radiocarpal dislocation",
+        "The brachioradialis tendon attaches to the styloid and pulls the fragment proximally and laterally",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The position and direction of the fracture line", "The displacement (2.5 mm proximal, 1.5 mm lateral and 7° of tilt)", "Ligament injuries and carpal displacement are not drawn"] },
+  },
+  {
+    id: "radial-styloid-screw-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "橈骨茎状突起骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a radial styloid fracture (left)",
+    summary: "骨片を戻して関節面の段差をなくし、茎状突起から骨折の面を横切るスクリュー 2 本で留める。左手首を前から見た図。",
+    points: [
+      "ずれが無ければギプスで治療できる。ずれがあるか、関節面の段差が 2 mm を超えるときは手術を勧める",
+      "皮膚の上から細いワイヤーで仮に留め、中空スクリューに置き換える方法がある。ほかに鋼線、掌側プレート、橈側の小さなプレートも使う",
+      "関節鏡を使うと、関節面の段差と舟状月状骨靱帯を直接確かめられる",
+      "舟状月状骨靱帯が完全に切れていれば、受傷から 4〜6 週以内に縫合や再固定を行う",
+      "茎状突起のまわりには橈骨神経の浅枝と腱が通るので、刺入のときに傷つけないようにする",
+    ],
+    groups: GROUPS,
+    focus: STYLOID_FOCUS,
+    hidden: ["humerus_L"],
+    view: "anterior",
+    measures: [],
+    before: styloidBroken,
+    after: { soft: none, fractures: [radialStyloidFracture("L", 0)], ghost: ["radius_L"], implants: [{ kind: "radialStyloidScrew", side: "L", index: 1 }, { kind: "radialStyloidScrew", side: "L", index: 2 }] },
+    steps: () => [{ soft: none, fractures: [radialStyloidFracture("L", 0)] }],
+    stepLabels: ["骨片を遠位・尺側へ戻し、関節面の段差をなくす", "茎状突起からスクリュー 2 本で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の線の位置・向き", "スクリューの本数・太さ (3.5 mm)・長さ (約 27 mm と 24 mm)・位置", "ずれを完全に戻した形で示している"],
+    en: { name: "Screw fixation of a radial styloid fracture (left)", summary: "The fragment is put back to remove the step in the joint surface and held with two screws from the styloid across the fracture. The left wrist from the front.", points: [
+        "Undisplaced fractures can be treated in a cast. Surgery is advised for displacement or a joint step of more than 2 mm",
+        "Thin wires can hold the fragment through the skin and then be replaced by cannulated screws. K-wires, volar plates and small radial plates are also used",
+        "Arthroscopy shows the joint step and the scapholunate ligament directly",
+        "A complete scapholunate ligament tear is repaired or reattached within 4–6 weeks of the injury",
+        "The superficial branch of the radial nerve and tendons run around the styloid and must be protected at the entry site",
+      ], steps: ["Bring the fragment back distally and medially to remove the joint step", "Fix it with two screws from the styloid"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position and direction of the fracture line", "The number, diameter (3.5 mm), length (about 27 and 24 mm) and position of the screws", "The fragment is shown fully reduced"] },
   },
   {
     id: "volar-barton-fracture",

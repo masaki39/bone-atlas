@@ -1254,6 +1254,19 @@ export function distalRadiusFracture(side: Side, m: { dorsal?: number; radial?: 
   ];
 }
 
+/** 橈骨茎状突起骨折の面: 関節面の舟状骨窩と月状骨窩の境から、近位の外側の皮質へ抜ける (推定) */
+const RADIAL_STYLOID: CutPlane = { n: [0.814, -0.581, 0], k: 23.5 };
+/** 茎状突起から骨折面をほぼ垂直に横切り、近位・尺側の皮質へ向かうスクリューの両端 (前腕の座標系。推定) */
+export const RADIAL_STYLOID_SCREWS: Record<1 | 2, [Local, Local]> = {
+  1: [[13.4, -44.7, 5], [-8.5, -29, 5]],
+  2: [[12.2, -35, 5], [-7, -21.3, 5]],
+};
+/** 橈骨茎状突起骨折 (ショーファー骨折)。骨片が近位・外側へずれ、関節面に段差ができる。amount: 0 で整復位 */
+export function radialStyloidFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `radius_${side}`, fragments: [{ planes: [RADIAL_STYLOID], pivot: [10, -26, 3], rotate: [0, 0, 7 * t], shift: [1.5 * t, 2.5 * t, 0] }, { planes: [] }] };
+}
+
 /** 掌側 Barton 骨折の面: 関節面の中ほどから、近位の掌側の皮質へ抜ける (推定) */
 const VOLAR_BARTON: CutPlane = { n: [0, -0.107, 0.994], k: 9.9 };
 
