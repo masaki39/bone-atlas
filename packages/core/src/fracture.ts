@@ -2326,6 +2326,11 @@ export function pipFractureDislocation(side: Side, m: { amount?: number; stage?:
   return [{ bone: `finger2_${side}`, frame: `${PIP_FRAME}_${side}`, fragments: [{ planes: ABOVE_PIP, whole: true }, ...lip, { planes: [], rotate: [10 * t, 0, 0], shift: [0, 5.5 * t, -5.6 * t] }] }];
 }
 
+/** 示指の PIP 関節の背側脱臼 (骨折のないもの)。中節骨とその先がまとまって動く。flexion: 曲がる角度 (− で反る)、proximal・dorsal: ずれ (mm) */
+export function pipDislocation(side: Side, { flexion = 0, proximal = 0, dorsal = 0 }: { flexion?: number; proximal?: number; dorsal?: number } = {}): FractureSpec {
+  return { bone: `finger2_${side}`, frame: `${PIP_FRAME}_${side}`, osteotomy: true, fragments: [{ planes: ABOVE_PIP, whole: true }, { planes: [], whole: true, rotate: [-flexion, 0, 0], shift: [0, proximal, -dorsal] }] };
+}
+
 const DIP_FRAME = "finger2Dip";
 /** 示指の基節骨・中節骨の側。DIP 関節の丸い頭を、背側と掌側の 2 枚の平面で囲む (骨の点からの当てはめ。食い違いは 0.25 mm 以内) */
 const ABOVE_DIP: CutPlane[] = [{ n: [-0.18, 1, 0.14], k: -1.24 }, { n: [0.01, 1, -0.37], k: -1.04 }];

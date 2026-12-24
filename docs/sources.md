@@ -806,6 +806,10 @@
 | 前方脱臼の整復 | 変形の向きに引き、ゆっくり内転・内旋 | 一致 (全文) | [PMC4564414](https://pmc.ncbi.nlm.nih.gov/articles/PMC4564414) |
 | 前方脱臼の整復 (戻らないとき) | 外旋を強める | 一致 (全文)。1 例報告と 4 例の報告 | [PMC12206095](https://pmc.ncbi.nlm.nih.gov/articles/PMC12206095)・[PMC13162109](https://pmc.ncbi.nlm.nih.gov/articles/PMC13162109) |
 | 前方脱臼の整復までの時間 | 6 時間以内 | 一致 (全文) | [PMC4564414](https://pmc.ncbi.nlm.nih.gov/articles/PMC4564414)・[PMC9669686](https://pmc.ncbi.nlm.nih.gov/articles/PMC9669686) |
+| PIP 関節の背側脱臼の機序 | 反りで掌側板が切れるか、中節骨の掌側の縁がはがれる | 一致 (全文) | [PMC5823287](https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287) |
+| PIP 関節の背側脱臼の整復 | 引きながら反りを強め、中節骨を掌側へ押し、ゆっくり曲げる | 一致 (全文) | [PMC7219985](https://pmc.ncbi.nlm.nih.gov/articles/PMC7219985) |
+| PIP 関節の脱臼が戻らない原因 | 掌側板のはさまり | 一致 (全文)。陳旧例 (3 か月超) の報告 | [PMC11163305](https://pmc.ncbi.nlm.nih.gov/articles/PMC11163305) |
+| PIP 関節の脱臼の整復後 | 安定していれば隣の指と巻く (3–4 週)。不安定なら伸展を止める装具 | 検索の要約で確認 (全文は読めていない)。脱臼骨折については一致 (全文) | [PMC5344849](https://pmc.ncbi.nlm.nih.gov/articles/PMC5344849)・[PMC5823287](https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287) |
 
 ## 作者が確認した推定値
 
