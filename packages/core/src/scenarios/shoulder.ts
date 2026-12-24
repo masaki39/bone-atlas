@@ -1,4 +1,4 @@
-import { neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -53,6 +53,13 @@ const shoulderOa: SceneSpec = { ...JOINT, fractures: [shoulderOsteoarthritis("L"
 const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5 })], overlays: ["acromiohumeralL"] };
 
 /** Rockwood V 型: 烏口鎖骨間が反対側より 100〜300% 広い */
+/** 肩鎖関節に寄って見る */
+const ROCKWOOD_FOCUS = ["clavicle_plate5_L", "acromion_inferior_L", "cc_coracoid_under_L", "cc_clavicle_top_L"];
+/** Rockwood 分類 (左)。鎖骨が後ろや下へ外れる IV・VI 型では、烏口鎖骨間距離を出さない。0 は脱臼の前。靱帯は、肩鎖靱帯・烏口鎖骨靱帯の順に、つながっている・半分切れた・切れた */
+const rockwood = (type: 0 | RockwoodType): SceneSpec => {
+  const [ac, cc] = ([[0, 0], [1, 0], [2, 1], [2, 2], [2, 2], [2, 2], [2, 2]] as const)[type].map((x) => ({ partial: x === 1, torn: x === 2 }));
+  return { fractures: rockwoodDislocation("L", type || 1), soft: none, tint: { clavicle_L: ROCKWOOD_TINT }, overlays: type === 4 || type === 6 ? [] : ["coracoclavicularL"], jointLigaments: [{ kind: "acLigament", side: "L", ...ac }, { kind: "ccLigaments", side: "L", ...cc }] };
+};
 const acDislocated: SceneSpec = { fractures: acromioclavicularDislocation("L", { drop: 13, medial: 2, elevation: 1 }), soft: none, overlays: ["coracoclavicularL"] };
 const coracoidBroken: SceneSpec = { fractures: coracoidFracture("L", { drop: 12, medial: 2 }), soft: none, overlays: ["coracoclavicularL"] };
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
@@ -1372,6 +1379,64 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
       assumptions: ["The drop (13 mm) and medial shift (2 mm) of the scapula and arm and the 1° rise of the clavicle are chosen to fall within type V", "The coracoclavicular distance is measured between the bones 25 mm from the outer end of the clavicle, which differs slightly from the radiographic method", "The ligaments, articular disc and muscles are not drawn"],
+    },
+  },
+  {
+    id: "rockwood-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Rockwood 分類 (肩鎖関節脱臼、左)",
+    name_en: "Rockwood classification of acromioclavicular dislocation (left)",
+    summary: "鎖骨 (黄色) と肩甲骨をつなぐ 2 組の靱帯 (赤) がどこまで切れ、鎖骨がどちらへずれたかで分ける。上が肩鎖靱帯、下が烏口鎖骨靱帯。",
+    points: [
+      "I 型: 肩鎖靱帯の一部が傷むだけで、ずれはない。図では後ろ半分が切れていて、上から見ると分かる",
+      "II 型: 肩鎖靱帯が切れ、烏口鎖骨靱帯は一部だけ傷む。烏口鎖骨間の広がりは、反対側と比べて 25% 未満",
+      "III 型: 両方が切れて肩が下がる。広がりは 25〜100%",
+      "IV 型: 両方が切れ、鎖骨の外側端が後ろへずれて僧帽筋に入る。正面からは軽く見えるので、上から見る",
+      "V 型: III 型より大きくずれ、広がりは 100〜300%",
+      "VI 型: 鎖骨が肩峰か烏口突起の下へ入る。きわめてまれ",
+      "I・II 型は手術をしない。III 型はまず手術なしで治すことが多く、IV〜VI 型は手術が一般的。V 型でも手術なしの治療が試みられている",
+    ],
+    groups: GROUPS,
+    focus: ROCKWOOD_FOCUS,
+    hidden: OTHER_SHOULDER,
+    view: "anterior",
+    measures: [],
+    before: rockwood(0),
+    steps: () => ([1, 2, 3, 4, 5] as const).map(rockwood),
+    after: rockwood(6),
+    stepLabels: ["I 型: 肩鎖靱帯の一部", "II 型: 肩鎖靱帯の断裂", "III 型: 両方の断裂", "IV 型: 後ろへ", "V 型: 大きく下がる", "VI 型: 烏口突起の下へ"],
+    beforeLabel: "受傷前",
+    afterLabel: "VI 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から VI 型へ順に進むという意味ではない",
+      "ずれの量は、烏口鎖骨間の広がりが各型の範囲に入るように決めた値。IV 型の後ろへの回り (11°) と VI 型の下への回り (18°) は図示のために決めた",
+      "烏口鎖骨間距離は、鎖骨の外側端から 25 mm の位置で骨どうしの間を測った値。鎖骨が後ろや下へ外れる IV・VI 型では出していない",
+      "靱帯の付着部は骨の形に合わせて決め、幅と切れた位置は推定。関節包・関節円板・三角筋・僧帽筋は描いていない",
+    ],
+    en: {
+      name: "Rockwood classification of acromioclavicular dislocation (left)",
+      summary: "The types depend on how far the two sets of ligaments (red) joining the clavicle (yellow) to the scapula are torn, and on which way the clavicle has moved. The upper one is the acromioclavicular (AC) ligament, the lower ones the coracoclavicular (CC) ligaments.",
+      points: [
+        "Type I: the AC ligament is partly injured and nothing is displaced. Here its back half is torn, which shows from above",
+        "Type II: the AC ligament is torn and the CC ligaments partly injured. The coracoclavicular space is less than 25% wider than on the other side",
+        "Type III: both are torn and the shoulder drops. The space is 25–100% wider",
+        "Type IV: both are torn and the outer end of the clavicle moves back into the trapezius. It can look mild from the front, so look from above",
+        "Type V: a larger shift than type III, with the space 100–300% wider",
+        "Type VI: the clavicle goes under the acromion or the coracoid. Extremely rare",
+        "Types I and II are treated without surgery. Type III usually starts without surgery, and types IV–VI are generally operated on. Nonoperative treatment has been tried even for type V",
+      ],
+      steps: ["Type I: part of the AC ligament", "Type II: AC ligament torn", "Type III: both torn", "Type IV: backwards", "Type V: large drop", "Type VI: under the coracoid"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type VI",
+      assumptions: [
+        "The types are shown side by side; an injury does not progress from type I to type VI in order",
+        "The displacement is chosen so that the widening of the coracoclavicular space falls within each type. The backward turn in type IV (11°) and the downward turn in type VI (18°) are chosen for illustration",
+        "The coracoclavicular distance is measured between the bones 25 mm from the outer end of the clavicle. It is not shown in types IV and VI, where the clavicle has moved backwards or downwards",
+        "The ligament attachments follow the shape of the bones; their width and the site of the tear are estimates. The joint capsule, disc, deltoid and trapezius are not drawn",
+      ],
     },
   },
   {

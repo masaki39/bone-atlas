@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `rockwood-classification`, `rockwoodDislocation(side, type)`, and the joint ligaments `acLigament` and `ccLigaments` (`torn`, `partial`).
 - `mason-classification` and `masonFracture(side, type)`.
 - `hawkins-classification` and `hawkinsFracture(side, type)`.
 - `weber-classification` and `weberFracture(side, type)`.
