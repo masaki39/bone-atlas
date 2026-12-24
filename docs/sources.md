@@ -992,6 +992,10 @@
 | 脛骨の前の皮質の疲労骨折の保存治療 | 6〜12 か月。20 人中 8 人が休むだけで復帰 | 引用した報告の全文で確認 (原著は読めていない) | [PMC6787143](https://pmc.ncbi.nlm.nih.gov/articles/PMC6787143)、[PMC4722566](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722566) |
 | 脛骨の前の皮質の疲労骨折の髄内釘 | 7 人 11 か所。骨癒合 3 か月、復帰 4 か月 | 引用した報告の全文で確認 (原著は読めていない) | [PMC4622293](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622293)、[PMC4722566](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722566) |
 | 脛骨の前の皮質の疲労骨折のプレート | 12 人 13 か所。復帰 11.1 週 | 引用した報告の全文で確認 (原著は読めていない) | [PMC4622293](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622293) |
+| 舟状骨有頭骨症候群の頻度 | 手根骨の骨折の 0.6%、有頭骨の単独骨折 0.3% | 一致 (全文) | [PMC9252330](https://pmc.ncbi.nlm.nih.gov/articles/PMC9252330) |
+| 有頭骨の頭が回るしくみ | 背屈で有頭骨の首が橈骨の背側の縁に当たり、2 段階で回る | 一致 (全文) | [PMC10178814](https://pmc.ncbi.nlm.nih.gov/articles/PMC10178814) |
+| 舟状骨有頭骨症候群の固定と経過 | 頭を 180° 戻してスクリュー固定。5 年で壊死なし (1 例) | 一致 (全文) | [PMC12681218](https://pmc.ncbi.nlm.nih.gov/articles/PMC12681218) |
+| 有頭骨へ遠位からスクリューを入れる理由 | 手根中央関節の軟骨を守る | 検索の要約で確認 (全文は読めていない) | [PMC4530178](https://pmc.ncbi.nlm.nih.gov/articles/PMC4530178) |
 
 ## 作者が確認した推定値
 

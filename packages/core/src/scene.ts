@@ -340,6 +340,7 @@ export type ImplantSpec =
   | { kind: "calcanealPlate"; side: Side } // 踵骨骨折の外側のプレートとスクリュー
   | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)
   | { kind: "metacarpalScrew"; side: Side; diameter?: number } // 第5中手骨頸部骨折の、髄内の頭のないスクリュー
+  | { kind: "capitateScrew"; side: Side } // 有頭骨の頸部骨折のヘッドレススクリュー
   | { kind: "scaphoidScrew"; side: Side; diameter?: number } // 舟状骨骨折の、骨に埋まる頭のないスクリュー
   | { kind: "talarScrew"; side: Side; at: "medial" | "lateral" } // 距骨頸部のスクリュー (骨頭の縁から距骨体へ)
   | { kind: "lisfrancScrew"; side: Side } // 内側楔状骨から第2中足骨の基部へのスクリュー

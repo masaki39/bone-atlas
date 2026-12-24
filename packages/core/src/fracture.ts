@@ -2246,6 +2246,13 @@ export function lesserRayWires(side: Side): Local[][] {
 /** 腰部の骨折面 (長軸に垂直)。表側が遠位の骨片 */
 const SCAPHOID_WAIST: CutPlane = { n: [0.889, -0.274, 0.367], k: 12 };
 
+/** 有頭骨の頸部の骨折。turn: 近位の骨片 (頭) が回る角度 (度)。180 で、関節面が遠位の骨折面を向く。骨折線の高さは推定 */
+export function capitateNeckFracture(side: Side, turn = 0): FractureSpec {
+  return { bone: `capitate_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: -61 }], pivot: [-12, -57, 8], rotate: [turn, 0, 0] }, { planes: [] }] };
+}
+/** 有頭骨の背側遠位から頭へ入れるヘッドレススクリュー [入口, 先] (有頭骨の局所座標。骨の中に収まることをメッシュで確かめた推定) */
+export const CAPITATE_SCREW: [Local, Local] = [[-12.5, -69.5, 0.5], [-12, -55.5, 8.5]];
+
 /** 舟状骨腰部骨折。flexion: 遠位の骨片が掌側へ倒れる角度 (度。背側が開く humpback 変形)、gap: 骨折部の開き (mm)。 */
 export function scaphoidWaistFracture(side: Side, m: { flexion?: number; gap?: number } = {}): FractureSpec {
   const { flexion = 0, gap = 0 } = m;
