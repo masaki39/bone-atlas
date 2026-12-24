@@ -1297,6 +1297,23 @@ export function posteriorShoulderDislocation(side: Side, m: { out?: number; dent
 /** 腕を外へ上げる (外転。度)。骨頭の中心で上腕骨だけを回す (肩甲骨の動きは入れない) */
 export const shoulderAbduction = (side: Side, deg: number): FractureSpec => ({ bone: `humerus_${side}`, osteotomy: true, fragments: [{ planes: [], rotate: [0, 0, deg] }] });
 
+/** 肩峰骨 (メソ型) の境目の面の向きと位置 (関節窩の座標系): 肩鎖関節のすぐうしろを横切る。位置と向きは推定 */
+const OS_LINE = { n: [0.2, 0, 0.98] as Local, k: -10 };
+/** 肩峰骨を留める 2 本のスクリュー [うしろの入口, 前の先]。0: 外側、1: 内側 (関節窩の座標系。骨の中を通ることをメッシュで確かめた推定) */
+export const OS_ACROMIALE_SCREWS: [Local, Local][] = [[[16, 26, -31], [20, 32.5, 5]], [[8, 24.5, -34], [13, 33, 2]]];
+/** 肩峰骨 (メソ型)。肩峰の前の骨が癒合せずに残る。gap: 線維軟骨で埋まったすき間 (mm)、tilt: 三角筋に引かれて前が下がる角度 (度) */
+export function osAcromiale(side: Side, m: { gap?: number; tilt?: number } = {}): FractureSpec {
+  const { gap = 0, tilt = 0 } = m;
+  const front: CutPlane[] = [{ n: [1, 0, 0], k: 3 }, { n: [0, 1, 0], k: 20 }, { n: [0, 0, -1], k: -8 }];
+  const meso: FragmentSpec = { planes: [{ n: OS_LINE.n, k: OS_LINE.k + gap / 2 }, ...front], pivot: [14, 33, -13], rotate: [tilt, 0, 0] };
+  return {
+    bone: `scapula_${side}`,
+    frame: `glenoid_${side}`,
+    osteotomy: true,
+    fragments: [meso, ...(gap ? [{ planes: [{ n: OS_LINE.n, k: OS_LINE.k - gap / 2 }, ...front], removed: true }] : []), { planes: [] }],
+  };
+}
+
 /** 肩峰形成術: 肩峰の前の下面を、前ほど厚く (前の縁で約 4 mm) 削る (範囲は推定) */
 export function acromioplasty(side: Side): FractureSpec {
   const planes: CutPlane[] = [{ n: [0, -0.936, 0.351], k: -27.6 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -14 }, { n: [0, 1, 0], k: 25.5 }, { n: [1, 0, 0], k: 5 }];
