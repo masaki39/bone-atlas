@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -670,6 +670,7 @@ export class Implants {
       case "talarProcessScrew":
       case "calcanealProcessScrew":
       case "metatarsalWire":
+      case "siliconePip":
       case "malletBlockWire":
       case "malletJointWire":
       case "radialHeadScrew":
@@ -1278,6 +1279,8 @@ export class Implants {
         this.attach(ctx, `metatarsal${spec.ray}_${spec.side}`, fromLocal(f, METATARSAL_WIRES[spec.ray][1]), g);
         return;
       }
+      case "siliconePip":
+        return this.addSiliconePip(ctx, spec.side);
       case "malletBlockWire":
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "malletJointWire":
@@ -3355,6 +3358,40 @@ export class Implants {
     const mesh = new THREE.Mesh(toCreasedNormals(loft(side === "L" ? all : all.reverse()), Math.PI / 5), this.materials.silicone);
     mesh.name = `silicone-mcp${finger}-${side}`;
     this.attach(ctx, `metacarpal${finger}_${side}`, tipP.toArray(), mesh);
+  }
+
+  /** 示指の PIP 関節のシリコン人工関節。基節骨と中節骨に入る 2 本の軸を、掌側寄りの薄い蝶番でつなぐ (大きさは推定) */
+  private addSiliconePip(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `finger2Pip_${side}`);
+    if (!f) return;
+    const [[fromP, tipP], [fromD, tipD]] = PIP_STEMS;
+    const rad = v3(f.left);
+    const at = (x: Local) => v3(fromLocal(f, x));
+    /** 角の丸い四角の輪。軸 dir に垂直に置く。w: 幅の半分、a0・a1: 背側・掌側の縁 */
+    const ring = (c: Local, tip: Local, w: number, a0: number, a1: number) => {
+      const o = at(c);
+      const dir = at(tip).sub(o).normalize();
+      const vol = v3(f.ant).addScaledVector(dir, -dir.dot(v3(f.ant))).normalize();
+      return Array.from({ length: 24 }, (_, i) => {
+        const t = (i / 24) * Math.PI * 2;
+        const [x, y] = [Math.cos(t), Math.sin(t)].map((v) => Math.sign(v) * Math.abs(v) ** 0.5);
+        return o.clone().addScaledVector(rad, x * w).addScaledVector(vol, (a0 + a1) / 2 + (y * (a1 - a0)) / 2);
+      });
+    };
+    const on = (from: Local, tip: Local, t: number): Local => [0, 1, 2].map((k) => from[k] + (tip[k] - from[k]) * t) as Local;
+    const prox = (t: number, w: number, a0: number, a1: number) => ring(on(fromP, tipP, t), on(fromP, tipP, 2), w, a0, a1);
+    const dist = (t: number, w: number, a0: number, a1: number) => ring(on(fromD, tipD, t), on(fromD, tipD, 2), w, a0, a1);
+    const rings = [
+      prox(1, 0.9, -0.7, 0.7), prox(0.03, 1.9, -1.6, 1.6),
+      prox(0.02, 4.5, -2.6, 3.8), prox(-0.12, 4.5, -2.6, 3.8), prox(-0.17, 4.3, 1.4, 3.6),
+      dist(-0.17, 4.3, 1.4, 3.6), dist(-0.12, 4.3, -2.4, 3.8), dist(0.02, 4.3, -2.4, 3.8),
+      dist(0.03, 1.7, -1.3, 1.3), dist(1, 0.8, -0.6, 0.6),
+    ];
+    const close = (r: THREE.Vector3[]) => { const c = r.reduce((s, p) => s.add(p), new THREE.Vector3()).divideScalar(r.length); return r.map(() => c.clone()); };
+    const all = [close(rings[0]), ...rings, close(rings[rings.length - 1])];
+    const mesh = new THREE.Mesh(toCreasedNormals(loft(side === "R" ? all : all.reverse()), Math.PI / 5), this.materials.silicone);
+    mesh.name = `silicone-pip-${side}`;
+    this.attach(ctx, `finger2_${side}`, fromLocal(f, tipP), mesh);
   }
 
   /** 人工橈骨頭。頭の大きさと高さは、もとの橈骨頭に合わせる (軸の長さと太さは推定) */

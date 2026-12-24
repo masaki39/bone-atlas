@@ -2545,6 +2545,25 @@ export function indexFingerPosture(side: Side, m: { pip: number; dip: number }):
   };
 }
 
+/** PIP 関節の人工関節で骨を切る面: 基節骨の軸に垂直に頭を落とす面と、中節骨の底を薄く削る高さ (推定) */
+const PIP_AXIS: Local = [0, Math.cos((INDEX_REST * Math.PI) / 180), Math.sin((INDEX_REST * Math.PI) / 180)];
+const PIP_HEAD_CUT: CutPlane = { n: PIP_AXIS, k: dot(PIP_AXIS, INDEX_PIP) + 2 };
+const PIP_BASE_CUT: CutPlane = { n: [0, -1, 0], k: 1 };
+/** 人工関節の軸の、骨を切った面での中心と先端 (PIP 関節の座標系。1 つ目は基節骨、2 つ目は中節骨。推定) */
+export const PIP_STEMS: [[Local, Local], [Local, Local]] = [[[-0.8, 6.1, 0.2], [-1, 20.3, 5]], [[0, -1, -0.3], [0.5, -14, -1.2]]];
+
+/**
+ * 示指の PIP 関節の変形性関節症。背側に骨棘が盛り上がり (ブシャール結節)、すき間が狭くなって曲がり、尺側へ傾く (量は推定)。
+ * resected: 人工関節のために骨を切り、指をまっすぐに戻した状態
+ */
+export function pipArthritis(side: Side, m: { wear?: number; resected?: boolean } = {}): FractureSpec[] {
+  const { wear = 1, resected } = m;
+  const w = resected ? 0 : wear;
+  const base = { bone: `finger2_${side}`, frame: `${PIP_FRAME}_${side}`, bump: { center: [0, 2, 0] as Local, dir: [0, 0, -1] as Local, half: 0, radius: 8, rise: 3, swell: true, amount: w, fine: true } };
+  if (!resected) return [{ ...base, fragments: [{ planes: ABOVE_PIP, whole: true }, { planes: [], pivot: INDEX_PIP, rotate: [-12 * w, 0, -12 * w], shift: [0, 0.7 * w, 0] }] }];
+  return [{ ...base, osteotomy: true, fragments: [{ planes: [PIP_HEAD_CUT] }, { planes: [PIP_BASE_CUT] }, { planes: [], removed: true }] }];
+}
+
 /** 薬指の MP 関節の中心 (中手骨頭) を原点とする、基節骨の長軸の座標系と、その中での PIP 関節の中心 */
 const RING_FRAME = "finger4Mp";
 const RING_PIP: Local = [0, -44.4, 3.9];

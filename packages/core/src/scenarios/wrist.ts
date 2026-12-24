@@ -1,4 +1,4 @@
-import { radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -202,6 +202,8 @@ const DUPUYTREN_FOCUS = ["palmar_cord1_R", "finger4_pip_R", "palmar_cord8_R", "f
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
 const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
 const PIP_FOCUS = ["finger2_pip_L", "hemi_hamate_screw1_L", "hemi_hamate_screw2_tip_L", "finger2_dip_L"];
+const pipWorn: SceneSpec = { soft: none, fractures: pipArthritis("L") };
+const pipCut: SceneSpec = { soft: none, fractures: pipArthritis("L", { resected: true }), showResected: false };
 const pipOut = (m: Parameters<typeof pipDislocation>[1]): SceneSpec => ({ soft: none, fractures: [pipDislocation("L", m)] });
 const pipDislocated: SceneSpec = { soft: none, fractures: pipFractureDislocation("L") };
 const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
@@ -3208,6 +3210,72 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "A screw too large for a slender finger can break the tip of the distal phalanx or let the threads enter the nail bed",
         "The fusion angle varies between reports, from straight to slight flexion (10–25°)",
       ], steps: ["Remove the osteophytes and joint surfaces", "Bring the bone surfaces together", "Compress them with a screw from the fingertip"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The amount of bone removed (about 4 mm in total) and the flat cuts (the surfaces may also be shaped as a cup and cone)", "The diameter (2.5 mm), length (about 23 mm) and position of the screw", "The joint is shown fused almost straight"] },
+  },
+  {
+    id: "pip-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "PIP 関節の変形性関節症 (左の示指、ブシャール結節)",
+    name_en: "Osteoarthritis of the PIP joint with Bouchard nodes (left index)",
+    summary: "指の真ん中の関節 (PIP 関節) の軟骨がすり減り、背側に骨棘が盛り上がる。すき間が狭くなり、指が曲がって横へ傾く。左の示指を横から見た図で、下側が指の背側。",
+    points: [
+      "背側のこぶをブシャール結節と呼ぶ (DIP 関節のこぶはヘバーデン結節)",
+      "PIP 関節は指の動きの要で、物を握る動きへの影響が DIP 関節より大きい",
+      "変形性関節症のほか、突き指や脱臼骨折のあと、関節リウマチでも関節が壊れる",
+      "まず薬・装具・注射で治療する。痛みが続くときに、人工関節か関節固定を考える",
+    ],
+    groups: GROUPS,
+    focus: PIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none, fractures: pipArthritis("L", { wear: 0 }) },
+    after: pipWorn,
+    beforeLabel: "正常",
+    afterLabel: "変形性関節症",
+    assumptions: ["骨棘の大きさ (約 3 mm) と形", "指の曲がり (12° 増える)・尺側への傾き (12°)・すき間が狭くなる量 (0.7 mm)", "もとのモデルの関節のすき間は軟骨の厚さを正確に表していない"],
+    en: { name: "Osteoarthritis of the PIP joint with Bouchard nodes (left index)", summary: "Cartilage of the middle joint of the finger (PIP joint) wears away and osteophytes rise on its dorsal side. The joint space narrows and the finger bends and tilts. The left index finger seen from the side, with the back of the finger below.", points: [
+        "The dorsal bumps are called Bouchard nodes (Heberden nodes at the DIP joint)",
+        "The PIP joint is central to finger motion, so gripping suffers more than with disease of the DIP joint",
+        "Besides osteoarthritis, the joint can be destroyed after sprains and fracture-dislocations and by rheumatoid arthritis",
+        "Treatment starts with medication, splints and injections. Joint replacement or fusion is considered when pain persists",
+      ], beforeLabel: "Normal", afterLabel: "Osteoarthritis", assumptions: ["The size (about 3 mm) and shape of the osteophytes", "The extra bend (12°), ulnar tilt (12°) and joint space narrowing (0.7 mm)", "The joint space of the original model does not represent cartilage thickness accurately"] },
+  },
+  {
+    id: "pip-silicone-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "PIP 関節のシリコン人工関節置換 (左の示指)",
+    name_en: "Silicone PIP joint arthroplasty (left index)",
+    summary: "基節骨の頭を切り取り、2 本の軸を持つ一体型のシリコンの部品 (水色) を基節骨と中節骨の中に差し込む。骨を透かして、左の示指を横から見た図。下側が指の背側。",
+    points: [
+      "痛みを取り、動きを残す手術。動く範囲は 40〜60° ほどで、手術前より大きく増えることは少ない",
+      "部品は骨のあいだのすき間を保つ役をし、骨には固着しない。長い経過で 10〜30% が折れるが、折れても入れ替えが必要とは限らない",
+      "再置換は 2〜13%。主な理由は、痛み・動きの悪さ・変形 (とくに尺側への傾き)",
+      "もとの変形はもどりやすい。横への傾きが 30° を超えるときや、強い不安定があるときは関節固定を考える",
+      "示指は母指とつまむ指で、横から力がかかる。関節固定が選ばれることも多い。人工関節にするときは橈側の側副靱帯を守り、動かす練習を遅めに始める",
+    ],
+    groups: GROUPS,
+    focus: PIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: pipWorn,
+    after: { ...pipCut, ghost: ["finger2_L"], implants: [{ kind: "siliconePip", side: "L" }] },
+    steps: () => [pipCut],
+    stepLabels: ["骨棘を取り、基節骨の頭を切り、中節骨の底を薄く削る", "2 本の軸を骨の中に差し込み、シリコンの人工関節を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "切り取る骨の量 (基節骨の側が約 6 mm、中節骨の側が約 1 mm)", "部品の形・大きさと、軸の長さ (約 15 mm と 13 mm)", "側副靱帯・腱と、皮膚の切開は描いていない"],
+    en: { name: "Silicone PIP joint arthroplasty (left index)", summary: "The head of the proximal phalanx is removed, and a one-piece silicone implant (light blue) is inserted with its two stems inside the proximal and middle phalanges. The bones are transparent. The left index finger seen from the side, with the back of the finger below.", points: [
+        "The operation relieves pain and keeps motion. The usual arc is 40–60° and is rarely much better than before surgery",
+        "The implant acts as a spacer and does not bond to the bone. Over the long term 10–30% break, but a broken implant does not always need replacing",
+        "Revision rates range from 2 to 13%, mainly for pain, limited motion and deformity, especially ulnar deviation",
+        "A deformity present before surgery tends to come back. Fusion is considered when the sideways tilt exceeds 30° or the joint is very unstable",
+        "The index finger takes side loads when it pinches against the thumb, so fusion is often chosen. With an implant, the radial collateral ligament is protected and exercises start later",
+      ], steps: ["Remove the osteophytes, cut off the head of the proximal phalanx and shave the base of the middle phalanx", "Insert the silicone implant with one stem in each bone"], beforeLabel: "Before surgery", afterLabel: "Replaced", assumptions: [STEP_ASSUMPTION_EN, "The amount of bone removed (about 6 mm from the proximal phalanx and 1 mm from the middle phalanx)", "The shape and size of the implant and the length of its stems (about 15 and 13 mm)", "The collateral ligaments, tendons and skin incision are not drawn"] },
   },
   {
     id: "rheumatoid-hand",
