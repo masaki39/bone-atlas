@@ -1143,6 +1143,8 @@
 | ハングマン骨折の Levine–Edwards 分類 | I 型は 3 mm 未満で傾きなし、II 型は 3 mm と 11° を超える、IIa 型は強い傾きでずれは小さい、III 型は椎間関節の脱臼を伴い最も少ない | 一致 (全文。I 型の境を 3.5 mm とする文献もある)。原著 (Levine・Edwards 1985) は読めておらず未照合 | [PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138)、[PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) |
 | 同 整復の向き | II 型は伸延と軽い伸展、IIa 型は牽引で椎間板の後ろが広がるので軽い圧迫と伸展 | 一致 (全文)。IIa 型の整復にも頭蓋牽引の器具は使うとしている | [PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) |
 | 同 安定性 | II 型と IIa 型の安定性は合意がない。IIa 型と III 型は手術の候補 | 一致 (全文) | [PMC4836940](https://pmc.ncbi.nlm.nih.gov/articles/PMC4836940)、[PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138) |
+| 胸腰椎損傷の AO Spine 分類 | A0 軽微、A1 圧迫、A2 前後に割れる、A3 は終板が片方の破裂、A4 は両方の破裂。B1 は骨を貫く Chance、B2 は後方の張力帯、B3 は過伸展 (椎間板か椎体)、C は転位。複数あれば重いほうで分ける | 一致 (全文)。原著 (Vaccaro 2013) は読めておらず未照合 | [PMC8582611](https://pmc.ncbi.nlm.nih.gov/articles/PMC8582611)、[PMC11010401](https://pmc.ncbi.nlm.nih.gov/articles/PMC11010401)、[PMC12391042](https://pmc.ncbi.nlm.nih.gov/articles/PMC12391042) |
+| 同 見る人による違い | A と C は一致しやすく、B は低い (κ は最も低い報告で 0.22)。細かい型では一致が下がる | 一致 (全文) | [PMC6448204](https://pmc.ncbi.nlm.nih.gov/articles/PMC6448204)、[PMC11670229](https://pmc.ncbi.nlm.nih.gov/articles/PMC11670229) |
 
 ## 作者が確認した推定値
 

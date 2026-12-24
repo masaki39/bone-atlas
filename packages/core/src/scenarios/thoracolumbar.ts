@@ -1,6 +1,6 @@
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
+import { aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -131,7 +131,72 @@ const BAASTRUP: SceneSpec = {
 const L45_FUSION: ImplantSpec[] = [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])];
 const LONG_FUSION: ImplantSpec[] = fusion(vertebraRange("T10", "L5"), { pelvis: "iliac" });
 
+/** 胸腰椎損傷の AO 分類 (T12・L1)。後壁の骨片とずれは、脊髄を細くして見せる */
+const aoSpine = (type: AoSpineType): SceneSpec => {
+  const { joints, fractures } = aoSpineInjury(type);
+  const cord = { A3: 0.75, A4: 0.55, C: 0.5 }[type as string];
+  return { pose: { joints }, fractures, ...(cord && { soft: { cordCompression: { L1: cord } } }) };
+};
+
 export const THORACOLUMBAR: ScenarioDef[] = [
+  {
+    id: "thoracolumbar-ao-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    classification: true,
+    name_ja: "胸腰椎損傷の AO Spine 分類 (T12・L1)",
+    name_en: "AO Spine classification of thoracolumbar injuries (T12 and L1)",
+    summary: "椎体がつぶれる A、前か後ろの支え (張力帯) が切れる B、上下の椎骨がずれる C に分ける。A と B は、さらに細かく分かれる。黄色が折れた骨、赤は下の終板の側。正中で切って左から見た図で、前方が画面の左。",
+    points: [
+      "A0: 横突起や棘突起など、支えに関わらない所の骨折。A1: 片方の終板のつぶれで、後壁は保たれる。A2: 上下の終板を通って椎体が割れるが、後壁は保たれる",
+      "A3 (不完全破裂): 後壁も折れ、終板は片方だけ。A4 (完全破裂): 後壁が折れ、終板は上下とも",
+      "B1: 1 つの椎骨の骨を貫いて後ろが開く (Chance 骨折)。B2: 後ろの靱帯が切れて開く。椎体の骨折も伴えば、その A の型も書く。B3: 前の靱帯と、椎間板か椎体が裂けて、前が開く (過伸展)",
+      "C: 上下の椎骨がどの向きにもずれうる損傷。前後の支えがどちらも切れていて、もっとも不安定",
+      "後ろから順に見る: ずれがあれば C、なければ張力帯の損傷で B、それもなければ A。複数あるときは重いほうで分ける",
+      "神経症状 (N) と、後方の靱帯の損傷がはっきりしない (M1) などの修飾因子も合わせて、治療を考える",
+      "A・B・C の大きな分け方は一致しやすいが、細かい型では一致が下がり、とくに B の判定が難しい",
+    ],
+    groups: TL,
+    focus: ["T12_sup_ant", "L1_spinous", "L2_inf_ant", "T12_spinous"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [L.localKyphosis("T12", "L2"), L.slip("T12")],
+    before: {},
+    steps: () => (["A0", "A1", "A2", "A3", "A4", "B1", "B2", "B3"] as const).map(aoSpine),
+    after: aoSpine("C"),
+    stepLabels: ["A0: 棘突起や横突起だけ", "A1: 片方の終板、後壁は保たれる", "A2: 前後に割れる", "A3: 不完全破裂", "A4: 完全破裂", "B1: 骨を貫いて後ろが開く", "B2: 後ろの靱帯が切れる", "B3: 前が開く", "C: 上下がずれる"],
+    beforeLabel: "受傷前",
+    afterLabel: "C 型",
+    assumptions: [
+      "型を並べて見せるための図で、A0 から C へ順に進むという意味ではない",
+      "骨折は平らな面で切った骨片で表した模式で、位置・数・ずれの量は図示のために決めた値",
+      "T12 より上の動き (B1 は 15°、B2 は 17° 前へ、B3 は 13° 後ろへ開く、C は前へ 13 mm) も、型の違いが見えるように選んだ",
+      "靱帯は描いていない。B2 と B3 では、骨の間が開くことで切れたことを示す",
+    ],
+    en: {
+      name: "AO Spine classification of thoracolumbar injuries (T12 and L1)",
+      summary: "Type A is compression of the body, type B failure of the tension band at the back or front, and type C displacement of one vertebra on the other. A and B have subtypes. Broken bone is yellow, with the lower endplate side in red. Cut in the midline and seen from the left, with the front on the left of the picture.",
+      points: [
+        "A0: breaks that do not affect support, such as a transverse or spinous process. A1: one endplate is crushed and the posterior wall is intact. A2: the body splits through both endplates with the posterior wall intact",
+        "A3 (incomplete burst): the posterior wall and one endplate are broken. A4 (complete burst): the posterior wall and both endplates",
+        "B1: the back opens through the bone of one vertebra (Chance fracture). B2: the back opens through torn ligaments; if the body is also fractured, its A type is added. B3: the anterior ligament and the disc or body tear and the front opens (hyperextension)",
+        "C: the vertebrae can shift on each other in any direction. The front and back supports are both torn; this is the most unstable type",
+        "Look for the worst first: displacement means C, a tension band injury B, and otherwise A. With several injuries, the most severe one decides",
+        "Neurological status (N) and modifiers, such as an uncertain posterior ligament injury (M1), are added when planning treatment",
+        "Observers agree well on A, B and C but less on the subtypes, and type B is the hardest to judge",
+      ],
+      steps: ["A0: process only", "A1: one endplate, posterior wall intact", "A2: split", "A3: incomplete burst", "A4: complete burst", "B1: opens through bone", "B2: posterior ligaments torn", "B3: opens at the front", "C: displacement"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type C",
+      assumptions: [
+        "The types are shown side by side; an injury does not progress from A0 to C in order",
+        "The fractures are schematic pieces cut by flat planes; their position, number and displacement are chosen for illustration",
+        "The movement of T12 and above (15° forward in B1, 17° forward in B2, 13° backward in B3; 13 mm forward in C) is also chosen to make the types easy to tell apart",
+        "Ligaments are not drawn. In B2 and B3 the opening between the bones stands for the tear",
+      ],
+    },
+  },
   // ======================================================== 疾患
   {
     id: "pyogenic-spondylodiscitis",
