@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `thoracolumbar-ao-classification` and `aoSpineInjury(type)`.
 - `hangman-classification` and `levineEdwards(type)`.
 - `odontoid-classification` and `odontoidFracture(type)`.
 - `trochanteric-ao-classification`, `ao31AFracture(side, type)`, `lateralWallThickness(type)`, and the overlays `lateralWallA1L` / `lateralWallA2L`.

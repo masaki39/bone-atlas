@@ -3932,6 +3932,63 @@ export function odontoidFracture(type: OdontoidType): FractureSpec[] {
   ];
 }
 
+export type AoSpineType = "A0" | "A1" | "A2" | "A3" | "A4" | "B1" | "B2" | "B3" | "C";
+/** 胸腰椎の AO 分類の図の色: 折れた骨 (上の終板の側)、下の終板の側 */
+export const AO_SPINE_TINTS = ["#e9b949", "#d9534f"] as const;
+/** T12/L1 の関節の中心 (L1 の椎体の中心からの座標) */
+export const T12_JOINT: Local = [-0.7, 15.4, -0.8];
+/** 椎体だけ (椎弓根と椎弓を除く) */
+const BODY: CutPlane = { n: [0, 0, 1], k: -17 };
+const above = (u: number): CutPlane => ({ n: [0, 1, 0], k: u });
+const below = (u: number): CutPlane => ({ n: [0, -1, 0], k: -u });
+/** 後壁の中央の骨片 */
+const BACK_WALL: CutPlane[] = [BODY, above(0), { n: [0, 0, -1], k: 5 }, { n: [1, 0, 0], k: -9 }, { n: [-1, 0, 0], k: -9 }];
+/** 椎体の前上の角 (後壁は残る) */
+const FRONT_CORNER: CutPlane = { n: [0, 0.873, 0.489], k: 6.5 };
+
+/**
+ * 胸腰椎損傷の AO Spine 分類 (L1 の骨折と T12/L1 の動き)。座標は L1 の椎体の中心から (l: 左, u: 上, a: 前)。
+ * T12 より上は、hinge のまわりの屈曲 (+) と shift で動く。骨片の形と動く量は推定
+ */
+export function aoSpineInjury(type: AoSpineType): { joints: { T12?: { flexion: number; anteriorShift: number; cranialShift: number; lateralShift: number } }; fractures: FractureSpec[] } {
+  const [UPPER, LOWER] = AO_SPINE_TINTS;
+  const corner: FragmentSpec = { planes: [FRONT_CORNER], pivot: [0, 12, -8], rotate: [9, 0, 0], shift: [0, -0.5, 1.5], tint: UPPER };
+  const spec: Record<AoSpineType, { fragments: FragmentSpec[]; top?: { hinge: Local; flexion: number; shift?: Local } }> = {
+    A0: { fragments: [{ planes: [{ n: [0, 0, -1], k: 50 }], shift: [0, -3, -2], tint: UPPER }] },
+    A1: { fragments: [corner], top: { hinge: [0, 12, -10], flexion: 8 } },
+    A2: { fragments: [{ planes: [{ n: [0, 0, 1], k: 1 }], shift: [0, 0, 5], tint: UPPER }] },
+    A3: {
+      fragments: [
+        { planes: BACK_WALL, shift: [0, -3, -6], tint: UPPER },
+        { planes: [BODY, above(0)], shift: [0, -4, 2], tint: UPPER },
+      ],
+      top: { hinge: [0, 12, -16], flexion: 5, shift: [0, -3.5, 0] },
+    },
+    A4: {
+      fragments: [
+        { planes: BACK_WALL, shift: [0, -4, -8], tint: UPPER },
+        { planes: [BODY, above(0)], shift: [0, -6, 2.5], tint: UPPER },
+        { planes: [BODY, below(0)], shift: [0, 0, 4.5], tint: LOWER },
+      ],
+      top: { hinge: [0, 12, -16], flexion: 6, shift: [0, -5.5, 0] },
+    },
+    B1: { fragments: [{ planes: [{ n: [0, 0.991, -0.131], k: -2.2 }], pivot: [0, 0, 17], rotate: [15, 0, 0], tint: UPPER }], top: { hinge: [0, 0, 17], flexion: 15 } },
+    B2: { fragments: [corner], top: { hinge: [0, 12, 0], flexion: 17, shift: [0, 1, 1] } },
+    B3: { fragments: [], top: { hinge: [0, 14, -18], flexion: -13 } },
+    C: { fragments: [corner], top: { hinge: [0, 12, 0], flexion: 10, shift: [0, 3, 13] } },
+  };
+  const { fragments, top } = spec[type];
+  if (!top) return { joints: {}, fractures: [{ bone: "L1", fragments: [...fragments, { planes: [] }] }] };
+  // 関節の中心のまわりの回転に直す: p → R(p − hinge) + hinge + shift
+  const r = (top.flexion * Math.PI) / 180;
+  const [u, a] = [T12_JOINT[1] - top.hinge[1], T12_JOINT[2] - top.hinge[2]];
+  const [l, du, da] = top.shift ?? [0, 0, 0];
+  return {
+    joints: { T12: { flexion: top.flexion, lateralShift: l, cranialShift: u * Math.cos(r) - a * Math.sin(r) - u + du, anteriorShift: u * Math.sin(r) + a * Math.cos(r) - a + da } },
+    fractures: fragments.length ? [{ bone: "L1", fragments: [...fragments, { planes: [] }] }] : [],
+  };
+}
+
 export type LevineEdwardsType = "I" | "II" | "IIa" | "III";
 /** 軸椎関節突起間骨折の分類の図で、後ろに残る椎弓の側に付ける色 */
 export const HANGMAN_TINT = "#e9b949";
