@@ -1,4 +1,4 @@
-import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -112,6 +112,10 @@ const bennett = (m: Parameters<typeof bennettFracture>[1]): SceneSpec => ({ ...C
 const BENNETT_DISPLACED = bennett({ lateral: 3.5, dorsal: 2.5, proximal: 4, adduction: 14 });
 const BENNETT_FOCUS = ["trapezium_center_L", "thumb_mp_L", "cmc_tunnel_exit_L", "cmc_wrap_L"];
 const BENNETT_WIRES: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "bennettWire", side: "L", index }));
+/** 大菱形骨骨折 (左)。親指の側へ回って見る */
+const trapezium = (amount: number): SceneSpec => ({ ...CMC, heading: 60, fractures: trapeziumFracture("L", amount) });
+const TRAPEZIUM_FOCUS = ["trapezium_center_L", "thumb_mp_L", "radial_styloid_L", "cmc_tunnel_exit_L"];
+const TRAPEZIUM_FIXED: NonNullable<SceneSpec["implants"]> = [...([1, 2] as const).map((index) => ({ kind: "trapeziumScrew" as const, side: "L" as const, index })), { kind: "bennettWire", side: "L", index: 2 }];
 /** ローランド骨折 (左) */
 const rolando = (m?: Parameters<typeof rolandoFracture>[1], heading = 25): SceneSpec => ({ ...CMC, heading, fractures: rolandoFracture("L", m) });
 const ROLANDO_OUT = { sink: 3.5, spread: 2.5, adduction: 10 };
@@ -3706,6 +3710,78 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The size, slope and displacement of the fracture", "The diameter (1 mm), number, level, direction and depth of the wires", "The cast is not drawn"],
     },
+  },
+  {
+    id: "trapezium-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "大菱形骨骨折 (左、体部の縦割れ)",
+    name_en: "Trapezium fracture (left, vertical split of the body)",
+    summary: "親指の付け根を支える大菱形骨が縦に割れ、親指の側の骨片が第1中手骨と一緒に手首の側へずれる。左手を親指の側から見た図。",
+    points: [
+      "手根骨の骨折の 3〜5% とまれで、はじめの X 線で見逃されやすい",
+      "親指の先から押し込む力や、手の甲の親指側への直接の衝撃で起こる。親指の CM 関節の脱臼を伴うことがある",
+      "Walker 分類: I 型は水平、II 型は親指側の結節、III 型は小指側の結節、IV 型は縦割れ (この図)、V 型は粉砕",
+      "手のひらの側へ出っぱった稜 (りょう) だけが折れる型もあり、手をついて転んで起こることが多い",
+      "手を内へ回した向きの X 線で CM 関節が見やすくなる。疑ったら CT で割れ目とずれを確かめる",
+      "ずれがなければギプスで固定する。関節の段差が残ると、親指の CM 関節症につながる",
+    ],
+    groups: GROUPS,
+    focus: ["trapezium_center_L", "radial_styloid_L", "cmc_tunnel_exit_L"],
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: trapezium(0),
+    after: trapezium(1),
+    beforeLabel: "受傷前",
+    afterLabel: "骨折",
+    assumptions: ["割れ目の位置と向き", "骨片と第1中手骨がずれる量 (手首の側へ 3 mm、親指の側へ 2 mm)", "骨の形は粗いモデルによる"],
+    en: { name: "Trapezium fracture (left, vertical split of the body)", summary: "The trapezium, which supports the base of the thumb, splits lengthwise. The fragment on the thumb side shifts towards the wrist together with the first metacarpal. The left hand is seen from the thumb side.", points: [
+        "It makes up only 3–5% of carpal fractures and is easily missed on the first X-rays",
+        "It is caused by force pushed along the thumb or a direct blow to the back of the thumb side. The thumb CMC joint may be dislocated as well",
+        "Walker classification: I horizontal, II tuberosity on the thumb side, III tuberosity on the little finger side, IV vertical (shown here), V comminuted",
+        "In another type only the ridge on the palm side breaks, usually from a fall onto the hand",
+        "An X-ray with the hand turned inwards shows the CMC joint better. If a fracture is suspected, CT shows its line and displacement",
+        "Undisplaced fractures are treated in a cast. A step left in the joint can lead to arthritis at the base of the thumb",
+      ], beforeLabel: "Before the injury", afterLabel: "Fractured", assumptions: ["The position and direction of the fracture", "The displacement of the fragment and first metacarpal (3 mm towards the wrist and 2 mm towards the thumb side)", "The bone shapes come from a coarse model"] },
+  },
+  {
+    id: "trapezium-screw-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "大菱形骨骨折の固定 (左、スクリューと鋼線)",
+    name_en: "Fixation of a trapezium fracture (left, screws and wire)",
+    summary: "ずれた骨片を戻し、2 本のヘッドレススクリューで割れ目をまたいで留める。第1と第2中手骨の間に鋼線を一時的に通し、関節にかかる力を減らす。骨を透かし、左手を親指の側から見た図。",
+    points: [
+      "関節の段差が 2 mm を超えるか、CM 関節の脱臼を伴うときに行う",
+      "親指を引くと骨片が戻りやすい。戻せれば小さな傷から、戻らなければ開いて行う",
+      "鋼線だけ、スクリュー、プレートなどの方法がある。まれな骨折で、決まった術式はない",
+      "中手骨の間の鋼線は 4〜6 週で抜き、親指の動きの練習を始める",
+      "関節の面がへこんだときは、持ち上げて、下のすき間を人工骨などで埋める",
+      "関節に及ぶ骨折 11 例のうち 5 例に、関節症の変化が出たという報告がある",
+    ],
+    groups: GROUPS,
+    focus: TRAPEZIUM_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: trapezium(1),
+    steps: (_, after) => [0, 2].map((n) => ({ ...after, implants: TRAPEZIUM_FIXED.slice(0, n) })),
+    after: { ...trapezium(0), ghost: ["trapezium_L", "metacarpal1_L", "metacarpal2_L"], implants: TRAPEZIUM_FIXED },
+    stepLabels: ["親指を引いて骨片を戻し、関節の面をそろえる", "ヘッドレススクリュー 2 本で割れ目をまたいで留める", "第1中手骨から第2中手骨へ鋼線を通し、関節を休ませる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "割れ目の位置とずれの量", "スクリューの位置・長さ (太さは 2 mm) と、鋼線の位置・太さ", "ギプスは描いていない"],
+    en: { name: "Fixation of a trapezium fracture (left, screws and wire)", summary: "The displaced fragment is brought back and held with two headless screws across the fracture. A temporary wire between the first and second metacarpals takes load off the joint. The bones are transparent and the left hand is seen from the thumb side.", points: [
+        "Done when the step in the joint exceeds 2 mm or the CMC joint is dislocated",
+        "Pulling the thumb helps to bring the fragment back. If that works, it is done through small cuts; if not, the joint is opened",
+        "Wires alone, screws and plates are all used. The fracture is rare and there is no standard technique",
+        "The wire between the metacarpals is removed after 4–6 weeks and thumb exercises begin",
+        "A sunken joint surface is lifted and the space beneath filled, for example with artificial bone",
+        "In one report, 5 of 11 fractures into the joint developed arthritic changes",
+      ], steps: ["Pull the thumb to bring the fragment back and level the joint surface", "Place two headless screws across the fracture", "Pass a wire from the first to the second metacarpal to rest the joint"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position and displacement of the fracture", "The position and length of the screws (2 mm in diameter) and the position and thickness of the wire", "The cast is not drawn"] },
   },
   {
     id: "rolando-fracture",

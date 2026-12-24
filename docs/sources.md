@@ -953,6 +953,11 @@
 | 滑車形成術の適応 | B 型・D 型で突起 5 mm 以上。A 型には行わない | 一致 (全文) | [PMC13537812](https://pmc.ncbi.nlm.nih.gov/articles/PMC13537812) |
 | 滑車形成術の再脱臼 | Bereiter 0.8%、Dejour 3.2%、Goutallier 10.5% | 一致 (全文) | [PMC13537812](https://pmc.ncbi.nlm.nih.gov/articles/PMC13537812) |
 | 軟骨の板の固定 | 結び目のいらないアンカー 3 個とテープ | 一致 (全文) | [PMC3964680](https://pmc.ncbi.nlm.nih.gov/articles/PMC3964680) |
+| 大菱形骨骨折の頻度 | 手根骨の骨折の 3〜5% | 一致 (全文) | [PMC5841103](https://pmc.ncbi.nlm.nih.gov/articles/PMC5841103) |
+| 大菱形骨骨折の Walker 分類と、見やすい X 線の向き | I〜V 型。IV 型は縦割れ。回内位の像と CT | 一致 (全文) | [PMC8177992](https://pmc.ncbi.nlm.nih.gov/articles/PMC8177992) |
+| 大菱形骨骨折の手術の目安と関節症 | 段差 2 mm 超か CM 関節の脱臼。11 例中 5 例に関節症の変化 | 一致 (全文) | [PMC9663527](https://pmc.ncbi.nlm.nih.gov/articles/PMC9663527) |
+| 中手骨間の鋼線を抜く時期 | 4〜6 週 | 一致 (全文) | [PMC5841103](https://pmc.ncbi.nlm.nih.gov/articles/PMC5841103) |
+| 大菱形骨の稜の骨折の受傷の仕方 | 手をついて転ぶことが多い。見逃されやすい | 一致 (全文) | [PMC13541964](https://pmc.ncbi.nlm.nih.gov/articles/PMC13541964) |
 
 ## 作者が確認した推定値
 
