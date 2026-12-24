@@ -79,6 +79,8 @@ const wristReplaced: SceneSpec = { soft: none, showResected: false, fractures: t
 const FUSION_FOCUS = ["wrist_fusion_plate1_L", "wrist_fusion_plate11_L", "radial_styloid_L", "ulnar_styloid_L"];
 const wristFused: SceneSpec = { soft: none, ghost: ["radius_L", "capitate_L", "metacarpal3_L"], implants: [{ kind: "wristFusionGraft", side: "L" }, { kind: "wristFusionPlate", side: "L" }] };
 
+/** 小児の前腕両骨骨折 (左)。骨は成人のモデル */
+const CHILD_FOREARM: SceneSpec = { soft: none, fractures: forearmShaftFracture("L", { angulation: 22, dorsal: 3, medial: 4, shortening: 3 }) };
 const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ulnar_styloid_L"];
 /** 横から見たときに重なる右腕 */
 const RIGHT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_R`);
@@ -285,6 +287,74 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The surfaces chosen for the plates, their shape, and the number, position and diameter of the screws are chosen to fit this model"],
     },
+  },
+  {
+    id: "pediatric-forearm-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "小児の前腕両骨骨折 (左)",
+    name_en: "Paediatric both-bone forearm fracture (left)",
+    summary: "橈骨と尺骨が骨幹の中央で折れ、手のひらの側へ凸に曲がる。左の前腕を親指の側から見た図 (左が手のひらの側)。",
+    points: [
+      "前腕の骨折は小児の骨折の約 1/3 を占める。骨幹部では中央 1/3 が 6 割以上でいちばん多い",
+      "まず徒手整復とギプスで治す。小さい子どもは、残った曲がりが成長とともに直っていく",
+      "10 歳を過ぎると直る力が弱く、曲がりや回旋のずれが残ると、前腕を回しにくくなる",
+      "許せる角度には決まった値がない。遠位と中央では 15° 未満、近位では 10° 未満とする報告がある",
+      "肘と手首も必ず撮る。モンテジア骨折 (橈骨頭の脱臼) やガレアッツィ骨折を見落とさないようにする",
+    ],
+    groups: GROUPS,
+    focus: ["radial_head_center_L", "radial_styloid_L", "ulnar_styloid_L", "olecranon_tip_L"],
+    hidden: RIGHT_ARM,
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: CHILD_FOREARM,
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨折線の位置と、骨片の動き (屈曲 22°、短縮 3 mm、背側へ 3 mm、尺側へ 4 mm)", "骨は成人のモデルで、骨端線は描いていない"],
+    en: { name: "Paediatric both-bone forearm fracture (left)", summary: "The radius and ulna break at mid-shaft and bend towards the palm. The left forearm is seen from the thumb side, with the palm side on the left.", points: [
+        "Forearm fractures make up about a third of fractures in children. In the shaft, more than 60% are in the middle third",
+        "Closed reduction and a cast come first. In young children, remaining angulation corrects with growth",
+        "After about 10 years of age this correction is weaker, and remaining angulation or rotation limits forearm rotation",
+        "There is no agreed limit for acceptable angulation. One report gives less than 15° in the distal and middle thirds and less than 10° in the proximal third",
+        "The elbow and wrist are always X-rayed as well, so that a Monteggia fracture (dislocated radial head) or a Galeazzi fracture is not missed",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The position of the fracture lines and the displacement (22° angulation, 3 mm shortening, 3 mm dorsal and 4 mm ulnar shift)", "The bones are adult models, and the growth plates are not drawn"] },
+  },
+  {
+    id: "forearm-elastic-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "小児の前腕両骨骨折の弾性髄内釘固定 (左)",
+    name_en: "Elastic nailing of a paediatric both-bone forearm fracture (left)",
+    summary: "橈骨は手首の側から、尺骨は肘の側から、細くしなる釘を 1 本ずつ髄腔に通す。骨折部は切開しないですむことが多い。左の前腕を前から見た図。骨は透かして描いた。",
+    points: [
+      "ギプスで整復位が保てないもの、開放骨折、コンパートメント症候群やモンテジア骨折を伴うものなどに行う",
+      "橈骨の釘は、遠位の骨端線の近位で外側から入れる。橈骨神経の浅枝を守る。尺骨の釘は、肘頭の骨端線の遠位から入れる",
+      "釘の太さは髄腔の 1/3 ほどを目安にする",
+      "202 例の報告では、再骨折が 10 例でいちばん多く、釘が入ったままでも起こった。長母指伸筋腱の断裂が 3 例あった",
+      "同じ報告では、3 か月を過ぎ、骨の 4 面がつながったことを X 線で確かめてから釘を抜いている",
+    ],
+    groups: GROUPS,
+    focus: ["radial_head_center_L", "radial_styloid_L", "ulnar_styloid_L", "olecranon_tip_L"],
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: { ...CHILD_FOREARM, ghost: ["radius_L", "ulna_L"] },
+    steps: (_, after) => [0, 1].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    after: { soft: none, ghost: ["radius_L", "ulna_L"], fractures: forearmShaftFracture("L"), implants: [{ kind: "radialElasticNail", side: "L", short: true }, { kind: "ulnarElasticNail", side: "L" }] },
+    stepLabels: ["引っ張って長さと向きを戻す", "橈骨の遠位から釘を通す", "肘頭の外側から尺骨に釘を通す"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と、骨片のずれ", "釘の太さ (2 mm) と通り道。このモデルの髄腔に収まるように決めた", "骨は成人のモデルで、骨端線は描いていない"],
+    en: { name: "Elastic nailing of a paediatric both-bone forearm fracture (left)", summary: "One thin, flexible nail is passed up the radius from the wrist and another down the ulna from the elbow. The fracture itself often does not need to be opened. The left forearm is seen from the front, with the bones drawn transparent.", points: [
+        "Used when a cast cannot hold the reduction, and for open fractures or those with compartment syndrome or a Monteggia injury",
+        "The radial nail enters the outer side above the distal growth plate, protecting the superficial branch of the radial nerve. The ulnar nail enters at the olecranon, below its growth plate",
+        "The nail should fill about a third of the canal",
+        "In a report of 202 cases, refracture was the most common complication (10 cases) and also occurred with the nails still in place. The extensor pollicis longus tendon ruptured in 3",
+        "In the same report, the nails were removed after the third month, once X-rays showed healing of all four cortices",
+      ], steps: ["Restore length and alignment by traction", "Pass a nail up from the distal radius", "Pass a nail down the ulna from the outer side of the olecranon"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The thickness (2 mm) and path of the nails, chosen to fit the canals of this model", "The bones are adult models, and the growth plates are not drawn"] },
   },
   {
     id: "galeazzi-fracture",

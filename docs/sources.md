@@ -893,6 +893,10 @@
 | 小児の橈骨頸部骨折の手術の目安 | 傾き 30° 超 (Judet III・IV 型) | 一致 (全文) | [PMC3828489](https://pmc.ncbi.nlm.nih.gov/articles/PMC3828489)、[PMC5961764](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961764) |
 | Métaizeau 法の手順 | 骨端線の約 2 cm 近位の外側から。先端を 30〜45° 曲げ、180° 回して横のずれを戻す | 一致 (全文) | [PMC6197578](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197578)、[PMC3828489](https://pmc.ncbi.nlm.nih.gov/articles/PMC3828489)、[PMC11016808](https://pmc.ncbi.nlm.nih.gov/articles/PMC11016808) |
 | 橈骨頭の血行と壊死 | 血管は遠位から骨膜に沿って入る。壊死は切開のほうが多い | 一致 (全文) | [PMC3828489](https://pmc.ncbi.nlm.nih.gov/articles/PMC3828489) |
+| 小児の前腕骨折の頻度と部位 | 小児の骨折の約 1/3。骨幹部では中央 1/3 が 63〜65% | 一致 (全文) | [PMC12782510](https://pmc.ncbi.nlm.nih.gov/articles/PMC12782510)、[PMC13167101](https://pmc.ncbi.nlm.nih.gov/articles/PMC13167101) |
+| 小児の前腕骨折のリモデリングと許容角度 | 10 歳を過ぎると直りにくい。遠位・中央 15° 未満、近位 10° 未満 (一致した値はない) | 一致 (全文) | [PMC12782510](https://pmc.ncbi.nlm.nih.gov/articles/PMC12782510)、[PMC11514840](https://pmc.ncbi.nlm.nih.gov/articles/PMC11514840) |
+| 前腕の弾性髄内釘の適応と手順 | 開放骨折・コンパートメント症候群・モンテジア骨折など。橈骨は遠位外側、尺骨は肘頭から。太さは髄腔の 1/3 | 一致 (全文) | [PMC5406092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5406092) |
+| 前腕の弾性髄内釘の合併症と抜釘 | 202 例で再骨折 10、長母指伸筋腱断裂 3。3 か月以降、4 面の癒合後に抜く | 一致 (全文) | [PMC5406092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5406092) |
 
 ## 作者が確認した推定値
 
