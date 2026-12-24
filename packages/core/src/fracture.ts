@@ -1450,6 +1450,22 @@ export function calcanealFracture(side: Side, m: { depression?: number; tilt?: n
   };
 }
 
+/** 踵骨結節の裂離骨折 (くちばし型) の骨折面: 後距踵関節面のうしろから、結節の後面のアキレス腱の付着部の下へ抜ける (推定) */
+const HEEL_BEAK: CutPlane = { n: [0, 0.605, -0.796], k: 2.9 };
+/** 骨片の上うしろの面から、骨折面を横切って踵骨の体部へ入るスクリューの両端 (かかとの座標系。推定) */
+export const HEEL_AVULSION_SCREWS: Record<1 | 2, [Local, Local]> = {
+  1: [[-1, -13.6, -26], [-1, -35, -1]],
+  2: [[-12, -15.2, -24.6], [-12, -36.6, 0.4]],
+};
+/** 踵骨結節の裂離骨折 (くちばし型)。アキレス腱に引かれて骨片が上へ開く。amount: 0 で整復位 */
+export function heelAvulsionFracture(side: Side, amount = 1): FractureSpec {
+  return {
+    bone: `calcaneus_${side}`,
+    frame: `heel_${side}`,
+    fragments: [{ planes: [HEEL_BEAK], pivot: [0, -11, -12], rotate: [24 * amount, 0, 0], shift: [0, 7 * amount, -1 * amount] }, { planes: [] }],
+  };
+}
+
 /** 踵骨の後上方の角を斜めに落とす面 (アキレス腱の付着部より上。推定) */
 export const HEEL_RESECTION: CutPlane = { n: [0, 0.75, -0.66], k: 5 };
 

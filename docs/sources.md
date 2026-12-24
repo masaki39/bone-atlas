@@ -837,6 +837,11 @@
 | DIP 関節の固定術 (埋め込み型スクリュー) | 35/36 指 (97.2%) が癒合。適応は KL 3 度以上か亜脱臼で痛みが続くもの | 一致 (全文) | [PMC11545980](https://pmc.ncbi.nlm.nih.gov/articles/PMC11545980) |
 | DIP 関節の固定術の癒合率 (まとめた報告) | スクリュー 96.1%、鋼線 91.6% | 引用元の全文で一致 (原著は要約だけ) | [PMC11545980](https://pmc.ncbi.nlm.nih.gov/articles/PMC11545980)・[PMC4235825](https://pmc.ncbi.nlm.nih.gov/articles/PMC4235825) |
 | DIP 関節を固める角度 | 10–25° (別の報告では完全伸展) | 一致 (全文) | [PMC10601124](https://pmc.ncbi.nlm.nih.gov/articles/PMC10601124)・[PMC11545980](https://pmc.ncbi.nlm.nih.gov/articles/PMC11545980) |
+| 踵骨結節の裂離骨折の頻度と背景 | 踵骨骨折の 1–3%。骨粗鬆症・糖尿病のある高齢女性 | 一致 (全文) | [PMC12701032](https://pmc.ncbi.nlm.nih.gov/articles/PMC12701032)・[PMC7894793](https://pmc.ncbi.nlm.nih.gov/articles/PMC7894793) |
+| 踵骨結節の裂離骨折の分類 | Beavis 1 型 (皮質がはがれる)・2 型 (くちばし型)・3 型 (浅い線維) | 一致 (全文) | [PMC12701032](https://pmc.ncbi.nlm.nih.gov/articles/PMC12701032) |
+| 踵骨結節の裂離骨折の緊急性 | 皮膚の壊死を避けるため 6 時間以内の手術 | 一致 (全文) | [PMC11723731](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723731) |
+| 踵骨結節の裂離骨折の手術の成績 | 70 人 (手術 50)。合併症 30%、再手術はスクリューだけ 35%・補強あり 10% | 一致 (全文) | [PMC11233096](https://pmc.ncbi.nlm.nih.gov/articles/PMC11233096) |
+| 踵骨結節の裂離骨折の固定期間 | 術後は底屈位ギプスで 2–6 週免荷。保存は 6–8 週 | 一致 (全文) | [PMC11233096](https://pmc.ncbi.nlm.nih.gov/articles/PMC11233096) |
 
 ## 作者が確認した推定値
 
