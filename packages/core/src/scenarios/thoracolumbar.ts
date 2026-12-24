@@ -78,6 +78,20 @@ const BAMBOO_FRACTURE: SceneSpec = {
   soft: { ...bamboo(16).soft, epidural: { from: "T10", to: "L1", tissue: "hematoma", thickness: 4 }, cordCompression: { T11: 0.8, T12: 0.7 } },
 };
 
+/** 胸腰椎移行部の脱臼骨折 (T12/L1) */
+const TL_DISLOCATED: SceneSpec = {
+  pose: { joints: { T12: { slip: 0.45, flexion: 18, discHeight: -0.35 } } },
+  morphs: [{ bone: "L1", kind: "wedge", amount: 0.25 }],
+  soft: { degenerated: ["T12"], cordCompression: { T12: 0.45, L1: 0.45 } },
+};
+
+/** 整復して除圧した状態 */
+const TL_REDUCED: SceneSpec = {
+  pose: { joints: { T12: { slip: 0.02, flexion: 1, discHeight: 0.1 } } },
+  morphs: [{ bone: "L1", kind: "wedge", amount: 0.12 }],
+  cuts: [{ bone: "T12", kind: "laminectomy" }, { bone: "T12", kind: "facetectomy", side: "L", part: "inferior" }, { bone: "L1", kind: "facetectomy", side: "L", part: "superior" }],
+};
+
 const HIGH_GRADE_L5: SceneSpec = {
   pose: mergePoses(spondylolisthesis("L5", 62), discHeight("L5", -0.45), { pelvicTilt: -16, joints: { L5: { flexion: 24 } } }, changeLordosis(26, "L1", "L5", "uniform")),
   cuts: [{ bone: "L5", kind: "parsDefect" }],
@@ -293,6 +307,81 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "When a haematoma or bone presses on the cord, a laminectomy is added (not drawn here)",
         "Many patients are older with other illnesses; watch for complications such as pneumonia",
       ], steps: ["Insert screws into three vertebrae above and three below through small skin incisions", "Close the gap back to the original kyphosis", "Fix it with long rods on both sides"], beforeLabel: "Fracture", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The levels fixed (T9–L2)", "The gap before surgery (16°) and the gap left after closing it (2°)", "The haematoma in the canal is not drawn here"] },
+  },
+  {
+    id: "thoracolumbar-fracture-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    name_ja: "胸腰椎の脱臼骨折 (T12/L1)",
+    name_en: "Thoracolumbar fracture-dislocation (T12/L1)",
+    summary: "強い力で背骨の前・中・後ろの支えがすべて壊れ、T12 が L1 の上で前へずれて傾く。脊柱管が段違いになり、脊髄がはさまれる。正中で切って左から見た図。",
+    points: [
+      "AO 分類の C 型 (ずれのある損傷) の代表で、背骨の外傷のうちもっとも不安定",
+      "胸腰椎の外傷の約 16%。高い所からの転落、交通事故、重い物の下敷きで起こる",
+      "神経の障害は C 型の約半数 (51%) に起こり、A 型 (22%)・B 型 (28%) より多い",
+      "ずれは前方が多いが、横や回旋のこともある。X 線の正面像でも棘突起や椎弓根の並びを見る",
+      "CT で骨折とずれを、MRI で脊髄・椎間板・靱帯を調べる",
+      "胸や腹の内臓の損傷を伴うことが多いので、全身を調べる。運ぶときは背骨を動かさない",
+    ],
+    groups: TL,
+    focus: vertebraRange("T11", "L2"),
+    section: MIDSAGITTAL,
+    view: "left",
+    measures: [L.localKyphosis("T12", "L1")],
+    before: {},
+    after: TL_DISLOCATED,
+    beforeLabel: "正常",
+    afterLabel: "脱臼骨折",
+    assumptions: ["すべり (45%) と前への傾き (18°) の量", "L1 の椎体のつぶれ (25%) と、脊髄が細くなる程度", "椎間関節・椎弓・棘突起の骨折と、脊柱管に入った椎間板のかけらは描いていない"],
+    en: { name: "Thoracolumbar fracture-dislocation (T12/L1)", summary: "A violent force destroys the front, middle and back supports of the spine, and T12 shifts forward and tilts on L1. The canal is stepped and the spinal cord is pinched. Cut in the midline and seen from the left.", points: [
+        "The typical AO type C injury (injury with translation) and the most unstable spinal injury",
+        "It makes up about 16% of thoracolumbar injuries. Causes are falls from height, traffic accidents and being crushed by heavy objects",
+        "About half (51%) of type C injuries have a neurological deficit, more than type A (22%) or type B (28%)",
+        "The shift is usually forwards but can be sideways or rotational. Check the line of spinous processes and pedicles on the frontal X-ray too",
+        "CT shows the fracture and shift; MRI shows the cord, disc and ligaments",
+        "Chest and abdominal injuries are common, so the whole body is examined. The spine is kept still during transport",
+      ], beforeLabel: "Normal", afterLabel: "Fracture-dislocation", assumptions: ["The amount of slip (45%) and forward tilt (18°)", "The collapse of the L1 body (25%) and the degree of cord narrowing", "Fractures of the facets, laminae and spinous processes and disc fragments in the canal are not drawn"] },
+  },
+  {
+    id: "fracture-dislocation-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "thoracic",
+    name_ja: "脱臼骨折の整復と後方固定 (T12/L1)",
+    name_en: "Reduction and posterior fixation of a fracture-dislocation (T12/L1)",
+    summary: "後ろから上下にスクリューを入れ、引っかかった椎間関節と椎弓を取り除いて脊髄の逃げ場を作り、ロッドで背骨を元の並びに戻す。最後に椎間にケージと骨を入れる。左から見た図。",
+    points: [
+      "目的は、背骨の並びを戻す、神経の圧迫を取る、しっかり固定する、早く起きて動けるようにすること",
+      "折れたかけらや引っかかった関節が残ったまま引き戻すと脊髄を傷める。先に見えるようにしてから戻す",
+      "固定は 3〜5 椎間。上下 2 椎ずつとめる長い固定を勧める意見が多い",
+      "硬膜が裂けていることが多く、見つけたら縫う。30 例の報告では 5 例で髄液が漏れ、管を抜くのが遅れた",
+      "同じ報告で、後弯は平均 14° から −1° に戻り、90% が 1 年以内に骨癒合した",
+      "手術前に完全麻痺だった 20 例は回復しなかった。不完全麻痺の 10 例は平均 1 段階よくなった",
+    ],
+    groups: TL,
+    focus: vertebraRange("T10", "L3"),
+    view: "left",
+    measures: [L.localKyphosis("T12", "L1")],
+    before: TL_DISLOCATED,
+    after: { ...TL_REDUCED, ghost: ["T12", "L1"], implants: [...fusion(["T10", "T11", "L1", "L2", "L3"]), { kind: "cage", joint: "T12", type: "TLIF", side: "L" }] },
+    steps: (before, after) => {
+      const rods = after.implants!.filter((i) => i.kind !== "cage");
+      const screws = rods.filter((i) => i.kind !== "rod");
+      return [{ ...before, implants: screws }, { ...before, cuts: after.cuts, implants: screws }, { ...after, ghost: [], soft: before.soft && { degenerated: ["T12"] }, implants: rods }];
+    },
+    stepLabels: ["ずれたまま、上下の椎骨にスクリューを入れる", "椎弓と、引っかかった左の椎間関節を取り除く", "ロッドで引いて、ずれと傾きを戻す", "椎間板を取り除き、ケージと骨を入れる"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "固定する範囲 (T10–L3。T12 には入れていない)", "整復後に残るずれと L1 のつぶれ", "切除する椎弓と関節の範囲。左右のロッドをつなぐ横棒は描いていない"],
+    en: { name: "Reduction and posterior fixation of a fracture-dislocation (T12/L1)", summary: "Screws are placed above and below from the back. The locked facet and the lamina are removed to give the cord room, and rods bring the spine back into line. Finally a cage and bone are placed between the vertebrae. Seen from the left.", points: [
+        "The aims are to realign the spine, relieve pressure on the nerves, hold the spine firmly and get the patient up early",
+        "Pulling the spine back with fragments or a locked facet in the way can injure the cord, so the area is exposed first",
+        "Three to five segments are fixed. Many favour a long construct with two vertebrae held above and below",
+        "The dura is often torn and is sutured when a tear is seen. In a report of 30 patients, 5 had a fluid leak that delayed drain removal",
+        "In the same report, kyphosis improved from a mean of 14° to −1°, and 90% fused within a year",
+        "The 20 patients with complete paralysis before surgery did not recover. The 10 with incomplete injury improved by one grade on average",
+      ], steps: ["Place screws above and below with the spine still displaced", "Remove the lamina and the locked left facet joint", "Use the rods to pull the spine back into line", "Remove the disc and insert a cage with bone"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The levels fixed (T10–L3, without screws in T12)", "The shift and the L1 collapse left after reduction", "The extent of lamina and facet removed. The cross-link between the rods is not drawn"] },
   },
   {
     id: "spinal-tuberculosis",
