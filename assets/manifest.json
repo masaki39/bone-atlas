@@ -26463,6 +26463,264 @@
       "method": "auto"
     },
     {
+      "id": "lt_ligament_upper1_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 1",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 1",
+      "position": [
+        -236.78,
+        -12.15,
+        48.2
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper2_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 2",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 2",
+      "position": [
+        -237.45,
+        -11.06,
+        48.67
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper3_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 3",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 3",
+      "position": [
+        -238.24,
+        -10.01,
+        48.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper4_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 4",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 4",
+      "position": [
+        -239.04,
+        -8.96,
+        47.97
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper5_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 5",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 5",
+      "position": [
+        -239.83,
+        -7.9,
+        47.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper6_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 6",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 6",
+      "position": [
+        -240.63,
+        -6.85,
+        47.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper7_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 7",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 7",
+      "position": [
+        -241.42,
+        -5.8,
+        46.86
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper8_R",
+      "bone": "lunate_R",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 8",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 8",
+      "position": [
+        -241.96,
+        -5.29,
+        45.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower1_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 1",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 1",
+      "position": [
+        -239.91,
+        -14.44,
+        47.92
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower2_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 2",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 2",
+      "position": [
+        -240.59,
+        -13.4,
+        48.19
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower3_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 3",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 3",
+      "position": [
+        -241.33,
+        -12.33,
+        48.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower4_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 4",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 4",
+      "position": [
+        -242.06,
+        -11.26,
+        48.23
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower5_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 5",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 5",
+      "position": [
+        -242.8,
+        -10.2,
+        48.25
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower6_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 6",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 6",
+      "position": [
+        -243.54,
+        -9.13,
+        48.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower7_R",
+      "bone": "triquetrum_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 7",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 7",
+      "position": [
+        -244.27,
+        -8.1,
+        48.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower8_R",
+      "bone": "lunate_R",
+      "name_en": "Palmar lunotriquetral ligament, distal border 8",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 8",
+      "position": [
+        -244.99,
+        -7.25,
+        47.47
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_fusion1_entry_R",
+      "bone": "triquetrum_R",
+      "name_en": "Lunotriquetral fusion screw 1, entry",
+      "name_ja": "月状三角骨固定術のスクリュー 1 の入口",
+      "position": [
+        -234.36,
+        -20.18,
+        44.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_fusion1_tip_R",
+      "bone": "lunate_R",
+      "name_en": "Lunotriquetral fusion screw 1, tip",
+      "name_ja": "月状三角骨固定術のスクリュー 1 の先端",
+      "position": [
+        -245.75,
+        -3.82,
+        44.36
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.68
+      }
+    },
+    {
+      "id": "lt_fusion2_entry_R",
+      "bone": "triquetrum_R",
+      "name_en": "Lunotriquetral fusion screw 2, entry",
+      "name_ja": "月状三角骨固定術のスクリュー 2 の入口",
+      "position": [
+        -235.5,
+        -19.6,
+        40.32
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_fusion2_tip_R",
+      "bone": "lunate_R",
+      "name_en": "Lunotriquetral fusion screw 2, tip",
+      "name_ja": "月状三角骨固定術のスクリュー 2 の先端",
+      "position": [
+        -246.19,
+        -4.24,
+        40.2
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.07
+      }
+    },
+    {
+      "id": "lt_joint_R",
+      "bone": "triquetrum_R",
+      "name_en": "Lunotriquetral joint, center",
+      "name_ja": "月状三角骨関節の中心",
+      "position": [
+        -241.27,
+        -10.78,
+        42.33
+      ],
+      "method": "auto"
+    },
+    {
       "id": "wrist_wear_styloid_R",
       "bone": "radius_R",
       "name_en": "Radial styloid, worn joint surface",
@@ -57400,6 +57658,264 @@
         247.33,
         -7.32,
         40.04
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper1_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 1",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 1",
+      "position": [
+        237.14,
+        -12.14,
+        48.75
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper2_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 2",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 2",
+      "position": [
+        237.93,
+        -11.15,
+        48.48
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper3_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 3",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 3",
+      "position": [
+        238.73,
+        -10.15,
+        48.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper4_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 4",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 4",
+      "position": [
+        239.52,
+        -9.15,
+        47.94
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper5_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 5",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 5",
+      "position": [
+        240.32,
+        -8.15,
+        47.66
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper6_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 6",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 6",
+      "position": [
+        241.11,
+        -7.15,
+        47.39
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper7_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 7",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 7",
+      "position": [
+        241.91,
+        -6.16,
+        47.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_upper8_L",
+      "bone": "lunate_L",
+      "name_en": "Palmar lunotriquetral ligament, proximal border 8",
+      "name_ja": "月状三角骨靱帯 (掌側) の近位縁 8",
+      "position": [
+        242.54,
+        -5.49,
+        46.3
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower1_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 1",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 1",
+      "position": [
+        240.19,
+        -14.63,
+        47.95
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower2_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 2",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 2",
+      "position": [
+        240.97,
+        -13.57,
+        48.08
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower3_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 3",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 3",
+      "position": [
+        241.75,
+        -12.51,
+        48.21
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower4_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 4",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 4",
+      "position": [
+        242.53,
+        -11.45,
+        48.34
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower5_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 5",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 5",
+      "position": [
+        243.3,
+        -10.38,
+        48.46
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower6_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 6",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 6",
+      "position": [
+        244.08,
+        -9.32,
+        48.59
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower7_L",
+      "bone": "triquetrum_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 7",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 7",
+      "position": [
+        244.86,
+        -8.26,
+        48.72
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_ligament_lower8_L",
+      "bone": "lunate_L",
+      "name_en": "Palmar lunotriquetral ligament, distal border 8",
+      "name_ja": "月状三角骨靱帯 (掌側) の遠位縁 8",
+      "position": [
+        245.52,
+        -7.57,
+        47.83
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_fusion1_entry_L",
+      "bone": "triquetrum_L",
+      "name_en": "Lunotriquetral fusion screw 1, entry",
+      "name_ja": "月状三角骨固定術のスクリュー 1 の入口",
+      "position": [
+        233.13,
+        -17.11,
+        46.85
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_fusion1_tip_L",
+      "bone": "lunate_L",
+      "name_en": "Lunotriquetral fusion screw 1, tip",
+      "name_ja": "月状三角骨固定術のスクリュー 1 の先端",
+      "position": [
+        247.81,
+        -6.09,
+        39.04
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 2.09
+      }
+    },
+    {
+      "id": "lt_fusion2_entry_L",
+      "bone": "triquetrum_L",
+      "name_en": "Lunotriquetral fusion screw 2, entry",
+      "name_ja": "月状三角骨固定術のスクリュー 2 の入口",
+      "position": [
+        233.51,
+        -17.82,
+        42.42
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "lt_fusion2_tip_L",
+      "bone": "lunate_L",
+      "name_en": "Lunotriquetral fusion screw 2, tip",
+      "name_ja": "月状三角骨固定術のスクリュー 2 の先端",
+      "position": [
+        247.35,
+        -7.44,
+        35.06
+      ],
+      "method": "auto",
+      "meta": {
+        "clearance": 1.9
+      }
+    },
+    {
+      "id": "lt_joint_L",
+      "bone": "triquetrum_L",
+      "name_en": "Lunotriquetral joint, center",
+      "name_ja": "月状三角骨関節の中心",
+      "position": [
+        241.4,
+        -10.94,
+        42.31
       ],
       "method": "auto"
     },

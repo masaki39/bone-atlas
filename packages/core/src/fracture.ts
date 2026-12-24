@@ -2489,6 +2489,18 @@ export function scapholunateDissociation(side: Side, m: { flexion?: number; exte
 }
 
 /**
+ * 月状三角骨解離。月状骨は舟状骨に引かれて掌側へ倒れ (flexion。VISI 変形。度)、舟状骨も少し倒れる。三角骨は近位・尺側へずれる (step: mm)。
+ */
+export function lunotriquetralDissociation(side: Side, m: { flexion?: number; step?: number } = {}): FractureSpec[] {
+  const { flexion = 0, step = 0 } = m;
+  return [
+    { bone: `scaphoid_${side}`, fragments: [{ planes: [], pivot: [-14, -50, 6], rotate: [-flexion * 0.35, 0, 0] }] },
+    { bone: `lunate_${side}`, fragments: [{ planes: [], pivot: [-20, -53, 8], rotate: [-flexion, 0, 0], shift: [flexion / 60, 0, -flexion / 25] }] },
+    { bone: `triquetrum_${side}`, fragments: [{ planes: [], shift: [-step * 0.8, step * 0.6, 0] }] },
+  ];
+}
+
+/**
  * 月状骨周囲脱臼 (背側)。月状骨は橈骨の下に残って少し掌側へ傾き (tilt: 度)、ほかの手根骨と手がまとまって背側へ外れる (back)。
  * up: 近位へ上がる量 (mm)。
  */

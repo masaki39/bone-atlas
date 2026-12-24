@@ -1,4 +1,4 @@
-import { thumbMpDislocation } from "../fracture";
+import { lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -142,6 +142,11 @@ const cmcWorn: SceneSpec = { ...CMC, fractures: thumbCmcArthritis("L", { lateral
 const SL_FOCUS = ["sl_wire1_L", "radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", "sl_gap_lunate_L"];
 /** 手関節背側のガングリオン (左) */
 const ganglion = (state?: "whole" | "stalk"): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "scapholunate", side: "L" }, ...(state ? [{ kind: "wristGanglion" as const, side: "L" as const, torn: state === "stalk" }] : [])] });
+const LT_FOCUS = ["lt_joint_L", "radial_styloid_L", "ulnar_styloid_L", "metacarpal5_base_L", "sl_gap_lunate_L"];
+const LT_HIDDEN = [...RIGHT_ARM, "pisiform_L"];
+const LT_GHOST = ["lunate_L", "triquetrum_L"];
+const ltTorn: SceneSpec = { soft: none, fractures: lunotriquetralDissociation("L", { flexion: 25, step: 1.5 }), jointLigaments: [{ kind: "lunotriquetral", side: "L", torn: true }] };
+const LT_FUSION: NonNullable<SceneSpec["implants"]> = [{ kind: "lunotriquetralGraft", side: "L" }, { kind: "lunotriquetralScrew", side: "L", index: 1 }, { kind: "lunotriquetralScrew", side: "L", index: 2 }];
 const slTorn: SceneSpec = { soft: none, fractures: scapholunateDissociation("L", { flexion: 20, extension: 15, gap: 3 }), jointLigaments: [{ kind: "scapholunate", side: "L", torn: true }] };
 
 /** 月状骨周囲脱臼 (左)。横から見て橈骨・月状骨・有頭骨の並びがわかるように、手前と奥の骨を透かす */
@@ -2154,6 +2159,50 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number, thickness (1.2 mm) and direction of the wires and the size and position of the anchor", "The width and thickness of the ligament and the pattern of the suture", "The dorsal capsule and tendons are not drawn"],
     },
+  },
+  {
+    id: "lunotriquetral-dissociation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "月状三角骨解離 (左)",
+    name_en: "Lunotriquetral dissociation (left)",
+    summary: "月状骨と三角骨をつなぐ靱帯が切れ、月状骨が舟状骨と一緒に掌側へ倒れる (VISI 変形)。左手を手のひらの側から見た図で、靱帯に重なる豆状骨は隠してある。",
+    points: ["手根骨の靱帯が切れて起こる不安定症のうち、舟状月状骨解離に次いで多い。小指側の手首の痛みで見つかる", "靱帯は掌側・中央の膜・背側の 3 つの部分からなり、舟状月状骨靱帯と違って掌側がいちばん強い", "月状骨は、舟状骨には倒す向きに、三角骨には起こす向きに引かれている。三角骨との靱帯が切れると、月状骨は倒れる", "この靱帯だけの損傷では、VISI 変形まではなりにくい。まわりの背側の靱帯も傷むと、形がくずれる", "月状骨を押さえて三角骨と豆状骨を前後に動かし、痛みやゆるみをみる。MRI や診察で異常がなくても否定できず、関節鏡で確かめる", "尺骨が長い人では、尺骨の頭が当たって靱帯がすり切れることもある"],
+    groups: GROUPS,
+    focus: LT_FOCUS,
+    hidden: LT_HIDDEN,
+    view: "anterior",
+    measures: m("SLA-L"),
+    before: { soft: none, jointLigaments: [{ kind: "lunotriquetral", side: "L" }] },
+    after: ltTorn,
+    beforeLabel: "正常",
+    afterLabel: "解離",
+    assumptions: ["月状骨の傾き (25°)・舟状骨の傾き (約 9°)・三角骨のずれ (1.5 mm) は図示のために決めた値", "靱帯の幅・厚さと切れる場所。掌側の部分だけを描いた", "まわりの背側の靱帯と、ほかの手根骨の動きは描いていない"],
+    en: { name: "Lunotriquetral dissociation (left)", summary: "The ligament between the lunate and triquetrum tears and the lunate tips towards the palm together with the scaphoid (VISI deformity). The left hand is seen from the palm, with the pisiform hidden because it covers the ligament.", points: ["The second most common ligament cause of carpal instability after scapholunate dissociation. It presents with pain on the little-finger side of the wrist", "The ligament has a volar, a membranous and a dorsal part. Unlike the scapholunate ligament, the volar part is the strongest", "The scaphoid pulls the lunate into flexion and the triquetrum pulls it into extension. When the link to the triquetrum is lost, the lunate flexes", "A tear of this ligament alone rarely causes a VISI deformity. It appears when the dorsal ligaments around it also fail", "The lunate is held while the triquetrum and pisiform are moved back and forth to look for pain or laxity. Normal MRI or examination does not rule it out, and arthroscopy confirms it", "In people with a long ulna, the ulnar head can wear the ligament away"], beforeLabel: "Normal", afterLabel: "Dissociated", assumptions: ["The tilt of the lunate (25°) and scaphoid (about 9°) and the shift of the triquetrum (1.5 mm) are chosen for illustration", "The width and thickness of the ligament and the site of the tear. Only the volar part is drawn", "The surrounding dorsal ligaments and movement of the other carpal bones are not drawn"] },
+  },
+  {
+    id: "lunotriquetral-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "wrist",
+    name_ja: "月状三角骨固定術 (左)",
+    name_en: "Lunotriquetral arthrodesis (left)",
+    summary: "月状骨と三角骨の向きを戻し、間の軟骨を削って移植骨を詰め、頭のないスクリュー 2 本で留めて 1 つの骨にする。左手を手のひらの側から見た図で、豆状骨は隠してある。",
+    points: ["まずギプスや装具で固定し、注射を試みる。それで治らないときに手術を考える", "靱帯の質が保たれていれば縫い直し、慢性のものは腱での再建や固定術を選ぶ。どれがよいかは定まっていない", "生まれつきこの 2 つの骨がつながっている人もいて、つながっていても手首は動く", "骨がつかないことが多いのが弱点。固定術で 41% がつかず、64% が再手術になったという報告がある (靱帯の修復では再手術 22%)", "尺骨が長いときは、尺骨を短くする骨切りを合わせて行う", "形のくずれが固まっているときは、橈骨との間や中央の関節まで含めた、より広い固定を考える"],
+    groups: GROUPS,
+    focus: LT_FOCUS,
+    hidden: LT_HIDDEN,
+    view: "anterior",
+    measures: m("SLA-L"),
+    before: ltTorn,
+    after: { soft: none, ghost: LT_GHOST, implants: LT_FUSION },
+    steps: (_, after) => [{ soft: none }, ...[1, 2].map((n) => ({ ...after, implants: LT_FUSION.slice(0, n) }))],
+    stepLabels: ["月状骨と三角骨を元の向きに戻す", "間の軟骨を削り、移植骨を詰める", "三角骨から月状骨へ、頭のないスクリューを入れる", "その背側に 2 本目を平行に入れて、回らないようにする (掌側からは重なって見える)"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの位置・太さ (2.6 mm)・向き", "移植骨の量。関節を削る量は描いていない", "骨の並びは、手術で元どおりに戻るとした"],
+    en: { name: "Lunotriquetral arthrodesis (left)", summary: "The lunate and triquetrum are realigned, the cartilage between them is removed and packed with bone graft, and two headless screws hold them until they join as one bone. The left hand is seen from the palm, with the pisiform hidden.", points: ["Treatment starts with a cast or splint and an injection. Surgery is considered if these fail", "A ligament of good quality is repaired. Chronic tears are treated by tendon reconstruction or fusion. The best option is not settled", "Some people are born with these two bones joined, and the wrist still moves", "Failure to unite is the main weakness. In one report 41% did not unite and 64% needed another operation, against 22% after ligament repair", "If the ulna is long, it is shortened at the same operation", "If the deformity has become fixed, a wider fusion including the radiocarpal or midcarpal joint is considered"], beforeLabel: "Before surgery", afterLabel: "Fused", steps: ["Return the lunate and triquetrum to their normal alignment", "Remove the cartilage between them and pack in bone graft", "Insert a headless screw from the triquetrum into the lunate", "Insert a second, parallel screw behind it to prevent rotation (the two overlap when seen from the palm)"], assumptions: [STEP_ASSUMPTION_EN, "The position, thickness (2.6 mm) and direction of the screws", "The amount of graft. The bone removed from the joint is not drawn", "The carpal bones are assumed to return fully to their normal alignment"] },
   },
   {
     id: "perilunate-dislocation",

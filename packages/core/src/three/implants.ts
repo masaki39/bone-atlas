@@ -649,6 +649,7 @@ export class Implants {
       case "tfccTunnel":
       case "tfccSuture":
       case "scapholunate":
+      case "lunotriquetral":
       case "scapholunateWires":
       case "lunotriquetralWire":
       case "scapholunateAnchor":
@@ -1207,6 +1208,8 @@ export class Implants {
         return this.addExtensorHood(ctx, spec.side, !!spec.torn, !!spec.swollen);
       case "vickers":
         return this.addSheetLigament(ctx, "vickers", ["radius", "lunate"], spec.side, null, [0.2, 2]);
+      case "lunotriquetral":
+        return this.addSheetLigament(ctx, "lt_ligament", ["triquetrum", "lunate"], spec.side, spec.torn ? [0.3, 0.52] : null, [0.2, 1.8]);
       case "scapholunate":
         return this.addSheetLigament(ctx, "sl_ligament", ["scaphoid", "lunate"], spec.side, spec.torn ? [0.14, 0.34] : null, [0.2, 1.8]);
       case "scapholunateWires":
@@ -1316,7 +1319,13 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `radius_${spec.side}`, prefix: "wrist_fusion_plate", side: spec.side, points: 11, screws: [1, 2, 3, 7, 9, 10, 11], ends: [6, 6], radius: 1.45, name: "wrist-fusion-plate", lift: 0.9 }, () => ({ half: 4.6 }));
       case "wristFusionGraft":
         return this.addWristFusionGraft(ctx, spec.side);
+      case "lunotriquetralScrew":
+        return this.addHeadlessScrew(ctx, `triquetrum_${spec.side}`, `lt_fusion${spec.index}`, spec.side, 2.6);
+      case "lunotriquetralGraft":
+        return this.addLunotriquetralGraft(ctx, spec.side);
       case "fourCornerGraft":
+      case "lunotriquetralScrew":
+      case "lunotriquetralGraft":
         return this.addFourCornerGraft(ctx, spec.side);
       case "tubercleScrew":
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
@@ -3745,6 +3754,22 @@ export class Implants {
     };
     for (const a of [2, 4, 6, 8, 10]) for (const [l, u] of [[-17.5, -56.5], [-20.5, -57.5], [-23.5, -57.5]]) put(l + (a % 2) * 0.4, u + (a % 3) * 0.3, a, 1.2);
     this.attach(ctx, `capitate_${side}`, fromLocal(f, [-18, -58, 5]), g);
+  }
+
+  /** 月状三角骨固定術の移植骨。2 つの骨の向かい合う面の間に置いた粒 (量は推定) */
+  private addLunotriquetralGraft(ctx: SceneContext, side: Side): void {
+    const id = `lt_joint_${side}`;
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f || !ctx.atlas.landmarks.has(id)) return;
+    const g = new THREE.Group();
+    g.name = `lunotriquetral-graft-${side}`;
+    const c = toLocal(f, ctx.local(id));
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1 + ((i + j + 4) % 3) * 0.12, 1), this.materials.graft);
+      m.position.set(...fromLocal(f, [c[0] + j * 1.05, c[1] - j * 1.05, c[2] + i * 2.1])); // すき間の面は橈側近位から尺側遠位の向きに垂直
+      g.add(m);
+    }
+    this.attach(ctx, `lunate_${side}`, ctx.local(`lt_ligament_upper8_${side}`), g);
   }
 
   /** 手関節の全固定術の移植骨。橈骨・舟状骨・月状骨・有頭骨・第3中手骨の間のすき間に置いた粒 (位置と量は推定) */
