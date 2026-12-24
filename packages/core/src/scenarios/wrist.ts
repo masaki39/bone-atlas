@@ -1,4 +1,4 @@
-import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -65,7 +65,7 @@ const SHORTENING = 2;
 /** SNAC wrist (左)。掌側から見る。赤い所は傷んだ関節面 */
 const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
 const SNAC: SceneSpec = { soft: none, ghost: TRAPEZIUM };
-const worn = (...at: ("radiolunate" | "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
+const worn = (...at: ("radiolunate" | "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
 const snac3: SceneSpec = { ...SNAC, fractures: snacWrist("L"), implants: worn("styloid", "scaphocapitate", "capitolunate") };
 const snac1: SceneSpec = { ...SNAC, fractures: snacWrist("L", { amount: 0.6 }), implants: worn("styloid") };
 const CORNER_SCREWS = (["capitolunate", "triquetrocapitate"] as const).map((at) => ({ kind: "fourCornerScrew" as const, side: "L" as const, at }));
@@ -112,6 +112,12 @@ const bennett = (m: Parameters<typeof bennettFracture>[1]): SceneSpec => ({ ...C
 const BENNETT_DISPLACED = bennett({ lateral: 3.5, dorsal: 2.5, proximal: 4, adduction: 14 });
 const BENNETT_FOCUS = ["trapezium_center_L", "thumb_mp_L", "cmc_tunnel_exit_L", "cmc_wrap_L"];
 const BENNETT_WIRES: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "bennettWire", side: "L", index }));
+/** 舟状大菱形小菱形骨 (STT) 間関節 (左) */
+const STT_BONES = ["scaphoid_L", "trapezium_L", "trapezoid_L"];
+const stt = (): SceneSpec => ({ ...CMC, heading: 0 });
+const sttWorn: SceneSpec = { ...stt(), ghost: STT_BONES, implants: [...worn("sttScaphoid", "sttTrapezium", "sttTrapezoid"), { kind: "sttSpurs", side: "L" }] };
+const STT_FOCUS = ["trapezium_center_L", "radial_ulnar_corner_L", "radial_styloid_L", "cmc_tunnel_exit_L"];
+const STT_FIXED: NonNullable<SceneSpec["implants"]> = (["trapezium", "trapezoid"] as const).map((at) => ({ kind: "sttStaple", side: "L", at }));
 /** 大菱形骨骨折 (左)。親指の側へ回って見る */
 const trapezium = (amount: number): SceneSpec => ({ ...CMC, heading: 60, fractures: trapeziumFracture("L", amount) });
 const TRAPEZIUM_FOCUS = ["trapezium_center_L", "thumb_mp_L", "radial_styloid_L", "cmc_tunnel_exit_L"];
@@ -3710,6 +3716,116 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The size, slope and displacement of the fracture", "The diameter (1 mm), number, level, direction and depth of the wires", "The cast is not drawn"],
     },
+  },
+  {
+    id: "stt-arthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "STT 関節症 (左、舟状骨・大菱形骨・小菱形骨の間)",
+    name_en: "STT joint arthritis (left; scaphoid, trapezium and trapezoid)",
+    summary: "舟状骨の遠位の端と、大菱形骨・小菱形骨の間の関節 (STT 関節) で軟骨がすり減り、縁に骨棘ができる。左手を手の甲の側から見た図で、3 つの骨は透かしている。赤い面が傷んだ関節面、橙色が骨棘。",
+    points: [
+      "親指の付け根から手首の親指側にかけての痛みと、握る・つまむ力の低下が出る",
+      "親指の CM 関節症と一緒に起こることも、この関節だけに起こることもある",
+      "頻度は調べ方によって 16〜84% と幅が広く、X 線の変化があっても症状と一致しないことが多い",
+      "親指に力を入れて伸ばしたときの、付け根の手のひら側の痛みが特徴とされる。CM 関節症とは診察だけで区別しにくい",
+      "月状骨と舟状骨がそろって背側へ傾く手根骨の並びの乱れ (DISI) との関わりが知られている",
+      "痛みと X 線の変化があり、ほかに原因がないときに、この関節症による症状と考える",
+    ],
+    groups: GROUPS,
+    focus: STT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "posterior",
+    measures: [],
+    before: stt(),
+    after: sttWorn,
+    beforeLabel: "正常",
+    afterLabel: "関節症",
+    assumptions: ["傷んだ関節面の範囲", "骨棘の位置と大きさ", "関節のすき間が狭くなる変化と、手根骨の傾きは描いていない"],
+    en: { name: "STT joint arthritis (left; scaphoid, trapezium and trapezoid)", summary: "Cartilage wears away in the joint between the far end of the scaphoid and the trapezium and trapezoid (STT joint), and bone spurs form at its edges. The left hand is seen from the back; the three bones are transparent. The worn surfaces are red and the spurs orange.", points: [
+        "It causes pain from the base of the thumb to the thumb side of the wrist and a weaker grip and pinch",
+        "It can occur together with arthritis of the thumb CMC joint or in this joint alone",
+        "Reported frequency ranges widely, from 16% to 84%, depending on the method. X-ray changes often do not match symptoms",
+        "Pain on the palm side of the thumb base when extending the thumb against resistance is said to be typical. Examination alone can hardly tell it from CMC arthritis",
+        "It is linked to a carpal alignment problem (DISI) in which the lunate and scaphoid both tilt backwards",
+        "Symptoms are attributed to this joint when there is pain with X-ray changes and no other cause",
+      ], beforeLabel: "Normal", afterLabel: "Arthritis", assumptions: ["The extent of the worn surfaces", "The position and size of the spurs", "Narrowing of the joint space and tilt of the carpal bones are not drawn"] },
+  },
+  {
+    id: "distal-scaphoid-excision",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "wrist",
+    name_ja: "舟状骨遠位の切除 (左、STT 関節症)",
+    name_en: "Distal scaphoid excision (left, for STT arthritis)",
+    summary: "傷んだ関節面ごと舟状骨の遠位の端を切り取り、すき間に丸めた腱を詰める。関節を固めないので動きが残る。左手を手の甲の側から見た図で、最後は 3 つの骨を透かしている。",
+    points: [
+      "固定術と違って骨が付くのを待たなくてよく、早くから動かせる",
+      "切り取ったすき間に腱を詰め、手のひら側の関節包を補強することが多い",
+      "切り取る量が 3 mm を超えると、手根骨の並びがくずれて月状骨が背側へ傾きやすい (DISI)",
+      "手術前から手根骨の並びがくずれているときは、固定術のほうが向くとされる",
+      "すき間に炭素の人工物 (パイロカーボン) を入れる方法や、大菱形骨を取る方法もあり、どれがよいかは決まっていない",
+    ],
+    groups: GROUPS,
+    focus: STT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "posterior",
+    measures: [],
+    before: sttWorn,
+    steps: () => [{ ...stt(), fractures: sttResection("L", 3) }],
+    after: { ...stt(), ghost: STT_BONES, fractures: sttResection("L", 3), showResected: false, implants: [{ kind: "sttFiller", side: "L" }] },
+    stepLabels: ["舟状骨の遠位の端を 3 mm 切り取る", "すき間に腱を丸めて詰める"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "切り取る面の位置と向き (長さ 3 mm)", "詰めた腱の形と大きさ"],
+    en: { name: "Distal scaphoid excision (left, for STT arthritis)", summary: "The far end of the scaphoid is removed with its worn surface, and the gap is filled with a rolled tendon. The joint is not fused, so motion is kept. The left hand is seen from the back; the three bones are transparent in the final view.", points: [
+        "Unlike a fusion, there is no bone healing to wait for and motion can start early",
+        "The gap is often filled with tendon and the joint capsule on the palm side is reinforced",
+        "Removing more than 3 mm tends to disturb carpal alignment, with the lunate tilting backwards (DISI)",
+        "If the carpal bones are already out of line before surgery, fusion is considered the better choice",
+        "Other options are a pyrocarbon spacer in the gap or removal of the trapezium. None has been shown to be best",
+      ], steps: ["Remove 3 mm from the far end of the scaphoid", "Fill the gap with a rolled tendon"], beforeLabel: "Before surgery", afterLabel: "Excised", assumptions: [STEP_ASSUMPTION_EN, "The position and direction of the cut (3 mm long)", "The shape and size of the tendon filler"] },
+  },
+  {
+    id: "stt-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "wrist",
+    name_ja: "STT 関節固定術 (左、ステープル)",
+    name_en: "STT joint arthrodesis (left, staples)",
+    summary: "舟状骨・大菱形骨・小菱形骨の関節面を削り、移植骨を詰めて 1 つの骨につなぐ。図はステープル 2 本で留める方法。左手を手の甲の側から見た図で、最後は 3 つの骨を透かしている。",
+    points: [
+      "STT 関節だけの関節症に行う。月状骨の負担を減らすため、キーンベック病にも使われる",
+      "手の甲の親指側から入り、橈骨から採った骨を詰める。鋼線・スクリュー・プレートで留める方法もある",
+      "骨がつかない割合は、まとめた報告の平均で 6.3%。4〜31% と幅がある",
+      "手首の動きは反対側の約 75% が残るとされる。握力は落ちることがある",
+      "ステープルでの報告では、2 週で外せる装具に替え、6 週から手首を動かし、8 週から力を入れる",
+      "橈骨の茎状突起との衝突や、となりの関節の関節症が起こることがある。手首や CM 関節にも症状のある関節症があるときは向かない",
+    ],
+    groups: GROUPS,
+    focus: STT_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "posterior",
+    measures: [],
+    before: sttWorn,
+    steps: () => [
+      { ...stt(), showResected: false, fractures: sttResection("L") },
+      { ...stt(), showResected: false, fractures: sttResection("L"), implants: [{ kind: "sttFiller", side: "L", graft: true }] },
+    ],
+    after: { ...stt(), showResected: false, ghost: STT_BONES, fractures: sttResection("L"), implants: [{ kind: "sttFiller", side: "L", graft: true }, ...STT_FIXED] },
+    stepLabels: ["3 つの骨の関節面を削る", "すき間に移植骨を詰める", "ステープル 2 本で舟状骨を大菱形骨と小菱形骨につなぐ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "削る骨の厚さ (約 1.5 mm)", "ステープルの位置と大きさ、移植骨の量", "骨がつくと関節の境目は消えるが、描いていない"],
+    en: { name: "STT joint arthrodesis (left, staples)", summary: "The joint surfaces of the scaphoid, trapezium and trapezoid are removed and bone graft is packed in to join them into one bone. Two staples are shown here. The left hand is seen from the back; the three bones are transparent in the final view.", points: [
+        "Done for arthritis limited to the STT joint. It is also used in Kienböck disease to unload the lunate",
+        "The joint is reached from the back of the thumb side and packed with bone taken from the radius. Wires, screws and plates are also used",
+        "The pooled nonunion rate is 6.3%, with a range of 4–31%",
+        "About 75% of the wrist motion of the other side is kept. Grip strength may fall",
+        "In a report with staples, a removable splint was used from 2 weeks, wrist motion started at 6 weeks and strengthening at 8 weeks",
+        "The bones may impinge on the radial styloid, and neighbouring joints may become arthritic. It is unsuitable when the wrist or CMC joint also has symptomatic arthritis",
+      ], steps: ["Remove the joint surfaces of the three bones", "Pack bone graft into the gap", "Join the scaphoid to the trapezium and trapezoid with two staples"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The thickness of bone removed (about 1.5 mm)", "The position and size of the staples and the amount of graft", "Once healed the joint lines disappear, which is not drawn"] },
   },
   {
     id: "trapezium-fracture",

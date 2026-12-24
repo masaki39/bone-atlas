@@ -2839,6 +2839,32 @@ const thumbRay = (x: number, r: number, p: number): Local =>
 /** 第1中手骨の上の点 (CM 関節の中心から) */
 export const thumbRayPoint = (x: number, r: number, p: number): Local => add(CMC_JOINT, thumbRay(x, r, p));
 const thumbPlane = (n: Local, at: Local): CutPlane => ({ n, k: dot(n, at) });
+/** 舟状骨と、大菱形骨・小菱形骨の間 (STT 関節) の向き (近位から遠位へ) と、舟状骨の遠位の端の位置 (メッシュから読んだ値) */
+const STT_AXIS = normalize([0.25, -0.85, 0.46]);
+const STT_TIP = 57.9;
+/** STT 関節の傷んだ関節面の中心と半径 (前腕の局所座標) */
+export const STT_WEAR = { Scaphoid: { p: [0.5, -61, 11.3] as Local, r: 5 }, Trapezium: { p: [3, -59.8, 12.9] as Local, r: 5.5 }, Trapezoid: { p: [-1.4, -64.6, 9.6] as Local, r: 4 } };
+/** STT 関節の縁の骨棘 [骨, 中心, 大きさ] (推定) */
+export const STT_SPURS: readonly ["scaphoid" | "trapezium" | "trapezoid", Local, Local][] = [
+  ["scaphoid", [5.4, -56, 9.8], [2.2, 1.6, 2.6]],
+  ["trapezium", [6.6, -58.6, 11.6], [2.4, 1.6, 2.8]],
+  ["scaphoid", [-2.6, -60.8, 5.6], [2.2, 1.5, 1.8]],
+  ["trapezoid", [-2.2, -64.8, 4], [2.4, 1.5, 1.8]],
+];
+/** STT 関節の固定に使うステープル 2 本 [舟状骨の口, 遠位の骨の口, 足の先 2 点]。背側から打つ (位置は推定) */
+export const STT_STAPLES = {
+  trapezoid: [[-2, -56.8, 3], [-2, -69.5, 0], [-2, -57.2, 11.5], [-2, -69.2, 8.5]],
+  trapezium: [[2.8, -55.2, 5], [6, -67.8, 4], [2.8, -55.6, 13], [6, -67.4, 12.5]],
+} satisfies Record<string, [Local, Local, Local, Local]>;
+/** 舟状骨の遠位を切り取る (excise: 切り取る長さ mm) か、STT 関節の 3 つの骨の関節面を削る (excise なし) */
+export function sttResection(side: Side, excise?: number): FractureSpec[] {
+  const distal = (k: number): CutPlane => ({ n: STT_AXIS, k });
+  const proximal = (k: number): CutPlane => ({ n: STT_AXIS.map((v) => -v) as Local, k: -k });
+  const cut = (bone: string, plane: CutPlane): FractureSpec => ({ bone: `${bone}_${side}`, osteotomy: true, fragments: [{ planes: [plane], removed: true }, { planes: [] }] });
+  const scaphoid = cut("scaphoid", distal(STT_TIP - (excise ?? 1.5)));
+  return excise ? [scaphoid] : [scaphoid, cut("trapezium", proximal(58.4)), cut("trapezoid", proximal(58.4))];
+}
+
 /** 大菱形骨の体部を縦に割る面 (橈側の骨片が中手骨と一緒に動く。位置は推定) */
 const TRAPEZIUM_SPLIT = thumbPlane(thumbRay(0, 1, 0), thumbRayPoint(-4, -2, 0));
 /** 大菱形骨の割れ目をまたぐヘッドレススクリュー 2 本 [橈側の入口, 尺側の先]。骨の中に収まることをメッシュで確かめた推定 */
