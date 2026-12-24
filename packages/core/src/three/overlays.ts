@@ -352,6 +352,22 @@ export function addAlphaOverlay(viewer: AtlasViewer, side: Side): () => void {
   };
 }
 
+/** 腸骨坐骨線 (Köhler 線): 腸骨の弓状線のうしろから坐骨の内側の縁へ。骨頭の中心からの位置は、寛骨のメッシュの内側の縁から取った */
+export function addIlioischialOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const k = side === "L" ? 1 : -1;
+  const at = (g: PointLookup, p: Vec3): Vec3 => {
+    // 骨頭は動くので、寛骨の点 (上前腸骨棘) からの位置で書く
+    const rest = sub(viewer.atlas!.landmark(`femoral_head_center_${side}`).position, viewer.atlas!.landmark(`ASIS_${side}`).position);
+    return add(g(`ASIS_${side}`), add(rest, [p[0] * k, p[1], p[2]]));
+  };
+  viewer.addOverlay("ilioischial", (g) => [at(g, [-43, 58, -47]), at(g, [-42, 10, -42]), at(g, [-41, -36, -20])], { color: 0x40c4ff });
+  viewer.addLabel("Ilioischial", (g) => at(g, [-60, 66, -47]), () => (viewer.locale === "ja" ? "腸骨坐骨線" : "Ilioischial line"), undefined, (g) => at(g, [-43, 58, -47]));
+  return () => {
+    viewer.removeOverlay("ilioischial");
+    viewer.removeLabel("Ilioischial");
+  };
+}
+
 /** Klein 線: 頸部の上縁に沿う線を、骨頭のほうへ延ばす。 */
 export function addKleinOverlay(viewer: AtlasViewer, side: Side): () => void {
   const front = (p: Vec3): Vec3 => add(p, [0, 0, 34]);

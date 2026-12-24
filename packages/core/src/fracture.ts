@@ -139,9 +139,9 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
   return { origin: knee, left, up, ant: scale(cross(left, up), side === "R" ? -1 : 1) };
 }
 
-/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`)。 */
+/** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`、`protrude`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist, waist, neck } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, waist, neck, protrude } = spec;
   if (waist?.amount) {
     const [l, u, a] = toLocal(f, p);
     const w = 1 - waist.amount * Math.max(0, 1 - ((u - waist.at[1]) / waist.half) ** 2) ** 2;
@@ -189,6 +189,14 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
       const edge = bump.center ? Math.min(1, t * 4) : 1;
       if (top > r) p = fromLocal(f, add(c, scale(q, 1 + ((top - r) * bump.amount * edge) / r)));
     }
+  }
+  if (protrude?.amount) {
+    const q = toLocal(f, p);
+    const r = Math.hypot(...q);
+    const fade = (x: number) => 1 - Math.max(0, Math.min(1, x)) ** 2 * (3 - 2 * Math.max(0, Math.min(1, x)));
+    const psi = r > 1 ? (Math.acos(Math.max(-1, Math.min(1, dot(q, protrude.dir) / r / Math.hypot(...protrude.dir)))) * 180) / Math.PI : 0;
+    const w = protrude.amount * fade((psi - 66) / 34) * fade((r - 38) / 37);
+    if (w) p = fromLocal(f, add(q, scale(normalize(protrude.dir), protrude.depth * w)));
   }
   if (turn?.angle) {
     const [l, u, a] = toLocal(f, p);
@@ -265,6 +273,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const twist = b?.twist ?? a?.twist;
     const waist = b?.waist ?? a?.waist;
     const neck = b?.neck ?? a?.neck;
+    const protrude = b?.protrude ?? a?.protrude;
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
@@ -279,6 +288,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bump && { bump: { ...bump, amount } }),
       ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
       ...(neck && { neck: { ...neck, angle: (a?.neck?.angle ?? 0) + ((b?.neck?.angle ?? 0) - (a?.neck?.angle ?? 0)) * t } }),
+      ...(protrude && { protrude: { ...protrude, amount: (a?.protrude?.amount ?? 0) + ((b?.protrude?.amount ?? 0) - (a?.protrude?.amount ?? 0)) * t } }),
       ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),
       ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
       ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
@@ -3885,6 +3895,13 @@ export function acetabularDysplasia(side: Side, { dysplasia = 0, correction }: {
     fragments: [...(cut ? [{ planes: PAO_PLANES, rotate: [0, 0, -correction] as Local }] : []), { planes: [] }],
   };
 }
+
+/** 寛骨臼底突出で、骨頭と寛骨臼の底が沈みこむ向き (内側とやや上) と深さ (mm。推定) */
+export const PROTRUSIO = { dir: normalize([-0.97, 0.24, 0]) as Local, depth: 20 };
+/** 寛骨臼底突出。寛骨だけの形 (人工関節で骨頭の中心を戻したあとも、底はへこんだまま) */
+export const protrusioAcetabuli = (side: Side): FractureSpec => ({ bone: `hip_${side}`, protrude: { ...PROTRUSIO, amount: 1 }, fragments: [{ planes: [] }] });
+/** そのときの大腿骨のずれ */
+export const PROTRUSIO_SHIFT = scale(PROTRUSIO.dir, PROTRUSIO.depth) as Local;
 
 /**
  * 発育性股関節形成不全の脱臼。大腿骨全体が、骨頭の中心から外・上・後ろへずれる (mm)。

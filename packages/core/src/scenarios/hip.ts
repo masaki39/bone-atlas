@@ -1,3 +1,4 @@
+import { PROTRUSIO_SHIFT, protrusioAcetabuli } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -92,6 +93,9 @@ const arthritis: SceneSpec = {
 };
 /** 寛骨臼形成不全: 被覆が減る角度と、骨切りで戻す角度 (度) */
 const DYSPLASIA = 20;
+/** 寛骨臼底突出 */
+const PROTRUSIO_FOCUS = ["ASIS_L", "pubic_tubercle_L", "greater_trochanter_L", "ischial_tuberosity_L"];
+const protrusio: SceneSpec = { fractures: [protrusioAcetabuli("L"), shiftedFemur("L", PROTRUSIO_SHIFT)], soft: none, ghost: ["hip_L"], overlays: ["ilioischialL"] };
 const PAO_FOCUS = ["ASIS_L", "iliac_crest_top_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 const dysplastic: SceneSpec = { fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA })], soft: none, overlays: ["centerEdgeL"] };
 /** ペルテス病: 骨頭が外上方へ寄る量 (mm) と、内反骨切りの角度 (度) */
@@ -718,6 +722,58 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the centre of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
     },
+  },
+  {
+    id: "protrusio-acetabuli",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "寛骨臼底突出 (左)",
+    name_en: "Protrusio acetabuli (left)",
+    summary: "寛骨臼の底が薄くなって骨盤の内側へ押し出され、大腿骨頭が沈みこむ。寛骨臼の底が腸骨坐骨線 (Köhler 線) を越えて内側へ出る。骨盤を透かして前から見た図。",
+    points: ["正面の X 線像で、寛骨臼の線が腸骨坐骨線を男性で 3 mm、女性で 6 mm 以上内側へ越えるものをいう", "越えた量で、軽度 (5 mm まで)・中等度 (6〜15 mm)・高度 (15 mm を超える) に分ける", "原因のはっきりしない一次性と、関節リウマチ・強直性脊椎炎・パジェット病・外傷などによる二次性がある。手術を受けた人では関節リウマチがもっとも多く、女性が約 80%", "沈みこみは時間とともに進み、関節症になって強い痛みと動きの制限が出る", "骨頭が深く入るので、頸部が寛骨臼の縁に当たりやすい"],
+    groups: GROUPS,
+    focus: PROTRUSIO_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: ["hip_L"], overlays: ["ilioischialL"] },
+    after: protrusio,
+    beforeLabel: "正常",
+    afterLabel: "寛骨臼底突出",
+    assumptions: ["寛骨臼の底と骨頭が沈みこむ深さ (20 mm) と向き、骨の変形の範囲", "軟骨のすり減りは描いていない", "腸骨坐骨線は、骨盤の内側の縁を正面から見て引いた線"],
+    en: { name: "Protrusio acetabuli (left)", summary: "The floor of the acetabulum thins and is pushed into the pelvis past the ilioischial (Köhler) line, and the femoral head sinks with it. The pelvis is shown see-through from the front.", points: ["On a frontal radiograph, the acetabular line lies medial to the ilioischial line by 3 mm or more in men and 6 mm or more in women", "It is graded by that distance: mild (up to 5 mm), moderate (6-15 mm) and severe (over 15 mm)", "It may be primary, with no clear cause, or secondary to rheumatoid arthritis, ankylosing spondylitis, Paget disease or trauma. Among patients who have surgery, rheumatoid arthritis is the most common cause and about 80% are women", "It can progress over time and lead to arthritis, with severe pain and stiffness", "Because the head sits deep, the neck tends to strike the acetabular rim"], beforeLabel: "Normal", afterLabel: "Protrusio", assumptions: ["How deep the floor and head sink (20 mm), in which direction, and how far the bone deforms", "Cartilage loss is not drawn", "The ilioischial line is drawn along the inner border of the pelvis as seen from the front"] },
+  },
+  {
+    id: "protrusio-hip-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "hip",
+    name_ja: "寛骨臼底突出に対する人工股関節全置換術 (左、底への骨移植)",
+    name_en: "Total hip arthroplasty for protrusio acetabuli (left, medial bone graft)",
+    summary: "切り取った骨頭を砕いて、沈みこんだ寛骨臼の底 (橙) に詰め、カップを本来の位置に置いて骨頭の中心を外側へ戻す。骨盤を透かして前から見た図。",
+    points: ["骨頭が深くはまりこんでいるので脱臼させにくい。無理をすると骨折するため、頸部を先に切って骨頭をあとで取り出すこともある", "底は薄いので深く削らず、縁を削ってカップを縁で支える", "底の欠損には、切り取った骨頭から作った骨を詰めて突き固める", "本来の回転中心へ戻すことが勧められている。ただし、しっかり固定できていれば、中心がやや内側に残っても成績は変わらなかったとする報告もある", "縁の骨が足りずカップを支えられないときは、補強用の部品を使う", "骨移植とセメント固定のカップを使った 129 関節では、15 年間カップの再置換をせずに済んだ割合は 93.1%"],
+    groups: GROUPS,
+    focus: PROTRUSIO_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: protrusio,
+    after: {
+      fractures: [protrusioAcetabuli("L"), hipResection("L")],
+      showResected: false,
+      soft: none,
+      ghost: ["hip_L", "femur_L"],
+      overlays: ["ilioischialL"],
+      implants: [{ kind: "protrusioGraft", side: "L" }, { kind: "acetabularCup", side: "L", head: 32 }, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }],
+    },
+    steps: (_, after) => {
+      const open: SceneSpec = { ...after, fractures: [protrusioAcetabuli("L"), hipResection("L", { head: PROTRUSIO_SHIFT, shaft: RETRACTED })], implants: [] };
+      return [open, ...[1, 2, 4].map((n) => ({ ...open, implants: after.implants!.slice(0, n) }))];
+    },
+    stepLabels: ["頸部を切って骨頭を取り出し、大腿骨をよける", "沈みこんだ底に、骨頭から作った骨を詰める", "寛骨臼の縁で支えるようにカップを入れる", "ステムと骨頭を入れる", "整復して脚長と安定性を確かめる"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "沈みこむ深さ (20 mm) と向き", "移植骨は、カップと寛骨臼の底のあいだを埋める形とした", "カップ・ステム・骨頭の形と寸法、頸部を切る高さ"],
+    en: { name: "Total hip arthroplasty for protrusio acetabuli (left, medial bone graft)", summary: "The removed femoral head is morselised and packed into the sunken acetabular floor (orange). The cup is then placed in its natural position, moving the hip centre back laterally. The pelvis is shown see-through from the front.", points: ["The deeply set head is hard to dislocate, and force can cause a fracture. The neck may be cut first and the head removed afterwards", "The thin floor is not reamed deeply. The rim is reamed so that the cup is supported at the periphery", "The medial defect is packed with bone made from the removed femoral head", "Restoring the natural hip centre is recommended, although one series found similar results when the cup was well fixed but slightly medial", "A reinforcement component is used when the rim is too deficient to support the cup", "In 129 hips treated with bone graft and a cemented cup, 93.1% had not needed cup revision at 15 years"], beforeLabel: "Before surgery", afterLabel: "Replaced", steps: ["Cut the neck, remove the head and retract the femur", "Pack the sunken floor with bone from the femoral head", "Insert the cup so that it is held at the acetabular rim", "Insert the stem and fit the head", "Reduce the hip and check leg length and stability"], assumptions: [STEP_ASSUMPTION_EN, "The depth (20 mm) and direction of the protrusion", "The graft is drawn as filling the space between the cup and the acetabular floor", "The shape and size of the cup, stem and head, and the level of the neck cut"] },
   },
   {
     id: "femoral-head-osteonecrosis",
