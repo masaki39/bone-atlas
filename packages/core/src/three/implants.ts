@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange, VERTEBRAE } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
+import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
@@ -520,6 +520,8 @@ export class Implants {
     heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
     // うしろの神経と動脈を見せながら、筋そのものも分かる濃さ
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
+    pus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.55 }),
+    bead: new THREE.MeshStandardMaterial({ color: 0x6fa8c9, roughness: 0.6 }),
     tape: new THREE.MeshStandardMaterial({ color: 0x7fb7d6, roughness: 0.85, side: THREE.DoubleSide }),
     wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
     paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
@@ -737,6 +739,7 @@ export class Implants {
       case "freibergWires":
       case "phalanxGraft":
       case "condylarCement":
+      case "antibioticBeads":
       case "tibialCone":
       case "revisionStem":
       case "lesserTuberosityFractureScrews":
@@ -1501,6 +1504,8 @@ export class Implants {
         return this.addFreibergWires(ctx, spec.side);
       case "phalanxGraft":
         return this.addEnchondroma(ctx, spec.side, "graft");
+      case "antibioticBeads":
+        return this.addAntibioticBeads(ctx, spec.side);
       case "condylarCement":
         return this.addCondylarLesion(ctx, spec.side, "cement");
       case "tibialCone":
@@ -1749,6 +1754,8 @@ export class Implants {
         return this.addBoneCyst(ctx, spec.side);
       case "phalangealEnchondroma":
         return this.addEnchondroma(ctx, spec.side, spec.torn ? "cavity" : "tumor");
+      case "brodieAbscess":
+        return this.addBrodieAbscess(ctx, spec.side, !!spec.torn);
       case "femoralGiantCellTumor":
         return this.addCondylarLesion(ctx, spec.side, spec.torn ? "cavity" : "tumor");
       case "femoralOsteochondroma":
@@ -3248,6 +3255,60 @@ export class Implants {
     const mesh = new THREE.Mesh(lump, { tumor: this.materials.tumor, cavity: this.materials.cavity, cement: this.materials.cement }[kind]);
     mesh.name = `condylar-${kind}-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([-10, 60, 0])), mesh);
+  }
+
+  /** 脛骨近位のブロディ膿瘍。切った面に、膿 (黄)・肉芽 (赤)・硬くなった骨 (白) を重ねる */
+  private addBrodieAbscess(ctx: SceneContext, side: Side, cleared: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const { center: c, size, rim, sclerosis } = BRODIE;
+    const g = new THREE.Group();
+    g.name = `brodie-abscess-${side}`;
+    // 輪郭のゆらぎ (形は推定)
+    const edge = (q: number, grow: number): [number, number] => {
+      const r = 1 + 0.035 * Math.sin(3 * q + 0.6);
+      return [Math.cos(q) * (size[0] + grow) * r, Math.sin(q) * (size[1] + grow) * r];
+    };
+    const at = (l: number, u: number, a: number) => v3(fromLocal(f, [c[0] + l, c[1] + u, c[2] + a]));
+    const N = 72;
+    // 内側と外側の輪郭の間を、面から少し浮かせてふさぐ。inner が null なら円板
+    const layer = (inner: number | null, outer: number, lift: number, material: THREE.Material) => {
+      const row = (grow: number | null, a: number) => Array.from({ length: N }, (_, i) => (grow === null ? at(0, 0, a) : at(...edge((i / N) * 2 * Math.PI, grow), a)));
+      const rings = [row(inner, 0), row(inner, lift), row(outer, lift), row(outer, 0)];
+      const pos: number[] = [];
+      for (let j = 0; j < 3; j++) for (let i = 0; i < N; i++) {
+        const [a, b, d, e] = [rings[j][i], rings[j][(i + 1) % N], rings[j + 1][i], rings[j + 1][(i + 1) % N]];
+        for (const p of [a, d, b, b, d, e]) pos.push(p.x, p.y, p.z);
+      }
+      const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      const mesh = new THREE.Mesh(toCreasedNormals(geom, Math.PI / 4), material);
+      g.add(mesh);
+    };
+    // 掻き出したあとは、空洞の縁の外側だけに硬い骨が残る
+    layer(cleared ? 0.6 : 0, sclerosis, 0.25, this.materials.sclerosis);
+    if (!cleared) {
+      layer(-rim, 0, 0.4, this.materials.inflamed);
+      layer(null, -rim, 0.6, this.materials.pus);
+    }
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [c[0], c[1], c[2] - 16]), g);
+  }
+
+  /** 空洞に詰めた、抗菌薬入りのセメントのビーズ。1 本の鋼線でつながる */
+  private addAntibioticBeads(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const { radius, depth, at } = ANTIBIOTIC_BEADS;
+    const c = BRODIE.center;
+    const pts = at.map(([l, u]) => v3(fromLocal(f, [c[0] + l, c[1] + u, c[2] - depth])));
+    const g = new THREE.Group();
+    g.name = `antibiotic-beads-${side}`;
+    for (const p of pts) {
+      const bead = new THREE.Mesh(new THREE.SphereGeometry(radius, 28, 20), this.materials.bead);
+      bead.position.copy(p);
+      g.add(bead);
+    }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, "centripetal"), 90, 0.45, 8), this.materials.ti));
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [c[0], c[1], c[2] - 16]), g);
   }
 
   /** ゆるんだ脛骨の部品のキールと羽根を包む線維の膜。部品といっしょに動く (厚さは推定) */
