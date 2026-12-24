@@ -152,8 +152,8 @@ export interface HerniaSpec {
 export interface MassSpec {
   bone: string;
   tissue: "tumor" | "abscess" | "cyst" | "pannus" | "contusion" | "vacuum";
-  /** body: 椎体の中 / epidural: 椎体後面から脊柱管へ / paravertebral: 椎体の横 (side で片側) / disc: 下の椎間 / facet: 下の椎間関節の内側から脊柱管へ (side で左右) / intradural: 硬膜の内、脊髄の横 (side で左右。脊髄は反対側へ押される) / dens: 歯突起の後ろから C1 の脊柱管へ (bone は C2。脊髄は後ろへ押される) / intramedullary: 脊髄の中の、中心の傷 (断面で見える) / sacral: 下部仙骨から骨盤の中へ (bone は sacrum) / cleft: 椎体の中の、前へ広がる横長のすき間 */
-  site: "body" | "epidural" | "paravertebral" | "disc" | "facet" | "intradural" | "dens" | "intramedullary" | "sacral" | "cleft";
+  /** body: 椎体の中 / epidural: 椎体後面から脊柱管へ / paravertebral: 椎体の横 (side で片側) / disc: 下の椎間 / facet: 下の椎間関節の内側から脊柱管へ (side で左右) / intradural: 硬膜の内、脊髄の横 (side で左右。脊髄は反対側へ押される) / dens: 歯突起の後ろから C1 の脊柱管へ (bone は C2。脊髄は後ろへ押される) / intramedullary: 脊髄の中の、中心の傷 (断面で見える) / sacral: 下部仙骨から骨盤の中へ (bone は sacrum) / cleft: 椎体の中の、前へ広がる横長のすき間 / dumbbell: 下の椎間孔でくびれ、脊柱管の中と外の両側へふくらむ (side で左右) */
+  site: "body" | "epidural" | "paravertebral" | "disc" | "facet" | "intradural" | "dens" | "intramedullary" | "sacral" | "cleft" | "dumbbell";
   side?: Side;
   /** 大きさの倍率 (既定 1)。epidural と dens は厚み (mm、既定 5) */
   size?: number;

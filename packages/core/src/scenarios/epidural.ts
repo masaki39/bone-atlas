@@ -1,5 +1,5 @@
 import type { SceneSpec } from "../scene";
-import { CERVICAL, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
+import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 
 const HEMATOMA_GHOST = ["C5", "C6", "C7", "T1", "T2", "T3"];
 const HEMATOMA: SceneSpec = {
@@ -14,6 +14,10 @@ const IDEM: SceneSpec = { soft: { masses: [{ bone: "T9", tissue: "tumor", site: 
 const IDEM_CUTS: SceneSpec["cuts"] = ["T8", "T9"].map((bone) => ({ bone, kind: "laminectomy" }));
 
 /** 脊柱管の後方に広がる硬膜外の血腫・膿瘍。文献の数値の出どころは docs/sources.md */
+/** 左の L3/4 の椎間孔でくびれた腫瘍 (硬膜の外。Eden III 型) */
+const DUMBBELL: SceneSpec = { soft: { masses: [{ bone: "L3", site: "dumbbell", side: "L", tissue: "tumor" }] } };
+const DUMBBELL_CUTS: SceneSpec["cuts"] = [{ bone: "L3", kind: "facetectomy", side: "L", part: "inferior" }, { bone: "L4", kind: "facetectomy", side: "L", part: "superior" }];
+
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
   {
     id: "spinal-epidural-hematoma",
@@ -216,5 +220,77 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Tumor removed",
       assumptions: [STEP_ASSUMPTION_EN, "The size and position of the tumor and the shift of the cord are the same estimates as in the disease scenario", "The extent of the laminectomy. The dural opening and stitches are not drawn", "Full recovery of the cord's shape right after surgery is for illustration"],
     },
+  },
+  {
+    id: "dumbbell-schwannoma",
+    category: "disease",
+    topic: "lesion",
+    region: "lumbar",
+    name_ja: "ダンベル型の神経鞘腫 (L3/4 左、水平断)",
+    name_en: "Dumbbell schwannoma of the L3/4 foramen (left, axial)",
+    summary: "神経を包む鞘から出る良性の腫瘍 (紫) が、椎間孔でくびれて、脊柱管の中と外の両側へふくらむ。L3/4 の椎間孔の高さで切り、上から見た図 (下が前)。",
+    points: [
+      "ダンベル型の腫瘍の約 70% は神経鞘腫。ゆっくり育つ",
+      "骨のせまい孔でくびれるので、ダンベルの形になる。長くあると、孔が広がって見える",
+      "Eden 分類: I 型は硬膜の内と外、II 型はさらに背骨の横まで、III 型は硬膜の外から背骨の横まで (図)、IV 型は椎間孔から背骨の横まで",
+      "約 4 分の 3 は硬膜の外だけにある (III 型・IV 型)",
+      "圧迫された神経に沿った痛みやしびれが出る。造影 MRI で硬膜との関係を見る",
+    ],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L3"],
+    view: "superior",
+    section: { landmark: "L3_inf_post", offset: 5, fill: true },
+    measures: [],
+    before: {},
+    after: DUMBBELL,
+    beforeLabel: "正常",
+    afterLabel: "神経鞘腫",
+    assumptions: ["腫瘍の位置・大きさ・形。くびれの太さは、骨の椎間孔に収まるように決めた", "椎間孔が広がった形は描いていない。神経根も描いていない"],
+    en: { name: "Dumbbell schwannoma of the L3/4 foramen (left, axial)", summary: "A benign tumour of the nerve sheath (purple) is pinched at the foramen and bulges on both sides, inside the canal and beside the spine. Cut at the level of the L3/4 foramen and seen from above (front at the bottom).", points: [
+        "About 70% of dumbbell tumours are schwannomas. They grow slowly",
+        "The narrow bony foramen pinches the tumour into a dumbbell. When it has been there for long, the foramen looks enlarged",
+        "Eden types: I lies inside and outside the dura; II also reaches beside the spine; III runs from outside the dura to beside the spine (shown); IV runs from the foramen to beside the spine",
+        "About three quarters lie entirely outside the dura (types III and IV)",
+        "Pain or numbness follows the compressed nerve. Contrast MRI shows how the tumour relates to the dura",
+      ], beforeLabel: "Normal", afterLabel: "Schwannoma", assumptions: ["The position, size and shape of the tumour. The waist was sized to fit the bony foramen", "The enlarged foramen and the nerve root are not drawn"] },
+  },
+  {
+    id: "dumbbell-schwannoma-resection",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "ダンベル型腫瘍の摘出 (L3/4 の椎間関節切除と固定)",
+    name_en: "Resection of a dumbbell tumour with L3/4 facetectomy and fixation",
+    summary: "うしろから左の椎間関節を切り取って椎間孔を開き、脊柱管の中と外の腫瘍 (紫) を一度に取り除く。失った支えを、スクリューとロッドで補う。後ろから見た図 (左が患者の左)。",
+    points: [
+      "関節を残すと、椎間孔の外の部分が見えにくい。腰椎の 19 人の報告では、全部取れたのは関節を切除した 10 人の全員、残した 9 人では 1 人だった",
+      "腰椎で椎間関節を大きく切り取ると不安定になりうるので、固定を加える",
+      "細い筒を使って関節を残し、固定をしないで取る方法もある",
+      "腫瘍の出た神経の束を切ることがある。残りの束をできるだけ守る",
+      "全部取れれば再発は少ない。残った場合は、画像で大きくなるかを見守る",
+    ],
+    groups: LUMBAR,
+    focus: ["L2", "L3", "L4", "L5"],
+    view: "posterior",
+    measures: [],
+    before: { ...DUMBBELL, ghost: ["L3", "L4"] },
+    after: { cuts: DUMBBELL_CUTS, implants: fusion(["L3", "L4"]), showResected: false },
+    steps: (_, after) => [
+      { ...DUMBBELL, cuts: DUMBBELL_CUTS, showResected: false },
+      { cuts: DUMBBELL_CUTS, showResected: false },
+      { ...after, implants: after.implants!.filter((x) => x.kind !== "rod") },
+    ],
+    stepLabels: ["左の L3/4 の椎間関節を切除する", "椎間孔の中と外の腫瘍を取り除く", "L3 と L4 にスクリューを入れる", "ロッドで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "摘出・固定後",
+    assumptions: [STEP_ASSUMPTION, "切り取る骨の範囲と、固定する範囲 (L3–L4)", "腫瘍の位置・大きさ・形は、疾患の図と同じ", "椎体の間のケージや移植骨は描いていない"],
+    en: { name: "Resection of a dumbbell tumour with L3/4 facetectomy and fixation", summary: "The left facet joint is removed from behind to open the foramen, so that the tumour (purple) inside and outside the canal comes out in one operation. Screws and rods replace the lost support. Seen from behind (the patient's left is on the left).", points: [
+        "With the joint kept, the part beyond the foramen is hard to see. In a lumbar series of 19 patients, removal was complete in all 10 with facetectomy but in only 1 of 9 without",
+        "Removing much of a lumbar facet joint can cause instability, so fixation is added",
+        "Some surgeons use a narrow tube, keep the joint and avoid fixation",
+        "The nerve fascicle that the tumour arises from may have to be cut. The rest are protected as far as possible",
+        "Recurrence is uncommon after complete removal. Any remnant is followed with imaging",
+      ], steps: ["Remove the left L3/4 facet joint", "Take out the tumour inside and outside the foramen", "Insert screws into L3 and L4", "Fix them with rods"], beforeLabel: "Before surgery", afterLabel: "Resected and fixed", assumptions: [STEP_ASSUMPTION_EN, "The bone removed and the levels fixed (L3–L4)", "The position, size and shape of the tumour are the same as in the disease figure", "An interbody cage and bone graft are not drawn"] },
   },
 ];

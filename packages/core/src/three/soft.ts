@@ -634,6 +634,14 @@ export class SoftTissue {
       case "cleft":
         // 前壁がつぶれても骨の中に収まる高さに置く (推定)
         return put([0, inf + h * 0.36, ac + 0.03 * f.depth], [f.halfWidth * 0.72 * k, h * 0.15 * k, f.depth * 0.36 * k]);
+      case "dumbbell": {
+        const [w, a] = [inf + 5, f.aPost - 5]; // 椎間孔の中心 (推定)
+        const [canal, waist, out] = [f.halfWidth * 0.54, f.halfWidth * 0.8, f.halfWidth * 1.38];
+        put([s * canal, w, a - 1], [5.5 * k, 9 * k, 6 * k]);
+        put([s * waist, w, a], [10, 5 * k, 4 * k]);
+        put([s * out, w - 1, a + 3], [13 * k, 14 * k, 12 * k]);
+        return;
+      }
       case "sacral":
         return put(SACRAL_TUMOR.center, SACRAL_TUMOR.half.map((r) => r * k) as Vec3);
       case "body":
@@ -1004,7 +1012,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tumor-sacral|vacuum-|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tumor-sacral|tumor-dumbbell|vacuum-|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {

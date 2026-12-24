@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `dumbbell-schwannoma` and `dumbbell-schwannoma-resection`, with a `dumbbell` mass site.
 - `atlantoaxial-rotatory-fixation` and `atlantoaxial-traction-reduction`.
 - `vertebral-nonunion` and `vertebral-nonunion-fixation`, with a `cleft` mass site and `vacuum` tissue.
 - `sacral-chordoma` and `low-sacrectomy`, with a `sacral` mass site and `lowSacrectomy`.
