@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `radial-nerve-palsy-wrist-drop`, `radial-nerve-palsy-tendon-transfer`, `handPosture(side, { wrist, mp })`, and `backUp` on `SceneSpec` (left view with the back of the forearm up).
 - `cervical-rib-gruber-classification`, `cervical-rib-resection`, and `rib` (Gruber type) on the `thoracicOutlet` ligament.
 - `scapular-winging`, `pectoralis-transfer-winging`, `scapularWinging(side, m)`, the structures `ribs` and `serratus_L` (the muscle follows the scapula), and `soft.paralysed`.
 - `thoracic-outlet-syndrome`, `first-rib-resection`, the `thoracicOutlet` tissue (scalenes and brachial plexus), `soft.ribResection`, and `shoulderGirdle(side, m)`.

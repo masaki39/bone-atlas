@@ -109,7 +109,7 @@ export function searchScenarios(query: string): { named: Scenario[]; mentioned: 
 // ------------------------------------------------------------ 疾患と手術のつながり
 
 /** 形を変えない見せ方の指定。状態が同じかを比べるときに無視する */
-const LOOKS: ReadonlySet<string> = new Set<keyof SceneSpec>(["ghost", "overlays", "showResected", "tint", "heading", "toesUp"]);
+const LOOKS: ReadonlySet<string> = new Set<keyof SceneSpec>(["ghost", "overlays", "showResected", "tint", "heading", "toesUp", "backUp"]);
 
 /** 手術前の状態が疾患の状態と同じではないが、その疾患に行う手術 (手術 → 疾患)。 */
 const MORE_LINKS: Record<string, string[]> = {

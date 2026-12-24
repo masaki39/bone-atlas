@@ -12,6 +12,7 @@ import { replacedDiscs } from "../discfit";
 import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPointAll, morphRefinement, morphsByBone, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type CutTree, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
+import { handBetween } from "../radialPalsy";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, type FractureShapes, fractureAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
@@ -900,7 +901,8 @@ export class AtlasViewer {
       return { ...c, angle: fa + (ta - fa) * e, displacement: fd + (td - fd) * e };
     });
     this.applyCutAngles(cuts);
-    const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e, this.shapes);
+    const hand = handBetween(a.from, a.to, e);
+    const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e, this.shapes).map((x) => hand.find((h) => h.bone === x.bone) ?? x);
     // 骨の曲がりが変わる間は、形から作り直す
     const now = (x: FractureSpec) => this.fractures.find((y) => y.bone === x.bone);
     if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.twist?.angle ?? 0) !== (now(x)?.twist?.angle ?? 0) || (x.neck?.angle ?? 0) !== (now(x)?.neck?.angle ?? 0) || (x.waist?.amount ?? 0) !== (now(x)?.waist?.amount ?? 0) || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0) || (x.tether?.amount ?? 0) !== (now(x)?.tether?.amount ?? 0) || (x.protrude?.amount ?? 0) !== (now(x)?.protrude?.amount ?? 0) || JSON.stringify(x.flatten) !== JSON.stringify(now(x)?.flatten))) {
@@ -912,7 +914,7 @@ export class AtlasViewer {
     }
     this.moveFragments(fractures);
     // 骨片をまたぐ神経と、骨片を引く筋は、骨片が動くたびに結び直す
-    if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "hipMuscles", "iliopsoas", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris" || x.kind === "asisMuscles") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
+    if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "radialPalsy", "hipMuscles", "iliopsoas", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris" || x.kind === "asisMuscles") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);
@@ -1431,7 +1433,7 @@ export class AtlasViewer {
     const t = THREE.MathUtils.degToRad(this.currentScene.heading ?? 0);
     // 足はつま先、手の輪切りは手のひらを画面の上にする
     const frontUp = view === "superior" && this.currentScene.toesUp;
-    const [dir, up] = [VIEWS[view].dir, frontUp ? ([0, 0, 1] as Vec3) : VIEWS[view].up].map(([x, y, z]): Vec3 => [x * Math.cos(t) + z * Math.sin(t), y, z * Math.cos(t) - x * Math.sin(t)]);
+    const [dir, up] = [VIEWS[view].dir, frontUp ? ([0, 0, 1] as Vec3) : view === "left" && this.currentScene.backUp ? ([0, 0, -1] as Vec3) : VIEWS[view].up].map(([x, y, z]): Vec3 => [x * Math.cos(t) + z * Math.sin(t), y, z * Math.cos(t) - x * Math.sin(t)]);
     const target = opts.target ?? (this.controls.target.toArray() as Vec3);
     const dist = opts.distance ?? this.camera.position.distanceTo(this.controls.target);
     this.controls.target.set(...target);

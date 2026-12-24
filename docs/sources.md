@@ -1174,6 +1174,9 @@
 | 頸肋の Gruber 分類 | I 横突起をわずかに越える、II 第1肋骨に届かない、III 帯か軟骨でつながる、IV 骨でつながる | 総説の全文と一致。II と III の書き方が違う総説もある。Gruber の原著 (1869) は未照合 | [PMC13205449](https://pmc.ncbi.nlm.nih.gov/articles/PMC13205449)、[PMC9293487](https://pmc.ncbi.nlm.nih.gov/articles/PMC9293487) |
 | 頸肋の頻度 | 一般の約 1%、胸郭出口症候群の 5〜30% | 一致 (全文)。1% と 5〜9%、1.1% と 29.5% | [PMC13205449](https://pmc.ncbi.nlm.nih.gov/articles/PMC13205449)、[PMC10648912](https://pmc.ncbi.nlm.nih.gov/articles/PMC10648912) |
 | 頸肋切除の成績 | 第1肋骨を残した動脈型 10 例で 2 年後に再発なし。失敗は第1肋骨を切ると 24%、残すと 41% | 一致 (全文。後者の元の報告は未照合) | [PMC13231583](https://pmc.ncbi.nlm.nih.gov/articles/PMC13231583)、[PMC9293487](https://pmc.ncbi.nlm.nih.gov/articles/PMC9293487) |
+| 橈骨神経麻痺の腱移行術の組み合わせ | 円回内筋 → 短橈側手根伸筋、橈側 (か尺側) 手根屈筋 → 総指伸筋、長掌筋 → 移した長母指伸筋。手首を先に縫う | 一致 (全文) | [PMC7458847](https://pmc.ncbi.nlm.nih.gov/articles/PMC7458847)、[PMC5920251](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920251) |
+| 同 成績 | 20 例で 6 か月までに握力と、手首・指の伸展の筋力が改善 | 一致 (全文) | [PMC5920251](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920251) |
+| 後骨間神経だけの麻痺 | 長橈側手根伸筋が残り、手首は橈側へ反る | 未照合 (教科書の一般的な記載) | |
 
 ## 作者が確認した推定値
 

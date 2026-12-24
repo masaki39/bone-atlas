@@ -1,3 +1,4 @@
+import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -264,12 +265,106 @@ const MCP_OUT = { extension: 12, proximal: 8, dorsal: 12.5 };
 const THUMB_EXTENSOR = (state: { torn?: boolean; moved?: boolean } = {}, droop = 0): SceneSpec => ({ soft: none, heading: -25, jointLigaments: [{ kind: "thumbExtensor", side: "L", ...state }], fractures: [thumbDroop("L", droop)] });
 const THUMB_EXTENSOR_FOCUS = ["epl2_L", "epl15_L", "eip9_L", "radial_styloid_L"];
 
+/** 橈骨神経麻痺 (左)。前腕を横にし、手の甲を上にして橈側から見る。移す筋は青 */
+const PALSY_FOCUS = ["olecranon_tip_L", "metacarpal3_head_L", "finger2_pip_L"];
+const PALSY_HIDDEN = [...RIGHT_ARM, "humerus_R", "scapula_L", "scapula_R", "clavicle_L", "clavicle_R"];
+const palsied = (posture: Posture, torn: boolean, transfers: 0 | 1 | 2 | 3 = 0): SceneSpec => ({
+  soft: none,
+  backUp: true,
+  fractures: handPosture("L", posture),
+  jointLigaments: [{ kind: "radialPalsy", side: "L", posture, ...(torn ? { torn } : {}), ...(transfers ? { transfers } : {}) }],
+});
+const WRIST_DROP = palsied(DROPPED, true);
+
 /** 背側第1区画 (左)。手首の橈側から見る */
 const QUERVAIN = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 30, jointLigaments: [{ kind: "firstCompartment", side: "L", ...state }] });
 const QUERVAIN_FOCUS = ["epb3_L", "epb8_L", "radial_styloid_L", "first_compartment1_3_L"];
 const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "radial-nerve-palsy-wrist-drop",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "橈骨神経麻痺と下垂手 (左)",
+    name_en: "Radial nerve palsy with wrist drop (left)",
+    summary: "手首と指を起こす筋 (赤) は、すべて橈骨神経 (黄。麻痺すると橙) が動かす。上腕で神経が傷むと、手首も指の付け根も起こせず、手がだらりと垂れる。",
+    points: [
+      "上腕骨の骨幹部骨折、腕を圧迫して眠ること、注射や手術が原因になる",
+      "手首が垂れたままでは、指を曲げる筋に力が入らず、握る力も弱くなる。手首を起こす装具で補う",
+      "肘より下で枝の後骨間神経だけが傷んだときは、長橈側手根伸筋が残る。手首は橈側へ反り、指だけが垂れる",
+      "指の先の 2 つの関節は、手の中の小さな筋 (尺骨神経と正中神経) でも伸ばせるので、付け根の関節で確かめる",
+      "手のひら側の筋 (青) は正中神経が動かすので保たれる。回復しないときは、これを移す手術に使う",
+    ],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: PALSY_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "left",
+    measures: [],
+    before: palsied(RAISED, false),
+    after: WRIST_DROP,
+    beforeLabel: "手首と指を起こす",
+    afterLabel: "下垂手",
+    assumptions: ["手首と指の付け根の角度 (起こした形で手首 20° 背屈、下垂手で手首 60°・指の付け根 30° 屈曲)", "筋・腱・神経の通り道と太さ", "親指の動きと、尺側の手首の伸筋・腕橈骨筋などは描いていない"],
+    en: {
+      name: "Radial nerve palsy with wrist drop (left)",
+      summary: "All the muscles that raise the wrist and fingers (red) are driven by the radial nerve (yellow, orange when paralysed). When it is injured in the upper arm, neither the wrist nor the knuckles can be raised and the hand hangs down.",
+      points: [
+        "Causes include fractures of the humeral shaft, sleeping with pressure on the arm, injections and surgery",
+        "With the wrist hanging, the finger flexors cannot pull effectively and grip is weak. A splint that holds the wrist up makes up for this",
+        "If only its branch, the posterior interosseous nerve, is injured below the elbow, extensor carpi radialis longus still works. The wrist rises towards the thumb side and only the fingers drop",
+        "The two outer finger joints can still be straightened by small muscles in the hand (ulnar and median nerves), so test at the knuckles",
+        "The muscles on the palm side (blue) are driven by the median nerve and keep working. They are used for tendon transfer if the nerve does not recover",
+      ],
+      beforeLabel: "Wrist and fingers raised",
+      afterLabel: "Wrist drop",
+      assumptions: ["The wrist and knuckle angles (wrist 20° back when raised; wrist 60° and knuckles 30° bent when dropped)", "The course and thickness of the muscles, tendons and nerve", "Thumb movement, extensor carpi ulnaris, brachioradialis and other muscles are not drawn"],
+    },
+  },
+  {
+    id: "radial-nerve-palsy-tendon-transfer",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "橈骨神経麻痺の腱移行術 (左)",
+    name_en: "Tendon transfers for radial nerve palsy (left)",
+    summary: "働いている手のひら側の筋 (青) を 3 本、手の甲側の腱へつなぎ替え、手首・指・親指をもう一度起こせるようにする。",
+    points: [
+      "手首: 円回内筋を短橈側手根伸筋へ。まずこの腱を縫い、手首の張りを決める",
+      "指: 橈側手根屈筋を総指伸筋へ。尺側手根屈筋を使う方法もあるが、橈側手根屈筋を使えば、握るときに手首を支える尺側手根屈筋を残せる",
+      "親指: 長掌筋を、通り道を手のひら側へ移した長母指伸筋腱へ。長掌筋は生まれつき無い人もいる",
+      "指の腱をきつく縫いすぎると、手首を曲げたときにしか指が伸びなくなる",
+      "20 例の報告では、手術後 6 か月までに握る力と、手首・指を起こす力が良くなった",
+    ],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: PALSY_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "left",
+    measures: [],
+    before: WRIST_DROP,
+    steps: () => [palsied({ wrist: -20, mp: 30 }, true, 1), palsied(RAISED, true, 2)],
+    after: palsied(RAISED, true, 3),
+    stepLabels: ["円回内筋を短橈側手根伸筋へ縫い、手首を起こす", "橈側手根屈筋を総指伸筋へ縫い、指を起こす", "長掌筋を長母指伸筋腱へ縫う"],
+    beforeLabel: "手術前",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "移した腱の通り道と、縫い合わせる高さ", "手首と指の角度。手術後は起こした形で描いた", "長母指伸筋腱を移す道すじと、親指の動きは描いていない"],
+    en: {
+      name: "Tendon transfers for radial nerve palsy (left)",
+      summary: "Three working muscles from the palm side (blue) are rerouted to tendons on the back of the forearm so that the wrist, fingers and thumb can be raised again.",
+      points: [
+        "Wrist: pronator teres to extensor carpi radialis brevis. This is sutured first to set the wrist tension",
+        "Fingers: flexor carpi radialis to extensor digitorum. Flexor carpi ulnaris can be used instead, but choosing radialis keeps ulnaris to support the wrist during grip",
+        "Thumb: palmaris longus to the extensor pollicis longus tendon, rerouted to the palm side. Some people are born without palmaris longus",
+        "If the finger transfer is sutured too tightly, the fingers extend only when the wrist is bent",
+        "In a report of 20 patients, grip and the power to raise the wrist and fingers improved by 6 months after surgery",
+      ],
+      steps: ["Suture pronator teres to extensor carpi radialis brevis to raise the wrist", "Suture flexor carpi radialis to extensor digitorum to raise the fingers", "Suture palmaris longus to the extensor pollicis longus tendon"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After transfer",
+      assumptions: [STEP_ASSUMPTION_EN, "The path of the transferred tendons and the level of suture", "The wrist and knuckle angles. The hand is drawn raised after surgery", "How the extensor pollicis longus tendon is moved, and thumb movement, are not drawn"],
+    },
+  },
   {
     id: "forearm-shaft-fracture",
     category: "trauma",
