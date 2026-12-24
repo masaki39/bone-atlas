@@ -154,6 +154,10 @@ const tfccTorn: SceneSpec = { soft: none, fractures: ulnarHeadSubluxation("L", 5
 const FLEXOR_VIEW: SceneSpec = { soft: none, heading: 38, ghost: ["metacarpal1_L", "finger1_L", "trapezium_L"] };
 const FLEXOR_FOCUS = ["fdp4_L", "fdp14_L", "flexor_A2_top_L"];
 const FLEXOR_HIDDEN = [...RIGHT_ARM, "humerus_L"];
+/** 薬指の深指屈筋腱の裂離と付け直し (左) */
+const RING_FLEXOR_FOCUS = ["ring_flexor_A1_a_L", "ring_fdp14_L", "ring_flexor_A3_top_L"];
+const RING_REPAIR_FOCUS = ["ring_fdp6_L", "ring_fdp14_L", "ring_flexor_A3_top_L"];
+const ringAvulsed: SceneSpec = { soft: none, jointLigaments: [{ kind: "ringFlexor", side: "L", torn: true }] };
 const flexorTorn: SceneSpec = { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", torn: true }] };
 
 /** 手根管 (左)。病気は有鉤骨の鉤の高さの輪切り (前腕の側から指先へ向かって見る)、手術は手のひらの側から */
@@ -2316,6 +2320,50 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number, width (1.5 mm), position and direction of the tunnels and the pattern of the suture", "The outline and thickness of the cartilage, the site of the tear and the shift of the ulnar head"],
     },
+  },
+  {
+    id: "fdp-avulsion",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "深指屈筋腱の裂離 (左薬指、ジャージー指)",
+    name_en: "FDP avulsion, jersey finger (left ring finger)",
+    summary: "相手の服をつかんだ指が、曲げたまま急に伸ばされ、深指屈筋腱が末節骨から剥がれる。ここでは腱が第2関節 (PIP) の高さまで戻った II 型を描いた。左の薬指を手のひらの側から見た図。",
+    points: ["約 75% が薬指に起こる。ラグビーやアメリカンフットボールのほか、犬の首輪やひもに指を取られて起こることもある", "指先の関節 (DIP) だけを自分で曲げられない。第2関節は浅指屈筋腱で曲がるので、見落とされやすい。中節を押さえて DIP を曲げてもらう", "Leddy-Packer 分類は、腱が戻った所と骨片で分ける。I 型は手のひらまで、II 型は PIP まで、III 型は大きな骨片が A4 滑車に引っかかって止まる", "II 型は長い腱ひもが残って血が通うので、時間がたっても付け直せることがある。I 型は腱ひもが切れて血の巡りが悪く、7〜10 日以内に手術する", "X 線で骨片の有無を確かめ、腱の端の位置は超音波か MRI で調べる"],
+    groups: GROUPS,
+    focus: RING_FLEXOR_FOCUS,
+    hidden: FLEXOR_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "ringFlexor", side: "L" }] },
+    after: ringAvulsed,
+    beforeLabel: "正常",
+    afterLabel: "裂離 (II 型)",
+    assumptions: ["腱が止まる位置 (第2関節のすぐ先)。腱ひもは描いていない", "腱の太さ・通り道と、滑車の幅・高さ。滑車の長さは示指の平均値を薬指に当てはめた", "指は軽く曲げた形のまま描いている"],
+    en: { name: "FDP avulsion, jersey finger (left ring finger)", summary: "The finger grips an opponent's shirt and is suddenly forced straight, pulling the flexor digitorum profundus (FDP) tendon off the distal phalanx. This is type II, in which the tendon retracts to the middle (PIP) joint. The left ring finger is seen from the palm side.", points: ["About 75% occur in the ring finger. Besides rugby and American football, a finger caught in a dog's collar or lead can be injured this way", "The fingertip (DIP) joint cannot be bent actively. The middle joint still bends with the superficial flexor, so the injury is easily missed. Hold the middle phalanx still and ask the person to bend the DIP joint", "The Leddy-Packer types depend on how far the tendon retracts and on any fragment: type I to the palm, type II to the PIP joint, and type III held at the A4 pulley by a large bone fragment", "In type II the long vinculum is intact and keeps the tendon supplied with blood, so late repair may be possible. In type I the vincula are torn and blood supply is poor, so surgery is done within 7–10 days", "Radiographs show any bone fragment, and ultrasound or MRI shows where the tendon end lies"], beforeLabel: "Normal", afterLabel: "Avulsed (type II)", assumptions: ["Where the tendon stops (just beyond the PIP joint). The vincula are not drawn", "The thickness and course of the tendons and the width and height of the pulleys. Pulley lengths are index finger averages applied to the ring finger", "The finger is drawn slightly bent throughout"] },
+  },
+  {
+    id: "fdp-reattachment",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "深指屈筋腱の付け直し (左薬指、アンカー)",
+    name_en: "FDP reattachment with a suture anchor (left ring finger)",
+    summary: "戻った腱を A4 滑車の下に通して末節骨まで引き出し、骨に入れたアンカーの糸で付着部に留める。左の薬指を手のひらの側から見た図。",
+    points: ["アンカーは近位へ 45° ほど斜めに入れる。すき間ができにくく、背側の皮質 (爪の側) を突き破りにくい", "ほかに、糸を骨の孔から爪の側へ出してボタンで留める方法がある。糸が外に出るので感染や爪の変形に注意し、8 週ほどで抜く", "腱が A4 滑車を通りにくいときは、滑車の先の側を少し切り開いても働きはほとんど落ちない", "腱を 1 cm を超えて先へ引くと、ほかの指が曲がりにくくなる (quadriga)", "術後は手の甲側の装具で守りながら、早くから動かす。DIP 関節の伸びにくさが残りやすい", "大きな骨片が付いた III 型では、骨片をスクリューやプレートで留める"],
+    groups: GROUPS,
+    focus: RING_REPAIR_FOCUS,
+    hidden: FLEXOR_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: ringAvulsed,
+    after: { soft: none, ghost: ["finger4_L"], jointLigaments: [{ kind: "ringFlexor", side: "L" }], implants: [{ kind: "ringFdpAnchor", side: "L" }, { kind: "ringFdpSuture", side: "L" }] },
+    steps: (before, after) => [{ ...before, ghost: after.ghost, implants: after.implants!.slice(0, 1) }],
+    stepLabels: ["末節骨の付着部に、近位へ斜めにアンカーを入れる", "腱を A4 滑車の下に通して引き出し、アンカーの糸で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "付け直したあと",
+    assumptions: [STEP_ASSUMPTION, "アンカーの位置・向き・大きさ (太さ 1.5 mm、長さ 3.8 mm) と、糸の掛け方 (模式)", "腱の太さ・通り道と、滑車の形", "神経と血管、皮膚は描いていない"],
+    en: { name: "FDP reattachment with a suture anchor (left ring finger)", summary: "The retracted tendon is passed beneath the A4 pulley to the distal phalanx and held on its attachment by sutures from an anchor in the bone. The left ring finger is seen from the palm side.", points: ["The anchor is angled about 45° proximally. This reduces gapping and the risk of breaking through the dorsal cortex near the nail", "Alternatively, the suture is passed through the bone and tied over a button on the nail side. It is exposed, so infection and nail deformity are risks, and it is removed at about 8 weeks", "If the tendon does not pass easily under the A4 pulley, the distal part of the pulley can be opened with little loss of function", "Advancing the tendon by more than 1 cm can stop the other fingers bending fully (quadriga)", "The finger is moved early in a dorsal splint. Some loss of DIP extension often remains", "In type III, with a large fragment, the fragment is fixed with screws or a plate"], steps: ["Place an anchor in the attachment on the distal phalanx, angled proximally", "Pass the tendon beneath the A4 pulley and tie it down with the anchor sutures"], beforeLabel: "Before surgery", afterLabel: "Reattached", assumptions: [STEP_ASSUMPTION_EN, "The position, direction and size of the anchor (1.5 mm wide, 3.8 mm long) and the stitch pattern (schematic)", "The thickness and course of the tendons and the shape of the pulleys", "Nerves, vessels and skin are not drawn"] },
   },
   {
     id: "flexor-tendon-injury",

@@ -45,9 +45,11 @@ def on_phalanx(frame: tuple, t: float, h: float, x: float = 0.0, volar: bool = T
     return o + rad * x + face * (top + h)
 
 
-def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
-    frames = index_chain(meshes, side)
-    names = [f"metacarpal2_{side}"] + [f"finger2_{side}"] * 3
+def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str, finger: int = 2) -> None:
+    """finger=4 で薬指 (ID の頭に ring_ が付く。比率と滑車の長さは示指の値を使う。推定)"""
+    frames = index_chain(meshes, side, finger)
+    names = [f"metacarpal{finger}_{side}"] + [f"finger{finger}_{side}"] * 3
+    pre, en_f, ja_f = ("", "index", "示指") if finger == 2 else ("ring_", "ring finger", "薬指")
 
     def at(b: int, t: float, h: float, x: float = 0.0) -> np.ndarray:
         return on_phalanx(frames[b], t, h, x)
@@ -58,7 +60,7 @@ def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
         return np.r_[v.mean(0)[:2], v[:, 2].max()]
 
     def add(key: str, i: int, bone: str, p, en: str, ja: str, w: float, h: float) -> None:
-        lm.add(f"{key}{i}_{side}", bone, f"{en}, point {i}", f"{ja} {i}", p, w=w, h=h)
+        lm.add(f"{pre}{key}{i}_{side}", bone, f"{en}, point {i}", f"{ja} {i}", p, w=w, h=h)
 
     palm = {}
     for key, table, lift in (("fdp", FDP, 3.5), ("fds", FDS, 6.5)):
@@ -68,13 +70,13 @@ def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
         palm[key] = path
         path = path + [at(*q) for q in table]
         owner = [f"lunate_{side}", f"capitate_{side}", names[0]] + [names[q[0]] for q in table]
-        en, ja = ("Flexor digitorum profundus tendon, index", "示指の深指屈筋腱") if key == "fdp" else ("Flexor digitorum superficialis tendon, index", "示指の浅指屈筋腱")
+        en, ja = (f"Flexor digitorum profundus tendon, {en_f}", f"{ja_f}の深指屈筋腱") if key == "fdp" else (f"Flexor digitorum superficialis tendon, {en_f}", f"{ja_f}の浅指屈筋腱")
         for i, (p, o) in enumerate(zip(path, owner), 1):
             last = i > len(path) - 2 and key == "fdp"
             add(key, i, o, p, en, ja, 2.6 if last else 2.0, 0.8 if last else 1.35 if key == "fdp" else 1.1)
     for key, sign, en, ja in (("fds_radial", 1, "radial slip", "橈側"), ("fds_ulnar", -1, "ulnar slip", "尺側")):
         for i, (b, t, h, x) in enumerate(SLIP, 1):
-            add(key, i, names[b], at(b, t, h, x * sign), f"Flexor digitorum superficialis tendon, index, {en}", f"示指の浅指屈筋腱の{ja}の束", 1.1, 0.75)
+            add(key, i, names[b], at(b, t, h, x * sign), f"Flexor digitorum superficialis tendon, {en_f}, {en}", f"{ja_f}の浅指屈筋腱の{ja}の束", 1.1, 0.75)
 
     # 滑車: 両端の骨の面の点と、幅の半分・高さ。関節をまたぐ A1 と A3 は、両側の骨の点をつなぐ
     size = [f[6] for f in frames]
@@ -91,4 +93,10 @@ def add_flexor(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
         vol = frames[a[0]][4] + frames[b[0]][4]
         vol = vol - half * (vol @ half) / (half @ half)
         for name, x in (("a", mid - half), ("b", mid + half), ("top", mid + vol / np.linalg.norm(vol) * h)):
-            lm.add(f"flexor_{key}_{name}_{side}", names[b[0]], f"Flexor pulley {key}, index, {name}", f"示指の{key}滑車 ({name})", x, w=w, h=h)
+            lm.add(f"{pre}flexor_{key}_{name}_{side}", names[b[0]], f"Flexor pulley {key}, {en_f}, {name}", f"{ja_f}の{key}滑車 ({name})", x, w=w, h=h)
+    if finger == 4:
+        # 裂離した深指屈筋腱を付け直すアンカー: 付着部から、近位の背側へ斜めに入れる (位置・長さは推定)
+        _, _, d, _, vol, _, _ = frames[3]
+        p = at(3, 0.27, 0)
+        lm.add(f"ring_fdp_anchor_{side}", names[3], "Suture anchor for the FDP, ring finger", "薬指の深指屈筋腱のアンカー", p)
+        lm.add(f"ring_fdp_anchor_tip_{side}", names[3], "Suture anchor for the FDP, ring finger, tip", "薬指の深指屈筋腱のアンカーの先", p - (vol * 0.8 + d * 0.6) * 3.8)

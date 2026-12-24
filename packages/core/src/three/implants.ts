@@ -653,6 +653,8 @@ export class Implants {
       case "thumbUclSuture":
       case "distalBiceps":
       case "bicepsTunnel":
+      case "ringFdpAnchor":
+      case "ringFdpSuture":
       case "tricepsTunnels":
       case "tricepsSutures":
       case "bicepsButton":
@@ -746,6 +748,7 @@ export class Implants {
       case "wristExtensors":
       case "elbowFlexors":
       case "medianForearm":
+      case "ringFlexor":
       case "triceps":
       case "pesAnserinus":
       case "snappingBand":
@@ -1280,6 +1283,9 @@ export class Implants {
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
       case "guidedGrowthPlate":
         return this.addGuidedGrowthPlate(ctx, spec.side, spec.bone);
+      case "ringFdpAnchor":
+      case "ringFdpSuture":
+        return this.addRingFdpRepair(ctx, spec.side, spec.kind === "ringFdpSuture");
       case "tricepsTunnels":
         return this.addTricepsTunnels(ctx, spec.side);
       case "tricepsSutures":
@@ -1535,6 +1541,8 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
+      case "ringFlexor":
+        return this.addFingerFlexor(ctx, spec.side, spec.torn ? "avulsed" : "whole", false, false, 4);
       case "triceps":
         return this.addTriceps(ctx, spec.side, !!spec.torn);
       case "pesAnserinus":
@@ -5249,13 +5257,14 @@ export class Implants {
   }
 
   /** 示指の深指屈筋腱・浅指屈筋腱と輪状滑車。torn: A2 と A3 の間で切れ、中枢の端が手のひらへ戻る (戻る量は推定) */
-  private addFingerFlexor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "sutured", swollen = false, released = false): void {
-    const deep = this.bellyPath(ctx, "fdp", 14, side);
-    const trunk = this.bellyPath(ctx, "fds", 7, side);
-    const slips = ["fds_radial", "fds_ulnar"].map((key) => this.bellyPath(ctx, key, 7, side));
+  private addFingerFlexor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "sutured" | "avulsed", swollen = false, released = false, finger: 2 | 4 = 2): void {
+    const pre = finger === 4 ? "ring_" : "";
+    const deep = this.bellyPath(ctx, `${pre}fdp`, 14, side);
+    const trunk = this.bellyPath(ctx, `${pre}fds`, 7, side);
+    const slips = ["fds_radial", "fds_ulnar"].map((key) => this.bellyPath(ctx, `${pre}${key}`, 7, side));
     if (!deep.length || !trunk.length || slips.some((x) => !x.length)) return;
     const g = new THREE.Group();
-    g.name = `finger-flexor-${side}`;
+    g.name = `${finger === 4 ? "ring" : "finger"}-flexor-${side}`;
     const across = new THREE.Vector3(1, 0, 0);
     const tube = (q: BellyPoint[], material: THREE.Material, end: [number, number] = [1, 1]) => g.add(new THREE.Mesh(bellyTube(q, across, end), material));
     const cut = (a: BellyPoint, b: BellyPoint, t: number): BellyPoint => ({ ...a, p: a.p.clone().lerp(b.p, t) });
@@ -5266,17 +5275,19 @@ export class Implants {
       for (const q of slips) tube([cut(q[3], q[4], 0.12), ...q.slice(4)], this.materials.membrane, [1, 3]);
     } else {
       // ばね指のこぶ: A1 滑車の手前。滑車を開くと、その下を通れる (大きさと位置は推定)
-      const [a, b] = ["a", "b"].map((x) => v3(ctx.local(`flexor_A1_${x}_${side}`)));
+      const [a, b] = ["a", "b"].map((x) => v3(ctx.local(`${pre}flexor_A1_${x}_${side}`)));
       const at = a.clone().lerp(b, released ? 0.5 : -0.48);
       const lump = (q: BellyPoint[], size: number) => (swollen ? knot(q, at, b.clone().sub(a).normalize(), size) : q);
-      tube(lump(deep, 0.35), this.materials.tendon, [1, 4]);
+      // 裂離した腱は、長い腱ひもにつながれて PIP 関節の高さで止まる (Leddy-Packer II 型。止まる位置は推定)
+      if (state === "avulsed") tube([...deep.slice(0, 9), cut(deep[8], deep[9], 0.45)], this.materials.tendon, [1, 3]);
+      else tube(lump(deep, 0.35), this.materials.tendon, [1, 4]);
       tube(lump(trunk, 1.6), this.materials.membrane, [1, 7]);
       for (const q of slips) tube(q, this.materials.membrane, [1, 3]);
     }
     for (const key of ["A1", "A2", "A3", "A4"]) {
       if (key === "A3" && state === "sutured") continue;
-      const [a, b, top] = ["a", "b", "top"].map((x) => v3(ctx.local(`flexor_${key}_${x}_${side}`)));
-      const { w } = ctx.atlas.landmark(`flexor_${key}_a_${side}`).meta as { w: number };
+      const [a, b, top] = ["a", "b", "top"].map((x) => v3(ctx.local(`${pre}flexor_${key}_${x}_${side}`)));
+      const { w } = ctx.atlas.landmark(`${pre}flexor_${key}_a_${side}`).meta as { w: number };
       const up = top.clone().sub(a.clone().lerp(b, 0.5));
       const beside = b.clone().sub(a).cross(up).normalize().multiplyScalar(w);
       // 骨の両わきから腱をまたぐ弧
@@ -5292,7 +5303,46 @@ export class Implants {
         g.add(mesh);
       }
     }
-    this.attach(ctx, `finger2_${side}`, deep[7].p.toArray(), g);
+    this.attach(ctx, `finger${finger}_${side}`, deep[7].p.toArray(), g);
+  }
+
+  /** 薬指の末節骨のアンカーと、深指屈筋腱に掛けて引き寄せた糸 (掛け方は模式) */
+  private addRingFdpRepair(ctx: SceneContext, side: Side, suture: boolean): void {
+    const deep = this.bellyPath(ctx, "ring_fdp", 14, side);
+    const ids = ["", "_tip"].map((x) => `ring_fdp_anchor${x}_${side}`);
+    if (!deep.length || !ids.every((x) => ctx.atlas.landmarks.has(x))) return;
+    const [p, tip] = ids.map((x) => v3(ctx.local(x)));
+    const g = new THREE.Group();
+    g.name = `ring-fdp-${suture ? "suture" : "anchor"}-${side}`;
+    if (!suture) {
+      const axis = p.clone().sub(tip).normalize();
+      g.userData.axis = axis;
+      g.add(cylinderBetween(p, tip, 0.75, this.materials.ti));
+      for (let x = 0.6; x < p.distanceTo(tip) - 0.4; x += 0.8) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.18, 6, 16), this.materials.ti);
+        ring.position.copy(p).addScaledVector(axis, -x);
+        ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis);
+        g.add(ring);
+      }
+    } else {
+      const curve = new THREE.CatmullRomCurve3(deep.map((x) => x.p), false, "centripetal");
+      const total = curve.getLength();
+      // 腱の先から s mm 戻った所の、手のひらの側の面の点。x: 指を横切る向き (腱の幅の半分が 1)
+      const on = (s: number, x: number) => {
+        const u = 1 - s / total;
+        const along = curve.getTangentAt(u);
+        const across = new THREE.Vector3(1, 0, 0).addScaledVector(along, -along.x).normalize();
+        const up = across.clone().cross(along);
+        if (up.z < 0) up.negate();
+        return curve.getPointAt(u).addScaledVector(across, x * 2.1).addScaledVector(up, Math.min(1.75, 0.9 + s * 0.17) - 0.5 * Math.abs(x));
+      };
+      const thread = (line: THREE.Vector3[]) => g.add(new THREE.Mesh(buildTube(line, line.map(() => 0.32), 8, 8), this.materials.meniscus));
+      for (const k of [-1, 1]) thread([on(2.6, 0), on(4, 0.35 * k), ...[5.5, 7.5, 9.5].flatMap((s) => [on(s, 0.95 * k), on(s + 1, 0.95 * k), on(s + 0.9, 0.35 * k)])]);
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(0.7, 12, 8), this.materials.meniscus);
+      knot.position.copy(on(2.6, 0));
+      g.add(knot);
+    }
+    this.attach(ctx, `finger4_${side}`, p.toArray(), g);
   }
 
   /** 示指の屈筋腱の縫合。core: 断端から 12 mm の所で折り返す芯の糸 (深指屈筋腱に 4 本、浅指屈筋腱の束に 2 本ずつ)、でなければ縁を縫う糸。掛け方は模式で、見えるように腱の表に描く */
