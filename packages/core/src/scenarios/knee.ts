@@ -1,7 +1,7 @@
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -143,6 +143,11 @@ const tibialNail = (state: { thick?: boolean; loose?: boolean }): ImplantSpec[] 
 const tibialUnhealed = (callus: boolean, loose?: boolean): SceneSpec => ({ fractures: [tibialNonunion("L")], soft: none, ghost: ["tibia_L"], showResected: false, implants: tibialNail(loose ? { loose } : {}), ...(callus && { jointLigaments: [{ kind: "tibialShaftCallus", side: "L" }] }) });
 
 /** 大腿骨外側顆の骨巨細胞腫 (左) */
+/** 脛骨近位のブロディ膿瘍 (左)。前半分を外して中を見せる */
+const BRODIE_BASE: SceneSpec = { soft: none, showResected: false, heading: 0, fractures: [brodieTibia("L")] };
+const BRODIE_FOCUS = ["tibial_plateau_lateral_L", "tibial_plateau_medial_L", "tibial_plate4_L"];
+const abscess: SceneSpec = { ...BRODIE_BASE, jointLigaments: [{ kind: "brodieAbscess", side: "L" }] };
+const abscessCleared: SceneSpec = { ...BRODIE_BASE, fractures: [brodieTibia("L", true)], jointLigaments: [{ kind: "brodieAbscess", side: "L", torn: true }] };
 const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
 const giantCell = (cleared?: boolean): SceneSpec => ({ ...GCT_BASE, ...(cleared && { fractures: [condylarWindow("L")] }), jointLigaments: [{ kind: "femoralGiantCellTumor", side: "L", ...(cleared && { torn: true }) }] });
 const femoralTumor: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], implants: [{ kind: "femoralTumor", side: "L" }] };
@@ -3927,6 +3932,87 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After excision",
       assumptions: [STEP_ASSUMPTION_EN, "The site, shape and size of the tumour and the level of the cut. The bone surface after the cut is drawn as the original bone"],
+    },
+  },
+  {
+    id: "brodie-abscess",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "ブロディ膿瘍 (左脛骨近位の亜急性骨髄炎)",
+    name_en: "Brodie's abscess (subacute osteomyelitis of the left proximal tibia)",
+    summary: "骨幹端に細菌が入り、体が押さえ込んで骨の中に膿がたまったもの。膿 (黄) を肉芽 (赤) が包み、そのまわりの骨が硬くなる (白)。脛骨の前半分を外して前から見た図。",
+    points: [
+      "若い人の脛骨の骨幹端に多い。407 例をまとめた報告では、年齢の中央値が 17 歳、男性が女性の約 2 倍",
+      "痛みが 98%、腫れが 53% にあるが、84% は熱がなく、血液検査の炎症も軽いことが多い。症状が出てから診断まで約 12 週かかる",
+      "X 線では、骨の溶けた所を白く硬い骨が囲む。骨腫瘍と間違えやすい",
+      "MRI の T1 強調像で、膿を縁取る肉芽が明るく見える (ペナンブラサイン)",
+      "原因は黄色ブドウ球菌がいちばん多い。約 4 分の 1 は培養しても菌が見つからない",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: BRODIE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: BRODIE_BASE,
+    after: abscess,
+    beforeLabel: "正常",
+    afterLabel: "ブロディ膿瘍",
+    assumptions: ["膿瘍の位置と大きさ (上下 27 mm、左右 21 mm)、肉芽と硬くなった骨の厚さ", "大人の骨で描いた。成長軟骨は描いていない"],
+    en: {
+      name: "Brodie's abscess (subacute osteomyelitis of the left proximal tibia)",
+      summary: "Bacteria settle in the metaphysis and the body contains them, leaving a pocket of pus inside the bone. Granulation tissue (red) surrounds the pus (yellow) and the bone around it hardens (white). Seen from the front with the front half of the tibia removed.",
+      points: [
+        "Typical in the tibial metaphysis of young people. In a review of 407 cases the median age was 17 years, with about twice as many males as females",
+        "Pain is present in 98% and swelling in 53%, but 84% have no fever and blood markers are often only slightly raised. Diagnosis takes about 12 weeks from the first symptoms",
+        "On X-ray, hard white bone surrounds an area of bone loss. It is easily mistaken for a bone tumour",
+        "On T1-weighted MRI the granulation tissue shows as a brighter rim around the pus (the penumbra sign)",
+        "Staphylococcus aureus is the most common cause. In about a quarter, cultures grow nothing",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Brodie's abscess",
+      assumptions: ["The site and size of the abscess (27 mm high, 21 mm wide) and the thickness of the granulation tissue and hardened bone", "Drawn on an adult bone. The growth plate is not drawn"],
+    },
+  },
+  {
+    id: "brodie-abscess-curettage",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "ブロディ膿瘍の掻爬と抗菌薬入りビーズ (左脛骨近位)",
+    name_en: "Curettage and antibiotic beads for Brodie's abscess (left proximal tibia)",
+    summary: "膿と肉芽を掻き出して壁を削り、空洞に抗菌薬を混ぜたビーズを詰める。脛骨の前半分を外して前から見た図。",
+    points: [
+      "掻き出したものは、培養と病理の両方に出す。原因の菌と、腫瘍でないことを確かめる",
+      "手術のあと、菌に合わせた抗菌薬を少なくとも 6 週続けるのが標準",
+      "空洞には、抗菌薬入りのビーズやセメント、骨の移植、抗菌作用のある人工骨などを使う。何も詰めない方法もあり、どれがよいかは決まっていない",
+      "約 15% で再発するので、治ったあとも診察と X 線で追う",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: BRODIE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: abscess,
+    steps: () => [abscessCleared],
+    after: { ...abscessCleared, implants: [{ kind: "antibioticBeads", side: "L" }] },
+    stepLabels: ["膿と肉芽を掻き出し、壁を削る", "抗菌薬入りのビーズを詰める"],
+    beforeLabel: "手術前",
+    afterLabel: "ビーズ充填",
+    assumptions: [STEP_ASSUMPTION, "空洞の形と、ビーズの数・大きさ (直径 5.6 mm)・並び方", "実際は皮質に小さな窓を開けて掻き出す。窓は描いていない"],
+    en: {
+      name: "Curettage and antibiotic beads for Brodie's abscess (left proximal tibia)",
+      summary: "The pus and granulation tissue are scraped out, the wall is burred, and beads loaded with antibiotic are packed into the cavity. Seen from the front with the front half of the tibia removed.",
+      points: [
+        "The material is sent for both culture and pathology, to identify the bacteria and to rule out a tumour",
+        "After surgery, antibiotics matched to the bacteria are usually continued for at least six weeks",
+        "The cavity may be packed with antibiotic beads or cement, bone graft or an antibacterial bone substitute. It may also be left empty. Which is best has not been settled",
+        "About 15% recur, so patients are followed with examination and X-rays after healing",
+      ],
+      steps: ["Scrape out the pus and granulation tissue and burr the wall", "Pack the cavity with antibiotic beads"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Beads in place",
+      assumptions: [STEP_ASSUMPTION_EN, "The shape of the cavity and the number, size (5.6 mm in diameter) and arrangement of the beads", "In practice the abscess is reached through a small window in the cortex, which is not drawn"],
     },
   },
   {

@@ -1189,6 +1189,10 @@
 | 母趾の骨折の固定期間と、専門医が治療する条件 | 少なくとも 4 週。不安定、関節面 25% 超、ずれた関節内骨折 | 検索の抜粋 | [AFP 2003](https://www.aafp.org/afp/2003/1215/p2413) |
 | 母趾の基節骨骨折の鋼線 | ねじ切りのない鋼線を使う。スクリューの頭が出ると皮膚に当たる | 検索の抜粋 | [AO Surgery Reference](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/foot-phalanges/proximal-hallux-diaphyseal-and-extraarticular-fractures/k-wire-fixation) |
 | 同 創外固定の 1 例で鋼線を抜いた時期 | 4 週 | 一致 (全文) | [PMC11231525](https://pmc.ncbi.nlm.nih.gov/articles/PMC11231525/) |
+| ブロディ膿瘍の年齢・性別・症状・診断までの期間 | 407 例。年齢の中央値 17 歳、男女比 2.1:1、痛み 98%、腫れ 53%、84% は熱がない、約 12 週 | 一致 (全文。ほかの論文による引用) | [PMC13214491](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214491/) |
+| 同 原因の菌 | 黄色ブドウ球菌が最多、4 分の 1 は培養陰性 | 一致 (全文) | [PMC7359972](https://pmc.ncbi.nlm.nih.gov/articles/PMC7359972/) |
+| 同 MRI のペナンブラサイン | T1 強調像で、膿を縁取る肉芽が明るい | 一致 (全文) | [PMC12301156](https://pmc.ncbi.nlm.nih.gov/articles/PMC12301156/) |
+| 同 掻爬のあとの抗菌薬と再発 | 少なくとも 6 週。再発は約 15% | 一致 (全文) | [PMC11939123](https://pmc.ncbi.nlm.nih.gov/articles/PMC11939123/)、[PMC13214491](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214491/) |
 
 ## 作者が確認した推定値
 

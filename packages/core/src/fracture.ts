@@ -4927,6 +4927,27 @@ export function condylarWindow(side: Side): FractureSpec {
   return { bone: `femur_${side}`, osteotomy: true, fragments: [{ planes, removed: true }, { planes: [] }] };
 }
 
+// ------------------------------------------------------------ ブロディ膿瘍 (脛骨近位の骨幹端)
+
+/** 膿のたまった所の中心と、肉芽まで含めた左右・上下・前後の半径 (脛骨の座標系。mm)、まわりの硬くなった骨の厚さ。骨の中に収まるように決めた推定 */
+export const BRODIE = { center: [4, -38, 12] as Local, size: [10.5, 13.5, 9] as Local, rim: 1.8, sclerosis: 4 };
+/** 抗菌薬入りのビーズの中心 (BRODIE.center からの左右・上下) と半径、面から奥への深さ。並び方は推定 */
+export const ANTIBIOTIC_BEADS = { radius: 2.8, depth: 2.9, at: [[-3, 8.2], [3, 8], [6, 2.6], [0, 2.2], [-6, 2.4], [-5.7, -3.5], [0, -3.8], [5.7, -3.4], [2.81, -8.7], [-2.81, -8.7]] as [number, number][] };
+/** 掻き出したあとの空洞の壁。楕円体に外から接する面で囲む */
+const BRODIE_WALL: CutPlane[] = [[0, 12], [45, 8], [90, 1]].flatMap(([tilt, n]) =>
+  Array.from({ length: n }, (_, i): CutPlane => {
+    const [t, q] = [(tilt * Math.PI) / 180, (i / n) * 2 * Math.PI];
+    const out: Local = [Math.cos(t) * Math.cos(q), Math.cos(t) * Math.sin(q), -Math.sin(t)];
+    const reach = Math.hypot(...out.map((x, j) => x * BRODIE.size[j]));
+    return { n: out.map((x) => -x) as Local, k: -(reach + dot(out, BRODIE.center)) };
+  }),
+);
+/** 脛骨近位の前半分を外して中を見せる。cleared: 膿と肉芽を掻き出して空洞になった状態 */
+export function brodieTibia(side: Side, cleared?: boolean): FractureSpec {
+  const front: CutPlane[] = [{ n: [0, 0, 1], k: BRODIE.center[2] }, { n: [0, 1, 0], k: -100 }];
+  return { bone: `tibia_${side}`, osteotomy: true, fragments: [{ planes: front, removed: true }, ...(cleared ? [{ planes: BRODIE_WALL, removed: true }] : []), { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 単顆置換 (内側)
 
 /** 内側の顆だけの骨切り: 遠位・後方・その間の斜め。顆間窩より内側で、前は膝蓋骨と向き合う面の手前まで (mm。推定) */
