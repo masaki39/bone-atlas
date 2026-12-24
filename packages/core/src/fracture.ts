@@ -3139,6 +3139,21 @@ export function pelvicRingInjury(side: Side, m: { up?: number; back?: number; op
   ];
 }
 
+/** 第5腰椎の左の横突起の先 (腸腰靱帯が付く。左の寛骨の局所座標。位置は推定) */
+const L5_TRANSVERSE: CutPlane = { n: [1, 0, 0], k: -56 };
+
+/**
+ * 垂直剪断型の骨盤輪損傷 (左)。仙腸関節と恥骨結合が外れて半骨盤が真上へずれ、腸腰靱帯に引かれて第5腰椎の横突起がはがれる。
+ * up: 上へのずれ、back: 後ろへのずれ (mm)。
+ */
+export function verticalShearInjury(m: { up?: number; back?: number } = {}): FractureSpec[] {
+  const { up = 0, back = 0 } = m;
+  return [
+    { bone: "hip_L", fragments: [{ planes: [], shift: [2 * Math.sign(up), up, -back] }] },
+    { bone: "L5", frame: "hip_L", fragments: [{ planes: [L5_TRANSVERSE], pivot: [-56, 105, -30], rotate: [0, 0, up * 0.7], shift: [2 * Math.sign(up), up * 0.4, 0] }, { planes: [] }] },
+  ];
+}
+
 /** 開くときの蝶番: 仙腸関節の後ろの縁 (後ろの靱帯が残っているため。推定) */
 const SI_HINGE: Local = [-38, 75, -60];
 

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vertical-shear-pelvic-injury` and `triangular-osteosynthesis`, with `verticalShearInjury`.
 - `talar-body-fracture` and `talar-body-fixation`, with `talarBodyFracture` and the `talarBodyScrew` implant.
 - `proximal-humeral-physeal-fracture` and `proximal-humeral-physeal-nailing`, with `proximalHumeralPhysealFracture` and a `humerus` growth plate.
 - `segond-fracture` and `segond-fixation-acl-reconstruction`, with `segondFracture`, the `anterolateral` ligament and the `segondScrew` implant.
