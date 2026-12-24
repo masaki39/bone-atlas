@@ -333,6 +333,26 @@ def sacrum_landmarks(lm: Landmarks, mesh: trimesh.Trimesh) -> None:
 # ---------------------------------------------------------------- main
 
 
+def build_structures(origin) -> list[dict]:
+    out = []
+    for s in STRUCTURES:
+        mesh = trimesh.util.concatenate([load_obj(fj) for fj in s.parts])
+        # 色は描画側で付ける。三角形ごとの材料や UV は持たせない
+        mesh = trimesh.Trimesh(mesh.vertices - origin, mesh.faces, process=False)
+        mesh.export(OUT_MODELS / f"{s.id}.glb")
+        out.append({"id": s.id, "name_en": s.name_en, "name_ja": s.name_ja, "kind": s.kind, "side": s.side, "fma": s.fma, "file": f"models/{s.id}.glb", "vertices": len(mesh.vertices)})
+    return out
+
+
+def structures_only() -> None:
+    """骨のまわりの構造だけを作り直す (`--structures`)。骨とランドマークは変えない。全部を作ると約 10 分かかるため"""
+    heads = [femoral_head(load_mesh(b), b.side) for b in BONES if b.id in ("femur_R", "femur_L")]
+    manifest = json.loads(OUT_MANIFEST.read_text())
+    manifest["structures"] = build_structures((heads[0][0] + heads[1][0]) / 2)
+    OUT_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    print(f"wrote {len(STRUCTURES)} structures")
+
+
 def main() -> None:
     meshes = {b.id: load_mesh(b) for b in BONES}
 
@@ -484,14 +504,6 @@ def main() -> None:
             }
         )
 
-    structures_out = []
-    for s in STRUCTURES:
-        mesh = trimesh.util.concatenate([load_obj(fj) for fj in s.parts])
-        # 色は描画側で付ける。三角形ごとの材料や UV は持たせない
-        mesh = trimesh.Trimesh(mesh.vertices - origin, mesh.faces, process=False)
-        mesh.export(OUT_MODELS / f"{s.id}.glb")
-        structures_out.append({"id": s.id, "name_en": s.name_en, "name_ja": s.name_ja, "kind": s.kind, "side": s.side, "fma": s.fma, "file": f"models/{s.id}.glb", "vertices": len(mesh.vertices)})
-
     manifest = {
         "version": 2,
         "units": "mm",
@@ -504,7 +516,7 @@ def main() -> None:
         "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
         "groups": [{"id": k, "name_en": en, "name_ja": ja} for k, (en, ja) in GROUPS.items()],
         "bones": bones_out,
-        "structures": structures_out,
+        "structures": build_structures(origin),
         "landmarks": lm.items,
         "joints": joints,
     }
@@ -513,4 +525,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    structures_only() if "--structures" in sys.argv else main()

@@ -1158,6 +1158,12 @@
 | 大腿骨遠位部骨折の AO/OTA 分類 (33、2018 年版) の B と C | B1 外側顆、B2 内側顆、B3 冠状面 (Hoffa)。C1 どちらも単純、C2 骨幹端の粉砕、C3 関節面の粉砕 | 一致 (全文)。AO/OTA の本文 (2018) は読めておらず未照合 | [PMC9748934](https://pmc.ncbi.nlm.nih.gov/articles/PMC9748934) |
 | 同 A の内訳 | A1 裂離、A2 単純、A3 くさび形か粉砕 | A1 は一致 (全文)、A2・A3 は検索の抜粋 | [PMC10929273](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929273)、[PMC12367591](https://pmc.ncbi.nlm.nih.gov/articles/PMC12367591) |
 | 同 見る人による違い | 型で κ 0.76〜0.85、群で 0.64〜0.76 (評価者間)。骨幹部 (32) との区別で迷う | 一致 (全文) | [PMC6506935](https://pmc.ncbi.nlm.nih.gov/articles/PMC6506935) |
+| 胸鎖関節脱臼の頻度 | 全脱臼の 1%、上肢の脱臼の 3%。前方は後方の 3 倍までとする報告がある | 一致 (全文) | [PMC6134883](https://pmc.ncbi.nlm.nih.gov/articles/PMC6134883) |
+| 同 外傷センター 12 施設の 125 例 | 前方 35%、後方 65% | 一致 (全文)。上の行と逆で、施設の偏りによるとみられる | [PMC12520207](https://pmc.ncbi.nlm.nih.gov/articles/PMC12520207) |
+| 後方脱臼の圧迫症状 | 飲み込みにくさ、息苦しさ、腕神経叢の圧迫 | 一致 (全文) | [PMC12520207](https://pmc.ncbi.nlm.nih.gov/articles/PMC12520207) |
+| 鎖骨内側の成長軟骨が閉じる年齢 | 23〜25 歳ごろ。それまでは成長軟骨での骨折のほうが多い | 一致 (全文) | [PMC6134883](https://pmc.ncbi.nlm.nih.gov/articles/PMC6134883) |
+| 後方脱臼の整復 | 全身麻酔、腕を外転・伸展して牽引、鉗子で鎖骨をつかむ。48 時間を超えると切開を考える。心臓血管・胸部外科の待機。鋼線は禁忌 | 一致 (全文) | [PMC3980158](https://pmc.ncbi.nlm.nih.gov/articles/PMC3980158) |
+| 8 の字の腱移植 | 鎖骨の内側端と胸骨柄の孔に半腱様筋腱を 8 の字に通す | 一致 (全文)。孔の位置と数、腱の太さは推定 | [PMC3980158](https://pmc.ncbi.nlm.nih.gov/articles/PMC3980158) |
 
 ## 作者が確認した推定値
 

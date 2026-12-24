@@ -1,4 +1,4 @@
-import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -62,6 +62,13 @@ const rockwood = (type: 0 | RockwoodType): SceneSpec => {
 };
 const acDislocated: SceneSpec = { fractures: acromioclavicularDislocation("L", { drop: 13, medial: 2, elevation: 1 }), soft: none, overlays: ["coracoclavicularL"] };
 const coracoidBroken: SceneSpec = { fractures: coracoidFracture("L", { drop: 12, medial: 2 }), soft: none, overlays: ["coracoclavicularL"] };
+/** 胸鎖関節と、そのうしろの気管・大血管 */
+const SC_FOCUS = ["clavicle_medial_end_R", "clavicle_medial_end_L", "clavicle_mid_L"];
+const SC_HIDDEN = ["humerus_R", "scapula_R"];
+const SC_SOFT: SceneSpec["soft"] = { ...none, structures: ["sternum", "first_ribs", "trachea", "chest_arteries", "chest_veins"] };
+const SC_FORWARD: SceneSpec = { fractures: sternoclavicularDislocation("L", { angle: 9, medial: 3, up: 4 }), soft: SC_SOFT, jointLigaments: [{ kind: "sternoclavicular", side: "L", torn: true }] };
+const SC_BACKWARD: SceneSpec = { fractures: sternoclavicularDislocation("L", { angle: -8, medial: 6 }), soft: SC_SOFT, jointLigaments: [{ kind: "sternoclavicular", side: "L", torn: true }] };
+const SC_REDUCED: SceneSpec = { ...SC_BACKWARD, fractures: sternoclavicularDislocation("L") };
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 肩鎖関節症 (左)。関節を前から大きく写す */
@@ -1478,6 +1485,88 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The degree of dislocation, such as how far the shoulder drops", "The position of the tunnel (25 mm from the outer end of the clavicle, straight down), the 10 mm buttons and the thickness of the tape are chosen to fit this model", "The ligaments and direct repair of the joint are not drawn"],
+    },
+  },
+  {
+    id: "sternoclavicular-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "胸鎖関節脱臼 (左、前方と後方)",
+    name_en: "Sternoclavicular joint dislocation (left, anterior and posterior)",
+    summary: "鎖骨の内側端が胸骨から外れる。前へ外れると、胸の上のふくらみとして見える。後ろへ外れると、すぐ後ろの太い静脈や動脈、気管、食道を押すことがある。",
+    points: [
+      "まれな外傷で、全身の脱臼の約 1%、上肢の脱臼の約 3%。多くは交通事故やスポーツで、肩に強い力がかかって起こる",
+      "前方脱臼が後方より多いとする報告が多い (3 倍までとされる)。ただし外傷センターの 125 例では後方が 65% だった",
+      "後方脱臼では、息苦しさ・飲み込みにくさ・腕のしびれに注意する。X 線では分かりにくく、CT で向きと血管を確かめる",
+      "鎖骨の内側の成長軟骨は 23〜25 歳ごろまで閉じない。若い人では、脱臼に見えても成長軟骨での骨折のことが多い",
+    ],
+    groups: GROUPS,
+    focus: SC_FOCUS,
+    hidden: SC_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: { soft: SC_SOFT, jointLigaments: [{ kind: "sternoclavicular", side: "L" }] },
+    steps: () => [SC_FORWARD],
+    after: SC_BACKWARD,
+    stepLabels: ["前方脱臼: 内側端が胸骨の前へ", "後方脱臼: 内側端が胸骨の後ろへ"],
+    beforeLabel: "正常",
+    afterLabel: "後方脱臼",
+    assumptions: ["前方と後方を並べて見せるための図で、前方から後方へ進むという意味ではない", "鎖骨の回る角度 (前方 9°、後方 8°) と、肩が内側へ寄る量", "静脈と動脈のつぶれ方。鎖骨に触れる所を後ろへ薄く押した模式", "靱帯の幅と、切れる位置。左の鎖骨下静脈と食道、関節円板は描いていない"],
+    en: {
+      name: "Sternoclavicular joint dislocation (left, anterior and posterior)",
+      summary: "The inner end of the clavicle comes off the sternum. Forwards, it shows as a lump at the top of the chest. Backwards, it can press on the large veins and arteries, the trachea and the oesophagus just behind it.",
+      points: [
+        "A rare injury: about 1% of all dislocations and 3% of those in the upper limb. Most follow a strong force to the shoulder in traffic or sport",
+        "Most reports find anterior dislocation more common, by up to three times. In 125 patients from trauma centres, however, 65% were posterior",
+        "With a posterior dislocation, watch for breathlessness, trouble swallowing, and numbness of the arm. It is hard to see on X-ray, so CT is used to check the direction and the vessels",
+        "The growth plate at the inner end of the clavicle stays open until about 23–25. In young people an apparent dislocation is often a fracture through it",
+      ],
+      steps: ["Anterior: the inner end lies in front of the sternum", "Posterior: the inner end lies behind the sternum"],
+      beforeLabel: "Normal",
+      afterLabel: "Posterior dislocation",
+      assumptions: ["The two directions are shown side by side; an anterior dislocation does not turn into a posterior one", "The angle the clavicle turns (9° forwards, 8° backwards) and how far the shoulder moves inwards", "How the vein and artery flatten: a schematic in which they are pushed back where the clavicle touches them", "The width of the ligaments and where they tear. The left subclavian vein, oesophagus and joint disc are not drawn"],
+    },
+  },
+  {
+    id: "sternoclavicular-reconstruction",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "胸鎖関節後方脱臼の整復と 8 の字の腱移植 (左)",
+    name_en: "Reduction and figure-of-eight tendon graft for a posterior sternoclavicular dislocation (left)",
+    summary: "腕を引いて、胸骨の後ろに入った鎖骨を前へ戻す。戻らないときや不安定なときは切開し、鎖骨と胸骨に開けた孔に太ももの裏から採った腱を 8 の字に通してつなぐ。",
+    points: [
+      "まず全身麻酔で、腕を横へ開いて引きながら後ろへ反らせ、切らずに戻すことを試みる。戻らなければ、鎖骨を鉗子でつかんで引き出す",
+      "戻すときに血管が傷つくおそれがあるので、心臓血管・胸部外科がすぐ対応できる場所で行う",
+      "切らずに戻らないときや、受傷から 48 時間を超えたときなどに切開を考える。後方脱臼は、戻ったあとは安定しやすい",
+      "鋼線は抜けて心臓や大血管へ動いた例があるため、この関節には使わない",
+    ],
+    groups: GROUPS,
+    focus: SC_FOCUS,
+    hidden: SC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: SC_BACKWARD,
+    steps: () => [SC_REDUCED],
+    after: { ...SC_REDUCED, ghost: ["clavicle_L"], implants: [{ kind: "sternoclavicularGraft", side: "L" }] },
+    stepLabels: ["腕を引き、鎖骨を胸骨の後ろから戻す", "鎖骨と胸骨の孔に腱を 8 の字に通して結ぶ"],
+    beforeLabel: "後方脱臼",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "脱臼の程度と、戻したあとに血管の形が元に戻ること", "孔の位置・数 (鎖骨と胸骨柄に 2 つずつ) と腱の太さ (3.8 mm) は、このモデルに合わせて決めた値。孔そのものと結び目は描いていない"],
+    en: {
+      name: "Reduction and figure-of-eight tendon graft for a posterior sternoclavicular dislocation (left)",
+      summary: "Pulling on the arm brings the clavicle forward from behind the sternum. If it will not reduce or stays unstable, the joint is opened and a tendon taken from the back of the thigh is passed in a figure of eight through holes in the clavicle and sternum.",
+      points: [
+        "Closed reduction is tried first under general anaesthesia: the arm is held out to the side, pulled and extended. If that fails, the clavicle is grasped with a clamp and drawn forward",
+        "Vessels can be injured during the reduction, so it is done where cardiothoracic surgeons can step in at once",
+        "Open surgery is considered when closed reduction fails or more than 48 hours have passed. Once reduced, a posterior dislocation tends to stay in place",
+        "Wires are not used in this joint: they have come loose and migrated to the heart and great vessels",
+      ],
+      steps: ["Pull on the arm and bring the clavicle out from behind the sternum", "Pass a tendon in a figure of eight through the clavicle and sternum and tie it"],
+      beforeLabel: "Posterior dislocation",
+      afterLabel: "Reconstructed",
+      assumptions: [STEP_ASSUMPTION_EN, "The degree of dislocation, and the vessels returning to their shape after reduction", "The position and number of holes (two each in the clavicle and manubrium) and the thickness of the tendon (3.8 mm) are chosen to fit this model. The holes themselves and the knot are not drawn"],
     },
   },
   {

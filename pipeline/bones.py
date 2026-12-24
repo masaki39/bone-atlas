@@ -152,7 +152,7 @@ class Structure:
     fma: str
     name_en: str
     name_ja: str
-    kind: str  # muscle / artery / vein / bone
+    kind: str  # muscle / artery / vein / bone / airway
     side: str | None = None
 
 
@@ -169,4 +169,13 @@ STRUCTURES: list[Structure] = [
     Structure("vertebral_artery_L", ("FJ1725M",), "FMA4066", "Left vertebral artery", "椎骨動脈(左)", "artery", "L"),
     # 後頭骨。環椎と一緒に動かす
     Structure("occiput", ("FJ3309",), "FMA52735", "Occipital bone", "後頭骨", "bone"),
+    # 胸骨 (柄・体・剣状突起)。胸鎖関節と胸郭の上口のまわり
+    Structure("sternum", ("FJ3290", "FJ3178", "FJ3153"), "FMA7485", "Sternum", "胸骨", "bone"),
+    # 第1肋骨と肋軟骨 (右、左)
+    Structure("first_ribs", ("FJ3334", "FJ3333", "FJ3228", "FJ3239"), "FMA7597", "First ribs and costal cartilages", "第1肋骨・肋軟骨", "bone"),
+    Structure("trachea", ("FJ2541",), "FMA7394", "Trachea", "気管", "airway"),
+    # 大動脈弓、腕頭動脈、左右の総頸動脈と鎖骨下動脈
+    Structure("chest_arteries", ("FJ3411", "FJ3417", "FJ3564", "FJ3483", "FJ3579", "FJ3479"), "FMA3768", "Aortic arch and its branches", "大動脈弓とその枝", "artery"),
+    # 上大静脈、左右の腕頭静脈、右の鎖骨下静脈 (左の鎖骨下静脈はこのデータにない)
+    Structure("chest_veins", ("FJ3645", "FJ3583", "FJ3482", "FJ3587"), "FMA4720", "Superior vena cava and brachiocephalic veins", "上大静脈・腕頭静脈", "vein"),
 ]
