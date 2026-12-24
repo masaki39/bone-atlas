@@ -462,6 +462,7 @@ export type ImplantSpec =
   | { kind: "bennettWire"; side: Side; index: 1 | 2 } // ベネット骨折の鋼線。1: 第1中手骨から大菱形骨へ、2: 第1中手骨から第2中手骨へ
   | { kind: "phalanxWire"; side: Side; index: 1 | 2 } // 示指の基節骨骨折を留める交差鋼線。1: 橈側から、2: 尺側から
   | { kind: "dipFusionScrew"; side: Side } // 示指の DIP 関節固定の埋め込み型スクリュー (指先から中節骨へ)
+  | { kind: "radialStyloidScrew"; side: Side; index: 1 | 2 } // 橈骨茎状突起の骨折を留める中空スクリュー
   | { kind: "malletBlockWire" | "malletJointWire"; side: Side } // 骨性槌指 (示指): 骨片のすぐ近位から中節骨の頭へ入れる鋼線 / 指先から DIP 関節を貫く鋼線
   | { kind: "flexorCoreSuture" | "flexorEdgeSuture"; side: Side } // 示指の屈筋腱の縫合: 腱の芯を通る糸 / 縁をぐるりと縫う糸
   | { kind: "plcTunnels" | "plcGraft"; side: Side } // 膝の後外側支持組織の再建: 大腿骨 2・腓骨 1・脛骨 1 の骨孔と、スクリューで留めた 2 本の移植腱

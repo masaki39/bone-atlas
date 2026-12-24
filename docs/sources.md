@@ -842,6 +842,12 @@
 | 踵骨結節の裂離骨折の緊急性 | 皮膚の壊死を避けるため 6 時間以内の手術 | 一致 (全文) | [PMC11723731](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723731) |
 | 踵骨結節の裂離骨折の手術の成績 | 70 人 (手術 50)。合併症 30%、再手術はスクリューだけ 35%・補強あり 10% | 一致 (全文) | [PMC11233096](https://pmc.ncbi.nlm.nih.gov/articles/PMC11233096) |
 | 踵骨結節の裂離骨折の固定期間 | 術後は底屈位ギプスで 2–6 週免荷。保存は 6–8 週 | 一致 (全文) | [PMC11233096](https://pmc.ncbi.nlm.nih.gov/articles/PMC11233096) |
+| ショーファー骨折の名前と形 | 初期の車の手回しクランクの逆回転。茎状突起の斜めの関節内骨折 | 一致 (全文) | [PMC3345125](https://pmc.ncbi.nlm.nih.gov/articles/PMC3345125)・[PMC12169939](https://pmc.ncbi.nlm.nih.gov/articles/PMC12169939) |
+| 橈骨茎状突起骨折と舟状月状骨靱帯損傷 | 橈骨遠位端骨折の平均 40% に合併し、茎状突起骨折に多い。修復は 4–6 週以内 | 一致 (全文) | [PMC5644424](https://pmc.ncbi.nlm.nih.gov/articles/PMC5644424) |
+| 橈骨茎状突起の骨折の線 | 舟状骨窩と月状骨窩の境の稜の近くから斜めに走る | 一致 (全文) | [PMC8982567](https://pmc.ncbi.nlm.nih.gov/articles/PMC8982567) |
+| 橈骨茎状突起の骨片を引く腱 | 腕橈骨筋。近位・外側へ | 一致 (全文) | [PMC2925339](https://pmc.ncbi.nlm.nih.gov/articles/PMC2925339) |
+| 橈骨茎状突起骨折の手術の目安 | ずれ、または関節面の不適合 > 2 mm | 検索の要約で確認 (全文は読めていない) | [PMC7113003](https://pmc.ncbi.nlm.nih.gov/articles/PMC7113003) |
+| 橈骨茎状突起骨折の中空スクリュー | 鋼線で仮固定し、関節鏡と透視で確かめて中空スクリューに置き換える | 検索の要約で確認 (全文は読めていない) | [PMC2504683](https://pmc.ncbi.nlm.nih.gov/articles/PMC2504683) |
 
 ## 作者が確認した推定値
 
