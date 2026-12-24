@@ -1058,6 +1058,9 @@
 | 上腕骨小結節骨折の頻度 | 上腕骨近位部骨折の約 2%、年間 10 万人あたり 0.46 件 | 引用した報告の全文で確認 (原著は読めていない) | [PMC12420614](https://pmc.ncbi.nlm.nih.gov/articles/PMC12420614)・[PMC13790374](https://pmc.ncbi.nlm.nih.gov/articles/PMC13790374) |
 | 上腕骨小結節骨折の診断の遅れ | 最大 50% が 6 週を超える | 引用した報告の全文で確認 (原著は読めていない) | [PMC13790374](https://pmc.ncbi.nlm.nih.gov/articles/PMC13790374) |
 | 上腕骨小結節骨折の手術の目安 | ずれ 5 mm・傾き 45° を超えるもの | 引用した報告の全文で確認 (原著は読めていない) | [PMC3157099](https://pmc.ncbi.nlm.nih.gov/articles/PMC3157099) |
+| 橈骨遠位端骨折後の長母指伸筋腱断裂 | 419 件中 10 件 (2.4%)、すべて 3 か月以内 | 一致 (全文) | [PMC13769502](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769502) |
+| 示指伸筋腱と総指伸筋腱の位置 | 示指伸筋腱が尺側: 29 標本中 28 | 一致 (全文) | [PMC9685632](https://pmc.ncbi.nlm.nih.gov/articles/PMC9685632) |
+| 示指伸筋腱移行術の張り | 母指を伸ばし、手首は中間位で縫う | 一致 (全文) | [PMC12369508](https://pmc.ncbi.nlm.nih.gov/articles/PMC12369508)・[PMC12506223](https://pmc.ncbi.nlm.nih.gov/articles/PMC12506223) |
 
 ## 作者が確認した推定値
 

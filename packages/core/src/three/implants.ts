@@ -774,6 +774,7 @@ export class Implants {
       case "flexorDigitorum":
       case "palmarCord":
       case "peronealTendons":
+      case "thumbExtensor":
       case "firstCompartment":
       case "plantarFascia":
       case "plantarPlate":
@@ -1653,6 +1654,8 @@ export class Implants {
         return this.addPlantarPlate(ctx, spec.side, !!spec.torn);
       case "plantarFascia":
         return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
+      case "thumbExtensor":
+        return this.addThumbExtensor(ctx, spec.side, spec.moved ? "moved" : spec.torn ? "torn" : "whole");
       case "firstCompartment":
         return this.addFirstCompartment(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "peronealTendons":
@@ -4523,6 +4526,44 @@ export class Implants {
       flap(0.72, 1, (t) => 4 * (1 - t) ** 2);
     } else flap(0, 1, () => 0);
     this.attach(ctx, `radius_${side}`, ctx.local(`first_compartment3_3_${side}`), g);
+  }
+
+  /** 長母指伸筋腱 (EPL) と示指伸筋腱 (EIP。青)。末節骨に付く側は、骨に付いて動く。切れた端の位置・編み込みの幅は推定 */
+  private addThumbExtensor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "moved"): void {
+    const paths = ([["epl", 15], ["eip", 9], ["eip_moved", 8]] as const).map(([k, n]) => this.bellyPath(ctx, k, n, side));
+    if (paths.some((q) => !q.length)) return;
+    const at = paths[0][3].p.toArray();
+    const base = ctx.segmentFor(`radius_${side}`, at);
+    base.updateWorldMatrix(true, false);
+    const [epl, eip, moved] = paths;
+    epl.forEach((x, i) => {
+      const bone = ctx.atlas.landmark(`epl${i + 1}_${side}`).bone;
+      const seg = ctx.segmentFor(bone, x.p.toArray());
+      seg.updateWorldMatrix(true, false);
+      x.p = base.worldToLocal(seg.localToWorld(x.p.clone()));
+    });
+    const g = new THREE.Group();
+    g.name = `thumb-extensor-${side}`;
+    const across = new THREE.Vector3(side === "L" ? 1 : -1, 0, 0);
+    const tube = (q: BellyPoint[], material: THREE.Material) => g.add(new THREE.Mesh(bellyTube(q, across, [1, 1]), material));
+    // 切れた端は細くほつれる
+    const frayed = (q: BellyPoint[], end: "first" | "last") => q.map((x, i) => (i === (end === "first" ? 0 : q.length - 1) ? { ...x, w: x.w * 0.55, h: x.h * 0.6 } : x));
+    if (state === "whole") tube(epl, this.materials.tendon);
+    else {
+      tube(frayed(epl.slice(0, 3), "last"), this.materials.tendon);
+      tube(frayed(epl.slice(state === "moved" ? 8 : 6), "first"), this.materials.tendon);
+    }
+    if (state !== "moved") tube(eip, this.materials.meniscus);
+    else {
+      // 示指伸筋腱を、長母指伸筋腱の遠位の端へ編み込む (Pulvertaft 法。表と裏を交互に通す)
+      const back = new THREE.Vector3(side === "L" ? 0.45 : -0.45, 0.35, -0.82).normalize();
+      const line = new THREE.CatmullRomCurve3(epl.slice(8, 12).map((x) => x.p), false, "centripetal");
+      const { w, h } = moved[0];
+      const weave = [0.3, 0.48, 0.66, 0.84].map((t, i): BellyPoint => ({ p: line.getPointAt(t).addScaledVector(back, i % 2 ? -1.1 : 1.5), w, h }));
+      tube([...moved, ...weave], this.materials.meniscus);
+      tube(frayed(eip.slice(7), "first"), this.materials.meniscus);
+    }
+    this.attach(ctx, `radius_${side}`, at, g);
   }
 
   /** 上腓骨筋支帯の 3 本の線 (前の縁から踵骨へ) */
