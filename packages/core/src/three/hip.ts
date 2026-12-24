@@ -48,7 +48,7 @@ class HipJoint {
     this.deep = basis(v3(cupOpening(side)).negate(), new THREE.Vector3(0, -1, 0));
     this.load = new THREE.Vector3(HIP_MIGRATION[0] * s, HIP_MIGRATION[1], HIP_MIGRATION[2]).normalize();
     this.head = basis(v3(ctx.atlas.landmark(`femoral_head_apex_${side}`).position).sub(this.center), this.load);
-    const mesh = (name: string, rows: number, cols: number, material: THREE.Material) => {
+    const mesh = (name: string, rows: number, cols: number, material: THREE.Material, /** 骨棘の輪は並ぶ向きが逆なので、面を返す */ reverse = false) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(rows * cols * 3), 3));
       const idx: number[] = [];
@@ -58,7 +58,7 @@ class HipJoint {
           idx.push(a, b, a + cols, b, b + cols, a + cols);
         }
       }
-      g.setIndex(idx);
+      g.setIndex(reverse ? idx.reverse() : idx);
       const m = new THREE.Mesh(g, material);
       m.name = `${name}-${side}`;
       m.matrixAutoUpdate = false;
@@ -67,8 +67,8 @@ class HipJoint {
     };
     // 軟骨は「外の面 → 縁 → 内の面」を 1 周する帯を、馬蹄形に沿って並べる
     this.cartilage = mesh("hip-cartilage", COLS + 1, 2 * (ROWS + 1), materials.cartilage);
-    this.femurSpurs = mesh("hip-femur-spurs", RING + 1, RADIAL, materials.bone);
-    this.rimSpurs = mesh("hip-rim-spurs", RING + 1, RADIAL, materials.bone);
+    this.femurSpurs = mesh("hip-femur-spurs", RING + 1, RADIAL, materials.bone, true);
+    this.rimSpurs = mesh("hip-rim-spurs", RING + 1, RADIAL, materials.bone, true);
     // 断面では骨と同じ色にする
     this.femurSpurs.userData.bony = this.rimSpurs.userData.bony = true;
   }

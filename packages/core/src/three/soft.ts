@@ -736,11 +736,14 @@ export class SoftTissue {
       for (let i = 0; i < R - 1; i++) {
         for (let j = 0; j < C - 1; j++) {
           const k = i * C + j;
-          quad(k, k + 1, k + C, k + C + 1); // 後面
+          quad(k, k + C, k + 1, k + C + 1); // 後面
           const m = R * C + k;
-          quad(m, m + C, m + 1, m + C + 1); // 椎体側の面
+          quad(m, m + 1, m + C, m + C + 1); // 椎体側の面
         }
       }
+      // 2 つの面の縁をふさいで閉じた形にする (開いていると、断面の切り口が 2 枚に分かれて間に線が出る)
+      const rim = [...Array.from({ length: C - 1 }, (_, j) => j), ...Array.from({ length: R - 1 }, (_, i) => i * C + C - 1), ...Array.from({ length: C - 1 }, (_, j) => R * C - 1 - j), ...Array.from({ length: R - 1 }, (_, i) => (R - 1 - i) * C)];
+      rim.forEach((p, i) => quad(p, rim[(i + 1) % rim.length], R * C + p, R * C + rim[(i + 1) % rim.length]));
       geom.setIndex(idx);
       const mesh = new THREE.Mesh(geom, mat);
       mesh.name = name;
