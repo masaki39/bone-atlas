@@ -1155,6 +1155,9 @@
 | 同 1 年以内の手術部位の感染 | 5.1・9.7・13.8・28.9・26.2% (6,042 件) | 一致 (全文) | [PMC12614385](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614385) |
 | 同 見る人による違い | 245 人で一致は 60% | 検索の抜粋 (60% は PMC10573661 の全文でも一致) | [PMC3462875](https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875)、[PMC10573661](https://pmc.ncbi.nlm.nih.gov/articles/PMC10573661) |
 | 同 デブリドマンのあとに決める | 洗浄と切除のあとの分類を使う | 一致 (全文。小児の総説) | [PMC10573661](https://pmc.ncbi.nlm.nih.gov/articles/PMC10573661) |
+| 大腿骨遠位部骨折の AO/OTA 分類 (33、2018 年版) の B と C | B1 外側顆、B2 内側顆、B3 冠状面 (Hoffa)。C1 どちらも単純、C2 骨幹端の粉砕、C3 関節面の粉砕 | 一致 (全文)。AO/OTA の本文 (2018) は読めておらず未照合 | [PMC9748934](https://pmc.ncbi.nlm.nih.gov/articles/PMC9748934) |
+| 同 A の内訳 | A1 裂離、A2 単純、A3 くさび形か粉砕 | A1 は一致 (全文)、A2・A3 は検索の抜粋 | [PMC10929273](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929273)、[PMC12367591](https://pmc.ncbi.nlm.nih.gov/articles/PMC12367591) |
+| 同 見る人による違い | 型で κ 0.76〜0.85、群で 0.64〜0.76 (評価者間)。骨幹部 (32) との区別で迷う | 一致 (全文) | [PMC6506935](https://pmc.ncbi.nlm.nih.gov/articles/PMC6506935) |
 
 ## 作者が確認した推定値
 

@@ -28,7 +28,7 @@
 | `deform.ts` | 変形と切除の純関数 (頂点とランドマークに同じ関数を当てる) |
 | `fracture.ts` | 椎骨以外の骨の骨折の純関数。骨の局所座標 (`limbAxes`。l: 外側, u: 近位, a: 前。左右同じ数で書ける)、骨片の分け方と動き (`SceneSpec.fractures`)、TAD。指骨のように離れた骨が 1 つのモデルに入っているときは、骨片に `whole` を付けると関節で丸ごと分かれる。椎骨の角の骨片 (涙滴骨折) も、椎体の中心を原点とする座標で書ける。ほかの骨に広げるときは `limbAxes` にその骨の座標系を足す |
 | `hip.ts` / `three/hip.ts` | 股関節のカップの向きと、軟骨・骨棘の状態 (`soft.hips`) の補間 / その描画 |
-| `compartments.ts` | 下腿の 4 つの筋区画・筋膜・皮膚・神経・血管の断面を作る純関数 |
+| `compartments.ts` | 下腿の 4 つの筋区画・筋膜・皮膚・神経・血管の断面と、開放骨折の傷の開いた皮膚 (`openWoundSurfaces`) を作る純関数 |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `flexors.ts` | 内側上顆から起こる円回内筋と橈側手根屈筋の通り道 (肘の座標系の点。`elbowFlexors`) と、肘の正中神経・前骨間神経・まわりの帯 (`medianForearm`)、橈骨神経の枝と回外筋 (`radialForearm`)、膝の座標系の腸脛靱帯 (`iliotibialBand`。膝を曲げるのは `fracture.ts` の `kneeFlexion`)、大転子の上の腸脛靱帯 (`snappingBand`)、鵞足 (`pesAnserinus`)、上腕三頭筋の腱 (`TRICEPS`) |
 | `amputation.ts` | 下腿切断と大腿切断の切る高さ、後方の筋の皮弁と大内転筋の通り道 |
