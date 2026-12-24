@@ -131,6 +131,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "atlantoaxial-traction-reduction": ["atlantoaxial-rotatory-fixation"],
   "c1-c2-fusion": ["atlantoaxial-subluxation"],
   "femoral-neck-screws": ["femoral-neck-fracture", "garden-classification", "pauwels-classification"],
+  "intertrochanteric-nailing": ["trochanteric-ao-classification"],
   "hip-hemiarthroplasty": ["garden-classification"],
   "femoral-neck-stress-fixation": ["femoral-neck-stress-tension", "femoral-neck-stress-compression"],
   "subtrochanteric-nailing": ["subtrochanteric-fracture"],

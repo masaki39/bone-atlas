@@ -454,6 +454,60 @@ export function pauwelsFracture(side: Side, type: PauwelsType): FractureSpec {
   };
 }
 
+export type Ao31AType = "A1" | "A2" | "A3.1" | "A3.2" | "A3.3";
+/** 転子部骨折の AO 分類の図の色: 骨頭の側・大転子の骨片・小転子の骨片 */
+export const AO_31A_TINTS = ["#e9b949", "#5b9bd5", "#d9534f"] as const;
+/**
+ * 外側壁の厚さを測り始める点 (大腿骨の座標)。大転子の外側の隆起 (innominate tubercle) の 3 cm 下の外側の皮質。
+ * 隆起の位置は、外側の皮質がいちばん張り出す高さとした (推定)。ここから骨幹に対して 135°、内側の上へ骨折線まで測る
+ */
+export const LATERAL_WALL: Local = [20, -22, 0];
+const WALL_RISE: Local = [-Math.SQRT1_2, Math.SQRT1_2, 0];
+/** 骨頭の側の主な骨折線。A2 は外側の皮質の低い所へ抜けるので、外側壁が薄くなる */
+const PERTROCHANTERIC: CutPlane = { n: [-0.82, 0.5724, 0], k: 4 };
+const THIN_WALL: CutPlane = { n: [-0.567, 0.8237, 0], k: -15.6 };
+/** 逆斜: 小転子の上から、外側の下へ。横: 小転子の上を水平に */
+const REVERSE_OBLIQUE: CutPlane = { n: [0.5547, 0.832, 0], k: -21.6 };
+const TRANSVERSE: CutPlane = { n: [0, 1, 0], k: -20 };
+/** 外側壁の厚さ (mm)。A3 は外側壁そのものが折れているので測らない */
+export function lateralWallThickness(type: "A1" | "A2"): number {
+  const { n, k } = type === "A1" ? PERTROCHANTERIC : THIN_WALL;
+  const dot = (p: Local) => n[0] * p[0] + n[1] * p[1] + n[2] * p[2];
+  return (k - dot(LATERAL_WALL)) / dot(WALL_RISE);
+}
+/** 骨折線まで測った線の端 (大腿骨の座標) */
+export const lateralWallEnd = (type: "A1" | "A2"): Local => {
+  const t = lateralWallThickness(type);
+  return [LATERAL_WALL[0] + WALL_RISE[0] * t, LATERAL_WALL[1] + WALL_RISE[1] * t, 0];
+};
+
+/**
+ * 大腿骨転子部骨折の AO/OTA 分類 (31A、2018 年版)。
+ * A1: 2 つに割れ、外側壁が厚い。A2: 骨片が増え、外側壁が薄い。A3: 骨折線が外側壁を横切る (A3.1 逆斜、A3.2 横、A3.3 小転子の骨片もある)。
+ * 骨片のずれは推定
+ */
+export function ao31AFracture(side: Side, type: Ao31AType): FractureSpec {
+  const [HEAD, GREATER, LESSER] = AO_31A_TINTS;
+  const pivot: Local = [-37, 32, 0];
+  const lesser = (above: CutPlane): FragmentSpec => ({ planes: [{ n: [-0.6, 0, -0.8], k: 25 }, { n: [0, 1, 0], k: -52 }, flip(above)], shift: [-6, 6, -4], tint: LESSER });
+  const fragments: FragmentSpec[] =
+    type === "A1"
+      ? [{ planes: [PERTROCHANTERIC], pivot, rotate: [0, 0, 5], shift: [-1, 1, 0], tint: HEAD }, { planes: [] }]
+      : type === "A2"
+        ? [
+            { planes: [THIN_WALL, flip(PERTROCHANTERIC), { n: [1, 0, 0], k: -4 }], pivot: [12, 15, 0], rotate: [0, 0, -8], shift: [5, 5, -3], tint: GREATER },
+            lesser(PERTROCHANTERIC),
+            { planes: [THIN_WALL], pivot, rotate: [0, 0, 14], shift: [-1, 1, 0], tint: HEAD },
+            { planes: [], shift: [0, 5, 0] },
+          ]
+        : [
+            { planes: [type === "A3.2" ? TRANSVERSE : REVERSE_OBLIQUE], pivot, rotate: [0, 0, type === "A3.2" ? 0 : -4], shift: [2, 1, 0], tint: HEAD },
+            ...(type === "A3.3" ? [{ ...lesser(REVERSE_OBLIQUE), shift: [-24, 14, -6] as Local }] : []),
+            { planes: [], shift: type === "A3.2" ? [-8, -2, 0] : type === "A3.1" ? [-10, 3, 0] : [-14, 7, 0] },
+          ];
+  return { bone: `femur_${side}`, fragments };
+}
+
 /** 主圧縮骨梁の向きを示す 3 本の線 (大腿骨の座標系。正面で骨幹の軸と 160° をなす)。u は骨盤・骨頭・頸部それぞれの下端と上端。本数と位置は模式 */
 export const TRABECULAE = {
   depth: -9,

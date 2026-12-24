@@ -1134,6 +1134,9 @@
 | 同 神経の損傷 | I 6%、II 28%、III 56% | 一致 (全文)。CT を使った後の研究はもっと低い (`sacral-fracture` に記載) | [PMC7265089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089)、[PMC10333055](https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055) |
 | Pauwels 分類 | I 型は 30° まで、II 型は 30〜50°、III 型は 50° 以上。30° と 70° は 1935 年の独語の原著の読み違い | 一致 (全文)。原著は読めておらず未照合 | [PMC5154085](https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085)、[PMC8613682](https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682) |
 | 同 見る人による違い | 100 例を 10 人で分けて κ 0.31。測り方がそろっていない | 一致 (全文) | [PMC5154085](https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085) |
+| 転子部骨折の AO/OTA 分類 (31A、2018 年版) | 外側壁の厚さが 20.5 mm を超えれば A1、以下なら A2。測り方は隆起の 3 cm 下から 135°。A3.1 は逆斜、A3.2 は横、A3.3 は粉砕。2018 年版では小転子の骨片を分け方に使わない | 一致 (全文)。AO/OTA の本文 (2018) は読めておらず未照合 | [PMC9471135](https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135)、[PMC10954081](https://pmc.ncbi.nlm.nih.gov/articles/PMC10954081)、[PMC10014568](https://pmc.ncbi.nlm.nih.gov/articles/PMC10014568) |
+| 同 安定性 | A1 は整復後に安定、A3 は不安定 | 一致 (全文) | [PMC7407850](https://pmc.ncbi.nlm.nih.gov/articles/PMC7407850) |
+| 同 CT による型の変更 | 単純 X 線で A1 とした骨折の 22% が、CT で A2 になった | 検索の抜粋 | [PMC8568429](https://pmc.ncbi.nlm.nih.gov/articles/PMC8568429) |
 
 ## 作者が確認した推定値
 

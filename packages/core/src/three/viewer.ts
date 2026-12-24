@@ -24,6 +24,7 @@ import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
   addNeckShaftOverlays,
   addPauwelsOverlays,
+  addLateralWallOverlays,
   addTipApexOverlays,
   addCenterEdgeOverlays, addAlphaOverlay, addIlioischialOverlay, addKleinOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
   addBoehlerOverlays,
@@ -967,6 +968,10 @@ export class AtlasViewer {
         return addAtlantoaxialOverlays(this);
       case "mcrae":
         return addMcRaeOverlays(this);
+      case "lateralWallA1L":
+        return addLateralWallOverlays(this, "L", "A1");
+      case "lateralWallA2L":
+        return addLateralWallOverlays(this, "L", "A2");
       case "pauwels1L":
       case "pauwels2L":
       case "pauwels3L":
