@@ -23,7 +23,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -1387,6 +1387,8 @@ export class Implants {
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
       case "tibialPhysisPin":
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
+      case "epiphysiodesisScrews":
+        return this.addEpiphysiodesisScrews(ctx, spec.side);
       case "guidedGrowthPlate":
         return this.addGuidedGrowthPlate(ctx, spec.side, spec.bone);
       case "ringFdpAnchor":
@@ -4230,6 +4232,25 @@ export class Implants {
   }
 
   /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */
+  /** 成長を止めるスクリュー: 頭は骨幹端の皮質に、ねじ山は成長軟骨の両側に効かせる (太さ 7.3 mm、先の 32 mm にねじ山) */
+  private addEpiphysiodesisScrews(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    for (const [i, { bone, head, tip }] of EPIPHYSIODESIS_SCREWS.entries()) {
+      const [a, b] = [head, tip].map((q) => v3(fromLocal(f, q)));
+      const dir = b.clone().sub(a).normalize();
+      const g = new THREE.Group();
+      g.name = `epiphysiodesis-screw${i + 1}-${side}`;
+      g.add(cylinderBetween(a, b, 2.6, this.materials.ti), cylinderBetween(a.clone().addScaledVector(dir, -2.5), a.clone().addScaledVector(dir, 1.5), 4.6, this.materials.ti));
+      for (let d = 1; d < 32; d += 2.2) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.55, 6, 20), this.materials.ti);
+        ring.position.copy(b.clone().addScaledVector(dir, -d));
+        ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+        g.add(ring);
+      }
+      this.attach(ctx, `${bone}_${side}`, b.toArray(), g);
+    }
+  }
   private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES, crushed = false): void {
     const { bone: name, frame, level, cells, center } = GROWTH_PLATES[at];
     const thickness = GROWTH_PLATES[at].thickness * (crushed ? 0.45 : 1);

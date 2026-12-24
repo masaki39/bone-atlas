@@ -142,7 +142,12 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
 
 /** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`、`protrude`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist, waist, neck, protrude } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, stretch, waist, neck, protrude } = spec;
+  if (stretch?.amount) {
+    const [l, u, a] = toLocal(f, p);
+    const longer = stretch.zones.reduce((sum, [from, to, mm]) => sum + mm * Math.max(0, Math.min(1, (from - u) / (from - to))), 0);
+    if (longer) p = fromLocal(f, [l, u - longer * stretch.amount, a]);
+  }
   if (waist?.amount) {
     const [l, u, a] = toLocal(f, p);
     const w = 1 - waist.amount * Math.max(0, 1 - ((u - waist.at[1]) / waist.half) ** 2) ** 2;
@@ -325,6 +330,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
     const tether = b?.tether ?? a?.tether;
     const twist = b?.twist ?? a?.twist;
+    const stretch = b?.stretch ?? a?.stretch;
     const waist = b?.waist ?? a?.waist;
     const neck = b?.neck ?? a?.neck;
     const protrude = b?.protrude ?? a?.protrude;
@@ -342,6 +348,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bend && { bend: { ...bend, angle } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
+      ...(stretch && { stretch: { ...stretch, amount: (a?.stretch?.amount ?? 0) + ((b?.stretch?.amount ?? 0) - (a?.stretch?.amount ?? 0)) * t } }),
       ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
       ...(neck && { neck: { ...neck, angle: (a?.neck?.angle ?? 0) + ((b?.neck?.angle ?? 0) - (a?.neck?.angle ?? 0)) * t } }),
       ...(protrude && { protrude: { ...protrude, amount: (a?.protrude?.amount ?? 0) + ((b?.protrude?.amount ?? 0) - (a?.protrude?.amount ?? 0)) * t } }),
@@ -1177,6 +1184,23 @@ export function periprostheticHipFracture(side: Side, m: { open?: number; distal
 export function femoralNonunion(side: Side, gap = 3): FractureSpec {
   return { bone: `femur_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: SHAFT_LEVEL }] }, { planes: [], shift: [0, -gap, 0] }] };
 }
+
+/** 脚長差で長さを変える範囲 (大腿骨の u 座標。成長軟骨にかからない骨幹。推定) と、大腿骨・脛骨に分ける割合 (1 年に伸びる 9 mm と 6 mm の比) */
+const LEG_ZONES = { femur: [-120, -300], tibia: [-480, -700] } as const;
+export const KNEE_GROWTH = { femur: 9, tibia: 6 } as const;
+/** 片脚が mm だけ短い状態。膝から下も、もとの骨盤の高さから一緒に上がる */
+export function shortLeg(side: Side, mm: number): FractureSpec[] {
+  const total = KNEE_GROWTH.femur + KNEE_GROWTH.tibia;
+  const stretch: FractureSpec["stretch"] = { zones: (["femur", "tibia"] as const).map((b) => [...LEG_ZONES[b], (-10 * KNEE_GROWTH[b]) / total] as [number, number, number]), amount: mm / 10 };
+  return ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `femur_${side}`, stretch, osteotomy: true, fragments: [{ planes: [] }] }));
+}
+/** 成長を止めるスクリュー (下腿の座標系): 骨幹端の皮質から、成長軟骨を縦に貫いて骨端の中まで。大腿骨の内側・外側、脛骨の内側・外側 (位置は推定) */
+export const EPIPHYSIODESIS_SCREWS: { bone: "femur" | "tibia"; head: Local; tip: Local }[] = [
+  { bone: "femur", head: [-13, 90, 14], tip: [-20, 30, 2] },
+  { bone: "femur", head: [29, 90, 14], tip: [18, 30, 2] },
+  { bone: "tibia", head: [-13, -50, 18], tip: [-18, -5, 8] },
+  { bone: "tibia", head: [22, -50, 16], tip: [17, -5, 8] },
+];
 
 /** 骨幹でねじれが起こる範囲 (大腿骨の u 座標。推定) */
 const TORSION = { from: -70, to: -290 };

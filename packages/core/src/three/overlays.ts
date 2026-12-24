@@ -236,6 +236,24 @@ export function addLegAxisOverlays(viewer: AtlasViewer, side: Side): () => void 
   };
 }
 
+/** 左右の脚の長さ (骨頭の中心から足関節の中心) と、その差 */
+export function addLegLengthOverlays(viewer: AtlasViewer): () => void {
+  const line = (g: PointLookup, s: Side) => [g(`femoral_head_center_${s}`), g(`ankle_center_${s}`)] as const;
+  for (const s of ["L", "R"] as const) viewer.addOverlay(`leg-length-${s}`, (g) => [...line(g, s)], { color: 0xffa940 });
+  viewer.addLabel(
+    "leg-length",
+    (g) => [0, (g("knee_center_L")[1] + g("knee_center_R")[1]) / 2 - 60, 60],
+    (g) => {
+      const [l, r] = (["L", "R"] as const).map((s) => distance(...line(g, s)));
+      return `${viewer.locale === "ja" ? "脚の長さの差" : "Length difference"} ${Math.abs(l - r).toFixed(0)} mm`;
+    },
+  );
+  return () => {
+    for (const s of ["L", "R"]) viewer.removeOverlay(`leg-length-${s}`);
+    viewer.removeLabel("leg-length");
+  };
+}
+
 /** 肘の外反角: 上腕の軸を肘の先まで延ばした線と、前腕の軸。 */
 export function addCarryingOverlays(viewer: AtlasViewer, side: Side): () => void {
   const p = (g: PointLookup, x: string) => g(`${x}_${side}`);
