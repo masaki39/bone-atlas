@@ -12,7 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
-import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
+import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -743,6 +743,7 @@ export class Implants {
       case "wristExtensors":
       case "elbowFlexors":
       case "medianForearm":
+      case "pesAnserinus":
       case "snappingBand":
       case "iliotibialBand":
       case "radialForearm":
@@ -1524,6 +1525,8 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
+      case "pesAnserinus":
+        return this.addPesAnserinus(ctx, spec.side, !!spec.swollen);
       case "snappingBand":
         return this.addSnappingBand(ctx, spec.side, !!spec.moved, !!spec.swollen, !!spec.released);
       case "iliotibialBand":
@@ -6065,6 +6068,38 @@ export class Implants {
     muscle("ecrb", 40, false);
     muscle("ecrl", 14, true);
     this.attach(ctx, `radius_${side}`, ctx.local(`ecrb5_${side}`), g);
+  }
+
+  /** 鵞足: 膝の内側のうしろから前へ回り込む 3 本と、その下の滑液包 (形と量は推定) */
+  private addPesAnserinus(ctx: SceneContext, side: Side, swollen: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const dir = (p: Local) => at(p).sub(at([0, 0, 0])).normalize();
+    const g = new THREE.Group();
+    g.name = `pes-anserinus-${side}`;
+    for (const [key, { points, belly }] of Object.entries(PES_ANSERINUS)) {
+      const line = points.map((x): BellyPoint => ({ p: at(x.at), w: x.w, h: x.h }));
+      const sheet = line.map((x, i): SheetPoint => ({ ...x, across: dir([1, 0, 0]).cross(line[Math.min(i + 1, line.length - 1)].p.clone().sub(line[Math.max(i - 1, 0)].p)).normalize() }));
+      const add = (q: SheetPoint[], material: THREE.Material, grow: number) => {
+        const mesh = new THREE.Mesh(sheetTube(q, grow), material);
+        mesh.name = `${key}-${side}`;
+        g.add(mesh);
+      };
+      if (belly) add(sheet.slice(0, belly + 1), this.materials.muscle, 1);
+      add(sheet.slice(belly), this.materials.paleTendon, belly ? 1.01 : 1);
+    }
+    if (swollen) {
+      const bursa = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), this.materials.inflamed);
+      bursa.name = `anserine-bursa-${side}`;
+      const n = dir([-0.93, -0.33, 0.16]);
+      const up = dir([0, 1, 0]).addScaledVector(n, -dir([0, 1, 0]).dot(n)).normalize();
+      bursa.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(n, up, n.clone().cross(up)));
+      bursa.scale.set(4.5, 17, 14);
+      bursa.position.copy(at([-18, -44, 3]));
+      g.add(bursa);
+    }
+    this.attach(ctx, `tibia_${side}`, at([0, 0, 0]).toArray(), g);
   }
 
   /** 大転子の上を通る腸脛靱帯の厚い部分 (弾発股)。形と量は推定 */
