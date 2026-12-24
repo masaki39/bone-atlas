@@ -1154,6 +1154,21 @@ export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
   return { bone: `hip_${side}`, fragments: [{ planes: ISCHIAL_APOPHYSIS, pivot: [-32, -48, -42], rotate: [14 * t, 0, 0], shift: [3 * t, -22 * t, 0] }, { planes: [] }] };
 }
 
+/** 上前腸骨棘の骨端の範囲 (寛骨の局所座標): 腸骨稜の前の端の殻。厚さは最大 13 mm ほど (推定) */
+const ASIS_APOPHYSIS: CutPlane[] = [{ n: [0, -0.15, 0.989], k: 34 }, { n: [0, 1, 0], k: 67 }];
+/** 上前腸骨棘の骨片を留めるスクリュー 2 本の入口と先 (寛骨の局所座標。骨の中に収まることをメッシュで確かめた推定) */
+export const ASIS_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[41.5, 86, 57.5], [33.5, 86, 20]], 2: [[40.5, 76, 56], [28.5, 76, 22]] };
+/** 上前腸骨棘に付く 2 つの筋の通り道 (寛骨の局所座標と、左右・前後の半径。推定) */
+export const ASIS_MUSCLES: { name: string; path: [number, number, number, number, number][] }[] = [
+  { name: "sartorius", path: [[41, 78, 57, 5, 4], [39, 62, 62, 7, 4], [26, 15, 63, 10, 5], [2, -60, 58, 12, 6], [-28, -170, 46, 13, 7], [-52, -290, 20, 12, 7], [-62, -390, -6, 9, 6], [-56, -455, -4, 5, 3], [-34, -492, 18, 4, 2]] },
+  { name: "tensor-fasciae-latae", path: [[44, 92, 54, 5, 5], [51, 68, 54, 7, 8], [62, 10, 44, 8, 12], [69, -60, 30, 8, 13], [70, -120, 18, 5, 11], [68, -175, 8, 2, 9]] },
+];
+/** 上前腸骨棘の裂離。縫工筋と大腿筋膜張筋に引かれてずれる。amount: 1 で下へ 20 mm・前へ 8 mm。0 で整復位 */
+export function asisAvulsion(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `hip_${side}`, fragments: [{ planes: ASIS_APOPHYSIS, pivot: [40, 80, 52], rotate: [12 * t, 0, 0], shift: [0, -20 * t, 8 * t] }, { planes: [] }] };
+}
+
 /** 下前腸骨棘の骨端の範囲 (寛骨の局所座標): 寛骨臼の上の縁のすぐ上の、前の殻。厚さは最大 8 mm ほど (推定) */
 const AIIS_APOPHYSIS: CutPlane[] = [{ n: [0, -0.51, 0.86], k: 2.5 }, { n: [0, 1, 0], k: 27 }, { n: [0, -1, 0], k: -52 }, { n: [1, 0, 0], k: 8 }];
 /** 下前腸骨棘の骨片を留めるスクリュー 2 本の入口と先 (寛骨の局所座標。骨の中に収まることをメッシュで確かめた推定) */
