@@ -1128,6 +1128,8 @@
 | Rockwood 分類 | I 型は肩鎖靱帯の部分損傷、II 型は断裂と烏口鎖骨靱帯の部分損傷、III 型は両方の断裂、IV 型は後方 (僧帽筋へ)、V 型は 100〜300%、VI 型は肩峰か烏口突起の下 | 一致 (全文)。原著 (Rockwood 1984) は読めておらず未照合 | [PMC7062404](https://pmc.ncbi.nlm.nih.gov/articles/PMC7062404) |
 | 同 II 型と III 型の境 | 烏口鎖骨間の広がりが 25% 未満は II 型、25〜100% は III 型 | 一致 (全文) | [PMC13756458](https://pmc.ncbi.nlm.nih.gov/articles/PMC13756458) |
 | 同 治療 | I・II 型は手術なし、III 型は議論があるがまず手術なし、IV〜VI 型は手術が一般的。V 型でも手術なしの試みがある | 一致 (全文) | [PMC7062404](https://pmc.ncbi.nlm.nih.gov/articles/PMC7062404)、[PMC13756458](https://pmc.ncbi.nlm.nih.gov/articles/PMC13756458) |
+| Salter-Harris 分類 | I 型は成長軟骨だけ、II 型は骨幹端の骨片 (Thurston-Holland)、III 型は骨端から関節面、IV 型は 3 つすべて、V 型は圧挫。数字が大きいほど重い | 一致 (全文)。原著 (Salter と Harris 1963) は読めておらず未照合 | [PMC13436197](https://pmc.ncbi.nlm.nih.gov/articles/PMC13436197) |
+| 同 割合 | I 型 約 5%、II 型 75%、III・IV 型 それぞれ約 10%、V 型が最もまれ | 一致 (全文)。部位で違う | [PMC13436197](https://pmc.ncbi.nlm.nih.gov/articles/PMC13436197) |
 
 ## 作者が確認した推定値
 

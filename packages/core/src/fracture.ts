@@ -627,6 +627,31 @@ export function distalFemoralPhysealFracture(side: Side, m: { valgus?: number; l
   ];
 }
 
+/** 骨端の外側だけを縦に分ける面 (III 型) と、関節面から骨幹端へ斜めに抜ける面 (IV 型)。位置と向きは推定 */
+const EPIPHYSEAL_SPLIT: CutPlane = { n: [1, 0, 0], k: 3 };
+const THROUGH_SPLIT: CutPlane = { n: [0.929, -0.369, 0], k: -6.4 };
+/** Salter-Harris 分類の図で、離れた骨片に付ける色 */
+export const SALTER_TINT = "#e9b949";
+
+/**
+ * 骨端線損傷の Salter-Harris 分類を、大腿骨の遠位で示す。
+ * 1: 成長軟骨だけで離れる、2: 骨幹端の三角の骨片が付く、3: 骨端が割れて関節面へ抜ける、4: 骨幹端から関節面まで縦に割れる、5: 成長軟骨がつぶれる (骨はずれない)。動きの量は推定。
+ */
+export function salterHarrisFracture(side: Side, type: 1 | 2 | 3 | 4 | 5): FractureSpec[] {
+  if (type === 5) return [];
+  const frame = `tibia_${side}`;
+  const { level } = DISTAL_FEMORAL_PHYSIS;
+  if (type > 2) {
+    const piece: FragmentSpec = type === 3 ? { planes: [{ n: [0, -1, 0], k: -level }, EPIPHYSEAL_SPLIT], pivot: [22, level, 0], rotate: [0, 0, 3], shift: [6, -1, 0] } : { planes: [THROUGH_SPLIT], pivot: [22, level, 0], rotate: [0, 0, -3], shift: [4, 6, 0] };
+    return [{ bone: `femur_${side}`, frame, fragments: [{ ...piece, tint: SALTER_TINT }, { planes: [] }] }];
+  }
+  return distalFemoralPhysealFracture(side, { valgus: type === 1 ? 0 : 7, lateral: 7 }).map((x) => {
+    if (x.bone !== `femur_${side}`) return x;
+    const [shaft, distal] = x.fragments;
+    return { ...x, fragments: [type === 1 ? { ...shaft, planes: shaft.planes.slice(0, 1) } : shaft, { ...distal, tint: SALTER_TINT }] };
+  });
+}
+
 /** 成長が曲がりに変わる範囲と、骨の橋の内側の縁、橋を削る深さの範囲 (膝の座標系。mm。推定) */
 const BAR = { from: 72, to: 56, edge: 16, top: 56, bottom: 47 };
 
@@ -1238,6 +1263,8 @@ export function proximalHumeralPhysealFracture(side: Side, m: { front?: number; 
 export const GROWTH_PLATES = {
   humerus: { bone: "humerus", frame: "humerus", ...PROXIMAL_HUMERAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   femur: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
+  femurSplit: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[EPIPHYSEAL_SPLIT], [flip(EPIPHYSEAL_SPLIT)]] as CutPlane[][], center: [0, -6] as [number, number] | null },
+  femurThrough: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[THROUGH_SPLIT], [flip(THROUGH_SPLIT)]] as CutPlane[][], center: [0, -6] as [number, number] | null },
   femurBar: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[{ n: [-1, 0, 0], k: -BAR.edge }]] as CutPlane[][], center: [0, -6] as [number, number] | null },
   radius: { bone: "radius", frame: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   tubercle: { bone: "tibia", frame: "tibia", ...PROXIMAL_TIBIAL_PHYSIS, cells: [[flip(TUBERCLE[0])]] as CutPlane[][], center: null as [number, number] | null },

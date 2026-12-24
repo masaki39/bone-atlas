@@ -1,5 +1,5 @@
 import { transtibialAmputation } from "../amputation";
-import { schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -59,6 +59,13 @@ const patellaBroken: SceneSpec = { fractures: [patellaFracture("L", { gap: 12, f
 /** 小児の大腿骨遠位の骨端線損傷 (左) */
 const PHYSIS_FOCUS = ["femoral_metaphyseal_screw2_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const RIGHT_KNEE = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
+/** Salter-Harris 分類 (左の大腿骨遠位)。0 は骨折の前 */
+const salterHarris = (type: 0 | 1 | 2 | 3 | 4 | 5): SceneSpec => ({
+  soft: none,
+  ghost: ["patella_L"],
+  ...(type && { fractures: salterHarrisFracture("L", type) }),
+  implants: [{ kind: "growthPlate", side: "L", at: type === 3 ? "femurSplit" : type === 4 ? "femurThrough" : "femur", ...(type === 5 && { crushed: true }) }],
+});
 const PHYSIS: SceneSpec = { soft: none, ghost: ["patella_L"], implants: [{ kind: "growthPlate", side: "L", at: "femur" }] };
 const physisBroken: SceneSpec = { ...PHYSIS, fractures: distalFemoralPhysealFracture("L", { valgus: 9, lateral: 7 }) };
 const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平らな板とした (実際は波打つ)", "Drawn with adult bones. The growth plate is shown flat; in reality it undulates"];
@@ -1394,6 +1401,62 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: [CHILD_BONES[1], "The shape of the metaphyseal fragment and the movement of the epiphysis (9° of valgus, 7 mm laterally)", "The level and thickness (2 mm) of the growth plate"],
+    },
+  },
+  {
+    id: "salter-harris-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Salter-Harris 分類 (骨端線損傷、左の大腿骨遠位で示す)",
+    name_en: "Salter-Harris classification of growth plate fractures (shown in the left distal femur)",
+    summary: "子どもの骨折を、線が成長軟骨 (青) と、その上の骨幹端、下の骨端・関節面のどこを通るかで分ける。どの骨の骨端線損傷にも使う。黄色が離れた骨片。",
+    points: [
+      "I 型: 成長軟骨だけで離れる。約 5%。ずれが小さいと X 線では見落としやすい",
+      "II 型: 骨幹端の三角の骨片 (Thurston-Holland 骨片) が付く。最も多く、約 75%",
+      "III 型: 骨端が割れて関節面に達する。約 10%。関節の軟骨が傷つくため、関節症のおそれが加わる",
+      "IV 型: 骨端・成長軟骨・骨幹端をすべて貫く。約 10%。ずれたまま治ると骨の橋ができ、片側だけ成長が止まって曲がることがある",
+      "V 型: 成長軟骨が押しつぶされる。最もまれ。X 線では正常に見えることがあり、多くは成長が止まってから分かる",
+      "数字が大きいほど成長障害のおそれが高いとされるが、部位でも違う。大腿骨の遠位では II 型でも多い",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: PHYSIS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: salterHarris(0),
+    steps: () => ([1, 2, 3, 4] as const).map(salterHarris),
+    after: salterHarris(5),
+    stepLabels: ["I 型: 成長軟骨だけ", "II 型: 骨幹端の骨片", "III 型: 骨端から関節へ", "IV 型: すべてを貫く", "V 型: 押しつぶされる"],
+    beforeLabel: "骨折前",
+    afterLabel: "V 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から V 型へ順に進むという意味ではない",
+      CHILD_BONES[0],
+      "骨折線の位置と、ずれの量 (I・II 型は外側へ 7 mm、III 型は外側へ 6 mm、IV 型は上へ 6 mm など) は図示のために決めた値",
+      "V 型は、つぶれた成長軟骨を赤く薄い板で表した。III・IV 型は外側の骨片で描いたが、内側に起こることもある",
+    ],
+    en: {
+      name: "Salter-Harris classification of growth plate fractures (shown in the left distal femur)",
+      summary: "Children's fractures are grouped by whether the line runs through the growth plate (blue) alone, the metaphysis above it, or the epiphysis and joint surface below it. It is used for growth plate injuries of any bone. The separated piece is yellow.",
+      points: [
+        "Type I: separation through the growth plate alone, about 5%. Easily missed on X-ray when little displaced",
+        "Type II: a triangle of metaphysis (Thurston-Holland fragment) stays attached. The most common, about 75%",
+        "Type III: the epiphysis splits into the joint, about 10%. Damage to the joint cartilage adds a risk of arthritis",
+        "Type IV: the line crosses epiphysis, growth plate and metaphysis, about 10%. If it heals displaced, a bony bridge may stop growth on one side and the bone bends",
+        "Type V: the growth plate is crushed. The rarest. X-rays may look normal, and most are recognized only after growth has stopped",
+        "Higher types are said to carry more risk of growth disturbance, but the site matters too. In the distal femur it is common even in type II",
+      ],
+      steps: ["Type I: growth plate only", "Type II: metaphyseal fragment", "Type III: into the joint", "Type IV: through everything", "Type V: crushed"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type V",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type V in order",
+        CHILD_BONES[1],
+        "The fracture lines and displacement (7 mm lateral in types I and II, 6 mm lateral in type III, 6 mm up in type IV, and so on) are chosen for illustration",
+        "In type V the crushed growth plate is drawn as a thin red layer. Types III and IV are drawn with a lateral fragment; they also occur on the medial side",
+      ],
     },
   },
   {

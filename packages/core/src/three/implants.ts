@@ -1277,7 +1277,7 @@ export class Implants {
       case "supracondylarPin":
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
-        return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius");
+        return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius", spec.crushed);
       case "femoralHeadScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `femoral_head_screw${spec.index}`, spec.side, 3.5);
       case "accessoryNavicular":
@@ -3828,8 +3828,9 @@ export class Implants {
   }
 
   /** 成長軟骨。骨を 2 つの面で薄く切り出し、骨の面から見えるようにすこし広げる。骨折で分かれる部分ごとに、その骨片に付ける */
-  private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES): void {
-    const { bone: name, frame, level, thickness, cells, center } = GROWTH_PLATES[at];
+  private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES, crushed = false): void {
+    const { bone: name, frame, level, cells, center } = GROWTH_PLATES[at];
+    const thickness = GROWTH_PLATES[at].thickness * (crushed ? 0.45 : 1);
     const bone = `${name}_${side}`;
     const f = limbAxes(ctx.atlas, `${frame}_${side}`);
     const g = ctx.geometry?.(bone);
@@ -3849,7 +3850,7 @@ export class Implants {
         const [l, u, a] = toLocal(f, [pos.getX(i), pos.getY(i), pos.getZ(i)]);
         pos.setXYZ(i, ...ctx.bend(bone, fromLocal(f, [cl + (l - cl) * 1.05, u, ca + (a - ca) * 1.07])));
       }
-      const mesh = new THREE.Mesh(part, this.materials.meniscus);
+      const mesh = new THREE.Mesh(part, crushed ? this.materials.inflamed : this.materials.meniscus);
       mesh.name = `growth-plate-${name}-${label}-${side}`;
       this.attach(ctx, bone, fromLocal(f, [mid[0], tongue ? mid[1] : level - thickness / 2, mid[2] + (tongue ? 5 : 0)]), mesh);
     }
