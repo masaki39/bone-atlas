@@ -1121,6 +1121,8 @@
 | Weber 分類 | 腓骨の骨折が脛腓靱帯結合より下は A、同じ高さは B、上は C。メゾヌーヴ骨折は C。内果・後果は見ない | 一致 (全文)。原著 (Danis 1949、Weber 1966) は読めておらず未照合 | [PMC8152437](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152437)、[PMC13663405](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663405) |
 | 同 靱帯結合の損傷 | A は 1% 未満、B は 40〜52%、C は 80〜92% | 一致 (全文)。2 つの総説の値を幅で書いた (8152437 は「最大」40%・80%) | [PMC13663405](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663405)、[PMC8152437](https://pmc.ncbi.nlm.nih.gov/articles/PMC8152437) |
 | 同 割合と機序 | 3952 例で A 31%・B 42%・C 19%。A は回外・内転の力 | 一致 (全文) | [PMC7203210](https://pmc.ncbi.nlm.nih.gov/articles/PMC7203210) |
+| Hawkins 分類 | I 型はずれなし、II 型は距骨下関節、III 型は足関節も、IV 型は距舟関節も。IV 型は Canale と Kelly の追加でまれ | 一致 (全文)。原著 (Hawkins 1970、Canale と Kelly 1978) は読めておらず未照合 | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161)、[PMC11130635](https://pmc.ncbi.nlm.nih.gov/articles/PMC11130635) |
+| 同 骨壊死の割合 | I 型 0〜13%、II 型 20〜50%、III 型 20〜100%、IV 型 70〜100% | 一致 (全文)。まとめた解析では I 型 2.4%・II 型 28%・III 型 65%・IV 型 71% という値もある (検索の抜粋) | [PMC8697161](https://pmc.ncbi.nlm.nih.gov/articles/PMC8697161)、[PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) |
 
 ## 作者が確認した推定値
 

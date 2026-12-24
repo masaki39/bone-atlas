@@ -156,6 +156,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "lower-trapezius-transfer": ["massive-cuff-tear"],
   "proximal-humerus-plating": ["neer-classification"],
   "ankle-fixation": ["weber-classification"],
+  "talar-neck-fixation": ["hawkins-classification"],
   "syndesmotic-fixation": ["weber-classification"],
   "biceps-tenodesis": ["biceps-long-head-rupture", "slap-lesion"],
   "radial-head-arthroplasty": ["radial-head-fracture"],

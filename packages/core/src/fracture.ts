@@ -1948,6 +1948,28 @@ export function talarNeckFracture(side: Side, m: { plantar?: number; medial?: nu
   }));
 }
 
+/** Hawkins 分類の図の色: 距骨体と骨頭 */
+export const HAWKINS_TINTS = { body: "#e9b949", head: "#5fa8d3" } as const;
+/**
+ * 距骨頸部骨折の Hawkins 分類 (IV 型は Canale と Kelly の追加)。
+ * 1: ずれなし、2: 距骨下関節がずれる、3: 距骨体が足関節からも外れて後ろの内側へ出る、4: 骨頭も舟状骨から外れる。動きの量は推定。
+ */
+export function hawkinsFracture(side: Side, type: 0 | 1 | 2 | 3 | 4): FractureSpec[] {
+  type Move = Pick<FragmentSpec, "rotate" | "shift">;
+  const gap: Move = type ? { shift: [0, 0, 0.7] } : {};
+  const foot: Move = type < 2 ? {} : type === 2 ? { shift: [-3, -3, 1] } : { shift: [-2, 3, 1] };
+  const body: Move = type < 2 ? {} : type === 2 ? { rotate: [14, 0, 0] } : { rotate: [48, -25, 0], shift: [-13, -4, -33] };
+  const head: Move = type === 4 ? { rotate: [-35, 0, 0], shift: [-5, 17, 2] } : type === 1 ? gap : foot;
+  return FOOT_BONES.map((bone): FractureSpec => ({
+    bone: `${bone}_${side}`,
+    frame: `heel_${side}`,
+    fragments:
+      bone === "talus"
+        ? [{ planes: [TALAR_NECK], pivot: type === 4 ? [-10, 0, 42] : undefined, ...head, tint: HAWKINS_TINTS.head }, { planes: [], pivot: TALAR_DOME, ...body, tint: HAWKINS_TINTS.body }]
+        : [{ planes: [], ...foot }],
+  }));
+}
+
 /** 距骨外側突起骨折 (Hawkins I 型) の面: 腓骨との関節面から、後距骨下関節の面へ抜ける (推定) */
 const TALAR_PROCESS: CutPlane = { n: [0.8, -0.6, 0], k: 2 };
 /** 突起の先から、骨折面をほぼ垂直に横切って距骨体へ入るスクリューの両端 (かかとの座標系。推定) */
