@@ -1,4 +1,4 @@
-import { heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -190,6 +190,10 @@ const insertionSick: SceneSpec = { ...insertion, fractures: [haglundHeel("L")], 
 /** 踵骨結節の裂離骨折 (左)。腱も描いて、外側の真横から見る */
 const beak: SceneSpec = { soft: none, heading: 12, jointLigaments: [{ kind: "achilles", side: "L" }] };
 const beakOpen: SceneSpec = { ...beak, fractures: [heelAvulsionFracture("L")] };
+/** 距骨外側突起骨折 (左)。腓骨のかげにあるので、腓骨を透かして外側のやや前から見る */
+const PROCESS: SceneSpec = { soft: none, heading: 25, ghost: ["fibula_L"] };
+const PROCESS_FOCUS = ["calcaneal_facet_L", "calcaneal_ant_process_L", "ankle_center_L", "lateral_malleolus_L"];
+const processBroken: SceneSpec = { ...PROCESS, fractures: [talarProcessFracture("L")] };
 const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
@@ -2272,6 +2276,74 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Reattached",
       assumptions: [STEP_ASSUMPTION_EN, "The position and angle of the calcaneal cut", "The position, length (14 mm) and diameter of the anchors and the suture pattern"],
     },
+  },
+  {
+    id: "talar-lateral-process-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "距骨外側突起骨折 (左、Hawkins 1 型)",
+    name_en: "Fracture of the lateral process of the talus (left, Hawkins 1)",
+    summary: "距骨の外側へ突き出た三角形の部分が折れる。折れ目は腓骨との関節面から距骨下関節の面まで通る。腓骨を透かして、左足を外側のやや前から見た図。",
+    points: [
+      "スノーボードの足首のけがの 15% を占め、「スノーボーダー骨折」とも呼ばれる。着地で足首が強く反り、内や外へひねられて起こる",
+      "距骨骨折の 10〜25% で、頸部骨折の次に多い",
+      "捻挫とまちがえやすく、単純 X 線では半分近くが見逃される。外くるぶしの先の 1 cm ほど下を押して痛むときは疑い、CT で確かめる",
+      "Hawkins 分類: 1 型は 1 つの大きな骨片 (この図)、2 型は粉砕、3 型は関節面にかからない小さなはがれ",
+      "手術をした 22 人の報告では、半数に痛みのある距骨下関節症が起きた",
+    ],
+    groups: GROUPS,
+    focus: PROCESS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: PROCESS,
+    after: processBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の線の位置と向き", "骨片の動き (外側へ 4 mm、下へ 1 mm、12° 傾く)"],
+    en: { name: "Fracture of the lateral process of the talus (left, Hawkins 1)", summary: "The triangular process on the lateral side of the talus is broken off. The fracture runs from the joint with the fibula to the subtalar joint. The fibula is transparent. The left foot is seen from the lateral side and slightly in front.", points: [
+        "Known as snowboarder's fracture, it makes up 15% of ankle injuries in snowboarding. The ankle is forced into dorsiflexion and twisted inwards or outwards on landing",
+        "It accounts for 10–25% of talar fractures, second only to fractures of the neck",
+        "Easily mistaken for a sprain, and almost half are missed on plain radiographs. Suspect it when the point about 1 cm below the tip of the lateral malleolus is tender, and confirm with CT",
+        "Hawkins classification: type 1 is a single large fragment (shown here), type 2 is comminuted, and type 3 is a small chip outside the joint surface",
+        "In a series of 22 operated patients, half developed symptomatic subtalar osteoarthritis",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line", "The displacement of the fragment (4 mm laterally, 1 mm downwards and 12° of tilt)"] },
+  },
+  {
+    id: "talar-lateral-process-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "距骨外側突起骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a talar lateral process fracture (left)",
+    summary: "外側から開いて骨片を戻し、距骨下関節の面をそろえて、細いスクリューで距骨体に留める。腓骨と距骨を透かして、左足を外側のやや前から見た図。",
+    points: [
+      "2 mm 以上ずれた 1 つの大きな骨片が、手術で留める対象になる",
+      "ずれが 2 mm 未満なら、6 週間の短下肢ギプスで治療できる",
+      "細かく砕けた骨片は留められないことが多く、取り除く。大きめの骨片が砕けているときは小さなプレートで支える方法もある",
+      "距骨下関節の軟骨の傷や遊離体、腓骨筋腱の脱臼を伴うことが多いので、手術のときに確かめる",
+      "関節鏡で見ながら整復して留める方法も報告されている",
+    ],
+    groups: GROUPS,
+    focus: PROCESS_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: processBroken,
+    after: { ...PROCESS, ghost: ["fibula_L", "talus_L"], fractures: [talarProcessFracture("L", 0)], implants: [{ kind: "talarProcessScrew", side: "L", index: 1 }, { kind: "talarProcessScrew", side: "L", index: 2 }] },
+    steps: () => [{ ...PROCESS, fractures: [talarProcessFracture("L", 0)] }],
+    stepLabels: ["骨片を戻し、距骨下関節の面の段差をなくす", "突起の先からスクリュー 2 本で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "スクリューの太さ (2.7 mm)・本数・向き", "皮膚の切開と、よける腱は描いていない"],
+    en: { name: "Screw fixation of a talar lateral process fracture (left)", summary: "Through a lateral approach, the fragment is reduced to restore the subtalar joint surface and fixed to the body of the talus with small screws. The fibula and talus are transparent. The left foot is seen from the lateral side and slightly in front.", points: [
+        "Surgical fixation is for a single large fragment displaced by more than 2 mm",
+        "With less than 2 mm of displacement, a short leg cast for 6 weeks is an option",
+        "Small comminuted fragments often cannot be fixed and are removed. A small plate can support larger comminuted fragments",
+        "Cartilage damage and loose bodies in the subtalar joint and dislocation of the peroneal tendons are common, so look for them during surgery",
+        "Arthroscopic reduction and fixation has also been reported",
+      ], steps: ["Reduce the fragment and remove the step in the subtalar joint", "Fix it with two screws from the tip of the process"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The diameter (2.7 mm), number and direction of the screws", "The skin incision and the tendons that are retracted are not drawn"] },
   },
   {
     id: "talar-osteonecrosis",

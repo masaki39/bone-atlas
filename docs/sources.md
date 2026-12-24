@@ -854,6 +854,11 @@
 | デュアルモビリティ (くり返す脱臼への再置換) | 再脱臼 2.5%、人工関節内脱臼 1.6% | 一致 (全文) | [PMC8204435](https://pmc.ncbi.nlm.nih.gov/articles/PMC8204435) |
 | デュアルモビリティの骨頭 | 22 か 28 mm。ジャンプ距離と可動域が広がる | 一致 (全文) | [PMC6131116](https://pmc.ncbi.nlm.nih.gov/articles/PMC6131116) |
 | 人工関節内脱臼 | 11 例中 8 例は徒手整復の失敗のあと。徒手整復では治せない | 一致 (全文) | [PMC11732184](https://pmc.ncbi.nlm.nih.gov/articles/PMC11732184) |
+| 距骨外側突起骨折の頻度 | 距骨骨折の 10–25%、スノーボードの足首のけがの 15% | 一致 (全文) | [PMC11135440](https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440) |
+| 距骨外側突起骨折の保存治療 | ずれ 2 mm 未満は短下肢ギプス 6 週 | 一致 (全文) | [PMC11135440](https://pmc.ncbi.nlm.nih.gov/articles/PMC11135440) |
+| 距骨外側突起骨折の見逃し | 単純 X 線で約 50% | 一致 (全文) | [PMC6521553](https://pmc.ncbi.nlm.nih.gov/articles/PMC6521553) |
+| 距骨外側突起骨折の手術後 | 22 人中 50% に症状のある距骨下関節症 | 一致 (全文) | [PMC6521553](https://pmc.ncbi.nlm.nih.gov/articles/PMC6521553) |
+| 距骨外側突起骨折の圧痛と手術の目安 | 外果の先の 1 cm 遠位、1 型で 2 mm を超えるずれ | 一致 (全文) | [PMC4427645](https://pmc.ncbi.nlm.nih.gov/articles/PMC4427645) |
 
 ## 作者が確認した推定値
 
