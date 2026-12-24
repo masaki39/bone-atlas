@@ -1,5 +1,5 @@
 import { transtibialAmputation } from "../amputation";
-import { anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -143,6 +143,7 @@ const plateau: SceneSpec = { fractures: [tibialPlateauFracture("L", { depression
 const PLATEAU_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_plate7_L"];
 const PLATEAU_SECTION: ScenarioDef["section"] = { landmark: "knee_center_L", plane: "coronal", offset: 14, fill: true };
 const DEFECT = 10;
+const SCHATZKER_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_plate7_L"];
 
 /** 前十字靱帯 (右)。側面像を左から見る約束のまま、内側から見た矢状断で付着部まで見せるために右膝にする */
 const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
@@ -1121,6 +1122,64 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture lines, the extent and depth of the depression (8 mm) and the displacement of the lateral fragment (6 mm outwards, 4° of tilt) are chosen for illustration", "The depressed joint surface is drawn as a single piece. It is often broken into many", "The menisci, ligaments and cartilage are not drawn"],
+    },
+  },
+  {
+    id: "schatzker-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Schatzker 分類 (脛骨高原骨折、左)",
+    name_en: "Schatzker classification of tibial plateau fractures (left)",
+    summary: "脛骨高原骨折を、どちら側の関節面が、どう壊れたかで 6 つに分ける。I〜III は外側、IV は内側、V・VI は両側。膝のやや前寄りの前額断で見る。",
+    points: [
+      "I 型: 外側の割裂。外側の骨片が縦に割れて、外と下へずれる",
+      "II 型: 外側の割裂と陥没。割れた内側の関節面が沈む",
+      "III 型: 外側の陥没だけ。まわりの縁は割れずに残る",
+      "IV 型: 内側の骨折",
+      "V 型: 両側の骨折。骨折線はさかさの Y の形になることが多く、中央の骨は骨幹とつながっている",
+      "VI 型: 骨幹端と骨幹が、横か斜めの骨折で切り離される。関節面の壊れ方はさまざま",
+      "188 件の CT の検討では、II 型 74 件、V 型 30 件、III 型 29 件、VI 型 28 件、IV 型 15 件、I 型 12 件だった。割合は報告によって大きく違う",
+      "骨片の前後の広がりは入っていない。同じ型でも前寄りと後ろ寄りがあり、手術の進入路が変わるので CT で確かめる",
+    ],
+    groups: GROUPS,
+    focus: SCHATZKER_FOCUS,
+    section: PLATEAU_SECTION,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => ([1, 2, 3, 4, 5] as const).map((type) => ({ soft: none, fractures: [schatzkerFracture("L", type)] })),
+    after: { soft: none, fractures: [schatzkerFracture("L", 6)] },
+    stepLabels: ["I 型: 外側の割裂", "II 型: 外側の割裂 + 陥没", "III 型: 外側の陥没だけ", "IV 型: 内側", "V 型: 両側", "VI 型: 骨幹も離れる"],
+    beforeLabel: "骨折前",
+    afterLabel: "VI 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から VI 型へ順に進むという意味ではない",
+      "骨折線の位置と骨片の動き (割裂は外へ 6 mm、陥没 8 mm、内側の骨片は 4 mm、骨幹の上端は外へ約 7 mm) は図示のために決めた値",
+      "骨片の数は最小限にした。V・VI 型では関節面の陥没や細かい骨片を伴うことが多いが、描いていない。腓骨の骨折・半月板・靱帯も描いていない",
+    ],
+    en: {
+      name: "Schatzker classification of tibial plateau fractures (left)",
+      summary: "Six types, by which side of the plateau is broken and how. Types I to III are lateral, IV is medial, and V and VI involve both sides. Coronal section slightly in front of the middle of the knee.",
+      points: [
+        "Type I: lateral split. A lateral wedge breaks off and shifts outwards and down",
+        "Type II: lateral split with depression. The joint surface medial to the split sinks",
+        "Type III: lateral depression alone. The rim around it stays intact",
+        "Type IV: fracture of the medial plateau",
+        "Type V: both plateaus. The fracture often looks like an inverted Y, and the middle stays connected to the shaft",
+        "Type VI: a transverse or oblique fracture separates the metaphysis from the shaft, with varying damage to the joint surface",
+        "In a CT study of 188 fractures there were 74 of type II, 30 of V, 29 of III, 28 of VI, 15 of IV and 12 of I. The proportions differ widely between reports",
+        "The front-to-back position of the fragment is not part of the classification. The same type may lie in front or behind, which changes the surgical approach, so CT is needed",
+      ],
+      steps: ["Type I: lateral split", "Type II: lateral split and depression", "Type III: lateral depression alone", "Type IV: medial", "Type V: both sides", "Type VI: shaft separated"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type VI",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type VI in order",
+        "The fracture lines and the movement of the fragments (split 6 mm outwards, depression 8 mm, medial fragment 4 mm, top of the shaft about 7 mm outwards) are chosen for illustration",
+        "Only the fewest fragments are drawn. Types V and VI often have joint depression and small fragments, which are left out, as are fibular fractures, the menisci and the ligaments",
+      ],
     },
   },
   {

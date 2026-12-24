@@ -144,6 +144,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "unicompartmental-knee-arthroplasty": ["knee-osteoarthritis", "knee-osteonecrosis"],
   "tubercle-ossicle-excision": ["osgood-schlatter"],
   "proximal-tibial-physeal-pinning": ["proximal-tibial-physeal-fracture"],
+  "tibial-plateau-plating": ["schatzker-classification"],
   "tibial-tubercle-transfer": ["patellar-dislocation"],
   "knee-osteochondral-autograft": ["knee-osteochondritis-dissecans"],
   "pilon-fixation": ["pilon-fracture"],
