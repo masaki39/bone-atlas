@@ -1,4 +1,4 @@
-import { cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -87,6 +87,8 @@ const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
 const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
 const CUBOID: SceneSpec = { soft: none, heading: 32, toesUp: true };
 const CUBOID_FOCUS = ["calcaneal_ant_process_L", "metatarsal5_tuberosity_L", "metatarsal2_head_L", "calcaneal_facet_L"];
+const NAVICULAR_BODY_FOCUS = ["calcaneal_facet_L", "metatarsal1_base_L", "metatarsal2_base_L", "metatarsal5_tuberosity_L"];
+const navicularSplit: SceneSpec = { ...CUBOID, fractures: [navicularBodyFracture("L")], tint: { navicular_L: "#f2b8a0" } };
 const cuboidCrushed: SceneSpec = { ...CUBOID, fractures: cuboidNutcracker("L"), tint: { cuboid_L: "#f2b8a0" } };
 const MIDFOOT_FOCUS = ["calcaneal_ant_process_L", "metatarsal1_head_L", "tmt5_wire_entry_L", "metatarsal2_head_L"];
 const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { lateral: 6, dorsal: 3, abduction: 6 }) };
@@ -3025,6 +3027,76 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "In severe comminution a temporary plate can bridge the joints from the calcaneus to the metatarsal, and is removed once the bone has healed",
         "Undisplaced fractures are treated in a cast without weight bearing for 4–6 weeks",
       ], steps: ["Distract the lateral side to restore the length of the cuboid", "Fill the gap with bone graft", "Apply a lateral plate to hold the length"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The extent of the crushed bone and the shape of the graft", "The position, number and length of the plate and screws (2.2 mm)", "The length is shown fully restored. The distraction device is not drawn"] },
+  },
+  {
+    id: "navicular-body-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "足の舟状骨の体部骨折 (左、中央が砕けた型)",
+    name_en: "Tarsal navicular body fracture (left, comminuted)",
+    summary: "足のアーチの要になる舟状骨 (色の付いた骨) の体部が、中央で縦に砕けて内側と外側に割れる (Sangeorzan 3 型)。足の甲から見た図。",
+    points: [
+      "全骨折の 0.5% 未満とまれ。交通事故・高い所からの転落・圧挫など、強い力で起こる",
+      "Sangeorzan 分類: 1 型は背側と底側に分かれるもの、2 型は背外側から底内側へ斜めに走るもの、3 型は中央か外側が砕けるもの",
+      "3 型は、底屈した足で前足部が外を向いて力がかかると起こる。立方骨の骨折など、中足部のほかのけがを探す",
+      "骨の中央は血の巡りが乏しく、骨壊死・遷延治癒・偽関節が起こりやすい",
+      "骨がつぶれるとアーチが落ち、痛みのある扁平足になる",
+    ],
+    groups: GROUPS,
+    focus: NAVICULAR_BODY_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: CUBOID,
+    after: navicularSplit,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の線の位置・向きと、骨片の動く量 (約 3–4 mm)", "前足部が外へずれる動きと、距骨・立方骨など周りのけがは描いていない"],
+    en: { name: "Tarsal navicular body fracture (left, comminuted)", summary: "The body of the navicular (coloured), the keystone of the arch, breaks up in its centre and splits into medial and lateral parts (Sangeorzan type 3). Seen from above.", points: [
+        "Rare, less than 0.5% of all fractures. It follows high-energy injuries such as traffic accidents, falls from height and crushing",
+        "Sangeorzan classification: type 1 separates dorsal and plantar parts, type 2 runs obliquely from dorsolateral to plantar medial, and type 3 is comminuted centrally or laterally",
+        "Type 3 happens when a plantar-flexed foot is loaded with the forefoot abducted. Look for other midfoot injuries such as a cuboid fracture",
+        "The centre of the bone has a poor blood supply, so osteonecrosis, delayed union and nonunion are a risk",
+        "If the bone collapses, the arch falls and a painful flatfoot follows",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines and the displacement (about 3–4 mm)", "Lateral displacement of the forefoot and injuries of the talus, cuboid and other bones are not drawn"] },
+  },
+  {
+    id: "navicular-body-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "足の舟状骨の体部骨折のプレート固定 (左)",
+    name_en: "Plating of a tarsal navicular body fracture (left)",
+    summary: "内側柱を引き伸ばして長さを戻し、距骨との関節面を合わせて、背側のプレートで内側と外側の骨片をつなぐ。足の甲から見た図。",
+    points: [
+      "目的は、距骨・楔状骨との関節面と、内側柱の長さを元に戻すこと",
+      "関節面の 2 mm 以上のずれ、3 mm を超える内側柱の短縮、開放骨折、コンパートメント症候群などで手術を考える",
+      "骨の足りない所には骨や人工骨を移植する。不安定なら創外固定器を足して長さを保つ",
+      "手術を受けた 38 人の報告では、距舟関節の関節症が 18%、骨壊死が 16%、足のアーチのつぶれが 18%",
+      "距舟関節をまたぐ固定は、骨壊死と再手術が多かった (同じ報告)",
+      "体重をかけるのを 8 週ほど控え、12 週で全体重をかけた報告がある。ずれが無く安定していれば保存でも治療できる",
+    ],
+    groups: GROUPS,
+    focus: NAVICULAR_BODY_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: navicularSplit,
+    after: { ...CUBOID, fractures: [navicularBodyFracture("L", 0)], implants: [{ kind: "navicularPlate", side: "L" }] },
+    steps: (_, after) => [{ ...after, implants: [] }],
+    stepLabels: ["内側を引き伸ばして長さを戻し、骨片を合わせる", "背側にプレートを当てて留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の線の位置・向き", "プレートとスクリュー (2.2 mm) の位置・本数・長さ", "ずれを完全に戻した形で示している。骨の欠けと移植は描いていない"],
+    en: { name: "Plating of a tarsal navicular body fracture (left)", summary: "The medial column is pulled out to length, the joint surface facing the talus is restored, and a dorsal plate joins the medial and lateral fragments. Seen from above.", points: [
+        "The aim is to restore the joint surfaces facing the talus and cuneiforms and the length of the medial column",
+        "Surgery is considered for joint incongruity of 2 mm or more, shortening of the medial column by more than 3 mm, open fractures and compartment syndrome",
+        "Defects are filled with bone or a bone substitute. An external fixator can hold the length if the foot is unstable",
+        "In a series of 38 patients treated surgically, 18% had talonavicular arthritis, 16% osteonecrosis and 18% collapse of the foot",
+        "Fixation spanning the talonavicular joint went with more osteonecrosis and reoperation in the same series",
+        "One report avoided weight bearing for 8 weeks and allowed full weight at 12 weeks. Undisplaced, stable fractures can be treated without surgery",
+      ], steps: ["Restore the length of the medial side and fit the fragments together", "Apply a dorsal plate"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position and direction of the fracture lines", "The position, number and length of the plate and screws (2.2 mm)", "The fragments are shown fully reduced. Bone loss and grafting are not drawn"] },
   },
   {
     id: "navicular-stress-fracture",

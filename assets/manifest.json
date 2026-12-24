@@ -9806,6 +9806,114 @@
       "method": "auto"
     },
     {
+      "id": "navicular_plate1_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, point 1",
+      "name_ja": "舟状骨のプレートの位置 1",
+      "position": [
+        -67.3,
+        -828.35,
+        37.07
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate1_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, screw 1 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 1 の先",
+      "position": [
+        -70.52,
+        -839.7,
+        34.93
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate2_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, point 2",
+      "name_ja": "舟状骨のプレートの位置 2",
+      "position": [
+        -71.52,
+        -824.54,
+        34.6
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate2_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, screw 2 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 2 の先",
+      "position": [
+        -73.6,
+        -837.28,
+        33.12
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate3_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, point 3",
+      "name_ja": "舟状骨のプレートの位置 3",
+      "position": [
+        -78.34,
+        -819.65,
+        30.58
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate4_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, point 4",
+      "name_ja": "舟状骨のプレートの位置 4",
+      "position": [
+        -85.54,
+        -818.11,
+        26.27
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate4_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, screw 4 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 4 の先",
+      "position": [
+        -83.78,
+        -830.96,
+        27.11
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate5_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, point 5",
+      "name_ja": "舟状骨のプレートの位置 5",
+      "position": [
+        -90.05,
+        -821.68,
+        23.49
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate5_tip_R",
+      "bone": "navicular_R",
+      "name_en": "Navicular plate, screw 5 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 5 の先",
+      "position": [
+        -86.99,
+        -834.21,
+        25.11
+      ],
+      "method": "auto"
+    },
+    {
       "id": "navicular_screw1_entry_R",
       "bone": "navicular_R",
       "name_en": "Navicular screw 1, entry",
@@ -39347,6 +39455,114 @@
         100.82,
         -849.73,
         31.14
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate1_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, point 1",
+      "name_ja": "舟状骨のプレートの位置 1",
+      "position": [
+        70.08,
+        -826.54,
+        37.35
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate1_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, screw 1 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 1 の先",
+      "position": [
+        73.42,
+        -838.83,
+        34.73
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate2_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, point 2",
+      "name_ja": "舟状骨のプレートの位置 2",
+      "position": [
+        74.34,
+        -822.68,
+        34.45
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate2_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, screw 2 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 2 の先",
+      "position": [
+        76.33,
+        -835.42,
+        32.77
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate3_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, point 3",
+      "name_ja": "舟状骨のプレートの位置 3",
+      "position": [
+        81.17,
+        -818.71,
+        29.74
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate4_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, point 4",
+      "name_ja": "舟状骨のプレートの位置 4",
+      "position": [
+        87.86,
+        -819.76,
+        25.02
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate4_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, screw 4 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 4 の先",
+      "position": [
+        86.19,
+        -832.62,
+        25.91
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate5_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, point 5",
+      "name_ja": "舟状骨のプレートの位置 5",
+      "position": [
+        91.79,
+        -824.31,
+        22.17
+      ],
+      "method": "auto"
+    },
+    {
+      "id": "navicular_plate5_tip_L",
+      "bone": "navicular_L",
+      "name_en": "Navicular plate, screw 5 tip",
+      "name_ja": "舟状骨のプレートのスクリュー 5 の先",
+      "position": [
+        88.87,
+        -836.86,
+        23.93
       ],
       "method": "auto"
     },

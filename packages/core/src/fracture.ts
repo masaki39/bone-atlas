@@ -1407,6 +1407,25 @@ export function navicularStressFracture(side: Side, depth: keyof typeof NAVICULA
   return { bone: `navicular_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: scale(n, -1) as Local, k: -k - 0.6 }, { n: [0, 1, 0], k: NAVICULAR_DEPTH[depth] }], material: "stress" }] };
 }
 
+/** 舟状骨の体部骨折 (Sangeorzan 3 型) の面 (かかとの座標系)。砕けた中央は背側ほど広く、上下 2 つに分かれる (推定。pipeline/navicular_plate.py) */
+const NAVICULAR_MEDIAL: CutPlane = { n: [-0.995, -0.0995, 0], k: 28.86 };
+const NAVICULAR_LATERAL: CutPlane = { n: [0.995, -0.0995, 0], k: -25.87 };
+
+/** 足の舟状骨の体部が中央で縦に砕けた骨折。内側の大きな骨片は内側・背側へ、中央の骨片は背側へ飛び出す。amount: 0 で整復位 */
+export function navicularBodyFracture(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return {
+    bone: `navicular_${side}`,
+    frame: `heel_${side}`,
+    fragments: [
+      { planes: [NAVICULAR_MEDIAL], pivot: [-36, 0, 45], rotate: [0, -6 * t, 8 * t], shift: [-3 * t, 1.5 * t, 0.5 * t] },
+      { planes: [NAVICULAR_LATERAL], pivot: [-20, 0, 47], rotate: [0, 0, -3 * t], shift: [0.8 * t, 0.5 * t, 0] },
+      { planes: [{ n: [0, 1, 0], k: 2 }], pivot: [-28, 8, 48], rotate: [-14 * t, 8 * t, -10 * t], shift: [0.5 * t, 4 * t, 0] },
+      { planes: [], shift: [0, 1 * t, 0] },
+    ],
+  };
+}
+
 /** 後距踵関節面の外側の骨片。底は関節面に平行 */
 const HEEL_FACET: CutPlane[] = [{ n: [1, 0, 0], k: -9 }, { n: [0, 0.83, 0.558], k: -7.5 }, { n: [0, 0, 1], k: -10 }, { n: [0, 0, -1], k: -17 }];
 /** 載距突起を含む内側の骨片 (距骨に付いて動かない) */
