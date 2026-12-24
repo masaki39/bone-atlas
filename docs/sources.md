@@ -996,6 +996,10 @@
 | 有頭骨の頭が回るしくみ | 背屈で有頭骨の首が橈骨の背側の縁に当たり、2 段階で回る | 一致 (全文) | [PMC10178814](https://pmc.ncbi.nlm.nih.gov/articles/PMC10178814) |
 | 舟状骨有頭骨症候群の固定と経過 | 頭を 180° 戻してスクリュー固定。5 年で壊死なし (1 例) | 一致 (全文) | [PMC12681218](https://pmc.ncbi.nlm.nih.gov/articles/PMC12681218) |
 | 有頭骨へ遠位からスクリューを入れる理由 | 手根中央関節の軟骨を守る | 検索の要約で確認 (全文は読めていない) | [PMC4530178](https://pmc.ncbi.nlm.nih.gov/articles/PMC4530178) |
+| 小転子の裂離骨折の頻度 | 成長期の股関節のけがの 1% 未満 | 一致 (全文) | [PMC10127991](https://pmc.ncbi.nlm.nih.gov/articles/PMC10127991) |
+| 小転子の裂離骨折の型 | I ずれなし、II 2 cm 以下、III 2 cm 超、IV 症状のある偽関節や骨の突出 | 一致 (全文) | [PMC8278968](https://pmc.ncbi.nlm.nih.gov/articles/PMC8278968) |
+| 小転子の裂離骨折の保存治療 | 30 人全員が復帰、平均 11 週。ずれは平均 5.1 mm (0〜17 mm) | 一致 (全文) | [PMC8278968](https://pmc.ncbi.nlm.nih.gov/articles/PMC8278968) |
+| 大人の小転子だけの裂離 | 悪性腫瘍を疑って調べる | 一致 (全文) | [PMC11281936](https://pmc.ncbi.nlm.nih.gov/articles/PMC11281936)、[PMC6588143](https://pmc.ncbi.nlm.nih.gov/articles/PMC6588143) |
 
 ## 作者が確認した推定値
 

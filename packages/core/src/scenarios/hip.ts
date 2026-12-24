@@ -1,4 +1,4 @@
-import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -61,6 +61,8 @@ const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: 
 const ischial = (amount: number): SceneSpec => ({ soft: none, fractures: [ischialAvulsion("L", amount)], jointLigaments: [{ kind: "hamstrings", side: "L", moved: true }] });
 const ISCHIAL_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 /** 下前腸骨棘の裂離骨折 (左)。外側から見る */
+const lesserTrochanter = (amount: number): SceneSpec => ({ soft: none, fractures: [lesserTrochanterAvulsion("L", amount)], jointLigaments: [{ kind: "iliopsoas", side: "L" }] });
+const LESSER_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "ischial_tuberosity_L"];
 const asis = (amount: number): SceneSpec => ({ soft: none, heading: 35, fractures: [asisAvulsion("L", amount)], jointLigaments: [{ kind: "asisMuscles", side: "L", moved: true }] });
 const ASIS_FOCUS = ["ASIS_L", "greater_trochanter_L", "femoral_head_center_L"];
 const aiis = (amount: number): SceneSpec => ({ soft: none, heading: 20, fractures: [aiisAvulsion("L", amount)], jointLigaments: [{ kind: "rectusFemoris", side: "L", moved: true }] });
@@ -2396,6 +2398,41 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "In a report of 23 patients, full activity took 16 weeks with surgery and 17 weeks without, a small difference",
         "In a review of pelvic avulsion fractures, 92% returned to sport after surgery and 80% without. Heterotopic ossification was more common after surgery (8.2% and 2.4%)",
       ], steps: ["Pull the fragment and its muscles back up into place", "Hold it with two screws"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment", "The number (2), diameter (4 mm), length, position and direction of the screws", "The bones are an adult's. The lateral femoral cutaneous nerve is not drawn"] },
+  },
+  {
+    id: "lesser-trochanter-avulsion",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    name_ja: "小転子の裂離骨折 (左、成長期)",
+    name_en: "Lesser trochanter avulsion fracture (left, adolescent)",
+    summary: "成長期に、股関節を曲げる腸腰筋 (赤) が、付いている小転子の骨端ごと引きはがす。骨片は筋に引かれて上と内側へずれる。うしろから見た図。",
+    points: [
+      "全力疾走や急な加速・減速で起こる。成長期の股関節のけがの 1% 未満とまれ",
+      "足のつけ根が急に痛む。座って膝を伸ばしたまま股関節を曲げると痛い、または上がらない (Ludloff テスト)",
+      "ずれのない I 型、2 cm までの II 型、2 cm を超える III 型、骨がつかずに痛む IV 型に分ける",
+      "ほとんどは手術をしないで治す。30 人の報告 (ずれは平均 5 mm) では全員が、平均 11 週で競技に戻った",
+      "ずれたまま骨がつくと、小転子と坐骨の間がせまくなり、挟まれて痛むことがある (坐骨大腿インピンジメント)",
+      "大人で小転子だけがはがれたら、がんの転移などの病的骨折を疑って調べる",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: LESSER_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: lesserTrochanter(0),
+    after: lesserTrochanter(1),
+    beforeLabel: "受傷前",
+    afterLabel: "裂離骨折",
+    assumptions: ["骨片の形と厚さ、ずれる向きと距離 (上へ 12 mm、内側へ 7 mm)。II 型を想定した", "腸腰筋の通り道と太さ", "骨は大人のモデル。成長軟骨は描いていない"],
+    en: { name: "Lesser trochanter avulsion fracture (left, adolescent)", summary: "During growth, the iliopsoas (red), which bends the hip, can pull off the apophysis of the lesser trochanter it attaches to. The muscle drags the fragment up and inwards. Seen from behind.", points: [
+        "It happens when sprinting or suddenly speeding up or slowing down. It is rare, less than 1% of hip injuries in adolescents",
+        "The groin suddenly hurts. Bending the hip while sitting with the knee straight is painful or impossible (Ludloff test)",
+        "Type I is not displaced, type II is displaced up to 2 cm, type III more than 2 cm, and type IV is a painful nonunion",
+        "Most heal without surgery. In a report of 30 patients (mean displacement 5 mm), all returned to sport after a mean of 11 weeks",
+        "If it heals out of place, the space between the lesser trochanter and the ischium narrows and can cause pain (ischiofemoral impingement)",
+        "In an adult, an isolated avulsion of the lesser trochanter calls for a search for a pathological fracture, such as from metastatic cancer",
+      ], beforeLabel: "Before injury", afterLabel: "Avulsion fracture", assumptions: ["The shape and thickness of the fragment, and the direction and amount of displacement (12 mm up and 7 mm inwards), representing type II", "The course and thickness of the iliopsoas", "The bones are an adult's. The growth plate is not drawn"] },
   },
   {
     id: "aiis-avulsion-fracture",

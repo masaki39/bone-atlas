@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lesser-trochanter-avulsion`. New soft tissue `iliopsoas` (without the gluteus medius).
 - `scaphocapitate-syndrome` and `scaphocapitate-fixation`. New implant `capitateScrew`.
 - `anterior-tibial-stress-fracture` and `anterior-tibial-stress-nailing`.
 - `medial-malleolar-stress-fracture` and `medial-malleolar-stress-fixation`. New implant `malleolarStressScrew`.

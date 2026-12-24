@@ -1586,6 +1586,8 @@ export class Implants {
         return this.addGluteusMedius(ctx, spec.side, !!spec.torn);
       case "hipMuscles":
         return this.addHipMuscles(ctx, spec.side);
+      case "iliopsoas":
+        return this.addHipMuscles(ctx, spec.side, [["iliopsoas", 9]]);
       case "heelSlideScrew":
         return this.addLagScrew(ctx, `heel_slide_screw_entry_${spec.side}`, `heel_slide_screw_tip_${spec.side}`, 6.5, `heel-slide-screw-${spec.side}`);
       case "tarsalCoalition":
@@ -4746,8 +4748,8 @@ export class Implants {
   }
 
   /** 近位の大腿骨を引く腸腰筋と中殿筋。大腿骨に付く端は、骨片のいまの位置へ動かす */
-  private addHipMuscles(ctx: SceneContext, side: Side): void {
-    for (const [key, n] of [["iliopsoas", 9], ["gluteus_medius", 8]] as const) {
+  private addHipMuscles(ctx: SceneContext, side: Side, muscles: ["iliopsoas" | "gluteus_medius", number][] = [["iliopsoas", 9], ["gluteus_medius", 8]]): void {
+    for (const [key, n] of muscles) {
       const rest = this.sheetPath(ctx, key, side, n);
       if (!rest.length) continue;
       const home = ctx.segmentFor(`hip_${side}`, rest[0].p.toArray());
