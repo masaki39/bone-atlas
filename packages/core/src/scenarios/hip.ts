@@ -1,3 +1,4 @@
+import { SNAP_FLEXION } from "../flexors";
 import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -54,6 +55,8 @@ const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 const GLUTEUS_FOCUS = ["iliac_crest_top_L", "ASIS_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const GLUTEUS_HIDDEN = ["hip_R", "femur_R"];
 const gluteus = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "gluteusMedius", side: "L", torn }] });
+/** 外側型の弾発股 (左)。外側から見る。bent: 股関節を曲げた位置 */
+const snapping = (bent: boolean, state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", { flexion: bent ? SNAP_FLEXION : 0 })], jointLigaments: [{ kind: "snappingBand", side: "L", moved: bent, ...state }] });
 /** ハムストリングの付着部断裂 (左)。うしろから見る */
 const HAMSTRING_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L", "femoral_shaft_dist_L"];
 const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "hamstrings", side: "L", torn }] });
@@ -2503,5 +2506,71 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "In a review of pelvic avulsion fractures, 95% returned to sport with surgery and 90% without. Surgery had fewer nonunions but more heterotopic ossification, bone forming in the muscle (9% versus 1.8%)",
         "Open surgery can injure the lateral femoral cutaneous nerve, which gives feeling to the outer thigh. Endoscopic techniques are also used",
       ], steps: ["Flex the hip to relax the muscle and bring the fragment up", "Fix it with two screws"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment (20 mm down and 6 mm forward)", "The length, position and direction of the screws. The diameter (4.5 mm) follows a published report", "Flexing the hip is not drawn. The bones are an adult's"] },
+  },
+  {
+    id: "external-snapping-hip",
+    category: "disease",
+    topic: "degenerative",
+    region: "hip",
+    name_ja: "弾発股 (左、外側型)",
+    name_en: "External snapping hip (left)",
+    summary: "腸脛靱帯のうしろの厚くなった部分 (青く透かした帯) が、股関節を曲げ伸ばしするたびに大転子を乗り越え、はじける。伸ばすと大転子のうしろ、曲げると前にある。赤は腫れた滑液包。左股関節を外側から見た図。",
+    points: [
+      "はじける感じは 5〜10% の人にあり、多くは痛まない。痛みがなければ治療は要らない",
+      "引っかかるのは腸脛靱帯のうしろの縁か、つながる大殿筋の前の縁。大転子の滑液包が腫れると痛む",
+      "横向きに寝て曲げ伸ばしすると、大転子の上ではじけるのを手で触れる。上から押さえると止まる",
+      "前の付け根ではじけるなら腸腰筋の内側型、関節の中で引っかかるなら関節唇の損傷を考える",
+      "まず腸脛靱帯のストレッチ、消炎鎮痛薬、滑液包への注射で治す",
+    ],
+    groups: GROUPS,
+    focus: GLUTEUS_FOCUS,
+    hidden: GLUTEUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: snapping(false, { swollen: true }),
+    after: snapping(true, { swollen: true }),
+    beforeLabel: "股関節を伸ばしたとき",
+    afterLabel: "曲げたとき",
+    assumptions: ["腫れた滑液包の位置と大きさ", "帯の通り道・幅・厚さ。大殿筋と大腿筋膜張筋、帯の残りの薄い部分は描いていない", "股関節を曲げる角度 (40°)。引っかかる角度は人により違う"],
+    en: { name: "External snapping hip (left)", summary: "The thickened back part of the iliotibial band (see-through blue) jumps over the greater trochanter each time the hip bends and straightens. It lies behind the trochanter in extension and in front in flexion. Red is the swollen bursa. The left hip seen from the outer side.", points: [
+        "Snapping is felt by 5–10% of people and is usually painless. Without pain no treatment is needed",
+        "The structure that catches is the back edge of the iliotibial band or the front edge of the gluteus maximus joined to it. Swelling of the trochanteric bursa makes it hurt",
+        "With the person lying on the other side, the snap can be felt over the trochanter as the hip moves. Pressing from above stops it",
+        "Snapping in the groin suggests the internal type from the iliopsoas, and catching inside the joint suggests a labral tear",
+        "Start with stretching of the iliotibial band, anti-inflammatory drugs and an injection into the bursa",
+      ], beforeLabel: "Hip extended", afterLabel: "Hip flexed", assumptions: ["The position and size of the swollen bursa", "The course, width and thickness of the band. The gluteus maximus, tensor fasciae latae and the thinner rest of the band are not drawn", "The angle of hip flexion (40°). The angle at which it snaps differs between people"] },
+  },
+  {
+    id: "snapping-hip-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "弾発股の手術 (左、腸脛靱帯をひし形に切り取る)",
+    name_en: "Release for external snapping hip (left)",
+    summary: "大転子の上に当たる腸脛靱帯をひし形に切り取り、帯が大転子を乗り越えずにすむようにする。腫れた滑液包も取り除く。曲げた左股関節を外側から見た図。",
+    points: [
+      "6 か月以上の手術をしない治療で良くならないときに考える",
+      "ひし形のほか、十字に切る方法、Z の形に延ばす方法、大殿筋の腱を切る方法がある。いまは内視鏡で行うことが多い",
+      "31 関節の報告では、腸脛靱帯だけで止まったのは 23%。71% は大殿筋につながる膜も切る必要があった。手術中に曲げ伸ばしして、止まったかを確かめる",
+      "689 関節の内視鏡手術をまとめた報告では、再発は 1.0%、再手術は 0.15%。ただし成功率は報告により 75〜100%",
+      "切りすぎると、股関節を外へ開く力が落ちることがある",
+    ],
+    groups: GROUPS,
+    focus: GLUTEUS_FOCUS,
+    hidden: GLUTEUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: snapping(true, { swollen: true }),
+    after: snapping(true, { released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: ["切り取るひし形の大きさと、開いた線維の位置", "帯の通り道・幅・厚さ。大殿筋と大腿筋膜張筋、帯の残りの薄い部分は描いていない", "股関節を曲げる角度 (40°)。引っかかる角度は人により違う"],
+    en: { name: "Release for external snapping hip (left)", summary: "A diamond is cut from the iliotibial band over the greater trochanter so that the band no longer has to jump across it. The swollen bursa is also removed. The flexed left hip seen from the outer side.", points: [
+        "Considered when at least 6 months of treatment without surgery have not helped",
+        "Besides the diamond, there are cross-shaped cuts, Z-shaped lengthening and release of the gluteus maximus tendon. It is now often done with an endoscope",
+        "In a report of 31 hips, releasing the iliotibial band alone stopped the snap in 23%. In 71% the fascia of the gluteus maximus also had to be cut. The hip is moved during surgery to check that the snap has gone",
+        "A review of 689 hips treated by endoscopy found recurrence in 1.0% and repeat surgery in 0.15%, although success ranged from 75 to 100% between reports",
+        "Cutting too much can weaken hip abduction",
+      ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size of the diamond and the position of the parted fibres", "The course, width and thickness of the band. The gluteus maximus, tensor fasciae latae and the thinner rest of the band are not drawn", "The angle of hip flexion (40°). The angle at which it snaps differs between people"] },
   },
 ];
