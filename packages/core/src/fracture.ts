@@ -3755,11 +3755,13 @@ export function scapularWinging(side: Side, m: { lift?: number; tilt?: number; m
 const PLAIN: Axes = { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
 /** 鎖骨の内側端 (同じ側の股関節の中心から、体の軸に沿う) */
 const SC_CENTER: Local = [-66, 511, 49];
+/** 肩甲骨の上の角を切り取る面 (幅は推定) */
+const SUPERIOR_CORNER: CutPlane = { n: [-0.5, 0.866, 0], k: 446 };
 /**
  * 僧帽筋の麻痺で下がった肩。鎖骨が内側端を中心に下と前へ回り、肩甲骨は外側へずれて、上の角が外へ倒れる。上腕骨は関節窩に付いて動く。
- * down・forward: 鎖骨の回る角度、turn: 下角が内側へ寄る角度、lift・tilt: 内側の縁・下角がうしろへ浮く角度 (度)。どれも推定
+ * down・forward: 鎖骨の回る角度、turn: 下角が内側へ寄る角度、lift・tilt: 内側の縁・下角がうしろへ浮く角度 (度)。負の down で上がる (Sprengel 変形)。trimmed: 肩甲骨の上の角を切り取った状態。どれも推定
  */
-export function droopedShoulder(side: Side, m: { down?: number; forward?: number; turn?: number; lift?: number; tilt?: number } = {}): FractureSpec[] {
+export function droopedShoulder(side: Side, m: { down?: number; forward?: number; turn?: number; lift?: number; tilt?: number; trimmed?: boolean } = {}): FractureSpec[] {
   const frame = `hip_${side}`;
   const girdle: FragmentSpec = { planes: [], pivot: SC_CENTER, rotate: [0, -(m.forward ?? 0), -(m.down ?? 0)] };
   const own: FragmentSpec = { planes: [], pivot: AC_CENTER, rotate: [m.tilt ?? 0, -(m.lift ?? 0), -(m.turn ?? 0)] };
@@ -3769,9 +3771,10 @@ export function droopedShoulder(side: Side, m: { down?: number; forward?: number
   const [x, y, z] = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as Local[]).map((e) => sub(move(e), o));
   const rotate = [Math.atan2(y[2], y[1]), Math.atan2(z[0], x[0]), -Math.asin(y[0])].map((t) => (t * 180) / Math.PI) as Local;
   const spec = (bone: string, f: FragmentSpec): FractureSpec => ({ bone: `${bone}_${side}`, frame, osteotomy: true, fragments: [f] });
+  const placed: FragmentSpec = { planes: [], pivot: AC_CENTER, rotate, shift: sub(move(AC_CENTER), AC_CENTER) };
   return [
     spec("clavicle", girdle),
-    spec("scapula", { planes: [], pivot: AC_CENTER, rotate, shift: sub(move(AC_CENTER), AC_CENTER) }),
+    { ...spec("scapula", placed), fragments: [...(m.trimmed ? [{ ...placed, planes: [SUPERIOR_CORNER], removed: true }] : []), placed] },
     spec("humerus", { planes: [], shift: sub(move(HUMERAL_HEAD), HUMERAL_HEAD) }),
   ];
 }

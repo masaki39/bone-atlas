@@ -101,6 +101,17 @@ const drooped = (palsy: boolean, m: Parameters<typeof droopedShoulder>[1] = {}, 
 });
 const DROOP = { down: 8, forward: 6, turn: 8, lift: 10, tilt: 5 };
 const DROOPED = drooped(true, DROOP);
+/** Sprengel 変形 (左)。肩甲骨が高く、下の角が内側へ回っている */
+const SPRENGEL = { down: -13, turn: 24, lift: 6, tilt: 6 };
+/** lowered: 僧帽筋の起始を下げた量 (mm)。書かなければ僧帽筋を描かない */
+const sprengel = (m: Parameters<typeof droopedShoulder>[1], bar: boolean, lowered?: number): SceneSpec => ({
+  fractures: droopedShoulder("L", m),
+  soft: { ...none, structures: ["ribs", "first_ribs", "sternum", "occiput"] },
+  jointLigaments: [
+    ...(lowered === undefined ? [] : [{ kind: "trapezius", side: "L", ...(lowered ? { lowered } : {}) } as const]),
+    ...(bar ? [{ kind: "omovertebralBone", side: "L" } as const] : []),
+  ],
+});
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 肩鎖関節症 (左)。関節を前から大きく写す */
@@ -2661,6 +2672,85 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The shape of the transferred muscles and the width of their new attachments", "The shoulder position. It is assumed to return to normal after surgery", "The bone tunnels and sutures are not drawn"],
+    },
+  },
+  {
+    id: "sprengel-deformity",
+    category: "disease",
+    topic: "deformity",
+    region: "shoulder",
+    name_ja: "Sprengel 変形 (左、先天性肩甲骨高位症)",
+    name_en: "Sprengel deformity (left, congenital high scapula)",
+    summary: "胎児のときに首の高さから下りてくるはずの肩甲骨が、高い位置に残ったもの。下の角が内側へ回り、関節窩は下を向く。緑は、肩甲骨と頸椎をつなぐ肩甲脊椎骨。",
+    points: [
+      "肩甲骨の生まれつきの異常のなかでいちばん多い",
+      "約 3 分の 1 で、肩甲骨の上の内側の縁と頸椎が、骨・軟骨・線維の束でつながっている",
+      "腕を横へ上げにくくなる。18 例の報告では、手術前の見た目のグレード (Cavendish 分類、1〜4) は平均 3.1",
+      "頸椎どうしが癒合する Klippel-Feil 症候群を伴うことが多い。ほかの骨や臓器の異常も調べる",
+    ],
+    groups: TOS_GROUPS,
+    focus: DROOP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: sprengel({}, false),
+    after: sprengel(SPRENGEL, true),
+    beforeLabel: "正常",
+    afterLabel: "Sprengel 変形",
+    assumptions: ["肩甲骨の上がる量と回る角度 (鎖骨が上へ 13°、肩甲骨が 24° 回る)", "肩甲脊椎骨の形・太さと、頸椎に付く高さ (C6)", "大人の骨で描いた。肩甲骨が小さく幅広い変化と、頸椎の癒合は描いていない"],
+    en: {
+      name: "Sprengel deformity (left, congenital high scapula)",
+      summary: "The scapula forms at neck level and normally descends before birth. Here it has stayed high, with its lower tip turned inwards and the glenoid facing down. The omovertebral bone (green) joins the scapula to the cervical spine.",
+      points: [
+        "The most common congenital anomaly of the scapula",
+        "In about a third of patients, bone, cartilage or a fibrous band joins the upper inner border of the scapula to the cervical spine",
+        "Raising the arm sideways is limited. In a series of 18 patients the mean cosmetic grade before surgery was 3.1 (Cavendish classification, 1–4)",
+        "Klippel-Feil syndrome, in which cervical vertebrae are fused, often accompanies it. Other skeletal and organ anomalies are looked for",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Sprengel deformity",
+      assumptions: ["How far the scapula is raised and turned (clavicle 13° up, scapula rotated 24°)", "The shape and thickness of the omovertebral bone and its level on the spine (C6)", "Drawn on adult bones. The small, wide scapula and fused cervical vertebrae are not drawn"],
+    },
+  },
+  {
+    id: "woodward-procedure",
+    category: "surgery",
+    topic: "correction",
+    region: "shoulder",
+    name_ja: "Woodward 法 (左、Sprengel 変形)",
+    name_en: "Woodward procedure (left, Sprengel deformity)",
+    summary: "僧帽筋と菱形筋の起始を棘突起からはがし、肩甲脊椎骨と肩甲骨の上の角を切り取る。肩甲骨を引き下げて、筋の起始を下の棘突起に縫い直す。",
+    points: [
+      "背中の正中を切り、僧帽筋と菱形筋を棘突起からまとめてはがす",
+      "左右の肩甲棘が同じ高さになるまで引き下げ、回して向きを直す",
+      "18 例の報告では、腕を横へ上げる角度が平均 48° 増え、Cavendish 分類は平均 3.1 から 1.3 になった",
+      "いちばん重い合併症は腕神経叢の麻痺。鎖骨を切っておく方法や、手術中に神経の働きを見張る方法がある",
+      "ほかに、翼状肩甲、盛り上がった傷あと、切り取った上の角が再び伸びることがある",
+    ],
+    groups: TOS_GROUPS,
+    focus: DROOP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: sprengel(SPRENGEL, true, 0),
+    steps: () => [sprengel({ ...SPRENGEL, trimmed: true }, false, 0)],
+    after: sprengel({ down: -1, turn: 3, tilt: 1, trimmed: true }, false, 28),
+    stepLabels: ["肩甲脊椎骨と、肩甲骨の上の角を切り取る", "肩甲骨を引き下げ、筋の起始を下に縫い直す"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "切り取る上の角の幅と、起始を下げる量 (28 mm)。はがした筋は縫い直すまで元の位置に描き、菱形筋は省いた", "手術後の肩甲骨の位置。わずかに高さと傾きが残ると仮定した", "鎖骨の骨切りは描いていない"],
+    en: {
+      name: "Woodward procedure (left, Sprengel deformity)",
+      summary: "The origins of trapezius and the rhomboids are freed from the spinous processes, and the omovertebral bone and the upper corner of the scapula are removed. The scapula is pulled down and the muscles are sewn to lower spinous processes.",
+      points: [
+        "Through a midline incision, trapezius and the rhomboids are freed together from the spinous processes",
+        "The scapula is drawn down and rotated until the spines of both scapulae are level",
+        "In a series of 18 patients, raising the arm sideways improved by 48° on average and the mean Cavendish grade fell from 3.1 to 1.3",
+        "The most serious complication is brachial plexus palsy. Some surgeons first cut the clavicle, and others monitor the nerves during surgery",
+        "Others include winging, a raised scar and regrowth of the removed corner",
+      ],
+      steps: ["Remove the omovertebral bone and the upper corner of the scapula", "Pull the scapula down and sew the muscle origins lower"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The width of the corner removed and how far the origins are lowered (28 mm). The freed muscles are drawn in place until they are sewn down, and the rhomboids are left out", "The final scapular position. A slight residual height and tilt are assumed", "Clavicle osteotomy is not drawn"],
     },
   },
   {

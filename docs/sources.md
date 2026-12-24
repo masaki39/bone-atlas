@@ -1193,6 +1193,9 @@
 | 同 原因の菌 | 黄色ブドウ球菌が最多、4 分の 1 は培養陰性 | 一致 (全文) | [PMC7359972](https://pmc.ncbi.nlm.nih.gov/articles/PMC7359972/) |
 | 同 MRI のペナンブラサイン | T1 強調像で、膿を縁取る肉芽が明るい | 一致 (全文) | [PMC12301156](https://pmc.ncbi.nlm.nih.gov/articles/PMC12301156/) |
 | 同 掻爬のあとの抗菌薬と再発 | 少なくとも 6 週。再発は約 15% | 一致 (全文) | [PMC11939123](https://pmc.ncbi.nlm.nih.gov/articles/PMC11939123/)、[PMC13214491](https://pmc.ncbi.nlm.nih.gov/articles/PMC13214491/) |
+| Sprengel 変形の頻度と肩甲脊椎骨 | 肩甲骨の先天異常で最多。約 3 分の 1 で肩甲骨と頸椎がつながる。Klippel-Feil 症候群に伴いやすい | 一致 (全文) | [PMC11918566](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918566/) |
+| 同 Woodward 法の成績 | 18 例。外転は平均 48.3° 増、Cavendish 分類は 3.1 → 1.3。左右の肩甲棘が同じ高さになるまで下げて回す | 一致 (全文) | [PMC8692818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8692818/) |
+| 同 Woodward 法の合併症 | 腕神経叢の麻痺がいちばん重い。翼状肩甲、肥厚性瘢痕、上の角の再伸長 | 一致 (全文) | [PMC8692818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8692818/) |
 
 ## 作者が確認した推定値
 
