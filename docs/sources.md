@@ -783,6 +783,12 @@
 | 同 病期 | 後壁が壊れて脊髄を圧迫するのが III 期 | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591) |
 | 同 固定や除圧の目安 | 姿勢による差 >10°、後弯 >30°、神経の症状 | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591) |
 | 同 セメントの働き | すき間の動きを止めることが除痛の主な仕組み | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591) |
+| 環軸関節回旋位固定の誘因 | 子ども。軽いけが、感染、耳鼻科の手術 (グリセル症候群) | 一致 (全文) | [PMC13375065](https://pmc.ncbi.nlm.nih.gov/articles/PMC13375065)・[PMC10771032](https://pmc.ncbi.nlm.nih.gov/articles/PMC10771032) |
+| 同 分類 | I 型 ADI <3 mm、II 型 3–5 mm、III 型 >5 mm、IV 型 後方 | 一致 (全文) | [PMC13375065](https://pmc.ncbi.nlm.nih.gov/articles/PMC13375065) |
+| 同 I 型 | 最も多い。横靱帯は保たれ、歯突起を中心に回る | 一致 (全文) | [PMC11888030](https://pmc.ncbi.nlm.nih.gov/articles/PMC11888030) |
+| 同 初期の治療 | 1 週間以内はカラーと鎮痛薬 | 一致 (全文) | [PMC11888030](https://pmc.ncbi.nlm.nih.gov/articles/PMC11888030) |
+| 同 牽引による整復 | 発症 3 か月未満で多くが整復できる (30 人の報告) | 一致 (全文) | [PMC9609537](https://pmc.ncbi.nlm.nih.gov/articles/PMC9609537) |
+| 同 固定術 | 3 か月で戻らない・不安定・神経症状 | 一致 (全文) | [PMC11888030](https://pmc.ncbi.nlm.nih.gov/articles/PMC11888030)・[PMC4472288](https://pmc.ncbi.nlm.nih.gov/articles/PMC4472288) |
 
 ## 作者が確認した推定値
 
