@@ -1720,6 +1720,23 @@ export function talarDomeLesion(side: Side, m: { stage: "loose" | "displaced" | 
   ];
 }
 
+/** 距骨体部骨折 (前額面のせん断) の面。滑車のまん中から距骨下関節の後ろの面へ抜ける (位置は推定)。うしろが骨片 */
+const TALAR_BODY: CutPlane = { n: [0.1, -0.22, -0.97], k: -11.3 };
+/** 頸部の内側の縁から、骨折をまたいで距骨体のうしろへ入れるヘッドレススクリュー [入口, 先] (踵の座標。位置は推定) */
+export const TALAR_BODY_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[-31, 9, 31], [-14, 7, 1]], 2: [[-13, 12, 27], [-8, 9, 3]] };
+
+/**
+ * 距骨体部骨折。うしろの骨片が後ろへずれて傾き、滑車に段ができる。
+ * back: 後ろへのずれ (mm)、tilt: 傾き (度)、malleolus: 展開のために内果を骨切りして開く角度 (度)。0 なら骨切り線だけ。省くと切らない
+ */
+export function talarBodyFracture(side: Side, m: { back?: number; tilt?: number; malleolus?: number } = {}): FractureSpec[] {
+  const opening = m.malleolus === undefined ? [] : talarDomeLesion(side, { stage: "loose", malleolus: m.malleolus }).slice(1);
+  return [
+    { bone: `talus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [TALAR_BODY], pivot: [-12, 4, 8], rotate: [m.tilt ?? 0, 0, 0], shift: [0, (m.back ?? 0) * 0.4, -(m.back ?? 0)] }, { planes: [] }] },
+    ...opening,
+  ];
+}
+
 // ------------------------------------------------------------ 上腕骨小頭
 
 /** 小頭の中心と、病巣の軸 (前から 30° 下を向く)。関節面は中心から 6 mm ほど。上腕骨の座標系。左右の平均 */

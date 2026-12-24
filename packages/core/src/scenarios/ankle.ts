@@ -1,4 +1,4 @@
-import { metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -162,6 +162,10 @@ const talarDead = (m: Parameters<typeof talarNecrosis>[1]): SceneSpec => ({ ...T
 const TALAR_COLLAPSED = talarDead({ stage: "necrosis", collapse: 4 });
 const TALAR_SECTION = { landmark: "ankle_wear_dome_R", plane: "sagittal", fill: true } as const;
 const TALAR_SCREWS: ImplantSpec[] = (["medial", "lateral"] as const).map((at) => ({ kind: "talarScrew", side: "R", at }));
+
+/** 距骨体部骨折 (右)。脛骨を透かして内側から見る */
+const talarBody = (m?: Parameters<typeof talarBodyFracture>[1]): SceneSpec => ({ ...TALUS, ghost: ["tibia_R"], fractures: talarBodyFracture("R", m) });
+const TALAR_BODY_FIXED: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "talarBodyScrew", side: "R", index }));
 
 /** 距骨滑車の骨軟骨損傷 (右)。脛骨と腓骨を外して上から見る / 前額断で、内果の骨切りと移植の深さを見る */
 const DOME: SceneSpec = { soft: none, showResected: false };
@@ -2284,6 +2288,74 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Reattached",
       assumptions: [STEP_ASSUMPTION_EN, "The position and angle of the calcaneal cut", "The position, length (14 mm) and diameter of the anchors and the suture pattern"],
     },
+  },
+  {
+    id: "talar-body-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "距骨体部骨折 (右、前額面のせん断)",
+    name_en: "Talar body fracture (right, coronal shear)",
+    summary: "距骨の滑車を前後に分ける面で折れ、うしろの骨片がうしろへずれて傾く。割れ目は足関節から距骨下関節まで通る。脛骨を透かして、右足を内側から見た図。",
+    points: [
+      "手術した距骨の頸部と体部の骨折 1,086 例のうち、体部だけの骨折は 21%。頸部より少ない",
+      "頸部骨折との違いは、下の面で割れ目が通る場所。体部骨折は後距骨下関節の面を通るので、足関節と距骨下関節の両方が傷む",
+      "Sneppen 分類: A 圧迫、B 前額面のせん断 (この図)、C 矢状面のせん断、D 後突起、E 外側突起、F 粉砕",
+      "骨への血流が断たれて骨壊死になることがある。報告は、ずれのない骨折で 5〜44%、ずれた骨折で最大 50% と幅がある",
+      "割れ目の向きと骨片の数は、CT で確かめる",
+    ],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: talarBody(),
+    after: talarBody({ back: 5, tilt: 12 }),
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["割れ目の位置と向き", "骨片のずれ (後ろへ 5 mm、上へ 2 mm、12° の傾き)。粉砕は描いていない"],
+    en: { name: "Talar body fracture (right, coronal shear)", summary: "The dome of the talus is split into front and back parts, and the back fragment slides backward and tilts. The fracture runs from the ankle joint to the subtalar joint. The tibia is transparent and the right foot is seen from its inner side.", points: [
+        "Of 1,086 surgically treated fractures of the talar neck and body, 21% were of the body alone, fewer than those of the neck",
+        "It differs from a neck fracture in where the break crosses the lower surface. A body fracture passes through the posterior subtalar joint, so both that joint and the ankle are damaged",
+        "Sneppen classification: A compression, B coronal shear (shown here), C sagittal shear, D posterior process, E lateral process, F crush",
+        "The blood supply can be cut off and the bone can die. Reported rates vary: 5 to 44% without displacement and up to 50% with displacement",
+        "CT shows the direction of the break and the number of fragments",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the break", "The displacement of the fragment (5 mm backward, 2 mm upward and 12° of tilt). Comminution is not drawn"] },
+  },
+  {
+    id: "talar-body-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "距骨体部骨折のスクリュー固定 (右、内果の骨切りで展開)",
+    name_en: "Screw fixation of a talar body fracture (right, through a medial malleolar osteotomy)",
+    summary: "滑車は脛骨の下に隠れるので、内果を切って開き、割れ目を直接見て合わせる。骨折を 2 本のヘッドレススクリューで留めてから、内果を戻して固定する。脛骨を透かして、右足を内側から見た図。",
+    points: [
+      "目的は関節面の段をなくすこと。整復の質がよいほど成績もよい",
+      "内果は三角靱帯を付けたまま開く。距骨体の内側へ行く血管がこの靱帯の近くを通るので、傷つけないように気をつける",
+      "頭の出ないスクリューを使うと、関節面の近くにも埋め込める",
+      "ずれのない骨折は、装具などで手術をせずに治すこともある",
+      "頸部の骨折も含めた手術 1,086 例のまとめでは、変形性関節症 64%、骨壊死 29%、偽関節 8%、感染 6%、あとで関節固定をしたもの 16%",
+    ],
+    groups: GROUPS,
+    focus: TALUS_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: talarBody({ back: 5, tilt: 12 }),
+    steps: () => [talarBody({ back: 5, tilt: 12, malleolus: 60 }), talarBody({ malleolus: 60 }), { ...talarBody({ malleolus: 60 }), ghost: ["tibia_R", "talus_R"], implants: TALAR_BODY_FIXED }],
+    after: { ...talarBody({ malleolus: 0 }), ghost: ["tibia_R", "talus_R"], implants: [...TALAR_BODY_FIXED, ...([1, 2] as const).map((index): ImplantSpec => ({ kind: "malleolarScrew", side: "R", index }))] },
+    stepLabels: ["内果を斜めに骨切りし、靱帯を付けたまま下へ開く", "滑車の面の段をなくすように骨片を戻す", "頸部の縁から 2 本のヘッドレススクリューを入れる", "内果を戻し、2 本のスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "割れ目の位置と骨片のずれ", "距骨のスクリューの太さ (3 mm)・本数・向き・長さ。このモデルの骨に収まるように決めた", "内果の骨切りの位置・向き・開く角度と、内果のスクリュー"],
+    en: { name: "Screw fixation of a talar body fracture (right, through a medial malleolar osteotomy)", summary: "The dome lies hidden under the tibia, so the medial malleolus is cut and opened to see the break directly. Two headless screws hold the fracture, and the malleolus is then put back and fixed. The tibia is transparent and the right foot is seen from its inner side.", points: [
+        "The aim is to remove the step in the joint surface. Better reduction goes with better results",
+        "The malleolus is opened with the deltoid ligament attached. Vessels to the inner part of the talar body run close to this ligament and must be protected",
+        "Headless screws can be buried even close to the joint surface",
+        "Undisplaced fractures may be treated without surgery, for example in a brace",
+        "In a review of 1,086 operated fractures that also included the neck, 64% developed arthritis, 29% osteonecrosis, 8% nonunion and 6% infection, and 16% later had a joint fusion",
+      ], steps: ["Cut the medial malleolus obliquely and open it downward on its ligament", "Bring the fragment back so that the step in the dome is gone", "Insert two headless screws from the edge of the neck", "Put the malleolus back and fix it with two screws"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position of the break and the displacement of the fragment", "The diameter (3 mm), number, direction and length of the talar screws, chosen to fit this model", "The position, direction and opening angle of the malleolar osteotomy, and the malleolar screws"] },
   },
   {
     id: "talar-lateral-process-fracture",
