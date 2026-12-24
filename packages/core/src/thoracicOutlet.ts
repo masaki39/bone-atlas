@@ -39,8 +39,27 @@ const ROOTS: Record<string, { to: keyof typeof TRUNKS; at: Vec3[] }> = {
 /** 肩を引き下げたとき、鎖骨の下の神経が一緒に下がる量 (mm、点ごと。推定) */
 const SINK = [0, 0, 0, 5, 12, 9];
 
+/** 頸肋の型 (Gruber): 1 横突起をわずかに越える、2 先が第1肋骨の近くまで伸びる、3 線維の帯か軟骨で第1肋骨につながる、4 第1肋骨と骨でつながる */
+export type GruberType = 1 | 2 | 3 | 4;
+/** 頸肋の通り道。C7 の横突起の先から、中斜角筋の中を通って、動脈のすぐうしろで第1肋骨に届く (推定) */
+export const CERVICAL_RIB: Vec3[] = [[28, 570, -8], [36, 568.5, -7], [45, 562, -4], [53, 551.5, 0], [59, 540, 6], [61.5, 531, 11]];
+/** 型ごとの骨の長さ (通り道の点の番号)。3 は残りが帯になる (長さは推定) */
+export const CERVICAL_RIB_LENGTH: Record<GruberType, number> = { 1: 1.3, 2: 3.4, 3: 3, 4: 5 };
+
+const along = (t: number): Vec3 => {
+  const i = Math.min(CERVICAL_RIB.length - 2, Math.floor(t));
+  return CERVICAL_RIB[i].map((x, k) => x + (CERVICAL_RIB[i + 1][k] - x) * (t - i)) as Vec3;
+};
+/** 頸肋の骨と、第1肋骨への帯 */
+export function cervicalRib(type: GruberType): { bone: OutletPoint[]; band: OutletPoint[] } {
+  const end = CERVICAL_RIB_LENGTH[type];
+  const pick = (from: number, to: number, n: number) => Array.from({ length: n + 1 }, (_, i) => along(from + ((to - from) * i) / n));
+  const bone = pick(0, end, 8).map((p, i): OutletPoint => ({ p, w: i === 8 && type !== 4 ? 2.4 : 3.6 - i * 0.06, h: i === 8 && type !== 4 ? 2 : 2.8 }));
+  return { bone, band: type === 3 ? pick(end - 0.15, 5, 5).map((p): OutletPoint => ({ p, w: 2, h: 1.4 })) : [] };
+}
+
 /** 腕神経叢の線。押される所では前後に薄くなる */
-export function brachialPlexus(state: OutletState): { name: string; points: OutletPoint[]; pressed: boolean }[] {
+export function brachialPlexus(state: OutletState, rib?: GruberType): { name: string; points: OutletPoint[]; pressed: boolean }[] {
   const tight = state === "tight" || state === "girdle";
   const trunks = (Object.keys(TRUNKS) as (keyof typeof TRUNKS)[]).map((name) => {
     // 斜角筋の間 (点 1・2) で、下の幹ほど強く押される。肩を引き下げると鎖骨の下 (点 3・4) でも押される
@@ -50,6 +69,15 @@ export function brachialPlexus(state: OutletState): { name: string; points: Outl
     const scale = [swell, k, k, g, g, 1];
     return { name, pressed: tight && name !== "upper", points: TRUNKS[name].map((p, i): OutletPoint => ({ p: state === "girdle" ? [p[0], p[1] - SINK[i], p[2] - SINK[i] / 3] : p, w: 2.3, h: 2.1 * scale[i] })) };
   });
+  // 第1肋骨につながった頸肋は、下と中の神経幹を後ろから持ち上げる (量は推定)
+  if (rib && rib >= 3) {
+    for (const t of trunks) {
+      if (t.name === "upper") continue;
+      const lift = [0, 0.5, 1, 0.3, 0, 0];
+      t.pressed = true;
+      t.points = t.points.map((x, i) => ({ p: [x.p[0], x.p[1] + 2.5 * lift[i], x.p[2] + 2.5 * lift[i]] as Vec3, w: x.w, h: x.h * (1 - 0.4 * lift[i]) }));
+    }
+  }
   const roots = Object.entries(ROOTS).map(([name, r]) => ({
     name,
     pressed: false,

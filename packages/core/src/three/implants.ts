@@ -12,7 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
-import { brachialPlexus, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
+import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
@@ -518,6 +518,7 @@ export class Implants {
     heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
     // うしろの神経と動脈を見せながら、筋そのものも分かる濃さ
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
+    cervicalRib: new THREE.MeshStandardMaterial({ color: 0x8fb573, roughness: 0.75 }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
     // 下腿の区画の塗り分け
     muscleA: legMaterial(0xc8453f),
@@ -1351,8 +1352,6 @@ export class Implants {
       case "lunotriquetralGraft":
         return this.addLunotriquetralGraft(ctx, spec.side);
       case "fourCornerGraft":
-      case "lunotriquetralScrew":
-      case "lunotriquetralGraft":
         return this.addFourCornerGraft(ctx, spec.side);
       case "tubercleScrew":
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
@@ -1644,7 +1643,7 @@ export class Implants {
         return this.attach(ctx, "T1", LONG_THORACIC[0], g);
       }
       case "thoracicOutlet":
-        return this.addThoracicOutlet(ctx, spec.side, spec.released ? "released" : spec.moved ? "girdle" : spec.swollen ? "tight" : "normal");
+        return this.addThoracicOutlet(ctx, spec.side, spec.released ? "released" : spec.moved ? "girdle" : spec.swollen ? "tight" : "normal", spec.rib);
       case "sternoclavicular":
         // 胸骨と第1肋骨は骨の一覧にない構造物なので、同じ高さの椎骨に付けて一緒に動かす
         for (const b of STERNOCLAVICULAR_BANDS) this.addBand(ctx, `sternoclavicular-${b.name}`, ["clavicle", "T2"], spec.side, spec.torn ? [0.3, 0.72] : null, [b.front, b.back].map((l) => l.map((p) => v3(sideOf(spec.side, p)))) as [THREE.Vector3[], THREE.Vector3[]], [0.7, 0.7]);
@@ -3423,7 +3422,7 @@ export class Implants {
   }
 
   /** 斜角筋と腕神経叢。頸椎と第1肋骨は動かさない場面でだけ使うので、T1 にまとめて付ける */
-  private addThoracicOutlet(ctx: SceneContext, side: Side, state: OutletState): void {
+  private addThoracicOutlet(ctx: SceneContext, side: Side, state: OutletState, rib?: GruberType): void {
     const g = new THREE.Group();
     g.name = `thoracic-outlet-${side}`;
     const add = (name: string, points: OutletPoint[], material: THREE.Material, end: [number, number]) => {
@@ -3431,8 +3430,13 @@ export class Implants {
       mesh.name = `${name}-${side}`;
       g.add(mesh);
     };
-    for (const n of brachialPlexus(state)) add(`plexus-${n.name}`, n.points, n.pressed ? this.materials.pressedNerve : this.materials.nerve, [1, 1]);
-    for (const m of ["anterior", "middle"] as const) add(`scalenus-${m}`, scalene(m, state), m === "anterior" ? this.materials.sheerMuscle : this.materials.muscle, [3, 3]);
+    for (const n of brachialPlexus(state, rib)) add(`plexus-${n.name}`, n.points, n.pressed ? this.materials.pressedNerve : this.materials.nerve, [1, 1]);
+    for (const m of ["anterior", "middle"] as const) add(`scalenus-${m}`, scalene(m, state), m === "anterior" ? this.materials.sheerMuscle : rib ? this.materials.veiledMuscle : this.materials.muscle, [3, 3]);
+    if (rib) {
+      const { bone, band } = cervicalRib(rib);
+      add("cervical-rib", bone, this.materials.cervicalRib, [1.5, 1.5]);
+      if (band.length) add("cervical-rib-band", band, this.materials.paleTendon, [1, 1]);
+    }
     this.attach(ctx, "T1", sideOf(side, [20, 543, -15]), g);
   }
 

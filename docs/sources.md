@@ -1171,6 +1171,9 @@
 | 翼状肩甲 (長胸神経麻痺) の肩甲骨の位置 | 内側・上へ寄り、下角が内側へ。副神経麻痺では外側へ寄る | 一致 (全文) | [PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151) |
 | 同 自然経過 | 半年〜2 年で自然に回復する割合が高い | 一致 (全文)。9〜12 か月で待つのをやめる施設もある | [PMC12047578](https://pmc.ncbi.nlm.nih.gov/articles/PMC12047578)、[PMC10382883](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382883) (検索の抜粋) |
 | 大胸筋移行術の成績 | 26 例で前方挙上 112° → 149° | 一致 (全文。元の症例集積は未照合) | [PMC11931423](https://pmc.ncbi.nlm.nih.gov/articles/PMC11931423) |
+| 頸肋の Gruber 分類 | I 横突起をわずかに越える、II 第1肋骨に届かない、III 帯か軟骨でつながる、IV 骨でつながる | 総説の全文と一致。II と III の書き方が違う総説もある。Gruber の原著 (1869) は未照合 | [PMC13205449](https://pmc.ncbi.nlm.nih.gov/articles/PMC13205449)、[PMC9293487](https://pmc.ncbi.nlm.nih.gov/articles/PMC9293487) |
+| 頸肋の頻度 | 一般の約 1%、胸郭出口症候群の 5〜30% | 一致 (全文)。1% と 5〜9%、1.1% と 29.5% | [PMC13205449](https://pmc.ncbi.nlm.nih.gov/articles/PMC13205449)、[PMC10648912](https://pmc.ncbi.nlm.nih.gov/articles/PMC10648912) |
+| 頸肋切除の成績 | 第1肋骨を残した動脈型 10 例で 2 年後に再発なし。失敗は第1肋骨を切ると 24%、残すと 41% | 一致 (全文。後者の元の報告は未照合) | [PMC13231583](https://pmc.ncbi.nlm.nih.gov/articles/PMC13231583)、[PMC9293487](https://pmc.ncbi.nlm.nih.gov/articles/PMC9293487) |
 
 ## 作者が確認した推定値
 
