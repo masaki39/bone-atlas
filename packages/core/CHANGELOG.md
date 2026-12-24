@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `clay-shoveler-fracture` and `spinous-fragment-excision`, with `spinousProcessFracture`.
 - `femoral-neck-stress-compression`, `femoral-neck-stress-tension` and `femoral-neck-stress-fixation`, with `femoralNeckStress`.
 - `scapular-body-fracture` and `scapular-body-plating`, with `scapularBodyFracture` and the `scapularBodyPlate` implant.
 - Fixed inside-out surfaces on contoured plates, silicone MCP implants, the wrist prosthesis, hip osteophytes, OPLL and epidural collections. Implant geometry is now turned outward when it is attached.

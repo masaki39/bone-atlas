@@ -1,4 +1,4 @@
-import { cervicalTeardrop } from "../fracture";
+import { cervicalTeardrop, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { CERVICAL, fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
@@ -22,6 +22,9 @@ const TEARDROP: SceneSpec = {
   fractures: [cervicalTeardrop()],
   soft: { degenerated: ["C5"], cordCompression: { C5: 0.55, C6: 0.65 } },
 };
+/** 棘突起の裂離骨折 (C7) */
+const SHOVELER: SceneSpec = { fractures: [spinousProcessFracture("C7", { drop: 4, back: 3, tilt: 8 })] };
+const SHOVELER_FOCUS = ["C5", "C6", "C7", "T1", "T2"];
 const TEARDROP_REDUCED: SceneSpec = { fractures: [cervicalTeardrop(0.25)], soft: { degenerated: ["C5"] } };
 
 /** 環軸椎亜脱臼: C1 が前へずれ、少し前へ傾く。 */
@@ -736,6 +739,68 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       steps: ["The neck is forced back and the cord is pinched from front and back", "The neck springs back, but the centre of the cord stays damaged"],
       assumptions: ["The initial narrowing, and the extension (20° in total), ligament buckling and thinning of the cord", "The site (C5) and size of the damage; the real extent varies", "Cord swelling and damage to the disc and anterior longitudinal ligament are not drawn"],
     },
+  },
+  {
+    id: "clay-shoveler-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    name_ja: "棘突起の裂離骨折 (C7、シャベル作業者骨折)",
+    name_en: "Spinous process avulsion fracture (C7, clay shoveler's fracture)",
+    summary: "肩甲骨と首のうしろの筋が急に、またはくり返し引っ張って、C7 の棘突起の先が折れる。骨片は下・うしろへずれる。左から見た図。",
+    points: [
+      "C7 に最も多く、T1、C6 にも起こる。長くて細い棘突起に、僧帽筋や菱形筋などが付いている",
+      "土をシャベルで投げる作業で多かったことから名前が付いた。今はゴルフ・重量挙げ・投球などのスポーツでも起こる",
+      "横からの X 線で、棘突起を斜めに横切る線が見える。正面の X 線では、棘突起が二重に見える (二重棘突起像)",
+      "骨折は棘突起だけで、椎弓と靱帯が保たれていれば安定していて、神経の障害も起こさない。線が椎弓に及ぶものは別のけがとして調べる",
+      "安静と痛み止めで治す。頸椎の装具を 4〜6 週使うこともある。骨がつかないこともあるが、症状がなければそのままでよい",
+    ],
+    groups: ["cervical", "thoracic"],
+    focus: SHOVELER_FOCUS,
+    view: "left",
+    measures: [],
+    before: {},
+    after: SHOVELER,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と向き (棘突起の中ほどを通る平面で近似)", "骨片のずれ (下へ 4 mm、うしろへ 3 mm) と傾き (8°)", "筋と靱帯は描いていない"],
+    en: { name: "Spinous process avulsion fracture (C7, clay shoveler's fracture)", summary: "A sudden or repeated pull from the muscles of the shoulder blade and the back of the neck breaks off the tip of the C7 spinous process. The fragment moves down and back. Seen from the left.", points: [
+        "C7 is the most common level, followed by T1 and C6. Trapezius, the rhomboids and other muscles attach to these long, slender processes",
+        "It is named after labourers who threw clay with shovels. Today it also occurs in golf, weightlifting and throwing sports",
+        "The lateral radiograph shows an oblique line across the spinous process. On the frontal view the process looks doubled (double spinous process sign)",
+        "When only the spinous process is broken and the laminae and ligaments are intact, it is stable and does not harm the nerves. A line that reaches the lamina is a different injury and needs further imaging",
+        "Treatment is rest and pain relief, sometimes with a cervical brace for 4–6 weeks. The bone may not unite, but this needs no treatment if there are no symptoms",
+      ], beforeLabel: "Normal", afterLabel: "Fractured", assumptions: ["The position and direction of the fracture line, approximated by a plane through the middle of the process", "The displacement (4 mm down, 3 mm back) and tilt (8°) of the fragment", "Muscles and ligaments are not drawn"] },
+  },
+  {
+    id: "spinous-fragment-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "cervical",
+    name_ja: "つかない棘突起の骨片の切除 (C7)",
+    name_en: "Excision of an ununited spinous process fragment (C7)",
+    summary: "骨がつかずに痛みが長く続くとき、うしろから入って棘突起の先の骨片を取り除く。椎弓と、つながっている棘突起の根元は残す。左から見た図。",
+    points: [
+      "手術が要ることはまれ。骨のつき方が遅い、またはつかないために、強い痛みが続くときに考える",
+      "骨片をはがすときは、付いている筋と靱帯をできるだけ残して縫い合わせる",
+      "椎弓と椎間関節には触れないので、骨どうしを固定する必要はない",
+      "手術の報告は少数の症例だけで、どのくらい良くなるかははっきりしていない",
+    ],
+    groups: ["cervical", "thoracic"],
+    focus: SHOVELER_FOCUS,
+    view: "left",
+    measures: [],
+    before: SHOVELER,
+    after: { fractures: [spinousProcessFracture("C7", { removed: true })], showResected: false },
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: ["取り除く骨片の大きさ", "残った端の形 (平らな面で描いた)", "筋・靱帯の縫合は描いていない"],
+    en: { name: "Excision of an ununited spinous process fragment (C7)", summary: "When the bone fails to unite and pain persists, the fragment at the tip of the spinous process is removed from behind. The lamina and the attached base of the process are kept. Seen from the left.", points: [
+        "Surgery is rarely needed. It is considered for severe pain that persists with delayed union or nonunion",
+        "The attached muscles and ligaments are preserved as far as possible and repaired after the fragment is shelled out",
+        "The lamina and facet joints are not touched, so no fusion is needed",
+        "Only small numbers of operations have been reported, so how much it helps is not well established",
+      ], beforeLabel: "Before surgery", afterLabel: "Fragment removed", assumptions: ["The size of the fragment removed", "The shape of the remaining end, drawn as a flat surface", "Repair of the muscles and ligaments is not drawn"] },
   },
   {
     id: "cervical-teardrop-fracture",

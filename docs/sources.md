@@ -875,6 +875,10 @@
 | 大腿骨頸部の疲労骨折 (圧迫側) の安定と治療 | 頸部の幅の 50% まで安定、50% 以上は手術 | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
 | 大腿骨頸部の疲労骨折 (緊張側) の治療 | 完全骨折は手術、不全骨折は意見が分かれる、DHS を推奨 | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
 | 大腿骨頸部の疲労骨折の術後の荷重 | 6 週は免荷〜つま先接地、次の 6 週は部分荷重 | 一致 (全文) | [PMC6226070](https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070) |
+| 棘突起の裂離骨折の高位と安定性 | C7 に最多、T1・C6 にも。安定で神経の障害を起こさない | 一致 (全文) | [PMC11808239](https://pmc.ncbi.nlm.nih.gov/articles/PMC11808239)、[PMC11823846](https://pmc.ncbi.nlm.nih.gov/articles/PMC11823846) |
+| 棘突起の裂離骨折のずれと画像 | 棘突起の中ほどを斜めに横切る線、下・うしろへのずれ、二重棘突起像 | 一致 (全文)。ずれの量は推定 | [PMC11808239](https://pmc.ncbi.nlm.nih.gov/articles/PMC11808239) |
+| 棘突起の裂離骨折の装具 | 4〜6 週 | 一致 (全文) | [PMC11823846](https://pmc.ncbi.nlm.nih.gov/articles/PMC11823846) |
+| 棘突起の骨片の切除 | 骨のつき方が遅い・つかないために強い痛みが続くとき | 一致 (全文)。手術の手順の要点は一般的な記述で、個別の出典は未確認 | [PMC10477732](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477732) |
 
 ## 作者が確認した推定値
 

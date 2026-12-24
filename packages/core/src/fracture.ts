@@ -1114,6 +1114,18 @@ export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
 }
 
 /** C5 の椎体の前下の角の、三角形の骨片 (椎体の局所座標)。横突起は含めない (範囲は推定) */
+/** 棘突起の裂離骨折の面。棘突起の中ほどを、後ろ下がりに横切る (椎体の座標系の u・a を通る点。位置と向きは推定) */
+const SPINOUS_TIP = { C7: [-14, -40], T1: [-17, -42] } as const;
+/** 棘突起の先の裂離骨折 (シャベル作業者骨折)。drop・back: 先の骨片が下・うしろへずれる量 (mm)、tilt: 先が下がる角度 (度)、removed: 骨片を取り除いた状態 */
+export function spinousProcessFracture(bone: keyof typeof SPINOUS_TIP, m: { drop?: number; back?: number; tilt?: number; removed?: boolean } = {}): FractureSpec {
+  const [u, a] = SPINOUS_TIP[bone];
+  const n: Local = [0, -0.3, -0.954];
+  return {
+    bone,
+    fragments: [{ planes: [{ n, k: dot(n, [0, u, a]) }], pivot: [0, u, a], rotate: [-(m.tilt ?? 0), 0, 0], shift: [0, -(m.drop ?? 0), -(m.back ?? 0)], ...(m.removed && { removed: true }) }, { planes: [] }],
+  };
+}
+
 const TEARDROP: CutPlane[] = [{ n: [0, -0.68, 0.733], k: 4.4 }, { n: [1, 0, 0], k: -13 }, { n: [-1, 0, 0], k: -13 }];
 /** 頸椎の屈曲型の涙滴骨折 (C5)。amount: 1 で骨片が前へ 3 mm・下へ 1.5 mm 残り、傾く (推定)。0 で整復位 */
 export function cervicalTeardrop(amount = 1): FractureSpec {
