@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -715,6 +715,7 @@ export class Implants {
       case "anterolateral":
       case "hoffaScrew":
       case "ischialScrew":
+      case "trochlearTape":
       case "osAcromialeFixation":
       case "aiisScrew":
       case "hamstringAnchors":
@@ -1427,6 +1428,8 @@ export class Implants {
       }
       case "osAcromialeFixation":
         return this.addOsAcromialeFixation(ctx, spec.side, spec.part);
+      case "trochlearTape":
+        return this.addTrochlearTape(ctx, spec.side);
       case "ischialScrew": {
         const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
         const [entry, tip] = ISCHIAL_SCREWS[spec.index];
@@ -2345,6 +2348,19 @@ export class Implants {
     g.name = `os-acromiale-wire-${side}`;
     g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path.map(at), true, "centripetal"), 240, 0.6, 8, true), this.materials.ti));
     this.attach(ctx, bone, fromLocal(f, la), g);
+  }
+
+  /** 滑車形成術のテープと、その端を骨に押し込むアンカー 3 個 (太さ・位置は推定) */
+  private addTrochlearTape(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `trochlear-tape-${side}`;
+    const paths = TROCHLEAR_TAPES.map((t) => t.map((p) => v3(fromLocal(f, p))));
+    for (const p of paths) g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 60, 1.1, 10), this.materials.polyethylene));
+    const into = (d: Vec3) => v3(fromLocal(f, d)).sub(v3(fromLocal(f, [0, 0, 0])));
+    for (const [p, back] of [[paths[0][0], into([0, 0.85, -0.53])], [paths[0][4], into([0, 0, -1])], [paths[1][4], into([0, 0, -1])]]) g.add(cylinderBetween(p.clone().addScaledVector(back, -0.8), p.clone().addScaledVector(back, 9), 1.8, this.materials.ti));
+    this.attach(ctx, `femur_${side}`, fromLocal(f, TROCHLEAR_TAPES[0][0]), g);
   }
 
   /** ハムストリングの修復: 坐骨結節の 3 本のアンカーと、腱を押さえる糸 (本数・位置・向きは推定) */

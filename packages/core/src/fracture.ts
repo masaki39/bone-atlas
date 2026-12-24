@@ -3972,6 +3972,23 @@ export function patellofemoralJoint(side: Side, { lateral = 0, narrowing = 0, ti
   ];
 }
 
+/** 滑車形成術で、軟骨の付いた骨の薄い板を新しい溝へ押さえるテープ 2 本 (溝の下の端から、内側と外側の上の角へ。大腿骨の座標。位置は推定) */
+export const TROCHLEAR_TAPES: Local[][] = [
+  [[2, -398, -7], [-1, -393, 0], [-5, -386, 3.6], [-8, -380, 1.8], [-9, -373, 0.8]],
+  [[2, -398, -7], [7, -392, -0.5], [12, -386, 6.8], [15, -380, 9], [17, -373, 9]],
+];
+
+/**
+ * 大腿骨滑車の形成不全 (Dejour B 型) と、浅い溝から外側へ寄った膝蓋骨。
+ * bump: 溝の底と上の縁の盛り上がり (0〜1。1 で最大 8 mm)、lateral: 膝蓋骨が外側へずれる量 (mm)、tilt: 外側へ傾く角度 (度)、forward: 前へ押し出される量 (mm)
+ */
+export function trochlearDysplasia(side: Side, m: { bump?: number; lateral?: number; tilt?: number; forward?: number } = {}): FractureSpec[] {
+  return [
+    { bone: `femur_${side}`, bump: { center: [2, -384, 2], dir: [0, 0, 1], half: 0, radius: 25, rise: 8, swell: true, fine: true, amount: m.bump ?? 0 }, fragments: [{ planes: [] }] },
+    { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [0, m.tilt ?? 0, 0], shift: [m.lateral ?? 0, 0, m.forward ?? 0] }] },
+  ];
+}
+
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */
 export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   const [tip, apex, head, prox, dist] = ["femoral_lag_tip", "femoral_head_apex", "femoral_head_center", "femoral_shaft_prox", "femoral_shaft_dist"].map((id) => get(`${id}_${side}`));
