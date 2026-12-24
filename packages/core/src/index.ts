@@ -18,5 +18,6 @@ export { CBT_SCREW_LANDMARKS } from "./cbtScrew";
 export { PARS_SCREW_LANDMARKS } from "./parsScrew";
 export { UPPER_CERVICAL_LANDMARKS } from "./upperCervical";
 export * from "./scenarios";
+export { groupByRegion, relatedScenarios, searchScenarios, type RegionGroup } from "./find";
 export { drawnEstimate } from "./estimates";
 export { SCENARIO_TEXT_EN } from "./scenarios.en";
