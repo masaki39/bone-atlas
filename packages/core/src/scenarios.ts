@@ -2,8 +2,8 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
-import { bilateralRods, bilateralScrews, type CutSpec, type SceneSpec, type SectionSpec } from "./scene";
+import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
+import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
 import { EPIDURAL_SCENARIOS } from "./scenarios/epidural";
@@ -184,6 +184,9 @@ const SCHEUERMANN: SceneSpec = {
 
 // 側屈と回旋の組み合わせだけで矢状面の TK が約 11° 増えるので、その分も差し引いて TK を約 18° (正常 30°) にする
 const AIS_LENKE1: Pose = scoliosis([{ upper: "T5", lower: "T12", cobb: 50, convex: "R" }], { thoracicHypokyphosis: 24 });
+/** 椎体テザリング (T5–T12) で戻したカーブ。固定ではないので、胸椎の後弯の減りはほぼ残る */
+const tethered = (cobb: number): Pose => scoliosis([{ upper: "T5", lower: "T12", cobb, convex: "R" }], { thoracicHypokyphosis: 22 });
+const TETHER: ImplantSpec[] = [...vertebraRange("T5", "T12").map((bone): ImplantSpec => ({ kind: "tetherScrew", bone, side: "R" })), { kind: "tether", side: "R" }];
 
 const OVF_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "wedge", amount: 0.45 }], tint: { L1: "#f2b8a0" } };
 const BURST_L1: SceneSpec = {
@@ -1219,6 +1222,43 @@ const DEFS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION],
     beforeLabel: "Cobb 50°",
     afterLabel: "矯正後",
+  },
+  {
+    id: "vertebral-body-tethering",
+    category: "surgery",
+    topic: "correction",
+    region: "thoracic",
+    name_ja: "側弯症の椎体テザリング (成長を利用した矯正)",
+    name_en: "Vertebral body tethering for scoliosis",
+    summary: "背骨を固定せずに側弯を戻す手術。カーブの凸側 (ここでは右) の椎体に横からスクリューを入れ、ポリエチレンのひもでつないで張る。凸側の成長が抑えられ、凹側が伸びることで、成長とともにカーブがさらに小さくなる。",
+    points: [
+      "成長が残っている子どもが対象。アメリカでは、骨が未熟でカーブが 35–65° の側弯に承認されている",
+      "骨をつながないので、背骨の動きと成長を残せる可能性がある。スクリューは胸腔鏡を使って横から入れることが多い",
+      "57 人の報告では、カーブは平均 51° から手術直後に 25°、1 年で 16° になり、最後の観察では 23° だった",
+      "ひもが切れること (約 22%)、戻りすぎること (約 11%) がある。再手術は後方固定より多い",
+      "カーブが大きい・硬い人や、成長の終わりに近い人では、後方矯正固定術が標準",
+    ],
+    groups: ["thoracic", "lumbar", "pelvis", "cervical"],
+    focus: vertebraRange("T3", "L3"),
+    view: "anterior",
+    measures: m("Cobb", "TK", "C7-CSVL"),
+    before: { pose: AIS_LENKE1, overlays: ["coronal"] },
+    after: { pose: tethered(16), implants: TETHER, overlays: ["coronal"] },
+    steps: (before) => [
+      { ...before, implants: TETHER.filter((x) => x.kind === "tetherScrew") },
+      { pose: tethered(25), implants: TETHER, overlays: ["coronal"] },
+    ],
+    stepLabels: ["右胸から、凸側の椎体の横にスクリューを入れる", "ひもを張って、カーブを半分ほど戻す", "1 年ほどの成長で、カーブがさらに小さくなる"],
+    beforeLabel: "Cobb 50°",
+    afterLabel: "成長したあと",
+    assumptions: [STEP_ASSUMPTION, "戻る角度 (50° → 25° → 16°。57 人の平均に近い値を選んだ)。効き方は、残っている成長によって大きく違う", "スクリューの位置・太さ (約 5 mm) と、ひもの太さ (4 mm)。肋骨と肺は描いていない", "成長による椎体の形と背丈の変化は描かず、椎間の角度だけを変えている"],
+    en: { name: "Vertebral body tethering for scoliosis", summary: "Corrects scoliosis without fusing the spine. Screws are placed from the side into the vertebral bodies on the convex side of the curve (here the right) and joined by a polyethylene cord under tension. Growth is slowed on the convex side and continues on the concave side, so the curve shrinks further as the child grows.", points: [
+        "For children with growth remaining. In the United States it is approved for skeletally immature patients with curves of 35–65°",
+        "Because no bone is fused, motion and growth of the spine may be kept. The screws are usually placed from the side with a thoracoscope",
+        "In a report of 57 patients the mean curve went from 51° to 25° just after surgery and 16° at one year, and was 23° at the last follow-up",
+        "The cord may break (about 22%) or the curve may overcorrect (about 11%). Repeat surgery is more common than after posterior fusion",
+        "Posterior fusion remains the standard for large or stiff curves and for patients near the end of growth",
+      ], steps: ["Place screws into the sides of the bodies on the convex side, through the right chest", "Tension the cord to correct about half of the curve", "Over about a year of growth the curve shrinks further"], beforeLabel: "Cobb 50°", afterLabel: "After growth", assumptions: [STEP_ASSUMPTION_EN, "The correction (50° to 25° to 16°, chosen close to the means of 57 patients). The effect varies widely with the growth remaining", "The position and diameter of the screws (about 5 mm) and the cord (4 mm). The ribs and lungs are not drawn", "Changes in vertebral shape and height with growth are not drawn; only the angles between vertebrae change"] },
   },
   {
     id: "vcr",

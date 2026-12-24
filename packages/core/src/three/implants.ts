@@ -505,6 +505,7 @@ export class Implants {
     fascia: legMaterial(0xf0ece2),
     skin: legMaterial(0xe3bd9a),
     tendon: MATERIALS.tendon(),
+    tether: MATERIALS.tether(),
     meniscus: MATERIALS.meniscus(),
     tumor: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
     ganglion: new THREE.MeshStandardMaterial({ color: 0x8fc7d8, roughness: 0.25, transparent: true, opacity: 0.72 }),
@@ -832,6 +833,7 @@ export class Implants {
         out.set(0, 0, 1);
         break;
       case "plate":
+      case "tetherScrew":
         out.copy((object.userData.axis as THREE.Vector3 | undefined) ?? new THREE.Vector3(0, 0, 1));
         break;
       case "occipitalPlate":
@@ -875,6 +877,10 @@ export class Implants {
     switch (spec.kind) {
       case "screw":
         return this.addScrew(ctx, spec);
+      case "tetherScrew":
+        return this.addTetherScrew(ctx, spec.bone, spec.side);
+      case "tether":
+        return this.addTether(spec.side);
       case "occipitalPlate":
         return this.addOccipitalPlate(ctx);
       case "odontoidScrew":
@@ -1611,6 +1617,74 @@ export class Implants {
     this.attach(ctx, ownerBone, ctx.local(eid), body);
     const rodPoint = headCenter.clone().addScaledVector(dir, -hh / 2 + 3);
     this.screws.push({ side, bone: ownerBone, head: { bone: ownerBone, p: [rodPoint.x, rodPoint.y, rodPoint.z] }, cervical, tulip, home: tulip.position.clone() });
+  }
+
+  /** 椎体テザリングのスクリュー。椎体の中央の高さを、凸側の側面から反対側の皮質まで貫く (直径 6 mm。位置は推定) */
+  private addTetherScrew(ctx: SceneContext, bone: string, side: Side): void {
+    const f = ctx.frame(bone);
+    const geo = ctx.geometry?.(bone);
+    if (!f || !geo) return;
+    const s = side === "L" ? 1 : -1;
+    const [u, a] = [(f.uSup + f.uInf) / 2, (f.aAnt + f.aPost) / 2 + 1];
+    // 軌道の線が骨の面を貫く所のうち、左右の端
+    let [near, far] = [0, 0];
+    const corner = (i: number): Vec3 => {
+      const k = geo.index[i] * 3;
+      return toLocal(f, [geo.positions[k], geo.positions[k + 1], geo.positions[k + 2]]);
+    };
+    for (let i = 0; i < geo.index.length; i += 3) {
+      const [p, q, r] = [corner(i), corner(i + 1), corner(i + 2)];
+      const area = (q[1] - p[1]) * (r[2] - p[2]) - (r[1] - p[1]) * (q[2] - p[2]);
+      if (Math.abs(area) < 1e-9) continue;
+      const v = ((u - p[1]) * (r[2] - p[2]) - (r[1] - p[1]) * (a - p[2])) / area;
+      const w = ((q[1] - p[1]) * (a - p[2]) - (u - p[1]) * (q[2] - p[2])) / area;
+      if (v < 0 || w < 0 || v + w > 1) continue;
+      const l = s * (p[0] + v * (q[0] - p[0]) + w * (r[0] - p[0]));
+      near = Math.max(near, l);
+      far = Math.min(far, l);
+    }
+    if (near - far < 10) return;
+    const at = (l: number) => v3(fromLocal(f, [s * l, u, a]));
+    const g = new THREE.Group();
+    g.name = `tether-screw-${bone}`;
+    g.add(cylinderBetween(at(near + 1), at(far + 2), 2.6, this.materials.ti));
+    g.add(cylinderBetween(at(far + 2), at(far - 1), 2.6, this.materials.ti, 0.4));
+    // 椎体の面に当たる座金と、ひもを通す頭
+    g.add(cylinderBetween(at(near + 1.6), at(near - 0.4), 6, this.materials.ti));
+    g.add(cylinderBetween(at(near + 9), at(near + 1.5), 4.4, this.materials.ti));
+    const body = mergeParts(g, this.materials.ti);
+    body.name = g.name;
+    body.userData.axis = v3(f.left).multiplyScalar(s);
+    this.attach(ctx, bone, f.origin, body);
+    this.tetherHeads.push({ side, head: { bone, p: at(near + 6.5).toArray() } });
+  }
+
+  private readonly tetherHeads: { side: Side; head: Anchor }[] = [];
+  private readonly tethers: { side: Side; mesh: THREE.Mesh; key: string }[] = [];
+
+  private addTether(side: Side): void {
+    const mesh = new THREE.Mesh(undefined, this.materials.tether);
+    mesh.name = `tether-${side}`;
+    mesh.frustumCulled = false;
+    this.group.add(mesh);
+    this.tethers.push({ side, mesh, key: "" });
+  }
+
+  /** ひもは張っているので、頭のあいだをまっすぐ結ぶ。両端は頭から 6 mm 出す */
+  private updateTethers(ctx: SceneContext): void {
+    for (const t of this.tethers) {
+      const pts = this.tetherHeads.filter((h) => h.side === t.side).map((h) => anchorWorld(ctx, h.head)).sort((p, q) => q.y - p.y);
+      if (pts.length < 2) continue;
+      const key = pts.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|");
+      if (key === t.key) continue;
+      t.key = key;
+      const ext = (p: THREE.Vector3, q: THREE.Vector3) => p.clone().add(p.clone().sub(q).setLength(6));
+      const all = [ext(pts[0], pts[1]), ...pts, ext(pts[pts.length - 1], pts[pts.length - 2])];
+      const path = new THREE.CurvePath<THREE.Vector3>();
+      for (let i = 1; i < all.length; i++) path.add(new THREE.LineCurve3(all[i - 1], all[i]));
+      t.mesh.geometry.dispose();
+      t.mesh.geometry = new THREE.TubeGeometry(path, all.length * 12, 2, 12, false);
+    }
   }
 
   /** 後頭骨の正中のプレートとスクリュー、左右のロッドの受け。後頭骨と一緒に (環椎に付けて) 動かす。 */
@@ -6570,6 +6644,7 @@ export class Implants {
 
   update(ctx: SceneContext): void {
     this.updateRods(ctx);
+    this.updateTethers(ctx);
     this.updateCements(ctx);
     for (const s of this.struts) s.update(ctx);
     for (const update of this.vessels) update(ctx);
