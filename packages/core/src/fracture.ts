@@ -1047,11 +1047,32 @@ export function triplaneFracture(side: Side, amount = 0): FractureSpec[] {
 /** 脛骨結節のうしろへ続く成長軟骨の舌 (推定) */
 export const TUBERCLE_TONGUE: CutPlane[] = [TUBERCLE[0], { n: [0, -0.54, -1], k: -10.2 }, { n: [0, -1, 0], k: 17 }];
 
+/** 上腕骨近位の成長軟骨の高さと厚さ (上腕骨の座標の u)。大結節を含む近位の端の付け根 (位置は推定。実際は中央が高い山形) */
+export const PROXIMAL_HUMERAL_PHYSIS = { level: -17, thickness: 2 };
+/** Salter-Harris II 型で骨端に付いて残る、うしろ内側の骨幹端の三角の骨片 (大きさは推定) */
+const HUMERAL_METAPHYSEAL_WEDGE: CutPlane = { n: [-0.7, 0.4, -0.59], k: -5 };
+
+/**
+ * 小児の上腕骨近位の骨端線損傷 (Salter-Harris II 型)。大胸筋に引かれて、骨幹が前腕ごと前と内側へずれる。
+ * front・medial: 前・内側へのずれ (mm)、angle: 前へ凸の屈曲 (度)、head: 骨頭が腱板に引かれて外転する角度 (度)
+ */
+export function proximalHumeralPhysealFracture(side: Side, m: { front?: number; medial?: number; angle?: number; head?: number } = {}): FractureSpec[] {
+  const base = PROXIMAL_HUMERAL_PHYSIS.level - PROXIMAL_HUMERAL_PHYSIS.thickness;
+  const frame = `humerus_${side}`;
+  const head = { pivot: [0, 0, 0] as Local, rotate: [0, 0, m.head ?? 0] as Local };
+  const shaft: FragmentSpec = { planes: [], pivot: [8, base, -10], rotate: [m.angle ?? 0, 0, 0], shift: [-(m.medial ?? 0), m.angle ? -2 : 0, m.front ?? 0] };
+  return [
+    { bone: frame, fragments: [{ planes: [{ n: [0, 1, 0], k: base }], ...head }, { planes: [HUMERAL_METAPHYSEAL_WEDGE], ...head }, shaft] },
+    ...["ulna", "radius"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [shaft] })),
+  ];
+}
+
 /**
  * 成長軟骨の板。骨を level から thickness だけ薄く切り出す。cells: 骨折で分かれる部分ごとの範囲 (なければ全体)、
  * center: 骨の面からはみ出させるときに広げる中心 (外側, 前)。移行期の脛骨は、最後まで開いている外側だけを描く (範囲は推定)
  */
 export const GROWTH_PLATES = {
+  humerus: { bone: "humerus", frame: "humerus", ...PROXIMAL_HUMERAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   femur: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   radius: { bone: "radius", frame: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   tubercle: { bone: "tibia", frame: "tibia", ...PROXIMAL_TIBIAL_PHYSIS, cells: [[flip(TUBERCLE[0])]] as CutPlane[][], center: null as [number, number] | null },

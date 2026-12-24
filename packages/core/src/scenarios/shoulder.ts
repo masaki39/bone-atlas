@@ -1,4 +1,4 @@
-import { acromioplasty, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { proximalHumeralPhysealFracture, acromioplasty, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -24,6 +24,9 @@ const CYST_FOCUS = ["greater_tuberosity_L", "humeral_head_apex_L", "humeral_epic
 const CYST_BASE: SceneSpec = { soft: none, ghost: ["humerus_L"] };
 const boneCyst: SceneSpec = { ...CYST_BASE, fractures: cysticHumerus("L"), jointLigaments: [{ kind: "humeralBoneCyst", side: "L" }] };
 
+/** 小児の上腕骨近位の骨端線損傷 (左)。前外側から見る */
+const PHYSIS: SceneSpec = { soft: none, heading: 50, implants: [{ kind: "growthPlate", side: "L", at: "humerus" }] };
+const physisBroken: SceneSpec = { ...PHYSIS, fractures: proximalHumeralPhysealFracture("L", { front: 20, medial: 6, angle: 18, head: 8 }) };
 const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
 const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
 
@@ -276,6 +279,74 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment", "The number (4), position and size of the anchors and the path of the sutures", "In practice the inner anchors are often placed before the fragment is reduced"],
     },
+  },
+  {
+    id: "proximal-humeral-physeal-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    name_ja: "小児の上腕骨近位の骨端線損傷 (左、Salter-Harris II 型)",
+    name_en: "Proximal humeral physeal fracture in a child (left, Salter-Harris II)",
+    summary: "成長軟骨 (青) の所で折れ、うしろ内側の三角の骨片が骨頭に付いて残る。骨幹は大胸筋に引かれて前と内側へずれる。左の肩を前外側から見た図。",
+    points: [
+      "上腕骨の長さの成長の 80% は、この成長軟骨で起こる。そのため、ずれが残っても直る力がとても強い",
+      "上腕骨近位の骨折は 10〜14 歳に多い。思春期では骨端線の損傷が増え、ほとんどが Salter-Harris I 型か II 型",
+      "Neer-Horwitz 分類は骨幹の幅に対するずれで分ける。I 型は 5 mm 未満、II 型は 1/3 まで、III 型は 2/3 まで、IV 型はそれ以上 (図は IV 型)",
+      "I・II 型は三角巾などで治す。10 歳未満では、大きくずれていても手術をしないで治ることが多い",
+      "10〜13 歳の手術の基準は定まっていない。13 歳以上の III・IV 型は、手術のほうが成績がよいとされる",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: PHYSIS,
+    after: physisBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨片の動き (骨幹が前へ 20 mm、内側へ 6 mm、前へ凸に 18° 曲がる。骨頭は 8° 傾く)", "三角の骨片の大きさ", "成長軟骨は平らな板とした (実際は中央が高い山形)。骨は成人のモデル"],
+    en: { name: "Proximal humeral physeal fracture in a child (left, Salter-Harris II)", summary: "The bone separates through the growth plate (blue), and a triangular piece at the back and inner side stays with the head. The pectoralis major pulls the shaft forward and inward. The left shoulder is seen from the front and outer side.", points: [
+        "This growth plate provides 80% of the growth in length of the humerus, so remaining displacement has a very strong capacity to correct",
+        "Proximal humerus fractures peak at 10 to 14 years. Growth plate injuries become more common in adolescence, almost always Salter-Harris type I or II",
+        "The Neer-Horwitz grade compares displacement with the width of the shaft: I under 5 mm, II up to a third, III up to two thirds, IV more (shown here)",
+        "Grades I and II are treated in a sling. Under 10 years of age, even large displacement often heals well without surgery",
+        "Between 10 and 13 years the threshold for surgery is not settled. From 13 years, surgery is reported to give better results in grades III and IV",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The movement of the fragments (shaft 20 mm forward and 6 mm inward with 18° of forward-pointing angulation, head tilted 8°)", "The size of the triangular fragment", "The growth plate is drawn as a flat disc (in reality it is peaked in the middle). The bones are adult models"] },
+  },
+  {
+    id: "proximal-humeral-physeal-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "shoulder",
+    name_ja: "上腕骨近位の骨端線損傷の弾性髄内釘固定 (左)",
+    name_en: "Elastic nailing of a proximal humeral physeal fracture (left)",
+    summary: "切開せずに骨折を戻し、肘の上の外側から細くしなる釘を 2 本、骨頭まで通す。上腕骨は透かし、左の腕を前外側から見た図。",
+    points: [
+      "ずれの大きい (III・IV 型) 年長の子どもで、整復した位置が保てないときなどに行う",
+      "皮膚から鋼線を刺して留める方法もあり、成績は同じくらい。鋼線は手術が短く、釘はしっかり固定できるが手術が長い",
+      "合併症は釘が 7%、鋼線が 9% と差がなかった。成長軟骨が早く閉じて腕の長さに差が出ることは、鋼線のほうが多かった",
+      "上腕二頭筋の長頭腱や骨膜がはさまると、引いても戻らない。そのときは切開する",
+      "鋼線は 3〜4 週で抜く。それまでは三角巾などで固定する",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: CYST_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...physisBroken, ghost: ["humerus_L"] },
+    steps: (_, after) => [0, 1].map((n) => ({ ...after, implants: after.implants!.slice(0, n + 1) })),
+    after: { ...PHYSIS, ghost: ["humerus_L"], fractures: proximalHumeralPhysealFracture("L"), implants: [...PHYSIS.implants!, { kind: "humeralElasticNail", side: "L", index: 1 }, { kind: "humeralElasticNail", side: "L", index: 2 }] },
+    stepLabels: ["腕を引いて外へ上げ、骨折を戻す", "外側の肘の上から 1 本目を骨頭まで通す", "2 本目を反対に曲げて通す"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の動き", "釘の太さ (3 mm) と通り道。このモデルの髄腔に合わせて決めた", "成長軟骨は平らな板とした。骨は成人のモデル"],
+    en: { name: "Elastic nailing of a proximal humeral physeal fracture (left)", summary: "The fracture is reduced without opening it, and two thin, flexible nails are passed from above the outer elbow into the head. The humerus is drawn transparent and the left arm is seen from the front and outer side.", points: [
+        "Used in older children with large displacement (grades III and IV), for example when the reduction does not hold",
+        "Percutaneous wires are an alternative with comparable results. Wires take less operating time, nails give firmer fixation but take longer",
+        "Complication rates did not differ (7% with nails, 9% with wires). Early closure of the growth plate with a difference in arm length was more frequent with wires",
+        "If the long head of the biceps or periosteum is trapped, traction does not reduce the fracture and it must be opened",
+        "Wires are removed after 3 to 4 weeks. Until then the arm is kept in a sling or shoulder immobiliser",
+      ], steps: ["Reduce the fracture by traction and abduction of the arm", "Pass the first nail up from above the outer elbow into the head", "Pass a second nail with the opposite bend"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the fragments", "The thickness (3 mm) and path of the nails, fitted to the canal of this model", "The growth plate is drawn as a flat disc. The bones are adult models"] },
   },
   {
     id: "humeral-shaft-fracture",
