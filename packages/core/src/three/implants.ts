@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -715,6 +715,8 @@ export class Implants {
       case "anterolateral":
       case "hoffaScrew":
       case "ischialScrew":
+      case "weilScrew":
+      case "plantarPlateSutures":
       case "trapeziumScrew":
       case "trochlearTape":
       case "osAcromialeFixation":
@@ -748,6 +750,7 @@ export class Implants {
       case "peronealTendons":
       case "firstCompartment":
       case "plantarFascia":
+      case "plantarPlate":
       case "mortonNerve":
       case "tarsalCoalition":
       case "retinaculumAnchors":
@@ -1437,6 +1440,14 @@ export class Implants {
         if (f) this.addHeadlessAlong(ctx, `trapezium_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 2, `trapezium-screw${spec.index}-${spec.side}`);
         return;
       }
+      case "weilScrew": {
+        const f = limbAxes(ctx.atlas, `ray2_${spec.side}`);
+        const [entry, tip] = WEIL_SCREW;
+        if (f) this.addLagScrewAlong(ctx, `metatarsal2_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 2, `weil-screw-${spec.side}`);
+        return;
+      }
+      case "plantarPlateSutures":
+        return this.addPlantarPlateSutures(ctx, spec.side);
       case "ischialScrew": {
         const f = limbAxes(ctx.atlas, `hip_${spec.side}`);
         const [entry, tip] = ISCHIAL_SCREWS[spec.index];
@@ -1536,6 +1547,8 @@ export class Implants {
         return this.addTarsalCoalition(ctx, spec.side, !!spec.released);
       case "mortonNerve":
         return this.addMortonNerve(ctx, spec.side, !!spec.swollen, !!spec.torn, !!spec.released);
+      case "plantarPlate":
+        return this.addPlantarPlate(ctx, spec.side, !!spec.torn);
       case "plantarFascia":
         return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "firstCompartment":
@@ -2769,6 +2782,30 @@ export class Implants {
     g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
     g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 77 ? 1 : 1.5)), 14, 1), this.materials.ti));
     this.attach(ctx, `humerus_${side}`, fromLocal(f, [15, -150, 0]), g);
+  }
+
+  /** 第2趾の MTP 関節の足底板。骨頭に付いて動く。torn は基節骨の付け根で切れて、先が離れた状態 */
+  private addPlantarPlate(ctx: SceneContext, side: Side, torn: boolean): void {
+    const f = limbAxes(ctx.atlas, `ray2_${side}`);
+    if (!f) return;
+    const line = torn ? PLANTAR_PLATE.slice(0, -2) : PLANTAR_PLATE;
+    const mesh = new THREE.Mesh(bellyTube(line.map((p) => ({ p: v3(fromLocal(f, p)), w: 4.8, h: 1 })), v3(f.left), [1.5, 1.5]), this.materials.paleTendon);
+    mesh.name = `plantar-plate-${side}`;
+    this.attach(ctx, `metatarsal2_${side}`, fromLocal(f, [0, -3, 2]), mesh);
+  }
+
+  /** 足底板を縫い付ける糸。基節骨の 2 本の骨孔を通し、背側で結ぶ */
+  private addPlantarPlateSutures(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `ray2_${side}`);
+    if (!f) return;
+    const at = (q: Vec3) => v3(fromLocal(f, q));
+    const g = new THREE.Group();
+    g.name = `plantar-plate-sutures-${side}`;
+    const [a, b] = PLANTAR_PLATE_TUNNELS;
+    const loops: Vec3[][] = [a, b].map(([low, high]) => [[low[0], -8, 6.2], [low[0], -4.6, 9.8], low, high]);
+    for (const q of [...loops, [a[1], [(a[1][0] + b[1][0]) / 2, 10.4, 11.8] as Vec3, b[1]]])
+      for (let i = 1; i < q.length; i++) g.add(cylinderBetween(at(q[i - 1]), at(q[i]), 0.4, this.materials.polyethylene));
+    this.attach(ctx, `toe2_${side}`, fromLocal(f, a[0]), g);
   }
 
   /** フライバーグ病の楔状骨切りを留める 2 本の鋼線。中足骨の背側から骨頭の底側へ (位置と太さは推定) */

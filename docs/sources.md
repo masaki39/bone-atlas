@@ -958,6 +958,12 @@
 | 大菱形骨骨折の手術の目安と関節症 | 段差 2 mm 超か CM 関節の脱臼。11 例中 5 例に関節症の変化 | 一致 (全文) | [PMC9663527](https://pmc.ncbi.nlm.nih.gov/articles/PMC9663527) |
 | 中手骨間の鋼線を抜く時期 | 4〜6 週 | 一致 (全文) | [PMC5841103](https://pmc.ncbi.nlm.nih.gov/articles/PMC5841103) |
 | 大菱形骨の稜の骨折の受傷の仕方 | 手をついて転ぶことが多い。見逃されやすい | 一致 (全文) | [PMC13541964](https://pmc.ncbi.nlm.nih.gov/articles/PMC13541964) |
+| 足底板の大きさ | 長さ 19 mm、厚さ 2 mm | 一致 (全文) | [PMC8725526](https://pmc.ncbi.nlm.nih.gov/articles/PMC8725526) |
+| 足底板の断裂の引き出しテストと交差趾 | 感度 80.6%・特異度 99.8%。交差趾は感度 8.0%・特異度 88.9% | 一致 (全文) | [PMC12427879](https://pmc.ncbi.nlm.nih.gov/articles/PMC12427879) |
+| 足底板の断裂の程度分類 | I 度は 50% 未満、II 度は 50% 超の横断裂、III 度は縦の断裂 | 一致 (全文) | [PMC13688609](https://pmc.ncbi.nlm.nih.gov/articles/PMC13688609) |
+| 足底板の修復の成績と荷重の時期 | 引き出しテスト陽性 96% → 2 年後 2% (53 関節)。普段の靴 10〜12 週、全荷重の運動 12〜16 週 | 一致 (全文) | [PMC13688609](https://pmc.ncbi.nlm.nih.gov/articles/PMC13688609) |
+| ワイル骨切りの浮き趾 | 平均 36% | 一致 (全文) | [PMC4653840](https://pmc.ncbi.nlm.nih.gov/articles/PMC4653840) |
+| 重い足底板の断裂での長趾屈筋腱移行 | III・IV 度の慢性例で選ばれる | 一致 (全文) | [PMC12199964](https://pmc.ncbi.nlm.nih.gov/articles/PMC12199964) |
 
 ## 作者が確認した推定値
 
