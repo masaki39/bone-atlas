@@ -13,6 +13,8 @@ export interface SceneContext {
   /** 骨の上の点 (骨ローカル = atlas 座標) が乗っている座標系。切除で分かれた部分も考える。 */
   segmentFor(bone: string, p: Vec3): THREE.Object3D;
   frame(bone: string): VertebraFrame | null;
+  /** 初期の形の骨の上の点を、骨の曲がり (`FractureSpec.bend` など) のあとの骨ローカル座標へ */
+  bend(bone: string, p: Vec3): Vec3;
   /** 骨が読み込まれていて表示中か */
   visible(bone: string): boolean;
   /** ワールドからシーンルートの座標へ (overlay と同じ座標) */

@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -1275,7 +1275,9 @@ export class Implants {
       case "tibialPhysisPin":
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
       case "guidedGrowthPlate":
-        return this.addGuidedGrowthPlate(ctx, spec.side);
+        return this.addGuidedGrowthPlate(ctx, spec.side, spec.bone);
+      case "physealBar":
+        return this.addPhysealBar(ctx, spec.side, !!spec.fat);
       case "metaphysealScrew":
         return this.addLagScrew(ctx, `femoral_metaphyseal_screw${spec.index}_${spec.side}`, `femoral_metaphyseal_screw${spec.index}_tip_${spec.side}`, 6.5, `metaphyseal-screw-${spec.index}-${spec.side}`);
       case "hemiHamateScrew":
@@ -3620,7 +3622,7 @@ export class Implants {
       const pos = part.getAttribute("position");
       for (let i = 0; i < pos.count; i++) {
         const [l, u, a] = toLocal(f, [pos.getX(i), pos.getY(i), pos.getZ(i)]);
-        pos.setXYZ(i, ...fromLocal(f, [cl + (l - cl) * 1.05, u, ca + (a - ca) * 1.07]));
+        pos.setXYZ(i, ...ctx.bend(bone, fromLocal(f, [cl + (l - cl) * 1.05, u, ca + (a - ca) * 1.07])));
       }
       const mesh = new THREE.Mesh(part, this.materials.meniscus);
       mesh.name = `growth-plate-${name}-${label}-${side}`;
@@ -3629,12 +3631,14 @@ export class Implants {
   }
 
   /** 成長軟骨をまたぐ 2 穴のプレート。スクリューは骨端と骨幹端に 1 本ずつ (大きさは推定) */
-  private addGuidedGrowthPlate(ctx: SceneContext, side: Side): void {
-    const ids = [1, 2].map((i) => `guided_growth_screw${i}_${side}`);
-    if (!ids.every((x) => ctx.atlas.landmarks.has(x))) return;
-    ids.forEach((x, i) => this.addLagScrew(ctx, x, `guided_growth_screw${i + 1}_tip_${side}`, 4.5, `guided-growth-screw-${i + 1}-${side}`));
-    const [a, b] = ids.map((x) => v3(ctx.local(x)));
-    const tip = v3(ctx.local(`guided_growth_screw1_tip_${side}`));
+  private addGuidedGrowthPlate(ctx: SceneContext, side: Side, at: "femur" | "tibia" = "tibia"): void {
+    const bone = `${at}_${side}`;
+    const frame = limbAxes(ctx.atlas, `tibia_${side}`);
+    const ids = [1, 2].map((i) => `guided_growth_screw${i}`);
+    if (!frame || !ids.every((x) => ctx.atlas.landmarks.has(`${x}_${side}`))) return;
+    const screws = at === "femur" ? FEMORAL_GROWTH_SCREWS.map((s) => s.map((p) => v3(ctx.bend(bone, fromLocal(frame, p))))) : ids.map((x) => [x, `${x}_tip`].map((id) => v3(ctx.local(`${id}_${side}`))));
+    screws.forEach(([entry, end], i) => this.addLagScrewAlong(ctx, bone, entry, end, 4.5, `guided-growth-screw-${i + 1}-${side}`));
+    const [[a, tip], [b]] = screws;
     const along = b.clone().sub(a);
     const length = along.length();
     along.normalize();
@@ -3655,7 +3659,31 @@ export class Implants {
     g.name = `guided-growth-plate-${side}`;
     g.userData.axis = out.clone();
     g.add(mesh);
-    this.attach(ctx, `tibia_${side}`, a.toArray(), g);
+    this.attach(ctx, bone, a.toArray(), g);
+  }
+
+  /** 成長軟骨の外側をまたぐ骨の橋 (骨の面からすこしはみ出させる)。fat: 橋を削った穴に詰めた脂肪 */
+  private addPhysealBar(ctx: SceneContext, side: Side, fat: boolean): void {
+    const bone = `femur_${side}`;
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    const g = ctx.geometry?.(bone);
+    if (!f || !g) return;
+    const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Float32Array.from(g.positions), 3)).setIndex([...Array.from(g.index)]);
+    src.computeVertexNormals();
+    const tree = fractureTree({ bone, fragments: [{ planes: physealBarPlanes() }] });
+    for (const [label, part] of cutSolid(g.positions, src.getAttribute("normal").array, g.index, tree, f)) {
+      if (fragmentIndex(label) !== 0) continue;
+      const pos = part.getAttribute("position");
+      const k = fat ? 1 : 1.03;
+      for (let i = 0; i < pos.count; i++) {
+        const [l, u, a] = toLocal(f, [pos.getX(i), pos.getY(i), pos.getZ(i)]);
+        pos.setXYZ(i, ...ctx.bend(bone, fromLocal(f, [l * k, u, (a + 6) * k - 6])));
+      }
+      part.computeVertexNormals();
+      const mesh = new THREE.Mesh(part, fat ? this.materials.fat : this.materials.coalition);
+      mesh.name = `physeal-bar-${side}`;
+      this.attach(ctx, bone, ctx.bend(bone, fromLocal(f, [-10, 40, 0])), mesh);
+    }
   }
 
   /** 小児の骨折の鋼線 (肘は太さ 1.8 mm。PMC6335593)。皮膚の外に出す分として、刺入点の外へ 12 mm (外側顆では 7 mm) 延ばす (推定) */

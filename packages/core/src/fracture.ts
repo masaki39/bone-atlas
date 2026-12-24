@@ -520,6 +520,36 @@ export function distalFemoralPhysealFracture(side: Side, m: { valgus?: number; l
   ];
 }
 
+/** 成長が曲がりに変わる範囲と、骨の橋の内側の縁、橋を削る深さの範囲 (膝の座標系。mm。推定) */
+const BAR = { from: 72, to: 56, edge: 16, top: 56, bottom: 47 };
+
+/** 大腿骨遠位の外側にできた骨の橋 (成長軟骨をまたぐ所) の範囲。valgus だけ曲がったあとの向きに合わせる */
+export function physealBarPlanes(valgus = 0): CutPlane[] {
+  const r = (valgus * Math.PI) / 180;
+  const mid = (BAR.from + BAR.to) / 2;
+  return [{ n: [1, 0, 0], k: BAR.edge }, { n: [0, 1, 0], k: BAR.bottom }, { n: [0, -1, 0], k: -BAR.top }].map(({ n, k }) => {
+    const n2: Local = [n[0] * Math.cos(r) - n[1] * Math.sin(r), n[0] * Math.sin(r) + n[1] * Math.cos(r), 0];
+    return { n: n2, k: k - n[1] * mid + n2[1] * mid };
+  });
+}
+
+/**
+ * 大腿骨遠位の外側の成長が骨の橋で止まり、内側だけが伸びて外反した膝。
+ * valgus: 外反 (度)、resected: 橋を外側から削り取ったあと。角度と範囲は推定
+ */
+export function physealBar(side: Side, m: { valgus?: number; resected?: boolean } = {}): FractureSpec[] {
+  const { valgus = 0, resected } = m;
+  const bend = { from: BAR.from, to: BAR.to, angle: valgus };
+  const frame = `tibia_${side}`;
+  return [
+    { bone: `femur_${side}`, frame, bend, osteotomy: true, fragments: [...(resected ? [{ planes: physealBarPlanes(valgus), removed: true }] : []), { planes: [] }] },
+    ...["tibia", "fibula", "patella", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, bend, osteotomy: true, fragments: [{ planes: [] }] })),
+  ];
+}
+
+/** 大腿骨遠位の内側の成長軟骨をまたぐ 2 穴プレートのスクリュー (骨端・骨幹端の入口と先。膝の座標系。推定) */
+export const FEMORAL_GROWTH_SCREWS: [Local, Local][] = [[[-39.5, 40, 4], [-14, 40, 4]], [[-23.5, 67, 4], [1, 67, 4]]];
+
 /** 小児の脛骨近位の成長軟骨 (下腿の座標系での近位の面の高さと、厚さ。推定)。結節のうしろへ舌のように続く */
 export const PROXIMAL_TIBIAL_PHYSIS = { level: -15, thickness: 2 };
 /** 脛骨結節の裂離で外れる部分: 結節のうしろを斜めに上がる面と、骨端を縦に割って関節面へ抜ける面 (推定) */
@@ -1075,6 +1105,7 @@ export function proximalHumeralPhysealFracture(side: Side, m: { front?: number; 
 export const GROWTH_PLATES = {
   humerus: { bone: "humerus", frame: "humerus", ...PROXIMAL_HUMERAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   femur: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
+  femurBar: { bone: "femur", frame: "tibia", ...DISTAL_FEMORAL_PHYSIS, cells: [[{ n: [-1, 0, 0], k: -BAR.edge }]] as CutPlane[][], center: [0, -6] as [number, number] | null },
   radius: { bone: "radius", frame: "radius", ...DISTAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
   tubercle: { bone: "tibia", frame: "tibia", ...PROXIMAL_TIBIAL_PHYSIS, cells: [[flip(TUBERCLE[0])]] as CutPlane[][], center: null as [number, number] | null },
   tibia: { bone: "tibia", frame: "tibia", ...PROXIMAL_TIBIAL_PHYSIS, cells: [[]] as CutPlane[][], center: null as [number, number] | null },
