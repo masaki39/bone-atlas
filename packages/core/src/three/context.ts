@@ -64,6 +64,8 @@ export const MATERIALS = {
   /** 脊髄の中の空洞にたまった髄液 */
   syrinx: () => new THREE.MeshStandardMaterial({ color: 0x3f86d6, roughness: 0.35 }),
   cerebellum: () => new THREE.MeshStandardMaterial({ color: 0xd9a08f, roughness: 0.7 }),
+  /** 椎体テザリングのひも (ポリエチレン) */
+  tether: () => new THREE.MeshStandardMaterial({ color: 0x3fa9f5, roughness: 0.55 }),
   /** 硬膜の継ぎ当て */
   duraPatch: () => new THREE.MeshStandardMaterial({ color: 0xe6dcc0, roughness: 0.8, side: THREE.DoubleSide }),
   cyst: () => new THREE.MeshStandardMaterial({ color: 0x35b8a6, roughness: 0.35 }),

@@ -758,6 +758,11 @@
 | 同 後頭骨を切る範囲 | 3 cm × 3 cm | 一致 (全文) | [PMC6126299](https://pmc.ncbi.nlm.nih.gov/articles/PMC6126299) |
 | 同 合併症 | 髄液の漏れと貯留。おもに硬膜形成の例 | 一致 (全文) | [PMC12802366](https://pmc.ncbi.nlm.nih.gov/articles/PMC12802366) |
 | 空洞が縮むまでの期間 | 減圧後の中央値 3.6 か月 (画面では「数か月」) | 検索の要約で確認 (全文は読めていない) | [PMC4294217](https://pmc.ncbi.nlm.nih.gov/articles/PMC4294217) |
+| 椎体テザリングの適応 | 米国の承認: 骨が未熟、Cobb 35–65° | 一致 (全文) | [PMC9125003](https://pmc.ncbi.nlm.nih.gov/articles/PMC9125003) |
+| 同 しくみ | 凸側をポリエチレンのひもで締め、非対称の成長を起こす | 一致 (全文) | [PMC10587225](https://pmc.ncbi.nlm.nih.gov/articles/PMC10587225) |
+| 同 カーブの変化 | 57 人。51° → 24.6° (直後) → 16.3° (1 年) → 23° (最後) | 一致 (全文) | [PMC7954148](https://pmc.ncbi.nlm.nih.gov/articles/PMC7954148) |
+| 同 合併症 | ひもの断裂 21.9%、過矯正 約 11.4% | 一致 (全文) | [PMC10587225](https://pmc.ncbi.nlm.nih.gov/articles/PMC10587225) |
+| 同 後方固定との比較 | 再手術が多い。大きい・硬いカーブや成長の終わりでは後方固定が標準 | 一致 (全文) | [PMC12525045](https://pmc.ncbi.nlm.nih.gov/articles/PMC12525045) |
 
 ## 作者が確認した推定値
 
