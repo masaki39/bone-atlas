@@ -1,3 +1,4 @@
+import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
@@ -117,6 +118,14 @@ const THUMB_COMPLEX = thumbMp({ extension: 12, proximal: 8, dorsal: 13.5 }, "tra
 const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)], jointLigaments: [{ kind: "thumbUcl", side: "R", torn: true }] };
 
 /** 母指 CM 関節 (左)。手のひらの側を、親指の側へ回って見る */
+/** 母指多指症 (右)。余った橈側の母指を黄色で描く */
+const POLY: SceneSpec = { soft: none, heading: 40, ghost: [2, 3, 4, 5].flatMap((i) => [`metacarpal${i}_R`, `finger${i}_R`]) };
+/** 鋼線が見えるように、母指の骨も薄くする */
+const POLY_WIRED: SceneSpec = { ...POLY, ghost: [...POLY.ghost!, "metacarpal1_R", "finger1_R"], fractures: reconstructedThumb("R"), implants: [{ kind: "polydactylyWire", side: "R" }] };
+const POLY_FOCUS = ["epl5_R", "epl12_R", "epl15_R"];
+const poly = (type: WasselType): SceneSpec => ({ ...POLY, fractures: duplicatedThumb("R", type), jointLigaments: [{ kind: "extraThumb", side: "R", wassel: type }] });
+const WASSEL_COLOR_NOTE = "余った母指は、同じ手の母指の骨を写して縮めたもの。大きさ・角度・離れ方は推定";
+const WASSEL_COLOR_NOTE_EN = "The extra thumb is a scaled copy of the same hand's thumb bones. Its size, angle and spacing are estimates";
 const CMC: SceneSpec = { soft: none, heading: 35 };
 const CMC_FOCUS = ["radial_styloid_L", "thumb_mp_L", "fcr8_L", "fcr6_L", "thumb_ucl_anchor_L"];
 const CMC_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[2, 3, 4, 5].map((i) => `finger${i}_L`)];
@@ -1647,6 +1656,131 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the amount of deformity", "The length and width of the plate and the diameter (2 mm), number and position of the screws"],
+    },
+  },
+  {
+    id: "thumb-polydactyly-wassel-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "母指多指症の Wassel 分類 (右)",
+    name_en: "Wassel classification of thumb duplication (right)",
+    summary: "どの骨の高さから 2 本に分かれるかで、先のほうから I〜VI 型に分ける。途中で枝分かれするものが奇数の型、根元から 2 本あるものが偶数の型。VII 型は、節が 3 つある母指を伴うもの。黄色が余った母指。",
+    points: [
+      "I 型は末節骨の枝分かれ、II 型は末節骨が 2 本",
+      "III 型は基節骨の枝分かれ、IV 型は基節骨から先が 2 本。IV 型がいちばん多く、半分以上を占める",
+      "V 型は第1中手骨の枝分かれ、VI 型は中手骨から先が 2 本",
+      "VII 型は 3 つの節をもつ母指 (三指節母指) を伴う。どの高さで分かれるかは決まっておらず、図はその 1 例",
+      "幼い子では、軟骨でつながっている部分が X 線に写らない。I 型が II 型に見えることがある",
+    ],
+    groups: ["hand"],
+    hidden: LEFT_ARM,
+    focus: POLY_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: POLY,
+    steps: () => ([1, 2, 3, 4, 5, 6] as const).map(poly),
+    after: poly(7),
+    stepLabels: ["I 型: 末節骨が枝分かれ", "II 型: 末節骨が 2 本", "III 型: 基節骨が枝分かれ", "IV 型: 基節骨から先が 2 本", "V 型: 中手骨が枝分かれ", "VI 型: 中手骨から先が 2 本", "VII 型: 節が 3 つある母指を伴う"],
+    beforeLabel: "正常",
+    afterLabel: "VII 型",
+    assumptions: ["型を並べて見せるための図で、I 型から VII 型へ順に進むという意味ではない", WASSEL_COLOR_NOTE, "大人の骨で描いた。残る母指の細さ・関節の変形・爪・腱は描いていない"],
+    en: {
+      name: "Wassel classification of thumb duplication (right)",
+      summary: "Types I to VI are counted from the tip by the bone at which the thumb divides. Odd types fork partway along a bone and even types have two complete bones. Type VII includes a thumb with three phalanges. The extra thumb is yellow.",
+      points: [
+        "Type I is a forked distal phalanx and type II is two distal phalanges",
+        "Type III is a forked proximal phalanx and type IV is two thumbs from the proximal phalanx on. Type IV is the most common, at more than half of cases",
+        "Type V is a forked first metacarpal and type VI is two thumbs from the metacarpal on",
+        "Type VII includes a triphalangeal thumb. It may divide at any level, and one example is drawn",
+        "In young children, parts still joined by cartilage do not show on X-ray, so type I can look like type II",
+      ],
+      steps: ["Type I: forked distal phalanx", "Type II: two distal phalanges", "Type III: forked proximal phalanx", "Type IV: two from the proximal phalanx on", "Type V: forked metacarpal", "Type VI: two from the metacarpal on", "Type VII: with a three-phalanx thumb"],
+      beforeLabel: "Normal",
+      afterLabel: "Type VII",
+      assumptions: ["The types are laid out for comparison and do not progress from I to VII", WASSEL_COLOR_NOTE_EN, "Drawn on adult bones. The slenderness of the remaining thumb, joint shape, nails and tendons are not drawn"],
+    },
+  },
+  {
+    id: "thumb-polydactyly",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "母指多指症 (右、Wassel IV 型)",
+    name_en: "Thumb duplication (right, Wassel type IV)",
+    summary: "母指が MP 関節から先で 2 本に分かれて生まれる。黄色が橈側 (外側) の余った母指で、ふつう尺側の母指より小さい。",
+    points: [
+      "手の生まれつきの異常のなかでも多いもののひとつ。報告では出生 1000 人あたり 0.08〜1.4 人",
+      "1 本の中手骨の骨頭に、2 本の基節骨が向き合う。骨頭は広がり、2 本は互いに離れるように傾く",
+      "MP 関節で開き、IP 関節で再び内へ寄ってジグザグになる型は、手術のあとも変形が残りやすい",
+      "母指球の筋は橈側の母指に付いていることが多い。切るときに付着をはずし、残す母指へ移す",
+    ],
+    groups: ["hand"],
+    hidden: LEFT_ARM,
+    focus: POLY_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: POLY,
+    after: poly(4),
+    beforeLabel: "正常",
+    afterLabel: "IV 型",
+    assumptions: [WASSEL_COLOR_NOTE, "残る母指の傾き (12°) とずれ。中手骨の骨頭の広がりは描いていない", "大人の骨で描いた。爪・腱・筋は描いていない"],
+    en: {
+      name: "Thumb duplication (right, Wassel type IV)",
+      summary: "The thumb is divided in two from the MP joint outwards at birth. The extra thumb on the radial (outer) side is yellow and is usually smaller than the ulnar one.",
+      points: [
+        "One of the more common congenital hand differences, at 0.08 to 1.4 per 1000 live births in reports",
+        "Two proximal phalanges face a single metacarpal head. The head is widened and the two thumbs lean apart",
+        "Some diverge at the MP joint and converge again at the IP joint. This zigzag form tends to keep some deformity after surgery",
+        "The thenar muscles often insert on the radial thumb. They are detached and moved to the thumb that is kept",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV",
+      assumptions: [WASSEL_COLOR_NOTE_EN, "The lean (12°) and offset of the remaining thumb. Widening of the metacarpal head is not drawn", "Drawn on adult bones. Nails, tendons and muscles are not drawn"],
+    },
+  },
+  {
+    id: "thumb-polydactyly-reconstruction",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "母指多指症の切除と再建 (右、Wassel IV 型)",
+    name_en: "Thumb duplication excision and reconstruction (right, Wassel type IV)",
+    summary: "橈側の余った母指を切り取り、中手骨の骨頭の余った関節面を削る。残した母指をまっすぐにして鋼線で留め、橈側の靱帯を骨膜と関節包の弁で作り直す。",
+    points: [
+      "切り取るだけでは、橈側の支えがなくなって母指がぐらつき、曲がっていく",
+      "余った母指をはずす前に、骨膜・関節包・橈側側副靱帯・母指球の筋の付着をひと続きの弁として起こす",
+      "弁を基節骨の底へ縫い、MP 関節の橈側を支える靱帯にする",
+      "骨の軸が曲がっていれば、中手骨や基節骨の骨切りを加える (図では行わない)",
+      "2 本が同じくらいの大きさなら、両方の中央を切り取って 1 本に合わせる方法 (Bilhaut-Cloquet 法) もある",
+    ],
+    groups: ["hand"],
+    hidden: LEFT_ARM,
+    focus: POLY_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: poly(4),
+    steps: () => [{ ...POLY, fractures: duplicatedThumb("R", 4, true) }, POLY_WIRED],
+    after: { ...POLY_WIRED, jointLigaments: [{ kind: "thumbRadialFlap", side: "R" }] },
+    stepLabels: ["余った母指を切り取り、骨頭を削る", "母指をまっすぐにして鋼線で留める", "橈側の靱帯を作り直す"],
+    beforeLabel: "手術前",
+    afterLabel: "再建後",
+    assumptions: [STEP_ASSUMPTION, "骨頭を削る量 (1〜3 mm)、鋼線の太さと通り道、弁の形と幅", "手術後の母指は正常な位置に戻ると仮定した。大人の骨で描いた"],
+    en: {
+      name: "Thumb duplication excision and reconstruction (right, Wassel type IV)",
+      summary: "The extra radial thumb is removed and the surplus joint surface of the metacarpal head is trimmed. The remaining thumb is straightened and held with a wire, and a flap of periosteum and capsule rebuilds the ligament on the radial side.",
+      points: [
+        "Excision alone removes the radial support, and the thumb becomes unstable and drifts",
+        "Before the extra thumb is taken off, periosteum, capsule, the radial collateral ligament and the thenar attachment are raised as one flap",
+        "The flap is sewn to the base of the proximal phalanx to support the radial side of the MP joint",
+        "If the bones are angled, an osteotomy of the metacarpal or proximal phalanx is added (not drawn)",
+        "When the two thumbs are similar in size, the middle of both can be removed and the halves joined (Bilhaut-Cloquet procedure)",
+      ],
+      steps: ["Remove the extra thumb and trim the metacarpal head", "Straighten the thumb and hold it with a wire", "Rebuild the radial ligament"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After reconstruction",
+      assumptions: [STEP_ASSUMPTION_EN, "The amount trimmed from the head (1–3 mm), the wire's thickness and path, and the shape and width of the flap", "The thumb is assumed to return to its normal position. Drawn on adult bones"],
     },
   },
   {
