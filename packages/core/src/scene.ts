@@ -383,6 +383,8 @@ export type ImplantSpec =
   | { kind: "volarPlate"; side: Side } // 橈骨遠位の掌側プレートと骨幹のスクリュー
   | { kind: "volarPegs"; side: Side } // その遠位のロッキングスクリュー (4 本)
   | { kind: "medialTibialTray"; side: Side; part: "tray" | "insert" } // 単顆置換の脛骨の受け皿 / ポリエチレン
+  | { kind: "radioulnarBridge"; side: Side } // 橈骨と尺骨の近位をつなぐ骨 (先天性橈尺骨癒合症)。骨を切ると遠位は前腕と一緒に回る
+  | { kind: "synostosisWires"; side: Side } // 癒合部の骨切りを留める 2 本の鋼線
   | { kind: "osteoidOsteoma"; side: Side } // 大腿骨頸部の類骨骨腫の芯と、まわりの硬くなった骨
   | { kind: "ablationNeedle"; side: Side } // 芯まで進めた針 (外筒)
   | { kind: "ablationElectrode"; side: Side } // 芯に入れた電極の先と、焼ける範囲

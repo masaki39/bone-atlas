@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -862,6 +862,8 @@ export class Implants {
       case "vickers":
       case "siliconeMcp":
       case "extensorHood":
+      case "radioulnarBridge":
+      case "synostosisWires":
       case "osteoidOsteoma":
       case "ablationNeedle":
       case "ablationElectrode":
@@ -993,6 +995,9 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "medialTibialTray":
         return this.addMedialTibialTray(ctx, spec.side, spec.part);
+      case "radioulnarBridge":
+      case "synostosisWires":
+        return this.addSynostosis(ctx, spec.side, spec.kind === "synostosisWires");
       case "osteoidOsteoma":
       case "ablationNeedle":
       case "ablationElectrode":
@@ -2359,6 +2364,36 @@ export class Implants {
       g.add(new THREE.Mesh(lump, this.materials.tumor));
     }
     this.attach(ctx, bone, fromLocal(f, [-8, lumps[0][0][1], lumps[0][0][2]]), g);
+  }
+
+  /** 橈骨と尺骨をつなぐ骨の橋 (骨切りの高さで 2 つに分けて、それぞれの骨片に付ける) と、留める鋼線。形と位置は推定 */
+  private addSynostosis(ctx: SceneContext, side: Side, wires: boolean): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const bone = `ulna_${side}`;
+    const p = SYNOSTOSIS.line.map((q) => v3(fromLocal(f, q)));
+    const make = (name: string) => Object.assign(new THREE.Group(), { name: `${name}-${side}` });
+    if (wires) {
+      const g = make("synostosis-wires");
+      for (const w of SYNOSTOSIS.wires) {
+        const [a, b] = w.map((q) => v3(fromLocal(f, q)));
+        g.add(cylinderBetween(a.clone().addScaledVector(a.clone().sub(b).normalize(), 14), b, 1, this.materials.ti));
+      }
+      return this.attach(ctx, bone, p[0].toArray(), g);
+    }
+    const across = v3(f.left).multiplyScalar(0.96).addScaledVector(v3(f.ant), 0.28).normalize();
+    const size = [[9, 6.5], [11.5, 8], [12, 8.5], [11, 8], [8, 5.5]];
+    const q = p.map((x, i): BellyPoint => ({ p: x, w: size[i][0], h: size[i][1] }));
+    [q.slice(0, 3), q.slice(2)].forEach((part, i) => {
+      const g = make(`radioulnar-bridge${i + 1}`);
+      // 切り口の先を細くして少し重ね、骨を切る前に継ぎ目が見えないようにする
+      const [end, next] = i ? [part[0], part[1]] : [part[2], part[1]];
+      const over = { ...end, p: end.p.clone().addScaledVector(end.p.clone().sub(next.p).normalize(), 1.3) };
+      if (i) part.unshift(over);
+      else part.push(over);
+      g.add(new THREE.Mesh(bellyTube(part, across, i ? [0.4, 5] : [5, 0.4]), this.materials.coalition));
+      this.attach(ctx, bone, p[i ? 4 : 0].toArray(), g);
+    });
   }
 
   /** 大腿骨頸部の類骨骨腫と、焼灼の針・電極 (位置と、硬くなった骨・焼ける範囲の大きさは推定) */

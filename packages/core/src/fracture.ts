@@ -2633,6 +2633,32 @@ export function forearmPronation(side: Side, deg: number): FractureSpec[] {
   return ["radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `elbow_${side}`, osteotomy: true, fragments: [all] }));
 }
 
+/** 橈尺骨癒合症の癒合部 (肘の局所座標)。橈骨と尺骨の間を通る線と、骨切りの高さの点、留める 2 本の鋼線 [入口, 先] (推定) */
+export const SYNOSTOSIS: { line: Local[]; cut: Local; wires: [Local, Local][] } = {
+  line: [[16, -13, 10], [16, -22, 10], [15.5, -31, 10.5], [15.5, -40, 11], [16, -47, 11.5]],
+  cut: [15.5, -31, 10.5],
+  wires: [[[-1, -8, -1], [25, -49, 19]], [[33, -13, 14], [4, -49, 8]]],
+};
+/**
+ * 先天性橈尺骨癒合症。橈骨と尺骨が近位でつながり、前腕が回内したまま動かない。
+ * pronation: 固まっている角度 (0 はモデルの回外位、90 が中間位)、derotated: 癒合部で骨を切り、遠位を手ごと回外へ戻す角度
+ */
+export function radioulnarSynostosis(side: Side, pronation: number, derotated = 0): FractureSpec[] {
+  const { head, dir } = FOREARM_AXIS;
+  const turn = axisTurn(dir, pronation, head);
+  const back = axisTurn(dir, -derotated, SYNOSTOSIS.cut);
+  const proximal: CutPlane[] = [{ n: scale(dir, -1), k: -dot(dir, SYNOSTOSIS.cut) }];
+  const frame = `elbow_${side}`;
+  const distal: FragmentSpec = { planes: [], ...composeTurns([turn, back]) };
+  const base = { frame, osteotomy: true };
+  if (!derotated) return forearmPronation(side, pronation);
+  return [
+    { ...base, bone: `ulna_${side}`, fragments: [{ planes: proximal }, { planes: [], pivot: back.pivot, rotate: back.rotate }] },
+    { ...base, bone: `radius_${side}`, fragments: [{ planes: proximal, pivot: turn.pivot, rotate: turn.rotate }, distal] },
+    ...HAND_BONES.map((b): FractureSpec => ({ ...base, bone: `${b}_${side}`, fragments: [distal] })),
+  ];
+}
+
 /**
  * ガレアッツィ骨折。橈骨が遠位寄りで折れて短縮し、遠位の骨片と手が掌側へずれる。残った尺骨の頭が背側へ外れる。
  * amount: 0 で整復位、1 で受傷後。動く量は推定。
