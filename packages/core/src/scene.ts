@@ -300,7 +300,7 @@ export type ImplantSpec =
   | { kind: "odontoidScrew"; diameter?: number }
   | { kind: "parsScrew"; bone: "L5"; side: Side; diameter?: number } // 分離部を貫くスクリュー (Buck 法)
   | { kind: "occipitalPlate" } // 後頭骨のプレートと正中のスクリュー。左右の受けに rod がつながる (soft.structures に occiput が要る)
-  | { kind: "rod"; side: Side; diameter?: number }
+  | { kind: "rod"; side: Side; diameter?: number; /** 途中の椎骨には留めず、椎弓のうしろを渡す成長ロッド。中央に磁石で伸びる筒が付く */ growing?: boolean }
   | { kind: "tetherScrew"; bone: string; side: Side } // 椎体テザリングのスクリュー。凸側の横から椎体を貫く
   | { kind: "tether"; side: Side } // その頭をつなぐポリエチレンのひも
   | { kind: "cage"; joint: string; type: CageType; side?: Side; lordosis?: number }

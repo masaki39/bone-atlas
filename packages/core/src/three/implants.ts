@@ -7,7 +7,7 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame } from "../anatomy";
+import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
@@ -405,6 +405,8 @@ function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number]
 }
 
 /** 大腿骨遠位の腫瘍 (大腿骨の局所座標): 骨の中の病巣と、骨の外のかたまりの、中心と半径 (mm。推定) */
+/** 成長ロッドの筒 (磁石で伸びる部分) の半径・長さ (mm) と、上下の固定のあいだでの高さの割合 (推定) */
+const ACTUATOR = { radius: 4.5, length: 70, at: 0.55 };
 const FEMORAL_TUMOR: [Vec3, Vec3][] = [[[-4, -371, -2], [23, 23, 12]], [[-29, -367, -7], [19, 20, 19]]];
 
 const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
@@ -460,7 +462,7 @@ export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
   private readonly screws: ScrewInfo[] = [];
-  private readonly rods: { side: Side; mesh: THREE.Mesh; key: string; radius: number }[] = [];
+  private readonly rods: { side: Side; mesh: THREE.Mesh; key: string; radius: number; actuator?: THREE.Mesh }[] = [];
   private readonly struts: Strut[] = [];
   /** 2 つの骨の間に渡り、骨が動くたびに形を作り直す血管 */
   private readonly vessels: ((ctx: SceneContext) => void)[] = [];
@@ -556,7 +558,7 @@ export class Implants {
       for (const object of [...this.attached.slice(a), ...this.group.children.slice(g)]) this.addMoving(ctx, s, object);
     };
     for (const s of specs) if (s.kind !== "rod") track(s, () => this.add(ctx, s));
-    for (const s of specs) if (s.kind === "rod") track(s, () => this.addRod(s.side, s.diameter));
+    for (const s of specs) if (s.kind === "rod") track(s, () => this.addRod(s.side, s.diameter, s.growing));
     for (const a of arrows) this.addArrow(ctx, a);
     this.update(ctx);
   }
@@ -1745,13 +1747,66 @@ export class Implants {
     this.attach(ctx, bone, (atTip ? tip : entry).toArray(), g);
   }
 
-  private addRod(side: Side, diameter?: number): void {
+  private addRod(side: Side, diameter?: number, growing = false): void {
     const cervical = this.screws.filter((s) => s.side === side).every((s) => s.cervical);
     const mesh = new THREE.Mesh(undefined, this.materials.rod);
     mesh.name = `rod-${side}`;
     mesh.frustumCulled = false;
     this.group.add(mesh);
-    this.rods.push({ side, mesh, key: "", radius: (diameter ?? (cervical ? 3.5 : 5.5)) / 2 });
+    let actuator: THREE.Mesh | undefined;
+    if (growing) {
+      actuator = new THREE.Mesh(new THREE.CylinderGeometry(ACTUATOR.radius, ACTUATOR.radius, ACTUATOR.length, 24), this.materials.ti);
+      actuator.name = `rod-actuator-${side}`;
+      mesh.add(actuator);
+    }
+    this.rods.push({ side, mesh, key: "", radius: (diameter ?? (cervical ? 3.5 : 5.5)) / 2, actuator });
+  }
+
+  /** 椎弓のうしろの面。成長ロッドが骨に当たらない深さを決めるのに使う (骨ごとに 1 度だけ求める) */
+  private readonly archBacks = new Map<string, Vec3 | null>();
+  private archBack(ctx: SceneContext, bone: string, side: Side): Vec3 | null {
+    const key = `${bone}_${side}`;
+    if (!this.archBacks.has(key)) {
+      const [f, geo] = [ctx.frame(bone), ctx.geometry?.(bone)];
+      let best: Local | null = null;
+      if (f && geo) {
+        for (let i = 0; i < geo.positions.length; i += 3) {
+          const p = toLocal(f, [geo.positions[i], geo.positions[i + 1], geo.positions[i + 2]]);
+          if (Math.abs((side === "L" ? 1 : -1) * p[0] - f.halfWidth * 0.9) < 6 && (!best || p[2] < best[2])) best = p;
+        }
+      }
+      this.archBacks.set(key, f && best ? fromLocal(f, best) : null);
+    }
+    return this.archBacks.get(key)!;
+  }
+
+  /** 成長ロッドの通り道: 正面では上下の固定のあいだをまっすぐ、横からは椎弓のうしろに張った糸のように渡す。筒の両端も返す */
+  private growingPath(ctx: SceneContext, side: Side, bones: string[], rod: THREE.Vector3[]): { path: THREE.Vector3[]; ends: [THREE.Vector3, THREE.Vector3] } | null {
+    const k = bones.findIndex((b, i) => i > 0 && vertebraRange(bones[i - 1], b).length > 2);
+    if (k < 1) return null;
+    const [top, bottom] = [rod[k - 1], rod[k]];
+    const at = (y: number, a: THREE.Vector3, b: THREE.Vector3) => a.clone().lerp(b, (a.y - y) / (a.y - b.y));
+    const between = vertebraRange(bones[k - 1], bones[k]).slice(1, -1).flatMap((b) => {
+      const p = this.archBack(ctx, b, side);
+      if (!p) return [];
+      const w = anchorWorld(ctx, { bone: b, p });
+      const q = at(w.y, top, bottom);
+      return [q.setZ(Math.min(q.z, w.z - ACTUATOR.radius - 2))];
+    });
+    const hull: THREE.Vector3[] = [];
+    for (const p of [top, ...between, bottom]) {
+      while (hull.length > 1 && at(hull[hull.length - 1].y, hull[hull.length - 2], p).z <= hull[hull.length - 1].z) hull.pop();
+      hull.push(p);
+    }
+    const on = (y: number) => {
+      const i = Math.max(1, hull.findIndex((p) => p.y <= y));
+      return at(y, hull[i - 1], hull[i]);
+    };
+    const mid = top.y + (bottom.y - top.y) * ACTUATOR.at;
+    const ends: [THREE.Vector3, THREE.Vector3] = [on(mid + ACTUATOR.length / 2), on(mid - ACTUATOR.length / 2)];
+    const inner = hull.slice(1, -1).filter((p) => p.y > ends[0].y + 12 || p.y < ends[1].y - 12);
+    const span = [...inner, ...ends].sort((a, b) => b.y - a.y);
+    return { path: [...rod.slice(0, k), ...span, ...rod.slice(k)], ends };
   }
 
   private updateRods(ctx: SceneContext): void {
@@ -1770,7 +1825,14 @@ export class Implants {
         parent.updateWorldMatrix(true, false);
         s.tulip.position.copy(s.home).add(parent.worldToLocal(rod[i].clone()).sub(parent.worldToLocal(at.clone())));
       });
-      const all = [ext(rod[0], rod[1]), ...rod, ext(rod[rod.length - 1], rod[rod.length - 2])];
+      const grown = r.actuator ? this.growingPath(ctx, r.side, heads.map((h) => h.s.bone), rod) : null;
+      if (grown) {
+        const [a, b] = grown.ends;
+        r.actuator!.position.copy(a).add(b).multiplyScalar(0.5);
+        r.actuator!.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), a.clone().sub(b).normalize());
+      }
+      const path = grown?.path ?? rod;
+      const all = [ext(path[0], path[1]), ...path, ext(path[path.length - 1], path[path.length - 2])];
       const curve = new THREE.CatmullRomCurve3(all, false, "centripetal");
       r.mesh.geometry.dispose();
       r.mesh.geometry = new THREE.TubeGeometry(curve, all.length * 10, r.radius, 12, false);
