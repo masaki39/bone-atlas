@@ -1,3 +1,4 @@
+import type { GustiloType } from "./compartments";
 import { KNEE_FLEXION_PIVOT } from "./flexors";
 import { fromLocal, toLocal, vertebraFrame, type Axes, type Local } from "./anatomy";
 import type { Atlas } from "./atlas";
@@ -1134,6 +1135,17 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
     { bone: `fibula_${side}`, fragments: [{ planes: [FIBULAR_SHAFT] }, distal] },
     ...movedFoot(side, distal),
   ];
+}
+
+/**
+ * 開放した下腿骨幹部骨折 (Gustilo–Anderson 分類の図)。I・II 型は単純な骨折、III 型は内側に骨片のある粉砕骨折。
+ * 皮膚の傷と重ねて見せるので、ずれは小さくする (推定)
+ */
+export function openTibialFracture(side: Side, type: GustiloType): FractureSpec[] {
+  if (type === "I" || type === "II") return tibialShaftFracture(side, { valgus: 2, shortening: 1, lateral: 2 });
+  const [tibia, ...rest] = tibialShaftFracture(side, { valgus: 1, external: 2, shortening: 2, lateral: 1 });
+  const wedge: FragmentSpec = { planes: [{ n: TIBIAL_SHAFT.n, k: TIBIAL_SHAFT.k - 34 }, { n: [-0.9, 0.43, 0], k: -104 }], pivot: [-10, -245, 8], rotate: [0, 0, -7], shift: [-3, -1, 2.5] };
+  return [{ ...tibia, fragments: [tibia.fragments[0], wedge, ...tibia.fragments.slice(1)] }, ...rest];
 }
 
 /** 脛骨のねじれが起こる範囲と、粗面より下の骨幹で切る高さ (脛骨の u 座標。推定) */

@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { faceOutward } from "./outward";
-import { COMPARTMENTS, legSection, type LegSection, type P2 } from "../compartments";
+import { COMPARTMENTS, GUSTILO_WOUNDS, type GustiloType, legSection, openWoundSurfaces, type P3, type LegSection, outset, type P2 } from "../compartments";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { CUP_ANTEVERSION, CUP_INCLINATION, cupOpening, HIP_JOINT_SPACE } from "../hip";
 import { Line2 } from "three/addons/lines/Line2.js";
@@ -419,7 +419,7 @@ const FEMORAL_TUMOR: [Vec3, Vec3][] = [[[-4, -371, -2], [23, 23, 12]], [[-29, -3
 const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
 
 /** 同じ点の数の輪を順につなぎ、両端をふさいだ立体 */
-function loft(rings: THREE.Vector3[][]): THREE.BufferGeometry {
+function loft(rings: THREE.Vector3[][], capped = true): THREE.BufferGeometry {
   const n = rings[0].length;
   const index: number[] = [];
   for (let r = 0; r + 1 < rings.length; r++)
@@ -427,13 +427,16 @@ function loft(rings: THREE.Vector3[][]): THREE.BufferGeometry {
       const [a, b, c, d] = [r * n + i, r * n + ((i + 1) % n), (r + 1) * n + i, (r + 1) * n + ((i + 1) % n)];
       index.push(a, c, b, b, c, d);
     }
-  for (const r of [0, rings.length - 1]) for (const f of THREE.ShapeUtils.triangulateShape(rings[r].map((p) => new THREE.Vector2(p.x, p.z)), [])) index.push(...f.map((i) => r * n + i));
+  if (capped) for (const r of [0, rings.length - 1]) for (const f of THREE.ShapeUtils.triangulateShape(rings[r].map((p) => new THREE.Vector2(p.x, p.z)), [])) index.push(...f.map((i) => r * n + i));
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(rings.flat().flatMap((p) => p.toArray()), 3));
   geo.setIndex(index);
   geo.computeVertexNormals();
   return geo;
 }
+
+/** 端にふたをしない loft */
+const loftOpen = (rings: THREE.Vector3[][]) => loft(rings, false);
 
 /** 通り道の、at の近くだけを size mm ふくらませる (腱のこぶ)。dir: 腱の向き */
 function knot(q: BellyPoint[], at: THREE.Vector3, dir: THREE.Vector3, size: number): BellyPoint[] {
@@ -518,6 +521,10 @@ export class Implants {
     muscleD: legMaterial(0xdb8494),
     fascia: legMaterial(0xf0ece2),
     skin: legMaterial(0xe3bd9a),
+    clearSkin: new THREE.MeshStandardMaterial({ color: 0xe3bd9a, roughness: 0.75, transparent: true, opacity: 0.45, depthWrite: false }),
+    woundEdge: new THREE.MeshStandardMaterial({ color: 0xb3342c, roughness: 0.6 }),
+    periosteum: new THREE.MeshStandardMaterial({ color: 0xd98a76, roughness: 0.7, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }),
+    bruised: new THREE.MeshStandardMaterial({ color: 0x8a3f5c, roughness: 0.75, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }),
     tendon: MATERIALS.tendon(),
     tether: MATERIALS.tether(),
     meniscus: MATERIALS.meniscus(),
@@ -766,6 +773,7 @@ export class Implants {
       case "iliotibialBand":
       case "radialForearm":
       case "legCompartments":
+      case "openWound":
       case "carpalTendons":
       case "ulnarNerve":
       case "radialNerve":
@@ -1628,6 +1636,8 @@ export class Implants {
         return this.addElbowFlexors(ctx, spec.side, spec.moved ? "sutured" : spec.released ? "debrided" : spec.torn ? "torn" : "whole");
       case "wristExtensors":
         return this.addWristExtensors(ctx, spec.side, spec.released ? "debrided" : spec.torn ? "torn" : "whole");
+      case "openWound":
+        return this.addOpenWound(ctx, spec.side, spec.wound);
       case "legCompartments":
         return this.addLegCompartments(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "carpalTendons":
@@ -4492,6 +4502,61 @@ export class Implants {
     line("anterior-tibial-artery", 1.4, m.artery, (s) => s.arteries.anteriorTibial);
     line("posterior-tibial-artery", 1.5, m.artery, (s) => s.arteries.posteriorTibial);
     line("peroneal-artery", 1.3, m.artery, (s) => s.arteries.peroneal);
+    this.attach(ctx, `tibia_${side}`, ctx.local(`leg_crest5_${side}`), g);
+  }
+
+  /** 開放骨折の傷 (Gustilo–Anderson 分類)。透かした皮膚に傷を開け、骨膜・筋・前脛骨動脈の傷みを型ごとに変える。type がなければ傷のない下腿 */
+  private addOpenWound(ctx: SceneContext, side: Side, type?: GustiloType): void {
+    if (!ctx.atlas.landmarks.has(`leg_crest1_${side}`)) return;
+    const k = side === "L" ? 1 : -1;
+    const N = 9;
+    const FINE = 4; // 傷んだ範囲の端がなめらかに合うように、輪切りのあいだを細かくする
+    const at = (key: string, i: number): P3 => {
+      const a = Math.min(N - 2, Math.floor(i));
+      const [p, q] = [a, a + 1].map((x) => v3(ctx.local(`leg_${key}${x + 1}_${side}`)));
+      return p.lerp(q, i - a).toArray() as P3;
+    };
+    const sections = Array.from({ length: (N - 1) * FINE + 1 }, (_, j) => {
+      const i = j / FINE;
+      const c = (key: string): P2 => ((p) => [p[0] * k, p[2]] as P2)(at(key, i));
+      const corners = { crest: c("crest"), medial: c("medial"), lateral: c("lateral"), fibulaFront: c("fibula_front"), fibulaInner: c("fibula_inner"), fibulaBack: c("fibula_back") };
+      return { y: at("crest", i)[1], s: legSection(corners, i / (N - 1)) };
+    });
+    const center = ctx.local(`leg_crest6_${side}`)[1] - 18; // 骨折の高さ
+    const wound = type && GUSTILO_WOUNDS[type];
+    const m = this.materials;
+    const g = new THREE.Group();
+    g.name = `open-wound-${side}`;
+    const add = (name: string, geometry: THREE.BufferGeometry, material: THREE.Material) => {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.name = `wound-${name}-${side}`;
+      g.add(mesh);
+      return mesh;
+    };
+    const muscle = (c: "anterior" | "superficialPosterior", part: typeof sections, material: THREE.Material, name: string) => add(name, loft(part.map(({ y, s }) => s.muscles[c].map(([u, z]) => new THREE.Vector3(u * k, y, z))), part === sections), material);
+    muscle("superficialPosterior", sections, m.muscleD, "calf");
+    if (wound?.muscle) {
+      const [a, b] = [sections.findIndex((x) => x.y < center + wound.muscle), sections.findIndex((x) => x.y < center - wound.muscle)];
+      muscle("anterior", sections.slice(0, a + 1), m.muscleA, "anterior-upper");
+      muscle("anterior", sections.slice(a, b + 1), m.bruised, "anterior-damaged");
+      muscle("anterior", sections.slice(b), m.muscleA, "anterior-lower");
+    } else muscle("anterior", sections, m.muscleA, "anterior");
+    const vessel = (name: string, part: typeof sections, pick: (s: LegSection) => P2) => add(name, bellyTube(part.map(({ y, s }) => ({ p: new THREE.Vector3(pick(s)[0] * k, y, pick(s)[1]), w: 1.8, h: 1.8 })), new THREE.Vector3(1, 0, 0), [1, 1]), m.artery);
+    const front = (s: LegSection) => s.arteries.anteriorTibial;
+    const tear = center + 28; // 正面から骨に隠れない高さで途切れさせる
+    if (wound?.artery) {
+      vessel("anterior-tibial-artery-upper", sections.filter((x) => x.y > tear + wound.artery / 2), front);
+      vessel("anterior-tibial-artery-lower", sections.filter((x) => x.y < tear - wound.artery / 2), front);
+    } else vessel("anterior-tibial-artery", sections, front);
+    vessel("posterior-tibial-artery", sections, (s) => s.arteries.posteriorTibial);
+    if (type && wound) {
+      const surfaces = openWoundSurfaces(sections.map(({ y, s }) => ({ y, outline: s.outline })), center, type);
+      const rings = (r: P3[][]) => r.map((ring) => ring.map(([u, y, z]) => new THREE.Vector3(u * k, y, z)));
+      add("skin", loftOpen(rings(surfaces.outer)), m.clearSkin).renderOrder = 3;
+      if (wound.covered) add("film", loftOpen(rings(surfaces.film)), m.periosteum).renderOrder = 2;
+      const edge = new THREE.CatmullRomCurve3(rings([surfaces.rim])[0], true);
+      add("edge", new THREE.TubeGeometry(edge, 192, type === "I" ? 0.8 : 1.5, 8, true), m.woundEdge);
+    } else add("skin", loftOpen(sections.map(({ y, s }) => outset(s.outline, 4.2).map(([u, z]) => new THREE.Vector3(u * k, y, z)))), m.clearSkin).renderOrder = 3;
     this.attach(ctx, `tibia_${side}`, ctx.local(`leg_crest5_${side}`), g);
   }
 

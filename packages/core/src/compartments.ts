@@ -18,6 +18,8 @@ export interface LegCorners {
 }
 
 export interface LegSection {
+  /** 下腿の筋膜の外の輪郭 */
+  outline: P2[];
   muscles: Record<CompartmentName, P2[]>;
   /** 筋膜。released なら切り開いた所のある帯 */
   fascia: Record<CompartmentName, P2[]>;
@@ -146,10 +148,100 @@ export function legSection(b: LegCorners, h: number, opts: { swell?: number; rel
   const onMembrane = (t: number, d: number): P2 => add(mix(b.lateral, b.fibulaInner, t), n1[0] * d, n1[1] * d);
   const behind = septum[4];
   return {
+    outline: wall,
     muscles,
     fascia,
     skin,
     nerves: { deepPeroneal: onMembrane(0.62, 4), superficialPeroneal: mix(b.fibulaFront, W.front, 0.55).map((x, i) => x + [1.5 * w, -4 * w][i]) as P2, tibial: add(behind, 1, 5.5 * w + 1) },
     arteries: { anteriorTibial: onMembrane(0.32, 3), posteriorTibial: add(behind, -4, 5.5 * w + 1), peroneal: mix(b.fibulaInner, septum[2], 0.6) },
+  };
+}
+
+// ------------------------------------------------------------ 開放骨折の傷 (Gustilo–Anderson 分類)
+
+export type GustiloType = "I" | "II" | "IIIA" | "IIIB" | "IIIC";
+/**
+ * 型ごとの傷。length・width: 皮膚の傷の長さと開き (mm)、covered: 骨が骨膜と軟部組織に覆われている、
+ * muscle: 傷んだ筋の範囲 (mm。傷の中心から上下に)、artery: 前脛骨動脈が切れて途切れた長さ (mm)。
+ * I 型は 1 cm 未満、II 型は 1 cm 超という定義のほかは推定
+ */
+export const GUSTILO_WOUNDS: Record<GustiloType, { length: number; width: number; covered: boolean; muscle: number; artery: number }> = {
+  I: { length: 8, width: 5, covered: true, muscle: 0, artery: 0 },
+  II: { length: 45, width: 14, covered: true, muscle: 0, artery: 0 },
+  IIIA: { length: 105, width: 26, covered: true, muscle: 45, artery: 0 },
+  IIIB: { length: 120, width: 48, covered: false, muscle: 60, artery: 0 },
+  IIIC: { length: 120, width: 48, covered: false, muscle: 60, artery: 18 },
+};
+
+export type P3 = [number, number, number];
+/** 下腿の輪郭 (脛骨の内側面の、前縁寄りから左右へ測った弧の長さ → 位置)。d: 外へ離す距離 (mm) */
+function around(outline: P2[], d: number): { at: (s: number) => P2; half: number } {
+  const p = outset(outline, d);
+  const n = p.length;
+  const start = 2.4 * SEG;
+  const ring = Array.from({ length: n + 1 }, (_, i) => p[(start + i) % n]);
+  const len = [0];
+  for (let i = 0; i < n; i++) len.push(len[i] + Math.hypot(ring[i + 1][0] - ring[i][0], ring[i + 1][1] - ring[i][1]));
+  const total = len[n];
+  return {
+    half: total / 2,
+    at: (s) => {
+      const x = ((s % total) + total) % total;
+      const i = Math.min(n - 1, Math.max(0, len.findIndex((v) => v > x) - 1));
+      return mix(ring[i], ring[i + 1], (x - len[i]) / (len[i + 1] - len[i] || 1));
+    },
+  };
+}
+
+const WOUND_STEPS = 96;
+/** 傷の縁の形 (角度 → 弧の長さ, 高さ)。すこし不ぞろいにする */
+const edge = (length: number, width: number, q: number): P2 => {
+  const r = 1 + 0.07 * Math.sin(3 * q + 1) + 0.05 * Math.sin(7 * q);
+  return [(width / 2) * Math.cos(q) * r, (length / 2) * Math.sin(q) * r];
+};
+
+/**
+ * 傷の開いた皮膚の筒と、傷の底を覆う骨膜と軟部組織。sections: 上から下への高さと下腿の輪郭 (legSection の outline)、center: 傷の中心の高さ。
+ * skin: 傷の縁から筒の端へ広がる輪の並び (外の面、内の面)、film: 傷の中を縁から中心へ埋める輪の並び、rim: 傷の縁
+ */
+export function openWoundSurfaces(sections: { y: number; outline: P2[] }[], center: number, type: GustiloType): { outer: P3[][]; inner: P3[][]; film: P3[][]; rim: P3[] } {
+  const { length, width } = GUSTILO_WOUNDS[type];
+  const layer = (d: number) => {
+    const rings = sections.map((x) => ({ y: x.y, ...around(x.outline, d) }));
+    // f: 弧の半周に対する割合ではなく mm。端 (edge = 1) では半周にそろえて筒を閉じる
+    return (s: number, y: number, wrap: number): P3 => {
+      const k = Math.min(rings.length - 2, Math.max(0, rings.filter((r) => r.y >= y).length - 1));
+      const [a, b] = [rings[k], rings[k + 1]];
+      const t = (a.y - y) / (a.y - b.y);
+      const at = (r: (typeof rings)[number]) => r.at(s * (1 - wrap) + s * wrap * (r.half / HALF));
+      const p = mix(at(a), at(b), t);
+      return [p[0], y, p[1]];
+    };
+  };
+  const [top, bottom] = [sections[0].y, sections[sections.length - 1].y];
+  const HALF = 150;
+  /** 傷の縁 (t = 0) から筒の端 (t = 1) へ */
+  const spread = (t: number, q: number): [number, number, number] => {
+    const [s0, h0] = edge(length, width, q);
+    const [c, z] = [Math.cos(q), Math.sin(q)];
+    const m = Math.max(Math.abs(c), Math.abs(z));
+    const [s1, y1] = [(c / m) * HALF, z > 0 ? center + (z / m) * (top - center) : center + (z / m) * (center - bottom)];
+    return [s0 + (s1 - s0) * t, center + h0 + (y1 - center - h0) * t, t];
+  };
+  const angles = Array.from({ length: WOUND_STEPS }, (_, i) => ((i + 0.5) / WOUND_STEPS) * Math.PI * 2);
+  const sheet = (d: number) => {
+    const f = layer(d);
+    return Array.from({ length: 41 }, (_, i) => angles.map((q) => f(...spread((i / 40) ** 1.3, q))));
+  };
+  const film = layer(0.9);
+  return {
+    outer: sheet(4.2),
+    inner: sheet(1.1),
+    film: Array.from({ length: 9 }, (_, i) => angles.map((q) => {
+      const [s, h] = edge(length, width, q);
+      const k = 1.02 * (1 - i / 8);
+      return film(s * k, center + h * k, 0);
+    })),
+    rim: sheet(2.7)[0],
   };
 }

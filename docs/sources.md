@@ -1151,6 +1151,10 @@
 | 頸椎の椎間関節の損傷の AO Spine 分類 (F 型) | F1 はずれがなく 1 cm 未満かつ外側塊の 40% 未満、F2 は 1 cm 超・40% 超・ずれのどれか、F3 は椎弓根と椎弓板が折れた floating lateral mass、F4 は亜脱臼・乗り上げ・脱臼 | 一致 (全文)。原著 (Vaccaro 2016) は読めておらず未照合 | [PMC10958245](https://pmc.ncbi.nlm.nih.gov/articles/PMC10958245)、[PMC9972275](https://pmc.ncbi.nlm.nih.gov/articles/PMC9972275) |
 | 同 両側の書き方 | 両側が同じ重さなら型のあとに BL、転位を伴えば C (F4 BL) | 検索の抜粋 | [PMC10943471](https://pmc.ncbi.nlm.nih.gov/articles/PMC10943471)、[PMC12440593](https://pmc.ncbi.nlm.nih.gov/articles/PMC12440593) |
 | 同 重さと治療 | 189 人の回答で、重さの点は F1 20・F2 40・F3 50・F4 100 (中央値)。F1 は多くが安定、F3 は多くで手術が要る | 一致 (全文) | [PMC8057527](https://pmc.ncbi.nlm.nih.gov/articles/PMC8057527)、[PMC12882831](https://pmc.ncbi.nlm.nih.gov/articles/PMC12882831) |
+| 開放骨折の Gustilo–Anderson 分類 | I は 1 cm 未満で単純、II は 1 cm 超で大きな軟部組織の傷みなし、IIIA は骨を覆える、IIIB は骨膜がはがれて骨が露出し皮弁などが要る、IIIC は修復の要る動脈の損傷。粉砕・分節・ひどい汚染は III 型 | 一致 (全文)。原著 (1976、1984) は読めておらず未照合 | [PMC9651069](https://pmc.ncbi.nlm.nih.gov/articles/PMC9651069)、[PMC11316159](https://pmc.ncbi.nlm.nih.gov/articles/PMC11316159) |
+| 同 1 年以内の手術部位の感染 | 5.1・9.7・13.8・28.9・26.2% (6,042 件) | 一致 (全文) | [PMC12614385](https://pmc.ncbi.nlm.nih.gov/articles/PMC12614385) |
+| 同 見る人による違い | 245 人で一致は 60% | 検索の抜粋 (60% は PMC10573661 の全文でも一致) | [PMC3462875](https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875)、[PMC10573661](https://pmc.ncbi.nlm.nih.gov/articles/PMC10573661) |
+| 同 デブリドマンのあとに決める | 洗浄と切除のあとの分類を使う | 一致 (全文。小児の総説) | [PMC10573661](https://pmc.ncbi.nlm.nih.gov/articles/PMC10573661) |
 
 ## 作者が確認した推定値
 
