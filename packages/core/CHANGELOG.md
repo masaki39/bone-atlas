@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lesser-tuberosity-fracture`, `lesser-tuberosity-fixation`. `lesserTuberosityFracture(side, amount)`; `subscapularis` with `moved` follows the fragment.
 - `femoral-metastasis`, `prophylactic-femoral-nailing`. `lyticFemur(side)` and `femoralMetastasis`.
 - `chopart-dislocation`, `chopart-reduction-pinning`. `chopartDislocation(side, …)` and the implant `chopartWire`.
 - `cavovarus-foot`, `cavovarus-osteotomies`. `cavusFoot(side, …)` and the implant `cavusScrew`.
