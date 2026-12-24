@@ -1084,6 +1084,12 @@
 | 内転筋の縫い付け | しないと外転・屈曲の変形が起こり義足が着けにくい | 一致 (全文) | [PMC12742489](https://pmc.ncbi.nlm.nih.gov/articles/PMC12742489/) |
 | 内転筋を外側の皮質に留めること | 切った端の下をまわして外側へ | 未照合 (検索の要約のみ) | [PMC8029626](https://pmc.ncbi.nlm.nih.gov/articles/PMC8029626/) |
 | 切断後の歩行で余分に要るエネルギー | 下腿 10〜40%、大腿 50〜65% | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/) |
+| 寛骨臼底突出の定義 | 腸骨坐骨線より内側へ、男性 3 mm・女性 6 mm 以上 | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/) |
+| 寛骨臼底突出の程度 | 軽度 5 mm まで、中等度 6〜15 mm、高度 15 mm を超える | 一致 (全文) | [PMC9204237](https://pmc.ncbi.nlm.nih.gov/articles/PMC9204237/)・[PMC8061755](https://pmc.ncbi.nlm.nih.gov/articles/PMC8061755/) |
+| 寛骨臼底突出の原因と性別 | 関節リウマチがもっとも多い。手術例の約 80% が女性 | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/) |
+| 底突出の人工股関節の成績 | 骨移植とセメント固定のカップ 129 関節で、15 年の再置換なし 93.1% | 一致 (全文) | [PMC11432597](https://pmc.ncbi.nlm.nih.gov/articles/PMC11432597/) |
+| 回転中心を戻すこと | 勧められる。内側に残っても固定がよければ差はなかったとする報告もある | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/)・[PMC9204237](https://pmc.ncbi.nlm.nih.gov/articles/PMC9204237/) |
+| 底突出の股関節の脱臼 | 脱臼させにくく、頸部を先に切ることがある | 未照合 | — |
 
 ## 作者が確認した推定値
 

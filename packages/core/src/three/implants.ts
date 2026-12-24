@@ -11,6 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
+import { PROTRUSIO } from "../fracture";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
 import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
@@ -868,6 +869,7 @@ export class Implants {
       case "vickers":
       case "siliconeMcp":
       case "extensorHood":
+      case "protrusioGraft":
       case "pectoralisButtons":
       case "radioulnarBridge":
       case "synostosisWires":
@@ -1002,6 +1004,8 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "medialTibialTray":
         return this.addMedialTibialTray(ctx, spec.side, spec.part);
+      case "protrusioGraft":
+        return this.addProtrusioGraft(ctx, spec.side);
       case "pectoralisButtons":
         return this.addPectoralisButtons(ctx, spec.side);
       case "radioulnarBridge":
@@ -7625,6 +7629,43 @@ export class Implants {
     }
     g.name = `cup-${side}`;
     g.userData.axis = open;
+    this.attach(ctx, `hip_${side}`, head.position, g);
+  }
+
+  /** 寛骨臼底突出の底とカップのあいだを埋める移植骨。カップの球と、ずれた臼の球にはさまれた形 */
+  private addProtrusioGraft(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `hip_${side}`);
+    if (!f) return;
+    const head = ctx.atlas.landmark(`femoral_head_center_${side}`);
+    const cup = (head.meta?.radius ?? 23) + HIP_JOINT_SPACE + 0.8;
+    const d = PROTRUSIO.depth;
+    const dir = v3(PROTRUSIO.dir);
+    const e1 = new THREE.Vector3(0, 0, 1).cross(dir).normalize();
+    const e2 = dir.clone().cross(e1);
+    const M = 24;
+    const N = 48;
+    const END = (60 * Math.PI) / 180;
+    const at = (t: number, k: number, r: number) => {
+      const q = dir.clone().multiplyScalar(Math.cos(t)).addScaledVector(e1, Math.sin(t) * Math.cos((2 * Math.PI * k) / N)).addScaledVector(e2, Math.sin(t) * Math.sin((2 * Math.PI * k) / N)).multiplyScalar(r);
+      return v3(fromLocal(f, [q.x, q.y, q.z]));
+    };
+    // 臼の内面より 0.8 mm 骨の中まで入れて、すき間が見えないようにする
+    const floor = (t: number) => d * Math.cos(t) + Math.sqrt(Math.max(0, (cup + 0.8) ** 2 - (d * Math.sin(t)) ** 2));
+    // カップの底 → 縁 → 臼の底 の順にまわる輪
+    const rings = [...Array.from({ length: M + 1 }, (_, j) => ({ t: (END * j) / M, r: cup })), ...Array.from({ length: M + 1 }, (_, j) => ({ t: END * (1 - j / M), r: floor(END * (1 - j / M)) }))];
+    const pos = rings.flatMap(({ t, r }) => Array.from({ length: N }, (_, k) => at(t, k, r).toArray()).flat());
+    const index: number[] = [];
+    for (let j = 0; j < rings.length - 1; j++) for (let k = 0; k < N; k++) {
+      const [a, b, c2, e] = [j * N + k, j * N + ((k + 1) % N), (j + 1) * N + k, (j + 1) * N + ((k + 1) % N)];
+      index.push(a, b, c2, b, e, c2);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(index);
+    geo.computeVertexNormals();
+    const g = new THREE.Group();
+    g.name = `protrusio-graft-${side}`;
+    g.add(new THREE.Mesh(geo, this.materials.graft));
     this.attach(ctx, `hip_${side}`, head.position, g);
   }
 

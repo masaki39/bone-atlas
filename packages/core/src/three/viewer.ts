@@ -24,7 +24,7 @@ import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
   addNeckShaftOverlays,
   addTipApexOverlays,
-  addCenterEdgeOverlays, addAlphaOverlay, addKleinOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
+  addCenterEdgeOverlays, addAlphaOverlay, addIlioischialOverlay, addKleinOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
   addBoehlerOverlays,
   addAcromiohumeralOverlay, addCoracoclavicularOverlay,
   addHalluxOverlays,
@@ -517,7 +517,7 @@ export class AtlasViewer {
 
   /** 骨の曲がりのあとの骨ローカル座標。 */
   private bent = (bone: string, p: Vec3): Vec3 => {
-    const bent = this.fractures.find((x) => x.bone === bone && (x.bend || x.turn || x.bump || x.flatten || x.tether || x.twist || x.waist || x.neck));
+    const bent = this.fractures.find((x) => x.bone === bone && (x.bend || x.turn || x.bump || x.flatten || x.tether || x.twist || x.waist || x.neck || x.protrude));
     const axes = bent ? fractureAxes(this.atlas!, bent) : null;
     return bent && axes ? bendPoint(bent, axes, p) : p;
   };
@@ -817,7 +817,7 @@ export class AtlasViewer {
     const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e);
     // 骨の曲がりが変わる間は、形から作り直す
     const now = (x: FractureSpec) => this.fractures.find((y) => y.bone === x.bone);
-    if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.twist?.angle ?? 0) !== (now(x)?.twist?.angle ?? 0) || (x.neck?.angle ?? 0) !== (now(x)?.neck?.angle ?? 0) || (x.waist?.amount ?? 0) !== (now(x)?.waist?.amount ?? 0) || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0) || (x.tether?.amount ?? 0) !== (now(x)?.tether?.amount ?? 0) || JSON.stringify(x.flatten) !== JSON.stringify(now(x)?.flatten))) {
+    if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.twist?.angle ?? 0) !== (now(x)?.twist?.angle ?? 0) || (x.neck?.angle ?? 0) !== (now(x)?.neck?.angle ?? 0) || (x.waist?.amount ?? 0) !== (now(x)?.waist?.amount ?? 0) || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0) || (x.tether?.amount ?? 0) !== (now(x)?.tether?.amount ?? 0) || (x.protrude?.amount ?? 0) !== (now(x)?.protrude?.amount ?? 0) || JSON.stringify(x.flatten) !== JSON.stringify(now(x)?.flatten))) {
       this.fractures = fractures;
       this.rebuildPieces();
       this.moveFragments(fractures);
@@ -904,6 +904,8 @@ export class AtlasViewer {
         return addLegAxisOverlays(this, "L");
       case "centerEdgeL":
         return addCenterEdgeOverlays(this, "L");
+      case "ilioischialL":
+        return addIlioischialOverlay(this, "L");
       case "alphaL":
         return addAlphaOverlay(this, "L");
       case "kleinL":
@@ -1099,7 +1101,7 @@ export class AtlasViewer {
     const list: THREE.Mesh[] = [];
     let index: ArrayLike<number> = full.geometry.index!.array;
     let normals: ArrayLike<number> = full.geometry.getAttribute("normal").array;
-    if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.waist?.amount || spec.neck?.angle) {
+    if (spec.bend?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.waist?.amount || spec.neck?.angle || spec.protrude?.amount) {
       const bump = spec.bump?.fine ? spec.bump : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : spec.neck ? { center: add(spec.neck.pivot, scale(spec.neck.dir, (spec.neck.from + spec.neck.to) / 2)), radius: 18 } : null; // 面を細かく割る範囲
       if (bump) {
         const c = fromLocal(f, bump.center ?? [0, 0, 0]);
