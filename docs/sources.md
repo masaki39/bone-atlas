@@ -1140,6 +1140,9 @@
 | 歯突起骨折の Grauer 分類 | IIA はずれ 1 mm 未満の横骨折、IIB は前上から後下か 1 mm を超えるずれ、IIC は前下から後上か粉砕。勧められた治療は順に外固定・前方スクリュー・後方の環軸椎固定 | 一致 (全文)。原著 (Anderson–D'Alonzo 1974、Grauer 2005) は読めておらず未照合 | [PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) |
 | 同 I 型と III 型 | I 型は環椎の前弓の下の縁より上。海綿骨で折れるので付きやすい | 一致 (全文) | [PMC11415952](https://pmc.ncbi.nlm.nih.gov/articles/PMC11415952)、[PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) |
 | 同 前方スクリューと骨折線の角度 | IIB は直角に近く、IIC は平行に近い | 未照合 (この図の形からの説明) | — |
+| ハングマン骨折の Levine–Edwards 分類 | I 型は 3 mm 未満で傾きなし、II 型は 3 mm と 11° を超える、IIa 型は強い傾きでずれは小さい、III 型は椎間関節の脱臼を伴い最も少ない | 一致 (全文。I 型の境を 3.5 mm とする文献もある)。原著 (Levine・Edwards 1985) は読めておらず未照合 | [PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138)、[PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) |
+| 同 整復の向き | II 型は伸延と軽い伸展、IIa 型は牽引で椎間板の後ろが広がるので軽い圧迫と伸展 | 一致 (全文)。IIa 型の整復にも頭蓋牽引の器具は使うとしている | [PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) |
+| 同 安定性 | II 型と IIa 型の安定性は合意がない。IIa 型と III 型は手術の候補 | 一致 (全文) | [PMC4836940](https://pmc.ncbi.nlm.nih.gov/articles/PMC4836940)、[PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138) |
 
 ## 作者が確認した推定値
 
