@@ -1109,6 +1109,11 @@
 | 月状三角骨靱帯の強い部分 | 掌側。単独の損傷だけでは VISI 変形になりにくい | 一致 (全文) | [PMC8041499](https://pmc.ncbi.nlm.nih.gov/articles/PMC8041499/) |
 | 月状三角骨靱帯が切れたときの月状骨 | 掌側へ倒れ、舟状月状骨角が小さくなる | 一致 (全文) | [PMC11846571](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846571/) |
 | 月状三角骨の固定術と靱帯の修復 | 固定術で癒合せず 41%・再手術 64%、修復で再手術 22% | 一致 (全文) | [PMC11653291](https://pmc.ncbi.nlm.nih.gov/articles/PMC11653291/) |
+| Garden 分類の 4 つの型 | I は不完全かはまり込んだ骨折、II は完全でずれなし、III は完全で一部がずれる、IV は完全にずれる。正面像の分類 | 一致 (全文)。原著 (Garden 1961, J Bone Joint Surg Br 43-B:647–663) は読めておらず未照合 | [PMC8335457](https://pmc.ncbi.nlm.nih.gov/articles/PMC8335457) |
+| Garden 分類の骨梁の見方 | III 型は骨頭が内反して骨盤の骨梁と合わなくなり、IV 型は骨頭が寛骨臼の中で元の向きに戻って骨盤の骨梁と再びそろう | III 型の骨梁の不連続は一致 (PMC10594693 の全文)。III 型の内反と IV 型の再整列は検索の抜粋 | [PMC10594693](https://pmc.ncbi.nlm.nih.gov/articles/PMC10594693)、[Radiopaedia](https://radiopaedia.org/articles/garden-classification-of-hip-fractures) |
+| Garden index | 正面で正常 160°。III 型 110 例の平均 135° (±16°) | 一致 (全文) | [PMC8712223](https://pmc.ncbi.nlm.nih.gov/articles/PMC8712223)、[PMC10594693](https://pmc.ncbi.nlm.nih.gov/articles/PMC10594693) |
+| Garden 分類の一致度 | 4 型では見る人による一致が低い (κ 0.03–0.56)。2 群に分けると一致しやすい | κ は一致 (全文)。2 群で一致しやすいことは検索の抜粋 | [PMC12708817](https://pmc.ncbi.nlm.nih.gov/articles/PMC12708817) |
+| 転位のない頸部骨折の後ろへの傾き | 20° 以上で固定がうまくいきにくい | 一致 (全文) | [PMC10771782](https://pmc.ncbi.nlm.nih.gov/articles/PMC10771782) |
 
 ## 作者が確認した推定値
 

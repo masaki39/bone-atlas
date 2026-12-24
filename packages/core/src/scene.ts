@@ -392,6 +392,7 @@ export type ImplantSpec =
   | { kind: "pectoralisButtons"; side: Side } // 大胸筋腱を縫い付ける 3 個の皮質ボタンと糸
   | { kind: "radioulnarBridge"; side: Side } // 橈骨と尺骨の近位をつなぐ骨 (先天性橈尺骨癒合症)。骨を切ると遠位は前腕と一緒に回る
   | { kind: "synostosisWires"; side: Side } // 癒合部の骨切りを留める 2 本の鋼線
+  | { kind: "trabeculae"; side: Side; part: "pelvis" | "head" | "neck" } // 主圧縮骨梁の向きを示す線 (骨盤・骨頭・頸部)
   | { kind: "osteoidOsteoma"; side: Side } // 大腿骨頸部の類骨骨腫の芯と、まわりの硬くなった骨
   | { kind: "ablationNeedle"; side: Side } // 芯まで進めた針 (外筒)
   | { kind: "ablationElectrode"; side: Side } // 芯に入れた電極の先と、焼ける範囲

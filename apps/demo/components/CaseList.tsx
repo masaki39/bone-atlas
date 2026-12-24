@@ -21,6 +21,7 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const { locale, t } = useLocale();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | null>(null);
+  const [onlyTypes, setOnlyTypes] = useState(false);
   const [open, setOpen] = useState(false);
   const [onlyOpen, setOnlyOpen] = useState(false);
   const selectedRegion = SCENARIO_BY_ID[selected]?.region;
@@ -28,23 +29,25 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const scroller = useRef<HTMLDivElement>(null);
   const openCount = [...comments.values()].reduce((n, k) => n + k, 0);
   const filterOpen = onlyOpen && openCount > 0;
-  const searching = query.trim() !== "" || filterOpen;
-  const { groups, mentioned, count, perCategory } = useMemo(() => {
+  const searching = query.trim() !== "" || filterOpen || onlyTypes;
+  const { groups, mentioned, count, perCategory, types } = useMemo(() => {
     const commented = (s: Scenario) => !filterOpen || comments.has(s.id);
-    const inCategory = (s: Scenario) => !category || s.category === category;
+    const inCategory = (s: Scenario) => (!category || s.category === category) && (!onlyTypes || s.classification);
     const found = searchScenarios(query);
     const named = found.named.filter(commented);
     const others = found.mentioned.filter(commented);
     const [shown, also] = [named.filter(inCategory), others.filter(inCategory)];
-    const all = [...named, ...others];
+    const matched = [...named, ...others];
+    const all = matched.filter((s) => !onlyTypes || s.classification);
     return {
       groups: groupByRegion(shown),
       // 名前にはないが、説明の文に出てくるもの
       mentioned: groupByRegion(also),
       count: shown.length + also.length,
       perCategory: (c: Category | null) => (c ? all.filter((s) => s.category === c) : all).length,
+      types: matched.filter((s) => s.classification && (!category || s.category === category)).length,
     };
-  }, [query, category, filterOpen, comments]);
+  }, [query, category, onlyTypes, filterOpen, comments]);
 
   useEffect(() => {
     orderRef.current = count ? [...orderOf(groups), ...orderOf(mentioned)] : ALL_CASE_IDS;
@@ -84,6 +87,7 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
   const reset = () => {
     setQuery("");
     setCategory(null);
+    setOnlyTypes(false);
     setOnlyOpen(false);
     searchRef.current?.focus();
   };
@@ -95,6 +99,7 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
           <a href={hrefFor(sc.id)} aria-current={sc.id === selected ? "page" : undefined} onClick={(e) => choose(e, sc.id)}>
             <span>
               {scenarioText(sc, locale).name}
+              {sc.classification && <b className="mark">{t("Types", "分類")}</b>}
               {comments.has(sc.id) && <b className="badge" title={t("Open comments", "未対応コメント")}>{comments.get(sc.id)}</b>}
             </span>
           </a>
@@ -124,6 +129,9 @@ export const CaseList = memo(function CaseList({ selected, hrefFor, onSelect, or
                 {c ? CATEGORY_NAME[locale][c] : t("All types", "すべての種類")} <small>{perCategory(c)}</small>
               </button>
             ))}
+            <button className={onlyTypes ? "active" : ""} aria-pressed={onlyTypes} disabled={!onlyTypes && !types} onClick={() => setOnlyTypes(!onlyTypes)} title={t("Fracture and disease classifications, type by type", "骨折・疾患の分類を型ごとに見せる図")}>
+              {t("Classifications", "分類")} <small>{types}</small>
+            </button>
           </div>
           {openCount > 0 && (
             <button className={filterOpen ? "active" : ""} aria-pressed={filterOpen} onClick={() => setOnlyOpen(!filterOpen)}>

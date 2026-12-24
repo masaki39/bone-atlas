@@ -22,6 +22,8 @@ export interface ScenarioDef {
   category: ScenarioCategory;
   topic: ScenarioTopic;
   region: ScenarioRegion;
+  /** 骨折・疾患の分類の図。型を段階 (steps) で切り替えて見せる */
+  classification?: true;
   name_ja: string;
   name_en: string;
   summary: string;

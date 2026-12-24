@@ -343,6 +343,47 @@ export function femoralNeckFracture(side: Side, m: { tilt?: number; external?: n
   };
 }
 
+/** 頸部骨折の線を赤い薄い板で示す: 骨折の面から遠位へ 1.6 mm。I 型は内側の皮質がつながっているので、その手前で止める */
+const NECK_LINE: CutPlane[] = [{ n: NECK_FRACTURE.n, k: NECK_FRACTURE.k - 1.6 }];
+const NECK_LINE_END: CutPlane = { n: [0.649, 0.761, 0], k: -9 };
+
+export type GardenType = 1 | 2 | 3 | 4;
+/**
+ * Garden 分類の 4 つの型 (正面像の分類)。骨頭は中心のまわりに回り、骨幹がずれる。
+ * I: 骨頭が外反してはまり込む不完全な骨折。内側の皮質を支点にするので、骨幹もわずかに内側へ寄る。II: 完全な骨折で、ずれがない。
+ * III: 骨頭が内反する (Garden index 160° → 135° は PMC10594693 の平均)。IV: 骨頭は寛骨臼の中で元の向きに戻り、骨幹だけがずれる。
+ * I 型の外反と、骨幹のずれは推定。
+ */
+export function gardenFracture(side: Side, type: GardenType): FractureSpec {
+  const m = {
+    1: { tilt: -12, external: 0, shift: [-6.1, -0.4, 0] },
+    2: { tilt: 0, external: 0, shift: [0, 0, 0] },
+    3: { tilt: 25, external: 15, shift: [3, 10, 0] },
+    4: { tilt: 0, external: 45, shift: [6, 24, 0] },
+  }[type];
+  const shaft: Pick<FragmentSpec, "rotate" | "shift"> = { rotate: [0, m.external, 0], shift: m.shift as Local };
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [NECK_FRACTURE], pivot: [-37, 32, 0], rotate: [0, 0, m.tilt] },
+      { planes: type === 1 ? [...NECK_LINE, NECK_LINE_END] : NECK_LINE, ...shaft, material: "stress" },
+      { planes: [], ...shaft },
+    ],
+  };
+}
+
+/** 主圧縮骨梁の向きを示す 3 本の線 (大腿骨の座標系。正面で骨幹の軸と 160° をなす)。u は骨盤・骨頭・頸部それぞれの下端と上端。本数と位置は模式 */
+export const TRABECULAE = {
+  depth: -9,
+  slope: -Math.tan((20 * Math.PI) / 180),
+  lines: [
+    { at: -28.5, pelvis: [57, 76], head: [6.5, 45], neck: [-4, 2.5] },
+    { at: -24, pelvis: [57, 84], head: [10, 48], neck: [-14, 6] },
+    { at: -19.5, pelvis: [57, 84], head: [14, 49], neck: [-24, 10] },
+  ],
+} as const;
+export const trabecula = (line: (typeof TRABECULAE.lines)[number], u: number): Local => [line.at + TRABECULAE.slope * (u + 1), u, TRABECULAE.depth];
+
 /** 頸部の疲労骨折の線: 始まる縁の点と、骨折線の面に直角な向き・線の伸びる向き (前から見た面の中。位置と向きは推定) */
 const NECK_STRESS = {
   /** 圧迫側: 下の縁 (内側皮質) から、斜め上へ */

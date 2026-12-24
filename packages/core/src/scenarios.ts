@@ -36,6 +36,8 @@ export interface Scenario {
   /** subdivision of the category (the built-in scenarios always have one) */
   topic?: ScenarioTopic;
   region: ScenarioRegion;
+  /** a classification: the stages (`steps`, `after`) are its types, not a course over time */
+  classification?: true;
   /** name, summary, teaching points and before / after labels */
   text: Localized<ScenarioText>;
   /** bone groups to show */
