@@ -509,6 +509,28 @@ export function ao31AFracture(side: Side, type: Ao31AType): FractureSpec {
   return { bone: `femur_${side}`, fragments };
 }
 
+export type EvansJensenType = 1 | 2 | 3 | 4 | 5;
+/**
+ * 大腿骨転子部骨折の Evans 分類 (Jensen の改変。骨片の数とずれで分ける)。色は AO 分類の図と同じ。
+ * 1: 2 つに割れてずれがない。2: 2 つに割れてずれる。3: 大転子の骨片もある。4: 小転子の骨片もある。5: 4 つに割れる。骨折線の位置とずれは推定
+ */
+export function evansJensenFracture(side: Side, type: EvansJensenType): FractureSpec {
+  const [HEAD, GREATER, LESSER] = AO_31A_TINTS;
+  const pivot: Local = [-37, 32, 0];
+  const greater = type === 3 || type === 5;
+  const line = greater ? THIN_WALL : PERTROCHANTERIC;
+  // 骨幹は骨折線に沿って上と外側へずれ、骨片どうしがめり込まないようにすこし離れる
+  const slide = (d: number, gap: number): Local => [-line.n[0] * gap + line.n[1] * d, -line.n[1] * gap - line.n[0] * d, 0];
+  const varus = { 1: 0, 2: 12, 3: 12, 4: 15, 5: 18 }[type];
+  const fragments: FragmentSpec[] = [
+    ...(greater ? [{ planes: [THIN_WALL, flip(PERTROCHANTERIC), { n: [1, 0, 0] as Local, k: 1 }], pivot: [12, 15, 0] as Local, rotate: [0, 0, -8] as Local, shift: [8, 6, -3] as Local, tint: GREATER }] : []),
+    ...(type >= 4 ? [{ planes: [{ n: [-0.6, 0, -0.8] as Local, k: 25 }, { n: [0, 1, 0] as Local, k: -52 }, flip(PERTROCHANTERIC)], shift: [-9, 8, -5] as Local, tint: LESSER }] : []),
+    { planes: [line], pivot, rotate: [0, 0, varus], shift: type === 1 ? [-0.7, 0.5, 0] : [-1, 1, 0], tint: HEAD },
+    { planes: [], shift: type === 1 ? [0, 0, 0] : slide(type === 2 ? 9 : 6, greater ? 5 : 3.5) },
+  ];
+  return { bone: `femur_${side}`, fragments };
+}
+
 /** 主圧縮骨梁の向きを示す 3 本の線 (大腿骨の座標系。正面で骨幹の軸と 160° をなす)。u は骨盤・骨頭・頸部それぞれの下端と上端。本数と位置は模式 */
 export const TRABECULAE = {
   depth: -9,

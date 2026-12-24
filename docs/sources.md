@@ -1202,6 +1202,8 @@
 | 同 ジグザグの型 (IV-D) | MP で開き IP で寄る。切除のあとも変形が残りやすい | 一致 (全文) | [PMC10360172](https://pmc.ncbi.nlm.nih.gov/articles/PMC10360172/) |
 | 滑膜骨軟骨腫症の頻度と病期 | 膝に多く、男性に多い。Milgram 1 期: 滑膜の増殖、2 期: 遊離体の形成、3 期: 安定。病期は進み方の予測にはならない | 総説の全文と一致。原著 (Milgram 1977) は未照合 | [PMC12612800](https://pmc.ncbi.nlm.nih.gov/articles/PMC12612800/) |
 | 同 膝の関節鏡手術のあとの再発 | 遊離体摘出だけ 31.4% (35 例中 11、平均 6.56 年)、滑膜切除も加えると 5.71% (35 例中 2、観察はもっと短い) | 一致 (全文) | [PMC12361623](https://pmc.ncbi.nlm.nih.gov/articles/PMC12361623/) |
+| 転子部骨折の Evans–Jensen 分類 | ずれ・骨片の数・後外側と内側の支えで 5 型。1・2 型は安定、3〜5 型は不安定 | 分け方と安定性は全文と一致。型ごとの定義は一般的な知識で、原著 (Evans 1949、Jensen 1975) は未照合 | [PMC9057552](https://pmc.ncbi.nlm.nih.gov/articles/PMC9057552/)、[PMC11194626](https://pmc.ncbi.nlm.nih.gov/articles/PMC11194626/) |
+| 同 見る人による違い | X 線で経験のある医師の間の κ 0.498。逆斜は Evans の II 型 | 一致 (全文) | [PMC9057552](https://pmc.ncbi.nlm.nih.gov/articles/PMC9057552/) |
 
 ## 作者が確認した推定値
 
