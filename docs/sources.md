@@ -912,6 +912,10 @@
 | 前外側靱帯の走行と骨片の位置 | 外側上顆の後ろ上方から、ガーディ結節のすぐうしろへ | 一致 (全文) | [PMC13669129](https://pmc.ncbi.nlm.nih.gov/articles/PMC13669129) |
 | Segond 骨折の固定法の目安 | 2 cm² 以下は糸かアンカー、大きければ中空スクリュー | 一致 (全文) | [PMC8417392](https://pmc.ncbi.nlm.nih.gov/articles/PMC8417392) |
 | Segond 骨折の修復と前十字靱帯再建 | 12 人、最低 2 年で再断裂なし | 一致 (全文) | [PMC5637969](https://pmc.ncbi.nlm.nih.gov/articles/PMC5637969) |
+| 上腕骨近位の成長軟骨の割合・好発年齢 | 長さの成長の 80%。10〜14 歳に多い。大胸筋が骨幹を前内側へ引く | 一致 (全文) | [PMC12088180](https://pmc.ncbi.nlm.nih.gov/articles/PMC12088180) |
+| Neer-Horwitz 分類 | I 型 5 mm 未満、II 型 1/3 まで、III 型 2/3 まで、IV 型はそれ以上 | 一致 (全文) | [PMC12088180](https://pmc.ncbi.nlm.nih.gov/articles/PMC12088180) |
+| 上腕骨近位の骨端線損傷の年齢ごとの方針 | I・II 型は保存。10〜13 歳は基準が定まらない。13 歳以上の III・IV 型は手術の成績がよい | 一致 (全文) | [PMC10473910](https://pmc.ncbi.nlm.nih.gov/articles/PMC10473910) |
+| 上腕骨近位の小児骨折: 髄内釘と鋼線 | 合併症 7% と 9%。成長軟骨の早期閉鎖は鋼線に多い。鋼線は 3〜4 週で抜く | 一致 (全文) | [PMC10473910](https://pmc.ncbi.nlm.nih.gov/articles/PMC10473910) |
 
 ## 作者が確認した推定値
 
