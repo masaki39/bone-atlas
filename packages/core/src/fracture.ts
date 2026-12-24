@@ -2098,6 +2098,23 @@ export function clubfoot(side: Side, m: { equinus?: number; varus?: number; addu
   });
 }
 
+/** 垂直距骨の 1 での角度 (度) と、舟状骨から先のずれ (mm)。推定 */
+const VERTICAL_TALUS = { talus: 48, heel: [18, 12, 8] as Local, fore: [-14, 18, 0] as Local, shift: [4, 8, -12] as Local };
+
+/**
+ * 先天性垂直距骨。距骨が下を向いて立ち、舟状骨から先が距骨の頸部の背側へ外れて反り、外を向く。かかとは底屈して外へ傾く。
+ * severity: 変形の程度 (0〜1)、equinus: 距舟関節が整復されたあとに残る尖足 (足全体の底屈。度)
+ */
+export function verticalTalus(side: Side, m: { severity?: number; equinus?: number } = {}): FractureSpec[] {
+  const { severity: s = 0, equinus = 0 } = m;
+  const by = (v: Local) => v.map((x) => x * s) as Local;
+  const ankle: Turn = { pivot: TALAR_DOME, rotate: [equinus, 0, 0] };
+  const talus: Turn = { pivot: TALAR_DOME, rotate: [VERTICAL_TALUS.talus * s, 0, 0] };
+  const heel: Turn = { pivot: TALAR_DOME, rotate: by(VERTICAL_TALUS.heel) };
+  const fore: Turn = { pivot: [-25, 3, 48], rotate: by(VERTICAL_TALUS.fore), shift: by(VERTICAL_TALUS.shift) };
+  return FOOT_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, frame: `heel_${side}`, fragments: [{ planes: [], ...composeTurns([b === "talus" ? talus : b === "calcaneus" ? heel : fore, ankle]) }] }));
+}
+
 // ------------------------------------------------------------ 凹足
 
 /** 踵骨と第1中足骨の骨切りを留めるスクリューの入口と先 (かかとの座標系。推定) */

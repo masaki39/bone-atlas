@@ -1090,6 +1090,12 @@
 | 底突出の人工股関節の成績 | 骨移植とセメント固定のカップ 129 関節で、15 年の再置換なし 93.1% | 一致 (全文) | [PMC11432597](https://pmc.ncbi.nlm.nih.gov/articles/PMC11432597/) |
 | 回転中心を戻すこと | 勧められる。内側に残っても固定がよければ差はなかったとする報告もある | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/)・[PMC9204237](https://pmc.ncbi.nlm.nih.gov/articles/PMC9204237/) |
 | 底突出の股関節の脱臼 | 脱臼させにくく、頸部を先に切ることがある | 未照合 | — |
+| 先天性垂直距骨の頻度 | 1 万人の出生に 1 人。約半数はほかの病気に伴う | 一致 (全文) | [PMC10518251](https://pmc.ncbi.nlm.nih.gov/articles/PMC10518251/)・[PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) |
+| 垂直距骨の診断 | 強く底屈した側面像で、距骨の軸と第1中足骨の角度が 30° を超える | 一致 (全文) | [PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) |
+| Dobbs 法のギプス | 7〜10 日ごとに巻き替え、4〜6 回 | 一致 (全文) | [PMC2739479](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739479/) |
+| Dobbs 法の鋼線を抜く時期 | 4 週 | 一致 (全文) | [PMC2739479](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739479/) |
+| Dobbs 法のあとの装具 | 2 か月は終日、その後 2 年は夜間 | 一致 (全文) | [PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) |
+| Dobbs 法の再発 | 18 足のうち 6 足 | 一致 (全文) | [PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) |
 
 ## 作者が確認した推定値
 
