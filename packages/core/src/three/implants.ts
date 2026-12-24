@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { faceOutward } from "./outward";
 import { COMPARTMENTS, legSection, type LegSection, type P2 } from "../compartments";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { CUP_ANTEVERSION, CUP_INCLINATION, cupOpening, HIP_JOINT_SPACE } from "../hip";
@@ -882,6 +883,11 @@ export class Implants {
   }
 
   private attach(ctx: SceneContext, bone: string, at: Vec3, obj: THREE.Object3D): void {
+    // 手で組んだ形は裏返っていることがあるので、面を外向きにそろえる (three.js の円柱や球などは正しい)
+    obj.traverse((o) => {
+      if (!(o instanceof THREE.Mesh) || !/^(Buffer|Lathe)Geometry$/.test(o.geometry.type)) return;
+      if ([o.material].flat().every((m: THREE.Material) => m.side === THREE.FrontSide)) faceOutward(o.geometry);
+    });
     ctx.segmentFor(bone, at).add(obj);
     this.attached.push(obj);
   }
@@ -4254,7 +4260,7 @@ export class Implants {
     const basis = new THREE.Matrix4().makeBasis(at(cl + 1, 0, ca).sub(o), at(cl, 1, ca).sub(o), at(cl, 0, ca + 0.72).sub(o)).setPosition(o);
     /** 輪郭 (中心からの距離, 高さ) を回して作る楕円の部品 */
     const turned = (points: [number, number][], material: THREE.Material) => {
-      const g = new THREE.LatheGeometry(points.map(([r, u]) => new THREE.Vector2(Math.max(r, 0.001), u)), 56);
+      const g = new THREE.LatheGeometry(points.map(([r, u]) => new THREE.Vector2(r, u)), 56);
       g.applyMatrix4(basis);
       if (basis.determinant() < 0) g.setIndex(Array.from(g.index!.array).reverse());
       g.computeVertexNormals();
