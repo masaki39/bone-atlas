@@ -44,3 +44,19 @@ export function insertionShift(id: MovedMuscle, v: number): Vec3 {
   const [p, q] = [mix(home[0], home[1], v), mix(spine[0], spine[1], v)];
   return [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
 }
+
+/** 棘突起の先のうしろの位置 (高さ, 前後)。起始を下へずらすときに、背骨のカーブに沿わせる */
+const SPINOUS_LINE: [number, number][] = [[600, -47], [575, -49], [558, -58], [541, -62], [494, -77], [431, -79], [377, -78], [323, -73], [274, -66], [248, -56]];
+const spinousZ = (y: number): number => {
+  const i = Math.min(SPINOUS_LINE.length - 2, Math.max(0, SPINOUS_LINE.findIndex((p) => p[0] <= y) - 1));
+  const [[y0, z0], [y1, z1]] = [SPINOUS_LINE[i], SPINOUS_LINE[i + 1]];
+  return z0 + (z1 - z0) * clamp((y0 - y) / (y0 - y1));
+};
+/** 棘突起の起始を mm だけ下へ縫い直したときに、起始の点が動く量 (Woodward 法)。後頭骨と項靱帯からの線維、いちばん下の端は動かさない (推定) */
+export function originShift(y: number, mm: number): Vec3 {
+  const d = y > 590 ? 0 : mm * clamp((y - 250) / 80);
+  return [0, -d, spinousZ(y - d) - spinousZ(y)];
+}
+
+/** 肩甲脊椎骨: 頸椎 (C6 の椎弓と棘突起の左) と、肩甲骨の内側の縁の上の端 (初期の位置)。太さは半径。推定 */
+export const OMOVERTEBRAL = { spine: [6, 572, -50] as Vec3, scapula: [60, 497, -67] as Vec3, radii: [4.5, 4, 5, 7] };

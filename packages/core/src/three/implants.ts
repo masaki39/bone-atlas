@@ -15,7 +15,7 @@ import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
-import { TRAPEZIUS } from "../trapeziusPalsy";
+import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
@@ -522,6 +522,7 @@ export class Implants {
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
     pus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.55 }),
     bead: new THREE.MeshStandardMaterial({ color: 0x6fa8c9, roughness: 0.6 }),
+    omovertebral: new THREE.MeshStandardMaterial({ color: 0x4fc04f, emissive: 0x1c5a1c, roughness: 0.7 }),
     tape: new THREE.MeshStandardMaterial({ color: 0x7fb7d6, roughness: 0.85, side: THREE.DoubleSide }),
     wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
     paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
@@ -784,6 +785,7 @@ export class Implants {
       case "thoracicOutlet":
       case "longThoracicNerve":
       case "trapezius":
+      case "omovertebralBone":
       case "radialPalsy":
       case "pectoralisTransfer":
       case "aitfl":
@@ -1655,7 +1657,9 @@ export class Implants {
         return;
       }
       case "trapezius":
-        return this.addWholeTrapezius(ctx, !!spec.torn);
+        return this.addWholeTrapezius(ctx, !!spec.torn, spec.lowered);
+      case "omovertebralBone":
+        return this.addOmovertebralBone(ctx);
       case "radialPalsy":
         return this.addRadialPalsy(ctx, spec.side, !!spec.torn, spec.transfers ?? 0);
       case "longThoracicNerve": {
@@ -3537,8 +3541,21 @@ export class Implants {
     this.attach(ctx, `toe4_${side}`, fromLocal(f, [-14, 7, 82]), g);
   }
 
+  /** 肩甲脊椎骨。片方の端は頸椎に付いたまま、もう片方は肩甲骨と一緒に動く */
+  private addOmovertebralBone(ctx: SceneContext): void {
+    const { spine, scapula, radii } = OMOVERTEBRAL;
+    const base = ctx.segmentFor("C6", spine);
+    const seg = ctx.segmentFor("scapula_L", scapula);
+    for (const s of [base, seg]) s.updateWorldMatrix(true, false);
+    const [a, b] = [v3(spine), base.worldToLocal(seg.localToWorld(v3(scapula)))];
+    const at = (t: number, back: number) => a.clone().lerp(b, t).add(new THREE.Vector3(0, 0, -back));
+    const mesh = new THREE.Mesh(buildTube([a, at(0.35, 4), at(0.7, 4), b], radii, 18), this.materials.omovertebral);
+    mesh.name = "omovertebral-bone-L";
+    this.attach(ctx, "C6", spine, mesh);
+  }
+
   /** 左の僧帽筋。背骨の側は動かさず、鎖骨と肩甲骨に付く端は、いまの骨の位置へ結ぶ */
-  private addWholeTrapezius(ctx: SceneContext, palsy: boolean): void {
+  private addWholeTrapezius(ctx: SceneContext, palsy: boolean, lowered = 0): void {
     const base = ctx.segmentFor("T1", TRAPEZIUS[0].from);
     base.updateWorldMatrix(true, false);
     const lines = TRAPEZIUS.map((x) => {
@@ -3547,7 +3564,13 @@ export class Implants {
       const to = base.worldToLocal(seg.localToWorld(v3(x.to)));
       // 途中の点は、端の動きの半分だけ付いて動く
       const mid = v3(x.mid).addScaledVector(to.clone().sub(v3(x.to)), 0.5);
-      return new THREE.CatmullRomCurve3([v3(x.from), mid, to], false, "centripetal").getPoints(16);
+      const from = v3(x.from);
+      if (lowered) {
+        const d = v3(originShift(x.from[1], lowered));
+        from.add(d);
+        mid.addScaledVector(d, 0.5);
+      }
+      return new THREE.CatmullRomCurve3([from, mid, to], false, "centripetal").getPoints(16);
     });
     const rows = Array.from({ length: 17 }, (_, j) => new THREE.CatmullRomCurve3(lines.map((l) => l[j]), false, "centripetal").getPoints(50));
     const mesh = new THREE.Mesh(sheet(rows, 0, palsy ? 1.2 : 3, new THREE.Vector3(0, 0, -1)), palsy ? this.materials.wastedMuscle : this.materials.sheerMuscle);
