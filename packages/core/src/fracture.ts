@@ -3796,6 +3796,37 @@ export function verticalShearInjury(m: { up?: number; back?: number } = {}): Fra
   ];
 }
 
+/** Denis 分類の図の色: 仙骨翼 (I)・仙骨孔 (II)・仙骨管 (III) */
+export const DENIS_TINTS = ["#8fc1e3", "#e9b949", "#d98e73"] as const;
+/** 仙骨孔の列に沿う面 (左)。k が大きいほど外側。仙骨孔の外側の縁と内側の縁は、骨の形から決めた推定 */
+const foraminal = (k: number): CutPlane => ({ n: [0.964, -0.265, 0], k });
+const DENIS_EDGE = { outer: -73, inner: -87.5 };
+/** 正中 (寛骨の座標の l が -88) で左右を入れ替えた面 */
+const mirrored = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], n[1], n[2]], k: k - n[0] * -176 });
+
+/**
+ * 仙骨骨折の Denis 分類 (左)。
+ * 0: 折れる前。3 つの区域を色で分ける、1: 仙骨翼、2: 仙骨孔を通る、3: 仙骨管を縦に通る、4: 両側の縦の骨折に横骨折が加わる (U 型)。動きの量は推定。
+ */
+export function denisFracture(type: 0 | 1 | 2 | 3 | 4): FractureSpec[] {
+  const [frame, bone] = ["hip_L", "sacrum"];
+  const [ala, foramen, canal] = DENIS_TINTS;
+  if (type === 0) {
+    const low: CutPlane = { n: [0, 1, 0], k: 5 };
+    const [outer, inner] = [foraminal(DENIS_EDGE.outer), foraminal(DENIS_EDGE.inner)];
+    // 仙骨孔の列は下で寄り合うので、正中の 10 mm は仙骨管として残す
+    const middle: CutPlane = { n: [1, 0, 0], k: -93 };
+    return [{ bone, frame, fragments: [{ planes: [flip(low)] }, { planes: [low, middle, mirrored(middle)], tint: canal }, ...[outer, mirrored(outer)].map((p): FragmentSpec => ({ planes: [p, low], tint: ala })), ...[inner, mirrored(inner)].map((p): FragmentSpec => ({ planes: [p, low], tint: foramen })), { planes: [], tint: canal }] }];
+  }
+  if (type === 4) return spinopelvicDissociation({ kyphosis: 20, down: 2, back: 5 }).map((x) => (x.bone === bone ? { ...x, fragments: [{ ...x.fragments[0], tint: canal }, x.fragments[1]] } : x));
+  const move: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> = type === 1 ? { pivot: SI_PIVOT, rotate: [0, 0, 0], shift: [4, 3, 0] } : type === 2 ? { pivot: SI_PIVOT, rotate: [0, 0, 0], shift: [3, 9, -4] } : { pivot: [-87, 60, -62], rotate: [0, 9, 0], shift: [1, 0, 0] };
+  const planes: CutPlane[] = type === 1 ? ALAR_SPLIT : type === 2 ? SACRAL_SPLIT : [{ n: [1, 0, 0], k: -87 }];
+  return [
+    { bone, frame, fragments: [{ planes, ...move, tint: DENIS_TINTS[type - 1] }, { planes: [] }] },
+    { bone: frame, fragments: [{ planes: [], ...move }] },
+  ];
+}
+
 /** 開くときの蝶番: 仙腸関節の後ろの縁 (後ろの靱帯が残っているため。推定) */
 const SI_HINGE: Local = [-38, 75, -60];
 
