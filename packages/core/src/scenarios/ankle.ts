@@ -1,4 +1,4 @@
-import { metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -83,6 +83,9 @@ const LESSER_HIDDEN = [...OTHER_FOOT, ...[3, 4, 5].flatMap((i) => [`metatarsal${
 const bentToe = { mtp: 28, pip: 65, dip: 12 };
 const hammer: SceneSpec = { ...LESSER, fractures: [hammertoe("L", bentToe)] };
 
+/** 第2趾の MTP 関節の足底板 (左)。外側から見る */
+const plate = (m: Parameters<typeof plantarPlateTear>[1] = {}, torn = false): SceneSpec => ({ ...LESSER, fractures: plantarPlateTear("L", m), jointLigaments: [{ kind: "plantarPlate", side: "L", ...(torn && { torn }) }] });
+const PLATE_FOCUS = ["metatarsal2_head_L", "hammertoe_wire_L", "toe2_axis_L"];
 /** 中足部を上から見る */
 const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
 const CUBOID: SceneSpec = { soft: none, heading: 32, toesUp: true };
@@ -3072,6 +3075,78 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The length of bone removed (about 6 mm in all) and the width (1.6 mm) and position of the wire", "The wire stops in the proximal phalanx. It may be passed into the metatarsal if the base is unstable", "Treatment of the tendons and capsule is not drawn"],
     },
+  },
+  {
+    id: "plantar-plate-tear",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    name_ja: "足底板の断裂 (左第2趾の付け根)",
+    name_en: "Plantar plate tear (base of the left second toe)",
+    summary: "趾の付け根 (MTP 関節) の足の裏側を支える足底板が、基節骨の付け根で切れ、第2趾が浮いて母趾の側へ傾く。左足を外側から見た図 (左が前) で、第3〜5趾は隠している。",
+    points: [
+      "前足部の痛みのよくある原因で、第2趾にいちばん多い。モートン病やフライバーグ病、疲労骨折と紛らわしい",
+      "足底板は関節包の底側が厚くなったもので、長さ約 19 mm、厚さ 2 mm",
+      "長い第2中足骨、外反母趾、扁平足、かかとの高い靴などで、足の裏の前のほうに力がかかり続けて傷む",
+      "はだしで歩くときや趾を反らしたときに、第2趾の付け根の裏が痛む",
+      "引き出しテスト (基節骨を上へ引く) は感度 81%・特異度 99.8%。母趾と重なる趾は進んだ断裂のしるしで、早いうちは見られない",
+      "荷重時の X 線で関節のずれとほかの病気を調べ、超音波か MRI で断裂を確かめる",
+    ],
+    groups: GROUPS,
+    focus: PLATE_FOCUS,
+    hidden: LESSER_HIDDEN,
+    view: "left",
+    measures: [],
+    before: plate(),
+    after: plate({ toe: 1 }, true),
+    beforeLabel: "正常",
+    afterLabel: "断裂",
+    assumptions: ["断裂の位置と、切れた端が離れる長さ", "趾が反る角度 (22°)・背側へのずれ (3 mm)・母趾の側への傾き (12°)", "足底板の幅と丸み。側副靱帯・屈筋腱・ほかの趾は描いていない"],
+    en: { name: "Plantar plate tear (base of the left second toe)", summary: "The plantar plate, which supports the sole side of the joint at the base of the toe (MTP joint), tears at its attachment to the phalanx. The second toe lifts and drifts towards the big toe. The left foot is seen from the outer side (front on the left); the third to fifth toes are hidden.", points: [
+        "A common cause of forefoot pain, most often in the second toe. It can be confused with Morton's neuroma, Freiberg disease and stress fractures",
+        "The plate is the thickened sole side of the joint capsule, about 19 mm long and 2 mm thick",
+        "It wears under repeated forefoot load, for example with a long second metatarsal, a bunion, a flat foot or high heels",
+        "Pain is felt under the base of the second toe, worse when walking barefoot or bending the toe up",
+        "The drawer test (lifting the phalanx) has a sensitivity of 81% and a specificity of 99.8%. A toe crossing over the big toe is a sign of an advanced tear and is absent early on",
+        "Standing X-rays show joint displacement and other causes. Ultrasound or MRI confirms the tear",
+      ], beforeLabel: "Normal", afterLabel: "Torn", assumptions: ["The site of the tear and how far the torn end pulls away", "The toe angle (22° up), its upward shift (3 mm) and its tilt towards the big toe (12°)", "The width and curve of the plate. The collateral ligaments, flexor tendons and other toes are not drawn"] },
+  },
+  {
+    id: "plantar-plate-repair",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "足底板の修復 (左第2趾、ワイル骨切りを併用)",
+    name_en: "Plantar plate repair (left second toe, with a Weil osteotomy)",
+    summary: "中足骨の骨頭を切って手前へずらし (ワイル骨切り)、足の甲の側から足底板に届くようにして、切れた端を基節骨の付け根へ縫い付ける。最後の図は骨を透かしている。左足を外側から見た図 (左が前)。",
+    points: [
+      "インソールなどの保存治療で痛みが続くときに行う",
+      "断裂の程度は手術中に見て分ける。I 度は幅の半分未満、II 度は半分を超える横の断裂、III 度は縦の断裂を伴うもの",
+      "趾が脱臼して固まった IV 度や古い断裂では、長趾屈筋腱を移す方法が選ばれることが多い",
+      "靴を履いた歩行を少しずつ増やし、普段の靴に戻るのは 10〜12 週、すべての荷重運動は 12〜16 週",
+      "53 関節の報告では、引き出しテストの陽性が手術前の 96% から、2 年後に 2% へ減った",
+      "ワイル骨切りでは、趾が床から浮く合併症が平均 36% と報告されている",
+    ],
+    groups: GROUPS,
+    focus: PLATE_FOCUS,
+    hidden: LESSER_HIDDEN,
+    view: "left",
+    measures: [],
+    before: plate({ toe: 1 }, true),
+    steps: () => [plate({ toe: 1, weil: true }, true), { ...plate({ toe: 1, weil: true }, true), implants: [{ kind: "weilScrew", side: "L" }] }],
+    after: { ...plate({ weil: true }), showResected: false, ghost: [...LESSER.ghost!, "metatarsal2_L", "toe2_L"], implants: [{ kind: "weilScrew", side: "L" }, { kind: "plantarPlateSutures", side: "L" }] },
+    stepLabels: ["中足骨の骨頭を床と平行に切り、手前へ 3 mm ずらす", "スクリューで留める", "切れた端に糸をかけて基節骨の孔に通し、趾を下ろして背側で結ぶ"],
+    beforeLabel: "手術前",
+    afterLabel: "修復後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの向きと、骨頭をずらす量 (3 mm)", "スクリュー・骨の孔・糸の位置と太さ", "骨頭をさらに手前へ押し込んで足底板を見る操作は描いていない"],
+    en: { name: "Plantar plate repair (left second toe, with a Weil osteotomy)", summary: "The metatarsal head is cut and slid back (Weil osteotomy) so that the plantar plate can be reached from the top of the foot, and the torn end is sewn back to the base of the phalanx. The bones are transparent in the final view. The left foot is seen from the outer side (front on the left).", points: [
+        "Done when pain persists despite insoles and other non-surgical care",
+        "Tears are graded during surgery: grade I is a transverse tear of less than half the width, grade II more than half, and grade III includes a vertical tear",
+        "For grade IV tears with a fixed, dislocated toe and for old tears, transfer of the flexor digitorum longus tendon is often chosen",
+        "Walking in shoes is increased little by little. Patients return to all shoes at 10–12 weeks and to full weight-bearing activity at 12–16 weeks",
+        "In a report of 53 joints, a positive drawer test fell from 96% before surgery to 2% at two years",
+        "After a Weil osteotomy, a toe that floats off the floor is reported in 36% on average",
+      ], steps: ["Cut the metatarsal head parallel to the floor and slide it back 3 mm", "Hold it with a screw", "Pass sutures from the torn end through holes in the phalanx, lower the toe and tie them on top"], beforeLabel: "Before surgery", afterLabel: "Repaired", assumptions: [STEP_ASSUMPTION_EN, "The direction of the bone cut and the slide of the head (3 mm)", "The position and thickness of the screw, bone holes and sutures", "Pushing the head further back to see the plate during surgery is not drawn"] },
   },
   {
     id: "metatarsal-shaft-fractures",

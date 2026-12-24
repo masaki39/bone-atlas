@@ -1516,6 +1516,30 @@ export function metatarsalShaftFractures(side: Side, amount = 1): FractureSpec[]
   });
 }
 
+/** 第2趾の MTP 関節の足底板の中心線 (第2中足骨の座標 ray2。頸部の底側から骨頭の下を回って基節骨の付け根へ。付着部を含めて約 24 mm。骨の外を通ることをメッシュで確かめた推定) */
+export const PLANTAR_PLATE: readonly Local[] = [[0.5, -5, -8], [0.5, -8, -5], [0.6, -9.2, -1], [1, -8.8, 3], [1.6, -6.8, 6.6], [2.4, -3.8, 9.4], [3, -1.7, 12.4]];
+/** 足底板を基節骨へ縫い付ける 2 本の骨孔 [底側の口, 背側の口] (基節骨の付け根。推定) */
+export const PLANTAR_PLATE_TUNNELS: readonly [Local, Local][] = [[[2, -0.5, 10.8], [1.6, 8.6, 11]], [[4.8, -0.5, 10.8], [5, 9.8, 12.6]]];
+/** ワイル骨切り: 骨頭の背側の端から、床と平行に近位の底側へ抜ける面と、骨頭を近位へずらす量 (mm。推定) */
+const WEIL = { at: [0, 6.5, 4.5] as Local, back: [0, -0.54, -0.8417] as Local, slide: 3 };
+/** ワイル骨切りを留めるスクリュー [中足骨の背側の入口, 骨頭の先] (推定) */
+export const WEIL_SCREW: [Local, Local] = [[0.8, 7, -4], [0.8, -2.8, 2.3]];
+/**
+ * 第2趾の足底板の断裂。toe: 1 で趾が反って浮き (22°・背側へ 3 mm)、母趾の側へ傾く (12°。いずれも推定)。weil: ワイル骨切りで骨頭と趾を近位へずらす。
+ */
+export function plantarPlateTear(side: Side, m: { toe?: number; weil?: boolean } = {}): FractureSpec[] {
+  const { toe = 0, weil = false } = m;
+  const frame = `ray2_${side}`;
+  const shift = scale(WEIL.back, weil ? WEIL.slide : 0) as Local;
+  const n: Local = [0, WEIL.back[2], -WEIL.back[1]];
+  return [
+    ...(weil
+      ? [{ bone: `metatarsal2_${side}`, frame, osteotomy: true, fragments: [{ planes: [{ n, k: dot(n, WEIL.at) }], shift }, { planes: [{ n: [0, 0, 1] as Local, k: 2 }], removed: true }, { planes: [] }] }]
+      : []),
+    { bone: `toe2_${side}`, frame, fragments: [{ planes: [], pivot: [0, 0, 0], rotate: [-22 * toe, -12 * toe, 0], shift: add(shift, [0, 3 * toe, 0]) }] },
+  ];
+}
+
 /** フライバーグ病の骨頭の傷んだ部分 (第2中足骨の座標。背側寄りの遠位) と、沈む深さ (mm。推定) */
 const FREIBERG: CutPlane = { n: [0, 0.45, 0.893], k: 5 };
 const FREIBERG_SINK = 2;

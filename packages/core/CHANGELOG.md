@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `plantar-plate-tear` and `plantar-plate-repair`, with `plantarPlateTear`, the `plantarPlate` ligament and the `weilScrew` and `plantarPlateSutures` implants.
 - `trapezium-fracture` and `trapezium-screw-fixation`, with `trapeziumFracture` and the `trapeziumScrew` implant.
 - `trochlear-dysplasia` and `trochleoplasty`, with `trochlearDysplasia` and the `trochlearTape` implant.
 - `os-acromiale` and `os-acromiale-fixation`, with `osAcromiale` and the `osAcromialeFixation` implant.
