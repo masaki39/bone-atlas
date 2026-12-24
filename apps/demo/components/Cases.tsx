@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, TOPIC_NAME, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, TOPIC_NAME, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -437,6 +437,13 @@ export function Cases() {
     return () => window.removeEventListener("keydown", onKey);
   }, [togglePlay, showNext, goBy, openHelp]);
 
+  const related = useMemo(() => relatedScenarios(s.id), [s.id]);
+  const onRelated = (e: ReactMouseEvent, id: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    goTo(id);
+  };
+
   // マウスや指で押したボタンにフォーカスを残さない (続けてスペースで再生できるように)。キーボードで押したときは残す
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -540,6 +547,19 @@ export function Cases() {
         </div>
         <h1>{tx.name}</h1>
         <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>
+        {related.length > 0 && (
+          <div className="related">
+            <h3>{s.category === "surgery" ? t("Treats, and other operations", "対象の疾患・ほかの術式") : t("Operations for this", "この症例の手術")}</h3>
+            <ul>
+              {related.map((r) => (
+                <li key={r.id}>
+                  <a href={hrefFor(r.id)} onClick={(e) => onRelated(e, r.id)}>{scenarioText(r, locale).name}</a>
+                  {s.category === "surgery" && <span className="muted small"> {CATEGORY_NAME[locale][r.category]}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <Comments page="/cases" target={s.id} context={context} comments={comments} />
         <p>{tx.summary}</p>
         {s.measures.length > 0 && (
