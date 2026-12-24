@@ -1,6 +1,6 @@
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { spinousProcessTrim } from "../fracture";
+import { spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -101,6 +101,8 @@ const EXTENSION_STENOSIS: SceneSpec = {
 };
 
 /** L4/5 の棘突起どうしの接触 (Baastrup 病)。角度と高さは、縁がちょうど触れるように決めた推定 */
+const TRANSITIONAL: SceneSpec = { fractures: [transitionalVertebra()] };
+const TRANSITIONAL_FOCUS = ["L4_sup_ant", "L5_spinous", "S1_sup_ant", "transsacral_screw_L", "transsacral_screw_R"];
 const BAASTRUP: SceneSpec = {
   pose: mergePoses(discHeight("L4", -0.4), { joints: { L4: { flexion: -4.5 } } }),
   soft: { degenerated: ["L4"], masses: [{ bone: "L4", site: "interspinous", tissue: "cyst" }] },
@@ -766,6 +768,72 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "Back pain often has another source, so disc and facet joint pain are ruled out first",
         "The laminae and facet joints are left untouched",
       ], steps: ["Remove the bursa between the spinous processes", "Trim the lower edge of the L4 spinous process", "Trim the upper edge of the L5 spinous process"], beforeLabel: "Before surgery", afterLabel: "Trimmed", assumptions: [STEP_ASSUMPTION_EN, "The loss of disc height and the extension", "The amount trimmed (about a third) and the direction of the cuts", "The supraspinous and interspinous ligaments and their repair are not drawn"] },
+  },
+  {
+    id: "lumbosacral-transitional-vertebra",
+    category: "disease",
+    topic: "deformity",
+    region: "lumbar",
+    name_ja: "腰仙部の移行椎 (Bertolotti 症候群、左、Castellvi IIa 型)",
+    name_en: "Lumbosacral transitional vertebra (Bertolotti syndrome, left, Castellvi IIa)",
+    summary: "生まれつき、第5腰椎の左の横突起が大きく、仙骨翼に触れて余分な関節 (偽関節) をつくっている。左の寛骨は隠して描いた。",
+    points: [
+      "移行椎は 4〜30% の人にあり、多くは症状と関係がない。痛みの原因になっているときに Bertolotti 症候群と呼ぶ",
+      "Castellvi 分類: I 型は横突起の幅が 19 mm 以上、II 型は仙骨と関節をつくる (この図)、III 型は骨で癒合、IV 型は片側が II 型で反対側が III 型。a は片側、b は両側",
+      "痛みのもとは、余分な関節そのものや、動きの減った分を補って傷みやすくなった 1 つ上の椎間板や椎間関節と考えられている",
+      "余分な関節に麻酔薬とステロイドを注射し、痛みが消えるかどうかで原因かを確かめる",
+      "椎骨の番号を数えまちがえやすい。手術の前に、どの高さかを画像で確かめる",
+    ],
+    groups: LUMBAR,
+    focus: TRANSITIONAL_FOCUS,
+    hidden: ["hip_L"],
+    view: "anterior",
+    measures: [],
+    before: {},
+    after: TRANSITIONAL,
+    beforeLabel: "正常",
+    afterLabel: "移行椎",
+    assumptions: ["大きくなった横突起の形と、仙骨翼に触れる位置", "1 つ上の椎間板の傷みは描いていない"],
+    en: { name: "Lumbosacral transitional vertebra (Bertolotti syndrome, left, Castellvi IIa)", summary: "From birth, the left transverse process of L5 is enlarged and meets the sacral ala, forming an extra joint (pseudoarticulation). The left hip bone is hidden.", points: [
+        "A transitional vertebra is present in 4 to 30% of people and is often unrelated to symptoms. When it causes pain, it is called Bertolotti syndrome",
+        "Castellvi types: I, a transverse process at least 19 mm wide; II, a joint with the sacrum (shown here); III, bony fusion; IV, type II on one side and III on the other. a is one-sided, b is two-sided",
+        "The pain is thought to come from the extra joint itself, or from the disc and facet joints one level above, which wear faster as they make up for the lost movement",
+        "Local anaesthetic and steroid are injected into the extra joint. Pain relief supports it as the source",
+        "Vertebrae are easily miscounted. The level is confirmed on imaging before any surgery",
+      ], beforeLabel: "Normal", afterLabel: "Transitional vertebra", assumptions: ["The shape of the enlarged process and where it meets the sacral ala", "Wear of the disc above is not drawn"] },
+  },
+  {
+    id: "transitional-process-resection",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "移行椎の大きな横突起の切除 (左)",
+    name_en: "Resection of an enlarged transverse process (left)",
+    summary: "うしろから入り、大きくなった左の横突起を付け根の近くで切り取って、仙骨翼に触れないようにする。左の寛骨は隠して描いた。",
+    points: [
+      "薬・理学療法・注射で良くならず、注射で痛みが一時的に消えた人で考える",
+      "椎間板や椎間関節の傷みが進んでいる人、骨で癒合している人には向かない",
+      "手術をした 265 例のまとめでは、余分な関節の切除が 221 例、固定術が 35 例。13 例は症状が残り、6 例は再手術を受けた",
+      "すぐ近くを第5腰椎の神経が通るので、傷つけないように気をつける",
+      "切除と固定術のどちらがよいかは決まっていない。報告は少人数のものが多い",
+    ],
+    groups: LUMBAR,
+    focus: TRANSITIONAL_FOCUS,
+    hidden: ["hip_L"],
+    view: "posterior",
+    measures: [],
+    before: TRANSITIONAL,
+    after: { fractures: [transitionalVertebra(1, { resected: true })], showResected: false },
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: ["切り取る位置 (正中から約 31 mm)", "横突起の形と、仙骨翼に触れる位置", "仙骨の側は削っていない。筋肉と神経は描いていない"],
+    en: { name: "Resection of an enlarged transverse process (left)", summary: "From behind, the enlarged left transverse process is cut off near its base so that it no longer touches the sacral ala. The left hip bone is hidden.", points: [
+        "Considered when medication, physiotherapy and injections fail and an injection gave temporary relief",
+        "Less suitable when the discs or facet joints are badly worn, or when the process is already fused to the sacrum",
+        "In a review of 265 operated patients, 221 had the extra joint resected and 35 had a fusion. Symptoms remained in 13 and 6 had another operation",
+        "The L5 nerve runs close by and must be protected",
+        "Whether resection or fusion is better is not settled. Most reports are small",
+      ], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: ["The level of the cut (about 31 mm from the midline)", "The shape of the process and where it meets the sacral ala", "The sacral side is not trimmed. Muscles and nerves are not drawn"] },
   },
   {
     id: "interspinous-spacer",

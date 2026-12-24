@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lumbosacral-transitional-vertebra` and `transitional-process-resection`, with `transitionalVertebra`.
 - `vertical-shear-pelvic-injury` and `triangular-osteosynthesis`, with `verticalShearInjury`.
 - `talar-body-fracture` and `talar-body-fixation`, with `talarBodyFracture` and the `talarBodyScrew` implant.
 - `proximal-humeral-physeal-fracture` and `proximal-humeral-physeal-nailing`, with `proximalHumeralPhysealFracture` and a `humerus` growth plate.

@@ -928,6 +928,10 @@
 | 三角固定の荷重の伝わり方と器具の突出 | 腰椎から腸骨へ直接伝わる。低い位置から入れると突出しにくい。半年で抜ける | 一致 (全文) | [PMC9249073](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249073) |
 | 三角固定の抜釘 | 21 人中 15 人が 1〜2 年後に抜去 | 一致 (全文) | [PMC9811800](https://pmc.ncbi.nlm.nih.gov/articles/PMC9811800) |
 | 大腿骨遠位の牽引で上へのずれを戻す | 同じ | 一致 (全文) | [PMC9912183](https://pmc.ncbi.nlm.nih.gov/articles/PMC9912183) |
+| 移行椎の頻度と、1 つ上の高さの変性 | 4〜30%。上の椎間の負担が増えて早く変性する | 一致 (全文) | [PMC6191822](https://pmc.ncbi.nlm.nih.gov/articles/PMC6191822) |
+| Castellvi 分類 | I 型 19 mm 以上、II 型 偽関節、III 型 癒合、IV 型 混合 | 一致 (全文) | [PMC6450150](https://pmc.ncbi.nlm.nih.gov/articles/PMC6450150)、[PMC12576454](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576454) |
+| Bertolotti 症候群の手術 265 例 | 切除 221、固定 35。13 例で症状が残り、6 例が再手術 | 一致 (全文) | [PMC10583961](https://pmc.ncbi.nlm.nih.gov/articles/PMC10583961) |
+| 切除の適応と、第5腰椎の神経 | 注射で軽快し、変性や癒合が進んでいないこと。L5 神経に近い | 一致 (全文) | [PMC12801263](https://pmc.ncbi.nlm.nih.gov/articles/PMC12801263)、[PMC12576454](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576454) |
 
 ## 作者が確認した推定値
 
