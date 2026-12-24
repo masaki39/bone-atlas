@@ -1008,6 +1008,12 @@
 | 舟状骨が最後に骨化すること | 足の骨で最後。まわりの骨に挟まれて押される | 一致 (全文) | [PMC10560746](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560746) |
 | セーバー病の年齢 | 8〜15 歳、10〜12 歳が最多 | 一致 (全文) | [PMC10932217](https://pmc.ncbi.nlm.nih.gov/articles/PMC10932217)、[PMC3663667](https://pmc.ncbi.nlm.nih.gov/articles/PMC3663667) |
 | セーバー病の治療の比較 | 様子見・踵の中敷き・理学療法で 3 か月後に差なし | 引用した報告の全文で確認 (原著は読めていない) | [PMC12375832](https://pmc.ncbi.nlm.nih.gov/articles/PMC12375832) |
+| 内側上顆炎の頻度と年齢 | 一般の人の 1% 未満、30〜50 歳。外側上顆炎より少ない | 一致 (全文) | [PMC3435941](https://pmc.ncbi.nlm.nih.gov/articles/PMC3435941) |
+| 内側上顆炎で傷む場所 | 円回内筋と橈側手根屈筋の付け根。圧痛は上顆の中央から 5 mm 遠位・前 | 一致 (全文) | [PMC7097873](https://pmc.ncbi.nlm.nih.gov/articles/PMC7097873)、[PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455) |
+| 内側上顆炎の保存治療 | 1 型で約 90% が改善 | 一致 (全文) | [PMC7097873](https://pmc.ncbi.nlm.nih.gov/articles/PMC7097873) |
+| 内側上顆炎の手術の合併症 | 17 研究 442 人で 3.1% | 一致 (全文) | [PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455) |
+| 2 列での縫着の成績 | 31/33 (94%) | 検索の要約で確認 (全文は読めていない) | [PMC6928541](https://pmc.ncbi.nlm.nih.gov/articles/PMC6928541) |
+| 尺骨神経の障害と成績 | 差がないという総説と、落ちるという報告がある | 一致 (全文) | [PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455)、[PMC3435941](https://pmc.ncbi.nlm.nih.gov/articles/PMC3435941) |
 
 ## 作者が確認した推定値
 

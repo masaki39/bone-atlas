@@ -12,6 +12,7 @@ import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLoca
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
 import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { FLEXORS } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -738,6 +739,7 @@ export class Implants {
       case "poplitealArtery":
       case "aitfl":
       case "wristExtensors":
+      case "elbowFlexors":
       case "legCompartments":
       case "carpalTendons":
       case "ulnarNerve":
@@ -1516,6 +1518,8 @@ export class Implants {
         return this.addPoplitealArtery(ctx, spec.side, !!spec.torn);
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
+      case "elbowFlexors":
+        return this.addElbowFlexors(ctx, spec.side, spec.moved ? "sutured" : spec.released ? "debrided" : spec.torn ? "torn" : "whole");
       case "wristExtensors":
         return this.addWristExtensors(ctx, spec.side, spec.released ? "debrided" : spec.torn ? "torn" : "whole");
       case "legCompartments":
@@ -6047,6 +6051,53 @@ export class Implants {
     muscle("ecrb", 40, false);
     muscle("ecrl", 14, true);
     this.attach(ctx, `radius_${side}`, ctx.local(`ecrb5_${side}`), g);
+  }
+
+  /**
+   * 円回内筋と橈側手根屈筋。torn: 2 本の付け根の間の深い側が傷む。debrided: 傷んだ所を取り除き、骨の面を削る。
+   * sutured: 残った 2 本の腱を縫い合わせて骨に戻す (範囲・糸の数は推定)
+   */
+  private addElbowFlexors(ctx: SceneContext, side: Side, state: "whole" | "torn" | "debrided" | "sutured"): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const dir = (p: Local) => at(p).sub(at([0, 0, 0])).normalize();
+    const g = new THREE.Group();
+    g.name = `elbow-flexors-${side}`;
+    const across = { pronatorTeres: dir([0.86, 0.5, 0.1]), flexorCarpiRadialis: dir([0.95, 0.32, 0]) };
+    const lines = {} as Record<keyof typeof FLEXORS, BellyPoint[]>;
+    for (const key of ["pronatorTeres", "flexorCarpiRadialis"] as const) {
+      const { points, belly } = FLEXORS[key];
+      const q = points.map((x): BellyPoint => ({ p: at(x.at), w: x.w, h: x.h }));
+      lines[key] = q;
+      const add = (name: string, pts: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => {
+        const mesh = new THREE.Mesh(bellyTube(pts, across[key], end, grow), material);
+        mesh.name = `${key}-${name}-${side}`;
+        g.add(mesh);
+      };
+      // 取り除いたあとは、付け根の深い側が薄く残る
+      const root = state === "debrided" ? [{ ...q[0], w: q[0].w * 0.55, h: q[0].h * 0.6 }, { ...q[1], w: q[1].w * 0.75 }, ...q.slice(2, 4)] : q.slice(0, 4);
+      add("origin", root, this.materials.paleTendon, [1, 26], 0.92);
+      add("belly", q.slice(1, belly), this.materials.muscle, [8, 22]);
+      add("tendon", q.slice(belly - 2), this.materials.paleTendon, [26, 2], 0.95);
+    }
+    const [pt, fcr] = [lines.pronatorTeres, lines.flexorCarpiRadialis];
+    const mid = (i: number, lift: number) => pt[i].p.clone().lerp(fcr[i].p, 0.5).add(dir([-0.6, 0, 0.8]).multiplyScalar(lift));
+    if (state === "torn") {
+      const spot = bellyTube([{ p: mid(0, 0.6), w: 4.6, h: 2.6 }, { p: mid(0, 0.8).lerp(mid(1, 1.6), 0.5), w: 5, h: 3.2 }, { p: mid(1, 1.4), w: 3.4, h: 2.2 }], across.flexorCarpiRadialis, [3, 4]);
+      g.add(new THREE.Mesh(spot, this.materials.inflamed));
+    } else if (state === "debrided") {
+      const bed = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), this.materials.inflamed);
+      bed.scale.set(3, 4, 2);
+      bed.position.copy(mid(0, -1.4));
+      g.add(bed);
+    } else if (state === "sutured") {
+      for (const t of [0.25, 0.6, 0.95]) {
+        const on = (line: BellyPoint[], side2: number) => line[0].p.clone().lerp(line[1].p, t).addScaledVector(across.flexorCarpiRadialis, side2).add(dir([-0.6, 0, 0.8]).multiplyScalar(2.4 + t));
+        g.add(cylinderBetween(on(pt, 1.4), on(fcr, -1.4), 0.4, this.materials.polyethylene));
+      }
+    }
+    this.attach(ctx, `ulna_${side}`, at([0, 0, 0]).toArray(), g);
   }
 
   /**

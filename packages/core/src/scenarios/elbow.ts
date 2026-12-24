@@ -75,6 +75,10 @@ const medialBroken: SceneSpec = { ...MEDIAL, fractures: medialEpicondyleFracture
 const EPICONDYLE_FOCUS = ["ecrl1_L", "ecrb3_L", "edc3_L", "olecranon_tip_L", "humeral_epicondyle_lateral_L"];
 const extensors = (state: { torn?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 100, jointLigaments: [{ kind: "wristExtensors", side: "L", ...state }] });
 
+/** 内側上顆炎 (左)。前の内側寄りから見る */
+const FLEXOR_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "ulnar_nerve9_L", "biceps9_L"];
+const flexors = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, heading: -40, jointLigaments: [{ kind: "elbowFlexors", side: "L", ...state }, { kind: "ulnarNerve", side: "L" }] });
+
 /** 関節リウマチの肘 (左)。前から見る。右腕は隠す */
 const RHEUMATOID: SceneSpec = {
   soft: none,
@@ -1305,6 +1309,78 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After removal",
       assumptions: ["The extent of the resection (about 14 mm from the origin) and of the bone that is freshened", "The size, arrangement and course of the muscles and tendons", "The remaining tendon is drawn without retraction because it stays joined to the surrounding fascia"],
     },
+  },
+  {
+    id: "medial-epicondylitis",
+    category: "disease",
+    topic: "degenerative",
+    region: "elbow",
+    name_ja: "上腕骨内側上顆炎 (左、ゴルフ肘)",
+    name_en: "Medial epicondylitis (left, golfer's elbow)",
+    summary: "前腕を内へひねる円回内筋と、手首を曲げる橈側手根屈筋の付け根が、使いすぎで傷む。赤い所が傷んだ部分。すぐうしろを尺骨神経 (黄) が通る。左肘を前の内側寄りから見た図。",
+    points: [
+      "外側上顆炎 (テニス肘) より少なく、一般の人の 1% 未満。30〜50 歳に多い",
+      "ゴルフや投球のほか、手首を曲げる動きや強く握る動きをくり返す仕事でも起こる",
+      "炎症というより腱の変性。円回内筋と橈側手根屈筋の付け根に多い",
+      "内側上顆の約 5 mm 先の前寄りが、押すといちばん痛い。手首を曲げる力や、前腕を内へひねる力に抵抗を加えても痛む",
+      "小指のしびれがあれば、尺骨神経の障害が一緒にないか調べる",
+      "約 9 割は、休ませる・装具・リハビリなど、手術をしない治療でよくなる",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: FLEXOR_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: flexors(),
+    after: flexors({ torn: true }),
+    beforeLabel: "正常",
+    afterLabel: "内側上顆炎",
+    assumptions: ["筋と腱の太さ、並び方と通り道", "傷んだ範囲と腫れの程度", "長掌筋・尺側手根屈筋・浅指屈筋と靱帯は描いていない"],
+    en: { name: "Medial epicondylitis (left, golfer's elbow)", summary: "Overuse damages the origin of the pronator teres, which turns the forearm inwards, and the flexor carpi radialis, which bends the wrist. The damaged part is red. The ulnar nerve (yellow) runs just behind. The left elbow is seen from the front and slightly from the inner side.", points: [
+        "Less common than lateral epicondylitis (tennis elbow), affecting under 1% of people, mostly aged 30 to 50",
+        "Besides golf and throwing, it occurs in jobs with repeated wrist bending or forceful gripping",
+        "The tendon degenerates rather than becoming inflamed, most often at the origin of the pronator teres and flexor carpi radialis",
+        "Tenderness is greatest about 5 mm distal and anterior to the medial epicondyle. Bending the wrist or turning the forearm inwards against resistance also hurts",
+        "If the little finger is numb, check for an accompanying ulnar nerve problem",
+        "About 90% improve without surgery, with rest, a brace and rehabilitation",
+      ], beforeLabel: "Normal", afterLabel: "Medial epicondylitis", assumptions: ["The size, arrangement and course of the muscles and tendons", "The extent of the damage and swelling", "The palmaris longus, flexor carpi ulnaris, flexor digitorum superficialis and ligaments are not drawn"] },
+  },
+  {
+    id: "flexor-origin-debridement",
+    category: "surgery",
+    topic: "decompression",
+    region: "elbow",
+    name_ja: "内側上顆炎の手術 (左、傷んだ腱の切除と縫合)",
+    name_en: "Surgery for medial epicondylitis (left, debridement and repair)",
+    summary: "円回内筋と橈側手根屈筋の間を開き、深い側にある傷んだ腱を取り除く。骨の面を削って治りを促し、残った腱を縫い合わせる。左肘を前の内側寄りから見た図。",
+    points: [
+      "手術をしない治療を数か月続けても良くならないときに考える",
+      "うしろを通る尺骨神経と、深い所にある内側側副靱帯を傷つけないようにする",
+      "取り除く範囲が広ければ、アンカーで腱を骨に縫い付ける。2 列に縫い付けた 33 人の報告では、31 人 (94%) の成績が良かった",
+      "17 の研究 (442 人) をまとめた報告では、多くで機能が良くなり、合併症は 3.1%",
+      "尺骨神経の障害が一緒にあると成績が落ちるかどうかは、報告によって違う",
+      "質の高い比較試験は少なく、どの方法が良いかは決まっていない",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: FLEXOR_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: flexors({ torn: true }),
+    after: flexors({ moved: true }),
+    steps: () => [flexors({ released: true })],
+    stepLabels: ["2 本の腱の間を開き、傷んだ所を取り除いて骨の面を削る", "残った腱を縫い合わせる"],
+    beforeLabel: "手術前",
+    afterLabel: "縫合後",
+    assumptions: [STEP_ASSUMPTION, "取り除く範囲と骨を削る範囲、糸の本数と掛け方", "筋と腱の太さ、並び方と通り道"],
+    en: { name: "Surgery for medial epicondylitis (left, debridement and repair)", summary: "The interval between the pronator teres and flexor carpi radialis is opened and the damaged tendon beneath is removed. The bone surface is freshened to encourage healing, and the remaining tendons are stitched together. The left elbow is seen from the front and slightly from the inner side.", points: [
+        "Considered when several months of treatment without surgery have not helped",
+        "The ulnar nerve behind and the ulnar collateral ligament beneath are protected",
+        "After a wide resection the tendon is fixed back to the bone with anchors. In a report of 33 double-row repairs, 31 (94%) did well",
+        "A review of 17 studies (442 patients) found better function in most and complications in 3.1%",
+        "Reports differ on whether an accompanying ulnar nerve problem worsens the result",
+        "High-quality trials are few, and no technique has been shown to be best",
+      ], beforeLabel: "Before surgery", afterLabel: "Repaired", assumptions: [STEP_ASSUMPTION_EN, "The extent of tendon and bone removed, and the number and pattern of stitches", "The size, arrangement and course of the muscles and tendons"], steps: ["Open between the two tendons, remove the damaged part and freshen the bone", "Stitch the remaining tendons together"] },
   },
   {
     id: "cubital-tunnel-syndrome",
