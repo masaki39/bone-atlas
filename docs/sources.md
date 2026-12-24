@@ -777,6 +777,12 @@
 | 同 S3 の温存 | 排尿・排便の働きがより良い (S3 の効果には一致した見解が無いとする報告もある) | 一致 (全文) | [PMC12250022](https://pmc.ncbi.nlm.nih.gov/articles/PMC12250022) |
 | 仙骨切除の進入 | S3 より下で直腸に及ばなければ後方のみ。上に及べば前後から | 一致 (全文) | [PMC12250022](https://pmc.ncbi.nlm.nih.gov/articles/PMC12250022) |
 | 仙骨切除と安定性 | S1/S2 以上の切除で不安定 | 一致 (全文) | [PMC12250022](https://pmc.ncbi.nlm.nih.gov/articles/PMC12250022) |
+| 椎体偽関節 (キュンメル病) の経過 | 軽いけがの数週〜数か月後につぶれる。血流の途絶による壊死が有力な説 | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591)・[PMC3669703](https://pmc.ncbi.nlm.nih.gov/articles/PMC3669703) |
+| 同 痛み | 起き上がり・立位・歩行で強い | 一致 (全文) | [PMC9577779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9577779) |
+| 同 診断 | 寝た姿勢と立位の比較、または動態撮影。すき間に気体か液体 | 一致 (全文) | [PMC13760196](https://pmc.ncbi.nlm.nih.gov/articles/PMC13760196)・[PMC9577779](https://pmc.ncbi.nlm.nih.gov/articles/PMC9577779) |
+| 同 病期 | 後壁が壊れて脊髄を圧迫するのが III 期 | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591) |
+| 同 固定や除圧の目安 | 姿勢による差 >10°、後弯 >30°、神経の症状 | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591) |
+| 同 セメントの働き | すき間の動きを止めることが除痛の主な仕組み | 一致 (全文) | [PMC7031591](https://pmc.ncbi.nlm.nih.gov/articles/PMC7031591) |
 
 ## 作者が確認した推定値
 

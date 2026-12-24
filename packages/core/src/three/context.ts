@@ -68,6 +68,8 @@ export const MATERIALS = {
   tether: () => new THREE.MeshStandardMaterial({ color: 0x3fa9f5, roughness: 0.55 }),
   /** 硬膜の継ぎ当て */
   duraPatch: () => new THREE.MeshStandardMaterial({ color: 0xe6dcc0, roughness: 0.8, side: THREE.DoubleSide }),
+  /** 骨の中のガスのたまったすき間 */
+  vacuum: () => new THREE.MeshStandardMaterial({ color: 0x1b1f2a, roughness: 0.9 }),
   cyst: () => new THREE.MeshStandardMaterial({ color: 0x35b8a6, roughness: 0.35 }),
   abscess: () => new THREE.MeshStandardMaterial({ color: 0xb9c24a, roughness: 0.6, transparent: true, opacity: 0.9 }),
   graft: () => new THREE.MeshStandardMaterial({ color: 0xd9824a, roughness: 0.9, transparent: true }),
