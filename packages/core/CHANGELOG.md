@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `atlantoaxial-rotatory-fixation` and `atlantoaxial-traction-reduction`.
 - `vertebral-nonunion` and `vertebral-nonunion-fixation`, with a `cleft` mass site and `vacuum` tissue.
 - `sacral-chordoma` and `low-sacrectomy`, with a `sacral` mass site and `lowSacrectomy`.
 - `ankylosed-spine-fracture` and `ankylosed-spine-long-fixation`.

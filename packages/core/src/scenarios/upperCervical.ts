@@ -64,6 +64,9 @@ const narrow = (flavum: number, squeeze: [number, number]): SceneSpec => ({
 const STENOTIC = narrow(2, [0.8, 0.85]);
 const EXTENDED: SceneSpec = { ...narrow(3.6, [0.5, 0.55]), pose: mergePoses(STENOTIC.pose!, changeLordosis(20, "C2", "C7", "cranial")) };
 
+/** 環軸関節回旋位固定。turn: 環椎の回旋 (+: 前面が左を向く)、tilt: 反対側への頭の傾き (度)、lift: 牽引で開く量 (mm) */
+const rotated = (turn: number, tilt: number, lift = 0): SceneSpec => ({ pose: { joints: { C1: { axialRotation: turn, lateralBend: -tilt, ...(lift && { cranialShift: lift }) } } }, soft: { cord: false }, tint: { C1: "#f0bd8c" } });
+
 const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
 /** 両側脱臼: 下関節突起が下位の上関節突起を乗り越えて前へ落ちる。後弯のぶん、下位頸椎を少し伸展して視線を保つ。 */
@@ -289,6 +292,75 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The recoloured C5/6 disc stands for a torn disc (it reuses the degenerated-disc colour)",
       ],
     },
+  },
+  {
+    id: "atlantoaxial-rotatory-fixation",
+    category: "disease",
+    topic: "lesion",
+    region: "cervical",
+    name_ja: "環軸関節回旋位固定 (I 型)",
+    name_en: "Atlantoaxial rotatory fixation (type I)",
+    summary: "環椎 (橙) が軸椎の上で回ったまま戻らなくなる。頭が片方へ傾き、顔が反対を向く。上から見た図で、画面の下が前。",
+    points: [
+      "子どもに多い。軽いけがや、のどの感染・耳鼻科の手術のあと (グリセル症候群) に起こる",
+      "急に首が痛くなり、頭を傾けて反対を向いた姿勢 (コックロビン位) で動かせなくなる",
+      "分類 (Fielding–Hawkins) は環椎の前へのずれで決める。I 型は 3 mm 以下 (図)、II 型は 3–5 mm、III 型は 5 mm を超えるもの、IV 型は後ろへのずれ",
+      "I 型が最も多く、横靱帯は保たれる。環椎は歯突起を中心に回る",
+      "X 線では分かりにくく、CT で環椎と軸椎の向きの差を見る",
+    ],
+    groups: ["cervical"],
+    focus: ["C1", "C2"],
+    view: "superior",
+    measures: [],
+    before: rotated(0, 0),
+    after: rotated(32, 6),
+    beforeLabel: "正常",
+    afterLabel: "回旋位固定",
+    assumptions: ["回る角度 (32°) と頭の傾き (6°)。環椎と歯突起の間は 1 mm ほどで、I 型にあたる", "大人の骨の形で描いている。脊髄と靱帯は描いていない"],
+    en: { name: "Atlantoaxial rotatory fixation (type I)", summary: "The atlas (orange) stays turned on the axis and does not return. The head tilts to one side and the face turns to the other. Seen from above, with the front at the bottom.", points: [
+        "Mostly affects children. It follows a minor injury, a throat infection or ear, nose and throat surgery (Grisel syndrome)",
+        "The neck suddenly hurts and is stuck with the head tilted and the face turned to the other side (cock-robin position)",
+        "Fielding–Hawkins types depend on how far the atlas shifts forwards: type I up to 3 mm (shown), type II 3–5 mm, type III more than 5 mm, and type IV backwards",
+        "Type I is the most common. The transverse ligament is intact and the atlas turns about the dens",
+        "Plain radiographs are hard to read; CT shows the difference in direction between the atlas and the axis",
+      ], beforeLabel: "Normal", afterLabel: "Rotatory fixation", assumptions: ["The rotation (32°) and the tilt of the head (6°). The gap between the atlas and the dens is about 1 mm, matching type I", "Drawn with adult bones. The cord and ligaments are not drawn"] },
+  },
+  {
+    id: "atlantoaxial-traction-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "cervical",
+    name_ja: "環軸関節回旋位固定の牽引による整復",
+    name_en: "Traction reduction of atlantoaxial rotatory fixation",
+    summary: "あごと後頭部に帯をかけて頭のほうへ持続して引き、回ったままの環椎 (橙) をゆっくり戻す。うしろから見た図。",
+    points: [
+      "1 週間以内なら、柔らかいカラーと痛み止めで治ることが多い",
+      "戻らないときは、入院か自宅で持続牽引を行う。戻ったあとは、装具で再びずれるのを防ぐ",
+      "発症から 3 か月未満なら、牽引で整復できることが多い。遅れるほど戻りにくく、再発もしやすい",
+      "3 か月たっても戻らない、不安定、神経の症状があるときは、環椎と軸椎の後方固定を考える",
+      "無理に手で回すと、椎骨動脈や脊髄を傷めるおそれがある",
+    ],
+    groups: ["cervical"],
+    focus: UPPER,
+    view: "posterior",
+    measures: [],
+    before: { ...rotated(32, 6), soft: { ...OCCIPUT, cord: false } },
+    after: { ...rotated(0, 0), soft: { ...OCCIPUT, cord: false } },
+    steps: () => [
+      { ...rotated(32, 3, 2), soft: { ...OCCIPUT, cord: false } },
+      { ...rotated(0, 0, 2), soft: { ...OCCIPUT, cord: false } },
+    ],
+    stepLabels: ["あごと後頭部にかけた帯で、頭のほうへ引く", "回旋がゆっくり戻る", "牽引をはずし、装具で支える"],
+    beforeLabel: "整復前",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "回る角度 (32°)、頭の傾き (6°)、牽引で開く量 (2 mm)", "帯とおもり、装具は描いていない。大人の骨の形で描いている"],
+    en: { name: "Traction reduction of atlantoaxial rotatory fixation", summary: "A sling under the chin and occiput pulls steadily towards the head, and the atlas (orange) slowly turns back. Seen from behind.", points: [
+        "Within the first week a soft collar and pain relief are often enough",
+        "If it does not correct, continuous traction is used in hospital or at home. A brace then keeps it from slipping again",
+        "Traction usually succeeds within 3 months of onset. The longer the delay, the harder it is to reduce and the more often it recurs",
+        "Posterior fusion of the atlas and axis is considered if it has not corrected after 3 months, is unstable, or causes neurological signs",
+        "Forcing the head round by hand can injure the vertebral artery or the cord",
+      ], steps: ["Pull towards the head with a sling under the chin and occiput", "The rotation gradually corrects", "Remove the traction and support the neck in a brace"], beforeLabel: "Before reduction", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The rotation (32°), the tilt of the head (6°) and the distraction from traction (2 mm)", "The sling, weight and brace are not drawn. Adult bones are used"] },
   },
   {
     id: "c1-c2-fusion",
