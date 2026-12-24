@@ -1,4 +1,4 @@
-import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -2245,6 +2245,39 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The pattern of the sutures. Core sutures actually run inside the tendon and are drawn on its surface to be visible", "The suture of the FDS slips (two strands each) and the extent of the opened sheath", "Skin, nerves and vessels are not drawn"],
     },
+  },
+  {
+    id: "dorsal-triquetrum-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "三角骨の背側の骨折 (左)",
+    name_en: "Dorsal triquetrum fracture (left)",
+    summary: "三角骨の手の甲の側から、薄い骨片がはがれる。三角骨を通る縦の断面を親指の側から見た図。左が手のひらで、手のひらの側にある丸い骨は豆状骨。",
+    points: [
+      "三角骨の骨折は、手根骨の骨折の中で舟状骨に次いで多い (ある報告で 19%)。その大部分がこの形",
+      "手首を反らして手をついたとき、尺骨の茎状突起が三角骨の背側に当たって折れると考えられている。手首を曲げたときに靱帯が引きはがす形もあり、しくみは決着していない",
+      "手首の小指側の甲が痛む。側面の X 線で、三角骨のうしろに離れた小さな骨片が見える (アヒルのふんに見立てて pooping duck sign と呼ばれる)",
+      "骨折が三角骨の本体に及ぶときや靱帯の損傷が疑われるときは、CT や MRI で調べる",
+      "ふつうは手術をせず、取り外しできる装具かギプスで 4〜6 週固定する。どちらでも成績に差はなかったと報告されている",
+    ],
+    groups: GROUPS,
+    focus: ["ulnar_styloid_L", "lt_wire1_L", "metacarpal5_base_L"],
+    section: { landmark: "lt_wire1_L", plane: "sagittal", offset: 13, fill: true },
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: { soft: none, fractures: [dorsalTriquetrumFracture("L")] },
+    beforeLabel: "骨折前",
+    afterLabel: "骨折後",
+    assumptions: ["骨片の大きさ (厚さ約 2 mm) と、骨折線の位置・向き", "骨片のずれ (手の甲の側へ約 2 mm)", "靱帯は描いていない"],
+    en: { name: "Dorsal triquetrum fracture (left)", summary: "A thin fragment breaks off the back of the triquetrum. A lengthwise section through the triquetrum is seen from the thumb side. The palm is on the left, and the round bone on that side is the pisiform.", points: [
+        "Triquetrum fractures are the second most common carpal fractures after the scaphoid (19% in one report). Most of them are of this type",
+        "It is thought to happen when the ulnar styloid strikes the back of the triquetrum in a fall on the extended wrist. A ligament may also pull the fragment off when the wrist is flexed, and the mechanism is not settled",
+        "The back of the wrist hurts on the little-finger side. A lateral X-ray shows a small separate fragment behind the triquetrum (the “pooping duck sign”)",
+        "CT or MRI is used when the fracture may involve the body of the triquetrum or a ligament injury is suspected",
+        "It is usually treated without surgery, in a removable splint or a cast for 4–6 weeks. A study found no difference in outcome between the two",
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The size of the fragment (about 2 mm thick) and the position and direction of the fracture", "The displacement of the fragment (about 2 mm towards the back of the hand)", "Ligaments are not drawn"] },
   },
   {
     id: "hook-of-hamate-fracture",

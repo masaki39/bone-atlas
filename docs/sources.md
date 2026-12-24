@@ -883,6 +883,9 @@
 | 脛骨の回旋骨切りの高さと固定 | 粗面の上では粗面も内へ動く。骨幹なら髄内釘 | 一致 (全文) | [PMC12986476](https://pmc.ncbi.nlm.nih.gov/articles/PMC12986476)、[PMC12457529](https://pmc.ncbi.nlm.nih.gov/articles/PMC12457529) |
 | 脛骨の回旋骨切りの神経と腓骨 | 総腓骨神経の見張りまたは除圧 (20° 超)。腓骨を切る基準は決まっていない | 一致 (全文) | [PMC12986476](https://pmc.ncbi.nlm.nih.gov/articles/PMC12986476) |
 | 脛骨の回旋骨切りの成績 | 痛みと機能は改善、合併症 12.8% (偽関節 3、一時的な神経麻痺 4、コンパートメント症候群 1) | 一致 (全文) | [PMC9812606](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812606) |
+| 三角骨の背側の骨折の頻度 | 三角骨の骨折は手根骨の骨折の 19%、舟状骨に次ぐ。大部分が背側の骨片 | 一致 (全文) | [PMC12373524](https://pmc.ncbi.nlm.nih.gov/articles/PMC12373524) |
+| 三角骨の背側の骨折のしくみと画像 | 伸展で尺骨の茎状突起が当たる、または屈曲で靱帯が引きはがす。側面像の骨片 (pooping duck sign) | 一致 (全文) | [PMC12169939](https://pmc.ncbi.nlm.nih.gov/articles/PMC12169939)、[PMC10381215](https://pmc.ncbi.nlm.nih.gov/articles/PMC10381215) |
+| 三角骨の背側の骨折の治療 | 装具かギプスで 4〜6 週。成績に差なし | 一致 (全文) | [PMC12373524](https://pmc.ncbi.nlm.nih.gov/articles/PMC12373524) |
 
 ## 作者が確認した推定値
 

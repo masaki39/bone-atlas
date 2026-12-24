@@ -3037,6 +3037,14 @@ export function hookOfHamateFracture(side: Side, m: { amount?: number; removed?:
   return { bone: `hamate_${side}`, fragments: [{ planes: [{ n: [0, 0, 1], k: 10.5 }], pivot: [-25, -67, 10.5], rotate: [0, 9 * t, 0], shift: [0.8 * t, 0, 1.8 * t], ...(m.removed && { removed: true }) }, { planes: [] }] };
 }
 
+/**
+ * 三角骨の背側の小さな骨片の骨折 (chip fracture)。背側に張り出した角の先 (厚さ約 2 mm) が、手の甲の側へ離れる (amount: 1)。
+ * 骨折線の位置とずれは推定
+ */
+export function dorsalTriquetrumFracture(side: Side, amount = 1): FractureSpec {
+  return { bone: `triquetrum_${side}`, fragments: [{ planes: [{ n: [0, 0, -1], k: -4.6 }], pivot: [-28.5, -58, 4.6], rotate: [-5 * amount, 0, 0], shift: [0, 1 * amount, -1.8 * amount] }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 骨盤輪
 
 /** 仙骨の縦骨折 (Denis II) の面: 上は仙骨翼の付け根、S1・S2 の前仙骨孔を通り、その下で外側の縁へ抜ける。寛骨の局所座標で書く */
