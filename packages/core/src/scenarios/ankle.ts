@@ -1,4 +1,4 @@
-import { verticalTalus } from "../fracture";
+import { verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -9,6 +9,8 @@ const GROUPS = ["leg", "foot"];
 const FOCUS = ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
+/** Weber 分類 (左)。前下脛腓靱帯で、脛腓靱帯結合の高さを示す */
+const weber = (type: WeberType | null, torn = false): SceneSpec => ({ soft: none, heading: 20, ...(type && { fractures: weberFracture("L", type) }), jointLigaments: [{ kind: "aitfl", side: "L", torn }] });
 /** 三果骨折 (左)。後ろから見る */
 const TRIMALLEOLAR: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 5, shortening: 2, back: { up: 4, out: 0.5, behind: 4 } }), soft: none };
 /** 内果の疲労骨折 (左) */
@@ -305,6 +307,58 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture lines and the displacement (10° external rotation, 5° valgus, 6 mm lateral, 2 mm posterior, 2 mm shortening of the lateral malleolus) are chosen for illustration", "Ligaments and a posterior malleolar fracture are not drawn"],
+    },
+  },
+  {
+    id: "weber-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Weber 分類 (足関節骨折、左)",
+    name_en: "Weber classification of ankle fractures (left)",
+    summary: "腓骨 (外果) が折れる高さを、脛骨と腓骨をつなぐ脛腓靱帯結合と比べて 3 つに分ける。下なら A、同じ高さなら B、上なら C。赤い帯が結合の前の靱帯 (前下脛腓靱帯)、黄色が折れた外果の側。",
+    points: [
+      "A: 結合より下で折れる。靱帯結合が傷つくことはまれ (1% 未満)。足が内へ返る力 (回外・内転) で起こる",
+      "B: 結合の高さで折れる。いちばん多い。靱帯結合の損傷は 40〜52% とされ、安定しているものと不安定なものが混ざる",
+      "C: 結合より上で折れる。靱帯結合の損傷は 80〜92% とされ、足関節は不安定になりやすい。膝の近くで折れるメゾヌーヴ骨折もここに入る",
+      "腓骨の高さだけで決めるので、内果・後果と三角靱帯の傷は分からない。B は、内側も傷ついているかを別に確かめる (荷重位や負荷をかけた X 線)",
+      "AO 分類の 44A・44B・44C は、この 3 つに内果と後果の骨折の有無を加えて細かく分けたもの",
+    ],
+    groups: GROUPS,
+    focus: ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"],
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: weber(null),
+    steps: () => [weber("A"), weber("B"), weber("bimalleolar", true)],
+    after: weber("C", true),
+    stepLabels: ["A: 結合より下", "B: 結合の高さ (外果だけ)", "B: 内果も折れたもの", "C: 結合より上"],
+    beforeLabel: "骨折前",
+    afterLabel: "C",
+    assumptions: [
+      "型を並べて見せるための図で、A から C へ順に進むという意味ではない",
+      "骨折線の位置と向き、骨片と足の動き (A の内反 7°、内果も折れた B の外側 6 mm・外旋 10°、C の外側 7 mm・外旋 10° など) は、図示のために決めた値",
+      "靱帯結合の損傷は代表的な組み合わせで描いた。外果だけの B でも切れていることがある。骨間靱帯・後下脛腓靱帯・三角靱帯は描いていない",
+    ],
+    en: {
+      name: "Weber classification of ankle fractures (left)",
+      summary: "The height of the fibular fracture is compared with the syndesmosis, the joint between the tibia and fibula: A is below it, B at its level and C above it. The red band is the ligament at the front of the syndesmosis (anterior inferior tibiofibular ligament); the broken part of the fibula is yellow.",
+      points: [
+        "A: below the syndesmosis, which is rarely injured (under 1%). Caused by the foot turning in (supination-adduction)",
+        "B: at the level of the syndesmosis, the most common type. The syndesmosis is injured in a reported 40–52%. Some are stable and some are not",
+        "C: above the syndesmosis, which is injured in a reported 80–92%. The ankle is usually unstable. A Maisonneuve fracture near the knee also belongs here",
+        "Only the level of the fibula counts, so injuries of the medial and posterior malleoli and the deltoid ligament are not described. In type B, the medial side is checked separately with weight-bearing or stress radiographs",
+        "Types 44A, 44B and 44C of the AO classification divide these three further by medial and posterior malleolar fractures",
+      ],
+      steps: ["A: below the syndesmosis", "B: at its level (lateral malleolus only)", "B: medial malleolus also broken", "C: above the syndesmosis"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from A to C in order",
+        "The fracture lines and movements (7° of varus in A; 6 mm lateral shift and 10° external rotation in B with a medial fracture; 7 mm and 10° in C, and so on) are chosen for illustration",
+        "The syndesmosis is drawn in the typical combination. It can also be torn in type B with only the lateral malleolus broken. The interosseous, posterior tibiofibular and deltoid ligaments are not drawn",
+      ],
     },
   },
   {
