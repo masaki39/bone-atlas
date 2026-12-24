@@ -816,6 +816,11 @@
 | gull sign | 屋根の内側上方のつぶれ。成績不良の目印 | 一致 (全文) | [PMC9751531](https://pmc.ncbi.nlm.nih.gov/articles/PMC9751531) |
 | 前柱 + 後方半横骨折の固定 | 分界線の上のプレートと関節周囲の長いスクリュー 3 本が標準。下へ移すと剛性が下がる | 一致 (全文) | [PMC7508287](https://pmc.ncbi.nlm.nih.gov/articles/PMC7508287) |
 | 寛骨臼骨折の経皮的スクリュー | ずれの無い、または小さい骨折 | 一致 (全文) | [PMC5994628](https://pmc.ncbi.nlm.nih.gov/articles/PMC5994628) |
+| 有鈎骨の骨折の割合 | 手根骨骨折の 5% 未満 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
+| 有鈎骨体部の骨折の型 (58 例) | 背側の斜骨折 63.8%、前後に割れる型 36.2%。斜骨折は拳で打つ機序と関連 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
+| 有鈎骨骨折と手根中手関節の不安定性の手術 | 細いスクリュー、不安定なら鋼線。45 例中 39 例で鋼線を追加 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
+| 同じ手術の後療法 | シーネ 2 週、装具 4 週、鋼線は 6 週で抜去 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
+| 同じ手術の成績 | 3 週以内の整復でおおむね良好。亜脱臼が残った 1 例は成績不良 | 一致 (全文) | [PMC13246578](https://pmc.ncbi.nlm.nih.gov/articles/PMC13246578) |
 
 ## 作者が確認した推定値
 

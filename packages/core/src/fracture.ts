@@ -2247,6 +2247,19 @@ const MC4_FRAME = "metacarpal4Axis";
 /** 第4中手骨の骨幹部の短い斜骨折 (骨頭の中心の約 22 mm 近位)。表側が近位 (推定。pipeline/metacarpal_shaft.py) */
 const MC4_SHAFT: CutPlane = { n: [0.55, 0.835, 0], k: 18.1 };
 
+/** 有鈎骨体部の背側の骨折 (第4中手骨の座標系): 中手骨との関節面の背側から、近位の背側の皮質へ斜めに抜ける (推定。pipeline/cmc45.py) */
+const HAMATE_SPLIT: CutPlane = { n: [0, -0.414, -0.91], k: -22.3 };
+
+/** 第4・第5手根中手関節の背側脱臼骨折。有鈎骨の背側の骨片と、2 本の中手骨と指が、まとまって背側・近位へ外れる。amount: 0 で整復位 */
+export function cmc45FractureDislocation(side: Side, amount = 1): FractureSpec[] {
+  const frame = `${MC4_FRAME}_${side}`;
+  const move: FragmentSpec = { planes: [], pivot: [0, 56, -1], rotate: [-8 * amount, 0, 0], shift: [0, 5 * amount, -6 * amount] };
+  return [
+    { bone: `hamate_${side}`, frame, fragments: [{ ...move, planes: [HAMATE_SPLIT] }, { planes: [] }] },
+    ...["metacarpal4", "metacarpal5", "finger4", "finger5"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, osteotomy: true, fragments: [move] })),
+  ];
+}
+
 /**
  * 第4中手骨の骨幹部骨折。遠位の骨片が薬指ごと動く。曲がりの分は、中手指節関節が伸びて補う。
  * angulation: 骨間筋に引かれてできる背側凸の角度、rotation: 長軸のまわりの回旋 (+ で指先が尺側へ向く) (度)、shortening: 短縮 (mm)。

@@ -647,6 +647,8 @@ export class Implants {
       case "hipLabrum":
       case "hipLabrumAnchors":
       case "elbowLucl":
+      case "hamateScrews":
+      case "metacarpalBaseWire":
       case "coronoidScrew":
       case "luclAnchor":
       case "elbowUcl":
@@ -1117,6 +1119,16 @@ export class Implants {
         return this.addHipLabrumAnchors(ctx, spec.side);
       case "elbowLucl":
         return this.addSheetLigament(ctx, "elbow_lucl", ["humerus", "ulna"], spec.side, spec.torn ? [0.03, 0.2] : null);
+      case "hamateScrews":
+        return this.addPegs(ctx, `hamate_${spec.side}`, "cmc45_screw", spec.side, 2, 0.75, "hamate-screws");
+      case "metacarpalBaseWire": {
+        const [a, b] = ["", "tip_"].map((x) => ctx.local(`cmc45_wire1_${x}${spec.side}`));
+        const wire = cylinderBetween(v3(a), v3(b), 0.55, this.materials.ti);
+        wire.name = `metacarpal-base-wire-${spec.side}`;
+        wire.userData.axis = v3(a).sub(v3(b)).normalize();
+        this.attach(ctx, `metacarpal5_${spec.side}`, a, wire);
+        return;
+      }
       case "coronoidScrew":
         return this.addLimbScrew(ctx, `ulna_${spec.side}`, "coronoid_screw", spec.side, 2.7, `coronoid_screw_entry_${spec.side}`);
       case "luclAnchor":

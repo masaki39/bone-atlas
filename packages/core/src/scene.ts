@@ -396,6 +396,8 @@ export type ImplantSpec =
   | { kind: "heelAnchors" | "heelSutures"; side: Side } // アキレス腱の付着部を付け直す 4 本のアンカーと、その間に掛けて腱を押さえる糸
   | { kind: "radialHeadScrew"; side: Side; index: 1 | 2; diameter?: number } // 橈骨頭の、頭を埋めたスクリュー
   | { kind: "radialHeadProsthesis"; side: Side } // 人工橈骨頭 (金属の頭と、頸部の中へ入る軸)
+  | { kind: "hamateScrews"; side: Side } // 有鈎骨体部の背側の骨片を留める細いスクリュー 2 本
+  | { kind: "metacarpalBaseWire"; side: Side } // 第5・第4・第3中手骨の底を横に貫く鋼線
   | { kind: "coronoidScrew"; side: Side } // 尺骨の後ろから鉤状突起の骨片を留めるスクリュー
   | { kind: "luclAnchor"; side: Side } // 外側上顆のアンカーと、外側尺側側副靱帯を引き寄せる糸
   | { kind: "hipLabrumAnchors"; side: Side } // 寛骨臼の縁に打つ 3 本のアンカーと、関節唇を回す糸

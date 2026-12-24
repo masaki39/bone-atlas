@@ -1,4 +1,4 @@
-import { drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -89,6 +89,8 @@ const mc5Broken: SceneSpec = { fractures: metacarpalNeckFracture("R", { angulati
 
 /** 第4中手骨の骨幹部骨折 (右)。手の甲から見る */
 const MC4_FOCUS = ["metacarpal4_head_R", "metacarpal4_base_R", "finger4_pip_R", "metacarpal5_head_R", "metacarpal3_head_R"];
+const cmc45Out: SceneSpec = { fractures: cmc45FractureDislocation("R"), soft: none, heading: 40 };
+const CMC45_FOCUS = ["metacarpal4_base_R", "cmc45_wire1_R", "cmc45_wire1_tip_R", "metacarpal4_plate3_R"];
 const mc4Broken: SceneSpec = { fractures: metacarpalShaftFracture("R", { angulation: 20, rotation: 20, shortening: 4 }), soft: none };
 
 /** 右の母指の尺側 (示指の側) を、患者の左から見る。手前に重なる示指から小指までは隠す */
@@ -2705,6 +2707,72 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After grafting",
       assumptions: ["The site and size of the window (12 mm long, 4.6 mm wide)", "The site and size of the tumour, and the size and number of the bone chips", "The bone is still drawn expanded after surgery"],
     },
+  },
+  {
+    id: "cmc45-fracture-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    name_ja: "第4・第5手根中手関節の脱臼骨折 (右)",
+    name_en: "Fourth and fifth carpometacarpal fracture-dislocation (right)",
+    summary: "拳で強く打ち、薬指と小指の中手骨が、有鈎骨の背側の骨片をつけたまま背側・近位へ外れる。尺側のうしろから見た図 (右が背側)。",
+    points: [
+      "若い男性に多く、拳で打つか、手をついて落ちて起こる",
+      "有鈎骨の骨折は手根骨骨折の 5% 未満とまれ",
+      "58 人を調べた報告では、背側へ斜めに抜ける骨折が 64%、前後に割れる骨折が 36%。拳で打った人には斜めの型が多い",
+      "第4中手骨の底の骨折を伴うことが多い",
+      "正面の X 線では骨が重なって見えにくい。斜位・側面の X 線と CT で、骨片の大きさとずれを確かめる",
+    ],
+    groups: GROUPS,
+    focus: CMC45_FOCUS,
+    view: "left",
+    measures: [],
+    before: { soft: none, heading: 40 },
+    after: cmc45Out,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["有鈎骨の骨片の大きさ・割れ目の傾きと、骨のずれ (近位へ 5 mm、背側へ 6 mm)", "第4中手骨の底の骨折・靱帯・腱は描いていない"],
+    en: { name: "Fourth and fifth carpometacarpal fracture-dislocation (right)", summary: "A punch drives the ring and little finger metacarpals dorsally and proximally, together with a dorsal fragment of the hamate. Seen from behind on the ulnar side (dorsal to the right).", points: [
+        "It mostly affects young men after a punch or a fall onto the hand",
+        "Hamate fractures are rare, making up less than 5% of carpal fractures",
+        "In a series of 58 patients, 64% had an oblique fracture leaving through the dorsal surface and 36% a coronal split. The oblique type was linked to punching",
+        "The base of the fourth metacarpal is often broken as well",
+        "Overlapping bones hide the injury on a frontal radiograph. Oblique and lateral radiographs and CT show the size and displacement of the fragment",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The size of the hamate fragment, the slope of the fracture and the displacement (5 mm proximally, 6 mm dorsally)", "The fracture of the fourth metacarpal base, the ligaments and the tendons are not drawn"] },
+  },
+  {
+    id: "cmc45-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "wrist",
+    name_ja: "第4・第5手根中手関節の脱臼骨折の整復固定 (右)",
+    name_en: "Fixation of a fourth and fifth carpometacarpal fracture-dislocation (right)",
+    summary: "指を引いて中手骨を戻し、有鈎骨の骨片を細いスクリューで留める。関節がまだゆるければ、中手骨の底を鋼線で横に貫いて保つ。骨を透かして示す。",
+    points: [
+      "手の甲から入る。尺骨神経の背側の枝を見つけて守る",
+      "スクリューは掌側の皮質を貫かない長さにする。掌側には尺骨神経と血管が通る",
+      "スクリューで留めたあとに関節の安定を確かめ、ゆるければ鋼線を足す。ある報告では 45 人中 39 人に鋼線が要った",
+      "術後はシーネを 2 週、取り外せる装具を 4 週つけ、鋼線は約 6 週で抜く",
+      "けがから 3 週以内に正しく戻せた例は、おおむね経過がよい。ずれが残ると、痛みや握力の低下につながる",
+    ],
+    groups: GROUPS,
+    focus: CMC45_FOCUS,
+    view: "left",
+    measures: [],
+    before: cmc45Out,
+    after: { soft: none, heading: 40, ghost: ["hamate_R", "metacarpal3_R", "metacarpal4_R", "metacarpal5_R"], implants: [{ kind: "hamateScrews", side: "R" }, { kind: "metacarpalBaseWire", side: "R" }] },
+    steps: (_, after) => [0, 1].map((n) => ({ ...after, ghost: n ? after.ghost : [], implants: after.implants!.slice(0, n) })),
+    stepLabels: ["指を引いて中手骨を戻し、有鈎骨の骨片を合わせる", "有鈎骨を細いスクリューで留める", "中手骨の底を鋼線で横に貫き、関節を保つ"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "有鈎骨の骨片と、骨のずれ", "スクリュー (1.5 mm) と鋼線 (1.1 mm) の本数・位置・深さ", "完全に整復した形で示している"],
+    en: { name: "Fixation of a fourth and fifth carpometacarpal fracture-dislocation (right)", summary: "The fingers are pulled to bring the metacarpals back, and fine screws hold the hamate fragment. If the joints are still loose, a wire is passed across the metacarpal bases. The bones are shown transparent.", points: [
+        "The approach is from the back of the hand. The dorsal branch of the ulnar nerve is identified and protected",
+        "The screws stop short of the palmar cortex, because the ulnar nerve and vessels lie on that side",
+        "Stability is tested after the screws are in, and wires are added if the joints are loose. In one series 39 of 45 patients needed them",
+        "A splint is worn for 2 weeks and a removable brace for 4 more. The wire is removed at about 6 weeks",
+        "Results are generally good when the joint is restored within 3 weeks. Residual displacement leads to pain and a weaker grip",
+      ], steps: ["Pull the fingers to bring the metacarpals back and fit the hamate fragment", "Hold the hamate with fine screws", "Pass a wire across the metacarpal bases to hold the joints"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The hamate fragment and the displacement of the bones", "The number, position and depth of the screws (1.5 mm) and the wire (1.1 mm)", "The reduction is shown as complete"] },
   },
   {
     id: "pip-dorsal-dislocation-reduction",
