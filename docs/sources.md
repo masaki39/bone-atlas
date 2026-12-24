@@ -1003,6 +1003,11 @@
 | 終板輪の骨折の頻度と部位 | ヘルニアの 5.35〜8.2%。S1 上縁 47.7%、L5 上縁 29.5%。25 歳で骨端輪が癒合 | 一致 (全文) | [PMC6104734](https://pmc.ncbi.nlm.nih.gov/articles/PMC6104734) |
 | 終板輪の骨折の骨片の内視鏡摘出 | 48 人中 45 人 (93.8%) で取り切れた。固定は一律には勧めない | 一致 (全文) | [PMC9537851](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537851) |
 | 終板輪の骨片を取るべきか | 意見が分かれる。小さく動くものは摘出 (動かないものは残すという報告は検索の要約だけで確認) | 一致 (全文) | [PMC3638266](https://pmc.ncbi.nlm.nih.gov/articles/PMC3638266)、[PMC9537851](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537851) |
+| ケーラー病の男女差 | 男の子に 3〜5 倍 | 一致 (全文) | [PMC12159638](https://pmc.ncbi.nlm.nih.gov/articles/PMC12159638) |
+| ケーラー病のギプス | 約 6 週の短下肢ギプスで約 3 か月、なしで約 10 か月で痛みが消えた | 引用した報告の全文で確認 (原著は読めていない) | [PMC12159638](https://pmc.ncbi.nlm.nih.gov/articles/PMC12159638) |
+| 舟状骨が最後に骨化すること | 足の骨で最後。まわりの骨に挟まれて押される | 一致 (全文) | [PMC10560746](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560746) |
+| セーバー病の年齢 | 8〜15 歳、10〜12 歳が最多 | 一致 (全文) | [PMC10932217](https://pmc.ncbi.nlm.nih.gov/articles/PMC10932217)、[PMC3663667](https://pmc.ncbi.nlm.nih.gov/articles/PMC3663667) |
+| セーバー病の治療の比較 | 様子見・踵の中敷き・理学療法で 3 か月後に差なし | 引用した報告の全文で確認 (原著は読めていない) | [PMC12375832](https://pmc.ncbi.nlm.nih.gov/articles/PMC12375832) |
 
 ## 作者が確認した推定値
 

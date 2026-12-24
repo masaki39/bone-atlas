@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `kohler-disease` and `sever-disease`.
 - `ring-apophysis-fracture` and `ring-apophysis-excision`.
 - `lesser-trochanter-avulsion`. New soft tissue `iliopsoas` (without the gluteus medius).
 - `scaphocapitate-syndrome` and `scaphocapitate-fixation`. New implant `capitateScrew`.

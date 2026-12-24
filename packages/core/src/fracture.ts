@@ -1608,6 +1608,22 @@ export function navicularStressFracture(side: Side, depth: keyof typeof NAVICULA
   return { bone: `navicular_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: scale(n, -1) as Local, k: -k - 0.6 }, { n: [0, 1, 0], k: NAVICULAR_DEPTH[depth] }], material: "stress" }] };
 }
 
+/** 舟状骨を前後の半分に分ける面 (かかとの座標系)。距骨の側と楔状骨の側の面のまん中を通る */
+const NAVICULAR_HALF: CutPlane = { n: [-0.209, -0.237, 0.949], k: 52.8 };
+/** ケーラー病 (子どもの足の舟状骨の骨端症)。前後の半分を食い込ませて、前後に薄くつぶれた骨を表す。amount: 1 で合わせて 5 mm 薄い (推定) */
+export function kohlerDisease(side: Side, amount = 1): FractureSpec {
+  const move = (mm: number) => scale(NAVICULAR_HALF.n, mm * amount) as Local;
+  return { bone: `navicular_${side}`, frame: `heel_${side}`, fragments: [{ planes: [NAVICULAR_HALF], material: "necrotic", shift: move(-2.5) }, { planes: [], material: "necrotic", shift: move(2.5) }] };
+}
+
+/** 踵骨のうしろの骨端 (骨端核) と踵骨の間の成長軟骨の帯 (かかとの座標系)。位置と厚さ (1.8 mm) は推定。inflamed: セーバー病で痛む状態 */
+export function calcanealApophysis(side: Side, inflamed = false): FractureSpec {
+  // 足の裏では前へ回り込み、足底腱膜の付く所も骨端に入る
+  const n: Local = [0, -0.5, -0.866];
+  const k = 25.3;
+  return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [{ n, k: k - 0.9 }, { n: scale(n, -1) as Local, k: -k - 0.9 }], material: inflamed ? "stress" : "cartilage" }, { planes: [] }] };
+}
+
 /** 舟状骨の体部骨折 (Sangeorzan 3 型) の面 (かかとの座標系)。砕けた中央は背側ほど広く、上下 2 つに分かれる (推定。pipeline/navicular_plate.py) */
 const NAVICULAR_MEDIAL: CutPlane = { n: [-0.995, -0.0995, 0], k: 28.86 };
 const NAVICULAR_LATERAL: CutPlane = { n: [0.995, -0.0995, 0], k: -25.87 };
