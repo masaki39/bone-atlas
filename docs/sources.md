@@ -889,6 +889,10 @@
 | 後頭顆骨折の分類と安定性 | I 型 圧迫・II 型 頭蓋底から・III 型 翼状靱帯の裂離。III 型は不安定になりうる (とくに両側) | 一致 (全文) | [PMC3864441](https://pmc.ncbi.nlm.nih.gov/articles/PMC3864441)、[PMC12176786](https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786) |
 | 後頭顆骨折の治療の分かれ目 | 後頭顆と C1 の間が 2 mm を超えると固定術かハローベスト、それ以外はカラー | 一致 (全文) | [PMC12176786](https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786)、[PMC3864441](https://pmc.ncbi.nlm.nih.gov/articles/PMC3864441) |
 | 後頭顆骨折と下位脳神経 | 舌下神経管・頸静脈孔に近く IX〜XII が障害されうる。遅れて出ることもある | 一致 (全文) | [PMC3899382](https://pmc.ncbi.nlm.nih.gov/articles/PMC3899382) |
+| 小児の橈骨頸部骨折の頻度 | 小児の骨折の約 1%、肘のけがの 5〜10%。9〜12 歳に多い | 一致 (全文) | [PMC5961764](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961764)、[PMC6197578](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197578) |
+| 小児の橈骨頸部骨折の手術の目安 | 傾き 30° 超 (Judet III・IV 型) | 一致 (全文) | [PMC3828489](https://pmc.ncbi.nlm.nih.gov/articles/PMC3828489)、[PMC5961764](https://pmc.ncbi.nlm.nih.gov/articles/PMC5961764) |
+| Métaizeau 法の手順 | 骨端線の約 2 cm 近位の外側から。先端を 30〜45° 曲げ、180° 回して横のずれを戻す | 一致 (全文) | [PMC6197578](https://pmc.ncbi.nlm.nih.gov/articles/PMC6197578)、[PMC3828489](https://pmc.ncbi.nlm.nih.gov/articles/PMC3828489)、[PMC11016808](https://pmc.ncbi.nlm.nih.gov/articles/PMC11016808) |
+| 橈骨頭の血行と壊死 | 血管は遠位から骨膜に沿って入る。壊死は切開のほうが多い | 一致 (全文) | [PMC3828489](https://pmc.ncbi.nlm.nih.gov/articles/PMC3828489) |
 
 ## 作者が確認した推定値
 

@@ -2373,6 +2373,25 @@ export function radialHeadFracture(side: Side, m: { drop?: number } = {}): Fract
   };
 }
 
+/**
+ * 小児の橈骨頸部骨折。橈骨頭 (骨端と頸部の上の端) が外側へ傾いてずれる。
+ * tilt: 外側への傾き (度)。ずれの量は傾きに合わせた推定 (50° で外側と下へ 5.5 mm ずつ)
+ */
+export function radialNeckFracture(side: Side, tilt = 0): FractureSpec {
+  const t = tilt / 50;
+  return { bone: `radius_${side}`, frame: `radialHead_${side}`, fragments: [{ planes: [HEAD_BASE], pivot: [0, -4, 0], rotate: [0, 0, -tilt], shift: [5.5 * t, -5.5 * t, 0] }, { planes: [] }] };
+}
+
+/**
+ * 橈骨の弾性髄内釘 (小児。太さ 2 mm) の通り道 (橈骨の座標)。遠位の骨端線の約 2 cm 近位の外側から入り、髄腔を通って橈骨頭に届く。
+ * neck: 骨折部の手前で止めたときの点の数。髄腔に収まるように決めた推定
+ */
+export const RADIAL_ELASTIC_NAIL = {
+  points: [[17, -22, 0.5], [9.2, -8, 0], [3.4, 10, -1], [-0.8, 30, -2.2], [-2.4, 55, -3.2], [-1.6, 85, -2.8], [0.6, 110, 0], [0.8, 130, 3.3], [-0.8, 147, 5], [-1.8, 157, 3.8], [-0.8, 165, 1.8], [1.2, 171.5, 1.1], [4, 177, 1]] as Vec3[],
+  neck: 11,
+  radius: 1,
+};
+
 /** 橈骨頭の粉砕骨折 (Mason III 型)。resected: 橈骨頭を頸部で切って取り除いた状態。shaft: 橈骨の本体の動き (Essex-Lopresti 損傷) */
 export function comminutedRadialHead(side: Side, m: { resected?: boolean; shaft?: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> } = {}): FractureSpec {
   // 本体が上がった分だけ骨片も押し上がるが、上腕骨小頭に当たるので頸部のまわりへつぶれる
