@@ -1332,6 +1332,26 @@
       "fma": "FMA4720",
       "file": "models/chest_veins.glb",
       "vertices": 1179
+    },
+    {
+      "id": "ribs",
+      "name_en": "Ribs 2–12 and costal cartilages",
+      "name_ja": "第2〜12肋骨・肋軟骨",
+      "kind": "bone",
+      "side": null,
+      "fma": "FMA7480",
+      "file": "models/ribs.glb",
+      "vertices": 18253
+    },
+    {
+      "id": "serratus_L",
+      "name_en": "Left serratus anterior",
+      "name_ja": "前鋸筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA13399",
+      "file": "models/serratus_L.glb",
+      "vertices": 3076
     }
   ],
   "landmarks": [

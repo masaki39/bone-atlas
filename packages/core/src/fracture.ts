@@ -3712,6 +3712,24 @@ export const SHOULDER_STRAPS: Record<"acLigament" | "ccLigaments", { name: strin
   ],
 };
 
+/** 肩鎖関節と上腕骨頭の中心 (同じ側の股関節の中心から、体の軸に沿う) */
+const AC_CENTER: Local = [54.6, 533.9, -15.2];
+const HUMERAL_HEAD: Local = [75.1, 503.5, -3];
+
+/**
+ * 翼状肩甲: 肩甲骨が肩鎖関節を中心に回り、内側の縁と下角が胸の壁から浮く。上腕骨は、関節窩に付いて平行に動く。
+ * lift: 内側の縁が後ろへ開く角度、tilt: 下角が後ろへ出る角度、medial: 下角が内側へ寄る角度 (度)。どれも推定
+ */
+export function scapularWinging(side: Side, m: { lift?: number; tilt?: number; medial?: number } = {}): FractureSpec[] {
+  const frame = `hip_${side}`;
+  const scapula: FragmentSpec = { planes: [], pivot: AC_CENTER, rotate: [m.tilt ?? 0, -(m.lift ?? 0), -(m.medial ?? 0)] };
+  const head = moveFragment(scapula, { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] }, HUMERAL_HEAD);
+  return [
+    { bone: `scapula_${side}`, frame, osteotomy: true, fragments: [scapula] },
+    { bone: `humerus_${side}`, frame, osteotomy: true, fragments: [{ planes: [], shift: head.map((x, i) => x - HUMERAL_HEAD[i]) as Local }] },
+  ];
+}
+
 /** 骨折ではなく、肩の位置を変える: 鎖骨・肩甲骨・上腕骨が、鎖骨の内側端を中心に一緒に回る。back・down: 後ろ・下へ回る角度 (度) */
 export function shoulderGirdle(side: Side, m: { back?: number; down?: number } = {}): FractureSpec[] {
   const frame = `clavicle_${side}`;

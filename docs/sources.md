@@ -1168,6 +1168,9 @@
 | 同 押される場所と、押されやすい神経 | 斜角筋間・鎖骨と第1肋骨の間・小胸筋の下。下神経幹 (C8・T1) が典型 | 一致 (全文)。複数の幹が合わさるとする総説もある | [PMC13681301](https://pmc.ncbi.nlm.nih.gov/articles/PMC13681301) |
 | 同 治療の効果 | 理学療法で 27〜59% が改善、手術で最大 90% | 一致 (全文)。術式の優劣の証拠はない | [PMC13681301](https://pmc.ncbi.nlm.nih.gov/articles/PMC13681301) |
 | T1 神経根と第1肋骨 | 肋骨の下の面に沿って約 1 cm 走り、C8 と合わさる | 一致 (全文) | [PMC9861701](https://pmc.ncbi.nlm.nih.gov/articles/PMC9861701) |
+| 翼状肩甲 (長胸神経麻痺) の肩甲骨の位置 | 内側・上へ寄り、下角が内側へ。副神経麻痺では外側へ寄る | 一致 (全文) | [PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151) |
+| 同 自然経過 | 半年〜2 年で自然に回復する割合が高い | 一致 (全文)。9〜12 か月で待つのをやめる施設もある | [PMC12047578](https://pmc.ncbi.nlm.nih.gov/articles/PMC12047578)、[PMC10382883](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382883) (検索の抜粋) |
+| 大胸筋移行術の成績 | 26 例で前方挙上 112° → 149° | 一致 (全文。元の症例集積は未照合) | [PMC11931423](https://pmc.ncbi.nlm.nih.gov/articles/PMC11931423) |
 
 ## 作者が確認した推定値
 

@@ -35,6 +35,7 @@
 | `pectoralis.ts` | 大胸筋の 2 つの頭の線維の通り道 (上腕骨頭の中心からの点。胸の側は推定) |
 | `mediastinum.ts` | 胸鎖関節の靱帯と 8 の字の移植腱の通り道、後ろへ外れた鎖骨に押される血管の純関数 |
 | `thoracicOutlet.ts` | 斜角筋と腕神経叢の通り道 (元データにないので推定)、第1肋骨を切る範囲 |
+| `winging.ts` | 長胸神経と、肩甲骨の下角へ移した大胸筋の通り道 |
 | `rod.ts` | ロッドの曲がりをならす純関数。4 高位以上の固定で、スクリューの頭を 4 mm までロッドに合わせる |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
@@ -48,7 +49,7 @@
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起・大後頭孔の派生ランドマークと、後頭骨のプレートの位置 (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
-| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨・胸骨・第1肋骨・気管・胸の大血管 (`soft.structures`。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れ、`soft.condyles` で翼状靱帯と後頭顆の裂離を描ける。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
+| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨・胸骨・肋骨・気管・胸の大血管・左の前鋸筋 (`soft.structures`。前鋸筋は肩甲骨と一緒に動く。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れ、`soft.condyles` で翼状靱帯と後頭顆の裂離を描ける。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
 | `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断、`"sagittal"` で矢状断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/timeline.ts` / `three/dissolve.ts` | 移行の時刻割り (溶け込み → 動き → 溶け込み) / 写し取った画面を薄めながら重ねる。補間できない違い (インプラント・半透明・作図・切り方) は、骨が止まっている間に溶け込むので、新しい種類の部品を足しても突然現れることはない。溶け込みで骨が二重に見えるときは、動き始め (`lerpFractures(…, 0)` など) の位置が元の状態とずれている |

@@ -16,6 +16,7 @@ const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9df
 const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893", bone: "#6b5a36", airway: "#3f6b72" };
 /** 後頭骨の名前を付ける点 (後ろの左寄り。プレートとロッドを隠さない所) */
 const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
+const PARALYSED = 0xcfa79c;
 /** ラベルを付ける高さの椎体 (point があればその点) と、短い名前 */
 const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: Vec3 }> = {
   psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
@@ -30,6 +31,8 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: V
   trachea: { at: "T1", en: "Trachea", ja: "気管", point: [0, 584, 12] },
   chest_arteries: { at: "T2", en: "Common carotid", ja: "総頸動脈", point: [18, 562, 14] },
   chest_veins: { at: "T2", en: "Brachiocephalic vein", ja: "腕頭静脈", point: [-24, 538, 34] },
+  ribs: { at: "T7", en: "Ribs", ja: "肋骨", point: [-122, 340, -40] },
+  serratus_L: { at: "T7", en: "Serratus anterior", ja: "前鋸筋", point: [139, 330, 0] },
 };
 
 /** 大後頭孔の減圧で後頭骨を切り取る範囲 (mm): 正中からの幅の半分、後縁から後ろへの長さ。3 cm × 3 cm (PMC6126299) */
@@ -80,6 +83,8 @@ export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<str
   return parts;
 }
 
+/** 前鋸筋が付く、肩甲骨の内側の縁の点 */
+const SERRATUS_INSERTION: Vec3 = [58, 480, -68];
 /** 後ろへ外れた鎖骨の内側端に押される血管 */
 const PRESSED: StructureId[] = ["chest_arteries", "chest_veins"];
 
@@ -88,7 +93,7 @@ export function ribResection(geom: THREE.BufferGeometry, side: Side): Map<string
   return cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, firstRibCut(side), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
 }
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; showResected?: boolean };
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -147,9 +152,17 @@ export class Structures {
     this.opened = opened;
     this.labelLevel = labelLevel;
     // 左右の両方を出すときは、ラベルは左だけ
-    const labelled = (id: StructureId) => !(id.endsWith("_R") && ids.includes(id.replace(/_R$/, "_L") as StructureId));
+    const labelled = (id: StructureId) =>
+      // 胸郭の全体を出すときは、骨の名前は見れば分かるので付けない
+      !(ids.includes("ribs") && this.atlas.structure(id)?.kind === "bone") && !(id.endsWith("_R") && ids.includes(id.replace(/_R$/, "_L") as StructureId));
     for (const it of this.items.values()) {
       it.mesh.visible = ids.includes(it.id);
+      if (this.atlas.structure(it.id)!.kind === "muscle") {
+        const weak = !!opened.paralysed?.includes(it.id);
+        const mat = it.mesh.material as THREE.MeshStandardMaterial;
+        mat.color.setHex(weak ? PARALYSED : COLOR.muscle);
+        mat.opacity = weak ? 0.5 : 0.72;
+      }
       it.label.visible = it.mesh.visible && labelled(it.id);
       it.label.element.textContent = LABEL[it.id][locale];
       const labelAt = LABEL[it.id].point ?? this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
@@ -289,7 +302,11 @@ export class Structures {
       return new THREE.Matrix4().multiplyMatrices(inv, seg.matrixWorld);
     });
     const press = items.some((i) => PRESSED.includes(i.id)) ? this.clavicles(ctx, inv) : [];
-    const key = press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
+    // 前鋸筋は、肋骨に付く前の側は動かさず、肩甲骨に付くうしろの側だけ肩甲骨と一緒に動かす
+    const scapula = items.some((i) => i.id === "serratus_L") ? ctx.segmentFor("scapula_L", SERRATUS_INSERTION) : null;
+    scapula?.updateWorldMatrix(true, false);
+    const drag = scapula && new THREE.Matrix4().multiplyMatrices(inv, scapula.matrixWorld);
+    const key = (drag?.elements.map((x) => x.toFixed(3)).join() ?? "") + press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
     if (key === this.key) return;
     this.key = key;
     const ys = centers.map((c) => c[1]);
@@ -300,12 +317,18 @@ export class Structures {
       return out;
     };
     const q = new THREE.Vector3();
-    const move = (geom: THREE.BufferGeometry, pressed = false) => {
+    const s = new THREE.Vector3();
+    const move = (geom: THREE.BufferGeometry, id?: StructureId) => {
+      const pressed = !!id && PRESSED.includes(id);
       const rest = restOf(geom);
       const attr = geom.getAttribute("position") as THREE.BufferAttribute;
       for (let i = 0; i < rest.length; i += 3) {
         place(rest[i], rest[i + 1], rest[i + 2], q);
         if (pressed) for (const c of press) q.set(...pressedBehindClavicle([q.x, q.y, q.z], c));
+        if (drag && id === "serratus_L") {
+          const t = Math.min(1, Math.max(0, (-5 - rest[i + 2]) / 60));
+          q.lerp(s.set(rest[i], rest[i + 1], rest[i + 2]).applyMatrix4(drag), t * t * (3 - 2 * t));
+        }
         attr.setXYZ(i / 3, q.x, q.y, q.z);
       }
       attr.needsUpdate = true;
@@ -320,7 +343,7 @@ export class Structures {
       out.needsUpdate = true;
     };
     for (const it of items) {
-      move(it.mesh.geometry, PRESSED.includes(it.id));
+      move(it.mesh.geometry, it.id);
       for (const c of it.cuts?.values() ?? []) if (c.part.visible) move(c.part.geometry);
       place(...it.labelAt, it.label.position);
     }
