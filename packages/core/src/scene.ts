@@ -428,6 +428,7 @@ export type ImplantSpec =
   | { kind: "capitellarScrew"; side: Side; index: 1 | 2 } // 上腕骨小頭の骨片を前から留める、ヘッドのないスクリュー
   | { kind: "syndesmoticScrew"; side: Side; index: 1 | 2 } // 遠位脛腓関節を留める、腓骨から脛骨へのスクリュー
   | { kind: "transferScrew"; side: Side; index: 1 | 2 } // 移した脛骨粗面を留めるスクリュー
+  | { kind: "pclChipScrew"; side: Side } // 後十字靱帯の付着部の骨片を、うしろから留めるスクリュー
   | { kind: "hoffaScrew"; side: Side; index: 1 | 2 } // 大腿骨外側顆の後ろの骨片を、前から留めるスクリュー
   | { kind: "ischialScrew"; side: Side; index: 1 | 2 } // はがれた坐骨結節の骨端を留めるスクリュー
   | { kind: "hamstringAnchors"; side: Side } // ハムストリングの腱を坐骨結節に縫い付けるアンカーと糸

@@ -3338,6 +3338,20 @@ export function anteriorTibialTranslation(side: Side, forward: number): Fracture
   return [...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })), ...movedFoot(side, move)];
 }
 
+/** 後十字靱帯の付着部の骨片: 脛骨のうしろの縁の、左右の関節面の間のくぼみ (大きさは推定) */
+const PCL_CHIP: CutPlane[] = [{ n: [0, 0.641, -0.769], k: 9 }, { n: [0, 0, -1], k: 8 }, { n: [0, 1, 0], k: -10 }, { n: [1, 0, 0], k: -9.5 }, { n: [-1, 0, 0], k: -8.5 }];
+/** 骨片をうしろから留めるスクリュー (入口, 先)。脛骨の座標。推定 */
+export const PCL_CHIP_SCREW: [Local, Local] = [[-0.5, -2.5, -20], [2, -11, 15]];
+
+/**
+ * 後十字靱帯の脛骨付着部の裂離骨折。骨片が靱帯に引かれて上がり、下腿が少しうしろへ落ちる。
+ * amount: 1 で外れた位置、0 で整復位 (動きの量は推定: 骨片は大腿骨に対して上へ 5 mm、うしろの縁が上がる向きに 10°、下腿はうしろへ 3 mm)
+ */
+export function pclAvulsionFracture(side: Side, amount = 1): FractureSpec[] {
+  const [tibia, ...rest] = anteriorTibialTranslation(side, -3 * amount);
+  return [{ ...tibia, fragments: [{ planes: PCL_CHIP, pivot: [-0.5, 0, -14], rotate: [10 * amount, 0, 0], shift: [0, 5 * amount, -3 * amount] }, ...tibia.fragments] }, ...rest];
+}
+
 /** 膝関節の前方脱臼: 下腿と膝蓋骨が大腿骨の前へ外れ、上へ引き寄せられる (forward・up: mm、hyper: 過伸展の角度) */
 export function anteriorKneeDislocation(side: Side, m: { forward?: number; up?: number; hyper?: number } = {}): FractureSpec[] {
   const { forward = 0, up = 0, hyper = 0 } = m;
