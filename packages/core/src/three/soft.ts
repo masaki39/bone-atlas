@@ -53,6 +53,8 @@ const INTRADURAL = { at: 3.1, half: [3.4, 9.5, 4.4] as Vec3, push: 3, thin: 0.3,
 
 /** 仙骨の腫瘍を書く座標系 (体の軸。長さは使わないので 0) */
 const SACRAL_FRAME = { origin: [0, 0, 0] as Vec3, left: [1, 0, 0] as Vec3, up: [0, 1, 0] as Vec3, ant: [0, 0, 1] as Vec3, uSup: 0, uInf: 0, aAnt: 0, aPost: 0, halfWidth: 0, depth: 0, laminaHalf: 0 };
+/** 棘突起の間の袋: 棘突起の先のランドマークからの位置 (上・前) と、半径 (左右・上下・前後)。推定 */
+const INTERSPINOUS = { at: [-6, 6], half: [7, 3.5, 9] };
 /** S4 から尾骨にかけての腫瘍。骨から前の骨盤の中へ張り出す (位置と大きさは推定) */
 const SACRAL_TUMOR = { center: [-1, -3, -57] as Vec3, half: [23, 20, 22] as Vec3 };
 
@@ -641,6 +643,11 @@ export class SoftTissue {
         put([s * waist, w, a], [10, 5 * k, 4 * k]);
         put([s * out, w - 1, a + 3], [13 * k, 14 * k, 12 * k]);
         return;
+      }
+      case "interspinous": {
+        // 棘突起の下の縁に、左右へはみ出す平たい袋として置く (大きさと形は推定)
+        const [l, w, a] = toLocal(f, ctx.local(`${m.bone}_spinous`));
+        return put([l, w + INTERSPINOUS.at[0], a + INTERSPINOUS.at[1]], INTERSPINOUS.half.map((r) => r * k) as Vec3);
       }
       case "sacral":
         return put(SACRAL_TUMOR.center, SACRAL_TUMOR.half.map((r) => r * k) as Vec3);

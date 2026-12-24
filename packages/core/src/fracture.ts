@@ -1134,6 +1134,17 @@ export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
 }
 
 /** C5 の椎体の前下の角の、三角形の骨片 (椎体の局所座標)。横突起は含めない (範囲は推定) */
+/** 腰椎の棘突起の部分切除の面 (椎体の座標系の u・a を通る 2 点)。向かい合う縁の約 1/3 を、椎弓に入らない高さで削る。推定 */
+const SPINOUS_EDGE = { inf: [[-21, -40], [-18, -62]], sup: [[1, -40], [-9, -58]] } as const;
+/** 棘突起の部分切除 (Baastrup 病)。edge: 削る縁 (inf: 下の縁、sup: 上の縁)。done: 削ったあと。省略で、もとのまま */
+export function spinousProcessTrim(bone: string, edge: "inf" | "sup", done = true): FractureSpec {
+  const [[u1, a1], [u2, a2]] = SPINOUS_EDGE[edge];
+  const len = Math.hypot(u2 - u1, a2 - a1);
+  const s = edge === "sup" ? 1 : -1;
+  const n: Local = [0, (s * (a1 - a2)) / len, (s * (u2 - u1)) / len];
+  return { bone, fragments: [{ planes: [{ n, k: dot(n, [0, u1, a1]) }, { n: [0, 0, -1], k: 39 }, { n: [1, 0, 0], k: -8 }, { n: [-1, 0, 0], k: -8 }], pivot: [0, u1, a1], ...(done && { removed: true }) }, { planes: [] }] };
+}
+
 /** 棘突起の裂離骨折の面。棘突起の中ほどを、後ろ下がりに横切る (椎体の座標系の u・a を通る点。位置と向きは推定) */
 const SPINOUS_TIP = { C7: [-14, -40], T1: [-17, -42] } as const;
 /** 棘突起の先の裂離骨折 (シャベル作業者骨折)。drop・back: 先の骨片が下・うしろへずれる量 (mm)、tilt: 先が下がる角度 (度)、removed: 骨片を取り除いた状態 */
