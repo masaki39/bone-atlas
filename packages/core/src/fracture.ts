@@ -2745,6 +2745,23 @@ export function glenoidFracture(side: Side, m: { down?: number; medial?: number;
   ];
 }
 
+/** 肩甲骨体部の、棘の下を外側縁から内側縁へほぼ横に走る骨折線より下の骨片 (関節窩の座標系。位置と向きは推定) */
+const SCAPULAR_BODY: CutPlane[] = [{ n: [-0.188, -0.982, 0], k: 44.8 }];
+
+/**
+ * 肩甲骨体部骨折。lateral: 下の骨片の外側縁が、関節窩の側の外側縁より外へずれる量 (mm)、up: 上へ重なる量 (mm)、back: うしろへずれる量 (mm)、
+ * angle: 横から見て、下の骨片の先が前へ折れ曲がる角度 (度)
+ */
+export function scapularBodyFracture(side: Side, m: { lateral?: number; up?: number; back?: number; angle?: number } = {}): FractureSpec {
+  return { bone: `scapula_${side}`, frame: `glenoid_${side}`, fragments: [{ planes: SCAPULAR_BODY, pivot: [-75, -31, -20], rotate: [-(m.angle ?? 0), 0, 0], shift: [m.lateral ?? 0, m.up ?? 0, -(m.back ?? 0)] }, { planes: [] }] };
+}
+
+/** 肩甲骨体部骨折のプレートの点 (関節窩の座標系の l・u・a と、そこの骨の厚さ)。骨のうしろの面に落とした値で、位置と長さは推定。screws: スクリューを入れる点 */
+export const SCAPULAR_BODY_PLATES = {
+  lateral: { points: [[-21, -18, -11.7, 11], [-30, -25.5, -15.1, 10.7], [-39, -33, -18.6, 10.3], [-46.5, -41, -22.6, 10.1], [-54, -49, -26.8, 10], [-61, -57, -30.1, 10], [-68, -65, -31.4, 8.4]], screws: [1, 2, 3, 5, 6, 7], half: 3.5, radius: 1.35 },
+  medial: { points: [[-102, -4, -13.1, 2], [-104.5, -12, -14.7, 2.4], [-107, -20, -17.5, 2.6], [-109, -28, -20.2, 2.8], [-110, -36, -23.1, 2.9], [-110.5, -44, -25.7, 2.8]], screws: [1, 2, 5, 6], half: 2.8, radius: 1.1 },
+} as const;
+
 /** 烏口突起の基部 (Ogawa I 型)。烏口鎖骨靱帯の付着部のうしろで、関節窩の上の縁を残して折れる (位置と向きは推定) */
 const CORACOID_BASE: CutPlane[] = [{ n: [0, 0.6, 0.8], k: 19 }, { n: [-0.6, 0, 0.8], k: 11.5 }, { n: [1, 0, 0], k: -30 }, { n: [0, 0, 1], k: 5 }];
 

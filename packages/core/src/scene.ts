@@ -350,6 +350,7 @@ export type ImplantSpec =
   | { kind: "acWire"; side: Side } // 肩峰から鎖骨へ通し、肩鎖関節を仮止めする鋼線
   | { kind: "glenoidLagScrew"; side: Side } // 関節窩の下の骨片を頸部へ引き寄せるスクリュー
   | { kind: "gluteusAnchors"; side: Side } // 中殿筋腱を大転子に縫い付けるアンカーと糸
+  | { kind: "scapularBodyPlate"; side: Side; border: "lateral" | "medial" } // 肩甲骨体部骨折の、外側縁・内側縁のうしろのプレート
   | { kind: "scapularNeckPlate"; side: Side } // 肩甲骨頸部骨折の、外側縁のうしろのプレート
   | { kind: "claviclePlate"; side: Side } // 鎖骨骨幹部骨折の上面のプレートとスクリュー
   | { kind: "glenoidBaseplate"; side: Side } // 反転型人工肩関節: 関節窩のベースプレートとスクリュー

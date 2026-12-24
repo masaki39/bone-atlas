@@ -868,6 +868,9 @@
 | PIP 関節のシリコン人工関節の可動域 | 40–60° | 一致 (全文) | [PMC6598614](https://pmc.ncbi.nlm.nih.gov/articles/PMC6598614) |
 | PIP 関節のシリコン人工関節の破損と再置換 | 長期で 10–30% が破損、再置換 2–13% | 一致 (全文) | [PMC6598614](https://pmc.ncbi.nlm.nih.gov/articles/PMC6598614) |
 | PIP 関節の固定を考える目安 | 横への傾きが 30° を超える、強い不安定 | 一致 (全文) | [PMC6598614](https://pmc.ncbi.nlm.nih.gov/articles/PMC6598614) |
+| 肩甲骨体部だけの骨折の治療 | 99% が手術なし、最大 86% で良好以上 | 一致 (全文) | [PMC7789406](https://pmc.ncbi.nlm.nih.gov/articles/PMC7789406) |
+| 肩甲骨体部骨折の手術の目安 | 外側縁の離れ 25 mm 超、折れ曲がり 45° 超 | 一致 (全文)。20 mm とする報告は検索の要約で確認 | [PMC8246106](https://pmc.ncbi.nlm.nih.gov/articles/PMC8246106)、[PMC4935171](https://pmc.ncbi.nlm.nih.gov/articles/PMC4935171) |
+| 肩甲骨骨折の固定後 | 痛みに合わせて動かし、6 週までに制限をなくす | 一致 (全文) | [PMC8246106](https://pmc.ncbi.nlm.nih.gov/articles/PMC8246106) |
 
 ## 作者が確認した推定値
 
