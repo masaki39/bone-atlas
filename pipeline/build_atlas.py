@@ -91,6 +91,7 @@ import both_column  # noqa: E402
 import cubital  # noqa: E402
 import distal_humerus  # noqa: E402
 import biceps  # noqa: E402
+import lunotriquetral  # noqa: E402
 import scapholunate  # noqa: E402
 import tfcc  # noqa: E402
 import tension  # noqa: E402
@@ -427,6 +428,7 @@ def main() -> None:
         pip.add_pip(lm, meshes, s)
         phalanx.add_phalanx(lm, meshes, s)
         scapholunate.add_scapholunate(lm, meshes, s)
+        lunotriquetral.add_lunotriquetral(lm, meshes, s)
         wrist_arthritis.add_wrist_arthritis(lm, meshes, s)
         wrist_fusion.add_wrist_fusion(lm, meshes, s)
         tfcc.add_tfcc(lm, meshes, s)

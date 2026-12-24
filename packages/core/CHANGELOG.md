@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `lunotriquetral-dissociation`, `lunotriquetral-arthrodesis`. `lunotriquetralDissociation(side, {flexion, step})`, joint ligament `lunotriquetral`, implants `lunotriquetralScrew` and `lunotriquetralGraft`; landmarks `lt_ligament_*`, `lt_fusion*`, `lt_joint_*`.
 - `thumb-mcp-dislocation`, `thumb-mcp-closed-reduction`. `thumbMpDislocation(side, {extension, proximal, dorsal})`, joint ligament `thumbVolarPlate`.
 - `fibrous-dysplasia-femur`, `shepherds-crook-correction`. `shepherdFemur(side, stage)`, fragment material `fibrous`, `FractureSpec.bend.fine`.
 - `congenital-vertical-talus`, `vertical-talus-dobbs`. `verticalTalus(side, {severity, equinus})`.

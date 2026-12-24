@@ -1105,6 +1105,10 @@
 | 母指 MP 関節の徒手整復 | 反らせてから、基節骨の付け根を背側から押しながら曲げる。まっすぐ引くだけの整復は避ける | 一致 (全文) | [PMC6451795](https://pmc.ncbi.nlm.nih.gov/articles/PMC6451795/) |
 | 母指 MP 関節の整復後の固定 | 2 週間、そのあと少しずつ動かす | 一致 (全文) | [PMC11632482](https://pmc.ncbi.nlm.nih.gov/articles/PMC11632482/) |
 | 母指 MP 関節の整復を妨げるもの | 掌側板が主。長母指屈筋腱・種子骨・関節包もある | 一致 (全文) | [PMC4719401](https://pmc.ncbi.nlm.nih.gov/articles/PMC4719401/) |
+| 月状三角骨解離の頻度 | 靱帯による手根骨の不安定症で 2 番目に多い | 一致 (全文) | [PMC2904904](https://pmc.ncbi.nlm.nih.gov/articles/PMC2904904/) |
+| 月状三角骨靱帯の強い部分 | 掌側。単独の損傷だけでは VISI 変形になりにくい | 一致 (全文) | [PMC8041499](https://pmc.ncbi.nlm.nih.gov/articles/PMC8041499/) |
+| 月状三角骨靱帯が切れたときの月状骨 | 掌側へ倒れ、舟状月状骨角が小さくなる | 一致 (全文) | [PMC11846571](https://pmc.ncbi.nlm.nih.gov/articles/PMC11846571/) |
+| 月状三角骨の固定術と靱帯の修復 | 固定術で癒合せず 41%・再手術 64%、修復で再手術 22% | 一致 (全文) | [PMC11653291](https://pmc.ncbi.nlm.nih.gov/articles/PMC11653291/) |
 
 ## 作者が確認した推定値
 
