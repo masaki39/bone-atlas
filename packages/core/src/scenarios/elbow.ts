@@ -1,4 +1,4 @@
-import { capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -143,6 +143,10 @@ const pulled = (deg: number, slipped: boolean): SceneSpec => ({
   fractures: forearmPronation("L", deg),
   jointLigaments: [{ kind: "annularLigament", side: "L", moved: slipped }],
 });
+
+/** 先天性橈尺骨癒合症 (左)。pronation は回外位からの角度 (90° が中間位) */
+const SYNOSTOSIS_FOCUS = ["humeral_epicondyle_lateral_L", "trochlear_notch_L", "metacarpal3_head_L"];
+const synostosis = (derotated = 0, wires = false): SceneSpec => ({ soft: none, fractures: radioulnarSynostosis("L", 150, derotated), implants: [{ kind: "radioulnarBridge", side: "L" }, ...(wires ? [{ kind: "synostosisWires" as const, side: "L" as const }] : [])] });
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
@@ -2148,6 +2152,50 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The position, size, shape and number of the osteophytes and loose bodies", "The loss of extension before surgery (20°). Full extension is drawn after surgery, although a small loss often remains", "The capsule, arthroscope and ulnar nerve are not drawn"],
     },
+  },
+  {
+    id: "radioulnar-synostosis",
+    category: "disease",
+    topic: "deformity",
+    region: "elbow",
+    name_ja: "先天性橈尺骨癒合症 (左)",
+    name_en: "Congenital radioulnar synostosis (left)",
+    summary: "生まれつき橈骨と尺骨が肘の近くでつながっていて (橙)、前腕をひねる動きができない。手のひらを下へ向けた位置で固まることが多い。左腕を前から見た図。",
+    points: ["胎児のときに橈骨と尺骨が分かれきらないために起こる。両側にあることも多い (報告により 30〜80%)", "Cleary–Omer 分類: 1 型は線維性、2 型は骨性で橈骨頭は正しい位置、3 型は橈骨頭が後方脱臼、4 型は前方脱臼。図は 2 型", "手首や肩の動きで補えるので、軽いと小学校に入るころまで気づかれないことがある", "お椀を持つ、顔を洗う、お釣りを受け取るなど、手のひらを上へ向ける動作が難しい", "回内が 60° より小さく、困ることが少なければ手術はしない"],
+    groups: [...GROUPS, "hand"],
+    focus: SYNOSTOSIS_FOCUS,
+    hidden: UCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, fractures: forearmPronation("L", 0) },
+    after: synostosis(),
+    beforeLabel: "正常 (回外位)",
+    afterLabel: "癒合症 (回内 60° で固定)",
+    assumptions: ["癒合している範囲 (長さ約 34 mm) と形", "固まっている角度 (回内 60°)", "大人の骨の形で描いている。橈骨の弯曲や橈骨頭の変形は描いていない"],
+    en: { name: "Congenital radioulnar synostosis (left)", summary: "The radius and ulna are joined near the elbow from birth (orange), so the forearm cannot rotate. It is often fixed with the palm facing down. The left arm is seen from the front.", points: ["The two bones fail to separate fully before birth. It is often present on both sides (30–80% in different reports)", "Cleary–Omer types: 1, fibrous; 2, bony with a normally placed radial head; 3, with posterior dislocation of the radial head; 4, with anterior dislocation. Type 2 is shown", "The wrist and shoulder compensate, so mild cases may go unnoticed until primary school", "Tasks that need the palm up are difficult, such as holding a bowl, washing the face or receiving change", "Surgery is not advised when pronation is less than 60° and there is little difficulty in daily life"], beforeLabel: "Normal (supinated)", afterLabel: "Synostosis (fixed in 60° of pronation)", assumptions: ["The extent (about 34 mm long) and shape of the fusion", "The fixed position (60° of pronation)", "Drawn with adult bones. Bowing of the radius and deformity of the radial head are not shown"] },
+  },
+  {
+    id: "synostosis-derotation-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "elbow",
+    name_ja: "橈尺骨癒合症の回旋骨切り (左)",
+    name_en: "Derotational osteotomy for radioulnar synostosis (left)",
+    summary: "癒合した所で骨を切り、手ごと前腕の遠位を回して中間位へ戻す。2 本の鋼線を交差させて留める。左腕を前から見た図。",
+    points: ["回内が 60° を超え、生活で困っているとき、とくに両側のときに考える。ひねる動きを取り戻す手術ではなく、使いやすい向きに変える手術", "癒合部を切り離しても再び癒合しやすく、動きは戻りにくい", "目標は中間位から少し回内した位置とすることが多い。利き手か、両側か、生活習慣によって変える", "大きく回すと、神経や血管が引き伸ばされる。神経麻痺とコンパートメント症候群に注意し、術後は指の動きと痛みを見る", "鋼線とギプスは、4 週間ほどで外すことが多い"],
+    groups: [...GROUPS, "hand"],
+    focus: SYNOSTOSIS_FOCUS,
+    hidden: UCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: synostosis(),
+    after: synostosis(60, true),
+    steps: () => [synostosis(60)],
+    stepLabels: ["癒合部で骨を切り、遠位を回して中間位へ戻す", "交差させた 2 本の鋼線で留める"],
+    beforeLabel: "手術前 (回内 60°)",
+    afterLabel: "骨切り後 (中間位)",
+    assumptions: [STEP_ASSUMPTION, "癒合している範囲と形、骨を切る高さ", "回す角度 (60°)", "鋼線の位置・向き・太さ (2 mm)", "大人の骨の形で描いている"],
+    en: { name: "Derotational osteotomy for radioulnar synostosis (left)", summary: "The bone is cut through the fusion, and the forearm below it is turned with the hand to a neutral position and held with two crossed wires. The left arm is seen from the front.", points: ["Considered when pronation exceeds 60° and daily life is affected, especially when both sides are involved. It does not restore rotation; it places the hand in a more useful position", "Simply separating the bones rarely restores movement because they tend to fuse again", "The target is usually neutral or slight pronation, adjusted for hand dominance, bilateral involvement and daily habits", "A large correction stretches the nerves and vessels. Watch finger movement and pain after surgery for nerve palsy and compartment syndrome", "The wires and cast are often removed after about 4 weeks"], beforeLabel: "Before surgery (60° of pronation)", afterLabel: "After osteotomy (neutral)", steps: ["Cut through the fusion and turn the distal part to neutral", "Hold it with two crossed wires"], assumptions: [STEP_ASSUMPTION_EN, "The extent and shape of the fusion and the level of the cut", "The amount of rotation (60°)", "The position, direction and size (2 mm) of the wires", "Drawn with adult bones"] },
   },
   {
     id: "pulled-elbow",

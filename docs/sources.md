@@ -1066,6 +1066,10 @@
 | 類骨骨腫のラジオ波焼灼の条件 | 約 90℃、約 6 分 | 一致 (全文) | [PMC7971862](https://pmc.ncbi.nlm.nih.gov/articles/PMC7971862)・[PMC13571910](https://pmc.ncbi.nlm.nih.gov/articles/PMC13571910) |
 | 類骨骨腫の焼灼の成績 | 再発なし 95.2% (210 人中 200 人)。若いほど再発しやすい | 一致 (全文) | [PMC12517971](https://pmc.ncbi.nlm.nih.gov/articles/PMC12517971) |
 | 針の位置と再発 | 87 人のうち、位置が不十分だった 9 人は全員再発 | 一致 (全文) | [PMC5510319](https://pmc.ncbi.nlm.nih.gov/articles/PMC5510319) |
+| 先天性橈尺骨癒合症の両側例 | 30〜80% (報告により幅がある) | 一致 (全文) | [PMC11593211](https://pmc.ncbi.nlm.nih.gov/articles/PMC11593211) (系統的レビュー [PMC13081135](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081135) では 29.5%) |
+| 先天性橈尺骨癒合症の手術の目安 | 回内 60° を超えるもの | 一致 (全文) | [PMC11593211](https://pmc.ncbi.nlm.nih.gov/articles/PMC11593211)・[PMC13081135](https://pmc.ncbi.nlm.nih.gov/articles/PMC13081135) |
+| 橈尺骨癒合症の Cleary–Omer 分類 | 1 型 線維性、2 型 骨性、3 型 後方脱臼、4 型 前方脱臼 | 一致 (全文) | [PMC12149165](https://pmc.ncbi.nlm.nih.gov/articles/PMC12149165) |
+| 回旋骨切りの鋼線を抜く時期 | 約 4 週 | 一致 (全文) | [PMC13544674](https://pmc.ncbi.nlm.nih.gov/articles/PMC13544674)・[PMC12149165](https://pmc.ncbi.nlm.nih.gov/articles/PMC12149165) |
 
 ## 作者が確認した推定値
 
