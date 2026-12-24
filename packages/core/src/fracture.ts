@@ -3712,6 +3712,12 @@ export const SHOULDER_STRAPS: Record<"acLigament" | "ccLigaments", { name: strin
   ],
 };
 
+/** 骨折ではなく、肩の位置を変える: 鎖骨・肩甲骨・上腕骨が、鎖骨の内側端を中心に一緒に回る。back・down: 後ろ・下へ回る角度 (度) */
+export function shoulderGirdle(side: Side, m: { back?: number; down?: number } = {}): FractureSpec[] {
+  const frame = `clavicle_${side}`;
+  return ["clavicle", "scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, osteotomy: true, fragments: [{ planes: [], pivot: [-72, 0, 0], rotate: [0, m.back ?? 0, -(m.down ?? 0)] }] }));
+}
+
 /**
  * 胸鎖関節脱臼。鎖骨が外側端を中心に水平に回り、内側端が前か後ろへ外れる。
  * angle: 回る角度 (度。+ で内側端が前へ)、medial: 肩ごと内側へ寄る量、up: 内側端が上がる量 (mm)。どれも推定

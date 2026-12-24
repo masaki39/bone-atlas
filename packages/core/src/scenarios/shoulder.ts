@@ -1,6 +1,6 @@
-import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, shoulderGirdle, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
-import type { ImplantSpec, SceneSpec } from "../scene";
+import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
 /** 肩・上腕 (左)。 */
 
@@ -69,6 +69,17 @@ const SC_SOFT: SceneSpec["soft"] = { ...none, structures: ["sternum", "first_rib
 const SC_FORWARD: SceneSpec = { fractures: sternoclavicularDislocation("L", { angle: 9, medial: 3, up: 4 }), soft: SC_SOFT, jointLigaments: [{ kind: "sternoclavicular", side: "L", torn: true }] };
 const SC_BACKWARD: SceneSpec = { fractures: sternoclavicularDislocation("L", { angle: -8, medial: 6 }), soft: SC_SOFT, jointLigaments: [{ kind: "sternoclavicular", side: "L", torn: true }] };
 const SC_REDUCED: SceneSpec = { ...SC_BACKWARD, fractures: sternoclavicularDislocation("L") };
+/** 胸郭出口 (左)。鎖骨は透かして、第1肋骨の上を見せる */
+const TOS_FOCUS = ["C6_body_center", "clavicle_medial_end_L", "clavicle_mid_L"];
+const TOS_GROUPS = ["cervical", "thoracic", "shoulder"];
+const TOS_HIDDEN = ["humerus_R", "scapula_R", "clavicle_R", "C1", "C2", ...Array.from({ length: 10 }, (_, i) => `T${i + 3}`)];
+const outlet = (state: Omit<JointLigamentSpec, "kind" | "side"> = {}, girdle = false): SceneSpec => ({
+  fractures: shoulderGirdle("L", girdle ? { back: 3, down: 6 } : {}),
+  soft: { ...none, structures: ["sternum", "first_ribs", "chest_arteries"] },
+  jointLigaments: [{ kind: "thoracicOutlet", side: "L", ...state }],
+  ghost: ["clavicle_L"],
+});
+const OUTLET_PRESSED = outlet({ swollen: true, moved: true }, true);
 const AC_FOCUS = ["clavicle_mid_L", "acromion_inferior_L", "cc_coracoid_under_L", "greater_tuberosity_L"];
 
 /** 肩鎖関節症 (左)。関節を前から大きく写す */
@@ -2297,6 +2308,90 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Detached",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (two), thickness (3 mm), length, position and direction of the anchors. Some surgeons add one in front of the tendon", "The suture pattern is schematic. Sutures may also be laid flat so that the knots do not rub on the humeral head", "The extent and amount of the detachment, and the shape of the labrum and tendon"],
+    },
+  },
+  {
+    id: "thoracic-outlet-syndrome",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "胸郭出口症候群 (左、神経性)",
+    name_en: "Thoracic outlet syndrome (left, neurogenic)",
+    summary: "首から腕へ向かう神経の束 (黄。押されると橙) は、前と中の斜角筋の間を抜け、第1肋骨と鎖骨の間を通って腕へ行く。このせまい通り道で押されて、腕の痛みやしびれが出る。",
+    points: [
+      "押される所は 3 つ。斜角筋の間、鎖骨と第1肋骨の間、小胸筋の下。鎖骨下動脈 (赤) は神経と一緒に斜角筋の間を通る",
+      "神経が押される型が 90〜95% を占める。残りは静脈や動脈が押される型",
+      "いちばん下の束 (C8・T1) が押されやすい。前腕の内側と小指側がしびれ、手の細かい動きがしにくくなる",
+      "首に余分な肋骨 (頸肋) がある、斜角筋の形や付き方が違う、といった生まれつきの差が関わることがある",
+      "まず運動療法と姿勢の指導を行う。運動療法で良くなる割合は 27〜59% と報告に幅がある",
+    ],
+    groups: TOS_GROUPS,
+    focus: TOS_FOCUS,
+    hidden: TOS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: outlet(),
+    steps: () => [outlet({ swollen: true })],
+    after: OUTLET_PRESSED,
+    stepLabels: ["斜角筋が厚く硬くなり、筋の間がせまくなる", "肩を後ろへ引いて下げると、鎖骨の下もせまくなる"],
+    beforeLabel: "正常",
+    afterLabel: "2 か所で押される",
+    assumptions: ["斜角筋と腕神経叢の通り道と太さ。元のデータにないので、頸椎・第1肋骨・動脈の位置に合わせて引いた", "筋の厚くなる量と、神経がつぶれる度合い", "肩を引く角度 (後ろへ 3°、下へ 6°)", "鎖骨下静脈と小胸筋、神経の束が組み替わる先の細かい枝は描いていない"],
+    en: {
+      name: "Thoracic outlet syndrome (left, neurogenic)",
+      summary: "The bundle of nerves from the neck to the arm (yellow, orange where pressed) passes between the anterior and middle scalene muscles, then between the first rib and the clavicle. Pressure in this narrow passage causes pain and numbness in the arm.",
+      points: [
+        "There are three sites of pressure: between the scalenes, between clavicle and first rib, and under pectoralis minor. The subclavian artery (red) runs between the scalenes with the nerves",
+        "The nerve type makes up 90–95%. In the rest, the vein or the artery is compressed",
+        "The lowest trunk (C8 and T1) is the one most often affected, with numbness along the inner forearm and little finger and loss of fine hand movement",
+        "Variations present from birth, such as an extra rib in the neck (cervical rib) or unusual scalene muscles, can contribute",
+        "Exercise therapy and posture training come first. Reported improvement with physical therapy ranges from 27 to 59%",
+      ],
+      steps: ["The scalenes thicken and stiffen, narrowing the gap between them", "Drawing the shoulder back and down also narrows the space under the clavicle"],
+      beforeLabel: "Normal",
+      afterLabel: "Pressed at two sites",
+      assumptions: ["The course and thickness of the scalenes and brachial plexus. They are not in the source data and were drawn to fit the cervical spine, first rib and artery", "How much the muscles thicken and how far the nerves flatten", "How far the shoulder is drawn (3° back, 6° down)", "The subclavian vein, pectoralis minor and the finer branches of the plexus are not drawn"],
+    },
+  },
+  {
+    id: "first-rib-resection",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "第1肋骨切除と斜角筋切離 (左、胸郭出口症候群)",
+    name_en: "First rib resection and scalenectomy (left, thoracic outlet syndrome)",
+    summary: "通り道の床にあたる第1肋骨と、そこに付く前・中斜角筋を取り除き、神経と動脈のまわりを広げる。",
+    points: [
+      "運動療法などで良くならないときや、手の筋がやせてきたときに考える",
+      "鎖骨の上から入る方法、わきの下から入る方法、内視鏡やロボットを使う方法がある。どれかがはっきり優れるという証拠はない",
+      "手術で良くなる割合は 90% までと報告されているが、対象も評価の方法もそろっていない",
+      "T1 の神経根は、肋骨の下の面に沿って約 1 cm 走ってから C8 と合わさる。肋骨のうしろを切るときに傷つけないよう、よく見て離す",
+    ],
+    groups: TOS_GROUPS,
+    focus: TOS_FOCUS,
+    hidden: TOS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: OUTLET_PRESSED,
+    steps: () => [outlet({ released: true })],
+    after: { ...outlet({ released: true }), soft: { ...none, structures: ["sternum", "first_ribs", "chest_arteries"], ribResection: "L" }, showResected: false },
+    stepLabels: ["前・中斜角筋を第1肋骨から切り離す", "第1肋骨の中ほどを切り取る"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "肋骨を切る範囲 (肋軟骨の手前から、うしろの端を約 2 cm 残すまで) と、斜角筋を取り除く長さ", "斜角筋と腕神経叢の通り道と太さ、神経の形がもとに戻ること"],
+    en: {
+      name: "First rib resection and scalenectomy (left, thoracic outlet syndrome)",
+      summary: "The first rib, which forms the floor of the passage, and the anterior and middle scalenes attached to it are removed to make room around the nerves and artery.",
+      points: [
+        "Considered when exercise therapy has not helped or the hand muscles are wasting",
+        "It can be done from above the clavicle, through the armpit, or with a scope or robot. No approach has been shown to be clearly better",
+        "Improvement in up to 90% has been reported after surgery, but patients and outcome measures vary between studies",
+        "The T1 root runs along the underside of the rib for about 1 cm before joining C8. It must be seen and freed before the back of the rib is cut",
+      ],
+      steps: ["Detach the anterior and middle scalenes from the first rib", "Remove the middle part of the first rib"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "How much rib is removed (from just behind the cartilage, leaving about 2 cm at the back) and how much of the scalenes", "The course and thickness of the scalenes and plexus, and the nerves returning to their shape"],
     },
   },
   {
