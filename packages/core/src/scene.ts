@@ -415,6 +415,7 @@ export type ImplantSpec =
   | { kind: "pilonPlate"; side: Side; face: "anterolateral" | "medial" } // ピロン骨折のプレート (前外側は関節面を支えるスクリューつき)
   | { kind: "blountWires"; side: Side } // ブラント病の脛骨の骨切りを留める、交差する 2 本の鋼線
   | { kind: "radialElasticNail"; side: Side; /** 先端が骨折部の手前にある (橈骨頭に入れる前) */ short?: boolean } // 小児の橈骨頸部骨折の弾性髄内釘 (橈骨の遠位から)
+  | { kind: "ulnarElasticNail"; side: Side } // 小児の前腕両骨骨折の、尺骨の弾性髄内釘 (肘頭の外側から)
   | { kind: "humeralElasticNail"; side: Side; index: 1 | 2 } // 上腕骨の弾性髄内釘 (外側顆の上から)
   | { kind: "freibergWires"; side: Side } // フライバーグ病の楔状骨切りを留める 2 本の鋼線
   | { kind: "phalanxGraft"; side: Side } // 内軟骨腫を掻き出したあとの空洞に詰める移植骨

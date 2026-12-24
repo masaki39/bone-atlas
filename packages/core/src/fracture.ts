@@ -2392,6 +2392,12 @@ export const RADIAL_ELASTIC_NAIL = {
   radius: 1,
 };
 
+/** 尺骨の弾性髄内釘 (小児) の通り道 (橈骨の座標)。肘頭の外側から入り、尺骨の遠位の骨幹端まで。髄腔に収まるように決めた推定 */
+export const ULNAR_ELASTIC_NAIL = {
+  points: [[-3, 196, -17], [-11.5, 183, -14], [-16.5, 168, -11.5], [-18.6, 150, -12.6], [-18.6, 125, -11.4], [-18, 100, -8], [-20, 80, -5.2], [-22.3, 58, -3.4], [-25, 35, -1], [-26.8, 10, 2], [-27, -12, 3.4], [-26, -28, 5.4]] as Vec3[],
+  radius: 1,
+};
+
 /** 橈骨頭の粉砕骨折 (Mason III 型)。resected: 橈骨頭を頸部で切って取り除いた状態。shaft: 橈骨の本体の動き (Essex-Lopresti 損傷) */
 export function comminutedRadialHead(side: Side, m: { resected?: boolean; shaft?: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> } = {}): FractureSpec {
   // 本体が上がった分だけ骨片も押し上がるが、上腕骨小頭に当たるので頸部のまわりへつぶれる
