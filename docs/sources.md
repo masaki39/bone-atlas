@@ -916,6 +916,11 @@
 | Neer-Horwitz 分類 | I 型 5 mm 未満、II 型 1/3 まで、III 型 2/3 まで、IV 型はそれ以上 | 一致 (全文) | [PMC12088180](https://pmc.ncbi.nlm.nih.gov/articles/PMC12088180) |
 | 上腕骨近位の骨端線損傷の年齢ごとの方針 | I・II 型は保存。10〜13 歳は基準が定まらない。13 歳以上の III・IV 型は手術の成績がよい | 一致 (全文) | [PMC10473910](https://pmc.ncbi.nlm.nih.gov/articles/PMC10473910) |
 | 上腕骨近位の小児骨折: 髄内釘と鋼線 | 合併症 7% と 9%。成長軟骨の早期閉鎖は鋼線に多い。鋼線は 3〜4 週で抜く | 一致 (全文) | [PMC10473910](https://pmc.ncbi.nlm.nih.gov/articles/PMC10473910) |
+| 距骨の頸部・体部骨折の内訳と手術後の合併症 | 1,086 例のうち体部だけ 21%。変形性関節症 64%、骨壊死 29%、偽関節 8%、感染 6%、関節固定 16% | 一致 (全文) | [PMC9528034](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528034) |
+| 距骨体部骨折の定義と Sneppen 分類 | 後距骨下関節の外側縁を通れば体部。A〜F の 6 つ | 一致 (全文) | [PMC9528034](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528034) |
+| 距骨体部骨折の骨壊死 | ずれなし 5〜44%、ずれあり最大 50%。ずれなしは保存治療もできる | 一致 (全文) | [PMC8393919](https://pmc.ncbi.nlm.nih.gov/articles/PMC8393919) |
+| 距骨体部骨折の整復の質と成績 | 整復の質が機能の成績と相関 | 一致 (全文) | [PMC4783685](https://pmc.ncbi.nlm.nih.gov/articles/PMC4783685) |
+| 前額面のせん断骨折のスクリュー | 3 mm のヘッドレススクリュー、三角靱帯の血管を守る (症例報告) | 一致 (全文) | [PMC13030442](https://pmc.ncbi.nlm.nih.gov/articles/PMC13030442) |
 
 ## 作者が確認した推定値
 

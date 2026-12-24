@@ -471,6 +471,7 @@ export type ImplantSpec =
   | { kind: "phalanxWire"; side: Side; index: 1 | 2 } // 示指の基節骨骨折を留める交差鋼線。1: 橈側から、2: 尺側から
   | { kind: "dipFusionScrew"; side: Side } // 示指の DIP 関節固定の埋め込み型スクリュー (指先から中節骨へ)
   | { kind: "radialStyloidScrew"; side: Side; index: 1 | 2 } // 橈骨茎状突起の骨折を留める中空スクリュー
+  | { kind: "talarBodyScrew"; side: Side; index: 1 | 2 } // 距骨体部骨折をまたぐヘッドレススクリュー
   | { kind: "talarProcessScrew"; side: Side; index: 1 | 2 } // 距骨外側突起の骨折を留める小径のスクリュー
   | { kind: "calcanealProcessScrew"; side: Side; index: 1 | 2 } // 踵骨前方突起の骨折を留める小径のスクリュー
   | { kind: "metatarsalWire"; side: Side; ray: 2 | 3 | 4 } // 中足骨の骨幹部骨折を、根元の背側から骨頭まで髄腔を通して留める鋼線
