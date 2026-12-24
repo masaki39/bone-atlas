@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
@@ -518,6 +519,9 @@ export class Implants {
     heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
     // うしろの神経と動脈を見せながら、筋そのものも分かる濃さ
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
+    paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
+    transfer: new THREE.MeshStandardMaterial({ color: 0x5b86b8, roughness: 0.65 }),
+    transferTendon: new THREE.MeshStandardMaterial({ color: 0xa9c4e0, roughness: 0.55 }),
     cervicalRib: new THREE.MeshStandardMaterial({ color: 0x8fb573, roughness: 0.75 }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
     // 下腿の区画の塗り分け
@@ -771,6 +775,7 @@ export class Implants {
       case "sternoclavicular":
       case "thoracicOutlet":
       case "longThoracicNerve":
+      case "radialPalsy":
       case "pectoralisTransfer":
       case "aitfl":
       case "wristExtensors":
@@ -1624,6 +1629,8 @@ export class Implants {
         for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
         return;
       }
+      case "radialPalsy":
+        return this.addRadialPalsy(ctx, spec.side, !!spec.torn, spec.transfers ?? 0);
       case "longThoracicNerve": {
         const g = new THREE.Group();
         g.name = `long-thoracic-nerve-${spec.side}`;
@@ -3419,6 +3426,63 @@ export class Implants {
     const cut: [number, number] = keep ? halves[keep === "front" ? 1 : 0] : [0, last];
     band(id(from), 0, torn[0], [0, 0.06], cut);
     band(id(to), torn[1], 1, [0.06, 0], cut);
+  }
+
+  /** 手首と指を起こす筋・橈骨神経と、麻痺したときに移す 3 本の筋。手首と指の動きは骨と同じ関数で当てる */
+  private addRadialPalsy(ctx: SceneContext, side: Side, palsy: boolean, transfers: number): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const g = new THREE.Group();
+    g.name = `radial-palsy-${side}`;
+    // 動きの途中でも手に付いてくるよう、手首と指の角度は、いまの骨の向きから測る
+    const base = ctx.segmentFor(`radius_${side}`, fromLocal(f, [40, -120, 25]));
+    base.updateWorldMatrix(true, false);
+    const bent = (bone: string) => {
+      const origin = ctx.atlas.landmark(bone === "finger3" ? `finger3_mp_${side}` : `metacarpal3_head_${side}`).position;
+      const seg = ctx.segmentFor(`${bone}_${side}`, origin);
+      seg.updateWorldMatrix(true, false);
+      const now = (p: Local) => toLocal(f, base.worldToLocal(seg.localToWorld(at(p))).toArray());
+      const [a, b] = [now([0, 0, 0]), now([0, 1, 0])];
+      return THREE.MathUtils.radToDeg(Math.atan2(a[2] - b[2], b[1] - a[1]));
+    };
+    const wrist = bent("metacarpal3");
+    const posture: Posture = { wrist, mp: bent("finger3") - wrist };
+    const add = (name: string, q: { at: Local; w: number; h: number; on?: Carrier }[], across: Local, material: THREE.Material, end: [number, number], grow = 1) => {
+      const dir = at(across).sub(at([0, 0, 0])).normalize();
+      const mesh = new THREE.Mesh(bellyTube(q.map((x): BellyPoint => ({ p: at(carried(posture, x.on ?? "forearm", x.at)), w: x.w, h: x.h })), dir, end, grow), material);
+      mesh.name = `${name}-${side}`;
+      g.add(mesh);
+    };
+    const muscle = palsy ? this.materials.paralysed : this.materials.muscle;
+    const tendon = this.materials.paleTendon;
+    const marks = (key: string, n: number, carrier: (i: number) => Carrier) =>
+      Array.from({ length: n }, (_, i) => ctx.atlas.landmark(`${key}${i + 1}_${side}`)).map((l, i) => ({ at: toLocal(f, l.position), ...(l.meta as { w: number; h: number }), on: carrier(i) }));
+    for (const [key, deg] of [["ecrl", 14], ["ecrb", 40], ["edc", 78]] as const) {
+      const a = THREE.MathUtils.degToRad(deg);
+      const across: Local = [Math.sin(a), 0, Math.cos(a)];
+      const q = marks(key, 10, (i) => (i < 9 ? "forearm" : "hand"));
+      if (key === "edc") q.pop();
+      else {
+        const [x, y] = [q[8], q[9]];
+        q.splice(9, 0, { at: [x.at[0] * 0.6 + y.at[0] * 0.4, x.at[1] * 0.6 + y.at[1] * 0.4, x.at[2] * 0.6 + y.at[2] * 0.4 - 1.5], w: 2.5, h: 1, on: "wrist" });
+      }
+      add(`${key}-belly`, q.slice(0, 7), across, muscle, [6, 34]);
+      add(`${key}-tendon`, q.slice(5), across, tendon, [30, 2], 0.97);
+    }
+    for (const [i, slip] of EXTENSOR_SLIPS.entries()) add(`edc-slip${i + 2}`, [{ at: toLocal(f, ctx.atlas.landmark(`edc9_${side}`).position), w: 1.6, h: 0.9 }, ...slip], [1, 0, 0], tendon, [1, 1]);
+    const epl = marks("epl", 15, (i) => (i < 6 ? "forearm" : i < 7 ? "wrist" : "hand"));
+    const rerouted = transfers > 2;
+    add("epl-proximal", rerouted ? epl.slice(0, 5) : epl, [1, 0, 0], tendon, [1, 1]);
+    if (rerouted) add("epl-distal", epl.slice(9), [1, 0, 0], tendon, [1, 1]);
+    for (const part of ["trunk", "superficial", "interosseous"] as const) add(`radial-nerve-${part}`, RADIAL_FOREARM[part], [1, 0, 0], palsy ? this.materials.pressedNerve : this.materials.nerve, [1, 1]);
+    for (const [i, key] of TRANSFER_ORDER.entries()) {
+      const { donor, moved, belly } = TRANSFERS[key];
+      const q = i < transfers ? moved : donor;
+      add(`${key}-belly`, q.slice(0, belly), [0.9, 0.42, 0], this.materials.transfer, [8, 22]);
+      add(`${key}-tendon`, q.slice(belly - 2), [0.9, 0.42, 0], this.materials.transferTendon, [26, 2], 0.95);
+    }
+    this.attach(ctx, `radius_${side}`, fromLocal(f, [40, -120, 25]), g);
   }
 
   /** 斜角筋と腕神経叢。頸椎と第1肋骨は動かさない場面でだけ使うので、T1 にまとめて付ける */
