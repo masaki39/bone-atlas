@@ -820,7 +820,7 @@ export class AtlasViewer {
     }
     this.moveFragments(fractures);
     // 骨片をまたぐ神経と、骨片を引く筋は、骨片が動くたびに結び直す
-    if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "hipMuscles", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
+    if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "hipMuscles", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);

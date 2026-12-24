@@ -1154,6 +1154,16 @@ export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
   return { bone: `hip_${side}`, fragments: [{ planes: ISCHIAL_APOPHYSIS, pivot: [-32, -48, -42], rotate: [14 * t, 0, 0], shift: [3 * t, -22 * t, 0] }, { planes: [] }] };
 }
 
+/** 下前腸骨棘の骨端の範囲 (寛骨の局所座標): 寛骨臼の上の縁のすぐ上の、前の殻。厚さは最大 8 mm ほど (推定) */
+const AIIS_APOPHYSIS: CutPlane[] = [{ n: [0, -0.51, 0.86], k: 2.5 }, { n: [0, 1, 0], k: 27 }, { n: [0, -1, 0], k: -52 }, { n: [1, 0, 0], k: 8 }];
+/** 下前腸骨棘の骨片を留めるスクリュー 2 本の入口と先 (寛骨の局所座標。骨の中に収まることをメッシュで確かめた推定) */
+export const AIIS_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[18, 43, 35.5], [0, 53, 1]], 2: [[17, 33.5, 33.5], [-1, 43.5, -1]] };
+/** 下前腸骨棘の裂離。大腿直筋に引かれて下へずれる。amount: 1 で下へ 20 mm・前へ 6 mm (推定)。0 で整復位 */
+export function aiisAvulsion(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `hip_${side}`, fragments: [{ planes: AIIS_APOPHYSIS, pivot: [18, 38, 32], rotate: [12 * t, 0, 0], shift: [0, -20 * t, 6 * t] }, { planes: [] }] };
+}
+
 /** C5 の椎体の前下の角の、三角形の骨片 (椎体の局所座標)。横突起は含めない (範囲は推定) */
 /** 腰椎の棘突起の部分切除の面 (椎体の座標系の u・a を通る 2 点)。向かい合う縁の約 1/3 を、椎弓に入らない高さで削る。推定 */
 const SPINOUS_EDGE = { inf: [[-21, -40], [-18, -62]], sup: [[1, -40], [-9, -58]] } as const;

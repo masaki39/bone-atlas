@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `aiis-avulsion-fracture` and `aiis-avulsion-fixation`, with `aiisAvulsion`, the `rectusFemoris` muscle and the `aiisScrew` implant.
 - `coccyx-fracture` and `coccygectomy`, with `coccyxFracture`.
 - `proximal-tibiofibular-dislocation` and `tibiofibular-button-fixation`, with `tibiofibularDislocation` and the `tibiofibularButton` implant.
 - `lumbosacral-transitional-vertebra` and `transitional-process-resection`, with `transitionalVertebra`.
