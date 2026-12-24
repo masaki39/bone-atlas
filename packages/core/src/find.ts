@@ -132,6 +132,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "c1-c2-fusion": ["atlantoaxial-subluxation", "odontoid-classification"],
   "odontoid-screw": ["odontoid-classification"],
   "burst-fixation": ["thoracolumbar-ao-classification"],
+  "volar-plating": ["distal-radius-ao-classification"],
   "femoral-neck-screws": ["femoral-neck-fracture", "garden-classification", "pauwels-classification"],
   "intertrochanteric-nailing": ["trochanteric-ao-classification"],
   "hip-hemiarthroplasty": ["garden-classification"],

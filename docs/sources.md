@@ -1145,6 +1145,9 @@
 | 同 安定性 | II 型と IIa 型の安定性は合意がない。IIa 型と III 型は手術の候補 | 一致 (全文) | [PMC4836940](https://pmc.ncbi.nlm.nih.gov/articles/PMC4836940)、[PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138) |
 | 胸腰椎損傷の AO Spine 分類 | A0 軽微、A1 圧迫、A2 前後に割れる、A3 は終板が片方の破裂、A4 は両方の破裂。B1 は骨を貫く Chance、B2 は後方の張力帯、B3 は過伸展 (椎間板か椎体)、C は転位。複数あれば重いほうで分ける | 一致 (全文)。原著 (Vaccaro 2013) は読めておらず未照合 | [PMC8582611](https://pmc.ncbi.nlm.nih.gov/articles/PMC8582611)、[PMC11010401](https://pmc.ncbi.nlm.nih.gov/articles/PMC11010401)、[PMC12391042](https://pmc.ncbi.nlm.nih.gov/articles/PMC12391042) |
 | 同 見る人による違い | A と C は一致しやすく、B は低い (κ は最も低い報告で 0.22)。細かい型では一致が下がる | 一致 (全文) | [PMC6448204](https://pmc.ncbi.nlm.nih.gov/articles/PMC6448204)、[PMC11670229](https://pmc.ncbi.nlm.nih.gov/articles/PMC11670229) |
+| 橈骨遠位端骨折の AO/OTA 分類 (2R3、2018 年版) | A1 茎状突起の裂離、A2 単純、A3 くさび形か粉砕、B2 背側の縁 (Barton)、B3 掌側の縁、C2 骨幹端の粉砕、C3 関節面の粉砕 | 一致 (全文)。AO/OTA の本文 (2018) は読めておらず未照合 | [PMC11197943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11197943) |
+| 同 以前の版の A1 | 尺骨だけの骨折 | 一致 (全文) | [PMC4666234](https://pmc.ncbi.nlm.nih.gov/articles/PMC4666234) |
+| 同 見る人による違い | 型 (A・B・C) は κ 0.48〜0.76、群まで分けると 0.22〜0.48。C2 と A3 の違いは関節内の骨折線だけ | 一致 (全文) | [PMC8235642](https://pmc.ncbi.nlm.nih.gov/articles/PMC8235642) |
 
 ## 作者が確認した推定値
 
