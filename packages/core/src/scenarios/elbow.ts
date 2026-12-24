@@ -1,4 +1,4 @@
-import { radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { masonFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -49,6 +49,8 @@ const RADIAL_FOCUS = ["radial_head_center_L", "radial_neck_axis_L", "humeral_epi
 /** 橈骨頭骨折 (左)。前外側の骨片の割れ目を横から見る向き */
 const RADIAL: SceneSpec = { soft: none, heading: 112 };
 const radialBroken: SceneSpec = { ...RADIAL, fractures: [radialHeadFracture("L", { drop: 3 })] };
+/** Mason 分類 (左) */
+const mason = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ ...RADIAL, fractures: masonFracture("L", type) });
 const radialShattered: SceneSpec = { ...RADIAL, fractures: [comminutedRadialHead("L")] };
 
 /** Essex-Lopresti 損傷 (左)。肘から手首までを前から見る */
@@ -714,6 +716,58 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before injury",
       afterLabel: "Fracture",
       assumptions: ["The fracture line (front outer part, about 40% of the joint surface), and the depth (3 mm) and tilt of the fragment", "Cartilage, ligaments and the interosseous membrane are not drawn"],
+    },
+  },
+  {
+    id: "mason-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Mason 分類 (橈骨頭骨折、左)",
+    name_en: "Mason classification of radial head fractures (left)",
+    summary: "橈骨頭の骨折を、ずれと砕け方で分ける。色の付いた所が骨片。左肘を外側から見た図 (左が前)。Mason が 3 つの型を作り、Johnston が脱臼を伴う IV 型を加えた。",
+    points: [
+      "I 型: 割れているが、ずれは 2 mm 未満。手術をせず、早くから動かす",
+      "II 型: 縁の骨片が 2 mm 以上ずれる。関節面の 30% 以上という大きさの条件は、あとから Broberg と Morrey が加えた",
+      "III 型: 橈骨頭の全体が砕ける。骨片が 3 つを超えると、骨接合の成績が悪い",
+      "IV 型: 肘の脱臼を伴う橈骨頭骨折。骨折のずれや砕け方は問わない",
+      "Hotchkiss は治療に合わせて直し、前腕を回したときの引っかかりがあるか、骨接合で直せるかで II 型と III 型を分けた。見る人によって型が食い違いやすいことも知られている",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: RADIAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: mason(0),
+    steps: () => ([1, 2, 3] as const).map(mason),
+    after: mason(4),
+    stepLabels: ["I 型: ずれ 2 mm 未満", "II 型: ずれた骨片", "III 型: 粉砕", "IV 型: 脱臼を伴う"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から IV 型へ順に進むという意味ではない",
+      "骨折線の位置、骨片の数と動き (I 型 1 mm、II 型 3 mm の落ち込みなど)、脱臼の量は、図示のために決めた値",
+      "IV 型は、骨片が 1 つの橈骨頭骨折と後方脱臼の組み合わせで描いた。鉤状突起の骨折を伴うことも多い。靱帯・軟骨は描いていない",
+    ],
+    en: {
+      name: "Mason classification of radial head fractures (left)",
+      summary: "Radial head fractures are grouped by displacement and comminution. The fragments are coloured; the left elbow is seen from the outer side (front on the left). Mason described three types, and Johnston added type IV with elbow dislocation.",
+      points: [
+        "Type I: broken but displaced less than 2 mm. Treated without surgery and moved early",
+        "Type II: a marginal fragment displaced 2 mm or more. The size criterion of at least 30% of the joint surface was added later by Broberg and Morrey",
+        "Type III: the whole head is comminuted. Fixation does poorly with more than three fragments",
+        "Type IV: any radial head fracture with an elbow dislocation, whatever its displacement or comminution",
+        "Hotchkiss adapted the types to treatment, separating II from III by whether forearm rotation is blocked and whether the head can be reconstructed. Observers often disagree on the type",
+      ],
+      steps: ["Type I: under 2 mm", "Type II: displaced fragment", "Type III: comminuted", "Type IV: with dislocation"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type IV in order",
+        "The fracture lines, the number and movement of fragments (1 mm in type I, 3 mm in type II, and so on) and the amount of dislocation are chosen for illustration",
+        "Type IV is drawn as a single-fragment radial head fracture with a posterior dislocation. A coronoid fracture is often present too. Ligaments and cartilage are not drawn",
+      ],
     },
   },
   {
