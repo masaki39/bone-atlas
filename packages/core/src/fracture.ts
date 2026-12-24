@@ -2815,6 +2815,22 @@ const thumbRay = (x: number, r: number, p: number): Local =>
 /** 第1中手骨の上の点 (CM 関節の中心から) */
 export const thumbRayPoint = (x: number, r: number, p: number): Local => add(CMC_JOINT, thumbRay(x, r, p));
 const thumbPlane = (n: Local, at: Local): CutPlane => ({ n, k: dot(n, at) });
+/** 大菱形骨の体部を縦に割る面 (橈側の骨片が中手骨と一緒に動く。位置は推定) */
+const TRAPEZIUM_SPLIT = thumbPlane(thumbRay(0, 1, 0), thumbRayPoint(-4, -2, 0));
+/** 大菱形骨の割れ目をまたぐヘッドレススクリュー 2 本 [橈側の入口, 尺側の先]。骨の中に収まることをメッシュで確かめた推定 */
+export const TRAPEZIUM_SCREWS: Record<1 | 2, [Local, Local]> = {
+  1: [thumbRayPoint(-3.5, 3.4, 3), thumbRayPoint(-4.5, -7.5, 3)],
+  2: [thumbRayPoint(-5, 3, -2), thumbRayPoint(-5, -6, -1.5)],
+};
+/** 大菱形骨の体部骨折 (Walker IV 型)。橈側の骨片が第1中手骨と一緒に近位と橈側へずれる。amount: 1 で近位へ 3 mm・橈側へ 2 mm (推定)。0 で整復位 */
+export function trapeziumFracture(side: Side, amount = 1): FractureSpec[] {
+  const shift = thumbRay(-3 * amount, 2 * amount, 0);
+  return [
+    { bone: `trapezium_${side}`, fragments: [{ planes: [TRAPEZIUM_SPLIT], shift }, { planes: [] }] },
+    ...["metacarpal1", "finger1"].map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 /** Y 字の幹 (関節面を背橈側と掌尺側に分ける) と、2 本の枝の分かれ目 (関節から 9 mm。推定) */
 const ROLANDO_FORK = thumbRayPoint(9, 0, 0);
 const ROLANDO_ARM = (way: 1 | -1): CutPlane => thumbPlane(normalize(thumbRay(-1, 0.5 * way, 0)), ROLANDO_FORK);
