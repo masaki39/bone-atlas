@@ -11,6 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
+import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
 import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
@@ -777,6 +778,8 @@ export class Implants {
       case "flexorDigitorum":
       case "palmarCord":
       case "peronealTendons":
+      case "posteriorFlap":
+      case "adductorMagnus":
       case "pectoralisMajor":
       case "mcpVolarPlate":
       case "thumbExtensor":
@@ -1674,6 +1677,10 @@ export class Implants {
         return this.addPlantarPlate(ctx, spec.side, !!spec.torn);
       case "plantarFascia":
         return this.addPlantarFascia(ctx, spec.side, !!spec.swollen, !!spec.released);
+      case "posteriorFlap":
+        return this.addPosteriorFlap(ctx, spec.side, !!spec.moved);
+      case "adductorMagnus":
+        return this.addAdductorMagnus(ctx, spec.side, !!spec.moved);
       case "pectoralisMajor":
         return this.addPectoralis(ctx, spec.side, !!spec.torn);
       case "mcpVolarPlate":
@@ -4611,6 +4618,54 @@ export class Implants {
       flap(0.72, 1, (t) => 4 * (1 - t) ** 2);
     } else flap(0, 1, () => 0);
     this.attach(ctx, `radius_${side}`, ctx.local(`first_compartment3_3_${side}`), g);
+  }
+
+  /** 下腿切断の後方の筋の皮弁。骨の側へ少し巻いた厚い板 (幅・巻き方は推定) */
+  private addPosteriorFlap(ctx: SceneContext, side: Side, closed: boolean): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const line = POSTERIOR_FLAP[closed ? "closed" : "open"];
+    const curve = new THREE.CatmullRomCurve3(line.map(([u, a]) => new THREE.Vector3(0, u, a)), false, "centripetal");
+    const N = 60;
+    const thick = (j: number) => {
+      const x = (j / N) * (line.length - 1);
+      const i = Math.min(line.length - 2, Math.floor(x));
+      return line[i][2] + (line[i + 1][2] - line[i][2]) * (x - i);
+    };
+    const rows = Array.from({ length: N + 1 }, (_, j) => {
+      const c = curve.getPoint(j / N);
+      const t = curve.getTangent(j / N);
+      const wide = 41 - 10 * (j / N) ** 2;
+      return Array.from({ length: 25 }, (_, i) => {
+        const x = i / 12 - 1;
+        const lift = 20 * (1 - 0.55 * (j / N)) * x * x; // 骨の側 (進む向きの左) へ巻く
+        return v3(fromLocal(f, [7 + wide * x, c.y + t.z * lift, c.z - t.y * lift]));
+      });
+    });
+    const g = new THREE.Group();
+    g.name = `posterior-flap-${side}`;
+    g.add(new THREE.Mesh(sheet(rows, 0, (j, i) => 0.6 + (thick(j) - 0.6) * Math.sqrt(1 - Math.abs(i / 12 - 1) ** 4), v3(f.ant).negate(), true), this.materials.muscle));
+    this.attach(ctx, `tibia_${side}`, fromLocal(f, [0, -20, 0]), g);
+  }
+
+  /** 大内転筋 (坐骨から大腿骨まで)。moved: 切った端の外側へ縫い付け、糸 (青) で留める (太さと位置は推定) */
+  private addAdductorMagnus(ctx: SceneContext, side: Side, moved: boolean): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `adductor-magnus-${side}`;
+    const line = ADDUCTOR_MAGNUS[moved ? "moved" : "whole"];
+    const n = line.length - 1;
+    const q = line.map((p, i): BellyPoint => ({ p: v3(fromLocal(f, p)), w: moved ? [15, 17, 13, 9, 8, 8, 7][i] : [15, 18, 14, 7, 4][i], h: moved ? [8, 14, 9, 3, 2.4, 2.2, 1.6][i] : [8, 14, 10, 4, 2][i] }));
+    const cut = 3; // ここから先が腱
+    g.add(new THREE.Mesh(bellyTube(q.slice(0, cut + 1), v3(f.ant), [4, 0.1]), this.materials.muscle));
+    g.add(new THREE.Mesh(bellyTube(q.slice(cut, n + 1), v3(f.ant), [0.1, 3]), this.materials.tendon));
+    if (moved)
+      for (const a of [-3.5, 7.5]) {
+        const pts: Local[] = [[4, -223, a], [18, -223, a], [22, -226, a], [22, -231, a], [13, -230, a]];
+        g.add(new THREE.Mesh(buildTube(new THREE.CatmullRomCurve3(pts.map((p) => v3(fromLocal(f, p))), false, "centripetal").getSpacedPoints(40), Array.from({ length: 41 }, () => 0.8), 8, 40), this.materials.meniscus));
+      }
+    this.attach(ctx, `femur_${side}`, fromLocal(f, [0, -20, 0]), g);
   }
 
   /** 大胸筋の線維の上の点。s: 胸の側から付着部まで、t: 上の端から下の端まで */

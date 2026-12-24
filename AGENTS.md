@@ -31,6 +31,7 @@
 | `compartments.ts` | 下腿の 4 つの筋区画・筋膜・皮膚・神経・血管の断面を作る純関数 |
 | `refine.ts` | 骨の面を細かく割る純関数 (粗い面に変形を当てると、頂点のない所の動きが抜けるため。範囲は `deform.ts` の `morphRefinement`) |
 | `flexors.ts` | 内側上顆から起こる円回内筋と橈側手根屈筋の通り道 (肘の座標系の点。`elbowFlexors`) と、肘の正中神経・前骨間神経・まわりの帯 (`medianForearm`)、橈骨神経の枝と回外筋 (`radialForearm`)、膝の座標系の腸脛靱帯 (`iliotibialBand`。膝を曲げるのは `fracture.ts` の `kneeFlexion`)、大転子の上の腸脛靱帯 (`snappingBand`)、鵞足 (`pesAnserinus`)、上腕三頭筋の腱 (`TRICEPS`) |
+| `amputation.ts` | 下腿切断と大腿切断の切る高さ、後方の筋の皮弁と大内転筋の通り道 |
 | `pectoralis.ts` | 大胸筋の 2 つの頭の線維の通り道 (上腕骨頭の中心からの点。胸の側は推定) |
 | `rod.ts` | ロッドの曲がりをならす純関数。4 高位以上の固定で、スクリューの頭を 4 mm までロッドに合わせる |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |

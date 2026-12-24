@@ -1,3 +1,4 @@
+import { transtibialAmputation } from "../amputation";
 import { anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -4532,5 +4533,31 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "A stress fracture or bone tumour of the upper tibia hurts in the same place. If the pain lasts, X-ray or MRI is done",
         "Start with rest, anti-inflammatory drugs and rehabilitation. If that fails, a steroid is injected. Surgery is rare",
       ], beforeLabel: "Normal", afterLabel: "Pes anserine bursitis", assumptions: ["The course and thickness of the tendons and muscle", "The position, size and shape of the bursa", "The medial collateral ligament, which lies between the tendons and the tibia, is not drawn"] },
+  },
+  {
+    id: "transtibial-amputation",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "下腿切断術 (左、長い後方皮弁)",
+    name_en: "Transtibial amputation (left, long posterior flap)",
+    summary: "壊死や感染、救えないけがのために、膝を残して下腿を切る。脛骨と腓骨を切り、ふくらはぎの筋の皮弁で骨の端をくるむ。左の下腿を外側から見た図 (左が前)。",
+    points: ["脛骨は関節面から 10〜16 cm 残すのがよいとされる。図では 14 cm", "すねの前の皮膚は血のめぐりが悪いので、血流のよいふくらはぎの筋と皮膚を長く残して前へ折り返す。皮弁の作り方はほかにもある", "脛骨の前の角を斜めに落とす。角が残ると、義足のソケットに当たって皮膚に潰瘍ができることがある", "腓骨は脛骨より短く切る。短くする長さは報告により違う", "筋を骨に縫い付けると、骨の端のまわりの軟部組織が安定し、義足に体重をかけやすい", "膝が残るほど歩くのが楽になる。歩くのに余分に要るエネルギーは、下腿切断で 10〜40%、大腿切断で 50〜65% とされる"],
+    groups: ["femur", "leg", "foot"],
+    focus: ["lateral_epicondyle_L", "medial_malleolus_L"],
+    hidden: ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`),
+    view: "left",
+    measures: [],
+    before: { soft: none },
+    after: { fractures: transtibialAmputation("L"), showResected: false, soft: none, jointLigaments: [{ kind: "posteriorFlap", side: "L", moved: true }] },
+    steps: () => [
+      { fractures: transtibialAmputation("L", false), showResected: false, soft: none, jointLigaments: [{ kind: "posteriorFlap", side: "L" }] },
+      { fractures: transtibialAmputation("L"), showResected: false, soft: none, jointLigaments: [{ kind: "posteriorFlap", side: "L" }] },
+    ],
+    stepLabels: ["脛骨と、それより短く腓骨を切る。ふくらはぎの筋を長く残す", "脛骨の前の角を斜めに落とす", "筋の皮弁を前へ折り返し、骨の端をくるんで縫う"],
+    beforeLabel: "切断前",
+    afterLabel: "切断後",
+    assumptions: [STEP_ASSUMPTION, "腓骨を 15 mm 短くする量と、脛骨の前の角を落とす大きさ (高さ 14 mm、45°)", "筋の皮弁の長さ・幅・厚さ", "皮膚、ほかの筋、神経と血管は描いていない"],
+    en: { name: "Transtibial amputation (left, long posterior flap)", summary: "The leg is removed below the knee for gangrene, infection or an injury that cannot be salvaged. The tibia and fibula are divided, and a flap of calf muscle is wrapped over the bone ends. The left leg is seen from the lateral side, with the front on the left.", points: ["Leaving 10-16 cm of tibia below the joint line is considered ideal. Here it is 14 cm", "The skin over the shin has a poor blood supply, so the well-perfused calf muscle and skin are kept long and folded forwards. Other flap designs are also used", "The front corner of the tibia is bevelled. If it is left sharp, it can press against the prosthetic socket and ulcerate the skin", "The fibula is cut shorter than the tibia. How much shorter differs between reports", "Suturing muscle to bone steadies the soft tissue over the bone end and helps it bear weight in a prosthesis", "Walking is easier when the knee is kept. The extra energy needed is put at 10-40% after transtibial and 50-65% after transfemoral amputation"], beforeLabel: "Before", afterLabel: "After amputation", steps: ["Divide the tibia, and the fibula a little higher, keeping a long flap of calf muscle", "Bevel the front corner of the tibia", "Fold the muscle flap forwards over the bone ends and suture it"], assumptions: [STEP_ASSUMPTION_EN, "Cutting the fibula 15 mm shorter and the size of the tibial bevel (14 mm high, 45°)", "The length, width and thickness of the muscle flap", "Skin, the other muscles, nerves and vessels are not drawn"] },
   },
 ];
