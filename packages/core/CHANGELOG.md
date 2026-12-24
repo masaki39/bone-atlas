@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ankylosed-spine-fracture` and `ankylosed-spine-long-fixation`.
 - `vertebral-body-tethering`, with the `tetherScrew` and `tether` implants.
 - `chiari-syringomyelia` and `foramen-magnum-decompression`, with `soft.syrinx`, `soft.tonsils`, `soft.craniectomy` and `soft.duraplasty`.
 - `spinal-tuberculosis` and `spinal-tuberculosis-debridement`. Abscesses are now capped in section views.
