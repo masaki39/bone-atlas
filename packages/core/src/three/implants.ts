@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -505,6 +505,8 @@ export class Implants {
     veiledTendon: new THREE.MeshStandardMaterial({ color: 0xeadfc4, roughness: 0.55, transparent: true, opacity: 0.35, depthWrite: false }),
     // 骨の上に広がる帯。骨と見分けられるように青く透かす
     veiledBand: new THREE.MeshStandardMaterial({ color: 0x5fa3d0, roughness: 0.55, transparent: true, opacity: 0.55, depthWrite: false }),
+    sclerosis: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), // 病巣のまわりで硬くなった骨
+    heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
     // 下腿の区画の塗り分け
     muscleA: legMaterial(0xc8453f),
@@ -860,6 +862,9 @@ export class Implants {
       case "vickers":
       case "siliconeMcp":
       case "extensorHood":
+      case "osteoidOsteoma":
+      case "ablationNeedle":
+      case "ablationElectrode":
       case "femoralMetastasis":
       case "femoralTumor":
       case "calcificNeedle":
@@ -988,6 +993,10 @@ export class Implants {
         return this.addFemoralScrew(ctx, spec.side, "lock", 5);
       case "medialTibialTray":
         return this.addMedialTibialTray(ctx, spec.side, spec.part);
+      case "osteoidOsteoma":
+      case "ablationNeedle":
+      case "ablationElectrode":
+        return this.addOsteoidOsteoma(ctx, spec.side, spec.kind);
       case "femoralMetastasis":
         return this.addFemoralTumor(ctx, spec.side, [[FEMORAL_METASTASIS.center, FEMORAL_METASTASIS.size]], "femoral-metastasis");
       case "femoralTumor":
@@ -2350,6 +2359,37 @@ export class Implants {
       g.add(new THREE.Mesh(lump, this.materials.tumor));
     }
     this.attach(ctx, bone, fromLocal(f, [-8, lumps[0][0][1], lumps[0][0][2]]), g);
+  }
+
+  /** 大腿骨頸部の類骨骨腫と、焼灼の針・電極 (位置と、硬くなった骨・焼ける範囲の大きさは推定) */
+  private addOsteoidOsteoma(ctx: SceneContext, side: Side, part: "osteoidOsteoma" | "ablationNeedle" | "ablationElectrode"): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const { center, radius, entry } = OSTEOID_OSTEOMA;
+    const [c, e] = [v3(fromLocal(f, center)), v3(fromLocal(f, entry))];
+    const out = e.clone().sub(c).normalize();
+    const g = new THREE.Group();
+    g.name = `${part}-${side}`;
+    const ball = (r: number, material: THREE.Material, thin = 1) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), material);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), v3(f.ant));
+      m.scale.set(r, r, r * thin);
+      m.position.copy(c);
+      g.add(m);
+    };
+    if (part === "osteoidOsteoma") {
+      ball(radius + 3.2, this.materials.sclerosis, 0.1);
+      ball(radius, this.materials.tumor, 0.55);
+    } else {
+      g.userData.axis = out;
+      const at = (x: number) => c.clone().addScaledVector(out, x);
+      if (part === "ablationNeedle") g.add(cylinderBetween(at(radius + 2), at(c.distanceTo(e) + 45), 1.5, this.materials.ti));
+      else {
+        g.add(cylinderBetween(at(-radius + 0.5), at(c.distanceTo(e) + 60), 0.75, this.materials.inflamed));
+        ball(radius + 2.5, this.materials.heat);
+      }
+    }
+    this.attach(ctx, `femur_${side}`, fromLocal(f, [-8, 0, -9]), g);
   }
 
   private addTibialKeel(ctx: SceneContext, side: Side): void {

@@ -1061,6 +1061,11 @@
 | 橈骨遠位端骨折後の長母指伸筋腱断裂 | 419 件中 10 件 (2.4%)、すべて 3 か月以内 | 一致 (全文) | [PMC13769502](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769502) |
 | 示指伸筋腱と総指伸筋腱の位置 | 示指伸筋腱が尺側: 29 標本中 28 | 一致 (全文) | [PMC9685632](https://pmc.ncbi.nlm.nih.gov/articles/PMC9685632) |
 | 示指伸筋腱移行術の張り | 母指を伸ばし、手首は中間位で縫う | 一致 (全文) | [PMC12369508](https://pmc.ncbi.nlm.nih.gov/articles/PMC12369508)・[PMC12506223](https://pmc.ncbi.nlm.nih.gov/articles/PMC12506223) |
+| 類骨骨腫の芯の大きさと割合 | 1.5 cm より小さい。良性骨腫瘍の約 10% | 一致 (全文) | [PMC7971862](https://pmc.ncbi.nlm.nih.gov/articles/PMC7971862)・[PMC6179079](https://pmc.ncbi.nlm.nih.gov/articles/PMC6179079) |
+| 類骨骨腫の自然経過 | 6〜15 年で自然に治ることがある | 一致 (全文) | [PMC12517971](https://pmc.ncbi.nlm.nih.gov/articles/PMC12517971) |
+| 類骨骨腫のラジオ波焼灼の条件 | 約 90℃、約 6 分 | 一致 (全文) | [PMC7971862](https://pmc.ncbi.nlm.nih.gov/articles/PMC7971862)・[PMC13571910](https://pmc.ncbi.nlm.nih.gov/articles/PMC13571910) |
+| 類骨骨腫の焼灼の成績 | 再発なし 95.2% (210 人中 200 人)。若いほど再発しやすい | 一致 (全文) | [PMC12517971](https://pmc.ncbi.nlm.nih.gov/articles/PMC12517971) |
+| 針の位置と再発 | 87 人のうち、位置が不十分だった 9 人は全員再発 | 一致 (全文) | [PMC5510319](https://pmc.ncbi.nlm.nih.gov/articles/PMC5510319) |
 
 ## 作者が確認した推定値
 

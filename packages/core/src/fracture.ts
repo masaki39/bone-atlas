@@ -4294,6 +4294,15 @@ export function cysticHumerus(side: Side): FractureSpec[] {
   return [{ bone: `humerus_${side}`, waist: { at: BONE_CYST.center, half: 48, amount: -0.25 }, fragments: [{ planes: [] }] }];
 }
 
+// ------------------------------------------------------------ 大腿骨頸部の類骨骨腫
+
+/** 頸部の内下方の皮質の近くにある芯 (nidus) の中心・半径と、外側の皮質から入れる針の入口。位置は推定 (大腿骨の座標系) */
+export const OSTEOID_OSTEOMA: { center: Local; radius: number; entry: Local } = { center: [-22, 2, -8.7], radius: 4, entry: [18, -27, -8.7] };
+/** 中の病巣が見えるように、大腿骨近位の前半分を取り除いた形 */
+export function neckWindow(side: Side): FractureSpec {
+  return { bone: `femur_${side}`, fragments: [{ planes: [{ n: [0, 0, 1], k: OSTEOID_OSTEOMA.center[2] }, { n: [0, 1, 0], k: -44 }], removed: true }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 大腿骨の転移性骨腫瘍
 
 /** 転子下の外側の皮質を溶かす病巣の中心と大きさ (半径)。位置と大きさは推定 (大腿骨の座標系) */
