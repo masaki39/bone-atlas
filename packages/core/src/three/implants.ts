@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange, VERTEBRAE } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
+import { BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
@@ -520,6 +520,7 @@ export class Implants {
     heat: new THREE.MeshStandardMaterial({ color: 0xff9a3c, roughness: 0.6, transparent: true, opacity: 0.4, depthWrite: false }), // 電極で焼ける範囲
     // うしろの神経と動脈を見せながら、筋そのものも分かる濃さ
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
+    tape: new THREE.MeshStandardMaterial({ color: 0x7fb7d6, roughness: 0.85, side: THREE.DoubleSide }),
     wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
     paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
     transfer: new THREE.MeshStandardMaterial({ color: 0x5b86b8, roughness: 0.65 }),
@@ -710,6 +711,8 @@ export class Implants {
       case "talarProcessScrew":
       case "calcanealProcessScrew":
       case "metatarsalWire":
+      case "halluxPhalanxWire":
+      case "buddyTape":
       case "siliconePip":
       case "malletBlockWire":
       case "malletJointWire":
@@ -1427,6 +1430,20 @@ export class Implants {
         if (f) this.addLagScrewAlong(ctx, `calcaneus_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 2.7, `calcaneal-process-screw${spec.index}-${spec.side}`);
         return;
       }
+      case "halluxPhalanxWire": {
+        const f = limbAxes(ctx.atlas, `mtp1_${spec.side}`);
+        if (!f) return;
+        const [entry, tip] = HALLUX_WIRES[spec.index].map((x) => v3(fromLocal(f, x)));
+        const out = entry.clone().addScaledVector(entry.clone().sub(tip).normalize(), 9);
+        const g = new THREE.Group();
+        g.add(cylinderBetween(out, tip, 0.7, this.materials.ti));
+        g.name = `hallux-phalanx-wire${spec.index}-${spec.side}`;
+        g.userData.axis = out.clone().sub(tip).normalize();
+        this.attach(ctx, `toe1_${spec.side}`, tip.toArray(), g);
+        return;
+      }
+      case "buddyTape":
+        return this.addBuddyTape(ctx, spec.side);
       case "metatarsalWire": {
         const f = limbAxes(ctx.atlas, `ray2_${spec.side}`);
         if (!f) return;
@@ -3431,6 +3448,32 @@ export class Implants {
     const cut: [number, number] = keep ? halves[keep === "front" ? 1 : 0] : [0, last];
     band(id(from), 0, torn[0], [0, 0.06], cut);
     band(id(to), torn[1], 1, [0.06, 0], cut);
+  }
+
+  /** 第4・第5趾をまとめて巻くテープ (2 か所の帯) */
+  private addBuddyTape(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `ray5_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `buddy-tape-${side}`;
+    for (const { a, hull } of BUDDY_TAPE) {
+      const c = [0, 1].map((i) => hull.reduce((s, p) => s + p[i], 0) / hull.length);
+      // 骨から 1.2〜2 mm 離して巻く
+      const ring = (d: number) => new THREE.CatmullRomCurve3(hull.map(([l, u]) => { const w = new THREE.Vector3(l - c[0], u - c[1], 0); return new THREE.Vector3(l, u, 0).addScaledVector(w.normalize(), d); }), true, "centripetal").getPoints(72);
+      const [lo, hi] = [ring(1.2), ring(2)];
+      const at = (p: THREE.Vector3, x: number) => fromLocal(f, [p.x, p.y, x]);
+      const pos: number[] = [];
+      const quad = (p: Vec3, q: Vec3, r: Vec3, s: Vec3) => pos.push(...p, ...q, ...r, ...q, ...s, ...r);
+      for (let i = 0; i < 72; i++) {
+        quad(at(hi[i], a[0]), at(hi[i + 1], a[0]), at(hi[i], a[1]), at(hi[i + 1], a[1]));
+        quad(at(lo[i + 1], a[0]), at(lo[i], a[0]), at(lo[i + 1], a[1]), at(lo[i], a[1]));
+        quad(at(hi[i], a[1]), at(hi[i + 1], a[1]), at(lo[i], a[1]), at(lo[i + 1], a[1]));
+        quad(at(lo[i], a[0]), at(lo[i + 1], a[0]), at(hi[i], a[0]), at(hi[i + 1], a[0]));
+      }
+      const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.add(new THREE.Mesh(toCreasedNormals(geom, Math.PI / 4), this.materials.tape));
+    }
+    this.attach(ctx, `toe4_${side}`, fromLocal(f, [-14, 7, 82]), g);
   }
 
   /** 左の僧帽筋。背骨の側は動かさず、鎖骨と肩甲骨に付く端は、いまの骨の位置へ結ぶ */

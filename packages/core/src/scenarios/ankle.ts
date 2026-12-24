@@ -1,5 +1,5 @@
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
-import { chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -227,6 +227,11 @@ const anteriorProcessBroken: SceneSpec = { ...ANTERIOR_PROCESS, fractures: [calc
 const SHAFTS: SceneSpec = { soft: none, heading: 0 };
 const SHAFTS_FOCUS = ["metatarsal1_base_L", "metatarsal5_base_L", "toe2_axis_L", "metatarsal5_head_L"];
 const shaftsBroken: SceneSpec = { ...SHAFTS, fractures: metatarsalShaftFractures("L") };
+/** 足趾の骨折 (左)。上から見る */
+const PHALANX: SceneSpec = { soft: none, heading: 0 };
+const FIFTH_TOE_FOCUS = ["metatarsal5_head_L", "morton_branch_b5_L", "hammertoe_wire_L", "morton_branch_a5_L"];
+const HALLUX_FOCUS = ["metatarsal1_head_L", "hammertoe_wire_L", "mtp1_plate7_L", "metatarsal5_head_L"];
+const halluxBroken: SceneSpec = { ...PHALANX, fractures: [halluxPhalanxFracture("L", { lateral: 16, dorsal: 14, short: 2 })] };
 /** 踵骨の骨端症 (左)。アキレス腱と足底腱膜が、骨端を上と前へ引く */
 const sever = (inflamed: boolean): SceneSpec => ({ soft: none, heading: 12, fractures: [calcanealApophysis("L", inflamed)], jointLigaments: [{ kind: "achilles", side: "L" }, { kind: "plantarFascia", side: "L" }] });
 const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
@@ -3412,6 +3417,126 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "In a report of 53 joints, a positive drawer test fell from 96% before surgery to 2% at two years",
         "After a Weil osteotomy, a toe that floats off the floor is reported in 36% on average",
       ], steps: ["Cut the metatarsal head parallel to the floor and slide it back 3 mm", "Hold it with a screw", "Pass sutures from the torn end through holes in the phalanx, lower the toe and tie them on top"], beforeLabel: "Before surgery", afterLabel: "Repaired", assumptions: [STEP_ASSUMPTION_EN, "The direction of the bone cut and the slide of the head (3 mm)", "The position and thickness of the screw, bone holes and sutures", "Pushing the head further back to see the plate during surgery is not drawn"] },
+  },
+  {
+    id: "little-toe-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "小趾の基節骨骨折とバディテーピング (左)",
+    name_en: "Little toe fracture and buddy taping (left)",
+    summary: "家具などに小趾をぶつけて付け根の骨 (基節骨) が折れ、趾先が外へ倒れる。引いて向きを戻し、隣の趾に添えてテープで巻く。左足を上から見た図。",
+    points: [
+      "足趾の骨折は足の骨折でいちばん多い。母趾以外は、多くが手術をせずに治り、障害を残しにくい",
+      "隣の趾が添え木の代わりになる。テープと硬い底の靴を 4〜6 週続けるのが目安",
+      "ずれが 2 mm 未満で、向きの狂いがなく、関節面にかかる範囲が 25% 未満なら、手術をせずに治せる",
+      "左右へ 10°、上下へ 20° を超える傾きや、20° を超えるねじれが残るとき、ずれた関節内の骨折は、専門医への紹介を考える",
+    ],
+    groups: GROUPS,
+    focus: FIFTH_TOE_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: PHALANX,
+    steps: () => [{ ...PHALANX, fractures: [littleToeFracture("L", { lateral: 28, dorsal: 6 })] }, { ...PHALANX, fractures: [littleToeFracture("L")] }],
+    after: { ...PHALANX, fractures: [littleToeFracture("L")], implants: [{ kind: "buddyTape", side: "L" }] },
+    stepLabels: ["骨折 (趾先が外へ倒れる)", "趾先を引いて向きを戻す", "隣の趾とテープで巻く"],
+    beforeLabel: "正常",
+    afterLabel: "テープ固定",
+    assumptions: ["骨折線の位置と、趾先の倒れる角度 (外へ 28°・背側へ 6°)", "テープの幅と巻く位置。趾の間にはさむガーゼと、皮膚は描いていない"],
+    en: {
+      name: "Little toe fracture and buddy taping (left)",
+      summary: "The little toe strikes furniture, the bone at its base (proximal phalanx) breaks and the toe tilts outwards. It is pulled straight and taped to the next toe. The left foot is seen from above.",
+      points: [
+        "Toe fractures are the most common fractures of the foot. Apart from the great toe, most heal without surgery and leave little disability",
+        "The next toe acts as the splint. Taping and a stiff-soled shoe are continued for about 4–6 weeks",
+        "A fracture displaced less than 2 mm, with no malalignment and less than 25% of the joint surface involved, can be treated without surgery",
+        "Referral is considered for a tilt of more than 10° sideways or 20° up or down, rotation of more than 20°, or a displaced fracture into the joint",
+      ],
+      steps: ["Fracture (the toe tilts outwards)", "Pull the toe straight", "Tape it to the next toe"],
+      beforeLabel: "Normal",
+      afterLabel: "Taped",
+      assumptions: ["The position of the fracture line and the tilt of the toe (28° outwards, 6° upwards)", "The width and position of the tape. The gauze between the toes and the skin are not drawn"],
+    },
+  },
+  {
+    id: "hallux-phalanx-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "母趾の基節骨骨折 (左)",
+    name_en: "Great toe proximal phalanx fracture (left)",
+    summary: "物を落としたり強くぶつけたりして、母趾の付け根の骨 (基節骨) が折れ、趾先が外へ倒れて反る。左足を上から見た図。",
+    points: [
+      "足趾の骨折の約 38% を占め、趾のなかでいちばん多い",
+      "母趾は体重を支え、バランスを取り、地面を蹴る。ほかの趾より、ずれを残さないことが大切",
+      "ずれのない骨折は、テープや固定で治す。固定は少なくとも 4 週",
+      "整復しても安定しない骨折、関節面の 25% を超える骨折、ずれた関節内の骨折は、専門医が治療する",
+    ],
+    groups: GROUPS,
+    focus: HALLUX_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: PHALANX,
+    after: halluxBroken,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨折線の位置と傾き", "ずれの大きさ (外へ 16°・背側へ 14°・短縮 2 mm)"],
+    en: {
+      name: "Great toe proximal phalanx fracture (left)",
+      summary: "A dropped object or a hard knock breaks the bone at the base of the great toe (proximal phalanx), and the toe tilts outwards and upwards. The left foot is seen from above.",
+      points: [
+        "It makes up about 38% of toe fractures, the largest share of any toe",
+        "The great toe bears weight, keeps balance and pushes off, so alignment matters more than in the other toes",
+        "A fracture without displacement is treated with taping or immobilisation for at least four weeks",
+        "Fractures that do not stay reduced, that involve more than 25% of the joint surface, or that are displaced into the joint are treated by a specialist",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Fracture",
+      assumptions: ["The position and slope of the fracture line", "The displacement (16° outwards, 14° upwards, 2 mm of shortening)"],
+    },
+  },
+  {
+    id: "hallux-phalanx-pinning",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "母趾の基節骨骨折の鋼線固定 (左)",
+    name_en: "Wire fixation of a great toe phalanx fracture (left)",
+    summary: "趾先を引いて向きを戻し、基節骨の頭の両側から 2 本の鋼線を交差させて基部まで通す。母趾を透かして、左足を上から見た図。",
+    points: [
+      "ねじれや傾きが残る骨折、整復しても保てない骨折で考える",
+      "交差させた鋼線は骨折部を開かずに入れられる。鋼線は、ねじ切りのないものがふつう使われる",
+      "形によってはスクリューやプレートで留める。スクリューの頭が出ていると、皮膚に当たったり関節が固くなったりする",
+      "関節面の骨折を鋼線の創外固定で治した 1 例の報告では、4 週で鋼線を抜いた",
+    ],
+    groups: GROUPS,
+    focus: HALLUX_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: halluxBroken,
+    steps: () => [{ ...PHALANX, fractures: [halluxPhalanxFracture("L")] }, { ...PHALANX, ghost: ["toe1_L"], fractures: [halluxPhalanxFracture("L")], implants: [{ kind: "halluxPhalanxWire", side: "L", index: 1 }] }],
+    after: { ...PHALANX, ghost: ["toe1_L"], fractures: [halluxPhalanxFracture("L")], implants: [{ kind: "halluxPhalanxWire", side: "L", index: 1 }, { kind: "halluxPhalanxWire", side: "L", index: 2 }] },
+    stepLabels: ["趾先を引いて向きを戻す", "内側から 1 本目の鋼線を通す", "外側から 2 本目を交差させる"],
+    beforeLabel: "骨折",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "鋼線の太さ (1.4 mm)・入れる位置・向き", "皮膚から出る端は短く描いた"],
+    en: {
+      name: "Wire fixation of a great toe phalanx fracture (left)",
+      summary: "The toe is pulled straight and two wires are crossed from either side of the head of the proximal phalanx to its base. The great toe is see-through, and the left foot is seen from above.",
+      points: [
+        "Considered when rotation or tilt remains, or when the reduction does not hold",
+        "Crossed wires can be placed without opening the fracture. Smooth wires are usually preferred",
+        "Some patterns are fixed with screws or a plate instead. Screw heads that stand proud can irritate the skin and stiffen the joint",
+        "In one report of a joint fracture held by a wire-based external fixator, the wires were removed at four weeks",
+      ],
+      steps: ["Pull the toe straight", "Pass the first wire from the inner side", "Cross it with a second wire from the outer side"],
+      beforeLabel: "Fracture",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "The diameter (1.4 mm), entry and direction of the wires", "The ends outside the skin are drawn short"],
+    },
   },
   {
     id: "metatarsal-shaft-fractures",

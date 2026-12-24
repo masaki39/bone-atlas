@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `little-toe-fracture`, `hallux-phalanx-fracture`, `hallux-phalanx-pinning`, `littleToeFracture(side, m)`, `halluxPhalanxFracture(side, m)`, and the implants `buddyTape` and `halluxPhalanxWire`.
 - `trapezius-palsy-winging`, `eden-lange-transfer`, `droopedShoulder(side, m)`, the structures `levator_L`, `rhomboid_minor_L` and `rhomboid_major_L` (they follow the scapula), and `soft.transferred`.
 - `radial-nerve-palsy-wrist-drop`, `radial-nerve-palsy-tendon-transfer`, `handPosture(side, { wrist, mp })`, and `backUp` on `SceneSpec` (left view with the back of the forearm up).
 - `cervical-rib-gruber-classification`, `cervical-rib-resection`, and `rib` (Gruber type) on the `thoracicOutlet` ligament.

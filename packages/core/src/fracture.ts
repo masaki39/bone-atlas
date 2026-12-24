@@ -1249,6 +1249,28 @@ const movedFoot = (side: Side, m: FragmentSpec): FractureSpec[] => FOOT_BONES.ma
 /** 足首を反らす (背屈。度)。距骨の滑車の中心を軸に、足の骨がまとまって回る。軸の位置は推定 */
 export const ankleDorsiflexion = (side: Side, deg: number): FractureSpec[] => movedFoot(side, { planes: [], pivot: [0, -380, 4], rotate: [-deg, 0, 0] });
 
+/** 第5趾の基節骨の骨折線 (座標系 ray5) */
+export const TOE5_FRACTURE: CutPlane = { n: [-0.25, 0, -0.968], k: -81.3 };
+/** 第5趾の基節骨骨折。遠位の骨片が趾先ごと外へ倒れる。lateral: 外へ、dorsal: 背側への角度 (度。推定) */
+export function littleToeFracture(side: Side, m: { lateral?: number; dorsal?: number } = {}): FractureSpec {
+  return { bone: `toe5_${side}`, frame: `ray5_${side}`, fragments: [{ planes: [TOE5_FRACTURE] }, { planes: [], pivot: [0.7, 2, 83.8], rotate: [-(m.dorsal ?? 0), m.lateral ?? 0, 0] }] };
+}
+/** 第4・第5趾をまとめるテープの、骨のまわりの輪郭 (座標系 ray5 の l・u。a の位置ごと。モデルの骨の外形から) */
+export const BUDDY_TAPE: { a: [number, number]; hull: [l: number, u: number][] }[] = [
+  { a: [79, 85], hull: [[-19.9, 8.3], [-19.3, 6.4], [-14.6, 2], [-2.9, -1.8], [4.4, -1.8], [5.1, 1.5], [4.2, 4.1], [2.2, 5.3], [-9.9, 11.9], [-13.1, 12.6], [-16.4, 12.3], [-18.5, 11], [-19.7, 9.4]] },
+  { a: [98, 104], hull: [[-18.2, 9.5], [-16, 7.1], [-12.7, 4.8], [-1.5, 2.2], [3.1, 1.2], [4, 2.8], [4.3, 3.9], [3.9, 5.2], [1.6, 7.5], [-13.5, 13.9], [-15.5, 13.8], [-17.5, 12.8], [-18.2, 10.6]] },
+];
+
+/** 母趾の基節骨の骨折線 (座標系 mtp1) */
+export const HALLUX_FRACTURE: CutPlane = { n: [0.28, -0.1, -0.955], k: -17.6 };
+/** 母趾の基節骨骨折。遠位の骨片が趾先ごと外へ倒れて反り、近位へずれる (角度は度、ずれは mm。推定) */
+export function halluxPhalanxFracture(side: Side, m: { lateral?: number; dorsal?: number; short?: number } = {}): FractureSpec {
+  const short = m.short ?? 0;
+  return { bone: `toe1_${side}`, frame: `mtp1_${side}`, fragments: [{ planes: [HALLUX_FRACTURE] }, { planes: [], pivot: [4.8, 4.5, 19.5], rotate: [-(m.dorsal ?? 0), m.lateral ?? 0, 0], shift: [short * 0.6, short * 0.3, -short] }] };
+}
+/** 母趾の基節骨を留める交差鋼線 [基節骨の頭の横の入口, 基部の先端] (骨の中での余裕が大きい組。推定)。1: 内側から、2: 外側から */
+export const HALLUX_WIRES: Record<1 | 2, [Local, Local]> = { 1: [[1.5, 7, 32], [8, 5, 7]], 2: [[16, 5, 31], [-5, 2, 11]] };
+
 /** 第5中足骨の骨幹端と骨幹の境の横骨折 (Zone 2)。内側は第4中足骨との関節面に出る (高さと傾きは推定) */
 const JONES: CutPlane = { n: [-0.12, 0, -1], k: -18.5 };
 
