@@ -418,6 +418,7 @@ def main() -> None:
         ulnar_impaction.add_ulnar_impaction(lm, meshes, s)
         total_elbow.add_total_elbow(lm, meshes[f"humerus_{s}"], meshes[f"ulna_{s}"], s)
         flexor.add_flexor(lm, meshes, s)
+        flexor.add_flexor(lm, meshes, s, 4)
         dupuytren.add_dupuytren(lm, meshes, s)
         carpal.add_carpal_tunnel(lm, meshes, s)
         mallet.add_mallet(lm, meshes, s)

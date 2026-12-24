@@ -1038,6 +1038,10 @@
 | 三頭筋腱の留め方と再断裂 | 骨の孔 6.1%、アンカー 4.4%、組み合わせ 12.5% (P = .260) | 引用した報告の全文で確認 (原著は読めていない) | [PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) |
 | 三頭筋腱の縫着後のスポーツ復帰 | 277 人、93% が平均 5.2 か月で復帰。再断裂 4.4%、再手術 7.8% | 一致 (全文) | [PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) |
 | 三頭筋腱の縫着後に残る痛み・しびれ | 69 人中 11.6% | 一致 (全文) | [PMC6492365](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492365) |
+| 深指屈筋腱の裂離が薬指に起こる割合 | 約 75% | 引用した報告の全文で確認 (原著は読めていない) | [PMC12478975](https://pmc.ncbi.nlm.nih.gov/articles/PMC12478975) |
+| 深指屈筋腱の裂離の型 (Leddy-Packer) | I: 手のひら・腱ひも断裂、II: A3 (PIP) の高さ・長い腱ひもは残る、III: A4・大きな骨片 | 一致 (全文) | [PMC13245644](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245644)・[PMC5111013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013) |
+| I 型を手術する時期 | 7〜10 日以内 | 一致 (全文) | [PMC8678645](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678645) |
+| 深指屈筋腱の付け直しの要点 | アンカーは 45° 逆行性、腱の前進は 1 cm まで (quadriga)、ボタン法の糸は 8 週で抜く | 一致 (全文) | [PMC13245644](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245644) |
 
 ## 作者が確認した推定値
 
