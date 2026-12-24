@@ -1,4 +1,4 @@
-import { pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
+import { type Ao31AType, ao31AFracture, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -28,6 +28,8 @@ const nailed: SceneSpec = {
 };
 
 /** Garden 分類: 骨を透かし、骨梁の線を重ねる */
+/** 転子部骨折の AO 分類 (左)。外側壁の厚さは、壁が残る A1 と A2 だけで測る */
+const ao31A = (type: Ao31AType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [ao31AFracture("L", type)], ...((type === "A1" || type === "A2") && { overlays: [`lateralWall${type}L`] }) });
 /** Pauwels 分類 (左) */
 const pauwels = (type: PauwelsType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [pauwelsFracture("L", type)], overlays: [`pauwels${type}L`] });
 const GARDEN: SceneSpec = { soft: none, ghost: ["hip_L", "femur_L"], implants: (["pelvis", "head", "neck"] as const).map((part) => ({ kind: "trabeculae", side: "L", part })) };
@@ -198,6 +200,59 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture lines and the displacement (20° varus, 30° external rotation of the shaft, 12 mm shortening) are chosen for illustration"],
+    },
+  },
+  {
+    id: "trochanteric-ao-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "大腿骨転子部骨折の AO 分類 (31A、左)",
+    name_en: "AO/OTA classification of trochanteric fractures (31A, left)",
+    summary: "2018 年版の AO/OTA 分類。大転子の下に残る外側の骨の壁 (外側壁) の状態で、大きく 3 つに分ける。黄色が骨頭の側、青が大転子、赤が小転子の骨片。",
+    points: [
+      "A1: 転子部を斜めに通る単純な骨折で、外側壁が厚く残る。整復すると安定しやすい",
+      "A2: 骨片が 3 つ以上に増え、外側壁が薄い (20.5 mm 以下)。固定したあとに外側壁が折れやすい",
+      "A3: 骨折線が外側壁を横切る。A3.1 は逆斜 (内側の上から外側の下へ)、A3.2 は横、A3.3 は骨片が増えたもの。不安定とされる",
+      "A3 では外側で支える壁がないので、体重がかかると骨幹が内側へずれる",
+      "外側壁の厚さは、大転子の外側の隆起の 3 cm 下から、135° の向きに骨折線までを正面像で測る。測り方の誤差が大きいという指摘もあり、CT を使うと型が変わることがある",
+      "2007 年版までは、おもに小転子の骨片の有無で A1 と A2 を分けていた。古い論文の A1・A2 とは範囲が違う",
+    ],
+    groups: GROUPS,
+    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_bend_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: ["hip_L"] },
+    steps: () => (["A1", "A2", "A3.1", "A3.2"] as const).map(ao31A),
+    after: ao31A("A3.3"),
+    stepLabels: ["A1: 単純、外側壁が厚い", "A2: 骨片が増え、外側壁が薄い", "A3.1: 逆斜", "A3.2: 横", "A3.3: 逆斜で骨片が増える"],
+    beforeLabel: "骨折前",
+    afterLabel: "A3.3",
+    assumptions: [
+      "型を並べて見せるための図で、A1 から A3 へ順に進むという意味ではない",
+      "骨折線は各型の定義に合う平らな面で切った例で、外側壁の厚さ (A1 34 mm、A2 14 mm) もこの図での値。大転子の外側の隆起の位置は、外側の皮質がいちばん張り出す高さとした",
+      "骨片のずれと傾きは図示のために決めた値。脚の外旋は、正面像で比べやすいように省いた",
+    ],
+    en: {
+      name: "AO/OTA classification of trochanteric fractures (31A, left)",
+      summary: "The 2018 AO/OTA classification. It has three main groups, by the state of the lateral wall: the outer bone left below the greater trochanter. The head side is yellow, the greater trochanter blue and the lesser trochanter red.",
+      points: [
+        "A1: a simple oblique fracture through the trochanters with a thick lateral wall. Usually stable once reduced",
+        "A2: more than two fragments and a thin lateral wall (20.5 mm or less), which tends to break after fixation",
+        "A3: the fracture crosses the lateral wall. A3.1 is reverse oblique (from high medial to low lateral), A3.2 transverse and A3.3 multifragmentary. These are considered unstable",
+        "In A3 no outer wall gives support, so the shaft slides medially under load",
+        "Wall thickness is measured on the frontal view, from 3 cm below the ridge on the outer side of the greater trochanter, at 135° up to the fracture line. Its precision has been questioned, and CT can change the type",
+        "Up to the 2007 edition, A1 and A2 were separated mainly by the lesser trochanter fragment, so the groups in older papers differ",
+      ],
+      steps: ["A1: simple, thick lateral wall", "A2: more fragments, thin lateral wall", "A3.1: reverse oblique", "A3.2: transverse", "A3.3: reverse oblique, multifragmentary"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "A3.3",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from A1 to A3 in order",
+        "The fracture lines are flat example cuts that meet each definition, and the wall thickness (34 mm in A1, 14 mm in A2) is that of this picture. The ridge on the greater trochanter is taken as the level where the outer cortex bulges most",
+        "The shift and tilt of the fragments are chosen for illustration. External rotation of the leg is left out so that the frontal views can be compared",
+      ],
     },
   },
   {

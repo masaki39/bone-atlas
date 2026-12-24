@@ -1,6 +1,6 @@
 import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
 import { fromLocal } from "../anatomy";
-import { FEMORAL_LEAN, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
+import { ao31AFracture, FEMORAL_LEAN, LATERAL_WALL, lateralWallEnd, lateralWallThickness, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
 import type { AtlasViewer } from "./viewer";
@@ -200,6 +200,25 @@ export function addPauwelsOverlays(viewer: AtlasViewer, side: Side, type: Pauwel
   return () => {
     for (const [id] of lines) viewer.removeOverlay(`pauwels-${id}`);
     for (const id of ["angle", "shear"]) viewer.removeLabel(`pauwels-${id}`);
+  };
+}
+
+/** 転子部骨折の外側壁の厚さ: 大転子の外側の隆起の 3 cm 下から、135° の向きに骨折線まで */
+export function addLateralWallOverlays(viewer: AtlasViewer, side: Side, type: "A1" | "A2"): () => void {
+  const f = viewer.atlas && limbAxes(viewer.atlas, `femur_${side}`);
+  if (!f) return () => {};
+  const shaft = ao31AFracture(side, type).fragments.at(-1)!.shift ?? [0, 0, 0];
+  const at = ([l, u]: readonly number[], dl = 0, du = 0): Vec3 => fromLocal(f, [l + shaft[0] + dl, u + shaft[1] + du, 30]);
+  const [from, to] = [LATERAL_WALL, lateralWallEnd(type)];
+  viewer.addOverlay("lateral-wall", () => [at(from), at(to)], { color: 0x40c4ff, width: 5 });
+  viewer.addOverlay("lateral-wall-3cm", () => [at(from, 8, 30), at(from, 8, 0), at(from)], { color: 0xffffff });
+  viewer.addLabel("lateral-wall", () => at(from, 50, 10), () => `${viewer.locale === "ja" ? "外側壁の厚さ" : "Lateral wall"} ${lateralWallThickness(type).toFixed(0)} mm`, undefined, () => at([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]));
+  viewer.addLabel("lateral-wall-3cm", () => at(from, 50, 38), () => "3 cm", undefined, () => at(from, 8, 22));
+  return () => {
+    for (const id of ["lateral-wall", "lateral-wall-3cm"]) {
+      viewer.removeOverlay(id);
+      viewer.removeLabel(id);
+    }
   };
 }
 
