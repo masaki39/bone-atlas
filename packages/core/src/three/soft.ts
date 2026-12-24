@@ -54,6 +54,13 @@ const INTRADURAL = { at: 3.1, half: [3.4, 9.5, 4.4] as Vec3, push: 3, thin: 0.3,
 /** 脊髄の中心の傷の半径 (左右・上下・前後、mm)。推定 */
 const CONTUSION: Vec3 = [2.8, 6.5, 1.2];
 
+/** 空洞のある高さで脊髄がふくらむ割合 (width 1 のとき)。推定 */
+const SYRINX_SWELL = 0.14;
+/** 小脳扁桃の左右それぞれの半径 (左右・長さ・前後)、正中からの距離、先端の前後の位置 (atlas の Z)、上へ行くほど後ろへ傾く量。推定 */
+const TONSIL = { half: [6, 15, 5.4] as Vec3, at: 3.4, z: -28, lean: 0.24 };
+/** 小脳扁桃のある所の硬膜管の、前後の半径・左右の半径・後ろへずらす距離 (大後頭孔、環椎)。plasty: 継ぎ当てで広がったとき。推定 */
+const CISTERN = { tight: { top: [12.5, 14, 6.5], C1: [8, 10.5, 2.5] }, plasty: { top: [14.5, 14.5, 8.5], C1: [10.5, 11.5, 5] } };
+
 /** ヘルニアの位置と大きさ。椎骨の座標系の向きで扁平な楕円体にする (下位椎のローカル座標)。 */
 export function herniaBody(ctx: Pick<SceneContext, "atlas" | "frame" | "local">, h: NonNullable<SoftTissueSpec["hernias"]>[number]): HerniaBody | null {
   const info = discInfo(ctx.atlas, h.joint);
@@ -135,7 +142,7 @@ interface DiscChange {
 export class SoftTissue {
   readonly group = new THREE.Group();
   private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number; change?: DiscChange }[] = [];
-  private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; key: string } | null = null;
+  private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; syrinx?: THREE.Mesh; patch?: THREE.Mesh; key: string } | null = null;
   private readonly spec: SoftTissueSpec;
   private readonly materials: THREE.Material[] = [];
 
@@ -151,6 +158,7 @@ export class SoftTissue {
   /** 行列で大きさを変えるもの。from は付け根 (メッシュの座標) */
   private readonly scaled: { name: string; mesh: THREE.Mesh; full: THREE.Matrix4; from: THREE.Vector3 }[] = [];
   private readonly herniaJoints: string[] = [];
+  private readonly tonsils: { mesh: THREE.Mesh; y: number }[] = [];
 
   constructor(ctx: SceneContext, from: SoftTissueSpec, boneMaterial: THREE.MeshStandardMaterial, locale: Locale = "en", next?: SoftTissueSpec) {
     this.blend = next ? blendSoft(from, next) : null;
@@ -161,6 +169,7 @@ export class SoftTissue {
     if (spec.cord !== false) this.buildCord(ctx);
     for (const h of spec.hernias ?? []) this.buildHernia(ctx, h);
     (spec.masses ?? []).forEach((m, i) => this.buildMass(ctx, m, `mass-${i}`));
+    if (spec.tonsils) this.buildTonsils(ctx, spec.tonsils.descent);
     if (spec.opll) this.buildOpll(ctx, spec.opll);
     if (spec.epidural) this.buildEpidural(ctx, spec.epidural);
     for (const f of spec.flavum ?? []) this.buildFlavum(ctx, f, boneMaterial);
@@ -215,6 +224,7 @@ export class SoftTissue {
       // from (付け根) を動かさずに大きくする
       s.mesh.matrix.copy(s.full).multiply(new THREE.Matrix4().makeScale(g, g, g).setPosition(s.from.clone().multiplyScalar(1 - g)));
     }
+    if (b.descent) for (const t of this.tonsils) t.mesh.matrix.elements[13] = t.y - (spanAt(b.descent, k) - b.descent[0]);
     for (const d of this.discs) {
       if (!d.change) continue;
       const { material, a, b: next } = d.change;
@@ -411,7 +421,10 @@ export class SoftTissue {
       if (m.site === "intradural") aside[m.bone] = (m.side === "R" ? -1 : 1) * this.size(`mass-${i}`) * (m.size ?? 1);
     });
     const push = c.anchors.map(({ level }) => aside[level] ?? 0);
-    const key = push.join() + centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
+    const cavity = this.spec.syrinx;
+    const hollow = cavity ? cavity.width * this.size("syrinx") : 0;
+    const [open, wide] = [this.spec.tonsils ? this.size("tonsils") : 0, this.spec.duraplasty ? this.size("duraplasty") : 0];
+    const key = [hollow, open, wide].join() + push.join() + centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
     if (key === c.key) return;
     c.key = key;
     // 上下に延長 (延髄側・仙骨側)。C1 があるときは C1–C3 の向きに延ばす (C1 だけのずれで大きく傾かないように)
@@ -421,6 +434,22 @@ export class SoftTissue {
     const levels = ["top", ...c.anchors.map((x) => x.level), "bottom"];
     const squeeze = (lv: string) => shift[lv] ?? 1;
     const duraR = levels.map((lv) => duraRadius(lv, squeeze(lv)));
+    const duraW = levels.map((lv) => duraWidth(lv) * (1 + INTRADURAL.swell * Math.abs(aside[lv] ?? 0)));
+    // 断面の前方向 (各高位の脊柱管の後壁 → 前壁)。延長した両端は隣の高位と同じ
+    const aps = c.anchors.map(({ a, b }) => anchorWorld(ctx, a).sub(anchorWorld(ctx, b)).normalize());
+    const ap = [aps[0], ...aps, aps[aps.length - 1]];
+    // 小脳扁桃のうしろまで硬膜を広げる
+    const duraPts = pts.map((q) => q.clone());
+    if (open && levels[1] === "C1") {
+      (["top", "C1"] as const).forEach((lv, i) => {
+        const [r, w, back] = CISTERN.tight[lv].map((x, j) => x + (CISTERN.plasty[lv][j] - x) * wide);
+        duraR[i] += (r - duraR[i]) * open;
+        duraW[i] += (w - duraW[i]) * open;
+        duraPts[i].addScaledVector(ap[i], -back * open);
+      });
+    }
+    const [holeFrom, holeTo] = cavity ? [levels.indexOf(cavity.from), levels.indexOf(cavity.to)] : [-1, -1];
+    const swell = (i: number) => (holeFrom > 0 && i >= holeFrom && i <= holeTo ? 1 + SYRINX_SWELL * hollow : 1);
     // 脊髄は L1 で終わる (脊髄円錐)
     const endIdx = levels.indexOf("L1") >= 0 ? levels.indexOf("L1") + 1 : levels.length - 1;
     const cordPts = pts.slice(0, endIdx + 1).map((q, i) => {
@@ -432,7 +461,7 @@ export class SoftTissue {
     const cordR = levels.slice(0, endIdx + 1).map((lv, i) => {
       const base = cordRadius(lv);
       const taper = i === endIdx ? 0.6 : i === endIdx - 1 ? 2.8 : base;
-      return taper * squeeze(lv);
+      return taper * squeeze(lv) * swell(i);
     });
     if (!c.dura) {
       c.dura = new THREE.Mesh(undefined, this.mat(MATERIALS.dura()));
@@ -441,17 +470,105 @@ export class SoftTissue {
       c.dura.name = "dura";
       c.cord.name = "spinal-cord";
       // 脊髄の中の傷があるときは、その切り口が上に見えるように脊髄の切り口を少し下げる
-      if (this.spec.masses?.some((m) => m.site === "intramedullary")) c.cord.userData.drop = 0.1;
+      if (cavity || this.spec.masses?.some((m) => m.site === "intramedullary")) c.cord.userData.drop = 0.1;
       this.group.add(c.cord, c.dura);
     }
     c.dura.geometry.dispose();
     c.cord!.geometry.dispose();
-    // 断面の前方向 (各高位の脊柱管の後壁 → 前壁)。延長した両端は隣の高位と同じ
-    const aps = c.anchors.map(({ a, b }) => anchorWorld(ctx, a).sub(anchorWorld(ctx, b)).normalize());
-    const ap = [aps[0], ...aps, aps[aps.length - 1]];
     const cordW = levels.slice(0, endIdx + 1).map((lv, i) => (i >= endIdx - 1 ? cordR[i] : cordWidth(lv) * (1 - INTRADURAL.thin * Math.abs(aside[lv] ?? 0))));
-    c.dura.geometry = buildTube(pts, duraR, 14, 6, { ap, widths: levels.map((lv) => duraWidth(lv) * (1 + INTRADURAL.swell * Math.abs(aside[lv] ?? 0))) });
+    c.dura.geometry = buildTube(duraPts, duraR, 14, 6, { ap, widths: duraW });
     c.cord!.geometry = buildTube(cordPts, cordR, 14, 6, { ap: ap.slice(0, endIdx + 1), widths: cordW });
+    if (holeFrom > 0 && holeTo > holeFrom) {
+      if (!c.syrinx) {
+        c.syrinx = new THREE.Mesh(undefined, this.mat(MATERIALS.syrinx()));
+        c.syrinx.name = "syrinx";
+        this.name("syrinx", c.syrinx);
+        this.group.add(c.syrinx);
+      }
+      c.syrinx.geometry.dispose();
+      // 両端は細くとがらせる
+      const thin = (r: number, i: number, all: number[]) => Math.max(0.05, r * hollow * (i === 0 || i === all.length - 1 ? 0.12 : 0.86));
+      const range = [holeFrom, Math.min(holeTo, endIdx) + 1] as const;
+      c.syrinx.geometry = buildTube(cordPts.slice(...range), cordR.slice(...range).map(thin), 14, 8, { ap: ap.slice(...range), widths: cordW.slice(...range).map(thin) });
+    }
+    if (wide > 0.01 && open) this.updatePatch(c, duraPts, duraR, duraW, ap, wide);
+  }
+
+  /** 硬膜の継ぎ当て: 大後頭孔から環椎の高さの、硬膜の後面に沿う木の葉形の面 */
+  private updatePatch(c: NonNullable<typeof this.cord>, pts: THREE.Vector3[], radii: number[], widths: number[], ap: THREE.Vector3[], k: number): void {
+    if (!c.patch) {
+      c.patch = new THREE.Mesh(undefined, this.mat(MATERIALS.duraPatch()));
+      c.patch.name = "dura-patch";
+      this.group.add(c.patch);
+    }
+    const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
+    const [rows, cols, last] = [20, 12, pts.length - 1];
+    // 切り口が見えるように、厚みのある閉じた形にする (実際はずっと薄い)
+    const layers: number[][] = [[], []];
+    for (let i = 0; i <= rows; i++) {
+      // 硬膜管の面 (buildTube) と同じ取り方で、上の端から 1.4 高位分まで
+      const f = 0.12 + (1.28 * i) / rows;
+      const [j, w] = [Math.floor(f), f % 1];
+      const p = curve.getPointAt(f / last);
+      const tan = curve.getTangentAt(f / last);
+      const front = ap[j].clone().lerp(ap[j + 1], w);
+      front.addScaledVector(tan, -front.dot(tan)).normalize();
+      const side = new THREE.Vector3().crossVectors(tan, front).normalize();
+      const [r, h] = [radii, widths].map((a) => a[j] + (a[j + 1] - a[j]) * w);
+      const arc = 1.05 * k * Math.sin((Math.PI * i) / rows);
+      for (let m = 0; m <= cols; m++) {
+        const th = Math.PI + arc * ((2 * m) / cols - 1);
+        [0.2, 1.6].forEach((out, layer) => {
+          const q = p.clone().addScaledVector(front, Math.cos(th) * (r + out)).addScaledVector(side, Math.sin(th) * (h + out));
+          layers[layer].push(q.x, q.y, q.z);
+        });
+      }
+    }
+    const n = cols + 1;
+    const size = (rows + 1) * n;
+    const idx: number[] = [];
+    const quad = (a: number, b: number, c2: number, d: number) => idx.push(a, b, c2, a, c2, d);
+    for (let i = 0; i < rows; i++) {
+      for (let m = 0; m < cols; m++) {
+        const a = i * n + m;
+        quad(a, a + n, a + n + 1, a + 1);
+        quad(size + a, size + a + 1, size + a + n + 1, size + a + n);
+      }
+      const [a, b] = [i * n, i * n + cols];
+      quad(a, size + a, size + a + n, a + n);
+      quad(b, b + n, size + b + n, size + b);
+    }
+    for (let m = 0; m < cols; m++) {
+      const b = rows * n + m;
+      quad(m, m + 1, size + m + 1, size + m);
+      quad(b, size + b, size + b + 1, b + 1);
+    }
+    c.patch.geometry.dispose();
+    c.patch.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(layers.flat(), 3)).setIndex(idx);
+    c.patch.geometry.computeVertexNormals();
+  }
+
+  /** 小脳扁桃: 大後頭孔から、脊髄のうしろを左右 1 つずつ下がる。後頭骨と同じく環椎と一緒に動く */
+  private buildTonsils(ctx: SceneContext, descent: number): void {
+    if (!ctx.atlas.landmarks.has("basion")) return;
+    const [b, o] = [restPoint(ctx, "basion"), restPoint(ctx, "opisthion")];
+    const line = b[1] + ((o[1] - b[1]) * (TONSIL.z - b[2])) / (o[2] - b[2]);
+    const up = new THREE.Vector3(0, 1, -TONSIL.lean).normalize();
+    const back = new THREE.Vector3(0, -TONSIL.lean, -1).normalize();
+    const mat = this.mat(MATERIALS.cerebellum());
+    for (const s of [1, -1]) {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 24), mat);
+      mesh.name = `tonsil-${s > 0 ? "L" : "R"}`;
+      const at = new THREE.Vector3(b[0] + s * TONSIL.at, line - descent, TONSIL.z).addScaledVector(up, TONSIL.half[1]);
+      mesh.matrixAutoUpdate = false;
+      mesh.matrix.makeBasis(new THREE.Vector3(TONSIL.half[0], 0, 0), up.clone().multiplyScalar(TONSIL.half[1]), back.multiplyScalar(-TONSIL.half[2])).setPosition(at);
+      back.multiplyScalar(-1 / TONSIL.half[2]);
+      ctx.segmentFor("C1", at.toArray()).add(mesh);
+      this.extra.push(mesh);
+      this.name("tonsils", mesh);
+      this.tonsils.push({ mesh, y: at.y });
+      this.scaled.push({ name: "tonsils", mesh, full: mesh.matrix.clone(), from: new THREE.Vector3(0, 1, 0) });
+    }
   }
 
   // ------------------------------------------------------------ ヘルニア
@@ -876,7 +993,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural)/.test(o.name)), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {

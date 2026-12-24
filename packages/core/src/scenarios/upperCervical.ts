@@ -1,6 +1,6 @@
 import { cervicalTeardrop } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
-import { fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { CERVICAL, fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
 
 /*
@@ -37,6 +37,11 @@ const ARTERIES = { structures: ["vertebral_artery_L", "vertebral_artery_R"] as S
 /** 頭蓋底陥入 (リウマチ): 環軸関節が潰れ、環椎と後頭骨が沈んで前へずれる (mm)。 */
 const OCCIPUT = { structures: ["occiput"] as StructureId[] };
 const SETTLED: SceneSpec = { pose: { joints: { C1: { cranialShift: -12, anteriorShift: 4 } } }, soft: { ...OCCIPUT, cordCompression: { C1: 0.7 } }, overlays: ["mcrae"] };
+/** キアリ奇形 I 型と脊髄空洞症。小脳扁桃の先端の下がり (mm)、空洞の範囲と太さ (脊髄に対する割合) は図示のために決めた値 */
+const chiari = (width: number): SceneSpec => ({ soft: { ...OCCIPUT, tonsils: { descent: 13 }, syrinx: { from: "C3", to: "T3", width } }, overlays: ["mcrae"] });
+const CHIARI = chiari(0.85);
+const FM_CUT: SceneSpec["cuts"] = [{ bone: "C1", kind: "laminectomy" }];
+
 /** 牽引と固定で戻したあとに残る沈み */
 const RESTORED: Pose = { joints: { C1: { cranialShift: -3, anteriorShift: 0.5 } } };
 
@@ -336,6 +341,78 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The vertebral artery comes from BodyParts3D, is moved with the bones and ends just above C6; its course varies between people",
       ],
     },
+  },
+  {
+    id: "chiari-syringomyelia",
+    category: "disease",
+    topic: "lesion",
+    region: "cervical",
+    name_ja: "脊髄空洞症とキアリ奇形 I 型",
+    name_en: "Syringomyelia with Chiari I malformation",
+    summary: "小脳の下の端 (小脳扁桃) が大後頭孔から下がって髄液の通り道をふさぎ、脊髄の中に髄液のたまった空洞 (青) ができる。脊髄は内側から広げられて薄くなる。正中で切って左から見た図。",
+    points: [
+      "小脳扁桃が大後頭孔の線より 5 mm 以上下がったものをキアリ奇形 I 型とよぶ。ここでは 13 mm 下がっている",
+      "後頭部の頭痛が代表的で、咳・くしゃみ・いきみで強くなる。症状がなく、別の理由で撮った MRI で見つかることもある",
+      "空洞は、脊髄の中心で交差する痛みと温度の線維を先に傷める。両腕で痛みや熱さを感じにくくなり、進むと手の力も落ちる",
+      "子どもでは、側弯をきっかけに見つかることも多い",
+      "空洞は、脊髄損傷のあとなど、キアリ奇形以外の原因でもできる",
+    ],
+    groups: CERVICAL,
+    focus: ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "T1"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [],
+    before: { soft: { ...OCCIPUT, tonsils: { descent: -3 } }, overlays: ["mcrae"] },
+    after: CHIARI,
+    beforeLabel: "正常",
+    afterLabel: "扁桃の下垂と脊髄の空洞",
+    assumptions: ["小脳扁桃の下がり (13 mm)・形・大きさ。扁桃より上の小脳と脳幹は描いていない", "空洞の範囲 (C3–T3) と太さ、脊髄のふくらみ。実際の範囲は人によって違い、くびれて数珠のように見えることもある", "大後頭孔の高さの硬膜の広さ"],
+    en: { name: "Syringomyelia with Chiari I malformation", summary: "The lowest part of the cerebellum (the tonsils) hangs through the foramen magnum and blocks the flow of cerebrospinal fluid, and a fluid-filled cavity (blue) forms inside the spinal cord. The cord is stretched thin from within. Cut in the midline and seen from the left.", points: [
+        "Tonsils 5 mm or more below the line of the foramen magnum define a Chiari I malformation. Here they lie 13 mm below it",
+        "The typical symptom is a headache at the back of the head, worse with coughing, sneezing or straining. Some people have no symptoms and it is found on MRI done for another reason",
+        "The cavity first damages the pain and temperature fibres that cross in the centre of the cord. Both arms lose the feeling of pain and heat, and later the hands weaken",
+        "In children scoliosis is often what first brings the problem to light",
+        "A syrinx can have other causes, such as an earlier spinal cord injury",
+      ], beforeLabel: "Normal", afterLabel: "Low tonsils and a syrinx", assumptions: ["The descent of the tonsils (13 mm) and their shape and size. The rest of the cerebellum and the brainstem are not drawn", "The extent (C3–T3) and width of the cavity and the swelling of the cord. The real extent varies, and the cavity may look beaded", "The width of the dura at the foramen magnum"] },
+  },
+  {
+    id: "foramen-magnum-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "cervical",
+    name_ja: "大後頭孔減圧術と硬膜形成 (キアリ奇形)",
+    name_en: "Foramen magnum decompression with duraplasty (Chiari I)",
+    summary: "大後頭孔のうしろの骨と環椎の後弓を切り取り、硬膜を継ぎ当てで広げて、髄液の通り道を作り直す。流れが戻ると、脊髄の空洞は縮んでいく。正中で切って左から見た図。",
+    points: [
+      "空洞そのものに触らず、原因である大後頭孔の混み合いを取り除く手術",
+      "症状や空洞のある人が対象。症状がなく空洞もなければ、まず経過を見る",
+      "長期の 1 つの報告では、手術のあと空洞が子どもの 94%、大人の 85% で小さくなった",
+      "硬膜まで開いて広げるか、骨を取るだけにするかは決着していない。広げるほうが空洞が縮みやすいとするまとめがある一方、差がなかったとする研究もある",
+      "硬膜を開くと、髄液の漏れや、皮膚の下に髄液がたまる合併症が増える",
+    ],
+    groups: CERVICAL,
+    focus: ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "T1"],
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [],
+    before: CHIARI,
+    after: { ...chiari(0.35), soft: { ...chiari(0.35).soft, craniectomy: true, duraplasty: true }, cuts: FM_CUT },
+    steps: (before) => [
+      { ...before, soft: { ...before.soft, craniectomy: true } },
+      { ...before, soft: { ...before.soft, craniectomy: true }, cuts: FM_CUT },
+      { ...before, soft: { ...before.soft, craniectomy: true, duraplasty: true }, cuts: FM_CUT },
+    ],
+    stepLabels: ["大後頭孔のうしろの縁から、後頭骨を切り取る", "環椎の後弓を切り取る", "硬膜を開き、継ぎ当てを縫い付けて広げる", "髄液の流れが戻り、数か月かけて空洞が縮む"],
+    beforeLabel: "手術前",
+    afterLabel: "減圧後",
+    assumptions: [STEP_ASSUMPTION, "後頭骨を切り取る範囲 (幅 3 cm・長さ 3 cm。報告の一例に合わせた) と、環椎の後弓を切る幅", "継ぎ当ての大きさ・形・厚み (見えるように厚くした) と、硬膜の広がり", "空洞の縮み方 (太さを脊髄の 85% から 35% へ)。小脳扁桃は動かさずに描いている"],
+    en: { name: "Foramen magnum decompression with duraplasty (Chiari I)", summary: "Bone behind the foramen magnum and the posterior arch of the atlas are removed, and the dura is widened with a patch to reopen the path for cerebrospinal fluid. Once flow returns, the cavity in the cord shrinks. Cut in the midline and seen from the left.", points: [
+        "The operation leaves the cavity itself alone and relieves its cause, crowding at the foramen magnum",
+        "It is for people with symptoms or a syrinx. Without either, observation comes first",
+        "In one long-term series the syrinx became smaller after surgery in 94% of children and 85% of adults",
+        "Whether to open and widen the dura or only remove bone is unsettled. One review found better shrinkage with duraplasty, while other studies found no difference",
+        "Opening the dura raises the risk of a cerebrospinal fluid leak or a fluid collection under the skin",
+      ], steps: ["Remove bone from the back edge of the foramen magnum", "Remove the posterior arch of the atlas", "Open the dura and sew in a patch to widen it", "Fluid flow returns and the cavity shrinks over months"], beforeLabel: "Before surgery", afterLabel: "Decompressed", assumptions: [STEP_ASSUMPTION_EN, "The bone removed from the occiput (3 cm wide and 3 cm long, after one published series) and the width of the atlas arch removed", "The size, shape and thickness of the patch (thickened to be visible) and how far the dura widens", "How much the cavity shrinks (from 85% to 35% of the cord). The tonsils are drawn unmoved"] },
   },
   {
     id: "basilar-invagination",

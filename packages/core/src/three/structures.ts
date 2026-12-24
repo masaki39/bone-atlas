@@ -5,7 +5,8 @@ import { VERTEBRAE } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { StructureId } from "../scene";
 import type { Vec3 } from "../types";
-import type { SceneContext } from "./context";
+import { MATERIALS, type SceneContext } from "./context";
+import { cutSolid } from "./solid";
 
 const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9dfc9 };
 const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893", bone: "#6b5a36" };
@@ -23,13 +24,44 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string }> = {
 /** 後頭骨の名前を付ける点 (後ろの左寄り。プレートとロッドを隠さない所) */
 const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
 
+/** 大後頭孔の減圧で後頭骨を切り取る範囲 (mm): 正中からの幅の半分、後縁から後ろへの長さ。3 cm × 3 cm (PMC6126299) */
+export const CRANIECTOMY = { half: 15, length: 30 };
+
+/** 後頭骨を、残る部分と切り取る部分に分ける。後縁 (opisthion) から骨の面に沿って後ろへ測る */
+export function craniectomy(atlas: Atlas, geom: THREE.BufferGeometry): Map<string, THREE.BufferGeometry> {
+  const o = atlas.landmark("opisthion").position;
+  // 後縁からプレートを置く面へ向かう向き (正中の骨の面の傾き)
+  const n: Vec3 = [0, 0.437, -0.9];
+  const along = n[1] * o[1] + n[2] * o[2];
+  const { half, length } = CRANIECTOMY;
+  return cutSolid(
+    geom.getAttribute("position").array,
+    geom.getAttribute("normal").array,
+    geom.index!.array,
+    {
+      plane: { n, k: along - 14 },
+      below: "keep",
+      above: {
+        plane: { n, k: along + length },
+        below: { plane: { n: [1, 0, 0], k: o[0] - half }, below: "keep", above: { plane: { n: [1, 0, 0], k: o[0] + half }, below: "removed", above: "keep" } },
+        above: "keep",
+      },
+    },
+    { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] },
+  );
+}
+
 interface Item {
   id: StructureId;
   rest: Float32Array;
   mesh: THREE.Mesh;
   label: CSS2DObject;
   labelAt: Vec3;
+  /** 大後頭孔の減圧で切り分けた後頭骨 (はじめて使うときに作る) */
+  cut?: { whole: THREE.BufferGeometry; keep: THREE.BufferGeometry; gone: THREE.Mesh };
 }
+
+const restOf = (g: THREE.BufferGeometry): Float32Array => (g.userData.rest ??= new Float32Array(g.getAttribute("position").array));
 
 /**
  * 点を椎体に結び付ける重み。上下の椎体中心の間で、高さに応じてなめらかに移る (姿勢が変わっても折れ目ができない)。
@@ -57,6 +89,7 @@ export class Structures {
   private shown: StructureId[] = [];
   private labelLevel?: string;
   private key = "";
+  private opened: { craniectomy?: boolean; showResected?: boolean } = {};
 
   constructor(
     private readonly atlas: Atlas,
@@ -67,8 +100,9 @@ export class Structures {
   }
 
   /** labelLevel: 名前を付ける高さの椎骨。省くと構造ごとの既定 */
-  show(ids: StructureId[], locale: Locale, labelLevel?: string): void {
+  show(ids: StructureId[], locale: Locale, labelLevel?: string, opened: { craniectomy?: boolean; showResected?: boolean } = {}): void {
     this.shown = ids;
+    this.opened = opened;
     this.labelLevel = labelLevel;
     // 左右の両方を出すときは、ラベルは左だけ
     const labelled = (id: StructureId) => !(id.endsWith("_R") && ids.includes(id.replace(/_R$/, "_L") as StructureId));
@@ -82,6 +116,7 @@ export class Structures {
         this.key = "";
       }
     }
+    this.openOcciput();
     for (const id of ids) {
       if (this.items.has(id) || this.loading.has(id) || !this.atlas.structure(id)) continue;
       this.loading.add(id);
@@ -89,12 +124,45 @@ export class Structures {
         .then((geom) => {
           if (!geom) return;
           this.add(id, geom);
-          this.show(this.shown, locale, this.labelLevel);
+          this.show(this.shown, locale, this.labelLevel, this.opened);
           this.onLoad();
         })
         .catch((e) => console.error(e))
         .finally(() => this.loading.delete(id));
     }
+  }
+
+  /** 大後頭孔の減圧があれば、後頭骨を切り取ったあとの形に替える */
+  private openOcciput(): void {
+    const it = this.items.get("occiput");
+    if (!it) return;
+    const open = !!this.opened.craniectomy;
+    if (open && !it.cut) {
+      const whole = it.mesh.geometry;
+      // 姿勢で動かす前の位置で切る
+      const src = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(it.rest, 3)).setIndex(whole.index);
+      src.computeVertexNormals();
+      const parts = craniectomy(this.atlas, src);
+      const [keep, removed] = [parts.get("keep"), parts.get("removed")];
+      if (!keep || !removed) return;
+      for (const g of [keep, removed]) {
+        restOf(g);
+        g.userData.normal = new Float32Array(g.getAttribute("normal").array);
+      }
+      const gone = new THREE.Mesh(removed, MATERIALS.resected());
+      gone.name = "occiput-removed";
+      gone.frustumCulled = false;
+      this.group.add(gone);
+      it.cut = { whole, keep, gone };
+    }
+    if (!it.cut) return;
+    const geom = open ? it.cut.keep : it.cut.whole;
+    if (it.mesh.geometry !== geom) {
+      it.mesh.geometry = geom;
+      it.rest = restOf(geom);
+      this.key = "";
+    }
+    it.cut.gone.visible = open && it.mesh.visible && this.opened.showResected !== false;
   }
 
   get labels(): CSS2DObject[] {
@@ -105,7 +173,7 @@ export class Structures {
     const { kind } = this.atlas.structure(id)!;
     const muscle = kind === "muscle";
     const mat = new THREE.MeshStandardMaterial({ color: COLOR[kind], roughness: muscle ? 0.8 : kind === "bone" ? 0.65 : 0.45, side: THREE.DoubleSide, transparent: muscle, opacity: muscle ? 0.72 : 1 });
-    const rest = new Float32Array(geom.getAttribute("position").array);
+    const rest = restOf(geom);
     const mesh = new THREE.Mesh(geom, mat);
     mesh.name = id;
     if (kind === "bone") mesh.userData.bony = true;
@@ -157,14 +225,27 @@ export class Structures {
       return out;
     };
     const q = new THREE.Vector3();
-    for (const it of items) {
-      const attr = it.mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
-      for (let i = 0; i < it.rest.length; i += 3) {
-        place(it.rest[i], it.rest[i + 1], it.rest[i + 2], q);
+    const move = (geom: THREE.BufferGeometry) => {
+      const rest = restOf(geom);
+      const attr = geom.getAttribute("position") as THREE.BufferAttribute;
+      for (let i = 0; i < rest.length; i += 3) {
+        place(rest[i], rest[i + 1], rest[i + 2], q);
         attr.setXYZ(i / 3, q.x, q.y, q.z);
       }
       attr.needsUpdate = true;
-      it.mesh.geometry.computeVertexNormals();
+      const normal = geom.userData.normal as Float32Array | undefined;
+      if (!normal) return geom.computeVertexNormals();
+      // 切り分けた後頭骨は頂点を共有しないので、もとの法線を環椎と一緒に回す
+      const out = geom.getAttribute("normal") as THREE.BufferAttribute;
+      for (let i = 0; i < normal.length; i += 3) {
+        q.set(normal[i], normal[i + 1], normal[i + 2]).transformDirection(mats[0]);
+        out.setXYZ(i / 3, q.x, q.y, q.z);
+      }
+      out.needsUpdate = true;
+    };
+    for (const it of items) {
+      move(it.mesh.geometry);
+      if (it.cut?.gone.visible) move(it.cut.gone.geometry);
       place(...it.labelAt, it.label.position);
     }
   }
@@ -172,7 +253,8 @@ export class Structures {
   dispose(): void {
     this.group.removeFromParent();
     for (const it of this.items.values()) {
-      it.mesh.geometry.dispose();
+      for (const g of it.cut ? [it.cut.whole, it.cut.keep, it.cut.gone.geometry] : [it.mesh.geometry]) g.dispose();
+      (it.cut?.gone.material as THREE.Material | undefined)?.dispose();
       (it.mesh.material as THREE.Material).dispose();
       it.label.element.remove();
     }

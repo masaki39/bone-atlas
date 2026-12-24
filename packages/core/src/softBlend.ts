@@ -12,7 +12,7 @@ export const spanAt = (s: Span | undefined, k: number): number => (s ? s[0] + (s
  */
 export interface SoftBlend {
   spec: SoftTissueSpec;
-  /** 大きさ。名前は `hernia-L4`・`flavum-L4`・`mass-0`・`opll`・`epidural`・`dish` */
+  /** 大きさ。名前は `hernia-L4`・`flavum-L4`・`mass-0`・`opll`・`epidural`・`dish`・`syrinx`・`tonsils`・`duraplasty` */
   grow: Map<string, Span>;
   /** to では無くなるもの (薄れて消える)。椎間板は `disc-L4` */
   leaving: Set<string>;
@@ -20,6 +20,8 @@ export interface SoftBlend {
   press: Map<string, Span>;
   /** 脊髄・硬膜管の残存径 (高位 → 割合) */
   cord: Map<string, Span>;
+  /** 小脳扁桃の先端の下がり (mm) */
+  descent?: Span;
   /** 色と膨らみが変わる椎間板 (上位椎 ID → 前後の状態) */
   discs: Map<string, [DiscState, DiscState]>;
 }
@@ -61,6 +63,10 @@ export function blendSoft(from: SoftTissueSpec, to: SoftTissueSpec): SoftBlend {
   const [epidural] = merge(from.epidural ? [from.epidural] : [], to.epidural ? [to.epidural] : [], () => true, () => "epidural", (x) => x.thickness);
   const [dish] = merge(from.dish ? [from.dish] : [], to.dish ? [to.dish] : [], () => true, () => "dish", () => 1);
 
+  const [syrinx] = merge(from.syrinx ? [from.syrinx] : [], to.syrinx ? [to.syrinx] : [], () => true, () => "syrinx", (x) => x.width);
+  const [tonsils] = merge(from.tonsils ? [from.tonsils] : [], to.tonsils ? [to.tonsils] : [], () => true, () => "tonsils", () => 1);
+  const [duraplasty] = merge(from.duraplasty ? [true] : [], to.duraplasty ? [true] : [], () => true, () => "duraplasty", () => 1);
+
   const press: SoftBlend["press"] = new Map();
   let roots = from.roots;
   if (from.roots?.length && to.roots?.length) {
@@ -85,5 +91,5 @@ export function blendSoft(from: SoftTissueSpec, to: SoftTissueSpec): SoftBlend {
     if (a !== b && !to.removed?.includes(j)) discs.set(j, [a, b]);
   }
 
-  return { spec: { ...from, hernias, flavum, masses, opll, epidural, dish, roots }, grow, leaving, press, cord, discs };
+  return { spec: { ...from, hernias, flavum, masses, opll, epidural, dish, syrinx, tonsils, duraplasty, roots }, grow, leaving, press, cord, discs, descent: from.tonsils && to.tonsils ? [from.tonsils.descent, to.tonsils.descent] : undefined };
 }

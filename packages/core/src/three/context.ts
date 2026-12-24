@@ -61,6 +61,11 @@ export const MATERIALS = {
   pannus: () => new THREE.MeshStandardMaterial({ color: 0xd98a6b, roughness: 0.7 }),
   /** 脊髄の中の出血とむくみ */
   contusion: () => new THREE.MeshStandardMaterial({ color: 0xc23a2b, roughness: 0.7 }),
+  /** 脊髄の中の空洞にたまった髄液 */
+  syrinx: () => new THREE.MeshStandardMaterial({ color: 0x3f86d6, roughness: 0.35 }),
+  cerebellum: () => new THREE.MeshStandardMaterial({ color: 0xd9a08f, roughness: 0.7 }),
+  /** 硬膜の継ぎ当て */
+  duraPatch: () => new THREE.MeshStandardMaterial({ color: 0xe6dcc0, roughness: 0.8, side: THREE.DoubleSide }),
   cyst: () => new THREE.MeshStandardMaterial({ color: 0x35b8a6, roughness: 0.35 }),
   abscess: () => new THREE.MeshStandardMaterial({ color: 0xb9c24a, roughness: 0.6, transparent: true, opacity: 0.9 }),
   graft: () => new THREE.MeshStandardMaterial({ color: 0xd9824a, roughness: 0.9, transparent: true }),

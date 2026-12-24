@@ -178,6 +178,20 @@ export interface EpiduralSpec {
   thickness: number;
 }
 
+/** 脊髄の中に髄液がたまった空洞 (脊髄空洞症)。from から to まで脊髄の中心に沿う */
+export interface SyrinxSpec {
+  from: string;
+  to: string;
+  /** 脊髄の太さに対する空洞の太さ (0–1) */
+  width: number;
+}
+
+/** 小脳扁桃。大後頭孔より上なら正常、5 mm 以上下がるとキアリ奇形 I 型 */
+export interface TonsilSpec {
+  /** 大後頭孔の前後の縁を結ぶ線 (McRae 線) から先端までの距離 (mm)。負で線より上 */
+  descent: number;
+}
+
 export interface LigamentSpec {
   /** 椎間 (上位椎 ID) */
   joint: string;
@@ -249,6 +263,14 @@ export interface SoftTissueSpec {
   opll?: OpllSpec;
   /** 脊柱管の後方に縦に広がる硬膜外の血腫・膿瘍 */
   epidural?: EpiduralSpec;
+  /** 脊髄の中の空洞 */
+  syrinx?: SyrinxSpec;
+  /** 小脳扁桃 */
+  tonsils?: TonsilSpec;
+  /** 大後頭孔の減圧: 後縁から後頭骨を切り取る (structures に occiput が要る) */
+  craniectomy?: boolean;
+  /** 大後頭孔から環椎の高さの硬膜を開き、継ぎ当てを縫い付けて広げる */
+  duraplasty?: boolean;
   /** 黄色靱帯骨化 / 肥厚 */
   flavum?: LigamentSpec[];
   /** DISH: 前縦靱帯の連続した骨化 (右前方) */
