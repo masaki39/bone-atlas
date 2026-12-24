@@ -16,10 +16,12 @@ import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl } from "
 import { useLocale } from "@/lib/i18n";
 
 const ALL_GROUPS = ["pelvis", "femur", "leg", "foot", "shoulder", "forearm", "hand", "lumbar", "thoracic", "cervical"];
-const PLAY_MS = 2200;
+const PLAY_MS = 3000;
 /** 手順のある術式: 1 段階の動きと、次の段階へ進む前に止めて見せる時間 */
-const STEP_MS = 1500;
-const STEP_PAUSE_MS = 700;
+const STEP_MS = 2400;
+const STEP_PAUSE_MS = 600;
+/** 1 コマに進める時間の上限。描くのに時間のかかったコマの分は待たせる (動きが飛んで見えないように) */
+const MAX_FRAME_MS = 50;
 /** 再生の前に「前」の状態を見せておく時間 */
 const HOLD_MS = 600;
 /** 動画の最後に「後」の状態を見せておく時間 */
@@ -45,10 +47,6 @@ const SHORTCUTS: { keys: string[]; en: string; ja: string }[] = [
   { keys: ["/"], en: "Search the list", ja: "一覧を検索" },
   { keys: ["?"], en: "This help", ja: "このヘルプ" },
 ];
-
-const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
-/** ease の逆: 途中から再生を続けるときの時刻 */
-const easeInverse = (e: number) => (e < 0.5 ? Math.sqrt(e / 2) : 1 - Math.sqrt((1 - e) / 2));
 
 export function Cases() {
   // 症例は URL が正。戻る・進むでも追従する
@@ -140,20 +138,25 @@ export function Cases() {
       const ms = moves > 1 ? STEP_MS : PLAY_MS;
       // 段階の終わりで止めていたら、次の段階から始める
       let move = Math.min(moves - 1, Math.floor(from * moves + 0.005));
-      let k0 = easeInverse(Math.max(0, from * moves - move));
+      let k = Math.max(0, from * moves - move);
       let hold = from > 0 ? 0 : HOLD_MS;
-      let t0: number | null = null;
+      let last: number | null = null;
       const frame = (now: number) => {
         if (id !== run.current) return onEnd?.(false);
-        t0 ??= now;
-        const k = Math.min(1, k0 + Math.max(0, now - t0 - hold) / ms);
-        if (k > k0) seek((move + ease(k)) / moves);
+        const dt = Math.min(MAX_FRAME_MS, Math.max(0, now - (last ?? now)));
+        last = now;
+        if (hold > 0) hold -= dt;
+        else {
+          // 緩急は seekScene が付ける
+          k = Math.min(1, k + dt / ms);
+          if (dt) seek((move + k) / moves);
+        }
         if (k >= 1) {
           if (++move >= moves) {
             setMode("after");
             return onEnd?.(true);
           }
-          [k0, hold, t0] = [0, STEP_PAUSE_MS, now];
+          [k, hold] = [0, STEP_PAUSE_MS];
         }
         requestAnimationFrame(frame);
       };

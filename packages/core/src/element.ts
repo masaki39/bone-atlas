@@ -124,7 +124,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>): void {
         for (let i = 0; i < moves; i++) {
           if (stale()) return;
           say(name(i));
-          await viewer.animateScene(stages[i], stages[i + 1], text.steps ? 1500 : 2400);
+          await viewer.animateScene(stages[i], stages[i + 1], text.steps ? 2400 : 3000);
           await wait(i < moves - 1 ? 700 : 0);
         }
         if (stale()) return;

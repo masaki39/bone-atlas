@@ -96,6 +96,20 @@ export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
   return fromLocal(f, [nl, nu, na]);
 }
 
+/** 1 つの椎骨に重ねた変形 (つぶれと終板の破壊など) を順に当てる。終板の破壊はもとの形での深さなので先に当てる。 */
+export function morphPointAll(specs: MorphSpec[], f: VertebraFrame, p: Vec3): Vec3 {
+  if (specs.length === 1) return morphPoint(specs[0], f, p);
+  for (const erosion of [true, false]) for (const s of specs) if ((s.kind === "erosion") === erosion) p = morphPoint(s, f, p);
+  return p;
+}
+
+/** 椎骨ごとに、当てる変形をまとめる */
+export function morphsByBone(morphs: MorphSpec[] = []): Map<string, MorphSpec[]> {
+  const by = new Map<string, MorphSpec[]>();
+  for (const m of morphs) by.set(m.bone, [...(by.get(m.bone) ?? []), m]);
+  return by;
+}
+
 /** 変形によって、その椎骨より上が受ける動き (上位の脊柱は潰れた上終板に乗る)。 */
 export function morphUpperMotion(spec: MorphSpec, f: VertebraFrame): { hinge: Vec3; flexion: number; drop: number; /** 前後の軸まわりの傾き (度)。+: 右が下がる */ lateral?: number } {
   const h = f.height;

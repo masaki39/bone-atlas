@@ -933,6 +933,11 @@ export class Implants {
     this.moving.push({ object, base: object.position.clone(), out });
   }
 
+  /** 動きに合わせて入ってくる・ふくらむものがあるか */
+  get slides(): boolean {
+    return this.moving.length + this.growing.size > 0;
+  }
+
   /** 入ってくる途中の位置にする (0 = 術野の外、1 = 置き終わり)。 */
   enter(t: number): void {
     for (const m of this.moving) m.object.position.copy(m.base).addScaledVector(m.out, 1 - t);
