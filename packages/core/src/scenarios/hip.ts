@@ -1,5 +1,5 @@
 import { SNAP_FLEXION } from "../flexors";
-import { lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -37,6 +37,10 @@ const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion
 
 /** 転子下骨折 (左)。近位の骨片を引く筋も写す */
 /** 大腿骨 (転子下) の転移 */
+/** 大腿骨近位の前半分を外して、頸部の中を見せる (左) */
+const NECK_WINDOW: SceneSpec = { soft: none, showResected: false, heading: 0, fractures: [neckWindow("L")] };
+const OSTEOID: SceneSpec = { ...NECK_WINDOW, implants: [{ kind: "osteoidOsteoma", side: "L" }] };
+const OSTEOID_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_neck_screw1_entry_L"];
 const METASTASIS: SceneSpec = { soft: none, showResected: false, fractures: [lyticFemur("L")], implants: [{ kind: "femoralMetastasis", side: "L" }] };
 const SUB_FOCUS = ["iliac_crest_top_L", "femoral_head_apex_L", "greater_trochanter_L", "femoral_nail_end_L"];
 const SUB_DISPLACED = subtrochantericFracture("L", { flexion: 30, abduction: 14, external: 15, shortening: 20, medial: 12 });
@@ -2574,6 +2578,50 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "A review of 689 hips treated by endoscopy found recurrence in 1.0% and repeat surgery in 0.15%, although success ranged from 75 to 100% between reports",
         "Cutting too much can weaken hip abduction",
       ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size of the diamond and the position of the parted fibres", "The course, width and thickness of the band. The gluteus maximus, tensor fasciae latae and the thinner rest of the band are not drawn", "The angle of hip flexion (40°). The angle at which it snaps differs between people"] },
+  },
+  {
+    id: "femoral-neck-osteoid-osteoma",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "大腿骨頸部の類骨骨腫 (左)",
+    name_en: "Osteoid osteoma of the femoral neck (left)",
+    summary: "骨を作る小さな良性の腫瘍。丸い芯 (紫) のまわりの骨が硬くなる (白)。中が見えるように、大腿骨の前半分を外して前から見た図。",
+    points: ["夜に強くなる痛みが、消炎鎮痛薬 (NSAID) で早く和らぐのが特徴。芯が作るプロスタグランジンによると考えられている", "芯はふつう 1.5 cm より小さい。良性の骨腫瘍の約 10% を占める", "関節の中 (頸部) ではまわりの骨があまり硬くならず、関節に水がたまったり滑膜が腫れたりするため、ほかの病気と間違えやすい", "芯を見つけるには薄いスライスの CT がよい。MRI では骨のむくみだけが目立ち、芯が分からないことがある", "6〜15 年で自然に治ることもあるが、いつ治るかは予測できない"],
+    groups: GROUPS,
+    focus: OSTEOID_FOCUS,
+    hidden: ["hip_L", "hip_R", "femur_R", "sacrum", "L5"],
+    view: "anterior",
+    measures: [],
+    before: NECK_WINDOW,
+    after: OSTEOID,
+    beforeLabel: "正常",
+    afterLabel: "類骨骨腫",
+    assumptions: ["芯の位置 (頸部の内下方) と大きさ (直径 8 mm)", "まわりの硬くなった骨の範囲。関節の中では、はっきりしないことも多い"],
+    en: { name: "Osteoid osteoma of the femoral neck (left)", summary: "A small benign bone-forming tumour. The bone around its round core, the nidus (purple), becomes dense (white). The front half of the femur is removed to show the inside, seen from the front.", points: ["The typical pain is worse at night and quickly eased by anti-inflammatory drugs (NSAIDs). Prostaglandins made by the nidus are thought to cause it", "The nidus is usually smaller than 1.5 cm. The tumour accounts for about 10% of benign bone tumours", "Inside a joint, as in the femoral neck, there is little surrounding dense bone. Fluid and synovitis can make it look like another disease", "Thin-slice CT is best for finding the nidus. MRI may show only marrow oedema", "It can resolve by itself over 6 to 15 years, but when this will happen cannot be predicted"], beforeLabel: "Normal", afterLabel: "Osteoid osteoma", assumptions: ["The position (lower inner part of the neck) and size (8 mm across) of the nidus", "The extent of the surrounding dense bone, which is often faint inside a joint"] },
+  },
+  {
+    id: "osteoid-osteoma-ablation",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "類骨骨腫のラジオ波焼灼 (左大腿骨頸部)",
+    name_en: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)",
+    summary: "CT で見ながら、外側の皮質から芯まで針を進め、電極の先で芯を焼く (橙は焼ける範囲)。大腿骨の前半分を外して前から見た図。",
+    points: ["針を芯の真ん中に置けるかどうかが結果を左右する。87 人の報告では、針の位置が不十分だった 9 人は全員が再発した", "電極の先を約 90℃ に保ち、6 分ほど焼く。焼く前に組織を採って診断を確かめることが多い", "関節を貫くと軟骨を傷めたり関節炎を起こしたりするおそれがあるので、関節の外から入れる", "210 人を長く追った報告では、95.2% が再発なく経過した。若い人ほど再発しやすい", "芯が残って再発しても、もう一度焼くことができる"],
+    groups: GROUPS,
+    focus: OSTEOID_FOCUS,
+    hidden: ["hip_L", "hip_R", "femur_R", "sacrum", "L5"],
+    view: "anterior",
+    measures: [],
+    before: OSTEOID,
+    after: { ...OSTEOID, implants: [...OSTEOID.implants!, { kind: "ablationNeedle", side: "L" }, { kind: "ablationElectrode", side: "L" }] },
+    steps: () => [{ ...OSTEOID, implants: [...OSTEOID.implants!, { kind: "ablationNeedle", side: "L" }] }],
+    stepLabels: ["外側の皮質から、芯の手前まで針を進める", "針の中に電極を通し、先を芯に置いて焼く"],
+    beforeLabel: "治療前",
+    afterLabel: "焼灼",
+    assumptions: [STEP_ASSUMPTION, "芯の位置と大きさ、まわりの硬くなった骨の範囲", "針を入れる位置と向き、太さ (3 mm)", "焼ける範囲 (直径 13 mm)。電極の種類で変わる"],
+    en: { name: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)", summary: "Under CT guidance a needle is passed through the lateral cortex to the nidus, which is then heated with an electrode (orange: heated zone). The front half of the femur is removed; seen from the front.", points: ["Placing the needle in the centre of the nidus is critical. In a series of 87 patients, all 9 with poor needle position had a recurrence", "The electrode tip is kept at about 90 °C for around 6 minutes. A tissue sample is often taken first to confirm the diagnosis", "The needle is kept out of the joint to avoid damaging cartilage or causing joint inflammation", "In a long follow-up of 210 patients, 95.2% had no recurrence. Younger patients are more likely to have one", "If part of the nidus remains and the pain returns, ablation can be repeated"], beforeLabel: "Before treatment", afterLabel: "Ablation", steps: ["Advance the needle through the lateral cortex to the edge of the nidus", "Pass the electrode through the needle into the nidus and heat it"], assumptions: [STEP_ASSUMPTION_EN, "The position and size of the nidus and the extent of the dense bone", "The entry point, direction and size (3 mm) of the needle", "The heated zone (13 mm across), which depends on the electrode"] },
   },
   {
     id: "femoral-metastasis",

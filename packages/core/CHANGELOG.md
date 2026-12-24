@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `femoral-neck-osteoid-osteoma`, `osteoid-osteoma-ablation`. Implants `osteoidOsteoma`, `ablationNeedle`, `ablationElectrode`; `neckWindow(side)` opens the front of the proximal femur.
 - `epl-rupture`, `eip-to-epl-transfer`. Joint ligament kind `thumbExtensor` (`torn` / `moved`), `thumbDroop(side, flexion)` and landmarks `epl1`–`epl15`, `eip1`–`eip9`, `eip_moved1`–`eip_moved8`.
 - `lesser-tuberosity-fracture`, `lesser-tuberosity-fixation`. `lesserTuberosityFracture(side, amount)`; `subscapularis` with `moved` follows the fragment.
 - `femoral-metastasis`, `prophylactic-femoral-nailing`. `lyticFemur(side)` and `femoralMetastasis`.
