@@ -1,6 +1,6 @@
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
+import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
@@ -58,6 +58,16 @@ const TB_T11: SceneSpec = {
     cordCompression: { T11: 0.5, T12: 0.5 },
   },
   tint: { T11: BONE_TINT, T12: BONE_TINT },
+};
+
+/** 強直性脊椎炎の背骨 (胸椎の後弯が強く、腰椎の前弯が減っている)。gap: T11/12 が前へ口を開いた角度 */
+const bamboo = (gap: number): SceneSpec => ({
+  pose: mergePoses(changeLordosis(-22), changeKyphosis(12), { joints: { T11: { flexion: -gap, discHeight: gap * 0.05 } } }),
+  soft: { ankylosed: vertebraRange("T4", "L5").filter((j) => j !== "T11" || !gap), ...(gap ? { removed: ["T11"] } : {}) },
+});
+const BAMBOO_FRACTURE: SceneSpec = {
+  pose: bamboo(16).pose,
+  soft: { ...bamboo(16).soft, epidural: { from: "T10", to: "L1", tissue: "hematoma", thickness: 4 }, cordCompression: { T11: 0.8, T12: 0.7 } },
 };
 
 const HIGH_GRADE_L5: SceneSpec = {
@@ -129,6 +139,73 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["Depth of endplate destruction (28% and 32% of the body height), disc collapse (80%) and added flexion (10°)", "Size and position of the abscess"],
     },
     assumptions: ["終板破壊の深さ (椎体高の 28%・32%)、椎間板高の減少 (80%)、加えた屈曲 (10°)", "膿瘍の大きさと位置"],
+  },
+  {
+    id: "ankylosed-spine-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    name_ja: "強直した背骨の骨折 (T11/12、伸展型)",
+    name_en: "Fracture of the ankylosed spine T11/12 (extension type)",
+    summary: "強直性脊椎炎などで骨になってつながった背骨が、転んで反らされ、椎間板の高さで前から後ろまで折れる。前が口を開き、脊柱管のうしろに血腫 (赤) がたまる。正中で切って左から見た図。",
+    points: [
+      "立った高さから転ぶような軽いけがでも折れる。長い 1 本の骨になって衝撃を逃がせず、骨ももろくなっているため",
+      "約 75% は反らされて起こる。もともとの後弯のため、体を反らす力を受けやすい",
+      "前から後ろまで全部が折れ、とても不安定。診断が遅れやすく、最大 15% であとから麻痺が進むとされる",
+      "もとの腰や背中の痛みと区別しにくい。軽いけがでも新しい痛みがあれば CT を撮り、神経の症状があれば MRI も加える",
+      "後弯のある人をまっすぐ仰向けに寝かせると、骨折が開いて脊髄を傷めるおそれがある。もとの姿勢に合わせて枕などで支える",
+    ],
+    groups: TL,
+    focus: vertebraRange("T8", "L2"),
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [L.localKyphosis("T11", "T12")],
+    before: bamboo(0),
+    after: BAMBOO_FRACTURE,
+    beforeLabel: "強直した背骨",
+    afterLabel: "骨折",
+    assumptions: ["もとの後弯と腰椎の前弯の減り方", "骨折の高さ (T11/12。実際は頸椎に多い) と、前の開き (16°)", "血腫の範囲と厚さ (最大 4 mm)、硬膜管の圧迫の強さ", "椎弓と椎間関節の骨折線、靱帯の骨化は描いていない"],
+    en: { name: "Fracture of the ankylosed spine T11/12 (extension type)", summary: "A spine fused into bone, as in ankylosing spondylitis, is bent backwards in a fall and breaks from front to back at the level of a disc. The front gapes open and blood (red) collects behind the dura. Cut in the midline and seen from the left.", points: [
+        "Even a fall from standing height can break it: the spine acts as one long bone that cannot absorb impact, and the bone is brittle",
+        "About 75% are extension injuries, because the existing kyphosis exposes the spine to a backward-bending force",
+        "The break runs through all columns and is highly unstable. Diagnosis is often late, and up to 15% are said to worsen neurologically afterwards",
+        "The pain is easily mistaken for the usual back pain. New pain after even a minor injury calls for CT, with MRI added when there are neurological signs",
+        "Laying a person with kyphosis flat on the back can open the fracture and injure the cord. Support them in their usual posture",
+      ], beforeLabel: "Ankylosed spine", afterLabel: "Fracture", assumptions: ["The existing kyphosis and loss of lumbar lordosis", "The level (T11/12; the neck is affected more often) and the opening at the front (16°)", "The extent and thickness (up to 4 mm) of the haematoma and the degree of dural compression", "Fracture lines through the laminae and facet joints and the ossified ligaments are not drawn"] },
+  },
+  {
+    id: "ankylosed-spine-long-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "thoracic",
+    name_ja: "強直した背骨の骨折の長い後方固定 (T9–L2)",
+    name_en: "Long posterior fixation for a fracture of the ankylosed spine, T9–L2",
+    summary: "強直した背骨の骨折を、もとの後弯の角度まで閉じ、骨折の上下 3 椎ずつのスクリューとロッドで長く固定する。皮膚の小さな切開から筒を通して入れる方法の図。",
+    points: [
+      "骨折の上下が長いてこになって大きな力がかかり、骨ももろい。そのため上下 3 椎以上にスクリューを入れて、力を分ける",
+      "無理にまっすぐにせず、骨折の前の後弯に戻す。手術台でうつ伏せにするときも、後弯に合わせて体を支える",
+      "小さな切開から入れる方法は、切り開く方法と結果が同じくらいで、手術時間が短く出血が少ないとされる",
+      "脊髄が血腫や骨で押されているときは、椎弓を切り取って圧迫を除く手術を加える (この図には無い)",
+      "高齢で持病のある人が多く、肺炎などの合併症に注意する",
+    ],
+    groups: TL,
+    focus: vertebraRange("T8", "L3"),
+    view: "left",
+    measures: [L.localKyphosis("T11", "T12")],
+    before: { ...BAMBOO_FRACTURE, soft: bamboo(16).soft },
+    after: { pose: bamboo(2).pose, soft: bamboo(2).soft, ghost: ["T10", "T11", "T12", "L1"], implants: percutaneous(vertebraRange("T9", "L2")) },
+    steps: (before, after) => fixationSteps(before, after, "after"),
+    stepLabels: ["皮膚の小さな切開から、上下 3 椎ずつにスクリューを入れる", "もとの後弯の角度まで、開いた骨折を閉じる", "両側のロッドで長く固定する"],
+    beforeLabel: "骨折",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "固定する範囲 (T9–L2)", "手術前の開き (16°) と、閉じたあとに残る開き (2°)", "脊柱管の血腫は、この図では描いていない"],
+    en: { name: "Long posterior fixation for a fracture of the ankylosed spine, T9–L2", summary: "The fracture of the ankylosed spine is closed back to its original kyphosis and held with a long construct, with screws in three vertebrae above and three below. The screws are drawn going in through tubes from small skin incisions.", points: [
+        "The fused segments above and below act as long levers and the bone is brittle, so screws in at least three vertebrae on each side share the load",
+        "The spine is returned to its kyphosis from before the fracture, not forced straight. The body is also supported to match the kyphosis on the operating table",
+        "Percutaneous fixation is reported to give results similar to open surgery with a shorter operation and less blood loss",
+        "When a haematoma or bone presses on the cord, a laminectomy is added (not drawn here)",
+        "Many patients are older with other illnesses; watch for complications such as pneumonia",
+      ], steps: ["Insert screws into three vertebrae above and three below through small skin incisions", "Close the gap back to the original kyphosis", "Fix it with long rods on both sides"], beforeLabel: "Fracture", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The levels fixed (T9–L2)", "The gap before surgery (16°) and the gap left after closing it (2°)", "The haematoma in the canal is not drawn here"] },
   },
   {
     id: "spinal-tuberculosis",

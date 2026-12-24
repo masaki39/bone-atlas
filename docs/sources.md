@@ -763,6 +763,13 @@
 | 同 カーブの変化 | 57 人。51° → 24.6° (直後) → 16.3° (1 年) → 23° (最後) | 一致 (全文) | [PMC7954148](https://pmc.ncbi.nlm.nih.gov/articles/PMC7954148) |
 | 同 合併症 | ひもの断裂 21.9%、過矯正 約 11.4% | 一致 (全文) | [PMC10587225](https://pmc.ncbi.nlm.nih.gov/articles/PMC10587225) |
 | 同 後方固定との比較 | 再手術が多い。大きい・硬いカーブや成長の終わりでは後方固定が標準 | 一致 (全文) | [PMC12525045](https://pmc.ncbi.nlm.nih.gov/articles/PMC12525045) |
+| 強直した背骨の骨折の起こり方 | 軽いけが (立位からの転倒など)。約 75% は過伸展。長いてこと骨粗鬆症 | 一致 (全文) | [PMC3263739](https://pmc.ncbi.nlm.nih.gov/articles/PMC3263739) |
+| 同 折れる場所 | 多くは椎間板を通る。過伸展型 (AO B3) が最多 | 一致 (全文) | [PMC12775638](https://pmc.ncbi.nlm.nih.gov/articles/PMC12775638)・[PMC13277073](https://pmc.ncbi.nlm.nih.gov/articles/PMC13277073) |
+| 同 あとからの神経の悪化 | 最大 15% | 一致 (全文) | [PMC3263739](https://pmc.ncbi.nlm.nih.gov/articles/PMC3263739) |
+| 同 画像 | CT を基本に、神経の症状があれば MRI を加える | 一致 (全文) | [PMC11052905](https://pmc.ncbi.nlm.nih.gov/articles/PMC11052905) |
+| 同 体位 | 仰向けに寝かせると骨折が開き、神経を傷めるおそれ | 一致 (全文) | [PMC3263739](https://pmc.ncbi.nlm.nih.gov/articles/PMC3263739) |
+| 同 固定の長さ | 上下 3 椎以上 | 一致 (全文) | [PMC11052905](https://pmc.ncbi.nlm.nih.gov/articles/PMC11052905) |
+| 同 経皮的な固定 | 開く方法と結果は同程度で、速く、出血が少ない | 一致 (全文) | [PMC11052905](https://pmc.ncbi.nlm.nih.gov/articles/PMC11052905) |
 
 ## 作者が確認した推定値
 
