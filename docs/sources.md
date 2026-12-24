@@ -921,6 +921,13 @@
 | 距骨体部骨折の骨壊死 | ずれなし 5〜44%、ずれあり最大 50%。ずれなしは保存治療もできる | 一致 (全文) | [PMC8393919](https://pmc.ncbi.nlm.nih.gov/articles/PMC8393919) |
 | 距骨体部骨折の整復の質と成績 | 整復の質が機能の成績と相関 | 一致 (全文) | [PMC4783685](https://pmc.ncbi.nlm.nih.gov/articles/PMC4783685) |
 | 前額面のせん断骨折のスクリュー | 3 mm のヘッドレススクリュー、三角靱帯の血管を守る (症例報告) | 一致 (全文) | [PMC13030442](https://pmc.ncbi.nlm.nih.gov/articles/PMC13030442) |
+| 垂直剪断型の割合と第5腰椎の横突起 | 骨盤輪損傷の 14%。回旋・上下に不安定で固定が要る。横突起の裂離は腸腰靱帯の断裂のしるし | 一致 (全文) | [PMC8870907](https://pmc.ncbi.nlm.nih.gov/articles/PMC8870907) |
+| 第5腰椎の横突起骨折と骨盤の不安定性 | 関連の有無は報告によって分かれる | 検索の要約で確認 (多変量解析の文は未確認) | [PMC6834465](https://pmc.ncbi.nlm.nih.gov/articles/PMC6834465) |
+| Tile C の死亡率 | 10% を超える | 一致 (全文) | [PMC12574301](https://pmc.ncbi.nlm.nih.gov/articles/PMC12574301) |
+| 三角固定の適応 | 仙骨孔を通るか内側なら三角固定、外側なら腸骨仙骨スクリューか三角固定。前方の固定を合わせる | 一致 (全文) | [PMC10764139](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764139) |
+| 三角固定の荷重の伝わり方と器具の突出 | 腰椎から腸骨へ直接伝わる。低い位置から入れると突出しにくい。半年で抜ける | 一致 (全文) | [PMC9249073](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249073) |
+| 三角固定の抜釘 | 21 人中 15 人が 1〜2 年後に抜去 | 一致 (全文) | [PMC9811800](https://pmc.ncbi.nlm.nih.gov/articles/PMC9811800) |
+| 大腿骨遠位の牽引で上へのずれを戻す | 同じ | 一致 (全文) | [PMC9912183](https://pmc.ncbi.nlm.nih.gov/articles/PMC9912183) |
 
 ## 作者が確認した推定値
 
