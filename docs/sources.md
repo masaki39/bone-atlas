@@ -1212,6 +1212,10 @@
 | 同 2 回に分ける目安 | 骨孔の拡大 12〜14 mm 超、骨孔の重なり、感染・拘縮。骨を詰めて約 6 か月待つ | 一致 (全文)。13 mm (大腿骨)・16 mm (脛骨) とする総説もある | [PMC9596458](https://pmc.ncbi.nlm.nih.gov/articles/PMC9596458/)、[PMC12938237](https://pmc.ncbi.nlm.nih.gov/articles/PMC12938237/) |
 | 同 成績と脛骨の傾き | 成功 70〜80%。後ろ下がりの傾き 12° 超で骨切りを考える | 一致 (全文) | [PMC12938237](https://pmc.ncbi.nlm.nih.gov/articles/PMC12938237/) |
 | 同 古い骨孔の位置と太さ | もとの付着部より約 10 mm 前と上。最大の直径は大腿骨 11 mm、脛骨 13 mm | 推定 (図示のための例) | — |
+| 脚長差 膝のまわりの成長 | 1 年に大腿骨遠位 9 mm、脛骨近位 6 mm (White-Menelaus 法)。1 年以上の成長が残っていること | 一致 (全文) | [PMC9166257](https://pmc.ncbi.nlm.nih.gov/articles/PMC9166257/) |
+| 同 治療の目安 | 2 cm まで治療なし・中敷き、2〜5 cm は成長の抑制、5 cm 超は延長 | 2〜5 cm は一致 (全文)。ほかは検索の抜粋。延長を 4 cm からとする文献もある | [PMC11257069](https://pmc.ncbi.nlm.nih.gov/articles/PMC11257069/) |
+| 経皮的骨端線成長抑制術 (PETS) | スクリューは 7.3 mm、ねじ山 32 mm。平行に入れるときは内外側 1/3 の境目を貫く。角度の変形 4% | 一致 (全文) | [PMC4619365](https://pmc.ncbi.nlm.nih.gov/articles/PMC4619365/)、[PMC11257069](https://pmc.ncbi.nlm.nih.gov/articles/PMC11257069/) |
+| 同 差の大きさと縮まる量 | 30 mm → 5 mm (約 2 年)、大腿骨と脛骨の比 9 : 6 | 推定 (年 15 mm の概算に合わせた例) | — |
 
 ## 作者が確認した推定値
 

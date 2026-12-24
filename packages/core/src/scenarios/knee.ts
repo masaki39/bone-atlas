@@ -1,3 +1,4 @@
+import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
 import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
@@ -169,6 +170,18 @@ const ACL_FOCUS = ["acl_femur_R", "acl_femur_exit_R", "acl_tibia_entry_R"];
 /** 膝蓋骨と反対側の脚は、靱帯に重なるので出さない */
 const ACL_HIDDEN = ["patella_R", "patella_L", "femur_L", "tibia_L", "fibula_L"];
 const aclTorn: SceneSpec = { fractures: anteriorTibialTranslation("R", 7), soft: none, jointLigaments: [{ kind: "acl", side: "R", torn: true }] };
+
+/** 左が短い脚長差。差の数字は骨頭の中心から足関節の中心まで */
+const LEG_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "medial_malleolus_L", "medial_malleolus_R"];
+const KNEES_FOCUS = ["femoral_canal4_L", "femoral_canal4_R", "tibial_tuberosity_L", "tibial_tuberosity_R", "lateral_epicondyle_L", "lateral_epicondyle_R"];
+const KNEE_PLATES: SceneSpec["implants"] = (["R", "L"] as const).flatMap((side) => (["femur", "tibia"] as const).map((at) => ({ kind: "growthPlate", side, at }) as const));
+const unequalLegs = (short: number, screws = false): SceneSpec => ({
+  soft: none,
+  overlays: ["legLength"],
+  ghost: ["patella_L", "patella_R", ...(screws ? ["femur_R", "tibia_R"] : [])],
+  fractures: shortLeg("L", short),
+  implants: [...KNEE_PLATES!, ...(screws ? [{ kind: "epiphysiodesisScrews", side: "R" } as const] : [])],
+});
 
 /** 前十字靱帯の再再建 (右)。古い骨孔が見えるように骨を透かす */
 const aclRevision = (revision: AclRevisionStage, implants: SceneSpec["implants"] = []): SceneSpec => ({
@@ -2517,6 +2530,85 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "Poor placement can lead to renewed instability. Rebuilding the ligaments with a tendon graft is another option",
         "Evidence for suture buttons comes mainly from case reports, and whether they are better than screws is not settled",
       ], steps: ["Protect the nerve and push the fibular head back into place", "Drill from the fibular head through the tibia, pass the cord and secure a button at each end"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the fibular head", "The position and direction of the hole and the size of the buttons and cord", "The path of the common peroneal nerve. Moving the nerve aside during surgery is not drawn"] },
+  },
+  {
+    id: "leg-length-discrepancy",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "小児の脚長差 (左が短い)",
+    name_en: "Leg length discrepancy in a child (left short)",
+    summary: "左の脚が右より 30 mm 短い例。骨盤をまっすぐに置いて描いたので、短い脚は床から浮く。立つと骨盤が左へ傾き、背骨がそれを補って曲がる。",
+    points: [
+      "生まれつきの形成不全、骨端線の損傷や感染、骨折のあとの過成長、麻痺などで起こる",
+      "短い側の足の下に板を重ね、骨盤が水平になる厚さで差を測る。立って撮る下肢全長の X 線でも測る",
+      "治療は、成長が終わったときに予想される差で選ぶ。2 cm までは多くが治療なしか靴の中敷き、2〜5 cm は長い側の成長を止める手術、5 cm を超えれば短い側を延ばす手術を考える",
+      "脚の成長は膝のまわりの成長軟骨 (青) が大きい。1 年に大腿骨の遠位で 9 mm、脛骨の近位で 6 mm 伸びるという概算を使う",
+    ],
+    groups: [...GROUPS, "foot"],
+    focus: LEG_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: unequalLegs(0),
+    after: unequalLegs(30),
+    beforeLabel: "左右の長さが同じ",
+    afterLabel: "左が 30 mm 短い",
+    assumptions: [CHILD_BONES[0], "差の大きさ (30 mm) と、大腿骨と脛骨への分け方 (9 : 6)", "立ったときの骨盤の傾きと背骨の曲がりは描いていない"],
+    en: {
+      name: "Leg length discrepancy in a child (left short)",
+      summary: "An example in which the left leg is 30 mm shorter than the right. The pelvis is drawn level, so the short leg hangs clear of the floor. On standing, the pelvis tilts to the left and the spine curves to compensate.",
+      points: [
+        "Causes include congenital deficiency, growth plate injury or infection, overgrowth after a fracture, and paralysis",
+        "Blocks are placed under the short leg until the pelvis is level to measure the difference. Standing full-length X-rays are also used",
+        "Treatment depends on the difference predicted at the end of growth. Up to 2 cm usually needs nothing or a shoe insert, 2–5 cm is treated by stopping growth in the longer leg, and above 5 cm lengthening of the short leg is considered",
+        "Most leg growth comes from the growth plates around the knee (blue). A common estimate is 9 mm a year at the lower femur and 6 mm at the upper tibia",
+      ],
+      beforeLabel: "Equal legs",
+      afterLabel: "Left 30 mm shorter",
+      assumptions: [CHILD_BONES[1], "The size of the difference (30 mm) and its split between femur and tibia (9 : 6)", "The tilt of the pelvis and the curve of the spine on standing are not drawn"],
+    },
+  },
+  {
+    id: "percutaneous-epiphysiodesis",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "経皮的スクリューによる骨端線の成長抑制術 (右、PETS)",
+    name_en: "Percutaneous epiphysiodesis with transphyseal screws (right, PETS)",
+    summary: "長い右脚の膝の上下で、成長軟骨 (青) を縦に貫くスクリューを内側と外側に入れて成長を止める。左の脚が伸び続けて、差が縮まる。",
+    points: [
+      "成長が終わったときの差が 2〜5 cm と予想され、成長が 1 年以上残っているときに行う",
+      "時期がすべてを決める。大腿骨の遠位と脛骨の近位を両方止めると、1 年に約 15 mm 縮まる計算になる。早すぎれば逆転し、遅すぎれば差が残る",
+      "手の骨年齢と、2 つ以上の成長予測の方法を合わせて時期を決める",
+      "内側と外側を同じように止めないと、膝が内反か外反に曲がる。角度の変形は、まとめた報告で 4%",
+      "小さな傷で済むが、スクリューの頭が当たって痛むことがある。止まり始めるまで数か月かかる",
+    ],
+    groups: GROUPS,
+    focus: KNEES_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: unequalLegs(30),
+    steps: () => [unequalLegs(30, true)],
+    after: unequalLegs(5, true),
+    stepLabels: ["右の成長軟骨を貫くスクリューを 4 本入れる", "約 2 年後: 左が伸びて差が縮まる"],
+    beforeLabel: "手術前 (差 30 mm)",
+    afterLabel: "約 2 年後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "縮まる量 (25 mm) と期間。両脚とも伸びる分 (大腿骨の近位と脛骨の遠位) は描かず、差だけを変えた", "スクリューの位置と長さ。脛骨の近位を止めるときに腓骨も止めるかは意見が分かれ、描いていない"],
+    en: {
+      name: "Percutaneous epiphysiodesis with transphyseal screws (right, PETS)",
+      summary: "Screws are passed lengthwise across the growth plates (blue) above and below the knee of the longer right leg, on the inner and outer sides, to stop growth. The left leg keeps growing and the difference narrows.",
+      points: [
+        "It is used when the difference at the end of growth is predicted to be 2–5 cm and at least a year of growth remains",
+        "Timing decides the result. Stopping both the lower femur and upper tibia narrows the gap by an estimated 15 mm a year. Too early reverses the difference and too late leaves some",
+        "Timing is set from the bone age of the hand together with at least two growth prediction methods",
+        "The inner and outer sides must be stopped equally or the knee drifts into varus or valgus. Angular deformity was 4% in a pooled analysis",
+        "The incisions are small, but the screw heads can be painful. Growth takes some months to slow",
+      ],
+      steps: ["Place four screws across the growth plates on the right", "About 2 years later: the left has grown and the gap has narrowed"],
+      beforeLabel: "Before surgery (30 mm difference)",
+      afterLabel: "About 2 years later",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The amount (25 mm) and time of correction. Growth shared by both legs (upper femur and lower tibia) is not drawn; only the difference changes", "The position and length of the screws. Whether to stop the fibula together with the upper tibia is debated, and it is not drawn"],
+    },
   },
   {
     id: "acl-graft-failure",
