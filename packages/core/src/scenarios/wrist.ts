@@ -1,4 +1,4 @@
-import { cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -207,6 +207,10 @@ const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtens
 const HOOD_FOCUS = ["central_slip3_L", "finger2_pip_L", "finger2_dip_L", "mallet_joint_L"];
 const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
+
+/** 示指の DIP 関節の変形性関節症 */
+const DIP_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
+const dipWorn: SceneSpec = { soft: none, fractures: dipArthritis("L") };
 
 /** ガレアッツィ骨折 (左)。尺骨頭が背側へ外れるのが見えるように、小指の側から見る */
 const GALEAZZI: SceneSpec = { soft: none, heading: -70 };
@@ -3064,6 +3068,76 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The depth of the wires and the length left outside (they are cut short outside the skin). They are drawn 0.9 mm thick", "The bend during surgery (60°) and the movement of the fragment", "Skin and nail are not drawn"],
     },
+  },
+  {
+    id: "dip-osteoarthritis",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "DIP 関節の変形性関節症 (左の示指、ヘバーデン結節)",
+    name_en: "Osteoarthritis of the DIP joint with Heberden nodes (left index)",
+    summary: "指先の関節 (DIP 関節) の軟骨がすり減り、背側に骨棘が盛り上がる。すき間が狭くなり、指先が曲がって横へ傾く。左の示指を横から見た図で、下側が指の背側。",
+    points: [
+      "DIP 関節は手の変形性関節症が起こりやすい場所。背側のこぶをヘバーデン結節と呼ぶ (PIP 関節のこぶはブシャール結節)",
+      "痛み・こわばり・骨のこぶが出て、細かい作業がしにくくなる",
+      "関節から粘液嚢腫 (ミューカスシスト) ができることがあり、爪が変形する。骨棘と関節包を取り除くと再発を減らせるという報告がある",
+      "骨びらんを伴う型 (びらん性) は壊れ方が強く、乾癬性関節炎との区別が要る",
+      "まず薬や装具などで治療する。強い痛みや亜脱臼が続くときは固定術を考える",
+    ],
+    groups: GROUPS,
+    focus: DIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { soft: none, fractures: dipArthritis("L", { wear: 0 }) },
+    after: dipWorn,
+    beforeLabel: "正常",
+    afterLabel: "変形性関節症",
+    assumptions: ["骨棘の大きさ (約 3 mm) と形", "指先の曲がり (18°)・尺側への傾き (12°)・すき間が狭くなる量 (0.7 mm)", "もとのモデルの関節のすき間は軟骨の厚さを正確に表していない"],
+    en: { name: "Osteoarthritis of the DIP joint with Heberden nodes (left index)", summary: "Cartilage of the fingertip joint (DIP joint) wears away and osteophytes rise on its dorsal side. The joint space narrows and the fingertip bends and tilts. The left index finger from the side; the dorsal side faces down.", points: [
+        "The DIP joint is a common site of hand osteoarthritis. The dorsal bumps are called Heberden nodes (Bouchard nodes at the PIP joint)",
+        "It causes pain, stiffness and bony enlargement, and fine tasks become difficult",
+        "A mucous cyst may arise from the joint and deform the nail. Removing the osteophytes and the dorsal capsule is reported to reduce recurrence",
+        "The erosive form destroys more of the joint and has to be told apart from psoriatic arthritis",
+        "Treatment starts with medication and splints. Fusion is considered when severe pain or subluxation persists",
+      ], beforeLabel: "Normal", afterLabel: "Osteoarthritis", assumptions: ["The size (about 3 mm) and shape of the osteophytes", "The bend (18°), ulnar tilt (12°) and joint space narrowing (0.7 mm) of the fingertip", "The joint space of the original model does not represent the cartilage thickness exactly"] },
+  },
+  {
+    id: "dip-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "wrist",
+    name_ja: "DIP 関節の固定術 (左の示指、埋め込み型スクリュー)",
+    name_en: "DIP joint arthrodesis with a headless screw (left index)",
+    summary: "骨棘と傷んだ関節面を切り除いて骨どうしを合わせ、指先から入れた埋め込み型スクリューで押し付けて固める。左の示指を横から見た図。",
+    points: [
+      "変形が進み (Kellgren-Lawrence 分類 3 度以上)、痛みが続くときや亜脱臼があるときに行う",
+      "関節は動かなくなるが、痛みが減り、傾きも直る。DIP 関節は安定が大切なので、人工関節はふつう選ばれない",
+      "埋め込み型スクリューで固めた 36 指の報告では、35 指 (97%) で骨がついた",
+      "まとめた報告の骨癒合率は、スクリュー 96.1%、鋼線 91.6%。爪の床を傷つけないよう、方向と太さに注意する",
+      "細い指に太いスクリューを入れると、末節骨の先が折れたり、ねじ山が爪の床に出たりする",
+      "固める角度は、まっすぐから軽い屈曲 (10〜25°) まで報告によって違う",
+    ],
+    groups: GROUPS,
+    focus: DIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: dipWorn,
+    after: { soft: none, fractures: dipArthritis("L", { stage: "fused" }), implants: [{ kind: "dipFusionScrew", side: "L" }], ghost: ["finger2_L"], showResected: false },
+    steps: () => [{ soft: none, fractures: dipArthritis("L", { stage: "cut" }) }, { soft: none, fractures: dipArthritis("L", { stage: "fused" }), showResected: false }],
+    stepLabels: ["骨棘と関節面を切り除く", "骨の面どうしを合わせる", "指先からスクリューを入れて押し付ける"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨を切る量 (合わせて約 4 mm) と、平らに切った形 (丸く削って合わせる方法もある)", "スクリューの太さ (2.5 mm)・長さ (約 23 mm)・位置", "ほぼまっすぐな角度で固めた形で示している"],
+    en: { name: "DIP joint arthrodesis with a headless screw (left index)", summary: "The osteophytes and worn joint surfaces are removed, the bones are brought together, and a headless screw from the fingertip compresses them. The left index finger from the side.", points: [
+        "Done for advanced arthritis (Kellgren-Lawrence grade 3 or more) with persistent pain, or for subluxation",
+        "The joint no longer moves, but pain decreases and the tilt is corrected. The DIP joint needs stability, so joint replacement is not usually chosen",
+        "In a series of 36 fingers fused with a headless screw, 35 (97%) united",
+        "Pooled union rates were 96.1% with headless screws and 91.6% with K-wires. The direction and size have to spare the nail bed",
+        "A screw too large for a slender finger can break the tip of the distal phalanx or let the threads enter the nail bed",
+        "The fusion angle varies between reports, from straight to slight flexion (10–25°)",
+      ], steps: ["Remove the osteophytes and joint surfaces", "Bring the bone surfaces together", "Compress them with a screw from the fingertip"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The amount of bone removed (about 4 mm in total) and the flat cuts (the surfaces may also be shaped as a cup and cone)", "The diameter (2.5 mm), length (about 23 mm) and position of the screw", "The joint is shown fused almost straight"] },
   },
   {
     id: "rheumatoid-hand",

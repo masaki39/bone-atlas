@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `dip-osteoarthritis` and `dip-arthrodesis`, with `dipArthritis` and the implant `dipFusionScrew`.
 - `navicular-body-fracture` and `navicular-body-plating`, with `navicularBodyFracture` and the implant `navicularPlate`.
 - `cuboid-nutcracker-fracture` and `cuboid-bone-graft-plating`, with `cuboidNutcracker` and the implant `cuboidPlate`.
 - `cmc45-fracture-dislocation` and `cmc45-fixation`, with `cmc45FractureDislocation` and the implants `hamateScrews` and `metacarpalBaseWire`.
