@@ -1154,6 +1154,14 @@ export function ischialAvulsion(side: Side, amount = 1): FractureSpec {
   return { bone: `hip_${side}`, fragments: [{ planes: ISCHIAL_APOPHYSIS, pivot: [-32, -48, -42], rotate: [14 * t, 0, 0], shift: [3 * t, -22 * t, 0] }, { planes: [] }] };
 }
 
+/** 小転子の骨端の範囲 (大腿骨の局所座標): 後内側へ出た部分の殻。厚さは最大 8 mm ほど (推定) */
+const LESSER_TROCHANTER: CutPlane[] = [{ n: [-0.6, 0, -0.8], k: 27.5 }, { n: [0, -1, 0], k: 20 }, { n: [0, 1, 0], k: -48 }];
+/** 小転子の裂離。腸腰筋に引かれて上・内側へずれる。amount: 1 で上へ 12 mm・内側へ 7 mm (推定)。0 で整復位 */
+export function lesserTrochanterAvulsion(side: Side, amount = 1): FractureSpec {
+  const t = amount;
+  return { bone: `femur_${side}`, fragments: [{ planes: LESSER_TROCHANTER, pivot: [-19, -32, -28], rotate: [0, 0, 8 * t], shift: [-7 * t, 12 * t, 0] }, { planes: [] }] };
+}
+
 /** 上前腸骨棘の骨端の範囲 (寛骨の局所座標): 腸骨稜の前の端の殻。厚さは最大 13 mm ほど (推定) */
 const ASIS_APOPHYSIS: CutPlane[] = [{ n: [0, -0.15, 0.989], k: 34 }, { n: [0, 1, 0], k: 67 }];
 /** 上前腸骨棘の骨片を留めるスクリュー 2 本の入口と先 (寛骨の局所座標。骨の中に収まることをメッシュで確かめた推定) */
