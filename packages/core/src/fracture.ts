@@ -1211,6 +1211,14 @@ export function spinousProcessFracture(bone: keyof typeof SPINOUS_TIP, m: { drop
   };
 }
 
+/** L5 の上の終板のうしろの縁 (骨端輪)。縁の奥行き 6 mm・高さ 7 mm・幅 20 mm の三角 (推定)。椎弓と関節突起は含めない */
+const L5_RING: CutPlane[] = [{ n: [0, 0.663, -0.749], k: 17.6 }, { n: [0, 0, 1], k: -23 }, { n: [1, 0, 0], k: -10 }, { n: [-1, 0, 0], k: -10 }];
+/** 腰椎の終板輪の骨折 (L5 の上のうしろの縁)。骨片が脊柱管へ 3.5 mm ずれて傾く (推定)。removed で骨片を取り除いた状態 */
+export function ringApophysisFracture(m: { amount?: number; removed?: boolean } = {}): FractureSpec {
+  const t = m.amount ?? 1;
+  return { bone: "L5", fragments: [{ planes: L5_RING, pivot: [0, 10, -16], rotate: [-10 * t, 0, 0], shift: [0, 1 * t, -3.5 * t], ...(m.removed && { removed: true }) }, { planes: [] }] };
+}
+
 const TEARDROP: CutPlane[] = [{ n: [0, -0.68, 0.733], k: 4.4 }, { n: [1, 0, 0], k: -13 }, { n: [-1, 0, 0], k: -13 }];
 /** 頸椎の屈曲型の涙滴骨折 (C5)。amount: 1 で骨片が前へ 3 mm・下へ 1.5 mm 残り、傾く (推定)。0 で整復位 */
 export function cervicalTeardrop(amount = 1): FractureSpec {
