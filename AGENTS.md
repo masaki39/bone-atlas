@@ -42,7 +42,7 @@
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起・大後頭孔の派生ランドマークと、後頭骨のプレートの位置 (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
-| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨 (`soft.structures`。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れる。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
+| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨 (`soft.structures`。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れ、`soft.condyles` で翼状靱帯と後頭顆の裂離を描ける。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
 | `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断、`"sagittal"` で矢状断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/outward.ts` | 閉じた形の面を外向きにそろえる純関数。インプラントは骨に付けるとき (`attach`) に自動で通るので、手で組む形の面の順番や左右の鏡映しは気にしなくてよい。`three/soft.ts` などの、頂点を動かし続ける形は通らない |

@@ -269,6 +269,8 @@ export interface SoftTissueSpec {
   tonsils?: TonsilSpec;
   /** 大後頭孔の減圧: 後縁から後頭骨を切り取る (structures に occiput が要る) */
   craniectomy?: boolean;
+  /** 歯突起と後頭顆をつなぐ翼状靱帯。fractured: その側の後頭顆の内側が靱帯に引かれて裂離する (structures に occiput が要る) */
+  condyles?: { fractured?: Side };
   /** 大後頭孔から環椎の高さの硬膜を開き、継ぎ当てを縫い付けて広げる */
   duraplasty?: boolean;
   /** 黄色靱帯骨化 / 肥厚 */

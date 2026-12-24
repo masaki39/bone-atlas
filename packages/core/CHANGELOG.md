@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `occipital-condyle-fracture`, with `soft.condyles` (alar ligaments and an avulsed occipital condyle).
 - `dorsal-triquetrum-fracture`, with `dorsalTriquetrumFracture`.
 - `external-tibial-torsion` and `tibial-derotation-osteotomy`, with `tibialTorsion`.
 - `clay-shoveler-fracture` and `spinous-fragment-excision`, with `spinousProcessFracture`.
