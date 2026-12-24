@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pip-dorsal-dislocation-reduction`, with `pipDislocation`.
 - `anterior-hip-dislocation-reduction`.
 - `growing-rods`, with a `growing` option on `rod`.
 - `dumbbell-schwannoma` and `dumbbell-schwannoma-resection`, with a `dumbbell` mass site.

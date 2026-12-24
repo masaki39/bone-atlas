@@ -1,4 +1,4 @@
-import { drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -198,6 +198,7 @@ const DUPUYTREN_FOCUS = ["palmar_cord1_R", "finger4_pip_R", "palmar_cord8_R", "f
 const MALLET_HIDDEN = [...RIGHT_ARM, ...HAND_L.filter((b) => !["metacarpal2_L", "finger2_L"].includes(b)), "humerus_L", "radius_L", "ulna_L"];
 const MALLET_FOCUS = ["terminal_extensor4_L", "finger2_dip_L", "mallet_joint_L"];
 const PIP_FOCUS = ["finger2_pip_L", "hemi_hamate_screw1_L", "hemi_hamate_screw2_tip_L", "finger2_dip_L"];
+const pipOut = (m: Parameters<typeof pipDislocation>[1]): SceneSpec => ({ soft: none, fractures: [pipDislocation("L", m)] });
 const pipDislocated: SceneSpec = { soft: none, fractures: pipFractureDislocation("L") };
 const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
 /** 示指の PIP・DIP 関節の変形と指背腱膜 */
@@ -2704,6 +2705,43 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After grafting",
       assumptions: ["The site and size of the window (12 mm long, 4.6 mm wide)", "The site and size of the tumour, and the size and number of the bone chips", "The bone is still drawn expanded after surgery"],
     },
+  },
+  {
+    id: "pip-dorsal-dislocation-reduction",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "PIP 関節の背側脱臼の徒手整復 (左示指)",
+    name_en: "Closed reduction of a dorsal PIP joint dislocation (left index finger)",
+    summary: "指が反らされて、中節骨が基節骨の頭の背側に乗り上げている。引っぱるだけでなく、いったん反らせてから付け根を押し出し、ゆっくり曲げて戻す。橈側から見た図 (左が掌側)。",
+    points: [
+      "反る力で、関節の掌側を支える掌側板が切れるか、中節骨からはがれて起こる",
+      "引っぱりながら反りを強め、中節骨の付け根を掌側へ押し、そのあと曲げる",
+      "戻らないときは、掌側板などが関節にはさまっていることがある。手術で取り除いて整復する",
+      "整復のあとは正しい側面の X 線で、骨片と、わずかなずれがないかを確かめる",
+      "安定していれば、隣の指と一緒に巻いて早くから動かす。長く固めると指がこわばる",
+      "伸ばすとまた外れるときは、伸ばしきれない角度で止める装具を使う",
+    ],
+    groups: GROUPS,
+    focus: PIP_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: pipOut({ flexion: -30, proximal: 13.5, dorsal: 6.5 }),
+    after: { soft: none },
+    steps: () => [pipOut({ flexion: -65, proximal: 8, dorsal: 9 }), pipOut({ flexion: -40, proximal: 1, dorsal: 4 }), pipOut({ flexion: 15 })],
+    stepLabels: ["引っぱりながら、いったん反りを強める", "中節骨の付け根を背側から押し、関節の縁を越えさせる", "ゆっくり曲げて、関節を合わせる", "整復後。隣の指と一緒に巻いて早くから動かす"],
+    beforeLabel: "脱臼",
+    afterLabel: "整復後",
+    assumptions: [STEP_ASSUMPTION, "脱臼の位置と反りの角度、整復の途中での骨の通り道", "掌側板・側副靱帯・腱は描いていない"],
+    en: { name: "Closed reduction of a dorsal PIP joint dislocation (left index finger)", summary: "The finger was forced backwards and the middle phalanx has ridden up onto the back of the proximal phalanx. The joint is first extended further, then the base is pushed over the head and the finger is gently flexed. Seen from the radial side (palm to the left).", points: [
+        "Hyperextension ruptures the volar plate, which supports the palmar side of the joint, or pulls it off the middle phalanx",
+        "Under traction, exaggerate the hyperextension, push the base of the middle phalanx towards the palm, and then flex the joint",
+        "If the joint cannot be reduced, the volar plate or other soft tissue may be trapped in it and is cleared by open surgery",
+        "After the reduction, a true lateral radiograph checks for a fragment and for slight subluxation",
+        "A stable joint is buddy taped to the next finger and moved early. Prolonged immobilisation makes the finger stiff",
+        "If the joint slips again in extension, a splint that blocks full extension is used",
+      ], steps: ["Under traction, exaggerate the hyperextension", "Push the base of the middle phalanx from the dorsal side over the edge of the joint", "Flex gently to seat the joint", "After reduction. Buddy tape to the next finger and move early"], beforeLabel: "Dislocated", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The position and hyperextension of the dislocated joint, and the path of the bone during the reduction", "The volar plate, collateral ligaments and tendons are not drawn"] },
   },
   {
     id: "pip-fracture-dislocation",
