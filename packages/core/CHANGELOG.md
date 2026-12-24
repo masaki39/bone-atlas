@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Transitions no longer pop. `animateScene` and `seekScene` first dissolve into the moving state, then move, then dissolve into the end state, so implants, see-through bones, resected parts and overlays fade in and out instead of appearing at once.
+- **Changed**: `t` of `seekScene(from, to, t)` is now the fraction of the time, with the easing built in. Move it linearly.
+- Fixed: bones could jump at the start of a movement when the two states used different pivots, frames or fracture lines. `lerpFractures` takes the bone shapes as an optional fourth argument to match the fragments.
+- Fixed: only one of two `morphs` on the same vertebra was drawn (T12 in `spinal-tuberculosis`).
 - `neer-classification`. `neerFracture(side, pattern)` and `FragmentSpec.tint` (a colour for each fragment).
 - `schatzker-classification`. `schatzkerFracture(side, type)`.
 - `garden-classification`, the first of the classifications (`Scenario.classification`: the stages are types). `gardenFracture(side, type)`, `TRABECULAE` and the implant `trabeculae`.

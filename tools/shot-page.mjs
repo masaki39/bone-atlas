@@ -38,6 +38,51 @@ export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560
       const ms = Math.round(performance.now() - start);
       if (ms > SLOW) console.error(`${id} (${phase}) took ${ms} ms to draw`);
     };
+    // tools/anim-jumps.mjs 用: 動きを刻んで描き、となりのコマと大きく違う画素の割合 (%) を返す
+    const small = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const grab = () => {
+      v.tick();
+      const c = v.renderer.domElement;
+      [small.canvas.width, small.canvas.height] = [c.width, c.height];
+      small.drawImage(c, 0, 0);
+      return small.getImageData(0, 0, c.width, c.height).data;
+    };
+    // 溶け込みの 1 刻みでも、明るい骨が透けるときは 80 ほど変わる。端の刻みは動きがほとんどないので、小さな差も拾う
+    const differ = (a, b, limit) => {
+      let n = 0;
+      for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > limit) n++;
+      return (400 * n) / a.length;
+    };
+    /** move 番目の動きの、時刻 t の画面 (shot のあとに) */
+    window.between = (id, move, t) => {
+      const st = B.scenarioStages(display(B.SCENARIO_BY_ID[id]));
+      v.seekScene(st[move], st[move + 1], t);
+      v.tick();
+    };
+    window.jumps = (id) => {
+      const s = display(B.SCENARIO_BY_ID[id]);
+      window.shot(id, "before");
+      const st = B.scenarioStages(s);
+      return st.slice(1).map((to, i) => {
+        const from = st[i];
+        const at = [0, 0.002, ...Array.from({ length: 24 }, (_, i) => 0.03 + (0.94 * i) / 23), 0.998, 1];
+        let last = null;
+        const d = at.map((t, i) => {
+          v.seekScene(from, to, t);
+          const now = grab();
+          const x = last ? differ(last, now, i === 1 || i === at.length - 1 ? 60 : 120) : 0;
+          last = now;
+          return x;
+        }).slice(1);
+        const max = Math.max(...d);
+        // 端 (0.002 の刻み) は動きがほとんどないので、差はそのまま飛び。途中は、ふつうの動き (大きいほうから 1/4) の 2 倍を引く
+        const typical = [...d.slice(1, -1)].sort((a, b) => a - b)[18];
+        const scores = d.map((x, k) => (k === 0 || k === d.length - 1 ? x : x - 2 * typical));
+        const jump = Math.max(...scores);
+        const k = scores.indexOf(jump);
+        return { move: i + 1, jump, at: k === 0 ? "start" : k === d.length - 1 ? "end" : `${at[k].toFixed(2)}-${at[k + 1].toFixed(2)}`, start: d[0], end: d.at(-1), max };
+      });
+    };
   }, [lang, SLOW]);
   return page;
 }

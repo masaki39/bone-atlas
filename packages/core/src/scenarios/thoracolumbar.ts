@@ -50,7 +50,8 @@ const TB_MORPHS: SceneSpec["morphs"] = [
   { bone: "T12", kind: "erosion", endplate: "sup", amount: 0.3 },
 ];
 const TB_T11: SceneSpec = {
-  pose: { joints: { T11: { discHeight: -0.75, flexion: 24 } } },
+  // T12 のつぶれだけで約 18° 前へ折れる
+  pose: { joints: { T11: { discHeight: -0.75, flexion: 6 } } },
   morphs: TB_MORPHS,
   soft: {
     removed: ["T11"],
@@ -412,14 +413,14 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     after: TB_T11,
     beforeLabel: "正常",
     afterLabel: "結核による破壊",
-    assumptions: ["終板の破壊の深さ (椎体高の 34%・30%)、T12 の前方のつぶれ (45%)、椎間板高の減少 (75%)、加えた屈曲 (24°)", "膿瘍の大きさと位置、脊柱管へ出る厚さ (6 mm)、残った硬膜管の径 (50%)"],
+    assumptions: ["終板の破壊の深さ (椎体高の 34%・30%)、T12 の前方のつぶれ (45%)、椎間板高の減少 (75%)、加えた屈曲 (6°。T12 のつぶれと合わせて約 24°)", "膿瘍の大きさと位置、脊柱管へ出る厚さ (6 mm)、残った硬膜管の径 (50%)"],
     en: { name: "Spinal tuberculosis T11/12", summary: "Tuberculosis destroys the front of the vertebral bodies, and the collapsed spine folds forward at a sharp angle (gibbus). Pus spreads to both sides of the bodies and into the canal, where it presses on the spinal cord. An advanced stage is drawn.", points: [
         "Accounts for about half of bone and joint tuberculosis. The thoracic and lumbar spine are affected most, especially where they meet",
         "It progresses slowly, with back pain, a cold abscess, kyphosis and neurological deficit",
         "The bacteria lack proteolytic enzymes, which is thought to be why the disc is spared longer than in pyogenic infection",
         "On MRI, a well-defined lesion beside the spine and an abscess with a thin, smooth wall suggest tuberculosis rather than pyogenic infection. No single sign is conclusive, so tissue or pus is sampled",
         "Antituberculous drugs are the mainstay. Surgery is considered for cord deficit, severe kyphosis, instability, a large abscess, or pain or infection that drugs do not control",
-      ], beforeLabel: "Normal", afterLabel: "Tuberculosis", assumptions: ["Depth of endplate destruction (34% and 30% of the body height), anterior collapse of T12 (45%), loss of disc height (75%) and added flexion (24°)", "Size and position of the abscesses, their thickness in the canal (6 mm) and the remaining dural diameter (50%)"] },
+      ], beforeLabel: "Normal", afterLabel: "Tuberculosis", assumptions: ["Depth of endplate destruction (34% and 30% of the body height), anterior collapse of T12 (45%), loss of disc height (75%) and added flexion (6°; about 24° together with the collapse of T12)", "Size and position of the abscesses, their thickness in the canal (6 mm) and the remaining dural diameter (50%)"] },
   },
   {
     id: "spinal-tuberculosis-debridement",
@@ -443,7 +444,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     before: TB_T11,
     after: {
       ghost: ["T11", "L1"],
-      pose: { joints: { T11: { flexion: 2 } } },
+      pose: { joints: { T11: { flexion: -16 } } },
       morphs: TB_MORPHS,
       cuts: [{ bone: "T12", kind: "corpectomy", side: "L" }],
       implants: [{ kind: "corpectomyCage", above: "T11", below: "L1", approach: "lateral" }, ...fusion(["T10", "T11", "L1", "L2"])],

@@ -9,10 +9,10 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { fromLocal, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
-import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPoint, morphRefinement, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type CutTree, type PieceLabel } from "../deform";
+import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, morphPointAll, morphRefinement, morphsByBone, osteotomyHinge, rotateAboutUp, SPLIT_GAP, type CutTree, type PieceLabel } from "../deform";
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
-import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, fractureAxes, moveFragment } from "../fracture";
+import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, type FractureShapes, fractureAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
 import { add, scale } from "../vec";
@@ -43,6 +43,8 @@ import { Rig } from "./rig";
 import { SectionCaps } from "./section";
 import { SoftTissue } from "./soft";
 import { Structures } from "./structures";
+import { Dissolve } from "./dissolve";
+import { DISSOLVE, dissolveSpan, timeline } from "./timeline";
 import { cutSolid, cutSolidAll, islands } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
@@ -124,7 +126,9 @@ interface Flap {
 interface Animation {
   from: SceneSpec;
   to: SceneSpec;
-  t0: number;
+  /** 進んだ割合 (0–1) と、最後に進めた時刻 */
+  k: number;
+  last: number;
   ms: number;
   resolve: () => void;
 }
@@ -140,17 +144,19 @@ const KEY_DIRECTION: Vec3 = [0.5, 1, 1];
 interface Tween {
   from: SceneSpec;
   to: SceneSpec;
-  /** 補間の割合 0–1 */
+  /** 移行の時刻 0–1 (seekScene の t) */
   at: number;
+  part: "start" | "move" | "end";
+  /** 始めと終わりの溶け込みに使う割合 */
+  span: number;
 }
 
-/** 半透明の骨の濃さと、動きのうち濃さを切り替えるのに使う割合 */
+/** 半透明の骨の濃さ */
 const GHOST_OPACITY = 0.3;
-const GHOST_FADE = 0.25;
+/** 再生で 1 コマに進める時間の上限 (ms) */
+const MAX_FRAME = 50;
 /** 切除した骨の濃さ (MATERIALS.resected と同じ) */
 const RESECTED_OPACITY = 0.36;
-
-const easeInOut = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
 /**
  * bone-atlas の three.js ビューア。React などのフレームワークに依存しない。
@@ -187,7 +193,7 @@ export class AtlasViewer {
   private readonly loader = new GLTFLoader();
   private readonly hidden = new Set<string>();
 
-  private morphs = new Map<string, MorphSpec>();
+  private morphs = new Map<string, MorphSpec[]>();
   private cuts: CutSpec[] = [];
   private flaps: Flap[] = [];
   /** 四肢の骨折と、骨片ごとの座標系 */
@@ -203,6 +209,9 @@ export class AtlasViewer {
   private pose: Pose = {};
   private animation: Animation | null = null;
   private tween: Tween | null = null;
+  /** 途中ではなく、そのまま描いてある状態 */
+  private shown: SceneSpec | null = null;
+  private readonly dissolve: Dissolve;
   private resectedMaterial = MATERIALS.resected();
   private tintMaterials = new Map<string, THREE.MeshStandardMaterial>();
   /** 色を付けた骨片の材料 (色ごとに 1 つ) */
@@ -253,6 +262,7 @@ export class AtlasViewer {
     this.camera = new THREE.PerspectiveCamera(options.fov ?? 25, width / height, 1, 20000);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: options.background === null });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.dissolve = new Dissolve(this.renderer, this.labelRenderer.domElement);
     this.renderer.setSize(width, height);
     if (options.background !== null) this.scene.background = new THREE.Color(options.background ?? 0x111418);
     container.appendChild(this.renderer.domElement);
@@ -464,6 +474,7 @@ export class AtlasViewer {
 
   /** 脊柱・骨盤のポーズを当てる。 */
   setPose(pose: Pose): void {
+    this.shown = null;
     this.pose = pose;
     this.currentScene = { ...this.currentScene, pose };
     this.rig?.applyPose(pose);
@@ -523,7 +534,7 @@ export class AtlasViewer {
     const m = this.morphs.get(l.bone);
     const f = m ? this.boneFrame(l.bone) : null;
     const bent = this.bent(l.bone, l.position);
-    return bent === l.position && m && f ? morphPoint(m, f, l.position) : bent;
+    return bent === l.position && m && f ? morphPointAll(m, f, l.position) : bent;
   };
 
   /** 骨の曲がりのあとの骨ローカル座標。 */
@@ -633,7 +644,7 @@ export class AtlasViewer {
       morph: (b, p) => {
         const m = this.morphs.get(b);
         const f = m ? this.boneFrame(b) : null;
-        return m && f ? morphPoint(m, f, p) : p;
+        return m && f ? morphPointAll(m, f, p) : p;
       },
       visible: (b) => this.isBoneVisible(b),
       root: this.root,
@@ -650,6 +661,12 @@ export class AtlasViewer {
     if (!this.atlas || !this.rig) throw new Error("load() first");
     this.animation?.resolve();
     this.animation = null;
+    this.dissolve.clear();
+    this.buildScene(spec);
+    this.shown = spec;
+  }
+
+  private buildScene(spec: SceneSpec): void {
     this.clearScene();
     this.tween = null;
     this.grafting = false;
@@ -658,7 +675,7 @@ export class AtlasViewer {
     this.currentScene = spec;
     this.showResected = spec.showResected ?? true;
     this.resectedMaterial.opacity = RESECTED_OPACITY;
-    this.morphs = new Map((spec.morphs ?? []).map((m) => [m.bone, m]));
+    this.morphs = morphsByBone(spec.morphs);
     this.cuts = spec.cuts ?? [];
     this.fractures = spec.fractures ?? [];
     this.updateMorphGeometry();
@@ -708,40 +725,92 @@ export class AtlasViewer {
 
   /**
    * from → to へなめらかに動かす。ポーズ・骨折の潰れ・骨切りの角度・椎弓の開き方を補間し、
-   * 新しい骨化・ヘルニア・腫瘍などは少しずつ大きくなり、切除されるものは薄れて消える。インプラントなど to にしかないものは最後に現れるが、
+   * 新しい骨化・ヘルニア・腫瘍などは少しずつ大きくなり、切除されるものは薄れて消える。
+   * 補間できない違い (インプラント・骨の半透明・作図など) は、動きの前と後に画面を溶け込ませて入れ替える。
    * 骨の位置が from と to で同じなら、インプラントは術野の外から入ってくる。セメントは骨の動きに合わせてふくらむ。
    */
   animateScene(from: SceneSpec, to: SceneSpec, ms = 1800): Promise<void> {
     if (this.disposed) return Promise.resolve();
-    this.prepareTween(from, to);
+    this.animation?.resolve();
+    this.animation = null;
+    if (this.shown !== from) this.applyScene(from);
     return new Promise((resolve) => {
-      this.animation = { from, to, t0: performance.now(), ms, resolve };
+      this.animation = { from, to, k: 0, last: performance.now(), ms, resolve };
       this.requestRender();
     });
   }
 
   /**
-   * from と to の間の、割合 t (0–1) の状態で止める (スライダー用)。補間は animateScene と同じ (t は時間ではなく動きの割合)。
-   * t = 0 / 1 は applyScene(from) / applyScene(to) と同じ。同じ from / to (同一のオブジェクト) で続けて呼ぶ間は、骨や軟部組織を作り直さない。
+   * from と to の間の、時刻 t (0–1) の状態で止める (スライダー用)。animateScene と同じ動き (緩急も付くので、t は時間にそのまま比例させる)。
+   * t = 0 / 1 は applyScene(from) / applyScene(to) と同じ。同じ from / to (同一のオブジェクト) で続けて呼ぶ間は、骨や軟部組織をできるだけ作り直さない。
    */
   seekScene(from: SceneSpec, to: SceneSpec, t: number): void {
-    if (!(t > 0)) return this.applyScene(from);
-    if (t >= 1) return this.applyScene(to);
+    if (this.disposed) return;
     this.animation?.resolve();
     this.animation = null;
-    if (this.tween?.from !== from || this.tween.to !== to) this.prepareTween(from, to);
-    this.applyTween(t);
+    this.showBetween(from, to, t);
+  }
+
+  /** 移行の途中を見せる。始めと終わりは画面を溶け込ませ、骨と部品はその間に動かす (timeline)。 */
+  private showBetween(from: SceneSpec, to: SceneSpec, t: number): void {
+    const w = this.tween?.from === from && this.tween.to === to ? this.tween : null;
+    if (!(t > 0)) return this.applyScene(from);
+    if (t >= 1) {
+      if (w?.part !== "end") return this.applyScene(to);
+      // もう to を描いてある
+      this.tween = null;
+      this.shown = to;
+      this.dissolve.clear();
+      return this.requestRender();
+    }
+    const span = w?.span ?? DISSOLVE;
+    const { part, at } = timeline(t, span);
+    if (part === "start" && w?.part !== "start") {
+      if (this.shown !== from) this.applyScene(from);
+      this.keepPicture();
+      this.prepareTween(from, to);
+      this.applyTween(0);
+    } else if (part === "end" && w?.part !== "end") {
+      if (!w) this.prepareTween(from, to);
+      this.applyTween(1);
+      const ready = this.tween!;
+      this.keepPicture();
+      this.buildScene(to);
+      this.tween = { from, to, at: t, part, span: ready.span };
+    } else if (part === "move") {
+      if (!w || w.part === "end") this.prepareTween(from, to);
+      this.dissolve.clear();
+      this.applyTween(at);
+    }
+    this.dissolve.set(part === "move" ? 0 : 1 - at);
+    Object.assign(this.tween!, { at: t, part });
+    // 溶け込みの長さは、組み立ててみて分かる。見込みと違えば見せ直す
+    if (this.tween!.span !== span) return this.showBetween(from, to, t);
+    this.requestRender();
+  }
+
+  /** 今の状態を描いて写し取る。このあと状態を変えても、写した画面から少しずつ移れる。 */
+  private keepPicture(): void {
+    this.dissolve.clear();
+    this.stale = true;
+    this.draw();
+    this.dissolve.take(this.camera);
+  }
+
+  /** 骨片の対応を決めるための骨の形 */
+  private get shapes(): FractureShapes {
+    return { atlas: this.atlas!, vertices: (bone) => this.restPositions.get(bone) };
   }
 
   /** 途中を見せる準備: from の部品に、to で加わる切除を足しておく。 */
   private prepareTween(from: SceneSpec, to: SceneSpec): void {
     // 半透明の骨は動いている間も両方の分を見せる
-    this.applyScene({ ...from, ghost: [...new Set([...(from.ghost ?? []), ...(to.ghost ?? [])])] });
+    this.buildScene({ ...from, ghost: [...new Set([...(from.ghost ?? []), ...(to.ghost ?? [])])] });
     // to で新しく加わる切除は最初から見せる (角度は 0 から)
     const extra = (to.cuts ?? []).filter((c) => !(from.cuts ?? []).some((d) => d.bone === c.bone && d.kind === c.kind));
     if (extra.length || to.fractures?.length) {
       this.cuts = [...(from.cuts ?? []), ...extra];
-      this.fractures = lerpFractures(from.fractures ?? [], to.fractures ?? [], 0);
+      this.fractures = lerpFractures(from.fractures ?? [], to.fractures ?? [], 0, this.shapes);
       this.rebuildPieces();
       this.applyCutAngles(this.cuts, 0);
       this.refreshMarkers();
@@ -758,7 +827,7 @@ export class AtlasViewer {
     this.soft?.dispose();
     this.soft = new SoftTissue(this.ctx, this.softSpec(from), this.fusedMaterial, this.locale, this.softSpec(to));
     this.root.add(this.soft.group);
-    this.tween = { from, to, at: 0 };
+    this.tween = { from, to, at: 0, part: "move", span: dissolveSpan(from, to, !!this.implants?.slides) };
   }
 
   /** 骨の形と位置が同じ 2 つの状態の間では、to で加わるインプラントを術野の外から入れて見せる (applyTween の enter)。 */
@@ -786,33 +855,37 @@ export class AtlasViewer {
     if (!w) return this.applyScene(this.currentScene);
     const playing = this.animation;
     this.animation = null;
-    this.prepareTween(w.from, w.to);
-    this.applyTween(w.at);
+    this.dissolve.clear();
+    this.tween = null;
+    this.shown = null;
+    this.showBetween(w.from, w.to, w.at);
     this.animation = playing;
   }
 
   private stepAnimation(now: number): void {
     const a = this.animation!;
-    const k = Math.min(1, (now - a.t0) / a.ms);
-    if (k < 1) return this.applyTween(easeInOut(k));
+    // 描くのに時間のかかったコマの分は待たせる (その間に進めると、動きが飛んで見える)
+    a.k = Math.min(1, a.k + Math.min(MAX_FRAME, Math.max(0, now - a.last)) / a.ms);
+    a.last = now;
     this.animation = null;
-    this.applyScene(a.to);
-    a.resolve();
+    this.showBetween(a.from, a.to, a.k);
+    if (a.k < 1) this.animation = a;
+    else a.resolve();
   }
 
   /** prepareTween した 2 つの状態の間の、割合 e の形にする。 */
   private applyTween(e: number): void {
     const a = this.tween!;
-    a.at = e;
     // 変形の補間
-    const bones = new Set([...(a.from.morphs ?? []), ...(a.to.morphs ?? [])].map((m) => m.bone));
-    const morphs = new Map<string, MorphSpec>();
-    for (const b of bones) {
-      const f = a.from.morphs?.find((m) => m.bone === b);
-      const t = a.to.morphs?.find((m) => m.bone === b);
-      const base = t ?? f!;
-      morphs.set(b, { ...base, amount: (f?.amount ?? 0) + ((t?.amount ?? 0) - (f?.amount ?? 0)) * e, retropulsion: (f?.retropulsion ?? 0) + ((t?.retropulsion ?? 0) - (f?.retropulsion ?? 0)) * e, closed: (f?.closed ?? 0) + ((t?.closed ?? 0) - (f?.closed ?? 0)) * e });
-    }
+    const [fm, tm] = [a.from.morphs ?? [], a.to.morphs ?? []];
+    const like = (x: MorphSpec) => (y: MorphSpec) => x.bone === y.bone && (x.kind === "erosion") === (y.kind === "erosion") && x.endplate === y.endplate;
+    const morphs = morphsByBone(
+      [...tm, ...fm.filter((x) => !tm.some(like(x)))].map((base) => {
+        const [f, t] = [fm.find(like(base)), tm.find(like(base))];
+        const mix = (k: "amount" | "retropulsion" | "closed") => (f?.[k] ?? 0) + ((t?.[k] ?? 0) - (f?.[k] ?? 0)) * e;
+        return { ...base, amount: mix("amount"), retropulsion: mix("retropulsion"), closed: mix("closed") };
+      }),
+    );
     this.morphs = morphs;
     this.updateMorphGeometry();
     // 骨切り角の補間
@@ -825,7 +898,7 @@ export class AtlasViewer {
       return { ...c, angle: fa + (ta - fa) * e, displacement: fd + (td - fd) * e };
     });
     this.applyCutAngles(cuts);
-    const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e);
+    const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e, this.shapes);
     // 骨の曲がりが変わる間は、形から作り直す
     const now = (x: FractureSpec) => this.fractures.find((y) => y.bone === x.bone);
     if (fractures.some((x) => x.bend?.angle !== now(x)?.bend?.angle || (x.twist?.angle ?? 0) !== (now(x)?.twist?.angle ?? 0) || (x.neck?.angle ?? 0) !== (now(x)?.neck?.angle ?? 0) || (x.waist?.amount ?? 0) !== (now(x)?.waist?.amount ?? 0) || (x.bump?.amount ?? 0) !== (now(x)?.bump?.amount ?? 0) || (x.tether?.amount ?? 0) !== (now(x)?.tether?.amount ?? 0) || (x.protrude?.amount ?? 0) !== (now(x)?.protrude?.amount ?? 0) || JSON.stringify(x.flatten) !== JSON.stringify(now(x)?.flatten))) {
@@ -846,7 +919,6 @@ export class AtlasViewer {
     if (a.to.showResected === false) this.resectedMaterial.opacity = RESECTED_OPACITY * (1 - e);
     if (this.grafting) this.graftMaterial.opacity = e;
     this.blendTint(a.from, a.to, e);
-    this.blendGhost(a.from, a.to, e);
     if (this.markers.size) this.refreshMarkers();
   }
 
@@ -856,19 +928,6 @@ export class AtlasViewer {
     for (const bone of new Set([...Object.keys(from.tint ?? {}), ...Object.keys(to.tint ?? {})])) {
       const [a, b] = [from.tint?.[bone] ?? base, to.tint?.[bone] ?? base];
       this.boneMaterials.get(bone)?.color.copy(new THREE.Color(a)).lerp(new THREE.Color(b), e);
-    }
-  }
-
-  /** 片方の状態だけで半透明の骨。動いている間は半透明にしておき、始まりと終わりで少しずつ切り替える。 */
-  private blendGhost(from: SceneSpec, to: SceneSpec, e: number): void {
-    const [a, b] = [new Set(from.ghost ?? []), new Set(to.ghost ?? [])];
-    for (const bone of new Set([...a, ...b])) {
-      const mat = this.boneMaterials.get(bone);
-      if (!mat || (a.has(bone) && b.has(bone))) continue;
-      const clear = Math.min(1, (b.has(bone) ? e : 1 - e) / GHOST_FADE);
-      mat.opacity = 1 - (1 - GHOST_OPACITY) * clear;
-      // 濃いうちは奥が透けて前後が乱れないようにする
-      mat.depthWrite = mat.opacity > 0.7;
     }
   }
 
@@ -965,7 +1024,7 @@ export class AtlasViewer {
 
   /** 変形を頂点に当てる。 */
   private updateMorphGeometry(): void {
-    for (const [id, m] of this.morphs) this.refineBone(id, m);
+    for (const [id, list] of this.morphs) for (const m of list) this.refineBone(id, m);
     for (const [id, rest] of this.restPositions) {
       const mesh = this.bones.get(id);
       if (!mesh) continue;
@@ -983,7 +1042,7 @@ export class AtlasViewer {
         continue;
       }
       for (let i = 0; i < rest.length; i += 3) {
-        const q = morphPoint(m, f, [rest[i], rest[i + 1], rest[i + 2]]);
+        const q = morphPointAll(m, f, [rest[i], rest[i + 1], rest[i + 2]]);
         arr[i] = q[0];
         arr[i + 1] = q[1];
         arr[i + 2] = q[2];
@@ -997,10 +1056,10 @@ export class AtlasViewer {
   }
 
   /** 平面で切った部分 (頂点を骨と共有しない) に変形を当てる。 */
-  private morphPiece(piece: THREE.Mesh, m: MorphSpec, f: VertebraFrame): void {
+  private morphPiece(piece: THREE.Mesh, m: MorphSpec[], f: VertebraFrame): void {
     const rest = piece.userData.rest as Float32Array;
     const pos = piece.geometry.getAttribute("position") as THREE.BufferAttribute;
-    for (let i = 0; i < rest.length; i += 3) pos.setXYZ(i / 3, ...morphPoint(m, f, [rest[i], rest[i + 1], rest[i + 2]]));
+    for (let i = 0; i < rest.length; i += 3) pos.setXYZ(i / 3, ...morphPointAll(m, f, [rest[i], rest[i + 1], rest[i + 2]]));
     pos.needsUpdate = true;
     piece.geometry.computeBoundingSphere();
   }
@@ -1010,7 +1069,7 @@ export class AtlasViewer {
     const rig = this.rig!;
     for (const [bone, m] of this.morphs) {
       if (this.cuts.some((c) => c.bone === bone && (c.kind === "pso" || c.kind === "chance"))) continue;
-      rig.setMorph(m);
+      for (const one of m) rig.setMorph(one);
     }
   }
 
@@ -1399,7 +1458,7 @@ export class AtlasViewer {
     const list = [...this.bones.keys()].filter((id) => (ids ? ids.includes(id) : !this.hidden.has(id)));
     const box = new THREE.Box3();
     const { morphs, cuts } = this;
-    const setRig = (m: Map<string, MorphSpec>, c: CutSpec[], pose: Pose) => {
+    const setRig = (m: Map<string, MorphSpec[]>, c: CutSpec[], pose: Pose) => {
       this.morphs = m;
       this.cuts = c;
       rig.resetOsteotomies();
@@ -1409,7 +1468,7 @@ export class AtlasViewer {
       this.root.updateMatrixWorld(true);
     };
     for (const s of specs) {
-      setRig(new Map((s.morphs ?? []).map((m) => [m.bone, m])), s.cuts ?? [], s.pose ?? {});
+      setRig(morphsByBone(s.morphs), s.cuts ?? [], s.pose ?? {});
       for (const id of list) {
         // 骨切りした骨は上下の部分が離れる
         for (const seg of new Set([rig.frameOf(id), rig.upperFrameOf(id)])) box.union(this.restBoxes.get(id)!.clone().applyMatrix4(seg.matrixWorld));
@@ -1526,6 +1585,7 @@ export class AtlasViewer {
     this.clearOverlays();
     this.hideLandmarks();
     this.sectionCaps.dispose();
+    this.dissolve.dispose();
     this.controls.dispose();
     for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
     for (const m of this.bones.values()) m.geometry.dispose();
@@ -1574,8 +1634,10 @@ export class AtlasViewer {
     this.skyLight.position.set(0, 1, 0).applyQuaternion(this.camera.quaternion);
     this.scene.environmentRotation.setFromQuaternion(this.camera.quaternion);
     this.renderer.render(this.scene, this.camera);
+    this.dissolve.draw(this.camera);
     this.labelRenderer.render(this.scene, this.camera);
     this.placeLabels();
+    this.dissolve.drawLabels();
   }
 
   /** 骨に付いて動くもの (軟部組織・インプラント・切り口・線・ラベル) を今の姿勢に合わせる。 */

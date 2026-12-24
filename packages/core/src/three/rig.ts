@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { below, discInfo, isVertebra, VERTEBRAE, vertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
-import { classifyPointAll, morphPoint, morphUpperMotion, osteotomyHinge } from "../deform";
+import { classifyPointAll, morphPointAll, morphUpperMotion, osteotomyHinge } from "../deform";
 import type { JointPose, Pose } from "../pose";
 import { fracturedPoint } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec } from "../scene";
@@ -135,6 +135,8 @@ export class Rig {
 
   /** 変形した椎骨の上の脊柱を、潰れた (傾いた) 上終板に乗せる。 */
   setMorph(m: MorphSpec): void {
+    // 終板の破壊は上の脊柱を動かさない (同じ椎骨のつぶれによる動きを消さない)
+    if (m.kind === "erosion") return;
     const f = isVertebra(m.bone) ? vertebraFrame(this.atlas, m.bone) : null;
     if (!f) return;
     const mo = morphUpperMotion(m, f);
@@ -172,9 +174,9 @@ export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = [], frac
   return (id: string) => {
     const l = atlas.landmark(id);
     const upper = classifyPointAll(wedges, frame, l.bone, l.position) === "upper";
-    const m = morphs.find((x) => x.bone === l.bone);
-    const f = m && frame(l.bone);
-    const v = new THREE.Vector3(...fracturedPoint(fractures, atlas, l.bone, m && f ? morphPoint(m, f, l.position) : l.position)).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
+    const m = morphs.filter((x) => x.bone === l.bone);
+    const f = m.length ? frame(l.bone) : null;
+    const v = new THREE.Vector3(...fracturedPoint(fractures, atlas, l.bone, f ? morphPointAll(m, f, l.position) : l.position)).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
     return [v.x, v.y, v.z];
   };
 }

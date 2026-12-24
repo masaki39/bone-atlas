@@ -254,12 +254,65 @@ export function fracturedPoint(specs: FractureSpec[], atlas: Atlas, bone: string
 
 const mix = (a: Local | undefined, b: Local | undefined, t: number): Local => [0, 1, 2].map((i) => (a?.[i] ?? 0) + ((b?.[i] ?? 0) - (a?.[i] ?? 0)) * t) as Local;
 
-/** f にあたる骨片。範囲が同じものがなければ、残り全部の骨片の一部だったとみなす。 */
-const partOf = (spec: FractureSpec | undefined, f: FragmentSpec): FragmentSpec | undefined =>
-  spec?.fragments.find((x) => JSON.stringify(x.planes) === JSON.stringify(f.planes)) ?? spec?.fragments.find((x) => !x.planes.length);
+/** 前と後の骨片の対応を決めるのに使う、骨の形。vertices は骨の頂点 (atlas 座標、x・y・z の並び) */
+export interface FractureShapes {
+  atlas: Atlas;
+  vertices: (bone: string) => ArrayLike<number> | undefined;
+}
 
-/** 2 つの状態の間。片方にしかない骨折は、転位のない所から (所へ) 動く。骨折線は to のもの。 */
-export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: number): FractureSpec[] {
+const samePlanes = (a: FragmentSpec, b: FragmentSpec) => JSON.stringify(a.planes) === JSON.stringify(b.planes);
+
+/**
+ * base の骨片が、もう一方の状態 spec でどう動いているか (base の座標系で)。
+ * 範囲が同じ骨片があればそれ。なければ、骨の頂点がいちばん多く入っている骨片。形が分からなければ、残り全部の骨片の一部だったとみなす。
+ */
+function motionIn(spec: FractureSpec | undefined, own: FractureSpec, i: number, shapes?: FractureShapes): FragmentSpec | undefined {
+  if (!spec) return undefined;
+  if (spec === own) return own.fragments[i];
+  const rest = spec.fragments.find((x) => !x.planes.length);
+  const same = spec.frame === own.frame ? spec.fragments.find((x) => samePlanes(x, own.fragments[i])) : undefined;
+  const [f, g] = shapes ? [fractureAxes(shapes.atlas, spec), fractureAxes(shapes.atlas, own)] : [null, null];
+  if (same || !f || !g) return same ?? rest;
+  const points = shapes!.vertices(spec.bone) ?? [];
+  const votes = spec.fragments.map(() => 0);
+  // 粗く拾えば十分
+  const step = 3 * Math.max(1, Math.floor(points.length / 3 / 4000));
+  for (let k = 0; k + 2 < points.length; k += step) {
+    const p: Vec3 = [points[k], points[k + 1], points[k + 2]];
+    if (fragmentAt(own, g, p) !== i) continue;
+    const j = fragmentAt(spec, f, p);
+    if (j >= 0 && !spec.fragments[j].removed) votes[j]++;
+  }
+  const most = Math.max(...votes);
+  const part = most > 0 ? spec.fragments[votes.indexOf(most)] : rest;
+  if (!part || spec.frame === own.frame) return part;
+  // 座標系が違うので、同じ動きを base の座標系で書き直す
+  const at = (v: Local) => toLocal(g, moveFragment(part, f, fromLocal(g, v)));
+  const o = at([0, 0, 0]);
+  const axis = (v: Local) => at(v).map((x, k) => x - o[k]) as Vec3;
+  return { ...part, pivot: [0, 0, 0], rotate: eulerOf(axis([1, 0, 0]), axis([0, 1, 0]), axis([0, 0, 1])), shift: o };
+}
+
+/** 骨片の対応は動きの間変わらないので覚えておく */
+const matched = new WeakMap<FractureSpec, WeakMap<FractureSpec, (FragmentSpec | undefined)[]>>();
+function motionsIn(spec: FractureSpec | undefined, own: FractureSpec, shapes?: FractureShapes): (FragmentSpec | undefined)[] {
+  const find = () => own.fragments.map((_, i) => motionIn(spec, own, i, shapes));
+  if (!spec || !shapes) return find();
+  const by = matched.get(spec) ?? matched.set(spec, new WeakMap()).get(spec)!;
+  return by.get(own) ?? by.set(own, find()).get(own)!;
+}
+
+/** 支点を変えても同じ動きになるずれ。前と後で支点が違う骨片が、動き始めに飛ばないようにする。 */
+const repivot = (m: FragmentSpec, pivot: Local = [0, 0, 0]): Local | undefined => {
+  const from = m.pivot ?? [0, 0, 0];
+  if (!m.rotate || from.every((v, i) => v === pivot[i])) return m.shift;
+  const to = composeTurns([m]).shift; // 原点を支点にしたときのずれ
+  const back = composeTurns([{ pivot, rotate: m.rotate }]).shift;
+  return [0, 1, 2].map((i) => to[i] - back[i]) as Local;
+};
+
+/** 2 つの状態の間。片方にしかない骨折は、転位のない所から (所へ) 動く。骨折線は to のもの。shapes を渡すと、骨折線が前と後で違っても、骨片が前にあった所から動く。 */
+export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: number, shapes?: FractureShapes): FractureSpec[] {
   const bones = new Set([...from, ...to].map((x) => x.bone));
   return [...bones].map((bone) => {
     const [a, b] = [from.find((x) => x.bone === bone), to.find((x) => x.bone === bone)];
@@ -279,7 +332,9 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
       return x + (y - x) * t;
     };
-    const frame = (b ?? a)!.frame;
+    const own = (b ?? a)!;
+    const frame = own.frame;
+    const [before, after] = [motionsIn(a, own, shapes), motionsIn(b, own, shapes)];
     return {
       bone,
       ...(frame && { frame }),
@@ -292,9 +347,10 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),
       ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
       ...((flatA || flatB) && { flatten: { ...(flatB ?? flatA)!, loss: flat("loss"), lateral: flat("lateral"), widen: flat("widen"), amount: 1 } }),
-      fragments: (b ?? a)!.fragments.map((base): FragmentSpec => {
-        const [p, q] = [partOf(a, base), partOf(b, base)];
-        return { ...base, pivot: q?.pivot ?? p?.pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p?.shift, q?.shift, t), removed: p?.removed || q?.removed };
+      fragments: own.fragments.map((base, i): FragmentSpec => {
+        const [p, q] = [before[i], after[i]];
+        const pivot = q?.pivot ?? p?.pivot;
+        return { ...base, pivot, rotate: mix(p?.rotate, q?.rotate, t), shift: mix(p && repivot(p, pivot), q?.shift, t), removed: p?.removed || q?.removed };
       }),
     };
   });
