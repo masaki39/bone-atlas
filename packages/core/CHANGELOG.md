@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `coccyx-fracture` and `coccygectomy`, with `coccyxFracture`.
 - `proximal-tibiofibular-dislocation` and `tibiofibular-button-fixation`, with `tibiofibularDislocation` and the `tibiofibularButton` implant.
 - `lumbosacral-transitional-vertebra` and `transitional-process-resection`, with `transitionalVertebra`.
 - `vertical-shear-pelvic-injury` and `triangular-osteosynthesis`, with `verticalShearInjury`.
