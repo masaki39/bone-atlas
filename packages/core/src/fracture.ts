@@ -2933,6 +2933,32 @@ export function bothColumnFracture(side: Side, m: { central?: number } = {}): Fr
   ];
 }
 
+/** 前柱 + 後方半横骨折の面 (推定): 寛骨臼の屋根から腸骨の前縁へ抜ける線、前後の柱を分ける線、後柱を横切る線 */
+const LOW_ANTERIOR_COLUMN: CutPlane[] = [{ n: [0, -0.777, 0.629], k: -18.4 }, { n: [0, 0, 1], k: -2 }];
+const HEMITRANSVERSE: CutPlane[] = [{ n: [0, 0, -1], k: 2 }, { n: [0, -1, 0], k: -6 }];
+
+/**
+ * 寛骨臼の前柱 + 後方半横骨折。腸骨と後柱の上半分は体幹側に残り、前柱が骨頭と一緒に内側へ入り込む。後柱の下半分のずれは小さい。
+ * central: 骨頭が内側へ入り込む量 (mm)。骨片の動きはこれに比例させる (推定)。
+ */
+export function anteriorColumnHemitransverse(side: Side, m: { central?: number } = {}): FractureSpec[] {
+  const { central = 0 } = m;
+  const t = central / 11;
+  const bone = `hip_${side}`;
+  return [
+    {
+      bone,
+      fragments: [
+        { planes: PUBIC_BODY },
+        { planes: LOW_ANTERIOR_COLUMN, pivot: [-50, 0, 40], rotate: [0, 6 * t, -6 * t], shift: [-9 * t, 3 * t, 2 * t] },
+        { planes: HEMITRANSVERSE, pivot: [-30, -40, -25], rotate: [0, 0, 3 * t], shift: [-3 * t, 0.5 * t, -t] },
+        { planes: [] },
+      ],
+    },
+    { bone: `femur_${side}`, frame: bone, fragments: [{ planes: [], shift: [-central, 2 * t, 3 * t] }] },
+  ];
+}
+
 /** 寛骨臼を前後に横切る面 (推定): 内側ほど高く、外側ほど低い。関節の屋根のすぐ下を通る */
 const BELOW_ROOF: CutPlane[] = [{ n: [-0.27, -0.963, 0], k: -12 }];
 /** 骨片の、上下の軸と前後の軸のまわりの回旋 (度。推定) */

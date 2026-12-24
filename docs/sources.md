@@ -810,6 +810,12 @@
 | PIP 関節の背側脱臼の整復 | 引きながら反りを強め、中節骨を掌側へ押し、ゆっくり曲げる | 一致 (全文) | [PMC7219985](https://pmc.ncbi.nlm.nih.gov/articles/PMC7219985) |
 | PIP 関節の脱臼が戻らない原因 | 掌側板のはさまり | 一致 (全文)。陳旧例 (3 か月超) の報告 | [PMC11163305](https://pmc.ncbi.nlm.nih.gov/articles/PMC11163305) |
 | PIP 関節の脱臼の整復後 | 安定していれば隣の指と巻く (3–4 週)。不安定なら伸展を止める装具 | 検索の要約で確認 (全文は読めていない)。脱臼骨折については一致 (全文) | [PMC5344849](https://pmc.ncbi.nlm.nih.gov/articles/PMC5344849)・[PMC5823287](https://pmc.ncbi.nlm.nih.gov/articles/PMC5823287) |
+| 高齢者の寛骨臼骨折の原因 | 弱い力の転倒が最大 70% | 一致 (全文) | [PMC9751531](https://pmc.ncbi.nlm.nih.gov/articles/PMC9751531) |
+| 高齢者の寛骨臼骨折の型 | 前柱か前壁を含むものが 50–60% | 一致 (全文) | [PMC9751531](https://pmc.ncbi.nlm.nih.gov/articles/PMC9751531) |
+| 前柱 + 後方半横骨折 | 高齢者に典型的。骨頭の突出と四辺形面の内側へのずれを伴う | 一致 (全文) | [PMC7508287](https://pmc.ncbi.nlm.nih.gov/articles/PMC7508287) |
+| gull sign | 屋根の内側上方のつぶれ。成績不良の目印 | 一致 (全文) | [PMC9751531](https://pmc.ncbi.nlm.nih.gov/articles/PMC9751531) |
+| 前柱 + 後方半横骨折の固定 | 分界線の上のプレートと関節周囲の長いスクリュー 3 本が標準。下へ移すと剛性が下がる | 一致 (全文) | [PMC7508287](https://pmc.ncbi.nlm.nih.gov/articles/PMC7508287) |
+| 寛骨臼骨折の経皮的スクリュー | ずれの無い、または小さい骨折 | 一致 (全文) | [PMC5994628](https://pmc.ncbi.nlm.nih.gov/articles/PMC5994628) |
 
 ## 作者が確認した推定値
 
