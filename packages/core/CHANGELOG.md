@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `odontoid-classification` and `odontoidFracture(type)`.
 - `trochanteric-ao-classification`, `ao31AFracture(side, type)`, `lateralWallThickness(type)`, and the overlays `lateralWallA1L` / `lateralWallA2L`.
 - `pauwels-classification`, `pauwelsFracture(side, type)`, and the overlays `pauwels1L`–`pauwels3L`.
 - `denis-classification` and `denisFracture(type)`.

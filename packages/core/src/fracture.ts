@@ -3907,6 +3907,31 @@ export function denisFracture(type: 0 | 1 | 2 | 3 | 4): FractureSpec[] {
   ];
 }
 
+export type OdontoidType = "I" | "IIA" | "IIB" | "IIC" | "III";
+/** 歯突起骨折の分類の図で、折れた骨片に付ける色 */
+export const ODONTOID_TINT = "#e9b949";
+/** 歯突起と椎体だけ (両わきの上関節面と、うしろの椎弓・棘突起を残す) */
+const DENS_WIDTH: CutPlane[] = [{ n: [0, 0, 1], k: -9 }, { n: [1, 0, 0], k: -6 }, { n: [-1, 0, 0], k: -6 }];
+/**
+ * 歯突起骨折の分類 (Anderson–D'Alonzo の I〜III と、Grauer による II 型の細分)。軸椎の椎体の中心からの座標 (l: 左, u: 上, a: 前)。
+ * I: 先端。IIA: 基部を水平に、ずれなし。IIB: 前の上から後ろの下へ (後ろへずれる)。IIC: 前の下から後ろの上へ (前へずれる)。III: 椎体に及ぶ。
+ * II 型と III 型では、横靱帯が保たれている図として、環椎も骨片と一緒に動く。線の角度とずれは推定
+ */
+export function odontoidFracture(type: OdontoidType): FractureSpec[] {
+  const spec: Record<OdontoidType, { planes: CutPlane[]; shift: Local }> = {
+    I: { planes: [{ n: [0.35, 0.869, 0.35], k: 17.6 }], shift: [0.8, 2, 0.8] },
+    IIA: { planes: [{ n: [0, 1, 0], k: 12 }, ...DENS_WIDTH], shift: [0, 0.6, 0] },
+    IIB: { planes: [{ n: [0, 0.857, -0.515], k: 10.6 }, ...DENS_WIDTH], shift: [0, -1.4, -3.6] },
+    IIC: { planes: [{ n: [0, 0.857, 0.515], k: 10.6 }, ...DENS_WIDTH], shift: [0, -1.4, 3.6] },
+    III: { planes: [{ n: [0, 0, 1], k: -9 }, { n: [0, 1, 0], k: 3 }, { n: [-0.6, 0.8, 0], k: -0.6 }, { n: [0.6, 0.8, 0], k: -0.6 }], shift: [0, 0.8, 2.5] },
+  };
+  const { planes, shift } = spec[type];
+  return [
+    { bone: "C2", fragments: [{ planes, shift, tint: ODONTOID_TINT }, { planes: [] }] },
+    ...(type === "I" ? [] : [{ bone: "C1", frame: "C2", fragments: [{ planes: [], shift }] }]),
+  ];
+}
+
 /** 開くときの蝶番: 仙腸関節の後ろの縁 (後ろの靱帯が残っているため。推定) */
 const SI_HINGE: Local = [-38, 75, -60];
 

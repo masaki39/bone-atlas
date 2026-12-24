@@ -1,4 +1,4 @@
-import { cervicalTeardrop, spinousProcessFracture } from "../fracture";
+import { cervicalTeardrop, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { CERVICAL, fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
@@ -10,6 +10,8 @@ import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from
 
 const UPPER = ["C1", "C2", "C3", "C4"];
 
+/** 歯突起骨折の分類 */
+const odontoid = (type: OdontoidType): SceneSpec => ({ ghost: ["C1"], fractures: odontoidFracture(type) });
 /** 歯突起骨折 (II 型): 高齢者の転倒に多い後方転位・伸展型。 */
 const DENS_FRACTURE: SceneSpec = {
   cuts: [{ bone: "C2", kind: "dens", displacement: -5, angle: -8 }],
@@ -118,6 +120,63 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The 5 mm posterior displacement and 8° extension are estimates chosen to show a displaced fracture",
         "The fracture is a schematic flat plane 0.8 mm wide through the base of the dens (real fracture lines are irregular and vary in obliquity)",
         "The points on the dens and atlas used for measurement were taken from the bone surface of this model",
+      ],
+    },
+  },
+  {
+    id: "odontoid-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    classification: true,
+    name_ja: "歯突起骨折の分類 (Anderson–D'Alonzo・Grauer)",
+    name_en: "Classification of odontoid fractures (Anderson–D'Alonzo and Grauer)",
+    summary: "折れた高さで I〜III に分ける Anderson–D'Alonzo 分類に、II 型を骨折線の向きで A〜C に細かくした Grauer の分類を重ねた。黄色が折れた骨片、半透明が環椎。左から見た図で、前方が画面の左。",
+    points: [
+      "I 型: 歯突起の先端の骨折。Grauer は、環椎の前弓の下の縁より上の骨折とした。まれ",
+      "II 型: 歯突起の基部の骨折。骨が付きにくい型として知られる",
+      "IIA: ずれが 1 mm 未満の横の骨折。外固定が勧められた",
+      "IIB: 骨折線が前の上から後ろの下へ向かうか、1 mm を超えてずれた横の骨折。前からのスクリューが骨折面に直角に近く入り、締めやすい",
+      "IIC: 骨折線が前の下から後ろの上へ向かうか、粉砕した骨折。前からのスクリューは骨折線と平行に近くなって滑るので、後方の環軸椎固定が勧められた",
+      "III 型: 軸椎の椎体に及ぶ骨折。海綿骨の面が広いので、II 型より付きやすい",
+      "治療は型だけでは決まらない。年齢、骨の質、全身の状態、ほかの損傷も合わせて考える",
+    ],
+    groups: ["cervical"],
+    focus: ["C2_dens_tip", "C2_inf_ant", "C2_dens_ant", "C2_canal_post"],
+    view: "left",
+    measures: [],
+    before: { ghost: ["C1"] },
+    steps: () => (["I", "IIA", "IIB", "IIC"] as const).map(odontoid),
+    after: odontoid("III"),
+    stepLabels: ["I 型: 先端", "IIA 型: 基部、横でずれなし", "IIB 型: 前の上から後ろの下へ", "IIC 型: 前の下から後ろの上へ", "III 型: 椎体に及ぶ"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から III 型へ順に進むという意味ではない",
+      "骨折線は平らな面で切った例で、傾き (IIB と IIC は 31°) と位置は図示のために決めた値",
+      "ずれの量と向き (IIB は後ろへ、IIC は前へ 3.6 mm、III 型は前へ 2.5 mm) も図示のために決めた。ずれの向きは型の定義には入っていない",
+      "II 型と III 型では横靱帯が保たれているとして、環椎を骨片と一緒に動かした",
+    ],
+    en: {
+      name: "Classification of odontoid fractures (Anderson–D'Alonzo and Grauer)",
+      summary: "The Anderson–D'Alonzo types I to III go by the level of the break; Grauer's version divides type II into A to C by the direction of the fracture line. The broken fragment is yellow and the atlas translucent. Seen from the left, with the front on the left of the picture.",
+      points: [
+        "Type I: a fracture of the tip. Grauer defined it as above the lower edge of the anterior arch of the atlas. Rare",
+        "Type II: a fracture of the base of the dens, known for poor healing",
+        "IIA: transverse with less than 1 mm of displacement. External immobilisation was recommended",
+        "IIB: the line runs from the front above to the back below, or a transverse fracture is displaced by more than 1 mm. An anterior screw crosses it at close to a right angle and can compress it",
+        "IIC: the line runs from the front below to the back above, or the fracture is comminuted. An anterior screw would lie nearly along the line and let it slide, so posterior C1–C2 fusion was recommended",
+        "Type III: the fracture extends into the body of the axis. The broad cancellous surface heals better than type II",
+        "The type alone does not decide treatment. Age, bone quality, general health and other injuries also count",
+      ],
+      steps: ["Type I: tip", "Type IIA: base, transverse, undisplaced", "Type IIB: front above to back below", "Type IIC: front below to back above", "Type III: into the body"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type III in order",
+        "The fracture lines are flat example cuts; their slope (31° in IIB and IIC) and position are chosen for illustration",
+        "The amount and direction of displacement (3.6 mm back in IIB, 3.6 mm forward in IIC, 2.5 mm forward in type III) are also chosen for illustration. The direction is not part of the definitions",
+        "In types II and III the transverse ligament is taken as intact, so the atlas moves with the fragment",
       ],
     },
   },
