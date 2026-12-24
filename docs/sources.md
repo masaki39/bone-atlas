@@ -987,6 +987,11 @@
 | 内果の疲労骨折の復帰 | 保存 18/18 が平均 2.8 か月、手術 39/40 が平均 3.5 か月 | 一致 (全文) | [PMC11639028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639028) |
 | 内果の疲労骨折の保存から手術への変更 | 38 例中 14 例 | 一致 (全文) | [PMC11639028](https://pmc.ncbi.nlm.nih.gov/articles/PMC11639028) |
 | 内果の疲労骨折と骨棘 | トップ選手 5 例全員に脛骨の骨棘 | 一致 (全文) | [PMC11605023](https://pmc.ncbi.nlm.nih.gov/articles/PMC11605023) |
+| 脛骨の前の皮質の疲労骨折の割合 | 脛骨の疲労骨折の約 5% (疲労骨折全体の 4.6% とする報告もある) | 一致 (全文) | [PMC6787143](https://pmc.ncbi.nlm.nih.gov/articles/PMC6787143)、[PMC4622293](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622293) |
+| 脛骨の前の皮質の疲労骨折の X 線 | 早い時期の感度 10〜50% | 一致 (全文) | [PMC6787143](https://pmc.ncbi.nlm.nih.gov/articles/PMC6787143) |
+| 脛骨の前の皮質の疲労骨折の保存治療 | 6〜12 か月。20 人中 8 人が休むだけで復帰 | 引用した報告の全文で確認 (原著は読めていない) | [PMC6787143](https://pmc.ncbi.nlm.nih.gov/articles/PMC6787143)、[PMC4722566](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722566) |
+| 脛骨の前の皮質の疲労骨折の髄内釘 | 7 人 11 か所。骨癒合 3 か月、復帰 4 か月 | 引用した報告の全文で確認 (原著は読めていない) | [PMC4622293](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622293)、[PMC4722566](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722566) |
+| 脛骨の前の皮質の疲労骨折のプレート | 12 人 13 か所。復帰 11.1 週 | 引用した報告の全文で確認 (原著は読めていない) | [PMC4622293](https://pmc.ncbi.nlm.nih.gov/articles/PMC4622293) |
 
 ## 作者が確認した推定値
 

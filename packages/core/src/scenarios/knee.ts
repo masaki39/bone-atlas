@@ -1,4 +1,4 @@
-import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { anteriorTibialStressFracture, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -261,6 +261,11 @@ const peronealTunnel = (state: { swollen?: boolean; torn?: boolean } = {}): Scen
   jointLigaments: [{ kind: "commonPeronealNerve", side: "L", swollen: state.swollen }, { kind: "peronealTunnel", side: "L", torn: state.torn }],
 });
 
+/** 脛骨の前の皮質の疲労骨折 (左)。前から見る */
+const SHIN = ["tibial_nail2_L", "tibial_nail4_L"];
+const SHIN_HIDDEN = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+const SHIN_TIRED: SceneSpec = { fractures: [anteriorTibialStressFracture("L")], soft: none };
+
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
     id: "varus-knee",
@@ -459,6 +464,78 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The length, diameter (10 mm in the shaft) and proximal bend of the nail and the position of the screws are chosen to fit this model"],
     },
+  },
+  {
+    id: "anterior-tibial-stress-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "脛骨の前の皮質の疲労骨折 (左)",
+    name_en: "Anterior tibial cortex stress fracture (left)",
+    summary: "跳ぶ・走る動作のくり返しで、脛骨の骨幹の中央、前の皮質に横向きのひびが入る。赤い線がひび。前から見た図。",
+    points: [
+      "バスケットボールや陸上、バレエなど、跳ぶ競技に起こる。脛骨の疲労骨折の多くは内側のうしろで、前は約 5% と少ない",
+      "前の皮質は、ふくらはぎの筋に引かれて曲がるたびに引き伸ばされる側で、血流も乏しい。そのため治りにくい",
+      "側面の X 線で、前の皮質に黒い横線が見えることがある (dreaded black line)。複数並ぶこともある",
+      "X 線で写るのは早い時期には 10〜50% にとどまるので、疑えば MRI を撮る",
+      "跳び続けると、完全に折れたり、骨がつかないまま残ったりする",
+      "体重をかけずに休む治療では 6〜12 か月かかることが多い。20 人の報告で、休むだけで競技に戻れたのは 8 人だった",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: SHIN_HIDDEN,
+    focus: SHIN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: SHIN_TIRED,
+    beforeLabel: "正常",
+    afterLabel: "疲労骨折",
+    assumptions: ["ひびの高さ (骨幹の中央) と深さ (約 7 mm)", "ひびの幅 (1.6 mm) は見やすいように広くした。皮質の肥厚と骨のむくみは描いていない"],
+    en: { name: "Anterior tibial cortex stress fracture (left)", summary: "Repeated jumping and running cause a horizontal crack in the front cortex at the middle of the tibial shaft. The red line is the crack. Seen from the front.", points: [
+        "It occurs in jumping sports such as basketball, athletics and ballet. Most tibial stress fractures are at the back of the inner side; about 5% are at the front",
+        "The front cortex is the side stretched each time the calf muscles bend the bone, and its blood supply is poor, so it heals slowly",
+        "A dark horizontal line may show in the front cortex on the lateral X-ray (the dreaded black line). There can be several",
+        "Early X-rays show only 10–50% of stress fractures, so MRI is taken when one is suspected",
+        "If jumping continues, the bone can break completely or stay ununited",
+        "Rest without weight often takes 6 to 12 months. In a report of 20 patients, only 8 returned to sport with rest alone",
+      ], beforeLabel: "Normal", afterLabel: "Stress fracture", assumptions: ["The level (mid-shaft) and depth (about 7 mm) of the crack", "The crack is drawn wide (1.6 mm) so that it can be seen. Thickening of the cortex and swelling in the bone are not drawn"] },
+  },
+  {
+    id: "anterior-tibial-stress-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "脛骨の前の皮質の疲労骨折の髄内釘固定 (左)",
+    name_en: "Intramedullary nailing of an anterior tibial stress fracture (left)",
+    summary: "脛骨の関節面の前縁から髄腔に釘を通し、近位と遠位を横止めする。釘が曲げる力を受け持ち、前のひびが開かなくなる。脛骨は透かして、前から見た図。",
+    points: [
+      "休んでも治らないとき、黒い線がはっきりしているとき、早く戻りたい選手で考える",
+      "髄腔を削って釘を入れる。削った骨のくずと血流の刺激が、骨の治りを助けるとされる",
+      "選手 7 人 11 か所の報告では、平均 3 か月で X 線の骨癒合、4 か月で競技に戻った",
+      "膝の前の痛みがいちばん多い合併症。跳ぶ選手では問題になりやすい",
+      "前の皮質にプレートを当てて、開く力を押さえる方法もある (引き寄せ締結)。12 人の報告では平均 11 週で復帰した",
+      "プレートのあとに再び折れた例もある。X 線で骨がついたことを確かめてから全力に戻る",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: SHIN_HIDDEN,
+    focus: TIBIAL_NONUNION_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: SHIN_TIRED,
+    after: { ...SHIN_TIRED, ghost: ["tibia_L"], implants: tibialNail({}) },
+    steps: (_, after) => [1, 3].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["膝蓋骨の下から、髄腔に釘を通す", "近位を 2 本で横止めする", "遠位を 2 本で横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "ひびの高さと深さ", "髄内釘の長さ・太さ (10 mm) と横止めの位置は、このモデルの骨に合わせて決めた値"],
+    en: { name: "Intramedullary nailing of an anterior tibial stress fracture (left)", summary: "A nail is passed down the canal from the front edge of the tibial plateau and locked at both ends. The nail takes the bending load so that the crack at the front no longer opens. The tibia is see-through, seen from the front.", points: [
+        "Considered when rest fails, when the black line is clear, or for athletes who want to return early",
+        "The canal is reamed before the nail goes in. The bone debris and the stimulus to blood flow are thought to help healing",
+        "In a report of 11 fractures in 7 athletes, the bone united on X-ray at a mean of 3 months and sport resumed at 4 months",
+        "Pain at the front of the knee is the most common complication and can trouble jumping athletes",
+        "A plate on the front cortex that resists opening (tension band plating) is an alternative. In a report of 12 patients, sport resumed at a mean of 11 weeks",
+        "A new fracture after plating has been reported. Full activity resumes only after union is confirmed on X-ray",
+      ], steps: ["Pass a nail down the canal from below the kneecap", "Lock it proximally with two screws", "Lock it distally with two screws"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The level and depth of the crack", "The length and diameter (10 mm) of the nail and the position of the screws are chosen to fit this model"] },
   },
   {
     id: "tibial-shaft-nonunion",

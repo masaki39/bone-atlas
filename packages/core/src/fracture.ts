@@ -1752,6 +1752,13 @@ const domeCylinder = (radius: number, bottom: number): CutPlane[] => [
   }),
   { n: [0, 1, 0], k: bottom },
 ];
+/** 骨幹の中央での脛骨の前の縁 (a)。左右の骨で前後の位置が 4 mm 違う (メッシュで測った) */
+const TIBIAL_CREST: Record<Side, number> = { L: 26, R: 30 };
+/** 脛骨の前の皮質の疲労骨折 (「dreaded black line」)。骨幹の中央で、前の縁から深さ約 7 mm まで水平に入る (高さ・深さは推定) */
+export function anteriorTibialStressFracture(side: Side): FractureSpec {
+  return { bone: `tibia_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: -170.8 }, { n: [0, -1, 0], k: 169.2 }, { n: [0, 0, 1], k: TIBIAL_CREST[side] - 7 }], material: "stress" }] };
+}
+
 /** 内果の疲労骨折の線 (下腿の局所座標)。at: 天蓋と内果の角。そこからほぼ垂直に、少し内側へ傾いて上がる (傾きは推定) */
 const MALLEOLAR_STRESS = { at: [-14.5, -355, 12] as Local, n: normalize([0.975, 0.22, -0.24]) };
 export function malleolarStressFracture(side: Side): FractureSpec {
