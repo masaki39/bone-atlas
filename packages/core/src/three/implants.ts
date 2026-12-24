@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, RADIAL_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -690,6 +690,7 @@ export class Implants {
       case "ankleFixatorBars":
       case "pilonPlate":
       case "blountWires":
+      case "radialElasticNail":
       case "humeralElasticNail":
       case "freibergWires":
       case "phalanxGraft":
@@ -1324,6 +1325,8 @@ export class Implants {
         return this.addPelvicFixatorBars(ctx);
       case "blountWires":
         return this.addBlountWires(ctx, spec.side);
+      case "radialElasticNail":
+        return this.addRadialElasticNail(ctx, spec.side, spec.short);
       case "humeralElasticNail":
         return this.addHumeralElasticNail(ctx, spec.side, spec.index);
       case "freibergWires":
@@ -2622,6 +2625,20 @@ export class Implants {
     const mesh = new THREE.Mesh(bag, this.materials.cystFluid);
     mesh.name = `bone-cyst-${side}`;
     this.attach(ctx, `humerus_${side}`, fromLocal(f, [15, -150, 0]), mesh);
+  }
+
+  /** 橈骨の弾性髄内釘。先端は少し曲がっている */
+  private addRadialElasticNail(ctx: SceneContext, side: Side, short?: boolean): void {
+    const f = limbAxes(ctx.atlas, `radius_${side}`);
+    if (!f) return;
+    const { points, neck, radius } = RADIAL_ELASTIC_NAIL;
+    const path = points.slice(0, short ? neck : undefined).map((q) => v3(fromLocal(f, q)));
+    const pts = new THREE.CatmullRomCurve3(path).getSpacedPoints(80);
+    const g = new THREE.Group();
+    g.name = `radial-elastic-nail-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 78 ? radius * 0.6 : radius)), 14, 1), this.materials.ti));
+    this.attach(ctx, `radius_${side}`, fromLocal(f, [0, 60, 0]), g);
   }
 
   /** 上腕骨の弾性髄内釘 (太さ 3 mm) */
