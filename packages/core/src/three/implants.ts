@@ -15,6 +15,7 @@ import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
+import { EXTRA_THUMB, extraThumbPoint, POLYDACTYLY_WIRE, RADIAL_FLAP, THUMB_PARTS, thumbPartTriangles, type WasselType } from "../polydactyly";
 import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
@@ -522,6 +523,7 @@ export class Implants {
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
     pus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.55 }),
     bead: new THREE.MeshStandardMaterial({ color: 0x6fa8c9, roughness: 0.6 }),
+    extraDigit: new THREE.MeshStandardMaterial({ color: 0xe0b354, roughness: 0.65, side: THREE.DoubleSide }),
     omovertebral: new THREE.MeshStandardMaterial({ color: 0x4fc04f, emissive: 0x1c5a1c, roughness: 0.7 }),
     tape: new THREE.MeshStandardMaterial({ color: 0x7fb7d6, roughness: 0.85, side: THREE.DoubleSide }),
     wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
@@ -786,6 +788,9 @@ export class Implants {
       case "longThoracicNerve":
       case "trapezius":
       case "omovertebralBone":
+      case "extraThumb":
+      case "thumbRadialFlap":
+      case "polydactylyWire":
       case "radialPalsy":
       case "pectoralisTransfer":
       case "aitfl":
@@ -1401,6 +1406,14 @@ export class Implants {
       case "rolandoPlate":
       case "rolandoScrews":
         return this.addRolandoFixation(ctx, spec.side, spec.kind === "rolandoPlate");
+      case "polydactylyWire": {
+        const f = limbAxes(ctx.atlas, `thumbAxis_${spec.side}`);
+        if (!f) return;
+        const [a, b] = [POLYDACTYLY_WIRE.tip, POLYDACTYLY_WIRE.end].map((q) => v3(fromLocal(f, q)));
+        const wire = cylinderBetween(a, b, POLYDACTYLY_WIRE.radius, this.materials.ti);
+        wire.name = `polydactyly-wire-${spec.side}`;
+        return this.attach(ctx, `metacarpal1_${spec.side}`, b.toArray(), wire);
+      }
       case "bennettWire":
         return this.addFingerWire(ctx, spec.side, `bennett_wire${spec.index}`, 0.5);
       case "phalanxWire":
@@ -1660,6 +1673,10 @@ export class Implants {
         return this.addWholeTrapezius(ctx, !!spec.torn, spec.lowered);
       case "omovertebralBone":
         return this.addOmovertebralBone(ctx);
+      case "extraThumb":
+        return this.addExtraThumb(ctx, spec.side, spec.wassel ?? 4);
+      case "thumbRadialFlap":
+        return this.addThumbRadialFlap(ctx, spec.side);
       case "radialPalsy":
         return this.addRadialPalsy(ctx, spec.side, !!spec.torn, spec.transfers ?? 0);
       case "longThoracicNerve": {
@@ -3539,6 +3556,36 @@ export class Implants {
       g.add(new THREE.Mesh(toCreasedNormals(geom, Math.PI / 4), this.materials.tape));
     }
     this.attach(ctx, `toe4_${side}`, fromLocal(f, [-14, 7, 82]), g);
+  }
+
+  /** 余った母指。同じ手の母指の骨を写して、縮めて傾けた形 */
+  private addExtraThumb(ctx: SceneContext, side: Side, type: WasselType): void {
+    const f = limbAxes(ctx.atlas, `thumbAxis_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `extra-thumb-${side}`;
+    for (const placed of EXTRA_THUMB[type].parts) {
+      const { bone } = THUMB_PARTS[placed.part];
+      const geo = ctx.geometry?.(`${bone}_${side}`);
+      if (!geo) return;
+      const points: Local[] = [];
+      for (let i = 0; i < geo.positions.length; i += 3) points.push(toLocal(f, [geo.positions[i], geo.positions[i + 1], geo.positions[i + 2]]));
+      const index = thumbPartTriangles(placed.part, points, geo.index);
+      const geom = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(points.flatMap((p) => fromLocal(f, extraThumbPoint(type, placed, p)) as number[]), 3)).setIndex(index);
+      geom.computeVertexNormals();
+      g.add(new THREE.Mesh(geom, this.materials.extraDigit));
+    }
+    this.attach(ctx, `metacarpal1_${side}`, fromLocal(f, [0, 20, -2]), g);
+  }
+
+  /** 母指の MP 関節の橈側側副靱帯を、骨膜と関節包の弁で作り直した帯 */
+  private addThumbRadialFlap(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `thumbAxis_${side}`);
+    if (!f) return;
+    const across = v3(fromLocal(f, [0, 0, 1])).sub(v3(f.origin));
+    const mesh = new THREE.Mesh(bellyTube(RADIAL_FLAP.map(({ p, w }) => ({ p: v3(fromLocal(f, p)), w, h: 1.2 })), across, [2, 2]), this.materials.ligament);
+    mesh.name = `thumb-radial-flap-${side}`;
+    this.attach(ctx, `metacarpal1_${side}`, fromLocal(f, [0, 20, -2]), mesh);
   }
 
   /** 肩甲脊椎骨。片方の端は頸椎に付いたまま、もう片方は肩甲骨と一緒に動く */

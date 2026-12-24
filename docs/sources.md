@@ -1196,6 +1196,10 @@
 | Sprengel 変形の頻度と肩甲脊椎骨 | 肩甲骨の先天異常で最多。約 3 分の 1 で肩甲骨と頸椎がつながる。Klippel-Feil 症候群に伴いやすい | 一致 (全文) | [PMC11918566](https://pmc.ncbi.nlm.nih.gov/articles/PMC11918566/) |
 | 同 Woodward 法の成績 | 18 例。外転は平均 48.3° 増、Cavendish 分類は 3.1 → 1.3。左右の肩甲棘が同じ高さになるまで下げて回す | 一致 (全文) | [PMC8692818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8692818/) |
 | 同 Woodward 法の合併症 | 腕神経叢の麻痺がいちばん重い。翼状肩甲、肥厚性瘢痕、上の角の再伸長 | 一致 (全文) | [PMC8692818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8692818/) |
+| 母指多指症の Wassel 分類 I〜VII 型 | 分かれる骨の高さで I〜VI 型、VII 型は三指節母指を伴う。I 型は幼児の X 線で II 型に見えることがある | 総説の全文と一致。原著 (Wassel 1969) は未照合 | [PMC3288491](https://pmc.ncbi.nlm.nih.gov/articles/PMC3288491/) |
+| 同 頻度 | 出生 1000 人あたり 0.08〜1.4。IV 型が半分以上 | 一致 (全文) | [PMC11964377](https://pmc.ncbi.nlm.nih.gov/articles/PMC11964377/) |
+| 同 IV 型の再建 | 骨膜・関節包・橈側側副靱帯・母指球の筋をひと続きの弁として起こして縫う。骨頭を整え、鋼線で留める | 一致 (全文) | [PMC3288491](https://pmc.ncbi.nlm.nih.gov/articles/PMC3288491/) |
+| 同 ジグザグの型 (IV-D) | MP で開き IP で寄る。切除のあとも変形が残りやすい | 一致 (全文) | [PMC10360172](https://pmc.ncbi.nlm.nih.gov/articles/PMC10360172/) |
 
 ## 作者が確認した推定値
 
