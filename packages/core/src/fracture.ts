@@ -893,6 +893,26 @@ export function tibialShaftFracture(side: Side, m: { valgus?: number; external?:
   ];
 }
 
+/** 脛骨のねじれが起こる範囲と、粗面より下の骨幹で切る高さ (脛骨の u 座標。推定) */
+const TIBIAL_TORSION = { from: -60, to: -320, cut: -115 };
+
+/**
+ * 脛骨の過度な外旋 (外捻) と、骨幹での回旋骨切り。excess: 外捻が増える角度 (度。足が外を向く)、
+ * correction: 骨切りで遠位を内旋させる角度 (度。省くと骨を切らない)。
+ * 腓骨は切らず、直した分だけ全体が少しずつねじれて付いていく形で近似する。
+ */
+export function tibialTorsion(side: Side, m: { excess?: number; correction?: number } = {}): FractureSpec[] {
+  const { from, to, cut } = TIBIAL_TORSION;
+  const [excess, correction] = [m.excess ?? 0, m.correction ?? 0];
+  const distal: FragmentSpec = { planes: [], rotate: [0, -correction, 0] };
+  const twist = { from, to, angle: excess };
+  return [
+    { bone: `tibia_${side}`, twist, osteotomy: true, fragments: m.correction === undefined ? [{ planes: [] }] : [{ planes: [{ n: [0, 1, 0], k: cut }] }, distal] },
+    { bone: `fibula_${side}`, twist: { from, to, angle: excess - correction }, osteotomy: true, fragments: [{ planes: [] }] },
+    ...FOOT_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, twist, osteotomy: true, fragments: [distal] })),
+  ];
+}
+
 /** 膝蓋骨の下の端の、うしろ寄りを少し削る (膝蓋腱炎の手術。範囲は推定) */
 export function trimmedPatellarPole(side: Side): FractureSpec {
   return { bone: `patella_${side}`, osteotomy: true, fragments: [{ planes: [{ n: [0, -0.8, -0.6], k: 13.2 }, { n: [0, -1, 0], k: 11 }], removed: true }, { planes: [] }] };

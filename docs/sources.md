@@ -879,6 +879,10 @@
 | 棘突起の裂離骨折のずれと画像 | 棘突起の中ほどを斜めに横切る線、下・うしろへのずれ、二重棘突起像 | 一致 (全文)。ずれの量は推定 | [PMC11808239](https://pmc.ncbi.nlm.nih.gov/articles/PMC11808239) |
 | 棘突起の裂離骨折の装具 | 4〜6 週 | 一致 (全文) | [PMC11823846](https://pmc.ncbi.nlm.nih.gov/articles/PMC11823846) |
 | 棘突起の骨片の切除 | 骨のつき方が遅い・つかないために強い痛みが続くとき | 一致 (全文)。手術の手順の要点は一般的な記述で、個別の出典は未確認 | [PMC10477732](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477732) |
+| 脛骨の外捻の正常と、手術を考える角度 | 正常 24〜30°。30° 超・35° 超・40° 超と幅がある。保存治療 6 か月以上 | 一致 (全文) | [PMC12986476](https://pmc.ncbi.nlm.nih.gov/articles/PMC12986476)、[PMC12457529](https://pmc.ncbi.nlm.nih.gov/articles/PMC12457529) |
+| 脛骨の回旋骨切りの高さと固定 | 粗面の上では粗面も内へ動く。骨幹なら髄内釘 | 一致 (全文) | [PMC12986476](https://pmc.ncbi.nlm.nih.gov/articles/PMC12986476)、[PMC12457529](https://pmc.ncbi.nlm.nih.gov/articles/PMC12457529) |
+| 脛骨の回旋骨切りの神経と腓骨 | 総腓骨神経の見張りまたは除圧 (20° 超)。腓骨を切る基準は決まっていない | 一致 (全文) | [PMC12986476](https://pmc.ncbi.nlm.nih.gov/articles/PMC12986476) |
+| 脛骨の回旋骨切りの成績 | 痛みと機能は改善、合併症 12.8% (偽関節 3、一時的な神経麻痺 4、コンパートメント症候群 1) | 一致 (全文) | [PMC9812606](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812606) |
 
 ## 作者が確認した推定値
 
