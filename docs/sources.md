@@ -1046,6 +1046,11 @@
 | 両足の凹足がシャルコー・マリー・トゥース病である割合 | 78% | 引用した報告の全文で確認 (原著は読めていない) | [PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
 | コールマンのブロックテストの意味と、踵骨も切る条件 | かかとが戻れば前足部が原因。戻りきらないか、第1中足骨の骨切りのあとも内反が残れば踵骨も切る | 一致 (全文) | [PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
 | Dwyer 法の向き・不向き | 軽い内反に向く。1 つの面だけの矯正で、強い変形には足りないことがある | 一致 (全文) | [PMC5467681](https://pmc.ncbi.nlm.nih.gov/articles/PMC5467681)・[PMC5633723](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633723) |
+| ショパール関節の損傷の見落とし | 最大 40% | 引用した報告の全文で確認 (原著は読めていない) | [PMC11046766](https://pmc.ncbi.nlm.nih.gov/articles/PMC11046766) |
+| Main と Jowett の分類 | 内側・縦方向・外側・底側・圧挫の 5 つ | 引用した報告の全文で確認 (原著は読めていない) | [PMC2739503](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739503)・[PMC8033483](https://pmc.ncbi.nlm.nih.gov/articles/PMC8033483) |
+| 距舟関節の脱臼に伴う損傷 | 75〜90% | 引用した報告の全文で確認 (原著は読めていない) | [PMC8033483](https://pmc.ncbi.nlm.nih.gov/articles/PMC8033483) |
+| ショパール関節の損傷で、あとから関節固定術が要る割合 | 9.4% | 引用した報告の全文で確認 (原著は読めていない) | [PMC11422572](https://pmc.ncbi.nlm.nih.gov/articles/PMC11422572) |
+| ショパール関節の脱臼の鋼線を抜く時期 | 6〜8 週 (症例報告) | 一致 (全文) | [PMC2739503](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739503)・[PMC8033483](https://pmc.ncbi.nlm.nih.gov/articles/PMC8033483)・[PMC7574974](https://pmc.ncbi.nlm.nih.gov/articles/PMC7574974) |
 
 ## 作者が確認した推定値
 

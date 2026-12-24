@@ -714,6 +714,7 @@ export class Implants {
       case "lesserTuberosityScrews":
       case "drujPins":
       case "capitellarScrew":
+      case "chopartWire":
       case "tripleScrew":
       case "transferScrew":
       case "drujScrew":
@@ -1245,6 +1246,10 @@ export class Implants {
         return this.addLongNail(ctx, `tibia_${spec.side}`, ["entry", "top"].map((x) => `hindfoot_nail_${x}_${spec.side}`), `hindfoot-nail-${spec.side}`, 5.5, 5);
       case "hindfootLock":
         return this.addLagScrew(ctx, `hindfoot_nail_${spec.at}_entry_${spec.side}`, `hindfoot_nail_${spec.at}_tip_${spec.side}`, 5, `hindfoot-lock-${spec.at}-${spec.side}`);
+      case "chopartWire": {
+        const id = spec.at === "calcaneocuboid" ? "calcaneocuboid_screw" : spec.at.replace("talonavicular", "talonavicular_screw");
+        return this.addPin(ctx, `${spec.at === "calcaneocuboid" ? "cuboid" : "talus"}_${spec.side}`, `${id}_entry_${spec.side}`, `${id}_tip_${spec.side}`, 0.9, `chopart-wire-${spec.at}-${spec.side}`, 9);
+      }
       case "tripleScrew": {
         const name = spec.at === "calcaneocuboid" ? "calcaneocuboid_screw" : `talonavicular_screw${spec.at.slice(-1)}`;
         return this.addLagScrew(ctx, `${name}_entry_${spec.side}`, `${name}_tip_${spec.side}`, 4.5, `${name}-${spec.side}`);
