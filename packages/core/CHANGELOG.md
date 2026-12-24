@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `transtibial-amputation`, `transfemoral-amputation`. `transtibialAmputation(side, bevelled)`, `transfemoralAmputation(side)`; joint ligament kinds `posteriorFlap` and `adductorMagnus` (`moved`).
 - `pectoralis-major-rupture`, `pectoralis-major-repair`. `pectoralisPoint(head, s, t)`; joint ligament kind `pectoralisMajor` (`torn` / `moved`) and the implant `pectoralisButtons`.
 - `mcp-dorsal-dislocation`, `mcp-dislocation-open-reduction`. `mcpDislocation(side, {extension, proximal, dorsal})`; joint ligament kind `mcpVolarPlate` (`moved` / `released`).
 - `radioulnar-synostosis`, `synostosis-derotation-osteotomy`. `radioulnarSynostosis(side, pronation, derotated)`; implants `radioulnarBridge`, `synostosisWires`.

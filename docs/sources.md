@@ -1077,6 +1077,13 @@
 | 大胸筋腱断裂 | 胸骨頭が先に切れる。伸張性の収縮。縮んだ胸骨頭は鎖骨頭の内側の縁の下にもぐる。適応 | 一致 (全文) | [PMC11752762](https://pmc.ncbi.nlm.nih.gov/articles/PMC11752762/) |
 | 大胸筋腱の縫着 | 付着部は結節間溝のすぐ外側。三角巾 6 週、筋力訓練 3 か月、全面復帰 6 か月。骨の溝とボタンで成績に差なし (小規模) | 一致 (全文) | [PMC13156725](https://pmc.ncbi.nlm.nih.gov/articles/PMC13156725/) |
 | 大胸筋腱断裂の症状 | ブチッという感覚、皮下出血、内転と内旋の筋力低下 | 未照合 | — |
+| 下腿切断で残す脛骨 | 関節面から 10〜16 cm | 一致 (全文) | [PMC11149746](https://pmc.ncbi.nlm.nih.gov/articles/PMC11149746/) |
+| 脛骨の前の角を落とす理由 | 角が残るとソケットに当たり皮膚に潰瘍ができる | 一致 (全文) | [PMC13723029](https://pmc.ncbi.nlm.nih.gov/articles/PMC13723029/) |
+| 腓骨を短くする量 | 脛骨より短く切る。量は 5 cm の報告があるが、図では 15 mm (推定) | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/)・[PMC12878370](https://pmc.ncbi.nlm.nih.gov/articles/PMC12878370/) |
+| 大腿切断で残す大腿骨 | 大転子から 25〜30 cm | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/) |
+| 内転筋の縫い付け | しないと外転・屈曲の変形が起こり義足が着けにくい | 一致 (全文) | [PMC12742489](https://pmc.ncbi.nlm.nih.gov/articles/PMC12742489/) |
+| 内転筋を外側の皮質に留めること | 切った端の下をまわして外側へ | 未照合 (検索の要約のみ) | [PMC8029626](https://pmc.ncbi.nlm.nih.gov/articles/PMC8029626/) |
+| 切断後の歩行で余分に要るエネルギー | 下腿 10〜40%、大腿 50〜65% | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/) |
 
 ## 作者が確認した推定値
 

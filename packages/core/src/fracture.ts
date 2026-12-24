@@ -964,6 +964,7 @@ export function tibialNonunion(side: Side, grafted?: boolean): FractureSpec {
 export const FOOT_BONES = ["talus", "calcaneus", "navicular", "cuboid", ...[1, 2, 3].map((i) => `cuneiform${i}`), ...[1, 2, 3, 4, 5].flatMap((i) => [`metatarsal${i}`, `toe${i}`])];
 
 /** 足の骨を、下腿の骨片といっしょに動かす */
+export const footMoved = (side: Side, m: FragmentSpec): FractureSpec[] => movedFoot(side, m);
 const movedFoot = (side: Side, m: FragmentSpec): FractureSpec[] => FOOT_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [m] }));
 
 /** 足首を反らす (背屈。度)。距骨の滑車の中心を軸に、足の骨がまとまって回る。軸の位置は推定 */

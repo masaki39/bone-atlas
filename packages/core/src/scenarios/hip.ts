@@ -1,3 +1,4 @@
+import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
@@ -2668,5 +2669,28 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "病巣の位置・大きさ・形", "釘とスクリューの位置と太さ。大腿骨骨幹部骨折の髄内釘と同じものを描いた", "病巣は掻き出さずに残した形で描いている。掻き出してセメントを詰めることもある"],
     en: { name: "Prophylactic nailing of a femoral metastasis (left)", summary: "Before the bone breaks, a long nail is passed from the greater trochanter. A screw into the femoral head and distal locking screws let it support the whole femur. The lesion remains, so radiotherapy follows.", points: ["A long nail with a screw into the head supports the bone from the neck to the distal end, so new lesions elsewhere are less likely to cause a fracture", "Compared with surgery after a fracture, transfusion (21% v 29%) and urinary infection (8.5% v 15.7%) were less common, and some reports describe earlier walking", "However, pulmonary embolism (2.1% v 1.2%) and deep vein thrombosis (3.2% v 2.2%) were more common after prophylactic surgery", "Kidney and thyroid metastases bleed heavily, so consider embolization before surgery", "Life expectancy and general strength matter too. The Mirels score ignores frailty, and surgery itself can trigger a decline"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position, size and shape of the lesion", "The position and diameter of the nail and screws, drawn as for a femoral shaft fracture", "The lesion is left in place. It is sometimes scraped out and filled with cement"], steps: ["Pass a long nail from the tip of the greater trochanter, across the lesion", "Insert the screw into the femoral head", "Lock the far end with two screws"] },
+  },
+  {
+    id: "transfemoral-amputation",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "大腿切断術 (左、大内転筋の縫い付け)",
+    name_en: "Transfemoral amputation (left, adductor myodesis)",
+    summary: "膝を残せないときに、膝より上で大腿骨を切る。付着部を失う大内転筋を、大腿骨の切った端の外側へまわして縫い付け、大腿骨が外へ開くのを防ぐ。左の大腿を前から見た図。",
+    points: ["大腿骨は大転子から 25〜30 cm 残すのがよいとする報告がある。図では 27 cm", "大内転筋は膝の内側のすぐ上 (内転筋結節) に付くので、膝より上で切ると付着部を失う", "内転筋を縫い付けないと、外転筋の引く力に釣り合うものがなく、大腿骨が外へ開いて曲がったまま固まりやすい。義足が着けにくくなる", "大腿四頭筋とハムストリングも端で合わせて、骨の端をくるむ", "坐骨神経は高い位置で切って筋の中へ埋め、痛む神経腫を防ぐ。切った神経を筋の神経へつなぐ方法もある", "歩くのに余分に要るエネルギーは 50〜65% とされ、下腿切断より多い。膝を残せるなら残す"],
+    groups: ["pelvis", "femur", "leg"],
+    focus: ["ischial_tuberosity_L", "greater_trochanter_L", "tibial_plateau_lateral_L"],
+    hidden: ["femur_R", "patella_R", "tibia_R", "fibula_R"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none, jointLigaments: [{ kind: "adductorMagnus", side: "L" }] },
+    after: { fractures: transfemoralAmputation("L"), showResected: false, soft: none, jointLigaments: [{ kind: "adductorMagnus", side: "L", moved: true }] },
+    steps: () => [{ fractures: transfemoralAmputation("L"), showResected: false, soft: none }],
+    stepLabels: ["大腿骨を膝より上で切る。大内転筋は付着部から外して引き上げておく (図では省略)", "大内転筋を切った端の下から外側へまわし、骨の孔に通した糸 (青) で留める"],
+    beforeLabel: "切断前",
+    afterLabel: "切断後",
+    assumptions: [STEP_ASSUMPTION, "大内転筋の形・太さと、縫い付ける位置。坐骨結節から内転筋結節へ向かう部分だけを描いた", "ほかの筋、皮膚、神経と血管は描いていない"],
+    en: { name: "Transfemoral amputation (left, adductor myodesis)", summary: "When the knee cannot be saved, the femur is divided above it. The adductor magnus loses its insertion, so it is passed under the cut end and sutured to the lateral side of the femur to stop the bone drifting outwards. The left thigh is seen from the front.", points: ["One report aims for 25-30 cm of femur measured from the greater trochanter. Here it is 27 cm", "The adductor magnus inserts just above the inner side of the knee (adductor tubercle), so its insertion is lost when the femur is cut above the knee", "Without the myodesis nothing balances the pull of the abductors. The femur tends to become fixed in abduction and flexion, which makes a prosthesis hard to wear", "The quadriceps and hamstrings are also brought together over the bone end", "The sciatic nerve is cut high and buried in muscle to prevent a painful neuroma. It can also be joined to a motor nerve of a nearby muscle", "The extra energy needed for walking is put at 50-65%, more than after transtibial amputation. The knee is kept whenever possible"], beforeLabel: "Before", afterLabel: "After amputation", steps: ["Divide the femur above the knee. The adductor magnus is detached and held aside (not shown)", "Pass the adductor magnus under the cut end and fix it to the lateral side with sutures (blue) through drill holes"], assumptions: [STEP_ASSUMPTION_EN, "The shape and thickness of the adductor magnus and where it is sutured. Only the part running from the ischial tuberosity to the adductor tubercle is drawn", "The other muscles, skin, nerves and vessels are not drawn"] },
   },
 ];
