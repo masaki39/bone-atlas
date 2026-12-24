@@ -1014,6 +1014,10 @@
 | 内側上顆炎の手術の合併症 | 17 研究 442 人で 3.1% | 一致 (全文) | [PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455) |
 | 2 列での縫着の成績 | 31/33 (94%) | 検索の要約で確認 (全文は読めていない) | [PMC6928541](https://pmc.ncbi.nlm.nih.gov/articles/PMC6928541) |
 | 尺骨神経の障害と成績 | 差がないという総説と、落ちるという報告がある | 一致 (全文) | [PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455)、[PMC3435941](https://pmc.ncbi.nlm.nih.gov/articles/PMC3435941) |
+| 正中神経と円回内筋の頭の関係 | 50 肢で、2 つの頭の間 74%、両方の頭の下 12%、上腕頭だけ 14% | 一致 (全文) | [PMC11764074](https://pmc.ncbi.nlm.nih.gov/articles/PMC11764074) |
+| 円回内筋症候群の保存治療 | 3〜6 か月。多くで改善 | 一致 (全文) | [PMC11764074](https://pmc.ncbi.nlm.nih.gov/articles/PMC11764074) |
+| 肘の正中神経の除圧の根拠 | 無作為の比較試験がなく、保存治療との差は不明 | 一致 (全文) | [PMC9317082](https://pmc.ncbi.nlm.nih.gov/articles/PMC9317082) |
+| 前骨間神経麻痺の手術後の回復 | 24 人中 8 人が 3 か月以内、ほかは最長 2 年 | 一致 (全文) | [PMC9317082](https://pmc.ncbi.nlm.nih.gov/articles/PMC9317082) |
 
 ## 作者が確認した推定値
 
