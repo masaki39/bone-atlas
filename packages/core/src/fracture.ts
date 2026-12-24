@@ -2844,6 +2844,14 @@ export function spinopelvicDissociation(m: { kyphosis?: number; down?: number; b
   ];
 }
 
+/** 仙骨を S3 の下の端で横に切る高さ (左の寛骨の局所座標。推定) */
+const BELOW_S3: CutPlane = { n: [0, -1, 0], k: -38 };
+
+/** 下位仙骨の切除。S4 から下を、尾骨ごと 1 つの骨片にする。back: 後ろへ取り出す量 (mm)、removed: 取り除いたあと */
+export function lowSacrectomy(m: { back?: number; removed?: boolean } = {}): FractureSpec {
+  return { bone: "sacrum", frame: "hip_L", fragments: [{ planes: [BELOW_S3], shift: [0, -(m.back ?? 0) * 0.35, -(m.back ?? 0)], ...(m.removed && { removed: true }) }, { planes: [] }] };
+}
+
 /** 骨の右半分の面にする (左の寛骨の局所座標で、正中は l = -87.4) */
 const acrossMidline = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], n[1], n[2]], k: k - 2 * -87.4 * n[0] });
 /** S1 と S2 の間の横骨折より上 (推定) */

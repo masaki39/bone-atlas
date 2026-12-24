@@ -1,4 +1,4 @@
-import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture } from "../fracture";
+import { bothColumnFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -26,6 +26,10 @@ const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward:
 
 /** 腰椎から骨盤まで */
 const LP_FOCUS = ["L3", ...FOCUS];
+/** 仙骨の下部にできた腫瘍 */
+const SACRAL_FOCUS = ["sacrum"];
+const sacralTumor: SceneSpec = { soft: { ...none, masses: [{ bone: "sacrum", site: "sacral", tissue: "tumor" }] } };
+
 const LP_SCREWS = [...bilateralScrews(["L4", "L5"]), ...bilateralScrews(["sacrum"], "iliac")];
 const dissociated: SceneSpec = { fractures: spinopelvicDissociation({ kyphosis: 22, back: 5 }), overlays: ["pelvic"] };
 /** 仙骨の前面が見えるように、寛骨を透かし、上の腰椎を外す */
@@ -367,6 +371,77 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement of the fragment", "The reduction is shown as complete. Some displacement often remains in practice", "The extent of fixation (from L4), and whether S1 screws, iliosacral screws or decompression are added, depend on the case"],
     },
+  },
+  {
+    id: "sacral-chordoma",
+    category: "disease",
+    topic: "lesion",
+    region: "pelvis",
+    name_ja: "仙骨の脊索腫 (S4〜尾骨)",
+    name_en: "Sacral chordoma (S4 to coccyx)",
+    summary: "胎児のときの脊索の名残から出る、ゆっくり育つ悪性の骨腫瘍 (紫)。仙骨の下部から前の骨盤の中へ張り出す。正中で切って左から見た図。",
+    points: [
+      "まれな腫瘍で、原発性の骨腫瘍の 1–4%。約 50–65% が仙骨と尾骨にできる",
+      "腰やお尻の痛みがゆっくり強くなり、座ると悪化しやすい。症状が出てから診断まで平均 14 か月かかるとされる",
+      "見つかったときには、25–50% に排便や排尿の障害がある",
+      "骨盤の中は広く、腫瘍は大きくなるまで気づかれにくい。広がりは MRI で確かめる",
+      "生検の針の通り道は、あとの手術で一緒に切り取れる所に決める",
+    ],
+    groups: LUMBAR,
+    focus: SACRAL_FOCUS,
+    view: "left",
+    section: { landmark: "S1_sup_ant", plane: "sagittal", offset: 1, fill: true },
+    measures: [],
+    before: { soft: none },
+    after: sacralTumor,
+    beforeLabel: "正常",
+    afterLabel: "脊索腫",
+    assumptions: ["腫瘍の位置・大きさ (約 4.5 cm)・形", "骨の溶けた所は描いていない。直腸と仙骨の神経も描いていない (骨のモデルに仙骨孔と仙骨管が無いため)"],
+    en: { name: "Sacral chordoma (S4 to coccyx)", summary: "A slow-growing malignant bone tumour (purple) arising from remnants of the notochord. It bulges from the lower sacrum forwards into the pelvis. Cut in the midline and seen from the left.", points: [
+        "It is rare, making up 1–4% of primary bone tumours. About 50–65% arise in the sacrum and coccyx",
+        "Pain in the low back or buttocks builds up slowly and is worse on sitting. The diagnosis is said to take 14 months on average from the first symptoms",
+        "By the time it is found, 25–50% have bowel or bladder dysfunction",
+        "The pelvis is roomy, so the tumour often goes unnoticed until it is large. MRI shows how far it extends",
+        "The biopsy track is planned where it can be removed in the later operation",
+      ], beforeLabel: "Normal", afterLabel: "Chordoma", assumptions: ["The position, size (about 4.5 cm) and shape of the tumour", "Bone destruction is not drawn. The rectum and the sacral nerves are also left out (the bone model has no sacral foramina or canal)"] },
+  },
+  {
+    id: "low-sacrectomy",
+    category: "surgery",
+    topic: "correction",
+    region: "pelvis",
+    name_ja: "仙骨腫瘍の一塊切除 (S3 の下で切る下位仙骨切除)",
+    name_en: "En bloc low sacrectomy for a sacral tumour (cut below S3)",
+    summary: "腫瘍より上で仙骨を切り、腫瘍 (紫) に切り込まずに、骨と一かたまりで取り除く。S3 より上の仙骨と神経を残す高さの図。正中で切って左から見る。",
+    points: [
+      "腫瘍を 2 cm 以上の正常な組織で包んで取り除くのが目標。腫瘍に切り込むと、再発が大きく増える",
+      "残せる神経で、排尿と排便の働きが変わる。両側の S2 を残せれば約 78% が保たれ、S3 も残せるとさらに良いとされる",
+      "S3 より下で直腸に及ばない小さな腫瘍は、うしろからだけで取れることが多い。S3 より上に及ぶときは、前からも入る方法がよく選ばれる",
+      "この高さなら仙腸関節の大部分が残り、固定は要らないことが多い。S1/S2 以上で切ると不安定になり、腰椎と骨盤の固定が要る",
+      "傷の治りが悪くなりやすく、大きな欠損は筋肉の皮弁で埋める。陽子線や炭素線の治療を組み合わせることがある",
+    ],
+    groups: LUMBAR,
+    focus: SACRAL_FOCUS,
+    view: "left",
+    section: { landmark: "S1_sup_ant", plane: "sagittal", offset: 1, fill: true },
+    measures: [],
+    before: sacralTumor,
+    after: { soft: none, fractures: [lowSacrectomy({ removed: true })], showResected: false },
+    steps: () => [
+      { ...sacralTumor, fractures: [lowSacrectomy({ back: 2 })] },
+      { ...sacralTumor, fractures: [lowSacrectomy({ back: 32 })] },
+    ],
+    stepLabels: ["うしろから、腫瘍より上 (S3 の下) で仙骨を切る", "腫瘍を、骨ごと一かたまりでうしろへ取り出す", "切除を終える"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "切る高さ (S3 の下の端とした位置) と、腫瘍までの余裕 (約 2 cm)", "腫瘍を取り出す向きと量", "残す神経、筋肉、皮弁は描いていない"],
+    en: { name: "En bloc low sacrectomy for a sacral tumour (cut below S3)", summary: "The sacrum is cut above the tumour (purple), and the tumour is taken out in one piece with the bone without cutting into it. This level keeps the sacrum and nerves down to S3. Cut in the midline and seen from the left.", points: [
+        "The aim is to remove the tumour inside at least 2 cm of normal tissue. Cutting into it greatly increases recurrence",
+        "Bladder and bowel function depend on which nerves are kept. About 78% stay continent when both S2 nerves are saved, and saving S3 is associated with better function still",
+        "Small tumours below S3 that spare the rectum can often be removed from behind alone. A combined front and back approach is often preferred above S3",
+        "At this level most of the sacroiliac joint remains and fixation is often unnecessary. A cut at S1/S2 or higher is unstable and needs lumbopelvic fixation",
+        "Wound healing is often a problem, and large defects are filled with muscle flaps. Proton or carbon ion therapy may be added",
+      ], steps: ["Cut the sacrum from behind, above the tumour (below S3)", "Take the tumour out backwards in one piece with the bone", "The resection is complete"], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (placed at the lower end of S3) and the margin above the tumour (about 2 cm)", "The direction and distance in which the tumour is taken out", "The nerves that are kept, the muscles and the flap are not drawn"] },
   },
   {
     id: "fragility-pelvic-fracture",

@@ -770,6 +770,13 @@
 | 同 体位 | 仰向けに寝かせると骨折が開き、神経を傷めるおそれ | 一致 (全文) | [PMC3263739](https://pmc.ncbi.nlm.nih.gov/articles/PMC3263739) |
 | 同 固定の長さ | 上下 3 椎以上 | 一致 (全文) | [PMC11052905](https://pmc.ncbi.nlm.nih.gov/articles/PMC11052905) |
 | 同 経皮的な固定 | 開く方法と結果は同程度で、速く、出血が少ない | 一致 (全文) | [PMC11052905](https://pmc.ncbi.nlm.nih.gov/articles/PMC11052905) |
+| 脊索腫の頻度 | 原発性骨腫瘍の 1–4%。仙骨・尾骨に 50–65% | 一致 (全文) | [PMC13063029](https://pmc.ncbi.nlm.nih.gov/articles/PMC13063029) |
+| 同 症状 | 座ると悪化する痛み。診断まで平均 14 か月。排便・排尿の障害が 25–50% | 一致 (全文) | [PMC13063029](https://pmc.ncbi.nlm.nih.gov/articles/PMC13063029) |
+| 同 切除の余裕 | 2 cm 以上。腫瘍に切り込むと再発が増える | 一致 (全文) | [PMC13063029](https://pmc.ncbi.nlm.nih.gov/articles/PMC13063029) |
+| 仙骨の神経と排泄 | 両側 S2 の温存で 78% | 一致 (全文) | [PMC13063029](https://pmc.ncbi.nlm.nih.gov/articles/PMC13063029) |
+| 同 S3 の温存 | 排尿・排便の働きがより良い (S3 の効果には一致した見解が無いとする報告もある) | 一致 (全文) | [PMC12250022](https://pmc.ncbi.nlm.nih.gov/articles/PMC12250022) |
+| 仙骨切除の進入 | S3 より下で直腸に及ばなければ後方のみ。上に及べば前後から | 一致 (全文) | [PMC12250022](https://pmc.ncbi.nlm.nih.gov/articles/PMC12250022) |
+| 仙骨切除と安定性 | S1/S2 以上の切除で不安定 | 一致 (全文) | [PMC12250022](https://pmc.ncbi.nlm.nih.gov/articles/PMC12250022) |
 
 ## 作者が確認した推定値
 
