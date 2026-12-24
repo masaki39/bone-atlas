@@ -937,6 +937,10 @@
 | スクリューの抜去と、糸とボタンの利点 | 固定した器具は腓骨の動きを止め、あとで抜くことが多い。1 組か 2 組かは不安定さで決める | 一致 (全文) | [PMC5989917](https://pmc.ncbi.nlm.nih.gov/articles/PMC5989917) |
 | 糸とボタンの位置不良による再発 | 位置がずれると再発する | 一致 (全文) | [PMC8897651](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897651) |
 | 糸とボタンの報告 | 症例報告。神経を先に見つけて守る | 一致 (全文) | [PMC6367288](https://pmc.ncbi.nlm.nih.gov/articles/PMC6367288)、[PMC6203635](https://pmc.ncbi.nlm.nih.gov/articles/PMC6203635) |
+| 尾骨痛の保存治療と、手術を考える時期 | 約 90% で満足できる結果。半年以上続き、不安定さがあるもの | 一致 (全文) | [PMC11246298](https://pmc.ncbi.nlm.nih.gov/articles/PMC11246298) |
+| 尾骨切除術の成績 | 16 人のうち優 12・良 2 (87.5%) | 一致 (全文) | [PMC5898092](https://pmc.ncbi.nlm.nih.gov/articles/PMC5898092) |
+| 尾骨切除術の感染 | 従来の正中切開で 14〜30%。閉じ方の工夫で 0% の報告もある | 一致 (全文) | [PMC6882096](https://pmc.ncbi.nlm.nih.gov/articles/PMC6882096)、[PMC10556909](https://pmc.ncbi.nlm.nih.gov/articles/PMC10556909) |
+| 立位と座位の側面 X 線 | 不安定さを評価する | 一致 (全文) | [PMC13839605](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839605) |
 
 ## 作者が確認した推定値
 

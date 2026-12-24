@@ -1,4 +1,4 @@
-import { anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -29,6 +29,9 @@ const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward:
 
 /** 腰椎から骨盤まで */
 const LP_FOCUS = ["L3", ...FOCUS];
+/** 尾骨を左から見る */
+const COCCYX_FOCUS = ["ischial_spine_R", "ischial_tuberosity_R", "S2AI_entry_R"];
+const coccyxBroken: SceneSpec = { soft: none, fractures: [coccyxFracture({ angle: 45, forward: 5 })] };
 /** 仙骨の下部にできた腫瘍 */
 const SACRAL_FOCUS = ["sacrum"];
 const sacralTumor: SceneSpec = { soft: { ...none, masses: [{ bone: "sacrum", site: "sacral", tissue: "tumor" }] } };
@@ -583,6 +586,74 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
         "At this level most of the sacroiliac joint remains and fixation is often unnecessary. A cut at S1/S2 or higher is unstable and needs lumbopelvic fixation",
         "Wound healing is often a problem, and large defects are filled with muscle flaps. Proton or carbon ion therapy may be added",
       ], steps: ["Cut the sacrum from behind, above the tumour (below S3)", "Take the tumour out backwards in one piece with the bone", "The resection is complete"], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (placed at the lower end of S3) and the margin above the tumour (about 2 cm)", "The direction and distance in which the tumour is taken out", "The nerves that are kept, the muscles and the flap are not drawn"] },
+  },
+  {
+    id: "coccyx-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    name_ja: "尾骨骨折 (第1尾椎)",
+    name_en: "Coccyx fracture (first coccygeal segment)",
+    summary: "しりもちなどで尾骨が折れ、下の部分が前へ折れ曲がる。左の寛骨は外して、骨盤を左から見た図。",
+    points: [
+      "座ると尾骨のあたりが痛む。椅子から立ち上がるときにも痛みやすい",
+      "出産や、硬い所に長く座ることがきっかけになることもある",
+      "側面の X 線で見る。立った姿勢と座った姿勢で撮り比べると、不安定さが分かる",
+      "ほとんどは手術をしないで治す。穴のあいたクッションで尾骨が当たらないようにし、痛み止めを使う",
+      "痛みが長引くもの (尾骨痛) は女性に多く、肥満も関係する。注射などを含めた手術以外の治療で、約 90% が満足できる状態になるとされる",
+    ],
+    groups: GROUPS,
+    focus: COCCYX_FOCUS,
+    hidden: ["hip_L"],
+    view: "left",
+    measures: [],
+    before: { soft: none, fractures: [coccyxFracture()] },
+    after: coccyxBroken,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["折れる位置と、骨片の曲がり (前へ 45°) とずれ (5 mm)", "尾骨の形は人による差が大きい"],
+    en: { name: "Coccyx fracture (first coccygeal segment)", summary: "A fall onto the buttocks breaks the coccyx and the lower part bends forward. The left hip bone is removed and the pelvis is seen from the left.", points: [
+        "The tailbone hurts when sitting, and often when standing up from a chair",
+        "Childbirth and long sitting on hard surfaces can also set it off",
+        "It is seen on a side X-ray. Comparing standing and sitting views shows instability",
+        "Most heal without surgery. A ring cushion keeps pressure off the coccyx, and pain medicine is used",
+        "Lasting pain (coccydynia) is more common in women and is linked to obesity. Treatment without surgery, including injections, is reported to give an acceptable result in about 90%",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The site of the break and the bend (45° forward) and shift (5 mm) of the fragment", "The shape of the coccyx varies widely between people"] },
+  },
+  {
+    id: "coccygectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "pelvis",
+    name_ja: "尾骨切除術",
+    name_en: "Coccygectomy",
+    summary: "うしろの正中から入り、尾骨を仙骨との間で切り離して取り除く。左の寛骨は外して、骨盤を左から見た図。",
+    points: [
+      "手術以外の治療を半年ほど続けても強い痛みが残り、尾骨の不安定さなどが確かめられたときに考える",
+      "痛みは減ることが多い。16 人の報告では 14 人 (87.5%) が優または良だった",
+      "すぐ前に直腸がある。骨の面から離れずに剥がして、傷つけないようにする",
+      "いちばん多い合併症は傷の感染。肛門に近く、座ると傷が引っ張られるため。報告は 0〜30% と幅がある",
+      "予防の抗菌薬や、傷の閉じ方の工夫で感染を減らす",
+    ],
+    groups: GROUPS,
+    focus: COCCYX_FOCUS,
+    hidden: ["hip_L"],
+    view: "left",
+    measures: [],
+    before: coccyxBroken,
+    steps: () => [{ soft: none, fractures: [coccyxFracture({ angle: 45, forward: 5, stage: "cut" })] }],
+    after: { soft: none, fractures: [coccyxFracture({ angle: 45, forward: 5, stage: "removed" })], showResected: false },
+    stepLabels: ["うしろの正中から入り、仙骨と尾骨の間で切り離す", "尾骨を取り除く"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "切る位置 (仙骨と尾骨の間)", "骨折の位置と曲がり"],
+    en: { name: "Coccygectomy", summary: "Through a midline approach from behind, the coccyx is separated from the sacrum and removed. The left hip bone is removed and the pelvis is seen from the left.", points: [
+        "Considered when severe pain persists after about six months of other treatment and instability or a similar cause is confirmed",
+        "Pain usually improves. In a report of 16 patients, 14 (87.5%) had an excellent or good result",
+        "The rectum lies just in front. The dissection stays on the bone to protect it",
+        "Wound infection is the most common complication, because the wound is close to the anus and is stretched by sitting. Reported rates range from 0 to 30%",
+        "Preventive antibiotics and careful wound closure lower the risk",
+      ], steps: ["Separate the coccyx from the sacrum through a midline approach", "Remove the coccyx"], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (between the sacrum and coccyx)", "The site and bend of the fracture"] },
   },
   {
     id: "fragility-pelvic-fracture",

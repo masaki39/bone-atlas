@@ -3230,6 +3230,26 @@ export function lowSacrectomy(m: { back?: number; removed?: boolean } = {}): Fra
   return { bone: "sacrum", frame: "hip_L", fragments: [{ planes: [BELOW_S3], shift: [0, -(m.back ?? 0) * 0.35, -(m.back ?? 0)], ...(m.removed && { removed: true }) }, { planes: [] }] };
 }
 
+/** 第1尾椎を横切る骨折の面と、仙尾関節で切る面 (左の寛骨の局所座標。尾骨は仙骨のモデルに含まれている。位置は推定) */
+const COCCYX_FRACTURE: CutPlane = { n: [0, -0.98, 0.2], k: -11 };
+const SACROCOCCYGEAL: CutPlane = { n: [0, -1, 0], k: -7 };
+
+/**
+ * 尾骨骨折。下の骨片が前へ折れ曲がる。angle: 前への傾き (度)、forward: 前へのずれ (mm)、
+ * stage "removed": 仙尾関節で切って尾骨を取り除いたあと、"cut": 切って外しかけたところ。
+ */
+export function coccyxFracture(m: { angle?: number; forward?: number; stage?: "removed" | "cut" } = {}): FractureSpec {
+  const tip: FragmentSpec = { planes: [COCCYX_FRACTURE], pivot: [-87.5, -3, -72], rotate: [-(m.angle ?? 0), 0, 0], shift: [0, 0, m.forward ?? 0] };
+  if (!m.stage) return { bone: "sacrum", frame: "hip_L", fragments: [tip, { planes: [] }] };
+  const out: Partial<FragmentSpec> = m.stage === "removed" ? { removed: true } : { shift: [0, -6, -16] };
+  return {
+    bone: "sacrum",
+    frame: "hip_L",
+    osteotomy: true,
+    fragments: [{ ...tip, ...out, ...(m.stage === "cut" && { shift: [0, -6, -16 + (m.forward ?? 0)] as Local }) }, { planes: [SACROCOCCYGEAL], ...out }, { planes: [] }],
+  };
+}
+
 /** 骨の右半分の面にする (左の寛骨の局所座標で、正中は l = -87.4) */
 const acrossMidline = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], n[1], n[2]], k: k - 2 * -87.4 * n[0] });
 /** S1 と S2 の間の横骨折より上 (推定) */
