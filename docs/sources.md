@@ -1132,6 +1132,8 @@
 | 同 割合 | I 型 約 5%、II 型 75%、III・IV 型 それぞれ約 10%、V 型が最もまれ | 一致 (全文)。部位で違う | [PMC13436197](https://pmc.ncbi.nlm.nih.gov/articles/PMC13436197) |
 | Denis 分類 | 区域 I は仙骨孔より外側、II は仙骨孔を通る、III は内側。III は U 型・H 型が多く、縦だけの III はまれで神経の損傷は 10%。割合は I が 50%、II が 35% | 一致 (全文)。原著 (Denis 1988) は読めておらず未照合 | [PMC10333055](https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055) |
 | 同 神経の損傷 | I 6%、II 28%、III 56% | 一致 (全文)。CT を使った後の研究はもっと低い (`sacral-fracture` に記載) | [PMC7265089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089)、[PMC10333055](https://pmc.ncbi.nlm.nih.gov/articles/PMC10333055) |
+| Pauwels 分類 | I 型は 30° まで、II 型は 30〜50°、III 型は 50° 以上。30° と 70° は 1935 年の独語の原著の読み違い | 一致 (全文)。原著は読めておらず未照合 | [PMC5154085](https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085)、[PMC8613682](https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682) |
+| 同 見る人による違い | 100 例を 10 人で分けて κ 0.31。測り方がそろっていない | 一致 (全文) | [PMC5154085](https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085) |
 
 ## 作者が確認した推定値
 

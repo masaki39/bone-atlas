@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pauwels-classification`, `pauwelsFracture(side, type)`, and the overlays `pauwels1L`–`pauwels3L`.
 - `denis-classification` and `denisFracture(type)`.
 - `salter-harris-classification`, `salterHarrisFracture(side, type)`, and `growthPlate` with `at: "femurSplit" | "femurThrough"` and `crushed`.
 - `rockwood-classification`, `rockwoodDislocation(side, type)`, and the joint ligaments `acLigament` and `ccLigaments` (`torn`, `partial`).

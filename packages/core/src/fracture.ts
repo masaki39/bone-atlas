@@ -428,6 +428,32 @@ export function gardenFracture(side: Side, type: GardenType): FractureSpec {
   };
 }
 
+export type PauwelsType = 1 | 2 | 3;
+/** Pauwels 分類の図: 骨折線と水平のなす角 (度)。各型の範囲 (30° まで、30〜50°、50° 以上) から選んだ例 */
+export const PAUWELS_ANGLES: Record<PauwelsType, number> = { 1: 25, 2: 40, 3: 65 };
+/** 骨折線が通る、骨頭のすぐ下の頸部の点 (大腿骨の座標) */
+export const PAUWELS_CENTER: Local = [-25.5, 21.7, 0];
+/** 立った姿勢で、大腿骨の軸が鉛直から傾く角度 (度)。水平から測った角を大腿骨の座標に直すときに足す。モデルを測った値 */
+export const FEMORAL_LEAN = 6.9;
+/** Pauwels 分類の図で、骨頭の側に付ける色 */
+export const PAUWELS_TINT = "#e9b949";
+/**
+ * 大腿骨頸部骨折の Pauwels 分類 (骨折線の傾き)。骨頭は動かず、骨幹が骨折線に沿って上と外側へずれる。
+ * II 型は 2 mm、III 型は 9 mm ずれて内反する。ずれの量は推定
+ */
+export function pauwelsFracture(side: Side, type: PauwelsType): FractureSpec {
+  const r = ((PAUWELS_ANGLES[type] + FEMORAL_LEAN) * Math.PI) / 180;
+  const n: Local = [-Math.sin(r), Math.cos(r), 0];
+  const slide = { 1: 0, 2: 2, 3: 9 }[type];
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      { planes: [{ n, k: n[0] * PAUWELS_CENTER[0] + n[1] * PAUWELS_CENTER[1] }], pivot: [-37, 32, 0], rotate: [0, 0, type === 3 ? 10 : 0], tint: PAUWELS_TINT },
+      { planes: [], shift: [Math.cos(r) * slide - n[0] * 0.8, Math.sin(r) * slide - n[1] * 0.8, 0] },
+    ],
+  };
+}
+
 /** 主圧縮骨梁の向きを示す 3 本の線 (大腿骨の座標系。正面で骨幹の軸と 160° をなす)。u は骨盤・骨頭・頸部それぞれの下端と上端。本数と位置は模式 */
 export const TRABECULAE = {
   depth: -9,

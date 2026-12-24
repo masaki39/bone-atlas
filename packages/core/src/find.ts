@@ -130,7 +130,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "posterior-cervical-foraminotomy": ["cervical-disc-herniation"],
   "atlantoaxial-traction-reduction": ["atlantoaxial-rotatory-fixation"],
   "c1-c2-fusion": ["atlantoaxial-subluxation"],
-  "femoral-neck-screws": ["femoral-neck-fracture", "garden-classification"],
+  "femoral-neck-screws": ["femoral-neck-fracture", "garden-classification", "pauwels-classification"],
   "hip-hemiarthroplasty": ["garden-classification"],
   "femoral-neck-stress-fixation": ["femoral-neck-stress-tension", "femoral-neck-stress-compression"],
   "subtrochanteric-nailing": ["subtrochanteric-fracture"],

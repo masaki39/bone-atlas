@@ -1,4 +1,4 @@
-import { PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
+import { pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -28,6 +28,8 @@ const nailed: SceneSpec = {
 };
 
 /** Garden 分類: 骨を透かし、骨梁の線を重ねる */
+/** Pauwels 分類 (左) */
+const pauwels = (type: PauwelsType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [pauwelsFracture("L", type)], overlays: [`pauwels${type}L`] });
 const GARDEN: SceneSpec = { soft: none, ghost: ["hip_L", "femur_L"], implants: (["pelvis", "head", "neck"] as const).map((part) => ({ kind: "trabeculae", side: "L", part })) };
 
 const NECK_DISPLACED = { tilt: 12, external: 40, shortening: 18, lateral: 4 };
@@ -256,6 +258,59 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture and the displacement (12° varus of the head, 40° external rotation of the shaft, 18 mm shortening) are chosen for illustration"],
+    },
+  },
+  {
+    id: "pauwels-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Pauwels 分類 (大腿骨頸部骨折の傾き、左)",
+    name_en: "Pauwels classification of femoral neck fractures (left)",
+    summary: "骨折線が水平からどれだけ傾いているかで 3 つに分ける。体重 (白) は、骨折面を押し付ける力 (緑) と、面に沿ってずらす力 (赤) に分かれる。線が立つほど、ずらす力が大きくなる。黄色が骨頭の側。",
+    points: [
+      "I 型: 30° まで。押し付ける力が主で、骨は付きやすい",
+      "II 型: 30〜50°。ずらす力が加わり、骨の付きに影響しうる",
+      "III 型: 50° 以上。ずらす力が主になり、ずれや内反が起こりやすい",
+      "境を 30° と 70° と書いた文献があるが、ドイツ語の原著 (1935 年) の読み違いとされる。正しくは 30° と 50°",
+      "水平の線は撮影のときの脚の向きで変わるため、角度の測り方がそろわず、見る人によって型が食い違いやすい。大腿骨の軸に直角な線を基準にする方法もある",
+      "ずれの大きさは見ていない。ずれで分けるのは Garden 分類。若い人の立った骨折 (III 型) では、どの固定を選ぶかを考える手がかりになる",
+    ],
+    groups: GROUPS,
+    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_center_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none, ghost: ["hip_L"] },
+    steps: () => ([1, 2] as const).map(pauwels),
+    after: pauwels(3),
+    stepLabels: ["I 型: 30° まで", "II 型: 30〜50°", "III 型: 50° 以上"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から III 型へ順に進むという意味ではない",
+      "骨折線の角度は各型の範囲から選んだ例 (25°・40°・65°)。骨幹のずれ (II 型 2 mm、III 型 9 mm) と骨頭の内反 (III 型 10°) は図示のために決めた値",
+      "体重は真下に向かう力に単純化した。実際に股関節にかかる力は、筋の力が加わって斜めに向き、体重より大きい",
+    ],
+    en: {
+      name: "Pauwels classification of femoral neck fractures (left)",
+      summary: "Three types by how steeply the fracture line runs from the horizontal. Body weight (white) splits into a force that presses the fracture together (green) and one that slides it along the line (red, shear). The steeper the line, the greater the shear. The head side is yellow.",
+      points: [
+        "Type I: up to 30°. Compression dominates and the bone heals readily",
+        "Type II: 30–50°. Shear is added and may affect healing",
+        "Type III: 50° or more. Shear dominates, so displacement and varus collapse are more likely",
+        "Some papers give the limits as 30° and 70°. This is regarded as a misreading of the German original (1935); the correct limits are 30° and 50°",
+        "The horizontal depends on how the leg lies during the X-ray, so measurements vary and observers often disagree. A line perpendicular to the femoral shaft is sometimes used instead",
+        "The size of the displacement is not considered; that is the Garden classification. In young patients, a steep fracture (type III) influences the choice of fixation",
+      ],
+      steps: ["Type I: up to 30°", "Type II: 30–50°", "Type III: 50° or more"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from type I to type III in order",
+        "The fracture angles are examples within each range (25°, 40° and 65°). The shift of the shaft (2 mm in type II, 9 mm in type III) and the varus of the head (10° in type III) are chosen for illustration",
+        "Body weight is simplified to a force straight down. The real force on the hip is oblique and larger than body weight because the muscles add to it",
+      ],
     },
   },
   {
