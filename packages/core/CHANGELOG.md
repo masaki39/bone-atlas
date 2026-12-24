@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `calcaneal-tuberosity-avulsion` and `calcaneal-avulsion-fixation`, with `heelAvulsionFracture` and the implant `heelAvulsionScrew`.
 - `dip-osteoarthritis` and `dip-arthrodesis`, with `dipArthritis` and the implant `dipFusionScrew`.
 - `navicular-body-fracture` and `navicular-body-plating`, with `navicularBodyFracture` and the implant `navicularPlate`.
 - `cuboid-nutcracker-fracture` and `cuboid-bone-graft-plating`, with `cuboidNutcracker` and the implant `cuboidPlate`.

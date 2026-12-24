@@ -392,6 +392,7 @@ export type ImplantSpec =
   | { kind: "mpflAnchors" | "mpflGraft"; side: Side } // 内側膝蓋大腿靱帯の再建: 膝蓋骨のアンカーと、大腿骨の孔に留めた移植腱
   | { kind: "retinaculumAnchors" | "retinaculumSutures"; side: Side } // 上腓骨筋支帯の縫着: 外果のうしろの縁のアンカー 3 本と、支帯に掛けた糸
   | { kind: "ankleAnchors" | "ankleSutures"; side: Side } // 足関節の外側靱帯の修復 (Broström 法): 腓骨のアンカーと、靱帯に掛けた糸
+  | { kind: "heelAvulsionScrew"; side: Side; index: 1 | 2 } // 踵骨結節の裂離骨折を留める、ワッシャー付きの海綿骨スクリュー
   | { kind: "achillesSuture"; side: Side } // アキレス腱の縫合糸 (Krackow 法)。同じ側の jointLigaments の achilles が torn なら、離れた断端に掛けただけの形になる
   | { kind: "heelAnchors" | "heelSutures"; side: Side } // アキレス腱の付着部を付け直す 4 本のアンカーと、その間に掛けて腱を押さえる糸
   | { kind: "radialHeadScrew"; side: Side; index: 1 | 2; diameter?: number } // 橈骨頭の、頭を埋めたスクリュー

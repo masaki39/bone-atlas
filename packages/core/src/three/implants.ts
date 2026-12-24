@@ -10,7 +10,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -624,6 +624,7 @@ export class Implants {
       case "heelBursa":
       case "heelAnchors":
       case "heelSutures":
+      case "heelAvulsionScrew":
       case "achillesSuture":
       case "patellarTendon":
       case "quadricepsTendon":
@@ -1076,6 +1077,21 @@ export class Implants {
       case "heelAnchors":
       case "heelSutures":
         return this.addHeelFixation(ctx, spec.side, spec.kind === "heelSutures");
+      case "heelAvulsionScrew": {
+        const f = limbAxes(ctx.atlas, `heel_${spec.side}`);
+        const [entry, tip] = HEEL_AVULSION_SCREWS[spec.index];
+        if (!f) return;
+        const [a, b] = [entry, tip].map((x) => v3(fromLocal(f, x)));
+        const name = `heel-avulsion-screw${spec.index}-${spec.side}`;
+        this.addLagScrewAlong(ctx, `calcaneus_${spec.side}`, a, b, 6.5, name);
+        const out = a.clone().sub(b).normalize();
+        const washer = new THREE.Group();
+        washer.name = `${name}-washer`;
+        washer.userData.axis = out;
+        washer.add(cylinderBetween(a.clone().addScaledVector(out, 1), a.clone().addScaledVector(out, -0.4), 6.5, this.materials.rod));
+        this.attach(ctx, `calcaneus_${spec.side}`, a.toArray() as Vec3, washer);
+        return;
+      }
       case "achillesSuture":
         return this.addAchillesSuture(ctx, spec.side, this.tornTendons.has(spec.side));
       case "patellarTendon":

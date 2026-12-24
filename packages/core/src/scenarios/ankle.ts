@@ -1,4 +1,4 @@
-import { navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, haglundHeel, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -187,6 +187,10 @@ const HEELCORD_FOCUS = ["achilles6_L", "achilles11_L", "ankle_center_L"];
 const INSERTION_FOCUS = ["achilles8_L", "achilles11_L", "calcaneal_facet_L", "heel_anchor3_L"];
 const insertion: SceneSpec = { soft: none, heading: 12, ghost: ["tibia_L", "fibula_L"] };
 const insertionSick: SceneSpec = { ...insertion, fractures: [haglundHeel("L")], jointLigaments: [{ kind: "achilles", side: "L", swollen: true }, { kind: "heelBursa", side: "L" }] };
+/** 踵骨結節の裂離骨折 (左)。腱も描いて、外側の真横から見る */
+const beak: SceneSpec = { soft: none, heading: 12, jointLigaments: [{ kind: "achilles", side: "L" }] };
+const beakOpen: SceneSpec = { ...beak, fractures: [heelAvulsionFracture("L")] };
+const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
 
@@ -3180,6 +3184,76 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: ["The position, direction and depth of the fracture", "The number, position, direction and diameter (3.5 mm) of the screws, chosen to stay in the bone and cross the fracture almost at right angles. They can also be inserted from the medial side"],
     },
+  },
+  {
+    id: "calcaneal-tuberosity-avulsion",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    name_ja: "踵骨結節の裂離骨折 (左、くちばし型)",
+    name_en: "Calcaneal tuberosity avulsion fracture (left, beak type)",
+    summary: "アキレス腱が付く踵骨の後ろ上の部分が、腱に引かれてはがれ、上へ開く。骨片が鳥のくちばしのように見えるので、くちばし型と呼ばれる。左足を外側から見た図。",
+    points: [
+      "踵骨骨折の 1〜3% とまれ。骨粗鬆症や糖尿病のある高齢の女性に多い",
+      "ふくらはぎの筋が強く縮んだときや、足首が急に反らされたときに起こる",
+      "骨片が皮膚を内側から押すので、皮膚が白くなり、壊死することがある。皮膚の色と張りをすぐに確かめる",
+      "ずれて皮膚を圧迫しているものは緊急に整復する。6 時間以内の手術を勧める報告がある",
+      "Beavis 分類: 1 型は皮質が薄くはがれるもの、2 型がこのくちばし型、3 型は腱の浅い線維だけが結節の中央から骨をはがすもの",
+    ],
+    groups: GROUPS,
+    focus: BEAK_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: beak,
+    after: beakOpen,
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["骨折の線の位置・向き", "骨片の動き (上へ 7 mm、24° 開く)", "アキレス腱の太さと形。皮膚は描いていない"],
+    en: { name: "Calcaneal tuberosity avulsion fracture (left, beak type)", summary: "The posterosuperior part of the calcaneus, where the Achilles tendon attaches, is pulled off and opens upwards. The fragment looks like a bird's beak. The left foot from the lateral side.", points: [
+        "Rare, 1–3% of calcaneal fractures. Most common in older women with osteoporosis or diabetes",
+        "Caused by a forceful contraction of the calf muscles or sudden dorsiflexion of the ankle",
+        "The fragment presses on the skin from inside. The skin may blanch and die, so check its colour and tension at once",
+        "Displaced fractures that threaten the skin are reduced urgently. One report advises surgery within 6 hours",
+        "Beavis classification: type 1 is a thin sleeve of cortex, type 2 is this beak fracture, and in type 3 only the superficial tendon fibres pull bone off the middle of the tuberosity",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line", "The displacement of the fragment (7 mm upwards and 24° of opening)", "The size and shape of the Achilles tendon. The skin is not drawn"] },
+  },
+  {
+    id: "calcaneal-avulsion-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "ankle",
+    name_ja: "踵骨結節の裂離骨折のスクリュー固定 (左)",
+    name_en: "Screw fixation of a calcaneal tuberosity avulsion fracture (left)",
+    summary: "足首を底屈してアキレス腱をゆるめ、骨片を押し下げて合わせ、骨折の面を横切るスクリュー 2 本で踵骨の体部に留める。左足を外側から見た図。",
+    points: [
+      "目的は、皮膚への圧迫をすぐに取り除き、ふくらはぎの筋の力が踵へ伝わるようにすること",
+      "骨が弱いと、腱の力でスクリューが抜けたり骨片が割れたりする。ワッシャー・鋼線の締結・縫合糸などで補強する",
+      "70 人の調査では、再手術はスクリューだけで 35%、ワッシャーなどの補強を足すと 10%",
+      "同じ調査で、手術のあとの合併症は 30%。皮膚の壊死・感染・骨片の再転位に注意する",
+      "手術のあとは、足首を底屈した位置で 2〜6 週固定し、体重をかけない",
+      "ずれが小さく皮膚の状態がよければ、底屈位のギプスで 6〜8 週固定する方法もある",
+    ],
+    groups: GROUPS,
+    focus: BEAK_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: [],
+    before: beakOpen,
+    after: { ...beak, fractures: [heelAvulsionFracture("L", 0)], ghost: ["calcaneus_L"], implants: [{ kind: "heelAvulsionScrew", side: "L", index: 1 }, { kind: "heelAvulsionScrew", side: "L", index: 2 }] },
+    steps: () => [{ ...beak, fractures: [heelAvulsionFracture("L", 0)] }],
+    stepLabels: ["足首を底屈して腱をゆるめ、骨片を押し下げて合わせる", "ワッシャー付きのスクリュー 2 本で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折の線の位置・向き", "スクリューの本数・太さ (6.5 mm)・長さ (約 33 mm)・位置とワッシャーの大きさ", "整復のときの足首の底屈は描いていない"],
+    en: { name: "Screw fixation of a calcaneal tuberosity avulsion fracture (left)", summary: "The ankle is plantar flexed to relax the Achilles tendon, the fragment is pushed down into place, and two screws across the fracture hold it to the body of the calcaneus. The left foot from the lateral side.", points: [
+        "The aim is to take the pressure off the skin at once and restore the pull of the calf muscles on the heel",
+        "In weak bone the pull of the tendon may tear out the screws or split the fragment. Washers, wires or sutures are added as reinforcement",
+        "In a survey of 70 patients, reoperation was needed in 35% with screws alone and 10% with added reinforcement such as washers",
+        "Complications followed 30% of operations in the same survey. Watch for skin necrosis, infection and loss of reduction",
+        "After surgery the ankle is kept plantar flexed in a cast for 2–6 weeks without weight bearing",
+        "If displacement is small and the skin is healthy, a cast in plantar flexion for 6–8 weeks is an option",
+      ], steps: ["Plantar flex the ankle to relax the tendon and push the fragment into place", "Fix it with two screws and washers"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position and direction of the fracture line", "The number, diameter (6.5 mm), length (about 33 mm) and position of the screws, and the size of the washers", "Plantar flexion of the ankle during reduction is not drawn"] },
   },
   {
     id: "calcaneal-stress-fracture",
