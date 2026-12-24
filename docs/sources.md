@@ -932,6 +932,11 @@
 | Castellvi 分類 | I 型 19 mm 以上、II 型 偽関節、III 型 癒合、IV 型 混合 | 一致 (全文) | [PMC6450150](https://pmc.ncbi.nlm.nih.gov/articles/PMC6450150)、[PMC12576454](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576454) |
 | Bertolotti 症候群の手術 265 例 | 切除 221、固定 35。13 例で症状が残り、6 例が再手術 | 一致 (全文) | [PMC10583961](https://pmc.ncbi.nlm.nih.gov/articles/PMC10583961) |
 | 切除の適応と、第5腰椎の神経 | 注射で軽快し、変性や癒合が進んでいないこと。L5 神経に近い | 一致 (全文) | [PMC12801263](https://pmc.ncbi.nlm.nih.gov/articles/PMC12801263)、[PMC12576454](https://pmc.ncbi.nlm.nih.gov/articles/PMC12576454) |
+| 近位脛腓関節の脱臼の頻度と受傷の仕方 | 膝のけがの 1% 未満。足の内旋と底屈、膝の外旋と屈曲 | 一致 (全文) | [PMC11388045](https://pmc.ncbi.nlm.nih.gov/articles/PMC11388045) |
+| Ogden 分類の割合と整復 | II 型 約 85%、III 型 10%。膝を約 90° 曲げて押し戻す。反対側と X 線を見比べる | 一致 (全文) | [PMC4799133](https://pmc.ncbi.nlm.nih.gov/articles/PMC4799133) |
+| スクリューの抜去と、糸とボタンの利点 | 固定した器具は腓骨の動きを止め、あとで抜くことが多い。1 組か 2 組かは不安定さで決める | 一致 (全文) | [PMC5989917](https://pmc.ncbi.nlm.nih.gov/articles/PMC5989917) |
+| 糸とボタンの位置不良による再発 | 位置がずれると再発する | 一致 (全文) | [PMC8897651](https://pmc.ncbi.nlm.nih.gov/articles/PMC8897651) |
+| 糸とボタンの報告 | 症例報告。神経を先に見つけて守る | 一致 (全文) | [PMC6367288](https://pmc.ncbi.nlm.nih.gov/articles/PMC6367288)、[PMC6203635](https://pmc.ncbi.nlm.nih.gov/articles/PMC6203635) |
 
 ## 作者が確認した推定値
 

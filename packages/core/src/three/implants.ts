@@ -11,7 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
-import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, GROWTH_PLATES, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
 import { SCREW_DIAMETER, type ApproachKind, type ArrowSpec, type CageType, type ImplantSpec, type JointLigamentSpec } from "../scene";
@@ -708,6 +708,7 @@ export class Implants {
       case "drujScrew":
       case "syndesmoticScrew":
       case "pclChipScrew":
+      case "tibiofibularButton":
       case "segondScrew":
       case "anterolateral":
       case "hoffaScrew":
@@ -1389,6 +1390,8 @@ export class Implants {
         if (f) this.addHeadlessAlong(ctx, `humerus_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 3, `capitellar-screw${spec.index}-${spec.side}`);
         return;
       }
+      case "tibiofibularButton":
+        return this.addTibiofibularButton(ctx, spec.side);
       case "segondScrew":
       case "pclChipScrew": {
         const f = limbAxes(ctx.atlas, `tibia_${spec.side}`);
@@ -6190,6 +6193,25 @@ export class Implants {
     tape.mesh.name = `cc-tape-${side}`;
     this.struts.push(tape);
     this.addHeld(tape.mesh);
+  }
+
+  /** 近位脛腓関節をまたぐ糸と、両端のボタン (大きさは推定) */
+  private addTibiofibularButton(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const [a, b] = TIBIOFIBULAR_BUTTON.map((p) => fromLocal(f, p));
+    const d = v3(b).sub(v3(a)).normalize();
+    const [fibula, tibia] = [`fibula_${side}`, `tibia_${side}`];
+    for (const [bone, p, out, r] of [[fibula, a, -1, 3.2], [tibia, b, 1, 2.6]] as const) {
+      const g = new THREE.Group();
+      g.name = `tibiofibular-button-${bone}`;
+      g.add(cylinderBetween(v3(p).addScaledVector(d, -0.4 * out), v3(p).addScaledVector(d, 1.4 * out), r, this.materials.ti));
+      this.attach(ctx, bone, p, g);
+    }
+    const cord = new Strut({ a: { bone: fibula, p: a }, b: { bone: tibia, p: b }, normal: [0, 1, 0], width: 2, thickness: 2, material: this.materials.polyethylene, round: true });
+    cord.mesh.name = `tibiofibular-cord-${side}`;
+    this.struts.push(cord);
+    this.addHeld(cord.mesh);
   }
 
   private addTibialPlate(ctx: SceneContext, side: Side): void {
