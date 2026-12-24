@@ -1,4 +1,4 @@
-import { lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -8,6 +8,7 @@ const GROUPS = ["shoulder"];
 const FOCUS = ["greater_tuberosity_L", "humeral_head_apex_L", "humeral_plate6_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const OVERLAYS: SceneSpec["overlays"] = ["humeralNeckL"];
+const neer = (pattern: NeerPattern): SceneSpec => ({ fractures: [neerFracture("L", pattern)], soft: none });
 const broken: SceneSpec = { fractures: [proximalHumerusFracture("L", { varus: 25, tuberosity: 10, medial: 11, shortening: 5 })], soft: none, overlays: OVERLAYS };
 
 // 上腕骨の骨幹部: 神経の通るうしろの外側から見る
@@ -175,6 +176,59 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture lines and the displacement (25° varus of the head, 10 mm for the tuberosity, 11 mm anteromedial shift and 5 mm shortening of the shaft) are chosen for illustration", "The rotator cuff and other soft tissues are not drawn"],
+    },
+  },
+  {
+    id: "neer-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Neer 分類 (上腕骨近位端骨折、左)",
+    name_en: "Neer classification of proximal humerus fractures (left)",
+    summary: "上腕骨の近位を骨頭 (黄)・大結節 (青)・小結節 (緑)・骨幹 (白) の 4 つに分け、折れた線の数ではなく、ずれた部分の数で分ける。1 cm を超えて離れるか、45° を超えて傾いたものを「ずれた」と数える。",
+    points: [
+      "1 パート: 何本の線で折れていても、どの部分も基準を超えてずれていない",
+      "2 パート: 1 つの部分がずれる。外科頸 (骨幹がずれる) か大結節が代表で、小結節や解剖頸のこともある",
+      "3 パート: 2 つがずれる。外科頸と、大結節か小結節の片方。残った結節は骨頭に付いたままになる",
+      "4 パート: 骨頭・大結節・小結節・骨幹がすべて離れる。骨頭は関節窩との接触を失うことが多い",
+      "外反陥入型の 4 パート: 骨頭が外を向いて結節の間にはまり込み、結節が左右に開く。骨頭は関節窩に接したままで、ふつうの 4 パートとは経過が違う (骨頭壊死は 26% とする報告がある)",
+      "1 cm と 45° は便宜上の値。2 方向の X 線だけでは分けにくく、CT の 3 次元像で見る人による違いが減る",
+    ],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: neer("none"),
+    steps: () => (["one", "neck", "greater", "three", "four"] as const).map(neer),
+    after: neer("valgus"),
+    stepLabels: ["1 パート: ずれが小さい", "2 パート: 外科頸", "2 パート: 大結節", "3 パート: 外科頸 + 大結節", "4 パート", "4 パート: 外反陥入型"],
+    beforeLabel: "4 つの区分",
+    afterLabel: "外反陥入型",
+    assumptions: [
+      "型を並べて見せるための図で、1 パートから 4 パートへ順に進むという意味ではない",
+      "骨折線の位置と骨片の動き (2 パートの骨幹は前内側へ約 16 mm、大結節は後上方へ約 13 mm、4 パートの骨頭は内反 50°、外反陥入型の骨頭は外反 46° など) は、基準を超えるように図示のために決めた値",
+      "2 パートの小結節・解剖頸、脱臼を伴う型、骨頭が割れる型は描いていない",
+    ],
+    en: {
+      name: "Neer classification of proximal humerus fractures (left)",
+      summary: "The proximal humerus is divided into four segments: head (yellow), greater tuberosity (blue), lesser tuberosity (green) and shaft (white). What counts is the number of displaced segments, not of fracture lines. A segment is displaced when it is more than 1 cm apart or tilted by more than 45°.",
+      points: [
+        "One-part: no segment passes the limits, however many fracture lines there are",
+        "Two-part: one segment is displaced, typically at the surgical neck (the shaft shifts) or the greater tuberosity; the lesser tuberosity or anatomical neck is also possible",
+        "Three-part: two are displaced, the surgical neck and one tuberosity. The other tuberosity stays with the head",
+        "Four-part: head, both tuberosities and shaft are all apart. The head usually loses contact with the glenoid",
+        "Valgus-impacted four-part: the head faces outwards, driven down between the spread tuberosities, but still touches the glenoid. It behaves differently from the classic four-part fracture (osteonecrosis in 26% in one report)",
+        "The limits of 1 cm and 45° are arbitrary. The types are hard to tell on plain radiographs, and 3D CT improves agreement between observers",
+      ],
+      steps: ["One-part: little displacement", "Two-part: surgical neck", "Two-part: greater tuberosity", "Three-part: neck and greater tuberosity", "Four-part", "Four-part: valgus-impacted"],
+      beforeLabel: "The four segments",
+      afterLabel: "Valgus-impacted",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from one-part to four-part in order",
+        "The fracture lines and movements (shaft about 16 mm forward and medially, greater tuberosity about 13 mm up and back, head 50° of varus in the four-part and 46° of valgus in the valgus-impacted type, and so on) are chosen for illustration so that they pass the limits",
+        "Two-part fractures of the lesser tuberosity and anatomical neck, fracture-dislocations and head-splitting fractures are not drawn",
+      ],
     },
   },
   {

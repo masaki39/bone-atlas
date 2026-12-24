@@ -93,6 +93,8 @@ export interface FragmentSpec {
   removed?: boolean;
   /** 骨ではなく人工関節の部品や、詰めた移植骨、壊死した骨、軟骨として描く (もとの骨の形のまま、材料だけを変える) */
   material?: "metal" | "polyethylene" | "graft" | "necrotic" | /** 線維性骨異形成の骨 */ "fibrous" | "cartilage" | "stress" | "cement" | "ceramic";
+  /** 骨片の色 (#rrggbb)。分類の図で、どの部分が動いたかを見分けるため */
+  tint?: string;
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */

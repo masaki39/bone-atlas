@@ -1225,6 +1225,45 @@ export function proximalHumerusFracture(side: Side, m: { varus?: number; tuberos
   };
 }
 
+/** 解剖頸 (骨頭の側が表)。上は骨頭と大結節の間のくぼみ、下は骨頭のすぐ下、前は小結節の内側を通る (推定) */
+const ANATOMICAL_NECK: CutPlane = { n: normalize([-0.8, 0.42, -0.21]), k: -3.4 };
+/** Neer 分類の図の外科頸: 結節のすぐ下 (推定) */
+const NEER_NECK: CutPlane = { n: SURGICAL_NECK.n, k: -21 };
+/** Neer の 4 つの区分の色 */
+export const NEER_TINTS = { head: "#e9b949", greater: "#5fa8d3", lesser: "#7cc27a", shaft: "#e8e0cf" } as const;
+
+export type NeerPattern = "none" | "one" | "neck" | "greater" | "three" | "four" | "valgus";
+/**
+ * 上腕骨近位端骨折の Neer 分類。骨頭・大結節・小結節・骨幹の 4 つの区分に色を付け、ずれた区分だけを動かす。
+ * 「ずれた」は 1 cm を超えて離れるか、45° を超えて傾くこと。one は、折れていてもどれもその基準に届かないもの。
+ * neck・greater: 2 パート、three: 外科頸と大結節の 3 パート、four: 4 パート、valgus: 外反してはまり込んだ 4 パート。動きの量は推定。
+ */
+export function neerFracture(side: Side, pattern: NeerPattern): FractureSpec {
+  type Move = Pick<FragmentSpec, "rotate" | "shift">;
+  const still: Move = {};
+  const pulled: Move = { rotate: [0, 0, 10], shift: [-2, 9, -9] };
+  const shaft: Move = { shift: [-15, 4, 6] };
+  const [head, greater, lesser, below]: [Move, Move, Move, Move] = {
+    none: [still, still, still, still],
+    one: [still, { shift: [1, 1.5, -1.5] }, still, { shift: [-3, 1, 1] }],
+    neck: [still, still, still, shaft],
+    greater: [still, pulled, still, still],
+    three: [{ rotate: [0, -25, 8] }, pulled, { rotate: [0, -25, 8] }, shaft],
+    four: [{ rotate: [0, 0, 50], shift: [5, -7, -6] }, { ...pulled, shift: [4, 9, -10] }, { rotate: [0, -25, 0], shift: [-11, -1, 9] }, shaft],
+    valgus: [{ rotate: [0, 0, -46], shift: [3, -5, 0] }, { rotate: [0, 0, -6], shift: [11, 1, -4] }, { shift: [-2, 0, 11] }, still],
+  }[pattern] as [Move, Move, Move, Move];
+  const pivot: Local = [-2, 0, 0];
+  return {
+    bone: `humerus_${side}`,
+    fragments: [
+      { planes: [ANATOMICAL_NECK, NEER_NECK], pivot, ...head, tint: NEER_TINTS.head },
+      { planes: [NEER_NECK, flip(GREATER_TUBEROSITY), { n: [0, 0, 1], k: 4 }], pivot, ...lesser, tint: NEER_TINTS.lesser },
+      { planes: [NEER_NECK], pivot: [18, 6, -6], ...greater, tint: NEER_TINTS.greater },
+      { planes: [], ...below, tint: NEER_TINTS.shaft },
+    ],
+  };
+}
+
 /** 大結節の単独骨折の面: 腱板の付着部の内側の縁から、外側の皮質へ斜めに抜ける。結節間溝は骨頭の側に残す (推定) */
 const TUBEROSITY_SPLIT: CutPlane = { n: [0.85, 0.48, -0.22], k: 18 };
 

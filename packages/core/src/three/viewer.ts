@@ -204,6 +204,17 @@ export class AtlasViewer {
   private animation: Animation | null = null;
   private tween: Tween | null = null;
   private resectedMaterial = MATERIALS.resected();
+  private tintMaterials = new Map<string, THREE.MeshStandardMaterial>();
+  /** 色を付けた骨片の材料 (色ごとに 1 つ) */
+  private tintMaterial(tint: string): THREE.MeshStandardMaterial {
+    let m = this.tintMaterials.get(tint);
+    if (!m) {
+      m = this.boneMaterial.clone();
+      m.color.set(tint);
+      this.tintMaterials.set(tint, m);
+    }
+    return m;
+  }
   private partMaterials = { metal: MATERIALS.rod(), polyethylene: MATERIALS.insert(), graft: MATERIALS.graft(), cement: MATERIALS.cement(), ceramic: MATERIALS.ceramic(), necrotic: MATERIALS.necrotic(), fibrous: MATERIALS.fibrous(), cartilage: MATERIALS.meniscus(), stress: MATERIALS.stress() };
   /** 分離部に詰めた移植骨 */
   private graftMaterial = MATERIALS.graft();
@@ -1145,11 +1156,11 @@ export class AtlasViewer {
       const part = spec.fragments[fragmentIndex(label)];
       const removed = !!part?.removed;
       if (removed && !this.showResected) continue;
-      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : part?.material ? this.partMaterials[part.material] : full.material);
+      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : part?.material ? this.partMaterials[part.material] : part?.tint ? this.tintMaterial(part.tint) : full.material);
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;
       mesh.userData.piece = removed ? "removed" : label;
-      if (part?.material) mesh.userData.part = true;
+      if (part?.material || part?.tint) mesh.userData.part = true;
       mesh.visible = !this.hidden.has(id);
       if (removed) mesh.renderOrder = 3;
       this.segmentForLabel(id, label).add(mesh);
@@ -1518,7 +1529,7 @@ export class AtlasViewer {
     this.controls.dispose();
     for (const list of this.pieces.values()) for (const m of list) m.geometry.dispose();
     for (const m of this.bones.values()) m.geometry.dispose();
-    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial, this.graftMaterial, ...Object.values(this.partMaterials)]) m.dispose();
+    for (const m of [...this.boneMaterials.values(), this.boneMaterial, this.fusedMaterial, this.resectedMaterial, this.graftMaterial, ...Object.values(this.partMaterials), ...this.tintMaterials.values()]) m.dispose();
     this.environment?.dispose();
     this.renderer.dispose();
     // ブラウザが同時に持てる WebGL の数には上限があるので、すぐに手放す
