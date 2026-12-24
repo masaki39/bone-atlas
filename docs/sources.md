@@ -906,6 +906,12 @@
 | 後十字靱帯付着部の裂離骨折の分類と適応 | Meyers–McKeever II 型 (一部がずれる)・III 型 (完全に離れる) は手術 | 一致 (全文) | [PMC13455284](https://pmc.ncbi.nlm.nih.gov/articles/PMC13455284) |
 | 後十字靱帯付着部の裂離骨折: 切開と関節鏡 | 134 例と 174 例。IKDC の正常かほぼ正常が 92〜100% と 90〜100%。関節線維症は切開で少ない | 一致 (全文) | [PMC6254874](https://pmc.ncbi.nlm.nih.gov/articles/PMC6254874) |
 | 後十字靱帯付着部の小プレートと糸の後療法 | 2 日目から 0〜60°、8 週以降に全荷重 | 一致 (全文) | [PMC13455284](https://pmc.ncbi.nlm.nih.gov/articles/PMC13455284) |
+| Segond 骨折と前十字靱帯断裂 | 前十字靱帯断裂の 2.4% (ほかの報告は 3〜9%)。外側半月板の単独断裂が多い。どの組織が引くかは定まっていない | 一致 (全文) | [PMC9578960](https://pmc.ncbi.nlm.nih.gov/articles/PMC9578960) |
+| Segond 骨折がある膝の前十字靱帯断裂の割合 | 75% まで / ほぼ全例 | 一致 (全文) | [PMC9578960](https://pmc.ncbi.nlm.nih.gov/articles/PMC9578960)、[PMC5637969](https://pmc.ncbi.nlm.nih.gov/articles/PMC5637969) |
+| Segond 骨折を直さないときの成績 | 再建後の安定性・移植腱の断裂・再手術に明らかな悪影響なし (総説の引用) | 一致 (全文) | [PMC9578960](https://pmc.ncbi.nlm.nih.gov/articles/PMC9578960) |
+| 前外側靱帯の走行と骨片の位置 | 外側上顆の後ろ上方から、ガーディ結節のすぐうしろへ | 一致 (全文) | [PMC13669129](https://pmc.ncbi.nlm.nih.gov/articles/PMC13669129) |
+| Segond 骨折の固定法の目安 | 2 cm² 以下は糸かアンカー、大きければ中空スクリュー | 一致 (全文) | [PMC8417392](https://pmc.ncbi.nlm.nih.gov/articles/PMC8417392) |
+| Segond 骨折の修復と前十字靱帯再建 | 12 人、最低 2 年で再断裂なし | 一致 (全文) | [PMC5637969](https://pmc.ncbi.nlm.nih.gov/articles/PMC5637969) |
 
 ## 作者が確認した推定値
 
