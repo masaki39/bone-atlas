@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `cervical-rib-gruber-classification`, `cervical-rib-resection`, and `rib` (Gruber type) on the `thoracicOutlet` ligament.
 - `scapular-winging`, `pectoralis-transfer-winging`, `scapularWinging(side, m)`, the structures `ribs` and `serratus_L` (the muscle follows the scapula), and `soft.paralysed`.
 - `thoracic-outlet-syndrome`, `first-rib-resection`, the `thoracicOutlet` tissue (scalenes and brachial plexus), `soft.ribResection`, and `shoulderGirdle(side, m)`.
 - `sternoclavicular-dislocation`, `sternoclavicular-reconstruction`, `sternoclavicularDislocation(side, m)`, and new structures for `soft.structures`: `sternum`, `first_ribs`, `trachea`, `chest_arteries`, `chest_veins`. The vessels flatten behind a clavicle that moves back.
