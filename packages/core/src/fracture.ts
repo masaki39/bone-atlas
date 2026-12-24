@@ -1,3 +1,4 @@
+import { KNEE_FLEXION_PIVOT } from "./flexors";
 import { fromLocal, toLocal, vertebraFrame, type Axes, type Local } from "./anatomy";
 import type { Atlas } from "./atlas";
 import type { CutPlane, CutTree, PieceLabel } from "./deform";
@@ -3645,6 +3646,16 @@ export function anteriorKneeDislocation(side: Side, m: { forward?: number; up?: 
     ...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move] })),
     ...movedFoot(side, move),
     { bone: `patella_${side}`, fragments: [{ planes: [], shift: [0, up * 0.4, forward * 0.45] }] },
+  ];
+}
+
+/** 膝を曲げた位置 (angle: 度)。脛骨と腓骨は上顆を結ぶ線の近くを軸に回り、膝蓋骨は溝に沿って少し遅れて下がる (軸と遅れは推定) */
+export function kneeFlexion(side: Side, angle: number): FractureSpec[] {
+  const move = (k: number): FragmentSpec => ({ planes: [], pivot: KNEE_FLEXION_PIVOT, rotate: [angle * k, 0, 0] });
+  return [
+    ...["tibia", "fibula"].map((b) => ({ bone: `${b}_${side}`, fragments: [move(1)] })),
+    ...movedFoot(side, move(1)),
+    { bone: `patella_${side}`, frame: `tibia_${side}`, fragments: [move(0.75)] },
   ];
 }
 

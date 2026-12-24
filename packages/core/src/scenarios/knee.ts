@@ -1,4 +1,4 @@
-import { anteriorTibialStressFracture, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -210,6 +210,10 @@ const QUAD_FOCUS = [...EXTENSOR_FOCUS, "quadriceps2_L"];
 const quadTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: -4, forward: 1 })], jointLigaments: [{ kind: "quadricepsTendon", side: "L", torn: true }] };
 
 /** 膝関節の前方脱臼 (左)。外側から見る */
+/** 腸脛靱帯炎 (左)。外側から見る。bent: 膝を 30° 曲げた位置 */
+const ITB_FOCUS = ["lateral_epicondyle_L", "patella_center_L", "tibial_tuberosity_L", "fibular_head_L", "popliteal_artery5_L"];
+const iliotibial = (bent: boolean, state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, fractures: kneeFlexion("L", bent ? 30 : 0), jointLigaments: [{ kind: "iliotibialBand", side: "L", moved: bent, ...state }] });
+
 const DISLOCATION_HIDDEN = ["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`);
 const DISLOCATION_FOCUS = ["popliteal_artery3_L", "popliteal_artery9_L", "patella_center_L", "tibial_tuberosity_L"];
 const FIXATOR_FOCUS = ["fixator_femur_pin1_L", "fixator_tibia_pin1_L", "popliteal_artery5_L", "lateral_epicondyle_L"];
@@ -4368,5 +4372,73 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "Redislocation is uncommon: 0.8% with the Bereiter, 3.2% with the Dejour and 10.5% with the Goutallier technique",
         "Pain, stiffness and arthritis can remain. Whether the operation prevents arthritis is unclear",
       ], steps: ["Raise a thin flap of bone with its cartilage and cut a groove beneath it", "Press the flap into the new groove and hold it with tape", "Return the patella to the groove and reconstruct the medial ligament"], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: [STEP_ASSUMPTION_EN, "The groove after surgery uses this model's original shape. The raised cartilage flap is not drawn", "The position, thickness and number of the tapes and anchors", "The shift and tilt of the patella. The ligament reconstruction is not drawn"] },
+  },
+  {
+    id: "iliotibial-band-syndrome",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    name_ja: "腸脛靱帯炎 (左、ランナー膝)",
+    name_en: "Iliotibial band syndrome (left, runner's knee)",
+    summary: "太ももの外側を下る腸脛靱帯 (青く透かした帯) が、膝の外側の骨の出っぱり (外側上顆) の上で組織を押さえつける。赤は腫れて痛む所。膝を伸ばすと帯は出っぱりの前にあり、30° 曲げるとその真上に来る。左膝を外側から見た図。",
+    points: [
+      "走る人の膝の痛みでは膝蓋大腿部の痛みに次いで多く、ランニングのけがの約 1 割を占める。自転車でも起こる",
+      "膝を 20〜30° 曲げたときに、外側が鋭く、または焼けるように痛む",
+      "以前は帯が骨とこすれるためとされたが、いまは帯の下の組織が繰り返し押されるためという考えが有力",
+      "外側上顆を押さえたまま膝を伸ばすと、30° あたりで痛みが出る (Noble テスト)",
+      "まず走る量を減らし、股関節を外へ開く筋を 4〜8 週かけて鍛える",
+      "6〜8 週の治療で競技に戻れたのは 44% という報告もあり、時間がかかることがある",
+    ],
+    groups: GROUPS,
+    focus: ITB_FOCUS,
+    hidden: PF_HIDDEN,
+    view: "left",
+    measures: [],
+    before: iliotibial(false, { swollen: true }),
+    after: iliotibial(true, { swollen: true }),
+    beforeLabel: "膝を伸ばしたとき",
+    afterLabel: "30° 曲げたとき",
+    assumptions: ["腫れた所の位置と大きさ", "腸脛靱帯の通り道・幅・厚さ。上のほうと、大腿の筋につながる膜は描いていない", "膝を曲げる軸と、膝蓋骨が下がる量"],
+    en: { name: "Iliotibial band syndrome (left, runner's knee)", summary: "The iliotibial band (see-through blue), which runs down the outer thigh, presses the tissue against the bony bump on the outer side of the knee (the lateral epicondyle). Red marks the swollen, painful area. The band lies in front of the bump with the knee straight and directly over it at 30°. The left knee seen from the outer side.", points: [
+        "It is the second most common knee pain in runners after patellofemoral pain and makes up about a tenth of running injuries. Cyclists get it too",
+        "Sharp or burning pain on the outer side comes on at 20–30° of knee bending",
+        "It was long blamed on the band rubbing over the bone. The favoured view now is that the tissue beneath is squeezed again and again",
+        "Pressing on the lateral epicondyle while the knee is straightened brings on pain at about 30° (Noble test)",
+        "Start by running less and strengthening the hip abductors over 4–8 weeks",
+        "It can take time: in one report 44% were back to their sport after 6–8 weeks of treatment",
+      ], beforeLabel: "Knee straight", afterLabel: "Knee bent 30°", assumptions: ["The position and size of the swollen area", "The course, width and thickness of the band. Its upper part and the membrane joining it to the thigh muscles are not drawn", "The axis of knee bending and how far the patella moves down"] },
+  },
+  {
+    id: "iliotibial-band-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "腸脛靱帯の部分切除 (左)",
+    name_en: "Partial excision of the iliotibial band (left)",
+    summary: "膝を 30° 曲げた位置で、外側上顆の上に当たる腸脛靱帯のうしろの縁を三角に切り取る。前の線維は残す。左膝を外側から見た図。",
+    points: [
+      "3〜6 か月の手術をしない治療で良くならないときに考える。多くの人は手術をせずに治る",
+      "三角や楕円に切り取る方法のほか、Z の形に延ばす方法、Gerdy 結節の側でゆるめる方法、関節鏡で下の組織を取る方法がある",
+      "三角に切り取る方法の 1 つの報告では、全員が平均 7 週で競技に戻った",
+      "いろいろな方法を合わせた報告では、競技に戻れた割合は 81〜100%",
+      "手術を対照と比べた試験はなく、どの方法が良いかは分かっていない。血のかたまりがたまる合併症がある",
+    ],
+    groups: GROUPS,
+    focus: ITB_FOCUS,
+    hidden: PF_HIDDEN,
+    view: "left",
+    measures: [],
+    before: iliotibial(true, { swollen: true }),
+    after: iliotibial(true, { released: true }),
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: ["切り取る三角の大きさと位置", "腸脛靱帯の通り道・幅・厚さ。上のほうと、大腿の筋につながる膜は描いていない", "膝を曲げる軸と、膝蓋骨が下がる量"],
+    en: { name: "Partial excision of the iliotibial band (left)", summary: "With the knee bent 30°, a triangle is cut from the back edge of the iliotibial band where it lies over the lateral epicondyle. The front fibres are kept. The left knee seen from the outer side.", points: [
+        "Considered when 3–6 months of treatment without surgery have not helped. Most people recover without an operation",
+        "Besides cutting out a triangle or ellipse, the band can be lengthened with a Z-shaped cut or loosened at Gerdy's tubercle, or the tissue beneath can be removed by arthroscopy",
+        "In one report of triangular excision, everyone returned to sport, after 7 weeks on average",
+        "Across reports of various techniques, 81–100% returned to sport",
+        "No trial has compared surgery with a control, so the best technique is unknown. A collection of blood is one complication",
+      ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size and position of the triangle", "The course, width and thickness of the band. Its upper part and the membrane joining it to the thigh muscles are not drawn", "The axis of knee bending and how far the patella moves down"] },
   },
 ];
