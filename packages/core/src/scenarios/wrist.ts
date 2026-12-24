@@ -1,4 +1,4 @@
-import { lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
+import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -12,6 +12,8 @@ const OVERLAYS: SceneSpec["overlays"] = ["wristL"];
 const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, radial: 8, shift: 3, shortening: 2 }), soft: none, overlays: OVERLAYS };
 /** 掌側へずれる骨折: 関節外の Smith 骨折と、関節面の掌側の縁が割れる掌側 Barton 骨折 */
 const smith: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: -22, radial: 5, shift: -5, shortening: 3 }), soft: none, overlays: OVERLAYS };
+/** 橈骨遠位端骨折の AO 分類 (左)。関節面が見えるように手根骨を透かす。B3 は背側から見ると骨片が隠れるので、橈骨も透かす */
+const ao2r3 = (type?: Ao2r3Type): SceneSpec => ({ soft: none, ghost: [...HAND_BONES.map((b) => `${b}_L`), ...(type === "B3" ? ["radius_L"] : [])], ...(type && { fractures: ao2r3Fracture("L", type) }) });
 const barton: SceneSpec = { fractures: volarBartonFracture("L", { volar: 5, proximal: 6, tilt: 8 }), soft: none };
 const STYLOID_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"];
 const styloidBroken: SceneSpec = { soft: none, fractures: [radialStyloidFracture("L")] };
@@ -503,6 +505,61 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement (32° dorsal rotation, 8° radial rotation, 3 mm dorsal shift, 2 mm shortening) are chosen for illustration", "Dorsal comminution is shown as overlap of the fragments. An ulnar styloid fracture and extension into the joint are not drawn"],
+    },
+  },
+  {
+    id: "distal-radius-ao-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "橈骨遠位端骨折の AO 分類 (2R3、左)",
+    name_en: "AO/OTA classification of distal radius fractures (2R3, left)",
+    summary: "2018 年版の AO/OTA 分類。関節面と骨幹のつながりで分ける。A は関節の外、B は関節面の一部だけが折れて残りは骨幹につながる、C は関節面がすべて骨幹から離れる。黄・青・緑が関節面の骨片、赤がつぶれた骨幹端の骨片。",
+    points: [
+      "A1: 茎状突起の裂離。A2: 関節の外で単純に折れる (背側へずれれば Colles 骨折、掌側へずれれば Smith 骨折)。A3: 関節の外で、骨幹端がくさび形に割れるか粉砕する",
+      "B1: 縦に割れる (茎状突起側の骨折は chauffeur 骨折とも呼ぶ)。B2: 背側の縁が割れる (Barton 骨折)。B3: 掌側の縁が割れる (掌側 Barton 骨折)",
+      "B2 と B3 では、手根骨が割れた縁と一緒に背側か掌側へずれる",
+      "C1: 関節面も骨幹端も単純。C2: 関節面は単純で、骨幹端が粉砕。C3: 関節面も粉砕",
+      "A3 と C2 の違いは、関節面へ入る骨折線があるかどうかだけ。X 線で迷うときは CT で確かめる",
+      "A・B・C の型の一致は中くらいから良好だが、1〜3 まで分けると一致が下がる",
+      "2007 年版までの A1 は、尺骨だけの関節外骨折を指していた。古い論文の A1 とは意味が違う",
+    ],
+    groups: GROUPS,
+    focus: ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"],
+    view: "posterior",
+    measures: [],
+    before: ao2r3(),
+    steps: () => (["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2"] as const).map((type) => ao2r3(type)),
+    after: ao2r3("C3"),
+    stepLabels: ["A1: 茎状突起の裂離", "A2: 関節外、単純", "A3: 関節外、骨幹端の粉砕", "B1: 縦に割れる", "B2: 背側の縁", "B3: 掌側の縁", "C1: 関節面も骨幹端も単純", "C2: 骨幹端が粉砕", "C3: 関節面も粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3",
+    assumptions: [
+      "型を並べて見せるための図で、A1 から C3 へ順に進むという意味ではない",
+      "骨片の形と数、ずれと傾きは、各型の定義に合うように決めた例。A と C は背側へずれる骨折にそろえた",
+      "手根骨は、関節面の骨片の平均の動きに合わせて動かした。合併しやすい尺骨茎状突起の骨折と靱帯の損傷は描いていない",
+    ],
+    en: {
+      name: "AO/OTA classification of distal radius fractures (2R3, left)",
+      summary: "The 2018 AO/OTA classification, based on how the joint surface connects to the shaft. In A the break is outside the joint; in B only part of the joint surface breaks off; in C the whole joint surface is separated from the shaft. Joint fragments are yellow, blue and green; crushed metaphyseal pieces are red.",
+      points: [
+        "A1: avulsion of the radial styloid. A2: a simple break outside the joint (Colles fracture if displaced dorsally, Smith fracture if volarly). A3: outside the joint, with a wedge or comminuted metaphysis",
+        "B1: a lengthwise split (on the styloid side, also called a chauffeur's fracture). B2: the dorsal rim (Barton fracture). B3: the volar rim (volar Barton fracture)",
+        "In B2 and B3 the carpus shifts dorsally or volarly with the broken rim",
+        "C1: both the joint surface and the metaphysis are simple. C2: simple joint surface, comminuted metaphysis. C3: comminuted joint surface",
+        "A3 and C2 differ only by a fracture line into the joint. If radiographs leave doubt, check with CT",
+        "Agreement on types A, B and C is moderate to good, but falls when groups 1 to 3 are added",
+        "Up to the 2007 edition, A1 meant an extra-articular fracture of the ulna alone, so A1 in older papers is different",
+      ],
+      steps: ["A1: styloid avulsion", "A2: extra-articular, simple", "A3: extra-articular, comminuted metaphysis", "B1: lengthwise split", "B2: dorsal rim", "B3: volar rim", "C1: joint and metaphysis simple", "C2: comminuted metaphysis", "C3: comminuted joint surface"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3",
+      assumptions: [
+        "The types are shown side by side; a fracture does not progress from A1 to C3 in order",
+        "The shape, number, shift and tilt of the fragments are examples that meet each definition. Types A and C are all drawn as dorsally displaced",
+        "The carpus follows the average movement of the joint fragments. The often associated ulnar styloid fractures and ligament injuries are not drawn",
+      ],
     },
   },
   {

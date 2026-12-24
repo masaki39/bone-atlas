@@ -1745,6 +1745,66 @@ export function volarBartonFracture(side: Side, m: { volar?: number; proximal?: 
   ];
 }
 
+export type Ao2r3Type = "A1" | "A2" | "A3" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
+/** 橈骨遠位端骨折の AO 分類の図の色: 関節面の骨片 (橈側・尺側・3 つめ)、骨幹端の粉砕した骨片 */
+export const AO_2R3_TINTS = ["#e9b949", "#5b9bd5", "#7fb069", "#d9534f"] as const;
+/** 背側 Barton 骨折の面: 関節面の中ほどから、近位の背側の皮質へ抜ける (推定) */
+const DORSAL_BARTON: CutPlane = { n: [0, -0.388, -0.922], k: 15.5 };
+/** 舟状骨窩と月状骨窩の境 (推定) と、月状骨窩を掌側と背側に分ける面 */
+const FOSSA_SPLIT = -4;
+const LUNATE_SPLIT = 6;
+/** 骨幹端の粉砕の遠位の面 (骨折線から 9 mm 遠位) */
+const CRUSHED_TO: CutPlane = { n: DISTAL_RADIUS.n, k: DISTAL_RADIUS.k - 9 };
+
+/**
+ * 橈骨遠位端骨折の AO/OTA 分類 (2R3、2018 年版)。手は、関節面の骨片のうち手根骨が載ったものと一緒に動く。
+ * A: 関節外 (A1 茎状突起の裂離、A2 単純、A3 骨幹端の粉砕)。B: 関節面の一部 (B1 矢状面、B2 背側の縁、B3 掌側の縁)。
+ * C: 関節面が骨幹からすべて離れる (C1 どちらも単純、C2 骨幹端が粉砕、C3 関節面も粉砕)。骨片のずれは推定
+ */
+export function ao2r3Fracture(side: Side, type: Ao2r3Type): FractureSpec[] {
+  const [RADIAL, ULNAR, THIRD, CRUSHED] = AO_2R3_TINTS;
+  const crushed = type === "A3" || type === "C2" || type === "C3";
+  const distal: Omit<FragmentSpec, "planes"> = { pivot: [0, -22, 9], rotate: [crushed ? 20 : 14, 0, crushed ? 6 : 3], shift: [0, crushed ? 3 : 1, crushed ? -3 : -2] };
+  const beside = (l: number, u: number, a: number): Omit<FragmentSpec, "planes"> => ({ ...distal, shift: [distal.shift![0] + l, distal.shift![1] + u, distal.shift![2] + a] });
+  const radial: CutPlane = { n: [1, 0, 0], k: FOSSA_SPLIT };
+  const pieces: FragmentSpec[] = crushed
+    ? [
+        { planes: [CRUSHED_TO, { n: [1, 0, 0], k: 0 }], pivot: [6, -25, 0], rotate: [0, 0, 14], shift: [4, 1, -2], tint: CRUSHED },
+        { planes: [CRUSHED_TO, { n: [0, 0, 1], k: 3 }], pivot: [-6, -25, 6], rotate: [0, 0, -12], shift: [-3, 0, 3], tint: CRUSHED },
+        { planes: [CRUSHED_TO], pivot: [-6, -25, -2], rotate: [-10, 0, -8], shift: [-3, 1, -5], tint: CRUSHED },
+      ]
+    : [];
+  const [radius, hand]: [FragmentSpec[], Omit<FragmentSpec, "planes"> | null] = (
+    {
+      A1: () => [[{ planes: [{ n: RADIAL_STYLOID.n, k: 34 }], shift: [2.5, -0.5, 0], tint: RADIAL }, { planes: [] }], null],
+      A2: () => [[{ planes: [DISTAL_RADIUS] }, { planes: [], ...distal, tint: RADIAL }], distal],
+      A3: () => [[{ planes: [DISTAL_RADIUS] }, ...pieces, { planes: [], ...distal, tint: RADIAL }], distal],
+      B1: () => [[{ planes: [RADIAL_STYLOID], pivot: [10, -26, 3], rotate: [0, 0, 7], shift: [2.5, 3, 0], tint: RADIAL }, { planes: [] }], null],
+      B2: () => {
+        const move = { pivot: [0, -28, -4] as Local, rotate: [10, 0, 0] as Local, shift: [0, 4, -5] as Local };
+        return [[{ planes: [DORSAL_BARTON, flip({ n: [0, 1, 0], k: 0 })], ...move, tint: RADIAL }, { planes: [] }], move];
+      },
+      B3: () => {
+        const move = { pivot: [0, -20, 8] as Local, rotate: [-10, 0, 0] as Local, shift: [0, 5, 5] as Local };
+        return [[{ planes: [VOLAR_BARTON, flip({ n: [0, 1, 0], k: 0 })], ...move, tint: RADIAL }, { planes: [] }], move];
+      },
+      C1: () => [[{ planes: [DISTAL_RADIUS] }, { planes: [radial], ...beside(1.5, 0, 0), tint: RADIAL }, { planes: [], ...beside(-1.5, 2, 0), tint: ULNAR }], distal],
+      C2: () => [[{ planes: [DISTAL_RADIUS] }, ...pieces, { planes: [radial], ...beside(1.5, 0, 0), tint: RADIAL }, { planes: [], ...beside(-1.5, 2, 0), tint: ULNAR }], distal],
+      C3: () => [
+        [
+          { planes: [DISTAL_RADIUS] },
+          ...pieces,
+          { planes: [radial], ...beside(2.5, -0.5, 0), tint: RADIAL },
+          { planes: [{ n: [0, 0, 1], k: LUNATE_SPLIT }], ...beside(-2, 3, 2.5), tint: ULNAR },
+          { planes: [], ...beside(-2, 1.5, -3), tint: THIRD },
+        ],
+        distal,
+      ],
+    } as Record<Ao2r3Type, () => [FragmentSpec[], Omit<FragmentSpec, "planes"> | null]>
+  )[type]();
+  return [{ bone: `radius_${side}`, fragments: radius }, ...(hand ? HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [{ planes: [], ...hand }] })) : [])];
+}
+
 /** 変形治癒した橈骨遠位端で、つぶれて無くなった骨の下の面と、掌側の皮質の支点。pipeline/radius_malunion.py の DORSAL・SHORT・HINGE と同じ (推定) */
 const MALUNION = { dorsal: 30, short: 2 };
 const MALUNION_HINGE: Local = [0, -22.87, 9];
