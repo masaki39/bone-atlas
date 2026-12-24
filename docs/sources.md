@@ -1000,6 +1000,9 @@
 | 小転子の裂離骨折の型 | I ずれなし、II 2 cm 以下、III 2 cm 超、IV 症状のある偽関節や骨の突出 | 一致 (全文) | [PMC8278968](https://pmc.ncbi.nlm.nih.gov/articles/PMC8278968) |
 | 小転子の裂離骨折の保存治療 | 30 人全員が復帰、平均 11 週。ずれは平均 5.1 mm (0〜17 mm) | 一致 (全文) | [PMC8278968](https://pmc.ncbi.nlm.nih.gov/articles/PMC8278968) |
 | 大人の小転子だけの裂離 | 悪性腫瘍を疑って調べる | 一致 (全文) | [PMC11281936](https://pmc.ncbi.nlm.nih.gov/articles/PMC11281936)、[PMC6588143](https://pmc.ncbi.nlm.nih.gov/articles/PMC6588143) |
+| 終板輪の骨折の頻度と部位 | ヘルニアの 5.35〜8.2%。S1 上縁 47.7%、L5 上縁 29.5%。25 歳で骨端輪が癒合 | 一致 (全文) | [PMC6104734](https://pmc.ncbi.nlm.nih.gov/articles/PMC6104734) |
+| 終板輪の骨折の骨片の内視鏡摘出 | 48 人中 45 人 (93.8%) で取り切れた。固定は一律には勧めない | 一致 (全文) | [PMC9537851](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537851) |
+| 終板輪の骨片を取るべきか | 意見が分かれる。小さく動くものは摘出 (動かないものは残すという報告は検索の要約だけで確認) | 一致 (全文) | [PMC3638266](https://pmc.ncbi.nlm.nih.gov/articles/PMC3638266)、[PMC9537851](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537851) |
 
 ## 作者が確認した推定値
 

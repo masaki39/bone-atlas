@@ -1,6 +1,6 @@
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { spinousProcessTrim, transitionalVertebra } from "../fracture";
+import { ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -25,6 +25,11 @@ const BONE_TINT = "#f2b8a0";
 const percutaneous = (bones: string[]): ImplantSpec[] => fusion(bones).map((i) => (i.kind === "screw" ? { ...i, sleeve: true } : i));
 
 // ------------------------------------------------------------ 病態 (術式の「前」にも使う)
+
+/** L5 の上のうしろの縁の骨片が、椎間板と一緒に脊柱管へずれた状態 */
+const RING_APOPHYSIS: SceneSpec = { fractures: [ringApophysisFracture()], soft: { hernias: [{ joint: "L4", location: "central", size: 7, migration: -4 }], cordCompression: { L4: 0.65, L5: 0.55 } } };
+const RING_FOCUS = ["L4_sup_ant", "L4_canal_post", "L5_inf_ant", "L5_canal_post"];
+const RING_CUTS: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminectomy" }];
 
 const METASTASIS_T10: SceneSpec = {
   morphs: [{ bone: "T10", kind: "wedge", amount: 0.35 }],
@@ -489,6 +494,77 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["Loss of anterior height (35%)", "Size of the tumour, thickness of the epidural part (6 mm) and remaining cord diameter (50%)"],
     },
     assumptions: ["前壁高の減少 (35%)", "腫瘍の大きさ、硬膜外部分の厚み (6 mm)、脊髄の残存径 (50%)"],
+  },
+  {
+    id: "ring-apophysis-fracture",
+    category: "trauma",
+    topic: "injury",
+    region: "lumbar",
+    name_ja: "腰椎の終板輪の骨折 (L5 上縁、隅角解離)",
+    name_en: "Lumbar ring apophysis fracture (L5 upper rim)",
+    summary: "椎体のうしろの縁にある、まだ椎体とついていない骨の輪 (骨端輪) が、椎間板に引かれてはがれる。骨片と椎間板が一緒に脊柱管へずれ、神経を圧迫する。正中で切った断面を左から見た図。",
+    points: [
+      "10 代から 20 代前半に多い。骨端輪が椎体と完全につくのは 25 歳ごろ",
+      "椎間板ヘルニアに伴うことが多い。手術や検査を受けたヘルニアの 5〜8% に見つかる",
+      "20 代前半の報告では、S1 の上縁が最も多く (48%)、次が L5 の上縁 (30%)",
+      "腰と脚の痛みは、ふつうのヘルニアと見分けにくい。X 線と MRI では見落としやすく、CT で骨片を確かめる",
+      "Takata 分類: I 型は縁だけの薄い弓形の骨片、II 型は椎体の骨も含む厚い骨片、III 型は正中より外側の小さな骨折で、骨の欠けが骨片より大きい",
+    ],
+    groups: LUMBAR,
+    focus: RING_FOCUS,
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [],
+    before: { soft: {} },
+    after: RING_APOPHYSIS,
+    beforeLabel: "正常",
+    afterLabel: "骨折",
+    assumptions: ["骨片の大きさ (幅 20 mm、高さ 7 mm、奥行き 6 mm) と、ずれ (うしろへ 3.5 mm、傾き 10°)", "ヘルニアの大きさ (7 mm) と、硬膜管の圧迫の程度"],
+    en: { name: "Lumbar ring apophysis fracture (L5 upper rim)", summary: "The bony ring at the back edge of the vertebral body, not yet fused to it, is pulled off by the disc. The fragment and disc shift together into the canal and press on the nerves. Midline section seen from the left.", points: [
+        "Most common in the teens and early twenties. The ring fuses fully with the vertebral body at around 25 years of age",
+        "It often accompanies a disc herniation, and is found in 5–8% of them",
+        "In a report on people in their early twenties, the upper rim of S1 was the most common site (48%), then the upper rim of L5 (30%)",
+        "Back and leg pain are hard to tell from an ordinary herniation. X-ray and MRI easily miss it, and CT shows the fragment",
+        "Takata classification: type I is a thin arc of the rim, type II a thick fragment including vertebral bone, and type III a small fracture off the midline with a bone defect larger than the fragment",
+      ], beforeLabel: "Normal", afterLabel: "Fractured", assumptions: ["The size of the fragment (20 mm wide, 7 mm high, 6 mm deep) and its displacement (3.5 mm back, tilted 10°)", "The size of the herniation (7 mm) and the degree of compression of the dural sac"] },
+  },
+  {
+    id: "ring-apophysis-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "終板輪の骨折の骨片摘出と除圧 (L4/5)",
+    name_en: "Decompression and fragment removal for ring apophysis fracture (L4/5)",
+    summary: "うしろから椎弓の一部を取って脊柱管を開き、ヘルニアと、はがれた骨片を取り除いて神経の圧迫をなくす。正中で切った断面を左から見た図。",
+    points: [
+      "薬やリハビリで痛みが取れないときや、麻痺が進むときに行う",
+      "骨片を必ず取るべきかは意見が分かれる。小さくて動く骨片は取り、動かない骨片は残してもよいという報告がある",
+      "骨片は硬く、正中を越えて広がることがあるので、ふつうのヘルニアより広く開くことがある",
+      "内視鏡でも摘出できる。48 人の報告では、45 人 (94%) で骨片を取り切れた",
+      "多くは固定を足さない。椎弓と椎間関節を大きく取って不安定になりそうなときに、椎体間固定を加える",
+    ],
+    groups: LUMBAR,
+    focus: RING_FOCUS,
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [],
+    before: RING_APOPHYSIS,
+    after: { soft: {}, cuts: RING_CUTS, fractures: [ringApophysisFracture({ removed: true })] },
+    steps: (before) => [
+      { ...before, cuts: RING_CUTS },
+      { ...before, cuts: RING_CUTS, soft: {} },
+    ],
+    stepLabels: ["L4 の椎弓の中央を切除して脊柱管を開く", "ヘルニアを摘出する", "はがれた骨片を取り除く"],
+    beforeLabel: "手術前",
+    afterLabel: "摘出後",
+    assumptions: [STEP_ASSUMPTION, "椎弓を切除する範囲。片側の開窓や内視鏡で行うことも多い", "骨片とヘルニアの大きさ、硬膜管の戻り方"],
+    en: { name: "Decompression and fragment removal for ring apophysis fracture (L4/5)", summary: "Part of the lamina is removed from behind to open the canal, and the herniation and the detached fragment are taken out to free the nerves. Midline section seen from the left.", points: [
+        "Done when medicines and rehabilitation do not relieve the pain, or when weakness progresses",
+        "Whether the fragment must always be removed is debated. Some reports remove small mobile fragments and leave immobile ones",
+        "The fragment is hard and can extend across the midline, so a wider opening than for an ordinary herniation may be needed",
+        "It can also be removed endoscopically. In a report of 48 patients, the fragment was fully removed in 45 (94%)",
+        "Fusion is usually not added. It is used when a wide removal of lamina and facet joints is likely to cause instability",
+      ], beforeLabel: "Before surgery", afterLabel: "After removal", assumptions: [STEP_ASSUMPTION_EN, "The extent of the laminectomy. A one-sided opening or an endoscope is also often used", "The size of the fragment and herniation, and how far the dural sac re-expands"], steps: ["Remove the middle of the L4 lamina to open the canal", "Remove the herniated disc", "Remove the detached bone fragment"] },
   },
   {
     id: "thoracic-disc-herniation",
