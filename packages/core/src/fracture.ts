@@ -3412,6 +3412,14 @@ export const ANTEROLATERAL_LIGAMENT: [Local, Local] = [[41.2, 36, -9], [37.6, -5
 /** 骨片を外側から留めるスクリュー (入口, 先)。推定 */
 export const SEGOND_SCREW: [Local, Local] = [[36.6, -7, 1.5], [6, -10, -1]];
 
+/** 近位脛腓関節をつなぐ糸とボタン [腓骨頭の外側, 脛骨の前内側] (脛骨の座標。位置は推定) */
+export const TIBIOFIBULAR_BUTTON: [Local, Local] = [[46, -20, -19], [-20, -24, 13]];
+
+/** 近位脛腓関節の前外側脱臼 (Ogden II 型)。腓骨が足首を支点に傾き、頭が前と外側へ動く。amount: 1 で前へ 16 mm・外側へ 13 mm ほど (推定) */
+export function tibiofibularDislocation(side: Side, amount = 1): FractureSpec {
+  return { bone: `fibula_${side}`, frame: `tibia_${side}`, fragments: [{ planes: [], pivot: [28, -345, -14], rotate: [2.8 * amount, 0, -2.3 * amount] }] };
+}
+
 /**
  * Segond 骨折: 膝が内へねじれ、前外側靱帯に引かれて脛骨の外側の縁がはがれる。前十字靱帯の断裂を伴い、下腿が前へずれる。
  * amount: 骨片の動き (1 で外へ 4 mm・上へ 4 mm、上の縁が外へ 8° 開く)、forward: 下腿の前へのずれ (mm)。動きの量は推定

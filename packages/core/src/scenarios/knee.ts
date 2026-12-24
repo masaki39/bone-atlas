@@ -1,4 +1,4 @@
-import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -244,6 +244,10 @@ const jumper = (sick: boolean, trimmed = false): SceneSpec => ({
   ...(trimmed && { fractures: [trimmedPatellarPole("L")] }),
   jointLigaments: [{ kind: "patellarTendon", side: "L", released: true, ...(sick && { swollen: true }) }],
 });
+
+/** 近位脛腓関節 (左)。膝を外側から見る */
+const TIBIOFIBULAR_FOCUS = ["lateral_epicondyle_L", "popliteal_artery5_L", "popliteal_artery8_L", "tibial_tuberosity_L"];
+const tibiofibular = (amount: number): SceneSpec => ({ soft: none, heading: 12, fractures: [tibiofibularDislocation("L", amount)], jointLigaments: [{ kind: "commonPeronealNerve", side: "L" }] });
 
 /** 腓骨頭の下のトンネル (左)。膝を外側から見る */
 const PERONEAL_FOCUS = ["popliteus1_L", "popliteal_artery5_L", "popliteal_artery8_L", "tibial_tuberosity_L"];
@@ -2035,6 +2039,78 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "In a report of 12 patients with marked rotational instability before surgery, fragment repair was combined with reconstruction, and none had torn the graft again at two years",
         "Meniscal tears are treated in the same operation",
       ], steps: ["Return the fragment and fix it with a screw from the lateral side", "Drill tunnels at the attachments of the anterior cruciate ligament", "Pass the tendon and fix both ends"], beforeLabel: "Before surgery", afterLabel: "Fixed and reconstructed", assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment", "The diameter (4 mm), length (about 31 mm) and direction of the screw. A fragment of this size is often held with an anchor instead", "The width of the tunnels and graft, and the size of the button and screw", "The knee is drawn straight, but surgery is done with it bent"] },
+  },
+  {
+    id: "proximal-tibiofibular-dislocation",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    name_ja: "近位脛腓関節の脱臼 (左、前外側、Ogden II 型)",
+    name_en: "Proximal tibiofibular joint dislocation (left, anterolateral, Ogden II)",
+    summary: "腓骨の頭が、脛骨のうしろ外側のくぼみから前と外側へ外れる。すぐうしろを総腓骨神経 (黄色) が回っている。左の膝を外側から見た図。",
+    points: [
+      "膝のけがの 1% 未満とまれで、見逃されやすい",
+      "足が内へねじれて底屈し、膝が曲がって外へねじれたときに起こる。膝の外側が痛み、腓骨頭が出っぱって見える",
+      "Ogden 分類: I 型はゆるみ、II 型は前外側 (この図。約 85%)、III 型は後内側 (約 10%)、IV 型は上方",
+      "X 線は反対側の膝と見比べる。はっきりしないときは CT で確かめる",
+      "総腓骨神経が傷むことがある。足首や足の指を上げられるかをみる",
+      "まず膝を約 90° に曲げて外側の靱帯と大腿二頭筋をゆるめ、腓骨頭を押し戻す。足関節の靱帯も傷んでいないか調べる",
+    ],
+    groups: GROUPS,
+    focus: TIBIOFIBULAR_FOCUS,
+    hidden: PCL_HIDDEN,
+    view: "left",
+    measures: [],
+    before: tibiofibular(0),
+    after: tibiofibular(1),
+    beforeLabel: "受傷前",
+    afterLabel: "受傷後",
+    assumptions: ["腓骨頭がずれる量 (前へ約 16 mm、外側へ約 13 mm)。腓骨は足首の近くを支点に傾けた", "総腓骨神経の通り道。外れた骨と一緒に動かしている"],
+    en: { name: "Proximal tibiofibular joint dislocation (left, anterolateral, Ogden II)", summary: "The head of the fibula slips forward and outward from its groove on the back outer side of the tibia. The common peroneal nerve (yellow) curves just behind it. The left knee is seen from its outer side.", points: [
+        "It makes up less than 1% of knee injuries and is easily missed",
+        "It happens when the foot turns in and points down while the knee is bent and twisted outward. The outer knee is painful and the fibular head may look prominent",
+        "Ogden classification: I looseness, II anterolateral (shown here, about 85%), III posteromedial (about 10%), IV upward",
+        "X-rays are compared with the other knee, and CT is used when they are unclear",
+        "The common peroneal nerve can be injured. Check whether the ankle and toes can be lifted",
+        "The knee is first bent to about 90° to relax the lateral ligament and biceps femoris, and the fibular head is pushed back. The ankle ligaments are checked as well",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The displacement of the fibular head (about 16 mm forward and 13 mm outward). The fibula is tilted about a point near the ankle", "The path of the common peroneal nerve, which moves together with the bone"] },
+  },
+  {
+    id: "tibiofibular-button-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "knee",
+    name_ja: "近位脛腓関節の糸とボタンによる固定 (左)",
+    name_en: "Suture button fixation of the proximal tibiofibular joint (left)",
+    summary: "腓骨頭を元の位置に戻し、腓骨頭から脛骨の前内側へあけた孔に強い糸を通して、両端のボタンで留める。脛骨と腓骨は透かし、左の膝を前から見た図。",
+    points: [
+      "手で戻せないとき、戻してもまた外れるとき、不安定さが続くときに行う",
+      "腓骨は足首の動きに合わせてわずかに動く。スクリューや鋼線はこの動きを止めるので、あとで抜くことが多い。糸なら動きを残せる",
+      "総腓骨神経を先に見つけて守ってから、孔をあける",
+      "ゆるみが強ければ 2 組使う",
+      "位置がずれていると、不安定さが再発することがある。腱を移植して靱帯をつくり直す方法もある",
+      "糸とボタンの報告は症例報告が中心で、スクリューとどちらがよいかは決まっていない",
+    ],
+    groups: GROUPS,
+    focus: TIBIOFIBULAR_FOCUS,
+    hidden: PCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { ...tibiofibular(1), ghost: ["tibia_L", "fibula_L"] },
+    steps: (_, after) => [{ ...after, implants: [] }],
+    after: { ...tibiofibular(0), ghost: ["tibia_L", "fibula_L"], implants: [{ kind: "tibiofibularButton", side: "L" }] },
+    stepLabels: ["神経をよけて守り、腓骨頭を元の位置へ押し戻す", "腓骨頭から脛骨へ孔をあけ、糸を通して両端のボタンで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "腓骨頭がずれる量", "孔の位置と向き、ボタンと糸の大きさ", "総腓骨神経の通り道。手術で神経をよける操作は描いていない"],
+    en: { name: "Suture button fixation of the proximal tibiofibular joint (left)", summary: "The fibular head is put back, a strong cord is passed through a drill hole from the fibular head to the front inner side of the tibia, and a button secures each end. The tibia and fibula are transparent and the left knee is seen from the front.", points: [
+        "Used when the joint cannot be reduced by hand, slips out again or stays unstable",
+        "The fibula moves slightly with the ankle. Screws and wires block this movement and are often removed later, while a cord preserves it",
+        "The common peroneal nerve is found and protected before drilling",
+        "Two devices are used when the joint is very loose",
+        "Poor placement can lead to renewed instability. Rebuilding the ligaments with a tendon graft is another option",
+        "Evidence for suture buttons comes mainly from case reports, and whether they are better than screws is not settled",
+      ], steps: ["Protect the nerve and push the fibular head back into place", "Drill from the fibular head through the tibia, pass the cord and secure a button at each end"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the fibular head", "The position and direction of the hole and the size of the buttons and cord", "The path of the common peroneal nerve. Moving the nerve aside during surgery is not drawn"] },
   },
   {
     id: "acl-reconstruction",
