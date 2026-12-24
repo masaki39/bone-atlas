@@ -1,5 +1,6 @@
 import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
-import { tipApexDistance } from "../fracture";
+import { fromLocal } from "../anatomy";
+import { FEMORAL_LEAN, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
 import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
 import type { AtlasViewer } from "./viewer";
@@ -168,6 +169,37 @@ export function addNeckShaftOverlays(viewer: AtlasViewer, side: Side): () => voi
   return () => {
     for (const id of ["nsa-neck", "nsa-shaft"]) viewer.removeOverlay(id);
     viewer.removeLabel("NSA");
+  };
+}
+
+/**
+ * Pauwels 分類: 水平線・骨折線とその角、真下に向かう荷重 (白) を骨折面に沿う力 (赤) と押し付ける力 (緑) に分けた線。
+ * 荷重は真下に単純化した (推定)
+ */
+export function addPauwelsOverlays(viewer: AtlasViewer, side: Side, type: PauwelsType): () => void {
+  const f = viewer.atlas && limbAxes(viewer.atlas, `femur_${side}`);
+  if (!f) return () => {};
+  const r = (PAUWELS_ANGLES[type] * Math.PI) / 180;
+  const [cl, cu] = PAUWELS_CENTER;
+  const [c, s] = [Math.cos((FEMORAL_LEAN * Math.PI) / 180), Math.sin((FEMORAL_LEAN * Math.PI) / 180)];
+  /** 骨折線の中央から、水平 (外側) に l、上に u 進んだ点 */
+  const at = (l: number, u: number): Vec3 => fromLocal(f, [cl + l * c - u * s, cu + l * s + u * c, 32]);
+  const load = 46;
+  const shear: [number, number] = [-Math.cos(r) * Math.sin(r) * load, -Math.sin(r) * Math.sin(r) * load];
+  const lines: [string, Vec3[], number][] = [
+    ["horizontal", [at(-34, 0), at(48, 0)], 0x40c4ff],
+    ["line", [at(-34 * Math.cos(r), -34 * Math.sin(r)), at(48 * Math.cos(r), 48 * Math.sin(r))], 0xffa940],
+    ["load", [at(0, 0), at(0, -load)], 0xffffff],
+    ["shear", [at(0, 0), at(...shear)], 0xff4d4f],
+    ["press", [at(...shear), at(0, -load)], 0x73d13d],
+  ];
+  for (const [id, points, color] of lines) viewer.addOverlay(`pauwels-${id}`, () => points, { color, width: id === "shear" || id === "press" ? 4 : 2.5 });
+  const ja = () => viewer.locale === "ja";
+  viewer.addLabel("pauwels-angle", () => at(58, 24), () => (ja() ? `骨折線の傾き ${PAUWELS_ANGLES[type]}°` : `Fracture angle ${PAUWELS_ANGLES[type]}°`), undefined, () => at(30 * Math.cos(r / 2), 30 * Math.sin(r / 2)));
+  viewer.addLabel("pauwels-shear", () => at(shear[0] / 2 - 34, shear[1] / 2 - 10), () => (ja() ? "ずらす力" : "Shear"), undefined, () => at(shear[0] / 2, shear[1] / 2));
+  return () => {
+    for (const [id] of lines) viewer.removeOverlay(`pauwels-${id}`);
+    for (const id of ["angle", "shear"]) viewer.removeLabel(`pauwels-${id}`);
   };
 }
 

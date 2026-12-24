@@ -23,6 +23,7 @@ import { layoutLabels } from "./labels";
 import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
   addNeckShaftOverlays,
+  addPauwelsOverlays,
   addTipApexOverlays,
   addCenterEdgeOverlays, addAlphaOverlay, addIlioischialOverlay, addKleinOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
   addBoehlerOverlays,
@@ -966,6 +967,10 @@ export class AtlasViewer {
         return addAtlantoaxialOverlays(this);
       case "mcrae":
         return addMcRaeOverlays(this);
+      case "pauwels1L":
+      case "pauwels2L":
+      case "pauwels3L":
+        return addPauwelsOverlays(this, "L", Number(kind[7]) as 1 | 2 | 3);
       case "neckShaftL":
         return addNeckShaftOverlays(this, "L");
       case "tipApexL":
