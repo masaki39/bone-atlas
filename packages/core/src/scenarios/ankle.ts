@@ -1,3 +1,4 @@
+import { verticalTalus } from "../fracture";
 import { chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
@@ -270,6 +271,9 @@ const subtalarWorn: SceneSpec = { ...SUBTALAR, implants: (["subtalarCalcaneus", 
 const SUBTALAR_SCREWS: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "subtalarFusionScrew", side: "L", index }));
 
 /** 先天性内反足 (左)。前の外側寄りから見る */
+const VERTICAL_FOCUS = ["achilles7_R", "ankle_center_R", "calcaneal_tuberosity_R", "metatarsal1_head_R"];
+const vertical = (m: Parameters<typeof verticalTalus>[1], released = false): SceneSpec => ({ soft: none, tint: { talus_R: "#f0a58a", navicular_R: "#9cc4e4" }, fractures: verticalTalus("R", m), jointLigaments: [{ kind: "achilles", side: "R", ...(released && { released }) }] });
+const DOBBS_WIRE: ImplantSpec[] = [{ kind: "chopartWire", side: "R", at: "talonavicular1" }];
 const CLUB: SceneSpec = { soft: none, heading: 20, jointLigaments: [{ kind: "achilles", side: "L" }] };
 const CLUB_FOCUS = ["achilles7_L", "ankle_center_L", "calcaneal_tuberosity_L", "metatarsal5_head_L", "metatarsal5_tuberosity_L"];
 const club = (m: Parameters<typeof clubfoot>[1]): SceneSpec => ({ ...CLUB, fractures: clubfoot("L", m) });
@@ -4231,6 +4235,54 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "After treatment",
       assumptions: [STEP_ASSUMPTION_EN, "The angles at each stage (28° of abduction and 12° of ankle dorsiflexion)", "The level of the tendon cut (about 25 mm above its insertion, at adult size) and the gap (14 mm)", "Drawn with adult bones. A baby’s bones are still mostly cartilage"],
     },
+  },
+  {
+    id: "congenital-vertical-talus",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "先天性垂直距骨 (右)",
+    name_en: "Congenital vertical talus (right)",
+    summary: "生まれつき、距骨が下を向いて立ち、舟状骨が距骨の頭から背側へ外れて戻らない。足の裏が舟の底のように出る。右足を内側から見た図 (赤が距骨、青が舟状骨)。",
+    points: ["1 万人の出生に 1 人ほど。約半数は、多発性関節拘縮症や脊髄髄膜瘤などの病気に伴う", "舟状骨が背側と外側へ外れ、中足部は反り、前足部は外を向く。距骨の頭が足の裏の内側に触れる", "かかとはアキレス腱に引かれて底屈し (尖足)、外へ傾く", "硬くて手では戻らないことが、赤ちゃんによくある柔らかい扁平足との違い", "舟状骨は生まれたときまだ X 線に写らないので、足を強く底屈させた側面像で距骨の軸と第1中足骨の向きを比べる。30° を超えて開いたままなら垂直距骨と考える"],
+    groups: GROUPS,
+    focus: VERTICAL_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: vertical({}),
+    after: vertical({ severity: 1 }),
+    beforeLabel: "正常",
+    afterLabel: "垂直距骨",
+    assumptions: ["距骨が立つ角度 (48° 加えた)、かかとの底屈 (18°)・外転・外反と、舟状骨から先のずれ", "大人の骨の形で描いている。赤ちゃんの足の骨はまだ大部分が軟骨で、舟状骨と距骨の頭の形も変わっている"],
+    en: { name: "Congenital vertical talus (right)", summary: "From birth the talus points steeply downwards and the navicular is fixed in dislocation on the dorsal side of its head. The sole bulges like a rocker. The right foot is seen from the medial side (red: talus, blue: navicular).", points: ["About 1 in 10,000 births. Around half occur with another condition such as arthrogryposis or myelomeningocele", "The navicular dislocates dorsally and laterally, the midfoot is dorsiflexed and the forefoot points outwards. The talar head can be felt on the medial sole", "The heel is pulled into plantarflexion (equinus) by the Achilles tendon and tilts into valgus", "The deformity is rigid and cannot be corrected by hand, unlike the flexible flatfoot common in babies", "The navicular is not yet visible on radiographs at birth, so the talar axis is compared with the first metatarsal on a lateral view in full plantarflexion. An angle that stays above 30° points to vertical talus"], beforeLabel: "Normal", afterLabel: "Vertical talus", assumptions: ["How far the talus is tilted (48° added), the plantarflexion (18°), abduction and valgus of the heel, and the displacement of the navicular and forefoot", "Drawn with adult bones. A baby's foot is still mostly cartilage, and the navicular and talar head are also misshapen"] },
+  },
+  {
+    id: "vertical-talus-dobbs",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "先天性垂直距骨の Dobbs 法 (右)",
+    name_en: "Dobbs method for congenital vertical talus (right)",
+    summary: "ギプスを巻き替えながら、内反足と逆の向きに足を直す。舟状骨が距骨の前に戻ったら鋼線で留め、アキレス腱を切って尖足を直す。右足を内側から見た図 (赤が距骨、青が舟状骨) で、ギプスは描いていない。",
+    points: ["前足部を底屈・内反させながら、距骨の頭を足の裏から背側へ押し上げる", "ギプスは 1〜2 週ごとに巻き替え、4〜6 回ほどで距骨と第1中足骨がそろう", "距舟関節を鋼線で留める。閉じたまま戻らなければ、小さく切って直接見て戻す", "アキレス腱を皮膚の上から切り、残った尖足を直す", "鋼線は 4 週ほどで抜く。そのあとは装具を、はじめ終日、次に 2 年ほど寝るときに着ける", "距骨下関節などを大きく開く手術に比べ、こわばりや距骨の壊死を避けられると考えられている。18 足の報告では 6 足で再発した"],
+    groups: GROUPS,
+    focus: VERTICAL_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: vertical({ severity: 1 }),
+    after: { ...vertical({}, true), implants: DOBBS_WIRE },
+    steps: () => [
+      vertical({ severity: 0.5, equinus: 6 }),
+      vertical({ equinus: 15 }),
+      { ...vertical({ equinus: 15 }), implants: DOBBS_WIRE },
+    ],
+    stepLabels: ["ギプスを巻き替えながら、前足部を底屈・内反させ、距骨の頭を押し上げる", "舟状骨が距骨の前に戻る。尖足は残る", "甲から第1列に沿って鋼線を入れ、距舟関節を留める", "アキレス腱を切り、足首を反らせて尖足を直す"],
+    beforeLabel: "治療前",
+    afterLabel: "矯正後 (鋼線を抜く前)",
+    assumptions: ["途中の角度と、ギプスで残る尖足 (15°)", "鋼線の位置と太さ", "大人の骨の形で描いている"],
+    en: { name: "Dobbs method for congenital vertical talus (right)", summary: "Serial casts correct the foot in the opposite direction to clubfoot. Once the navicular is back in front of the talus, it is held with a wire, and the Achilles tendon is cut to correct the equinus. The right foot is seen from the medial side (red: talus, blue: navicular); the casts are not drawn.", points: ["The forefoot is plantarflexed and inverted while the talar head is pushed up from the sole", "Casts are changed every 1-2 weeks. After about 4-6 casts the talus lines up with the first metatarsal", "The talonavicular joint is held with a wire. If it does not reduce closed, a small incision is made to reduce it under direct vision", "The Achilles tendon is cut through the skin to correct the remaining equinus", "The wire is removed at about 4 weeks. A brace is then worn full time at first and at night for about 2 years", "It is thought to avoid the stiffness and talar necrosis seen after extensive open releases. In a report on 18 feet, 6 had a recurrence"], beforeLabel: "Before treatment", afterLabel: "Corrected (wire still in place)", steps: ["Change casts, plantarflexing and inverting the forefoot while pushing the talar head up", "The navicular returns to the front of the talus. Some equinus remains", "Pass a wire from the dorsum along the first ray to hold the talonavicular joint", "Cut the Achilles tendon and dorsiflex the ankle to correct the equinus"], assumptions: ["The angles at each stage and the equinus left after casting (15°)", "The position and thickness of the wire", "Drawn with adult bones"] },
   },
   {
     id: "cavovarus-foot",
