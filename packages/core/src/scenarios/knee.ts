@@ -210,6 +210,10 @@ const QUAD_FOCUS = [...EXTENSOR_FOCUS, "quadriceps2_L"];
 const quadTorn: SceneSpec = { ...EXTENSOR, fractures: [patellaAlta("L", { up: -4, forward: 1 })], jointLigaments: [{ kind: "quadricepsTendon", side: "L", torn: true }] };
 
 /** 膝関節の前方脱臼 (左)。外側から見る */
+/** 鵞足炎 (右)。内側が見えるように、右膝を患者の左から見る */
+const PES_FOCUS = ["lateral_epicondyle_R", "patella_center_R", "popliteal_artery5_R", "popliteal_artery8_R", "tibial_plate3_R"];
+const anserine = (swollen: boolean): SceneSpec => ({ soft: none, heading: 20, jointLigaments: [{ kind: "pesAnserinus", side: "R", swollen }] });
+
 /** 腸脛靱帯炎 (左)。外側から見る。bent: 膝を 30° 曲げた位置 */
 const ITB_FOCUS = ["lateral_epicondyle_L", "patella_center_L", "tibial_tuberosity_L", "fibular_head_L", "popliteal_artery5_L"];
 const iliotibial = (bent: boolean, state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, fractures: kneeFlexion("L", bent ? 30 : 0), jointLigaments: [{ kind: "iliotibialBand", side: "L", moved: bent, ...state }] });
@@ -4440,5 +4444,40 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "Across reports of various techniques, 81–100% returned to sport",
         "No trial has compared surgery with a control, so the best technique is unknown. A collection of blood is one complication",
       ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size and position of the triangle", "The course, width and thickness of the band. Its upper part and the membrane joining it to the thigh muscles are not drawn", "The axis of knee bending and how far the patella moves down"] },
+  },
+  {
+    id: "pes-anserine-bursitis",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    name_ja: "鵞足炎 (右)",
+    name_en: "Pes anserine bursitis (right)",
+    summary: "縫工筋・薄筋・半腱様筋の 3 本の腱は、膝の内側をうしろから前へ回り込み、脛骨の内側に並んで着く。形がガチョウの足に似ているので鵞足という。腱と脛骨の間の滑液包 (赤) が腫れて痛む。右膝を内側から見た図。",
+    points: [
+      "痛むのは関節の線より 4〜5 cm 下の内側。関節の線そのものが痛むなら、内側半月板や変形性膝関節症を考える",
+      "階段の上り下り、椅子から立ち上がるとき、膝をつくときに痛む",
+      "変形性膝関節症や糖尿病、外反膝のある中年以降の女性と、走る競技の選手に多い",
+      "この場所が痛んでも、画像で滑液包の腫れが見つかる人は一部だけ。糖尿病の人の調べでは、診察で 29%、超音波で 8%。診断は診察で決める",
+      "脛骨の近位の疲労骨折や骨の腫瘍も同じ所が痛む。長引くなら X 線や MRI で確かめる",
+      "まず休み、消炎鎮痛薬とリハビリで治す。良くならなければステロイドを注射する。手術はまれ",
+    ],
+    groups: GROUPS,
+    focus: PES_FOCUS,
+    hidden: PCL_HIDDEN.filter((id) => id.endsWith("_L")).concat(["femur_L", "tibia_L", "fibula_L"]),
+    view: "left",
+    measures: [],
+    before: anserine(false),
+    after: anserine(true),
+    beforeLabel: "正常",
+    afterLabel: "鵞足炎",
+    assumptions: ["腱と筋の通り道・太さ", "滑液包の位置・大きさ・形", "内側側副靱帯は、腱と脛骨の間にあるが描いていない"],
+    en: { name: "Pes anserine bursitis (right)", summary: "The tendons of the sartorius, gracilis and semitendinosus curve from the back to the front of the inner knee and attach side by side on the inner tibia. The shape resembles a goose's foot, hence the name pes anserinus. The bursa between the tendons and the tibia (red) becomes swollen and painful. The right knee seen from the inner side.", points: [
+        "The pain is on the inner side, 4–5 cm below the joint line. Pain at the joint line itself suggests a medial meniscal tear or osteoarthritis",
+        "It hurts on stairs, when rising from a chair and when kneeling",
+        "It is common in middle-aged and older women with knee osteoarthritis, diabetes or knock knees, and in runners",
+        "Only some people with pain here have a swollen bursa on imaging. In a study of people with diabetes it was 29% on examination and 8% on ultrasound. The diagnosis is made by examination",
+        "A stress fracture or bone tumour of the upper tibia hurts in the same place. If the pain lasts, X-ray or MRI is done",
+        "Start with rest, anti-inflammatory drugs and rehabilitation. If that fails, a steroid is injected. Surgery is rare",
+      ], beforeLabel: "Normal", afterLabel: "Pes anserine bursitis", assumptions: ["The course and thickness of the tendons and muscle", "The position, size and shape of the bursa", "The medial collateral ligament, which lies between the tendons and the tibia, is not drawn"] },
   },
 ];

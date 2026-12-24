@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pes-anserine-bursitis`. New soft tissue `pesAnserinus`.
 - `external-snapping-hip` and `snapping-hip-release`. New soft tissue `snappingBand`.
 - `iliotibial-band-syndrome` and `iliotibial-band-release`. New `kneeFlexion` (bends the knee) and soft tissue `iliotibialBand`.
 - `posterior-interosseous-palsy` and `radial-tunnel-release`. New soft tissue `radialForearm`.
