@@ -15,6 +15,7 @@ import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { type Carrier, carried, EXTENSOR_SLIPS, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
+import { chondromatosisParts, KNEE_POUCH, LOOSE_BODIES, type MilgramStage, type Pebble, SYNOVIAL_NODULES } from "../kneePouch";
 import { EXTRA_THUMB, extraThumbPoint, POLYDACTYLY_WIRE, RADIAL_FLAP, THUMB_PARTS, thumbPartTriangles, type WasselType } from "../polydactyly";
 import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
@@ -523,6 +524,8 @@ export class Implants {
     sheerMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
     pus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.55 }),
     bead: new THREE.MeshStandardMaterial({ color: 0x6fa8c9, roughness: 0.6 }),
+    chondral: new THREE.MeshStandardMaterial({ color: 0x7fc4d8, roughness: 0.45 }),
+    looseBody: new THREE.MeshStandardMaterial({ color: 0xf2d06b, roughness: 0.55 }),
     extraDigit: new THREE.MeshStandardMaterial({ color: 0xe0b354, roughness: 0.65, side: THREE.DoubleSide }),
     omovertebral: new THREE.MeshStandardMaterial({ color: 0x4fc04f, emissive: 0x1c5a1c, roughness: 0.7 }),
     tape: new THREE.MeshStandardMaterial({ color: 0x7fb7d6, roughness: 0.85, side: THREE.DoubleSide }),
@@ -1749,6 +1752,8 @@ export class Implants {
         return this.addCmcStrip(ctx, spec.side);
       case "cmcTendonBall":
         return this.addCmcBall(ctx, spec.side);
+      case "synovialChondromatosis":
+        return this.addSynovialChondromatosis(ctx, spec.side, spec.stage ?? 2);
       case "kneeEffusion":
         return this.addKneeEffusion(ctx, spec.side);
       case "femoralShaftCallus":
@@ -3378,23 +3383,47 @@ export class Implants {
     this.attach(ctx, id, to.toArray(), g);
   }
 
-  /** 感染した膝にたまった膿と、腫れた滑膜。膝蓋骨の上の袋まで広がる (形と大きさは推定) */
-  private addKneeEffusion(ctx: SceneContext, side: Side): void {
-    const f = limbAxes(ctx.atlas, `femur_${side}`);
-    if (!f) return;
-    // 高さ・半分の幅・うしろの縁・前の縁 (膝の向きの座標)
-    const rows = [[-17, 30, -22, 26], [-8, 42, -32, 36], [6, 47, -36, 42], [22, 47, -30, 45], [38, 41, -8, 46], [54, 32, 8, 42], [68, 20, 15, 35], [75, 8, 20, 29]].map(([u, w, back, front]) =>
+  /** 膝の関節の袋の形 (形と大きさは推定) */
+  private kneePouch(f: NonNullable<ReturnType<typeof limbAxes>>): THREE.BufferGeometry {
+    const rows = KNEE_POUCH.map(([u, w, back, front]) =>
       Array.from({ length: 40 }, (_, i) => {
         const t = (i / 40) * Math.PI * 2;
         return v3(fromLocal(f, kneePoint([Math.cos(t) * w, u, (back + front) / 2 + (Math.sin(t) * (front - back)) / 2])));
       }));
     // 段の間をなめらかにつなぐ
     const paths = rows[0].map((_, i) => new THREE.CatmullRomCurve3(rows.map((r) => r[i])));
-    const rings = Array.from({ length: 41 }, (_, k) => paths.map((c) => c.getPoint(k / 40)));
+    return loft(Array.from({ length: 41 }, (_, k) => paths.map((c) => c.getPoint(k / 40))));
+  }
+
+  /** 感染した膝にたまった膿と、腫れた滑膜。膝蓋骨の上の袋まで広がる */
+  private addKneeEffusion(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
     const material = Object.assign(this.materials.inflamed.clone(), { transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide });
-    const mesh = new THREE.Mesh(loft(rings), material);
+    const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
+  }
+
+  /** 滑膜骨軟骨腫症。透ける滑膜の袋と、滑膜に付いた軟骨の結節、袋の中の遊離体 */
+  private addSynovialChondromatosis(ctx: SceneContext, side: Side, stage: MilgramStage): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const parts = chondromatosisParts(stage);
+    const g = new THREE.Group();
+    g.name = `synovial-chondromatosis-${side}`;
+    const lining = Object.assign(this.materials.synovium.clone(), { transparent: true, opacity: parts.nodules ? 0.3 : 0.16, depthWrite: false, side: THREE.DoubleSide });
+    g.add(new THREE.Mesh(this.kneePouch(f), lining));
+    const pebbles = (list: Pebble[], material: THREE.Material) => list.forEach(([l, u, a, r], i) => {
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 3), material);
+      m.position.copy(v3(fromLocal(f, kneePoint([l, u, a]))));
+      m.scale.set(1, 0.84 + (i % 3) * 0.08, 0.92);
+      m.rotation.set(i, i * 2, 0);
+      g.add(m);
+    });
+    if (parts.nodules) pebbles(SYNOVIAL_NODULES, this.materials.chondral);
+    if (parts.loose) pebbles(LOOSE_BODIES, this.materials.looseBody);
+    this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), g);
   }
 
   /** 骨切り部をまたぐ内側のプレート。骨片の動きに合わせて両端が動く */

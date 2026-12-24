@@ -1,3 +1,4 @@
+import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
@@ -47,6 +48,9 @@ const REVISION_FOCUS = [...KNEE, "fixator_femur_pin2_tip_L", "fixator_tibia_pin2
 /** 人工膝関節の脛骨の部品のゆるみ (左) と再置換。内反して沈む角度は推定 */
 const looseKnee = (stage: "loose" | "open" | "revised"): SceneSpec => ({ fractures: [kneeFemur("L", stage === "open" ? "open" : "implant"), ...looseTibialTray("L", 6, stage, OA)], soft: none, showResected: false });
 const LOOSE_KNEE: SceneSpec = { ...looseKnee("loose"), ghost: ["tibia_L"], implants: [{ kind: "tibialKeel", side: "L", loose: true }], jointLigaments: [{ kind: "keelMembrane", side: "L" }] };
+const POUCH_FOCUS = ["femoral_canal4_L", "lateral_epicondyle_L", "medial_epicondyle_L", "fibular_head_L"];
+/** 滑膜骨軟骨腫症 (左膝) の病期 */
+const chondromatosis = (stage: MilgramStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "synovialChondromatosis", side: "L", stage }] });
 const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
 
 /** 内側だけの関節症 (単顆置換の対象)。前十字靱帯は残っている */
@@ -3932,6 +3936,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After excision",
       assumptions: [STEP_ASSUMPTION_EN, "The site, shape and size of the tumour and the level of the cut. The bone surface after the cut is drawn as the original bone"],
+    },
+  },
+  {
+    id: "synovial-chondromatosis",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "滑膜骨軟骨腫症 (左膝)",
+    name_en: "Synovial chondromatosis (left knee)",
+    summary: "関節の袋の内張り (滑膜) に軟骨の結節 (水色) ができ、はがれて関節の中を動く遊離体 (黄色) になる。Milgram の 3 つの病期で見せる。",
+    points: [
+      "まれな良性の病気で、膝にいちばん多い。男性に多い",
+      "痛み・腫れのほか、遊離体がはさまって膝が動かなくなること (ロッキング) がある",
+      "1 期は滑膜の中の結節だけ、2 期は結節と遊離体の両方、3 期は遊離体だけが残って新しくできなくなった状態",
+      "X 線で見えるのは石灰化したものだけ。早い時期は正常に見えることがあり、MRI が役に立つ",
+      "まれに悪性の軟骨肉腫へ変わる。長く続く例や再発を繰り返す例では組織を調べる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: POUCH_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: chondromatosis(0),
+    steps: () => [chondromatosis(1), chondromatosis(2)],
+    after: chondromatosis(3),
+    stepLabels: ["1 期: 滑膜の中の結節", "2 期: 結節と遊離体", "3 期: 遊離体だけ"],
+    beforeLabel: "正常",
+    afterLabel: "3 期",
+    assumptions: ["結節と遊離体の数・大きさ・位置", "関節の袋の形と広がり。正常な膝でも同じ大きさで描いた", "どの患者も 1 期から 3 期へ順に進むとは限らない"],
+    en: {
+      name: "Synovial chondromatosis (left knee)",
+      summary: "Cartilage nodules (blue) form in the lining of the joint, the synovium, and come away as loose bodies (yellow) that move within the joint. Shown in Milgram's three stages.",
+      points: [
+        "A rare benign disease that is most common in the knee and affects men more often",
+        "Besides pain and swelling, a loose body can become trapped and lock the knee",
+        "Stage 1 has nodules in the synovium only, stage 2 has both nodules and loose bodies, and stage 3 has loose bodies with no new ones forming",
+        "X-rays show only calcified bodies and can look normal early on, when MRI helps",
+        "Rarely it turns into a malignant chondrosarcoma. Tissue is examined when it is long-standing or keeps coming back",
+      ],
+      steps: ["Stage 1: nodules in the synovium", "Stage 2: nodules and loose bodies", "Stage 3: loose bodies only"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 3",
+      assumptions: ["The number, size and position of the nodules and loose bodies", "The shape and extent of the joint pouch. The normal knee is drawn with the same size", "Not every patient passes through stages 1 to 3 in order"],
+    },
+  },
+  {
+    id: "synovial-chondromatosis-synovectomy",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "滑膜骨軟骨腫症の遊離体摘出と滑膜切除 (左膝)",
+    name_en: "Loose body removal and synovectomy (left knee)",
+    summary: "関節鏡で遊離体 (黄色) を取り出し、結節 (水色) の付いた滑膜を切り取る。",
+    points: [
+      "35 例ずつをまとめた報告では、再発は遊離体を取るだけで 31.4%、滑膜切除も加えると 5.7% だった。ただし観察した期間は、滑膜切除を加えたほうが短い",
+      "遊離体は膝蓋骨の上の袋だけでなく、顆の横や膝のうしろにもたまる。うしろは前からの関節鏡では届きにくく、別の入り口から取る",
+      "滑膜に新しい結節ができなくなった時期 (3 期) なら、遊離体を取ることを優先する",
+      "取り出した組織は必ず調べ、軟骨肉腫でないことを確かめる",
+      "関節症が進んでいれば、人工膝関節にすることもある",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: POUCH_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: chondromatosis(2),
+    steps: () => [chondromatosis(1)],
+    after: chondromatosis(0),
+    stepLabels: ["遊離体を取り出す", "結節の付いた滑膜を切り取る"],
+    beforeLabel: "手術前 (2 期)",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "結節と遊離体の数・大きさ・位置", "切り取ったあとも、関節の袋の位置がわかるように薄い膜を残して描いた。関節鏡と入り口は描いていない"],
+    en: {
+      name: "Loose body removal and synovectomy (left knee)",
+      summary: "The loose bodies (yellow) are taken out through an arthroscope, and the synovium carrying the nodules (blue) is removed.",
+      points: [
+        "In pooled reports of 35 cases each, recurrence was 31.4% after removing loose bodies alone and 5.7% when the synovium was removed too. Follow-up was shorter in the synovectomy group",
+        "Loose bodies collect beside the condyles and behind the knee as well as above the patella. The back is hard to reach from the front and needs its own portal",
+        "Once the synovium no longer forms nodules (stage 3), removing the loose bodies takes priority",
+        "The tissue is always examined to rule out chondrosarcoma",
+        "If arthritis is advanced, the knee may be replaced",
+      ],
+      steps: ["Remove the loose bodies", "Remove the synovium with its nodules"],
+      beforeLabel: "Before surgery (stage 2)",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, size and position of the nodules and loose bodies", "A thin film is left to show where the joint pouch is after the synovium is removed. The arthroscope and portals are not drawn"],
     },
   },
   {

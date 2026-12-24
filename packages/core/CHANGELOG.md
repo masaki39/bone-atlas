@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `synovial-chondromatosis`, `synovial-chondromatosis-synovectomy`, and the tissue `synovialChondromatosis` (with `stage`).
 - `thumb-polydactyly-wassel-classification`, `thumb-polydactyly`, `thumb-polydactyly-reconstruction`, the parts `extraThumb` (with `wassel`) and `thumbRadialFlap`, and the implant `polydactylyWire`.
 - `sprengel-deformity`, `woodward-procedure`, the tissue `omovertebralBone`, and `lowered` for `trapezius`. `droopedShoulder` takes a negative `down` and `trimmed`.
 - `brodie-abscess`, `brodie-abscess-curettage`, `brodieTibia(side, cleared)`, and the implant `antibioticBeads`.
