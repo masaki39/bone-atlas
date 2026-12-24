@@ -1383,6 +1383,29 @@ export function metatarsalStressFracture(side: Side): FractureSpec {
   return { bone: `metatarsal2_${side}`, frame: `ray2_${side}`, fragments: [{ planes: [{ n, k: k - 0.6 }, { n: back, k: -k - 0.6 }], material: "stress" }] };
 }
 
+/** 第2〜4中足骨の骨幹部骨折の中心 (第2中足骨の座標。推定) */
+const METATARSAL_SHAFTS: Record<2 | 3 | 4, Local> = { 2: [0.6, 4.4, -29], 3: [12.1, -2.5, -28], 4: [21.4, -11.8, -30] };
+/** 根元の背側から髄腔を通って骨頭へ入る鋼線の通り道 (第2中足骨の座標。1 つ目は骨の外。推定) */
+export const METATARSAL_WIRES: Record<2 | 3 | 4, Local[]> = {
+  2: [[1, 13, -61], [1, 7, -55], [0.6, 4.5, -46], [0.7, 4.4, -31], [0.5, 3.5, -14], [0, 0, 1]],
+  3: [[9.5, 7, -59], [10, 1, -53], [10.5, -3.5, -43], [12, -2.7, -31], [12.6, -1.9, -15], [13.2, -4, 0]],
+  4: [[14, -4.5, -60], [15, -10.8, -54], [18, -14, -44], [21.1, -12, -31], [23.5, -11, -15], [24.5, -10.5, -5]],
+};
+/** 第2〜4中足骨の骨幹部骨折。遠位の骨片が、趾と一緒に底側・外側へずれて短くなる。amount: 0 で整復位 */
+export function metatarsalShaftFractures(side: Side, amount = 1): FractureSpec[] {
+  const t = amount;
+  const frame = `ray2_${side}`;
+  return ([2, 3, 4] as const).flatMap((ray): FractureSpec[] => {
+    const c = METATARSAL_SHAFTS[ray];
+    const n: Local = [0, 0.26, 0.966];
+    const distal = { pivot: c, rotate: [8 * t, 0, 0] as Local, shift: [2 * t, -3.5 * t, -3 * t] as Local };
+    return [
+      { bone: `metatarsal${ray}_${side}`, frame, fragments: [{ planes: [{ n, k: dot(n, c) }], ...distal }, { planes: [] }] },
+      { bone: `toe${ray}_${side}`, frame, fragments: [{ planes: [], ...distal }] },
+    ];
+  });
+}
+
 /** フライバーグ病の骨頭の傷んだ部分 (第2中足骨の座標。背側寄りの遠位) と、沈む深さ (mm。推定) */
 const FREIBERG: CutPlane = { n: [0, 0.45, 0.893], k: 5 };
 const FREIBERG_SINK = 2;
