@@ -1,4 +1,4 @@
-import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -184,6 +184,11 @@ const TRANSFER_FOCUS = ["patella_band1_L", "lateral_epicondyle_L", "tibial_plate
 const transfer = (m: Parameters<typeof tubercleTransfer>[1]): SceneSpec => ({ soft: none, heading: -12, fractures: tubercleTransfer("L", m), jointLigaments: [{ kind: "patellarTendon", side: "L", moved: true }] });
 const MALTRACKING = { lateral: 9, tilt: 18 };
 const TRANSFER_SCREW: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "transferScrew", side: "L", index }));
+/** 大腿骨滑車 (左)。脛骨を外して、膝蓋骨と大腿骨の溝を下から見る */
+const TROCHLEA_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "patella_center_L"];
+const TROCHLEA_HIDDEN = ["tibia_L", "fibula_L", "hip_L", "hip_R", "sacrum", ...PCL_HIDDEN.filter((id) => id !== "patella_L")];
+const DYSPLASTIC = { bump: 1, lateral: 10, tilt: 18, forward: 6 };
+const trochlea = (m: Parameters<typeof trochlearDysplasia>[1]): SceneSpec => ({ soft: none, ghost: ["patella_L"], fractures: trochlearDysplasia("L", m) });
 const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [patellarDislocation("L")], jointLigaments: [{ kind: "mpfl", side: "L", torn: true }] };
 
 /** 内側側副靱帯 (左)。内側の斜め前から見る */
@@ -4218,5 +4223,73 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement of the fragment", "The number (two), diameter (4.5 mm), length, position and direction of the screws"],
     },
+  },
+  {
+    id: "trochlear-dysplasia",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "大腿骨滑車の形成不全 (左、Dejour B 型)",
+    name_en: "Trochlear dysplasia (left, Dejour type B)",
+    summary: "膝蓋骨がすべる大腿骨の溝 (滑車) が、生まれつき平らか盛り上がっている。膝蓋骨を止める壁がなく、外側へ寄って傾く。脛骨を外し、膝蓋骨は透かして、左の膝を下から見た図で、上が前。",
+    points: [
+      "膝蓋骨の脱臼を起こした人の 96% にこの所見があったという報告があり、脱臼を繰り返すおもな原因の 1 つ",
+      "真横から撮った X 線で、溝の底の線が顆の前の線と交わる (crossing sign)。溝の上の端の出っぱり (滑車上の突起) は程度の強い型の目印",
+      "Dejour 分類: A 型は溝が浅い (溝の角度が 145° を超える)、B 型は平らか盛り上がり突起がある (この図)、C 型は内側の面が小さい、D 型は突起に加えて両側の面の間に段差がある",
+      "突起は、膝を曲げ始めた膝蓋骨をスキーのジャンプ台のように外へ押し出す",
+      "膝蓋骨の高さや、脛骨粗面の外側への寄りも合わせて調べる",
+    ],
+    groups: GROUPS,
+    focus: TROCHLEA_FOCUS,
+    hidden: TROCHLEA_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: trochlea({}),
+    after: trochlea(DYSPLASTIC),
+    beforeLabel: "正常",
+    afterLabel: "滑車の形成不全",
+    assumptions: ["溝の盛り上がり (最大 8 mm) の形と範囲", "膝蓋骨のずれ (外側へ 10 mm、前へ 6 mm) と傾き (18°)", "軟骨は描いていない。軟骨を含めた溝の形は、骨だけの形と違う"],
+    en: { name: "Trochlear dysplasia (left, Dejour type B)", summary: "The groove of the femur in which the patella glides (trochlea) is flat or raised from birth. Without a wall to hold it, the patella shifts and tilts outward. The tibia is removed, the patella is transparent, and the left knee is seen from below, with the front at the top.", points: [
+        "In one report 96% of people with a patellar dislocation had this finding. It is a main cause of repeated dislocation",
+        "On a true lateral X-ray, the line of the groove floor crosses the front line of the condyles (crossing sign). A bump at the top of the groove (supratrochlear spur) marks the severe types",
+        "Dejour classification: A, a shallow groove (sulcus angle over 145°); B, flat or raised with a spur (shown here); C, a small inner facet; D, a spur with a step between the two facets",
+        "The spur acts like a ski jump and pushes the patella outward as the knee starts to bend",
+        "The height of the patella and the lateral position of the tibial tubercle are checked as well",
+      ], beforeLabel: "Normal", afterLabel: "Trochlear dysplasia", assumptions: ["The shape and extent of the raised groove (up to 8 mm)", "The shift (10 mm outward, 6 mm forward) and tilt (18°) of the patella", "Cartilage is not drawn. The shape of the groove with its cartilage differs from that of the bone alone"] },
+  },
+  {
+    id: "trochleoplasty",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "滑車形成術 (左)",
+    name_en: "Trochleoplasty (left)",
+    summary: "軟骨の付いた骨の薄い板を起こし、下の骨を削って溝をつくり、板を溝に沿わせてテープとアンカーで留める (Bereiter 法)。脛骨を外し、膝蓋骨は透かして、左の膝を下から見た図で、上が前。",
+    points: [
+      "膝蓋骨の脱臼を繰り返し、溝の形の異常が強い (B 型・D 型) 人に考える。突起 5 mm 以上が目安。A 型には行わない",
+      "軟骨がすでに傷んで関節症になった膝には向かない。成長軟骨が開いている子どもも、長く避けるべきとされてきた",
+      "ほとんどの場合、内側膝蓋大腿靱帯の再建などと一緒に行う",
+      "再脱臼は少ない。術式ごとの割合は、Bereiter 法 0.8%、Dejour 法 3.2%、Goutallier 法 10.5%",
+      "痛み、こわばり、関節症が残ることがある。関節症を防げるかどうかは、はっきりしていない",
+    ],
+    groups: GROUPS,
+    focus: TROCHLEA_FOCUS,
+    hidden: TROCHLEA_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: trochlea(DYSPLASTIC),
+    steps: () => [trochlea({ ...DYSPLASTIC, bump: 0, lateral: 18 }), { ...trochlea({ ...DYSPLASTIC, bump: 0, lateral: 18 }), implants: [{ kind: "trochlearTape", side: "L" }] }],
+    after: { ...trochlea({}), implants: [{ kind: "trochlearTape", side: "L" }] },
+    stepLabels: ["軟骨の付いた骨の薄い板を起こし、下の骨を削って溝をつくる", "板を新しい溝に沿わせ、テープで押さえる", "膝蓋骨を溝に戻し、内側の靱帯を再建する"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "削ったあとの溝の形は、このモデルのもとの形にした。起こした軟骨の板は描いていない", "テープとアンカーの位置・太さ・本数", "膝蓋骨のずれと傾き。内側の靱帯の再建は描いていない"],
+    en: { name: "Trochleoplasty (left)", summary: "A thin flap of bone with its cartilage is raised, a groove is cut in the bone beneath, and the flap is pressed into it and held with tape and anchors (Bereiter technique). The tibia is removed, the patella is transparent, and the left knee is seen from below, with the front at the top.", points: [
+        "Considered for repeated patellar dislocation with a severely abnormal groove (types B and D), typically with a spur of 5 mm or more. It is not done for type A",
+        "It is not suited to knees whose cartilage is already worn. Open growth plates have also long been considered a reason to avoid it",
+        "It is nearly always combined with other surgery such as medial patellofemoral ligament reconstruction",
+        "Redislocation is uncommon: 0.8% with the Bereiter, 3.2% with the Dejour and 10.5% with the Goutallier technique",
+        "Pain, stiffness and arthritis can remain. Whether the operation prevents arthritis is unclear",
+      ], steps: ["Raise a thin flap of bone with its cartilage and cut a groove beneath it", "Press the flap into the new groove and hold it with tape", "Return the patella to the groove and reconstruct the medial ligament"], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: [STEP_ASSUMPTION_EN, "The groove after surgery uses this model's original shape. The raised cartilage flap is not drawn", "The position, thickness and number of the tapes and anchors", "The shift and tilt of the patella. The ligament reconstruction is not drawn"] },
   },
 ];

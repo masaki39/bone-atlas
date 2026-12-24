@@ -949,6 +949,10 @@
 | 肩峰の骨の核と、両側の割合 | 15〜18 歳に現れ 25 歳までに癒合。両側は 33〜62%。メソ型が最多 | 一致 (全文) | [PMC3109771](https://pmc.ncbi.nlm.nih.gov/articles/PMC3109771) |
 | 肩峰骨の保存治療の期間と、金具の抜去 | 6 か月以上。スクリュー 38%、キルシュナー鋼線 88% | 一致 (全文) | [PMC6208990](https://pmc.ncbi.nlm.nih.gov/articles/PMC6208990) |
 | 肩峰骨の固定の癒合率 | スクリューと鋼線で 7 肩中 6 肩、鋼線だけで 5 肩中 1 肩 | 一致 (全文) | [PMC5621774](https://pmc.ncbi.nlm.nih.gov/articles/PMC5621774) |
+| 滑車形成不全の割合と Dejour 分類 | 膝蓋骨脱臼の 96%。A 型は溝の角度 145° 超 | 一致 (全文) | [PMC5994618](https://pmc.ncbi.nlm.nih.gov/articles/PMC5994618) |
+| 滑車形成術の適応 | B 型・D 型で突起 5 mm 以上。A 型には行わない | 一致 (全文) | [PMC13537812](https://pmc.ncbi.nlm.nih.gov/articles/PMC13537812) |
+| 滑車形成術の再脱臼 | Bereiter 0.8%、Dejour 3.2%、Goutallier 10.5% | 一致 (全文) | [PMC13537812](https://pmc.ncbi.nlm.nih.gov/articles/PMC13537812) |
+| 軟骨の板の固定 | 結び目のいらないアンカー 3 個とテープ | 一致 (全文) | [PMC3964680](https://pmc.ncbi.nlm.nih.gov/articles/PMC3964680) |
 
 ## 作者が確認した推定値
 
