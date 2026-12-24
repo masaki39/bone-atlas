@@ -1,5 +1,5 @@
 import { SNAP_FLEXION } from "../flexors";
-import { prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -36,6 +36,8 @@ const SHAFT_FOCUS = ["femoral_nail_top_L", "greater_trochanter_L", "lateral_epic
 const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion: 14, abduction: 8, external: 12, shortening: 25, posterior: 6, wedge: 8 })], soft: none };
 
 /** 転子下骨折 (左)。近位の骨片を引く筋も写す */
+/** 大腿骨 (転子下) の転移 */
+const METASTASIS: SceneSpec = { soft: none, showResected: false, fractures: [lyticFemur("L")], implants: [{ kind: "femoralMetastasis", side: "L" }] };
 const SUB_FOCUS = ["iliac_crest_top_L", "femoral_head_apex_L", "greater_trochanter_L", "femoral_nail_end_L"];
 const SUB_DISPLACED = subtrochantericFracture("L", { flexion: 30, abduction: 14, external: 15, shortening: 20, medial: 12 });
 const PULLERS: SceneSpec["jointLigaments"] = [{ kind: "hipMuscles", side: "L" }];
@@ -2572,5 +2574,51 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "A review of 689 hips treated by endoscopy found recurrence in 1.0% and repeat surgery in 0.15%, although success ranged from 75 to 100% between reports",
         "Cutting too much can weaken hip abduction",
       ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size of the diamond and the position of the parted fibres", "The course, width and thickness of the band. The gluteus maximus, tensor fasciae latae and the thinner rest of the band are not drawn", "The angle of hip flexion (40°). The angle at which it snaps differs between people"] },
+  },
+  {
+    id: "femoral-metastasis",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "大腿骨への転移 (左、骨折が差し迫った状態)",
+    name_en: "Femoral metastasis with impending fracture (left)",
+    summary: "がんの転移 (紫) が、小転子のすぐ下の外側の皮質を溶かしている。体重がかかると大きな力が集まる所なので、小さな動作でも折れることがある。左の大腿骨を前から見た図。",
+    points: ["骨へ転移しやすいのは、前立腺・乳房・腎臓・甲状腺・肺のがん。腎臓・甲状腺・肺の転移は骨を溶かすことが多い", "Mirels スコア: 部位・痛み・病巣の性状・大きさを 1〜3 点ずつ、合計 12 点で採点する。大転子・小転子のまわり、荷重時の痛み、溶骨性、太さの 2/3 を超えるものが 3 点", "もとの報告では、骨折の割合は 7 点で 4%、8 点で 15%、9 点で 33%、10 点で 72%。9 点以上で予防の固定を勧め、8 点は境目とする", "見逃しは少ないが、折れない骨まで拾いやすい。CT から骨の強さを計算する方法のほうが正確とする報告がある", "大腿骨全体を写し、ほかの病巣を探す。原発が分からないときは、手術の前に生検で原発性の骨腫瘍でないことを確かめる"],
+    groups: GROUPS,
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "femoral_nail_end_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: METASTASIS,
+    beforeLabel: "正常",
+    afterLabel: "転移",
+    assumptions: ["病巣の位置・大きさ・形 (長さ約 4 cm、深さは骨の太さの約 1/3)", "まわりの皮質が薄くなる変化は描いていない"],
+    en: { name: "Femoral metastasis with impending fracture (left)", summary: "A metastasis (purple) has destroyed the lateral cortex just below the lesser trochanter. Large forces concentrate here under body weight, so even a small movement can break the bone. The left femur is seen from the front.", points: ["Prostate, breast, kidney, thyroid and lung cancers spread to bone most often. Kidney, thyroid and lung metastases usually destroy bone", "The Mirels score gives 1–3 points each for site, pain, lesion type and size, up to 12. Three points go to a peritrochanteric site, pain on loading, a lytic lesion and involvement of more than two thirds of the diameter", "In the original report, 4% fractured at 7 points, 15% at 8, 33% at 9 and 72% at 10. Fixation is advised at 9 or more, and 8 is borderline", "The score misses few fractures but flags many bones that will not break. Calculating bone strength from CT is reported to be more accurate", "Image the whole femur to look for other lesions. If the primary is unknown, take a biopsy before surgery to rule out a primary bone tumour"], beforeLabel: "Normal", afterLabel: "Metastasis", assumptions: ["The position, size and shape of the lesion (about 4 cm long and one third of the bone deep)", "Thinning of the surrounding cortex is not drawn"] },
+  },
+  {
+    id: "prophylactic-femoral-nailing",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "大腿骨転移の予防的な髄内釘 (左)",
+    name_en: "Prophylactic nailing of a femoral metastasis (left)",
+    summary: "折れる前に、大転子から長い髄内釘を入れ、骨頭へのスクリューと遠位の横止めで大腿骨の全長を支える。病巣は残るので、術後に放射線治療を加える。",
+    points: ["長い釘と骨頭へのスクリューで、頸部から遠位まで支える。別の場所に新しい病巣ができても折れにくくするため", "骨折してから手術するより、輸血 (21% と 29%) や尿路感染 (8.5% と 15.7%) が少なく、早く歩き始められるとする報告がある", "一方で、肺塞栓 (2.1% と 1.2%) と深部静脈血栓 (3.2% と 2.2%) は予防の手術で多かった", "腎臓や甲状腺の転移は血が多く、手術の前に血管を詰める塞栓術を考える", "余命や体力も含めて決める。Mirels スコアは体の弱りを考えに入れておらず、手術をきっかけに衰えることもある"],
+    groups: GROUPS,
+    focus: SHAFT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...METASTASIS, ghost: ["femur_L", "hip_L"] },
+    after: {
+      ...METASTASIS,
+      ghost: ["femur_L", "hip_L"],
+      implants: [...METASTASIS.implants!, { kind: "femoralShaftNail", side: "L" }, { kind: "femoralLag", side: "L" }, ...([2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))],
+    },
+    steps: (_, after) => [2, 3].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
+    stepLabels: ["大転子の先から、病巣を越えて長い釘を通す", "骨頭へスクリューを入れる", "遠位を 2 本で横止めする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "病巣の位置・大きさ・形", "釘とスクリューの位置と太さ。大腿骨骨幹部骨折の髄内釘と同じものを描いた", "病巣は掻き出さずに残した形で描いている。掻き出してセメントを詰めることもある"],
+    en: { name: "Prophylactic nailing of a femoral metastasis (left)", summary: "Before the bone breaks, a long nail is passed from the greater trochanter. A screw into the femoral head and distal locking screws let it support the whole femur. The lesion remains, so radiotherapy follows.", points: ["A long nail with a screw into the head supports the bone from the neck to the distal end, so new lesions elsewhere are less likely to cause a fracture", "Compared with surgery after a fracture, transfusion (21% v 29%) and urinary infection (8.5% v 15.7%) were less common, and some reports describe earlier walking", "However, pulmonary embolism (2.1% v 1.2%) and deep vein thrombosis (3.2% v 2.2%) were more common after prophylactic surgery", "Kidney and thyroid metastases bleed heavily, so consider embolization before surgery", "Life expectancy and general strength matter too. The Mirels score ignores frailty, and surgery itself can trigger a decline"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The position, size and shape of the lesion", "The position and diameter of the nail and screws, drawn as for a femoral shaft fracture", "The lesion is left in place. It is sometimes scraped out and filled with cement"], steps: ["Pass a long nail from the tip of the greater trochanter, across the lesion", "Insert the screw into the femoral head", "Lock the far end with two screws"] },
   },
 ];

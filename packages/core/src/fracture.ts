@@ -4280,3 +4280,12 @@ export const HUMERAL_ELASTIC_NAILS: Local[][] = [
 export function cysticHumerus(side: Side): FractureSpec[] {
   return [{ bone: `humerus_${side}`, waist: { at: BONE_CYST.center, half: 48, amount: -0.25 }, fragments: [{ planes: [] }] }];
 }
+
+// ------------------------------------------------------------ 大腿骨の転移性骨腫瘍
+
+/** 転子下の外側の皮質を溶かす病巣の中心と大きさ (半径)。位置と大きさは推定 (大腿骨の座標系) */
+export const FEMORAL_METASTASIS: { center: Local; size: Local } = { center: [8, -61, -5], size: [10, 22.5, 13] };
+/** 転移で外側の皮質が溶けた大腿骨。欠けた所は外側ほど広く、深さは骨の太さの約 1/3 */
+export function lyticFemur(side: Side): FractureSpec {
+  return { bone: `femur_${side}`, fragments: [{ planes: [{ n: [1, 0, 0], k: 4 }, { n: [0.768, -0.64, 0], k: 38.5 }, { n: [0.768, 0.64, 0], k: -40.9 }], removed: true }, { planes: [] }] };
+}

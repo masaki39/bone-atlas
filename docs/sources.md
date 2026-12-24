@@ -1051,6 +1051,10 @@
 | 距舟関節の脱臼に伴う損傷 | 75〜90% | 引用した報告の全文で確認 (原著は読めていない) | [PMC8033483](https://pmc.ncbi.nlm.nih.gov/articles/PMC8033483) |
 | ショパール関節の損傷で、あとから関節固定術が要る割合 | 9.4% | 引用した報告の全文で確認 (原著は読めていない) | [PMC11422572](https://pmc.ncbi.nlm.nih.gov/articles/PMC11422572) |
 | ショパール関節の脱臼の鋼線を抜く時期 | 6〜8 週 (症例報告) | 一致 (全文) | [PMC2739503](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739503)・[PMC8033483](https://pmc.ncbi.nlm.nih.gov/articles/PMC8033483)・[PMC7574974](https://pmc.ncbi.nlm.nih.gov/articles/PMC7574974) |
+| Mirels スコアごとの骨折の割合 | 7 点 4%、8 点 15%、9 点 33%、10 点 72%。9 点以上で予防の固定 | 引用した報告の全文で確認 (原著は読めていない) | [PMC11378396](https://pmc.ncbi.nlm.nih.gov/articles/PMC11378396)・[PMC7225068](https://pmc.ncbi.nlm.nih.gov/articles/PMC7225068) |
+| 予防の固定と骨折後の手術の比較 (米国の入院データ) | 輸血 21.2% と 28.6%、尿路感染 8.5% と 15.7%、肺塞栓 2.1% と 1.2%、深部静脈血栓 3.2% と 2.2% | 引用した報告の全文で確認 (原著は読めていない) | [PMC7225068](https://pmc.ncbi.nlm.nih.gov/articles/PMC7225068) |
+| 腎臓・甲状腺の転移の手術前の塞栓術、原発不明のときの生検 | 数値なし (一般的な考え方) | 未照合 (腎がんの転移で行った症例は [PMC8221853](https://pmc.ncbi.nlm.nih.gov/articles/PMC8221853) にある) | — |
+| 骨へ転移しやすいがんと、溶骨性になりやすいもの | 前立腺・乳房・腎臓・甲状腺・肺。腎臓・甲状腺・肺は溶骨性が多い | 一致 (全文) | [PMC7225068](https://pmc.ncbi.nlm.nih.gov/articles/PMC7225068) |
 
 ## 作者が確認した推定値
 
