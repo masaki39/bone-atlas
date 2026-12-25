@@ -9154,7 +9154,7 @@ export class Implants {
 
   /** 臼蓋カップ (金属の殻) とライナー (ポリエチレン)。中心はもとの骨頭の中心。大きさはこのモデルの臼蓋に合わせた推定。 */
   private addCup(ctx: SceneContext, spec: Extract<ImplantSpec, { kind: "acetabularCup" }>): void {
-    const { side, inclination = CUP_INCLINATION, anteversion = CUP_ANTEVERSION } = spec;
+    const { side, inclination = CUP_INCLINATION, anteversion = CUP_ANTEVERSION, shift = [0, 0, 0] } = spec;
     const id = `femoral_head_center_${side}`;
     if (!ctx.atlas.landmarks.has(id)) return;
     const head = ctx.atlas.landmark(id);
@@ -9185,6 +9185,7 @@ export class Implants {
       this.labels.push(lbl);
       g.add(lbl);
     }
+    g.position.set(shift[0] * (side === "R" ? -1 : 1), shift[1], shift[2]);
     g.name = `cup-${side}`;
     g.userData.axis = open;
     this.attach(ctx, `hip_${side}`, head.position, g);

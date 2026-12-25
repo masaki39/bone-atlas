@@ -6413,3 +6413,35 @@ export function sangeorzanFracture(side: Side, type: 1 | 2 | 3): FractureSpec {
     : { planes: [{ n: [-0.61, 0.792, 0], k: 19.3 }], pivot: [-32, 6, 46], rotate: [0, 0, 5], shift: [-4, 2, 0] };
   return { bone: `navicular_${side}`, frame: `heel_${side}`, fragments: [{ ...part, tint: gold }, { planes: [], tint: blue }] };
 }
+
+export type LetenneurType = "I" | "IIa" | "IIb" | "IIc" | "III";
+/**
+ * Hoffa 骨折の Letenneur 分類の、外側顆の骨片の面 (下腿の座標系)。I: 大腿骨の後面の皮質の延長、II: それより後ろ (顆の後ろの部分の 75・50・25%)、
+ * III: 膝窩筋腱と外側側副靱帯の付着部より前から、うしろ上へ斜め。位置は推定
+ */
+export const LETENNEUR: Record<LetenneurType, CutPlane> = {
+  I: { n: [0, 0, -1], k: 6.5 },
+  IIa: { n: [0, 0, -1], k: 12 },
+  IIb: { n: [0, 0, -1], k: 17.7 },
+  IIc: { n: [0, 0, -1], k: 23.3 },
+  III: { n: [0, -0.447, -0.894], k: -17.9 },
+};
+export function letenneurFracture(side: Side, type: LetenneurType): FractureSpec {
+  return {
+    bone: `femur_${side}`,
+    frame: `tibia_${side}`,
+    fragments: [{ planes: [LETENNEUR[type], { n: [1, 0, 0], k: 2 }, { n: [0, -1, 0], k: -57 }], shift: [1, 4, -6], tint: DELBET_TINT }, { planes: [] }],
+  };
+}
+
+export type MutchType = "avulsion" | "split" | "depression";
+/** 上腕骨大結節骨折の Mutch 分類。裂離: 腱板の付着部の小さな骨片、縦割れ: 外科頸まで届く大きな骨片、陥没: 骨頭より外側が下へつぶれる。面とずれは推定 */
+export function mutchFracture(side: Side, type: MutchType): FractureSpec {
+  const bone = `humerus_${side}`;
+  const tint = DELBET_TINT;
+  if (type === "avulsion") return { bone, fragments: [{ planes: [{ n: [0.17, 0.985, 0], k: 10.5 }, { n: [1, 0, 0], k: 12.5 }], pivot: [18, 12, 0], rotate: [0, 0, 8], shift: [-3, 6, -2], tint }, { planes: [] }] };
+  if (type === "split") return { bone, fragments: [{ planes: [{ n: [0.975, 0.222, 0], k: 16.2 }], pivot: [20, -5, 0], rotate: [0, 0, -4], shift: [4, 3, -2], tint }, { planes: [] }] };
+  const top: CutPlane = { n: [0.35, 0.937, 0], k: 9 };
+  const edge: CutPlane = { n: [1, 0, 0], k: 17 };
+  return { bone, fragments: [{ planes: [top, edge], shift: [1, -6, 0], tint }, { planes: [{ ...top, k: top.k - 6 }, edge], removed: true }, { planes: [] }] };
+}

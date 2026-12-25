@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -170,6 +170,8 @@ const tuberosity = (amount?: number, implants?: SceneSpec["implants"]): SceneSpe
   jointLigaments: [{ kind: "supraspinatus", side: "L", moved: true }],
   ...(implants && { ghost: CUFF_GHOST, implants }),
 });
+/** Mutch 分類 (左の大結節骨折) */
+const mutch = (type: MutchType): SceneSpec => ({ ...tuberosity(), showResected: false, fractures: [mutchFracture("L", type)], ...(type === "depression" && { jointLigaments: [{ kind: "supraspinatus", side: "L" }] }) });
 const TUBEROSITY_FOCUS = ["supraspinatus5_L", "acromion_inferior_L", "humeral_plate3_L", "humeral_plate1_L"];
 
 /** 肩甲上神経 (左)。肩甲骨の上の縁を、上から見る */
@@ -348,6 +350,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture lines and the displacement", "The shape of the plate and the number, direction, length and diameter of the screws are chosen to fit this model", "The sutures tying the rotator cuff to the plate are not drawn"],
+    },
+  },
+  {
+    id: "mutch-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Mutch 分類 (上腕骨大結節骨折、左)",
+    name_en: "Mutch classification of greater tuberosity fractures (left)",
+    summary: "大結節だけの骨折を、骨片の形で 3 つに分ける。左肩を前から見た図で、肩甲骨は透かしている。黄色が骨片、赤が棘上筋の腱。",
+    points: ["裂離型: 腱板の付着部が、横向きの線で小さくはがれる", "縦割れ型: 腱板の付着部と骨頭の軟骨の境から外科頸の高さまで、縦の線で大きく割れる", "陥没型: 骨片が下へつぶれる。Hill–Sachs 損傷に似るが、骨頭ではなく大結節の側にある", "614 例の調査では、裂離型 45%、縦割れ型 44%、陥没型 11%", "5 mm を超えてずれるのは、裂離型と縦割れ型で 35〜38%。陥没型はずれが小さく、手術になったのは 7%"],
+    groups: GROUPS,
+    focus: TUBEROSITY_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: tuberosity(),
+    steps: () => (["avulsion", "split"] as const).map(mutch),
+    after: mutch("depression"),
+    stepLabels: ["裂離型", "縦割れ型", "陥没型"],
+    beforeLabel: "骨折前",
+    afterLabel: "陥没型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き、骨片の大きさ", "骨片が動く量 (裂離型は上へ 6 mm、縦割れ型は外側へ 4 mm、陥没型は下へ 6 mm)", "腱は棘上筋だけを描いた"],
+    en: {
+      name: "Mutch classification of greater tuberosity fractures (left)",
+      summary: "Isolated greater tuberosity fractures are divided into three types by the shape of the fragment. The left shoulder is seen from the front with a transparent scapula; the fragment is yellow and the supraspinatus tendon is red.",
+      points: ["Avulsion type: the cuff insertion is pulled off as a small fragment with a horizontal line", "Split type: a large fragment with a vertical line from the border between the cuff insertion and the head cartilage down to the surgical neck", "Depression type: the fragment is pushed down. It resembles a Hill–Sachs lesion but lies in the tuberosity, not in the head", "In a survey of 614 fractures, 45% were avulsion, 44% split and 11% depression", "Displacement over 5 mm occurs in 35–38% of avulsion and split fractures. Depression fractures move little, and 7% were operated on"],
+      steps: ["Avulsion type", "Split type", "Depression type"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Depression type",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines, and the size of the fragments", "How far the fragments move (6 mm up in avulsion, 4 mm laterally in split, 6 mm down in depression)", "Only the supraspinatus tendon is drawn"],
     },
   },
   {
