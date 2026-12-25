@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -250,5 +250,30 @@ describe("型を並べる分類", () => {
     expect(stages.every((s) => s.soft?.discSignal?.L3 === 1)).toBe(true);
     const height = stages.map((s) => s.pose?.joints?.L4?.discHeight ?? 0);
     expect(height).toEqual([...height].sort((a, b) => b - a));
+  });
+  it("Castellvi 分類: 仙骨と癒合するのは III・IV 型、両側が大きいのは IV 型だけ", () => {
+    const f = (["I", "II", "III", "IV"] as const).map(castellviVertebra);
+    expect(f.map((x) => x.some((y) => y.bone === "sacrum"))).toEqual([false, false, true, true]);
+    expect(f.map((x) => (x[0].bump!.twin?.amount ?? 0) > 0)).toEqual([false, false, false, true]);
+    const size = f.slice(0, 3).map((x) => x[0].bump!.amount);
+    expect(size).toEqual([...size].sort((a, b) => a - b));
+  });
+  it("Frykman 分類: 偶数の型だけ尺骨茎状突起が折れ、関節に及ぶ骨片の数が型と合う", () => {
+    const f = ([1, 2, 3, 4, 5, 6, 7, 8] as const).map((t) => frykmanFracture("L", t));
+    expect(f.map((x) => x.some((y) => y.bone === "ulna_L"))).toEqual([false, true, false, true, false, true, false, true]);
+    expect(f.map((x) => x[0].fragments.length - 2)).toEqual([0, 0, 1, 1, 1, 1, 2, 2]);
+  });
+  it("Seinsheimer 分類: 骨片の数と、小転子が付く骨片が型と合う", () => {
+    const lesser: [number, number, number] = [-19, -32, -30];
+    const owner = (t: Parameters<typeof seinsheimerFracture>[1]) => seinsheimerFracture("L", t).fragments.findIndex((x) => (x.planes ?? []).every(({ n, k }) => n[0] * lesser[0] + n[1] * lesser[1] + n[2] * lesser[2] > k));
+    expect((["I", "IIA", "IIB", "IIC", "IIIA", "IIIB"] as const).map((t) => seinsheimerFracture("L", t).fragments.length)).toEqual([2, 2, 2, 2, 3, 3]);
+    expect(seinsheimerFracture("L", "IV").fragments.length).toBeGreaterThanOrEqual(4);
+    // 近位の骨片 (IIB) か、遠位の骨片 (IIC) か、離れた骨片 (IIIA) か
+    expect([owner("IIB"), owner("IIC")]).toEqual([0, 1]);
+    expect(seinsheimerFracture("L", "IIIA").fragments[owner("IIIA")].tint).toBeDefined();
+  });
+  it("Bryan–Morrey 分類: 3 型だけが粉砕し、4 型は滑車まで広がる", () => {
+    expect(([1, 2, 3, 4] as const).map((t) => bryanMorreyFracture("L", t).fragments.length - 1)).toEqual([1, 1, 3, 1]);
+    expect(BRYAN_MORREY_EDGE[4]).toBeLessThan(BRYAN_MORREY_EDGE[1]);
   });
 });

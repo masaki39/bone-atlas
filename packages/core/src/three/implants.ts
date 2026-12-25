@@ -491,6 +491,8 @@ function knot(q: BellyPoint[], at: THREE.Vector3, dir: THREE.Vector3, size: numb
 
 /** 上方の関節唇の剥離 (SLAP 損傷): 縁から外へ・面から外へ浮く量 (mm) と、角度 (上が 0°、前が +) ごとの割合。推定 */
 const SLAP_MOVE = [2.2, 4.2] as const;
+/** バケツ柄状に外れた縁が、関節の中へ動く量 [縁から外へ, 面から外へ] (mm。推定) */
+const SLAP_HANDLE = [-8, 2.2] as const;
 const slapLift = (deg: number): number => {
   const d = deg > 180 ? deg - 360 : deg;
   return THREE.MathUtils.smoothstep(d, -66, -26) * (1 - THREE.MathUtils.smoothstep(d, 16, 46));
@@ -1568,7 +1570,7 @@ export class Implants {
       case "shoulderCapsule":
         return this.addShoulderCapsule(ctx, spec.side, !!spec.swollen, !!spec.released);
       case "labrum":
-        return this.addLabrum(ctx, spec.side, !!spec.torn, !!spec.superior);
+        return this.addLabrum(ctx, spec.side, !!spec.torn || spec.snyder === 2, !!spec.superior, spec.snyder);
       case "labrumAnchors":
       case "labrumSutures":
         return this.addLabrumRepair(ctx, spec.side, "labrum", 3, spec.kind === "labrumSutures");
@@ -5223,9 +5225,10 @@ export class Implants {
   /**
    * 関節唇。関節窩の縁を囲む、くさび形の断面の輪 (幅 4 mm、高さ 3 mm ほど。推定)。
    * torn: 前下方が縁から離れ、頸部の前へ落ちる (範囲と動く量は推定)。
+   * snyder: 上方の関節唇損傷の型。1: 縁のささくれ、2: torn と同じ、3: 内側の縁がバケツの柄のように関節の中へ外れる、4: その裂け目が腱に及ぶ (形は推定)。
    * superior: 上に二頭筋長頭腱の付け根を描き、torn は腱に引かれて上方が浮き上がった状態にする (範囲と動く量は推定)
    */
-  private addLabrum(ctx: SceneContext, side: Side, torn: boolean, superior: boolean): void {
+  private addLabrum(ctx: SceneContext, side: Side, torn: boolean, superior: boolean, snyder?: 1 | 2 | 3 | 4): void {
     const f = this.labrumFrame(ctx, side);
     if (!f) return;
     // 内側の薄い縁から、外側の厚い縁、骨に付く面へ一周する (r, h)
@@ -5238,7 +5241,13 @@ export class Implants {
       // 剥がれるのは 80°〜172° (前から下)
       const k = torn && !superior ? THREE.MathUtils.smoothstep(deg, 78, 100) * (1 - THREE.MathUtils.smoothstep(deg, 150, 174)) : 0;
       const lift = torn && superior ? slapLift(deg) : 0;
-      for (const [r, h] of section) pos.push(...f.at(deg, r + 4.2 * k + SLAP_MOVE[0] * lift, h - 4.5 * k + SLAP_MOVE[1] * lift).toArray());
+      const split = snyder && snyder > 2 ? slapLift(deg) : 0;
+      const frayed = snyder === 1 ? slapLift(deg) * [0.2, 1.5, 0.6, 1.9, 0.1, 1.2, 1.7, 0.4][i % 8] : 0;
+      for (const [r, h] of section) {
+        // 3・4 型は、内側の縁が離れたあとの残り。1 型は、内側の縁だけがぎざぎざになる
+        const inner = r < 0 ? Math.max(r, r + (0.5 - r) * split) + frayed * Math.min(1, -r / 1.2) : r;
+        pos.push(...f.at(deg, inner + 4.2 * k + SLAP_MOVE[0] * lift, h - 4.5 * k + SLAP_MOVE[1] * lift).toArray());
+      }
       for (let j = 0; j < m; j++) {
         const [a, b, c, d] = [i * m + j, i * m + ((j + 1) % m), ((i + 1) % turns) * m + j, ((i + 1) % turns) * m + ((j + 1) % m)];
         if (side === "L") idx.push(a, c, b, b, c, d);
@@ -5259,9 +5268,34 @@ export class Implants {
     const root = f.at(0, 0.2, 1);
     const tendon: BellyPoint[] = [{ p: moved(root, 1), w: 5, h: 1.4 }, { p: moved(root.clone().lerp(long[1].p, 0.3), 1), w: 3.6, h: 1.5 }, ...long.slice(1, 4).map((q, i) => ({ ...q, p: moved(q.p, 0.6 - 0.3 * i) }))];
     const across = f.at(90, 0, 0).sub(f.at(270, 0, 0)).normalize();
-    const root3 = new THREE.Mesh(bellyTube(tendon, across, [2, 2], 1, 40), this.materials.tendon);
-    root3.name = `biceps-root-${side}`;
-    this.attach(ctx, `scapula_${side}`, f.at(0, 0, 0).toArray(), root3);
+    const g = new THREE.Group();
+    g.name = `biceps-root-${side}`;
+    this.addSlapFlaps(g, f, snyder);
+    if (snyder === 4) {
+      // 縦に裂けた腱。うしろの半分は付け根に残り、前の半分は柄と一緒に関節の中へ引き込まれる
+      const half = (s: 1 | -1) => tendon.map((q, i): BellyPoint => ({ ...q, w: q.w * 0.48, p: q.p.clone().addScaledVector(across, s * q.w * 0.5).add(s > 0 && i < 4 ? f.at(0, SLAP_HANDLE[0] * [1, 0.75, 0.4, 0.12][i], SLAP_HANDLE[1] * [1, 0.9, 0.6, 0.2][i]).sub(f.at(0, 0, 0)).addScaledVector(across, [2.5, 2.2, 1, 0][i]) : new THREE.Vector3()) }));
+      for (const s of [1, -1] as const) g.add(new THREE.Mesh(bellyTube(half(s), across, [2, 2], 1, 40), this.materials.tendon));
+    } else g.add(new THREE.Mesh(bellyTube(tendon, across, [2, 2], 1, 40), this.materials.tendon));
+    this.attach(ctx, `scapula_${side}`, f.at(0, 0, 0).toArray(), g);
+  }
+
+  /** 上方の関節唇のささくれ (1 型) と、バケツ柄状に外れた縁 (3・4 型) */
+  private addSlapFlaps(g: THREE.Group, f: NonNullable<ReturnType<Implants["labrumFrame"]>>, snyder?: number): void {
+    if (snyder === 1) {
+      // 縁から関節の中へ垂れる細い房 [角度, 長さ, 傾き (度)]
+      for (const [deg, long, lean] of [[-54, 3, 5], [-45, 4.4, -4], [-37, 3.4, 6], [-28, 5, 3], [-19, 3.6, -6], [-10, 4.6, 4], [2, 3.4, -4], [11, 4.4, 5], [20, 3.2, -5], [29, 3.8, 3]]) {
+        const q = [0, 0.5, 1].map((t): BellyPoint => ({ p: f.at(deg + lean * t, -1.2 - long * t, 1.4 + 0.5 * Math.sin(Math.PI * t)), w: 0.95 - 0.55 * t, h: 0.6 - 0.3 * t }));
+        g.add(new THREE.Mesh(bellyTube(q, f.at(deg + 90, 0, 0).sub(f.at(deg - 90, 0, 0)).normalize(), [0.6, 0.6]), this.materials.meniscus));
+      }
+    }
+    if (snyder && snyder > 2) {
+      const q = Array.from({ length: 13 }, (_, i): BellyPoint => {
+        const t = i / 12;
+        const b = Math.sin(Math.PI * t) ** 0.8;
+        return { p: f.at(-66 + 112 * t, -0.8 + SLAP_HANDLE[0] * b, 1.2 + SLAP_HANDLE[1] * b), w: 0.9 + 0.7 * b, h: 0.8 + 0.4 * b };
+      });
+      g.add(new THREE.Mesh(bellyTube(q, f.n, [0.8, 0.8]), this.materials.meniscus));
+    }
   }
 
   /**

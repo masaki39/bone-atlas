@@ -150,6 +150,7 @@ const LABRUM_FOCUS = ["labrum1_L", "labrum9_L", "labrum19_L", "labrum28_L", "lat
 /** 上方の関節唇: 上の縁と二頭筋腱の付け根を大きく写す */
 const SLAP_FOCUS = ["labrum1_L", "labrum7_L", "labrum19_L", "labrum30_L", "biceps_long3_L"];
 const slapTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true, torn: true }] };
+const snyder = (type?: 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true, ...(type && { snyder: type }) }] });
 const labrumTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", torn: true }] };
 const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
@@ -2498,6 +2499,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The number (one), size, level and direction of the anchor and the pattern of the suture", "In practice the tendon is often cut before the anchor is placed", "The tendon is drawn as normal before surgery. The shape and thickness of the two bellies are estimated", "The pectoralis major and rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "snyder-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Snyder 分類 (SLAP 損傷、左)",
+    name_en: "Snyder classification of SLAP lesions (left)",
+    summary: "上方の関節唇の損傷を、関節唇と上腕二頭筋の長頭腱の付け根の壊れ方で 4 つに分ける。上腕骨を外し、関節窩を外側から見た図 (左が体の前)。青が関節唇、赤が長頭腱。",
+    points: ["I 型: 縁がささくれるが、腱の付け根は保たれる", "II 型: 関節唇が腱の付け根ごと骨からはがれる", "III 型: 縁がバケツの柄のように裂けて関節の中へ垂れるが、付け根は保たれる", "IV 型: バケツ柄状の裂け目が腱の中まで及ぶ", "Snyder らの報告では II 型 55%、I 型 21%、IV 型 10%、III 型 9%", "I・III 型は傷んだ所を切り取る。II 型は縫い付けるか、年齢が高ければ腱を別の所へ固定する。IV 型は切り取り、必要なら付け根を直す", "見る人によって型が分かれやすい"],
+    groups: GROUPS,
+    focus: SLAP_FOCUS,
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: snyder(),
+    steps: () => ([1, 2, 3] as const).map(snyder),
+    after: snyder(4),
+    stepLabels: ["I 型: ささくれ", "II 型: 付け根ごとはがれる", "III 型: バケツ柄状", "IV 型: 腱に及ぶ"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "ささくれの数と長さ、関節唇が浮く範囲と量、外れた縁の動く量", "IV 型の腱の裂け方は一例。腱は途中で切って見せている"],
+    en: {
+      name: "Snyder classification of SLAP lesions (left)",
+      summary: "Tears of the superior labrum are divided into four types by the damage to the labrum and the root of the long head of the biceps. The glenoid is seen from the outer side with the humerus removed, front to the left. The labrum is blue and the biceps tendon red.",
+      points: ["Type I: the edge is frayed but the biceps root is intact", "Type II: the labrum is detached from the bone together with the biceps root", "Type III: the edge splits like a bucket handle and hangs into the joint, while the root stays intact", "Type IV: the bucket-handle tear extends into the biceps tendon", "Snyder and colleagues found 55% type II, 21% type I, 10% type IV and 9% type III", "Types I and III are trimmed. Type II is repaired or, in older patients, the tendon is fixed elsewhere. Type IV is trimmed and the root repaired if needed", "Observers often disagree on the type"],
+      steps: ["Type I: frayed", "Type II: root detached", "Type III: bucket handle", "Type IV: into the tendon"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The number and length of the frayed strands, how far the labrum lifts and how far the torn edge moves", "The split of the tendon in type IV is one example. The tendon is cut short for the view"],
     },
   },
   {

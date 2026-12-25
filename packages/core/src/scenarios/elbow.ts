@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { jakobFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { bryanMorreyFracture, type BryanMorreyType, jakobFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -23,6 +23,7 @@ const LIFTED = olecranonFracture("L", { gap: 42, back: 16, tilt: -35 });
 const ocd = (stage: Parameters<typeof capitellarOcd>[1]): SceneSpec => ({ soft: none, fractures: [capitellarOcd("L", stage)] });
 /** 上腕骨小頭骨折 (左)。前外側から見る */
 const capitellar = (m?: Parameters<typeof capitellarFracture>[1]): SceneSpec => ({ soft: none, heading: 40, fractures: [capitellarFracture("L", m)] });
+const bryanMorrey = (type?: BryanMorreyType): SceneSpec => ({ soft: none, heading: 40, ...(type && { fractures: [bryanMorreyFracture("L", type)] }) });
 const CAPITELLAR_FOCUS = ["radial_head_center_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L", "dh_lateral_plate5_L"];
 const CAPITELLAR_OUT = { up: 13, front: 3, turn: 30 };
 const CAPITELLAR_SCREWED: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "capitellarScrew", side: "L", index }));
@@ -2126,6 +2127,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The position, direction and width of the holes (7 mm in the tuberosity, 3.2 mm in the far cortex), the depth of the tendon and the size of the button (12 × 4 mm)", "The shape of the muscle and the course of the tendon", "The posterior interosseous and lateral antebrachial cutaneous nerves and the brachialis are not drawn"],
+    },
+  },
+  {
+    id: "bryan-morrey-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Bryan–Morrey 分類 (上腕骨小頭骨折、左)",
+    name_en: "Bryan–Morrey classification of capitellar fractures (left)",
+    summary: "上腕骨小頭が前額面で割れる骨折を、骨片の厚みと広がりで分ける。左肘を外側寄りの前から見た図。色の付いた所が骨片。",
+    points: ["1 型 (Hahn–Steinthal): 小頭が、軟骨の下の骨ごと大きく割れる", "2 型 (Kocher–Lorenz): 関節軟骨と薄い骨だけの殻が割れる", "3 型 (Broberg–Morrey): 粉砕骨折", "4 型: McKee が足した型。骨片が小頭から滑車まで広がる", "4 型は、側面の X 線で小頭と滑車の 2 つの弧が見える (double arc sign)", "固定には、前から後ろへ入れるヘッドのないスクリューがよく使われる"],
+    groups: GROUPS,
+    focus: CAPITELLAR_FOCUS,
+    hidden: HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: bryanMorrey(),
+    steps: () => ([1, 2, 3] as const).map(bryanMorrey),
+    after: bryanMorrey(4),
+    stepLabels: ["1 型: 大きな骨片", "2 型: 軟骨の殻", "3 型: 粉砕", "4 型: 滑車に及ぶ"],
+    beforeLabel: "骨折前",
+    afterLabel: "4 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨片の厚みと、滑車の側の端の位置", "骨片が前と上へずれる量 (約 5 mm) と回る角度 (20〜25°)。3 型の割れ方は一例"],
+    en: {
+      name: "Bryan–Morrey classification of capitellar fractures (left)",
+      summary: "Coronal shear fractures of the capitellum are grouped by the thickness and extent of the fragment. The left elbow is seen from the front and slightly from the outer side. The fragments are colored.",
+      points: ["Type 1 (Hahn–Steinthal): a large piece of the capitellum breaks off with its subchondral bone", "Type 2 (Kocher–Lorenz): a shell of cartilage with little bone breaks off", "Type 3 (Broberg–Morrey): comminuted", "Type 4: added by McKee; the fragment extends from the capitellum into the trochlea", "In type 4 the lateral radiograph shows two arcs, those of the capitellum and trochlea (double arc sign)", "Headless screws placed from front to back are often used for fixation"],
+      steps: ["Type 1: large fragment", "Type 2: cartilage shell", "Type 3: comminuted", "Type 4: into the trochlea"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 4",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The thickness of the fragments and how far they reach toward the trochlea", "How far the fragments move forward and upward (about 5 mm) and turn (20–25°). The pattern in type 3 is one example"],
     },
   },
   {

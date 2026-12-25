@@ -1200,12 +1200,12 @@ export class AtlasViewer {
     const list: THREE.Mesh[] = [];
     let index: ArrayLike<number> = full.geometry.index!.array;
     let normals: ArrayLike<number> = full.geometry.getAttribute("normal").array;
-    if (spec.bend?.angle || spec.bow?.angle || spec.turn?.angle || spec.bump?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.stretch?.amount || spec.shrink || spec.waist?.amount || spec.neck?.angle || spec.protrude?.amount || spec.hollow?.amount) {
+    if (spec.bend?.angle || spec.bow?.angle || spec.turn?.angle || spec.bump?.amount || spec.bump?.twin?.amount || spec.flatten?.amount || spec.tether?.amount || spec.twist?.angle || spec.stretch?.amount || spec.shrink || spec.waist?.amount || spec.neck?.angle || spec.protrude?.amount || spec.hollow?.amount) {
       const bump = spec.bump?.fine ? spec.bump : spec.hollow ? { center: spec.hollow.near.center, radius: spec.hollow.near.radius / 1.6 } : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : spec.neck ? { center: add(spec.neck.pivot, scale(spec.neck.dir, (spec.neck.from + spec.neck.to) / 2)), radius: 18 } : spec.bend?.fine ? { center: [0, (spec.bend.from + spec.bend.to) / 2, 0] as [number, number, number], radius: (spec.bend.from - spec.bend.to) / 2 } : null; // 面を細かく割る範囲
       if (bump) {
-        const c = fromLocal(f, bump.center ?? [0, 0, 0]);
+        const centers = [bump.center ?? ([0, 0, 0] as [number, number, number]), ...(spec.bump?.fine && spec.bump.twin ? [spec.bump.twin.center] : [])].map((x) => fromLocal(f, x));
         const parents: number[] = [];
-        ({ positions: rest, index } = refineMesh({ positions: rest, index }, (p, half) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]) - (half > bump.radius ? half : 0) < 1.6 * bump.radius, 1, parents));
+        ({ positions: rest, index } = refineMesh({ positions: rest, index }, (p, half) => Math.min(...centers.map((c) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]))) - (half > bump.radius ? half : 0) < 1.6 * bump.radius, 1, parents));
         const n = Array.from(normals);
         for (let i = 0; i < parents.length; i += 2) for (let k = 0; k < 3; k++) n.push(n[parents[i] * 3 + k] + n[parents[i + 1] * 3 + k]);
         normals = n;

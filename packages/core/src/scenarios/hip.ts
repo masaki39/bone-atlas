@@ -3,7 +3,7 @@ import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
 import { bowedFemur } from "../osteogenesis";
-import { winquistFracture, type WinquistType, delbetFracture, type DelbetType, type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
+import { seinsheimerFracture, type SeinsheimerType, winquistFracture, type WinquistType, delbetFracture, type DelbetType, type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { herringFemur, type HerringGroup, vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -72,6 +72,7 @@ const OSTEOID: SceneSpec = { ...NECK_WINDOW, implants: [{ kind: "osteoidOsteoma"
 const OSTEOID_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_neck_screw1_entry_L"];
 const METASTASIS: SceneSpec = { soft: none, showResected: false, fractures: [lyticFemur("L")], implants: [{ kind: "femoralMetastasis", side: "L" }] };
 const SUB_FOCUS = ["iliac_crest_top_L", "femoral_head_apex_L", "greater_trochanter_L", "femoral_nail_end_L"];
+const seinsheimer = (type?: SeinsheimerType): SceneSpec => ({ soft: none, ...(type && { fractures: [seinsheimerFracture("L", type)] }) });
 const SUB_DISPLACED = subtrochantericFracture("L", { flexion: 30, abduction: 14, external: 15, shortening: 20, medial: 12 });
 const PULLERS: SceneSpec["jointLigaments"] = [{ kind: "hipMuscles", side: "L" }];
 
@@ -683,6 +684,37 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the centre and size of the head match the original"],
+    },
+  },
+  {
+    id: "seinsheimer-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Seinsheimer 分類 (大腿骨転子下骨折、左)",
+    name_en: "Seinsheimer classification of subtrochanteric fractures (left)",
+    summary: "大腿骨の転子下骨折を、骨片の数と骨折線の形、小転子がどの骨片に付くかで分ける。左の股関節を前から見た図。黄色が小転子の骨片、青と緑が砕けた骨片、橙が大転子の骨片。",
+    points: ["I 型: ずれが 2 mm 未満", "II 型 (2 つの骨片): IIA は横骨折、IIB はらせん骨折で小転子が近位に、IIC は小転子が遠位に付く", "III 型 (3 つの骨片): IIIA は小転子が 3 つめの骨片に付く。IIIB は 3 つめが蝶形の骨片", "IV 型: 骨片が 4 つ以上", "V 型: 転子部まで及ぶ", "IIIA 型と IV 型は、固定が壊れたり癒合しなかったりしやすい", "よく使われるが、評価者間の一致は低い"],
+    groups: GROUPS,
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_end_L"],
+    view: "anterior",
+    measures: [],
+    before: seinsheimer(),
+    steps: () => (["I", "IIA", "IIB", "IIC", "IIIA", "IIIB", "IV"] as const).map(seinsheimer),
+    after: seinsheimer("V"),
+    stepLabels: ["I 型: 2 mm 未満", "IIA 型: 横骨折", "IIB 型: 小転子が近位", "IIC 型: 小転子が遠位", "IIIA 型: 小転子の骨片", "IIIB 型: 蝶形の骨片", "IV 型: 4 つ以上", "V 型: 転子部に及ぶ"],
+    beforeLabel: "骨折前",
+    afterLabel: "V 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き、骨片の形。らせん骨折は平らな斜めの面で描いた", "近位の骨片の傾き (屈曲 14°、外転 9°) と、骨片が離れる量", "V 型は、大転子の骨片を伴う粉砕骨折を例に描いた", "筋と、骨片に付く軟部組織は描いていない"],
+    en: {
+      name: "Seinsheimer classification of subtrochanteric fractures (left)",
+      summary: "Subtrochanteric fractures are grouped by the number of fragments, the shape of the fracture line and which fragment carries the lesser trochanter. The left hip is seen from the front. The lesser trochanter fragment is yellow, other separate pieces blue and green, and the greater trochanter fragment orange.",
+      points: ["Type I: displaced less than 2 mm", "Type II (two parts): IIA is transverse; IIB is spiral with the lesser trochanter on the proximal fragment; in IIC it is on the distal fragment", "Type III (three parts): in IIIA the lesser trochanter is on the third fragment; in IIIB the third part is a butterfly fragment", "Type IV: four or more fragments", "Type V: extends into the trochanteric region", "Implant failure and nonunion are common in types IIIA and IV", "It is widely used, but agreement between observers is low"],
+      steps: ["Type I: under 2 mm", "Type IIA: transverse", "Type IIB: trochanter proximal", "Type IIC: trochanter distal", "Type IIIA: trochanter fragment", "Type IIIB: butterfly fragment", "Type IV: four or more", "Type V: into the trochanters"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type V",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines and the shape of the fragments. Spiral fractures are drawn as flat oblique planes", "The tilt of the proximal fragment (14° flexion, 9° abduction) and the distance between fragments", "Type V is drawn as a comminuted fracture with a greater trochanter fragment", "Muscles and other soft tissue attached to the fragments are not drawn"],
     },
   },
   {

@@ -184,10 +184,13 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
     const shorter = 1 - w * (loss + lateral * smooth((l + 4) / 16));
     p = fromLocal(f, add(center, [l * (l > 0 ? 1 + widen * w : 1), u > base ? base + (u - base) * shorter : u, a * (1 + widen * w)]));
   }
-  if (bump?.amount && bump.swell) {
+  if (bump?.swell && (bump.amount || bump.twin?.amount)) {
     // 皮質の肥厚: center (骨の表面) から radius までを dir の向きへ厚くし、縁へ向けてなだらかに消す
     const w = Math.max(0, 1 - (Math.hypot(...sub(toLocal(f, p), bump.center ?? [0, 0, 0])) / bump.radius) ** 2) ** 2;
-    if (w) p = fromLocal(f, add(toLocal(f, p), scale(normalize(bump.dir), bump.rise * bump.amount * w)));
+    const { twin } = bump;
+    const v = twin?.amount ? Math.max(0, 1 - (Math.hypot(...sub(toLocal(f, p), twin.center)) / bump.radius) ** 2) ** 2 : 0;
+    const rise = bump.rise * (bump.amount * w + (twin?.amount ?? 0) * v);
+    if (rise) p = fromLocal(f, add(toLocal(f, p), scale(normalize(bump.dir), rise)));
   } else if (bump?.amount) {
     const c = bump.center ?? [0, 0, 0];
     const q = sub(toLocal(f, p), c);
@@ -346,6 +349,8 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
     const bump = b?.bump ?? a?.bump;
     const amount = (a?.bump?.amount ?? 0) + ((b?.bump?.amount ?? 0) - (a?.bump?.amount ?? 0)) * t;
+    const twin = b?.bump?.twin ?? a?.bump?.twin;
+    const twinned = (a?.bump?.twin?.amount ?? 0) + ((b?.bump?.twin?.amount ?? 0) - (a?.bump?.twin?.amount ?? 0)) * t;
     const tether = b?.tether ?? a?.tether;
     const twist = b?.twist ?? a?.twist;
     const stretch = b?.stretch ?? a?.stretch;
@@ -369,7 +374,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bend && { bend: { ...bend, angle } }),
       ...(bow && { bow: { ...bow, angle: (a?.bow?.angle ?? 0) + ((b?.bow?.angle ?? 0) - (a?.bow?.angle ?? 0)) * t } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
-      ...(bump && { bump: { ...bump, amount } }),
+      ...(bump && { bump: { ...bump, amount, ...(twin && { twin: { ...twin, amount: twinned } }) } }),
       ...(stretch && { stretch: { ...stretch, amount: (a?.stretch?.amount ?? 0) + ((b?.stretch?.amount ?? 0) - (a?.stretch?.amount ?? 0)) * t } }),
       ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
       ...(shrink && { shrink: { ...shrink, length: size("length"), width: size("width") } }),
@@ -5898,6 +5903,113 @@ export function berndtHartyLesion(side: Side, stage: 1 | 2 | 3 | 4): FractureSpe
     4: [{ ...flake, pivot: [l, 19, a] as Local, rotate: [0, 0, 28] as Local, shift: [-1, 7, 0] as Local }, rim],
   }[stage];
   return [{ bone: `talus_${side}`, frame: `heel_${side}`, fragments: [...fragments, { planes: [] }] }];
+}
+
+// ------------------------------------------------------------ 移行椎・橈骨遠位端・転子下・小頭の分類
+
+/** 移行椎の分類の図の色: 大きいだけ・関節をつくる、骨で癒合する */
+export const CASTELLVI_TINT = { free: "#e9b949", fused: "#d98e73" } as const;
+export type CastellviType = "I" | "II" | "III" | "IV";
+/** 左右の股関節の中心の間 (左の寛骨の座標系で、右の横突起を左と対称に置くため) */
+const HIP_SPAN = 174.8;
+/** 横突起の大きさ (transitionalVertebra と同じ。1 で仙骨翼に触れる)。III 型は食い込ませて、つながって見せる (推定) */
+export const CASTELLVI_SIZE: Record<Exclude<CastellviType, "IV">, number> = { I: 0.45, II: 1, III: 1.75 };
+/** 癒合した仙骨翼の上の部分 (推定) */
+const ALA_FUSED: CutPlane[] = [{ n: [0, 1, 0], k: 90 }, { n: [1, 0, 0], k: -60 }, { n: [-1, 0, 0], k: 34 }];
+/** 腰仙部の移行椎の Castellvi 分類。I〜III 型は左だけ (a)、IV 型は左が関節 (II)・右が癒合 (III) */
+export function castellviVertebra(type: CastellviType): FractureSpec[] {
+  const base = transitionalVertebra(type === "IV" ? CASTELLVI_SIZE.II : CASTELLVI_SIZE[type]);
+  const both = type === "IV";
+  const fused = type === "III" || both;
+  const center = base.bump!.center!;
+  const tip: FragmentSpec = { planes: [L5_TRANSVERSE], tint: type === "III" ? CASTELLVI_TINT.fused : CASTELLVI_TINT.free };
+  const other: FragmentSpec = { planes: [acrossMidline(L5_TRANSVERSE)], tint: CASTELLVI_TINT.fused };
+  return [
+    { ...base, bump: { ...base.bump!, twin: { center: [-center[0] - HIP_SPAN, center[1], center[2]], amount: both ? CASTELLVI_SIZE.III : 0 } }, fragments: [tip, ...(both ? [other] : []), { planes: [] }] },
+    ...(fused ? [{ bone: "sacrum", frame: "hip_L", osteotomy: true, fragments: [{ planes: both ? ALA_FUSED.map(acrossMidline) : ALA_FUSED, tint: CASTELLVI_TINT.fused }, { planes: [] }] } satisfies FractureSpec] : []),
+  ];
+}
+
+export type FrykmanType = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+/** Frykman 分類の図の色: 遠位の骨片、橈骨手根関節に及ぶ骨片、遠位橈尺関節に及ぶ骨片、尺骨茎状突起 */
+export const FRYKMAN_TINT = { distal: "#e9b949", radiocarpal: "#5b9bd5", radioulnar: "#7fb069", styloid: "#d9534f" } as const;
+/** 型ごとに、骨折が及ぶ所 */
+export const frykmanParts = (type: FrykmanType) => ({ radiocarpal: [3, 4, 7, 8].includes(type), radioulnar: type >= 5, styloid: type % 2 === 0 });
+/** 橈骨遠位端骨折の Frykman 分類。遠位の骨片は背側へ傾き、手も一緒に動く。線の位置と動きは推定 */
+export function frykmanFracture(side: Side, type: FrykmanType): FractureSpec[] {
+  const { radiocarpal, radioulnar, styloid } = frykmanParts(type);
+  const move = { pivot: [0, -22, 9] as Local, rotate: [12, 0, 3] as Local };
+  const at = (l: number, u: number, a: number): Omit<FragmentSpec, "planes"> => ({ ...move, shift: [l, 1 + u, -2 + a] });
+  const radius: FragmentSpec[] = [
+    { planes: [DISTAL_RADIUS] },
+    // 尺側の切痕を含み、手根骨の側の関節面には届かない骨片
+    ...(radioulnar ? [{ planes: [{ n: [-1, 0, 0] as Local, k: 8 }, { n: [0.35, 0.937, 0] as Local, k: -40.5 }], ...at(-2.2, 1, 0), tint: FRYKMAN_TINT.radioulnar }] : []),
+    ...(radiocarpal ? [{ planes: [{ n: [0.94, -0.34, 0] as Local, k: 10.5 }], ...at(2.4, 1, 0), tint: FRYKMAN_TINT.radiocarpal }] : []),
+    { planes: [], ...at(0, 0, 0), tint: FRYKMAN_TINT.distal },
+  ];
+  const ulna: FractureSpec = { bone: `ulna_${side}`, frame: `radius_${side}`, fragments: [{ planes: [{ n: [0, -1, 0], k: 42.3 }, { n: [-1, 0, 0], k: 24 }], shift: [-1.5, -2.5, -1], tint: FRYKMAN_TINT.styloid }, { planes: [] }] };
+  return [{ bone: `radius_${side}`, fragments: radius }, ...(styloid ? [ulna] : []), ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [{ planes: [], ...at(0, 0, 0) }] }))];
+}
+
+export type SeinsheimerType = "I" | "IIA" | "IIB" | "IIC" | "IIIA" | "IIIB" | "IV" | "V";
+/** 転子下骨折の Seinsheimer 分類の図の色: 小転子の骨片、第3の骨片、さらに砕けた骨片、大転子の骨片 */
+export const SEINSHEIMER_TINTS = ["#e9b949", "#5b9bd5", "#7fb069", "#d98e73"] as const;
+const SUB_LINES = {
+  transverse: { n: [0, 1, 0], k: -60 } as CutPlane,
+  /** 小転子の上を通り、外側の下へ抜ける線 (小転子は遠位に付く) */
+  above: { n: [0.62, 0.785, 0], k: -24 } as CutPlane,
+};
+/** 小転子から下へとがる骨片 */
+const LESSER_SPIKE: CutPlane[] = [{ n: normalize([-0.75, -0.2, -0.63]), k: 24 }, { n: [0, -1, 0], k: 14 }, { n: [0, 1, 0], k: -88 }];
+/** 外側の蝶形の骨片 (上の境は主な骨折線) */
+const LATERAL_BUTTERFLY: CutPlane = { n: normalize([0.72, 0.69, 0]), k: -46 };
+const GREATER_PIECE: CutPlane = { n: normalize([0.86, 0.5, 0]), k: 17 };
+/** 転子下骨折の Seinsheimer 分類。線の位置と骨片の動きは推定 */
+export function seinsheimerFracture(side: Side, type: SeinsheimerType): FractureSpec {
+  const still = type === "I";
+  const line = type === "IIA" ? SUB_LINES.transverse : type === "IIC" ? SUB_LINES.above : SUBTROCHANTERIC;
+  const crushed = type === "IV" || type === "V";
+  const head = { pivot: [-37, 32, 0] as Local, rotate: (still ? [0, 0, 0] : [-14, 4, 9]) as Local };
+  const [lesser, third, extra, greater] = SEINSHEIMER_TINTS;
+  return {
+    bone: `femur_${side}`,
+    fragments: [
+      ...(type === "V" ? [{ planes: [GREATER_PIECE], pivot: [14, 20, -10] as Local, rotate: [0, 0, -8] as Local, shift: [6, 7, -3] as Local, tint: greater }] : []),
+      ...(type === "IIIA" || crushed ? [{ planes: LESSER_SPIKE, shift: [-9, 4, 2] as Local, rotate: [0, 0, -6] as Local, pivot: [-19, -32, -30] as Local, tint: lesser }] : []),
+      { planes: [line], ...head },
+      ...(crushed ? [{ planes: [LATERAL_BUTTERFLY, { n: [0, 0, 1] as Local, k: -1 }], shift: [11, 9, 12] as Local, pivot: [8, -70, 4] as Local, rotate: [0, 8, 8] as Local, tint: extra }] : []),
+      ...(type === "IIIB" || crushed ? [{ planes: [LATERAL_BUTTERFLY], shift: [crushed ? 17 : 14, crushed ? -8 : -2, crushed ? -3 : 2] as Local, pivot: [8, -70, 0] as Local, rotate: [0, 0, 7] as Local, tint: third }] : []),
+      { planes: [], shift: still ? [0, -1.6, 0] : [-5, 3, 0] },
+    ],
+  };
+}
+
+export type BryanMorreyType = 1 | 2 | 3 | 4;
+/** 骨片の内側の端 (肘の外側の座標、mm)。滑車との溝が 21.5、滑車の中ほどが 7 (推定) */
+export const BRYAN_MORREY_EDGE: Record<BryanMorreyType, number> = { 1: 21.5, 2: 21.5, 3: 21.5, 4: 7 };
+/** 上腕骨小頭骨折の Bryan–Morrey 分類 (4 型は McKee が足した)。1: 大きな骨片、2: 関節軟骨の薄い殻、3: 粉砕、4: 滑車の外側半分まで。厚みと動きは推定 */
+export function bryanMorreyFracture(side: Side, type: BryanMorreyType): FractureSpec {
+  const face = (k: number): CutPlane => ({ n: elbowPoint(0, 0, 1), k });
+  const out = (k: number): CutPlane => ({ n: elbowPoint(1, 0, 0), k });
+  const edge = out(BRYAN_MORREY_EDGE[type]);
+  // 骨幹の前の面まで割らないように、関節面の上の縁で止める
+  const top: CutPlane = { n: [0, -1, 0], k: 260 };
+  const moved = (e: number, u: number, f: number, turn: number, planes: CutPlane[], tint: string): FragmentSpec => {
+    const pivot = elbowPoint(type === 4 ? 21 : 28, -272, 25);
+    return { planes: [...planes, top], tint, ...composeTurns([{ pivot, rotate: [0, -ELBOW_TURN, 0] }, { pivot, rotate: [-turn, 0, 0] }, { pivot, rotate: [0, ELBOW_TURN, 0], shift: elbowPoint(e, u, f) }]) };
+  };
+  const [a, b, c] = MASON_TINTS;
+  const pieces: Record<BryanMorreyType, FragmentSpec[]> = {
+    1: [moved(0, 5, 6, 25, [face(21), edge], a)],
+    2: [moved(0, 4, 5, 20, [face(28), edge], a)],
+    3: [
+      moved(3, 2, 6, 15, [face(21), out(31)], a),
+      moved(-1, 7, 7, 30, [face(21), edge, { n: [0, 1, 0], k: -270 }], b),
+      moved(-1, -2, 5, -12, [face(21), edge], c),
+    ],
+    4: [moved(0, 5, 6, 25, [face(21), edge], a)],
+  };
+  return { bone: `humerus_${side}`, fragments: [...pieces[type], { planes: [] }] };
 }
 
 // ------------------------------------------------------------ 終板の変化 (Modic)
