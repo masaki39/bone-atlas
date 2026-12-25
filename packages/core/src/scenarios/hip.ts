@@ -1,4 +1,5 @@
 import type { FemoralCutaneousStage } from "../lateralFemoralCutaneous";
+import { PAPROSKY, paproskyPelvis, type PaproskyType } from "../paprosky";
 import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
@@ -89,6 +90,19 @@ const VANCOUVER_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral
 /** ゆるんだステム (左)。骨盤の側から見ると、大腿骨がステムに対して上へずれる */
 const STEM_SINK = 12;
 const loosened: SceneSpec = { fractures: [hipResection("L", { shaft: [0, STEM_SINK, 0] })], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: LOOSE, jointLigaments: [{ kind: "stemMembrane", side: "L" }] };
+/** 寛骨臼の骨欠損の Paprosky 分類 (左)。カップと骨頭が骨の欠けた側へずれ、大腿骨もついて動く */
+const PAPROSKY_FOCUS = ["ASIS_L", "pubic_tubercle_L", "greater_trochanter_L", "ischial_tuberosity_L"];
+const paprosky = (type?: PaproskyType): SceneSpec => {
+  const shift = type ? PAPROSKY[type].shift : undefined;
+  return {
+    fractures: [...(type ? [paproskyPelvis("L", type)] : []), hipResection("L", { shaft: shift })],
+    showResected: false,
+    soft: none,
+    ghost: ["hip_L", "femur_L"],
+    overlays: ["ilioischialL"],
+    implants: [{ ...CUP, shift }, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }],
+  };
+};
 const STEM_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaft_prox_L", "femoral_shaft_dist_L"];
 const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 
@@ -2013,6 +2027,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Stem fixed",
       afterLabel: "Loose",
       assumptions: ["How far the stem has sunk (12 mm), and the thickness and extent of the membrane", "The shape and size of the stem and cup are chosen to fit this model", "The cup and stem are drawn staying with the pelvis while the femur moves upward around them. Polyethylene wear and tilting of the stem are not drawn"],
+    },
+  },
+  {
+    id: "paprosky-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "hip",
+    classification: true,
+    name_ja: "Paprosky 分類 (人工股関節の再置換での寛骨臼の骨欠損、左)",
+    name_en: "Paprosky classification of acetabular bone loss in revision hip arthroplasty (left)",
+    summary: "カップのまわりで失われた骨の量と場所を、カップのずれ、腸骨坐骨線、坐骨と涙痕の骨溶解から分ける。骨盤を透かして前から見た図。橙が失われた骨。",
+    points: ["1 型: 欠損はわずか。寛骨臼は半球の形を保ち、カップは動かない", "2A 型: 全体に空洞ができ、カップが上へ軽くずれる。縁と柱は残る", "2B 型: 上と外側の縁が欠け、カップが上外側へずれる", "2C 型: 内側の壁が欠け、カップが腸骨坐骨線を越えて内側へずれる", "3A 型: 上外側へ大きくずれる (up and out)。腸骨坐骨線は残り、支える骨の 30〜60% が失われる", "3B 型: 上内側へ大きくずれる (up and in)。腸骨坐骨線が壊れ、支える骨の 60% を超えて失われる", "2 型と 3 型の境は、原著 (1994) では 2 cm のずれ。あとの報告では 3 cm とするものもある"],
+    groups: GROUPS,
+    focus: PAPROSKY_FOCUS,
+    hidden: STEM_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: paprosky(),
+    steps: () => (["1", "2A", "2B", "2C", "3A"] as const).map(paprosky),
+    after: paprosky("3B"),
+    stepLabels: ["1 型: わずかな欠損", "2A 型: 上へ", "2B 型: 上外側へ", "2C 型: 内側へ", "3A 型: up and out", "3B 型: up and in"],
+    beforeLabel: "骨欠損なし",
+    afterLabel: "3B 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "失われた骨の範囲は球で近似した。場所と大きさ、坐骨と涙痕の骨溶解の広さ", "カップのずれ (2 型は約 10〜18 mm、3 型は 34〜38 mm)。2 cm と 3 cm のどちらの境でも同じ型になる量にした", "2A 型のずれを上内側とする表もある。図では、わずかに内側へも動かした", "カップの傾きの変化と、骨盤の連続性の途絶は描いていない"],
+    en: {
+      name: "Paprosky classification of acetabular bone loss in revision hip arthroplasty (left)",
+      summary: "The amount and site of bone lost around the cup are graded from cup migration, the ilioischial line, and lysis of the ischium and teardrop. The pelvis is transparent and seen from the front; orange marks the lost bone.",
+      points: ["Type 1: little bone loss. The acetabulum keeps its hemispherical shape and the cup has not moved", "Type 2A: general cavitation with slight upward migration. The rim and columns remain", "Type 2B: the superior and lateral rim is lost and the cup moves up and laterally", "Type 2C: the medial wall is lost and the cup moves medially past the ilioischial line", "Type 3A: marked migration up and out. The ilioischial line remains, and 30–60% of the supporting bone is lost", "Type 3B: marked migration up and in. The ilioischial line is broken, and more than 60% of the supporting bone is lost", "In the original paper (1994), types 2 and 3 are divided at 2 cm of migration. Later reports also use 3 cm"],
+      steps: ["Type 1: minimal loss", "Type 2A: superior", "Type 2B: superolateral", "Type 2C: medial", "Type 3A: up and out", "Type 3B: up and in"],
+      beforeLabel: "No bone loss",
+      afterLabel: "Type 3B",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The lost bone is approximated by spheres. Their site and size, and the extent of lysis in the ischium and teardrop", "Cup migration (about 10–18 mm in type 2, 34–38 mm in type 3), chosen to give the same type with either the 2 cm or the 3 cm limit", "Some tables describe the migration in type 2A as superomedial; the drawing includes a slight medial shift", "Tilting of the cup and pelvic discontinuity are not drawn"],
     },
   },
   {

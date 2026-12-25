@@ -10,7 +10,7 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -130,6 +130,8 @@ const rickets = (m: { bow?: number; flare?: number; wide?: boolean; plates?: boo
 /** 大腿骨外側顆の冠状面の骨折 (左)。外側のややうしろから見る */
 const HOFFA_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "knee_center_L"];
 const HOFFA_HIDDEN = ["hip_R", "femur_R", "tibia_R", "fibula_R", "patella_R", "foot_R"];
+/** Letenneur 分類 (左の外側顆)。骨折線が縦に見えるように、膝を外側の真横から見る */
+const letenneur = (type?: LetenneurType): SceneSpec => ({ soft: none, heading: 4, ...(type && { fractures: [letenneurFracture("L", type)] }) });
 const hoffa = (amount: number): SceneSpec => ({ soft: none, heading: 25, fractures: [hoffaFracture("L", amount)] });
 const DISTAL_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const distalBroken: SceneSpec = { fractures: distalFemurFracture("L", { extension: 20, shortening: 12, posterior: 6 }), soft: none };
@@ -5431,6 +5433,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After debridement",
       assumptions: [STEP_ASSUMPTION_EN, "The size and position of the damaged area", "How much of the kneecap is trimmed", "The tendon is drawn back at its original thickness after removal. In reality a hollow or some thickening remains"],
+    },
+  },
+  {
+    id: "letenneur-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Letenneur 分類 (大腿骨顆部の Hoffa 骨折、左の外側顆)",
+    name_en: "Letenneur classification of Hoffa fractures (left lateral condyle)",
+    summary: "大腿骨の顆部が前額面に沿って割れる Hoffa 骨折を、骨折線の場所と向きで分ける。左膝を外側の真横から見た図。黄色が骨片。",
+    points: ["I 型: 大腿骨のうしろの皮質と平行で、顆の後ろの部分全体が骨片になる。最も多いとされる", "II 型: 外側側副靱帯の付着部より後ろを通る。骨片の大きさで IIa・IIb・IIc (後ろの部分の約 75%・50%・25%) に分ける", "III 型: 斜めの線が、関節包・前十字靱帯・外側側副靱帯・膝窩筋腱の付着部より前を通る", "I 型と III 型は骨片に軟部組織が付いていて、血流が保たれやすい", "II 型は軟部組織の付着が乏しく、骨がつきにくいとされる。関連を否定する報告もある", "小さな II 型の骨片は、遺体の骨での実験では、前からより、うしろから交差させて入れたスクリューのほうが強かった"],
+    groups: GROUPS,
+    hidden: HOFFA_HIDDEN,
+    focus: HOFFA_FOCUS,
+    view: "left",
+    measures: [],
+    before: letenneur(),
+    steps: () => (["I", "IIa", "IIb", "IIc"] as const).map(letenneur),
+    after: letenneur("III"),
+    stepLabels: ["I 型: 皮質と平行", "IIa 型: 約 75%", "IIb 型: 約 50%", "IIc 型: 約 25%", "III 型: 斜め"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と傾き", "骨片のずれ (上へ 4 mm、後ろへ 6 mm)。どの型も同じ量にした", "靱帯と腱は描いていない。膝は伸ばしたまま描いている"],
+    en: {
+      name: "Letenneur classification of Hoffa fractures (left lateral condyle)",
+      summary: "Hoffa fractures, which split a femoral condyle in the coronal plane, are divided by the site and direction of the line. The left knee is seen directly from its lateral side; the fragment is yellow.",
+      points: ["Type I: parallel to the posterior femoral cortex, taking the whole posterior part of the condyle. Reported as the most common", "Type II: behind the attachment of the lateral collateral ligament. Divided by fragment size into IIa, IIb and IIc (about 75%, 50% and 25% of the posterior part)", "Type III: an oblique line in front of the attachments of the capsule, anterior cruciate ligament, lateral collateral ligament and popliteus tendon", "In types I and III, soft tissue stays attached to the fragment and helps preserve its blood supply", "Type II has little soft tissue attached and is considered prone to nonunion, although some reports found no such link", "For type II fragments, crossed screws from the back were stronger than screws from the front in a cadaver study"],
+      steps: ["Type I: parallel to the cortex", "Type IIa: about 75%", "Type IIb: about 50%", "Type IIc: about 25%", "Type III: oblique"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and slope of the fracture lines", "The displacement (4 mm up and 6 mm back), the same in all types", "Ligaments and tendons are not drawn, and the knee is drawn in extension"],
     },
   },
   {

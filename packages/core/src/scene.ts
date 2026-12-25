@@ -125,6 +125,8 @@ export interface FragmentSpec {
   material?: "metal" | "polyethylene" | "graft" | "necrotic" | /** 線維性骨異形成の骨 */ "fibrous" | "cartilage" | "stress" | "cement" | "ceramic";
   /** 骨片の色 (#rrggbb)。分類の図で、どの部分が動いたかを見分けるため */
   tint?: string;
+  /** tint の色を付けた骨片を透かす (中の人工関節などが見えるように) */
+  clear?: boolean;
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
@@ -387,7 +389,7 @@ export type ImplantSpec =
   | { kind: "femoralNeckScrew"; side: Side; /** 1: 下 (内側皮質の上), 2: 上後方, 3: 上前方 */ index: 1 | 2 | 3 } // 頸部骨折のスクリュー
   | { kind: "hipStem"; side: Side; /** ステムの先で折れたとき、近位の骨片に付いたままにする */ proximal?: boolean; /** long: 骨折を越える長い先細りのステム (再置換用) */ long?: boolean; /** ゆるんで大腿骨から離れ、骨盤の側に残る */ loose?: boolean } // 人工骨頭・人工股関節の大腿骨ステム
   | { kind: "hipHead"; side: Side; proximal?: boolean; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number; /** ゆるんだステムと一緒に骨盤の側に残る */ loose?: boolean; /** デュアルモビリティ: 小さな骨頭を包む、動くポリエチレンの大きな球の直径 mm */ dual?: number }
-  | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; /** デュアルモビリティ: 内側を磨いた金属の殻だけのカップ (head はポリエチレンの球の直径) */ dual?: boolean; label?: boolean } // 人工股関節の臼蓋カップとライナー
+  | { kind: "acetabularCup"; side: Side; /** ゆるんでずれた量 (mm。l: 外側, u: 上, a: 前) */ shift?: [number, number, number]; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; /** デュアルモビリティ: 内側を磨いた金属の殻だけのカップ (head はポリエチレンの球の直径) */ dual?: boolean; label?: boolean } // 人工股関節の臼蓋カップとライナー
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
   /** 骨形成不全症の、伸びる髄内ロッド (大転子と遠位の骨端にねじ込む) */ | { kind: "telescopicRod"; side: Side }
   | { kind: "elasticNail"; side: Side; from: "lateral" | "medial" } // 小児の大腿骨骨幹部骨折の弾性髄内釘。膝の上の外側か内側から入れる

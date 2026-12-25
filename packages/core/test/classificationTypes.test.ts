@@ -1,3 +1,5 @@
+import { ballPlanes, PAPROSKY, type PaproskyType } from "../src/paprosky";
+import { LETENNEUR } from "../src/fracture";
 import { milchFracture, MILCH_SHIFT, sangeorzanFracture } from "../src/fracture";
 import { geometry } from "./helpers";
 import { CHARCOT_PIECES, eichenholtzFoot } from "../src/eichenholtz";
@@ -453,5 +455,31 @@ describe("型を並べる分類", () => {
     const cut = (k - n[2] * 47) / n[1];
     expect(cut).toBeGreaterThan((low + high) / 2);
     expect(cut).toBeLessThan(high);
+  });
+  it("Paprosky 分類: 2 型は 2 cm 未満、3 型は 3 cm を超えてずれ、腸骨坐骨線を越えるのは 2C と 3B だけ", () => {
+    // 骨頭の中心から見た腸骨坐骨線の位置と、カップの半径 (三次元の図と同じ)
+    const [line, cup] = [-42, 26.5];
+    for (const [type, { shift, loss }] of Object.entries(PAPROSKY) as [PaproskyType, (typeof PAPROSKY)[PaproskyType]][]) {
+      const d = Math.hypot(...shift);
+      if (type[0] === "2") expect(d, type).toBeLessThan(20);
+      if (type[0] === "3") expect(d, type).toBeGreaterThan(30);
+      expect(shift[0] - cup < line, type).toBe(type === "2C" || type === "3B");
+      for (const x of loss) {
+        // 平面で囲んだ範囲は、中心を含み、半径の 1.3 倍より外には出ない
+        const inside = (p: number[]) => ballPlanes(x).every(({ n, k }) => n[0] * p[0] + n[1] * p[1] + n[2] * p[2] > k);
+        expect(inside(x.at)).toBe(true);
+        for (const [i, s] of [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]]) expect(inside(x.at.map((v, j) => v + (i === j ? s * x.radius * 1.3 : 0)))).toBe(false);
+      }
+    }
+  });
+  it("Letenneur 分類: 外側側副靱帯の付着部は、III 型だけで骨片に入る", () => {
+    const axes = limbAxes(atlas, "tibia_L")!;
+    const at = (id: string) => {
+      const p = atlas.landmark(id).position;
+      return [axes.left, axes.up, axes.ant].map((v) => v.reduce((s, c, i) => s + c * (p[i] - axes.origin[i]), 0));
+    };
+    const taken = (id: string) => Object.entries(LETENNEUR).filter(([, { n, k }]) => at(id).reduce((s, c, i) => s + c * n[i], 0) > k).map(([t]) => t);
+    expect(taken("lateral_epicondyle_L")).toEqual(["III"]);
+    expect(taken("popliteus1_L")).toEqual(["III"]);
   });
 });

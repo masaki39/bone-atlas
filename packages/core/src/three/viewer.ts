@@ -221,12 +221,14 @@ export class AtlasViewer {
   private resectedMaterial = MATERIALS.resected();
   private tintMaterials = new Map<string, THREE.MeshStandardMaterial>();
   /** 色を付けた骨片の材料 (色ごとに 1 つ) */
-  private tintMaterial(tint: string): THREE.MeshStandardMaterial {
-    let m = this.tintMaterials.get(tint);
+  private tintMaterial(tint: string, clear = false): THREE.MeshStandardMaterial {
+    const key = clear ? `${tint}/clear` : tint;
+    let m = this.tintMaterials.get(key);
     if (!m) {
       m = this.boneMaterial.clone();
       m.color.set(tint);
-      this.tintMaterials.set(tint, m);
+      if (clear) Object.assign(m, { transparent: true, opacity: 0.45, depthWrite: false });
+      this.tintMaterials.set(key, m);
     }
     return m;
   }
@@ -1244,7 +1246,7 @@ export class AtlasViewer {
       const part = spec.fragments[fragmentIndex(label)];
       const removed = !!part?.removed;
       if (removed && !this.showResected) continue;
-      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : part?.material ? this.partMaterials[part.material] : part?.tint ? this.tintMaterial(part.tint) : full.material);
+      const mesh = new THREE.Mesh(g, removed ? this.resectedMaterial : part?.material ? this.partMaterials[part.material] : part?.tint ? this.tintMaterial(part.tint, part.clear) : full.material);
       mesh.name = `${id}:${label}`;
       mesh.userData.bone = id;
       mesh.userData.piece = removed ? "removed" : label;
