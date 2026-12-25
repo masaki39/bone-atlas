@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { bryanMorreyFracture, type BryanMorreyType, jakobFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -15,6 +15,7 @@ const broken: SceneSpec = { fractures: [olecranonFracture("L", { gap: 10, back: 
 /** 肘頭の疲労骨折 (左) */
 const OLECRANON_TIRED: SceneSpec = { fractures: [olecranonStressFracture("L")], soft: none };
 const DISTAL_FOCUS = ["dh_lateral_plate7_L", "olecranon_tip_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L"];
+const ao13 = (type: Ao13Type): SceneSpec => ({ soft: none, fractures: ao13Fracture("L", type) });
 const distalBroken: SceneSpec = { fractures: [distalHumerusFracture("L", { spread: 5, up: 5, turn: 14 })], soft: none };
 /** 肘頭を切って上へよけ、関節面を見せる */
 const LIFTED = olecranonFracture("L", { gap: 42, back: 16, tilt: -35 });
@@ -324,6 +325,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
         "With that method, 5 athletes returned at the same level or higher after a mean of 5.8 months (3 to 8)",
         "In a review of 40 operated patients, return to sport took a mean of 26 weeks. Refracture and infection can occur",
       ], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: ["The position, diameter (3.5 mm) and length (about 35 mm) of the screws were chosen to fit inside this model's ulna", "The site and direction of the crack are estimates"] },
+  },
+  {
+    id: "distal-humerus-ao-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "AO 分類 (上腕骨遠位部骨折、13、左)",
+    name_en: "AO/OTA classification of distal humerus fractures (13, left)",
+    summary: "上腕骨の下の端の骨折を、関節面との関係で A・B・C に分け、それぞれを 3 つに分ける。左の肘を前から見た図。",
+    points: ["A: 関節面に及ばない。A1 は上顆の裂離、A2 は単純、A3 は骨幹端の粉砕", "B: 関節面の一部だけが離れ、残りは骨幹につながっている。B1 は外側、B2 は内側、B3 は前額面 (小頭など) の骨折", "C: 関節面のすべてが骨幹から離れる。C1 は関節面も骨幹端も単純、C2 は骨幹端が粉砕、C3 は関節面も粉砕", "色: 黄と青が関節面の側の骨片、緑が 3 つめの関節面の骨片、赤が骨幹端の粉砕した骨片", "5 人の肘の専門医が 105 件の X 線を分けた研究では、人の間の一致は低め (κ 0.34)、同じ人が 2 回見たときの一致は中くらい (κ 0.58) だった"],
+    groups: GROUPS,
+    focus: DISTAL_FOCUS,
+    hidden: HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2"] as const).map(ao13),
+    after: ao13("C3"),
+    stepLabels: ["A1: 上顆の裂離", "A2: 関節外・単純", "A3: 関節外・粉砕", "B1: 外側", "B2: 内側", "B3: 前額面", "C1: 関節も骨幹端も単純", "C2: 骨幹端が粉砕", "C3: 関節面も粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折面の位置、骨片の数と形、ずれの量", "A1 は内側上顆の裂離だけを描いた。前腕は、骨幹から離れた骨片に合わせて動かした"],
+    en: {
+      name: "AO/OTA classification of distal humerus fractures (13, left)",
+      summary: "Fractures of the lower end of the humerus are divided into A, B and C by how they involve the joint surface, and each into three groups. The left elbow is seen from the front.",
+      points: ["A: the joint surface is spared. A1 is an avulsion of an epicondyle, A2 is simple and A3 has a comminuted metaphysis", "B: only part of the joint surface breaks off and the rest stays attached to the shaft. B1 is lateral, B2 medial and B3 in the frontal plane, such as the capitellum", "C: the whole joint surface is separated from the shaft. C1 is simple in both joint and metaphysis, C2 has a comminuted metaphysis and C3 a comminuted joint surface", "Colors: yellow and blue are joint fragments, green is a third joint fragment and red marks metaphyseal comminution", "When five elbow surgeons classified 105 sets of radiographs, agreement between them was fair (kappa 0.34), and agreement on a second reading by the same surgeon was moderate (kappa 0.58)"],
+      steps: ["A1: epicondyle avulsion", "A2: extra-articular, simple", "A3: extra-articular, comminuted", "B1: lateral", "B2: medial", "B3: frontal plane", "C1: simple joint and metaphysis", "C2: comminuted metaphysis", "C3: comminuted joint"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the fracture planes, the number and shape of the fragments and how far they move", "For A1 only an avulsion of the medial epicondyle is drawn. The forearm moves with the fragments that separate from the shaft"],
+    },
   },
   {
     id: "distal-humerus-fracture",

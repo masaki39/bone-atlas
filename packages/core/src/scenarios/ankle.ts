@@ -1,4 +1,4 @@
-import { johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
+import { brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
@@ -185,6 +185,7 @@ const tarsalTunnel = (state: { swollen?: boolean; released?: boolean } = {}): Sc
 /** シャルコー足 (右)。扁平足と同じく土踏まずの側から見る */
 const CHARCOT: SceneSpec = { soft: none, heading: -24 };
 const CHARCOT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal1_base_R"];
+const brodsky = (type?: BrodskyType): SceneSpec => ({ ...CHARCOT, ...(type && { fractures: brodskyFoot("R", type) }) });
 const charcot: SceneSpec = { ...CHARCOT, fractures: charcotFoot("R", { collapse: 1 }) };
 
 /** 第5中足骨を、上の外側から見る */
@@ -1925,6 +1926,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "Load shifts to the ankle and midfoot, and arthritis may progress there over the years",
         "Double arthrodesis leaves the calcaneocuboid joint alone. In a comparison of 23 feet, all united with either method and the double fusion was quicker",
       ], steps: ["Remove the cartilage of the three joints and restore the shape of the foot", "Insert two screws from the back of the heel into the talus to fix the subtalar joint", "Insert two screws from the navicular into the talus to fix the talonavicular joint", "Insert one screw from the calcaneus into the cuboid to fix the calcaneocuboid joint"], beforeLabel: "Before surgery", afterLabel: "Fused", assumptions: [STEP_ASSUMPTION_EN, "The angles of the deformity (heel valgus 11°, forefoot abduction 15° and so on), and the full return to the original shape", "The position and direction of the screws (drawn at 6.5 mm for the subtalar joint and 4.5 mm for the others). Plates or staples are also used", "The amount of cartilage removed, bone graft and joint damage are not drawn. The posterior tibial tendon is also left out"] },
+  },
+  {
+    id: "brodsky-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    classification: true,
+    name_ja: "Brodsky 分類 (シャルコー足、右)",
+    name_en: "Brodsky classification of Charcot foot (right)",
+    summary: "シャルコー足を、骨と関節が壊れる場所で分ける。赤い所が壊れる場所。右の足を内側から見た図。",
+    points: ["1 型: 中足部 (足根中足関節と、舟状骨・楔状骨の間)。いちばん多い", "2 型: 後足部 (距骨下関節とショパール関節)", "3A 型: 足関節", "3B 型: 踵骨のうしろの結節の骨折", "あるクリニックの調査では 1 型が 83%、2 型が 9% だった。総説では 1 型が約 60%、2 型が 30〜35%、足関節が 9%、踵骨が 2% とされ、報告によって差がある", "1 型は足の裏に骨が出て潰瘍になりやすい。時期は Eichenholtz 分類で表し、場所の分類と組み合わせる"],
+    groups: GROUPS,
+    focus: CHARCOT_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: brodsky(),
+    steps: () => (["1", "2", "3A"] as const).map(brodsky),
+    after: brodsky("3B"),
+    stepLabels: ["1 型: 中足部", "2 型: 後足部", "3A 型: 足関節", "3B 型: 踵骨の結節"],
+    beforeLabel: "正常",
+    afterLabel: "3B 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨の動く向きと量、色を付けた範囲", "骨が砕けたり溶けたり、新しくできたりする様子は描いていない"],
+    en: {
+      name: "Brodsky classification of Charcot foot (right)",
+      summary: "Charcot foot is classified by where the bones and joints break down, shown in red. The right foot is seen from the inner side.",
+      points: ["Type 1: midfoot (the tarsometatarsal and naviculocuneiform joints). The most common", "Type 2: hindfoot (the subtalar and Chopart joints)", "Type 3A: ankle", "Type 3B: fracture of the back of the calcaneus (tuberosity)", "One clinic found type 1 in 83% and type 2 in 9%. A review gives about 60% for type 1, 30–35% for type 2, 9% for the ankle and 2% for the calcaneus, so reports differ", "In type 1, bone pushes into the sole and ulcers are common. The Eichenholtz stages describe timing and are used together with the location"],
+      steps: ["Type 1: midfoot", "Type 2: hindfoot", "Type 3A: ankle", "Type 3B: calcaneal tuberosity"],
+      beforeLabel: "Normal",
+      afterLabel: "Type 3B",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The direction and amount of bone movement, and the extent of the colored area", "Crushing, resorption and new bone formation are not drawn"],
+    },
   },
   {
     id: "charcot-foot",

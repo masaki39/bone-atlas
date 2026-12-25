@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { dejourTrochlea, johnsonStromFoot, lewisRorabeckFracture, slacWrist, biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { ao13Fracture, brodskyFoot, felixFracture, thompsonEpsteinInjury, dejourTrochlea, johnsonStromFoot, lewisRorabeckFracture, slacWrist, biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { LENKE_CURVES, lenkePose, roussoulyPose } from "../src/pose";
 import { acromiohumeralDistance, coronalCobb, meyerdingGrade, slipPercent } from "../src/measures";
@@ -346,5 +346,34 @@ describe("型を並べる分類", () => {
     expect(heel).toEqual([...heel].sort((a, b) => a - b));
     expect(at(4, "talus") - at(3, "talus")).toBeGreaterThan(8);
     expect(Math.abs(at(3, "talus") - at(1, "talus"))).toBeLessThan(5);
+  });
+  it("AO 13: 前腕が付いて動くのは A2・A3・C だけで、関節面は C1・C2 で 2 つ、C3 で 3 つに割れる", () => {
+    const f = (["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3"] as const).map((t) => ao13Fracture("L", t));
+    expect(f.map((x) => x.some((y) => y.bone === "ulna_L"))).toEqual([false, true, true, false, false, false, true, true, true]);
+    const crush = "#d9534f";
+    expect(f.map((x) => x[0].fragments.filter((y) => y.tint && y.tint !== crush).length)).toEqual([1, 1, 1, 1, 1, 1, 2, 2, 3]);
+    expect(f.map((x) => x[0].fragments.some((y) => y.tint === crush))).toEqual([false, false, true, false, false, false, false, true, true]);
+  });
+  it("Thompson–Epstein 分類: 骨頭の位置はどの型も同じで、縁の骨片は 0・1・3・3・0、底は IV 型だけ", () => {
+    const f = ([1, 2, 3, 4, 5] as const).map((t) => thompsonEpsteinInjury("L", t));
+    const femur = f.map((x) => x.find((y) => y.bone === "femur_L")!.fragments.at(-1)!);
+    for (const m of femur) expect([m.rotate, m.shift]).toEqual([femur[0].rotate, femur[0].shift]);
+    const count = (tint: string) => f.map((x) => x.find((y) => y.bone === "hip_L")?.fragments.filter((y) => y.tint === tint).length ?? 0);
+    expect(count("#e9b949")).toEqual([0, 1, 3, 3, 0]);
+    expect(count("#d9534f")).toEqual([0, 0, 0, 1, 0]);
+  });
+  it("Brodsky 分類: 色を付けた骨が型の場所と合う", () => {
+    const tinted = (["1", "2", "3A", "3B"] as const).map((t) => brodskyFoot("R", t).filter((x) => x.fragments.some((y) => y.tint)).map((x) => x.bone));
+    expect(tinted[0]).toContain("cuneiform1_R");
+    expect(tinted[0]).not.toContain("talus_R");
+    expect([...tinted[1]].sort()).toEqual(["calcaneus_R", "cuboid_R", "navicular_R", "talus_R"]);
+    expect([...tinted[2]].sort()).toEqual(["talus_R", "tibia_R"]);
+    expect(tinted[3]).toEqual(["calcaneus_R"]);
+  });
+  it("Felix 分類: 足まで動くのは II・III 型だけ", () => {
+    expect(([1, 2, 3, 4] as const).map((t) => felixFracture("L", t).some((x) => x.bone === "talus_L"))).toEqual([false, true, true, false]);
+  });
+  it("Patte 分類: 期が 1 から 3 へ進む", () => {
+    expect(scenarioStages(SCENARIO_BY_ID["patte-classification"]).map((s) => s.jointLigaments![0].patte)).toEqual([undefined, 1, 2, 3]);
   });
 });

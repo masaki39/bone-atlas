@@ -1521,6 +1521,12 @@
 | Lewis–Rorabeck 分類 | I〜III 型と治療、高さで分ける Su 分類 | 一致 (全文)。原著 (Lewis・Rorabeck 1997) は未照合 | [PMC13663587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663587/) | `lewis-rorabeck-classification` |
 | Johnson–Strom 分類 | 1〜4 期、4 期は Myerson の追加、期ごとの治療、2020 年からの名前 | 期の定義と治療は一致 (全文)。2020 年からの分け方は抜粋。原著 (Johnson・Strom 1989) は未照合 | [PMC4367001](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367001/)・[PMC13490137](https://pmc.ncbi.nlm.nih.gov/articles/PMC13490137/) | `johnson-strom-classification` |
 | 手首の関節症・滑車・人工膝関節の上の骨折・扁平足の分類の図の形 | 骨の動く量、溝の盛り上がりと内側の面の低さ、部品が離れる量、傷んだ面の範囲 | 推定 | — | `watson-slac-classification` `dejour-classification` `lewis-rorabeck-classification` `johnson-strom-classification` |
+| AO 分類 (13 上腕骨遠位) | A・B・C の分け方と 9 つの群、5 人・105 件での一致 (κ 0.342 と 0.584) | 3 つの型と一致の値は一致 (全文)。9 つの群の内訳は 2018 年版の原文が未照合 | [PMC11258849](https://pmc.ncbi.nlm.nih.gov/articles/PMC11258849/) | `distal-humerus-ao-classification` |
+| Thompson–Epstein 分類 | I〜V 型。IV 型は寛骨臼の底の骨折、V 型は骨頭の骨折 | 一致 (抜粋)。IV 型を別の意味で書いた論文もある。原著 (Thompson・Epstein 1951) は未照合 | [PMC9002077](https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/)・[PMC9925505](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925505/)・[PMC6159191](https://pmc.ncbi.nlm.nih.gov/articles/PMC6159191/) | `thompson-epstein-classification` |
+| Brodsky 分類 | 1・2・3A・3B 型の場所、頻度 (83%・9% と、総説の 60%・30〜35%・9%・2%) | 場所と頻度は一致 (全文)。総説の頻度は孫引き。原著 (Brodsky) は未照合 | [PMC10609890](https://pmc.ncbi.nlm.nih.gov/articles/PMC10609890/)・[PMC8957099](https://pmc.ncbi.nlm.nih.gov/articles/PMC8957099/)・[PMC3733018](https://pmc.ncbi.nlm.nih.gov/articles/PMC3733018/) | `brodsky-classification` |
+| Felix 分類 | I〜IV 型、A・B・C、型ごとの治療 | 一致 (全文)。IV 型を術中の骨折と書く総説があるが、脛骨粗面とした。原著 (Felix 1997) は未照合 | [PMC13663587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663587/)・[PMC13609320](https://pmc.ncbi.nlm.nih.gov/articles/PMC13609320/) | `felix-classification` |
+| Patte 分類 | 1〜3 期の断端の位置、2・3 期と治りにくさ、断裂の大きさと脂肪変性の関係 | 一致 (全文)。1・2 期で差がないとする研究 (PMC6114704) もある。原著 (Patte 1990) は未照合 | [PMC13720693](https://pmc.ncbi.nlm.nih.gov/articles/PMC13720693/)・[PMC6114704](https://pmc.ncbi.nlm.nih.gov/articles/PMC6114704/)・[PMC6927200](https://pmc.ncbi.nlm.nih.gov/articles/PMC6927200/) | `patte-classification` |
+| 上腕骨遠位・股関節脱臼・シャルコー足・人工膝関節の下の骨折・腱板の分類の図の形 | 骨折面の位置、骨片の数と動く量、色を付けた範囲、断端の位置 | 推定 | — | `distal-humerus-ao-classification` `thompson-epstein-classification` `brodsky-classification` `felix-classification` `patte-classification` |
 
 ## 作者が確認した推定値
 
