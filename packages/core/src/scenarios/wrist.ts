@@ -11,7 +11,7 @@ import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydac
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
-import { herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
+import { frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -27,6 +27,7 @@ const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, r
 const smith: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: -22, radial: 5, shift: -5, shortening: 3 }), soft: none, overlays: OVERLAYS };
 /** 橈骨遠位端骨折の AO 分類 (左)。関節面が見えるように手根骨を透かす。B3 は背側から見ると骨片が隠れるので、橈骨も透かす */
 const ao2r3 = (type?: Ao2r3Type): SceneSpec => ({ soft: none, ghost: [...HAND_BONES.map((b) => `${b}_L`), ...(type === "B3" ? ["radius_L"] : [])], ...(type && { fractures: ao2r3Fracture("L", type) }) });
+const frykman = (type?: FrykmanType): SceneSpec => ({ soft: none, ghost: HAND_BONES.map((b) => `${b}_L`), ...(type && { fractures: frykmanFracture("L", type) }) });
 const barton: SceneSpec = { fractures: volarBartonFracture("L", { volar: 5, proximal: 6, tilt: 8 }), soft: none };
 const STYLOID_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"];
 const styloidBroken: SceneSpec = { soft: none, fractures: [radialStyloidFracture("L")] };
@@ -850,6 +851,37 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement (32° dorsal rotation, 8° radial rotation, 3 mm dorsal shift, 2 mm shortening) are chosen for illustration", "Dorsal comminution is shown as overlap of the fragments. An ulnar styloid fracture and extension into the joint are not drawn"],
+    },
+  },
+  {
+    id: "frykman-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Frykman 分類 (橈骨遠位端骨折、左)",
+    name_en: "Frykman classification of distal radius fractures (left)",
+    summary: "橈骨遠位端骨折を、どの関節に骨折が及ぶかと、尺骨の茎状突起の骨折の有無で 8 つに分ける。左の手首を背側から見た図。青が橈骨手根関節、緑が遠位橈尺関節に及ぶ骨片、赤が尺骨茎状突起。",
+    points: ["I・II 型: 関節に及ばない", "III・IV 型: 橈骨手根関節に及ぶ", "V・VI 型: 遠位橈尺関節に及ぶ", "VII・VIII 型: 両方の関節に及ぶ", "偶数の型は、尺骨茎状突起の骨折を伴う", "ずれの向きや大きさ、粉砕は含まないので、型だけで治療は決めにくい。評価者間の一致も低い (κ 0.26 という報告)", "遠位橈尺関節に及ぶ骨折は、X 線では見落としやすい"],
+    groups: GROUPS,
+    focus: ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"],
+    view: "posterior",
+    measures: [],
+    before: frykman(),
+    steps: () => ([1, 2, 3, 4, 5, 6, 7] as const).map(frykman),
+    after: frykman(8),
+    stepLabels: ["I 型: 関節外", "II 型: I + 茎状突起", "III 型: 橈骨手根関節", "IV 型: III + 茎状突起", "V 型: 遠位橈尺関節", "VI 型: V + 茎状突起", "VII 型: 両方の関節", "VIII 型: VII + 茎状突起"],
+    beforeLabel: "骨折前",
+    afterLabel: "VIII 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と、骨片の間のすき間 (約 2 mm)。線が見えるように広めにあけた", "遠位の骨片の傾き (背側へ 12°)。分類はずれの向きを問わないので、どの型も同じにした"],
+    en: {
+      name: "Frykman classification of distal radius fractures (left)",
+      summary: "Distal radius fractures are divided into eight types by which joints are involved and whether the ulnar styloid is broken. The left wrist is seen from the back. Blue marks the fragment entering the radiocarpal joint, green the one entering the distal radioulnar joint and red the ulnar styloid.",
+      points: ["Types I and II: no joint is involved", "Types III and IV: the radiocarpal joint is involved", "Types V and VI: the distal radioulnar joint is involved", "Types VII and VIII: both joints are involved", "Even-numbered types also have a fracture of the ulnar styloid", "The direction and size of displacement and comminution are not included, so the type alone does not decide treatment. Agreement between observers is also low (κ 0.26 in one study)", "Involvement of the distal radioulnar joint is easily missed on radiographs"],
+      steps: ["Type I: extra-articular", "Type II: I + ulnar styloid", "Type III: radiocarpal joint", "Type IV: III + ulnar styloid", "Type V: radioulnar joint", "Type VI: V + ulnar styloid", "Type VII: both joints", "Type VIII: VII + ulnar styloid"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type VIII",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the fracture lines and the gaps between fragments (about 2 mm), drawn wide so that they can be seen", "The tilt of the distal fragment (12° backward). The classification ignores displacement, so it is the same in every type"],
     },
   },
   {

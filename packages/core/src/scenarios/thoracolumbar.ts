@@ -1,7 +1,7 @@
 import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
+import { castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, PfirrmannGrade, SceneSpec } from "../scene";
@@ -156,6 +156,7 @@ const EXTENSION_STENOSIS: SceneSpec = {
 
 /** L4/5 の棘突起どうしの接触 (Baastrup 病)。角度と高さは、縁がちょうど触れるように決めた推定 */
 const TRANSITIONAL: SceneSpec = { fractures: [transitionalVertebra()] };
+const castellvi = (type: CastellviType): SceneSpec => ({ fractures: castellviVertebra(type) });
 const TRANSITIONAL_FOCUS = ["L4_sup_ant", "L5_spinous", "S1_sup_ant", "transsacral_screw_L", "transsacral_screw_R"];
 const BAASTRUP: SceneSpec = {
   pose: mergePoses(discHeight("L4", -0.4), { joints: { L4: { flexion: -4.5 } } }),
@@ -1314,6 +1315,38 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "Back pain often has another source, so disc and facet joint pain are ruled out first",
         "The laminae and facet joints are left untouched",
       ], steps: ["Remove the bursa between the spinous processes", "Trim the lower edge of the L4 spinous process", "Trim the upper edge of the L5 spinous process"], beforeLabel: "Before surgery", afterLabel: "Trimmed", assumptions: [STEP_ASSUMPTION_EN, "The loss of disc height and the extension", "The amount trimmed (about a third) and the direction of the cuts", "The supraspinous and interspinous ligaments and their repair are not drawn"] },
+  },
+  {
+    id: "castellvi-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Castellvi 分類 (腰仙部の移行椎)",
+    name_en: "Castellvi classification of lumbosacral transitional vertebrae",
+    summary: "第5腰椎の横突起の大きさと、仙骨とのつながり方で、移行椎を 4 つに分ける。前から見た図で、寛骨は外してある。黄色は大きいだけか関節をつくる横突起、橙は骨で癒合した所。",
+    points: ["I 型: 横突起の上下の幅が 19 mm 以上", "II 型: 大きくなった横突起が仙骨と関節をつくる", "III 型: 横突起が仙骨と骨で癒合する", "IV 型: 片側が II 型、反対側が III 型", "I〜III 型は、片側なら a、両側なら b を付ける (図はどれも a)", "3855 件の腹部 CT では 28.6% に移行椎があり、その 68% が I 型、16% が II 型、13% が III 型、3% が IV 型だった。頻度は調べ方で大きく変わる"],
+    groups: LUMBAR,
+    focus: ["L5_sup_ant", "L5_spinous", "S1_sup_ant", "transsacral_screw_L", "transsacral_screw_R"],
+    hidden: ["hip_L", "hip_R"],
+    view: "anterior",
+    measures: [],
+    before: {},
+    steps: () => (["I", "II", "III"] as const).map(castellvi),
+    after: castellvi("IV"),
+    stepLabels: ["I 型: 横突起が大きい", "II 型: 仙骨と関節", "III 型: 骨で癒合", "IV 型: II と III"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "横突起の形と大きさ。モデルの第5腰椎の横突起をふくらませて描いた", "癒合した範囲。色の境は便宜上のもので、実際は骨が切れ目なくつながる"],
+    en: {
+      name: "Castellvi classification of lumbosacral transitional vertebrae",
+      summary: "Transitional vertebrae are divided into four types by the size of the L5 transverse process and how it meets the sacrum. Seen from the front with the hip bones removed. Yellow marks a process that is only enlarged or forms a joint; orange marks bony fusion.",
+      points: ["Type I: a transverse process at least 19 mm in height", "Type II: the enlarged process forms a joint with the sacrum", "Type III: the process is fused to the sacrum by bone", "Type IV: type II on one side and type III on the other", "Types I to III are marked a when one-sided and b when two-sided (a is drawn here)", "In 3855 abdominal CT scans, 28.6% showed a transitional vertebra: 68% of these were type I, 16% type II, 13% type III and 3% type IV. The figures vary widely with the method used"],
+      steps: ["Type I: enlarged process", "Type II: joint with the sacrum", "Type III: bony fusion", "Type IV: II and III"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The shape and size of the transverse process, drawn by enlarging the process of the model's L5", "The extent of fusion. The edge of the color is only a guide; in reality the bone is continuous"],
+    },
   },
   {
     id: "lumbosacral-transitional-vertebra",
