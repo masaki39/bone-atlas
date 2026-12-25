@@ -5674,6 +5674,76 @@ export function idebergFracture(side: Side, type: IdebergType): FractureSpec {
   return { bone: `scapula_${side}`, frame: `glenoid_${side}`, fragments: [...fragments[type], { planes: [] }] };
 }
 
+// ------------------------------------------------------------ 脛骨結節・舟状骨・第5中足骨の分類
+
+export type OgdenType = "IA" | "IB" | "II" | "III" | "IV" | "V";
+/** 脛骨結節の裂離骨折の Ogden 分類。どの型も、骨折線の位置と骨片の動きは推定 */
+export function ogdenFracture(side: Side, type: OgdenType): FractureSpec[] {
+  const tint = DELBET_TINT;
+  const pulled = (t: number) => ({ pivot: [14, -2, 9] as Local, rotate: [-16 * t, 0, 0] as Local, shift: [0, 3 * t, 6 * t] as Local, tint });
+  const { level } = PROXIMAL_TIBIAL_PHYSIS;
+  // IV・V 型: 骨端は大腿骨の下に残り、骨幹がうしろの縁を支点に前へ開く
+  const shaft = { pivot: [0, level, -20] as Local, rotate: [11, 0, 0] as Local, shift: [0, 0, -2] as Local };
+  const fragments: Record<OgdenType, FragmentSpec[]> = {
+    IA: [{ planes: [TUBERCLE[0], { n: [0, -1, 0], k: 20 }], shift: [0, 0.5, 1.6], tint }, { planes: [] }],
+    IB: [{ planes: [TUBERCLE[0], { n: [0, -1, 0], k: 20 }], pivot: [13, -28, 24], rotate: [-22, 0, 0], shift: [0, 4, 7], tint }, { planes: [] }],
+    II: [{ planes: [TUBERCLE[0], { n: [0, -1, 0], k: 8 }], ...pulled(0.9), pivot: [14, -9, 14] }, { planes: [] }],
+    III: [{ planes: TUBERCLE, ...pulled(1) }, { planes: [] }],
+    IV: [{ planes: [{ n: [0, 1, 0], k: level }], tint }, { planes: [TUBERCLE[0]], tint }, { planes: [], ...shaft }],
+    V: [{ planes: TUBERCLE, ...pulled(1) }, { planes: [{ n: [0, 1, 0], k: level }], tint: "#5b9bd5" }, { planes: [], ...shaft }],
+  };
+  const up = { IA: 0, IB: 9, II: 10, III: 11, IV: 2, V: 11 }[type];
+  return [
+    { bone: `tibia_${side}`, fragments: fragments[type] },
+    ...(type === "IV" || type === "V" ? [{ bone: `fibula_${side}`, frame: `tibia_${side}`, fragments: [{ planes: [], ...shaft }] }] : []),
+    patellaAlta(side, { up, forward: up / 3 }),
+  ];
+}
+
+export type HerbertType = "A1" | "A2" | "B1" | "B2" | "B3" | "B4" | "C" | "D1" | "D2";
+/** 舟状骨骨折の Herbert 分類。遠位の骨片に色を付ける。骨折線の位置とすき間の幅は推定 */
+export function herbertFracture(side: Side, type: HerbertType): FractureSpec[] {
+  const bone = `scaphoid_${side}`;
+  const tint = DELBET_TINT;
+  const n = normalize(SCAPHOID_WAIST.n);
+  /** 長軸の向きに k の高さから width だけ骨の抜けたすき間 */
+  const line = (width: number): FragmentSpec => ({ planes: [{ n, k: 13.5 - width / 2 }, { n: scale(n, -1), k: -13.5 - width / 2 }], removed: true });
+  const distal: FragmentSpec = { planes: [{ n, k: 13.5 }], tint };
+  const one = (fragments: FragmentSpec[]): FractureSpec[] => [{ bone, fragments: [...fragments, { planes: [] }] }];
+  switch (type) {
+    case "A1": return one([{ planes: [{ n: normalize([0.6, -0.35, 0.72]), k: 29.5 }], shift: [1.6, -0.6, 1.2], tint }]);
+    case "A2": return one([{ planes: [...line(0.9).planes, { n: [0, -1, 0], k: 52.5 }], removed: true }]);
+    case "B1": return one([{ planes: [{ n: normalize([0.5, -0.85, 0.17]), k: 47.5 }], shift: [1.2, -1.2, 0.4], tint }]);
+    case "B2": return [{ ...scaphoidWaistFracture(side, { flexion: 18, gap: 1.4 }), fragments: scaphoidWaistFracture(side, { flexion: 18, gap: 1.4 }).fragments.map((f, i) => (i ? f : { ...f, tint })) }];
+    case "B3": return one([{ planes: [{ n: scale(n, -1), k: -6.5 }], shift: [-1.2, 0.5, -0.6], tint }]);
+    case "B4": {
+      const move = { back: 13, up: 3, tilt: 12 };
+      return perilunateDislocation(side, move).map((f) =>
+        f.bone === bone ? { bone, fragments: [{ ...distal, shift: [0, move.up, -move.back] }, { planes: [], pivot: [-20, -48, 6], rotate: [-move.tilt, 0, 0] }] } : f);
+    }
+    case "C": return one([line(1.2), distal]);
+    case "D1": return one([line(2.6), distal]);
+    case "D2": return scaphoidNonunion(side, { collapse: 1 }).map((f) => (f.bone === bone ? { ...f, fragments: f.fragments.map((x, i) => (i ? x : { ...x, tint })) } : f));
+  }
+}
+
+export const LAWRENCE_TINT = { 1: "#d9534f", 2: "#e8a33d", 3: "#5b9bd5" } as const;
+/** Zone 1 の面 (粗面の裂離) と、Zone 3 の骨折の高さ、Zone 3 の範囲の遠位の端 (推定) */
+const TUBEROSITY_AVULSION: CutPlane = { n: normalize([0.55, 0, -0.83]), k: -4.5 };
+const [ZONE3_FRACTURE, ZONE3_END] = [27, 34];
+/** 第5中足骨の基部の骨折の Lawrence–Botte 分類。"zones" は範囲の色分けだけ */
+export function lawrenceBotteFracture(side: Side, zone: "zones" | 1 | 2 | 3): FractureSpec[] {
+  const frame = `ray5_${side}`;
+  const bone = `metatarsal5_${side}`;
+  const across = (a: number): CutPlane => ({ n: JONES.n, k: -a });
+  const c = LAWRENCE_TINT;
+  if (zone === "zones") return [{ bone, frame, fragments: [{ planes: [TUBEROSITY_AVULSION], tint: c[1] }, { planes: [across(21.5)], tint: c[2] }, { planes: [across(ZONE3_END)], tint: c[3] }, { planes: [] }] }];
+  if (zone === 1) return [{ bone, frame, fragments: [{ planes: [TUBEROSITY_AVULSION], shift: [1.8, 0, -3], tint: c[1] }, { planes: [] }] }];
+  const a = zone === 2 ? 18.5 : ZONE3_FRACTURE;
+  const move: FragmentSpec = { planes: [], pivot: [-6, 0, a], rotate: [0, -6, 0], shift: [0, 0, 0.6] };
+  return [{ bone, frame, fragments: [{ planes: [across(a)], tint: c[zone] }, move] }, { bone: `toe5_${side}`, frame, fragments: [{ ...move }] }];
+}
+
 // ------------------------------------------------------------ 単純性骨嚢腫 (上腕骨近位)
 
 /** 上腕骨近位の単純性骨嚢腫: 中心と、左右・上下・前後の半径 (上腕骨の座標。mm)。lean は、下るほど外側へ寄る骨幹の傾き。骨の中に収まるように決めた推定 */

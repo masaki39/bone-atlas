@@ -1,4 +1,4 @@
-import { metatarsusAdductus } from "../fracture";
+import { lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
@@ -180,6 +180,7 @@ const charcot: SceneSpec = { ...CHARCOT, fractures: charcotFoot("R", { collapse:
 /** 第5中足骨を、上の外側から見る */
 const RAY5: SceneSpec = { soft: none, heading: 32, toesUp: true, jointLigaments: [{ kind: "peroneusBrevis", side: "L" }] };
 const RAY5_FOCUS = ["metatarsal5_tuberosity_L", "metatarsal5_head_L", "peroneus_brevis6_L", "metatarsal5_base_L"];
+const lawrence = (zone?: "zones" | 1 | 2 | 3): SceneSpec => ({ ...RAY5, ...(zone && { fractures: lawrenceBotteFracture("L", zone) }) });
 const ray5Broken: SceneSpec = { ...RAY5, fractures: jonesFracture("L", { gap: 7, slip: 0.6 }) };
 
 // 距骨: 内側から見ると頸部が隠れないので、右足を患者の左から見る
@@ -1938,6 +1939,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The position and width of the bolts (6.5 mm medial, 5.5 mm lateral). The forefoot is raised by 7° to straighten the columns", "Bone resection, removal of the joint cartilage, additional plates and lengthening of the Achilles tendon are not drawn"],
+    },
+  },
+  {
+    id: "lawrence-botte-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Lawrence–Botte 分類 (第5中足骨基部骨折、左)",
+    name_en: "Lawrence–Botte classification of fifth metatarsal base fractures (left)",
+    summary: "小趾の中足骨の根元の骨折を、折れた場所で 3 つに分ける。左足を上から見た図で、赤い帯は短腓骨筋の腱。Zone 1 が赤、Zone 2 が橙、Zone 3 が青。",
+    points: ["Zone 1: 粗面の裂離。短腓骨筋の腱と足底腱膜の外側の束に引かれて起こる", "Zone 2: 骨幹端と骨幹の境で、第4・第5中足骨の間の関節に届く (Jones 骨折)", "Zone 3: その関節より遠位の、骨幹の近位。疲労骨折が多い", "Zone 2・3 は血流が乏しく、つきにくいとされる", "731 例の研究で癒合しなかった割合は Zone 1 から順に 22.7・26.1・約 31%。ゾーンによる差は有意ではなかった"],
+    groups: GROUPS,
+    focus: RAY5_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: lawrence(),
+    steps: () => (["zones", 1, 2] as const).map(lawrence),
+    after: lawrence(3),
+    stepLabels: ["3 つの範囲", "Zone 1: 粗面", "Zone 2: Jones 骨折", "Zone 3: 骨幹の近位"],
+    beforeLabel: "骨折前",
+    afterLabel: "Zone 3",
+    assumptions: ["ゾーンを並べて見せるための図で、順に進むという意味ではない", "ゾーンの境と骨折線の位置・向き、すき間と曲がり (6°)", "足底腱膜は描いていない"],
+    en: {
+      name: "Lawrence–Botte classification of fifth metatarsal base fractures (left)",
+      summary: "Fractures at the base of the little-toe metatarsal are divided into three zones by site. The left foot is seen from above; the red band is the peroneus brevis tendon. Zone 1 is red, zone 2 orange and zone 3 blue.",
+      points: ["Zone 1: avulsion of the tuberosity, pulled by the peroneus brevis tendon and the lateral band of the plantar fascia", "Zone 2: the junction of metaphysis and shaft, reaching the joint between the fourth and fifth metatarsals (Jones fracture)", "Zone 3: the proximal shaft beyond that joint, often a stress fracture", "Zones 2 and 3 have a poor blood supply and are thought to heal less reliably", "In a study of 731 fractures, nonunion on X-ray was 22.7% in zone 1, 26.1% in zone 2 and about 31% in zone 3. The difference between zones was not significant"],
+      steps: ["The three zones", "Zone 1: tuberosity", "Zone 2: Jones fracture", "Zone 3: proximal shaft"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Zone 3",
+      assumptions: ["The zones are shown side by side; they do not follow one another", "The borders of the zones, the position and direction of the fracture lines, the gap and the bend (6°)", "The plantar fascia is not drawn"],
     },
   },
   {

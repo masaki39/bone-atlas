@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -164,5 +164,29 @@ describe("型を並べる分類", () => {
   it("Ideberg 分類: V 型は 2 つ、VI 型は 4 つの骨片が動く", () => {
     const moved = (["Ia", "Ib", "II", "III", "IV", "V", "VI"] as const).map((t) => idebergFracture("L", t).fragments.filter((f) => f.shift).length);
     expect(moved).toEqual([1, 1, 1, 1, 1, 2, 4]);
+  });
+  it("Ogden 分類: 骨片は I 型から III 型へ近位に広がり、IV・V 型だけ骨幹が傾く", () => {
+    const top = (["IA", "II", "III"] as const).map((t) => {
+      const plane = ogdenFracture("L", t)[0].fragments[0].planes[1];
+      return plane.n[1] === -1 ? -plane.k : 0;
+    });
+    expect(top[0]).toBeLessThan(top[1]);
+    expect(top[1]).toBeLessThan(top[2]);
+    const tilted = (["IA", "IB", "II", "III", "IV", "V"] as const).filter((t) => ogdenFracture("L", t).some((f) => f.bone === "fibula_L"));
+    expect(tilted).toEqual(["IV", "V"]);
+  });
+  it("Herbert 分類: 月状骨周囲脱臼を伴うのは B4 型だけ。C 型より D1 型のすき間が広い", () => {
+    const types = ["A1", "A2", "B1", "B2", "B3", "B4", "C", "D1"] as const;
+    expect(types.filter((t) => herbertFracture("L", t).length > 1)).toEqual(["B4"]);
+    const width = (t: "C" | "D1") => {
+      const [a, b] = herbertFracture("L", t)[0].fragments[0].planes;
+      return -b.k - a.k;
+    };
+    expect(width("C")).toBeCloseTo(1.2);
+    expect(width("D1")).toBeCloseTo(2.6);
+  });
+  it("Lawrence–Botte 分類: Zone 3 の骨折は Zone 2 より遠位", () => {
+    const at = (z: 2 | 3) => -lawrenceBotteFracture("L", z)[0].fragments[0].planes[0].k;
+    expect(at(3)).toBeGreaterThan(at(2));
   });
 });

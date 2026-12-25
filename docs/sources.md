@@ -1488,6 +1488,10 @@
 | Regan–Morrey 分類 | 3 型、高さの 25%・50% の境、大きさだけでは決められない | 境は一致 (全文)。I 型を「先端の剥離」とだけする定義と、小さい骨片でも不安定になることは抜粋。原著 (Regan 1989) は未照合 | [PMC12779783](https://pmc.ncbi.nlm.nih.gov/articles/PMC12779783/)・[PMC11152979](https://pmc.ncbi.nlm.nih.gov/articles/PMC11152979/) | `regan-morrey-classification` |
 | Ideberg 分類 | Ia〜VI 型、Va〜Vc の組み合わせ、84 件中 21 件が分けられず、一致が低い | 型と 21 件は一致 (全文)。原著 (Ideberg 1984・1995、Goss 1992) は未照合 | [PMC5870213](https://pmc.ncbi.nlm.nih.gov/articles/PMC5870213/)・[PMC11083719](https://pmc.ncbi.nlm.nih.gov/articles/PMC11083719/) | `ideberg-classification` |
 | 小児の大腿骨頸部・鉤状突起・関節窩の分類の図の形 | 骨折線の位置と向き、骨片の高さと離した量 | 推定 | — | `delbet-classification` `regan-morrey-classification` `ideberg-classification` |
+| Ogden 分類 (脛骨結節) | IA〜V 型、IA は保存治療、コンパートメント症候群 1.1〜2.0% | 一致 (全文)。V 型を骨膜ごとの裂離とする文献があることは抜粋。原著 (Ogden 1980) は未照合 | [PMC12889561](https://pmc.ncbi.nlm.nih.gov/articles/PMC12889561/)・[PMC11920350](https://pmc.ncbi.nlm.nih.gov/articles/PMC11920350/) | `ogden-tubercle-classification` |
+| Herbert 分類 | A1〜B5、C (6 週超)、D1・D2、A1・A2 のほかは手術を考える、一致は高くない | 一致 (全文)。見る人どうしの一致 κ 0.31 は抜粋。原著 (Herbert 1984) は未照合 | [PMC2780658](https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/)・[PMC4405116](https://pmc.ncbi.nlm.nih.gov/articles/PMC4405116/)・[PMC6892654](https://pmc.ncbi.nlm.nih.gov/articles/PMC6892654/) | `herbert-classification` |
+| Lawrence–Botte 分類 | 3 ゾーンの境と起こり方、癒合しない割合 22.7・26.1・約 31% (差は有意でない) | 一致 (全文)。Zone 3 は論文の中で 31.2% と 31.7% の両方があるので「約 31%」とした。血流が乏しくつきにくいことは抜粋。原著 (Lawrence 1993) は未照合 | [PMC7036254](https://pmc.ncbi.nlm.nih.gov/articles/PMC7036254/)・[PMC12551980](https://pmc.ncbi.nlm.nih.gov/articles/PMC12551980/)・[PMC12238859](https://pmc.ncbi.nlm.nih.gov/articles/PMC12238859/) | `lawrence-botte-classification` |
+| 脛骨結節・舟状骨・第5中足骨の分類の図の形 | 骨折線の位置と向き、すき間、骨片の動き | 推定 | — | `ogden-tubercle-classification` `herbert-classification` `lawrence-botte-classification` |
 
 ## 作者が確認した推定値
 

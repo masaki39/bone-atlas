@@ -11,7 +11,7 @@ import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydac
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
-import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
+import { herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -55,6 +55,7 @@ const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L",
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
 const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+const herbert = (type?: HerbertType): SceneSpec => ({ soft: none, ghost: TRAPEZIUM, ...(type && { fractures: herbertFracture("L", type) }) });
 const CAPITATE_TINT = { capitate_L: "#8fc3e8" };
 /** 舟状骨と有頭骨の骨折。有頭骨の頭が 180 度回る (左) */
 const SCAPHOCAPITATE: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 10, gap: 1.5 }), capitateNeckFracture("L", 180)], soft: none, tint: CAPITATE_TINT };
@@ -1344,6 +1345,37 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, CHILD[1], "The number, direction and entry points of the wires are chosen to fit this model", "The level and thickness of the growth plate, drawn as a flat sheet, and the size of the triangular fragment"],
+    },
+  },
+  {
+    id: "herbert-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Herbert 分類 (舟状骨骨折、左)",
+    name_en: "Herbert classification of scaphoid fractures (left)",
+    summary: "舟状骨の骨折を、安定しているか、治りが遅れているかで A〜D に分ける。左手首を掌側から見た図で、手前の大菱形骨は透かしてある。黄色が離れた骨片。",
+    points: ["A 型 (新しく、安定): A1 は結節、A2 は腰部の不完全な骨折", "B 型 (新しく、不安定): B1 は遠位の斜骨折、B2 は腰部の完全な骨折、B3 は近位の端、B4 は月状骨周囲脱臼を伴うもの", "粉砕を B5 とする文献もある", "C 型: 癒合が遅れたもの (ギプス 6 週を超えても癒合しない)", "D 型: 偽関節。D1 は線維でつながり、D2 は骨折面が硬化する", "A1・A2 のほかは不安定とみなし、手術を考える", "単純 X 線をもとにした分類で、見る人どうしの一致は高くない"],
+    groups: GROUPS,
+    focus: SCAPHOID_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: herbert(),
+    steps: () => (["A1", "A2", "B1", "B2", "B3", "B4", "C", "D1"] as const).map(herbert),
+    after: herbert("D2"),
+    stepLabels: ["A1 型: 結節", "A2 型: 腰部、不完全", "B1 型: 遠位の斜骨折", "B2 型: 腰部、完全", "B3 型: 近位の端", "B4 型: 月状骨周囲脱臼", "C 型: 癒合の遅れ", "D1 型: 線維性の偽関節", "D2 型: 硬化した偽関節"],
+    beforeLabel: "骨折前",
+    afterLabel: "D2 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き、すき間の幅 (A2 0.9 mm、C 1.2 mm、D1 2.6 mm)、骨片のずれ", "D2 型は、骨が吸収されて手根骨の並びが崩れた状態で描いた。硬化した骨の色の違いは表していない", "B4 型の月状骨周囲脱臼は、手根骨が背側へ 13 mm、近位へ 3 mm ずれた形で描いた"],
+    en: {
+      name: "Herbert classification of scaphoid fractures (left)",
+      summary: "Scaphoid fractures are grouped from A to D by stability and by delay in healing. The left wrist is seen from the palm with the trapezium transparent. The separated fragment is yellow.",
+      points: ["Type A (acute, stable): A1 is the tubercle, A2 an incomplete fracture of the waist", "Type B (acute, unstable): B1 is a distal oblique fracture, B2 a complete fracture of the waist, B3 the proximal pole and B4 a fracture with perilunate dislocation", "Some authors add B5 for comminuted fractures", "Type C: delayed union (not healed after more than 6 weeks in a cast)", "Type D: established nonunion. D1 is joined by fibrous tissue; in D2 the fracture surfaces are sclerotic", "All types except A1 and A2 are considered unstable, and surgery is considered", "The classification is based on plain X-rays, and agreement between observers is limited"],
+      steps: ["Type A1: tubercle", "Type A2: incomplete, waist", "Type B1: distal oblique", "Type B2: complete, waist", "Type B3: proximal pole", "Type B4: perilunate dislocation", "Type C: delayed union", "Type D1: fibrous nonunion", "Type D2: sclerotic nonunion"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type D2",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines, the width of the gap (0.9 mm in A2, 1.2 mm in C and 2.6 mm in D1) and the displacement of the fragments", "Type D2 is drawn with bone loss and collapse of the carpal bones. The change in color of sclerotic bone is not shown", "The perilunate dislocation of type B4 is drawn with the carpal bones moved 13 mm to the back of the hand and 3 mm toward the forearm"],
     },
   },
   {
