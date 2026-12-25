@@ -1046,19 +1046,19 @@ const NECROSIS = [[0.5, 0.82, 0.28], [-0.5, 0.82, 0.28]].map((n) => ({ n: n as L
 const ON_HEAD: CutPlane = { n: [-1, 0, 0], k: -21 };
 
 /**
- * 大腿骨頭壊死症。壊死部は色を変えて描く。collapse: 関節面が落ち込む量 (mm)。つぶれた骨の層は消える。
+ * 大腿骨頭壊死症。壊死部は色を変えて描く。collapse: 関節面が落ち込む量 (mm)。つぶれた骨の層は消える。mri: X 線では見えず、MRI だけで分かる時期の色にする。up: すき間が狭まって大腿骨が上へ寄る量 (mm)。
  */
-export function femoralHeadNecrosis(side: Side, m: { collapse?: number } = {}): FractureSpec {
-  const { collapse = 0 } = m;
+export function femoralHeadNecrosis(side: Side, m: { collapse?: number; mri?: boolean; up?: number } = {}): FractureSpec {
+  const { collapse = 0, mri, up = 0 } = m;
   // 落ち込んだ壊死部が、残った骨に重ならないように、面をその分だけ下げた層を抜く
   const crushed = NECROSIS.map(({ n, k }) => ({ n, k: k - Math.max(collapse, 1) * n[1] }));
   return {
     bone: `femur_${side}`,
     frame: `hip_${side}`,
     fragments: [
-      { planes: [...NECROSIS, ON_HEAD], material: "necrotic", shift: [0, -collapse, 0] },
+      { planes: [...NECROSIS, ON_HEAD], ...(mri ? { tint: MRI_TINT } : { material: "necrotic" as const }), shift: [0, up - collapse, 0] },
       ...(collapse ? [{ planes: [...crushed, ON_HEAD], removed: true }] : []),
-      { planes: [] },
+      { planes: [], ...(up && { shift: [0, up, 0] as Local }) },
     ],
   };
 }
@@ -1143,6 +1143,32 @@ export function perthesFemur(side: Side, m: { stage: PerthesStage; extrusion?: n
     flatten: { center: HEAD_CENTER, base: -8, ...PERTHES_SHAPE[stage], amount: 1 },
     ...(varus !== undefined && { osteotomy: true }),
     fragments: [...(varus !== undefined ? [{ planes: [VARUS_CUT], shift: shaft }] : []), ...(stage === "healed" ? [] : [{ planes: PHYSIS, ...move }]), ...epiphysis],
+  };
+}
+
+/** 外側の柱の色 */
+export const HERRING_TINT = "#e9b949";
+export type HerringGroup = "A" | "B" | "BC" | "C";
+/** 外側の柱の上の面 (骨頭の外上方の面に平行な平面) の高さ。下げるほど柱が低い (推定) */
+const LATERAL_PILLAR_TOP: Record<Exclude<HerringGroup, "A">, number> = { B: 21.4, BC: 20, C: 18.2 };
+/**
+ * ペルテス病の外側柱分類 (Herring)。分節期の骨端の、外側の柱がどれだけ低くなったかで分ける。骨の減り方と柱の境目は推定。
+ */
+export function herringFemur(side: Side, group: HerringGroup): FractureSpec {
+  const past = ({ n, k }: CutPlane): CutPlane => ({ n, k: k - PILLAR_GAP });
+  const top: CutPlane | null = group === "A" ? null : { n: [0.55, 0.835, 0], k: LATERAL_PILLAR_TOP[group] };
+  return {
+    bone: `femur_${side}`,
+    flatten: { center: HEAD_CENTER, base: -8, ...PERTHES_SHAPE.fragmentation, amount: 1 },
+    fragments: [
+      { planes: PHYSIS },
+      ...(top ? [{ planes: [PILLARS[0], top], removed: true }] : []),
+      { planes: [PILLARS[0]], tint: HERRING_TINT },
+      { planes: [past(PILLARS[0])], removed: true },
+      { planes: [PILLARS[1]], material: "necrotic" },
+      { planes: [past(PILLARS[1])], removed: true },
+      { planes: [], material: "necrotic" },
+    ],
   };
 }
 
@@ -2283,6 +2309,36 @@ export function calcanealFracture(side: Side, m: { depression?: number; tilt?: n
       { planes: [] },
     ],
   };
+}
+
+/** Sanders 分類の 3 本の線 (かかとの座標の l)。A・B は後距踵関節面を 3 等分し、C は内側の縁 (推定) */
+export const SANDERS_LINES = { A: -0.7, B: -6.3, C: -12 } as const;
+export type SandersType = "I" | "IIA" | "IIB" | "IIC" | "IIIAB" | "IV";
+/** 図で外れた骨片に付ける色: 外側から順に */
+export const SANDERS_TINTS = ["#8fc1e3", "#e9b949", "#d98e73"] as const;
+/**
+ * 踵骨関節内骨折の Sanders 分類。後距踵関節面を通る骨折線の数と場所で分ける。内側の骨片 (載距突起側) は距骨に付いて残り、外側の骨片が沈む。
+ * 骨片の厚さと沈む量は推定。
+ */
+export function sandersFracture(side: Side, type: SandersType): FractureSpec {
+  const { A, B, C } = SANDERS_LINES;
+  const lateral = (k: number): CutPlane => ({ n: [1, 0, 0], k });
+  const layer = (down: number): CutPlane[] => [{ n: [0, 1, 0], k: -15 - down }, { n: [0, 0, 1], k: -19 }, { n: [0, 0, -1], k: -12 }];
+  const part = (at: CutPlane[], tint: string, down: number, tilt: number, pivot: Local): FragmentSpec[] => [
+    { planes: [...at, ...layer(0)], tint, pivot, rotate: [0, 0, tilt], shift: [0, -down, 0] },
+    // 沈んだ骨片が、下の骨に重ならないようにする
+    ...(down ? [{ planes: [...at, ...layer(down + 1)], removed: true }] : []),
+  ];
+  const [blue, gold, red] = SANDERS_TINTS;
+  const pieces: Record<SandersType, () => FragmentSpec[]> = {
+    I: () => [...part([lateral(A)], blue, 0, 0, [2, -6, -7]), ...part([lateral(B)], gold, 0, 0, [-3, -6, -7])],
+    IIA: () => part([lateral(A)], blue, 5, -8, [2, -6, -7]),
+    IIB: () => part([lateral(B)], blue, 5, -8, [0, -6, -7]),
+    IIC: () => part([lateral(C)], blue, 5, -6, [-3, -6, -7]),
+    IIIAB: () => [...part([lateral(A)], blue, 3, -12, [2, -6, -7]), ...part([lateral(B)], gold, 7, 4, [-3, -6, -7])],
+    IV: () => [...part([lateral(A)], blue, 4, -13, [2, -6, -7]), ...part([lateral(B)], gold, 8, 3, [-3, -6, -7]), ...part([lateral(C)], red, 5, -4, [-9, -8, -7])],
+  };
+  return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [...pieces[type](), { planes: [] }] };
 }
 
 /** 踵骨結節の裂離骨折 (くちばし型) の骨折面: 後距踵関節面のうしろから、結節の後面のアキレス腱の付着部の下へ抜ける (推定) */

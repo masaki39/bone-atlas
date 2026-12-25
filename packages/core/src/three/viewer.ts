@@ -512,6 +512,7 @@ export class AtlasViewer {
           up.crossVectors(d, new THREE.Vector3(1, 0, 0)).normalize();
           if (up.y < 0) up.negate();
         }
+        if (section.plane && section.turn) up.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(section.turn));
         p.addScaledVector(up, section.offset ?? 0);
       }
       plane = new THREE.Plane().setFromNormalAndCoplanarPoint(up.negate().transformDirection(this.root.matrixWorld), this.root.localToWorld(p));

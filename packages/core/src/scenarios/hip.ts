@@ -6,7 +6,7 @@ import { bowedFemur } from "../osteogenesis";
 import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
-import { vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { herringFemur, type HerringGroup, vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -157,6 +157,15 @@ const slipped: SceneSpec = { fractures: [SLIP], soft: none, ghost: ["hip_L"], ov
 const necrotic: SceneSpec = { fractures: [femoralHeadNecrosis("L")], soft: none };
 const NECROSIS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L"];
 const CORE_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "klein1_L"];
+
+/** ARCO 分類 (2019 年改訂)。IV 期は関節のすき間も狭まる */
+const arco = (stage: "I" | "II" | "IIIA" | "IIIB" | "IV"): SceneSpec => ({
+  soft: { ...none, hips: [{ side: "L", ...(stage === "IV" && { wear: 1, femurSpurs: 0.8, rimSpurs: 0.8 }) }] },
+  showResected: false,
+  fractures: [femoralHeadNecrosis("L", { mri: stage === "I", collapse: { I: 0, II: 0, IIIA: 1.5, IIIB: 4, IV: 5 }[stage], ...(stage === "IV" && { up: 4.5 }) })],
+});
+/** Herring の外側柱分類 */
+const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
 /** 大腿骨寛骨臼インピンジメント (FAI) */
 const FAI_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "acetabular_edge_L"];
@@ -1160,6 +1169,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "arco-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    classification: true,
+    name_ja: "ARCO 分類 (大腿骨頭壊死症、2019 年改訂)",
+    name_en: "ARCO staging of femoral head osteonecrosis (2019 revision)",
+    summary: "壊死がどの検査で見えるか、骨頭がつぶれているかで進み方を分ける。左股関節の前額断を前から見た図で、青い範囲は MRI だけでわかる壊死、紫は X 線でもわかる壊死、水色の帯は臼蓋の軟骨。",
+    points: ["I 期: X 線は正常。MRI の T1 強調像で、線状の低信号が出る", "II 期: X 線にも変化 (骨硬化や嚢胞など) が出るが、骨頭は丸いまま", "IIIA 期: 軟骨の下の骨が折れ、骨頭の落ち込みが 2 mm 以下", "IIIB 期: 骨頭の落ち込みが 2 mm を超える", "IV 期: 変形性股関節症が加わる", "2019 年の改訂で、0 期がなくなり、III 期が落ち込みの深さで 2 つに分かれた。壊死の場所と大きさの細分類は入っていない", "つぶれる前 (I・II 期) は骨頭を残す治療、IV 期は人工股関節が主な選択肢になる"],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: { ...none, hips: [{ side: "L" }] } },
+    steps: () => (["I", "II", "IIIA", "IIIB"] as const).map(arco),
+    after: arco("IV"),
+    stepLabels: ["I 期: MRI だけの変化", "II 期: X 線にも変化", "IIIA 期: 落ち込み 2 mm 以下", "IIIB 期: 落ち込みが 2 mm を超える", "IV 期: 変形性股関節症"],
+    beforeLabel: "正常",
+    afterLabel: "IV 期",
+    assumptions: ["壊死の広さと形、落ち込む量の例 (IIIA 1.5 mm、IIIB 4 mm、IV 5 mm)", "IV 期の骨棘の大きさ、軟骨のすり減り、大腿骨が上へ寄る量 (4.5 mm)", "軟骨の下の骨折線は描いていない", "すべての人が IV 期まで進むわけではない"],
+    en: {
+      name: "ARCO staging of femoral head osteonecrosis (2019 revision)",
+      summary: "Stages follow which tests show the necrosis and whether the head has collapsed. A coronal section of the left hip seen from the front. The blue area is necrosis visible only on MRI, purple is necrosis also visible on radiographs, and the light blue band is the cartilage of the socket.",
+      points: ["Stage I: radiographs are normal; T1-weighted MRI shows a low-signal band", "Stage II: radiographs also change (sclerosis, cysts), but the head stays round", "Stage IIIA: the bone under the cartilage has fractured and the head is depressed by 2 mm or less", "Stage IIIB: the head is depressed by more than 2 mm", "Stage IV: osteoarthritis has developed", "The 2019 revision removed stage 0 and split stage III by the depth of depression. It does not subdivide by site or size", "Before collapse (stages I and II) treatment aims to keep the head; in stage IV hip replacement is the main option"],
+      steps: ["Stage I: MRI changes only", "Stage II: radiographic changes", "Stage IIIA: depression of 2 mm or less", "Stage IIIB: depression over 2 mm", "Stage IV: osteoarthritis"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage IV",
+      assumptions: ["The extent and shape of the necrosis and the example depressions (IIIA 1.5 mm, IIIB 4 mm, IV 5 mm)", "The size of the bone spurs, the cartilage loss and the upward shift of the femur (4.5 mm) in stage IV", "The fracture line under the cartilage is not drawn", "Not everyone progresses to stage IV"],
+    },
+  },
+  {
     id: "femoral-head-insufficiency-fracture",
     category: "trauma",
     topic: "injury",
@@ -1672,6 +1713,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Healed with deformity",
       assumptions: ["How the epiphysis flattens and widens, the borders of the pillars and how far the head moves (4 mm outward)", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn", "Real fragmentation is irregular, with dense and resorbed bone side by side, and the extent of necrosis varies", "Cartilage is not drawn. A child's femoral head is covered by thick cartilage"],
+    },
+  },
+  {
+    id: "herring-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    classification: true,
+    name_ja: "Herring 分類 (ペルテス病の外側柱分類)",
+    name_en: "Herring lateral pillar classification of Perthes disease",
+    summary: "骨端がいくつにも割れて見える分節期に、外側の柱 (黄) の高さがどれだけ残っているかで分ける。左股関節の前額断を前から見た図で、紫は中央と内側の骨端。",
+    points: ["A 群: 外側の柱は保たれている", "B 群: 外側の柱の高さが、もとの 50% を超えて残る", "B/C 境界群 (2004 年に追加): 柱がとても細い、骨化がとぼしい、または中央の柱より低いが、高さは約 50% 以上残る", "C 群: 外側の柱の高さが、もとの 50% より低くなる", "見通しは A 群がもっともよく、C 群がもっとも悪い。B/C 境界群は B と C の中間", "26 人の小児整形外科医の一致は良好 (重み付き κ 0.64) だったが、B/C 境界群では 42% にとどまった"],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: perthes({ stage: "necrosis" }),
+    steps: () => (["A", "B", "BC"] as const).map(herring),
+    after: herring("C"),
+    stepLabels: ["A 群: 外側の柱が保たれる", "B 群: 50% を超えて残る", "B/C 境界群: 約 50%", "C 群: 50% より低い"],
+    beforeLabel: "壊死期 (分節期の前)",
+    afterLabel: "C 群",
+    assumptions: ["群を並べて見せるための図で、A 群から C 群へ順に進むという意味ではない", "外側の柱の幅と、残る高さの例 (約 75%・60%・35%)、骨端の割れ方", "B/C 境界群は、3 つの条件のうち、柱が低くなるものだけを描いた", "骨は大人のモデルを使い、軟骨は描いていない"],
+    en: {
+      name: "Herring lateral pillar classification of Perthes disease",
+      summary: "In the fragmentation stage, when the epiphysis appears broken up, hips are grouped by how much height remains in the lateral pillar (yellow). A coronal section of the left hip seen from the front. The central and medial epiphysis is purple.",
+      points: ["Group A: the lateral pillar is kept", "Group B: more than 50% of the original height of the lateral pillar remains", "B/C border group (added in 2004): the pillar is very narrow, poorly ossified or lower than the central pillar, but keeps about 50% of its height or more", "Group C: the lateral pillar has lost more than 50% of its height", "The outlook is best in group A and worst in group C, with the B/C border group in between", "Agreement among 26 pediatric orthopedic surgeons was good overall (weighted κ 0.64) but only 42% for the B/C border group"],
+      steps: ["Group A: lateral pillar kept", "Group B: more than 50% remains", "B/C border: about 50%", "Group C: less than 50% remains"],
+      beforeLabel: "Necrotic stage (before fragmentation)",
+      afterLabel: "Group C",
+      assumptions: ["The groups are shown side by side; a hip does not progress from group A to group C", "The width of the lateral pillar, the example heights (about 75%, 60% and 35%) and how the epiphysis is divided", "Of the three criteria for the B/C border group, only a lowered pillar is drawn", "The bones are an adult model and the cartilage is not drawn"],
     },
   },
   {
