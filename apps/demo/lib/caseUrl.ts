@@ -12,6 +12,10 @@ const VIEW_NAMES: readonly ViewName[] = ["anterior", "posterior", "right", "left
 
 export const casePath = (id: string) => `/cases/${id}`;
 
+/** プログラム向けのデータ (中身は caseData.ts) */
+export const DATA_INDEX = "/data/cases.json";
+export const dataPath = (id: string) => `/data/cases/${id}.json`;
+
 /** 古い形の /cases?id=<id> も読む。 */
 export function readCaseUrl(pathname: string, params: { get(name: string): string | null }): CaseUrl {
   const view = params.get("view");
