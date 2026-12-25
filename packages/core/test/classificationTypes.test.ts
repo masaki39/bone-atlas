@@ -1,6 +1,7 @@
+import { MEASURES } from "../src/measures";
 import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
-import { ao22Fracture, ao34Fracture, COUGHLIN, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
+import { ao12Fracture, ao22Fracture, ao34Fracture, COUGHLIN, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
 import { CATTERALL_EXTENT } from "../src/fracture";
 import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
@@ -738,5 +739,19 @@ describe("型を並べる分類", () => {
     expect(of.map((f) => f.length)).toEqual([2, 2, 2, 2, 3, 5]);
     const apart = of.map((f) => { const u = f.map((x) => x.shift?.[1] ?? 0); return Math.max(...u) - Math.min(...u); });
     expect(apart.map((x) => x > 5)).toEqual([true, false, false, true, true, true]);
+  });
+  it("AO/OTA 12: 間の骨片の数が、前腕の分類と同じ", () => {
+    const n = (["A1", "A2", "A3", "B2", "B3", "C2", "C3"] as const).map((t) => ao12Fracture("L", t)[0].fragments.filter((x) => x.tint).length);
+    expect(n).toEqual([0, 0, 0, 1, 3, 1, 3]);
+  });
+  it("外反母趾の重症度: 計測した角度が、それぞれの区分に入る", () => {
+    const stages = scenarioStages(SCENARIOS.find((x) => x.id === "hallux-valgus-classification")!);
+    const range = [[0, 15, 0, 9], [15, 20, 9, 11], [20, 40, 11, 16], [40, 60, 16, 25]];
+    stages.forEach((spec, i) => {
+      const g = posedLookup(atlas, {}, [], spec.fractures);
+      const [hva, ima] = ["HVA-L", "IMA-L"].map((id) => MEASURES.find((m) => m.id === id)!.compute(g)!);
+      const [a, b, c, d] = range[i];
+      expect(hva > a && hva < b && ima > c && ima < d).toBe(true);
+    });
   });
 });

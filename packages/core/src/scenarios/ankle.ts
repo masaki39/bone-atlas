@@ -56,6 +56,9 @@ const TOES_FOCUS = ["metatarsal1_base_L", "metatarsal2_base_L", "hallux_neck_L",
 const SESAMOID_FOCUS = ["metatarsal1_base_L", "hallux_neck_L", "metatarsal2_head_L"];
 const sesamoids = (state: { torn?: boolean; released?: boolean; moved?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "halluxSesamoids", side: "L", ...state }] });
 const TOES_HIDDEN = [...OTHER_FOOT, "tibia_L", "fibula_L"];
+/** 外反母趾の重症度。第 1 中足骨の開きと母趾の傾き (もとの向きからの度)。角度が Mann–Coughlin の区分に入るように決めた */
+const HV_GRADES = { normal: { adduction: 0, valgus: -6 }, mild: { adduction: 5, valgus: -3 }, moderate: { adduction: 9, valgus: 5 }, severe: { adduction: 14, valgus: 15 } };
+const hvGrade = (grade: keyof typeof HV_GRADES): SceneSpec => ({ ...TOES, fractures: halluxValgus("L", HV_GRADES[grade]) });
 const bunion: SceneSpec = { ...TOES, fractures: halluxValgus("L", { adduction: 8, valgus: 9 }) };
 
 /** リウマチの前足部 (左) を上から見る */
@@ -1253,6 +1256,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The shape, size and position of both sesamoids, which the source model lacks", "The course and thickness of the tendons, and the number and position of the sutures"],
+    },
+  },
+  {
+    id: "hallux-valgus-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    classification: true,
+    name_ja: "外反母趾の重症度 (Mann–Coughlin、左)",
+    name_en: "Severity of hallux valgus (Mann–Coughlin, left)",
+    summary: "足を上から見て、母趾の傾き (外反母趾角、HVA) と、第 1・第 2 中足骨の開き (中足骨間角、IMA) で 3 つに分ける。",
+    points: ["正常: HVA 15° 未満、IMA 9° 未満", "軽度: HVA 20° 未満、IMA 11° 未満", "中等度: HVA 20〜40°、IMA 11〜16°", "重度: HVA 40° を超え、IMA 16° を超える", "手術の方法を選ぶ目安に使う。軽度は中足骨の先の骨切り、中等度からは根元の骨切り、重度では関節固定も候補になる", "境の角度は文献によって違う。46 の研究を集めた調査では、同じ IMA 14° が軽度にも中等度にも重度にもなりえた"],
+    groups: ["foot"],
+    focus: TOES_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: m("HVA-L", "IMA-L"),
+    before: hvGrade("normal"),
+    steps: () => (["mild", "moderate"] as const).map(hvGrade),
+    after: hvGrade("severe"),
+    stepLabels: ["軽度", "中等度", "重度"],
+    beforeLabel: "正常",
+    afterLabel: "重度",
+    assumptions: ["それぞれの角度 (HVA・IMA) は、区分の中から選んだ値。画面の計測値で確かめられる", "このモデルの足はもともと HVA が約 16° あるので、正常の図では母趾を 6° 戻した", "第 1 中足骨は根元を中心に開き、母趾は付け根で傾くとした。母趾の回内、種子骨のずれ、骨頭の内側の出っ張りの増殖、ほかの趾の変形は描いていない"],
+    en: {
+      name: "Severity of hallux valgus (Mann–Coughlin, left)",
+      summary: "The foot is seen from above. Three grades are told apart by the lean of the big toe (hallux valgus angle, HVA) and the spread of the first two metatarsals (intermetatarsal angle, IMA).",
+      points: ["Normal: HVA under 15° and IMA under 9°", "Mild: HVA under 20° and IMA under 11°", "Moderate: HVA 20–40° and IMA 11–16°", "Severe: HVA over 40° and IMA over 16°", "It guides the choice of operation: an osteotomy near the head of the metatarsal for mild deformity and near the base from moderate deformity on, with fusion as another option when severe", "The cut-offs differ between sources. In a review of 46 studies, an IMA of 14° could count as mild, moderate or severe"],
+      steps: ["Mild", "Moderate", "Severe"],
+      beforeLabel: "Normal",
+      afterLabel: "Severe",
+      assumptions: ["The angles (HVA and IMA) are picked from within each grade and can be read from the measurements on screen", "The foot of this model has an HVA of about 16° to begin with, so the toe is turned back by 6° for the normal picture", "The first metatarsal is turned about its base and the toe about its joint. Pronation of the toe, displacement of the sesamoids, bony overgrowth of the head and deformity of the other toes are not drawn"],
     },
   },
   {

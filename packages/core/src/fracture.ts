@@ -6767,6 +6767,14 @@ export function ao42Fracture(side: Side, type: AoShaftType): FractureSpec[] {
   const distal: FragmentSpec = { planes: [], shift: [0, -1.4, 0] };
   return [{ bone: `tibia_${side}`, fragments: shaftPieces(TIBIAL_TUBE, type, distal) }, ...movedFoot(side, distal)];
 }
+/** 上腕骨の骨幹。らせんは後内側から始まって 1 周する */
+const HUMERAL_TUBE: ShaftTube = { l: 17.3, a: -0.6, level: -150, spiral: 125, corners: [[-113, 10.2], [43, 12.2], [145, 12], [247, 10.2]] };
+/** 上腕骨骨幹部骨折の AO/OTA 分類 (12、2018 年版)。遠位の骨片と一緒に前腕と手も動く */
+export function ao12Fracture(side: Side, type: AoShaftType): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], shift: [0, -1.4, 0] };
+  const frame = `humerus_${side}`;
+  return [{ bone: frame, fragments: shaftPieces(HUMERAL_TUBE, type, distal) }, ...["ulna", "radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [distal] }))];
+}
 /** 大腿骨骨幹部骨折の AO/OTA 分類 (32、2018 年版)。膝から下は動かさない */
 export function ao32Fracture(side: Side, type: AoShaftType): FractureSpec {
   return { bone: `femur_${side}`, fragments: shaftPieces(FEMORAL_TUBE, type, { planes: [], shift: [0, -1.4, 0] }) };
