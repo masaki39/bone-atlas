@@ -1,7 +1,7 @@
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
-import { stiffKneeFlexion } from "../fracture";
+import { KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
@@ -147,6 +147,7 @@ const EMINENCE_FOCUS = ["acl_femur_L", "tibial_tuberosity_L", "meniscus_medial6_
 const eminence = (amount?: number): SceneSpec => ({ soft: none, ghost: ["femur_L"], ...(amount !== undefined && { fractures: [tibialEminenceFracture("L", amount)] }), jointLigaments: [{ kind: "acl", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] });
 
 /** Meyers–McKeever 分類 (左)。骨片の下とうしろの蝶番が見えるように、矢状断で見る */
+const kellgren = (grade?: KellgrenGrade): SceneSpec => ({ soft: none, ...(grade && { fractures: kneeTibia("L", KELLGREN[grade]), implants: [{ kind: "kneeSpurs", side: "L", size: KELLGREN[grade].spur }] }) });
 const meyers = (type?: 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "acl", side: "L" }],  ...(type && { fractures: [meyersFracture("L", type)] }) });
 
 /** ベーカー嚢胞 (左)。膝のうしろから見る */
@@ -1037,6 +1038,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Original shape",
       afterLabel: "Osteoarthritis",
       assumptions: ["The 3° of varus from joint space narrowing and the 5° of varus in the proximal tibia are chosen for illustration", "Cartilage, menisci and osteophytes are not drawn"],
+    },
+  },
+  {
+    id: "kellgren-lawrence-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    classification: true,
+    name_ja: "Kellgren–Lawrence 分類 (変形性膝関節症、左)",
+    name_en: "Kellgren–Lawrence classification of knee osteoarthritis (left)",
+    summary: "変形性膝関節症の進み方を、立って撮った X 線の骨棘と関節のすき間で 0〜4 に分ける。左膝を前から見た図で、内側 (画面の左) が傷む形。オレンジが骨棘。",
+    points: ["グレード 0: 変化なし", "グレード 1 (疑い): 骨棘があるかもしれない程度", "グレード 2 (軽度): はっきりした骨棘。すき間は狭まっているかもしれない程度", "グレード 3 (中等度): 骨棘が増え、すき間がはっきり狭まる。骨が硬く写る (硬化)", "グレード 4 (重度): 大きな骨棘、すき間の消失、強い硬化、骨の端の変形", "グレード 2 以上を変形性膝関節症とすることが多いが、2 の決め方は研究によって違う", "整形外科医と放射線科医の一致は中くらい (κ 0.60)"],
+    groups: GROUPS,
+    focus: KNEE,
+    hidden: [...RIGHT_KNEE, "patella_L"],
+    view: "anterior",
+    measures: [],
+    before: kellgren(),
+    steps: () => ([1, 2, 3] as const).map(kellgren),
+    after: kellgren(4),
+    stepLabels: ["グレード 1: 疑い", "グレード 2: はっきりした骨棘", "グレード 3: すき間が狭まる", "グレード 4: 大きな骨棘と変形"],
+    beforeLabel: "グレード 0",
+    afterLabel: "グレード 4",
+    assumptions: ["内側型を例にした図。すべての膝がグレード 4 まで進むわけではない", "骨棘の位置と大きさ、内側のすき間が狭まる角度 (0.4・0.8・2.2・4°)、脛骨の内反 (グレード 3 で 1°、4 で 3°)", "骨の硬化・嚢胞・軟骨・半月板は描いていない。膝蓋骨は外してある"],
+    en: {
+      name: "Kellgren–Lawrence classification of knee osteoarthritis (left)",
+      summary: "Knee osteoarthritis is graded from 0 to 4 on standing radiographs by bone spurs and the joint space. The left knee is seen from the front with wear on the inner side (left of the picture). Spurs are orange.",
+      points: ["Grade 0: no change", "Grade 1 (doubtful): possible bone spurs", "Grade 2 (mild): definite spurs, with possible narrowing of the joint space", "Grade 3 (moderate): more spurs and definite narrowing, with denser bone (sclerosis)", "Grade 4 (severe): large spurs, marked narrowing, severe sclerosis and deformed bone ends", "Grade 2 or more is often taken as osteoarthritis, but studies define grade 2 differently", "Agreement between orthopedic surgeons and radiologists was moderate (κ 0.60)"],
+      steps: ["Grade 1: doubtful", "Grade 2: definite spurs", "Grade 3: joint space narrows", "Grade 4: large spurs and deformity"],
+      beforeLabel: "Grade 0",
+      afterLabel: "Grade 4",
+      assumptions: ["The inner side is used as the example. Not every knee progresses to grade 4", "The position and size of the spurs, the narrowing angle on the inner side (0.4, 0.8, 2.2 and 4°) and the varus of the tibia (1° in grade 3 and 3° in grade 4)", "Sclerosis, cysts, cartilage and menisci are not drawn, and the patella is removed"],
     },
   },
   {
@@ -4722,7 +4755,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     points: [
       "関節を残せるのが利点。掻き出すだけでは再発が多いので、高速ドリルで壁を削り、薬剤やセメントを加える",
       "高速ドリル・セメント・フェノールを使うと、掻き出すだけの場合より再発がほぼ半分に減るという総説がある。一方、掻爬とセメントの 90 例で 42% が再発したという報告もある",
-      "セメントはすぐ体重を支えられ、固まるときの熱が残った腫瘍細胞を減らすとされる。境目に透ける部分が出れば再発に気づきやすい",
+      "セメントはすぐ体重を支えられ、固まるときの熱が残った腫瘍細胞を減らすともいわれるが、確かめられてはいない。境目に透ける部分が出れば再発に気づきやすい",
       "デノスマブは、切除できない腫瘍などに使う。掻爬の前に使うと再発が増えるという報告が多い",
       "関節や骨の外まで壊れているときは、切除して人工関節などで作り直す",
       "再発の多くは早い時期に起こるので、肺とともに定期的に調べる",
@@ -4745,7 +4778,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       points: [
         "The joint is preserved. Scraping alone leaves a high risk of recurrence, so the wall is burred and chemicals or cement are added",
         "One review found that a high-speed burr, cement or phenol roughly halved recurrence compared with scraping alone. In another series, 42% of 90 patients treated with curettage and cement had a recurrence",
-        "Cement supports weight at once, and its heat while setting is thought to kill remaining tumour cells. A lucent zone at its edge makes recurrence easier to see",
+        "Cement supports weight at once, and its heat while setting may kill remaining tumor cells, though this is unproven. A lucent zone at its edge makes recurrence easier to see",
         "Denosumab is used for tumours that cannot be removed. Many reports found more recurrence when it was given before curettage",
         "If the joint or the soft tissue outside the bone is destroyed, the bone is resected and rebuilt, for example with a tumour prosthesis",
         "Most recurrences come early, so the site and the lungs are checked regularly",

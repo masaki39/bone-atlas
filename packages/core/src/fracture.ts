@@ -143,7 +143,7 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
 
 /** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`、`protrude`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist, stretch, shrink, waist, neck, protrude, bow } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, stretch, shrink, waist, neck, protrude, bow, hollow } = spec;
   if (shrink && (shrink.length !== 1 || shrink.width !== 1)) {
     const [l, u, a] = sub(toLocal(f, p), shrink.center);
     p = fromLocal(f, add(shrink.center, [l * shrink.width, u * shrink.length, a * shrink.width]));
@@ -199,6 +199,14 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
       // center を決めた膨らみは、範囲の外の点 (骨の中のアンカーなど) を動かさないように縁でならす
       const edge = bump.center ? Math.min(1, t * 4) : 1;
       if (top > r) p = fromLocal(f, add(c, scale(q, 1 + ((top - r) * bump.amount * edge) / r)));
+    }
+  }
+  if (hollow?.amount) {
+    const local = toLocal(f, p);
+    if (Math.hypot(...sub(local, hollow.near.center)) < hollow.near.radius) {
+      const [q, d] = [sub(local, hollow.center), normalize(hollow.dir)];
+      const [along, inside] = [dot(q, d), hollow.radius ** 2 - dot(q, q)];
+      if (inside > 0) p = fromLocal(f, add(local, scale(d, hollow.amount * (Math.sqrt(along * along + inside) - along))));
     }
   }
   if (protrude?.amount) {
@@ -346,6 +354,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const shrink = b?.shrink ?? a?.shrink;
     const size = (k: "length" | "width") => (a?.shrink?.[k] ?? 1) + ((b?.shrink?.[k] ?? 1) - (a?.shrink?.[k] ?? 1)) * t;
     const protrude = b?.protrude ?? a?.protrude;
+    const [holeA, holeB] = [a?.hollow ?? b?.hollow, b?.hollow ?? a?.hollow];
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
       const [x, y] = [flatA, flatB].map((s) => (s ? s[k] * s.amount : 0));
@@ -365,6 +374,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
       ...(shrink && { shrink: { ...shrink, length: size("length"), width: size("width") } }),
       ...(neck && { neck: { ...neck, angle: (a?.neck?.angle ?? 0) + ((b?.neck?.angle ?? 0) - (a?.neck?.angle ?? 0)) * t } }),
+      ...(holeA && holeB && { hollow: { ...holeB, center: mix(holeA.center, holeB.center, t), radius: holeA.radius + (holeB.radius - holeA.radius) * t, amount: (a?.hollow?.amount ?? 0) + ((b?.hollow?.amount ?? 0) - (a?.hollow?.amount ?? 0)) * t } }),
       ...(protrude && { protrude: { ...protrude, amount: (a?.protrude?.amount ?? 0) + ((b?.protrude?.amount ?? 0) - (a?.protrude?.amount ?? 0)) * t } }),
       ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),
       ...(tether && { tether: { ...tether, amount: (a?.tether?.amount ?? 0) + ((b?.tether?.amount ?? 0) - (a?.tether?.amount ?? 0)) * t } }),
@@ -1908,6 +1918,28 @@ export function shoulderOsteoarthritis(side: Side, m: { worn?: number; spur?: nu
     bump: { center: [-9, -20, 0], dir: [-0.35, -0.94, 0], half: 60, radius: 13, rise: 8, swell: true, amount: m.spur ?? 0, fine: true },
     fragments: [...(m.cut ? [{ planes: TSA_CUT, removed: true, shift }] : []), { planes: [], shift }],
   };
+}
+
+export type WalchType = "A1" | "A2" | "B1" | "B2" | "B3" | "C" | "D";
+/** Walch 分類の、骨頭の動きと、関節窩を削る球 (上腕骨の座標系、mm。どれも推定)。center: 球の中心、radius: 半径。C 型は、面が後ろへ傾いた形を大きな球で作る */
+const WALCH: Record<WalchType, { head: Local; center: Local; radius: number }> = {
+  A1: { head: [-1.5, 0, 0], center: [-1.6, -3, -0.5], radius: 23.2 },
+  A2: { head: [-6.5, 0, 0], center: [-6.8, -3, -0.5], radius: 23.2 },
+  B1: { head: [-0.6, 0, -5], center: [0.2, -3, -5], radius: 21.5 },
+  B2: { head: [-4.6, 0, -8], center: [-5, -3, -8.5], radius: 22.2 },
+  B3: { head: [-7.5, 0, -8.5], center: [-6.5, -3, -9.5], radius: 25 },
+  C: { head: [-10, 0, -9.6], center: [5.4, -3, -16.7], radius: 40 },
+  D: { head: [-1.6, 0, 6], center: [-1.6, -3, 6.5], radius: 23 },
+};
+
+/** 変形性肩関節症の関節窩の形 (Walch 分類の改訂版)。骨頭が寄った所に合わせて、関節窩の面がすり減る */
+export function walchGlenoid(side: Side, type: WalchType): FractureSpec[] {
+  const { head, center, radius } = WALCH[type];
+  const bone = `humerus_${side}`;
+  return [
+    { bone, osteotomy: true, fragments: [{ planes: [], shift: head }] },
+    { bone: `scapula_${side}`, frame: bone, osteotomy: true, hollow: { center, radius, dir: [-1, 0, 0], near: { center: [-25, -3, -1], radius: 25 }, amount: 1 }, fragments: [{ planes: [] }] },
+  ];
 }
 
 // ------------------------------------------------------------ 肩関節の前方脱臼
@@ -4851,6 +4883,39 @@ export function transverseAcetabularFracture(side: Side, m: { displaced?: number
   ];
 }
 
+export type LetournelType = "PW" | "PC" | "AW" | "AC" | "T" | "PCPW" | "TPW" | "TT" | "ACPHT" | "BC";
+/** 後柱: 大坐骨切痕から寛骨臼と閉鎖孔を通り、坐骨恥骨枝へ抜ける線のうしろ (推定) */
+const WHOLE_POSTERIOR_COLUMN: CutPlane[] = [{ n: [0, 0, -1], k: 3 }, { n: [0, -0.94, -0.342], k: -14 }];
+/** 前柱: 腸骨の前縁から寛骨臼と恥骨の枝を通る線の前 (推定) */
+const WHOLE_ANTERIOR_COLUMN: CutPlane[] = [{ n: [0, -0.42, 0.907], k: -4 }];
+/** 前壁: 前柱のうち、寛骨臼の前の縁の台形の部分だけ (推定) */
+const ANTERIOR_WALL: CutPlane[] = [{ n: [0, 0, 1], k: 8 }, { n: [0, 1, 0], k: -14 }, { n: [0, -1, 0], k: -20 }, { n: [1, 0, 0], k: -34 }];
+export const LETOURNEL_TINT = { posterior: "#5b9bd5", anterior: "#e8a33d", wall: "#d9534f", anteriorWall: "#b07cc6", lower: "#7bbf6a" };
+
+/** 寛骨臼骨折の Judet–Letournel 分類 (基本 5 型と、組み合わせ 5 型)。骨片は見分けられる程度に離す (推定) */
+export function letournelFracture(side: Side, type: LetournelType): FractureSpec[] {
+  const bone = `hip_${side}`;
+  const c = LETOURNEL_TINT;
+  const wall: FragmentSpec = { planes: POSTERIOR_WALL, pivot: scale(WALL_BEHIND, 28), rotate: [0, 8, 0], shift: add(scale(WALL_BEHIND, 9), scale(WALL_OPENING, 3)), tint: c.wall };
+  const back: FragmentSpec = { planes: WHOLE_POSTERIOR_COLUMN, shift: [-6, -2, -6], tint: c.posterior };
+  const rest: FragmentSpec = { planes: [] };
+  const lower: FragmentSpec = { planes: BELOW_ROOF, shift: [-5, -5, 0], tint: c.lower };
+  const split: FragmentSpec[] = [{ planes: [...BELOW_ROOF, T_STEM], shift: [-6, -5, -6], tint: c.posterior }, { ...lower, shift: [-4, -5, 3], tint: c.anterior }];
+  const fragments: Record<LetournelType, FragmentSpec[]> = {
+    PW: [wall],
+    PC: [back],
+    AW: [{ planes: ANTERIOR_WALL, shift: [-2, 0, 7], tint: c.anteriorWall }],
+    AC: [{ planes: WHOLE_ANTERIOR_COLUMN, shift: [-3, 1, 7], tint: c.anterior }],
+    T: [lower],
+    PCPW: [wall, back],
+    TPW: [wall, lower],
+    TT: split,
+    ACPHT: [{ planes: LOW_ANTERIOR_COLUMN, shift: [-3, 1, 7], tint: c.anterior }, { planes: HEMITRANSVERSE, shift: [-3, -6, -2], tint: c.posterior }],
+    BC: [{ planes: STABLE_ILIUM }, { planes: [{ n: [0, 0, -1], k: 42 }, { n: [0, 1, 0], k: 14 }] }, { planes: [POSTERIOR_COLUMN], shift: [-7, -4, -5], tint: c.posterior }, { planes: [], shift: [-5, -4, 4], tint: c.anterior }],
+  };
+  return [{ bone, fragments: type === "BC" ? fragments.BC : [...fragments[type], rest] }];
+}
+
 /** T 型骨折の縦の線 (推定): 寛骨臼の底から閉鎖孔を通り、坐骨恥骨枝を割って前柱と後柱に分ける面 */
 const T_STEM: CutPlane = { n: [0, 0, -1], k: 0 };
 
@@ -5281,6 +5346,22 @@ export function kneeTibia(side: Side, { varus = 0, narrowing = 0, correction = 0
     { bone: `fibula_${side}`, bend, osteotomy: true, fragments: [rest] },
   ];
 }
+
+export type KellgrenGrade = 1 | 2 | 3 | 4;
+/** 膝の関節の縁の骨棘: 付く骨、位置 (その骨の座標系。骨の縁に合わせた点)、形の比 */
+export const KNEE_SPURS: readonly ["femur" | "tibia", Local, Local][] = [
+  ["tibia", [-36.3, -2.2, 0], [1.1, 0.7, 2]],
+  ["femur", [-33, -402, -28], [1.1, 0.7, 2]],
+  ["tibia", [36.6, -2, 3], [0.9, 0.6, 1.6]],
+  ["femur", [39.6, -396, -30], [0.9, 0.6, 1.6]],
+];
+/** Kellgren–Lawrence 分類の、内側のすき間が狭まる角度・内反 (度) と、骨棘の大きさ (mm)。どれも推定 */
+export const KELLGREN: Record<KellgrenGrade, { narrowing: number; varus: number; spur: number }> = {
+  1: { narrowing: 0.4, varus: 0, spur: 1.4 },
+  2: { narrowing: 0.8, varus: 0, spur: 3 },
+  3: { narrowing: 2.2, varus: 1, spur: 4.6 },
+  4: { narrowing: 4, varus: 3, spur: 6.5 },
+};
 
 /** 脛骨の部品のゆるみで、内側へ沈む支点 (外側の縁、受け皿の底の高さ) と、骨との間のすき間 (mm)、再置換で内側の欠損を埋める金属の厚さと外側の端 (mm)。いずれも推定 */
 const LATERAL_EDGE: Local = [34, (TRAY.k - 34 * TRAY.n[0]) / TRAY.n[1], 0];
