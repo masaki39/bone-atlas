@@ -1484,6 +1484,10 @@
 | Walch 分類 | A1〜D 型、B3 の 15°・70%、登録 37,965 件の割合、A1 と B1 の境 | B2・B3 の定義、割合 (件数から計算)、A1 と B1 の境は一致 (全文)。A1・A2・B1 と、C 型の 25° は抜粋。D 型は一般的な知識。原著 (Walch 1999、Bercik 2016) は未照合 | [PMC8282138](https://pmc.ncbi.nlm.nih.gov/articles/PMC8282138/)・[PMC12145053](https://pmc.ncbi.nlm.nih.gov/articles/PMC12145053/)・[PMC13777884](https://pmc.ncbi.nlm.nih.gov/articles/PMC13777884/)・[PMC12969669](https://pmc.ncbi.nlm.nih.gov/articles/PMC12969669/) | `walch-classification` |
 | Kellgren–Lawrence 分類 | 0〜4 の定義、グレード 2 の決め方の違い、κ 0.60 | 一致 (全文。κ は 0.598)。原著 (Kellgren 1957) は未照合 | [PMC13150102](https://pmc.ncbi.nlm.nih.gov/articles/PMC13150102/)・[PMC8724325](https://pmc.ncbi.nlm.nih.gov/articles/PMC8724325/)・[PMC12964767](https://pmc.ncbi.nlm.nih.gov/articles/PMC12964767/) | `kellgren-lawrence-classification` |
 | 寛骨臼・肩・膝の分類の図の形 | 骨折線の位置と骨片を離した量、関節窩のすり減りの深さと骨頭の動き、骨棘の位置と大きさ・狭まる角度 | 推定 | — | `letournel-classification` `walch-classification` `kellgren-lawrence-classification` |
+| Delbet 分類 | 4 型と IA・IB、II 型 40〜50%、壊死 45・32・17・12%、危険因子 | 一致 (全文)。危険因子は 34 研究 1,332 人のまとめ。原著 (Colonna 1929 が引いた Delbet) は未照合 | [PMC6142798](https://pmc.ncbi.nlm.nih.gov/articles/PMC6142798/)・[PMC9830722](https://pmc.ncbi.nlm.nih.gov/articles/PMC9830722/)・[PMC12607231](https://pmc.ncbi.nlm.nih.gov/articles/PMC12607231/) | `delbet-classification` |
+| Regan–Morrey 分類 | 3 型、高さの 25%・50% の境、大きさだけでは決められない | 境は一致 (全文)。I 型を「先端の剥離」とだけする定義と、小さい骨片でも不安定になることは抜粋。原著 (Regan 1989) は未照合 | [PMC12779783](https://pmc.ncbi.nlm.nih.gov/articles/PMC12779783/)・[PMC11152979](https://pmc.ncbi.nlm.nih.gov/articles/PMC11152979/) | `regan-morrey-classification` |
+| Ideberg 分類 | Ia〜VI 型、Va〜Vc の組み合わせ、84 件中 21 件が分けられず、一致が低い | 型と 21 件は一致 (全文)。原著 (Ideberg 1984・1995、Goss 1992) は未照合 | [PMC5870213](https://pmc.ncbi.nlm.nih.gov/articles/PMC5870213/)・[PMC11083719](https://pmc.ncbi.nlm.nih.gov/articles/PMC11083719/) | `ideberg-classification` |
+| 小児の大腿骨頸部・鉤状突起・関節窩の分類の図の形 | 骨折線の位置と向き、骨片の高さと離した量 | 推定 | — | `delbet-classification` `regan-morrey-classification` `ideberg-classification` |
 
 ## 作者が確認した推定値
 

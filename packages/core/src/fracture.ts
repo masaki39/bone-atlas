@@ -5627,6 +5627,53 @@ export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
   return seen(front) + seen(side2);
 }
 
+// ------------------------------------------------------------ 小児の大腿骨頸部骨折・鉤状突起・関節窩の分類
+
+export type DelbetType = 1 | 2 | 3 | 4;
+/** 骨頭側の骨片の範囲 (どれも推定)。1 (成長軟骨) は `PHYSIS`、2: 頸部の中央、3: 頸部の付け根、4: 大転子から小転子の線 */
+const DELBET: Record<Exclude<DelbetType, 1>, CutPlane[]> = {
+  2: [{ n: [-0.76, 0.65, 0], k: 23.5 }],
+  3: [{ n: [-0.8, 0.6, 0], k: 10 }],
+  4: [{ n: [-0.906, 0.423, 0], k: 1 }],
+};
+export const DELBET_TINT = "#e9b949";
+/** 小児の大腿骨近位部骨折の Delbet 分類。骨頭側が内反し、骨幹が上・外へずれる (量は推定) */
+export function delbetFracture(side: Side, type: DelbetType): FractureSpec {
+  const up = { 1: 6, 2: 7, 3: 7, 4: 8 }[type];
+  const head = { pivot: HEAD_CENTER, rotate: [0, 0, type === 1 ? 14 : 10] as Local, tint: DELBET_TINT };
+  const shaft = { shift: [3, up, 0] as Local };
+  // 成長軟骨の面 (`PHYSIS`) は、頸部と骨幹の側を囲む
+  return { bone: `femur_${side}`, fragments: type === 1 ? [{ planes: PHYSIS, ...shaft }, { planes: [], ...head }] : [{ planes: DELBET[type], ...head }, { planes: [], ...shaft }] };
+}
+
+export type ReganType = 1 | 2 | 3;
+/** 鉤状突起の先からの、骨片の高さの割合 (Regan–Morrey 分類の範囲に入る値) */
+export const REGAN: Record<ReganType, number> = { 1: 0.2, 2: 0.42, 3: 0.7 };
+/** 鉤状突起の先と底の高さ (肘の座標系で、`CORONOID_AXIS` の向きに測った値。mm。底は推定) */
+const CORONOID_AXIS: Local = [0, 0.35, 0.94];
+const [CORONOID_APEX, CORONOID_BASE] = [17.3, 1.5];
+export function reganFracture(side: Side, type: ReganType): FractureSpec {
+  const k = CORONOID_APEX - (CORONOID_APEX - CORONOID_BASE) * REGAN[type];
+  return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n: CORONOID_AXIS, k }, { n: [0, 1, 0], k: -30 }], pivot: [0, -9, 18], rotate: [-8, 0, 0], shift: [0, 2, 4.5], tint: DELBET_TINT }, { planes: [] }] };
+}
+
+export type IdebergType = "Ia" | "Ib" | "II" | "III" | "IV" | "V" | "VI";
+export const IDEBERG_TINT = { rim: "#d9534f", lower: "#5b9bd5", upper: "#e8a33d", body: "#7bbf6a", small: "#b07cc6" };
+/** 肩甲骨関節窩骨折の Ideberg 分類 (VI 型は Goss の追加)。骨折線は平面の模式で、位置と離した量は推定 */
+export function idebergFracture(side: Side, type: IdebergType): FractureSpec {
+  const c = IDEBERG_TINT;
+  const front: FragmentSpec = { planes: [{ n: [0, 0, 1], k: 5 }, { n: [0, -1, 0], k: -6 }, { n: [1, 0, 0], k: -11 }], shift: [-2, -2, 6], tint: c.rim };
+  const back: FragmentSpec = { planes: [{ n: [0, 0, -1], k: 8 }, { n: [0, -1, 0], k: -6 }, { n: [1, 0, 0], k: -11 }], shift: [-1, -2, -6], tint: c.rim };
+  const lower: FragmentSpec = { planes: GLENOID_INFERIOR, shift: [2, -7, 0], tint: c.lower };
+  const upper: FragmentSpec = { planes: [{ n: [0.5, 0.75, 0.43], k: 2 }, { n: [0, -0.35, 0.94], k: -10 }, { n: [0, -1, 0], k: -29 }, { n: [-0.8, 0, 0.6], k: -9 }], shift: [2, 6, 3], tint: c.upper };
+  const body: FragmentSpec = { planes: [{ n: [0.12, -0.99, 0], k: 0 }], shift: [-1, -6, 0], tint: c.body };
+  const fragments: Record<IdebergType, FragmentSpec[]> = {
+    Ia: [front], Ib: [back], II: [lower], III: [upper], IV: [body], V: [{ ...lower, shift: [6, -11, 2] }, body],
+    VI: [{ ...front, shift: [2, 0, 6], tint: c.small }, { ...back, shift: [2, -1, -5], tint: c.rim }, lower, { ...upper, shift: [2, 5, 3] }],
+  };
+  return { bone: `scapula_${side}`, frame: `glenoid_${side}`, fragments: [...fragments[type], { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 単純性骨嚢腫 (上腕骨近位)
 
 /** 上腕骨近位の単純性骨嚢腫: 中心と、左右・上下・前後の半径 (上腕骨の座標。mm)。lean は、下るほど外側へ寄る骨幹の傾き。骨の中に収まるように決めた推定 */

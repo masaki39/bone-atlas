@@ -3,7 +3,7 @@ import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
 import { bowedFemur } from "../osteogenesis";
-import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
+import { delbetFracture, type DelbetType, type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { herringFemur, type HerringGroup, vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -37,6 +37,8 @@ const nailed: SceneSpec = {
 const evansJensen = (type: EvansJensenType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [evansJensenFracture("L", type)] });
 const ao31A = (type: Ao31AType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [ao31AFracture("L", type)], ...((type === "A1" || type === "A2") && { overlays: [`lateralWall${type}L`] }) });
 /** Pauwels 分類 (左) */
+/** Delbet 分類 (左)。成人の骨で描く */
+const delbet = (type?: DelbetType): SceneSpec => ({ soft: none, ghost: ["hip_L"], ...(type && { fractures: [delbetFracture("L", type)] }) });
 const pauwels = (type: PauwelsType): SceneSpec => ({ soft: none, ghost: ["hip_L"], fractures: [pauwelsFracture("L", type)], overlays: [`pauwels${type}L`] });
 const GARDEN: SceneSpec = { soft: none, ghost: ["hip_L", "femur_L"], implants: (["pelvis", "head", "neck"] as const).map((part) => ({ kind: "trabeculae", side: "L", part })) };
 
@@ -1533,6 +1535,37 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The place and height of the bump. After shaving, the bone is drawn with its original shape", "The number and position of the anchors and the suture pattern", "The shape and thickness of the labrum and the extent of the tear", "The capsule, muscles and arthroscope are not drawn"],
+    },
+  },
+  {
+    id: "delbet-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Delbet 分類 (小児の大腿骨頸部骨折、左)",
+    name_en: "Delbet classification of pediatric femoral neck fractures (left)",
+    summary: "子どもの大腿骨の付け根の骨折を、折れた高さで 4 つに分ける。左股関節を前から見た図で、黄色が骨頭側の骨片。股関節に近い型ほど、骨頭の血流が途絶えやすい。",
+    points: ["I 型: 成長軟骨で離れる。骨頭が脱臼していない IA と、脱臼した IB がある", "II 型: 頸部の中央。いちばん多い (40〜50%)", "III 型: 頸部の付け根", "IV 型: 大転子と小転子の間", "骨頭の壊死は、まとめた解析で I 型 45%・II 型 32%・III 型 17%・IV 型 12%", "I・II 型のほか、12 歳以上、受傷時のずれ、整復の不十分さでも壊死が増える"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: delbet(),
+    steps: () => ([1, 2, 3] as const).map(delbet),
+    after: delbet(4),
+    stepLabels: ["I 型: 成長軟骨", "II 型: 頸部の中央", "III 型: 頸部の付け根", "IV 型: 転子の間"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "成人の骨で描いている。子どもの骨の形・大きさと、成長軟骨は表していない", "骨折線の位置と向き、骨頭側の内反 (I 型 14°、ほかは 10°)、骨幹のずれ (上へ 6〜8 mm、外へ 3 mm)", "I 型は脱臼のない IA で描いた。血管は描いていない"],
+    en: {
+      name: "Delbet classification of pediatric femoral neck fractures (left)",
+      summary: "Fractures at the top of a child's thigh bone are divided into four types by the level of the break. The left hip is seen from the front with the head fragment in yellow. The closer the break is to the joint, the more easily the head loses its blood supply.",
+      points: ["Type I: separation through the growth plate. In IA the head stays in the socket; in IB it is dislocated", "Type II: middle of the neck. The most common type (40–50%)", "Type III: base of the neck", "Type IV: between the greater and lesser trochanters", "In a pooled analysis, avascular necrosis of the head followed 45% of type I, 32% of type II, 17% of type III and 12% of type IV fractures", "Besides types I and II, necrosis is more common from the age of 12, with initial displacement and with poor reduction"],
+      steps: ["Type I: growth plate", "Type II: middle of the neck", "Type III: base of the neck", "Type IV: between the trochanters"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; they do not follow one another", "Adult bones are used. The shape and size of a child's bones and the growth plate are not shown", "The position and direction of the fracture lines, the varus of the head side (14° in type I, 10° in the others) and the shift of the shaft (6–8 mm up and 3 mm out)", "Type I is drawn as IA, without dislocation. Blood vessels are not drawn"],
     },
   },
   {
