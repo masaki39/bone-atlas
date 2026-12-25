@@ -1448,6 +1448,9 @@
 | 膝の偽痛風 | 石灰化は膝、とくに半月板に最も多く、次が手関節。65 歳を超えた人、X 線で見えなくても否定できない。弱い正の複屈折 | 一致 (全文) | [PMC5045115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045115/)・[PMC10034772](https://pmc.ncbi.nlm.nih.gov/articles/PMC10034772/) | `knee-pseudogout` |
 | 同 治療と原因 | 関節液を抜いてステロイドを注射、消炎鎮痛薬、コルヒチン。副甲状腺機能亢進症・ヘモクロマトーシス・低マグネシウム血症 | 一致 (全文) | [PMC10961350](https://pmc.ncbi.nlm.nih.gov/articles/PMC10961350/)・[PMC5045115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045115/) | `knee-pseudogout` |
 | 同 図の形 | 粒の数・大きさ・並び、環椎横靱帯の太さ | 推定 | — | `crowned-dens` `knee-pseudogout` |
+| 腓骨列欠損の Achterman–Kalamchi 分類 | Ia: 上の端が脛骨の成長軟骨より低く、下の成長軟骨が距骨の滑車より高い。Ib: 上の 30〜50% がない。II: 腓骨がない | 一致 (Ib・II は全文、Ia は検索の抜粋。原典 1979 年は未照合) | [PMC5730483](https://pmc.ncbi.nlm.nih.gov/articles/PMC5730483/)・[PMC8229539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8229539/) | `fibular-hemimelia-classification` |
+| 同 頻度と合併 | 1/13.5 万〜1/5 万の出生。脛骨の短縮と前内側への曲がり、膝の外反、十字靱帯の形成不全、足根骨の癒合、外側列の欠損。足の変形と脚長差は腓骨の残り方では決まらない | 一致 (全文) | [PMC8229539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8229539/)・[PMC4902376](https://pmc.ncbi.nlm.nih.gov/articles/PMC4902376/) | `fibular-hemimelia-classification` |
+| 同 図の形 | 腓骨の長さ 84%、欠損 40%、脛骨の短縮 8・16・30 mm、外反 0・4・14°、足の外反 0・8・16° と尖足 18° | 推定 | — | `fibular-hemimelia-classification` |
 
 ## 作者が確認した推定値
 
