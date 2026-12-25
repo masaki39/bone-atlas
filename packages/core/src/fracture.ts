@@ -1499,6 +1499,8 @@ export const TUBERCLE_TONGUE: CutPlane[] = [TUBERCLE[0], { n: [0, -0.54, -1], k:
 
 /** 上腕骨近位の成長軟骨の高さと厚さ (上腕骨の座標の u)。大結節を含む近位の端の付け根 (位置は推定。実際は中央が高い山形) */
 export const PROXIMAL_HUMERAL_PHYSIS = { level: -17, thickness: 2 };
+/** リトルリーグ肩で広がった成長軟骨の下の面。内側で約 1.5 mm、外側で約 7 mm の厚さになる (推定) */
+export const WIDE_HUMERAL_PHYSIS: CutPlane = { n: [0.115, 1, 0], k: -21 };
 /** Salter-Harris II 型で骨端に付いて残る、うしろ内側の骨幹端の三角の骨片 (大きさは推定) */
 const HUMERAL_METAPHYSEAL_WEDGE: CutPlane = { n: [-0.7, 0.4, -0.59], k: -5 };
 
