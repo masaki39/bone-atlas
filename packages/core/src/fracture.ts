@@ -5744,6 +5744,77 @@ export function lawrenceBotteFracture(side: Side, zone: "zones" | 1 | 2 | 3): Fr
   return [{ bone, frame, fragments: [{ planes: [across(a)], tint: c[zone] }, move] }, { bone: `toe5_${side}`, frame, fragments: [{ ...move }] }];
 }
 
+// ------------------------------------------------------------ 大腿骨骨幹部・肘頭・骨盤輪の分類
+
+export type WinquistType = 1 | 2 | 3 | 4;
+/** 楔の頂の位置 (l)。骨幹の幅は l が -13〜13 (推定)。残る外側の幅が、主な骨片どうしの接触の割合になる */
+export const WINQUIST_APEX: Record<1 | 2 | 3, number> = { 1: -7, 2: -2.5, 3: 5 };
+/**
+ * 大腿骨骨幹部骨折の粉砕の Winquist–Hansen 分類。I: 小さな骨片、II: 接触が 50% を超えて残る、III: 50% 未満、IV: 接触がない。
+ * 主な骨片は整復した位置に置く。骨片の大きさと動きは推定
+ */
+export function winquistFracture(side: Side, type: WinquistType): FractureSpec {
+  const bone = `femur_${side}`;
+  const tint = DELBET_TINT;
+  const main: FragmentSpec[] = [{ planes: [{ n: [0, 1, 0], k: SHAFT_LEVEL }] }, { planes: [], shift: [0, -0.8, 0] }];
+  if (type === 4) {
+    const segment: CutPlane[] = [{ n: [0.2, 0.98, 0], k: -182 }, { n: [0.15, -0.99, 0], k: 137 }];
+    return {
+      bone,
+      fragments: [
+        { planes: [...segment, { n: [-0.8, 0.6, 0], k: -91 }], shift: [-6, 0, 1], rotate: [0, 0, 5], pivot: [-7, -148, 0], tint },
+        { planes: [...segment, { n: [0.8, 0.6, 0], k: -93 }], shift: [6, 1, -1], rotate: [0, 0, -5], pivot: [7, -148, 0], tint: "#d98e73" },
+        { planes: segment, shift: [0, -2, 5], tint: "#5fa8d3" },
+        ...main,
+      ],
+    };
+  }
+  const [s, c] = [Math.sin((35 * Math.PI) / 180), Math.cos((35 * Math.PI) / 180)];
+  const edge = (up: 1 | -1): CutPlane => ({ n: [-s, up * c, 0], k: -s * WINQUIST_APEX[type] + up * c * SHAFT_LEVEL });
+  return { bone, fragments: [{ planes: [edge(1), edge(-1)], shift: [-5, 0, 0], tint }, ...main] };
+}
+
+export type MayoType = "IA" | "IB" | "IIA" | "IIB" | "IIIA" | "IIIB";
+/** 肘頭骨折の Mayo 分類。I: ずれがない、II: ずれるが肘は安定、III: 前腕が前へ外れる。B は骨片が割れる。動く量と割れ方は推定 */
+export function mayoFracture(side: Side, type: MayoType): FractureSpec[] {
+  const stage = type.replace(/[AB]$/, "") as "I" | "II" | "III";
+  const { n } = OLECRANON_SPLIT;
+  const gap = { I: 0.5, II: 8, III: 5 }[stage];
+  const olecranon: FragmentSpec = { planes: [OLECRANON_SPLIT], pivot: [0, 0, 0], rotate: [stage === "I" ? 0 : -10, 0, 0], shift: [0, gap, stage === "I" ? 0 : -3], tint: MASON_TINTS[0] };
+  // B: 折れた面の近くが前後 2 つの骨片に割れて、間に残る
+  const pieces: FragmentSpec[] = [
+    { planes: [OLECRANON_SPLIT, { n: scale(n, -1) as Local, k: -5 }, { n: [0, 0.34, 0.94], k: -9 }], shift: [0, gap * 0.45, stage === "I" ? 0 : -2], tint: MASON_TINTS[1] },
+    { planes: [OLECRANON_SPLIT, { n: scale(n, -1) as Local, k: -5 }], shift: [0, gap * 0.3, stage === "I" ? -0.5 : -4], tint: MASON_TINTS[2] },
+  ];
+  const forearm: FragmentSpec = stage === "III" ? { planes: [], pivot: [0, -10, 10], rotate: [-8, 0, 0], shift: [0, 5, 15] } : { planes: [] };
+  const frame = `elbow_${side}`;
+  return [
+    { bone: `ulna_${side}`, frame, fragments: [...(type.endsWith("B") ? pieces : []), olecranon, forearm] },
+    ...(stage === "III" ? ["radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [forearm] })) : []),
+  ];
+}
+
+export type TileType = "A" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
+/** Tile 分類の図の色: 回旋だけ不安定な半骨盤と、上下にも不安定な半骨盤 */
+export const TILE_TINT = { rotation: "#e9b949", vertical: "#d9776c" } as const;
+/** 腸骨翼の骨折 (Tile A)。上前腸骨棘を含む前上の部分 (推定) */
+const ILIAC_WING: CutPlane = { n: [0, 0.85, 0.527], k: 97 };
+/** 骨盤輪損傷の Tile 分類。A: 安定、B: 回旋だけ不安定 (1: 開く、2: 閉じる、3: 両側)、C: 上下にも不安定 (1: 片側、2: 反対側が B、3: 両側)。動く量は推定 */
+export function tileInjury(type: TileType): FractureSpec[] {
+  const tint = (specs: FractureSpec[], color: string) => specs.map((f) => (f.bone.startsWith("hip") ? { ...f, fragments: f.fragments.map((x) => ({ ...x, tint: color })) } : f));
+  const { rotation, vertical } = TILE_TINT;
+  const right: FractureSpec = { bone: "hip_R", fragments: [{ planes: [], shift: [2, 14, -5] }] };
+  switch (type) {
+    case "A": return [{ bone: "hip_L", fragments: [{ planes: [ILIAC_WING], shift: [5, 3, 3], tint: "#8fc1e3" }, { planes: [] }] }];
+    case "B1": return tint(openBookInjury("L", 14), rotation);
+    case "B2": return tint(fragilityPelvicFracture("L", { inward: 7, out: -3 }), rotation);
+    case "B3": return tint([...openBookInjury("L", 11), ...openBookInjury("R", 11)], rotation);
+    case "C1": return tint(verticalShearInjury({ up: 22, back: 8 }), vertical);
+    case "C2": return [...tint(verticalShearInjury({ up: 22, back: 8 }), vertical), ...tint(openBookInjury("R", 11), rotation)];
+    case "C3": return tint([...verticalShearInjury({ up: 24, back: 8 }), right], vertical);
+  }
+}
+
 // ------------------------------------------------------------ 単純性骨嚢腫 (上腕骨近位)
 
 /** 上腕骨近位の単純性骨嚢腫: 中心と、左右・上下・前後の半径 (上腕骨の座標。mm)。lean は、下るほど外側へ寄る骨幹の傾き。骨の中に収まるように決めた推定 */

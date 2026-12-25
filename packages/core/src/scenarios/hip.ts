@@ -3,7 +3,7 @@ import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
 import { bowedFemur } from "../osteogenesis";
-import { delbetFracture, type DelbetType, type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
+import { winquistFracture, type WinquistType, delbetFracture, type DelbetType, type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
 import { herringFemur, type HerringGroup, vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
@@ -60,6 +60,8 @@ const oi = (m: { bow?: number; cut?: boolean } = {}): SceneSpec => ({ soft: none
 const OI_BOWED = oi({ bow: 1 });
 /** 大腿骨の全長を写す */
 const SHAFT_FOCUS = ["femoral_nail_top_L", "greater_trochanter_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const winquist = (type?: WinquistType): SceneSpec => ({ soft: none, ...(type && { fractures: [winquistFracture("L", type)] }) });
+const WINQUIST_FOCUS = ["varus_plate7_L", "varus_plate7_tip_L", "femoral_lock_entry_L", "femoral_esin_medial8_L"];
 const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion: 14, abduction: 8, external: 12, shortening: 25, posterior: 6, wedge: 8 })], soft: none };
 
 /** 転子下骨折 (左)。近位の骨片を引く筋も写す */
@@ -770,6 +772,37 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and its displacement", "The number and position of the wires (used only when needed)", "The length and diameter (10 mm in the shaft) of the nail and the position of the screws are chosen to fit this model. Its curve differs from real nails"],
+    },
+  },
+  {
+    id: "winquist-hansen-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Winquist–Hansen 分類 (大腿骨骨幹部骨折の粉砕、左)",
+    name_en: "Winquist–Hansen classification of femoral shaft comminution (left)",
+    summary: "大腿骨の骨幹の骨折を、砕けた範囲で分ける。上下の主な骨片の皮質が、どれだけ直接触れ合って残るかを見る。左の大腿骨を前から見た図で、色の付いた所が離れた骨片。",
+    points: ["0 型: 離れた骨片がない", "I 型: 骨片が小さく、安定性に影響しない", "II 型: 骨片は大きいが、主な骨片の接触が 50% を超えて残る", "III 型: 接触が 50% 未満", "IV 型: 接触がまったく残らない", "型が上がるほど接触が減り、長さと回旋が不安定になる。いまは横止めスクリューを使う髄内釘が標準"],
+    groups: GROUPS,
+    focus: WINQUIST_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: winquist(),
+    steps: () => ([1, 2, 3] as const).map(winquist),
+    after: winquist(4),
+    stepLabels: ["I 型: 小さな骨片", "II 型: 接触 50% 超", "III 型: 接触 50% 未満", "IV 型: 接触なし"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨片の形と大きさ、骨片を離した量 (5〜6 mm)", "上下の主な骨片は、接触の割合が分かるように、整復して並べた位置で描いた。実際は筋に引かれて曲がり、短くなる", "IV 型の砕けた範囲の長さ (約 45 mm) と割れ方は一例"],
+    en: {
+      name: "Winquist–Hansen classification of femoral shaft comminution (left)",
+      summary: "Femoral shaft fractures are graded by how much of the shaft is broken into pieces, that is, how much direct contact is left between the two main fragments. The left femur is seen from the front; the separate pieces are colored.",
+      points: ["Type 0: no separate fragment", "Type I: a small fragment that does not affect stability", "Type II: a large fragment, but more than 50% contact remains between the main fragments", "Type III: less than 50% contact", "Type IV: no contact at all", "With each grade there is less contact, and length and rotation become less stable. A locked intramedullary nail is now the standard treatment"],
+      steps: ["Type I: small fragment", "Type II: over 50% contact", "Type III: under 50% contact", "Type IV: no contact"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The shape and size of the fragments and the distance they are moved (5–6 mm)", "The main fragments are drawn in the reduced position so that the contact can be seen. In reality, muscle pull bends and shortens the thigh", "The length of the broken segment in type IV (about 45 mm) and its pattern are one example"],
     },
   },
   {

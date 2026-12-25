@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -9,6 +9,7 @@ const GROUPS = ["shoulder", "forearm"];
 const HIDDEN = ["scapula_L", "clavicle_L"];
 const FOCUS = ["olecranon_tip_L", "olecranon_band10_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
+const mayo = (type?: MayoType): SceneSpec => ({ soft: none, ...(type && { fractures: mayoFracture("L", type) }) });
 const broken: SceneSpec = { fractures: [olecranonFracture("L", { gap: 10, back: 4, tilt: -12 })], soft: none };
 
 /** 肘頭の疲労骨折 (左) */
@@ -161,6 +162,38 @@ const SYNOSTOSIS_FOCUS = ["humeral_epicondyle_lateral_L", "trochlear_notch_L", "
 const synostosis = (derotated = 0, wires = false): SceneSpec => ({ soft: none, fractures: radioulnarSynostosis("L", 150, derotated), implants: [{ kind: "radioulnarBridge", side: "L" }, ...(wires ? [{ kind: "synostosisWires" as const, side: "L" as const }] : [])] });
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "mayo-olecranon-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Mayo 分類 (肘頭骨折、左)",
+    name_en: "Mayo classification of olecranon fractures (left)",
+    summary: "肘頭の骨折を、ずれ・肘の安定性・粉砕の有無で分ける。左肘を外側から見た図 (左が前)。黄色が肘頭の骨片、青と橙が砕けた骨片。",
+    points: ["I 型: ずれがない", "II 型: ずれているが、肘は安定している", "III 型: ずれていて、肘が不安定 (前腕が上腕骨に対して外れる)", "それぞれ A は単純な骨折、B は粉砕", "I 型は手術をせず、固定のあと早くから動かす", "IIA 型は引き寄せ締結法かプレートで、どちらがよいかは議論がある。IIB・IIIA・IIIB 型はプレートが選ばれる"],
+    groups: GROUPS,
+    focus: FOCUS,
+    hidden: HIDDEN,
+    view: "left",
+    measures: [],
+    before: mayo(),
+    steps: () => (["IA", "IB", "IIA", "IIB", "IIIA"] as const).map(mayo),
+    after: mayo("IIIB"),
+    stepLabels: ["IA 型: ずれなし", "IB 型: ずれなし、粉砕", "IIA 型: ずれあり、安定", "IIB 型: ずれあり、粉砕", "IIIA 型: 不安定", "IIIB 型: 不安定、粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "IIIB 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "肘頭の骨片が離れる量 (II 型 8 mm、III 型 5 mm)。I 型は線が見えるように 0.5 mm あけた", "III 型の前腕の動き (前へ 15 mm、上へ 5 mm)。後ろへ外れることもある", "粉砕の割れ方は一例。靱帯と上腕三頭筋は描いていない"],
+    en: {
+      name: "Mayo classification of olecranon fractures (left)",
+      summary: "Olecranon fractures are grouped by displacement, stability of the elbow and comminution. The left elbow is seen from the outer side, front to the left. The olecranon fragment is yellow; blue and orange mark the comminuted pieces.",
+      points: ["Type I: not displaced", "Type II: displaced, but the elbow is stable", "Type III: displaced with an unstable elbow (the forearm slips out from under the humerus)", "In each type, A is a simple and B a comminuted fracture", "Type I is treated without surgery, with early motion after a period of support", "Type IIA is fixed with a tension band or a plate, and which is better is debated. Plates are preferred for types IIB, IIIA and IIIB"],
+      steps: ["Type IA: not displaced", "Type IB: not displaced, comminuted", "Type IIA: displaced, stable", "Type IIB: displaced, comminuted", "Type IIIA: unstable", "Type IIIB: unstable, comminuted"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IIIB",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the olecranon fragment separates (8 mm in type II, 5 mm in type III). In type I a 0.5 mm gap is left so that the line can be seen", "The movement of the forearm in type III (15 mm forward and 5 mm up). It can also slip backward", "The pattern of comminution is one example. The ligaments and the triceps are not drawn"],
+    },
+  },
   {
     id: "olecranon-fracture",
     category: "trauma",

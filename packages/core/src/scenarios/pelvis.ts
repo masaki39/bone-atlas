@@ -1,5 +1,5 @@
 import type { SymphysisState } from "../symphysis";
-import { letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -18,6 +18,7 @@ const crescent: SceneSpec = { fractures: [crescentFracture("L", { inward: 9, med
 const OPEN = 14;
 const openBook: SceneSpec = { fractures: openBookInjury("L", OPEN), soft: none };
 /** Young–Burgess 分類 (左が受傷側) */
+const tile = (type?: TileType): SceneSpec => ({ soft: none, ...(type && { fractures: tileInjury(type) }) });
 const youngBurgess = (type?: YoungBurgessType): SceneSpec => ({ soft: none, ...(type && { fractures: youngBurgessInjury(type) }) });
 const PINS: SceneSpec["implants"] = (["L", "R"] as const).map((side) => ({ kind: "pelvicFixatorPin", side }));
 const FIXATOR_FOCUS = [...FOCUS, "pelvic_fixator_end_L", "pelvic_fixator_end_R"];
@@ -312,6 +313,37 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the injury",
       afterLabel: "Injured",
       assumptions: ["The angle of outward rotation (14°) and its center (the back edge of the sacroiliac joint)", "The symphysis gap is measured between markers on the superior margins, which are about 13 mm apart in this model even when normal. Read the widening as the difference from before", "Both sides can open, but only the left is moved here. Ligaments, vessels and the bladder are not drawn"],
+    },
+  },
+  {
+    id: "tile-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    classification: true,
+    name_ja: "Tile 分類 (骨盤輪損傷)",
+    name_en: "Tile classification of pelvic ring injuries",
+    summary: "骨盤輪の損傷を、どの向きに不安定かで分ける。前から見た図。黄色は回旋だけ不安定な側、赤は上下にも不安定な側。",
+    points: ["A 型 (安定): 輪に関わらない骨折 (A1)、ずれの小さい輪の骨折 (A2)、仙骨の横骨折 (A3)", "B 型 (回旋に不安定、上下には安定): B1 は外へ開く、B2 は横から押されて内へ閉じる、B3 は両側", "C 型 (回旋にも上下にも不安定): C1 は片側、C2 は片側が C で反対側が B、C3 は両側とも C", "C1 は後ろの壊れる場所で、腸骨・仙腸関節・仙骨に分ける", "力の向きで分ける Young–Burgess 分類と並んで使われる", "AO/OTA の 2018 年版では B1 と B2 の中身が入れ替わった。どの版かを確かめて使う"],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: [],
+    before: tile(),
+    steps: () => (["A", "B1", "B2", "B3", "C1", "C2"] as const).map(tile),
+    after: tile("C3"),
+    stepLabels: ["A 型: 安定 (腸骨翼)", "B1 型: 外へ開く", "B2 型: 内へ閉じる", "B3 型: 両側", "C1 型: 片側が上へ", "C2 型: C と B", "C3 型: 両側が C"],
+    beforeLabel: "受傷前",
+    afterLabel: "C3 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "A 型は A1 の腸骨翼の骨折、C1 型は仙腸関節の脱臼を例に描いた。B3 型は両側が開くものを描いた", "開く・閉じる角度 (7〜14°) と上へのずれ (14〜24 mm)、骨折線の位置", "靱帯と血管は描いていない"],
+    en: {
+      name: "Tile classification of pelvic ring injuries",
+      summary: "Pelvic ring injuries are grouped by the direction in which the pelvis is unstable. Seen from the front. Yellow marks a side that is unstable only in rotation, red a side that is also unstable vertically.",
+      points: ["Type A (stable): fractures outside the ring (A1), minimally displaced ring fractures (A2) and transverse sacral fractures (A3)", "Type B (rotationally unstable, vertically stable): B1 opens outward, B2 is compressed inward from the side and B3 is bilateral", "Type C (rotationally and vertically unstable): C1 is one-sided, C2 is C on one side and B on the other, and C3 is C on both sides", "C1 is divided by the site of the posterior injury: ilium, sacroiliac joint or sacrum", "It is used alongside the Young–Burgess classification, which is based on the direction of force", "In the 2018 AO/OTA version the meanings of B1 and B2 were swapped, so check which version is in use"],
+      steps: ["Type A: stable (iliac wing)", "Type B1: opens outward", "Type B2: closes inward", "Type B3: bilateral", "Type C1: one side up", "Type C2: C and B", "Type C3: C on both sides"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type C3",
+      assumptions: ["The types are shown side by side; they do not follow one another", "Type A is drawn as an iliac wing fracture (A1), C1 as a sacroiliac dislocation and B3 as opening on both sides", "The angles of opening and closing (7–14°), the upward displacement (14–24 mm) and the position of the fracture lines", "Ligaments and blood vessels are not drawn"],
     },
   },
   {
