@@ -68,10 +68,12 @@ const sutured = (t: number, side: number): SkinKind => {
   return side > tooth ? "graft" : "skin";
 };
 
-/** 皮膚の面。2 本の指の筒と、その間のつながり */
-export function syndactylySkin(stage: SyndactylyStage): SkinMesh {
+type Grid = (rows: number, cols: number, at: (i: number, j: number) => { p: Local; kind: SkinKind }, closed: boolean) => void;
+
+/** 格子の面を足していく入れ物。closed: 列の端どうしをつなぐ (筒) */
+export function skinBuilder(): { out: SkinMesh; grid: Grid } {
   const out: SkinMesh = { positions: [], kinds: [], index: [] };
-  const grid = (rows: number, cols: number, at: (i: number, j: number) => { p: Local; kind: SkinKind }, closed: boolean) => {
+  const grid: Grid = (rows, cols, at, closed) => {
     const base = out.positions.length;
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
       const { p, kind } = at(i, j);
@@ -83,6 +85,27 @@ export function syndactylySkin(stage: SyndactylyStage): SkinMesh {
       out.index.push(a, c, b, b, c, d);
     }
   };
+  return { out, grid };
+}
+
+/** 2 本の指の間の、割合 web までの皮膚のつながり。先の縁は U 字にへこむ */
+export function webSheet(grid: Grid, web: number, kindAt: (x: number, t: number, up: 1 | -1) => SkinKind = () => "skin"): void {
+  const [along, across] = [120, 24];
+  for (const up of [1, -1] as const) grid(along, across + 1, (i, j) => {
+    const x = j / across;
+    const end = web - (web > 0.9 ? 0 : 0.05 * Math.sin(Math.PI * x));
+    const v = i / (along - 1);
+    const t = v * end;
+    const thin = Math.sqrt(Math.max(0, 1 - Math.max(0, (v - 0.9) / 0.1) ** 2));
+    // 指の筒と重なる所は、わずかに内側へ置いて筒の面を見せる
+    const [s, mid] = [betweenPoint(x, t, up, -0.5), betweenPoint(x, t, up === 1 ? -1 : 1, -0.5)];
+    return { p: s.map((w, k) => (w + mid[k]) / 2 + ((w - mid[k]) / 2) * thin) as Local, kind: kindAt(x, t, up) };
+  }, false);
+}
+
+/** 皮膚の面。2 本の指の筒と、その間のつながり */
+export function syndactylySkin(stage: SyndactylyStage): SkinMesh {
+  const { out, grid } = skinBuilder();
   const [rows, cols] = [260, 120];
   const web = WEB_LEVEL[stage];
   for (const finger of [0, 1] as const) grid(rows, cols, (i, j) => {
@@ -101,20 +124,7 @@ export function syndactylySkin(stage: SyndactylyStage): SkinMesh {
     if (stage === "separated" && inFlap && t <= web) kind = "raw";
     return { p, kind };
   }, true);
-  // 指の間のつながり。先の縁は U 字にへこむ
-  const [along, across] = [120, 24];
-  for (const up of [1, -1] as const) grid(along, across + 1, (i, j) => {
-    const x = j / across;
-    const end = web - (web > 0.9 ? 0 : 0.05 * Math.sin(Math.PI * x));
-    const v = i / (along - 1);
-    const t = v * end;
-    const thin = Math.sqrt(Math.max(0, 1 - Math.max(0, (v - 0.9) / 0.1) ** 2));
-    // 指の筒と重なる所は、わずかに内側へ置いて筒の面を見せる
-    const [s, mid] = [betweenPoint(x, t, up, -0.5), betweenPoint(x, t, up === 1 ? -1 : 1, -0.5)];
-    const p = s.map((w, k) => (w + mid[k]) / 2 + ((w - mid[k]) / 2) * thin) as Local;
-    const kind: SkinKind = stage === "closed" && up === 1 && x > FLAP.x && x < 1 - FLAP.x && t > FLAP.t ? "flap" : stage === "separated" && t > FLAP.t ? "raw" : "skin";
-    return { p, kind };
-  }, false);
+  webSheet(grid, web, (x, t, up) => (stage === "closed" && up === 1 && x > FLAP.x && x < 1 - FLAP.x && t > FLAP.t ? "flap" : stage === "separated" && t > FLAP.t ? "raw" : "skin"));
   return out;
 }
 

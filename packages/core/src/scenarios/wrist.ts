@@ -1,3 +1,4 @@
+import { amputatedRing, type ConstrictionStage } from "../constrictionRing";
 import { type BlauthType, hypoplasticThumb, pollicizedIndex } from "../pollicization";
 import type { SyndactylyStage } from "../syndactyly";
 import type { FlexorSheathState } from "../flexorSheath";
@@ -318,6 +319,7 @@ const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 /** 合指症 (左の中指と環指)。手の甲から見る */
 const SYNDACTYLY_FOCUS = ["metacarpal3_head_L", "metacarpal4_head_L", "finger4_pip_L", "ring_fdp14_L", "finger2_pip_L", "fdp14_L"];
 const CARPAL_ARMS = [...RIGHT_ARM, "humerus_L"];
+const constriction = (stage: ConstrictionStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "constrictionRing", side: "L", constriction: stage }], ...(stage === "amputated" && { fractures: [amputatedRing("L")], showResected: false }) });
 const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "syndactyly", side: "L", syndactyly: stage }] });
 
 /** 母指形成不全 (左)。手のひらの側から見る */
@@ -1860,6 +1862,95 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the amount of deformity", "The length and width of the plate and the diameter (2 mm), number and position of the screws"],
+    },
+  },
+  {
+    id: "constriction-ring-patterson-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "絞扼輪症候群の Patterson 分類 (環指、左)",
+    name_en: "Patterson classification of constriction ring syndrome (ring finger, left)",
+    summary: "生まれつき、輪ゴムをはめたような深いくびれが指や手足にある。くびれだけのものから、先の切断まで 4 つに分ける。左手を手の甲から見た図で、皮膚を透かしてある。",
+    points: [
+      "生まれる子ども 1200〜15000 人に 1 人。羊膜の帯が胎児の手足にからむためという説がある",
+      "示指・中指・環指に多く、母指は少ない",
+      "輪より先は小さいか欠けることが多いが、輪より近位の組織は正常に保たれる",
+      "軽い輪は症状がないことが多い。深くなると先がむくみ、さらに深いと血流が途絶え、神経も圧迫される",
+      "片方の手足だけのときは、近位も小さくなる短合指症や横軸形成障害と見分ける",
+    ],
+    groups: GROUPS,
+    focus: SYNDACTYLY_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: constriction("normal"),
+    steps: () => [constriction("ring"), constriction("edema"), constriction("fused")],
+    after: constriction("amputated"),
+    stepLabels: ["1 型: くびれだけ", "2 型: くびれより先の変形。むくみを伴うことがある", "3 型: 指の先どうしの癒合 (先端合指症)", "4 型: 子宮の中での切断"],
+    beforeLabel: "正常",
+    afterLabel: "4 型",
+    assumptions: ["型を並べて見せるための図で、この順に進むという意味ではない", "くびれの位置 (中節) と深さ、むくみの太さ、癒合の範囲、切断の高さ", "大人の骨の形で描いている。骨の太さの変化は描いていない"],
+    en: {
+      name: "Patterson classification of constriction ring syndrome (ring finger, left)",
+      summary: "A deep groove, as if from a rubber band, circles a finger or limb from birth. There are four types, from a groove alone to loss of the part beyond it. The left hand is seen from the back, with the skin translucent.",
+      points: [
+        "It occurs in about 1 in 1,200 to 15,000 births. One theory is that strands of the amnion entangle the limbs of the fetus",
+        "The index, middle and ring fingers are often affected, the thumb only occasionally",
+        "The part beyond the ring is often small or absent, while everything proximal to it is intact",
+        "A mild ring is often symptom-free. A deeper one causes swelling beyond it, and a severe one blocks blood flow and compresses nerves",
+        "When only one limb is affected, tell it apart from brachysyndactyly and transverse deficiency, in which the proximal part is small too",
+      ],
+      steps: ["Type 1: a simple ring", "Type 2: deformity beyond the ring, with or without swelling", "Type 3: fusion of the fingertips (acrosyndactyly)", "Type 4: amputation before birth"],
+      beforeLabel: "Normal",
+      afterLabel: "Type 4",
+      assumptions: ["The types are placed side by side for comparison and do not progress in this order", "The level (middle phalanx) and depth of the ring, the amount of swelling, the extent of fusion and the level of amputation", "Drawn with adult bones. Changes in bone width are not drawn"],
+    },
+  },
+  {
+    id: "constriction-ring-release",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "絞扼輪の切除と Z 形成術 (環指、左)",
+    name_en: "Constriction ring excision and Z-plasty (ring finger, left)",
+    summary: "くびれを、その下の硬い組織ごと切り取り、指の横に Z 形成術を加えて縫う。半周ずつ 2 回に分けた図。左手を手の甲から見て、皮膚を透かしてある。",
+    points: [
+      "先のむくみや神経の麻痺が急に進むときは、急いで輪を切り取る。むくみは生後 1 週間に急に進むことがある",
+      "必要なら生後 3 か月ごろから行える。指先の癒合は 6〜12 か月に分ける",
+      "指では、先の血のめぐりを守るため 6〜12 週以上あけて 2 回に分けるのがよいとする総説がある。1 回で済ませる考えもある",
+      "手首や前腕では、主な血管が深い所で守られているので 1 回で全周を切り取ってよい",
+      "ジグザグの縫い目を指の横に置くと、傷あとが目立ちにくい",
+      "皮膚だけを縫うとくぼみが残りやすい。脂肪と筋膜の弁を寄せて埋める方法がある",
+    ],
+    groups: GROUPS,
+    focus: SYNDACTYLY_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: constriction("edema"),
+    steps: () => [constriction("marked"), constriction("opened"), constriction("first")],
+    after: constriction("closed"),
+    stepLabels: ["くびれの両わきに切る線を描く", "1 回目: 橈側の半周を、硬い組織ごと切り取る", "皮弁を入れ替えて縫う", "2 回目: 6〜12 週以上あけて、残りの半周も切り取って縫う"],
+    beforeLabel: "手術前 (2 型)",
+    afterLabel: "2 回の手術のあと",
+    assumptions: [STEP_ASSUMPTION, "切り取る幅、Z 形成術の角度と大きさ、先に手術する側、むくみの引く速さ", "指の神経と血管、脂肪と筋膜の弁は描いていない", "大人の骨の形で描いている"],
+    en: {
+      name: "Constriction ring excision and Z-plasty (ring finger, left)",
+      summary: "The groove and the firm tissue under it are cut out, and the wound is closed with Z-plasties on the sides of the finger. Here half of the ring is done at a time. The left hand is seen from the back, with the skin translucent.",
+      points: [
+        "Rapidly increasing swelling or nerve palsy calls for urgent excision. Swelling can progress quickly in the first week of life",
+        "If needed, it can be done from about 3 months of age. Joined fingertips are separated at 6–12 months",
+        "One review advises two stages at least 6 to 12 weeks apart in the fingers, to protect blood flow to the tip. Others do it in one",
+        "At the wrist or forearm the main vessels are deep and protected, so the whole ring can be removed at once",
+        "Placing the zigzag closure on the sides of the finger makes the scar less conspicuous",
+        "Closing skin alone tends to leave a dent. A flap of fat and fascia can be advanced to fill it",
+      ],
+      steps: ["Mark the skin on both sides of the groove", "First operation: remove the radial half with the firm tissue under it", "Transpose the flaps and suture", "Second operation: remove and close the other half at least 6–12 weeks later"],
+      beforeLabel: "Before surgery (type 2)",
+      afterLabel: "After both operations",
+      assumptions: [STEP_ASSUMPTION_EN, "The width removed, the angle and size of the Z-plasties, which half is done first, and how fast the swelling settles", "The digital nerves and vessels and the fat and fascia flap are not drawn", "Drawn with adult bones"],
     },
   },
   {

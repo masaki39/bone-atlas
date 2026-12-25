@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `constriction-ring-patterson-classification` and `constriction-ring-release`: `jointLigaments` kind `constrictionRing` draws the ringed skin of the middle and ring fingers.
 - `flail-chest` and `rib-plating`: `soft.flail` breaks left ribs 4–7, moves the loose segment and plates it.
 - `congenital-muscular-torticollis` and `sternocleidomastoid-release`: `soft.torticollis`; new structures `skull`, `sternocleidomastoid_L` and `sternocleidomastoid_R`; landmarks `skull_vertex`, `mastoid_L` and `mastoid_R`.
 - `thumb-hypoplasia-blauth-classification` and `index-pollicization`: `FractureSpec.shrink`, `jointLigaments` kind `floatingThumb`, implant `pollexWire`.
