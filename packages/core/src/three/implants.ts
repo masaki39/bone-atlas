@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
 import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
 import { CLEFT_WIRES } from "../cleftHand";
-import { CROWN, MENISCAL_SPECKS, TRANSVERSE_LIGAMENT } from "../crystalDeposits";
+import { CROWN, MENISCAL_SPECKS, TORN_LIGAMENT_GAP, TRANSVERSE_LIGAMENT } from "../crystalDeposits";
 import { type FemoralCutaneousStage, INGUINAL_LIGAMENT, LFCN, LFCN_CROSSING, LIGAMENT_CUT } from "../lateralFemoralCutaneous";
 import { SCAPULOTHORACIC_BURSA } from "../scapulothoracic";
 import { TELESCOPIC_ROD } from "../osteogenesis";
@@ -2000,7 +2000,7 @@ export class Implants {
       case "camptodactyly":
         return this.addCamptodactyly(ctx, spec.side, spec.campto ?? "normal");
       case "crownedDens":
-        return this.addCrownedDens(ctx, !!spec.calcified);
+        return this.addCrownedDens(ctx, !!spec.calcified, !!spec.torn);
       case "lateralFemoralCutaneous":
         return this.addFemoralCutaneous(ctx, spec.side, spec.lfcn ?? "normal");
       case "scapulothoracicBursa":
@@ -7221,11 +7221,14 @@ export class Implants {
   }
 
   /** 環椎横靱帯と、歯突起をかこむ石灰化の粒 */
-  private addCrownedDens(ctx: SceneContext, calcified: boolean): void {
+  private addCrownedDens(ctx: SceneContext, calcified: boolean, torn = false): void {
     const g = new THREE.Group();
     g.name = "crowned-dens";
     const band = new THREE.CatmullRomCurve3(TRANSVERSE_LIGAMENT.map(v3), false, "centripetal").getSpacedPoints(40).map((p): BellyPoint => ({ p, w: 3, h: 0.8 }));
-    g.add(new THREE.Mesh(bellyTube(band, new THREE.Vector3(0, 1, 0), [0.7, 0.7], 1, 4), calcified ? this.materials.inflamed : this.materials.paleTendon));
+    // torn: 真ん中で切れて、両端が外側塊と一緒に外へ離れる (量は推定)
+    const out = (p: BellyPoint, x: number): BellyPoint => ({ ...p, p: p.p.clone().add(new THREE.Vector3(x, 0, 0)) });
+    const parts = torn ? [band.slice(0, 17).map((p) => out(p, -TORN_LIGAMENT_GAP)), band.slice(-17).map((p) => out(p, TORN_LIGAMENT_GAP))] : [band];
+    for (const q of parts) g.add(new THREE.Mesh(bellyTube(q, new THREE.Vector3(0, 1, 0), [0.7, 0.7], 1, 4), calcified ? this.materials.inflamed : this.materials.paleTendon));
     if (calcified) for (const { at, radius } of CROWN) {
       const lump = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 10), this.materials.crystal);
       lump.position.set(...at);

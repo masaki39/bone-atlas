@@ -4738,6 +4738,32 @@ export function spinopelvicDissociation(m: { kyphosis?: number; down?: number; b
   ];
 }
 
+export type RoyCamilleType = 1 | 2 | 3 | 4;
+/**
+ * 上位仙骨の横骨折の Roy-Camille 分類 (4 型は後から加わった)。1: 前へ倒れるだけ、2: 倒れて後ろへずれる、3: 前へ完全にずれる、4: S1 の椎体が粉々になる。
+ * 倒れる角度 (度)・下がる量・後ろへの量 (mm、負で前へ)。推定
+ */
+export const ROY_CAMILLE: Record<RoyCamilleType, { kyphosis: number; down: number; back: number }> = {
+  1: { kyphosis: 18, down: 0, back: 0 },
+  2: { kyphosis: 28, down: 3, back: 11 },
+  3: { kyphosis: 0, down: 14, back: -21 },
+  4: { kyphosis: 6, down: 8, back: 0 },
+};
+export function royCamilleFracture(type: RoyCamilleType): FractureSpec[] {
+  const tint = DELBET_TINT;
+  return spinopelvicDissociation(ROY_CAMILLE[type]).map((x) => {
+    if (x.bone !== "sacrum") return x;
+    const [{ planes, ...move }, rest] = x.fragments;
+    if (type !== 4) return { ...x, fragments: [{ planes, ...move, tint }, rest] };
+    // S1 の椎体を 4 つに割って、前後へ散らす
+    const [front, low]: [CutPlane, CutPlane] = [{ n: [0, -0.58, 0.816], k: -62 }, { n: [0, -0.816, -0.578], k: -54 }];
+    const s1: CutPlane = { n: [0, 0.84, 0.54], k: 43 };
+    const [dy, dz] = [move.shift![1], move.shift![2]];
+    const piece = (p: CutPlane[], y: number, z: number, turn: number, c = tint): FragmentSpec => ({ planes: [...planes, ...p], pivot: [-87.5, 80, -19], rotate: [turn, 0, 0], shift: [0, dy + y, dz + z], tint: c });
+    return { ...x, fragments: [piece([s1, front, low], -3, 5, 10), piece([s1, front], 0, 4, 6, "#c2703d"), piece([s1, low], -2, -3, -8, "#c2703d"), piece([], 0, 0, move.rotate![0]), rest] };
+  });
+}
+
 /** 仙骨を S3 の下の端で横に切る高さ (左の寛骨の局所座標。推定) */
 const BELOW_S3: CutPlane = { n: [0, -1, 0], k: -38 };
 
@@ -5701,6 +5727,27 @@ const [CORONOID_APEX, CORONOID_BASE] = [17.3, 1.5];
 export function reganFracture(side: Side, type: ReganType): FractureSpec {
   const k = CORONOID_APEX - (CORONOID_APEX - CORONOID_BASE) * REGAN[type];
   return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n: CORONOID_AXIS, k }, { n: [0, 1, 0], k: -30 }], pivot: [0, -9, 18], rotate: [-8, 0, 0], shift: [0, 2, 4.5], tint: DELBET_TINT }, { planes: [] }] };
+}
+
+export type GehweilerType = "1" | "2" | "3a" | "3b" | "4" | "5";
+/** 外側塊が外へ動く量 (片側、mm)。3b 型は環椎横靱帯が切れて大きく開く。推定 */
+export const GEHWEILER_SPREAD = { "3a": 1, "3b": 4.5 } as const;
+/** 環椎骨折の Gehweiler 分類。環椎の局所座標 (l: 左、u: 上、a: 前) の面で書く。黄色は折れて動いた部分。骨折線の位置と動く量は推定 */
+export function gehweilerFracture(type: GehweilerType): FractureSpec {
+  const tint = DELBET_TINT;
+  const arch = (sign: 1 | -1, half: number, from: number): CutPlane[] => [{ n: [0, 0, sign], k: from }, { n: [1, 0, 0], k: -half }, { n: [-1, 0, 0], k: -half }];
+  const [front, back] = [arch(1, 8.5, 7), arch(-1, 13.5, 9)];
+  const rest: FragmentSpec = { planes: [] };
+  const by: Record<GehweilerType, () => FragmentSpec[]> = {
+    "1": () => [{ planes: front, tint, shift: [0, 0, 2.5] }, rest],
+    "2": () => [{ planes: back, tint, shift: [0, 0, -2.5] }, rest],
+    "3a": () => burst(GEHWEILER_SPREAD["3a"]),
+    "3b": () => burst(GEHWEILER_SPREAD["3b"]),
+    "4": () => [{ planes: [{ n: [1, 0, 0.1], k: 17.5 }], tint, shift: [2.5, 0, 0] }, rest],
+    "5": () => [{ planes: [{ n: [1, 0, 0], k: 31 }], tint, shift: [2.5, -1, 0] }, rest],
+  };
+  const burst = (out: number): FragmentSpec[] => [{ planes: front }, { planes: back }, { planes: [{ n: [1, 0, 0], k: 0 }], tint, shift: [out, 0, 0] }, { planes: [], tint, shift: [-out, 0, 0] }];
+  return { bone: "C1", fragments: by[type]() };
 }
 
 export type ODriscollType = "1" | "2-1" | "2-2" | "2-3" | "3";

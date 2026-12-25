@@ -1,5 +1,5 @@
 import { type TorticollisStage, torticollisPose } from "../torticollis";
-import { cervicalFacetFracture, cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
+import { gehweilerFracture, type GehweilerType, cervicalFacetFracture, cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { CERVICAL, fixationSteps, interbodySteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
@@ -113,6 +113,9 @@ const torticollis = (amount: number, stage?: TorticollisStage): SceneSpec => ({
   pose: torticollisPose("L", amount),
   soft: { cord: false, structures: ["skull", "occiput", "sternum", "first_ribs", "ribs", "sternocleidomastoid_L", "sternocleidomastoid_R"], ...(stage && { torticollis: { side: "L", stage } }) },
 });
+
+/** Gehweiler 分類: 環椎横靱帯も描き、3b 型で切る */
+const gehweiler = (type?: GehweilerType): SceneSpec => ({ soft: { cord: false }, ...(type && { fractures: [gehweilerFracture(type)] }), jointLigaments: [{ kind: "crownedDens", side: "L", ...(type === "3b" && { torn: true }) }] });
 
 export const UPPER_CERVICAL: ScenarioDef[] = [
   {
@@ -305,6 +308,37 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The dislocation in type III is shown with both facet joints riding up and forward. It can also be one-sided, or fully locked",
         "The fracture is a schematic flat plane, the same on both sides; real fractures often differ between the sides. The recoloured C2/3 disc stands for disc injury",
       ],
+    },
+  },
+  {
+    id: "gehweiler-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    classification: true,
+    name_ja: "Gehweiler 分類 (環椎骨折)",
+    name_en: "Gehweiler classification of atlas fractures",
+    summary: "環椎 (C1) の骨折を、折れた場所で 5 つに分ける。上から見た図で、画面の下が前。黄色が折れて動いた部分。歯突起の後ろを横切る帯が環椎横靱帯。",
+    points: ["1 型: 前弓だけの骨折", "2 型: 後弓だけの骨折。左右の両方で折れることが多い", "3 型: 前弓と後弓の両方の骨折 (ジェファーソン骨折)。環椎横靱帯が保たれる 3a は安定、切れるか骨ごとはがれる 3b は不安定", "4 型: 外側塊の骨折。矢状面で割れると不安定になりうる", "5 型: 横突起だけの骨折。横突孔に及ぶときは椎骨動脈の傷を調べる", "1・2・3a・5 型は、多くが手術をせずに固定して治す。3b 型と、矢状面で割れた 4 型は手術を考える"],
+    groups: ["cervical"],
+    focus: ["C1", "C2"],
+    view: "superior",
+    measures: [],
+    before: gehweiler(),
+    steps: () => (["1", "2", "3a", "3b", "4"] as const).map(gehweiler),
+    after: gehweiler("5"),
+    stepLabels: ["1 型: 前弓", "2 型: 後弓", "3a 型: 両方・靱帯は残る", "3b 型: 両方・靱帯が切れる", "4 型: 外側塊", "5 型: 横突起"],
+    beforeLabel: "骨折前",
+    afterLabel: "5 型: 横突起",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と数", "動く量 (外側塊は片側で 3a 型 1 mm、3b 型 4.5 mm。ほかは約 2.5 mm)", "環椎横靱帯の太さと通り道。3b 型は真ん中で切れた形で描いたが、骨ごとはがれることもある", "4 型と 5 型は左だけを描いた"],
+    en: {
+      name: "Gehweiler classification of atlas fractures",
+      summary: "Atlas (C1) fractures are divided into five types by where the bone breaks. Seen from above, with the front at the bottom; yellow marks the parts that move. The band crossing behind the dens is the transverse ligament.",
+      points: ["Type 1: the anterior arch alone", "Type 2: the posterior arch alone, often on both sides", "Type 3: both arches (Jefferson fracture). Type 3a, with an intact transverse ligament, is stable; type 3b, with the ligament torn or pulled off with bone, is unstable", "Type 4: the lateral mass. A sagittal split can be unstable", "Type 5: the transverse process alone. If the line reaches the transverse foramen, check the vertebral artery", "Types 1, 2, 3a and 5 are mostly treated without surgery, by immobilization. Surgery is considered for type 3b and for sagittal split type 4"],
+      steps: ["Type 1: anterior arch", "Type 2: posterior arch", "Type 3a: both, ligament intact", "Type 3b: both, ligament torn", "Type 4: lateral mass", "Type 5: transverse process"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 5: transverse process",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and number of the fracture lines", "The displacement (lateral masses 1 mm per side in type 3a and 4.5 mm in 3b; about 2.5 mm in the others)", "The thickness and course of the transverse ligament. In type 3b it is drawn torn in the middle, but it can also pull off with a piece of bone", "Types 4 and 5 are drawn on the left side only"],
     },
   },
   {
