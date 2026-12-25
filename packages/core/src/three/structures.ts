@@ -29,6 +29,8 @@ const FLAIL_COLOR = 0xf0a860;
 const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: Vec3 }> = {
   psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
   psoas_R: { at: "L3", en: "Psoas major", ja: "大腰筋" },
+  iliacus_L: { at: "L5", en: "Iliacus", ja: "腸骨筋", point: [112, 126, 24] },
+  sartorius_L: { at: "L5", en: "Sartorius", ja: "縫工筋", point: [88, -85, 58] },
   arteries: { at: "L4", en: "Aorta", ja: "大動脈" },
   veins: { at: "L4", en: "Vena cava", ja: "下大静脈" },
   vertebral_artery_L: { at: "C5", en: "Vertebral artery", ja: "椎骨動脈" },

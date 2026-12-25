@@ -1438,6 +1438,11 @@
 | 同 入口 | 内側の縁から 2.5〜4 cm 内側、肩甲棘より下 | 一致 (全文) | [PMC9353079](https://pmc.ncbi.nlm.nih.gov/articles/PMC9353079/)・[PMC4555498](https://pmc.ncbi.nlm.nih.gov/articles/PMC4555498/) | `scapular-angle-resection` |
 | 同 根拠 | 手術以外の治療と痛みの改善に差がない。手術の報告 18 件のうち水準の高いものは 1 件 | 一致 (全文) | [PMC9109590](https://pmc.ncbi.nlm.nih.gov/articles/PMC9109590/) | `scapular-angle-resection` |
 | 弾発肩甲の図の形 | 滑液包 30 × 40 × 9 mm、骨を削る線 | 推定 | — | `snapping-scapula` `scapular-angle-resection` |
+| 外側大腿皮神経の通り道 | L2・L3 から大腰筋の外の縁、腸骨筋の前、鼠径靱帯の下。上前腸骨棘から内側へ平均 1.9 cm。棘の外側を通る型もある | 一致 (全文) | [PMC8051538](https://pmc.ncbi.nlm.nih.gov/articles/PMC8051538/)・[PMC10162905](https://pmc.ncbi.nlm.nih.gov/articles/PMC10162905/)・[PMC13307324](https://pmc.ncbi.nlm.nih.gov/articles/PMC13307324/) | `meralgia-paresthetica` |
+| 外側大腿皮神経痛 | 感覚だけの神経で、症状は膝より下へ広がらない。肥満・糖尿病・妊娠・きつい服・うつぶせの脊椎手術。多くは自然に、または手術以外で良くなる | 一致 (全文) | [PMC8051538](https://pmc.ncbi.nlm.nih.gov/articles/PMC8051538/)・[PMC6351113](https://pmc.ncbi.nlm.nih.gov/articles/PMC6351113/) | `meralgia-paresthetica` |
+| 同 除圧 | 棘の 2 cm 内下方で靱帯に沿って 5 cm の皮切、うしろの筋膜の帯も切る、手術の前の超音波 | 一致 (全文) | [PMC6113044](https://pmc.ncbi.nlm.nih.gov/articles/PMC6113044/)・[PMC6351113](https://pmc.ncbi.nlm.nih.gov/articles/PMC6351113/) | `lfcn-decompression` |
+| 同 切除と除圧 | 良い結果は切除 92.0%、除圧 82.8% (23 研究・818 例) | 一致 (抄録。学会発表) | [PMC12720760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12720760/) | `lfcn-decompression` |
+| 同 図の形 | 神経の太さ・枝・下の通り道、くびれとふくらみ、靱帯のたわみと開く幅 | 推定 | — | `meralgia-paresthetica` `lfcn-decompression` |
 
 ## 作者が確認した推定値
 
