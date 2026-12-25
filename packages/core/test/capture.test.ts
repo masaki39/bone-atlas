@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { matte } from "../src/three/matte";
 import { videoExtension, videoSize } from "../../../apps/demo/lib/capture";
 
 describe("video download", () => {
@@ -16,5 +17,14 @@ describe("video download", () => {
   it("names the file after what the browser recorded", () => {
     expect(videoExtension("video/mp4;codecs=avc1.640028")).toBe("mp4");
     expect(videoExtension("video/webm;codecs=vp9")).toBe("webm");
+  });
+});
+
+describe("matte", () => {
+  it("recovers opaque, half-transparent and empty pixels from pictures on black and on white", () => {
+    const pixels = [[200, 100, 50, 255], [200, 100, 50, 128], [0, 0, 0, 0]];
+    const on = (bg: number) => Uint8ClampedArray.from(pixels.flatMap(([r, g, b, a]) => [...[r, g, b].map((v) => (v * a + bg * (255 - a)) / 255), 255]));
+    const out = matte(on(0), on(255));
+    pixels.flat().forEach((v, i) => expect(Math.abs(out[i] - v)).toBeLessThanOrEqual(2));
   });
 });

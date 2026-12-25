@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `viewer.capture(target, { size, transparent })`: a picture at a given size, and with the background cut out.
 - Classification cases `ogden-tubercle-classification`, `herbert-classification` and `lawrence-botte-classification`.
 - Classification cases `delbet-classification`, `regan-morrey-classification` and `ideberg-classification`.
 - Classification cases `letournel-classification`, `walch-classification` and `kellgren-lawrence-classification`, joint surface wear (`FractureSpec.hollow`) and the `kneeSpurs` bone spurs.
