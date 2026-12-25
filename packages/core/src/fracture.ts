@@ -5900,6 +5900,31 @@ export function berndtHartyLesion(side: Side, stage: 1 | 2 | 3 | 4): FractureSpe
   return [{ bone: `talus_${side}`, frame: `heel_${side}`, fragments: [...fragments, { planes: [] }] }];
 }
 
+// ------------------------------------------------------------ 終板の変化 (Modic)
+
+/** Modic 分類の図の色: 1 骨髄の浮腫、2 脂肪、3 硬化 */
+export const MODIC_TINT: Record<1 | 2 | 3, string> = { 1: "#e0604f", 2: "#f2cf45", 3: "#ffffff" };
+/** 変化が終板から広がる深さ (mm。推定) */
+export const MODIC_DEPTH = 8;
+/** 椎間板をはさむ上の椎体の下の終板と、下の椎体の上の終板に沿う変化。椎体の角へ向かって浅くなる台形で描く */
+export function modicChange(upper: string, lower: string, type: 1 | 2 | 3): FractureSpec[] {
+  const tint = MODIC_TINT[type];
+  // 椎体の中心からの座標。後ろは椎体の後壁まで
+  const band = (up: 1 | -1, edge: number): CutPlane[] => {
+    const inner = edge - MODIC_DEPTH;
+    return [
+      { n: [0, up, 0], k: inner },
+      { n: normalize([0, up, -0.62]), k: (inner - 0.62 * 9) / Math.hypot(1, 0.62) },
+      { n: normalize([0, up, 0.62]), k: (inner - 0.62 * 9) / Math.hypot(1, 0.62) },
+      { n: [0, 0, 1], k: -18.6 },
+    ];
+  };
+  return [
+    { bone: upper, fragments: [{ planes: band(-1, 12.8), tint }, { planes: [] }] },
+    { bone: lower, fragments: [{ planes: band(1, 12.6), tint }, { planes: [] }] },
+  ];
+}
+
 // ------------------------------------------------------------ 単純性骨嚢腫 (上腕骨近位)
 
 /** 上腕骨近位の単純性骨嚢腫: 中心と、左右・上下・前後の半径 (上腕骨の座標。mm)。lean は、下るほど外側へ寄る骨幹の傾き。骨の中に収まるように決めた推定 */

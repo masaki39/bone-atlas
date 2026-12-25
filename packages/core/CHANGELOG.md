@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `pfirrmann-classification` and `modic-classification`. `soft.discSignal` draws discs in shades of T2 signal, with nucleus and annulus separate.
 - Classification cases `myerson-classification`, `ruedi-allgower-classification`, `berndt-harty-classification`, `jakob-classification` and `neer-distal-clavicle-classification`. `ccLigaments` takes `conoidTorn`.
 - Classification cases `winquist-hansen-classification`, `mayo-olecranon-classification` and `tile-classification`.
 - `viewer.capture(target, { size, transparent })`: a picture at a given size, and with the background cut out.

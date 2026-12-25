@@ -1,10 +1,10 @@
 import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
-import { aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
+import { modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
-import type { ImplantSpec, SceneSpec } from "../scene";
+import type { ImplantSpec, PfirrmannGrade, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
 /*
@@ -172,6 +172,17 @@ const aoSpine = (type: AoSpineType): SceneSpec => {
   return { pose: { joints }, fractures, ...(cord && { soft: { cordCompression: { L1: cord } } }) };
 };
 
+/** 椎間板変性の Pfirrmann 分類 (L4/5)。ほかの椎間は正常の濃さで描く。椎間の高さは推定 */
+const PFIRRMANN_HEIGHT: Record<PfirrmannGrade, number> = { 1: 0, 2: 0, 3: -0.1, 4: -0.3, 5: -0.75 };
+const pfirrmann = (grade: PfirrmannGrade): SceneSpec => ({
+  pose: discHeight("L4", PFIRRMANN_HEIGHT[grade]),
+  soft: { discSignal: { ...Object.fromEntries(vertebraRange("T1", "L5").map((v) => [v, 1])), L4: grade } },
+});
+const DISC_FOCUS = ["L3_sup_ant", "L4_spinous", "S1_sup_ant"];
+
+/** 終板の Modic 変化 (L4/5) */
+const modic = (type?: 1 | 2 | 3): SceneSpec => ({ pose: discHeight("L4", -0.35), soft: { degenerated: ["L4"] }, ...(type && { fractures: modicChange("L4", "L5", type) }) });
+
 /** 動揺胸郭 (左)。肩甲骨に隠れる肋骨を見せるので、肩の骨は描かない */
 const HEADING = 35;
 const FLAIL_GROUPS = ["thoracic"];
@@ -261,6 +272,70 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       beforeLabel: "Before surgery (breathing in)",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture sites, the length (about 5 cm), width and thickness of the plates, and the number of screws. Both fractures of each rib are plated here", "The skin and muscle cuts, scapula, humerus and lung are not drawn"],
+    },
+  },
+  {
+    id: "pfirrmann-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Pfirrmann 分類 (椎間板変性、L4/5)",
+    name_en: "Pfirrmann classification of disc degeneration (L4/5)",
+    summary: "MRI の T2 強調矢状断像で、髄核の明るさ、線維輪との境、椎間板の高さを見て、椎間板の変性を 5 段階に分ける。正中で切って左から見た図で、椎間板の濃淡は T2 強調像の信号をまねたもの。",
+    points: ["I 度: 髄核が一様に明るく、線維輪との境がはっきりし、高さは正常", "II 度: 髄核は明るいがむらがあり、横の帯が入ることがある。境は見分けられる", "III 度: 灰色で、境がぼやける。高さは正常かやや低い", "IV 度: 暗く、髄核と線維輪を見分けられない。高さは低くなることが多い", "V 度: 黒く、椎間板がつぶれる", "I・II 度を正常、III 度以上を変性とまとめることが多い。年齢とともに度数は上がり、変性があっても症状があるとは限らない"],
+    groups: LUMBAR,
+    focus: DISC_FOCUS,
+    section: MIDSAGITTAL,
+    view: "left",
+    measures: [L.discHeight("L4")],
+    before: pfirrmann(1),
+    steps: () => ([2, 3, 4] as const).map(pfirrmann),
+    after: pfirrmann(5),
+    stepLabels: ["II 度: むらと帯", "III 度: 灰色、境がぼやける", "IV 度: 暗く、境がない", "V 度: つぶれる"],
+    beforeLabel: "I 度: 正常",
+    afterLabel: "V 度",
+    assumptions: ["段階を並べて見せるための図で、L4/5 だけを変え、ほかの椎間は正常の濃さで描いた", "椎間板の濃淡は T2 強調像の信号をまねた模式で、測った値ではない。骨と硬膜管の色は MRI の信号と関係がない", "髄核の大きさと形、椎間板の高さの減り方 (III 度 10%、IV 度 30%、V 度 75%)", "II 度の帯は 1 本で描いた"],
+    en: {
+      name: "Pfirrmann classification of disc degeneration (L4/5)",
+      summary: "Disc degeneration is graded in five steps on sagittal T2-weighted MRI, using the brightness of the nucleus, its border with the annulus and the height of the disc. This is a midline section seen from the left; the shades of the discs imitate the T2 signal.",
+      points: ["Grade I: the nucleus is uniformly bright, its border with the annulus is clear and disc height is normal", "Grade II: the nucleus is bright but uneven, sometimes with horizontal bands. The border can still be seen", "Grade III: the disc is gray and the border is blurred. Height is normal or slightly reduced", "Grade IV: the disc is dark and the nucleus cannot be told from the annulus. Height is usually reduced", "Grade V: the disc is black and collapsed", "Grades I and II are often counted as normal and grade III or higher as degenerated. The grade rises with age, and a degenerated disc does not necessarily cause symptoms"],
+      steps: ["Grade II: uneven, banded", "Grade III: gray, blurred border", "Grade IV: dark, no border", "Grade V: collapsed"],
+      beforeLabel: "Grade I: normal",
+      afterLabel: "Grade V",
+      assumptions: ["The grades are shown side by side. Only L4/5 changes; the other discs are drawn in normal shades", "The shades of the discs are a sketch of the T2 signal, not measured values. The colors of bone and dural sac have nothing to do with the MRI signal", "The size and shape of the nucleus and the loss of disc height (10% in grade III, 30% in grade IV, 75% in grade V)", "A single band is drawn in grade II"],
+    },
+  },
+  {
+    id: "modic-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Modic 分類 (終板と骨髄の変化、L4/5)",
+    name_en: "Modic classification of endplate and marrow changes (L4/5)",
+    summary: "変性した椎間板をはさむ椎体の終板と、その下の骨髄の変化を、MRI の信号で 3 つに分ける。正中で切って左から見た図。赤が浮腫、黄が脂肪、白が硬化で、色は MRI の濃淡ではなく中身を表す。",
+    points: ["1 型: T1 で低信号、T2 で高信号。骨髄の浮腫と炎症", "2 型: T1・T2 とも高信号。骨髄が脂肪に置きかわる", "3 型: T1・T2 とも低信号。終板の下の骨の硬化", "L4/5 と L5/S1 に多い。ある 1350 人の MRI の調査では 23% にあり、その 89% が 2 型だった", "1 型は 2 型や 3 型へ変わることも、消えることもある。型が混じることもある", "腰痛のある人の 18〜58% にみられると報告されるが、痛みとの関係は研究によって一致しない"],
+    groups: LUMBAR,
+    focus: DISC_FOCUS,
+    section: MIDSAGITTAL,
+    view: "left",
+    measures: [],
+    before: modic(),
+    steps: () => ([1, 2] as const).map(modic),
+    after: modic(3),
+    stepLabels: ["1 型: 浮腫", "2 型: 脂肪", "3 型: 硬化"],
+    beforeLabel: "終板の変化なし (椎間板は変性)",
+    afterLabel: "3 型: 硬化",
+    assumptions: ["型を並べて見せるための図で、必ずこの順に進むという意味ではない", "変化の範囲と形 (終板から約 8 mm の台形)。実際は片方の終板だけのことや、前や後ろに片寄ることもある", "椎間板の高さの減り (35%)"],
+    en: {
+      name: "Modic classification of endplate and marrow changes (L4/5)",
+      summary: "Changes in the vertebral endplates and the marrow next to a degenerated disc are divided into three types by their MRI signal. This is a midline section seen from the left. Red stands for edema, yellow for fat and white for sclerosis; the colors show the tissue change, not the MRI shades.",
+      points: ["Type 1: low signal on T1 and high on T2, from marrow edema and inflammation", "Type 2: high signal on both T1 and T2, as marrow is replaced by fat", "Type 3: low signal on both T1 and T2, from sclerosis of the bone under the endplate", "L4/5 and L5/S1 are the usual levels. In one MRI study of 1350 patients, 23% had these changes, and 89% of them were type 2", "Type 1 can turn into type 2 or 3, or resolve. Mixed types also occur", "The changes are reported in 18–58% of people with low back pain, but studies disagree on how closely they relate to pain"],
+      steps: ["Type 1: edema", "Type 2: fat", "Type 3: sclerosis"],
+      beforeLabel: "No endplate change (degenerated disc)",
+      afterLabel: "Type 3: sclerosis",
+      assumptions: ["The types are shown side by side; they do not always follow one another in this order", "The extent and shape of the change (a trapezoid about 8 mm deep from the endplate). In reality it may affect only one endplate or lie toward the front or back", "The loss of disc height (35%)"],
     },
   },
   {
