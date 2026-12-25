@@ -1558,6 +1558,9 @@
 | AO/OTA 分類 42 の用語 | 楔は整復後に主な骨片どうしが接する、C2 は間の骨片が 1 つ、斜骨折は 30° 以上・横骨折は 30° 未満 | 一致 (抜粋)。30° の境は 2018 年より前の版の記載で確かめた。2018 年版の本文は未照合 | [AO/OTA 2018 の小冊子](https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf)、[Müller AO 分類](https://www.wikipedia.org/wiki/M%C3%BCller_AO_Classification_of_fractures) | `ao-42-classification` |
 | Ahlbäck 分類 (変形性膝関節症) | 5 つのグレードと境の値 (5 mm・15 mm)、1968 年の区分 (5 mm・10 mm) との違い、64 編のうち正しい記載が 24 編 | 一致 (全文の総説)。1980 年の原著は未照合 | [PMC12599822](https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/) | `ahlback-classification` |
 | 脛骨骨幹部の AO/OTA 分類・Ahlbäck 分類の図の形 | 骨折線の高さと向き、骨片の大きさと動き、すり減りの深さの例と内反の角度 | 推定 | — | `ao-42-classification` `ahlback-classification` |
+| AO/OTA 分類 41 (脛骨近位) | A1〜C3 の 9 つの定義、Schatzker II 型と B3・III 型と B2 の対応、217 件の内訳と腓骨近位の骨折の割合 | 一致 (全文)。型の定義は 2018 年より前の版の図による。2018 年版で加わった細かい区分は未照合 | [PMC10076678](https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/)・[PMC10504102](https://pmc.ncbi.nlm.nih.gov/articles/PMC10504102/) | `ao-41-classification` |
+| AO/OTA 分類 43 (脛骨遠位) | A1〜C3 の 9 つの定義、B と C がピロン骨折、足関節固定術に至った割合 (0・11.8・17.7%)、CT で進入路が変わった割合 (64%) | 一致 (全文) | [PMC5590002](https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/)・[PMC6765393](https://pmc.ncbi.nlm.nih.gov/articles/PMC6765393/)・[PMC8022908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8022908/) | `ao-43-classification` |
+| 脛骨の両端の AO/OTA 分類の図の形 | 骨折線の位置、骨片の数・形・動く量 | 推定 | — | `ao-41-classification` `ao-43-classification` |
 
 ## 作者が確認した推定値
 
