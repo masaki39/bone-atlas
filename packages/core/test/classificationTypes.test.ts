@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -142,5 +142,27 @@ describe("型を並べる分類", () => {
       expect(g[i].spur).toBeGreaterThan(g[i - 1].spur);
       expect(g[i].narrowing).toBeGreaterThan(g[i - 1].narrowing);
     }
+  });
+  it("Delbet 分類: 骨折線は I 型から IV 型へ、骨頭の中心から遠ざかる", () => {
+    const f = limbAxes(atlas, "femur_L")!;
+    const head = atlas.landmark("femoral_head_center_L").position.map((v, i) => v - f.origin[i]);
+    const at = [f.left, f.up, f.ant].map((e) => e.reduce((n, x, i) => n + x * head[i], 0));
+    const far = ([2, 3, 4] as const).map((t) => {
+      const { n, k } = delbetFracture("L", t).fragments[0].planes[0];
+      return n.reduce((sum, x, i) => sum + x * at[i], 0) - k;
+    });
+    expect(far[0]).toBeGreaterThan(15);
+    expect(far[1]).toBeGreaterThan(far[0]);
+    expect(far[2]).toBeGreaterThan(far[1]);
+  });
+  it("Regan–Morrey 分類: 骨片の高さが、25% 未満・25〜50%・50% 超に入る", () => {
+    expect(REGAN[1]).toBeLessThan(0.25);
+    expect(REGAN[2]).toBeGreaterThan(0.25);
+    expect(REGAN[2]).toBeLessThanOrEqual(0.5);
+    expect(REGAN[3]).toBeGreaterThan(0.5);
+  });
+  it("Ideberg 分類: V 型は 2 つ、VI 型は 4 つの骨片が動く", () => {
+    const moved = (["Ia", "Ib", "II", "III", "IV", "V", "VI"] as const).map((t) => idebergFracture("L", t).fragments.filter((f) => f.shift).length);
+    expect(moved).toEqual([1, 1, 1, 1, 1, 2, 4]);
   });
 });

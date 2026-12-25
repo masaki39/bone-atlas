@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -43,6 +43,7 @@ const floating: SceneSpec = { fractures: floatingShoulder("L", { clavicle: { sho
 
 /** 関節窩の骨折 (左、Ideberg II 型)。うしろから見る */
 const GLENOID_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "greater_tuberosity_L", "cc_coracoid_top_L"];
+const ideberg = (type?: IdebergType): SceneSpec => ({ soft: none, heading: 30, ...(type && { fractures: [idebergFracture("L", type)] }) });
 const glenoidBroken: SceneSpec = { soft: none, ghost: ["humerus_L"], fractures: glenoidFracture("L", { down: 7, medial: 2, tilt: 8 }) };
 
 /** 肩甲骨体部骨折 */
@@ -797,6 +798,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The fracture line and the displacement", "The shape of the plate and the number, position and diameter of the screws are chosen to fit this model"],
+    },
+  },
+  {
+    id: "ideberg-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Ideberg 分類 (肩甲骨関節窩骨折、左)",
+    name_en: "Ideberg classification of glenoid fractures (left)",
+    summary: "肩の受け皿 (関節窩) の骨折を、骨折線がどこへ抜けるかで分ける。左の肩甲骨を斜め前から見た図で、上腕骨は外してある。",
+    points: ["Ia 型: 前の縁。Ib 型: 後ろの縁", "II 型: 下 (外側縁) へ抜ける", "III 型: 上へ抜け、烏口突起が骨片に付く", "IV 型: 内側縁へ抜け、肩甲骨が上下に分かれる", "V 型: 組み合わせ。Va は II + IV、Vb は III + IV、Vc は II + III + IV。図は Va", "VI 型 (Goss の追加): 細かく割れる", "CT で 84 件を分けた研究では、21 件がどの型にも入らず、見る人どうしの一致も低かった"],
+    groups: GROUPS,
+    focus: ["glenoid_plate1_L", "acromion_inferior_L", "glenoid_center_L", "cc_coracoid_top_L"],
+    hidden: ["humerus_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: ideberg(),
+    steps: () => (["Ia", "Ib", "II", "III", "IV", "V"] as const).map(ideberg),
+    after: ideberg("VI"),
+    stepLabels: ["Ia 型: 前の縁", "Ib 型: 後ろの縁", "II 型: 下へ抜ける", "III 型: 上へ抜ける", "IV 型: 内側縁へ抜ける", "V 型 (Va): II + IV", "VI 型: 粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "VI 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線は平面で切った模式で、位置と向き、骨片の大きさは推定", "骨片は見分けやすいように 5〜13 mm ほど離した。実際のずれの向きとは限らない", "VI 型の骨片の数と割れ方は一例。関節唇・靱帯・腱板は描いていない"],
+    en: {
+      name: "Ideberg classification of glenoid fractures (left)",
+      summary: "Fractures of the shoulder socket (glenoid) are grouped by where the fracture line leaves the bone. The left shoulder blade is seen obliquely from the front with the humerus removed.",
+      points: ["Type Ia: anterior rim. Type Ib: posterior rim", "Type II: exits below, through the lateral border", "Type III: exits above, taking the coracoid with the fragment", "Type IV: exits through the medial border, splitting the shoulder blade into upper and lower parts", "Type V: combinations. Va is II + IV, Vb is III + IV and Vc is II + III + IV. Va is drawn", "Type VI (added by Goss): comminuted", "In a CT study of 84 fractures, 21 did not fit any type, and agreement between observers was low"],
+      steps: ["Type Ia: anterior rim", "Type Ib: posterior rim", "Type II: exits below", "Type III: exits above", "Type IV: exits medially", "Type V (Va): II + IV", "Type VI: comminuted"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type VI",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines are simplified as flat cuts, and their position, direction and the size of the fragments are estimates", "Fragments are moved about 5–13 mm apart to tell them from each other, not always in the true direction of displacement", "The number and pattern of fragments in type VI are one example. The labrum, ligaments and rotator cuff are not drawn"],
     },
   },
   {

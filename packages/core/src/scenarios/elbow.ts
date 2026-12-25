@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -132,6 +132,8 @@ const ELBOW_OUT: SceneSpec = { soft: none, heading: 105 };
 const ELBOW_OUT_FOCUS = ["olecranon_tip_L", "radial_neck_axis_L", "humeral_epicondyle_lateral_L", "elbow_lucl_upper8_L", "olecranon_band10_L"];
 const lucl = (torn = false) => [{ kind: "elbowLucl" as const, side: "L" as const, ...(torn && { torn }) }];
 /** 2 つの骨片が重ならないように、少し前から見る */
+const REGAN_VIEW: SceneSpec = { soft: none, heading: 90, ghost: ["humerus_L"] };
+const regan = (type?: ReganType): SceneSpec => ({ ...REGAN_VIEW, ...(type && { fractures: [reganFracture("L", type)] }) });
 const TRIAD: SceneSpec = { ...ELBOW_OUT, heading: 72 };
 const triad: SceneSpec = { ...TRIAD, fractures: elbowDislocation("L", { triad: true }), jointLigaments: lucl(true) };
 /** 整復して、割れた橈骨頭を取り除いた状態 (鉤状突起の骨片は戻した位置) */
@@ -1083,6 +1085,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
       assumptions: ["How far the forearm shifts back and up (about 3 cm) and its flexion (25°)", "The attachments and width of the ligament and where it tears", "The medial ligament, capsule, muscles, nerves and vessels are not drawn (the inner side is often injured as well)"],
+    },
+  },
+  {
+    id: "regan-morrey-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Regan–Morrey 分類 (尺骨鉤状突起骨折、左)",
+    name_en: "Regan–Morrey classification of coronoid fractures (left)",
+    summary: "肘の前の支えになる尺骨の鉤状突起の骨折を、側面から見た骨片の高さで 3 つに分ける。左肘を外側から見た図 (左が前) で、橈骨は外し、上腕骨は透かしてある。黄色が骨片。",
+    points: ["I 型: 先だけ (高さの 25% 未満とする文献と、「先端の剥離」とだけする文献がある)", "II 型: 高さの 50% まで", "III 型: 高さの 50% を超える", "骨片が大きいほど、肘が後ろへ外れやすくなる", "大きさだけでは不安定さを決められない。小さい骨片でも、橈骨頭の骨折と靱帯の損傷を伴えば不安定になる (terrible triad)", "骨片の場所 (先・前内側・基部) と受傷のしかたで分ける O'Driscoll 分類もあり、CT で見る"],
+    groups: GROUPS,
+    focus: ["olecranon_tip_L", "olecranon_band10_L", "humeral_epicondyle_lateral_L", "elbow_lucl_upper8_L"],
+    hidden: ["radius_L"],
+    view: "anterior",
+    measures: [],
+    before: regan(),
+    steps: () => ([1, 2] as const).map(regan),
+    after: regan(3),
+    stepLabels: ["I 型: 先だけ", "II 型: 50% まで", "III 型: 50% を超える"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨片の高さ (鉤状突起の 20%・42%・70%)、骨折線の向き、骨片を離した量 (前へ 4.5 mm、上へ 2 mm)", "鉤状突起の底の高さは、このモデルの骨の形から決めた推定", "肘の脱臼、靱帯、橈骨頭の骨折は描いていない"],
+    en: {
+      name: "Regan–Morrey classification of coronoid fractures (left)",
+      summary: "Fractures of the coronoid, the front support of the elbow on the ulna, are divided into three types by the height of the fragment on a side view. The left elbow is seen from the outer side, front to the left, with the radius removed and the humerus transparent. The fragment is yellow.",
+      points: ["Type I: the tip only (some sources say less than 25% of the height, others simply an avulsion of the tip)", "Type II: up to 50% of the height", "Type III: more than 50% of the height", "The larger the fragment, the more easily the elbow slips backward", "Size alone does not decide stability. Even a small fragment goes with an unstable elbow when the radial head and ligaments are also injured (terrible triad)", "The O'Driscoll classification uses the site of the fragment (tip, anteromedial or base) and the mechanism, and is read on CT"],
+      steps: ["Type I: tip only", "Type II: up to 50%", "Type III: over 50%"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The height of the fragment (20%, 42% and 70% of the coronoid), the direction of the fracture line and the distance moved (4.5 mm forward and 2 mm up)", "The level of the base of the coronoid is estimated from the bone of this model", "Dislocation of the elbow, ligaments and radial head fractures are not drawn"],
     },
   },
   {
