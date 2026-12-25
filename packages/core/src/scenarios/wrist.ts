@@ -1,3 +1,4 @@
+import { ao22Fracture, type AoShaftType } from "../fracture";
 import { fernandezFracture, type FernandezType } from "../fracture";
 import { ringTipAvulsion } from "../fracture";
 import type { PalmerType } from "../palmer";
@@ -116,6 +117,8 @@ const CHILD_FOREARM: SceneSpec = { soft: none, fractures: forearmShaftFracture("
 const SHAFT_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radial_styloid_L", "ulnar_styloid_L"];
 /** 横から見たときに重なる右腕 */
 const RIGHT_ARM = ["radius", "ulna", ...HAND_BONES].map((b) => `${b}_R`);
+const AO22_FOCUS = ["radius_plate1_L", "ulna_plate1_L", "radius_plate7_L", "ulna_plate7_L"];
+const ao22 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: ao22Fracture("L", type) });
 const shaftBroken: SceneSpec = { fractures: forearmShaftFracture("L", { shortening: 12, dorsal: 9, medial: 8, angulation: 10 }), soft: none };
 
 /** 小指の側 (内側) が見えるように、右手を患者の左から見る */
@@ -628,6 +631,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The path of the transferred tendons and the level of suture", "The wrist and knuckle angles. The hand is drawn raised after surgery", "How the extensor pollicis longus tendon is moved, and thumb movement, are not drawn"],
+    },
+  },
+  {
+    id: "ao-22-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "AO/OTA 分類 (前腕骨幹部骨折 22、左)",
+    name_en: "AO/OTA classification of forearm shaft fractures (22, left)",
+    summary: "橈骨と尺骨の骨幹部の骨折を、骨片の数と、主な骨片どうしが接するかどうかで分ける (2018 年版)。左の前腕を前から見た図で、2 本とも同じ型で折った。色の付いた所が間の骨片。",
+    points: ["2018 年版では橈骨 (2R2) と尺骨 (2U2) に別々に記号を付ける。橈骨が楔、尺骨が斜めなら 2R2B2・2U2A2 と書く", "A (単純): 骨折線が 1 本。A1 はらせん、A2 は 30° 以上傾く斜骨折、A3 は傾きが 30° 未満の横骨折", "B (楔): 間に骨片があるが、整復すると主な骨片どうしが接する。B2 は楔が 1 つ、B3 は楔が割れる", "C (多骨片): 整復しても、主な骨片どうしが接しない。C2 は間の骨片が 1 つの分節骨折、C3 は間の骨片が割れる", "片方だけの骨折では、肘側か手首側の関節の脱臼 (モンテジア骨折・ガレアッツィ骨折) がないかを見る"],
+    groups: GROUPS,
+    focus: AO22_FOCUS,
+    hidden: RIGHT_ARM,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["A1", "A2", "A3", "B2", "B3", "C2"] as const).map(ao22),
+    after: ao22("C3"),
+    stepLabels: ["A1: らせん", "A2: 斜め (30° 以上)", "A3: 横 (30° 未満)", "B2: 楔が 1 つ", "B3: 楔が割れる", "C2: 分節 (間は 1 つ)", "C3: 分節 (間も割れる)"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 分節 (間も割れる)",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと向き (A2 は 45°、A3 は 8° の傾き)、らせんの上下の幅 (約 57 mm)", "間の骨片の大きさ・数・散り方。折れ方を見せるため、主な骨片は 1.2 mm 離しただけで、ずれは描いていない", "2 本を同じ型・ほぼ同じ高さで折ったのは見くらべるため。実際には型も高さも違うことがある"],
+    en: {
+      name: "AO/OTA classification of forearm shaft fractures (22, left)",
+      summary: "Shaft fractures of the radius and ulna are divided by the number of fragments and by whether the main fragments still touch (2018 revision). The left forearm is seen from the front with both bones broken in the same type; the fragments in between are colored.",
+      points: ["Since 2018 the radius (2R2) and the ulna (2U2) are coded separately. A wedge fracture of the radius with an oblique fracture of the ulna is written 2R2B2 and 2U2A2", "A (simple): a single fracture line. A1 is spiral, A2 is oblique at 30° or more, and A3 is transverse, at less than 30°", "B (wedge): there is a fragment in between, but the main fragments touch once reduced. B2 has one intact wedge; in B3 the wedge is broken", "C (multifragmentary): the main fragments do not touch even after reduction. C2 is segmental with one intact piece in between; in C3 that piece is broken", "When only one bone is broken, check for a dislocation at the elbow or the wrist (Monteggia and Galeazzi fractures)"],
+      steps: ["A1: spiral", "A2: oblique (30° or more)", "A3: transverse (under 30°)", "B2: intact wedge", "B3: fragmentary wedge", "C2: intact segmental", "C3: fragmentary segmental"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: fragmentary segmental",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level and direction of the fracture lines (45° in A2 and 8° in A3) and the height of the spiral (about 57 mm)", "The size, number and spread of the fragments in between. To show the pattern, the main fragments are only 1.2 mm apart and displacement is not drawn", "Both bones are broken in the same type at about the same level for comparison. In practice the types and levels can differ"],
     },
   },
   {

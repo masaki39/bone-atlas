@@ -1601,6 +1601,11 @@
 | Traynelis 分類の定義 | I: 前、II: 上 (離開)、III: 後ろ | 一致 (抜粋)。原著は未照合 | [PMC4363805](https://pmc.ncbi.nlm.nih.gov/articles/PMC4363805/)・[PMC4958379](https://pmc.ncbi.nlm.nih.gov/articles/PMC4958379/) | `traynelis-classification` |
 | 環椎後頭関節脱臼の死亡率 | まとめた報告で 34.8%。死亡例を除いた研究がある | 一致 (抜粋) | [PMC3540318](https://pmc.ncbi.nlm.nih.gov/articles/PMC3540318/) | `traynelis-classification` |
 | 環軸椎・環椎後頭関節の分類の図の形 | 環椎の角度とずれ、後頭骨のずれ | 推定 | — | `fielding-hawkins-classification` `traynelis-classification` |
+| 前腕骨幹部の AO/OTA 分類 (22) の記号 | 2018 年版は橈骨 2R2・尺骨 2U2 を別々に付ける。2R2B2・2U2A2・2R2C2・2R2C3 の例 | 一致 (抜粋)。2018 年版の本文は未照合 | [AO Surgery Reference](https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/wedge-fracture-of-one-bone-with-a-simple-or-wedge-fracture-of-the-other/definition) | `ao-22-classification` |
+| Fraser 分類の定義 | I: 両方の骨幹部、IIa: 脛骨が関節内、IIb: 大腿骨が関節内、IIc: 両方 | 一致 (全文)。原著は未照合。IIa と IIb を逆に書いた解説サイトがある | [PMC7878454](https://pmc.ncbi.nlm.nih.gov/articles/PMC7878454/) | `fraser-classification` |
+| Fraser 分類と成績 | II 型 27 人 (11・9・7 人)、1 年後の KOOS は IIa が IIb・IIc より良い | 一致 (全文) | [PMC7878454](https://pmc.ncbi.nlm.nih.gov/articles/PMC7878454/) | `fraser-classification` |
+| フローティングニーの開放骨折 | 59〜67% (本文は「多い」とだけ書いた) | 一致 (全文) | [PMC9249040](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249040/) | `fraser-classification` |
+| AO/OTA 22・Fraser 分類の図の形 | 骨折の高さ・向き・骨片の形とずれ | 推定 | — | `ao-22-classification` `fraser-classification` |
 
 ## 作者が確認した推定値
 

@@ -6732,6 +6732,65 @@ export function ao32Fracture(side: Side, type: AoShaftType): FractureSpec {
   return { bone: `femur_${side}`, fragments: shaftPieces(FEMORAL_TUBE, type, { planes: [], shift: [0, -1.4, 0] }) };
 }
 
+/** 前腕の骨幹の、骨折の高さでの中心・骨の向き・大きさの比 (橈骨の座標系。モデルから測った値) と、らせんがたどる 4 点 */
+const FOREARM_TUBES: Record<"radius" | "ulna", { center: Local; axis: Local; corners: ShaftTube["corners"] }> = {
+  radius: { center: [0.5, 85, -2.7], axis: [-0.022, 0.997, 0.07], corners: [[-202.3, 8.7], [-47, 6.7], [3, 8.1], [157.7, 8.7]] },
+  ulna: { center: [-19.8, 85.2, -5.8], axis: [0.1, 0.987, -0.123], corners: [[-110, 7], [45, 8.8], [180, 6.9], [250, 7]] },
+};
+/** 脛骨に合わせた骨片の寸法を、前腕の太さに縮める比 (推定) */
+const FOREARM_SCALE = 0.52;
+
+/** 前腕骨幹部骨折の AO/OTA 分類 (22、2018 年版。橈骨 2R2・尺骨 2U2)。2 本とも同じ型で折る。まっすぐな骨幹で作った骨片を、骨の向きに合わせて傾けて縮める */
+export function ao22Fracture(side: Side, type: AoShaftType): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], shift: [0, -1.2, 0] };
+  const bones = (["radius", "ulna"] as const).map((bone): FractureSpec => {
+    const { center, axis, corners } = FOREARM_TUBES[bone];
+    const up = normalize([...axis] as Local) as Local;
+    const x = normalize([1 - up[0] * up[0], -up[0] * up[1], -up[0] * up[2]]) as Local;
+    const z: Local = [x[1] * up[2] - x[2] * up[1], x[2] * up[0] - x[0] * up[2], x[0] * up[1] - x[1] * up[0]];
+    const turn = (p: Local): Local => [0, 1, 2].map((i) => p[0] * x[i] + p[1] * up[i] + p[2] * z[i]) as Local;
+    const straight: ShaftTube = { l: 0, a: 0, level: 0, spiral: 110, corners: corners.map(([deg, r]) => [deg, r / FOREARM_SCALE] as const) };
+    const pieces = shaftPieces(straight, type, distal).map((f): FragmentSpec => {
+      if (!f.planes.length) return f;
+      const planes = f.planes.map(({ n, k }): CutPlane => {
+        const m = turn(n as Local);
+        return { n: m, k: k * FOREARM_SCALE + m[0] * center[0] + m[1] * center[1] + m[2] * center[2] };
+      });
+      return { ...f, planes, ...(f.shift && { shift: turn(scale(f.shift, 0.75) as Local) }) };
+    });
+    return { bone: `${bone}_${side}`, frame: `radius_${side}`, fragments: pieces };
+  });
+  return [...bones, ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] }))];
+}
+
+export type FraserType = "I" | "IIa" | "IIb" | "IIc";
+/** 上下の骨折に挟まれて浮いた部分の色と、関節面の骨片の色 */
+export const FRASER_TINTS = { floating: "#e9b949", joint: "#d9534f" } as const;
+/**
+ * フローティングニー (同じ側の大腿骨と脛骨の骨折) の Fraser 分類。I: どちらも骨幹部、IIa: 脛骨が関節内、IIb: 大腿骨が関節内、IIc: 両方。
+ * 2 つの骨折に挟まれた膝の部分を外へ 8 mm ずらし、色を付ける。骨折の高さとずれは推定
+ */
+export function fraserFracture(side: Side, type: FraserType): FractureSpec[] {
+  const { floating, joint } = FRASER_TINTS;
+  const off: Local = [8, 0, 0];
+  const float = { shift: off, tint: floating };
+  const beside = (l: number): Omit<FragmentSpec, "planes"> => ({ shift: [off[0] + l, 0, 0] });
+  const femoral = type === "IIb" || type === "IIc";
+  const tibial = type === "IIa" || type === "IIc";
+  const femur: FragmentSpec[] = femoral
+    ? [{ planes: [{ n: [0.17, 0.985, 0], k: DISTAL_LEVEL }] }, { planes: [CONDYLE_SPLIT], ...beside(2.5), tint: floating }, { planes: [], ...beside(-2.5), tint: joint }]
+    : [{ planes: [{ n: [0.14, 0.99, 0], k: -0.99 * 190 }] }, { planes: [], ...float }];
+  const tibia: FragmentSpec[] = tibial
+    ? [{ planes: [PLATEAU_SHAFT] }, { planes: [MEDIAL_PLATEAU], ...beside(-3), tint: joint }, { planes: [], ...beside(1.5), tint: floating }]
+    : [{ planes: [{ n: [0.14, 0.99, 0], k: -0.99 * 150 }], ...float }, { planes: [] }];
+  return [
+    { bone: `femur_${side}`, fragments: femur },
+    { bone: `patella_${side}`, frame: `tibia_${side}`, fragments: [{ planes: [], ...float }] },
+    { bone: `tibia_${side}`, fragments: tibia },
+    { bone: `fibula_${side}`, frame: `tibia_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: tibial ? -48 : -140 }], ...float }, { planes: [] }] },
+  ];
+}
+
 export type AhlbackGrade = 0 | 1 | 2 | 3 | 4 | 5;
 /** Ahlbäck 分類で見せる、内側の脛骨の骨の減り (mm)。3: 5 mm 未満、4: 5〜15 mm、5: 15 mm を超える (境は 1980 年の定義、値は例) */
 export const AHLBACK_ATTRITION: Record<AhlbackGrade, number> = { 0: 0, 1: 0, 2: 0, 3: 4, 4: 10, 5: 17 };

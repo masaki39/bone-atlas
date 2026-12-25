@@ -1,6 +1,6 @@
 import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
-import { fernandezFracture, haraguchiFracture } from "../src/fracture";
+import { ao22Fracture, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
 import { CATTERALL_EXTENT } from "../src/fracture";
 import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
@@ -711,5 +711,18 @@ describe("型を並べる分類", () => {
     expect(by[1][2]).toBeGreaterThan(5);
     expect(by[2][1]).toBeGreaterThan(5);
     expect(by[3][2]).toBeLessThan(-5);
+  });
+  it("AO/OTA 22: 橈骨と尺骨が同じ数の骨片に分かれ、間の骨片の数が型ごとに違う", () => {
+    const loose = (["A1", "A2", "A3", "B2", "B3", "C2", "C3"] as const).map((t) => {
+      const [radius, ulna] = ao22Fracture("L", t);
+      const n = [radius, ulna].map((f) => f.fragments.filter((x) => x.tint).length);
+      expect(n[0]).toBe(n[1]);
+      return n[0];
+    });
+    expect(loose).toEqual([0, 0, 0, 1, 3, 1, 3]);
+  });
+  it("Fraser 分類: 関節面の骨片は、IIa が脛骨、IIb が大腿骨、IIc が両方", () => {
+    const joint = (["I", "IIa", "IIb", "IIc"] as const).map((t) => fraserFracture("L", t).filter((f) => f.fragments.some((x) => x.tint === "#d9534f")).map((f) => f.bone));
+    expect(joint).toEqual([[], ["tibia_L"], ["femur_L"], ["femur_L", "tibia_L"]]);
   });
 });
