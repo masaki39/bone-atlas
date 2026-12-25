@@ -1,5 +1,6 @@
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
+import type { TgctState } from "../tgct";
 import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
@@ -52,6 +53,7 @@ const looseKnee = (stage: "loose" | "open" | "revised"): SceneSpec => ({ fractur
 const LOOSE_KNEE: SceneSpec = { ...looseKnee("loose"), ghost: ["tibia_L"], implants: [{ kind: "tibialKeel", side: "L", loose: true }], jointLigaments: [{ kind: "keelMembrane", side: "L" }] };
 const POUCH_FOCUS = ["femoral_canal4_L", "lateral_epicondyle_L", "medial_epicondyle_L", "fibular_head_L"];
 /** 滑膜骨軟骨腫症 (左膝) の病期 */
+const tgct = (tumor: TgctState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "tgct", side: "L", tumor }] });
 const chondromatosis = (stage: MilgramStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "synovialChondromatosis", side: "L", stage }] });
 const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
 
@@ -4208,6 +4210,92 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery (stage 2)",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The number, size and position of the nodules and loose bodies", "A thin film is left to show where the joint pouch is after the synovium is removed. The arthroscope and portals are not drawn"],
+    },
+  },
+  {
+    id: "tenosynovial-giant-cell-tumor-knee",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "腱滑膜巨細胞腫 (左膝、色素性絨毛結節性滑膜炎)",
+    name_en: "Tenosynovial giant cell tumor (left knee, PVNS)",
+    summary: "関節の袋の内張り (滑膜) から、茶色のかたまりが育つ良性の腫瘍。1 つの結節だけの限局型と、滑膜の全体に広がるびまん型がある。",
+    points: [
+      "若い大人から中年に多く、びまん型は 30 代が最も多い。びまん型は 100 万人に年 4〜8 人で、関節では膝がいちばん多い",
+      "腫れと痛みがゆっくり進み、関節に血がたまることを繰り返す。限局型は、はさまって引っかかることがある",
+      "茶色いのは、出血のあとの鉄 (ヘモジデリン) がたまるため。MRI の T1・T2 強調像で暗く、グラジエントエコー像でさらに暗くにじんで見える",
+      "CSF1 という物質を多く作る腫瘍の細胞が、ほかの炎症の細胞を呼び集める",
+      "びまん型は骨を削り、関節の外へも広がる。放っておくと関節症になる",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: POUCH_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: tgct("none"),
+    steps: () => [tgct("localized")],
+    after: tgct("diffuse"),
+    stepLabels: ["限局型: 1 つの結節", "びまん型: 滑膜の全体に広がる"],
+    beforeLabel: "正常",
+    afterLabel: "びまん型",
+    assumptions: ["2 つの型を並べて見せるための図で、限局型がびまん型に進むという意味ではない", "かたまりの数・大きさ・位置と、限局型の結節の場所", "関節の袋の形と広がり。骨が削れた所は描いていない"],
+    en: {
+      name: "Tenosynovial giant cell tumor (left knee, PVNS)",
+      summary: "A benign tumor that grows as brown masses from the lining of the joint, the synovium. The localized type is a single nodule; the diffuse type spreads through the whole lining.",
+      points: [
+        "Most patients are young or middle-aged adults, and the diffuse type peaks in the thirties. It affects 4–8 per million people a year, and the knee is the most common joint",
+        "Swelling and pain progress slowly, with repeated bleeding into the joint. A localized nodule may catch in the joint",
+        "The brown colour is iron (hemosiderin) from old bleeding. It is dark on T1- and T2-weighted MRI and blooms on gradient-echo images",
+        "Tumor cells make too much CSF1, which draws in other inflammatory cells",
+        "The diffuse type erodes bone and can extend outside the joint. Untreated, it leads to arthritis",
+      ],
+      steps: ["Localized type: a single nodule", "Diffuse type: spread through the lining"],
+      beforeLabel: "Normal",
+      afterLabel: "Diffuse type",
+      assumptions: ["The two types are shown side by side. It does not mean that the localized type turns into the diffuse type", "The number, size and position of the masses, and where the localized nodule lies", "The shape and extent of the joint pouch. Bone erosions are not shown"],
+    },
+  },
+  {
+    id: "tgct-synovectomy-knee",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "びまん型腱滑膜巨細胞腫の滑膜切除 (左膝、前は関節鏡・うしろは切開)",
+    name_en: "Synovectomy for diffuse tenosynovial giant cell tumor (left knee)",
+    summary: "前の部分を関節鏡で、膝のうしろの部分は切開して、腫瘍の付いた滑膜をできるだけ全部切り取る。うしろから見た図。",
+    points: [
+      "取り残すと再発しやすい。うしろの区画は膝窩の血管と神経が近く、前からの関節鏡では届きにくい",
+      "16 の研究、1143 人をまとめた報告では、関節鏡だけの手術の再発は、切開した手術の 1.56 倍だった",
+      "前を関節鏡、うしろを切開で取る組み合わせで再発が少なかったとする報告がある。ただし人数が少なく、あとから調べた研究が多い",
+      "限局型は、結節を取るだけで治ることが多い",
+      "取りきれない例や手術の負担が大きすぎる例では、CSF1 の受容体を抑える飲み薬がある。ペキシダルチニブの試験では 39% で腫瘍が縮んだ (偽薬は 0%)。肝臓の障害に注意する",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: POUCH_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: tgct("diffuse"),
+    steps: () => [tgct("posterior")],
+    after: tgct("none"),
+    stepLabels: ["前と膝蓋骨の上の滑膜を、関節鏡で切り取る", "膝のうしろを切開し、残った滑膜を切り取る"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "かたまりの数・大きさ・位置と、前とうしろの境目", "切り取ったあとも、関節の袋の位置がわかるように薄い膜を残して描いた。血管・神経、関節鏡と皮膚の切開は描いていない"],
+    en: {
+      name: "Synovectomy for diffuse tenosynovial giant cell tumor (left knee)",
+      summary: "The synovium carrying the tumor is removed as completely as possible: the front through an arthroscope and the back through an open incision. Seen from behind.",
+      points: [
+        "Tumor left behind tends to recur. The back of the knee lies next to the popliteal vessels and nerves and is hard to reach from the front",
+        "In 16 studies of 1143 patients, recurrence after arthroscopic surgery was 1.56 times that after open surgery",
+        "Some reports find fewer recurrences when the front is done by arthroscopy and the back by open surgery, but the numbers are small and mostly retrospective",
+        "In the localized type, removing the nodule alone is often enough",
+        "Oral drugs that block the CSF1 receptor are an option when surgery cannot remove it or would do too much harm. In the pexidartinib trial 39% of tumors shrank, against 0% with placebo. Liver injury is a concern",
+      ],
+      steps: ["Remove the synovium in front and above the patella by arthroscopy", "Open the back of the knee and remove the remaining synovium"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The number, size and position of the masses, and the border between front and back", "A thin film is left to show where the joint pouch is. Vessels, nerves, the arthroscope and the skin incision are not shown"],
     },
   },
   {

@@ -1243,6 +1243,12 @@
 | 終糸の切離 成績 | 痛みと筋力は 60〜80% で改善、髄液もれ 5〜15% | 一致 (全文、総説) | [PMC13114283](https://pmc.ncbi.nlm.nih.gov/articles/PMC13114283/) |
 | 同 小児 95 人 | 尿流動態の改善 48%、感覚・運動の改善 42%、合併症 12% (侵襲的な処置なし) | 一致 (全文) | [PMC9160100](https://pmc.ncbi.nlm.nih.gov/articles/PMC9160100/) |
 | 同 終糸の太さと切ったあとのすき間 | 正常 1.2 mm・係留 3 mm、すき間 9 mm | 推定 | — |
+| 腱滑膜巨細胞腫 (びまん型) の頻度 | 100 万人年に 4〜8.4 人、30 代が最多 | 一致 (全文) | [PMC12783994](https://pmc.ncbi.nlm.nih.gov/articles/PMC12783994/) |
+| 同 MRI | T1・T2 で低信号、グラジエントエコーで blooming | 一致 (全文) | [PMC12783994](https://pmc.ncbi.nlm.nih.gov/articles/PMC12783994/)・[PMC12898229](https://pmc.ncbi.nlm.nih.gov/articles/PMC12898229/) |
+| びまん型の滑膜切除 再発 | 関節鏡は切開の 1.56 倍 (16 研究、1143 人) | 一致 (全文) | [PMC8667987](https://pmc.ncbi.nlm.nih.gov/articles/PMC8667987/) |
+| 同 前は関節鏡・うしろは切開 | 9% (関節鏡だけ 62%、切開だけ 64%)。別の報告では全部切開が最も少なく、結果は割れる | 一致 (全文、総説) | [PMC7336191](https://pmc.ncbi.nlm.nih.gov/articles/PMC7336191/) |
+| ペキシダルチニブ | 奏効 39%、偽薬 0%。肝障害 | 一致 (全文、総説) | [PMC12783994](https://pmc.ncbi.nlm.nih.gov/articles/PMC12783994/) |
+| 同 かたまりの数・大きさ・位置 | — | 推定 | — |
 
 ## 作者が確認した推定値
 
