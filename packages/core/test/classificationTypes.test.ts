@@ -1,4 +1,4 @@
-import { canalSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
+import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
 import { haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
@@ -663,5 +663,29 @@ describe("型を並べる分類", () => {
       const { fat, muscle } = supraspinatusSection(t);
       expect(1 - muscle.reduce((a, c) => a + polygonArea(c), 0) / polygonArea(fat)).toBeCloseTo(GOUTALLIER_FAT[t], 5);
     }
+  });
+  it("Ellman 分類: 裂け目の深さがグレードの範囲に入り、腱を貫かない", () => {
+    expect(ELLMAN_DEPTH.A1).toBeLessThan(3);
+    for (const t of ["A2", "B2", "C2"] as const) { expect(ELLMAN_DEPTH[t]).toBeGreaterThanOrEqual(3); expect(ELLMAN_DEPTH[t]).toBeLessThanOrEqual(6); }
+    expect(ELLMAN_DEPTH.A3).toBeGreaterThan(6);
+    expect(ELLMAN_DEPTH.A3).toBeLessThan(CUFF_THICKNESS);
+    const top = (t: "A1" | "A2" | "A3") => ellmanSection(t).tear.filter((p) => p[1] > 524);
+    for (const t of ["A1", "A2", "A3"] as const) for (const p of top(t)) expect(inside(p, ellmanSection(t).tendon)).toBe(true);
+    const b = ellmanSection("B2").tear;
+    expect(Math.max(...b.map((p) => p[1])) - Math.min(...b.map((p) => p[1]))).toBeGreaterThan(4);
+  });
+  it("Lee 分類: 根に接する脂肪が、0 は全周、1 は上下だけ、2 と 3 はなし。3 は根がつぶれる", () => {
+    const at = (g: 0 | 1 | 2 | 3) => {
+      const { fat, root } = foramenSection(g);
+      const [z, y] = [-11, 146];
+      const half = (k: 0 | 1) => (Math.max(...root.map((p) => p[k])) - Math.min(...root.map((p) => p[k]))) / 2;
+      const [a, b] = [half(0) + 0.5, half(1) + 0.5];
+      return [[z + a, y], [z - a, y], [z, y + b], [z, y - b]].map(([p, q]) => inside([p, q], fat));
+    };
+    expect(at(0)).toEqual([true, true, true, true]);
+    expect(at(1)).toEqual([false, false, true, true]);
+    expect(at(2)).toEqual([false, false, false, false]);
+    expect(at(3)).toEqual([false, false, false, false]);
+    expect(polygonArea(foramenSection(3).root)).toBeLessThan(0.6 * polygonArea(foramenSection(2).root));
   });
 });

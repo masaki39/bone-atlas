@@ -97,3 +97,56 @@ export function supraspinatusSection(stage: GoutallierStage): { fat: Point2[]; m
   const k = Math.sqrt(((1 - fat) * polygonArea(outline)) / cells.reduce((a, c) => a + polygonArea(c), 0));
   return { fat: outline, muscle: cells.map((cell) => { const [x, y] = centroid(cell); return cell.map(([a, b]): Point2 => [x + (a - x) * k, y + (b - y) * k]); }) };
 }
+
+// ------------------------------------------------------------ Lee (椎間孔)
+export type LeeGrade = 0 | 1 | 2 | 3;
+/** 左の L4/5 椎間孔を通る縦の面 (x)。座標は atlas の z (前) と y (上) */
+export const FORAMEN_X = 16;
+/** 骨と椎間板に囲まれた範囲 (骨の下へすこし入れる) */
+const FORAMEN: Point2[] = [[-20.5, 146], [-16, 149.8], [-12, 151.8], [-6, 151.8], [-3.4, 147], [-6, 140], [-9.8, 132.3], [-17, 130.8], [-18.5, 134], [-22.2, 141.5]];
+/** 椎間板の膨らみ (前と下) と黄色靱帯・関節包 (後ろと上) の境目の線 */
+const FORAMEN_SPLIT = { n: [-0.949, 0.316] as Point2, k: 0.949 * 9.8 + 0.316 * 146 };
+const PERINEURAL: Record<LeeGrade, Point2[]> = {
+  0: [[-19.4, 145.4], [-16, 148.4], [-12, 150.6], [-7, 150.8], [-5, 147], [-7.2, 141], [-11.4, 133.6], [-16, 132], [-17.6, 135], [-20.6, 141]],
+  1: [[-14.4, 148.6], [-12.4, 150.7], [-9.2, 150.7], [-7.7, 148], [-7.7, 144], [-9.4, 139], [-12.4, 134], [-15.4, 132.8], [-16, 136], [-14.4, 143]],
+  2: [[-12.6, 138.6], [-15.4, 138], [-16, 134], [-12.6, 134]],
+  3: [[-13, 136.6], [-15, 136.2], [-15.6, 133.6], [-13, 133.6]],
+};
+/** 根の断面の半径 (前後、上下)、中心、傾き */
+const ROOT: Record<LeeGrade, { r: Point2; at: Point2; tilt: number }> = {
+  0: { r: [3.2, 3.6], at: [-11, 146], tilt: 0 },
+  1: { r: [3.2, 3.6], at: [-11, 146], tilt: 0 },
+  2: { r: [3.1, 3.5], at: [-11, 146], tilt: 0 },
+  3: { r: [1.5, 3.7], at: [-11, 146], tilt: -0.35 },
+};
+const ellipse = ([x, y]: Point2, [a, b]: Point2, tilt = 0, n = 40): Point2[] =>
+  Array.from({ length: n }, (_, i) => {
+    const t = (i / n) * Math.PI * 2;
+    const [p, q] = [a * Math.cos(t), b * Math.sin(t)];
+    return [x + p * Math.cos(tilt) - q * Math.sin(tilt), y + p * Math.sin(tilt) + q * Math.cos(tilt)];
+  });
+export function foramenSection(grade: LeeGrade): { disc: Point2[]; flavum: Point2[]; fat: Point2[]; root: Point2[] } {
+  const { r, at, tilt } = ROOT[grade];
+  return { disc: clip(FORAMEN, FORAMEN_SPLIT.n, FORAMEN_SPLIT.k), flavum: FORAMEN, fat: round(PERINEURAL[grade], 2), root: ellipse(at, r, tilt) };
+}
+
+// ------------------------------------------------------------ Ellman (腱板の部分断裂)
+/** A: 関節面側、B: 滑液包側、C: 腱の内部。数字は深さのグレード */
+export type EllmanType = "A1" | "A2" | "A3" | "B2" | "C2";
+/** 裂け目の深さ (mm)。1 は 3 mm 未満、2 は 3〜6 mm、3 は 6 mm を超える */
+export const ELLMAN_DEPTH: Record<EllmanType, number> = { A1: 2, A2: 4.5, A3: 7.5, B2: 4.5, C2: 4 };
+/** 腱を通る前額断の面 (z)。座標は atlas の x (左) と y (上) */
+export const CUFF_Z = 1;
+export const CUFF_THICKNESS = 10;
+const CUFF: Point2[] = round([[187.4, 517], [186.8, 521], [184, 527], [179, 531.4], [172, 533.8], [164, 534.8], [154, 533.8], [143, 530.6], [131, 527], [131, 517.5], [140, 519.2], [147, 519.6], [153, 520.6], [160, 521.8], [170, 521.6], [180, 519.6], [185, 516]], 2);
+const TEAR_X = 171;
+export function ellmanSection(type?: EllmanType): { tendon: Point2[]; tear: Point2[] } {
+  if (!type) return { tendon: CUFF, tear: [] };
+  const d = ELLMAN_DEPTH[type];
+  // 骨の面 (y = 524) と腱の上の面 (y = 534) から測る
+  const tear = type[0] === "A" ? ellipse([TEAR_X, 523.6], [4 + d / 2, d + 0.4], 0.02) : type[0] === "B" ? ellipse([TEAR_X, 534.5], [6.2, d + 0.5], -0.15) : ellipse([TEAR_X, 529], [8, d / 2], -0.08);
+  if (type[0] !== "B") return { tendon: CUFF, tear };
+  // 滑液包側は、腱の上の面に沿って切り取る
+  const byX = (p: Point2[]) => [...p].sort((a, b) => a[0] - b[0]);
+  return { tendon: CUFF, tear: [...byX(tear.filter((p) => inside(p, CUFF))), ...byX(CUFF.filter((p) => p[1] > 528 && inside(p, tear))).reverse()] };
+}

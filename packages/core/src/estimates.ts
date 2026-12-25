@@ -94,7 +94,7 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   const all = [before, after];
   if (all.some((s) => s.soft?.masses?.length || s.soft?.dish)) parts.push(ja ? "病変の大きさと形" : "size and shape of the lesion");
   if (all.some((s) => s.cuts?.length)) parts.push(ja ? "骨の切除・骨折の範囲" : "extent of bone resection or fracture");
-  if (all.some((s) => s.implants?.some((i) => i.kind !== "canalSection" && i.kind !== "cuffSection"))) parts.push(ja ? "インプラントの寸法と位置" : "size and position of implants");
+  if (all.some((s) => s.implants?.some((i) => !i.kind.endsWith("Section")))) parts.push(ja ? "インプラントの寸法と位置" : "size and position of implants");
   if (!parts.length) return undefined;
   return ja ? `図示のために決めた値: ${parts.join("、")}` : `Chosen for the drawing: ${parts.join("; ")}`;
 }

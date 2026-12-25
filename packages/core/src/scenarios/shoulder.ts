@@ -1,4 +1,4 @@
-import type { GoutallierStage } from "../crossSection";
+import { CUFF_Z, type EllmanType, type GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
@@ -161,6 +161,8 @@ const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
 /** 腱板: 鎖骨を隠し、肩甲骨を透かして、肩峰の下の腱を見せる */
 const CUFF_FOCUS = ["supraspinatus3_L", "supraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
+/** Ellman 分類 (左)。棘上筋腱を通る前額断に裂け目を描く */
+const ellman = (tear?: EllmanType): SceneSpec => ({ soft: none, implants: [{ kind: "tendonSection", ...(tear && { tear }) }] });
 /** Goutallier 分類 (左)。肩甲骨が Y の字に見える輪切りに棘上筋を描く */
 const goutallier = (stage: GoutallierStage): SceneSpec => ({ soft: none, implants: [{ kind: "cuffSection", stage }] });
 const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
@@ -2242,6 +2244,39 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Stage 0: no fat",
       afterLabel: "Stage 4: more fat than muscle",
       assumptions: ["The stages are shown side by side; not every case passes through all of them", "The share of fat in the section (10, 30, 50 and 70%) and the pattern of the muscle bundles", "Only the supraspinatus is drawn. Shrinkage of the muscle is not shown"],
+    },
+  },
+  {
+    id: "ellman-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Ellman 分類 (腱板の部分断裂、左)",
+    name_en: "Ellman classification of partial-thickness rotator cuff tears (left)",
+    summary: "腱を貫かない腱板の部分断裂を、裂けた場所 (A: 関節面側、B: 滑液包側、C: 腱の内部) と深さ (グレード 1〜3) で分ける。棘上筋腱を通る前額断を前から見た図。赤が腱、水色が裂け目。",
+    points: ["グレード 1: 深さ 3 mm 未満", "グレード 2: 3〜6 mm", "グレード 3: 6 mm を超える。腱の厚みを 9〜12 mm とすると半分を超えるので、修復を考える目安とされた", "深さのグレードは、関節面側・滑液包側・腱の内部のどれにも付ける。ここでは B と C はグレード 2 だけを描いた", "広く使われるが、読み手の間の一致は低い。腱の付着部の幅の個人差や、腱の質、急性か慢性かは入っていない"],
+    groups: GROUPS,
+    focus: ["cuff_edge1_L", "supraspinatus8_L", "acromion_inferior_L", "humeral_head_apex_L", "cuff_lateral1_L"],
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    section: { landmark: "greater_tuberosity_L", offset: CUFF_Z - 3.43, plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: ellman(),
+    steps: () => (["A1", "A2", "A3", "B2"] as const).map(ellman),
+    after: ellman("C2"),
+    stepLabels: ["A・グレード 1: 関節面側、3 mm 未満", "A・グレード 2: 3〜6 mm", "A・グレード 3: 6 mm を超える", "B・グレード 2: 滑液包側", "C・グレード 2: 腱の内部"],
+    beforeLabel: "断裂なし",
+    afterLabel: "C・グレード 2: 腱の内部",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "腱の厚み (約 10 mm) と、裂け目の位置・幅。深さは各グレードの範囲に入る例 (2・4.5・7.5 mm)", "腱だけを描いた。軟骨・滑液包・三角筋は描いていない"],
+    en: {
+      name: "Ellman classification of partial-thickness rotator cuff tears (left)",
+      summary: "Rotator cuff tears that do not go all the way through are classified by site (A: articular side, B: bursal side, C: inside the tendon) and by depth (grades 1 to 3). Coronal cut through the supraspinatus tendon, seen from the front. Red is the tendon and light blue is the tear.",
+      points: ["Grade 1: less than 3 mm deep", "Grade 2: 3 to 6 mm", "Grade 3: more than 6 mm. With a tendon 9 to 12 mm thick this is over half, and repair was advised", "The depth grade applies to every site. For B and C only grade 2 is drawn here", "It is widely used, but agreement between readers is poor. It does not account for differences in footprint size, tendon quality or whether the tear is acute or chronic"],
+      steps: ["A, grade 1: articular side, under 3 mm", "A, grade 2: 3 to 6 mm", "A, grade 3: over 6 mm", "B, grade 2: bursal side", "C, grade 2: inside the tendon"],
+      beforeLabel: "Intact",
+      afterLabel: "C, grade 2: inside the tendon",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The thickness of the tendon (about 10 mm) and the position and width of the tears. The depths (2, 4.5 and 7.5 mm) are examples within each grade", "Only the tendon is drawn, without cartilage, bursa or deltoid"],
     },
   },
   {
