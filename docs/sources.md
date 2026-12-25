@@ -1225,6 +1225,11 @@
 | 同 診断と手術の確かさ | 変異だけでは原因と言えない。手術が運動療法より優れるかは比べた研究がない | 一致 (全文、総説) | [PMC13781291](https://pmc.ncbi.nlm.nih.gov/articles/PMC13781291/) |
 | 梨状筋の付着 | 仙骨の前面 (第2〜4仙骨孔の高さ) から大転子の先 | 一致 (全文) | [PMC9649478](https://pmc.ncbi.nlm.nih.gov/articles/PMC9649478/) |
 | 同 筋の太さ・切ったあとの縮み | 厚さ 1.35 倍、25 mm | 推定 | — |
+| クリッペル・ファイル症候群 Samartzis 分類の割合 | I 型 86.5%・II 型 6.7%・III 型 6.8% (718 人)。C2/3 が最多、C5/6 が続く | 一致 (全文)。Samartzis の原著 (2006) は未照合 | [PMC9209654](https://pmc.ncbi.nlm.nih.gov/articles/PMC9209654/) |
+| 同 手術 | 18.5% が手術。約 7 割が後方。男性と不安定性が独立した因子で、型とは関係なし | 一致 (全文) | [PMC9209654](https://pmc.ncbi.nlm.nih.gov/articles/PMC9209654/) |
+| 同 3 つの特徴 | そろわない例が多い (最大 50% は当てはまらない) | 一致 (全文) | [PMC4922059](https://pmc.ncbi.nlm.nih.gov/articles/PMC4922059/) |
+| 同 隣接椎間障害と人工椎間板 | 癒合の上下が傷みやすい。人工椎間板は良かった例と失敗例の報告 | 一致 (全文、症例報告) | [PMC4365581](https://pmc.ncbi.nlm.nih.gov/articles/PMC4365581/)、[PMC3051126](https://pmc.ncbi.nlm.nih.gov/articles/PMC3051126/) |
+| 同 癒合した椎間の高さ | 60% 減 | 推定 | — |
 
 ## 作者が確認した推定値
 
