@@ -5703,6 +5703,33 @@ export function reganFracture(side: Side, type: ReganType): FractureSpec {
   return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n: CORONOID_AXIS, k }, { n: [0, 1, 0], k: -30 }], pivot: [0, -9, 18], rotate: [-8, 0, 0], shift: [0, 2, 4.5], tint: DELBET_TINT }, { planes: [] }] };
 }
 
+export type ODriscollType = "1" | "2-1" | "2-2" | "2-3" | "3";
+const TIP_PIECE: CutPlane[] = [{ n: CORONOID_AXIS, k: CORONOID_APEX - (CORONOID_APEX - CORONOID_BASE) * 0.2 }, { n: [0, 1, 0], k: -30 }];
+/**
+ * 鉤状突起の先・前内側面・底で分ける O'Driscoll (Mayo) 分類。肘の座標系 (l: 外側、u: 上、a: 前) の面で書く。
+ * 前内側面は、先より内側の縁。鉤状結節 (内側側副靱帯の前の束が付く) は、その後ろ下。面の位置と、骨片を離した量は推定
+ */
+export const ODRISCOLL: Record<ODriscollType, CutPlane[][]> = {
+  "1": [TIP_PIECE],
+  "2-1": [[{ n: [-0.8, 0, 0.6], k: 13.5 }, { n: [0, 0, 1], k: 12 }, { n: [0, 1, 0], k: -20 }]],
+  "2-2": [[{ n: [-0.8, 0, 0.6], k: 13.5 }, { n: [0, 0, 1], k: 12 }, { n: [0, 1, 0], k: -20 }], TIP_PIECE],
+  "2-3": [[{ n: [-0.97, 0, 0.243], k: 7.5 }, { n: [0, 0, 1], k: 2 }, { n: [0, 1, 0], k: -24 }]],
+  "3": [[{ n: CORONOID_AXIS, k: CORONOID_APEX - (CORONOID_APEX - CORONOID_BASE) * 0.75 }, { n: [0, 1, 0], k: -30 }, { n: [0, -1, 0], k: -2 }]],
+};
+export function odriscollFracture(side: Side, type: ODriscollType): FractureSpec {
+  const shift: Local = type[0] === "2" ? [-4, 1, 3] : [0, 2, 4.5];
+  return { bone: `ulna_${side}`, frame: `elbow_${side}`, fragments: [...ODRISCOLL[type].map((planes): FragmentSpec => ({ planes, shift, tint: DELBET_TINT })), { planes: [] }] };
+}
+
+export type JudetType = "I" | "II" | "III" | "IVa" | "IVb";
+/** 小児の橈骨頸部骨折の Judet 分類。橈骨頭の傾き (度)。範囲 (30° まで・30〜60°・60〜80°・80° 超) の中の例 */
+export const JUDET: Record<JudetType, number> = { I: 0, II: 20, III: 45, IVa: 70, IVb: 90 };
+export function judetFracture(side: Side, type: JudetType): FractureSpec {
+  const f = radialNeckFracture(side, JUDET[type]);
+  // I 型はずれないが、骨折線が見えるように 0.8 mm だけ離す
+  return { ...f, fragments: f.fragments.map((x, i) => (i ? x : { ...x, tint: DELBET_TINT, ...(type === "I" && { shift: [0, 0.8, 0] as Local }) })) };
+}
+
 export type IdebergType = "Ia" | "Ib" | "II" | "III" | "IV" | "V" | "VI";
 export const IDEBERG_TINT = { rim: "#d9534f", lower: "#5b9bd5", upper: "#e8a33d", body: "#7bbf6a", small: "#b07cc6" };
 /** 肩甲骨関節窩骨折の Ideberg 分類 (VI 型は Goss の追加)。骨折線は平面の模式で、位置と離した量は推定 */

@@ -1,3 +1,4 @@
+import { TONNIS, tonnisHip, type TonnisGrade } from "../tonnis";
 import type { FemoralCutaneousStage } from "../lateralFemoralCutaneous";
 import { PAPROSKY, paproskyPelvis, type PaproskyType } from "../paprosky";
 import type { BrookerStage } from "../brooker";
@@ -183,6 +184,8 @@ const arco = (stage: "I" | "II" | "IIIA" | "IIIB" | "IV"): SceneSpec => ({
   showResected: false,
   fractures: [femoralHeadNecrosis("L", { mri: stage === "I", collapse: { I: 0, II: 0, IIIA: 1.5, IIIB: 4, IV: 5 }[stage], ...(stage === "IV" && { up: 4.5 }) })],
 });
+/** Tönnis 分類 (変形性股関節症) */
+const tonnis = (grade: TonnisGrade): SceneSpec => ({ soft: { ...none, hips: [{ side: "L", ...TONNIS[grade].hip }] }, ghost: [], showResected: false, ...(grade && { fractures: tonnisHip("L", grade) }) });
 /** Herring の外側柱分類 */
 const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
@@ -1247,6 +1250,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Collapse",
       assumptions: ["The extent and shape of the necrosis (a wedge in the upper, front and outer part) and the depth of collapse (4 mm)", "The real border is gradual, with a band of sclerotic bone", "Cartilage is not drawn (its thickness is kept until collapse)"],
+    },
+  },
+  {
+    id: "tonnis-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "hip",
+    classification: true,
+    name_ja: "Tönnis 分類 (変形性股関節症、左)",
+    name_en: "Tönnis grading of hip osteoarthritis (left)",
+    summary: "X 線での骨硬化、関節のすき間、嚢胞、骨頭の丸さから 4 段階に分ける。骨頭の中心を通る前額断を前から見た図。橙が骨硬化、赤茶が嚢胞、水色が軟骨。",
+    points: ["グレード 0: 変形性関節症の所見がない", "グレード 1: 骨硬化が増し、すき間がわずかに狭まる。骨頭は丸いか、わずかに形が崩れる", "グレード 2: 小さな嚢胞、中くらいのすき間の狭まりと骨頭の変形", "グレード 3: 大きな嚢胞、すき間がほとんどなくなり、骨頭が強く変形する", "グレード 0・1 では関節を残す手術、2・3 では人工股関節を考える目安に使われる", "見る人による差が大きい。40 枚の X 線を 5 人が読んだ調査では、評価者間の一致は κ = 0.474"],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: tonnis(0),
+    steps: () => ([1, 2] as const).map(tonnis),
+    after: tonnis(3),
+    stepLabels: ["グレード 1", "グレード 2", "グレード 3"],
+    beforeLabel: "グレード 0",
+    afterLabel: "グレード 3",
+    assumptions: ["骨硬化の広さと厚さ、嚢胞の場所・大きさ・数", "骨頭のつぶれ (グレード 2 で 1.2 mm、3 で 3.5 mm)、軟骨のすり減りと骨棘の量、骨頭が上へ寄る量", "分類は X 線で決める。軟骨と断面は、すき間が狭まるしくみを見せるために描いた", "すべての人がグレード 3 まで進むわけではない"],
+    en: {
+      name: "Tönnis grading of hip osteoarthritis (left)",
+      summary: "Four grades based on sclerosis, joint space, cysts and the roundness of the head on radiographs. A coronal section through the center of the head, seen from the front: orange is sclerosis, dark red is a cyst and light blue is cartilage.",
+      points: ["Grade 0: no signs of osteoarthritis", "Grade 1: more sclerosis and slight narrowing. The head is round or only slightly deformed", "Grade 2: small cysts, with moderate narrowing and moderate deformity of the head", "Grade 3: large cysts, an almost absent joint space and severe deformity of the head", "Used as a guide to treatment: hip-preserving surgery for grades 0 and 1, replacement for grades 2 and 3", "Readers often disagree: when 5 surgeons read 40 radiographs, agreement between them was κ = 0.474"],
+      steps: ["Grade 1", "Grade 2", "Grade 3"],
+      beforeLabel: "Grade 0",
+      afterLabel: "Grade 3",
+      assumptions: ["The extent and thickness of sclerosis, and the site, size and number of cysts", "Flattening of the head (1.2 mm in grade 2, 3.5 mm in grade 3), cartilage wear, osteophytes and how far the head moves up", "The grade is read from radiographs. Cartilage and the section are drawn to show why the joint space narrows", "Not every hip progresses to grade 3"],
     },
   },
   {

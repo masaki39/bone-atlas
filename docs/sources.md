@@ -1547,6 +1547,10 @@
 | Wiltse 分類 | 5 つの型の原因と、II 型の 3 つの小分類、VI 型 (手術後) の追加、II 型と III 型が多いこと | 一致 (全文)。原著 (1976) は未照合 | [PMC4511775](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511775/)・[PMC10957283](https://pmc.ncbi.nlm.nih.gov/articles/PMC10957283/)・[PMC12022737](https://pmc.ncbi.nlm.nih.gov/articles/PMC12022737/)・[PMC10823803](https://pmc.ncbi.nlm.nih.gov/articles/PMC10823803/) | `wiltse-classification` |
 | Allman 分類 | 3 つのグループの場所、中央 約 80%・内側 約 2%、治療と見通しを示さないこと | 一致 (全文)。グループ II は、外側 1/3 とする総説と、烏口鎖骨靱帯より外側とする総説がある。原著 (1967) は未照合 | [PMC8423531](https://pmc.ncbi.nlm.nih.gov/articles/PMC8423531/)・[PMC3805981](https://pmc.ncbi.nlm.nih.gov/articles/PMC3805981/) | `allman-classification` |
 | すべり症の原因と鎖骨の分類の図の形 | すべりの量、切る面と色を付ける範囲、骨折線の位置と向き、骨片のずれ | 推定 | — | `wiltse-classification` `allman-classification` |
+| Tönnis 分類 (股関節) | 4 つのグレードの骨硬化・すき間・嚢胞・骨頭の形、治療の目安、κ = 0.474 (40 枚、5 人) | 一致 (全文。骨頭の丸さの段階は検索抜粋)。評価者間の一致は報告で違い、別の総説は κ = 0.22、50 人の調査は 0.30 (検索抜粋)。原著は未照合 | [PMC7391593](https://pmc.ncbi.nlm.nih.gov/articles/PMC7391593/)・[BMC Musculoskelet Disord 2021 の表 3](https://bmcmusculoskeletdisord.biomedcentral.com/articles/10.1186/s12891-021-04001-5/tables/3) | `tonnis-classification` |
+| O'Driscoll 分類 (鉤状突起) | 3 つの型と小分類、鉤状結節に付く靱帯、内反と回旋の力で起こること | 一致 (全文)。原著 (2003) は未照合 | [PMC10638561](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638561/)・[PMC6057089](https://pmc.ncbi.nlm.nih.gov/articles/PMC6057089/)・[PMC5241964](https://pmc.ncbi.nlm.nih.gov/articles/PMC5241964/) | `odriscoll-classification` |
+| Judet 分類 (小児の橈骨頸部) | 4 つの型の傾きの範囲、III・IV 型は手術が多いこと | 一致 (全文。IVa・IVb の境 (80°) も)。原著 (1962) は未照合 | [PMC9897312](https://pmc.ncbi.nlm.nih.gov/articles/PMC9897312/)・[PMC9630058](https://pmc.ncbi.nlm.nih.gov/articles/PMC9630058/) | `judet-radial-neck-classification` |
+| 股関節症・鉤状突起・橈骨頸部の分類の図の形 | 骨硬化と嚢胞の場所と大きさ、骨頭のつぶれ、骨折線の位置と向き、骨片のずれ | 推定 | — | `tonnis-classification` `odriscoll-classification` `judet-radial-neck-classification` |
 
 ## 作者が確認した推定値
 
