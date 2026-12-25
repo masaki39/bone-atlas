@@ -1,3 +1,4 @@
+import { fraserFracture, type FraserType } from "../fracture";
 import { ciernyMaderTibia, type CiernyMaderType } from "../ciernyMader";
 import { icrsLesion, type IcrsGrade } from "../icrs";
 import { ao41Fracture } from "../fracture";
@@ -161,6 +162,7 @@ const eminence = (amount?: number): SceneSpec => ({ soft: none, ghost: ["femur_L
 
 /** 脛骨骨幹部骨折の AO/OTA 分類 (左)。骨幹の中ほどだけを大きく見せる */
 const AO42_FOCUS = ["tibial_nail3_L", "tibial_nail4_L"];
+const fraser = (type: FraserType): SceneSpec => ({ soft: none, fractures: fraserFracture("L", type) });
 const ao42 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: ao42Fracture("L", type) });
 /** Ahlbäck 分類 (左)。すり減った骨は取り除いて、残った面を黄色で示す */
 const ahlback = (grade: AhlbackGrade): SceneSpec => ({ soft: none, showResected: false, fractures: ahlbackKnee("L", grade) });
@@ -565,6 +567,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position and direction of the fracture lines and the displacement (8° valgus, 10° external rotation, 12 mm shortening, 9 mm lateral, 5 mm posterior) are chosen for illustration"],
+    },
+  },
+  {
+    id: "fraser-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Fraser 分類 (フローティングニー、左)",
+    name_en: "Fraser classification of floating knee injuries (left)",
+    summary: "同じ脚の大腿骨と脛骨が両方折れ、膝が上下から切り離された状態を、骨折が膝の関節面に及ぶかどうかで分ける。左脚を前から見た図。黄色が 2 つの骨折に挟まれた部分、赤が関節面の割れた骨片。",
+    points: ["I 型: 大腿骨も脛骨も骨幹部の骨折で、関節面は保たれる", "IIa 型: 大腿骨は骨幹部、脛骨は関節内", "IIb 型: 大腿骨は関節内、脛骨は骨幹部", "IIc 型: 両方とも関節内", "交通事故などの大きな外力で起こり、開放骨折が多い", "II 型 27 人を比べた報告では、1 年後の膝の成績は IIa 型が IIb 型・IIc 型より良かった"],
+    groups: GROUPS,
+    focus: ["femoral_nail_end_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_nail3_L"],
+    hidden: DISLOCATION_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["I", "IIa", "IIb"] as const).map(fraser),
+    after: fraser("IIc"),
+    stepLabels: ["I 型: どちらも骨幹部", "IIa 型: 脛骨が関節内", "IIb 型: 大腿骨が関節内", "IIc 型: 両方とも関節内"],
+    beforeLabel: "骨折前",
+    afterLabel: "IIc 型: 両方とも関節内",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと形。関節内の骨折は、内側の骨片が割れる一例だけを描いた", "挟まれた部分を外へ 8 mm ずらしたのは、浮いていることを見せるため。実際のずれはもっと大きいことが多い", "腓骨も脛骨の近くの高さで折れた形にした。靱帯・血管・皮膚の傷は描いていない"],
+    en: {
+      name: "Fraser classification of floating knee injuries (left)",
+      summary: "When the femur and tibia of the same leg are both broken, the knee is cut off from the bone above and below. The types depend on whether the fractures reach the joint. The left leg is seen from the front: the part between the two fractures is yellow and the split-off joint fragments are red.",
+      points: ["Type I: both fractures are in the shaft and the joint surfaces are intact", "Type IIa: femoral shaft and intra-articular tibia", "Type IIb: intra-articular femur and tibial shaft", "Type IIc: both are intra-articular", "It follows high-energy trauma such as road accidents, and open fractures are common", "In a report of 27 patients with type II injuries, knee scores at one year were better in type IIa than in types IIb and IIc"],
+      steps: ["Type I: both shafts", "Type IIa: tibia intra-articular", "Type IIb: femur intra-articular", "Type IIc: both intra-articular"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IIc: both intra-articular",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level and shape of the fractures. For the intra-articular fractures, only one example with a medial fragment is drawn", "The part in between is moved 8 mm outwards to show that it floats. Real displacement is often larger", "The fibula is also drawn broken, near the level of the tibial fracture. Ligaments, vessels and skin wounds are not drawn"],
     },
   },
   {
