@@ -12,7 +12,7 @@
 - **Around the spine**: psoas major, aorta and vena cava with the iliac vessels (BodyParts3D; drawn by the scenarios that need them)
 - **Landmarks**: more than 900 points — endplates, canal, pedicles, joints, screw and plate positions (automatic, with manual corrections)
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
-- **Scenarios**: 826, by type and region ([full list](docs/scenarios.md))
+- **Scenarios**: 830, by type and region ([full list](docs/scenarios.md))
   - *Diseases*: degeneration, herniation and slip; ossification and inflammatory disease; deformity; infection, tumour and haematoma
   - *Trauma*: fractures and dislocations
   - *Operations*: decompression; fusion and reconstruction; joint and disc replacement; deformity correction and osteotomy; fracture and defect fixation; screw trajectories
@@ -32,7 +32,7 @@ No install and no build. This is a complete example:
 
 | Attribute | Value |
 |---|---|
-| `case` | scenario ID: see the [list of all 826 scenarios](docs/scenarios.md) |
+| `case` | scenario ID: see the [list of all 830 scenarios](docs/scenarios.md) |
 | `phase` | `before`, `after`, or `0`–`100` (percent of the way). Without it the case plays from before to after |
 | `view` | `left`, `right`, `anterior`, `posterior`, `superior`, `inferior` |
 | `lang` | `en` or `ja` (default: the `lang` of the page) |

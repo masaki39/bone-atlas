@@ -5905,6 +5905,28 @@ export function berndtHartyLesion(side: Side, stage: 1 | 2 | 3 | 4): FractureSpe
   return [{ bone: `talus_${side}`, frame: `heel_${side}`, fragments: [...fragments, { planes: [] }] }];
 }
 
+// ------------------------------------------------------------ 月状骨周囲・肩峰の分類
+
+export type MayfieldStage = 1 | 2 | 3 | 4;
+/** 月状骨周囲の不安定症の Mayfield 分類。1: 舟状骨と月状骨、2: 有頭骨も、3: 三角骨も (周囲脱臼)、4: 月状骨が掌側へ外れる。動く量は推定 */
+export function mayfieldInstability(side: Side, stage: MayfieldStage): FractureSpec[] {
+  if (stage === 1) return scapholunateDissociation(side, { flexion: 18, extension: 10, gap: 3 });
+  if (stage === 3) return perilunateDislocation(side, { back: 13, up: 3, tilt: 12 });
+  if (stage === 2) {
+    // 三角骨と豆状骨は、まだ月状骨と一緒に残る
+    const stay = ["lunate", "triquetrum", "pisiform"];
+    return perilunateDislocation(side, { back: 7, up: 0.5, tilt: 6 }).filter((f) => !stay.some((b) => f.bone === `${b}_${side}`) || f.bone.startsWith("lunate"));
+  }
+  return perilunateDislocation(side, { back: 1, up: 6 }).map((f) => (f.bone === `lunate_${side}` ? { bone: f.bone, fragments: [{ planes: [], pivot: [-20, -48, 6] as Local, rotate: [-75, 0, 0] as Local, shift: [0, 4, 15] as Local }] } : f));
+}
+
+export type BiglianiType = 1 | 2 | 3;
+/** 肩峰の前の端を下へ曲げる量 (mm)。モデルの下の面は平らなので 1 型はそのまま。2 型と 3 型の量は推定 */
+export const BIGLIANI_DROP: Record<BiglianiType, number> = { 1: 0, 2: 6, 3: 13 };
+export function biglianiAcromion(side: Side, type: BiglianiType): FractureSpec {
+  return { bone: `scapula_${side}`, frame: `glenoid_${side}`, osteotomy: true, bump: { center: [13, 35, 10], dir: [-0.1, -0.95, -0.25], half: 0, radius: 24, rise: BIGLIANI_DROP[3], swell: true, fine: true, amount: BIGLIANI_DROP[type] / BIGLIANI_DROP[3] }, fragments: [{ planes: [{ n: [0.768, 0.64, 0], k: 20 }, { n: [0, 1, 0], k: 14 }, { n: [0, 0, 1], k: -14 }, { n: [0, 0, -1], k: -17 }], tint: "#e9b949" }, { planes: [] }] };
+}
+
 // ------------------------------------------------------------ 移行椎・橈骨遠位端・転子下・小頭の分類
 
 /** 移行椎の分類の図の色: 大きいだけ・関節をつくる、骨で癒合する */

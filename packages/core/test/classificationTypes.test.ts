@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
-import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
-import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
+import { LENKE_CURVES, lenkePose, roussoulyPose } from "../src/pose";
+import { acromiohumeralDistance, coronalCobb, meyerdingGrade, slipPercent } from "../src/measures";
+import { measureById, SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 
 /** 局所座標のまま計算する */
@@ -275,5 +276,43 @@ describe("型を並べる分類", () => {
   it("Bryan–Morrey 分類: 3 型だけが粉砕し、4 型は滑車まで広がる", () => {
     expect(([1, 2, 3, 4] as const).map((t) => bryanMorreyFracture("L", t).fragments.length - 1)).toEqual([1, 1, 3, 1]);
     expect(BRYAN_MORREY_EDGE[4]).toBeLessThan(BRYAN_MORREY_EDGE[1]);
+  });
+  it("Roussouly 分類: 仙骨の傾きが型の範囲に入り、前弯の頂点が型の高さにあり、C7 は骨盤の上に戻る", () => {
+    const looks = ([1, 2, 3, 4] as const).map((t) => posedLookup(atlas, roussoulyPose(t)));
+    const [ss, lordosis, kyphosis, sva] = ["SS", "LL", "TK", "SVA"].map((id) => looks.map((look) => measureById(id).compute(look)));
+    expect(ss[0]).toBeLessThan(35);
+    expect(ss[1]).toBeLessThan(35);
+    expect(Math.abs(ss[2] - 40)).toBeLessThan(5);
+    expect(ss[3]).toBeGreaterThan(45);
+    expect(Math.min(...lordosis)).toBe(lordosis[1]);
+    expect(Math.max(...lordosis)).toBe(lordosis[3]);
+    expect(Math.min(...kyphosis)).toBe(kyphosis[1]);
+    expect(Math.max(...kyphosis)).toBe(kyphosis[3]);
+    for (const v of sva) expect(Math.abs(v)).toBeLessThan(40);
+    // 最も前に出る腰椎
+    const apex = looks.map((look) => ["L1", "L2", "L3", "L4", "L5"].map((v) => [v, (look(`${v}_sup_ant`)![2] + look(`${v}_inf_ant`)![2]) / 2] as const).reduce((a, b) => (b[1] > a[1] ? b : a))[0]);
+    expect(apex).toEqual(["L5", "L4", "L4", "L3"]);
+  });
+  it("Lenke 分類: 構築性とした所だけカーブが 25° 以上で、6 型は腰椎が最も大きい", () => {
+    for (const t of [1, 2, 3, 4, 5, 6] as const) {
+      const look = posedLookup(atlas, lenkePose(t));
+      const cobb = [["T1", "T5"], ["T5", "T11"], ["T11", "L4"]].map(([a, b]) => coronalCobb(look, a, b));
+      LENKE_CURVES[t].forEach((target, i) => target && expect(cobb[i], `${t} ${i}`).toBeGreaterThan(25));
+      const largest = cobb.indexOf(Math.max(...cobb));
+      expect(largest, `${t}`).toBe(t >= 5 ? 2 : 1);
+    }
+  });
+  it("Mayfield 分類: 三角骨は II 期まで月状骨のそばに残り、IV 期だけ月状骨が大きく倒れる", () => {
+    const f = ([1, 2, 3, 4] as const).map((t) => mayfieldInstability("L", t));
+    expect(f.map((x) => x.some((y) => y.bone === "capitate_L"))).toEqual([false, true, true, true]);
+    expect(f.map((x) => x.some((y) => y.bone === "triquetrum_L"))).toEqual([false, false, true, true]);
+    const tip = f.map((x) => Math.abs(x.find((y) => y.bone === "lunate_L")!.fragments[0].rotate![0]));
+    expect(Math.max(...tip.slice(0, 3))).toBeLessThan(20);
+    expect(tip[3]).toBeGreaterThan(60);
+  });
+  it("Bigliani 分類: I 型はモデルのまま、III 型ほど前の端が下がる", () => {
+    const drop = ([1, 2, 3] as const).map((t) => biglianiAcromion("L", t).bump!.amount);
+    expect(drop[0]).toBe(0);
+    expect(drop[2]).toBeGreaterThan(drop[1]);
   });
 });

@@ -11,7 +11,7 @@ import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydac
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
-import { frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
+import { mayfieldInstability, type MayfieldStage, frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -28,6 +28,8 @@ const smith: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: -22, r
 /** 橈骨遠位端骨折の AO 分類 (左)。関節面が見えるように手根骨を透かす。B3 は背側から見ると骨片が隠れるので、橈骨も透かす */
 const ao2r3 = (type?: Ao2r3Type): SceneSpec => ({ soft: none, ghost: [...HAND_BONES.map((b) => `${b}_L`), ...(type === "B3" ? ["radius_L"] : [])], ...(type && { fractures: ao2r3Fracture("L", type) }) });
 const frykman = (type?: FrykmanType): SceneSpec => ({ soft: none, ghost: HAND_BONES.map((b) => `${b}_L`), ...(type && { fractures: frykmanFracture("L", type) }) });
+const MAYFIELD_TINT = { scaphoid_L: "#e9b949", lunate_L: "#d9534f", capitate_L: "#5b9bd5", triquetrum_L: "#7fb069" };
+const mayfield = (stage?: MayfieldStage): SceneSpec => ({ soft: none, heading: -45, tint: MAYFIELD_TINT, ghost: LUNATE_COLUMN.filter((b) => !(b in MAYFIELD_TINT)), ...(stage && { fractures: mayfieldInstability("L", stage) }) });
 const barton: SceneSpec = { fractures: volarBartonFracture("L", { volar: 5, proximal: 6, tilt: 8 }), soft: none };
 const STYLOID_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"];
 const styloidBroken: SceneSpec = { soft: none, fractures: [radialStyloidFracture("L")] };
@@ -3505,6 +3507,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "スクリューの位置・太さ (2.6 mm)・向き", "移植骨の量。関節を削る量は描いていない", "骨の並びは、手術で元どおりに戻るとした"],
     en: { name: "Lunotriquetral arthrodesis (left)", summary: "The lunate and triquetrum are realigned, the cartilage between them is removed and packed with bone graft, and two headless screws hold them until they join as one bone. The left hand is seen from the palm, with the pisiform hidden.", points: ["Treatment starts with a cast or splint and an injection. Surgery is considered if these fail", "A ligament of good quality is repaired. Chronic tears are treated by tendon reconstruction or fusion. The best option is not settled", "Some people are born with these two bones joined, and the wrist still moves", "Failure to unite is the main weakness. In one report 41% did not unite and 64% needed another operation, against 22% after ligament repair", "If the ulna is long, it is shortened at the same operation", "If the deformity has become fixed, a wider fusion including the radiocarpal or midcarpal joint is considered"], beforeLabel: "Before surgery", afterLabel: "Fused", steps: ["Return the lunate and triquetrum to their normal alignment", "Remove the cartilage between them and pack in bone graft", "Insert a headless screw from the triquetrum into the lunate", "Insert a second, parallel screw behind it to prevent rotation (the two overlap when seen from the palm)"], assumptions: [STEP_ASSUMPTION_EN, "The position, thickness (2.6 mm) and direction of the screws", "The amount of graft. The bone removed from the joint is not drawn", "The carpal bones are assumed to return fully to their normal alignment"] },
+  },
+  {
+    id: "mayfield-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Mayfield 分類 (月状骨周囲の不安定症、左)",
+    name_en: "Mayfield classification of perilunate instability (left)",
+    summary: "手をついて手首が強く反ったとき、月状骨のまわりの靱帯が橈側から順に切れていく段階を 4 つに分ける。左の手首を、母指側に寄った掌側から見た図。赤が月状骨、黄が舟状骨、青が有頭骨、緑が三角骨。",
+    points: ["I 期: 舟状骨と月状骨の間が切れる", "II 期: 月状骨と有頭骨の間も外れる", "III 期: 月状骨と三角骨の間も切れ、月状骨のほかの手根骨が背側へ外れる (月状骨周囲脱臼)", "IV 期: 月状骨が掌側へ外れて倒れる (月状骨脱臼)。側面の X 線ではこぼれたカップのように見える", "51 人の報告では III 期が最も多く、約半数だった", "骨折を伴う型 (舟状骨骨折など) は、この分類では表せない"],
+    groups: GROUPS,
+    focus: LUNATE_FOCUS,
+    hidden: LUNATE_HIDDEN,
+    view: "left",
+    measures: [],
+    before: mayfield(),
+    steps: () => ([1, 2, 3] as const).map(mayfield),
+    after: mayfield(4),
+    stepLabels: ["I 期: 舟状骨との間", "II 期: 有頭骨との間", "III 期: 月状骨周囲脱臼", "IV 期: 月状骨脱臼"],
+    beforeLabel: "けがの前",
+    afterLabel: "IV 期",
+    assumptions: ["骨が外れる量と角度 (III 期は背側へ 13 mm、IV 期の月状骨は 75° 倒れる)", "I・II 期は、実際には X 線で分かるほどずれないことがある。見分けやすいように動かした", "切れる靱帯は描いていない"],
+    en: {
+      name: "Mayfield classification of perilunate instability (left)",
+      summary: "When a fall forces the wrist backward, the ligaments around the lunate fail in order from the thumb side. The classification divides this into four stages. The left wrist is seen from the palm, slightly from the thumb side. Red is the lunate, yellow the scaphoid, blue the capitate and green the triquetrum.",
+      points: ["Stage I: the scapholunate link fails", "Stage II: the link between the lunate and capitate also fails", "Stage III: the lunotriquetral link also fails and the carpus, except the lunate, dislocates backward (perilunate dislocation)", "Stage IV: the lunate dislocates toward the palm and tips over (lunate dislocation), the spilled teacup sign on the lateral radiograph", "In a report of 51 patients, stage III was the most common, at about half", "The stages do not describe injuries with fractures, such as a scaphoid fracture"],
+      steps: ["Stage I: scaphoid link", "Stage II: capitate link", "Stage III: perilunate dislocation", "Stage IV: lunate dislocation"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Stage IV",
+      assumptions: ["How far the bones move and turn (13 mm backward in stage III; the lunate tips 75° in stage IV)", "In stages I and II the bones may not be visibly displaced on radiographs; they are moved here so the difference can be seen", "The torn ligaments are not drawn"],
+    },
   },
   {
     id: "perilunate-dislocation",

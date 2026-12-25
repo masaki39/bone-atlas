@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `roussouly-classification`, `lenke-classification`, `mayfield-classification` and `bigliani-classification`. New pose helpers `roussoulyPose(type)` and `lenkePose(type)`.
 - Text corrections after reading more full texts: trigger thumb (oblique pulley), carpal tunnel release (ulnar nerve position), perilunate fixation (timing evidence), Walch type C and Neer type II distal clavicle fractures.
 - Classification cases `castellvi-classification`, `snyder-classification`, `frykman-classification`, `seinsheimer-classification` and `bryan-morrey-classification`. The `labrum` ligament takes `snyder`, and `FractureSpec.bump` takes `twin` (a second swelling).
 - Classification cases `pfirrmann-classification` and `modic-classification`. `soft.discSignal` draws discs in shades of T2 signal, with nucleus and annulus separate.
