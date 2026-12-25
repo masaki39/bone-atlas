@@ -1230,6 +1230,10 @@
 | 同 3 つの特徴 | そろわない例が多い (最大 50% は当てはまらない) | 一致 (全文) | [PMC4922059](https://pmc.ncbi.nlm.nih.gov/articles/PMC4922059/) |
 | 同 隣接椎間障害と人工椎間板 | 癒合の上下が傷みやすい。人工椎間板は良かった例と失敗例の報告 | 一致 (全文、症例報告) | [PMC4365581](https://pmc.ncbi.nlm.nih.gov/articles/PMC4365581/)、[PMC3051126](https://pmc.ncbi.nlm.nih.gov/articles/PMC3051126/) |
 | 同 癒合した椎間の高さ | 60% 減 | 推定 | — |
+| 椎体の血管腫 頻度と画像 | 解剖の報告で大人の 11%。縦の骨梁が太くなり、polka dot sign・corduroy sign | 一致 (全文、総説) | [PMC11127296](https://pmc.ncbi.nlm.nih.gov/articles/PMC11127296/) |
+| 同 手術 | 椎弓切除の前のセメントで出血が約 50% 減る。病巣内切除と一塊切除で再発・生存は同じ (65 人)。部分切除だけでは 50% 再発 | 一致 (全文、総説。もとの研究は未照合) | [PMC11127296](https://pmc.ncbi.nlm.nih.gov/articles/PMC11127296/) |
+| 同 放射線 | 40 Gy ほど | 検索の抜粋 | [PMC10132198](https://pmc.ncbi.nlm.nih.gov/articles/PMC10132198/) |
+| 同 病変と骨梁の大きさ | 椎体の幅の 72% ほど、硬膜外 6 mm、骨梁の間隔 5 mm | 推定 | — |
 
 ## 作者が確認した推定値
 

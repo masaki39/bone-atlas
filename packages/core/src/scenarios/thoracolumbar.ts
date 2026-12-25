@@ -31,6 +31,15 @@ const RING_APOPHYSIS: SceneSpec = { fractures: [ringApophysisFracture()], soft: 
 const RING_FOCUS = ["L4_sup_ant", "L4_canal_post", "L5_inf_ant", "L5_canal_post"];
 const RING_CUTS: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminectomy" }];
 
+/** 椎体の血管腫 (T8)。spread: 脊柱管へ広がった侵襲性のもの */
+const hemangioma = (spread: boolean): SceneSpec => ({
+  soft: {
+    masses: [{ bone: "T8", tissue: "hemangioma", site: "body", ...(spread && { size: 1.15 }) }, ...(spread ? [{ bone: "T8", tissue: "hemangioma", site: "epidural", size: 6 } as const] : [])],
+    ...(spread && { cordCompression: { T8: 0.55 } }),
+  },
+  ghost: ["T8"],
+});
+const HEMANGIOMA_FOCUS = ["T7", "T8", "T9"];
 const METASTASIS_T10: SceneSpec = {
   morphs: [{ bone: "T10", kind: "wedge", amount: 0.35 }],
   soft: {
@@ -533,6 +542,90 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "Debridement and fusion from the back alone is an option when the lesion is short and the bone loss mild. No approach has been shown to correct kyphosis best",
         "The front column is supported with the patient's own bone (iliac crest or rib) or a titanium cage packed with bone. A cage may subside, for example in osteoporosis",
       ], steps: ["Insert screws into the vertebrae above and below from behind", "Correct the kyphosis and fix it with rods", "Remove the pus and destroyed bone from the side and free the cord", "Support the gap with a vertebral body replacement and bone graft"], beforeLabel: "Before surgery", afterLabel: "Debrided and fused", assumptions: [STEP_ASSUMPTION_EN, "The levels fused (two above and two below) and the extent of T12 removed", "Alignment after surgery (set close to that of the uninfected model) and the size of the cage. The bone graft packed in the cage is not drawn"] },
+  },
+  {
+    id: "vertebral-hemangioma",
+    category: "disease",
+    topic: "lesion",
+    region: "thoracic",
+    name_ja: "椎体の血管腫 (T8、よくある型と侵襲性の型)",
+    name_en: "Vertebral hemangioma (T8, typical and aggressive)",
+    summary: "椎体の中で血管が増えた良性の病変 (赤)。横の骨梁が減り、残った縦の骨梁 (白い柱) が太くなる。まれに脊柱管へ広がって脊髄を押す。",
+    points: [
+      "背骨の良性腫瘍で最も多い。古い解剖の報告で大人の 11% にあり、ほとんどは症状がなく、検査で偶然見つかる",
+      "太い縦の骨梁は、CT の横断面で水玉 (polka dot sign)、矢状断や冠状断でコーデュロイのような縦じま (corduroy sign) に見える",
+      "侵襲性の型ではこの模様が見えにくく、転移などとまぎらわしい。迷うときは生検や全身の検査をする",
+      "脊髄を押す例は胸椎に多く、背中の痛みに続いて、歩きにくさやしびれが出る",
+      "症状がなければ治療は要らない。痛みだけなら薬・セメント注入・放射線、麻痺があれば除圧を考える",
+    ],
+    groups: TL,
+    focus: HEMANGIOMA_FOCUS,
+    view: "left",
+    measures: [],
+    before: { ghost: ["T8"] },
+    steps: () => [hemangioma(false)],
+    after: hemangioma(true),
+    stepLabels: ["よくある型: 椎体の中だけ", "侵襲性の型: 脊柱管へ広がり、脊髄を押す"],
+    beforeLabel: "正常",
+    afterLabel: "侵襲性の血管腫",
+    assumptions: ["2 つの型を並べて見せるための図で、よくある型が必ず侵襲性に進むという意味ではない", "病変の大きさ、硬膜外の厚み (6 mm)、脊髄の残存径 (55%)", "縦の骨梁の本数・太さ・間隔"],
+    en: {
+      name: "Vertebral hemangioma (T8, typical and aggressive)",
+      summary: "A benign growth of blood vessels inside the vertebral body (red). Horizontal trabeculae are lost and the remaining vertical ones (white columns) thicken. Rarely it spreads into the canal and presses on the cord.",
+      points: [
+        "The most common benign tumour of the spine. Old autopsy series found it in 11% of adults. Most cause no symptoms and are found by chance",
+        "The thick vertical trabeculae look like dots on axial CT (polka dot sign) and like corduroy stripes on sagittal and coronal images (corduroy sign)",
+        "In the aggressive type these patterns are harder to see and it can mimic a metastasis. Biopsy or a whole-body work-up is used when in doubt",
+        "Cord compression is most often in the thoracic spine, with back pain followed by difficulty walking and numbness",
+        "No treatment is needed without symptoms. Pain alone is treated with medicine, cement injection or radiotherapy; neurological deficit calls for decompression",
+      ],
+      steps: ["Typical: confined to the body", "Aggressive: spreads into the canal and presses on the cord"],
+      beforeLabel: "Normal",
+      afterLabel: "Aggressive hemangioma",
+      assumptions: ["The two types are shown side by side; a typical hemangioma does not necessarily become aggressive", "The size of the lesion, thickness of the epidural part (6 mm) and remaining cord diameter (55%)", "The number, thickness and spacing of the vertical trabeculae"],
+    },
+  },
+  {
+    id: "vertebral-hemangioma-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "thoracic",
+    name_ja: "侵襲性の椎体血管腫の除圧とセメント注入 (T8)",
+    name_en: "Decompression and cement injection for an aggressive vertebral hemangioma (T8)",
+    summary: "椎体の病変にセメントを入れて固めてから、椎弓を取り、脊柱管へ広がった部分を取り除いて脊髄の圧迫をなくす。",
+    points: [
+      "出血の多い手術なので、前もって血管を詰める塞栓術を行うことが多い",
+      "先にセメントを入れると、椎弓切除の出血が約半分に減ったという報告がある",
+      "病変をひと塊で取らなくても、中から取り除く方法で再発と生存は変わらなかった (65 人の報告)",
+      "取り残したときに放射線を加えないと、半数で再発したとされる。40 Gy ほどの放射線を加えることがある",
+      "椎体が大きく壊れているときは、椎体を取り替えて前後から固定する。椎間関節まで広く取るときも固定を足す",
+    ],
+    groups: TL,
+    focus: HEMANGIOMA_FOCUS,
+    view: "left",
+    measures: [],
+    before: hemangioma(true),
+    steps: (before) => [{ ...before, soft: { ...before.soft, masses: before.soft!.masses!.filter((x) => x.site === "epidural") }, implants: [{ kind: "cement", bone: "T8", fill: 1.15 }] }],
+    after: { ghost: ["T8"], showResected: false, soft: {}, cuts: [{ bone: "T8", kind: "laminectomy" }], implants: [{ kind: "cement", bone: "T8", fill: 1.15 }] },
+    stepLabels: ["椎体の病変にセメントを入れる", "椎弓を切除し、硬膜の外の病変を取り除く"],
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: [STEP_ASSUMPTION, "病変とセメントの大きさ。病変がすべてセメントに置き換わったように描いた", "椎弓を切除する範囲。塞栓術と放射線、固定は描いていない"],
+    en: {
+      name: "Decompression and cement injection for an aggressive vertebral hemangioma (T8)",
+      summary: "Cement is injected into the lesion in the body first. The lamina is then removed and the part that has spread into the canal is taken out to free the cord.",
+      points: [
+        "Bleeding can be heavy, so the feeding vessels are often blocked beforehand (embolization)",
+        "Injecting cement first has been reported to cut the blood loss of laminectomy by about half",
+        "Removing the lesion piece by piece gave the same recurrence and survival as removing it in one block (65 patients)",
+        "Partial removal without radiotherapy is said to recur in half of the cases. Radiotherapy of around 40 Gy may be added",
+        "If the body is badly destroyed, it is replaced and fixed from front and back. Fixation is also added when the facet joints are widely removed",
+      ],
+      steps: ["Inject cement into the body", "Remove the lamina and the epidural part of the lesion"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Decompressed",
+      assumptions: [STEP_ASSUMPTION_EN, "The size of the lesion and cement. The lesion is drawn as if fully replaced by cement", "The extent of the laminectomy. Embolization, radiotherapy and fixation are not drawn"],
+    },
   },
   {
     id: "vertebral-metastasis",

@@ -58,6 +58,7 @@ export const MATERIALS = {
   // 奥の面だけを描く (手前に重ねると、中の脊髄の色がくすむ)
   dura: () => new THREE.MeshStandardMaterial({ color: 0x9cc9ff, roughness: 0.4, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.BackSide }),
   hernia: () => new THREE.MeshStandardMaterial({ color: 0xe0716f, roughness: 0.5 }),
+  hemangioma: () => new THREE.MeshStandardMaterial({ color: 0xc22c34, roughness: 0.6, transparent: true, opacity: 0.55, depthWrite: false }),
   tumor: () => new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75 }),
   /** 関節や靱帯のまわりで増えた、腫瘍ではない組織 */
   pannus: () => new THREE.MeshStandardMaterial({ color: 0xd98a6b, roughness: 0.7 }),
