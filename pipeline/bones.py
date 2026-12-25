@@ -191,4 +191,10 @@ STRUCTURES: list[Structure] = [
     # 左が FJ1573 (この筋だけ、番号の付け方が M の規則と違う)
     Structure("sternocleidomastoid_L", ("FJ1573",), "FMA13409", "Left sternocleidomastoid", "胸鎖乳突筋(左)", "muscle", "L"),
     Structure("sternocleidomastoid_R", ("FJ1595",), "FMA13408", "Right sternocleidomastoid", "胸鎖乳突筋(右)", "muscle", "R", specks=True),
+    # 肩のうしろの四辺形間隙のまわり
+    Structure("teres_minor_L", ("FJ1508M",), "FMA32554", "Left teres minor", "小円筋(左)", "muscle", "L"),
+    Structure("teres_major_L", ("FJ1507M",), "FMA32552", "Left teres major", "大円筋(左)", "muscle", "L"),
+    Structure("triceps_long_L", ("FJ1479M",), "FMA37696", "Long head of left triceps brachii", "上腕三頭筋長頭(左)", "muscle", "L"),
+    # 腋窩動脈と、間隙を通る後上腕回旋動脈
+    Structure("circumflex_artery_L", ("FJ2216", "FJ2239", "FJ2240"), "FMA22687", "Left axillary and posterior circumflex humeral arteries", "腋窩動脈・後上腕回旋動脈(左)", "artery", "L"),
 ]

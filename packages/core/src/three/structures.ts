@@ -44,6 +44,10 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: V
   skull: { at: "C1", en: "Skull", ja: "頭蓋骨", point: [0, 790, 88] },
   sternocleidomastoid_L: { at: "C4", en: "Sternocleidomastoid", ja: "胸鎖乳突筋", point: [34, 585, 40] },
   sternocleidomastoid_R: { at: "C4", en: "Sternocleidomastoid", ja: "胸鎖乳突筋", point: [-36, 585, 40] },
+  teres_minor_L: { at: "T4", en: "Teres minor", ja: "小円筋", point: [140, 461, -58] },
+  teres_major_L: { at: "T4", en: "Teres major", ja: "大円筋", point: [134, 432, -46] },
+  triceps_long_L: { at: "T4", en: "Triceps, long head", ja: "上腕三頭筋長頭", point: [168, 432, -52] },
+  circumflex_artery_L: { at: "T4", en: "Posterior circumflex humeral artery", ja: "後上腕回旋動脈", point: [192, 479, -12] },
   levator_L: { at: "C4", en: "Levator scapulae", ja: "肩甲挙筋", point: [35, 590, -20] },
   rhomboid_minor_L: { at: "C7", en: "Rhomboid minor", ja: "小菱形筋", point: [10, 552, -62] },
   rhomboid_major_L: { at: "T4", en: "Rhomboid major", ja: "大菱形筋", point: [18, 455, -76] },
@@ -362,7 +366,7 @@ export class Structures {
     Object.assign(el.style, { font: "600 12px/1.3 system-ui, sans-serif", color: "#fff", background: LABEL_COLOR[kind], padding: "1px 5px", borderRadius: "3px", whiteSpace: "nowrap" });
     const label = new CSS2DObject(el);
     // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
-    label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
+    label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" || id === "circumflex_artery_L" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
     const labelAt = LABEL[id].point ?? this.frontPoint(rest, LABEL[id].at);
     this.group.add(mesh, label);
     this.items.set(id, { id, rest, mesh, label, labelAt });

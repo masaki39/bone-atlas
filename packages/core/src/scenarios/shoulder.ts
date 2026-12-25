@@ -1,4 +1,5 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
+import type { QuadrilateralStage } from "../quadrilateralSpace";
 import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
@@ -156,6 +157,14 @@ const SSN_FOCUS = ["supraspinatus3_L", "supraspinatus5_L", "cc_coracoid_top_L", 
 const suprascapular = (state: { swollen?: boolean; torn?: boolean } = {}): SceneSpec => ({
   soft: none,
   jointLigaments: [{ kind: "suprascapularNerve", side: "L", swollen: state.swollen }, { kind: "transverseScapularLigament", side: "L", torn: state.torn }],
+});
+
+/** 四辺形間隙 (左)。うしろの少し下から見上げる */
+const QUAD_FOCUS = ["glenoid_superior_L", "radial_nerve3_L", "humeral_plate3_L"];
+const quadrilateral = (axillary: QuadrilateralStage): SceneSpec => ({
+  soft: { ...none, structures: ["teres_minor_L", "teres_major_L", "triceps_long_L", "circumflex_artery_L"] },
+  pitch: 25,
+  jointLigaments: [{ kind: "axillaryNerve", side: "L", axillary }],
 });
 
 /** 肩峰下インピンジメント (左)。前から、肩甲骨の面に向かって見る */
@@ -2839,6 +2848,86 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     afterLabel: "除圧後",
     assumptions: [STEP_ASSUMPTION, "神経と動脈の通り道・太さと、腫れの大きさ", "靱帯の形と、切ったあとに開く幅", "神経の回復には時間がかかる。図は良くなった場合"],
     en: { name: "Suprascapular nerve decompression (left)", summary: "The transverse scapular ligament (pale red band) across the suprascapular notch is divided to free the nerve. The left scapula is seen from above, with the front at the bottom of the picture.", points: ["Done when something such as a ganglion presses on the nerve or when treatment without surgery has not helped, usually arthroscopically", "The artery passing over the ligament is moved aside and only the ligament is cut", "If a ganglion is the cause, it is removed and the torn labrum is repaired", "In a pooled report of 730 patients, pain and function scores improved, and 90 of 92 returned to sport or military duty", "In the same report symptoms remained in 12% and complications occurred in 11% (including operations combined with others). It need not be added routinely to rotator cuff repair"], steps: ["Divide the ligament", "The swelling of the nerve settles (over time)"], beforeLabel: "Before surgery", afterLabel: "Decompressed", assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the nerve and artery and the size of the swelling", "The shape of the ligament and the gap after it is cut", "Nerve recovery takes time. A good recovery is shown"] },
+  },
+  {
+    id: "quadrilateral-space-syndrome",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "四辺形間隙症候群 (左)",
+    name_en: "Quadrilateral space syndrome (left)",
+    summary: "肩のうしろの四辺形間隙を通る腋窩神経 (黄。押されると橙) が、線維の束に押さえられる。左の肩を、うしろの少し下から見上げた図。",
+    points: [
+      "四辺形間隙は、上を小円筋、下を大円筋、内側を上腕三頭筋の長頭、外側を上腕骨の外科頸に囲まれたすき間。腋窩神経と後上腕回旋動脈が通る",
+      "原因でもっとも多いのは線維の束。ほかに、関節唇の損傷に伴う嚢胞、腫瘍、骨折の骨片、筋の肥大がある",
+      "20〜40 歳の、腕を上げて投げたり打ったりするスポーツの選手に多い。まれな病気で、診断が遅れやすい",
+      "肩のうしろがぼんやり痛み、間隙を押すと痛む。腕を外へ上げて外へひねると強まり、三角筋や小円筋がやせることがある",
+      "動脈が傷む型では、手や指の血の流れが悪くなることがある。診断の決め手になる検査はなく、間隙に局所麻酔薬を打って痛みが消えるかも手がかりにする",
+    ],
+    groups: GROUPS,
+    focus: QUAD_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "posterior",
+    measures: [],
+    before: quadrilateral("normal"),
+    after: quadrilateral("compressed"),
+    beforeLabel: "正常",
+    afterLabel: "神経が押さえられる",
+    assumptions: ["神経の通り道と太さ、枝分かれの位置 (後上腕回旋動脈に沿わせた)", "線維の束の位置・幅・本数 (報告に多い、上腕三頭筋の長頭と小円筋の間に描いた)", "押さえられた所のくびれと、手前の腫れの大きさ", "間隙を覆う三角筋は描いていない。腕は下ろした形 (症状は上げたときに出やすい)"],
+    en: {
+      name: "Quadrilateral space syndrome (left)",
+      summary: "The axillary nerve (yellow, orange where pressed) is squeezed by fibrous bands in the quadrilateral space at the back of the shoulder. The left shoulder is seen from behind and slightly below.",
+      points: [
+        "The space is bounded by teres minor above, teres major below, the long head of triceps on the inner side and the surgical neck of the humerus on the outer side. The axillary nerve and the posterior circumflex humeral artery pass through it",
+        "Fibrous bands are the most common cause. Others are cysts from a labral tear, tumours, fracture fragments and enlarged muscles",
+        "It mostly affects overhead athletes aged 20 to 40. It is rare and the diagnosis is often delayed",
+        "There is a vague ache at the back of the shoulder and tenderness over the space, worse with the arm raised and turned outwards. The deltoid or teres minor may waste",
+        "When the artery is affected, blood flow to the hand and fingers can suffer. No single test settles the diagnosis; relief after local anaesthetic is injected into the space is one clue",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Nerve compressed",
+      assumptions: ["The course and thickness of the nerve and where it divides (drawn along the posterior circumflex humeral artery)", "The position, width and number of the bands (drawn between the long head of triceps and teres minor, as often reported)", "The size of the narrowing and of the swelling before it", "The deltoid covering the space is not drawn. The arm hangs down, though symptoms tend to appear when it is raised"],
+    },
+  },
+  {
+    id: "quadrilateral-space-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "四辺形間隙の除圧 (左)",
+    name_en: "Quadrilateral space decompression (left)",
+    summary: "三角筋のうしろの縁をよけて四辺形間隙に入り、腋窩神経を押さえる線維の束を切る。左の肩を、うしろの少し下から見上げた図。",
+    points: [
+      "まず、腕を上げる動作を控えることと運動療法を試す。6 か月ほど続けても良くならないときに手術を考える",
+      "三角筋のうしろの縁に沿って切り、筋を切り離さずによけて、小円筋と大円筋の間を開く",
+      "小円筋へ行く枝を見つけ、それをたどって腋窩神経の本幹に達する。まわりの線維の束をすべて切り、神経がゆるんだことを確かめる",
+      "神経のすぐ下を通る後上腕回旋動脈を傷つけないようにする",
+      "手術の成績は、少人数の報告しかない。スポーツに戻れた例が多いが、筋の力が戻るには数か月かかる",
+    ],
+    groups: GROUPS,
+    focus: QUAD_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "posterior",
+    measures: [],
+    before: quadrilateral("compressed"),
+    after: quadrilateral("released"),
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: ["神経の通り道と太さ、枝分かれの位置 (後上腕回旋動脈に沿わせた)", "線維の束の位置・幅・本数と、切ったあとに縮む量", "神経の回復には時間がかかる。図は良くなった場合", "皮膚と、よけた三角筋は描いていない"],
+    en: {
+      name: "Quadrilateral space decompression (left)",
+      summary: "The space is entered past the rear edge of the deltoid and the fibrous bands pressing on the axillary nerve are divided. The left shoulder is seen from behind and slightly below.",
+      points: [
+        "Avoiding overhead activity and physiotherapy come first. Surgery is considered when about six months of this have not helped",
+        "The cut follows the rear edge of the deltoid. The muscle is drawn aside rather than detached, and the interval between teres minor and teres major is opened",
+        "The branch to teres minor is found and followed back to the main axillary nerve. All bands around it are divided and the nerve is checked to be free",
+        "The posterior circumflex humeral artery, running just below the nerve, is protected",
+        "Results come only from small series. Many patients return to sport, but strength takes months to recover",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Decompressed",
+      assumptions: ["The course and thickness of the nerve and where it divides (drawn along the posterior circumflex humeral artery)", "The position, width and number of the bands, and how far they shrink back after cutting", "Nerve recovery takes time. The picture shows a good result", "Skin and the retracted deltoid are not drawn"],
+    },
   },
   {
     id: "subacromial-impingement",

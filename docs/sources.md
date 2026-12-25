@@ -1389,6 +1389,14 @@
 | 同 斜走滑車と、残った線維 | 斜走滑車は残す。引っかかりが残るときは A1 の先を確かめる | 先を確かめることは一致 (全文、PMC11371439)。斜走滑車が要であることは一般的な知識で、A1 とそのすぐ先の線維まで切ると斜走滑車だけでは浮き上がりを防げないという実験もある (検索の抜粋、PMC10751200) | [PMC11371439](https://pmc.ncbi.nlm.nih.gov/articles/PMC11371439/)・[PMC10751200](https://pmc.ncbi.nlm.nih.gov/articles/PMC10751200/) | `pediatric-trigger-thumb-release` |
 | 同 長期の成績 | 10 年以上たった 67 人の 94% で IP 関節が最後まで伸び、73% でこぶが消えた | 一致 (全文)。付け根 (MP 関節) の強い過伸展 (40° 超) が 22% にある | [PMC11371439](https://pmc.ncbi.nlm.nih.gov/articles/PMC11371439/) | `pediatric-trigger-thumb-release` |
 | 同 図の形 | IP 関節の角度、こぶの大きさと動く量、腱・滑車・神経の位置 | 推定 | — | `pediatric-trigger-thumb` `pediatric-trigger-thumb-release` |
+| 四辺形間隙 境と通るもの | 小円筋・大円筋・上腕三頭筋の長頭・上腕骨の外科頸。腋窩神経と後上腕回旋動脈 | 一致 (全文) | [PMC11904118](https://pmc.ncbi.nlm.nih.gov/articles/PMC11904118/)・[PMC13733159](https://pmc.ncbi.nlm.nih.gov/articles/PMC13733159/)・[PMC13883010](https://pmc.ncbi.nlm.nih.gov/articles/PMC13883010/) | `quadrilateral-space-syndrome` |
+| 四辺形間隙症候群 原因 | 線維の束がもっとも多い。関節唇の嚢胞、腫瘍、骨片、筋の肥大 | 一致 (全文) | [PMC13883010](https://pmc.ncbi.nlm.nih.gov/articles/PMC13883010/)・[PMC8958867](https://pmc.ncbi.nlm.nih.gov/articles/PMC8958867/) | `quadrilateral-space-syndrome` |
+| 同 かかる人と症状 | 20〜40 歳の、腕を上げて使う選手。間隙の圧痛、外転・外旋で強まる痛み、三角筋・小円筋の萎縮 | 一致 (全文)。小円筋の萎縮が MRI で見えるのはまれ | [PMC11695664](https://pmc.ncbi.nlm.nih.gov/articles/PMC11695664/)・[PMC13883010](https://pmc.ncbi.nlm.nih.gov/articles/PMC13883010/)・[PMC11904118](https://pmc.ncbi.nlm.nih.gov/articles/PMC11904118/) | `quadrilateral-space-syndrome` |
+| 同 動脈の型と診断 | 手や指の虚血。決め手の検査はなく、局所麻酔薬の注射で痛みが消えるかを見る | 一致 (全文) | [PMC11695664](https://pmc.ncbi.nlm.nih.gov/articles/PMC11695664/)・[PMC13883010](https://pmc.ncbi.nlm.nih.gov/articles/PMC13883010/) | `quadrilateral-space-syndrome` |
+| 四辺形間隙の除圧 時期 | 6 か月ほどの保存治療で良くならないとき | 一致 (全文) | [PMC8958867](https://pmc.ncbi.nlm.nih.gov/articles/PMC8958867/) | `quadrilateral-space-decompression` |
+| 同 手順 | 三角筋のうしろの縁から入り、小円筋への枝をたどって腋窩神経に達し、線維の束を切る | 一致 (全文) | [PMC11904118](https://pmc.ncbi.nlm.nih.gov/articles/PMC11904118/) | `quadrilateral-space-decompression` |
+| 同 成績 | 少人数の報告だけ。1 例では 6 か月でスポーツに戻った | 一致 (全文) | [PMC13121903](https://pmc.ncbi.nlm.nih.gov/articles/PMC13121903/)・[PMC11695664](https://pmc.ncbi.nlm.nih.gov/articles/PMC11695664/) | `quadrilateral-space-decompression` |
+| 同 図の形 | 筋と動脈は元データの実物。神経の通り道、線維の束の位置・幅・本数、くびれと腫れの大きさ | 推定 | — | `quadrilateral-space-syndrome` `quadrilateral-space-decompression` |
 
 ## 作者が確認した推定値
 
