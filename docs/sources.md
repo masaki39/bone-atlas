@@ -1405,6 +1405,13 @@
 | 同 直る速さと戻り | X 連鎖性低リン血症では大腿骨遠位で 15〜36% 遅い。戻りは 3.8〜41% | 一致 (全文)。41% はステープルを使った報告 | [PMC13132988](https://pmc.ncbi.nlm.nih.gov/articles/PMC13132988/) | `rickets-guided-growth` |
 | 同 薬の治療と再発 | くる病が落ち着いていないと再発が多い傾向 | 25% と 33% (全文。有意差はない) | [PMC5633063](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633063/) | `rickets-guided-growth` |
 | 同 図の形 | 曲がりの角度と範囲、骨幹端の広がり、成長軟骨の厚さ、プレートとスクリューの位置 | 推定 | — | `rickets-bow-legs` `rickets-guided-growth` |
+| Brooker 分類 | 1 度: 骨の島、2 度: すき間 1 cm 以上、3 度: 1 cm 未満、4 度: 強直。正面の X 線で決める | 総説 2 本と一致 (全文)。もとの論文は未照合 | [PMC6500709](https://pmc.ncbi.nlm.nih.gov/articles/PMC6500709/)・[PMC13486362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/) | `brooker-classification` |
+| 異所性骨化 時期 | 4〜6 週で写り始め、10 年の追跡では 3 年までに止まった | 一致 (全文) | [PMC6500709](https://pmc.ncbi.nlm.nih.gov/articles/PMC6500709/)・[PMC8898402](https://pmc.ncbi.nlm.nih.gov/articles/PMC8898402/) | `brooker-classification` |
+| 同 危険因子と予防 | 男性、関節の強直、既往。放射線 7 Gy 1 回か消炎鎮痛薬 | 一致 (全文) | [PMC6500709](https://pmc.ncbi.nlm.nih.gov/articles/PMC6500709/) | `brooker-classification` |
+| 同 問題になる段階 | おもに 3 度と 4 度 | 一致 (全文)。2 度でも屈曲と外転の制限が出ることがある | [PMC13486362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/) | `brooker-classification` |
+| 異所性骨化の切除 適応と時期 | 症状のある 3 度以上。成熟を待つ (12〜18 か月)。骨シンチとアルカリホスファターゼが目安 | 一致 (全文) | [PMC13486362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/) | `heterotopic-bone-excision` |
+| 同 再発 | 予防をした 41 人で 2 人 | 一致 (全文。総説の中の引用) | [PMC13486362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/) | `heterotopic-bone-excision` |
+| 異所性骨化の図の形 | 骨のできる場所・太さ・形、島の数、すき間の例 | 推定 | — | `brooker-classification` `heterotopic-bone-excision` |
 
 ## 作者が確認した推定値
 
