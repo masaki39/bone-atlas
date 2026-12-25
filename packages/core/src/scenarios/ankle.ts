@@ -2,7 +2,7 @@ import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eich
 import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
-import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, essexLoprestiFracture, sangeorzanFracture, type EssexLoprestiType, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -39,6 +39,7 @@ const HEEL_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "calcan
 const OTHER_FOOT = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const heelBroken: SceneSpec = { ...HEEL, fractures: [calcanealFracture("L", { depression: 5, tilt: 12, lateral: 4, rise: 1, varus: 5 })] };
 
+const essexLopresti = (type: EssexLoprestiType): SceneSpec => ({ ...HEEL, showResected: false, fractures: [essexLoprestiFracture("L", type)] });
 /** Sanders 分類 (左)。足の向き (外へ 35°) に合わせた前額断で、後距踵関節面を前から見る */
 const FOOT_TURN = 35;
 const SANDERS_FOCUS = ["ankle_center_L", "calcaneal_plate1_L", "calcaneal_tuberosity_L"];
@@ -109,6 +110,10 @@ const MIDFOOT: SceneSpec = { soft: none, heading: 32, toesUp: true };
 const CUBOID: SceneSpec = { soft: none, heading: 32, toesUp: true };
 const CUBOID_FOCUS = ["calcaneal_ant_process_L", "metatarsal5_tuberosity_L", "metatarsal2_head_L", "calcaneal_facet_L"];
 const NAVICULAR_BODY_FOCUS = ["calcaneal_facet_L", "metatarsal1_base_L", "metatarsal2_base_L", "metatarsal5_tuberosity_L"];
+/** Sangeorzan 分類 (左)。前足部を外して、舟状骨の前の面を足の先から見る */
+const SANGEORZAN_FOCUS = ["calcaneal_facet_L", "navicular_screw1_entry_L", "navicular_screw2_tip_L", "calcaneonavicular_a_L"];
+const SANGEORZAN_HIDDEN = [...OTHER_FOOT, ...FOOT_BONES.filter((b) => /cuneiform|metatarsal|phalan/.test(b)).map((b) => `${b}_L`)];
+const sangeorzan = (type?: 1 | 2 | 3): SceneSpec => ({ soft: none, heading: 32, toesUp: true, ...(type && { fractures: [sangeorzanFracture("L", type)] }) });
 const navicularSplit: SceneSpec = { ...CUBOID, fractures: [navicularBodyFracture("L")], tint: { navicular_L: "#f2b8a0" } };
 const cuboidCrushed: SceneSpec = { ...CUBOID, fractures: cuboidNutcracker("L"), tint: { cuboid_L: "#f2b8a0" } };
 const MIDFOOT_FOCUS = ["calcaneal_ant_process_L", "metatarsal1_head_L", "tmt5_wire_entry_L", "metatarsal2_head_L"];
@@ -993,6 +998,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture lines, the depression (5 mm) and tilt (12°) of the facet and the displacement of the tuberosity (4 mm laterally, 5° of varus) are chosen for illustration", "The bulge of the lateral wall and small fragments are not drawn. The depressed facet overlaps the bone below it"],
+    },
+  },
+  {
+    id: "essex-lopresti-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Essex-Lopresti 分類 (踵骨の関節内骨折、左)",
+    name_en: "Essex-Lopresti classification of intra-articular calcaneal fractures (left)",
+    summary: "沈んだ関節面の骨片 (黄) が、踵骨隆起とつながっているかどうかで、舌状型と陥没型に分ける。左足を外側から見た図。",
+    points: ["一次骨折線: 距骨の外側の突起が Gissane 角に食い込み、そこから割れる", "舌状型: 二次骨折線がうしろへ水平に延びる。後距踵関節面の外側が、踵骨隆起の上の部分とつながったまま傾く", "陥没型: 二次骨折線が関節面のすぐうしろで上へ抜ける。関節面の外側だけが切り離されて沈む", "単純 X 線の側面像で見分けられる", "舌状型は骨片が踵骨隆起とつながっているので、うしろから動かして関節面を持ち上げる整復 (Essex-Lopresti 法) が使える", "関節面が何個に割れたかや内側の壁は表せない。CT の Sanders 分類と合わせて使う"],
+    groups: GROUPS,
+    focus: HEEL_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "left",
+    measures: m("BA-L"),
+    before: HEEL,
+    steps: () => (["primary", "tongue"] as const).map(essexLopresti),
+    after: essexLopresti("depression"),
+    stepLabels: ["一次骨折線", "舌状型", "陥没型"],
+    beforeLabel: "骨折前",
+    afterLabel: "陥没型",
+    assumptions: ["2 つの型を並べて見せるための図で、舌状型から陥没型へ進むという意味ではない", "骨折線の位置と向き、一次骨折線のすき間", "骨片が沈む量と傾き (舌状型 13°、陥没型 7 mm・14°)、踵骨隆起のずれ", "Böhler 角はこの図の形から測った値で、型ごとの代表的な値ではない", "関節面の内側の骨片と、つぶれた骨の一部は簡略にした"],
+    en: {
+      name: "Essex-Lopresti classification of intra-articular calcaneal fractures (left)",
+      summary: "The depressed joint fragment (yellow) either stays in one piece with the tuberosity (tongue type) or is separate from it (joint depression type). The left foot is seen from its lateral side.",
+      points: ["Primary fracture line: the lateral process of the talus is driven into the angle of Gissane, and the bone splits from there", "Tongue type: the secondary line runs horizontally backwards. The lateral part of the posterior facet tilts while still joined to the upper tuberosity", "Joint depression type: the secondary line exits just behind the facet. Only the lateral part of the facet breaks off and sinks", "The two types can be told apart on a plain lateral radiograph", "In the tongue type the fragment is still joined to the tuberosity, so the facet can be lifted by moving the tuberosity (Essex-Lopresti maneuver)", "It does not show how many parts the facet has broken into, or the medial wall. It is used together with the CT-based Sanders classification"],
+      steps: ["Primary fracture line", "Tongue type", "Joint depression type"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Joint depression type",
+      assumptions: ["The two types are shown side by side; a tongue type does not become a joint depression type", "The position and direction of the fracture lines, and the gap at the primary line", "The depression and tilt of the fragment (13° in the tongue type, 7 mm and 14° in the depression type) and the displacement of the tuberosity", "The Böhler angle is measured on this drawing and is not typical of each type", "The medial joint fragment and the crushed bone are simplified"],
     },
   },
   {
@@ -4162,6 +4199,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "In severe comminution a temporary plate can bridge the joints from the calcaneus to the metatarsal, and is removed once the bone has healed",
         "Undisplaced fractures are treated in a cast without weight bearing for 4–6 weeks",
       ], steps: ["Distract the lateral side to restore the length of the cuboid", "Fill the gap with bone graft", "Apply a lateral plate to hold the length"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The extent of the crushed bone and the shape of the graft", "The position, number and length of the plate and screws (2.2 mm)", "The length is shown fully restored. The distraction device is not drawn"] },
+  },
+  {
+    id: "sangeorzan-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Sangeorzan 分類 (足の舟状骨の体部骨折、左)",
+    name_en: "Sangeorzan classification of navicular body fractures (left)",
+    summary: "足の舟状骨の体部骨折を、骨折線の向きと砕け方で 3 つに分ける。前足部を外して、左の舟状骨の前の面を足の先の側から見た図。右が外側。",
+    points: ["1 型: 背側と底側に割れ、背側の骨片 (黄) は体部の半分より小さい。前足部は曲がらない", "2 型: 線が背外側から底内側へ斜めに走る。大きな背内側の骨片 (黄) が、前足部といっしょに内側へずれる", "3 型: 中央か外側が砕ける (赤)。前足部は外側へずれる", "まれな骨折で、足の骨折の約 5%。まわりの足根骨や足関節のけがを伴うことが多いので探す", "手術をした 38 例では、Sangeorzan 分類の型と合併症や X 線の結果に関連は見られなかった。距舟関節の脱臼や距骨頭骨折を重くみる Schmid 分類では、3 型に距舟関節症が多かった"],
+    groups: GROUPS,
+    focus: SANGEORZAN_FOCUS,
+    hidden: SANGEORZAN_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: sangeorzan(),
+    steps: () => ([1, 2] as const).map(sangeorzan),
+    after: sangeorzan(3),
+    stepLabels: ["1 型: 背側の骨片", "2 型: 斜めの線", "3 型: 中央が砕ける"],
+    beforeLabel: "骨折前",
+    afterLabel: "3 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き、骨片の数", "骨片が動く量 (約 3〜4 mm)", "前足部のずれと、まわりの骨のけがは描いていない"],
+    en: {
+      name: "Sangeorzan classification of navicular body fractures (left)",
+      summary: "Fractures of the body of the tarsal navicular are divided into three types by the direction of the line and comminution. The forefoot is removed, and the front of the left navicular is seen from the toes, with the lateral side on the right.",
+      points: ["Type 1: dorsal and plantar parts, with a dorsal fragment (yellow) smaller than half of the body. The forefoot is not angulated", "Type 2: the line runs obliquely from dorsolateral to plantar medial. The large dorsomedial fragment (yellow) shifts medially together with the forefoot", "Type 3: comminution of the center or the lateral part (red). The forefoot shifts laterally", "It is rare, about 5% of foot fractures. Injuries of the other tarsal bones and the ankle are common, so look for them", "In 38 operated patients, the Sangeorzan type was not related to complications or radiographic results. In the Schmid classification, which stresses talonavicular dislocation and talar head fracture, type 3 more often led to talonavicular arthritis"],
+      steps: ["Type 1: dorsal fragment", "Type 2: oblique line", "Type 3: central comminution"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 3",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the lines and the number of fragments", "How far the fragments move (about 3–4 mm)", "Displacement of the forefoot and injuries of the neighboring bones are not drawn"],
+    },
   },
   {
     id: "navicular-body-fracture",

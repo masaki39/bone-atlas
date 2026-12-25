@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, milchFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -81,6 +81,7 @@ const CHILD_EN = "The model is an adult bone. It is larger than a child's and do
 
 /** 小児の上腕骨外側顆骨折 (左)。前から見る */
 const CONDYLE_FOCUS = ["olecranon_tip_L", "dh_lateral_plate5_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band8_L"];
+const milch = (type: 1 | 2): SceneSpec => ({ soft: none, fractures: milchFracture("L", type) });
 const jakob = (stage: 1 | 2 | 3): SceneSpec => ({ soft: none, fractures: [jakobFracture("L", stage)] });
 const condyleBroken: SceneSpec = { soft: none, fractures: [lateralCondyleFracture("L", { out: 11, down: 0, front: 3, turn: 35 })] };
 
@@ -620,6 +621,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The angle (30°) and level of the wedge, drawn as restoring the alignment of the other elbow", "The entry points, directions, thickness and number of the wires. Plates, or screws with a wire loop, are also used"],
+    },
+  },
+  {
+    id: "milch-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Milch 分類 (小児の上腕骨外側顆骨折、左)",
+    name_en: "Milch classification of lateral condyle fractures in children (left)",
+    summary: "骨折線が、上腕骨の滑車の溝より外側を通るか、溝に入るかで 2 つに分ける。左肘を前から見た図。黄色が外側顆の骨片。",
+    points: ["I 型: 線が滑車の溝より外側を通る。滑車の外側の縁が残るので、肘は安定とされる。少ない", "II 型: 線が滑車の溝に入る。滑車の外側の縁が骨片に付くので、尺骨が支えを失って外側へずれやすい。多い", "骨折線の場所の分類で、骨片のずれと回転は表さない。ずれは Jakob 分類などで表す", "手術を考える目安は、型ではなく、2 mm を超えるずれ", "遅れて治療された 27 例では、25 例 (93%) が II 型だった"],
+    groups: GROUPS,
+    focus: CONDYLE_FOCUS,
+    hidden: UCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => [milch(1)],
+    after: milch(2),
+    stepLabels: ["I 型: 溝の外側", "II 型: 溝に入る"],
+    beforeLabel: "骨折前",
+    afterLabel: "II 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き", "骨片が動く量 (I 型 3 mm、II 型 5 mm) と、II 型で前腕がいっしょに外側へずれる量 (5 mm)", "骨は大人のモデルで、成長軟骨は描いていない"],
+    en: {
+      name: "Milch classification of lateral condyle fractures in children (left)",
+      summary: "The fracture is divided into two types by whether the line passes lateral to the trochlear groove or enters it. The left elbow is seen from the front; the lateral condyle fragment is yellow.",
+      points: ["Type I: the line passes lateral to the trochlear groove. The lateral edge of the trochlea remains, so the elbow is considered stable. It is less common", "Type II: the line enters the trochlear groove. The lateral edge of the trochlea goes with the fragment, so the ulna loses support and tends to shift laterally. It is more common", "It describes the site of the line, not displacement or rotation. These are described with the Jakob classification, for example", "Surgery is considered for displacement over 2 mm, not for the type", "Of 27 patients treated late, 25 (93%) had type II"],
+      steps: ["Type I: lateral to the groove", "Type II: into the groove"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type II",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture line", "How far the fragment moves (3 mm in type I, 5 mm in type II), and the 5 mm lateral shift of the forearm in type II", "The bones are an adult model, and the growth plates are not drawn"],
     },
   },
   {
