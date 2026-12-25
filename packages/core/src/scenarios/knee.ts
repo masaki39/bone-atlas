@@ -1,7 +1,7 @@
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
-import { KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
+import { ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
@@ -92,6 +92,7 @@ const CHILD_BONES = ["大人の骨の形で描いている。成長軟骨は平�
 
 const TUBERCLE_FOCUS = ["tibial_tubercle_screw1_L", "tibial_tubercle_screw2_tip_L", "patellar_tendon6_L", "quadriceps5_L", "lateral_epicondyle_L"];
 const TUBERCLE_CHILD: SceneSpec = { soft: none, jointLigaments: [{ kind: "patellarTendon", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] };
+const ogden = (type?: OgdenType): SceneSpec => ({ ...TUBERCLE_CHILD, implants: [], ...(type && { fractures: ogdenFracture("L", type) }) });
 const tubercleBroken: SceneSpec = { ...TUBERCLE_CHILD, fractures: tibialTubercleFracture("L") };
 /** 小児の脛骨近位の骨端線損傷 (左)。結節へ続く成長軟骨と膝蓋腱は、脛骨結節の裂離骨折と同じものを描く */
 const TIBIAL_PHYSIS_FOCUS = ["popliteal_artery3_L", "popliteal_artery8_L", "patella_center_L", "tibial_tuberosity_L"];
@@ -1925,6 +1926,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The prominence of the tubercle and the amount shaved", "The number, size and position of the ossicles", "The split in the tendon and the bursa are not drawn. The swelling is drawn as settling when the ossicles are removed"],
+    },
+  },
+  {
+    id: "ogden-tubercle-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Ogden 分類 (脛骨結節の裂離骨折、左)",
+    name_en: "Ogden classification of tibial tubercle avulsion fractures (left)",
+    summary: "成長期に膝蓋腱 (赤) が脛骨結節を引き剥がす骨折を、骨折線がどこまで届くかで分ける。左膝を外側から見た図 (左が前) で、黄色が腱の付いた骨片。",
+    points: ["I 型: 結節の先だけ。IA はずれが小さく、IB は骨片が前へ持ち上がる", "II 型: 脛骨近位の骨端に入るが、関節には届かない。IIB は骨端の骨片が割れる", "III 型: 関節面に届く。IIIB は骨片が割れる", "IV 型: 骨折が骨端の全体を通り、脛骨のうしろへ抜ける", "V 型: IIIB 型と Salter–Harris IV 型を合わせた Y 字形。骨膜ごとはがれるものを V 型とする文献もある", "IA 型は手術をしないで治すのが基本。コンパートメント症候群は 1.1〜2.0% で起こる"],
+    groups: GROUPS,
+    focus: TUBERCLE_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "left",
+    measures: [],
+    before: ogden(),
+    steps: () => (["IA", "IB", "II", "III", "IV"] as const).map(ogden),
+    after: ogden("V"),
+    stepLabels: ["IA 型: ずれが小さい", "IB 型: 前へ持ち上がる", "II 型: 骨端に入る", "III 型: 関節に届く", "IV 型: うしろへ抜ける", "V 型: Y 字形"],
+    beforeLabel: "骨折前",
+    afterLabel: "V 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "成人の骨で描いている。成長軟骨は表していない", "骨折線の位置と向き、骨片の動き、膝蓋骨の上がり (IB〜III 型と V 型で 9〜11 mm)、IV・V 型で骨幹が傾く角度 (11°)", "II 型と III 型は A (割れていないもの) で描いた。V 型の骨片の割れも省いた"],
+    en: {
+      name: "Ogden classification of tibial tubercle avulsion fractures (left)",
+      summary: "In growing teenagers the patellar tendon (red) can pull off the tibial tubercle. The fractures are grouped by how far the fracture line reaches. The left knee is seen from the outer side, front to the left. The fragment attached to the tendon is yellow.",
+      points: ["Type I: the tip of the tubercle only. In IA it moves little; in IB the fragment lifts forward", "Type II: enters the epiphysis of the proximal tibia but does not reach the joint. In IIB the epiphyseal fragment is broken up", "Type III: reaches the joint surface. In IIIB the fragment is broken up", "Type IV: runs through the whole epiphysis and leaves at the back of the tibia", "Type V: a Y shape combining type IIIB with a Salter–Harris type IV fracture. Some authors use type V for a sleeve-like avulsion of the periosteum", "Type IA is usually treated without surgery. Compartment syndrome occurs in 1.1–2.0%"],
+      steps: ["Type IA: little displacement", "Type IB: lifted forward", "Type II: into the epiphysis", "Type III: into the joint", "Type IV: out at the back", "Type V: Y-shaped"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type V",
+      assumptions: ["The types are shown side by side; they do not follow one another", "Adult bones are used. The growth plate is not shown", "The position and direction of the fracture lines, the movement of the fragments, the rise of the patella (9–11 mm in types IB to III and V) and the tilt of the shaft in types IV and V (11°)", "Types II and III are drawn as subtype A, not broken up. The comminution of type V is also left out"],
     },
   },
   {
