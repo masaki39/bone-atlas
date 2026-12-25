@@ -15,6 +15,7 @@ import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
+import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
 import { olecranonBursaPoint, OLECRANON_BURSA, type OlecranonBursaState } from "../olecranonBursa";
 import { type TophusState, tophusLobes, tophusRadius } from "../tophus";
 import { edemaAt, symphysisPoint, type SymphysisState } from "../symphysis";
@@ -514,6 +515,8 @@ export class Implants {
     artery: MATERIALS.artery(),
     stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
+    sheathPus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.4, transparent: true, opacity: 0.62, depthWrite: false }),
+    irrigation: new THREE.MeshStandardMaterial({ color: 0x4aa3d8, roughness: 0.35 }),
     bursa: new THREE.MeshStandardMaterial({ color: 0xd98a7c, roughness: 0.35, transparent: true, opacity: 0.5, depthWrite: false }),
     bursaFluid: new THREE.MeshStandardMaterial({ color: 0xe6b04e, roughness: 0.4 }),
     tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8 }),
@@ -1822,6 +1825,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "flexorSheath":
+        return this.addFlexorSheath(ctx, spec.side, spec.sheath ?? "infected");
       case "olecranonBursa":
         return this.addOlecranonBursa(ctx, spec.side, spec.bursa ?? "normal");
       case "tophus":
@@ -3527,6 +3532,30 @@ export class Implants {
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
+  }
+
+  /** 示指の屈筋腱の腱鞘にたまった膿と、洗浄の管 (大きさと管の通り道は推定) */
+  private addFlexorSheath(ctx: SceneContext, side: Side, state: FlexorSheathState): void {
+    const deep = this.bellyPath(ctx, "fdp", 14, side).map((q) => q.p.toArray() as Local);
+    if (!deep.length) return;
+    const g = new THREE.Group();
+    g.name = `flexor-sheath-${side}`;
+    const tube = (points: Local[], radii: number[], material: THREE.Material) => g.add(new THREE.Mesh(buildTube(points.map((p) => v3(p)), radii, 24, 3), material));
+    if (state !== "irrigated") {
+      const { points, radii } = sheathSac(deep);
+      tube(points, radii, this.materials.sheathPus);
+    }
+    if (state !== "infected") {
+      // 手のひらの側から手前の窓に入り、腱に沿って A2 滑車の下まで進む
+      const top = ["a", "b", "top"].map((x) => v3(ctx.local(`flexor_A1_${x}_${side}`)));
+      const palmar = top[2].clone().sub(top[0].clone().lerp(top[1], 0.5)).normalize();
+      const off = (p: Local, d: number) => v3(p).addScaledVector(palmar, d).toArray() as Local;
+      const inside = alongPath(deep, SHEATH_SPAN[0] + 0.3, 7.4, 8).map((p) => off(p, 2.6));
+      const outside = [off(deep[1], 26), off(alongPath(deep, 1.8, 2, 2)[0], 17), off(alongPath(deep, 2.5, 3, 2)[0], 7.5)];
+      const line = [...outside, ...inside];
+      tube(line, line.map(() => 0.9), this.materials.irrigation);
+    }
+    this.attach(ctx, `finger2_${side}`, deep[7], g);
   }
 
   /** 肘頭のうしろ、皮膚のすぐ下の滑液包 (位置と大きさは推定) */
