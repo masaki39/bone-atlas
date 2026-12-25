@@ -146,6 +146,17 @@ const WASSEL_COLOR_NOTE_EN = "The extra thumb is a scaled copy of the same hand'
 const CMC: SceneSpec = { soft: none, heading: 35 };
 const CMC_FOCUS = ["radial_styloid_L", "thumb_mp_L", "fcr8_L", "fcr6_L", "thumb_ucl_anchor_L"];
 const CMC_HIDDEN = [...RIGHT_ARM, "humerus_L", ...[2, 3, 4, 5].map((i) => `finger${i}_L`)];
+/** Eaton 分類 (左) */
+const EATON_FOCUS = ["radial_styloid_L", "fcr8_L", "fcr6_L"];
+const eaton = (stage: 1 | 2 | 3 | 4): SceneSpec => ({
+  ...CMC,
+  fractures: thumbCmcArthritis("L", { 1: { lateral: 0.4, proximal: -0.8 }, 2: { lateral: 1.2, dorsal: 0.6, proximal: 0.5 }, 3: { lateral: 3.5, dorsal: 1.8, proximal: 1, adduction: 9 }, 4: { lateral: 4.5, dorsal: 2.2, proximal: 1.2, adduction: 13, hyperextension: 15 } }[stage]),
+  implants: [
+    ...(stage > 1 ? [{ kind: "cmcSpurs" as const, side: "L" as const, size: { 2: 0.85, 3: 1.8, 4: 2 }[stage as 2 | 3 | 4] }] : []),
+    ...(stage > 2 ? worn("trapezium", "metacarpal1") : []),
+    ...(stage > 3 ? [...worn("sttScaphoid", "sttTrapezium", "sttTrapezoid"), { kind: "sttSpurs" as const, side: "L" as const }] : []),
+  ],
+});
 /** ベネット骨折 (左) */
 const bennett = (m: Parameters<typeof bennettFracture>[1]): SceneSpec => ({ ...CMC, heading: 5, fractures: bennettFracture("L", m) });
 const BENNETT_DISPLACED = bennett({ lateral: 3.5, dorsal: 2.5, proximal: 4, adduction: 14 });
@@ -2785,6 +2796,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Advanced arthritis",
       assumptions: ["The shift (5 mm radial, 2.5 mm dorsal), 14° of metacarpal adduction and 25° of MP hyperextension", "The site and extent of the worn surfaces. Osteophytes and cartilage are not drawn", "Ligaments and muscles are not drawn. The Z deformity varies and often does not develop"],
+    },
+  },
+  {
+    id: "eaton-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    classification: true,
+    name_ja: "Eaton 分類 (母指 CM 関節症、左)",
+    name_en: "Eaton classification of thumb carpometacarpal arthritis (left)",
+    summary: "親指の付け根の関節 (大菱形骨と第1中手骨の間) の傷み方を、X 線で見えるすき間・骨棘・ずれと、舟状骨との関節の傷みで 4 期に分ける。オレンジが骨棘、赤が傷んだ関節面。",
+    points: ["I 期: 関節の輪郭は正常。すき間がやや広く見えることがある", "II 期: すき間が少し狭まり、骨棘は 2 mm 未満", "III 期: すき間がはっきり狭まり、骨棘は 2 mm を超える。中手骨の基部がずれる", "IV 期: III 期に、舟状骨と大菱形骨の間の関節症が加わる", "亜脱臼の程度をどの期に入れるかは、文献により違う", "期と痛みの強さは合わないことが多い。II 期の 29 人のうち 19 人 (65%) では、関節鏡で見ると軟骨がひどく傷んでいた"],
+    groups: GROUPS,
+    focus: EATON_FOCUS,
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: CMC,
+    steps: () => ([1, 2, 3] as const).map(eaton),
+    after: eaton(4),
+    stepLabels: ["I 期: 輪郭は正常", "II 期: 骨棘 2 mm 未満", "III 期: 骨棘 2 mm 超", "IV 期: 舟状骨側の関節にも及ぶ"],
+    beforeLabel: "正常",
+    afterLabel: "IV 期",
+    assumptions: ["期を並べて見せるための図。すべての人が IV 期まで進むわけではない", "骨棘の位置と大きさ、中手骨のずれと内転、傷んだ関節面の範囲", "軟骨・靱帯・筋は描いていない"],
+    en: {
+      name: "Eaton classification of thumb carpometacarpal arthritis (left)",
+      summary: "Wear of the joint at the base of the thumb, between the trapezium and first metacarpal, is staged on radiographs by the joint space, bone spurs, subluxation and wear of the joint with the scaphoid. Spurs are orange and worn joint surfaces red.",
+      points: ["Stage I: normal joint contours; the space may look slightly wide", "Stage II: slight narrowing, with spurs under 2 mm", "Stage III: marked narrowing, with spurs over 2 mm. The base of the metacarpal shifts", "Stage IV: stage III plus arthritis between the scaphoid and trapezium", "Sources differ on how much subluxation belongs to each stage", "The stage often does not match the pain. In 19 of 29 patients (65%) with stage II, arthroscopy showed severe cartilage damage"],
+      steps: ["Stage I: normal contours", "Stage II: spurs under 2 mm", "Stage III: spurs over 2 mm", "Stage IV: scaphoid side also worn"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage IV",
+      assumptions: ["The stages are shown side by side. Not everyone progresses to stage IV", "The position and size of the spurs, the shift and adduction of the metacarpal and the extent of the worn surfaces", "Cartilage, ligaments and muscles are not drawn"],
     },
   },
   {
