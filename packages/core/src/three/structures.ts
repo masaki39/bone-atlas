@@ -8,6 +8,7 @@ import type { StructureId } from "../scene";
 import { firstRibCut } from "../thoracicOutlet";
 import type { Side, Vec3 } from "../types";
 import { alongMuscle, insertionShift, INSERTIONS, type MovedMuscle } from "../trapeziusPalsy";
+import { isScm, retracted, scmFollow, type TorticollisSpec } from "../torticollis";
 import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
 import { buildTube, MATERIALS, type SceneContext } from "./context";
@@ -18,6 +19,8 @@ const LABEL_COLOR = { muscle: "#7d2f28", artery: "#a81f1c", vein: "#2b4893", bon
 /** 後頭骨の名前を付ける点 (後ろの左寄り。プレートとロッドを隠さない所) */
 const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
 const PARALYSED = 0xcfa79c;
+/** 線維になってかたく縮んだ筋 */
+const FIBROTIC = 0xe0905a;
 /** ラベルを付ける高さの椎体 (point があればその点) と、短い名前 */
 const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: Vec3 }> = {
   psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
@@ -34,6 +37,9 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: V
   chest_veins: { at: "T2", en: "Brachiocephalic vein", ja: "腕頭静脈", point: [-24, 538, 34] },
   ribs: { at: "T7", en: "Ribs", ja: "肋骨", point: [-122, 340, -40] },
   serratus_L: { at: "T7", en: "Serratus anterior", ja: "前鋸筋", point: [139, 330, 0] },
+  skull: { at: "C1", en: "Skull", ja: "頭蓋骨", point: [0, 790, 88] },
+  sternocleidomastoid_L: { at: "C4", en: "Sternocleidomastoid", ja: "胸鎖乳突筋", point: [34, 585, 40] },
+  sternocleidomastoid_R: { at: "C4", en: "Sternocleidomastoid", ja: "胸鎖乳突筋", point: [-36, 585, 40] },
   levator_L: { at: "C4", en: "Levator scapulae", ja: "肩甲挙筋", point: [35, 590, -20] },
   rhomboid_minor_L: { at: "C7", en: "Rhomboid minor", ja: "小菱形筋", point: [10, 552, -62] },
   rhomboid_major_L: { at: "T4", en: "Rhomboid major", ja: "大菱形筋", point: [18, 455, -76] },
@@ -97,7 +103,7 @@ export function ribResection(geom: THREE.BufferGeometry, side: Side): Map<string
   return cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, firstRibCut(side), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
 }
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; showResected?: boolean };
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -158,14 +164,20 @@ export class Structures {
     // 左右の両方を出すときは、ラベルは左だけ
     const labelled = (id: StructureId) =>
       // 胸郭の全体を出すときは、骨の名前は見れば分かるので付けない
-      !(ids.includes("ribs") && this.atlas.structure(id)?.kind === "bone") && !(id.endsWith("_R") && ids.includes(id.replace(/_R$/, "_L") as StructureId));
+      // 頭蓋骨は見れば分かるので付けない
+      id !== "skull" &&
+      !(ids.includes("skull") && id === "occiput") &&
+      // 斜頸では、縮んだ側の筋にだけ付ける
+      !(opened.torticollis && isScm(id) && !id.endsWith(opened.torticollis.side)) &&
+      !(ids.includes("ribs") && this.atlas.structure(id)?.kind === "bone") && !(id.endsWith("_R") && !(opened.torticollis?.side === "R" && isScm(id)) && ids.includes(id.replace(/_R$/, "_L") as StructureId));
     for (const it of this.items.values()) {
       it.mesh.visible = ids.includes(it.id);
       if (this.atlas.structure(it.id)!.kind === "muscle") {
         const weak = !!opened.paralysed?.includes(it.id);
         const mat = it.mesh.material as THREE.MeshStandardMaterial;
-        mat.color.setHex(weak ? PARALYSED : COLOR.muscle);
-        mat.opacity = weak ? 0.5 : 0.72;
+        const tight = isScm(it.id) && !!opened.torticollis && it.id.endsWith(opened.torticollis.side);
+        mat.color.setHex(tight ? FIBROTIC : weak ? PARALYSED : COLOR.muscle);
+        mat.opacity = tight ? 1 : weak ? 0.5 : 0.72;
       }
       it.label.visible = it.mesh.visible && labelled(it.id);
       it.label.element.textContent = LABEL[it.id][locale];
@@ -310,7 +322,8 @@ export class Structures {
     const scapula = items.some((i) => i.id === "serratus_L" || i.id in INSERTIONS) ? ctx.segmentFor("scapula_L", SERRATUS_INSERTION) : null;
     scapula?.updateWorldMatrix(true, false);
     const drag = scapula && new THREE.Matrix4().multiplyMatrices(inv, scapula.matrixWorld);
-    const key = (this.opened.transferred ?? []).join() + (drag?.elements.map((x) => x.toFixed(3)).join() ?? "") + press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
+    const torticollis = this.opened.torticollis;
+    const key = (torticollis ? torticollis.side + torticollis.stage : "") + (this.opened.transferred ?? []).join() + (drag?.elements.map((x) => x.toFixed(3)).join() ?? "") + press.flat(2).map((c) => c.p.map((x) => x.toFixed(2)).join()).join("|") + items.map((i) => i.id).join() + mats.map((m) => m.elements.map((x) => x.toFixed(3)).join()).join("|");
     if (key === this.key) return;
     this.key = key;
     const ys = centers.map((c) => c[1]);
@@ -322,11 +335,25 @@ export class Structures {
     };
     const q = new THREE.Vector3();
     const s = new THREE.Vector3();
+    const chest = bones.indexOf("T1");
     const move = (geom: THREE.BufferGeometry, id?: StructureId) => {
+      const cut = !!id && isScm(id) && torticollis?.stage === "released" && id.endsWith(torticollis.side);
       const pressed = !!id && PRESSED.includes(id);
       const rest = restOf(geom);
       const attr = geom.getAttribute("position") as THREE.BufferAttribute;
       for (let i = 0; i < rest.length; i += 3) {
+        if (id === "skull") {
+          // 下顎は中位の頸椎の高さにあるが、頭と一緒に動く
+          attr.setXYZ(i / 3, ...(q.set(rest[i], rest[i + 1], rest[i + 2]).applyMatrix4(mats[0]).toArray() as Vec3));
+          continue;
+        }
+        if (id && isScm(id)) {
+          const at: Vec3 = [rest[i], rest[i + 1], rest[i + 2]];
+          const from = cut ? retracted(at, torticollis!.side) : at;
+          q.set(...from).applyMatrix4(mats[chest]).lerp(s.set(...from).applyMatrix4(mats[0]), scmFollow(from[1]));
+          attr.setXYZ(i / 3, q.x, q.y, q.z);
+          continue;
+        }
         place(rest[i], rest[i + 1], rest[i + 2], q);
         if (pressed) for (const c of press) q.set(...pressedBehindClavicle([q.x, q.y, q.z], c));
         if (drag && id === "serratus_L") {

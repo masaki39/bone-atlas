@@ -155,6 +155,7 @@ class Structure:
     kind: str  # muscle / artery / vein / bone / airway
     side: str | None = None
     keep: float = 1  # 面を減らして残す割合
+    specks: bool = False  # 離れた小さなかけら (データのごみ) を除く
 
 
 # FJ 番号は isa_element_parts.txt (BodyParts3D 4.0, is_a ツリー) から
@@ -185,4 +186,9 @@ STRUCTURES: list[Structure] = [
     Structure("levator_L", ("FJ1532M",), "FMA32541", "Left levator scapulae", "肩甲挙筋(左)", "muscle", "L"),
     Structure("rhomboid_minor_L", ("FJ1537M",), "FMA13384", "Left rhomboid minor", "小菱形筋(左)", "muscle", "L"),
     Structure("rhomboid_major_L", ("FJ1536M",), "FMA13382", "Left rhomboid major", "大菱形筋(左)", "muscle", "L"),
+    # 後頭骨のほかの頭蓋骨と下顎骨 (前頭骨・蝶形骨・側頭骨・頭頂骨・頬骨・上顎骨・鼻骨・下顎骨・歯)。後頭骨と一緒に環椎について動かす
+    Structure("skull", ("FJ3200", "FJ3394", "FJ3281", "FJ3386", "FJ3274", "FJ3380", "FJ3287", "FJ3392", "FJ3269", "FJ3375", "FJ3272", "FJ3378", "FJ3289", *(f"FJ{i}" for i in range(1254, 1282))), "FMA46565", "Skull", "頭蓋骨", "bone", None, 0.12),
+    # 左が FJ1573 (この筋だけ、番号の付け方が M の規則と違う)
+    Structure("sternocleidomastoid_L", ("FJ1573",), "FMA13409", "Left sternocleidomastoid", "胸鎖乳突筋(左)", "muscle", "L"),
+    Structure("sternocleidomastoid_R", ("FJ1595",), "FMA13408", "Right sternocleidomastoid", "胸鎖乳突筋(右)", "muscle", "R", specks=True),
 ]

@@ -1,3 +1,4 @@
+import type { ScmId, TorticollisSpec } from "./torticollis";
 import type { SyndactylyStage } from "./syndactyly";
 import type { KneeContracture } from "./kneeContracture";
 import type { PrepatellarBursaState } from "./prepatellarBursa";
@@ -260,7 +261,7 @@ export interface RootSpec {
 }
 
 /** 骨のまわりの構造: 大腰筋、腹部大動脈と腸骨動脈、下大静脈と腸骨静脈、椎骨動脈、後頭骨 (環椎と一緒に動く) */
-export type StructureId = "psoas_L" | "psoas_R" | "arteries" | "veins" | "vertebral_artery_L" | "vertebral_artery_R" | "occiput" | "sternum" | "first_ribs" | "trachea" | "chest_arteries" | "chest_veins" | "ribs" | "serratus_L" | MovedMuscle;
+export type StructureId = "psoas_L" | "psoas_R" | "arteries" | "veins" | "vertebral_artery_L" | "vertebral_artery_R" | "occiput" | "sternum" | "first_ribs" | "trachea" | "chest_arteries" | "chest_veins" | "ribs" | "serratus_L" | "skull" | ScmId | MovedMuscle;
 
 /** 股関節の軟骨と骨棘。すり減ると、骨頭は 外上方へ動く (`HIP_MIGRATION`。fractures に `shiftedFemur` で書く) */
 export interface HipJointSpec {
@@ -315,6 +316,8 @@ export interface SoftTissueSpec {
   condyles?: { fractured?: Side };
   /** この側の第1肋骨の中ほどを切り取る (structures に first_ribs が要る) */
   ribResection?: Side;
+  /** 筋性斜頸の、縮んだ胸鎖乳突筋 (structures にその側の sternocleidomastoid が要る) */
+  torticollis?: TorticollisSpec;
   /** 麻痺して薄く色のあせた筋として描く構造 */
   paralysed?: StructureId[];
   /** 付着を肩甲棘へ移した筋 (Eden-Lange 変法) */

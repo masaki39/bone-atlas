@@ -1,3 +1,4 @@
+import { type TorticollisStage, torticollisPose } from "../torticollis";
 import { cervicalFacetFracture, cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
 import { CERVICAL, fixationSteps, interbodySteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -100,6 +101,15 @@ const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 const LOCKED: Pose = mergePoses({ joints: { C5: { slip: 0.6, flexion: 22, discHeight: -0.2 } } }, changeLordosis(6, "C2", "C5", "uniform"));
 /** 両側の椎間関節の先どうしが乗り上げた (perched) 状態。左の関節突起の先がめり込まずに 1 mm 以内で向き合う組み合わせ (推定) */
 const PERCHED: Pose = mergePoses({ joints: { C5: { slip: 0.4, flexion: 24 } } }, changeLordosis(6, "C2", "C5", "uniform"));
+
+/** 筋性斜頸 (左)。頭蓋骨と、左右の胸鎖乳突筋を描く */
+const TORTICOLLIS_GROUPS = ["cervical", "thoracic", "shoulder"];
+const TORTICOLLIS_FOCUS = ["skull_vertex", "clavicle_medial_end_L", "clavicle_medial_end_R"];
+const TORTICOLLIS_HIDDEN = ["humerus_L", "humerus_R"];
+const torticollis = (amount: number, stage?: TorticollisStage): SceneSpec => ({
+  pose: torticollisPose("L", amount),
+  soft: { cord: false, structures: ["skull", "occiput", "sternum", "first_ribs", "ribs", "sternocleidomastoid_L", "sternocleidomastoid_R"], ...(stage && { torticollis: { side: "L", stage } }) },
+});
 
 export const UPPER_CERVICAL: ScenarioDef[] = [
   {
@@ -487,6 +497,91 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The size and shift of the fragments, the tilt of the lateral mass in F3 (16°), the slip and tilt in F4 and the cord compression are chosen to meet each definition",
         "F4 is shown on both sides. It can be one-sided, with rotation and a smaller shift of the body. The recoloured C5/6 disc stands for the injury",
       ],
+    },
+  },
+  {
+    id: "congenital-muscular-torticollis",
+    category: "disease",
+    topic: "deformity",
+    region: "cervical",
+    name_ja: "筋性斜頸 (左)",
+    name_en: "Congenital muscular torticollis (left)",
+    summary: "左の胸鎖乳突筋 (橙) が線維になって縮み、頭が左へ傾いて、顔が右を向く。前から見た図。",
+    points: [
+      "生まれる子どもの 0.3〜2%。骨盤位 (逆子) や難産に多い",
+      "乳児期に、首のしこりや、いつも同じ向きに頭を傾けることで気づく",
+      "頭は縮んだ側へ傾き、あごは反対側を向く。長く続くと顔の左右差が出る",
+      "多くは 1 歳までに自然に、または首を伸ばす運動で治る (80% 以上)",
+      "骨の異常、環軸関節の回旋、目や神経の病気でも頭は傾くので、見分ける",
+    ],
+    groups: TORTICOLLIS_GROUPS,
+    focus: TORTICOLLIS_FOCUS,
+    hidden: TORTICOLLIS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: torticollis(0),
+    after: torticollis(1, "tight"),
+    beforeLabel: "正常",
+    afterLabel: "筋性斜頸",
+    assumptions: ["頭の傾き (約 14°) と顔の向き (約 25°)、頸椎の各高さへの分け方", "筋の太さの変化としこり、顔の左右差は描いていない", "大人の骨と筋の形で描いている"],
+    en: {
+      name: "Congenital muscular torticollis (left)",
+      summary: "The left sternocleidomastoid (orange) becomes fibrous and short. The head tilts to the left and the face turns to the right. Seen from the front.",
+      points: [
+        "Occurs in 0.3–2% of births, more often after breech or difficult delivery",
+        "Noticed in infancy as a lump in the neck or a constant head tilt",
+        "The head tilts to the tight side and the chin points to the other side. Facial asymmetry develops if it persists",
+        "Most children (over 80%) recover by the age of 1 on their own or with stretching",
+        "Bony anomalies, atlantoaxial rotation, and eye or nerve disorders also tilt the head and must be told apart",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Torticollis",
+      assumptions: ["The head tilt (about 14°), face rotation (about 25°) and how they are shared among the neck joints", "Changes in muscle thickness, the lump and facial asymmetry are not shown", "Drawn with adult bones and muscles"],
+    },
+  },
+  {
+    id: "sternocleidomastoid-release",
+    category: "surgery",
+    topic: "correction",
+    region: "cervical",
+    name_ja: "筋性斜頸の胸鎖乳突筋切離術 (下端、左)",
+    name_en: "Sternocleidomastoid release for torticollis (distal, left)",
+    summary: "縮んだ左の胸鎖乳突筋 (橙) を、胸骨と鎖骨に付く下の端で切り離し、頭をまっすぐに戻す。前から見た図。",
+    points: [
+      "1 歳を過ぎても、首の動きが 10〜15° より大きく制限されるときなどに考える。1〜4 歳が勧められる",
+      "胸鎖関節の 2〜3 cm 上を横に切り、胸骨に付く頭と鎖骨に付く頭の両方を切り離す",
+      "上の端 (乳様突起) も切る方法は、年長の子どもや再発したときに使われる",
+      "再発は、下だけを切る方法で 5.5〜7%、上下を切る方法で 2〜2.9% と報告されている",
+      "上の端を切ると、耳のまわりの感覚の神経 (大耳介神経) を傷つけることがある",
+      "手術のあとは首を伸ばす運動を続ける。頸椎カラーを使うこともある",
+    ],
+    groups: TORTICOLLIS_GROUPS,
+    focus: TORTICOLLIS_FOCUS,
+    hidden: TORTICOLLIS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: torticollis(1, "tight"),
+    steps: () => [torticollis(1, "released")],
+    after: torticollis(0, "released"),
+    stepLabels: ["胸骨と鎖骨に付く 2 つの頭を切り離す", "頭をまっすぐに戻す"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "切った筋が縮む長さ、手術前の頭の傾き (約 14°) と顔の向き (約 25°)", "皮膚の切開、神経と血管は描いていない", "大人の骨と筋の形で描いている"],
+    en: {
+      name: "Sternocleidomastoid release for torticollis (distal, left)",
+      summary: "The short left sternocleidomastoid (orange) is cut at its lower end, where it attaches to the sternum and clavicle, and the head is straightened. Seen from the front.",
+      points: [
+        "Considered after the age of 1 when neck movement is still limited by more than 10–15°. Ages 1 to 4 are recommended",
+        "Through a transverse cut 2–3 cm above the sternoclavicular joint, both the sternal and clavicular heads are divided",
+        "Cutting the upper end (mastoid) as well is used in older children or after recurrence",
+        "Reported recurrence is 5.5–7% after release of the lower end only and 2–2.9% after release of both ends",
+        "Release of the upper end can injure the great auricular nerve, which gives sensation around the ear",
+        "Stretching continues after surgery, and a cervical collar may be worn",
+      ],
+      steps: ["Divide the sternal and clavicular heads", "Straighten the head"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "How far the cut muscle retracts, and the head tilt (about 14°) and face rotation (about 25°) before surgery", "The skin cut, nerves and vessels are not shown", "Drawn with adult bones and muscles"],
     },
   },
   {

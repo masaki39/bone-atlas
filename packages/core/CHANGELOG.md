@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `congenital-muscular-torticollis` and `sternocleidomastoid-release`: `soft.torticollis`; new structures `skull`, `sternocleidomastoid_L` and `sternocleidomastoid_R`; landmarks `skull_vertex`, `mastoid_L` and `mastoid_R`.
 - `thumb-hypoplasia-blauth-classification` and `index-pollicization`: `FractureSpec.shrink`, `jointLigaments` kind `floatingThumb`, implant `pollexWire`.
 - `syndactyly` and `syndactyly-release`: `jointLigaments` kind `syndactyly` (`normal` / `incomplete` / `complete` / `complex` / `marked` / `separated` / `closed`).
 - `knee-extension-contracture` and `judet-quadricepsplasty`: `stiffKneeFlexion`, `jointLigaments` kind `kneeContracture` (`{ angle, stage }`).

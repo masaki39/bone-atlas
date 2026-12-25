@@ -29,6 +29,10 @@ export const UPPER_CERVICAL_LANDMARKS: Landmark[] = [
   // 大後頭孔の前と後ろの縁。後頭骨 (soft.structures の occiput) は環椎と一緒に動くので、C1 の点として持つ
   p("basion", "C1", "Basion (front edge of the foramen magnum)", "大後頭孔の前縁 (basion)", [-1, 677.1, 0]),
   p("opisthion", "C1", "Opisthion (back edge of the foramen magnum)", "大後頭孔の後縁 (opisthion)", [-1, 671.6, -40]),
+  // 頭蓋骨 (soft.structures の skull) の頭頂と、乳様突起の先。頭蓋骨も環椎と一緒に動く
+  p("skull_vertex", "C1", "Vertex of the skull", "頭頂", [2.1, 825, 1.8]),
+  p("mastoid_L", "C1", "Tip of the mastoid process, left", "乳様突起の先(左)", [43.4, 675, -14.4]),
+  p("mastoid_R", "C1", "Tip of the mastoid process, right", "乳様突起の先(右)", [-44.8, 674.5, -14.5]),
   // C1 外側塊スクリュー: 後弓の付け根の下から入り、内側 20°・頭側 30°、骨内 18 mm (向きと長さは、このモデルの骨に収まるように決めた推定)
   p("C1_lateral_mass_L", "C1", "C1 lateral mass screw entry, left", "C1外側塊スクリュー刺入点(左)", [18.96, 655.62, -14.67]),
   p("C1_lms_tip_L", "C1", "C1 lateral mass screw tip, left", "C1外側塊スクリュー先端(左)", [13.06, 663.19, 1.56]),
