@@ -1442,6 +1442,12 @@ export class AtlasViewer {
     // 足はつま先、手の輪切りは手のひらを画面の上にする
     const frontUp = view === "superior" && this.currentScene.toesUp;
     const [dir, up] = [VIEWS[view].dir, frontUp ? ([0, 0, 1] as Vec3) : view === "left" && this.currentScene.backUp ? ([0, 0, -1] as Vec3) : VIEWS[view].up].map(([x, y, z]): Vec3 => [x * Math.cos(t) + z * Math.sin(t), y, z * Math.cos(t) - x * Math.sin(t)]);
+    const pitch = THREE.MathUtils.degToRad(this.currentScene.pitch ?? 0);
+    if (pitch && VIEWS[view].dir[1] === 0) {
+      const [d, u] = [new THREE.Vector3(...dir), new THREE.Vector3(...up)];
+      dir.splice(0, 3, ...d.clone().multiplyScalar(Math.cos(pitch)).addScaledVector(u, -Math.sin(pitch)).toArray());
+      up.splice(0, 3, ...u.multiplyScalar(Math.cos(pitch)).addScaledVector(d, Math.sin(pitch)).toArray());
+    }
     const target = opts.target ?? (this.controls.target.toArray() as Vec3);
     const dist = opts.distance ?? this.camera.position.distanceTo(this.controls.target);
     this.controls.target.set(...target);

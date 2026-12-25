@@ -1,3 +1,4 @@
+import type { GlomusStage } from "../glomusTumor";
 import { amputatedRing, type ConstrictionStage } from "../constrictionRing";
 import { type BlauthType, hypoplasticThumb, pollicizedIndex } from "../pollicization";
 import type { SyndactylyStage } from "../syndactyly";
@@ -319,6 +320,8 @@ const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 /** 合指症 (左の中指と環指)。手の甲から見る */
 const SYNDACTYLY_FOCUS = ["metacarpal3_head_L", "metacarpal4_head_L", "finger4_pip_L", "ring_fdp14_L", "finger2_pip_L", "fdp14_L"];
 const CARPAL_ARMS = [...RIGHT_ARM, "humerus_L"];
+const GLOMUS_FOCUS = ["ring_fdp12_L", "finger4_tip_L"];
+const glomus = (stage: GlomusStage): SceneSpec => ({ pitch: 50, soft: none, jointLigaments: [{ kind: "glomusTumor", side: "L", glomus: stage }] });
 const constriction = (stage: ConstrictionStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "constrictionRing", side: "L", constriction: stage }], ...(stage === "amputated" && { fractures: [amputatedRing("L")], showResected: false }) });
 const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "syndactyly", side: "L", syndactyly: stage }] });
 
@@ -1862,6 +1865,93 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the amount of deformity", "The length and width of the plate and the diameter (2 mm), number and position of the screws"],
+    },
+  },
+  {
+    id: "subungual-glomus-tumor",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "爪の下のグロムス腫瘍 (環指、左)",
+    name_en: "Subungual glomus tumour (ring finger, left)",
+    summary: "皮膚の温度を調節する小さな血管の装置 (グロムス小体) から出る良性の腫瘍。爪の下にできると、数 mm でも強く痛む。左手の環指の先を、爪の正面から見て、皮膚と爪を透かしてある。",
+    points: [
+      "3 つの特徴: 強い痛み、1 点を押したときの痛み、冷えたときの痛み",
+      "30〜50 歳の女性に多い。手の腫瘍の約 1%",
+      "Love テスト: 爪の上をピンの頭で押し、痛む 1 点を探す",
+      "Hildreth テスト: 腕を上げて駆血帯を巻くと、痛みが軽くなる",
+      "爪の色が赤や青に変わることがある。MRI は小さな腫瘍の場所を知るのに役立つ",
+      "診断は、取った組織を顕微鏡で見て確かめる",
+    ],
+    groups: GROUPS,
+    focus: GLOMUS_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: glomus("normal"),
+    after: glomus("tumor"),
+    beforeLabel: "正常",
+    afterLabel: "グロムス腫瘍",
+    assumptions: ["腫瘍の位置と大きさ (直径 4.6 mm。平均 3.8〜6.1 mm の報告に合わせた)", "皮膚・爪・爪床の形と厚み", "末節骨の押されたくぼみは描いていない"],
+    en: {
+      name: "Subungual glomus tumour (ring finger, left)",
+      summary: "A benign tumour of the glomus body, a tiny vessel structure that regulates skin temperature. Under the nail, even a few millimetres cause severe pain. The tip of the left ring finger is seen facing the nail, with the skin and nail translucent.",
+      points: [
+        "Classic triad: severe pain, tenderness at one point, and pain with cold",
+        "Most common in women aged 30–50. It makes up about 1% of hand tumours",
+        "Love test: press the nail with a pinhead to find the single painful point",
+        "Hildreth test: raising the arm and inflating a tourniquet eases the pain",
+        "The nail may look red or blue. MRI helps locate small tumours",
+        "The diagnosis is confirmed by examining the removed tissue under a microscope",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Glomus tumour",
+      assumptions: ["The position and size of the tumour (4.6 mm across, chosen to match reported means of 3.8–6.1 mm)", "The shape and thickness of the skin, nail and nail bed", "Any dent in the end bone is not drawn"],
+    },
+  },
+  {
+    id: "glomus-tumor-transungual-excision",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "グロムス腫瘍の経爪的切除術 (環指、左)",
+    name_en: "Transungual excision of a glomus tumour (ring finger, left)",
+    summary: "爪を外し、爪床を縦に切って腫瘍を取り出す。爪床を縫い、外した爪を戻してふたにする。左手の環指の先を、爪の正面から見て、皮膚と爪を透かしてある。",
+    points: [
+      "完全に取り切ることが唯一の治療。症状が再び出るのは、多くが取り残しによる",
+      "駆血して、爪を作る組織 (爪母) を傷つけないように爪を持ち上げる",
+      "爪床は縦に切り、腫瘍を取ったあと細い吸収糸で縫う",
+      "戻した爪は傷を守る。4〜6 週で落ち、8〜10 週で新しい爪がそろう",
+      "爪の変形と再発が主な合併症。別の場所にもう 1 つ腫瘍があることもある",
+      "近位の深い所にあるときは、爪の横から入る方法もある",
+    ],
+    groups: GROUPS,
+    focus: GLOMUS_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: glomus("tumor"),
+    steps: () => [glomus("exposed"), glomus("opened"), glomus("excised")],
+    after: glomus("repaired"),
+    stepLabels: ["爪を外して爪床を見せる", "爪床を縦に切り開く", "腫瘍を取り出す", "爪床を縫い、爪を戻す"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "腫瘍の位置と大きさ、切る長さと開く幅。外した爪は、わきに浮かせて描いた", "駆血帯と、爪の付け根の皮膚 (後爪郭) は描いていない"],
+    en: {
+      name: "Transungual excision of a glomus tumour (ring finger, left)",
+      summary: "The nail is lifted off, the nail bed is cut lengthwise and the tumour is removed. The bed is sutured and the nail is put back as a cover. The tip of the left ring finger is seen facing the nail, with the skin and nail translucent.",
+      points: [
+        "Complete removal is the only treatment. Returning symptoms usually mean that some tumour was left",
+        "Under a tourniquet, the nail is raised while protecting the tissue that makes it (the germinal matrix)",
+        "The nail bed is cut lengthwise and closed with fine absorbable sutures after the tumour is out",
+        "The replaced nail protects the wound. It falls off at 4–6 weeks, and a new nail is complete by 8–10 weeks",
+        "Nail deformity and recurrence are the main complications. A second tumour may lie elsewhere under the nail",
+        "Deep tumours near the base can be reached from the side of the nail instead",
+      ],
+      steps: ["Remove the nail to show the nail bed", "Open the nail bed lengthwise", "Take out the tumour", "Suture the nail bed and replace the nail"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and size of the tumour and the length and width of the opening. The removed nail is drawn floating beside the finger", "The tourniquet and the skin fold at the base of the nail are not drawn"],
     },
   },
   {

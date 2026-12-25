@@ -1374,6 +1374,13 @@
 | 同 手術の回数 | 指は 6〜12 週以上あけて 2 回、手首・前腕は 1 回でよい | 一致 (全文)。1 回でも安全とする総説もある (検索の抜粋、[PMC4337452](https://pmc.ncbi.nlm.nih.gov/articles/PMC4337452/)) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-release` |
 | 同 Z 形成術と脂肪筋膜弁 | 指の横に置くと傷あとが目立ちにくい。くぼみは脂肪筋膜弁で埋める | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-release` |
 | 同 図の形 | 輪の位置と深さ、むくみ、癒合の範囲、切断の高さ、切る幅、Z 形成術の形 | 推定 | — | `constriction-ring-patterson-classification` `constriction-ring-release` |
+| グロムス腫瘍 頻度と年齢 | 手の腫瘍の約 1%。30〜50 歳の女性に多い | 一致 (全文) | [PMC2567120](https://pmc.ncbi.nlm.nih.gov/articles/PMC2567120/) | `subungual-glomus-tumor` |
+| 同 3 つの特徴とテスト | 強い痛み・1 点の圧痛・冷えでの痛み。Love テストと Hildreth テスト | 一致 (全文) | [PMC2567120](https://pmc.ncbi.nlm.nih.gov/articles/PMC2567120/)・[PMC4510793](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510793/) | `subungual-glomus-tumor` |
+| 同 大きさと MRI | 平均 3.8 mm、6.1 mm。MRI は 2 mm のものも見つけられる | 一致 (全文) | [PMC6482761](https://pmc.ncbi.nlm.nih.gov/articles/PMC6482761/)・[PMC3884883](https://pmc.ncbi.nlm.nih.gov/articles/PMC3884883/) | `subungual-glomus-tumor` |
+| 経爪的切除術 手順 | 駆血し、爪母を守って爪を上げ、爪床を縦に切り、吸収糸で縫って爪を戻す | 一致 (全文) | [PMC4510793](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510793/) | `glomus-tumor-transungual-excision` |
+| 同 爪の経過 | 戻した爪は 4〜6 週で落ち、8〜10 週で新しい爪がそろう | 一致 (全文) | [PMC4510793](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510793/) | `glomus-tumor-transungual-excision` |
+| 同 合併症と別の入り方 | 爪の変形と再発 (多くは取り残し。別の腫瘍の例もある)。近位の深いものは爪の横から | 一致 (全文) | [PMC4510793](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510793/)・[PMC3884883](https://pmc.ncbi.nlm.nih.gov/articles/PMC3884883/)・[PMC2567120](https://pmc.ncbi.nlm.nih.gov/articles/PMC2567120/) | `glomus-tumor-transungual-excision` |
+| 同 図の形 | 腫瘍の位置、爪と爪床の形、切る長さと開く幅 | 推定 | — | `subungual-glomus-tumor` `glomus-tumor-transungual-excision` |
 
 ## 作者が確認した推定値
 

@@ -18,6 +18,7 @@ import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../wing
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
 import { FLOATING_SKIN, POLLEX_WIRE } from "../pollicization";
+import { bedSuture, glomusSkin, type GlomusStage, glomusTumor, nailPlate } from "../glomusTumor";
 import { constrictionLines, type ConstrictionStage, constrictionSkin } from "../constrictionRing";
 import { BONE_BRIDGE, incisionLines, raisedFlap, type SkinKind, type SkinMesh, type SyndactylyStage, syndactylySkin } from "../syndactyly";
 import { gutterAdhesions, type KneeContracture, patellarTendonPath, POUCH_ADHESION, quadricepsPath, shaftAdhesions } from "../kneeContracture";
@@ -441,7 +442,7 @@ const ACTUATOR = { radius: 4.5, length: 70, at: 0.55 };
 const FEMORAL_TUMOR: [Vec3, Vec3][] = [[[-4, -371, -2], [23, 23, 12]], [[-29, -367, -7], [19, 20, 19]]];
 
 /** 合指症の皮膚の色 (皮弁と植皮は見分けるための色) */
-const SKIN_COLORS: Record<SkinKind, number> = { skin: 0xf0c6ac, nail: 0xfff0ea, raw: 0xb4473c, flap: 0xf0a04b, graft: 0x6fb7a6 };
+const SKIN_COLORS: Record<SkinKind, number> = { skin: 0xf0c6ac, nail: 0xfff0ea, raw: 0xb4473c, flap: 0xf0a04b, graft: 0x6fb7a6, bed: 0xe8948c };
 const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
 
 /** 同じ点の数の輪を順につなぎ、両端をふさいだ立体 */
@@ -529,6 +530,10 @@ export class Implants {
     fingerSkin: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
     floatingSkin: new THREE.MeshStandardMaterial({ color: 0xf0c6ac, roughness: 0.7, transparent: true, opacity: 0.72 }),
     skinFlap: new THREE.MeshStandardMaterial({ color: 0xf0a04b, roughness: 0.7, side: THREE.DoubleSide }),
+    /** 爪の板 */
+    nailPlate: new THREE.MeshStandardMaterial({ color: 0xfbe6df, roughness: 0.3, transparent: true, opacity: 0.42, side: THREE.DoubleSide }),
+    /** グロムス腫瘍 (赤から青紫) */
+    glomus: new THREE.MeshStandardMaterial({ color: 0x8a2350, roughness: 0.5 }),
     ink: new THREE.MeshStandardMaterial({ color: 0x4a2a8c, roughness: 0.6 }),
     boneBridge: new THREE.MeshStandardMaterial({ color: 0xf2b8a0, roughness: 0.7 }),
     /** 癒着 (かたい線維の膜とすじ) */
@@ -1851,6 +1856,8 @@ export class Implants {
         return this.addTibialCuff(ctx, spec.side, false);
       case "floatingThumb":
         return this.addFloatingThumb(ctx, spec.side);
+      case "glomusTumor":
+        return this.addGlomusTumor(ctx, spec.side, spec.glomus ?? "tumor");
       case "constrictionRing":
         return this.addConstrictionRing(ctx, spec.side, spec.constriction ?? "ring");
       case "syndactyly":
@@ -3649,8 +3656,8 @@ export class Implants {
     return [depth, skin];
   }
 
-  private inkLines(lines: Local[][], at: (p: Local) => Vec3): THREE.Mesh[] {
-    return lines.map((line) => new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => 0.45), 8), this.materials.ink));
+  private inkLines(lines: Local[][], at: (p: Local) => Vec3, radius = 0.45): THREE.Mesh[] {
+    return lines.map((line) => new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => radius), 8), this.materials.ink));
   }
 
   /** 中指と環指の絞扼輪症候群の皮膚と、切る線・縫った線 (形は推定) */
@@ -3661,6 +3668,33 @@ export class Implants {
     const g = new THREE.Group();
     g.name = `constriction-ring-${side}`;
     g.add(...this.fingerSkin(constrictionSkin(stage), at), ...this.inkLines(constrictionLines(stage), at));
+    this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
+  }
+
+  /** 環指の爪の下のグロムス腫瘍と、爪・爪床 (形は推定) */
+  private addGlomusTumor(ctx: SceneContext, side: Side, stage: GlomusStage): void {
+    const f = limbAxes(ctx.atlas, `metacarpal4_${side}`);
+    if (!f) return;
+    const at = (p: Local) => fromLocal(f, p);
+    const g = new THREE.Group();
+    g.name = `glomus-tumor-${side}`;
+    g.add(...this.fingerSkin(glomusSkin(stage), at));
+    if (stage === "tumor" || stage === "exposed" || stage === "opened") {
+      const { center, radius } = glomusTumor();
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 24), this.materials.glomus);
+      ball.position.copy(v3(at(center)));
+      g.add(ball);
+    }
+    if (stage === "repaired") g.add(...this.inkLines(bedSuture(), at, 0.16));
+    const plate = nailPlate(["exposed", "opened", "excised"].includes(stage));
+    const geom = new THREE.BufferGeometry();
+    const n = plate[0].length;
+    geom.setAttribute("position", new THREE.Float32BufferAttribute(plate.flat().flatMap(at), 3));
+    geom.setIndex(plate.slice(1).flatMap((_, i) => Array.from({ length: n - 1 }, (_, j) => [i * n + j, (i + 1) * n + j, i * n + j + 1, i * n + j + 1, (i + 1) * n + j, (i + 1) * n + j + 1]).flat()));
+    geom.computeVertexNormals();
+    const nail = new THREE.Mesh(geom, this.materials.nailPlate);
+    nail.renderOrder = 3;
+    g.add(nail);
     this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
   }
 
