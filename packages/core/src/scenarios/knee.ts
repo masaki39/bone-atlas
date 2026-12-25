@@ -8,7 +8,7 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -111,6 +111,14 @@ const barKnee = (m: { valgus?: number; resected?: boolean; bar?: boolean; fat?: 
 /** ブラント病 (左) と骨切り。角度は推定 */
 const blount = (m: Parameters<typeof blountTibia>[1] = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], showResected: false, fractures: blountTibia("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
 const BLOUNT_CUT = { amount: 1, wedge: 26, external: 14 };
+/** くる病の下肢変形 (左、O 脚)。wide: 広がった成長軟骨、plates: 外側の 2 穴プレート */
+const RICKETS_FOCUS = ["greater_trochanter_L", "lateral_malleolus_L", "medial_malleolus_L"];
+/** 手術は、プレートが見えるように骨幹の途中までにする */
+const RICKETS_KNEE = ["femoral_shaft_dist_L", "popliteal_artery8_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const rickets = (m: { bow?: number; flare?: number; wide?: boolean; plates?: boolean } = {}): SceneSpec => ({
+  soft: none, overlays: OVERLAYS, ghost: m.plates ? ["patella_L", "femur_L", "tibia_L"] : ["patella_L"], fractures: ricketsLeg("L", m),
+  implants: (["femur", "tibia"] as const).flatMap((at) => [{ kind: "growthPlate" as const, side: "L" as const, at, ...(m.wide && { wide: true }) }, ...(m.plates ? [{ kind: "guidedGrowthPlate" as const, side: "L" as const, lateral: true, ...(at === "femur" && { bone: at }) }] : [])]),
+});
 /** 大腿骨外側顆の冠状面の骨折 (左)。外側のややうしろから見る */
 const HOFFA_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "knee_center_L"];
 const HOFFA_HIDDEN = ["hip_R", "femur_R", "tibia_R", "fibula_R", "patella_R", "foot_R"];
@@ -2043,6 +2051,93 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "About 1 year later",
       assumptions: [CHILD_BONES[1], "The level of the fracture and how far the medial side opens (8°)", "The part of the growth plate that runs down to the tubercle is not drawn", "The valgus angle (12°). Reported differences from the other leg are about 1–15°; a marked case is drawn", "The extra length after the fracture is not drawn. The bone is shown bending just below the growth plate"],
+    },
+  },
+  {
+    id: "rickets-bow-legs",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    name_ja: "くる病の下肢変形 (左、O 脚)",
+    name_en: "Leg deformity in rickets (left, bow leg)",
+    summary: "カルシウムかリンが足りず、成長軟骨とその下の新しい骨が硬くならない。成長軟骨が厚くなり、骨幹端が広がり、やわらかい骨が体重で弓なりに曲がる。",
+    points: [
+      "カルシウムが足りない型 (ビタミン D 欠乏など) と、リンが足りない型 (X 連鎖性低リン血症など) に分ける",
+      "X 線では成長軟骨の幅が広がり、骨幹端が杯のようにへこんで毛羽立つ。脚では膝の上下、腕では尺骨の遠位で目立つ",
+      "幼児では生理的な O 脚が強まった形になる。年長の子では X 脚や、片脚が O 脚で反対が X 脚の形もある",
+      "ビタミン D の欠乏なら、ビタミン D とカルシウムで治す。X 線の変化は 6〜8 週で良くなることが多い",
+      "治ったあとの曲がりは、とくに 8 歳未満で軽くなりやすい。手術を考える前に、少なくとも 1 年は様子を見る",
+      "X 連鎖性低リン血症では、大腿骨の前への曲がりやねじれも加わる。従来の薬の治療をしても 25〜65% に手術が要る",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: RICKETS_FOCUS,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: rickets(),
+    after: rickets({ bow: 1, flare: 1, wide: true }),
+    beforeLabel: "正常",
+    afterLabel: "くる病",
+    assumptions: [CHILD_BONES[0], "曲がりの角度 (大腿骨 13°、脛骨 15°) と範囲、骨幹端の広がり", "成長軟骨の厚さ (7 mm)。杯状のへこみと毛羽立ちは描いていない", "前への曲がり、ねじれ、背の低さは描いていない"],
+    en: {
+      name: "Leg deformity in rickets (left, bow leg)",
+      summary: "Without enough calcium or phosphate, the growth plate and the new bone below it do not harden. The growth plate thickens, the metaphysis widens, and the soft shafts bow under body weight.",
+      points: [
+        "There is a calcium-deficient type (such as vitamin D deficiency) and a phosphate-deficient type (such as X-linked hypophosphataemia)",
+        "On X-ray the growth plate is wide and the metaphysis is cupped and frayed. This is clearest above and below the knee, and at the distal ulna",
+        "In toddlers it exaggerates physiological bow legs. Older children may have knock knees, or one leg bowed out and the other in (windswept)",
+        "Vitamin D deficiency is treated with vitamin D and calcium. X-ray changes usually improve in 6–8 weeks",
+        "Bowing that remains after healing tends to improve, especially under the age of 8. Observe for at least a year before considering surgery",
+        "In X-linked hypophosphataemia there is also forward bowing of the femur and torsion. 25–65% need surgery despite conventional medical treatment",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Rickets",
+      assumptions: [CHILD_BONES[1], "The angles (femur 13°, tibia 15°) and extent of the bow, and the widening of the metaphyses", "The growth plate thickness (7 mm). Cupping and fraying are not drawn", "Forward bowing, torsion and short stature are not drawn"],
+    },
+  },
+  {
+    id: "rickets-guided-growth",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "くる病の O 脚に対する成長の誘導 (左、外側の 2 穴プレート)",
+    name_en: "Guided growth for bow leg in rickets (left, lateral two-hole plates)",
+    summary: "薬で治療しても残る O 脚に行う。骨は切らず、膝の上下の外側の成長軟骨を小さなプレートで押さえ、内側が伸びるのに合わせて脚をまっすぐにする。",
+    points: [
+      "まず薬の治療でくる病を落ち着かせる。くる病が残ったままだと、手術のあとの再発が多い傾向がある",
+      "成長が 3 年より多く残る子では 90% がまっすぐになったが、残りが少ない子では 30% だったという報告がある",
+      "同じ報告で、うまくいったのは X 脚で 100%、O 脚で 53%",
+      "X 連鎖性低リン血症では、大腿骨遠位の直る速さが、ほかの原因の子より 15〜36% 遅い",
+      "直りすぎることがあるので、定期的に確かめる。抜いたあとの戻りは 3.8〜41% と、報告の差が大きい",
+      "曲がりが強いときや、成長が終わったあとは、骨切りで直す",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: RICKETS_KNEE,
+    view: "anterior",
+    measures: m("HKA-L", "WBL-L"),
+    before: rickets({ bow: 0.8, flare: 0.4 }),
+    steps: () => [rickets({ bow: 0.8, flare: 0.4, plates: true })],
+    after: rickets({ bow: 0.1, flare: 0.2, plates: true }),
+    stepLabels: ["大腿骨遠位と脛骨近位の外側に、成長軟骨をまたぐプレートを留める", "内側が伸び、脚がまっすぐになる"],
+    beforeLabel: "手術前",
+    afterLabel: "矯正後",
+    assumptions: [STEP_ASSUMPTION, CHILD_BONES[0], "曲がりの角度 (大腿骨 10°、脛骨 12°) と、矯正後に残る量", "プレートの大きさ、スクリューの位置・太さ (4.5 mm)・長さ (26 mm)", "実際には、まず膝の近くで角度が変わる。図では骨幹の曲がりが戻る形にまとめた"],
+    en: {
+      name: "Guided growth for bow leg in rickets (left, lateral two-hole plates)",
+      summary: "For bowing that remains despite medical treatment. No bone is cut. Small plates restrain the lateral growth plates above and below the knee, and the leg straightens as the medial side grows.",
+      points: [
+        "Control the rickets with medicine first. Recurrence after surgery tends to be more common when it is not controlled",
+        "In one report 90% became straight when more than 3 years of growth remained, but only 30% with less",
+        "In the same report the result was satisfactory in 100% of knock knees and 53% of bow legs",
+        "In X-linked hypophosphataemia the distal femur corrects 15–36% more slowly than in other children",
+        "Overcorrection can occur, so regular review is needed. Rebound after removal ranges widely, from 3.8% to 41%",
+        "Severe deformity, or deformity after growth has ended, is corrected by osteotomy",
+      ],
+      steps: ["Fix plates across the lateral growth plates of the distal femur and proximal tibia", "The medial side grows and the leg straightens"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After correction",
+      assumptions: [STEP_ASSUMPTION_EN, CHILD_BONES[1], "The angles of the bow (femur 10°, tibia 12°) and the amount left after correction", "The size of the plates and the position, thickness (4.5 mm) and length (26 mm) of the screws", "In practice the angle changes near the knee first. The figure shows it as the shafts straightening"],
     },
   },
   {

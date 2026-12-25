@@ -71,7 +71,7 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   if (limbs.some((x) => x.bump?.amount)) parts.push(ja ? "骨の膨らみの場所と高さ" : "place and height of the bump on the bone");
   if (limbs.some((x) => x.flatten?.amount)) parts.push(ja ? "骨頭のつぶれ方と、外側へ寄る量" : "how much the femoral head flattens and moves laterally");
   if (limbs.some((x) => x.protrude?.amount)) parts.push(ja ? "寛骨臼の底が沈みこむ深さと範囲" : "depth and extent of the protrusion of the acetabular floor");
-  if (limbs.some((x) => x.bend?.angle || x.turn?.angle || x.tether?.amount || x.twist?.angle || x.waist?.amount || x.neck?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
+  if (limbs.some((x) => x.bend?.angle || x.bow?.angle || x.turn?.angle || x.tether?.amount || x.twist?.angle || x.waist?.amount || x.neck?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
   if (limbs.some((x) => x.shrink)) parts.push(ja ? "骨の大きさの割合" : "how much smaller the bones are");
   if (limbs.some((x) => x.stretch?.amount)) parts.push(ja ? "骨の長さの差と、長さを変えた範囲" : "difference in bone length and where the length is changed");
   if (moved.some((x) => x.osteotomy)) parts.push(ja ? "骨切り線の位置と開く角度" : "position of the osteotomy and its opening angle");

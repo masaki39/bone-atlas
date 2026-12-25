@@ -143,7 +143,7 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
 
 /** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`、`protrude`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist, stretch, shrink, waist, neck, protrude } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, stretch, shrink, waist, neck, protrude, bow } = spec;
   if (shrink && (shrink.length !== 1 || shrink.width !== 1)) {
     const [l, u, a] = sub(toLocal(f, p), shrink.center);
     p = fromLocal(f, add(shrink.center, [l * shrink.width, u * shrink.length, a * shrink.width]));
@@ -215,12 +215,16 @@ export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
     const r = (turn.angle * t * t * (3 - 2 * t) * Math.PI) / 180;
     p = fromLocal(f, [l * Math.cos(r) - u * Math.sin(r), l * Math.sin(r) + u * Math.cos(r), a]);
   }
-  if (!b?.angle) return p;
-  const [l, u, a] = toLocal(f, p);
-  const t = Math.max(0, Math.min(1, (b.from - u) / (b.from - b.to)));
-  const r = (b.angle * t * t * (3 - 2 * t) * Math.PI) / 180;
-  const mid = (b.from + b.to) / 2;
-  return fromLocal(f, [l * Math.cos(r) - (u - mid) * Math.sin(r), mid + l * Math.sin(r) + (u - mid) * Math.cos(r), a]);
+  for (const x of [bow, b]) {
+    if (!x?.angle) continue;
+    const [l, u, a] = toLocal(f, p);
+    const t = Math.max(0, Math.min(1, (x.from - u) / (x.from - x.to)));
+    const r = (x.angle * t * t * (3 - 2 * t) * Math.PI) / 180;
+    const mid = (x.from + x.to) / 2;
+    const at = "at" in x ? x.at : 0;
+    p = fromLocal(f, [at + (l - at) * Math.cos(r) - (u - mid) * Math.sin(r), mid + (l - at) * Math.sin(r) + (u - mid) * Math.cos(r), a]);
+  }
+  return p;
 }
 
 const flip = ({ n, k }: CutPlane): CutPlane => ({ n: [-n[0], -n[1], -n[2]], k: -k });
@@ -329,6 +333,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const [a, b] = [from.find((x) => x.bone === bone), to.find((x) => x.bone === bone)];
     const bend = b?.bend ?? a?.bend;
     const angle = (a?.bend?.angle ?? 0) + ((b?.bend?.angle ?? 0) - (a?.bend?.angle ?? 0)) * t;
+    const bow = b?.bow ?? a?.bow;
     const turn = b?.turn ?? a?.turn;
     const turned = (a?.turn?.angle ?? 0) + ((b?.turn?.angle ?? 0) - (a?.turn?.angle ?? 0)) * t;
     const bump = b?.bump ?? a?.bump;
@@ -353,6 +358,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       bone,
       ...(frame && { frame }),
       ...(bend && { bend: { ...bend, angle } }),
+      ...(bow && { bow: { ...bow, angle: (a?.bow?.angle ?? 0) + ((b?.bow?.angle ?? 0) - (a?.bow?.angle ?? 0)) * t } }),
       ...(turn && { turn: { ...turn, angle: turned } }),
       ...(bump && { bump: { ...bump, amount } }),
       ...(stretch && { stretch: { ...stretch, amount: (a?.stretch?.amount ?? 0) + ((b?.stretch?.amount ?? 0) - (a?.stretch?.amount ?? 0)) * t } }),
@@ -854,6 +860,38 @@ export function physealBar(side: Side, m: { valgus?: number; resected?: boolean 
 
 /** 大腿骨遠位の内側の成長軟骨をまたぐ 2 穴プレートのスクリュー (骨端・骨幹端の入口と先。膝の座標系。推定) */
 export const FEMORAL_GROWTH_SCREWS: [Local, Local][] = [[[-39.5, 40, 4], [-14, 40, 4]], [[-23.5, 67, 4], [1, 67, 4]]];
+
+/** 外側に置くとき (内反を治す) のスクリュー。大腿骨遠位と脛骨近位 (推定) */
+export const LATERAL_GROWTH_SCREWS: Record<"femur" | "tibia", [Local, Local][]> = {
+  femur: [[[39.5, 40, 4], [14, 40, 4]], [[31.6, 67, 6], [6.1, 67, 6]]],
+  tibia: [[[35, -8.5, 13], [9.5, -8.5, 13]], [[24.5, -38.5, 13], [-1, -38.5, 13]]],
+};
+
+/** くる病の曲がりの範囲と角度、骨幹端の広がり (大腿骨の座標系。推定) */
+const RICKETS = {
+  femur: { from: -90, to: -345, angle: -13 },
+  shin: { from: -440, to: -715, angle: -15, at: 26 },
+  flare: { femur: { at: [3, -352, -10] as Local, half: 48, amount: -0.3 }, tibia: { at: [9, -447, -15] as Local, half: 42, amount: -0.25 } },
+};
+
+/**
+ * くる病の下肢変形 (O 脚)。大腿骨と脛骨の骨幹が外へ弓なりに曲がり、膝の上下の骨幹端が広がる。
+ * bow: 骨幹の曲がり (0〜1)、flare: 骨幹端の広がり (0〜1)
+ */
+export function ricketsLeg(side: Side, { bow = 0, flare = 0 }: { bow?: number; flare?: number } = {}): FractureSpec[] {
+  const frame = `femur_${side}`;
+  const { femur, shin } = RICKETS;
+  const bend = { ...femur, angle: femur.angle * bow };
+  const lower = { ...shin, angle: shin.angle * bow };
+  const wide = (b: "femur" | "tibia") => ({ waist: { ...RICKETS.flare[b], amount: RICKETS.flare[b].amount * flare } });
+  const whole: FragmentSpec[] = [{ planes: [] }];
+  return [
+    { bone: frame, bend, ...wide("femur"), osteotomy: true, fragments: whole },
+    { bone: `patella_${side}`, frame, bend, osteotomy: true, fragments: whole },
+    { bone: `tibia_${side}`, frame, bend, bow: lower, ...wide("tibia"), osteotomy: true, fragments: whole },
+    ...["fibula", ...FOOT_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, bend, bow: lower, osteotomy: true, fragments: whole })),
+  ];
+}
 
 /** 小児の脛骨近位の成長軟骨 (下腿の座標系での近位の面の高さと、厚さ。推定)。結節のうしろへ舌のように続く */
 export const PROXIMAL_TIBIAL_PHYSIS = { level: -15, thickness: 2 };

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `rickets-bow-legs` and `rickets-guided-growth`: `FractureSpec.bow` (a second bend applied before `bend`), `ricketsLeg`, `growthPlate` option `wide`, `guidedGrowthPlate` option `lateral`.
 - `quadrilateral-space-syndrome` and `quadrilateral-space-decompression`: `jointLigaments` kind `axillaryNerve`; new structures `teres_minor_L`, `teres_major_L`, `triceps_long_L` and `circumflex_artery_L`.
 - `pediatric-trigger-thumb` and `pediatric-trigger-thumb-release`: `jointLigaments` kind `triggerThumb` (`{ flexion, nodule, open }`) draws the flexor pollicis longus, its pulleys and the radial digital nerve.
 - `subungual-glomus-tumor` and `glomus-tumor-transungual-excision`: `jointLigaments` kind `glomusTumor`; `SceneSpec.pitch` tilts the anterior, posterior and left views from below; landmarks `finger4_tip_L` and `finger4_tip_R`.
