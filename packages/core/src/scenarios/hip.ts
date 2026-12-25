@@ -6,7 +6,7 @@ import { bowedFemur } from "../osteogenesis";
 import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
-import { gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -75,6 +75,12 @@ const PULLERS: SceneSpec["jointLigaments"] = [{ kind: "hipMuscles", side: "L" }]
 const CUP = { kind: "acetabularCup", side: "L", head: 32 } as const;
 const LOOSE: SceneSpec["implants"] = [CUP, { kind: "hipStem", side: "L", loose: true }, { kind: "hipHead", side: "L", diameter: 32, loose: true }];
 const periprosthetic = (m: Parameters<typeof periprostheticHipFracture>[1], implants: SceneSpec["implants"]): SceneSpec => ({ fractures: [periprostheticHipFracture("L", m)], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants });
+/** Vancouver 分類 (左)。B2・B3 だけステムがゆるむ */
+const vancouver = (type?: VancouverType): SceneSpec => {
+  const loose = type === "B2" || type === "B3";
+  return { fractures: [type ? vancouverFracture("L", type) : hipResection("L")], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: [CUP, { kind: "hipStem", side: "L", ...(loose ? { loose } : { proximal: true }) }, { kind: "hipHead", side: "L", diameter: 32, ...(loose ? { loose } : { proximal: true }) }] };
+};
+const VANCOUVER_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaft_dist_L"];
 /** ゆるんだステム (左)。骨盤の側から見ると、大腿骨がステムに対して上へずれる */
 const STEM_SINK = 12;
 const loosened: SceneSpec = { fractures: [hipResection("L", { shaft: [0, STEM_SINK, 0] })], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: LOOSE, jointLigaments: [{ kind: "stemMembrane", side: "L" }] };
@@ -182,6 +188,15 @@ const DUAL: NonNullable<SceneSpec["implants"]> = [{ kind: "hipStem", side: "L" }
 /** 大腿骨頭骨折 (左)。骨片が見えるように、寛骨を透かす */
 const headSplit = (m: Parameters<typeof femoralHeadFracture>[1]): SceneSpec => ({ soft: none, heading: 0, ghost: ["hip_L"], fractures: [femoralHeadFracture("L", m)] });
 const HEAD_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_head_screw1_entry_L"];
+/** Pipkin 分類 (左)。整復した位置で、寛骨を透かす */
+const pipkin = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, heading: 0, ghost: ["hip_L"], fractures: type ? pipkinFracture("L", type) : [] });
+/** Crowe 分類 (左)。骨頭の直径に対する上へのずれの割合 (%) */
+const CROWE = [0, 30, 62, 88, 130];
+const CROWE_FOCUS = ["iliac_crest_top_L", "femoral_head_center_R", "greater_trochanter_L", "lesser_trochanter_L", "ischial_tuberosity_L"];
+const crowe = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => {
+  const up = (CROWE[type] / 100) * 48;
+  return { soft: none, overlays: ["croweL"], fractures: [acetabularDysplasia("L", { dysplasia: type ? 24 : 0 }), dislocatedHip("L", { lateral: Math.min(up * 0.7, 26), up, posterior: type === 4 ? 14 : 0 })] };
+};
 const HEAD_SCREWS: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "femoralHeadScrew", side: "L", index }));
 
 /** 発育性股関節形成不全の脱臼 (左)。右の股関節と比べられるように、骨盤の前から見る */
@@ -1254,6 +1269,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "crowe-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    classification: true,
+    name_ja: "Crowe 分類 (寛骨臼形成不全の股関節)",
+    name_en: "Crowe classification of hip dysplasia in adults",
+    summary: "形成不全の股関節で、骨頭が上へどれだけずれたかを、骨頭の直径に対する割合で 4 つに分ける。青い線は正常な側の骨頭と頸部の境の高さと、そこから 50・75・100% の高さ、黄色がずれた側の高さ。骨盤を前から見た図。",
+    points: ["I 型: 50% 未満 (骨盤の高さの 10% 未満)", "II 型: 50〜75% (10〜15%)", "III 型: 75〜100% (15〜20%)", "IV 型: 100% を超え、骨頭が寛骨臼から完全に外れて上にある (20% を超える)", "実際の X 線では、両側の涙痕を結ぶ線から、骨頭と頸部の境の内下方の点までの高さを測る", "IV 型の人工股関節では、カップをもとの高さに置くと脚が引き伸ばされすぎるため、大腿骨を短くする骨切りを加えることがある"],
+    groups: GROUPS,
+    focus: CROWE_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: crowe(0),
+    steps: () => ([1, 2, 3] as const).map(crowe),
+    after: crowe(4),
+    stepLabels: ["I 型: 50% 未満", "II 型: 50〜75%", "III 型: 75〜100%", "IV 型: 100% 超"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、I 型から順に進むという意味ではない", "各型の上へのずれの量 (30・62・88・130%) は、その型の範囲から選んだ例。外側と後ろへのずれも推定", "涙痕の代わりに、反対側の骨頭と頸部の境の高さを基準にした", "骨頭のつぶれ、偽の寛骨臼、大腿骨の細さやねじれは描いていない"],
+    en: {
+      name: "Crowe classification of hip dysplasia in adults",
+      summary: "In a dysplastic hip, the upward shift of the femoral head is graded as a percentage of the head diameter. The blue lines mark the level of the head–neck junction on the normal side and the levels 50, 75 and 100% above it. The yellow line marks the affected side. The pelvis is seen from the front.",
+      points: ["Type I: less than 50% (less than 10% of pelvic height)", "Type II: 50–75% (10–15%)", "Type III: 75–100% (15–20%)", "Type IV: more than 100%, with the head completely out of the acetabulum and above it (more than 20%)", "On an X-ray, the height is measured from the line joining the two teardrops to the lower inner point of the head–neck junction", "In type IV, placing the cup at the original level can overstretch the leg, so hip replacement may include a shortening osteotomy of the femur"],
+      steps: ["Type I: under 50%", "Type II: 50–75%", "Type III: 75–100%", "Type IV: over 100%"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; a hip does not necessarily progress from type I to type IV", "The upward shift in each type (30, 62, 88 and 130%) is an example within its range. The outward and backward shifts are also estimates", "The head–neck junction of the opposite hip is used as the reference instead of the teardrops", "Flattening of the head, a false acetabulum, and the narrow, twisted femur are not drawn"],
+    },
+  },
+  {
     id: "periacetabular-osteotomy",
     category: "surgery",
     topic: "correction",
@@ -1953,6 +2000,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "vancouver-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Vancouver 分類 (人工股関節のステム周囲骨折)",
+    name_en: "Vancouver classification of periprosthetic femoral fractures",
+    summary: "人工股関節のステムのまわりの大腿骨骨折を、折れた場所・ステムのゆるみ・骨の質の 3 つで分ける。骨盤と大腿骨を透かして前から見た図で、オレンジは割れて離れた骨片。",
+    points: ["A 型: 転子部。大転子 (AG) と小転子 (AL) に分ける。AG は多くが安定で、ずれが 2 cm 未満なら手術をしないことが多い", "B 型: ステムのまわりか先端のすぐ下。手術後の骨折の最大 80% を占める", "B1 型はステムがゆるんでいないので、骨をプレートなどで留める", "B2 型はステムがゆるみ、長いステムへの入れ替えが基本。B3 型はさらに骨が弱く、骨の移植や特別なステムも考える", "C 型: ステムよりずっと下。人工関節には触れず、骨折だけを留める", "X 線で B1 型とみたうちの 20% は、手術中にステムがゆるんでいたという報告がある"],
+    groups: GROUPS,
+    focus: VANCOUVER_FOCUS,
+    hidden: STEM_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: vancouver(),
+    steps: () => (["AG", "AL", "B1", "B2", "B3"] as const).map(vancouver),
+    after: vancouver("C"),
+    stepLabels: ["AG 型: 大転子", "AL 型: 小転子", "B1 型: ゆるみなし", "B2 型: ゆるみあり", "B3 型: ゆるみ + 骨が弱い", "C 型: ステムより下"],
+    beforeLabel: "骨折前",
+    afterLabel: "C 型",
+    assumptions: ["型を並べて見せるための図で、A 型から順に進むという意味ではない", "骨折線の位置と向き、骨片の数とずれ", "B3 型の骨の弱さは、割れた骨片の数で表した。皮質の薄さは描いていない", "ステムとカップの形と寸法は、このモデルの骨に合わせた値。ゆるんだステムは骨盤の側にとどまり、大腿骨が上へずれる形で描いた"],
+    en: {
+      name: "Vancouver classification of periprosthetic femoral fractures",
+      summary: "Femoral fractures around a hip stem are grouped by three things: the site, whether the stem is loose and the quality of the bone. The pelvis and femur are transparent, seen from the front. Separated fragments are orange.",
+      points: ["Type A: at the trochanters, divided into greater (AG) and lesser (AL). AG fractures are mostly stable and are often treated without surgery when displaced less than 2 cm", "Type B: around or just below the stem. These make up as many as 80% of fractures after surgery", "In B1 the stem is well fixed, so the bone is fixed with a plate or similar", "In B2 the stem is loose, and exchange for a longer stem is standard. In B3 the bone is also poor, and grafts or special stems are considered", "Type C: well below the stem. The fracture is fixed and the hip replacement is left alone", "In one report, 20% of fractures judged B1 on X-ray had a loose stem at surgery"],
+      steps: ["AG: greater trochanter", "AL: lesser trochanter", "B1: stem well fixed", "B2: stem loose", "B3: loose, poor bone", "C: below the stem"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type C",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type A to type C", "The position and direction of the fracture lines, and the number and displacement of fragments", "Poor bone in type B3 is shown by the number of fragments. Thinning of the cortex is not drawn", "The shape and size of the stem and cup are fitted to this model. A loose stem stays with the pelvis while the femur moves up"],
+    },
+  },
+  {
     id: "periprosthetic-stem-revision",
     category: "surgery",
     topic: "arthroplasty",
@@ -2263,6 +2342,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the injury",
       afterLabel: "Fractured and dislocated",
       assumptions: ["The size of the fragment and the direction of the fracture (a plane 7 mm from the centre of the head), and its displacement (about 5 mm)", "The position of the head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The ligament of the head, the labrum, the capsule and the sciatic nerve are not drawn"],
+    },
+  },
+  {
+    id: "pipkin-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Pipkin 分類 (大腿骨頭骨折)",
+    name_en: "Pipkin classification of femoral head fractures",
+    summary: "股関節の後方脱臼で起こる大腿骨頭の骨折を、骨頭窩 (骨頭のくぼみ) との位置と、合わさった骨折で分ける。脱臼を整復したあとを前から見た図で、寛骨は透かし、オレンジが骨頭の骨片、青が寛骨臼の骨片。",
+    points: ["I 型: 骨頭窩より下。体重を受けない部分", "II 型: 骨頭窩より上に及ぶ。体重を受ける部分にかかり、骨片が大きいことが多い", "III 型: I 型か II 型に頸部骨折が加わる。少ない型で、骨頭の壊死が多く、成績が悪い", "IV 型: I 型か II 型に寛骨臼の骨折が加わる", "50 人の報告での内訳は I 型 36%・II 型 20%・III 型 16%・IV 型 28%", "1957 年に 24 人・25 の骨折をもとに作られ、いまもいちばん使われる分類"],
+    groups: GROUPS,
+    focus: HEAD_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: pipkin(0),
+    steps: () => ([1, 2, 3] as const).map(pipkin),
+    after: pipkin(4),
+    stepLabels: ["I 型: 骨頭窩より下", "II 型: 骨頭窩より上へ", "III 型: + 頸部骨折", "IV 型: + 寛骨臼骨折"],
+    beforeLabel: "骨折なし",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、I 型から順に進むという意味ではない", "骨片の大きさ、割れ目の向き、ずれの量", "III 型と IV 型は、II 型の骨片と組み合わせて描いた", "股関節の脱臼、大腿骨頭靱帯、関節唇、関節包は描いていない"],
+    en: {
+      name: "Pipkin classification of femoral head fractures",
+      summary: "Fractures of the femoral head that occur with posterior hip dislocation are grouped by their position relative to the fovea (the small pit in the head) and by associated fractures. The hip is shown from the front after reduction, with the hip bone transparent. The head fragment is orange and the acetabular fragment is blue.",
+      points: ["Type I: below the fovea, in the part that does not bear weight", "Type II: extends above the fovea into the weight-bearing part, often with a large fragment", "Type III: type I or II with a femoral neck fracture. Uncommon, with a high rate of femoral head necrosis and poor results", "Type IV: type I or II with an acetabular fracture", "In a report of 50 patients, 36% were type I, 20% type II, 16% type III and 28% type IV", "Developed in 1957 from 25 fractures in 24 patients, and still the most widely used system"],
+      steps: ["Type I: below the fovea", "Type II: above the fovea", "Type III: with a neck fracture", "Type IV: with an acetabular fracture"],
+      beforeLabel: "No fracture",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type I to type IV", "The size of the fragments, the direction of the fracture lines and the displacement", "Types III and IV are drawn with a type II head fragment", "The dislocation, the ligament of the head, the labrum and the capsule are not drawn"],
     },
   },
   {

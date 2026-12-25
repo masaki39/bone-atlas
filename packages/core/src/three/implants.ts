@@ -1090,9 +1090,9 @@ export class Implants {
       case "femoralNeckScrew":
         return this.addFemoralScrew(ctx, spec.side, `neck_screw${spec.index}`, 6.5, `femoral_neck_screw${spec.index}_tip_${spec.side}`);
       case "hipStem":
-        return spec.long ? this.addLongHipStem(ctx, spec.side) : this.addHipStem(ctx, spec.side, spec.loose);
+        return spec.long ? this.addLongHipStem(ctx, spec.side) : this.addHipStem(ctx, spec.side, spec.loose, spec.proximal);
       case "hipHead":
-        return this.addHipHead(ctx, spec.side, spec.diameter, spec.loose, spec.dual);
+        return this.addHipHead(ctx, spec.side, spec.diameter, spec.loose, spec.dual, spec.proximal);
       case "acetabularCup":
         return this.addCup(ctx, spec);
       case "femoralNail":
@@ -8669,11 +8669,11 @@ export class Implants {
     const origin = bend.clone().addScaledVector(y, 46);
     const x = head.clone().sub(origin);
     x.addScaledVector(y, -x.dot(y)).normalize();
-    return { origin, head, axis: y, at: ctx.local(ids[1]), basis: new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)).setPosition(origin) };
+    return { origin, head, axis: y, at: ctx.local(ids[1]), upper: origin.clone().addScaledVector(y, -60).toArray() as Vec3, basis: new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)).setPosition(origin) };
   }
 
   /** 先細りのステム。形と寸法は代表的なものに近い推定で、このモデルの髄腔 (骨幹の太さ) に合わせた。 */
-  private addHipStem(ctx: SceneContext, side: Side, loose?: boolean): void {
+  private addHipStem(ctx: SceneContext, side: Side, loose?: boolean, proximal?: boolean): void {
     const f = this.hipFrame(ctx, side);
     if (!f) return;
     const T = 9;
@@ -8694,7 +8694,7 @@ export class Implants {
     g.add(stem, neck);
     g.name = `hip-stem-${side}`;
     g.userData.axis = f.axis.clone();
-    this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, f.at, g);
+    this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, proximal ? f.upper : f.at, g);
   }
 
   /** 手関節背側のガングリオン。舟状月状骨靱帯の背側から茎が出て、皮下で袋になる (大きさと形は推定)。stalkOnly: 袋だけを取った状態 */
@@ -8780,7 +8780,7 @@ export class Implants {
     this.attach(ctx, `femur_${side}`, ctx.local(`femoral_shaft_dist_${side}`), mesh);
   }
 
-  private addHipHead(ctx: SceneContext, side: Side, diameter?: number, loose?: boolean, dual?: number): void {
+  private addHipHead(ctx: SceneContext, side: Side, diameter?: number, loose?: boolean, dual?: number, proximal?: boolean): void {
     const f = this.hipFrame(ctx, side);
     if (!f) return;
     const r = diameter ? diameter / 2 : ctx.atlas.landmark(`femoral_head_center_${side}`).meta?.radius ?? 23;
@@ -8806,7 +8806,7 @@ export class Implants {
     }
     g.name = `hip-head-${side}`;
     g.userData.axis = dir;
-    this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, f.at, g);
+    this.attach(ctx, `${loose ? "hip" : "femur"}_${side}`, proximal ? f.upper : f.at, g);
   }
 
   /** 関節窩のベースプレート: 円盤と中央の支柱、上下のスクリュー。 */

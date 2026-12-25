@@ -1224,6 +1224,39 @@ export function periprostheticHipFracture(side: Side, m: { open?: number; distal
   };
 }
 
+export type VancouverType = "AG" | "AL" | "B1" | "B2" | "B3" | "C";
+/** Vancouver 分類の図の、割れて離れた小さな骨片の色 */
+const VANCOUVER_TINT = "#f2a35c";
+/** 大転子の先の骨片と、ステムの先より遠い斜めの骨折 (推定) */
+const STEM_GREATER: CutPlane[] = [{ n: [0.72, 0.694, 0], k: 15 }, { n: [1, 0, 0], k: 2 }];
+const BELOW_STEM: CutPlane = { n: [-0.42, 0.88, 0.2], k: -212 };
+const AT_STEM_TIP: CutPlane = { n: [-0.5, 0.84, 0.2], k: -112 };
+/**
+ * 人工股関節のステム周囲骨折の Vancouver 分類。A: 転子部 (AG 大転子、AL 小転子)、B: ステムのまわり (1: ゆるみなし、2: ゆるみあり、3: ゆるみに骨の弱さが加わる)、C: ステムより遠く。
+ * 頸部は切除済み。骨片の形とずれは推定。
+ */
+export function vancouverFracture(side: Side, type: VancouverType): FractureSpec {
+  const neck: FragmentSpec = { planes: NECK_OSTEOTOMY, removed: true };
+  const bone = `femur_${side}`;
+  if (type === "B2" || type === "B3") {
+    const b2 = periprostheticHipFracture(side).fragments.map((f, i) => (i === 1 ? { ...f, tint: VANCOUVER_TINT } : f));
+    if (type === "B2") return { bone, fragments: b2 };
+    // 外側の皮質も割れて、細かい骨片になる
+    const lateral: FragmentSpec[] = [
+      { planes: [{ n: [1, 0, 0], k: 6 }, { n: [0, 1, 0], k: -92 }, { n: [0, -1, 0], k: 46 }], pivot: [12, -70, 0], rotate: [0, 0, -9], shift: [13, 5, 2], tint: VANCOUVER_TINT },
+      { planes: [{ n: [1, 0, 0], k: 6 }, { n: [0, 1, 0], k: -132 }, { n: [0, -1, 0], k: 92 }], pivot: [12, -112, 0], rotate: [0, 0, 8], shift: [14, 12, 4], tint: VANCOUVER_TINT },
+    ];
+    return { bone, fragments: [b2[0], b2[1], ...lateral, ...b2.slice(2)] };
+  }
+  const at: Record<"AG" | "AL" | "B1" | "C", FragmentSpec[]> = {
+    AG: [{ planes: STEM_GREATER, pivot: [14, 18, 0], rotate: [0, 0, -10], shift: [5, 14, 0], tint: VANCOUVER_TINT }, { planes: [] }],
+    AL: [{ planes: LESSER_TROCHANTER, pivot: [-19, -32, -28], rotate: [0, 0, 8], shift: [-9, 13, 0], tint: VANCOUVER_TINT }, { planes: [] }],
+    B1: [{ planes: [flip(AT_STEM_TIP)], pivot: [0, -130, 0], rotate: [0, 10, -6], shift: [7, 12, -3] }, { planes: [] }],
+    C: [{ planes: [flip(BELOW_STEM)], pivot: [0, -262, 0], rotate: [-8, 10, 5], shift: [-8, 14, -6] }, { planes: [] }],
+  };
+  return { bone, fragments: [neck, ...at[type]] };
+}
+
 // ------------------------------------------------------------ 大腿骨の回旋変形
 
 /** 大腿骨骨幹部の横骨折の偽関節。骨折線にすき間 (gap mm。推定) が残る。 */
@@ -4932,6 +4965,29 @@ export function femoralHeadFracture(side: Side, m: { displaced?: number; posture
       { planes: [], ...hipPosture(m.posture ?? {}) },
     ],
   };
+}
+
+/** 骨頭窩より下の、体重を受けない部分の骨片 (Pipkin I 型。推定) */
+const HEAD_SPLIT_LOW: CutPlane[] = [{ n: [-0.34, -0.9, 0.27], k: 12 }, { n: [-0.752, 0.638, -0.166], k: -9 }];
+const PIPKIN_TINT = "#f2a35c";
+/**
+ * 大腿骨頭骨折の Pipkin 分類。I: 骨頭窩より下、II: 骨頭窩より上まで、III: 頸部骨折を伴う、IV: 寛骨臼 (後壁) の骨折を伴う。
+ * 脱臼を整復したあとの位置で描く。骨片の大きさとずれは推定。
+ */
+export function pipkinFracture(side: Side, type: 1 | 2 | 3 | 4): FractureSpec[] {
+  const [bone, frame] = [`femur_${side}`, `hip_${side}`];
+  const low: FragmentSpec = { planes: HEAD_SPLIT_LOW, rotate: [6, 0, 4], shift: [-1, -7, 2], tint: PIPKIN_TINT };
+  const high: FragmentSpec = { ...femoralHeadFracture(side, { displaced: 6 }).fragments[0], tint: PIPKIN_TINT };
+  if (type === 1) return [{ bone, frame, fragments: [low, { planes: [] }] }];
+  if (type === 3) {
+    // 頸部の骨折面を、寛骨の座標 (骨頭の中心が原点) に置き直す
+    const neck: CutPlane = { n: NECK_FRACTURE.n, k: NECK_FRACTURE.k - dot(NECK_FRACTURE.n, HEAD_CENTER) };
+    return [{ bone, frame, fragments: [high, { planes: [neck] }, { planes: [], pivot: [36, -31, 0], rotate: [0, -20, 0], shift: [5, 16, 0] }] }];
+  }
+  const split: FractureSpec = { bone, frame, fragments: [high, { planes: [] }] };
+  if (type === 2) return [split];
+  const wall = posteriorWallFracture(side, { displaced: 9 })[0];
+  return [split, { ...wall, fragments: [{ ...wall.fragments[0], tint: "#7cc4f0" }, wall.fragments[1]] }];
 }
 
 // ------------------------------------------------------------ 人工膝関節

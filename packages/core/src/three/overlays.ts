@@ -452,6 +452,31 @@ export function addKleinOverlay(viewer: AtlasViewer, side: Side): () => void {
   };
 }
 
+/**
+ * Crowe 分類の目盛り。反対側 (正常) の骨頭と頸部の境の高さを 0 とし、骨頭の直径の 50・75・100% の線と、ずれた側の境の高さを描く。
+ * 実際の分類は両側の涙痕を結ぶ線を基準にする。
+ */
+export function addCroweOverlay(viewer: AtlasViewer, side: Side): () => void {
+  const other = side === "L" ? "R" : "L";
+  const s = side === "L" ? 1 : -1;
+  const radius = (g: PointLookup) => distance(g(`femoral_head_center_${other}`), g(`femoral_head_apex_${other}`));
+  /** 骨頭と頸部の境の下の縁の高さ (骨頭の中心から半径の 0.8 倍下。推定) */
+  const level = (g: PointLookup, x: Side) => g(`femoral_head_center_${x}`)[1] - 0.8 * radius(g);
+  const at = (g: PointLookup, x: number, y: number): Vec3 => [s * x, y, g(`femoral_head_center_${other}`)[2] + 60];
+  const migration = (g: PointLookup) => (100 * (level(g, side) - level(g, other))) / (2 * radius(g));
+  const marks = [0, 50, 75, 100];
+  for (const q of marks) viewer.addOverlay(`crowe-${q}`, (g) => [at(g, q ? 20 : -95, level(g, other) + (q / 50) * radius(g)), at(g, 150, level(g, other) + (q / 50) * radius(g))], { color: 0x40c4ff, dashed: q > 0 });
+  for (const q of marks.slice(1)) viewer.addLabel(`Crowe ${q}`, (g) => at(g, 162, level(g, other) + (q / 50) * radius(g)), () => `${q}%`);
+  viewer.addOverlay("crowe-now", (g) => [at(g, 60, level(g, side)), at(g, 128, level(g, side))], { color: 0xffd666, width: 4 });
+  viewer.addLabel("Crowe", (g) => at(g, 20, level(g, other) - 22), (g) => `${viewer.locale === "ja" ? "上へのずれ" : "Upward shift"} ${Math.max(0, migration(g)).toFixed(0)}%`);
+  return () => {
+    for (const q of marks) viewer.removeOverlay(`crowe-${q}`);
+    for (const q of marks.slice(1)) viewer.removeLabel(`Crowe ${q}`);
+    viewer.removeOverlay("crowe-now");
+    viewer.removeLabel("Crowe");
+  };
+}
+
 /** Meyerding 分類の目盛り。S1 の上面を前後に 4 等分した線と、L5 の下面のうしろの角から S1 の上面へ下ろした線。すべり率も書く。正中の断面の上に描く。 */
 export function addMeyerdingOverlay(viewer: AtlasViewer): () => void {
   const x = viewer.lookup("S1_sup_ant")[0] - 0.4;
