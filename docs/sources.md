@@ -1416,6 +1416,12 @@
 | 同 しくみと、症状のない子の広がり | 引く力とねじる力のくり返し。症状がなくても広がって見えることがある | 一致 (全文) | [PMC3445246](https://pmc.ncbi.nlm.nih.gov/articles/PMC3445246/)・[PMC11427649](https://pmc.ncbi.nlm.nih.gov/articles/PMC11427649/) | `little-league-shoulder` |
 | 同 治療と成績 | 投球を 2〜4 か月休む。94% が復帰、再発は数か月で 7〜25% | 一致 (全文)。5 年では 41% まで再発した報告もある | [PMC13725757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13725757/) | `little-league-shoulder` |
 | 同 図の形 | 成長軟骨の広がりの大きさ (外側 7 mm、内側 1.5 mm) | 推定 | — | `little-league-shoulder` |
+| Arnold–Hilgartner 分類 | 0: 正常、I: 軟部組織の腫れ、II: 骨粗鬆と骨端の過成長、III: 軟骨下の嚢胞、IV: 狭小化、V: 線維性の拘縮と関節の崩れ | 一致 (全文)。III 期のすき間は「保たれる」と「わずかに狭い」の両方の書き方がある。もとの論文は未照合 | [PMC13737607](https://pmc.ncbi.nlm.nih.gov/articles/PMC13737607/)・[PMC6176150](https://pmc.ncbi.nlm.nih.gov/articles/PMC6176150/) | `hemophilic-arthropathy-classification` |
+| 血友病の膝の特徴 | 顆間窩の広がり、膝蓋骨の角ばり | 一致 (全文) | [PMC9479580](https://pmc.ncbi.nlm.nih.gov/articles/PMC9479580/) | `hemophilic-arthropathy-classification` |
+| 血友病性関節症 予防の開始と進行 | 始めたときに X 線の変化がある関節は進みやすい (0 期に比べて I 期 14.95 倍、II 期 11.84 倍、III 期 34.47 倍) | 一致 (全文) | [PMC13737607](https://pmc.ncbi.nlm.nih.gov/articles/PMC13737607/) | `hemophilic-arthropathy-classification` |
+| 同 手術 | 出血をくり返す例の滑膜切除 (月 4.73 回から 1.36 回へ)、末期の人工膝関節 | 一致 (全文) | [PMC6176150](https://pmc.ncbi.nlm.nih.gov/articles/PMC6176150/)・[PMC11099587](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099587/) | `hemophilic-arthropathy-classification` |
+| 同 判定の一致 | κ 0.40 (末期の膝) | 一致 (全文) | [PMC12462567](https://pmc.ncbi.nlm.nih.gov/articles/PMC12462567/) | `hemophilic-arthropathy-classification` |
+| 同 図の形 | 嚢胞の数・大きさ・位置、骨端の太り、顆間窩の広がり、すき間の狭まり、V 期の傾きとずれ | 推定 | — | `hemophilic-arthropathy-classification` |
 
 ## 作者が確認した推定値
 

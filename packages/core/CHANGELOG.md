@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hemophilic-arthropathy-classification`: stages 0–V of the knee in a coronal section (`hemophilicKnee`).
 - `little-league-shoulder`: `growthPlate` option `wide` on the proximal humerus widens the lateral side.
 - `brooker-classification` and `heterotopic-bone-excision`: `jointLigaments` kind `heterotopicBone` (`heterotopic`: 1–4 or `cut`).
 - `rickets-bow-legs` and `rickets-guided-growth`: `FractureSpec.bow` (a second bend applied before `bend`), `ricketsLeg`, `growthPlate` option `wide`, `guidedGrowthPlate` option `lateral`.
