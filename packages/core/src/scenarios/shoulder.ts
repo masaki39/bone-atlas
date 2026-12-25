@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -202,6 +202,8 @@ const calcific = (left = false): SceneSpec => ({ ...CUFF_VIEW, jointLigaments: [
 /** 広範囲断裂: 棘下筋も見えるように、うしろから見る。骨頭は 4.5 mm 上がる */
 const MASSIVE_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"], overlays: ["acromiohumeralL"] };
 const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
+/** 浜田分類 (左) */
+const hamada = (grade: HamadaGrade): SceneSpec => ({ ...JOINT, overlays: ["acromiohumeralL"], fractures: hamadaShoulder("L", grade) });
 const massiveTorn: SceneSpec = { ...MASSIVE_VIEW, fractures: [shoulderArthropathy("L", { rise: 4.5 })], jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true, retracted: true }, { kind: "infraspinatus", side: "L", torn: true, retracted: true }] };
 
 /** 肩甲下筋: 肩甲骨の前の面にあるので、骨は透かさない。肩甲骨の面に正対して見る */
@@ -1049,6 +1051,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "No deformity",
       afterLabel: "Cuff tear arthropathy",
       assumptions: ["The upward migration of the head (4.5 mm) is chosen for illustration", "The AHD is the shortest distance from the head to the underside of the acromion, which differs slightly from the value measured on an AP radiograph", "The rotator cuff, cartilage loss, collapse of the head and erosion of the acromion are not drawn"],
+    },
+  },
+  {
+    id: "hamada-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "浜田分類 (広範囲腱板断裂、左)",
+    name_en: "Hamada classification of massive rotator cuff tears (left)",
+    summary: "大きな腱板断裂のあとに起こる変化を、X 線で見える骨の形で分ける。左肩を縦に切って前から見た図。肩峰と骨頭の距離 (AHD)、肩峰の下面のへこみ、肩甲上腕関節のすき間、骨頭のつぶれを見る。",
+    points: ["グレード 1: 肩峰と骨頭の距離が 6 mm 以上保たれる", "グレード 2: 距離が 5 mm 以下に狭まる", "グレード 3: 2 に加えて、肩峰の下面が骨頭に合わせて丸くへこむ (寛骨臼化)", "グレード 4: 肩甲上腕関節のすき間も狭まる。へこみのないものを 4A、あるものを 4B とする (あとからの追加)", "グレード 5: 骨頭がつぶれる", "境目の書き方は文献により少し違い、評価者の間の一致は高くない (κ 0.4 前後)"],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    section: { landmark: "acromion_inferior_L", plane: "coronal", turn: -24, fill: true },
+    view: "anterior",
+    measures: m("AHD-L"),
+    before: hamada("1"),
+    steps: () => (["2", "3", "4A", "4B"] as const).map(hamada),
+    after: hamada("5"),
+    stepLabels: ["グレード 2: 距離が狭まる", "グレード 3: 肩峰の下面がへこむ", "グレード 4A: 関節のすき間も狭まる (へこみなし)", "グレード 4B: へこみと関節の狭まり", "グレード 5: 骨頭がつぶれる"],
+    beforeLabel: "グレード 1",
+    afterLabel: "グレード 5",
+    assumptions: ["グレードを並べて見せるための図。すべての人が 1 から 5 へ順に進むわけではない", "骨頭が上へ寄る量 (3〜11 mm)、内側へ寄る量 (1.8 mm)、へこみの深さ、つぶれる量", "AHD は骨頭と肩峰の下面の最短距離で、X 線の正面像で測る値とは少し違う", "腱板・軟骨・骨棘は描いていない"],
+    en: {
+      name: "Hamada classification of massive rotator cuff tears (left)",
+      summary: "Changes after a massive cuff tear are graded by the bone shape seen on radiographs. The left shoulder is cut lengthwise and seen from the front. Look at the acromiohumeral distance (AHD), the hollow under the acromion, the glenohumeral joint space and collapse of the head.",
+      points: ["Grade 1: the acromiohumeral distance is kept at 6 mm or more", "Grade 2: the distance narrows to 5 mm or less", "Grade 3: as grade 2, and the underside of the acromion is hollowed to fit the head (acetabularization)", "Grade 4: the glenohumeral joint space also narrows; 4A without and 4B with the hollow (a later addition)", "Grade 5: the humeral head collapses", "The cut-offs differ slightly between sources, and agreement between observers is limited (κ around 0.4)"],
+      steps: ["Grade 2: distance narrows", "Grade 3: hollow under the acromion", "Grade 4A: joint space narrows, no hollow", "Grade 4B: hollow and joint narrowing", "Grade 5: head collapses"],
+      beforeLabel: "Grade 1",
+      afterLabel: "Grade 5",
+      assumptions: ["The grades are shown side by side. Not everyone passes from grade 1 to grade 5", "How far the head moves up (3–11 mm) and inward (1.8 mm), the depth of the hollow and the amount of collapse", "The AHD is the shortest distance from the head to the underside of the acromion, which differs slightly from the value on an AP radiograph", "The cuff, cartilage and bone spurs are not drawn"],
     },
   },
   {

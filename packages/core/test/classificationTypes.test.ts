@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, femoralHeadNecrosis, gartlandFracture, herringFemur, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, laugeHansenFracture, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
-import { meyerdingGrade, slipPercent } from "../src/measures";
+import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
 import { posedLookup } from "../src/three/rig";
 
@@ -93,5 +93,23 @@ describe("型を並べる分類", () => {
     expect(top[0]).toBeGreaterThan(top[1]);
     expect(top[1]).toBeGreaterThan(top[2]);
     expect(herringFemur("L", "A").fragments.length).toBe(herringFemur("L", "B").fragments.length - 1);
+  });
+  it("Lauge-Hansen 分類: 足は SAD で内へ、PAB で外へ傾き、後果が折れるのは SER と PER", () => {
+    const tilt = (t: Parameters<typeof laugeHansenFracture>[1]) => laugeHansenFracture("L", t).find((f) => f.bone === "talus_L")!.fragments[0].rotate!;
+    expect(tilt("SAD")[2]).toBeLessThan(0);
+    expect(tilt("PAB")[2]).toBeGreaterThan(5);
+    expect(tilt("SER")[1]).toBeGreaterThan(5);
+    expect(tilt("PER")[1]).toBeGreaterThan(5);
+    const tibia = (["SAD", "SER", "PAB", "PER"] as const).map((t) => laugeHansenFracture("L", t).find((f) => f.bone === "tibia_L")!.fragments.length);
+    expect(tibia).toEqual([2, 3, 2, 3]);
+  });
+  it("浜田分類: 肩峰と骨頭の距離は、グレード 1 で 6 mm 以上、2 から 5 mm 以下", () => {
+    const rise = scenarioStages(SCENARIO_BY_ID["hamada-classification"]).map((s) => s.fractures!.find((f) => f.bone === "humerus_L")!.fragments[0].shift![1]);
+    const normal = acromiohumeralDistance((id) => atlas.landmark(id).position, "L");
+    expect(normal).toBeGreaterThanOrEqual(6);
+    expect(normal - rise[1]).toBeLessThanOrEqual(5);
+    // 4A は肩峰のへこみがなく、4B はある
+    const hollow = (g: "4A" | "4B") => hamadaShoulder("L", g)[1].bump!.amount;
+    expect([hollow("4A"), hollow("4B")]).toEqual([0, 1]);
   });
 });

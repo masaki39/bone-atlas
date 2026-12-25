@@ -1502,6 +1502,42 @@ export function weberFracture(side: Side, type: WeberType): FractureSpec[] {
   return [tibia, fibula({ planes: [WEBER_C] }, { planes: [], pivot: [22, -305, -15], rotate: [0, move.external, 8], shift: [2.5, 3, -2.5], tint }), ...foot];
 }
 
+/** 天蓋の内側の角から骨幹端の内側へ、縦に近く割れる内果の骨折 (回外・内転型。推定) */
+const VERTICAL_MEDIAL: CutPlane = { n: [-0.953, -0.303, 0], k: 122.5 };
+/** 外転で折れる腓骨: 天蓋のすぐ上の、外側に三角の骨片を持つ折れ方 (推定) */
+const ABDUCTION_FIBULA = { low: { n: [-0.45, 0.893, 0], k: -321 } as CutPlane, high: { n: [0.45, 0.893, 0], k: -300 } as CutPlane };
+export type LaugeHansenType = "SAD" | "SER" | "PAB" | "PER";
+/**
+ * 足関節骨折の Lauge-Hansen 分類。受傷したときの足の位置と、加わった力の向きで分ける。それぞれ最後の段階の形で描く (動きの量は推定)。
+ * SAD: 回外・内転、SER: 回外・外旋、PAB: 回内・外転、PER: 回内・外旋。
+ */
+export function laugeHansenFracture(side: Side, type: LaugeHansenType): FractureSpec[] {
+  const tint = WEBER_TINT;
+  const color = (list: FractureSpec[]) => list.map((x) => (x.bone === `fibula_${side}` ? { ...x, fragments: x.fragments.map((f, i) => (i ? { ...f, tint } : f)) } : x.bone === `tibia_${side}` ? { ...x, fragments: x.fragments.map((f, i) => (i < x.fragments.length - 1 ? { ...f, tint } : f)) } : x));
+  const back = { up: 3, out: 1, behind: 3 };
+  if (type === "SER") return color(ankleFracture(side, { external: 11, valgus: 3, lateral: 5, posterior: 3, shortening: 2, back }));
+  if (type === "SAD") {
+    const foot: FragmentSpec = { planes: [], pivot: [0, -358, -2], rotate: [0, 0, -9], shift: [-4, 1, 0] };
+    return color([
+      { bone: `tibia_${side}`, fragments: [{ planes: [VERTICAL_MEDIAL], pivot: [-18, -350, 0], rotate: [0, 0, -6], shift: [-3.5, 3, 0] }, { planes: [] }] },
+      { bone: `fibula_${side}`, fragments: [{ planes: [WEBER_A] }, foot] },
+      ...movedFoot(side, foot),
+    ]);
+  }
+  if (type === "PAB") {
+    const [tibia, , ...foot] = ankleFracture(side, { valgus: 9, lateral: 5, external: 2 });
+    const { low, high } = ABDUCTION_FIBULA;
+    return color([
+      tibia,
+      { bone: `fibula_${side}`, fragments: [{ planes: [high] }, { planes: [{ n: scale(low.n, -1), k: -low.k }], pivot: [22, -335, -15], rotate: [0, 0, 9], shift: [2, 1, 0] }, { planes: [], pivot: [22, -325, -15], rotate: [0, 0, -8], shift: [4, 0, 0] }] },
+      ...foot,
+    ]);
+  }
+  const move = { external: 12, valgus: 4, lateral: 7, back };
+  const [tibia, , ...foot] = ankleFracture(side, move);
+  return color([tibia, { bone: `fibula_${side}`, fragments: [{ planes: [WEBER_C] }, { planes: [], pivot: [22, -305, -15], rotate: [0, move.external, 8], shift: [2.5, 3, -2.5] }] }, ...foot]);
+}
+
 /** メゾヌーヴ骨折の腓骨の面: 腓骨頭の約 6 cm 遠位の長い斜骨折 (表側が近位。推定) */
 const MAISONNEUVE_FIBULA: CutPlane = { n: [0.2, 0.6, 0.775], k: -43.4 };
 /** 脛骨と腓骨をつなぐスクリュー (入口, 先)。関節面の約 2 cm と 3.5 cm 近位で、腓骨の外後ろから脛骨の中心へ (推定) */
@@ -1835,6 +1871,21 @@ export function shoulderArthropathy(side: Side, m: { rise?: number; cut?: boolea
     ? (RSA.center.map((c, i) => c - RSA.tray[i] - RSA_OPENING[i] * (RSA.radius + RSA.thickness)) as Local)
     : ([-0.2 * (m.rise ?? 0) + (m.aside ?? 0) * 0.9, (m.rise ?? 0) - (m.aside ?? 0) * 0.45, 0] as Local);
   return { bone: `humerus_${side}`, osteotomy: true, fragments: [...(m.cut ? [{ planes: RSA_CUT, removed: true, shift }] : []), { planes: [], shift }] };
+}
+
+export type HamadaGrade = "1" | "2" | "3" | "4A" | "4B" | "5";
+/**
+ * 広範囲腱板断裂の浜田分類 (4A・4B は Walch らの追加)。2: 骨頭が上へ寄る、3: 肩峰の下面が丸くへこむ、4A: へこみなしで肩甲上腕関節のすき間が狭まる、4B: 両方、5: 骨頭がつぶれる。
+ * 寄る量・へこみ・つぶれる量は推定。
+ */
+export function hamadaShoulder(side: Side, grade: HamadaGrade): FractureSpec[] {
+  const [rise, worn] = { "1": [0, 0], "2": [3, 0], "3": [6.5, 1], "4A": [3, 0], "4B": [6.5, 1], "5": [11, 1] }[grade];
+  const narrow = grade.startsWith("4") || grade === "5" ? 1.8 : 0;
+  const [bone, frame] = [`humerus_${side}`, `humerus_${side}`];
+  return [
+    { bone, osteotomy: true, flatten: { center: [0, 0, 0], base: -4, loss: 0.3, lateral: 0, widen: 0, amount: grade === "5" ? 1 : 0 }, fragments: [{ planes: [], shift: [-0.2 * rise - narrow, rise, 0] }] },
+    { bone: `scapula_${side}`, frame, osteotomy: true, bump: { center: [-10, 28.5, -7], dir: [0, 1, 0], half: 60, radius: 13, rise: 5, swell: true, amount: worn, fine: true }, fragments: [{ planes: [] }] },
+  ];
 }
 
 /**
@@ -3845,6 +3896,14 @@ const thumbRay = (x: number, r: number, p: number): Local =>
   [0.4907 * x + 0.6832 * r + 0.5407 * p, -0.8078 * x + 0.1242 * r + 0.5762 * p, 0.3265 * x - 0.7196 * r + 0.6129 * p];
 /** 第1中手骨の上の点 (CM 関節の中心から) */
 export const thumbRayPoint = (x: number, r: number, p: number): Local => add(CMC_JOINT, thumbRay(x, r, p));
+/** 母指 CM 関節の縁の骨棘 [骨, 中心, 大きさの比] (Eaton 分類の図。推定) */
+export const CMC_SPURS: readonly ["trapezium" | "metacarpal1", Local, Local][] = [
+  ["trapezium", thumbRayPoint(-2.2, 5.2, -2), [1.2, 0.8, 1.2]],
+  ["metacarpal1", thumbRayPoint(2.2, 5.6, -0.9), [1.2, 0.8, 1.2]],
+  ["trapezium", thumbRayPoint(-2.4, 1.8, 6.8), [1.1, 0.8, 1]],
+  ["metacarpal1", thumbRayPoint(2.6, 0.7, 6.8), [1.1, 0.8, 1]],
+  ["trapezium", thumbRayPoint(-2.8, -8.5, 2.8), [1, 0.8, 1]],
+];
 const thumbPlane = (n: Local, at: Local): CutPlane => ({ n, k: dot(n, at) });
 /** 舟状骨と、大菱形骨・小菱形骨の間 (STT 関節) の向き (近位から遠位へ) と、舟状骨の遠位の端の位置 (メッシュから読んだ値) */
 const STT_AXIS = normalize([0.25, -0.85, 0.46]);

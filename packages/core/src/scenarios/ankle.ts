@@ -1,7 +1,7 @@
 import { metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
-import { sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -13,6 +13,8 @@ const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
 /** Weber 分類 (左)。前下脛腓靱帯で、脛腓靱帯結合の高さを示す */
 const weber = (type: WeberType | null, torn = false): SceneSpec => ({ soft: none, heading: 20, ...(type && { fractures: weberFracture("L", type) }), jointLigaments: [{ kind: "aitfl", side: "L", torn }] });
+/** Lauge-Hansen 分類 (左)。それぞれ最後の段階 */
+const laugeHansen = (type?: LaugeHansenType): SceneSpec => ({ soft: none, heading: 20, ...(type && { fractures: laugeHansenFracture("L", type) }), jointLigaments: [{ kind: "aitfl", side: "L", torn: !!type && type !== "SAD" }] });
 /** 三果骨折 (左)。後ろから見る */
 const TRIMALLEOLAR: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 5, shortening: 2, back: { up: 4, out: 0.5, behind: 4 } }), soft: none };
 /** 内果の疲労骨折 (左) */
@@ -380,6 +382,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "The fracture lines and movements (7° of varus in A; 6 mm lateral shift and 10° external rotation in B with a medial fracture; 7 mm and 10° in C, and so on) are chosen for illustration",
         "The syndesmosis is drawn in the typical combination. It can also be torn in type B with only the lateral malleolus broken. The interosseous, posterior tibiofibular and deltoid ligaments are not drawn",
       ],
+    },
+  },
+  {
+    id: "lauge-hansen-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Lauge-Hansen 分類 (足関節骨折、左)",
+    name_en: "Lauge-Hansen classification of ankle fractures (left)",
+    summary: "受傷したときの足の位置 (回外・回内) と、加わった力の向き (内転・外転・外旋) の組み合わせで 4 つに分ける。それぞれ、力が最後まで働いた段階の形を前から見た図。黄色は折れて離れた骨片、赤は前下脛腓靱帯。",
+    points: ["SAD (回外・内転、2 段階): 1 外果の低い横骨折か外側靱帯の断裂 → 2 内果の縦の骨折", "SER (回外・外旋、4 段階): 1 前下脛腓靱帯 → 2 関節の高さの外果のらせん骨折 → 3 後下脛腓靱帯か後果 → 4 内果か三角靱帯", "PAB (回内・外転、3 段階): 1 内果か三角靱帯 → 2 前下脛腓靱帯 → 3 関節のすぐ上の腓骨の横骨折 (しばしば粉砕)", "PER (回内・外旋、4 段階): 1 内果か三角靱帯 → 2 前下脛腓靱帯 → 3 関節より上の腓骨骨折 → 4 後下脛腓靱帯か後果", "Weber 分類とのおおよその対応: A は SAD、B は SER と一部の PAB、C は PER と一部の PAB", "3,616 件を分けた報告では、SER 36%、SAD 34%、PER 18%、PAB 12%", "骨折の形から靱帯の傷を予想できるかは報告が分かれる。300 件を MRI と照らした研究では 94% が合ったが、合わない例が多かったとする研究もある"],
+    groups: GROUPS,
+    focus: ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"],
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: laugeHansen(),
+    steps: () => (["SAD", "SER", "PAB"] as const).map(laugeHansen),
+    after: laugeHansen("PER"),
+    stepLabels: ["SAD: 回外・内転", "SER: 回外・外旋", "PAB: 回内・外転", "PER: 回内・外旋"],
+    beforeLabel: "骨折前",
+    afterLabel: "PER",
+    assumptions: ["型を並べて見せるための図で、SAD から PER へ進むという意味ではない。途中の段階は描いていない", "骨折線の位置と向き、骨片と足のずれ", "骨が折れる形で描いた。同じ段階で、骨の代わりに靱帯が切れることもある", "前下脛腓靱帯のほかの靱帯は描いていない"],
+    en: {
+      name: "Lauge-Hansen classification of ankle fractures (left)",
+      summary: "Four types combine the position of the foot at injury (supination or pronation) with the direction of the force (adduction, abduction or external rotation). Each is drawn at its final stage, seen from the front. Separated fragments are yellow and the anterior inferior tibiofibular ligament is red.",
+      points: ["SAD (supination-adduction, 2 stages): 1 low transverse fracture of the lateral malleolus or lateral ligament tear, 2 vertical fracture of the medial malleolus", "SER (supination-external rotation, 4 stages): 1 anterior inferior tibiofibular ligament, 2 spiral fracture of the lateral malleolus at joint level, 3 posterior inferior tibiofibular ligament or posterior malleolus, 4 medial malleolus or deltoid ligament", "PAB (pronation-abduction, 3 stages): 1 medial malleolus or deltoid ligament, 2 anterior inferior tibiofibular ligament, 3 transverse, often comminuted, fibular fracture just above the joint", "PER (pronation-external rotation, 4 stages): 1 medial malleolus or deltoid ligament, 2 anterior inferior tibiofibular ligament, 3 fibular fracture above the joint, 4 posterior inferior tibiofibular ligament or posterior malleolus", "Rough match with the Weber classification: A is SAD, B is SER and some PAB, C is PER and some PAB", "In a series of 3,616 classified fractures, SER made up 36%, SAD 34%, PER 18% and PAB 12%", "Studies disagree on whether the fracture pattern predicts ligament injury. A comparison of 300 fractures with MRI found 94% agreement, but others found many mismatches"],
+      steps: ["SAD: supination-adduction", "SER: supination-external rotation", "PAB: pronation-abduction", "PER: pronation-external rotation"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "PER",
+      assumptions: ["The types are shown side by side; an injury does not progress from SAD to PER. Intermediate stages are not drawn", "The position and direction of the fracture lines, and the displacement of the fragments and foot", "The bony form is drawn. At the same stage a ligament may tear instead of the bone", "Ligaments other than the anterior inferior tibiofibular ligament are not drawn"],
     },
   },
   {

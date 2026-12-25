@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `lauge-hansen-classification`, `hamada-classification` and `eaton-classification`, and the `cmcSpurs` bone spurs of the thumb carpometacarpal joint.
 - Classification cases `sanders-classification`, `herring-classification` and `arco-classification`. `SectionSpec.turn` turns a coronal or sagittal cut about the vertical axis.
 - Classification cases `young-burgess-classification`, `meyers-mckeever-classification` and `lichtman-classification`.
 - Classification cases `vancouver-classification`, `pipkin-classification` and `crowe-classification`, the `croweL` overlay, and `proximal` on `hipStem` / `hipHead`.

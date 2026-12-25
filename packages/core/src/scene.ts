@@ -521,6 +521,7 @@ export type ImplantSpec =
   | { kind: "trapeziumScrew"; side: Side; index: 1 | 2 } // 大菱形骨の割れ目をまたぐヘッドレススクリュー
   | { kind: "weilScrew"; side: Side } // ワイル骨切りを留めるスクリュー
   | { kind: "plantarPlateSutures"; side: Side } // 足底板を基節骨へ縫い付ける糸
+  | { kind: "cmcSpurs"; side: Side; size: number } // 母指 CM 関節の縁の骨棘。size: 半径の目安 (mm)
   | { kind: "sttSpurs"; side: Side } // STT 関節の縁の骨棘
   | { kind: "sttStaple"; side: Side; at: "trapezium" | "trapezoid" } // STT 関節の固定に使うステープル
   | { kind: "sttFiller"; side: Side; graft?: boolean } // 舟状骨の遠位を切り取ったすき間に詰めた腱 (graft は固定に使う移植骨)
