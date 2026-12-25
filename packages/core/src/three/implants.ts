@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { CLEFT_WIRES } from "../cleftHand";
 import { CROWN, MENISCAL_SPECKS, TRANSVERSE_LIGAMENT } from "../crystalDeposits";
 import { type FemoralCutaneousStage, INGUINAL_LIGAMENT, LFCN, LFCN_CROSSING, LIGAMENT_CUT } from "../lateralFemoralCutaneous";
 import { SCAPULOTHORACIC_BURSA } from "../scapulothoracic";
@@ -1445,6 +1446,8 @@ export class Implants {
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
       case "tibialPhysisPin":
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
+      case "cleftWires":
+        return this.addCleftWires(ctx, spec.side);
       case "pollexWire":
         return this.addPollexWire(ctx, spec.side);
       case "centralizationWire":
@@ -3693,6 +3696,16 @@ export class Implants {
     [depth.renderOrder, skin.renderOrder] = [1, 2];
     g.add(depth, skin);
     this.attach(ctx, `finger2_${side}`, ctx.local(`finger2_mp_${side}`), g);
+  }
+
+  /** 裂手で、移した示指の中手骨を中指の中手骨の底へ留める鋼線 */
+  private addCleftWires(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `metacarpal3_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `cleft-wires-${side}`;
+    for (const [a, b] of CLEFT_WIRES) g.add(cylinderBetween(v3(fromLocal(f, a)), v3(fromLocal(f, b)), 0.55, this.materials.rod));
+    this.attach(ctx, `metacarpal3_${side}`, fromLocal(f, [-11.4, -76, 5]), g);
   }
 
   /** 示指の母指化術の鋼線 */

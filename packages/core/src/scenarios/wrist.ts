@@ -1,3 +1,4 @@
+import { type CleftStage, cleftHand } from "../cleftHand";
 import type { GlomusStage } from "../glomusTumor";
 import { amputatedRing, type ConstrictionStage } from "../constrictionRing";
 import { type BlauthType, hypoplasticThumb, pollicizedIndex } from "../pollicization";
@@ -330,6 +331,10 @@ const glomus = (stage: GlomusStage): SceneSpec => ({ pitch: 50, soft: none, join
 const constriction = (stage: ConstrictionStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "constrictionRing", side: "L", constriction: stage }], ...(stage === "amputated" && { fractures: [amputatedRing("L")], showResected: false }) });
 const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "syndactyly", side: "L", syndactyly: stage }] });
 
+/** 裂手 (左) */
+const cleft = (stage: CleftStage): SceneSpec => ({ soft: none, showResected: false, fractures: cleftHand("L", stage), ...(stage === "closed" && { ghost: ["metacarpal2_L", "metacarpal3_L"], implants: [{ kind: "cleftWires", side: "L" }] }) });
+/** 手術では、移す示指に色を付ける */
+const CLEFT_TINT: SceneSpec["tint"] = { metacarpal2_L: "#f0bd8c", finger2_L: "#f0bd8c" };
 /** 母指形成不全 (左)。手のひらの側から見る */
 const HYPOPLASIA_FOCUS = ["radial_styloid_L", "metacarpal3_head_L", "finger2_pip_L", "finger5_mp_L", "fdp14_L"];
 const hypoplasia = (type: BlauthType): SceneSpec => ({ soft: none, showResected: false, fractures: hypoplasticThumb("L", type), ...(type === "4" && { jointLigaments: [{ kind: "floatingThumb", side: "L" }] }) });
@@ -2046,6 +2051,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery (type 2)",
       afterLabel: "After both operations",
       assumptions: [STEP_ASSUMPTION_EN, "The width removed, the angle and size of the Z-plasties, which half is done first, and how fast the swelling settles", "The digital nerves and vessels and the fat and fascia flap are not drawn", "Drawn with adult bones"],
+    },
+  },
+  {
+    id: "cleft-hand",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "裂手 (左、中指の列の欠損)",
+    name_en: "Cleft hand (left, absent middle ray)",
+    summary: "生まれつき手の真ん中の列 (指と中手骨) が育たず、V 字の深いすき間ができる。左手を甲の側から見た図で、中指の列が中手骨の底だけを残して欠けている。",
+    points: [
+      "9 万人の出生に 1 人ほど。中指だけが短い軽いものから、何本もの指がないものまである",
+      "常染色体顕性 (優性) で伝わることが多く、足の裂足を伴うことがある。ほかの臓器の病気を伴う症候群もある",
+      "すき間の両わきの指が合指症になることや、すき間の底に横向きの骨ができることがある。横向きの骨は、成長とともにすき間を広げる",
+      "Manske–Halikis 分類は、母指と示指の間の広さで分ける (I: 正常、II: 狭い、III: 合指、IV: すき間とつながる、V: なくなる)。手術の方法を選ぶときに役立つ",
+      "見た目に比べて手はよく使える。Flatt は「機能の勝利、社会的には不幸」と表した",
+    ],
+    groups: GROUPS,
+    focus: HYPOPLASIA_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: { soft: none },
+    after: cleft("cleft"),
+    beforeLabel: "正常",
+    afterLabel: "裂手",
+    assumptions: ["中指の列だけが欠けた形を選んだ。残る中手骨の底の長さ、わきの指の傾きは推定", "皮膚は描いていない。実際のすき間の深さと、母指と示指の間の狭さは皮膚の形で決まる", "大人の骨の形で描いた"],
+    en: {
+      name: "Cleft hand (left, absent middle ray)",
+      summary: "The central ray of the hand (finger and metacarpal) fails to form, leaving a deep V-shaped cleft. The left hand is seen from the back. Only the base of the middle metacarpal remains.",
+      points: [
+        "It occurs in about 1 in 90,000 births and ranges from a short middle finger to several missing fingers",
+        "It is often inherited as an autosomal dominant trait and can come with a cleft foot. Some forms are part of a syndrome that affects other organs",
+        "The fingers beside the cleft can be joined (syndactyly), and a transverse bone can lie in the floor of the cleft and widen it as the child grows",
+        "The Manske–Halikis classification follows the thumb web (I: normal, II: narrow, III: syndactyly, IV: merged with the cleft, V: absent) and helps in choosing the operation",
+        "The hand works far better than it looks. Flatt called it “a functional triumph but a social disaster”",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Cleft hand",
+      assumptions: ["A hand missing only the middle ray was chosen. The length of the remaining base and the lean of the fingers beside it are estimates", "Skin is not drawn. The real depth of the cleft and width of the thumb web depend on the skin", "Adult bones are used"],
+    },
+  },
+  {
+    id: "cleft-hand-reconstruction",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "裂手の再建 (左、示指の移動)",
+    name_en: "Cleft hand reconstruction (left, index transposition)",
+    summary: "示指 (橙) の中手骨を底で切り、中指の中手骨の底へ移してすき間を閉じる。母指と示指の間は広がる。Snow–Littler 法の骨の部分を、左手の甲の側から見た図。",
+    points: [
+      "変形が進むとき (合指や横向きの骨があるとき)、母指と示指の間が狭くて使えないとき、母指がないときに手術を考える",
+      "すき間の皮膚を皮弁として起こし、広がった母指と示指の間へ移す。皮弁の先の血の流れが悪くなることがある",
+      "示指と環指の間の靱帯を作り直し、すき間がまた開くのを防ぐ",
+      "移した示指は、向きが回らないように鋼線で留める。回ると、握ったときに指が重なる",
+      "皮弁の壊死を減らすために、切り方を変えた方法 (三浦法や Upton の方法) もある",
+    ],
+    groups: GROUPS,
+    focus: HYPOPLASIA_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: { ...cleft("cleft"), tint: CLEFT_TINT },
+    steps: () => [{ ...cleft("moved"), tint: CLEFT_TINT }],
+    after: { ...cleft("closed"), tint: CLEFT_TINT },
+    stepLabels: ["示指を中指の底へ移す", "すき間を閉じて鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "中手骨を切る高さ、鋼線の本数と向き", "皮弁、作り直す靱帯、腱と神経は描いていない", "大人の骨の形で描いた"],
+    en: {
+      name: "Cleft hand reconstruction (left, index transposition)",
+      summary: "The index metacarpal (orange) is cut at its base and moved onto the base of the middle metacarpal. This closes the cleft and widens the thumb web. The bony part of the Snow–Littler procedure is shown from the back of the left hand.",
+      points: [
+        "Surgery is considered when the deformity is progressing (syndactyly or a transverse bone), when the thumb web is too narrow to use or when the thumb is absent",
+        "Skin from the cleft is raised as a flap and moved into the widened thumb web. The tip of the flap can lose its blood supply",
+        "The ligament between the index and ring fingers is rebuilt so that the cleft does not reopen",
+        "The index finger is pinned with wires so that it does not rotate. If it does, the fingers overlap in a fist",
+        "The Miura and Upton techniques change the skin incisions to reduce flap necrosis",
+      ],
+      steps: ["Move the index onto the middle metacarpal base", "Close the cleft and pin"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the metacarpal cut and the number and direction of the wires", "The skin flaps, rebuilt ligament, tendons and nerves are not drawn", "Adult bones are used"],
     },
   },
   {

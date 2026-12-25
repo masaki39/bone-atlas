@@ -55,6 +55,7 @@
 | `constrictionRing.ts` | 絞扼輪症候群の指の皮膚 (輪のくびれ・むくみ・先の癒合・断端) と、切る線・縫った線。皮膚の筒は `syndactyly.ts` と共有 |
 | `glomusTumor.ts` | 環指の爪・爪床と、爪の下のグロムス腫瘍、縦に切り開いた傷。指先のランドマークもここ |
 | `triggerThumb.ts` | 小児の強剛母指の長母指屈筋腱・こぶ・3 つの滑車・橈側の指神経。IP 関節の角度に合わせて、腱とこぶが一緒に動く |
+| `cleftHand.ts` | 裂手の欠ける骨と指の傾き、示指を中指の中手骨へ移す動きと鋼線 |
 | `fibularHemimelia.ts` | 腓骨列欠損 (Achterman–Kalamchi 分類) の腓骨の残り方、脛骨の短さと曲がり、足の傾き |
 | `crystalDeposits.ts` | 偽痛風の石灰化の粒 (歯突起のまわりと半月板)、環椎横靱帯の通り道 |
 | `lateralFemoralCutaneous.ts` | 外側大腿皮神経と鼠径靱帯の通り道 (推定。`structures` の腸骨筋と縫工筋の前)、靱帯を開く範囲 |

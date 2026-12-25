@@ -1451,6 +1451,11 @@
 | 腓骨列欠損の Achterman–Kalamchi 分類 | Ia: 上の端が脛骨の成長軟骨より低く、下の成長軟骨が距骨の滑車より高い。Ib: 上の 30〜50% がない。II: 腓骨がない | 一致 (Ib・II は全文、Ia は検索の抜粋。原典 1979 年は未照合) | [PMC5730483](https://pmc.ncbi.nlm.nih.gov/articles/PMC5730483/)・[PMC8229539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8229539/) | `fibular-hemimelia-classification` |
 | 同 頻度と合併 | 1/13.5 万〜1/5 万の出生。脛骨の短縮と前内側への曲がり、膝の外反、十字靱帯の形成不全、足根骨の癒合、外側列の欠損。足の変形と脚長差は腓骨の残り方では決まらない | 一致 (全文) | [PMC8229539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8229539/)・[PMC4902376](https://pmc.ncbi.nlm.nih.gov/articles/PMC4902376/) | `fibular-hemimelia-classification` |
 | 同 図の形 | 腓骨の長さ 84%、欠損 40%、脛骨の短縮 8・16・30 mm、外反 0・4・14°、足の外反 0・8・16° と尖足 18° | 推定 | — | `fibular-hemimelia-classification` |
+| 裂手 | 9 万人の出生に 1 人、常染色体顕性、裂足や症候群の合併、すき間の両わきの合指と横向きの骨、Flatt の言葉 | 一致 (全文) | [PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/)・[PMC11773466](https://pmc.ncbi.nlm.nih.gov/articles/PMC11773466/) | `cleft-hand` |
+| 裂手の Manske–Halikis 分類 | 母指と示指の間の広さで I〜V に分ける | 一致 (検索の抜粋。原典は未照合) | [PMC6900689](https://pmc.ncbi.nlm.nih.gov/articles/PMC6900689/)・[PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/) | `cleft-hand` |
+| 裂手の手術 | 変形の進行・使えない第1指間・母指の欠損で考える。Snow–Littler 法は中指の列を除き、示指を中指の中手骨へ移して第1指間を広げる。皮弁の壊死を減らす三浦法・Upton の変法 | 一致 (全文) | [PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/)・[PMC11773466](https://pmc.ncbi.nlm.nih.gov/articles/PMC11773466/) | `cleft-hand-reconstruction` |
+| 同 靱帯の作り直しと回旋の注意 | 示指と環指の間の靱帯を作り直す。鋼線で回旋を防ぐ | 未照合 | — | `cleft-hand-reconstruction` |
+| 裂手の図の形 | 残る底の長さ、指の傾き、切る高さ、鋼線の本数と向き | 推定 | — | `cleft-hand` `cleft-hand-reconstruction` |
 
 ## 作者が確認した推定値
 

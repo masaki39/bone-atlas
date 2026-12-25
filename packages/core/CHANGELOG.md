@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `cleft-hand` and `cleft-hand-reconstruction`: an absent middle ray and index transposition (Snow–Littler).
 - `fibular-hemimelia-classification`: Achterman–Kalamchi types Ia, Ib and II.
 - `crowned-dens` and `knee-pseudogout`: calcium pyrophosphate deposits around the dens and in the menisci.
 - `meralgia-paresthetica` and `lfcn-decompression`: the lateral femoral cutaneous nerve under the inguinal ligament, with the real left iliacus and sartorius as new structures (`iliacus_L`, `sartorius_L`).
