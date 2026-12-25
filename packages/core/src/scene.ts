@@ -1,3 +1,4 @@
+import type { GoutallierStage, SchizasGrade } from "./crossSection";
 import type { CamptodactylyStage } from "./camptodactyly";
 import type { MacrodactylyStage } from "./macrodactyly";
 import type { FemoralCutaneousStage } from "./lateralFemoralCutaneous";
@@ -569,6 +570,8 @@ export type ImplantSpec =
   | { kind: "fourCornerGraft"; side: Side } // 四隅固定術で骨のすき間に詰める移植骨
   | { kind: "tubercleScrew"; side: Side; index: 1 | 2 } // 脛骨結節の裂離骨折を前から後ろへ留めるスクリュー
   | { kind: "tibialPhysisPin"; side: Side; index: 1 | 2 } // 脛骨近位骨端線損傷を、骨幹端の内側 (1) と外側 (2) から留める鋼線
+  | { kind: "canalSection"; grade: SchizasGrade } // L4/5 の輪切りに描く硬膜管・馬尾・黄色靱帯・脂肪 (Schizas 分類)。入れる物ではなく体の一部
+  | { kind: "cuffSection"; stage: GoutallierStage } // 左の肩甲骨の輪切りに描く棘上筋と脂肪 (Goutallier 分類)。これも体の一部
   | { kind: "physealBar"; side: Side; fat?: boolean } // 大腿骨遠位の成長軟骨の外側をまたぐ骨の橋 (fat: 橋を削った穴に詰めた脂肪)。成長軟骨の残りは growthPlate の femurBar
   | { kind: "ringFdpAnchor" | "ringFdpSuture"; side: Side } // 薬指の深指屈筋腱の付け直し: 末節骨のアンカーと、腱に掛けた糸
   | { kind: "tricepsTunnels" | "tricepsSutures"; side: Side } // 上腕三頭筋腱の縫着: 肘頭を貫いて交差する 2 本の孔 / 腱にかがって孔に通し、尺骨のうしろで結ぶ糸

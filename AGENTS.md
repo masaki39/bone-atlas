@@ -65,6 +65,7 @@
 | `risser.ts` | Risser サイン。腸骨稜の縁に沿った帯を骨端に見立て、前から後ろへ骨化した所に色を付ける |
 | `ciernyMader.ts` | 骨髄炎の Cierny–Mader 分類。脛骨の輪切りで、髄腔と見立てた柱と、感染した範囲に色を付ける |
 | `dorr.ts` | 大腿骨近位の髄腔の Dorr 分類。前の半分を外し、髄腔と見立てた所に色を付ける。幅は CC 比に合わせる |
+| `crossSection.ts` | 輪切りの上に薄い板で描く軟部組織の多角形。Schizas 分類 (硬膜管・根・黄色靱帯・脂肪) と Goutallier 分類 (棘上筋の束と脂肪)。描くのは `three/implants.ts` の `addPlanar` |
 | `nashMoe.ts` | 側弯の椎体の回旋をみる Nash–Moe 法。L1 を透かして回し、左右の椎弓根に色を付ける |
 | `icrs.ts` | 軟骨の傷の ICRS 分類。大腿骨内側顆の面から内側を軟骨と見立てて色を付け、厚さに対する傷の深さを見せる (前額断) |
 | `hemophilicKnee.ts` | 血友病性関節症の膝 (Arnold–Hilgartner 分類)。骨端の太り、嚢胞、顆間窩の広がり、すき間の狭まり。前額断で見せる |

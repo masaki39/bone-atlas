@@ -1,3 +1,4 @@
+import { canalSection, supraspinatusSection, SUPRASPINATUS_X, type GoutallierStage, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
 import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
@@ -531,6 +532,11 @@ export class Implants {
     retinaculum: new THREE.MeshStandardMaterial({ color: 0xdfe6ea, roughness: 0.6, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false }), // 中の神経が見えるように透かす
     plantar: MATERIALS.plantar(),
     coalition: MATERIALS.coalition(),
+    csf: new THREE.MeshStandardMaterial({ color: 0x9fd3ee, roughness: 0.8 }),
+    rootlet: new THREE.MeshStandardMaterial({ color: 0x6f6a78, roughness: 0.8 }),
+    thickFlavum: new THREE.MeshStandardMaterial({ color: 0xc47a3a, roughness: 0.8 }),
+    bulgingDisc: new THREE.MeshStandardMaterial({ color: 0x7ea6a0, roughness: 0.8 }),
+    muscleSection: new THREE.MeshStandardMaterial({ color: 0xa8483f, roughness: 0.8 }),
     fat: MATERIALS.fat(),
     vacuum: MATERIALS.vacuum(),
     pulley: MATERIALS.pulley(),
@@ -1488,6 +1494,10 @@ export class Implants {
         return this.addTricepsTunnels(ctx, spec.side);
       case "tricepsSutures":
         return this.addTricepsSutures(ctx, spec.side);
+      case "canalSection":
+        return this.addCanalSection(ctx, spec.grade);
+      case "cuffSection":
+        return this.addCuffSection(ctx, spec.stage);
       case "physealBar":
         return this.addPhysealBar(ctx, spec.side, !!spec.fat);
       case "metaphysealScrew":
@@ -5085,6 +5095,45 @@ export class Implants {
     g.userData.axis = out.clone();
     g.add(mesh);
     this.attach(ctx, bone, a.toArray(), g);
+  }
+
+  /** 輪切りの面のすぐ下に、薄い板を重ねて描く。横・縦の軸と、重ねる順 (大きいほど上) を渡す */
+  private addPlanar(ctx: SceneContext, bone: string, name: string, origin: THREE.Vector3, [x, y]: [THREE.Vector3, THREE.Vector3], layers: { shapes: Point2[][]; material: THREE.Material }[]): void {
+    const down = x.clone().cross(y);
+    const basis = new THREE.Matrix4().makeBasis(x, y, down);
+    layers.forEach(({ shapes, material }, i) => {
+      if (!shapes.length) return;
+      const geometry = new THREE.ExtrudeGeometry(shapes.map((p) => new THREE.Shape(p.map(([a, b]) => new THREE.Vector2(a, b)))), { depth: 0.6, bevelEnabled: false });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.quaternion.setFromRotationMatrix(basis);
+      mesh.position.copy(origin).addScaledVector(down, 0.1 + 0.15 * (layers.length - 1 - i));
+      mesh.name = `${name}-${i + 1}`;
+      this.attach(ctx, bone, origin.toArray(), mesh);
+    });
+  }
+
+  /** L4/5 の高さの硬膜管の輪切り。シナリオの section (L4_inf_post の 1 mm 上) に合わせる */
+  private addCanalSection(ctx: SceneContext, grade: SchizasGrade): void {
+    const at = ctx.atlas.landmarks.get("L4_inf_post")?.position;
+    if (!at) return;
+    const s = canalSection(grade);
+    const dots = s.rootlets.map(([x, z]) => Array.from({ length: 14 }, (_, i): Point2 => [x + 0.66 * Math.cos((i / 7) * Math.PI), z + 0.66 * Math.sin((i / 7) * Math.PI)]));
+    this.addPlanar(ctx, "L4", "canal-section", new THREE.Vector3(0, at[1] + 1, 0), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)], [
+      { shapes: [s.canal], material: this.materials.fat },
+      { shapes: [s.disc], material: this.materials.bulgingDisc },
+      { shapes: [s.flavum], material: this.materials.thickFlavum },
+      { shapes: [s.sac], material: s.rootlets.length ? this.materials.csf : this.materials.rootlet },
+      { shapes: dots, material: this.materials.rootlet },
+    ]);
+  }
+
+  /** 左の棘上筋の輪切り。シナリオの section (x = SUPRASPINATUS_X) に合わせる */
+  private addCuffSection(ctx: SceneContext, stage: GoutallierStage): void {
+    const s = supraspinatusSection(stage);
+    this.addPlanar(ctx, "scapula_L", "cuff-section", new THREE.Vector3(SUPRASPINATUS_X, 0, 0), [new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)], [
+      { shapes: [s.fat], material: this.materials.fat },
+      { shapes: s.muscle, material: this.materials.muscleSection },
+    ]);
   }
 
   /** 成長軟骨の外側をまたぐ骨の橋 (骨の面からすこしはみ出させる)。fat: 橋を削った穴に詰めた脂肪 */

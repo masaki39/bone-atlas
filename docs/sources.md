@@ -1582,6 +1582,11 @@
 | Nash–Moe 法のグレード | 椎体を 6 等分し、3 で中央、4 で中央を越える | 一致 (原著の抜粋)。凸側の半分を 3 等分と書く文献もあるが同じ区画 | [原著 (1969)](https://typeset.io/pdf/a-study-of-vertebral-rotation-16s5lf60i1.pdf)・[Bentham Open](https://www.benthamopen.com/FULLTEXT/TOORTHJ-11-1500/FIGURE/F2) | `nash-moe-classification` |
 | Nash–Moe 法の限界 | グレード 0 でも CT で 11° まで回旋、30° を超えると見にくい | 一致 (全文) | [PMC2587463](https://pmc.ncbi.nlm.nih.gov/articles/PMC2587463/) | `nash-moe-classification` |
 | Haraguchi 分類・Nash–Moe 法の図の形 | 骨折線の位置、骨片の大きさとずれ、グレードごとの回旋の角度 | 推定 | — | `haraguchi-classification` `nash-moe-classification` |
+| Schizas 分類の定義 | A は脳脊髄液が豊富、B は根が全体を埋めるが見分けられる、C は見分けられず後ろの脂肪は残る、D は脂肪も消える | 一致 (全文)。原著 (2010) は未照合 | [PMC7171740](https://pmc.ncbi.nlm.nih.gov/articles/PMC7171740/) | `schizas-classification` |
+| Schizas 分類の一致 | 16 人で、読み手の間 κ = 0.44、同じ人で 0.65 | 一致 (抄録) | [S1888441522002867](https://www.sciencedirect.com/science/article/pii/S1888441522002867) | `schizas-classification` |
+| Goutallier 分類の定義 | 脂肪なし・すじ状・筋のほうが多い・同じ・脂肪のほうが多い | 一致 (全文)。原著 (1994) は未照合 | [PMC7372701](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372701/)・[PMC4345160](https://pmc.ncbi.nlm.nih.gov/articles/PMC4345160/) | `goutallier-classification` |
+| Goutallier 分類の使い方と一致 | 3 以上は修復の相対的な禁忌と考えられる、κ = 0.178 と 0.634 | 一致 (全文) | [PMC10939010](https://pmc.ncbi.nlm.nih.gov/articles/PMC10939010/)・[PMC7372701](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372701/) | `goutallier-classification` |
+| Schizas 分類・Goutallier 分類の図の形 | 硬膜管・根・靱帯の大きさ、断面で脂肪が占める割合、筋の束の並び | 推定 | — | `schizas-classification` `goutallier-classification` |
 
 ## 作者が確認した推定値
 
