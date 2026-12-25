@@ -17,6 +17,7 @@ import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type Ou
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
+import { gutterAdhesions, type KneeContracture, patellarTendonPath, POUCH_ADHESION, quadricepsPath, shaftAdhesions } from "../kneeContracture";
 import { BURSOSCOPY, prepatellarBursaPoint, type PrepatellarBursaState, prepatellarShape } from "../prepatellarBursa";
 import { olecranonBursaPoint, OLECRANON_BURSA, type OlecranonBursaState } from "../olecranonBursa";
 import { type TophusState, tophusLobes, tophusRadius } from "../tophus";
@@ -519,6 +520,8 @@ export class Implants {
     synovium: MATERIALS.synovium(),
     sheathPus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.4, transparent: true, opacity: 0.62, depthWrite: false }),
     irrigation: new THREE.MeshStandardMaterial({ color: 0x4aa3d8, roughness: 0.35 }),
+    /** 癒着 (かたい線維の膜とすじ) */
+    adhesion: new THREE.MeshStandardMaterial({ color: 0xe7a08f, roughness: 0.75 }),
     bursa: new THREE.MeshStandardMaterial({ color: 0xd98a7c, roughness: 0.35, transparent: true, opacity: 0.5, depthWrite: false }),
     bursaFluid: new THREE.MeshStandardMaterial({ color: 0xe6b04e, roughness: 0.4 }),
     tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8 }),
@@ -1833,6 +1836,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "kneeContracture":
+        return this.addKneeContracture(ctx, spec.side, spec.contracture ?? { angle: 0, stage: "free" });
       case "prepatellarBursa":
         return this.addPrepatellarBursa(ctx, spec.side, spec.prepatellar ?? "normal");
       case "flexorSheath":
@@ -3586,6 +3591,40 @@ export class Implants {
     if (state !== "normal") layer(0.86, this.materials.bursaFluid);
     layer(1, this.materials.bursa);
     this.attach(ctx, `ulna_${side}`, fromLocal(f, OLECRANON_BURSA[state].center), g);
+  }
+
+  /** 膝の拘縮。曲げた膝に巻き付く大腿四頭筋と膝蓋腱、骨と筋・膝蓋骨をつなぐ癒着 (形と場所は推定) */
+  private addKneeContracture(ctx: SceneContext, side: Side, { angle, stage }: KneeContracture): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const at = (p: Local) => fromLocal(f, p);
+    const g = new THREE.Group();
+    g.name = `knee-contracture-${side}`;
+    const across = v3(f.left);
+    const band = (q: { p: Local; w: number; h: number }[], material: THREE.Material, end: [number, number]) => g.add(new THREE.Mesh(bellyTube(q.map((x) => ({ ...x, p: v3(at(x.p)) })), across, end, 1, 400), material));
+    const quad = quadricepsPath(angle, stage === "lifted" ? 9 : 0).reverse();
+    // 厚みが 5 mm より薄い所を腱にする
+    const split = quad.findIndex((x) => x.h < 5);
+    band(quad.slice(0, split + 1), this.materials.muscle, [4, 20]);
+    band(quad.slice(split - 1).map((x, i) => (i ? x : { ...x, w: x.w * 0.9, h: x.h * 0.9 })), this.materials.tendon, [20, 3]);
+    band(patellarTendonPath(angle), this.materials.tendon, [3, 3]);
+    const strand = ([a, b]: [Local, Local], i: number) => {
+      const mid = a.map((x, k) => (x + b[k]) / 2 + (k === 0 ? 1.5 : 0)) as Local;
+      const r = 1.6 + 0.5 * Math.sin(i * 1.9);
+      g.add(new THREE.Mesh(buildTube([a, mid, b].map((p) => v3(at(p))), [r * 2.6, r, r * 2.8], 14), this.materials.adhesion));
+    };
+    if (stage === "stuck") {
+      gutterAdhesions(angle).forEach(strand);
+      const { center, radii } = POUCH_ADHESION;
+      const geom = new THREE.SphereGeometry(1, 40, 28);
+      const pos = geom.getAttribute("position");
+      const flip = side === "R" ? -1 : 1;
+      for (let k = 0; k < pos.count; k++) pos.setXYZ(k, ...at([center[0] + pos.getX(k) * flip * radii[0], center[1] + pos.getY(k) * radii[1], center[2] + pos.getZ(k) * radii[2]]));
+      geom.computeVertexNormals();
+      g.add(new THREE.Mesh(geom, this.materials.adhesion));
+    }
+    if (stage === "stuck" || stage === "joint") shaftAdhesions().forEach(strand);
+    this.attach(ctx, `femur_${side}`, at([15, 120, 5]), g);
   }
 
   /** 膝蓋骨の前、皮膚のすぐ下の滑液包と、摘出に使う内視鏡・シェーバー (位置と大きさは推定) */
