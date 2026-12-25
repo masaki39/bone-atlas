@@ -1,3 +1,4 @@
+import type { PiriformisState } from "../piriformis";
 import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
@@ -74,6 +75,8 @@ const gluteus = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ 
 /** 外側型の弾発股 (左)。外側から見る。bent: 股関節を曲げた位置 */
 const snapping = (bent: boolean, state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", { flexion: bent ? SNAP_FLEXION : 0 })], jointLigaments: [{ kind: "snappingBand", side: "L", moved: bent, ...state }] });
 /** ハムストリングの付着部断裂 (左)。うしろから見る */
+const PIRIFORMIS_FOCUS = ["S1_sup_post", "PSIS_L", "greater_trochanter_L", "ischial_tuberosity_L"];
+const piriformis = (state: PiriformisState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "piriformis", side: "L", piriformis: state }] });
 const HAMSTRING_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L", "femoral_shaft_dist_L"];
 const hamstrings = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "hamstrings", side: "L", torn }] });
 /** 坐骨結節の骨端の裂離 (左)。amount: 1 で受傷後、0 で整復位 */
@@ -2271,6 +2274,84 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The gap (3 mm) and the size and shape of the callus", "The length (138 mm), width and position of the plate, and the number, diameter and direction of the screws. The bone graft is not drawn"],
+    },
+  },
+  {
+    id: "piriformis-syndrome",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "梨状筋症候群 (左、深殿部症候群)",
+    name_en: "Piriformis syndrome (left, deep gluteal syndrome)",
+    summary: "坐骨神経 (黄) は骨盤の中から梨状筋の前を通り、その下の縁からお尻へ出る。太く硬くなった梨状筋が神経を押し、お尻と太ももの裏が痛む。うしろから見た図。",
+    points: [
+      "お尻の深い所の痛みと、長く座れないことが特徴。腰痛や下肢痛の 0.3〜6% とされるが、診断の基準がそろっておらず、確かな頻度は分からない",
+      "まず腰椎椎間板ヘルニアなど、腰からの坐骨神経痛を除く。これだけで決められる検査はない",
+      "股関節を曲げ、内転・内旋させて筋を伸ばすと (FAIR テスト) 痛みが出る",
+      "神経の分かれ方や筋を貫く通り方には個人差がある。変わった通り方があるだけでは、痛みの原因とは言えない",
+      "内閉鎖筋や大腿方形筋、ハムストリングの付着部のまわりで押されることもあり、まとめて深殿部症候群と呼ぶ",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: PIRIFORMIS_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: piriformis("normal"),
+    after: piriformis("tight"),
+    beforeLabel: "正常",
+    afterLabel: "梨状筋症候群",
+    assumptions: ["梨状筋と坐骨神経の通り道・太さと、太くなった量 (厚さ 1.35 倍)", "赤い部分は刺激された神経の目印で、広さは決めたもの。ほかの深い外旋筋と大殿筋は描いていない"],
+    en: {
+      name: "Piriformis syndrome (left, deep gluteal syndrome)",
+      summary: "The sciatic nerve (yellow) leaves the pelvis in front of the piriformis and appears below its lower edge. A thick, tight piriformis presses on the nerve and causes pain in the buttock and back of the thigh. Seen from behind.",
+      points: [
+        "Deep buttock pain and difficulty sitting for long are typical. It is said to cause 0.3–6% of low back and leg pain, but diagnostic criteria differ and the true frequency is not known",
+        "Sciatica from the lumbar spine, such as a disc herniation, is excluded first. No single test proves the diagnosis",
+        "Stretching the muscle by flexing, adducting and internally rotating the hip (FAIR test) brings on the pain",
+        "How the nerve divides and whether it pierces the muscle vary between people. A variant alone does not prove that it causes the pain",
+        "The nerve can also be pressed near the obturator internus, quadratus femoris or hamstring origin. Together these are called deep gluteal syndrome",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Piriformis syndrome",
+      assumptions: ["The course and size of the piriformis and sciatic nerve, and the amount of thickening (1.35 times)", "Red marks the irritated nerve; its extent was chosen for the drawing. The other deep external rotators and gluteus maximus are not drawn"],
+    },
+  },
+  {
+    id: "piriformis-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "梨状筋腱の切離と坐骨神経の除圧 (左)",
+    name_en: "Piriformis tendon release and sciatic nerve decompression (left)",
+    summary: "大転子の近くで梨状筋の腱を切り、筋をゆるめて坐骨神経への圧迫を取る。神経のまわりの癒着もはがす。",
+    points: [
+      "はじめは運動療法・薬・注射で治療する。続けても生活に困る痛みが残る人だけに考える",
+      "切開して行う方法と、内視鏡で行う方法がある。腱を切る前に、坐骨神経を見つけて守る",
+      "28 研究の総説では、合併症は切開で小さなもの 8%・大きなもの 1% 未満、内視鏡で 1% だった",
+      "手術後によくなったという報告は、対象を選んだ少人数のものが多い。よく組んだ運動療法より優れるかは分かっていない",
+    ],
+    groups: GROUPS,
+    hidden: GLUTEUS_HIDDEN,
+    focus: PIRIFORMIS_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: piriformis("tight"),
+    after: piriformis("released"),
+    beforeLabel: "手術前",
+    afterLabel: "切離後",
+    assumptions: ["梨状筋と坐骨神経の通り道・太さと、切ったあとに筋が縮む量 (25 mm)", "切る位置は大転子から約 10 mm とした。癒着・内視鏡の器具・ほかの深い外旋筋は描いていない"],
+    en: {
+      name: "Piriformis tendon release and sciatic nerve decompression (left)",
+      summary: "The piriformis tendon is cut near the greater trochanter so that the muscle slackens and no longer presses on the sciatic nerve. Scar around the nerve is freed as well.",
+      points: [
+        "Treatment starts with exercise therapy, medicine and injections. Surgery is considered only if disabling pain persists",
+        "It can be open or endoscopic. The sciatic nerve is identified and protected before the tendon is cut",
+        "In a review of 28 studies, open surgery had 8% minor and under 1% major complications, and endoscopic surgery 1%",
+        "Reports of improvement after surgery come mostly from small, selected groups. Whether it is better than structured exercise therapy is not known",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "Released",
+      assumptions: ["The course and size of the piriformis and sciatic nerve, and how far the muscle retracts after the cut (25 mm)", "The cut is placed about 10 mm from the greater trochanter. Scar, endoscopic instruments and the other deep external rotators are not drawn"],
     },
   },
   {
