@@ -1,3 +1,4 @@
+import { COUGHLIN, type CoughlinGrade } from "../fracture";
 import { haraguchiFracture, type HaraguchiType } from "../fracture";
 import { ao43Fracture } from "../fracture";
 import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eichenholtz";
@@ -71,6 +72,7 @@ const tailorsBunion: SceneSpec = { ...LITTLE_TOE, fractures: bunionette("L", { a
 const MTP: SceneSpec = { soft: none, heading: -12 };
 const MTP_FOCUS = ["metatarsal1_base_R", "hallux_neck_R", "mtp1_plate7_R"];
 const RIGID = { spur: 1, dorsiflexion: 8 };
+const coughlin = (grade: CoughlinGrade): SceneSpec => ({ ...MTP, fractures: halluxRigidus("R", COUGHLIN[grade]) });
 const rigidus: SceneSpec = { ...MTP, fractures: halluxRigidus("R", RIGID) };
 /** 痛風結節 (右の母趾の付け根) */
 const gout = (tophus?: TophusState, amount = 1): SceneSpec => ({ ...MTP, fractures: goutErosion("R", amount), ...(tophus ? { jointLigaments: [{ kind: "tophus", side: "R", tophus }] } : {}) });
@@ -3439,6 +3441,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery (erosions remain)",
       assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the tophus and the depth of the erosions are the same estimates as in the disease scenario", "How much crystal is left in the bone. Skin, nerves, tendons and closure of the capsule are not shown"],
+    },
+  },
+  {
+    id: "coughlin-shurnas-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    classification: true,
+    name_ja: "Coughlin–Shurnas 分類 (強剛母趾、右)",
+    name_en: "Coughlin–Shurnas classification of hallux rigidus (right)",
+    summary: "母趾の付け根 (MTP 関節) の関節症を、反る角度・X 線の変化・痛みで 0〜4 に分ける。右足を内側から、母趾をいちばん反らせた状態で見た図。",
+    points: ["グレード 0: 反りが 40〜60°。X 線は正常で、痛みはなく、こわばりだけ", "グレード 1: 30〜40°。背側の骨棘が主な変化で、すき間はわずかに狭い。いちばん反らせたときに痛む", "グレード 2: 10〜30°。骨棘が関節のまわりに増え、すき間が狭くなる", "グレード 3: 10° 以下。骨の中の嚢胞などが加わり、ほぼいつも痛む。ただし動かす途中では痛まない", "グレード 4: 角度と X 線はグレード 3 と同じで、動かす途中でも痛む。図の形も 3 と同じ", "骨棘を小さな傷から切り取る手術の報告では、グレード 1 は固定術に進んだ人がなく、グレード 2・3 は 65 足のうち 7 足が進んだ"],
+    groups: GROUPS,
+    focus: MTP_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: { ...MTP, fractures: halluxRigidus("R", { dorsiflexion: 65, close: -1.5 }) },
+    steps: () => ([0, 1, 2, 3] as const).map(coughlin),
+    after: coughlin(4),
+    stepLabels: ["グレード 0: 40〜60°", "グレード 1: 30〜40°", "グレード 2: 10〜30°", "グレード 3: 10° 以下", "グレード 4: 途中でも痛む"],
+    beforeLabel: "正常 (よく反る)",
+    afterLabel: "グレード 4: 途中でも痛む",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "母趾を反らせた角度 (正常 65°、グレード順に 50°・35°・20°・8°・8°)。分類の範囲の中から選んだ値で、このモデルのもとの向きから測った", "骨棘の大きさと、関節のすき間の狭まり", "骨頭の平らな変形、骨の中の嚢胞、骨の硬化、種子骨の変化、軟骨は描いていない"],
+    en: {
+      name: "Coughlin–Shurnas classification of hallux rigidus (right)",
+      summary: "Arthritis at the base of the big toe (MTP joint) is graded 0 to 4 by how far the toe bends up, the radiographic changes and the pain. The right foot is seen from the inner side with the toe bent up as far as it goes.",
+      points: ["Grade 0: the toe bends up 40 to 60°. Radiographs are normal and there is stiffness without pain", "Grade 1: 30 to 40°. A dorsal spur is the main finding and the joint space is slightly narrow. It hurts at the end of the bend", "Grade 2: 10 to 30°. Spurs surround the joint and the joint space narrows", "Grade 3: 10° or less. Cysts in the bone are added and the pain is nearly constant, but not in the middle of the movement", "Grade 4: the same angle and radiographs as grade 3, with pain in the middle of the movement as well. The drawing is the same as for grade 3", "In a report of spur removal through small incisions, no grade 1 patient went on to fusion, compared with 7 of 65 feet with grade 2 or 3"],
+      steps: ["Grade 0: 40 to 60°", "Grade 1: 30 to 40°", "Grade 2: 10 to 30°", "Grade 3: 10° or less", "Grade 4: pain in mid-movement"],
+      beforeLabel: "Normal (bends freely)",
+      afterLabel: "Grade 4: pain in mid-movement",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the toe is bent up (65° when normal, then 50°, 35°, 20°, 8° and 8°). The values are picked within the ranges of the grades and measured from the original direction in this model", "The size of the spurs and the narrowing of the joint space", "Flattening of the metatarsal head, bone cysts, sclerosis, sesamoid changes and cartilage are not drawn"],
     },
   },
   {

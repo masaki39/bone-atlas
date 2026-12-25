@@ -1,6 +1,6 @@
 import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
-import { ao22Fracture, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
+import { ao22Fracture, ao34Fracture, COUGHLIN, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
 import { CATTERALL_EXTENT } from "../src/fracture";
 import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
@@ -724,5 +724,19 @@ describe("型を並べる分類", () => {
   it("Fraser 分類: 関節面の骨片は、IIa が脛骨、IIb が大腿骨、IIc が両方", () => {
     const joint = (["I", "IIa", "IIb", "IIc"] as const).map((t) => fraserFracture("L", t).filter((f) => f.fragments.some((x) => x.tint === "#d9534f")).map((f) => f.bone));
     expect(joint).toEqual([[], ["tibia_L"], ["femur_L"], ["femur_L", "tibia_L"]]);
+  });
+  it("Coughlin–Shurnas 分類: 反る角度が、それぞれのグレードの範囲に入る", () => {
+    const range = [[40, 60], [30, 40], [10, 30], [0, 10], [0, 10]];
+    ([0, 1, 2, 3, 4] as const).forEach((g) => {
+      expect(COUGHLIN[g].dorsiflexion).toBeGreaterThanOrEqual(range[g][0]);
+      expect(COUGHLIN[g].dorsiflexion).toBeLessThanOrEqual(range[g][1]);
+    });
+    expect(COUGHLIN[4]).toEqual(COUGHLIN[3]);
+  });
+  it("AO/OTA 34: 骨片の数は 2・2・2・2・3・5 で、上下に離れるのは A と C", () => {
+    const of = (["A1", "B1", "B2", "C1", "C2", "C3"] as const).map((t) => ao34Fracture("L", t).fragments);
+    expect(of.map((f) => f.length)).toEqual([2, 2, 2, 2, 3, 5]);
+    const apart = of.map((f) => { const u = f.map((x) => x.shift?.[1] ?? 0); return Math.max(...u) - Math.min(...u); });
+    expect(apart.map((x) => x > 5)).toEqual([true, false, false, true, true, true]);
   });
 });

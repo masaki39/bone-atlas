@@ -1606,6 +1606,11 @@
 | Fraser 分類と成績 | II 型 27 人 (11・9・7 人)、1 年後の KOOS は IIa が IIb・IIc より良い | 一致 (全文) | [PMC7878454](https://pmc.ncbi.nlm.nih.gov/articles/PMC7878454/) | `fraser-classification` |
 | フローティングニーの開放骨折 | 59〜67% (本文は「多い」とだけ書いた) | 一致 (全文) | [PMC9249040](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249040/) | `fraser-classification` |
 | AO/OTA 22・Fraser 分類の図の形 | 骨折の高さ・向き・骨片の形とずれ | 推定 | — | `ao-22-classification` `fraser-classification` |
+| Coughlin–Shurnas 分類の定義 | 反る角度 (40〜60・30〜40・10〜30・10 以下・3 と同じ)、X 線の変化、痛み | 一致 (全文の表)。原著は未照合 | [PMC11642111](https://pmc.ncbi.nlm.nih.gov/articles/PMC11642111/) | `coughlin-shurnas-classification` |
+| Coughlin–Shurnas 分類と固定術への移行 | 低侵襲の関節唇切除術のあと、グレード 1 は 0/33、グレード 2・3 は 7/65 | 一致 (全文) | [PMC11653460](https://pmc.ncbi.nlm.nih.gov/articles/PMC11653460/) | `coughlin-shurnas-classification` |
+| 膝蓋骨骨折の AO/OTA 分類 (34) | A: 関節外、B: 縦の部分関節内 (B1 外側・B2 内側)、C: 完全関節内 (C1 単純・C2 楔・C3 多骨片) | 一致 (全文)。2018 年版の本文は未照合 | [PMC9712342](https://pmc.ncbi.nlm.nih.gov/articles/PMC9712342/) | `ao-34-classification` |
+| 膝蓋骨骨折の型の割合と治療 | 3194 例で A1 12.7%・B1 19.7%・B2 6.8%・C1 29.5%・C2 11.1%・C3 15.7%。A・B はほぼ、C は半分が保存治療 | 一致 (全文) | [PMC9712342](https://pmc.ncbi.nlm.nih.gov/articles/PMC9712342/) | `ao-34-classification` |
+| Coughlin–Shurnas 分類・AO/OTA 34 の図の形 | 骨棘の大きさ、すき間、骨折線の位置、骨片の形とずれ | 推定 | — | `coughlin-shurnas-classification` `ao-34-classification` |
 
 ## 作者が確認した推定値
 

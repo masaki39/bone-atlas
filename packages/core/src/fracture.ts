@@ -3192,6 +3192,16 @@ export function halluxRigidus(side: Side, m: { spur?: number; dorsiflexion?: num
   ];
 }
 
+export type CoughlinGrade = 0 | 1 | 2 | 3 | 4;
+/** 強剛母趾の Coughlin–Shurnas 分類の、反る角度 (分類の範囲の中の値。度)、骨棘の大きさ (0〜1) とすき間の狭まり (mm。どちらも推定) */
+export const COUGHLIN: Record<CoughlinGrade, { spur: number; dorsiflexion: number; close: number }> = {
+  0: { spur: 0, dorsiflexion: 50, close: -1.5 },
+  1: { spur: 0.4, dorsiflexion: 35, close: -1 },
+  2: { spur: 0.75, dorsiflexion: 20, close: 0 },
+  3: { spur: 1, dorsiflexion: 8, close: 1.5 },
+  4: { spur: 1, dorsiflexion: 8, close: 1.5 },
+};
+
 /** 第2趾の PIP 関節と DIP 関節の中心、固定術で切る範囲 (座標系 toe2Axis。pipeline/hammertoe.py の CUTS と同じ) */
 const TOE2_PIP: Local = [2, 0.6, 32];
 const TOE2_DIP: Local = [2.4, 0, 47.5];
@@ -4322,6 +4332,36 @@ export function distalClavicleExcision(side: Side): FractureSpec {
 export function patellaFracture(side: Side, m: { gap?: number; forward?: number; tilt?: number } = {}): FractureSpec {
   const { gap = 0, forward = 0, tilt = 0 } = m;
   return { bone: `patella_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: 0 }], pivot: [0, 0, -7], rotate: [-tilt, 0, 0], shift: [0, gap, forward] }, { planes: [] }] };
+}
+
+export type Ao34Type = "A1" | "B1" | "B2" | "C1" | "C2" | "C3";
+/**
+ * 膝蓋骨骨折の AO/OTA 分類 (34、2018 年版)。A1: 下の端の裂離 (関節外)、B1・B2: 縦の骨折で外側・内側の一部 (膝を伸ばす力は伝わる)、
+ * C1〜C3: 上下に離れる骨折で、単純・楔・多骨片。骨片の形とずれは推定
+ */
+export function ao34Fracture(side: Side, type: Ao34Type): FractureSpec {
+  const [MAIN, SECOND, THIRD, FOURTH] = AO_33_TINTS;
+  const bone = `patella_${side}`;
+  if (type === "A1") return { bone, fragments: [{ planes: SLEEVE.fleck, shift: [0, -4, 0], tint: MAIN }, { planes: [], shift: [0, 3, 0] }] };
+  if (type === "B1") return { bone, fragments: [{ planes: [{ n: [1, 0, 0], k: 9 }], shift: [3.5, 0, 0], tint: MAIN }, { planes: [] }] };
+  if (type === "B2") return { bone, fragments: [{ planes: [{ n: [-1, 0, 0], k: 9 }], shift: [-3.5, 0, 0], tint: MAIN }, { planes: [] }] };
+  const up: Omit<FragmentSpec, "planes"> = { shift: [0, 7, 1.5] };
+  const upper: FragmentSpec = { planes: [{ n: [0, 1, 0], k: 0 }], ...up };
+  const low: FragmentSpec = { planes: [], shift: [0, -1, 0], tint: MAIN };
+  if (type === "C1") return { bone, fragments: [upper, low] };
+  // 外側に底のある楔
+  const wedge: CutPlane[] = [{ n: [0.5, 0.866, 0], k: -1.5 }, { n: [0.5, -0.866, 0], k: -1.5 }];
+  if (type === "C2") return { bone, fragments: [{ planes: wedge, shift: [4.5, 3, 0], tint: SECOND }, upper, low] };
+  return {
+    bone,
+    fragments: [
+      { planes: [{ n: [0, 1, 0], k: 1 }, { n: [0.94, -0.34, 0], k: 1 }], shift: [3.5, 7.5, 1.5], tint: SECOND },
+      { planes: [{ n: [0, 1, 0], k: 1 }], shift: [-2, 7, 1.5] },
+      { planes: [{ n: [0.8, 0.6, 0], k: 1 }], shift: [5, 0.5, 0], tint: THIRD },
+      { planes: [{ n: [-0.8, 0.6, 0], k: 2 }], shift: [-4.5, 0.5, 0], tint: FOURTH },
+      { ...low, shift: [0, -3, 0] },
+    ],
+  };
 }
 
 /** スリーブ骨折ではがれる範囲: 下の端の骨のかけらと、そこから続く下半分の関節軟骨の層 (膝蓋骨の局所座標。推定) */
