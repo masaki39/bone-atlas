@@ -41,7 +41,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -1375,7 +1375,7 @@ export class Implants {
       case "supracondylarPin":
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
-        return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius", spec.crushed);
+        return this.addGrowthPlate(ctx, spec.side, spec.at ?? "radius", spec.crushed, spec.wide);
       case "femoralHeadScrew":
         return this.addHeadlessScrew(ctx, `femur_${spec.side}`, `femoral_head_screw${spec.index}`, spec.side, 3.5);
       case "accessoryNavicular":
@@ -1444,7 +1444,7 @@ export class Implants {
       case "epiphysiodesisScrews":
         return this.addEpiphysiodesisScrews(ctx, spec.side);
       case "guidedGrowthPlate":
-        return this.addGuidedGrowthPlate(ctx, spec.side, spec.bone);
+        return this.addGuidedGrowthPlate(ctx, spec.side, spec.bone, spec.lateral);
       case "ringFdpAnchor":
       case "ringFdpSuture":
         return this.addRingFdpRepair(ctx, spec.side, spec.kind === "ringFdpSuture");
@@ -4834,9 +4834,11 @@ export class Implants {
       this.attach(ctx, `${bone}_${side}`, b.toArray(), g);
     }
   }
-  private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES, crushed = false): void {
-    const { bone: name, frame, level, cells, center } = GROWTH_PLATES[at];
-    const thickness = GROWTH_PLATES[at].thickness * (crushed ? 0.45 : 1);
+  private addGrowthPlate(ctx: SceneContext, side: Side, at: keyof typeof GROWTH_PLATES, crushed = false, wide = false): void {
+    const { bone: name, frame, cells, center } = GROWTH_PLATES[at];
+    const thickness = GROWTH_PLATES[at].thickness * (crushed ? 0.45 : wide ? 3.5 : 1);
+    // 広がるのは骨幹端の側。大腿骨では上へ、脛骨では下へ厚くなる
+    const level = GROWTH_PLATES[at].level + (wide && name === "femur" ? thickness - GROWTH_PLATES[at].thickness : 0);
     const bone = `${name}_${side}`;
     const f = limbAxes(ctx.atlas, `${frame}_${side}`);
     const g = ctx.geometry?.(bone);
@@ -4863,13 +4865,14 @@ export class Implants {
   }
 
   /** 成長軟骨をまたぐ 2 穴のプレート。スクリューは骨端と骨幹端に 1 本ずつ (大きさは推定) */
-  private addGuidedGrowthPlate(ctx: SceneContext, side: Side, at: "femur" | "tibia" = "tibia"): void {
+  private addGuidedGrowthPlate(ctx: SceneContext, side: Side, at: "femur" | "tibia" = "tibia", lateral = false): void {
     const bone = `${at}_${side}`;
     const frame = limbAxes(ctx.atlas, `tibia_${side}`);
     const ids = [1, 2].map((i) => `guided_growth_screw${i}`);
     if (!frame || !ids.every((x) => ctx.atlas.landmarks.has(`${x}_${side}`))) return;
-    const screws = at === "femur" ? FEMORAL_GROWTH_SCREWS.map((s) => s.map((p) => v3(ctx.bend(bone, fromLocal(frame, p))))) : ids.map((x) => [x, `${x}_tip`].map((id) => v3(ctx.local(`${id}_${side}`))));
-    screws.forEach(([entry, end], i) => this.addLagScrewAlong(ctx, bone, entry, end, 4.5, `guided-growth-screw-${i + 1}-${side}`));
+    const fixed = lateral ? LATERAL_GROWTH_SCREWS[at] : at === "femur" ? FEMORAL_GROWTH_SCREWS : null;
+    const screws = fixed ? fixed.map((s) => s.map((p) => v3(ctx.bend(bone, fromLocal(frame, p))))) : ids.map((x) => [x, `${x}_tip`].map((id) => v3(ctx.local(`${id}_${side}`))));
+    screws.forEach(([entry, end], i) => this.addLagScrewAlong(ctx, bone, entry, end, 4.5, `guided-growth-screw-${at}${i + 1}-${side}`));
     const [[a, tip], [b]] = screws;
     const along = b.clone().sub(a);
     const length = along.length();
@@ -4888,7 +4891,7 @@ export class Implants {
     mesh.applyMatrix4(new THREE.Matrix4().makeBasis(along, wide, out).setPosition(a.clone().addScaledVector(out, 0.4)));
     mesh.updateMatrix();
     const g = new THREE.Group();
-    g.name = `guided-growth-plate-${side}`;
+    g.name = `guided-growth-plate-${at}-${side}`;
     g.userData.axis = out.clone();
     g.add(mesh);
     this.attach(ctx, bone, a.toArray(), g);

@@ -1397,6 +1397,14 @@
 | 同 手順 | 三角筋のうしろの縁から入り、小円筋への枝をたどって腋窩神経に達し、線維の束を切る | 一致 (全文) | [PMC11904118](https://pmc.ncbi.nlm.nih.gov/articles/PMC11904118/) | `quadrilateral-space-decompression` |
 | 同 成績 | 少人数の報告だけ。1 例では 6 か月でスポーツに戻った | 一致 (全文) | [PMC13121903](https://pmc.ncbi.nlm.nih.gov/articles/PMC13121903/)・[PMC11695664](https://pmc.ncbi.nlm.nih.gov/articles/PMC11695664/) | `quadrilateral-space-decompression` |
 | 同 図の形 | 筋と動脈は元データの実物。神経の通り道、線維の束の位置・幅・本数、くびれと腫れの大きさ | 推定 | — | `quadrilateral-space-syndrome` `quadrilateral-space-decompression` |
+| くる病の型と X 線 | カルシウムの不足とリンの不足。成長軟骨の幅の広がり、骨幹端の広がり・杯状のへこみ・毛羽立ち。膝の上下と尺骨遠位で目立つ | 一致 (全文) | [PMC12692988](https://pmc.ncbi.nlm.nih.gov/articles/PMC12692988/)・[PMC3313732](https://pmc.ncbi.nlm.nih.gov/articles/PMC3313732/)・[PMC11066174](https://pmc.ncbi.nlm.nih.gov/articles/PMC11066174/) | `rickets-bow-legs` |
+| くる病の脚の形 | 幼児は O 脚、年長では X 脚や片側ずつ違う形も | 一致 (全文)。系統的レビューでは O 脚 35%、X 脚 22% | [PMC3313732](https://pmc.ncbi.nlm.nih.gov/articles/PMC3313732/)・[PMC12692988](https://pmc.ncbi.nlm.nih.gov/articles/PMC12692988/) | `rickets-bow-legs` |
+| くる病の治りかた | X 線は 6〜8 週で改善。残った曲がりは 8 歳未満で軽くなりやすく、少なくとも 1 年は様子を見る | 一致 (全文)。X 線の改善は、始まりが 3〜4 週、完全に治るまで 3〜6 か月とする総説もある | [PMC7335963](https://pmc.ncbi.nlm.nih.gov/articles/PMC7335963/)・[PMC12692988](https://pmc.ncbi.nlm.nih.gov/articles/PMC12692988/)・[PMC11066174](https://pmc.ncbi.nlm.nih.gov/articles/PMC11066174/) | `rickets-bow-legs` |
+| X 連鎖性低リン血症 | 大腿骨の前への曲がりとねじれが加わる。従来の治療でも 25〜65% に手術が要る | 一致 (全文) | [PMC12692988](https://pmc.ncbi.nlm.nih.gov/articles/PMC12692988/)・[PMC7083817](https://pmc.ncbi.nlm.nih.gov/articles/PMC7083817/) | `rickets-bow-legs` |
+| くる病への成長の誘導 成績 | まっすぐになった割合は、残りの成長が 3 年より多い子で 90%、少ない子で 30%。X 脚 100%、O 脚 53% | 一致 (全文。系統的レビューの中の 1 報) | [PMC13132988](https://pmc.ncbi.nlm.nih.gov/articles/PMC13132988/) | `rickets-guided-growth` |
+| 同 直る速さと戻り | X 連鎖性低リン血症では大腿骨遠位で 15〜36% 遅い。戻りは 3.8〜41% | 一致 (全文)。41% はステープルを使った報告 | [PMC13132988](https://pmc.ncbi.nlm.nih.gov/articles/PMC13132988/) | `rickets-guided-growth` |
+| 同 薬の治療と再発 | くる病が落ち着いていないと再発が多い傾向 | 25% と 33% (全文。有意差はない) | [PMC5633063](https://pmc.ncbi.nlm.nih.gov/articles/PMC5633063/) | `rickets-guided-growth` |
+| 同 図の形 | 曲がりの角度と範囲、骨幹端の広がり、成長軟骨の厚さ、プレートとスクリューの位置 | 推定 | — | `rickets-bow-legs` `rickets-guided-growth` |
 
 ## 作者が確認した推定値
 

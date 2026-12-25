@@ -127,6 +127,8 @@ export interface FractureSpec {
   frame?: string;
   /** 骨片に分ける前に、骨を前額面で滑らかに曲げる (内反膝など)。from から to (u 座標) の間で曲がり、angle +: 遠位が外側へ (外反)。fine: 曲がる所の面を細かく割る */
   bend?: { from: number; to: number; angle: number; fine?: boolean };
+  /** bend より先に当てる、2 つ目の曲がり (大腿骨と脛骨の両方が曲がるくる病で、脛骨の曲がりに使う)。at: 支点の l 座標 */
+  bow?: { from: number; to: number; angle: number; at: number };
   /** 骨片に分ける前に、原点のまわりを前額面で滑らかに回す (寛骨臼形成不全など)。原点から from までは angle だけ回り、to で 0 になる。angle +: 上の点が内側へ */
   turn?: { from: number; to: number; angle: number };
   /**
@@ -527,7 +529,7 @@ export type ImplantSpec =
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
   | { kind: "centralizationWire"; side: Side } // 内反手の中心化術: 尺骨から第3中手骨まで通す鋼線
   | { kind: "epiphysiodesisScrews"; side: Side } // 膝の上下の成長軟骨を縦に貫き、成長を止める 4 本のスクリュー
-  | { kind: "growthPlate"; side: Side; at?: "humerus" | "femur" | "femurSplit" | "femurThrough" | "femurBar" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle"; crushed?: boolean } // 成長軟骨 (crushed: つぶれて薄くなった状態。骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
+  | { kind: "growthPlate"; side: Side; at?: "humerus" | "femur" | "femurSplit" | "femurThrough" | "femurBar" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle"; /** 広がった成長軟骨 (くる病) */ wide?: boolean; crushed?: boolean } // 成長軟骨 (crushed: つぶれて薄くなった状態。骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
   | { kind: "femoralHeadScrew"; side: Side; index: 1 | 2 } // 大腿骨頭骨折の骨片を留める、頭のないスクリュー
   | { kind: "accessoryNavicular"; side: Side; /** つなぎ目の軟骨が傷んでいる */ inflamed?: boolean } // 外脛骨 (II 型)。舟状骨結節に薄い軟骨でつながる小さな骨
   | { kind: "accessoryNavicularAnchor"; side: Side } // 外脛骨を取ったあと、後脛骨筋腱を舟状骨に縫い付けるアンカーと糸
@@ -551,7 +553,7 @@ export type ImplantSpec =
   | { kind: "physealBar"; side: Side; fat?: boolean } // 大腿骨遠位の成長軟骨の外側をまたぐ骨の橋 (fat: 橋を削った穴に詰めた脂肪)。成長軟骨の残りは growthPlate の femurBar
   | { kind: "ringFdpAnchor" | "ringFdpSuture"; side: Side } // 薬指の深指屈筋腱の付け直し: 末節骨のアンカーと、腱に掛けた糸
   | { kind: "tricepsTunnels" | "tricepsSutures"; side: Side } // 上腕三頭筋腱の縫着: 肘頭を貫いて交差する 2 本の孔 / 腱にかがって孔に通し、尺骨のうしろで結ぶ糸
-  | { kind: "guidedGrowthPlate"; side: Side; bone?: "femur" } // 脛骨近位 (bone: "femur" なら大腿骨遠位)の内側の成長軟骨をまたぐ 2 穴のプレートとスクリュー (成長を抑えて外反を治す)
+  | { kind: "guidedGrowthPlate"; side: Side; bone?: "femur"; /** 外側に置く (内反を治す) */ lateral?: boolean } // 脛骨近位 (bone: "femur" なら大腿骨遠位)の内側の成長軟骨をまたぐ 2 穴のプレートとスクリュー (成長を抑えて外反を治す)
   | { kind: "metaphysealScrew"; side: Side; index: 1 | 2 } // 大腿骨遠位の骨幹端の骨片を、成長軟骨に平行に留めるスクリュー
   | { kind: "hemiHamateScrew"; side: Side; index: 1 | 2 } // 中節骨にはめた有鈎骨の移植骨を留めるスクリュー
   | { kind: "epiphysealScrew"; side: Side } // 脛骨遠位の骨端を、成長軟骨に平行に留めるスクリュー
