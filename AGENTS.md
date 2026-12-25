@@ -53,6 +53,7 @@
 | `pollicization.ts` | 母指形成不全 (Blauth 分類) の縮めた母指の骨 (`FractureSpec.shrink`) と、示指の母指化術の向きと位置 |
 | `syndactyly.ts` | 中指と環指の合指症の皮膚 (指の筒と、その間のつながり)、切る線、皮弁、植皮の範囲 |
 | `polydactyly.ts` | 母指多指症の余った母指。同じ手の母指の骨を写して縮め、Wassel 分類の型ごとに置く。残る母指の傾きと、再建の靱帯・鋼線 |
+| `torticollis.ts` | 筋性斜頸の頭の傾きと、胸鎖乳突筋 (`structures` の実物の形) の両端が頭と胸に付いて動く割合、切り離した端の縮み |
 | `trapeziusPalsy.ts` | 僧帽筋の線維 (元データにないので推定) と、肩甲挙筋・菱形筋の付着を肩甲棘へ移す写像。3 本の筋は `structures` の実物の形を、肩甲骨の側だけ動かす |
 | `radialPalsy.ts` | 橈骨神経麻痺の手首・指の形 (`handPosture`)、指まで伸びる伸筋の腱、移す 3 本の筋の通り道。腱は骨と同じ関数で動く |
 | `rod.ts` | ロッドの曲がりをならす純関数。4 高位以上の固定で、スクリューの頭を 4 mm までロッドに合わせる |
@@ -69,7 +70,7 @@
 | `scenarios/upperCervical.ts` / `upperCervical.ts` | 上位頸椎・頸椎外傷のシナリオ / C1・歯突起・大後頭孔の派生ランドマークと、後頭骨のプレートの位置 (骨のメッシュから引いた点。同じ ID が manifest か手動修正にあればそちらが優先) |
 | `three/rig.ts` | 骨格の階層 (関節・骨切りの回転)。`posedLookup` で画面なしに姿勢後の座標を引ける |
 | `three/soft.ts` / `three/implants.ts` | 椎間板・脊髄・ヘルニア・OPLL など / スクリュー・ロッド・ケージなど |
-| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨・胸骨・肋骨・気管・胸の大血管・左の前鋸筋 (`soft.structures`。前鋸筋は肩甲骨と一緒に動く。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れ、`soft.condyles` で翼状靱帯と後頭顆の裂離を描ける。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
+| `three/structures.ts` | 大腰筋・大血管・椎骨動脈・後頭骨・胸骨・肋骨・気管・胸の大血管・左の前鋸筋・頭蓋骨・胸鎖乳突筋 (`soft.structures`。頭蓋骨は環椎と一緒に動く。前鋸筋は肩甲骨と一緒に動く。後頭骨は `soft.craniectomy` で大後頭孔の減圧の範囲を切り取れ、`soft.condyles` で翼状靱帯と後頭顆の裂離を描ける。後頭骨は環椎と一緒に動く。モデルは manifest の `structures`、はじめて使うときに読み込み、椎体に合わせて動かす) |
 | `three/solid.ts` / `three/section.ts` | 骨を平面で切って断面にふたをする (`deform.ts` の `cutTree` がある切除) / 水平断の切り口に張る面 (シナリオの `section.fill`) |
 | `three/viewer.ts` | `AtlasViewer`。`applyScene` / `animateScene` / `setSection` (水平断。`plane: "coronal"` で前額断、`"sagittal"` で矢状断) / `frameScenes` (前後の両方が収まる視点)。変化があったときだけ描くので、見た目を変えるメソッドは最後に `requestRender()` を呼ぶ |
 | `three/timeline.ts` / `three/dissolve.ts` | 移行の時刻割り (溶け込み → 動き → 溶け込み) / 写し取った画面を薄めながら重ねる。補間できない違い (インプラント・半透明・作図・切り方) は、骨が止まっている間に溶け込むので、新しい種類の部品を足しても突然現れることはない。溶け込みで骨が二重に見えるときは、動き始め (`lerpFractures(…, 0)` など) の位置が元の状態とずれている |

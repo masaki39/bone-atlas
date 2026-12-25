@@ -1351,6 +1351,14 @@
 | 同 手順 | 中手骨の骨幹を抜き (約 2 cm の報告)、骨頭を反らせて底に留める。1.0 mm の鋼線。骨間筋と伸筋の付け替え | 一致 (全文) | [PMC6565893](https://pmc.ncbi.nlm.nih.gov/articles/PMC6565893/)・[PMC11018121](https://pmc.ncbi.nlm.nih.gov/articles/PMC11018121/) | `index-pollicization` |
 | 同 力 | 5 歳までに手術した 10 手のほとんどで、握力とつまむ力が正常より弱い | 一致 (全文) | [PMC4424177](https://pmc.ncbi.nlm.nih.gov/articles/PMC4424177/) | `index-pollicization` |
 | 同 図の形 | 骨の大きさの割合、IV 型の母指の位置と皮膚、切る高さ、骨頭の位置と倒す角度 65° | 推定 | — | `thumb-hypoplasia-blauth-classification` `index-pollicization` |
+| 筋性斜頸 頻度 | 0.3〜2% (0.3〜3.92% とする報告もある)。骨盤位・難産に多い | 一致 (全文) | [PMC10780082](https://pmc.ncbi.nlm.nih.gov/articles/PMC10780082/)・[PMC10560359](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560359/) | `congenital-muscular-torticollis` |
+| 同 姿勢と経過 | 頭は縮んだ側へ傾き、あごは反対側。1 歳までに 80% 以上が自然に、または保存的に治る | 一致 (全文) | [PMC10560359](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560359/)・[PMC10780082](https://pmc.ncbi.nlm.nih.gov/articles/PMC10780082/) | `congenital-muscular-torticollis` |
+| 同 見分ける病気 | 骨の異常、環軸関節の回旋、目・神経の病気 | 未照合 | — | `congenital-muscular-torticollis` |
+| 胸鎖乳突筋切離術 適応と時期 | 1 歳を過ぎて回旋か側屈の制限が 10〜15°、1〜4 歳が勧められる | 一致 (全文) | [PMC10560359](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560359/)・[PMC9282755](https://pmc.ncbi.nlm.nih.gov/articles/PMC9282755/) | `sternocleidomastoid-release` |
+| 同 手順 | 胸鎖関節の 2〜3 cm 上の横切開で、胸骨頭と鎖骨頭を切る | 一致 (全文) | [PMC10560359](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560359/)・[PMC9282755](https://pmc.ncbi.nlm.nih.gov/articles/PMC9282755/) | `sternocleidomastoid-release` |
+| 同 再発 | 下端だけで 5.5〜7%、上下で 2〜2.9% | 一致 (全文) | [PMC10560359](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560359/) | `sternocleidomastoid-release` |
+| 同 上端の切離と大耳介神経 | 上下を切った群で 1 例に一過性の障害 | 一致 (全文) | [PMC10780082](https://pmc.ncbi.nlm.nih.gov/articles/PMC10780082/) | `sternocleidomastoid-release` |
+| 同 図の角度と形 | 頭の傾き約 14° (術前 14° の症例報告に合わせた)、顔の向き約 25°、切った筋の縮み | 推定 | [PMC9218824](https://pmc.ncbi.nlm.nih.gov/articles/PMC9218824/) | `congenital-muscular-torticollis` `sternocleidomastoid-release` |
 
 ## 作者が確認した推定値
 

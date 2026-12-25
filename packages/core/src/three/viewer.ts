@@ -697,7 +697,7 @@ export class AtlasViewer {
       this.implants = new Implants(ctx, held, spec.arrows ?? [], this.locale);
       this.root.add(this.implants.group);
     }
-    this.structures?.show(spec.soft?.structures ?? [], this.locale, spec.soft?.structureLabelAt, { craniectomy: spec.soft?.craniectomy, condyles: spec.soft?.condyles, ribResection: spec.soft?.ribResection, paralysed: spec.soft?.paralysed, transferred: spec.soft?.transferred, showResected: spec.showResected });
+    this.structures?.show(spec.soft?.structures ?? [], this.locale, spec.soft?.structureLabelAt, { craniectomy: spec.soft?.craniectomy, condyles: spec.soft?.condyles, ribResection: spec.soft?.ribResection, paralysed: spec.soft?.paralysed, transferred: spec.soft?.transferred, torticollis: spec.soft?.torticollis, showResected: spec.showResected });
     this.addSpacers();
     for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
     const tint = spec.tint ?? {};

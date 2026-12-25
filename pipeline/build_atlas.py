@@ -340,6 +340,9 @@ def build_structures(origin) -> list[dict]:
         if s.keep < 1:
             parts = [m.simplify_quadric_decimation(face_count=int(len(m.faces) * s.keep)) for m in parts]
         mesh = trimesh.util.concatenate(parts)
+        if s.specks:
+            whole = trimesh.Trimesh(mesh.vertices, mesh.faces)
+            mesh = max(whole.split(only_watertight=False), key=lambda m: len(m.vertices))
         # 色は描画側で付ける。三角形ごとの材料や UV は持たせない
         mesh = trimesh.Trimesh(mesh.vertices - origin, mesh.faces, process=False)
         mesh.export(OUT_MODELS / f"{s.id}.glb")
