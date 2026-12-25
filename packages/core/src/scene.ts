@@ -338,6 +338,8 @@ export interface SoftTissueSpec {
   craniectomy?: boolean;
   /** 歯突起と後頭顆をつなぐ翼状靱帯。fractured: その側の後頭顆の内側が靱帯に引かれて裂離する (structures に occiput が要る) */
   condyles?: { fractured?: Side; /** Anderson–Montesano 分類の型。1: 縦の力でつぶれる、2: 頭蓋底の骨折が伸びる、3: 裂離 (既定) */ type?: 1 | 2 | 3 };
+  /** 環椎に対する後頭骨のずれ (mm。左・上・前)。環椎後頭関節の脱臼 (structures に occiput が要る) */
+  occiputShift?: [number, number, number];
   /** この側の第1肋骨の中ほどを切り取る (structures に first_ribs が要る) */
   ribResection?: Side;
   /** 動揺胸郭。左の第4〜7肋骨を 2 か所で折る (structures に ribs が要る) */
