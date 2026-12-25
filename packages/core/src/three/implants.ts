@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { TELESCOPIC_ROD } from "../osteogenesis";
 import { faceOutward } from "./outward";
 import { COMPARTMENTS, GUSTILO_WOUNDS, type GustiloType, legSection, openWoundSurfaces, type P3, type LegSection, outset, type P2 } from "../compartments";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
@@ -1089,6 +1090,8 @@ export class Implants {
         return this.addCup(ctx, spec);
       case "femoralNail":
         return this.addFemoralNail(ctx, spec.side);
+      case "telescopicRod":
+        return this.addTelescopicRod(ctx, spec.side);
       case "elasticNail":
         return this.addElasticNail(ctx, spec.side, spec.from);
       case "femoralShaftNail":
@@ -2519,6 +2522,33 @@ export class Implants {
   // ------------------------------------------------------------ 大腿骨の髄内釘
 
   /** 短い髄内釘。寸法は代表的な製品に近い推定 (近位の径 16 mm、遠位の径 11 mm)。 */
+  private addTelescopicRod(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const { path, sleeve, core, thread } = TELESCOPIC_ROD;
+    const curve = new THREE.CatmullRomCurve3(path.map((p) => v3(fromLocal(f, p))), false, "centripetal");
+    const pts = curve.getSpacedPoints(80);
+    const u = pts.map((p) => toLocal(f, [p.x, p.y, p.z])[1]);
+    const g = new THREE.Group();
+    g.name = `telescopic-rod-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[1]).normalize();
+    const outer = pts.filter((_, i) => u[i] >= sleeve.to);
+    const inner = pts.filter((_, i) => u[i] <= sleeve.to + 8);
+    const tube = (p: THREE.Vector3[], r: number, m: THREE.Material) => g.add(new THREE.Mesh(buildTube(p, p.map(() => r), p.length * 2, 16), m));
+    tube(outer, sleeve.radius, this.materials.ti);
+    tube(inner, core.radius, this.materials.rod);
+    // 両端のねじ山
+    for (const [end, r] of [[pts[0], sleeve.radius], [pts[pts.length - 1], core.radius]] as const) {
+      const to = end === pts[0] ? pts[1] : pts[pts.length - 2];
+      const dir = to.clone().sub(end).normalize();
+      for (let k = 0; k < 6; k++) {
+        const at = end.clone().addScaledVector(dir, (k / 6) * thread);
+        g.add(cylinderBetween(at, at.clone().addScaledVector(dir, 1.1), r + 1.6, end === pts[0] ? this.materials.ti : this.materials.rod));
+      }
+    }
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_nail_end_${side}`), g);
+  }
+
   private addFemoralNail(ctx: SceneContext, side: Side): void {
     const ids = ["top", "bend", "end"].map((x) => `femoral_nail_${x}_${side}`);
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;

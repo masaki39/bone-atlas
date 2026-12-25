@@ -18,6 +18,14 @@ const compensation = (k: number) => ({
   ...Object.fromEntries(["L2", "L3", "L4", "L5"].map((id) => [id, { lateralBend: -4 * k }])),
 });
 /** L1 の右の半椎体による先天性側弯症 */
+/** 軟骨無形成症の狭い脊柱管。量は推定 (下ほど椎弓根の間が狭い) */
+const ACH_LEVELS = ["L1", "L2", "L3", "L4", "L5"];
+const ACH_HALF_WIDTH = [10, 9.8, 9.6, 9.4, 9.2];
+const ACH: SceneSpec = {
+  morphs: ACH_LEVELS.map((bone, i) => ({ bone, kind: "narrowCanal", amount: 0.3, halfWidth: ACH_HALF_WIDTH[i] })),
+  soft: { cordCompression: { L1: 0.75, L2: 0.7, L3: 0.7, L4: 0.65, L5: 0.65 } },
+};
+
 const HEMIVERTEBRA_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "hemivertebra", amount: 1, side: "R" }], pose: { joints: compensation(1) } };
 
 const BONE_TINT = "#f2b8a0";
@@ -1381,6 +1389,91 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Size (5 mm radius) and position of the bone window, and size (6 mm) and downward migration (1.5 mm) of the herniation"],
     },
     assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "骨の窓の大きさ (半径 5 mm) と位置、ヘルニアの大きさ (6 mm) と尾側への移動 (1.5 mm)"],
+  },
+  {
+    id: "achondroplasia-lumbar-stenosis",
+    category: "disease",
+    topic: "deformity",
+    region: "lumbar",
+    name_ja: "軟骨無形成症の腰部脊柱管狭窄 (L4 の水平断)",
+    name_en: "Lumbar stenosis in achondroplasia (axial, L4)",
+    summary: "軟骨無形成症では、椎弓根が短く、左右の間隔も狭いため、脊柱管が生まれつき狭い。L4 を椎弓根の高さで輪切りにして、上から見た図。青が硬膜管。",
+    points: [
+      "左右の椎弓根の間隔は、ふつう下の腰椎ほど広い。軟骨無形成症では広がらず、逆に狭くなることが多い。正面の X 線で分かる",
+      "椎弓根が椎体と早くつながるために短くなり、椎弓は厚くなる。前後にも左右にも狭い",
+      "大人になって椎間板のふくらみや黄色靱帯の肥厚が加わると、間欠跛行や脚の麻痺が出やすい",
+      "大人 68 人の MRI の研究では、手術が要った高位の硬膜管の面積は平均 62.5 mm² (要らなかった高位は 91.0 mm²)",
+      "乳児では胸腰椎の後弯も多いが、大半は自然によくなる。支えなしで長く座らせないようにする",
+      "乳幼児では、頭と首の境目 (大後頭孔) の狭さによる脊髄の圧迫にも注意する",
+    ],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L4"],
+    view: "superior",
+    section: { landmark: "L4_body_center", offset: 4, fill: true },
+    measures: [L.canal("L4")],
+    before: {},
+    after: ACH,
+    beforeLabel: "正常",
+    afterLabel: "軟骨無形成症",
+    assumptions: ["脊柱管の形。前後径を 30% 減らし、左右の幅の半分を L1 の 10 mm から L5 の 9.2 mm へ狭めた", "硬膜管がつぶれる割合", "大人の正常な骨を変形させたもので、椎体の高さ・体格と、後弯や腰椎の前弯の変化は描いていない"],
+    en: {
+      name: "Lumbar stenosis in achondroplasia (axial, L4)",
+      summary: "In achondroplasia the pedicles are short and close together, so the spinal canal is narrow from birth. L4 is cut at the level of the pedicles and seen from above. The dural sac is blue.",
+      points: [
+        "The distance between the pedicles normally widens down the lumbar spine. In achondroplasia it fails to widen and often narrows, which shows on a frontal X-ray",
+        "Early fusion of the pedicles with the vertebral body leaves them short, and the laminae are thick. The canal is narrow both front to back and side to side",
+        "In adults, disc bulging and thickening of the ligamentum flavum add to this and often cause neurogenic claudication or leg weakness",
+        "In an MRI study of 68 adults, the dural sac area averaged 62.5 mm² at levels that needed surgery and 91.0 mm² at levels that did not",
+        "Thoracolumbar kyphosis is also common in infants but mostly improves by itself. Prolonged unsupported sitting is discouraged",
+        "In infants and small children, also watch for cord compression from a narrow foramen magnum",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Achondroplasia",
+      assumptions: ["The shape of the canal: the front-to-back diameter is reduced by 30% and half the width narrows from 10 mm at L1 to 9.2 mm at L5", "How much the dural sac is flattened", "Normal adult bones were deformed; vertebral height, body size, kyphosis and the change in lumbar lordosis are not drawn"],
+    },
+  },
+  {
+    id: "achondroplasia-laminectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "軟骨無形成症の脊柱管狭窄に対する広範囲の椎弓切除 (L1–L5)",
+    name_en: "Multilevel laminectomy for stenosis in achondroplasia (L1–L5)",
+    summary: "狭い範囲が何椎にもわたるので、L1 から L5 の椎弓を外して硬膜管を広げる。椎間関節は残す。後ろから見た図。",
+    points: [
+      "進行する症状があり、手術以外の治療で効かないときに行う",
+      "硬膜と黄色靱帯がくっついていることがあり、余裕も少ないので、硬膜を破りやすい",
+      "椎間関節を削りすぎると不安定になる。不安定性や変形がある大人では、固定を加えるか検討する",
+      "骨が成長しきっていない人では、除圧だけだと後弯が進むので、固定を一緒に行う",
+      "再手術は大人で 25–45%、子どもで 25–100% と報告されている。大人では再狭窄、子どもでは後弯がおもな理由",
+    ],
+    groups: LUMBAR,
+    focus: ACH_LEVELS,
+    view: "posterior",
+    measures: [],
+    before: ACH,
+    steps: (before, after) => [{ ...before, cuts: after.cuts!.slice(2), showResected: false }],
+    after: { ...ACH, soft: {}, cuts: ACH_LEVELS.map((bone) => ({ bone, kind: "laminectomy" })), showResected: false },
+    stepLabels: ["L3〜L5 の椎弓を外す", "L1・L2 まで広げる"],
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: [STEP_ASSUMPTION, "脊柱管の形と硬膜管のつぶれは病気の図と同じ推定。除圧でもとの太さに戻るように描いた", "切除する幅と、下から外す順番。黄色靱帯は描いていない"],
+    en: {
+      name: "Multilevel laminectomy for stenosis in achondroplasia (L1–L5)",
+      summary: "The narrowing spans many levels, so the laminae from L1 to L5 are removed to free the dural sac while the facet joints are kept. Seen from behind.",
+      points: [
+        "Done for progressive symptoms when non-operative treatment does not work",
+        "The dura may stick to the ligamentum flavum and there is little spare room, so dural tears are a risk",
+        "Removing too much of the facets makes the spine unstable. Fusion is considered in adults with instability or deformity",
+        "In people who are still growing, decompression alone leads to progressive kyphosis, so fusion is done at the same time",
+        "Reported reoperation rates are 25–45% in adults and 25–100% in children, mainly for recurrent stenosis in adults and kyphosis in children",
+      ],
+      steps: ["Remove the laminae of L3–L5", "Extend to L1 and L2"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After decompression",
+      assumptions: [STEP_ASSUMPTION_EN, "The canal shape and flattening of the sac are the same estimates as in the disease scenario. The sac is drawn returning to its full size", "The width removed and working from below upward. The ligamentum flavum is not drawn"],
+    },
   },
   {
     id: "congenital-scoliosis-hemivertebra",

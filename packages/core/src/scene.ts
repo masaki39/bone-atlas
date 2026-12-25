@@ -33,13 +33,15 @@ import type { Side } from "./types";
 
 // ------------------------------------------------------------ 骨の変形 (骨折など)
 
-export type MorphKind = "wedge" | "biconcave" | "crush" | "burst" | "erosion" | "hemivertebra";
+export type MorphKind = "wedge" | "biconcave" | "crush" | "burst" | "erosion" | "hemivertebra" | "narrowCanal";
 
 export interface MorphSpec {
   bone: string;
   kind: MorphKind;
   /** 椎体高の減少率 (0–1)。wedge は前壁、biconcave は中央、crush / burst は全体。 */
   amount: number;
+  /** narrowCanal (軟骨無形成症。椎弓根が短く、左右の間が狭い): 脊柱管の横径の半分 (mm)。amount は、椎弓が前へ寄る量 / 脊柱管の前後径 */
+  halfWidth?: number;
   /** burst: 後壁骨片の脊柱管内への突出 (mm) */
   retropulsion?: number;
   /** erosion (感染による終板破壊): 壊れる側の終板。amount はいちばん深い所の深さ / 椎体高。省略で "sup" */
@@ -376,6 +378,7 @@ export type ImplantSpec =
   | { kind: "hipHead"; side: Side; /** 直径 mm。既定はもとの骨頭と同じ (人工骨頭) */ diameter?: number; /** ゆるんだステムと一緒に骨盤の側に残る */ loose?: boolean; /** デュアルモビリティ: 小さな骨頭を包む、動くポリエチレンの大きな球の直径 mm */ dual?: number }
   | { kind: "acetabularCup"; side: Side; /** 外転角・前捻角 (度、X 線像での定義。既定 40・15) */ inclination?: number; anteversion?: number; /** 組み合わせる骨頭の直径 mm */ head: number; /** デュアルモビリティ: 内側を磨いた金属の殻だけのカップ (head はポリエチレンの球の直径) */ dual?: boolean; label?: boolean } // 人工股関節の臼蓋カップとライナー
   | { kind: "femoralNail"; side: Side } // 大腿骨の短い髄内釘
+  /** 骨形成不全症の、伸びる髄内ロッド (大転子と遠位の骨端にねじ込む) */ | { kind: "telescopicRod"; side: Side }
   | { kind: "elasticNail"; side: Side; from: "lateral" | "medial" } // 小児の大腿骨骨幹部骨折の弾性髄内釘。膝の上の外側か内側から入れる
   | { kind: "femoralShaftNail"; side: Side } // 大腿骨骨幹部の長い髄内釘
   | { kind: "femoralShaftLock"; side: Side; /** 1: 近位 (斜め), 2・3: 遠位 */ index: 1 | 2 | 3 } // その横止めスクリュー
