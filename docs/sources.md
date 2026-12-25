@@ -1332,6 +1332,12 @@
 | 同 治療 | 点滴の中央値 43 日、手術 16 人 (20.5%)。手術の 62.5% が後方の掻爬 (椎弓切除を加えることもある) | 一致 (全文) | [PMC13831889](https://pmc.ncbi.nlm.nih.gov/articles/PMC13831889/) | `septic-facet-arthritis` `septic-facet-debridement` |
 | 同 手術を考えるとき | 重い神経の障害では緊急に除圧する。軽い麻痺は抗菌薬だけで治った例もある | 一致 (全文、2 例の報告と総説) | [PMC13135855](https://pmc.ncbi.nlm.nih.gov/articles/PMC13135855/) | `septic-facet-debridement` |
 | 同 膿の位置と大きさ | 関節の中・後ろの筋の中・脊柱管の中 | 推定 | — | `septic-facet-arthritis` `septic-facet-debridement` |
+| 膝の伸展拘縮 起こり方 | 大腿骨などの骨折のあとに多く、創外固定のあとにも起こる | 一致 (全文。創外固定は検索の抜粋) | [PMC8274180](https://pmc.ncbi.nlm.nih.gov/articles/PMC8274180/)・[PMC5862709](https://pmc.ncbi.nlm.nih.gov/articles/PMC5862709/) | `knee-extension-contracture` |
+| 同 無理に曲げたとき | 骨折・腱の断裂・軟骨の損傷が起こりうる | 一致 (全文) | [PMC8274180](https://pmc.ncbi.nlm.nih.gov/articles/PMC8274180/) | `knee-extension-contracture` |
+| Judet の大腿四頭筋形成術 手順 | 外側から関節包・外側広筋・中間広筋、内側から膝蓋骨の上の袋と癒着、足りなければ大腿直筋の起始、中間広筋を大腿骨からはがす、大腿筋膜 | 一致 (全文) | [PMC8274180](https://pmc.ncbi.nlm.nih.gov/articles/PMC8274180/) | `judet-quadricepsplasty` |
+| 同 角度 | 手術前の平均 30.7° から手術中に 79.1° 増え、最初の診察までに 13.5°、その後 2.4° 戻る | 一致 (全文、系統的レビュー) | [PMC11540935](https://pmc.ncbi.nlm.nih.gov/articles/PMC11540935/) | `judet-quadricepsplasty` |
+| 同 合併症 | 感染、大腿四頭筋腱の断裂、皮膚の壊死、大腿骨外側顆の骨折、伸ばす力の低下 | 検索の抜粋で一致 | [PMC5862709](https://pmc.ncbi.nlm.nih.gov/articles/PMC5862709/)・[PMC8274180](https://pmc.ncbi.nlm.nih.gov/articles/PMC8274180/) | `judet-quadricepsplasty` |
+| 同 図の角度と形 | 25°・50°・105°、癒着の場所、筋の形と滑る量 | 推定 | — | `knee-extension-contracture` `judet-quadricepsplasty` |
 
 ## 作者が確認した推定値
 

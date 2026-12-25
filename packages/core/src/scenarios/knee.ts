@@ -1,3 +1,5 @@
+import type { KneeContractureStage } from "../kneeContracture";
+import { stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
@@ -319,6 +321,10 @@ const jumper = (sick: boolean, trimmed = false): SceneSpec => ({
   ...(trimmed && { fractures: [trimmedPatellarPole("L")] }),
   jointLigaments: [{ kind: "patellarTendon", side: "L", released: true, ...(sick && { swollen: true }) }],
 });
+
+/** 膝の拘縮 (左)。外側から見る */
+const STIFF_FOCUS = ["patella_center_L", "patellar_tendon6_L", "lateral_epicondyle_L", "quadriceps1_L"];
+const stiffKnee = (angle: number, stage: KneeContractureStage): SceneSpec => ({ soft: none, fractures: stiffKneeFlexion("L", angle), jointLigaments: [{ kind: "kneeContracture", side: "L", contracture: { angle, stage } }] });
 
 /** 膝蓋前滑液包 (左)。state がなければ切除後 */
 const PREPATELLAR_FOCUS = ["patella_center_L", "patellar_tendon6_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
@@ -5199,6 +5205,89 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "Across reports of various techniques, 81–100% returned to sport",
         "No trial has compared surgery with a control, so the best technique is unknown. A collection of blood is one complication",
       ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size and position of the triangle", "The course, width and thickness of the band. Its upper part and the membrane joining it to the thigh muscles are not drawn", "The axis of knee bending and how far the patella moves down"] },
+  },
+  {
+    id: "knee-extension-contracture",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    name_ja: "膝の伸展拘縮 (左)",
+    name_en: "Extension contracture of the knee (left)",
+    summary: "大腿骨や膝のけがのあと、膝の中と、筋と骨の間がくっつき (桃)、大腿四頭筋が下へ滑らなくなる。膝を曲げようとしても、途中で止まる。左膝を外側から見た図。",
+    points: [
+      "大腿骨骨折や膝のまわりの骨折、長い固定のあとに起こる。創外固定のあとにもみられる",
+      "膝が曲がるには、膝蓋骨が下へ動き、大腿四頭筋が大腿骨の前を滑る必要がある",
+      "原因は、膝の中の癒着と、膝の外 (中間広筋と大腿骨の間など) の癒着に分けて考える",
+      "はじめはリハビリで、だめなら麻酔をかけて曲げるか、関節鏡で癒着をはがす",
+      "無理に曲げると、膝蓋骨や大腿骨の骨折、腱の断裂を起こすことがある",
+    ],
+    groups: GROUPS,
+    focus: STIFF_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: stiffKnee(105, "free"),
+    after: stiffKnee(25, "stuck"),
+    beforeLabel: "正常 (曲げたところ)",
+    afterLabel: "拘縮 (ここまでしか曲がらない)",
+    assumptions: ["曲がる角度 (正常 105°、拘縮 25°) は見せるために選んだ値", "大腿四頭筋は 1 つの筋にまとめて描いた。癒着の場所と形、膝蓋骨と腱の動きも推定"],
+    en: {
+      name: "Extension contracture of the knee (left)",
+      summary: "After an injury to the femur or knee, scar (pink) binds the inside of the joint and the muscle to the bone. The quadriceps can no longer glide down, so bending stops partway. The left knee is seen from the outer side.",
+      points: [
+        "It follows fractures of the femur or around the knee and long immobilization, including external fixation",
+        "To bend the knee, the kneecap must move down and the quadriceps must glide over the front of the femur",
+        "The cause is divided into adhesions inside the joint and those outside it, such as between vastus intermedius and the femur",
+        "Physiotherapy comes first, followed by manipulation under anesthesia or arthroscopic release if it fails",
+        "Forced bending can fracture the patella or femur or rupture a tendon",
+      ],
+      beforeLabel: "Normal (bent)",
+      afterLabel: "Contracture (bends no further)",
+      assumptions: ["The angles (105° normal, 25° stiff) are chosen for illustration", "The quadriceps is drawn as one muscle. The site and shape of the adhesions and the motion of the kneecap and tendon are also estimates"],
+    },
+  },
+  {
+    id: "judet-quadricepsplasty",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "膝の授動術 (Judet の大腿四頭筋形成術、左)",
+    name_en: "Judet quadricepsplasty for a stiff knee (left)",
+    summary: "膝の中と両わきの癒着をはがし、次に中間広筋を大腿骨からはがす。大腿四頭筋を切って延ばすのではなく、筋全体を下へ滑らせて膝を曲げる。左膝を外側から見た図。",
+    points: [
+      "段階に分けて進め、十分に曲がったところで止める。1 段ごとに角度を確かめる",
+      "筋をはがしても足りなければ、股関節の前で大腿直筋の起始を切る",
+      "まとめた報告では、手術前の平均 31° から手術中に 79° 増え、その後およそ 16° 戻る",
+      "手術のあと早くから膝を動かす。動かさないとまた固まる",
+      "皮膚の感染、血腫、大腿四頭筋腱の断裂、骨折、伸ばす力の低下が起こりうる",
+    ],
+    groups: GROUPS,
+    focus: STIFF_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: stiffKnee(25, "stuck"),
+    steps: () => [stiffKnee(50, "joint"), stiffKnee(50, "lifted")],
+    after: stiffKnee(105, "free"),
+    stepLabels: ["膝の中と、膝蓋骨の両わきの癒着をはがす。少し曲がる", "中間広筋を、大腿骨の前と外側からはがして起こす", "筋が下へ滑り、膝が深く曲がる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後 (手術中に曲げたところ)",
+    assumptions: [STEP_ASSUMPTION, "それぞれの段階で曲がる角度 (25°・50°・105°)。実際の角度は人によって違う", "大腿四頭筋は 1 つの筋にまとめて描いた。癒着の場所と形、筋を起こす量も推定", "皮膚の切り口、大腿直筋の起始の切離、大腿筋膜の切開は描いていない"],
+    en: {
+      name: "Judet quadricepsplasty for a stiff knee (left)",
+      summary: "Adhesions inside and beside the joint are freed, then vastus intermedius is lifted off the femur. Instead of cutting and lengthening the quadriceps, the whole muscle slides down so that the knee can bend. The left knee is seen from the outer side.",
+      points: [
+        "It is done in stages and stops once the knee bends enough. The angle is checked after each stage",
+        "If lifting the muscle is not enough, the origin of rectus femoris is released in front of the hip",
+        "In pooled reports flexion averaged 31° before surgery, rose by 79° during it and then fell back by about 16°",
+        "The knee is moved early after surgery. Without this it stiffens again",
+        "Skin infection, haematoma, quadriceps tendon rupture, fracture and weaker extension can occur",
+      ],
+      steps: ["Free the adhesions inside the joint and beside the kneecap. The knee bends a little more", "Lift vastus intermedius off the front and outer side of the femur", "The muscle slides down and the knee bends deeply"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After release (bent during surgery)",
+      assumptions: [STEP_ASSUMPTION_EN, "The angle at each stage (25°, 50° and 105°). Real angles vary", "The quadriceps is drawn as one muscle. The site and shape of the adhesions and the amount of lift are also estimates", "The skin incisions, release of the rectus origin and cuts in the fascia lata are not shown"],
+    },
   },
   {
     id: "prepatellar-bursitis",

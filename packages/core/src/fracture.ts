@@ -1,5 +1,6 @@
 import type { GustiloType } from "./compartments";
 import { KNEE_FLEXION_PIVOT } from "./flexors";
+import { patellaShift } from "./kneeContracture";
 import { fromLocal, toLocal, vertebraFrame, type Axes, type Local } from "./anatomy";
 import type { Atlas } from "./atlas";
 import type { CutPlane, CutTree, PieceLabel } from "./deform";
@@ -4693,6 +4694,11 @@ export function kneeFlexion(side: Side, angle: number): FractureSpec[] {
     ...movedFoot(side, move(1)),
     { bone: `patella_${side}`, frame: `tibia_${side}`, fragments: [move(0.75)] },
   ];
+}
+
+/** 膝の拘縮の図で膝を曲げる。kneeFlexion と同じ動きに、深く曲げたときに膝蓋骨が溝へ近づくずれを足す */
+export function stiffKneeFlexion(side: Side, angle: number): FractureSpec[] {
+  return kneeFlexion(side, angle).map((f) => (f.bone === `patella_${side}` ? { ...f, fragments: [{ ...f.fragments[0], shift: patellaShift(angle) }] } : f));
 }
 
 /** 内側側副靱帯の断裂で、外側の関節面を支点に膝の内側が開く (valgus: 外反の角度。度)。 */
