@@ -1,3 +1,4 @@
+import { robinsonFracture, type RobinsonType } from "../fracture";
 import { ao12Fracture, type AoShaftType } from "../fracture";
 import { CUFF_Z, type EllmanType, type GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
@@ -181,6 +182,7 @@ const tuberosity = (amount?: number, implants?: SceneSpec["implants"]): SceneSpe
   ...(implants && { ghost: CUFF_GHOST, implants }),
 });
 /** Mutch 分類 (左の大結節骨折) */
+const robinson = (type: RobinsonType): SceneSpec => ({ soft: none, fractures: robinsonFracture("L", type) });
 const allman = (group?: AllmanGroup): SceneSpec => ({ soft: none, ...(group && { fractures: allmanFracture("L", group) }) });
 const mutch = (type: MutchType): SceneSpec => ({ ...tuberosity(), showResected: false, fractures: [mutchFracture("L", type)], ...(type === "depression" && { jointLigaments: [{ kind: "supraspinatus", side: "L" }] }) });
 const TUBEROSITY_FOCUS = ["supraspinatus5_L", "acromion_inferior_L", "humeral_plate3_L", "humeral_plate1_L"];
@@ -885,6 +887,37 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Group III: medial third",
       assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines", "The displacement (12 mm medially and 10 mm down in group I, less in the others), and how far the scapula and humerus follow the lateral fragment", "Ligaments, muscles and the sternum are not drawn"],
+    },
+  },
+  {
+    id: "robinson-clavicle-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Robinson 分類 (鎖骨骨折、左)",
+    name_en: "Robinson (Edinburgh) classification of clavicle fractures (left)",
+    summary: "鎖骨骨折を、場所 (1: 内側、2: 中央、3: 外側) と、骨片の皮質が接しているか (A) 離れているか (B) で分ける。左肩を前から見た図で、黄色が外側の骨片、青が間の骨片。",
+    points: ["A は皮質が接した骨折、B は骨の幅を超えて離れた骨折", "内側 (1) と外側 (3) は、末尾の 1 が関節にかからない骨折、2 が関節にかかる骨折。図は関節にかからない型だけを示す", "中央 (2) は、2A1 がずれなし、2A2 が曲がり、2B1 がずれて単純か楔、2B2 がずれて分節", "スウェーデンの登録 2422 例では、中央が 65%、外側が 30%、内側が 4.5%。最も多い型は 2B1 (28%) だった", "手術した骨折の 73% が 2B1 と 2B2 だった (同じ登録)"],
+    groups: GROUPS,
+    focus: ["clavicle_medial_end_L", "clavicle_lateral_end_L", "acromion_inferior_L"],
+    view: "anterior",
+    measures: [],
+    before: allman(),
+    steps: () => (["1A1", "1B1", "2A1", "2A2", "2B1", "2B2", "3A1"] as const).map(robinson),
+    after: robinson("3B1"),
+    stepLabels: ["1A1: 内側・ずれなし", "1B1: 内側・ずれあり", "2A1: 中央・ずれなし", "2A2: 中央・曲がり", "2B1: 中央・ずれあり", "2B2: 中央・分節", "3A1: 外側・ずれなし", "3B1: 外側・ずれあり"],
+    beforeLabel: "骨折前",
+    afterLabel: "3B1: 外側・ずれあり",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き。内側・外側の骨折は、鎖骨の端から 1/5 の中に置いた", "骨片のずれと傾き、2B2 の間の骨片の大きさ、肩甲骨と上腕骨が外側の骨片と一緒に動く量", "2B1 は単純な骨折で描き、楔の骨片は描いていない。靱帯と筋も描いていない"],
+    en: {
+      name: "Robinson (Edinburgh) classification of clavicle fractures (left)",
+      summary: "Clavicle fractures are divided by site (1 medial, 2 midshaft, 3 lateral) and by whether the cortices still touch (A) or are displaced (B). The left shoulder is seen from the front; the lateral fragment is yellow and the fragment in between is blue.",
+      points: ["In A the cortices still touch; in B the fragments are displaced by more than the width of the bone", "For medial (1) and lateral (3) fractures, a final 1 means extra-articular and a final 2 intra-articular. Only the extra-articular types are drawn", "In the midshaft (2), 2A1 is undisplaced, 2A2 angulated, 2B1 displaced and simple or wedge, and 2B2 displaced and segmental", "Among 2422 fractures in a Swedish register, 65% were midshaft, 30% lateral and 4.5% medial. The most common type was 2B1 (28%)", "2B1 and 2B2 made up 73% of the fractures treated by surgery in the same register"],
+      steps: ["1A1: medial, undisplaced", "1B1: medial, displaced", "2A1: midshaft, undisplaced", "2A2: midshaft, angulated", "2B1: midshaft, displaced", "2B2: midshaft, segmental", "3A1: lateral, aligned", "3B1: lateral, displaced"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "3B1: lateral, displaced",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines. The medial and lateral fractures are placed within the outer fifths of the bone", "The displacement and tilt of the fragments, the size of the middle fragment in 2B2, and how far the scapula and humerus follow the lateral fragment", "2B1 is drawn as a simple fracture without a wedge. Ligaments and muscles are not drawn"],
     },
   },
   {

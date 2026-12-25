@@ -1,3 +1,4 @@
+import { nalebuffFinger, type NalebuffStage } from "../swanNeck";
 import { ao22Fracture, type AoShaftType } from "../fracture";
 import { fernandezFracture, type FernandezType } from "../fracture";
 import { ringTipAvulsion } from "../fracture";
@@ -302,6 +303,7 @@ const pipDislocated: SceneSpec = { soft: none, fractures: pipFractureDislocation
 const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L" }] };
 /** 示指の PIP・DIP 関節の変形と指背腱膜 */
 const HOOD_FOCUS = ["central_slip3_L", "finger2_pip_L", "finger2_dip_L", "mallet_joint_L"];
+const swanFinger = (stage: NalebuffStage): SceneSpec => ({ soft: none, backUp: true, ...nalebuffFinger("L", stage) });
 const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
@@ -4955,6 +4957,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Reconstructed",
       assumptions: [STEP_ASSUMPTION_EN, "The graft is drawn in the shape of the original phalanx, which differs slightly from the real hamate", "The amount of bone removed and the position of the screws (1.3 mm)", "Opening the joint and harvesting the graft are not drawn"],
+    },
+  },
+  {
+    id: "nalebuff-swan-neck-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "Nalebuff 分類 (スワンネック変形、左の示指)",
+    name_en: "Nalebuff classification of swan-neck deformity (left index)",
+    summary: "関節リウマチなどのスワンネック変形を、PIP 関節 (指の第2関節、白と黄色の境) がどれだけ曲がるかで 4 つに分ける。ほかの人が指を曲げてみたときの形を、親指の側から、手の甲を上にして見た図。",
+    points: ["I 型: MP 関節 (指の付け根) の向きにかかわらず、PIP 関節が十分に曲がる", "II 型: MP 関節を伸ばすと PIP 関節が曲がりにくく、MP 関節を曲げると曲がる。手の中の筋 (内在筋) が硬く縮んでいるため", "III 型: MP 関節の向きにかかわらず、PIP 関節が曲がりにくい。関節の骨は保たれている", "IV 型: PIP 関節が固まり、X 線で関節が壊れている", "治療の選び方に使う。I 型は反りを止める装具や腱固定、II 型は内在筋をゆるめる手術、III 型は動きを取り戻す手術、IV 型は関節固定や人工関節が候補になる"],
+    groups: GROUPS,
+    focus: ["fds4_L", "finger2_pip_L", "mallet_joint_L"],
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: swanFinger("rest"),
+    steps: () => (["I", "II-straight", "II-bent", "III"] as const).map(swanFinger),
+    after: swanFinger("IV"),
+    stepLabels: ["I 型: よく曲がる", "II 型: MP を伸ばすと曲がらない", "II 型: MP を曲げると曲がる", "III 型: MP を曲げても曲がらない", "IV 型: 関節が壊れている"],
+    beforeLabel: "変形 (曲げる前)",
+    afterLabel: "IV 型: 関節が壊れている",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "関節の角度。PIP 関節は I 型で 90°、II 型で 15° と 80°、III 型と IV 型で反り 10° とした", "IV 型の壊れ方は、中節骨を付け根の側へ 3.5 mm、手のひらの側へ 2 mm 寄せて表した。骨のびらんは描いていない", "腱、内在筋、掌側板、腫れた滑膜は描いていない"],
+    en: {
+      name: "Nalebuff classification of swan-neck deformity (left index)",
+      summary: "Swan-neck deformity, as in rheumatoid arthritis, is divided into four types by how far the PIP joint (middle finger joint, where white meets yellow) can bend. Each picture shows the finger when someone else bends it, seen from the thumb side with the back of the hand up.",
+      points: ["Type I: the PIP joint bends fully whatever the position of the MCP joint (knuckle)", "Type II: the PIP joint bends poorly with the MCP joint straight but bends once the MCP joint is flexed, because the small muscles of the hand (intrinsics) are tight", "Type III: the PIP joint bends poorly in every position of the MCP joint, but the joint surfaces are preserved", "Type IV: the PIP joint is stiff and destroyed on radiographs", "It guides treatment. Options are a splint or tenodesis against hyperextension for type I, intrinsic release for type II, procedures to regain motion for type III, and fusion or joint replacement for type IV"],
+      steps: ["Type I: bends fully", "Type II: blocked with the MCP straight", "Type II: bends with the MCP flexed", "Type III: blocked with the MCP flexed", "Type IV: joint destroyed"],
+      beforeLabel: "Deformity, before bending",
+      afterLabel: "Type IV: joint destroyed",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The joint angles. The PIP joint is at 90° in type I, 15° and 80° in type II, and 10° of hyperextension in types III and IV", "Destruction in type IV is shown by moving the middle phalanx 3.5 mm proximally and 2 mm palmarly. Bone erosions are not drawn", "Tendons, intrinsic muscles, the volar plate and swollen synovium are not drawn"],
     },
   },
   {
