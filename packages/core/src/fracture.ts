@@ -143,7 +143,11 @@ function legAxes(atlas: Atlas, side: Side): Axes | null {
 
 /** 骨を滑らかに曲げたあとの点 (`FractureSpec.bend` と `turn`、`bump`、`flatten`、`tether`、`twist`、`waist`、`protrude`)。 */
 export function bendPoint(spec: FractureSpec, f: Axes, p: Vec3): Vec3 {
-  const { bend: b, turn, bump, flatten, tether, twist, stretch, waist, neck, protrude } = spec;
+  const { bend: b, turn, bump, flatten, tether, twist, stretch, shrink, waist, neck, protrude } = spec;
+  if (shrink && (shrink.length !== 1 || shrink.width !== 1)) {
+    const [l, u, a] = sub(toLocal(f, p), shrink.center);
+    p = fromLocal(f, add(shrink.center, [l * shrink.width, u * shrink.length, a * shrink.width]));
+  }
   if (stretch?.amount) {
     const [l, u, a] = toLocal(f, p);
     const longer = stretch.zones.reduce((sum, [from, to, mm]) => sum + mm * Math.max(0, Math.min(1, (from - u) / (from - to))), 0);
@@ -334,6 +338,8 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
     const stretch = b?.stretch ?? a?.stretch;
     const waist = b?.waist ?? a?.waist;
     const neck = b?.neck ?? a?.neck;
+    const shrink = b?.shrink ?? a?.shrink;
+    const size = (k: "length" | "width") => (a?.shrink?.[k] ?? 1) + ((b?.shrink?.[k] ?? 1) - (a?.shrink?.[k] ?? 1)) * t;
     const protrude = b?.protrude ?? a?.protrude;
     const [flatA, flatB] = [a?.flatten, b?.flatten];
     const flat = (k: "loss" | "lateral" | "widen") => {
@@ -351,6 +357,7 @@ export function lerpFractures(from: FractureSpec[], to: FractureSpec[], t: numbe
       ...(bump && { bump: { ...bump, amount } }),
       ...(stretch && { stretch: { ...stretch, amount: (a?.stretch?.amount ?? 0) + ((b?.stretch?.amount ?? 0) - (a?.stretch?.amount ?? 0)) * t } }),
       ...(waist && { waist: { ...waist, amount: (a?.waist?.amount ?? 0) + ((b?.waist?.amount ?? 0) - (a?.waist?.amount ?? 0)) * t } }),
+      ...(shrink && { shrink: { ...shrink, length: size("length"), width: size("width") } }),
       ...(neck && { neck: { ...neck, angle: (a?.neck?.angle ?? 0) + ((b?.neck?.angle ?? 0) - (a?.neck?.angle ?? 0)) * t } }),
       ...(protrude && { protrude: { ...protrude, amount: (a?.protrude?.amount ?? 0) + ((b?.protrude?.amount ?? 0) - (a?.protrude?.amount ?? 0)) * t } }),
       ...(twist && { twist: { ...twist, angle: (a?.twist?.angle ?? 0) + ((b?.twist?.angle ?? 0) - (a?.twist?.angle ?? 0)) * t } }),

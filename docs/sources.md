@@ -1344,6 +1344,13 @@
 | 同 手順 | 付け根が近位の背側の四角い皮弁、ジグザグの切開、鼠径部の全層植皮。1 本の指の両側を同時に行わない | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/)・[PMC7769190](https://pmc.ncbi.nlm.nih.gov/articles/PMC7769190/) | `syndactyly-release` |
 | 同 合併症 | 皮膚の壊死、植皮の失敗、傷の引きつれ、指の股が浅くなる | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `syndactyly-release` |
 | 同 図の形 | 皮膚の厚み、指の股の位置、皮弁・ジグザグ・植皮の形、骨のつながり | 推定 | — | `syndactyly` `syndactyly-release` |
+| 母指形成不全の Blauth 分類 (Manske の修飾) I〜V 型 | II 型は指の股・母指球・MP 関節、IIIA は CM 関節が安定、IIIB は中手骨の底がなく不安定、IV はぶら下がる母指、V は欠損 | 総説の全文と一致。原著 (Blauth 1967、Manske 1995) は未照合 | [PMC4938897](https://pmc.ncbi.nlm.nih.gov/articles/PMC4938897/)・[PMC6565893](https://pmc.ncbi.nlm.nih.gov/articles/PMC6565893/) | `thumb-hypoplasia-blauth-classification` |
+| 同 治療の分かれ目 | II・IIIA は再建、IIIB より重いものは母指化術 | 一致 (全文) | [PMC4938897](https://pmc.ncbi.nlm.nih.gov/articles/PMC4938897/)・[PMC6565893](https://pmc.ncbi.nlm.nih.gov/articles/PMC6565893/) | `thumb-hypoplasia-blauth-classification` `index-pollicization` |
+| 同 伴う疾患 | ホルト・オーラム症候群、ファンコニ貧血、VACTERL 連合 | 一致 (全文) | [PMC13232354](https://pmc.ncbi.nlm.nih.gov/articles/PMC13232354/) | `thumb-hypoplasia-blauth-classification` |
+| 示指の母指化術 向き | 45° 外転・100° 回内 (Buck-Gramcko)。別の報告は掌側 35°・橈側 20° の外転、回内 80° | 一致 (全文) | [PMC6565893](https://pmc.ncbi.nlm.nih.gov/articles/PMC6565893/)・[PMC11018121](https://pmc.ncbi.nlm.nih.gov/articles/PMC11018121/) | `index-pollicization` |
+| 同 手順 | 中手骨の骨幹を抜き (約 2 cm の報告)、骨頭を反らせて底に留める。1.0 mm の鋼線。骨間筋と伸筋の付け替え | 一致 (全文) | [PMC6565893](https://pmc.ncbi.nlm.nih.gov/articles/PMC6565893/)・[PMC11018121](https://pmc.ncbi.nlm.nih.gov/articles/PMC11018121/) | `index-pollicization` |
+| 同 力 | 5 歳までに手術した 10 手のほとんどで、握力とつまむ力が正常より弱い | 一致 (全文) | [PMC4424177](https://pmc.ncbi.nlm.nih.gov/articles/PMC4424177/) | `index-pollicization` |
+| 同 図の形 | 骨の大きさの割合、IV 型の母指の位置と皮膚、切る高さ、骨頭の位置と倒す角度 65° | 推定 | — | `thumb-hypoplasia-blauth-classification` `index-pollicization` |
 
 ## 作者が確認した推定値
 

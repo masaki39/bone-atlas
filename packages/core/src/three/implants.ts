@@ -17,6 +17,7 @@ import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type Ou
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
+import { FLOATING_SKIN, POLLEX_WIRE } from "../pollicization";
 import { BONE_BRIDGE, incisionLines, raisedFlap, type SkinKind, type SyndactylyStage, syndactylySkin } from "../syndactyly";
 import { gutterAdhesions, type KneeContracture, patellarTendonPath, POUCH_ADHESION, quadricepsPath, shaftAdhesions } from "../kneeContracture";
 import { BURSOSCOPY, prepatellarBursaPoint, type PrepatellarBursaState, prepatellarShape } from "../prepatellarBursa";
@@ -525,6 +526,7 @@ export class Implants {
     irrigation: new THREE.MeshStandardMaterial({ color: 0x4aa3d8, roughness: 0.35 }),
     skinDepth: new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide }),
     fingerSkin: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+    floatingSkin: new THREE.MeshStandardMaterial({ color: 0xf0c6ac, roughness: 0.7, transparent: true, opacity: 0.72 }),
     skinFlap: new THREE.MeshStandardMaterial({ color: 0xf0a04b, roughness: 0.7, side: THREE.DoubleSide }),
     ink: new THREE.MeshStandardMaterial({ color: 0x4a2a8c, roughness: 0.6 }),
     boneBridge: new THREE.MeshStandardMaterial({ color: 0xf2b8a0, roughness: 0.7 }),
@@ -1427,6 +1429,8 @@ export class Implants {
         return this.addLagScrew(ctx, `tibial_tubercle_screw${spec.index}_${spec.side}`, `tibial_tubercle_screw${spec.index}_tip_${spec.side}`, 4.5, `tubercle-screw-${spec.index}-${spec.side}`);
       case "tibialPhysisPin":
         return this.addElbowPin(ctx, spec.side, `tibial_physis_pin${spec.index}`, "tibia", 10, 1.1);
+      case "pollexWire":
+        return this.addPollexWire(ctx, spec.side);
       case "centralizationWire":
         return this.addCentralizationWire(ctx, spec.side);
       case "epiphysiodesisScrews":
@@ -1844,6 +1848,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "floatingThumb":
+        return this.addFloatingThumb(ctx, spec.side);
       case "syndactyly":
         return this.addSyndactyly(ctx, spec.side, spec.syndactyly ?? "complete");
       case "kneeContracture":
@@ -3601,6 +3607,28 @@ export class Implants {
     if (state !== "normal") layer(0.86, this.materials.bursaFluid);
     layer(1, this.materials.bursa);
     this.attach(ctx, `ulna_${side}`, fromLocal(f, OLECRANON_BURSA[state].center), g);
+  }
+
+  /** 皮膚だけで示指につながる母指 (Blauth IV 型) の皮膚 (形は推定) */
+  private addFloatingThumb(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `thumbAxis_${side}`);
+    if (!f) return;
+    const geom = buildTube(FLOATING_SKIN.map((x) => v3(fromLocal(f, x.p))), FLOATING_SKIN.map((x) => x.r), 28);
+    const g = new THREE.Group();
+    g.name = `floating-thumb-${side}`;
+    const [depth, skin] = [new THREE.Mesh(geom, this.materials.skinDepth), new THREE.Mesh(geom, this.materials.floatingSkin)];
+    [depth.renderOrder, skin.renderOrder] = [1, 2];
+    g.add(depth, skin);
+    this.attach(ctx, `finger2_${side}`, ctx.local(`finger2_mp_${side}`), g);
+  }
+
+  /** 示指の母指化術の鋼線 */
+  private addPollexWire(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `metacarpal2_${side}`);
+    if (!f) return;
+    const wire = cylinderBetween(v3(fromLocal(f, POLLEX_WIRE.from)), v3(fromLocal(f, POLLEX_WIRE.to)), POLLEX_WIRE.radius, this.materials.rod);
+    wire.name = `pollex-wire-${side}`;
+    this.attach(ctx, `metacarpal2_${side}`, fromLocal(f, [0, -76, 8]), wire);
   }
 
   /** 中指と環指の合指症。透けた皮膚と、切る線・皮弁・骨のつながり (皮膚の形は推定) */

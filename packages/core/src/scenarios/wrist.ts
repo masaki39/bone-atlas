@@ -1,3 +1,4 @@
+import { type BlauthType, hypoplasticThumb, pollicizedIndex } from "../pollicization";
 import type { SyndactylyStage } from "../syndactyly";
 import type { FlexorSheathState } from "../flexorSheath";
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
@@ -318,6 +319,11 @@ const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 const SYNDACTYLY_FOCUS = ["metacarpal3_head_L", "metacarpal4_head_L", "finger4_pip_L", "ring_fdp14_L", "finger2_pip_L", "fdp14_L"];
 const CARPAL_ARMS = [...RIGHT_ARM, "humerus_L"];
 const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "syndactyly", side: "L", syndactyly: stage }] });
+
+/** 母指形成不全 (左)。手のひらの側から見る */
+const HYPOPLASIA_FOCUS = ["radial_styloid_L", "metacarpal3_head_L", "finger2_pip_L", "finger5_mp_L", "fdp14_L"];
+const hypoplasia = (type: BlauthType): SceneSpec => ({ soft: none, showResected: false, fractures: hypoplasticThumb("L", type), ...(type === "4" && { jointLigaments: [{ kind: "floatingThumb", side: "L" }] }) });
+const pollicized = (stage: "cut" | "seated", wire = false): SceneSpec => ({ soft: none, showResected: stage === "cut", fractures: pollicizedIndex("L", stage), ...(wire && { ghost: ["metacarpal2_L", "finger2_L"], implants: [{ kind: "pollexWire", side: "L" }] }) });
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -1943,6 +1949,99 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The size of the flap, the angle and number of zigzags, and the extent and shape of the graft", "The palmar cuts, finger nerves and vessels, and the flaps around the nail are not shown", "Drawn with adult bones"],
+    },
+  },
+  {
+    id: "thumb-hypoplasia-blauth-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "母指形成不全の Blauth 分類 (左)",
+    name_en: "Thumb hypoplasia: Blauth classification (left)",
+    summary: "生まれつき母指が小さいか、ないもの。わずかに小さい I 型から、まったくない V 型まで。III 型は、付け根の CM 関節が安定しているか (A) いないか (B) で分け、これが治療の分かれ目になる。",
+    points: [
+      "I 型: わずかに小さいだけで、働きはよい。治療は要らない",
+      "II 型: 指の股が狭く、母指球の筋が弱く、MP 関節がぐらつく",
+      "IIIA 型: II 型に加えて、長い腱の異常と細い中手骨がある。CM 関節は安定",
+      "IIIB 型: 中手骨の付け根がなく、CM 関節が不安定",
+      "IV 型: 皮膚だけでぶら下がる母指。V 型: 母指がない",
+      "II・IIIA 型は残した母指を作り直し、IIIB 型より重いものは示指の母指化術を行うことが多い",
+      "ホルト・オーラム症候群、ファンコニ貧血、VACTERL 連合などに伴うことがあり、全身を調べる",
+    ],
+    groups: GROUPS,
+    focus: HYPOPLASIA_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["1", "2", "3A", "3B", "4"] as const).map(hypoplasia),
+    after: hypoplasia("5"),
+    stepLabels: ["I 型: わずかに小さい", "II 型: 小さく、指の股が狭い", "IIIA 型: 中手骨が細い。CM 関節は安定", "IIIB 型: 中手骨の付け根がない", "IV 型: 皮膚だけでつながる", "V 型: 母指がない"],
+    beforeLabel: "正常",
+    afterLabel: "V 型",
+    assumptions: ["型を並べて見せるための図で、この順に進むという意味ではない", "骨の大きさの割合と傾き、IV 型の母指の位置と皮膚の形", "筋・腱・靱帯の異常は描いていない。重い型では手根骨にも異常が出るが、正常の形のまま", "大人の骨の形で描いている"],
+    en: {
+      name: "Thumb hypoplasia: Blauth classification (left)",
+      summary: "The thumb is small or missing from birth, from slightly small (type I) to absent (type V). Type III is divided by whether the joint at the base of the thumb (CMC joint) is stable (A) or not (B), which decides the treatment.",
+      points: [
+        "Type I: only slightly small, with good function. No treatment is needed",
+        "Type II: narrow web, weak thenar muscles and an unstable MCP joint",
+        "Type IIIA: as type II, with abnormal long tendons and a thin metacarpal. The CMC joint is stable",
+        "Type IIIB: the base of the metacarpal is missing and the CMC joint is unstable",
+        "Type IV: a floating thumb hanging by skin only. Type V: no thumb",
+        "Types II and IIIA are usually reconstructed. From type IIIB on, the index finger is often turned into a thumb (pollicization)",
+        "It can be part of Holt–Oram syndrome, Fanconi anaemia or the VACTERL association, so the whole child is examined",
+      ],
+      steps: ["Type I: slightly small", "Type II: small with a narrow web", "Type IIIA: thin metacarpal, stable CMC joint", "Type IIIB: the metacarpal base is missing", "Type IV: attached by skin only", "Type V: no thumb"],
+      beforeLabel: "Normal",
+      afterLabel: "Type V",
+      assumptions: ["The types are placed side by side for comparison and do not progress in this order", "The relative size and lean of the bones, and the position and skin of the type IV thumb", "Muscle, tendon and ligament changes are not shown. The carpal bones are drawn as normal although severe types affect them", "Drawn with adult bones"],
+    },
+  },
+  {
+    id: "index-pollicization",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "示指の母指化術 (左、母指欠損)",
+    name_en: "Index finger pollicization (left, absent thumb)",
+    summary: "母指がない手で、示指を短くして回し、母指の位置へ移す手術。中手骨の骨幹を抜き、骨頭を新しい母指の付け根の関節にする。",
+    points: [
+      "Blauth 分類の IIIB 型より重い母指形成不全で行うことが多い",
+      "示指の中手骨の骨幹を抜き、骨頭を中手骨の底に留める",
+      "指は約 45° 外転、約 100° 回内した向きに置き、指の腹がほかの指と向き合うようにする",
+      "MP 関節は反りきった位置で骨頭を留め、新しい付け根の関節が反りすぎないようにする",
+      "骨間筋を付け替えて、新しい母指を開く筋と閉じる筋にする。伸筋の腱も役割を変える",
+      "もとの示指が硬いと、つまむ力や動きは悪くなる。5 歳までに手術した 10 手の調査では、ほとんどで握力とつまむ力が正常より弱かった",
+    ],
+    groups: GROUPS,
+    focus: HYPOPLASIA_FOCUS,
+    hidden: [...CARPAL_ARMS, "metacarpal1_L", "finger1_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => [pollicized("cut"), pollicized("seated")],
+    after: pollicized("seated", true),
+    stepLabels: ["示指の中手骨の骨幹を抜く", "骨頭と指を母指の位置へ移し、回内させる", "鋼線で留める"],
+    beforeLabel: "手術前 (母指がない)",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "切る高さ、骨頭を置く位置、骨頭を倒す角度 (65°)、鋼線の長さ", "皮弁、血管と神経の剥離、筋と腱の付け替えは描いていない", "大人の骨の形で描いている"],
+    en: {
+      name: "Index finger pollicization (left, absent thumb)",
+      summary: "In a hand without a thumb, the index finger is shortened, rotated and moved to the thumb position. The metacarpal shaft is removed and its head becomes the joint at the base of the new thumb.",
+      points: [
+        "Often used for thumb hypoplasia of Blauth type IIIB or worse",
+        "The shaft of the index metacarpal is removed and the head is fixed to its base",
+        "The finger is placed in about 45° of abduction and 100° of pronation so that its pulp faces the other fingers",
+        "The head is fixed with the MCP joint fully extended, so that the new basal joint does not hyperextend",
+        "The interosseous muscles are moved to open and close the new thumb, and the extensor tendons take new roles",
+        "A stiff index finger gives a weaker pinch. In a study of 10 hands operated on by age 5, grip and pinch were below normal in almost all",
+      ],
+      steps: ["Remove the shaft of the index metacarpal", "Move the head and finger to the thumb position and pronate", "Fix with a wire"],
+      beforeLabel: "Before surgery (no thumb)",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The cut levels, the seat of the head, its tilt (65°) and the wire length", "Skin flaps, vessel and nerve dissection, and muscle and tendon transfers are not shown", "Drawn with adult bones"],
     },
   },
   {
