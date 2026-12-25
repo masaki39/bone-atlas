@@ -557,7 +557,7 @@ export type ImplantSpec =
   | { kind: "chopartWire"; side: Side; at: "talonavicular1" | "talonavicular2" | "calcaneocuboid" } // ショパール関節の脱臼を留める鋼線。通り道は tripleScrew と同じ
   | { kind: "tripleScrew"; side: Side; at: "talonavicular1" | "talonavicular2" | "calcaneocuboid" } // 三関節固定術で、距骨下関節のほかの 2 つの関節を留める
   | { kind: "subtalarFusionScrew"; side: Side; index: 1 | 2 } // 距骨下関節固定術。踵の後ろから距骨の頸部 (1) と体部 (2) へ
-  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "drujRadius" | "drujUlna" | "impactionLunate" | "radiolunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
+  | { kind: "wornJoint"; side: Side; at: "styloid" | "scaphoidFossa" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "plafond" | "dome" | "subtalarCalcaneus" | "subtalarTalus" | "glenoid" | "drujRadius" | "drujUlna" | "impactionLunate" | "radiolunate" | "impactionUlna" | "patella" | "trochlea" | "elbowTrochlea" | "elbowCapitellum" | "elbowRadius" | "acClavicle" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid" } // 手関節・足関節・膝蓋大腿関節の傷んだ関節面 (骨の面を赤く塗る)
   | { kind: "fourCornerScrew"; side: Side; at: "capitolunate" | "triquetrocapitate" } // 四隅固定術のスクリュー
   | { kind: "wristFusionPlate"; side: Side } // 手関節の全固定術で、橈骨の背側から第3中手骨まで渡るプレート
   | { kind: "wristFusionGraft"; side: Side } // 手関節の全固定術で、骨のすき間に詰める移植骨

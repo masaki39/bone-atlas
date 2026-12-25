@@ -11,7 +11,7 @@ import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydac
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
-import { mayfieldInstability, type MayfieldStage, frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
+import { slacWrist, type SlacStage, mayfieldInstability, type MayfieldStage, frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -89,11 +89,12 @@ const SHORTENING = 2;
 /** SNAC wrist (左)。掌側から見る。赤い所は傷んだ関節面 */
 const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
 const SNAC: SceneSpec = { soft: none, ghost: TRAPEZIUM };
-const worn = (...at: ("radiolunate" | "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
+const worn = (...at: ("radiolunate" | "styloid" | "scaphoidFossa" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
 /** Lichtman 分類 (左)。5 は IV 期 */
 const lichtman = (stage: 1 | 2 | 3 | 4 | 5): SceneSpec => ({ soft: none, showResected: false, fractures: lichtmanWrist("L", stage), ...(stage === 5 && { implants: worn("radiolunate", "capitolunate", "styloid") }) });
 const snac3: SceneSpec = { ...SNAC, fractures: snacWrist("L"), implants: worn("styloid", "scaphocapitate", "capitolunate") };
 const snac1: SceneSpec = { ...SNAC, fractures: snacWrist("L", { amount: 0.6 }), implants: worn("styloid") };
+const slac = (stage?: SlacStage): SceneSpec => ({ ...SNAC, ...(stage && { fractures: slacWrist("L", stage), implants: worn(...(["styloid", "scaphoidFossa", "capitolunate"] as const).slice(0, stage)) }) });
 const CORNER_SCREWS = (["capitolunate", "triquetrocapitate"] as const).map((at) => ({ kind: "fourCornerScrew" as const, side: "L" as const, at }));
 
 /** 手首全体の関節症と、人工手関節 (左) */
@@ -3064,6 +3065,37 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After shortening",
       assumptions: [STEP_ASSUMPTION_EN, "The position and length of the plate and the number and diameter of the screws fit this model's bone", "How the lunate collapses and where it splits", "The ulna is drawn shortened so that it ends 2 mm short of the radius (in the original model they are almost level)"],
+    },
+  },
+  {
+    id: "watson-slac-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    classification: true,
+    name_ja: "Watson 分類 (SLAC wrist、左)",
+    name_en: "Watson classification of SLAC wrist (left)",
+    summary: "舟状月状骨靱帯が切れたまま年月がたつと、手首の関節が決まった順に傷む。その広がりを 3 つに分ける。左の手首を掌側から見た図で、赤い所が傷んだ関節面。",
+    points: ["1 期: 橈骨の茎状突起と舟状骨の間", "2 期: 橈骨と舟状骨の間の全体", "3 期: 有頭骨と月状骨の間にも広がる", "橈骨と月状骨の間は、ふつう最後まで保たれる。ここまで傷んだものを 4 期とすることもある", "舟状骨の偽関節から始まるもの (SNAC wrist) も、ほぼ同じ順に傷む", "1 期と 2 期は、X 線では見分けにくい"],
+    groups: GROUPS,
+    focus: SNAC_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: slac(),
+    steps: () => ([1, 2] as const).map(slac),
+    after: slac(3),
+    stepLabels: ["1 期: 茎状突起", "2 期: 舟状骨窩の全体", "3 期: 有頭骨と月状骨"],
+    beforeLabel: "正常",
+    afterLabel: "3 期",
+    assumptions: ["舟状骨が倒れる角度 (13〜22°)、月状骨が背屈する角度 (10〜16°)、すき間の広さ、有頭骨が沈む量", "傷んだ面の範囲 (目印として塗った)。骨棘と骨硬化、向かい合う舟状骨の側の傷みは描いていない"],
+    en: {
+      name: "Watson classification of SLAC wrist (left)",
+      summary: "When a scapholunate ligament tear is left untreated for years, the wrist joints wear out in a set order. The spread is divided into three stages. The left wrist is seen from the palm, with worn surfaces in red.",
+      points: ["Stage 1: between the radial styloid and the scaphoid", "Stage 2: the whole joint between the radius and scaphoid", "Stage 3: wear also reaches the joint between the capitate and lunate", "The joint between the radius and lunate is usually spared to the end. Some authors add a stage 4 when it too is worn", "Wear that starts from a scaphoid nonunion (SNAC wrist) follows nearly the same order", "Stages 1 and 2 are hard to tell apart on radiographs"],
+      steps: ["Stage 1: radial styloid", "Stage 2: whole scaphoid fossa", "Stage 3: capitolunate"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 3",
+      assumptions: ["How far the scaphoid flexes (13–22°) and the lunate extends (10–16°), the width of the gap and how far the capitate sinks", "The extent of the worn surfaces, painted as a guide. Bone spurs, sclerosis and the wear on the facing scaphoid are not drawn"],
     },
   },
   {
