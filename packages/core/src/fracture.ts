@@ -5901,6 +5901,25 @@ export function ruediAllgowerFracture(side: Side, type: 1 | 2 | 3): FractureSpec
   return [{ ...tibia, fragments }, ...(type === 3 ? rest : [])];
 }
 
+export type AllmanGroup = 1 | 2 | 3;
+/**
+ * 鎖骨骨折を折れた場所で分ける Allman 分類。1: 中央 1/3、2: 外側 1/3、3: 内側 1/3。鎖骨は l = −72 (胸骨側) 〜 80 (肩峰側)。
+ * level は折れる位置 (l)。黄色は外側の骨片。肩甲骨と上腕骨は外側の骨片と一緒に動く。位置とずれは推定
+ */
+export const ALLMAN: Record<AllmanGroup, { level: number; tilt: number; shift: Local }> = {
+  1: { level: 0, tilt: 6, shift: [-12, -10, 4] },
+  2: { level: 40, tilt: 4, shift: [-2, -3, 1] },
+  3: { level: -48, tilt: 0, shift: [-4, 5, 3] },
+};
+export function allmanFracture(side: Side, group: AllmanGroup): FractureSpec[] {
+  const { level, tilt, shift } = ALLMAN[group];
+  const frame = `clavicle_${side}`;
+  return [
+    { bone: frame, fragments: [{ planes: [{ n: [-0.9, 0.2, 0.387], k: -0.9 * level }], pivot: [-72, 0, 0], rotate: [0, 0, tilt] }, { planes: [], shift, tint: MASON_TINTS[0] }] },
+    ...["scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 export type DistalClavicleType = "I" | "IIA" | "IIB" | "IIC" | "III" | "V";
 /** 鎖骨遠位端骨折の折れる位置 (l)。円錐靱帯の付着が 40〜43、菱形靱帯が 49〜58、肩鎖関節が 75 あたり (推定) */
 export const DISTAL_CLAVICLE_LEVEL: Record<Exclude<DistalClavicleType, "III">, number> = { I: 62, IIA: 33, IIB: 46.5, IIC: 62, V: 62 };

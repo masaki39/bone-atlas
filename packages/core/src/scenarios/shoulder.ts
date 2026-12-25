@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { allmanFracture, type AllmanGroup, biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -171,6 +171,7 @@ const tuberosity = (amount?: number, implants?: SceneSpec["implants"]): SceneSpe
   ...(implants && { ghost: CUFF_GHOST, implants }),
 });
 /** Mutch 分類 (左の大結節骨折) */
+const allman = (group?: AllmanGroup): SceneSpec => ({ soft: none, ...(group && { fractures: allmanFracture("L", group) }) });
 const mutch = (type: MutchType): SceneSpec => ({ ...tuberosity(), showResected: false, fractures: [mutchFracture("L", type)], ...(type === "depression" && { jointLigaments: [{ kind: "supraspinatus", side: "L" }] }) });
 const TUBEROSITY_FOCUS = ["supraspinatus5_L", "acromion_inferior_L", "humeral_plate3_L", "humeral_plate1_L"];
 
@@ -811,6 +812,37 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement (medial fragment raised by 6°, lateral fragment moved 15 mm medially, 12 mm down and 4 mm forwards) are chosen for illustration", "Butterfly fragments, muscles, ligaments and the rib cage are not drawn"],
+    },
+  },
+  {
+    id: "allman-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Allman 分類 (鎖骨骨折、左)",
+    name_en: "Allman classification of clavicle fractures (left)",
+    summary: "鎖骨骨折を、折れた場所だけで 3 つに分ける。左肩を前から見た図で、黄色が外側の骨片。",
+    points: ["グループ I: 中央 1/3 の骨折。最も多く、およそ 80%", "グループ II: 外側 1/3 の骨折。烏口鎖骨靱帯より外側とする説明もある。靱帯との関係は Neer 分類で細かく分ける", "グループ III: 内側 1/3 の骨折。まれで約 2%。すぐ後ろを神経と血管が通るので注意する", "折れた場所だけの分類で、治療の選び方や見通しは示さない"],
+    groups: GROUPS,
+    focus: ["clavicle_medial_end_L", "clavicle_lateral_end_L", "acromion_inferior_L"],
+    view: "anterior",
+    measures: [],
+    before: allman(),
+    steps: () => ([1, 2] as const).map(allman),
+    after: allman(3),
+    stepLabels: ["グループ I: 中央", "グループ II: 外側", "グループ III: 内側"],
+    beforeLabel: "骨折前",
+    afterLabel: "グループ III: 内側",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き", "骨片のずれ (グループ I は内側へ 12 mm・下へ 10 mm。ほかはそれより小さい) と、肩甲骨と上腕骨が外側の骨片と一緒に動く量", "靱帯・筋・胸骨は描いていない"],
+    en: {
+      name: "Allman classification of clavicle fractures (left)",
+      summary: "Clavicle fractures are divided into three groups by site alone. The left shoulder is seen from the front; the lateral fragment is yellow.",
+      points: ["Group I: the middle third. The most common, at about 80%", "Group II: the lateral third. Some descriptions place it lateral to the coracoclavicular ligaments. The Neer classification subdivides it by those ligaments", "Group III: the medial third. Rare, at about 2%, with nerves and vessels just behind it", "The grouping describes only the site. It does not guide treatment or prognosis"],
+      steps: ["Group I: middle third", "Group II: lateral third", "Group III: medial third"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Group III: medial third",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines", "The displacement (12 mm medially and 10 mm down in group I, less in the others), and how far the scapula and humerus follow the lateral fragment", "Ligaments, muscles and the sternum are not drawn"],
     },
   },
   {

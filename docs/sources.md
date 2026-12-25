@@ -1544,6 +1544,9 @@
 | Letenneur 分類 | 3 つの型の骨折線の場所と向き、II 型の小分類と割合、血流と骨のつきにくさ、スクリューの向きの実験 | 一致 (全文)。II 型と骨のつきにくさの関連は、否定する報告があることも全文で確かめた。原著 (1978) は未照合 | [PMC6408088](https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088/)・[PMC11177862](https://pmc.ncbi.nlm.nih.gov/articles/PMC11177862/)・[PMC9458991](https://pmc.ncbi.nlm.nih.gov/articles/PMC9458991/)・[PMC7454222](https://pmc.ncbi.nlm.nih.gov/articles/PMC7454222/) | `letenneur-classification` |
 | Mutch 分類 | 3 つの型の骨片の大きさ・線の向き・場所、614 例の割合、ずれと手術の割合 | 一致 (全文)。割合は報告で違い、別の 55 例では裂離 29%・縦割れ 36%・陥没 35%。原著 (2014) は未照合 | [PMC11329025](https://pmc.ncbi.nlm.nih.gov/articles/PMC11329025/)・[PMC12295549](https://pmc.ncbi.nlm.nih.gov/articles/PMC12295549/)・[PMC12126461](https://pmc.ncbi.nlm.nih.gov/articles/PMC12126461/) | `mutch-classification` |
 | 寛骨臼の骨欠損・Hoffa 骨折・大結節の分類の図の形 | 失われた骨の範囲、カップのずれ、骨折線の位置と向き、骨片の動き | 推定 | — | `paprosky-classification` `letenneur-classification` `mutch-classification` |
+| Wiltse 分類 | 5 つの型の原因と、II 型の 3 つの小分類、VI 型 (手術後) の追加、II 型と III 型が多いこと | 一致 (全文)。原著 (1976) は未照合 | [PMC4511775](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511775/)・[PMC10957283](https://pmc.ncbi.nlm.nih.gov/articles/PMC10957283/)・[PMC12022737](https://pmc.ncbi.nlm.nih.gov/articles/PMC12022737/)・[PMC10823803](https://pmc.ncbi.nlm.nih.gov/articles/PMC10823803/) | `wiltse-classification` |
+| Allman 分類 | 3 つのグループの場所、中央 約 80%・内側 約 2%、治療と見通しを示さないこと | 一致 (全文)。グループ II は、外側 1/3 とする総説と、烏口鎖骨靱帯より外側とする総説がある。原著 (1967) は未照合 | [PMC8423531](https://pmc.ncbi.nlm.nih.gov/articles/PMC8423531/)・[PMC3805981](https://pmc.ncbi.nlm.nih.gov/articles/PMC3805981/) | `allman-classification` |
+| すべり症の原因と鎖骨の分類の図の形 | すべりの量、切る面と色を付ける範囲、骨折線の位置と向き、骨片のずれ | 推定 | — | `wiltse-classification` `allman-classification` |
 
 ## 作者が確認した推定値
 
