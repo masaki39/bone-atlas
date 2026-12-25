@@ -116,7 +116,7 @@ GitHub のアカウントがあれば誰でもコメントできる（症例と�
 プログラムや AI は、症例を JSON で引ける（キー不要、どのサイトからも読める）。
 
 - [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) 全症例の `id`・部位・分類・名前・要約
-- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・推定値 (`estimates`)・段階ごとの URL・画像・埋め込みコード・関連する症例
+- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・推定値 (`estimates`)・出典と照合の程度 (`references`)・段階ごとの URL・画像・埋め込みコード・関連する症例
 
 ID・URL・項目の名前は変えない。変えるときは `schemaVersion` を上げる。
 

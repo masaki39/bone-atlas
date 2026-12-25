@@ -3,9 +3,8 @@ import { Suspense } from "react";
 import { SCENARIO_BY_ID, SCENARIOS } from "bone-atlas";
 import { Cases } from "@/components/Cases";
 import { JsonLd } from "@/components/JsonLd";
-import { casePath } from "@/lib/caseUrl";
+import { casePath, dataPath } from "@/lib/caseUrl";
 import { caseTitle, embedCode, ogImage } from "@/lib/cases";
-import { dataPath } from "@/lib/caseData";
 import { SITE } from "@/lib/site";
 
 interface Props {

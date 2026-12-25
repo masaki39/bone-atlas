@@ -1,15 +1,15 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { type Scenario, scenarioRecord, SCENARIOS } from "bone-atlas";
-import { casePath } from "@/lib/caseUrl";
+import { casePath, dataPath } from "@/lib/caseUrl";
 import { embedCode, ogImage } from "@/lib/cases";
+import { type Reference, parseReferences } from "@/lib/references";
 import { REPO_URL, SITE } from "@/lib/site";
 
 // 他のプログラムや AI が引けるデータ (/data/cases.json と /data/cases/<id>.json)。
 // 一度公開した項目の名前と意味は変えない。変えるときは SCHEMA_VERSION を上げる (項目を足すだけなら上げない)。
 
 const SCHEMA_VERSION = 1;
-
-export const DATA_INDEX = "/data/cases.json";
-export const dataPath = (id: string) => `/data/cases/${id}.json`;
 
 const about = {
   schemaVersion: SCHEMA_VERSION,
@@ -18,9 +18,13 @@ const about = {
     url: "https://creativecommons.org/licenses/by/4.0/",
     credit: [`bone-atlas (${SITE}), CC BY 4.0`, "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"],
   },
-  notice: "Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values listed in `estimates` have no source.",
+  notice: "Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values listed in `estimates` have no source. `references` (in Japanese) records how each fact was checked: `status` is full-text, partly, excerpt (abstract or search excerpt only), unverified or estimate.",
   repository: REPO_URL,
 };
+
+let references: Map<string, Reference[]> | undefined;
+/** 文献と照らした記録。ビルドのときに docs/sources.md を読む (ページは静的なので、公開後には読まない) */
+const referencesOf = (id: string) => (references ??= parseReferences(readFileSync(path.join(process.cwd(), "../../docs/sources.md"), "utf8"))).get(id) ?? [];
 
 /** 一覧: 選ぶのに要る項目だけ。詳しくは各症例の data を引く */
 export function caseIndex() {
@@ -41,6 +45,7 @@ export function caseData(s: Scenario) {
     image: SITE + ogImage(s.id).url,
     embed: embedCode(s.id),
     stages: stages.map((x) => ({ ...x, url: `${url}?phase=${x.phase}` })),
+    references: referencesOf(s.id),
     related: related.map((id) => ({ id, url: SITE + casePath(id), data: SITE + dataPath(id) })),
   };
 }
