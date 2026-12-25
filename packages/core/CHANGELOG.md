@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `winquist-hansen-classification`, `mayo-olecranon-classification` and `tile-classification`.
 - `viewer.capture(target, { size, transparent })`: a picture at a given size, and with the background cut out.
 - Classification cases `ogden-tubercle-classification`, `herbert-classification` and `lawrence-botte-classification`.
 - Classification cases `delbet-classification`, `regan-morrey-classification` and `ideberg-classification`.

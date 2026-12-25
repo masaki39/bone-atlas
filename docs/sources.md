@@ -1492,6 +1492,10 @@
 | Herbert 分類 | A1〜B5、C (6 週超)、D1・D2、A1・A2 のほかは手術を考える、一致は高くない | 一致 (全文)。見る人どうしの一致 κ 0.31 は抜粋。原著 (Herbert 1984) は未照合 | [PMC2780658](https://pmc.ncbi.nlm.nih.gov/articles/PMC2780658/)・[PMC4405116](https://pmc.ncbi.nlm.nih.gov/articles/PMC4405116/)・[PMC6892654](https://pmc.ncbi.nlm.nih.gov/articles/PMC6892654/) | `herbert-classification` |
 | Lawrence–Botte 分類 | 3 ゾーンの境と起こり方、癒合しない割合 22.7・26.1・約 31% (差は有意でない) | 一致 (全文)。Zone 3 は論文の中で 31.2% と 31.7% の両方があるので「約 31%」とした。血流が乏しくつきにくいことは抜粋。原著 (Lawrence 1993) は未照合 | [PMC7036254](https://pmc.ncbi.nlm.nih.gov/articles/PMC7036254/)・[PMC12551980](https://pmc.ncbi.nlm.nih.gov/articles/PMC12551980/)・[PMC12238859](https://pmc.ncbi.nlm.nih.gov/articles/PMC12238859/) | `lawrence-botte-classification` |
 | 脛骨結節・舟状骨・第5中足骨の分類の図の形 | 骨折線の位置と向き、すき間、骨片の動き | 推定 | — | `ogden-tubercle-classification` `herbert-classification` `lawrence-botte-classification` |
+| Winquist–Hansen 分類 | 0〜IV 型、接触 50% の境、髄内釘が標準 | 一致 (全文)。粉砕の範囲 (円周の 50%) で書く文献もある (抜粋)。原著 (Winquist 1980) は未照合 | [PMC11303383](https://pmc.ncbi.nlm.nih.gov/articles/PMC11303383/)・[PMC6011299](https://pmc.ncbi.nlm.nih.gov/articles/PMC6011299/) | `winquist-hansen-classification` |
+| Mayo 分類 (肘頭) | I〜III 型と A・B、型ごとの治療 | 一致 (全文)。原著 (Cabanela・Morrey 1993) は未照合 | [PMC6362340](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362340/)・[PMC13135781](https://pmc.ncbi.nlm.nih.gov/articles/PMC13135781/) | `mayo-olecranon-classification` |
+| Tile 分類 | A〜C 型と細分、2018 年版で B1 と B2 が入れ替わったこと | 一致 (全文)。原著 (Tile 1988) は未照合 | [PMC4435767](https://pmc.ncbi.nlm.nih.gov/articles/PMC4435767/)・[PMC11576778](https://pmc.ncbi.nlm.nih.gov/articles/PMC11576778/) | `tile-classification` |
+| 大腿骨骨幹部・肘頭・骨盤輪の分類の図の形 | 骨折線の位置と向き、骨片の動き、開く角度と上へのずれ | 推定 | — | `winquist-hansen-classification` `mayo-olecranon-classification` `tile-classification` |
 
 ## 作者が確認した推定値
 

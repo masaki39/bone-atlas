@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -188,5 +188,20 @@ describe("型を並べる分類", () => {
   it("Lawrence–Botte 分類: Zone 3 の骨折は Zone 2 より遠位", () => {
     const at = (z: 2 | 3) => -lawrenceBotteFracture("L", z)[0].fragments[0].planes[0].k;
     expect(at(3)).toBeGreaterThan(at(2));
+  });
+  it("Winquist–Hansen 分類: 主な骨片の接触が、II 型は 50% 超、III 型は 50% 未満", () => {
+    const contact = (t: 1 | 2 | 3) => (13 - WINQUIST_APEX[t]) / 26;
+    expect(contact(1)).toBeGreaterThan(contact(2));
+    expect(contact(2)).toBeGreaterThan(0.5);
+    expect(contact(3)).toBeLessThan(0.5);
+  });
+  it("Mayo 分類: 前腕が外れるのは III 型だけ、B は骨片が 2 つ多い", () => {
+    const types = ["IA", "IB", "IIA", "IIB", "IIIA", "IIIB"] as const;
+    expect(types.filter((t) => mayoFracture("L", t).some((f) => f.bone === "radius_L"))).toEqual(["IIIA", "IIIB"]);
+    expect(types.map((t) => mayoFracture("L", t)[0].fragments.length)).toEqual([2, 4, 2, 4, 2, 4]);
+  });
+  it("Tile 分類: 上へずれるのは C 型だけで、C3 は両側", () => {
+    const up = (t: "A" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3") => tileInjury(t).filter((f) => f.bone.startsWith("hip") && f.fragments.some((x) => (x.shift?.[1] ?? 0) > 10)).length;
+    expect((["A", "B1", "B2", "B3", "C1", "C2", "C3"] as const).map(up)).toEqual([0, 0, 0, 0, 1, 1, 2]);
   });
 });
