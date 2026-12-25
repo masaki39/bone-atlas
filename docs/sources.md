@@ -1566,6 +1566,10 @@
 | ICRS 分類 (軟骨の傷) | 4 つのグレードの深さ、MRI の横断像の感度 (55%、グレード 3・4 で 61%) | 一致 (全文) | [PMC6178377](https://pmc.ncbi.nlm.nih.gov/articles/PMC6178377/) | `icrs-classification` |
 | Outerbridge 分類との違い | II と III を広さで分ける。境は 1.5 cm (全文) と 1.25 cm (検索抜粋) がある | 一致 (全文と抜粋)。原著 (1961) は未照合 | [PMC4783604](https://pmc.ncbi.nlm.nih.gov/articles/PMC4783604/)・[PMC8046678](https://pmc.ncbi.nlm.nih.gov/articles/PMC8046678/) | `icrs-classification` |
 | 大腿骨骨幹部の AO/OTA 分類・ICRS 分類の図の形 | 骨折線の高さと向き、骨片の大きさと動き、軟骨の厚さ (実際より厚い)、傷の幅と深さ | 推定 | — | `ao-32-classification` `icrs-classification` |
+| Risser サイン | アメリカとフランスの方式の分け方、読む人どうしの一致 (κ = 0.94)、3D-CT との一致 (59.76% と 67.42%) | 一致 (全文)。原著 (Risser) は未照合 | [PMC4245837](https://pmc.ncbi.nlm.nih.gov/articles/PMC4245837/) | `risser-classification` |
+| Samilson–Prieto 分類 | 骨棘の 3 mm・7 mm の境、グレード 2 の不整、グレード 3 のすき間の狭まりと硬化、Buscayret の改変 | 一致 (全文)。改変の境を 8 mm とする文献もある。原著 (1983) は未照合 | [PMC8225537](https://pmc.ncbi.nlm.nih.gov/articles/PMC8225537/)・[PMC8999818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8999818/) | `samilson-prieto-classification` |
+| Latarjet 法のあとの関節症 | 5 年以上の調査 4 件のまとめで 25.8% に現れるか進み、その 88.6% がグレード 1 | 一致 (全文) | [PMC9165270](https://pmc.ncbi.nlm.nih.gov/articles/PMC9165270/) | `samilson-prieto-classification` |
+| Risser サイン・Samilson–Prieto 分類の図の形 | 骨端の幅とすき間、骨化した割合、骨棘の長さと形、骨頭の動き | 推定 | — | `risser-classification` `samilson-prieto-classification` |
 
 ## 作者が確認した推定値
 

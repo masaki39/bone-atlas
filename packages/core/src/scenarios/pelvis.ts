@@ -1,3 +1,4 @@
+import { risserPelvis, type RisserStage } from "../risser";
 import type { SymphysisState } from "../symphysis";
 import { royCamilleFracture, type RoyCamilleType, thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
@@ -75,6 +76,9 @@ const T_FOCUS = ["iliac_crest_top_L", "PSIS_L", "ischial_tuberosity_L", "ischial
 const T_HEADING = 20;
 const T_HIDDEN = ["femur_L", "femur_R", "hip_R", "sacrum", "coccyx"];
 
+/** Risser サイン。黄色が骨化した骨端、水色がまだ軟骨の所 */
+const risser = (stage: RisserStage): SceneSpec => ({ soft: none, showResected: false, pitch: -40, fractures: [risserPelvis("L", stage), risserPelvis("R", stage)] });
+
 export const PELVIS_SCENARIOS: ScenarioDef[] = [
   {
     id: "sacral-fracture",
@@ -109,6 +113,37 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement of the hemipelvis (15 mm up, 6 mm back, 9° of external rotation) are chosen for illustration", "Ligaments, vessels, sacral nerves and the L5 transverse process fracture that often accompanies this injury are not drawn"],
+    },
+  },
+  {
+    id: "risser-classification",
+    category: "normal",
+    topic: "basics",
+    region: "pelvis",
+    classification: true,
+    name_ja: "Risser サイン (腸骨の骨端の骨化)",
+    name_en: "Risser sign (ossification of the iliac apophysis)",
+    summary: "腸骨稜の縁にある骨端が、前から後ろへどこまで骨になったかで、骨の成熟を 0〜5 に分ける。側弯症が進みやすい時期かどうかの目安に使う。骨盤を前上方から見た図で、黄色が骨化した所、水色がまだ軟骨の所。",
+    points: ["0: 骨化がまだ見えない", "1〜3: 腸骨稜を 4 等分し、25% まで、25〜50%、50〜75% と数える (アメリカの方式)", "4: 75% を超え、骨端が後ろの端に届くまで。まだ腸骨とはくっついていない", "5: 骨端が腸骨とくっつく", "フランスの方式は 3 等分して 1〜3 とし、4 を癒合の始まり、5 を癒合の完了とする。同じ数字でも中身が違うので、どちらの方式かを書く", "単純 X 線は読む人どうしではよく一致する (κ = 0.94) が、3D-CT と同じ段階になったのは 60% (フランスの方式で 67%) だった"],
+    groups: GROUPS,
+    focus: ["ASIS_L", "ASIS_R", "PSIS_L", "PSIS_R"],
+    view: "anterior",
+    measures: [],
+    before: risser(0),
+    steps: () => ([1, 2, 3, 4] as const).map(risser),
+    after: risser(5),
+    stepLabels: ["1: 25% まで", "2: 25〜50%", "3: 50〜75%", "4: 75% を超える", "5: 腸骨と癒合"],
+    beforeLabel: "0: 骨化なし",
+    afterLabel: "5: 腸骨と癒合",
+    assumptions: ["もとのモデルは成人の骨盤なので、腸骨稜の縁に沿った幅 6 mm の帯を骨端に見立てて色を付けた。成長期の骨盤の大きさや形ではない", "各段階で骨化した割合 (20・45・70・100%) と、骨端と腸骨の間のすき間 (1.4 mm)。骨化の始まる位置も推定", "骨化がとびとびに現れるなどの個人差は描いていない"],
+    en: {
+      name: "Risser sign (ossification of the iliac apophysis)",
+      summary: "Skeletal maturity is graded from 0 to 5 by how far the apophysis along the iliac crest has ossified from front to back. It helps to judge whether scoliosis is still likely to progress. The pelvis is seen from the front and above; yellow is ossified and blue is still cartilage.",
+      points: ["Stage 0: no ossification is visible yet", "Stages 1 to 3: the crest is divided into quarters: up to 25%, 25–50% and 50–75% (the United States method)", "Stage 4: more than 75%, up to the point where the apophysis reaches the back end. It has not yet fused to the ilium", "Stage 5: the apophysis fuses to the ilium", "The French method divides the crest into thirds for stages 1 to 3; stage 4 is the start of fusion and stage 5 its completion. The same number can mean different things, so state which method was used", "Readers of plain radiographs agree well with one another (κ = 0.94), but the stage matched 3D CT in only 60% of cases (67% with the French method)"],
+      steps: ["Stage 1: up to 25%", "Stage 2: 25–50%", "Stage 3: 50–75%", "Stage 4: over 75%", "Stage 5: fused to the ilium"],
+      beforeLabel: "Stage 0: no ossification",
+      afterLabel: "Stage 5: fused to the ilium",
+      assumptions: ["The source model is an adult pelvis, so a band 6 mm wide along the crest is colored to stand in for the apophysis. The size and shape are not those of a growing pelvis", "The ossified fraction in each stage (20, 45, 70 and 100%), the gap between the apophysis and the ilium (1.4 mm), and the point where ossification begins", "Individual variation, such as ossification that appears in separate patches, is not drawn"],
     },
   },
   {
