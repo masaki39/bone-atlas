@@ -29,6 +29,9 @@ const boneCyst: SceneSpec = { ...CYST_BASE, fractures: cysticHumerus("L"), joint
 
 /** 小児の上腕骨近位の骨端線損傷 (左)。前外側から見る */
 const PHYSIS: SceneSpec = { soft: none, heading: 50, implants: [{ kind: "growthPlate", side: "L", at: "humerus" }] };
+/** リトルリーグ肩 (左)。正面から見る */
+const LEAGUE_FOCUS = ["acromion_inferior_L", "greater_tuberosity_L", "humeral_head_apex_L", "humeral_plate5_L"];
+const throwing = (wide: boolean): SceneSpec => ({ soft: none, implants: [{ kind: "growthPlate", side: "L", at: "humerus", ...(wide && { wide }) }] });
 const physisBroken: SceneSpec = { ...PHYSIS, fractures: proximalHumeralPhysealFracture("L", { front: 20, medial: 6, angle: 18, head: 8 }) };
 const CLAVICLE_FOCUS = ["clavicle_medial_end_L", "clavicle_lateral_end_L", "humeral_plate5_L"];
 const clavicleBroken: SceneSpec = { fractures: clavicleShaftFracture("L", { shortening: 15, drop: 12, forward: 4, elevation: 6 }), soft: none };
@@ -408,6 +411,48 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The shape and displacement of the fragment", "The number (4), position and size of the anchors and the path of the sutures", "In practice the inner anchors are often placed before the fragment is reduced"],
+    },
+  },
+  {
+    id: "little-league-shoulder",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "リトルリーグ肩 (左、上腕骨近位の成長軟骨の傷み)",
+    name_en: "Little League shoulder (left, proximal humeral epiphysiolysis)",
+    summary: "投球で腕を引かれ、ねじられる力がくり返しかかり、上腕骨近位の成長軟骨 (青) が傷む。正面の X 線では、とくに外側が広がり、縁が不規則になる。",
+    points: [
+      "11〜15 歳の、投球などで腕を上げて使う男子に多い",
+      "投げるときの肩の痛みと、上腕骨近位の成長軟骨を押したときの痛みがある",
+      "まず X 線を撮り、反対の肩と幅を比べる。症状のない子でも広がって見えることがあるので、症状と合わせて判断する",
+      "手術は要らない。投球を 2〜4 か月休み、リハビリのあとに少しずつ戻す",
+      "系統的レビューでは 94% がスポーツに戻った。戻ったあとの数か月で 7〜25% に再発する",
+      "球数を守り、休む期間をとることが予防になる。成長が止まる合併症はごくまれ",
+    ],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: LEAGUE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: throwing(false),
+    after: throwing(true),
+    beforeLabel: "正常",
+    afterLabel: "リトルリーグ肩",
+    assumptions: ["成長軟骨の広がり (外側で約 7 mm、内側で約 1.5 mm)。見分けやすいように大きめに描いた", "成長軟骨は平らな板とした (実際は中央が高い山形)。縁の不規則さは描いていない。骨は成人のモデル"],
+    en: {
+      name: "Little League shoulder (left, proximal humeral epiphysiolysis)",
+      summary: "Throwing repeatedly pulls and twists the arm, and the growth plate of the upper humerus (blue) is injured. On a frontal X-ray it is widened and irregular, especially on the lateral side.",
+      points: [
+        "Most common in boys aged 11–15 who throw or play other overhead sports",
+        "There is shoulder pain on throwing and tenderness over the growth plate of the upper humerus",
+        "X-ray comes first, compared with the other shoulder. Widening can also be seen in children without symptoms, so it is read together with the symptoms",
+        "Surgery is not needed. Stop throwing for 2–4 months, then rehabilitate and return gradually",
+        "In a systematic review 94% returned to sport. It recurs in 7–25% in the months after return",
+        "Pitch limits and time off help prevent it. Early closure of the growth plate is very rare",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Little League shoulder",
+      assumptions: ["The widening of the growth plate (about 7 mm laterally and 1.5 mm medially), drawn large so that it can be seen", "The growth plate is a flat slab (in life it peaks in the middle), and its irregular edge is not drawn. The bones are an adult model"],
     },
   },
   {

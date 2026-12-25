@@ -1412,6 +1412,10 @@
 | 異所性骨化の切除 適応と時期 | 症状のある 3 度以上。成熟を待つ (12〜18 か月)。骨シンチとアルカリホスファターゼが目安 | 一致 (全文) | [PMC13486362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/) | `heterotopic-bone-excision` |
 | 同 再発 | 予防をした 41 人で 2 人 | 一致 (全文。総説の中の引用) | [PMC13486362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13486362/) | `heterotopic-bone-excision` |
 | 異所性骨化の図の形 | 骨のできる場所・太さ・形、島の数、すき間の例 | 推定 | — | `brooker-classification` `heterotopic-bone-excision` |
+| リトルリーグ肩 年齢・症状・X 線 | 11〜15 歳の男子。投球時の痛みと成長軟骨の圧痛。外側の広がりと不規則な縁 | 一致 (全文) | [PMC13725757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13725757/)・[PMC11427649](https://pmc.ncbi.nlm.nih.gov/articles/PMC11427649/) | `little-league-shoulder` |
+| 同 しくみと、症状のない子の広がり | 引く力とねじる力のくり返し。症状がなくても広がって見えることがある | 一致 (全文) | [PMC3445246](https://pmc.ncbi.nlm.nih.gov/articles/PMC3445246/)・[PMC11427649](https://pmc.ncbi.nlm.nih.gov/articles/PMC11427649/) | `little-league-shoulder` |
+| 同 治療と成績 | 投球を 2〜4 か月休む。94% が復帰、再発は数か月で 7〜25% | 一致 (全文)。5 年では 41% まで再発した報告もある | [PMC13725757](https://pmc.ncbi.nlm.nih.gov/articles/PMC13725757/) | `little-league-shoulder` |
+| 同 図の形 | 成長軟骨の広がりの大きさ (外側 7 mm、内側 1.5 mm) | 推定 | — | `little-league-shoulder` |
 
 ## 作者が確認した推定値
 
