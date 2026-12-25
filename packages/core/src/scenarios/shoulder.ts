@@ -160,6 +160,7 @@ const CUFF_FOCUS = ["supraspinatus3_L", "supraspinatus10_L", "acromion_inferior_
 const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
 /** 修復術では、上腕骨も透かして骨の中のアンカーを見せる */
 const CUFF_GHOST = ["scapula_L", "humerus_L"];
+const patte = (stage: 1 | 2 | 3): SceneSpec => ({ ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true, patte: stage }] });
 const cuffTorn: SceneSpec = { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true }] };
 
 /** 上腕骨大結節骨折 (左)。棘上筋の腱は骨片に付いて動く */
@@ -2105,6 +2106,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before treatment",
       afterLabel: "After lavage",
       assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the deposit, and how much remains", "The direction and thickness of the needle (drawn thicker so that it can be seen)", "The ultrasound probe and the injection are not drawn"],
+    },
+  },
+  {
+    id: "patte-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Patte 分類 (腱板断裂の引き込み、左)",
+    name_en: "Patte classification of rotator cuff tear retraction (left)",
+    summary: "切れた棘上筋の腱の端が、どこまで内側へ引き込まれたかを、MRI の前額断で 3 つに分ける。肩甲骨を透かし、鎖骨を隠して前から見た図。",
+    points: ["1 期: 断端が、もとの付着部の近くにある", "2 期: 断端が、上腕骨頭の高さまで引き込まれている", "3 期: 断端が、関節窩の高さまで引き込まれている", "引き込みが大きいほど、付着部まで戻しにくい。2・3 期は、修復した腱が治りにくいことと関係するという報告がある", "再断裂には、断裂の大きさや、筋が脂肪に置き換わる程度 (Goutallier 分類) も関係する"],
+    groups: GROUPS,
+    focus: CUFF_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: { ...CUFF_VIEW, jointLigaments: [{ kind: "supraspinatus", side: "L" }] },
+    steps: () => ([1, 2] as const).map(patte),
+    after: patte(3),
+    stepLabels: ["1 期: 付着部の近く", "2 期: 骨頭の高さ", "3 期: 関節窩の高さ"],
+    beforeLabel: "正常",
+    afterLabel: "3 期",
+    assumptions: ["筋と腱の太さと、各期の断端の位置", "棘上筋だけを描いた。筋がやせて脂肪に置き換わる様子は描いていない"],
+    en: {
+      name: "Patte classification of rotator cuff tear retraction (left)",
+      summary: "On coronal MRI, a torn supraspinatus tendon is graded by how far its end has retracted. Seen from the front with the scapula transparent and the clavicle hidden.",
+      points: ["Stage 1: the end of the tendon lies near its original attachment", "Stage 2: the end has retracted to the level of the humeral head", "Stage 3: the end has retracted to the level of the glenoid", "The further the tendon retracts, the harder it is to bring back. Stages 2 and 3 have been linked to poorer healing after repair", "Tear size and fatty change of the muscle (Goutallier classification) also affect the risk of a new tear"],
+      steps: ["Stage 1: near the attachment", "Stage 2: humeral head", "Stage 3: glenoid"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 3",
+      assumptions: ["The thickness of the muscle and tendon and the exact position of its end at each stage", "Only the supraspinatus is drawn. Wasting and fatty change of the muscle are not shown"],
     },
   },
   {

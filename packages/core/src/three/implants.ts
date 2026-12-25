@@ -2040,7 +2040,7 @@ export class Implants {
       case "meniscusSutures":
         return this.addMeniscusSutures(ctx, spec.side);
       case "supraspinatus":
-        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0, !!spec.moved);
+        return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.patte ? { 1: 9.6, 2: 8, 3: 6 }[spec.patte] : spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0, !!spec.moved);
       case "infraspinatus":
         return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
       case "lowerTrapezius":
@@ -7385,7 +7385,12 @@ export class Implants {
       const share = [0, 0, 0, 0, 0, 0.1, 0.35, 0.7, 1, 1];
       path = path.map((q, i) => ({ ...q, p: q.p.clone().lerp(home.worldToLocal(seg.localToWorld(q.p.clone())), share[i]) }));
     }
-    if (torn) path = path.slice(0, torn);
+    if (torn) {
+      // 端数は、最後の区間の途中で切れた状態
+      const last = Math.ceil(torn) - 1;
+      const share = torn - last;
+      path = path.slice(0, last + 1).map((q, i) => (i === last && share < 1 ? { ...q, p: path[last - 1].p.clone().lerp(q.p, share) } : q));
+    }
     else if (follow && name === "subscapularis") path = path.slice(0, 9); // 骨片が見えるように、腱を手前で終える
     const deposit = calcium ? this.calcificSite(ctx, side) : null;
     if (deposit) {

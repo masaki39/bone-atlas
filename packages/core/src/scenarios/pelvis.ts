@@ -1,5 +1,5 @@
 import type { SymphysisState } from "../symphysis";
-import { tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -32,6 +32,7 @@ const wallBroken: SceneSpec = { ...WALL, fractures: posteriorWallFracture("L", {
 /** Judet–Letournel 分類 (左)。大腿骨を外し、寛骨臼を外側から見る */
 const letournel = (type?: LetournelType): SceneSpec => ({ soft: none, ...(type && { fractures: letournelFracture("L", type) }) });
 
+const thompson = (type?: ThompsonEpsteinType): SceneSpec => ({ soft: none, heading: 35, ghost: ["femur_L"], ...(type && { fractures: thompsonEpsteinInjury("L", type) }) });
 const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward: 3, up: 3, out: 3 }), soft: none };
 
 /** 腰椎から骨盤まで */
@@ -600,6 +601,37 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Both columns",
       assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines are simplified as flat cuts, and their position, direction and the size of the fragments are estimates. The level of anterior column and transverse fractures varies", "Fragments are moved about 6–12 mm apart to tell them from each other, not always in the true direction of displacement", "The femoral head, labrum, cartilage and sciatic nerve are not drawn"],
+    },
+  },
+  {
+    id: "thompson-epstein-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Thompson–Epstein 分類 (股関節の後方脱臼、左)",
+    name_en: "Thompson–Epstein classification of posterior hip dislocation (left)",
+    summary: "股関節の後方脱臼を、一緒に起こる骨折で 5 つに分ける。大腿骨を透かし、左の寛骨臼を斜めうしろから見た図。",
+    points: ["I 型: 骨折がないか、あってもごく小さい", "II 型: 寛骨臼の後ろの縁が、大きな 1 つの骨片で割れる", "III 型: 後ろの縁が粉々に割れる", "IV 型: 縁に加えて、寛骨臼の底も割れる (赤)", "V 型: 大腿骨頭の骨折を伴う (緑)。さらに細かく分けるには Pipkin 分類を使う", "どの型も、まず早く整復し、CT で関節に残った骨片を確かめる"],
+    groups: HIP_GROUPS,
+    focus: HIP_FOCUS,
+    view: "left",
+    measures: [],
+    before: thompson(),
+    steps: () => ([1, 2, 3, 4] as const).map(thompson),
+    after: thompson(5),
+    stepLabels: ["I 型: 骨折なし", "II 型: 大きな 1 つの骨片", "III 型: 縁の粉砕", "IV 型: 底にも及ぶ", "V 型: 骨頭の骨折"],
+    beforeLabel: "受傷前",
+    afterLabel: "V 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "脱臼した骨頭の位置と下肢の向き (屈曲 25°・内転 12°・内旋 30°)。どの型も同じにした", "骨片の大きさ・数・ずれと、底の骨片が内側へ動く量 (9 mm)"],
+    en: {
+      name: "Thompson–Epstein classification of posterior hip dislocation (left)",
+      summary: "Posterior dislocations of the hip are divided into five types by the fracture that comes with them. The left acetabulum is seen obliquely from behind with the femur transparent.",
+      points: ["Type I: no fracture, or only a very small one", "Type II: the posterior rim of the acetabulum breaks off as one large fragment", "Type III: the posterior rim is comminuted", "Type IV: the floor of the acetabulum is broken as well as the rim (red)", "Type V: with a fracture of the femoral head (green). The Pipkin classification divides these further", "Whatever the type, the hip is reduced early, then CT is used to look for fragments left in the joint"],
+      steps: ["Type I: no fracture", "Type II: one large fragment", "Type III: comminuted rim", "Type IV: floor involved", "Type V: femoral head fracture"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type V",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the dislocated head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation), which are the same in every type", "The size, number and displacement of the fragments, and how far the floor fragment moves inward (9 mm)"],
     },
   },
   {

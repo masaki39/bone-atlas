@@ -6195,3 +6195,122 @@ export function shepherdFemur(side: Side, stage?: "cut" | "closed"): FractureSpe
     ],
   };
 }
+
+// ------------------------------------------------------------ 上腕骨遠位の AO 分類・股関節後方脱臼・シャルコー足・脛骨側の人工膝関節周囲骨折
+
+export type Ao13Type = "A1" | "A2" | "A3" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
+/** 上腕骨遠位の骨折面 (肘の局所座標。どれも推定)。骨幹端の横の面、粉砕の上の端、滑車から外側・内側の皮質へ抜ける面、滑車と小頭の間 */
+const AO13_LEVEL: CutPlane = { n: [0.17, 0.985, 0], k: 27 };
+const AO13_CRUSH: CutPlane = { n: [0.17, 0.985, 0], k: 43 };
+const AO13_LATERAL: CutPlane = { n: [0.9, -0.43, 0], k: 12.3 };
+const AO13_MEDIAL: CutPlane = { n: [-0.9, -0.43, 0], k: 3.4 };
+const AO13_CAPITELLAR: CutPlane = { n: [1, 0, 0], k: 14 };
+/**
+ * 上腕骨遠位部骨折の AO/OTA 分類 (13)。A: 関節外 (A1 上顆の裂離、A2 単純、A3 骨幹端の粉砕)。B: 関節面の一部 (B1 外側、B2 内側、B3 前額面)。
+ * C: 関節面が骨幹からすべて離れる (C1 どちらも単純、C2 骨幹端が粉砕、C3 関節面も粉砕)。前腕と手は、骨幹から離れた骨片に付いて動く。骨片の形とずれは推定
+ */
+export function ao13Fracture(side: Side, type: Ao13Type): FractureSpec[] {
+  const [MAIN, MEDIAL, THIRD, CRUSHED] = AO_33_TINTS;
+  const [bone, frame] = [`humerus_${side}`, `elbow_${side}`];
+  const one = (piece: FragmentSpec): FractureSpec[] => [{ bone, frame, fragments: [{ ...piece, tint: MAIN }, { planes: [] }] }];
+  if (type === "A1") return one({ planes: [{ n: [-1, 0, 0], k: 17 }, { n: [0, -1, 0], k: -27 }], shift: [-5, -8, 1] });
+  if (type === "B1") return one({ planes: [AO13_LATERAL], pivot: [20, 0, 10], rotate: [0, 0, -8], shift: [4, 2, 0] });
+  if (type === "B2") return one({ planes: [AO13_MEDIAL], pivot: [-14, 0, 10], rotate: [0, 0, 8], shift: [-4, 2, 0] });
+  if (type === "B3") {
+    const shear = capitellarFracture(side, { up: 7, front: 4, turn: 22 });
+    return [{ ...shear, fragments: [{ ...shear.fragments[0], tint: MAIN }, ...shear.fragments.slice(1)] }];
+  }
+  const crushed = type === "A3" || type === "C2" || type === "C3";
+  const shift: Local = [type === "A2" ? 5 : 0, crushed ? 5 : 3, crushed ? -4 : -3];
+  const beside = (l: number, u: number, turn = 0): Omit<FragmentSpec, "planes"> => ({ pivot: [0, 5, 8], rotate: [0, 0, turn], shift: [shift[0] + l, shift[1] + u, shift[2]] });
+  const pieces: FragmentSpec[] = crushed
+    ? [
+        { planes: [AO13_LEVEL, { n: [0.9, 0.44, 0], k: 22 }], pivot: [14, 34, 0], rotate: [0, 0, -14], shift: [6, 1, 0], tint: CRUSHED },
+        { planes: [AO13_LEVEL, { n: [-0.94, 0.34, 0], k: 13 }], pivot: [-10, 34, 0], rotate: [0, 0, 12], shift: [-6, 0, 1], tint: CRUSHED },
+        { planes: [AO13_LEVEL], pivot: [2, 34, 2], rotate: [8, 0, 0], shift: [0, 1, 4], tint: CRUSHED },
+      ]
+    : [];
+  const joint: FragmentSpec[] =
+    type[0] === "A"
+      ? [{ planes: [], ...beside(0, 0), rotate: [8, 0, 0], tint: MAIN }]
+      : type === "C3"
+        ? [
+            { planes: [AO13_CAPITELLAR], ...beside(6, 1, -10), tint: MAIN },
+            { planes: [{ n: [1, 0, 0], k: 2.5 }], ...beside(1, -1), tint: THIRD },
+            { planes: [], ...beside(-5, 0, 10), tint: MEDIAL },
+          ]
+        : [{ planes: [{ n: [1, 0, 0], k: 2.5 }], ...beside(4, 0, -9), tint: MAIN }, { planes: [], ...beside(-4, 0, 9), tint: MEDIAL }];
+  return [
+    { bone, frame, fragments: [{ planes: crushed ? [AO13_CRUSH] : type === "C1" ? HUMERAL_WEDGE : [AO13_LEVEL] }, ...pieces, ...joint] },
+    ...["ulna", "radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
+export type ThompsonEpsteinType = 1 | 2 | 3 | 4 | 5;
+export const THOMPSON_TINTS = ["#e9b949", "#d9534f", "#7fb069"] as const;
+/**
+ * 股関節の後方脱臼の Thompson–Epstein 分類。1: 骨折がないか小さい、2: 後ろの縁の大きな 1 つの骨片、3: 縁の粉砕、4: 寛骨臼の底にも及ぶ、5: 大腿骨頭の骨折。
+ * 脱臼した位置はどの型も同じにし、骨片の形とずれは推定
+ */
+export function thompsonEpsteinInjury(side: Side, type: ThompsonEpsteinType): FractureSpec[] {
+  const [MAIN, FLOOR, HEAD] = THOMPSON_TINTS;
+  const [wall, femur] = posteriorWallFracture(side, { displaced: 18, dislocated: 1 });
+  const piece = wall.fragments[0];
+  const split = (planes: CutPlane[], more: Local, turn: Local): FragmentSpec => ({ ...piece, planes: [...piece.planes!, ...planes], rotate: turn, shift: add(piece.shift as Local, more) as Local, tint: MAIN });
+  if (type === 1) return [femur];
+  if (type === 2) return [{ ...wall, fragments: [{ ...piece, tint: MAIN }, wall.fragments[1]] }, femur];
+  if (type === 5) {
+    const head = femoralHeadFracture(side, { displaced: 4, posture: { shift: [11, 24, -51], flexion: 25, internal: 30, adduction: 12 } });
+    return [{ ...head, fragments: [{ ...head.fragments[0], tint: HEAD }, ...head.fragments.slice(1)] }];
+  }
+  const rim = [
+    split([{ n: WALL_ABOVE, k: 13 }], scale(WALL_ABOVE, 9) as Local, [0, 30, 14]),
+    split([{ n: WALL_ABOVE, k: 1 }], scale(WALL_BEHIND, 4) as Local, [0, 14, 0]),
+    split([], add(scale(WALL_ABOVE, -9), scale(WALL_BEHIND, -5)) as Local, [12, 34, -10]),
+  ];
+  // 底の骨片: 骨頭が乗っていた面の奥を、内側 (骨盤の中) へ押し込む
+  const floor: FragmentSpec = { planes: [{ n: WALL_OPENING, k: -46 }, { n: scale(WALL_OPENING, -1) as Local, k: 16 }, { n: WALL_ABOVE, k: -15 }, { n: scale(WALL_ABOVE, -1) as Local, k: -14 }, { n: WALL_BEHIND, k: -14 }, { n: scale(WALL_BEHIND, -1) as Local, k: -16 }], rotate: [0, 0, 8], shift: scale(WALL_OPENING, -9) as Local, tint: FLOOR };
+  return [{ ...wall, fragments: [...rim, ...(type === 4 ? [floor] : []), wall.fragments[1]] }, femur];
+}
+
+export type BrodskyType = "1" | "2" | "3A" | "3B";
+export const BRODSKY_TINT = "#e07a5f";
+/** シャルコー足の Brodsky 分類で、壊れる場所の骨 */
+const BRODSKY_BONES: Record<BrodskyType, string[]> = {
+  "1": ["navicular", "cuboid", "cuneiform1", "cuneiform2", "cuneiform3", ...[1, 2, 3, 4, 5].map((i) => `metatarsal${i}`)],
+  "2": ["talus", "calcaneus", "navicular", "cuboid"],
+  "3A": ["talus"],
+  "3B": ["calcaneus"],
+};
+/** シャルコー足の Brodsky 分類。1: 中足部、2: 後足部 (距骨下関節とショパール関節)、3A: 足関節、3B: 踵骨の後ろの結節。つぶれ方は推定 */
+export function brodskyFoot(side: Side, type: BrodskyType): FractureSpec[] {
+  const frame = `heel_${side}`;
+  const tint = (specs: FractureSpec[]) => specs.map((f) => (BRODSKY_BONES[type].some((b) => f.bone === `${b}_${side}`) ? { ...f, fragments: f.fragments.map((x) => ({ ...x, tint: BRODSKY_TINT })) } : f));
+  if (type === "1")
+    // 中足骨は、足根中足関節の側だけに色を付ける
+    return tint(charcotFoot(side, { collapse: 0.85 })).map((f) => (f.bone.startsWith("metatarsal") ? { ...f, fragments: [{ ...f.fragments[0], planes: [{ n: [0, 0, -1], k: -78 }] }, { ...f.fragments[0], tint: undefined }] } : f));
+  if (type === "2") return tint(adultFlatfoot(side, { collapse: 1.5 }));
+  if (type === "3B") return [{ ...heelAvulsionFracture(side, 0.7), fragments: heelAvulsionFracture(side, 0.7).fragments.map((x, i) => (i ? x : { ...x, tint: BRODSKY_TINT })) }];
+  // 足関節がつぶれ、足が内側へ倒れる
+  const move: FragmentSpec = { planes: [], pivot: [-18, 20, 14], rotate: [0, 0, -14], shift: [4, 3, 0] };
+  return [
+    ...tint(FOOT_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [move] }))),
+    { bone: `tibia_${side}`, frame, fragments: [{ planes: [{ n: [0, -1, 0], k: -36 }], tint: BRODSKY_TINT }, { planes: [] }] },
+  ];
+}
+
+export type FelixType = 1 | 2 | 3 | 4;
+export const FELIX_TINT = "#e9b949";
+/** 人工膝関節の脛骨側の骨折の Felix 分類。1: 受け皿の下の顆部、2: 軸の横、3: 軸より下、4: 脛骨粗面。部品は骨に付いたまま描く。位置とずれは推定 */
+export function felixFracture(side: Side, type?: FelixType): FractureSpec[] {
+  const [tibia, fibula] = kneeTibia(side, { stage: "implant" });
+  const parts = tibia.fragments.slice(0, -1);
+  const rest = tibia.fragments.at(-1)!;
+  if (!type) return [tibia, fibula];
+  if (type === 1) return [{ ...tibia, fragments: [...parts, { ...rest, planes: [{ n: [-0.78, 0.62, 0], k: -3 }], pivot: [-20, -10, 0], rotate: [0, 0, 9], shift: [-3, -5, 0], tint: FELIX_TINT }, rest] }, fibula];
+  if (type === 4) return [{ ...tibia, fragments: [...parts, { ...rest, planes: TUBERCLE_TONGUE, shift: [0, 9, 8], rotate: [-10, 0, 0], pivot: [8, -40, 28], tint: FELIX_TINT }, rest] }, fibula];
+  const level: CutPlane = type === 2 ? { n: [0.42, 0.907, 0], k: -30 } : { n: [0.3, 0.954, 0], k: -72 };
+  const low: Pick<FragmentSpec, "pivot" | "rotate" | "shift"> = { pivot: [0, type === 2 ? -36 : -74, 8], rotate: [type === 2 ? 5 : 8, 0, type === 2 ? -5 : -8], shift: [type === 2 ? 3 : 7, type === 2 ? 1 : 4, -3] };
+  // 上の骨片に部品と軸が残り、下の骨片は足まで一緒に動く
+  return [{ ...tibia, fragments: [...parts, { ...rest, planes: [level] }, { planes: [], ...low, tint: FELIX_TINT }] }, { bone: `fibula_${side}`, bend: fibula.bend, frame: `tibia_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: level.k + 4 }] }, { planes: [], ...low }] }, ...footMoved(side, { planes: [], ...low })];
+}

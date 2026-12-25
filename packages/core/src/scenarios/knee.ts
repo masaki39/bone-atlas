@@ -1,7 +1,7 @@
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
-import { lewisRorabeckFracture, type LewisRorabeckType, dejourTrochlea, type DejourType, ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
+import { felixFracture, type FelixType, lewisRorabeckFracture, type LewisRorabeckType, dejourTrochlea, type DejourType, ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
@@ -141,6 +141,9 @@ const PERIKNEE_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epi
 const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFracture("L", { extension: 20, shortening: 12, posterior: 6 }) };
 
 const lewisRorabeck = (type: LewisRorabeckType): SceneSpec => ({ ...PERIKNEE, fractures: lewisRorabeckFracture("L", type) });
+
+const felix = (type?: FelixType): SceneSpec => ({ ...PERIKNEE, ghost: ["tibia_L"], implants: [KEEL], fractures: [...periprostheticKneeFracture("L").filter((f) => f.bone === "femur_L" || f.bone === "patella_L"), ...felixFracture("L", type)] });
+const FELIX_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L", "tibial_plate3_L", "distal_plate10_L"];
 
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
@@ -4260,6 +4263,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Type III",
       assumptions: ["The types are shown side by side; they do not follow one another", "The level of the fracture and how the fragment moves (tipped 20° backward and 12 mm upward in type II)", "How far the component separates from the bone in type III (about 3 mm and 5°). Real loosening may show only as a thin line on radiographs"],
+    },
+  },
+  {
+    id: "felix-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Felix 分類 (人工膝関節の下の脛骨骨折、左)",
+    name_en: "Felix classification of tibial fractures below a knee replacement (left)",
+    summary: "人工膝関節の脛骨の骨折を、脛骨の部品との位置関係で 4 つに分ける。脛骨を透かして部品の軸を見せ、左の膝を前から見た図。黄が骨片。",
+    points: ["I 型: 受け皿のすぐ下の、脛骨の平らな面 (高原部) の骨折", "II 型: 部品の軸の横の骨折", "III 型: 軸より下の骨折", "IV 型: 脛骨粗面の骨折。膝を伸ばす力が伝わらなくなる", "それぞれに、部品が骨に付いていれば A、ゆるんでいれば B、手術中に起きたものなら C を付ける", "A は主に骨折の固定 (ずれがなければ保存療法のこともある)、B は人工関節の入れ替えを考える"],
+    groups: GROUPS,
+    focus: FELIX_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "anterior",
+    measures: [],
+    before: felix(),
+    steps: () => ([1, 2, 3] as const).map(felix),
+    after: felix(4),
+    stepLabels: ["I 型: 受け皿の下", "II 型: 軸の横", "III 型: 軸より下", "IV 型: 脛骨粗面"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さ、骨片の大きさとずれ。II 型と III 型では腓骨も折れた形にした", "どの型も、部品は骨に付いたまま (A) で描いた"],
+    en: {
+      name: "Felix classification of tibial fractures below a knee replacement (left)",
+      summary: "Tibial fractures around a knee replacement are divided into four types by their position relative to the tibial component. The left knee is seen from the front with the tibia transparent to show the stem. The fragment is yellow.",
+      points: ["Type I: a fracture of the tibial plateau, just under the tray", "Type II: a fracture beside the stem", "Type III: a fracture below the stem", "Type IV: a fracture of the tibial tubercle, which cuts off the force that straightens the knee", "Each type also gets a letter: A if the component is well fixed, B if it is loose and C if the fracture happened during surgery", "A is mainly treated by fixing the fracture, or without surgery if undisplaced. For B, revision of the replacement is considered"],
+      steps: ["Type I: under the tray", "Type II: beside the stem", "Type III: below the stem", "Type IV: tibial tubercle"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level of the fractures and the size and displacement of the fragments. The fibula is also broken in types II and III", "The component is drawn well fixed (A) in every type"],
     },
   },
   {

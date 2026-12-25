@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `distal-humerus-ao-classification`, `thompson-epstein-classification`, `brodsky-classification`, `felix-classification` and `patte-classification`. The `supraspinatus` ligament takes `patte` (1–3).
 - Classification cases `watson-slac-classification`, `dejour-classification`, `lewis-rorabeck-classification` and `johnson-strom-classification`. The `wornJoint` implant takes `scaphoidFossa`.
 - Classification cases `roussouly-classification`, `lenke-classification`, `mayfield-classification` and `bigliani-classification`. New pose helpers `roussoulyPose(type)` and `lenkePose(type)`.
 - Text corrections after reading more full texts: trigger thumb (oblique pulley), carpal tunnel release (ulnar nerve position), perilunate fixation (timing evidence), Walch type C and Neer type II distal clavicle fractures.
