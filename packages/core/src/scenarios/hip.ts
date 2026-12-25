@@ -1,3 +1,4 @@
+import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
 import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
@@ -67,6 +68,10 @@ const STEM_SINK = 12;
 const loosened: SceneSpec = { fractures: [hipResection("L", { shaft: [0, STEM_SINK, 0] })], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants: LOOSE, jointLigaments: [{ kind: "stemMembrane", side: "L" }] };
 const STEM_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaft_prox_L", "femoral_shaft_dist_L"];
 const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
+
+/** 人工股関節のまわりの異所性骨化 (左)。cut: 骨のつながりを切り離した状態 */
+const HO_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
+const heterotopic = (stage?: BrookerStage): SceneSpec => ({ soft: none, showResected: false, ghost: ["hip_L"], fractures: [hipResection("L")], implants: THA, ...(stage && { jointLigaments: [{ kind: "heterotopicBone", side: "L", heterotopic: stage }] }) });
 
 /** 股関節を大きく写す */
 /** 中殿筋腱の断裂 (左)。外側から見る */
@@ -962,6 +967,95 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "寛骨臼底突出",
     assumptions: ["寛骨臼の底と骨頭が沈みこむ深さ (20 mm) と向き、骨の変形の範囲", "軟骨のすり減りは描いていない", "腸骨坐骨線は、骨盤の内側の縁を正面から見て引いた線"],
     en: { name: "Protrusio acetabuli (left)", summary: "The floor of the acetabulum thins and is pushed into the pelvis past the ilioischial (Köhler) line, and the femoral head sinks with it. The pelvis is shown see-through from the front.", points: ["On a frontal radiograph, the acetabular line lies medial to the ilioischial line by 3 mm or more in men and 6 mm or more in women", "It is graded by that distance: mild (up to 5 mm), moderate (6-15 mm) and severe (over 15 mm)", "It may be primary, with no clear cause, or secondary to rheumatoid arthritis, ankylosing spondylitis, Paget disease or trauma. Among patients who have surgery, rheumatoid arthritis is the most common cause and about 80% are women", "It can progress over time and lead to arthritis, with severe pain and stiffness", "Because the head sits deep, the neck tends to strike the acetabular rim"], beforeLabel: "Normal", afterLabel: "Protrusio", assumptions: ["How deep the floor and head sink (20 mm), in which direction, and how far the bone deforms", "Cartilage loss is not drawn", "The ilioischial line is drawn along the inner border of the pelvis as seen from the front"] },
+  },
+  {
+    id: "brooker-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    classification: true,
+    name_ja: "人工股関節のまわりの異所性骨化の Brooker 分類 (左)",
+    name_en: "Brooker classification of heterotopic ossification after hip arthroplasty (left)",
+    summary: "本来は骨のない筋や軟部組織の中に骨ができる。正面の X 線で、骨盤と大腿骨から伸びる骨のすき間がどれだけ残っているかで 4 つに分ける。橙色が新しくできた骨。",
+    points: [
+      "1 度: 軟部組織の中に骨の島がある",
+      "2 度: 骨盤か大腿骨から骨のとげが伸び、向かい合う骨のすき間が 1 cm 以上ある",
+      "3 度: すき間が 1 cm 未満。4 度: 骨がつながり、関節が動かなくなる",
+      "動きの制限などで問題になるのは、おもに 3 度と 4 度",
+      "術後 4〜6 週で X 線に写り始める。10 年追った報告では、3 年までに止まった",
+      "男性、もともと関節が固まっていた例、以前にも異所性骨化ができた例に多い",
+      "予防には、手術の前後の 7 Gy 1 回の放射線か、消炎鎮痛薬を使う",
+    ],
+    groups: GROUPS,
+    focus: HO_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: heterotopic(),
+    steps: () => ([1, 2, 3] as const).map(heterotopic),
+    after: heterotopic(4),
+    stepLabels: ["1 度: 骨の島", "2 度: すき間が 1 cm 以上", "3 度: すき間が 1 cm 未満", "4 度: 骨がつながる"],
+    beforeLabel: "骨化なし",
+    afterLabel: "4 度",
+    assumptions: ["型を並べて見せるための図で、1 度から 4 度へ必ず順に進むという意味ではない", "骨のできる場所 (臼蓋の外側の縁と大転子の間)、太さ、形、島の数", "すき間は 2 度で約 22 mm、3 度で約 6 mm とした例"],
+    en: {
+      name: "Brooker classification of heterotopic ossification after hip arthroplasty (left)",
+      summary: "Bone forms in muscle and soft tissue where there should be none. On the frontal X-ray, four grades are set by how much space is left between bone growing from the pelvis and from the femur. New bone is orange.",
+      points: [
+        "Grade 1: islands of bone in the soft tissue",
+        "Grade 2: spurs from the pelvis or femur, with at least 1 cm between opposing bone surfaces",
+        "Grade 3: the space is less than 1 cm. Grade 4: the bone is continuous and the joint is ankylosed",
+        "Problems such as loss of motion occur mainly in grades 3 and 4",
+        "It becomes visible on X-ray 4–6 weeks after surgery. In a 10-year follow-up study it had stopped by 3 years",
+        "It is more common in men, in hips that were already ankylosed, and in people who have had it before",
+        "Prevention is a single 7 Gy dose of radiation around the time of surgery, or anti-inflammatory drugs",
+      ],
+      steps: ["Grade 1: islands of bone", "Grade 2: a space of 1 cm or more", "Grade 3: a space of less than 1 cm", "Grade 4: continuous bone"],
+      beforeLabel: "No ossification",
+      afterLabel: "Grade 4",
+      assumptions: ["The grades are shown side by side; ossification does not always pass through them in order", "Where the bone forms (between the lateral acetabular rim and the greater trochanter), its thickness and shape, and the number of islands", "The space is drawn as about 22 mm in grade 2 and 6 mm in grade 3, as examples"],
+    },
+  },
+  {
+    id: "heterotopic-bone-excision",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "股関節の異所性骨化の切除術 (左、人工股関節のあと)",
+    name_en: "Excision of heterotopic bone at the hip (left, after hip arthroplasty)",
+    summary: "骨盤と大腿骨をつないだ骨を切り離し、取り除いて関節の動きを取り戻す。人工関節は残す。",
+    points: [
+      "動きの制限などの症状がある 3 度と 4 度に行う。症状がなければ手術は要らない",
+      "骨が成熟してから切除する。人工股関節のあとでは 12〜18 か月が目安",
+      "骨シンチグラフィーの集まりが減ることと、血液のアルカリホスファターゼが戻ることが、成熟の手がかりになる",
+      "切除のあとは、放射線、消炎鎮痛薬 (インドメタシン)、またはその両方で再発を防ぐ",
+      "予防をした 41 人をまとめた系統的レビューでは、再発は 2 人だった",
+    ],
+    groups: GROUPS,
+    focus: HO_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: heterotopic(4),
+    steps: () => [heterotopic("cut")],
+    after: heterotopic(),
+    stepLabels: ["つながった骨を真ん中で切り離す", "骨盤と大腿骨の側の骨を取り除く"],
+    beforeLabel: "手術前 (4 度)",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "骨の場所・太さ・形と、切り離す位置", "まわりの筋・神経・血管は描いていない。骨は取り残しなく切除した形にした"],
+    en: {
+      name: "Excision of heterotopic bone at the hip (left, after hip arthroplasty)",
+      summary: "The bone joining the pelvis to the femur is divided and removed so that the hip can move again. The implants stay in place.",
+      points: [
+        "Done for grades 3 and 4 with symptoms such as loss of motion. Without symptoms no surgery is needed",
+        "Wait until the bone is mature, usually 12–18 months after the arthroplasty",
+        "Falling uptake on a bone scan and serum alkaline phosphatase returning to baseline are signs of maturity",
+        "After excision, radiation, an anti-inflammatory drug (indomethacin) or both are given to prevent recurrence",
+        "In a systematic review of 41 patients given prophylaxis, 2 had a recurrence",
+      ],
+      steps: ["Divide the bridge in the middle", "Remove the bone on the pelvic and femoral sides"],
+      beforeLabel: "Before surgery (grade 4)",
+      afterLabel: "After excision",
+      assumptions: [STEP_ASSUMPTION_EN, "The position, thickness and shape of the bone, and where it is divided", "The surrounding muscles, nerves and vessels are not drawn. The bone is shown as completely removed"],
+    },
   },
   {
     id: "protrusio-hip-arthroplasty",

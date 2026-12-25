@@ -32,6 +32,7 @@ import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type Pir
 import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
+import { heterotopicBone, type BrookerStage } from "../brooker";
 import { AXILLARY_NERVE, FIBROUS_BANDS, mirrored, PINCH_AT, type QuadrilateralStage } from "../quadrilateralSpace";
 import { noduleHeight, PULLEYS, pulleyArc, radialNervePath, tendonPath, type TriggerThumb } from "../triggerThumb";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
@@ -1860,6 +1861,8 @@ export class Implants {
         return this.addFloatingThumb(ctx, spec.side);
       case "glomusTumor":
         return this.addGlomusTumor(ctx, spec.side, spec.glomus ?? "tumor");
+      case "heterotopicBone":
+        return this.addHeterotopicBone(ctx, spec.side, spec.heterotopic ?? 4);
       case "axillaryNerve":
         return this.addAxillaryNerve(ctx, spec.side, spec.axillary ?? "normal");
       case "triggerThumb":
@@ -3664,6 +3667,30 @@ export class Implants {
 
   private inkLines(lines: Local[][], at: (p: Local) => Vec3, radius = 0.45): THREE.Mesh[] {
     return lines.map((line) => new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => radius), 8), this.materials.ink));
+  }
+
+  /** 股関節のまわりの異所性骨化。表面はでこぼこにする (形は推定) */
+  private addHeterotopicBone(ctx: SceneContext, side: Side, stage: BrookerStage): void {
+    const f = limbAxes(ctx.atlas, `hip_${side}`);
+    if (!f) return;
+    heterotopicBone(stage).forEach(({ bone, path, radii }, i) => {
+      const q = path.map((p, k) => ({ p: v3(fromLocal(f, p)), w: radii[k], h: radii[k] * 1.15 }));
+      // 骨に付く側は埋まるので、先だけを丸く閉じる
+      const tip = Math.min(radii[0], radii.at(-1)!);
+      const geometry = bellyTube(q, v3(f.ant), [tip, tip], 1, 20);
+      const pos = geometry.getAttribute("position");
+      const normal = geometry.getAttribute("normal");
+      for (let k = 0; k < pos.count; k++) {
+        const [x, y, z] = [pos.getX(k), pos.getY(k), pos.getZ(k)];
+        const bump = 0.55 * (Math.sin(x * 0.62 + y * 0.31) + Math.sin(y * 0.71 - z * 0.43) + Math.sin(z * 0.8 + x * 0.37));
+        pos.setXYZ(k, x + normal.getX(k) * bump, y + normal.getY(k) * bump, z + normal.getZ(k) * bump);
+      }
+      geometry.computeVertexNormals();
+      const g = new THREE.Group();
+      g.name = `heterotopic-bone-${i}-${side}`;
+      g.add(new THREE.Mesh(geometry, this.materials.coalition));
+      this.attach(ctx, `${bone}_${side}`, fromLocal(f, bone === "femur" ? path.at(-1)! : path[0]), g);
+    });
   }
 
   /** 四辺形間隙を通る腋窩神経と、後枝を押さえる線維の束 (形は推定) */

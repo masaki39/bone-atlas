@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `brooker-classification` and `heterotopic-bone-excision`: `jointLigaments` kind `heterotopicBone` (`heterotopic`: 1–4 or `cut`).
 - `rickets-bow-legs` and `rickets-guided-growth`: `FractureSpec.bow` (a second bend applied before `bend`), `ricketsLeg`, `growthPlate` option `wide`, `guidedGrowthPlate` option `lateral`.
 - `quadrilateral-space-syndrome` and `quadrilateral-space-decompression`: `jointLigaments` kind `axillaryNerve`; new structures `teres_minor_L`, `teres_major_L`, `triceps_long_L` and `circumflex_artery_L`.
 - `pediatric-trigger-thumb` and `pediatric-trigger-thumb-release`: `jointLigaments` kind `triggerThumb` (`{ flexion, nodule, open }`) draws the flexor pollicis longus, its pulleys and the radial digital nerve.
