@@ -1,3 +1,4 @@
+import { ao41Fracture, ao43Fracture } from "../src/fracture";
 import { AHLBACK_ATTRITION, ahlbackVarus, ao42Fracture } from "../src/fracture";
 import { gehweilerFracture, GEHWEILER_SPREAD, ROY_CAMILLE } from "../src/fracture";
 import { TONNIS } from "../src/tonnis";
@@ -558,5 +559,19 @@ describe("型を並べる分類", () => {
     const tilt = (type: "A2" | "A3") => (Math.acos(ao42Fracture("L", type)[0].fragments[0].planes[0].n[1]) * 180) / Math.PI;
     expect(tilt("A2")).toBeGreaterThanOrEqual(30);
     expect(tilt("A3")).toBeLessThan(30);
+  });
+  it("AO/OTA 41・43: 関節面に近い点は、A と C では骨幹から離れ、B では一部だけが離れる", () => {
+    // その点を含む骨片が、動かない最後の骨片 (骨幹) かどうか
+    const attached = (f: ReturnType<typeof ao41Fracture>, p: number[]) =>
+      f.fragments.findIndex((x) => x.planes.every(({ n, k }) => n[0] * p[0] + n[1] * p[1] + n[2] * p[2] > k)) === f.fragments.length - 1;
+    const sites = { 41: [[-28, 2, 5], [-10, 2, 5], [28, 2, 5]], 43: [[-14, -350, 0], [1, -352, 0], [13, -352, 0]] };
+    for (const [make, at] of [[ao41Fracture, sites[41]], [ao43Fracture, sites[43]]] as const) {
+      const kept = (type: Parameters<typeof ao41Fracture>[1]) => at.filter((p) => attached(make("L", type), p)).length;
+      for (const type of ["A2", "A3", "C1", "C2", "C3"] as const) expect(kept(type), type).toBe(0);
+      for (const type of ["B1", "B3"] as const) {
+        expect(kept(type), type).toBeGreaterThan(0);
+        expect(kept(type), type).toBeLessThan(3);
+      }
+    }
   });
 });

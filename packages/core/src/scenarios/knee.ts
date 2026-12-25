@@ -1,3 +1,4 @@
+import { ao41Fracture } from "../fracture";
 import { ao42Fracture, type Ao42Type, ahlbackKnee, type AhlbackGrade } from "../fracture";
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
@@ -1423,6 +1424,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture lines, the extent and depth of the depression (8 mm) and the displacement of the lateral fragment (6 mm outwards, 4° of tilt) are chosen for illustration", "The depressed joint surface is drawn as a single piece. It is often broken into many", "The menisci, ligaments and cartilage are not drawn"],
+    },
+  },
+  {
+    id: "ao-41-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "AO/OTA 分類 (脛骨近位の骨折 41、左)",
+    name_en: "AO/OTA classification of proximal tibial fractures (41, left)",
+    summary: "脛骨の膝側の骨折を、関節面が割れたかどうかと、骨幹とつながった関節面が残るかどうかで分ける。左膝の前額断を前から見た図。黄色・青・茶色は割れた骨片、緑は沈んだ関節面。",
+    points: ["A (関節外): 荷重を受ける関節面は割れない。A1 は剥離 (図は顆間隆起)、A2 は骨幹端の単純な骨折、A3 は骨幹端の楔か多骨片の骨折", "B (部分関節内): 関節面の一部が割れ、残りは骨幹とつながっている。B1 は割裂、B2 は陥没、B3 は割裂と陥没", "C (完全関節内): 関節面のすべてが骨幹から離れる。C1 は関節面も骨幹端も単純、C2 は関節面は単純で骨幹端が多骨片、C3 は関節面が多骨片", "Schatzker 分類の II 型は B3、III 型は B2 にあたる", "手術をした高原骨折 217 件では、B が 52%、C が 48% だった。腓骨近位の骨折を伴う割合は、B で 25%、C で 56%"],
+    groups: GROUPS,
+    focus: SCHATZKER_FOCUS,
+    section: PLATEAU_SECTION,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, showResected: false },
+    steps: () => (["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2"] as const).map((type) => ({ soft: none, showResected: false, fractures: [ao41Fracture("L", type)] })),
+    after: { soft: none, showResected: false, fractures: [ao41Fracture("L", "C3")] },
+    stepLabels: ["A1: 剥離", "A2: 関節外・単純", "A3: 関節外・多骨片", "B1: 割裂", "B2: 陥没", "B3: 割裂と陥没", "C1: 関節も骨幹端も単純", "C2: 骨幹端が多骨片", "C3: 関節が多骨片"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 関節が多骨片",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置、骨片の数と形、動く量 (陥没は 7〜8 mm、割れた骨片の開きは 5〜6 mm)", "B は外側を例に描いた。内側に起こることもある", "骨片の前後の広がり、腓骨の骨折、靱帯と半月板の傷は描いていない"],
+    en: {
+      name: "AO/OTA classification of proximal tibial fractures (41, left)",
+      summary: "Fractures of the upper tibia are divided by whether the joint surface is broken and whether any of it is still attached to the shaft. A coronal section of the left knee seen from the front. Yellow, blue and brown are separate fragments; green is depressed joint surface.",
+      points: ["A (extra-articular): the weight-bearing joint surface is not split. A1 is an avulsion (the intercondylar eminence here), A2 a simple metaphyseal fracture, and A3 a wedge or multifragmentary metaphyseal fracture", "B (partial articular): part of the joint surface breaks while the rest stays attached to the shaft. B1 is a split, B2 a depression, and B3 a split with depression", "C (complete articular): the whole joint surface is separated from the shaft. In C1 both the joint and the metaphysis are simple; in C2 the joint is simple and the metaphysis multifragmentary; in C3 the joint is multifragmentary", "Schatzker type II corresponds to B3 and type III to B2", "Of 217 plateau fractures treated surgically, 52% were type B and 48% type C. The proximal fibula was also broken in 25% of type B and 56% of type C"],
+      steps: ["A1: avulsion", "A2: extra-articular, simple", "A3: extra-articular, fragmented", "B1: split", "B2: depression", "B3: split and depression", "C1: joint and metaphysis simple", "C2: metaphysis fragmented", "C3: joint fragmented"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: joint fragmented",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines, the number and shape of the fragments, and the displacement (7 to 8 mm of depression, 5 to 6 mm of widening)", "Type B is drawn on the outer side; it can also occur on the inner side", "The front-to-back extent of the fragments, fibular fractures and injuries to the ligaments and menisci are not drawn"],
     },
   },
   {

@@ -6633,3 +6633,75 @@ export function ahlbackKnee(side: Side, grade: AhlbackGrade): FractureSpec[] {
     ...movedFoot(side, held),
   ];
 }
+
+// ------------------------------------------------------------ 脛骨の両端の AO/OTA 分類 (41・43)
+
+export type AoEndType = "A1" | "A2" | "A3" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
+/** 骨幹とつながらない関節面の骨片は黄色と青、骨幹端の骨片は茶色と紫、沈んだ関節面は緑 */
+const AO_END_TINT = { first: MASON_TINTS[0], second: MASON_TINTS[1], shaft: MASON_TINTS[2], other: "#a98bd0", sunk: "#7fb77e" } as const;
+
+/**
+ * 脛骨近位の骨折の AO/OTA 分類 (41)。A: 関節の外、B: 関節面の一部、C: 関節面のすべてが骨幹から離れる。
+ * 骨幹と足は動かさず、上の骨片の動きだけで見せる。骨片の形と動く量は推定
+ */
+export function ao41Fracture(side: Side, type: AoEndType): FractureSpec {
+  const c = AO_END_TINT;
+  const spec = (...fragments: FragmentSpec[]): FractureSpec => ({ bone: `tibia_${side}`, fragments: [...fragments, { planes: [] }] });
+  const at = (n: Local, u: number): CutPlane => ({ n, k: n[1] * u });
+  // 沈んだ関節面と、その下でつぶれた骨の範囲
+  const sunk = (planes: CutPlane[], depth: number): FragmentSpec[] => [{ planes: [...planes, { n: [0, 1, 0], k: BLOCK_BOTTOM }], pivot: [10, 0, 0], rotate: [0, 0, -depth * 0.6], shift: [0, -depth, 0], tint: c.sunk }, { planes: [...planes, { n: [0, 1, 0], k: BLOCK_BOTTOM - depth }], removed: true }];
+  const split: FragmentSpec = { planes: [PLATEAU_SPLIT], pivot: [26, -40, 0], rotate: [0, 0, -4], shift: [5, -2, 0], tint: c.first };
+  if (type === "A1") return spec({ planes: EMINENCE, pivot: [-1, 5, -8], rotate: [-13, 0, 0], shift: [0, 7, 0], tint: c.first });
+  if (type === "B1") return spec(split);
+  if (type === "B2") return spec(...sunk(PLATEAU_BLOCK, 8));
+  if (type === "B3") return spec(...sunk(PLATEAU_BLOCK, 8), split);
+  // 骨幹端の線は u = −41 のあたり。C は顆間を縦に割る線が加わる
+  const joint = flip(PLATEAU_SHAFT);
+  const lift = 1.6;
+  const sagittal: CutPlane = { n: [-1, 0.05, 0], k: 0 };
+  const whole: FragmentSpec[] = type[0] === "A"
+    ? [{ planes: [joint], shift: [0, lift, 0], tint: c.first }]
+    : [{ planes: [joint, sagittal], pivot: [-14, -50, 0], rotate: [0, 0, 2], shift: [-2, lift - 1, 0], tint: c.first }, { planes: [joint], pivot: [22, -45, 0], rotate: [0, 0, -2], shift: [2, lift - 1, 0], tint: c.second }];
+  if (type === "A2" || type === "C1") return spec(...whole);
+  const band: CutPlane = { n: [-0.2, 0.98, 0], k: -64 };
+  const metaphysis: FragmentSpec[] = [
+    { planes: [band, at([-0.8, 0.6, 0], -50)], shift: [-3.5, 0, 1], tint: c.shaft },
+    { planes: [band, at([0.8, 0.6, 0], -44)], shift: [3.5, 0.5, 0], tint: c.other },
+  ];
+  if (type === "A3" || type === "C2") return spec(...whole, ...metaphysis);
+  return spec(...sunk(PLATEAU_BLOCK, 7), { planes: [joint, PLATEAU_SPLIT], pivot: [26, -40, 0], rotate: [0, 0, -5], shift: [6, 0, 0], tint: "#c2703d" }, ...whole, ...metaphysis);
+}
+
+/**
+ * 脛骨遠位の骨折の AO/OTA 分類 (43)。B と C がピロン骨折。足は骨折の前の位置から動かさず、下の骨片の動きだけで見せる。
+ * 骨片の形と動く量は推定
+ */
+export function ao43Fracture(side: Side, type: AoEndType): FractureSpec {
+  const c = AO_END_TINT;
+  const spec = (...fragments: FragmentSpec[]): FractureSpec => ({ bone: `tibia_${side}`, fragments: [...fragments, { planes: [] }] });
+  const at = (n: Local, l: number, u: number): CutPlane => ({ n, k: n[0] * l + n[1] * u });
+  // 内側の骨片 (内果を含む) と、その隣で突き上げられた関節面
+  const medial: FragmentSpec = { planes: [PILON_MEDIAL, { n: [0.45, -0.893, 0], k: 283 }], pivot: [-10, -325, 3], rotate: [0, 0, -5], shift: [-3, 1.5, 0], tint: c.first };
+  const driven = (from: number, to: number, up: number, turn = 0, tint: string = c.sunk): FragmentSpec[] => {
+    const sides: CutPlane[] = [{ n: [1, 0, 0], k: from }, { n: [-1, 0, 0], k: -to }];
+    return [{ planes: [...sides, { n: [0, -1, 0], k: 347 }], pivot: [(from + to) / 2, -350, 0], rotate: [0, 0, turn], shift: [0, up, 0], tint }, { planes: [...sides, { n: [0, -1, 0], k: 347 - up }], removed: true }];
+  };
+  if (type === "B1") return spec(medial);
+  if (type === "B2") return spec(medial, ...driven(-5, 7, 6));
+  if (type === "B3") return spec(medial, ...driven(-5, 4, 7, 6), ...driven(3.8, 11, 4, -5, c.second));
+  const cut: CutPlane = at([0.25, -0.968, 0], 4, -322);
+  const whole: FragmentSpec[] = type[0] === "A"
+    ? [{ planes: [cut], shift: [0, -1.6, 0], tint: c.first }]
+    : [{ planes: [cut, { n: [-1, 0, 0], k: -3 }], pivot: [-10, -325, 3], rotate: [0, 0, -2], shift: [-1.8, -0.8, 0], tint: c.first }, { planes: [cut], pivot: [12, -325, 0], rotate: [0, 0, 1.5], shift: [1.5, -0.8, 0], tint: c.second }];
+  if (type === "A1" || type === "C1") return spec(...whole);
+  // A2 は楔が 1 つ。A3・C2・C3 は骨幹端が砕ける
+  if (type === "A2") return spec(...whole, { planes: [at([-0.6, -0.8, 0], 5, -319)], shift: [-3, -0.5, 0], tint: c.shaft });
+  const band = at([0.25, -0.968, 0], 4, -299);
+  const metaphysis: FragmentSpec[] = [
+    { planes: [band, at([-0.8, -0.6, 0], 0, -312)], shift: [-3, -0.6, 1], tint: c.shaft },
+    { planes: [band, at([0.8, -0.6, 0], 5, -308)], shift: [3, -0.6, 0], tint: c.other },
+    { planes: [band], shift: [0, -0.8, 0], tint: "#c2703d" },
+  ];
+  if (type === "A3" || type === "C2") return spec(...whole, ...metaphysis);
+  return spec(...driven(-4, 4, 7, 6), ...driven(3.8, 11, 4, -5, "#c9d36a"), ...whole, ...metaphysis);
+}

@@ -1,3 +1,4 @@
+import { ao43Fracture } from "../fracture";
 import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eichenholtz";
 import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
@@ -816,6 +817,39 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture lines and the movement of the fragment (7° of external rotation, 2.5 mm backward and so on)", TEEN_BONES[1], "The fibula is assumed to be unbroken and to move with the fragment"],
+    },
+  },
+  {
+    id: "ao-43-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "AO/OTA 分類 (脛骨遠位の骨折 43、左)",
+    name_en: "AO/OTA classification of distal tibial fractures (43, left)",
+    summary: "脛骨の足首側の骨折を、関節面が割れたかどうかと、骨幹とつながった関節面が残るかどうかで分ける。左足首の前額断を前から見た図。色の付いた所が骨片で、緑は突き上げられた関節面。",
+    points: ["A (関節外): 関節面は割れない。A1 は単純、A2 は楔、A3 は多骨片", "B (部分関節内): 関節面の一部が割れ、残りは骨幹とつながっている。B1 は割裂、B2 は割裂と陥没、B3 は多骨片の陥没", "C (完全関節内): 関節面のすべてが骨幹から離れる。C1 は関節面も骨幹端も単純、C2 は関節面は単純で骨幹端が多骨片、C3 は関節面が多骨片", "関節面が割れる B と C がピロン骨折にあたる", "あとで足関節の固定術になった割合は、A で 0%、B で 11.8%、C で 17.7% だったという報告がある", "関節面が割れた骨折では CT が欠かせない。CT で計画していた進入路が 64% で変わったという報告がある"],
+    groups: GROUPS,
+    hidden: OTHER_FOOT,
+    focus: PILON_FOCUS,
+    section: { landmark: "medial_malleolus_L", plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: { soft: none, showResected: false },
+    steps: () => (["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2"] as const).map((type) => ({ soft: none, showResected: false, fractures: [ao43Fracture("L", type)] })),
+    after: { soft: none, showResected: false, fractures: [ao43Fracture("L", "C3")] },
+    stepLabels: ["A1: 関節外・単純", "A2: 関節外・楔", "A3: 関節外・多骨片", "B1: 割裂", "B2: 割裂と陥没", "B3: 多骨片の陥没", "C1: 関節も骨幹端も単純", "C2: 骨幹端が多骨片", "C3: 関節が多骨片"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 関節が多骨片",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置、骨片の数と形、動く量 (関節面の突き上げは 4〜7 mm)", "B は内側を例に描いた。前方や後方に起こることもある", "型の違いが見えるように、足は骨折前の位置のままにし、短縮や腓骨の骨折は描いていない"],
+    en: {
+      name: "AO/OTA classification of distal tibial fractures (43, left)",
+      summary: "Fractures of the lower tibia are divided by whether the joint surface is broken and whether any of it is still attached to the shaft. A coronal section of the left ankle seen from the front. Colored parts are fragments; green is joint surface driven upward.",
+      points: ["A (extra-articular): the joint surface is not broken. A1 is simple, A2 has a wedge, and A3 is multifragmentary", "B (partial articular): part of the joint surface breaks while the rest stays attached to the shaft. B1 is a split, B2 a split with depression, and B3 a multifragmentary depression", "C (complete articular): the whole joint surface is separated from the shaft. In C1 both the joint and the metaphysis are simple; in C2 the joint is simple and the metaphysis multifragmentary; in C3 the joint is multifragmentary", "Types B and C, which break the joint surface, are pilon fractures", "In one report, 0% of type A, 11.8% of type B and 17.7% of type C later needed an ankle fusion", "CT is essential when the joint surface is broken. In one report it changed the planned approach in 64%"],
+      steps: ["A1: extra-articular, simple", "A2: extra-articular, wedge", "A3: extra-articular, fragmented", "B1: split", "B2: split and depression", "B3: fragmented depression", "C1: joint and metaphysis simple", "C2: metaphysis fragmented", "C3: joint fragmented"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: joint fragmented",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines, the number and shape of the fragments, and the displacement (the joint surface is driven up 4 to 7 mm)", "Type B is drawn on the inner side; it can also occur at the front or back", "To make the types easy to compare, the foot stays where it was before the fracture; shortening and fibular fractures are not drawn"],
     },
   },
   {
