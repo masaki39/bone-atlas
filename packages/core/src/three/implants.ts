@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { pouchPoint, type TgctState, tuftHeight, tufts } from "../tgct";
 import { CAPSULE_WINDOW, capsulePoint, DRAIN, type HipCapsuleState } from "../hipCapsule";
 import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type PiriformisState, TENDON_FROM, TENDON_STUMP } from "../piriformis";
 import { centralizationWire } from "../radialClubHand";
@@ -509,6 +510,7 @@ export class Implants {
     artery: MATERIALS.artery(),
     stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
+    tgct: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
     drain: new THREE.MeshStandardMaterial({ color: 0x57b6c9, roughness: 0.35 }),
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
@@ -1808,6 +1810,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "tgct":
+        return this.addTgct(ctx, spec.side, spec.tumor ?? "diffuse");
       case "hipCapsule":
         return this.addHipCapsule(ctx, spec.side, spec.capsule ?? "normal");
       case "piriformis":
@@ -3505,6 +3509,72 @@ export class Implants {
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
+  }
+
+  /** 膝の腱滑膜巨細胞腫。滑膜の袋と、滑膜から盛り上がる茶色のかたまり */
+  private addTgct(ctx: SceneContext, side: Side, state: TgctState): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `tgct-${side}`;
+    g.add(new THREE.Mesh(this.kneePouch(f), Object.assign(this.materials.synovium.clone(), { transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })));
+    const centers = tufts(state).map(([row, angle, radius]) => ({ p: pouchPoint(row, angle).p, radius, shade: (row * 24.7) % 1 }));
+    if (centers.length) {
+      // 袋の面を細かい格子にし、かたまりのある所だけを外へ盛り上げる
+      const [rows, columns] = [210, 300];
+      const [pos, colors, inside, idx]: number[][] = [[], [], [], []];
+      const [dark, pale] = [new THREE.Color(0x7d3a1a), new THREE.Color(0xb9793a)];
+      const put = (p: Local, out: Local, h: number, shade: number) => {
+        const q = v3(fromLocal(f, kneePoint([p[0] + out[0] * h, p[1], p[2] + out[2] * h])));
+        const c = dark.clone().lerp(pale, shade * 0.75);
+        pos.push(q.x, q.y, q.z);
+        colors.push(c.r, c.g, c.b);
+        return pos.length / 3 - 1;
+      };
+      const grid = (i: number, j: number) => pouchPoint((6.9 * i) / rows, (360 * j) / columns);
+      for (let i = 0; i <= rows; i++)
+        for (let j = 0; j < columns; j++) {
+          const { p, out } = grid(i, j);
+          const t = tuftHeight(p, centers);
+          put(p, out, t.height, t.shade);
+          inside.push(t.inside);
+        }
+      // かたまりの縁で面を切る (格子のぎざぎざを残さない)
+      const edge = new Map<string, number>();
+      const cross = (a: number, b: number): number => {
+        const [x, y] = a < b ? [a, b] : [b, a];
+        const known = edge.get(`${x}-${y}`);
+        if (known !== undefined) return known;
+        const k = inside[x] / (inside[x] - inside[y]);
+        const [m, n] = [x, y].map((v) => grid(Math.floor(v / columns), v % columns));
+        const mix = (u: Local, v: Local) => u.map((w, z) => w + (v[z] - w) * k) as Local;
+        const made = put(mix(m.p, n.p), mix(m.out, n.out), 0, 0);
+        const from = inside[x] > 0 ? x : y;
+        for (let z = 0; z < 3; z++) colors[made * 3 + z] = colors[from * 3 + z];
+        edge.set(`${x}-${y}`, made);
+        return made;
+      };
+      for (let i = 0; i < rows; i++)
+        for (let j = 0; j < columns; j++) {
+          const [a, b, c, d] = [i * columns + j, i * columns + ((j + 1) % columns), (i + 1) * columns + j, (i + 1) * columns + ((j + 1) % columns)];
+          for (const t of [[a, c, b], [b, c, d]]) {
+            const kept = t.flatMap((v, z) => {
+              const w = t[(z + 1) % 3];
+              return [...(inside[v] > 0 ? [v] : []), ...(inside[v] > 0 !== inside[w] > 0 ? [cross(v, w)] : [])];
+            });
+            for (let z = 2; z < kept.length; z++) idx.push(kept[0], kept[z - 1], kept[z]);
+          }
+        }
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      geom.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+      geom.setIndex(idx);
+      geom.computeVertexNormals();
+      const mass = new THREE.Mesh(geom, this.materials.tgct);
+      mass.name = `tgct-mass-${side}`;
+      g.add(mass);
+    }
+    this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), g);
   }
 
   /** 滑膜骨軟骨腫症。透ける滑膜の袋と、滑膜に付いた軟骨の結節、袋の中の遊離体 */
