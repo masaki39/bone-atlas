@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, gartlandFracture, moveFragment, vancouverFracture } from "../src/fracture";
+import { badoFracture, gartlandFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -42,5 +42,34 @@ describe("型を並べる分類", () => {
   });
   it("Vancouver 分類では、ゆるんでいないステムの付く近位の骨片が動かない", () => {
     for (const t of ["AG", "AL", "B1", "C"] as const) expect(vancouverFracture("L", t).fragments.at(-1)).toEqual({ planes: [] });
+  });
+  it("Young–Burgess 分類: APC は恥骨を外へ、LC は内へ、VS は上へ動かす", () => {
+    // 恥骨結合のそばではなく、寛骨臼の前の点 (LC の骨折線より外側) で比べる
+    const p: [number, number, number] = [-30, 0, 20];
+    const at = (t: Parameters<typeof youngBurgessInjury>[0]) => {
+      const f = youngBurgessInjury(t).find((x) => x.bone === "hip_L")!.fragments.at(-1)!;
+      return moveFragment(f, AXES, p).map((x, i) => x - p[i]);
+    };
+    const [a1, a2, a3] = (["APC1", "APC2", "APC3"] as const).map((t) => at(t)[0]);
+    expect(a1).toBeGreaterThan(2);
+    expect(a2).toBeGreaterThan(a1 + 5);
+    expect(a3).toBeGreaterThan(a2 + 5);
+    for (const t of ["LC1", "LC2", "LC3"] as const) expect(at(t)[0], t).toBeLessThan(-5);
+    expect(at("VS")[1]).toBeGreaterThan(15);
+    expect(youngBurgessInjury("LC3").map((f) => f.bone)).toContain("hip_R");
+  });
+  it("Meyers–McKeever 分類: II 型はうしろの縁が残り、III 型はうしろも離れる", () => {
+    const rise = (t: 1 | 2 | 3, z: number) => moveFragment(meyersFracture("L", t).fragments[0], AXES, [-1, 4, z])[1] - 4;
+    expect(rise(1, 8)).toBeLessThan(3);
+    expect(rise(2, 8)).toBeGreaterThan(5);
+    expect(Math.abs(rise(2, -22))).toBeLessThan(0.5);
+    expect(rise(3, -22)).toBeGreaterThan(3);
+    expect(meyersFracture("L", 4).fragments.length).toBe(4);
+  });
+  it("Lichtman 分類: 有頭骨が近位へ寄るのは IIIB 期から", () => {
+    const up = ([1, 2, 3, 4, 5] as const).map((t) => lichtmanWrist("L", t).find((f) => f.bone === "capitate_L")!.fragments[0].shift?.[1] ?? 0);
+    expect(up.slice(0, 3)).toEqual([0, 0, 0]);
+    expect(up[3]).toBeGreaterThan(2);
+    expect(up[4]).toBe(up[3]);
   });
 });

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `young-burgess-classification`, `meyers-mckeever-classification` and `lichtman-classification`.
 - Classification cases `vancouver-classification`, `pipkin-classification` and `crowe-classification`, the `croweL` overlay, and `proximal` on `hipStem` / `hipHead`.
 - Classification cases `meyerding-classification`, `gartland-classification` and `monteggia-bado-classification`, and the `meyerding` overlay.
 - `camptodactyly`, `camptodactyly-release` and `macrodactyly`.

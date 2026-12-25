@@ -10,7 +10,7 @@ import type { MilgramStage } from "../kneePouch";
 import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
-import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
+import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -145,6 +145,9 @@ const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigamen
 /** 小児の脛骨顆間隆起骨折 (左)。大腿骨を透かして前から見る */
 const EMINENCE_FOCUS = ["acl_femur_L", "tibial_tuberosity_L", "meniscus_medial6_L", "meniscus_lateral6_L"];
 const eminence = (amount?: number): SceneSpec => ({ soft: none, ghost: ["femur_L"], ...(amount !== undefined && { fractures: [tibialEminenceFracture("L", amount)] }), jointLigaments: [{ kind: "acl", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] });
+
+/** Meyers–McKeever 分類 (左)。骨片の下とうしろの蝶番が見えるように、矢状断で見る */
+const meyers = (type?: 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "acl", side: "L" }],  ...(type && { fractures: [meyersFracture("L", type)] }) });
 
 /** ベーカー嚢胞 (左)。膝のうしろから見る */
 const BAKER_FOCUS = ["popliteal_artery3_L", "popliteal_artery7_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
@@ -2476,6 +2479,39 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: [CHILD_BONES[1], "The size of the fragment (about 20 mm wide and 28 mm front to back) and how far it lifts (4.5 mm, with the front edge tilted up by 20°)", "Residual laxity from stretching of the ligament before the bone failed is not drawn"],
+    },
+  },
+  {
+    id: "meyers-mckeever-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Meyers–McKeever 分類 (脛骨顆間隆起骨折)",
+    name_en: "Meyers–McKeever classification of tibial eminence fractures",
+    summary: "前十字靱帯 (赤) の付いた骨片が、脛骨からどれだけ離れたかで分ける。左膝を縦に切り、外側から見た図 (左が前)。大腿骨と膝蓋骨は外してある。",
+    points: ["I 型: ずれがないか、ごくわずか (目安は 3 mm 未満)", "II 型: 前が持ち上がるが、うしろは蝶番のようにつながっている", "III 型: 骨片が完全に離れる。回転のない IIIA と、回転した IIIB に分けることもある", "IV 型: 離れた骨片が粉砕している (Zaricznyj があとから加えた型)", "I 型は膝を伸ばしてギプスや装具、III 型と IV 型は手術が一般的。II 型はまず元に戻すことを試み、戻らなければ手術にすることが多いが、意見が分かれる", "単純 X 線では、うしろのつながりがはっきり見えず、II 型と III 型を区別しにくいことがある。評価者間・評価者内の一致は中等度 (κ 0.47〜0.69)"],
+    groups: GROUPS,
+    focus: EMINENCE_FOCUS,
+    hidden: [...RIGHT_KNEE, "patella_L", "femur_L"],
+    section: { landmark: "acl_tibia_L", plane: "sagittal", offset: 5, fill: true },
+    view: "left",
+    measures: [],
+    before: meyers(),
+    steps: () => ([1, 2, 3] as const).map(meyers),
+    after: meyers(4),
+    stepLabels: ["I 型: ほとんどずれない", "II 型: うしろがつながる", "III 型: 完全に離れる", "IV 型: 粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、I 型から順に進むという意味ではない", "骨片の大きさと形、持ち上がる量と角度、IV 型の割れ方", "骨は大人のモデルを使っている。子どもに多い骨折だが、成長軟骨は描いていない", "前十字靱帯は、断面より内側の部分だけが見えている"],
+    en: {
+      name: "Meyers–McKeever classification of tibial eminence fractures",
+      summary: "Fractures are grouped by how far the fragment carrying the anterior cruciate ligament (red) has separated from the tibia. The left knee is cut lengthwise and seen from the outer side (front on the left). The femur and patella are removed.",
+      points: ["Type I: no or minimal displacement (roughly less than 3 mm)", "Type II: the front is lifted but the back stays attached like a hinge", "Type III: the fragment is completely separated. It is sometimes divided into IIIA, not rotated, and IIIB, rotated", "Type IV: the separated fragment is comminuted (added later by Zaricznyj)", "Type I is usually treated in a cast or brace with the knee straight, and types III and IV with surgery. For type II, reduction is often tried first and surgery used if it fails, but opinions differ", "On plain radiographs the posterior hinge is not always clear, so types II and III can be hard to tell apart. Agreement between and within observers is moderate (κ 0.47–0.69)"],
+      steps: ["Type I: barely displaced", "Type II: hinged at the back", "Type III: completely separated", "Type IV: comminuted"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type I to type IV", "The size and shape of the fragment, how far and at what angle it lifts, and the fracture pattern of type IV", "The bones are an adult model. The fracture is most common in children, but the growth plate is not drawn", "Only the part of the anterior cruciate ligament medial to the cut is visible"],
     },
   },
   {

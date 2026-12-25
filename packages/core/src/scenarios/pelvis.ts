@@ -1,5 +1,5 @@
 import type { SymphysisState } from "../symphysis";
-import { denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -17,6 +17,8 @@ const crescent: SceneSpec = { fractures: [crescentFracture("L", { inward: 9, med
 /** 恥骨結合が開いた骨盤 (左、APC II 型) */
 const OPEN = 14;
 const openBook: SceneSpec = { fractures: openBookInjury("L", OPEN), soft: none };
+/** Young–Burgess 分類 (左が受傷側) */
+const youngBurgess = (type?: YoungBurgessType): SceneSpec => ({ soft: none, ...(type && { fractures: youngBurgessInjury(type) }) });
 const PINS: SceneSpec["implants"] = (["L", "R"] as const).map((side) => ({ kind: "pelvicFixatorPin", side }));
 const FIXATOR_FOCUS = [...FOCUS, "pelvic_fixator_end_L", "pelvic_fixator_end_R"];
 
@@ -307,6 +309,37 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the injury",
       afterLabel: "Injured",
       assumptions: ["The angle of outward rotation (14°) and its center (the back edge of the sacroiliac joint)", "The symphysis gap is measured between markers on the superior margins, which are about 13 mm apart in this model even when normal. Read the widening as the difference from before", "Both sides can open, but only the left is moved here. Ligaments, vessels and the bladder are not drawn"],
+    },
+  },
+  {
+    id: "young-burgess-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    classification: true,
+    name_ja: "Young–Burgess 分類 (骨盤輪損傷)",
+    name_en: "Young–Burgess classification of pelvic ring injuries",
+    summary: "骨盤輪の損傷を、力の向きで分ける。前後から押されて開く APC、横から押されて閉じる LC、上へずれる VS の 3 つと、それらの混合型がある。前から見た図で、受傷側は左。",
+    points: ["APC: I 型は恥骨結合の開きが 2.5 cm 未満、II 型は 2.5 cm を超えて仙腸関節の前が開く、III 型は仙腸関節が後ろまで完全に離れる", "LC: 恥骨の枝が横向きに折れるのは共通。I 型は同じ側の仙骨の圧迫骨折、II 型は腸骨の骨折 (三日月骨折)、III 型はさらに反対側が開く", "VS: 半骨盤が上へずれる。恥骨の枝か恥骨結合、仙骨か仙腸関節のどこを通るかはさまざま", "死亡率は LC III 型と APC III 型で高いと報告されている。APC は血管の損傷や出血性ショックを伴いやすく、I 型から III 型へ向かうほど血圧が保ちにくい", "不安定な型 (APC II・III、LC II・III、VS、混合型) は、安定な型 (APC I、LC I) より死亡・腹部の損傷・輸血と結び付きが強い"],
+    groups: GROUPS,
+    focus: FOCUS,
+    view: "anterior",
+    measures: m("PSD"),
+    before: youngBurgess(),
+    steps: () => (["APC1", "APC2", "APC3", "LC1", "LC2", "LC3"] as const).map(youngBurgess),
+    after: youngBurgess("VS"),
+    stepLabels: ["APC I 型: 恥骨結合が少し開く", "APC II 型: 仙腸関節の前も開く", "APC III 型: 仙腸関節が完全に離れる", "LC I 型: 仙骨の圧迫骨折", "LC II 型: 三日月骨折", "LC III 型: 反対側が開く", "VS: 上へのずれ"],
+    beforeLabel: "受傷前",
+    afterLabel: "VS (垂直剪断型)",
+    assumptions: ["型を並べて見せるための図で、上から順に進むという意味ではない。混合型は描いていない", "骨片の動く角度と量、骨折線の位置", "恥骨結合の幅は、左右の上縁の目印どうしの距離。このモデルでは正常でも約 13 mm あるので、開いた量は受傷前との差で見る", "靱帯は描いていない"],
+    en: {
+      name: "Young–Burgess classification of pelvic ring injuries",
+      summary: "Pelvic ring injuries are grouped by the direction of the force: anteroposterior compression (APC) opens the ring, lateral compression (LC) closes it, and vertical shear (VS) shifts one side up. A combined type mixes them. Seen from the front, with the injury on the left.",
+      points: ["APC: in type I the symphysis opens less than 2.5 cm; in type II it opens more and the front of the sacroiliac joint gaps; in type III the sacroiliac joint separates completely, front and back", "LC: horizontal fractures of the pubic rami are common to all. Type I adds a crush fracture of the sacrum on the same side, type II a fracture of the ilium (crescent fracture), and type III also opens the opposite side", "VS: one half of the pelvis shifts up. The injury may pass through the rami or symphysis, and through the sacrum or sacroiliac joint", "The highest mortality has been reported in LC III and APC III. APC injuries more often involve vascular injury and hemorrhagic shock, and instability of blood pressure increases from type I to III", "The unstable types (APC II and III, LC II and III, VS, combined) are linked more strongly than the stable ones (APC I, LC I) to death, abdominal injury and transfusion"],
+      steps: ["APC I: slight opening of the symphysis", "APC II: front of the sacroiliac joint opens", "APC III: sacroiliac joint fully separated", "LC I: sacral crush fracture", "LC II: crescent fracture", "LC III: opposite side opens", "VS: vertical shift"],
+      beforeLabel: "Before the injury",
+      afterLabel: "VS (vertical shear)",
+      assumptions: ["The types are shown side by side; one does not progress to the next. The combined type is not drawn", "The angles and distances the fragments move, and the position of the fracture lines", "The symphysis gap is measured between markers on the superior margins, which are about 13 mm apart in this model even when normal. Read the widening as the difference from before", "Ligaments are not drawn"],
     },
   },
   {
