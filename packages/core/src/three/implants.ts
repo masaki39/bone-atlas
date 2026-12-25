@@ -40,6 +40,8 @@ import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
 import { heterotopicBone, type BrookerStage } from "../brooker";
+import { CHARCOT_PIECES } from "../eichenholtz";
+import { aroundHole, insidePatch, PALMER, type PalmerType } from "../palmer";
 import { AXILLARY_NERVE, FIBROUS_BANDS, mirrored, PINCH_AT, type QuadrilateralStage } from "../quadrilateralSpace";
 import { noduleHeight, PULLEYS, pulleyArc, radialNervePath, tendonPath, type TriggerThumb } from "../triggerThumb";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
@@ -565,6 +567,9 @@ export class Implants {
     healedGraft: Object.assign(MATERIALS.graft(), { opacity: 0.3, depthWrite: false }),
     spur: new THREE.MeshStandardMaterial({ color: 0xe39a45, roughness: 0.75 }),
     inflamed: new THREE.MeshStandardMaterial({ color: 0xd8482f, roughness: 0.7 }),
+    carpalLigament: new THREE.MeshStandardMaterial({ color: 0xdfe9f2, roughness: 0.7, transparent: true, opacity: 0.42, depthWrite: false }),
+    cartilageWear: new THREE.MeshStandardMaterial({ color: 0xf2a922, roughness: 0.7 }),
+    cartilageWearFar: new THREE.MeshStandardMaterial({ color: 0xffb020, roughness: 0.7, side: THREE.DoubleSide, transparent: true, opacity: 0.34, depthWrite: false }),
     capsule: new THREE.MeshStandardMaterial({ color: 0xd8a184, roughness: 0.6, side: THREE.DoubleSide }),
     frozenCapsule: new THREE.MeshStandardMaterial({ color: 0xcf5a45, roughness: 0.65, side: THREE.DoubleSide }),
     silicone: new THREE.MeshStandardMaterial({ color: 0x6fb7e6, roughness: 0.4 }),
@@ -1322,7 +1327,10 @@ export class Implants {
         return this.addPatellarSuture(ctx, spec.side, "patellar");
       case "quadricepsSuture":
         return this.addPatellarSuture(ctx, spec.side, "quadriceps");
+      case "charcotPieces":
+        return this.addCharcotPieces(ctx, spec.side, spec.eichenholtz ?? 1);
       case "tfcc":
+        if (spec.palmer) return this.addPalmer(ctx, spec.side, spec.palmer);
         return this.addSheetLigament(ctx, "tfcc", ["radius", "ulna"], spec.side, spec.torn ? [0.74, 0.88] : null, [0, 1.6], this.forearmDistal(ctx, spec.side));
       case "tfccTunnel":
       case "tfccSuture":
@@ -8148,6 +8156,95 @@ export class Implants {
   }
 
   /** 尺骨の尺側から小窩へ抜ける 2 本の細い骨孔 (suture でなければ)。suture なら、骨孔から円板を通って戻り、骨の外で結んだ糸 */
+  private bonePole(ctx: SceneContext, bone: string, dir: THREE.Vector3): THREE.Vector3 | null {
+    const g = ctx.geometry?.(bone);
+    if (!g) return null;
+    let [best, most] = [0, -Infinity];
+    for (let i = 0; i < g.positions.length; i += 3) {
+      const d = g.positions[i] * dir.x + g.positions[i + 1] * dir.y + g.positions[i + 2] * dir.z;
+      if (d > most) [best, most] = [i, d];
+    }
+    return new THREE.Vector3(g.positions[best], g.positions[best + 1], g.positions[best + 2]);
+  }
+
+  /** 三角線維軟骨の円板・尺骨手根靱帯・月状三角骨靱帯と、Palmer 分類の型ごとの傷み */
+  private addPalmer(ctx: SceneContext, side: Side, type: PalmerType): void {
+    const lines = ["upper", "lower"].map((k) => this.ligamentLine(ctx, `tfcc_${k}`, side));
+    if (lines[0].length < 2) return;
+    const { hole, torn, wear, cartilage, ulnocarpalTorn, lunotriquetralTorn } = PALMER[type];
+    const out = this.forearmDistal(ctx, side);
+    const [a, b] = lines.map((l) => new THREE.CatmullRomCurve3(l, false, "centripetal"));
+    const at = ([t, v]: [number, number]) => a.getPoint(Math.min(1, Math.max(0, t))).lerp(b.getPoint(Math.min(1, Math.max(0, t))), v);
+    if (hole) {
+      const rows = Array.from({ length: 65 }, (_, j) => Array.from({ length: 11 }, (_, i) => at(aroundHole(hole, j / 16, i / 10))));
+      const mesh = new THREE.Mesh(sheet(rows, 0, 1.6, out), this.materials.membrane);
+      mesh.name = `tfcc-disc-${side}`;
+      this.attach(ctx, `radius_${side}`, rows[0][0].toArray(), mesh);
+    } else this.addSheetLigament(ctx, "tfcc", ["radius", "ulna"], side, torn ?? null, [0, 1.6], out);
+    if (wear) {
+      const rows = Array.from({ length: 21 }, (_, j) => Array.from({ length: 21 }, (_, i) => at(insidePatch(wear, i / 10 - 1, j / 10 - 1))));
+      const mesh = new THREE.Mesh(sheet(rows, 1.55, 1.8, out), this.materials.inflamed);
+      mesh.name = `tfcc-wear-${side}`;
+      this.attach(ctx, `radius_${side}`, rows[0][0].toArray(), mesh);
+    }
+    const drawn = this.attached.length;
+    const volar = b.getPoint(0.5).sub(a.getPoint(0.5)).normalize();
+    // 円板の掌側の縁から、月状骨と三角骨の掌側の面へ
+    for (const [name, t0, t1, bone] of [["ulnolunate", 0.42, 0.66, "lunate"], ["ulnotriquetral", 0.72, 0.96, "triquetrum"]] as const) {
+      const pole = this.bonePole(ctx, `${bone}_${side}`, volar.clone().addScaledVector(out, 0.5));
+      if (!pole) continue;
+      const [p, q] = [t0, t1].map((t) => b.getPoint(t).addScaledVector(out, 0.8));
+      const half = q.clone().sub(p).normalize().multiplyScalar(2);
+      const line = (s: THREE.Vector3, k: number) => {
+        const e = pole.clone().addScaledVector(half, k).addScaledVector(volar, 0.4);
+        return [s, s.clone().lerp(e, 0.5).addScaledVector(volar, 1.2), e];
+      };
+      this.addBand(ctx, `tfcc-${name}`, ["ulna", bone], side, ulnocarpalTorn ? [0.62, 0.9] : null, [line(p, -1), line(q, 1)], [0, 1.1], volar);
+    }
+    this.addSheetLigament(ctx, "lt_ligament", ["triquetrum", "lunate"], side, lunotriquetralTorn ? [0.3, 0.52] : null, [0.2, 1.8]);
+    // 円板を隠さないように靱帯は白く透かし、その型で切れる靱帯だけを濃くする
+    for (const o of this.attached.slice(drawn)) if (o instanceof THREE.Mesh) o.material = (o.name.startsWith("lt_") ? lunotriquetralTorn : ulnocarpalTorn) ? this.materials.fascia : this.materials.carpalLigament;
+    if (!cartilage) return;
+    const center = at([0.5, 0.5]);
+    const { lunate, ulna, triquetrum } = cartilage;
+    for (const [bone, r, dir] of [["lunate", lunate, -1], ["triquetrum", triquetrum, -1], ["ulna", ulna, 1]] as const) {
+      if (!r) continue;
+      // 円板に向き合う面のうち、円板の中ほどにいちばん近い点
+      const g = ctx.geometry?.(`${bone}_${side}`);
+      if (!g) continue;
+      const p = new THREE.Vector3();
+      let near: Vec3 = [0, 0, 0];
+      let least = Infinity;
+      for (let i = 0; i < g.positions.length; i += 3) {
+        const d = p.set(g.positions[i], g.positions[i + 1], g.positions[i + 2]).distanceTo(center);
+        if (d < least) [near, least] = [[p.x, p.y, p.z], d];
+      }
+      this.addWornSpot(ctx, `${bone}_${side}`, near, `palmer-${bone}-${side}`, r, out.clone().multiplyScalar(dir).toArray() as Vec3);
+      const spot = this.attached.at(-1);
+      if (spot instanceof THREE.Mesh) spot.material = dir > 0 ? this.materials.cartilageWear : this.materials.cartilageWearFar; // 手根骨の側は、手前から円板が透けて見えるように
+    }
+  }
+
+  /** シャルコー足の骨のかけら (1 期は角ばった形) と、骨に付いたかたまり */
+  private addCharcotPieces(ctx: SceneContext, side: Side, stage: 1 | 2 | 3): void {
+    const f = limbAxes(ctx.atlas, `heel_${side}`);
+    if (!f) return;
+    const o = v3(fromLocal(f, [0, 0, 0]));
+    CHARCOT_PIECES[stage].forEach((c, i) => {
+      const bone = `${c.bone}_${side}`;
+      const dir = v3(fromLocal(f, c.dir)).sub(o).normalize();
+      const p = this.bonePole(ctx, bone, dir);
+      if (!p) return;
+      const m = stage === 1 ? new THREE.Mesh(new THREE.DodecahedronGeometry(c.size, 0), this.materials.spur) : this.spurLump(c.size, i + 2);
+      if (stage === 1) m.scale.set(1, 0.65 + 0.12 * (i % 3), 1.3 - 0.15 * (i % 4));
+      else m.scale.set(...c.ratio);
+      if (stage === 1) m.rotation.set(i * 1.3, i * 0.7, i * 2.1);
+      m.position.copy(p).addScaledVector(dir, c.lift);
+      m.name = `charcot-piece${i + 1}-${side}`;
+      this.attach(ctx, bone, p.toArray(), m);
+    });
+  }
+
   private addTfccRepair(ctx: SceneContext, side: Side, suture: boolean): void {
     if (!ctx.atlas.landmarks.has(`tfcc_tunnel_tip_${side}`)) return;
     const [entry, tip] = ["tfcc_tunnel", "tfcc_tunnel_tip"].map((id) => v3(ctx.local(`${id}_${side}`)));
