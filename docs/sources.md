@@ -1433,6 +1433,11 @@
 | 伸びる髄内ロッド | 再手術 24% (伸びないロッド 56%)、合併症 45% と 56% (オッズ比 0.67、差なし)。位置のずれがいちばん多い。関節を開かずに入れる | 一致 (全文。36 研究のまとめ) | [PMC13310948](https://pmc.ncbi.nlm.nih.gov/articles/PMC13310948/)・[PMC10502982](https://pmc.ncbi.nlm.nih.gov/articles/PMC10502982/) | `telescopic-rodding` |
 | 同 骨切りの治り | ビスホスホネートを使うと 10.4 か月 (使わないと 3.5 か月。9 か所の小さな研究) | 一致 (全文の中の引用) | [PMC13092026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13092026/) | `telescopic-rodding` |
 | 骨形成不全症の図の形 | 弯曲 44° と位置、骨切りの数と高さ、ロッドの太さと重なり | 推定 | — | `osteogenesis-imperfecta-femur` `telescopic-rodding` |
+| 弾発肩甲 | 原因 (滑液包炎、骨軟骨腫、上の角の骨のとび出し、強い前への弯曲)、局所麻酔の注射での見分け、まず 3〜6 か月の手術以外の治療 | 一致 (全文) | [PMC9109590](https://pmc.ncbi.nlm.nih.gov/articles/PMC9109590/) | `snapping-scapula` |
+| 肩甲骨上角の部分切除 | 2 × 2 × 3 cm の三角、13 人・平均 27 か月で 92% が満足 | 一致 (全文) | [PMC4555498](https://pmc.ncbi.nlm.nih.gov/articles/PMC4555498/) | `scapular-angle-resection` |
+| 同 入口 | 内側の縁から 2.5〜4 cm 内側、肩甲棘より下 | 一致 (全文) | [PMC9353079](https://pmc.ncbi.nlm.nih.gov/articles/PMC9353079/)・[PMC4555498](https://pmc.ncbi.nlm.nih.gov/articles/PMC4555498/) | `scapular-angle-resection` |
+| 同 根拠 | 手術以外の治療と痛みの改善に差がない。手術の報告 18 件のうち水準の高いものは 1 件 | 一致 (全文) | [PMC9109590](https://pmc.ncbi.nlm.nih.gov/articles/PMC9109590/) | `scapular-angle-resection` |
+| 弾発肩甲の図の形 | 滑液包 30 × 40 × 9 mm、骨を削る線 | 推定 | — | `snapping-scapula` `scapular-angle-resection` |
 
 ## 作者が確認した推定値
 

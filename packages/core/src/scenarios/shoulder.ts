@@ -95,6 +95,13 @@ const winging = (palsy: boolean, m: Parameters<typeof scapularWinging>[1] = {}, 
   jointLigaments: [{ kind: "longThoracicNerve", side: "L", ...(palsy ? { torn: true } : {}) }, ...more],
 });
 const WINGED = winging(true, { lift: 18, tilt: 12, medial: 16 });
+/** 弾発肩甲 (左)。肩甲骨を透かして、上の角の前の滑液包を後ろから見せる */
+const SNAP_FOCUS = ["T1_body_center", "T7_body_center", "scapular_plate2_L", "acromion_inferior_L"];
+const snapping = (trimmed = false): SceneSpec => ({
+  soft: { ...none, structures: ["ribs", "first_ribs"] }, ghost: ["scapula_L"], heading: -15,
+  fractures: droopedShoulder("L", { trimmed }).filter((x) => x.bone === "scapula_L"),
+});
+const SNAP_BURSA: JointLigamentSpec[] = [{ kind: "scapulothoracicBursa", side: "L" }];
 /** 僧帽筋の麻痺 (左)。後ろから左右を見比べる */
 const DROOP_FOCUS = ["C5_body_center", "T9_body_center", "greater_tuberosity_L", "greater_tuberosity_R"];
 const EDEN_FOCUS = ["C5_body_center", "T7_body_center", "greater_tuberosity_L"];
@@ -2606,6 +2613,87 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The course and thickness of the cervical rib and how much of the scalenes is removed", "The course and thickness of the scalenes and plexus, and the nerves returning to their shape"],
+    },
+  },
+  {
+    id: "snapping-scapula",
+    category: "disease",
+    topic: "lesion",
+    region: "shoulder",
+    name_ja: "弾発肩甲 (左、肩甲胸郭滑液包炎)",
+    name_en: "Snapping scapula (left, scapulothoracic bursitis)",
+    summary: "腕を動かすと、肩甲骨と胸郭の間で音が鳴って痛む。肩甲骨の上内側の角の前にある滑液包 (赤) が腫れることが多い。左を後ろから見て、肩甲骨を透かした図。",
+    points: [
+      "肩甲骨は、滑液包をはさんで胸郭の上をすべる。使いすぎやけがで滑液包が腫れると、こすれて音と痛みが出る",
+      "骨軟骨腫や、上の角の骨のとび出し、強く前へ曲がった角、肋骨骨折のあとの変形が原因のこともある。CT で骨の形を調べる",
+      "痛む所への局所麻酔の注射で楽になれば、そこの滑液包が原因と分かる",
+      "かたまりがなければ、まず 3〜6 か月、姿勢と肩甲骨まわりの筋の運動、薬、注射で治す。多くはこれで良くなる",
+    ],
+    groups: TOS_GROUPS,
+    hidden: ["C1", "C2"],
+    focus: SNAP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: snapping(),
+    after: { ...snapping(), jointLigaments: SNAP_BURSA },
+    beforeLabel: "正常",
+    afterLabel: "滑液包炎",
+    assumptions: ["滑液包の大きさ (30 × 40 × 9 mm) と形。位置は、肩甲骨の上の角と第2・第3肋骨のすき間に合わせた", "間にある前鋸筋と肩甲下筋は描いていない"],
+    en: {
+      name: "Snapping scapula (left, scapulothoracic bursitis)",
+      summary: "Moving the arm causes painful snapping between the scapula and the chest wall. The bursa in front of the superomedial angle (red) is often swollen. The left side is seen from behind through a transparent scapula.",
+      points: [
+        "The scapula glides on the chest wall over bursae. When overuse or injury inflames a bursa, rubbing causes noise and pain",
+        "An osteochondroma, a bony prominence at the upper angle, a sharply forward-curved angle or a deformed healed rib can also be the cause. CT shows the shape of the bone",
+        "Relief after an anaesthetic injection at the painful spot points to that bursa as the source",
+        "Without a mass, treatment starts with 3–6 months of posture and scapular muscle exercises, medication and injections. Most patients improve",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Bursitis",
+      assumptions: ["The size (30 × 40 × 9 mm) and shape of the bursa. It is placed in the gap between the upper angle of the scapula and the second and third ribs", "The serratus anterior and subscapularis between them are not drawn"],
+    },
+  },
+  {
+    id: "scapular-angle-resection",
+    category: "surgery",
+    topic: "decompression",
+    region: "shoulder",
+    name_ja: "肩甲胸郭の滑液包切除と、肩甲骨上角の部分切除 (左)",
+    name_en: "Scapulothoracic bursectomy and superomedial angle resection (left)",
+    summary: "腫れた滑液包を取り除き、胸郭に当たる肩甲骨の上内側の角 (赤い半透明) を削る。鏡視下でも、切開しても行う。左を後ろから見た図。",
+    points: [
+      "手術以外の治療で良くならないときに行う。滑液包だけを取ることも、骨も一緒に削ることもある",
+      "鏡視下では、2 × 2 × 3 cm ほどの三角を削った報告がある",
+      "入口は、肩甲骨の内側の縁から 2.5〜4 cm 内側で、肩甲棘より下に作る。縁に沿って走る肩甲背神経・動脈と、上の副神経を避けるため",
+      "鏡視下手術の 13 人を平均 27 か月みた報告では、12 人 (92%) が満足した",
+      "ほとんどが少人数の報告で、手術以外の治療と比べて優れるという根拠は乏しい",
+    ],
+    groups: TOS_GROUPS,
+    hidden: ["C1", "C2"],
+    focus: SNAP_FOCUS,
+    view: "posterior",
+    measures: [],
+    before: { ...snapping(), jointLigaments: SNAP_BURSA },
+    steps: () => [snapping()],
+    after: snapping(true),
+    stepLabels: ["滑液包を取り除く", "上内側の角を削る"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "滑液包の大きさと形は病気の図と同じ推定", "骨を削る線の位置と向き。鏡視下の器具と、角に付く肩甲挙筋・前鋸筋は描いていない"],
+    en: {
+      name: "Scapulothoracic bursectomy and superomedial angle resection (left)",
+      summary: "The inflamed bursa is removed and the upper inner corner of the scapula that presses on the chest wall (translucent red) is trimmed, either arthroscopically or through an incision. The left side is seen from behind.",
+      points: [
+        "Done when non-operative treatment fails. The bursa may be removed alone or together with bone",
+        "In one arthroscopic series a triangle of about 2 × 2 × 3 cm was removed",
+        "Portals are placed 2.5–4 cm medial to the inner border of the scapula and below the scapular spine, away from the dorsal scapular nerve and artery along the border and the accessory nerve above",
+        "Of 13 patients followed for a mean of 27 months after arthroscopic surgery, 12 (92%) were satisfied",
+        "Most reports are small, and there is little evidence that surgery is better than non-operative treatment",
+      ],
+      steps: ["Remove the bursa", "Trim the superomedial angle"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the bursa are the same estimates as in the disease scenario", "The position and direction of the bone cut. The arthroscopic instruments and the levator scapulae and serratus anterior attached to the angle are not drawn"],
     },
   },
   {

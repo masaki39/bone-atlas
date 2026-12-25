@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `snapping-scapula` and `scapular-angle-resection`: the inflamed scapulothoracic bursa and trimming of the superomedial angle.
 - `osteogenesis-imperfecta-femur` and `telescopic-rodding`: a bowed femur, straightened by osteotomies over the new `telescopicRod` implant.
 - `achondroplasia-lumbar-stenosis` and `achondroplasia-laminectomy`: a developmentally narrow canal, with the new `narrowCanal` morph (short, closely set pedicles).
 - `hemophilic-arthropathy-classification`: stages 0–V of the knee in a coronal section (`hemophilicKnee`).

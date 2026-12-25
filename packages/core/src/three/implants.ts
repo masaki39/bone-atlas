@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { SCAPULOTHORACIC_BURSA } from "../scapulothoracic";
 import { TELESCOPIC_ROD } from "../osteogenesis";
 import { faceOutward } from "./outward";
 import { COMPARTMENTS, GUSTILO_WOUNDS, type GustiloType, legSection, openWoundSurfaces, type P3, type LegSection, outset, type P2 } from "../compartments";
@@ -1959,6 +1960,8 @@ export class Implants {
         return this.addSuprascapularNerve(ctx, spec.side, !!spec.swollen);
       case "transverseScapularLigament":
         return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
+      case "scapulothoracicBursa":
+        return this.addScapulothoracicBursa(ctx, spec.side);
       case "subacromialBursa":
         return this.addSubacromialBursa(ctx, spec.side);
       case "acromialSpur":
@@ -3639,6 +3642,20 @@ export class Implants {
   }
 
   /** 肘頭のうしろ、皮膚のすぐ下の滑液包 (位置と大きさは推定) */
+  private addScapulothoracicBursa(ctx: SceneContext, side: Side): void {
+    const { center, normal, half } = SCAPULOTHORACIC_BURSA;
+    const flip = side === "L" ? 1 : -1;
+    const at = new THREE.Vector3(center[0] * flip, center[1], center[2]);
+    const n = new THREE.Vector3(normal[0] * flip, normal[1], normal[2]).normalize();
+    const x = new THREE.Vector3(0, 1, 0).cross(n).normalize();
+    const geom = new THREE.SphereGeometry(1, 40, 28);
+    geom.applyMatrix4(new THREE.Matrix4().makeBasis(x.clone().multiplyScalar(half[0]), n.clone().cross(x).multiplyScalar(half[1]), n.clone().multiplyScalar(half[2])));
+    geom.computeVertexNormals();
+    const mesh = new THREE.Mesh(geom.translate(at.x, at.y, at.z), this.materials.inflamed);
+    mesh.name = `scapulothoracic-bursa-${side}`;
+    this.attach(ctx, "T3", [at.x, at.y, at.z], mesh);
+  }
+
   private addOlecranonBursa(ctx: SceneContext, side: Side, state: OlecranonBursaState): void {
     const f = limbAxes(ctx.atlas, `elbow_${side}`);
     if (!f) return;
