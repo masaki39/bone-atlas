@@ -3995,15 +3995,18 @@ export function totalElbowCuts(side: Side): FractureSpec[] {
 /** 上腕骨骨幹部の遠位 1/3 の斜めの骨折 (Holstein-Lewis 骨折)。外側ほど高いので、遠位の骨片の先が外側に残る (高さと傾きは推定) */
 const HUMERAL_SHAFT: CutPlane = { n: [-0.74, 0.62, 0.26], k: -112 };
 
+/** 骨幹の中央の、短い斜めの骨折 (高さと傾きは推定) */
+const HUMERAL_MIDSHAFT: CutPlane = { n: [-0.3, 0.94, 0.16], k: -120 };
+
 /**
  * 上腕骨骨幹部骨折。遠位の骨片が前腕ごと、上と外側へずれる。
  * lateral・up・back: 外側・上・後ろへのずれ (mm)、varus: 内反 (度)。
  */
-export function humeralShaftFracture(side: Side, m: { lateral?: number; up?: number; back?: number; varus?: number } = {}): FractureSpec[] {
-  const move: FragmentSpec = { planes: [], pivot: [24, -165, 0], rotate: [0, 0, -(m.varus ?? 0)], shift: [m.lateral ?? 0, m.up ?? 0, -(m.back ?? 0)] };
+export function humeralShaftFracture(side: Side, m: { lateral?: number; up?: number; back?: number; varus?: number; /** 骨幹の中央の、ほぼ横の骨折にする */ middle?: boolean } = {}): FractureSpec[] {
+  const move: FragmentSpec = { planes: [], pivot: m.middle ? [17, -122, 0] : [24, -165, 0], rotate: [0, 0, -(m.varus ?? 0)], shift: [m.lateral ?? 0, m.up ?? 0, -(m.back ?? 0)] };
   const frame = `humerus_${side}`;
   return [
-    { bone: frame, fragments: [{ planes: [HUMERAL_SHAFT] }, move] },
+    { bone: frame, fragments: [{ planes: [m.middle ? HUMERAL_MIDSHAFT : HUMERAL_SHAFT] }, move] },
     ...["ulna", "radius"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [move] })),
   ];
 }
