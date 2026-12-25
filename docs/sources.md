@@ -1456,6 +1456,10 @@
 | 裂手の手術 | 変形の進行・使えない第1指間・母指の欠損で考える。Snow–Littler 法は中指の列を除き、示指を中指の中手骨へ移して第1指間を広げる。皮弁の壊死を減らす三浦法・Upton の変法 | 一致 (全文) | [PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/)・[PMC11773466](https://pmc.ncbi.nlm.nih.gov/articles/PMC11773466/) | `cleft-hand-reconstruction` |
 | 同 靱帯の作り直しと回旋の注意 | 示指と環指の間の靱帯を作り直す。鋼線で回旋を防ぐ | 未照合 | — | `cleft-hand-reconstruction` |
 | 裂手の図の形 | 残る底の長さ、指の傾き、切る高さ、鋼線の本数と向き | 推定 | — | `cleft-hand` `cleft-hand-reconstruction` |
+| 屈指症 | 人口の約 1%、約 3 分の 2 が両側、Benson の I〜III 型、1〜4 歳の成長期に強くなる、浅指屈筋の短縮など | 一致 (全文。Benson の原典は未照合) | [PMC10221293](https://pmc.ncbi.nlm.nih.gov/articles/PMC10221293/)・[PMC4511658](https://pmc.ncbi.nlm.nih.gov/articles/PMC4511658/) | `camptodactyly` |
+| 屈指症の手術 | 目安は 30° を超える、または 60° に達した固定した曲がり。術後 4 週から自分で動かし、夜の装具を 6 か月。良い例でも曲げが平均 15° 減る | 一致 (60° と術後は全文、30° は検索の抜粋) | [PMC10221293](https://pmc.ncbi.nlm.nih.gov/articles/PMC10221293/)・[PMC7850255](https://pmc.ncbi.nlm.nih.gov/articles/PMC7850255/) | `camptodactyly-release` |
+| 巨指症 | 上肢の先天異常の 1% 未満、静止型はほぼ 1.5 倍、進行型は速く大きくなる。PIK3CA などの体細胞の変異、手根管症候群 | 一致 (全文) | [PMC9020273](https://pmc.ncbi.nlm.nih.gov/articles/PMC9020273/)・[PMC10742781](https://pmc.ncbi.nlm.nih.gov/articles/PMC10742781/) | `macrodactyly` |
+| 指の変形の図の形 | 屈指の角度 58° と術後 12°、腱の通り道、進行型の大きさ (1.6・1.8 倍) と曲がり 20° | 推定 | — | `camptodactyly` `camptodactyly-release` `macrodactyly` |
 
 ## 作者が確認した推定値
 

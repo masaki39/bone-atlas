@@ -1,3 +1,5 @@
+import { bentFinger, type CamptodactylyStage } from "../camptodactyly";
+import { giantFinger, type MacrodactylyStage } from "../macrodactyly";
 import { type CleftStage, cleftHand } from "../cleftHand";
 import type { GlomusStage } from "../glomusTumor";
 import { amputatedRing, type ConstrictionStage } from "../constrictionRing";
@@ -331,6 +333,12 @@ const glomus = (stage: GlomusStage): SceneSpec => ({ pitch: 50, soft: none, join
 const constriction = (stage: ConstrictionStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "constrictionRing", side: "L", constriction: stage }], ...(stage === "amputated" && { fractures: [amputatedRing("L")], showResected: false }) });
 const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "syndactyly", side: "L", syndactyly: stage }] });
 
+/** 巨指症 (左の中指)。手の甲から見る */
+const GIANT_FOCUS = ["radial_styloid_L", "fdp14_L", "finger2_pip_L", "metacarpal4_head_L", "ulnar_styloid_L"];
+const giant = (stage: MacrodactylyStage): SceneSpec => ({ soft: none, pitch: -15, fractures: giantFinger("L", stage), jointLigaments: [{ kind: "macrodactyly", side: "L", giant: stage }] });
+/** 屈指症 (左の小指)。小指の側から見る */
+const CAMPTO_FOCUS = ["finger5_mp_L", "finger4_pip_L", "fdp14_L"];
+const campto = (stage: CamptodactylyStage): SceneSpec => ({ soft: none, heading: 60, fractures: bentFinger("L", stage), jointLigaments: [{ kind: "camptodactyly", side: "L", campto: stage }] });
 /** 裂手 (左) */
 const cleft = (stage: CleftStage): SceneSpec => ({ soft: none, showResected: false, fractures: cleftHand("L", stage), ...(stage === "closed" && { ghost: ["metacarpal2_L", "metacarpal3_L"], implants: [{ kind: "cleftWires", side: "L" }] }) });
 /** 手術では、移す示指に色を付ける */
@@ -2134,6 +2142,131 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the metacarpal cut and the number and direction of the wires", "The skin flaps, rebuilt ligament, tendons and nerves are not drawn", "Adult bones are used"],
+    },
+  },
+  {
+    id: "camptodactyly",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "屈指症 (左の小指)",
+    name_en: "Camptodactyly (left little finger)",
+    summary: "けがをしていないのに、小指の PIP 関節 (第2関節) が曲がったまま伸びない。短い浅指屈筋の腱 (赤) が、関節を曲げる側に引いている図。",
+    points: [
+      "人口の 1% ほどにあり、痛みはない。約 3 分の 2 は両手に出るが、曲がりの強さは左右で違う",
+      "Benson 分類: I 型は乳幼児期に気づく最も多い型、II 型は 7〜11 歳の女の子に多い型、III 型は生まれつきで、症候群に伴い複数の指が曲がる型",
+      "背が急に伸びる 1〜4 歳などに、曲がりが強くなりやすい",
+      "浅指屈筋の腱の短縮、虫様筋の付き方の異常、掌側の皮膚の不足などが原因に挙がる",
+      "はじめは装具と伸ばす運動で治す。曲がりが軽く、困らなければ手術はしない",
+    ],
+    groups: GROUPS,
+    focus: CAMPTO_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "anterior",
+    measures: [],
+    before: campto("normal"),
+    after: campto("bent"),
+    beforeLabel: "正常",
+    afterLabel: "屈指症",
+    assumptions: ["PIP 関節の曲がり (58°) と、MP 関節の反り、DIP 関節の角度", "浅指屈筋の腱の通り道と太さ。深指屈筋・虫様筋・皮膚・腱鞘は描いていない", "大人の骨の形で描いた"],
+    en: {
+      name: "Camptodactyly (left little finger)",
+      summary: "The PIP joint of the little finger stays bent without any injury. A short flexor digitorum superficialis tendon (red) is shown pulling the joint into flexion.",
+      points: [
+        "It affects about 1% of people and is painless. About two thirds of cases are bilateral, but the two sides differ in severity",
+        "Benson types: I is the most common and appears in early childhood, II appears at age 7–11 mostly in girls, and III is present at birth, involves several fingers and comes with a syndrome",
+        "The bend tends to increase during growth spurts, such as between 1 and 4 years of age",
+        "Suggested causes include a short superficialis tendon, an abnormal lumbrical muscle and a shortage of palmar skin",
+        "Splinting and stretching come first. A mild bend that causes no trouble does not need surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Camptodactyly",
+      assumptions: ["The bend of the PIP joint (58°), the hyperextension of the MP joint and the DIP angle", "The course and thickness of the superficialis tendon. The profundus tendon, lumbrical, skin and tendon sheath are not drawn", "Adult bones are used"],
+    },
+  },
+  {
+    id: "camptodactyly-release",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "屈指症の手術 (左の小指、浅指屈筋腱の切離)",
+    name_en: "Surgery for camptodactyly (left little finger, superficialis release)",
+    summary: "短い浅指屈筋の腱を、付着部の近くで切り離して PIP 関節を伸ばす。指を曲げる力は深指屈筋の腱が受け持つ。",
+    points: [
+      "装具で良くならず、曲がりが強いときに考える。目安は報告により 30° から 60° まで違う",
+      "掌側の皮膚が足りないときは、皮弁や植皮を加える",
+      "腱を切っても伸びなければ、掌側板などの関節のまわりもゆるめる",
+      "術後 4 週から自分で動かし、夜の装具を半年続けた報告がある",
+      "結果が良い例でも、指を曲げられる範囲が平均 15° ほど減ることがある",
+    ],
+    groups: GROUPS,
+    focus: CAMPTO_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "anterior",
+    measures: [],
+    before: campto("bent"),
+    after: campto("released"),
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: ["手術のあとに残る曲がり (12°) と、腱を切る位置・縮む量", "浅指屈筋の腱の通り道と太さ。深指屈筋・皮弁・関節包は描いていない", "大人の骨の形で描いた"],
+    en: {
+      name: "Surgery for camptodactyly (left little finger, superficialis release)",
+      summary: "The short superficialis tendon is divided near its insertion so that the PIP joint can straighten. The profundus tendon still bends the finger.",
+      points: [
+        "Considered when splinting fails and the bend is severe. The suggested threshold ranges from 30° to 60°",
+        "A skin flap or graft is added when the palmar skin is too short",
+        "If the joint still does not straighten, the volar plate and nearby tissues are also released",
+        "One report started active bending at 4 weeks and kept a night splint for 6 months",
+        "Even good results can lose about 15° of finger flexion on average",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: ["The remaining bend after surgery (12°), the level of tendon division and how far the ends retract", "The course and thickness of the superficialis tendon. The profundus tendon, skin flap and joint capsule are not drawn", "Adult bones are used"],
+    },
+  },
+  {
+    id: "macrodactyly",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "巨指症 (左の中指)",
+    name_en: "Macrodactyly (left middle finger)",
+    summary: "生まれつき、指の骨と皮下の脂肪や神経がともに大きく育つ。静止型と進行型を、手の甲の側から見た図。",
+    points: [
+      "上肢の先天異常の 1% 未満のまれな病気",
+      "静止型: 生まれたときからほぼ 1.5 倍の大きさで、ほかの指と同じ割合で育つ",
+      "進行型: ほかの指より速く大きくなり、曲がっていく",
+      "指の細胞だけに起こる PIK3CA などの遺伝子の変異が原因になる",
+      "正中神経が太くなり、手根管症候群を伴うことがある",
+      "脂肪を減らす手術、成長軟骨を止める手術、骨を短くする手術、指の列の切除を組み合わせる。進行型では何度も手術が要ることが多い",
+    ],
+    groups: GROUPS,
+    focus: GIANT_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: giant("normal"),
+    steps: () => [giant("static")],
+    after: giant("progressive"),
+    stepLabels: ["静止型", "進行型"],
+    beforeLabel: "正常",
+    afterLabel: "進行型",
+    assumptions: ["静止型と進行型を並べた図で、静止型が進行型に変わるわけではない", "進行型の大きさ (長さ 1.6 倍、太さ 1.8 倍) と曲がり (20°)、押された示指の傾き", "皮膚の厚み。太くなった神経と脂肪は描き分けていない", "大人の骨の形で描いた"],
+    en: {
+      name: "Macrodactyly (left middle finger)",
+      summary: "The bones, fat and nerves of a finger grow too large from birth. The static and progressive forms are shown from the back of the hand.",
+      points: [
+        "It is rare, making up less than 1% of congenital conditions of the upper limb",
+        "Static form: the finger is about 1.5 times normal size at birth and grows in proportion to the others",
+        "Progressive form: the finger grows faster than the others and becomes curved",
+        "It is caused by mutations, often in the PIK3CA gene, found only in the affected tissue",
+        "The median nerve can be enlarged, causing carpal tunnel syndrome",
+        "Debulking, growth plate arrest, bone shortening and ray resection are combined. The progressive form often needs several operations",
+      ],
+      steps: ["Static", "Progressive"],
+      beforeLabel: "Normal",
+      afterLabel: "Progressive",
+      assumptions: ["The two forms are shown one after the other; a static finger does not turn into a progressive one", "The size (1.6 times the length, 1.8 times the width) and curve (20°) of the progressive form, and the lean of the index finger", "The thickness of the skin. Enlarged nerves and fat are not drawn separately", "Adult bones are used"],
     },
   },
   {

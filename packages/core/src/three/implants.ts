@@ -1,4 +1,6 @@
 import * as THREE from "three";
+import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
+import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
 import { CLEFT_WIRES } from "../cleftHand";
 import { CROWN, MENISCAL_SPECKS, TRANSVERSE_LIGAMENT } from "../crystalDeposits";
 import { type FemoralCutaneousStage, INGUINAL_LIGAMENT, LFCN, LFCN_CROSSING, LIGAMENT_CUT } from "../lateralFemoralCutaneous";
@@ -1966,6 +1968,10 @@ export class Implants {
         return this.addSuprascapularNerve(ctx, spec.side, !!spec.swollen);
       case "transverseScapularLigament":
         return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
+      case "macrodactyly":
+        return this.addMacrodactyly(ctx, spec.side, spec.giant ?? "normal");
+      case "camptodactyly":
+        return this.addCamptodactyly(ctx, spec.side, spec.campto ?? "normal");
       case "crownedDens":
         return this.addCrownedDens(ctx, !!spec.calcified);
       case "lateralFemoralCutaneous":
@@ -3839,6 +3845,31 @@ export class Implants {
     g.name = `constriction-ring-${side}`;
     g.add(...this.fingerSkin(constrictionSkin(stage), at), ...this.inkLines(constrictionLines(stage), at));
     this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
+  }
+
+  /** 巨指症の中指と、となりの環指の皮膚 */
+  private addMacrodactyly(ctx: SceneContext, side: Side, stage: MacrodactylyStage): void {
+    const f = limbAxes(ctx.atlas, `metacarpal4_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `macrodactyly-${side}`;
+    g.add(...this.fingerSkin(giantFingerSkin(stage), (p) => fromLocal(f, p)));
+    this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
+  }
+
+  /** 屈指症の、小指の浅指屈筋の腱 */
+  private addCamptodactyly(ctx: SceneContext, side: Side, stage: CamptodactylyStage): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `camptodactyly-${side}`;
+    const line = new THREE.CatmullRomCurve3(superficialisPath(stage).map((p) => v3(fromLocal(f, p))), false, "centripetal").getSpacedPoints(100);
+    const [from, to] = RELEASED;
+    for (const [a, b] of stage === "released" ? [[0, from], [to, 1]] : [[0, 1]]) {
+      const q = line.slice(Math.round(a * 100), Math.round(b * 100) + 1).map((p): BellyPoint => ({ p, w: 1.9, h: 1.1 }));
+      g.add(new THREE.Mesh(bellyTube(q, v3(f.left), [0.8, 0.8], 1, 4), stage === "bent" ? this.materials.inflamed : this.materials.tendon));
+    }
+    this.attach(ctx, `metacarpal5_${side}`, fromLocal(f, [27, -280, 72]), g);
   }
 
   /** 環指の爪の下のグロムス腫瘍と、爪・爪床 (形は推定) */
