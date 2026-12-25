@@ -1,3 +1,5 @@
+import { TONNIS } from "../src/tonnis";
+import { JUDET, ODRISCOLL } from "../src/fracture";
 import { wiltseFractures } from "../src/wiltse";
 import { ALLMAN } from "../src/fracture";
 import { ballPlanes, PAPROSKY, type PaproskyType } from "../src/paprosky";
@@ -498,5 +500,26 @@ describe("型を並べる分類", () => {
     const l = (id: string) => atlas.landmark(id).position.reduce((s, v, i) => s + (v - axes.origin[i]) * axes.left[i], 0);
     const [a, b] = [l("clavicle_medial_end_L"), l("clavicle_lateral_end_L")];
     expect(([3, 1, 2] as const).map((g) => Math.floor((3 * (ALLMAN[g].level - a)) / (b - a)))).toEqual([0, 1, 2]);
+  });
+  it("Tönnis 分類: すき間の狭まり・骨硬化・骨頭のつぶれ・嚢胞は、グレードが進むほど増える", () => {
+    const of = (g: 0 | 1 | 2 | 3) => [TONNIS[g].hip.wear ?? 0, TONNIS[g].sclerosis];
+    for (const g of [1, 2, 3] as const) of(g).forEach((v, i) => expect(v, `${g}`).toBeGreaterThan(of((g - 1) as 0 | 1 | 2)[i]));
+    const largest = ([0, 1, 2, 3] as const).map((g) => Math.max(0, ...TONNIS[g].cysts.map((c) => c.radius)));
+    expect(largest[1]).toBe(0);
+    expect(largest[3]).toBeGreaterThan(largest[2]);
+    expect(TONNIS[3].flat).toBeGreaterThan(TONNIS[2].flat);
+  });
+  it("O'Driscoll 分類: 内側側副靱帯の前の束が付く所は 2-3 型だけで骨片に入り、先は 1・2-2・3 型で入る", () => {
+    const taken = (p: number[]) => Object.entries(ODRISCOLL).filter(([, parts]) => parts.some((planes) => planes.every(({ n, k }) => n[0] * p[0] + n[1] * p[1] + n[2] * p[2] > k))).map(([t]) => t);
+    expect(taken([-9, -17, 7])).toEqual(["2-3"]);
+    expect(taken([4, -8, 20])).toEqual(expect.arrayContaining(["1", "2-2", "3"]));
+    expect(taken([4, -8, 20])).not.toContain("2-1");
+  });
+  it("Judet 分類: 傾きの例は、それぞれの範囲に入る", () => {
+    const range = { I: [0, 0], II: [1, 29], III: [30, 60], IVa: [61, 80], IVb: [81, 90] } as const;
+    for (const [t, [a, b]] of Object.entries(range)) {
+      const v = JUDET[t as keyof typeof JUDET];
+      expect(v >= a && v <= b, t).toBe(true);
+    }
   });
 });

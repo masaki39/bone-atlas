@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, milchFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { judetFracture, type JudetType, odriscollFracture, type ODriscollType, ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, milchFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -138,6 +138,9 @@ const ELBOW_OUT_FOCUS = ["olecranon_tip_L", "radial_neck_axis_L", "humeral_epico
 const lucl = (torn = false) => [{ kind: "elbowLucl" as const, side: "L" as const, ...(torn && { torn }) }];
 /** 2 つの骨片が重ならないように、少し前から見る */
 const REGAN_VIEW: SceneSpec = { soft: none, heading: 90, ghost: ["humerus_L"] };
+/** O'Driscoll 分類: 前内側面が見えるように、内側の前から見る */
+const odriscoll = (type?: ODriscollType): SceneSpec => ({ soft: none, heading: -50, pitch: 25, ...(type && { fractures: [odriscollFracture("L", type)] }) });
+const judet = (type?: JudetType): SceneSpec => ({ soft: none, ...(type && { fractures: [judetFracture("L", type)] }) });
 const regan = (type?: ReganType): SceneSpec => ({ ...REGAN_VIEW, ...(type && { fractures: [reganFracture("L", type)] }) });
 const TRIAD: SceneSpec = { ...ELBOW_OUT, heading: 72 };
 const triad: SceneSpec = { ...TRIAD, fractures: elbowDislocation("L", { triad: true }), jointLigaments: lucl(true) };
@@ -987,6 +990,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "judet-radial-neck-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Judet 分類 (小児の橈骨頸部骨折、左)",
+    name_en: "Judet classification of pediatric radial neck fractures (left)",
+    summary: "小児の橈骨頸部骨折を、橈骨頭の傾きで分ける。左肘を前から見た図で、黄色が傾いた橈骨頭。",
+    points: ["I 型: ずれも傾きもない", "II 型: 傾きが 30° 未満", "III 型: 傾きが 30〜60°", "IV 型: 傾きが 60° を超える。60〜80° の IVa と、80° を超える IVb に分けることがある", "III 型と IV 型は手術が必要になることが多い", "傾きのほかに横へのずれも見る。範囲の書き方は文献で少し違う"],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: RADIAL_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: judet(),
+    steps: () => (["I", "II", "III", "IVa"] as const).map(judet),
+    after: judet("IVb"),
+    stepLabels: ["I 型: ずれなし", "II 型: 20°", "III 型: 45°", "IVa 型: 70°", "IVb 型: 90°"],
+    beforeLabel: "骨折前",
+    afterLabel: "IVb 型: 90°",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "傾きは、それぞれの範囲の中から選んだ例", "傾く向き (外側) と、傾きに合わせて外と下へずれる量。I 型は骨折線が見えるように 0.8 mm 離した", "成人の骨のモデルで描いた。小児にある成長軟骨は描いていない"],
+    en: {
+      name: "Judet classification of pediatric radial neck fractures (left)",
+      summary: "Radial neck fractures in children are graded by how far the radial head tilts. The left elbow is seen from the front; the tilted head is yellow.",
+      points: ["Type I: no displacement and no tilt", "Type II: a tilt of less than 30°", "Type III: a tilt of 30–60°", "Type IV: a tilt of more than 60°, sometimes split into IVa (60–80°) and IVb (over 80°)", "Types III and IV often need surgery", "Sideways displacement is also considered, and the exact ranges vary slightly between papers"],
+      steps: ["Type I: undisplaced", "Type II: 20°", "Type III: 45°", "Type IVa: 70°", "Type IVb: 90°"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IVb: 90°",
+      assumptions: ["The types are shown side by side; they do not follow one another", "Each tilt is an example chosen from within the range", "The direction of the tilt (lateral) and how far the head shifts outward and down with it. Type I is opened by 0.8 mm so that the line can be seen", "Drawn on an adult bone model; the growth plate of a child is not shown"],
+    },
+  },
+  {
     id: "pediatric-radial-neck-fracture",
     category: "trauma",
     topic: "injury",
@@ -1218,6 +1253,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
       assumptions: ["How far the forearm shifts back and up (about 3 cm) and its flexion (25°)", "The attachments and width of the ligament and where it tears", "The medial ligament, capsule, muscles, nerves and vessels are not drawn (the inner side is often injured as well)"],
+    },
+  },
+  {
+    id: "odriscoll-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "O'Driscoll 分類 (尺骨鉤状突起骨折、左)",
+    name_en: "O'Driscoll (Mayo) classification of coronoid fractures (left)",
+    summary: "鉤状突起の骨折を、骨片の高さだけでなく場所でも分ける。左の尺骨を前の内側から見た図で、上腕骨と橈骨は外してある。黄色が骨片。",
+    points: ["1 型 (先): 2 mm 以下と、2 mm を超えるものに分ける", "2 型 (前内側面): 1 は縁だけ、2 は縁と先、3 は縁と鉤状結節 (先に及ぶことも、及ばないこともある)", "3 型 (底): 1 は底と体部、2 は肘頭を通る骨折に伴う底の骨折", "鉤状結節には内側側副靱帯の前の束が付く。2-3 型はこの付着ごと割れる", "2 型は、肘が内反しながら回る力で起こる。外側の靱帯も傷みやすく、小さくても肘が不安定になりうる", "Regan–Morrey 分類は高さだけを見るので、前内側面の骨折を区別できない"],
+    groups: GROUPS,
+    focus: ["olecranon_tip_L", "elbow_ucl_upper8_L", "elbow_ucl_lower5_L", "elbow_lucl_upper8_L"],
+    hidden: ["humerus_L", "radius_L"],
+    view: "anterior",
+    measures: [],
+    before: odriscoll(),
+    steps: () => (["1", "2-1", "2-2", "2-3"] as const).map(odriscoll),
+    after: odriscoll("3"),
+    stepLabels: ["1 型: 先", "2-1 型: 前内側の縁", "2-2 型: 縁と先", "2-3 型: 縁と鉤状結節", "3 型: 底"],
+    beforeLabel: "骨折前",
+    afterLabel: "3 型: 底",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き、骨片の大きさ", "骨片を離した量 (1・3 型は前へ 4.5 mm、2 型は内側へ 4 mm・前へ 3 mm)", "2-2 型の縁と先は、実際には 1 つの骨片のことも、割れていることもある", "1 型の大きさの小分類と、肘頭の骨折を伴う 3-2 型は描いていない。靱帯も描いていない"],
+    en: {
+      name: "O'Driscoll (Mayo) classification of coronoid fractures (left)",
+      summary: "Coronoid fractures are grouped by where the fragment lies as well as by its size. The left ulna is seen from the front and medial side, with the humerus and radius removed; the fragment is yellow.",
+      points: ["Type 1 (tip): divided into fragments of 2 mm or less and those over 2 mm", "Type 2 (anteromedial facet): subtype 1 is the rim only, 2 the rim and tip, and 3 the rim and sublime tubercle, with or without the tip", "Type 3 (base): subtype 1 is the base and body; subtype 2 is a basal fracture with a transolecranon fracture", "The anterior bundle of the medial collateral ligament attaches to the sublime tubercle, so subtype 2-3 takes this attachment with it", "Type 2 comes from a varus and rotating force. The lateral ligament is often injured too, so even a small fragment can leave the elbow unstable", "The Regan–Morrey classification looks only at height and does not separate anteromedial facet fractures"],
+      steps: ["Type 1: tip", "Type 2-1: anteromedial rim", "Type 2-2: rim and tip", "Type 2-3: rim and sublime tubercle", "Type 3: base"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 3: base",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines, and the size of the fragments", "How far the fragment is moved (4.5 mm forward in types 1 and 3; 4 mm medially and 3 mm forward in type 2)", "In type 2-2 the rim and tip may be one piece or several", "The size subtypes of type 1 and type 3-2 with an olecranon fracture are not drawn, nor are the ligaments"],
     },
   },
   {
