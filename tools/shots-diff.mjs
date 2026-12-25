@@ -1,5 +1,6 @@
 // main と PR で全シナリオを描き比べ、見た目が変わったものだけを画像にする (.github/workflows/shots.yml が使う)。
 //   node tools/shots-diff.mjs BASE_DIST HEAD_DIST OUT
+// SHARD=1/3 のように書くと、症例を 3 つに分けた 1 つ目だけを描く (何台かで手分けする)。
 // OUT に <id>.png (上が main、下が PR。左が前、右が後) と summary.json ({ changed, added, removed, shown }) を書く。
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -8,6 +9,7 @@ import { chromium, openPage } from "./shot-page.mjs";
 
 const [base, head, out] = process.argv.slice(2);
 const SIZE = [420, 345];
+const [shard, shards] = (process.env.SHARD ?? "1/1").split("/").map(Number);
 /** 画像にする件数の上限 (残りは名前だけを書く) */
 const MAX = 12;
 /** 違うとみなす画素の割合。描画のわずかな揺れを拾わないようにする */
@@ -27,7 +29,8 @@ const browser = await chromium.launch();
 const errors = [];
 const pairs = await Promise.all(Array.from({ length: WORKERS }, async () => ({ base: await openPage(browser, base, { size: SIZE }), head: await openPage(browser, head, { size: SIZE, errors }) })));
 const list = (page) => page.evaluate(() => window.BoneAtlas.SCENARIOS.map((s) => s.id));
-const [old, now] = await Promise.all([list(pairs[0].base), list(pairs[0].head)]);
+const [old, all] = await Promise.all([list(pairs[0].base), list(pairs[0].head)]);
+const now = all.filter((_, i) => i % shards === shard - 1);
 const shoot = async (page, id) => {
   const img = [];
   for (const phase of ["before", "after"]) {
@@ -83,7 +86,7 @@ for (const id of order.slice(0, MAX)) {
   await sheet.screenshot({ path: join(out, `${id}.png`) });
 }
 await browser.close();
-const summary = { changed: ids.filter((id) => old.includes(id)), added: ids.filter((id) => !old.includes(id)), removed: old.filter((id) => !now.includes(id)), shown: order.slice(0, MAX), errors: [...new Set(errors)] };
+const summary = { changed: ids.filter((id) => old.includes(id)), added: ids.filter((id) => !old.includes(id)), removed: shard === 1 ? old.filter((id) => !all.includes(id)) : [], shown: order.slice(0, MAX), errors: [...new Set(errors)] };
 writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 2));
 console.log(JSON.stringify(summary));
 if (errors.length) process.exitCode = 1;
