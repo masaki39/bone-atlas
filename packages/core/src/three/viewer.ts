@@ -14,6 +14,7 @@ import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
 import { handBetween } from "../radialPalsy";
 import { kneeBetween } from "../kneeContracture";
+import { triggerThumbBetween } from "../triggerThumb";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, type FractureShapes, fractureAxes, moveFragment } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec, OverlayKind, SceneSpec, SectionSpec, SoftTissueSpec } from "../scene";
 import type { PointLookup, Vec3 } from "../types";
@@ -918,9 +919,9 @@ export class AtlasViewer {
     if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "radialPalsy", "volkmann", "trapezius", "omovertebralBone", "hipMuscles", "iliopsoas", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris" || x.kind === "asisMuscles") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
     const sunk = [a.from, a.to].map((s) => (s.soft?.flail?.stage === "sunken" ? 1 : 0));
     if (sunk[0] !== sunk[1]) this.structures?.sinkFlail(sunk[0] + (sunk[1] - sunk[0]) * e);
-    // 膝に巻き付く大腿四頭筋は、いまの膝の角度で作り直す
-    const knee = kneeBetween(a.from, a.to, e);
-    if (knee) this.addEntering(knee, a.to);
+    // 膝に巻き付く大腿四頭筋と母指の腱は、いまの関節の角度で作り直す
+    const bent = kneeBetween(a.from, a.to, e) ?? triggerThumbBetween(a.from, a.to, e);
+    if (bent) this.addEntering(bent, a.to);
     this.applyMorphMotion();
     this.setPose(lerpPose(a.from.pose ?? {}, a.to.pose ?? {}, e));
     this.implants?.enter(e);

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `pediatric-trigger-thumb` and `pediatric-trigger-thumb-release`: `jointLigaments` kind `triggerThumb` (`{ flexion, nodule, open }`) draws the flexor pollicis longus, its pulleys and the radial digital nerve.
 - `subungual-glomus-tumor` and `glomus-tumor-transungual-excision`: `jointLigaments` kind `glomusTumor`; `SceneSpec.pitch` tilts the anterior, posterior and left views from below; landmarks `finger4_tip_L` and `finger4_tip_R`.
 - `constriction-ring-patterson-classification` and `constriction-ring-release`: `jointLigaments` kind `constrictionRing` draws the ringed skin of the middle and ring fingers.
 - `flail-chest` and `rib-plating`: `soft.flail` breaks left ribs 4–7, moves the loose segment and plates it.

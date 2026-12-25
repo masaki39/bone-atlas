@@ -32,6 +32,7 @@ import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type Pir
 import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
+import { noduleHeight, PULLEYS, pulleyArc, radialNervePath, tendonPath, type TriggerThumb } from "../triggerThumb";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
 import { chondromatosisParts, KNEE_POUCH, LOOSE_BODIES, type MilgramStage, type Pebble, SYNOVIAL_NODULES } from "../kneePouch";
 import { EXTRA_THUMB, extraThumbPoint, POLYDACTYLY_WIRE, RADIAL_FLAP, THUMB_PARTS, thumbPartTriangles, type WasselType } from "../polydactyly";
@@ -1858,6 +1859,8 @@ export class Implants {
         return this.addFloatingThumb(ctx, spec.side);
       case "glomusTumor":
         return this.addGlomusTumor(ctx, spec.side, spec.glomus ?? "tumor");
+      case "triggerThumb":
+        return this.addTriggerThumb(ctx, spec.side, spec.trigger ?? { flexion: 0 });
       case "constrictionRing":
         return this.addConstrictionRing(ctx, spec.side, spec.constriction ?? "ring");
       case "syndactyly":
@@ -3658,6 +3661,31 @@ export class Implants {
 
   private inkLines(lines: Local[][], at: (p: Local) => Vec3, radius = 0.45): THREE.Mesh[] {
     return lines.map((line) => new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => radius), 8), this.materials.ink));
+  }
+
+  /** 長母指屈筋腱と 3 つの滑車、橈側の指神経 (黄)。こぶは IP 関節の角度に合わせて動く (形は推定) */
+  private addTriggerThumb(ctx: SceneContext, side: Side, state: TriggerThumb): void {
+    const f = limbAxes(ctx.atlas, `thumbAxis_${side}`);
+    if (!f) return;
+    const at = (p: Local) => v3(fromLocal(f, p));
+    const g = new THREE.Group();
+    g.name = `trigger-thumb-${side}`;
+    const q = tendonPath(state.flexion).map((p, i, all): BellyPoint => ({ p: at(p), w: i === all.length - 1 ? 2.8 : 2.1, h: i === all.length - 1 ? 0.9 : 1.4 }));
+    const u = noduleHeight(state.flexion);
+    const here = at([-0.7, u, 8]);
+    g.add(new THREE.Mesh(bellyTube(state.nodule ? knot(q, here, v3(f.up), 1.7) : q, v3(f.left), [1, 1]), this.materials.tendon));
+    for (const key of Object.keys(PULLEYS) as (keyof typeof PULLEYS)[]) {
+      // 切り開いた A1 は、まん中があいて両わきに残る (開く幅は推定)
+      for (const [from, to] of key === "A1" && state.open ? [[-0.1, 0.24], [0.76, 1.1]] : [[-0.1, 1.1]]) {
+        const out = from < 0 && to > 1 ? undefined : v3(f.left).multiplyScalar(from < 0 ? 1 : -1).add(v3(f.ant));
+        const mesh = new THREE.Mesh(sheet(pulleyArc(key, from, to).map((r) => r.map(at)), -0.3, 0.35, out), this.materials.pulley);
+        mesh.name = `thumb-pulley-${key}-${side}`;
+        g.add(mesh);
+      }
+    }
+    const nerve = new THREE.CatmullRomCurve3(radialNervePath(state.flexion).map(at), false, "centripetal").getSpacedPoints(80);
+    g.add(new THREE.Mesh(buildTube(nerve, nerve.map(() => 0.75), 10), this.materials.nerve));
+    this.attach(ctx, `metacarpal1_${side}`, fromLocal(f, [0, 6, -1]), g);
   }
 
   /** 中指と環指の絞扼輪症候群の皮膚と、切る線・縫った線 (形は推定) */

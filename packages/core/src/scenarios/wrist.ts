@@ -3,6 +3,7 @@ import { amputatedRing, type ConstrictionStage } from "../constrictionRing";
 import { type BlauthType, hypoplasticThumb, pollicizedIndex } from "../pollicization";
 import type { SyndactylyStage } from "../syndactyly";
 import type { FlexorSheathState } from "../flexorSheath";
+import { LOCKED, thumbTip, type TriggerThumb } from "../triggerThumb";
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
@@ -129,6 +130,10 @@ const thumbTorn: SceneSpec = { ...THUMB, fractures: [thumbUlnarOpening("R", 35)]
 const POLY: SceneSpec = { soft: none, heading: 40, ghost: [2, 3, 4, 5].flatMap((i) => [`metacarpal${i}_R`, `finger${i}_R`]) };
 /** 鋼線が見えるように、母指の骨も薄くする */
 const POLY_WIRED: SceneSpec = { ...POLY, ghost: [...POLY.ghost!, "metacarpal1_R", "finger1_R"], fractures: reconstructedThumb("R"), implants: [{ kind: "polydactylyWire", side: "R" }] };
+/** 小児の強剛母指 (右)。関節の曲がりと滑車の両方が見えるように、手のひらの側から橈側へ回って見る */
+const CHILD_THUMB_HEADING = -10;
+const childThumb = (trigger: TriggerThumb): SceneSpec => ({ soft: none, heading: CHILD_THUMB_HEADING, fractures: [thumbTip("R", trigger.flexion)], jointLigaments: [{ kind: "triggerThumb", side: "R", trigger }] });
+const THUMB_LOCKED = childThumb({ flexion: LOCKED, nodule: true });
 const POLY_FOCUS = ["epl5_R", "epl12_R", "epl15_R"];
 const poly = (type: WasselType): SceneSpec => ({ ...POLY, fractures: duplicatedThumb("R", type), jointLigaments: [{ kind: "extraThumb", side: "R", wassel: type }] });
 const WASSEL_COLOR_NOTE = "余った母指は、同じ手の母指の骨を写して縮めたもの。大きさ・角度・離れ方は推定";
@@ -2267,6 +2272,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Type VII",
       assumptions: ["The types are laid out for comparison and do not progress from I to VII", WASSEL_COLOR_NOTE_EN, "Drawn on adult bones. The slenderness of the remaining thumb, joint shape, nails and tendons are not drawn"],
+    },
+  },
+  {
+    id: "pediatric-trigger-thumb",
+    category: "disease",
+    topic: "degenerative",
+    region: "wrist",
+    name_ja: "小児の強剛母指 (右)",
+    name_en: "Pediatric trigger thumb (right)",
+    summary: "母指を曲げる腱 (長母指屈筋腱) にこぶができ、付け根の A1 滑車を通れなくなって、先の関節 (IP 関節) が曲がったまま伸びない。右の母指を、手のひらと橈側の間の斜めから見た図。",
+    points: [
+      "腱のこぶ (Notta 結節) が、母指の付け根にふれる。大人のばね指のように弾けるより、IP 関節が曲がったまま固まって気づかれることが多い",
+      "生まれつきではなく、生まれたあとに起こると考えられている。新生児 1166 人を調べた研究では、生まれたときには 1 人もなく、1 年後に 2 人いた",
+      "約 4 人に 1 人は両側に起こる",
+      "自然に治ることがある。割合は報告によって大きく違い、平均 5 歳まで見て 63% という報告も、手術をしなかった子の 3 割弱という報告もある",
+      "痛みは少なく、急ぐ病気ではない。様子を見るか、伸ばす体操や装具で待つか、手術にするかは、年齢と固まり方で決める",
+    ],
+    groups: GROUPS,
+    focus: THUMB_MP_FOCUS,
+    hidden: THUMB_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: childThumb({ flexion: 0 }),
+    after: THUMB_LOCKED,
+    beforeLabel: "正常",
+    afterLabel: "強剛母指",
+    assumptions: ["IP 関節が曲がる角度 (40°)", "腱のこぶの大きさと位置", "腱の太さと通り道、3 つの滑車 (A1・斜走・A2) の位置と幅", "橈側の指神経 (黄) が腱を越える高さ", "骨は成人のモデル。皮膚と筋は描いていない"],
+    en: {
+      name: "Pediatric trigger thumb (right)",
+      summary: "A swelling in the tendon that bends the thumb (flexor pollicis longus) can no longer pass the A1 pulley at its base, so the end joint (IP joint) stays bent and cannot be straightened. The right thumb is seen obliquely from between the palm side and the radial side.",
+      points: [
+        "The swelling in the tendon (Notta's nodule) can be felt at the base of the thumb. Rather than snapping as in adults, it is often noticed because the IP joint is stuck in a bent position",
+        "It is thought to develop after birth. In a study of 1166 newborns none had it at birth and two had it a year later",
+        "About one child in four has it on both sides",
+        "It can resolve by itself, but reported rates differ widely: 63% when followed to a mean age of five in one report, and under 30% of children treated without surgery in another",
+        "It causes little pain and is not urgent. Age and how firmly the joint is locked decide between observation, stretching or a splint, and surgery",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Trigger thumb",
+      assumptions: ["The angle at which the IP joint is locked (40°)", "The size and position of the swelling in the tendon", "The thickness and course of the tendon, and the position and width of the three pulleys (A1, oblique, A2)", "The level at which the radial digital nerve (yellow) crosses the tendon", "The bones are an adult model. Skin and muscles are not drawn"],
+    },
+  },
+  {
+    id: "pediatric-trigger-thumb-release",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "小児の強剛母指の腱鞘切開 (右)",
+    name_en: "Release of pediatric trigger thumb (right)",
+    summary: "母指の付け根の A1 滑車を縦に切り開き、腱のこぶを通して IP 関節を伸ばせるようにする。右の母指を、手のひらと橈側の間の斜めから見た図。",
+    points: [
+      "付け根のしわに沿った 0.5〜1 cm の小さな切開で行う。2 歳を過ぎても治らないときに勧める施設も、5 歳ごろまで待つ施設もある",
+      "橈側の指神経 (黄) が、A1 滑車のすぐ近くで腱の上を斜めに越える。皮膚のすぐ下にあるので、はじめに見つけてよける",
+      "A1 滑車だけを端から端まで切り、IP 関節が最後まで伸びるのを確かめる。まだ引っかかるときは、すぐ先に残った線維を確かめる",
+      "先にある斜走滑車は、腱の浮き上がりを防ぐ要なので残す",
+      "10 年以上たった 67 人の調査では、94% で IP 関節が最後まで伸びた。腱のこぶは切り取らなくても、73% で消えていた",
+    ],
+    groups: GROUPS,
+    focus: THUMB_MP_FOCUS,
+    hidden: THUMB_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: THUMB_LOCKED,
+    steps: () => [childThumb({ flexion: LOCKED, nodule: true, open: true })],
+    after: childThumb({ flexion: 0, nodule: true, open: true }),
+    stepLabels: ["A1 滑車を縦に切り開く", "こぶが通り、IP 関節が伸びる"],
+    beforeLabel: "術前",
+    afterLabel: "切開後",
+    assumptions: [STEP_ASSUMPTION, "切ったあとに A1 滑車が開く幅", "腱のこぶの大きさと位置と、伸ばしたときに動く量 (約 5 mm。関節の軸から腱までの距離と角度から計算)", "腱の通り道、滑車の位置と幅、橈側の指神経 (黄) が腱を越える高さ", "骨は成人のモデル。皮膚と切開の傷は描いていない"],
+    en: {
+      name: "Release of pediatric trigger thumb (right)",
+      summary: "The A1 pulley at the base of the thumb is divided lengthwise so that the swelling in the tendon can pass and the IP joint can straighten. The right thumb is seen obliquely from between the palm side and the radial side.",
+      points: [
+        "Done through a small 0.5–1 cm cut along the crease at the base. Some centres advise it when the thumb is still locked after the age of two, others wait until about five",
+        "The radial digital nerve (yellow) crosses obliquely over the tendon close to the A1 pulley. It lies just under the skin, so it is found and moved aside first",
+        "Only the A1 pulley is divided, from end to end, and full straightening of the IP joint is checked. If it still catches, fibres left just beyond the pulley are looked for",
+        "The oblique pulley further along is kept, because it is the key pulley that stops the tendon from bowstringing",
+        "Among 67 patients surveyed ten or more years later, 94% could straighten the IP joint fully. The swelling is not cut out, yet it had disappeared in 73%",
+      ],
+      steps: ["Divide the A1 pulley lengthwise", "The swelling passes and the IP joint straightens"],
+      beforeLabel: "Before",
+      afterLabel: "Released",
+      assumptions: [STEP_ASSUMPTION_EN, "How far the A1 pulley opens after the cut", "The size and position of the swelling, and how far it moves on straightening (about 5 mm, calculated from the angle and the distance from the joint axis to the tendon)", "The course of the tendon, the position and width of the pulleys, and the level at which the radial digital nerve (yellow) crosses the tendon", "The bones are an adult model. Skin and the surgical wound are not drawn"],
     },
   },
   {
