@@ -1,3 +1,4 @@
+import { ao34Fracture, type Ao34Type } from "../fracture";
 import { fraserFracture, type FraserType } from "../fracture";
 import { ciernyMaderTibia, type CiernyMaderType } from "../ciernyMader";
 import { icrsLesion, type IcrsGrade } from "../icrs";
@@ -79,6 +80,7 @@ const PARTIAL_TRAY: SceneSpec["implants"] = [{ kind: "medialTibialTray", side: "
 
 const PATELLA_FOCUS = ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const BIPARTITE_FOCUS = ["patella_pin1_L", "patella_pin1_tip_L", "patella_pin2_L", "patella_pin2_tip_L", "patella_center_L", "lateral_epicondyle_L"];
+const ao34 = (type?: Ao34Type): SceneSpec => ({ soft: none, ghost: ["femur_L", "tibia_L", "fibula_L"], ...(type && { fractures: [ao34Fracture("L", type)] }) });
 const patellaBroken: SceneSpec = { fractures: [patellaFracture("L", { gap: 12, forward: 4, tilt: 8 })], soft: none };
 
 /** 小児の大腿骨遠位の骨端線損傷 (左) */
@@ -1682,6 +1684,37 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After excision",
       assumptions: ["The size of the fragment and the extent of removal (red)", "Reattachment of the vastus lateralis and lateral release are not drawn"],
+    },
+  },
+  {
+    id: "ao-34-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "AO/OTA 分類 (膝蓋骨骨折 34、左)",
+    name_en: "AO/OTA classification of patellar fractures (34, left)",
+    summary: "膝蓋骨の骨折を、関節面にかかるかどうかと、上下に離れるかどうかで分ける (2018 年版)。左膝を前から見た図で、大腿骨と脛骨は透かした。",
+    points: ["A (関節外): 関節面にかからない。図の A1 は、膝蓋腱に引かれて下の端がはがれる裂離骨折", "B (関節内の一部): 縦に割れる。B1 は外側、B2 は内側。上下はつながったままなので、膝を伸ばす力は伝わりやすい", "C (関節内のすべて): 横に割れて上下に離れる。C1 は単純、C2 は楔の骨片が加わる、C3 は多骨片", "C では大腿四頭筋に引かれて上の骨片が上がり、膝を伸ばせなくなることが多い", "スウェーデンの登録 3194 例では、A1 13%、B1 20%、B2 7%、C1 30%、C2 11%、C3 16%。A と B はほとんど、C も半分が、手術をせずに治療されていた"],
+    groups: GROUPS,
+    focus: ["patella_pin1_L", "patella_pin2_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L"],
+    view: "anterior",
+    measures: [],
+    before: ao34(),
+    steps: () => (["A1", "B1", "B2", "C1", "C2"] as const).map(ao34),
+    after: ao34("C3"),
+    stepLabels: ["A1: 下の端の裂離", "B1: 縦、外側", "B2: 縦、内側", "C1: 横、単純", "C2: 横、楔", "C3: 横、多骨片"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 横、多骨片",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置、骨片の数と形、離れる量 (A1 は 7 mm、B は 3.5 mm、C は 8〜10 mm)", "C2 の楔は外側に、C3 は 5 つの骨片にした。どちらも一例", "大腿四頭筋腱・膝蓋腱・膝蓋支帯は描いていない"],
+    en: {
+      name: "AO/OTA classification of patellar fractures (34, left)",
+      summary: "Patellar fractures are divided by whether they involve the joint surface and whether the patella is separated into upper and lower parts (2018 revision). The left knee is seen from the front with the femur and tibia see-through.",
+      points: ["A (extra-articular): the joint surface is spared. A1, shown here, is an avulsion of the lower pole by the patellar tendon", "B (partial articular): a vertical split, B1 lateral and B2 medial. The top and bottom stay connected, so the force that straightens the knee usually still passes", "C (complete articular): a transverse break that separates top and bottom. C1 is simple, C2 has an added wedge and C3 is multifragmentary", "In type C the quadriceps pulls the upper part up and the knee often cannot be straightened", "In a Swedish register of 3194 fractures, 13% were A1, 20% B1, 7% B2, 30% C1, 11% C2 and 16% C3. Almost all type A and B fractures and half of type C were treated without surgery"],
+      steps: ["A1: lower pole avulsion", "B1: vertical, lateral", "B2: vertical, medial", "C1: transverse, simple", "C2: transverse with a wedge", "C3: transverse, multifragmentary"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: transverse, multifragmentary",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the fracture lines, the number and shape of the fragments and the gaps (7 mm in A1, 3.5 mm in B and 8–10 mm in C)", "The wedge in C2 is placed laterally and C3 has five fragments. Both are single examples", "The quadriceps and patellar tendons and the retinacula are not drawn"],
     },
   },
   {
