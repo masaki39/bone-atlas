@@ -1625,6 +1625,10 @@
 | ボタン穴変形の Nalebuff 分類 | 1: 10〜15° 伸びきらない、2: 30〜40° と MP 関節の反り、3: 他動的に戻らない | 一致 (抜粋)。1 つの教育サイトだけで、原著は未照合 | [OrthopaedicsOne](https://www.orthopaedicsone.com/review/orthopaedicsone-review-rheumatoid-hand/) | `nalebuff-boutonniere-classification` |
 | リウマチのボタン穴変形の手術 | 滑膜切除、中央索・側索の再建、PIP 関節の固定、人工関節 | 一致 (全文) | [PMC3573746](https://pmc.ncbi.nlm.nih.gov/articles/PMC3573746/) | `nalebuff-boutonniere-classification` |
 | Doyle・ボタン穴変形の図の形 | 関節の角度、骨片の形とずれ、皮膚の位置と傷の幅、側索のずれ | 推定 | — | `doyle-mallet-classification` `nalebuff-boutonniere-classification` |
+| Stulberg 分類の型 | I 正常、II 丸いが大きいなど、III 丸くないが平らでない、IV 平らで臼蓋と合う、V 平らで合わない | 一致 (抜粋)。II〜V の丸さと合い方は論文の本文でも確認。1981 年の原著は未照合 | [StatPearls](https://www.ncbi.nlm.nih.gov/sites/books/NBK513230/) [PMC9585789](https://pmc.ncbi.nlm.nih.gov/articles/PMC9585789/) | `stulberg-classification` |
+| Stulberg 分類と結果 | I・II 良好、III 中間、IV・V 不良 | 一致 (全文) | [PMC10090281](https://pmc.ncbi.nlm.nih.gov/articles/PMC10090281/) | `stulberg-classification` |
+| 母指リウマチの Nalebuff 分類 | I〜VI 型の、傷む関節と形。II 型は認めない説明もある | 一致 (抜粋)。I 型の形と頻度、IV 型の尺側の不安定性、6 型であることは論文の本文でも確認。原著は未照合 | [Epomedicine](https://epomedicine.com/medical-students/rheumatoid-thumb-nalebuff-classification/) [PMC12796102](https://pmc.ncbi.nlm.nih.gov/articles/PMC12796102/) | `nalebuff-thumb-classification` |
+| Stulberg・母指の Nalebuff の図の形 | 骨頭と臼蓋の変形の量、関節の角度とずれ、溶けた骨の量 | 推定 | — | `stulberg-classification` `nalebuff-thumb-classification` |
 
 ## 作者が確認した推定値
 

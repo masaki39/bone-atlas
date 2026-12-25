@@ -1,3 +1,4 @@
+import { rheumatoidThumb, type RheumatoidThumbType } from "../fracture";
 import { doyleFracture, type DoyleType } from "../fracture";
 import { nalebuffFinger, type NalebuffStage } from "../swanNeck";
 import { ao22Fracture, type AoShaftType } from "../fracture";
@@ -306,6 +307,7 @@ const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtens
 const HOOD_FOCUS = ["central_slip3_L", "finger2_pip_L", "finger2_dip_L", "mallet_joint_L"];
 const swanFinger = (stage: NalebuffStage): SceneSpec => ({ soft: none, backUp: true, ...nalebuffFinger("L", stage) });
 const doyle = (type?: DoyleType): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L", doyle: type ?? "intact" }], ...(type && { fractures: doyleFracture("L", type) }) });
+const raThumb = (type: RheumatoidThumbType): SceneSpec => ({ soft: none, showResected: false, fractures: rheumatoidThumb("L", type) });
 const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
@@ -2904,6 +2906,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The width (1.8 mm), length (8 mm) and direction of the anchor and the pattern of the suture", "The width and thickness of the ligament", "The adductor aponeurosis and temporary wires across the joint are not drawn, nor is tensioning with the joint bent"],
+    },
+  },
+  {
+    id: "nalebuff-thumb-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "Nalebuff 分類 (関節リウマチの母指、左)",
+    name_en: "Nalebuff classification of the rheumatoid thumb (left)",
+    summary: "関節リウマチの母指の変形を、はじめに傷む関節と形で 6 つに分ける。左手を手のひらの側から見た図で、黄色が基節骨。人差し指から小指までの指の骨は隠してある。",
+    points: ["I 型 (ボタン穴変形): MP 関節が曲がり、IP 関節が反る。最も多い", "II 型: I 型の形に、CM 関節のずれと中手骨の内転が加わる。まれで、認めない説明もある", "III 型 (スワンネック変形): CM 関節がずれて中手骨が内転し、MP 関節が反って IP 関節が曲がる", "IV 型: MP 関節の尺側側副靱帯がゆるみ、母指が橈側へ開く", "V 型: MP 関節の掌側板が伸びて反り、IP 関節が曲がる。CM 関節は保たれる", "VI 型: 骨が溶けて関節が不安定になり、母指が短くなる (ムチランス型)"],
+    groups: GROUPS,
+    focus: ["radial_styloid_L", "thumb_mp_L", "epl15_L"],
+    hidden: CMC_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, showResected: false },
+    steps: () => (["I", "II", "III", "IV", "V"] as const).map(raThumb),
+    after: raThumb("VI"),
+    stepLabels: ["I 型: ボタン穴変形", "II 型: I 型 + CM 関節", "III 型: スワンネック変形", "IV 型: 尺側の靱帯のゆるみ", "V 型: 掌側板のゆるみ", "VI 型: 骨が溶けて短縮"],
+    beforeLabel: "正常",
+    afterLabel: "VI 型: 骨が溶けて短縮",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "関節の角度 (MP 関節は屈曲 45° から過伸展 34°、IP 関節は屈曲 45° から過伸展 40°、IV 型の開きは 32°)。もとの形からの変化で決めた", "CM 関節のずれ (橈側 5 mm・背側 2.5 mm) と中手骨の内転", "VI 型で溶けた骨の量 (中手骨の頭と基節骨の頭を 7 mm ずつ)", "腱、靱帯、腫れた滑膜、骨のびらんは描いていない"],
+    en: {
+      name: "Nalebuff classification of the rheumatoid thumb (left)",
+      summary: "Deformities of the thumb in rheumatoid arthritis are divided into six types by the joint first affected and the resulting shape. The left hand is seen from the palm; the proximal phalanx is yellow. The bones of the other fingers are hidden.",
+      points: ["Type I (boutonnière): the MCP joint flexes and the IP joint hyperextends. The most common type", "Type II: the shape of type I with a displaced CMC joint and an adducted metacarpal. Rare, and left out of some descriptions", "Type III (swan-neck): the CMC joint displaces and the metacarpal adducts, so the MCP joint hyperextends and the IP joint flexes", "Type IV: the ulnar collateral ligament of the MCP joint loosens and the thumb opens radially", "Type V: the volar plate of the MCP joint stretches, so the joint hyperextends and the IP joint flexes. The CMC joint is preserved", "Type VI: bone is resorbed, the joints become unstable and the thumb shortens (arthritis mutilans)"],
+      steps: ["Type I: boutonnière", "Type II: type I plus CMC", "Type III: swan-neck", "Type IV: ulnar ligament laxity", "Type V: volar plate laxity", "Type VI: bone loss and collapse"],
+      beforeLabel: "Normal",
+      afterLabel: "Type VI: bone loss and collapse",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The joint angles, measured from the original shape (MCP from 45° of flexion to 34° of hyperextension, IP from 45° of flexion to 40° of hyperextension, and 32° of opening in type IV)", "Displacement of the CMC joint (5 mm radially and 2.5 mm dorsally) and adduction of the metacarpal", "The amount of bone lost in type VI (7 mm each from the heads of the metacarpal and the proximal phalanx)", "Tendons, ligaments, swollen synovium and bone erosions are not drawn"],
     },
   },
   {

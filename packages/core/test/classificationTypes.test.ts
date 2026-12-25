@@ -1,3 +1,4 @@
+import { RHEUMATOID_THUMB, rheumatoidThumb, STULBERG, stulbergHip } from "../src/fracture";
 import { DOYLE, doyleFracture } from "../src/fracture";
 import { NALEBUFF, nalebuffFinger, fingerBetween, fingerPosture } from "../src/swanNeck";
 import { ROBINSON, robinsonFracture } from "../src/fracture";
@@ -780,5 +781,17 @@ describe("型を並べる分類", () => {
     expect(share(DOYLE.IVB.line!)).toBeGreaterThan(0.2);
     expect(share(DOYLE.IVB.line!)).toBeLessThan(0.5);
     expect(share(DOYLE.IVC.line!)).toBeGreaterThan(0.5);
+  });
+  it("Stulberg 分類: 骨頭が平らになるのは III 以上で、IV は臼蓋が合わせて下がり、V は下がらない", () => {
+    expect([1, 2, 3, 4, 5].map((k) => STULBERG[k as 1].loss > 0)).toEqual([false, false, true, true, true]);
+    expect(STULBERG[4].loss).toBe(STULBERG[5].loss);
+    expect(stulbergHip("L", 4)[1].bump!.amount).toBe(1);
+    expect(stulbergHip("L", 5)[1].bump!.amount).toBe(0);
+  });
+  it("母指の Nalebuff 分類: MP 関節と IP 関節は逆へ曲がり、CM 関節のずれは II・III・VI 型だけ", () => {
+    for (const type of ["I", "II", "III", "V", "VI"] as const) expect(RHEUMATOID_THUMB[type].mp * RHEUMATOID_THUMB[type].ip).toBeLessThan(0);
+    expect(Object.entries(RHEUMATOID_THUMB).filter(([, v]) => v.cmc > 0).map(([k]) => k)).toEqual(["II", "III", "VI"]);
+    // 骨が溶けるのは VI 型だけ
+    for (const type of ["I", "II", "III", "IV", "V", "VI"] as const) expect(rheumatoidThumb("L", type).flatMap((f) => f.fragments).filter((f) => f.removed)).toHaveLength(type === "VI" ? 2 : 0);
   });
 });

@@ -1,3 +1,4 @@
+import { stulbergHip, type StulbergClass } from "../fracture";
 import { catterallFemur, type CatterallGroup } from "../fracture";
 import { dorrFemur, type DorrType } from "../dorr";
 import { ao32Fracture, type AoShaftType } from "../fracture";
@@ -196,6 +197,7 @@ const ao32 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: [ao32Fr
 const catterall = (group: 0 | CatterallGroup): SceneSpec => ({ fractures: [catterallFemur("L", group)], soft: none });
 /** Dorr 分類 (左大腿骨)。髄腔を色で示す */
 const dorr = (type: DorrType): SceneSpec => ({ fractures: [dorrFemur("L", type)], soft: none, showResected: false });
+const stulberg = (type: StulbergClass): SceneSpec => ({ soft: none, fractures: stulbergHip("L", type) });
 const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
 /** 大腿骨寛骨臼インピンジメント (FAI) */
@@ -1964,6 +1966,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Necrotic stage (before fragmentation)",
       afterLabel: "Group C",
       assumptions: ["The groups are shown side by side; a hip does not progress from group A to group C", "The width of the lateral pillar, the example heights (about 75%, 60% and 35%) and how the epiphysis is divided", "Of the three criteria for the B/C border group, only a lowered pillar is drawn", "The bones are an adult model and the cartilage is not drawn"],
+    },
+  },
+  {
+    id: "stulberg-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    classification: true,
+    name_ja: "Stulberg 分類 (ペルテス病が治ったあとの股関節、左)",
+    name_en: "Stulberg classification of the healed Perthes hip (left)",
+    summary: "ペルテス病が治り、骨の成長が終わったころの骨頭の丸さと、臼蓋との合い方で 5 つに分ける。左の股関節を骨頭の中心で前後に割って前から見た断面で、黄色が骨頭の骨端。",
+    points: ["クラス I: 正常な丸い骨頭", "クラス II: 骨頭は丸いが、大きいなど軽い変化が残る", "クラス III: 骨頭は丸くない (卵形やきのこ形) が、平らではない。臼蓋とは合っている", "クラス IV: 骨頭が平らで、臼蓋も合わせて平たくなっている", "クラス V: 骨頭は平らだが臼蓋は丸いままで、合っていない。関節症が早く起こりやすい", "I・II は良好、III は中間、IV・V は不良な結果とみなす"],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: stulberg(1),
+    steps: () => ([2, 3, 4] as const).map(stulberg),
+    after: stulberg(5),
+    stepLabels: ["クラス II", "クラス III", "クラス IV", "クラス V"],
+    beforeLabel: "クラス I",
+    afterLabel: "クラス V",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨頭が低くなる量と広がる量、臼蓋の天井が下がる量 (クラス III で 4 mm、IV で 9 mm)、クラス V で大腿骨が上へ寄る量 (3 mm)", "大人の骨のモデルを変形させた図。頸部の短さ、大転子の高さ、臼蓋の傾きの変化は描いていない", "軟骨は描いていない。骨端の境目の位置は推定した"],
+    en: {
+      name: "Stulberg classification of the healed Perthes hip (left)",
+      summary: "Hips are divided into five classes by the roundness of the femoral head and its fit in the socket once Perthes disease has healed and growth has ended. A coronal section through the center of the left hip, seen from the front; the epiphysis of the head is yellow.",
+      points: ["Class I: a normal, round head", "Class II: a round head with mild changes, such as being too large", "Class III: a head that is not round (ovoid or mushroom-shaped) but not flat. It still fits the socket", "Class IV: a flat head in a socket that has flattened to match", "Class V: a flat head in a round socket, so the two do not fit. Osteoarthritis tends to come early", "Classes I and II count as good results, III as intermediate, and IV and V as poor"],
+      steps: ["Class II", "Class III", "Class IV", "Class V"],
+      beforeLabel: "Class I",
+      afterLabel: "Class V",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How much the head is lowered and widened, how far the roof of the socket comes down (4 mm in class III and 9 mm in class IV), and how far the femur moves up in class V (3 mm)", "An adult bone model is deformed. Shortening of the neck, a high greater trochanter and changes in the slope of the socket are not drawn", "Cartilage is not drawn. The border of the epiphysis is estimated"],
     },
   },
   {

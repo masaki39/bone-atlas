@@ -1206,6 +1206,27 @@ export function catterallFemur(side: Side, group: 0 | CatterallGroup): FractureS
   };
 }
 
+export type StulbergClass = 1 | 2 | 3 | 4 | 5;
+/**
+ * ペルテス病が治ったあとの股関節の Stulberg 分類。loss: 骨頭の上が低くなる割合、widen: 骨頭が広がる割合、roof: 臼蓋の天井が骨頭に合わせて下がる量 (mm)、
+ * rest: 大腿骨が上へ寄る量 (mm)。どれも推定
+ */
+export const STULBERG: Record<StulbergClass, { loss: number; widen: number; roof: number; rest: number }> = {
+  1: { loss: 0, widen: 0, roof: 0, rest: 0 },
+  2: { loss: 0, widen: 0.32, roof: 0, rest: 0 },
+  3: { loss: 0.16, widen: 0.3, roof: 4, rest: 0.3 },
+  4: { loss: 0.36, widen: 0.3, roof: 9, rest: 0.5 },
+  5: { loss: 0.36, widen: 0.14, roof: 0, rest: 3 },
+};
+export function stulbergHip(side: Side, type: StulbergClass): FractureSpec[] {
+  const { loss, widen, roof, rest } = STULBERG[type];
+  const shift: Local = [0, rest, 0];
+  return [
+    { bone: `femur_${side}`, osteotomy: true, flatten: { center: HEAD_CENTER, base: -8, loss, lateral: 0, widen, amount: 1 }, fragments: [{ planes: PHYSIS, shift }, { planes: [], shift, tint: HERRING_TINT }] },
+    { bone: `hip_${side}`, osteotomy: true, bump: { center: [6, 26, 0], dir: [0, -1, 0], half: 60, radius: 27, rise: 9, swell: true, amount: roof / 9, fine: true }, fragments: [{ planes: [] }] },
+  ];
+}
+
 // 小児の内反股 (大腿骨の座標)。数値はすべて推定
 const COXA_NECK = { pivot: [-4, 3.5, -8.7] as Local, dir: [-0.762, 0.648, 0] as Local, from: 10, to: 34, angle: 35 };
 /** 曲がったあとの骨頭の中心 */
@@ -4061,6 +4082,48 @@ export function thumbCmcArthritis(side: Side, m: { lateral?: number; dorsal?: nu
     { bone: `trapezium_${side}`, fragments: [{ planes: [], ...(m.excised && { removed: true }) }] },
     { bone: `metacarpal1_${side}`, fragments: [{ planes: [], pivot: CMC_JOINT, rotate: [0, 0, -adduction], shift }] },
     { bone: `finger1_${side}`, fragments: [{ planes: [], pivot: THUMB_MP, rotate, shift: add(shift, sub(moved, w)) }] },
+  ];
+}
+
+/** 母指の IP 関節の中心と、基節骨と末節骨を分ける面 (前腕の局所座標。モデルから計算した値) */
+const THUMB_IP: Local = [37.6, -132.6, 37.1];
+const THUMB_LINE: Local = [-0.373, 0.881, -0.29];
+export type RheumatoidThumbType = "I" | "II" | "III" | "IV" | "V" | "VI";
+/**
+ * 関節リウマチの母指の変形の Nalebuff 分類。cmc: 第1中手骨の基部のずれ (0〜1)、adduction: 中手骨の内転、mp・ip: 曲がる角度 (反ると負)、
+ * opening: MP 関節が橈側へ開く角度 (度)、loss: 関節の骨が溶けて短くなる量 (mm)。値はすべて推定
+ */
+export const RHEUMATOID_THUMB: Record<RheumatoidThumbType, { cmc: number; adduction: number; mp: number; ip: number; opening: number; loss: number }> = {
+  I: { cmc: 0, adduction: -4, mp: 45, ip: -40, opening: 0, loss: 0 },
+  II: { cmc: 1, adduction: 14, mp: 45, ip: -40, opening: 0, loss: 0 },
+  III: { cmc: 1, adduction: 16, mp: -32, ip: 45, opening: 0, loss: 0 },
+  IV: { cmc: 0, adduction: 10, mp: 0, ip: 0, opening: 32, loss: 0 },
+  V: { cmc: 0, adduction: 0, mp: -34, ip: 42, opening: 0, loss: 0 },
+  VI: { cmc: 0.4, adduction: 6, mp: 18, ip: -22, opening: 20, loss: 7 },
+};
+export function rheumatoidThumb(side: Side, type: RheumatoidThumbType): FractureSpec[] {
+  const { cmc, adduction, mp, ip, opening, loss } = RHEUMATOID_THUMB[type];
+  const base: Local = [5 * cmc, cmc, -2.5 * cmc];
+  const by = (m: Vec3[], v: Vec3 | Local): Local => m.map((r) => dot(r as Vec3, v as Vec3)) as Local;
+  const mul = (a: Vec3[], b: Vec3[]): Vec3[] => a.map((r) => [0, 1, 2].map((j) => r[0] * b[0][j] + r[1] * b[1][j] + r[2] * b[2][j]) as Vec3);
+  const deg = 180 / Math.PI;
+  const euler = (m: Vec3[]): Local => [Math.atan2(m[2][1], m[1][1]) * deg, Math.atan2(m[0][2], m[0][0]) * deg, -Math.asin(m[0][1]) * deg];
+  const metacarpal = turnMatrix([0, 0, 1], -adduction);
+  const joint = mul(turnMatrix(cross(THUMB_LINE, normalize(THUMB_HINGE)) as Local, -opening), turnMatrix(THUMB_HINGE, -mp));
+  const tip = turnMatrix(THUMB_HINGE, -ip);
+  const shorten = THUMB_LINE.map((x) => x * loss) as Local;
+  // 基節骨: MP 関節で曲げてから、中手骨と一緒に動かす。末節骨: さらに IP 関節で曲げる
+  const place = (p: Local): Local => add(add(CMC_JOINT, base), by(metacarpal, sub(add(THUMB_MP, add(shorten, by(joint, sub(p, THUMB_MP)))), CMC_JOINT)));
+  const proximal: FragmentSpec = { planes: [], pivot: THUMB_MP, rotate: euler(mul(metacarpal, joint)), shift: sub(place(THUMB_MP), THUMB_MP) };
+  const ipAt = place(add(THUMB_IP, shorten));
+  const distal: FragmentSpec = { planes: [{ n: THUMB_LINE.map((x) => -x) as Local, k: -dot(THUMB_LINE, THUMB_IP) }], whole: true, pivot: THUMB_IP, rotate: euler(mul(mul(metacarpal, joint), tip)), shift: sub(ipAt, THUMB_IP) };
+  const tint = MASON_TINTS[0];
+  // 溶けた骨: 中手骨の頭と、基節骨の頭
+  const gone = (at: Local): CutPlane => ({ n: THUMB_LINE.map((x) => -x) as Local, k: -dot(THUMB_LINE, at) - loss });
+  const move = { pivot: CMC_JOINT, rotate: [0, 0, -adduction] as Local, shift: base };
+  return [
+    { bone: `metacarpal1_${side}`, osteotomy: true, fragments: [...(loss ? [{ planes: [gone(THUMB_MP)], removed: true, ...move }] : []), { planes: [], ...move }] },
+    { bone: `finger1_${side}`, osteotomy: true, fragments: [distal, ...(loss ? [{ ...proximal, planes: [gone(THUMB_IP)], removed: true }] : []), { ...proximal, tint }] },
   ];
 }
 
