@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, laugeHansenFracture, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -111,5 +111,36 @@ describe("型を並べる分類", () => {
     // 4A は肩峰のへこみがなく、4B はある
     const hollow = (g: "4A" | "4B") => hamadaShoulder("L", g)[1].bump!.amount;
     expect([hollow("4A"), hollow("4B")]).toEqual([0, 1]);
+  });
+  it("Judet–Letournel 分類: 組み合わせ型は、体幹側に残る骨のほかに 2 つの骨片が動く (横骨折 + 後壁を含む)", () => {
+    const moved = (t: Parameters<typeof letournelFracture>[1]) => letournelFracture("L", t)[0].fragments.filter((f) => f.shift).length;
+    expect((["PW", "PC", "AW", "AC", "T"] as const).map(moved)).toEqual([1, 1, 1, 1, 1]);
+    expect((["PCPW", "TPW", "TT", "ACPHT", "BC"] as const).map(moved)).toEqual([2, 2, 2, 2, 2]);
+  });
+  it("Walch 分類: 関節窩のすり減りは A2 で中央、B2・B3 で後ろ、D で前が深い", () => {
+    const f = limbAxes(atlas, "humerus_L")!;
+    // 関節窩の面の、前・中央・後ろの点 (上腕骨の座標系) が内側へ退く量
+    const at = ([l, u, a]: number[]) => [0, 1, 2].map((i) => f.origin[i] + f.left[i] * l + f.up[i] * u + f.ant[i] * a) as [number, number, number];
+    const depth = (t: Parameters<typeof walchGlenoid>[1]) => [[-22.6, -4, 11], [-23.7, -4, 0], [-22, -4, -13]].map((p) => {
+      const [x, y] = [at(p), bendPoint(walchGlenoid("L", t)[1], f, at(p))];
+      return Math.hypot(...x.map((v, i) => v - y[i]));
+    });
+    const [a1, a2, b2, b3, c, d] = (["A1", "A2", "B2", "B3", "C", "D"] as const).map(depth);
+    expect(a1[1]).toBeLessThan(3);
+    expect(a2[1]).toBeGreaterThan(5);
+    expect(b2[0]).toBeLessThan(0.5); // 前にもとの面が残る
+    expect(b2[2]).toBeGreaterThan(2);
+    expect(b3[2]).toBeGreaterThan(b2[2] + 3);
+    expect(b3[1]).toBeGreaterThan(b2[1]);
+    // C 型は後ろへ 20° より大きく傾く
+    expect((Math.atan2(c[2] - c[0], 24) * 180) / Math.PI).toBeGreaterThan(20);
+    expect(d[0]).toBeGreaterThan(d[2]);
+  });
+  it("Kellgren–Lawrence 分類: 骨棘とすき間の狭まりはグレードとともに増える", () => {
+    const g = ([1, 2, 3, 4] as const).map((k) => KELLGREN[k]);
+    for (let i = 1; i < 4; i++) {
+      expect(g[i].spur).toBeGreaterThan(g[i - 1].spur);
+      expect(g[i].narrowing).toBeGreaterThan(g[i - 1].narrowing);
+    }
   });
 });

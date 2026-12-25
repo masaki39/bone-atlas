@@ -168,6 +168,8 @@ export interface FractureSpec {
    * 原点から 38 mm より外 (75 mm まで) へ向けてなだらかに消す。amount: 0 でもとの形、1 で押し出された形
    */
   protrude?: { dir: [number, number, number]; depth: number; amount: number };
+  /** 関節面のすり減り。center を中心とする半径 radius の球 (すり減らす相手の骨頭) の内側に入る面を、dir の向きへ球の面まで後退させる。near の範囲の点だけに効く */
+  hollow?: { center: [number, number, number]; radius: number; dir: [number, number, number]; near: { center: [number, number, number]; radius: number }; amount: number };
   fragments: FragmentSpec[];
   /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
   osteotomy?: boolean;
@@ -521,6 +523,7 @@ export type ImplantSpec =
   | { kind: "trapeziumScrew"; side: Side; index: 1 | 2 } // 大菱形骨の割れ目をまたぐヘッドレススクリュー
   | { kind: "weilScrew"; side: Side } // ワイル骨切りを留めるスクリュー
   | { kind: "plantarPlateSutures"; side: Side } // 足底板を基節骨へ縫い付ける糸
+  | { kind: "kneeSpurs"; side: Side; size: number } // 膝の関節の縁の骨棘。size: 半径の目安 (mm)
   | { kind: "cmcSpurs"; side: Side; size: number } // 母指 CM 関節の縁の骨棘。size: 半径の目安 (mm)
   | { kind: "sttSpurs"; side: Side } // STT 関節の縁の骨棘
   | { kind: "sttStaple"; side: Side; at: "trapezium" | "trapezoid" } // STT 関節の固定に使うステープル

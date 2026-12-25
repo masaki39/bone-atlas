@@ -1,5 +1,5 @@
 import type { SymphysisState } from "../symphysis";
-import { youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -27,6 +27,9 @@ const HIP_GROUPS = ["pelvis", "femur"];
 const HIP_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const WALL: SceneSpec = { soft: none, heading: -45 };
 const wallBroken: SceneSpec = { ...WALL, fractures: posteriorWallFracture("L", { displaced: 12, dislocated: 1 }) };
+
+/** Judet–Letournel 分類 (左)。大腿骨を外し、寛骨臼を外側から見る */
+const letournel = (type?: LetournelType): SceneSpec => ({ soft: none, ...(type && { fractures: letournelFracture("L", type) }) });
 
 const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward: 3, up: 3, out: 3 }), soft: none };
 
@@ -533,6 +536,38 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The angle to which the hemipelvis is open (14°)", "The number (one per side), width (6 mm) and length in bone (70 mm) of the pins, and their path, chosen for the most room inside this model's bone", "The shape of the bars and clamps. Skin and the thickness of the abdomen are not drawn"],
+    },
+  },
+  {
+    id: "letournel-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "Judet–Letournel 分類 (寛骨臼骨折、左)",
+    name_en: "Judet–Letournel classification of acetabular fractures (left)",
+    summary: "股関節の受け皿 (寛骨臼) の骨折を、前柱・後柱・壁のどこが割れるかで 10 の型に分ける。前半の 5 つが基本型、後半の 5 つが組み合わせ型。左の寛骨を外側から見た図 (左が前) で、大腿骨は外してある。",
+    points: ["色: 赤 = 後壁、青 = 後柱、紫 = 前壁、オレンジ = 前柱、緑 = 横骨折の下半分", "基本型: 後壁、後柱、前壁、前柱、横骨折", "組み合わせ型: 後柱 + 後壁、横骨折 + 後壁、T 型、前柱 + 後方半横骨折、両柱骨折", "両柱骨折では、関節面がどこも体幹側の腸骨につながっていない。体幹側に残った腸骨の先が、閉鎖孔斜位の X 線で「spur sign」として見える。関節面が一部つながったままの「前柱 + 後方半横骨折」とはここで見分ける", "どの型が多いかは集団で違う。ヨルダンの 1 施設の 141 件では後壁が 37.6% で最多だった", "前柱の傷みは腸恥線、後柱の傷みは腸坐骨線の途切れで見る。T 型・前柱 + 後方半横骨折・両柱骨折は見分けにくい"],
+    groups: ["pelvis"],
+    focus: ["iliac_crest_top_L", "ischial_tuberosity_L", "ASIS_L", "pubic_tubercle_L"],
+    hidden: ["hip_R", "femur_L", "femur_R"],
+    view: "left",
+    measures: [],
+    before: letournel(),
+    steps: () => (["PW", "PC", "AW", "AC", "T", "PCPW", "TPW", "TT", "ACPHT"] as const).map(letournel),
+    after: letournel("BC"),
+    stepLabels: ["後壁", "後柱", "前壁", "前柱", "横骨折", "後柱 + 後壁", "横骨折 + 後壁", "T 型", "前柱 + 後方半横骨折", "両柱"],
+    beforeLabel: "骨折前",
+    afterLabel: "両柱骨折",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線は平面で切った模式で、位置と向き、骨片の大きさは推定。前柱の骨折線の高さや、横骨折が関節面を通る高さにはいろいろある", "骨片は見分けやすいように 6〜12 mm ほど離した。実際のずれの向きとは限らない", "大腿骨頭・関節唇・軟骨・坐骨神経は描いていない"],
+    en: {
+      name: "Judet–Letournel classification of acetabular fractures (left)",
+      summary: "Fractures of the hip socket (acetabulum) are divided into 10 types by which columns and walls are broken: five elementary types, then five associated types. The left hip bone is seen from the side, front to the left, with the femur removed.",
+      points: ["Colors: red, posterior wall; blue, posterior column; purple, anterior wall; orange, anterior column; green, lower half of a transverse fracture", "Elementary types: posterior wall, posterior column, anterior wall, anterior column and transverse", "Associated types: posterior column with posterior wall, transverse with posterior wall, T-shaped, anterior column with posterior hemitransverse, and both columns", "In a both-column fracture no part of the joint surface stays attached to the ilium on the trunk side. The tip of that ilium shows as the spur sign on the obturator oblique view. This separates it from an anterior column with posterior hemitransverse fracture, where part of the joint surface stays attached", "The most common type differs between populations. In a series of 141 fractures from one center in Jordan, the posterior wall was the most common at 37.6%", "A broken iliopectineal line points to the anterior column and a broken ilioischial line to the posterior column. T-shaped, anterior column with posterior hemitransverse and both-column fractures are hard to tell apart"],
+      steps: ["Posterior wall", "Posterior column", "Anterior wall", "Anterior column", "Transverse", "Posterior column + posterior wall", "Transverse + posterior wall", "T-shaped", "Anterior column + posterior hemitransverse", "Both columns"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Both columns",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines are simplified as flat cuts, and their position, direction and the size of the fragments are estimates. The level of anterior column and transverse fractures varies", "Fragments are moved about 6–12 mm apart to tell them from each other, not always in the true direction of displacement", "The femoral head, labrum, cartilage and sciatic nerve are not drawn"],
     },
   },
   {

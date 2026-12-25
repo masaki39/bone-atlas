@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -203,6 +203,7 @@ const calcific = (left = false): SceneSpec => ({ ...CUFF_VIEW, jointLigaments: [
 const MASSIVE_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"], overlays: ["acromiohumeralL"] };
 const MASSIVE_FOCUS = ["infraspinatus2_L", "infraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
 /** 浜田分類 (左) */
+const walch = (type?: WalchType): SceneSpec => ({ soft: none, ...(type && { fractures: walchGlenoid("L", type) }) });
 const hamada = (grade: HamadaGrade): SceneSpec => ({ ...JOINT, overlays: ["acromiohumeralL"], fractures: hamadaShoulder("L", grade) });
 const massiveTorn: SceneSpec = { ...MASSIVE_VIEW, fractures: [shoulderArthropathy("L", { rise: 4.5 })], jointLigaments: [{ kind: "supraspinatus", side: "L", torn: true, retracted: true }, { kind: "infraspinatus", side: "L", torn: true, retracted: true }] };
 
@@ -1154,6 +1155,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Shoulder osteoarthritis",
       assumptions: ["The movement of the head (1.3 mm medially and 1.5 mm backward), and the size (8 mm) and shape of the spur", "The extent of the damaged surface", "Wear of the back of the glenoid, the cartilage, the capsule and the rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "walch-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Walch 分類 (変形性肩関節症の関節窩、左)",
+    name_en: "Walch classification of the glenoid in shoulder osteoarthritis (left)",
+    summary: "変形性肩関節症で、肩甲骨の受け皿 (関節窩) がどうすり減り、骨頭がどちらへ寄るかで分ける。左肩を水平に切って上から見た図 (下が前、上が後ろ)。",
+    points: ["A 型: 骨頭は中央にある。すり減りが軽いものが A1、中央が深くすり減ったものが A2", "B1 型: 骨頭が後ろへ寄るが、骨のすり減りはほとんどない", "B2 型: 後ろがすり減って、もとの面と新しい面の 2 つのくぼみができる", "B3 型 (改訂で追加): くぼみは 1 つで後ろが深くすり減り、15° 以上の後捻か、70% 以上の後ろへの寄り", "C 型: 生まれつき 25° を超えて後ろを向く形。すり減りの結果ではない", "D 型 (改訂で追加): 関節窩が前を向くか、骨頭が前へ寄る", "オーストラリアの人工肩関節の登録 37,965 件では、A 型 58%、B 型 25%、C 型 4% (残りは判定なし)", "見る人による差があり、とくに A1 と B1 の境が難しい"],
+    groups: GROUPS,
+    focus: ["glenoid_center_L", "greater_tuberosity_L", "humeral_head_apex_L"],
+    section: { landmark: "glenoid_center_L", fill: true },
+    view: "superior",
+    measures: [],
+    before: walch(),
+    steps: () => (["A1", "A2", "B1", "B2", "B3", "C"] as const).map(walch),
+    after: walch("D"),
+    stepLabels: ["A1: 中央、すり減りは軽い", "A2: 中央が深くすり減る", "B1: 後ろへ寄る", "B2: くぼみが 2 つ", "B3: 1 つの深いくぼみ", "C: 生まれつき後ろ向き", "D: 前へ寄る"],
+    beforeLabel: "正常",
+    afterLabel: "D 型",
+    assumptions: ["型を並べて見せるための図。B1 から B2・B3 へ進むことはあるが、すべてが順に進むわけではない", "すり減りの深さと範囲は、寄った骨頭と同じくらいの球で削った形で、骨頭の動く量 (内側へ 0.6〜10 mm、後ろへ最大 9.6 mm、前へ 6 mm) とともに推定", "C 型は、正常な肩甲骨の面を後ろへ傾けて作った形で、実際の形成不全の骨の丸みは表していない", "軟骨・関節唇・骨棘・腱板は描いていない。骨頭の形は変えていない"],
+    en: {
+      name: "Walch classification of the glenoid in shoulder osteoarthritis (left)",
+      summary: "Shoulder osteoarthritis is grouped by how the socket of the shoulder blade (glenoid) wears and which way the humeral head shifts. The left shoulder is cut horizontally and seen from above, with the front at the bottom and the back at the top.",
+      points: ["Type A: the head stays centered. A1 has minor wear; A2 is worn deeply in the center", "Type B1: the head shifts backward with little bone wear", "Type B2: the back is worn, leaving two hollows, the original surface and a new one", "Type B3 (added in the modified version): a single hollow worn deeply at the back, with at least 15° of retroversion or at least 70% backward shift of the head", "Type C: a socket that faces backward by more than 25° from development, not from wear", "Type D (added in the modified version): the socket faces forward or the head shifts forward", "Among 37,965 shoulder replacements in the Australian registry, 58% were type A, 25% type B and 4% type C (the rest were not assessed)", "Observers differ, most of all at the border between A1 and B1"],
+      steps: ["A1: centered, minor wear", "A2: worn deeply in the center", "B1: shifted backward", "B2: two hollows", "B3: one deep hollow", "C: faces backward from development", "D: shifted forward"],
+      beforeLabel: "Normal",
+      afterLabel: "Type D",
+      assumptions: ["The types are shown side by side. B1 can progress to B2 or B3, but not every shoulder follows an order", "The depth and extent of the wear follow a sphere about the size of the shifted head. They and the shift of the head (0.6–10 mm inward, up to 9.6 mm backward, 6 mm forward) are estimates", "Type C is made by tilting a normal glenoid surface backward and does not show the rounded shape of true dysplasia", "Cartilage, labrum, bone spurs and the rotator cuff are not drawn, and the shape of the head is unchanged"],
     },
   },
   {
