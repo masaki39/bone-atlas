@@ -1620,6 +1620,11 @@
 | 鎖骨骨折の型の割合 | 2422 例で中央 65%・外側 30%・内側 4.5%、2B1 が 28%。手術例の 73% が 2B1・2B2 | 一致 (全文) | [PMC5312264](https://pmc.ncbi.nlm.nih.gov/articles/PMC5312264/) | `robinson-clavicle-classification` |
 | スワンネック変形の Nalebuff 分類 | I はどの向きでも曲がる、II は MP 関節の向きによる、III はどの向きでも曲がりにくい、IV は関節の破壊。型ごとの治療 | 一致 (抜粋)。教育サイトの要約だけで、原著と総説の本文は未照合 | [Physiopedia](https://www.physio-pedia.com/Swan-Neck_Deformity) [OrthoNet](https://www.orthonet.on.ca/core-topics/hand-and-wrist-topics/ra-finger-deformities/) | `nalebuff-swan-neck-classification` |
 | Robinson・Nalebuff の図の形 | 骨折の位置とずれ、指の関節の角度、関節の破壊の表し方 | 推定 | — | `robinson-clavicle-classification` `nalebuff-swan-neck-classification` |
+| 槌指の Doyle 分類 | I 閉じた傷、II 切り傷、III 皮膚と腱の欠損、IV 骨折 (A 骨端線、B 20〜50%、C 50% 超) | 一致 (抜粋)。IV-B が 20〜50% であることは症例報告の本文でも確認。原著は未照合 | [Orthobullets](https://www.orthobullets.com/hand/6014/mallet-finger) [PMC8422021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8422021/) | `doyle-mallet-classification` |
+| 槌指の治療の選び方 | I 型の多くは伸展位固定 6〜8 週。II・III 型、関節面の 1/3 以上、掌側への亜脱臼では手術を考える | 一致 (全文) | [PMC8689306](https://pmc.ncbi.nlm.nih.gov/articles/PMC8689306/) | `doyle-mallet-classification` |
+| ボタン穴変形の Nalebuff 分類 | 1: 10〜15° 伸びきらない、2: 30〜40° と MP 関節の反り、3: 他動的に戻らない | 一致 (抜粋)。1 つの教育サイトだけで、原著は未照合 | [OrthopaedicsOne](https://www.orthopaedicsone.com/review/orthopaedicsone-review-rheumatoid-hand/) | `nalebuff-boutonniere-classification` |
+| リウマチのボタン穴変形の手術 | 滑膜切除、中央索・側索の再建、PIP 関節の固定、人工関節 | 一致 (全文) | [PMC3573746](https://pmc.ncbi.nlm.nih.gov/articles/PMC3573746/) | `nalebuff-boutonniere-classification` |
+| Doyle・ボタン穴変形の図の形 | 関節の角度、骨片の形とずれ、皮膚の位置と傷の幅、側索のずれ | 推定 | — | `doyle-mallet-classification` `nalebuff-boutonniere-classification` |
 
 ## 作者が確認した推定値
 

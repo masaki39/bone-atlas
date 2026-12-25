@@ -1,3 +1,4 @@
+import { DOYLE, doyleFracture } from "../src/fracture";
 import { NALEBUFF, nalebuffFinger, fingerBetween, fingerPosture } from "../src/swanNeck";
 import { ROBINSON, robinsonFracture } from "../src/fracture";
 import { MEASURES } from "../src/measures";
@@ -770,5 +771,14 @@ describe("型を並べる分類", () => {
     expect(fingerBetween(a, b, 1)).toEqual(b.fractures);
     expect(fingerBetween(a, b, 0.5)).toEqual(fingerPosture({ ...a.finger!, posture: { wrist: 0, mp: -15, pip: 14, dip: 35 } }));
     expect(fingerBetween(a, {}, 0.5)).toEqual([]);
+  });
+  it("Doyle 分類: 骨片が付くのは IV 型だけで、IV-C の骨片は関節面の半分を超え、IV-B は 2〜5 割", () => {
+    for (const type of ["I", "II", "III"] as const) expect(doyleFracture("L", type)[0].fragments.some((f) => f.tint)).toBe(false);
+    for (const type of ["IVA", "IVB", "IVC"] as const) expect(doyleFracture("L", type)[0].fragments.filter((f) => f.tint)).toHaveLength(1);
+    // 関節面の深い所 (DIP 関節の座標系で u = -1、a は背側 -3.0 〜 掌側 3.2)
+    const share = (line: number) => ((0.42 * -1 - line) / 0.906 + 3) / 6.2;
+    expect(share(DOYLE.IVB.line!)).toBeGreaterThan(0.2);
+    expect(share(DOYLE.IVB.line!)).toBeLessThan(0.5);
+    expect(share(DOYLE.IVC.line!)).toBeGreaterThan(0.5);
   });
 });

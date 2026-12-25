@@ -923,7 +923,7 @@ export class AtlasViewer {
     }
     this.moveFragments(fractures);
     // 骨片をまたぐ神経と、骨片を引く筋は、骨片が動くたびに結び直す
-    if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "radialPalsy", "volkmann", "trapezius", "omovertebralBone", "hipMuscles", "iliopsoas", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris" || x.kind === "asisMuscles") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
+    if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "radialPalsy", "volkmann", "trapezius", "omovertebralBone", "hipMuscles", "iliopsoas", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood", "terminalExtensor"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris" || x.kind === "asisMuscles") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
     const [off, put] = [a.from, a.to].map((s) => s.soft?.occiputShift ?? [0, 0, 0]);
     if (off.some((x, i) => x !== put[i])) this.structures?.shiftOcciput(off.map((x, i) => x + (put[i] - x) * e) as [number, number, number]);
     const sunk = [a.from, a.to].map((s) => (s.soft?.flail?.stage === "sunken" ? 1 : 0));

@@ -1400,7 +1400,7 @@ export class Implants {
       case "uclGraft":
         return this.addUclReconstruction(ctx, spec.side, spec.kind === "uclGraft");
       case "terminalExtensor":
-        return this.addTerminalExtensor(ctx, spec.side);
+        return spec.doyle ? this.addDoyleExtensor(ctx, spec.side, spec.doyle) : this.addTerminalExtensor(ctx, spec.side);
       case "supracondylarPin":
         return this.addElbowPin(ctx, spec.side, `supracondylar_pin${spec.index}`);
       case "growthPlate":
@@ -4675,6 +4675,53 @@ export class Implants {
     const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 2]), this.materials.tendon);
     mesh.name = `terminal-extensor-${side}`;
     this.attach(ctx, `finger2_${side}`, q[4].p.toArray(), mesh);
+  }
+
+  /**
+   * 槌指の Doyle 分類の、終止伸筋腱と指の背側の皮膚の帯。点ごとに属する骨に付いて動く。
+   * I: 皮膚の下で腱が切れる、II: 皮膚と腱が切れる、III: 皮膚と腱が欠ける、IV: 腱は骨片に付いたまま。皮膚の位置と厚さ、切れた所の幅は推定
+   */
+  private addDoyleExtensor(ctx: SceneContext, side: Side, type: NonNullable<JointLigamentSpec["doyle"]>): void {
+    const axes = limbAxes(ctx.atlas, `finger2Dip_${side}`);
+    const q = this.bellyPath(ctx, "terminal_extensor", 8, side);
+    if (!axes || !q.length) return;
+    const bone = `finger2_${side}`;
+    const at = (l: number, u: number, a: number): THREE.Vector3 => v3(axes.origin).addScaledVector(v3(axes.left), l).addScaledVector(v3(axes.up), u).addScaledVector(v3(axes.ant), a);
+    const own = q[4].p;
+    const base = ctx.segmentFor(bone, own.toArray());
+    base.updateWorldMatrix(true, false);
+    /** by が属する骨片と一緒に動いた p */
+    const carry = (p: THREE.Vector3, by: THREE.Vector3): THREE.Vector3 => {
+      const seg = ctx.segmentFor(bone, by.toArray());
+      seg.updateWorldMatrix(true, false);
+      return base.worldToLocal(seg.localToWorld(p.clone()));
+    };
+    const g = new THREE.Group();
+    g.name = `doyle-extensor-${side}`;
+    const tube = (points: BellyPoint[], material: THREE.Material, end: [number, number]) => g.add(new THREE.Mesh(bellyTube(points, v3(axes.left), end), material));
+    const [last, middle] = [q[7], q[5]];
+    const insertion = { ...last, p: carry(last.p, last.p) };
+    if (type === "III") tube([...q.slice(0, 5), { ...middle, p: q[4].p.clone().lerp(middle.p, 0.4) }], this.materials.tendon, [1, 1]);
+    else if (type === "I" || type === "II") {
+      tube(q.slice(0, 6), this.materials.tendon, [1, 1]);
+      tube([{ ...last, p: carry(at(0.2, -0.4, -3.4), last.p) }, insertion], this.materials.tendon, [1, 2]);
+    } else tube([...q.slice(0, 7), insertion], this.materials.tendon, [1, 2]);
+    // 皮膚: 関節より近位は中節骨と、遠位は末節骨と動く。関節の上は 2 つの間
+    const [near, far] = [at(0, 6, 0), at(0, -9, 0)];
+    const skin = (l: number, u: number, a: number, w = 3.8): BellyPoint => {
+      const p = at(l, u, a);
+      const t = THREE.MathUtils.clamp((2 - u) / 4, 0, 1);
+      return { p: carry(p, near).lerp(carry(p, far), t), w, h: 0.55 };
+    };
+    const [proximal, distal] = [[skin(-3.1, 23, -6), skin(-2.3, 17, -6.2), skin(-1.4, 11, -6.3)], [skin(0.4, -6, -5), skin(0.5, -10, -4.4), skin(0.6, -14, -4)]];
+    // 骨片が浮く型では、その上の皮膚も盛り上がる
+    const bulge = type === "IVB" || type === "IVC" ? 1.3 : 0;
+    const open = type === "II" ? [2.6, -1.2] : type === "III" ? [8.5, -4.4] : null;
+    if (open) {
+      tube([...proximal, skin(-1, open[0], -6.2)], this.materials.floatingSkin, [1, 1]);
+      tube([skin(0.3, open[1], -5.6), ...distal], this.materials.floatingSkin, [1, 1]);
+    } else tube([...proximal, skin(-0.7, 5, -6.2 - bulge), skin(-0.1, 0, -6 - bulge), ...distal], this.materials.floatingSkin, [1, 1]);
+    this.attach(ctx, bone, own.toArray(), g);
   }
 
   /**
