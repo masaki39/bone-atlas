@@ -1822,7 +1822,7 @@ export class Implants {
       case "synovialChondromatosis":
         return this.addSynovialChondromatosis(ctx, spec.side, spec.stage ?? 2);
       case "kneeEffusion":
-        return this.addKneeEffusion(ctx, spec.side);
+        return this.addKneeEffusion(ctx, spec.side, spec.sectioned);
       case "femoralShaftCallus":
         return this.addFemoralShaftCallus(ctx, spec.side, !!spec.torn);
       case "stemMembrane":
@@ -3575,10 +3575,10 @@ export class Implants {
   }
 
   /** 感染した膝にたまった膿と、腫れた滑膜。膝蓋骨の上の袋まで広がる */
-  private addKneeEffusion(ctx: SceneContext, side: Side): void {
+  private addKneeEffusion(ctx: SceneContext, side: Side, sectioned?: boolean): void {
     const f = limbAxes(ctx.atlas, `femur_${side}`);
     if (!f) return;
-    const material = Object.assign(this.materials.inflamed.clone(), { transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 断面の骨の面に、袋の縁が線になって出ないように奥へずらす
+    const material = Object.assign(this.materials.inflamed.clone(), { transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide, polygonOffset: !!sectioned, polygonOffsetUnits: 400 });
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);

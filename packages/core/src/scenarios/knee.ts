@@ -59,7 +59,7 @@ const POUCH_FOCUS = ["femoral_canal4_L", "lateral_epicondyle_L", "medial_epicond
 /** 滑膜骨軟骨腫症 (左膝) の病期 */
 /** 血友病性関節症の膝 (左)。前額断で、正面の X 線のように見せる */
 const HEMO_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "fibular_head_L"];
-const hemo = (stage: HilgartnerStage): SceneSpec => ({ soft: none, showResected: false, fractures: hemophilicKnee("L", stage), ...(stage && { jointLigaments: [{ kind: "kneeEffusion", side: "L" }] }) });
+const hemo = (stage: HilgartnerStage): SceneSpec => ({ soft: none, showResected: false, fractures: hemophilicKnee("L", stage), ...(stage && { jointLigaments: [{ kind: "kneeEffusion", side: "L", sectioned: true }] }) });
 const tgct = (tumor: TgctState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "tgct", side: "L", tumor }] });
 const chondromatosis = (stage: MilgramStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "synovialChondromatosis", side: "L", stage }] });
 const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
