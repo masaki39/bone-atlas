@@ -557,7 +557,7 @@
 | ハムストリング付着部の修復の成績 | 1530 例。満足 92.6%、再断裂 1.2%、坐骨神経の障害 3.5%。急性期の修復で少ない | 一致 (全文) | [PMC9134830](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134830) | `hamstring-repair` |
 | 大腿骨の前捻角の正常 | 成人 5〜20° (CT) | 一致 (全文) | [PMC13186616](https://pmc.ncbi.nlm.nih.gov/articles/PMC13186616) | `femoral-anteversion` |
 | 膝蓋骨の不安定に対する大腿骨の減捻骨切り | 12 研究・310 例・325 膝。手術の目安は 20〜30°、直した角度 14〜29°、再脱臼 0.3%、インプラント・骨切りの合併症 1.2% | 一致 (全文) | [PMC11106799](https://pmc.ncbi.nlm.nih.gov/articles/PMC11106799) | `femoral-derotation-osteotomy` |
-| 子どもの内股の自然経過 | 多くは成長とともに良くなり、装具や靴の効果の証拠は乏しい | 未照合 (一般的な記載) | — | `femoral-anteversion` |
+| 子どもの内股の自然経過 | 多くは成長とともに良くなり、装具や靴の効果の証拠は乏しい | 一致 (全文)。回る変形は自然に治ることが多く、装具・副子・靴の楔は大腿骨の前捻に効かない | [PMC6769356](https://pmc.ncbi.nlm.nih.gov/articles/PMC6769356/)・[PMC13515473](https://pmc.ncbi.nlm.nih.gov/articles/PMC13515473/) | `femoral-anteversion` |
 | 大腿骨骨幹部の偽関節の定義と頻度 | 受傷から 9 か月で治りきらない、または 3 か月続けて変化がない。髄内釘のあとの 1〜14% | 一致 (全文) | [PMC9598798](https://pmc.ncbi.nlm.nih.gov/articles/PMC9598798)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-shaft-nonunion` |
 | 大腿骨偽関節に対するプレートの追加と髄内釘の入れ替え | 骨癒合率は総説で 99.8% と 74%、無作為化試験 (12 か月) で 100% と 89.65%。入れ替える釘は 1〜2 mm 太くする | 一致 (全文) | [PMC6249146](https://pmc.ncbi.nlm.nih.gov/articles/PMC6249146)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-nonunion-plating` |
 | 烏口突起骨折の型と合併損傷 | 197 例。I 型 77%、II 型 19%。I 型の 69% は上肩懸垂複合体が 2 か所以上で壊れ、その 76% が手術を受けた | 一致 (全文) | [PMC10426686](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426686) | `coracoid-fracture` |
@@ -570,13 +570,13 @@
 | ガングリオンの再発率 | 吸引 7〜72%、切開 6〜41%、関節鏡 0〜16% | 一致 (検索結果の要約) | [PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) | `ganglion-excision` |
 | 先天性脛骨偽関節の頻度 | 出生 14〜25 万に 1 | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511)、[PMC10997800](https://pmc.ncbi.nlm.nih.gov/articles/PMC10997800) | `congenital-tibial-pseudarthrosis` `congenital-pseudarthrosis-surgery` |
 | 先天性脛骨偽関節の手術の成績 | 骨癒合は平均 72% (21〜100%)。全例が癒合した報告でも再骨折 40% | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511) | `congenital-pseudarthrosis-surgery` |
-| 後内側への弯曲の自然経過 | 自然に良くなることが多く、先天性脛骨偽関節とは分ける | 未照合 (一般的な記載) | — | `congenital-tibial-pseudarthrosis` `congenital-pseudarthrosis-surgery` |
+| 後内側への弯曲の自然経過 | 最初の数年で自然に良くなるが、38 人中 20 人 (53%) は残った変形や脚長差で手術の適応になった | 一致 (全文)。はじめは良くなることだけを書いていたので 2026-12-25 に直した | [PMC5902754](https://pmc.ncbi.nlm.nih.gov/articles/PMC5902754/)・[PMC7334844](https://pmc.ncbi.nlm.nih.gov/articles/PMC7334844/) | `congenital-tibial-pseudarthrosis` `congenital-pseudarthrosis-surgery` |
 | 人工膝関節のゆるみの頻度 | やり直しの 38.3% (豪州)、26% (スウェーデン)、18.6% (米国) | 一致 (全文) | [PMC10060782](https://pmc.ncbi.nlm.nih.gov/articles/PMC10060782) | `knee-tray-loosening` |
 | 脛骨の骨欠損の補い方 | 5 mm 未満はセメントのみ、5〜20 mm で受け皿の 25% 以上を支えられないときは金属のかさ上げ、大きな欠損はコーンやスリーブ | 一致 (全文) | [PMC9208118](https://pmc.ncbi.nlm.nih.gov/articles/PMC9208118) | `revision-knee-arthroplasty` |
-| 人工膝関節のゆるみの症状と X 線の見方 | 歩き始めの痛み、広がる透亮線、部品の移動 | 未照合 (一般的な記載) | — | `knee-tray-loosening` `revision-knee-arthroplasty` |
+| 人工膝関節のゆるみの症状と X 線の見方 | 歩き始めの痛み、広がる透亮線、部品の移動 | 一致 (全文)。すき間は 1 mm 未満なら問題になりにくく、2 mm を超えるとゆるみを疑う | [PMC12355091](https://pmc.ncbi.nlm.nih.gov/articles/PMC12355091/)・[PMC11885930](https://pmc.ncbi.nlm.nih.gov/articles/PMC11885930/) | `knee-tray-loosening` `revision-knee-arthroplasty` |
 | 骨軟骨腫の頻度 | 良性骨腫瘍の 20〜50%、85% は単発 | 一致 (全文) | [PMC8836463](https://pmc.ncbi.nlm.nih.gov/articles/PMC8836463) | `distal-femoral-osteochondroma` |
 | 骨軟骨腫の悪性化と再発 | 悪性化は単発で約 1%、遺伝性で 2〜5%。取り残したあとの再発は 2% | 一致 (全文)。遺伝性の悪性化は、ほかに 10% や 5〜35% とする報告もある (検索の要約のみ) | [PMC8836463](https://pmc.ncbi.nlm.nih.gov/articles/PMC8836463) | `distal-femoral-osteochondroma` `osteochondroma-excision` |
-| 骨軟骨腫の成長の止まる時期と、切除を待つ理由 | 骨の成熟で止まる。成長軟骨から離れるまで待つことがある | 未照合 (一般的な記載) | — | `osteochondroma-excision` |
+| 骨軟骨腫の成長の止まる時期と、切除を待つ理由 | 骨の成熟で止まる。成長軟骨から離れるまで待つことがある | 骨の成熟で止まることと、成熟まで待つことが多いことは一致 (全文)。成長軟骨から離れるまで待つことは未照合 | [PMC10342589](https://pmc.ncbi.nlm.nih.gov/articles/PMC10342589/)・[PMC11144583](https://pmc.ncbi.nlm.nih.gov/articles/PMC11144583/)・[PMC5458695](https://pmc.ncbi.nlm.nih.gov/articles/PMC5458695/) | `osteochondroma-excision` |
 | 距骨下関節脱臼の頻度 | 脱臼全体の 1〜2%。内側 68〜85%、外側 15〜28% | 一致 (全文) | [PMC9617962](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617962) | `medial-subtalar-dislocation` `lateral-subtalar-dislocation` |
 | 距骨下関節脱臼の合併損傷と開放性 | 合併損傷は内側 35.5%・外側 44.5%、開放性は内側 21.9%・外側 41.8% | 一致 (全文) | [PMC9617962](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617962) | `subtalar-dislocation-reduction` `medial-subtalar-dislocation` `lateral-subtalar-dislocation` |
 | 距骨下関節脱臼の観血的整復 | 内側 25.4%、外側 48.2%。腱や伸筋支帯が挟まる | 一致 (全文)。徒手整復の失敗は全体で最大 14% とする総説もある | [PMC9617962](https://pmc.ncbi.nlm.nih.gov/articles/PMC9617962)、[PMC8701958](https://pmc.ncbi.nlm.nih.gov/articles/PMC8701958) | `subtalar-dislocation-reduction` `medial-subtalar-dislocation` `lateral-subtalar-dislocation` |
@@ -584,19 +584,19 @@
 | ブラント病と肥満 | BMI の分かる例の 56% が肥満。早く歩き始めた子に多い | 一致 (全文) | [PMC10607610](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607610) | `blount-disease` |
 | ブラント病の手術後の再発 | 4 歳半より前 7%、4 歳半〜11 歳 39% | 一致 (全文)。古い報告では 31% と 76% (検索の要約のみ) | [PMC10607610](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607610) | `blount-tibial-osteotomy` |
 | ブラント病の過矯正 | 外反 5〜10° を勧めるものが多いが、効果がないという報告もある | 10° を勧める記載は一致 (全文)。5〜10° と、効果がないという報告は検索の要約のみ | [PMC8578239](https://pmc.ncbi.nlm.nih.gov/articles/PMC8578239)、[PMC4115124](https://pmc.ncbi.nlm.nih.gov/articles/PMC4115124) | `blount-tibial-osteotomy` |
-| 生理的な O 脚との見分けと、骨切りの合併症 (血管・神経・区画症候群) | 左右差、2 歳を過ぎた進行など | 区画症候群の危険は一致 (全文)。ほかは未照合 (一般的な記載) | [PMC11181882](https://pmc.ncbi.nlm.nih.gov/articles/PMC11181882) | `blount-disease` |
+| 生理的な O 脚との見分けと、骨切りの合併症 (血管・神経・区画症候群) | 左右差、2 歳を過ぎた進行など | 区画症候群と腓骨神経の麻痺は一致 (全文)。左右差と 2 歳を過ぎた進行は検索の抜粋 | [PMC11181882](https://pmc.ncbi.nlm.nih.gov/articles/PMC11181882/)・[PMC5725776](https://pmc.ncbi.nlm.nih.gov/articles/PMC5725776/)・[PMC13515473](https://pmc.ncbi.nlm.nih.gov/articles/PMC13515473/) | `blount-disease` |
 | 骨巨細胞腫の頻度・肺転移・病的骨折 | 原発性骨腫瘍の約 5%、肺転移 1〜9%、病的骨折 9〜17% | 一致 (全文) | [PMC8344974](https://pmc.ncbi.nlm.nih.gov/articles/PMC8344974) | `giant-cell-tumor` |
 | 骨巨細胞腫の掻爬後の再発 | 高速ドリル・セメント・フェノールで約半分に減る (11% とする総説)。掻爬とセメントの 90 例で 42.2% | 一致 (全文)。報告による差が大きい | [PMC8344974](https://pmc.ncbi.nlm.nih.gov/articles/PMC8344974)、[PMC8881473](https://pmc.ncbi.nlm.nih.gov/articles/PMC8881473) | `giant-cell-tumor-curettage` |
 | 骨巨細胞腫の掻爬前のデノスマブ | 再発が増えるという報告が多い | 一致 (全文)。因果は示されていないとする総説もある (検索の要約のみ) | [PMC8344974](https://pmc.ncbi.nlm.nih.gov/articles/PMC8344974) | `giant-cell-tumor-curettage` |
-| 骨巨細胞腫の好発年齢・部位と、セメントの利点 | 20〜40 代、膝のまわり。熱で残った細胞を減らすとされる | 未照合 (一般的な記載) | — | `giant-cell-tumor-curettage` `giant-cell-tumor` |
+| 骨巨細胞腫の好発年齢・部位と、セメントの利点 | 20〜40 代、膝のまわり。熱で残った細胞を減らすとされる | 部位は一致 (全文。膝のまわり 50〜65%)。年齢は約 80% が 20〜55 歳、20 代が最多。セメントは支えになり再発を見つけやすい。熱で残った細胞を減らすことは検索の抜粋で、確かめられていないとする総説もある | [PMC5598212](https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/)・[PMC11647539](https://pmc.ncbi.nlm.nih.gov/articles/PMC11647539/) | `giant-cell-tumor-curettage` `giant-cell-tumor` |
 | 腰椎の椎間関節嚢腫の高位・合併・症状 | 約 3 分の 2 が L4/5、すべり症の合併 30〜40%、神経根症 92% | 一致 (全文) | [PMC10095101](https://pmc.ncbi.nlm.nih.gov/articles/PMC10095101) | `lumbar-facet-cyst` |
 | 椎間関節嚢腫の摘出と固定 | 固定を加えると再発と術後の背部痛が減る。再手術・合併症は差なし | 一致 (全文)。低侵襲手術のメタ解析では再発に差がなく、結論は分かれる | [PMC10095101](https://pmc.ncbi.nlm.nih.gov/articles/PMC10095101)、[PMC10631136](https://pmc.ncbi.nlm.nih.gov/articles/PMC10631136) | `facet-cyst-decompression` |
 | 椎間関節嚢腫の手術と穿刺の成績 | 背部痛・下肢痛の改善は約 9 割。穿刺の失敗は 50〜100% | 一致 (全文) | [PMC3422091](https://pmc.ncbi.nlm.nih.gov/articles/PMC3422091) | `facet-cyst-decompression` |
-| 椎間関節嚢腫の摘出で残す関節の範囲 | 外側の半分以上 | 未照合 (除圧術の一般的な目安) | — | `facet-cyst-decompression` |
+| 椎間関節嚢腫の摘出で残す関節の範囲 | 外側の半分以上 | 一致 (全文)。半分を超えて切ると動きが増えて不安定になりやすい (有限要素解析と嚢腫の 8 例)。臨床では差がないとする報告もある | [PMC13700138](https://pmc.ncbi.nlm.nih.gov/articles/PMC13700138/)・[PMC12596778](https://pmc.ncbi.nlm.nih.gov/articles/PMC12596778/) | `facet-cyst-decompression` |
 | 手指の内軟骨腫の部位・病的骨折 | 基節骨が最多 (42.1%)、57 例の約半数 (49.1%) が骨折、その 89.3% が軽いけが | 一致 (全文) | [PMC12081090](https://pmc.ncbi.nlm.nih.gov/articles/PMC12081090) | `finger-enchondroma` |
 | 内軟骨腫の掻爬だけの成績と固定期間 | 57 例で再発なし。骨が弱ければ隣の関節とともに 4〜6 週固定 | 一致 (全文) | [PMC12081090](https://pmc.ncbi.nlm.nih.gov/articles/PMC12081090) | `enchondroma-curettage` |
 | 内軟骨腫の掻爬と骨移植の再発 | 88 例中 1 例。ほかの報告では 2〜15% | 一致 (全文) | [PMC9902569](https://pmc.ncbi.nlm.nih.gov/articles/PMC9902569) | `enchondroma-curettage` |
-| 内軟骨腫が X 線で偶然見つかること、X 線の所見 | — | 未照合 (一般的な記載) | — | `finger-enchondroma` `enchondroma-curettage` |
+| 内軟骨腫が X 線で偶然見つかること、X 線の所見 | 境のはっきりした、骨の溶けた影。中に石灰化を伴うことが多い | 一致 (全文) | [PMC4197501](https://pmc.ncbi.nlm.nih.gov/articles/PMC4197501/) | `finger-enchondroma` `enchondroma-curettage` |
 | フライバーグ病の部位・性別・年齢 | 第2中足骨 68%・第3 27%・第4 3%、女性に 5 倍、10〜18 歳 | 一致 (全文) | [PMC5516090](https://pmc.ncbi.nlm.nih.gov/articles/PMC5516090) | `freiberg-disease` `freiberg-osteotomy` |
 | フライバーグ病の楔状骨切りの角度・位置・後療法 | 15° (必要なら大きく)、傷んだ部分の 2〜3 mm 近位で切る、鋼線は 6 週で抜去 | 一致 (全文) | [PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009) | `freiberg-osteotomy` `freiberg-disease` |
 | 楔状骨切りによる中足骨の短縮 | 平均 2 mm と 3.4 mm の報告 (文中では 2〜3 mm) | 一致 (全文) | [PMC7752009](https://pmc.ncbi.nlm.nih.gov/articles/PMC7752009)、[PMC3504695](https://pmc.ncbi.nlm.nih.gov/articles/PMC3504695) | `freiberg-osteotomy` |
@@ -605,7 +605,7 @@
 | 骨嚢腫が骨折しやすい条件 | 骨の太さの 85% を超える、壁が 0.5 mm 未満 | 一致 (全文) | [PMC6138978](https://pmc.ncbi.nlm.nih.gov/articles/PMC6138978) | `simple-bone-cyst` |
 | 骨嚢腫の弾性髄内釘の成績 | メタ解析ではほぼ 100%、22 例の報告では完全治癒 13.64%・有効 50% | 一致 (全文)。報告による差が大きい | [PMC3965764](https://pmc.ncbi.nlm.nih.gov/articles/PMC3965764)、[PMC12894267](https://pmc.ncbi.nlm.nih.gov/articles/PMC12894267) | `bone-cyst-elastic-nailing` |
 | 活動期の骨嚢腫が再発しやすいこと、成長の終わりに小さくなること | — | 一致 (全文) | [PMC13126734](https://pmc.ncbi.nlm.nih.gov/articles/PMC13126734) | `simple-bone-cyst` |
-| 弾性髄内釘のあと早くから腕を動かせること | — | 未照合 (一般的な記載) | — | `bone-cyst-elastic-nailing` |
+| 弾性髄内釘のあと早くから腕を動かせること | 利点とされる。骨折のあとは 2 週の包帯と 2 週の装具で固定した報告がある | 一致 (全文)。固定のことは 2026-12-25 に書き足した | [PMC13126734](https://pmc.ncbi.nlm.nih.gov/articles/PMC13126734/)・[PMC13114295](https://pmc.ncbi.nlm.nih.gov/articles/PMC13114295/) | `bone-cyst-elastic-nailing` |
 | 脛骨骨幹部の偽関節の頻度 | 髄内釘のあと、閉鎖骨折 0〜7%・開放骨折 8〜32% | 一致 (全文) | [PMC13171982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171982) | `tibial-shaft-nonunion` |
 | 脛骨偽関節の髄内釘の入れ替えの成績 | 骨癒合 76〜96%、多施設の 63 例では 75% (平均 9.8 か月) | 一致 (全文) | [PMC7431313](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431313)、[PMC13171982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171982) | `tibial-exchange-nailing` |
 | 髄内釘の入れ替えの方法と条件 | 前より 2 mm 以上太く削る。骨の接触が 50% 未満だと失敗が増える。腓骨の部分切除は意見が分かれる | 一致 (全文) | [PMC7431313](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431313) | `tibial-exchange-nailing` |
@@ -633,7 +633,7 @@
 | 鉤骨折の保存治療 | つきにくいが、全員ついたという 16 人の報告もある | 一致 (全文。報告どうしで食い違う) | [PMC12019143](https://pmc.ncbi.nlm.nih.gov/articles/PMC12019143)、[PMC5626650](https://pmc.ncbi.nlm.nih.gov/articles/PMC5626650) | `hook-of-hamate-fracture` |
 | ギヨン管症候群の原因と 3 つの区域 | ガングリオンが最も多い。分岐の前は運動と感覚、深い枝は運動だけ | 一致 (全文) | [PMC9118461](https://pmc.ncbi.nlm.nih.gov/articles/PMC9118461) | `guyon-canal-syndrome` `guyon-canal-release` |
 | ギヨン管の開放の成績 | 鉤爪のような手になった 11 人で、全例の筋力が良くなり 8 人 (73%) が正常に戻る | 一致 (要旨と本文。分岐の前で押された例だけの報告) | [PMC13216076](https://pmc.ncbi.nlm.nih.gov/articles/PMC13216076) | `guyon-canal-release` `guyon-canal-syndrome` |
-| ギヨン管症候群で手背の感覚が保たれること | 手背枝は手首より手前で分かれる | 未照合 (一般的な解剖の知識) |  | `guyon-canal-syndrome` |
+| ギヨン管症候群で手背の感覚が保たれること | 手背枝は管の約 5 cm 手前で分かれる | 一致 (全文) | [PMC12086475](https://pmc.ncbi.nlm.nih.gov/articles/PMC12086475/) | `guyon-canal-syndrome` |
 | 足関節の前方インピンジメントの原因 | ボールの衝撃・くり返す背屈と捻挫。関節包の牽引説には反論がある | 一致 (全文) | [PMC2684147](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684147) | `anterior-ankle-impingement` |
 | 前方インピンジメントの軟骨の溝 | 手術を受けた選手 34 人のうち 26 人 (76.5%) | 一致 (要旨) | [PMC10230799](https://pmc.ncbi.nlm.nih.gov/articles/PMC10230799) | `anterior-ankle-impingement` |
 | 前方インピンジメントの関節鏡の成績 | 平均の成功率 81.04% | 一致 (要旨。復帰までの期間は、似た 2 つの要旨で 8 週と 8 か月に食い違うので書いていない) | [PMC8795043](https://pmc.ncbi.nlm.nih.gov/articles/PMC8795043)、[PMC8704851](https://pmc.ncbi.nlm.nih.gov/articles/PMC8704851) | `anterior-ankle-impingement` |
@@ -647,7 +647,7 @@
 | 内反小趾の頻度と分類 | 女性に 2〜4 倍、思春期以降。I〜IV 型 (Coughlin) | 一致 (全文) | [PMC9318869](https://pmc.ncbi.nlm.nih.gov/articles/PMC9318869)、[PMC11736747](https://pmc.ncbi.nlm.nih.gov/articles/PMC11736747) | `bunionette` |
 | 内反小趾に外反母趾を伴う割合 | 手術した 32 足のうち 15 足 (46%) | 一致 (全文) | [PMC11624943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11624943) | `bunionette` |
 | 内反小趾の遠位骨切り | 骨頭を骨の幅の約 50% ずらし、金具で固定しない。大きな合併症は 6% で、近位・骨幹のほうが多い | 一致 (全文。合併症は引用) | [PMC9125066](https://pmc.ncbi.nlm.nih.gov/articles/PMC9125066) | `bunionette-osteotomy` |
-| 内反小趾の別名の由来 | あぐらで仕事をする仕立屋に多かった | 未照合 (広く知られた説明) |  | `bunionette` |
+| 内反小趾の別名の由来 | あぐらで仕事をする仕立屋に多かった | 一致 (全文) | [PMC7830808](https://pmc.ncbi.nlm.nih.gov/articles/PMC7830808/) | `bunionette` |
 | 総腓骨神経の障害の頻度と手術の時期 | 下肢でいちばん多い単神経の障害。3〜6 か月の保存治療で良くならないときに手術 | 一致 (全文) | [PMC11449461](https://pmc.ncbi.nlm.nih.gov/articles/PMC11449461) | `common-peroneal-neuropathy` |
 | 総腓骨神経の除圧の成績 | 47 件。筋力の改善 29/34、痛みの改善 31/37、感覚が正常に回復 19/42。けがから 506 日を超えると感覚が戻りにくい | 一致 (全文) | [PMC11449461](https://pmc.ncbi.nlm.nih.gov/articles/PMC11449461) | `common-peroneal-nerve-decompression` |
 | 総腓骨神経の障害の原因 | 足を組む癖、ひざまずく姿勢、急な体重の減少 | 一致 (全文) | [PMC12553369](https://pmc.ncbi.nlm.nih.gov/articles/PMC12553369)、[PMC13412237](https://pmc.ncbi.nlm.nih.gov/articles/PMC13412237) | `common-peroneal-neuropathy` |
@@ -657,11 +657,11 @@
 | 肩甲上神経の除圧の成績 | 730 人。復帰 90/92、症状の残存 12% (39/322)、合併症 11% (64/576、併施を含む) | 一致 (全文) | [PMC11514078](https://pmc.ncbi.nlm.nih.gov/articles/PMC11514078) | `suprascapular-nerve-decompression` |
 | 肩峰下の痛みの割合と手術の始まり | 肩の痛みの最大 70%。手術は 1972 年から | 一致 (全文) | [PMC5803129](https://pmc.ncbi.nlm.nih.gov/articles/PMC5803129) | `subacromial-decompression` `subacromial-impingement` |
 | 肩峰下除圧術の効果 | 見せかけの手術と差がない (6 か月・10 年)。運動療法とも 10 年で差がない。2019 年の BMJ の推奨と Cochrane は行わないよう強く推奨 | 一致 (全文) | [PMC5803129](https://pmc.ncbi.nlm.nih.gov/articles/PMC5803129)、[PMC12670246](https://pmc.ncbi.nlm.nih.gov/articles/PMC12670246) | `subacromial-decompression` |
-| 腕を上げる途中の痛みの範囲 | 60〜120° くらい | 未照合 (教科書的な説明) |  | `subacromial-impingement` |
+| 腕を上げる途中の痛みの範囲 | 60〜120° くらい | 一致 (全文)。70〜120° とする文献もある | [PMC5609372](https://pmc.ncbi.nlm.nih.gov/articles/PMC5609372/) | `subacromial-impingement` |
 | 肘内障の年齢と起こり方 | 6 か月〜6 歳。伸ばして回内した腕を引かれ、輪状靱帯が関節に入り込む | 一致 (全文) | [PMC13437855](https://pmc.ncbi.nlm.nih.gov/articles/PMC13437855)、[PMC12088284](https://pmc.ncbi.nlm.nih.gov/articles/PMC12088284) | `pulled-elbow` `pulled-elbow-reduction` |
 | 肘内障の 1 回目の整復の割合 | 116 人で、回内法 85%、回外・屈曲法 53% | 一致 (全文) | [PMC6394198](https://pmc.ncbi.nlm.nih.gov/articles/PMC6394198) | `pulled-elbow-reduction` |
 | 肘内障の再発 | 1359 人で、回内法 4.0%、回外・屈曲法 7.7% | 一致 (全文) | [PMC13437855](https://pmc.ncbi.nlm.nih.gov/articles/PMC13437855) | `pulled-elbow-reduction` |
-| 肘内障で X 線を撮る場面 | 転倒・腫れ・骨の圧痛があるとき | 未照合 (一般的な説明) |  | `pulled-elbow` `pulled-elbow-reduction` |
+| 肘内障で X 線を撮る場面 | 転倒・腫れ・骨の圧痛があるとき | 検索の抜粋。いきさつが典型的でない、変形や傷、骨の圧痛、6 歳を超えるときに撮る | [PMC5420320](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420320/)・[PMC6169642](https://pmc.ncbi.nlm.nih.gov/articles/PMC6169642/) | `pulled-elbow` `pulled-elbow-reduction` |
 | 硬膜内髄外腫瘍の種類の割合 | 神経鞘腫 47%、髄膜腫 31% (1 施設の報告) | 一致 (全文) | [PMC13607898](https://pmc.ncbi.nlm.nih.gov/articles/PMC13607898) | `intradural-extramedullary-tumor` `intradural-tumor-resection` |
 | 髄膜腫の部位と性別 | 胸椎と女性に多い | 一致 (全文) | [PMC2766751](https://pmc.ncbi.nlm.nih.gov/articles/PMC2766751) | `intradural-extramedullary-tumor` `intradural-tumor-resection` |
 | 硬膜内髄外腫瘍の全摘出と再手術 | 249 人で全摘出 84.3%、髄液もれの再手術 2%。片側の椎弓切除でも同じくらい取れる | 一致 (全文) | [PMC7775672](https://pmc.ncbi.nlm.nih.gov/articles/PMC7775672) | `intradural-tumor-resection` |
@@ -1055,7 +1055,7 @@
 | ショパール関節の脱臼の鋼線を抜く時期 | 6〜8 週 (症例報告) | 一致 (全文) | [PMC2739503](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739503)・[PMC8033483](https://pmc.ncbi.nlm.nih.gov/articles/PMC8033483)・[PMC7574974](https://pmc.ncbi.nlm.nih.gov/articles/PMC7574974) | `chopart-reduction-pinning` `chopart-dislocation` |
 | Mirels スコアごとの骨折の割合 | 7 点 4%、8 点 15%、9 点 33%、10 点 72%。9 点以上で予防の固定 | 引用した報告の全文で確認 (原著は読めていない) | [PMC11378396](https://pmc.ncbi.nlm.nih.gov/articles/PMC11378396)・[PMC7225068](https://pmc.ncbi.nlm.nih.gov/articles/PMC7225068) | `femoral-metastasis` |
 | 予防の固定と骨折後の手術の比較 (米国の入院データ) | 輸血 21.2% と 28.6%、尿路感染 8.5% と 15.7%、肺塞栓 2.1% と 1.2%、深部静脈血栓 3.2% と 2.2% | 引用した報告の全文で確認 (原著は読めていない) | [PMC7225068](https://pmc.ncbi.nlm.nih.gov/articles/PMC7225068) | `prophylactic-femoral-nailing` |
-| 腎臓・甲状腺の転移の手術前の塞栓術、原発不明のときの生検 | 数値なし (一般的な考え方) | 未照合 (腎がんの転移で行った症例は [PMC8221853](https://pmc.ncbi.nlm.nih.gov/articles/PMC8221853) にある) | — | `prophylactic-femoral-nailing` `femoral-metastasis` |
+| 腎臓・甲状腺の転移の手術前の塞栓術、原発不明のときの生検 | 数値なし (一般的な考え方) | 一致 (全文、総説)。ただし出血が減る根拠は弱く、甲状腺の転移では研究がないとする総説もある | [PMC8965201](https://pmc.ncbi.nlm.nih.gov/articles/PMC8965201/)・[PMC7017594](https://pmc.ncbi.nlm.nih.gov/articles/PMC7017594/) | `prophylactic-femoral-nailing` `femoral-metastasis` |
 | 骨へ転移しやすいがんと、溶骨性になりやすいもの | 前立腺・乳房・腎臓・甲状腺・肺。腎臓・甲状腺・肺は溶骨性が多い | 一致 (全文) | [PMC7225068](https://pmc.ncbi.nlm.nih.gov/articles/PMC7225068) | `femoral-metastasis` |
 | 上腕骨小結節骨折の頻度 | 上腕骨近位部骨折の約 2%、年間 10 万人あたり 0.46 件 | 引用した報告の全文で確認 (原著は読めていない) | [PMC12420614](https://pmc.ncbi.nlm.nih.gov/articles/PMC12420614)・[PMC13790374](https://pmc.ncbi.nlm.nih.gov/articles/PMC13790374) | `lesser-tuberosity-fracture` |
 | 上腕骨小結節骨折の診断の遅れ | 最大 50% が 6 週を超える | 引用した報告の全文で確認 (原著は読めていない) | [PMC13790374](https://pmc.ncbi.nlm.nih.gov/articles/PMC13790374) | `lesser-tuberosity-fracture` `lesser-tuberosity-fixation` |
@@ -1078,20 +1078,20 @@
 | 大胸筋腱断裂 | 若い男性に多く、ベンチプレスなどで起こる。大結節の稜に付く。6 週を超えると慢性 | 一致 (全文) | [PMC11723760](https://pmc.ncbi.nlm.nih.gov/articles/PMC11723760/) | `pectoralis-major-rupture` |
 | 大胸筋腱断裂 | 胸骨頭が先に切れる。伸張性の収縮。縮んだ胸骨頭は鎖骨頭の内側の縁の下にもぐる。適応 | 一致 (全文) | [PMC11752762](https://pmc.ncbi.nlm.nih.gov/articles/PMC11752762/) | `pectoralis-major-rupture` `pectoralis-major-repair` |
 | 大胸筋腱の縫着 | 付着部は結節間溝のすぐ外側。三角巾 6 週、筋力訓練 3 か月、全面復帰 6 か月。骨の溝とボタンで成績に差なし (小規模) | 一致 (全文) | [PMC13156725](https://pmc.ncbi.nlm.nih.gov/articles/PMC13156725/) | `pectoralis-major-repair` |
-| 大胸筋腱断裂の症状 | ブチッという感覚、皮下出血、内転と内旋の筋力低下 | 未照合 | — | `pectoralis-major-rupture` |
+| 大胸筋腱断裂の症状 | ブチッという感覚、皮下出血、内転と内旋の筋力低下 | 一致 (全文、症例報告の総説) | [PMC10837368](https://pmc.ncbi.nlm.nih.gov/articles/PMC10837368/) | `pectoralis-major-rupture` |
 | 下腿切断で残す脛骨 | 関節面から 10〜16 cm | 一致 (全文) | [PMC11149746](https://pmc.ncbi.nlm.nih.gov/articles/PMC11149746/) | `transtibial-amputation` `transfemoral-amputation` |
 | 脛骨の前の角を落とす理由 | 角が残るとソケットに当たり皮膚に潰瘍ができる | 一致 (全文) | [PMC13723029](https://pmc.ncbi.nlm.nih.gov/articles/PMC13723029/) | `transtibial-amputation` |
 | 腓骨を短くする量 | 脛骨より短く切る。量は 5 cm の報告があるが、図では 15 mm (推定) | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/)・[PMC12878370](https://pmc.ncbi.nlm.nih.gov/articles/PMC12878370/) | `transtibial-amputation` |
 | 大腿切断で残す大腿骨 | 大転子から 25〜30 cm | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/) | `transfemoral-amputation` |
 | 内転筋の縫い付け | しないと外転・屈曲の変形が起こり義足が着けにくい | 一致 (全文) | [PMC12742489](https://pmc.ncbi.nlm.nih.gov/articles/PMC12742489/) | `transfemoral-amputation` |
-| 内転筋を外側の皮質に留めること | 切った端の下をまわして外側へ | 未照合 (検索の要約のみ) | [PMC8029626](https://pmc.ncbi.nlm.nih.gov/articles/PMC8029626/) | `transfemoral-amputation` |
+| 内転筋を外側の皮質に留めること | 腱を大腿骨の端の下をまわして外側へ通し、2 mm の孔で縫い留める (Gottschalk) | 一致 (全文、ドイツ語の総説) | [PMC11850428](https://pmc.ncbi.nlm.nih.gov/articles/PMC11850428/) | `transfemoral-amputation` |
 | 切断後の歩行で余分に要るエネルギー | 下腿 10〜40%、大腿 50〜65% | 一致 (全文) | [PMC10134094](https://pmc.ncbi.nlm.nih.gov/articles/PMC10134094/) | `transtibial-amputation` `transfemoral-amputation` |
 | 寛骨臼底突出の定義 | 腸骨坐骨線より内側へ、男性 3 mm・女性 6 mm 以上 | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/) | `protrusio-acetabuli` |
 | 寛骨臼底突出の程度 | 軽度 5 mm まで、中等度 6〜15 mm、高度 15 mm を超える | 一致 (全文) | [PMC9204237](https://pmc.ncbi.nlm.nih.gov/articles/PMC9204237/)・[PMC8061755](https://pmc.ncbi.nlm.nih.gov/articles/PMC8061755/) | `protrusio-acetabuli` |
 | 寛骨臼底突出の原因と性別 | 関節リウマチがもっとも多い。手術例の約 80% が女性 | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/) | `protrusio-acetabuli` |
 | 底突出の人工股関節の成績 | 骨移植とセメント固定のカップ 129 関節で、15 年の再置換なし 93.1% | 一致 (全文) | [PMC11432597](https://pmc.ncbi.nlm.nih.gov/articles/PMC11432597/) | `protrusio-hip-arthroplasty` |
 | 回転中心を戻すこと | 勧められる。内側に残っても固定がよければ差はなかったとする報告もある | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/)・[PMC9204237](https://pmc.ncbi.nlm.nih.gov/articles/PMC9204237/) | `protrusio-hip-arthroplasty` |
-| 底突出の股関節の脱臼 | 脱臼させにくく、頸部を先に切ることがある | 未照合 | — | `protrusio-hip-arthroplasty` `protrusio-acetabuli` |
+| 底突出の股関節の脱臼 | 脱臼させにくく、頸部を先に切ることがある | 一致 (全文) | [PMC10929539](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/)・[PMC10080900](https://pmc.ncbi.nlm.nih.gov/articles/PMC10080900/) | `protrusio-hip-arthroplasty` `protrusio-acetabuli` |
 | 先天性垂直距骨の頻度 | 1 万人の出生に 1 人。約半数はほかの病気に伴う | 一致 (全文) | [PMC10518251](https://pmc.ncbi.nlm.nih.gov/articles/PMC10518251/)・[PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) | `congenital-vertical-talus` |
 | 垂直距骨の診断 | 強く底屈した側面像で、距骨の軸と第1中足骨の角度が 30° を超える | 一致 (全文) | [PMC4837173](https://pmc.ncbi.nlm.nih.gov/articles/PMC4837173/) | `congenital-vertical-talus` `vertical-talus-dobbs` |
 | Dobbs 法のギプス | 7〜10 日ごとに巻き替え、4〜6 回 | 一致 (全文) | [PMC2739479](https://pmc.ncbi.nlm.nih.gov/articles/PMC2739479/) | `vertical-talus-dobbs` |
@@ -1178,10 +1178,10 @@
 | 頸肋切除の成績 | 第1肋骨を残した動脈型 10 例で 2 年後に再発なし。失敗は第1肋骨を切ると 24%、残すと 41% | 一致 (全文。後者の元の報告は未照合) | [PMC13231583](https://pmc.ncbi.nlm.nih.gov/articles/PMC13231583)、[PMC9293487](https://pmc.ncbi.nlm.nih.gov/articles/PMC9293487) | `cervical-rib-resection` |
 | 橈骨神経麻痺の腱移行術の組み合わせ | 円回内筋 → 短橈側手根伸筋、橈側 (か尺側) 手根屈筋 → 総指伸筋、長掌筋 → 移した長母指伸筋。手首を先に縫う | 一致 (全文) | [PMC7458847](https://pmc.ncbi.nlm.nih.gov/articles/PMC7458847)、[PMC5920251](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920251) | `radial-nerve-palsy-tendon-transfer` |
 | 同 成績 | 20 例で 6 か月までに握力と、手首・指の伸展の筋力が改善 | 一致 (全文) | [PMC5920251](https://pmc.ncbi.nlm.nih.gov/articles/PMC5920251) | `radial-nerve-palsy-tendon-transfer` |
-| 後骨間神経だけの麻痺 | 長橈側手根伸筋が残り、手首は橈側へ反る | 未照合 (教科書の一般的な記載) | | `radial-nerve-palsy-wrist-drop` |
+| 後骨間神経だけの麻痺 | 長橈側手根伸筋が残り、手首は橈側へ反る | 一致 (全文) | [PMC7888684](https://pmc.ncbi.nlm.nih.gov/articles/PMC7888684/)・[PMC4831403](https://pmc.ncbi.nlm.nih.gov/articles/PMC4831403/) | `radial-nerve-palsy-wrist-drop` |
 | 僧帽筋麻痺の原因 | 首のリンパ節の生検・頸部郭清など、手術による副神経の損傷が多い | 一致 (全文) | [PMC7587927](https://pmc.ncbi.nlm.nih.gov/articles/PMC7587927/)、[PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151/) | `trapezius-palsy-winging` |
 | 同 肩甲骨のずれと、浮きがはっきりする動き | 外側へずれる (前鋸筋の麻痺は内側)。横へ上げると増える (前鋸筋の麻痺は前へ上げると増える) | 一致 (全文) | [PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151/)、[PMC6136329](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136329/) | `trapezius-palsy-winging` `eden-lange-transfer` |
-| 同 上の角が下の角より外へ倒れる | — | 未照合 (教科書の一般的な記載) | | `trapezius-palsy-winging` `eden-lange-transfer` |
+| 同 上の角が下の角より外へ倒れる | — | 意見が分かれる (全文)。下の角が外へ回るとする総説もあるので 2026-12-25 に書き足した | [PMC2684151](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684151/)・[PMC10382883](https://pmc.ncbi.nlm.nih.gov/articles/PMC10382883/) | `trapezius-palsy-winging` `eden-lange-transfer` |
 | 同 神経の剥離・移植・縫合の時期 | 6〜12 か月以内 | 一致 (全文) | [PMC6136329](https://pmc.ncbi.nlm.nih.gov/articles/PMC6136329/) | `trapezius-palsy-winging` |
 | Eden-Lange 変法の付け方 | 肩甲挙筋を肩甲棘の外側・小菱形筋を中央・大菱形筋を内側。肩甲挙筋は肩峰のうしろ外側の角から 5 cm 内側 | 一致 (全文) | [PMC11933890](https://pmc.ncbi.nlm.nih.gov/articles/PMC11933890/) | `eden-lange-transfer` |
 | 同 成績 | 22 例。外転 71° → 118°、屈曲 102° → 150° | 一致 (全文。ほかの論文による引用) | [PMC11329012](https://pmc.ncbi.nlm.nih.gov/articles/PMC11329012/) | `eden-lange-transfer` |

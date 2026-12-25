@@ -644,7 +644,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     name_en: "Elastic nailing of a simple bone cyst (left humerus)",
     summary: "肘の上の外側から細くしなる釘を 2 本入れ、嚢腫を貫いて骨頭まで通す。骨を内側から支えながら、嚢腫の中の液の圧を逃がす。上腕骨を透かして前から見た図。",
     points: [
-      "骨折した嚢腫や、折れそうな大きな嚢腫で行う。骨折を支え、早くから腕を動かせる",
+      "骨折した嚢腫や、折れそうな大きな嚢腫で行う。骨折を支え、早くから腕を動かせるのが利点とされる。骨折のあとは 4 週ほど固定した報告もある",
       "嚢腫と髄腔をつなぎ、液の圧が下がった状態を保つことで治るのを助けると考えられている",
       "成績の幅は広い。ほぼ全例で治ったとするまとめがある一方、22 例の報告では完全に治ったのは 14%、効果があったのは 50% だった",
       "ほかに、経過をみる、ステロイドなどを注射する、掻き出して骨を詰める方法がある。掻爬と釘を組み合わせることもある",
@@ -666,7 +666,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       name: "Elastic nailing of a simple bone cyst (left humerus)",
       summary: "Two thin flexible nails are passed from the lateral side above the elbow, through the cyst and into the humeral head. They support the bone from inside and relieve the pressure of the fluid. The humerus is translucent and seen from the front.",
       points: [
-        "Done for a cyst that has fractured or a large one likely to break. It supports the fracture so that the arm can move early",
+        "Done for a cyst that has fractured or a large one likely to break. It supports the fracture and is said to let the arm move early, although one series immobilized fractured cases for about 4 weeks",
         "The nails join the cyst to the marrow canal. Keeping the pressure low is thought to help healing",
         "Results vary widely. One pooled review reported healing in almost all, while in a series of 22 only 14% healed completely and 50% responded",
         "Other choices are observation, injection of steroid or other agents, and curettage with bone graft. Curettage and nailing may be combined",
@@ -2645,7 +2645,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     summary: "僧帽筋は、首と背中から鎖骨と肩甲棘に付き、肩をつり上げている。副神経が傷んでこの筋が麻痺すると、肩が下がり、肩甲骨が外側へずれて浮く。",
     points: [
       "原因でいちばん多いのは手術。首のリンパ節の生検や、頸部郭清のときに副神経が傷つく",
-      "肩甲骨は外側へずれ、上の角が下の角より外へ倒れる。長胸神経麻痺では逆に内側へ寄る",
+      "肩甲骨は外側へずれ、上の角が下の角より外へ倒れる (下の角のほうが外へ回るとする文献もある)。長胸神経麻痺では逆に内側へ寄る",
       "浮き上がりは、腕を横へ上げるとはっきりする。長胸神経麻痺では前へ上げるとはっきりする",
       "肩が下がって首から腕への神経が引っぱられ、痛みやしびれが出ることもある",
       "神経の剥離・縫合・移植は、傷んでから 6〜12 か月以内なら試みることがある",
@@ -2664,7 +2664,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       summary: "Trapezius runs from the neck and back to the clavicle and the scapular spine and holds the shoulder up. When the accessory nerve is injured and the muscle is paralysed, the shoulder droops and the scapula slides outwards and lifts.",
       points: [
         "Surgery is the most common cause: the accessory nerve is injured during neck lymph node biopsy or neck dissection",
-        "The scapula slides outwards and its upper corner tips further out than its lower tip. In long thoracic nerve palsy it moves inwards instead",
+        "The scapula slides outwards and its upper corner tips further out than its lower tip (some authors describe the lower tip turning outwards instead). In long thoracic nerve palsy it moves inwards instead",
         "Winging shows most when the arm is raised sideways. In long thoracic nerve palsy it shows most when the arm is raised forwards",
         "The drooping shoulder can stretch the nerves from neck to arm, causing pain or numbness",
         "Freeing, suturing or grafting the nerve may be tried within 6–12 months of injury",

@@ -807,7 +807,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     points: [
       "14〜25 万人の出生に 1 人のまれな病気。神経線維腫症 1 型を伴うことが多い",
       "まわりの線維の組織が骨を吸収する細胞を増やし、骨を作る働きを弱めると考えられている",
-      "生まれたときから脛骨が前外側へ曲がっている。後内側への弯曲は自然に良くなることが多く、別の病気として扱う",
+      "生まれたときから脛骨が前外側へ曲がっている。後内側への弯曲は別の病気で、数年で自然に良くなるが、脚の長さの差が残って手術が要ることもある",
       "まだ折れていなければ、装具で骨折を防ぐのが基本",
       "腓骨も偽関節になることがあり、足首が外反する。脚の長さの差も出る",
     ],
@@ -827,7 +827,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       points: [
         "A rare condition, in 1 of 140,000–250,000 births. Many patients have neurofibromatosis type 1",
         "The fibrous tissue is thought to increase bone resorption and weaken bone formation",
-        "The tibia is bowed forwards and outwards from birth. Bowing backwards and inwards is a different condition that usually improves by itself",
+        "The tibia is bowed forwards and outwards from birth. Bowing backwards and inwards is a different condition. It improves by itself over a few years, but a leg-length difference may remain and need surgery",
         "As long as the bone has not broken, a brace is used to prevent a fracture",
         "The fibula may be affected as well, and the ankle then drifts into valgus. The leg also becomes shorter",
       ],
