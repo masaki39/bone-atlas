@@ -3234,6 +3234,30 @@ export function monteggiaFracture(side: Side, amount = 1): FractureSpec[] {
   ];
 }
 
+/**
+ * モンテジア骨折の Bado 分類。橈骨頭が I: 前、II: 後ろ、III: 外側へ外れ、IV: 前へ外れて橈骨も折れる。
+ * III 型だけは尺骨の折れる高さが肘に近い。動く量と高さは推定。
+ */
+export function badoFracture(side: Side, type: 0 | 1 | 2 | 3 | 4): FractureSpec[] {
+  if (type === 0) return [];
+  if (type === 1) return monteggiaFracture(side);
+  const frame = `ulna_${side}`;
+  const center: Vec3 = type === 3 ? [-17, 168, -10] : ULNA_CENTER;
+  const cut = through(ULNA_PROXIMAL, center);
+  const move: FragmentSpec = {
+    planes: [],
+    pivot: center,
+    ...(type === 2 ? { rotate: [-13, 0, 0] as Vec3, shift: [2, 7, -8] as Vec3 } : type === 3 ? { rotate: [0, 0, -12] as Vec3, shift: [9, 7, 0] as Vec3 } : { rotate: [-10, 0, 0] as Vec3, shift: [2, 9, -7] as Vec3 }),
+  };
+  // IV 型の橈骨の近位: 橈骨頭が前へ外れる
+  const head: FragmentSpec = { planes: [cut], pivot: [0, 112, 0], rotate: [12, 0, 0], shift: [0, 5, 8] };
+  return [
+    { bone: `ulna_${side}`, fragments: [{ planes: [cut] }, move] },
+    { bone: `radius_${side}`, frame, fragments: type === 4 ? [head, move] : [move] },
+    ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [move] })),
+  ];
+}
+
 /** 前腕の回旋の軸 (肘の局所座標): 橈骨頭の中心と、尺骨頭へ向かう向き */
 export const FOREARM_AXIS = { head: [23.2, -12.5, 11.9] as Vec3, dir: normalize([14.1, -216.7, 43.5]) as Vec3 };
 
@@ -4118,6 +4142,18 @@ export function supracondylarFracture(side: Side, m: { back?: number; medial?: n
     { bone: `humerus_${side}`, frame, fragments: [{ planes: [SUPRACONDYLAR] }, move] },
     ...["ulna", "radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [move] })),
   ];
+}
+
+/**
+ * 上腕骨顆上骨折の Gartland 分類 (伸展型)。I: ずれなし、2: IIA (後ろの皮質がつながり、後ろへ倒れる)、3: IIB (ねじれも加わる)、4: III (離れる)。
+ * 角度とずれは推定。
+ */
+export function gartlandFracture(side: Side, type: 1 | 2 | 3 | 4): FractureSpec[] {
+  if (type === 4) return supracondylarFracture(side, { back: 14, medial: 6, up: 7, extend: 18 });
+  // 後ろの皮質のふち (蝶番)
+  const hinge: Local = [0, 34, -10];
+  const move: FragmentSpec = { planes: [], pivot: hinge, rotate: type === 1 ? [0, 0, 0] : [18, type === 3 ? -14 : 0, 0], shift: type === 1 ? [0, -0.8, 0] : type === 3 ? [-3, 0, -2] : [0, 0, 0] };
+  return supracondylarFracture(side).map((f, i) => ({ ...f, fragments: i ? [move] : [f.fragments[0], move] }));
 }
 
 /** 内反肘と矯正骨切り。角度・曲がる範囲・内側の支点・くさびの面。pipeline/cubitus_varus.py と同じ (推定) */

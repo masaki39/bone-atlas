@@ -123,6 +123,22 @@ const HIGH_GRADE_L5: SceneSpec = {
   overlays: ["pelvic"],
 };
 
+/**
+ * Meyerding 分類 (L5/S)。0 はすべりなし。L5 の前傾・骨盤の後傾は推定。すべりの値は骨を動かす量で、測ったすべり率は 15・38・63・88・112% になる
+ * (このモデルは正常でも -22% と測れるため、動かす量とは一致しない)。
+ */
+const MEYERDING_SLIP = [0, 35, 54, 71, 87, 90];
+const meyerding = (grade: 0 | 1 | 2 | 3 | 4 | 5): SceneSpec => {
+  const slip = MEYERDING_SLIP[grade];
+  const tilt = [0, 0, 6, 20, 32, 50][grade];
+  return {
+    pose: mergePoses(spondylolisthesis("L5", slip), discHeight("L5", [0, -0.2, -0.4, -0.45, -0.5, -0.9][grade]), { pelvicTilt: -0.55 * tilt, joints: { L5: { flexion: tilt } } }, changeLordosis(0.9 * tilt, "L1", "L5", "uniform")),
+    cuts: [{ bone: "L5", kind: "parsDefect" }],
+    soft: { degenerated: ["L5"] },
+    overlays: ["meyerding"],
+  };
+};
+
 const BURST_L1_SEVERE: SceneSpec = {
   pose: { joints: { T12: { flexion: 8 } } },
   morphs: [{ bone: "L1", kind: "burst", amount: 0.5, retropulsion: 8 }],
@@ -916,6 +932,38 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["L5 tilt (24°), pelvic retroversion (16°) and lordosis added above the slip (26°)", "Rounding of the sacral dome and wedging of L5, typical of this disease, are not modelled; the model's PI is ordinary, not high", "Before the slip this model already reads about −22% at L5/S1, so the displacement drawn is larger than the measured slip"],
     },
     assumptions: ["L5 の前傾 (24°)、骨盤の後傾 (16°)、すべりの上で増やした前弯 (26°)", "この疾患に特徴的な仙骨上縁の円形化と L5 の台形化は作っていない。骨格の PI も高くなく、ふつうの値", "この骨格はすべりのない状態でも L5/S1 のすべり率が約 −22% と出る。描いた移動量は計測値より大きい"],
+  },
+  {
+    id: "meyerding-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Meyerding 分類 (腰椎すべり症、L5/S1)",
+    name_en: "Meyerding classification of spondylolisthesis (L5/S1)",
+    summary: "下の椎体の上面を前後に 4 等分し、上の椎体のうしろの角がどこまで前へずれたかで 5 段階に分ける。正中の断面を左から見た図で、青が仙骨の上面の目盛り、黄色が L5 のうしろの角の位置。",
+    points: ["I 度は 25% まで、II 度は 50% まで、III 度は 75% まで、IV 度は 100% まで", "V 度は 100% を超え、L5 が仙骨の前へ落ちる (脊椎下垂症)。もとの分類の 4 段階のあとに加えられた", "III 度以上 (50% を超えるすべり) を高度すべりと呼ぶ", "高度すべりでは L5 が前へ傾き、骨盤が後ろへ傾いて、すべりの上の前弯が増えやすい", "度は前へのずれだけを表す。傾き (すべり角)、骨盤の形、神経の症状は別に見る"],
+    groups: LUMBAR,
+    focus: ["L3_sup_ant", "L4_inf_post", "S1_sup_ant", "S1_sup_post", "S1_screw_tip_L", "L5_inf_post"],
+    section: { landmark: "S1_sup_ant", plane: "sagittal", fill: true },
+    view: "left",
+    measures: [L.segmentalLordosis("L5")],
+    before: meyerding(0),
+    steps: () => ([1, 2, 3, 4] as const).map(meyerding),
+    after: meyerding(5),
+    stepLabels: ["I 度", "II 度", "III 度", "IV 度", "V 度 (脱落)"],
+    beforeLabel: "すべりなし",
+    afterLabel: "V 度",
+    assumptions: ["度を並べて見せるための図で、すべりが必ず V 度まで進むという意味ではない", "図に書いたすべり率は、画面の骨で測った値。上の「すべり」の値は骨を動かした量で、このモデルでは正常でも L5 のうしろの角が少し後ろにあるため、2 つは一致しない", "L5 の前傾 (最大 50°)、骨盤の後傾 (最大約 28°)、すべりの上で増やした前弯", "仙骨の上面が丸くなる変化と L5 の台形化は描いていない。引き伸ばされた椎間板の形は模式"],
+    en: {
+      name: "Meyerding classification of spondylolisthesis (L5/S1)",
+      summary: "The top of the vertebra below is divided into four equal parts, and the slip is graded by how far the back corner of the vertebra above has moved forward. This is a midline section seen from the left: the blue scale marks the top of the sacrum and the yellow line marks the back corner of L5.",
+      points: ["Grade I is up to 25%, grade II up to 50%, grade III up to 75% and grade IV up to 100%", "Grade V is over 100%: L5 drops in front of the sacrum (spondyloptosis). It was added to the original four grades", "Grade III and above, a slip of more than 50%, is called high-grade", "In high-grade slips L5 tends to tip forward, the pelvis tilts backward and the lordosis above the slip increases", "The grade describes forward shift only. The slip angle, pelvic shape and nerve symptoms are assessed separately"],
+      steps: ["Grade I", "Grade II", "Grade III", "Grade IV", "Grade V (spondyloptosis)"],
+      beforeLabel: "No slip",
+      afterLabel: "Grade V",
+      assumptions: ["The grades are shown side by side; a slip does not always progress to grade V", "The slip percentage in the picture is measured on the bones shown. The slip value listed above is the distance the bone was moved. In this model the back corner of L5 sits slightly behind that of S1 even without a slip, so the two differ", "The forward tilt of L5 (up to 50°), backward tilt of the pelvis (up to about 28°) and lordosis added above the slip", "Rounding of the top of the sacrum and wedging of L5 are not drawn. The shape of the stretched disc is schematic"],
+    },
   },
   {
     id: "adjacent-segment-disease",

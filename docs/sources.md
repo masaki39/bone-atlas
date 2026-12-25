@@ -1460,6 +1460,10 @@
 | 屈指症の手術 | 目安は 30° を超える、または 60° に達した固定した曲がり。術後 4 週から自分で動かし、夜の装具を 6 か月。良い例でも曲げが平均 15° 減る | 一致 (60° と術後は全文、30° は検索の抜粋) | [PMC10221293](https://pmc.ncbi.nlm.nih.gov/articles/PMC10221293/)・[PMC7850255](https://pmc.ncbi.nlm.nih.gov/articles/PMC7850255/) | `camptodactyly-release` |
 | 巨指症 | 上肢の先天異常の 1% 未満、静止型はほぼ 1.5 倍、進行型は速く大きくなる。PIK3CA などの体細胞の変異、手根管症候群 | 一致 (全文) | [PMC9020273](https://pmc.ncbi.nlm.nih.gov/articles/PMC9020273/)・[PMC10742781](https://pmc.ncbi.nlm.nih.gov/articles/PMC10742781/) | `macrodactyly` |
 | 指の変形の図の形 | 屈指の角度 58° と術後 12°、腱の通り道、進行型の大きさ (1.6・1.8 倍) と曲がり 20° | 推定 | — | `camptodactyly` `camptodactyly-release` `macrodactyly` |
+| Meyerding 分類 | 上面を 4 等分し、25・50・75・100% で I〜IV 度、100% 超が V 度。III 度以上が高度すべり | III 度以上が高度は一致 (全文)。各度の境と V 度は検索の抜粋。原著 (Meyerding 1932) と、V 度があとから加えられたことは未照合 | [PMC10823803](https://pmc.ncbi.nlm.nih.gov/articles/PMC10823803/)・[PMC8561152](https://pmc.ncbi.nlm.nih.gov/articles/PMC8561152/)・[PMC7170696](https://pmc.ncbi.nlm.nih.gov/articles/PMC7170696/) | `meyerding-classification` |
+| Gartland 分類 | I 型はずれなし、II 型はうしろの皮質がつながる (IIA・IIB は Wilkins がねじれの有無で分けた)、III 型は完全なずれ、IV 型は骨膜の全周の断裂で手術中に分かる | 一致 (全文。Leitch の論文の年は、文献一覧の 2006 年とした)。原著 (Gartland 1959) は未照合 | [PMC6335593](https://pmc.ncbi.nlm.nih.gov/articles/PMC6335593/)・[PMC8233294](https://pmc.ncbi.nlm.nih.gov/articles/PMC8233294/)・[PMC12110452](https://pmc.ncbi.nlm.nih.gov/articles/PMC12110452/) | `gartland-classification` |
+| Bado 分類 | 前・後ろ・外側・前と橈骨骨折の 4 型。成人 651 例で I 型 30.5%・II 型 60.4%・III 型 5.1%・IV 型 3.1%、小児 696 例で 375・31・193・32 例 | 一致 (全文)。原著 (Bado 1967) は未照合 | [PMC10293342](https://pmc.ncbi.nlm.nih.gov/articles/PMC10293342/)・[PMC12547934](https://pmc.ncbi.nlm.nih.gov/articles/PMC12547934/)・[PMC6343569](https://pmc.ncbi.nlm.nih.gov/articles/PMC6343569/) | `monteggia-bado-classification` |
+| 3 つの分類の図の形 | すべりに伴う L5 の前傾と骨盤の後傾、顆上骨折の角度とずれ、モンテジア骨折の高さと橈骨頭の動き | 推定 | — | `meyerding-classification` `gartland-classification` `monteggia-bado-classification` |
 
 ## 作者が確認した推定値
 

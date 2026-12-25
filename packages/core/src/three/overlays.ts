@@ -1,4 +1,4 @@
-import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
 import { fromLocal } from "../anatomy";
 import { ao31AFracture, FEMORAL_LEAN, LATERAL_WALL, lateralWallEnd, lateralWallThickness, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
@@ -449,6 +449,40 @@ export function addKleinOverlay(viewer: AtlasViewer, side: Side): () => void {
   return () => {
     viewer.removeOverlay("klein");
     viewer.removeLabel("Klein");
+  };
+}
+
+/** Meyerding 分類の目盛り。S1 の上面を前後に 4 等分した線と、L5 の下面のうしろの角から S1 の上面へ下ろした線。すべり率も書く。正中の断面の上に描く。 */
+export function addMeyerdingOverlay(viewer: AtlasViewer): () => void {
+  const x = viewer.lookup("S1_sup_ant")[0] - 0.4;
+  const out = (p: Vec3): Vec3 => [x, p[1], p[2]];
+  const along = (g: PointLookup, t: number): Vec3 => add(g("S1_sup_post"), scale(sub(g("S1_sup_ant"), g("S1_sup_post")), t));
+  /** 上面に垂直で下向き */
+  const down = (g: PointLookup): Vec3 => {
+    const e = normalize(sub(g("S1_sup_ant"), g("S1_sup_post")));
+    return normalize([0, -e[2], e[1]]);
+  };
+  const at = (g: PointLookup, t: number, d: number): Vec3 => out(add(along(g, t), scale(down(g), d)));
+  const ids: string[] = [];
+  const line = (id: string, pts: (g: PointLookup) => Vec3[], opts: { color: number; width?: number }) => {
+    viewer.addOverlay(id, pts, opts);
+    ids.push(id);
+  };
+  line("meyerding-base", (g) => [at(g, 0, 0), at(g, 1.3, 0)], { color: COLORS.SS });
+  for (const q of [0, 1, 2, 3, 4]) line(`meyerding-${q}`, (g) => [at(g, q / 4, 0), at(g, q / 4, 7)], { color: COLORS.SS });
+  line("meyerding-slip", (g) => {
+    const [s, l, n] = [g("S1_sup_post"), g("L5_inf_post"), down(g)];
+    const v = sub(l, s);
+    return [out(l), out(sub(l, scale(n, v[0] * n[0] + v[1] * n[1] + v[2] * n[2])))];
+  }, { color: 0xffd666, width: 4 });
+  viewer.addLabel("Meyerding", (g) => at(g, 1.4, 34), (g) => {
+    const slip = slipPercent(g, "L5");
+    const ja = viewer.locale === "ja";
+    return slip < SLIP_NOISE ? (ja ? "すべりなし" : "No slip") : `${meyerdingGrade(slip, viewer.locale)} (${slip.toFixed(0)}%)`;
+  }, undefined, (g) => at(g, 1, 0));
+  return () => {
+    for (const x of ids) viewer.removeOverlay(x);
+    viewer.removeLabel("Meyerding");
   };
 }
 
