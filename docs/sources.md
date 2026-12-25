@@ -1464,6 +1464,10 @@
 | Gartland 分類 | I 型はずれなし、II 型はうしろの皮質がつながる (IIA・IIB は Wilkins がねじれの有無で分けた)、III 型は完全なずれ、IV 型は骨膜の全周の断裂で手術中に分かる | 一致 (全文。Leitch の論文の年は、文献一覧の 2006 年とした)。原著 (Gartland 1959) は未照合 | [PMC6335593](https://pmc.ncbi.nlm.nih.gov/articles/PMC6335593/)・[PMC8233294](https://pmc.ncbi.nlm.nih.gov/articles/PMC8233294/)・[PMC12110452](https://pmc.ncbi.nlm.nih.gov/articles/PMC12110452/) | `gartland-classification` |
 | Bado 分類 | 前・後ろ・外側・前と橈骨骨折の 4 型。成人 651 例で I 型 30.5%・II 型 60.4%・III 型 5.1%・IV 型 3.1%、小児 696 例で 375・31・193・32 例 | 一致 (全文)。原著 (Bado 1967) は未照合 | [PMC10293342](https://pmc.ncbi.nlm.nih.gov/articles/PMC10293342/)・[PMC12547934](https://pmc.ncbi.nlm.nih.gov/articles/PMC12547934/)・[PMC6343569](https://pmc.ncbi.nlm.nih.gov/articles/PMC6343569/) | `monteggia-bado-classification` |
 | 3 つの分類の図の形 | すべりに伴う L5 の前傾と骨盤の後傾、顆上骨折の角度とずれ、モンテジア骨折の高さと橈骨頭の動き | 推定 | — | `meyerding-classification` `gartland-classification` `monteggia-bado-classification` |
+| Vancouver 分類 | A 転子部 (AG・AL)、B ステムのまわり (1〜3)、C ステムより遠く。B は術後の骨折の最大 80%、AG は 2 cm 未満なら保存、B1 とみた 20% が手術中にゆるみあり | 一致 (全文)。原著 (Duncan と Masri 1995) は未照合 | [PMC9096211](https://pmc.ncbi.nlm.nih.gov/articles/PMC9096211/)・[PMC12757879](https://pmc.ncbi.nlm.nih.gov/articles/PMC12757879/)・[PMC7845569](https://pmc.ncbi.nlm.nih.gov/articles/PMC7845569/) | `vancouver-classification` |
+| Pipkin 分類の内訳と成績 | 50 人で I 36%・II 20%・III 16%・IV 28%。III 型は少なく、固定の失敗と骨頭壊死が多い。1957 年に 24 人・25 骨折から | 一致 (全文)。原著 (Pipkin 1957) は未照合 | [PMC12974760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12974760/)・[PMC10116746](https://pmc.ncbi.nlm.nih.gov/articles/PMC10116746/) | `pipkin-classification` |
+| Crowe 分類 | 骨頭の直径の 50・75・100%、骨盤の高さの 10・15・20% で 4 型。涙痕を結ぶ線から骨頭と頸部の境までを測る。IV 型では大腿骨の短縮骨切り | 一致 (全文)。原著 (Crowe 1979) は未照合 | [PMC13326721](https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/)・[PMC8787940](https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/)・[PMC10235187](https://pmc.ncbi.nlm.nih.gov/articles/PMC10235187/) | `crowe-classification` |
+| 股関節の 3 つの分類の図の形 | 骨折線の位置と骨片のずれ、Crowe の各型のずれの例 (30・62・88・130%) と外側・後ろへのずれ | 推定 | — | `vancouver-classification` `pipkin-classification` `crowe-classification` |
 
 ## 作者が確認した推定値
 

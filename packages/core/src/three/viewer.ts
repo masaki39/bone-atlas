@@ -29,7 +29,7 @@ import {
   addPauwelsOverlays,
   addLateralWallOverlays,
   addTipApexOverlays,
-  addCenterEdgeOverlays, addAlphaOverlay, addIlioischialOverlay, addKleinOverlay, addMeyerdingOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
+  addCenterEdgeOverlays, addAlphaOverlay, addIlioischialOverlay, addKleinOverlay, addMeyerdingOverlay, addCroweOverlay, addRadiocapitellarOverlay, addHumeralLineOverlay,
   addBoehlerOverlays,
   addAcromiohumeralOverlay, addCoracoclavicularOverlay,
   addHalluxOverlays,
@@ -1003,6 +1003,8 @@ export class AtlasViewer {
         return addKleinOverlay(this, "L");
       case "meyerding":
         return addMeyerdingOverlay(this);
+      case "croweL":
+        return addCroweOverlay(this, "L");
       case "radiocapitellarL":
         return addRadiocapitellarOverlay(this, "L");
       case "humeralLineL":

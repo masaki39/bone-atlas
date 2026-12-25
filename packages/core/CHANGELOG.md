@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `vancouver-classification`, `pipkin-classification` and `crowe-classification`, the `croweL` overlay, and `proximal` on `hipStem` / `hipHead`.
 - Classification cases `meyerding-classification`, `gartland-classification` and `monteggia-bado-classification`, and the `meyerding` overlay.
 - `camptodactyly`, `camptodactyly-release` and `macrodactyly`.
 - `cleft-hand` and `cleft-hand-reconstruction`: an absent middle ray and index transposition (Snow–Littler).

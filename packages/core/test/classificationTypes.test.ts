@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, gartlandFracture, moveFragment } from "../src/fracture";
+import { badoFracture, gartlandFracture, moveFragment, vancouverFracture } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -29,5 +29,18 @@ describe("型を並べる分類", () => {
     expect(at(2)).toBeLessThan(1);
     expect(at(3)).toBeLessThan(5);
     expect(at(4)).toBeGreaterThan(10);
+  });
+  it("Crowe 分類の各段階は、骨頭の上へのずれがその型の範囲に入る", () => {
+    const up = scenarioStages(SCENARIO_BY_ID["crowe-classification"]).map((s) => {
+      const f = s.fractures!.find((x) => x.bone === "femur_L")!.fragments[0];
+      return (100 * f.shift![1]) / (2 * Number(atlas.landmark("femoral_head_center_L").meta!.radius));
+    });
+    [[0, 0], [1, 49], [51, 74], [76, 99], [101, 200]].forEach(([lo, hi], i) => {
+      expect(up[i]).toBeGreaterThanOrEqual(lo);
+      expect(up[i]).toBeLessThanOrEqual(hi);
+    });
+  });
+  it("Vancouver 分類では、ゆるんでいないステムの付く近位の骨片が動かない", () => {
+    for (const t of ["AG", "AL", "B1", "C"] as const) expect(vancouverFracture("L", t).fragments.at(-1)).toEqual({ planes: [] });
   });
 });
