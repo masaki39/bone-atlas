@@ -6146,6 +6146,38 @@ export function allmanFracture(side: Side, group: AllmanGroup): FractureSpec[] {
   ];
 }
 
+export type RobinsonType = "1A1" | "1B1" | "2A1" | "2A2" | "2B1" | "2B2" | "3A1" | "3B1";
+const clavicleCut = (level: number): CutPlane => (level > 40 ? { n: [-1, 0, 0], k: -level } : { n: [-0.9, 0.2, 0.387], k: -0.9 * level });
+/**
+ * 鎖骨骨折の Robinson (Edinburgh) 分類のうち、関節にかからない 8 つの型。1: 内側 1/5、2: 中央 3/5、3: 外側 1/5。A は皮質が接し、B は離れる。
+ * 黄色は外側の骨片、青は間の骨片 (2B2)。tilt: 内側の骨片が胸鎖関節を中心に上がる角度 (度)、shift: 外側の骨片のずれ (mm)。位置とずれは推定
+ */
+export const ROBINSON: Record<RobinsonType, { level: number; tilt: number; shift: Local; bend?: number }> = {
+  "1A1": { level: -52, tilt: 0, shift: [1, 0, 0] },
+  "1B1": { level: -52, tilt: 14, shift: [-4, -12, 4] },
+  "2A1": { level: 0, tilt: 0, shift: [1, 0, 0] },
+  "2A2": { level: 0, tilt: 11, shift: [0, 0, 0], bend: -11 },
+  "2B1": { level: 0, tilt: 8, shift: [-12, -10, 4] },
+  "2B2": { level: -18, tilt: 10, shift: [-12, -12, 4] },
+  "3A1": { level: 56, tilt: 0, shift: [1, 0, 0] },
+  "3B1": { level: 56, tilt: 6, shift: [-2, -5, 1] },
+};
+export function robinsonFracture(side: Side, type: RobinsonType): FractureSpec[] {
+  const { level, tilt, shift, bend } = ROBINSON[type];
+  const frame = `clavicle_${side}`;
+  return [
+    {
+      bone: frame,
+      fragments: [
+        { planes: [clavicleCut(level)], pivot: [-72, 0, 0], rotate: [0, 0, tilt] },
+        ...(type === "2B2" ? [{ planes: [clavicleCut(18)], pivot: [0, 0, 0] as Local, rotate: [0, 0, -32] as Local, shift: [-7, 0, 3] as Local, tint: MASON_TINTS[1] }] : []),
+        { planes: [], pivot: [75, 0, 0], rotate: [0, 0, bend ?? 0], shift, tint: MASON_TINTS[0] },
+      ],
+    },
+    ...["scapula", "humerus"].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift }] })),
+  ];
+}
+
 export type DistalClavicleType = "I" | "IIA" | "IIB" | "IIC" | "III" | "V";
 /** 鎖骨遠位端骨折の折れる位置 (l)。円錐靱帯の付着が 40〜43、菱形靱帯が 49〜58、肩鎖関節が 75 あたり (推定) */
 export const DISTAL_CLAVICLE_LEVEL: Record<Exclude<DistalClavicleType, "III">, number> = { I: 62, IIA: 33, IIB: 46.5, IIC: 62, V: 62 };

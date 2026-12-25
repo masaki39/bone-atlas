@@ -13,6 +13,7 @@ import { classifyPointAll, cutTree, DOOR_GAP, laminaHinge, laminoplastyHinges, m
 import { refineMesh } from "../refine";
 import { lerpPose, type Pose } from "../pose";
 import { handBetween } from "../radialPalsy";
+import { fingerBetween } from "../swanNeck";
 import { kneeBetween } from "../kneeContracture";
 import { triggerThumbBetween } from "../triggerThumb";
 import { bendPoint, fractureTree, fracturedPoint, fragmentAt, fragmentIndex, lerpFractures, type FractureShapes, fractureAxes, moveFragment } from "../fracture";
@@ -909,7 +910,7 @@ export class AtlasViewer {
       return { ...c, angle: fa + (ta - fa) * e, displacement: fd + (td - fd) * e };
     });
     this.applyCutAngles(cuts);
-    const hand = handBetween(a.from, a.to, e);
+    const hand = [...handBetween(a.from, a.to, e), ...fingerBetween(a.from, a.to, e)];
     const fractures = lerpFractures(a.from.fractures ?? [], a.to.fractures ?? [], e, this.shapes).map((x) => hand.find((h) => h.bone === x.bone) ?? x);
     // 骨の曲がりが変わる間は、形から作り直す
     const now = (x: FractureSpec) => this.fractures.find((y) => y.bone === x.bone);

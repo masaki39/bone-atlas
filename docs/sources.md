@@ -1616,6 +1616,10 @@
 | 外反母趾の重症度の区分 | 正常 15/9 未満、軽度 20/11 未満、中等度 20〜40/11〜16、重度 40/16 超 (HVA/IMA、度)。手術の選び方 | 一致 (全文) | [PMC8696753](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696753/) | `hallux-valgus-classification` |
 | 外反母趾の区分のばらつき | 46 研究で境の値が大きく違い、IMA 14° はどの区分にもなりうる | 一致 (全文) | [PMC11582200](https://pmc.ncbi.nlm.nih.gov/articles/PMC11582200/) | `hallux-valgus-classification` |
 | AO/OTA 12・外反母趾の重症度の図の形 | 骨折の高さ・骨片の形、中足骨と母趾を回す角度 | 推定 | — | `ao-12-classification` `hallux-valgus-classification` |
+| 鎖骨の Robinson 分類 | 1A1〜3B2 の定義 (場所・皮質の接触・関節・分節) | 一致 (全文)。原著は未照合 | [PMC5312264](https://pmc.ncbi.nlm.nih.gov/articles/PMC5312264/) [PMC3728778](https://pmc.ncbi.nlm.nih.gov/articles/PMC3728778/) | `robinson-clavicle-classification` |
+| 鎖骨骨折の型の割合 | 2422 例で中央 65%・外側 30%・内側 4.5%、2B1 が 28%。手術例の 73% が 2B1・2B2 | 一致 (全文) | [PMC5312264](https://pmc.ncbi.nlm.nih.gov/articles/PMC5312264/) | `robinson-clavicle-classification` |
+| スワンネック変形の Nalebuff 分類 | I はどの向きでも曲がる、II は MP 関節の向きによる、III はどの向きでも曲がりにくい、IV は関節の破壊。型ごとの治療 | 一致 (抜粋)。教育サイトの要約だけで、原著と総説の本文は未照合 | [Physiopedia](https://www.physio-pedia.com/Swan-Neck_Deformity) [OrthoNet](https://www.orthonet.on.ca/core-topics/hand-and-wrist-topics/ra-finger-deformities/) | `nalebuff-swan-neck-classification` |
+| Robinson・Nalebuff の図の形 | 骨折の位置とずれ、指の関節の角度、関節の破壊の表し方 | 推定 | — | `robinson-clavicle-classification` `nalebuff-swan-neck-classification` |
 
 ## 作者が確認した推定値
 

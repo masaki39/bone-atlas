@@ -1,3 +1,5 @@
+import { NALEBUFF, nalebuffFinger, fingerBetween, fingerPosture } from "../src/swanNeck";
+import { ROBINSON, robinsonFracture } from "../src/fracture";
 import { MEASURES } from "../src/measures";
 import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
@@ -753,5 +755,20 @@ describe("型を並べる分類", () => {
       const [a, b, c, d] = range[i];
       expect(hva > a && hva < b && ima > c && ima < d).toBe(true);
     });
+  });
+  it("Robinson 分類: 内側と外側の骨折は端の 1/5、中央は残りの 3/5 にあり、分節は 2B2 だけ", () => {
+    for (const [type, { level }] of Object.entries(ROBINSON)) {
+      const at = (level + 72) / 152;
+      expect(type[0]).toBe(at < 0.2 ? "1" : at > 0.8 ? "3" : "2");
+      expect(robinsonFracture("L", type as keyof typeof ROBINSON)[0].fragments).toHaveLength(type === "2B2" ? 3 : 2);
+    }
+  });
+  it("Nalebuff 分類: II 型は MP 関節を曲げたときだけ PIP 関節が曲がり、途中の角度は 2 つの間になる", () => {
+    expect(NALEBUFF["II-bent"].pip - NALEBUFF["II-straight"].pip).toBeGreaterThan(45);
+    expect(NALEBUFF.III.pip).toBeLessThan(0);
+    const [a, b] = [nalebuffFinger("L", "rest"), nalebuffFinger("L", "I")];
+    expect(fingerBetween(a, b, 1)).toEqual(b.fractures);
+    expect(fingerBetween(a, b, 0.5)).toEqual(fingerPosture({ ...a.finger!, posture: { wrist: 0, mp: -15, pip: 14, dip: 35 } }));
+    expect(fingerBetween(a, {}, 0.5)).toEqual([]);
   });
 });
