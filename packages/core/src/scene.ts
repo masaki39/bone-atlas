@@ -567,6 +567,7 @@ export type ImplantSpec =
   | { kind: "radiusPhysisPin"; side: Side; index: 1 | 2 } // 橈骨遠位骨端線損傷を茎状突起から留める鋼線
   | { kind: "lateralCondylePin"; side: Side; index: 1 | 2 } // 上腕骨外側顆骨折を外側から留める鋼線。1: 斜め上へ、2: 滑車へ
   | { kind: "rolandoPlate" | "rolandoScrews"; side: Side } // ローランド骨折の T 字プレート (骨幹のスクリュー付き) / 関節面の 2 つの骨片を寄せるスクリュー
+  | { kind: "cleftWires"; side: Side } // 裂手で中指の位置へ移した示指の中手骨を留める 2 本の鋼線
   | { kind: "pollexWire"; side: Side } // 示指の母指化術で、中手骨の底から骨頭を通り基節骨へ入る鋼線
   | { kind: "polydactylyWire"; side: Side } // 母指多指症の再建で、母指の先から第1中手骨へ通す鋼線
   | { kind: "bennettWire"; side: Side; index: 1 | 2 } // ベネット骨折の鋼線。1: 第1中手骨から大菱形骨へ、2: 第1中手骨から第2中手骨へ
