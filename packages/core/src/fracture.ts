@@ -2215,6 +2215,44 @@ export function ao2r3Fracture(side: Side, type: Ao2r3Type): FractureSpec[] {
   return [{ bone: `radius_${side}`, fragments: radius }, ...(hand ? HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [{ planes: [], ...hand }] })) : [])];
 }
 
+export type FernandezType = 1 | 2 | 3 | 4 | 5;
+/** 関節面が押しつぶされて沈んだ骨片の色 */
+export const FERNANDEZ_DEPRESSED = "#d9534f";
+/**
+ * 橈骨遠位端骨折の Fernandez 分類。骨を折った力で分ける。1: 骨幹端の曲げ (背側へ倒れる形)、2: 関節面のせん断 (掌側の縁)、
+ * 3: 関節面の圧迫 (月状骨の面が沈む)、4: 靱帯の付着部の裂離と橈骨手根関節の脱臼、5: 高エネルギーの複合。1・2・5 の橈骨は AO/OTA の図と同じ形。
+ * 骨片のずれは推定
+ */
+export function fernandezFracture(side: Side, type: FernandezType): FractureSpec[] {
+  const [RADIAL] = AO_2R3_TINTS;
+  const styloid = (move: Omit<FragmentSpec, "planes">): FractureSpec => ({ bone: `ulna_${side}`, frame: `radius_${side}`, fragments: [{ planes: [{ n: [0, -1, 0], k: 42.3 }, { n: [-1, 0, 0], k: 24 }], ...move, tint: RADIAL }, { planes: [] }] });
+  const hand = (move: Omit<FragmentSpec, "planes">): FractureSpec[] => HAND_BONES.map((b) => ({ bone: `${b}_${side}`, fragments: [{ planes: [], ...move }] }));
+  if (type === 1) return ao2r3Fracture(side, "A2");
+  if (type === 2) return ao2r3Fracture(side, "B3");
+  if (type === 3) {
+    // 月状骨の面が近位へ沈み、舟状骨の面の骨片が外へ開く。手はすこし近位へ落ち込む
+    return [
+      {
+        bone: `radius_${side}`,
+        fragments: [
+          { planes: [{ n: [-1, 0, 0], k: -FOSSA_SPLIT }, { n: [0, -1, 0], k: 23 }], shift: [0, 5.5, 0], tint: FERNANDEZ_DEPRESSED },
+          // 押しつぶされて無くなった海綿骨
+          { planes: [{ n: [-1, 0, 0], k: -FOSSA_SPLIT }, { n: [0, -1, 0], k: 17.5 }], removed: true },
+          { planes: [RADIAL_STYLOID], pivot: [10, -26, 3], rotate: [0, 0, 6], shift: [2.5, 1.5, 0], tint: RADIAL },
+          { planes: [] },
+        ],
+      },
+      ...hand({ shift: [0, 2.5, 0] }),
+    ];
+  }
+  if (type === 4) {
+    const move: Omit<FragmentSpec, "planes"> = { pivot: [0, -28, 0], rotate: [8, 0, 0], shift: [2, 7, -17] };
+    return [{ bone: `radius_${side}`, fragments: [{ planes: [{ n: RADIAL_STYLOID.n, k: 31 }], ...move, tint: RADIAL }, { planes: [] }] }, styloid(move), ...hand(move)];
+  }
+  // 骨幹端と関節面の粉砕に、尺骨の茎状突起の骨折と、手全体の橈側・背側へのずれが加わる
+  return [...ao2r3Fracture(side, "C3"), styloid({ shift: [-1.5, -2.5, -2] })];
+}
+
 /** 変形治癒した橈骨遠位端で、つぶれて無くなった骨の下の面と、掌側の皮質の支点。pipeline/radius_malunion.py の DORSAL・SHORT・HINGE と同じ (推定) */
 const MALUNION = { dorsal: 30, short: 2 };
 const MALUNION_HINGE: Local = [0, -22.87, 9];

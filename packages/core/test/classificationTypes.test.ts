@@ -1,6 +1,6 @@
 import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
-import { haraguchiFracture } from "../src/fracture";
+import { fernandezFracture, haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
 import { CATTERALL_EXTENT } from "../src/fracture";
 import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
@@ -687,5 +687,17 @@ describe("型を並べる分類", () => {
     expect(at(2)).toEqual([false, false, false, false]);
     expect(at(3)).toEqual([false, false, false, false]);
     expect(polygonArea(foramenSection(3).root)).toBeLessThan(0.6 * polygonArea(foramenSection(2).root));
+  });
+  it("Fernandez 分類: IV 型は手が背側へ外れ、尺骨の茎状突起の骨折は IV と V だけ", () => {
+    const of = ([1, 2, 3, 4, 5] as const).map((t) => fernandezFracture("L", t));
+    expect(of.map((x) => x.some((f) => f.bone === "ulna_L"))).toEqual([false, false, false, true, true]);
+    const back = of.map((x) => x.find((f) => f.bone === "lunate_L")?.fragments[0].shift?.[2] ?? 0);
+    expect(Math.min(...back)).toBe(back[3]);
+    expect(back[1]).toBeGreaterThan(0);
+  });
+  it("Schenck 分類: 切れる靱帯の数が 1・2・3・3・4・2 で、骨折は V だけ", () => {
+    const stages = scenarioStages(SCENARIOS.find((x) => x.id === "schenck-classification")!);
+    expect(stages.map((x) => (x.jointLigaments ?? []).filter((l) => (l as { torn?: boolean }).torn).length)).toEqual([0, 1, 2, 3, 3, 4, 2]);
+    expect(stages.map((x) => !!x.fractures?.length)).toEqual([false, false, false, false, false, false, true]);
   });
 });

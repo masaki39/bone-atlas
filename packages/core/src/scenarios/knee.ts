@@ -303,6 +303,15 @@ const mclTorn: SceneSpec = { soft: none, heading: MCL_HEADING, fractures: medial
 
 /** 後外側支持組織 (左)。外側のやや後ろから見る */
 const PLC_HEADING = 28;
+/** Schenck 分類 (左)。切れた靱帯の組み合わせで分ける。前から見て、膝蓋骨を外し、大腿骨を透かす */
+type SchenckType = "I" | "II" | "IIIM" | "IIIL" | "IV" | "V";
+const SCHENCK: Record<SchenckType, ("acl" | "pcl" | "mcl" | "posterolateral")[]> = { I: ["acl"], II: ["acl", "pcl"], IIIM: ["acl", "pcl", "mcl"], IIIL: ["acl", "pcl", "posterolateral"], IV: ["acl", "pcl", "mcl", "posterolateral"], V: ["acl", "pcl"] };
+const schenck = (type?: SchenckType): SceneSpec => ({
+  soft: none,
+  ghost: ["femur_L"],
+  ...(type === "V" && { fractures: [{ ...schatzkerFracture("L", 4), fragments: schatzkerFracture("L", 4).fragments.map((f, i) => (i ? f : { ...f, tint: "#e9b949" })) }] }),
+  jointLigaments: (["acl", "pcl", "mcl", "posterolateral"] as const).map((kind) => ({ kind, side: "L", ...(type && SCHENCK[type].includes(kind) && { torn: true }) })),
+});
 const PLC_FOCUS = ["fcl_graft1_L", "popliteus7_L", "plc_tibia_front_L", "patella_center_L"];
 const plcTorn: SceneSpec = { soft: none, heading: PLC_HEADING, fractures: lateralKneeOpening("L", 11), jointLigaments: [{ kind: "posterolateral", side: "L", torn: true }] };
 
@@ -3759,6 +3768,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "The tubercle must not be moved too far. The aim is a TT-TG of about 10–15 mm without excessive medial shift",
         "Complications include fracture of the tubercle or tibia, nonunion and infection. The screw heads can be sore and may need removal",
       ], steps: ["Make an oblique cut about 6 cm long, leaving the patellar tendon attached to the tubercle", "Turn the tubercle medially and forward on its distal hinge, bringing the patella back to the middle of the groove", "Fix it with two screws reaching the back of the tibia"], beforeLabel: "Before surgery", afterLabel: "After transfer", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the patella (9 mm lateral, 18° of tilt)", "The length (about 6 cm) and slope (35°) of the cut, and the turn (13°, which moves the tubercle about 10 mm medially and 7 mm forward)", "The position and diameter (4.5 mm) of the screws", "The tubercle of this model is not lateralized and no TT-TG value is reproduced. The MPFL is not drawn"] },
+  },
+  {
+    id: "schenck-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Schenck 分類 (膝関節脱臼、左)",
+    name_en: "Schenck classification of knee dislocations (left)",
+    summary: "膝関節脱臼を、切れた靱帯の組み合わせで 5 つに分ける。左膝を前から見た図。膝蓋骨を外し、大腿骨を透かした。真ん中の 2 本が前・後十字靱帯、画面の左が内側側副靱帯、右が外側の靱帯。",
+    points: ["KD I: 十字靱帯のうち 1 本が残っている。ここでは前十字靱帯が切れた例を描いた。側副靱帯の傷はさまざま", "KD II: 前・後十字靱帯が切れ、側副靱帯は残る", "KD III: 両方の十字靱帯と、側副靱帯の片方。内側なら III-M、外側なら III-L", "KD IV: 4 つの靱帯がすべて切れる", "KD V: 関節の骨折を伴う脱臼", "血管が傷ついていれば C、神経なら N を後ろに付ける", "外れた向きではなく靱帯で分けるので、受診までに自然に戻った脱臼にも使える。十字靱帯が 1 本だけの損傷では、血管の損傷が少ない (オッズ比 0.28)"],
+    groups: GROUPS,
+    focus: ["fcl_graft1_L", "popliteus7_L", "tibial_tuberosity_L", "medial_epicondyle_L", "lateral_epicondyle_L"],
+    hidden: ["patella_L", ...DISLOCATION_HIDDEN],
+    view: "anterior",
+    measures: [],
+    before: schenck(),
+    steps: () => (["I", "II", "IIIM", "IIIL", "IV"] as const).map(schenck),
+    after: schenck("V"),
+    stepLabels: ["KD I: 十字靱帯の 1 本", "KD II: 両方の十字靱帯", "KD III-M: 十字靱帯と内側", "KD III-L: 十字靱帯と外側", "KD IV: 4 つすべて", "KD V: 骨折を伴う"],
+    beforeLabel: "正常",
+    afterLabel: "KD V: 骨折を伴う",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "靱帯の太さ、切れた位置と、断端の形", "膝が元の位置に戻った状態で描いた。KD V は、内側の脛骨の関節面の骨折と十字靱帯の断裂を組み合わせた一例", "血管・神経・半月板・関節包は描いていない"],
+    en: {
+      name: "Schenck classification of knee dislocations (left)",
+      summary: "Knee dislocations are divided into five classes by which ligaments are torn. The left knee is seen from the front with the kneecap removed and the femur see-through. The two in the middle are the cruciate ligaments, the medial collateral is on the left of the picture and the lateral ligaments are on the right.",
+      points: ["KD I: one of the cruciate ligaments is intact. A torn anterior cruciate is drawn here. Collateral injury varies", "KD II: both cruciates are torn and the collaterals are intact", "KD III: both cruciates and one collateral, III-M for medial and III-L for lateral", "KD IV: all four ligaments are torn", "KD V: a dislocation with a fracture of the joint", "C is added for an arterial injury and N for a nerve injury", "It is based on ligaments, not direction, so it also works when the knee has already gone back into place. Vascular injury is less common when only one cruciate is torn (odds ratio 0.28)"],
+      steps: ["KD I: one cruciate", "KD II: both cruciates", "KD III-M: cruciates and medial", "KD III-L: cruciates and lateral", "KD IV: all four", "KD V: with a fracture"],
+      beforeLabel: "Normal",
+      afterLabel: "KD V: with a fracture",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The thickness of the ligaments, where they tear and the shape of the torn ends", "The knee is drawn back in place. KD V is one example, combining a medial tibial plateau fracture with torn cruciates", "Vessels, nerves, menisci and the capsule are not drawn"],
+    },
   },
   {
     id: "knee-dislocation",

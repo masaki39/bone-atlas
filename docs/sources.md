@@ -1591,6 +1591,11 @@
 | Lee 分類の定義 | 0: なし、1: 向かい合う 2 方向、2: 4 方向、3: 根の変形 | 一致 (全文。改訂版の論文での対応づけ)。原著 (2010) は抄録のみ | [PMC8184791](https://pmc.ncbi.nlm.nih.gov/articles/PMC8184791/)・[PubMed 20308517](https://pubmed.ncbi.nlm.nih.gov/20308517/) | `lee-foraminal-classification` |
 | Lee 分類の一致と限界 | κ = 0.905〜1.0 と 0.767、当てはまらない例が約 3 割 (30.6〜32.2%) | 一致 (抜粋・全文) | [AJNR 2012](https://www.ajnr.org/content/33/5/818)・[PMC8184791](https://pmc.ncbi.nlm.nih.gov/articles/PMC8184791/) | `lee-foraminal-classification` |
 | Ellman 分類・Lee 分類の図の形 | 腱の輪郭と裂け目の位置・幅、根・脂肪・椎間板・靱帯の形 | 推定 | — | `ellman-classification` `lee-foraminal-classification` |
+| Fernandez 分類の定義 | 曲げ・せん断・圧迫・裂離 (橈骨手根関節の脱臼骨折)・複合 | 一致 (全文)。原著は未照合 | [PMC6959948](https://pmc.ncbi.nlm.nih.gov/articles/PMC6959948/) | `fernandez-classification` |
+| Fernandez 分類の一致 | 読み手の間 κ = 0.435 (全文)、0.496・0.57 (抜粋) | 一致 (全文・抜粋) | [PMC6959948](https://pmc.ncbi.nlm.nih.gov/articles/PMC6959948/)・[PMC2724614](https://pmc.ncbi.nlm.nih.gov/articles/PMC2724614/)・[PMC11026013](https://pmc.ncbi.nlm.nih.gov/articles/PMC11026013/) | `fernandez-classification` |
+| Schenck 分類の定義 | KD I〜V、III-M と III-L、C と N の付記 | 一致 (全文。原著者の論文を含む) | [PMC4555540](https://pmc.ncbi.nlm.nih.gov/articles/PMC4555540/)・[PMC11406613](https://pmc.ncbi.nlm.nih.gov/articles/PMC11406613/) | `schenck-classification` |
+| Schenck 分類と血管の損傷 | 十字靱帯 1 本だけの損傷は、2 本に比べてオッズ比 0.28 | 一致 (全文) | [PMC11406613](https://pmc.ncbi.nlm.nih.gov/articles/PMC11406613/) | `schenck-classification` |
+| Fernandez 分類・Schenck 分類の図の形 | 骨折線の位置、骨片と手のずれ、靱帯の切れた位置 | 推定 | — | `fernandez-classification` `schenck-classification` |
 
 ## 作者が確認した推定値
 

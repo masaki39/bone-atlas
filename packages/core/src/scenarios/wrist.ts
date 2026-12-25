@@ -1,3 +1,4 @@
+import { fernandezFracture, type FernandezType } from "../fracture";
 import { ringTipAvulsion } from "../fracture";
 import type { PalmerType } from "../palmer";
 import { bentFinger, type CamptodactylyStage } from "../camptodactyly";
@@ -29,6 +30,8 @@ const broken: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: 32, r
 const smith: SceneSpec = { fractures: distalRadiusFracture("L", { dorsal: -22, radial: 5, shift: -5, shortening: 3 }), soft: none, overlays: OVERLAYS };
 /** 橈骨遠位端骨折の AO 分類 (左)。関節面が見えるように手根骨を透かす。B3 は背側から見ると骨片が隠れるので、橈骨も透かす */
 const ao2r3 = (type?: Ao2r3Type): SceneSpec => ({ soft: none, ghost: [...HAND_BONES.map((b) => `${b}_L`), ...(type === "B3" ? ["radius_L"] : [])], ...(type && { fractures: ao2r3Fracture("L", type) }) });
+/** Fernandez 分類 (左)。橈側の斜め前から見る */
+const fernandez = (type?: FernandezType): SceneSpec => ({ soft: none, heading: 45, showResected: false, ghost: HAND_BONES.map((b) => `${b}_L`), ...(type && { fractures: fernandezFracture("L", type) }) });
 const frykman = (type?: FrykmanType): SceneSpec => ({ soft: none, ghost: HAND_BONES.map((b) => `${b}_L`), ...(type && { fractures: frykmanFracture("L", type) }) });
 const MAYFIELD_TINT = { scaphoid_L: "#e9b949", lunate_L: "#d9534f", capitate_L: "#5b9bd5", triquetrum_L: "#7fb069" };
 const mayfield = (stage?: MayfieldStage): SceneSpec => ({ soft: none, heading: -45, tint: MAYFIELD_TINT, ghost: LUNATE_COLUMN.filter((b) => !(b in MAYFIELD_TINT)), ...(stage && { fractures: mayfieldInstability("L", stage) }) });
@@ -862,6 +865,37 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement (32° dorsal rotation, 8° radial rotation, 3 mm dorsal shift, 2 mm shortening) are chosen for illustration", "Dorsal comminution is shown as overlap of the fragments. An ulnar styloid fracture and extension into the joint are not drawn"],
+    },
+  },
+  {
+    id: "fernandez-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Fernandez 分類 (橈骨遠位端骨折、左)",
+    name_en: "Fernandez classification of distal radius fractures (left)",
+    summary: "橈骨遠位端骨折を、骨を折った力のかかり方で 5 つに分ける。左の手首を、親指側の斜め前から見た図。手の骨は透かした。",
+    points: ["I 型 (曲げ): 骨幹端が曲げの力で折れる。関節面は割れない。コーレス骨折とスミス骨折はここに入る", "II 型 (せん断): 関節面の縁が斜めにそがれ、手がその骨片と一緒にずれる (バートン骨折など)", "III 型 (圧迫): 関節面が手の骨に押しつぶされて沈む", "IV 型 (裂離): 靱帯の付着部が引きはがされ、手首の関節が脱臼する", "V 型 (複合): 大きな外力で、いくつもの力が重なったもの", "読み手の間の一致は中等度 (調査によって κ = 0.44〜0.57)"],
+    groups: GROUPS,
+    focus: ["volar_plate2_L", "ulnar_styloid_L", "radial_styloid_L", "scaphoid_screw_tip_L"],
+    view: "anterior",
+    measures: [],
+    before: fernandez(),
+    steps: () => ([1, 2, 3, 4] as const).map(fernandez),
+    after: fernandez(5),
+    stepLabels: ["I 型: 曲げ", "II 型: せん断", "III 型: 圧迫", "IV 型: 裂離と脱臼", "V 型: 複合"],
+    beforeLabel: "骨折前",
+    afterLabel: "V 型: 複合",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置、骨片と手のずれ。III 型で沈む量は 5.5 mm とした", "I 型は背側へ倒れた形、II 型は掌側の縁が折れた形、IV 型は手が背側へ外れた形だけを描いた。逆向きに起こることもある"],
+    en: {
+      name: "Fernandez classification of distal radius fractures (left)",
+      summary: "Distal radius fractures are divided into five types by the force that broke the bone. The left wrist is seen obliquely from the front on the thumb side, with the hand bones see-through.",
+      points: ["Type I (bending): the metaphysis breaks under a bending force and the joint surface stays whole. Colles and Smith fractures belong here", "Type II (shearing): the rim of the joint surface is sheared off and the hand shifts with it, as in a Barton fracture", "Type III (compression): the joint surface is driven in by the carpal bones", "Type IV (avulsion): the ligament attachments are pulled off and the wrist joint dislocates", "Type V (combined): several forces combine in a high-energy injury", "Agreement between readers is moderate (κ = 0.44 to 0.57, depending on the study)"],
+      steps: ["Type I: bending", "Type II: shearing", "Type III: compression", "Type IV: avulsion and dislocation", "Type V: combined"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type V: combined",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the fracture lines and the displacement of the fragments and hand. The depression in type III is set to 5.5 mm", "Only dorsal tilt is drawn for type I, the volar rim for type II and dorsal dislocation for type IV. The opposite direction can also occur"],
     },
   },
   {
