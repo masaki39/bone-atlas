@@ -127,6 +127,6 @@ Anyone with a GitHub account can comment: the box opens a GitHub form with the c
 
 Text of the cases, pictures and videos: bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
 
-Code: MIT. Models, case text, pictures and videos: CC BY 4.0, so you can use them in slides, handouts and papers, also commercially, with both credits above. Pictures and videos saved from the site already carry them. See [LICENSE](LICENSE). On a case page you can also save the picture at 16:9, cut out the background, and copy the credit line.
+Code: MIT. Models, case text, pictures and videos: CC BY 4.0, so you can use them in slides, handouts and papers, also commercially, with both credits above. Pictures and videos saved from the site already carry them. See [LICENSE](LICENSE). On a case page you can also save the picture at 16:9, cut out the background, and copy the credit line, or put every type of a classification (or every step of an operation) side by side in one 16:9 picture.
 
 For education only — a schematic made by deforming a single skeleton. Not for measuring real patients, diagnosis or surgical planning.

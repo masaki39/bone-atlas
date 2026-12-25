@@ -1554,6 +1554,11 @@ export class AtlasViewer {
     return () => this.frameCallbacks.delete(cb);
   }
 
+  /** 大血管などの構造のモデルを読み込んでいる間は true / True while models of extra structures are loading */
+  get loading(): boolean {
+    return this.structures?.busy ?? false;
+  }
+
   /** 1 フレーム描画して PNG の data URL を返す。 */
   snapshot(): string {
     this.stale = true;
@@ -1563,17 +1568,19 @@ export class AtlasViewer {
 
   /**
    * 今の画面をラベルごと 2D のキャンバスに写す (画像・動画の保存用)。target を渡すと、その大きさのまま描き直す。
-   * size は CSS の px での大きさ (省略時は画面のまま)。比が違うときも、縦と横に見えている範囲は欠けない。transparent で背景を抜く。
+   * size は CSS の px での大きさ (省略時は画面のまま)。比が違うときも、縦と横に見えている範囲は欠けない。
+   * square を付けると、画面の中央の正方形 (frameScenes などで合わせた範囲) だけが欠けないように、大きく描く。transparent で背景を抜く。
    * Copies the current picture, labels included, onto a 2D canvas. Remember the credit for the models.
    */
-  capture(target?: HTMLCanvasElement, options: { size?: [width: number, height: number]; transparent?: boolean } = {}): HTMLCanvasElement {
-    const { size, transparent } = options;
+  capture(target?: HTMLCanvasElement, options: { size?: [width: number, height: number]; transparent?: boolean; square?: boolean } = {}): HTMLCanvasElement {
+    const { size, transparent, square } = options;
     if (!size) return this.copyStage(target, transparent);
     const [aspect, zoom] = [this.camera.aspect, this.camera.zoom];
     const { width, height } = this.size();
     this.dissolve.clear();
     this.captureSize = size;
-    this.camera.zoom = zoom * Math.min(1, size[0] / size[1] / aspect);
+    const wanted = size[0] / size[1];
+    this.camera.zoom = zoom * (square ? Math.min(1, wanted) / Math.min(1, aspect) : Math.min(1, wanted / aspect));
     try {
       this.resize();
       return this.copyStage(target, transparent);
