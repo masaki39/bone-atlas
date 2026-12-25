@@ -47,6 +47,7 @@ export default async function CasePage({ params }: Props) {
           inLanguage: ["en", "ja"],
           learningResourceType: "3D animation",
           isAccessibleForFree: true,
+          license: "https://creativecommons.org/licenses/by/4.0/",
           isPartOf: { "@type": "WebSite", name: "bone-atlas", url: SITE },
         }}
       />

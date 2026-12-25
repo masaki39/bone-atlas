@@ -118,6 +118,8 @@ Anyone with a GitHub account can comment: the box opens a GitHub form with the c
 
 3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
-Code: MIT. Models and landmark data: CC BY 4.0. See [LICENSE](LICENSE).
+Text of the cases, pictures and videos: bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
+
+Code: MIT. Models, case text, pictures and videos: CC BY 4.0, so you can use them in slides, handouts and papers, also commercially, with both credits above. Pictures and videos saved from the site already carry them. See [LICENSE](LICENSE).
 
 For education only — a schematic made by deforming a single skeleton. Not for measuring real patients, diagnosis or surgical planning.
