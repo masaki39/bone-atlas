@@ -1,3 +1,4 @@
+import type { PalmerType } from "../palmer";
 import { bentFinger, type CamptodactylyStage } from "../camptodactyly";
 import { giantFinger, type MacrodactylyStage } from "../macrodactyly";
 import { type CleftStage, cleftHand } from "../cleftHand";
@@ -204,6 +205,10 @@ const perilunate: SceneSpec = { soft: none, fractures: perilunateDislocation("L"
 const HAND_L = ["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate", ...[1, 2, 3, 4, 5].flatMap((i) => [`metacarpal${i}`, `finger${i}`])].map((b) => `${b}_L`);
 const TFCC_HIDDEN = [...RIGHT_ARM, ...HAND_L, "humerus_L"];
 const TFCC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "radial_dorsal_rim_L", "tfcc_lower1_L", "tfcc_tunnel_tip_L"];
+/** Palmer 分類 (左)。手のひらの側の、指先寄りから円板をのぞく。手前に来る月状骨と三角骨は透かす */
+const PALMER_HIDDEN = TFCC_HIDDEN.filter((b) => b !== "lunate_L" && b !== "triquetrum_L");
+const PALMER_FOCUS = ["ulnar_styloid_L", "tfcc_lower1_L", "tfcc_upper1_L", "tfcc_lower8_L"];
+const palmer = (type: PalmerType): SceneSpec => ({ soft: none, pitch: 50, ghost: ["lunate_L", "triquetrum_L"], jointLigaments: [{ kind: "tfcc", side: "L", palmer: type }] });
 const tfccTorn: SceneSpec = { soft: none, fractures: ulnarHeadSubluxation("L", 5), jointLigaments: [{ kind: "tfcc", side: "L", torn: true }] };
 
 /** 示指の屈筋腱 (左)。手のひら側を、親指の側へ少し回って見る。手前に来る親指は透かす */
@@ -3661,6 +3666,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The displacement of the carpal bones and the tilt of the lunate", "The number, thickness (1.2 mm) and direction of the wires and the position of the anchor", "The lunotriquetral ligament, capsule and median nerve are not drawn"],
+    },
+  },
+  {
+    id: "palmer-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Palmer 分類 (三角線維軟骨複合体 (TFCC) 損傷、左)",
+    name_en: "Palmer classification of TFCC injuries (left)",
+    summary: "手首の小指側にある三角線維軟骨複合体 (TFCC) の傷みを、けがによる 1 型と、すり減りによる 2 型に分ける。左の手首を、手のひらの側から指先寄りにのぞいた図。月状骨と三角骨は透かしている。",
+    points: ["1 型 (外傷) は場所で分ける。1A: 円板の中央寄りの裂け目、1B: 尺骨の側のはがれ、1C: 尺骨と手根骨をつなぐ靱帯の、手根骨の側でのはがれ、1D: 橈骨の側のはがれ", "2 型 (変性) は進み方で分ける。2A: 円板のすり減り、2B: 月状骨や尺骨頭の軟骨も傷む、2C: 円板に穴があく、2D: 月状三角骨靱帯も切れる、2E: 尺骨と手根骨の間の関節症", "円板の中央は血管が乏しく治りにくい。縁の断裂は血流があり、縫えば治りやすい", "2 型は、尺骨が月状骨に突き当たる尺骨突き上げと関係する", "分類だけでは、遠位橈尺関節が不安定かどうかは分からない。1B は、小窩の付着が残っているかで治療が変わるので、Atzei 分類などで補う"],
+    groups: GROUPS,
+    focus: PALMER_FOCUS,
+    hidden: PALMER_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: palmer("0"),
+    steps: () => (["1A", "1B", "1C", "1D", "2A", "2B", "2C", "2D"] as const).map(palmer),
+    after: palmer("2E"),
+    stepLabels: ["1A: 中央の裂け目", "1B: 尺骨の側", "1C: 手根骨の側", "1D: 橈骨の側", "2A: すり減り", "2B: 軟骨も傷む", "2C: 穴があく", "2D: 靱帯も切れる", "2E: 関節症"],
+    beforeLabel: "正常",
+    afterLabel: "2E",
+    assumptions: ["1 型は並べて見せるための図で、順に進むという意味ではない。2A〜2E は進んでいく順", "円板の形と、裂け目・穴・すり減りの場所と大きさ", "白い靱帯 (尺骨と手根骨をつなぐ靱帯、月状三角骨靱帯) の位置と幅。その型で切れる靱帯だけを濃く描いた", "橙は軟骨の傷みで、範囲は推定。尺骨が長いことや骨棘は描いていない"],
+    en: {
+      name: "Palmer classification of TFCC injuries (left)",
+      summary: "Damage to the triangular fibrocartilage complex (TFCC) on the little-finger side of the wrist is divided into class 1 (traumatic) and class 2 (degenerative). The left wrist is seen from the palm, looking up from the fingers, with the lunate and triquetrum transparent.",
+      points: ["Class 1 (traumatic) is divided by site. 1A: slit near the center of the disc, 1B: avulsion from the ulna, 1C: avulsion of the ulnocarpal ligaments from the carpal bones, 1D: avulsion from the radius", "Class 2 (degenerative) is divided by progress. 2A: wear of the disc, 2B: cartilage of the lunate or ulnar head is also damaged, 2C: the disc is perforated, 2D: the lunotriquetral ligament is also torn, 2E: arthritis between the ulna and the carpal bones", "The center of the disc has few blood vessels and heals poorly. Tears at the edge have a blood supply and tend to heal after repair", "Class 2 is linked to ulnar impaction, in which the ulna presses on the lunate", "The class does not tell whether the distal radioulnar joint is unstable. Treatment of 1B depends on whether the attachment at the fovea remains, so it is supplemented by systems such as the Atzei classification"],
+      steps: ["1A: central slit", "1B: ulnar side", "1C: carpal side", "1D: radial side", "2A: wear", "2B: plus cartilage", "2C: perforation", "2D: plus ligament tear", "2E: arthritis"],
+      beforeLabel: "Normal",
+      afterLabel: "2E",
+      assumptions: ["The class 1 types are shown side by side; they do not follow one another. 2A to 2E are in order of progress", "The shape of the disc, and the site and size of the tears, holes and wear", "The position and width of the white ligaments (ulnocarpal and lunotriquetral). Only the ligament torn in each type is drawn solid", "Orange marks cartilage damage, and its extent is estimated. A long ulna and bone spurs are not drawn"],
     },
   },
   {

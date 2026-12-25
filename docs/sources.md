@@ -1533,6 +1533,9 @@
 | Su 分類 | I〜III 型の高さと治療 | I 型と治療は一致 (全文)。II 型を「部品の高さ」と書く総説があるが、原著の定義として知られる「上の縁から上へ」で描いた。原著 (Su 2004) は未照合 | [PMC13663587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663587/) | `su-classification` |
 | Takakura 分類 | 1〜4 期と、3 期の A・B、骨折後の足関節症での一致 (κ 0.19) | 一致 (全文)。同じ論文の本文には κ 0.18 とする箇所もある。原著 (Takakura 1995・Tanaka 2006) は未照合 | [PMC9297055](https://pmc.ncbi.nlm.nih.gov/articles/PMC9297055/)・[PMC4823329](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823329/) | `takakura-classification` |
 | 後頭顆・スクリューの逸脱・椎体骨折・人工膝関節の上の骨折・足関節症の分類の図の形 | 骨折線の位置、骨片のずれ、逸脱の量、つぶれの割合、内反の角度、骨棘と塗った範囲 | 推定 | — | `occipital-condyle-classification` `gertzbein-robbins-classification` `genant-classification` `su-classification` `takakura-classification` |
+| Palmer 分類 | 1A〜1D と 2A〜2E、中央と縁の血流、不安定さを表さないこと、Atzei 分類での補い | 一致 (全文)。2B・2D の軟骨の傷みは「月状骨または尺骨」「月状骨と尺骨」と書き方に差がある。原著 (1989) は未照合 | [PMC13447642](https://pmc.ncbi.nlm.nih.gov/articles/PMC13447642/)・[PMC13668832](https://pmc.ncbi.nlm.nih.gov/articles/PMC13668832/) | `palmer-classification` |
+| Eichenholtz 分類 | 0〜3 期の X 線と診察の所見、0 期を足した人と年、手術の時期 | 一致 (全文)。0 期を足した人を Sella と Barrette とする総説もある。原著 (1966) と Shibata (1990) は未照合 | [PMC12436485](https://pmc.ncbi.nlm.nih.gov/articles/PMC12436485/)・[PMC11940856](https://pmc.ncbi.nlm.nih.gov/articles/PMC11940856/)・[PMC5021483](https://pmc.ncbi.nlm.nih.gov/articles/PMC5021483/) | `eichenholtz-classification` |
+| 三角線維軟骨とシャルコー足の分類の図の形 | 円板の裂け目・穴・すり減りの場所と大きさ、靱帯の通り道、軟骨の傷みの範囲、土踏まずのつぶれ方、骨のかけらと新しい骨 | 推定 | — | `palmer-classification` `eichenholtz-classification` |
 
 ## 作者が確認した推定値
 

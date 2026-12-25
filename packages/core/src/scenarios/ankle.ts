@@ -1,3 +1,4 @@
+import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eichenholtz";
 import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
@@ -195,6 +196,8 @@ const tarsalTunnel = (state: { swollen?: boolean; released?: boolean } = {}): Sc
 const CHARCOT: SceneSpec = { soft: none, heading: -24 };
 const CHARCOT_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal1_base_R"];
 const brodsky = (type?: BrodskyType): SceneSpec => ({ ...CHARCOT, ...(type && { fractures: brodskyFoot("R", type) }) });
+/** Eichenholtz 分類。0 期は X 線では変化がない */
+const eichenholtz = (stage: EichenholtzStage): SceneSpec => ({ ...CHARCOT, tint: eichenholtzTint("R", stage), fractures: eichenholtzFoot("R", stage), ...(stage && { jointLigaments: [{ kind: "charcotPieces", side: "R", eichenholtz: stage }] }) });
 const charcot: SceneSpec = { ...CHARCOT, fractures: charcotFoot("R", { collapse: 1 }) };
 
 /** 第5中足骨を、上の外側から見る */
@@ -1999,6 +2002,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Type 3B",
       assumptions: ["The types are shown side by side; they do not follow one another", "The direction and amount of bone movement, and the extent of the colored area", "Crushing, resorption and new bone formation are not drawn"],
+    },
+  },
+  {
+    id: "eichenholtz-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    classification: true,
+    name_ja: "Eichenholtz 分類 (シャルコー足の時期、右)",
+    name_en: "Eichenholtz stages of Charcot foot (right)",
+    summary: "シャルコー足が、壊れて、まとまり、固まるまでの時期を X 線と診察で分ける。0 期はあとから足された。右の足を内側から見た図。",
+    points: ["0 期: X 線は正常。足が赤く腫れて熱をもち、MRI で骨髄の浮腫が見える。Shibata らが 1990 年に足した", "1 期 (破壊): 骨が薄くなって砕け、関節がずれる。腫れと熱が強い", "2 期 (癒合): 細かいかけらが吸収され、大きなかけらが骨に付く。腫れと熱が引いていく", "3 期 (再構築): かけらの角が取れて固まる。腫れと熱はなくなるが、変形が残ることがある", "0 期のうちに固定して体重を分散させると、変形を防げる可能性がある", "手術は炎症の強い 0〜1 期を避け、2 期まで待つと教えられてきたが、時期には議論がある", "壊れる場所は Brodsky 分類などで表し、組み合わせて使う"],
+    groups: GROUPS,
+    focus: CHARCOT_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: CHARCOT,
+    steps: () => ([0, 1, 2] as const).map(eichenholtz),
+    after: eichenholtz(3),
+    stepLabels: ["0 期: X 線は正常", "1 期: 破壊", "2 期: 癒合", "3 期: 再構築"],
+    beforeLabel: "正常",
+    afterLabel: "3 期",
+    assumptions: ["赤は炎症のある骨のしるしで、実際の色ではない", "土踏まずがつぶれる量 (1 期で 6 割、2 期で 9 割、3 期で最大) と、骨の動く向き", "骨のかけらと、新しくできた骨 (橙) の数・大きさ・場所", "骨が薄くなることと皮膚の腫れは描いていない"],
+    en: {
+      name: "Eichenholtz stages of Charcot foot (right)",
+      summary: "The course of Charcot foot, from breakdown to healing, is staged by radiographs and examination. Stage 0 was added later. The right foot is seen from the inner side.",
+      points: ["Stage 0: normal radiographs. The foot is red, swollen and hot, and MRI shows bone marrow edema. Added by Shibata and colleagues in 1990", "Stage 1 (development): the bone thins and fragments and the joints shift. Swelling and heat are marked", "Stage 2 (coalescence): fine debris is absorbed and larger fragments fuse to the bone. Swelling and heat settle", "Stage 3 (reconstruction): the fragments become rounded and solid. Swelling and heat are gone, but deformity may remain", "Immobilizing and offloading the foot in stage 0 may prevent deformity", "The traditional teaching is to avoid surgery in the inflamed stages 0–1 and wait for stage 2, but the timing is debated", "The site of breakdown is described separately, for example with the Brodsky classification, and the two are used together"],
+      steps: ["Stage 0: normal radiographs", "Stage 1: development", "Stage 2: coalescence", "Stage 3: reconstruction"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 3",
+      assumptions: ["Red marks inflamed bone and is not its real color", "How far the arch collapses (60% in stage 1, 90% in stage 2, full in stage 3) and the direction of bone movement", "The number, size and site of the fragments and new bone (orange)", "Bone thinning and swelling of the skin are not drawn"],
     },
   },
   {

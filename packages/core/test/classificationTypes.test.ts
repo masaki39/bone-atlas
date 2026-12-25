@@ -1,3 +1,5 @@
+import { CHARCOT_PIECES, eichenholtzFoot } from "../src/eichenholtz";
+import { aroundHole, insidePatch, PALMER } from "../src/palmer";
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
 import { takakuraAnkle, suFracture, ao13Fracture, brodskyFoot, felixFracture, thompsonEpsteinInjury, dejourTrochlea, johnsonStromFoot, lewisRorabeckFracture, slacWrist, biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
@@ -398,5 +400,33 @@ describe("型を並べる分類", () => {
     expect(spur).toEqual([...spur].sort((a, b) => a - b));
     expect(takakuraAnkle("L")[0].bump!.amount).toBe(0);
     expect(scenarioStages(SCENARIO_BY_ID["takakura-classification"]).map((s) => s.implants?.length ?? 0)).toEqual([0, 0, 0, 2, 4, 6]);
+  });
+  it("Palmer 分類: 裂け目と穴は円板の中に収まり、2 型の傷みは進むほど広がる", () => {
+    for (const { hole, wear, torn } of Object.values(PALMER)) {
+      for (const p of [hole, wear]) {
+        if (!p) continue;
+        expect(Math.min(p.t - p.rt, 1 - p.t - p.rt, p.v - p.rv, 1 - p.v - p.rv)).toBeGreaterThan(0);
+        // 格子は穴の縁から円板の縁まで広がる
+        for (let k = 0; k <= 4; k += 0.25) {
+          const [[t0, v0], [t1, v1]] = [aroundHole(p, k, 0), aroundHole(p, k, 1)];
+          expect(((t0 - p.t) / p.rt) ** 2 + ((v0 - p.v) / p.rv) ** 2).toBeCloseTo(1);
+          expect(Math.min(t1, 1 - t1, v1, 1 - v1)).toBeCloseTo(0);
+          const [x, y] = insidePatch(p, Math.cos(k), Math.sin(k));
+          expect(((x - p.t) / p.rt) ** 2 + ((y - p.v) / p.rv) ** 2).toBeLessThanOrEqual(1);
+        }
+      }
+      if (torn) expect(torn[0]).toBeLessThan(torn[1]);
+    }
+    const lunate = (["2A", "2B", "2C", "2D", "2E"] as const).map((t) => PALMER[t].cartilage?.lunate ?? 0);
+    expect(lunate).toEqual([...lunate].sort((a, b) => a - b));
+  });
+  it("Eichenholtz 分類: 0 期は形が変わらず、期とともに土踏まずがつぶれ、かけらは減って大きくなる", () => {
+    const drop = ([0, 1, 2, 3] as const).map((s) => -(eichenholtzFoot("R", s).find((x) => x.bone === "navicular_R")!.fragments[0].shift![1]) + 0);
+    expect(drop[0]).toBe(0);
+    expect(drop).toEqual([...drop].sort((a, b) => a - b));
+    expect(CHARCOT_PIECES[1].length).toBeGreaterThan(CHARCOT_PIECES[2].length);
+    expect(Math.max(...CHARCOT_PIECES[1].map((x) => x.size))).toBeLessThan(Math.min(...CHARCOT_PIECES[3].map((x) => x.size)));
+    const bones = new Set(atlas.bones.keys());
+    for (const x of Object.values(CHARCOT_PIECES).flat()) expect(bones.has(`${x.bone}_R`), x.bone).toBe(true);
   });
 });
