@@ -8,6 +8,12 @@ const HEMATOMA: SceneSpec = {
 };
 const HEMATOMA_CUTS: SceneSpec["cuts"] = ["C6", "C7", "T1", "T2"].map((bone) => ({ bone, kind: "laminectomy" }));
 
+/** 脊髄係留: 脊髄の下端が L3/4 まで下がり、終糸が太い */
+const TETHERED: SceneSpec = { soft: { filum: { conus: 2.5, thickness: 3 } } };
+const FILUM_CUTS: SceneSpec["cuts"] = [{ bone: "L5", kind: "laminectomy" }];
+const FILUM_FOCUS = ["L3", "L4", "L5", "S1_sup_post", "PSIS_L"];
+const FILUM_SECTION = { ...MIDSAGITTAL, offset: 0 };
+
 /** 硬膜の内、脊髄の左の腫瘍 (T9) */
 const IDEM_LEVELS = ["T8", "T9", "T10"];
 const IDEM: SceneSpec = { soft: { masses: [{ bone: "T9", tissue: "tumor", site: "intradural", side: "L" }] } };
@@ -219,6 +225,91 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Tumor removed",
       assumptions: [STEP_ASSUMPTION_EN, "The size and position of the tumor and the shift of the cord are the same estimates as in the disease scenario", "The extent of the laminectomy. The dural opening and stitches are not drawn", "Full recovery of the cord's shape right after surgery is for illustration"],
+    },
+  },
+  {
+    id: "tethered-cord",
+    category: "disease",
+    topic: "deformity",
+    region: "lumbar",
+    name_ja: "脊髄係留症候群 (太い終糸)",
+    name_en: "Tethered cord syndrome (thick filum terminale)",
+    summary: "脊髄の下の端 (黄) と仙骨をつなぐ終糸 (赤) が太く硬いため、背骨が伸びても脊髄が上がれず、下へ引っぱられたままになる。正中で切って左から見た図。",
+    points: [
+      "ふつう脊髄の下の端は、生まれたときは L3 のあたり、大人では L1〜L2 にある。L3 かそれより下なら低い",
+      "終糸は、太さ 2 mm 以上で太いとされる。脂肪を含むこともある",
+      "原因はほかに、脊髄髄膜瘤の手術のあとの癒着、脂肪腫、脊髄を左右に分ける骨の仕切りなど",
+      "背が伸びる時期に、足のつっぱり・足の変形・排尿の障害・背中や足の痛み・側弯が出る",
+      "おしりの上のくぼみや毛など、皮膚のしるしから見つかることがある",
+    ],
+    groups: LUMBAR.concat("thoracic"),
+    focus: FILUM_FOCUS,
+    view: "left",
+    section: FILUM_SECTION,
+    measures: [],
+    before: { soft: { filum: { conus: 0.35, thickness: 1.2 } } },
+    after: TETHERED,
+    beforeLabel: "正常 (脊髄は L1/2 まで)",
+    afterLabel: "脊髄が L3/4 まで下がっている",
+    assumptions: ["脊髄の下の端の高さ (L1/2 と L3/4)、円錐の長さ、終糸の太さ (正常 1.2 mm、係留 3 mm) と通り道", "馬尾の神経と、仙骨の中の硬膜管は描いていない", "前後の動きは高さの違いを見せるためのもの。実際には脊髄が下がるのではなく、成長しても上がれない", "大人の骨の形で描いている"],
+    en: {
+      name: "Tethered cord syndrome (thick filum terminale)",
+      summary: "The filum terminale (red), which joins the lower end of the spinal cord (yellow) to the sacrum, is thick and stiff. The cord cannot rise as the spine grows and stays under tension. Cut in the midline and seen from the left.",
+      points: [
+        "The cord normally ends at about L3 at birth and at L1–L2 in adults. An end at L3 or below is low",
+        "A filum 2 mm or more across is called thick. It may contain fat",
+        "Other causes are scarring after repair of a myelomeningocele, a lipoma, or a bony septum that splits the cord",
+        "During growth it causes spasticity of the legs, foot deformity, bladder trouble, back or leg pain and scoliosis",
+        "Skin signs over the lower back, such as a dimple or a patch of hair, may lead to the diagnosis",
+      ],
+      beforeLabel: "Normal (cord ends at L1/2)",
+      afterLabel: "Cord ends low, at L3/4",
+      assumptions: ["The level of the end of the cord (L1/2 and L3/4), the length of the conus, and the thickness (1.2 mm normal, 3 mm tethered) and course of the filum", "The nerves of the cauda equina, and the dural sac inside the sacrum, are not shown", "The movement only shows the difference in level. The cord does not descend; it fails to rise with growth", "Drawn with adult bones"],
+    },
+  },
+  {
+    id: "filum-section",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "終糸の切離 (L5 椎弓切除)",
+    name_en: "Section of the filum terminale (L5 laminectomy)",
+    summary: "後ろから L5 の椎弓を切除して硬膜を開き、太い終糸を切って、脊髄を下へ引く力をなくす。正中で切って左から見た図。",
+    points: [
+      "L4〜S1 の間で椎弓を切除し、硬膜を正中で開く。顕微鏡で終糸を探す",
+      "電気で刺激し、足や肛門の筋が動かないことを確かめてから切る。神経の束を切らないため",
+      "終糸を焼いてから切り、硬膜を水がもれないように閉じる",
+      "痛みと力の弱さは 60〜80% でよくなると報告される。排尿の障害は戻りにくい",
+      "子ども 95 人の報告では、症状のあった人の 48% で排尿の検査が、42% で足の働きがよくなった。合併症は 12% で、どれも体に負担のかかる処置は要らなかった",
+      "髄液もれは 5〜15%。傷あとで再びつながることがある",
+    ],
+    groups: LUMBAR.concat("thoracic"),
+    focus: FILUM_FOCUS,
+    view: "left",
+    section: FILUM_SECTION,
+    measures: [],
+    before: TETHERED,
+    steps: () => [{ ...TETHERED, cuts: FILUM_CUTS, showResected: false }],
+    after: { soft: { filum: { conus: 2.4, thickness: 3, gap: 9 } }, cuts: FILUM_CUTS, showResected: false },
+    stepLabels: ["L5 の椎弓を切除する", "硬膜を開き、終糸を切って硬膜を閉じる"],
+    beforeLabel: "手術前",
+    afterLabel: "終糸を切ったあと",
+    assumptions: [STEP_ASSUMPTION, "脊髄の下の端の高さ、終糸の太さと通り道は疾患の図と同じ推定", "切ったあとのすき間 (9 mm) と、脊髄が上がる量 (椎骨 1 つ分の 1/10)。脊髄の高さはほとんど変わらないものとした", "馬尾の神経と、硬膜の切り口・縫い目は描いていない"],
+    en: {
+      name: "Section of the filum terminale (L5 laminectomy)",
+      summary: "The lamina of L5 is removed from behind, the dura is opened and the thick filum is divided, so that it no longer pulls the cord down. Cut in the midline and seen from the left.",
+      points: [
+        "A lamina is removed between L4 and S1 and the dura is opened in the midline. The filum is found under the microscope",
+        "It is stimulated electrically before division. No response in the leg or anal muscles shows that it is not a nerve root",
+        "The filum is cauterised and divided, and the dura is closed watertight",
+        "Pain and weakness are reported to improve in 60–80%. Bladder trouble recovers less often",
+        "In a series of 95 children, bladder tests improved in 48% and leg function in 42% of those with symptoms. Complications occurred in 12%, all managed without invasive treatment",
+        "Fluid leaks in 5–15%. Scarring can tether the cord again",
+      ],
+      steps: ["Remove the lamina of L5", "Open the dura, divide the filum and close the dura"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Filum divided",
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the end of the cord and the thickness and course of the filum are the same estimates as in the disease scenario", "The gap after division (9 mm) and how far the cord rises (a tenth of a vertebra). Its level is taken to stay almost the same", "The nerves of the cauda equina, and the dural opening and stitches, are not shown"],
     },
   },
   {
