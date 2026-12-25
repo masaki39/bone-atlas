@@ -1925,6 +1925,26 @@ export function shoulderOsteoarthritis(side: Side, m: { worn?: number; spur?: nu
   };
 }
 
+export type SamilsonGrade = 1 | 2 | 3;
+/** 変形性肩関節症の Samilson–Prieto 分類で見せる、骨頭の下の骨棘の長さ (mm)。1: 3 mm 未満、2: 3〜7 mm、3: 7 mm を超える (値は例) */
+export const SAMILSON_SPUR: Record<SamilsonGrade, number> = { 1: 2.4, 2: 5.5, 3: 10 };
+/** すき間は 3 だけで狭くする */
+export function samilsonShoulder(side: Side, grade: SamilsonGrade): FractureSpec {
+  const spec = shoulderOsteoarthritis(side, { spur: SAMILSON_SPUR[grade] / 8, worn: grade === 3 ? 1 : grade === 2 ? 0.25 : 0 });
+  // 骨棘が盛り上がる所を、向き (dir) のまわりの八角形の柱で切り出して色を付ける
+  const { center, dir } = spec.bump!;
+  const d = normalize(dir as Local);
+  const u: Local = [0, 0, 1];
+  const v = cross(d, u);
+  const radius = 5 + grade * 1.5;
+  const patch: CutPlane[] = Array.from({ length: 8 }, (_, i) => {
+    const t = (i * Math.PI) / 4;
+    const n = add(scale(u, -Math.cos(t)), scale(v, -Math.sin(t)));
+    return { n, k: dot(n, center!) - radius };
+  });
+  return { ...spec, fragments: [{ ...spec.fragments[0], planes: [...patch, { n: d, k: dot(d, center!) - 12 }], tint: "#e9b949" }, ...spec.fragments] };
+}
+
 export type WalchType = "A1" | "A2" | "B1" | "B2" | "B3" | "C" | "D";
 /** Walch 分類の、骨頭の動きと、関節窩を削る球 (上腕骨の座標系、mm。どれも推定)。center: 球の中心、radius: 半径。C 型は、面が後ろへ傾いた形を大きな球で作る */
 const WALCH: Record<WalchType, { head: Local; center: Local; radius: number }> = {

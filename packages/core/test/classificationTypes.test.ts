@@ -1,3 +1,5 @@
+import { RISSER_EXTENT } from "../src/risser";
+import { SAMILSON_SPUR, samilsonShoulder } from "../src/fracture";
 import { ICRS_DEPTH, icrsLesion } from "../src/icrs";
 import { ao32Fracture } from "../src/fracture";
 import { ao41Fracture, ao43Fracture } from "../src/fracture";
@@ -590,5 +592,20 @@ describe("型を並べる分類", () => {
       const pieces = (f: { fragments: { tint?: string }[] }) => f.fragments.filter((x) => x.tint).length;
       expect(pieces(ao32Fracture("L", type)), type).toBe(pieces(ao42Fracture("L", type)[0]));
     }
+  });
+  it("Risser サイン: 骨化した割合が 4 等分の範囲に入る", () => {
+    ([1, 2, 3] as const).forEach((g) => {
+      expect(RISSER_EXTENT[g]).toBeGreaterThan((g - 1) * 0.25);
+      expect(RISSER_EXTENT[g]).toBeLessThanOrEqual(g * 0.25);
+    });
+    expect([RISSER_EXTENT[0], RISSER_EXTENT[4]]).toEqual([0, 1]);
+  });
+  it("Samilson–Prieto 分類: 骨棘は 3 mm 未満、3〜7 mm、7 mm より長い", () => {
+    expect(SAMILSON_SPUR[1]).toBeLessThan(3);
+    expect(SAMILSON_SPUR[2]).toBeGreaterThan(3);
+    expect(SAMILSON_SPUR[2]).toBeLessThan(7);
+    expect(SAMILSON_SPUR[3]).toBeGreaterThan(7);
+    const { bump } = samilsonShoulder("L", 3);
+    expect(bump!.rise * bump!.amount).toBeCloseTo(SAMILSON_SPUR[3]);
   });
 });

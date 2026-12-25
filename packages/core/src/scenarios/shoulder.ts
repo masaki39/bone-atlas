@@ -1,3 +1,4 @@
+import { samilsonShoulder, type SamilsonGrade } from "../fracture";
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
 import { allmanFracture, type AllmanGroup, biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
@@ -56,6 +57,8 @@ const JOINT_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberos
 /** 変形性肩関節症 (左) */
 const OA_FOCUS = ["acromion_inferior_L", "glenoid_center_L", "greater_tuberosity_L", "glenoid_inferior_L", "humeral_shaft_prox_L"];
 const shoulderOa: SceneSpec = { ...JOINT, fractures: [shoulderOsteoarthritis("L", { worn: 1, spur: 1 })], implants: [{ kind: "wornJoint", side: "L", at: "glenoid" }] };
+/** Samilson–Prieto 分類 (左) */
+const samilson = (grade: SamilsonGrade): SceneSpec => ({ ...JOINT, fractures: [samilsonShoulder("L", grade)] });
 const cuffTear: SceneSpec = { ...JOINT, fractures: [shoulderArthropathy("L", { rise: 4.5 })], overlays: ["acromiohumeralL"] };
 
 /** Rockwood V 型: 烏口鎖骨間が反対側より 100〜300% 広い */
@@ -1294,6 +1297,37 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Shoulder osteoarthritis",
       assumptions: ["The movement of the head (1.3 mm medially and 1.5 mm backward), and the size (8 mm) and shape of the spur", "The extent of the damaged surface", "Wear of the back of the glenoid, the cartilage, the capsule and the rotator cuff are not drawn"],
+    },
+  },
+  {
+    id: "samilson-prieto-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Samilson–Prieto 分類 (変形性肩関節症、左)",
+    name_en: "Samilson–Prieto classification of shoulder osteoarthritis (left)",
+    summary: "正面の X 線で、上腕骨頭や関節窩の下の縁に伸びる骨棘の長さから、変形性肩関節症を 3 つに分ける。もとは脱臼を繰り返した肩の関節症のための分類。黄色が骨棘。",
+    points: ["グレード 1 (軽度): 骨棘が 3 mm 未満", "グレード 2 (中等度): 骨棘が 3〜7 mm で、関節の面がやや不整になる", "グレード 3 (重度): 骨棘が 7 mm を超え、関節のすき間が狭くなり、骨が硬化する", "Buscayret らの改変では、重度を、すき間が残るものと無くなったものに分けて 4 段階にする", "烏口突起を移す手術 (Latarjet 法) のあと 5 年以上みた調査のまとめでは、26% に関節症が現れるか進み、その 89% はグレード 1 だった", "関節窩の後ろのすり減りは分からない。人工関節の前には、CT で Walch 分類も確かめる"],
+    groups: GROUPS,
+    focus: ["glenoid_center_L", "glenoid_inferior_L", "humeral_shaft_prox_L"],
+    view: "anterior",
+    measures: [],
+    before: JOINT,
+    steps: () => ([1, 2] as const).map(samilson),
+    after: samilson(3),
+    stepLabels: ["グレード 1: 3 mm 未満", "グレード 2: 3〜7 mm", "グレード 3: 7 mm を超える"],
+    beforeLabel: "正常",
+    afterLabel: "グレード 3: 7 mm を超える",
+    assumptions: ["骨棘の長さ (2.4・5.5・10 mm) は、各グレードの範囲から選んだ例。形と、色を付けた範囲も推定", "骨頭の動き (グレード 3 で内側へ 1.3 mm、後ろへ 1.5 mm)", "骨棘は上腕骨の側だけに描いた。関節の面の不整と骨の硬化は描いていない"],
+    en: {
+      name: "Samilson–Prieto classification of shoulder osteoarthritis (left)",
+      summary: "Shoulder osteoarthritis is divided into three grades by the length of the bone spur at the lower edge of the humeral head or glenoid on a frontal radiograph. It was devised for arthropathy after repeated dislocation. Yellow marks the spur.",
+      points: ["Grade 1 (mild): the spur is shorter than 3 mm", "Grade 2 (moderate): the spur is 3 to 7 mm, with slight irregularity of the joint surface", "Grade 3 (severe): the spur is longer than 7 mm, with joint-space narrowing and sclerosis", "The Buscayret modification has four grades: it splits the severe grade by whether any joint space remains", "In pooled studies with at least five years of follow-up after coracoid transfer (Latarjet procedure), arthropathy appeared or progressed in 26%, and 89% of those were grade 1", "It does not show wear at the back of the glenoid. Before a shoulder replacement, the Walch type is also checked on CT"],
+      steps: ["Grade 1: under 3 mm", "Grade 2: 3–7 mm", "Grade 3: over 7 mm"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade 3: over 7 mm",
+      assumptions: ["The spur lengths (2.4, 5.5 and 10 mm) are examples within each grade. The shape and the colored area are also estimates", "The shift of the head (1.3 mm medially and 1.5 mm backward in grade 3)", "The spur is drawn only on the humeral side. Irregularity of the joint surface and sclerosis are not drawn"],
     },
   },
   {
