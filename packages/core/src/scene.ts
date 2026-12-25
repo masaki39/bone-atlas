@@ -677,6 +677,8 @@ export interface SectionSpec {
   toward?: string;
   /** `coronal`: cut away the part in front of the landmark (+ `offset` mm forwards) instead. `sagittal`: the part to its left (+ `offset` mm to the left). Default: horizontal or `toward` */
   plane?: "coronal" | "sagittal";
+  /** turn a coronal or sagittal plane about the vertical axis (degrees, same sense as `heading`), e.g. to follow a foot that points outwards */
+  turn?: number;
   /** draw the cut faces of bone, disc, cord and implants as solid */
   fill?: boolean;
 }

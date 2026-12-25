@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, gartlandFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, femoralHeadNecrosis, gartlandFracture, herringFemur, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -71,5 +71,27 @@ describe("型を並べる分類", () => {
     expect(up.slice(0, 3)).toEqual([0, 0, 0]);
     expect(up[3]).toBeGreaterThan(2);
     expect(up[4]).toBe(up[3]);
+  });
+  it("Sanders 分類: 沈む骨片の数は、II 型 1、III 型 2、IV 型 3。I 型は動かない", () => {
+    const sunk = (t: Parameters<typeof sandersFracture>[1]) => sandersFracture("L", t).fragments.filter((f) => !f.removed && (f.shift?.[1] ?? 0) < 0).length;
+    expect((["I", "IIA", "IIB", "IIC", "IIIAB", "IV"] as const).map(sunk)).toEqual([0, 1, 1, 1, 2, 3]);
+    expect(SANDERS_LINES.A).toBeGreaterThan(SANDERS_LINES.B);
+    expect(SANDERS_LINES.B).toBeGreaterThan(SANDERS_LINES.C);
+  });
+  it("ARCO 分類: IIIA 期の落ち込みは 2 mm 以下、IIIB 期は 2 mm を超える", () => {
+    const down = scenarioStages(SCENARIO_BY_ID["arco-classification"]).slice(1).map((s) => -(s.fractures![0].fragments[0].shift?.[1] ?? 0));
+    expect(down[1]).toBeCloseTo(0);
+    expect(down[2]).toBeGreaterThan(0);
+    expect(down[2]).toBeLessThanOrEqual(2);
+    expect(down[3]).toBeGreaterThan(2);
+    // IV 期では大腿骨ごと上へ寄る。壊死部と残りの骨との差が落ち込み
+    const f = femoralHeadNecrosis("L", { collapse: 5, up: 4.5 }).fragments;
+    expect(f.at(-1)!.shift![1] - f[0].shift![1]).toBeCloseTo(5);
+  });
+  it("Herring 分類: 外側の柱の上の面は A → C で低くなる", () => {
+    const top = (["B", "BC", "C"] as const).map((g) => herringFemur("L", g).fragments[1].planes[1].k);
+    expect(top[0]).toBeGreaterThan(top[1]);
+    expect(top[1]).toBeGreaterThan(top[2]);
+    expect(herringFemur("L", "A").fragments.length).toBe(herringFemur("L", "B").fragments.length - 1);
   });
 });

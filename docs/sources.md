@@ -1472,6 +1472,10 @@
 | Meyers–McKeever 分類 | I 3 mm 未満 (2 mm とする文献もある)・II うしろの蝶番・III 完全に離れる (IIIA・IIIB)・IV 粉砕 (Zaricznyj)、一致 κ 0.47〜0.69、I は保存・III と IV は手術 | 一致 (全文)。原著 (Meyers と McKeever 1959) は未照合 | [PMC10453829](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829/)・[PMC13361917](https://pmc.ncbi.nlm.nih.gov/articles/PMC13361917/) | `meyers-mckeever-classification` |
 | Lichtman 分類 | I〜IV 期の定義、IIIC は 2010 年の追加、橈骨舟状骨角 60° を足すと κ 0.63 → 0.81 (4 人の評価者、39 人) | 一致 (全文)。原著 (Lichtman 1977・2010、Goldfarb 2003) は未照合 | [PMC8836398](https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/)・[PMC13893338](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893338/) | `lichtman-classification` |
 | 骨盤輪・顆間隆起・月状骨の分類の図の形 | 骨折線の位置と骨片のずれ、有頭骨が寄る 2.6 mm、舟状骨が倒れる 24° | 推定 | — | `young-burgess-classification` `meyers-mckeever-classification` `lichtman-classification` |
+| Sanders 分類 | I は 2 mm 未満・II は 2 つ・III は 3 つで中央が沈む・IV は 4 つ以上、線 A〜C の場所、148 人で関節面が戻ったのは 86・60・0% | 一致 (全文)。線 A〜C の説明は抜粋 (PMC6370083)。原著 (Sanders 1993) は未照合 | [PMC5862705](https://pmc.ncbi.nlm.nih.gov/articles/PMC5862705/)・[PMC8564939](https://pmc.ncbi.nlm.nih.gov/articles/PMC8564939/)・[PMC10980657](https://pmc.ncbi.nlm.nih.gov/articles/PMC10980657/)・[PMC6370083](https://pmc.ncbi.nlm.nih.gov/articles/PMC6370083/) | `sanders-classification` |
+| Herring 分類 (外側柱分類) | A・B・B/C・C の定義、B/C は 2004 年の追加、26 人の医師で κ 0.64、B/C の一致は 42% | 一致 (全文)。見通しの順は抜粋。原著 (Herring 1992・2004) は未照合 | [PMC7740679](https://pmc.ncbi.nlm.nih.gov/articles/PMC7740679/)・[PMC5560216](https://pmc.ncbi.nlm.nih.gov/articles/PMC5560216/)・[PMC3676599](https://pmc.ncbi.nlm.nih.gov/articles/PMC3676599/) | `herring-classification` |
+| ARCO 分類 (2019 年改訂) | I〜IV 期、IIIA は 2 mm 以下・IIIB は超える、0 期の削除 | 一致 (全文)。2 mm 未満とする文献もある (抜粋)。原著 (Yoon 2020) は未照合 | [PMC8216992](https://pmc.ncbi.nlm.nih.gov/articles/PMC8216992/)・[PMC10505838](https://pmc.ncbi.nlm.nih.gov/articles/PMC10505838/)・[PMC13630465](https://pmc.ncbi.nlm.nih.gov/articles/PMC13630465/) | `arco-classification` |
+| 踵骨・ペルテス病・大腿骨頭壊死の分類の図の形 | 骨片の厚さと沈む量、外側の柱の残る高さの例 (約 75・60・35%)、落ち込む量の例 (1.5・4・5 mm) と IV 期の大腿骨の寄り (4.5 mm) | 推定 | — | `sanders-classification` `herring-classification` `arco-classification` |
 
 ## 作者が確認した推定値
 

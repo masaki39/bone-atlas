@@ -1,7 +1,7 @@
 import { metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
-import { halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
+import { sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
@@ -35,6 +35,11 @@ const HEEL_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "calcan
 /** 真横から見ると背後に重なる右足 */
 const OTHER_FOOT = ["tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const heelBroken: SceneSpec = { ...HEEL, fractures: [calcanealFracture("L", { depression: 5, tilt: 12, lateral: 4, rise: 1, varus: 5 })] };
+
+/** Sanders 分類 (左)。足の向き (外へ 35°) に合わせた前額断で、後距踵関節面を前から見る */
+const FOOT_TURN = 35;
+const SANDERS_FOCUS = ["ankle_center_L", "calcaneal_plate1_L", "calcaneal_tuberosity_L"];
+const sanders = (type?: SandersType): SceneSpec => ({ soft: none, heading: FOOT_TURN, showResected: false, ...(type && { fractures: [sandersFracture("L", type)] }) });
 
 /** 前足部を上から見る */
 const TOES: SceneSpec = { soft: none, heading: 32, toesUp: true, overlays: ["halluxL"] };
@@ -896,6 +901,39 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture lines, the depression (5 mm) and tilt (12°) of the facet and the displacement of the tuberosity (4 mm laterally, 5° of varus) are chosen for illustration", "The bulge of the lateral wall and small fragments are not drawn. The depressed facet overlaps the bone below it"],
+    },
+  },
+  {
+    id: "sanders-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Sanders 分類 (踵骨の関節内骨折)",
+    name_en: "Sanders classification of intra-articular calcaneal fractures",
+    summary: "後距踵関節面を通る骨折線の数と場所で分ける。CT の前額断にならって左足を切り、前から見た図で、右が外側。上から脛骨・距骨・踵骨。外れた骨片を外側から青・黄・赤で示す。",
+    points: ["I 型: ずれが 2 mm 未満。骨折線や骨片の数は問わない", "II 型: 骨折線が 1 本で、関節面が 2 つに分かれる。線の場所で、外側から IIA・IIB・IIC に分ける", "III 型: 骨折線が 2 本で、関節面が 3 つに分かれ、中央の骨片が沈む。IIIAB・IIIAC・IIIBC がある (図は IIIAB)", "IV 型: 骨折線が 3 本以上で、4 つ以上に分かれる", "線 A と B は関節面を 3 等分し、線 C は関節面の内側の縁を通る。内側の骨片は靱帯で距骨につながり、動きにくい", "148 人の報告では、手術で関節面が元どおりに戻ったのは II 型の 86%、III 型の 60%、IV 型では 0%", "I 型は手術をしないことが多い。II 型と III 型の治療は意見が分かれ、IV 型では距骨下関節の固定術も選ばれる"],
+    groups: GROUPS,
+    focus: SANDERS_FOCUS,
+    hidden: OTHER_FOOT,
+    section: { landmark: "ankle_center_L", plane: "coronal", turn: FOOT_TURN, offset: -12, fill: true },
+    view: "anterior",
+    measures: [],
+    before: sanders(),
+    steps: () => (["I", "IIA", "IIB", "IIC", "IIIAB"] as const).map(sanders),
+    after: sanders("IV"),
+    stepLabels: ["I 型: ずれが 2 mm 未満", "IIA 型: 外側の 1 本", "IIB 型: 中央の 1 本", "IIC 型: 内側の縁の 1 本", "IIIAB 型: 2 本", "IV 型: 3 本以上"],
+    beforeLabel: "骨折前",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、I 型から順に進むという意味ではない", "3 本の線の位置、骨片の厚さ、沈む量と傾き", "踵骨の幅の広がりと内反、下へ延びる骨折線は描いていない", "関節面のまわりだけを切った 1 枚の断面。実際は切る場所によって型が変わって見えることがある"],
+    en: {
+      name: "Sanders classification of intra-articular calcaneal fractures",
+      summary: "Fractures are grouped by the number and position of fracture lines through the posterior facet. The left foot is cut as in a coronal CT and seen from the front, with the lateral side on the right: tibia, talus and calcaneus from top to bottom. Displaced fragments are blue, yellow and red from lateral to medial.",
+      points: ["Type I: displaced less than 2 mm, whatever the number of fracture lines or fragments", "Type II: one fracture line splits the facet into two. Subtypes IIA, IIB and IIC run from lateral to medial", "Type III: two fracture lines make three parts and the central part is depressed. Subtypes are IIIAB, IIIAC and IIIBC (IIIAB is shown)", "Type IV: three or more fracture lines and four or more parts", "Lines A and B divide the facet into thirds and line C runs along its medial edge. The medial fragment is held to the talus by ligaments and moves little", "In a report of 148 patients, surgery restored the joint surface anatomically in 86% of type II, 60% of type III and none of type IV", "Type I is usually treated without surgery. Opinions differ for types II and III, and subtalar fusion is an option for type IV"],
+      steps: ["Type I: displaced less than 2 mm", "Type IIA: one lateral line", "Type IIB: one central line", "Type IIC: one line at the medial edge", "Type IIIAB: two lines", "Type IV: three or more lines"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type I to type IV", "The position of the three lines, and the thickness, depression and tilt of the fragments", "Widening and varus of the heel, and fracture lines running further down, are not drawn", "This is a single slice. In practice the type can look different depending on where the slice is taken"],
     },
   },
   {
