@@ -1,3 +1,4 @@
+import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
 import { stiffKneeFlexion } from "../fracture";
@@ -38,6 +39,8 @@ const TIBIAL_TORSION: SceneSpec = { soft: none, fractures: tibialTorsion("L", { 
 const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus_L", "medial_malleolus_L"];
 /** 下腿の骨延長と骨移送 (輪状の創外固定) */
 const FRAME_FOCUS = [...SHANK, "plantar_fascia1_5_L"];
+/** 腓骨列欠損 (左)。前の外側から見る */
+const hemimelia = (type?: FibularType): SceneSpec => ({ soft: none, showResected: false, heading: 30, ...(type && { fractures: fibularHemimelia("L", type) }) });
 const RIGHT_LEG = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const RING = { kind: "ringFixator" as const, side: "L" as const };
 const CPT_BROKEN: SceneSpec = { fractures: congenitalTibialPseudarthrosis("L", { angle: 14 }), showResected: false, soft: none, jointLigaments: [{ kind: "tibialHamartoma", side: "L" }] };
@@ -821,6 +824,54 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Lengthened",
       assumptions: [STEP_ASSUMPTION_EN, "The leg before surgery is simply this model's bone, taken as the shorter side. The amount of lengthening (40 mm)", "The level of the cuts, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone"],
+    },
+  },
+  {
+    id: "fibular-hemimelia-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    classification: true,
+    name_ja: "腓骨列欠損の Achterman–Kalamchi 分類 (左)",
+    name_en: "Achterman–Kalamchi classification of fibular hemimelia (left)",
+    summary: "生まれつき腓骨の一部または全部がない病気を、腓骨の残り方で分ける。Ia は短い腓骨、Ib は上の部分の欠損、II は腓骨の欠損。左の脚を前の外側から見た図。",
+    points: [
+      "Ia: 腓骨はあるが短い。上の端は脛骨の成長軟骨より低く、下の端の成長軟骨は距骨の滑車より高い",
+      "Ib: 腓骨の上の 30〜50% がなく、下の部分も足関節を支えない",
+      "II: 腓骨がないか、下の端に小さなかけらだけが残る",
+      "脚の長い骨の先天性の欠損では最も多く、5 万〜13.5 万人の出生に 1 人",
+      "脛骨の短さと前内側への曲がり、膝の外反、十字靱帯の形成不全、足関節の不安定、足の骨の癒合、外側の趾の欠損を伴うことがある",
+      "足の変形や脚の長さの差は、腓骨の残り方では決まらない。治療は足関節と足の形で決めるので、Paley 分類も使う",
+      "治療は、足を整えてから脛骨を何度かに分けて延ばす方法と、足を切断して義足を使う方法がある",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: ["tibial_plateau_medial_L", "tibial_plateau_lateral_L", "patella_band1_L", "metatarsal5_base_L"],
+    view: "anterior",
+    measures: [],
+    before: hemimelia(),
+    steps: () => [hemimelia("Ia"), hemimelia("Ib")],
+    after: hemimelia("II"),
+    stepLabels: ["Ia: 短い腓骨", "Ib: 上の部分がない", "II: 腓骨がない"],
+    beforeLabel: "正常",
+    afterLabel: "II 型",
+    assumptions: ["型を並べて見せるための図で、1 人の脚が順に変わるわけではない", "腓骨の短さ (84%) と、Ib で欠ける割合 (40%)", "脛骨の短さと曲がり、足の外反と尖足、欠ける趾の数は型では決まらない。ここでは II にまとめて描いた", "脛骨の曲がりは外反だけを描き、前への曲がりは描いていない。大人の骨の形で、子どもの骨端は描いていない"],
+    en: {
+      name: "Achterman–Kalamchi classification of fibular hemimelia (left)",
+      summary: "In this congenital condition part or all of the fibula is missing. The types follow what remains: a short fibula in Ia, a missing upper part in Ib and no fibula in II. The left leg is seen from the front and outer side.",
+      points: [
+        "Ia: the fibula is present but short. Its upper end lies below the tibial growth plate, and its lower growth plate lies above the talar dome",
+        "Ib: the upper 30–50% of the fibula is missing, and the lower part does not support the ankle",
+        "II: the fibula is absent, or only a small lower remnant is left",
+        "It is the most common congenital longitudinal deficiency of the leg, found in 1 in 50,000 to 1 in 135,000 births",
+        "It can come with a short tibia bowed forward and inward, a valgus knee, underdeveloped cruciate ligaments, an unstable ankle, fused tarsal bones and missing outer toes",
+        "What remains of the fibula does not predict the foot deformity or the leg length difference. Treatment depends on the ankle and foot, so the Paley classification is also used",
+        "Options are to correct the foot and lengthen the tibia in several stages, or to amputate the foot and fit a prosthesis",
+      ],
+      steps: ["Ia: short fibula", "Ib: upper part missing", "II: fibula absent"],
+      beforeLabel: "Normal",
+      afterLabel: "Type II",
+      assumptions: ["The types are shown side by side; one leg does not pass through them in turn", "How short the fibula is (84%) and how much is missing in Ib (40%)", "The shortening and bowing of the tibia, the valgus and equinus of the foot and the number of missing toes do not follow the type. They are drawn together in type II here", "Only the valgus part of the tibial bow is drawn, not the forward bow. Adult bones are used, without the growth plates of a child"],
     },
   },
   {
