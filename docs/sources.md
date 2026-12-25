@@ -1325,6 +1325,13 @@
 | 同 年齢 | 内側楔状骨の骨化が進む 4 歳ごろより後。幼いと入れた骨が外れやすい | 検索の抜粋で一致 | [PMC4151443](https://pmc.ncbi.nlm.nih.gov/articles/PMC4151443/)・[PMC2899066](https://pmc.ncbi.nlm.nih.gov/articles/PMC2899066/) | `metatarsus-adductus-osteotomy` |
 | 同 成績と合併症 | 15 人 20 足で優 40%・良 40%。皮膚の傷み 2、深い感染 1、入れた骨のずれ 2、鋼線の移動 1 | 検索の抜粋で一致 | [PMC3229377](https://pmc.ncbi.nlm.nih.gov/articles/PMC3229377/) | `metatarsus-adductus-osteotomy` |
 | 同 角度と位置 | 内転 24°、直す角度 20°、骨切りと鋼線の位置 | 推定 | — | `metatarsus-adductus` `metatarsus-adductus-osteotomy` |
+| 化膿性椎間関節炎 菌と高さ | 79 人。菌が分かった 62 人のうち黄色ブドウ球菌 67.7%、腰仙椎 75.9% | 一致 (全文) | [PMC13831889](https://pmc.ncbi.nlm.nih.gov/articles/PMC13831889/) | `septic-facet-arthritis` |
+| 同 症状 | 背部痛 91.1%、発熱 43% | 一致 (全文) | [PMC13831889](https://pmc.ncbi.nlm.nih.gov/articles/PMC13831889/) | `septic-facet-arthritis` |
+| 同 広がり | 硬膜外膿瘍 39.2%、椎骨の横の膿瘍 32.9%、両側 46.8% | 一致 (全文) | [PMC13831889](https://pmc.ncbi.nlm.nih.gov/articles/PMC13831889/) | `septic-facet-arthritis` |
+| 同 検査 | 血液培養の陽性 65.8%。MRI で関節の液と造影、まわりの筋の変化 | 一致 (全文) | [PMC13831889](https://pmc.ncbi.nlm.nih.gov/articles/PMC13831889/) | `septic-facet-arthritis` |
+| 同 治療 | 点滴の中央値 43 日、手術 16 人 (20.5%)。手術の 62.5% が後方の掻爬 (椎弓切除を加えることもある) | 一致 (全文) | [PMC13831889](https://pmc.ncbi.nlm.nih.gov/articles/PMC13831889/) | `septic-facet-arthritis` `septic-facet-debridement` |
+| 同 手術を考えるとき | 重い神経の障害では緊急に除圧する。軽い麻痺は抗菌薬だけで治った例もある | 一致 (全文、2 例の報告と総説) | [PMC13135855](https://pmc.ncbi.nlm.nih.gov/articles/PMC13135855/) | `septic-facet-debridement` |
+| 同 膿の位置と大きさ | 関節の中・後ろの筋の中・脊柱管の中 | 推定 | — | `septic-facet-arthritis` `septic-facet-debridement` |
 
 ## 作者が確認した推定値
 
