@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `osteitis-pubis` and `pubic-symphysis-arthrodesis`: `jointLigaments` kind `symphysis` (`normal` / `inflamed` / `curetted` / `graft`).
 - `tenosynovial-giant-cell-tumor-knee` and `tgct-synovectomy-knee`: `jointLigaments` kind `tgct` (`none` / `localized` / `diffuse` / `posterior`).
 - `tethered-cord` and `filum-section`: `soft.filum` (level of the conus, thickness of the filum terminale, gap after division).
 - `septic-hip-child` and `septic-hip-arthrotomy`: `jointLigaments` kind `hipCapsule` (`normal` / `effusion` / `opened` / `drained`).

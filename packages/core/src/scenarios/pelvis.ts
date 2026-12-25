@@ -1,3 +1,4 @@
+import type { SymphysisState } from "../symphysis";
 import { denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -39,6 +40,10 @@ const sacralTumor: SceneSpec = { soft: { ...none, masses: [{ bone: "sacrum", sit
 const LP_SCREWS = [...bilateralScrews(["L4", "L5"]), ...bilateralScrews(["sacrum"], "iliac")];
 const dissociated: SceneSpec = { fractures: spinopelvicDissociation({ kyphosis: 22, back: 5 }), overlays: ["pelvic"] };
 /** 仙骨の前面が見えるように、寛骨を透かし、上の腰椎を外す */
+/** 恥骨結合炎 */
+const PUBIS_FOCUS = ["symphysis_plate1", "symphysis_plate7", "symphysis_plate3_tip", "symphysis_plate5_tip"];
+const symphysis = (state: SymphysisState, implants?: SceneSpec["implants"]): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "symphysis", side: "L", symphysis: state }], ...(implants ? { implants } : {}) });
+
 const HIPS = ["hip_L", "hip_R"];
 const UPPER_LUMBAR = ["L1", "L2", "L3"];
 const SACRUM_FOCUS = ["L4_sup_ant", "transsacral_screw_L", "transsacral_screw_R", "ischial_spine_L"];
@@ -369,6 +374,89 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
         "If closed reduction fails, the fracture is opened and fixed, for example with plates",
         "In the same report, partial weight bearing began at 3 months and full weight bearing at 4 to 6 months",
       ], steps: ["Rotate the front fragment outward to reduce it", "Insert a screw from near the posterior superior iliac spine across the fracture", "Insert a screw from the outer ilium into the S1 body"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the displacement", "The diameter (7.3 mm), length and path of the screws, chosen by calculation to stay inside the bone of this model", "The pubic rami are shown without fixation"] },
+  },
+  {
+    id: "osteitis-pubis",
+    category: "disease",
+    topic: "degenerative",
+    region: "pelvis",
+    name_ja: "恥骨結合炎",
+    name_en: "Osteitis pubis",
+    summary: "左右の恥骨をつなぐ恥骨結合に負担が繰り返しかかり、線維軟骨が傷んで、両側の恥骨に浮腫 (赤) が起こる。走る・蹴る・切り返すスポーツの選手に多い。",
+    points: [
+      "恥骨結合の痛みが、内ももや下腹部へ広がる。走る、蹴る、急に向きを変えると強くなる",
+      "恥骨結合を押すと痛み、内転筋と腹筋に力を入れると痛む",
+      "MRI で骨髄の浮腫と関節の液、X 線で関節の縁の不整・硬化・びらんを見る。ただし症状のない選手にも見られるので、画像だけでは決めない",
+      "片脚立ちの X 線 (フラミンゴ撮影) で、左右の恥骨が上下にずれるかを見る。境目の値は 2 mm とも 5 mm ともされ、決まっていない",
+      "鼠径部の痛みには、内転筋・鼠径部・股関節の病気も重なりやすい。熱や強い炎症があれば、恥骨の骨髄炎を考える",
+      "治療の基本は、負担を減らすことと、体幹と内転筋のリハビリ",
+    ],
+    groups: GROUPS,
+    focus: PUBIS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: symphysis("normal"),
+    after: symphysis("inflamed"),
+    beforeLabel: "正常",
+    afterLabel: "恥骨結合炎",
+    assumptions: ["浮腫の広がり (恥骨結合から 25 mm ほどまで)。骨の中の変化を、骨の表面の色で示している", "線維軟骨の大きさと色の変化。骨のびらんは描いていない"],
+    en: {
+      name: "Osteitis pubis",
+      summary: "Repeated load on the pubic symphysis, which joins the two pubic bones, damages its fibrocartilage and causes edema (red) in the bone on both sides. It is common in sports with running, kicking and cutting.",
+      points: [
+        "Pain at the symphysis spreads to the inner thigh or lower abdomen and gets worse with running, kicking or sudden turns",
+        "The symphysis is tender, and tensing the adductors or abdominal muscles hurts",
+        "MRI shows marrow edema and joint fluid; X-rays show an irregular, sclerotic or eroded joint margin. Athletes without symptoms can have these too, so imaging alone does not decide",
+        "One-leg standing X-rays (flamingo views) look for vertical shift between the pubic bones. Both 2 mm and 5 mm have been used as the limit, and none is settled",
+        "Adductor, inguinal and hip problems often coexist. Fever or marked inflammation suggests osteomyelitis of the pubis",
+        "Treatment starts with less load and rehabilitation of the trunk and adductors",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Osteitis pubis",
+      assumptions: ["The extent of the edema (about 25 mm from the symphysis). A change inside the bone is shown as colour on its surface", "The size and colour change of the fibrocartilage. Bone erosions are not shown"],
+    },
+  },
+  {
+    id: "pubic-symphysis-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "pelvis",
+    name_ja: "恥骨結合の固定術 (移植骨とプレート)",
+    name_en: "Arthrodesis of the pubic symphysis (bone graft and plate)",
+    summary: "傷んだ線維軟骨を掻き出して移植骨を詰め、上からプレートで左右の恥骨を留めて、骨をつなげる。",
+    points: [
+      "リハビリを続けても治らない一部の人だけに行う。画像の変化だけを理由には行わない",
+      "恥骨結合の不安定さがはっきりしている例か、ほかの手術で治らなかった例が対象になる",
+      "軟骨を掻き出すだけの手術もある。2 つの報告の 25 人のうち 18 人 (72%) が、平均 5.6 か月で競技に戻った",
+      "固定術は 7 人の報告で全員が競技に戻った。人数がとても少なく、手術どうしを比べた研究はない",
+      "骨がつかないことや、プレートの不具合がありうる。恥骨結合を広く切り取る手術では、あとで骨盤のうしろが不安定になった報告がある",
+    ],
+    groups: GROUPS,
+    focus: PUBIS_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: symphysis("inflamed"),
+    steps: () => [symphysis("curetted"), symphysis("graft")],
+    after: symphysis("graft", [{ kind: "symphysealPlate" }]),
+    stepLabels: ["傷んだ線維軟骨を掻き出す", "移植骨を詰める", "上面にプレートを当て、スクリューで留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "浮腫の広がりは疾患の図と同じ推定。手術のあとしばらく残るものとして描いた", "移植骨の大きさ、プレートの形とスクリューの本数・向き・長さ。骨の面を削る量は描いていない"],
+    en: {
+      name: "Arthrodesis of the pubic symphysis (bone graft and plate)",
+      summary: "The damaged fibrocartilage is scraped out and replaced by bone graft. A plate on top holds the two pubic bones until they unite.",
+      points: [
+        "Reserved for the few who do not recover with rehabilitation. Imaging changes alone are not a reason to operate",
+        "It suits clear instability of the symphysis, or failure of an earlier operation",
+        "Curettage alone is another option. In two reports, 18 of 25 athletes (72%) returned to sport after a mean of 5.6 months",
+        "All seven athletes in a report of arthrodesis returned to sport. The numbers are very small and no study has compared the operations",
+        "The bones may fail to unite or the plate may cause trouble. Wide resection of the symphysis has been followed by late instability of the back of the pelvis",
+      ],
+      steps: ["Scrape out the damaged fibrocartilage", "Pack in bone graft", "Plate the top of the symphysis with screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of the edema is the same estimate as in the disease scenario and is drawn as persisting for a while after surgery", "The size of the graft, the shape of the plate and the number, direction and length of the screws. The amount of bone removed is not shown"],
+    },
   },
   {
     id: "pelvic-external-fixation",

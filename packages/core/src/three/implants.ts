@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { edemaAt, symphysisPoint, type SymphysisState } from "../symphysis";
 import { pouchPoint, type TgctState, tuftHeight, tufts } from "../tgct";
 import { CAPSULE_WINDOW, capsulePoint, DRAIN, type HipCapsuleState } from "../hipCapsule";
 import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type PiriformisState, TENDON_FROM, TENDON_STUMP } from "../piriformis";
@@ -510,6 +511,7 @@ export class Implants {
     artery: MATERIALS.artery(),
     stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
+    edema: new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 0.7 }),
     tgct: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
     drain: new THREE.MeshStandardMaterial({ color: 0x57b6c9, roughness: 0.35 }),
     nerve: MATERIALS.nerve(),
@@ -1810,6 +1812,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "symphysis":
+        return this.addSymphysis(ctx, spec.symphysis ?? "normal");
       case "tgct":
         return this.addTgct(ctx, spec.side, spec.tumor ?? "diffuse");
       case "hipCapsule":
@@ -3509,6 +3513,47 @@ export class Implants {
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
+  }
+
+  /** 恥骨結合の線維軟骨か移植骨と、両側の恥骨の骨髄の浮腫 (骨の面に赤く重ねる。広がりは推定) */
+  private addSymphysis(ctx: SceneContext, state: SymphysisState): void {
+    const at = symphysisPoint(0, 0, 0);
+    if (state !== "curetted") {
+      // 左右の端は恥骨の面にすこし埋める。中ほどはわずかにふくらむ
+      const rings = Array.from({ length: 13 }, (_, i) => {
+        const k = i / 6 - 1;
+        const swell = 1 - 0.05 * k * k - (state === "inflamed" ? 0.07 * (1 - k * k) : 0);
+        return Array.from({ length: 48 }, (_, j) => {
+          const th = (j / 48) * Math.PI * 2;
+          return v3(symphysisPoint(k * 5.6, Math.cos(th) * swell, Math.sin(th) * swell));
+        });
+      });
+      const m = new THREE.Mesh(loft(rings), state === "graft" ? this.materials.graft : state === "inflamed" ? this.materials.tornMeniscus : this.materials.meniscus);
+      m.name = "symphysis-disc";
+      this.attach(ctx, "hip_L", at, m);
+    }
+    if (state === "normal") return;
+    for (const side of ["L", "R"] as const) {
+      const bone = `hip_${side}`;
+      const g = ctx.geometry?.(bone);
+      if (!g) continue;
+      const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Float32Array.from(g.positions), 3)).setIndex([...Array.from(g.index)]);
+      src.computeVertexNormals();
+      const [p, n] = [src.getAttribute("position"), src.getAttribute("normal")];
+      const strength = Array.from({ length: p.count }, (_, i) => edemaAt([p.getX(i), p.getY(i), p.getZ(i)]));
+      const idx: number[] = [];
+      for (let i = 0; i < g.index.length; i += 3) {
+        const t = [g.index[i], g.index[i + 1], g.index[i + 2]];
+        if (t.some((v) => strength[v] > 0)) idx.push(...t);
+      }
+      const color = new THREE.Color(0xd23a2a);
+      src.setAttribute("color", new THREE.Float32BufferAttribute(strength.flatMap((s) => [color.r, color.g, color.b, s * 0.85]), 4));
+      for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * 0.25, p.getY(i) + n.getY(i) * 0.25, p.getZ(i) + n.getZ(i) * 0.25);
+      src.setIndex(idx);
+      const m = new THREE.Mesh(src, this.materials.edema);
+      m.name = `pubic-edema-${side}`;
+      this.attach(ctx, bone, [side === "L" ? 12 : -12, at[1], at[2]], m);
+    }
   }
 
   /** 膝の腱滑膜巨細胞腫。滑膜の袋と、滑膜から盛り上がる茶色のかたまり */
