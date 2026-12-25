@@ -5,6 +5,7 @@ import { Cases } from "@/components/Cases";
 import { JsonLd } from "@/components/JsonLd";
 import { casePath } from "@/lib/caseUrl";
 import { caseTitle, embedCode, ogImage } from "@/lib/cases";
+import { dataPath } from "@/lib/caseData";
 import { SITE } from "@/lib/site";
 
 interface Props {
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: casePath(id) },
+    alternates: { canonical: casePath(id), types: { "application/json": dataPath(id) } },
     openGraph: { title, description, url: casePath(id), siteName: "bone-atlas", type: "article", images: [{ ...ogImage(id), alt: s.text.en.name }] },
   };
 }
@@ -73,7 +74,7 @@ export default async function CasePage({ params }: Props) {
             </section>
           ))}
           <pre className="code">{embedCode(id)}</pre>
-          <a href="/llms.txt">llms.txt</a>
+          <a href={dataPath(id)}>JSON</a> <a href="/llms.txt">llms.txt</a>
         </article>
       }
     >

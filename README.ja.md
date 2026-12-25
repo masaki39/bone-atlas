@@ -113,6 +113,13 @@ GitHub のアカウントがあれば誰でもコメントできる（症例と�
 
 `/cases/pso?phase=after&view=posterior&lang=ja` で、症例を決まった状態で開く（`phase` は `before`・`after`・`1`–`99`）。
 
+プログラムや AI は、症例を JSON で引ける（キー不要、どのサイトからも読める）。
+
+- [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) 全症例の `id`・部位・分類・名前・要約
+- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・推定値 (`estimates`)・段階ごとの URL・画像・埋め込みコード・関連する症例
+
+ID・URL・項目の名前は変えない。変えるときは `schemaVersion` を上げる。
+
 ## データ
 
 3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
