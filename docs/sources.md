@@ -1367,6 +1367,13 @@
 | 同 死亡 | 動揺胸郭でリスク比 0.41 (0.27〜0.61)。RCT と観察研究のメタ解析 | 一致 (全文) | [PMC6689030](https://pmc.ncbi.nlm.nih.gov/articles/PMC6689030/) | `rib-plating` |
 | 同 プレートの長さ | 長いほうが力が分かれる | 一致 (全文) | [PMC13385665](https://pmc.ncbi.nlm.nih.gov/articles/PMC13385665/) | `rib-plating` |
 | 同 図の形 | 折れる位置、落ち込む量 15 mm、プレートの長さ・幅・厚み・スクリューの数 | 推定 | — | `flail-chest` `rib-plating` |
+| 絞扼輪症候群 頻度と部位 | 1200〜15000 人に 1 人。示指・中指・環指に多い | 一致 (全文) | [PMC12324028](https://pmc.ncbi.nlm.nih.gov/articles/PMC12324028/)・[PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-patterson-classification` |
+| 同 Patterson 分類 | 1 型 輪だけ、2 型 先の変形 (むくみの有無を問わない)、3 型 先端合指症、4 型 子宮内切断 | 一致 (全文の引用。原著 Patterson 1961 は未照合) | [PMC12324028](https://pmc.ncbi.nlm.nih.gov/articles/PMC12324028/) | `constriction-ring-patterson-classification` |
+| 同 重さと鑑別 | 深いとむくみ、さらに深いと血流障害と神経麻痺。近位は保たれる。短合指症・横軸形成障害と見分ける | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-patterson-classification` |
+| 絞扼輪の切除 時期 | むくみや神経麻痺の悪化は緊急。生後 3 か月から、先端合指症は 6〜12 か月 | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-release` |
+| 同 手術の回数 | 指は 6〜12 週以上あけて 2 回、手首・前腕は 1 回でよい | 一致 (全文)。1 回でも安全とする総説もある (検索の抜粋、[PMC4337452](https://pmc.ncbi.nlm.nih.gov/articles/PMC4337452/)) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-release` |
+| 同 Z 形成術と脂肪筋膜弁 | 指の横に置くと傷あとが目立ちにくい。くぼみは脂肪筋膜弁で埋める | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `constriction-ring-release` |
+| 同 図の形 | 輪の位置と深さ、むくみ、癒合の範囲、切断の高さ、切る幅、Z 形成術の形 | 推定 | — | `constriction-ring-patterson-classification` `constriction-ring-release` |
 
 ## 作者が確認した推定値
 

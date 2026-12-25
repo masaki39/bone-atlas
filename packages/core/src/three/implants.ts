@@ -18,7 +18,8 @@ import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../wing
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
 import { FLOATING_SKIN, POLLEX_WIRE } from "../pollicization";
-import { BONE_BRIDGE, incisionLines, raisedFlap, type SkinKind, type SyndactylyStage, syndactylySkin } from "../syndactyly";
+import { constrictionLines, type ConstrictionStage, constrictionSkin } from "../constrictionRing";
+import { BONE_BRIDGE, incisionLines, raisedFlap, type SkinKind, type SkinMesh, type SyndactylyStage, syndactylySkin } from "../syndactyly";
 import { gutterAdhesions, type KneeContracture, patellarTendonPath, POUCH_ADHESION, quadricepsPath, shaftAdhesions } from "../kneeContracture";
 import { BURSOSCOPY, prepatellarBursaPoint, type PrepatellarBursaState, prepatellarShape } from "../prepatellarBursa";
 import { olecranonBursaPoint, OLECRANON_BURSA, type OlecranonBursaState } from "../olecranonBursa";
@@ -1850,6 +1851,8 @@ export class Implants {
         return this.addTibialCuff(ctx, spec.side, false);
       case "floatingThumb":
         return this.addFloatingThumb(ctx, spec.side);
+      case "constrictionRing":
+        return this.addConstrictionRing(ctx, spec.side, spec.constriction ?? "ring");
       case "syndactyly":
         return this.addSyndactyly(ctx, spec.side, spec.syndactyly ?? "complete");
       case "kneeContracture":
@@ -3631,14 +3634,8 @@ export class Implants {
     this.attach(ctx, `metacarpal2_${side}`, fromLocal(f, [0, -76, 8]), wire);
   }
 
-  /** 中指と環指の合指症。透けた皮膚と、切る線・皮弁・骨のつながり (皮膚の形は推定) */
-  private addSyndactyly(ctx: SceneContext, side: Side, stage: SyndactylyStage): void {
-    const f = limbAxes(ctx.atlas, `metacarpal4_${side}`);
-    if (!f) return;
-    const at = (p: Local) => fromLocal(f, p);
-    const g = new THREE.Group();
-    g.name = `syndactyly-${side}`;
-    const { positions, kinds, index } = syndactylySkin(stage);
+  /** 色を塗り分けた、透けた指の皮膚 */
+  private fingerSkin({ positions, kinds, index }: SkinMesh, at: (p: Local) => Vec3): THREE.Mesh[] {
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.Float32BufferAttribute(positions.flatMap(at), 3));
     const color = Object.fromEntries(Object.entries(SKIN_COLORS).map(([k, c]) => [k, new THREE.Color(c).toArray()]));
@@ -3649,8 +3646,33 @@ export class Implants {
     const depth = new THREE.Mesh(geom, this.materials.skinDepth);
     const skin = new THREE.Mesh(geom, this.materials.fingerSkin);
     [depth.renderOrder, skin.renderOrder] = [1, 2];
-    g.add(depth, skin);
-    if (stage === "marked") for (const line of incisionLines()) g.add(new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => 0.45), 8), this.materials.ink));
+    return [depth, skin];
+  }
+
+  private inkLines(lines: Local[][], at: (p: Local) => Vec3): THREE.Mesh[] {
+    return lines.map((line) => new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => 0.45), 8), this.materials.ink));
+  }
+
+  /** 中指と環指の絞扼輪症候群の皮膚と、切る線・縫った線 (形は推定) */
+  private addConstrictionRing(ctx: SceneContext, side: Side, stage: ConstrictionStage): void {
+    const f = limbAxes(ctx.atlas, `metacarpal4_${side}`);
+    if (!f) return;
+    const at = (p: Local) => fromLocal(f, p);
+    const g = new THREE.Group();
+    g.name = `constriction-ring-${side}`;
+    g.add(...this.fingerSkin(constrictionSkin(stage), at), ...this.inkLines(constrictionLines(stage), at));
+    this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
+  }
+
+  /** 中指と環指の合指症。透けた皮膚と、切る線・皮弁・骨のつながり (皮膚の形は推定) */
+  private addSyndactyly(ctx: SceneContext, side: Side, stage: SyndactylyStage): void {
+    const f = limbAxes(ctx.atlas, `metacarpal4_${side}`);
+    if (!f) return;
+    const at = (p: Local) => fromLocal(f, p);
+    const g = new THREE.Group();
+    g.name = `syndactyly-${side}`;
+    g.add(...this.fingerSkin(syndactylySkin(stage), at));
+    if (stage === "marked") g.add(...this.inkLines(incisionLines(), at));
     if (stage === "separated") {
       const flap = raisedFlap();
       const sheetGeom = new THREE.BufferGeometry();
