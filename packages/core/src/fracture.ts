@@ -584,7 +584,7 @@ export function femoralNeckStress(side: Side, at: keyof typeof NECK_STRESS, leng
 }
 
 /** 骨頭の中心 */
-const HEAD_CENTER: Local = [-36.4, 31, -8.7];
+export const HEAD_CENTER: Local = [-36.4, 31, -8.7];
 /** 成長軟板: 頸部の軸の上に中心があり、骨頭へ向かってふくらんだドーム (位置と丸みは推定)。骨端はこの面に沿ってすべる */
 const PHYSIS_RADIUS = 30;
 const PHYSIS_CENTER: Local = [-9, 7.6, -8.7];

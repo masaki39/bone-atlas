@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `osteogenesis-imperfecta-femur` and `telescopic-rodding`: a bowed femur, straightened by osteotomies over the new `telescopicRod` implant.
+- `achondroplasia-lumbar-stenosis` and `achondroplasia-laminectomy`: a developmentally narrow canal, with the new `narrowCanal` morph (short, closely set pedicles).
 - `hemophilic-arthropathy-classification`: stages 0–V of the knee in a coronal section (`hemophilicKnee`).
 - `little-league-shoulder`: `growthPlate` option `wide` on the proximal humerus widens the lateral side.
 - `brooker-classification` and `heterotopic-bone-excision`: `jointLigaments` kind `heterotopicBone` (`heterotopic`: 1–4 or `cut`).

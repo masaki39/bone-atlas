@@ -1422,6 +1422,17 @@
 | 同 手術 | 出血をくり返す例の滑膜切除 (月 4.73 回から 1.36 回へ)、末期の人工膝関節 | 一致 (全文) | [PMC6176150](https://pmc.ncbi.nlm.nih.gov/articles/PMC6176150/)・[PMC11099587](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099587/) | `hemophilic-arthropathy-classification` |
 | 同 判定の一致 | κ 0.40 (末期の膝) | 一致 (全文) | [PMC12462567](https://pmc.ncbi.nlm.nih.gov/articles/PMC12462567/) | `hemophilic-arthropathy-classification` |
 | 同 図の形 | 嚢胞の数・大きさ・位置、骨端の太り、顆間窩の広がり、すき間の狭まり、V 期の傾きとずれ | 推定 | — | `hemophilic-arthropathy-classification` |
+| 軟骨無形成症の脊柱管 | 椎弓根が短く、間隔が下ほど狭い (広がらない)、椎弓が厚い | 一致 (全文) | [PMC12636803](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636803/)・[PMC7313125](https://pmc.ncbi.nlm.nih.gov/articles/PMC7313125/) | `achondroplasia-lumbar-stenosis` |
+| 同 MRI (68 人) | 手術が要った高位の硬膜管の面積 62.5 mm²、要らなかった高位 91.0 mm² | 一致 (全文) | [PMC12354802](https://pmc.ncbi.nlm.nih.gov/articles/PMC12354802/) | `achondroplasia-lumbar-stenosis` |
+| 同 小児 | 乳児の胸腰椎の後弯は大半が自然によくなる。長い支えなしの座位は勧めない。大後頭孔の狭さによる脊髄の圧迫 | 一致 (全文) | [PMC7313125](https://pmc.ncbi.nlm.nih.gov/articles/PMC7313125/)・[PMC6958518](https://pmc.ncbi.nlm.nih.gov/articles/PMC6958518/) | `achondroplasia-lumbar-stenosis` |
+| 同 除圧と固定 | 進行する症状で除圧。骨が未熟な例は除圧だけで後弯が進むので固定を加える。安定した大人は除圧だけでもよいとする報告 | 一致 (全文)。大人の固定は意見が分かれる | [PMC7313125](https://pmc.ncbi.nlm.nih.gov/articles/PMC7313125/)・[PMC12636803](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636803/) | `achondroplasia-laminectomy` |
+| 同 再手術 | 大人 25–45%、小児 25–100% | 一致 (全文の中の引用) | [PMC12636803](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636803/) | `achondroplasia-laminectomy` |
+| 同 図の形 | 前後径 30% 減、横幅の半分 10〜9.2 mm、硬膜管のつぶれ、切除の幅と順番 | 推定 | — | `achondroplasia-lumbar-stenosis` `achondroplasia-laminectomy` |
+| 骨形成不全症 | COL1A1・COL1A2、I 型コラーゲン。大腿骨の骨折が多い。ビスホスホネートで骨密度が上がり骨折が減る | 一致 (全文) | [PMC13092026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13092026/)・[PMC4656969](https://pmc.ncbi.nlm.nih.gov/articles/PMC4656969/) | `osteogenesis-imperfecta-femur` |
+| 同 手術の適応 | 弯曲 20〜30° 超、くり返す骨折、機能の障害 | 一致 (全文) | [PMC13092026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13092026/) | `osteogenesis-imperfecta-femur` |
+| 伸びる髄内ロッド | 再手術 24% (伸びないロッド 56%)、合併症 45% と 56% (オッズ比 0.67、差なし)。位置のずれがいちばん多い。関節を開かずに入れる | 一致 (全文。36 研究のまとめ) | [PMC13310948](https://pmc.ncbi.nlm.nih.gov/articles/PMC13310948/)・[PMC10502982](https://pmc.ncbi.nlm.nih.gov/articles/PMC10502982/) | `telescopic-rodding` |
+| 同 骨切りの治り | ビスホスホネートを使うと 10.4 か月 (使わないと 3.5 か月。9 か所の小さな研究) | 一致 (全文の中の引用) | [PMC13092026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13092026/) | `telescopic-rodding` |
+| 骨形成不全症の図の形 | 弯曲 44° と位置、骨切りの数と高さ、ロッドの太さと重なり | 推定 | — | `osteogenesis-imperfecta-femur` `telescopic-rodding` |
 
 ## 作者が確認した推定値
 

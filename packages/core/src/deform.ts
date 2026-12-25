@@ -18,11 +18,16 @@ const FRAGMENT = { full: 0.3, edge: 0.55 };
 export function morphRefinement(spec: MorphSpec, f: VertebraFrame): { inside: (p: Vec3) => boolean; maxEdge: number } | null {
   if (spec.kind === "wedge" || spec.kind === "crush") return null;
   if (spec.kind === "hemivertebra") return { inside: () => true, maxEdge: 3 };
+  if (spec.kind === "narrowCanal") return { inside: (p) => toLocal(f, p)[2] < f.aPost + 4, maxEdge: 3 };
   return { inside: (p) => toLocal(f, p)[2] > f.aPost - 4, maxEdge: 2.5 };
 }
 
 /** 半椎体: 無い側の骨を寄せる位置 (正中から反対側へ mm) と、寄せたあとに残す幅の割合。推定 (見て合わせた形) */
 export const HEMIVERTEBRA = { edge: 2, rest: 0.12 };
+
+/** narrowCanal: 縮める椎弓根の長さと、内側の壁の動きが外へ及ぶ幅 (mm)。推定 */
+const PEDICLE_LENGTH = 9;
+const PEDICLE_REACH = 14;
 
 /** 変形後の点 (atlas 座標)。 */
 export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
@@ -73,6 +78,17 @@ export function morphPoint(spec: MorphSpec, f: VertebraFrame, p: Vec3): Vec3 {
       // 椎弓は縮めずに、上下の椎骨の間の中ほどへ下げる
       const t = clamp01((a - f.aPost + 8) / 7);
       nu = t * (f.uInf + (u - f.uInf) * (1 - lost)) + (1 - t) * (u - 0.5 * lost * h);
+      break;
+    }
+    case "narrowCanal": {
+      // 椎弓根の長さの範囲で縮め、それより後ろの椎弓は形のまま前へ寄せる
+      const back = clamp01((f.aPost - a) / PEDICLE_LENGTH);
+      na = a + spec.amount * (f.aPost - f.aCanalPost) * back;
+      // 椎弓根の内側の壁を正中へ寄せる。外へ行くほど寄せる量を減らし、椎体と棘突起は動かさない
+      const shift = Math.max(0, f.laminaHalf - (spec.halfWidth ?? f.laminaHalf));
+      const x = Math.abs(l);
+      const w = x < f.laminaHalf ? clamp01((x - 4) / (f.laminaHalf - 4)) : clamp01(1 - (x - f.laminaHalf) / (PEDICLE_REACH + shift));
+      nl = l - Math.sign(l) * shift * w * clamp01((f.aPost + 2 - a) / 4);
       break;
     }
     case "crush":

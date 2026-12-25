@@ -38,7 +38,7 @@ function values(s: SceneSpec): Values {
     put("shift", id, j?.lateralShift || j?.anteriorShift);
   }
   for (const m of s.morphs ?? []) {
-    if (m.kind !== "hemivertebra") put("collapse", m.bone, m.amount * 100);
+    if (m.kind !== "hemivertebra" && m.kind !== "narrowCanal") put("collapse", m.bone, m.amount * 100);
     put("fragment", m.bone, m.retropulsion);
   }
   for (const c of s.cuts ?? []) {

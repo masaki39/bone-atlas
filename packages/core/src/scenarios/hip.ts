@@ -1,6 +1,7 @@
 import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
+import { bowedFemur } from "../osteogenesis";
 import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
@@ -44,6 +45,10 @@ const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DIS
 const NECK_STRESS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_screw1_entry_L"];
 const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -6 })], soft: none, ghost: ["hip_L"] };
 
+/** 骨形成不全症の曲がった大腿骨 (左) と、骨切り・伸びるロッド */
+const OI_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lateral_epicondyle_L", "medial_epicondyle_L", "knee_center_L"];
+const oi = (m: { bow?: number; cut?: boolean } = {}): SceneSpec => ({ soft: none, showResected: false, fractures: bowedFemur("L", m) });
+const OI_BOWED = oi({ bow: 1 });
 /** 大腿骨の全長を写す */
 const SHAFT_FOCUS = ["femoral_nail_top_L", "greater_trochanter_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
 const shaftBroken: SceneSpec = { fractures: [femoralShaftFracture("L", { flexion: 14, abduction: 8, external: 12, shortening: 25, posterior: 6, wedge: 8 })], soft: none };
@@ -3154,6 +3159,89 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "焼灼",
     assumptions: [STEP_ASSUMPTION, "芯の位置と大きさ、まわりの硬くなった骨の範囲", "針を入れる位置と向き、太さ (3 mm)", "焼ける範囲 (直径 13 mm)。電極の種類で変わる"],
     en: { name: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)", summary: "Under CT guidance a needle is passed through the lateral cortex to the nidus, which is then heated with an electrode (orange: heated zone). The front half of the femur is removed; seen from the front.", points: ["Placing the needle in the centre of the nidus is critical. In a series of 87 patients, all 9 with poor needle position had a recurrence", "The electrode tip is kept at about 90 °C for around 6 minutes. A tissue sample is often taken first to confirm the diagnosis", "The needle is kept out of the joint to avoid damaging cartilage or causing joint inflammation", "In a long follow-up of 210 patients, 95.2% had no recurrence. Younger patients are more likely to have one", "If part of the nidus remains and the pain returns, ablation can be repeated"], beforeLabel: "Before treatment", afterLabel: "Ablation", steps: ["Advance the needle through the lateral cortex to the edge of the nidus", "Pass the electrode through the needle into the nidus and heat it"], assumptions: [STEP_ASSUMPTION_EN, "The position and size of the nidus and the extent of the dense bone", "The entry point, direction and size (3 mm) of the needle", "The heated zone (13 mm across), which depends on the electrode"] },
+  },
+  {
+    id: "osteogenesis-imperfecta-femur",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    name_ja: "骨形成不全症の大腿骨の弯曲 (左)",
+    name_en: "Femoral bowing in osteogenesis imperfecta (left)",
+    summary: "骨の材料になる I 型コラーゲンの異常で骨がもろく、骨折と体重で大腿骨が弓なりに曲がる。左の大腿骨を前から見た図。",
+    points: [
+      "おもな原因は COL1A1・COL1A2 遺伝子の変化。軽い型から、生まれたときから骨折の多い型まである",
+      "軽い力で骨折をくり返す。長い骨では大腿骨に多い",
+      "ビスホスホネートは骨密度を上げ、骨折を減らす。治療の中心になる薬",
+      "弯曲が 20〜30° を超えるとき、骨折をくり返すとき、動作に支障があるときに手術を考える",
+      "脊柱の側弯・後弯も起こるので、下肢と合わせてみる",
+    ],
+    groups: GROUPS,
+    hidden: ["femur_R", "hip_R", "sacrum", "patella_L"],
+    focus: OI_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: oi(),
+    after: OI_BOWED,
+    beforeLabel: "正常",
+    afterLabel: "弯曲",
+    assumptions: ["弯曲の大きさ (44°) と位置。前額面だけで描いている (実際は前への弯曲やねじれも多い)", "大人の骨の形で描いている。骨の細さ、皮質の薄さ、脛骨の弯曲は描いていない"],
+    en: {
+      name: "Femoral bowing in osteogenesis imperfecta (left)",
+      summary: "Abnormal type I collagen makes the bone brittle, and fractures and body weight bend the femur into a bow. The left femur is seen from the front.",
+      points: [
+        "Most cases come from changes in the COL1A1 or COL1A2 gene. Severity ranges from mild to types with many fractures from birth",
+        "Fractures recur after minor force. The femur is the most common site among the long bones",
+        "Bisphosphonates raise bone density and reduce fractures, and are the main drug treatment",
+        "Surgery is considered for bowing over 20–30°, repeated fractures or loss of function",
+        "Scoliosis and kyphosis also occur, so the spine is checked together with the legs",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Bowed femur",
+      assumptions: ["The size (44°) and position of the bow. It is drawn in the frontal plane only; anterior bowing and rotation are also common", "Adult bones are used. Thin bone and cortex and bowing of the tibia are not drawn"],
+    },
+  },
+  {
+    id: "telescopic-rodding",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "骨形成不全症の大腿骨の多数骨切りと、伸びる髄内ロッド (左)",
+    name_en: "Multiple osteotomies and telescopic rodding of the femur (left)",
+    summary: "曲がった大腿骨を何か所か切ってまっすぐに並べ、外筒と芯の 2 本からなるロッドを通す。両端を大転子と膝側の骨端に留め、骨が伸びると 2 本が引き出される。",
+    points: [
+      "ロッドは骨の全長を内側から支え、次の骨折と弯曲を防ぐ",
+      "Fassier–Duval ロッドは大転子から入れる。芯のねじを膝側の骨端の中央に留めるので、膝の関節を開かずにすむ",
+      "36 の研究をまとめた報告では、再手術は伸びるロッドで 24%、伸びないロッドで 56%。合併症の多さには差がなかった",
+      "伸びるロッドの合併症で多いのは、位置のずれ (先が骨端から抜ける、大転子から飛び出す)。ほかに骨折やロッドの曲がりもある",
+      "治りを助けるため、骨膜を守りながら切る。ビスホスホネートを使っていると、骨切りの治りが遅れるという報告がある",
+    ],
+    groups: GROUPS,
+    hidden: ["femur_R", "hip_R", "sacrum", "patella_L"],
+    focus: OI_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: OI_BOWED,
+    steps: () => [oi({ cut: true })],
+    after: { ...oi({ cut: true }), ghost: ["femur_L"], implants: [{ kind: "telescopicRod", side: "L" }] },
+    stepLabels: ["曲がった所を切り、まっすぐに並べる", "伸びるロッドを通し、両端を留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "弯曲の形は病気の図と同じ推定。骨切りの数 (3 か所) と高さ、すき間", "ロッドの太さ (外筒 8.4 mm、芯 5.2 mm) と、2 本が重なる位置。大人の骨の大きさに合わせた。小児ではもっと細い"],
+    en: {
+      name: "Multiple osteotomies and telescopic rodding of the femur (left)",
+      summary: "The bowed femur is cut at several levels, lined up straight and threaded on a rod made of a sleeve and an inner core. The ends are fixed in the greater trochanter and the epiphysis at the knee, and the two parts slide apart as the bone grows.",
+      points: [
+        "The rod supports the whole bone from inside and protects against further fractures and bowing",
+        "The Fassier–Duval rod is inserted through the greater trochanter. The core screws into the centre of the epiphysis at the knee, so the joint is not opened",
+        "In a review of 36 studies, 24% of telescopic and 56% of non-telescopic rods needed revision. Overall complications did not differ",
+        "Migration is the most common complication of telescopic rods: the tip pulls out of the epiphysis or the rod backs out of the trochanter. Fracture and rod bending also occur",
+        "The periosteum is protected to help healing. Slower healing of osteotomies has been reported with bisphosphonates",
+      ],
+      steps: ["Cut the bowed segments and line them up", "Pass the telescopic rod and fix both ends"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After fixation",
+      assumptions: [STEP_ASSUMPTION_EN, "The bow is the same estimate as in the disease scenario. The number (three), level and gap of the cuts", "The rod diameters (sleeve 8.4 mm, core 5.2 mm) and where the two parts overlap. Sized for the adult bone; children need thinner rods"],
+    },
   },
   {
     id: "fibrous-dysplasia-femur",
