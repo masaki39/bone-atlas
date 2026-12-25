@@ -1,3 +1,4 @@
+import { ringTipAvulsion } from "../fracture";
 import type { PalmerType } from "../palmer";
 import { bentFinger, type CamptodactylyStage } from "../camptodactyly";
 import { giantFinger, type MacrodactylyStage } from "../macrodactyly";
@@ -218,6 +219,8 @@ const FLEXOR_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 /** 薬指の深指屈筋腱の裂離と付け直し (左) */
 const RING_FLEXOR_FOCUS = ["ring_flexor_A1_a_L", "ring_fdp14_L", "ring_flexor_A3_top_L"];
 const RING_REPAIR_FOCUS = ["ring_fdp6_L", "ring_fdp14_L", "ring_flexor_A3_top_L"];
+/** 深指屈筋腱の裂離の Leddy–Packer 分類 (左薬指) */
+const leddyPacker = (avulsion: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, pitch: -30, ...(avulsion > 2 && { fractures: [ringTipAvulsion("L")] }), jointLigaments: [{ kind: "ringFlexor", side: "L", avulsion }] });
 const ringAvulsed: SceneSpec = { soft: none, jointLigaments: [{ kind: "ringFlexor", side: "L", torn: true }] };
 const flexorTorn: SceneSpec = { ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", torn: true }] };
 
@@ -3789,6 +3792,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number, width (1.5 mm), position and direction of the tunnels and the pattern of the suture", "The outline and thickness of the cartilage, the site of the tear and the shift of the ulnar head"],
+    },
+  },
+  {
+    id: "leddy-packer-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Leddy–Packer 分類 (深指屈筋腱の裂離、左薬指)",
+    name_en: "Leddy–Packer classification of FDP avulsion (left ring finger)",
+    summary: "末節骨から剥がれた深指屈筋腱が、どこまで戻ったかと、骨片が付いているかで分ける。左の薬指を手のひらの側から見た図。黄色が剥がれた骨片。",
+    points: ["I 型: 骨片はなく、腱は手のひらまで戻る。腱に血を送る腱ひもが 2 本とも切れる", "II 型: 長い腱ひもが残り、腱は第2関節 (PIP) の高さで止まる。小さな骨片が付くことがある", "III 型: 大きな骨片が A4 滑車に引っかかり、腱ひもは 2 本とも残る", "IV 型 (Smith が追加): 末節骨の関節内骨折に加えて、腱が骨片からも外れて戻る。骨片だけを留めても指は曲がらない", "I 型は血の巡りが悪くなるので、7〜10 日以内に手術する", "骨片の位置だけで腱の位置を決めず、超音波か MRI でも確かめる"],
+    groups: GROUPS,
+    hidden: FLEXOR_HIDDEN,
+    focus: ["ring_fdp3_L", "ring_fdp14_L", "ring_flexor_A3_top_L"],
+    view: "anterior",
+    measures: [],
+    before: leddyPacker(0),
+    steps: () => ([1, 2, 3] as const).map(leddyPacker),
+    after: leddyPacker(4),
+    stepLabels: ["I 型: 手のひらまで戻る", "II 型: PIP の高さで止まる", "III 型: 骨片が A4 で止まる", "IV 型: 骨片からも外れる"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型: 骨片からも外れる",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "腱の端が止まる位置。IV 型の腱は II 型と同じ高さに描いたが、手のひらまで戻ることもある", "骨片の大きさと、動いた量 (約 7 mm)", "腱ひもと、手前に重なる浅指屈筋腱は描いていない。腱の太さ・通り道と滑車の形も推定"],
+    en: {
+      name: "Leddy–Packer classification of FDP avulsion (left ring finger)",
+      summary: "Avulsion of the flexor digitorum profundus (FDP) tendon is classified by how far the tendon retracts and whether a bone fragment comes with it. The left ring finger is seen from the palm side; the avulsed fragment is yellow.",
+      points: ["Type I: no fragment; the tendon retracts to the palm. Both vincula, which carry blood to the tendon, are torn", "Type II: the long vinculum holds, and the tendon stops at the middle (PIP) joint. There may be a small fragment", "Type III: a large fragment catches at the A4 pulley, and both vincula are intact", "Type IV (added by Smith): an intra-articular fracture of the distal phalanx in which the tendon also pulls off the fragment and retracts. Fixing the fragment alone does not restore flexion", "Type I is repaired within 7 to 10 days because the blood supply is poor", "The position of the fragment does not prove where the tendon lies; check with ultrasound or MRI"],
+      steps: ["Type I: retracted to the palm", "Type II: held at the PIP joint", "Type III: fragment caught at A4", "Type IV: off the fragment too"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV: off the fragment too",
+      assumptions: ["The types are shown side by side; they do not follow one another", "Where the tendon end stops. In type IV it is drawn at the same level as type II, but it may retract as far as the palm", "The size of the fragment and how far it moves (about 7 mm)", "The vincula and the superficial flexor tendon in front are not drawn. The thickness and path of the tendon and the shape of the pulleys are also estimates"],
     },
   },
   {
