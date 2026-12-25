@@ -3837,6 +3837,20 @@ export function pipArthritis(side: Side, m: { wear?: number; resected?: boolean 
 const RING_FRAME = "finger4Mp";
 const RING_PIP: Local = [0, -44.4, 3.9];
 
+/**
+ * 薬指の末節骨の掌側から剥がれた大きな骨片 (Leddy–Packer 分類の III・IV 型)。深指屈筋腱に引かれ、A4 滑車の先の縁で止まる (大きさと動きは推定)
+ */
+export const ringTipAvulsion = (side: Side): FractureSpec => ({
+  bone: `finger4_${side}`,
+  frame: `${RING_FRAME}_${side}`,
+  osteotomy: true,
+  fragments: [
+    { planes: [{ n: [0, 1, 0], k: -63 }], whole: true },
+    { planes: [{ n: [0, 0.89, 0.45], k: -61.4 }], pivot: [0, -72.5, 13], rotate: [-12, 0, 0], shift: [0, 6.6, 0.9], tint: "#e9b949" },
+    { planes: [] },
+  ],
+});
+
 /** 薬指の MP 関節と PIP 関節を曲げる (度)。基準は、モデルの伸ばした指 */
 export function ringFingerFlexion(side: Side, m: { mp?: number; pip?: number } = {}): FractureSpec {
   const { mp = 0, pip = 0 } = m;

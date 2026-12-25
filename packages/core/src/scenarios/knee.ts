@@ -1,3 +1,4 @@
+import { ciernyMaderTibia, type CiernyMaderType } from "../ciernyMader";
 import { icrsLesion, type IcrsGrade } from "../icrs";
 import { ao41Fracture } from "../fracture";
 import { ao42Fracture, type AoShaftType, ahlbackKnee, type AhlbackGrade } from "../fracture";
@@ -389,6 +390,9 @@ const peronealTunnel = (state: { swollen?: boolean; torn?: boolean } = {}): Scen
 const SHIN = ["tibial_nail2_L", "tibial_nail4_L"];
 const SHIN_HIDDEN = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 const SHIN_TIRED: SceneSpec = { fractures: [anteriorTibialStressFracture("L")], soft: none };
+
+/** Cierny–Mader 分類。脛骨の骨幹部の輪切り */
+const ciernyMader = (type: CiernyMaderType): SceneSpec => ({ soft: none, fractures: [ciernyMaderTibia("L", type)] });
 
 export const KNEE_SCENARIOS: ScenarioDef[] = [
   {
@@ -4865,6 +4869,39 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The number, size and position of the masses, and the border between front and back", "A thin film is left to show where the joint pouch is. Vessels, nerves, the arthroscope and the skin incision are not shown"],
+    },
+  },
+  {
+    id: "cierny-mader-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "Cierny–Mader 分類 (骨髄炎、左脛骨の骨幹部)",
+    name_en: "Cierny–Mader classification of osteomyelitis (left tibial shaft)",
+    summary: "長い骨の慢性骨髄炎を、骨のどこが感染しているかで I〜IV 型に分け、患者の全身と局所の状態 (A・B・C) と組み合わせる。脛骨の骨幹部を輪切りにして上から見た図 (下が前)。赤が感染した所、淡い黄色が髄腔。",
+    points: ["I 型 (髄内): 感染が髄腔の中にとどまる", "II 型 (表在): 骨の表面だけが感染する", "III 型 (限局): 骨皮質から髄腔まで及ぶが、骨は体重を支えられる", "IV 型 (びまん): 骨の全周に及び、骨が不安定になる。感染した所を取り除くと、支えを失う場合も含む", "患者の状態: A は健康、B は糖尿病などの全身の問題や、傷あと・血行障害などの局所の問題がある、C は併存症が多く手術に耐えられない", "「IIIB」のように組み合わせて書き、治療の方針を決めるのに使う。骨の型そのものは、2 年後の成績とあまり関係しなかったという報告がある"],
+    groups: GROUPS,
+    hidden: [...RIGHT_LEG, "femur_L", "patella_L", "fibula_L", ...["talus", "calcaneus", "navicular", "cuboid"].map((b) => `${b}_L`)],
+    focus: ["leg_crest5_L", "leg_medial5_L", "leg_lateral5_L"],
+    section: { landmark: "leg_crest5_L", fill: true },
+    view: "superior",
+    measures: [],
+    before: ciernyMader(0),
+    steps: () => ([1, 2, 3] as const).map(ciernyMader),
+    after: ciernyMader(4),
+    stepLabels: ["I 型: 髄内", "II 型: 表在", "III 型: 限局", "IV 型: びまん"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型: びまん",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "もとのモデルに髄腔はないので、中央の直径約 11 mm の柱を髄腔と見立てて色を付けた", "感染の範囲・深さと、IV 型の骨の割れ方。前内側の面に置いたのは、皮膚のすぐ下で傷から感染しやすいため", "腐骨、膿、皮膚の傷、まわりの軟部組織は描いていない"],
+    en: {
+      name: "Cierny–Mader classification of osteomyelitis (left tibial shaft)",
+      summary: "Chronic osteomyelitis of long bones is divided into types I to IV by which part of the bone is infected, combined with the condition of the patient (A, B or C). The tibial shaft is cut across and seen from above, with the front at the bottom. Red is infected bone and pale yellow is the marrow cavity.",
+      points: ["Type I (medullary): infection stays within the marrow cavity", "Type II (superficial): only the surface of the bone is infected", "Type III (localized): infection extends from the cortex into the marrow cavity, but the bone can still bear load", "Type IV (diffuse): the whole circumference is involved and the bone is unstable, or becomes unstable once the infected part is removed", "Host: A is healthy; B has systemic problems such as diabetes or local ones such as scarring or poor circulation; C has too many comorbidities to tolerate surgery", "The two parts are written together, as in type IIIB, and guide treatment. In one report the bone type itself had little correlation with the outcome at two years"],
+      steps: ["Type I: medullary", "Type II: superficial", "Type III: localized", "Type IV: diffuse"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV: diffuse",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The source model has no marrow cavity, so a central column about 11 mm across is colored to stand in for it", "The extent and depth of infection, and how the bone breaks in type IV. It is placed on the anteromedial face because that face lies just under the skin and is easily infected through a wound", "Dead bone (sequestrum), pus, the skin wound and the surrounding soft tissue are not drawn"],
     },
   },
   {

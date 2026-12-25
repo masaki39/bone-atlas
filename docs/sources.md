@@ -1570,6 +1570,10 @@
 | Samilson–Prieto 分類 | 骨棘の 3 mm・7 mm の境、グレード 2 の不整、グレード 3 のすき間の狭まりと硬化、Buscayret の改変 | 一致 (全文)。改変の境を 8 mm とする文献もある。原著 (1983) は未照合 | [PMC8225537](https://pmc.ncbi.nlm.nih.gov/articles/PMC8225537/)・[PMC8999818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8999818/) | `samilson-prieto-classification` |
 | Latarjet 法のあとの関節症 | 5 年以上の調査 4 件のまとめで 25.8% に現れるか進み、その 88.6% がグレード 1 | 一致 (全文) | [PMC9165270](https://pmc.ncbi.nlm.nih.gov/articles/PMC9165270/) | `samilson-prieto-classification` |
 | Risser サイン・Samilson–Prieto 分類の図の形 | 骨端の幅とすき間、骨化した割合、骨棘の長さと形、骨頭の動き | 推定 | — | `risser-classification` `samilson-prieto-classification` |
+| Leddy–Packer 分類の 4 つの型 | 腱が戻る所、骨片、腱ひもの残り方、Smith の足した型 | 一致 (全文)。原著 (1977) は未照合 | [PMC5111013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013/) | `leddy-packer-classification` |
+| Leddy–Packer I 型の手術の時期 | 7〜10 日以内 | 一致 (全文) | [PMC8678645](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678645/) | `leddy-packer-classification` |
+| Cierny–Mader 分類 | 骨の 4 つの型、A・B・C の患者の状態、骨の型と 2 年後の成績の関係が弱いこと | 一致 (全文)。III・IV 型を安定・不安定で分ける点も全文。原著 (1984) は未照合 | [PMC5367612](https://pmc.ncbi.nlm.nih.gov/articles/PMC5367612/)・[PMC6923639](https://pmc.ncbi.nlm.nih.gov/articles/PMC6923639/)・[PMC5671929](https://pmc.ncbi.nlm.nih.gov/articles/PMC5671929/) | `cierny-mader-classification` |
+| Leddy–Packer 分類・Cierny–Mader 分類の図の形 | 腱の端の位置、骨片の大きさと動き、髄腔の太さ、感染の範囲 | 推定 | — | `leddy-packer-classification` `cierny-mader-classification` |
 
 ## 作者が確認した推定値
 

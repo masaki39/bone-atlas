@@ -1,3 +1,5 @@
+import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
+import { SCENARIOS } from "../src/scenarios";
 import { RISSER_EXTENT } from "../src/risser";
 import { SAMILSON_SPUR, samilsonShoulder } from "../src/fracture";
 import { ICRS_DEPTH, icrsLesion } from "../src/icrs";
@@ -607,5 +609,14 @@ describe("型を並べる分類", () => {
     expect(SAMILSON_SPUR[3]).toBeGreaterThan(7);
     const { bump } = samilsonShoulder("L", 3);
     expect(bump!.rise * bump!.amount).toBeCloseTo(SAMILSON_SPUR[3]);
+  });
+  it("Cierny–Mader 分類: 感染した所は、正常で 0、髄内と表在で 1 つ、限局とびまんで 2 つの部分になる", () => {
+    const sick = ([0, 1, 2, 3, 4] as const).map((t) => ciernyMaderTibia("L", t).fragments.filter((f) => f.tint === INFECTED_TINT).length);
+    expect(sick).toEqual([0, 1, 1, 2, 2]);
+  });
+  it("Leddy–Packer 分類: 骨片が動くのは III 型と IV 型だけ", () => {
+    const s = SCENARIOS.find((x) => x.id === "leddy-packer-classification")!;
+    expect([...s.steps!, s.after].map((x) => x.fractures?.length ?? 0)).toEqual([0, 0, 1, 1]);
+    expect([s.before, ...s.steps!, s.after].map((x) => x.jointLigaments![0].avulsion)).toEqual([0, 1, 2, 3, 4]);
   });
 });

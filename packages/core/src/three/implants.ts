@@ -1815,7 +1815,7 @@ export class Implants {
       case "aitfl":
         return this.addSheetLigament(ctx, "aitfl", ["tibia", "fibula"], spec.side, spec.torn ? [0.4, 0.62] : null);
       case "ringFlexor":
-        return this.addFingerFlexor(ctx, spec.side, spec.torn ? "avulsed" : "whole", false, false, 4);
+        return this.addFingerFlexor(ctx, spec.side, spec.torn || spec.avulsion ? "avulsed" : "whole", false, false, 4, spec.avulsion || 2, spec.avulsion !== undefined);
       case "triceps":
         return this.addTriceps(ctx, spec.side, !!spec.torn);
       case "pesAnserinus":
@@ -6925,7 +6925,7 @@ export class Implants {
   }
 
   /** 示指の深指屈筋腱・浅指屈筋腱と輪状滑車。torn: A2 と A3 の間で切れ、中枢の端が手のひらへ戻る (戻る量は推定) */
-  private addFingerFlexor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "sutured" | "avulsed", swollen = false, released = false, finger: 2 | 4 = 2): void {
+  private addFingerFlexor(ctx: SceneContext, side: Side, state: "whole" | "torn" | "sutured" | "avulsed", swollen = false, released = false, finger: 2 | 4 = 2, avulsion: 1 | 2 | 3 | 4 = 2, deepOnly = false): void {
     const pre = finger === 4 ? "ring_" : "";
     const deep = this.bellyPath(ctx, `${pre}fdp`, 14, side);
     const trunk = this.bellyPath(ctx, `${pre}fds`, 7, side);
@@ -6947,10 +6947,14 @@ export class Implants {
       const at = a.clone().lerp(b, released ? 0.5 : -0.48);
       const lump = (q: BellyPoint[], size: number) => (swollen ? knot(q, at, b.clone().sub(a).normalize(), size) : q);
       // 裂離した腱は、長い腱ひもにつながれて PIP 関節の高さで止まる (Leddy-Packer II 型。止まる位置は推定)
-      if (state === "avulsed") tube([...deep.slice(0, 9), cut(deep[8], deep[9], 0.45)], this.materials.tendon, [1, 3]);
+      // I 型は手のひらまで戻り、III 型は骨片ごと A4 滑車で止まる。IV 型は骨片からも外れて戻る
+      const [last, rest] = ({ 1: [2, 0.55], 2: [8, 0.45], 3: [11, 0.1], 4: [8, 0.45] } as const)[avulsion];
+      if (state === "avulsed") tube([...deep.slice(0, last + 1), cut(deep[last], deep[last + 1], rest)], this.materials.tendon, avulsion === 3 ? [1, 1] : [1, 3]);
       else tube(lump(deep, 0.35), this.materials.tendon, [1, 4]);
-      tube(lump(trunk, 1.6), this.materials.membrane, [1, 7]);
-      for (const q of slips) tube(q, this.materials.membrane, [1, 3]);
+      if (!deepOnly) {
+        tube(lump(trunk, 1.6), this.materials.membrane, [1, 7]);
+        for (const q of slips) tube(q, this.materials.membrane, [1, 3]);
+      }
     }
     for (const key of ["A1", "A2", "A3", "A4"]) {
       if (key === "A3" && state === "sutured") continue;
