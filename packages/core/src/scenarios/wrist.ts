@@ -1,3 +1,4 @@
+import { doyleFracture, type DoyleType } from "../fracture";
 import { nalebuffFinger, type NalebuffStage } from "../swanNeck";
 import { ao22Fracture, type AoShaftType } from "../fracture";
 import { fernandezFracture, type FernandezType } from "../fracture";
@@ -304,6 +305,7 @@ const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtens
 /** 示指の PIP・DIP 関節の変形と指背腱膜 */
 const HOOD_FOCUS = ["central_slip3_L", "finger2_pip_L", "finger2_dip_L", "mallet_joint_L"];
 const swanFinger = (stage: NalebuffStage): SceneSpec => ({ soft: none, backUp: true, ...nalebuffFinger("L", stage) });
+const doyle = (type?: DoyleType): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L", doyle: type ?? "intact" }], ...(type && { fractures: doyleFracture("L", type) }) });
 const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
 
@@ -5032,6 +5034,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "nalebuff-boutonniere-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "Nalebuff 分類 (ボタン穴変形、左の示指)",
+    name_en: "Nalebuff classification of boutonnière deformity (left index)",
+    summary: "関節リウマチのボタン穴変形を、PIP 関節 (指の第2関節) の曲がりの強さと、ほかの人が伸ばして戻せるかで 3 段階に分ける。親指の側から見た図で、赤が中央索、青が側索。",
+    points: ["ステージ 1 (軽度): PIP 関節が 10〜15° 伸びきらない。ほかの人が伸ばせば戻る", "ステージ 2 (中等度): PIP 関節が 30〜40° 曲がる。MP 関節 (指の付け根) が反って補う", "ステージ 3 (重度): PIP 関節が曲がったまま固まり、ほかの人が伸ばしても戻らない", "関節リウマチのボタン穴変形の手術には、滑膜切除、中央索や側索の再建、関節固定、人工関節がある"],
+    groups: GROUPS,
+    focus: HOOD_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: hood(5, 0),
+    steps: () => [hood(15, 0), hood(35, -10, { torn: true })],
+    after: hood(70, -25, { torn: true }),
+    stepLabels: ["ステージ 1: 軽度", "ステージ 2: 中等度", "ステージ 3: 重度"],
+    beforeLabel: "正常",
+    afterLabel: "ステージ 3: 重度",
+    assumptions: ["PIP 関節の角度は、ステージ 1 (15°) と 2 (35°) は区分の中から選び、ステージ 3 (70°) は推定した。DIP 関節の反り (0・10・25°) も推定", "側索が手のひらの側へ落ちる量と、中央索のすき間。リウマチでは中央索が伸びて薄くなることも多いが、ステージ 2 と 3 は切れた形で描いた", "ステージ 2 の MP 関節の反り、腫れた滑膜、骨の破壊は描いていない"],
+    en: {
+      name: "Nalebuff classification of boutonnière deformity (left index)",
+      summary: "Boutonnière deformity in rheumatoid arthritis is divided into three stages by how far the PIP joint (middle finger joint) is bent and whether someone else can straighten it. Seen from the thumb side: the central slip is red and the lateral bands are blue.",
+      points: ["Stage 1 (mild): the PIP joint lacks 10–15° of extension but can be straightened passively", "Stage 2 (moderate): the PIP joint is bent 30–40°, and the MCP joint (knuckle) hyperextends to compensate", "Stage 3 (severe): the PIP joint is fixed in flexion and cannot be straightened passively", "Operations for boutonnière deformity in rheumatoid arthritis include synovectomy, reconstruction of the central slip or lateral bands, fusion and joint replacement"],
+      steps: ["Stage 1: mild", "Stage 2: moderate", "Stage 3: severe"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 3: severe",
+      assumptions: ["The PIP angles are picked from within the ranges for stages 1 (15°) and 2 (35°) and estimated for stage 3 (70°). DIP hyperextension (0, 10 and 25°) is also estimated", "How far the lateral bands slip toward the palm, and the gap in the central slip. In rheumatoid arthritis the slip is often stretched and thin, but stages 2 and 3 are drawn with it torn", "Hyperextension of the MCP joint in stage 2, swollen synovium and bone destruction are not drawn"],
+    },
+  },
+  {
     id: "boutonniere-deformity",
     category: "disease",
     topic: "deformity",
@@ -5069,6 +5103,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Boutonnière deformity",
       assumptions: ["The joint angles (55° of PIP flexion and 20° of DIP hyperextension) and the centres of rotation", "The width, thickness and path of the extensor mechanism, the gap in the torn slip and how far the lateral bands fall. The ligaments linking the bands are not drawn"],
+    },
+  },
+  {
+    id: "doyle-mallet-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Doyle 分類 (槌指、左の示指)",
+    name_en: "Doyle classification of mallet finger (left index)",
+    summary: "指先が伸ばせなくなる槌指を、傷が開いているかと、骨折の大きさで分ける。親指の側から見た図で、赤が伸筋腱、肌色の帯が指の背側の皮膚、黄色が腱の付いた骨片。",
+    points: ["I 型: 皮膚に傷がなく、腱が切れる。小さな裂離骨折を伴うこともある。最も多い", "II 型: 切り傷で、皮膚と腱が切れる", "III 型: 深い擦り傷で、皮膚と腱が欠ける", "IV 型: 骨折。A は子どもの骨端線の損傷、B は関節面の 20〜50%、C は 50% を超える骨片", "I 型の多くは、指先を伸ばした位置で 6〜8 週、外さずに固定して治す", "II・III 型、骨片が関節面の 1/3 以上の骨折、末節骨が手のひらの側へずれたものでは手術を考える"],
+    groups: GROUPS,
+    focus: MALLET_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: doyle(),
+    steps: () => (["I", "II", "III", "IVA", "IVB"] as const).map(doyle),
+    after: doyle("IVC"),
+    stepLabels: ["I 型: 閉じた傷・腱の断裂", "II 型: 切り傷", "III 型: 皮膚と腱の欠損", "IV-A 型: 骨端線の損傷", "IV-B 型: 関節面の 20〜50%", "IV-C 型: 関節面の 50% 超"],
+    beforeLabel: "けがの前",
+    afterLabel: "IV-C 型: 関節面の 50% 超",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "指先が曲がる角度 (28〜40°)、骨片の形とずれ、IV-C 型で末節骨が手のひらの側へずれる量 (1.8 mm)", "皮膚の位置と厚さ、II 型と III 型の傷の幅。皮膚は背側の帯だけを描き、爪は描いていない", "IV-A 型も大人の骨で描き、骨端線の高さは推定した"],
+    en: {
+      name: "Doyle classification of mallet finger (left index)",
+      summary: "Mallet finger, in which the fingertip cannot be straightened, is divided by whether the wound is open and by the size of the fracture. Seen from the thumb side: the extensor tendon is red, the skin on the back of the finger is the flesh-colored band, and the bone fragment that carries the tendon is yellow.",
+      points: ["Type I: closed; the tendon ruptures, sometimes with a small avulsion fracture. The most common type", "Type II: a laceration divides the skin and the tendon", "Type III: a deep abrasion with loss of skin and tendon", "Type IV: a fracture. A is a growth plate injury in a child, B a fragment with 20–50% of the joint surface, and C more than 50%", "Most type I injuries heal with 6–8 weeks of uninterrupted splinting with the fingertip straight", "Surgery is considered for types II and III, for fragments with a third or more of the joint surface, and when the distal phalanx shifts toward the palm"],
+      steps: ["Type I: closed tendon rupture", "Type II: laceration", "Type III: skin and tendon loss", "Type IV-A: growth plate", "Type IV-B: 20–50% of the joint", "Type IV-C: over 50% of the joint"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type IV-C: over 50% of the joint",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the fingertip droops (28–40°), the shape and displacement of the fragments, and the palmar shift of the distal phalanx in type IV-C (1.8 mm)", "The position and thickness of the skin and the width of the wounds in types II and III. Only a dorsal strip of skin is drawn, without the nail", "Type IV-A is drawn on an adult bone with an estimated growth plate level"],
     },
   },
   {

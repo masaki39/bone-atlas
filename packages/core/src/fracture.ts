@@ -3840,6 +3840,32 @@ export function malletFracture(side: Side, m: { flexion?: number; gap?: number; 
   return [{ bone: `finger2_${side}`, frame: `${DIP_FRAME}_${side}`, fragments: [{ planes: ABOVE_DIP, whole: true }, { planes: [MALLET_LINE], ...fragment }, { planes: [], ...distal }] }];
 }
 
+export type DoyleType = "I" | "II" | "III" | "IVA" | "IVB" | "IVC";
+/** 槌指の Doyle 分類の骨。flexion: 指先が曲がる角度 (度)、line: 背側の骨片の骨折線の位置、gap・sublux: 骨片と末節骨のずれ (mm)、follow: 骨片が末節骨について曲がる角度。動く量は推定 */
+export const DOYLE: Record<DoyleType, { flexion: number; line?: number; gap?: number; sublux?: number; follow?: number }> = {
+  I: { flexion: 35 },
+  II: { flexion: 35 },
+  III: { flexion: 40 },
+  IVA: { flexion: 28 },
+  IVB: { flexion: 30, line: 0.03, gap: 1.8, follow: 4 },
+  IVC: { flexion: 32, line: -1.3, gap: 2, sublux: 1.8, follow: 23 },
+};
+/** 末節骨の骨端線の高さ (DIP 関節の座標系。推定) */
+const PHALANX_PHYSIS = -4.4;
+export function doyleFracture(side: Side, type: DoyleType): FractureSpec[] {
+  const { flexion, line, gap = 0, sublux = 0, follow = 0 } = DOYLE[type];
+  const tint = MASON_TINTS[0];
+  const pivot: Local = [0, 2.5, 0];
+  const distal: FragmentSpec = type === "IVA" ? { planes: [], pivot: [0, PHALANX_PHYSIS, 2.6], rotate: [-flexion, 0, 0] } : { planes: [], pivot, rotate: [-flexion, 0, 0], shift: [0, 0, sublux] };
+  const piece: FragmentSpec[] =
+    type === "IVA"
+      ? [{ planes: [{ n: [0, 1, 0], k: PHALANX_PHYSIS }], tint }]
+      : line !== undefined
+        ? [{ planes: [{ ...MALLET_LINE, k: line }], pivot, rotate: [-follow, 0, 0], shift: [0, gap * 0.8, -gap * 0.5], tint }]
+        : [];
+  return [{ bone: `finger2_${side}`, frame: `${DIP_FRAME}_${side}`, fragments: [{ planes: ABOVE_DIP, whole: true }, ...piece, distal] }];
+}
+
 /** DIP 関節の固定で骨を平らに切る高さ (中節骨の頭・末節骨の底) と、2 つを合わせるために末節骨が近づく量 (mm。推定) */
 const [DIP_HEAD_CUT, DIP_BASE_CUT] = [0.9, -3.3];
 const DIP_CLOSE = DIP_HEAD_CUT - DIP_BASE_CUT;
