@@ -289,6 +289,9 @@ export interface HipJointSpec {
   rimSpurs?: number;
 }
 
+/** 椎間板変性の Pfirrmann 分類 (1: 正常 〜 5: つぶれる) */
+export type PfirrmannGrade = 1 | 2 | 3 | 4 | 5;
+
 export interface SoftTissueSpec {
   /** 椎間板を表示 (既定 true) */
   discs?: boolean;
@@ -303,6 +306,8 @@ export interface SoftTissueSpec {
   ankylosedTint?: string;
   /** 変性して色が変わった椎間板 */
   degenerated?: string[];
+  /** 椎間板を T2 強調像の信号の濃淡で描く (上位椎 ID → Pfirrmann の度数)。線維輪・髄核を分けて描くので、断面で使う */
+  discSignal?: Record<string, PfirrmannGrade>;
   /** 脊髄・硬膜管を表示 (既定 true) */
   cord?: boolean;
   /** 脊髄の圧迫 (高位 → 残存径の割合 0–1) */

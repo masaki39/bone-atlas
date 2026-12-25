@@ -3,7 +3,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, vertebraRange } from "../anatomy";
 import type { Locale } from "../i18n";
-import type { SoftTissueSpec } from "../scene";
+import type { PfirrmannGrade, SoftTissueSpec } from "../scene";
 import { blendSoft, discState, spanAt, type DiscState, type SoftBlend } from "../softBlend";
 import type { Vec3 } from "../types";
 import { FLAVUM_COVER, flavumColumns, flavumEdge, flavumHalf, flavumLateralProfile, lastExit } from "../flavum";
@@ -150,6 +150,28 @@ export function trabeculae(r: Vec3): Vec3[] {
 }
 const DISC_BULGE: Record<DiscState, number> = { normal: 1.1, degenerated: 2.2, ankylosed: 0.4 };
 
+/**
+ * T2 強調像の信号を写した椎間板の濃淡 [線維輪, 境目, 髄核, 髄核の中の帯] と膨らみ (mm)。
+ * 1: 髄核が一様に明るい、2: 帯が入る、3: 灰色で境がぼやける、4: 暗く境がない、5: 黒い。濃さは推定
+ */
+const DISC_SIGNAL: Record<PfirrmannGrade, { tones: [number, number, number, number]; bulge: number }> = {
+  1: { tones: [0x4a4f59, 0x4a4f59, 0xf4f6f8, 0xf4f6f8], bulge: 1.1 },
+  2: { tones: [0x4a4f59, 0x6b717b, 0xdfe3e7, 0x868d96], bulge: 1.3 },
+  3: { tones: [0x4a4f59, 0x6f757e, 0x8f959d, 0x7d838b], bulge: 1.8 },
+  4: { tones: [0x454a53, 0x484d56, 0x4f545d, 0x484d56], bulge: 2.4 },
+  5: { tones: [0x26292f, 0x26292f, 0x26292f, 0x26292f], bulge: 3 },
+};
+/** 椎間板の中の部分: 半径と高さ (椎間板に対する割合)。推定 */
+const DISC_CORE = [
+  { radius: 0.74, height: 0.94 },
+  { radius: 0.64, height: 0.76 },
+  { radius: 0.56, height: 0.14 },
+];
+/** 終板の中央のへこみに合わせて、椎間板の上下の面を張り出す量 (mm。推定) */
+const ENDPLATE_DOME = [4, 1.5];
+/** 中の部分を高さ方向に分ける段 (−1〜1) */
+const CORE_ROWS = [-1, -0.92, -0.7, -0.35, 0, 0.35, 0.7, 0.92, 1];
+
 /** 次の状態で色と膨らみが変わる椎間板 */
 interface DiscChange {
   material: THREE.MeshStandardMaterial;
@@ -164,7 +186,7 @@ interface DiscChange {
  */
 export class SoftTissue {
   readonly group = new THREE.Group();
-  private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number; change?: DiscChange }[] = [];
+  private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number; change?: DiscChange; core?: { geom: THREE.BufferGeometry; radius: number; height: number }[] }[] = [];
   private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; syrinx?: THREE.Mesh; filum?: THREE.Mesh[]; patch?: THREE.Mesh; key: string } | null = null;
   private readonly spec: SoftTissueSpec;
   private readonly materials: THREE.Material[] = [];
@@ -181,9 +203,14 @@ export class SoftTissue {
   /** 行列で大きさを変えるもの。from は付け根 (メッシュの座標) */
   private readonly scaled: { name: string; mesh: THREE.Mesh; full: THREE.Matrix4; from: THREE.Vector3 }[] = [];
   private readonly herniaJoints: string[] = [];
+  /** 椎間板の中の部分 (discSignal) のメッシュと、色の移り変わり */
+  private readonly discCores: THREE.Mesh[] = [];
+  private readonly signalTones: DiscChange[] = [];
+  private readonly next?: SoftTissueSpec;
   private readonly tonsils: { mesh: THREE.Mesh; y: number }[] = [];
 
   constructor(ctx: SceneContext, from: SoftTissueSpec, boneMaterial: THREE.MeshStandardMaterial, locale: Locale = "en", next?: SoftTissueSpec) {
+    this.next = next;
     this.blend = next ? blendSoft(from, next) : null;
     const spec = this.blend?.spec ?? from;
     this.spec = spec;
@@ -257,6 +284,7 @@ export class SoftTissue {
       material.roughness = a.roughness + (next.roughness - a.roughness) * k;
       d.bulge = d.change.bulge[0] + (d.change.bulge[1] - d.change.bulge[0]) * k;
     }
+    for (const t of this.signalTones) t.material.color.copy(t.a.color).lerp(t.b.color, k);
     this.hips?.set(this.hipsAt(k));
     this.roots?.setBlend(k, b.press, this.herniaSizes());
   }
@@ -341,6 +369,37 @@ export class SoftTissue {
         material.transparent = true;
         change = { material, a, b, bulge: [DISC_BULGE[states[0]], DISC_BULGE[states[1]]] };
       }
+      const [grade, next] = [this.spec.discSignal?.[j], this.next?.discSignal?.[j]];
+      if (grade) {
+        const [a, b] = [DISC_SIGNAL[grade], DISC_SIGNAL[next ?? grade]];
+        const tone = (i: number): DiscChange => {
+          const [x, y] = [a, b].map((s) => this.mat(new THREE.MeshStandardMaterial({ color: s.tones[i], roughness: 0.9 })));
+          return { material: this.mat(x.clone()), a: x, b: y, bulge: [a.bulge, b.bulge] };
+        };
+        const change = tone(0);
+        const outer = new THREE.Mesh(geom, change.material);
+        outer.name = `disc-${j}`;
+        // 帯は、髄核と色が変わるときだけ作る
+        const banded = [a, b].some((s) => s.tones[2] !== s.tones[3]);
+        const core = DISC_CORE.slice(0, banded ? 3 : 2).map((c, i) => {
+          const g = this.coreGeometry();
+          const t = tone(i + 1);
+          const mesh = new THREE.Mesh(g, t.material);
+          mesh.name = `disc-${j}-core${i}`;
+          // 内側ほど上に張る
+          mesh.userData.drop = 0.27 - i * 0.03;
+          mesh.frustumCulled = false;
+          this.signalTones.push(t);
+          this.discCores.push(mesh);
+          this.group.add(mesh);
+          return { geom: g, ...c };
+        });
+        outer.frustumCulled = false;
+        this.name(outer.name, outer);
+        this.group.add(outer);
+        this.discs.push({ geom, top, bottom, bulge: a.bulge, change, core });
+        continue;
+      }
       const mesh = new THREE.Mesh(geom, change?.material ?? materials[state]);
       mesh.name = `disc-${j}`;
       this.name(mesh.name, mesh);
@@ -348,6 +407,26 @@ export class SoftTissue {
       this.group.add(mesh);
       this.discs.push({ geom, top, bottom, bulge: DISC_BULGE[state], change });
     }
+  }
+
+  /** 椎間板の中の部分の面 (位置は updateDiscs が入れる) */
+  private coreGeometry(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
+    const rows = CORE_ROWS.length;
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array((rows * RING + 2) * 3), 3));
+    const idx: number[] = [];
+    for (let r = 0; r < rows - 1; r++)
+      for (let i = 0; i < RING; i++) {
+        const [a, b] = [r * RING + i, r * RING + ((i + 1) % RING)];
+        idx.push(a, b, a + RING, b, b + RING, a + RING);
+      }
+    const [ct, cb] = [rows * RING, rows * RING + 1];
+    for (let i = 0; i < RING; i++) {
+      const k = (i + 1) % RING;
+      idx.push(ct, k, i, cb, (rows - 1) * RING + i, (rows - 1) * RING + k);
+    }
+    g.setIndex(idx);
+    return g;
   }
 
   private updateDiscs(ctx: SceneContext): void {
@@ -360,6 +439,12 @@ export class SoftTissue {
       // 終板の中央。椎体の変形 (魚椎など) では縁と違う動きをする
       const ct = anchorWorld(ctx, ringCenter(d.top));
       const cb = anchorWorld(ctx, ringCenter(d.bottom));
+      if (d.core) {
+        // 髄核まで描く椎間板は、へこんだ終板まで届かせる (はみ出た所は骨の切り口が上になる)
+        const axis = ct.clone().sub(cb).normalize();
+        ct.addScaledVector(axis, ENDPLATE_DOME[0]);
+        cb.addScaledVector(axis, -ENDPLATE_DOME[1]);
+      }
       const cm = ct.clone().add(cb).multiplyScalar(0.5);
       for (let i = 0; i < n; i++) {
         pos.setXYZ(i, tops[i].x, tops[i].y, tops[i].z);
@@ -372,6 +457,23 @@ export class SoftTissue {
       }
       pos.setXYZ(3 * n, ct.x, ct.y, ct.z);
       pos.setXYZ(3 * n + 1, cb.x, cb.y, cb.z);
+      for (const core of d.core ?? []) {
+        const p = core.geom.getAttribute("position") as THREE.BufferAttribute;
+        const c = new THREE.Vector3();
+        CORE_ROWS.forEach((s, r) => {
+          const t = (1 + s * core.height) / 2;
+          c.lerpVectors(ct, cb, t);
+          const w = core.radius * Math.sqrt(1 - 0.75 * s ** 4);
+          for (let i = 0; i < n; i++) {
+            v.lerpVectors(tops[i], bots[i], t).sub(c).multiplyScalar(w).add(c);
+            p.setXYZ(r * n + i, v.x, v.y, v.z);
+          }
+          if (Math.abs(s) === 1) p.setXYZ(CORE_ROWS.length * n + (s < 0 ? 0 : 1), c.x, c.y, c.z);
+        });
+        p.needsUpdate = true;
+        core.geom.computeVertexNormals();
+        core.geom.computeBoundingSphere();
+      }
       pos.needsUpdate = true;
       d.geom.computeVertexNormals();
       d.geom.computeBoundingSphere();

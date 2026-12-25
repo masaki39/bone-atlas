@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -231,5 +231,24 @@ describe("型を並べる分類", () => {
     expect(DISTAL_CLAVICLE_LEVEL.IIB).toBeGreaterThan(Math.max(...conoid));
     expect(DISTAL_CLAVICLE_LEVEL.IIB).toBeLessThan(Math.min(...trapezoid));
     for (const t of ["I", "IIC", "V"] as const) expect(DISTAL_CLAVICLE_LEVEL[t]).toBeGreaterThan(Math.max(...trapezoid));
+  });
+  it("Modic 分類: 椎間板をはさむ 2 つの椎体の、向かい合う終板の側だけに色が付き、骨は動かない", () => {
+    for (const type of [1, 2, 3] as const) {
+      const [upper, lower] = modicChange("L4", "L5", type);
+      expect([upper.bone, lower.bone]).toEqual(["L4", "L5"]);
+      expect(Math.sign(upper.fragments[0].planes![0].n[1])).toBe(-1);
+      expect(Math.sign(lower.fragments[0].planes![0].n[1])).toBe(1);
+      for (const f of [upper, lower]) {
+        expect(f.fragments[0].tint).toBe(MODIC_TINT[type]);
+        expect(f.fragments.every((x) => !x.shift && !x.rotate)).toBe(true);
+      }
+    }
+  });
+  it("Pfirrmann 分類: 度数が上がるほど L4/5 が低くなり、ほかの椎間は正常のまま", () => {
+    const stages = scenarioStages(SCENARIO_BY_ID["pfirrmann-classification"]);
+    expect(stages.map((s) => s.soft?.discSignal?.L4)).toEqual([1, 2, 3, 4, 5]);
+    expect(stages.every((s) => s.soft?.discSignal?.L3 === 1)).toBe(true);
+    const height = stages.map((s) => s.pose?.joints?.L4?.discHeight ?? 0);
+    expect(height).toEqual([...height].sort((a, b) => b - a));
   });
 });
