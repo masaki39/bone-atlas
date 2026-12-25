@@ -936,6 +936,26 @@ export function tibialEminenceFracture(side: Side, amount = 1): FractureSpec {
   return { bone: `tibia_${side}`, fragments: [{ planes: EMINENCE, pivot: [-1, 5, -8], rotate: [-20 * amount, 0, 0], shift: [0, 4.5 * amount, 0] }] };
 }
 
+/** 顆間隆起の骨片のうしろの縁 (II 型の蝶番。推定) */
+const EMINENCE_HINGE: Local = [-1, 4, -22];
+/** 顆間隆起骨折の Meyers–McKeever 分類 (IV は Zaricznyj の追加)。I: ほとんどずれない、II: うしろを蝶番に前が起きる、III: 完全に離れる、IV: 粉砕。動きの量は推定 */
+export function meyersFracture(side: Side, type: 1 | 2 | 3 | 4): FractureSpec {
+  const bone = `tibia_${side}`;
+  if (type === 3) return { bone, fragments: [{ planes: EMINENCE, pivot: [-1, 5, -8], rotate: [-13, 0, 0], shift: [0, 8, 0] }, { planes: [] }] };
+  if (type === 1) return { bone, fragments: [{ planes: EMINENCE, shift: [0, 1, 0] }, { planes: [] }] };
+  if (type === 2) return { bone, fragments: [{ planes: EMINENCE, pivot: EMINENCE_HINGE, rotate: [-17, 0, 0] }, { planes: [] }] };
+  const lift: Pick<FragmentSpec, "pivot" | "rotate"> = { pivot: [-1, 5, -8], rotate: [-20, 0, 0] };
+  return {
+    bone,
+    fragments: [
+      { planes: [...EMINENCE, { n: [0.3, 0, 0.95], k: -3 }, { n: [1, 0, 0.1], k: -1 }], ...lift, rotate: [-26, 0, -12], shift: [2.5, 5.5, 2] },
+      { planes: [...EMINENCE, { n: [0.3, 0, 0.95], k: -3 }], ...lift, rotate: [-12, 10, 14], shift: [-2.5, 6.5, 1] },
+      { planes: EMINENCE, ...lift, rotate: [-14, 0, 0], shift: [0, 3.5, -1] },
+      { planes: [] },
+    ],
+  };
+}
+
 /**
  * 小児の脛骨近位骨端線損傷 (過伸展型。骨幹端の骨片のない Salter-Harris I 型)。骨端は結節とひとかたまりで残り、
  * 骨幹が腓骨・足といっしょにうしろへずれて反る (前の縁がちょうつがい)。
@@ -3155,6 +3175,25 @@ export function kienbockWrist(side: Side, m: { collapse?: number; cut?: number; 
   ];
 }
 
+/** MRI だけで分かる変化 (Lichtman I 期) を示す色 */
+const MRI_TINT = "#8fb7d9";
+/**
+ * キーンベック病の Lichtman 分類。1: MRI だけの変化 (色で示す)、2: 硬化、3: IIIA 圧潰、4: IIIB 舟状骨が倒れて手根骨の高さが減る、5: IV 期 (関節症は `wornJoint` で描く)。
+ */
+export function lichtmanWrist(side: Side, stage: 1 | 2 | 3 | 4 | 5): FractureSpec[] {
+  const base = kienbockWrist(side, { collapse: stage < 3 ? 0 : stage === 3 ? 1.8 : 3.4 });
+  if (stage === 3) return base;
+  if (stage < 3) return base.map((f) => (f.bone === `lunate_${side}` ? { bone: f.bone, osteotomy: true, fragments: [{ planes: [], ...(stage === 1 ? { tint: MRI_TINT } : { material: "necrotic" as const }) }] } : f));
+  // 有頭骨から先が近位へ寄り、舟状骨が掌側へ倒れる
+  const DROP = 2.6;
+  return base.map((f) => {
+    const bone = f.bone.slice(0, -2);
+    if (bone === "scaphoid") return { ...f, fragments: [{ planes: [], pivot: [-14, -50, 6], rotate: [-24, 0, 0], shift: [0.6, 0.6, 0] }] };
+    if (bone === "lunate" || bone === "triquetrum" || !HAND_BONES.includes(bone)) return f;
+    return { ...f, fragments: [{ planes: [], shift: [0, DROP, 0] }] };
+  });
+}
+
 /** 尺骨短縮骨切りの高さ (pipeline/ulnar_impaction.py の LEVEL と同じ) */
 const USO_LEVEL = 20;
 /** 尺骨を遠位へ出す量。もとの +0.35 mm に足して +3 mm になる */
@@ -4505,6 +4544,30 @@ export function crescentFracture(side: Side, m: { inward?: number; medial?: numb
     bone: `hip_${side}`,
     fragments: [{ planes: CRESCENT }, { planes: PUBIC_BODY }, { planes: [], pivot: [-28, 75, -34], rotate: [0, -(m.inward ?? 0), 0], shift: [-(m.medial ?? 0), m.up ?? 0, 0] }],
   };
+}
+
+export type YoungBurgessType = "APC1" | "APC2" | "APC3" | "LC1" | "LC2" | "LC3" | "VS";
+/**
+ * 骨盤輪損傷の Young–Burgess 分類 (左が受傷側)。APC: 前後から押されて開く (1: 恥骨結合だけ、2: 仙腸関節の前も、3: 後ろまで離れる)、
+ * LC: 横から押されて閉じる (1: 仙骨の圧迫骨折、2: 腸骨の三日月骨折、3: 反対側が開く)、VS: 上へずれる。動く量は推定。
+ */
+export function youngBurgessInjury(type: YoungBurgessType): FractureSpec[] {
+  switch (type) {
+    case "APC1":
+      return openBookInjury("L", 4);
+    case "APC2":
+      return openBookInjury("L", 14);
+    case "APC3":
+      return [{ bone: "hip_L", fragments: [{ planes: [], pivot: SI_HINGE, rotate: [0, 22, 0], shift: [11, 0, -5] }] }];
+    case "LC1":
+      return fragilityPelvicFracture("L", { inward: 6, out: -3 });
+    case "LC2":
+      return [crescentFracture("L", { inward: 11, medial: 3, up: 2 })];
+    case "LC3":
+      return [crescentFracture("L", { inward: 11, medial: 3, up: 2 }), ...openBookInjury("R", 13)];
+    case "VS":
+      return verticalShearInjury({ up: 22, back: 8 });
+  }
 }
 
 /** 左右の仙骨孔を通る縦の骨折の内側で、S2 の高さの横骨折より上 (S1 と S2 の上半分)。左の寛骨の局所座標で書く (推定) */

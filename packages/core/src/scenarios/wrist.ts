@@ -12,7 +12,7 @@ import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
-import { capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
+import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -86,6 +86,8 @@ const SHORTENING = 2;
 const SNAC_FOCUS = ["radial_styloid_L", "ulnar_styloid_L", "wrist_wear_capitolunate_L", "four_corner_triquetrocapitate_tip_L"];
 const SNAC: SceneSpec = { soft: none, ghost: TRAPEZIUM };
 const worn = (...at: ("radiolunate" | "styloid" | "scaphocapitate" | "capitolunate" | "trapezium" | "metacarpal1" | "sttScaphoid" | "sttTrapezium" | "sttTrapezoid")[]) => at.map((x) => ({ kind: "wornJoint" as const, side: "L" as const, at: x }));
+/** Lichtman 分類 (左)。5 は IV 期 */
+const lichtman = (stage: 1 | 2 | 3 | 4 | 5): SceneSpec => ({ soft: none, showResected: false, fractures: lichtmanWrist("L", stage), ...(stage === 5 && { implants: worn("radiolunate", "capitolunate", "styloid") }) });
 const snac3: SceneSpec = { ...SNAC, fractures: snacWrist("L"), implants: worn("styloid", "scaphocapitate", "capitolunate") };
 const snac1: SceneSpec = { ...SNAC, fractures: snacWrist("L", { amount: 0.6 }), implants: worn("styloid") };
 const CORNER_SCREWS = (["capitolunate", "triquetrocapitate"] as const).map((at) => ({ kind: "fourCornerScrew" as const, side: "L" as const, at }));
@@ -2875,6 +2877,37 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before onset",
       afterLabel: "Kienböck disease",
       assumptions: ["How the lunate collapses (the proximal surface sinks by up to 1.8 mm) and where it splits", "The ulna is drawn shortened so that it ends 2 mm short of the radius (in the original model they are almost level)"],
+    },
+  },
+  {
+    id: "lichtman-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    classification: true,
+    name_ja: "Lichtman 分類 (キーンベック病)",
+    name_en: "Lichtman classification of Kienböck disease",
+    summary: "月状骨の壊死の進み方を、月状骨の形と手根骨の並びで分ける。左の手関節を掌側から見た図で、青は MRI だけでわかる変化、紫は硬くなった壊死の骨、赤は傷んだ関節面。",
+    points: ["I 期: 単純 X 線は正常で、MRI で信号が変化する", "II 期: 月状骨が白く硬化するが、形は保たれる", "IIIA 期: 月状骨がつぶれるが、手根骨の並びと高さは保たれる", "IIIB 期: 有頭骨が近位へ寄り、舟状骨が掌側へ倒れる。橈骨と舟状骨のなす角が 60° を超えることを目安にすると、評価者間の一致が上がった (κ 0.63 → 0.81)", "IIIC 期: 月状骨が掌側と背側に完全に割れたもの (2010 年に追加。この図では描いていない)", "IV 期: 月状骨のつぶれに、橈骨手根関節か手根中央関節の関節症が加わる"],
+    groups: GROUPS,
+    focus: KIENBOCK_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, fractures: [shortUlna("L")] },
+    steps: () => ([1, 2, 3, 4] as const).map(lichtman),
+    after: lichtman(5),
+    stepLabels: ["I 期: MRI だけの変化", "II 期: 硬化", "IIIA 期: 圧潰", "IIIB 期: 舟状骨が倒れる", "IV 期: 関節症"],
+    beforeLabel: "発症前",
+    afterLabel: "IV 期",
+    assumptions: ["型を並べて見せるための図。すべての人が I 期から IV 期まで順に進むわけではない", "月状骨がつぶれる量、有頭骨が寄る量 (2.6 mm)、舟状骨が倒れる角度 (24°)", "関節の傷む場所は一例", "尺骨は橈骨より 2 mm 短く描いた"],
+    en: {
+      name: "Lichtman classification of Kienböck disease",
+      summary: "The stages of osteonecrosis of the lunate, by the shape of the lunate and the alignment of the carpal bones. The left wrist is seen from the palm. Blue marks changes visible only on MRI, purple the sclerotic dead bone and red the worn joint surfaces.",
+      points: ["Stage I: plain radiographs are normal, but the signal changes on MRI", "Stage II: the lunate becomes sclerotic but keeps its shape", "Stage IIIA: the lunate collapses, but carpal alignment and height are kept", "Stage IIIB: the capitate migrates proximally and the scaphoid tips toward the palm. Using a radioscaphoid angle above 60° as the criterion improved agreement between observers (κ 0.63 to 0.81)", "Stage IIIC: the lunate is completely split into palmar and dorsal parts (added in 2010; not drawn here)", "Stage IV: lunate collapse with osteoarthritis of the radiocarpal or midcarpal joint"],
+      steps: ["Stage I: MRI changes only", "Stage II: sclerosis", "Stage IIIA: collapse", "Stage IIIB: scaphoid tips", "Stage IV: osteoarthritis"],
+      beforeLabel: "Before onset",
+      afterLabel: "Stage IV",
+      assumptions: ["The stages are shown side by side. Not everyone passes from stage I to stage IV", "How far the lunate collapses, how far the capitate migrates (2.6 mm) and how far the scaphoid tips (24°)", "The worn areas are one example", "The ulna is drawn 2 mm shorter than the radius"],
     },
   },
   {

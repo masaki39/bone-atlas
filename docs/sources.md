@@ -1468,6 +1468,10 @@
 | Pipkin 分類の内訳と成績 | 50 人で I 36%・II 20%・III 16%・IV 28%。III 型は少なく、固定の失敗と骨頭壊死が多い。1957 年に 24 人・25 骨折から | 一致 (全文)。原著 (Pipkin 1957) は未照合 | [PMC12974760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12974760/)・[PMC10116746](https://pmc.ncbi.nlm.nih.gov/articles/PMC10116746/) | `pipkin-classification` |
 | Crowe 分類 | 骨頭の直径の 50・75・100%、骨盤の高さの 10・15・20% で 4 型。涙痕を結ぶ線から骨頭と頸部の境までを測る。IV 型では大腿骨の短縮骨切り | 一致 (全文)。原著 (Crowe 1979) は未照合 | [PMC13326721](https://pmc.ncbi.nlm.nih.gov/articles/PMC13326721/)・[PMC8787940](https://pmc.ncbi.nlm.nih.gov/articles/PMC8787940/)・[PMC10235187](https://pmc.ncbi.nlm.nih.gov/articles/PMC10235187/) | `crowe-classification` |
 | 股関節の 3 つの分類の図の形 | 骨折線の位置と骨片のずれ、Crowe の各型のずれの例 (30・62・88・130%) と外側・後ろへのずれ | 推定 | — | `vancouver-classification` `pipkin-classification` `crowe-classification` |
+| Young–Burgess 分類 | APC I は 2.5 cm 未満・II は超える・III は仙腸関節が完全に離れる、LC I 仙骨・II 腸骨・III 反対側、VS。死亡は LC III・APC III で高い、不安定な型は死亡・腹部の損傷・輸血と結び付く | 一致 (全文)。APC I の境は 2 cm とする文献もある (抜粋)。原著 (Young 1986) は未照合 | [PMC11576778](https://pmc.ncbi.nlm.nih.gov/articles/PMC11576778/)・[PMC4600881](https://pmc.ncbi.nlm.nih.gov/articles/PMC4600881/) | `young-burgess-classification` |
+| Meyers–McKeever 分類 | I 3 mm 未満 (2 mm とする文献もある)・II うしろの蝶番・III 完全に離れる (IIIA・IIIB)・IV 粉砕 (Zaricznyj)、一致 κ 0.47〜0.69、I は保存・III と IV は手術 | 一致 (全文)。原著 (Meyers と McKeever 1959) は未照合 | [PMC10453829](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453829/)・[PMC13361917](https://pmc.ncbi.nlm.nih.gov/articles/PMC13361917/) | `meyers-mckeever-classification` |
+| Lichtman 分類 | I〜IV 期の定義、IIIC は 2010 年の追加、橈骨舟状骨角 60° を足すと κ 0.63 → 0.81 (4 人の評価者、39 人) | 一致 (全文)。原著 (Lichtman 1977・2010、Goldfarb 2003) は未照合 | [PMC8836398](https://pmc.ncbi.nlm.nih.gov/articles/PMC8836398/)・[PMC13893338](https://pmc.ncbi.nlm.nih.gov/articles/PMC13893338/) | `lichtman-classification` |
+| 骨盤輪・顆間隆起・月状骨の分類の図の形 | 骨折線の位置と骨片のずれ、有頭骨が寄る 2.6 mm、舟状骨が倒れる 24° | 推定 | — | `young-burgess-classification` `meyers-mckeever-classification` `lichtman-classification` |
 
 ## 作者が確認した推定値
 
