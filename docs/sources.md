@@ -1381,6 +1381,14 @@
 | 同 爪の経過 | 戻した爪は 4〜6 週で落ち、8〜10 週で新しい爪がそろう | 一致 (全文) | [PMC4510793](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510793/) | `glomus-tumor-transungual-excision` |
 | 同 合併症と別の入り方 | 爪の変形と再発 (多くは取り残し。別の腫瘍の例もある)。近位の深いものは爪の横から | 一致 (全文) | [PMC4510793](https://pmc.ncbi.nlm.nih.gov/articles/PMC4510793/)・[PMC3884883](https://pmc.ncbi.nlm.nih.gov/articles/PMC3884883/)・[PMC2567120](https://pmc.ncbi.nlm.nih.gov/articles/PMC2567120/) | `glomus-tumor-transungual-excision` |
 | 同 図の形 | 腫瘍の位置、爪と爪床の形、切る長さと開く幅 | 推定 | — | `subungual-glomus-tumor` `glomus-tumor-transungual-excision` |
+| 小児の強剛母指 生まれつきか | 新生児 1166 人に 0 人、1 年後に 2 人 | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `pediatric-trigger-thumb` |
+| 同 両側 | 約 4 人に 1 人 (366 人中 97 人、26.5%) | 一致 (全文) | [PMC9678541](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678541/) | `pediatric-trigger-thumb` |
+| 同 自然に治る割合 | 63% (71 指中 45 指、平均 60 か月) と、手術をしなかった子の 26.9% (96 指中 25) | 一致 (全文)。報告による差が大きい (装具で 71%、観察だけで 23% という報告もある) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/)・[PMC9678541](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678541/) | `pediatric-trigger-thumb` |
+| 強剛母指の腱鞘切開 傷と時期 | 0.5〜1 cm の切開。2 歳を過ぎて残るときに手術する施設と、5 歳で勧める意見 | 一致 (全文) | [PMC8477024](https://pmc.ncbi.nlm.nih.gov/articles/PMC8477024/)・[PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `pediatric-trigger-thumb-release` |
+| 同 橈側の指神経 | A1 滑車の近くで腱を斜めに越え、もっとも傷つきやすい | 検索の抜粋 | [PMC10751200](https://pmc.ncbi.nlm.nih.gov/articles/PMC10751200/)・[PMC4474121](https://pmc.ncbi.nlm.nih.gov/articles/PMC4474121/) | `pediatric-trigger-thumb-release` |
+| 同 斜走滑車と、残った線維 | 斜走滑車は残す。引っかかりが残るときは A1 の先を確かめる | 先を確かめることは一致 (全文、PMC11371439)。斜走滑車が要であることは一般的な知識で、A1 とそのすぐ先の線維まで切ると斜走滑車だけでは浮き上がりを防げないという実験もある (検索の抜粋、PMC10751200) | [PMC11371439](https://pmc.ncbi.nlm.nih.gov/articles/PMC11371439/)・[PMC10751200](https://pmc.ncbi.nlm.nih.gov/articles/PMC10751200/) | `pediatric-trigger-thumb-release` |
+| 同 長期の成績 | 10 年以上たった 67 人の 94% で IP 関節が最後まで伸び、73% でこぶが消えた | 一致 (全文)。付け根 (MP 関節) の強い過伸展 (40° 超) が 22% にある | [PMC11371439](https://pmc.ncbi.nlm.nih.gov/articles/PMC11371439/) | `pediatric-trigger-thumb-release` |
+| 同 図の形 | IP 関節の角度、こぶの大きさと動く量、腱・滑車・神経の位置 | 推定 | — | `pediatric-trigger-thumb` `pediatric-trigger-thumb-release` |
 
 ## 作者が確認した推定値
 
