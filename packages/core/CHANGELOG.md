@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `meralgia-paresthetica` and `lfcn-decompression`: the lateral femoral cutaneous nerve under the inguinal ligament, with the real left iliacus and sartorius as new structures (`iliacus_L`, `sartorius_L`).
 - `snapping-scapula` and `scapular-angle-resection`: the inflamed scapulothoracic bursa and trimming of the superomedial angle.
 - `osteogenesis-imperfecta-femur` and `telescopic-rodding`: a bowed femur, straightened by osteotomies over the new `telescopicRod` implant.
 - `achondroplasia-lumbar-stenosis` and `achondroplasia-laminectomy`: a developmentally narrow canal, with the new `narrowCanal` morph (short, closely set pedicles).

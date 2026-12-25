@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { type FemoralCutaneousStage, INGUINAL_LIGAMENT, LFCN, LFCN_CROSSING, LIGAMENT_CUT } from "../lateralFemoralCutaneous";
 import { SCAPULOTHORACIC_BURSA } from "../scapulothoracic";
 import { TELESCOPIC_ROD } from "../osteogenesis";
 import { faceOutward } from "./outward";
@@ -1960,6 +1961,8 @@ export class Implants {
         return this.addSuprascapularNerve(ctx, spec.side, !!spec.swollen);
       case "transverseScapularLigament":
         return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
+      case "lateralFemoralCutaneous":
+        return this.addFemoralCutaneous(ctx, spec.side, spec.lfcn ?? "normal");
       case "scapulothoracicBursa":
         return this.addScapulothoracicBursa(ctx, spec.side);
       case "subacromialBursa":
@@ -3741,6 +3744,28 @@ export class Implants {
   }
 
   /** 四辺形間隙を通る腋窩神経と、後枝を押さえる線維の束 (形は推定) */
+  private addFemoralCutaneous(ctx: SceneContext, side: Side, stage: FemoralCutaneousStage): void {
+    const at = (p: Vec3) => v3(mirrored(side, p));
+    const g = new THREE.Group();
+    g.name = `lateral-femoral-cutaneous-${side}`;
+    const tight = stage === "compressed";
+    const pinch = at(LFCN[0].path[LFCN_CROSSING]);
+    for (const { name, path, radius } of LFCN) {
+      const line = new THREE.CatmullRomCurve3(path.map(at), false, "centripetal").getSpacedPoints(100);
+      const k = line.reduce((best, p, i) => (p.distanceTo(pinch) < line[best].distanceTo(pinch) ? i : best), 0);
+      // 靱帯の下で細く、その手前でふくらむ (量は推定)
+      const r = line.map((_, i) => (tight && name === "trunk" ? radius * (1 - 0.5 * Math.exp(-(((i - k) / 4) ** 2)) + 0.45 * Math.exp(-(((i - k + 11) / 5) ** 2))) : radius));
+      g.add(new THREE.Mesh(buildTube(line, r, 12), tight ? this.materials.pressedNerve : this.materials.nerve));
+    }
+    const band = new THREE.CatmullRomCurve3(INGUINAL_LIGAMENT.map(at), false, "centripetal").getSpacedPoints(100);
+    const [from, to] = LIGAMENT_CUT;
+    for (const [a, b] of stage === "released" ? [[0, from], [to, 1]] : [[0, 1]]) {
+      const q = band.slice(Math.round(a * 100), Math.round(b * 100) + 1).map((p): BellyPoint => ({ p, w: 4.5, h: 1.1 }));
+      g.add(new THREE.Mesh(bellyTube(q, v3([side === "L" ? 0.65 : -0.65, -0.76, 0]), [0.6, 0.6], 1, 4), this.materials.paleTendon));
+    }
+    this.attach(ctx, `hip_${side}`, ctx.local(`ASIS_${side}`), g);
+  }
+
   private addAxillaryNerve(ctx: SceneContext, side: Side, stage: QuadrilateralStage): void {
     const at = (p: Vec3) => v3(mirrored(side, p));
     const g = new THREE.Group();

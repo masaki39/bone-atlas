@@ -162,6 +162,9 @@ class Structure:
 STRUCTURES: list[Structure] = [
     Structure("psoas_R", ("FJ1431",), "FMA18060", "Right psoas major", "大腰筋(右)", "muscle", "R"),
     Structure("psoas_L", ("FJ1431M",), "FMA18060", "Left psoas major", "大腰筋(左)", "muscle", "L"),
+    # 骨盤の内側と太ももの前 (外側大腿皮神経のまわり)
+    Structure("iliacus_L", ("FJ1422M",), "FMA22323", "Left iliacus", "腸骨筋(左)", "muscle", "L"),
+    Structure("sartorius_L", ("FJ1434M",), "FMA22355", "Left sartorius", "縫工筋(左)", "muscle", "L"),
     # 腹部大動脈、左右の総腸骨・外腸骨・内腸骨動脈
     Structure("arteries", ("FJ1932", "FJ3464", "FJ3565", "FJ3466", "FJ3567", "FJ3468", "FJ3569"), "FMA3789", "Abdominal aorta and iliac arteries", "腹部大動脈・腸骨動脈", "artery"),
     # 下大静脈 (腎静脈より下)、左右の総腸骨・外腸骨静脈

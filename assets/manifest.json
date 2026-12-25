@@ -1234,6 +1234,26 @@
       "vertices": 3634
     },
     {
+      "id": "iliacus_L",
+      "name_en": "Left iliacus",
+      "name_ja": "腸骨筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA22323",
+      "file": "models/iliacus_L.glb",
+      "vertices": 2452
+    },
+    {
+      "id": "sartorius_L",
+      "name_en": "Left sartorius",
+      "name_ja": "縫工筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA22355",
+      "file": "models/sartorius_L.glb",
+      "vertices": 2633
+    },
+    {
       "id": "arteries",
       "name_en": "Abdominal aorta and iliac arteries",
       "name_ja": "腹部大動脈・腸骨動脈",

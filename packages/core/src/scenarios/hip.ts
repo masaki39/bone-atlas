@@ -1,3 +1,4 @@
+import type { FemoralCutaneousStage } from "../lateralFemoralCutaneous";
 import type { BrookerStage } from "../brooker";
 import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
@@ -45,6 +46,12 @@ const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DIS
 const NECK_STRESS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_screw1_entry_L"];
 const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -6 })], soft: none, ghost: ["hip_L"] };
 
+/** 外側大腿皮神経痛 (左)。前の少し外側から見る */
+const LFCN_FOCUS = ["iliac_crest_top_L", "pubic_tubercle_L", "femoral_nail_bend_L", "greater_trochanter_L"];
+const thighNerve = (lfcn: FemoralCutaneousStage): SceneSpec => ({
+  soft: { ...none, structures: ["psoas_L", "iliacus_L", "sartorius_L"] }, heading: 20,
+  jointLigaments: [{ kind: "lateralFemoralCutaneous", side: "L", lfcn }],
+});
 /** 骨形成不全症の曲がった大腿骨 (左) と、骨切り・伸びるロッド */
 const OI_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lateral_epicondyle_L", "medial_epicondyle_L", "knee_center_L"];
 const oi = (m: { bow?: number; cut?: boolean } = {}): SceneSpec => ({ soft: none, showResected: false, fractures: bowedFemur("L", m) });
@@ -3159,6 +3166,86 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "焼灼",
     assumptions: [STEP_ASSUMPTION, "芯の位置と大きさ、まわりの硬くなった骨の範囲", "針を入れる位置と向き、太さ (3 mm)", "焼ける範囲 (直径 13 mm)。電極の種類で変わる"],
     en: { name: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)", summary: "Under CT guidance a needle is passed through the lateral cortex to the nidus, which is then heated with an electrode (orange: heated zone). The front half of the femur is removed; seen from the front.", points: ["Placing the needle in the centre of the nidus is critical. In a series of 87 patients, all 9 with poor needle position had a recurrence", "The electrode tip is kept at about 90 °C for around 6 minutes. A tissue sample is often taken first to confirm the diagnosis", "The needle is kept out of the joint to avoid damaging cartilage or causing joint inflammation", "In a long follow-up of 210 patients, 95.2% had no recurrence. Younger patients are more likely to have one", "If part of the nidus remains and the pain returns, ablation can be repeated"], beforeLabel: "Before treatment", afterLabel: "Ablation", steps: ["Advance the needle through the lateral cortex to the edge of the nidus", "Pass the electrode through the needle into the nidus and heat it"], assumptions: [STEP_ASSUMPTION_EN, "The position and size of the nidus and the extent of the dense bone", "The entry point, direction and size (3 mm) of the needle", "The heated zone (13 mm across), which depends on the electrode"] },
+  },
+  {
+    id: "meralgia-paresthetica",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "外側大腿皮神経痛 (左、大腿外側の感覚異常)",
+    name_en: "Meralgia paresthetica (left)",
+    summary: "太ももの前と外側の感覚を受け持つ外側大腿皮神経 (黄。傷むと橙) が、骨盤の前の出っぱり (上前腸骨棘) のすぐ内側で鼠径靱帯に押さえられ、しびれと痛みが出る。",
+    points: [
+      "神経は L2・L3 から出て、大腰筋の外の縁から腸骨筋の前を下り、鼠径靱帯の下をくぐって太ももへ出る",
+      "感覚だけの神経なので、力は落ちない。症状は膝より下へは広がらない",
+      "肥満、糖尿病、妊娠、きつい服やベルト、うつぶせの脊椎手術のあとなどで起こりやすい",
+      "靱帯をくぐる位置は人により違う。上前腸骨棘の内側およそ 2 cm が多いが、棘の外側を通る人もいる",
+      "原因を減らすこと、薬、神経ブロックで、多くは手術をせずに良くなる",
+    ],
+    groups: GROUPS,
+    hidden: ["femur_R"],
+    focus: LFCN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: thighNerve("normal"),
+    after: thighNerve("compressed"),
+    beforeLabel: "正常",
+    afterLabel: "圧迫",
+    assumptions: ["神経と鼠径靱帯は元データにないので、本物の形の筋の前に引いた。太さ、枝分かれの位置、下の通り道は推定", "神経がくびれ、ふくらむ量", "腹壁の筋、筋膜、大腿の血管と神経は描いていない"],
+    en: {
+      name: "Meralgia paresthetica (left)",
+      summary: "The lateral femoral cutaneous nerve (yellow; orange when irritated) supplies feeling to the front and outer thigh. It is squeezed under the inguinal ligament just medial to the anterior superior iliac spine, causing numbness and pain.",
+      points: [
+        "The nerve arises from L2 and L3, leaves the outer edge of the psoas, crosses the iliacus and passes under the inguinal ligament into the thigh",
+        "It is a purely sensory nerve, so strength is preserved. Symptoms do not extend below the knee",
+        "Obesity, diabetes, pregnancy, tight clothing or belts and prone spine surgery are risk factors",
+        "The crossing point varies. It is often about 2 cm medial to the iliac spine, and in some people the nerve runs lateral to the spine",
+        "Most patients improve without surgery by removing the cause, with medication or with nerve blocks",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Compressed",
+      assumptions: ["The source data have no nerve or inguinal ligament, so they are drawn in front of the real muscle shapes. Thickness, branching and the lower course are estimates", "How much the nerve narrows and swells", "The abdominal wall muscles, fascia and femoral vessels and nerve are not drawn"],
+    },
+  },
+  {
+    id: "lfcn-decompression",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "外側大腿皮神経の除圧 (左)",
+    name_en: "Decompression of the lateral femoral cutaneous nerve (left)",
+    summary: "上前腸骨棘の内側で、神経を押さえる鼠径靱帯を切り開いて神経を自由にする。左を前から見た図。",
+    points: [
+      "手術以外の治療で治らない強い痛みに行う",
+      "皮膚は、上前腸骨棘の 2 cm 内下方で靱帯に沿って 5 cm ほど切る",
+      "うしろの筋膜の帯も神経を押さえていることがあるので、骨盤の側まで確かめる",
+      "神経を切り取る方法もある。23 の研究をまとめた報告では、良い結果は切除で 92%、除圧で 83%。ただし切除では太ももの感覚が失われる",
+      "神経の通り道は人により違うので、手術の前に超音波で位置を調べると見つけやすい",
+    ],
+    groups: GROUPS,
+    hidden: ["femur_R"],
+    focus: LFCN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: thighNerve("compressed"),
+    after: thighNerve("released"),
+    beforeLabel: "手術前",
+    afterLabel: "除圧後",
+    assumptions: ["神経と靱帯の通り道・太さは病気の図と同じ推定", "靱帯を開く幅。実際には前の層だけを切る方法もある"],
+    en: {
+      name: "Decompression of the lateral femoral cutaneous nerve (left)",
+      summary: "The inguinal ligament is opened medial to the anterior superior iliac spine to free the nerve. The left side is seen from the front.",
+      points: [
+        "Done for severe pain that does not respond to non-operative treatment",
+        "The skin is opened for about 5 cm along the ligament, 2 cm below and medial to the iliac spine",
+        "Bands of the iliac fascia behind the nerve can also press on it, so it is checked towards the pelvis",
+        "The nerve can instead be cut out. In a review of 23 studies, good outcomes followed 92% of neurectomies and 83% of decompressions, but neurectomy removes feeling from the thigh",
+        "Because the course varies, ultrasound before surgery helps to locate the nerve",
+      ],
+      beforeLabel: "Before surgery",
+      afterLabel: "After decompression",
+      assumptions: ["The course and thickness of the nerve and ligament are the same estimates as in the disease scenario", "The width of the opening. Some surgeons cut only the front layer of the ligament"],
+    },
   },
   {
     id: "osteogenesis-imperfecta-femur",
