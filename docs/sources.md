@@ -1527,6 +1527,12 @@
 | Felix 分類 | I〜IV 型、A・B・C、型ごとの治療 | 一致 (全文)。IV 型を術中の骨折と書く総説があるが、脛骨粗面とした。原著 (Felix 1997) は未照合 | [PMC13663587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663587/)・[PMC13609320](https://pmc.ncbi.nlm.nih.gov/articles/PMC13609320/) | `felix-classification` |
 | Patte 分類 | 1〜3 期の断端の位置、2・3 期と治りにくさ、断裂の大きさと脂肪変性の関係 | 一致 (全文)。1・2 期で差がないとする研究 (PMC6114704) もある。原著 (Patte 1990) は未照合 | [PMC13720693](https://pmc.ncbi.nlm.nih.gov/articles/PMC13720693/)・[PMC6114704](https://pmc.ncbi.nlm.nih.gov/articles/PMC6114704/)・[PMC6927200](https://pmc.ncbi.nlm.nih.gov/articles/PMC6927200/) | `patte-classification` |
 | 上腕骨遠位・股関節脱臼・シャルコー足・人工膝関節の下の骨折・腱板の分類の図の形 | 骨折面の位置、骨片の数と動く量、色を付けた範囲、断端の位置 | 推定 | — | `distal-humerus-ao-classification` `thompson-epstein-classification` `brodsky-classification` `felix-classification` `patte-classification` |
+| Anderson–Montesano 分類 | 1〜3 型と安定性、46 人のうち 59% にほかの頸椎損傷、手術は 0 人 | 一致 (全文)。調査の値は総説からの孫引き。原著 (1988) は未照合 | [PMC12176786](https://pmc.ncbi.nlm.nih.gov/articles/PMC12176786/) | `occipital-condyle-classification` |
+| Gertzbein–Robbins 分類の図 | A〜E の 2 mm ごとの区切り、A・B を許容とすること、脊椎腫瘍の手術で 90.9% と 90.7% | 一致 (全文)。原著 (1990) は未照合 | [PMC13385542](https://pmc.ncbi.nlm.nih.gov/articles/PMC13385542/)・[PMC7396236](https://pmc.ncbi.nlm.nih.gov/articles/PMC7396236/) | `gertzbein-robbins-classification` |
+| Genant 分類の図 | 20〜25・25〜40・40% 超、胸部 CT での一致 (κ 0.84〜0.94)、軽度の見分けにくさ | 一致 (全文)。同じ論文の本文の表では κ 0.73〜0.88 の項もある。原著 (1993) は未照合 | [PMC3733867](https://pmc.ncbi.nlm.nih.gov/articles/PMC3733867/)・[PMC7186643](https://pmc.ncbi.nlm.nih.gov/articles/PMC7186643/) | `genant-classification` |
+| Su 分類 | I〜III 型の高さと治療 | I 型と治療は一致 (全文)。II 型を「部品の高さ」と書く総説があるが、原著の定義として知られる「上の縁から上へ」で描いた。原著 (Su 2004) は未照合 | [PMC13663587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663587/) | `su-classification` |
+| Takakura 分類 | 1〜4 期と、3 期の A・B、骨折後の足関節症での一致 (κ 0.19) | 一致 (全文)。同じ論文の本文には κ 0.18 とする箇所もある。原著 (Takakura 1995・Tanaka 2006) は未照合 | [PMC9297055](https://pmc.ncbi.nlm.nih.gov/articles/PMC9297055/)・[PMC4823329](https://pmc.ncbi.nlm.nih.gov/articles/PMC4823329/) | `takakura-classification` |
+| 後頭顆・スクリューの逸脱・椎体骨折・人工膝関節の上の骨折・足関節症の分類の図の形 | 骨折線の位置、骨片のずれ、逸脱の量、つぶれの割合、内反の角度、骨棘と塗った範囲 | 推定 | — | `occipital-condyle-classification` `gertzbein-robbins-classification` `genant-classification` `su-classification` `takakura-classification` |
 
 ## 作者が確認した推定値
 

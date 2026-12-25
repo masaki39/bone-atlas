@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import type { Atlas } from "../atlas";
-import type { CutTree } from "../deform";
+import type { CutPlane, CutTree, PieceLabel } from "../deform";
 import { VERTEBRAE } from "../anatomy";
 import type { Locale } from "../i18n";
 import type { StructureId } from "../scene";
@@ -13,6 +13,7 @@ import { isScm, retracted, scmFollow, type TorticollisSpec } from "../torticolli
 import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
 import { buildTube, MATERIALS, type SceneContext } from "./context";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { faceOutward } from "./outward";
 import { cutSolid } from "./solid";
 
@@ -83,7 +84,7 @@ export function craniectomy(atlas: Atlas, geom: THREE.BufferGeometry): Map<strin
 }
 
 /** 後頭骨を、残る部分と、翼状靱帯に引かれてはがれる後頭顆の内側の骨片に分ける。骨片 (removed) はずらした位置で返す */
-export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<string, THREE.BufferGeometry> {
+export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<PieceLabel, THREE.BufferGeometry> {
   const c = CONDYLE_CHIP;
   const s = side === "L" ? 1 : -1;
   const mx = side === "L" ? 0 : -1.5;
@@ -101,6 +102,33 @@ export function condyleAvulsion(geom: THREE.BufferGeometry, side: Side): Map<str
   );
   parts.get("removed")?.translate(s * c.shift[0], c.shift[1], c.shift[2]);
   return parts;
+}
+
+/** 後頭顆のつぶれた範囲の上の面と前後・外側の限り、骨片どうしの境目、骨片のずれ (左。atlas 座標 mm。推定) */
+const CONDYLE_CRUSH = { y: 676, back: -20, front: 4, lateral: 29, gap: 1.2, at: [17.5, 22], shift: [[-2, 0.6, 0], [0, 0.3, 0], [2, 0.8, 0]] as Vec3[] };
+/** 頭蓋底から後頭顆の関節面へ抜ける骨折面と、その前後の限り、ずれ (左。推定) */
+const CONDYLE_SPLIT = { n: [0.96, 0.28, 0] as Vec3, k: 206.6, back: -20, shift: [1.6, 0.3, 0] as Vec3 };
+
+/** 後頭顆骨折の Anderson–Montesano 分類。1: 後頭顆の下がつぶれて割れる、2: 頭蓋底の骨折が後頭顆を縦に割る、3: 翼状靱帯に引かれた裂離 */
+export function condyleFracture(geom: THREE.BufferGeometry, side: Side, type: 1 | 2 | 3): Map<PieceLabel, THREE.BufferGeometry> {
+  if (type === 3) return condyleAvulsion(geom, side);
+  // 右は x → −1.5 − x に映した面で切る
+  const at = (n: Vec3, k: number): CutPlane => (side === "L" ? { n, k } : { n: [-n[0], n[1], n[2]], k: k + 1.5 * n[0] });
+  const above = (n: Vec3, k: number, inside: CutTree): CutTree => ({ plane: at(n, k), below: "keep", above: inside });
+  const cut = (tree: CutTree) => cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, tree, { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
+  const move = (g: THREE.BufferGeometry, [x, y, z]: Vec3) => g.translate(side === "L" ? x : -x, y, z);
+  if (type === 2) {
+    const c = CONDYLE_SPLIT;
+    const parts = cut(above(c.n, c.k, above([0, 0, 1], c.back, "removed")));
+    if (parts.has("removed")) move(parts.get("removed")!, c.shift);
+    return parts;
+  }
+  const c = CONDYLE_CRUSH;
+  // 上の面の下に、つぶれて失われた薄い層 (upper) をはさんで、下を 3 つに分ける
+  const pieces: CutTree = { plane: at([1, 0, 0], c.at[0]), below: "frag0", above: { plane: at([1, 0, 0], c.at[1]), below: "frag1", above: "frag2" } };
+  const parts = cut(above([0, -1, 0], -c.y, above([0, 0, 1], c.back, above([0, 0, -1], -c.front, above([-1, 0, 0], -c.lateral, above([1, 0, 0], 2, { plane: at([0, -1, 0], -c.y + c.gap), below: "upper", above: pieces }))))));
+  const moved = ([0, 1, 2] as const).flatMap((i) => (parts.has(`frag${i}`) ? [move(parts.get(`frag${i}`)!, c.shift[i])] : []));
+  return new Map<PieceLabel, THREE.BufferGeometry>([["keep", parts.get("keep")!], ["removed", mergeGeometries(moved)]]);
 }
 
 /** 前鋸筋が付く、肩甲骨の内側の縁の点 */
@@ -171,7 +199,7 @@ function ribPlateGroup(geom: THREE.BufferGeometry): THREE.Group {
   return g;
 }
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; showResected?: boolean };
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side; type?: 1 | 2 | 3 }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -277,7 +305,7 @@ export class Structures {
   /** 切除や骨折のある構造を、切り分けた形に替える */
   private open(): void {
     const { craniectomy: open, condyles, ribResection: rib } = this.opened;
-    this.openItem("occiput", open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}` : "", !!open, (g) => (open ? craniectomy(this.atlas, g) : condyleAvulsion(g, condyles!.fractured!)));
+    this.openItem("occiput", open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}${condyles.type ?? 3}` : "", !!open, (g) => (open ? craniectomy(this.atlas, g) : condyleFracture(g, condyles!.fractured!, condyles!.type ?? 3)));
     const { flail } = this.opened;
     this.openItem("ribs", flail ? "flail" : "", false, flailSegment, FLAIL_COLOR);
     this.sinkFlail(flail?.stage === "sunken" ? 1 : 0);
@@ -329,7 +357,7 @@ export class Structures {
   /** 翼状靱帯。骨折した側は、骨片に付いたまま一緒にずれる */
   private showAlar(): void {
     const { condyles } = this.opened;
-    const want = condyles ? (["L", "R"] as Side[]).map((s) => (condyles.fractured === s ? `${s}-moved` : s)) : [];
+    const want = condyles ? (["L", "R"] as Side[]).map((s) => (condyles.fractured === s && (condyles.type ?? 3) === 3 ? `${s}-moved` : s)) : [];
     for (const key of want) {
       if (this.alar.has(key)) continue;
       const end = key.endsWith("-moved") ? (ALAR.to.map((x, i) => x + CONDYLE_CHIP.shift[i]) as Vec3) : ALAR.to;

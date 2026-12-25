@@ -1,3 +1,4 @@
+import { BREACH, WALL_MARGIN } from "../src/scenarios/pedicleScrew";
 import { describe, expect, it } from "vitest";
 import { dirFromLocal, toLocal, vertebraFrame } from "../src/anatomy";
 import { rayDistances } from "../src/discfit";
@@ -35,6 +36,25 @@ describe("lumbar pedicle screws", () => {
       expect(Math.hypot(...d)).toBeGreaterThan(37);
       expect(Math.hypot(...d)).toBeLessThan(51);
       expect((t[0] - ant[0]) * s).toBeGreaterThan(3);
+    }
+  });
+
+  it("the Gertzbein-Robbins stages break the medial wall by the amount of each grade", () => {
+    const f = vertebraFrame(atlas, "L4")!;
+    const [e, t] = axis("L4", "L");
+    const wall = Math.min(
+      ...Array.from({ length: 41 }, (_, i) => {
+        const k = i / 40;
+        const p: Vec3 = [e[0] + (t[0] - e[0]) * k, e[1] + (t[1] - e[1]) * k, e[2] + (t[2] - e[2]) * k];
+        const a = toLocal(f, p)[2];
+        return a > f.aPost - 7 && a < f.aPost ? rayDistances(geometry("L4"), p, dirFromLocal(f, [-1, 0, 0]))[0] : Infinity;
+      }),
+    );
+    const range = { B: [0, 2], C: [2, 4], D: [4, 6], E: [6, 9] } as const;
+    for (const [grade, [low, high]] of Object.entries(range)) {
+      const breach = BREACH[grade as keyof typeof range] + WALL_MARGIN + 2.5 - wall;
+      expect(breach, grade).toBeGreaterThan(low);
+      expect(breach, grade).toBeLessThan(high);
     }
   });
 

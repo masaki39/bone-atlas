@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `occipital-condyle-classification`, `gertzbein-robbins-classification`, `genant-classification`, `su-classification` and `takakura-classification`. `soft.condyles` takes `type` (1–3), and the `wornJoint` implant takes `malleolusGutter`, `talusGutter`, `plafondLateral` and `domeLateral`.
 - Classification cases `distal-humerus-ao-classification`, `thompson-epstein-classification`, `brodsky-classification`, `felix-classification` and `patte-classification`. The `supraspinatus` ligament takes `patte` (1–3).
 - Classification cases `watson-slac-classification`, `dejour-classification`, `lewis-rorabeck-classification` and `johnson-strom-classification`. The `wornJoint` implant takes `scaphoidFossa`.
 - Classification cases `roussouly-classification`, `lenke-classification`, `mayfield-classification` and `bigliani-classification`. New pose helpers `roussoulyPose(type)` and `lenkePose(type)`.

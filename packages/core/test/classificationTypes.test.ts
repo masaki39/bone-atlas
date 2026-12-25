@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { ao13Fracture, brodskyFoot, felixFracture, thompsonEpsteinInjury, dejourTrochlea, johnsonStromFoot, lewisRorabeckFracture, slacWrist, biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { takakuraAnkle, suFracture, ao13Fracture, brodskyFoot, felixFracture, thompsonEpsteinInjury, dejourTrochlea, johnsonStromFoot, lewisRorabeckFracture, slacWrist, biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { LENKE_CURVES, lenkePose, roussoulyPose } from "../src/pose";
 import { acromiohumeralDistance, coronalCobb, meyerdingGrade, slipPercent } from "../src/measures";
@@ -375,5 +375,28 @@ describe("型を並べる分類", () => {
   });
   it("Patte 分類: 期が 1 から 3 へ進む", () => {
     expect(scenarioStages(SCENARIO_BY_ID["patte-classification"]).map((s) => s.jointLigaments![0].patte)).toEqual([undefined, 1, 2, 3]);
+  });
+  it("Genant 分類: L1 の前の高さの減り方が、グレードの範囲に入る", () => {
+    const loss = scenarioStages(SCENARIO_BY_ID["genant-classification"]).slice(1).map((s) => s.morphs![0].amount);
+    expect(loss[0]).toBeGreaterThanOrEqual(0.2);
+    expect(loss[0]).toBeLessThan(0.25);
+    expect(loss[1]).toBeGreaterThan(0.25);
+    expect(loss[1]).toBeLessThan(0.4);
+    expect(loss[2]).toBeGreaterThan(0.4);
+  });
+  it("Su 分類: 膝の側の骨片は I 型から III 型へ小さくなる", () => {
+    // 大腿骨の前後の中ほどの線が骨折面と交わる高さ
+    const level = ([1, 2, 3] as const).map((t) => {
+      const { n, k } = suFracture("L", t).find((x) => x.bone === "femur_L")!.fragments.at(-2)!.planes![0];
+      return (k - n[2] * -5) / n[1];
+    });
+    expect(level).toEqual([...level].sort((a, b) => b - a));
+    expect(level[2]).toBeLessThan(-363); // 部品の前の縁
+  });
+  it("Takakura 分類: 骨棘は期とともに大きくなり、塗る面は内側から全体へ増える", () => {
+    const spur = (["1", "2", "3A", "3B", "4"] as const).map((t) => takakuraAnkle("L", t)[0].bump!.amount);
+    expect(spur).toEqual([...spur].sort((a, b) => a - b));
+    expect(takakuraAnkle("L")[0].bump!.amount).toBe(0);
+    expect(scenarioStages(SCENARIO_BY_ID["takakura-classification"]).map((s) => s.implants?.length ?? 0)).toEqual([0, 0, 0, 2, 4, 6]);
   });
 });
