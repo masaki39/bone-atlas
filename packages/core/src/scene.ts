@@ -1,3 +1,4 @@
+import type { FlailSpec } from "./flail";
 import type { ScmId, TorticollisSpec } from "./torticollis";
 import type { SyndactylyStage } from "./syndactyly";
 import type { KneeContracture } from "./kneeContracture";
@@ -316,6 +317,8 @@ export interface SoftTissueSpec {
   condyles?: { fractured?: Side };
   /** この側の第1肋骨の中ほどを切り取る (structures に first_ribs が要る) */
   ribResection?: Side;
+  /** 動揺胸郭。左の第4〜7肋骨を 2 か所で折る (structures に ribs が要る) */
+  flail?: FlailSpec;
   /** 筋性斜頸の、縮んだ胸鎖乳突筋 (structures にその側の sternocleidomastoid が要る) */
   torticollis?: TorticollisSpec;
   /** 麻痺して薄く色のあせた筋として描く構造 */

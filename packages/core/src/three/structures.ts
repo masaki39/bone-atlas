@@ -8,10 +8,12 @@ import type { StructureId } from "../scene";
 import { firstRibCut } from "../thoracicOutlet";
 import type { Side, Vec3 } from "../types";
 import { alongMuscle, insertionShift, INSERTIONS, type MovedMuscle } from "../trapeziusPalsy";
+import { flailCut, type FlailSpec, PLATE, ribPlates, splitRibs, SUNKEN } from "../flail";
 import { isScm, retracted, scmFollow, type TorticollisSpec } from "../torticollis";
 import { clavicleAxis, type ClaviclePoint, pressedBehindClavicle } from "../mediastinum";
 import { ALAR, CONDYLE_CHIP, mirrorAtDens } from "../upperCervical";
 import { buildTube, MATERIALS, type SceneContext } from "./context";
+import { faceOutward } from "./outward";
 import { cutSolid } from "./solid";
 
 const COLOR = { muscle: 0xa8483f, artery: 0xd0332f, vein: 0x3f62b8, bone: 0xe9dfc9, airway: 0x9fc4c9 };
@@ -21,6 +23,8 @@ const OCCIPUT_LABEL: Vec3 = [40, 690, -66];
 const PARALYSED = 0xcfa79c;
 /** 線維になってかたく縮んだ筋 */
 const FIBROTIC = 0xe0905a;
+/** 動揺胸郭で、胸郭から離れて動く骨片 */
+const FLAIL_COLOR = 0xf0a860;
 /** ラベルを付ける高さの椎体 (point があればその点) と、短い名前 */
 const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: Vec3 }> = {
   psoas_L: { at: "L3", en: "Psoas major", ja: "大腰筋" },
@@ -103,7 +107,65 @@ export function ribResection(geom: THREE.BufferGeometry, side: Side): Map<string
   return cutSolid(geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array, firstRibCut(side), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] });
 }
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; showResected?: boolean };
+/** 動揺胸郭: 折れた肋骨の間の骨片 (removed) を、残りの胸郭と分ける */
+export function flailSegment(geom: THREE.BufferGeometry): Map<string, THREE.BufferGeometry> {
+  const [pos, nor, index] = [geom.getAttribute("position").array, geom.getAttribute("normal").array, geom.index!.array];
+  const { ribs, rest } = splitRibs(pos, index);
+  const parts = { keep: { p: [] as number[], n: [] as number[] }, removed: { p: [] as number[], n: [] as number[] } };
+  for (const v of rest) for (const k of [0, 1, 2]) {
+    parts.keep.p.push(pos[v * 3 + k]);
+    parts.keep.n.push(nor[v * 3 + k]);
+  }
+  ribs.forEach((tris, i) => {
+    for (const [label, g] of cutSolid(pos, nor, tris, flailCut(i), { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] })) {
+      const to = parts[label as "keep" | "removed"];
+      const [p, n] = [g.getAttribute("position").array, g.getAttribute("normal").array];
+      for (let j = 0; j < p.length; j++) {
+        to.p.push(p[j]);
+        to.n.push(n[j]);
+      }
+    }
+  });
+  return new Map(Object.entries(parts).map(([k, { p, n }]) => [k, new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(p, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(n, 3))]));
+}
+
+/** 肋骨のプレートとスクリュー */
+function ribPlateGroup(geom: THREE.BufferGeometry): THREE.Group {
+  const g = new THREE.Group();
+  g.name = "rib-plates";
+  const mat = MATERIALS.rod();
+  const pos = restOf(geom);
+  splitRibs(pos, geom.index!.array).ribs.forEach((tris, i) => {
+    for (const { path, screws } of ribPlates(i, pos, tris)) {
+      const at = (x: (typeof path)[number], w: number, h: number) => x.p.map((v, k) => v + x.wide[k] * w + x.out[k] * h);
+      const [w, lo, hi] = [PLATE.width / 2, 0.3, 0.3 + PLATE.thick];
+      const verts = path.flatMap((x) => [at(x, -w, lo), at(x, w, lo), at(x, w, hi), at(x, -w, hi)]);
+      const idx: number[] = [0, 1, 2, 0, 2, 3];
+      const last = (path.length - 1) * 4;
+      idx.push(last, last + 2, last + 1, last, last + 3, last + 2);
+      for (let j = 0; j + 1 < path.length; j++) for (let k = 0; k < 4; k++) {
+        const [a, b, c, d] = [j * 4 + k, j * 4 + ((k + 1) % 4), (j + 1) * 4 + k, (j + 1) * 4 + ((k + 1) % 4)];
+        idx.push(a, c, b, b, c, d);
+      }
+      const plate = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(verts.flat(), 3)).setIndex(idx);
+      faceOutward(plate);
+      const flat = plate.toNonIndexed();
+      flat.computeVertexNormals();
+      plate.dispose();
+      g.add(new THREE.Mesh(flat, mat));
+      for (const s of screws) {
+        const x = path[s];
+        const screw = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 2.2, 1.6, 16), mat);
+        screw.position.set(...(at(x, 0, hi + 0.7) as Vec3));
+        screw.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...x.out));
+        g.add(screw);
+      }
+    }
+  });
+  return g;
+}
+
+type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -147,6 +209,8 @@ export class Structures {
   private opened: Opened = {};
   /** 翼状靱帯。名前は `L`・`R`・骨片と一緒にずれた `L-moved` など */
   private readonly alar = new Map<string, THREE.Mesh>();
+
+  private plates: THREE.Group | null = null;
 
   constructor(
     private readonly atlas: Atlas,
@@ -208,11 +272,23 @@ export class Structures {
   private open(): void {
     const { craniectomy: open, condyles, ribResection: rib } = this.opened;
     this.openItem("occiput", open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}` : "", !!open, (g) => (open ? craniectomy(this.atlas, g) : condyleAvulsion(g, condyles!.fractured!)));
+    const { flail } = this.opened;
+    this.openItem("ribs", flail ? "flail" : "", false, flailSegment, FLAIL_COLOR);
+    this.sinkFlail(flail?.stage === "sunken" ? 1 : 0);
+    const thorax = this.items.get("ribs");
+    const plated = flail?.stage === "plated" && !!thorax?.mesh.visible;
+    if (plated && !this.plates) this.group.add((this.plates = ribPlateGroup(thorax!.whole!)));
+    if (this.plates) this.plates.visible = plated;
     this.openItem("first_ribs", rib ? `resection_${rib}` : "", true, (g) => ribResection(g, rib!));
   }
 
+  /** 動揺胸郭の骨片を内側へ動かす。k: 0 = 元の位置、1 = 息を吸ったとき */
+  sinkFlail(k: number): void {
+    this.items.get("ribs")?.cuts?.get("flail")?.part.position.set(...(SUNKEN.map((x) => x * k) as Vec3));
+  }
+
   /** key: 切り方の名前 (空なら切らない)。resected: 分けた部分が切除されるか (骨片として残るか) */
-  private openItem(id: StructureId, key: string, resected: boolean, cut: (g: THREE.BufferGeometry) => Map<string, THREE.BufferGeometry>): void {
+  private openItem(id: StructureId, key: string, resected: boolean, cut: (g: THREE.BufferGeometry) => Map<string, THREE.BufferGeometry>, color?: number): void {
     const it = this.items.get(id);
     if (!it) return;
     if (key && !it.cuts?.has(key)) {
@@ -227,7 +303,7 @@ export class Structures {
         restOf(g);
         g.userData.normal = new Float32Array(g.getAttribute("normal").array);
       }
-      const mesh = new THREE.Mesh(part, resected ? MATERIALS.resected() : it.mesh.material);
+      const mesh = new THREE.Mesh(part, resected ? MATERIALS.resected() : color ? new THREE.MeshStandardMaterial({ color, roughness: 0.65, side: THREE.DoubleSide }) : it.mesh.material);
       mesh.name = resected ? `${id}-removed` : `${id}-fragment`;
       if (!resected) mesh.userData.bony = true;
       mesh.frustumCulled = false;
@@ -413,5 +489,11 @@ export class Structures {
       (m.material as THREE.Material).dispose();
     }
     this.alar.clear();
+    this.plates?.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      o.geometry.dispose();
+      o.material.dispose();
+    });
+    this.plates = null;
   }
 }

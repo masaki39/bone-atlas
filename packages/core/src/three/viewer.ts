@@ -697,7 +697,7 @@ export class AtlasViewer {
       this.implants = new Implants(ctx, held, spec.arrows ?? [], this.locale);
       this.root.add(this.implants.group);
     }
-    this.structures?.show(spec.soft?.structures ?? [], this.locale, spec.soft?.structureLabelAt, { craniectomy: spec.soft?.craniectomy, condyles: spec.soft?.condyles, ribResection: spec.soft?.ribResection, paralysed: spec.soft?.paralysed, transferred: spec.soft?.transferred, torticollis: spec.soft?.torticollis, showResected: spec.showResected });
+    this.structures?.show(spec.soft?.structures ?? [], this.locale, spec.soft?.structureLabelAt, { craniectomy: spec.soft?.craniectomy, condyles: spec.soft?.condyles, ribResection: spec.soft?.ribResection, paralysed: spec.soft?.paralysed, transferred: spec.soft?.transferred, torticollis: spec.soft?.torticollis, flail: spec.soft?.flail, showResected: spec.showResected });
     this.addSpacers();
     for (const kind of spec.overlays ?? []) this.sceneOverlayOff.push(this.addSceneOverlay(kind));
     const tint = spec.tint ?? {};
@@ -916,6 +916,8 @@ export class AtlasViewer {
     this.moveFragments(fractures);
     // 骨片をまたぐ神経と、骨片を引く筋は、骨片が動くたびに結び直す
     if ((a.from.implants?.some((x) => x.kind === "ringFixator") || a.from.jointLigaments?.some((x) => ["radialNerve", "radialPalsy", "volkmann", "trapezius", "omovertebralBone", "hipMuscles", "iliopsoas", "tibialisPosterior", "flexorDigitorum", "palmarCord", "achilles", "extensorHood"].includes(x.kind) || ((x.kind === "supraspinatus" || x.kind === "hamstrings" || x.kind === "rectusFemoris" || x.kind === "asisMuscles") && x.moved))) && JSON.stringify(a.from.fractures ?? []) !== JSON.stringify(a.to.fractures ?? [])) this.addEntering(a.from, a.to);
+    const sunk = [a.from, a.to].map((s) => (s.soft?.flail?.stage === "sunken" ? 1 : 0));
+    if (sunk[0] !== sunk[1]) this.structures?.sinkFlail(sunk[0] + (sunk[1] - sunk[0]) * e);
     // 膝に巻き付く大腿四頭筋は、いまの膝の角度で作り直す
     const knee = kneeBetween(a.from, a.to, e);
     if (knee) this.addEntering(knee, a.to);
