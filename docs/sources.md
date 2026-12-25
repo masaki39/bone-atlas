@@ -1308,6 +1308,14 @@
 | ULBD 片側だけ筋肉を剥がす | 棘突起と反対側の椎弓・筋肉の付着が残る | 一致 (全文) | [PMC13771213](https://pmc.ncbi.nlm.nih.gov/articles/PMC13771213/)・[PMC13500608](https://pmc.ncbi.nlm.nih.gov/articles/PMC13500608/)・[PMC10685853](https://pmc.ncbi.nlm.nih.gov/articles/PMC10685853/) | `ulbd` |
 | 同 反対側の除圧 | 棘突起の付け根と反対側の椎弓の内側を削り、黄色靱帯を取って外側陥凹まで広げる | 一致 (全文) | [PMC11447922](https://pmc.ncbi.nlm.nih.gov/articles/PMC11447922/)・[PMC10047819](https://pmc.ncbi.nlm.nih.gov/articles/PMC10047819/) | `ulbd` |
 | 同 進入側の椎間関節 | 残った割合が、両側から交差して除圧する方法の 89% に対し 68% | 一致 (全文) | [PMC13500608](https://pmc.ncbi.nlm.nih.gov/articles/PMC13500608/) | `ulbd` |
+| 膝蓋前滑液包炎 起こり方 | ひざをつく仕事や競技、膝を打ったけが、痛風・関節リウマチ | 一致 (全文) | [PMC12619696](https://pmc.ncbi.nlm.nih.gov/articles/PMC12619696/)・[PMC3047636](https://pmc.ncbi.nlm.nih.gov/articles/PMC3047636/) | `prepatellar-bursitis` |
+| 同 関節とつながらない | 皮膚と膝蓋骨の間の、関節の外の袋 | 一致 (全文) | [PMC12619696](https://pmc.ncbi.nlm.nih.gov/articles/PMC12619696/) | `prepatellar-bursitis` |
+| 同 感染の原因菌 | 黄色ブドウ球菌が約 80% | 一致 (全文、症例報告) | [PMC10146384](https://pmc.ncbi.nlm.nih.gov/articles/PMC10146384/) | `prepatellar-bursitis` |
+| 同 手術が要る場合 | 多くは手術をせず、ほかの治療で治らないときに切除する | 一致 (全文) | [PMC7372568](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372568/)・[PMC3047636](https://pmc.ncbi.nlm.nih.gov/articles/PMC3047636/) | `prepatellar-bursitis` `prepatellar-bursectomy` |
+| 同 大きく切る方法の合併症 | 血腫・傷あとの痛み・伏在神経の枝の損傷・皮膚の壊死 | 一致 (全文) | [PMC7201794](https://pmc.ncbi.nlm.nih.gov/articles/PMC7201794/)・[PMC7372568](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372568/) | `prepatellar-bursectomy` |
+| 同 鏡視下の成績 | 60 人、平均 36.3 か月で再発・感覚の低下なし。化膿・関節リウマチ・痛風・糖尿病などは除いてある | 一致 (全文) | [PMC3047636](https://pmc.ncbi.nlm.nih.gov/articles/PMC3047636/) | `prepatellar-bursectomy` |
+| 同 鏡視下の手順 | 内側遠位と外側近位の傷。近位の半分を削り、入れ替えて遠位の半分を削る。すべて取らなくてよい。圧迫 2 週。感染は相対的な禁忌 | 一致 (全文、左膝の手術手技) | [PMC7372568](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372568/) | `prepatellar-bursectomy` |
+| 同 滑液包の大きさと器具 | 約 38 × 48 × 21 mm、器具は約 4 mm | 推定 | — | `prepatellar-bursitis` `prepatellar-bursectomy` |
 
 ## 作者が確認した推定値
 

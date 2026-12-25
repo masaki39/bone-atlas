@@ -1,3 +1,4 @@
+import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
 import type { TgctState } from "../tgct";
@@ -317,6 +318,14 @@ const jumper = (sick: boolean, trimmed = false): SceneSpec => ({
   showResected: false,
   ...(trimmed && { fractures: [trimmedPatellarPole("L")] }),
   jointLigaments: [{ kind: "patellarTendon", side: "L", released: true, ...(sick && { swollen: true }) }],
+});
+
+/** 膝蓋前滑液包 (左)。state がなければ切除後 */
+const PREPATELLAR_FOCUS = ["patella_center_L", "patellar_tendon6_L", "lateral_epicondyle_L", "medial_epicondyle_L"];
+const prepatellar = (state?: PrepatellarBursaState): SceneSpec => ({
+  soft: none,
+  heading: -20,
+  jointLigaments: [{ kind: "patellarTendon", side: "L" }, ...(state ? [{ kind: "prepatellarBursa", side: "L", prepatellar: state } as const] : [])],
 });
 
 /** 近位脛腓関節 (左)。膝を外側から見る */
@@ -5190,6 +5199,91 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
         "Across reports of various techniques, 81–100% returned to sport",
         "No trial has compared surgery with a control, so the best technique is unknown. A collection of blood is one complication",
       ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size and position of the triangle", "The course, width and thickness of the band. Its upper part and the membrane joining it to the thigh muscles are not drawn", "The axis of knee bending and how far the patella moves down"] },
+  },
+  {
+    id: "prepatellar-bursitis",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    name_ja: "膝蓋前滑液包炎 (左)",
+    name_en: "Prepatellar bursitis (left)",
+    summary: "膝のお皿 (膝蓋骨) の前、皮膚のすぐ下にある滑液包 (桃) に液 (黄) がたまってふくらむ。関節の外の病気。左膝を外側のやや前から見た図。",
+    points: [
+      "ひざをつく仕事や競技 (カーペット職人、屋根職人、レスリングなど) に多く、「女中膝 (housemaid's knee)」とも呼ばれる。転んで膝を打って起こることもある",
+      "痛風・関節リウマチでも起こる",
+      "膝の関節とはつながっていない。関節の中に水がたまったときと違い、はれは膝蓋骨の前に限られる",
+      "赤み・熱感・傷があれば感染を疑い、液を抜いて調べる。感染の約 80% は黄色ブドウ球菌",
+      "多くは手術をしない。ひざをつくのを避け、冷やし、感染なら抗菌薬を使う",
+    ],
+    groups: GROUPS,
+    focus: PREPATELLAR_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "left",
+    measures: [],
+    before: prepatellar("normal"),
+    after: prepatellar("swollen"),
+    beforeLabel: "正常",
+    afterLabel: "滑液包炎",
+    assumptions: ["滑液包の位置と大きさ (ふくらんだとき 約 38 × 48 × 21 mm)", "皮膚は描いていない。滑液包は 1 つの袋として描いた"],
+    en: {
+      name: "Prepatellar bursitis (left)",
+      summary: "The bursa just under the skin in front of the kneecap (pink) fills with fluid (yellow) and swells. The joint itself is not involved. The left knee is seen from the outer side, slightly in front.",
+      points: [
+        "It is common in work or sport that involves kneeling, such as carpet laying, roofing and wrestling, and is also called housemaid's knee. A fall onto the knee can cause it too",
+        "Gout and rheumatoid arthritis are other causes",
+        "The bursa does not connect with the knee joint. Unlike fluid inside the joint, the swelling is limited to the front of the kneecap",
+        "Redness, warmth or a wound suggest infection, and the fluid is drawn off and tested. About 80% of infections are due to Staphylococcus aureus",
+        "Most cases do not need surgery. Kneeling is avoided, the knee is cooled, and antibiotics are given for infection",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Bursitis",
+      assumptions: ["The position and size of the bursa (about 38 × 48 × 21 mm when swollen)", "Skin is not shown, and the bursa is drawn as a single sac"],
+    },
+  },
+  {
+    id: "prepatellar-bursectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "knee",
+    name_ja: "膝蓋前滑液包の鏡視下切除 (左)",
+    name_en: "Endoscopic prepatellar bursectomy (left)",
+    summary: "内側の下と外側の上の小さな傷から、内視鏡とシェーバー (吸いながら削る器具) を入れ、滑液包を中から削り取る。左膝を前から見た図。",
+    points: [
+      "手術は、液を抜くなどの治療で治らない滑液包炎に限る",
+      "膝蓋骨の前の皮膚は血のめぐりが乏しい。大きく切る方法では、血腫・皮膚の壊死・傷あとの痛み・伏在神経の枝の損傷が起こりうる",
+      "鏡視下の 60 人の報告では、平均 36 か月で再発も傷のまわりのしびれもなかった。ただし、感染や関節リウマチの人は含まない",
+      "皮膚の側の壁は削りすぎない。袋をすべて取らなくても、すき間は閉じる",
+      "感染があるときは、流す水で菌が広がるおそれがあり、慎重に考える",
+      "手術のあとは 2 週間ほど圧迫して、すき間を閉じさせる",
+    ],
+    groups: GROUPS,
+    focus: PREPATELLAR_FOCUS,
+    hidden: RIGHT_LEG,
+    view: "anterior",
+    measures: [],
+    before: prepatellar("swollen"),
+    steps: () => [prepatellar("scoped"), prepatellar("half")],
+    after: prepatellar(),
+    stepLabels: ["液を抜き、内側の下から内視鏡、外側の上からシェーバーを入れる", "滑液包の上の半分を削り取る", "器具を入れ替えて下の半分も削り、圧迫して閉じる"],
+    beforeLabel: "手術前",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "滑液包の位置と大きさは疾患の図と同じ推定", "器具の太さ (約 4 mm) と角度。器具の入れ替えと、皮膚・残した袋の壁は描いていない"],
+    en: {
+      name: "Endoscopic prepatellar bursectomy (left)",
+      summary: "An endoscope and a shaver, which cuts and sucks at the same time, are passed through small cuts at the lower inner and upper outer ends, and the bursa is removed from inside. The left knee is seen from the front.",
+      points: [
+        "Surgery is kept for bursitis that does not settle with aspiration and other treatment",
+        "The skin over the kneecap has a poor blood supply. Open removal can lead to haematoma, skin necrosis, a painful scar or injury to a branch of the saphenous nerve",
+        "In a series of 60 endoscopic cases there was no recurrence or numbness around the wound at a mean of 36 months. Infection and rheumatoid arthritis were excluded",
+        "The wall next to the skin must not be shaved too thin. The space closes even if some of the sac is left",
+        "Infection calls for caution, because the irrigation fluid may spread bacteria",
+        "The knee is bandaged firmly for about 2 weeks so that the space seals",
+      ],
+      steps: ["Drain the fluid, then pass the endoscope from the lower inner side and the shaver from the upper outer side", "Remove the upper half of the bursa", "Swap the instruments, remove the lower half and close with firm bandaging"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After removal",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and size of the bursa are the same estimates as in the disease scenario", "The width (about 4 mm) and angle of the instruments. The swap, the skin and the wall left behind are not shown"],
+    },
   },
   {
     id: "pes-anserine-bursitis",

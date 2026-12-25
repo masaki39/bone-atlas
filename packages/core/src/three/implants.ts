@@ -16,6 +16,7 @@ import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type Ou
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
+import { BURSOSCOPY, prepatellarBursaPoint, type PrepatellarBursaState, prepatellarShape } from "../prepatellarBursa";
 import { olecranonBursaPoint, OLECRANON_BURSA, type OlecranonBursaState } from "../olecranonBursa";
 import { type TophusState, tophusLobes, tophusRadius } from "../tophus";
 import { edemaAt, symphysisPoint, type SymphysisState } from "../symphysis";
@@ -1825,6 +1826,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "prepatellarBursa":
+        return this.addPrepatellarBursa(ctx, spec.side, spec.prepatellar ?? "normal");
       case "flexorSheath":
         return this.addFlexorSheath(ctx, spec.side, spec.sheath ?? "infected");
       case "olecranonBursa":
@@ -3576,6 +3579,34 @@ export class Implants {
     if (state !== "normal") layer(0.86, this.materials.bursaFluid);
     layer(1, this.materials.bursa);
     this.attach(ctx, `ulna_${side}`, fromLocal(f, OLECRANON_BURSA[state].center), g);
+  }
+
+  /** 膝蓋骨の前、皮膚のすぐ下の滑液包と、摘出に使う内視鏡・シェーバー (位置と大きさは推定) */
+  private addPrepatellarBursa(ctx: SceneContext, side: Side, state: PrepatellarBursaState): void {
+    const f = limbAxes(ctx.atlas, `tibia_${side}`);
+    if (!f) return;
+    const c = toLocal(f, ctx.local(`patella_center_${side}`));
+    const at = (p: Local) => fromLocal(f, [c[0] + p[0], c[1] + p[1], c[2] + p[2]]);
+    const g = new THREE.Group();
+    g.name = `prepatellar-bursa-${side}`;
+    // 左右対称な形なので、右では左右を入れ替えて面の向きを保つ
+    const flip = side === "R" ? -1 : 1;
+    const layer = (grow: number, material: THREE.Material) => {
+      const geom = new THREE.SphereGeometry(1, 64, 48);
+      const pos = geom.getAttribute("position");
+      for (let k = 0; k < pos.count; k++) pos.setXYZ(k, ...at(prepatellarBursaPoint(state, [pos.getX(k) * flip, pos.getY(k), pos.getZ(k)], grow)));
+      geom.computeVertexNormals();
+      g.add(new THREE.Mesh(geom, material));
+    };
+    if (state === "swollen") layer(0.88, this.materials.bursaFluid);
+    layer(1, this.materials.bursa);
+    if (state === "scoped" || state === "half") {
+      for (const { tip, end, radius } of Object.values(BURSOSCOPY)) {
+        const line = [0, 0.5, 1].map((t) => v3(at([tip[0] + (end[0] - tip[0]) * t, tip[1] + (end[1] - tip[1]) * t, tip[2] + (end[2] - tip[2]) * t])));
+        g.add(new THREE.Mesh(buildTube(line, line.map(() => radius), 20), this.materials.rod));
+      }
+    }
+    this.attach(ctx, `patella_${side}`, at(prepatellarShape(state).center), g);
   }
 
   /** 母趾の付け根の内側の痛風結節 (大きさと形は推定) */
