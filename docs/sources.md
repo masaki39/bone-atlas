@@ -1359,6 +1359,14 @@
 | 同 再発 | 下端だけで 5.5〜7%、上下で 2〜2.9% | 一致 (全文) | [PMC10560359](https://pmc.ncbi.nlm.nih.gov/articles/PMC10560359/) | `sternocleidomastoid-release` |
 | 同 上端の切離と大耳介神経 | 上下を切った群で 1 例に一過性の障害 | 一致 (全文) | [PMC10780082](https://pmc.ncbi.nlm.nih.gov/articles/PMC10780082/) | `sternocleidomastoid-release` |
 | 同 図の角度と形 | 頭の傾き約 14° (術前 14° の症例報告に合わせた)、顔の向き約 25°、切った筋の縮み | 推定 | [PMC9218824](https://pmc.ncbi.nlm.nih.gov/articles/PMC9218824/) | `congenital-muscular-torticollis` `sternocleidomastoid-release` |
+| 動揺胸郭 定義 | 連続する 3 本以上の肋骨が、1 本につき 2 か所以上で骨折 | 一致 (全文) | [PMC12893141](https://pmc.ncbi.nlm.nih.gov/articles/PMC12893141/) | `flail-chest` |
+| 同 奇異呼吸 | 画像の定義を満たしても、奇異呼吸があるとは限らない | 一致 (全文) | [PMC13385665](https://pmc.ncbi.nlm.nih.gov/articles/PMC13385665/) | `flail-chest` |
+| 同 痛みの治療 | 数種類の薬と神経のブロックを組み合わせる。痛みで息とせきが浅くなり肺がつぶれる | 一致 (全文) | [PMC12893141](https://pmc.ncbi.nlm.nih.gov/articles/PMC12893141/) | `flail-chest` |
+| 肋骨プレート固定 適応 | 動揺胸郭、奇異呼吸、ずれた骨折、肋骨の骨折のための人工呼吸器の離脱困難 | 一致 (全文) | [PMC12893141](https://pmc.ncbi.nlm.nih.gov/articles/PMC12893141/) | `rib-plating` |
+| 同 時期と禁忌 | 72 時間以内を勧める (過ぎても行ってよい)。続くショックと、助からない頭部外傷は禁忌 | 一致 (全文) | [PMC12893141](https://pmc.ncbi.nlm.nih.gov/articles/PMC12893141/) | `rib-plating` |
+| 同 死亡 | 動揺胸郭でリスク比 0.41 (0.27〜0.61)。RCT と観察研究のメタ解析 | 一致 (全文) | [PMC6689030](https://pmc.ncbi.nlm.nih.gov/articles/PMC6689030/) | `rib-plating` |
+| 同 プレートの長さ | 長いほうが力が分かれる | 一致 (全文) | [PMC13385665](https://pmc.ncbi.nlm.nih.gov/articles/PMC13385665/) | `rib-plating` |
+| 同 図の形 | 折れる位置、落ち込む量 15 mm、プレートの長さ・幅・厚み・スクリューの数 | 推定 | — | `flail-chest` `rib-plating` |
 
 ## 作者が確認した推定値
 

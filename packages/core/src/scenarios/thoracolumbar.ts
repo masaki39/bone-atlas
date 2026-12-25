@@ -1,3 +1,4 @@
+import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
 import { aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
@@ -147,7 +148,97 @@ const aoSpine = (type: AoSpineType): SceneSpec => {
   return { pose: { joints }, fractures, ...(cord && { soft: { cordCompression: { L1: cord } } }) };
 };
 
+/** 動揺胸郭 (左)。肩甲骨に隠れる肋骨を見せるので、肩の骨は描かない */
+const HEADING = 35;
+const FLAIL_GROUPS = ["thoracic"];
+const FLAIL_FOCUS = ["T1", "T12"];
+const chest = (stage?: FlailSpec["stage"]): SceneSpec => ({ heading: -HEADING, soft: { cord: false, structures: ["ribs", "first_ribs", "sternum"], ...(stage && { flail: { stage } }) } });
+
 export const THORACOLUMBAR: ScenarioDef[] = [
+  {
+    id: "flail-chest",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    name_ja: "動揺胸郭 (フレイルチェスト、左の第4〜7肋骨)",
+    name_en: "Flail chest (left ribs 4–7)",
+    summary: "となり合う 3 本以上の肋骨が、それぞれ 2 か所以上で折れ、間の胸壁 (橙) が胸郭から離れて動く。息を吸うと内側へ引かれ、吐くと外へ動く。左の前から見た図。",
+    points: [
+      "定義: 連続する 3 本以上の肋骨が、1 本につき 2 か所以上で骨折したもの",
+      "離れた胸壁がほかと逆に動くのを奇異呼吸という。画像で定義を満たしても、奇異呼吸が目立つとは限らない",
+      "痛みと胸の動きの悪さで深い息とせきができず、肺がつぶれやすくなる",
+      "骨折の場所と、肺や胸の中のけがは CT で調べる",
+      "まず痛みを十分に抑える。数種類の薬と、神経のブロックを組み合わせる",
+    ],
+    groups: FLAIL_GROUPS,
+    focus: FLAIL_FOCUS,
+    view: "left",
+    measures: [],
+    before: chest(),
+    steps: () => [chest("broken")],
+    after: chest("sunken"),
+    stepLabels: ["第4〜7肋骨が前と後ろの 2 か所で折れる", "息を吸うと、離れた胸壁が内側へ引かれる"],
+    beforeLabel: "正常",
+    afterLabel: "息を吸ったとき",
+    assumptions: ["折れる場所 (前外側と後外側) と、胸壁が落ち込む量 (15 mm)", "肩甲骨と上腕骨、筋、肺は描いていない"],
+    en: {
+      name: "Flail chest (left ribs 4–7)",
+      summary: "Three or more neighbouring ribs each break in two or more places, and the chest wall between the breaks (orange) moves apart from the rest. It is drawn in on breathing in and moves out on breathing out. Seen from the front left.",
+      points: [
+        "Definition: three or more consecutive ribs, each broken in at least two places",
+        "Movement of this segment against the rest of the chest is called paradoxical motion. It is not always obvious even when imaging meets the definition",
+        "Pain and poor chest movement prevent deep breaths and coughing, and the lung tends to collapse",
+        "CT shows the fractures and injuries to the lung and other organs in the chest",
+        "Good pain control comes first, combining several drugs with nerve blocks",
+      ],
+      steps: ["Ribs 4–7 break at the front and at the back", "On breathing in, the loose segment is drawn inwards"],
+      beforeLabel: "Normal",
+      afterLabel: "Breathing in",
+      assumptions: ["The fracture sites (anterolateral and posterolateral) and how far the segment sinks (15 mm)", "The scapula, humerus, muscles and lung are not drawn"],
+    },
+  },
+  {
+    id: "rib-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "thoracic",
+    name_ja: "動揺胸郭の肋骨プレート固定 (左の第4〜7肋骨)",
+    name_en: "Rib plating for flail chest (left ribs 4–7)",
+    summary: "落ち込んだ胸壁を元の位置に戻し、折れた所をまたぐプレートで外側から留める。左の前から見た図。",
+    points: [
+      "画像での動揺胸郭や奇異呼吸、ずれて動く骨折、肋骨の骨折のために人工呼吸器を外せないときなどに考える",
+      "できれば受傷から 72 時間以内に行う。過ぎていても、利益が見込めれば行ってよい",
+      "ショックが続いているときや、助からない頭のけががあるときは行わない",
+      "動揺胸郭では、手術をした群の死亡が少なかった (リスク比 0.41)。観察研究も合わせた値",
+      "長めのプレートのほうが力が分かれ、骨折の所やプレートの端に集まりにくい",
+    ],
+    groups: FLAIL_GROUPS,
+    focus: FLAIL_FOCUS,
+    view: "left",
+    measures: [],
+    before: chest("sunken"),
+    steps: () => [chest("broken")],
+    after: chest("plated"),
+    stepLabels: ["胸壁を元の位置へ戻す", "骨折をまたぐプレートとスクリューで留める"],
+    beforeLabel: "手術前 (息を吸ったとき)",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "折れた場所、プレートの長さ (約 5 cm)・幅・厚み、スクリューの数。1 本の肋骨の前後 2 か所とも留めた図", "皮膚と筋の切開、肩甲骨と上腕骨、肺は描いていない"],
+    en: {
+      name: "Rib plating for flail chest (left ribs 4–7)",
+      summary: "The sunken segment is brought back into place and held with plates on the outside of the ribs, bridging each fracture. Seen from the front left.",
+      points: [
+        "Considered for flail chest on imaging, paradoxical motion, displaced moving fractures, or when rib fractures prevent weaning from the ventilator",
+        "Done within 72 hours of injury when possible, and later if benefit is still expected",
+        "Not done during ongoing shock or with a non-survivable brain injury",
+        "In flail chest, mortality was lower with surgery (risk ratio 0.41). This pools randomised and observational studies",
+        "Longer plates spread the load and reduce stress at the fracture and at the plate ends",
+      ],
+      steps: ["Bring the segment back into place", "Fix it with plates and screws across the fractures"],
+      beforeLabel: "Before surgery (breathing in)",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture sites, the length (about 5 cm), width and thickness of the plates, and the number of screws. Both fractures of each rib are plated here", "The skin and muscle cuts, scapula, humerus and lung are not drawn"],
+    },
+  },
   {
     id: "thoracolumbar-ao-classification",
     category: "trauma",
