@@ -1,3 +1,4 @@
+import { metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
@@ -281,6 +282,11 @@ const SUBTALAR_FOCUS = ["calcaneal_ant_process_L", "calcaneal_tuberosity_L", "su
 const SUBTALAR_HIDDEN = [...OTHER_FOOT, "fibula_L"];
 const subtalarWorn: SceneSpec = { ...SUBTALAR, implants: (["subtalarCalcaneus", "subtalarTalus"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })) };
 const SUBTALAR_SCREWS: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind: "subtalarFusionScrew", side: "L", index }));
+
+/** 内転足 (左)。足を上から見る */
+const ADDUCTUS_BASE: SceneSpec = { soft: none, heading: 25, toesUp: true };
+const ADDUCTUS_FOCUS = ["calcaneal_tuberosity_L", "metatarsal5_head_L", "hallux_neck_L", "metatarsal5_tuberosity_L"];
+const adductus = (stage?: "cut" | "corrected"): SceneSpec => ({ ...ADDUCTUS_BASE, fractures: metatarsusAdductus("L", stage) });
 
 /** 先天性内反足 (左)。前の外側寄りから見る */
 const VERTICAL_FOCUS = ["achilles7_R", "ankle_center_R", "calcaneal_tuberosity_R", "metatarsal1_head_R"];
@@ -3232,7 +3238,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       { ...LESSER, showResected: false, fractures: freibergDisease("L", "cut") },
       { ...LESSER, showResected: false, fractures: freibergDisease("L", "closed") },
     ],
-    stepLabels: ["骨頭のすぐ近位で、背側の骨を楔の形に切り取る", "楔を閉じて骨頭を背側へ起こす", "2 本の鋼線で留める"],
+    stepLabels: ["骨頭のすぐ近位で、背側の骨を楔の形に切り取る", "楔を閉じて骨頭を背側へ起こす", "2 本の鋼線で留める (通る骨を透かしてある)"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "切る位置と、楔の角度 (20°)", "鋼線の太さ (1.2 mm)・本数・位置", "壊死した範囲と、関節面の沈む深さ", "趾の骨は動かしていないので、骨が短くなった分だけ関節のすき間が広く見える"],
@@ -4463,6 +4469,89 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The number, diameter (6.5 mm) and direction of the screws. They can also be placed from the talus, and bone graft may be added", "How much cartilage is removed and correction of heel alignment are not drawn"],
+    },
+  },
+  {
+    id: "metatarsus-adductus",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    name_ja: "内転足 (左)",
+    name_en: "Metatarsus adductus (left)",
+    summary: "かかとはまっすぐなまま、中足骨から先だけが内を向く。足の外側の縁が、豆やバナナのように曲がる。左足を上から見た図。",
+    points: [
+      "生まれつきの足の変形でいちばん多いとされ、1000 人に 1〜3 人。つま先を内に向けて歩く (内旋歩行) 原因の 1 つ",
+      "かかとが内へ傾いたり足首が下を向いたりしていれば、内転足ではなく内反足を考える",
+      "かかとを二等分する線は、ふつう第 2・第 3 趾の間を通る。この線がどれだけ外の趾へずれるかで重さをみる (Bleck の方法)",
+      "手で外へ押して戻るかどうかが大切。やわらかいものは 87〜90% が自然に治る",
+      "硬いものは、生後 9 か月より前にギプスや装具を始めると成績がよいとされる",
+    ],
+    groups: ["foot"],
+    focus: ADDUCTUS_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: ADDUCTUS_BASE,
+    after: adductus(),
+    beforeLabel: "正常",
+    afterLabel: "内転足",
+    assumptions: ["前足部が内を向く角度 (24°)。どの列も同じだけ、付け根で曲げた", "大人の骨の形で描いている。赤ちゃんの足の骨はまだ大部分が軟骨"],
+    en: {
+      name: "Metatarsus adductus (left)",
+      summary: "The heel stays straight while the metatarsals and toes turn inwards, so the outer border of the foot is curved like a bean or banana. The left foot is seen from above.",
+      points: [
+        "It is described as the most common foot deformity at birth, in 1–3 per 1,000, and is one cause of in-toeing",
+        "If the heel tilts inwards or the ankle points down, think of clubfoot instead",
+        "A line that bisects the heel normally passes between the second and third toes. How far it shifts towards the outer toes grades the severity (Bleck)",
+        "The key test is whether the forefoot can be pushed straight by hand. Of flexible feet, 87–90% correct on their own",
+        "For rigid feet, results are reported to be better when casting or bracing starts before 9 months of age",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Metatarsus adductus",
+      assumptions: ["The inward angle of the forefoot (24°). Every ray is turned by the same amount at its base", "Drawn with adult bones. A baby's foot bones are still mostly cartilage"],
+    },
+  },
+  {
+    id: "metatarsus-adductus-osteotomy",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "前足部の内転に対する二列の骨切り (左)",
+    name_en: "Double column osteotomy for forefoot adductus (left)",
+    summary: "足の外側の立方骨からくさびを抜いて縮め、そのくさび (橙) を内側楔状骨の骨切りに入れて内側を伸ばす。前足部が外を向き、まっすぐになる。左足を上から見た図。",
+    points: [
+      "ほとんどは手術をしない。年長になっても残り、治療で戻らないものに限る",
+      "多くの報告は、内反足の治療のあとに残った内転に対するもの",
+      "内側の列を伸ばし外側の列を縮めるので、足根中足関節を開かずに向きを直せる",
+      "内側楔状骨の骨化が進む 4 歳ごろより後に行う。幼いと骨が小さく、入れた骨が外れやすい",
+      "15 人 20 足の報告では、優と良が 80%。皮膚の傷み、感染、入れた骨のずれ、鋼線の移動があった",
+    ],
+    groups: ["foot"],
+    focus: ADDUCTUS_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: adductus(),
+    steps: () => [adductus("cut"), { ...adductus("corrected"), showResected: false, implants: [{ kind: "adductusGraft", side: "L" }] }],
+    after: { ...adductus("corrected"), showResected: false, implants: [{ kind: "adductusGraft", side: "L" }, { kind: "adductusWires", side: "L" }], ghost: ["calcaneus_L", "cuboid_L", "cuneiform1_L", "metatarsal1_L"] },
+    stepLabels: ["立方骨から、外側を底辺にしたくさび (赤) を抜く。内側楔状骨も切る", "前足部を外へ向けて立方骨を閉じ、くさびを内側楔状骨に入れる", "2 本の鋼線で留める (通る骨を透かしてある)"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨切りの位置と、直す角度 (20°)。第 2・第 3 列は付け根で動くとした", "入れる骨の形と、鋼線の位置・太さ", "大人の骨の形で描いている"],
+    en: {
+      name: "Double column osteotomy for forefoot adductus (left)",
+      summary: "A wedge is taken from the cuboid to shorten the outer side of the foot, and is placed (orange) in a cut in the medial cuneiform to lengthen the inner side. The forefoot swings outwards and becomes straight. The left foot is seen from above.",
+      points: [
+        "Most feet never need surgery. It is kept for deformity that persists in older children despite treatment",
+        "Most reports concern adductus that remains after clubfoot treatment",
+        "Lengthening the medial column and shortening the lateral column corrects the direction without opening the tarsometatarsal joints",
+        "It is done after about 4 years of age, once the medial cuneiform is well ossified. In younger children the bone is small and the graft tends to slip out",
+        "In a report of 20 feet in 15 children, 80% were excellent or good. Skin damage, infection, graft slippage and wire migration occurred",
+      ],
+      steps: ["Remove a laterally based wedge (red) from the cuboid and cut the medial cuneiform", "Swing the forefoot outwards to close the cuboid, and place the wedge in the medial cuneiform", "Hold with two wires (the bones they cross are translucent)"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The position of the cuts and the 20° correction. The second and third rays are assumed to move at their bases", "The shape of the graft and the position and width of the wires", "Drawn with adult bones"],
     },
   },
   {

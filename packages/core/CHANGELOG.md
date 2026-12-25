@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `metatarsus-adductus` and `metatarsus-adductus-osteotomy`: `metatarsusAdductus`, implants `adductusGraft` and `adductusWires`.
 - `prepatellar-bursitis` and `prepatellar-bursectomy`: `jointLigaments` kind `prepatellarBursa` (`normal` / `swollen` / `scoped` / `half`).
 - `flexor-tenosynovitis` and `flexor-sheath-irrigation`: `jointLigaments` kind `flexorSheath` (`infected` / `opened` / `irrigated`).
 - `scenarioRecord(scenario)`: a case as plain JSON data (names, points, estimates, stages, related cases). The website serves it at `/data/cases.json` and `/data/cases/<id>.json`.

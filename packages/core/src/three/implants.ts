@@ -11,6 +11,7 @@ import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, dirFromLocal, discInfo, endplateKey, fromLocal, regionOf, toLocal, type Local, type VertebraFrame, vertebraRange, VERTEBRAE } from "../anatomy";
 import { boneClearance, discGap, discImplantParts, rayDistances, type DiscClearance } from "../discfit";
 import { TUBE, type CutPlane } from "../deform";
+import { ADDUCTUS_WIRES, adductusGraft } from "../fracture";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
@@ -924,6 +925,8 @@ export class Implants {
       case "lesserRayWires":
       case "hammertoeWire":
       case "charcotBeam":
+      case "adductusGraft":
+      case "adductusWires":
       case "salterGraft":
       case "salterWire":
       case "radiusWedgeGraft":
@@ -1203,6 +1206,10 @@ export class Implants {
         return this.addContouredPlate(ctx, { bone: `tibia_${spec.side}`, prefix: "posterior_malleolus_plate", side: spec.side, points: 7, screws: [6, 5, 7, 1], ends: [3, 6], radius: 1.75, name: "posterior-malleolus-plate", lift: 1.3 }, (q, p) => ({ half: 5 + 2 * (1 - THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 5, 18)) }));
       case "cubitusPin":
         return this.addElbowPin(ctx, spec.side, `cubitus_pin${spec.index}`);
+      case "adductusGraft":
+        return this.addAdductusGraft(ctx, spec.side);
+      case "adductusWires":
+        return this.addAdductusWires(ctx, spec.side);
       case "radiusWedgeGraft":
         return this.addRadiusWedge(ctx, spec.side);
       case "salterGraft":
@@ -4317,6 +4324,27 @@ export class Implants {
     const mesh = new THREE.Mesh(solidBand(side === "L" ? rings : rings.reverse()), this.materials.graft);
     mesh.name = `radius-wedge-graft-${side}`;
     this.attach(ctx, `radius_${side}`, ctx.local(`volar_plate1_${side}`), mesh);
+  }
+
+  /** 内転足の骨切りで開いた内側楔状骨にはめる、くさび形の骨 */
+  private addAdductusGraft(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `heel_${side}`);
+    if (!f) return;
+    const mesh = new THREE.Mesh(solidBand(adductusGraft().map((ring) => ring.map((p) => v3(fromLocal(f, p))))), this.materials.graft);
+    mesh.name = `adductus-graft-${side}`;
+    this.attach(ctx, `cuneiform1_${side}`, fromLocal(f, [-39, -8, 52]), mesh);
+  }
+
+  /** 内側楔状骨と立方骨の骨切りを留める鋼線 (位置と太さは推定) */
+  private addAdductusWires(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `heel_${side}`);
+    if (!f) return;
+    for (const [bone, [from, to]] of Object.entries(ADDUCTUS_WIRES)) {
+      const g = new THREE.Group();
+      g.name = `adductus-wire-${bone}-${side}`;
+      g.add(cylinderBetween(v3(fromLocal(f, from)), v3(fromLocal(f, to)), 0.9, this.materials.rod));
+      this.attach(ctx, `${bone}_${side}`, fromLocal(f, to), g);
+    }
   }
 
   /** Salter 骨盤骨切りの移植骨。上の切り口と、寛骨臼の側の骨片と一緒に動いた下の切り口のあいだを埋める */
