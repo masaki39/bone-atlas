@@ -1,4 +1,4 @@
-import { canalSection, supraspinatusSection, SUPRASPINATUS_X, type GoutallierStage, type Point2, type SchizasGrade } from "../crossSection";
+import { canalSection, CUFF_Z, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
 import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
@@ -1496,6 +1496,10 @@ export class Implants {
         return this.addTricepsSutures(ctx, spec.side);
       case "canalSection":
         return this.addCanalSection(ctx, spec.grade);
+      case "foramenSection":
+        return this.addForamenSection(ctx, spec.grade);
+      case "tendonSection":
+        return this.addTendonSection(ctx, spec.tear);
       case "cuffSection":
         return this.addCuffSection(ctx, spec.stage);
       case "physealBar":
@@ -5124,6 +5128,27 @@ export class Implants {
       { shapes: [s.flavum], material: this.materials.thickFlavum },
       { shapes: [s.sac], material: s.rootlets.length ? this.materials.csf : this.materials.rootlet },
       { shapes: dots, material: this.materials.rootlet },
+    ]);
+  }
+
+  /** 左の L4/5 椎間孔の縦の断面。シナリオの section (x = FORAMEN_X) に合わせる */
+  private addForamenSection(ctx: SceneContext, grade: LeeGrade): void {
+    const s = foramenSection(grade);
+    this.addPlanar(ctx, "L4", "foramen-section", new THREE.Vector3(FORAMEN_X, 0, 0), [new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)], [
+      { shapes: [s.flavum], material: this.materials.thickFlavum },
+      { shapes: [s.disc], material: this.materials.bulgingDisc },
+      { shapes: [s.fat], material: this.materials.fat },
+      { shapes: [s.root], material: this.materials.rootlet },
+    ]);
+  }
+
+  /** 左の棘上筋腱の前額断。シナリオの section (z = CUFF_Z) に合わせる。面のすぐ後ろへ重ねるので、縦の軸を下向きに取る */
+  private addTendonSection(ctx: SceneContext, tear?: EllmanType): void {
+    const s = ellmanSection(tear);
+    const down = (p: Point2[]) => p.map(([x, y]): Point2 => [x, -y]);
+    this.addPlanar(ctx, "humerus_L", "tendon-section", new THREE.Vector3(0, 0, CUFF_Z - 0.4), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)], [
+      { shapes: [down(s.tendon)], material: this.materials.ligament },
+      { shapes: s.tear.length ? [down(s.tear)] : [], material: this.materials.csf },
     ]);
   }
 

@@ -1,4 +1,4 @@
-import type { SchizasGrade } from "../crossSection";
+import { FORAMEN_X, type LeeGrade, type SchizasGrade } from "../crossSection";
 import { ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN, withRoots } from "./roots";
 import type { SceneSpec } from "../scene";
 import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
@@ -38,10 +38,45 @@ const septicFacet = (cleared = false): SceneSpec => withRoots({
 const FACET_WINDOW: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminotomy", side: "L", part: "inferior" }, { bone: "L5", kind: "laminotomy", side: "L", part: "superior" }];
 const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: ["L4"], view: "superior", section: { landmark: "L4_inf_post", offset: 1, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
 
+/** Lee 分類。L4/5 の左の椎間孔の断面に根を描く */
+const lee = (grade: LeeGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "foramenSection", grade }] });
 /** Schizas 分類。L4/5 の輪切りに硬膜管を描く */
 const schizas = (grade: SchizasGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "canalSection", grade }] });
 
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "lee-foraminal-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Lee 分類 (腰椎椎間孔狭窄、L4/5 左)",
+    name_en: "Lee classification of lumbar foraminal stenosis (L4/5, left)",
+    summary: "MRI の矢状断で、椎間孔の中の神経根のまわりの脂肪がどれだけ残るかをみて、狭窄を 0〜3 に分ける。左の L4/5 椎間孔を通る縦の断面を左から見た図 (左が前)。灰色が L4 の根、黄色が脂肪、緑が椎間板の膨らみ、茶色が黄色靱帯。",
+    points: ["グレード 0: 狭窄なし。根のまわりをぐるりと脂肪が囲む", "グレード 1 (軽度): 向かい合う 2 方向 (前後か上下) で脂肪が消える。ここでは前後を描いた", "グレード 2 (中等度): 4 方向すべてで脂肪が消えるが、根の形は変わらない", "グレード 3 (重度): 根がつぶれるか、形が変わる", "読み手の間の一致は高い (もとの報告で κ = 0.91〜1.0、別の調査で 0.77)", "1 方向や 3 方向だけで接する例は、この分類に当てはまらない。約 3 割あったという報告があり、6 段階に分け直す案がある"],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L4_inf_post", "L4_canal_post", "L5_pedicle_L", "L4_pedicle_L"],
+    view: "left",
+    section: { landmark: "L4_inf_post", offset: FORAMEN_X - 0.29, plane: "sagittal", fill: true },
+    measures: [],
+    before: lee(0),
+    steps: () => ([1, 2] as const).map(lee),
+    after: lee(3),
+    stepLabels: ["グレード 1: 2 方向で脂肪が消える", "グレード 2: 4 方向で消える", "グレード 3: 根の形が変わる"],
+    beforeLabel: "グレード 0: 狭窄なし",
+    afterLabel: "グレード 3: 根の形が変わる",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "根の太さと位置、脂肪の残り方、椎間板の膨らみと黄色靱帯の厚み。骨の隙間に合わせて描いた模式図", "実際には椎間板が低くなって椎間孔も狭くなるが、骨は動かさず、軟部組織だけを変えた。根と一緒に通る血管は描いていない"],
+    en: {
+      name: "Lee classification of lumbar foraminal stenosis (L4/5, left)",
+      summary: "On sagittal MRI, foraminal stenosis is graded from 0 to 3 by how much fat remains around the nerve root. Vertical cut through the left L4/5 foramen, seen from the left with the front at the left. Gray is the L4 root, yellow the fat, green the bulging disc and brown the ligamentum flavum.",
+      points: ["Grade 0: no stenosis. Fat surrounds the whole root", "Grade 1 (mild): the fat is lost in two opposing directions, front and back or above and below. Front and back is drawn here", "Grade 2 (moderate): the fat is lost in all four directions, but the root keeps its shape", "Grade 3 (severe): the root is collapsed or changed in shape", "Agreement between readers is high (κ = 0.91 to 1.0 in the original report, 0.77 in another study)", "Contact on only one or three sides does not fit the scheme. One study found this in about 30% of foramina and proposed six grades instead"],
+      steps: ["Grade 1: fat lost on two sides", "Grade 2: fat lost on all four sides", "Grade 3: root deformed"],
+      beforeLabel: "Grade 0: no stenosis",
+      afterLabel: "Grade 3: root deformed",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The size and position of the root, the remaining fat, and the thickness of the disc bulge and ligamentum flavum. It is a diagram fitted to the space between the bones", "In practice the disc also loses height and the foramen narrows, but here the bones stay still and only the soft tissue changes. The vessels beside the root are not drawn"],
+    },
+  },
   {
     id: "schizas-classification",
     category: "disease",

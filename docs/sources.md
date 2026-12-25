@@ -1587,6 +1587,10 @@
 | Goutallier 分類の定義 | 脂肪なし・すじ状・筋のほうが多い・同じ・脂肪のほうが多い | 一致 (全文)。原著 (1994) は未照合 | [PMC7372701](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372701/)・[PMC4345160](https://pmc.ncbi.nlm.nih.gov/articles/PMC4345160/) | `goutallier-classification` |
 | Goutallier 分類の使い方と一致 | 3 以上は修復の相対的な禁忌と考えられる、κ = 0.178 と 0.634 | 一致 (全文) | [PMC10939010](https://pmc.ncbi.nlm.nih.gov/articles/PMC10939010/)・[PMC7372701](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372701/) | `goutallier-classification` |
 | Schizas 分類・Goutallier 分類の図の形 | 硬膜管・根・靱帯の大きさ、断面で脂肪が占める割合、筋の束の並び | 推定 | — | `schizas-classification` `goutallier-classification` |
+| Ellman 分類 | 深さ 3 mm 未満・3〜6 mm・6 mm 超、3 つの場所、腱の厚み 9〜12 mm とグレード 3 の修復、一致が低いこと | 一致 (全文)。原著 (1990) は未照合 | [PMC5043594](https://pmc.ncbi.nlm.nih.gov/articles/PMC5043594/)・[PMC8893150](https://pmc.ncbi.nlm.nih.gov/articles/PMC8893150/) | `ellman-classification` |
+| Lee 分類の定義 | 0: なし、1: 向かい合う 2 方向、2: 4 方向、3: 根の変形 | 一致 (全文。改訂版の論文での対応づけ)。原著 (2010) は抄録のみ | [PMC8184791](https://pmc.ncbi.nlm.nih.gov/articles/PMC8184791/)・[PubMed 20308517](https://pubmed.ncbi.nlm.nih.gov/20308517/) | `lee-foraminal-classification` |
+| Lee 分類の一致と限界 | κ = 0.905〜1.0 と 0.767、当てはまらない例が約 3 割 (30.6〜32.2%) | 一致 (抜粋・全文) | [AJNR 2012](https://www.ajnr.org/content/33/5/818)・[PMC8184791](https://pmc.ncbi.nlm.nih.gov/articles/PMC8184791/) | `lee-foraminal-classification` |
+| Ellman 分類・Lee 分類の図の形 | 腱の輪郭と裂け目の位置・幅、根・脂肪・椎間板・靱帯の形 | 推定 | — | `ellman-classification` `lee-foraminal-classification` |
 
 ## 作者が確認した推定値
 
