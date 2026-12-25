@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { masonFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -66,6 +66,8 @@ const essex = (amount: number, resected = false): SceneSpec => ({ ...ESSEX, frac
 const SUPRA: SceneSpec = { soft: none, overlays: ["humeralLineL"] };
 const SUPRA_FOCUS = ["olecranon_tip_L", "humeral_front2_L", "dh_lateral_plate7_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band10_L"];
 const supracondylar: SceneSpec = { ...SUPRA, fractures: supracondylarFracture("L", { back: 14, medial: 6, up: 7, extend: 18 }) };
+/** Gartland 分類 (左)。0 は骨折なし */
+const gartland = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ ...SUPRA, fractures: type ? gartlandFracture("L", type) : [] });
 const SUPRA_PINS: SceneSpec["implants"] = ([1, 3, 2] as const).map((index) => ({ kind: "supracondylarPin", side: "L", index }));
 /** 内反肘 (左)。closed: くさびを閉じた割合 */
 const cubitus = (closed?: number): SceneSpec => ({ soft: none, overlays: ["carryingL"], fractures: cubitusVarus("L", closed) });
@@ -139,6 +141,8 @@ const TRIAD_IMPLANTS: SceneSpec["implants"] = [{ kind: "coronoidScrew", side: "L
 /** モンテジア骨折 (左)。外側から、肘と尺骨の近位半分を見る */
 const MONTEGGIA: SceneSpec = { soft: none, heading: 92, overlays: ["radiocapitellarL"] };
 const MONTEGGIA_FOCUS = ["olecranon_tip_L", "humeral_epicondyle_lateral_L", "monteggia_plate1_L", "monteggia_plate7_L", "elbow_ucl_exit2_L"];
+/** Bado 分類 (左)。外側から見る。「正面」を押すと本当の正面になる */
+const bado = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({ ...MONTEGGIA, heading: 2, fractures: badoFracture("L", type) });
 const monteggia: SceneSpec = { ...MONTEGGIA, fractures: monteggiaFracture("L") };
 
 /** 肘内障 (左)。前外側から見る。deg: 前腕の回内 */
@@ -390,6 +394,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Injured",
       assumptions: [CHILD_EN, "The level and slope of the fracture line", "The displacement (14 mm backward, 6 mm medially, 7 mm up, tilted back 18°)", "The muscles, nerves and vessels are not drawn"],
+    },
+  },
+  {
+    id: "gartland-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Gartland 分類 (小児の上腕骨顆上骨折、伸展型)",
+    name_en: "Gartland classification of supracondylar humerus fractures (extension type)",
+    summary: "肘のすぐ上の骨折を、先の骨片のずれと、うしろの皮質がつながっているかで分ける。青い線は上腕骨の前面の線で、正常なら小頭 (黄色の輪) を通る。左肘を外側から見た図で、画面の左が前。",
+    points: ["I 型: ずれがない。安定していて、ギプスで治す", "II 型: 後ろへ倒れるが、うしろの皮質はつながっている。ねじれのない IIA と、ねじれのある IIB に分ける", "III 型: 骨の接触がなくなり、完全にずれる。整復して鋼線で留める", "IV 型: 骨膜が全周で切れ、曲げても伸ばしても不安定。手術中に分かる型で、図にはない (2006 年に Leitch らが追加)", "II 型の治療は意見が分かれる。IIA はギプス、IIB は鋼線で留めることが多い"],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: SUPRA_FOCUS,
+    view: "left",
+    measures: [],
+    before: gartland(0),
+    steps: () => ([1, 2, 3] as const).map(gartland),
+    after: gartland(4),
+    stepLabels: ["I 型: ずれなし", "IIA 型: 後ろへ倒れる", "IIB 型: ねじれも加わる", "III 型: 完全にずれる"],
+    beforeLabel: "正常",
+    afterLabel: "III 型",
+    assumptions: ["型を並べて見せるための図で、I 型から順に進むという意味ではない", "大人の骨の形で描いた。骨折線の高さと傾き", "骨片の動き (II 型は後ろへ 18° 倒れ、IIB はさらに 14° ねじれる。III 型は後ろへ 14 mm、上へ 7 mm)。I 型の線は見えるように 0.8 mm 開けた", "骨膜・筋・神経・血管は描いていない"],
+    en: {
+      name: "Gartland classification of supracondylar humerus fractures (extension type)",
+      summary: "Fractures just above the elbow are graded by how far the lower fragment has moved and whether the back cortex is still in contact. The blue line follows the front of the humerus and normally crosses the capitellum (yellow ring). Left elbow seen from the outer side, with the front on the left.",
+      points: ["Type I: not displaced. Stable, and treated in a cast", "Type II: tilted backward with the back cortex still in contact. Type IIA has no rotation and type IIB is rotated", "Type III: no contact between the bones and complete displacement. Reduced and held with wires", "Type IV: the periosteum is torn all the way around, so the fracture is unstable in both flexion and extension. It is recognised during surgery and is not shown here (added by Leitch and colleagues in 2006)", "Treatment of type II is debated. A cast is often used for IIA and wires for IIB"],
+      steps: ["Type I: not displaced", "Type IIA: tilted backward", "Type IIB: also rotated", "Type III: completely displaced"],
+      beforeLabel: "Normal",
+      afterLabel: "Type III",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type I to type III", "Adult bones are used. The height and slope of the fracture line", "The movements: 18° of backward tilt in type II, a further 14° of rotation in IIB, and 14 mm back and 7 mm up in type III. The type I line is opened by 0.8 mm so that it can be seen", "The periosteum, muscles, nerves and vessels are not drawn"],
     },
   },
   {
@@ -1174,6 +1210,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Injured",
       assumptions: ["The level of the fracture and the displacement (14° of angulation, 7 mm of shortening and the forward shift)", "The annular ligament that holds the radial head is not drawn (it tears, or slips off and gets caught in the joint)"],
+    },
+  },
+  {
+    id: "monteggia-bado-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Bado 分類 (モンテジア骨折)",
+    name_en: "Bado classification of Monteggia fractures",
+    summary: "尺骨の骨折に橈骨頭の脱臼が加わるけがを、橈骨頭の外れる向きで分ける。青い線は橈骨の頸部の軸で、正常なら上腕骨小頭の中心 (黄色の輪) を通る。左肘を外側から見た図で、画面の左が前。",
+    points: ["I 型: 橈骨頭が前へ外れ、尺骨は前に凸に折れる。小児でもっとも多い (696 例の集計で 375 例)", "II 型: 後ろへ外れる。成人でもっとも多い (651 例の集計で約 60%)", "III 型: 外側へ外れる。小児では 2 番目に多く、成人では約 5%。真横からは外れて見えにくいので、「正面」に切り替えて見る", "IV 型: 前へ外れ、橈骨も折れる。どの年齢でも少ない", "橈骨頭の脱臼は見落としやすい。どの向きの X 線でも、青い線が小頭の中心を通るかを確かめる"],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: MONTEGGIA_FOCUS,
+    view: "left",
+    measures: [],
+    before: bado(0),
+    steps: () => ([1, 2, 3] as const).map(bado),
+    after: bado(4),
+    stepLabels: ["I 型: 前", "II 型: 後ろ", "III 型: 外側", "IV 型: 前 + 橈骨骨折"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型",
+    assumptions: ["型を並べて見せるための図で、I 型から順に進むという意味ではない", "骨折の高さ (III 型は肘に近く、ほかは尺骨の近位 1/3 あたり) と骨折線の傾き", "橈骨頭と骨片の動く量と角度", "靱帯・神経は描いていない。II 型に多い橈骨頭の骨折も描いていない"],
+    en: {
+      name: "Bado classification of Monteggia fractures",
+      summary: "An ulnar fracture with dislocation of the radial head is grouped by the direction in which the radial head moves. The blue line is the axis of the radial neck and normally passes through the center of the capitellum (yellow ring). Left elbow seen from the outer side, with the front on the left.",
+      points: ["Type I: the radial head moves forward and the ulna bows forward. The most common type in children (375 of 696 pooled cases)", "Type II: the radial head moves backward. The most common type in adults (about 60% of 651 pooled cases)", "Type III: the radial head moves outward. The second most common type in children and about 5% in adults. It is hard to see from the side, so switch to the front view", "Type IV: the radial head moves forward and the radius is also broken. Uncommon at any age", "The dislocation is easy to miss. On every X-ray view, check that the blue line passes through the center of the capitellum"],
+      steps: ["Type I: forward", "Type II: backward", "Type III: outward", "Type IV: forward, with a radial fracture"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV",
+      assumptions: ["The types are shown side by side; a fracture does not progress from type I to type IV", "The level of the fracture (near the elbow in type III, around the upper third of the ulna in the others) and the slope of the line", "How far and at what angle the radial head and the fragments move", "The ligaments and nerves are not drawn, nor is the radial head fracture that often accompanies type II"],
     },
   },
   {
