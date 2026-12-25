@@ -1270,6 +1270,12 @@
 | 同 穿刺せずに抗菌薬 | 88% が穿刺・入院・手術なしで治った。穿刺は慢性の瘻孔の危険がある | 一致 (全文) | [PMC8766900](https://pmc.ncbi.nlm.nih.gov/articles/PMC8766900/) | `olecranon-bursitis` |
 | 同 摘出の適応・1 期的な手術・喫煙 | 治らない感染・瘻孔・膿瘍など。1 期のほうが創が開きにくい。喫煙で失敗が増える | 一致 (全文、一部は引用) | [PMC11110802](https://pmc.ncbi.nlm.nih.gov/articles/PMC11110802/) | `olecranon-bursitis` `olecranon-bursectomy` |
 | 同 滑液包の大きさ | 約 28 × 40 × 21 mm | 推定 | — | `olecranon-bursitis` |
+| 化膿性屈筋腱腱鞘炎 Kanavel の 4 徴の割合 | 75 人で、指全体のはれ 97%、伸ばしたときの痛み 72%。そろわなくても否定できない | 一致 (全文) | [PMC4686527](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686527/) | `flexor-tenosynovitis` |
+| 同 原因菌 | 黄色ブドウ球菌が最多 (別の報告で 57.1%)、次に連鎖球菌。複数の菌が 24.5% | 一致 (全文) | [PMC4686527](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686527/)・[PMC12891877](https://pmc.ncbi.nlm.nih.gov/articles/PMC12891877/) | `flexor-tenosynovitis` |
+| 同 切断の割合と危険因子 | 763 指のうち 37 指 (約 5%)。糖尿病・末梢血管疾患・腎不全 | 一致 (全文) | [PMC4804717](https://pmc.ncbi.nlm.nih.gov/articles/PMC4804717/) | `flexor-tenosynovitis` |
+| 同 保存治療の期限 | ごく早い時期だけ。12〜24 時間でよくならなければ手術 | 一致 (全文) | [PMC12891877](https://pmc.ncbi.nlm.nih.gov/articles/PMC12891877/) | `flexor-sheath-irrigation` |
+| 同 管での洗浄と大きく開く方法 | とても良い動き 71% と 26%。長い目で見て優れる方法は決まっていない | 一致 (全文) | [PMC4804717](https://pmc.ncbi.nlm.nih.gov/articles/PMC4804717/)・[PMC4686527](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686527/) | `flexor-sheath-irrigation` |
+| 同 腱鞘の太さと管 | 約 10〜13 mm、管 1.8 mm | 推定 | — | `flexor-tenosynovitis` `flexor-sheath-irrigation` |
 
 ## 作者が確認した推定値
 

@@ -1,3 +1,4 @@
+import type { FlexorSheathState } from "../flexorSheath";
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
@@ -217,6 +218,9 @@ const GUYON_FOCUS = ["retinaculum1_1_L", "retinaculum1_6_L", "median_web232_L", 
 
 /** ばね指 (左の示指)。手のひらの側から、A1 滑車のまわりを大きく見る */
 const triggerFinger = (released: boolean): SceneSpec => ({ ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L", swollen: true, ...(released && { released }) }] });
+/** 示指の屈筋腱と腱鞘 (state がなければ正常) */
+const flexorSheath = (sheath?: FlexorSheathState): SceneSpec => ({ ...FLEXOR_VIEW, jointLigaments: [{ kind: "fingerFlexor", side: "L" }, ...(sheath ? [{ kind: "flexorSheath", side: "L", sheath } as const] : [])] });
+const SHEATH_FOCUS = ["flexor_A1_a_L", "fdp3_L", "fdp14_L"];
 const TRIGGER_HIDDEN = [...FLEXOR_HIDDEN, "metacarpal1_L", "finger1_L"];
 const TRIGGER_FOCUS = ["flexor_A1_a_L", "fdp3_L", "flexor_A2_a_L"];
 
@@ -3264,6 +3268,89 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before",
       afterLabel: "Released",
       assumptions: ["Where the retinaculum is cut and how far it opens", "The thickness and arrangement of the tendons and nerve, and their course in the palm. The motor branch is drawn leaving beyond the retinaculum", "The nerve is drawn regaining its shape at once (in reality it slims over weeks to months)", "Skin, palmar aponeurosis, and the thenar and hypothenar muscles are not drawn"],
+    },
+  },
+  {
+    id: "flexor-tenosynovitis",
+    category: "disease",
+    topic: "lesion",
+    region: "wrist",
+    name_ja: "化膿性屈筋腱腱鞘炎 (左の示指)",
+    name_en: "Pyogenic flexor tenosynovitis (left index)",
+    summary: "指の屈筋腱を包む袋 (腱鞘) に細菌が入り、膿 (黄) が指の付け根から先まで広がる。急いで治療する手の感染症。左の示指を手のひらの側から見た図。",
+    points: [
+      "Kanavel の 4 徴: 指全体のはれ、軽く曲げたままの形、腱鞘に沿った圧痛、他動的に伸ばしたときの強い痛み",
+      "75 人の報告では、指全体のはれが 97%、伸ばしたときの痛みが 72%。4 つがそろわなくても否定できない",
+      "刺し傷や咬み傷から入ることが多い。原因は黄色ブドウ球菌が最も多く、連鎖球菌、複数の菌のこともある",
+      "閉じた袋の中で圧が上がり、腱の血流と滑りが失われる。遅れると癒着・腱の壊死、切断に至ることがある",
+      "切断は 763 指をまとめた総説で約 5%。糖尿病・末梢の血管の病気・腎不全で多い",
+    ],
+    groups: GROUPS,
+    focus: SHEATH_FOCUS,
+    hidden: TRIGGER_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: flexorSheath(),
+    after: flexorSheath("infected"),
+    beforeLabel: "正常",
+    afterLabel: "腱鞘の感染",
+    assumptions: ["膿がたまった腱鞘の太さ (約 10〜13 mm) と、両端の位置", "皮膚・皮下のはれは描いていない。指の形は正常と同じ", "腱の太さと、手首・手のひらでの通り道。滑車の幅と高さ"],
+    en: {
+      name: "Pyogenic flexor tenosynovitis (left index)",
+      summary: "Bacteria enter the sheath around the flexor tendons and pus (yellow) spreads from the base of the finger to its tip. It is an urgent infection of the hand. The left index finger is seen from the palm side.",
+      points: [
+        "Kanavel's four signs: swelling of the whole finger, a slightly flexed posture, tenderness along the sheath, and severe pain when the finger is passively straightened",
+        "In a series of 75 patients, 97% had swelling of the whole finger and 72% had pain on passive extension. Missing signs do not rule it out",
+        "It often follows a puncture or bite. Staphylococcus aureus is the most common cause, followed by streptococci, and infections may be mixed",
+        "Pressure rises inside the closed sheath and the tendons lose their blood supply and glide. Delay can lead to adhesions, tendon necrosis and amputation",
+        "About 5% of 763 fingers in a review were amputated. The risk is higher with diabetes, peripheral vascular disease and renal failure",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Infected sheath",
+      assumptions: ["The width of the infected sheath (about 10–13 mm) and where it ends", "Swelling of the skin is not shown, and the finger posture is the same as normal", "The thickness of the tendons and their course at the wrist and palm, and the width and height of the pulleys"],
+    },
+  },
+  {
+    id: "flexor-sheath-irrigation",
+    category: "surgery",
+    topic: "decompression",
+    region: "wrist",
+    name_ja: "屈筋腱腱鞘の洗浄 (左の示指、管を使う方法)",
+    name_en: "Flexor sheath irrigation through a catheter (left index)",
+    summary: "指の付け根と先の 2 か所だけで腱鞘を開き、手前から細い管 (青) を入れて、膿を先の窓へ洗い流す。滑車は残す。左の示指を手のひらの側から見た図。",
+    points: [
+      "ごく早い時期なら、抗菌薬の点滴と安静で様子を見ることがある。12〜24 時間でよくならなければ手術する",
+      "指を大きく開く方法より、小さな傷から管で洗う方法のほうが、動きの回復がよいとする総説がある (とても良い 71% と 26%)",
+      "どの方法が長い目で見て優れるかは、はっきり決まっていない。腱が死んでいるときや膿が外へ広がったときは大きく開く",
+      "A2 と A4 の滑車は、腱が浮かないように残す",
+      "手術のあとも抗菌薬を続け、感染が落ち着いたら早くから指を動かして癒着を防ぐ",
+    ],
+    groups: GROUPS,
+    focus: SHEATH_FOCUS,
+    hidden: TRIGGER_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: flexorSheath("infected"),
+    steps: () => [flexorSheath("opened")],
+    after: flexorSheath("irrigated"),
+    stepLabels: ["手前と先の 2 か所を開き、管を入れる", "先の窓から出る液が澄むまで洗い流す"],
+    beforeLabel: "手術前",
+    afterLabel: "洗浄後",
+    assumptions: [STEP_ASSUMPTION, "膿がたまった腱鞘の太さと両端の位置", "管の太さ (1.8 mm)・入れる深さ・通り道。皮膚と、腱鞘を開いた窓は描いていない"],
+    en: {
+      name: "Flexor sheath irrigation through a catheter (left index)",
+      summary: "The sheath is opened only at the base and near the tip of the finger. A thin catheter (blue) is passed in from the base and flushes the pus out of the far opening. The pulleys are kept. The left index finger is seen from the palm side.",
+      points: [
+        "Very early cases may be watched on intravenous antibiotics and rest. Surgery follows if there is no improvement in 12–24 hours",
+        "One review found better motion after catheter irrigation through small cuts than after wide opening (excellent in 71% and 26%)",
+        "Which method is best in the long run is not settled. Wide opening is used when the tendon is dead or pus has spread outside the sheath",
+        "The A2 and A4 pulleys are kept so that the tendons do not bowstring",
+        "Antibiotics continue after surgery. Early finger motion once the infection settles helps prevent adhesions",
+      ],
+      steps: ["Open the sheath at both ends and pass the catheter", "Flush until clear fluid leaves the far opening"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After irrigation",
+      assumptions: [STEP_ASSUMPTION_EN, "The width of the infected sheath and where it ends", "The width (1.8 mm), depth and course of the catheter. Skin and the openings in the sheath are not shown"],
     },
   },
   {
