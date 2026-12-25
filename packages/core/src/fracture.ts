@@ -6348,3 +6348,68 @@ export function takakuraAnkle(side: Side, stage?: TakakuraStage): FractureSpec[]
 export const MEDIAL_GUTTER: Local = [-18.5 * TURN_COS, ANKLE - 5, 18.5 * TURN_SIN];
 /** 天蓋の外側の中ほど (下腿の局所座標。推定) */
 export const LATERAL_PLAFOND: Local = [8 * TURN_COS, ANKLE, -8 * TURN_SIN];
+
+/** 踵骨の関節内骨折の Essex-Lopresti 分類の、二次骨折線。舌状型は後距踵関節面の下を通って踵骨隆起の後面へ抜け、陥没型は関節面のすぐうしろで上へ抜ける (推定) */
+const HEEL_TONGUE: CutPlane = { n: [0, 0.986, -0.164], k: -19.5 };
+export type EssexLoprestiType = "primary" | "tongue" | "depression";
+/** 踵骨の関節内骨折の Essex-Lopresti 分類。primary: Gissane 角から足底へ抜ける一次骨折線だけ。ずれの量と、つぶれて無くなる骨の厚さは推定 */
+export function essexLoprestiFracture(side: Side, type: EssexLoprestiType): FractureSpec {
+  const tint = DELBET_TINT;
+  const body = (m: { rise: number; lateral: number; back: number; varus?: number }): FragmentSpec => ({ planes: [HEEL_BODY], pivot: [-5, -25, -10], rotate: [0, 0, -(m.varus ?? 0)], shift: [m.lateral, m.rise, -m.back] });
+  const below = (planes: CutPlane[], n: Local, k: number, thick: number): FragmentSpec => ({ planes: [...planes, { n, k: k - thick }], removed: true });
+  if (type === "primary") return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [body({ rise: 0.3, lateral: 0.5, back: 1.5 }), { planes: [] }] };
+  if (type === "tongue") {
+    const move = { pivot: [0, -14, -14] as Local, rotate: [13, 0, 0] as Local, shift: [1, -1, -1.5] as Local, tint };
+    const facet: CutPlane[] = [HEEL_FACET[0], HEEL_BODY];
+    return {
+      bone: `calcaneus_${side}`,
+      frame: `heel_${side}`,
+      fragments: [
+        { planes: [HEEL_TONGUE, { n: [0, 0, -1], k: 10 }], ...move },
+        { planes: [HEEL_TONGUE, ...facet], ...move },
+        below([...facet, { n: [0, 0, 1], k: -12 }], [0, 0.986, 0.066], -16.6, 5),
+        { planes: HEEL_SUSTENTACULUM },
+        body({ rise: 0, lateral: 2, back: 1.5, varus: 3 }),
+        { planes: [] },
+      ],
+    };
+  }
+  return {
+    bone: `calcaneus_${side}`,
+    frame: `heel_${side}`,
+    fragments: [
+      { planes: [HEEL_FACET[0], HEEL_FACET[1], HEEL_FACET[2], HEEL_BODY, { n: [0, 1, 0], k: -14 }], pivot: [0, -4, -8], rotate: [14, 0, 0], shift: [0, -7, -1.5], tint },
+      below([HEEL_FACET[0], HEEL_FACET[2], HEEL_BODY], HEEL_FACET[1].n, HEEL_FACET[1].k, 6.5),
+      { planes: HEEL_SUSTENTACULUM },
+      body({ rise: 1.5, lateral: 4, back: 1.5, varus: 5 }),
+      { planes: [] },
+    ],
+  };
+}
+
+/** 小児の上腕骨外側顆骨折の Milch 分類の面。I 型は小頭と滑車の境の溝へ、II 型は滑車の溝へ抜ける (推定) */
+const MILCH: Record<1 | 2, CutPlane> = { 1: { n: [0.92, -0.392, 0], k: 16.8 }, 2: { n: [0.79, -0.613, 0], k: 6.1 } };
+/** II 型で、前腕が骨片といっしょに外側へずれる量 (mm。推定) */
+export const MILCH_SHIFT = 5;
+/** 小児の上腕骨外側顆骨折の Milch 分類。II 型は滑車の外側の縁が骨片に付くので、前腕も外側へずれる */
+export function milchFracture(side: Side, type: 1 | 2): FractureSpec[] {
+  const frame = `elbow_${side}`;
+  const shift: Local = type === 1 ? [3, -0.5, 0] : [MILCH_SHIFT, -0.5, 0];
+  return [
+    { bone: `humerus_${side}`, frame, fragments: [{ planes: [MILCH[type]], shift, tint: DELBET_TINT }, { planes: [] }] },
+    ...["ulna", "radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [{ planes: [], shift: type === 1 ? [0, 0, 0] : shift }] })),
+  ];
+}
+
+/** 足の舟状骨の体部骨折の Sangeorzan 分類。1: 背側の骨片 (体部の半分未満)、2: 背外側から底内側への斜めの線で、大きな背内側の骨片が内側へ、3: 中央が砕ける。面とずれは推定 */
+export function sangeorzanFracture(side: Side, type: 1 | 2 | 3): FractureSpec {
+  const [gold, blue, red] = MASON_TINTS;
+  if (type === 3) {
+    const f = navicularBodyFracture(side);
+    return { ...f, fragments: f.fragments.map((x, i) => ({ ...x, tint: [gold, blue, red, red][i] })) };
+  }
+  const part: FragmentSpec = type === 1
+    ? { planes: [{ n: [0, 0.98, 0.199], k: 13.5 }], pivot: [-28, 5, 47], rotate: [-5, 0, 0], shift: [0, 3.5, 0] }
+    : { planes: [{ n: [-0.61, 0.792, 0], k: 19.3 }], pivot: [-32, 6, 46], rotate: [0, 0, 5], shift: [-4, 2, 0] };
+  return { bone: `navicular_${side}`, frame: `heel_${side}`, fragments: [{ ...part, tint: gold }, { planes: [], tint: blue }] };
+}

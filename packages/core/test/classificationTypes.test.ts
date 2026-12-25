@@ -1,3 +1,5 @@
+import { milchFracture, MILCH_SHIFT, sangeorzanFracture } from "../src/fracture";
+import { geometry } from "./helpers";
 import { CHARCOT_PIECES, eichenholtzFoot } from "../src/eichenholtz";
 import { aroundHole, insidePatch, PALMER } from "../src/palmer";
 import { describe, expect, it } from "vitest";
@@ -428,5 +430,28 @@ describe("型を並べる分類", () => {
     expect(Math.max(...CHARCOT_PIECES[1].map((x) => x.size))).toBeLessThan(Math.min(...CHARCOT_PIECES[3].map((x) => x.size)));
     const bones = new Set(atlas.bones.keys());
     for (const x of Object.values(CHARCOT_PIECES).flat()) expect(bones.has(`${x.bone}_R`), x.bone).toBe(true);
+  });
+  it("Essex-Lopresti 分類: 一次骨折線、舌状型、陥没型の順に Böhler 角が下がる", () => {
+    const [a, b, c, d] = scenarioStages(SCENARIO_BY_ID["essex-lopresti-classification"]).map((x) => measureById("BA-L").compute(posedLookup(atlas, {}, [], x.fractures)));
+    expect(Math.abs(a - b)).toBeLessThan(5);
+    expect(c).toBeLessThan(b - 10);
+    expect(d).toBeLessThan(c - 5);
+  });
+  it("Milch 分類: 滑車の溝は II 型だけで骨片に入り、前腕もずれる", () => {
+    const inside = (t: 1 | 2, l: number) => milchFracture("L", t)[0].fragments[0].planes.every(({ n, k }) => n[0] * l + n[1] * -3 > k);
+    // 滑車の溝の外側の縁 (l = 10) と小頭 (l = 22)
+    expect([inside(1, 10), inside(2, 10), inside(1, 22), inside(2, 22)]).toEqual([false, true, true, true]);
+    const ulna = (t: 1 | 2) => milchFracture("L", t).find((x) => x.bone === "ulna_L")!.fragments[0].shift![0];
+    expect([ulna(1), ulna(2)]).toEqual([0, MILCH_SHIFT]);
+  });
+  it("Sangeorzan 分類: 1 型の背側の骨片は体部の半分より小さい", () => {
+    const axes = limbAxes(atlas, "heel_L")!;
+    const { positions: p } = geometry("navicular_L");
+    const u = Array.from({ length: p.length / 3 }, (_, i) => axes.up.reduce((s, v, j) => s + v * (p[i * 3 + j] - axes.origin[j]), 0));
+    const [low, high] = [Math.min(...u), Math.max(...u)];
+    const { n, k } = sangeorzanFracture("L", 1).fragments[0].planes[0];
+    const cut = (k - n[2] * 47) / n[1];
+    expect(cut).toBeGreaterThan((low + high) / 2);
+    expect(cut).toBeLessThan(high);
   });
 });

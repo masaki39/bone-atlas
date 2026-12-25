@@ -1536,6 +1536,10 @@
 | Palmer 分類 | 1A〜1D と 2A〜2E、中央と縁の血流、不安定さを表さないこと、Atzei 分類での補い | 一致 (全文)。2B・2D の軟骨の傷みは「月状骨または尺骨」「月状骨と尺骨」と書き方に差がある。原著 (1989) は未照合 | [PMC13447642](https://pmc.ncbi.nlm.nih.gov/articles/PMC13447642/)・[PMC13668832](https://pmc.ncbi.nlm.nih.gov/articles/PMC13668832/) | `palmer-classification` |
 | Eichenholtz 分類 | 0〜3 期の X 線と診察の所見、0 期を足した人と年、手術の時期 | 一致 (全文)。0 期を足した人を Sella と Barrette とする総説もある。原著 (1966) と Shibata (1990) は未照合 | [PMC12436485](https://pmc.ncbi.nlm.nih.gov/articles/PMC12436485/)・[PMC11940856](https://pmc.ncbi.nlm.nih.gov/articles/PMC11940856/)・[PMC5021483](https://pmc.ncbi.nlm.nih.gov/articles/PMC5021483/) | `eichenholtz-classification` |
 | 三角線維軟骨とシャルコー足の分類の図の形 | 円板の裂け目・穴・すり減りの場所と大きさ、靱帯の通り道、軟骨の傷みの範囲、土踏まずのつぶれ方、骨のかけらと新しい骨 | 推定 | — | `palmer-classification` `eichenholtz-classification` |
+| Essex-Lopresti 分類 | 関節面の外側の骨片と踵骨隆起のつながり、一次骨折線と二次骨折線の向き、整復の方法、CT の分類との使い分け | 一致 (全文)。原著 (1952) は未照合 | [PMC7944289](https://pmc.ncbi.nlm.nih.gov/articles/PMC7944289/)・[PMC12307035](https://pmc.ncbi.nlm.nih.gov/articles/PMC12307035/) | `essex-lopresti-classification` |
+| Sangeorzan 分類 | 3 つの型の骨折線の向き・砕け方・前足部のずれ、足の骨折に占める割合、手術した 38 例の結果 | 一致 (全文。線の向きと前足部のずれは症例報告の説明による)。2 型を「背内側の骨片」とだけ書く報告もあり、図の形とは合う。原著 (1989) は未照合 | [PMC12058650](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058650/)・[PMC8707129](https://pmc.ncbi.nlm.nih.gov/articles/PMC8707129/)・[PMC13839640](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839640/)・[PMC9849596](https://pmc.ncbi.nlm.nih.gov/articles/PMC9849596/) | `sangeorzan-classification` |
+| Milch 分類 | 滑車の溝より外側か溝に入るか、肘の安定さと多さ、Jakob 分類との違い、遅れて治療された 27 例の内訳 | 一致 (全文)。安定・不安定の区別は症例報告に添えた説明による。原著 (1964) は未照合 | [PMC7556363](https://pmc.ncbi.nlm.nih.gov/articles/PMC7556363/)・[PMC11352739](https://pmc.ncbi.nlm.nih.gov/articles/PMC11352739/)・[PMC11388047](https://pmc.ncbi.nlm.nih.gov/articles/PMC11388047/)・[PMC7830377](https://pmc.ncbi.nlm.nih.gov/articles/PMC7830377/)・[PMC11122216](https://pmc.ncbi.nlm.nih.gov/articles/PMC11122216/) | `milch-classification` |
+| 踵骨・足の舟状骨・外側顆の分類の図の形 | 骨折線の位置と向き、骨片の動きと角度、前腕のずれ | 推定 | — | `essex-lopresti-classification` `sangeorzan-classification` `milch-classification` |
 
 ## 作者が確認した推定値
 
