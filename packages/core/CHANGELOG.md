@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `humeral-shaft-nailing`: implants `humeralNail` and `humeralNailLocks`; `humeralShaftFracture` takes `middle` for a midshaft fracture.
 - `tophaceous-gout-hallux` and `tophus-excision-hallux`: `jointLigaments` kind `tophus` (`full` / `residual`) and `goutErosion`.
 - `osteitis-pubis` and `pubic-symphysis-arthrodesis`: `jointLigaments` kind `symphysis` (`normal` / `inflamed` / `curetted` / `graft`).
 - `tenosynovial-giant-cell-tumor-knee` and `tgct-synovectomy-knee`: `jointLigaments` kind `tgct` (`none` / `localized` / `diffuse` / `posterior`).

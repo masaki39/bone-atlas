@@ -571,6 +571,7 @@ export type ImplantSpec =
   | { kind: "jonesScrew"; side: Side } // 第5中足骨基部骨折の髄内スクリュー
   | { kind: "valgusOsteotomyPlate"; side: Side } // 小児の内反股の外反骨切りのプレートとスクリュー
   | { kind: "varusOsteotomyPlate"; side: Side } // 大腿骨近位の内反骨切りのプレートとスクリュー
+  | { kind: "humeralNail" | "humeralNailLocks"; side: Side } // 上腕骨の順行性の髄内釘と、上下の横止めスクリュー
   | { kind: "humeralShaftPlate"; side: Side } // 上腕骨骨幹部のうしろのプレートとスクリュー
   | { kind: "trapeziusGraft" | "trapeziusGraftSutures" | "trapeziusWeave"; side: Side } // 下部僧帽筋の移行術: 大結節へつなぐ移植腱、大結節で押さえる糸、筋の腱と縫い合わせる糸
   | { kind: "capsuleGraft" | "capsuleAnchors" | "capsuleSutures"; side: Side } // 上方関節包再建術: 関節窩の上から大結節へ張る移植した膜、関節窩のアンカー、大結節側で膜を押さえる糸

@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { type TophusState, tophusLobes, tophusRadius } from "../tophus";
 import { edemaAt, symphysisPoint, type SymphysisState } from "../symphysis";
 import { pouchPoint, type TgctState, tuftHeight, tufts } from "../tgct";
@@ -1060,6 +1061,10 @@ export class Implants {
         return this.addElasticNail(ctx, spec.side, spec.from);
       case "femoralShaftNail":
         return this.addLongNail(ctx, `femur_${spec.side}`, ["nail_top", "nail_bend", "canal1", "canal2", "canal3", "canal4"].map((x) => `femoral_${x}_${spec.side}`), `femoral-shaft-nail-${spec.side}`, 6.5);
+      case "humeralNail":
+        return this.addHumeralNail(ctx, spec.side);
+      case "humeralNailLocks":
+        return this.addHumeralNailLocks(ctx, spec.side);
       case "tibialNail":
         return this.addLongNail(ctx, `tibia_${spec.side}`, [1, 2, 3, 4, 5].map((i) => `tibial_nail${i}_${spec.side}`), `tibial-nail-${spec.side}`, spec.thick ? 6.3 : 5.5, spec.thick ? 6 : 5);
       case "tibialLock":
@@ -8028,6 +8033,25 @@ export class Implants {
     });
   }
   /** 髄腔の弯曲に沿う長い髄内釘。ids: 近位から順に通る点、top: 近位の太い所の半径 (骨幹部は 5 mm) */
+  /** 上腕骨の髄内釘。上の 45 mm は太い */
+  private addHumeralNail(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const pts = new THREE.CatmullRomCurve3(HUMERAL_NAIL.map((p) => v3(fromLocal(f, p)))).getSpacedPoints(80);
+    const { top, shaft } = HUMERAL_NAIL_RADIUS;
+    const g = new THREE.Group();
+    g.name = `humeral-nail-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[6]).normalize();
+    g.add(new THREE.Mesh(buildTube(pts, pts.map((_, i) => (i > 77 ? shaft - (i - 77) * 0.6 : shaft + (top - shaft) * Math.max(0, Math.min(1, (20 - i) / 6)))), 24, 2), this.materials.ti));
+    this.attach(ctx, `humerus_${side}`, fromLocal(f, HUMERAL_NAIL[1]), g);
+  }
+
+  private addHumeralNailLocks(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    for (const [at, list] of Object.entries(HUMERAL_NAIL_LOCKS)) list.forEach(([a, b], i) => this.addLagScrewAlong(ctx, `humerus_${side}`, v3(fromLocal(f, a)), v3(fromLocal(f, b)), at === "proximal" ? 4.5 : 4, `humeral-lock-${at}-${i + 1}-${side}`));
+  }
+
   private addLongNail(ctx: SceneContext, bone: string, ids: string[], name: string, top: number, shaft = 5): void {
     if (!ids.every((id) => ctx.atlas.landmarks.has(id))) return;
     const pts = new THREE.CatmullRomCurve3(ids.map((id) => v3(ctx.local(id)))).getSpacedPoints(60);
