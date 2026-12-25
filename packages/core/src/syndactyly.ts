@@ -6,7 +6,7 @@ import type { Local } from "./anatomy";
  * marked: 切る線を描いた、separated: 切り離して皮弁を起こした、closed: 皮弁と植皮で覆った
  */
 export type SyndactylyStage = "normal" | "incomplete" | "complete" | "complex" | "marked" | "separated" | "closed";
-export type SkinKind = "skin" | "nail" | "raw" | "flap" | "graft";
+export type SkinKind = "skin" | "nail" | "raw" | "flap" | "graft" | /** 爪の下の爪床 */ "bed";
 export interface SkinMesh {
   positions: Local[];
   kinds: SkinKind[];
