@@ -1,3 +1,5 @@
+import { wiltseFractures } from "../src/wiltse";
+import { ALLMAN } from "../src/fracture";
 import { ballPlanes, PAPROSKY, type PaproskyType } from "../src/paprosky";
 import { LETENNEUR } from "../src/fracture";
 import { milchFracture, MILCH_SHIFT, sangeorzanFracture } from "../src/fracture";
@@ -481,5 +483,20 @@ describe("型を並べる分類", () => {
     const taken = (id: string) => Object.entries(LETENNEUR).filter(([, { n, k }]) => at(id).reduce((s, c, i) => s + c * n[i], 0) > k).map(([t]) => t);
     expect(taken("lateral_epicondyle_L")).toEqual(["III"]);
     expect(taken("popliteus1_L")).toEqual(["III"]);
+  });
+  it("Wiltse 分類: 棘突起が椎体と一緒に前へ動くのは I・III・V 型で、IIA・IIB・IV 型では後ろに残る", () => {
+    for (const type of ["I", "IIA", "IIB", "III", "IV", "V"] as const) {
+      // 棘突起の先 (L5 の局所座標。面の内側は n·x > k)
+      const f = wiltseFractures(type).find((x) => x.bone === "L5")!;
+      const tip = [1, -8, -55];
+      const piece = f.fragments.find((x) => x.planes.every(({ n, k }) => n[0] * tip[0] + n[1] * tip[1] + n[2] * tip[2] > k))!;
+      expect((piece.shift?.[2] ?? 0) < -8, type).toBe(["IIA", "IIB", "IV"].includes(type));
+    }
+  });
+  it("Allman 分類: 折れる位置は、鎖骨の中央・外側・内側の 1/3 に入る", () => {
+    const axes = limbAxes(atlas, "clavicle_L")!;
+    const l = (id: string) => atlas.landmark(id).position.reduce((s, v, i) => s + (v - axes.origin[i]) * axes.left[i], 0);
+    const [a, b] = [l("clavicle_medial_end_L"), l("clavicle_lateral_end_L")];
+    expect(([3, 1, 2] as const).map((g) => Math.floor((3 * (ALLMAN[g].level - a)) / (b - a)))).toEqual([0, 1, 2]);
   });
 });

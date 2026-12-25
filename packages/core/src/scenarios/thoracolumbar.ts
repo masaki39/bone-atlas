@@ -1,3 +1,4 @@
+import { wiltseScene } from "../wiltse";
 import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
@@ -1010,6 +1011,38 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["L5 tilt (24°), pelvic retroversion (16°) and lordosis added above the slip (26°)", "Rounding of the sacral dome and wedging of L5, typical of this disease, are not modelled; the model's PI is ordinary, not high", "Before the slip this model already reads about −22% at L5/S1, so the displacement drawn is larger than the measured slip"],
     },
     assumptions: ["L5 の前傾 (24°)、骨盤の後傾 (16°)、すべりの上で増やした前弯 (26°)", "この疾患に特徴的な仙骨上縁の円形化と L5 の台形化は作っていない。骨格の PI も高くなく、ふつうの値", "この骨格はすべりのない状態でも L5/S1 のすべり率が約 −22% と出る。描いた移動量は計測値より大きい"],
+  },
+  {
+    id: "wiltse-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Wiltse 分類 (腰椎すべり症の原因)",
+    name_en: "Wiltse classification of spondylolisthesis by cause",
+    summary: "腰椎すべり症を、すべりの原因で 5 つに分ける。左から見た図で、寛骨は隠している。橙と赤が原因のある所。椎弓が椎体と一緒に前へ動くか、後ろに残るかも見比べられる。",
+    points: ["I 型 (形成不全): 生まれつき椎弓や関節突起の形が悪く、引っ掛かりが効かない。椎弓も一緒に前へ動く", "II 型 (分離): 関節突起間部の異常。IIA は疲労骨折で分離し、椎弓が後ろに残る。IIB は間部が延びてつながったまま、IIC は間部の急な骨折", "III 型 (変性): 椎間板と椎間関節の変性。椎弓は切れていない", "IV 型 (外傷): 関節突起間部以外の、椎弓根・椎間関節・椎弓の急な骨折", "V 型 (病的): 腫瘍や感染、骨の代謝の病気で骨が弱くなって起こる", "手術のあとに起こるものを VI 型として加えることがある。多いのは II 型と III 型", "すべりの大きさは別に Meyerding 分類で表す"],
+    groups: LUMBAR,
+    focus: ["L3_inf_ant", "L4_inf_post", "S1_sup_ant", "S1_sup_post", "S1_screw_tip_L", "L5_inf_post"],
+    hidden: ["hip_L", "hip_R"],
+    view: "left",
+    measures: [],
+    before: wiltseScene(),
+    steps: () => (["I", "IIA", "IIB", "III", "IV"] as const).map(wiltseScene),
+    after: wiltseScene("V"),
+    stepLabels: ["I 型: 形成不全", "IIA 型: 間部の分離", "IIB 型: 間部が延びる", "III 型: 変性", "IV 型: 外傷", "V 型: 病的"],
+    beforeLabel: "すべりなし",
+    afterLabel: "V 型: 病的",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "すべりの量は、原因の違いが見えるように決めた値。型ごとの典型の大きさではない", "III 型は L4/5、ほかは L5/S1 で描いた", "形成不全の範囲、骨折線の位置、延びた間部の長さ、病的な骨の範囲", "IIC 型は描いていない。急な骨折でも、折れる場所は IIA 型と同じ間部になる"],
+    en: {
+      name: "Wiltse classification of spondylolisthesis by cause",
+      summary: "Lumbar spondylolisthesis is divided into five types by its cause. The spine is seen from the left with the hip bones hidden; orange and red mark the cause. Compare whether the arch moves forward with the body or stays behind.",
+      points: ["Type I (dysplastic): the arch or facets are malformed from birth and cannot hook onto each other. The arch moves forward with the body", "Type II (isthmic): a problem in the pars interarticularis. In IIA a fatigue fracture separates it and the arch stays behind; in IIB the pars is stretched but continuous; IIC is an acute pars fracture", "Type III (degenerative): degeneration of the disc and facet joints with an intact arch", "Type IV (traumatic): an acute fracture of the pedicle, facet or lamina, not of the pars", "Type V (pathologic): bone weakened by tumor, infection or metabolic disease", "Slips after surgery are sometimes added as type VI. Types II and III are the most common", "The size of the slip is described separately by the Meyerding classification"],
+      steps: ["Type I: dysplastic", "Type IIA: pars defect", "Type IIB: elongated pars", "Type III: degenerative", "Type IV: traumatic", "Type V: pathologic"],
+      beforeLabel: "No slip",
+      afterLabel: "Type V: pathologic",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The slips were chosen to make each cause visible; they are not typical sizes for each type", "Type III is drawn at L4/5 and the others at L5/S1", "The extent of the malformation, the fracture lines, the length of the stretched pars and the extent of diseased bone", "Type IIC is not drawn. The fracture is acute, but it lies in the pars as in type IIA"],
+    },
   },
   {
     id: "meyerding-classification",

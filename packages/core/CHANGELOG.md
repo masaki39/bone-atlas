@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Classification cases `paprosky-classification`, `letenneur-classification` and `mutch-classification`. `acetabularCup` takes `shift` (mm), and a tinted fracture fragment can be made transparent with `clear`.
+- Classification cases `paprosky-classification`, `letenneur-classification`, `mutch-classification`, `wiltse-classification` and `allman-classification`. `acetabularCup` takes `shift` (mm), and a tinted fracture fragment can be made transparent with `clear`.
 - Classification cases `essex-lopresti-classification`, `sangeorzan-classification` and `milch-classification`.
 - Classification cases `palmer-classification` and `eichenholtz-classification`. The `tfcc` ligament takes `palmer` (`"0"`, `"1A"`–`"2E"`), and the new `charcotPieces` takes `eichenholtz` (1–3).
 - `viewer.capture({ square: true })` with a `size` keeps only the centered square of the view, so a framed subject fills a narrow or small panel. `viewer.loading` is true while models of extra structures (vessels, skull, muscles) are loading.
