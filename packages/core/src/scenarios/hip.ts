@@ -1,3 +1,4 @@
+import type { HipCapsuleState } from "../hipCapsule";
 import type { PiriformisState } from "../piriformis";
 import { type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
@@ -75,6 +76,9 @@ const gluteus = (torn: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ 
 /** 外側型の弾発股 (左)。外側から見る。bent: 股関節を曲げた位置 */
 const snapping = (bent: boolean, state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", { flexion: bent ? SNAP_FLEXION : 0 })], jointLigaments: [{ kind: "snappingBand", side: "L", moved: bent, ...state }] });
 /** ハムストリングの付着部断裂 (左)。うしろから見る */
+/** 小児の化膿性股関節炎 (左) */
+const CAPSULE_FOCUS = ["femoral_head_center_L", "greater_trochanter_L", "lesser_trochanter_L", "ischial_tuberosity_L", "gluteus_medius4_L"];
+const hipCapsule = (state: HipCapsuleState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "hipCapsule", side: "L", capsule: state }] });
 const PIRIFORMIS_FOCUS = ["S1_sup_post", "PSIS_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 const piriformis = (state: PiriformisState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "piriformis", side: "L", piriformis: state }] });
 const HAMSTRING_FOCUS = ["ischial_spine_L", "greater_trochanter_L", "ischial_tuberosity_L", "femoral_shaft_dist_L"];
@@ -1389,6 +1393,89 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: ["The size of the slip", "The diameter and length of the screw are chosen to fit this model", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
+    },
+  },
+  {
+    id: "septic-hip-child",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    name_ja: "小児の化膿性股関節炎 (左)",
+    name_en: "Septic arthritis of the hip in a child (left)",
+    summary: "細菌が関節に入り、膿 (黄) がたまって関節包がふくらむ。関節の中の圧が上がって骨頭の血流が落ち、軟骨も傷む。急いで治療する病気。",
+    points: [
+      "熱があり、足をつかない・動かすと泣く子どもで疑う。原因は黄色ブドウ球菌が最も多い",
+      "多くは血液の流れに乗って細菌が届く。近くの骨髄炎から広がることもある",
+      "Kocher の 4 項目: 38.5 ℃ を超える熱、足をつけない、赤沈 40 mm/時 超、白血球 12,000 超。もとの報告では 1 つで 3%、2 つで 40%、3 つで 93%、4 つで 99% が化膿性だった",
+      "この割合は、ほかの施設でははっきり確かめられていない。Kingella kingae では熱や炎症の値が上がりにくい",
+      "単純性股関節炎とは関節の液を抜いて見分ける。超音波で液がたまっているかを見る",
+      "遅れると、骨頭壊死・軟骨の消失・脱臼・脚の長さの差が残る",
+    ],
+    groups: GROUPS,
+    focus: CAPSULE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: hipCapsule("normal"),
+    after: hipCapsule("effusion"),
+    beforeLabel: "正常",
+    afterLabel: "膿がたまった股関節",
+    assumptions: ["大人の骨の形で描いている。成長軟骨は描いていない", "関節包の形と、ふくらむ量 (前で約 9 mm、うしろで約 4 mm)", "楽な姿勢 (股関節を曲げ、開いて外へ回す) にはしていない"],
+    en: {
+      name: "Septic arthritis of the hip in a child (left)",
+      summary: "Bacteria enter the joint and pus (yellow) stretches the capsule. The pressure in the joint cuts the blood supply of the femoral head, and cartilage is damaged. It needs urgent treatment.",
+      points: [
+        "Suspected in a child with fever who will not stand on the leg or cries when it is moved. Staphylococcus aureus is the most common cause",
+        "Bacteria usually arrive through the blood. They can also spread from osteomyelitis nearby",
+        "Kocher's four criteria: fever above 38.5 °C, not bearing weight, ESR above 40 mm/h and white cells above 12,000. In the original report the joint was septic in 3% with one, 40% with two, 93% with three and 99% with all four",
+        "These figures have not been clearly confirmed at other centres. Kingella kingae causes less fever and lower inflammatory markers",
+        "Joint fluid is drawn to tell it from transient synovitis. Ultrasound shows whether there is fluid",
+        "Delay can leave necrosis of the head, loss of cartilage, dislocation or a difference in leg length",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Hip filled with pus",
+      assumptions: ["Drawn with adult bones. The growth plates are not shown", "The shape of the capsule and how far it swells (about 9 mm in front and 4 mm behind)", "The resting position (hip flexed, abducted and turned out) is not shown"],
+    },
+  },
+  {
+    id: "septic-hip-arthrotomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "hip",
+    name_ja: "化膿性股関節炎の切開排膿 (左、前方進入)",
+    name_en: "Open drainage of a septic hip (left, anterior approach)",
+    summary: "前から関節包を開いて膿を出し、中をよく洗ってから、管を入れて残った液を外へ出す。",
+    points: [
+      "診断がついたら急いで行う。関節の中の圧を下げ、細菌と膿を減らす",
+      "切開して洗う方法が標準とされる。針で抜いて洗う方法や関節鏡もあり、391 人の総説では成功率に大きな差はなかった",
+      "針で抜いて洗う方法は負担が小さいが、やり直しが最も多い。195 人中 38 人で追加の手術が要った",
+      "関節の液を培養に出してから、すぐに抗菌薬を始める。結果を見て薬を選び直す",
+      "管は 1〜3 日ほどで抜くことが多い。骨頭壊死や成長の障害は遅れて分かるので、長く経過をみる",
+    ],
+    groups: GROUPS,
+    focus: CAPSULE_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: hipCapsule("effusion"),
+    steps: () => [hipCapsule("opened")],
+    after: hipCapsule("drained"),
+    stepLabels: ["前から関節包を開き、膿を出して洗う", "管を入れて、残った液を外へ出す"],
+    beforeLabel: "手術前",
+    afterLabel: "排膿後",
+    assumptions: [STEP_ASSUMPTION, "大人の骨の形で描いている", "関節包を開く範囲と、管の太さ・通り道。皮膚・筋・神経と血管は描いていない"],
+    en: {
+      name: "Open drainage of a septic hip (left, anterior approach)",
+      summary: "The capsule is opened from the front to let the pus out. The joint is washed thoroughly and a tube is left to drain the remaining fluid.",
+      points: [
+        "Done urgently once the diagnosis is made. It lowers the pressure in the joint and removes bacteria and pus",
+        "Opening and washing the joint is regarded as the standard. Needle washouts and arthroscopy are alternatives, with similar success in a review of 391 patients",
+        "Needle washout is the least invasive but most often needs repeating: 38 of 195 patients needed another operation",
+        "Joint fluid is sent for culture, then antibiotics are started at once and adjusted to the result",
+        "The tube is often removed after 1–3 days. Necrosis of the head and growth disturbance appear late, so follow-up is long",
+      ],
+      steps: ["Open the capsule from the front, let out the pus and wash the joint", "Leave a tube to drain the remaining fluid"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Drained",
+      assumptions: [STEP_ASSUMPTION_EN, "Drawn with adult bones", "How much of the capsule is opened, and the size and course of the tube. Skin, muscles, nerves and vessels are not shown"],
     },
   },
   {

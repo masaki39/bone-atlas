@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { CAPSULE_WINDOW, capsulePoint, DRAIN, type HipCapsuleState } from "../hipCapsule";
 import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type PiriformisState, TENDON_FROM, TENDON_STUMP } from "../piriformis";
 import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
@@ -508,6 +509,7 @@ export class Implants {
     artery: MATERIALS.artery(),
     stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
+    drain: new THREE.MeshStandardMaterial({ color: 0x57b6c9, roughness: 0.35 }),
     nerve: MATERIALS.nerve(),
     pressedNerve: MATERIALS.pressedNerve(),
     muscle: MATERIALS.muscle(),
@@ -1806,6 +1808,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "hipCapsule":
+        return this.addHipCapsule(ctx, spec.side, spec.capsule ?? "normal");
       case "piriformis":
         return this.addPiriformis(ctx, spec.side, spec.piriformis ?? "normal");
       case "hamstrings":
@@ -2676,6 +2680,49 @@ export class Implants {
       g.add(cylinderBetween(at(r + 1.8, u), at(r - 0.6, u), 3.2, this.materials.ti));
     }
     this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), g);
+  }
+
+  /** 股関節の関節包。膿、前から開けた窓、入れた管 (形と大きさは推定) */
+  private addHipCapsule(ctx: SceneContext, side: Side, state: HipCapsuleState): void {
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `hip-capsule-${side}`;
+    const [rows, columns] = [128, 360]; // 窓の縁が階段に見えない細かさ
+    const open = state === "opened" || state === "drained";
+    const surface = (inset: number): THREE.BufferGeometry => {
+      const points = Array.from({ length: rows + 1 }, (_, i) => Array.from({ length: columns }, (_, j) => v3(fromLocal(f, capsulePoint(state, i / rows, (j * 360) / columns, inset)))));
+      const geom = new THREE.BufferGeometry().setFromPoints(points.flat());
+      const idx: number[] = [];
+      const { t, angle } = CAPSULE_WINDOW;
+      for (let i = 0; i < rows; i++)
+        for (let j = 0; j < columns; j++) {
+          // 窓は角を丸くする
+          const [x, y] = [((i + 0.5) / rows - (t[0] + t[1]) / 2) / ((t[1] - t[0]) / 2), (((j + 0.5) * 360) / columns - (angle[0] + angle[1]) / 2) / ((angle[1] - angle[0]) / 2)];
+          if (open && x ** 4 + y ** 4 < 1) continue;
+          const [a, b, c, d] = [i * columns + j, i * columns + ((j + 1) % columns), (i + 1) * columns + j, (i + 1) * columns + ((j + 1) % columns)];
+          idx.push(a, c, b, b, c, d);
+        }
+      geom.setIndex(idx);
+      geom.computeVertexNormals();
+      return geom;
+    };
+    const film = (m: THREE.MeshStandardMaterial, opacity: number) => Object.assign(m.clone(), { transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide });
+    if (state === "effusion") {
+      const pus = new THREE.Mesh(surface(1.5), film(this.materials.pus, 0.8));
+      pus.name = `hip-pus-${side}`;
+      g.add(pus);
+    }
+    const capsule = new THREE.Mesh(surface(0), open ? Object.assign(this.materials.synovium.clone(), { side: THREE.DoubleSide }) : film(this.materials.synovium, state === "effusion" ? 0.16 : 0.45));
+    capsule.name = `hip-capsule-wall-${side}`;
+    g.add(capsule);
+    if (state === "drained") {
+      const path = new THREE.CatmullRomCurve3(DRAIN.map((p) => v3(fromLocal(f, p))), false, "centripetal");
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(path, 80, 2.2, 16), this.materials.drain);
+      tube.name = `hip-drain-${side}`;
+      g.add(tube);
+    }
+    this.attach(ctx, `femur_${side}`, ctx.local(`femoral_neck_center_${side}`), g);
   }
 
   /** 梨状筋と坐骨神経 (通り道は推定) */
