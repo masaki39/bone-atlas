@@ -98,7 +98,14 @@ viewer.seekScene(plif.before, plif.after, 0.4); // or stop anywhere between the 
 
 ## Review site
 
-https://bone-atlas.masaki39.net shows every case at its own URL (`/cases/<id>`) and is where the library gets corrected: look at a case, write what is wrong, and it becomes a GitHub issue. The library is developed by AI and may contain errors. Agents can start from [`/llms.txt`](https://bone-atlas.vercel.app/llms.txt).
+https://bone-atlas.masaki39.net shows every case at its own URL (`/cases/<id>`) and is where the library gets corrected: look at a case, write what is wrong, and it becomes a GitHub issue. The library is developed by AI and may contain errors. Agents can start from [`/llms.txt`](https://bone-atlas.masaki39.net/llms.txt).
+
+Programs and AI agents can look cases up as JSON (no key, readable from any origin):
+
+- [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) every case: `id`, `region`, `category`, `topic`, names and summaries
+- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) one case: teaching points, `estimates` (values without a source), `stages` with a URL for each state, image, embed code and related cases
+
+IDs, URLs and field names stay the same; `schemaVersion` goes up if a field ever changes. In JavaScript, `scenarioRecord(SCENARIO_BY_ID.pso)` returns the same data.
 
 ```sh
 pnpm install

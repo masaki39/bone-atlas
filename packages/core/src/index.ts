@@ -21,3 +21,4 @@ export * from "./scenarios";
 export { groupByRegion, relatedScenarios, searchScenarios, type RegionGroup } from "./find";
 export { drawnEstimate } from "./estimates";
 export { SCENARIO_TEXT_EN } from "./scenarios.en";
+export { scenarioRecord, type RecordStage, type RecordTerm, type ScenarioRecord } from "./record";
