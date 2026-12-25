@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { type TophusState, tophusLobes, tophusRadius } from "../tophus";
 import { edemaAt, symphysisPoint, type SymphysisState } from "../symphysis";
 import { pouchPoint, type TgctState, tuftHeight, tufts } from "../tgct";
 import { CAPSULE_WINDOW, capsulePoint, DRAIN, type HipCapsuleState } from "../hipCapsule";
@@ -511,6 +512,7 @@ export class Implants {
     artery: MATERIALS.artery(),
     stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
+    tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8 }),
     edema: new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 0.7 }),
     tgct: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
     drain: new THREE.MeshStandardMaterial({ color: 0x57b6c9, roughness: 0.35 }),
@@ -1812,6 +1814,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "tophus":
+        return this.addTophus(ctx, spec.side, spec.tophus ?? "full");
       case "symphysis":
         return this.addSymphysis(ctx, spec.symphysis ?? "normal");
       case "tgct":
@@ -3513,6 +3517,32 @@ export class Implants {
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
+  }
+
+  /** 母趾の付け根の内側の痛風結節 (大きさと形は推定) */
+  private addTophus(ctx: SceneContext, side: Side, state: TophusState): void {
+    const f = limbAxes(ctx.atlas, `mtp1_${side}`);
+    if (!f) return;
+    tophusLobes(state).forEach(({ center, lobes }, i) => {
+      const geom = new THREE.SphereGeometry(1, 128, 96);
+      const pos = geom.getAttribute("position");
+      for (let k = 0; k < pos.count; k++) {
+        const d: Local = [pos.getX(k), pos.getY(k), pos.getZ(k)];
+        const r = tophusRadius(center, lobes, d);
+        pos.setXYZ(k, ...fromLocal(f, [center[0] + d[0] * r, center[1] + d[1] * r, center[2] + d[2] * r]));
+      }
+      // 右の座標系は鏡映しなので、面の向きをそろえる
+      const index = geom.getIndex()!;
+      if (v3(f.left).cross(v3(f.up)).dot(v3(f.ant)) < 0) for (let k = 0; k < index.count; k += 3) {
+        const [a, b] = [index.getX(k), index.getX(k + 1)];
+        index.setX(k, b);
+        index.setX(k + 1, a);
+      }
+      geom.computeVertexNormals();
+      const m = new THREE.Mesh(geom, this.materials.tophus);
+      m.name = `tophus-${side}-${i}`;
+      this.attach(ctx, `metatarsal1_${side}`, fromLocal(f, center), m);
+    });
   }
 
   /** 恥骨結合の線維軟骨か移植骨と、両側の恥骨の骨髄の浮腫 (骨の面に赤く重ねる。広がりは推定) */

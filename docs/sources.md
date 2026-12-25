@@ -1254,6 +1254,12 @@
 | 同 掻爬 | 25 人中 18 人 (72%) が平均 5.6 か月で競技に復帰 | 一致 (全文、総説) | [PMC3719975](https://pmc.ncbi.nlm.nih.gov/articles/PMC3719975/) |
 | 同 固定術 | 7 人中 7 人が復帰 | 一致 (全文、総説)。原著は未照合 | [PMC13607891](https://pmc.ncbi.nlm.nih.gov/articles/PMC13607891/) |
 | 同 浮腫の広がり・線維軟骨の大きさ | 25 mm ほどまで | 推定 | — |
+| 痛風結節 頻度 | 痛風の人の 12〜35%。10 年を超えて多い。第1 MTP 関節が最多 | 一致 (全文、症例報告の緒言) | [PMC9528853](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528853/)・[PMC5671880](https://pmc.ncbi.nlm.nih.gov/articles/PMC5671880/) |
+| 同 尿酸の目標 | 6 mg/dL 未満、結節があれば 5 未満 | 一致 (全文)。ACR・EULAR の原文は未照合 | [PMC13171555](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171555/) |
+| 同 摘出の適応 | 機能の障害・治らない傷・強い痛み・1.5 cm 超の結節 | 一致 (全文) | [PMC13171555](https://pmc.ncbi.nlm.nih.gov/articles/PMC13171555/) |
+| 同 軟骨の傷みが半分を超えたら固定術 | 結節を取るだけでは足りない | 一致 (全文、症例報告の考察) | [PMC11981492](https://pmc.ncbi.nlm.nih.gov/articles/PMC11981492/) |
+| 同 打ち抜き像・関節のすき間が遅くまで保たれる | — | 打ち抜き像は検索の抜粋。すき間は一般的な知識 | [PMC11981492](https://pmc.ncbi.nlm.nih.gov/articles/PMC11981492/) |
+| 同 結節の大きさと削れの深さ | 約 25 mm、骨頭 6 mm・基節骨 3 mm | 推定 | — |
 
 ## 作者が確認した推定値
 
