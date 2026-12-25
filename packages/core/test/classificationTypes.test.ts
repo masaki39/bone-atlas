@@ -1,3 +1,4 @@
+import { AHLBACK_ATTRITION, ahlbackVarus, ao42Fracture } from "../src/fracture";
 import { gehweilerFracture, GEHWEILER_SPREAD, ROY_CAMILLE } from "../src/fracture";
 import { TONNIS } from "../src/tonnis";
 import { JUDET, ODRISCOLL } from "../src/fracture";
@@ -537,5 +538,25 @@ describe("型を並べる分類", () => {
     expect(ss[3]).toBeCloseTo(ss[0], 1);
     expect(ROY_CAMILLE[2].back).toBeGreaterThan(0);
     expect(ROY_CAMILLE[3].back).toBeLessThan(0);
+  });
+  it("Ahlbäck 分類: 骨の減りは 1980 年の境 (5 mm・15 mm) に入り、内反はグレードとともに増える", () => {
+    const a = AHLBACK_ATTRITION;
+    expect([a[1], a[2]]).toEqual([0, 0]);
+    expect(a[3]).toBeGreaterThan(0);
+    expect(a[3]).toBeLessThan(5);
+    expect(a[4]).toBeGreaterThan(5);
+    expect(a[4]).toBeLessThan(15);
+    expect(a[5]).toBeGreaterThan(15);
+    const varus = ([0, 1, 2, 3, 4, 5] as const).map(ahlbackVarus);
+    expect(varus[0]).toBe(0);
+    for (let i = 1; i < 6; i++) expect(varus[i]).toBeGreaterThan(varus[i - 1]);
+  });
+  it("AO/OTA 42: 色の付いた骨片は単純骨折になく、楔・分節では 1 つ、割れた型では 3 つ", () => {
+    const pieces = (type: Parameters<typeof ao42Fracture>[1]) => ao42Fracture("L", type)[0].fragments.filter((f) => f.tint).length;
+    expect((["A1", "A2", "A3", "B2", "B3", "C2", "C3"] as const).map(pieces)).toEqual([0, 0, 0, 1, 3, 1, 3]);
+    // 斜骨折は 30° 以上、横骨折は 30° 未満
+    const tilt = (type: "A2" | "A3") => (Math.acos(ao42Fracture("L", type)[0].fragments[0].planes[0].n[1]) * 180) / Math.PI;
+    expect(tilt("A2")).toBeGreaterThanOrEqual(30);
+    expect(tilt("A3")).toBeLessThan(30);
   });
 });

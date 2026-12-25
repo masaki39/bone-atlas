@@ -6538,3 +6538,98 @@ export function mutchFracture(side: Side, type: MutchType): FractureSpec {
   const edge: CutPlane = { n: [1, 0, 0], k: 17 };
   return { bone, fragments: [{ planes: [top, edge], shift: [1, -6, 0], tint }, { planes: [{ ...top, k: top.k - 6 }, edge], removed: true }, { planes: [] }] };
 }
+
+// ------------------------------------------------------------ 脛骨骨幹部の AO/OTA 分類・変形性膝関節症の Ahlbäck 分類
+
+export type Ao42Type = "A1" | "A2" | "A3" | "B2" | "B3" | "C2" | "C3";
+/** 骨幹の中心 (l, a)、骨折の高さ、らせんの上下の幅 (mm。このモデルの骨から測った値と推定) */
+const TIBIAL_TUBE = { l: 6, a: 15.5, level: -168, spiral: 62 };
+/** 水平から deg 度傾いた、骨幹を横切る面の上側。at: 骨幹の中心での高さ */
+const acrossTibia = (deg: number, at: number): CutPlane => {
+  const [s, c] = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+  return { n: [s, c, 0], k: s * TIBIAL_TUBE.l + c * at };
+};
+const flipped = ({ n, k }: CutPlane): CutPlane => ({ n: scale(n, -1) as Local, k: -k });
+
+/** 三角形の断面の 3 つの角 (外側から前へ回る角度。後外側・前縁・後内側・後外側) と、中心からの距離 (mm。モデルから測った値) */
+const TIBIAL_CORNERS = [[-50, 13.2], [45, 13.4], [210, 12], [310, 15.4]] as const;
+/**
+ * らせん骨折の近位の骨片。骨幹を角どうしの間の 3 つの扇に分け、角の高さを少しずつ上げて 1 周させる。
+ * どの面でも、骨折線は角から角へのまっすぐな斜めの線になる。始まりと終わりは後外側の縦の線でつながる
+ */
+function spiralPieces(): FragmentSpec[] {
+  const { l, a, level, spiral } = TIBIAL_TUBE;
+  const corner = ([deg, r]: readonly [number, number]) => {
+    const t = (deg * Math.PI) / 180;
+    return { t, p: [l + r * Math.cos(t), level + spiral * ((deg + 50) / 360 - 0.5), a + r * Math.sin(t)] as Local };
+  };
+  const radial = (t: number, sign: 1 | -1): CutPlane => ({ n: [-sign * Math.sin(t), 0, sign * Math.cos(t)], k: sign * (a * Math.cos(t) - l * Math.sin(t)) });
+  // らせんより上は 1 つの骨片にする
+  const whole: FragmentSpec = { planes: [{ n: [0, 1, 0], k: level + spiral / 2 + 3 }] };
+  return [whole, ...[0, 1, 2].map((i): FragmentSpec => {
+    const [from, to] = [corner(TIBIAL_CORNERS[i]), corner(TIBIAL_CORNERS[i + 1])];
+    const [x, y] = [from.p, to.p].map((q) => sub(q, [l, (from.p[1] + to.p[1]) / 2, a]));
+    const m = normalize([y[1] * x[2] - y[2] * x[1], y[2] * x[0] - y[0] * x[2], y[0] * x[1] - y[1] * x[0]]) as Local;
+    const n = (m[1] < 0 ? scale(m, -1) : m) as Local;
+    return { planes: [radial(from.t, 1), radial(to.t, -1), { n, k: n[0] * from.p[0] + n[1] * from.p[1] + n[2] * from.p[2] }] };
+  })];
+}
+
+/** 脛骨骨幹部骨折の AO/OTA 分類 (42、2018 年版)。主な骨片はほとんどずらさず、折れ方だけを見せる。骨片の大きさと動きは推定 */
+export function ao42Fracture(side: Side, type: Ao42Type): FractureSpec[] {
+  const { level } = TIBIAL_TUBE;
+  const [tint, second, third] = [DELBET_TINT, "#d98e73", "#5fa8d3"];
+  const distal: FragmentSpec = { planes: [], shift: [0, -1.4, 0] };
+  const spec = (...fragments: FragmentSpec[]): FractureSpec[] => [{ bone: `tibia_${side}`, fragments: [...fragments, distal] }, ...movedFoot(side, distal)];
+  if (type === "A1") return spec(...spiralPieces());
+  if (type === "A2") return spec({ planes: [acrossTibia(45, level)] });
+  if (type === "A3") return spec({ planes: [acrossTibia(8, level)] });
+  if (type === "B2" || type === "B3") {
+    // 内側に底のある楔。外側には、主な骨片どうしが直に接する所が残る
+    const [s, c] = [Math.sin((38 * Math.PI) / 180), Math.cos((38 * Math.PI) / 180)];
+    const edge = (up: 1 | -1): CutPlane => ({ n: [-s, up * c, 0], k: -s * 11 + up * c * level });
+    const wedge = [edge(1), edge(-1)];
+    const main: FragmentSpec = { planes: [acrossTibia(0, level)] };
+    if (type === "B2") return spec({ planes: wedge, shift: [-3, -0.7, 0], tint }, main);
+    return spec({ planes: [...wedge, { n: [0.3, 0.95, 0], k: 0.95 * level + 1 }], shift: [-3.5, 1, 0.5], tint }, { planes: [...wedge, { n: [0, 0, 1], k: 15 }], shift: [-2.5, -1.5, 2.5], tint: second }, { planes: wedge, shift: [-4, -2, -1], tint: third }, main);
+  }
+  const top = acrossTibia(20, level + 38);
+  const segment = [flipped(top), acrossTibia(-20, level - 38)];
+  if (type === "C2") return spec({ planes: segment, shift: [-2.5, -0.7, 0], tint }, { planes: [top] });
+  return spec(
+    { planes: [...segment, { n: [-0.75, 0.66, 0], k: -0.75 * 5 + 0.66 * (level + 6) }], shift: [-4, 0.5, 0.5], tint },
+    { planes: [...segment, { n: [0.8, 0.6, 0], k: 0.8 * 8 + 0.6 * (level - 8) }], shift: [3, 0, 1], tint: second },
+    { planes: segment, shift: [-1, -1.5, 2.5], tint: third },
+    { planes: [top] },
+  );
+}
+
+export type AhlbackGrade = 0 | 1 | 2 | 3 | 4 | 5;
+/** Ahlbäck 分類で見せる、内側の脛骨の骨の減り (mm)。3: 5 mm 未満、4: 5〜15 mm、5: 15 mm を超える (境は 1980 年の定義、値は例) */
+export const AHLBACK_ATTRITION: Record<AhlbackGrade, number> = { 0: 0, 1: 0, 2: 0, 3: 4, 4: 10, 5: 17 };
+/** もとのモデルは骨どうしが近いので、軟骨の分だけ脛骨を下げて、すき間が見えるようにする (mm。推定) */
+const AHLBACK_CARTILAGE = 2.5;
+/** 外側の関節面を支点に、すり減った面が大腿骨に当たるまで内反する角度 (度)。骨の減りからの幾何学的な計算 */
+export function ahlbackVarus(grade: AhlbackGrade): number {
+  if (!grade) return 0;
+  const [arm, drop, gap] = [60, AHLBACK_ATTRITION[grade] + 0.3, 2 + AHLBACK_CARTILAGE];
+  const closed = Math.atan(drop / arm) + Math.asin(gap / Math.hypot(arm, drop));
+  return ((grade === 1 ? closed * 0.5 : closed) * 180) / Math.PI;
+}
+/** 内側型の変形性膝関節症の Ahlbäck 分類。脛骨の内側の関節面が、大腿骨に当たる向きにすり減る。大腿骨の側の減りは描かない */
+export function ahlbackKnee(side: Side, grade: AhlbackGrade): FractureSpec[] {
+  const varus = ahlbackVarus(grade);
+  const loss = AHLBACK_ATTRITION[grade];
+  const turn = tilted(-varus);
+  const move: Partial<FragmentSpec> = { ...turn, shift: [turn.shift![0], turn.shift![1] - AHLBACK_CARTILAGE, 0] };
+  const held: FragmentSpec = { planes: [], ...move };
+  const [s, c] = [Math.sin((varus * Math.PI) / 180), Math.cos((varus * Math.PI) / 180)];
+  const spine: CutPlane = { n: [-0.97, 0.24, 0], k: 7.5 };
+  const floor = (depth: number): CutPlane => ({ n: [-s, c, 0], k: s * 30 + c * (4.7 - depth) });
+  const worn: FragmentSpec[] = loss ? [{ planes: [spine, floor(loss)], ...move, removed: true }, { planes: [spine, floor(loss + 2.5)], ...move, tint: DELBET_TINT }] : [];
+  return [
+    { bone: `tibia_${side}`, osteotomy: true, fragments: [...worn, held] },
+    { bone: `fibula_${side}`, osteotomy: true, fragments: [held] },
+    ...movedFoot(side, held),
+  ];
+}
