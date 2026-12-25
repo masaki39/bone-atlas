@@ -65,6 +65,7 @@ export const MATERIALS = {
   /** 脊髄の中の出血とむくみ */
   contusion: () => new THREE.MeshStandardMaterial({ color: 0xc23a2b, roughness: 0.7 }),
   /** 脊髄の中の空洞にたまった髄液 */
+  filum: () => new THREE.MeshStandardMaterial({ color: 0xe0564a, roughness: 0.55 }),
   syrinx: () => new THREE.MeshStandardMaterial({ color: 0x3f86d6, roughness: 0.35 }),
   cerebellum: () => new THREE.MeshStandardMaterial({ color: 0xd9a08f, roughness: 0.7 }),
   /** 椎体テザリングのひも (ポリエチレン) */

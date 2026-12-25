@@ -165,7 +165,7 @@ interface DiscChange {
 export class SoftTissue {
   readonly group = new THREE.Group();
   private readonly discs: { geom: THREE.BufferGeometry; top: Anchor[]; bottom: Anchor[]; bulge: number; change?: DiscChange }[] = [];
-  private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; syrinx?: THREE.Mesh; patch?: THREE.Mesh; key: string } | null = null;
+  private cord: { anchors: { a: Anchor; b: Anchor; level: string }[]; dura?: THREE.Mesh; cord?: THREE.Mesh; syrinx?: THREE.Mesh; filum?: THREE.Mesh[]; patch?: THREE.Mesh; key: string } | null = null;
   private readonly spec: SoftTissueSpec;
   private readonly materials: THREE.Material[] = [];
 
@@ -390,6 +390,63 @@ export class SoftTissue {
     this.cord = { anchors, key: "" };
   }
 
+  /** 脊髄の下端の高さが指定されたときの形。先の 28 mm を円錐に細くする (推定) */
+  private lowCord(pts: THREE.Vector3[], ap: THREE.Vector3[], levels: string[], conus: number): THREE.BufferGeometry {
+    const end = levels.indexOf("L1") + conus;
+    const [i, k] = [Math.floor(end), end % 1];
+    const nodes = [...pts.slice(0, i + 1), ...(k > 0.01 ? [pts[i].clone().lerp(pts[i + 1], k)] : [])];
+    const path = new THREE.CatmullRomCurve3(nodes, false, "centripetal");
+    // 太さを長さで決められるように、同じ間隔の点に直す
+    const total = path.getLength();
+    const n = Math.ceil(total / 5);
+    const even = Array.from({ length: n + 1 }, (_, j) => path.getPointAt(j / n));
+    const near = even.map((p) => pts.reduce((best, q, j) => (q.distanceToSquared(p) < pts[best].distanceToSquared(p) ? j : best), 0));
+    const thin = even.map((_, j) => Math.max(0.12, Math.sqrt(Math.min(1, (total * (1 - j / n)) / 28))));
+    return buildTube(even, near.map((x, j) => cordRadius(levels[x]) * thin[j]), 14, 3, { ap: near.map((x) => ap[x]), widths: near.map((x, j) => cordWidth(levels[x]) * thin[j]) });
+  }
+
+  /** 終糸。脊髄の先から、硬膜管のうしろ寄りを通って仙骨へ下りる (通り道は推定)。gap があれば L5 の高さで分かれる */
+  private updateFilum(c: NonNullable<SoftTissue["cord"]>, pts: THREE.Vector3[], ap: THREE.Vector3[], duraR: number[], l1: number, f: { conus: number; radius: number; gap: number }, midline: number): void {
+    const start = l1 + f.conus - 0.1;
+    const last = pts.length - 1;
+    const line = [start, ...pts.keys()].filter((x) => x >= start).map((x) => {
+      const [i, j, k] = [Math.floor(x), Math.min(last, Math.ceil(x)), x % 1];
+      const back = Math.min(1, (x - start) / 1.2) * (duraR[i] - f.radius - 1.2);
+      const p = pts[i].clone().lerp(pts[j], k).addScaledVector(ap[i], -back);
+      // 張った糸なので、椎骨ごとの左右のずれには沿わず、仙骨の正中へまっすぐ下りる
+      return x === start ? p : p.setX(midline);
+    });
+    const path = new THREE.CatmullRomCurve3(line, false, "centripetal");
+    const total = path.getLength();
+    // 切る所: L5 の高さ
+    const steps = 200;
+    const l5 = pts[l1 + 4];
+    let cut = 0;
+    for (let i = 0, best = Infinity; i <= steps; i++) {
+      const d = path.getPointAt(i / steps).distanceTo(l5);
+      if (d < best) [best, cut] = [d, i / steps];
+    }
+    const half = f.gap / 2 / total;
+    const spans: [number, number][] = f.gap > 0.05 ? [[0, cut - half], [cut + half, 1]] : [[0, 1]];
+    if (!c.filum) {
+      const material = this.mat(MATERIALS.filum());
+      c.filum = [0, 1].map((i) => {
+        const mesh = new THREE.Mesh(undefined, material);
+        mesh.name = `filum-${i}`;
+        this.group.add(mesh);
+        return mesh;
+      });
+    }
+    c.filum.forEach((mesh, i) => {
+      const s = spans[i];
+      mesh.visible = !!s;
+      if (!s) return;
+      const p = Array.from({ length: 25 }, (_, j) => path.getPointAt(s[0] + ((s[1] - s[0]) * j) / 24));
+      mesh.geometry.dispose();
+      mesh.geometry = buildTube(p, p.map(() => f.radius), 12, 3);
+    });
+  }
+
   private updateCord(ctx: SceneContext): void {
     const c = this.cord;
     if (!c) return;
@@ -448,8 +505,11 @@ export class SoftTissue {
     const push = c.anchors.map(({ level }) => aside[level] ?? 0);
     const cavity = this.spec.syrinx;
     const hollow = cavity ? cavity.width * this.size("syrinx") : 0;
+    const [f0, f1] = this.blend?.filum ?? [this.spec.filum, this.spec.filum];
+    const mix = (a = 0, b = 0) => a + (b - a) * this.k;
+    const filum = f0 && f1 ? { conus: mix(f0.conus, f1.conus), radius: mix(f0.thickness, f1.thickness) / 2, gap: mix(f0.gap, f1.gap) } : null;
     const [open, wide] = [this.spec.tonsils ? this.size("tonsils") : 0, this.spec.duraplasty ? this.size("duraplasty") : 0];
-    const key = [hollow, open, wide].join() + push.join() + centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
+    const key = [hollow, open, wide, filum?.conus, filum?.radius, filum?.gap].join() + push.join() + centers.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)}`).join("|") + Object.values(shift).map((x) => x.toFixed(3)).join();
     if (key === c.key) return;
     c.key = key;
     // 上下に延長 (延髄側・仙骨側)。C1 があるときは C1–C3 の向きに延ばす (C1 だけのずれで大きく傾かないように)
@@ -475,6 +535,7 @@ export class SoftTissue {
     }
     const [holeFrom, holeTo] = cavity ? [levels.indexOf(cavity.from), levels.indexOf(cavity.to)] : [-1, -1];
     const swell = (i: number) => (holeFrom > 0 && i >= holeFrom && i <= holeTo ? 1 + SYRINX_SWELL * hollow : 1);
+    if (filum && levels.includes("L1") && levels.includes("L5")) this.updateFilum(c, pts, ap, duraR, levels.indexOf("L1"), filum, anchorWorld(ctx, { bone: ctx.atlas.landmark("S1_sup_post").bone, rest: true, p: restPoint(ctx, "S1_sup_post") }).x);
     // 脊髄は L1 で終わる (脊髄円錐)
     const endIdx = levels.indexOf("L1") >= 0 ? levels.indexOf("L1") + 1 : levels.length - 1;
     const cordPts = pts.slice(0, endIdx + 1).map((q, i) => {
@@ -502,7 +563,7 @@ export class SoftTissue {
     c.cord!.geometry.dispose();
     const cordW = levels.slice(0, endIdx + 1).map((lv, i) => (i >= endIdx - 1 ? cordR[i] : cordWidth(lv) * (1 - INTRADURAL.thin * Math.abs(aside[lv] ?? 0))));
     c.dura.geometry = buildTube(duraPts, duraR, 14, 6, { ap, widths: duraW });
-    c.cord!.geometry = buildTube(cordPts, cordR, 14, 6, { ap: ap.slice(0, endIdx + 1), widths: cordW });
+    c.cord!.geometry = filum && c.filum ? this.lowCord(pts, ap, levels, filum.conus) : buildTube(cordPts, cordR, 14, 6, { ap: ap.slice(0, endIdx + 1), widths: cordW });
     if (holeFrom > 0 && holeTo > holeFrom) {
       if (!c.syrinx) {
         c.syrinx = new THREE.Mesh(undefined, this.mat(MATERIALS.syrinx()));
@@ -1057,7 +1118,7 @@ export class SoftTissue {
   /** 水平断で切り口に面を張るもの (脊髄・神経根・骨化巣・嚢腫・硬膜の内の腫瘍)。 */
   get sectionMeshes(): THREE.Mesh[] {
     const opll = this.group.children.filter((o): o is THREE.Mesh => (o.name === "ossification" || o.name === "epidural-hematoma") && this.opll.some((x) => x.geom === (o as THREE.Mesh).geometry));
-    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tumor-sacral|tumor-dumbbell|vacuum-|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
+    return [...(this.hips?.spurs ?? []), ...(this.cord?.cord ? [this.cord.cord] : []), ...(this.cord?.syrinx ? [this.cord.syrinx] : []), ...(this.cord?.filum ?? []).filter((x) => x.visible), ...(this.cord?.patch ? [this.cord.patch] : []), ...opll, ...this.group.children.filter((o): o is THREE.Mesh => o.name === "dish"), ...this.extra.filter((o): o is THREE.Mesh => /^(cyst-|pannus-|contusion-|tumor-intradural|tumor-sacral|tumor-dumbbell|vacuum-|tonsil-)/.test(o.name)), ...(this.roots?.meshes ?? [])];
   }
 
   update(ctx: SceneContext): void {

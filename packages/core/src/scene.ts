@@ -198,6 +198,15 @@ export interface EpiduralSpec {
 }
 
 /** 脊髄の中に髄液がたまった空洞 (脊髄空洞症)。from から to まで脊髄の中心に沿う */
+export interface FilumSpec {
+  /** 脊髄の下端の高さ。L1 の椎体の下のほうから下へ、椎骨いくつ分か (0.35: L1/2 の椎間、2.5: L3/4 の椎間) */
+  conus: number;
+  /** 終糸の太さ (直径 mm) */
+  thickness: number;
+  /** 切ったあとの、断端の間のすき間 (mm) */
+  gap?: number;
+}
+
 export interface SyrinxSpec {
   from: string;
   to: string;
@@ -286,6 +295,8 @@ export interface SoftTissueSpec {
   epidural?: EpiduralSpec;
   /** 脊髄の中の空洞 */
   syrinx?: SyrinxSpec;
+  /** 終糸 (脊髄の下端と仙骨をつなぐ糸)。指定すると、脊髄の下端の高さもここで決まる */
+  filum?: FilumSpec;
   /** 小脳扁桃 */
   tonsils?: TonsilSpec;
   /** 大後頭孔の減圧: 後縁から後頭骨を切り取る (structures に occiput が要る) */

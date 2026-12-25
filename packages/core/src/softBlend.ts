@@ -1,4 +1,4 @@
-import type { HerniaSpec, LigamentSpec, MassSpec, RootSpec, SoftTissueSpec } from "./scene";
+import type { FilumSpec, HerniaSpec, LigamentSpec, MassSpec, RootSpec, SoftTissueSpec } from "./scene";
 import type { Side } from "./types";
 
 /** 途中の割合 k での大きさ (完成形に対する割合)。from → to */
@@ -22,6 +22,8 @@ export interface SoftBlend {
   cord: Map<string, Span>;
   /** 小脳扁桃の先端の下がり (mm) */
   descent?: Span;
+  /** 脊髄の下端の高さと終糸 (前後の状態) */
+  filum?: [FilumSpec, FilumSpec];
   /** 色と膨らみが変わる椎間板 (上位椎 ID → 前後の状態) */
   discs: Map<string, [DiscState, DiscState]>;
 }
@@ -91,5 +93,5 @@ export function blendSoft(from: SoftTissueSpec, to: SoftTissueSpec): SoftBlend {
     if (a !== b && !to.removed?.includes(j)) discs.set(j, [a, b]);
   }
 
-  return { spec: { ...from, hernias, flavum, masses, opll, epidural, dish, syrinx, tonsils, duraplasty, roots }, grow, leaving, press, cord, discs, descent: from.tonsils && to.tonsils ? [from.tonsils.descent, to.tonsils.descent] : undefined };
+  return { spec: { ...from, hernias, flavum, masses, opll, epidural, dish, syrinx, tonsils, duraplasty, roots }, grow, leaving, press, cord, discs, filum: from.filum && to.filum ? [from.filum, to.filum] : undefined, descent: from.tonsils && to.tonsils ? [from.tonsils.descent, to.tonsils.descent] : undefined };
 }
