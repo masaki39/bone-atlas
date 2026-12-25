@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `viewer.capture({ square: true })` with a `size` keeps only the centered square of the view, so a framed subject fills a narrow or small panel. `viewer.loading` is true while models of extra structures (vessels, skull, muscles) are loading.
 - Classification cases `occipital-condyle-classification`, `gertzbein-robbins-classification`, `genant-classification`, `su-classification` and `takakura-classification`. `soft.condyles` takes `type` (1–3), and the `wornJoint` implant takes `malleolusGutter`, `talusGutter`, `plafondLateral` and `domeLateral`.
 - Classification cases `distal-humerus-ao-classification`, `thompson-epstein-classification`, `brodsky-classification`, `felix-classification` and `patte-classification`. The `supraspinatus` ligament takes `patte` (1–3).
 - Classification cases `watson-slac-classification`, `dejour-classification`, `lewis-rorabeck-classification` and `johnson-strom-classification`. The `wornJoint` implant takes `scaphoidFossa`.

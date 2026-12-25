@@ -378,6 +378,11 @@ export class Structures {
     }
   }
 
+  /** モデルを読み込んでいる間は true */
+  get busy(): boolean {
+    return this.loading.size > 0;
+  }
+
   get labels(): CSS2DObject[] {
     return [...this.items.values()].filter((i) => i.label.visible).map((i) => i.label);
   }

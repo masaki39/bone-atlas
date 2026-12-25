@@ -9,7 +9,7 @@ import { CaseList } from "@/components/CaseList";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
 import { References } from "@/components/References";
-import { recordVideo, saveImage, videoType, type ImageWidth } from "@/lib/capture";
+import { recordVideo, saveImage, saveSheet, videoType, type ImageWidth } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { DEFAULT_ID, embedCode } from "@/lib/cases";
@@ -65,7 +65,7 @@ export function Cases() {
   const [snap, setSnap] = useState<{ before?: number[]; after?: number[] }>({});
 
   /** 画像・動画の保存の様子 */
-  const [saving, setSaving] = useState<"image" | "video" | null>(null);
+  const [saving, setSaving] = useState<"image" | "sheet" | "video" | null>(null);
   const [saveError, setSaveError] = useState<"failed" | "unsupported" | "hidden" | null>(null);
 
   const stage = useRef<HTMLDivElement>(null);
@@ -374,6 +374,26 @@ export function Cases() {
     }
   };
 
+  /** すべての段階を、今の視点のまま 1 枚に並べて保存する */
+  const onSaveSheet = async () => {
+    if (!viewer || saving) return;
+    setSaving("sheet");
+    setSaveError(null);
+    const at = pos.current;
+    stopAt(at);
+    try {
+      const labels = [tx.beforeLabel, ...(steps ?? [tx.afterLabel])];
+      const panels = stages.map((spec, i) => ({ label: s.classification || !steps || !i ? labels[i] : `${i}. ${labels[i]}`, show: () => viewer.applyScene(spec) }));
+      await saveSheet(viewer, { title: tx.name, credit: CREDIT }, panels, `${s.id}-all${transparent ? "-transparent" : ""}`, { width: imageWidth, transparent, fitted: !cameraMoved.current });
+    } catch (e) {
+      console.error(e);
+      setSaveError("failed");
+    } finally {
+      stopAt(at);
+      setSaving(null);
+    }
+  };
+
   /** 前から後まで再生しながら録画する。録画中にもう一度押すか、ほかの操作で再生が止まると取りやめる。 */
   const onSaveVideo = async () => {
     if (!viewer) return;
@@ -540,7 +560,10 @@ export function Cases() {
               <button disabled={!viewer || saving !== null} onClick={onSaveImage} title={t("Download what you see now as a PNG", "今見えている画面を PNG で保存")}>
                 {t("Save image", "画像を保存")}
               </button>
-              <button disabled={!viewer || saving === "image"} aria-pressed={saving === "video"} onClick={onSaveVideo} title={t("Play from before to after and download it as a video", "前から後まで再生して動画で保存")}>
+              <button disabled={!viewer || saving !== null} onClick={onSaveSheet} title={t("Download every stage side by side in one 16:9 picture", "すべての段階を 16:9 の 1 枚に並べて PNG で保存")}>
+                {s.classification ? t("Save all types", "全部の型を 1 枚に") : steps ? t("Save all steps", "全部の手順を 1 枚に") : t("Save before and after", "前後を 1 枚に")}
+              </button>
+              <button disabled={!viewer || (saving !== null && saving !== "video")} aria-pressed={saving === "video"} onClick={onSaveVideo} title={t("Play from before to after and download it as a video", "前から後まで再生して動画で保存")}>
                 {saving === "video" ? t("Recording… (cancel)", "録画中… (中止)") : t("Save video", "動画を保存")}
               </button>
               <button onClick={onCopyCredit} title={t("Copy the credit line to put next to the picture", "画像に添えるクレジット文をコピー")}>

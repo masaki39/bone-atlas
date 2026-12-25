@@ -70,6 +70,79 @@ function drawCaption(g: CanvasRenderingContext2D, c: Caption, scale: number) {
   g.restore();
 }
 
+/** 段階を並べた画像の余白 (SLIDE の px): 上の題名、下のクレジット、枠どうしの間 */
+const SHEET = { top: 34, bottom: 20, gap: 4 };
+/** 枠の中の絵は、骨の名前などの字が大きくなりすぎないように、少し広い画面で描いて縮める */
+const SHEET_ZOOM = 1.5;
+
+/** n 枚を並べる列と行。どの枠もなるべく大きな正方形が入るように選ぶ */
+export function sheetGrid(n: number, width: number, height: number): [columns: number, rows: number] {
+  let best: [number, number] = [n, 1];
+  let side = 0;
+  for (let columns = 1; columns <= n; columns++) {
+    const rows = Math.ceil(n / columns);
+    const fit = Math.min(width / columns, height / rows);
+    if (fit > side + 1e-6) [best, side] = [[columns, rows], fit];
+  }
+  return best;
+}
+
+/** すべての段階 (分類の型、手術の手順) を 16:9 の 1 枚に並べた PNG。show でその段階を画面に出す。背景を抜くときは題名を入れない */
+export async function saveSheet(viewer: AtlasViewer, caption: Omit<Caption, "phase">, panels: { label: string; show: () => void }[], name: string, { width, transparent = false, fitted = false }: { width?: ImageWidth; transparent?: boolean; /** 視点を合わせたまま動かしていない (枠いっぱいに大きく描ける) */ fitted?: boolean } = {}): Promise<void> {
+  const scale = (width ?? 1920) / SLIDE[0];
+  const sheet = Object.assign(document.createElement("canvas"), { width: SLIDE[0] * scale, height: SLIDE[1] * scale });
+  const g = sheet.getContext("2d")!;
+  g.scale(scale, scale);
+  g.textBaseline = "middle";
+  const top = transparent ? 0 : SHEET.top;
+  const [columns, rows] = sheetGrid(panels.length, SLIDE[0], SLIDE[1] - top - SHEET.bottom);
+  const [w, h] = [(SLIDE[0] - SHEET.gap * (columns - 1)) / columns, (SLIDE[1] - top - SHEET.bottom - SHEET.gap * (rows - 1)) / rows];
+  /** 幅に入るまで字を小さくして書く */
+  const write = (text: string, x: number, y: number, room: number, size: number, weight: number, color: string) => {
+    g.font = `${weight} ${size}px ${FONT}`;
+    const fit = Math.max(size * 0.6, Math.min(size, (size * room) / g.measureText(text).width));
+    g.font = `${weight} ${fit}px ${FONT}`;
+    const used = Math.min(room, g.measureText(text).width);
+    if (transparent || y > top) {
+      g.fillStyle = "rgba(0,0,0,.65)";
+      g.fillRect(x - 6, y - size * 0.75, used + 12, size * 1.5);
+    }
+    g.fillStyle = color;
+    g.fillText(text, x, y, room);
+  };
+  if (!transparent) {
+    g.fillStyle = "#000";
+    g.fillRect(0, 0, ...SLIDE);
+    write(caption.title, 10, top / 2, SLIDE[0] - 20, 18, 700, "#fff");
+  }
+  // 大動脈などのモデルは、はじめて使うときに読み込まれる
+  for (const p of panels) p.show();
+  for (let i = 0; i < 100 && viewer.loading; i++) await new Promise((resolve) => setTimeout(resolve, 100));
+  viewer.setPixelRatio(scale / SHEET_ZOOM);
+  try {
+    panels.forEach((p, i) => {
+      p.show();
+      const picture = viewer.capture(undefined, { size: [Math.round(w * SHEET_ZOOM), Math.round(h * SHEET_ZOOM)], transparent, square: fitted });
+      // 最後の行が余るときは中央に寄せる
+      const row = Math.floor(i / columns);
+      const spare = row === rows - 1 ? (columns * rows - panels.length) * (w + SHEET.gap) * 0.5 : 0;
+      const [x, y] = [spare + (i % columns) * (w + SHEET.gap), top + row * (h + SHEET.gap)];
+      g.drawImage(picture, x, y, w, h);
+      write(p.label, x + 7, y + 11, w - 14, 12, 600, "#fff");
+    });
+  } finally {
+    viewer.setPixelRatio(null);
+  }
+  write(caption.credit, 8, SLIDE[1] - SHEET.bottom / 2, SLIDE[0] - 16, 10, 400, "#d5dae0");
+  await savePng(sheet, name);
+}
+
+async function savePng(canvas: HTMLCanvasElement, name: string) {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) throw new Error("PNG");
+  download(blob, `${name}.png`);
+}
+
 function compose(viewer: AtlasViewer, caption: Caption, canvas?: HTMLCanvasElement): HTMLCanvasElement {
   const out = viewer.capture(canvas);
   drawCaption(out.getContext("2d")!, caption, out.width / viewer.renderer.domElement.clientWidth);
@@ -87,9 +160,7 @@ export async function saveImage(viewer: AtlasViewer, caption: Caption, name: str
   } finally {
     viewer.setPixelRatio(null);
   }
-  const blob = await new Promise<Blob | null>((resolve) => picture.toBlob(resolve, "image/png"));
-  if (!blob) throw new Error("PNG");
-  download(blob, `${name}.png`);
+  await savePng(picture, name);
 }
 
 /**

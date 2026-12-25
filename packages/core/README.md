@@ -82,7 +82,7 @@ viewer.frameScenes([plif.before, plif.after], plif.focus); // camera that fits b
 viewer.setSection({ landmark: "L5_sup_post", toward: "L5_sup_ant", offset: 3, fill: true }); // axial cut along the L5 endplate
 ```
 
-`viewer.capture()` returns a canvas with the current picture, labels included (`snapshot()` leaves the labels out). Pass a canvas of your own to draw into it again and again, for example to record a video with `captureStream()` and `MediaRecorder`. `viewer.setPixelRatio(3)` makes the picture sharper, `setPixelRatio(null)` follows the screen again.
+`viewer.capture()` returns a canvas with the current picture, labels included (`snapshot()` leaves the labels out). Pass a canvas of your own to draw into it again and again, for example to record a video with `captureStream()` and `MediaRecorder`. With `{ size: [w, h], square: true }` a framed subject fills a panel of another shape, and `viewer.loading` tells whether models of extra structures are still on their way. `viewer.setPixelRatio(3)` makes the picture sharper, `setPixelRatio(null)` follows the screen again.
 
 ### Without a screen
 
