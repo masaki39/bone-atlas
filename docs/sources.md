@@ -1561,6 +1561,11 @@
 | AO/OTA 分類 41 (脛骨近位) | A1〜C3 の 9 つの定義、Schatzker II 型と B3・III 型と B2 の対応、217 件の内訳と腓骨近位の骨折の割合 | 一致 (全文)。型の定義は 2018 年より前の版の図による。2018 年版で加わった細かい区分は未照合 | [PMC10076678](https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/)・[PMC10504102](https://pmc.ncbi.nlm.nih.gov/articles/PMC10504102/) | `ao-41-classification` |
 | AO/OTA 分類 43 (脛骨遠位) | A1〜C3 の 9 つの定義、B と C がピロン骨折、足関節固定術に至った割合 (0・11.8・17.7%)、CT で進入路が変わった割合 (64%) | 一致 (全文) | [PMC5590002](https://pmc.ncbi.nlm.nih.gov/articles/PMC5590002/)・[PMC6765393](https://pmc.ncbi.nlm.nih.gov/articles/PMC6765393/)・[PMC8022908](https://pmc.ncbi.nlm.nih.gov/articles/PMC8022908/) | `ao-43-classification` |
 | 脛骨の両端の AO/OTA 分類の図の形 | 骨折線の位置、骨片の数・形・動く量 | 推定 | — | `ao-41-classification` `ao-43-classification` |
+| AO/OTA 分類 32 (大腿骨骨幹部、2018 年版) | 7 つの型、B1 と C1 がなくなった理由、4 人の一致 (κ = 0.58 と 0.53、C2 が 0.79) | 一致 (全文) | [PMC11444943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11444943/) | `ao-32-classification` |
+| AO/OTA 分類 32 の用語 | 楔は整復後に主な骨片どうしが接する、斜骨折は 30° 以上・横骨折は 30° 未満 | 一致 (抜粋)。42 と同じ定義。2018 年版の本文は未照合 | [AO/OTA 2018 の小冊子](https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf) | `ao-32-classification` |
+| ICRS 分類 (軟骨の傷) | 4 つのグレードの深さ、MRI の横断像の感度 (55%、グレード 3・4 で 61%) | 一致 (全文) | [PMC6178377](https://pmc.ncbi.nlm.nih.gov/articles/PMC6178377/) | `icrs-classification` |
+| Outerbridge 分類との違い | II と III を広さで分ける。境は 1.5 cm (全文) と 1.25 cm (検索抜粋) がある | 一致 (全文と抜粋)。原著 (1961) は未照合 | [PMC4783604](https://pmc.ncbi.nlm.nih.gov/articles/PMC4783604/)・[PMC8046678](https://pmc.ncbi.nlm.nih.gov/articles/PMC8046678/) | `icrs-classification` |
+| 大腿骨骨幹部の AO/OTA 分類・ICRS 分類の図の形 | 骨折線の高さと向き、骨片の大きさと動き、軟骨の厚さ (実際より厚い)、傷の幅と深さ | 推定 | — | `ao-32-classification` `icrs-classification` |
 
 ## 作者が確認した推定値
 

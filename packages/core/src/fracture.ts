@@ -5274,7 +5274,7 @@ const KNEE_AXES: [Local, Local, Local] = [[0.979, 0.083, 0.186], [-0.091, 0.995,
 const KNEE_ORIGIN: Local = [4.6, -416.9, -24.9];
 
 /** 膝の向きで書いた半空間 (n · q > k) を、大腿骨の局所座標へ */
-function kneePlane(n: Local, k: number): CutPlane {
+export function kneePlane(n: Local, k: number): CutPlane {
   const m = [0, 1, 2].map((i) => n[0] * KNEE_AXES[0][i] + n[1] * KNEE_AXES[1][i] + n[2] * KNEE_AXES[2][i]) as Local;
   return { n: m, k: k + m[0] * KNEE_ORIGIN[0] + m[1] * KNEE_ORIGIN[1] + m[2] * KNEE_ORIGIN[2] };
 }
@@ -6539,35 +6539,31 @@ export function mutchFracture(side: Side, type: MutchType): FractureSpec {
   return { bone, fragments: [{ planes: [top, edge], shift: [1, -6, 0], tint }, { planes: [{ ...top, k: top.k - 6 }, edge], removed: true }, { planes: [] }] };
 }
 
-// ------------------------------------------------------------ 脛骨骨幹部の AO/OTA 分類・変形性膝関節症の Ahlbäck 分類
+// ------------------------------------------------------------ 骨幹部の AO/OTA 分類 (32・42)・変形性膝関節症の Ahlbäck 分類
 
-export type Ao42Type = "A1" | "A2" | "A3" | "B2" | "B3" | "C2" | "C3";
-/** 骨幹の中心 (l, a)、骨折の高さ、らせんの上下の幅 (mm。このモデルの骨から測った値と推定) */
-const TIBIAL_TUBE = { l: 6, a: 15.5, level: -168, spiral: 62 };
-/** 水平から deg 度傾いた、骨幹を横切る面の上側。at: 骨幹の中心での高さ */
-const acrossTibia = (deg: number, at: number): CutPlane => {
-  const [s, c] = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
-  return { n: [s, c, 0], k: s * TIBIAL_TUBE.l + c * at };
-};
+export type AoShaftType = "A1" | "A2" | "A3" | "B2" | "B3" | "C2" | "C3";
+/** 骨幹の中心 (l, a)、骨折の高さ、らせんの上下の幅、らせんがたどる 4 点 (外側から前へ回る角度と、中心からの距離)。mm。形はモデルから測った値、高さは推定 */
+interface ShaftTube { l: number; a: number; level: number; spiral: number; corners: readonly (readonly [number, number])[] }
+/** 脛骨。らせんは三角形の断面の 3 つの角 (後外側・前縁・後内側) をたどる */
+const TIBIAL_TUBE: ShaftTube = { l: 6, a: 15.5, level: -168, spiral: 62, corners: [[-50, 13.2], [45, 13.4], [210, 12], [310, 15.4]] };
+/** 大腿骨。らせんは、うしろの粗線から始まって粗線に戻る */
+const FEMORAL_TUBE: ShaftTube = { l: 0, a: 0, level: -150, spiral: 70, corners: [[-90, 14.5], [30, 14.8], [150, 14], [270, 13.8]] };
 const flipped = ({ n, k }: CutPlane): CutPlane => ({ n: scale(n, -1) as Local, k: -k });
 
-/** 三角形の断面の 3 つの角 (外側から前へ回る角度。後外側・前縁・後内側・後外側) と、中心からの距離 (mm。モデルから測った値) */
-const TIBIAL_CORNERS = [[-50, 13.2], [45, 13.4], [210, 12], [310, 15.4]] as const;
 /**
  * らせん骨折の近位の骨片。骨幹を角どうしの間の 3 つの扇に分け、角の高さを少しずつ上げて 1 周させる。
- * どの面でも、骨折線は角から角へのまっすぐな斜めの線になる。始まりと終わりは後外側の縦の線でつながる
+ * どの面でも、骨折線は角から角への斜めの線になる。始まりと終わりはうしろの縦の線でつながる
  */
-function spiralPieces(): FragmentSpec[] {
-  const { l, a, level, spiral } = TIBIAL_TUBE;
+function spiralPieces({ l, a, level, spiral, corners }: ShaftTube): FragmentSpec[] {
   const corner = ([deg, r]: readonly [number, number]) => {
     const t = (deg * Math.PI) / 180;
-    return { t, p: [l + r * Math.cos(t), level + spiral * ((deg + 50) / 360 - 0.5), a + r * Math.sin(t)] as Local };
+    return { t, p: [l + r * Math.cos(t), level + spiral * ((deg - corners[0][0]) / 360 - 0.5), a + r * Math.sin(t)] as Local };
   };
   const radial = (t: number, sign: 1 | -1): CutPlane => ({ n: [-sign * Math.sin(t), 0, sign * Math.cos(t)], k: sign * (a * Math.cos(t) - l * Math.sin(t)) });
   // らせんより上は 1 つの骨片にする
   const whole: FragmentSpec = { planes: [{ n: [0, 1, 0], k: level + spiral / 2 + 3 }] };
   return [whole, ...[0, 1, 2].map((i): FragmentSpec => {
-    const [from, to] = [corner(TIBIAL_CORNERS[i]), corner(TIBIAL_CORNERS[i + 1])];
+    const [from, to] = [corner(corners[i]), corner(corners[i + 1])];
     const [x, y] = [from.p, to.p].map((q) => sub(q, [l, (from.p[1] + to.p[1]) / 2, a]));
     const m = normalize([y[1] * x[2] - y[2] * x[1], y[2] * x[0] - y[0] * x[2], y[0] * x[1] - y[1] * x[0]]) as Local;
     const n = (m[1] < 0 ? scale(m, -1) : m) as Local;
@@ -6575,33 +6571,53 @@ function spiralPieces(): FragmentSpec[] {
   })];
 }
 
-/** 脛骨骨幹部骨折の AO/OTA 分類 (42、2018 年版)。主な骨片はほとんどずらさず、折れ方だけを見せる。骨片の大きさと動きは推定 */
-export function ao42Fracture(side: Side, type: Ao42Type): FractureSpec[] {
-  const { level } = TIBIAL_TUBE;
+/** 骨幹部骨折の AO/OTA 分類 (2018 年版) の骨片。主な骨片はほとんどずらさず、折れ方だけを見せる。骨片の大きさと動きは推定 */
+function shaftPieces(tube: ShaftTube, type: AoShaftType, distal: FragmentSpec): FragmentSpec[] {
+  const { l, a, level } = tube;
   const [tint, second, third] = [DELBET_TINT, "#d98e73", "#5fa8d3"];
-  const distal: FragmentSpec = { planes: [], shift: [0, -1.4, 0] };
-  const spec = (...fragments: FragmentSpec[]): FractureSpec[] => [{ bone: `tibia_${side}`, fragments: [...fragments, distal] }, ...movedFoot(side, distal)];
-  if (type === "A1") return spec(...spiralPieces());
-  if (type === "A2") return spec({ planes: [acrossTibia(45, level)] });
-  if (type === "A3") return spec({ planes: [acrossTibia(8, level)] });
+  /** 水平から deg 度傾いた、骨幹を横切る面の上側。at: 骨幹の中心での高さ */
+  const across = (deg: number, at: number): CutPlane => {
+    const [s, c] = [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+    return { n: [s, c, 0], k: s * l + c * at };
+  };
+  if (type === "A1") return [...spiralPieces(tube), distal];
+  if (type === "A2") return [{ planes: [across(45, level)] }, distal];
+  if (type === "A3") return [{ planes: [across(8, level)] }, distal];
   if (type === "B2" || type === "B3") {
     // 内側に底のある楔。外側には、主な骨片どうしが直に接する所が残る
     const [s, c] = [Math.sin((38 * Math.PI) / 180), Math.cos((38 * Math.PI) / 180)];
-    const edge = (up: 1 | -1): CutPlane => ({ n: [-s, up * c, 0], k: -s * 11 + up * c * level });
+    const edge = (up: 1 | -1): CutPlane => ({ n: [-s, up * c, 0], k: -s * (l + 5) + up * c * level });
     const wedge = [edge(1), edge(-1)];
-    const main: FragmentSpec = { planes: [acrossTibia(0, level)] };
-    if (type === "B2") return spec({ planes: wedge, shift: [-3, -0.7, 0], tint }, main);
-    return spec({ planes: [...wedge, { n: [0.3, 0.95, 0], k: 0.95 * level + 1 }], shift: [-3.5, 1, 0.5], tint }, { planes: [...wedge, { n: [0, 0, 1], k: 15 }], shift: [-2.5, -1.5, 2.5], tint: second }, { planes: wedge, shift: [-4, -2, -1], tint: third }, main);
+    const main: FragmentSpec = { planes: [across(0, level)] };
+    if (type === "B2") return [{ planes: wedge, shift: [-3, -0.7, 0], tint }, main, distal];
+    return [
+      { planes: [...wedge, { n: [0.3, 0.95, 0], k: 0.95 * level + 0.3 * (l - 6) + 1 }], shift: [-3.5, 1, 0.5], tint },
+      { planes: [...wedge, { n: [0, 0, 1], k: a - 0.5 }], shift: [-2.5, -1.5, 2.5], tint: second },
+      { planes: wedge, shift: [-4, -2, -1], tint: third },
+      main,
+      distal,
+    ];
   }
-  const top = acrossTibia(20, level + 38);
-  const segment = [flipped(top), acrossTibia(-20, level - 38)];
-  if (type === "C2") return spec({ planes: segment, shift: [-2.5, -0.7, 0], tint }, { planes: [top] });
-  return spec(
-    { planes: [...segment, { n: [-0.75, 0.66, 0], k: -0.75 * 5 + 0.66 * (level + 6) }], shift: [-4, 0.5, 0.5], tint },
-    { planes: [...segment, { n: [0.8, 0.6, 0], k: 0.8 * 8 + 0.6 * (level - 8) }], shift: [3, 0, 1], tint: second },
+  const top = across(20, level + 38);
+  const segment = [flipped(top), across(-20, level - 38)];
+  if (type === "C2") return [{ planes: segment, shift: [-2.5, -0.7, 0], tint }, { planes: [top] }, distal];
+  return [
+    { planes: [...segment, { n: [-0.75, 0.66, 0], k: -0.75 * (l - 1) + 0.66 * (level + 6) }], shift: [-4, 0.5, 0.5], tint },
+    { planes: [...segment, { n: [0.8, 0.6, 0], k: 0.8 * (l + 2) + 0.6 * (level - 8) }], shift: [3, 0, 1], tint: second },
     { planes: segment, shift: [-1, -1.5, 2.5], tint: third },
     { planes: [top] },
-  );
+    distal,
+  ];
+}
+
+/** 脛骨骨幹部骨折の AO/OTA 分類 (42、2018 年版) */
+export function ao42Fracture(side: Side, type: AoShaftType): FractureSpec[] {
+  const distal: FragmentSpec = { planes: [], shift: [0, -1.4, 0] };
+  return [{ bone: `tibia_${side}`, fragments: shaftPieces(TIBIAL_TUBE, type, distal) }, ...movedFoot(side, distal)];
+}
+/** 大腿骨骨幹部骨折の AO/OTA 分類 (32、2018 年版)。膝から下は動かさない */
+export function ao32Fracture(side: Side, type: AoShaftType): FractureSpec {
+  return { bone: `femur_${side}`, fragments: shaftPieces(FEMORAL_TUBE, type, { planes: [], shift: [0, -1.4, 0] }) };
 }
 
 export type AhlbackGrade = 0 | 1 | 2 | 3 | 4 | 5;

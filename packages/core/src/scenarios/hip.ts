@@ -1,3 +1,4 @@
+import { ao32Fracture, type AoShaftType } from "../fracture";
 import { TONNIS, tonnisHip, type TonnisGrade } from "../tonnis";
 import type { FemoralCutaneousStage } from "../lateralFemoralCutaneous";
 import { PAPROSKY, paproskyPelvis, type PaproskyType } from "../paprosky";
@@ -186,6 +187,8 @@ const arco = (stage: "I" | "II" | "IIIA" | "IIIB" | "IV"): SceneSpec => ({
 });
 /** Tönnis 分類 (変形性股関節症) */
 const tonnis = (grade: TonnisGrade): SceneSpec => ({ soft: { ...none, hips: [{ side: "L", ...TONNIS[grade].hip }] }, ghost: [], showResected: false, ...(grade && { fractures: tonnisHip("L", grade) }) });
+/** 大腿骨骨幹部骨折の AO/OTA 分類 (左)。骨幹の中ほどだけを大きく見せる */
+const ao32 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: [ao32Fracture("L", type)] });
 /** Herring の外側柱分類 */
 const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
@@ -821,6 +824,37 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and its displacement", "The number and position of the wires (used only when needed)", "The length and diameter (10 mm in the shaft) of the nail and the position of the screws are chosen to fit this model. Its curve differs from real nails"],
+    },
+  },
+  {
+    id: "ao-32-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "hip",
+    classification: true,
+    name_ja: "AO/OTA 分類 (大腿骨骨幹部骨折 32、左)",
+    name_en: "AO/OTA classification of femoral shaft fractures (32, left)",
+    summary: "大腿骨の骨幹部の骨折を、骨片の数と、主な骨片どうしが接するかどうかで分ける (2018 年版)。左の大腿骨を前から見た図で、色の付いた所が間の骨片。",
+    points: ["A (単純): 骨折線が 1 本。A1 はらせん、A2 は 30° 以上傾く斜骨折、A3 は傾きが 30° 未満の横骨折", "B (楔): 間に骨片があるが、整復すると主な骨片どうしが接する。B2 は楔が 1 つ、B3 は楔が割れる", "C (多骨片): 整復しても、主な骨片どうしが接しない。C2 は間の骨片が 1 つの分節骨折、C3 は間の骨片が割れる", "2018 年版では、見分けにくかった B1 (らせん楔) と C1 (らせん) がなくなった", "4 人の整形外科医の一致は中等度で、前の版の κ = 0.58 に対し 2018 年版は 0.53 だった。最も一致したのは C2 (κ = 0.79)", "砕けた範囲で分ける Winquist–Hansen 分類と合わせて使える"],
+    groups: GROUPS,
+    focus: WINQUIST_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["A1", "A2", "A3", "B2", "B3", "C2"] as const).map(ao32),
+    after: ao32("C3"),
+    stepLabels: ["A1: らせん", "A2: 斜め (30° 以上)", "A3: 横 (30° 未満)", "B2: 楔が 1 つ", "B3: 楔が割れる", "C2: 分節 (間は 1 つ)", "C3: 分節 (間も割れる)"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 分節 (間も割れる)",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと向き (A2 は 45°、A3 は 8° の傾き)、らせんの上下の幅 (70 mm)", "間の骨片の大きさ・数・散り方。折れ方を見せるため、主な骨片は 1.4 mm 離しただけで、筋に引かれる短縮や曲がりは描いていない"],
+    en: {
+      name: "AO/OTA classification of femoral shaft fractures (32, left)",
+      summary: "Femoral shaft fractures are divided by the number of fragments and by whether the main fragments still touch (2018 revision). The left femur is seen from the front; the fragments in between are colored.",
+      points: ["A (simple): a single fracture line. A1 is spiral, A2 is oblique at 30° or more, and A3 is transverse, at less than 30°", "B (wedge): there is a fragment in between, but the main fragments touch once reduced. B2 has one intact wedge; in B3 the wedge is broken", "C (multifragmentary): the main fragments do not touch even after reduction. C2 is segmental with one intact piece in between; in C3 that piece is broken", "The 2018 revision dropped B1 (spiral wedge) and C1 (spiral), which were hard to tell apart", "Agreement among four orthopedic surgeons was moderate: κ = 0.58 for the earlier version and 0.53 for the 2018 revision. C2 had the highest agreement (κ = 0.79)", "It can be used together with the Winquist–Hansen classification, which grades the extent of comminution"],
+      steps: ["A1: spiral", "A2: oblique (30° or more)", "A3: transverse (under 30°)", "B2: intact wedge", "B3: fragmentary wedge", "C2: intact segmental", "C3: fragmentary segmental"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: fragmentary segmental",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level and direction of the fracture lines (45° in A2 and 8° in A3) and the height of the spiral (70 mm)", "The size, number and spread of the fragments in between. To show the pattern, the main fragments are only 1.4 mm apart; the shortening and angulation caused by muscle pull are not drawn"],
     },
   },
   {

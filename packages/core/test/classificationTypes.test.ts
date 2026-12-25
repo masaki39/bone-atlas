@@ -1,3 +1,5 @@
+import { ICRS_DEPTH, icrsLesion } from "../src/icrs";
+import { ao32Fracture } from "../src/fracture";
 import { ao41Fracture, ao43Fracture } from "../src/fracture";
 import { AHLBACK_ATTRITION, ahlbackVarus, ao42Fracture } from "../src/fracture";
 import { gehweilerFracture, GEHWEILER_SPREAD, ROY_CAMILLE } from "../src/fracture";
@@ -572,6 +574,21 @@ describe("型を並べる分類", () => {
         expect(kept(type), type).toBeGreaterThan(0);
         expect(kept(type), type).toBeLessThan(3);
       }
+    }
+  });
+  it("ICRS 分類: 傷の深さは、2 で厚さの半分未満、3 で半分を超えて骨の手前、4 で骨に届く", () => {
+    expect(ICRS_DEPTH[1]).toBeLessThan(ICRS_DEPTH[2]);
+    expect(ICRS_DEPTH[2]).toBeLessThan(0.5);
+    expect(ICRS_DEPTH[3]).toBeGreaterThan(0.5);
+    expect(ICRS_DEPTH[3]).toBeLessThan(1);
+    expect(ICRS_DEPTH[4]).toBeGreaterThanOrEqual(1);
+    // 0 は傷なし、2 以上は 1 つのくぼみ
+    expect(([0, 2, 3, 4] as const).map((g) => icrsLesion("L", g).fragments.filter((f) => f.removed).length)).toEqual([0, 1, 1, 1]);
+  });
+  it("AO/OTA 32: 色の付いた骨片の数は 42 と同じ", () => {
+    for (const type of ["A1", "A2", "A3", "B2", "B3", "C2", "C3"] as const) {
+      const pieces = (f: { fragments: { tint?: string }[] }) => f.fragments.filter((x) => x.tint).length;
+      expect(pieces(ao32Fracture("L", type)), type).toBe(pieces(ao42Fracture("L", type)[0]));
     }
   });
 });
