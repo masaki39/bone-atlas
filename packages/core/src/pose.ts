@@ -137,6 +137,20 @@ export function spondylolisthesis(joint: string, percent: number): Pose {
   return { joints: { [joint]: { slip: percent / 100 } } };
 }
 
+export type RoussoulyType = 1 | 2 | 3 | 4;
+/** 型ごとの、仙骨傾斜の変化 (骨盤の傾き)、椎間の屈曲 (+) 伸展 (−)、T4〜 の後弯の変化。前弯の頂点の高さと仙骨傾斜が型に合い、C7 が仙骨の上に戻るように決めた (推定) */
+const ROUSSOULY: Record<RoussoulyType, { tilt: number; flex: Record<string, number>; kyphosis: number; to?: string }> = {
+  1: { tilt: -8, flex: { L5: -13, L4: -3, L3: 8, L2: 10, L1: 8, T12: 3, T11: 3, T10: 3 }, kyphosis: -4, to: "T10" },
+  2: { tilt: -5, flex: { L5: -7, L4: -8.3, L3: 11.3, L2: 11.5, L1: 4.3 }, kyphosis: -7 },
+  3: { tilt: 5, flex: { L5: -6, L4: -16.3, L3: 6.3, L2: 8.5, L1: 2.3, T12: 0.7, T11: 0.7, T10: 0.7 }, kyphosis: 1.8 },
+  4: { tilt: 15, flex: { L5: -2, L4: -16.3, L3: -3.7, L2: 2.5, L1: -1.7 }, kyphosis: 13.8 },
+};
+/** 立位の矢状面の形 (Roussouly 分類)。骨盤の形 (PI) はどの型もモデルのままで、傾きだけを変える */
+export function roussoulyPose(type: RoussoulyType): Pose {
+  const { tilt, flex, kyphosis, to } = ROUSSOULY[type];
+  return mergePoses(withField(flex, "flexion"), changeKyphosis(kyphosis, "T4", to ?? "T12"), { pelvicTilt: tilt });
+}
+
 // ------------------------------------------------------------ 冠状面 (側弯)
 
 export interface CurveSpec {
@@ -226,3 +240,17 @@ export function scoliosis(curves: CurveSpec[], opts: { thoracicHypokyphosis?: nu
   if (opts.thoracicHypokyphosis) pose = mergePoses(pose, changeKyphosis(-opts.thoracicHypokyphosis, "T4", "T12"));
   return pose;
 }
+
+export type LenkeType = 1 | 2 | 3 | 4 | 5 | 6;
+/** 型ごとの Cobb 角 [上位胸椎 (左凸), 主胸椎 (右凸), 胸腰椎・腰椎 (左凸)]。大きさは推定 */
+export const LENKE_CURVES: Record<LenkeType, [number, number, number]> = { 1: [0, 50, 0], 2: [35, 55, 0], 3: [0, 57, 32], 4: [35, 60, 34], 5: [0, 0, 45], 6: [0, 42, 55] };
+const LENKE_LEVELS = [["T1", "T5", "L"], ["T5", "T11", "R"], ["T11", "L4", "L"]] as const;
+/** 特発性側弯症の Lenke 分類の型。構築性のカーブだけを置き、ほかは代償にまかせる */
+export function lenkePose(type: LenkeType): Pose {
+  const curves = LENKE_CURVES[type].flatMap((cobb, i): CurveSpec[] => (cobb ? [{ upper: LENKE_LEVELS[i][0], lower: LENKE_LEVELS[i][1], cobb, convex: LENKE_LEVELS[i][2], ...(type === 5 && { lowerShare: 0.7 }) }] : []));
+  return scoliosis(curves);
+}
+/** 構築性のカーブの頂椎のまわり 3 椎の色 */
+export const LENKE_TINTS = ["#7fb069", "#e9b949", "#5b9bd5"] as const;
+const LENKE_APEX = [["T2", "T3", "T4"], ["T7", "T8", "T9"], ["L1", "L2", "L3"]];
+export const lenkeTint = (type: LenkeType): Record<string, string> => Object.fromEntries(LENKE_CURVES[type].flatMap((cobb, i) => (cobb ? LENKE_APEX[i].map((v) => [v, LENKE_TINTS[i]]) : [])));

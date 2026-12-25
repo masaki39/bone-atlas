@@ -2,7 +2,7 @@ import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
 import { castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
-import { changeKyphosis, changeLordosis, discHeight, mergePoses, spondylolisthesis } from "../pose";
+import { changeKyphosis, changeLordosis, discHeight, lenkePose, lenkeTint, mergePoses, roussoulyPose, spondylolisthesis, type LenkeType, type RoussoulyType } from "../pose";
 import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, PfirrmannGrade, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
@@ -157,6 +157,8 @@ const EXTENSION_STENOSIS: SceneSpec = {
 /** L4/5 の棘突起どうしの接触 (Baastrup 病)。角度と高さは、縁がちょうど触れるように決めた推定 */
 const TRANSITIONAL: SceneSpec = { fractures: [transitionalVertebra()] };
 const castellvi = (type: CastellviType): SceneSpec => ({ fractures: castellviVertebra(type) });
+const roussouly = (type?: RoussoulyType): SceneSpec => ({ ...(type && { pose: roussoulyPose(type) }), overlays: ["pelvic", "lordosis"] });
+const lenke = (type?: LenkeType): SceneSpec => ({ ...(type && { pose: lenkePose(type), tint: lenkeTint(type) }), overlays: ["coronal"] });
 const TRANSITIONAL_FOCUS = ["L4_sup_ant", "L5_spinous", "S1_sup_ant", "transsacral_screw_L", "transsacral_screw_R"];
 const BAASTRUP: SceneSpec = {
   pose: mergePoses(discHeight("L4", -0.4), { joints: { L4: { flexion: -4.5 } } }),
@@ -1315,6 +1317,68 @@ export const THORACOLUMBAR: ScenarioDef[] = [
         "Back pain often has another source, so disc and facet joint pain are ruled out first",
         "The laminae and facet joints are left untouched",
       ], steps: ["Remove the bursa between the spinous processes", "Trim the lower edge of the L4 spinous process", "Trim the upper edge of the L5 spinous process"], beforeLabel: "Before surgery", afterLabel: "Trimmed", assumptions: [STEP_ASSUMPTION_EN, "The loss of disc height and the extension", "The amount trimmed (about a third) and the direction of the cuts", "The supraspinous and interspinous ligaments and their repair are not drawn"] },
+  },
+  {
+    id: "roussouly-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "global",
+    classification: true,
+    name_ja: "Roussouly 分類 (立位の矢状面の形)",
+    name_en: "Roussouly classification of standing sagittal alignment",
+    summary: "立ったときの背骨の形を、仙骨の傾き (SS) と腰の前弯の頂点の高さで 4 つに分ける。病気の分類ではなく、健康な人の中のちがいを表す。左から見た図 (画面の左が前)。",
+    points: ["1 型: SS が 35° 未満で、前弯の頂点は L5 の中央。前弯は短く、上に長い胸腰椎の後弯が続く", "2 型: SS が 35° 未満で、頂点は L4 の下の縁。前弯も後弯も浅い平らな背中", "3 型: SS が 35〜45° で、頂点は L4 の中央。釣り合いのよい形", "4 型: SS が 45° を超え、頂点は L3 の下の縁。前弯も後弯も深い", "健康な成人では 3 型が約半数 (49%) を占めた", "見る人による一致は高くない (評価者間の κ は 0.37〜0.43 の報告)", "1・2 型は骨盤の形の角 (PI) が小さい人に多い。PI の大きい 3A 型を分ける 5 型の版もある"],
+    groups: ALL,
+    hidden: ["femur_L", "femur_R", "hip_L"],
+    view: "left",
+    measures: m("SS", "PT", "LL", "TK", "SVA"),
+    before: roussouly(),
+    steps: () => ([1, 2, 3] as const).map(roussouly),
+    after: roussouly(4),
+    stepLabels: ["1 型", "2 型", "3 型", "4 型"],
+    beforeLabel: "もとのモデル",
+    afterLabel: "4 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "椎間ごとの曲がりと胸椎の後弯の大きさ。前弯の頂点と仙骨の傾きが型に合い、頭が骨盤の上に戻るように決めた", "骨盤の形 (PI) はどの型もモデルの 41.5° のまま。実際は 4 型の人ほど PI が大きいので、4 型の骨盤の傾き (PT) が不自然に小さく (負に) 出る"],
+    en: {
+      name: "Roussouly classification of standing sagittal alignment",
+      summary: "The shape of the standing spine is divided into four types by the sacral slope (SS) and the level of the lumbar apex. It describes variation among healthy people, not disease. Seen from the left, with the front of the body to the left.",
+      points: ["Type 1: SS under 35° with the apex at the middle of L5. The lordosis is short, below a long thoracolumbar kyphosis", "Type 2: SS under 35° with the apex at the base of L4. A flat back with shallow curves", "Type 3: SS of 35–45° with the apex at the middle of L4. A well-balanced shape", "Type 4: SS over 45° with the apex at the base of L3. Both curves are deep", "Type 3 made up about half (49%) of healthy adults", "Agreement between observers is limited (kappa of 0.37–0.43 in one study)", "Types 1 and 2 are common when the pelvic incidence (PI) is low. A five-type version separates type 3A"],
+      steps: ["Type 1", "Type 2", "Type 3", "Type 4"],
+      beforeLabel: "Original model",
+      afterLabel: "Type 4",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The bend at each level and the size of the thoracic kyphosis, chosen so that the apex and sacral slope fit the type and the head stays above the pelvis", "The pelvic incidence stays at the model's 41.5° in every type. In reality it is higher in type 4, so the pelvic tilt (PT) shown for type 4 is unnaturally low (negative)"],
+    },
+  },
+  {
+    id: "lenke-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "thoracic",
+    classification: true,
+    name_ja: "Lenke 分類 (思春期特発性側弯症のカーブの型)",
+    name_en: "Lenke classification of adolescent idiopathic scoliosis (curve types)",
+    summary: "思春期特発性側弯症を、硬くて戻らない (構築性の) カーブがどこにあるかで 6 つに分ける。後ろから見た図。色は構築性のカーブの頂点のまわりで、緑が上位胸椎、黄が主胸椎、青が胸腰椎・腰椎。",
+    points: ["1 型: 主胸椎だけが構築性", "2 型: 上位胸椎と主胸椎", "3 型: 主胸椎 (最も大きい) と胸腰椎・腰椎", "4 型: 3 つとも構築性", "5 型: 胸腰椎・腰椎だけ", "6 型: 胸腰椎・腰椎 (最も大きい) と主胸椎", "構築性とは、横に曲げて撮った X 線で 25° 以上残るカーブなど", "実際には、腰椎の修飾因子 (A〜C) と胸椎の後弯の修飾因子 (−・N・+) を組み合わせて書く", "固定する範囲を決めるために使い、構築性のカーブを固定に含めるのが原則"],
+    groups: ALL,
+    hidden: ["femur_L", "femur_R"],
+    view: "posterior",
+    measures: [L.coronalCobb("T5", "T11"), L.coronalCobb("T11", "L4")],
+    before: lenke(),
+    steps: () => ([1, 2, 3, 4, 5] as const).map(lenke),
+    after: lenke(6),
+    stepLabels: ["1 型: 主胸椎", "2 型: 上位胸椎も", "3 型: 腰椎も", "4 型: 3 つとも", "5 型: 腰椎だけ", "6 型: 腰椎が主"],
+    beforeLabel: "まっすぐな背骨",
+    afterLabel: "6 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "カーブの大きさ (32〜60°) と上下の端の高さ、向き (主胸椎は右凸)。構築性でない代償のカーブは描いていない", "横に曲げたときの硬さ、腰椎と胸椎の後弯の修飾因子は図にしていない"],
+    en: {
+      name: "Lenke classification of adolescent idiopathic scoliosis (curve types)",
+      summary: "Adolescent idiopathic scoliosis is divided into six types by where the stiff (structural) curves are. Seen from behind. Colors mark the apex of each structural curve: green for proximal thoracic, yellow for main thoracic and blue for thoracolumbar or lumbar.",
+      points: ["Type 1: only the main thoracic curve is structural", "Type 2: proximal thoracic and main thoracic", "Type 3: main thoracic (the largest) and thoracolumbar or lumbar", "Type 4: all three are structural", "Type 5: thoracolumbar or lumbar only", "Type 6: thoracolumbar or lumbar (the largest) and main thoracic", "A curve counts as structural when, for example, 25° or more remains on side-bending radiographs", "In practice the type is written with a lumbar modifier (A to C) and a thoracic kyphosis modifier (−, N or +)", "The type guides the levels to fuse; as a rule the structural curves are included"],
+      steps: ["Type 1: main thoracic", "Type 2: plus proximal", "Type 3: plus lumbar", "Type 4: all three", "Type 5: lumbar only", "Type 6: lumbar largest"],
+      beforeLabel: "Straight spine",
+      afterLabel: "Type 6",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The size of the curves (32–60°), their end levels and their direction (main thoracic to the right). Nonstructural compensatory curves are not drawn", "Stiffness on side bending and the lumbar and thoracic kyphosis modifiers are not shown"],
+    },
   },
   {
     id: "castellvi-classification",

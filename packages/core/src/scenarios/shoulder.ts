@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -151,6 +151,7 @@ const LABRUM_FOCUS = ["labrum1_L", "labrum9_L", "labrum19_L", "labrum28_L", "lat
 const SLAP_FOCUS = ["labrum1_L", "labrum7_L", "labrum19_L", "labrum30_L", "biceps_long3_L"];
 const slapTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true, torn: true }] };
 const snyder = (type?: 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", superior: true, ...(type && { snyder: type }) }] });
+const bigliani = (type: BiglianiType): SceneSpec => ({ soft: none, heading: -28, fractures: [biglianiAcromion("L", type)] });
 const labrumTorn: SceneSpec = { soft: none, heading: -28, jointLigaments: [{ kind: "labrum", side: "L", torn: true }] };
 const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
@@ -3230,6 +3231,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Decompressed",
       assumptions: ["The course and thickness of the nerve and where it divides (drawn along the posterior circumflex humeral artery)", "The position, width and number of the bands, and how far they shrink back after cutting", "Nerve recovery takes time. The picture shows a good result", "Skin and the retracted deltoid are not drawn"],
+    },
+  },
+  {
+    id: "bigliani-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Bigliani 分類 (肩峰の形、左)",
+    name_en: "Bigliani classification of acromion shape (left)",
+    summary: "肩峰の下の面の形を、横から見て 3 つに分ける。上腕骨と鎖骨を外し、左の肩甲骨を外側から見た図 (画面の左が前)。黄色が肩峰の前の部分。",
+    points: ["I 型: 平ら", "II 型: 骨頭に沿うように曲がる", "III 型: 前の端が鉤のように下へ出る", "はじめの報告では、腱板の全層断裂の約 70% に III 型がみられた", "その後の報告は分かれる。III 型と大きな断裂の関係を示すものも、関係がないとするものもある", "見る人によって型が分かれやすい (MRI で評価者間の κ は約 0.32)", "下へふくらむ形を IV 型として加えることもある"],
+    groups: GROUPS,
+    focus: [...IMPINGE_FOCUS, "glenoid_center_L"],
+    hidden: ["humerus_L", "clavicle_L", ...OTHER_SHOULDER],
+    view: "left",
+    measures: [],
+    before: bigliani(1),
+    steps: () => [bigliani(2)],
+    after: bigliani(3),
+    stepLabels: ["II 型: 曲がる", "III 型: 鉤状"],
+    beforeLabel: "I 型: 平ら",
+    afterLabel: "III 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "肩峰の前の端が下へ出る量 (II 型 6 mm、III 型 13 mm)。モデルの平らな肩峰を曲げて描いた"],
+    en: {
+      name: "Bigliani classification of acromion shape (left)",
+      summary: "The underside of the acromion is divided into three shapes on a side view. The left scapula is seen from the outer side with the humerus and clavicle removed, front to the left. Yellow marks the front of the acromion.",
+      points: ["Type I: flat", "Type II: curved, following the humeral head", "Type III: the front end hooks downward", "In the original series, about 70% of full-thickness cuff tears had a type III acromion", "Later reports disagree: some link type III to larger tears and others find no association", "Observers often disagree on the type (kappa of about 0.32 between observers on MRI)", "A downward-bulging shape is sometimes added as type IV"],
+      steps: ["Type II: curved", "Type III: hooked"],
+      beforeLabel: "Type I: flat",
+      afterLabel: "Type III",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the front of the acromion drops (6 mm in type II, 13 mm in type III), drawn by bending the model's flat acromion"],
     },
   },
   {
