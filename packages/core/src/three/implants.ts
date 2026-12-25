@@ -14,6 +14,7 @@ import { TUBE, type CutPlane } from "../deform";
 import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER_STRAPS } from "../fracture";
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
+import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type PiriformisState, TENDON_FROM, TENDON_STUMP } from "../piriformis";
 import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
@@ -1805,6 +1806,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "piriformis":
+        return this.addPiriformis(ctx, spec.side, spec.piriformis ?? "normal");
       case "hamstrings":
         return this.addHamstrings(ctx, spec.side, !!spec.torn, !!spec.moved);
       case "asisMuscles":
@@ -2673,6 +2676,43 @@ export class Implants {
       g.add(cylinderBetween(at(r + 1.8, u), at(r - 0.6, u), 3.2, this.materials.ti));
     }
     this.attach(ctx, bone, fromLocal(f, [0, 0, 0]), g);
+  }
+
+  /** 梨状筋と坐骨神経 (通り道は推定) */
+  private addPiriformis(ctx: SceneContext, side: Side, state: PiriformisState): void {
+    const f = limbAxes(ctx.atlas, `hip_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `piriformis-${side}`;
+    const belly = (q: MusclePoint[]): BellyPoint[] => q.map((m) => ({ ...m, p: v3(fromLocal(f, m.p)) }));
+    const part = (q: BellyPoint[], material: THREE.Material, name: string, grow = 1) => {
+      const mesh = new THREE.Mesh(bellyTube(q, v3(f.up), [2, 2], grow), material);
+      mesh.name = `${name}-${side}`;
+      g.add(mesh);
+    };
+    const path = belly(piriformisPath(state));
+    // 腱は筋腹の中で細くして、面が重ならないようにする
+    const inner = { ...path[TENDON_FROM - 1], w: path[TENDON_FROM - 1].w * 0.35, h: path[TENDON_FROM - 1].h * 0.35 };
+    part(path.slice(0, TENDON_FROM + 1), this.materials.muscle, "piriformis", 1.05);
+    if (state === "released") part(belly(TENDON_STUMP), this.materials.paleTendon, "piriformis-stump");
+    part([inner, ...path.slice(TENDON_FROM)], this.materials.paleTendon, "piriformis-tendon");
+    // 細かく刻んでおき、一部だけを重ねて描いても面がずれないようにする
+    const points = nervePath(state).map((p) => v3(fromLocal(f, p)));
+    const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
+    const nerve = Array.from({ length: (points.length - 1) * 8 + 1 }, (_, k): BellyPoint => {
+      const [a, t] = [Math.min(points.length - 2, Math.floor(k / 8)), k / 8 - Math.min(points.length - 2, Math.floor(k / 8))];
+      const [from, to] = [nerveSize(state, a), nerveSize(state, a + 1)];
+      return { p: curve.getPoint(k / ((points.length - 1) * 8)), w: from[0] + (to[0] - from[0]) * t, h: from[1] + (to[1] - from[1]) * t };
+    });
+    const strip = (q: BellyPoint[], material: THREE.Material, name: string, grow = 1) => {
+      const mesh = new THREE.Mesh(bellyTube(q, v3(f.left), [2, 2], grow), material);
+      mesh.name = `${name}-${side}`;
+      g.add(mesh);
+    };
+    strip(nerve, this.materials.nerve, "sciatic-nerve");
+    // 筋の下の縁から出る所の、刺激された神経
+    if (state === "tight") strip(nerve.slice(PINCH * 8 - 4, PINCH * 8 + 14), this.materials.inflamed, "irritated-nerve", 1.12);
+    this.attach(ctx, `hip_${side}`, ctx.local(`ischial_spine_${side}`), g);
   }
 
   /** ハムストリング (大腿二頭筋長頭・半腱様筋・半膜様筋) と坐骨神経。torn: 坐骨結節からはがれ、下へ縮む (通り道・太さ・縮む量は推定) */

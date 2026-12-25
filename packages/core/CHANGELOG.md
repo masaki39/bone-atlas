@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `piriformis-syndrome` and `piriformis-release`: `jointLigaments` kind `piriformis` (`normal` / `tight` / `released`), drawn with the sciatic nerve.
 - `radial-club-hand` and `radial-club-hand-centralization`: `radialClubHand(side, stage)` and the `centralizationWire` implant.
 - `leg-length-discrepancy` and `percutaneous-epiphysiodesis`: `FractureSpec.stretch` changes bone length, `shortLeg(side, mm)`, the `epiphysiodesisScrews` implant and the `legLength` overlay.
 - `acl-graft-failure` and `acl-revision-two-stage`: the `aclRevision` joint ligament draws the old, widened tunnels, the torn graft and the bone graft.
