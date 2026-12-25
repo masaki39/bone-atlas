@@ -3578,7 +3578,7 @@ export class Implants {
   private addKneeEffusion(ctx: SceneContext, side: Side): void {
     const f = limbAxes(ctx.atlas, `femur_${side}`);
     if (!f) return;
-    const material = Object.assign(this.materials.inflamed.clone(), { transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide });
+    const material = Object.assign(this.materials.inflamed.clone(), { transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 断面の骨の面に、袋の縁が線になって出ないように奥へずらす
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);

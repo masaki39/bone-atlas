@@ -1,3 +1,4 @@
+import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
 import { stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
@@ -56,6 +57,9 @@ const looseKnee = (stage: "loose" | "open" | "revised"): SceneSpec => ({ fractur
 const LOOSE_KNEE: SceneSpec = { ...looseKnee("loose"), ghost: ["tibia_L"], implants: [{ kind: "tibialKeel", side: "L", loose: true }], jointLigaments: [{ kind: "keelMembrane", side: "L" }] };
 const POUCH_FOCUS = ["femoral_canal4_L", "lateral_epicondyle_L", "medial_epicondyle_L", "fibular_head_L"];
 /** 滑膜骨軟骨腫症 (左膝) の病期 */
+/** 血友病性関節症の膝 (左)。前額断で、正面の X 線のように見せる */
+const HEMO_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "guided_growth_screw1_L", "fibular_head_L"];
+const hemo = (stage: HilgartnerStage): SceneSpec => ({ soft: none, showResected: false, fractures: hemophilicKnee("L", stage), ...(stage && { jointLigaments: [{ kind: "kneeEffusion", side: "L" }] }) });
 const tgct = (tumor: TgctState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "tgct", side: "L", tumor }] });
 const chondromatosis = (stage: MilgramStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "synovialChondromatosis", side: "L", stage }] });
 const INFECTED_KNEE: SceneSpec = { ...replacedKnee("implant"), jointLigaments: [{ kind: "kneeEffusion", side: "L" }] };
@@ -4320,6 +4324,55 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery (stage 2)",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The number, size and position of the nodules and loose bodies", "A thin film is left to show where the joint pouch is after the synovium is removed. The arthroscope and portals are not drawn"],
+    },
+  },
+  {
+    id: "hemophilic-arthropathy-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    classification: true,
+    name_ja: "血友病性関節症の Arnold–Hilgartner 分類 (左膝)",
+    name_en: "Arnold–Hilgartner classification of hemophilic arthropathy (left knee)",
+    summary: "血友病で関節の中の出血をくり返すと、滑膜が腫れ、軟骨と骨が壊れていく。X 線の変化で 0〜V 期に分ける。左膝を縦に切り、前から見た図。暗い赤が血のたまった関節の袋と、骨の中の嚢胞。",
+    points: [
+      "I 期: 骨は正常で、関節のまわりが腫れる。II 期: 骨が薄くなり、骨端が大きく育つ",
+      "III 期: 軟骨の下に嚢胞ができる。関節のすき間は保たれるか、わずかに狭い",
+      "IV 期: 軟骨が壊れて、すき間が狭くなる。V 期: 関節が固まり、形がくずれる",
+      "膝では、顆間窩が広がり、膝蓋骨が角ばるのが特徴",
+      "足りない凝固因子を定期的に補い、出血を防ぐことが大切。変化が X 線に出てから始めた関節は、進みやすかった",
+      "出血をくり返すときは滑膜の切除、末期には人工膝関節を考える。どちらも凝固因子を補いながら行う",
+      "見る人による違いがあり、2 人の医師の一致は κ 0.40 (末期の膝での報告)",
+    ],
+    groups: GROUPS,
+    hidden: RIGHT_KNEE,
+    focus: HEMO_FOCUS,
+    section: { landmark: "knee_center_L", plane: "coronal", offset: -2, fill: true },
+    view: "anterior",
+    measures: [],
+    before: hemo(0),
+    steps: () => ([1, 2, 3, 4] as const).map(hemo),
+    after: hemo(5),
+    stepLabels: ["I 期: 軟部組織の腫れ", "II 期: 骨端が大きくなる", "III 期: 軟骨の下の嚢胞、顆間窩の広がり", "IV 期: すき間が狭くなる", "V 期: 関節がくずれる"],
+    beforeLabel: "正常 (0 期)",
+    afterLabel: "V 期",
+    assumptions: ["分類の段階を並べて見せるための図で、どの関節も V 期まで進むという意味ではない", "嚢胞の数・大きさ・位置、骨端の太り (約 13%)、顆間窩の広がり、すき間の狭まりと、V 期の傾きとずれ", "骨が薄くなる変化、軟骨と半月板、膝蓋骨の変化は描いていない"],
+    en: {
+      name: "Arnold–Hilgartner classification of hemophilic arthropathy (left knee)",
+      summary: "Repeated bleeding into a joint in hemophilia inflames the synovium and destroys cartilage and bone. X-ray changes are graded from stage 0 to V. The left knee is cut in the frontal plane and seen from the front. Dark red marks the blood-filled joint and cysts in the bone.",
+      points: [
+        "Stage I: the bones are normal but the soft tissue is swollen. Stage II: the bone thins and the epiphyses overgrow",
+        "Stage III: cysts form under the cartilage. The joint space is preserved or slightly narrow",
+        "Stage IV: the cartilage is destroyed and the space narrows. Stage V: the joint stiffens and loses its shape",
+        "In the knee, a widened intercondylar notch and a squared patella are characteristic",
+        "Regular replacement of the missing clotting factor prevents bleeding. Joints that already had X-ray changes when it was started were more likely to progress",
+        "Synovectomy is considered for repeated bleeding and knee replacement for end-stage disease, both with clotting factor cover",
+        "Observers differ: agreement between two doctors was κ 0.40 in a study of end-stage knees",
+      ],
+      steps: ["Stage I: soft tissue swelling", "Stage II: overgrown epiphyses", "Stage III: subchondral cysts and a wide notch", "Stage IV: narrowed joint space", "Stage V: disorganized joint"],
+      beforeLabel: "Normal (stage 0)",
+      afterLabel: "Stage V",
+      assumptions: ["The stages are shown side by side; not every joint progresses to stage V", "The number, size and position of the cysts, the overgrowth of the epiphyses (about 13%), the widening of the notch, the narrowing, and the tilt and shift in stage V", "Thinning of the bone, the cartilage and menisci, and changes in the patella are not drawn"],
     },
   },
   {
