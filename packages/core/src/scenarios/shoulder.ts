@@ -1,3 +1,4 @@
+import type { GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
@@ -160,6 +161,8 @@ const enFace: SceneSpec = { soft: none, heading: -28, showResected: false };
 
 /** 腱板: 鎖骨を隠し、肩甲骨を透かして、肩峰の下の腱を見せる */
 const CUFF_FOCUS = ["supraspinatus3_L", "supraspinatus10_L", "acromion_inferior_L", "cuff_lateral1_L"];
+/** Goutallier 分類 (左)。肩甲骨が Y の字に見える輪切りに棘上筋を描く */
+const goutallier = (stage: GoutallierStage): SceneSpec => ({ soft: none, implants: [{ kind: "cuffSection", stage }] });
 const CUFF_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["scapula_L"] };
 /** 修復術では、上腕骨も透かして骨の中のアンカーを見せる */
 const CUFF_GHOST = ["scapula_L", "humerus_L"];
@@ -2206,6 +2209,39 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before treatment",
       afterLabel: "After lavage",
       assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the deposit, and how much remains", "The direction and thickness of the needle (drawn thicker so that it can be seen)", "The ultrasound probe and the injection are not drawn"],
+    },
+  },
+  {
+    id: "goutallier-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Goutallier 分類 (腱板の筋の脂肪変性、左)",
+    name_en: "Goutallier classification of fatty change in the rotator cuff (left)",
+    summary: "腱板が切れたあとに、筋がどれだけ脂肪に置き換わったかを 0〜4 に分ける。肩甲骨が Y の字に見える輪切りを外側から見た図 (左が前)。赤が棘上筋、黄色が脂肪。",
+    points: ["0: 脂肪なし", "1: 脂肪がすじ状に入る", "2: 脂肪はあるが、筋のほうが多い", "3: 筋と脂肪が同じくらい", "4: 脂肪のほうが多い", "3 以上は、腱板修復の相対的な禁忌と考える人が多い", "もとは CT の分類 (1994) で、今は MRI の斜矢状断で読むことが多い。読み手の間の一致は調査で差が大きい (κ = 0.18〜0.63)"],
+    groups: GROUPS,
+    focus: ["supraspinatus3_L", "scapular_plate3_L", "supraspinatus5_L", "ac_spur_acromion_L"],
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    section: { landmark: "scapular_plate1_tip_L", offset: 0, plane: "sagittal", fill: true },
+    view: "left",
+    measures: [],
+    before: goutallier(0),
+    steps: () => ([1, 2, 3] as const).map(goutallier),
+    after: goutallier(4),
+    stepLabels: ["1: すじ状の脂肪", "2: 筋のほうが多い", "3: 同じくらい", "4: 脂肪のほうが多い"],
+    beforeLabel: "0: 脂肪なし",
+    afterLabel: "4: 脂肪のほうが多い",
+    assumptions: ["段階を並べて見せるための図で、どの例もこの順に最後まで進むという意味ではない", "断面で脂肪が占める割合 (10%・30%・50%・70%) と、筋の束の並び方", "棘上筋だけを描いた。筋がやせて小さくなる様子は描いていない"],
+    en: {
+      name: "Goutallier classification of fatty change in the rotator cuff (left)",
+      summary: "The amount of fat replacing the muscle of a torn rotator cuff is staged from 0 to 4. The shoulder blade is cut where it looks like the letter Y and seen from the outer side, with the front at the left. Red is the supraspinatus muscle and yellow is fat.",
+      points: ["Stage 0: no fat", "Stage 1: streaks of fat", "Stage 2: fat is present, but there is more muscle", "Stage 3: equal amounts of muscle and fat", "Stage 4: more fat than muscle", "Stage 3 or higher is commonly regarded as a relative contraindication to cuff repair", "It began as a CT classification (1994) and is now mostly read on oblique sagittal MRI. Agreement between readers varies widely among studies (κ = 0.18 to 0.63)"],
+      steps: ["Stage 1: streaks of fat", "Stage 2: more muscle than fat", "Stage 3: equal", "Stage 4: more fat than muscle"],
+      beforeLabel: "Stage 0: no fat",
+      afterLabel: "Stage 4: more fat than muscle",
+      assumptions: ["The stages are shown side by side; not every case passes through all of them", "The share of fat in the section (10, 30, 50 and 70%) and the pattern of the muscle bundles", "Only the supraspinatus is drawn. Shrinkage of the muscle is not shown"],
     },
   },
   {

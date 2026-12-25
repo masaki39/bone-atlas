@@ -1,3 +1,4 @@
+import type { SchizasGrade } from "../crossSection";
 import { ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN, withRoots } from "./roots";
 import type { SceneSpec } from "../scene";
 import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
@@ -37,7 +38,43 @@ const septicFacet = (cleared = false): SceneSpec => withRoots({
 const FACET_WINDOW: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminotomy", side: "L", part: "inferior" }, { bone: "L5", kind: "laminotomy", side: "L", part: "superior" }];
 const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: ["L4"], view: "superior", section: { landmark: "L4_inf_post", offset: 1, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
 
+/** Schizas 分類。L4/5 の輪切りに硬膜管を描く */
+const schizas = (grade: SchizasGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "canalSection", grade }] });
+
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "schizas-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Schizas 分類 (腰部脊柱管狭窄、L4/5 水平断)",
+    name_en: "Schizas classification of lumbar canal stenosis (axial, L4/5)",
+    summary: "MRI の水平断で、硬膜管の中の馬尾の根と脳脊髄液の見え方、後ろの脂肪の有無から、中心管の狭窄を A〜D に分ける。L4/5 の輪切りを上から見た図 (下が前)。水色が脳脊髄液、灰色が根、黄色が脂肪、茶色が黄色靱帯、緑が椎間板。",
+    points: ["グレード A: 脳脊髄液がはっきり見え、狭窄はないか軽い。根の並び方でさらに A1〜A4 に分ける", "グレード B (中等度): 根が硬膜管の全体を埋めるが、1 本ずつ見分けられる。脳脊髄液が残り、粒状に見える", "グレード C (重度): 根を見分けられず、脳脊髄液も見えない。後ろの脂肪は残る", "グレード D (最重度): C に加えて、後ろの脂肪も消える", "面積ではなく見え方で決めるので、測らずに読める。16 人で読んだ調査の一致は、読み手の間で κ = 0.44、同じ人で 0.65", "見ているのは中心管だけ。外側陥凹や椎間孔の狭窄は別に確かめる"],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: ["L4_canal_post", "L4_inf_post", "L4_screw_entry_L", "L4_screw_entry_R"],
+    view: "superior",
+    section: { landmark: "L4_inf_post", offset: 1, fill: true },
+    measures: [],
+    before: schizas("A"),
+    steps: () => (["B", "C"] as const).map(schizas),
+    after: schizas("D"),
+    stepLabels: ["グレード B: 中等度", "グレード C: 重度", "グレード D: 最重度"],
+    beforeLabel: "グレード A: 狭窄なし・軽度",
+    afterLabel: "グレード D: 最重度",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "硬膜管の大きさと形、根の数と太さ、黄色靱帯と椎間板の厚み。骨の隙間に合わせて描いた模式図", "仰向けの撮影で根が後ろへ沈む様子を A に描いた。A の 4 つの細かい型と、左右の根の枝分かれは描いていない"],
+    en: {
+      name: "Schizas classification of lumbar canal stenosis (axial, L4/5)",
+      summary: "On axial MRI, central canal stenosis is graded from A to D by how the nerve rootlets and cerebrospinal fluid look inside the dural sac and whether fat remains behind it. The spine is cut at L4/5 and seen from above, with the front at the bottom. Light blue is cerebrospinal fluid, gray the rootlets, yellow fat, brown the ligamentum flavum and green the disc.",
+      points: ["Grade A: cerebrospinal fluid is clearly visible, with no or minor stenosis. It is subdivided into A1 to A4 by how the rootlets lie", "Grade B (moderate): the rootlets fill the whole sac but can still be told apart. Some fluid remains, giving a grainy look", "Grade C (severe): the rootlets cannot be told apart and no fluid is visible, but fat remains behind the sac", "Grade D (extreme): as in C, and the fat behind the sac is gone too", "It relies on appearance, not area, so nothing has to be measured. Among 16 readers, agreement was κ = 0.44 between readers and 0.65 within a reader", "It looks only at the central canal. Lateral recess and foraminal stenosis must be checked separately"],
+      steps: ["Grade B: moderate", "Grade C: severe", "Grade D: extreme"],
+      beforeLabel: "Grade A: none or minor",
+      afterLabel: "Grade D: extreme",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The size and shape of the dural sac, the number and thickness of the rootlets, and the thickness of the ligamentum flavum and disc. It is a diagram fitted to the space between the bones", "Grade A shows the rootlets settling toward the back, as when lying supine. Its four subtypes and the nerve roots leaving the sac are not drawn"],
+    },
+  },
   {
     id: "spinal-epidural-hematoma",
     category: "disease",

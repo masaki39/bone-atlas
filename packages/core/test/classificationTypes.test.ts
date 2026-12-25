@@ -1,3 +1,4 @@
+import { canalSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
 import { haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
@@ -647,5 +648,20 @@ describe("型を並べる分類", () => {
   });
   it("Haraguchi 分類: II 型だけ骨片が 2 つ", () => {
     expect(([1, 2, 3] as const).map((t) => haraguchiFracture("L", t).fragments.filter((f) => f.tint).length)).toEqual([1, 2, 1]);
+  });
+  it("Schizas 分類: 硬膜管は A から D へ小さくなり、根は A と B だけで見分けられ、D だけ後ろの脂肪が消える", () => {
+    const all = (["A", "B", "C", "D"] as const).map(canalSection);
+    const area = all.map((x) => polygonArea(x.sac));
+    expect([...area].sort((a, b) => b - a)).toEqual(area);
+    expect(all.map((x) => x.rootlets.length > 0)).toEqual([true, true, false, false]);
+    for (const x of all) for (const p of x.rootlets) expect(inside(p, x.sac)).toBe(true);
+    // 硬膜管のすぐ後ろが、脂肪 (靱帯の外) か靱帯か
+    expect(all.map((x) => inside([-0.4, Math.min(...x.sac.map((p) => p[1])) - 0.8], x.flavum))).toEqual([false, false, false, true]);
+  });
+  it("Goutallier 分類: 筋の束の面積が、決めた脂肪の割合に合う", () => {
+    for (const t of [0, 1, 2, 3, 4] as const) {
+      const { fat, muscle } = supraspinatusSection(t);
+      expect(1 - muscle.reduce((a, c) => a + polygonArea(c), 0) / polygonArea(fat)).toBeCloseTo(GOUTALLIER_FAT[t], 5);
+    }
   });
 });
