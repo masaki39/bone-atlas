@@ -1750,7 +1750,7 @@ export class Implants {
       case "ccLigaments": {
         const f = limbAxes(ctx.atlas, `clavicle_${spec.side}`);
         if (!f) return;
-        for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
+        for (const s of SHOULDER_STRAPS[spec.kind]) this.addBand(ctx, `${spec.kind}-${s.name}`, s.bones, spec.side, spec.torn || spec.partial || (spec.conoidTorn && s.name === "conoid") ? [0.38, 0.6] : null, [s.front, s.back].map((l) => l.map((x) => v3(fromLocal(f, x)))) as [THREE.Vector3[], THREE.Vector3[]], [0.4, 1.8], undefined, false, spec.partial ? s.keep : null);
         return;
       }
       case "trapezius":

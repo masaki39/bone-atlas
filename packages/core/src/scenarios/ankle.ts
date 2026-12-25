@@ -1,4 +1,4 @@
-import { lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
+import { berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
@@ -111,6 +111,7 @@ const NAVICULAR_BODY_FOCUS = ["calcaneal_facet_L", "metatarsal1_base_L", "metata
 const navicularSplit: SceneSpec = { ...CUBOID, fractures: [navicularBodyFracture("L")], tint: { navicular_L: "#f2b8a0" } };
 const cuboidCrushed: SceneSpec = { ...CUBOID, fractures: cuboidNutcracker("L"), tint: { cuboid_L: "#f2b8a0" } };
 const MIDFOOT_FOCUS = ["calcaneal_ant_process_L", "metatarsal1_head_L", "tmt5_wire_entry_L", "metatarsal2_head_L"];
+const myerson = (type: MyersonType): SceneSpec => ({ ...MIDFOOT, fractures: myersonInjury("L", type) });
 const midfootBroken: SceneSpec = { ...MIDFOOT, fractures: lisfrancInjury("L", { lateral: 6, dorsal: 3, abduction: 6 }) };
 const TMT_SCREW: ImplantSpec = { kind: "lisfrancScrew", side: "L" };
 const TMT_PLATES: ImplantSpec[] = ([2, 3] as const).map((ray) => ({ kind: "tmtPlate", side: "L", ray }));
@@ -202,6 +203,7 @@ const TALAR_BODY_FIXED: ImplantSpec[] = ([1, 2] as const).map((index) => ({ kind
 
 /** 距骨滑車の骨軟骨損傷 (右)。脛骨と腓骨を外して上から見る / 前額断で、内果の骨切りと移植の深さを見る */
 const DOME: SceneSpec = { soft: none, showResected: false };
+const berndt = (stage: 1 | 2 | 3 | 4): SceneSpec => ({ ...DOME, fractures: berndtHartyLesion("R", stage) });
 const DOME_FOCUS = ["ankle_wear_dome_R", "medial_malleolus_R", "lateral_malleolus_R", "talar_medial_screw_entry_R", "calcaneal_facet_R"];
 const dome = (...a: Parameters<typeof talarDomeLesion> extends [unknown, ...infer R] ? R : never): SceneSpec => ({ ...DOME, fractures: talarDomeLesion("R", ...a) });
 /** 病巣の中心を通る前額断 */
@@ -253,6 +255,7 @@ const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles",
 /** ピロン骨折 (左)。前から見る。固定した図では、下腿の創外固定まで入れる */
 const PILON: SceneSpec = { soft: none, heading: 8 };
 const PILON_FOCUS = ["fibular_plate1_L", "lateral_malleolus_L", "medial_malleolus_L"];
+const ruedi = (type: 1 | 2 | 3): SceneSpec => ({ ...PILON, fractures: ruediAllgowerFracture("L", type) });
 const pilonBroken: SceneSpec = { ...PILON, fractures: pilonFracture("L", { impaction: 8, gap: 5 }) };
 /** 引いて長さが戻った状態。関節面の骨片はまだ開いている */
 const PILON_PULLED = pilonFracture("L", { gap: 2.5 });
@@ -786,6 +789,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture lines and the movement of the fragment (7° of external rotation, 2.5 mm backward and so on)", TEEN_BONES[1], "The fibula is assumed to be unbroken and to move with the fragment"],
+    },
+  },
+  {
+    id: "ruedi-allgower-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Rüedi–Allgöwer 分類 (ピロン骨折、左)",
+    name_en: "Rüedi–Allgöwer classification of pilon fractures (left)",
+    summary: "脛骨の天蓋 (足関節の荷重面) に及ぶ骨折を、関節面のずれと粉砕で 3 つに分ける。左の足首を前から見た図。色は骨片の違いを示す。",
+    points: ["I 型: 関節面に骨折線が入るが、ずれがない", "II 型: 関節面がずれるが、粉砕はない", "III 型: 関節面がずれて砕け、骨幹端へめり込む", "I 型は軸方向の力が小さい回旋の損傷に多く、III 型は高い所からの転落などの強い軸圧で起こる", "1979 年に発表された。スキーなど、回旋による損傷がもとになっている", "評価者の間の一致は中くらい。CT が広まり、いまは AO/OTA 分類もよく使われる"],
+    groups: GROUPS,
+    focus: PILON_FOCUS,
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: PILON,
+    steps: () => ([1, 2] as const).map(ruedi),
+    after: ruedi(3),
+    stepLabels: ["I 型: ずれなし", "II 型: ずれあり", "III 型: 粉砕とめり込み"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型: 粉砕とめり込み",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置。内側・前外側・後外側の 3 つに割れる典型的な形で描いた", "骨片が開く量 (II 型・III 型で 5〜6 mm 相当) と、III 型で足が上がる量 (10 mm)。I 型は線が見えるように、わずかにあけた", "III 型の砕け方は一例。腓骨の骨折は III 型だけに描いたが、ほかの型でも起こりうる"],
+    en: {
+      name: "Rüedi–Allgöwer classification of pilon fractures (left)",
+      summary: "Fractures of the tibial plafond, the weight-bearing surface of the ankle, are divided into three types by displacement and comminution of the joint surface. The left ankle is seen from the front; each color is a separate fragment.",
+      points: ["Type I: the fracture enters the joint surface but is not displaced", "Type II: the joint surface is displaced but not comminuted", "Type III: the joint surface is displaced, comminuted and driven up into the metaphysis", "Type I is typical of rotational injuries with little axial load; type III follows strong axial loading, such as a fall from a height", "It was published in 1979 and was based on rotational injuries such as those from skiing", "Agreement between observers is moderate. With CT now routine, the AO/OTA system is also widely used"],
+      steps: ["Type I: not displaced", "Type II: displaced", "Type III: comminuted, impacted"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III: comminuted, impacted",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the fracture lines, drawn in the typical pattern of medial, anterolateral and posterolateral fragments", "How far the fragments open (about 5–6 mm in types II and III) and how far the foot moves up in type III (10 mm). In type I a slight gap is left so that the lines can be seen", "The pattern of comminution in type III is one example. The fibular fracture is drawn only in type III but can occur in the other types"],
     },
   },
   {
@@ -2057,6 +2092,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "myerson-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Hardcastle–Myerson 分類 (リスフラン損傷、左)",
+    name_en: "Hardcastle–Myerson classification of Lisfranc injuries (left)",
+    summary: "足根中足関節 (リスフラン関節) の脱臼骨折を、ずれた列とその向きで分ける。左足を上から見た図 (上がつま先)。黄色が外側へ、青が内側へずれた列。",
+    points: ["A 型 (全体の不適合): 第1〜5 列がまとまって同じ向きへずれる", "B 型 (部分的な不適合): 一部の列だけがずれる。B1 は第1列が内側へ、B2 は第2〜5 列のどれかが外側へ", "C 型 (分散型): 第1列は内側へ、外側の列は外側へ分かれる。C1 は一部の列、C2 はすべての列", "1982 年に Hardcastle が A〜C に分け、1986 年に Myerson が細分した", "手術をした例をまとめた文献レビューでは、B 型が 70% と最も多い", "ずれの小さい損傷は分けにくく、型だけで成績は予測しにくい"],
+    groups: GROUPS,
+    focus: MIDFOOT_FOCUS,
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: MIDFOOT,
+    steps: () => (["A", "B1", "B2", "C1"] as const).map(myerson),
+    after: myerson("C2"),
+    stepLabels: ["A 型: すべて同じ向き", "B1 型: 第1列が内側へ", "B2 型: 外側の列が外へ", "C1 型: 分かれる (一部)", "C2 型: 分かれる (すべて)"],
+    beforeLabel: "受傷前",
+    afterLabel: "C2 型: 分かれる (すべて)",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "列がずれる量 (外側へ 4.5〜7 mm、内側へ 8 mm、背側へ 2〜3 mm) と開く角度 (3〜5°)", "A 型は外側へずれるものを、B2 型は第2〜5 列すべて、C1 型は第1〜3 列がずれるものを例に描いた", "一緒に起こる骨折 (第2中足骨の基部、楔状骨、立方骨) と靱帯は描いていない"],
+    en: {
+      name: "Hardcastle–Myerson classification of Lisfranc injuries (left)",
+      summary: "Fracture-dislocations of the tarsometatarsal (Lisfranc) joints are grouped by which rays are displaced and in which direction. The left foot is seen from above, toes at the top. Rays displaced outward are yellow; those displaced inward are blue.",
+      points: ["Type A (total incongruity): all five rays shift together in one direction", "Type B (partial incongruity): only some rays shift. In B1 the first ray moves inward; in B2 one or more of the second to fifth rays move outward", "Type C (divergent): the first ray moves inward and the lateral rays outward. C1 involves some of the rays, C2 all of them", "Hardcastle described types A to C in 1982, and Myerson added the subtypes in 1986", "In a literature review of surgically treated injuries, type B was the most common (70%)", "Subtle injuries are hard to place in this system, and the type alone predicts the outcome poorly"],
+      steps: ["Type A: all one way", "Type B1: first ray inward", "Type B2: lateral rays outward", "Type C1: divergent, partial", "Type C2: divergent, total"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type C2: divergent, total",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the rays shift (4.5–7 mm outward, 8 mm inward, 2–3 mm upward) and the angle at which they open (3–5°)", "Type A is drawn with outward displacement, B2 with all of the second to fifth rays and C1 with the first to third rays displaced", "Associated fractures (second metatarsal base, cuneiforms, cuboid) and the ligaments are not drawn"],
+    },
+  },
+  {
     id: "lisfranc-injury",
     category: "trauma",
     topic: "injury",
@@ -2830,6 +2897,39 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The implant has the same shape as the original talus of this model", "The preoperative collapse (4 mm). Divided ligaments and cartilage are not drawn"],
+    },
+  },
+  {
+    id: "berndt-harty-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Berndt–Harty 分類 (距骨滑車の骨軟骨損傷、右)",
+    name_en: "Berndt–Harty classification of osteochondral lesions of the talus (right)",
+    summary: "距骨の滑車の骨軟骨損傷を、かけらがどれだけ離れたかで分ける。右の距骨の内側の病巣を通る前額断を、前から見た図。紫が傷んだ所。",
+    points: ["I 期: 軟骨の下の骨が小さく圧迫される", "II 期: かけらの一部が離れる", "III 期: かけらが完全に離れるが、床の中にとどまる", "IV 期: かけらが床から外れて動く", "1959 年に単純 X 線をもとに作られた。あとから、骨の中の嚢胞を V 期として加えた分類もある", "I・II 期と内側の III 期は保存治療、外側の III 期と IV 期は手術、という使い分けが提案されてきた"],
+    groups: GROUPS,
+    focus: DOME_FOCUS,
+    hidden: [...TALUS_HIDDEN, "tibia_R", "fibula_R"],
+    view: "anterior",
+    section: DOME_SECTION,
+    measures: [],
+    before: DOME,
+    steps: () => ([1, 2, 3] as const).map(berndt),
+    after: berndt(4),
+    stepLabels: ["I 期: 圧迫", "II 期: 一部が離れる", "III 期: 離れたが動かない", "IV 期: 外れて動く"],
+    beforeLabel: "損傷なし",
+    afterLabel: "IV 期: 外れて動く",
+    assumptions: ["分類の段階を並べた図で、必ずこの順に進むという意味ではない", "病巣の大きさ (直径 11 mm)・深さと位置 (滑車の内側)", "沈む量 (1.5 mm)、傾き (13°)、IV 期でかけらが動く向きと量。見やすいように、断面の中で上へ外した", "脛骨と腓骨は外してある。軟骨と骨は分けて描いていない"],
+    en: {
+      name: "Berndt–Harty classification of osteochondral lesions of the talus (right)",
+      summary: "Osteochondral lesions of the talar dome are graded by how far the fragment has separated. This is a coronal section through a lesion on the inner side of the right talus, seen from the front. The damaged area is purple.",
+      points: ["Stage I: a small area of bone under the cartilage is compressed", "Stage II: the fragment is partly detached", "Stage III: the fragment is completely detached but stays in its bed", "Stage IV: the fragment has moved out of its bed", "It was published in 1959 and was based on plain radiographs. Later authors added a stage V for cysts in the underlying bone", "Conservative treatment has been suggested for stages I and II and for medial stage III lesions, and surgery for lateral stage III and for stage IV lesions"],
+      steps: ["Stage I: compression", "Stage II: partly detached", "Stage III: detached, in place", "Stage IV: displaced"],
+      beforeLabel: "No lesion",
+      afterLabel: "Stage IV: displaced",
+      assumptions: ["The stages are shown side by side; a lesion does not always pass through them in this order", "The size (11 mm across), depth and position of the lesion (inner side of the dome)", "The depth of compression (1.5 mm), the tilt (13°) and the direction and distance the fragment moves in stage IV. It is lifted upward within the section so that it can be seen", "The tibia and fibula are removed. Cartilage and bone are not drawn separately"],
     },
   },
   {

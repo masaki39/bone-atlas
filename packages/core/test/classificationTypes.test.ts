@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { badoFracture, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { acromiohumeralDistance, meyerdingGrade, slipPercent } from "../src/measures";
 import { SCENARIO_BY_ID, scenarioStages } from "../src/scenarios";
@@ -203,5 +203,33 @@ describe("型を並べる分類", () => {
   it("Tile 分類: 上へずれるのは C 型だけで、C3 は両側", () => {
     const up = (t: "A" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3") => tileInjury(t).filter((f) => f.bone.startsWith("hip") && f.fragments.some((x) => (x.shift?.[1] ?? 0) > 10)).length;
     expect((["A", "B1", "B2", "B3", "C1", "C2", "C3"] as const).map(up)).toEqual([0, 0, 0, 0, 1, 1, 2]);
+  });
+  it("Hardcastle–Myerson 分類: C 型だけ内側と外側へ分かれ、A 型と C2 型は 5 列すべてが動く", () => {
+    const types = ["A", "B1", "B2", "C1", "C2"] as const;
+    const both = types.filter((t) => MYERSON_RAYS[t].medial.length && MYERSON_RAYS[t].lateral.length);
+    expect(both).toEqual(["C1", "C2"]);
+    expect(types.map((t) => myersonInjury("L", t).filter((f) => f.bone.startsWith("metatarsal")).length)).toEqual([5, 1, 4, 3, 5]);
+  });
+  it("Rüedi–Allgöwer 分類: 骨片が増えて足が上がるのは III 型だけ", () => {
+    const f = ([1, 2, 3] as const).map((t) => ruediAllgowerFracture("L", t));
+    expect(f.map((x) => x.length > 1)).toEqual([false, false, true]);
+    expect(f.map((x) => x[0].fragments.length)).toEqual([4, 4, 6]);
+  });
+  it("Berndt–Harty 分類: 床との間にすき間を作るのは III・IV 期だけ", () => {
+    expect(([1, 2, 3, 4] as const).map((t) => berndtHartyLesion("R", t)[0].fragments.some((x) => x.removed))).toEqual([false, false, true, true]);
+  });
+  it("Jakob 分類: II 期のずれは 2〜4 mm、III 期は 4 mm 超で回転する", () => {
+    expect(JAKOB[2].out).toBeGreaterThanOrEqual(2);
+    expect(JAKOB[2].out).toBeLessThanOrEqual(4);
+    expect(JAKOB[3].out).toBeGreaterThan(4);
+    expect(jakobFracture("L", 2).fragments[0].rotate?.[2] ?? 0).toBeCloseTo(0);
+    expect(Math.abs(jakobFracture("L", 3).fragments[0].rotate?.[2] ?? 0)).toBeGreaterThan(30);
+  });
+  it("鎖骨遠位端の Neer 分類: 折れる位置が、鎖骨側の靱帯の付着と合う", () => {
+    const [trapezoid, conoid] = SHOULDER_STRAPS.ccLigaments.map((s) => [s.front, s.back].map((l) => l[l.length - 1][0]));
+    expect(DISTAL_CLAVICLE_LEVEL.IIA).toBeLessThan(Math.min(...conoid));
+    expect(DISTAL_CLAVICLE_LEVEL.IIB).toBeGreaterThan(Math.max(...conoid));
+    expect(DISTAL_CLAVICLE_LEVEL.IIB).toBeLessThan(Math.min(...trapezoid));
+    for (const t of ["I", "IIC", "V"] as const) expect(DISTAL_CLAVICLE_LEVEL[t]).toBeGreaterThan(Math.max(...trapezoid));
   });
 });

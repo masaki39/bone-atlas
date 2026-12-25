@@ -1,5 +1,5 @@
 import type { OlecranonBursaState } from "../olecranonBursa";
-import { mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
+import { jakobFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
@@ -79,6 +79,7 @@ const CHILD_EN = "The model is an adult bone. It is larger than a child's and do
 
 /** 小児の上腕骨外側顆骨折 (左)。前から見る */
 const CONDYLE_FOCUS = ["olecranon_tip_L", "dh_lateral_plate5_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "olecranon_band8_L"];
+const jakob = (stage: 1 | 2 | 3): SceneSpec => ({ soft: none, fractures: [jakobFracture("L", stage)] });
 const condyleBroken: SceneSpec = { soft: none, fractures: [lateralCondyleFracture("L", { out: 11, down: 0, front: 3, turn: 35 })] };
 
 /** 小児の上腕骨内側上顆骨折 (左)。内側の斜め前から見る */
@@ -585,6 +586,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, CHILD_EN, "The angle (30°) and level of the wedge, drawn as restoring the alignment of the other elbow", "The entry points, directions, thickness and number of the wires. Plates, or screws with a wire loop, are also used"],
+    },
+  },
+  {
+    id: "jakob-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Jakob 分類 (小児の上腕骨外側顆骨折、左)",
+    name_en: "Jakob classification of lateral condyle fractures in children (left)",
+    summary: "小児の上腕骨外側顆骨折を、骨片のずれと回転で 3 つに分ける。左肘を前から見た図。黄色が外側顆の骨片。",
+    points: ["I 期: ずれが 2 mm 未満。関節面の軟骨がつながっていて、蝶番のように支える", "II 期: ずれが 2〜4 mm。骨片は回転していない", "III 期: ずれが 4 mm を超え、骨片が回転して関節面が合わなくなる", "2 mm を超えてずれた骨折は、手術が選ばれることが多い", "骨折線が通る場所で分ける Milch 分類は、治療の決め手になりにくいとされる", "III 期の境を 2 mm とする文献もある。数値はどの定義かを確かめて使う"],
+    groups: GROUPS,
+    focus: CONDYLE_FOCUS,
+    hidden: UCL_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => ([1, 2] as const).map(jakob),
+    after: jakob(3),
+    stepLabels: ["I 期: 2 mm 未満", "II 期: 2〜4 mm", "III 期: 4 mm 超、回転"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 期: 4 mm 超、回転",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き。I 期の線は、関節の手前で止めて描いた", "骨片が動く量 (II 期 3 mm、III 期 10 mm) と回転の角度 (55°)", "骨は大人のモデル。子どもでは骨端の多くが軟骨で、X 線には骨片の一部しか写らない"],
+    en: {
+      name: "Jakob classification of lateral condyle fractures in children (left)",
+      summary: "Lateral condyle fractures of the humerus in children are divided into three stages by displacement and rotation of the fragment. The left elbow is seen from the front; the lateral condyle fragment is yellow.",
+      points: ["Stage I: displaced less than 2 mm. The joint cartilage is intact and acts as a hinge", "Stage II: displaced 2–4 mm without rotation of the fragment", "Stage III: displaced more than 4 mm, with a rotated fragment and an incongruent joint", "Surgery is often chosen when displacement exceeds 2 mm", "The Milch classification, based on where the fracture line runs, is considered less helpful for deciding treatment", "Some papers put the limit for stage III at 2 mm, so check which definition is in use"],
+      steps: ["Stage I: under 2 mm", "Stage II: 2–4 mm", "Stage III: over 4 mm, rotated"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Stage III: over 4 mm, rotated",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture line. In stage I the line is drawn to stop short of the joint", "How far the fragment moves (3 mm in stage II, 10 mm in stage III) and its rotation (55°)", "The model is an adult bone. In children much of the end of the bone is cartilage, so radiographs show only part of the fragment"],
     },
   },
   {

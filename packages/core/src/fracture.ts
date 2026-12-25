@@ -5815,6 +5815,91 @@ export function tileInjury(type: TileType): FractureSpec[] {
   }
 }
 
+// ------------------------------------------------------------ リスフラン・ピロン・鎖骨遠位端・外側顆・距骨滑車の分類
+
+export type MyersonType = "A" | "B1" | "B2" | "C1" | "C2";
+/** リスフラン損傷の分類の図の色: 外側へずれた列と、内側へずれた列 */
+export const MYERSON_TINT = { lateral: "#e9b949", medial: "#5fa8d3" } as const;
+/** 各型で内側・外側へずれる列 */
+export const MYERSON_RAYS: Record<MyersonType, { medial: number[]; lateral: number[] }> = {
+  A: { medial: [], lateral: [1, 2, 3, 4, 5] },
+  B1: { medial: [1], lateral: [] },
+  B2: { medial: [], lateral: [2, 3, 4, 5] },
+  C1: { medial: [1], lateral: [2, 3] },
+  C2: { medial: [1], lateral: [2, 3, 4, 5] },
+};
+/** リスフラン損傷の Hardcastle–Myerson 分類。A: すべてが同じ向き、B: 一部だけ、C: 内側と外側に分かれる。動く量は推定 */
+export function myersonInjury(side: Side, type: MyersonType): FractureSpec[] {
+  const frame = `heel_${side}`;
+  const { medial, lateral } = MYERSON_RAYS[type];
+  // C1 型は、動かない第4列に重ならないように小さくずらす
+  const [turn, slide] = type === "C1" ? [3, 4.5] : [5, 7];
+  const out: FragmentSpec = { planes: [], pivot: TMT_HINGE, rotate: [0, turn, 0], shift: [slide, 3, 0], tint: MYERSON_TINT.lateral };
+  const inward: FragmentSpec = { planes: [], pivot: [-20, -14, 55], rotate: [0, -5, 0], shift: [-8, 2, 0], tint: MYERSON_TINT.medial };
+  return [...medial.map((i) => [i, inward] as const), ...lateral.map((i) => [i, out] as const)].flatMap(([i, move]): FractureSpec[] => ["metatarsal", "toe"].map((b) => ({ bone: `${b}${i}_${side}`, frame, fragments: [move] })));
+}
+
+/** ピロン骨折の Rüedi–Allgöwer 分類。1: ずれがない、2: 関節面がずれる、3: 砕けて、骨幹端へめり込む。動く量と割れ方は推定 */
+export function ruediAllgowerFracture(side: Side, type: 1 | 2 | 3): FractureSpec[] {
+  const tints = [MASON_TINTS[0], MASON_TINTS[1], MASON_TINTS[2]];
+  const specs = pilonFracture(side, { 1: { gap: 0.5 }, 2: { gap: 5 }, 3: { gap: 6, impaction: 10 } }[type]);
+  const [tibia, ...rest] = specs;
+  const fragments = tibia.fragments.map((f, i) => (i < 3 ? { ...f, tint: tints[i] } : f));
+  if (type === 3) {
+    fragments.unshift(
+      { planes: [PILON_FRONT, { n: [1, 0, 0], k: 6 }, { n: [0, -0.94, 0.342], k: 326 }], pivot: [14, -340, 18], rotate: [-26, 0, 16], shift: [7, 7, 9], tint: "#a98bd0" },
+      { planes: [PILON_FRONT, { n: [0, 0.94, -0.2], k: -314 }, { n: [0, -0.94, 0.342], k: 307 }], pivot: [2, -322, 18], rotate: [-14, 0, -8], shift: [-2, 3, 8], tint: "#7fb77e" },
+    );
+  }
+  // I・II 型は腓骨と足を動かさない
+  return [{ ...tibia, fragments }, ...(type === 3 ? rest : [])];
+}
+
+export type DistalClavicleType = "I" | "IIA" | "IIB" | "IIC" | "III" | "V";
+/** 鎖骨遠位端骨折の折れる位置 (l)。円錐靱帯の付着が 40〜43、菱形靱帯が 49〜58、肩鎖関節が 75 あたり (推定) */
+export const DISTAL_CLAVICLE_LEVEL: Record<Exclude<DistalClavicleType, "III">, number> = { I: 62, IIA: 33, IIB: 46.5, IIC: 62, V: 62 };
+/** 鎖骨遠位端骨折の Neer 分類 (IIC と V は後から加わった型)。内側の骨片が僧帽筋などに引かれて上と後ろへずれる。動く量は推定 */
+export function distalClavicleFracture(side: Side, type: DistalClavicleType): FractureSpec[] {
+  const bone = `clavicle_${side}`;
+  const tint = MASON_TINTS[0];
+  if (type === "III") return [{ bone, fragments: [{ planes: [{ n: [0.707, 0.707, 0], k: 47.5 }], shift: [0.8, 1.6, 0], tint }, { planes: [] }] }];
+  const lateral: FragmentSpec = { planes: [{ n: [1, 0, 0], k: DISTAL_CLAVICLE_LEVEL[type] }], tint };
+  if (type === "I") return [{ bone, fragments: [{ ...lateral, shift: [0.8, 0, 0] }, { planes: [] }] }];
+  // 胸鎖関節を中心に、内側の骨片の先が上がる
+  const medial: FragmentSpec = { planes: [], pivot: [-72, 0, 0], rotate: [0, 0, 5.5], shift: [0, 0, -3] };
+  const under: FragmentSpec = { planes: [{ n: [1, 0, 0], k: 35 }, { n: [0, -1, 0], k: 0.5 }], tint: MASON_TINTS[1] };
+  return [{ bone, fragments: [lateral, ...(type === "V" ? [under] : []), medial] }];
+}
+
+/** 小児の上腕骨外側顆骨折の Jakob 分類。1: 2 mm 未満で関節の軟骨がつながる、2: 2〜4 mm で回らない、3: 4 mm を超えて回る。推定 */
+export const JAKOB = { 2: { out: 3 }, 3: { out: 10, down: 1, front: 3, turn: 55 } } as const;
+export function jakobFracture(side: Side, stage: 1 | 2 | 3): FractureSpec {
+  const tint = DELBET_TINT;
+  if (stage !== 1) {
+    const f = lateralCondyleFracture(side, JAKOB[stage]);
+    return { ...f, fragments: f.fragments.map((x, i) => (i ? x : { ...x, tint })) };
+  }
+  // 線は外側から入り、関節の手前で止まる
+  const { n, k } = LATERAL_CONDYLE;
+  return { bone: `humerus_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n, k: k - 0.7 }, { n: scale(n, -1) as Local, k: -k - 0.7 }, { n: [0, 1, 0], k: 2 }], removed: true }, { planes: [LATERAL_CONDYLE], tint }, { planes: [] }] };
+}
+
+/** 距骨滑車の骨軟骨損傷の Berndt–Harty 分類。1: 圧迫、2: 一部が離れる、3: 完全に離れるが動かない、4: 外れて動く。沈む量と傾きは推定 */
+export function berndtHartyLesion(side: Side, stage: 1 | 2 | 3 | 4): FractureSpec[] {
+  const { l, a, radius, bottom } = DOME_LESION;
+  // 前額断で見るので、傾きは断面の中で起こす。II 型は外側の半分がつながったまま、内側の縁が浮く
+  const rim: FragmentSpec = { planes: domeCylinder(radius, bottom), removed: true };
+  const flake: FragmentSpec = { planes: domeCylinder(radius - 0.7, bottom + 1), material: "necrotic" };
+  const attached: FragmentSpec = { planes: domeCylinder(radius, bottom), material: "necrotic" };
+  const fragments: FragmentSpec[] = {
+    1: [{ ...attached, shift: [0, -1.5, 0] as Local }],
+    2: [{ ...attached, pivot: [l + radius, bottom, a] as Local, rotate: [0, 0, -13] as Local }],
+    3: [flake, rim],
+    4: [{ ...flake, pivot: [l, 19, a] as Local, rotate: [0, 0, 28] as Local, shift: [-1, 7, 0] as Local }, rim],
+  }[stage];
+  return [{ bone: `talus_${side}`, frame: `heel_${side}`, fragments: [...fragments, { planes: [] }] }];
+}
+
 // ------------------------------------------------------------ 単純性骨嚢腫 (上腕骨近位)
 
 /** 上腕骨近位の単純性骨嚢腫: 中心と、左右・上下・前後の半径 (上腕骨の座標。mm)。lean は、下るほど外側へ寄る骨幹の傾き。骨の中に収まるように決めた推定 */
