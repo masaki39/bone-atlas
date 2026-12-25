@@ -11,7 +11,7 @@
 | `packages/core` | npm パッケージ `bone-atlas`。データ層・計測・姿勢・シーン・シナリオ (`.`) と three.js ビューア (`./three`) |
 | `apps/demo` | Next.js の確認用サイト。**目的は「症例を見る → コメントする → Issue になる」だけ。発表用などの機能は足さない。** 例外は作者が頼んだ画像・動画の保存 (`lib/capture.ts`。症例の名前とモデルのクレジットを焼き込む)。 `/` が紹介 (AI エージェントへの渡し方と、AI が開発している旨)、`/cases/<id>` が疾患・術式の確認とコメント (説明を英日で HTML に入れてある)、`/llms.txt` がエージェント向けの説明、`/data/cases.json` と `/data/cases/<id>.json` がプログラム向けのデータ (`lib/caseData.ts`。公開した項目の名前・意味・URL は変えない)、`public/og` が共有用の画像 (`pnpm og`)、favicon などは `app/icon.svg` (L3 を上から見た輪郭) から作った PNG、`/editor` がランドマークの修正。`/atlas/*` で `assets/` を配信し、`/api/landmarks` と `/api/comments` で保存する |
 | `cdn/bone-atlas.js` | リポジトリを公開するだけで使えるようにした配布物 (three.js 同梱の ESM と `<bone-atlas>` 要素)。`packages/core/src/cdn.ts` から作る生成物だが git に入れる。モデルは隣の `assets/` を読む |
-| `docs/sources.md` | 要点に書いた臨床の数値を文献と照らした記録。数値を足す・変えるときはここにも書く。最後の「症例」の列に、かかわる症例の ID を書く (JSON の `references` になる。読むのは `apps/demo/lib/references.ts`。判定は「全文」「抜粋」「抄録」「未照合」「推定」の言葉で書く) |
+| `docs/sources.md` | 要点に書いた臨床の数値を文献と照らした記録。数値を足す・変えるときはここにも書く。最後の「症例」の列に、かかわる症例の ID を書く (JSON の `references` になる。読むのは `apps/demo/lib/references.ts`、症例ページで見せるのは `components/References.tsx`。判定は「全文」「抜粋」「抄録」「未照合」「推定」の言葉で書く) |
 | `docs/PROGRESS.md` | 自律開発の進み具合と次の候補 (引き継ぎ用) |
 | `docs/scenarios.md` | シナリオの一覧 (生成物。`pnpm docs:scenarios`) |
 | `apps/standalone` | ネットワーク不要の単一ページ版 (Claude のアーティファクト用)。`pnpm site:build` で `dist/` に出る |
