@@ -1,3 +1,4 @@
+import { haraguchiFracture, type HaraguchiType } from "../fracture";
 import { ao43Fracture } from "../fracture";
 import { eichenholtzFoot, eichenholtzTint, type EichenholtzStage } from "../eichenholtz";
 import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
@@ -15,6 +16,8 @@ const none: SceneSpec["soft"] = { discs: false, cord: false };
 const broken: SceneSpec = { fractures: ankleFracture("L", { external: 10, valgus: 5, lateral: 6, posterior: 2, shortening: 2 }), soft: none };
 /** Weber 分類 (左)。前下脛腓靱帯で、脛腓靱帯結合の高さを示す */
 const weber = (type: WeberType | null, torn = false): SceneSpec => ({ soft: none, heading: 20, ...(type && { fractures: weberFracture("L", type) }), jointLigaments: [{ kind: "aitfl", side: "L", torn }] });
+/** 後果骨折の Haraguchi 分類 (左) */
+const haraguchi = (type?: HaraguchiType): SceneSpec => ({ soft: none, ...(type && { fractures: [haraguchiFracture("L", type)] }) });
 /** Lauge-Hansen 分類 (左)。それぞれ最後の段階 */
 const laugeHansen = (type?: LaugeHansenType): SceneSpec => ({ soft: none, heading: 20, ...(type && { fractures: laugeHansenFracture("L", type) }), jointLigaments: [{ kind: "aitfl", side: "L", torn: !!type && type !== "SAD" }] });
 /** 三果骨折 (左)。後ろから見る */
@@ -414,6 +417,39 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "The fracture lines and movements (7° of varus in A; 6 mm lateral shift and 10° external rotation in B with a medial fracture; 7 mm and 10° in C, and so on) are chosen for illustration",
         "The syndesmosis is drawn in the typical combination. It can also be torn in type B with only the lateral malleolus broken. The interosseous, posterior tibiofibular and deltoid ligaments are not drawn",
       ],
+    },
+  },
+  {
+    id: "haraguchi-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Haraguchi 分類 (後果骨折、左足関節)",
+    name_en: "Haraguchi classification of posterior malleolus fractures (left ankle)",
+    summary: "足関節骨折で折れた脛骨の後ろの縁 (後果) を、CT の横断面で見た骨片の形から 3 つに分ける。左足関節のすぐ上を輪切りにして上から見た図 (下が前)。色の付いた所が骨片。",
+    points: ["I 型 (後外側斜め): 後外側の角がくさび形に割れる。最も多く、原著の 57 例では 67%", "II 型 (内側へ広がる): 骨折線が腓骨の溝から内果まで横に走る。19%。ここでは 2 つに割れた形を描いた", "III 型 (小さな殻): 後ろの縁が薄く剥がれる。14%", "形は単純 X 線の側面像では分かりにくいので、CT で確かめる", "II 型の一部は、ピロン骨折とみなすべきだという意見がある", "3 人で読んだ調査の一致は κ = 0.70。腓骨の溝にかかるかも見る Bartoníček 分類は 0.78 だった"],
+    groups: GROUPS,
+    focus: ["ankle_center_L", "medial_malleolus_L", "lateral_malleolus_L"],
+    hidden: OTHER_FOOT,
+    section: { landmark: "ankle_center_L", offset: 4, fill: true },
+    view: "superior",
+    measures: [],
+    before: haraguchi(),
+    steps: () => ([1, 2] as const).map(haraguchi),
+    after: haraguchi(3),
+    stepLabels: ["I 型: 後外側の斜め", "II 型: 内側へ広がる", "III 型: 小さな殻"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型: 小さな殻",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置と向き、骨片の高さ・厚さと、後ろへのずれ (約 2 mm)", "ふつうは腓骨や内果の骨折、靱帯の傷を伴うが、後果だけを描いた"],
+    en: {
+      name: "Haraguchi classification of posterior malleolus fractures (left ankle)",
+      summary: "Fractures of the back edge of the tibia (posterior malleolus) are divided into three types by the shape of the fragment on axial CT. The left leg is cut just above the ankle joint and seen from above, with the front at the bottom. The fragments are colored.",
+      points: ["Type I (posterolateral oblique): a wedge breaks off the posterolateral corner. It is the most common, at 67% of the 57 original cases", "Type II (medial extension): the fracture line runs across from the fibular notch to the medial malleolus (19%). It is drawn here split into two fragments", "Type III (small shell): a thin shell comes off the back lip (14%)", "The shape is hard to judge on a lateral radiograph, so CT is used", "Some authors argue that part of type II should be regarded as a pilon fracture", "Agreement among three readers was κ = 0.70, against 0.78 for the Bartoníček classification, which also considers whether the fibular notch is involved"],
+      steps: ["Type I: posterolateral oblique", "Type II: medial extension", "Type III: small shell"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III: small shell",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position and direction of the fracture lines, the height and thickness of the fragments, and their backward shift (about 2 mm)", "These usually occur with fractures of the fibula or medial malleolus and ligament injury, but only the posterior malleolus is drawn"],
     },
   },
   {

@@ -1578,6 +1578,10 @@
 | Dorr 分類 | CC 比の境 (0.5・0.75) と測り方、C 型の骨折 15.9% (709 例の調査の引用) | 一致 (全文。15.9% は引用元を読めていない)。原著 (1993) は未照合 | [PMC11248435](https://pmc.ncbi.nlm.nih.gov/articles/PMC11248435/) | `dorr-classification` |
 | Dorr 分類を皮質の厚さで分ける方法 | 境が 0.5・0.6 などと報告により違う | 一致 (全文と抜粋) | [PMC8991586](https://pmc.ncbi.nlm.nih.gov/articles/PMC8991586/)・[PMC7371079](https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/) | `dorr-classification` |
 | Catterall 分類・Dorr 分類の図の形 | 壊死の境の位置と向き、髄腔の幅と前後の厚さ | 推定 | — | `catterall-classification` `dorr-classification` |
+| Haraguchi 分類 | 3 つの型の形、57 例での割合 (67%・19%・14%)、II 型とピロン骨折の議論、3 人の一致 (κ = 0.70、Bartoníček は 0.78) | 一致 (全文)。原著 (2006) は未照合 | [PMC5811968](https://pmc.ncbi.nlm.nih.gov/articles/PMC5811968/)・[PMC9532295](https://pmc.ncbi.nlm.nih.gov/articles/PMC9532295/)・[PMC10293398](https://pmc.ncbi.nlm.nih.gov/articles/PMC10293398/) | `haraguchi-classification` |
+| Nash–Moe 法のグレード | 椎体を 6 等分し、3 で中央、4 で中央を越える | 一致 (原著の抜粋)。凸側の半分を 3 等分と書く文献もあるが同じ区画 | [原著 (1969)](https://typeset.io/pdf/a-study-of-vertebral-rotation-16s5lf60i1.pdf)・[Bentham Open](https://www.benthamopen.com/FULLTEXT/TOORTHJ-11-1500/FIGURE/F2) | `nash-moe-classification` |
+| Nash–Moe 法の限界 | グレード 0 でも CT で 11° まで回旋、30° を超えると見にくい | 一致 (全文) | [PMC2587463](https://pmc.ncbi.nlm.nih.gov/articles/PMC2587463/) | `nash-moe-classification` |
+| Haraguchi 分類・Nash–Moe 法の図の形 | 骨折線の位置、骨片の大きさとずれ、グレードごとの回旋の角度 | 推定 | — | `haraguchi-classification` `nash-moe-classification` |
 
 ## 作者が確認した推定値
 
