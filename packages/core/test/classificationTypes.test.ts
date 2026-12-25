@@ -1,3 +1,4 @@
+import { gehweilerFracture, GEHWEILER_SPREAD, ROY_CAMILLE } from "../src/fracture";
 import { TONNIS } from "../src/tonnis";
 import { JUDET, ODRISCOLL } from "../src/fracture";
 import { wiltseFractures } from "../src/wiltse";
@@ -521,5 +522,20 @@ describe("型を並べる分類", () => {
       const v = JUDET[t as keyof typeof JUDET];
       expect(v >= a && v <= b, t).toBe(true);
     }
+  });
+  it("Gehweiler 分類: 外側塊のはみ出しは、3b 型だけで合計 7 mm を超えて広がる", () => {
+    const wider = (type: "1" | "3a" | "3b") => measureById("LMO").compute(posedLookup(atlas, {}, [], [gehweilerFracture(type)]))! - measureById("LMO").compute(posedLookup(atlas, {}, [], []))!;
+    expect(wider("1")).toBeCloseTo(0, 5);
+    expect(wider("3a")).toBeCloseTo(2 * GEHWEILER_SPREAD["3a"], 1);
+    expect(wider("3b")).toBeGreaterThan(7);
+  });
+  it("Roy-Camille 分類: 仙骨傾斜は 1・2 型で増えて 3 型で変わらず、2 型は後ろ、3 型は前へずれる", () => {
+    const stages = scenarioStages(SCENARIO_BY_ID["roy-camille-classification"]);
+    const ss = stages.map((x) => measureById("SS").compute(posedLookup(atlas, x.pose ?? {}, [], x.fractures ?? []))!);
+    expect(ss[1] - ss[0]).toBeGreaterThan(10);
+    expect(ss[2]).toBeGreaterThan(ss[1]);
+    expect(ss[3]).toBeCloseTo(ss[0], 1);
+    expect(ROY_CAMILLE[2].back).toBeGreaterThan(0);
+    expect(ROY_CAMILLE[3].back).toBeLessThan(0);
   });
 });

@@ -1551,6 +1551,9 @@
 | O'Driscoll 分類 (鉤状突起) | 3 つの型と小分類、鉤状結節に付く靱帯、内反と回旋の力で起こること | 一致 (全文)。原著 (2003) は未照合 | [PMC10638561](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638561/)・[PMC6057089](https://pmc.ncbi.nlm.nih.gov/articles/PMC6057089/)・[PMC5241964](https://pmc.ncbi.nlm.nih.gov/articles/PMC5241964/) | `odriscoll-classification` |
 | Judet 分類 (小児の橈骨頸部) | 4 つの型の傾きの範囲、III・IV 型は手術が多いこと | 一致 (全文。IVa・IVb の境 (80°) も)。原著 (1962) は未照合 | [PMC9897312](https://pmc.ncbi.nlm.nih.gov/articles/PMC9897312/)・[PMC9630058](https://pmc.ncbi.nlm.nih.gov/articles/PMC9630058/) | `judet-radial-neck-classification` |
 | 股関節症・鉤状突起・橈骨頸部の分類の図の形 | 骨硬化と嚢胞の場所と大きさ、骨頭のつぶれ、骨折線の位置と向き、骨片のずれ | 推定 | — | `tonnis-classification` `odriscoll-classification` `judet-radial-neck-classification` |
+| Gehweiler 分類 (環椎) | 5 つの型の場所、3a と 3b の違い (環椎横靱帯)、安定と治療の目安、横突孔に及ぶときの椎骨動脈の検査 | 一致 (全文)。評価者間の一致は κ = 0.50 (34 例、6 人)。Jefferson 分類の番号は文献で違うので、対応は書いていない。原著は未照合 | [PMC6130103](https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/)・[PMC8825399](https://pmc.ncbi.nlm.nih.gov/articles/PMC8825399/)・[PMC7788417](https://pmc.ncbi.nlm.nih.gov/articles/PMC7788417/)・[PMC10332790](https://pmc.ncbi.nlm.nih.gov/articles/PMC10332790/) | `gehweiler-classification` |
+| Roy-Camille 分類 (仙骨) | 4 つの型の後弯・ずれの向き・粉砕、1・2 型が 93% | 一致 (全文)。2 型と 3 型のずれの向きを逆に書く資料もある (検索抜粋) が、全文で読めた総説に合わせた。原著 (1985) は未照合 | [PMC7265089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089/)・[PMC9854108](https://pmc.ncbi.nlm.nih.gov/articles/PMC9854108/)・[PMC7508295](https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/) | `roy-camille-classification` |
+| 環椎骨折・仙骨の横骨折の分類の図の形 | 骨折線の位置、骨片の動く量と角度、4 型の骨片の形 | 推定 | — | `gehweiler-classification` `roy-camille-classification` |
 
 ## 作者が確認した推定値
 

@@ -8,6 +8,8 @@ import type { Vec3 } from "./types";
 export interface Deposit { at: Vec3; radius: number }
 
 export const TRANSVERSE_LIGAMENT: Vec3[] = [[-11.5, 658, -5.5], [-6.5, 658.8, -9], [-1, 659.2, -10.6], [4.5, 658.8, -9], [9.8, 658, -5.5]];
+/** 環椎横靱帯が切れたときに、両端が外へ離れる量 (mm)。外側塊のずれ (Gehweiler 分類の 3b 型) に合わせた推定 */
+export const TORN_LIGAMENT_GAP = 4.5;
 
 /** 0〜1 の決まった並びの数 (見た目を毎回同じにする) */
 const noise = (i: number, k: number) => {

@@ -1,5 +1,5 @@
 import type { SymphysisState } from "../symphysis";
-import { thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
+import { royCamilleFracture, type RoyCamilleType, thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
@@ -45,6 +45,7 @@ const SACRAL_FOCUS = ["sacrum"];
 const sacralTumor: SceneSpec = { soft: { ...none, masses: [{ bone: "sacrum", site: "sacral", tissue: "tumor" }] } };
 
 const LP_SCREWS = [...bilateralScrews(["L4", "L5"]), ...bilateralScrews(["sacrum"], "iliac")];
+const royCamille = (type: RoyCamilleType): SceneSpec => ({ fractures: royCamilleFracture(type) });
 const dissociated: SceneSpec = { fractures: spinopelvicDissociation({ kyphosis: 22, back: 5 }), overlays: ["pelvic"] };
 /** 仙骨の前面が見えるように、寛骨を透かし、上の腰椎を外す */
 /** 恥骨結合炎 */
@@ -711,6 +712,38 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The size and displacement of the fragment and the position of the dislocated head", "The shape of the plate and the number, position, direction and length of the screws are fitted to this model so that they stay clear of the joint", "The head is normally reduced before the operation. It is shown here as one continuous sequence"],
+    },
+  },
+  {
+    id: "roy-camille-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "pelvis",
+    classification: true,
+    name_ja: "Roy-Camille 分類 (上位仙骨の横骨折)",
+    name_en: "Roy-Camille classification of transverse upper sacral fractures",
+    summary: "上位仙骨の横骨折を、上の骨片の倒れ方とずれで分ける。正中の断面を左から見た図で、左が前。黄色と茶色が骨片で、腰椎と一緒に動く。",
+    points: ["1 型: 前へ倒れて後弯になるだけで、ずれない", "2 型: 前へ倒れ、後ろへもずれる", "3 型: 倒れずに、前へ完全にずれる", "4 型: S1 の椎体が粉々になる。あとから加わった型", "1・2 型が 93% を占め、3・4 型は少ない", "左右の縦の骨折と合わさると、腰椎と骨盤のつながりが絶たれる (脊椎骨盤解離)"],
+    groups: LUMBAR,
+    focus: ["L4_inf_ant", "L5_sup_post", "S1_sup_ant", "S1_sup_post", "PSIS_L", "ischial_spine_L"],
+    view: "left",
+    measures: m("PI", "SS"),
+    section: { landmark: "S1_sup_ant", plane: "sagittal", offset: 1, fill: true },
+    before: {},
+    steps: () => ([1, 2, 3] as const).map(royCamille),
+    after: royCamille(4),
+    stepLabels: ["1 型: 後弯だけ", "2 型: 後弯と後ろへのずれ", "3 型: 前へ完全にずれる", "4 型: S1 の粉砕"],
+    beforeLabel: "骨折前",
+    afterLabel: "4 型: S1 の粉砕",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置 (横は S2 の高さ、縦は左右の仙骨孔)", "倒れる角度 (1 型 18°、2 型 28°) とずれ (2 型は後ろへ 11 mm、3 型は前へ 21 mm・下へ 14 mm)", "4 型の骨片の数・形・散り方", "腰椎の姿勢による代償は入れていないので、腰椎も骨片と同じだけ動いて見える。仙骨管は、もとのモデルにないので見えない"],
+    en: {
+      name: "Roy-Camille classification of transverse upper sacral fractures",
+      summary: "Transverse fractures of the upper sacrum are divided by how the upper fragment tilts and shifts. A midline section seen from the left, with the front on the left; the yellow and brown fragments move with the lumbar spine.",
+      points: ["Type 1: tilts forward into kyphosis without shifting", "Type 2: tilts forward and also shifts backward", "Type 3: shifts completely forward without tilting", "Type 4: the S1 body is comminuted. This type was added later", "Types 1 and 2 make up 93%; types 3 and 4 are uncommon", "Combined with vertical fractures on both sides, it separates the lumbar spine from the pelvis (spinopelvic dissociation)"],
+      steps: ["Type 1: kyphosis only", "Type 2: kyphosis and backward shift", "Type 3: complete forward shift", "Type 4: comminuted S1"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 4: comminuted S1",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines (transverse at S2, vertical through the foramina on both sides)", "The tilt (18° in type 1, 28° in type 2) and shift (11 mm backward in type 2; 21 mm forward and 14 mm down in type 3)", "The number, shape and spread of the fragments in type 4", "No postural compensation is included, so the lumbar spine moves as much as the fragment. The source model has no sacral canal, so it cannot be seen"],
     },
   },
   {
