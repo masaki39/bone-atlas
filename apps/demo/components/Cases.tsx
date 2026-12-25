@@ -8,6 +8,7 @@ import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
+import { References } from "@/components/References";
 import { recordVideo, saveImage, videoType } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
@@ -607,6 +608,7 @@ export function Cases() {
             </ul>
           </>
         )}
+        <References key={s.id} id={s.id} />
         <h3>{t("Put this case on a page", "この症例をページに載せる")}</h3>
         <CodeBlock code={embedCode(s.id)} small />
         <p className="muted small">
