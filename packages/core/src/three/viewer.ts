@@ -22,6 +22,7 @@ import { add, scale } from "../vec";
 import type { Locale } from "../i18n";
 import { MATERIALS, type SceneContext } from "./context";
 import { Implants } from "./implants";
+import { matte } from "./matte";
 import { layoutLabels } from "./labels";
 import {
   addAtlantoaxialOverlays, addMcRaeOverlays,
@@ -254,6 +255,8 @@ export class AtlasViewer {
   private isContinuous: boolean;
   private stage = { width: 0, height: 0, dpr: 0 };
   private pixelRatio: number | null = null;
+  /** 画像にする間だけ使う大きさ (CSS の px) */
+  private captureSize: [number, number] | null = null;
   private readonly visibilityObserver: IntersectionObserver | null = null;
   private readonly labelSizes = new WeakMap<HTMLElement, { text: string; w: number; h: number }>();
 
@@ -1560,12 +1563,65 @@ export class AtlasViewer {
 
   /**
    * 今の画面をラベルごと 2D のキャンバスに写す (画像・動画の保存用)。target を渡すと、その大きさのまま描き直す。
+   * size は CSS の px での大きさ (省略時は画面のまま)。比が違うときも、縦と横に見えている範囲は欠けない。transparent で背景を抜く。
    * Copies the current picture, labels included, onto a 2D canvas. Remember the credit for the models.
    */
-  capture(target?: HTMLCanvasElement): HTMLCanvasElement {
+  capture(target?: HTMLCanvasElement, options: { size?: [width: number, height: number]; transparent?: boolean } = {}): HTMLCanvasElement {
+    const { size, transparent } = options;
+    if (!size) return this.copyStage(target, transparent);
+    const [aspect, zoom] = [this.camera.aspect, this.camera.zoom];
+    const { width, height } = this.size();
+    this.dissolve.clear();
+    this.captureSize = size;
+    this.camera.zoom = zoom * Math.min(1, size[0] / size[1] / aspect);
+    try {
+      this.resize();
+      return this.copyStage(target, transparent);
+    } finally {
+      // 大きなキャンバスに枠が押し広げられていることがあるので、枠を測り直さずに元の大きさへ戻す
+      this.captureSize = [width, height];
+      this.camera.zoom = zoom;
+      this.stage.width = 0;
+      this.resize();
+      this.captureSize = null;
+    }
+  }
+
+  /** 背景だけを変えて描き、画素を読む */
+  private pixelsOn(background: number): ImageData {
+    const from = this.renderer.domElement;
+    this.scene.background = new THREE.Color(background);
     this.stale = true;
     this.draw();
-    const from = this.renderer.domElement;
+    const g = Object.assign(document.createElement("canvas"), { width: from.width, height: from.height }).getContext("2d", { willReadFrequently: true });
+    if (!g) throw new Error("2D canvas is not available");
+    g.drawImage(from, 0, 0);
+    return g.getImageData(0, 0, from.width, from.height);
+  }
+
+  /** 背景を抜いた今の画面 */
+  private cutout(): HTMLCanvasElement {
+    const { background } = this.scene;
+    this.dissolve.clear();
+    try {
+      const picture = this.pixelsOn(0x000000);
+      matte(picture.data, this.pixelsOn(0xffffff).data);
+      const canvas = Object.assign(document.createElement("canvas"), { width: picture.width, height: picture.height });
+      canvas.getContext("2d")!.putImageData(picture, 0, 0);
+      return canvas;
+    } finally {
+      this.scene.background = background;
+      this.stale = true;
+      this.draw();
+    }
+  }
+
+  private copyStage(target?: HTMLCanvasElement, transparent = false): HTMLCanvasElement {
+    if (!transparent) {
+      this.stale = true;
+      this.draw();
+    }
+    const from = transparent ? this.cutout() : this.renderer.domElement;
     const out = target ?? Object.assign(document.createElement("canvas"), { width: from.width, height: from.height });
     const g = out.getContext("2d");
     if (!g) throw new Error("2D canvas is not available");
@@ -1633,6 +1689,7 @@ export class AtlasViewer {
   // ---------------------------------------------------------------- 内部
 
   private size() {
+    if (this.captureSize) return { width: this.captureSize[0], height: this.captureSize[1] };
     return { width: this.container.clientWidth || 1, height: this.container.clientHeight || 1 };
   }
 

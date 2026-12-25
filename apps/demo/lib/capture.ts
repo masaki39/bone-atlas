@@ -7,6 +7,11 @@ export interface Caption {
   credit: string;
 }
 
+/** 画像の大きさ。null は画面のまま、数は 16:9 のスライドに合わせた横の画素数 */
+export type ImageWidth = null | 1920 | 3840;
+/** 16:9 の画像を組むときの大きさ (CSS の px)。文字の大きさはこれに対して決まる */
+const SLIDE: [number, number] = [960, 540];
+
 /** 動画の 1 コマの画素数の上限 (H.264 で広く再生できる大きさ) */
 const MAX_VIDEO_PIXELS = 1920 * 1080;
 const FPS = 30;
@@ -57,7 +62,7 @@ function drawCaption(g: CanvasRenderingContext2D, c: Caption, scale: number) {
   g.save();
   g.scale(scale, scale);
   g.textBaseline = "middle";
-  block([
+  if (c.title) block([
     { text: c.title, size: 16, weight: 700, color: "#fff", least: 10 },
     { text: c.phase, size: 14, weight: 500, color: "#d5dae0", least: 9 },
   ], false);
@@ -71,12 +76,14 @@ function compose(viewer: AtlasViewer, caption: Caption, canvas?: HTMLCanvasEleme
   return out;
 }
 
-/** 今の画面を PNG にする。画面の倍率によらず細かく描く */
-export async function saveImage(viewer: AtlasViewer, caption: Caption, name: string): Promise<void> {
+/** 今の画面を PNG にする。画面の倍率によらず細かく描く。背景を抜くときは、症例の名前と段階は入れない (クレジットは入れる) */
+export async function saveImage(viewer: AtlasViewer, caption: Caption, name: string, { width = null, transparent = false }: { width?: ImageWidth; transparent?: boolean } = {}): Promise<void> {
   let picture: HTMLCanvasElement;
-  viewer.setPixelRatio(Math.max(2, Math.min(3, window.devicePixelRatio)));
+  const size = width ? SLIDE : undefined;
+  viewer.setPixelRatio(width ? width / SLIDE[0] : Math.max(2, Math.min(3, window.devicePixelRatio)));
   try {
-    picture = compose(viewer, caption);
+    picture = viewer.capture(undefined, { size, transparent });
+    drawCaption(picture.getContext("2d")!, transparent ? { ...caption, title: "" } : caption, picture.width / (size?.[0] ?? viewer.renderer.domElement.clientWidth));
   } finally {
     viewer.setPixelRatio(null);
   }

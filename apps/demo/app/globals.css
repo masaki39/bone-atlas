@@ -134,6 +134,9 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .tools .row { align-items: center; }
 .tools button { font-size: 13px; padding: 2px 9px; }
 .save-error { margin: 0; color: #ffb4a8; }
+.credit-text { margin: 0; overflow-wrap: anywhere; }
+.credit-text span { user-select: all; }
+.tools select { font-size: 13px; padding: 3px 6px; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; }
 .tools label { display: flex; align-items: center; gap: 4px; padding: 0 4px; }
 
 .help { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 0; max-width: min(440px, calc(100% - 24px)); }

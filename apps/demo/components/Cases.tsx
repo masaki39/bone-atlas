@@ -9,7 +9,7 @@ import { CaseList } from "@/components/CaseList";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
 import { References } from "@/components/References";
-import { recordVideo, saveImage, videoType } from "@/lib/capture";
+import { recordVideo, saveImage, videoType, type ImageWidth } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
 import { DEFAULT_ID, embedCode } from "@/lib/cases";
@@ -27,6 +27,8 @@ const MAX_FRAME_MS = 50;
 const HOLD_MS = 600;
 /** 動画の最後に「後」の状態を見せておく時間 */
 const END_MS = 1200;
+/** 画像に添えるクレジット文 (CC BY 4.0 の表示) */
+const creditText = (name: string, url: string) => `“${name}”, bone-atlas (${url}), CC BY 4.0. 3D models: BodyParts3D, © The Database Center for Life Science, CC BY 4.0`;
 const CREDIT = "bone-atlas.masaki39.net (CC BY 4.0) · 3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0)";
 /** この幅以下は縦に並べる (globals.css の @media と同じ値) */
 const NARROW = "(max-width: 760px)";
@@ -346,13 +348,24 @@ export function Cases() {
   const captionRef = useRef({ title: "", phase: "", credit: CREDIT });
   captionRef.current = { title: tx.name, phase: phaseText, credit: CREDIT };
 
+  const [imageWidth, setImageWidth] = useState<ImageWidth>(null);
+  const [transparent, setTransparent] = useState(false);
+  /** コピーしたクレジット文。ok が false なら、手でコピーしてもらう */
+  const [credit, setCredit] = useState<{ text: string; ok: boolean } | null>(null);
+  useEffect(() => setCredit(null), [s.id, locale]);
+  const onCopyCredit = async () => {
+    const text = creditText(tx.name, `${window.location.origin}${casePath(s.id)}`);
+    const ok = await navigator.clipboard.writeText(text).then(() => true, () => false);
+    setCredit({ text, ok });
+  };
+
   const onSaveImage = async () => {
     if (!viewer || saving) return;
     setSaving("image");
     setSaveError(null);
     try {
       const at = mode === "before" || mode === "after" ? mode : `${Math.round(pos.current * 100)}`;
-      await saveImage(viewer, captionRef.current, `${s.id}-${at}`);
+      await saveImage(viewer, captionRef.current, `${s.id}-${at}${transparent ? "-transparent" : ""}`, { width: imageWidth, transparent });
     } catch (e) {
       console.error(e);
       setSaveError("failed");
@@ -515,11 +528,23 @@ export function Cases() {
               <button onClick={fit}>{t("Fit", "合わせる")}</button>
             </div>
             <div className="row" role="group" aria-label={t("Download", "保存")}>
+              <select aria-label={t("Size of the picture", "画像の大きさ")} value={imageWidth ?? ""} onChange={(e) => setImageWidth((Number(e.target.value) || null) as ImageWidth)}>
+                <option value="">{t("As on screen", "画面のまま")}</option>
+                <option value="1920">16:9 (1920 × 1080)</option>
+                <option value="3840">16:9 (3840 × 2160)</option>
+              </select>
+              <label title={t("Leave out the background and the title. The credit stays", "背景と題名を入れない。クレジットは残る")}>
+                <input type="checkbox" checked={transparent} onChange={(e) => setTransparent(e.target.checked)} />
+                {t("Transparent", "背景を透過")}
+              </label>
               <button disabled={!viewer || saving !== null} onClick={onSaveImage} title={t("Download what you see now as a PNG", "今見えている画面を PNG で保存")}>
                 {t("Save image", "画像を保存")}
               </button>
               <button disabled={!viewer || saving === "image"} aria-pressed={saving === "video"} onClick={onSaveVideo} title={t("Play from before to after and download it as a video", "前から後まで再生して動画で保存")}>
                 {saving === "video" ? t("Recording… (cancel)", "録画中… (中止)") : t("Save video", "動画を保存")}
+              </button>
+              <button onClick={onCopyCredit} title={t("Copy the credit line to put next to the picture", "画像に添えるクレジット文をコピー")}>
+                {t("Copy credit", "クレジットをコピー")}
               </button>
             </div>
             <div className="row">
@@ -528,6 +553,11 @@ export function Cases() {
               <button onClick={openHelp} title={t("Keyboard shortcuts (?)", "キーボード操作 (?)")} aria-label={t("Keyboard shortcuts", "キーボード操作")}>?</button>
             </div>
           </div>
+          {credit && (
+            <p className="credit-text small" role="status">
+              <b>{credit.ok ? t("Copied:", "コピーしました:") : t("Select and copy:", "選んでコピーしてください:")}</b> <span>{credit.text}</span>
+            </p>
+          )}
           {saveError && (
             <p className="save-error small" role="alert">
               {saveError === "unsupported"
