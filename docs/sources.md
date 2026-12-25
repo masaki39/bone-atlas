@@ -1574,6 +1574,10 @@
 | Leddy–Packer I 型の手術の時期 | 7〜10 日以内 | 一致 (全文) | [PMC8678645](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678645/) | `leddy-packer-classification` |
 | Cierny–Mader 分類 | 骨の 4 つの型、A・B・C の患者の状態、骨の型と 2 年後の成績の関係が弱いこと | 一致 (全文)。III・IV 型を安定・不安定で分ける点も全文。原著 (1984) は未照合 | [PMC5367612](https://pmc.ncbi.nlm.nih.gov/articles/PMC5367612/)・[PMC6923639](https://pmc.ncbi.nlm.nih.gov/articles/PMC6923639/)・[PMC5671929](https://pmc.ncbi.nlm.nih.gov/articles/PMC5671929/) | `cierny-mader-classification` |
 | Leddy–Packer 分類・Cierny–Mader 分類の図の形 | 腱の端の位置、骨片の大きさと動き、髄腔の太さ、感染の範囲 | 推定 | — | `leddy-packer-classification` `cierny-mader-classification` |
+| Catterall 分類 | 4 つの群の範囲、head at risk の所見、5 人の一致 (κ = 0.43、Herring は 0.49)、分節期に判定すること | 一致 (全文)。原著 (1971) は未照合 | [PMC11903597](https://pmc.ncbi.nlm.nih.gov/articles/PMC11903597/)・[PMC5560216](https://pmc.ncbi.nlm.nih.gov/articles/PMC5560216/) | `catterall-classification` |
+| Dorr 分類 | CC 比の境 (0.5・0.75) と測り方、C 型の骨折 15.9% (709 例の調査の引用) | 一致 (全文。15.9% は引用元を読めていない)。原著 (1993) は未照合 | [PMC11248435](https://pmc.ncbi.nlm.nih.gov/articles/PMC11248435/) | `dorr-classification` |
+| Dorr 分類を皮質の厚さで分ける方法 | 境が 0.5・0.6 などと報告により違う | 一致 (全文と抜粋) | [PMC8991586](https://pmc.ncbi.nlm.nih.gov/articles/PMC8991586/)・[PMC7371079](https://pmc.ncbi.nlm.nih.gov/articles/PMC7371079/) | `dorr-classification` |
+| Catterall 分類・Dorr 分類の図の形 | 壊死の境の位置と向き、髄腔の幅と前後の厚さ | 推定 | — | `catterall-classification` `dorr-classification` |
 
 ## 作者が確認した推定値
 

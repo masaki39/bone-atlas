@@ -1,3 +1,5 @@
+import { DORR, DORR_SHAFT } from "../src/dorr";
+import { CATTERALL_EXTENT } from "../src/fracture";
 import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
 import { SCENARIOS } from "../src/scenarios";
 import { RISSER_EXTENT } from "../src/risser";
@@ -618,5 +620,17 @@ describe("型を並べる分類", () => {
     const s = SCENARIOS.find((x) => x.id === "leddy-packer-classification")!;
     expect([...s.steps!, s.after].map((x) => x.fractures?.length ?? 0)).toEqual([0, 0, 1, 1]);
     expect([s.before, ...s.steps!, s.after].map((x) => x.jointLigaments![0].avulsion)).toEqual([0, 1, 2, 3, 4]);
+  });
+  it("Dorr 分類: CC 比が型の範囲に入り、髄腔は骨幹より細い", () => {
+    const ratio = (t: "A" | "B" | "C") => DORR[t].isthmus / DORR[t].calcar;
+    expect(ratio("A")).toBeLessThan(0.5);
+    expect(ratio("B")).toBeGreaterThan(0.5);
+    expect(ratio("B")).toBeLessThan(0.75);
+    expect(ratio("C")).toBeGreaterThan(0.75);
+    for (const t of ["A", "B", "C"] as const) expect(DORR[t].isthmus).toBeLessThan(DORR_SHAFT);
+  });
+  it("Catterall 分類: 壊死の割合が 25%・50%・75% までで、IV 群は全体", () => {
+    expect([1, 2, 3].map((g) => CATTERALL_EXTENT[g as 1 | 2 | 3] <= g * 0.25)).toEqual([true, true, true]);
+    expect(CATTERALL_EXTENT[4]).toBe(1);
   });
 });
