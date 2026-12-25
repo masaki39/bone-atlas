@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { CROWN, MENISCAL_SPECKS, TRANSVERSE_LIGAMENT } from "../crystalDeposits";
 import { type FemoralCutaneousStage, INGUINAL_LIGAMENT, LFCN, LFCN_CROSSING, LIGAMENT_CUT } from "../lateralFemoralCutaneous";
 import { SCAPULOTHORACIC_BURSA } from "../scapulothoracic";
 import { TELESCOPIC_ROD } from "../osteogenesis";
@@ -546,6 +547,7 @@ export class Implants {
     adhesion: new THREE.MeshStandardMaterial({ color: 0xe7a08f, roughness: 0.75 }),
     bursa: new THREE.MeshStandardMaterial({ color: 0xd98a7c, roughness: 0.35, transparent: true, opacity: 0.5, depthWrite: false }),
     bursaFluid: new THREE.MeshStandardMaterial({ color: 0xe6b04e, roughness: 0.4 }),
+    crystal: new THREE.MeshStandardMaterial({ color: 0xf08c3c, roughness: 0.85 }),
     tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8 }),
     edema: new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 0.7 }),
     tgct: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
@@ -1961,6 +1963,8 @@ export class Implants {
         return this.addSuprascapularNerve(ctx, spec.side, !!spec.swollen);
       case "transverseScapularLigament":
         return this.addTransverseScapularLigament(ctx, spec.side, !!spec.torn);
+      case "crownedDens":
+        return this.addCrownedDens(ctx, !!spec.calcified);
       case "lateralFemoralCutaneous":
         return this.addFemoralCutaneous(ctx, spec.side, spec.lfcn ?? "normal");
       case "scapulothoracicBursa":
@@ -2007,7 +2011,7 @@ export class Implants {
       case "mpflGraft":
         return this.addMpflGraft(ctx, spec.side);
       case "menisci":
-        return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null);
+        return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null, !!spec.calcified);
       case "eminenceTunnel":
       case "eminenceSuture":
         return this.addEminenceRepair(ctx, spec.side, spec.kind === "eminenceSuture");
@@ -7064,7 +7068,7 @@ export class Implants {
   }
 
   /** 半月板。断面は外縁が高く内縁が薄いくさび形。断裂では、外縁を残して内側の部分が顆間へずれる (形と量は推定) */
-  private addMenisci(ctx: SceneContext, side: Side, torn: boolean, root: "torn" | "repaired" | null = null): void {
+  private addMenisci(ctx: SceneContext, side: Side, torn: boolean, root: "torn" | "repaired" | null = null, calcified = false): void {
     const medial = this.meniscusRim(ctx, "medial", side);
     const lateral = this.meniscusRim(ctx, "lateral", side);
     if (!medial.length || !lateral.length) return;
@@ -7090,7 +7094,27 @@ export class Implants {
     } else {
       g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1), this.materials.meniscus));
     }
+    if (calcified) for (const rim of [medial, lateral]) for (const { t, f, size } of MENISCAL_SPECKS) {
+      const speck = new THREE.Mesh(new THREE.SphereGeometry(size, 10, 8), this.materials.crystal);
+      speck.position.copy(meniscusPoint(rimAt(rim, t * (rim.length - 1)), f, 0.98, false));
+      speck.scale.y = 0.55;
+      g.add(speck);
+    }
     this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
+  }
+
+  /** 環椎横靱帯と、歯突起をかこむ石灰化の粒 */
+  private addCrownedDens(ctx: SceneContext, calcified: boolean): void {
+    const g = new THREE.Group();
+    g.name = "crowned-dens";
+    const band = new THREE.CatmullRomCurve3(TRANSVERSE_LIGAMENT.map(v3), false, "centripetal").getSpacedPoints(40).map((p): BellyPoint => ({ p, w: 3, h: 0.8 }));
+    g.add(new THREE.Mesh(bellyTube(band, new THREE.Vector3(0, 1, 0), [0.7, 0.7], 1, 4), calcified ? this.materials.inflamed : this.materials.paleTendon));
+    if (calcified) for (const { at, radius } of CROWN) {
+      const lump = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 10), this.materials.crystal);
+      lump.position.set(...at);
+      g.add(lump);
+    }
+    this.attach(ctx, "C2", ctx.local("C2_dens_tip"), g);
   }
 
   /**

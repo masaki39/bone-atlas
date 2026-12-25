@@ -1443,6 +1443,11 @@
 | 同 除圧 | 棘の 2 cm 内下方で靱帯に沿って 5 cm の皮切、うしろの筋膜の帯も切る、手術の前の超音波 | 一致 (全文) | [PMC6113044](https://pmc.ncbi.nlm.nih.gov/articles/PMC6113044/)・[PMC6351113](https://pmc.ncbi.nlm.nih.gov/articles/PMC6351113/) | `lfcn-decompression` |
 | 同 切除と除圧 | 良い結果は切除 92.0%、除圧 82.8% (23 研究・818 例) | 一致 (抄録。学会発表) | [PMC12720760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12720760/) | `lfcn-decompression` |
 | 同 図の形 | 神経の太さ・枝・下の通り道、くびれとふくらみ、靱帯のたわみと開く幅 | 推定 | — | `meralgia-paresthetica` `lfcn-decompression` |
+| 歯突起のまわりの石灰化 (crowned dens syndrome) | 首の痛み・発熱・こわばり、とくに回旋の制限、CRP の上昇、髄膜炎などとの誤診。環椎横靱帯・翼状靱帯の石灰化。65 歳を超えた女性 | 一致 (全文) | [PMC9249022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249022/)・[PMC6652686](https://pmc.ncbi.nlm.nih.gov/articles/PMC6652686/)・[PMC13525239](https://pmc.ncbi.nlm.nih.gov/articles/PMC13525239/)・[PMC12194727](https://pmc.ncbi.nlm.nih.gov/articles/PMC12194727/) | `crowned-dens` |
+| 同 頻度 | 偽痛風の人の CT で首の石灰化が 51% と 69% (2 つの報告) | 一致 (孫引き) | [PMC3969430](https://pmc.ncbi.nlm.nih.gov/articles/PMC3969430/) | `crowned-dens` |
+| 膝の偽痛風 | 石灰化は膝、とくに半月板に最も多く、次が手関節。65 歳を超えた人、X 線で見えなくても否定できない。弱い正の複屈折 | 一致 (全文) | [PMC5045115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045115/)・[PMC10034772](https://pmc.ncbi.nlm.nih.gov/articles/PMC10034772/) | `knee-pseudogout` |
+| 同 治療と原因 | 関節液を抜いてステロイドを注射、消炎鎮痛薬、コルヒチン。副甲状腺機能亢進症・ヘモクロマトーシス・低マグネシウム血症 | 一致 (全文) | [PMC10961350](https://pmc.ncbi.nlm.nih.gov/articles/PMC10961350/)・[PMC5045115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045115/) | `knee-pseudogout` |
+| 同 図の形 | 粒の数・大きさ・並び、環椎横靱帯の太さ | 推定 | — | `crowned-dens` `knee-pseudogout` |
 
 ## 作者が確認した推定値
 

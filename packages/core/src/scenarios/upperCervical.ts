@@ -77,6 +77,8 @@ const RESTORED: Pose = { joints: { C1: { cranialShift: -3, anteriorShift: 0.5 } 
 const PSEUDOTUMOR = 8;
 const SHRUNK = 3.7;
 const pseudotumor = (size: number, cord: number): SceneSpec => ({ soft: { masses: [{ bone: "C2", tissue: "pannus", site: "dens", size }], cordCompression: { C1: cord } } });
+/** 環椎横靱帯と、歯突起のまわりの石灰化 */
+const crowned = (calcified: boolean): SceneSpec => ({ soft: {}, pitch: -35, jointLigaments: [{ kind: "crownedDens", side: "L", calcified }] });
 const PSEUDO_FIXED: SceneSpec = { cuts: [{ bone: "C1", kind: "laminectomy" }], implants: [...bilateralScrews(["C1"], "lateralMass"), ...bilateralScrews(["C2"]), ...bilateralRods(3.5)] };
 
 /** 脊柱管の狭い頸椎と、そこに反らす力が加わったとき (中心性脊髄損傷)。squeeze: C4・C5 の脊髄の残りの前後径 */
@@ -857,6 +859,47 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       afterLabel: "Reduced and fused",
       steps: ["Place the plate and screws", "Lift the head to reduce", "Place the rods"],
       assumptions: [STEP_ASSUMPTION_EN, "Reduction is assumed to come from traction before or during surgery, leaving 3 mm of settling", "The lower end of the fusion (C3), the shape and position of the plate, and the length of the occipital screws (7.5 mm, to fit the bone of this model)", "Removal of the C1 arch, foramen magnum decompression and bone graft are not drawn", "No movement is assumed between occiput and atlas, and collapse of the atlantoaxial joints is not drawn"],
+    },
+  },
+  {
+    id: "crowned-dens",
+    category: "disease",
+    topic: "degenerative",
+    region: "cervical",
+    name_ja: "偽痛風による首の痛み (crowned dens syndrome)",
+    name_en: "Crowned dens syndrome (cervical pseudogout)",
+    summary: "ピロリン酸カルシウムの結晶が歯突起のまわりにたまり、冠をかぶせたような石灰化 (橙) になる。炎症が起こると、急な首の痛みと発熱が出る。環椎を上から見た図 (下が前)。",
+    points: [
+      "急な首の痛みと発熱に、首のこわばりが加わる。とくに首を回す動きができなくなる",
+      "髄膜炎、側頭動脈炎、椎間板の感染と間違えられやすく、余分な検査や治療を受けることがある",
+      "血液検査では CRP などの炎症の値が上がる",
+      "CT で、歯突起のまわりの靱帯 (環椎横靱帯や翼状靱帯) の石灰化を確かめる",
+      "65 歳を超えた女性に多い。偽痛風の人の CT では 51〜69% に首の石灰化があるが、痛みのない人もいる",
+      "消炎鎮痛薬、コルヒチン、ステロイドの薬で、数日のうちに良くなることが多い",
+    ],
+    groups: ["cervical"],
+    focus: ["C1_canal_ant", "C1_lateral_mass_L", "C1_lateral_mass_R", "C1_arch_post"],
+    view: "superior",
+    measures: [],
+    before: crowned(false),
+    after: crowned(true),
+    beforeLabel: "正常",
+    afterLabel: "石灰化と炎症",
+    assumptions: ["石灰化の粒の数・大きさ・並び。実際の形は、線、点、かたまりなど人により違う", "環椎横靱帯は元データにないので、環椎の左右の結節の間に引いた。太さは推定", "後頭骨と翼状靱帯は描いていない"],
+    en: {
+      name: "Crowned dens syndrome (cervical pseudogout)",
+      summary: "Calcium pyrophosphate crystals collect around the dens and form a crown of calcification (orange). When they become inflamed, neck pain and fever start suddenly. The atlas is seen from above, with the front at the bottom.",
+      points: [
+        "Sudden neck pain and fever come with a stiff neck. Turning the head is especially limited",
+        "It is easily mistaken for meningitis, giant cell arteritis or disc infection, which leads to unnecessary tests and treatment",
+        "Blood tests show raised inflammatory markers such as CRP",
+        "CT shows calcification of the ligaments around the dens, such as the transverse and alar ligaments",
+        "It is most common in women over 65. Neck calcification is found on CT in 51–69% of people with pseudogout, but some of them have no pain",
+        "Anti-inflammatory drugs, colchicine or steroids usually bring relief within days",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Calcified and inflamed",
+      assumptions: ["The number, size and arrangement of the deposits. Real deposits vary from lines and dots to lumps", "The source data have no transverse ligament, so it is drawn between the tubercles of the atlas. Its thickness is an estimate", "The occipital bone and alar ligaments are not drawn"],
     },
   },
   {
