@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `septic-facet-arthritis` and `septic-facet-debridement`: `soft.masses` site `paraspinal`.
 - `metatarsus-adductus` and `metatarsus-adductus-osteotomy`: `metatarsusAdductus`, implants `adductusGraft` and `adductusWires`.
 - `prepatellar-bursitis` and `prepatellar-bursectomy`: `jointLigaments` kind `prepatellarBursa` (`normal` / `swollen` / `scoped` / `half`).
 - `flexor-tenosynovitis` and `flexor-sheath-irrigation`: `jointLigaments` kind `flexorSheath` (`infected` / `opened` / `irrigated`).

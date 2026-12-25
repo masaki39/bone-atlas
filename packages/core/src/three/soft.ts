@@ -691,7 +691,8 @@ export class SoftTissue {
     const ac = (f.aAnt + f.aPost) / 2;
     const s = m.side === "R" ? -1 : 1;
     const k = m.size ?? 1;
-    const put = (c: Vec3, r: Vec3) => {
+    /** yaw: 上下の軸のまわりに、前後の軸を左へ傾ける角度 (ラジアン) */
+    const put = (c: Vec3, r: Vec3, yaw = 0) => {
       const g = new THREE.SphereGeometry(1, 36, 24);
       const pos = g.getAttribute("position") as THREE.BufferAttribute;
       for (let i = 0; i < pos.count; i++) {
@@ -704,7 +705,9 @@ export class SoftTissue {
       mesh.name = `${m.tissue}-${m.site}-${m.bone}`;
       const p = fromLocal(f, c);
       mesh.matrixAutoUpdate = false;
-      mesh.matrix.makeBasis(new THREE.Vector3(...f.left).multiplyScalar(r[0]), new THREE.Vector3(...f.up).multiplyScalar(r[1]), new THREE.Vector3(...f.ant).multiplyScalar(r[2])).setPosition(...p);
+      const [left, up, ant] = [f.left, f.up, f.ant].map((v) => new THREE.Vector3(...v));
+      for (const v of yaw ? [left, ant] : []) v.applyAxisAngle(up, yaw);
+      mesh.matrix.makeBasis(left.multiplyScalar(r[0]), up.multiplyScalar(r[1]), ant.multiplyScalar(r[2])).setPosition(...p);
       ctx.segmentFor(m.bone, p).add(mesh);
       this.extra.push(mesh);
       this.name(id, mesh);
@@ -774,6 +777,10 @@ export class SoftTissue {
       case "facet":
         // 椎間関節の内側の縁から、外側陥凹と硬膜管の後外側へ張り出す (位置と形は推定)
         return put([s * 9.5, inf + 1, f.aPost - 12.5], [5 * k, 8 * k, 5.5 * k]);
+      case "paraspinal":
+        // 関節のすき間にたまった分と、関節包を破って後ろの多裂筋の中へ広がった分 (位置と形は推定)
+        put([s * 20.5, inf - 2, f.aPost - 16.5], [2 * k, 9 * k, 9 * k], -s * 0.75);
+        return put([s * 25, inf - 3, f.aPost - 28.5], [8.5 * k, 15 * k, 7 * k]);
       case "disc": {
         const info = discInfo(ctx.atlas, m.bone);
         return put([0, inf - (info?.height ?? 6) * 0.3, ac + 1], [f.halfWidth * 0.8 * k, (info?.height ?? 6) * 0.75 * k, f.depth * 0.46 * k]);

@@ -1,3 +1,4 @@
+import { ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN, withRoots } from "./roots";
 import type { SceneSpec } from "../scene";
 import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 
@@ -23,6 +24,18 @@ const IDEM_CUTS: SceneSpec["cuts"] = ["T8", "T9"].map((bone) => ({ bone, kind: "
 /** 左の L3/4 の椎間孔でくびれた腫瘍 (硬膜の外。Eden III 型) */
 const DUMBBELL: SceneSpec = { soft: { masses: [{ bone: "L3", site: "dumbbell", side: "L", tissue: "tumor" }] } };
 const DUMBBELL_CUTS: SceneSpec["cuts"] = [{ bone: "L3", kind: "facetectomy", side: "L", part: "inferior" }, { bone: "L4", kind: "facetectomy", side: "L", part: "superior" }];
+
+/** 化膿性椎間関節炎 (L4/5 左)。膿は関節の中、後ろの筋の中、脊柱管の中 (硬膜の外) にある。cleared: 後ろの膿を出したあと */
+const FACET_FLAVUM = [{ joint: "L3", thickness: 2.5 }, { joint: "L4", thickness: 2.5 }];
+const septicFacet = (cleared = false): SceneSpec => withRoots({
+  soft: {
+    flavum: FACET_FLAVUM,
+    masses: [{ bone: "L4", tissue: "abscess", site: "facet", side: "L", size: 0.9 }, ...(cleared ? [] : [{ bone: "L4", tissue: "abscess", site: "paraspinal", side: "L" } as const])],
+    cordCompression: { L4: 0.8 },
+  },
+}, ["L4", "L5"], [{ root: "L5", by: "recess", side: "L" }]);
+const FACET_WINDOW: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminotomy", side: "L", part: "inferior" }, { bone: "L5", kind: "laminotomy", side: "L", part: "superior" }];
+const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus: ["L4"], view: "superior", section: { landmark: "L4_inf_post", offset: 1, fill: true }, measures: [] } satisfies Partial<ScenarioDef>;
 
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
   {
@@ -142,6 +155,81 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Epidural abscess",
       assumptions: ["The extent (L2–L4), thickness (8 mm at most) and degree of compression are chosen for illustration"],
+    },
+  },
+  {
+    id: "septic-facet-arthritis",
+    category: "disease",
+    topic: "lesion",
+    region: "lumbar",
+    name_ja: "化膿性椎間関節炎 (L4/5 左)",
+    name_en: "Septic arthritis of the facet joint (L4/5 left)",
+    summary: "椎間関節に菌が入り、膿 (黄緑) が関節の中にたまる。関節の袋を破って、後ろの筋の中や、脊柱管の中 (硬膜の外) へ広がる。L4/5 で切って、上から見た図 (図の右が患者の左)。",
+    ...FACET_VIEW,
+    points: [
+      "多くは血流に乗って来た菌による。79 人の報告では黄色ブドウ球菌が約 3 分の 2 で、腰仙椎が 76%",
+      "背部痛は 91% にあるが、発熱は 43% だけ。熱がなくても否定できない",
+      "まわりへ膿が広がりやすい。硬膜外膿瘍が 39%、椎骨の横の膿瘍が 33%。両側の関節にあることも 47%",
+      "MRI で関節の液と造影、まわりの筋の変化を見る。血液培養は 66% で陽性になる",
+      "ほとんどは抗菌薬だけで治療する (点滴の期間の中央値は 6 週)。手術は 21%",
+    ],
+    before: withRoots({ soft: { flavum: FACET_FLAVUM } }, ["L4", "L5"]),
+    after: septicFacet(),
+    beforeLabel: "正常",
+    afterLabel: "化膿性椎間関節炎",
+    assumptions: [ROOT_ASSUMPTION, "膿の位置と大きさ。関節の中・筋の中・脊柱管の中の 3 つのかたまりで表した", "関節の骨のこわれは描いていない"],
+    en: {
+      name: "Septic arthritis of the facet joint (L4/5 left)",
+      summary: "Bacteria infect the facet joint and pus (yellow-green) collects in it. It can break through the capsule into the muscle behind and into the canal outside the dura. The spine is cut at L4/5 and seen from above (the patient's left is on the right).",
+      points: [
+        "Most cases are carried by the blood. In a series of 79 patients Staphylococcus aureus caused about two thirds, and 76% were lumbosacral",
+        "Back pain is present in 91% but fever in only 43%, so its absence does not rule infection out",
+        "Pus often spreads: 39% had an epidural abscess and 33% a paravertebral abscess. Both sides were involved in 47%",
+        "MRI shows joint fluid, enhancement and changes in the nearby muscle. Blood cultures are positive in 66%",
+        "Most are treated with antibiotics alone, with a median of 6 weeks intravenously. Surgery was needed in 21%",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Septic facet joint",
+      assumptions: [ROOT_ASSUMPTION_EN, "The position and size of the pus, shown as three collections: in the joint, in the muscle and in the canal", "Destruction of the joint surfaces is not shown"],
+    },
+  },
+  {
+    id: "septic-facet-debridement",
+    category: "surgery",
+    topic: "decompression",
+    region: "lumbar",
+    name_ja: "化膿性椎間関節炎の排膿と除圧 (L4/5 左)",
+    name_en: "Debridement and decompression for a septic facet joint (L4/5 left)",
+    summary: "後ろから入って筋の中と関節の膿を出し、椎弓の縁を削って脊柱管の中の膿も洗い出す。硬膜管と L5 の根の圧迫がなくなる。L4/5 で切って、上から見た図 (図の右が患者の左)。",
+    ...FACET_VIEW,
+    points: [
+      "手術は、神経の麻痺があるとき、抗菌薬で良くならないとき、硬膜外の膿が神経を強く押すときに考える",
+      "79 人の報告では 16 人が手術を受け、その多くは後ろからの掻爬 (椎弓切除を加えることもある) だった",
+      "取った膿と組織を培養に出し、菌に合わせて抗菌薬を選ぶ",
+      "手術のあとも抗菌薬を続ける",
+      "関節を削りすぎると不安定になるので、外側は残す",
+    ],
+    before: septicFacet(),
+    steps: () => [septicFacet(true), { ...septicFacet(true), cuts: FACET_WINDOW }],
+    after: { ...withRoots({ soft: { flavum: [FACET_FLAVUM[0]] } }, ["L4", "L5"]), cuts: FACET_WINDOW },
+    stepLabels: ["筋の中と関節の膿を出して洗う", "左の椎弓の縁と関節の内側を削る", "脊柱管の中の膿と黄色靱帯を取り、神経の圧迫をなくす"],
+    beforeLabel: "手術前",
+    afterLabel: "排膿後",
+    assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "膿の位置と大きさは疾患の図と同じ推定。骨を削る範囲も推定", "排液の管と、筋を開いたすき間は描いていない"],
+    en: {
+      name: "Debridement and decompression for a septic facet joint (L4/5 left)",
+      summary: "From behind, pus is cleared from the muscle and joint, and the edge of the lamina is trimmed to wash out the pus in the canal. The dural sac and L5 root are freed. The spine is cut at L4/5 and seen from above (the patient's left is on the right).",
+      points: [
+        "Surgery is considered for a neurological deficit, failure of antibiotics, or epidural pus that presses hard on the nerves",
+        "In a series of 79 patients 16 had surgery, most often posterior debridement with or without laminectomy",
+        "Pus and tissue are sent for culture so that the antibiotic can be matched to the organism",
+        "Antibiotics are continued after surgery",
+        "The outer part of the joint is kept, because removing too much makes the segment unstable",
+      ],
+      steps: ["Clear and wash the pus in the muscle and joint", "Trim the edge of the left lamina and the inner part of the joint", "Remove the pus in the canal and the ligamentum flavum to free the nerves"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After drainage",
+      assumptions: [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The pus is the same estimate as in the disease scenario, and the extent of bone removal is also estimated", "The drain and the gap left in the muscle are not shown"],
     },
   },
   {
