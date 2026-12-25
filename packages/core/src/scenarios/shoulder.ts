@@ -1,3 +1,4 @@
+import { ao12Fracture, type AoShaftType } from "../fracture";
 import { CUFF_Z, type EllmanType, type GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
 import type { MovedMuscle } from "../trapeziusPalsy";
@@ -18,6 +19,7 @@ const broken: SceneSpec = { fractures: [proximalHumerusFracture("L", { varus: 25
 // 上腕骨の骨幹部: 神経の通るうしろの外側から見る
 const SHAFT_GROUPS = ["shoulder", "forearm"];
 const SHAFT_HIDDEN = ["clavicle_L", "humerus_R", "scapula_R", "clavicle_R", "radius_R", "ulna_R"];
+const ao12 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: ao12Fracture("L", type) });
 const SHAFT_FOCUS = ["radial_nerve2_L", "radial_nerve8_L", "humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L"];
 const SHAFT_VIEW: SceneSpec = { soft: none, heading: 25 };
 const shaftBroken: SceneSpec = { ...SHAFT_VIEW, fractures: humeralShaftFracture("L", { lateral: 9, up: 12, back: 3, varus: 8 }), jointLigaments: [{ kind: "radialNerve", side: "L", swollen: true }] };
@@ -585,6 +587,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "If the long head of the biceps or periosteum is trapped, traction does not reduce the fracture and it must be opened",
         "Wires are removed after 3 to 4 weeks. Until then the arm is kept in a sling or shoulder immobiliser",
       ], steps: ["Reduce the fracture by traction and abduction of the arm", "Pass the first nail up from above the outer elbow into the head", "Pass a second nail with the opposite bend"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the fragments", "The thickness (3 mm) and path of the nails, fitted to the canal of this model", "The growth plate is drawn as a flat disc. The bones are adult models"] },
+  },
+  {
+    id: "ao-12-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "AO/OTA 分類 (上腕骨骨幹部骨折 12、左)",
+    name_en: "AO/OTA classification of humeral shaft fractures (12, left)",
+    summary: "上腕骨の骨幹部の骨折を、骨片の数と、主な骨片どうしが接するかどうかで分ける (2018 年版)。左の上腕を前から見た図で、色の付いた所が間の骨片。",
+    points: ["A (単純): 骨折線が 1 本。A1 はらせん、A2 は 30° 以上傾く斜骨折、A3 は傾きが 30° 未満の横骨折", "B (楔): 間に骨片があるが、整復すると主な骨片どうしが接する。B2 は楔が 1 つ、B3 は楔が割れる", "C (多骨片): 整復しても、主な骨片どうしが接しない。C2 は間の骨片が 1 つの分節骨折、C3 は間の骨片が割れる", "フィンランドの 1 施設の 872 例では、A が 51%、B が 39%、C が 10% だった"],
+    groups: SHAFT_GROUPS,
+    hidden: SHAFT_HIDDEN,
+    focus: ["humeral_shaft_plate1_L", "humeral_shaft_plate10_L", "humeral_shaft_prox_L"],
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["A1", "A2", "A3", "B2", "B3", "C2"] as const).map(ao12),
+    after: ao12("C3"),
+    stepLabels: ["A1: らせん", "A2: 斜め (30° 以上)", "A3: 横 (30° 未満)", "B2: 楔が 1 つ", "B3: 楔が割れる", "C2: 分節 (間は 1 つ)", "C3: 分節 (間も割れる)"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 分節 (間も割れる)",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと向き (A2 は 45°、A3 は 8° の傾き)、らせんの上下の幅 (125 mm)", "間の骨片の大きさ・数・散り方。折れ方を見せるため、主な骨片は 1.4 mm 離しただけで、ずれは描いていない", "橈骨神経は描いていない。神経の傷みやすさは、上腕骨骨幹部骨折の症例で見せている"],
+    en: {
+      name: "AO/OTA classification of humeral shaft fractures (12, left)",
+      summary: "Humeral shaft fractures are divided by the number of fragments and by whether the main fragments still touch (2018 revision). The left upper arm is seen from the front; the fragments in between are colored.",
+      points: ["A (simple): a single fracture line. A1 is spiral, A2 is oblique at 30° or more, and A3 is transverse, at less than 30°", "B (wedge): there is a fragment in between, but the main fragments touch once reduced. B2 has one intact wedge; in B3 the wedge is broken", "C (multifragmentary): the main fragments do not touch even after reduction. C2 is segmental with one intact piece in between; in C3 that piece is broken", "In 872 fractures from one Finnish center, 51% were type A, 39% type B and 10% type C"],
+      steps: ["A1: spiral", "A2: oblique (30° or more)", "A3: transverse (under 30°)", "B2: intact wedge", "B3: fragmentary wedge", "C2: intact segmental", "C3: fragmentary segmental"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: fragmentary segmental",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level and direction of the fracture lines (45° in A2 and 8° in A3) and the height of the spiral (125 mm)", "The size, number and spread of the fragments in between. To show the pattern, the main fragments are only 1.4 mm apart and displacement is not drawn", "The radial nerve is not drawn. Its risk of injury is shown in the humeral shaft fracture case"],
+    },
   },
   {
     id: "humeral-shaft-fracture",

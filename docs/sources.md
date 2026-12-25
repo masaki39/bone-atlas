@@ -1611,6 +1611,11 @@
 | 膝蓋骨骨折の AO/OTA 分類 (34) | A: 関節外、B: 縦の部分関節内 (B1 外側・B2 内側)、C: 完全関節内 (C1 単純・C2 楔・C3 多骨片) | 一致 (全文)。2018 年版の本文は未照合 | [PMC9712342](https://pmc.ncbi.nlm.nih.gov/articles/PMC9712342/) | `ao-34-classification` |
 | 膝蓋骨骨折の型の割合と治療 | 3194 例で A1 12.7%・B1 19.7%・B2 6.8%・C1 29.5%・C2 11.1%・C3 15.7%。A・B はほぼ、C は半分が保存治療 | 一致 (全文) | [PMC9712342](https://pmc.ncbi.nlm.nih.gov/articles/PMC9712342/) | `ao-34-classification` |
 | Coughlin–Shurnas 分類・AO/OTA 34 の図の形 | 骨棘の大きさ、すき間、骨折線の位置、骨片の形とずれ | 推定 | — | `coughlin-shurnas-classification` `ao-34-classification` |
+| 上腕骨骨幹部の AO/OTA 分類 (12) | A 単純・B 楔・C 多骨片。小分類は脛骨 (42)・大腿骨 (32) と同じ | 一致 (抜粋)。2018 年版の本文は未照合 | [JSES 2022](https://www.jshoulderelbow.org/article/S1058-2746(22)00850-3/fulltext) | `ao-12-classification` |
+| 上腕骨骨幹部骨折の型の割合 | 872 例で A 51%・B 39%・C 10% | 一致 (抜粋) | [JSES 2022](https://www.jshoulderelbow.org/article/S1058-2746(22)00850-3/fulltext) | `ao-12-classification` |
+| 外反母趾の重症度の区分 | 正常 15/9 未満、軽度 20/11 未満、中等度 20〜40/11〜16、重度 40/16 超 (HVA/IMA、度)。手術の選び方 | 一致 (全文) | [PMC8696753](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696753/) | `hallux-valgus-classification` |
+| 外反母趾の区分のばらつき | 46 研究で境の値が大きく違い、IMA 14° はどの区分にもなりうる | 一致 (全文) | [PMC11582200](https://pmc.ncbi.nlm.nih.gov/articles/PMC11582200/) | `hallux-valgus-classification` |
+| AO/OTA 12・外反母趾の重症度の図の形 | 骨折の高さ・骨片の形、中足骨と母趾を回す角度 | 推定 | — | `ao-12-classification` `hallux-valgus-classification` |
 
 ## 作者が確認した推定値
 
