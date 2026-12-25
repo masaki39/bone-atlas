@@ -1,7 +1,7 @@
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
-import { felixFracture, type FelixType, lewisRorabeckFracture, type LewisRorabeckType, dejourTrochlea, type DejourType, ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
+import { suFracture, type SuType, felixFracture, type FelixType, lewisRorabeckFracture, type LewisRorabeckType, dejourTrochlea, type DejourType, ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
@@ -140,6 +140,7 @@ const PERIKNEE: SceneSpec = { soft: none, showResected: false, implants: [KEEL] 
 const PERIKNEE_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFracture("L", { extension: 20, shortening: 12, posterior: 6 }) };
 
+const su = (type: SuType): SceneSpec => ({ ...PERIKNEE, fractures: suFracture("L", type) });
 const lewisRorabeck = (type: LewisRorabeckType): SceneSpec => ({ ...PERIKNEE, fractures: lewisRorabeckFracture("L", type) });
 
 const felix = (type?: FelixType): SceneSpec => ({ ...PERIKNEE, ghost: ["tibia_L"], implants: [KEEL], fractures: [...periprostheticKneeFracture("L").filter((f) => f.bone === "femur_L" || f.bone === "patella_L"), ...felixFracture("L", type)] });
@@ -4231,6 +4232,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Released",
       assumptions: ["The position of the incisions and how widely the wounds gape", "How far the muscle bulges through the openings", "The thickness of the muscles, the distance to the skin and the position of the nerves and vessels", "The veins under the skin and the saphenous nerve are not shown"],
+    },
+  },
+  {
+    id: "su-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Su 分類 (人工膝関節の上の大腿骨骨折、左)",
+    name_en: "Su classification of femoral fractures above a knee replacement (left)",
+    summary: "人工膝関節の大腿骨の骨折を、部品との高さの関係で 3 つに分ける。左の膝を外側から見た図。黄が膝の側の骨片。",
+    points: ["I 型: 骨折が部品より上にある", "II 型: 部品の上の縁から始まり、上へ伸びる", "III 型: 部品の前の縁より下に及ぶ", "膝の側に残る骨の大きさが分かるので、固定の方法を選びやすい。I 型はプレートか髄内釘、II 型はプレートが中心", "III 型はねじの効く骨が少なく、部品もゆるみやすい。固定のほか、人工関節の入れ替えも考える", "ずれと部品のゆるみで分ける Lewis–Rorabeck 分類と組み合わせて使う"],
+    groups: GROUPS,
+    focus: PERIKNEE_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "left",
+    measures: [],
+    before: { ...PERIKNEE, fractures: periprostheticKneeFracture("L") },
+    steps: () => ([1, 2] as const).map(su),
+    after: su(3),
+    stepLabels: ["I 型: 部品より上", "II 型: 部品の縁から上へ", "III 型: 部品の縁より下"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと傾き、骨片のずれ", "III 型でも、部品は骨に付いたまま描いた"],
+    en: {
+      name: "Su classification of femoral fractures above a knee replacement (left)",
+      summary: "Femoral fractures around a knee replacement are divided into three types by their level relative to the component. The left knee is seen from the outer side, with the fragment on the knee side in yellow.",
+      points: ["Type I: the fracture lies above the component", "Type II: it starts at the upper edge of the component and extends upward", "Type III: it reaches below the front edge of the component", "The type shows how much bone is left on the knee side, which helps in choosing the fixation: a plate or nail for type I, mainly a plate for type II", "In type III little bone is left for screws and the component is often loose, so revision is considered as well as fixation", "It is used together with the Lewis–Rorabeck classification, which is based on displacement and loosening"],
+      steps: ["Type I: above the component", "Type II: from its upper edge", "Type III: below its front edge"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level and slope of the fractures and the displacement of the fragments", "The component is drawn attached to the bone in type III too"],
     },
   },
   {

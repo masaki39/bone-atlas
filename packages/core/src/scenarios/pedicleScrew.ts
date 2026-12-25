@@ -32,6 +32,14 @@ const C5_AXIAL = {
 const ARTERY_ASSUMPTION = "椎骨動脈は BodyParts3D のモデルで、C6 の手前までしかない (ふつうは C6 の横突孔から入る)";
 const ARTERY_ASSUMPTION_EN = "The vertebral artery comes from BodyParts3D and ends just above C6 (it usually enters the foramen at C6)";
 
+/** 椎弓根の内壁を越える量 (Gertzbein–Robbins の図。mm) と、内壁に触れるまでのずらす量 */
+export const BREACH = { A: 0, B: 1, C: 3, D: 5, E: 7 } as const;
+export const WALL_MARGIN = 4;
+const breach = (grade: keyof typeof BREACH): SceneSpec => ({
+  soft: { roots: nerveRoots(["L4"], BREACH[grade] > 2 ? [{ root: "L4", side: "L", by: "recess" }] : []) },
+  implants: bilateralScrews(["L4"]).map((s) => (s.kind === "screw" && s.side === "L" && BREACH[grade] ? { ...s, medialShift: BREACH[grade] + WALL_MARGIN } : s)),
+});
+
 export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
   {
     id: "pedicle-screw-axial",
@@ -55,6 +63,34 @@ export const PEDICLE_SCREW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before insertion",
       afterLabel: "After insertion",
       assumptions: ["The direction and diameter of the screws are chosen to fit the bone of this model", ROOT_ASSUMPTION_EN],
+    },
+  },
+  {
+    id: "gertzbein-robbins-classification",
+    category: "surgery",
+    topic: "trajectory",
+    region: "lumbar",
+    classification: true,
+    name_ja: "Gertzbein–Robbins 分類 (椎弓根スクリューの逸脱、L4 水平断)",
+    name_en: "Gertzbein–Robbins classification of pedicle screw breach (axial, L4)",
+    summary: "椎弓根スクリューが骨の壁をどれだけ越えたかを、CT で 2 mm ごとに 5 つに分ける。左 (画面の右) のスクリューを内側へずらした図。",
+    points: ["A: 椎弓根の中に収まっている", "B: 越えた量が 2 mm 未満", "C: 2 mm 以上 4 mm 未満", "D: 4 mm 以上 6 mm 未満", "E: 6 mm 以上", "A と B を合わせて「許容できる位置」とすることが多い。脊椎腫瘍の手術のメタ解析では A と B が約 91% で、ロボット支援と通常の手技で差がなかった", "量だけの分類で、向きは表さない。同じ量でも、内側では硬膜管と神経根、外側では血管などに当たる"],
+    ...AXIAL,
+    before: ROOTS,
+    steps: () => (["A", "B", "C", "D"] as const).map(breach),
+    after: breach("E"),
+    stepLabels: ["A: 逸脱なし", "B: 2 mm 未満", "C: 2〜4 mm", "D: 4〜6 mm", "E: 6 mm 以上"],
+    beforeLabel: "挿入前",
+    afterLabel: "E",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "逸脱の量は B 1 mm、C 3 mm、D 5 mm、E 7 mm ほどにした。向きは内側だけを描いた", "神経根の太さと走行、圧迫された根のつぶれ方"],
+    en: {
+      name: "Gertzbein–Robbins classification of pedicle screw breach (axial, L4)",
+      summary: "CT is used to grade how far a pedicle screw passes beyond the bony wall, in steps of 2 mm. The left screw, on the right of the picture, is shifted inward.",
+      points: ["A: fully within the pedicle", "B: beyond the wall by less than 2 mm", "C: 2 mm to less than 4 mm", "D: 4 mm to less than 6 mm", "E: 6 mm or more", "A and B together are often called clinically acceptable. In a meta-analysis of spinal tumor surgery they made up about 91% of screws, with no difference between robotic and freehand placement", "The grade gives the amount only, not the direction. The same amount threatens the dural sac and nerve root on the inner side, and vessels and other tissue on the outer side"],
+      steps: ["A: no breach", "B: under 2 mm", "C: 2–4 mm", "D: 4–6 mm", "E: 6 mm or more"],
+      beforeLabel: "Before insertion",
+      afterLabel: "E",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The breach is about 1 mm for B, 3 mm for C, 5 mm for D and 7 mm for E. Only an inward breach is drawn", "The size and course of the nerve roots and how a compressed root flattens"],
     },
   },
   {

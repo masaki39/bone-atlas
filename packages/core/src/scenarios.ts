@@ -195,6 +195,9 @@ const early = (cobb: number): Pose => scoliosis([{ upper: "T5", lower: "T12", co
 const GROWING_ANCHORS = bilateralScrews(["T3", "T4", "L2", "L3"]).filter((x) => x.kind === "screw" && x.side === "L");
 const GROWING_RODS: ImplantSpec[] = [{ kind: "rod", side: "L", diameter: 4.5, growing: true }];
 
+/** Genant 分類の図の、前の高さが減る割合 (L1) */
+const GENANT = { 1: 0.225, 2: 0.33, 3: 0.52 } as const;
+const genant = (grade: 1 | 2 | 3): SceneSpec => ({ morphs: [{ bone: "L1", kind: "wedge", amount: GENANT[grade] }], tint: { L1: "#f2b8a0" } });
 const OVF_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "wedge", amount: 0.45 }], tint: { L1: "#f2b8a0" } };
 const BURST_L1: SceneSpec = {
   morphs: [{ bone: "L1", kind: "burst", amount: 0.4, retropulsion: 6 }],
@@ -616,6 +619,37 @@ const DEFS: ScenarioDef[] = [
     after: OVF_L1,
     beforeLabel: "正常",
     afterLabel: "楔状骨折",
+  },
+  {
+    id: "genant-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "thoracic",
+    classification: true,
+    name_ja: "Genant 分類 (椎体骨折の程度、L1)",
+    name_en: "Genant grading of vertebral fractures (L1)",
+    summary: "椎体骨折の程度を、側面像で椎体の高さがどれだけ減ったかで 3 つに分ける。L1 の楔状骨折で示した図。",
+    points: ["グレード 1 (軽度): 高さが 20〜25% 減る", "グレード 2 (中等度): 25〜40% 減る", "グレード 3 (高度): 40% を超えて減る", "前・中央・後ろのうち、いちばん減った所で決める。形 (楔状・両凹・扁平) は別に書く", "目で見て決める半定量法。胸部 CT での研究では、いちばん重い骨折のグレードは人の間でもよく一致した (κ 0.84〜0.94)", "グレード 1 は、生まれつきの形や加齢による変形と見分けにくい。終板の変化も合わせて見る"],
+    groups: TL,
+    focus: ["T11", "T12", "L1", "L2", "L3"],
+    view: "left",
+    measures: [L.anteriorHeight("L1"), L.localKyphosis("T12", "L2")],
+    before: {},
+    steps: () => ([1, 2] as const).map(genant),
+    after: genant(3),
+    stepLabels: ["グレード 1: 20〜25%", "グレード 2: 25〜40%", "グレード 3: 40% 超"],
+    beforeLabel: "正常",
+    afterLabel: "グレード 3",
+    assumptions: ["つぶれた量は、それぞれのグレードの範囲の中から選んだ (22.5%・33%・52%)", "椎体の高さが減った分だけ上の背骨が前へ傾く形にした。ほかの椎間での代償は入れていない"],
+    en: {
+      name: "Genant grading of vertebral fractures (L1)",
+      summary: "Vertebral fractures are graded by how much height the body has lost on a lateral view. A wedge fracture of L1 is shown.",
+      points: ["Grade 1 (mild): 20–25% loss of height", "Grade 2 (moderate): 25–40% loss", "Grade 3 (severe): more than 40% loss", "The grade follows whichever part (front, middle or back) has lost most. The shape (wedge, biconcave or crush) is noted separately", "It is judged by eye. In a study of chest CT, readers agreed well on the grade of the worst fracture (kappa 0.84–0.94)", "Grade 1 is hard to tell from normal variation or age-related change in shape, so changes in the endplate are checked too"],
+      steps: ["Grade 1: 20–25%", "Grade 2: 25–40%", "Grade 3: over 40%"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade 3",
+      assumptions: ["The loss of height was chosen within the range of each grade (22.5%, 33% and 52%)", "The spine above tips forward by the angle of the collapse. Compensation at other levels is not included"],
+    },
   },
   {
     id: "ovf-types",

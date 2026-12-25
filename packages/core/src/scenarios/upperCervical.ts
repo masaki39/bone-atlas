@@ -64,6 +64,7 @@ const ARTERIES = { structures: ["vertebral_artery_L", "vertebral_artery_R"] as S
 
 /** 頭蓋底陥入 (リウマチ): 環軸関節が潰れ、環椎と後頭骨が沈んで前へずれる (mm)。 */
 const OCCIPUT = { structures: ["occiput"] as StructureId[] };
+const condyle = (type?: 1 | 2 | 3): SceneSpec => ({ soft: { ...OCCIPUT, discs: false, cord: false, condyles: type ? { fractured: "L", type } : {} } });
 const SETTLED: SceneSpec = { pose: { joints: { C1: { cranialShift: -12, anteriorShift: 4 } } }, soft: { ...OCCIPUT, cordCompression: { C1: 0.7 } }, overlays: ["mcrae"] };
 /** キアリ奇形 I 型と脊髄空洞症。小脳扁桃の先端の下がり (mm)、空洞の範囲と太さ (脊髄に対する割合) は図示のために決めた値 */
 const chiari = (width: number): SceneSpec => ({ soft: { ...OCCIPUT, tonsils: { descent: 13 }, syrinx: { from: "C3", to: "T3", width } }, overlays: ["mcrae"] });
@@ -1069,6 +1070,38 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       afterLabel: "After the injury",
       steps: ["The neck is forced back and the cord is pinched from front and back", "The neck springs back, but the centre of the cord stays damaged"],
       assumptions: ["The initial narrowing, and the extension (20° in total), ligament buckling and thinning of the cord", "The site (C5) and size of the damage; the real extent varies", "Cord swelling and damage to the disc and anterior longitudinal ligament are not drawn"],
+    },
+  },
+  {
+    id: "occipital-condyle-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    classification: true,
+    name_ja: "Anderson–Montesano 分類 (後頭顆骨折、左)",
+    name_en: "Anderson–Montesano classification of occipital condyle fractures (left)",
+    summary: "頭蓋骨を環椎に載せている後頭顆の骨折を、起こり方で 3 つに分ける。歯突起を通る前額断を前から見た図。赤は翼状靱帯。",
+    points: ["1 型: 頭から縦に力がかかり、後頭顆がつぶれて割れる。環椎破裂骨折 (Jefferson 骨折) と同じ力のかかり方", "2 型: 頭を直接打って起きた頭蓋底の骨折が、後頭顆まで伸びる", "3 型: 頭が回るか横へ倒れ、翼状靱帯の付着部がはがれる", "1 型と 2 型は、残った靱帯が支えるので多くは安定している。3 型は不安定になりやすい", "後頭顆骨折 46 人の調査では、59% にほかの頸椎損傷があったが、後頭顆の骨折のための手術は 1 人も要らなかった", "普通の X 線では見えにくいので CT で調べる"],
+    groups: ["cervical"],
+    focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip", "basion"],
+    section: { landmark: "C2_dens_tip", plane: "coronal", offset: -0.7, fill: true },
+    view: "anterior",
+    measures: [],
+    before: condyle(),
+    steps: () => ([1, 2] as const).map(condyle),
+    after: condyle(3),
+    stepLabels: ["1 型: つぶれ", "2 型: 頭蓋底から", "3 型: 裂離"],
+    beforeLabel: "骨折前",
+    afterLabel: "3 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置、骨片の数とずれ (1〜3 mm)", "翼状靱帯の位置と太さ。ほかの靱帯と脳神経は描いていない"],
+    en: {
+      name: "Anderson–Montesano classification of occipital condyle fractures (left)",
+      summary: "Fractures of the occipital condyle, which carries the skull on the atlas, are divided into three types by how they happen. A coronal section through the dens is seen from the front, with the alar ligaments in red.",
+      points: ["Type 1: axial load crushes the condyle, the same force that causes a burst fracture of the atlas (Jefferson fracture)", "Type 2: a skull base fracture from a direct blow to the head extends into the condyle", "Type 3: rotation or side bending of the head pulls off the attachment of the alar ligament", "Types 1 and 2 are mostly stable because other ligaments hold. Type 3 is more likely to be unstable", "In a review of 46 patients, 59% had another cervical spine injury, but none needed surgery for the condyle fracture itself", "It is hard to see on plain radiographs, so CT is used"],
+      steps: ["Type 1: impaction", "Type 2: from the skull base", "Type 3: avulsion"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type 3",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The position of the fracture lines, and the number and displacement of the fragments (1–3 mm)", "The position and thickness of the alar ligaments. Other ligaments and the cranial nerves are not drawn"],
     },
   },
   {

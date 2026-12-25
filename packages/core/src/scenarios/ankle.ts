@@ -1,4 +1,4 @@
-import { brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
+import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
@@ -136,6 +136,15 @@ const arthritis: SceneSpec = {
   fractures: ankleArthritis("L", { varus: 9, narrowing: 1.5, spur: 1 }),
   implants: (["plafond", "dome"] as const).map((at) => ({ kind: "wornJoint", side: "L", at })),
 };
+/** 足関節症の Takakura 分類 (左)。傷んだ面は、内果の内側 (3A) → 天蓋の内側 (3B) → 全体 (4) と広がる */
+const TAKAKURA_WEAR: Record<TakakuraStage, Extract<ImplantSpec, { kind: "wornJoint" }>["at"][]> = {
+  "1": [],
+  "2": [],
+  "3A": ["malleolusGutter", "talusGutter"],
+  "3B": ["malleolusGutter", "talusGutter", "plafond", "dome"],
+  "4": ["malleolusGutter", "talusGutter", "plafond", "dome", "plafondLateral", "domeLateral"],
+};
+const takakura = (stage: TakakuraStage): SceneSpec => ({ soft: none, fractures: takakuraAnkle("L", stage), implants: TAKAKURA_WEAR[stage].map((at) => ({ kind: "wornJoint", side: "L", at })) });
 const FUSION_SCREWS: ImplantSpec[] = (["posterior", "medial", "lateral"] as const).map((at) => ({ kind: "ankleFusionScrew", side: "L", at }));
 /** 脛骨・距骨・踵骨の固定術 (左)。足首と距骨下関節の両方が傷んだ状態から。外側から見るので腓骨は隠す */
 const HINDFOOT_FOCUS = ["hindfoot_nail_top_L", "calcaneal_tuberosity_L", "calcaneal_ant_process_L", "hindfoot_nail_entry_L"];
@@ -1446,6 +1455,39 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Os trigonum removed",
       assumptions: [STEP_ASSUMPTION_EN, "The size, shape and position of the os trigonum", "The angle of plantarflexion (33°)", "The flexor hallucis longus tendon, tibial nerve and vessels are not drawn"],
+    },
+  },
+  {
+    id: "takakura-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "ankle",
+    classification: true,
+    name_ja: "Takakura 分類 (変形性足関節症、左)",
+    name_en: "Takakura classification of ankle osteoarthritis (left)",
+    summary: "内側から傷む足関節症を、立って撮った X 線の正面像で、すき間の狭まりが及ぶ範囲で分ける。左の足関節の前額断を前から見た図。赤が、すき間のなくなった所。",
+    points: ["1 期: すき間は狭くないが、骨硬化や骨棘がある", "2 期: 内側のすき間が狭くなる", "3A 期: 内果と距骨の間のすき間がなくなり、骨どうしが当たる", "3B 期: すき間のない所が、距骨の天井 (滑車の上) まで広がる", "4 期: 関節全体のすき間がなくなる", "3 期を A と B に分けたのは Tanaka ら。関節を残す手術の限界を示すために分けた", "骨折のあとの足関節症では、見る人による一致が低かった (κ 0.19)"],
+    groups: GROUPS,
+    focus: ARTHRITIS_FOCUS,
+    section: { landmark: "ankle_wear_dome_L", plane: "coronal", fill: true },
+    hidden: OTHER_FOOT,
+    view: "anterior",
+    measures: [],
+    before: { soft: none, fractures: takakuraAnkle("L") },
+    steps: () => (["1", "2", "3A", "3B"] as const).map(takakura),
+    after: takakura("4"),
+    stepLabels: ["1 期: 骨棘だけ", "2 期: 内側が狭い", "3A 期: 内果の側が接する", "3B 期: 距骨の上まで", "4 期: 関節全体"],
+    beforeLabel: "正常",
+    afterLabel: "4 期",
+    assumptions: ["内反の角度 (2 期 2.5°、3A 期 5°、3B 期 8°、4 期 6°) と、足が上がる量", "骨棘の位置 (内果の先) と大きさ、赤く塗った範囲。骨硬化と軟骨は描いていない"],
+    en: {
+      name: "Takakura classification of ankle osteoarthritis (left)",
+      summary: "Ankle osteoarthritis that starts on the inner side is staged on standing frontal radiographs by how far the loss of joint space extends. A coronal section of the left ankle is seen from the front. Red marks where the space is lost.",
+      points: ["Stage 1: no narrowing, but sclerosis or bone spurs are present", "Stage 2: the joint space on the inner side is narrowed", "Stage 3A: the space between the medial malleolus and the talus is lost and the bones touch", "Stage 3B: the loss extends to the roof of the talar dome", "Stage 4: the space is lost across the whole joint", "Tanaka and colleagues split stage 3 into A and B to show the limits of joint-preserving surgery", "In arthritis after ankle fractures, agreement between observers was poor (kappa 0.19)"],
+      steps: ["Stage 1: spurs only", "Stage 2: narrowed inner side", "Stage 3A: medial gutter lost", "Stage 3B: up to the talar dome", "Stage 4: whole joint"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 4",
+      assumptions: ["The varus angle (2.5° in stage 2, 5° in 3A, 8° in 3B and 6° in 4) and how far the foot moves up", "The position (tip of the medial malleolus) and size of the spur, and the extent of the red area. Sclerosis and cartilage are not drawn"],
     },
   },
   {

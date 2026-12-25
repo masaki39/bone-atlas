@@ -5287,13 +5287,13 @@ export const DFR_LEVEL = -325;
  * extension・shortening・posterior は `distalFemurFracture` と同じ。intact: 折れていない状態。
  * replaced: 遠位の骨片を取り除き、骨幹を平らに切る (大腿骨遠位置換)
  */
-export function periprostheticKneeFracture(side: Side, m: { extension?: number; shortening?: number; posterior?: number; replaced?: boolean } = {}): FractureSpec[] {
+export function periprostheticKneeFracture(side: Side, m: { extension?: number; shortening?: number; posterior?: number; replaced?: boolean; /** 骨折面。省くと部品のすぐ上 */ plane?: CutPlane } = {}): FractureSpec[] {
   const { extension = 0, shortening = 0, posterior = 0, replaced } = m;
   const shift: Local = [0, shortening, -posterior];
   const distal = { pivot: KNEE_ORIGIN, rotate: [-extension, 0, 0] as Local, shift };
   const frame = `femur_${side}`;
   const parts = kneeFemur(side, "implant").fragments.slice(0, -1).map((x): FragmentSpec => ({ ...x, ...distal }));
-  const shaft: CutPlane = replaced ? { n: [0, 1, 0], k: DFR_LEVEL } : PERIPROSTHETIC_KNEE;
+  const shaft: CutPlane = replaced ? { n: [0, 1, 0], k: DFR_LEVEL } : (m.plane ?? PERIPROSTHETIC_KNEE);
   // 脛骨は下腿の座標系で書いてあるので、ずれの向きを膝の軸に直す
   const turned = KNEE_AXES.map((x) => x[0] * shift[0] + x[1] * shift[1] + x[2] * shift[2]) as Local;
   return [
@@ -6314,3 +6314,37 @@ export function felixFracture(side: Side, type?: FelixType): FractureSpec[] {
   // 上の骨片に部品と軸が残り、下の骨片は足まで一緒に動く
   return [{ ...tibia, fragments: [...parts, { ...rest, planes: [level] }, { planes: [], ...low, tint: FELIX_TINT }] }, { bone: `fibula_${side}`, bend: fibula.bend, frame: `tibia_${side}`, fragments: [{ planes: [{ n: [0, 1, 0], k: level.k + 4 }] }, { planes: [], ...low }] }, ...footMoved(side, { planes: [], ...low })];
 }
+
+// ------------------------------------------------------------ 人工膝関節の上の骨折の高さ・足関節症の程度
+
+export type SuType = 1 | 2 | 3;
+export const SU_TINT = "#e9b949";
+/** 骨折面 (大腿骨の局所座標。推定)。1: 部品より上、2: 部品の前の縁から後ろ上へ、3: 前の縁より下 */
+const SU_PLANE: Record<SuType, CutPlane> = {
+  1: { n: [0.12, 0.985, 0.12], k: -330 },
+  2: { n: [0, 0.8, 0.6], k: -283 },
+  3: { n: [0, 1, 0], k: -371 },
+};
+/** 人工膝関節の上の大腿骨骨折の Su 分類。ずれは推定 */
+export function suFracture(side: Side, type: SuType): FractureSpec[] {
+  return periprostheticKneeFracture(side, { ...(type === 3 ? { extension: 5, shortening: -2, posterior: 0 } : { extension: 9, shortening: 3, posterior: 4 }), plane: SU_PLANE[type] }).map((f) => (f.bone === `femur_${side}` ? { ...f, fragments: f.fragments.map((x, i) => (i === f.fragments.length - 1 ? { ...x, tint: SU_TINT } : x)) } : f));
+}
+
+export type TakakuraStage = "1" | "2" | "3A" | "3B" | "4";
+/** 足関節症の Takakura (Tanaka) 分類の、内反 (度)・足が上がる量 (mm)・骨棘 (0〜1)。どれも推定 */
+export const TAKAKURA: Record<TakakuraStage, { varus: number; narrowing: number; spur: number }> = {
+  "1": { varus: 0, narrowing: 0, spur: 0.45 },
+  "2": { varus: 2.5, narrowing: 0.4, spur: 0.6 },
+  "3A": { varus: 5, narrowing: 0.8, spur: 0.75 },
+  "3B": { varus: 8, narrowing: 1.4, spur: 0.9 },
+  "4": { varus: 6, narrowing: 3, spur: 1 },
+};
+/** Takakura 分類の足関節。前額断で見えるように、骨棘は内果の先に付ける (位置と形は推定) */
+export function takakuraAnkle(side: Side, stage?: TakakuraStage): FractureSpec[] {
+  const bump = { center: [-24, -356, 9] as Local, dir: [-0.5, -0.86, 0] as Local, half: 55, radius: 6.5, rise: 5, fine: true, amount: stage ? TAKAKURA[stage].spur : 0 };
+  return ankleArthritis(side, stage && { ...TAKAKURA[stage], spur: 0 }).map((f) => (f.bone === `tibia_${side}` ? { ...f, bump } : f));
+}
+/** 内果の関節面の中ほど (下腿の局所座標。推定) */
+export const MEDIAL_GUTTER: Local = [-18.5 * TURN_COS, ANKLE - 5, 18.5 * TURN_SIN];
+/** 天蓋の外側の中ほど (下腿の局所座標。推定) */
+export const LATERAL_PLAFOND: Local = [8 * TURN_COS, ANKLE, -8 * TURN_SIN];

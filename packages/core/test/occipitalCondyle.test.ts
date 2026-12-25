@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { condyleAvulsion } from "../src/three/structures";
+import { condyleAvulsion, condyleFracture } from "../src/three/structures";
 import { ALAR, mirrorAtDens } from "../src/upperCervical";
 import type { Side, Vec3 } from "../src/types";
 import { geometry, insideMesh } from "./helpers";
@@ -30,6 +30,18 @@ describe("後頭顆の裂離骨折", () => {
     // 正中を越えず、骨折した側にある
     if (side === "L") expect(min.x).toBeGreaterThan(2);
     else expect(max.x).toBeLessThan(-3.5);
+  });
+
+  it.each([["L", 1], ["R", 1], ["L", 2], ["R", 2]] as [Side, 1 | 2][])("骨折した側の後頭顆だけが分かれる (%s, %i 型)", (side, type) => {
+    const parts = condyleFracture(whole, side, type);
+    const [keep, piece] = [parts.get("keep")!, parts.get("removed")!];
+    expect(volume(piece)).toBeGreaterThan(300);
+    // 1 型は、つぶれた薄い層の分だけ減る
+    expect(volume(whole) - volume(keep) - volume(piece)).toBeLessThan(type === 1 ? 700 : 30);
+    piece.computeBoundingBox();
+    const { min, max } = piece.boundingBox!;
+    if (side === "L") expect(min.x).toBeGreaterThan(-1);
+    else expect(max.x).toBeLessThan(0);
   });
 
   it("翼状靱帯は、歯突起の中から後頭顆の内側まで届く", () => {
