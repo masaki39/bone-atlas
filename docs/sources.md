@@ -1338,6 +1338,12 @@
 | 同 角度 | 手術前の平均 30.7° から手術中に 79.1° 増え、最初の診察までに 13.5°、その後 2.4° 戻る | 一致 (全文、系統的レビュー) | [PMC11540935](https://pmc.ncbi.nlm.nih.gov/articles/PMC11540935/) | `judet-quadricepsplasty` |
 | 同 合併症 | 感染、大腿四頭筋腱の断裂、皮膚の壊死、大腿骨外側顆の骨折、伸ばす力の低下 | 検索の抜粋で一致 | [PMC5862709](https://pmc.ncbi.nlm.nih.gov/articles/PMC5862709/)・[PMC8274180](https://pmc.ncbi.nlm.nih.gov/articles/PMC8274180/) | `judet-quadricepsplasty` |
 | 同 図の角度と形 | 25°・50°・105°、癒着の場所、筋の形と滑る量 | 推定 | — | `knee-extension-contracture` `judet-quadricepsplasty` |
+| 合指症 頻度 | 2000〜3000 出生に 1 人、男に多い。中指と環指の間 57%、環指と小指の間 27% | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/)・[PMC11980011](https://pmc.ncbi.nlm.nih.gov/articles/PMC11980011/) | `syndactyly` |
+| 同 分け方 | 不完全・完全 (爪の際まで)、単純 (皮膚だけ)・複雑 (骨も)・複合 (余分な骨などが間に入る) | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/)・[PMC7769190](https://pmc.ncbi.nlm.nih.gov/articles/PMC7769190/) | `syndactyly` |
+| 合指症の分離術 時期 | 12〜18 か月 (18〜24 か月とする総説もある)。環指と小指の間は 6 か月ごろ | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/)・[PMC11980011](https://pmc.ncbi.nlm.nih.gov/articles/PMC11980011/) | `syndactyly-release` |
+| 同 手順 | 付け根が近位の背側の四角い皮弁、ジグザグの切開、鼠径部の全層植皮。1 本の指の両側を同時に行わない | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/)・[PMC7769190](https://pmc.ncbi.nlm.nih.gov/articles/PMC7769190/) | `syndactyly-release` |
+| 同 合併症 | 皮膚の壊死、植皮の失敗、傷の引きつれ、指の股が浅くなる | 一致 (全文) | [PMC4404786](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404786/) | `syndactyly-release` |
+| 同 図の形 | 皮膚の厚み、指の股の位置、皮弁・ジグザグ・植皮の形、骨のつながり | 推定 | — | `syndactyly` `syndactyly-release` |
 
 ## 作者が確認した推定値
 
