@@ -289,7 +289,9 @@ export class SoftTissue {
 
   private buildDiscs(ctx: SceneContext, boneMaterial: THREE.MeshStandardMaterial): void {
     const removed = new Set(this.spec.removed ?? []);
-    const materials: Record<DiscState, THREE.MeshStandardMaterial> = { normal: this.mat(MATERIALS.disc()), degenerated: this.mat(MATERIALS.discDegenerated()), ankylosed: boneMaterial };
+    const fused = this.spec.ankylosedTint ? this.mat(boneMaterial.clone()) : boneMaterial;
+    if (this.spec.ankylosedTint) fused.color.set(this.spec.ankylosedTint);
+    const materials: Record<DiscState, THREE.MeshStandardMaterial> = { normal: this.mat(MATERIALS.disc()), degenerated: this.mat(MATERIALS.discDegenerated()), ankylosed: fused };
     for (const j of VERTEBRAE) {
       const lower = below(j)!;
       if (!discInfo(ctx.atlas, j) || !ctx.visible(j) || !ctx.visible(lower) || removed.has(j)) continue;

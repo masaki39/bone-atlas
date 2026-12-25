@@ -1,6 +1,6 @@
 import { cervicalFacetFracture, cervicalTeardrop, levineEdwards, type LevineEdwardsType, odontoidFracture, type OdontoidType, spinousProcessFracture } from "../fracture";
 import { changeLordosis, discHeight, mergePoses, type Pose } from "../pose";
-import { CERVICAL, fixationSteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { CERVICAL, fixationSteps, interbodySteps, L, m, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from "../scene";
 
 /*
@@ -8,6 +8,7 @@ import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from
  * 転位・角度は、分類や閾値の範囲に入るように選んだ図示用の値 (推定)。各シナリオの assumptions に書く。
  */
 
+const FUSED_TINT = "#d98a68";
 const UPPER = ["C1", "C2", "C3", "C4"];
 
 /** 軸椎関節突起間骨折の分類。II 型・IIa 型・III 型は C2/3 の椎間板も傷む */
@@ -22,6 +23,22 @@ const DENS_FRACTURE: SceneSpec = {
   cuts: [{ bone: "C2", kind: "dens", displacement: -5, angle: -8 }],
   ghost: ["C1"],
 };
+
+/** 先天性の頸椎癒合。fused: つながった椎間 (上位椎 ID)。椎間板が育たず薄いまま骨になる。上下の椎骨を色で示す */
+const NEXT: Record<string, string> = { C2: "C3", C3: "C4", C4: "C5", C5: "C6", C6: "C7" };
+const klippelFeil = (fused: string[]): SceneSpec => ({
+  pose: discHeight(fused, -0.6),
+  soft: { ankylosed: fused, ankylosedTint: FUSED_TINT },
+  tint: Object.fromEntries(fused.flatMap((j) => [j, NEXT[j]]).map((v) => [v, FUSED_TINT])),
+});
+const KF_II = klippelFeil(["C2", "C5"]);
+/** 癒合に挟まれた C4/5 の変性とヘルニア */
+const KF_ADJACENT: SceneSpec = {
+  ...KF_II,
+  pose: mergePoses(KF_II.pose, discHeight("C4", -0.3)),
+  soft: { ...KF_II.soft, degenerated: ["C4"], hernias: [{ joint: "C4", location: "central", size: 6 }], cordCompression: { C4: 0.6, C5: 0.8 } },
+};
+const KF_FOCUS = ["C2", "C3", "C4", "C5", "C6", "C7"];
 
 /** 頸椎の屈曲型の涙滴骨折 (C5)。骨片は C6 の側に残り、椎体が後ろへずれて脊髄を押す */
 const TEARDROP: SceneSpec = {
@@ -948,6 +965,143 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The hypoglossal and other lower cranial nerves run close by. Trouble moving the tongue or swallowing can also appear later",
         "If the skull and atlas are still aligned, the neck is immobilized, usually in a collar. A gap wider than 2 mm between them is taken as unstable and treated by occipitocervical fusion or a halo vest",
       ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The size of the fragment and its displacement (3 mm inwards, 1.6 mm down)", "The position and thickness of the alar ligaments (about 4 mm in diameter)", "Other ligaments and the cranial nerves are not drawn"] },
+  },
+  {
+    id: "klippel-feil-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "cervical",
+    classification: true,
+    name_ja: "クリッペル・ファイル症候群の分類 (Samartzis)",
+    name_en: "Classification of Klippel–Feil syndrome (Samartzis)",
+    summary: "生まれつき 2 つ以上の頸椎がつながっているもの。つながった椎間の数と並び方で I〜III 型に分ける。色の付いた椎骨がつながっている。左から見た図で、前方が画面の左。",
+    points: [
+      "I 型: 1 か所の椎間だけがつながる。718 人の報告では 87% を占めた",
+      "II 型: 離れた 2 か所以上の椎間がつながる。同じ報告で 7%",
+      "III 型: 隣り合う椎間が続けてつながる。同じ報告で 7%",
+      "つながる椎間は C2/3 が最も多く、C5/6 が続く",
+      "短い首・低い髪の生えぎわ・動きの制限が 3 つの特徴とされるが、そろわない人が多い。症状がなく、けがなどの検査で偶然見つかることもある",
+      "側弯、Sprengel 変形、腎臓や耳の異常を伴うことがあるので、合わせて調べる",
+    ],
+    groups: CERVICAL,
+    focus: KF_FOCUS,
+    view: "left",
+    measures: [...m("CL")],
+    before: {},
+    steps: () => [klippelFeil(["C2"]), KF_II],
+    after: klippelFeil(["C2", "C3", "C4"]),
+    stepLabels: ["I 型: 1 か所 (C2/3)", "II 型: 離れた 2 か所 (C2/3 と C5/6)", "III 型: 続けて (C2〜C5)"],
+    beforeLabel: "正常",
+    afterLabel: "III 型",
+    assumptions: [
+      "型を並べて見せるための図で、I 型から III 型へ順に進むという意味ではない",
+      "つながる高位は例。椎間の高さが 60% 減った状態で骨になったとした",
+      "癒合した椎体の前後のくびれ、椎弓や椎間関節の癒合、首の短さは描いていない。大人の骨の形で描いている",
+    ],
+    en: {
+      name: "Classification of Klippel–Feil syndrome (Samartzis)",
+      summary: "Two or more cervical vertebrae are joined from birth. Types I to III go by how many levels are fused and how they are arranged. The coloured vertebrae are fused. Seen from the left, with the front on the left of the picture.",
+      points: [
+        "Type I: a single fused level. It made up 87% in a report of 718 patients",
+        "Type II: two or more fused levels that are not next to each other; 7% in the same report",
+        "Type III: fused levels in a continuous row; 7% in the same report",
+        "C2/3 is the level most often fused, followed by C5/6",
+        "A short neck, low hairline and limited motion are the classic triad, but many patients do not have all three. Some have no symptoms and are found by chance, for example after an injury",
+        "Scoliosis, Sprengel deformity and kidney or ear anomalies may coexist and are looked for as well",
+      ],
+      steps: ["Type I: one level (C2/3)", "Type II: two separate levels (C2/3 and C5/6)", "Type III: continuous (C2 to C5)"],
+      beforeLabel: "Normal",
+      afterLabel: "Type III",
+      assumptions: [
+        "The types are shown side by side; the condition does not progress from type I to type III in order",
+        "The fused levels are examples. Each is drawn as bone with 60% of the disc height lost",
+        "The narrow waist of the fused bodies, fusion of the laminae and facets, and the short neck are not drawn. Adult bones are used",
+      ],
+    },
+  },
+  {
+    id: "klippel-feil-adjacent-segment",
+    category: "disease",
+    topic: "degenerative",
+    region: "cervical",
+    name_ja: "クリッペル・ファイル症候群の隣接椎間障害 (C4/5)",
+    name_en: "Adjacent segment disease in Klippel–Feil syndrome (C4/5)",
+    summary: "生まれつきつながった C2/3 と C5/6 (色の付いた椎骨) に挟まれ、残って動く椎間に負担が集まる。C4/5 の椎間板が傷んで後ろへ出て、脊髄を押す。",
+    points: [
+      "つながっていない椎間が動きを補うため、癒合のすぐ上か下の椎間が傷みやすいと考えられている",
+      "腕の痛みやしびれ (神経根症)、手の使いにくさや歩きにくさ (脊髄症) で気づく",
+      "環軸椎などの不安定性がないか、前後に曲げた X 線でも調べる",
+      "718 人の報告では 18.5% が手術を受けた。不安定性のある人と男性に多く、分類の型とは関係がなかった",
+    ],
+    groups: CERVICAL,
+    focus: KF_FOCUS,
+    view: "left",
+    section: MIDSAGITTAL,
+    measures: [L.discHeight("C4"), ...m("CL")],
+    before: KF_II,
+    after: KF_ADJACENT,
+    beforeLabel: "癒合だけ (II 型)",
+    afterLabel: "隣接椎間障害",
+    assumptions: ["つながる高位と傷む高位は例", "ヘルニアの大きさ (6 mm)、椎間の高さの減り、脊髄の細り", "癒合した椎体の前後のくびれと、椎弓・椎間関節の癒合は描いていない"],
+    en: {
+      name: "Adjacent segment disease in Klippel–Feil syndrome (C4/5)",
+      summary: "C2/3 and C5/6 (coloured vertebrae) are fused from birth, and load gathers on the levels between them that still move. The C4/5 disc wears out, protrudes backwards and presses on the cord.",
+      points: [
+        "The unfused levels make up for the lost motion, so the level just above or below a fusion is thought to wear out more easily",
+        "It is noticed as arm pain or numbness (radiculopathy), or clumsy hands and difficulty walking (myelopathy)",
+        "Flexion–extension X-rays also look for instability, such as at C1–C2",
+        "In a report of 718 patients, 18.5% had surgery. It was more common with instability and in men, and was not related to the type",
+      ],
+      beforeLabel: "Fusion only (type II)",
+      afterLabel: "Adjacent segment disease",
+      assumptions: ["The fused and affected levels are examples", "The size of the herniation (6 mm), loss of disc height and narrowing of the cord", "The narrow waist of the fused bodies and fusion of the laminae and facets are not drawn"],
+    },
+  },
+  {
+    id: "klippel-feil-acdf",
+    category: "surgery",
+    topic: "fusion",
+    region: "cervical",
+    name_ja: "先天性癒合に挟まれた C4/5 の前方除圧固定 (クリッペル・ファイル症候群)",
+    name_en: "Anterior decompression and fusion at C4/5 between congenital fusions (Klippel–Feil syndrome)",
+    summary: "傷んだ C4/5 の椎間板とヘルニアを前から取り、ケージとプレートで固定する。C4 から C6 までが 1 つにつながる。",
+    points: [
+      "保存療法で良くならない神経根症や脊髄症、不安定性があるときに手術を考える",
+      "718 人の報告で手術を受けた人のうち、約 7 割は後方からの手術だった。圧迫の場所と数、不安定性で前方か後方かを選ぶ",
+      "固定するとつながる範囲がさらに長くなり、残った椎間 (この例では C3/4 と C6/7) の負担が増える",
+      "動きを残すために人工椎間板を入れた報告もあるが、うまくいかなかった例もあり、確立していない",
+    ],
+    groups: CERVICAL,
+    focus: KF_FOCUS,
+    view: "left",
+    measures: [L.discHeight("C4"), L.segmentalLordosis("C4"), ...m("CL")],
+    before: KF_ADJACENT,
+    after: {
+      ...KF_II,
+      ghost: ["C4", "C5"],
+      pose: mergePoses(KF_II.pose, { joints: { C4: { discHeight: 0.5, flexion: -3 } } }),
+      implants: [{ kind: "cage", joint: "C4", type: "ACDF" }, { kind: "plate", from: "C4", to: "C5" }],
+      arrows: [{ joint: "C4", approach: "anterior" }],
+    },
+    steps: (before, after) => interbodySteps(before, after, ["C4"], [1]),
+    stepLabels: ["椎間板とヘルニアを切除", "椎間を広げる", "ケージを挿入", "プレートを設置"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "つながる高位と傷む高位は例", "広げた椎間の高さと、ケージ・プレートの大きさ"],
+    en: {
+      name: "Anterior decompression and fusion at C4/5 between congenital fusions (Klippel–Feil syndrome)",
+      summary: "The damaged C4/5 disc and herniation are removed from the front, and the level is fixed with a cage and plate. C4 to C6 become one block.",
+      points: [
+        "Surgery is considered for radiculopathy or myelopathy that does not improve with other treatment, or for instability",
+        "About 70% of the operations in the report of 718 patients were posterior. The site and number of compressed levels and instability decide between front and back",
+        "Fusion makes the block longer and adds load to the remaining levels (C3/4 and C6/7 here)",
+        "Disc replacement has been reported as a way to keep motion, but it has also failed, and it is not established",
+      ],
+      steps: ["Remove the disc and herniation", "Open the disc space", "Insert the cage", "Apply the plate"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The fused and affected levels are examples", "The height of the opened disc space and the size of the cage and plate"],
+    },
   },
   {
     id: "clay-shoveler-fracture",

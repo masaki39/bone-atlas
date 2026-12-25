@@ -262,6 +262,8 @@ export interface SoftTissueSpec {
   removed?: string[];
   /** 骨性に癒合した椎間 (強直性脊椎炎など)。上位椎 ID のリスト */
   ankylosed?: string[];
+  /** 癒合した椎間の色 (椎骨に `tint` を付けたとき、そろえるため)。省略で骨の色 */
+  ankylosedTint?: string;
   /** 変性して色が変わった椎間板 */
   degenerated?: string[];
   /** 脊髄・硬膜管を表示 (既定 true) */
