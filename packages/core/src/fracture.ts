@@ -1517,6 +1517,27 @@ const WEBER_C: CutPlane = { n: [-0.35, 0.937, 0], k: -293.5 };
 /** Weber 分類の図で、折れた外果の側に付ける色 */
 export const WEBER_TINT = "#e9b949";
 
+export type HaraguchiType = 1 | 2 | 3;
+/** 後果骨折の Haraguchi 分類の、骨片の色 */
+export const HARAGUCHI_TINT = "#e9b949";
+/**
+ * 後果骨折の Haraguchi 分類。1: 後外側の角の斜めの骨片、2: 腓骨の溝から内果まで横に広がる骨片 (2 つに割れた形)、3: 後ろの縁の薄い骨片。
+ * 切る面の位置と、後ろへずれる量は推定
+ */
+export function haraguchiFracture(side: Side, type: HaraguchiType): FractureSpec {
+  const tint = HARAGUCHI_TINT;
+  const under = (u: number, tilt = 0.12): CutPlane => ({ n: [0, -1, -tilt], k: -u });
+  const parts: Record<HaraguchiType, FragmentSpec[]> = {
+    1: [{ planes: [...POSTERIOR_MALLEOLUS.slice(0, 1), under(-322)], shift: [0.6, 0.6, -1.8], tint }],
+    2: [
+      { planes: [{ n: [0.05, 0, -1], k: 3 }, { n: [1, 0, 0.35], k: -8 }, under(-322)], shift: [0.6, 0.6, -2.2], tint },
+      { planes: [{ n: [0.05, 0, -1], k: 3 }, under(-330)], shift: [-1, 0.4, -1.6], tint: "#dd8a5a" },
+    ],
+    3: [{ planes: [{ n: [0.25, 0, -0.968], k: 14.6 }, under(-343)], shift: [0.2, 0.4, -1.6], tint }],
+  };
+  return { bone: `tibia_${side}`, fragments: [...parts[type], { planes: [] }] };
+}
+
 export type WeberType = "A" | "B" | "bimalleolar" | "C";
 /**
  * 外果骨折の Weber 分類。腓骨が折れる高さが、脛腓靱帯結合より下なら A、同じ高さなら B、上なら C。

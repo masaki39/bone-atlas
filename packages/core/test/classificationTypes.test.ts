@@ -1,3 +1,5 @@
+import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
+import { haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
 import { CATTERALL_EXTENT } from "../src/fracture";
 import { ciernyMaderTibia, INFECTED_TINT } from "../src/ciernyMader";
@@ -632,5 +634,18 @@ describe("型を並べる分類", () => {
   it("Catterall 分類: 壊死の割合が 25%・50%・75% までで、IV 群は全体", () => {
     expect([1, 2, 3].map((g) => CATTERALL_EXTENT[g as 1 | 2 | 3] <= g * 0.25)).toEqual([true, true, true]);
     expect(CATTERALL_EXTENT[4]).toBe(1);
+  });
+  it("Nash–Moe 法: 凸側の椎弓根が、グレード 2 で 2 番目の区画、3 で中央の区画、4 で中央を越える", () => {
+    const x = ([0, 1, 2, 3, 4] as const).map(convexPedicle);
+    expect([...x].sort((a, b) => b - a)).toEqual(x);
+    const third = NASH_MOE_PEDICLE.half / 3;
+    expect(x[2]).toBeLessThan(2 * third);
+    expect(x[2]).toBeGreaterThan(third);
+    expect(x[3]).toBeLessThan(third);
+    expect(x[3]).toBeGreaterThan(0);
+    expect(x[4]).toBeLessThan(0);
+  });
+  it("Haraguchi 分類: II 型だけ骨片が 2 つ", () => {
+    expect(([1, 2, 3] as const).map((t) => haraguchiFracture("L", t).fragments.filter((f) => f.tint).length)).toEqual([1, 2, 1]);
   });
 });

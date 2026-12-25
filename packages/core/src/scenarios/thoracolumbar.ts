@@ -1,3 +1,4 @@
+import { nashMoeVertebra, type NashMoeGrade } from "../nashMoe";
 import { wiltseScene } from "../wiltse";
 import type { FlailSpec } from "../flail";
 import { vertebraRange } from "../anatomy";
@@ -192,6 +193,10 @@ const HEADING = 35;
 const FLAIL_GROUPS = ["thoracic"];
 const FLAIL_FOCUS = ["T1", "T12"];
 const chest = (stage?: FlailSpec["stage"]): SceneSpec => ({ heading: -HEADING, soft: { cord: false, structures: ["ribs", "first_ribs", "sternum"], ...(stage && { flail: { stage } }) } });
+
+/** Nash–Moe 法。L1 だけを見せ、椎弓根が見えるように骨を透かす */
+const nashMoe = (grade: NashMoeGrade): SceneSpec => ({ soft: { discs: false, cord: false }, ghost: ["L1"], fractures: [nashMoeVertebra(grade)] });
+const SPINE_BUT_L1 = [...[1, 2, 3, 4, 5, 6, 7].map((i) => `C${i}`), ...Array.from({ length: 12 }, (_, i) => `T${i + 1}`), "L2", "L3", "L4", "L5", "sacrum", "hip_L", "hip_R", "femur_L", "femur_R"];
 
 export const THORACOLUMBAR: ScenarioDef[] = [
   {
@@ -1380,6 +1385,38 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       beforeLabel: "Original model",
       afterLabel: "Type 4",
       assumptions: ["The types are shown side by side; they do not follow one another", "The bend at each level and the size of the thoracic kyphosis, chosen so that the apex and sacral slope fit the type and the head stays above the pelvis", "The pelvic incidence stays at the model's 41.5° in every type. In reality it is higher in type 4, so the pelvic tilt (PT) shown for type 4 is unnaturally low (negative)"],
+    },
+  },
+  {
+    id: "nash-moe-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "thoracic",
+    classification: true,
+    name_ja: "Nash–Moe 法 (側弯の椎体の回旋)",
+    name_en: "Nash–Moe grading of vertebral rotation in scoliosis",
+    summary: "側弯で椎体がどれだけ回っているかを、正面の X 線で椎弓根の位置から 0〜4 に分ける。L1 だけを透かして前から見た図。黄色が凸側 (ここでは患者の左)、水色が凹側の椎弓根。",
+    points: ["椎体の幅を縦に 6 等分し、カーブの頂点の椎骨で、凸側の椎弓根がどの区画にあるかを見る", "グレード 0: 左右の椎弓根が対称", "グレード 1〜2: 凸側の椎弓根が中央へ寄り、凹側の椎弓根は椎体の縁に隠れていく", "グレード 3: 凸側の椎弓根が中央に来る", "グレード 4: 凸側の椎弓根が中央を越える", "簡単で広く使われるが粗い。グレード 0 でも CT では 11° まで回っていることがあり、30° を超えると椎弓根が見にくくなる"],
+    groups: ALL,
+    hidden: SPINE_BUT_L1,
+    focus: ["L1_sup_ant", "L1_inf_ant", "L1_pedicle_L", "L1_pedicle_R"],
+    view: "anterior",
+    measures: [],
+    before: nashMoe(0),
+    steps: () => ([1, 2, 3] as const).map(nashMoe),
+    after: nashMoe(4),
+    stepLabels: ["グレード 1", "グレード 2", "グレード 3: 中央に来る", "グレード 4: 中央を越える"],
+    beforeLabel: "グレード 0: 対称",
+    afterLabel: "グレード 4: 中央を越える",
+    assumptions: ["グレードを並べて見せるための図で、必ずこの順に進むという意味ではない", "各グレードの回旋の角度 (6°・13°・29°・50°)。椎弓根の位置に合わせて選んだ例で、グレードと角度は決まった対応をしない", "形の変わっていない L1 をそのまま回した。側弯では椎骨そのものもゆがむ。カーブの頂点は胸椎のことが多い"],
+    en: {
+      name: "Nash–Moe grading of vertebral rotation in scoliosis",
+      summary: "The rotation of a vertebra in scoliosis is graded from 0 to 4 by where the pedicles lie on a frontal radiograph. Only L1 is shown, see-through and from the front. Yellow is the pedicle on the convex side (here the left of the patient) and blue is the one on the concave side.",
+      points: ["The width of the vertebral body is divided into six equal segments, and the position of the convex pedicle is read at the apex of the curve", "Grade 0: the pedicles are symmetric", "Grades 1 and 2: the convex pedicle moves toward the midline while the concave one disappears behind the edge of the body", "Grade 3: the convex pedicle reaches the midline", "Grade 4: the convex pedicle passes the midline", "It is simple and widely used but coarse. Grade 0 can hide up to 11° of rotation on CT, and the pedicles are hard to see beyond 30°"],
+      steps: ["Grade 1", "Grade 2", "Grade 3: at the midline", "Grade 4: past the midline"],
+      beforeLabel: "Grade 0: symmetric",
+      afterLabel: "Grade 4: past the midline",
+      assumptions: ["The grades are shown side by side; a curve does not necessarily pass through them in order", "The rotation in each grade (6, 13, 29 and 50°) is an example chosen to fit the pedicle position; grades do not correspond to fixed angles", "An undeformed L1 is simply rotated. In scoliosis the vertebra itself is also distorted, and the apex is often in the thoracic spine"],
     },
   },
   {
