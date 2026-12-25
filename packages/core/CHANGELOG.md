@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Classification cases `myerson-classification`, `ruedi-allgower-classification`, `berndt-harty-classification`, `jakob-classification` and `neer-distal-clavicle-classification`. `ccLigaments` takes `conoidTorn`.
 - Classification cases `winquist-hansen-classification`, `mayo-olecranon-classification` and `tile-classification`.
 - `viewer.capture(target, { size, transparent })`: a picture at a given size, and with the background cut out.
 - Classification cases `ogden-tubercle-classification`, `herbert-classification` and `lawrence-botte-classification`.

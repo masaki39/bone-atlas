@@ -1,6 +1,6 @@
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -66,6 +66,12 @@ const rockwood = (type: 0 | RockwoodType): SceneSpec => {
   const [ac, cc] = ([[0, 0], [1, 0], [2, 1], [2, 2], [2, 2], [2, 2], [2, 2]] as const)[type].map((x) => ({ partial: x === 1, torn: x === 2 }));
   return { fractures: rockwoodDislocation("L", type || 1), soft: none, tint: { clavicle_L: ROCKWOOD_TINT }, overlays: type === 4 || type === 6 ? [] : ["coracoclavicularL"], jointLigaments: [{ kind: "acLigament", side: "L", ...ac }, { kind: "ccLigaments", side: "L", ...cc }] };
 };
+/** 鎖骨遠位端骨折の Neer 分類 (左)。烏口鎖骨靱帯は、IIB 型で円錐靱帯だけ、IIC 型で両方が切れる */
+const distalClavicle = (type?: DistalClavicleType): SceneSpec => ({
+  soft: none,
+  jointLigaments: [{ kind: "acLigament", side: "L" }, { kind: "ccLigaments", side: "L", conoidTorn: type === "IIB", torn: type === "IIC" }],
+  ...(type && { fractures: distalClavicleFracture("L", type) }),
+});
 const acDislocated: SceneSpec = { fractures: acromioclavicularDislocation("L", { drop: 13, medial: 2, elevation: 1 }), soft: none, overlays: ["coracoclavicularL"] };
 const coracoidBroken: SceneSpec = { fractures: coracoidFracture("L", { drop: 12, medial: 2 }), soft: none, overlays: ["coracoclavicularL"] };
 /** 胸鎖関節と、そのうしろの気管・大血管 */
@@ -768,6 +774,37 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The fracture line and the displacement (medial fragment raised by 6°, lateral fragment moved 15 mm medially, 12 mm down and 4 mm forwards) are chosen for illustration", "Butterfly fragments, muscles, ligaments and the rib cage are not drawn"],
+    },
+  },
+  {
+    id: "neer-distal-clavicle-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Neer 分類 (鎖骨遠位端骨折、左)",
+    name_en: "Neer classification of distal clavicle fractures (left)",
+    summary: "鎖骨の外側の端の骨折を、烏口鎖骨靱帯 (内側の円錐靱帯と外側の菱形靱帯) との位置関係で分ける。左肩を前から見た図。黄色が外側の骨片、赤が靱帯。",
+    points: ["I 型: 靱帯より外側で折れ、靱帯が保たれてずれにくい", "II 型: 内側の骨片が靱帯の支えを失って上へずれる。IIA は 2 本の靱帯より内側で折れる。IIB は 2 本の間で折れ、円錐靱帯が切れる", "III 型: 靱帯より外側で折れ、肩鎖関節に及ぶ。あとで関節症になることがある", "あとから加わった型: IIC は靱帯より外側で折れて 2 本とも切れる。IV は小児で骨膜の袋から骨が抜ける。V は靱帯が下の小さな骨片に付いて残る", "II 型は癒合しにくく、非癒合は 21〜33% と報告される", "IIA と IIB は X 線で見分けにくい。評価者の間の一致も高くない"],
+    groups: GROUPS,
+    focus: ROCKWOOD_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: distalClavicle(),
+    steps: () => (["I", "IIA", "IIB", "IIC", "III"] as const).map(distalClavicle),
+    after: distalClavicle("V"),
+    stepLabels: ["I 型: 靱帯の外側", "IIA 型: 靱帯の内側", "IIB 型: 円錐靱帯が切れる", "IIC 型: 2 本とも切れる", "III 型: 肩鎖関節に及ぶ", "V 型: 下の骨片に靱帯が残る"],
+    beforeLabel: "骨折前",
+    afterLabel: "V 型: 下の骨片に靱帯が残る",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の位置は、モデルに推定で付けた靱帯の付着に合わせて決めた", "内側の骨片が上がる角度 (5.5°) と後ろへのずれ (3 mm)。実際には肩が腕の重みで下がる分もある", "V 型の下の骨片の形と大きさ。小児の IV 型は描いていない"],
+    en: {
+      name: "Neer classification of distal clavicle fractures (left)",
+      summary: "Fractures of the outer end of the clavicle are grouped by their relation to the coracoclavicular ligaments, the conoid on the inner side and the trapezoid on the outer side. The left shoulder is seen from the front. The lateral fragment is yellow and the ligaments are red.",
+      points: ["Type I: lateral to the ligaments, which stay intact and limit displacement", "Type II: the medial fragment loses the support of the ligaments and rises. IIA is medial to both ligaments; IIB lies between them and the conoid is torn", "Type III: lateral to the ligaments and extending into the acromioclavicular joint. Arthritis can follow", "Types added later: IIC is lateral to the ligaments with both torn; IV occurs in children, when the bone slips out of its periosteal sleeve; in V the ligaments stay attached to a small inferior fragment", "Type II heals poorly, with reported nonunion rates of 21–33%", "IIA and IIB are hard to tell apart on radiographs, and agreement between observers is limited"],
+      steps: ["Type I: lateral to ligaments", "Type IIA: medial to ligaments", "Type IIB: conoid torn", "Type IIC: both torn", "Type III: into the AC joint", "Type V: inferior fragment"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type V: inferior fragment",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fracture lines are placed to match the ligament attachments, whose positions on the model are themselves estimated", "How far the medial fragment rises (5.5°) and shifts backward (3 mm). In reality the shoulder also drops under the weight of the arm", "The shape and size of the inferior fragment in type V. Type IV, seen in children, is not drawn"],
     },
   },
   {
