@@ -1,4 +1,5 @@
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
+import { type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
@@ -284,6 +285,15 @@ const palsied = (posture: Posture, torn: boolean, transfers: 0 | 1 | 2 | 3 = 0):
   fractures: handPosture("L", posture),
   jointLigaments: [{ kind: "radialPalsy", side: "L", posture, ...(torn ? { torn } : {}), ...(transfers ? { transfers } : {}) }],
 });
+/** 橈側列形成不全 (左)。手のひらの側から見る。欠けた骨は描かない */
+const CLUB_FOCUS = ["olecranon_tip_L", "metacarpal3_head_L", "finger2_pip_L", "radial_styloid_L"];
+const clubHand = (stage: ClubHandStage, wire = false): SceneSpec => ({
+  soft: none,
+  showResected: false,
+  fractures: radialClubHand("L", stage),
+  ...(wire && { ghost: ["ulna_L", "metacarpal3_L", "capitate_L", "lunate_L"], implants: [{ kind: "centralizationWire", side: "L" }] }),
+});
+
 /** フォルクマン拘縮 (左)。手のひらを上にして尺側から見る */
 const deepFlexors = (posture: Posture, flexors?: "infarcted" | "detached" | "slid"): SceneSpec => ({
   soft: none,
@@ -300,6 +310,87 @@ const QUERVAIN_FOCUS = ["epb3_L", "epb8_L", "radial_styloid_L", "first_compartme
 const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "radial-club-hand",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    name_ja: "橈側列形成不全 (内反手、左、Bayne–Klug IV 型)",
+    name_en: "Radial longitudinal deficiency (radial club hand, left, Bayne–Klug type IV)",
+    summary: "生まれつき橈骨と親指の側の骨が育たないもの。橈骨の支えがない手は橈側へ大きく傾き、尺骨は短く曲がる。橈骨がまったくない IV 型を描いた。",
+    points: [
+      "Bayne–Klug 分類は X 線での橈骨の残り方で分け、IV 型は橈骨の完全な欠損。最も重く、最も多い",
+      "親指が無いか小さいことが多い。ある報告では無いものが 53%、痕跡が 21%、小さいものが 21% だった",
+      "手だけの問題とは限らない。血液 (ファンコニ貧血、血小板減少・橈骨欠損症候群)、心臓 (ホルト・オーラム症候群)、VACTERL 連合などを先に調べる",
+      "生まれて間もなくから、橈側の軟部組織を伸ばす運動とギプス・装具を始める",
+    ],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: CLUB_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    after: clubHand("deviated"),
+    beforeLabel: "正常",
+    afterLabel: "橈側列形成不全",
+    assumptions: ["大人の骨の形で描いている", "手の傾き (61°) と尺骨の曲がり (25°) は 19 手の報告の平均に合わせた。手のひら側への傾き (同じ報告で 42°) は描いていない", "尺骨の短さ (約 60 mm) と、欠ける手根骨の範囲 (舟状骨と大菱形骨)"],
+    en: {
+      name: "Radial longitudinal deficiency (radial club hand, left, Bayne–Klug type IV)",
+      summary: "The radius and the bones on the thumb side fail to develop before birth. Without the radius, the hand tilts far towards the thumb side and the ulna is short and bowed. Type IV, with no radius at all, is shown.",
+      points: [
+        "The Bayne–Klug classification is based on how much radius is seen on X-ray. Type IV is complete absence, the most severe and the most common",
+        "The thumb is often absent or small. In one report it was absent in 53%, rudimentary in 21% and hypoplastic in 21%",
+        "It is often not limited to the hand. Blood disorders (Fanconi anaemia, thrombocytopenia–absent radius syndrome), heart disease (Holt–Oram syndrome) and VACTERL association are looked for first",
+        "Stretching of the tight tissues on the thumb side, with casts or splints, starts soon after birth",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Radial deficiency",
+      assumptions: ["Drawn with adult bones", "The tilt of the hand (61°) and bow of the ulna (25°) follow the averages in a report of 19 hands. The tilt towards the palm (42° in the same report) is not drawn", "How short the ulna is (about 60 mm) and which carpal bones are missing (scaphoid and trapezium)"],
+    },
+  },
+  {
+    id: "radial-club-hand-centralization",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "内反手の中心化術 (左)",
+    name_en: "Centralization for radial club hand (left)",
+    summary: "縮んだ橈側の軟部組織を伸ばしてから、手を尺骨の先に載せ、尺骨から中手骨まで鋼線を通して留める。",
+    points: [
+      "先にギプスか創外固定で少しずつ伸ばしておくと、骨を削る量を減らせる",
+      "尺骨の先を手根骨の中央に合わせる。はまりが浅いときは手根骨の一部を削って受けを作る",
+      "鋼線は中手骨から尺骨へ通す。尺骨の曲がりが 30° を超えるときは、尺骨の骨切りも同時に行う",
+      "ずれのぶり返しが最も多い問題。19 手の報告では 53% に起きた。尺骨の先の成長軟骨を傷めると、前腕がさらに短くなる",
+      "手首は硬くなりやすい。肘が曲がらない子では、手が口に届かなくなることがあるので慎重に決める",
+    ],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: CLUB_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: clubHand("deviated"),
+    steps: () => [clubHand("stretched")],
+    after: clubHand("centralized", true),
+    stepLabels: ["橈側の軟部組織を伸ばし、手を前腕の先へ寄せる", "手を尺骨の先に載せ、鋼線で留める"],
+    beforeLabel: "手術前",
+    afterLabel: "中心化後",
+    assumptions: [STEP_ASSUMPTION, "大人の骨の形で描いている", "手術後に残る傾き (7°) は 19 手の報告の平均に合わせた。途中の傾き (15°)、手を置く位置、鋼線の太さは推定", "尺骨の曲がりは直さず、手根骨も削っていない例。ギプス・創外固定と腱の移行は描いていない"],
+    en: {
+      name: "Centralization for radial club hand (left)",
+      summary: "After the tight tissues on the thumb side are stretched, the hand is placed on the end of the ulna and held by a wire from the ulna into the metacarpal.",
+      points: [
+        "Gradual stretching first, with casts or an external fixator, reduces how much bone has to be removed",
+        "The end of the ulna is seated at the centre of the carpus. If the fit is shallow, part of the carpus is cut to make a notch",
+        "The wire runs from the metacarpal into the ulna. If the ulna is bowed by more than 30°, it is cut and straightened at the same time",
+        "Recurrence is the main problem: 53% in a report of 19 hands. Injury to the growth plate at the end of the ulna shortens the forearm further",
+        "The wrist tends to become stiff. In a child whose elbow does not bend, the hand may no longer reach the mouth, so the decision needs care",
+      ],
+      steps: ["Stretch the tissues on the thumb side and bring the hand to the end of the forearm", "Seat the hand on the ulna and hold it with a wire"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After centralization",
+      assumptions: [STEP_ASSUMPTION_EN, "Drawn with adult bones", "The tilt left after surgery (7°) follows the average in a report of 19 hands. The intermediate tilt (15°), the placement of the hand and the wire size are estimates", "The bow of the ulna is not corrected and no carpal bone is cut in this example. Casts, the external fixator and tendon transfers are not drawn"],
+    },
+  },
   {
     id: "volkmann-contracture",
     category: "disease",

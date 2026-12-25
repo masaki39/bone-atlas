@@ -20,4 +20,5 @@ it("cutting a bone for a fracture does not blow up the number of triangles", () 
     }
   }
   expect(seen.size).toBeGreaterThan(50);
-});
+  // 全症例を切るので、症例が増えるほど長くなる (単独で約 3 秒。ほかのテストと並ぶと 5 秒を超える)
+}, 30_000);

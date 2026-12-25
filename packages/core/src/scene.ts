@@ -487,6 +487,7 @@ export type ImplantSpec =
   | { kind: "tibialRegenerate"; side: Side; mature?: boolean } // 脛骨の骨切りの隙間にできる新しい骨。骨片の開きに合わせて伸びる。mature: 硬くなった骨 (やわらかい骨に重ねる)
   | { kind: "kneeFixatorPins" | "kneeFixatorBars"; side: Side } // 膝をまたぐ創外固定: 大腿骨と脛骨に 2 本ずつのピン / ピンをつなぐ棒と留め具
   | { kind: "supracondylarPin"; side: Side; index: 1 | 2 | 3 } // 上腕骨顆上骨折を外側から留める鋼線。1: 外側の柱、2・3: 内側の柱へ
+  | { kind: "centralizationWire"; side: Side } // 内反手の中心化術: 尺骨から第3中手骨まで通す鋼線
   | { kind: "epiphysiodesisScrews"; side: Side } // 膝の上下の成長軟骨を縦に貫き、成長を止める 4 本のスクリュー
   | { kind: "growthPlate"; side: Side; at?: "humerus" | "femur" | "femurSplit" | "femurThrough" | "femurBar" | "tibia" | "radius" | "tillaux" | "triplane" | "tubercle"; crushed?: boolean } // 成長軟骨 (crushed: つぶれて薄くなった状態。骨の面からすこしはみ出す薄い板)。既定は橈骨遠位、ほかは移行期の脛骨遠位
   | { kind: "femoralHeadScrew"; side: Side; index: 1 | 2 } // 大腿骨頭骨折の骨片を留める、頭のないスクリュー
