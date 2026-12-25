@@ -1424,6 +1424,11 @@ export class Implants {
           const f = limbAxes(ctx.atlas, bone);
           return f ? this.addWornSpot(ctx, bone, fromLocal(f, STT_WEAR[at].p), `stt-${at.toLowerCase()}-${spec.side}`, STT_WEAR[at].r) : undefined;
         }
+        if (spec.at === "scaphoidFossa") {
+          // 茎状突起の傷みと、月状骨窩の縁の間 (範囲は推定)
+          const [a, b] = ["wrist_wear_styloid", "radial_ulnar_corner"].map((id) => ctx.atlas.landmark(`${id}_${spec.side}`)?.position);
+          return a && b ? this.addWornSpot(ctx, `radius_${spec.side}`, [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * 0.36) as Vec3, `scaphoid-fossa-${spec.side}`, 7) : undefined;
+        }
         if (spec.at === "radiolunate") return this.addWornJoint(ctx, spec.side, `radial_ulnar_corner_${spec.side}`, 8);
         if (spec.at === "acClavicle") return this.addWornJoint(ctx, spec.side, `ac_joint_${spec.side}`, 9, [spec.side === "L" ? 1.1 : -1.1, -0.75, 0]);
         if (spec.at === "glenoid") return this.addWornJoint(ctx, spec.side, `glenoid_center_${spec.side}`, 13, [spec.side === "L" ? 0.85 : -0.85, 0.27, 0.45]);

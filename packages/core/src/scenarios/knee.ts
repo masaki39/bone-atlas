@@ -1,7 +1,7 @@
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
-import { ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
+import { lewisRorabeckFracture, type LewisRorabeckType, dejourTrochlea, type DejourType, ogdenFracture, type OgdenType, KELLGREN, type KellgrenGrade, stiffKneeFlexion } from "../fracture";
 import type { PrepatellarBursaState } from "../prepatellarBursa";
 import { shortLeg } from "../fracture";
 import type { AclRevisionStage } from "../aclRevision";
@@ -140,6 +140,8 @@ const PERIKNEE: SceneSpec = { soft: none, showResected: false, implants: [KEEL] 
 const PERIKNEE_FOCUS = ["distal_plate10_L", "distal_plate10_tip_L", "lateral_epicondyle_L", "medial_epicondyle_L", "tibial_tuberosity_L"];
 const perikneeBroken: SceneSpec = { ...PERIKNEE, fractures: periprostheticKneeFracture("L", { extension: 20, shortening: 12, posterior: 6 }) };
 
+const lewisRorabeck = (type: LewisRorabeckType): SceneSpec => ({ ...PERIKNEE, fractures: lewisRorabeckFracture("L", type) });
+
 /** 大腿骨遠位の骨腫瘍と、広範切除・腫瘍用人工関節 */
 const TUMOR_FOCUS = ["femoral_canal3_L", ...PERIKNEE_FOCUS];
 const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "femoralOsteochondroma", side: "L", ...(cut && { torn: true }) }] });
@@ -273,6 +275,7 @@ const TROCHLEA_FOCUS = ["lateral_epicondyle_L", "medial_epicondyle_L", "patella_
 const TROCHLEA_HIDDEN = ["tibia_L", "fibula_L", "hip_L", "hip_R", "sacrum", ...PCL_HIDDEN.filter((id) => id !== "patella_L")];
 const DYSPLASTIC = { bump: 1, lateral: 10, tilt: 18, forward: 6 };
 const trochlea = (m: Parameters<typeof trochlearDysplasia>[1]): SceneSpec => ({ soft: none, ghost: ["patella_L"], fractures: trochlearDysplasia("L", m) });
+const dejour = (type: DejourType): SceneSpec => ({ soft: none, ghost: ["patella_L"], fractures: dejourTrochlea("L", type) });
 const mpflTorn: SceneSpec = { soft: none, heading: MPFL_HEADING, fractures: [patellarDislocation("L")], jointLigaments: [{ kind: "mpfl", side: "L", torn: true }] };
 
 /** 内側側副靱帯 (左)。内側の斜め前から見る */
@@ -4228,6 +4231,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "lewis-rorabeck-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "Lewis–Rorabeck 分類 (人工膝関節の上の大腿骨骨折、左)",
+    name_en: "Lewis–Rorabeck classification of femoral fractures above a knee replacement (left)",
+    summary: "人工膝関節の大腿骨の部品のすぐ上の骨折を、ずれと部品のゆるみで 3 つに分ける。左の膝を外側から見た図。",
+    points: ["I 型: ずれがなく、部品は骨に付いている", "II 型: ずれがあるが、部品は骨に付いている", "III 型: 部品がゆるんでいる。ずれの有無は問わない", "I 型は保存療法か固定、II 型はプレートか髄内釘での固定、III 型は人工関節の入れ替えが基本", "骨折の高さは表せない。高さで分ける Su 分類と組み合わせて使う"],
+    groups: GROUPS,
+    focus: PERIKNEE_FOCUS,
+    hidden: RIGHT_KNEE,
+    view: "left",
+    measures: [],
+    before: { ...PERIKNEE, fractures: periprostheticKneeFracture("L") },
+    steps: () => ([1, 2] as const).map(lewisRorabeck),
+    after: lewisRorabeck(3),
+    stepLabels: ["I 型: ずれなし", "II 型: ずれあり", "III 型: 部品のゆるみ"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと骨片の動き (II 型は 20° 後ろへ傾き、上へ 12 mm)", "III 型で部品が骨から離れる量 (約 3 mm と 5°)。実際のゆるみは X 線では細いすき間としてしか見えないことがある"],
+    en: {
+      name: "Lewis–Rorabeck classification of femoral fractures above a knee replacement (left)",
+      summary: "Fractures just above the femoral component of a knee replacement are divided into three types by displacement and loosening. The left knee is seen from the outer side.",
+      points: ["Type I: not displaced, with the component well fixed", "Type II: displaced, with the component well fixed", "Type III: the component is loose, whether or not the fracture is displaced", "Type I is treated without surgery or with fixation, type II with a plate or nail, and type III usually with revision of the replacement", "The types do not describe the level of the fracture. The Su classification, based on level, can be used alongside"],
+      steps: ["Type I: undisplaced", "Type II: displaced", "Type III: loose component"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level of the fracture and how the fragment moves (tipped 20° backward and 12 mm upward in type II)", "How far the component separates from the bone in type III (about 3 mm and 5°). Real loosening may show only as a thin line on radiographs"],
+    },
+  },
+  {
     id: "periprosthetic-knee-fracture",
     category: "trauma",
     topic: "injury",
@@ -5411,6 +5446,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement of the fragment", "The number (two), diameter (4.5 mm), length, position and direction of the screws"],
+    },
+  },
+  {
+    id: "dejour-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    classification: true,
+    name_ja: "Dejour 分類 (大腿骨滑車の形成不全、左)",
+    name_en: "Dejour classification of trochlear dysplasia (left)",
+    summary: "膝蓋骨がすべる溝 (滑車) の形を、X 線の側面像と CT・MRI の横断像で 4 つに分ける。脛骨を外し、膝蓋骨は透かして、左の膝を下から見た図 (画面の右が外側)。",
+    points: ["A 型: 溝が浅い (溝の角度が 145° を超える)", "B 型: 溝が平らか盛り上がり、上の端に突起がある", "C 型: 内側の面が小さく、左右の高さが違う", "D 型: 突起に加えて、左右の面の間が崖のような段差になる", "側面像では、溝の底の線が顆の線と交わる (crossing sign) のがすべての型に共通する。B と D には突起、C と D には二重の輪郭が加わる", "見る人による一致は低い。A (軽度) と B〜D (高度) の 2 つに分けると一致しやすいという報告がある"],
+    groups: GROUPS,
+    focus: TROCHLEA_FOCUS,
+    hidden: TROCHLEA_HIDDEN,
+    view: "inferior",
+    measures: [],
+    before: trochlea({ medial: 0 }),
+    steps: () => (["A", "B", "C"] as const).map(dejour),
+    after: dejour("D"),
+    stepLabels: ["A 型: 浅い", "B 型: 平らと突起", "C 型: 内側が小さい", "D 型: 段差"],
+    beforeLabel: "正常",
+    afterLabel: "D 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "溝の盛り上がりと内側の面の低さ、その範囲。モデルの大腿骨をふくらませたりへこませたりして描いた", "膝蓋骨のずれと傾き。軟骨は描いていない"],
+    en: {
+      name: "Dejour classification of trochlear dysplasia (left)",
+      summary: "The shape of the groove in which the patella glides (trochlea) is divided into four types using lateral radiographs and axial CT or MRI. The left knee is seen from below with the tibia removed and the patella transparent. The outer side is to the right.",
+      points: ["Type A: a shallow groove (sulcus angle over 145°)", "Type B: a flat or raised groove with a spur at its top", "Type C: a small inner facet, so the two sides differ in height", "Type D: a spur plus a cliff-like step between the two facets", "On the lateral radiograph every type shows the groove line crossing the line of the condyles (crossing sign). Types B and D add a spur, and C and D add a double contour", "Observers often disagree. One report found better agreement with two groups, A (low grade) and B to D (high grade)"],
+      steps: ["Type A: shallow", "Type B: flat with spur", "Type C: small inner facet", "Type D: cliff"],
+      beforeLabel: "Normal",
+      afterLabel: "Type D",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the groove rises and the inner facet drops, drawn by raising and lowering the surface of the model's femur", "The shift and tilt of the patella. Cartilage is not drawn"],
     },
   },
   {

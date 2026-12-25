@@ -5612,11 +5612,52 @@ export const TROCHLEAR_TAPES: Local[][] = [
  * 大腿骨滑車の形成不全 (Dejour B 型) と、浅い溝から外側へ寄った膝蓋骨。
  * bump: 溝の底と上の縁の盛り上がり (0〜1。1 で最大 8 mm)、lateral: 膝蓋骨が外側へずれる量 (mm)、tilt: 外側へ傾く角度 (度)、forward: 前へ押し出される量 (mm)
  */
-export function trochlearDysplasia(side: Side, m: { bump?: number; lateral?: number; tilt?: number; forward?: number } = {}): FractureSpec[] {
+export function trochlearDysplasia(side: Side, m: { bump?: number; lateral?: number; tilt?: number; forward?: number; medial?: number } = {}): FractureSpec[] {
   return [
-    { bone: `femur_${side}`, bump: { center: [2, -384, 2], dir: [0, 0, 1], half: 0, radius: 25, rise: 8, swell: true, fine: true, amount: m.bump ?? 0 }, fragments: [{ planes: [] }] },
+    { bone: `femur_${side}`, bump: { center: [2, -384, 2], dir: [0, 0, 1], half: 0, radius: 25, rise: 8, swell: true, fine: true, amount: m.bump ?? 0, ...(m.medial !== undefined && { twin: { center: [-9, -390, 6] as Local, amount: -m.medial } }) }, fragments: [{ planes: [] }] },
     { bone: `patella_${side}`, fragments: [{ planes: [], rotate: [0, m.tilt ?? 0, 0], shift: [m.lateral ?? 0, 0, m.forward ?? 0] }] },
   ];
+}
+export type DejourType = "A" | "B" | "C" | "D";
+/** 滑車の形成不全の Dejour 分類。A: 浅い、B: 平らで突起がある、C: 内側の面が小さい、D: 突起と、両側の面の間の段差。形と膝蓋骨のずれは推定 */
+const DEJOUR: Record<DejourType, Required<NonNullable<Parameters<typeof trochlearDysplasia>[1]>>> = {
+  A: { bump: 0.45, medial: 0, lateral: 4, tilt: 8, forward: 2.5 },
+  B: { bump: 1, medial: 0, lateral: 8, tilt: 14, forward: 6 },
+  C: { bump: 0.6, medial: 0.75, lateral: 9, tilt: 16, forward: 3 },
+  D: { bump: 1.15, medial: 1.35, lateral: 12, tilt: 22, forward: 6 },
+};
+export const dejourTrochlea = (side: Side, type: DejourType): FractureSpec[] => trochlearDysplasia(side, DEJOUR[type]);
+
+export type SlacStage = 1 | 2 | 3;
+/** 舟状月状骨靱帯の断裂に続く関節症 (SLAC) の手根骨のずれ。3 期では有頭骨が舟状骨と月状骨の間へ沈む (量は推定) */
+export function slacWrist(side: Side, stage: SlacStage): FractureSpec[] {
+  const t = { 1: 0.6, 2: 0.85, 3: 1 }[stage];
+  const sink = stage === 3 ? 1 : 0;
+  return [...scapholunateDissociation(side, { flexion: 22 * t, extension: 16 * t, gap: 3.5 * t }), ...HAND_BONES.filter((b) => b !== "scaphoid" && b !== "lunate").map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [{ planes: [], shift: [0, 1.5 * sink, -1.5 * sink] }] }))];
+}
+
+export type LewisRorabeckType = 1 | 2 | 3;
+/** 人工膝関節の上の骨折の Lewis–Rorabeck 分類。1: ずれなし、2: ずれあり、3: 大腿骨の部品がゆるむ (骨から浮いて傾く)。量は推定 */
+export function lewisRorabeckFracture(side: Side, type: LewisRorabeckType): FractureSpec[] {
+  const m = { 1: { extension: 1.5, shortening: -1.2, posterior: 0.8 }, 2: { extension: 20, shortening: 12, posterior: 6 }, 3: { extension: 9, shortening: 5, posterior: 3 } }[type];
+  return periprostheticKneeFracture(side, m).map((f) => (type === 3 && f.bone === `femur_${side}` ? { ...f, fragments: f.fragments.map((x) => (x.material ? { ...x, rotate: [(x.rotate?.[0] ?? 0) + 5, x.rotate?.[1] ?? 0, x.rotate?.[2] ?? 0] as Local, shift: [x.shift?.[0] ?? 0, (x.shift?.[1] ?? 0) - 4, (x.shift?.[2] ?? 0) - 1.5] as Local } : x)) } : f));
+}
+
+export type JohnsonStromStage = 1 | 2 | 3 | 4;
+/** 距骨が足関節の中で傾く軸 (かかとの座標系。推定) と角度 (度) */
+const TALAR_TILT = { pivot: [-6, 22, 14] as Local, angle: 10 };
+/** 後脛骨筋腱の機能不全の Johnson–Strom 分類 (4 期は Myerson が追加)。1: 変形なし、2・3: 扁平足、4: 足全体が足関節で外反する */
+export function johnsonStromFoot(side: Side, stage: JohnsonStromStage): FractureSpec[] {
+  const foot = adultFlatfoot(side, { collapse: { 1: 0, 2: 0.8, 3: 1, 4: 1 }[stage] });
+  if (stage !== 4) return foot;
+  const axes = { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] } as unknown as Axes;
+  const tilt: FragmentSpec = { planes: [], pivot: TALAR_TILT.pivot, rotate: [0, 0, TALAR_TILT.angle] };
+  return foot.map((f) => ({ ...f, fragments: f.fragments.map((x) => {
+    const at = (p: Local) => moveFragment(tilt, axes, moveFragment(x, axes, p));
+    const o = at([0, 0, 0]);
+    const [l, u, a] = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as Local[]).map((p) => sub(at(p), o));
+    return { ...x, pivot: [0, 0, 0] as Local, rotate: eulerOf(l, u, a), shift: o as Local };
+  }) }));
 }
 
 /** 頸部の軸に平行に骨頭中心を通る線が、骨頭の面と交わる点までの、先端からの距離 (正面と側面の和)。 */

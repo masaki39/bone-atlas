@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { atlas } from "./helpers";
-import { biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
+import { dejourTrochlea, johnsonStromFoot, lewisRorabeckFracture, slacWrist, biglianiAcromion, mayfieldInstability, BRYAN_MORREY_EDGE, bryanMorreyFracture, castellviVertebra, frykmanFracture, seinsheimerFracture, MODIC_TINT, modicChange, badoFracture, berndtHartyLesion, DISTAL_CLAVICLE_LEVEL, JAKOB, jakobFracture, myersonInjury, MYERSON_RAYS, ruediAllgowerFracture, SHOULDER_STRAPS, mayoFracture, tileInjury, WINQUIST_APEX, herbertFracture, lawrenceBotteFracture, ogdenFracture, delbetFracture, idebergFracture, REGAN, femoralHeadNecrosis, gartlandFracture, hamadaShoulder, herringFemur, KELLGREN, laugeHansenFracture, letournelFracture, bendPoint, limbAxes, walchGlenoid, SANDERS_LINES, sandersFracture, lichtmanWrist, meyersFracture, moveFragment, vancouverFracture, youngBurgessInjury } from "../src/fracture";
 import type { FractureSpec } from "../src/scene";
 import { LENKE_CURVES, lenkePose, roussoulyPose } from "../src/pose";
 import { acromiohumeralDistance, coronalCobb, meyerdingGrade, slipPercent } from "../src/measures";
@@ -314,5 +314,37 @@ describe("型を並べる分類", () => {
     const drop = ([1, 2, 3] as const).map((t) => biglianiAcromion("L", t).bump!.amount);
     expect(drop[0]).toBe(0);
     expect(drop[2]).toBeGreaterThan(drop[1]);
+  });
+  it("Watson 分類 (SLAC): 期が進むほど舟状骨が倒れ、有頭骨は 3 期だけ沈む", () => {
+    const f = ([1, 2, 3] as const).map((t) => slacWrist("L", t));
+    const flex = f.map((x) => -x.find((y) => y.bone === "scaphoid_L")!.fragments[0].rotate![0]);
+    expect(flex).toEqual([...flex].sort((a, b) => a - b));
+    expect(f.map((x) => x.find((y) => y.bone === "capitate_L")!.fragments[0].shift![1] > 0)).toEqual([false, false, true]);
+    expect(scenarioStages(SCENARIO_BY_ID["watson-slac-classification"]).map((s) => s.implants?.length ?? 0)).toEqual([0, 1, 2, 3]);
+  });
+  it("Dejour 分類: 突起は B・D 型で高く、内側の面が低いのは C・D 型だけ", () => {
+    const b = (["A", "B", "C", "D"] as const).map((t) => dejourTrochlea("L", t)[0].bump!);
+    expect(b.map((x) => x.amount >= 1)).toEqual([false, true, false, true]);
+    expect(b.map((x) => x.twin!.amount < 0)).toEqual([false, false, true, true]);
+  });
+  it("Lewis–Rorabeck 分類: 部品が骨の骨片と別に動くのは III 型だけ", () => {
+    const apart = ([1, 2, 3] as const).map((t) => {
+      const parts = lewisRorabeckFracture("L", t).find((x) => x.bone === "femur_L")!.fragments;
+      const metal = parts.find((x) => x.material === "metal")!;
+      return JSON.stringify([metal.rotate, metal.shift]) !== JSON.stringify([parts.at(-1)!.rotate, parts.at(-1)!.shift]);
+    });
+    expect(apart).toEqual([false, false, true]);
+  });
+  it("Johnson–Strom 分類: 1 期は骨が動かず、かかとの外反は期とともに増え、距骨が外へ傾くのは 4 期だけ", () => {
+    const at = (t: 1 | 2 | 3 | 4, bone: string) => {
+      const m = johnsonStromFoot("R", t).find((x) => x.bone === `${bone}_R`)!.fragments[0];
+      const [top, low] = [[0, 0, 0], [0, -30, 0]].map((p) => moveFragment(m, AXES, p as [number, number, number]));
+      return (Math.atan2(low[0] - top[0], top[1] - low[1]) * 180) / Math.PI;
+    };
+    const heel = ([1, 2, 3, 4] as const).map((t) => at(t, "calcaneus"));
+    expect(heel[0]).toBeCloseTo(0);
+    expect(heel).toEqual([...heel].sort((a, b) => a - b));
+    expect(at(4, "talus") - at(3, "talus")).toBeGreaterThan(8);
+    expect(Math.abs(at(3, "talus") - at(1, "talus"))).toBeLessThan(5);
   });
 });

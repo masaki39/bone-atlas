@@ -1,4 +1,4 @@
-import { berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
+import { johnsonStromFoot, type JohnsonStromStage, berndtHartyLesion, ruediAllgowerFracture, myersonInjury, type MyersonType, lawrenceBotteFracture, metatarsusAdductus } from "../fracture";
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
@@ -152,6 +152,15 @@ const flatfoot: SceneSpec = {
   jointLigaments: [{ kind: "tibialisPosterior", side: "R", swollen: true }, { kind: "flexorDigitorum", side: "R" }],
 };
 
+/** 内側のうしろから見る */
+const JS_HEADING = -40;
+const johnsonStrom = (stage?: JohnsonStromStage): SceneSpec => ({
+  soft: none,
+  heading: JS_HEADING,
+  fractures: stage ? johnsonStromFoot("R", stage) : adultFlatfoot("R"),
+  jointLigaments: [{ kind: "tibialisPosterior", side: "R", ...(stage && { swollen: true }) }],
+  implants: (["subtalarCalcaneus", "subtalarTalus", "plafond", "dome"] as const).slice(0, stage === 4 ? 4 : stage === 3 ? 2 : 0).map((at) => ({ kind: "wornJoint", side: "R", at })),
+});
 /** 凹足 (右)。土踏まずの側の、少しうしろから見る */
 const CAVUS_FOCUS = ["medial_malleolus_R", "calcaneal_tuberosity_R", "metatarsal1_head_R", "metatarsal5_head_R"];
 const cavus = (m: Parameters<typeof cavusFoot>[1], implants: ("heel" | "ray")[] = [], heading = 22): SceneSpec => ({ soft: none, heading, showResected: m!.stage === "open", fractures: cavusFoot("R", m), implants: implants.map((at) => ({ kind: "cavusScrew", side: "R", at })) });
@@ -1760,6 +1769,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The course of the nerve and artery, and the extent of the retinaculum and how its cut edges part", "The size and position of the ganglion", "Freeing of the plantar branches is not drawn. The nerve is drawn as returning at once to its normal place and colour"],
+    },
+  },
+  {
+    id: "johnson-strom-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "ankle",
+    classification: true,
+    name_ja: "Johnson–Strom 分類 (成人の扁平足、右)",
+    name_en: "Johnson–Strom classification of adult flatfoot (right)",
+    summary: "後脛骨筋腱 (赤) の傷みから進む扁平足を、変形の有無、手で戻せるか、足関節に及ぶかで分ける。右の足を、うしろの内側から見た図。",
+    points: ["1 期: 腱に炎症があるが、つながっていて、変形はない", "2 期: 腱が働かなくなり扁平足になるが、手で戻せる", "3 期: 変形が固まり、距骨下関節が傷む", "4 期: 距骨が足関節の中で外へ傾き、足関節も傷む。Myerson があとから加えた", "1・2 期は、まず装具などで治療する。2 期の手術は骨切りと腱の移行、3 期は三関節の固定、4 期は足関節の治療も考える", "2020 年からは、進行性虚脱性足部変形という名前と、戻せるかどうかと部位で表す新しい分け方も使われる"],
+    groups: GROUPS,
+    focus: FLAT_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "posterior",
+    measures: [],
+    before: johnsonStrom(),
+    steps: () => ([1, 2, 3] as const).map(johnsonStrom),
+    after: johnsonStrom(4),
+    stepLabels: ["1 期: 腱の炎症", "2 期: 戻せる変形", "3 期: 固まった変形", "4 期: 足関節に及ぶ"],
+    beforeLabel: "正常",
+    afterLabel: "4 期",
+    assumptions: ["それぞれの骨が動く角度 (かかとの外反は 3 期で 11°、4 期は足関節でさらに 10°)", "傷んだ関節面の範囲 (赤く塗った)。手で戻せるかどうかは、図の形だけでは分からない", "腱は、どの段階も太く赤く描いた。2 期より後では、実際は切れていることもある"],
+    en: {
+      name: "Johnson–Strom classification of adult flatfoot (right)",
+      summary: "Flatfoot that develops from a failing posterior tibial tendon (red) is staged by whether there is deformity, whether it can be corrected by hand and whether the ankle is involved. The right foot is seen from behind on the inner side.",
+      points: ["Stage 1: the tendon is inflamed but intact, with no deformity", "Stage 2: the tendon no longer works and the foot is flat, but it can be corrected by hand", "Stage 3: the deformity is rigid and the subtalar joint is worn", "Stage 4: the talus tilts outward in the ankle and the ankle joint wears too. Myerson added this stage later", "Stages 1 and 2 are first treated without surgery, for example with orthoses. Surgery for stage 2 combines osteotomy with a tendon transfer, stage 3 needs a triple arthrodesis, and stage 4 may also need treatment of the ankle", "Since 2020 the name progressive collapsing foot deformity and a newer system based on flexibility and location are also used"],
+      steps: ["Stage 1: tendon only", "Stage 2: flexible deformity", "Stage 3: rigid deformity", "Stage 4: ankle involved"],
+      beforeLabel: "Normal",
+      afterLabel: "Stage 4",
+      assumptions: ["How far each bone moves (heel valgus of 11° in stage 3, with 10° more at the ankle in stage 4)", "The extent of the worn joint surfaces, painted red. Whether the foot can be corrected by hand cannot be read from the picture", "The tendon is drawn thick and red in every stage. From stage 2 on it may in fact be torn"],
     },
   },
   {
