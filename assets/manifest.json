@@ -1412,6 +1412,46 @@
       "fma": "FMA13408",
       "file": "models/sternocleidomastoid_R.glb",
       "vertices": 5160
+    },
+    {
+      "id": "teres_minor_L",
+      "name_en": "Left teres minor",
+      "name_ja": "小円筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA32554",
+      "file": "models/teres_minor_L.glb",
+      "vertices": 391
+    },
+    {
+      "id": "teres_major_L",
+      "name_en": "Left teres major",
+      "name_ja": "大円筋(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA32552",
+      "file": "models/teres_major_L.glb",
+      "vertices": 1052
+    },
+    {
+      "id": "triceps_long_L",
+      "name_en": "Long head of left triceps brachii",
+      "name_ja": "上腕三頭筋長頭(左)",
+      "kind": "muscle",
+      "side": "L",
+      "fma": "FMA37696",
+      "file": "models/triceps_long_L.glb",
+      "vertices": 1109
+    },
+    {
+      "id": "circumflex_artery_L",
+      "name_en": "Left axillary and posterior circumflex humeral arteries",
+      "name_ja": "腋窩動脈・後上腕回旋動脈(左)",
+      "kind": "artery",
+      "side": "L",
+      "fma": "FMA22687",
+      "file": "models/circumflex_artery_L.glb",
+      "vertices": 1758
     }
   ],
   "landmarks": [

@@ -32,6 +32,7 @@ import { type MusclePoint, nervePath, nerveSize, PINCH, piriformisPath, type Pir
 import { centralizationWire } from "../radialClubHand";
 import { type AclRevisionStage, DRILLED, OLD_FEMORAL, widenedRadius } from "../aclRevision";
 import { FLEXOR_SLIDE, POLLICIS, POLLICIS_TENDON, PROFUNDUS, PROFUNDUS_SLIPS, type Pulled, slidMuscle } from "../volkmann";
+import { AXILLARY_NERVE, FIBROUS_BANDS, mirrored, PINCH_AT, type QuadrilateralStage } from "../quadrilateralSpace";
 import { noduleHeight, PULLEYS, pulleyArc, radialNervePath, tendonPath, type TriggerThumb } from "../triggerThumb";
 import { type Carrier, carried, EXTENSOR_SLIPS, MP, type Posture, TRANSFER_ORDER, TRANSFERS } from "../radialPalsy";
 import { chondromatosisParts, KNEE_POUCH, LOOSE_BODIES, type MilgramStage, type Pebble, SYNOVIAL_NODULES } from "../kneePouch";
@@ -1859,6 +1860,8 @@ export class Implants {
         return this.addFloatingThumb(ctx, spec.side);
       case "glomusTumor":
         return this.addGlomusTumor(ctx, spec.side, spec.glomus ?? "tumor");
+      case "axillaryNerve":
+        return this.addAxillaryNerve(ctx, spec.side, spec.axillary ?? "normal");
       case "triggerThumb":
         return this.addTriggerThumb(ctx, spec.side, spec.trigger ?? { flexion: 0 });
       case "constrictionRing":
@@ -3661,6 +3664,29 @@ export class Implants {
 
   private inkLines(lines: Local[][], at: (p: Local) => Vec3, radius = 0.45): THREE.Mesh[] {
     return lines.map((line) => new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => radius), 8), this.materials.ink));
+  }
+
+  /** 四辺形間隙を通る腋窩神経と、後枝を押さえる線維の束 (形は推定) */
+  private addAxillaryNerve(ctx: SceneContext, side: Side, stage: QuadrilateralStage): void {
+    const at = (p: Vec3) => v3(mirrored(side, p));
+    const g = new THREE.Group();
+    g.name = `axillary-nerve-${side}`;
+    const tight = stage === "compressed";
+    for (const { name, path, radius } of AXILLARY_NERVE) {
+      const line = new THREE.CatmullRomCurve3(path.map(at), false, "centripetal").getSpacedPoints(90);
+      // 押さえられた所は細く、その手前はふくらむ
+      const r = line.map((_, i) => (tight && name === "posterior" ? radius * (1 - 0.5 * Math.exp(-(((i / 90 - PINCH_AT) / 0.07) ** 2)) + 0.45 * Math.exp(-(((i / 90 - PINCH_AT + 0.2) / 0.08) ** 2))) : radius));
+      g.add(new THREE.Mesh(buildTube(line, r, 12), tight && name === "posterior" ? this.materials.pressedNerve : this.materials.nerve));
+    }
+    if (stage !== "normal") for (const band of FIBROUS_BANDS) {
+      const line = new THREE.CatmullRomCurve3(band.map(at), false, "centripetal").getSpacedPoints(40);
+      // 切ったあとは、両端が縮んで残る
+      for (const [a, b] of stage === "released" ? [[0, 0.27], [0.72, 1]] : [[0, 1]]) {
+        const q = line.slice(Math.round(a * 40), Math.round(b * 40) + 1).map((p): BellyPoint => ({ p, w: 1.9, h: 0.55 }));
+        g.add(new THREE.Mesh(bellyTube(q, new THREE.Vector3(side === "L" ? 0.5 : -0.5, -0.8, 0.2).normalize(), [0.6, 0.6], 1, 4), this.materials.paleTendon));
+      }
+    }
+    this.attach(ctx, `scapula_${side}`, ctx.local(`glenoid_inferior_${side}`), g);
   }
 
   /** 長母指屈筋腱と 3 つの滑車、橈側の指神経 (黄)。こぶは IP 関節の角度に合わせて動く (形は推定) */
