@@ -17,6 +17,7 @@ import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type Ou
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
 import { alongPath, type FlexorSheathState, SHEATH_SPAN, sheathSac } from "../flexorSheath";
+import { BONE_BRIDGE, incisionLines, raisedFlap, type SkinKind, type SyndactylyStage, syndactylySkin } from "../syndactyly";
 import { gutterAdhesions, type KneeContracture, patellarTendonPath, POUCH_ADHESION, quadricepsPath, shaftAdhesions } from "../kneeContracture";
 import { BURSOSCOPY, prepatellarBursaPoint, type PrepatellarBursaState, prepatellarShape } from "../prepatellarBursa";
 import { olecranonBursaPoint, OLECRANON_BURSA, type OlecranonBursaState } from "../olecranonBursa";
@@ -437,6 +438,8 @@ function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number]
 const ACTUATOR = { radius: 4.5, length: 70, at: 0.55 };
 const FEMORAL_TUMOR: [Vec3, Vec3][] = [[[-4, -371, -2], [23, 23, 12]], [[-29, -367, -7], [19, 20, 19]]];
 
+/** 合指症の皮膚の色 (皮弁と植皮は見分けるための色) */
+const SKIN_COLORS: Record<SkinKind, number> = { skin: 0xf0c6ac, nail: 0xfff0ea, raw: 0xb4473c, flap: 0xf0a04b, graft: 0x6fb7a6 };
 const legMaterial = (color: number) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetUnits: 400 }); // 骨にめり込んだ壁の縁が、骨の切り口に線になって出ないように奥へずらす
 
 /** 同じ点の数の輪を順につなぎ、両端をふさいだ立体 */
@@ -520,6 +523,11 @@ export class Implants {
     synovium: MATERIALS.synovium(),
     sheathPus: new THREE.MeshStandardMaterial({ color: 0xd9c34a, roughness: 0.4, transparent: true, opacity: 0.62, depthWrite: false }),
     irrigation: new THREE.MeshStandardMaterial({ color: 0x4aa3d8, roughness: 0.35 }),
+    skinDepth: new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide }),
+    fingerSkin: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+    skinFlap: new THREE.MeshStandardMaterial({ color: 0xf0a04b, roughness: 0.7, side: THREE.DoubleSide }),
+    ink: new THREE.MeshStandardMaterial({ color: 0x4a2a8c, roughness: 0.6 }),
+    boneBridge: new THREE.MeshStandardMaterial({ color: 0xf2b8a0, roughness: 0.7 }),
     /** 癒着 (かたい線維の膜とすじ) */
     adhesion: new THREE.MeshStandardMaterial({ color: 0xe7a08f, roughness: 0.75 }),
     bursa: new THREE.MeshStandardMaterial({ color: 0xd98a7c, roughness: 0.35, transparent: true, opacity: 0.5, depthWrite: false }),
@@ -1836,6 +1844,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "syndactyly":
+        return this.addSyndactyly(ctx, spec.side, spec.syndactyly ?? "complete");
       case "kneeContracture":
         return this.addKneeContracture(ctx, spec.side, spec.contracture ?? { angle: 0, stage: "free" });
       case "prepatellarBursa":
@@ -3591,6 +3601,39 @@ export class Implants {
     if (state !== "normal") layer(0.86, this.materials.bursaFluid);
     layer(1, this.materials.bursa);
     this.attach(ctx, `ulna_${side}`, fromLocal(f, OLECRANON_BURSA[state].center), g);
+  }
+
+  /** 中指と環指の合指症。透けた皮膚と、切る線・皮弁・骨のつながり (皮膚の形は推定) */
+  private addSyndactyly(ctx: SceneContext, side: Side, stage: SyndactylyStage): void {
+    const f = limbAxes(ctx.atlas, `metacarpal4_${side}`);
+    if (!f) return;
+    const at = (p: Local) => fromLocal(f, p);
+    const g = new THREE.Group();
+    g.name = `syndactyly-${side}`;
+    const { positions, kinds, index } = syndactylySkin(stage);
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute("position", new THREE.Float32BufferAttribute(positions.flatMap(at), 3));
+    const color = Object.fromEntries(Object.entries(SKIN_COLORS).map(([k, c]) => [k, new THREE.Color(c).toArray()]));
+    geom.setAttribute("color", new THREE.Float32BufferAttribute(kinds.flatMap((k) => color[k]), 3));
+    geom.setIndex(index);
+    geom.computeVertexNormals();
+    // 先に奥行きだけを描いて、重なった面のうち外側の 1 枚だけを透かして見せる
+    const depth = new THREE.Mesh(geom, this.materials.skinDepth);
+    const skin = new THREE.Mesh(geom, this.materials.fingerSkin);
+    [depth.renderOrder, skin.renderOrder] = [1, 2];
+    g.add(depth, skin);
+    if (stage === "marked") for (const line of incisionLines()) g.add(new THREE.Mesh(buildTube(line.map((p) => v3(at(p))), line.map(() => 0.45), 8), this.materials.ink));
+    if (stage === "separated") {
+      const flap = raisedFlap();
+      const sheetGeom = new THREE.BufferGeometry();
+      const n = flap[0].length;
+      sheetGeom.setAttribute("position", new THREE.Float32BufferAttribute(flap.flat().flatMap(at), 3));
+      sheetGeom.setIndex(flap.slice(1).flatMap((_, i) => Array.from({ length: n - 1 }, (_, j) => [i * n + j, (i + 1) * n + j, i * n + j + 1, i * n + j + 1, (i + 1) * n + j, (i + 1) * n + j + 1]).flat()));
+      sheetGeom.computeVertexNormals();
+      g.add(new THREE.Mesh(sheetGeom, this.materials.skinFlap));
+    }
+    if (stage === "complex") g.add(cylinderBetween(v3(at(BONE_BRIDGE.from)), v3(at(BONE_BRIDGE.to)), BONE_BRIDGE.radius, this.materials.boneBridge));
+    this.attach(ctx, `metacarpal4_${side}`, ctx.local(`metacarpal4_head_${side}`), g);
   }
 
   /** 膝の拘縮。曲げた膝に巻き付く大腿四頭筋と膝蓋腱、骨と筋・膝蓋骨をつなぐ癒着 (形と場所は推定) */

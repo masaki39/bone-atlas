@@ -1,3 +1,4 @@
+import type { SyndactylyStage } from "../syndactyly";
 import type { FlexorSheathState } from "../flexorSheath";
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
 import { type ClubHandStage, radialClubHand } from "../radialClubHand";
@@ -312,6 +313,11 @@ const WRIST_DROP = palsied(DROPPED, true);
 const QUERVAIN = (state: { swollen?: boolean; released?: boolean } = {}): SceneSpec => ({ soft: none, heading: 30, jointLigaments: [{ kind: "firstCompartment", side: "L", ...state }] });
 const QUERVAIN_FOCUS = ["epb3_L", "epb8_L", "radial_styloid_L", "first_compartment1_3_L"];
 const QUERVAIN_HIDDEN = [...RIGHT_ARM, "humerus_L"];
+
+/** 合指症 (左の中指と環指)。手の甲から見る */
+const SYNDACTYLY_FOCUS = ["metacarpal3_head_L", "metacarpal4_head_L", "finger4_pip_L", "ring_fdp14_L", "finger2_pip_L", "fdp14_L"];
+const CARPAL_ARMS = [...RIGHT_ARM, "humerus_L"];
+const syndactyly = (stage: SyndactylyStage): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "syndactyly", side: "L", syndactyly: stage }] });
 
 export const WRIST_SCENARIOS: ScenarioDef[] = [
   {
@@ -1848,6 +1854,95 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the amount of deformity", "The length and width of the plate and the diameter (2 mm), number and position of the screws"],
+    },
+  },
+  {
+    id: "syndactyly",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "合指症 (中指と環指、左)",
+    name_en: "Syndactyly (middle and ring fingers, left)",
+    summary: "生まれつき、隣り合う指がつながっている。どこまでつながるか (不完全・完全) と、皮膚だけか骨もか (単純・複雑) で分ける。左手を手の甲から見た図で、皮膚を透かしてある。",
+    points: [
+      "生まれる子ども 2000〜3000 人に 1 人。男の子に多い",
+      "中指と環指の間が 57%、環指と小指の間が 27%",
+      "爪の際まで指の先がつながるものを完全、途中までを不完全という",
+      "皮膚だけのつながりを単純、骨もつながるものを複雑という。余分な骨などが間に入るものは複合という",
+      "X 線で骨のつながりと、かくれた余分な指を調べる。Apert 症候群や Poland 症候群に伴うことがある",
+    ],
+    groups: GROUPS,
+    focus: SYNDACTYLY_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: syndactyly("normal"),
+    steps: () => [syndactyly("incomplete"), syndactyly("complete")],
+    after: syndactyly("complex"),
+    stepLabels: ["単純・不完全: 皮膚が指の途中までつながる", "単純・完全: 皮膚が指の先までつながる", "複雑: 末節骨 (桃) もつながる"],
+    beforeLabel: "正常",
+    afterLabel: "複雑",
+    assumptions: ["型を並べて見せるための図で、この順に進むという意味ではない", "皮膚の厚みと、つながりの先の位置。骨のつながりの形と太さ", "大人の骨の形で描いている"],
+    en: {
+      name: "Syndactyly (middle and ring fingers, left)",
+      summary: "Neighbouring fingers are joined from birth. It is described by how far they are joined (incomplete or complete) and whether only skin or bone too is shared (simple or complex). The left hand is seen from the back, with the skin translucent.",
+      points: [
+        "It occurs in about 1 in 2,000 to 3,000 births, more often in boys",
+        "The space between the middle and ring fingers is involved in 57%, and between the ring and little fingers in 27%",
+        "It is complete when the fingers are joined to the tip including the nail folds, and incomplete when it stops short",
+        "It is simple when only skin is shared and complex when bone is joined. Complicated means that extra bony parts lie between the fingers",
+        "X-rays show joined bones or a hidden extra finger. It can be part of Apert or Poland syndrome",
+      ],
+      steps: ["Simple incomplete: skin joins part of the fingers", "Simple complete: skin joins the fingers to the tip", "Complex: the end bones are joined too (pink)"],
+      beforeLabel: "Normal",
+      afterLabel: "Complex",
+      assumptions: ["The types are placed side by side for comparison and do not progress in this order", "The thickness of the skin, the level of the web, and the shape and width of the bone bridge", "Drawn with adult bones"],
+    },
+  },
+  {
+    id: "syndactyly-release",
+    category: "surgery",
+    topic: "correction",
+    region: "wrist",
+    name_ja: "合指症の分離術 (中指と環指、左)",
+    name_en: "Syndactyly release (middle and ring fingers, left)",
+    summary: "手の甲の四角い皮弁 (橙) で新しい指の股を作り、指の間はジグザグに切って分ける。足りない所には皮膚を植える (青緑)。左手を手の甲から見た図で、皮膚を透かしてある。",
+    points: [
+      "生後 12〜18 か月ごろに行うことが多い。長さの違う環指と小指の間は、指が曲がるのを防ぐため 6 か月ごろに早める",
+      "まっすぐ切ると傷が縮んで指が曲がるので、ジグザグに切る",
+      "足りない皮膚は、ふつう鼠径部からとった全層の皮膚で補う。薄い皮膚は縮みやすい",
+      "1 本の指の両側を同時に手術しない。指の血のめぐりが悪くなるおそれがある",
+      "成長とともに指の股が浅くなることがある (web creep)。そのぶん深めに作る",
+      "皮膚の壊死、植皮が付かないこと、傷の引きつれが起こりうる",
+    ],
+    groups: GROUPS,
+    focus: SYNDACTYLY_FOCUS,
+    hidden: CARPAL_ARMS,
+    view: "posterior",
+    measures: [],
+    before: syndactyly("complete"),
+    steps: () => [syndactyly("marked"), syndactyly("separated")],
+    after: syndactyly("closed"),
+    stepLabels: ["切る線を描く。付け根に四角い皮弁、指の間はジグザグ", "皮弁を起こし、2 本の指を分ける", "皮弁を指の股に縫い、残った所に皮膚を植える"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "皮弁の大きさ、ジグザグの角度と数、植皮の範囲と形", "掌側の切る線、指の神経と血管、爪のまわりの皮弁は描いていない", "大人の骨の形で描いている"],
+    en: {
+      name: "Syndactyly release (middle and ring fingers, left)",
+      summary: "A rectangular flap from the back of the hand (orange) forms the new web, and the fingers are parted along a zigzag line. Bare areas are covered with skin graft (blue-green). The left hand is seen from the back, with the skin translucent.",
+      points: [
+        "It is often done at 12–18 months of age. The ring and little fingers differ in length and are separated at about 6 months to stop them bending",
+        "A zigzag cut is used because a straight scar shortens and bends the finger",
+        "Missing skin is usually replaced with a full-thickness graft from the groin. Thinner grafts tend to shrink",
+        "Both sides of one finger are not operated on together, to protect its blood supply",
+        "The web can creep forwards as the child grows, so it is made deeper than normal",
+        "Skin necrosis, graft loss and scar contracture can occur",
+      ],
+      steps: ["Mark the cuts: a rectangular flap at the base and a zigzag between the fingers", "Raise the flap and part the two fingers", "Sew the flap into the web and graft the bare areas"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The size of the flap, the angle and number of zigzags, and the extent and shape of the graft", "The palmar cuts, finger nerves and vessels, and the flaps around the nail are not shown", "Drawn with adult bones"],
     },
   },
   {

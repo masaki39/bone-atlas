@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `syndactyly` and `syndactyly-release`: `jointLigaments` kind `syndactyly` (`normal` / `incomplete` / `complete` / `complex` / `marked` / `separated` / `closed`).
 - `knee-extension-contracture` and `judet-quadricepsplasty`: `stiffKneeFlexion`, `jointLigaments` kind `kneeContracture` (`{ angle, stage }`).
 - `septic-facet-arthritis` and `septic-facet-debridement`: `soft.masses` site `paraspinal`.
 - `metatarsus-adductus` and `metatarsus-adductus-osteotomy`: `metatarsusAdductus`, implants `adductusGraft` and `adductusWires`.
