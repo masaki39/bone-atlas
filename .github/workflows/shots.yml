@@ -13,7 +13,11 @@ jobs:
     # フォークからの PR には書き込み権限が渡らず画像を置けないので、描かない
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 25 # 描くだけで 7 分ほど。症例とともに延びる
+    timeout-minutes: 25
+    # 症例を手分けして描く (770 件を 1 台で描くと 14 分ほど。症例とともに延びるので、長くなったら台数を増やす)
+    strategy:
+      matrix:
+        shard: [1, 2, 3]
     permissions:
       contents: read
     steps:
@@ -42,9 +46,10 @@ jobs:
       - run: node head/tools/shots-diff.mjs base/apps/standalone/dist head/apps/standalone/dist shots
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
       - uses: actions/upload-artifact@v4
         with:
-          name: shots
+          name: shots-${{ matrix.shard }}
           path: shots
           retention-days: 7
   post:
@@ -61,10 +66,14 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: shots
-          path: shots
+          pattern: shots-*
+          path: parts
       - name: Store the images outside any branch and write the summary
         run: |
+          # 手分けした結果を 1 つにまとめる (画像は新しい症例を先に 12 件まで)
+          mkdir shots
+          cp parts/*/*.png shots/ 2>/dev/null || true
+          jq -s '{ added: map(.added) | add, changed: map(.changed) | add, removed: map(.removed) | add } + { shown: ((map(.shown) | add) as $s | (map(.added) | add) as $a | ($s | map(select(IN($a[])))) + ($s | map(select(IN($a[]) | not))) | .[:12]) }' parts/*/summary.json > shots/summary.json
           # 症例の ID として正しいものだけを使う
           ids() { jq -r --arg k "$1" '.[$k][] | select(test("^[a-z0-9-]+$"))' shots/summary.json; }
           names() { ids "$1" | sed 's/.*/`&`/' | paste -sd ' ' -; }
