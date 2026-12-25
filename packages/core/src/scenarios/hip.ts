@@ -1,3 +1,5 @@
+import { catterallFemur, type CatterallGroup } from "../fracture";
+import { dorrFemur, type DorrType } from "../dorr";
 import { ao32Fracture, type AoShaftType } from "../fracture";
 import { TONNIS, tonnisHip, type TonnisGrade } from "../tonnis";
 import type { FemoralCutaneousStage } from "../lateralFemoralCutaneous";
@@ -190,6 +192,10 @@ const tonnis = (grade: TonnisGrade): SceneSpec => ({ soft: { ...none, hips: [{ s
 /** 大腿骨骨幹部骨折の AO/OTA 分類 (左)。骨幹の中ほどだけを大きく見せる */
 const ao32 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: [ao32Fracture("L", type)] });
 /** Herring の外側柱分類 */
+/** Catterall 分類 (左股関節) */
+const catterall = (group: 0 | CatterallGroup): SceneSpec => ({ fractures: [catterallFemur("L", group)], soft: none });
+/** Dorr 分類 (左大腿骨)。髄腔を色で示す */
+const dorr = (type: DorrType): SceneSpec => ({ fractures: [dorrFemur("L", type)], soft: none, showResected: false });
 const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
 /** 大腿骨寛骨臼インピンジメント (FAI) */
@@ -1897,6 +1903,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "catterall-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    classification: true,
+    name_ja: "Catterall 分類 (ペルテス病、左股関節)",
+    name_en: "Catterall classification of Perthes disease (left hip)",
+    summary: "ペルテス病を、大腿骨頭の骨端が前からどこまで壊死したかで 4 つに分ける。寛骨を外し、左の大腿骨頭を上から見た図 (下が前)。紫が壊死した所、水色が残った骨端。",
+    points: ["I 群: 前の一部だけ (約 25% まで)", "II 群: 前の 3 分の 1 から半分 (50% まで)", "III 群: 約 4 分の 3。後ろだけが残る", "IV 群: 骨端のすべて", "骨頭が危ないことを示す所見 (head at risk): 骨端の外側の石灰化、外側へのずれ、骨幹端の変化、水平になった成長軟骨、Gage サイン (外側の三角形の骨の薄れ)", "早い時期には決めにくく、骨端が割れて見える分節期に判定する。5 人で読んだ調査の一致は中等度 (κ = 0.43) で、外側の柱でみる Herring 分類は 0.49 だった"],
+    groups: GROUPS,
+    hidden: ["hip_L"],
+    focus: ["femoral_head_apex_L", "femoral_neck_center_L", "femoral_head_center_L"],
+    view: "superior",
+    measures: [],
+    before: catterall(0),
+    steps: () => ([1, 2, 3] as const).map(catterall),
+    after: catterall(4),
+    stepLabels: ["I 群: 前の約 25% まで", "II 群: 50% まで", "III 群: 約 75%", "IV 群: 全体"],
+    beforeLabel: "壊死なし",
+    afterLabel: "IV 群: 全体",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "壊死した範囲の境目を、前後にまっすぐな面で切った (22%・45%・75%)。実際は前外側から始まり、形も一様ではない", "成人の大腿骨に成長軟骨の位置を当てはめた。成長軟骨そのものと、骨頭のつぶれは描いていない"],
+    en: {
+      name: "Catterall classification of Perthes disease (left hip)",
+      summary: "Perthes disease is divided into four groups by how much of the femoral head epiphysis has died, starting from the front. The left femoral head is seen from above with the hip bone removed; the front is at the bottom. Purple is dead bone and blue is the epiphysis that survives.",
+      points: ["Group I: only the front part (up to about 25%)", "Group II: the front third to half (up to 50%)", "Group III: about three quarters; only the back survives", "Group IV: the whole epiphysis", "Head-at-risk signs: calcification lateral to the epiphysis, lateral subluxation, metaphyseal changes, a horizontal growth plate, and the Gage sign (a lateral triangle of thinned bone)", "It is hard to assign early and is judged in the fragmentation stage. Agreement among five readers was moderate (κ = 0.43), against 0.49 for the Herring lateral pillar classification"],
+      steps: ["Group I: up to about 25%", "Group II: up to 50%", "Group III: about 75%", "Group IV: whole epiphysis"],
+      beforeLabel: "No necrosis",
+      afterLabel: "Group IV: whole epiphysis",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The edge of the dead area is drawn as a flat plane at 22, 45 and 75% from the front. In reality it starts anterolaterally and the shape varies", "The position of the growth plate is estimated on an adult femur. The growth plate itself and collapse of the head are not drawn"],
+    },
+  },
+  {
     id: "herring-classification",
     category: "disease",
     topic: "lesion",
@@ -2096,6 +2134,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Stem fixed",
       afterLabel: "Loose",
       assumptions: ["How far the stem has sunk (12 mm), and the thickness and extent of the membrane", "The shape and size of the stem and cup are chosen to fit this model", "The cup and stem are drawn staying with the pelvis while the femur moves upward around them. Polyethylene wear and tilting of the stem are not drawn"],
+    },
+  },
+  {
+    id: "dorr-classification",
+    category: "normal",
+    topic: "basics",
+    region: "hip",
+    classification: true,
+    name_ja: "Dorr 分類 (大腿骨近位の髄腔の形、左)",
+    name_en: "Dorr classification of the proximal femoral canal (left)",
+    summary: "人工股関節の前に、大腿骨の髄腔の形を正面の X 線で 3 つに分ける。大腿骨の前の半分を外して前から見た図で、淡い黄色が髄腔。",
+    points: ["10 cm 下での髄腔の幅を、小転子の中央の高さの幅で割った値 (CC 比) で分ける", "A 型: 0.5 未満。骨皮質が厚く、下へ急に細くなる", "B 型: 0.5〜0.75。A 型と C 型の間", "C 型: 0.75 を超える。骨皮質が薄く、筒のように広い", "C 型ではセメントを使わないステムのまわりに骨折が起こりやすい。大腿骨頸部骨折 709 例の調査では、C 型にセメントなしで入れると 15.9% に起こり、セメントを使った群にはなかった", "骨幹の皮質の厚さの割合で分ける方法もあり、報告により境の値が違う"],
+    groups: GROUPS,
+    focus: ["greater_trochanter_L", "femoral_head_center_L", "femoral_nail_end_L"],
+    hidden: ["hip_L"],
+    view: "anterior",
+    measures: [],
+    before: dorr("A"),
+    steps: () => [dorr("B")],
+    after: dorr("C"),
+    stepLabels: ["B 型: 0.5〜0.75", "C 型: 0.75 を超える"],
+    beforeLabel: "A 型: 0.5 未満",
+    afterLabel: "C 型: 0.75 を超える",
+    assumptions: ["型を並べて見せるための図。ただし年齢とともに骨皮質が薄くなり、髄腔は広がりやすい", "もとのモデルに髄腔はないので、CC 比が 0.44・0.60・0.80 になる幅を選んで色を付けた", "小転子より上の海綿骨との境と、髄腔の曲がりは描いていない。骨の外側の形はどの型も同じにした"],
+    en: {
+      name: "Dorr classification of the proximal femoral canal (left)",
+      summary: "Before hip replacement, the shape of the femoral canal is divided into three types on a frontal radiograph. The front half of the femur is removed and it is seen from the front; pale yellow is the canal.",
+      points: ["Types are set by the canal-to-calcar (CC) ratio: the canal width 10 cm below the lesser trochanter divided by the width at its middle", "Type A: under 0.5. The cortex is thick and the canal narrows sharply", "Type B: 0.5 to 0.75, between A and C", "Type C: over 0.75. The cortex is thin and the canal is wide, like a stovepipe", "Fracture around a cementless stem is more common in type C. In a series of 709 femoral neck fractures it occurred in 15.9% of type C femurs with cementless stems and in none with cemented stems", "Some authors use cortical thickness at the shaft instead, and cut-off values differ between reports"],
+      steps: ["Type B: 0.5 to 0.75", "Type C: over 0.75"],
+      beforeLabel: "Type A: under 0.5",
+      afterLabel: "Type C: over 0.75",
+      assumptions: ["The types are shown side by side, although the cortex tends to thin and the canal to widen with age", "The source model has no canal, so widths giving CC ratios of 0.44, 0.60 and 0.80 were chosen and colored", "The border with cancellous bone above the lesser trochanter and the curve of the canal are not drawn. The outer shape of the bone is the same in every type"],
     },
   },
   {

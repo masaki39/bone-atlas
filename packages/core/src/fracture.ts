@@ -1187,6 +1187,25 @@ export function herringFemur(side: Side, group: HerringGroup): FractureSpec {
   };
 }
 
+export type CatterallGroup = 1 | 2 | 3 | 4;
+/** 骨端のうち、前から数えて壊死した割合 (4 は全体)。骨頭の半径 23 mm の前後の幅に対する、境目の位置 (推定) */
+export const CATTERALL_EXTENT: Record<CatterallGroup, number> = { 1: 0.22, 2: 0.45, 3: 0.75, 4: 1 };
+/** 残った骨端の色 (ペルテス病の Catterall 分類) */
+export const EPIPHYSIS_TINT = "#9cc9e6";
+/**
+ * ペルテス病の Catterall 分類。骨端が前からどこまで壊死したかで分ける。group: 0 は壊死のない骨端。骨頭のつぶれは描かない
+ */
+export function catterallFemur(side: Side, group: 0 | CatterallGroup): FractureSpec {
+  const radius = 23;
+  const live: FragmentSpec = { planes: [], tint: EPIPHYSIS_TINT };
+  const dead = (planes: CutPlane[]): FragmentSpec => ({ planes, material: "necrotic" });
+  const border = HEAD_CENTER[2] + radius - 2 * radius * (group ? CATTERALL_EXTENT[group] : 0);
+  return {
+    bone: `femur_${side}`,
+    fragments: [{ planes: PHYSIS }, ...(group === 0 ? [live] : group === 4 ? [dead([])] : [dead([{ n: [0, 0, 1], k: border }]), live])],
+  };
+}
+
 // 小児の内反股 (大腿骨の座標)。数値はすべて推定
 const COXA_NECK = { pivot: [-4, 3.5, -8.7] as Local, dir: [-0.762, 0.648, 0] as Local, from: 10, to: 34, angle: 35 };
 /** 曲がったあとの骨頭の中心 */
