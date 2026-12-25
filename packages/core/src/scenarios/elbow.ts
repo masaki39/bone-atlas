@@ -1,3 +1,4 @@
+import type { OlecranonBursaState } from "../olecranonBursa";
 import { masonFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -37,6 +38,9 @@ const uclTorn: SceneSpec = { ...UCL, fractures: medialElbowOpening("L", 9), join
 const TRICEPS: SceneSpec = { soft: none, heading: 12 };
 const TRICEPS_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L", "biceps4_L"];
 const TRICEPS_REPAIR_FOCUS = ["elbow_ucl_upper8_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L", "biceps6_L"];
+const BURSA_FOCUS = ["humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L", "olecranon_band10_L"];
+/** 肘頭の滑液包。undefined は取り除いた状態 */
+const bursa = (state?: OlecranonBursaState): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "triceps", side: "L" }, ...(state ? [{ kind: "olecranonBursa", side: "L", bursa: state } as const] : [])] });
 const tricepsTorn: SceneSpec = { ...TRICEPS, jointLigaments: [{ kind: "triceps", side: "L", torn: true }] };
 const BICEPS: SceneSpec = { soft: none, heading: -25 };
 const BICEPS_FOCUS = ["biceps2_L", "biceps10_L", "radial_shaft_prox_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
@@ -1744,6 +1748,89 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Transposed",
       assumptions: [STEP_ASSUMPTION_EN, "The new course of the nerve and the length moved", "The nerve does not regain its size at once. It is drawn as it would be after recovery", "The flexor-pronator muscles and the fascial sling that keeps the nerve in place are not drawn"],
+    },
+  },
+  {
+    id: "olecranon-bursitis",
+    category: "disease",
+    topic: "lesion",
+    region: "elbow",
+    name_ja: "肘頭滑液包炎 (左)",
+    name_en: "Olecranon bursitis (left)",
+    summary: "肘の先 (肘頭) の皮膚の下にある滑液包 (桃) に液 (黄) がたまり、卵のようにふくらむ。関節の外の病気。左肘を外側から見た図。",
+    points: [
+      "滑液包は、肘頭と三頭筋腱のうしろ、皮膚のすぐ下にある。ふだんは薄くつぶれていて、皮膚の滑りを助ける",
+      "繰り返し肘をつくことやけがで起こる。痛風・関節リウマチでも起こる",
+      "いちばん大事なのは、感染 (化膿性) かどうか。赤み・熱感・傷・膿があれば疑う。手術した人の報告でも発熱は 14% だけで、熱がなくても否定できない",
+      "感染では黄色ブドウ球菌が最も多い (手術した 91 人の報告で約 3 分の 2)",
+      "液を抜いて、菌・結晶・細胞を調べるのが標準。ただし抜いたあとに治らない孔が残ることがあり、抜かずに抗菌薬を始めて 88% が治ったとする報告もある",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: BURSA_FOCUS,
+    view: "left",
+    measures: [],
+    before: bursa("normal"),
+    after: bursa("swollen"),
+    beforeLabel: "正常",
+    afterLabel: "滑液包炎",
+    assumptions: ["滑液包の位置と大きさ (ふくらんだとき 約 28 × 40 × 21 mm)", "皮膚は描いていない。肘は伸ばした形"],
+    en: {
+      name: "Olecranon bursitis (left)",
+      summary: "The bursa under the skin at the point of the elbow (pink) fills with fluid (yellow) and swells like an egg. The joint itself is not involved. Seen from the lateral side of the left elbow.",
+      points: [
+        "The bursa lies behind the olecranon and triceps tendon, just under the skin. It is normally flat and helps the skin glide",
+        "Repeated leaning on the elbow or an injury can cause it. Gout and rheumatoid arthritis can too",
+        "The key question is whether it is infected. Redness, warmth, a wound or pus suggest infection. Only 14% had a fever in a surgical series, so its absence does not rule infection out",
+        "Staphylococcus aureus is the most common cause of infection (about two thirds in a series of 91 operated patients)",
+        "Aspiration for culture, crystals and cell count is standard. It can leave a chronic draining sinus, and in one report 88% recovered on antibiotics without aspiration",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Bursitis",
+      assumptions: ["The position and size of the bursa (about 28 × 40 × 21 mm when swollen)", "Skin is not shown. The elbow is drawn straight"],
+    },
+  },
+  {
+    id: "olecranon-bursectomy",
+    category: "surgery",
+    topic: "decompression",
+    region: "elbow",
+    name_ja: "肘頭滑液包の摘出 (左)",
+    name_en: "Olecranon bursectomy (left)",
+    summary: "ふくらんだ滑液包を、皮膚と三頭筋腱・骨からはがして袋ごと取り出す。腱は残す。左肘を外側から見た図。",
+    points: [
+      "手術は、抗菌薬で治らない・繰り返す感染、治らない孔や傷、膿がたまって抜ききれないときなどに限る",
+      "感染でも、1 回の手術で取って閉じる方法が、2 回に分ける方法より傷が開きにくいと報告されている",
+      "袋の内側の面を残さず取る。皮膚が薄く血流が乏しいので、皮膚を薄くしすぎない",
+      "傷の治りの遅れや再発がある。喫煙は失敗を増やす。皮弁が必要になることもある",
+      "内側では尺骨神経が近い",
+    ],
+    groups: GROUPS,
+    hidden: UCL_HIDDEN,
+    focus: BURSA_FOCUS,
+    view: "left",
+    measures: [],
+    before: bursa("swollen"),
+    steps: () => [bursa("lifted")],
+    after: bursa(),
+    stepLabels: ["袋を皮膚・腱・骨からはがす", "袋ごと取り出して洗い、皮膚を閉じる"],
+    beforeLabel: "手術前",
+    afterLabel: "摘出後",
+    assumptions: [STEP_ASSUMPTION, "滑液包の位置と大きさは疾患の図と同じ推定。起こした位置は見やすさのため", "皮膚と尺骨神経は描いていない"],
+    en: {
+      name: "Olecranon bursectomy (left)",
+      summary: "The swollen bursa is freed from the skin, triceps tendon and bone and taken out whole. The tendon is left in place. Seen from the lateral side of the left elbow.",
+      points: [
+        "Surgery is kept for infection that resists antibiotics or returns, a sinus or wound that does not heal, or an abscess that cannot be drained by needle",
+        "Even for infection, removal and closure in one operation is reported to have fewer wound breakdowns than two stages",
+        "The whole lining is removed. The skin here is thin with a poor blood supply, so it must not be thinned too much",
+        "Slow wound healing and recurrence can occur. Smoking raises the failure rate, and a flap is sometimes needed",
+        "The ulnar nerve lies close by on the medial side",
+      ],
+      steps: ["Free the bursa from skin, tendon and bone", "Take it out whole, wash the wound and close the skin"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After removal",
+      assumptions: [STEP_ASSUMPTION_EN, "The position and size of the bursa are the same estimates as in the disease scenario. The lifted position is chosen for clarity", "Skin and the ulnar nerve are not shown"],
     },
   },
   {

@@ -15,6 +15,7 @@ import { ANTIBIOTIC_BEADS, BRODIE, BUDDY_TAPE, HALLUX_WIRES, PROTRUSIO, SHOULDER
 import { brachialPlexus, cervicalRib, type GruberType, type OutletPoint, type OutletState, scalene } from "../thoracicOutlet";
 import { LONG_THORACIC, LONG_THORACIC_ROOTS, PECTORALIS_TRANSFER } from "../winging";
 import { HUMERAL_NAIL, HUMERAL_NAIL_LOCKS, HUMERAL_NAIL_RADIUS } from "../humeralNail";
+import { olecranonBursaPoint, OLECRANON_BURSA, type OlecranonBursaState } from "../olecranonBursa";
 import { type TophusState, tophusLobes, tophusRadius } from "../tophus";
 import { edemaAt, symphysisPoint, type SymphysisState } from "../symphysis";
 import { pouchPoint, type TgctState, tuftHeight, tufts } from "../tgct";
@@ -513,6 +514,8 @@ export class Implants {
     artery: MATERIALS.artery(),
     stillArtery: MATERIALS.stillArtery(),
     synovium: MATERIALS.synovium(),
+    bursa: new THREE.MeshStandardMaterial({ color: 0xd98a7c, roughness: 0.35, transparent: true, opacity: 0.5, depthWrite: false }),
+    bursaFluid: new THREE.MeshStandardMaterial({ color: 0xe6b04e, roughness: 0.4 }),
     tophus: new THREE.MeshStandardMaterial({ color: 0xe8c65a, roughness: 0.8 }),
     edema: new THREE.MeshStandardMaterial({ vertexColors: true, transparent: true, depthWrite: false, roughness: 0.7 }),
     tgct: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, side: THREE.DoubleSide }),
@@ -1819,6 +1822,8 @@ export class Implants {
         return this.addKeelMembrane(ctx, spec.side);
       case "tibialHamartoma":
         return this.addTibialCuff(ctx, spec.side, false);
+      case "olecranonBursa":
+        return this.addOlecranonBursa(ctx, spec.side, spec.bursa ?? "normal");
       case "tophus":
         return this.addTophus(ctx, spec.side, spec.tophus ?? "full");
       case "symphysis":
@@ -3522,6 +3527,26 @@ export class Implants {
     const mesh = new THREE.Mesh(this.kneePouch(f), material);
     mesh.name = `knee-effusion-${side}`;
     this.attach(ctx, `femur_${side}`, fromLocal(f, kneePoint([0, 60, 0])), mesh);
+  }
+
+  /** 肘頭のうしろ、皮膚のすぐ下の滑液包 (位置と大きさは推定) */
+  private addOlecranonBursa(ctx: SceneContext, side: Side, state: OlecranonBursaState): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const g = new THREE.Group();
+    g.name = `olecranon-bursa-${side}`;
+    // 左右対称な形なので、右では左右を入れ替えて面の向きを保つ
+    const flip = side === "R" ? -1 : 1;
+    const layer = (grow: number, material: THREE.Material) => {
+      const geom = new THREE.SphereGeometry(1, 64, 48);
+      const pos = geom.getAttribute("position");
+      for (let k = 0; k < pos.count; k++) pos.setXYZ(k, ...fromLocal(f, olecranonBursaPoint(state, [pos.getX(k) * flip, pos.getY(k), pos.getZ(k)], grow)));
+      geom.computeVertexNormals();
+      g.add(new THREE.Mesh(geom, material));
+    };
+    if (state !== "normal") layer(0.86, this.materials.bursaFluid);
+    layer(1, this.materials.bursa);
+    this.attach(ctx, `ulna_${side}`, fromLocal(f, OLECRANON_BURSA[state].center), g);
   }
 
   /** 母趾の付け根の内側の痛風結節 (大きさと形は推定) */
