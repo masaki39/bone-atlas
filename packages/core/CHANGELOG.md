@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vertebral-hemangioma` and `vertebral-hemangioma-decompression`; mass tissue `hemangioma` draws thickened vertical trabeculae inside the body.
 - `klippel-feil-classification`, `klippel-feil-adjacent-segment` and `klippel-feil-acdf`; `soft.ankylosedTint` colours fused disc spaces.
 - `piriformis-syndrome` and `piriformis-release`: `jointLigaments` kind `piriformis` (`normal` / `tight` / `released`), drawn with the sciatic nerve.
 - `radial-club-hand` and `radial-club-hand-centralization`: `radialClubHand(side, stage)` and the `centralizationWire` implant.

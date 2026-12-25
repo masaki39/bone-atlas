@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { below, discInfo, endplateKey, fromLocal, regionOf, toLocal, VERTEBRAE, vertebraRange } from "../anatomy";
 import type { Locale } from "../i18n";
@@ -132,6 +133,21 @@ const DISH_COLS = 20;
 const DISH_SUB = 4;
 
 /** 椎間板の膨らみ (mm) */
+/** 血管腫の縦の骨梁の半径と間隔 (mm。推定) */
+const TRABECULA = 0.9;
+const TRABECULA_GAP = 5;
+/** 楕円体 (半径 r) の中に縦の骨梁を並べる: [左右, 前後, 半分の長さ] */
+export function trabeculae(r: Vec3): Vec3[] {
+  const out: Vec3[] = [];
+  const [nx, nz] = [r[0], r[2]].map((x) => Math.floor(x / TRABECULA_GAP));
+  for (let i = -nx; i <= nx; i++)
+    for (let j = -nz; j <= nz; j++) {
+      const [x, z] = [i * TRABECULA_GAP, j * TRABECULA_GAP];
+      const d = (x / r[0]) ** 2 + (z / r[2]) ** 2;
+      if (d <= 1.02) out.push([x, z, r[1] * (0.35 + 0.72 * Math.sqrt(Math.max(0, 1 - d)))]);
+    }
+  return out;
+}
 const DISC_BULGE: Record<DiscState, number> = { normal: 1.1, degenerated: 2.2, ankylosed: 0.4 };
 
 /** 次の状態で色と膨らみが変わる椎間板 */
@@ -653,8 +669,25 @@ export class SoftTissue {
       }
       case "sacral":
         return put(SACRAL_TUMOR.center, SACRAL_TUMOR.half.map((r) => r * k) as Vec3);
-      case "body":
-        return put([0, uc, ac - 0.12 * f.depth], [f.halfWidth * 0.72 * k, h * 0.42 * k, f.depth * 0.38 * k]);
+      case "body": {
+        const [c, r]: Vec3[] = [[0, uc, ac - 0.12 * f.depth], [f.halfWidth * 0.72 * k, h * 0.42 * k, f.depth * 0.38 * k]];
+        put(c, r);
+        if (m.tissue === "hemangioma") {
+          // 横の骨梁が吸収されて残った、太い縦の骨梁。病巣の面から少し出して見えるようにする (本数と太さは推定)
+          const rods = trabeculae(r).map(([x, z, half]) => new THREE.CylinderGeometry(TRABECULA, TRABECULA, half * 2, 10).translate(x, 0, z));
+          const mesh = new THREE.Mesh(mergeGeometries(rods), this.mat(new THREE.MeshStandardMaterial({ color: 0xf1e6cf, roughness: 0.7 })));
+          for (const x of rods) x.dispose();
+          mesh.name = `trabeculae-${m.bone}`;
+          const p = fromLocal(f, c);
+          mesh.matrixAutoUpdate = false;
+          mesh.matrix.makeBasis(new THREE.Vector3(...f.left), new THREE.Vector3(...f.up), new THREE.Vector3(...f.ant)).setPosition(...p);
+          ctx.segmentFor(m.bone, p).add(mesh);
+          this.extra.push(mesh);
+          this.name(id, mesh);
+          this.scaled.push({ name: id, mesh, full: mesh.matrix.clone(), from: new THREE.Vector3() });
+        }
+        return;
+      }
       case "epidural": {
         const t = m.size ?? 5;
         return put([0, uc, f.aPost + 1 - t / 2], [f.laminaHalf * 0.85, h * 0.5, t / 2 + 1]);
