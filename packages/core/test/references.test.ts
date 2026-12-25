@@ -34,17 +34,5 @@ describe("文献と照らした記録 (docs/sources.md) と症例のひも付け
   });
 });
 
-/** まだ行のない症例。行を足したらここから消す */
-const MISSING = [
-  "cervical-kyphosis",
-  "external-tibial-torsion",
-  "extraforaminal-disc-herniation",
-  "femoral-neck-fracture",
-  "foraminal-disc-herniation",
-  "lumbopelvic-rhythm",
-  "navicular-stress-fracture",
-  "nerve-roots-cervical",
-  "nerve-roots-lumbar",
-  "tlif",
-  "ulbd",
-];
+/** 行のない症例はない。足した症例には必ず行を書く */
+const MISSING: string[] = [];

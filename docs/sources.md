@@ -1276,6 +1276,38 @@
 | 同 保存治療の期限 | ごく早い時期だけ。12〜24 時間でよくならなければ手術 | 一致 (全文) | [PMC12891877](https://pmc.ncbi.nlm.nih.gov/articles/PMC12891877/) | `flexor-sheath-irrigation` |
 | 同 管での洗浄と大きく開く方法 | とても良い動き 71% と 26%。長い目で見て優れる方法は決まっていない | 一致 (全文) | [PMC4804717](https://pmc.ncbi.nlm.nih.gov/articles/PMC4804717/)・[PMC4686527](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686527/) | `flexor-sheath-irrigation` |
 | 同 腱鞘の太さと管 | 約 10〜13 mm、管 1.8 mm | 推定 | — | `flexor-tenosynovitis` `flexor-sheath-irrigation` |
+| 頸椎後弯 椎弓切除のあとの後弯 | 成人の 6〜47%。後ろの支えと筋肉の付着を失うことがかかわる | 一致 (全文) | [PMC3422093](https://pmc.ncbi.nlm.nih.gov/articles/PMC3422093/)・[PMC11246566](https://pmc.ncbi.nlm.nih.gov/articles/PMC11246566/) | `cervical-kyphosis` |
+| 同 椎弓形成術のあとの後弯 | 1 年で 21 人 (10.8%)。もとは後弯のない人。ほかの報告は 5〜27% と幅がある | 一致 (全文)。幅は検索の抜粋 | [PMC5327484](https://pmc.ncbi.nlm.nih.gov/articles/PMC5327484/) | `cervical-kyphosis` |
+| 同 脊髄が後ろへ逃げない | 固定した後弯では後方への移動が大きく限られる。後ろからの除圧だけで効くには 10° の前弯が要るとする総説がある | 一致 (全文) | [PMC12518902](https://pmc.ncbi.nlm.nih.gov/articles/PMC12518902/)・[PMC3422093](https://pmc.ncbi.nlm.nih.gov/articles/PMC3422093/) | `cervical-kyphosis` |
+| 同 手術の選び方 | 前方の除圧と固定か、後方なら固定を組み合わせる。どちらがよいかは定まっていない | 一致 (全文) | [PMC9728799](https://pmc.ncbi.nlm.nih.gov/articles/PMC9728799/)・[PMC11246566](https://pmc.ncbi.nlm.nih.gov/articles/PMC11246566/) | `cervical-kyphosis` |
+| 脛骨の外捻 正常の範囲 | 24〜30°。ほかの報告は約 25°、23 ± 8°、20〜50° と幅がある | 幅は一致 (全文)。24〜30° は検索の抜粋 | [PMC7930175](https://pmc.ncbi.nlm.nih.gov/articles/PMC7930175/)・[PMC10631568](https://pmc.ncbi.nlm.nih.gov/articles/PMC10631568/)・[PMC11724394](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724394/)・[PMC13590886](https://pmc.ncbi.nlm.nih.gov/articles/PMC13590886/) | `external-tibial-torsion` |
+| 同 測り方 | 脛骨の後縁の線と、内くるぶし・外くるぶしを結ぶ線の角。うつ伏せで膝を 90° 曲げ、太ももと足の角を見る | 一致 (全文) | [PMC10631568](https://pmc.ncbi.nlm.nih.gov/articles/PMC10631568/)・[PMC13590886](https://pmc.ncbi.nlm.nih.gov/articles/PMC13590886/) | `external-tibial-torsion` |
+| 同 膝が内側を向き、膝蓋骨に外向きの力がかかる | — | 一致 (全文) | [PMC11724394](https://pmc.ncbi.nlm.nih.gov/articles/PMC11724394/)・[PMC13590886](https://pmc.ncbi.nlm.nih.gov/articles/PMC13590886/) | `external-tibial-torsion` |
+| 同 症状がなければ手術しない | 膝蓋骨の不安定や痛みがなければ、絶対の適応とはされない。前の膝の痛みはまず保存的に治療する | 一致 (全文) | [PMC9812606](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812606/)・[PMC12475929](https://pmc.ncbi.nlm.nih.gov/articles/PMC12475929/) | `external-tibial-torsion` |
+| 腰椎の椎間孔内・外側ヘルニア 圧迫される根と痛み | 同じ高位で出る根 (L4/5 なら L4)。後根神経節が直接圧迫され、傍正中型より脚の痛みが強い | 一致 (全文) | [PMC3941755](https://pmc.ncbi.nlm.nih.gov/articles/PMC3941755/)・[PMC12065522](https://pmc.ncbi.nlm.nih.gov/articles/PMC12065522/)・[PMC7571515](https://pmc.ncbi.nlm.nih.gov/articles/PMC7571515/) | `foraminal-disc-herniation` `extraforaminal-disc-herniation` |
+| 同 見落とし | ふつうの MRI では椎間孔外のヘルニアを見落としやすい | 一致 (全文) | [PMC7045647](https://pmc.ncbi.nlm.nih.gov/articles/PMC7045647/)・[PMC6858271](https://pmc.ncbi.nlm.nih.gov/articles/PMC6858271/) | `extraforaminal-disc-herniation` |
+| 同 外側からの進入 | 正中から約 3 cm 外で、多裂筋と最長筋のあいだを分ける | 一致 (全文) | [PMC3941755](https://pmc.ncbi.nlm.nih.gov/articles/PMC3941755/)・[PMC12560724](https://pmc.ncbi.nlm.nih.gov/articles/PMC12560724/) | `extraforaminal-disc-herniation` |
+| 同 L4 の根の症状 (大腿前面〜下腿内側、膝蓋腱反射) | — | 一般的な知識。原文は未照合 | — | `extraforaminal-disc-herniation` |
+| 大腿骨頸部骨折 Garden 分類 | I・II は転位が少なく、III・IV は転位がある | 一致 (全文) | [PMC10401487](https://pmc.ncbi.nlm.nih.gov/articles/PMC10401487/)・[PMC12508903](https://pmc.ncbi.nlm.nih.gov/articles/PMC12508903/) | `femoral-neck-fracture` |
+| 同 骨頭への血流 | 頸部に沿う支帯動脈が主で、転位の程度と血管の傷みがかかわる。骨頭壊死 12〜86%、癒合不全 7〜33% と幅がある | 一致 (全文) | [PMC13344389](https://pmc.ncbi.nlm.nih.gov/articles/PMC13344389/) | `femoral-neck-fracture` |
+| 同 高齢者の転位型 | ESTES・AAOS・NICE の指針が人工骨頭か人工股関節をすすめる | 一致 (全文、引用)。指針の原文は未照合 | [PMC9408780](https://pmc.ncbi.nlm.nih.gov/articles/PMC9408780/)・[PMC10401487](https://pmc.ncbi.nlm.nih.gov/articles/PMC10401487/) | `femoral-neck-fracture` |
+| 前屈の腰椎骨盤リズム | はじめは腰椎、深くなるほど骨盤の動きが大きい | 一致 (全文) | [PMC5637395](https://pmc.ncbi.nlm.nih.gov/articles/PMC5637395/) | `lumbopelvic-rhythm` |
+| 同 腰椎固定のあと | 股関節が補いきれないと、前かがみや靴下をはく動作が難しくなる | 一致 (全文) | [PMC13875405](https://pmc.ncbi.nlm.nih.gov/articles/PMC13875405/)・[PMC11957823](https://pmc.ncbi.nlm.nih.gov/articles/PMC11957823/) | `lumbopelvic-rhythm` |
+| 同 太ももの裏の筋肉の硬さ | 骨盤が倒れにくくなるという考えがあるが、前屈の骨盤の動きに差がなかった研究がある | 意見が分かれる (全文)。はじめは言い切っていたので 2026-12-25 に直した | [PMC4522442](https://pmc.ncbi.nlm.nih.gov/articles/PMC4522442/)・[PMC12111153](https://pmc.ncbi.nlm.nih.gov/articles/PMC12111153/) | `lumbopelvic-rhythm` |
+| 足の舟状骨の疲労骨折 多い競技 | 走る競技が 155 人中 81 人 (52%)、バスケットボール 7% | 一致 (全文) | [PMC8514373](https://pmc.ncbi.nlm.nih.gov/articles/PMC8514373/)・[PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306/) | `navicular-stress-fracture` |
+| 同 中央 1/3 に起こるわけ | 血のめぐりの境目で、せん断力がかかる | 一致 (全文) | [PMC8514373](https://pmc.ncbi.nlm.nih.gov/articles/PMC8514373/)・[PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306/) | `navicular-stress-fracture` |
+| 同 診断までの期間と N spot | 平均 9.9 か月。約 80% が足の甲の痛みを訴え、N spot を押すと痛む。CT で深さを 3 型に分ける (Saxena) | 一致 (全文) | [PMC8514373](https://pmc.ncbi.nlm.nih.gov/articles/PMC8514373/)・[PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306/) | `navicular-stress-fracture` |
+| 同 距骨との間の関節の傷み | アメリカンフットボールの選手で、舟状骨骨折のある側の 75%、反対側の 60%。急性の骨折も含む | 一致 (全文) | [PMC5565004](https://pmc.ncbi.nlm.nih.gov/articles/PMC5565004/) | `navicular-stress-fracture` |
+| 頸椎の神経根の出る高さ | C5 は C4/5 から、C8 は C7/T1 から出る。胸椎から下は同じ番号の椎骨の下から出る | 一致 (全文) | [PMC7571515](https://pmc.ncbi.nlm.nih.gov/articles/PMC7571515/)・[PMC10982913](https://pmc.ncbi.nlm.nih.gov/articles/PMC10982913/) | `nerve-roots-cervical` |
+| 同 横突起の溝に乗る | — | 一般的な知識。原文は未照合 | — | `nerve-roots-cervical` |
+| 腰椎の神経根の出る高さ | L4 は L4/5 の椎間孔から、椎弓根の下を通って出る | 一致 (全文) | [PMC7571515](https://pmc.ncbi.nlm.nih.gov/articles/PMC7571515/)・[PMC3101158](https://pmc.ncbi.nlm.nih.gov/articles/PMC3101158/) | `nerve-roots-lumbar` |
+| 同 L4/5 の椎間板のうしろを通る L5 の根、S1 の根の通り道 | — | 検索の抜粋。約 1 椎間上で硬膜管を離れることは一般的な知識 | [PMC5506307](https://pmc.ncbi.nlm.nih.gov/articles/PMC5506307/)・[PMC5989090](https://pmc.ncbi.nlm.nih.gov/articles/PMC5989090/) | `nerve-roots-lumbar` |
+| TLIF 硬膜管をよける量 | PLIF より外側から入るので少ない | 一致 (全文) | [PMC7595814](https://pmc.ncbi.nlm.nih.gov/articles/PMC7595814/)・[PMC9537838](https://pmc.ncbi.nlm.nih.gov/articles/PMC9537838/) | `tlif` |
+| 同 椎間関節の切除とケージの位置 | 片側の下関節突起・上関節突起を切除し、ケージは終板の前方に置いて前弯をつくる | 一致 (全文) | [PMC6690112](https://pmc.ncbi.nlm.nih.gov/articles/PMC6690112/)・[PMC10080438](https://pmc.ncbi.nlm.nih.gov/articles/PMC10080438/) | `tlif` |
+| 同 反対側の黄色靱帯を残す | 反対側は直接は除圧せず、椎間の高さが戻ることで間接的に広がる。症状があれば反対側も除圧する | 一致 (全文) | [PMC8414939](https://pmc.ncbi.nlm.nih.gov/articles/PMC8414939/)・[PMC4940521](https://pmc.ncbi.nlm.nih.gov/articles/PMC4940521/) | `tlif` |
+| ULBD 片側だけ筋肉を剥がす | 棘突起と反対側の椎弓・筋肉の付着が残る | 一致 (全文) | [PMC13771213](https://pmc.ncbi.nlm.nih.gov/articles/PMC13771213/)・[PMC13500608](https://pmc.ncbi.nlm.nih.gov/articles/PMC13500608/)・[PMC10685853](https://pmc.ncbi.nlm.nih.gov/articles/PMC10685853/) | `ulbd` |
+| 同 反対側の除圧 | 棘突起の付け根と反対側の椎弓の内側を削り、黄色靱帯を取って外側陥凹まで広げる | 一致 (全文) | [PMC11447922](https://pmc.ncbi.nlm.nih.gov/articles/PMC11447922/)・[PMC10047819](https://pmc.ncbi.nlm.nih.gov/articles/PMC10047819/) | `ulbd` |
+| 同 進入側の椎間関節 | 残った割合が、両側から交差して除圧する方法の 89% に対し 68% | 一致 (全文) | [PMC13500608](https://pmc.ncbi.nlm.nih.gov/articles/PMC13500608/) | `ulbd` |
 
 ## 作者が確認した推定値
 

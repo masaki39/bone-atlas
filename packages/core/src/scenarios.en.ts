@@ -43,7 +43,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "lumbopelvic-rhythm": t(
     "Forward bending and lumbopelvic rhythm",
     "In forward bending the lumbar spine loses lordosis and the pelvis tilts forward at the hips. How the motion is shared between them is the lumbopelvic rhythm.",
-    ["Early in forward bending the lumbar spine flexes; deeper down, the pelvis tilts forward at the hips", "After lumbar fusion the hips make up the difference. If they are stiff, bending and putting on socks become hard", "Tight hamstrings hold the pelvis back and load the lumbar spine"],
+    ["Early in forward bending the lumbar spine flexes; deeper down, the pelvis tilts forward at the hips", "After lumbar fusion the hips make up the difference. If they are stiff, bending and putting on socks become hard", "Tight hamstrings are often said to hold the pelvis back, but one study found no effect on pelvic motion in forward bending"],
     "Standing",
     "Forward bending",
   ),
