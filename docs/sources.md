@@ -1554,6 +1554,10 @@
 | Gehweiler 分類 (環椎) | 5 つの型の場所、3a と 3b の違い (環椎横靱帯)、安定と治療の目安、横突孔に及ぶときの椎骨動脈の検査 | 一致 (全文)。評価者間の一致は κ = 0.50 (34 例、6 人)。Jefferson 分類の番号は文献で違うので、対応は書いていない。原著は未照合 | [PMC6130103](https://pmc.ncbi.nlm.nih.gov/articles/PMC6130103/)・[PMC8825399](https://pmc.ncbi.nlm.nih.gov/articles/PMC8825399/)・[PMC7788417](https://pmc.ncbi.nlm.nih.gov/articles/PMC7788417/)・[PMC10332790](https://pmc.ncbi.nlm.nih.gov/articles/PMC10332790/) | `gehweiler-classification` |
 | Roy-Camille 分類 (仙骨) | 4 つの型の後弯・ずれの向き・粉砕、1・2 型が 93% | 一致 (全文)。2 型と 3 型のずれの向きを逆に書く資料もある (検索抜粋) が、全文で読めた総説に合わせた。原著 (1985) は未照合 | [PMC7265089](https://pmc.ncbi.nlm.nih.gov/articles/PMC7265089/)・[PMC9854108](https://pmc.ncbi.nlm.nih.gov/articles/PMC9854108/)・[PMC7508295](https://pmc.ncbi.nlm.nih.gov/articles/PMC7508295/) | `roy-camille-classification` |
 | 環椎骨折・仙骨の横骨折の分類の図の形 | 骨折線の位置、骨片の動く量と角度、4 型の骨片の形 | 推定 | — | `gehweiler-classification` `roy-camille-classification` |
+| AO/OTA 分類 42 (脛骨骨幹部、2018 年版) | A1〜A3・B2・B3・C2・C3 の 7 つ、A1 が 56%・A3 が 14%、B2 と C2・B3 と C3 で評価が分かれやすい | 一致 (全文) | [PMC11616516](https://pmc.ncbi.nlm.nih.gov/articles/PMC11616516/)・[PMC11444943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11444943/) | `ao-42-classification` |
+| AO/OTA 分類 42 の用語 | 楔は整復後に主な骨片どうしが接する、C2 は間の骨片が 1 つ、斜骨折は 30° 以上・横骨折は 30° 未満 | 一致 (抜粋)。30° の境は 2018 年より前の版の記載で確かめた。2018 年版の本文は未照合 | [AO/OTA 2018 の小冊子](https://online.ao-alliance.org/images/PDF/AO_OTA_Classification/AOOTA_Classification_2018_Info_Booklet_T12_18011901.pdf)、[Müller AO 分類](https://www.wikipedia.org/wiki/M%C3%BCller_AO_Classification_of_fractures) | `ao-42-classification` |
+| Ahlbäck 分類 (変形性膝関節症) | 5 つのグレードと境の値 (5 mm・15 mm)、1968 年の区分 (5 mm・10 mm) との違い、64 編のうち正しい記載が 24 編 | 一致 (全文の総説)。1980 年の原著は未照合 | [PMC12599822](https://pmc.ncbi.nlm.nih.gov/articles/PMC12599822/) | `ahlback-classification` |
+| 脛骨骨幹部の AO/OTA 分類・Ahlbäck 分類の図の形 | 骨折線の高さと向き、骨片の大きさと動き、すり減りの深さの例と内反の角度 | 推定 | — | `ao-42-classification` `ahlback-classification` |
 
 ## 作者が確認した推定値
 

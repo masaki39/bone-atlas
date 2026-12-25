@@ -1,3 +1,4 @@
+import { ao42Fracture, type Ao42Type, ahlbackKnee, type AhlbackGrade } from "../fracture";
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
@@ -155,6 +156,11 @@ const osteochondroma = (cut?: boolean): SceneSpec => ({ soft: none, jointLigamen
 const EMINENCE_FOCUS = ["acl_femur_L", "tibial_tuberosity_L", "meniscus_medial6_L", "meniscus_lateral6_L"];
 const eminence = (amount?: number): SceneSpec => ({ soft: none, ghost: ["femur_L"], ...(amount !== undefined && { fractures: [tibialEminenceFracture("L", amount)] }), jointLigaments: [{ kind: "acl", side: "L" }], implants: [{ kind: "growthPlate", side: "L", at: "tubercle" }] });
 
+/** 脛骨骨幹部骨折の AO/OTA 分類 (左)。骨幹の中ほどだけを大きく見せる */
+const AO42_FOCUS = ["tibial_nail3_L", "tibial_nail4_L"];
+const ao42 = (type: Ao42Type): SceneSpec => ({ soft: none, fractures: ao42Fracture("L", type) });
+/** Ahlbäck 分類 (左)。すり減った骨は取り除いて、残った面を黄色で示す */
+const ahlback = (grade: AhlbackGrade): SceneSpec => ({ soft: none, showResected: false, fractures: ahlbackKnee("L", grade) });
 /** Meyers–McKeever 分類 (左)。骨片の下とうしろの蝶番が見えるように、矢状断で見る */
 const kellgren = (grade?: KellgrenGrade): SceneSpec => ({ soft: none, ...(grade && { fractures: kneeTibia("L", KELLGREN[grade]), implants: [{ kind: "kneeSpurs", side: "L", size: KELLGREN[grade].spur }] }) });
 const meyers = (type?: 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "acl", side: "L" }],  ...(type && { fractures: [meyersFracture("L", type)] }) });
@@ -541,6 +547,37 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position and direction of the fracture lines and the displacement (8° valgus, 10° external rotation, 12 mm shortening, 9 mm lateral, 5 mm posterior) are chosen for illustration"],
+    },
+  },
+  {
+    id: "ao-42-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "AO/OTA 分類 (脛骨骨幹部骨折 42、左)",
+    name_en: "AO/OTA classification of tibial shaft fractures (42, left)",
+    summary: "脛骨の骨幹部の骨折を、骨片の数と、主な骨片どうしが接するかどうかで分ける (2018 年版)。左の下腿を前から見た図で、色の付いた所が間の骨片。",
+    points: ["A (単純): 骨折線が 1 本。A1 はらせん、A2 は 30° 以上傾く斜骨折、A3 は傾きが 30° 未満の横骨折", "B (楔): 間に骨片があるが、整復すると主な骨片どうしが接する。B2 は楔が 1 つ、B3 は楔が割れる", "C (多骨片): 整復しても、主な骨片どうしが接しない。C2 は間の骨片が 1 つの分節骨折、C3 は間の骨片が割れる", "2018 年版では B1 と C1 がなくなり、A1〜A3・B2・B3・C2・C3 の 7 つになった", "成人 101 例の調査では、A1 が 56% で最も多く、A3 が 14% だった。評価が分かれやすいのは B2 と C2、B3 と C3", "らせん骨折は正面だけでは斜骨折に似るので、回して見る"],
+    groups: GROUPS,
+    focus: AO42_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { soft: none },
+    steps: () => (["A1", "A2", "A3", "B2", "B3", "C2"] as const).map(ao42),
+    after: ao42("C3"),
+    stepLabels: ["A1: らせん", "A2: 斜め (30° 以上)", "A3: 横 (30° 未満)", "B2: 楔が 1 つ", "B3: 楔が割れる", "C2: 分節 (間は 1 つ)", "C3: 分節 (間も割れる)"],
+    beforeLabel: "骨折前",
+    afterLabel: "C3: 分節 (間も割れる)",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折の高さと向き (A2 は 45°、A3 は 8° の傾き)、らせんの上下の幅 (62 mm)", "間の骨片の大きさ・数・散り方。折れ方を見せるため、主な骨片は 1.4 mm 離しただけで、ずれは描いていない", "腓骨は折れていない形で描いた。腓骨の骨折は別に書き分ける"],
+    en: {
+      name: "AO/OTA classification of tibial shaft fractures (42, left)",
+      summary: "Tibial shaft fractures are divided by the number of fragments and by whether the main fragments still touch (2018 revision). The left leg is seen from the front; the fragments in between are colored.",
+      points: ["A (simple): a single fracture line. A1 is spiral, A2 is oblique at 30° or more, and A3 is transverse, at less than 30°", "B (wedge): there is a fragment in between, but the main fragments touch once reduced. B2 has one intact wedge; in B3 the wedge is broken", "C (multifragmentary): the main fragments do not touch even after reduction. C2 is segmental with one intact piece in between; in C3 that piece is broken", "The 2018 revision dropped B1 and C1, leaving seven groups: A1 to A3, B2, B3, C2 and C3", "In a study of 101 adults, A1 was the most common at 56%, followed by A3 at 14%. Raters disagreed mostly between B2 and C2 and between B3 and C3", "From the front alone a spiral fracture resembles an oblique one, so turn the model"],
+      steps: ["A1: spiral", "A2: oblique (30° or more)", "A3: transverse (under 30°)", "B2: intact wedge", "B3: fragmentary wedge", "C2: intact segmental", "C3: fragmentary segmental"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "C3: fragmentary segmental",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The level and direction of the fracture lines (45° in A2 and 8° in A3) and the height of the spiral (62 mm)", "The size, number and spread of the fragments in between. To show the pattern, the main fragments are only 1.4 mm apart and displacement is not drawn", "The fibula is drawn intact. A fibular fracture is described separately"],
     },
   },
   {
@@ -1080,6 +1117,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Grade 0",
       afterLabel: "Grade 4",
       assumptions: ["The inner side is used as the example. Not every knee progresses to grade 4", "The position and size of the spurs, the narrowing angle on the inner side (0.4, 0.8, 2.2 and 4°) and the varus of the tibia (1° in grade 3 and 3° in grade 4)", "Sclerosis, cysts, cartilage and menisci are not drawn, and the patella is removed"],
+    },
+  },
+  {
+    id: "ahlback-classification",
+    category: "disease",
+    topic: "degenerative",
+    region: "knee",
+    classification: true,
+    name_ja: "Ahlbäck 分類 (変形性膝関節症、左)",
+    name_en: "Ahlbäck classification of knee osteoarthritis (left)",
+    summary: "変形性膝関節症の進み方を、立って撮った X 線の関節のすき間と、骨のすり減った深さで 1〜5 に分ける。左膝を前から見た図で、内側 (画面の左) が傷む形。黄色がすり減った面。",
+    points: ["グレード 1: 関節のすき間が狭まる", "グレード 2: すき間がなくなる、またはほとんどなくなる", "グレード 3: 骨が 5 mm 未満すり減る", "グレード 4: 骨が 5〜15 mm すり減る", "グレード 5: 骨が 15 mm を超えてすり減る", "境の値は誤って引用されることが多い。使った 64 編のうち正しく書いていたのは 24 編だった。10 mm を境にするのは 1968 年の別の区分で、12 mm の減りは 1980 年の分類ではグレード 4", "Kellgren–Lawrence 分類が骨棘を重く見るのに対し、骨の減りを細かく分ける"],
+    groups: GROUPS,
+    focus: KNEE,
+    hidden: [...RIGHT_KNEE, "patella_L"],
+    view: "anterior",
+    measures: [],
+    before: ahlback(0),
+    steps: () => ([1, 2, 3, 4] as const).map(ahlback),
+    after: ahlback(5),
+    stepLabels: ["グレード 1: すき間が狭まる", "グレード 2: すき間がなくなる", "グレード 3: 5 mm 未満", "グレード 4: 5〜15 mm", "グレード 5: 15 mm を超える"],
+    beforeLabel: "正常",
+    afterLabel: "グレード 5: 15 mm を超える",
+    assumptions: ["内側型を例にした図。すべての膝がグレード 5 まで進むわけではない", "すり減りの深さ (4・10・17 mm は、それぞれのグレードの例) と、すり減った面の形。脛骨の側だけを減らし、大腿骨の側の減りは描いていない", "内反の角度は、すり減った面が大腿骨に当たるまで外側を支点に傾けた値で、実際の患者の測定値ではない", "軟骨は描かず、その分のすき間を 2.5 mm 広げて見せた。骨棘・骨の硬化・横へのずれも描いていない"],
+    en: {
+      name: "Ahlbäck classification of knee osteoarthritis (left)",
+      summary: "Knee osteoarthritis is graded from 1 to 5 on standing radiographs by the joint space and the depth of bone lost. The left knee is seen from the front with wear on the inner side (left of the picture). Yellow marks the worn surface.",
+      points: ["Grade 1: the joint space narrows", "Grade 2: the joint space is gone or nearly gone", "Grade 3: less than 5 mm of bone is worn away", "Grade 4: 5 to 15 mm of bone is worn away", "Grade 5: more than 15 mm of bone is worn away", "The limits are often misquoted: only 24 of 64 papers that used the classification described it correctly. The 10 mm limit belongs to a separate 1968 description; in the 1980 classification a 12 mm loss is grade 4", "It separates the degree of bone loss, whereas the Kellgren–Lawrence grades rely more on bone spurs"],
+      steps: ["Grade 1: narrowed", "Grade 2: joint space gone", "Grade 3: under 5 mm", "Grade 4: 5 to 15 mm", "Grade 5: over 15 mm"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade 5: over 15 mm",
+      assumptions: ["The inner side is used as the example. Not every knee progresses to grade 5", "The depth of wear (4, 10 and 17 mm are examples of each grade) and the shape of the worn surface. Only the tibia is worn; loss on the femoral side is not drawn", "The varus angle is what brings the worn surface into contact with the femur when tilting about the outer side, not a measurement from patients", "Cartilage is not drawn; the joint space is widened by 2.5 mm to stand in for it. Bone spurs, sclerosis and sideways shift are not drawn either"],
     },
   },
   {
