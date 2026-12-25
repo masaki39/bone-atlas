@@ -413,6 +413,8 @@ export type ImplantSpec =
   | { kind: "charcotBeam"; side: Side; column: "medial" | "lateral" } // 足の柱を縦に貫くボルト
   | { kind: "salterGraft"; side: Side } // Salter 骨盤骨切りの開いた所に入れるくさび形の骨
   | { kind: "salterWire"; side: Side; index: 1 | 2 }
+  | { kind: "adductusGraft"; side: Side } // 内転足の骨切りで開いた内側楔状骨にはめる骨
+  | { kind: "adductusWires"; side: Side } // 内側楔状骨と立方骨の骨切りを留める鋼線
   | { kind: "radiusWedgeGraft"; side: Side } // 橈骨遠位の矯正骨切りで開いた所に入れる骨
   | { kind: "cubitusPin"; side: Side; index: 1 | 2 | 3 } // 内反肘の矯正骨切りの鋼線
   | { kind: "posteriorMalleolarPlate"; side: Side } // 後果の骨片をうしろから支えるプレート

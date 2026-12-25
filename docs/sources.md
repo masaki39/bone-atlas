@@ -1316,6 +1316,15 @@
 | 同 鏡視下の成績 | 60 人、平均 36.3 か月で再発・感覚の低下なし。化膿・関節リウマチ・痛風・糖尿病などは除いてある | 一致 (全文) | [PMC3047636](https://pmc.ncbi.nlm.nih.gov/articles/PMC3047636/) | `prepatellar-bursectomy` |
 | 同 鏡視下の手順 | 内側遠位と外側近位の傷。近位の半分を削り、入れ替えて遠位の半分を削る。すべて取らなくてよい。圧迫 2 週。感染は相対的な禁忌 | 一致 (全文、左膝の手術手技) | [PMC7372568](https://pmc.ncbi.nlm.nih.gov/articles/PMC7372568/) | `prepatellar-bursectomy` |
 | 同 滑液包の大きさと器具 | 約 38 × 48 × 21 mm、器具は約 4 mm | 推定 | — | `prepatellar-bursitis` `prepatellar-bursectomy` |
+| 内転足 頻度 | 1000 人に 1〜3 人、新生児の足の変形で最も多い | 一致 (全文) | [PMC8790814](https://pmc.ncbi.nlm.nih.gov/articles/PMC8790814/) | `metatarsus-adductus` |
+| 同 形 | 前足部だけが内を向き、中足部と後足部は正常。後足部の内反や尖足があれば内反足 | 一致 (全文) | [PMC6179076](https://pmc.ncbi.nlm.nih.gov/articles/PMC6179076/)・[PMC6769356](https://pmc.ncbi.nlm.nih.gov/articles/PMC6769356/) | `metatarsus-adductus` |
+| 同 重さの見方 | かかとを二等分する線が第 2・第 3 趾の間から外へずれる量 (Bleck) と、やわらかさ | 一致 (全文。Bleck の原著は未照合) | [PMC8790814](https://pmc.ncbi.nlm.nih.gov/articles/PMC8790814/)・[PMC5984762](https://pmc.ncbi.nlm.nih.gov/articles/PMC5984762/) | `metatarsus-adductus` |
+| 同 自然に治る割合 | やわらかいものの 87〜90% | 一致 (全文、総説の引用) | [PMC5984762](https://pmc.ncbi.nlm.nih.gov/articles/PMC5984762/) | `metatarsus-adductus` |
+| 同 硬いものの治療 | 生後 9 か月より前に始めると成績がよい。手術は治療で戻らない年長の子どもに限る | 一致 (全文) | [PMC8790814](https://pmc.ncbi.nlm.nih.gov/articles/PMC8790814/) | `metatarsus-adductus` `metatarsus-adductus-osteotomy` |
+| 前足部の内転に対する二列の骨切り 手順 | 立方骨の外側を底辺にしたくさびを、内側楔状骨の骨切りに入れる。鋼線 2 本 (踵骨から立方骨、第1趾間から内側楔状骨) | 検索の抜粋で一致 | [PMC3229377](https://pmc.ncbi.nlm.nih.gov/articles/PMC3229377/) | `metatarsus-adductus-osteotomy` |
+| 同 年齢 | 内側楔状骨の骨化が進む 4 歳ごろより後。幼いと入れた骨が外れやすい | 検索の抜粋で一致 | [PMC4151443](https://pmc.ncbi.nlm.nih.gov/articles/PMC4151443/)・[PMC2899066](https://pmc.ncbi.nlm.nih.gov/articles/PMC2899066/) | `metatarsus-adductus-osteotomy` |
+| 同 成績と合併症 | 15 人 20 足で優 40%・良 40%。皮膚の傷み 2、深い感染 1、入れた骨のずれ 2、鋼線の移動 1 | 検索の抜粋で一致 | [PMC3229377](https://pmc.ncbi.nlm.nih.gov/articles/PMC3229377/) | `metatarsus-adductus-osteotomy` |
+| 同 角度と位置 | 内転 24°、直す角度 20°、骨切りと鋼線の位置 | 推定 | — | `metatarsus-adductus` `metatarsus-adductus-osteotomy` |
 
 ## 作者が確認した推定値
 

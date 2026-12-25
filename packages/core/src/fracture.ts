@@ -2663,6 +2663,51 @@ export function cavusFoot(side: Side, m: { cavus?: number; varus?: number; wedge
   });
 }
 
+// ------------------------------------------------------------ 内転足
+
+/** 中足骨の付け根 (かかとの座標系)。内転足ではここから先が内を向く */
+const RAY_BASES: Local[] = [[-43, -15, 72], [-25, -9, 71], [-17, -16, 72], [-8, -20, 68], [3, -25, 60]];
+/** 内転の角度と、二列の骨切りで直す角度 (度)、2 つの骨切りの蝶番 (内側楔状骨は外側の縁、立方骨は内側の縁)。推定 */
+export const ADDUCTUS = { angle: 24, correction: 20, cuneiform: [-31, -8, 62] as Local, cuboid: [-20, -17, 52] as Local };
+const adductusTurn = (pivot: Local): Turn => ({ pivot, rotate: [0, ADDUCTUS.correction, 0] });
+
+/**
+ * 内転足。中足骨から先が、足根中足関節で内を向く。かかとと中足部はまっすぐ。
+ * stage: cut は立方骨のくさびを抜いただけ、corrected は立方骨のくさびを閉じ、内側楔状骨を内側へ開いて前足部を外へ向けた状態
+ */
+export function metatarsusAdductus(side: Side, stage?: "cut" | "corrected"): FractureSpec[] {
+  const frame = `heel_${side}`;
+  const done = stage === "corrected";
+  const [medial, lateral] = [adductusTurn(ADDUCTUS.cuneiform), adductusTurn(ADDUCTUS.cuboid)];
+  const half = (ADDUCTUS.correction * Math.PI) / 360;
+  const cut = (hinge: Local, a: number): CutPlane => planeAt([-Math.sin(half) * (a ? 1 : 0), 0, a ? a * Math.cos(half) : 1], hinge);
+  const rays = RAY_BASES.flatMap((pivot, i): FractureSpec[] => {
+    const turn: Turn = { pivot, rotate: [0, -ADDUCTUS.angle, 0] };
+    // 第1列は内側楔状骨の、第4・第5列は立方骨の動く側に付いていく。第2・第3列は付け根で外へ向く
+    const follow = !done ? [] : i === 0 ? [medial] : i > 2 ? [lateral] : [adductusTurn(pivot)];
+    return [`metatarsal${i + 1}`, `toe${i + 1}`].map((b) => ({ bone: `${b}_${side}`, frame, osteotomy: true, fragments: [{ planes: [], ...composeTurns([turn, ...follow]) }] }));
+  });
+  if (!stage) return rays;
+  const cuneiform: FractureSpec = { bone: `cuneiform1_${side}`, frame, osteotomy: true, fragments: [{ planes: [cut(ADDUCTUS.cuneiform, 0)], ...(done && medial) }, { planes: [] }] };
+  // 外側を底辺にしたくさびを抜く。動く側を閉じると、2 つの切り口が合う
+  const cuboid: FractureSpec = { bone: `cuboid_${side}`, frame, osteotomy: true, fragments: [{ planes: [cut(ADDUCTUS.cuboid, 1)], ...(done && lateral) }, { planes: [cut(ADDUCTUS.cuboid, -1)] }, { planes: [], removed: true }] };
+  return [...rays, cuneiform, cuboid];
+}
+
+/** 内側楔状骨の切り口の輪郭 (かかとの座標系の l と u。左の骨のメッシュから読んだ) */
+const CUNEIFORM_SECTION = [[-36.5, 6.5], [-39.5, 5], [-42.5, 2], [-46.5, -4], [-49.5, -10], [-50.5, -15], [-48.5, -19], [-41.5, -22.5], [-37.5, -22.5], [-33.5, -18], [-33, -14], [-35, -6], [-34, 2]];
+/** 開いた内側楔状骨にはめる骨の、2 つの切り口の輪郭 (かかとの座標系) */
+export function adductusGraft(): [proximal: Local[], distal: Local[]] {
+  const [h, t] = [ADDUCTUS.cuneiform, (ADDUCTUS.correction * Math.PI) / 180];
+  return [CUNEIFORM_SECTION.map(([l, u]): Local => [l, u, h[2]]), CUNEIFORM_SECTION.map(([l, u]): Local => [h[0] + (l - h[0]) * Math.cos(t), u, h[2] - (l - h[0]) * Math.sin(t)])];
+}
+
+/** 骨切りを留める鋼線。第1趾間から内側楔状骨へ、踵骨から立方骨へ通す (直したあとの位置。かかとの座標系)。推定 */
+export const ADDUCTUS_WIRES: Record<"cuneiform" | "cuboid", [from: Local, to: Local]> = {
+  cuneiform: [[-49, -12, 124], [-39, -7, 49]],
+  cuboid: [[16, -26, -14], [-7, -16, 60]],
+};
+
 // ------------------------------------------------------------ 中足部
 
 /** 第2中足骨の基部の内側の角 (リスフラン靱帯が付く所) の裂離骨片 */
