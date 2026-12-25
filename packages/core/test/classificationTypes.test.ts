@@ -700,4 +700,16 @@ describe("型を並べる分類", () => {
     expect(stages.map((x) => (x.jointLigaments ?? []).filter((l) => (l as { torn?: boolean }).torn).length)).toEqual([0, 1, 2, 3, 3, 4, 2]);
     expect(stages.map((x) => !!x.fractures?.length)).toEqual([false, false, false, false, false, false, true]);
   });
+  it("Fielding–Hawkins 分類: 前へのずれが I・II・III の順に増え、IV は後ろへずれて歯突起がない", () => {
+    const stages = scenarioStages(SCENARIOS.find((x) => x.id === "fielding-hawkins-classification")!);
+    expect(stages.map((x) => x.pose?.joints?.C1?.anteriorShift ?? 0)).toEqual([0, 0, 3, 6.5, -6]);
+    expect(stages.map((x) => !!x.fractures?.length)).toEqual([false, false, false, false, true]);
+  });
+  it("Traynelis 分類: 後頭骨が前・上・後ろへずれる", () => {
+    const by = scenarioStages(SCENARIOS.find((x) => x.id === "traynelis-classification")!).map((x) => x.soft!.occiputShift!);
+    expect(by[0]).toEqual([0, 0, 0]);
+    expect(by[1][2]).toBeGreaterThan(5);
+    expect(by[2][1]).toBeGreaterThan(5);
+    expect(by[3][2]).toBeLessThan(-5);
+  });
 });

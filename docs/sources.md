@@ -1596,6 +1596,11 @@
 | Schenck 分類の定義 | KD I〜V、III-M と III-L、C と N の付記 | 一致 (全文。原著者の論文を含む) | [PMC4555540](https://pmc.ncbi.nlm.nih.gov/articles/PMC4555540/)・[PMC11406613](https://pmc.ncbi.nlm.nih.gov/articles/PMC11406613/) | `schenck-classification` |
 | Schenck 分類と血管の損傷 | 十字靱帯 1 本だけの損傷は、2 本に比べてオッズ比 0.28 | 一致 (全文) | [PMC11406613](https://pmc.ncbi.nlm.nih.gov/articles/PMC11406613/) | `schenck-classification` |
 | Fernandez 分類・Schenck 分類の図の形 | 骨折線の位置、骨片と手のずれ、靱帯の切れた位置 | 推定 | — | `fernandez-classification` `schenck-classification` |
+| Fielding–Hawkins 分類の定義 | I: 3 mm まで、II: 3〜5 mm、III: 5 mm 超、IV: 後ろ (歯突起の欠損・遊離) | 一致 (全文)。原著は未照合 | [PMC9609537](https://pmc.ncbi.nlm.nih.gov/articles/PMC9609537/)・[PMC13375065](https://pmc.ncbi.nlm.nih.gov/articles/PMC13375065/) | `fielding-hawkins-classification` `atlantoaxial-rotatory-fixation` |
+| Fielding–Hawkins 分類の II 型の回る軸 | 片方の関節を中心に回る | 一致 (抜粋) | [PMC4115818](https://pmc.ncbi.nlm.nih.gov/articles/PMC4115818/) | `fielding-hawkins-classification` |
+| Traynelis 分類の定義 | I: 前、II: 上 (離開)、III: 後ろ | 一致 (抜粋)。原著は未照合 | [PMC4363805](https://pmc.ncbi.nlm.nih.gov/articles/PMC4363805/)・[PMC4958379](https://pmc.ncbi.nlm.nih.gov/articles/PMC4958379/) | `traynelis-classification` |
+| 環椎後頭関節脱臼の死亡率 | まとめた報告で 34.8%。死亡例を除いた研究がある | 一致 (抜粋) | [PMC3540318](https://pmc.ncbi.nlm.nih.gov/articles/PMC3540318/) | `traynelis-classification` |
+| 環軸椎・環椎後頭関節の分類の図の形 | 環椎の角度とずれ、後頭骨のずれ | 推定 | — | `fielding-hawkins-classification` `traynelis-classification` |
 
 ## 作者が確認した推定値
 

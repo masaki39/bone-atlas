@@ -98,6 +98,21 @@ const EXTENDED: SceneSpec = { ...narrow(3.6, [0.5, 0.55]), pose: mergePoses(STEN
 /** 環軸関節回旋位固定。turn: 環椎の回旋 (+: 前面が左を向く)、tilt: 反対側への頭の傾き (度)、lift: 牽引で開く量 (mm) */
 const rotated = (turn: number, tilt: number, lift = 0): SceneSpec => ({ pose: { joints: { C1: { axialRotation: turn, lateralBend: -tilt, ...(lift && { cranialShift: lift }) } } }, soft: { cord: false }, tint: { C1: "#f0bd8c" } });
 
+/** 環軸椎回旋位固定の Fielding–Hawkins 分類。環椎を回したうえで前後へずらす (mm) */
+const FIELDING: Record<1 | 2 | 3 | 4, { turn: number; forward: number }> = { 1: { turn: 32, forward: 0 }, 2: { turn: 28, forward: 3 }, 3: { turn: 22, forward: 6.5 }, 4: { turn: 22, forward: -6 } };
+/** IV 型は歯突起が欠けているときに起こるので、歯突起を外す */
+const NO_DENS: SceneSpec["fractures"] = [{ bone: "C2", fragments: [{ planes: [{ n: [0, 1, 0], k: 11.2 }], removed: true }, { planes: [] }] }];
+const fielding = (type?: 1 | 2 | 3 | 4): SceneSpec => ({
+  soft: { cord: false, discs: false },
+  tint: { C1: "#f0bd8c", C2: "#9db7d5" },
+  showResected: false,
+  ...(type && { pose: { joints: { C1: { axialRotation: FIELDING[type].turn, anteriorShift: FIELDING[type].forward } } } }),
+  ...(type === 4 && { fractures: NO_DENS }),
+});
+/** 環椎後頭関節脱臼の Traynelis 分類。環椎に対する後頭骨のずれ */
+const TRAYNELIS: Record<1 | 2 | 3, [number, number, number]> = { 1: [0, 2, 12], 2: [0, 12, 0], 3: [0, 2, -11] };
+const traynelis = (type?: 1 | 2 | 3): SceneSpec => ({ soft: { ...OCCIPUT, discs: false, cord: false, occiputShift: type ? TRAYNELIS[type] : [0, 0, 0] }, tint: { C1: "#f0bd8c" } });
+
 const HANGMAN: Pose = { joints: { C2: { slip: 0.28, flexion: 11 } } };
 
 /** 両側脱臼: 下関節突起が下位の上関節突起を乗り越えて前へ落ちる。後弯のぶん、下位頸椎を少し伸展して視線を保つ。 */
@@ -622,6 +637,37 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     },
   },
   {
+    id: "fielding-hawkins-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "cervical",
+    classification: true,
+    name_ja: "Fielding–Hawkins 分類 (環軸椎回旋位固定)",
+    name_en: "Fielding–Hawkins classification of atlantoaxial rotatory fixation",
+    summary: "環椎 (橙) が軸椎 (青) の上で回ったまま戻らない状態を、環椎が前後にどれだけずれたかで 4 つに分ける。上から見た図で、画面の下が前。",
+    points: ["I 型: 前へのずれは 3 mm まで。横靱帯は保たれ、環椎は歯突起を中心に回る。最も多い", "II 型: 前へ 3〜5 mm ずれる。横靱帯が傷み、片方の関節を中心に回る", "III 型: 前へ 5 mm を超えてずれる。左右の関節とも前へ外れる", "IV 型: 後ろへずれる。歯突起が欠けているか、離れているときに起こる", "ずれは、環椎の前弓と歯突起の間の距離 (ADI) で測る", "子どもの多くは I 型と II 型。この分類だけでは、元に戻せるかどうかは分からない"],
+    groups: ["cervical"],
+    focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip"],
+    view: "superior",
+    measures: [],
+    before: fielding(),
+    steps: () => ([1, 2, 3] as const).map(fielding),
+    after: fielding(4),
+    stepLabels: ["I 型: ずれなし", "II 型: 前へ 3〜5 mm", "III 型: 前へ 5 mm 超", "IV 型: 後ろへ"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型: 後ろへ",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "環椎の回る角度 (22〜32°) と、前後へのずれ (II 型 3 mm、III 型 6.5 mm、IV 型 6 mm。もとのすき間に足した量)", "II 型も歯突起のまわりに回してから前へずらした。片方の関節を軸にした動きとは少し違う", "IV 型は歯突起が欠けたものとして描いた。大人の骨の形で、靱帯と脊髄は描いていない"],
+    en: {
+      name: "Fielding–Hawkins classification of atlantoaxial rotatory fixation",
+      summary: "When the atlas (orange) stays turned on the axis (blue), four types are told apart by how far the atlas has shifted forwards or backwards. Seen from above, with the front at the bottom.",
+      points: ["Type I: forward shift of up to 3 mm. The transverse ligament is intact and the atlas turns about the dens. The most common type", "Type II: forward shift of 3 to 5 mm. The transverse ligament is damaged and the atlas turns about one of the facet joints", "Type III: forward shift of more than 5 mm, with both facet joints displaced forwards", "Type IV: backward shift, which happens when the dens is missing or detached", "The shift is measured as the gap between the front arch of the atlas and the dens (ADI)", "Most children have type I or II. The classification alone does not tell whether the joint can be reduced"],
+      steps: ["Type I: no shift", "Type II: forward 3 to 5 mm", "Type III: forward over 5 mm", "Type IV: backward"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV: backward",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The rotation of the atlas (22–32°) and the shift (3 mm in type II, 6.5 mm in type III, 6 mm in type IV, added to the normal gap)", "Type II is also turned about the dens and then moved forwards, which differs slightly from turning about one facet joint", "Type IV is drawn with the dens missing. The bones are adult, and the ligaments and cord are not drawn"],
+    },
+  },
+  {
     id: "atlantoaxial-rotatory-fixation",
     category: "disease",
     topic: "lesion",
@@ -1104,6 +1150,37 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       afterLabel: "After the injury",
       steps: ["The neck is forced back and the cord is pinched from front and back", "The neck springs back, but the centre of the cord stays damaged"],
       assumptions: ["The initial narrowing, and the extension (20° in total), ligament buckling and thinning of the cord", "The site (C5) and size of the damage; the real extent varies", "Cord swelling and damage to the disc and anterior longitudinal ligament are not drawn"],
+    },
+  },
+  {
+    id: "traynelis-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "cervical",
+    classification: true,
+    name_ja: "Traynelis 分類 (環椎後頭関節脱臼)",
+    name_en: "Traynelis classification of atlanto-occipital dislocation",
+    summary: "頭蓋骨と環椎 (橙) の間が外れるけがを、後頭骨がずれた向きで 3 つに分ける。左から見た図で、画面の左が前。",
+    points: ["I 型: 後頭骨が環椎に対して前へずれる", "II 型: 後頭骨が真上へ離れる", "III 型: 後頭骨が後ろへずれる", "高エネルギーの外傷で起こる。まとめた報告での死亡率は 34.8% だが、亡くなった例を除いた研究もあり、実際はもっと高いおそれがある", "Powers 比は前への脱臼を見つけるための指標で、II 型と III 型では見落としやすい。歯突起の先と大後頭孔の前縁の距離や、後頭顆と環椎のすき間も見る"],
+    groups: ["cervical"],
+    focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip", "basion", "C2"],
+    view: "left",
+    measures: [],
+    before: traynelis(),
+    steps: () => ([1, 2] as const).map(traynelis),
+    after: traynelis(3),
+    stepLabels: ["I 型: 前へ", "II 型: 上へ", "III 型: 後ろへ"],
+    beforeLabel: "正常",
+    afterLabel: "III 型: 後ろへ",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "後頭骨のずれの量 (前へ 12 mm、上へ 12 mm、後ろへ 11 mm)。見分けやすいように大きめにした", "前と後ろへのずれでは、関節の面を乗り越えるぶん 2 mm 浮かせた。頭の傾きは付けていない", "靱帯・脊髄・椎骨動脈は描いていない"],
+    en: {
+      name: "Traynelis classification of atlanto-occipital dislocation",
+      summary: "Injuries in which the skull comes off the atlas (orange) are divided into three types by the direction in which the occiput moves. Seen from the left, with the front on the left.",
+      points: ["Type I: the occiput moves forwards on the atlas", "Type II: the occiput is pulled straight up", "Type III: the occiput moves backwards", "It follows high-energy trauma. The pooled mortality was 34.8%, but some studies left out patients who died, so the true figure may be higher", "The Powers ratio was made to detect forward dislocation and can miss types II and III. The distance from the tip of the dens to the front edge of the foramen magnum and the gap between the condyle and the atlas are also checked"],
+      steps: ["Type I: forward", "Type II: upward", "Type III: backward"],
+      beforeLabel: "Normal",
+      afterLabel: "Type III: backward",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The displacement of the occiput (12 mm forwards, 12 mm upwards, 11 mm backwards), set large so the types are easy to tell apart", "In the forward and backward types the occiput is raised 2 mm to clear the joint surfaces. No tilt of the head is added", "Ligaments, the cord and the vertebral arteries are not drawn"],
     },
   },
   {

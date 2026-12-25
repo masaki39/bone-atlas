@@ -199,7 +199,7 @@ function ribPlateGroup(geom: THREE.BufferGeometry): THREE.Group {
   return g;
 }
 
-type Opened = { craniectomy?: boolean; condyles?: { fractured?: Side; type?: 1 | 2 | 3 }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; showResected?: boolean };
+type Opened = { craniectomy?: boolean; occiputShift?: Vec3; condyles?: { fractured?: Side; type?: 1 | 2 | 3 }; ribResection?: Side; paralysed?: StructureId[]; transferred?: MovedMuscle[]; torticollis?: TorticollisSpec; flail?: FlailSpec; showResected?: boolean };
 
 interface Item {
   id: StructureId;
@@ -306,6 +306,7 @@ export class Structures {
   private open(): void {
     const { craniectomy: open, condyles, ribResection: rib } = this.opened;
     this.openItem("occiput", open ? "craniectomy" : condyles?.fractured ? `condyle_${condyles.fractured}${condyles.type ?? 3}` : "", !!open, (g) => (open ? craniectomy(this.atlas, g) : condyleFracture(g, condyles!.fractured!, condyles!.type ?? 3)));
+    this.shiftOcciput(this.opened.occiputShift ?? [0, 0, 0]);
     const { flail } = this.opened;
     this.openItem("ribs", flail ? "flail" : "", false, flailSegment, FLAIL_COLOR);
     this.sinkFlail(flail?.stage === "sunken" ? 1 : 0);
@@ -314,6 +315,11 @@ export class Structures {
     if (plated && !this.plates) this.group.add((this.plates = ribPlateGroup(thorax!.whole!)));
     if (this.plates) this.plates.visible = plated;
     this.openItem("first_ribs", rib ? `resection_${rib}` : "", true, (g) => ribResection(g, rib!));
+  }
+
+  /** 後頭骨を環椎からずらす (mm) */
+  shiftOcciput(by: Vec3): void {
+    this.items.get("occiput")?.mesh.position.set(...by);
   }
 
   /** 動揺胸郭の骨片を内側へ動かす。k: 0 = 元の位置、1 = 息を吸ったとき */
