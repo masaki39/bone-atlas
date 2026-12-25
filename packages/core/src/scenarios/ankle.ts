@@ -1,3 +1,4 @@
+import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -57,6 +58,8 @@ const MTP: SceneSpec = { soft: none, heading: -12 };
 const MTP_FOCUS = ["metatarsal1_base_R", "hallux_neck_R", "mtp1_plate7_R"];
 const RIGID = { spur: 1, dorsiflexion: 8 };
 const rigidus: SceneSpec = { ...MTP, fractures: halluxRigidus("R", RIGID) };
+/** 痛風結節 (右の母趾の付け根) */
+const gout = (tophus?: TophusState, amount = 1): SceneSpec => ({ ...MTP, fractures: goutErosion("R", amount), ...(tophus ? { jointLigaments: [{ kind: "tophus", side: "R", tophus }] } : {}) });
 const MTP_LAG: ImplantSpec = { kind: "mtp1LagScrew", side: "R" };
 const MTP_PLATE: ImplantSpec = { kind: "mtp1Plate", side: "R" };
 
@@ -2886,6 +2889,87 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Repaired",
       assumptions: [STEP_ASSUMPTION_EN, "The number (three), position and direction of the anchors and how the sutures are passed", "The course and thickness of the tendons, and the extent and opening of the retinaculum", "Deepening of the groove is not shown"],
+    },
+  },
+  {
+    id: "tophaceous-gout-hallux",
+    category: "disease",
+    topic: "lesion",
+    region: "ankle",
+    name_ja: "痛風結節 (右の母趾の付け根)",
+    name_en: "Tophaceous gout of the big toe (right MTP joint)",
+    summary: "尿酸の結晶のかたまり (黄) が母趾の付け根の内側に育ち、接している骨を外から削る。足の内側から見た図。",
+    points: [
+      "母趾の付け根 (MTP 関節) は、痛風の発作も結節も最も多い所。結節は、痛風になって 10 年以上たった人に多い",
+      "痛風の人の 12〜35% に結節ができる",
+      "X 線では、縁のはっきりした打ち抜いたような削れと、外へ張り出す骨の縁が見える。すき間は遅くまで保たれることが多い",
+      "関節の液の、針の形の結晶 (負の複屈折) で診断する。デュアルエナジー CT や超音波 (二重輪郭) でも見つかる",
+      "治療の中心は薬。血液の尿酸値を 6 mg/dL 未満 (結節があれば 5 未満) に保つと、結節は小さくなる",
+    ],
+    groups: GROUPS,
+    focus: MTP_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: gout(undefined, 0),
+    after: gout("full"),
+    beforeLabel: "正常",
+    afterLabel: "痛風結節と骨の削れ",
+    assumptions: ["結節の大きさ (約 25 mm) と形、位置", "骨の削れの深さ (骨頭で約 6 mm、基節骨で約 3 mm)。骨の縁の張り出しは描いていない", "皮膚は描いていない。結節は白から黄色だが、骨と見分けやすいように濃くしてある"],
+    en: {
+      name: "Tophaceous gout of the big toe (right MTP joint)",
+      summary: "A mass of urate crystals (yellow) grows on the medial side of the base of the big toe and erodes the bone it touches. Seen from the medial side of the foot.",
+      points: [
+        "The first MTP joint is the most common site of both gout attacks and tophi. Tophi usually appear more than 10 years after gout begins",
+        "Tophi form in 12–35% of people with gout",
+        "X-rays show sharply punched-out erosions with overhanging edges. The joint space is often kept until late",
+        "Needle-shaped, negatively birefringent crystals in joint fluid prove the diagnosis. Dual-energy CT and ultrasound (double contour) also detect them",
+        "Drugs are the main treatment. Tophi shrink when serum urate is kept below 6 mg/dL, or below 5 when tophi are present",
+      ],
+      beforeLabel: "Normal",
+      afterLabel: "Tophus with bone erosion",
+      assumptions: ["The size (about 25 mm), shape and position of the tophus", "The depth of the erosions (about 6 mm in the metatarsal head and 3 mm in the phalanx). Overhanging edges are not shown", "Skin is not shown. Tophi are white to yellow and are drawn darker to stand out from bone"],
+    },
+  },
+  {
+    id: "tophus-excision-hallux",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "痛風結節の摘出 (右の母趾の付け根)",
+    name_en: "Excision of a tophus (right big toe)",
+    summary: "結節を切り取り、骨のくぼみに残った結晶を掻き出す。骨の削れはすぐには戻らない。足の内側から見た図。",
+    points: [
+      "薬で治すのが基本で、手術は、治らない傷・強い痛み・動きの妨げ・日常生活の邪魔になる大きな結節 (1.5 cm 超) などに限る",
+      "結晶は関節の袋や腱に染み込んでいるので、全部は取りきれないことがある。無理に取ると皮膚が死んだり、傷の治りが遅れたりする",
+      "手術のあとも尿酸を下げる薬を続ける。手術をきっかけに発作が起こりやすいので、コルヒチンなどで予防する",
+      "関節の軟骨が半分を超えて傷んでいれば、結節を取るだけでは足りず、固定術を考える",
+    ],
+    groups: GROUPS,
+    focus: MTP_FOCUS,
+    hidden: TALUS_HIDDEN,
+    view: "left",
+    measures: [],
+    before: gout("full"),
+    steps: () => [gout("residual")],
+    after: gout(),
+    stepLabels: ["結節のかたまりを切り取る", "骨のくぼみに残った結晶を掻き出して洗う"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後 (骨の削れは残る)",
+    assumptions: [STEP_ASSUMPTION, "結節の大きさ・形と、骨の削れの深さは疾患の図と同じ推定", "骨のくぼみに残る結晶の量。皮膚・神経・腱と、関節の袋の縫い合わせは描いていない"],
+    en: {
+      name: "Excision of a tophus (right big toe)",
+      summary: "The tophus is cut away and the crystals left in the bone are scraped out. The erosions do not fill in at once. Seen from the medial side of the foot.",
+      points: [
+        "Drugs come first. Surgery is kept for wounds that do not heal, stubborn pain, loss of function, or a large tophus (over 1.5 cm) that hinders daily life",
+        "Crystals soak into the capsule and tendons, so complete removal may not be possible. Overdoing it can kill the skin or delay healing",
+        "Urate-lowering drugs continue after surgery. Surgery can set off an attack, so colchicine or a similar drug is given to prevent it",
+        "If more than half of the joint cartilage is damaged, excision alone is not enough and fusion is considered",
+      ],
+      steps: ["Cut away the main mass", "Scrape out the crystals left in the bone and wash the wound"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery (erosions remain)",
+      assumptions: [STEP_ASSUMPTION_EN, "The size and shape of the tophus and the depth of the erosions are the same estimates as in the disease scenario", "How much crystal is left in the bone. Skin, nerves, tendons and closure of the capsule are not shown"],
     },
   },
   {

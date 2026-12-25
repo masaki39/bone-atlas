@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `tophaceous-gout-hallux` and `tophus-excision-hallux`: `jointLigaments` kind `tophus` (`full` / `residual`) and `goutErosion`.
 - `osteitis-pubis` and `pubic-symphysis-arthrodesis`: `jointLigaments` kind `symphysis` (`normal` / `inflamed` / `curetted` / `graft`).
 - `tenosynovial-giant-cell-tumor-knee` and `tgct-synovectomy-knee`: `jointLigaments` kind `tgct` (`none` / `localized` / `diffuse` / `posterior`).
 - `tethered-cord` and `filum-section`: `soft.filum` (level of the conus, thickness of the filum terminale, gap after division).
