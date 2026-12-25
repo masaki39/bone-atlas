@@ -104,7 +104,11 @@ The models must be credited when shown:
 
 > BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
-Code: MIT. Models and landmark data: CC BY 4.0. See `LICENSE`.
+Case text, pictures and videos also need this credit:
+
+> bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
+
+Code: MIT. Models, landmark data, case text, pictures and videos: CC BY 4.0. See `LICENSE`.
 
 ---
 

@@ -40,6 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </header>
           <main>{children}</main>
           <footer className="credit">
+            <T
+              en="Text, pictures and videos: bone-atlas, CC BY 4.0 (free to use in slides and papers with credit)."
+              ja="文章・画像・動画: bone-atlas, CC BY 4.0 (クレジットを付ければスライドや論文に自由に使えます)。"
+            />{" "}
             3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
           </footer>
         </LocaleProvider>

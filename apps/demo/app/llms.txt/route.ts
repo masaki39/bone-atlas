@@ -32,7 +32,10 @@ ${embedCode("pso")}
 - Pages that cannot load from a CDN (Claude artifacts, offline slides): \`git clone ${REPO_URL}\`, then \`node bone-atlas/tools/cdn.mjs --pack my-page\` writes the files to put next to the page.
 - Full guide: ${REPO_URL}#readme. JavaScript API: ${REPO_URL}/blob/main/packages/core/README.md
 
-Keep the credit visible: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0.
+License: case text, pictures and videos are CC BY 4.0 (commercial use allowed); code is MIT. Keep both credits visible:
+- bone-atlas (${SITE}), CC BY 4.0
+- 3D models: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0
+
 Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values without a source are listed as estimates on each case page.
 
 ${list.join("\n")}`;

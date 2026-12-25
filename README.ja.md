@@ -117,4 +117,8 @@ GitHub のアカウントがあれば誰でもコメントできる（症例と�
 
 3D models: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
+Text of the cases, pictures and videos: bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
+
+コードは MIT、骨のモデル・症例の文章・画像・動画は CC BY 4.0。上の 2 つのクレジットを付ければ、スライド・配布資料・論文などに自由に使える（商用も可）。サイトから保存した画像と動画には、はじめからクレジットが入っている。詳しくは [LICENSE](LICENSE)。
+
 教育用の模式であり、実際の患者の計測・診断・手術計画には使えない。

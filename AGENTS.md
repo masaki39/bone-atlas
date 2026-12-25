@@ -140,6 +140,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 - 計測関数は `PointLookup`（ID → 座標）を受け取る純関数にする。新しい計測は `packages/core/src/measures.ts` の `MEASURES` に追加する。
 - 自動推定ランドマークを直すときは pipeline を変えるか、デモの `/editor` で `landmarks.manual.json` に上書きを保存する。
 - モデルは BodyParts3D（CC BY 4.0）。表示するページにはクレジットを入れる。
+- ライセンス (2026-12-25 に作者が決めた): コードは MIT、症例の文章・`docs/`・画像・動画は CC BY 4.0（クレジットは `bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0`）。`LICENSE` は `packages/core/LICENSE` と同じ内容に保つ。
 - 新しい疾患・術式は、まず `SceneSpec` で書けるか考え、足りなければ `scene.ts` に型、`deform.ts` / `three/*` に描画を足す。シナリオは `scenarios.ts` に追加し、`test/scenarios.test.ts` が計測可能かを確かめる。
 - 解剖・疾患・術式の数値で出典がなく推定したものは、シナリオなら `assumptions` (英日とも) に書いて画面に「推定値」として出し、それ以外はコードのコメントに「推定」と書く。すべり・椎間板高などの量は `estimates.ts` が自動で書き出すので、`assumptions` には理由や注意が要るものだけを書く。
 - 側面像の初期視点は慣習に合わせて患者の左から見る (`view: "left"`、前方が画面の左)。

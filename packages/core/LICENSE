@@ -1,6 +1,8 @@
 bone-atlas is distributed under two licenses.
 
-1. Source code (everything except the assets/ directory): MIT License
+1. Source code: MIT License
+
+Everything in this repository that is not listed in section 2.
 
 MIT License
 
@@ -24,7 +26,26 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-2. 3D models and landmark data (assets/): Creative Commons Attribution 4.0
+2. Models, text and pictures: Creative Commons Attribution 4.0
+   (https://creativecommons.org/licenses/by/4.0/)
+
+a) The 3D models and landmark data (assets/).
+b) The text of the cases (names, summaries, teaching points, step labels and
+   estimated values, in English and Japanese, wherever it is stored) and the
+   documents in docs/.
+c) Pictures and videos of the cases, including those you save from the website
+   or capture from the viewer.
+
+For b) and c), credit:
+
+  bone-atlas (https://bone-atlas.masaki39.net), CC BY 4.0
+
+For a), and for every picture or video that shows the models, credit:
+
+  BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+You may use them for any purpose, including commercial use, as long as you
+credit them and say if you changed them.
 
 The bone meshes are derived from BodyParts3D
 (https://lifesciencedb.jp/bp3d/), © The Database Center for Life Science,
@@ -32,6 +53,4 @@ licensed under CC Attribution 4.0 International
 (https://creativecommons.org/licenses/by/4.0/).
 The meshes were converted to glTF, re-oriented and decimated, and the landmark
 coordinates were computed from them; these derived data are released under the
-same license. When you show the models, credit:
-
-  BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+same license.
