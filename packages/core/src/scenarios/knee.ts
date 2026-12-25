@@ -1,5 +1,6 @@
+import { icrsLesion, type IcrsGrade } from "../icrs";
 import { ao41Fracture } from "../fracture";
-import { ao42Fracture, type Ao42Type, ahlbackKnee, type AhlbackGrade } from "../fracture";
+import { ao42Fracture, type AoShaftType, ahlbackKnee, type AhlbackGrade } from "../fracture";
 import { type FibularType, fibularHemimelia } from "../fibularHemimelia";
 import { hemophilicKnee, type HilgartnerStage } from "../hemophilicKnee";
 import type { KneeContractureStage } from "../kneeContracture";
@@ -159,9 +160,12 @@ const eminence = (amount?: number): SceneSpec => ({ soft: none, ghost: ["femur_L
 
 /** 脛骨骨幹部骨折の AO/OTA 分類 (左)。骨幹の中ほどだけを大きく見せる */
 const AO42_FOCUS = ["tibial_nail3_L", "tibial_nail4_L"];
-const ao42 = (type: Ao42Type): SceneSpec => ({ soft: none, fractures: ao42Fracture("L", type) });
+const ao42 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: ao42Fracture("L", type) });
 /** Ahlbäck 分類 (左)。すり減った骨は取り除いて、残った面を黄色で示す */
 const ahlback = (grade: AhlbackGrade): SceneSpec => ({ soft: none, showResected: false, fractures: ahlbackKnee("L", grade) });
+/** 軟骨損傷の ICRS 分類 (左の内側顆)。水色が軟骨 */
+const icrs = (grade: IcrsGrade): SceneSpec => ({ soft: none, showResected: false, fractures: [icrsLesion("L", grade)] });
+const ICRS_FOCUS = ["knee_ocd_screw1_entry_L", "mcl_upper2_L", "pcl_femur_L"];
 /** Meyers–McKeever 分類 (左)。骨片の下とうしろの蝶番が見えるように、矢状断で見る */
 const kellgren = (grade?: KellgrenGrade): SceneSpec => ({ soft: none, ...(grade && { fractures: kneeTibia("L", KELLGREN[grade]), implants: [{ kind: "kneeSpurs", side: "L", size: KELLGREN[grade].spur }] }) });
 const meyers = (type?: 1 | 2 | 3 | 4): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "acl", side: "L" }],  ...(type && { fractures: [meyersFracture("L", type)] }) });
@@ -5324,6 +5328,39 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Collapsed lesion",
       assumptions: ["The position, size (about 19 mm wide, 24 mm front to back and 10 mm deep) and shape of the lesion, and how far it sinks (3 mm)", "Swelling inside the bone, cartilage and menisci are not drawn"],
+    },
+  },
+  {
+    id: "icrs-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "ICRS 分類 (軟骨の傷、左膝の内側顆)",
+    name_en: "ICRS classification of cartilage lesions (medial femoral condyle, left knee)",
+    summary: "軟骨の傷を、軟骨の厚さのどこまで及ぶかで 1〜4 に分ける。体重がかかる内側顆を前額断で拡大した図で、水色が軟骨、茶色が骨。",
+    points: ["グレード 1: 表面だけの傷。浅いへこみや、細かいひび", "グレード 2: 傷が軟骨の厚さの 50% に届かない", "グレード 3: 傷が厚さの 50% を超え、骨のすぐ上の石灰化した層まで届くこともある", "グレード 4: 軟骨の厚さがすべて失われる", "Outerbridge 分類は II と III を深さではなく広さで分ける。境は 1.5 cm とする文献と 1.25 cm とする文献があり、使うときは定義を書く", "MRI では見落とすことがある。滑車の軟骨を関節鏡と比べた調査では、横断像で見つかったのは 55%、グレード 3・4 に限っても 61% だった"],
+    groups: ["femur"],
+    focus: ICRS_FOCUS,
+    hidden: OCD_HIDDEN,
+    section: { landmark: "knee_ocd_L", plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: icrs(0),
+    steps: () => ([1, 2, 3] as const).map(icrs),
+    after: icrs(4),
+    stepLabels: ["グレード 1: 表面だけ", "グレード 2: 50% 未満", "グレード 3: 50% を超える", "グレード 4: すべて失われる"],
+    beforeLabel: "正常な軟骨",
+    afterLabel: "グレード 4: すべて失われる",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "もとのモデルに軟骨はないので、骨の表面から内側 4.5 mm までを軟骨と見立てて色を付けた。見やすいように実際より厚くしてある", "傷の幅 (約 10 mm) と深さ (厚さの 15・40・75・125%)、ひびの数", "軟骨の下の骨の硬化やむくみ、軟らかくなっただけの軟骨は描いていない"],
+    en: {
+      name: "ICRS classification of cartilage lesions (medial femoral condyle, left knee)",
+      summary: "Cartilage lesions are graded from 1 to 4 by how far they reach through the thickness of the cartilage. An enlarged coronal section of the weight-bearing medial condyle; blue is cartilage and tan is bone.",
+      points: ["Grade 1: only the surface is affected, with shallow indentations or fine cracks", "Grade 2: the lesion reaches less than 50% of the cartilage depth", "Grade 3: the lesion reaches more than 50% of the depth and may extend down to the calcified layer just above the bone", "Grade 4: the full thickness of the cartilage is lost", "The Outerbridge classification separates grades II and III by width, not depth. Some papers use a 1.5 cm limit and others 1.25 cm, so state the definition used", "MRI can miss lesions. Compared with arthroscopy of the trochlea, axial images detected 55% of lesions, and 61% of grade 3 and 4 lesions"],
+      steps: ["Grade 1: surface only", "Grade 2: under 50%", "Grade 3: over 50%", "Grade 4: full thickness"],
+      beforeLabel: "Normal cartilage",
+      afterLabel: "Grade 4: full thickness",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The source model has no cartilage, so the outer 4.5 mm of the bone is colored to stand in for it. It is drawn thicker than real cartilage to make the depth easy to see", "The width (about 10 mm) and depth (15, 40, 75 and 125% of the thickness) of the lesions, and the number of cracks", "Sclerosis and edema of the bone beneath, and cartilage that is only softened, are not drawn"],
     },
   },
   {
