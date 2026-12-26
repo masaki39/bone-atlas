@@ -67,7 +67,7 @@
 | `ddhGrades.ts` | 発育性股関節形成不全の脱臼の IHDI 分類と Tönnis 分類。大腿骨のずれの例と、骨盤の線 (`overlays` の `ihdiL`・`tonnisDdhL`) に対する位置から度数を読む純関数 |
 | `graf.ts` | 乳児の股関節の超音波の Graf 分類の模式図 (骨のモデルは隠す)。骨の縁・屋根の端・関節唇を 1 つの円の上に置き、α 角と β 角がそのまま図の角度になる |
 | `dorr.ts` | 大腿骨近位の髄腔の Dorr 分類。前の半分を外し、髄腔と見立てた所に色を付ける。幅は CC 比に合わせる |
-| `crossSection.ts` | 輪切りの上に薄い板で描く軟部組織の多角形。Schizas 分類 (硬膜管・根・黄色靱帯・脂肪) と Goutallier 分類 (棘上筋の束と脂肪)、Lee 分類 (椎間孔の根と脂肪)、Ellman 分類 (棘上筋腱の裂け目)。描くのは `three/implants.ts` の `addPlanar` |
+| `crossSection.ts` | 輪切りの上に薄い板で描く軟部組織の多角形。Schizas 分類 (硬膜管・根・黄色靱帯・脂肪) と Goutallier 分類 (棘上筋の束と脂肪)、Lee 分類 (椎間孔の根と脂肪)、Ellman 分類 (棘上筋腱の裂け目)、Bilsky 分類 (T10 の腫瘍・硬膜管・脊髄)。描くのは `three/implants.ts` の `addPlanar` |
 | `nashMoe.ts` | 側弯の椎体の回旋をみる Nash–Moe 法。L1 を透かして回し、左右の椎弓根に色を付ける |
 | `icrs.ts` | 軟骨の傷の ICRS 分類。大腿骨内側顆の面から内側を軟骨と見立てて色を付け、厚さに対する傷の深さを見せる (前額断) |
 | `hemophilicKnee.ts` | 血友病性関節症の膝 (Arnold–Hilgartner 分類)。骨端の太り、嚢胞、顆間窩の広がり、すき間の狭まり。前額断で見せる |

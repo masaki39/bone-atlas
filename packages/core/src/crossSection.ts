@@ -150,3 +150,44 @@ export function ellmanSection(type?: EllmanType): { tendon: Point2[]; tear: Poin
   const byX = (p: Point2[]) => [...p].sort((a, b) => a[0] - b[0]);
   return { tendon: CUFF, tear: [...byX(tear.filter((p) => inside(p, CUFF))), ...byX(CUFF.filter((p) => p[1] > 528 && inside(p, tear))).reverse()] };
 }
+
+// ------------------------------------------------------------ Bilsky (硬膜外の腫瘍による脊髄圧迫)
+export type BilskyGrade = "0" | "1a" | "1b" | "1c" | "2" | "3";
+/** T10 の輪切りの面。T10_canal_ant からの高さ。ここでは骨の輪が閉じている。座標は atlas の x (左) と z (前) */
+export const BILSKY_OFFSET = -4;
+const T10_MID = -0.7;
+/** 骨の輪の内側 (骨の下へすこし入れる) */
+const T10_CANAL: Point2[] = [[-1, -29.2], [2, -29.4], [6, -32.4], [9.3, -36], [11, -39], [9.5, -42.6], [5, -47], [-0.7, -49], [-6, -47], [-10.8, -43.6], [-12.2, -39], [-10, -35.4], [-7, -32.6]];
+/** 椎体の後ろの面 */
+const bodyWall = (x: number): number => -29.9 - 0.06 * (x + 1) ** 2;
+/** 腫瘍の後ろの縁の z と、横の広がり。脊髄の前の面は -36、硬膜管の前の面は -33.3 */
+const BILSKY: Record<BilskyGrade, { front: number; half: number } | null> = {
+  "0": null,
+  "1a": { front: -32.5, half: 6 },
+  "1b": { front: -34.7, half: 6.8 },
+  "1c": { front: -36, half: 7.4 },
+  "2": { front: -38.4, half: 8.6 },
+  "3": { front: -40.6, half: 14 },
+};
+/** inBone: 椎体の中の腫瘍、tumor: 硬膜の外の腫瘍 */
+export interface BilskySection { canal: Point2[]; inBone: Point2[]; tumor: Point2[]; dura: Point2[]; csf: Point2[]; cord: Point2[]; }
+
+export function bilskySection(grade: BilskyGrade): BilskySection {
+  const t = BILSKY[grade];
+  /** 腫瘍の後ろの縁。真ん中が平らで、両わきで骨へ戻る */
+  const edge = (x: number): number => (t ? Math.min(-28, -28 + (t.front + 28) * Math.exp(-(((x - T10_MID) / t.half) ** 4))) : 0);
+  const behind = (p: Point2[], gap: number): Point2[] => p.map(([x, z]) => [x, Math.min(z, edge(x) - gap)]);
+  // 椎体の中の腫瘍。グレード 0 では骨の後ろの面を越えず、1a からは破って外の腫瘍につながる
+  const inBone = round([[-7, -31], [-9.5, -24], [-6, -16.5], [1, -13.5], [8, -17], [9.5, -24], [6, -31]], 3).map(([x, z]): Point2 => [x, Math.max(z, bodyWall(x) + (t ? -0.9 : 0.7))]);
+  const xs = Array.from({ length: 41 }, (_, i) => -12 + i * 0.56);
+  const outside: Point2[] = t ? [...xs.map((x): Point2 => [x, edge(x)]).filter(([x, z]) => z < bodyWall(x) + 0.6), ...[...xs].reverse().filter((x) => edge(x) < bodyWall(x) + 0.6).map((x): Point2 => [x, bodyWall(x) + 0.6])] : [];
+  if (grade === "3") {
+    // 腫瘍が脊柱管を埋め、脊髄をまわりから締める。脳脊髄液は残らない
+    const cord = ellipse([T10_MID, -41.6], [5, 2.5]);
+    return { canal: T10_CANAL, inBone, tumor: T10_CANAL, dura: ellipse([T10_MID, -41.6], [5.5, 3]), csf: [], cord };
+  }
+  // 押された脊髄は、つぶれながらすこし後ろへ下がる
+  const cord = behind(ellipse([T10_MID, grade === "2" ? -40.1 : -39.4], [grade === "2" ? 4.6 : 4.2, 3.4], 0, 80), 0.35);
+  const sac = ellipse([T10_MID, -39.2], [6.8, 5.9], 0, 80);
+  return { canal: T10_CANAL, inBone, tumor: outside, dura: behind(ellipse([T10_MID, -39.2], [7.3, 6.4], 0, 80), 0), csf: behind(sac, 0.35), cord };
+}

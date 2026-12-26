@@ -1,4 +1,4 @@
-import { FORAMEN_X, type LeeGrade, type SchizasGrade } from "../crossSection";
+import { type BilskyGrade, BILSKY_OFFSET, FORAMEN_X, type LeeGrade, type SchizasGrade } from "../crossSection";
 import { ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN, withRoots } from "./roots";
 import type { SceneSpec } from "../scene";
 import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
@@ -42,8 +42,60 @@ const FACET_VIEW = { groups: LUMBAR, hidden: ["hip_L", "hip_R", "sacrum"], focus
 const lee = (grade: LeeGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "foramenSection", grade }] });
 /** Schizas 分類。L4/5 の輪切りに硬膜管を描く */
 const schizas = (grade: SchizasGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "canalSection", grade }] });
+/** Bilsky 分類。T10 の輪切りに腫瘍・硬膜管・脊髄を描く */
+const bilsky = (grade: BilskyGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "bilskySection", grade }] });
 
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "bilsky-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "thoracic",
+    classification: true,
+    name_ja: "Bilsky 分類 (腫瘍による硬膜外の脊髄圧迫 ESCC、T10 水平断)",
+    name_en: "Bilsky scale of epidural spinal cord compression (axial, T10)",
+    summary: "脊椎の腫瘍が骨から硬膜の外へ広がり、脊髄をどこまで押しているかを、MRI の T2 強調水平断で 6 段階に分ける。ESCC スケールともいう。T10 の輪切りを上から見た図 (下が前)。紫が腫瘍、黄色が硬膜の外の脂肪、白い縁が硬膜、水色が脳脊髄液、灰色が脊髄。",
+    points: [
+      "グレード 0: 腫瘍は骨の中だけにある",
+      "グレード 1: 硬膜の外へ広がるが、脊髄は押されていない。1a は硬膜管の形が変わらない、1b は硬膜管がへこむが脊髄に触れない、1c は脊髄に触れる",
+      "グレード 2: 脊髄が押されて形が変わるが、まわりに脳脊髄液が見える",
+      "グレード 3: 脊髄が押され、まわりの脳脊髄液も見えない",
+      "最も強く押されている高さで読む。467 人を 3 人の外科医が読んだ調査の一致は κ = 0.89",
+      "0 と 1 が軽度、2 と 3 が高度。放射線の効きにくい腫瘍では、軽度なら定位照射、高度なら分離手術のあとに定位照射を考える。効きやすい腫瘍では、どのグレードでも通常の放射線治療を考える",
+      "1c でも麻痺は出る。同じ調査では、T3〜L5 で 1c 以上の人の半数以上に麻痺 (ASIA D 以下) があった",
+      "骨の不安定性はこの分類に入らない。SINS で別に評価する",
+    ],
+    groups: TL,
+    focus: ["T10_canal_ant", "T10_canal_post", "T10_sup_ant", "T10_screw_entry_L", "T10_screw_entry_R"],
+    view: "superior",
+    section: { landmark: "T10_canal_ant", offset: BILSKY_OFFSET, fill: true },
+    measures: [],
+    before: bilsky("0"),
+    steps: () => (["1a", "1b", "1c", "2"] as const).map(bilsky),
+    after: bilsky("3"),
+    stepLabels: ["グレード 1a: 硬膜管は変わらない", "グレード 1b: 硬膜管がへこむ", "グレード 1c: 脊髄に触れる", "グレード 2: 脊髄を押す", "グレード 3: 脳脊髄液が見えない"],
+    beforeLabel: "グレード 0: 骨の中だけ",
+    afterLabel: "グレード 3: 脳脊髄液が見えない",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "腫瘍の大きさと広がり、硬膜管と脊髄の大きさ、押されて下がる距離。骨の輪に合わせて描いた模式図", "腫瘍は椎体から後ろへ広がる例。横や後ろから押すこともある。グレード 3 は、まわりを取り囲む例を描いた", "椎体のつぶれと、椎弓根・椎弓の腫瘍は描いていない"],
+    en: {
+      name: "Bilsky scale of epidural spinal cord compression (axial, T10)",
+      summary: "When a spinal tumor spreads from the bone into the epidural space, axial T2-weighted MRI is used to grade in six steps how far it presses on the cord. Also called the ESCC scale. T10 is cut across and seen from above, with the front at the bottom. Purple is tumor, yellow epidural fat, the white rim the dura, light blue cerebrospinal fluid and gray the cord.",
+      points: [
+        "Grade 0: tumor in the bone only",
+        "Grade 1: epidural spread without cord compression. In 1a the dural sac keeps its shape, in 1b it is indented but the tumor does not reach the cord, in 1c it touches the cord",
+        "Grade 2: the cord is compressed, but cerebrospinal fluid is still visible around it",
+        "Grade 3: the cord is compressed and no fluid is visible around it",
+        "Read at the level of worst compression. Agreement among three surgeons in 467 patients was κ = 0.89",
+        "Grades 0 and 1 are low grade, 2 and 3 high grade. For radioresistant tumors, stereotactic radiotherapy is considered when low grade, and separation surgery followed by stereotactic radiotherapy when high grade. For radiosensitive tumors, conventional radiotherapy is considered at any grade",
+        "Grade 1c can already cause weakness. In the same study, at least half of patients with grade 1c or worse at T3–L5 had paralysis (ASIA D or worse)",
+        "Instability of the bone is not part of this scale. Assess it separately with SINS",
+      ],
+      steps: ["Grade 1a: sac unchanged", "Grade 1b: sac indented", "Grade 1c: touches the cord", "Grade 2: cord compressed", "Grade 3: no fluid visible"],
+      beforeLabel: "Grade 0: bone only",
+      afterLabel: "Grade 3: no fluid visible",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The size and spread of the tumor, the size of the dural sac and cord, and how far they are pushed back. It is a diagram fitted to the ring of bone", "The tumor spreads backward from the vertebral body. It can also press from the side or from behind. Grade 3 is drawn with tumor all around the cord", "Collapse of the body and tumor in the pedicles or lamina are not drawn"],
+    },
+  },
   {
     id: "lee-foraminal-classification",
     category: "disease",

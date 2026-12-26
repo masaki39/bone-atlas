@@ -12,7 +12,7 @@ import { DOYLE, doyleFracture } from "../src/fracture";
 import { NALEBUFF, nalebuffFinger, fingerBetween, fingerPosture } from "../src/swanNeck";
 import { ROBINSON, robinsonFracture } from "../src/fracture";
 import { MEASURES } from "../src/measures";
-import { canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
+import { type BilskyGrade, bilskySection, canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
 import { ao12Fracture, ao22Fracture, ao34Fracture, COUGHLIN, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
@@ -901,5 +901,21 @@ describe("型を並べる分類", () => {
     // 関節唇は III 型で骨の縁より上、IV 型で下
     expect(grafSection("III").labrumTip[1]).toBeGreaterThan(grafSection("III").rim[1]);
     expect(grafSection("IV").labrumTip[1]).toBeLessThan(grafSection("IV").rim[1]);
+  });
+  it("Bilsky 分類: 硬膜管は 1b から、脊髄は 2 から形が変わり、脳脊髄液は 3 だけ見えない", () => {
+    const of = (g: BilskyGrade) => bilskySection(g);
+    const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+    const all = (["0", "1a", "1b", "1c", "2", "3"] as const).map(of);
+    expect(all.map((x) => x.tumor.length > 0)).toEqual([false, true, true, true, true, true]);
+    expect(all.map((x) => same(x.dura, all[0].dura))).toEqual([true, true, false, false, false, false]);
+    expect(all.map((x) => same(x.cord, all[0].cord))).toEqual([true, true, true, false, false, false]);
+    // 1c は触れるだけで、面積はほとんど変わらない
+    expect(polygonArea(all[3].cord) / polygonArea(all[0].cord)).toBeGreaterThan(0.95);
+    expect(polygonArea(all[4].cord) / polygonArea(all[0].cord)).toBeLessThan(0.9);
+    expect(all.map((x) => x.csf.length > 0)).toEqual([true, true, true, true, true, false]);
+    // 腫瘍の後ろの縁と脊髄の前の縁の間
+    const gap = (g: BilskyGrade) => Math.min(...of(g).tumor.map((p) => p[1])) - Math.max(...of(g).cord.map((p) => p[1]));
+    expect(gap("1b")).toBeGreaterThan(1);
+    expect(gap("1c")).toBeLessThan(0.5);
   });
 });

@@ -231,6 +231,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "lenke-classification": ["ais-lenke1", "ais-lenke5", "ais-double-major"],
   "castellvi-classification": ["lumbosacral-transitional-vertebra"],
   "lee-foraminal-classification": ["lumbar-foraminal-stenosis", "foraminal-disc-herniation"],
+  "bilsky-classification": ["vertebral-metastasis"],
   "schizas-classification": ["lumbar-canal-stenosis", "lumbar-canal-stenosis-axial"],
   "risser-classification": ["ais-lenke1", "ais-lenke5", "ais-double-major"],
   "denis-classification": ["sacral-fracture", "spinopelvic-dissociation"],
