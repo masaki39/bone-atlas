@@ -1161,7 +1161,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     name_ja: "Traynelis 分類 (環椎後頭関節脱臼)",
     name_en: "Traynelis classification of atlanto-occipital dislocation",
     summary: "頭蓋骨と環椎 (橙) の間が外れるけがを、後頭骨がずれた向きで 3 つに分ける。左から見た図で、画面の左が前。",
-    points: ["I 型: 後頭骨が環椎に対して前へずれる", "II 型: 後頭骨が真上へ離れる", "III 型: 後頭骨が後ろへずれる", "高エネルギーの外傷で起こる。まとめた報告での死亡率は 34.8% だが、亡くなった例を除いた研究もあり、実際はもっと高いおそれがある", "Powers 比は前への脱臼を見つけるための指標で、II 型と III 型では見落としやすい。歯突起の先と大後頭孔の前縁の距離や、後頭顆と環椎のすき間も見る"],
+    points: ["I 型: 後頭骨が環椎に対して前へずれる", "II 型: 後頭骨が真上へ離れる", "III 型: 後頭骨が後ろへずれる", "高エネルギーの外傷で起こる。まとめた報告での死亡率は 34.8% だが、亡くなった例を除いた研究もあり、実際はもっと高いおそれがある。救急医療が進んだ近年の 904 人では、1 年で 20.1%", "Powers 比は前への脱臼を見つけるための指標で、II 型と III 型では見落としやすい。歯突起の先と大後頭孔の前縁の距離や、後頭顆と環椎のすき間も見る"],
     groups: ["cervical"],
     focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip", "basion", "C2"],
     view: "left",
@@ -1176,7 +1176,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: {
       name: "Traynelis classification of atlanto-occipital dislocation",
       summary: "Injuries in which the skull comes off the atlas (orange) are divided into three types by the direction in which the occiput moves. Seen from the left, with the front on the left.",
-      points: ["Type I: the occiput moves forwards on the atlas", "Type II: the occiput is pulled straight up", "Type III: the occiput moves backwards", "It follows high-energy trauma. The pooled mortality was 34.8%, but some studies left out patients who died, so the true figure may be higher", "The Powers ratio was made to detect forward dislocation and can miss types II and III. The distance from the tip of the dens to the front edge of the foramen magnum and the gap between the condyle and the atlas are also checked"],
+      points: ["Type I: the occiput moves forwards on the atlas", "Type II: the occiput is pulled straight up", "Type III: the occiput moves backwards", "It follows high-energy trauma. The pooled mortality was 34.8%, but some studies left out patients who died, so the true figure may be higher. In a recent cohort of 904 patients it was 20.1% at 1 year", "The Powers ratio was made to detect forward dislocation and can miss types II and III. The distance from the tip of the dens to the front edge of the foramen magnum and the gap between the condyle and the atlas are also checked"],
       steps: ["Type I: forward", "Type II: upward", "Type III: backward"],
       beforeLabel: "Normal",
       afterLabel: "Type III: backward",
