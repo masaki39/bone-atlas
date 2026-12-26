@@ -1331,7 +1331,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     name_ja: "外反母趾の近位骨切り術 (左)",
     name_en: "Proximal osteotomy for hallux valgus (left)",
     summary: "第 1 中足骨を基部の近くで切り、遠位を外側へ回して第 2 中足骨に近づける。骨頭の内側の出っ張りを切除し、母趾をまっすぐに戻して、内側のプレートで固定する。",
-    points: ["変形の程度で骨切りの位置を選ぶ。軽度では遠位、中等度以上では近位の骨切りがすすめられる", "母趾をまっすぐに戻すため、MTP 関節の外側の軟部組織を緩める手技を組み合わせることがある", "再発が問題になる。スカーフ骨切り術の 10 年の追跡では、30% で HVA が 20° を超えていた"],
+    points: ["変形の程度で骨切りの位置を選ぶ。軽度では遠位、中等度以上では近位の骨切りがすすめられる", "母趾をまっすぐに戻すため、MTP 関節の外側の軟部組織を緩める手技を組み合わせることがある。ただし小さな傷から行う手術では、加えても再発や成績に差がなかった (16 研究のまとめ)", "再発が問題になる。スカーフ骨切り術の 10 年の追跡では、30% で HVA が 20° を超えていた"],
     groups: ["foot"],
     focus: TOES_FOCUS,
     hidden: TOES_HIDDEN,
@@ -1350,7 +1350,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Proximal osteotomy for hallux valgus (left)",
       summary: "The first metatarsal is cut near its base and the distal part is turned laterally towards the second metatarsal. The medial prominence of the head is removed, the toe is straightened, and a medial plate holds the bone.",
-      points: ["The level of the osteotomy depends on severity: distal for mild deformity, proximal for moderate or severe deformity", "A release of the soft tissue on the lateral side of the MTP joint may be added to straighten the toe", "Recurrence is a concern. Ten years after scarf osteotomy, 30% had an HVA above 20° in one series"],
+      points: ["The level of the osteotomy depends on severity: distal for mild deformity, proximal for moderate or severe deformity", "A release of the soft tissue on the lateral side of the MTP joint may be added to straighten the toe. In percutaneous surgery, however, adding it made no difference to recurrence or results (pooled data from 16 studies)", "Recurrence is a concern. Ten years after scarf osteotomy, 30% had an HVA above 20° in one series"],
       steps: ["Cut the first metatarsal proximally and turn the distal part laterally", "Remove the medial prominence and straighten the toe", "Fix with a medial plate"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",

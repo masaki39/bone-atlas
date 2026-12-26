@@ -1089,7 +1089,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     name_ja: "隣接椎間障害 (L4/5 固定後の L3/4)",
     name_en: "Adjacent segment disease L3/4",
     summary: "固定した椎間のすぐ上に負荷が集まり、椎間板の変性・すべり・黄色靱帯の肥厚で新しい狭窄が起こる。",
-    points: ["頭側の隣接椎間に多い", "画像の変性は多くの人に出るが、症状が出るのは一部 (報告により 5〜19%)", "固定が長い (3 椎間以上)、前弯が足りず体が前へ傾く、もともと隣の椎間板が傷んでいる、高齢などが危険因子", "治療は除圧か、固定の頭側への延長"],
+    points: ["頭側の隣接椎間に多い。腰椎の後方椎体間固定のあとに再手術になった 90 人では、頭側だけが 70%、尾側だけが 22%", "画像の変性は多くの人に出るが、症状が出るのは一部 (報告により 5〜19%)", "固定が長い (3 椎間以上)、前弯が足りず体が前へ傾く、もともと隣の椎間板が傷んでいる、高齢などが危険因子", "治療は除圧か、固定の頭側への延長"],
     groups: LUMBAR,
     focus: ["L2", "L3", "L4", "L5"],
     view: "left",
@@ -1105,7 +1105,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     en: {
       name: "Adjacent segment disease L3/4 (above an L4/5 fusion)",
       summary: "Load concentrates just above the fused level, where disc degeneration, slip and thick ligamentum flavum produce a new stenosis.",
-      points: ["The level above the fusion is affected more often", "Degeneration on imaging is common, but only some patients have symptoms (5–19% depending on the report)", "Risk factors include a long fusion (three or more levels), too little lordosis with the trunk leaning forward, a disc next to the fusion that was already worn, and older age", "Treat with decompression or by extending the fusion upwards"],
+      points: ["The level above the fusion is affected more often. Among 90 patients who had another operation after posterior lumbar interbody fusion, it was the level above alone in 70% and below alone in 22%", "Degeneration on imaging is common, but only some patients have symptoms (5–19% depending on the report)", "Risk factors include a long fusion (three or more levels), too little lordosis with the trunk leaning forward, a disc next to the fusion that was already worn, and older age", "Treat with decompression or by extending the fusion upwards"],
       beforeLabel: "L4/5 fusion",
       afterLabel: "Years later",
       assumptions: ["Loss of L3/4 disc height (45%), slip (16%), flavum thickness (5 mm) and remaining dural diameter (55%)"],
