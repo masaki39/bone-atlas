@@ -1,3 +1,5 @@
+import { LAMONT, LAMONT_TINTS, lamontTibia } from "../src/fracture";
+import { BAYNE, bayneForearm, HAND_ANGLE } from "../src/radialClubHand";
 import { ddhHip, ihdiGrade, tonnisDdhGrade, type DdhGrade } from "../src/ddhGrades";
 import { SALTER_THOMPSON, SUBCHONDRAL_TINT, salterThompsonFemur, TORG } from "../src/fracture";
 import { CRAWFORD, crawfordTibia, DUBBERLEY_TINTS, dubberleyFracture } from "../src/fracture";
@@ -845,5 +847,15 @@ describe("型を並べる分類", () => {
       expect(tonnisDdhGrade(posedLookup(atlas, {}, [], ddhHip("L", "tonnis", g)), "L")).toBe(g);
     }
     expect(ihdiGrade(posedLookup(atlas, {}), "R")).toBe(1);
+  });
+  it("Bayne–Klug 分類は型が進むほど手が傾き、III 型は橈骨の一部、IV 型は全部がない", () => {
+    expect([BAYNE[1].angle, BAYNE[2].angle, BAYNE[3].angle, HAND_ANGLE]).toEqual([BAYNE[1].angle, BAYNE[2].angle, BAYNE[3].angle, HAND_ANGLE].sort((a, b) => a - b));
+    const radius = ([1, 2, 3, 4] as const).map((k) => bayneForearm("L", k).find((f) => f.bone === "radius_L")!.fragments.map((f) => !!f.removed));
+    expect(radius).toEqual([[false], [false], [false, true], [true]]);
+  });
+  it("LaMont 分類は B 型だけ、欠けの内側の縁が上を向く", () => {
+    const up = (k: "A" | "B" | "C") => { const e = LAMONT[k].edge; return e[e.length - 1][1] > e[e.length - 2][1]; };
+    expect([up("A"), up("B"), up("C")]).toEqual([false, true, false]);
+    expect(lamontTibia("L")[0].fragments.some((f) => f.tint === LAMONT_TINTS.lucent)).toBe(false);
   });
 });

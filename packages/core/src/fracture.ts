@@ -5790,6 +5790,45 @@ export function blountTibia(side: Side, m: { amount?: number; wedge?: number; ex
   ];
 }
 
+export type LamontType = "A" | "B" | "C";
+/**
+ * ブラント病の LaMont 分類。脛骨近位の前の半分を外し、骨幹端の内側の、X 線で透けて見える欠けを色で示す。点は [l, u] (内側ほど l が小さい)。
+ * edge: 欠けの下の縁。A は一部だけ、B は下へ傾いたくちばしの内側の端が上を向く、C は上を向かずに下がり続ける。形と変形の程度は推定
+ */
+export const LAMONT: Record<LamontType, { amount: number; edge: [number, number][] }> = {
+  A: { amount: 0.35, edge: [[-12, -17], [-28, -27]] },
+  B: { amount: 0.7, edge: [[-1, -17], [-11, -33], [-27, -21]] },
+  C: { amount: 1, edge: [[-3, -17], [-24, -50]] },
+};
+export const LAMONT_TINTS = { lucent: "#6fa8dc", physis: "#8fd3c0" } as const;
+export function lamontTibia(side: Side, type?: LamontType): FractureSpec[] {
+  const { amount, edge } = type ? LAMONT[type] : { amount: 0, edge: [] };
+  const { level, thickness } = PROXIMAL_TIBIAL_PHYSIS;
+  const above = (u: number): CutPlane => ({ n: [0, 1, 0], k: u });
+  const below = (u: number): CutPlane => ({ n: [0, -1, 0], k: -u });
+  /** 縁の線より上の側 */
+  const over = edge.slice(1).map(([l1, u1], i): CutPlane => {
+    const [l0, u0] = edge[i];
+    const n = normalize([u1 - u0, l0 - l1, 0]) as Local;
+    return { n, k: n[0] * l0 + n[1] * u0 };
+  });
+  return blountTibia(side, { amount }).map((f) => {
+    const { twist: _, ...rest } = f;
+    if (f.bone !== `tibia_${side}`) return rest;
+    const held = f.fragments[f.fragments.length - 1];
+    return {
+      ...rest,
+      fragments: [
+        { ...held, planes: [{ n: [0, 0, 1], k: 4 }, above(-85)], removed: true },
+        { ...held, planes: [above(level)] },
+        { ...held, planes: [above(level - thickness)], tint: LAMONT_TINTS.physis },
+        ...(over.length ? [{ ...held, planes: [...over, below(level - thickness)], tint: LAMONT_TINTS.lucent }] : []),
+        held,
+      ],
+    };
+  });
+}
+
 /** 骨巨細胞腫 (大腿骨外側顆) の中心と、左右・上下・前後の半径 (膝の向きの座標。mm。骨の中に収まるように決めた推定) */
 export const GIANT_CELL_TUMOR = { center: [20.5, 33, 0] as Local, size: [14.5, 18.5, 18] as Local };
 
