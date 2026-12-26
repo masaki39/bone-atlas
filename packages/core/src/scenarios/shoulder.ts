@@ -2867,7 +2867,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     name_ja: "Snyder 分類 (SLAP 損傷、左)",
     name_en: "Snyder classification of SLAP lesions (left)",
     summary: "上方の関節唇の損傷を、関節唇と上腕二頭筋の長頭腱の付け根の壊れ方で 4 つに分ける。上腕骨を外し、関節窩を外側から見た図 (左が体の前)。青が関節唇、赤が長頭腱。",
-    points: ["I 型: 縁がささくれるが、腱の付け根は保たれる", "II 型: 関節唇が腱の付け根ごと骨からはがれる", "III 型: 縁がバケツの柄のように裂けて関節の中へ垂れるが、付け根は保たれる", "IV 型: バケツ柄状の裂け目が腱の中まで及ぶ", "Snyder らの報告では II 型 55%、I 型 21%、IV 型 10%、III 型 9%", "I・III 型は傷んだ所を切り取る。II 型は縫い付けるか、年齢が高ければ腱を別の所へ固定する。IV 型は切り取り、必要なら付け根を直す", "見る人によって型が分かれやすい"],
+    points: ["I 型: 縁がささくれるが、腱の付け根は保たれる", "II 型: 関節唇が腱の付け根ごと骨からはがれる", "III 型: 縁がバケツの柄のように裂けて関節の中へ垂れるが、付け根は保たれる", "IV 型: バケツ柄状の裂け目が腱の中まで及ぶ", "Snyder らの報告では II 型 55%、I 型 21%、IV 型 10%、III 型 9%", "I・III 型は傷んだ所を切り取る。II 型は若ければ (35 歳未満が目安) 縫い付け、年齢が高ければ腱を別の所へ固定することが多い。IV 型は切り取り、必要なら付け根を直す", "見る人によって型が分かれやすい"],
     groups: GROUPS,
     focus: SLAP_FOCUS,
     hidden: ["humerus_L", ...OTHER_SHOULDER],
@@ -2883,7 +2883,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Snyder classification of SLAP lesions (left)",
       summary: "Tears of the superior labrum are divided into four types by the damage to the labrum and the root of the long head of the biceps. The glenoid is seen from the outer side with the humerus removed, front to the left. The labrum is blue and the biceps tendon red.",
-      points: ["Type I: the edge is frayed but the biceps root is intact", "Type II: the labrum is detached from the bone together with the biceps root", "Type III: the edge splits like a bucket handle and hangs into the joint, while the root stays intact", "Type IV: the bucket-handle tear extends into the biceps tendon", "Snyder and colleagues found 55% type II, 21% type I, 10% type IV and 9% type III", "Types I and III are trimmed. Type II is repaired or, in older patients, the tendon is fixed elsewhere. Type IV is trimmed and the root repaired if needed", "Observers often disagree on the type"],
+      points: ["Type I: the edge is frayed but the biceps root is intact", "Type II: the labrum is detached from the bone together with the biceps root", "Type III: the edge splits like a bucket handle and hangs into the joint, while the root stays intact", "Type IV: the bucket-handle tear extends into the biceps tendon", "Snyder and colleagues found 55% type II, 21% type I, 10% type IV and 9% type III", "Types I and III are trimmed. Type II is usually repaired in younger patients (roughly under 35); in older patients the tendon is more often fixed elsewhere. Type IV is trimmed and the root repaired if needed", "Observers often disagree on the type"],
       steps: ["Type I: frayed", "Type II: root detached", "Type III: bucket handle", "Type IV: into the tendon"],
       beforeLabel: "Normal",
       afterLabel: "Type IV",
