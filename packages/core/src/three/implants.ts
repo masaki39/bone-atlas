@@ -433,6 +433,15 @@ const HAMSTRING_GAP = 45;
 /** 坐骨神経。坐骨結節のすぐ外側を通り、大腿二頭筋の深い側を下りる */
 const SCIATIC = [[-46, 32, -46], [-32, 5, -58], [-28, -30, -58], [-24, -70, -46], [-14, -130, -32], [-2, -200, -28], [4, -270, -33], [6, -330, -46]] as const;
 
+/** 帯の幅 (-1〜1) のうち a〜b だけの細い帯 */
+const bellyStrip = (q: BellyPoint[], across: THREE.Vector3, a: number, b: number): BellyPoint[] =>
+  q.map((x) => ({ p: x.p.clone().addScaledVector(across, (x.w * (a + b)) / 2), w: (x.w * (b - a)) / 2, h: x.h }));
+
+/** Kuwada 分類の断端の間隔 (mm)。型の範囲 (3 cm まで、3〜6 cm、6 cm を超える) の中から選んだ値。I 型は幅の 45% だけが切れる (推定) */
+export const KUWADA_GAP = { I: 15, II: 25, III: 45, IV: 70 } as const;
+/** Lafosse 分類の、上・中・下の 3 分の 1 の腱の端の位置 (10 が付着部、7 が関節窩の前。推定) */
+export const LAFOSSE_ENDS: Record<0 | 1 | 2 | 3 | 4 | 5, [number, number, number]> = { 0: [10, 10, 10], 1: [10, 10, 10], 2: [8.3, 10, 10], 3: [7.9, 8.2, 10], 4: [7.2, 7.3, 7.4], 5: [6.6, 6.7, 6.8] };
+
 function bellyTube(q: BellyPoint[], across: THREE.Vector3, end: [number, number], grow = 1, div = 40): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(q.map((x) => x.p), false, "centripetal");
   const len = curve.getLengths((q.length - 1) * div);
@@ -1300,6 +1309,7 @@ export class Implants {
       case "pcl":
         return this.addCruciate(ctx, spec.kind, spec.side, !!spec.torn);
       case "achilles":
+        if (spec.kuwada) return this.addKuwada(ctx, spec.side, spec.kuwada);
         return this.addAchilles(ctx, spec.side, !!spec.torn || !!spec.released, !!spec.swollen, !!spec.released);
       case "heelBursa":
         return this.addHeelBursa(ctx, spec.side);
@@ -2092,6 +2102,7 @@ export class Implants {
       case "bicepsTenodesisSuture":
         return this.addBicepsTenodesis(ctx, spec.side, spec.kind === "bicepsTenodesisSuture");
       case "subscapularis":
+        if (spec.lafosse !== undefined) return this.addLafosse(ctx, spec.side, spec.lafosse);
         return this.addCuffMuscle(ctx, "subscapularis", spec.side, spec.torn ? 7 : null, 0, !!spec.moved);
       case "subscapularisAnchors":
         return this.addSubscapularisAnchors(ctx, spec.side);
@@ -7564,6 +7575,35 @@ export class Implants {
     this.attach(ctx, `tibia_${side}`, rim[0].p.toArray(), g);
   }
 
+  /** 肩甲下筋腱断裂の Lafosse 分類。腱を上・中・下の 3 本の帯に分け、切れた帯を引き込ませる。V 型は筋も脂肪の色に近づける */
+  private addLafosse(ctx: SceneContext, side: Side, type: 0 | 1 | 2 | 3 | 4 | 5): void {
+    const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
+    const ids = Array.from({ length: 10 }, (_, i) => `subscapularis${i + 1}_${side}`);
+    if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const path = ids.map((id) => ({ p: v3(ctx.local(id)), ...(ctx.atlas.landmark(id).meta as { w: number; h: number }) }));
+    const across = v3(axes.up);
+    const g = new THREE.Group();
+    g.name = `lafosse-${side}`;
+    const muscle = this.materials.muscle.clone() as THREE.MeshStandardMaterial;
+    if (type >= 4) muscle.color.lerp((this.materials.fat as THREE.MeshStandardMaterial).color, type === 5 ? 0.65 : 0.15);
+    g.add(new THREE.Mesh(bellyTube(path.slice(0, 6), across, [12, 14]), muscle));
+    const strip = (a: number, b: number, end: number) => {
+      const last = Math.ceil(end) - 1;
+      const q = path.slice(4, last + 1);
+      if (end < 10) q[q.length - 1] = { ...path[last], p: path[last - 1].p.clone().lerp(path[last].p, end - last) };
+      g.add(new THREE.Mesh(bellyTube(bellyStrip(q, across, a, b), across, [8, end < 10 ? 5 : 3], 1), this.materials.tendon));
+    };
+    const [high, middle, low] = LAFOSSE_ENDS[type];
+    // I 型は、上の 3 分の 1 の、さらに上の半分だけがはがれる
+    if (type === 1) {
+      strip(0.55, 1, 8.7);
+      strip(0.22, 0.7, 10);
+    } else strip(0.28, 1, high);
+    strip(-0.38, 0.38, middle);
+    strip(-1, -0.28, low);
+    this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
+  }
+
   /** 棘上筋・肩甲下筋。5 点目までが筋腹、その先が腱。torn: 断裂で引き込まれた腱の端の点の番号 (端は薄い。形は推定) */
   private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null, calcium = 0, follow = false): void {
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
@@ -7771,6 +7811,49 @@ export class Implants {
         spot.position.copy(q.p).add(new THREE.Vector3(x * q.w, 0, -q.h * 0.72));
         g.add(spot);
       }
+    }
+    this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
+  }
+
+  /** アキレス腱断裂の Kuwada 分類。断端が離れるほど、筋も上へ引き上げられる */
+  private addKuwada(ctx: SceneContext, side: Side, type: "I" | "II" | "III" | "IV"): void {
+    const a = this.achillesPath(ctx, side);
+    if (!a) return;
+    const gap = KUWADA_GAP[type];
+    const across = new THREE.Vector3(1, 0, 0);
+    const g = new THREE.Group();
+    g.name = `kuwada-${side}`;
+    const part = (q: BellyPoint[], material: THREE.Material, end: [number, number], grow = 1) => g.add(new THREE.Mesh(bellyTube(q, across, end, grow, 400), material));
+    const tendon = a.path.slice(4);
+    const top = tendonAt(a.path, a.rupture + gap);
+    const low = tendonAt(a.path, a.rupture);
+    const upper = [...tendon.filter((x) => x.p.y > top.p.y + 4), top];
+    const lower = [low, ...tendon.filter((x) => x.p.y < low.p.y - 4)];
+    if (type === "I") {
+      part(a.path.slice(0, 7), this.materials.muscle, [30, 40]);
+      // 内側の 45% だけが切れ、外側はつながっている。帯に分けるのは切れ目の近くだけ
+      const cut: [number, number] = side === "L" ? [-1, 0] : [0, 1];
+      const kept: [number, number] = side === "L" ? [-0.15, 1] : [-1, 0.15];
+      const [high, deep] = [tendonAt(a.path, a.rupture + gap + 26), tendonAt(a.path, a.rupture - 20)];
+      part([...tendon.filter((x) => x.p.y > high.p.y + 4), high], this.materials.tendon, [40, 1], 0.97);
+      part([deep, ...tendon.filter((x) => x.p.y < deep.p.y - 4)], this.materials.tendon, [1, 3], 0.97);
+      const between = (from: BellyPoint, to: BellyPoint, m: number) => Array.from({ length: m + 1 }, (_, k) => tendonAt(a.path, from.p.y + ((to.p.y - from.p.y) * k) / m));
+      const lap = tendonAt(a.path, high.p.y + 3);
+      const under = tendonAt(a.path, deep.p.y - 3);
+      part(bellyStrip(between(lap, under, 6), across, ...kept), this.materials.tendon, [1, 1], 0.97);
+      part(bellyStrip(between(lap, top, 3), across, ...cut), this.materials.tendon, [1, 5], 0.97);
+      part(bellyStrip(between(low, under, 3), across, ...cut), this.materials.tendon, [5, 1], 0.97);
+      this.addFrays(g, bellyStrip([top], across, ...cut)[0], -1);
+      this.addFrays(g, bellyStrip([low], across, ...cut)[0], 1);
+    } else {
+      // 筋の下の端も、断端が 3 cm を超えて離れた分だけ上がる
+      const lift = Math.max(0, gap - 30);
+      const muscle = a.path.slice(0, 7).map((q, i) => ({ ...q, p: q.p.clone().add(new THREE.Vector3(0, (lift * i) / 6, 0)) }));
+      part(muscle, this.materials.muscle, [30, 40]);
+      part(upper, this.materials.tendon, [Math.min(40, 0.5 * (upper[0].p.y - top.p.y)), 5], lift ? 1.07 : 0.97);
+      part(lower, this.materials.tendon, [5, 3], 0.97);
+      this.addFrays(g, top, -1);
+      this.addFrays(g, low, 1);
     }
     this.attach(ctx, `tibia_${side}`, a.path[7].p.toArray(), g);
   }

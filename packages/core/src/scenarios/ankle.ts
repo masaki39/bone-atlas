@@ -286,6 +286,7 @@ const halluxBroken: SceneSpec = { ...PHALANX, fractures: [halluxPhalanxFracture(
 const sever = (inflamed: boolean): SceneSpec => ({ soft: none, heading: 12, fractures: [calcanealApophysis("L", inflamed)], jointLigaments: [{ kind: "achilles", side: "L" }, { kind: "plantarFascia", side: "L" }] });
 const BEAK_FOCUS = ["achilles8_L", "calcaneal_ant_process_L", "achilles11_L", "ankle_center_L"];
 const cordTorn: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", torn: true }] };
+const kuwada = (type: "I" | "II" | "III" | "IV"): SceneSpec => ({ ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L", kuwada: type }] });
 const cordWhole: SceneSpec = { ...HEELCORD, jointLigaments: [{ kind: "achilles", side: "L" }] };
 
 /** ピロン骨折 (左)。前から見る。固定した図では、下腿の創外固定まで入れる */
@@ -2837,6 +2838,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Torn",
       assumptions: ["The level of the tear (45 mm above the upper edge of the insertion) and the gap (30 mm). The level is chosen from within the reported 2 to 6 cm", "The shape of the muscle and the course of the tendon. The gastrocnemius and soleus are drawn as one", "The ankle angle is unchanged. In reality the foot tends to rest pointing up more than on the normal side"],
+    },
+  },
+  {
+    id: "kuwada-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Kuwada 分類 (アキレス腱断裂、左)",
+    name_en: "Kuwada classification of Achilles tendon ruptures (left)",
+    summary: "アキレス腱の断裂を、切れ方と、傷んだ端を整えたあとの断端の間隔で 4 つに分ける。左の下腿をうしろから見た図。間隔が広いほど、端どうしを縫い合わせるだけでは届かなくなる。",
+    points: ["I 型: 部分断裂。手術をしない治療とされる", "II 型: 完全断裂で、間隔は 3 cm まで。端どうしを縫い合わせる", "III 型: 間隔が 3〜6 cm。腱の移植や腱の弁で補い、人工の材料で補強することもある", "IV 型: 間隔が 6 cm を超える。腓腹筋の延長 (腱膜を切って下ろす) に、腱の移植か人工の材料を合わせる", "間隔は、切れてから時間がたったもの (陳旧性断裂) で広くなりやすい", "型ごとの治療は提案した著者の目安で、よい結果になると確かめた研究は少ない"],
+    groups: GROUPS,
+    focus: ["achilles5_L", "achilles11_L", "ankle_center_L"],
+    hidden: OTHER_FOOT,
+    view: "posterior",
+    measures: [],
+    before: cordWhole,
+    steps: () => [kuwada("I"), kuwada("II"), kuwada("III")],
+    after: kuwada("IV"),
+    stepLabels: ["I 型: 部分断裂", "II 型: 3 cm まで", "III 型: 3〜6 cm", "IV 型: 6 cm 超"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型: 6 cm 超",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "間隔は、それぞれの範囲から選んだ値 (II 型 25 mm、III 型 45 mm、IV 型 70 mm)", "I 型で切れた範囲 (内側の約半分) と、裂け目の間隔 (15 mm)", "断裂の高さは、踵の骨への付着部の 45 mm 上とした", "III・IV 型で筋が上がる量。断端のあいだの瘢痕、足首の角度の変化は描いていない"],
+    en: {
+      name: "Kuwada classification of Achilles tendon ruptures (left)",
+      summary: "Achilles tendon ruptures are divided into four types by whether the tear is complete and by the gap left after the damaged ends are trimmed. The left leg is seen from behind. The wider the gap, the harder it is to bring the ends together with stitches alone.",
+      points: ["Type I: a partial tear, treated without surgery in the original scheme", "Type II: a complete tear with a gap of up to 3 cm. The ends are stitched together", "Type III: a gap of 3 to 6 cm. A tendon graft or flap bridges it, sometimes reinforced with a synthetic graft", "Type IV: a gap of more than 6 cm. The gastrocnemius is released and lowered, and a tendon graft or a synthetic graft is added", "The gap tends to be wider when the rupture is old", "The treatment for each type is the author's own guide; few studies have tested whether it gives good results"],
+      steps: ["Type I: partial tear", "Type II: up to 3 cm", "Type III: 3 to 6 cm", "Type IV: over 6 cm"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV: over 6 cm",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The gaps are picked from within each range (25 mm in type II, 45 mm in type III and 70 mm in type IV)", "The extent of the tear in type I (about the inner half) and its opening (15 mm)", "The rupture is placed 45 mm above the attachment to the heel bone", "How far the muscle moves up in types III and IV. Scar between the ends and changes in the ankle angle are not drawn"],
     },
   },
   {

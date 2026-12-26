@@ -345,6 +345,8 @@ const CLASSIFIES: Record<string, string[]> = {
   "klippel-feil-classification": ["klippel-feil-adjacent-segment"],
   "dorr-classification": ["total-hip-arthroplasty"],
   "slip-angle-classification": ["slipped-epiphysis"],
+  "kuwada-classification": ["achilles-tendon-rupture"],
+  "lafosse-classification": ["subscapularis-tear"],
   "watanabe-classification": ["discoid-meniscus"],
   "gertzbein-robbins-classification": ["pedicle-screw-breach"],
 };
