@@ -1,3 +1,4 @@
+import type { EnnekingMargin } from "../ennekingMargin";
 import type { LodwickType } from "../lodwick";
 import type { MeniscalTear } from "../meniscalTears";
 import type { CampanacciGrade } from "../campanacci";
@@ -213,6 +214,8 @@ const BRODIE_FOCUS = ["tibial_plateau_lateral_L", "tibial_plateau_medial_L", "ti
 const abscess: SceneSpec = { ...BRODIE_BASE, jointLigaments: [{ kind: "brodieAbscess", side: "L" }] };
 const abscessCleared: SceneSpec = { ...BRODIE_BASE, fractures: [brodieTibia("L", true)], jointLigaments: [{ kind: "brodieAbscess", side: "L", torn: true }] };
 const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
+/** 腫瘍の切除縁 (Enneking 分類)。同じ断面に、切る線を描く */
+const enneking = (margin: EnnekingMargin): SceneSpec => ({ soft: none, implants: [{ kind: "ennekingSection", margin }] });
 /** 骨の壊れ方の型 (Lodwick 分類)。Campanacci 分類と同じ断面に描く */
 const lodwick = (type: LodwickType): SceneSpec => ({ soft: none, implants: [{ kind: "lodwickSection", type }] });
 /** Campanacci 分類。前額断に皮質と腫瘍を描く */
@@ -5297,6 +5300,53 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Giant cell tumour",
       assumptions: ["The site, size (about 4 cm in height and depth and 3 cm in width) and shape of the tumour", "Thinning and expansion of the cortex and any part outside the bone are not drawn"],
+    },
+  },
+  {
+    id: "enneking-margin-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "腫瘍の切除縁の Enneking 分類 (左の大腿骨遠位)",
+    name_en: "Enneking classification of surgical margins (left distal femur)",
+    summary: "骨や軟部の腫瘍を取るとき、どこを切ったかで切除縁を 4 つに分ける。左の大腿骨遠位を前額断で切り、前から見た図。紫が腫瘍、橙がまわりの反応層、赤茶が筋、赤い破線が切る線。",
+    points: [
+      "病巣内 (intralesional): 腫瘍の中を通り、腫瘍が残る。生検や掻爬がこれにあたる",
+      "辺縁 (marginal): 腫瘍のまわりの反応層を通り、ひとかたまりで取る。目に見えない腫瘍が残ることがある",
+      "広範 (wide): 正常な組織で包んだまま、ひとかたまりで取る。骨は腫瘍から離れた高さで切る",
+      "根治的 (radical): 腫瘍のある区画を丸ごと取る。骨の腫瘍なら、その骨を端から端まで",
+      "肉腫では、病巣内と辺縁は腫瘍細胞が残りやすく不十分とされ、広範か根治的な切除を目指す",
+      "どれだけ離せば十分かは決まっていない。骨肉腫の 1 施設の報告では、1 mm 未満で局所の再発が多かったが、ほかの因子も合わせた解析でははっきりしなかった",
+    ],
+    groups: ["femur"],
+    hidden: OCD_HIDDEN,
+    focus: ["lateral_epicondyle_L", "medial_epicondyle_L", "femoral_shaft_lock2_tip_L", "knee_ocd_L"],
+    view: "anterior",
+    section: { landmark: "knee_center_L", plane: "coronal", offset: 2.51, fill: true },
+    measures: [],
+    before: enneking("none"),
+    steps: () => (["intralesional", "marginal", "wide"] as const).map(enneking),
+    after: enneking("radical"),
+    stepLabels: ["病巣内: 腫瘍の中を切る", "辺縁: 反応層を切る", "広範: 正常な組織で包む", "根治的: 区画を丸ごと取る"],
+    beforeLabel: "腫瘍",
+    afterLabel: "根治的",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "腫瘍・反応層・筋の形と大きさ、切る線までの距離 (広範の図で横に約 10 mm)。必要な距離を示すものではない", "根治的の線は図の上へ続く。関節・神経・血管・皮膚は描いていない"],
+    en: {
+      name: "Enneking classification of surgical margins (left distal femur)",
+      summary: "When a bone or soft-tissue tumor is removed, the margin is classed by where the cut passes. The left distal femur is cut in the coronal plane and seen from the front. Purple is tumor, orange the reactive zone around it, red-brown muscle, and the red dashed line the cut.",
+      points: [
+        "Intralesional: the cut passes through the tumor and leaves some behind. Biopsy and curettage are examples",
+        "Marginal: the tumor is removed in one piece through the reactive zone. Microscopic tumor may remain",
+        "Wide: the tumor is removed in one piece inside a cuff of normal tissue. The bone is cut well away from it",
+        "Radical: the whole compartment that holds the tumor is removed. For a bone tumor this is the entire bone",
+        "For sarcoma, intralesional and marginal margins are considered inadequate because tumor cells are likely to be left. A wide or radical margin is the goal",
+        "How far away is enough is not settled. In a single-center osteosarcoma series, local recurrence was more common with margins under 1 mm, but the multivariate analysis did not confirm it",
+      ],
+      steps: ["Intralesional: through the tumor", "Marginal: through the reactive zone", "Wide: inside a cuff of normal tissue", "Radical: the whole compartment"],
+      beforeLabel: "Tumor",
+      afterLabel: "Radical",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The shape and size of the tumor, reactive zone and muscle, and the distance to the cut (about 10 mm to the side in the wide drawing). This is not a recommended distance", "The radical line continues above the picture. The joint, nerves, vessels and skin are not drawn"],
     },
   },
   {
