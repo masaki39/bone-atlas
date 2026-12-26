@@ -98,6 +98,20 @@ interface SheetOptions {
   fitted?: boolean;
 }
 
+/** 幅に入るように行を分ける。英語は語の切れ目、日本語は字の切れ目で、行の頭に句読点や閉じ括弧を置かない */
+export function wrapText(text: string, room: number, measure: (s: string) => number): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const part of text.match(/[(「『]?[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]|[^\s\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]+|\s+/g) ?? []) {
+    if (line && !/^[\s、。)）」』ーぁぃぅぇぉっゃゅょァィゥェォッャュョ,.:;]/.test(part) && measure(line + part) > room) {
+      lines.push(line.trimEnd());
+      line = "";
+    }
+    if (line || part.trim()) line += part;
+  }
+  return line.trim() ? [...lines, line.trimEnd()] : lines;
+}
+
 /** すべての段階 (分類の型、手術の手順) を 16:9 の 1 枚に並べた PNG を保存する */
 export async function saveSheet(viewer: AtlasViewer, caption: Omit<Caption, "phase">, panels: SheetPanel[], name: string, options?: SheetOptions): Promise<void> {
   await savePng(await drawSheet(viewer, caption, panels, options), name);
@@ -126,6 +140,15 @@ export async function drawSheet(viewer: AtlasViewer, caption: Omit<Caption, "pha
     g.fillStyle = color;
     g.fillText(text, x, y, room);
   };
+  /** 段階の名前。1 行で小さくなりすぎるときは、字を小さくせずに行を分ける */
+  const label = (text: string, x: number, y: number, room: number) => {
+    const [size, small] = [12, 10];
+    g.font = `600 ${size}px ${FONT}`;
+    if ((size * room) / g.measureText(text).width >= small) return write(text, x, y, room, size, 600, "#fff");
+    g.font = `600 ${small}px ${FONT}`;
+    const lines = wrapText(text, room, (s) => g.measureText(s).width);
+    lines.forEach((line, i) => write(line, x, y - 1 + i * small * 1.35, room, small, 600, "#fff"));
+  };
   if (!transparent) {
     g.fillStyle = "#000";
     g.fillRect(0, 0, ...SLIDE);
@@ -144,7 +167,7 @@ export async function drawSheet(viewer: AtlasViewer, caption: Omit<Caption, "pha
       const spare = row === rows - 1 ? (columns * rows - panels.length) * (w + SHEET.gap) * 0.5 : 0;
       const [x, y] = [spare + (i % columns) * (w + SHEET.gap), top + row * (h + SHEET.gap)];
       g.drawImage(picture, x, y, w, h);
-      write(p.label, x + 7, y + 11, w - 14, 12, 600, "#fff");
+      label(p.label, x + 7, y + 11, w - 14);
     });
   } finally {
     viewer.setPixelRatio(null);
