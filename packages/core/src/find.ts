@@ -234,6 +234,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "bilsky-classification": ["vertebral-metastasis"],
   "campanacci-classification": ["giant-cell-tumor"],
   "enneking-margin-classification": ["distal-femoral-osteosarcoma", "distal-femoral-tumor-resection", "giant-cell-tumor-curettage"],
+  "enneking-stage-classification": ["distal-femoral-osteosarcoma"],
   "lodwick-classification": ["distal-femoral-osteosarcoma", "giant-cell-tumor"],
   "disc-herniation-types": ["lumbar-disc-herniation", "foraminal-disc-herniation", "extraforaminal-disc-herniation"],
   "schizas-classification": ["lumbar-canal-stenosis", "lumbar-canal-stenosis-axial"],
