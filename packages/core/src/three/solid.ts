@@ -61,17 +61,24 @@ function chain(segs: number[]): Vec3[][] {
   const next = (x: number, y: number, z: number): number => {
     let best = -1;
     let dist = 3 * TOL; // 番号が偶然重なった遠くの点は拾わない
-    for (const key of near(x, y, z)) {
+    const look = (key: number) => {
       const at = starts.get(key);
       if (at) for (const i of at) {
         if (skip[i]) continue;
         const d = Math.hypot(segs[i * 6] - x, segs[i * 6 + 1] - y, segs[i * 6 + 2] - z);
-        if (d < dist) [best, dist] = [i, d];
+        if (d < dist) {
+          best = i;
+          dist = d;
+        }
       }
-    }
+    };
+    // 隣の三角形と同じ点のことがほとんどなので、同じ升目で見つかればそこで終える
+    look(hash(cell(x), cell(y), cell(z)));
+    if (dist > 1e-9) near(x, y, z).forEach(look);
     return best;
   };
   const isHead = (i: number) => {
+    if (ends.has(hash(cell(segs[i * 6]), cell(segs[i * 6 + 1]), cell(segs[i * 6 + 2])))) return false;
     for (const key of near(segs[i * 6], segs[i * 6 + 1], segs[i * 6 + 2])) if (ends.has(key)) return false;
     return true;
   };
@@ -152,8 +159,20 @@ export function islands(positions: ArrayLike<number>, index: ArrayLike<number>):
   return [...out.values()];
 }
 
+/** 三角形 1 つ分の数を写す (再生中は毎コマ何万回も呼ばれるので、まとめて足す) */
+function copy(to: { pos: number[]; nor: number[] }, { pos: p, nor: n }: Soup, o: number): void {
+  to.pos.push(p[o], p[o + 1], p[o + 2], p[o + 3], p[o + 4], p[o + 5], p[o + 6], p[o + 7], p[o + 8]);
+  to.nor.push(n[o], n[o + 1], n[o + 2], n[o + 3], n[o + 4], n[o + 5], n[o + 6], n[o + 7], n[o + 8]);
+}
+
 /** 三角形の列を平面で 2 つに分ける。segs を渡すと切り口の線分を足す。 */
 function split(s: Soup, plane: Plane, segs?: number[]): [below: Soup, above: Soup] {
+  // 平面が当たらなければ、写さずにそのまま返す
+  const count = s.pos.length / 3;
+  const all = count > 0 && side(plane, s.pos[0], s.pos[1], s.pos[2]) < 0;
+  let i = 1;
+  while (i < count && side(plane, s.pos[i * 3], s.pos[i * 3 + 1], s.pos[i * 3 + 2]) < 0 === all) i++;
+  if (i >= count) return all ? [s, empty()] : [empty(), s];
   const out: [Soup, Soup] = [empty(), empty()];
   const v = [0, 0, 0];
   for (let t = 0; t < s.cap.length; t++) {
@@ -161,10 +180,7 @@ function split(s: Soup, plane: Plane, segs?: number[]): [below: Soup, above: Sou
     for (let i = 0; i < 3; i++) v[i] = side(plane, s.pos[o + i * 3], s.pos[o + i * 3 + 1], s.pos[o + i * 3 + 2]);
     if (v[0] < 0 === v[1] < 0 && v[1] < 0 === v[2] < 0) {
       const to = out[v[0] < 0 ? 0 : 1];
-      for (let i = 0; i < 9; i++) {
-        to.pos.push(s.pos[o + i]);
-        to.nor.push(s.nor[o + i]);
-      }
+      copy(to, s, o);
       to.cap.push(s.cap[t]);
       continue;
     }
@@ -278,10 +294,7 @@ export function cutSolid(
   const push = (label: PieceLabel, s: Soup, t: number) => {
     let g = groups.get(label);
     if (!g) groups.set(label, (g = { pos: [], nor: [] }));
-    for (let i = t * 9; i < t * 9 + 9; i++) {
-      g.pos.push(s.pos[i]);
-      g.nor.push(s.nor[i]);
-    }
+    copy(g, s, t * 9);
   };
   /** 切り口の三角形が平面に乗っているとき、その向こう側 (法線の向き) が表側なら 1、裏側なら -1。乗っていなければ 0 */
   const facing = (s: Soup, t: number, p: Plane): number => {
@@ -304,10 +317,7 @@ export function cutSolid(
     const [below, above, rest] = [empty(), empty(), empty()];
     for (let t = 0; t < s.cap.length; t++) {
       const to = [below, rest, above][facing(s, t, p) + 1];
-      for (let i = t * 9; i < t * 9 + 9; i++) {
-        to.pos.push(s.pos[i]);
-        to.nor.push(s.nor[i]);
-      }
+      copy(to, s, t * 9);
       to.cap.push(true);
     }
     return split(rest, p).map((x, i) => {
@@ -335,10 +345,7 @@ export function cutSolid(
         push(label, s, t);
         continue;
       }
-      for (let i = t * 9; i < t * 9 + 9; i++) {
-        caps.pos.push(s.pos[i]);
-        caps.nor.push(s.nor[i]);
-      }
+      copy(caps, s, t * 9);
       caps.cap.push(true);
     }
     // 同じ部分どうしの間にできた仕切りは取り除く (少し向こう側のラベルが同じ切り口)

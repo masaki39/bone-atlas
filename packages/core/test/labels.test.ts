@@ -23,6 +23,14 @@ describe("layoutLabels", () => {
     expect(at(-200, true)).toBeGreaterThanOrEqual(0);
   });
 
+  it("keeps a lingering label whole while its point is less than a label outside", () => {
+    const at = (x: number) => layoutLabels([box({ x, linger: true })], 400, 300)[0].left;
+    expect(at(-59)).toBeGreaterThanOrEqual(0);
+    expect(at(459) + 60).toBeLessThanOrEqual(400);
+    expect(at(-60) - at(-61)).toBeCloseTo(1);
+    expect(at(600)).toBeGreaterThan(400);
+  });
+
   it("moves overlapping labels apart vertically and leaves fixed ones alone", () => {
     const out = layoutLabels([box({}), box({ x: 110, y: 105 }), box({ x: 105, y: 98 })], 400, 300);
     const tops = out.map((p) => p.top).sort((a, b) => a - b);
