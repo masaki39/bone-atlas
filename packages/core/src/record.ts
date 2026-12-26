@@ -1,5 +1,5 @@
 import type { Localized } from "./i18n";
-import { relatedScenarios } from "./find";
+import { classificationLinks, relatedScenarios } from "./find";
 import { CATEGORY_NAME, REGION_NAME, TOPIC_NAME, type Scenario } from "./scenarios";
 
 /** A named value: a stable `id` for programs and its name in English and Japanese. */
@@ -36,6 +36,10 @@ export interface ScenarioRecord {
   measures: (RecordTerm & { abbreviation: string; unit: string })[];
   /** ids: for a disease or injury its operations, for an operation the diseases it treats */
   related: string[];
+  /** ids: the classifications used for this case. For a classification: the others used for the same cases */
+  classifications: string[];
+  /** ids: for a classification, the cases it is used for. Empty otherwise */
+  classifies: string[];
 }
 
 const both = <T>(en: T, ja: T): Localized<T> => ({ en, ja });
@@ -43,6 +47,7 @@ const both = <T>(en: T, ja: T): Localized<T> => ({ en, ja });
 /** The plain data of a case. Everything in it survives `JSON.stringify`. */
 export function scenarioRecord(s: Scenario): ScenarioRecord {
   const { en, ja } = s.text;
+  const links = classificationLinks(s.id);
   const term = <K extends string>(id: K, names: Localized<Record<K, string>>): RecordTerm => ({ id, name: both(names.en[id], names.ja[id]) });
   const last = (s.steps?.length ?? 0) + 1;
   const step = (i: number) => (en.steps?.[i - 1] && ja.steps?.[i - 1] ? both(en.steps[i - 1], ja.steps[i - 1]) : undefined);
@@ -66,5 +71,7 @@ export function scenarioRecord(s: Scenario): ScenarioRecord {
     view: s.view,
     measures: s.measures.map((x) => ({ id: x.id, name: both(x.name_en, x.name_ja), abbreviation: x.abbr, unit: x.unit })),
     related: relatedScenarios(s.id).map((x) => x.id),
+    classifications: links.classifications.map((x) => x.id),
+    classifies: links.classifies.map((x) => x.id),
   };
 }

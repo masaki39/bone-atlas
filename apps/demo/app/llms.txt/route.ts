@@ -30,7 +30,7 @@ ${embedCode("pso")}
 - \`view\`: \`left\`, \`right\`, \`anterior\`, \`posterior\`, \`superior\`, \`inferior\`. \`lang\`: \`en\` or \`ja\`. \`loop\`: repeats.
 - The size is set with CSS (\`bone-atlas { height: 600px }\`).
 - Pages that cannot load from a CDN (Claude artifacts, offline slides): \`git clone ${REPO_URL}\`, then \`node bone-atlas/tools/cdn.mjs --pack my-page\` writes the files to put next to the page.
-- Data for programs (JSON, no key, any origin): ${SITE}${DATA_INDEX} lists every case with its region, category and summary; ${SITE}${dataPath("pso")} has one case with teaching points, estimated values, stages (each with a URL), references with how each was checked (\`status\`, in Japanese) and related cases, in English and Japanese.
+- Data for programs (JSON, no key, any origin): ${SITE}${DATA_INDEX} lists every case with its region, category and summary; ${SITE}${dataPath("pso")} has one case with teaching points, estimated values, stages (each with a URL), references with how each was checked (\`status\`, in Japanese), related cases, the classifications used for it (\`classifications\`) and, for a classification, the cases it is used for (\`classifies\`), in English and Japanese.
 - Full guide: ${REPO_URL}#readme. JavaScript API: ${REPO_URL}/blob/main/packages/core/README.md
 
 License: case text, pictures and videos are CC BY 4.0 (commercial use allowed); code is MIT. Keep both credits visible:

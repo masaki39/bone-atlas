@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { CATEGORY_NAME, TOPIC_NAME, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
+import { CATEGORY_NAME, TOPIC_NAME, classificationLinks, displayScenario, formatMeasure, measureLabel, measureName, REGION_NAME, relatedScenarios, SCENARIO_BY_ID, scenarioStages, scenarioText, stageAt, type Scenario } from "bone-atlas";
 import type { AtlasViewer, ViewName } from "bone-atlas/three";
 import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
@@ -474,7 +474,12 @@ export function Cases() {
     return () => window.removeEventListener("keydown", onKey);
   }, [togglePlay, showNext, goBy, openHelp]);
 
-  const related = useMemo(() => relatedScenarios(s.id), [s.id]);
+  const related = useMemo(() => ({ operations: relatedScenarios(s.id), ...classificationLinks(s.id) }), [s.id]);
+  const linked = [
+    { title: t("Used for", "この分類の対象"), list: related.classifies },
+    { title: s.category === "surgery" ? t("Treats, and other operations", "対象の疾患・ほかの術式") : t("Operations for this", "この症例の手術"), list: related.operations, category: s.category === "surgery" },
+    { title: related.classifies.length ? t("Other classifications", "同じ対象のほかの分類") : t("Classifications", "この症例の分類"), list: related.classifications },
+  ];
   const onRelated = (e: ReactMouseEvent, id: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -605,19 +610,19 @@ export function Cases() {
         </div>
         <h1>{tx.name}</h1>
         <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>
-        {related.length > 0 && (
-          <div className="related">
-            <h3>{s.category === "surgery" ? t("Treats, and other operations", "対象の疾患・ほかの術式") : t("Operations for this", "この症例の手術")}</h3>
+        {linked.map(({ title, list, category }) => list.length > 0 && (
+          <div className="related" key={title}>
+            <h3>{title}</h3>
             <ul>
-              {related.map((r) => (
+              {list.map((r) => (
                 <li key={r.id}>
                   <a href={hrefFor(r.id)} onClick={(e) => onRelated(e, r.id)}>{scenarioText(r, locale).name}</a>
-                  {s.category === "surgery" && <span className="muted small"> {CATEGORY_NAME[locale][r.category]}</span>}
+                  {category && <span className="muted small"> {CATEGORY_NAME[locale][r.category]}</span>}
                 </li>
               ))}
             </ul>
           </div>
-        )}
+        ))}
         <Comments page="/cases" target={s.id} context={context} comments={comments} />
         <p>{tx.summary}</p>
         {s.measures.length > 0 && (
