@@ -1,3 +1,4 @@
+import { breaksOut, ennekingSection, marginToTumor } from "../src/ennekingMargin";
 import { type LodwickType, lodwickSection } from "../src/lodwick";
 import { type MeniscalTear, meniscalTearPieces } from "../src/meniscalTears";
 import { campanacciSection, outsideBone } from "../src/campanacci";
@@ -988,5 +989,17 @@ describe("型を並べる分類", () => {
     for (const x of types) for (const h of at(x).holes) expect(outsideBone(h)).toBe(0);
     // 描くたびに同じ形になる
     expect(at("III")).toEqual(at("III"));
+  });
+  it("Enneking の切除縁: 病巣内は腫瘍の中、辺縁は反応層の中、広範と根治的はその外を通り、順に遠くなる", () => {
+    const [inside, marginal, wide, radical] = (["intralesional", "marginal", "wide", "radical"] as const).map(marginToTumor);
+    expect(inside).toBeLessThan(0);
+    expect(marginal).toBeGreaterThan(0);
+    expect(marginal).toBeLessThan(5); // 反応層の厚さ
+    expect(wide).toBeGreaterThan(5);
+    expect(radical).toBeGreaterThan(wide + 5);
+    expect(breaksOut()).toBe(true);
+    expect(ennekingSection("none").cut).toHaveLength(0);
+    // 腫瘍・筋はどの型でも同じで、変わるのは切る線だけ
+    expect(ennekingSection("wide").tumor).toEqual(ennekingSection("none").tumor);
   });
 });

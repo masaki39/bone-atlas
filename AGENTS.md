@@ -69,6 +69,7 @@
 | `meniscalTears.ts` | 半月板の裂け方の型 (ISAKOS 分類の 6 つ)。外縁に沿う位置・幅・厚みの割合で半月板を部分に分け、弁のずれと裂け目の開きを付ける |
 | `campanacci.ts` | 骨巨細胞腫の Campanacci 分類。大腿骨遠位の前額断の輪郭に沿った帯を皮質と見立て、腫瘍・膨らんだ皮質・骨の外のかたまりの多角形を作る |
 | `lodwick.ts` | 骨の壊れ方の型の Lodwick 分類。`campanacci.ts` と同じ断面に、地図状のかたまり・虫食い状と浸透状の穴を、位置から決まる乱数で並べる (描くたびに同じ形) |
+| `ennekingMargin.ts` | 腫瘍の切除縁の Enneking 分類。`campanacci.ts` と同じ断面に、腫瘍・反応層・筋と、切る線 (赤い破線) を描く |
 | `dorr.ts` | 大腿骨近位の髄腔の Dorr 分類。前の半分を外し、髄腔と見立てた所に色を付ける。幅は CC 比に合わせる |
 | `crossSection.ts` | 輪切りの上に薄い板で描く軟部組織の多角形。Schizas 分類 (硬膜管・根・黄色靱帯・脂肪) と Goutallier 分類 (棘上筋の束と脂肪)、Lee 分類 (椎間孔の根と脂肪)、Ellman 分類 (棘上筋腱の裂け目)、Bilsky 分類 (T10 の腫瘍・硬膜管・脊髄)、椎間板ヘルニアの形 (L4/5 の縦断)。描くのは `three/implants.ts` の `addPlanar` |
 | `nashMoe.ts` | 側弯の椎体の回旋をみる Nash–Moe 法。L1 を透かして回し、左右の椎弓根に色を付ける |

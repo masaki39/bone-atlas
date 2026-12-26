@@ -62,10 +62,10 @@ describe("scenarios", () => {
     for (const s of SCENARIOS) {
       for (const text of [s.text.en, s.text.ja]) expect(text.steps?.length ?? 0, s.id).toBe(s.steps ? s.steps.length + 1 : 0);
       // wornJoint (傷んだ関節面の目印) と elbowSpur・acSpur・ankleSpur・sttSpurs・cmcSpurs・kneeSpurs (骨棘と遊離体)・femoralTumor (骨腫瘍) は、入れる物ではなく病変
-      // canalSection・cuffSection・foramenSection・tendonSection・grafSection・bilskySection・discSection・campanacciSection・lodwickSection (断面に描く硬膜管・筋・根・腱・乳児の股関節・腫瘍と脊髄・椎間板・骨の腫瘍) も体の一部
+      // canalSection・cuffSection・foramenSection・tendonSection・grafSection・bilskySection・discSection・campanacciSection・lodwickSection・ennekingSection (断面に描く硬膜管・筋・根・腱・乳児の股関節・腫瘍と脊髄・椎間板・骨の腫瘍) も体の一部
       // 分類の図の成長軟骨 (growthPlate) は体の一部で、型ごとに割れ方が変わる
       // 分類の図では、同じステムの固定のされ方 (loose・proximal) や、スクリューの逸脱の量 (medialShift)、カップのずれ (shift) だけが型ごとに変わる
-      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => !["wornJoint", "elbowSpur", "acSpur", "ankleSpur", "sttSpurs", "cmcSpurs", "kneeSpurs", "femoralTumor", "physealBar", "canalSection", "cuffSection", "foramenSection", "tendonSection", "grafSection", "bilskySection", "discSection", "campanacciSection", "lodwickSection"].includes(i.kind) && !(s.classification && i.kind === "growthPlate")).map((i) => JSON.stringify({ ...i, short: undefined, ...(s.classification && { loose: undefined, proximal: undefined, medialShift: undefined, shift: undefined }) })));
+      const placed = (s.steps ? scenarioStages(s) : []).map((x) => (x.implants ?? []).filter((i) => !["wornJoint", "elbowSpur", "acSpur", "ankleSpur", "sttSpurs", "cmcSpurs", "kneeSpurs", "femoralTumor", "physealBar", "canalSection", "cuffSection", "foramenSection", "tendonSection", "grafSection", "bilskySection", "discSection", "campanacciSection", "lodwickSection", "ennekingSection"].includes(i.kind) && !(s.classification && i.kind === "growthPlate")).map((i) => JSON.stringify({ ...i, short: undefined, ...(s.classification && { loose: undefined, proximal: undefined, medialShift: undefined, shift: undefined }) })));
       // 途中まで入れた釘 (short) は、奥まで進めたものと同じ釘とみなす
       // 再置換で抜く、ゆるんだ部品 (loose) だけは途中で消える。手術のあとには残らない
       const loose = (k: string) => k.includes('"loose":true');

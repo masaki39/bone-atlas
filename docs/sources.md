@@ -1682,6 +1682,9 @@
 | Lodwick 分類の型 | IA 硬い縁、IB 硬い縁がない、IC 境目がぼやける、II 虫食い状、III 浸透状。改訂版は IA・IB を 1、IC を 2、虫食い状・浸透状などを 3 | 一致 (全文)。もとの論文 (Lodwick 1980、改訂版の Caracciolo 2016) は未照合 | [PMC11099578](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099578) | `lodwick-classification` |
 | 同 読み手の一致と当たる割合 | 20 人が 48 の病変を分類。一致 39% (κ 0.23)、I の 76.3% が良性、III の 73.3% が悪性。改訂版の著者の報告では 94% と 81% (183 人) | 一致 (全文) | [PMC12228233](https://pmc.ncbi.nlm.nih.gov/articles/PMC12228233) | `lodwick-classification` |
 | 同 図の形 | 病変の位置・大きさ、穴の数と並び、皮質の帯 2.4 mm | 推定 | — | `lodwick-classification` |
+| Enneking の切除縁の 4 つの型 | 病巣内は腫瘍の中、辺縁は反応層、広範は正常な組織で包む、根治的は骨か区画を丸ごと。肉腫では病巣内と辺縁は不十分 | 一致 (全文)。原著 (Enneking 1980) は未照合 | [PMC5131567](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131567)・[PMC11816134](https://pmc.ncbi.nlm.nih.gov/articles/PMC11816134)・[PMC5443719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5443719) | `enneking-margin-classification` |
+| 同 必要な距離 | 決まった値はない。75 人の骨肉腫で局所再発 9%、1 mm 未満で多い (p = 0.024) が、3 群の比較 (p = 0.074) と多変量解析では差がない | 一致 (全文)。まとめた解析で辺縁 30.5%・広範 6.0% とする値は検索の抜粋だけなので、症例には書いていない (PMC6047382) | [PMC12345816](https://pmc.ncbi.nlm.nih.gov/articles/PMC12345816)・[PMC5443719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5443719) | `enneking-margin-classification` |
+| 同 図の形 | 腫瘍・反応層・筋の形、切る線までの距離 | 推定 | — | `enneking-margin-classification` |
 
 ## 作者が確認した推定値
 

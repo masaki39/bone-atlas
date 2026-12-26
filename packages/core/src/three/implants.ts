@@ -1,3 +1,4 @@
+import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
 import { type LodwickType, lodwickSection } from "../lodwick";
 import { type MeniscalTear, type TearPoint, meniscalTearPieces } from "../meniscalTears";
 import { CAMPANACCI_Z, type CampanacciGrade, campanacciSection } from "../campanacci";
@@ -557,6 +558,9 @@ export class Implants {
     csf: new THREE.MeshStandardMaterial({ color: 0x9fd3ee, roughness: 0.8 }),
     rootlet: new THREE.MeshStandardMaterial({ color: 0x6f6a78, roughness: 0.8 }),
     thickFlavum: new THREE.MeshStandardMaterial({ color: 0xc47a3a, roughness: 0.8 }),
+    cutLine: new THREE.MeshStandardMaterial({ color: 0xd81e2c, roughness: 0.7 }),
+    reactiveZone: new THREE.MeshStandardMaterial({ color: 0xf0a24a, roughness: 0.8 }),
+    sectionMuscle: new THREE.MeshStandardMaterial({ color: 0xa8615a, roughness: 0.85 }),
     corticalBand: new THREE.MeshStandardMaterial({ color: 0xf7f1e2, roughness: 0.8 }),
     nucleus: new THREE.MeshStandardMaterial({ color: 0xd9705a, roughness: 0.8 }),
     bulgingDisc: new THREE.MeshStandardMaterial({ color: 0x7ea6a0, roughness: 0.8 }),
@@ -1531,6 +1535,8 @@ export class Implants {
         return this.addCampanacciSection(ctx, spec.grade);
       case "lodwickSection":
         return this.addLodwickSection(ctx, spec.type);
+      case "ennekingSection":
+        return this.addEnnekingSection(ctx, spec.margin);
       case "grafSection":
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
@@ -5268,6 +5274,19 @@ export class Implants {
       { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
       { shapes: s.holes.map(down), material: this.materials.tumor },
     ], 0.04);
+  }
+
+  /** Campanacci 分類と同じ断面に、腫瘍・反応層・筋と、切る線 (赤い破線) を描く */
+  private addEnnekingSection(ctx: SceneContext, margin: EnnekingMargin): void {
+    const s = ennekingSection(margin);
+    const down = (p: Point2[]) => p.map(([x, y]): Point2 => [x, -y]);
+    this.addPlanar(ctx, "femur_L", "enneking-section", new THREE.Vector3(0, 0, CAMPANACCI_Z + 0.097), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)], [
+      { shapes: s.muscle.map(down), material: this.materials.sectionMuscle },
+      { shapes: s.cortex.map(down), material: this.materials.corticalBand },
+      { shapes: [down(s.reactive)], material: this.materials.reactiveZone },
+      { shapes: [down(s.tumor)], material: this.materials.tumor },
+      { shapes: s.cut.map(down), material: this.materials.cutLine },
+    ], 0.03);
   }
 
   /** 左の L4/5 椎間孔の縦の断面。シナリオの section (x = FORAMEN_X) に合わせる */
