@@ -519,6 +519,10 @@ const WRIST_FUSION_GRAFT: Vec3[] = [
   [-8.7, -73, -1.6], [-14.3, -74.2, -0.6], [-6.2, -71.8, -0.3], [-11.3, -73.4, 0.4], [-13.9, -73.6, 2],
 ];
 
+/** Habermeyer 分類の型ごとに、長頭腱が溝から内側へずれる量 (mm。推定) */
+const PULLEY_SHIFT = [0, 2.5, 3.5, 8, 9] as const;
+const PULLEY_TINT = "#4fb6b0";
+
 export class Implants {
   readonly group = new THREE.Group();
   private readonly attached: THREE.Object3D[] = [];
@@ -2027,6 +2031,8 @@ export class Implants {
         return this.addCrownedDens(ctx, !!spec.calcified, !!spec.torn);
       case "lateralFemoralCutaneous":
         return this.addFemoralCutaneous(ctx, spec.side, spec.lfcn ?? "normal");
+      case "bicepsPulley":
+        return this.addBicepsPulley(ctx, spec.side, spec.pulley ?? 0);
       case "scapulothoracicBursa":
         return this.addScapulothoracicBursa(ctx, spec.side);
       case "subacromialBursa":
@@ -7991,6 +7997,30 @@ export class Implants {
   }
 
   /** 上腕二頭筋の長頭・短頭。長頭腱は関節窩の上縁から溝を通る。torn: 切れて筋腹が下がる、fixed: 溝の下に縫い付けて関節の中の部分は切り取る (形は推定) */
+  /**
+   * 上腕二頭筋の長頭腱 (関節の中から溝まで) と、溝の入り口で内側から支える上関節上腕靱帯 (青緑)。
+   * type 1 以上では靱帯が切れ、腱が溝から内側・前へずれる。肩甲下筋腱も切れる 3・4 で大きくずれる。靱帯の通り道と、ずれる量は推定
+   */
+  private addBicepsPulley(ctx: SceneContext, side: Side, type: 0 | 1 | 2 | 3 | 4): void {
+    const s = side === "L" ? 1 : -1;
+    const long = this.bellyPath(ctx, "biceps_long", 16, side).slice(0, 11);
+    if (!long.length) return;
+    const out = PULLEY_SHIFT[type];
+    const share = [0, 0, 0.2, 0.6, 1, 1, 0.85, 0.6, 0.3, 0, 0];
+    const tendon = long.map((q, i) => ({ ...q, p: q.p.clone().add(new THREE.Vector3(-s * out * share[i], 0, out * 0.75 * share[i])) }));
+    const g = new THREE.Group();
+    g.name = `biceps-pulley-${side}`;
+    const across = new THREE.Vector3(1, 0, 0);
+    g.add(new THREE.Mesh(bellyTube(tendon, across, [3, 3]), this.materials.tendon));
+    const at = (i: number, x: number, y: number, z: number): BellyPoint => ({ p: long[i].p.clone().add(new THREE.Vector3(s * x, y, z)), w: 3.4, h: 0.9 });
+    const band = [at(0, 1, -3.5, 3), at(1, 1, -5, 4), at(2, 1, -5.5, 4.5), at(3, 1, -5, 5), at(4, 0, -4.5, 5), at(5, -1.5, -2, 5.5), at(5, 2, 0, 5)];
+    const material = Object.assign(this.materials.tendon.clone(), { color: new THREE.Color(PULLEY_TINT) });
+    const up = new THREE.Vector3(0, 1, 0);
+    if (!type) g.add(new THREE.Mesh(bellyTube(band, up, [2, 2]), material));
+    else g.add(new THREE.Mesh(bellyTube([...band.slice(0, 3), { ...band[3], p: band[2].p.clone().lerp(band[3].p, 0.35) }], up, [2, 4]), material));
+    this.attach(ctx, `humerus_${side}`, long[7].p.toArray(), g);
+  }
+
   private addLongBiceps(ctx: SceneContext, side: Side, state: "whole" | "torn" | "fixed"): void {
     const long = this.bellyPath(ctx, "biceps_long", 16, side);
     const short = this.bellyPath(ctx, "biceps_short", 7, side);

@@ -3962,7 +3962,7 @@ export function malletFracture(side: Side, m: { flexion?: number; gap?: number; 
 
 export type DoyleType = "I" | "II" | "III" | "IVA" | "IVB" | "IVC";
 /** 槌指の Doyle 分類の骨。flexion: 指先が曲がる角度 (度)、line: 背側の骨片の骨折線の位置、gap・sublux: 骨片と末節骨のずれ (mm)、follow: 骨片が末節骨について曲がる角度。動く量は推定 */
-export const DOYLE: Record<DoyleType, { flexion: number; line?: number; gap?: number; sublux?: number; follow?: number }> = {
+export const DOYLE: Record<DoyleType, MalletShape> = {
   I: { flexion: 35 },
   II: { flexion: 35 },
   III: { flexion: 40 },
@@ -3972,13 +3972,26 @@ export const DOYLE: Record<DoyleType, { flexion: number; line?: number; gap?: nu
 };
 /** 末節骨の骨端線の高さ (DIP 関節の座標系。推定) */
 const PHALANX_PHYSIS = -4.4;
-export function doyleFracture(side: Side, type: DoyleType): FractureSpec[] {
-  const { flexion, line, gap = 0, sublux = 0, follow = 0 } = DOYLE[type];
+export const doyleFracture = (side: Side, type: DoyleType): FractureSpec[] => malletType(side, DOYLE[type], type === "IVA");
+
+export type WehbeType = "IA" | "IB" | "IC" | "II" | "III";
+/** 骨性槌指の Wehbé–Schneider 分類。A・B・C は骨片が関節面に占める割合 (1/3 未満、1/3〜2/3、2/3 超。図では 22%・50%・75%)、II は末節骨の掌側へのずれ、III は骨端線の損傷。II は B の大きさで描く。動く量は推定 */
+export const WEHBE: Record<WehbeType, MalletShape> = {
+  IA: { flexion: 26, line: 1.06, gap: 1.6, follow: 4 },
+  IB: { flexion: 28, line: -0.51, gap: 1.6, follow: 8 },
+  IC: { flexion: 28, line: -1.92, gap: 1.6, follow: 22 },
+  II: { flexion: 32, line: -0.51, gap: 2, sublux: 2.2, follow: 18 },
+  III: { flexion: 28 },
+};
+export const wehbeFracture = (side: Side, type: WehbeType): FractureSpec[] => malletType(side, WEHBE[type], type === "III");
+
+interface MalletShape { flexion: number; line?: number; gap?: number; sublux?: number; follow?: number }
+function malletType(side: Side, { flexion, line, gap = 0, sublux = 0, follow = 0 }: MalletShape, physis: boolean): FractureSpec[] {
   const tint = MASON_TINTS[0];
   const pivot: Local = [0, 2.5, 0];
-  const distal: FragmentSpec = type === "IVA" ? { planes: [], pivot: [0, PHALANX_PHYSIS, 2.6], rotate: [-flexion, 0, 0] } : { planes: [], pivot, rotate: [-flexion, 0, 0], shift: [0, 0, sublux] };
+  const distal: FragmentSpec = physis ? { planes: [], pivot: [0, PHALANX_PHYSIS, 2.6], rotate: [-flexion, 0, 0] } : { planes: [], pivot, rotate: [-flexion, 0, 0], shift: [0, 0, sublux] };
   const piece: FragmentSpec[] =
-    type === "IVA"
+    physis
       ? [{ planes: [{ n: [0, 1, 0], k: PHALANX_PHYSIS }], tint }]
       : line !== undefined
         ? [{ planes: [{ ...MALLET_LINE, k: line }], pivot, rotate: [-follow, 0, 0], shift: [0, gap * 0.8, -gap * 0.5], tint }]

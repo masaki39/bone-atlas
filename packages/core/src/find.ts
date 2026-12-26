@@ -344,6 +344,8 @@ const CLASSIFIES: Record<string, string[]> = {
   "nalebuff-swan-neck-classification": ["swan-neck-deformity", "rheumatoid-hand"],
   "nalebuff-boutonniere-classification": ["boutonniere-deformity", "rheumatoid-hand"],
   "doyle-mallet-classification": ["mallet-finger"],
+  "wehbe-schneider-classification": ["mallet-finger"],
+  "habermeyer-classification": ["subscapularis-tear"],
   "odontoid-classification": ["odontoid-fracture"],
   "hangman-classification": ["hangman-fracture"],
   "gehweiler-classification": ["jefferson-fracture"],

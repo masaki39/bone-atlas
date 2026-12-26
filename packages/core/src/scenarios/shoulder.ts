@@ -247,6 +247,20 @@ const lafosse = (type: 0 | 1 | 2 | 3 | 4 | 5): SceneSpec => ({
   jointLigaments: [{ kind: "subscapularis", side: "L", lafosse: type }],
 });
 
+/** 上腕二頭筋の長頭腱の滑車損傷の Habermeyer 分類 (左)。溝の入り口を斜め前の上から見る */
+const PULLEY_FOCUS = ["biceps_long1_L", "biceps_long9_L", "greater_tuberosity_L", "subscapularis6_L", "supraspinatus7_L"];
+const pulley = (type: 0 | 1 | 2 | 3 | 4): SceneSpec => ({
+  soft: none,
+  heading: 12,
+  pitch: -28,
+  ghost: ["scapula_L"],
+  jointLigaments: [
+    { kind: "bicepsPulley", side: "L", pulley: type },
+    { kind: "supraspinatus", side: "L", ...((type === 2 || type === 4) && { torn: true }) },
+    { kind: "subscapularis", side: "L", ...(type >= 3 && { torn: true }) },
+  ],
+});
+
 /** 上腕骨小結節骨折 (左)。肩甲下筋の腱は骨片に付いて動く */
 const lesserTuberosity = (amount?: number): SceneSpec => ({ ...SUBSCAP_VIEW, ...(amount !== undefined && { fractures: [lesserTuberosityFracture("L", amount)] }), jointLigaments: [{ kind: "subscapularis", side: "L", moved: true }] });
 
@@ -2684,6 +2698,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Type V: whole tendon, head off center",
       assumptions: ["The types are shown side by side; they do not follow one another", "How far the torn tendon retracts. The split into three bands is a way to show the extent", "How far the humeral head moves in type V (6 mm forward and 5 mm up)", "The muscle color in types IV and V stands for the degree of fatty change and is not the real color", "Type I tears often start on the joint side (undersurface); the upper edge is drawn detached so that it can be seen"],
+    },
+  },
+  {
+    id: "habermeyer-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Habermeyer 分類 (上腕二頭筋長頭腱の滑車損傷、左)",
+    name_en: "Habermeyer classification of biceps pulley lesions (left)",
+    summary: "上腕二頭筋の長頭腱を溝の入り口で支える「滑車」の損傷を、上関節上腕靱帯に加えて、どの腱板が切れているかで 4 つに分ける。左の肩を斜め前の上から見た図で、青緑が上関節上腕靱帯、その上を通るのが長頭腱、上の幅の広い腱が棘上筋、手前の幅の広い腱が肩甲下筋。",
+    points: ["1 群: 上関節上腕靱帯だけの損傷", "2 群: 上関節上腕靱帯と棘上筋腱の損傷", "3 群: 上関節上腕靱帯と肩甲下筋腱の損傷", "4 群: 上関節上腕靱帯と、棘上筋腱・肩甲下筋腱の両方の損傷", "滑車が壊れると、長頭腱は溝から内側へずれやすくなる", "滑車損傷の 100 人を調べた研究では、36% で上関節上腕靱帯が切れておらず、この分類に当てはまらなかった。内側の支え・外側の支え・両方の 3 つに分ける改訂案が出ている"],
+    groups: GROUPS,
+    focus: PULLEY_FOCUS,
+    hidden: LHB_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: pulley(0),
+    steps: () => ([1, 2, 3] as const).map(pulley),
+    after: pulley(4),
+    stepLabels: ["1 群: 靱帯だけ", "2 群: 靱帯と棘上筋腱", "3 群: 靱帯と肩甲下筋腱", "4 群: 靱帯と両方の腱"],
+    beforeLabel: "正常",
+    afterLabel: "4 群: 靱帯と両方の腱",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "上関節上腕靱帯の通り道・幅・厚さと、切れたあとの端の位置", "長頭腱が内側へずれる量 (1 群 2.5 mm、2 群 3.5 mm、3 群 8 mm、4 群 9 mm)。実際のずれは群だけでは決まらない", "腱板は幅の全体が切れて引き込まれた状態で描いた。実際には一部だけの断裂も多い", "滑車のもう 1 つの部分である烏口上腕靱帯は描いていない"],
+    en: {
+      name: "Habermeyer classification of biceps pulley lesions (left)",
+      summary: "Lesions of the pulley that holds the long head of the biceps at the entrance to its groove are divided into four groups by which rotator cuff tendon is torn along with the superior glenohumeral ligament. The left shoulder is seen from the front and above: the ligament is teal, the long head tendon runs over it, the broad tendon on top is the supraspinatus and the broad one in front is the subscapularis.",
+      points: ["Group 1: an isolated lesion of the superior glenohumeral ligament (SGHL)", "Group 2: the SGHL and the supraspinatus tendon", "Group 3: the SGHL and the subscapularis tendon", "Group 4: the SGHL and both the supraspinatus and subscapularis tendons", "Once the pulley fails, the long head tendon tends to slip medially out of the groove", "In a study of 100 patients with pulley lesions, 36% had an intact SGHL and could not be classified. An update with three types was proposed: the medial sling, the lateral sling, or both"],
+      steps: ["Group 1: ligament only", "Group 2: with supraspinatus", "Group 3: with subscapularis", "Group 4: with both tendons"],
+      beforeLabel: "Normal",
+      afterLabel: "Group 4: with both tendons",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The path, width and thickness of the SGHL, and where its torn end lies", "How far the long head tendon slips medially (2.5, 3.5, 8 and 9 mm in groups 1 to 4). In reality the shift does not follow from the group alone", "The cuff tendons are drawn torn across their full width and retracted. In reality partial tears are common", "The coracohumeral ligament, the other part of the pulley, is not drawn"],
     },
   },
   {

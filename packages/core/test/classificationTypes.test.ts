@@ -1,3 +1,4 @@
+import { WEHBE, wehbeFracture } from "../src/fracture";
 import { LAMONT, LAMONT_TINTS, lamontTibia } from "../src/fracture";
 import { BAYNE, bayneForearm, HAND_ANGLE } from "../src/radialClubHand";
 import { ddhHip, ihdiGrade, tonnisDdhGrade, type DdhGrade } from "../src/ddhGrades";
@@ -857,5 +858,23 @@ describe("型を並べる分類", () => {
     const up = (k: "A" | "B" | "C") => { const e = LAMONT[k].edge; return e[e.length - 1][1] > e[e.length - 2][1]; };
     expect([up("A"), up("B"), up("C")]).toEqual([false, true, false]);
     expect(lamontTibia("L")[0].fragments.some((f) => f.tint === LAMONT_TINTS.lucent)).toBe(false);
+  });
+  it("Wehbé–Schneider 分類: 骨片は A が 1/3 未満、B が 1/3〜2/3、C が 2/3 超で、II 型だけが掌側へずれる", () => {
+    const share = (line: number) => ((0.42 * -1 - line) / 0.906 + 3) / 6.2;
+    const [a, b, c] = [WEHBE.IA, WEHBE.IB, WEHBE.IC].map((w) => share(w.line!));
+    expect(a).toBeLessThan(1 / 3);
+    expect(b).toBeGreaterThan(1 / 3);
+    expect(b).toBeLessThan(2 / 3);
+    expect(c).toBeGreaterThan(2 / 3);
+    expect(WEHBE.II.line).toBe(WEHBE.IB.line);
+    expect((["IA", "IB", "IC", "II", "III"] as const).map((k) => (WEHBE[k].sublux ?? 0) > 0)).toEqual([false, false, false, true, false]);
+    for (const k of ["IA", "IB", "IC", "II", "III"] as const) expect(wehbeFracture("L", k)[0].fragments.filter((f) => f.tint)).toHaveLength(1);
+  });
+  it("Habermeyer 分類: 棘上筋腱は 2・4 群、肩甲下筋腱は 3・4 群で切れる", () => {
+    const stages = scenarioStages(SCENARIO_BY_ID["habermeyer-classification"]);
+    const torn = (kind: string) => stages.map((x) => !!x.jointLigaments!.find((l) => l.kind === kind)!.torn);
+    expect(torn("supraspinatus")).toEqual([false, false, true, false, true]);
+    expect(torn("subscapularis")).toEqual([false, false, false, true, true]);
+    expect(stages.map((x) => x.jointLigaments!.find((l) => l.kind === "bicepsPulley")!.pulley)).toEqual([0, 1, 2, 3, 4]);
   });
 });

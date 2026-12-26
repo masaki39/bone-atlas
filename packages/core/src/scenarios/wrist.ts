@@ -1,3 +1,4 @@
+import { type WehbeType, wehbeFracture } from "../fracture";
 import { rheumatoidThumb, type RheumatoidThumbType } from "../fracture";
 import { doyleFracture, type DoyleType } from "../fracture";
 import { nalebuffFinger, type NalebuffStage } from "../swanNeck";
@@ -307,6 +308,8 @@ const MALLET: SceneSpec = { soft: none, jointLigaments: [{ kind: "terminalExtens
 const HOOD_FOCUS = ["central_slip3_L", "finger2_pip_L", "finger2_dip_L", "mallet_joint_L"];
 const swanFinger = (stage: NalebuffStage): SceneSpec => ({ soft: none, backUp: true, ...nalebuffFinger("L", stage) });
 const doyle = (type?: DoyleType): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L", doyle: type ?? "intact" }], ...(type && { fractures: doyleFracture("L", type) }) });
+/** 骨性槌指の Wehbé–Schneider 分類 (腱と皮膚は Doyle 分類の IV 型と同じ描き方) */
+const wehbe = (type: WehbeType): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "terminalExtensor", side: "L", doyle: type === "III" ? "IVA" : type === "II" ? "IVC" : "IVB" }], fractures: wehbeFracture("L", type) });
 const raThumb = (type: RheumatoidThumbType): SceneSpec => ({ soft: none, showResected: false, fractures: rheumatoidThumb("L", type) });
 const hood = (pip: number, dip: number, state: { torn?: boolean; swollen?: boolean } = {}): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "extensorHood", side: "L", ...state }], fractures: [indexFingerPosture("L", { pip, dip })] });
 const malletBroken: SceneSpec = { ...MALLET, fractures: malletFracture("L", { flexion: 32, gap: 1.8, sublux: 1 }) };
@@ -5202,6 +5205,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the injury",
       afterLabel: "Type IV-C: over 50% of the joint",
       assumptions: ["The types are shown side by side; they do not follow one another", "How far the fingertip droops (28–40°), the shape and displacement of the fragments, and the palmar shift of the distal phalanx in type IV-C (1.8 mm)", "The position and thickness of the skin and the width of the wounds in types II and III. Only a dorsal strip of skin is drawn, without the nail", "Type IV-A is drawn on an adult bone with an estimated growth plate level"],
+    },
+  },
+  {
+    id: "wehbe-schneider-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "wrist",
+    classification: true,
+    name_ja: "Wehbé–Schneider 分類 (骨性槌指、左の示指)",
+    name_en: "Wehbé–Schneider classification of bony mallet finger (left index)",
+    summary: "腱に引かれて末節骨の付け根がはがれる骨性槌指を、関節のずれと骨片の大きさで分ける。親指の側から見た図で、赤が伸筋腱、肌色の帯が指の背側の皮膚、黄色が腱の付いた骨片。",
+    points: ["I 型: DIP 関節のずれ (亜脱臼) がない", "II 型: DIP 関節の亜脱臼がある", "III 型: 子どもの骨端・骨端線の損傷", "それぞれを骨片の大きさで分ける。A は関節面の 1/3 未満、B は 1/3〜2/3、C は 2/3 を超える", "図の II 型は B の大きさの骨片で示した", "腱だけの断裂と、傷の開いた槌指はこの分類に入らない。それらは Doyle 分類で分ける"],
+    groups: GROUPS,
+    focus: MALLET_FOCUS,
+    hidden: MALLET_HIDDEN,
+    view: "left",
+    measures: [],
+    before: doyle(),
+    steps: () => (["IA", "IB", "IC", "II"] as const).map(wehbe),
+    after: wehbe("III"),
+    stepLabels: ["I 型 A: 1/3 未満", "I 型 B: 1/3〜2/3", "I 型 C: 2/3 超", "II 型: 亜脱臼 (B の大きさ)", "III 型: 骨端線の損傷"],
+    beforeLabel: "けがの前",
+    afterLabel: "III 型: 骨端線の損傷",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨片の割合は A 22%、B 50%、C 75% として描いた。骨片のずれと、指先が曲がる角度 (26〜32°)", "II 型で末節骨が手のひらの側へずれる量 (2.2 mm)", "皮膚の位置と厚さ。背側の帯だけを描き、爪は描いていない", "III 型も大人の骨で描き、骨端線の高さは推定した"],
+    en: {
+      name: "Wehbé–Schneider classification of bony mallet finger (left index)",
+      summary: "Bony mallet finger, in which the tendon pulls off the base of the distal phalanx, is divided by whether the joint has shifted and by the size of the fragment. Seen from the thumb side: the extensor tendon is red, the skin on the back of the finger is the flesh-colored band, and the bone fragment that carries the tendon is yellow.",
+      points: ["Type I: no subluxation of the DIP joint", "Type II: the DIP joint is subluxated", "Type III: injury to the epiphysis or growth plate in a child", "Each is divided by fragment size: A less than a third of the joint surface, B one to two thirds, and C more than two thirds", "Type II is drawn here with a fragment of size B", "Tendon-only ruptures and open injuries are not covered; the Doyle classification is used for those"],
+      steps: ["Type I, A: under one third", "Type I, B: one to two thirds", "Type I, C: over two thirds", "Type II: subluxation (size B)", "Type III: growth plate"],
+      beforeLabel: "Before the injury",
+      afterLabel: "Type III: growth plate",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The fragments are drawn with 22% (A), 50% (B) and 75% (C) of the joint surface. How far they move and how far the fingertip droops (26–32°)", "The palmar shift of the distal phalanx in type II (2.2 mm)", "The position and thickness of the skin. Only a dorsal strip is drawn, without the nail", "Type III is drawn on an adult bone with an estimated growth plate level"],
     },
   },
   {
