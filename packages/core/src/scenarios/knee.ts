@@ -5848,7 +5848,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     name_ja: "ICRS 分類 (軟骨の傷、左膝の内側顆)",
     name_en: "ICRS classification of cartilage lesions (medial femoral condyle, left knee)",
     summary: "軟骨の傷を、軟骨の厚さのどこまで及ぶかで 1〜4 に分ける。体重がかかる内側顆を前額断で拡大した図で、水色が軟骨、茶色が骨。",
-    points: ["グレード 1: 表面だけの傷。浅いへこみや、細かいひび", "グレード 2: 傷が軟骨の厚さの 50% に届かない", "グレード 3: 傷が厚さの 50% を超え、骨のすぐ上の石灰化した層まで届くこともある", "グレード 4: 軟骨の厚さがすべて失われる", "Outerbridge 分類は II と III を深さではなく広さで分ける。境は 1.5 cm とする文献と 1.25 cm とする文献があり、使うときは定義を書く", "MRI では見落とすことがある。滑車の軟骨を関節鏡と比べた調査では、横断像で見つかったのは 55%、グレード 3・4 に限っても 61% だった"],
+    points: ["グレード 1: 表面だけの傷。浅いへこみや、細かいひび", "グレード 2: 傷が軟骨の厚さの 50% に届かない", "グレード 3: 傷が厚さの 50% を超え、骨のすぐ上の石灰化した層まで届くこともある", "グレード 4: 軟骨の厚さがすべて失われる", "Outerbridge 分類は II と III を深さではなく広さで分ける。境は 1.5 cm とする文献と 0.5 インチ (約 1.3 cm) とする文献があり、使うときは定義を書く", "MRI では見落とすことがある。滑車の軟骨を関節鏡と比べた調査では、横断像で見つかったのは 55%、グレード 3・4 に限っても 61% だった"],
     groups: ["femur"],
     focus: ICRS_FOCUS,
     hidden: OCD_HIDDEN,
@@ -5865,7 +5865,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "ICRS classification of cartilage lesions (medial femoral condyle, left knee)",
       summary: "Cartilage lesions are graded from 1 to 4 by how far they reach through the thickness of the cartilage. An enlarged coronal section of the weight-bearing medial condyle; blue is cartilage and tan is bone.",
-      points: ["Grade 1: only the surface is affected, with shallow indentations or fine cracks", "Grade 2: the lesion reaches less than 50% of the cartilage depth", "Grade 3: the lesion reaches more than 50% of the depth and may extend down to the calcified layer just above the bone", "Grade 4: the full thickness of the cartilage is lost", "The Outerbridge classification separates grades II and III by width, not depth. Some papers use a 1.5 cm limit and others 1.25 cm, so state the definition used", "MRI can miss lesions. Compared with arthroscopy of the trochlea, axial images detected 55% of lesions, and 61% of grade 3 and 4 lesions"],
+      points: ["Grade 1: only the surface is affected, with shallow indentations or fine cracks", "Grade 2: the lesion reaches less than 50% of the cartilage depth", "Grade 3: the lesion reaches more than 50% of the depth and may extend down to the calcified layer just above the bone", "Grade 4: the full thickness of the cartilage is lost", "The Outerbridge classification separates grades II and III by width, not depth. Some papers use a 1.5 cm limit and others 0.5 inch (about 1.3 cm), so state the definition used", "MRI can miss lesions. Compared with arthroscopy of the trochlea, axial images detected 55% of lesions, and 61% of grade 3 and 4 lesions"],
       steps: ["Grade 1: surface only", "Grade 2: under 50%", "Grade 3: over 50%", "Grade 4: full thickness"],
       beforeLabel: "Normal cartilage",
       afterLabel: "Grade 4: full thickness",

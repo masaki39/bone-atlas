@@ -620,7 +620,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     name_ja: "AO/OTA 分類 (上腕骨骨幹部骨折 12、左)",
     name_en: "AO/OTA classification of humeral shaft fractures (12, left)",
     summary: "上腕骨の骨幹部の骨折を、骨片の数と、主な骨片どうしが接するかどうかで分ける (2018 年版)。左の上腕を前から見た図で、色の付いた所が間の骨片。",
-    points: ["A (単純): 骨折線が 1 本。A1 はらせん、A2 は 30° 以上傾く斜骨折、A3 は傾きが 30° 未満の横骨折", "B (楔): 間に骨片があるが、整復すると主な骨片どうしが接する。B2 は楔が 1 つ、B3 は楔が割れる", "C (多骨片): 整復しても、主な骨片どうしが接しない。C2 は間の骨片が 1 つの分節骨折、C3 は間の骨片が割れる", "フィンランドの 1 施設の 872 例では、A が 51%、B が 39%、C が 10% だった"],
+    points: ["A (単純): 骨折線が 1 本。A1 はらせん、A2 は 30° 以上傾く斜骨折、A3 は傾きが 30° 未満の横骨折", "B (楔): 間に骨片があるが、整復すると主な骨片どうしが接する。B2 は楔が 1 つ、B3 は楔が割れる", "C (多骨片): 整復しても、主な骨片どうしが接しない。C2 は間の骨片が 1 つの分節骨折、C3 は間の骨片が割れる", "フィンランドの 1 施設の 872 例では、A が 51%、B が 39%、C が 10% だった。1,912 例のまとめでは 44%、29%、28% で、報告による差が大きい"],
     groups: SHAFT_GROUPS,
     hidden: SHAFT_HIDDEN,
     focus: ["humeral_shaft_plate1_L", "humeral_shaft_plate10_L", "humeral_shaft_prox_L"],
@@ -636,7 +636,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "AO/OTA classification of humeral shaft fractures (12, left)",
       summary: "Humeral shaft fractures are divided by the number of fragments and by whether the main fragments still touch (2018 revision). The left upper arm is seen from the front; the fragments in between are colored.",
-      points: ["A (simple): a single fracture line. A1 is spiral, A2 is oblique at 30° or more, and A3 is transverse, at less than 30°", "B (wedge): there is a fragment in between, but the main fragments touch once reduced. B2 has one intact wedge; in B3 the wedge is broken", "C (multifragmentary): the main fragments do not touch even after reduction. C2 is segmental with one intact piece in between; in C3 that piece is broken", "In 872 fractures from one Finnish center, 51% were type A, 39% type B and 10% type C"],
+      points: ["A (simple): a single fracture line. A1 is spiral, A2 is oblique at 30° or more, and A3 is transverse, at less than 30°", "B (wedge): there is a fragment in between, but the main fragments touch once reduced. B2 has one intact wedge; in B3 the wedge is broken", "C (multifragmentary): the main fragments do not touch even after reduction. C2 is segmental with one intact piece in between; in C3 that piece is broken", "In 872 fractures from one Finnish center, 51% were type A, 39% type B and 10% type C. In a review of 1,912 fractures the shares were 44%, 29% and 28%, so reports differ widely"],
       steps: ["A1: spiral", "A2: oblique (30° or more)", "A3: transverse (under 30°)", "B2: intact wedge", "B3: fragmentary wedge", "C2: intact segmental", "C3: fragmentary segmental"],
       beforeLabel: "Before the fracture",
       afterLabel: "C3: fragmentary segmental",
