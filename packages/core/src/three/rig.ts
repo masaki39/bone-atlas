@@ -14,7 +14,8 @@ const LIMB_GROUPS = new Set(["femur", "leg", "foot", "shoulder", "forearm", "han
  * 骨格の階層。各椎骨は下位の骨に椎間関節 (回転中心 = 椎間板中心) でつながる。
  *
  *   root ─ femur_R / femur_L / 下腿の骨
- *        └ pelvis (股関節軸まわりに回る) ─ hip_R / hip_L / sacrum
+ *        └ pelvis (股関節軸まわりに回る) ─ hip_R / hip_L
+ *            └ sacral (寛骨に対する仙骨の向き。PI を変えるときだけ回る) ─ sacrum
  *            └ J[L5] (L5/S1 関節) ─ I[L5] (L5 の atlas 座標系) ─ L5
  *                                   └ O[L5] (骨切りの回転) ─ U[L5] ─ L5 の上半分
  *                                                                └ J[L4] ─ …
@@ -23,6 +24,9 @@ const LIMB_GROUPS = new Set(["femur", "leg", "foot", "shoulder", "forearm", "han
  */
 export class Rig {
   readonly pelvis = new THREE.Group();
+  /** 仙骨と背骨を載せる。S1 上終板の中央まわりに回す */
+  private readonly sacral = new THREE.Group();
+  private readonly s1: THREE.Vector3 | null;
   private readonly joints = new Map<string, THREE.Group>();
   private readonly inner = new Map<string, THREE.Group>();
   private readonly osteo = new Map<string, THREE.Group>();
@@ -37,11 +41,15 @@ export class Rig {
     this.root = root;
     this.pelvis.name = "pelvis-segment";
     root.add(this.pelvis);
+    this.sacral.name = "sacral-segment";
+    this.pelvis.add(this.sacral);
+    const [ant, post] = ["S1_sup_ant", "S1_sup_post"].map((id) => (atlas.landmarks.has(id) ? new THREE.Vector3(...atlas.point(id)) : null));
+    this.s1 = ant && post && ant.add(post).multiplyScalar(0.5);
 
     const jointInfo = new Map((atlas.manifest.joints ?? []).map((j) => [j.id, j]));
     for (const v of [...VERTEBRAE].reverse()) {
       const lower = below(v)!;
-      const parent = lower === "sacrum" ? this.pelvis : this.upper.get(lower)!;
+      const parent = lower === "sacrum" ? this.sacral : this.upper.get(lower)!;
       const pivot = new THREE.Vector3(...(jointInfo.get(v)?.pivot ?? atlas.point(`${v}_body_center`)));
       const J = new THREE.Group();
       const I = new THREE.Group();
@@ -77,6 +85,7 @@ export class Rig {
   /** 骨のメッシュ・ランドマークを置くグループ (その骨の atlas 座標系)。 */
   frameOf(bone: string): THREE.Object3D {
     if (this.inner.has(bone)) return this.inner.get(bone)!;
+    if (bone === "sacrum") return this.sacral;
     const group = this.atlas.bones.get(bone)?.group;
     return group && LIMB_GROUPS.has(group) ? this.root : this.pelvis;
   }
@@ -95,6 +104,9 @@ export class Rig {
   /** ポーズを当てる (指定のない関節は中立に戻る)。 */
   applyPose(pose: Pose): void {
     this.pelvis.rotation.set(THREE.MathUtils.degToRad(pose.pelvicTilt ?? 0), 0, 0);
+    this.sacral.rotation.set(THREE.MathUtils.degToRad(pose.pelvicIncidence ?? 0), 0, 0);
+    this.sacral.position.set(0, 0, 0);
+    if (this.s1 && pose.pelvicIncidence) this.sacral.position.copy(this.s1).sub(this.s1.clone().applyQuaternion(this.sacral.quaternion));
     for (const v of VERTEBRAE) this.applyJoint(v, pose.joints?.[v] ?? {});
   }
 
