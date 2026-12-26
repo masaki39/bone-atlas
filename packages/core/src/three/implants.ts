@@ -1,5 +1,5 @@
 import { grafSection, type GrafType } from "../graf";
-import { canalSection, CUFF_Z, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
+import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
 import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
@@ -549,6 +549,7 @@ export class Implants {
     retinaculum: new THREE.MeshStandardMaterial({ color: 0xdfe6ea, roughness: 0.6, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false }), // 中の神経が見えるように透かす
     plantar: MATERIALS.plantar(),
     coalition: MATERIALS.coalition(),
+    duraEdge: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.8 }),
     csf: new THREE.MeshStandardMaterial({ color: 0x9fd3ee, roughness: 0.8 }),
     rootlet: new THREE.MeshStandardMaterial({ color: 0x6f6a78, roughness: 0.8 }),
     thickFlavum: new THREE.MeshStandardMaterial({ color: 0xc47a3a, roughness: 0.8 }),
@@ -1516,6 +1517,8 @@ export class Implants {
         return this.addCanalSection(ctx, spec.grade);
       case "foramenSection":
         return this.addForamenSection(ctx, spec.grade);
+      case "bilskySection":
+        return this.addBilskySection(ctx, spec.grade);
       case "grafSection":
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
@@ -5199,6 +5202,24 @@ export class Implants {
       { shapes: [s.flavum], material: this.materials.thickFlavum },
       { shapes: [s.sac], material: s.rootlets.length ? this.materials.csf : this.materials.rootlet },
       { shapes: dots, material: this.materials.rootlet },
+    ]);
+  }
+
+  /** T10 の輪切り。シナリオの section (T10_canal_ant の 4 mm 下) に合わせる */
+  private addBilskySection(ctx: SceneContext, grade: BilskyGrade): void {
+    const at = ctx.atlas.landmarks.get("T10_canal_ant")?.position;
+    if (!at) return;
+    const s = bilskySection(grade);
+    const y = at[1] + BILSKY_OFFSET;
+    const axes: [THREE.Vector3, THREE.Vector3] = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)];
+    // 骨の切り口は面の 0.15 mm 下に張られるので、骨の中の腫瘍はそれより上に重ねる
+    this.addPlanar(ctx, "T10", "bilsky-bone", new THREE.Vector3(0, y + 0.05, 0), axes, [{ shapes: [s.inBone], material: this.materials.tumor }]);
+    this.addPlanar(ctx, "T10", "bilsky-section", new THREE.Vector3(0, y, 0), axes, [
+      { shapes: [s.canal], material: this.materials.fat },
+      { shapes: s.tumor.length ? [s.tumor] : [], material: this.materials.tumor },
+      { shapes: [s.dura], material: this.materials.duraEdge },
+      { shapes: s.csf.length ? [s.csf] : [], material: this.materials.csf },
+      { shapes: [s.cord], material: this.materials.rootlet },
     ]);
   }
 

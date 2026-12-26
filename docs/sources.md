@@ -1452,7 +1452,7 @@
 | 同 頻度と合併 | 1/13.5 万〜1/5 万の出生。脛骨の短縮と前内側への曲がり、膝の外反、十字靱帯の形成不全、足根骨の癒合、外側列の欠損。足の変形と脚長差は腓骨の残り方では決まらない | 一致 (全文) | [PMC8229539](https://pmc.ncbi.nlm.nih.gov/articles/PMC8229539/)・[PMC4902376](https://pmc.ncbi.nlm.nih.gov/articles/PMC4902376/) | `fibular-hemimelia-classification` |
 | 同 図の形 | 腓骨の長さ 84%、欠損 40%、脛骨の短縮 8・16・30 mm、外反 0・4・14°、足の外反 0・8・16° と尖足 18° | 推定 | — | `fibular-hemimelia-classification` |
 | 裂手 | 9 万人の出生に 1 人、常染色体顕性、裂足や症候群の合併、すき間の両わきの合指と横向きの骨、Flatt の言葉 | 一致 (全文) | [PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/)・[PMC11773466](https://pmc.ncbi.nlm.nih.gov/articles/PMC11773466/) | `cleft-hand` |
-| 裂手の Manske–Halikis 分類 | 母指と示指の間の広さで I〜V に分ける | 一致 (検索の抜粋。原典は未照合) | [PMC6900689](https://pmc.ncbi.nlm.nih.gov/articles/PMC6900689/)・[PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/) | `cleft-hand` |
+| 裂手の Manske–Halikis 分類 | 母指と示指の間の広さで I〜V に分ける | 一致 (全文、PMC12636829。母指と示指の間の状態を重くみて分ける。5 つの型の内訳は検索の抜粋。原典は未照合) | [PMC6900689](https://pmc.ncbi.nlm.nih.gov/articles/PMC6900689/)・[PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/) | `cleft-hand` |
 | 裂手の手術 | 変形の進行・使えない第1指間・母指の欠損で考える。Snow–Littler 法は中指の列を除き、示指を中指の中手骨へ移して第1指間を広げる。皮弁の壊死を減らす三浦法・Upton の変法 | 一致 (全文) | [PMC12636829](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636829/)・[PMC11773466](https://pmc.ncbi.nlm.nih.gov/articles/PMC11773466/) | `cleft-hand-reconstruction` |
 | 同 靱帯の作り直しと回旋の注意 | 示指と環指の間の靱帯を作り直す。鋼線で回旋を防ぐ | 靱帯を作り直して指が再び開くのを防ぐことは検索の抜粋で一致。鋼線で回旋を防ぐことは未照合 | [Indian J Plast Surg 2022](https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0042-1750373) | `cleft-hand-reconstruction` |
 | 裂手の図の形 | 残る底の長さ、指の傾き、切る高さ、鋼線の本数と向き | 推定 | — | `cleft-hand` `cleft-hand-reconstruction` |
@@ -1523,7 +1523,7 @@
 | Johnson–Strom 分類 | 1〜4 期、4 期は Myerson の追加、期ごとの治療、2020 年からの名前 | 期の定義と治療は一致 (全文)。2020 年からの分け方は抜粋。原著 (Johnson・Strom 1989) は未照合 | [PMC4367001](https://pmc.ncbi.nlm.nih.gov/articles/PMC4367001/)・[PMC13490137](https://pmc.ncbi.nlm.nih.gov/articles/PMC13490137/) | `johnson-strom-classification` |
 | 手首の関節症・滑車・人工膝関節の上の骨折・扁平足の分類の図の形 | 骨の動く量、溝の盛り上がりと内側の面の低さ、部品が離れる量、傷んだ面の範囲 | 推定 | — | `watson-slac-classification` `dejour-classification` `lewis-rorabeck-classification` `johnson-strom-classification` |
 | AO 分類 (13 上腕骨遠位) | A・B・C の分け方と 9 つの群、5 人・105 件での一致 (κ 0.342 と 0.584) | 3 つの型と一致の値は一致 (全文)。9 つの群の内訳は 2018 年版の原文が未照合 | [PMC11258849](https://pmc.ncbi.nlm.nih.gov/articles/PMC11258849/) | `distal-humerus-ao-classification` |
-| Thompson–Epstein 分類 | I〜V 型。IV 型は寛骨臼の底の骨折、V 型は骨頭の骨折 | 一致 (抜粋)。IV 型を別の意味で書いた論文もある。原著 (Thompson・Epstein 1951) は未照合 | [PMC9002077](https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/)・[PMC9925505](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925505/)・[PMC6159191](https://pmc.ncbi.nlm.nih.gov/articles/PMC6159191/) | `thompson-epstein-classification` |
+| Thompson–Epstein 分類 | I〜V 型。IV 型は寛骨臼の底の骨折、V 型は骨頭の骨折 | 一致 (全文、PMC9002077 に 5 つの型の定義がある)。IV 型を別の意味で書いた論文もある。原著 (Thompson・Epstein 1951) は未照合 | [PMC9002077](https://pmc.ncbi.nlm.nih.gov/articles/PMC9002077/)・[PMC9925505](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925505/)・[PMC6159191](https://pmc.ncbi.nlm.nih.gov/articles/PMC6159191/) | `thompson-epstein-classification` |
 | Brodsky 分類 | 1・2・3A・3B 型の場所、頻度 (83%・9% と、総説の 60%・30〜35%・9%・2%) | 場所と頻度は一致 (全文)。総説の頻度は孫引き。原著 (Brodsky) は未照合 | [PMC10609890](https://pmc.ncbi.nlm.nih.gov/articles/PMC10609890/)・[PMC8957099](https://pmc.ncbi.nlm.nih.gov/articles/PMC8957099/)・[PMC3733018](https://pmc.ncbi.nlm.nih.gov/articles/PMC3733018/) | `brodsky-classification` |
 | Felix 分類 | I〜IV 型、A・B・C、型ごとの治療 | 一致 (全文)。IV 型を術中の骨折と書く総説があるが、脛骨粗面とした。原著 (Felix 1997) は未照合 | [PMC13663587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13663587/)・[PMC13609320](https://pmc.ncbi.nlm.nih.gov/articles/PMC13609320/) | `felix-classification` |
 | Patte 分類 | 1〜3 期の断端の位置、2・3 期と治りにくさ、断裂の大きさと脂肪変性の関係 | 一致 (全文)。1・2 期で差がないとする研究 (PMC6114704) もある。原著 (Patte 1990) は未照合 | [PMC13720693](https://pmc.ncbi.nlm.nih.gov/articles/PMC13720693/)・[PMC6114704](https://pmc.ncbi.nlm.nih.gov/articles/PMC6114704/)・[PMC6927200](https://pmc.ncbi.nlm.nih.gov/articles/PMC6927200/) | `patte-classification` |
@@ -1631,7 +1631,7 @@
 | 母指リウマチの Nalebuff 分類 | I〜VI 型の、傷む関節と形。II 型は認めない説明もある | 一致 (抜粋)。I 型の形と頻度、IV 型の尺側の不安定性、6 型であることは論文の本文でも確認。原著は未照合 | [Epomedicine](https://epomedicine.com/medical-students/rheumatoid-thumb-nalebuff-classification/) [PMC12796102](https://pmc.ncbi.nlm.nih.gov/articles/PMC12796102/) | `nalebuff-thumb-classification` |
 | Stulberg・母指の Nalebuff の図の形 | 骨頭と臼蓋の変形の量、関節の角度とずれ、溶けた骨の量 | 推定 | — | `stulberg-classification` `nalebuff-thumb-classification` |
 | すべり角の分類 | 軽度 30° 未満、中等度 30〜50°、重度 50° 超 (60° を境にする論文もある) | 一致 (全文)。50° を境にする論文と 60° を境にする論文がある。1967 年の原著は未照合 | [PMC8071605](https://pmc.ncbi.nlm.nih.gov/articles/PMC8071605/) [PMC7234041](https://pmc.ncbi.nlm.nih.gov/articles/PMC7234041/) | `slip-angle-classification` |
-| すべり角の測り方 | 開排位の側面像で測り、反対側の値を引く | 一致 (抜粋) | [Wikipedia](https://en.wikipedia.org/wiki/Southwick_angle) [PMC7234041](https://pmc.ncbi.nlm.nih.gov/articles/PMC7234041/) | `slip-angle-classification` |
+| すべり角の測り方 | 開排位の側面像で測り、反対側の値を引く | 開排位の側面像で測ることと、30°・50° で分けることは一致 (全文、PMC7234041)。反対側の値を引くことは抜粋 | [Wikipedia](https://en.wikipedia.org/wiki/Southwick_angle) [PMC7234041](https://pmc.ncbi.nlm.nih.gov/articles/PMC7234041/) | `slip-angle-classification` |
 | 軽いすべりとインピンジメント | 軽度でも起こることがある | 一致 (全文) | [PMC8071605](https://pmc.ncbi.nlm.nih.gov/articles/PMC8071605/) | `slip-angle-classification` |
 | Watanabe 分類 | I 型は全体、II 型は 80% まで、III 型は後方の付着がなく Wrisberg 靱帯だけ。III 型がなかった報告もある | 一致 (全文)。1969 年の原著は未照合 | [PMC7550551](https://pmc.ncbi.nlm.nih.gov/articles/PMC7550551/) | `watanabe-classification` |
 | すべり角・Watanabe の図の形 | 選んだ角度、下へのすべりの割合、II 型の欠けた範囲、付着の帯、後角のずれと靱帯の通り道 | 推定 | — | `slip-angle-classification` `watanabe-classification` |
@@ -1661,6 +1661,10 @@
 | Wehbé–Schneider・Habermeyer の図の形 | 骨片の割合 (22・50・75%) とずれ、靱帯の通り道、長頭腱がずれる量 | 推定 | — | `wehbe-schneider-classification` `habermeyer-classification` |
 | Graf 分類の角度 | I α 60° 以上、IIa・IIb 50〜59° (3 か月で分ける)、IIc 43〜49° で β 77° 未満、D 43〜49° で β 77° 超、III・IV 43° 未満 (III は軟骨の屋根が上へ、IV は下へ) | 一致 (全文 2 本)。Graf の原著は未照合。II 型の β 角は、55° 超とする表と 55° 未満とする表がある | [PMC3965765](https://pmc.ncbi.nlm.nih.gov/articles/PMC3965765/) [PMC8264809](https://pmc.ncbi.nlm.nih.gov/articles/PMC8264809/) | `graf-classification` |
 | Graf 分類の図の形 | 範囲の中で選んだ角度、骨頭のずれ、軟骨の屋根と関節唇の形 | 推定 | — | `graf-classification` |
+| Bilsky 分類 (ESCC スケール) の定義 | 0 骨だけ、1a 硬膜管の変形なし、1b 変形するが脊髄に触れない、1c 触れるが圧迫なし、2 圧迫するが脳脊髄液が見える、3 見えない | 一致 (全文 2 本)。Bilsky の原著は抄録だけ | [PMC5415159](https://pmc.ncbi.nlm.nih.gov/articles/PMC5415159/)・[PMC5895138](https://pmc.ncbi.nlm.nih.gov/articles/PMC5895138/) | `bilsky-classification` |
+| Bilsky 分類の読み手の一致と麻痺 | 467 人を外科医 3 人が読み κ = 0.89 (0.86〜0.91)。T3〜L5 では 1c 以上の半数以上が ASIA D 以下の麻痺 | 一致 (全文)。抄録の κ は 0.90 で、本文の値を使った。対象は 1b 以上の人だけ | [PMC5895138](https://pmc.ncbi.nlm.nih.gov/articles/PMC5895138/) | `bilsky-classification` |
+| 圧迫の強さと治療 | 効きやすい腫瘍はどのグレードも通常の放射線治療、効きにくい腫瘍は軽度なら定位照射、高度 (2・3) なら分離手術と定位照射 | 一致 (全文) | [PMC9208034](https://pmc.ncbi.nlm.nih.gov/articles/PMC9208034/) | `bilsky-classification` |
+| Bilsky 分類の図の形 | 腫瘍・硬膜管・脊髄の大きさ、押されて下がる距離 | 推定 | — | `bilsky-classification` |
 
 ## 作者が確認した推定値
 
