@@ -1,3 +1,4 @@
+import { SLIP_ANGLES, slipSeverity } from "../src/fracture";
 import { RHEUMATOID_THUMB, rheumatoidThumb, STULBERG, stulbergHip } from "../src/fracture";
 import { DOYLE, doyleFracture } from "../src/fracture";
 import { NALEBUFF, nalebuffFinger, fingerBetween, fingerPosture } from "../src/swanNeck";
@@ -793,5 +794,16 @@ describe("型を並べる分類", () => {
     expect(Object.entries(RHEUMATOID_THUMB).filter(([, v]) => v.cmc > 0).map(([k]) => k)).toEqual(["II", "III", "VI"]);
     // 骨が溶けるのは VI 型だけ
     for (const type of ["I", "II", "III", "IV", "V", "VI"] as const) expect(rheumatoidThumb("L", type).flatMap((f) => f.fragments).filter((f) => f.removed)).toHaveLength(type === "VI" ? 2 : 0);
+  });
+  it("すべり角の分類: 角度は 30° と 50° の境目の間にあり、大腿骨は動かない", () => {
+    expect(SLIP_ANGLES.mild).toBeLessThan(30);
+    expect(SLIP_ANGLES.moderate).toBeGreaterThan(30);
+    expect(SLIP_ANGLES.moderate).toBeLessThan(50);
+    expect(SLIP_ANGLES.severe).toBeGreaterThan(60);
+    const at = (id: string, angle: number) => posedLookup(atlas, {}, [], [slipSeverity("L", angle)])(id)!;
+    expect(at("greater_trochanter_L", 65)).toEqual(at("greater_trochanter_L", 0));
+    // 骨端は後ろへ、下へ
+    expect(at("femoral_head_apex_L", 65)[2]).toBeLessThan(at("femoral_head_apex_L", 0)[2] - 10);
+    expect(at("femoral_head_apex_L", 65)[1]).toBeLessThan(at("femoral_head_apex_L", 0)[1]);
   });
 });

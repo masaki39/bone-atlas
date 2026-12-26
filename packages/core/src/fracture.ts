@@ -640,6 +640,14 @@ export function slippedEpiphysis(side: Side, m: { posterior?: number; inferior?:
   };
 }
 
+/** 骨端のすべり角 (Southwick、度) の分類の例。角度の境目は 30° と 50° */
+export const SLIP_ANGLES = { mild: 20, moderate: 40, severe: 65 } as const;
+/** すべり角の分類。大腿骨を止めて、骨端を後ろへ angle 度、下へその 1/4 すべらせる (下への割合は推定) */
+export function slipSeverity(side: Side, angle: number): FractureSpec {
+  const [neck, head] = slippedEpiphysis(side, { posterior: angle, inferior: angle / 4 }).fragments;
+  return { bone: `femur_${side}`, osteotomy: true, fragments: [{ planes: neck.planes }, { planes: [], pivot: head.pivot, rotate: head.rotate, tint: HERRING_TINT }] };
+}
+
 /** 骨幹部骨折の高さ (局所座標 u) と、内側の楔状骨片の頂点 (l) */
 const SHAFT_LEVEL = -160;
 const WEDGE_APEX = -1;

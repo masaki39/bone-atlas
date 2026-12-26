@@ -2061,6 +2061,7 @@ export class Implants {
       case "mpflGraft":
         return this.addMpflGraft(ctx, spec.side);
       case "menisci":
+        if (spec.watanabe) return this.addWatanabe(ctx, spec.side, spec.watanabe);
         return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null, !!spec.calcified);
       case "eminenceTunnel":
       case "eminenceSuture":
@@ -7424,6 +7425,61 @@ export class Implants {
         patch(-DISCOID_ARC, DISCOID_ARC, inner, one, this.materials.tornMeniscus);
         patch(DISCOID_ARC, 24 - DISCOID_ARC, zero, one, this.materials.tornMeniscus);
       }
+    }
+    this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
+  }
+
+  /**
+   * 外側円板状半月の Watanabe 分類 (内側半月板は正常)。complete: 関節面をすべておおう円板、incomplete: 内側が三日月形に欠け、約 8 割をおおう、
+   * wrisberg: 形は正常に近いが後ろの付着がなく、後角が前へずれて Wrisberg 靱帯だけでつながる。欠け方・後ろの付着の帯・ずれの量は推定
+   */
+  private addWatanabe(ctx: SceneContext, side: Side, type: "none" | "complete" | "incomplete" | "wrisberg"): void {
+    const medial = this.meniscusRim(ctx, "medial", side);
+    const lateral = this.meniscusRim(ctx, "lateral", side);
+    const point = this.discoidPoint(ctx, side);
+    if (!medial.length || !lateral.length || !point) return;
+    const g = new THREE.Group();
+    g.name = `watanabe-${side}`;
+    const up = (x: number) => new THREE.Vector3(0, x, 0);
+    const center = point(0, 1, 0);
+    const lateralUnit = new THREE.Vector3(point(1, 0, 0).x - center.x, 0, 0).normalize();
+    g.add(new THREE.Mesh(meniscusWedge(medial, 0, 1), this.materials.meniscus));
+    if (type === "none") g.add(new THREE.Mesh(meniscusWedge(lateral, 0, 1), this.materials.meniscus));
+    // t は 1 が外側、7 が前、13 が内側、19 が後ろ
+    const [across, n] = [10, 120];
+    const cell = (t: number, i: number, level: number) => {
+      const phi = ((t - 13) * Math.PI) / 12;
+      // 内側の縁を、中心の外にある円でえぐる (半径 1 の円板で、中心から 1.65・半径 1.3)
+      const cut = type === "incomplete" && Math.cos(phi) > 0.616 ? 1.65 * Math.cos(phi) - Math.sqrt(Math.max(0, 1.69 - (1.65 * Math.sin(phi)) ** 2)) : 1;
+      return point(t, 1 - cut + (cut * i) / across, level);
+    };
+    if (type === "complete" || type === "incomplete") {
+      const rings = Array.from({ length: n + 1 }, (_, k) => {
+        const t = (24 * k) / n;
+        return [...Array.from({ length: across + 1 }, (_, i) => cell(t, i, 0)), ...Array.from({ length: across + 1 }, (_, i) => cell(t, across - i, 1))];
+      });
+      g.add(new THREE.Mesh(solidBand(rings), this.materials.meniscus));
+    }
+    if (type === "wrisberg") {
+      // 後角を前へずらし、少し浮かせる。Wrisberg 靱帯は後角から後十字靱帯の後ろを通って内側顆へ上がる (大腿骨は隠してある)
+      const loose = lateral.map((r, i) => {
+        const w = THREE.MathUtils.smoothstep(i, 5.5, lateral.length - 1);
+        return { ...r, p: r.p.clone().add(new THREE.Vector3(0, 1.5 * w, 7 * w)) };
+      });
+      g.add(new THREE.Mesh(meniscusWedge(loose, 0, 1), this.materials.meniscus));
+      const end = rimAt(loose, loose.length - 1).p.clone().add(up(2.5));
+      const pcl = v3(ctx.local(`pcl_tibia_${side}`));
+      const path = new THREE.CatmullRomCurve3([end.clone().addScaledVector(lateralUnit, 3), end.clone().addScaledVector(lateralUnit, -2).add(new THREE.Vector3(0, 0.5, -1)), pcl.clone().add(new THREE.Vector3(0, 11, -1)), pcl.clone().addScaledVector(lateralUnit, -7.4).add(new THREE.Vector3(0, 19.4, 7))]);
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(path, 32, 1.7, 12), this.materials.ligament));
+    } else {
+      // 後ろの縁を脛骨につなぐ付着
+      const rings = Array.from({ length: 25 }, (_, k) => {
+        const p = point(16.2 + (6 * k) / 24, 0, 0);
+        const out = new THREE.Vector3(p.x - center.x, 0, p.z - center.z).normalize();
+        const at = (o: number, u: number) => p.clone().addScaledVector(out, o).add(up(u));
+        return [at(-0.5, 3.6), at(1.2, 3.2), at(4.2, -3), at(3.4, -5), at(1.5, -2), at(-0.5, 0.6)];
+      });
+      g.add(new THREE.Mesh(solidBand(rings), this.materials.ligament));
     }
     this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
   }

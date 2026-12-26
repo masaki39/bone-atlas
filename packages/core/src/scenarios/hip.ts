@@ -1,4 +1,4 @@
-import { stulbergHip, type StulbergClass } from "../fracture";
+import { SLIP_ANGLES, slipSeverity, stulbergHip, type StulbergClass } from "../fracture";
 import { catterallFemur, type CatterallGroup } from "../fracture";
 import { dorrFemur, type DorrType } from "../dorr";
 import { ao32Fracture, type AoShaftType } from "../fracture";
@@ -197,6 +197,7 @@ const ao32 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: [ao32Fr
 const catterall = (group: 0 | CatterallGroup): SceneSpec => ({ fractures: [catterallFemur("L", group)], soft: none });
 /** Dorr 分類 (左大腿骨)。髄腔を色で示す */
 const dorr = (type: DorrType): SceneSpec => ({ fractures: [dorrFemur("L", type)], soft: none, showResected: false });
+const slip = (angle: number): SceneSpec => ({ soft: none, fractures: [slipSeverity("L", angle)] });
 const stulberg = (type: StulbergClass): SceneSpec => ({ soft: none, fractures: stulbergHip("L", type) });
 const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
@@ -1749,6 +1750,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Slipped",
       assumptions: ["The size of the slip (45° backwards and 14° downwards, with 20° of external rotation of the leg) is chosen for illustration", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
+    },
+  },
+  {
+    id: "slip-angle-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    classification: true,
+    name_ja: "すべり角の分類 (大腿骨頭すべり症、左)",
+    name_en: "Slip angle classification of slipped capital femoral epiphysis (left)",
+    summary: "大腿骨頭すべり症を、骨端が後ろへずれた角度 (Southwick のすべり角) で軽度・中等度・重度に分ける。左の大腿骨を上から見た図で、下が前。黄色が骨端で、骨盤は隠してある。",
+    points: ["軽度: 30° 未満", "中等度: 30〜50°", "重度: 50° を超える。60° を境にする論文もある", "角度は、開排位 (カエル足) の側面像で骨端と骨幹の軸のなす角を測り、反対側の値を引いて求める", "軽いすべりでも、前に出た頸部の角が臼蓋に当たり、股関節のインピンジメントを起こすことがある", "歩けるかどうかで分ける安定型・不安定型 (Loder 分類) とは別の見方"],
+    groups: GROUPS,
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "femoral_head_center_L"],
+    hidden: ["hip_L", "hip_R", "femur_R", "sacrum"],
+    view: "superior",
+    measures: [],
+    before: slip(0),
+    steps: () => [slip(SLIP_ANGLES.mild), slip(SLIP_ANGLES.moderate)],
+    after: slip(SLIP_ANGLES.severe),
+    stepLabels: ["軽度 (20°)", "中等度 (40°)", "重度 (65°)"],
+    beforeLabel: "すべりなし",
+    afterLabel: "重度 (65°)",
+    assumptions: ["程度を並べて見せるための図で、必ずこの順に進むという意味ではない", "それぞれの角度 (20°・40°・65°) は、範囲の中から選んだ値。図の角度は骨端を回した量で、X 線で測る値とは一致しない", "下へのすべりは、後ろへのすべりの 1/4 とした", "大人の骨のモデル。骨端の境目の位置と丸みは推定。長く続いたすべりで起こる頸部の変形は描いていない"],
+    en: {
+      name: "Slip angle classification of slipped capital femoral epiphysis (left)",
+      summary: "Slipped capital femoral epiphysis is graded as mild, moderate or severe by the angle the epiphysis has slipped backward (the Southwick slip angle). The left femur is seen from above, with the front at the bottom. The epiphysis is yellow and the pelvis is hidden.",
+      points: ["Mild: less than 30°", "Moderate: 30° to 50°", "Severe: more than 50°. Some papers draw the line at 60°", "The angle between the epiphysis and the shaft is measured on the frog-leg lateral view, and the value of the other side is subtracted", "Even after a mild slip, the prominent front of the neck can hit the socket and cause impingement", "This is separate from the stable and unstable types (Loder), which depend on whether the child can walk"],
+      steps: ["Mild (20°)", "Moderate (40°)", "Severe (65°)"],
+      beforeLabel: "No slip",
+      afterLabel: "Severe (65°)",
+      assumptions: ["The grades are shown side by side; a slip does not always pass through them in order", "The angles of 20°, 40° and 65° are picked from within each range. They are the amount the epiphysis is turned and do not equal the value measured on a radiograph", "The downward slip is set to a quarter of the backward slip", "An adult bone model. The position and curve of the growth plate are estimated. Remodeling of the neck in a long-standing slip is not drawn"],
     },
   },
   {

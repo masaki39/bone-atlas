@@ -1629,6 +1629,11 @@
 | Stulberg 分類と結果 | I・II 良好、III 中間、IV・V 不良 | 一致 (全文) | [PMC10090281](https://pmc.ncbi.nlm.nih.gov/articles/PMC10090281/) | `stulberg-classification` |
 | 母指リウマチの Nalebuff 分類 | I〜VI 型の、傷む関節と形。II 型は認めない説明もある | 一致 (抜粋)。I 型の形と頻度、IV 型の尺側の不安定性、6 型であることは論文の本文でも確認。原著は未照合 | [Epomedicine](https://epomedicine.com/medical-students/rheumatoid-thumb-nalebuff-classification/) [PMC12796102](https://pmc.ncbi.nlm.nih.gov/articles/PMC12796102/) | `nalebuff-thumb-classification` |
 | Stulberg・母指の Nalebuff の図の形 | 骨頭と臼蓋の変形の量、関節の角度とずれ、溶けた骨の量 | 推定 | — | `stulberg-classification` `nalebuff-thumb-classification` |
+| すべり角の分類 | 軽度 30° 未満、中等度 30〜50°、重度 50° 超 (60° を境にする論文もある) | 一致 (全文)。50° を境にする論文と 60° を境にする論文がある。1967 年の原著は未照合 | [PMC8071605](https://pmc.ncbi.nlm.nih.gov/articles/PMC8071605/) [PMC7234041](https://pmc.ncbi.nlm.nih.gov/articles/PMC7234041/) | `slip-angle-classification` |
+| すべり角の測り方 | 開排位の側面像で測り、反対側の値を引く | 一致 (抜粋) | [Wikipedia](https://en.wikipedia.org/wiki/Southwick_angle) [PMC7234041](https://pmc.ncbi.nlm.nih.gov/articles/PMC7234041/) | `slip-angle-classification` |
+| 軽いすべりとインピンジメント | 軽度でも起こることがある | 一致 (全文) | [PMC8071605](https://pmc.ncbi.nlm.nih.gov/articles/PMC8071605/) | `slip-angle-classification` |
+| Watanabe 分類 | I 型は全体、II 型は 80% まで、III 型は後方の付着がなく Wrisberg 靱帯だけ。III 型がなかった報告もある | 一致 (全文)。1969 年の原著は未照合 | [PMC7550551](https://pmc.ncbi.nlm.nih.gov/articles/PMC7550551/) | `watanabe-classification` |
+| すべり角・Watanabe の図の形 | 選んだ角度、下へのすべりの割合、II 型の欠けた範囲、付着の帯、後角のずれと靱帯の通り道 | 推定 | — | `slip-angle-classification` `watanabe-classification` |
 
 ## 作者が確認した推定値
 

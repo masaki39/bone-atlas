@@ -278,6 +278,7 @@ const pclAvulsed: SceneSpec = { fractures: pclAvulsionFracture("L"), soft: none,
 const MENISCUS_FOCUS = ["meniscus_medial6_L", "meniscus_lateral6_L", "meniscus_medial1_L", "meniscus_medial11_L"];
 const MENISCUS_HIDDEN = ["femur_L", "patella_L", ...["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`)];
 const meniscusTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", torn: true }] };
+const watanabe = (type: "none" | "complete" | "incomplete" | "wrisberg"): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "menisci", side: "L", watanabe: type }] });
 /** 外側円板状半月 (左) */
 const discoid: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", swollen: true }] };
 /** 内側半月板の後根断裂 (左) */
@@ -3598,6 +3599,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Discoid meniscus",
       assumptions: ["Shown on adult bones", "The outline and thickness of the disc (5 mm at the edge, 3.5 mm at the center); real ones can be thicker", "The cartilage and the ligaments are not drawn"],
+    },
+  },
+  {
+    id: "watanabe-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "Watanabe 分類 (外側円板状半月、左)",
+    name_en: "Watanabe classification of discoid lateral meniscus (left)",
+    summary: "外側円板状半月を、関節面をおおう広さと、うしろの付着があるかで 3 つに分ける。左の脛骨を上から見た図 (下が前、左が内側)。青が半月板、赤がうしろの付着と Wrisberg 靱帯で、大腿骨は外してある。",
+    points: ["I 型 (完全型): 脛骨の外側の関節面をすべておおう。うしろの付着はある", "II 型 (不完全型): 三日月に近い形で、おおうのは 80% まで。うしろの付着はある", "III 型 (Wrisberg 型): 形は正常に近いが、うしろの付着がなく、Wrisberg 靱帯 (後半月大腿靱帯) だけでつながる", "III 型は後角が動きすぎて、伸ばすときに「コクッ」と鳴る原因になると考えられている", "III 型が 1 例もなかったという報告もあり、縁がはがれて不安定になったものとする説がある", "手術の計画には、縁のはがれと不安定さも合わせて見る必要がある"],
+    groups: GROUPS,
+    focus: MENISCUS_FOCUS,
+    hidden: MENISCUS_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: watanabe("none"),
+    steps: () => [watanabe("complete"), watanabe("incomplete")],
+    after: watanabe("wrisberg"),
+    stepLabels: ["I 型: 完全型", "II 型: 不完全型", "III 型: Wrisberg 型"],
+    beforeLabel: "正常",
+    afterLabel: "III 型: Wrisberg 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "II 型の欠けた範囲 (関節面の約 1/4) と、円板の輪郭・厚み", "うしろの付着を 1 本の帯で表した。形と幅は推定", "III 型で後角が前へずれた量 (最大 7 mm)、Wrisberg 靱帯の通り道と太さ。上の端は大腿骨につくが、大腿骨を隠しているので途中で終わって見える"],
+    en: {
+      name: "Watanabe classification of discoid lateral meniscus (left)",
+      summary: "Discoid lateral menisci are divided into three types by how much of the joint surface they cover and whether the posterior attachment is present. The left tibia is seen from above (front at the bottom, medial on the left). The menisci are blue, the posterior attachment and the Wrisberg ligament are red, and the femur is removed.",
+      points: ["Type I (complete): covers the whole lateral joint surface of the tibia. The posterior attachment is present", "Type II (incomplete): closer to a crescent and covers up to 80%. The posterior attachment is present", "Type III (Wrisberg type): nearly normal in shape, but without the posterior attachment. Only the Wrisberg ligament (posterior meniscofemoral ligament) holds it", "In type III the posterior horn moves too much, which is thought to cause a snap when the knee is straightened", "Some series found no type III at all, and it may be a meniscus that became unstable after its rim detached", "Rim detachment and instability also have to be assessed when surgery is planned"],
+      steps: ["Type I: complete", "Type II: incomplete", "Type III: Wrisberg type"],
+      beforeLabel: "Normal",
+      afterLabel: "Type III: Wrisberg type",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The missing part in type II (about a quarter of the joint surface), and the outline and thickness of the disc", "The posterior attachment is drawn as a single band. Its shape and width are estimated", "How far the posterior horn moves forward in type III (up to 7 mm), and the course and thickness of the Wrisberg ligament. Its upper end attaches to the femur, which is hidden, so it seems to end in the air"],
     },
   },
   {
