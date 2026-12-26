@@ -1073,7 +1073,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の位置、関節面の沈み込み (5 mm) と傾き (12°)、踵骨隆起のずれ (外側へ 4 mm、内反 5°) は図示のために決めた値", "外側の壁の膨らみと細かい骨片は描いていない。沈んだ関節面は、下の骨と重なっている"],
     en: {
       name: "Calcaneal fracture (left, intra-articular joint depression)",
-      summary: "The foot seen directly from its lateral side. The posterior facet of the calcaneus is driven down and tilts forwards, and the tuberosity shifts laterally into varus. As the facet sinks, the Böhler angle falls.",
+      summary: "The foot seen directly from its lateral side. The posterior facet of the calcaneus is driven down and tilts forward, and the tuberosity shifts laterally into varus. As the facet sinks, the Böhler angle falls.",
       points: ["It is the most common fracture of the tarsal bones and makes up 1–2% of all fractures. About 75% involve the posterior facet. Most follow a fall from a height", "The Böhler angle lies between two lines joining the highest points of the anterior process, the posterior facet and the tuberosity. It is normally 25–40°, and falls, even below zero, as the facet collapses", "The heel becomes wider and lower"],
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
@@ -1105,7 +1105,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Essex-Lopresti classification of intra-articular calcaneal fractures (left)",
       summary: "The depressed joint fragment (yellow) either stays in one piece with the tuberosity (tongue type) or is separate from it (joint depression type). The left foot is seen from its lateral side.",
-      points: ["Primary fracture line: the lateral process of the talus is driven into the angle of Gissane, and the bone splits from there", "Tongue type: the secondary line runs horizontally backwards. The lateral part of the posterior facet tilts while still joined to the upper tuberosity", "Joint depression type: the secondary line exits just behind the facet. Only the lateral part of the facet breaks off and sinks", "The two types can be told apart on a plain lateral radiograph", "In the tongue type the fragment is still joined to the tuberosity, so the facet can be lifted by moving the tuberosity (Essex-Lopresti maneuver)", "It does not show how many parts the facet has broken into, or the medial wall. It is used together with the CT-based Sanders classification"],
+      points: ["Primary fracture line: the lateral process of the talus is driven into the angle of Gissane, and the bone splits from there", "Tongue type: the secondary line runs horizontally backward. The lateral part of the posterior facet tilts while still joined to the upper tuberosity", "Joint depression type: the secondary line exits just behind the facet. Only the lateral part of the facet breaks off and sinks", "The two types can be told apart on a plain lateral radiograph", "In the tongue type the fragment is still joined to the tuberosity, so the facet can be lifted by moving the tuberosity (Essex-Lopresti maneuver)", "It does not show how many parts the facet has broken into, or the medial wall. It is used together with the CT-based Sanders classification"],
       steps: ["Primary fracture line", "Tongue type", "Joint depression type"],
       beforeLabel: "Before the fracture",
       afterLabel: "Joint depression type",
@@ -1213,7 +1213,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "Fractures come from repeated running, jumping or dancing (stress fracture), or from a misstep or fall",
         "Pain is felt under the base of the big toe and worsens at push-off",
         "It can be confused with a bipartite sesamoid, which is divided from birth. A fracture has serrated edges without cortex, whereas the edges of a bipartite sesamoid are covered by cortex. MRI helps when in doubt",
-        "Treatment starts with immobilisation and orthoses that take load off the area. Healing may fail: of 80 reported nonunions, 77.5% were in the medial sesamoid",
+        "Treatment starts with immobilization and orthoses that take load off the area. Healing may fail: of 80 reported nonunions, 77.5% were in the medial sesamoid",
       ],
       beforeLabel: "Normal",
       afterLabel: "Fractured",
@@ -1349,7 +1349,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "骨切りの位置と回す角度 (10°)、切除する範囲、母趾の向き", "プレートの形と、スクリューの本数・位置・太さは、このモデルの骨に合わせて決めた値"],
     en: {
       name: "Proximal osteotomy for hallux valgus (left)",
-      summary: "The first metatarsal is cut near its base and the distal part is turned laterally towards the second metatarsal. The medial prominence of the head is removed, the toe is straightened, and a medial plate holds the bone.",
+      summary: "The first metatarsal is cut near its base and the distal part is turned laterally toward the second metatarsal. The medial prominence of the head is removed, the toe is straightened, and a medial plate holds the bone.",
       points: ["The level of the osteotomy depends on severity: distal for mild deformity, proximal for moderate or severe deformity", "A release of the soft tissue on the lateral side of the MTP joint may be added to straighten the toe. In percutaneous surgery, however, adding it made no difference to recurrence or results (pooled data from 16 studies)", "Recurrence is a concern. Ten years after scarf osteotomy, 30% had an HVA above 20° in one series"],
       steps: ["Cut the first metatarsal proximally and turn the distal part laterally", "Remove the medial prominence and straighten the toe", "Fix with a medial plate"],
       beforeLabel: "Before surgery",
@@ -1470,12 +1470,12 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨棘の大きさ (幅 14〜17 mm、高さ 5 mm ほど) と位置", "足首を反らす角度 (どちらも 9°) と回る軸", "はさまる軟部組織と、軟骨の溝は描いていない"],
     en: {
       name: "Anterior ankle impingement (left)",
-      summary: "Bone spurs (orange) on the front edge of the tibia and the neck of the talus meet when the ankle bends upwards. The left ankle is seen from the outer side in dorsiflexion.",
+      summary: "Bone spurs (orange) on the front edge of the tibia and the neck of the talus meet when the ankle bends upward. The left ankle is seen from the outer side in dorsiflexion.",
       points: [
         "Common in soccer players and also known as footballer's ankle. It occurs in ballet dancers too",
         "Repeated ball impact, dorsiflexion and sprains are thought to cause it. The idea that pull from the joint capsule forms the spurs is disputed",
         "Thickened soft tissue caught between the bones also causes pain, not only the spurs",
-        "The front of the ankle hurts, and movements that bend it upwards, such as deep squatting or walking uphill, become difficult",
+        "The front of the ankle hurts, and movements that bend it upward, such as deep squatting or walking uphill, become difficult",
         "The tibial spur can scrape a groove in the cartilage of the talus. This was found in 77% of 34 athletes who had surgery",
       ],
       beforeLabel: "Normal",
@@ -1515,12 +1515,12 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       summary: "An arthroscope is passed into the front of the ankle, and the spurs (orange) on the tibia and talus are shaved away. They no longer meet, and the ankle can bend further. The left ankle is seen from the outer side.",
       points: [
         "Done when rest, rehabilitation and medication have not helped",
-        "Trapped soft tissue is cleared, and the spurs are shaved back to normal bone and cartilage. The ankle is then bent upwards to check that nothing meets",
+        "Trapped soft tissue is cleared, and the spurs are shaved back to normal bone and cartilage. The ankle is then bent upward to check that nothing meets",
         "Pooled reports give good results in about 81%",
         "Spurs can come back on X-ray, though one report found that symptoms stayed better",
         "In a loose ankle with repeated sprains, ligament repair is considered at the same time",
       ],
-      steps: ["Lower the foot and shave the tibial spur", "Shave the talar spur", "Bend the ankle upwards to check that nothing meets"],
+      steps: ["Lower the foot and shave the tibial spur", "Shave the talar spur", "Bend the ankle upward to check that nothing meets"],
       beforeLabel: "Before surgery",
       afterLabel: "Spurs removed",
       assumptions: [STEP_ASSUMPTION_EN, "The size and position of the spurs", "The angles of dorsiflexion before and after surgery (9° and 17°)"],
@@ -1800,7 +1800,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["Correct the tilt and cut the plafond and talar dome flat", "Place the metal components on the tibia and talus", "Insert the polyethylene between them"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, "The level of the cuts (5 mm above and 11 mm below the centre of the ankle) and the shape and size of the components. No specific product is shown", "Ligament balancing is not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The level of the cuts (5 mm above and 11 mm below the center of the ankle) and the shape and size of the components. No specific product is shown", "Ligament balancing is not drawn"],
     },
   },
   {
@@ -1835,7 +1835,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "It is a normal variant present in 4–21% of people, and is usually painless",
         "Type I is a small bone within the tendon, type II is joined to the navicular by 1–2 mm of cartilage, and type III is fused to it as a prominence. Type II is the one that usually hurts",
         "Common in teenagers who play sport. It may start after exercise or a sprain, and the prominence can also rub against the shoe",
-        "Treatment starts with less activity, insoles, shoe changes and immobilisation until the pain settles",
+        "Treatment starts with less activity, insoles, shoe changes and immobilization until the pain settles",
         "It may be accompanied by a flat foot",
       ],
       beforeLabel: "Foot without the extra bone",
@@ -1963,7 +1963,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["Divide the flexor retinaculum", "Remove the ganglion"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, "The course of the nerve and artery, and the extent of the retinaculum and how its cut edges part", "The size and position of the ganglion", "Freeing of the plantar branches is not drawn. The nerve is drawn as returning at once to its normal place and colour"],
+      assumptions: [STEP_ASSUMPTION_EN, "The course of the nerve and artery, and the extent of the retinaculum and how its cut edges part", "The size and position of the ganglion", "Freeing of the plantar branches is not drawn. The nerve is drawn as returning at once to its normal place and color"],
     },
   },
   {
@@ -2626,11 +2626,11 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       name: "Closed reduction of a subtalar dislocation (left, medial)",
       summary: "With the knee bent, the foot is pulled, the inversion is first increased to unlock it, and the foot is then brought back with eversion and abduction.",
       points: [
-        "Bending the knee relaxes the Achilles tendon. It is done under sedation or anaesthesia",
+        "Bending the knee relaxes the Achilles tendon. It is done under sedation or anesthesia",
         "The deformity is first increased under traction, then reversed while a thumb presses on the head of the talus",
         "About a quarter of medial dislocations cannot be reduced closed and need open reduction. The head of the talus may be trapped in the extensor retinaculum or extensor digitorum brevis",
         "After reduction, CT is used to look for fragments in the joint and to check that it is congruent",
-        "A stable joint is immobilised for about 3–6 weeks (the duration is debated). Wires or an external fixator are added if it is unstable",
+        "A stable joint is immobilized for about 3–6 weeks (the duration is debated). Wires or an external fixator are added if it is unstable",
         "In the long term the subtalar joint may stiffen or become arthritic",
       ],
       steps: ["Pull and increase the inversion to unlock the joint", "Bring the foot back with eversion and abduction", "Release the traction so that the joints seat"],
@@ -2664,7 +2664,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       points: ["Caused by strong axial load with the foot dorsiflexed, mostly in high-energy injuries such as traffic accidents and falls from height", "It makes up 45–50% of talus fractures", "Hawkins classification: type I is undisplaced, type II dislocates the subtalar joint, type III also the ankle, and type IV also the talonavicular joint", "Cartilage covers 60% of the talus and leaves few entries for blood vessels, so osteonecrosis is common: 0% in type I, 42% in type II and 91% in type III in the original report", "A lucent band beneath the cartilage of the talar dome 6–12 weeks after the injury (Hawkins sign) means that the blood supply is preserved"],
       beforeLabel: "Before the injury",
       afterLabel: "Injured",
-      assumptions: ["The displacement (body plantarflexed 14°; foot 3 mm medial, 3 mm down and 1 mm forwards) is chosen for illustration", "The fracture is drawn as a flat plane. In practice the dorsomedial neck is often comminuted"],
+      assumptions: ["The displacement (body plantarflexed 14°; foot 3 mm medial, 3 mm down and 1 mm forward) is chosen for illustration", "The fracture is drawn as a flat plane. In practice the dorsomedial neck is often comminuted"],
     },
   },
   {
@@ -2714,7 +2714,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       afterLabel: "Type IV",
       assumptions: [
         "The types are shown side by side; a fracture does not progress from type I to type IV in order",
-        "The fracture plane and movements (body plantarflexed 14° in type II; body about 36 mm backwards and medially in types III and IV; head about 17 mm up in type IV, and so on) are chosen for illustration. The direction of dislocation varies",
+        "The fracture plane and movements (body plantarflexed 14° in type II; body about 36 mm backward and medially in types III and IV; head about 17 mm up in type IV, and so on) are chosen for illustration. The direction of dislocation varies",
         "Comminution of the head and body, medial malleolar fractures, ligaments and vessels are not drawn",
       ],
     },
@@ -2863,7 +2863,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["切れる高さ (付着部の上端から 45 mm) と断端の間隔 (30 mm)。高さは報告のある 2〜6 cm の中から選んだ", "筋の形と腱の通り道。腓腹筋とヒラメ筋は分けず、ひとまとまりに描いた", "足首の角度は変えていない。実際には足先が正常側より上を向きやすい"],
     en: {
       name: "Achilles tendon rupture (left)",
-      summary: "The tendon joining the calf muscles to the heel tears during a push-off or jump. The muscle pulls the upper end upwards, leaving a gap. The left foot is seen from behind.",
+      summary: "The tendon joining the calf muscles to the heel tears during a push-off or jump. The muscle pulls the upper end upward, leaving a gap. The left foot is seen from behind.",
       points: [
         "The usual site is 2 to 6 cm above the insertion on the calcaneus, where the blood supply is said to be poor",
         "With the patient face down, squeezing the calf does not move the foot (Thompson test). Together with a palpable gap this makes the diagnosis at the bedside",
@@ -3138,7 +3138,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "Easily mistaken for a sprain, and almost half are missed on plain radiographs. Suspect it when the point about 1 cm below the tip of the lateral malleolus is tender, and confirm with CT",
         "Hawkins classification: type 1 is a single large fragment (shown here), type 2 is comminuted, and type 3 is a small chip outside the joint surface",
         "In a series of 22 operated patients, half developed symptomatic subtalar osteoarthritis",
-      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line", "The displacement of the fragment (4 mm laterally, 1 mm downwards and 12° of tilt)"] },
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line", "The displacement of the fragment (4 mm laterally, 1 mm downward and 12° of tilt)"] },
   },
   {
     id: "talar-lateral-process-fixation",
@@ -3730,7 +3730,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "ケーラー病",
     assumptions: ["骨が薄くなる量 (5 mm) と、つぶれ方が前後に均等なこと", "骨は大人のモデル。子どもの舟状骨はもっと小さく丸く、まわりの軟骨が厚い"],
-    en: { name: "Köhler disease (left navicular, child)", summary: "The blood supply to a child's navicular (the area in a different colour) is temporarily disturbed, and the bone collapses into a thin plate. It heals by itself and regains its shape. The left foot seen from above.", points: [
+    en: { name: "Köhler disease (left navicular, child)", summary: "The blood supply to a child's navicular (the area in a different color) is temporarily disturbed, and the bone collapses into a thin plate. It heals by itself and regains its shape. The left foot seen from above.", points: [
         "Common in preschool and early primary-school children, and 3–5 times more frequent in boys",
         "The navicular is the last bone of the foot to ossify. It is thought to be squeezed, while still soft, between neighbours that have already hardened",
         "The top of the inner arch hurts, and the child walks on the outer side of the foot",
@@ -3800,7 +3800,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["壊死した範囲と、関節面の沈む深さ (2 mm)", "骨棘・遊離体・軟骨の傷みは描いていない"],
     en: {
       name: "Freiberg disease (left second metatarsal head)",
-      summary: "The bone of the second metatarsal head dies, and the upper part of the joint surface (the area in a different colour) collapses and flattens. The left foot is seen from the lateral side (front on the left), with the third to fifth toes hidden.",
+      summary: "The bone of the second metatarsal head dies, and the upper part of the joint surface (the area in a different color) collapses and flattens. The left foot is seen from the lateral side (front on the left), with the third to fifth toes hidden.",
       points: [
         "The second metatarsal is affected most often (68%), then the third (27%) and the fourth (3%). The second is long and the least mobile, so load concentrates on its head",
         "About five times more common in females, mostly between the ages of 10 and 18. It may also be found in adults who develop pain",
@@ -3845,7 +3845,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "切る位置と、楔の角度 (20°)", "鋼線の太さ (1.2 mm)・本数・位置", "壊死した範囲と、関節面の沈む深さ", "趾の骨は動かしていないので、骨が短くなった分だけ関節のすき間が広く見える"],
     en: {
       name: "Dorsal closing wedge osteotomy for Freiberg disease (left second metatarsal)",
-      summary: "A wedge with its base on top is removed just behind the head, and the head is tilted upwards to close it. The damaged surface moves up and away, and the preserved lower surface faces the toe. The left foot is seen from the lateral side (front on the left).",
+      summary: "A wedge with its base on top is removed just behind the head, and the head is tilted upward to close it. The damaged surface moves up and away, and the preserved lower surface faces the toe. The left foot is seen from the lateral side (front on the left).",
       points: [
         "Best suited to advanced stages (4 and 5) in which the cartilage on the lower part of the head is preserved",
         "The wedge is about 15°, or larger if more rotation is needed. The distal cut is placed 2–3 mm behind the damaged part",
@@ -3853,7 +3853,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "The metatarsal becomes 2–3 mm shorter on average",
         "In a report of 20 cases, 95% rated the result excellent or good. One report found worse results in more advanced stages and another found no difference",
       ],
-      steps: ["Remove a wedge of bone from the top, just behind the head", "Close the wedge, tilting the head upwards", "Fix it with two wires"],
+      steps: ["Remove a wedge of bone from the top, just behind the head", "Close the wedge, tilting the head upward", "Fix it with two wires"],
       beforeLabel: "Before surgery",
       afterLabel: "After fixation",
       assumptions: [STEP_ASSUMPTION_EN, "The site of the cuts and the angle of the wedge (20°)", "The thickness (1.2 mm), number and position of the wires", "The extent of the dead bone and the depth of the depression", "The toe is not moved, so the joint looks wider by the amount the bone is shortened"],
@@ -3889,7 +3889,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       summary: "Inflammation in rheumatoid arthritis loosens the joints at the base of the toes (MTP joints). The big toe drifts into valgus, and the second to fifth toes dislocate onto the top of the metatarsal heads and curl like claws. The left foot is seen from above.",
       points: [
         "Nearly 90% of people with rheumatoid arthritis have foot pain at some time. The MTP joints are involved in about 65% within the first three years",
-        "As the toes dislocate upwards, the metatarsal heads are pushed into the sole. Calluses form under them and walking hurts",
+        "As the toes dislocate upward, the metatarsal heads are pushed into the sole. Calluses form under them and walking hurts",
         "The tops of the bent toes rub against the shoe and develop sores and corns",
         "Treatment starts with medication to control the inflammation, insoles, and shoes with a wide, deep toe box to spread the pressure",
         "Surgery is considered if pain or sores persist. Osteotomy keeps joints that are still sound; destroyed joints are fused or the metatarsal heads are resected",
@@ -4063,14 +4063,14 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "断裂",
     assumptions: ["断裂の位置と、切れた端が離れる長さ", "趾が反る角度 (22°)・背側へのずれ (3 mm)・母趾の側への傾き (12°)", "足底板の幅と丸み。側副靱帯・屈筋腱・ほかの趾は描いていない"],
-    en: { name: "Plantar plate tear (base of the left second toe)", summary: "The plantar plate, which supports the sole side of the joint at the base of the toe (MTP joint), tears at its attachment to the phalanx. The second toe lifts and drifts towards the big toe. The left foot is seen from the outer side (front on the left); the third to fifth toes are hidden.", points: [
+    en: { name: "Plantar plate tear (base of the left second toe)", summary: "The plantar plate, which supports the sole side of the joint at the base of the toe (MTP joint), tears at its attachment to the phalanx. The second toe lifts and drifts toward the big toe. The left foot is seen from the outer side (front on the left); the third to fifth toes are hidden.", points: [
         "A common cause of forefoot pain, most often in the second toe. It can be confused with Morton's neuroma, Freiberg disease and stress fractures",
         "The plate is the thickened sole side of the joint capsule, about 19 mm long and 2 mm thick",
         "It wears under repeated forefoot load, for example with a long second metatarsal, a bunion, a flat foot or high heels",
         "Pain is felt under the base of the second toe, worse when walking barefoot or bending the toe up",
         "The drawer test (lifting the phalanx) has a sensitivity of 81% and a specificity of 99.8%. A toe crossing over the big toe is a sign of an advanced tear and is absent early on",
         "Standing X-rays show joint displacement and other causes. Ultrasound or MRI confirms the tear",
-      ], beforeLabel: "Normal", afterLabel: "Torn", assumptions: ["The site of the tear and how far the torn end pulls away", "The toe angle (22° up), its upward shift (3 mm) and its tilt towards the big toe (12°)", "The width and curve of the plate. The collateral ligaments, flexor tendons and other toes are not drawn"] },
+      ], beforeLabel: "Normal", afterLabel: "Torn", assumptions: ["The site of the tear and how far the torn end pulls away", "The toe angle (22° up), its upward shift (3 mm) and its tilt toward the big toe (12°)", "The width and curve of the plate. The collateral ligaments, flexor tendons and other toes are not drawn"] },
   },
   {
     id: "plantar-plate-repair",
@@ -4147,7 +4147,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["Fracture (the toe tilts outwards)", "Pull the toe straight", "Tape it to the next toe"],
       beforeLabel: "Normal",
       afterLabel: "Taped",
-      assumptions: ["The position of the fracture line and the tilt of the toe (28° outwards, 6° upwards)", "The width and position of the tape. The gauze between the toes and the skin are not drawn"],
+      assumptions: ["The position of the fracture line and the tilt of the toe (28° outwards, 6° upward)", "The width and position of the tape. The gauze between the toes and the skin are not drawn"],
     },
   },
   {
@@ -4176,16 +4176,16 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の位置と傾き", "ずれの大きさ (外へ 16°・背側へ 14°・短縮 2 mm)"],
     en: {
       name: "Great toe proximal phalanx fracture (left)",
-      summary: "A dropped object or a hard knock breaks the bone at the base of the great toe (proximal phalanx), and the toe tilts outwards and upwards. The left foot is seen from above.",
+      summary: "A dropped object or a hard knock breaks the bone at the base of the great toe (proximal phalanx), and the toe tilts outwards and upward. The left foot is seen from above.",
       points: [
         "It makes up about 38% of toe fractures, the largest share of any toe",
         "The great toe bears weight, keeps balance and pushes off, so alignment matters more than in the other toes",
-        "A fracture without displacement is treated with taping or immobilisation for at least four weeks",
+        "A fracture without displacement is treated with taping or immobilization for at least four weeks",
         "Fractures that do not stay reduced, that involve more than 25% of the joint surface, or that are displaced into the joint are treated by a specialist",
       ],
       beforeLabel: "Normal",
       afterLabel: "Fracture",
-      assumptions: ["The position and slope of the fracture line", "The displacement (16° outwards, 14° upwards, 2 mm of shortening)"],
+      assumptions: ["The position and slope of the fracture line", "The displacement (16° outwards, 14° upward, 2 mm of shortening)"],
     },
   },
   {
@@ -4254,13 +4254,13 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "受傷後",
     assumptions: ["骨折の線の位置・向き", "骨片の動き (骨頭が底側へ傾き 8°、底側へ 3.5 mm、外側へ 2 mm、短縮 3 mm)。3 本とも同じ動きにした"],
-    en: { name: "Metatarsal shaft fractures (left second to fourth)", summary: "The shafts of the second to fourth metatarsals are broken side by side. The heads move with the toes towards the sole and laterally, and the bones shorten. The left foot seen from above. The side view shows that the heads have dropped.", points: [
+    en: { name: "Metatarsal shaft fractures (left second to fourth)", summary: "The shafts of the second to fourth metatarsals are broken side by side. The heads move with the toes toward the sole and laterally, and the bones shorten. The left foot seen from above. The side view shows that the heads have dropped.", points: [
         "Metatarsal fractures make up 35% of foot fractures. They follow a direct blow, such as a falling object, or a twisting injury",
         "Ligaments tie the three central metatarsals (second to fourth) together. When one is broken, a neighbour is also broken in 60%",
         "The interossei and the muscles that move the toes displace the fragments",
         "Displacement up or down matters most. A dropped head takes too much load, and a raised head transfers load to its neighbours. Both cause pain under the forefoot (metatarsalgia)",
         "In fractures of the first to third metatarsals, always look for joint involvement and a Lisfranc injury",
-      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines", "The displacement (heads tilted 8° and moved 3.5 mm towards the sole, 2 mm laterally, with 3 mm of shortening). All three rays move in the same way"] },
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines", "The displacement (heads tilted 8° and moved 3.5 mm toward the sole, 2 mm laterally, with 3 mm of shortening). All three rays move in the same way"] },
   },
   {
     id: "metatarsal-shaft-pinning",
@@ -4337,7 +4337,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       steps: ["First weeks: only a fine line, hard to see on radiographs", "Some weeks later: callus forms around the fracture"],
       beforeLabel: "Normal",
       afterLabel: "Callus stage",
-      assumptions: ["The position (20 mm proximal to the centre of the head), direction and width (1.2 mm) of the line. It is drawn thick to make it easy to see", "The size and shape of the callus"],
+      assumptions: ["The position (20 mm proximal to the center of the head), direction and width (1.2 mm) of the line. It is drawn thick to make it easy to see", "The size and shape of the callus"],
     },
   },
   {
@@ -4365,7 +4365,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "受傷後",
     assumptions: ["つぶれた範囲と、前足部が外を向く角度 (11°。外側で約 4 mm の短縮)", "骨の粉砕と関節面のずれ、ほかの骨の骨折は描いていない"],
-    en: { name: "Nutcracker fracture of the cuboid (left)", summary: "Forced abduction of the forefoot crushes the cuboid (coloured) between the calcaneus and the fourth and fifth metatarsals. The lateral side of the foot shortens and the forefoot turns outwards. Seen from above.", points: [
+    en: { name: "Nutcracker fracture of the cuboid (left)", summary: "Forced abduction of the forefoot crushes the cuboid (colored) between the calcaneus and the fourth and fifth metatarsals. The lateral side of the foot shortens and the forefoot turns outwards. Seen from above.", points: [
         "The bone is crushed like a nut in a nutcracker. It happens when the foot is plantar flexed, the forefoot is abducted and a force runs along the foot",
         "Cuboid fractures are rare (1.8 per 100,000 people a year) and usually accompany navicular or cuneiform fractures or Lisfranc and Chopart injuries",
         "The injury is easily missed at first, and radiographic changes may be subtle",
@@ -4465,11 +4465,11 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "受傷後",
     assumptions: ["骨折の線の位置・向きと、骨片の動く量 (約 3–4 mm)", "前足部が外へずれる動きと、距骨・立方骨など周りのけがは描いていない"],
-    en: { name: "Tarsal navicular body fracture (left, comminuted)", summary: "The body of the navicular (coloured), the keystone of the arch, breaks up in its centre and splits into medial and lateral parts (Sangeorzan type 3). Seen from above.", points: [
+    en: { name: "Tarsal navicular body fracture (left, comminuted)", summary: "The body of the navicular (colored), the keystone of the arch, breaks up in its center and splits into medial and lateral parts (Sangeorzan type 3). Seen from above.", points: [
         "Rare, less than 0.5% of all fractures. It follows high-energy injuries such as traffic accidents, falls from height and crushing",
         "Sangeorzan classification: type 1 separates dorsal and plantar parts, type 2 runs obliquely from dorsolateral to plantar medial, and type 3 is comminuted centrally or laterally",
         "Type 3 happens when a plantar-flexed foot is loaded with the forefoot abducted. Look for other midfoot injuries such as a cuboid fracture",
-        "The centre of the bone has a poor blood supply, so osteonecrosis, delayed union and nonunion are a risk",
+        "The center of the bone has a poor blood supply, so osteonecrosis, delayed union and nonunion are a risk",
         "If the bone collapses, the arch falls and a painful flatfoot follows",
       ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture lines and the displacement (about 3–4 mm)", "Lateral displacement of the forefoot and injuries of the talus, cuboid and other bones are not drawn"] },
   },
@@ -4539,7 +4539,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折の位置・向きと、段階ごとの深さ", "線の幅 (1.2 mm)。見分けやすいように太くしている"],
     en: {
       name: "Navicular stress fracture (left foot)",
-      summary: "Repeated load from running and jumping produces a vertical fracture line (red) in the central third of the navicular. It starts at the top of the foot and deepens towards the sole. Seen from the front with the bones ahead of it removed.",
+      summary: "Repeated load from running and jumping produces a vertical fracture line (red) in the central third of the navicular. It starts at the top of the foot and deepens toward the sole. Seen from the front with the bones ahead of it removed.",
       points: [
         "Common in track and field (sprinting and jumping) and basketball",
         "The central third has a poor blood supply and is sheared between opposite forces from the medial and lateral sides, so it breaks easily and heals poorly",
@@ -4583,7 +4583,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       summary: "Two screws are passed across the fracture line from the dorsolateral side of the foot to the medial side, compressing the fracture.",
       points: [
         "Used in athletes, for displaced fractures and for fractures that have not healed without weight-bearing. Bone graft is added when healing is doubtful",
-        "Immobilisation without weight-bearing is also a standard treatment and is often tried first",
+        "Immobilization without weight-bearing is also a standard treatment and is often tried first",
         "In a meta-analysis, refracture was 1.3% after surgery and 23.5% without it, and nonunion was 3.2% and 21.6%",
         "Return to sport was 99% and 73%, after 4.2 and 4.7 months. No clear difference was shown for either",
         "The screws must not enter the joints with the talus or cuneiforms",
@@ -4618,13 +4618,13 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "受傷後",
     assumptions: ["骨折の線の位置・向きと、骨片の大きさ", "骨片の動き (前が開くように 6° 傾き、上と外側へ 1 mm)", "二分靱帯は描いていない"],
-    en: { name: "Fracture of the anterior process of the calcaneus (left)", summary: "The part of the calcaneus that projects upwards at its front end is broken. A large fragment involves the joint with the cuboid and leaves a step in it. The fibula is transparent. The left foot is seen from the lateral side and slightly in front.", points: [
+    en: { name: "Fracture of the anterior process of the calcaneus (left)", summary: "The part of the calcaneus that projects upward at its front end is broken. A large fragment involves the joint with the cuboid and leaves a step in it. The fibula is transparent. The left foot is seen from the lateral side and slightly in front.", points: [
         "Usually a twisting injury. The bifurcate ligament runs from the process to the navicular and cuboid, and a strong pull can avulse it. The process can also be crushed against the neighbouring bones",
         "Easily mistaken for a sprain. In a series of 41 patients, 29% were missed at first, and the missed fractures had more complications",
         "Degan classification and its modification: type I is a small undisplaced fragment and type II a small displaced one, both outside the joint. Type III is a large fragment involving the joint, with a step of less than 2 mm (IIIA) or 2 mm or more (IIIB, shown here)",
         "It is hard to see on radiographs, so confirm it with CT when suspected",
         "Other fractures around the Chopart joint (talonavicular and calcaneocuboid joints) are common",
-      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line and the size of the fragment", "The displacement of the fragment (tilted 6° so that the front opens, and 1 mm upwards and laterally)", "The bifurcate ligament is not drawn"] },
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line and the size of the fragment", "The displacement of the fragment (tilted 6° so that the front opens, and 1 mm upward and laterally)", "The bifurcate ligament is not drawn"] },
   },
   {
     id: "calcaneal-anterior-process-fixation",
@@ -4686,13 +4686,13 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "受傷後",
     assumptions: ["骨折の線の位置・向き", "骨片の動き (上へ 7 mm、24° 開く)", "アキレス腱の太さと形。皮膚は描いていない"],
-    en: { name: "Calcaneal tuberosity avulsion fracture (left, beak type)", summary: "The posterosuperior part of the calcaneus, where the Achilles tendon attaches, is pulled off and opens upwards. The fragment looks like a bird's beak. The left foot from the lateral side.", points: [
+    en: { name: "Calcaneal tuberosity avulsion fracture (left, beak type)", summary: "The posterosuperior part of the calcaneus, where the Achilles tendon attaches, is pulled off and opens upward. The fragment looks like a bird's beak. The left foot from the lateral side.", points: [
         "Rare, 1–3% of calcaneal fractures. Most common in older women with osteoporosis or diabetes",
         "Caused by a forceful contraction of the calf muscles or sudden dorsiflexion of the ankle",
-        "The fragment presses on the skin from inside. The skin may blanch and die, so check its colour and tension at once",
+        "The fragment presses on the skin from inside. The skin may blanch and die, so check its color and tension at once",
         "Displaced fractures that threaten the skin are reduced urgently. One report advises surgery within 6 hours",
-        "Beavis classification: type 1 is a thin sleeve of cortex, type 2 is this beak fracture, and in type 3 only the superficial tendon fibres pull bone off the middle of the tuberosity",
-      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line", "The displacement of the fragment (7 mm upwards and 24° of opening)", "The size and shape of the Achilles tendon. The skin is not drawn"] },
+        "Beavis classification: type 1 is a thin sleeve of cortex, type 2 is this beak fracture, and in type 3 only the superficial tendon fibers pull bone off the middle of the tuberosity",
+      ], beforeLabel: "Before the injury", afterLabel: "After the injury", assumptions: ["The position and direction of the fracture line", "The displacement of the fragment (7 mm upward and 24° of opening)", "The size and shape of the Achilles tendon. The skin is not drawn"] },
   },
   {
     id: "calcaneal-avulsion-fixation",
@@ -4769,7 +4769,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Stress fracture",
-      assumptions: ["The position (about 14 mm in front of the back of the heel), tilt, depth and width (2.4 mm) of the band. It is drawn thick to make it easy to see", "Marrow oedema (visible on MRI) and the direction of the trabeculae are not drawn"],
+      assumptions: ["The position (about 14 mm in front of the back of the heel), tilt, depth and width (2.4 mm) of the band. It is drawn thick to make it easy to see", "Marrow edema (visible on MRI) and the direction of the trabeculae are not drawn"],
     },
   },
   {
@@ -4890,7 +4890,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "The third web space is affected most often, then the second. It is most common in women in their late forties and early fifties",
         "Burning pain under the forefoot is described as walking on a pebble, sometimes with numb toe tips",
         "Squeezing the forefoot from both sides is painful and may give a painful click (Mulder’s click)",
-        "It is not a tumour of the nerve. In one report the excised “neuromas” looked no different from nerves of people without pain, and uneven load on the forefoot is thought to be important",
+        "It is not a tumor of the nerve. In one report the excised “neuromas” looked no different from nerves of people without pain, and uneven load on the forefoot is thought to be important",
         "Tight shoes and high heels are avoided, and insoles, calf stretching and steroid injection are used. About 30% of those injected later had surgery",
       ],
       beforeLabel: "Normal",
@@ -4980,7 +4980,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Calcaneonavicular coalition",
-      assumptions: ["The size and shape of the bridge (about 15 mm wide and 13 mm thick)", "The model is an adult bone, and the length of the anterior process is not changed", "The bridge is coloured orange to stand out; it is really bone, cartilage or fibrous tissue"],
+      assumptions: ["The size and shape of the bridge (about 15 mm wide and 13 mm thick)", "The model is an adult bone, and the length of the anterior process is not changed", "The bridge is colored orange to stand out; it is really bone, cartilage or fibrous tissue"],
     },
   },
   {
@@ -5095,10 +5095,10 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
         "Done when orthoses and injections do not help. The up and down motion of the ankle is kept, and tilting the foot in and out is lost",
         "The heel is fused in slight valgus (about 5°)",
         "In 119 cases after calcaneal fracture, 65% united within 6 months and 19% did not unite. Two screws were more likely to unite than one",
-        "Another multicentre study reported union in 91%, with no clear difference with or without bone graft",
+        "Another multicenter study reported union in 91%, with no clear difference with or without bone graft",
         "Smoking, diabetes and a previous ankle fusion are reported risk factors for nonunion",
       ],
-      steps: ["Remove the worn cartilage and bring the bone surfaces together", "Insert and tighten the first screw from the back of the heel towards the front of the talus", "Add a second screw into the talar body to prevent rotation"],
+      steps: ["Remove the worn cartilage and bring the bone surfaces together", "Insert and tighten the first screw from the back of the heel toward the front of the talus", "Add a second screw into the talar body to prevent rotation"],
       beforeLabel: "Before surgery",
       afterLabel: "Fused",
       assumptions: [STEP_ASSUMPTION_EN, "The number, diameter (6.5 mm) and direction of the screws. They can also be placed from the talus, and bone graft may be added", "How much cartilage is removed and correction of heel alignment are not drawn"],
@@ -5135,7 +5135,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       points: [
         "It is described as the most common foot deformity at birth, in 1–3 per 1,000, and is one cause of in-toeing",
         "If the heel tilts inwards or the ankle points down, think of clubfoot instead",
-        "A line that bisects the heel normally passes between the second and third toes. How far it shifts towards the outer toes grades the severity (Bleck)",
+        "A line that bisects the heel normally passes between the second and third toes. How far it shifts toward the outer toes grades the severity (Bleck)",
         "The key test is whether the forefoot can be pushed straight by hand. Of flexible feet, 87–90% correct on their own",
         "For rigid feet, results are reported to be better when casting or bracing starts before 9 months of age",
       ],
@@ -5215,7 +5215,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["それぞれの変形の角度 (凹足 14°・内転 50°・内反 28°・尖足 40°)", "大人の骨の形で描いている。赤ちゃんの足の骨はまだ大部分が軟骨で、距骨などの形も変わっている", "変形は同時にあるもので、足していく順番は見せるためのもの"],
     en: {
       name: "Congenital clubfoot (left)",
-      summary: "The foot is fixed pointing inwards and downwards from birth. Four deformities are combined (cavus, forefoot adductus, hindfoot varus and equinus) and are added here one at a time. The left foot is seen from the front.",
+      summary: "The foot is fixed pointing inwards and downward from birth. Four deformities are combined (cavus, forefoot adductus, hindfoot varus and equinus) and are added here one at a time. The left foot is seen from the front.",
       points: [
         "It affects 1–2 in 1,000 births, is two to three times as common in boys, and involves both feet in about half",
         "Four deformities are combined: cavus (a high arch), adductus (the forefoot points inwards), varus (the heel tilts inwards) and equinus (the foot points down)",
@@ -5294,7 +5294,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "垂直距骨",
     assumptions: ["距骨が立つ角度 (48° 加えた)、かかとの底屈 (18°)・外転・外反と、舟状骨から先のずれ", "大人の骨の形で描いている。赤ちゃんの足の骨はまだ大部分が軟骨で、舟状骨と距骨の頭の形も変わっている"],
-    en: { name: "Congenital vertical talus (right)", summary: "From birth the talus points steeply downwards and the navicular is fixed in dislocation on the dorsal side of its head. The sole bulges like a rocker. The right foot is seen from the medial side (red: talus, blue: navicular).", points: ["About 1 in 10,000 births. Around half occur with another condition such as arthrogryposis or myelomeningocele", "The navicular dislocates dorsally and laterally, the midfoot is dorsiflexed and the forefoot points outwards. The talar head can be felt on the medial sole", "The heel is pulled into plantarflexion (equinus) by the Achilles tendon and tilts into valgus", "The deformity is rigid and cannot be corrected by hand, unlike the flexible flatfoot common in babies", "The navicular is not yet visible on radiographs at birth, so the talar axis is compared with the first metatarsal on a lateral view in full plantarflexion. An angle that stays above 30° points to vertical talus"], beforeLabel: "Normal", afterLabel: "Vertical talus", assumptions: ["How far the talus is tilted (48° added), the plantarflexion (18°), abduction and valgus of the heel, and the displacement of the navicular and forefoot", "Drawn with adult bones. A baby's foot is still mostly cartilage, and the navicular and talar head are also misshapen"] },
+    en: { name: "Congenital vertical talus (right)", summary: "From birth the talus points steeply downward and the navicular is fixed in dislocation on the dorsal side of its head. The sole bulges like a rocker. The right foot is seen from the medial side (red: talus, blue: navicular).", points: ["About 1 in 10,000 births. Around half occur with another condition such as arthrogryposis or myelomeningocele", "The navicular dislocates dorsally and laterally, the midfoot is dorsiflexed and the forefoot points outwards. The talar head can be felt on the medial sole", "The heel is pulled into plantarflexion (equinus) by the Achilles tendon and tilts into valgus", "The deformity is rigid and cannot be corrected by hand, unlike the flexible flatfoot common in babies", "The navicular is not yet visible on radiographs at birth, so the talar axis is compared with the first metatarsal on a lateral view in full plantarflexion. An angle that stays above 30° points to vertical talus"], beforeLabel: "Normal", afterLabel: "Vertical talus", assumptions: ["How far the talus is tilted (48° added), the plantarflexion (18°), abduction and valgus of the heel, and the displacement of the navicular and forefoot", "Drawn with adult bones. A baby's foot is still mostly cartilage, and the navicular and talar head are also misshapen"] },
   },
   {
     id: "vertical-talus-dobbs",
@@ -5342,7 +5342,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "凹足",
     assumptions: ["それぞれの骨が動く角度 (かかとの内反 14°、第1列の底屈 10° など)", "腱と足底腱膜は描いていない", "体重をかけた床の高さは描いていない"],
-    en: { name: "Cavus foot (right, cavovarus)", summary: "The arch is high, the first metatarsal points steeply down and the heel tilts inwards. Because the base of the big toe meets the floor first, the foot is tipped outwards and weight falls on its outer border. Seen from the arch side.", points: ["About two thirds of adults with symptoms have a neurological condition. When both feet are affected, the reported probability of Charcot-Marie-Tooth disease is 78%. Spinal cord tumours and birth defects must also be considered", "A peroneus longus stronger than the tibialis anterior pulls the first metatarsal down, and a tibialis posterior stronger than the peroneus brevis tilts the heel inwards", "Calluses form under the bases of the big and little toes. Repeated ankle sprains and stress fractures of the fifth metatarsal are common", "Coleman block test: the heel and outer border stand on a block and the first metatarsal hangs off it. If the heel straightens, the forefoot is driving the deformity and the heel is flexible", "Insoles and shoes that unload the outer border come first. If symptoms persist, tendon transfers and osteotomies are combined"], beforeLabel: "Normal", afterLabel: "Cavus foot", assumptions: ["The angle each bone moves (14° of heel varus, 10° of first ray plantarflexion and so on)", "The tendons and plantar fascia are not drawn", "The level of the floor under load is not drawn"] },
+    en: { name: "Cavus foot (right, cavovarus)", summary: "The arch is high, the first metatarsal points steeply down and the heel tilts inwards. Because the base of the big toe meets the floor first, the foot is tipped outwards and weight falls on its outer border. Seen from the arch side.", points: ["About two thirds of adults with symptoms have a neurological condition. When both feet are affected, the reported probability of Charcot-Marie-Tooth disease is 78%. Spinal cord tumors and birth defects must also be considered", "A peroneus longus stronger than the tibialis anterior pulls the first metatarsal down, and a tibialis posterior stronger than the peroneus brevis tilts the heel inwards", "Calluses form under the bases of the big and little toes. Repeated ankle sprains and stress fractures of the fifth metatarsal are common", "Coleman block test: the heel and outer border stand on a block and the first metatarsal hangs off it. If the heel straightens, the forefoot is driving the deformity and the heel is flexible", "Insoles and shoes that unload the outer border come first. If symptoms persist, tendon transfers and osteotomies are combined"], beforeLabel: "Normal", afterLabel: "Cavus foot", assumptions: ["The angle each bone moves (14° of heel varus, 10° of first ray plantarflexion and so on)", "The tendons and plantar fascia are not drawn", "The level of the floor under load is not drawn"] },
   },
   {
     id: "cavovarus-osteotomies",
@@ -5413,6 +5413,6 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "脱臼",
     afterLabel: "整復・固定後",
     assumptions: [STEP_ASSUMPTION, "前の足を引く量 (13 mm) と、ずれの量・向き", "鋼線の位置・太さ (1.8 mm)。通り道は三関節固定術のスクリューと同じ", "ギプスと、伴う骨折の固定は描いていない"],
-    en: { name: "Reduction and wire fixation of a Chopart dislocation (left)", summary: "The front of the foot is pulled forwards to unlock it and moved back laterally. Two wires pass from the navicular into the talus and one crosses the calcaneocuboid joint.", points: ["Reduce it promptly, before the skin and vessels suffer. Open reduction is needed if it cannot be reduced by hand", "Wires can also hold the joint temporarily until swelling settles. Associated fractures are then fixed with screws or plates", "Restoring the length of both the medial column (talus, navicular and first ray) and the lateral column (calcaneus and cuboid) preserves the arch and gait", "The wires are removed at 6–8 weeks, with no weight on the foot until then. Loading is then increased gradually", "Arthritis or pain may persist and later require fusion (9.4% in one series)"], beforeLabel: "Dislocated", afterLabel: "Reduced and fixed", assumptions: [STEP_ASSUMPTION_EN, "How far the foot is pulled (13 mm) and the amount and direction of displacement", "The position and diameter of the wires (1.8 mm). They follow the screw paths of the triple arthrodesis", "The cast and fixation of associated fractures are not drawn"], steps: ["Pull the front of the foot forwards to unlock it", "Move it back laterally under traction", "Seat the joints and hold them with three wires"] },
+    en: { name: "Reduction and wire fixation of a Chopart dislocation (left)", summary: "The front of the foot is pulled forward to unlock it and moved back laterally. Two wires pass from the navicular into the talus and one crosses the calcaneocuboid joint.", points: ["Reduce it promptly, before the skin and vessels suffer. Open reduction is needed if it cannot be reduced by hand", "Wires can also hold the joint temporarily until swelling settles. Associated fractures are then fixed with screws or plates", "Restoring the length of both the medial column (talus, navicular and first ray) and the lateral column (calcaneus and cuboid) preserves the arch and gait", "The wires are removed at 6–8 weeks, with no weight on the foot until then. Loading is then increased gradually", "Arthritis or pain may persist and later require fusion (9.4% in one series)"], beforeLabel: "Dislocated", afterLabel: "Reduced and fixed", assumptions: [STEP_ASSUMPTION_EN, "How far the foot is pulled (13 mm) and the amount and direction of displacement", "The position and diameter of the wires (1.8 mm). They follow the screw paths of the triple arthrodesis", "The cast and fixation of associated fractures are not drawn"], steps: ["Pull the front of the foot forward to unlock it", "Move it back laterally under traction", "Seat the joints and hold them with three wires"] },
   },
 ];

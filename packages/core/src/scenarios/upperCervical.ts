@@ -218,7 +218,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       points: [
         "Type I: a fracture of the tip. Grauer defined it as above the lower edge of the anterior arch of the atlas. Rare",
         "Type II: a fracture of the base of the dens, known for poor healing",
-        "IIA: transverse with less than 1 mm of displacement. External immobilisation was recommended",
+        "IIA: transverse with less than 1 mm of displacement. External immobilization was recommended",
         "IIB: the line runs from the front above to the back below, or a transverse fracture is displaced by more than 1 mm. An anterior screw crosses it at close to a right angle and can compress it",
         "IIC: the line runs from the front below to the back above, or the fracture is comminuted. An anterior screw would lie nearly along the line and let it slide, so posterior C1–C2 fusion was recommended",
         "Type III: the fracture extends into the body of the axis. The broad cancellous surface heals better than type II",
@@ -260,13 +260,13 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: {
       name: "Hangman's fracture (traumatic spondylolisthesis of the axis)",
       summary: "Both pars interarticulares of the axis break. The body slips forward with the dens and atlas, while the lamina and inferior facets stay on C3.",
-      points: ["Levine–Edwards type II is shown: more than 3 mm of translation with angulation, and an injured C2/3 disc", "The canal widens as the front and back of the axis separate, so neurological deficit is relatively uncommon", "Most type I fractures (3 mm or less, no angulation) heal in external immobilisation. An expert panel prefers a rigid collar to a halo vest because of the complications of the halo", "Type IIa, with severe angulation, and type III, with C2/3 facet dislocation, need surgery", "Hyperextension with axial load in a traffic accident or fall is the typical mechanism"],
+      points: ["Levine–Edwards type II is shown: more than 3 mm of translation with angulation, and an injured C2/3 disc", "The canal widens as the front and back of the axis separate, so neurological deficit is relatively uncommon", "Most type I fractures (3 mm or less, no angulation) heal in external immobilization. An expert panel prefers a rigid collar to a halo vest because of the complications of the halo", "Type IIa, with severe angulation, and type III, with C2/3 facet dislocation, need surgery", "Hyperextension with axial load in a traffic accident or fall is the typical mechanism"],
       beforeLabel: "Normal",
       afterLabel: "Type II fracture",
       assumptions: [
         "The forward shift of about 4.5 mm and 11° of flexion are estimates chosen within the type II range",
         "The fracture is schematic: one symmetric plane through both pars",
-        "The recoloured C2/3 disc stands for disc injury (it reuses the degenerated-disc colour)",
+        "The recolored C2/3 disc stands for disc injury (it reuses the degenerated-disc color)",
       ],
     },
   },
@@ -307,7 +307,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       name: "Classification of hangman's fractures (Levine–Edwards)",
       summary: "Fractures through both pars of the axis, in four types by forward shift and forward tilt of the body and by facet dislocation. The arch left behind is yellow. Seen from the left, with the front on the left of the picture.",
       points: [
-        "Type I: 3 mm of shift or less and no tilt. Stable; most heal in external immobilisation",
+        "Type I: 3 mm of shift or less and no tilt. Stable; most heal in external immobilization",
         "Type II: more than 3 mm of shift, with tilt. The C2/3 disc and ligaments are injured",
         "Type IIa: marked tilt with little shift, caused by flexion and distraction. Traction widens the back of the disc, so it is reduced with slight compression and extension",
         "Type III: shift and tilt plus dislocation of the C2/3 facet joints. The least common type, and unstable. The facets must be reduced, and surgery is an option",
@@ -321,7 +321,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The types are shown side by side; a fracture does not progress from type I to type III in order",
         "The shift and tilt of the body (2 mm and 0° in type I, 5 mm and 14° in II, 1 mm and 22° in IIa, 7 mm and 18° in III) are values chosen within each type",
         "The dislocation in type III is shown with both facet joints riding up and forward. It can also be one-sided, or fully locked",
-        "The fracture is a schematic flat plane, the same on both sides; real fractures often differ between the sides. The recoloured C2/3 disc stands for disc injury",
+        "The fracture is a schematic flat plane, the same on both sides; real fractures often differ between the sides. The recolored C2/3 disc stands for disc injury",
       ],
     },
   },
@@ -492,7 +492,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The slip of about 60% (about 8 mm) is applied as forward movement from the resting position of this model. No measured slip is displayed because the endplate points used for it are biased at this level",
         "The slip, the 22° flexion and the 20% loss of disc height are estimates, chosen so that the facets of this model lock with almost no overlap (under 0.5 mm)",
         "The cord compression (60% of the AP diameter left) is an estimate for illustration",
-        "The recoloured C5/6 disc stands for a torn disc (it reuses the degenerated-disc colour)",
+        "The recolored C5/6 disc stands for a torn disc (it reuses the degenerated-disc color)",
       ],
     },
   },
@@ -547,7 +547,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
         "The types are shown side by side; an injury does not progress from F1 to F4 in order",
         "The fractures are placed in the superior articular process and lateral mass of C6 as an example. The inferior process can also break",
         "The size and shift of the fragments, the tilt of the lateral mass in F3 (16°), the slip and tilt in F4 and the cord compression are chosen to meet each definition",
-        "F4 is shown on both sides. It can be one-sided, with rotation and a smaller shift of the body. The recoloured C5/6 disc stands for the injury",
+        "F4 is shown on both sides. It can be one-sided, with rotation and a smaller shift of the body. The recolored C5/6 disc stands for the injury",
       ],
     },
   },
@@ -659,12 +659,12 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "環椎の回る角度 (22〜32°) と、前後へのずれ (II 型 3 mm、III 型 6.5 mm、IV 型 6 mm。もとのすき間に足した量)", "II 型も歯突起のまわりに回してから前へずらした。片方の関節を軸にした動きとは少し違う", "IV 型は歯突起が欠けたものとして描いた。大人の骨の形で、靱帯と脊髄は描いていない"],
     en: {
       name: "Fielding–Hawkins classification of atlantoaxial rotatory fixation",
-      summary: "When the atlas (orange) stays turned on the axis (blue), four types are told apart by how far the atlas has shifted forwards or backwards. Seen from above, with the front at the bottom.",
-      points: ["Type I: forward shift of up to 3 mm. The transverse ligament is intact and the atlas turns about the dens. The most common type", "Type II: forward shift of 3 to 5 mm. The transverse ligament is damaged and the atlas turns about one of the facet joints", "Type III: forward shift of more than 5 mm, with both facet joints displaced forwards", "Type IV: backward shift, which happens when the dens is missing or detached", "The shift is measured as the gap between the front arch of the atlas and the dens (ADI)", "Most children have type I or II. The classification alone does not tell whether the joint can be reduced"],
+      summary: "When the atlas (orange) stays turned on the axis (blue), four types are told apart by how far the atlas has shifted forward or backward. Seen from above, with the front at the bottom.",
+      points: ["Type I: forward shift of up to 3 mm. The transverse ligament is intact and the atlas turns about the dens. The most common type", "Type II: forward shift of 3 to 5 mm. The transverse ligament is damaged and the atlas turns about one of the facet joints", "Type III: forward shift of more than 5 mm, with both facet joints displaced forward", "Type IV: backward shift, which happens when the dens is missing or detached", "The shift is measured as the gap between the front arch of the atlas and the dens (ADI)", "Most children have type I or II. The classification alone does not tell whether the joint can be reduced"],
       steps: ["Type I: no shift", "Type II: forward 3 to 5 mm", "Type III: forward over 5 mm", "Type IV: backward"],
       beforeLabel: "Normal",
       afterLabel: "Type IV: backward",
-      assumptions: ["The types are shown side by side; they do not follow one another", "The rotation of the atlas (22–32°) and the shift (3 mm in type II, 6.5 mm in type III, 6 mm in type IV, added to the normal gap)", "Type II is also turned about the dens and then moved forwards, which differs slightly from turning about one facet joint", "Type IV is drawn with the dens missing. The bones are adult, and the ligaments and cord are not drawn"],
+      assumptions: ["The types are shown side by side; they do not follow one another", "The rotation of the atlas (22–32°) and the shift (3 mm in type II, 6.5 mm in type III, 6 mm in type IV, added to the normal gap)", "Type II is also turned about the dens and then moved forward, which differs slightly from turning about one facet joint", "Type IV is drawn with the dens missing. The bones are adult, and the ligaments and cord are not drawn"],
     },
   },
   {
@@ -694,7 +694,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: { name: "Atlantoaxial rotatory fixation (type I)", summary: "The atlas (orange) stays turned on the axis and does not return. The head tilts to one side and the face turns to the other. Seen from above, with the front at the bottom.", points: [
         "Mostly affects children. It follows a minor injury, a throat infection or ear, nose and throat surgery (Grisel syndrome)",
         "The neck suddenly hurts and is stuck with the head tilted and the face turned to the other side (cock-robin position)",
-        "Fielding–Hawkins types depend on how far the atlas shifts forwards: type I up to 3 mm (shown), type II 3–5 mm, type III more than 5 mm, and type IV backwards",
+        "Fielding–Hawkins types depend on how far the atlas shifts forward: type I up to 3 mm (shown), type II 3–5 mm, type III more than 5 mm, and type IV backward",
         "Type I is the most common. The transverse ligament is intact and the atlas turns about the dens",
         "Plain radiographs are hard to read; CT shows the difference in direction between the atlas and the axis",
       ], beforeLabel: "Normal", afterLabel: "Rotatory fixation", assumptions: ["The rotation (32°) and the tilt of the head (6°). The gap between the atlas and the dens is about 1 mm, matching type I", "Drawn with adult bones. The cord and ligaments are not drawn"] },
@@ -728,13 +728,13 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     beforeLabel: "整復前",
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "回る角度 (32°)、頭の傾き (6°)、牽引で開く量 (2 mm)", "帯とおもり、装具は描いていない。大人の骨の形で描いている"],
-    en: { name: "Traction reduction of atlantoaxial rotatory fixation", summary: "A sling under the chin and occiput pulls steadily towards the head, and the atlas (orange) slowly turns back. Seen from behind.", points: [
+    en: { name: "Traction reduction of atlantoaxial rotatory fixation", summary: "A sling under the chin and occiput pulls steadily toward the head, and the atlas (orange) slowly turns back. Seen from behind.", points: [
         "Within the first week a soft collar and pain relief are often enough",
         "If it does not correct, continuous traction is used in hospital or at home. A brace then keeps it from slipping again",
         "Traction usually succeeds within 3 months of onset. The longer the delay, the harder it is to reduce and the more often it recurs",
         "Posterior fusion of the atlas and axis is considered if it has not corrected after 3 months, is unstable, or causes neurological signs",
         "Forcing the head round by hand can injure the vertebral artery or the cord",
-      ], steps: ["Pull towards the head with a sling under the chin and occiput", "The rotation gradually corrects", "Remove the traction and support the neck in a brace"], beforeLabel: "Before reduction", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The rotation (32°), the tilt of the head (6°) and the distraction from traction (2 mm)", "The sling, weight and brace are not drawn. Adult bones are used"] },
+      ], steps: ["Pull toward the head with a sling under the chin and occiput", "The rotation gradually corrects", "Remove the traction and support the neck in a brace"], beforeLabel: "Before reduction", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The rotation (32°), the tilt of the head (6°) and the distraction from traction (2 mm)", "The sling, weight and brace are not drawn. Adult bones are used"] },
   },
   {
     id: "c1-c2-fusion",
@@ -771,7 +771,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       name: "Posterior C1–C2 fusion (Goel–Harms)",
       summary: "C1 lateral mass screws and C2 pedicle screws are joined by rods to reduce the atlas and hold it in place.",
       points: [
-        "The C1 entry point is on the back of the lateral mass, below the posterior arch; the C2 nerve root and venous plexus are retracted downwards",
+        "The C1 entry point is on the back of the lateral mass, below the posterior arch; the C2 nerve root and venous plexus are retracted downward",
         "The C1 screw keeps a long shank outside the bone so that its head sits behind the arch and lines up with C2",
         "The vertebral artery ascends in the transverse foramen just lateral to the C2 pedicle and turns medially over the posterior arch of C1. Check its course and the size of the C2 pedicle on preoperative CT (angiography)",
         "About half of neck rotation occurs at C1/2, so fusion markedly reduces it",
@@ -816,7 +816,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: { name: "Syringomyelia with Chiari I malformation", summary: "The lowest part of the cerebellum (the tonsils) hangs through the foramen magnum and blocks the flow of cerebrospinal fluid, and a fluid-filled cavity (blue) forms inside the spinal cord. The cord is stretched thin from within. Cut in the midline and seen from the left.", points: [
         "Tonsils 5 mm or more below the line of the foramen magnum define a Chiari I malformation. Here they lie 13 mm below it",
         "The typical symptom is a headache at the back of the head, worse with coughing, sneezing or straining. Some people have no symptoms and it is found on MRI done for another reason",
-        "The cavity first damages the pain and temperature fibres that cross in the centre of the cord. Both arms lose the feeling of pain and heat, and later the hands weaken",
+        "The cavity first damages the pain and temperature fibers that cross in the center of the cord. Both arms lose the feeling of pain and heat, and later the hands weaken",
         "In children scoliosis is often what first brings the problem to light",
         "A syrinx can have other causes, such as an earlier spinal cord injury",
       ], beforeLabel: "Normal", afterLabel: "Low tonsils and a syrinx", assumptions: ["The descent of the tonsils (13 mm) and their shape and size. The rest of the cerebellum and the brainstem are not drawn", "The extent (C3–T3) and width of the cavity and the swelling of the cord. The real extent varies, and the cavity may look beaded", "The width of the dura at the foramen magnum"] },
@@ -931,7 +931,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       summary: "A plate fixed to the midline of the occiput is joined by bent rods to screws in C2 and C3. The settled skull and atlas are lifted so that the dens leaves the skull.",
       points: [
         "Used for atlantoaxial slips that cannot be reduced, basilar invagination, and instability between occiput and atlas. If only C1/2 is unstable, C1–C2 fusion is enough",
-        "The occiput is thickest in the midline near the external occipital protuberance (about 16 mm on average) and thins downwards and sideways, so the screws are kept in the midline",
+        "The occiput is thickest in the midline near the external occipital protuberance (about 16 mm on average) and thins downward and sideways, so the screws are kept in the midline",
         "The angle between occiput and C2 decides swallowing after surgery. Fixing the head more flexed than before narrows the throat",
         "About one in four patients has trouble swallowing early after surgery, more than after C1–C2 fusion",
         "Most nodding and turning of the head is lost",
@@ -1010,13 +1010,13 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     assumptions: ["かたまりの上下・左右の広がりと形。厚さ (8 mm) は報告の平均に合わせた", "脊髄の圧迫の程度", "環軸関節のゆるみと、下の頸椎の変化は描いていない"],
     en: {
       name: "Retro-odontoid pseudotumor",
-      summary: "Lasting stress on the atlantoaxial joint makes tissue that is not a tumour (orange) build up around the ligaments behind the dens. It presses on the cord from the front at C1. Cut in the midline and seen from the left.",
+      summary: "Lasting stress on the atlantoaxial joint makes tissue that is not a tumor (orange) build up around the ligaments behind the dens. It presses on the cord from the front at C1. Cut in the midline and seen from the left.",
       points: [
         "Besides rheumatoid arthritis, it is common when the lower neck is stiff and motion is concentrated at C1/2. In one report 12 of 19 patients without rheumatoid arthritis had ossified anterior or posterior longitudinal ligaments",
         "Patients without rheumatoid arthritis tend to be old (mean 73 years in the same report)",
         "One definition is 4 mm or more of tissue behind the dens on MRI. The mean in operated patients was about 8 mm",
         "It is found through myelopathy: clumsy hands or an unsteady gait. Always look up to C1 so that it is not missed behind stenosis lower down",
-        "Tell it from true tumours such as meningioma, infection and crystal deposits (CPPD)",
+        "Tell it from true tumors such as meningioma, infection and crystal deposits (CPPD)",
       ],
       beforeLabel: "Normal",
       afterLabel: "Pseudotumor",
@@ -1138,7 +1138,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     assumptions: ["もとの狭さと、反ったときの角度 (合わせて 20°)・黄色靱帯のたわみ・脊髄の細くなり方", "傷の場所 (C5) と大きさ。実際の範囲は人によって違う", "けがのあとの脊髄の腫れと、椎間板・前縦靱帯の傷は描いていない"],
     en: {
       name: "Central cord syndrome (cord injury without fracture)",
-      summary: "A person with a narrow canal falls onto the face or forehead and the neck is forced into extension. For a moment the cord is pinched between disc and spurs in front and buckled ligamentum flavum behind, and its centre is damaged (red). The neck springs back, so the bones look normal. Cut in the midline and seen from the left.",
+      summary: "A person with a narrow canal falls onto the face or forehead and the neck is forced into extension. For a moment the cord is pinched between disc and spurs in front and buckled ligamentum flavum behind, and its center is damaged (red). The neck springs back, so the bones look normal. Cut in the midline and seen from the left.",
       points: [
         "The most common incomplete cord injury, typically an older person with cervical spondylosis who falls",
         "The arms and hands are weaker than the legs, with bladder trouble and variable loss of feeling",
@@ -1148,7 +1148,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       ],
       beforeLabel: "Before the injury (narrow canal)",
       afterLabel: "After the injury",
-      steps: ["The neck is forced back and the cord is pinched from front and back", "The neck springs back, but the centre of the cord stays damaged"],
+      steps: ["The neck is forced back and the cord is pinched from front and back", "The neck springs back, but the center of the cord stays damaged"],
       assumptions: ["The initial narrowing, and the extension (20° in total), ligament buckling and thinning of the cord", "The site (C5) and size of the damage; the real extent varies", "Cord swelling and damage to the disc and anterior longitudinal ligament are not drawn"],
     },
   },
@@ -1176,11 +1176,11 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: {
       name: "Traynelis classification of atlanto-occipital dislocation",
       summary: "Injuries in which the skull comes off the atlas (orange) are divided into three types by the direction in which the occiput moves. Seen from the left, with the front on the left.",
-      points: ["Type I: the occiput moves forwards on the atlas", "Type II: the occiput is pulled straight up", "Type III: the occiput moves backwards", "It follows high-energy trauma. The pooled mortality was 34.8%, but some studies left out patients who died, so the true figure may be higher. In a recent cohort of 904 patients it was 20.1% at 1 year", "The Powers ratio was made to detect forward dislocation and can miss types II and III. The distance from the tip of the dens to the front edge of the foramen magnum and the gap between the condyle and the atlas are also checked"],
+      points: ["Type I: the occiput moves forward on the atlas", "Type II: the occiput is pulled straight up", "Type III: the occiput moves backward", "It follows high-energy trauma. The pooled mortality was 34.8%, but some studies left out patients who died, so the true figure may be higher. In a recent cohort of 904 patients it was 20.1% at 1 year", "The Powers ratio was made to detect forward dislocation and can miss types II and III. The distance from the tip of the dens to the front edge of the foramen magnum and the gap between the condyle and the atlas are also checked"],
       steps: ["Type I: forward", "Type II: upward", "Type III: backward"],
       beforeLabel: "Normal",
       afterLabel: "Type III: backward",
-      assumptions: ["The types are shown side by side; they do not follow one another", "The displacement of the occiput (12 mm forwards, 12 mm upwards, 11 mm backwards), set large so the types are easy to tell apart", "In the forward and backward types the occiput is raised 2 mm to clear the joint surfaces. No tilt of the head is added", "Ligaments, the cord and the vertebral arteries are not drawn"],
+      assumptions: ["The types are shown side by side; they do not follow one another", "The displacement of the occiput (12 mm forward, 12 mm upward, 11 mm backward), set large so the types are easy to tell apart", "In the forward and backward types the occiput is raised 2 mm to clear the joint surfaces. No tilt of the head is added", "Ligaments, the cord and the vertebral arteries are not drawn"],
     },
   },
   {
@@ -1240,7 +1240,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     beforeLabel: "骨折前",
     afterLabel: "骨折後",
     assumptions: ["骨片の大きさと、ずれ (内側へ 3 mm、下へ 1.6 mm)", "翼状靱帯の位置と太さ (直径 約 4 mm)", "ほかの靱帯と脳神経は描いていない"],
-    en: { name: "Occipital condyle fracture (left, avulsion type)", summary: "The inner side of the occipital condyle, which carries the skull on the atlas, is pulled off by the alar ligament (red) and moves towards the dens. A coronal section through the dens is seen from the front.", points: [
+    en: { name: "Occipital condyle fracture (left, avulsion type)", summary: "The inner side of the occipital condyle, which carries the skull on the atlas, is pulled off by the alar ligament (red) and moves toward the dens. A coronal section through the dens is seen from the front.", points: [
         "There are three types (Anderson–Montesano). Type I: crushed by axial load. Type II: a skull base fracture extends into the condyle. Type III: the attachment of the alar ligament is pulled off (shown here)",
         "Types I and II are mostly stable. Type III also loses the function of the ligament and is more likely to be unstable, especially when both sides are affected",
         "A rare fracture caused by a strong force to the head or neck. It is hard to see on ordinary X-rays, so coronal and sagittal CT images are used",
@@ -1282,7 +1282,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     ],
     en: {
       name: "Classification of Klippel–Feil syndrome (Samartzis)",
-      summary: "Two or more cervical vertebrae are joined from birth. Types I to III go by how many levels are fused and how they are arranged. The coloured vertebrae are fused. Seen from the left, with the front on the left of the picture.",
+      summary: "Two or more cervical vertebrae are joined from birth. Types I to III go by how many levels are fused and how they are arranged. The colored vertebrae are fused. Seen from the left, with the front on the left of the picture.",
       points: [
         "Type I: a single fused level. It made up 87% in a report of 718 patients",
         "Type II: two or more fused levels that are not next to each other; 7% in the same report",
@@ -1327,7 +1327,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     assumptions: ["つながる高位と傷む高位は例", "ヘルニアの大きさ (6 mm)、椎間の高さの減り、脊髄の細り", "癒合した椎体の前後のくびれと、椎弓・椎間関節の癒合は描いていない"],
     en: {
       name: "Adjacent segment disease in Klippel–Feil syndrome (C4/5)",
-      summary: "C2/3 and C5/6 (coloured vertebrae) are fused from birth, and load gathers on the levels between them that still move. The C4/5 disc wears out, protrudes backwards and presses on the cord.",
+      summary: "C2/3 and C5/6 (colored vertebrae) are fused from birth, and load gathers on the levels between them that still move. The C4/5 disc wears out, protrudes backward and presses on the cord.",
       points: [
         "The unfused levels make up for the lost motion, so the level just above or below a fusion is thought to wear out more easily",
         "It is noticed as arm pain or numbness (radiculopathy), or clumsy hands and difficulty walking (myelopathy)",
@@ -1411,7 +1411,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     assumptions: ["骨折線の位置と向き (棘突起の中ほどを通る平面で近似)", "骨片のずれ (下へ 4 mm、うしろへ 3 mm) と傾き (8°)", "筋と靱帯は描いていない"],
     en: { name: "Spinous process avulsion fracture (C7, clay shoveler's fracture)", summary: "A sudden or repeated pull from the muscles of the shoulder blade and the back of the neck breaks off the tip of the C7 spinous process. The fragment moves down and back. Seen from the left.", points: [
         "C7 is the most common level, followed by T1 and C6. Trapezius, the rhomboids and other muscles attach to these long, slender processes",
-        "It is named after labourers who threw clay with shovels. Today it also occurs in golf, weightlifting and throwing sports",
+        "It is named after laborers who threw clay with shovels. Today it also occurs in golf, weightlifting and throwing sports",
         "The lateral radiograph shows an oblique line across the spinous process. On the frontal view the process looks doubled (double spinous process sign)",
         "When only the spinous process is broken and the laminae and ligaments are intact, it is stable and does not harm the nerves. A line that reaches the lamina is a different injury and needs further imaging",
         "Treatment is rest and pain relief, sometimes with a cervical brace for 4–6 weeks. The bone may not unite, but this needs no treatment if there are no symptoms",
@@ -1478,7 +1478,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       points: [
         "The name comes from the drop-like shape of the fragment. Even when it is small, the ligaments at the back and the disc are torn and the injury is unstable",
         "The flexion type is most common at C5 (up to 74%), then C4 (16%) and C6 (10%)",
-        "The body moves backwards and narrows the canal; more than half have a neurological deficit in larger series",
+        "The body moves backward and narrows the canal; more than half have a neurological deficit in larger series",
         "CT also shows a vertical split of the body and gaping facet joints. MRI shows the ligaments and cord",
         "The extension type is a different injury: the lower front corner of C2 is usually pulled off as the neck bends back, and most are stable and heal in a brace",
       ],

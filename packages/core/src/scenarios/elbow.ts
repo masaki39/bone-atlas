@@ -327,7 +327,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
         "Considered when about 3 months of rest fails, when the crack displaces, or when the growth plate does not unite",
         "Screws are the most common operation, used in 31 of 40 patients (78%)",
         "Screws with a head can press on the back of the elbow. In a report of 18 patients, 6 had them removed because of hardware problems",
-        "Headless screws are buried in the bone. They can also be placed backwards from the distal side to spare the triceps tendon",
+        "Headless screws are buried in the bone. They can also be placed backward from the distal side to spare the triceps tendon",
         "With that method, 5 athletes returned at the same level or higher after a mean of 5.8 months (3 to 8)",
         "In a review of 40 operated patients, return to sport took a mean of 26 weeks. Refracture and infection can occur",
       ], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: ["The position, diameter (3.5 mm) and length (about 35 mm) of the screws were chosen to fit inside this model's ulna", "The site and direction of the crack are estimates"] },
@@ -497,7 +497,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Gartland classification of supracondylar humerus fractures (extension type)",
       summary: "Fractures just above the elbow are graded by how far the lower fragment has moved and whether the back cortex is still in contact. The blue line follows the front of the humerus and normally crosses the capitellum (yellow ring). Left elbow seen from the outer side, with the front on the left.",
-      points: ["Type I: not displaced. Stable, and treated in a cast", "Type II: tilted backward with the back cortex still in contact. Type IIA has no rotation and type IIB is rotated", "Type III: no contact between the bones and complete displacement. Reduced and held with wires", "Type IV: the periosteum is torn all the way around, so the fracture is unstable in both flexion and extension. It is recognised during surgery and is not shown here (added by Leitch and colleagues in 2006)", "Treatment of type II is debated. A cast is often used for IIA and wires for IIB"],
+      points: ["Type I: not displaced. Stable, and treated in a cast", "Type II: tilted backward with the back cortex still in contact. Type IIA has no rotation and type IIB is rotated", "Type III: no contact between the bones and complete displacement. Reduced and held with wires", "Type IV: the periosteum is torn all the way around, so the fracture is unstable in both flexion and extension. It is recognized during surgery and is not shown here (added by Leitch and colleagues in 2006)", "Treatment of type II is debated. A cast is often used for IIA and wires for IIB"],
       steps: ["Type I: not displaced", "Type IIA: tilted backward", "Type IIB: also rotated", "Type III: completely displaced"],
       beforeLabel: "Normal",
       afterLabel: "Type III",
@@ -847,7 +847,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       summary: "The avulsed medial epicondyle is returned to its place and held with one screw directed up the medial column of the humerus. This restores the ligament's origin and steadies the inner side of the elbow.",
       points: [
         "Surgery is considered for a fragment trapped in the joint, an open fracture, ulnar nerve palsy or an unstable elbow",
-        "How many millimetres of displacement call for surgery is debated",
+        "How many millimeters of displacement call for surgery is debated",
         "The ulnar nerve is held aside and protected while the fragment is reduced",
         "The screw stays in the medial column and avoids the olecranon fossa, the hollow that receives the olecranon in extension. Wires are also used in small children or for a broken fragment",
         "Secure fixation allows early movement. The screw is removed if its head is painful",
@@ -932,7 +932,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     ],
     en: {
       name: "Mason classification of radial head fractures (left)",
-      summary: "Radial head fractures are grouped by displacement and comminution. The fragments are coloured; the left elbow is seen from the outer side (front on the left). Mason described three types, and Johnston added type IV with elbow dislocation.",
+      summary: "Radial head fractures are grouped by displacement and comminution. The fragments are colored; the left elbow is seen from the outer side (front on the left). Mason described three types, and Johnston added type IV with elbow dislocation.",
       points: [
         "Type I: broken but displaced less than 2 mm. Treated without surgery and moved early",
         "Type II: a marginal fragment displaced 2 mm or more. The size criterion of at least 30% of the joint surface was added later by Broberg and Morrey",
@@ -1029,7 +1029,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     topic: "injury",
     region: "elbow",
     name_ja: "小児の橈骨頸部骨折 (左、Judet III 型)",
-    name_en: "Paediatric radial neck fracture (left, Judet type III)",
+    name_en: "Pediatric radial neck fracture (left, Judet type III)",
     summary: "肘を伸ばして手をつき、肘が外へ反る力で橈骨頭が押されて、頸部で折れる。橈骨頭が外側へ傾いてずれる。左肘を前から見た図。",
     points: [
       "小児の骨折の約 1%、小児の肘のけがの 5〜10%。9〜12 歳に多い",
@@ -1048,7 +1048,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "骨折前",
     afterLabel: "骨折後",
     assumptions: ["橈骨頭の傾き (50°) と、ずれ (外側と下へ 5.5 mm ずつ)", "骨折線の位置", "骨は成人のモデルで、骨端線は描いていない"],
-    en: { name: "Paediatric radial neck fracture (left, Judet type III)", summary: "In a fall on the outstretched hand the elbow is forced into valgus, and pressure on the radial head breaks the neck. The head tilts and shifts to the outer side. The left elbow is seen from the front.", points: [
+    en: { name: "Pediatric radial neck fracture (left, Judet type III)", summary: "In a fall on the outstretched hand the elbow is forced into valgus, and pressure on the radial head breaks the neck. The head tilts and shifts to the outer side. The left elbow is seen from the front.", points: [
         "About 1% of fractures in children and 5–10% of their elbow injuries. Most common at 9–12 years",
         "Graded by the tilt of the head (Judet). Types I and II, up to 30°, usually heal with closed reduction and a cast. Surgery is considered for types III and IV, above 30°",
         "The vessels of the radial head run along the periosteum from below. Damage from the fracture or open surgery can cause necrosis of the head or early closure of the growth plate",
@@ -1062,7 +1062,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     topic: "fixation",
     region: "elbow",
     name_ja: "小児の橈骨頸部骨折の髄内釘による整復固定 (左、Métaizeau 法)",
-    name_en: "Intramedullary reduction and fixation of a paediatric radial neck fracture (left, Métaizeau technique)",
+    name_en: "Intramedullary reduction and fixation of a pediatric radial neck fracture (left, Métaizeau technique)",
     summary: "橈骨の遠位から細い釘を髄腔に通し、曲がった先端で橈骨頭を持ち上げてもとの位置へ戻し、そのまま固定する。左の前腕を前から見た図。橈骨は透かして描いた。",
     points: [
       "骨折部を切開せずに整復できるので、橈骨頭の血管と関節包を傷つけにくい",
@@ -1083,7 +1083,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "手術前",
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "橈骨頭の傾き (50°) と、ずれ", "釘の太さ (2 mm) と通り道。このモデルの髄腔に収まるように決めた", "骨は成人のモデルで、骨端線は描いていない"],
-    en: { name: "Intramedullary reduction and fixation of a paediatric radial neck fracture (left, Métaizeau technique)", summary: "A thin nail is passed up the canal from the distal radius. Its curved tip lifts the radial head back into place and then holds it. The left forearm is seen from the front, with the radius drawn transparent.", points: [
+    en: { name: "Intramedullary reduction and fixation of a pediatric radial neck fracture (left, Métaizeau technique)", summary: "A thin nail is passed up the canal from the distal radius. Its curved tip lifts the radial head back into place and then holds it. The left forearm is seen from the front, with the radius drawn transparent.", points: [
         "The fracture is reduced without opening it, which spares the vessels of the head and the joint capsule",
         "The nail enters the outer side of the radius about 2 cm above the distal growth plate. The superficial branch of the radial nerve under the skin is protected",
         "The tip is bent by 30–45°. It is driven into the head and lifts it. Once the tilt is corrected, the nail is turned 180° to bring back the sideways shift",
@@ -1891,7 +1891,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     en: { name: "Posterior interosseous nerve palsy (left)", summary: "In front of the elbow the radial nerve splits in two. The deep one, the posterior interosseous nerve (orange), passes through the supinator to the back of the forearm and is squeezed at the firm edge where it enters (the arcade of Frohse, white band). The fingers cannot be straightened. The superficial head of the supinator is see-through. The left elbow seen from the outer side and slightly in front.", points: [
         "There are five sites of compression: fibrous tissue in front of the radiocapitellar joint, vessels crossing the radial neck, the edge of the extensor carpi radialis brevis, and the entrance and exit of the supinator. The entrance is the most common",
         "The fingers and thumb cannot be extended at their bases. The nerve is motor, so there is no numbness",
-        "The wrist can be lifted but tilts towards the thumb, because the branches to the radial wrist extensors usually leave before the compression. If the wrist drops too, consider a radial nerve palsy higher up",
+        "The wrist can be lifted but tilts toward the thumb, because the branches to the radial wrist extensors usually leave before the compression. If the wrist drops too, consider a radial nerve palsy higher up",
         "Lipomas, ganglia, rheumatoid arthritis and injury can also be the cause. Ultrasound or MRI shows whether there is a mass",
         "Ruptured extensor tendons also stop the fingers from straightening. If the fingers extend by themselves when the wrist is flexed, the tendons are intact",
         "Start with at least 3 months of a splint and rehabilitation",
@@ -2156,7 +2156,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "断裂",
     assumptions: ["筋と腱の通り道・太さ。3 つの頭は分けずに描いた", "縮んだ量 (約 3 cm) と、骨の薄片の大きさ"],
-    en: { name: "Triceps tendon rupture (left)", summary: "A fall onto the elbow, or lowering the bar in a bench press, pulls the triceps tendon off the olecranon (the point of the elbow) and the muscle retracts upwards. A thin flake of bone (orange) may come with it. The left elbow is seen from behind.", points: ["It is rare: 0.46–1.1 per 100,000 people a year and under 1% of tendon injuries. Most patients are middle-aged men", "Straightening the elbow is painful and weak. A gap may be felt just above the olecranon, but not in everyone", "A small fragment above the olecranon on the lateral radiograph (flake sign) strongly suggests it. Ultrasound or MRI shows how much is torn", "Swelling can hide it, and it can be mistaken for olecranon bursitis. Always test active extension of the elbow", "Anabolic steroids, steroid injections and chronic kidney failure make rupture more likely"], beforeLabel: "Normal", afterLabel: "Ruptured", assumptions: ["The course and thickness of the muscle and tendon. The three heads are not drawn separately", "The amount of retraction (about 3 cm) and the size of the bone flake"] },
+    en: { name: "Triceps tendon rupture (left)", summary: "A fall onto the elbow, or lowering the bar in a bench press, pulls the triceps tendon off the olecranon (the point of the elbow) and the muscle retracts upward. A thin flake of bone (orange) may come with it. The left elbow is seen from behind.", points: ["It is rare: 0.46–1.1 per 100,000 people a year and under 1% of tendon injuries. Most patients are middle-aged men", "Straightening the elbow is painful and weak. A gap may be felt just above the olecranon, but not in everyone", "A small fragment above the olecranon on the lateral radiograph (flake sign) strongly suggests it. Ultrasound or MRI shows how much is torn", "Swelling can hide it, and it can be mistaken for olecranon bursitis. Always test active extension of the elbow", "Anabolic steroids, steroid injections and chronic kidney failure make rupture more likely"], beforeLabel: "Normal", afterLabel: "Ruptured", assumptions: ["The course and thickness of the muscle and tendon. The three heads are not drawn separately", "The amount of retraction (about 3 cm) and the size of the bone flake"] },
   },
   {
     id: "triceps-tendon-repair",

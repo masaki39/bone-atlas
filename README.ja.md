@@ -10,13 +10,13 @@
 [![椎弓根骨切り術 (PSO) の前後](apps/demo/public/og/pso.jpg)](https://bone-atlas.masaki39.net/cases/pso)
 
 - 骨: 115 個（C1–L5、骨盤、左右の上肢と下肢）
-- ランドマーク: 900 点以上（終板・脊柱管・椎弓根・関節・スクリューとプレートの位置など。自動推定 + 手動修正）
+- ランドマーク: 5,000 点以上（終板・脊柱管・椎弓根・関節・スクリューとプレートの位置など。自動推定 + 手動修正）
 - 計測: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / 冠状面 Cobb / すべり率 / 椎間板高 / L4–S1 前弯と LDI / L1PA / T4PA / global tilt / SSA / T1S−CL、SRS-Schwab・GAP スコア・年齢調整目標
 - シナリオ: 916 件。種類と部位で分類（[一覧](docs/scenarios.md)）
   - 疾患: 変性・ヘルニア・すべり / 靱帯骨化・炎症性疾患 / 変形 / 感染・腫瘍・血腫
   - 外傷: 骨折・脱臼
   - 術式: 除圧 / 固定・再建 / 人工関節・人工椎間板 / 変形矯正・骨切り / 骨折・骨欠損の固定 / スクリューの軌道
-  - 部位: 頸椎 / 胸椎・胸腰椎 / 腰椎 / 全脊柱 / 骨盤 / 股関節・大腿骨 / 膝・下腿 / 足関節・足 / 肩・上腕 / 前腕・手
+  - 部位: 頸椎 / 胸椎・胸腰椎 / 腰椎 / 全脊柱 / 骨盤 / 股関節・大腿骨 / 膝・下腿 / 足関節・足 / 肩・上腕 / 肘 / 前腕・手
 
 ライブラリとしての説明は [packages/core/README.md](packages/core/README.md)。
 
@@ -65,7 +65,7 @@
 
 ```sh
 git clone https://github.com/masaki39/bone-atlas
-node bone-atlas/tools/cdn.mjs --pack my-page   # bone-atlas.js と data.js を出す（約 3.3 MB）
+node bone-atlas/tools/cdn.mjs --pack my-page   # bone-atlas.js と data.js を出す（約 15 MB、圧縮時 5 MB）
 ```
 
 ```html

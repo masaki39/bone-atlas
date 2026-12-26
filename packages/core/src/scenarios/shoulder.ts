@@ -608,7 +608,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "Percutaneous wires are an alternative with comparable results. Wires take less operating time, nails give firmer fixation but take longer",
         "Complication rates did not differ (7% with nails, 9% with wires). Early closure of the growth plate with a difference in arm length was more frequent with wires",
         "If the long head of the biceps or periosteum is trapped, traction does not reduce the fracture and it must be opened",
-        "Wires are removed after 3 to 4 weeks. Until then the arm is kept in a sling or shoulder immobiliser",
+        "Wires are removed after 3 to 4 weeks. Until then the arm is kept in a sling or shoulder immobilizer",
       ], steps: ["Reduce the fracture by traction and abduction of the arm", "Pass the first nail up from above the outer elbow into the head", "Pass a second nail with the opposite bend"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The displacement of the fragments", "The thickness (3 mm) and path of the nails, fitted to the canal of this model", "The growth plate is drawn as a flat disc. The bones are adult models"] },
   },
   {
@@ -670,7 +670,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の高さと傾き (実際はらせん状。図は 1 つの平面で切っている)", "骨片の動き (外側へ 9 mm、上へ 12 mm、うしろへ 3 mm、内反 8°)", "神経の太さ、骨からの距離、骨片に押される形。骨のまわりを回る高さは解剖の計測に合わせた", "筋・筋間中隔・血管、神経の枝は描いていない"],
     en: {
       name: "Humeral shaft fracture and the radial nerve (left, distal third)",
-      summary: "The lower third of the humerus breaks obliquely and the lower fragment shifts upwards and laterally (Holstein-Lewis fracture). Its tip presses on the radial nerve (yellow), which winds behind the bone to the lateral side. The left arm is seen from behind and lateral.",
+      summary: "The lower third of the humerus breaks obliquely and the lower fragment shifts upward and laterally (Holstein-Lewis fracture). Its tip presses on the radial nerve (yellow), which winds behind the bone to the lateral side. The left arm is seen from behind and lateral.",
       points: [
         "The radial nerve passes behind the humerus at about 40% of its length and leaves its lateral border at about 57%. It is tethered where it pierces the lateral intermuscular septum, so fractures of the lower third put it at risk",
         "Radial nerve palsy occurs in about 12% of humeral shaft fractures. The wrist and fingers cannot be lifted (wrist drop); check this before and after treatment",
@@ -680,7 +680,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Injured",
-      assumptions: ["The level and slope of the fracture (in reality it is spiral; here a single plane is used)", "The displacement (9 mm lateral, 12 mm upwards, 3 mm backwards, 8° of varus)", "The thickness of the nerve, its distance from the bone and how the fragment bends it. The levels at which it winds around the bone follow anatomical measurements", "Muscles, the intermuscular septum, vessels and nerve branches are not drawn"],
+      assumptions: ["The level and slope of the fracture (in reality it is spiral; here a single plane is used)", "The displacement (9 mm lateral, 12 mm upward, 3 mm backward, 8° of varus)", "The thickness of the nerve, its distance from the bone and how the fragment bends it. The levels at which it winds around the bone follow anatomical measurements", "Muscles, the intermuscular septum, vessels and nerve branches are not drawn"],
     },
   },
   {
@@ -723,7 +723,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       steps: ["Pull on the arm and reduce the fragments", "Pass the nail from the top of the humeral head", "Insert two locking screws above and two below"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and the displacement", "The width (9.2 mm at the top, 7 mm in the shaft), length (about 24 cm) and entry of the nail, and the number, direction and length of the screws", "The model has no marrow canal, so the nail follows the centre of the bone. The rotator cuff and radial nerve are not shown"],
+      assumptions: [STEP_ASSUMPTION_EN, "The level and slope of the fracture and the displacement", "The width (9.2 mm at the top, 7 mm in the shaft), length (about 24 cm) and entry of the nail, and the number, direction and length of the screws", "The model has no marrow canal, so the nail follows the center of the bone. The rotator cuff and radial nerve are not shown"],
     },
   },
   {
@@ -872,11 +872,11 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の位置と向き、骨片のずれ (内側の骨片は 6° 上がり、外側の骨片は内側へ 15 mm・下へ 12 mm・前へ 4 mm) は図示のために決めた値", "第 3 骨片、筋・靱帯、胸郭は描いていない"],
     en: {
       name: "Midshaft clavicle fracture (left)",
-      summary: "The clavicle is broken in its middle third. The sternocleidomastoid pulls the medial fragment upwards. The weight of the arm carries the lateral fragment down together with the shoulder, and it slides medially so that the clavicle shortens.",
+      summary: "The clavicle is broken in its middle third. The sternocleidomastoid pulls the medial fragment upward. The weight of the arm carries the lateral fragment down together with the shoulder, and it slides medially so that the clavicle shortens.",
       points: ["Clavicle fractures account for 5–10% of adult fractures, and 70–80% of them are in the middle third", "Most are treated without surgery, in a sling. Open fractures and those with nerve or vessel injury need surgery", "Across nine randomized trials of displaced fractures, nonunion was 13.4% without surgery and 1.3% after plating"],
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
-      assumptions: ["The fracture line and the displacement (medial fragment raised by 6°, lateral fragment moved 15 mm medially, 12 mm down and 4 mm forwards) are chosen for illustration", "Butterfly fragments, muscles, ligaments and the rib cage are not drawn"],
+      assumptions: ["The fracture line and the displacement (medial fragment raised by 6°, lateral fragment moved 15 mm medially, 12 mm down and 4 mm forward) are chosen for illustration", "Butterfly fragments, muscles, ligaments and the rib cage are not drawn"],
     },
   },
   {
@@ -1063,9 +1063,9 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       summary: "The lower half of the glenoid breaks off with a triangle of the lateral border and moves down. The humeral head follows the fragment, leaving a step in the joint surface. Seen from behind with the humerus made transparent.",
       points: [
         "Glenoid fractures make up 10–15% of scapular fractures and usually follow high-energy trauma such as road accidents and falls from a height",
-        "The Ideberg classification follows the direction in which the fracture exits: type I the anterior or posterior rim, type II inferiorly (lateral border), type III superiorly (towards the coracoid), type IV the medial border, and type V combinations",
+        "The Ideberg classification follows the direction in which the fracture exits: type I the anterior or posterior rim, type II inferiorly (lateral border), type III superiorly (toward the coracoid), type IV the medial border, and type V combinations",
         "Type Ia, a fracture of the anterior rim, is the most common and often accompanies anterior shoulder dislocation",
-        "CT shows the step, the gap, the size of the fragment and whether the humeral head is centred",
+        "CT shows the step, the gap, the size of the fragment and whether the humeral head is centered",
         "A remaining step can lead to osteoarthritis, and a large fragment to instability",
       ],
       beforeLabel: "Normal",
@@ -1103,7 +1103,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       name: "Fixation of a glenoid fracture (left, posterior plate)",
       summary: "Through a posterior approach the joint surface is realigned, the fragment is drawn in with a screw, and a plate is placed on the back of the lateral border of the scapula.",
       points: [
-        "Common reasons for surgery are a step or displacement of more than 3–5 mm, a large fragment with instability, or a humeral head that is not centred. Reported thresholds vary",
+        "Common reasons for surgery are a step or displacement of more than 3–5 mm, a large fragment with instability, or a humeral head that is not centered. Reported thresholds vary",
         "The approach passes between infraspinatus and teres minor. An axillary approach has also been described",
         "The scapula is thin, so screws are placed where the bone is thick, in the lateral border and neck",
         "The suprascapular and axillary nerves must be protected",
@@ -1139,7 +1139,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "骨折",
     assumptions: ["骨折線の位置と向き (平面で近似。実際は何本にも割れることが多い)", "下の骨片のずれ (外側へ 25 mm、上へ 6 mm、うしろへ 5 mm) と、折れ曲がりの角度 (25°) と向き", "肋骨と、肩甲骨を包む筋は描いていない"],
-    en: { name: "Scapular body fracture (left)", summary: "The flat part of the scapula (the body) breaks transversely below the spine. The lower fragment moves laterally, overlaps the bone above and tilts with its tip forwards. Seen from behind with the humerus made transparent.", points: [
+    en: { name: "Scapular body fracture (left)", summary: "The flat part of the scapula (the body) breaks transversely below the spine. The lower fragment moves laterally, overlaps the bone above and tilts with its tip forward. Seen from behind with the humerus made transparent.", points: [
         "In young people it follows high-energy trauma such as road accidents, often with injuries to the chest, spine, head or abdomen. In older people a low-energy fall can be enough",
         "After high-energy trauma it is often found on the whole-body CT scan",
         "Thick muscles with a good blood supply surround the bone, so nonunion is rare",
@@ -1177,7 +1177,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "Commonly quoted reasons for surgery are a lateral border offset of more than 25 mm or angulation of more than 45°. Some use 20 mm, and there is no agreed threshold",
         "The lateral border is reached between infraspinatus and teres minor",
         "Detaching infraspinatus widely gives a broad view but can weaken external rotation. Small separate windows over the lateral and medial borders are an alternative",
-        "The centre of the body is paper-thin, so plates and screws are placed along the thicker borders",
+        "The center of the body is paper-thin, so plates and screws are placed along the thicker borders",
         "After fixation the shoulder is moved as soon as pain allows, aiming to lift all restrictions by six weeks",
       ], assumptions: [STEP_ASSUMPTION_EN, "The position of the fracture line and the displacement of the fragment","The shape and length of the plates and the number, position and diameter of the screws were chosen to fit this model"], beforeLabel: "Before surgery", afterLabel: "Fixed", steps: ["Realign the fragments and plate the lateral border", "Add a plate on the medial border"] },
   },
@@ -1207,7 +1207,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["鎖骨と肩甲骨頸部の骨折線の位置と向き", "関節窩の骨片のずれ (内側へ 9 mm、下へ 5 mm、22° 下を向く)", "靱帯と筋、肋骨の骨折は描いていない"],
     en: {
       name: "Floating shoulder (left, clavicle and scapular neck fractures)",
-      summary: "The shaft of the clavicle and the neck of the scapula break together, so the glenoid and the arm lose their bony connection to the trunk. The glenoid moves medially and down and faces downwards. Seen from behind.",
+      summary: "The shaft of the clavicle and the neck of the scapula break together, so the glenoid and the arm lose their bony connection to the trunk. The glenoid moves medially and down and faces downward. Seen from behind.",
       points: [
         "A rare high-energy injury, reported in about 0.1% of trauma patients. Chest and head injuries are often associated",
         "The ring that suspends the shoulder (superior shoulder suspensory complex) is broken in two places. It consists of the clavicle, acromion, coracoid and the ligaments between them",
@@ -1576,7 +1576,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
-      assumptions: ["The position of the head (about 21 mm backwards and 9 mm medially) and the internal rotation of the arm (35°)", "The site, size and depth (about 8 mm) of the dent, set to where the back rim of the glenoid meets the head in the dislocated position", "The labrum, capsule and rotator cuff are not drawn"],
+      assumptions: ["The position of the head (about 21 mm backward and 9 mm medially) and the internal rotation of the arm (35°)", "The site, size and depth (about 8 mm) of the dent, set to where the back rim of the glenoid meets the head in the dislocated position", "The labrum, capsule and rotator cuff are not drawn"],
     },
   },
   {
@@ -1861,7 +1861,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "It happens when a strong force hits the acromion, as in a fall onto the shoulder. It makes up about 9% of shoulder injuries and is most common in men aged 20–40",
         "Severity is graded by how far the space between coracoid and clavicle widens (Rockwood). Compared with the other side, 25–100% wider is type III and 100–300% wider is type V",
         "Types I and II are treated in a sling. For type III, shoulder function was reported to be no different with or without surgery",
-        "Surgery is considered for type IV, where the clavicle moves backwards, and for type V",
+        "Surgery is considered for type IV, where the clavicle moves backward, and for type V",
       ],
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
@@ -1915,13 +1915,13 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
         "Type VI: the clavicle goes under the acromion or the coracoid. Extremely rare",
         "Types I and II are treated without surgery. Type III usually starts without surgery, and types IV–VI are generally operated on. Nonoperative treatment has been tried even for type V",
       ],
-      steps: ["Type I: part of the AC ligament", "Type II: AC ligament torn", "Type III: both torn", "Type IV: backwards", "Type V: large drop", "Type VI: under the coracoid"],
+      steps: ["Type I: part of the AC ligament", "Type II: AC ligament torn", "Type III: both torn", "Type IV: backward", "Type V: large drop", "Type VI: under the coracoid"],
       beforeLabel: "Before the injury",
       afterLabel: "Type VI",
       assumptions: [
         "The types are shown side by side; an injury does not progress from type I to type VI in order",
         "The displacement is chosen so that the widening of the coracoclavicular space falls within each type. The backward turn in type IV (11°) and the downward turn in type VI (18°) are chosen for illustration",
-        "The coracoclavicular distance is measured between the bones 25 mm from the outer end of the clavicle. It is not shown in types IV and VI, where the clavicle has moved backwards or downwards",
+        "The coracoclavicular distance is measured between the bones 25 mm from the outer end of the clavicle. It is not shown in types IV and VI, where the clavicle has moved backward or downward",
         "The ligament attachments follow the shape of the bones; their width and the site of the tear are estimates. The joint capsule, disc, deltoid and trapezius are not drawn",
       ],
     },
@@ -1995,17 +1995,17 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["前方と後方を並べて見せるための図で、前方から後方へ進むという意味ではない", "鎖骨の回る角度 (前方 9°、後方 8°) と、肩が内側へ寄る量", "静脈と動脈のつぶれ方。鎖骨に触れる所を後ろへ薄く押した模式", "靱帯の幅と、切れる位置。左の鎖骨下静脈と食道、関節円板は描いていない"],
     en: {
       name: "Sternoclavicular joint dislocation (left, anterior and posterior)",
-      summary: "The inner end of the clavicle comes off the sternum. Forwards, it shows as a lump at the top of the chest. Backwards, it can press on the large veins and arteries, the trachea and the oesophagus just behind it.",
+      summary: "The inner end of the clavicle comes off the sternum. Forward, it shows as a lump at the top of the chest. Backward, it can press on the large veins and arteries, the trachea and the esophagus just behind it.",
       points: [
         "A rare injury: about 1% of all dislocations and 3% of those in the upper limb. Most follow a strong force to the shoulder in traffic or sport",
-        "Most reports find anterior dislocation more common, by up to three times. In 125 patients from trauma centres, however, 65% were posterior",
+        "Most reports find anterior dislocation more common, by up to three times. In 125 patients from trauma centers, however, 65% were posterior",
         "With a posterior dislocation, watch for breathlessness, trouble swallowing, and numbness of the arm. It is hard to see on X-ray, so CT is used to check the direction and the vessels",
         "The growth plate at the inner end of the clavicle stays open until about 23–25. In young people an apparent dislocation is often a fracture through it",
       ],
       steps: ["Anterior: the inner end lies in front of the sternum", "Posterior: the inner end lies behind the sternum"],
       beforeLabel: "Normal",
       afterLabel: "Posterior dislocation",
-      assumptions: ["The two directions are shown side by side; an anterior dislocation does not turn into a posterior one", "The angle the clavicle turns (9° forwards, 8° backwards) and how far the shoulder moves inwards", "How the vein and artery flatten: a schematic in which they are pushed back where the clavicle touches them", "The width of the ligaments and where they tear. The left subclavian vein, oesophagus and joint disc are not drawn"],
+      assumptions: ["The two directions are shown side by side; an anterior dislocation does not turn into a posterior one", "The angle the clavicle turns (9° forward, 8° backward) and how far the shoulder moves inwards", "How the vein and artery flatten: a schematic in which they are pushed back where the clavicle touches them", "The width of the ligaments and where they tear. The left subclavian vein, esophagus and joint disc are not drawn"],
     },
   },
   {
@@ -2038,7 +2038,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       name: "Reduction and figure-of-eight tendon graft for a posterior sternoclavicular dislocation (left)",
       summary: "Pulling on the arm brings the clavicle forward from behind the sternum. If it will not reduce or stays unstable, the joint is opened and a tendon taken from the back of the thigh is passed in a figure of eight through holes in the clavicle and sternum.",
       points: [
-        "Closed reduction is tried first under general anaesthesia: the arm is held out to the side, pulled and extended. If that fails, the clavicle is grasped with a clamp and drawn forward",
+        "Closed reduction is tried first under general anesthesia: the arm is held out to the side, pulled and extended. If that fails, the clavicle is grasped with a clamp and drawn forward",
         "Vessels can be injured during the reduction, so it is done where cardiothoracic surgeons can step in at once",
         "Open surgery is considered when closed reduction fails or more than 48 hours have passed. Once reduced, a posterior dislocation tends to stay in place",
         "Wires are not used in this joint: they have come loose and migrated to the heart and great vessels",
@@ -2509,7 +2509,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["筋と腱の太さ・形、断端が縮む量 (関節窩の縁まで)", "骨頭が上へ寄る量 (4.5 mm)", "小円筋と肩甲下筋は描いていない。どちらも残っているものとする"],
     en: {
       name: "Massive rotator cuff tear (left, supraspinatus and infraspinatus)",
-      summary: "The supraspinatus and infraspinatus tendons come off the greater tuberosity together and retract almost to the glenoid. With less force holding the head down, the humerus rises towards the acromion. Seen from behind.",
+      summary: "The supraspinatus and infraspinatus tendons come off the greater tuberosity together and retract almost to the glenoid. With less force holding the head down, the humerus rises toward the acromion. Seen from behind.",
       points: [
         "Defined as a tear of two or more tendons, or one larger than 5 cm. It is said to make up about 40% of cuff tears",
         "The infraspinatus runs from below the scapular spine to the back of the greater tuberosity and turns the arm outwards. When it tears, external rotation weakens",
@@ -2657,11 +2657,11 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       name: "Subscapularis tear (left)",
       summary: "The subscapularis tendon comes off the lesser tuberosity and retracts to the front of the glenoid. The clavicle and ribs are hidden, and the front of the left scapula is seen face on.",
       points: [
-        "The subscapularis is the largest and strongest muscle of the rotator cuff. It runs from the front of the scapula to the lesser tuberosity, turns the arm inwards and keeps the head from sliding forwards",
+        "The subscapularis is the largest and strongest muscle of the rotator cuff. It runs from the front of the scapula to the lesser tuberosity, turns the arm inwards and keeps the head from sliding forward",
         "It is involved in 19–40% of rotator cuff tears. Isolated tears are uncommon (about 4%) and often occur in younger people when the arm is forced outwards",
         "Strength is tested by pressing the belly (belly press), lifting the hand off the back (lift-off) and holding the hand on the opposite shoulder (bear hug). The bear hug best detects tears limited to the upper third",
         "The long head of the biceps, in the groove just lateral to it, may slip inwards",
-        "Tears are graded from part of the upper third (type I) to complete with retraction (type IV) and with the head displaced forwards (type V) (Lafosse). Type IV is shown",
+        "Tears are graded from part of the upper third (type I) to complete with retraction (type IV) and with the head displaced forward (type V) (Lafosse). Type IV is shown",
       ],
       beforeLabel: "Normal",
       afterLabel: "Torn",
@@ -2802,7 +2802,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: ["長頭と短頭の筋腹の形・太さと、その境", "筋腹が下がる量 (長さを 7 割に縮めた) と、切れた腱の端の位置", "関節の中に残る腱の断端、腱板、溝を覆う靱帯は描いていない"],
     en: {
       name: "Rupture of the long head of the biceps (left)",
-      summary: "The long head tendon of the biceps ruptures, and only the long head's belly drops towards the elbow and bulges (Popeye deformity). The scapula is translucent and the clavicle hidden, and the left arm is seen from the front and outer side.",
+      summary: "The long head tendon of the biceps ruptures, and only the long head's belly drops toward the elbow and bulges (Popeye deformity). The scapula is translucent and the clavicle hidden, and the left arm is seen from the front and outer side.",
       points: [
         "The long head tendon arises just above the glenoid and from the labrum, crosses the joint and leaves through the bicipital groove of the humerus (mean depth 4 mm). The short head arises from the coracoid",
         "Most ruptures follow changes that accompany rotator cuff tears or impingement. Inflammation of the tendon alone accounts for about 5%",
@@ -2920,14 +2920,14 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       summary: "At the top of the socket the labrum comes off the bone together with the root of the long head of the biceps (Snyder type II). The socket is seen from the outer side with the humerus removed (the front of the body is on the left).",
       points: [
         "The long head tendon arises from the bone just above the socket and from the upper labrum, so a pull on the tendon pulls on the labrum",
-        "It follows a fall on the hand or a sudden pull on the arm, and also repeated overhead activity such as throwing. With the arm raised and turned outward the tendon twists and peels the labrum off towards the back (peel-back)",
+        "It follows a fall on the hand or a sudden pull on the arm, and also repeated overhead activity such as throwing. With the arm raised and turned outward the tendon twists and peels the labrum off toward the back (peel-back)",
         "Snyder described four types: I is fraying, II detachment with the biceps root, III a bucket-handle tear and IV a tear that runs into the tendon. Type II is the most common, at 41–55%",
         "No single examination confirms it. MRI with contrast in the joint helps, but age-related change and a normal gap (the sublabral recess) can look alike",
         "Treatment starts without surgery. Exercises for the shoulder blade and muscle balance are expected to relieve symptoms in about two thirds",
       ],
       beforeLabel: "Normal",
       afterLabel: "Detached",
-      assumptions: ["The extent of the detachment (from the biceps root towards the back) and how far it lifts", "The width and thickness of the labrum and tendon. The tendon is cut short on its way over the humeral head", "Fraying of the labrum, the ligaments, the capsule and the rotator cuff are not drawn"],
+      assumptions: ["The extent of the detachment (from the biceps root toward the back) and how far it lifts", "The width and thickness of the labrum and tendon. The tendon is cut short on its way over the humeral head", "Fraying of the labrum, the ligaments, the capsule and the rotator cuff are not drawn"],
     },
   },
   {
@@ -3172,7 +3172,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       points: [
         "The scapula glides on the chest wall over bursae. When overuse or injury inflames a bursa, rubbing causes noise and pain",
         "An osteochondroma, a bony prominence at the upper angle, a sharply forward-curved angle or a deformed healed rib can also be the cause. CT shows the shape of the bone",
-        "Relief after an anaesthetic injection at the painful spot points to that bursa as the source",
+        "Relief after an anesthetic injection at the painful spot points to that bursa as the source",
         "Without a mass, treatment starts with 3–6 months of posture and scapular muscle exercises, medication and injections. Most patients improve",
       ],
       beforeLabel: "Normal",
@@ -3253,9 +3253,9 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       summary: "Serratus anterior holds the inner border of the scapula against the chest wall. When its nerve, the long thoracic nerve (yellow, orange when damaged), is paralysed, the inner border and lower tip of the scapula lift off the back like a wing.",
       points: [
         "The long thoracic nerve arises from C5–C7 and runs a long way down the side of the chest on the surface of serratus anterior. Lying so shallow, it is easily hurt by a blow, by stretching or during surgery",
-        "The scapula shifts inwards and upwards and its lower tip moves towards the spine. Pushing against a wall makes the winging obvious",
+        "The scapula shifts inwards and upward and its lower tip moves toward the spine. Pushing against a wall makes the winging obvious",
         "Raising the arm overhead becomes difficult because the scapula can no longer be rotated outwards",
-        "In accessory nerve palsy (trapezius) the scapula shifts outwards and downwards instead, so the direction of winging tells them apart",
+        "In accessory nerve palsy (trapezius) the scapula shifts outwards and downward instead, so the direction of winging tells them apart",
         "Most cases have been said to recover on their own between 6 months and 2 years, but some reports found lasting winging in 20–30% of patients. While waiting, exercises keep the range of motion without stretching the weak muscle",
       ],
       beforeLabel: "Normal",
@@ -3334,7 +3334,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       points: [
         "Surgery is the most common cause: the accessory nerve is injured during neck lymph node biopsy or neck dissection",
         "The scapula slides outwards and its upper corner tips further out than its lower tip (some authors describe the lower tip turning outwards instead). In long thoracic nerve palsy it moves inwards instead",
-        "Winging shows most when the arm is raised sideways. In long thoracic nerve palsy it shows most when the arm is raised forwards",
+        "Winging shows most when the arm is raised sideways. In long thoracic nerve palsy it shows most when the arm is raised forward",
         "The drooping shoulder can stretch the nerves from neck to arm, causing pain or numbness",
         "Freeing, suturing or grafting the nerve may be tried within 6–12 months of injury",
       ],
@@ -3372,15 +3372,15 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "移した筋の形と、肩甲棘に付く幅", "肩の位置。手術後はもとの位置まで戻ると仮定した", "骨に開ける孔と糸は描いていない"],
     en: {
       name: "Modified Eden-Lange transfer (left, trapezius palsy)",
-      summary: "Three working muscles (levator scapulae, rhomboid minor and rhomboid major) are moved from the inner border of the scapula to the scapular spine, where they stand in for the upper, middle and lower fibres of trapezius.",
+      summary: "Three working muscles (levator scapulae, rhomboid minor and rhomboid major) are moved from the inner border of the scapula to the scapular spine, where they stand in for the upper, middle and lower fibers of trapezius.",
       points: [
-        "Levator scapulae goes to the outer part of the scapular spine, rhomboid minor to the centre and rhomboid major to the inner part. The original Eden-Lange procedure moves the rhomboids to the infraspinous fossa",
+        "Levator scapulae goes to the outer part of the scapular spine, rhomboid minor to the center and rhomboid major to the inner part. The original Eden-Lange procedure moves the rhomboids to the infraspinous fossa",
         "Attaching levator scapulae too far out gives the neck a webbed look. It is placed about 5 cm in from the back corner of the acromion",
         "Considered when the time for nerve repair has passed or repair has failed",
-        "In a report of 22 patients, raising the arm sideways improved from 71° to 118° and forwards from 102° to 150° on average",
+        "In a report of 22 patients, raising the arm sideways improved from 71° to 118° and forward from 102° to 150° on average",
         "The transferred muscles must be working. The nerve to the rhomboids (dorsal scapular nerve) has to be protected while they are freed",
       ],
-      steps: ["Lift the shoulder back up and attach levator scapulae to the outer scapular spine", "Attach rhomboid minor to the centre of the scapular spine", "Attach rhomboid major to the inner scapular spine"],
+      steps: ["Lift the shoulder back up and attach levator scapulae to the outer scapular spine", "Attach rhomboid minor to the center of the scapular spine", "Attach rhomboid major to the inner scapular spine"],
       beforeLabel: "Before surgery",
       afterLabel: "After transfer",
       assumptions: [STEP_ASSUMPTION_EN, "The shape of the transferred muscles and the width of their new attachments", "The shoulder position. It is assumed to return to normal after surgery", "The bone tunnels and sutures are not drawn"],
@@ -3539,10 +3539,10 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       summary: "The axillary nerve (yellow, orange where pressed) is squeezed by fibrous bands in the quadrilateral space at the back of the shoulder. The left shoulder is seen from behind and slightly below.",
       points: [
         "The space is bounded by teres minor above, teres major below, the long head of triceps on the inner side and the surgical neck of the humerus on the outer side. The axillary nerve and the posterior circumflex humeral artery pass through it",
-        "Fibrous bands are the most common cause. Others are cysts from a labral tear, tumours, fracture fragments and enlarged muscles",
+        "Fibrous bands are the most common cause. Others are cysts from a labral tear, tumors, fracture fragments and enlarged muscles",
         "It mostly affects overhead athletes aged 20 to 40. It is rare and the diagnosis is often delayed",
         "There is a vague ache at the back of the shoulder and tenderness over the space, worse with the arm raised and turned outwards. The deltoid or teres minor may waste",
-        "When the artery is affected, blood flow to the hand and fingers can suffer. No single test settles the diagnosis; relief after local anaesthetic is injected into the space is one clue",
+        "When the artery is affected, blood flow to the hand and fingers can suffer. No single test settles the diagnosis; relief after local anesthetic is injected into the space is one clue",
       ],
       beforeLabel: "Normal",
       afterLabel: "Nerve compressed",
@@ -3730,8 +3730,8 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "癒合した肩峰",
     afterLabel: "肩峰骨",
     assumptions: ["癒合していない線の位置と向き、すき間の幅 (3 mm)。実際は線維や軟骨で埋まっている", "前の骨の下がり (8°)"],
-    en: { name: "Os acromiale (left, meso type)", summary: "The bone centres of the acromion should join into one during growth. Here they have not, and the front part stays attached only by fibrous tissue and cartilage. The left shoulder is seen from directly above, with the back at the top.", points: [
-        "The acromion forms from several bone centres that appear at 15–18 years and join by about 25. Depending on where they fail to join, it is called pre, meso or meta type from front to back. The meso type (shown here) is the most common",
+    en: { name: "Os acromiale (left, meso type)", summary: "The bone centers of the acromion should join into one during growth. Here they have not, and the front part stays attached only by fibrous tissue and cartilage. The left shoulder is seen from directly above, with the back at the top.", points: [
+        "The acromion forms from several bone centers that appear at 15–18 years and join by about 25. Depending on where they fail to join, it is called pre, meso or meta type from front to back. The meso type (shown here) is the most common",
         "It is found in 1–15% of people, depending on the population, and is often on both sides (33–62%)",
         "Most have no symptoms and it is found by chance",
         "When the deltoid pulls on a mobile front fragment, the rotator cuff below is pinched. It hurts when raising the arm and at night",
@@ -3795,7 +3795,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "断裂 (胸骨頭)",
     assumptions: ["筋の形・厚さと、胸の側の付く位置。胸骨と肋骨のモデルがないので宙に浮いて見える", "縮む量 (約 45 mm)", "腱のねじれ (下の線維ほど上に付く) は描いていない"],
-    en: { name: "Pectoralis major tendon rupture (left, sternal head)", summary: "The tendon pulls off the humerus when the muscle contracts hard while being stretched, for example as the bar is lowered in a bench press. The part from the sternum tears first and retracts towards the chest. The left chest is seen from the front (dark red: sternal head, light red: clavicular head).", points: ["Most patients are young men. In pooled data on 608 injuries, 49% were caused by the bench press", "Of 341 ruptures, 55% involved both heads, 44% only the sternal head and 1% only the clavicular head", "The two heads join into one tendon that inserts on the crest below the greater tuberosity, just lateral to the bicipital groove", "A sudden pop is followed by bruising of the chest and arm. The front fold of the armpit is lost, and adduction and internal rotation become weak", "MRI shows where the tear is: in the muscle, at the muscle-tendon junction or at the bone. Avulsions from the bone are the easiest to reattach"], beforeLabel: "Normal", afterLabel: "Ruptured (sternal head)", assumptions: ["The shape and thickness of the muscle and its attachment to the chest. The model has no sternum or ribs, so the muscle appears to float", "How far the tendon retracts (about 45 mm)", "The twist of the tendon (lower fibres inserting higher) is not drawn"] },
+    en: { name: "Pectoralis major tendon rupture (left, sternal head)", summary: "The tendon pulls off the humerus when the muscle contracts hard while being stretched, for example as the bar is lowered in a bench press. The part from the sternum tears first and retracts toward the chest. The left chest is seen from the front (dark red: sternal head, light red: clavicular head).", points: ["Most patients are young men. In pooled data on 608 injuries, 49% were caused by the bench press", "Of 341 ruptures, 55% involved both heads, 44% only the sternal head and 1% only the clavicular head", "The two heads join into one tendon that inserts on the crest below the greater tuberosity, just lateral to the bicipital groove", "A sudden pop is followed by bruising of the chest and arm. The front fold of the armpit is lost, and adduction and internal rotation become weak", "MRI shows where the tear is: in the muscle, at the muscle-tendon junction or at the bone. Avulsions from the bone are the easiest to reattach"], beforeLabel: "Normal", afterLabel: "Ruptured (sternal head)", assumptions: ["The shape and thickness of the muscle and its attachment to the chest. The model has no sternum or ribs, so the muscle appears to float", "How far the tendon retracts (about 45 mm)", "The twist of the tendon (lower fibers inserting higher) is not drawn"] },
   },
   {
     id: "pectoralis-major-repair",
@@ -3818,7 +3818,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "断裂",
     afterLabel: "縫着後",
     assumptions: [STEP_ASSUMPTION, "筋の形・厚さと、縮む量", "ボタンの位置・大きさと、糸の掛け方", "胸骨と肋骨は描いていない"],
-    en: { name: "Pectoralis major tendon repair (left, cortical buttons)", summary: "The retracted sternal head is drawn out from beneath the clavicular head and fixed to its attachment on the humerus with sutures (blue) and three buttons. The left chest is seen from the front (dark red: sternal head, light red: clavicular head).", points: ["Commonly done for complete ruptures and avulsions of the sternal head in young, active people. Those with low demands may be treated without surgery", "The approach is between the deltoid and pectoralis major. The retracted sternal head lies beneath the medial border of the intact clavicular head", "The tendon can be fixed through a bone trough and tunnels, with anchors or with cortical buttons. None has been shown to be clearly best", "After about 6 weeks the tear is considered chronic. Adhesions make the tendon hard to mobilise, and a graft may be needed", "The arm is kept in a sling for about 6 weeks. Strengthening starts at about 3 months, with full activity at about 6 months"], beforeLabel: "Ruptured", afterLabel: "Repaired", steps: ["Mobilise the retracted sternal head and bring it to its attachment", "Fix it to the humerus with three buttons and sutures"], assumptions: [STEP_ASSUMPTION_EN, "The shape and thickness of the muscle and how far it retracts", "The position and size of the buttons and the suture pattern", "The sternum and ribs are not drawn"] },
+    en: { name: "Pectoralis major tendon repair (left, cortical buttons)", summary: "The retracted sternal head is drawn out from beneath the clavicular head and fixed to its attachment on the humerus with sutures (blue) and three buttons. The left chest is seen from the front (dark red: sternal head, light red: clavicular head).", points: ["Commonly done for complete ruptures and avulsions of the sternal head in young, active people. Those with low demands may be treated without surgery", "The approach is between the deltoid and pectoralis major. The retracted sternal head lies beneath the medial border of the intact clavicular head", "The tendon can be fixed through a bone trough and tunnels, with anchors or with cortical buttons. None has been shown to be clearly best", "After about 6 weeks the tear is considered chronic. Adhesions make the tendon hard to mobilize, and a graft may be needed", "The arm is kept in a sling for about 6 weeks. Strengthening starts at about 3 months, with full activity at about 6 months"], beforeLabel: "Ruptured", afterLabel: "Repaired", steps: ["Mobilize the retracted sternal head and bring it to its attachment", "Fix it to the humerus with three buttons and sutures"], assumptions: [STEP_ASSUMPTION_EN, "The shape and thickness of the muscle and how far it retracts", "The position and size of the buttons and the suture pattern", "The sternum and ribs are not drawn"] },
   },
   {
     id: "lesser-tuberosity-fracture",
@@ -3838,7 +3838,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "骨折",
     assumptions: ["骨片の大きさ (約 23 × 14 mm) と、ずれの量・向き (内側へ 12 mm、前へ 8 mm、25° 回る)", "肩甲下筋の形と通り道。骨片が見えるように、腱は付着部の手前で終えて描いた", "上腕二頭筋長頭腱は描いていない"],
-    en: { name: "Lesser tuberosity fracture of the humerus (left)", summary: "When the raised arm is forced into external rotation, the subscapularis (red) contracts hard and pulls off the lesser tuberosity with its bone. The muscle draws the fragment medially. The left shoulder is seen from the front.", points: ["Isolated fractures are rare: about 2% of proximal humeral fractures, or 0.46 per 100,000 people a year. Most patients are young", "They are hard to see on a frontal radiograph, and up to half are reported to be diagnosed after more than 6 weeks. Confirm with an axillary view and CT", "The front of the shoulder hurts, more so in external rotation. The belly-press, lift-off and bear-hug tests show weak internal rotation", "It can be mistaken for calcific tendinitis or a bony Bankart lesion", "The tuberosity helps hold the long head of the biceps in its groove, so check that the tendon has not slipped out. The fracture can also accompany a posterior dislocation"], beforeLabel: "Normal", afterLabel: "Fractured", assumptions: ["The size of the fragment (about 23 × 14 mm) and its displacement (12 mm medially, 8 mm forwards, turned 25°)", "The shape and course of the subscapularis. The tendon is drawn ending short of its attachment so that the fragment can be seen", "The long head of the biceps is not drawn"] },
+    en: { name: "Lesser tuberosity fracture of the humerus (left)", summary: "When the raised arm is forced into external rotation, the subscapularis (red) contracts hard and pulls off the lesser tuberosity with its bone. The muscle draws the fragment medially. The left shoulder is seen from the front.", points: ["Isolated fractures are rare: about 2% of proximal humeral fractures, or 0.46 per 100,000 people a year. Most patients are young", "They are hard to see on a frontal radiograph, and up to half are reported to be diagnosed after more than 6 weeks. Confirm with an axillary view and CT", "The front of the shoulder hurts, more so in external rotation. The belly-press, lift-off and bear-hug tests show weak internal rotation", "It can be mistaken for calcific tendinitis or a bony Bankart lesion", "The tuberosity helps hold the long head of the biceps in its groove, so check that the tendon has not slipped out. The fracture can also accompany a posterior dislocation"], beforeLabel: "Normal", afterLabel: "Fractured", assumptions: ["The size of the fragment (about 23 × 14 mm) and its displacement (12 mm medially, 8 mm forward, turned 25°)", "The shape and course of the subscapularis. The tendon is drawn ending short of its attachment so that the fragment can be seen", "The long head of the biceps is not drawn"] },
   },
   {
     id: "lesser-tuberosity-fixation",

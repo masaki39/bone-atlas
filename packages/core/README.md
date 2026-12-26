@@ -3,7 +3,7 @@
 3D bone models with anatomical landmarks, spinopelvic measurements and a three.js viewer, for teaching spine disease and surgery.
 
 - **Bones**: both hip bones, sacrum, both femurs, C1–L5 (BodyParts3D, glTF, ~1.5 MB in total)
-- **Landmarks**: 470 points — ASIS, PSIS, femoral head centres, endplate corners, canal, pedicles, screw trajectories, …
+- **Landmarks**: 470 points — ASIS, PSIS, femoral head centers, endplate corners, canal, pedicles, screw trajectories, …
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / Meyerding / LDI / L1PA / T4PA / global tilt / SSA / T1S−CL. `schwabModifiers`, `gapScore(get, age)`, `cervicalModifiers` and `ageAdjustedTargets(age)` grade them; cut-offs come from standing radiographs, so on this skeleton they only illustrate the systems
 - **Poses and scenes**: move every joint, collapse vertebrae, cut bone, add discs, cord, OPLL, screws, rods and cages
 - **English and Japanese**: every scenario, measurement label and viewer label (`locale: "ja"`)
@@ -96,7 +96,7 @@ maxCoronalCobb(get); // { upper: "T6", lower: "T11", angle: 41.9 }
 
 ## Coordinates
 
-Right-handed, millimetres. +X = patient's left, +Y = superior, +Z = anterior. Origin = midpoint of the two femoral head centres. Landmarks are stored in each bone's own frame (= the rest pose), and `viewer.lookup` returns them in the current pose.
+Right-handed, millimeters. +X = patient's left, +Y = superior, +Z = anterior. Origin = midpoint of the two femoral head centers. Landmarks are stored in each bone's own frame (= the rest pose), and `viewer.lookup` returns them in the current pose.
 
 ## Credit
 

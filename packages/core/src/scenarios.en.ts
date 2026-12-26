@@ -34,7 +34,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   // ---------------------------------------------------------------- normal
   "pelvic-tilt": t(
     "Pelvic retroversion and PI = PT + SS",
-    "When the pelvis rotates backwards about the hip axis, PT increases and SS decreases. As the sacrum becomes vertical, the lumbar spine loses the same amount of lordosis and moves towards kyphosis. PI is fixed by the shape of the pelvis and does not change.",
+    "When the pelvis rotates backward about the hip axis, PT increases and SS decreases. As the sacrum becomes vertical, the lumbar spine loses the same amount of lordosis and moves toward kyphosis. PI is fixed by the shape of the pelvis and does not change.",
     ["PI = PT + SS always holds", "Lumbar lordosis (LL) falls with SS: the pelvis cannot retrovert alone while the trunk stays upright", "Retroversion compensates for missing lordosis (PT > 20° is the usual threshold)", "PI is a morphological parameter, independent of posture. It increases during growth and is nearly constant in adults"],
     "Neutral",
     "Retroverted 20°",
@@ -59,7 +59,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "degenerative-spondylolisthesis": t(
     "Degenerative spondylolisthesis (L4)",
     "Degeneration of the disc and facet joints lets L4 slip forward. The lamina moves with the body, so the canal narrows.",
-    ["Most common at L4/5. It increases after the age of 50 and is more common in women", "The vertebra slips with its arch still attached, so the canal narrows; with a thickened ligamentum flavum it compresses the cauda equina", "Most slips are mild (Meyerding I–II), and only about 30% progress", "Walking brings on leg pain, which eases on resting bent forwards (neurogenic claudication)"],
+    ["Most common at L4/5. It increases after the age of 50 and is more common in women", "The vertebra slips with its arch still attached, so the canal narrows; with a thickened ligamentum flavum it compresses the cauda equina", "Most slips are mild (Meyerding I–II), and only about 30% progress", "Walking brings on leg pain, which eases on resting bent forward (neurogenic claudication)"],
     "Normal",
     "20% slip",
     [ROOT_ASSUMPTION_EN],
@@ -129,7 +129,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   // ---------------------------------------------------------------- cervical disease
   "cervical-disc-herniation": t(
     "Cervical disc herniation (C5/6)",
-    "The C5/6 disc protrudes backwards and compresses the cord or the C6 root.",
+    "The C5/6 disc protrudes backward and compresses the cord or the C6 root.",
     ["Most common at C5/6 and C6/7", "Cervical roots exit above the vertebra of the same number, so C5/6 affects the C6 root", "A lateral herniation causes arm pain and numbness (radiculopathy); a central one makes the hands and legs clumsy (myelopathy)", "Most radiculopathy eases without surgery. Surgery is considered when weakness progresses or for myelopathy"],
     "Normal",
     "Herniation",
@@ -173,7 +173,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ankylosing-spondylitis": t(
     "Ankylosing spondylitis",
     "The discs fuse with bone (bamboo spine) and kyphosis progresses. The pelvis retroverts to compensate until horizontal gaze is lost.",
-    ["Starts with inflammation of the sacroiliac joints and moves upwards", "Even the discs turn to bone and the spine becomes one piece (the discs are drawn in the colour of bone)", "Even a minor fall can break it. Most fractures are cervical, especially C5–C7, and paralysis can progress if the diagnosis is late", "Kyphosis severe enough to prevent looking ahead is corrected with osteotomies such as PSO"],
+    ["Starts with inflammation of the sacroiliac joints and moves upward", "Even the discs turn to bone and the spine becomes one piece (the discs are drawn in the color of bone)", "Even a minor fall can break it. Most fractures are cervical, especially C5–C7, and paralysis can progress if the diagnosis is late", "Kyphosis severe enough to prevent looking ahead is corrected with osteotomies such as PSO"],
     "Normal",
     "Ankylosed kyphosis",
   ),
@@ -187,7 +187,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ovf-wedge": t(
     "Osteoporotic vertebral fracture (L1, wedge)",
     "The anterior wall collapses into a wedge. With the posterior wall intact, the canal is not narrowed.",
-    ["Most common at the thoracolumbar junction (T11–L2). About two thirds cause no symptoms and heal unnoticed", "Collapse is judged by the front height divided by the back height, and by the local kyphosis", "Several fractured vertebrae round the whole back and shift the balance forwards", "About 15–35% do not unite and stay painful (pseudarthrosis)", "One fracture makes the next more likely, so treatment of osteoporosis is started"],
+    ["Most common at the thoracolumbar junction (T11–L2). About two thirds cause no symptoms and heal unnoticed", "Collapse is judged by the front height divided by the back height, and by the local kyphosis", "Several fractured vertebrae round the whole back and shift the balance forward", "About 15–35% do not unite and stay painful (pseudarthrosis)", "One fracture makes the next more likely, so treatment of osteoporosis is started"],
     "Normal",
     "Wedge fracture",
   ),
@@ -216,7 +216,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "chance-fracture": t(
     "Chance fracture (L2)",
     "Flexion-distraction about an anterior fulcrum splits the vertebra horizontally from the back (seat-belt injury).",
-    ["The body folds forwards over a pivot such as a seat belt, and the vertebra is torn open from back to front", "Abdominal injury often comes with it (about 2 in 10 adults and 6 in 10 children); bowel injury may only show later", "The posterior tension band is broken, so it is AO type B", "A tear through bone alone may heal in a brace; one through ligament and disc is fixed"],
+    ["The body folds forward over a pivot such as a seat belt, and the vertebra is torn open from back to front", "Abdominal injury often comes with it (about 2 in 10 adults and 6 in 10 children); bowel injury may only show later", "The posterior tension band is broken, so it is AO type B", "A tear through bone alone may heal in a brace; one through ligament and disc is fixed"],
     "Before injury",
     "Flexion-distraction",
   ),
@@ -225,7 +225,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-lenke1": t(
     "Adolescent idiopathic scoliosis (Lenke 1)",
     "A right-convex main thoracic curve. The apex rotates toward the convexity and thoracic kyphosis decreases.",
-    ["The most common type among operated idiopathic scoliosis: the thoracic curve is convex to the right", "Only the thoracic curve is stiff; the lumbar curve straightens on side bending, so fusing the thoracic curve is often enough", "A brace for a Cobb angle of 25–45° while growth remains; surgery is considered at 45–50° or more", "The vertebrae twist as they bend sideways. The ribs turn with them, and one side of the back rises on bending forwards"],
+    ["The most common type among operated idiopathic scoliosis: the thoracic curve is convex to the right", "Only the thoracic curve is stiff; the lumbar curve straightens on side bending, so fusing the thoracic curve is often enough", "A brace for a Cobb angle of 25–45° while growth remains; surgery is considered at 45–50° or more", "The vertebrae twist as they bend sideways. The ribs turn with them, and one side of the back rises on bending forward"],
     "Normal",
     "Lenke 1",
   ),
@@ -262,7 +262,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   laminotomy: t(
     "Spinous process-splitting laminotomy (L4/5, bilateral)",
     "The L4 spinous process is split in the midline, detached from the lamina at its base and opened to both sides. Through the gap the edges of the laminae are drilled and the ligamentum flavum is removed to decompress the dural sac. The halves are sutured back together at the end.",
-    ["The paraspinal muscles stay attached to the split halves, so they are not stripped", "Leave about 5 mm of the upper lamina laterally, and widen the window towards the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Resected bone is shown in red"],
+    ["The paraspinal muscles stay attached to the split halves, so they are not stripped", "Leave about 5 mm of the upper lamina laterally, and widen the window toward the canal like a trumpet", "Keep at least half of each facet to avoid instability", "Resected bone is shown in red"],
     "Stenosis",
     "After laminotomy",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The opening of the spinous process (11 mm and 12° per side), the depth at which it is detached, the height of the window and the flare (0.45 mm per mm of depth) were chosen for illustration"],
@@ -298,7 +298,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   fess: t(
     "Full-endoscopic transforaminal discectomy (FESS)",
     "An 8 mm endoscope enters the foramen through Kambin's triangle from posterolateral and removes the herniation without removing bone.",
-    ["Needs a cut of only about 1 cm and can be done under local anaesthesia", "Suits foraminal and extraforaminal herniations, which it reaches without removing bone", "At L5/S1 the iliac crest may block the way, and an interlaminar route is chosen instead", "Results are similar to microscopic surgery, but recurrence is reported to be somewhat more frequent by this route"],
+    ["Needs a cut of only about 1 cm and can be done under local anesthesia", "Suits foraminal and extraforaminal herniations, which it reaches without removing bone", "At L5/S1 the iliac crest may block the way, and an interlaminar route is chosen instead", "Results are similar to microscopic surgery, but recurrence is reported to be somewhat more frequent by this route"],
     "Foraminal herniation",
     "After removal",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 10 mm herniation and its 4 mm upward migration are chosen for illustration"],
@@ -390,7 +390,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "ais-psf": t(
     "Posterior spinal fusion for scoliosis (Lenke 1)",
     "Pedicle screws and rods correct the curve in the coronal and sagittal planes together (rod rotation, direct vertebral rotation).",
-    ["Fusion runs between levels chosen from the end vertebrae and the stable vertebra (centred over the pelvis), leaving as much of the mobile lumbar spine as possible", "Scoliosis also flattens thoracic kyphosis; the bend of the rod restores it", "The curve is corrected by about 60–70%", "Spinal cord function is monitored during correction"],
+    ["Fusion runs between levels chosen from the end vertebrae and the stable vertebra (centered over the pelvis), leaving as much of the mobile lumbar spine as possible", "Scoliosis also flattens thoracic kyphosis; the bend of the rod restores it", "The curve is corrected by about 60–70%", "Spinal cord function is monitored during correction"],
     "Cobb 50°",
     "After correction",
     [STEP_ASSUMPTION_EN],
@@ -425,7 +425,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   "thoracic-laminectomy": t(
     "Thoracic laminectomy for OYL",
     "The ossified ligamentum flavum is removed with the laminae to decompress the cord from behind.",
-    ["The ossification may be stuck to the dura, or the dura itself may be ossified. Dural tears are reported in about 18% of laminectomies", "The thoracic cord has little room and is easily injured. The ossification is thinned at its sides and lifted off, never pushed forwards", "Laminectomy over several levels can lead to kyphosis, so fusion is sometimes added"],
+    ["The ossification may be stuck to the dura, or the dura itself may be ossified. Dural tears are reported in about 18% of laminectomies", "The thoracic cord has little room and is easily injured. The ossification is thinned at its sides and lifted off, never pushed forward", "Laminectomy over several levels can lead to kyphosis, so fusion is sometimes added"],
     "OYL",
     "After decompression",
   ),
@@ -434,7 +434,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
   acdf: t(
     "Anterior cervical discectomy and fusion (ACDF, C5/6)",
     "Through the front of the neck the disc and herniation are removed, a cage is inserted and a plate fixes the segment.",
-    ["Reach the front of the bodies between sternocleidomastoid and the trachea / oesophagus (Smith-Robinson approach)", "Difficulty swallowing follows about 5% of one-level operations, and recurrent laryngeal nerve palsy (hoarseness) about 2%", "About one in ten one-level fusions fails to unite (pseudarthrosis); without symptoms it may only be watched", "The levels above and below the fusion can wear out later (adjacent segment disease)"],
+    ["Reach the front of the bodies between sternocleidomastoid and the trachea / esophagus (Smith-Robinson approach)", "Difficulty swallowing follows about 5% of one-level operations, and recurrent laryngeal nerve palsy (hoarseness) about 2%", "About one in ten one-level fusions fails to unite (pseudarthrosis); without symptoms it may only be watched", "The levels above and below the fusion can wear out later (adjacent segment disease)"],
     "Herniation",
     "After ACDF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "The 8 mm herniation and its 1.5 mm downward migration are chosen so that it touches the C6 root"],

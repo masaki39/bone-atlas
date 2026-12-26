@@ -40,6 +40,9 @@ describe("searchScenarios", () => {
     const { named, mentioned } = searchScenarios("schatzker");
     expect([...named, ...mentioned].map((s) => s.id)).toContain("tibial-plateau-fracture");
     // 短い英字の語は、説明文の中の別の語 (that など) に当たらない
+    for (const [uk, us] of [["tumour", "tumor"], ["haematoma", "hematoma"], ["paediatric", "pediatric"], ["immobilisation", "immobilization"]])
+      expect(searchScenarios(uk), uk).toEqual(searchScenarios(us));
+    expect(ids("tumour").length).toBeGreaterThan(0);
     const all = searchScenarios("THA");
     expect(all.named.length + all.mentioned.length).toBeLessThan(40);
     expect(searchScenarios("(((").named).toEqual([]);

@@ -24,8 +24,22 @@ export function groupByRegion(list: readonly Scenario[] = SCENARIOS): RegionGrou
 // ------------------------------------------------------------ 検索
 
 /** 全角・半角、大文字・小文字、ひらがな・カタカナの違いを無視する。 */
+/** 英式のつづりで打っても見つかるように、両方を米式にそろえる */
+const BRITISH: [RegExp, string][] = [
+  [/(tum|col|lab)our/g, "$1or"],
+  [/(cent|fib|met)re/g, "$1er"],
+  [/haem/g, "hem"],
+  [/oedem/g, "edem"],
+  [/oesoph/g, "esoph"],
+  [/anaem/g, "anem"],
+  [/anaesth/g, "anesth"],
+  [/paed/g, "ped"],
+  [/ischaem/g, "ischem"],
+  [/(bil|al)is(e|ing|ation)/g, "$1iz$2"],
+];
+const american = (s: string) => BRITISH.reduce((t, [from, to]) => t.replace(from, to), s);
 const normalize = (s: string) =>
-  s.normalize("NFKC").toLowerCase().replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  american(s.normalize("NFKC").toLowerCase()).replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
 /** 略語・俗称 → 症例の名前に出てくる言葉 (どれかに合えばよい) */
 export const SEARCH_ALIASES: [names: string[], means: string[]][] = [

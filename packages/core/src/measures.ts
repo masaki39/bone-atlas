@@ -562,7 +562,7 @@ export const MEASURES: MeasureDef[] = [
   ...carpal("L"),
   ...carpal("R"),
   ...(["L", "R"] as const).map((side): MeasureDef => ({
-    id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral centre–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
+    id: `LCE-${side}`, abbr: "LCE angle", abbr_ja: "LCE 角", name_ja: `寛骨臼の外側の被覆 (${legSide(side).ja}、LCE 角)`, name_en: `Lateral center–edge angle (${legSide(side).en}): lateral coverage of the femoral head`, unit: "°",
     requires: [...HIPS, `acetabular_edge_${side}`],
     compute: (g) => lateralCenterEdge(g, side), normal: "25–40°", source: "Zhang D, et al. BMC Musculoskelet Disord 2020",
   })),
