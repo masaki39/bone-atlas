@@ -105,6 +105,12 @@ Programs and AI agents can look cases up as JSON (no key, readable from any orig
 - [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) every case: `id`, `region`, `category`, `topic`, names and summaries
 - [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) one case: teaching points, `estimates` (values without a source), `references` (what was checked against the literature, how far, and links; in Japanese), `stages` with a URL for each state, image, embed code and related cases
 
+Pictures and videos have fixed URLs too, ready for PowerPoint or a web page (the credit is already in the file):
+
+- `/media/<id>/<phase>.png` one stage, 1920x1080; `<phase>-clear.png` with a transparent background. `<phase>` is `before`, `after` or the number in `stages` ([example](https://bone-atlas.masaki39.net/media/pso/after.png))
+- `/media/<id>/animation.mp4` from before to after, 1280x720 H.264, stopping at every stage
+- Add `.ja` before the extension for Japanese labels. The case's JSON lists all of them
+
 IDs, URLs and field names stay the same; `schemaVersion` goes up if a field ever changes. In JavaScript, `scenarioRecord(SCENARIO_BY_ID.pso)` returns the same data.
 
 ```sh

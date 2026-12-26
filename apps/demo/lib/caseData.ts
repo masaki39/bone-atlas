@@ -3,6 +3,7 @@ import path from "node:path";
 import { type Scenario, scenarioRecord, SCENARIOS } from "bone-atlas";
 import { casePath, dataPath } from "@/lib/caseUrl";
 import { embedCode, ogImage } from "@/lib/cases";
+import { caseVideo, stageImages } from "@/lib/media";
 import { type Reference, parseReferences } from "@/lib/references";
 import { REPO_URL, SITE } from "@/lib/site";
 
@@ -45,7 +46,8 @@ export function caseData(s: Scenario) {
     url,
     image: SITE + ogImage(s.id).url,
     embed: embedCode(s.id),
-    stages: stages.map((x) => ({ ...x, url: `${url}?phase=${x.phase}` })),
+    stages: stages.map((x) => ({ ...x, url: `${url}?phase=${x.phase}`, ...stageImages(SITE, s.id, x.phase) })),
+    video: caseVideo(SITE, s.id, stages.map((x) => x.phase)),
     references: referencesOf(s.id),
     related: related.map(link),
     classifications: classifications.map(link),
