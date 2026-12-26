@@ -76,7 +76,7 @@ describe("relatedScenarios", () => {
 describe("classificationLinks", () => {
   it("疾患から分類へ、分類から疾患と同じ対象の分類へたどれる", () => {
     const of = (id: string) => { const x = classificationLinks(id); return [x.classifications.map((s) => s.id), x.classifies.map((s) => s.id)]; };
-    expect(of("perthes-disease")).toEqual([["catterall-classification", "herring-classification", "stulberg-classification"], []]);
+    expect(of("perthes-disease")).toEqual([["catterall-classification", "salter-thompson-classification", "herring-classification", "stulberg-classification"], []]);
     expect(of("garden-classification")).toEqual([["pauwels-classification", "delbet-classification"], ["femoral-neck-fracture"]]);
     expect(of("pso")).toEqual([[], []]);
   });

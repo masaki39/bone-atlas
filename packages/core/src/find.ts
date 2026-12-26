@@ -251,6 +251,8 @@ const CLASSIFIES: Record<string, string[]> = {
   "crowe-classification": ["developmental-hip-dislocation", "acetabular-dysplasia"],
   "delbet-classification": ["femoral-neck-fracture"],
   "catterall-classification": ["perthes-disease"],
+  "salter-thompson-classification": ["perthes-disease"],
+  "torg-classification": ["jones-fracture"],
   "herring-classification": ["perthes-disease"],
   "stulberg-classification": ["perthes-disease"],
   "vancouver-classification": ["periprosthetic-hip-fracture"],

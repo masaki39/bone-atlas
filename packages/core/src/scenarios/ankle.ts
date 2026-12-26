@@ -1,3 +1,4 @@
+import { torgMetatarsal, type TorgType } from "../fracture";
 import { COUGHLIN, type CoughlinGrade } from "../fracture";
 import { haraguchiFracture, type HaraguchiType } from "../fracture";
 import { ao43Fracture } from "../fracture";
@@ -218,6 +219,9 @@ const charcot: SceneSpec = { ...CHARCOT, fractures: charcotFoot("R", { collapse:
 const RAY5: SceneSpec = { soft: none, heading: 32, toesUp: true, jointLigaments: [{ kind: "peroneusBrevis", side: "L" }] };
 const RAY5_FOCUS = ["metatarsal5_tuberosity_L", "metatarsal5_head_L", "peroneus_brevis6_L", "metatarsal5_base_L"];
 const lawrence = (zone?: "zones" | 1 | 2 | 3): SceneSpec => ({ ...RAY5, ...(zone && { fractures: lawrenceBotteFracture("L", zone) }) });
+/** Torg 分類で隠す足の骨。第5中足骨の骨折と髄腔が隠れないように、立方骨だけを残す */
+const TORG_HIDDEN = ["metatarsal1", "metatarsal2", "metatarsal3", "metatarsal4", "toe1", "toe2", "toe3", "toe4", "cuneiform1", "cuneiform2", "cuneiform3", "navicular", "talus"].map((b) => `${b}_L`);
+const torg = (type?: TorgType): SceneSpec => ({ soft: none, heading: 32, toesUp: true, showResected: false, fractures: [torgMetatarsal("L", type)] });
 const ray5Broken: SceneSpec = { ...RAY5, fractures: jonesFracture("L", { gap: 7, slip: 0.6 }) };
 
 // 距骨: 内側から見ると頸部が隠れないので、右足を患者の左から見る
@@ -2302,6 +2306,38 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Zone 3",
       assumptions: ["The zones are shown side by side; they do not follow one another", "The borders of the zones, the position and direction of the fracture lines, the gap and the bend (6°)", "The plantar fascia is not drawn"],
+    },
+  },
+  {
+    id: "torg-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "ankle",
+    classification: true,
+    name_ja: "Torg 分類 (第5中足骨の近位の骨折、左)",
+    name_en: "Torg classification of proximal fifth metatarsal fractures (left)",
+    summary: "小趾の中足骨の、粗面より先で折れた骨折を、X 線で見た治り具合で 3 つに分ける。左足の第5中足骨と立方骨だけを残し、骨幹の甲の側を外して上から見た図。赤が髄腔、青が髄腔の中で硬くなった骨。",
+    points: ["I 型 (急性): 骨折線が細く、髄腔の硬化がない", "II 型 (遷延癒合): 骨折線が広がり、髄腔に硬化が出る。前にも折れたか痛めたことがある", "III 型 (偽関節): 硬くなった骨で髄腔が完全にふさがる。けがと症状を繰り返している", "折れた場所で分ける Lawrence–Botte 分類の、Zone 2・3 の骨折に使う", "I 型は、体重をかけない固定で治すのが一般的。II 型はどちらもあり、III 型は手術が勧められる。スポーツ選手では I 型でも手術を選ぶことがある"],
+    groups: GROUPS,
+    focus: ["metatarsal5_tuberosity_L", "metatarsal5_base_L", "metatarsal5_head_L"],
+    hidden: [...TOES_HIDDEN, ...TORG_HIDDEN],
+    view: "superior",
+    measures: [],
+    before: torg(),
+    steps: () => ([1, 2] as const).map(torg),
+    after: torg(3),
+    stepLabels: ["I 型: 急性", "II 型: 遷延癒合", "III 型: 偽関節"],
+    beforeLabel: "骨折前",
+    afterLabel: "III 型: 偽関節",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨のモデルに髄腔はないので、髄腔と見立てた帯に色を付けた。幅と長さ", "骨折線の位置と幅 (I 型 0.7 mm、II 型 2.2 mm、III 型 1.8 mm)、硬化の範囲", "骨の表面に付く骨膜の骨と、皮質の厚みの変化は描いていない"],
+    en: {
+      name: "Torg classification of proximal fifth metatarsal fractures (left)",
+      summary: "Fractures of the little-toe metatarsal beyond the tuberosity are divided into three types by how healing looks on radiographs. Only the left fifth metatarsal, its toe and the cuboid are shown, seen from above with the top of the shaft removed. Red is the marrow canal and blue is hardened bone inside it.",
+      points: ["Type I (acute): a narrow fracture line and no sclerosis in the canal", "Type II (delayed union): a widened fracture line and sclerosis in the canal, with an earlier injury or fracture", "Type III (nonunion): the canal is completely blocked by sclerotic bone, with repeated injury and symptoms", "It is used for fractures in zones 2 and 3 of the Lawrence–Botte classification, which divides them by site", "Type I is usually treated in a cast without weight bearing. Type II may be treated either way, and surgery is advised for type III. In athletes surgery may be chosen even for type I"],
+      steps: ["Type I: acute", "Type II: delayed union", "Type III: nonunion"],
+      beforeLabel: "Before the fracture",
+      afterLabel: "Type III: nonunion",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The bone model has no canal, so a colored band stands for it. Its width and length are chosen", "The site and width of the fracture line (0.7 mm in type I, 2.2 mm in type II and 1.8 mm in type III) and the extent of the sclerosis", "New bone from the periosteum and changes in cortical thickness are not drawn"],
     },
   },
   {

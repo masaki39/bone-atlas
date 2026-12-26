@@ -1,3 +1,4 @@
+import { salterThompsonFemur } from "../fracture";
 import { SLIP_ANGLES, slipSeverity, stulbergHip, type StulbergClass } from "../fracture";
 import { catterallFemur, type CatterallGroup } from "../fracture";
 import { dorrFemur, type DorrType } from "../dorr";
@@ -194,6 +195,7 @@ const tonnis = (grade: TonnisGrade): SceneSpec => ({ soft: { ...none, hips: [{ s
 const ao32 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: [ao32Fracture("L", type)] });
 /** Herring の外側柱分類 */
 /** Catterall 分類 (左股関節) */
+const salterThompson = (group?: "A" | "B"): SceneSpec => ({ fractures: [salterThompsonFemur("L", group)], soft: none, showResected: false });
 const catterall = (group: 0 | CatterallGroup): SceneSpec => ({ fractures: [catterallFemur("L", group)], soft: none });
 /** Dorr 分類 (左大腿骨)。髄腔を色で示す */
 const dorr = (type: DorrType): SceneSpec => ({ fractures: [dorrFemur("L", type)], soft: none, showResected: false });
@@ -1967,6 +1969,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "No necrosis",
       afterLabel: "Group IV: whole epiphysis",
       assumptions: ["The types are shown side by side; they do not follow one another", "The edge of the dead area is drawn as a flat plane at 22, 45 and 75% from the front. In reality it starts anterolaterally and the shape varies", "The position of the growth plate is estimated on an adult femur. The growth plate itself and collapse of the head are not drawn"],
+    },
+  },
+  {
+    id: "salter-thompson-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    classification: true,
+    name_ja: "Salter–Thompson 分類 (ペルテス病、左股関節)",
+    name_en: "Salter–Thompson classification of Perthes disease (left hip)",
+    summary: "ペルテス病を、軟骨のすぐ下に出る三日月形の骨折線がどこまで広がるかで 2 つに分ける。寛骨を外し、左の大腿骨頭を真ん中で縦に切って外側から見た図 (左が前)。赤が骨折線、紫が壊死した所、水色が残った骨端。",
+    points: ["A 群: 骨折線が骨頭の半分より狭い。Catterall 分類の I・II 群に当たる", "B 群: 半分より広い。Catterall 分類の III・IV 群に当たる", "病気の初めの時期に、側面像などで骨折線を見て決める", "骨折線が見えない例も多く、使えるのは一部の患児に限られる"],
+    groups: GROUPS,
+    hidden: ["hip_L", "hip_R", "femur_R", "sacrum"],
+    focus: ["femoral_head_apex_L", "femoral_neck_center_L", "femoral_head_center_L"],
+    view: "left",
+    measures: [],
+    before: salterThompson(),
+    steps: () => [salterThompson("A")],
+    after: salterThompson("B"),
+    stepLabels: ["A 群: 半分より狭い", "B 群: 半分より広い"],
+    beforeLabel: "壊死なし",
+    afterLabel: "B 群: 半分より広い",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨折線の広がり (A 群 40%、B 群 80%)、深さ (表面から約 2.5 mm) と太さ。見えるように太く描いた", "壊死した範囲を、骨折線のうしろの端で平面に切った。実際の境目は一様ではない", "大人の大腿骨に成長軟骨の位置を当てはめた。骨頭のつぶれは描いていない"],
+    en: {
+      name: "Salter–Thompson classification of Perthes disease (left hip)",
+      summary: "Perthes disease is divided into two groups by how far the crescent-shaped fracture just under the cartilage extends. The hip bone is removed and the left femoral head is cut down the middle and seen from the outer side, with the front on the left. Red is the fracture line, purple is dead bone and blue is the epiphysis that survives.",
+      points: ["Group A: the line covers less than half of the head. It matches Catterall groups I and II", "Group B: more than half. It matches Catterall groups III and IV", "It is judged early in the disease from the fracture line, for example on a lateral view", "The line is often not visible, so the system can be used only in some children"],
+      steps: ["Group A: less than half", "Group B: more than half"],
+      beforeLabel: "No necrosis",
+      afterLabel: "Group B: more than half",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The extent of the line (40% in group A and 80% in group B), its depth (about 2.5 mm) and its thickness. It is drawn thick so that it can be seen", "The dead area is cut flat at the back end of the line. The real edge is irregular", "The position of the growth plate is estimated on an adult femur. Collapse of the head is not drawn"],
     },
   },
   {
