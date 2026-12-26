@@ -116,6 +116,8 @@ const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 
 /** 人工股関節のまわりの異所性骨化 (左)。cut: 骨のつながりを切り離した状態 */
 /** 左の股関節だけの図で、手前に重なる骨と反対側を隠す */
+/** 人工関節の手術: 寛骨臼からステムの先まで (反対側と仙骨は隠す) */
+const ARTHROPLASTY_FOCUS = ["ASIS_L", "greater_trochanter_L", "femoral_shaft_prox_L"];
 const LEFT_HIP_ONLY = ["hip_R", "femur_R", "sacrum"];
 const HO_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const heterotopic = (stage?: BrookerStage): SceneSpec => ({ soft: none, showResected: false, ghost: ["hip_L"], fractures: [hipResection("L")], implants: THA, ...(stage && { jointLigaments: [{ kind: "heterotopicBone", side: "L", heterotopic: stage }] }) });
@@ -406,7 +408,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     summary: "骨折を整復してから大転子の頂部より髄内釘を入れ、釘を通してラグスクリューを骨頭の中心へ進める。最後に遠位を横止めする。",
     points: ["先に整復する。整復が不十分なまま固定すると失敗しやすい", "刺入点は大転子の頂部か、そのすこし内側。外側から入れると内反しやすい", "ラグスクリュー先端の位置は TAD (先端と骨頭の頂点の距離を正面像と側面像で足したもの) で評価し、25 mm 未満を目安にする"],
     groups: GROUPS,
-    focus: FOCUS,
+    focus: ["AIIS_L", "greater_trochanter_L", "femoral_nail_end_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: m("NSA-L"),
     before: fractured,
@@ -574,7 +577,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     summary: "転位の少ない骨折を、頸部に平行な 3 本のスクリューで固定する。下に 1 本、上に 2 本の逆三角形に並べる。",
     points: ["骨頭を残せるのは、主に転位の少ない骨折や若い患者", "3 本を平行に入れると、骨折部が圧迫されながら癒合できる", "3 本の間隔を広くとるほど安定する。上後方の 1 本は、頸部の後ろの皮質を破りやすいので注意する"],
     groups: GROUPS,
-    focus: FOCUS,
+    focus: NECK_STRESS_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: neckImpacted,
@@ -702,7 +706,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     summary: "骨頭を取り出して頸部を切り、髄腔にステムを入れて人工骨頭をつけ、臼蓋に整復する。臼蓋の軟骨は残す。",
     points: ["頸部は小転子の少し上で切り、大転子は残す", "ステムの前捻と人工骨頭の高さで、脚長と安定性が決まる", "ステムをセメントで固定すると、手術中も手術後も、ステム周囲の骨折が少ない", "臼蓋も置き換えるものが人工股関節全置換術。75 歳を超える人では、脱臼は全置換術の 5.3% に対し人工骨頭は 0.64% と少ない。再手術の割合に差はない", "残した臼蓋の軟骨と骨は、あとからすり減ることがある"],
     groups: GROUPS,
-    focus: FOCUS,
+    focus: ARTHROPLASTY_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: m("LLD"),
     before: neckDisplaced,
@@ -819,6 +824,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     ],
     groups: GROUPS,
     focus: SHAFT_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: m("LLD"),
     before: { soft: none, fractures: [SUB_DISPLACED] },
@@ -953,6 +959,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     points: ["成人の骨幹部骨折の標準的な治療。骨折部を大きく開かずに固定できる", "回旋のずれが残りやすい。健側と 15° を超える差は回旋変形とされることが多いので、横止めの前後に確かめる", "大腿骨は前へ弯曲している。釘の弯曲が合わないと、先端が遠位の前方の皮質に当たる"],
     groups: GROUPS,
     focus: SHAFT_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: m("LLD"),
     before: shaftBroken,
@@ -1099,7 +1106,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     summary: "骨頭と頸部を切除し、臼蓋を削ってカップとライナーを、大腿骨の髄腔にステムを入れる。骨頭をつけて整復する。",
     points: ["カップの角度は外転角 40 ± 10°・前捻角 15 ± 10° (Lewinnek の範囲) が目安によく使われる", "ただし、この範囲に入っていても脱臼は起こる。脊椎と骨盤の動きや、ステムの前捻も合わせて考える", "ステムの深さと骨頭の長さで、脚長とオフセットを整える"],
     groups: GROUPS,
-    focus: FOCUS,
+    focus: ARTHROPLASTY_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: arthritis,
@@ -2845,6 +2853,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     ],
     groups: GROUPS,
     focus: CHILD_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: m("LLD"),
     before: childBroken,
@@ -3449,7 +3458,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     ],
     groups: GROUPS,
     focus: SHAFT_FOCUS,
-    hidden: DDH_HIDDEN,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: ATYPICAL_DISPLACED,
@@ -4044,7 +4053,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     points: ["外反骨切りで頸体角を戻す。9 例の報告では平均 90.5° から 125.6° になった", "病巣は全体に広がっていることが多く、取り切ることより、骨を支えて変形と骨折を防ぐことを目指す", "頸部までスクリューの届く髄内釘が勧められる。プレートやスクリューだけの固定はゆるみやすい。角度付きのプレートで良い成績の報告もある", "髄腔がはっきりせず、出血も多いので難しい手術になる", "治っても病気は残る。上の 9 例のうち 3 例で変形が再発し、もう一度手術をした"],
     groups: GROUPS,
     focus: SHAFT_FOCUS,
-    hidden: ["patella_L"],
+    hidden: [...LEFT_HIP_ONLY, "patella_L"],
     view: "anterior",
     measures: [],
     before: { ...shepherd(), ghost: ["femur_L", "hip_L"] },
@@ -4087,6 +4096,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     points: ["長い釘と骨頭へのスクリューで、頸部から遠位まで支える。別の場所に新しい病巣ができても折れにくくするため", "骨折してから手術するより、輸血 (21% と 29%) や尿路感染 (8.5% と 15.7%) が少なく、早く歩き始められるとする報告がある", "一方で、肺塞栓 (2.1% と 1.2%) と深部静脈血栓 (3.2% と 2.2%) は予防の手術で多かった", "腎臓や甲状腺の転移は血が多く、手術の前に血管を詰める塞栓術を考える", "余命や体力も含めて決める。Mirels スコアは体の弱りを考えに入れておらず、手術をきっかけに衰えることもある"],
     groups: GROUPS,
     focus: SHAFT_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: { ...METASTASIS, ghost: ["femur_L", "hip_L"] },
