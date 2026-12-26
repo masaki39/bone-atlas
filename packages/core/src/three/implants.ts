@@ -1,3 +1,4 @@
+import { type MeniscalTear, type TearPoint, meniscalTearPieces } from "../meniscalTears";
 import { CAMPANACCI_Z, type CampanacciGrade, campanacciSection } from "../campanacci";
 import { grafSection, type GrafType } from "../graf";
 import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, discSection, type DiscShape, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
@@ -297,17 +298,18 @@ function meniscusPoint(r: RimPoint, f: number, level: number, displaced = false)
 const DISCOID_RIM = 8;
 const DISCOID_ARC = 9.4;
 
-/** 断面の輪 (下の面を外から内へ、上の面を内から外へ) を並べて、両端にふたをした形 */
-function solidBand(rings: THREE.Vector3[][]): THREE.BufferGeometry {
+/** 断面の輪 (下の面を外から内へ、上の面を内から外へ) を並べて、両端にふたをした形。joined の側 (s 初め・e 終わり・o 外・i 内) は、となりとつながるので面を張らない */
+function solidBand(rings: THREE.Vector3[][], joined = ""): THREE.BufferGeometry {
   const pos: number[] = [];
   const tri = (...q: THREE.Vector3[]) => q.forEach((p) => pos.push(p.x, p.y, p.z));
   const m = rings[0].length;
   for (let k = 0; k + 1 < rings.length; k++) for (let j = 0; j < m; j++) {
+    if ((j === m - 1 && joined.includes("o")) || (j === m / 2 - 1 && joined.includes("i"))) continue;
     const [a, b, c, d] = [rings[k][j], rings[k][(j + 1) % m], rings[k + 1][j], rings[k + 1][(j + 1) % m]];
     tri(a, b, c);
     tri(b, d, c);
   }
-  for (const s of [rings[0], rings[rings.length - 1]]) for (let j = 0; j + 1 < m / 2; j++) {
+  for (const [s, side] of [[rings[0], "s"], [rings[rings.length - 1], "e"]] as const) if (!joined.includes(side)) for (let j = 0; j + 1 < m / 2; j++) {
     tri(s[j], s[j + 1], s[m - 1 - j]);
     tri(s[j + 1], s[m - 2 - j], s[m - 1 - j]);
   }
@@ -2093,6 +2095,7 @@ export class Implants {
       case "mpflGraft":
         return this.addMpflGraft(ctx, spec.side);
       case "menisci":
+        if (spec.tear) return this.addMeniscalTear(ctx, spec.side, spec.tear);
         if (spec.watanabe) return this.addWatanabe(ctx, spec.side, spec.watanabe);
         return spec.swollen ? this.addDiscoid(ctx, spec.side, spec.released ? "trimmed" : spec.torn ? "marked" : "whole") : this.addMenisci(ctx, spec.side, !!spec.torn, spec.retracted ? "torn" : spec.moved ? "repaired" : null, !!spec.calcified);
       case "eminenceTunnel":
@@ -7593,6 +7596,24 @@ export class Implants {
       g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.4), 8, 8), this.materials.polyethylene));
     }
     this.attach(ctx, `tibia_${side}`, point(0, 0, 0).toArray(), g);
+  }
+
+  /** 内側半月板の裂け方の型 (ISAKOS 分類)。外側半月板は正常 */
+  private addMeniscalTear(ctx: SceneContext, side: Side, tear: MeniscalTear): void {
+    const medial = this.meniscusRim(ctx, "medial", side);
+    const lateral = this.meniscusRim(ctx, "lateral", side);
+    if (!medial.length || !lateral.length) return;
+    const g = new THREE.Group();
+    g.name = `meniscal-tear-${side}`;
+    g.add(new THREE.Mesh(meniscusWedge(lateral, 0, 1), this.materials.meniscus));
+    for (const { rows, low, high, red, joined } of meniscalTearPieces(tear)) {
+      const at = (q: TearPoint, level: number) => {
+        const r = rimAt(medial, q.t);
+        return meniscusPoint(r, q.f, level).addScaledVector(r.inward, q.inward).add(new THREE.Vector3(0, q.lift, 0));
+      };
+      g.add(new THREE.Mesh(solidBand(rows.map((row) => [...row.map((q) => at(q, low)), ...[...row].reverse().map((q) => at(q, high))]), joined), red ? this.materials.tornMeniscus : this.materials.meniscus));
+    }
+    this.attach(ctx, `tibia_${side}`, medial[0].p.toArray(), g);
   }
 
   /** 後根が切れて内側へはみ出した外縁 (最大 4 mm)。留めたあとも 1.5 mm 残る (どちらも推定) */

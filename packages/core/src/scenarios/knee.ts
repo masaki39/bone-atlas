@@ -1,3 +1,4 @@
+import type { MeniscalTear } from "../meniscalTears";
 import type { CampanacciGrade } from "../campanacci";
 import { lamontTibia, type LamontType } from "../fracture";
 import { crawfordTibia, type CrawfordType } from "../fracture";
@@ -288,6 +289,8 @@ const MENISCUS_FOCUS = ["meniscus_medial6_L", "meniscus_lateral6_L", "meniscus_m
 const MENISCUS_HIDDEN = ["femur_L", "patella_L", ...["femur", "patella", "tibia", "fibula"].map((b) => `${b}_R`)];
 const meniscusTorn: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", torn: true }] };
 const watanabe = (type: "none" | "complete" | "incomplete" | "wrisberg"): SceneSpec => ({ soft: none, jointLigaments: [{ kind: "menisci", side: "L", watanabe: type }] });
+/** 内側半月板の裂け方の型。水平の裂け目の口が見えるよう、前の上から見る */
+const tearPattern = (tear: MeniscalTear): SceneSpec => ({ soft: none, pitch: -52, heading: 25, jointLigaments: [{ kind: "menisci", side: "L", tear }] });
 /** 外側円板状半月 (左) */
 const discoid: SceneSpec = { soft: none, jointLigaments: [{ kind: "menisci", side: "L", swollen: true }] };
 /** 内側半月板の後根断裂 (左) */
@@ -3511,6 +3514,56 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Torn",
       assumptions: ["The outline, width and height of the menisci are chosen to fit the tibial surface of this model", "The position of the tear (36% of the width from the outer edge), its extent and the displacement (up to 13 mm) are chosen for illustration", "Joint cartilage and ligaments are not drawn"],
+    },
+  },
+  {
+    id: "meniscal-tear-patterns",
+    category: "trauma",
+    topic: "injury",
+    region: "knee",
+    classification: true,
+    name_ja: "半月板断裂の形 (ISAKOS 分類、左内側)",
+    name_en: "Meniscal tear patterns (ISAKOS classification, left medial)",
+    summary: "半月板の裂け方を、裂け目の向きで 6 つに分ける。大腿骨を外し、左の脛骨を前の上から見た図 (左が内側)。青が半月板、赤が裂けた面と、ずれた弁。",
+    points: [
+      "縦断裂: 外縁に沿って縦に裂ける。大きくなって内側の部分が外れたものがバケツ柄状断裂で、分類では縦断裂に含める",
+      "水平断裂: 上と下の 2 枚に分かれる。加齢による変化に多い",
+      "放射状断裂: 内縁から外縁へ向かって裂ける。円周に沿う線維が切れるので、荷重を輪の張力に変える働きが落ち、半月板が外へはみ出しやすい",
+      "垂直弁状断裂: 放射状の裂け目が向きを変えて外縁に沿って進み、弁ができる。オウムのくちばし状断裂とも呼ぶ",
+      "水平弁状断裂: 水平に裂けた上か下の 1 枚がめくれてずれる",
+      "複合断裂: 2 つ以上の裂け方が重なる。図は水平と放射状",
+      "ISAKOS 分類では、形のほかに深さ・長さ・場所・縁からの距離・組織の質も記録する",
+      "多い形は集団で違う。ある成人の報告では水平 27%・斜め 19%・放射状 18%・バケツ柄 16%・縦 12%・複合 8%",
+    ],
+    groups: GROUPS,
+    focus: ["meniscus_medial2_L", "meniscus_medial5_L", "meniscus_medial8_L", "meniscus_medial11_L"],
+    hidden: MENISCUS_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: tearPattern("none"),
+    steps: () => (["longitudinal", "horizontal", "radial", "verticalFlap", "horizontalFlap"] as const).map(tearPattern),
+    after: tearPattern("complex"),
+    stepLabels: ["縦断裂", "水平断裂", "放射状断裂", "垂直弁状断裂", "水平弁状断裂", "複合断裂"],
+    beforeLabel: "正常",
+    afterLabel: "複合断裂",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "裂ける位置と長さ、裂け目の開き、弁がずれる量。見やすいように広く開いてある", "半月板の輪郭・幅・高さは、このモデルの脛骨の関節面に合わせて決めた値", "関節軟骨と靱帯は描いていない"],
+    en: {
+      name: "Meniscal tear patterns (ISAKOS classification, left medial)",
+      summary: "Meniscal tears are divided into six patterns by the direction of the split. The femur is removed and the left tibia is seen from the front and above (medial on the left). Blue is meniscus; red is the torn surface and any displaced flap.",
+      points: [
+        "Longitudinal-vertical: splits along the outer edge. When it is long and the inner part displaces it becomes a bucket-handle tear, which the system counts as an extension of this pattern",
+        "Horizontal: splits into an upper and a lower leaf. Common with age-related change",
+        "Radial: runs from the inner edge toward the outer edge. It cuts the circumferential fibers, so load is no longer turned into hoop tension and the meniscus tends to extrude",
+        "Vertical flap: a radial tear that turns to run along the meniscus, leaving a flap. Also called a parrot-beak tear",
+        "Horizontal flap: the upper or lower leaf of a horizontal tear folds and displaces",
+        "Complex: two or more patterns together. Here, horizontal and radial",
+        "Besides the pattern, the ISAKOS system records depth, length, location, distance from the rim and tissue quality",
+        "The commonest pattern varies between groups. One adult series reported horizontal 27%, oblique 19%, radial 18%, bucket-handle 16%, longitudinal 12% and complex 8%",
+      ],
+      steps: ["Longitudinal-vertical", "Horizontal", "Radial", "Vertical flap", "Horizontal flap", "Complex"],
+      beforeLabel: "Normal",
+      afterLabel: "Complex",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The site and length of each tear, how far it gapes and how far the flaps move. They are opened wide to be easy to see", "The outline, width and height of the menisci are chosen to fit the tibial surface of this model", "Joint cartilage and ligaments are not drawn"],
     },
   },
   {

@@ -362,6 +362,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "kuwada-classification": ["achilles-tendon-rupture"],
   "lafosse-classification": ["subscapularis-tear"],
   "watanabe-classification": ["discoid-meniscus"],
+  "meniscal-tear-patterns": ["meniscal-tear", "meniscus-root-tear"],
   "gertzbein-robbins-classification": ["pedicle-screw-breach"],
 };
 
