@@ -1,3 +1,4 @@
+import type { LodwickType } from "./lodwick";
 import type { MeniscalTear } from "./meniscalTears";
 import type { CampanacciGrade } from "./campanacci";
 import type { GrafType } from "./graf";
@@ -580,6 +581,7 @@ export type ImplantSpec =
   | { kind: "bilskySection"; grade: BilskyGrade } // T10 の輪切りに描く腫瘍・硬膜管・脊髄 (Bilsky 分類)。体の一部
   | { kind: "discSection"; shape: DiscShape } // L4/5 の正中の縦断に描く椎間板と硬膜管 (ヘルニアの形)。体の一部
   | { kind: "campanacciSection"; grade: CampanacciGrade } // 左の大腿骨遠位の前額断に描く皮質と骨巨細胞腫 (Campanacci 分類)。体の一部
+  | { kind: "lodwickSection"; type: LodwickType } // 同じ断面に描く、骨の壊れ方の型 (Lodwick 分類)。体の一部
   | { kind: "grafSection"; type: GrafType } // 乳児の左の股関節の超音波の模式図 (Graf 分類)。骨のモデルは隠して使う
   | { kind: "tendonSection"; tear?: EllmanType } // 左の棘上筋腱の縦の断面と、部分断裂の裂け目 (Ellman 分類)。体の一部
   | { kind: "cuffSection"; stage: GoutallierStage } // 左の肩甲骨の輪切りに描く棘上筋と脂肪 (Goutallier 分類)。これも体の一部

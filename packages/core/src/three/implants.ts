@@ -1,3 +1,4 @@
+import { type LodwickType, lodwickSection } from "../lodwick";
 import { type MeniscalTear, type TearPoint, meniscalTearPieces } from "../meniscalTears";
 import { CAMPANACCI_Z, type CampanacciGrade, campanacciSection } from "../campanacci";
 import { grafSection, type GrafType } from "../graf";
@@ -1528,6 +1529,8 @@ export class Implants {
         return this.addDiscSection(ctx, spec.shape);
       case "campanacciSection":
         return this.addCampanacciSection(ctx, spec.grade);
+      case "lodwickSection":
+        return this.addLodwickSection(ctx, spec.type);
       case "grafSection":
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
@@ -5254,6 +5257,16 @@ export class Implants {
     this.addPlanar(ctx, "femur_L", "campanacci-section", new THREE.Vector3(0, 0, CAMPANACCI_Z + 0.08), axes, [
       { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
       { shapes: s.tumor.length ? [down(s.tumor)] : [], material: this.materials.tumor },
+    ], 0.04);
+  }
+
+  /** Campanacci 分類と同じ断面。穴は皮質にもあくので、皮質の帯より手前に描く */
+  private addLodwickSection(ctx: SceneContext, type: LodwickType): void {
+    const s = lodwickSection(type);
+    const down = (p: Point2[]) => p.map(([x, y]): Point2 => [x, -y]);
+    this.addPlanar(ctx, "femur_L", "lodwick-section", new THREE.Vector3(0, 0, CAMPANACCI_Z + 0.08), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)], [
+      { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
+      { shapes: s.holes.map(down), material: this.materials.tumor },
     ], 0.04);
   }
 

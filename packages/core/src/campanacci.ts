@@ -69,3 +69,15 @@ export function campanacciSection(grade: CampanacciGrade): CampanacciSection {
 }
 /** 骨のもとの輪郭の外へ出た点の数 (テスト用) */
 export const outsideBone = (p: Point2[]): number => p.filter((q) => !inside(q, OUTLINE)).length;
+/** ふつうの厚さの皮質の帯 (lodwick.ts と共有) */
+export const cortexBand = (): Point2[] => strip(cortexRows(0, 1));
+/** 骨の輪郭までの距離 (mm)。外では負 */
+export function femurOutlineDistance(p: Point2): number {
+  const d = Math.min(...OUTLINE.slice(1).map((b, i) => {
+    const a = OUTLINE[i];
+    const [u, v] = [b[0] - a[0], b[1] - a[1]];
+    const t = Math.min(1, Math.max(0, ((p[0] - a[0]) * u + (p[1] - a[1]) * v) / (u * u + v * v)));
+    return Math.hypot(p[0] - a[0] - u * t, p[1] - a[1] - v * t);
+  }));
+  return inside(p, OUTLINE) ? d : -d;
+}
