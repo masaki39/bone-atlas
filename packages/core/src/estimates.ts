@@ -66,6 +66,7 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   const parts: string[] = [];
   if (bends(before) || bends(after)) parts.push(ja ? "椎間の角度" : "joint angles");
   if (before.pose?.pelvicTilt || after.pose?.pelvicTilt) parts.push(ja ? "骨盤の傾き" : "pelvic tilt");
+  if (before.pose?.pelvicIncidence || after.pose?.pelvicIncidence) parts.push(ja ? "骨盤の形 (PI)" : "pelvic shape (PI)");
   const limbs = [before, after].flatMap((s) => s.fractures ?? []);
   const moved = limbs.filter((x) => !x.bump && !(x.flatten && !x.osteotomy) && x.fragments.some((f) => [...(f.rotate ?? []), ...(f.shift ?? [])].some((v) => v)));
   if (limbs.some((x) => x.bump?.amount)) parts.push(ja ? "骨の膨らみの場所と高さ" : "place and height of the bump on the bone");

@@ -26,6 +26,8 @@ export interface JointPose {
 export interface Pose {
   /** 骨盤の前傾 (+) / 後傾 (−)。股関節軸まわり、度。 */
   pelvicTilt?: number;
+  /** 骨盤の形 (PI) の変化、度。寛骨に対して仙骨を、S1 上終板の中央まわりに回す (+ で仙骨が水平に近づき、PI が大きくなる)。背骨も一緒に回る。 */
+  pelvicIncidence?: number;
   joints?: Partial<Record<string, JointPose>>;
 }
 
@@ -37,6 +39,7 @@ export function mergePoses(...poses: (Pose | undefined)[]): Pose {
   for (const p of poses) {
     if (!p) continue;
     out.pelvicTilt! += p.pelvicTilt ?? 0;
+    if (p.pelvicIncidence) out.pelvicIncidence = (out.pelvicIncidence ?? 0) + p.pelvicIncidence;
     for (const [id, j] of Object.entries(p.joints ?? {})) {
       if (!j) continue;
       const cur = (out.joints![id] ??= {});
@@ -62,7 +65,8 @@ export function lerpPose(a: Pose, b: Pose, t: number): Pose {
     joints[id] = j;
   }
   const pa = a.pelvicTilt ?? 0;
-  return { pelvicTilt: pa + ((b.pelvicTilt ?? 0) - pa) * t, joints };
+  const [ia, ib] = [a.pelvicIncidence ?? 0, b.pelvicIncidence ?? 0];
+  return { pelvicTilt: pa + ((b.pelvicTilt ?? 0) - pa) * t, ...((ia || ib) && { pelvicIncidence: ia + (ib - ia) * t }), joints };
 }
 
 // ------------------------------------------------------------ 分配
@@ -138,17 +142,20 @@ export function spondylolisthesis(joint: string, percent: number): Pose {
 }
 
 export type RoussoulyType = 1 | 2 | 3 | 4;
-/** 型ごとの、仙骨傾斜の変化 (骨盤の傾き)、椎間の屈曲 (+) 伸展 (−)、T4〜 の後弯の変化。前弯の頂点の高さと仙骨傾斜が型に合い、C7 が仙骨の上に戻るように決めた (推定) */
-const ROUSSOULY: Record<RoussoulyType, { tilt: number; flex: Record<string, number>; kyphosis: number; to?: string }> = {
-  1: { tilt: -8, flex: { L5: -13, L4: -3, L3: 8, L2: 10, L1: 8, T12: 3, T11: 3, T10: 3 }, kyphosis: -4, to: "T10" },
-  2: { tilt: -5, flex: { L5: -7, L4: -8.3, L3: 11.3, L2: 11.5, L1: 4.3 }, kyphosis: -7 },
-  3: { tilt: 5, flex: { L5: -6, L4: -16.3, L3: 6.3, L2: 8.5, L1: 2.3, T12: 0.7, T11: 0.7, T10: 0.7 }, kyphosis: 1.8 },
-  4: { tilt: 15, flex: { L5: -2, L4: -16.3, L3: -3.7, L2: 2.5, L1: -1.7 }, kyphosis: 13.8 },
+/**
+ * 型ごとの、骨盤の形 (incidence)・骨盤の傾き (tilt)・椎間の屈曲 (+) 伸展 (−)、T4〜 の後弯の変化。前弯の頂点の高さと仙骨傾斜が型に合い、C7 が仙骨の上に戻るように決めた (推定)。
+ * 骨盤の 2 つは、健康な若年成人 128 人の型ごとの平均 (PI 37・43・53・58°、PT 12・12・14・12°。PMC9344504) になる量 (もとのモデルは PI 41.5°、PT 6.6°)
+ */
+const ROUSSOULY: Record<RoussoulyType, { incidence: number; tilt: number; flex: Record<string, number>; kyphosis: number; to?: string }> = {
+  1: { incidence: -4.2, tilt: -5, flex: { L5: -11.8, L4: -3, L3: 8, L2: 10, L1: 8, T12: 3, T11: 3, T10: 3 }, kyphosis: -4, to: "T10" },
+  2: { incidence: 1.1, tilt: -5, flex: { L5: -8.1, L4: -8.3, L3: 11.3, L2: 11.5, L1: 4.3 }, kyphosis: -7 },
+  3: { incidence: 11.9, tilt: -7.4, flex: { L5: -5.5, L4: -16.3, L3: 6.3, L2: 8.5, L1: 2.3, T12: 0.7, T11: 0.7, T10: 0.7 }, kyphosis: 1.8 },
+  4: { incidence: 16.5, tilt: -5.2, flex: { L5: 1.7, L4: -16.3, L3: -3.7, L2: 2.5, L1: -1.7 }, kyphosis: 13.8 },
 };
-/** 立位の矢状面の形 (Roussouly 分類)。骨盤の形 (PI) はどの型もモデルのままで、傾きだけを変える */
+/** 立位の矢状面の形 (Roussouly 分類)。骨盤の形 (PI) と傾き (PT) も型ごとに変える */
 export function roussoulyPose(type: RoussoulyType): Pose {
-  const { tilt, flex, kyphosis, to } = ROUSSOULY[type];
-  return mergePoses(withField(flex, "flexion"), changeKyphosis(kyphosis, "T4", to ?? "T12"), { pelvicTilt: tilt });
+  const { incidence, tilt, flex, kyphosis, to } = ROUSSOULY[type];
+  return mergePoses(withField(flex, "flexion"), changeKyphosis(kyphosis, "T4", to ?? "T12"), { pelvicIncidence: incidence, pelvicTilt: tilt });
 }
 
 // ------------------------------------------------------------ 冠状面 (側弯)

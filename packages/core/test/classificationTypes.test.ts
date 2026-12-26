@@ -322,8 +322,12 @@ describe("型を並べる分類", () => {
     expect(ss[1]).toBeLessThan(35);
     expect(Math.abs(ss[2] - 40)).toBeLessThan(5);
     expect(ss[3]).toBeGreaterThan(45);
-    expect(Math.min(...lordosis)).toBe(lordosis[1]);
-    expect(Math.max(...lordosis)).toBe(lordosis[3]);
+    // 骨盤の形と傾きは、健康な人の型ごとの平均 (PMC9344504)。どの型でも骨盤が前に倒れすぎない
+    const [pi, pt] = ["PI", "PT"].map((id) => looks.map((look) => measureById(id).compute(look)));
+    [37.3, 42.6, 53.4, 58].forEach((v, i) => expect(pi[i]).toBeCloseTo(v, 0));
+    [11.6, 11.6, 14, 11.8].forEach((v, i) => expect(pt[i]).toBeCloseTo(v, 0));
+    // 前弯の平均は 1 型から順に大きくなる (同じ論文で 40・47・56・63°)
+    expect([...lordosis].sort((a, b) => a - b)).toEqual(lordosis);
     expect(Math.min(...kyphosis)).toBe(kyphosis[1]);
     expect(Math.max(...kyphosis)).toBe(kyphosis[3]);
     for (const v of sva) expect(Math.abs(v)).toBeLessThan(40);
