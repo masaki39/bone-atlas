@@ -1,3 +1,4 @@
+import type { CampanacciGrade } from "../campanacci";
 import { lamontTibia, type LamontType } from "../fracture";
 import { crawfordTibia, type CrawfordType } from "../fracture";
 import { ao34Fracture, type Ao34Type } from "../fracture";
@@ -210,6 +211,8 @@ const BRODIE_FOCUS = ["tibial_plateau_lateral_L", "tibial_plateau_medial_L", "ti
 const abscess: SceneSpec = { ...BRODIE_BASE, jointLigaments: [{ kind: "brodieAbscess", side: "L" }] };
 const abscessCleared: SceneSpec = { ...BRODIE_BASE, fractures: [brodieTibia("L", true)], jointLigaments: [{ kind: "brodieAbscess", side: "L", torn: true }] };
 const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
+/** Campanacci 分類。前額断に皮質と腫瘍を描く */
+const campanacci = (grade: CampanacciGrade): SceneSpec => ({ soft: none, implants: [{ kind: "campanacciSection", grade }] });
 const giantCell = (cleared?: boolean): SceneSpec => ({ ...GCT_BASE, ...(cleared && { fractures: [condylarWindow("L")] }), jointLigaments: [{ kind: "femoralGiantCellTumor", side: "L", ...(cleared && { torn: true }) }] });
 const femoralTumor: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], implants: [{ kind: "femoralTumor", side: "L" }] };
 
@@ -5238,6 +5241,53 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Giant cell tumour",
       assumptions: ["The site, size (about 4 cm in height and depth and 3 cm in width) and shape of the tumour", "Thinning and expansion of the cortex and any part outside the bone are not drawn"],
+    },
+  },
+  {
+    id: "campanacci-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "Campanacci 分類 (骨巨細胞腫、左の大腿骨遠位)",
+    name_en: "Campanacci grading of giant cell tumor of bone (left distal femur)",
+    summary: "骨巨細胞腫を X 線の見え方で 3 つに分ける。腫瘍の境目がはっきりしているか、皮質が保たれているか、骨の外へ出ているかを見る。左の大腿骨遠位を前額断で切り、前から見た図。紫が腫瘍、白い帯が皮質と、腫瘍のまわりの硬くなった縁。",
+    points: [
+      "グレード I: 境目がはっきりし、皮質が保たれる。まれ",
+      "グレード II: 境目は比較的はっきりするが、硬くなった縁がない。皮質が薄くなって膨らむが、破れてはいない",
+      "グレード III: 境目がぼやけ、皮質が壊れて、軟部組織へかたまりが出る",
+      "I と II は掻爬と補助療法、軟部組織へ広がった III は広い切除を考えることが多い",
+      "日本の調査では、掻爬のあとの再発は I 6.2% (16 人)・II 15.5% (97 人)・III 31.1% (45 人)。一方、再発や転移とは関係しないとする文献もあり、見通しをどこまで表すかは定まっていない",
+      "読み手の一致は高い (級内相関係数 0.83)",
+    ],
+    groups: ["femur"],
+    hidden: OCD_HIDDEN,
+    focus: ["lateral_epicondyle_L", "medial_epicondyle_L", "femoral_canal4_L", "knee_ocd_L"],
+    view: "anterior",
+    section: { landmark: "knee_center_L", plane: "coronal", offset: 2.51, fill: true },
+    measures: [],
+    before: campanacci("normal"),
+    steps: () => (["I", "II"] as const).map(campanacci),
+    after: campanacci("III"),
+    stepLabels: ["グレード I: 皮質が保たれる", "グレード II: 皮質が薄く膨らむ", "グレード III: 皮質が壊れる"],
+    beforeLabel: "正常",
+    afterLabel: "グレード III: 皮質が壊れる",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "元のモデルには皮質と海綿骨の区別がないため、皮質は輪郭に沿った厚さ 2.4 mm の帯で見立てた", "腫瘍の位置・大きさ・形、皮質が膨らむ量 (最大 6 mm) と壊れる範囲", "分類は X 線で行う。ここでは違いが見えるように断面で描いた"],
+    en: {
+      name: "Campanacci grading of giant cell tumor of bone (left distal femur)",
+      summary: "Giant cell tumors of bone are graded in three by their radiographic appearance: how sharp the margin is, whether the cortex is intact, and whether tumor has left the bone. The left distal femur is cut in the coronal plane and seen from the front. Purple is tumor; the white band is cortex and the hardened rim around the tumor.",
+      points: [
+        "Grade I: a sharp margin and an intact cortex. Rare",
+        "Grade II: a fairly sharp margin without a hardened rim. The cortex is thinned and expanded but not broken",
+        "Grade III: a blurred margin, a destroyed cortex and a soft tissue mass",
+        "Curettage with adjuvant treatment is usual for grades I and II; wide resection is often considered for grade III with soft tissue extension",
+        "In a Japanese survey, recurrence after curettage was 6.2% in grade I (16 patients), 15.5% in II (97) and 31.1% in III (45). Other authors find no link with recurrence or metastasis, so how well the grade predicts outcome is unsettled",
+        "Agreement between readers is high (intraclass correlation 0.83)",
+      ],
+      steps: ["Grade I: cortex intact", "Grade II: cortex thinned and expanded", "Grade III: cortex destroyed"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade III: cortex destroyed",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The source model does not separate cortex from cancellous bone, so a band 2.4 mm thick along the outline stands in for the cortex", "The site, size and shape of the tumor, how far the cortex expands (6 mm at most) and how much of it is destroyed", "Grading uses plain radiographs. A cut surface is drawn here to make the differences visible"],
     },
   },
   {

@@ -1,3 +1,4 @@
+import { campanacciSection, outsideBone } from "../src/campanacci";
 import { GRAF, type GrafType, grafSection } from "../src/graf";
 import { WEHBE, wehbeFracture } from "../src/fracture";
 import { LAMONT, LAMONT_TINTS, lamontTibia } from "../src/fracture";
@@ -933,5 +934,19 @@ describe("型を並べる分類", () => {
     expect(extrusion.escaped.some((q) => inside(q, extrusion.annulus))).toBe(true);
     expect(free.escaped.some((q) => inside(q, free.annulus))).toBe(false);
     for (const x of [bulge, protrusion, extrusion, free]) for (const q of [...x.annulus, ...x.escaped]) expect(inside(q, x.sac)).toBe(false);
+  });
+  it("Campanacci 分類: I だけ硬い縁があり、II は皮質がつながったまま膨らみ、III は皮質が切れて骨の外へ出る", () => {
+    const [n, a, b, c] = (["normal", "I", "II", "III"] as const).map(campanacciSection);
+    expect([n, a, b, c].map((x) => x.rim.length > 0)).toEqual([false, true, false, false]);
+    expect([n, a, b, c].map((x) => x.cortex.length)).toEqual([1, 1, 1, 2]);
+    expect(a.cortex).toEqual(n.cortex);
+    expect(outsideBone(a.tumor)).toBe(0);
+    const right = (p: [number, number][]) => Math.max(...p.map((q) => q[0]));
+    // II の腫瘍は膨らんだ皮質の内側に収まる
+    expect(right(b.tumor)).toBeLessThan(right(b.cortex[0]));
+    expect(right(b.cortex[0])).toBeGreaterThan(right(n.cortex[0]) + 4);
+    expect(right(c.tumor)).toBeGreaterThan(right(n.cortex[0]) + 8);
+    const area = [a, b, c].map((x) => polygonArea(x.tumor));
+    expect([...area].sort((p, q) => p - q)).toEqual(area);
   });
 });

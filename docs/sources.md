@@ -1670,6 +1670,10 @@
 | 同 症状のない人の頻度 | 膨隆 30% (20 歳) → 84% (80 歳)、突出 29% → 43% (3110 人) | 一致 (全文) | [PMC4464797](https://pmc.ncbi.nlm.nih.gov/articles/PMC4464797/) | `disc-herniation-types` |
 | 同 読み手の一致 | 遊離の有無 κ = 0.83、ずれた向き 0.53 (213 人) | 一致 (全文) | [PMC11261486](https://pmc.ncbi.nlm.nih.gov/articles/PMC11261486/) | `disc-herniation-types` |
 | 同 図の形 | 髄核の大きさ、はみ出す量、かけらの位置、硬膜管と根の太さ | 推定 | — | `disc-herniation-types` |
+| Campanacci 分類の定義 | I 境目がはっきりし皮質が保たれる、II 硬い縁がなく皮質が薄く膨らむ、III 境目がぼやけ皮質が壊れる。I はまれ | 一致 (全文 4 本)。原著 (Campanacci 1987) は未照合 | [PMC5598212](https://pmc.ncbi.nlm.nih.gov/articles/PMC5598212/)・[PMC12309912](https://pmc.ncbi.nlm.nih.gov/articles/PMC12309912/)・[PMC11130671](https://pmc.ncbi.nlm.nih.gov/articles/PMC11130671/)・[PMC10640696](https://pmc.ncbi.nlm.nih.gov/articles/PMC10640696/) | `campanacci-classification` |
+| 同 掻爬のあとの再発 | I 6.2% (1/16)・II 15.5% (15/97)・III 31.1% (14/45) | 一致 (全文)。再発や転移とは関係しないとする総説もある (全文、PMC11130671) | [PMC6083623](https://pmc.ncbi.nlm.nih.gov/articles/PMC6083623/)・[PMC11130671](https://pmc.ncbi.nlm.nih.gov/articles/PMC11130671/) | `campanacci-classification` |
+| 同 治療の選び方と読み手の一致 | I・II は掻爬と補助療法、軟部組織へ広がった III は広い切除。級内相関係数 0.83 | 一致 (全文)。III でも掻爬を選ぶことはある | [PMC10640696](https://pmc.ncbi.nlm.nih.gov/articles/PMC10640696/)・[PMC12309912](https://pmc.ncbi.nlm.nih.gov/articles/PMC12309912/) | `campanacci-classification` |
+| 同 図の形 | 皮質の厚さ 2.4 mm、腫瘍の位置・大きさ、膨らむ量、壊れる範囲 | 推定 | — | `campanacci-classification` |
 
 ## 作者が確認した推定値
 

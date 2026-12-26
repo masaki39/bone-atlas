@@ -1,3 +1,4 @@
+import { CAMPANACCI_Z, type CampanacciGrade, campanacciSection } from "../campanacci";
 import { grafSection, type GrafType } from "../graf";
 import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, discSection, type DiscShape, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
@@ -553,6 +554,7 @@ export class Implants {
     csf: new THREE.MeshStandardMaterial({ color: 0x9fd3ee, roughness: 0.8 }),
     rootlet: new THREE.MeshStandardMaterial({ color: 0x6f6a78, roughness: 0.8 }),
     thickFlavum: new THREE.MeshStandardMaterial({ color: 0xc47a3a, roughness: 0.8 }),
+    corticalBand: new THREE.MeshStandardMaterial({ color: 0xf7f1e2, roughness: 0.8 }),
     nucleus: new THREE.MeshStandardMaterial({ color: 0xd9705a, roughness: 0.8 }),
     bulgingDisc: new THREE.MeshStandardMaterial({ color: 0x7ea6a0, roughness: 0.8 }),
     muscleSection: new THREE.MeshStandardMaterial({ color: 0xa8483f, roughness: 0.8 }),
@@ -1522,6 +1524,8 @@ export class Implants {
         return this.addBilskySection(ctx, spec.grade);
       case "discSection":
         return this.addDiscSection(ctx, spec.shape);
+      case "campanacciSection":
+        return this.addCampanacciSection(ctx, spec.grade);
       case "grafSection":
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
@@ -5237,6 +5241,17 @@ export class Implants {
       { shapes: [s.annulus], material: this.materials.bulgingDisc },
       { shapes: s.escaped.length ? [s.nucleus, s.escaped] : [s.nucleus], material: this.materials.nucleus },
     ]);
+  }
+
+  /** 左の大腿骨遠位の前額断。シナリオの section (z = CAMPANACCI_Z) に合わせる。骨の切り口 (面の 0.15 mm うしろ) より手前に描く */
+  private addCampanacciSection(ctx: SceneContext, grade: CampanacciGrade): void {
+    const s = campanacciSection(grade);
+    const down = (p: Point2[]) => p.map(([x, y]): Point2 => [x, -y]);
+    const axes: [THREE.Vector3, THREE.Vector3] = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)];
+    this.addPlanar(ctx, "femur_L", "campanacci-section", new THREE.Vector3(0, 0, CAMPANACCI_Z + 0.08), axes, [
+      { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
+      { shapes: s.tumor.length ? [down(s.tumor)] : [], material: this.materials.tumor },
+    ], 0.04);
   }
 
   /** 左の L4/5 椎間孔の縦の断面。シナリオの section (x = FORAMEN_X) に合わせる */
