@@ -115,6 +115,8 @@ const STEM_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "femoral_shaf
 const STEM_HIDDEN = ["hip_R", "femur_R", "sacrum", "coccyx"];
 
 /** 人工股関節のまわりの異所性骨化 (左)。cut: 骨のつながりを切り離した状態 */
+/** 左の股関節だけの図で、手前に重なる骨と反対側を隠す */
+const LEFT_HIP_ONLY = ["hip_R", "femur_R", "sacrum"];
 const HO_FOCUS = ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const heterotopic = (stage?: BrookerStage): SceneSpec => ({ soft: none, showResected: false, ghost: ["hip_L"], fractures: [hipResection("L")], implants: THA, ...(stage && { jointLigaments: [{ kind: "heterotopicBone", side: "L", heterotopic: stage }] }) });
 
@@ -313,7 +315,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       "見る人による違いがある。X 線で見た医師どうしの一致は κ 0.50 前後で、CT で見直すと安定から不安定に変わることも多い",
     ],
     groups: GROUPS,
-    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_bend_L"],
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_bend_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: { soft: none, ghost: ["hip_L"] },
@@ -357,7 +360,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       "2007 年版までは、おもに小転子の骨片の有無で A1 と A2 を分けていた。古い論文の A1・A2 とは範囲が違う",
     ],
     groups: GROUPS,
-    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_bend_L"],
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_bend_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: { soft: none, ghost: ["hip_L"] },
@@ -470,7 +474,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       "ずれの大きさは見ていない。ずれで分けるのは Garden 分類。若い人の立った骨折 (III 型) では、どの固定を選ぶかを考える手がかりになる",
     ],
     groups: GROUPS,
-    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_center_L"],
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: { soft: none, ghost: ["hip_L"] },
@@ -523,7 +528,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       "正面像だけの分類なので、骨頭の後ろへの傾きは入っていない。転位なしでも、後ろへの傾きが 20° 以上あると固定がうまくいきにくいとされる",
     ],
     groups: GROUPS,
-    focus: ["AIIS_L", "femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_center_L"],
+    focus: ["iliopsoas4_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_center_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: m("LLD"),
     before: { ...GARDEN },
@@ -738,6 +744,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     points: ["I 型: ずれが 2 mm 未満", "II 型 (2 つの骨片): IIA は横骨折、IIB はらせん骨折で小転子が近位に、IIC は小転子が遠位に付く", "III 型 (3 つの骨片): IIIA は小転子が 3 つめの骨片に付く。IIIB は 3 つめが蝶形の骨片", "IV 型: 骨片が 4 つ以上", "V 型: 転子部まで及ぶ", "IIIA 型と IV 型は、固定が壊れたり癒合しなかったりしやすい", "よく使われるが、評価者間の一致は低い"],
     groups: GROUPS,
     focus: ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_nail_end_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: seinsheimer(),
@@ -1162,6 +1169,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     ],
     groups: GROUPS,
     focus: HO_FOCUS,
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: heterotopic(),
@@ -1716,7 +1724,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     summary: "子どもの大腿骨の付け根の骨折を、折れた高さで 4 つに分ける。左股関節を前から見た図で、黄色が骨頭側の骨片。股関節に近い型ほど、骨頭の血流が途絶えやすい。",
     points: ["I 型: 成長軟骨で離れる。骨頭が脱臼していない IA と、脱臼した IB がある", "II 型: 頸部の中央。いちばん多い (40〜50%)", "III 型: 頸部の付け根", "IV 型: 大転子と小転子の間", "骨頭の壊死は、まとめた解析で I 型 45%・II 型 32%・III 型 17%・IV 型 12%", "I・II 型のほか、12 歳以上、受傷時のずれ、整復の不十分さでも壊死が増える"],
     groups: GROUPS,
-    focus: JOINT_FOCUS,
+    focus: ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L"],
+    hidden: LEFT_HIP_ONLY,
     view: "anterior",
     measures: [],
     before: delbet(),
@@ -1774,7 +1783,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     summary: "大腿骨頭すべり症を、骨端が後ろへずれた角度 (Southwick のすべり角) で軽度・中等度・重度に分ける。左の大腿骨を上から見た図で、下が前。黄色が骨端で、骨盤は隠してある。",
     points: ["軽度: 30° 未満", "中等度: 30〜50°", "重度: 50° を超える。60° を境にする論文もある", "角度は、開排位 (カエル足) の側面像で骨端と骨幹の軸のなす角を測り、反対側の値を引いて求める", "軽いすべりでも、前に出た頸部の角が臼蓋に当たり、股関節のインピンジメントを起こすことがある", "歩けるかどうかで分ける安定型・不安定型 (Loder 分類) とは別の見方"],
     groups: GROUPS,
-    focus: ["femoral_head_apex_L", "greater_trochanter_L", "femoral_head_center_L"],
+    focus: ["femoral_head_center_L", "greater_trochanter_L", "lesser_trochanter_L"],
     hidden: ["hip_L", "hip_R", "femur_R", "sacrum"],
     view: "superior",
     measures: [],
@@ -2258,7 +2267,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     points: ["10 cm 下での髄腔の幅を、小転子の中央の高さの幅で割った値 (CC 比) で分ける", "A 型: 0.5 未満。骨皮質が厚く、下へ急に細くなる", "B 型: 0.5〜0.75。A 型と C 型の間", "C 型: 0.75 を超える。骨皮質が薄く、筒のように広い", "C 型ではセメントを使わないステムのまわりに骨折が起こりやすい。大腿骨頸部骨折 709 例の調査では、C 型にセメントなしで入れると 15.9% に起こり、セメントを使った群にはなかった", "骨幹の皮質の厚さの割合で分ける方法もあり、報告により境の値が違う"],
     groups: GROUPS,
     focus: ["greater_trochanter_L", "femoral_head_center_L", "femoral_nail_end_L"],
-    hidden: ["hip_L"],
+    hidden: ["hip_L", ...LEFT_HIP_ONLY],
     view: "anterior",
     measures: [],
     before: dorr("A"),
