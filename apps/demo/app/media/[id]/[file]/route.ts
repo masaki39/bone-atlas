@@ -19,7 +19,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       "accept-ranges": "bytes",
       // 描き直した画像に替わるよう、CDN には 1 時間だけ残す (過ぎても、確かめる間は前のものを返す)
       "cache-control": "public, max-age=3600",
-      "vercel-cdn-cache-control": "public, s-maxage=3600, stale-while-revalidate=604800",
+      // 動画は CDN に残さない (残ったものは範囲の指定に全体を返すので、Safari で再生できない)
+      "vercel-cdn-cache-control": file.endsWith(".mp4") ? "no-store" : "public, s-maxage=3600, stale-while-revalidate=604800",
     });
     for (const h of ["content-range", "etag"]) if (res.headers.has(h)) headers.set(h, res.headers.get(h)!);
     // 圧縮されて届いたときの長さは中身と合わない
