@@ -1634,6 +1634,10 @@
 | 軽いすべりとインピンジメント | 軽度でも起こることがある | 一致 (全文) | [PMC8071605](https://pmc.ncbi.nlm.nih.gov/articles/PMC8071605/) | `slip-angle-classification` |
 | Watanabe 分類 | I 型は全体、II 型は 80% まで、III 型は後方の付着がなく Wrisberg 靱帯だけ。III 型がなかった報告もある | 一致 (全文)。1969 年の原著は未照合 | [PMC7550551](https://pmc.ncbi.nlm.nih.gov/articles/PMC7550551/) | `watanabe-classification` |
 | すべり角・Watanabe の図の形 | 選んだ角度、下へのすべりの割合、II 型の欠けた範囲、付着の帯、後角のずれと靱帯の通り道 | 推定 | — | `slip-angle-classification` `watanabe-classification` |
+| Kuwada 分類と治療 | I 部分断裂 (保存)、II 3 cm まで (端々縫合)、III 3〜6 cm (移植・弁)、IV 6 cm 超 (腓腹筋の延長と、腱の移植か人工の材料) | 一致 (全文)。1990 年の原著は未照合 | [PMC6664832](https://pmc.ncbi.nlm.nih.gov/articles/PMC6664832/) | `kuwada-classification` |
+| Kuwada 分類の治療の裏付け | 目安どおりの治療の結果は、科学的に確かめられていない | 一致 (全文) | [PMC10858558](https://pmc.ncbi.nlm.nih.gov/articles/PMC10858558/) | `kuwada-classification` |
+| Lafosse 分類 | I〜V 型の範囲、骨頭の位置、脂肪変性 (V 型は 3 度以上とする論文と、3 度を超えるとする論文がある)。V 型は修復できないとして扱う論文がある | 一致 (全文)。2007 年の原著は未照合 | [PMC8811399](https://pmc.ncbi.nlm.nih.gov/articles/PMC8811399/) [PMC6334875](https://pmc.ncbi.nlm.nih.gov/articles/PMC6334875/) [PMC8811407](https://pmc.ncbi.nlm.nih.gov/articles/PMC8811407/) | `lafosse-classification` |
+| Kuwada・Lafosse の図の形 | 選んだ間隔、断裂の高さ、部分断裂の範囲、腱の引き込み、骨頭のずれ | 推定 | — | `kuwada-classification` `lafosse-classification` |
 
 ## 作者が確認した推定値
 

@@ -1,3 +1,4 @@
+import { KUWADA_GAP, LAFOSSE_ENDS } from "../src/three/implants";
 import { SLIP_ANGLES, slipSeverity } from "../src/fracture";
 import { RHEUMATOID_THUMB, rheumatoidThumb, STULBERG, stulbergHip } from "../src/fracture";
 import { DOYLE, doyleFracture } from "../src/fracture";
@@ -805,5 +806,13 @@ describe("型を並べる分類", () => {
     // 骨端は後ろへ、下へ
     expect(at("femoral_head_apex_L", 65)[2]).toBeLessThan(at("femoral_head_apex_L", 0)[2] - 10);
     expect(at("femoral_head_apex_L", 65)[1]).toBeLessThan(at("femoral_head_apex_L", 0)[1]);
+  });
+  it("Kuwada 分類の間隔は型の範囲に入り、Lafosse 分類は上の帯から順に切れる", () => {
+    expect(KUWADA_GAP.II).toBeLessThanOrEqual(30);
+    expect(KUWADA_GAP.III).toBeGreaterThan(30);
+    expect(KUWADA_GAP.III).toBeLessThanOrEqual(60);
+    expect(KUWADA_GAP.IV).toBeGreaterThan(60);
+    expect(([0, 1, 2, 3, 4, 5] as const).map((k) => LAFOSSE_ENDS[k].filter((x) => x < 10).length)).toEqual([0, 0, 1, 2, 3, 3]);
+    for (const ends of Object.values(LAFOSSE_ENDS)) expect([...ends].sort((a, b) => a - b)).toEqual(ends);
   });
 });

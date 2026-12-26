@@ -240,6 +240,13 @@ const SUBSCAP_FOCUS = ["subscapularis2_L", "subscapularis10_L", "acromion_inferi
 const SUBSCAP_VIEW: SceneSpec = { soft: none, heading: -28 };
 const subscapTorn: SceneSpec = { ...SUBSCAP_VIEW, jointLigaments: [{ kind: "subscapularis", side: "L", torn: true }] };
 
+/** 肩甲下筋腱断裂の Lafosse 分類 (左)。V 型では上腕骨頭が前・上へずれる (量は推定) */
+const lafosse = (type: 0 | 1 | 2 | 3 | 4 | 5): SceneSpec => ({
+  ...SUBSCAP_VIEW,
+  fractures: [{ bone: "humerus_L", osteotomy: true, fragments: [{ planes: [], shift: type === 5 ? [-1, 5, 6] : [0, 0, 0] }] }],
+  jointLigaments: [{ kind: "subscapularis", side: "L", lafosse: type }],
+});
+
 /** 上腕骨小結節骨折 (左)。肩甲下筋の腱は骨片に付いて動く */
 const lesserTuberosity = (amount?: number): SceneSpec => ({ ...SUBSCAP_VIEW, ...(amount !== undefined && { fractures: [lesserTuberosityFracture("L", amount)] }), jointLigaments: [{ kind: "subscapularis", side: "L", moved: true }] });
 
@@ -2645,6 +2652,38 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Torn",
       assumptions: ["The thickness and outline of the muscle and tendon, and the amount of retraction (about 2.5 cm)", "The whole tendon is torn here. Often only the upper part is", "The long head of the biceps, the rest of the cuff and fatty change in the muscle are not drawn"],
+    },
+  },
+  {
+    id: "lafosse-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "shoulder",
+    classification: true,
+    name_ja: "Lafosse 分類 (肩甲下筋腱断裂、左)",
+    name_en: "Lafosse classification of subscapularis tears (left)",
+    summary: "肩甲下筋腱の断裂を、上からどこまで切れたかと、上腕骨頭の位置、筋の脂肪変性で 5 つに分ける。腱を上・中・下の 3 本の帯に分けて描いた。鎖骨と肋骨を隠し、左の肩甲骨の前を正面から見た図。",
+    points: ["I 型: 上 3 分の 1 の部分断裂", "II 型: 上 3 分の 1 の完全断裂", "III 型: 上 3 分の 2 の完全断裂。下 3 分の 1 の筋がつながっているので、引き込まれにくい", "IV 型: 腱全体の断裂。上腕骨頭は中心にあり、脂肪変性は Goutallier 分類の 3 度まで", "V 型: 腱全体の断裂に加え、骨頭が中心からずれて烏口突起に当たる。脂肪変性は 3 度以上 (3 度を超えるとする論文もある)", "V 型は、縫い直せない断裂として扱う論文がある"],
+    groups: GROUPS,
+    focus: SUBSCAP_FOCUS,
+    hidden: ["clavicle_L", ...OTHER_SHOULDER],
+    view: "anterior",
+    measures: [],
+    before: lafosse(0),
+    steps: () => ([1, 2, 3, 4] as const).map(lafosse),
+    after: lafosse(5),
+    stepLabels: ["I 型: 上 1/3 の部分", "II 型: 上 1/3", "III 型: 上 2/3", "IV 型: 全体、骨頭は中心", "V 型: 全体、骨頭がずれる"],
+    beforeLabel: "正常",
+    afterLabel: "V 型: 全体、骨頭がずれる",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "切れた腱が引き込まれる位置。腱を 3 本の帯に分けたのは、範囲を示すための描き方", "V 型で上腕骨頭がずれる量 (前へ 6 mm、上へ 5 mm)", "IV・V 型の筋の色は脂肪変性の度合いを表すもので、実際の色ではない", "I 型は関節の側 (裏面) から裂けることが多いが、見えるように上の縁を離して描いた"],
+    en: {
+      name: "Lafosse classification of subscapularis tears (left)",
+      summary: "Subscapularis tears are divided into five types by how far down the tendon is torn, the position of the humeral head and fatty change in the muscle. The tendon is drawn as three bands: upper, middle and lower. The clavicle and ribs are hidden, and the front of the left scapula is seen face on.",
+      points: ["Type I: a partial tear of the upper third", "Type II: a complete tear of the upper third", "Type III: a complete tear of the upper two thirds. The lower third of the muscle is still attached and limits retraction", "Type IV: a tear of the whole tendon. The humeral head stays centered and fatty change is Goutallier stage 3 or less", "Type V: a tear of the whole tendon with a head that has moved off center and hits the coracoid. Fatty change is stage 3 or more (over 3 in some papers)", "Some papers treat type V as irreparable"],
+      steps: ["Type I: partial, upper third", "Type II: upper third", "Type III: upper two thirds", "Type IV: whole tendon, head centered", "Type V: whole tendon, head off center"],
+      beforeLabel: "Normal",
+      afterLabel: "Type V: whole tendon, head off center",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the torn tendon retracts. The split into three bands is a way to show the extent", "How far the humeral head moves in type V (6 mm forward and 5 mm up)", "The muscle color in types IV and V stands for the degree of fatty change and is not the real color", "Type I tears often start on the joint side (undersurface); the upper edge is drawn detached so that it can be seen"],
     },
   },
   {
