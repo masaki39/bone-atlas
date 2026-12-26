@@ -1,3 +1,4 @@
+import { dubberleyFracture, type DubberleyType } from "../fracture";
 import type { OlecranonBursaState } from "../olecranonBursa";
 import { judetFracture, type JudetType, odriscollFracture, type ODriscollType, ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, milchFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
@@ -25,6 +26,7 @@ const ocd = (stage: Parameters<typeof capitellarOcd>[1]): SceneSpec => ({ soft: 
 /** 上腕骨小頭骨折 (左)。前外側から見る */
 const capitellar = (m?: Parameters<typeof capitellarFracture>[1]): SceneSpec => ({ soft: none, heading: 40, fractures: [capitellarFracture("L", m)] });
 const bryanMorrey = (type?: BryanMorreyType): SceneSpec => ({ soft: none, heading: 40, ...(type && { fractures: [bryanMorreyFracture("L", type)] }) });
+const dubberley = (type?: DubberleyType): SceneSpec => ({ soft: none, ...(type && { fractures: [dubberleyFracture("L", type)] }) });
 const CAPITELLAR_FOCUS = ["radial_head_center_L", "humeral_epicondyle_lateral_L", "trochlear_notch_L", "dh_lateral_plate5_L"];
 const CAPITELLAR_OUT = { up: 13, front: 3, turn: 30 };
 const CAPITELLAR_SCREWED: SceneSpec["implants"] = ([1, 2] as const).map((index) => ({ kind: "capitellarScrew", side: "L", index }));
@@ -2292,6 +2294,38 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before the fracture",
       afterLabel: "Type 4",
       assumptions: ["The types are shown side by side; they do not follow one another", "The thickness of the fragments and how far they reach toward the trochlea", "How far the fragments move forward and upward (about 5 mm) and turn (20–25°). The pattern in type 3 is one example"],
+    },
+  },
+  {
+    id: "dubberley-classification",
+    category: "trauma",
+    topic: "injury",
+    region: "elbow",
+    classification: true,
+    name_ja: "Dubberley 分類 (上腕骨小頭・滑車の骨折、左)",
+    name_en: "Dubberley classification of capitellum and trochlea fractures (left)",
+    summary: "肘の前の関節面が割れる骨折を、内側の滑車までどう及ぶか (1〜3 型) と、うしろが粉砕しているか (A・B) で分ける。橈骨と尺骨を隠し、左の上腕骨の先を下から見た図。画面の上が前。黄は小頭の骨片、青は滑車の骨片、赤はうしろの粉砕。",
+    points: ["1 型: 上腕骨小頭の骨折。滑車の外側の縁を含むことがある", "2 型: 小頭と滑車が 1 つの骨片になる", "3 型: 小頭と滑車が別々の骨片になる", "A はうしろの粉砕がなく、B はある", "型が上がるほど結果が悪い傾向があり、3B 型では骨がつきにくいという報告がある", "骨片がどこまで内側へ及ぶかと、うしろの粉砕の有無は、手術で入る場所を決める手がかりになる"],
+    groups: GROUPS,
+    focus: ["humeral_epicondyle_lateral_L", "humeral_epicondyle_medial_L", "capitellum_center_L"],
+    hidden: [...HIDDEN, "radius_L", "ulna_L"],
+    view: "inferior",
+    measures: [],
+    before: dubberley(),
+    steps: () => (["1A", "1B", "2A", "2B", "3A"] as const).map(dubberley),
+    after: dubberley("3B"),
+    stepLabels: ["1A 型", "1B 型", "2A 型", "2B 型", "3A 型", "3B 型"],
+    beforeLabel: "正常",
+    afterLabel: "3B 型",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨片の境目の位置と厚み、うしろの骨片の数 (3 つ) と形", "骨片のずれる量 (前へ 6〜9 mm、うしろへ 1〜6 mm)。境目が見えるように、実際より離して描いた"],
+    en: {
+      name: "Dubberley classification of capitellum and trochlea fractures (left)",
+      summary: "Fractures that shear off the front of the elbow joint surface are divided by how they reach the trochlea (types 1 to 3) and by whether the back is comminuted (A or B). The radius and ulna are hidden and the end of the left humerus is seen from below, with the front at the top. Yellow is the capitellar fragment, blue the trochlear fragment and red the comminution at the back.",
+      points: ["Type 1: the capitellum, with or without the lateral edge of the trochlea", "Type 2: the capitellum and trochlea come off as one piece", "Type 3: the capitellum and trochlea are separate pieces", "A has no comminution at the back; B has it", "Results tend to be worse in higher types, and nonunion has been reported often in type 3B", "How far the fragment reaches toward the inner side and whether the back is comminuted help to choose the surgical approach"],
+      steps: ["Type 1A", "Type 1B", "Type 2A", "Type 2B", "Type 3A", "Type 3B"],
+      beforeLabel: "Normal",
+      afterLabel: "Type 3B",
+      assumptions: ["The types are shown side by side; they do not follow one another", "Where the fragments split and how thick they are, and the number (three) and shape of the pieces at the back", "How far the pieces move (6 to 9 mm forward and 1 to 6 mm backward). They are drawn farther apart than in life so that the borders can be seen"],
     },
   },
   {

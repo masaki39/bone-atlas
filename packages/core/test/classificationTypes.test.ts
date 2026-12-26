@@ -1,3 +1,4 @@
+import { CRAWFORD, crawfordTibia, DUBBERLEY_TINTS, dubberleyFracture } from "../src/fracture";
 import { KUWADA_GAP, LAFOSSE_ENDS } from "../src/three/implants";
 import { SLIP_ANGLES, slipSeverity } from "../src/fracture";
 import { RHEUMATOID_THUMB, rheumatoidThumb, STULBERG, stulbergHip } from "../src/fracture";
@@ -814,5 +815,15 @@ describe("型を並べる分類", () => {
     expect(KUWADA_GAP.IV).toBeGreaterThan(60);
     expect(([0, 1, 2, 3, 4, 5] as const).map((k) => LAFOSSE_ENDS[k].filter((x) => x < 10).length)).toEqual([0, 0, 1, 2, 3, 3]);
     for (const ends of Object.values(LAFOSSE_ENDS)) expect([...ends].sort((a, b) => a - b)).toEqual(ends);
+  });
+  it("Crawford 分類は II 型で髄腔が細く、嚢胞は III 型だけ、すき間は IV 型だけ", () => {
+    expect(CRAWFORD[2].canal).toBeLessThan(CRAWFORD[1].canal);
+    expect(([1, 2, 3, 4] as const).map((k) => [!!CRAWFORD[k].cyst, !!CRAWFORD[k].gap])).toEqual([[false, false], [false, false], [true, false], [false, true]]);
+    expect(crawfordTibia("L")[0].fragments.some((f) => f.tint)).toBe(true);
+  });
+  it("Dubberley 分類は 3 型だけ滑車が別の骨片になり、B だけうしろに骨片がある", () => {
+    const tints = (["1A", "1B", "2A", "2B", "3A", "3B"] as const).map((k) => dubberleyFracture("L", k).fragments.map((f) => f.tint));
+    expect(tints.map((x) => x.includes(DUBBERLEY_TINTS.trochlea))).toEqual([false, false, false, false, true, true]);
+    expect(tints.map((x) => x.includes(DUBBERLEY_TINTS.posterior))).toEqual([false, true, false, true, false, true]);
   });
 });

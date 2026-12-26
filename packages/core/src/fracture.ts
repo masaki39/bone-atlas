@@ -1047,6 +1047,66 @@ export function congenitalTibialPseudarthrosis(side: Side, m: { angle?: number; 
   ];
 }
 
+export type CrawfordType = 1 | 2 | 3 | 4;
+/**
+ * 先天性脛骨偽関節の Crawford 分類。angle: 前外側に凸の曲がり (度)、canal: 髄腔と見立てた帯の幅の半分 (mm)、cortex: 皮質が厚くなった太さの割合 (負の waist)、
+ * cyst: 嚢胞の半径 (mm)、gap: 偽関節のすき間 (mm)。値はすべて推定
+ */
+export const CRAWFORD: Record<CrawfordType, { angle: number; canal: number; cortex: number; cyst?: number; gap?: number }> = {
+  1: { angle: 14, canal: 4.2, cortex: 0.16 },
+  2: { angle: 18, canal: 1.7, cortex: 0.2 },
+  3: { angle: 20, canal: 3, cortex: 0.05, cyst: 8.2 },
+  4: { angle: 28, canal: 3, cortex: -0.6, gap: 3 },
+};
+/** 脛骨の前の半分を外して中を見せる範囲 (u) と、骨幹の中心 (l, a)。モデルから測った値 */
+const CRAWFORD_WINDOW = { top: -165, bottom: -330, l: 2.2, a: 11 };
+/** 髄腔と嚢胞の色 */
+export const CRAWFORD_TINTS = { canal: "#e58b84", cyst: "#7fb8e6" } as const;
+export function crawfordTibia(side: Side, type?: CrawfordType): FractureSpec[] {
+  const { angle, canal, cortex, cyst = 0, gap = 0 } = type ? CRAWFORD[type] : { angle: 0, canal: 5, cortex: 0 };
+  const w = CRAWFORD_WINDOW;
+  const level = CPT.level;
+  // 曲がりは 3 か所に分ける (偽関節では 1 か所)。支点は凸の側 (前外側) の皮質
+  const joints = type === 4 ? [level] : [level + 18, level, level - 18];
+  const turn = (u: number) => ({ pivot: [w.l + 8, u, w.a + 8] as Local, rotate: [(angle * 0.8) / joints.length, 0, -angle / joints.length] as Local });
+  const moves = joints.map((_, i) => composeTurns(joints.slice(0, i + 1).reverse().map(turn)));
+  const still = { pivot: [0, 0, 0] as Local, rotate: [0, 0, 0] as Local, shift: [0, 0, 0] as Local };
+  const above = (u: number): CutPlane => ({ n: [0, 1, 0], k: u });
+  const below = (u: number): CutPlane => ({ n: [0, -1, 0], k: -u });
+  const front: CutPlane = { n: [0, 0, 1], k: w.a };
+  const deep: CutPlane = { n: [0, 0, 1], k: w.a - 6 };
+  const band: CutPlane[] = [{ n: [1, 0, 0], k: w.l - canal }, { n: [-1, 0, 0], k: -(w.l + canal) }];
+  const bubble: CutPlane[] = Array.from({ length: 12 }, (_, i) => {
+    const t = (2 * Math.PI * i) / 12;
+    const n: Local = [Math.cos(t), Math.sin(t) / 1.7, 0];
+    const size = Math.hypot(n[0], n[1]);
+    const m: Local = [n[0] / size, n[1] / size, 0];
+    return { n: m, k: m[0] * w.l + m[1] * level - cyst / size };
+  });
+  const tibia: FragmentSpec[] = [];
+  const pieces = [...joints, null];
+  pieces.forEach((u, i) => {
+    const m = i ? moves[i - 1] : still;
+    const edge = u === null ? [] : [above(u)];
+    tibia.push({ planes: [...edge, front, above(w.bottom), below(w.top)], removed: true, ...m });
+    if (cyst) tibia.push({ planes: [...edge, deep, ...bubble], tint: CRAWFORD_TINTS.cyst, ...m });
+    // 偽関節の端は、髄腔が骨でふさがる
+    const [hi, lo] = gap ? (i ? [level - 20, w.bottom] : [w.top, level + 20]) : [w.top, w.bottom];
+    tibia.push({ planes: [...edge, deep, ...band, below(hi), above(lo)], tint: CRAWFORD_TINTS.canal, ...m });
+    tibia.push({ planes: edge, ...m });
+  });
+  if (gap) tibia.unshift({ planes: [above(level - gap / 2), below(level + gap / 2)], removed: true });
+  const last = moves[moves.length - 1];
+  const fibula: FragmentSpec[] = [];
+  pieces.forEach((u, i) => fibula.push({ planes: u === null ? [] : [above(u)], ...(i ? moves[i - 1] : still) }));
+  if (gap) fibula.unshift({ planes: [above(level - gap / 2), below(level + gap / 2)], removed: true });
+  return [
+    { bone: `tibia_${side}`, osteotomy: true, waist: { at: CPT.tibia, half: gap ? CPT.half : 45, amount: -cortex }, fragments: tibia },
+    { bone: `fibula_${side}`, frame: `tibia_${side}`, osteotomy: true, waist: { at: CPT.fibula, half: CPT.half, amount: gap ? 0.6 : 0 }, fragments: fibula },
+    ...movedFoot(side, { planes: [], ...last }),
+  ];
+}
+
 const METAPHYSEAL_LEVEL = -40;
 const LATERAL_CORTEX: Local = [24, METAPHYSEAL_LEVEL, 0];
 
@@ -6447,6 +6507,41 @@ export function bryanMorreyFracture(side: Side, type: BryanMorreyType): Fracture
     4: [moved(0, 5, 6, 25, [face(21), edge], a)],
   };
   return { bone: `humerus_${side}`, fragments: [...pieces[type], { planes: [] }] };
+}
+
+export type DubberleyType = "1A" | "1B" | "2A" | "2B" | "3A" | "3B";
+/**
+ * 上腕骨小頭・滑車骨折の Dubberley 分類。1: 小頭 (滑車の外側の縁を含むことがある)、2: 小頭と滑車が 1 つの骨片、3: 小頭と滑車が別の骨片。
+ * A: うしろの粉砕がない、B: 外側顆のうしろが粉砕する。骨片の境目と動きは推定
+ */
+export const DUBBERLEY_TINTS = { capitellum: "#e9b949", trochlea: "#6fa8dc", posterior: "#e07b6a" } as const;
+export function dubberleyFracture(side: Side, type: DubberleyType): FractureSpec {
+  const face: CutPlane = { n: elbowPoint(0, 0, 1), k: 20.5 };
+  const back = (k: number): CutPlane => ({ n: elbowPoint(0, 0, -1), k: -k });
+  const out = (k: number): CutPlane => ({ n: elbowPoint(1, 0, 0), k });
+  const into = (k: number): CutPlane => ({ n: elbowPoint(-1, 0, 0), k: -k });
+  const top: CutPlane = { n: [0, -1, 0], k: 259 };
+  const moved = (at: Local, by: Local, turn: number, planes: CutPlane[], tint: string): FragmentSpec => {
+    const pivot = elbowPoint(...at);
+    return { planes: [...planes, top], tint, ...composeTurns([{ pivot, rotate: [0, -ELBOW_TURN, 0] }, { pivot, rotate: [-turn, 0, 0] }, { pivot, rotate: [0, ELBOW_TURN, 0], shift: elbowPoint(...by) }]) };
+  };
+  const c = DUBBERLEY_TINTS;
+  const kind = type[0];
+  const front =
+    kind === "1"
+      ? [moved([28, -272, 25], [1, 4, 8], 18, [face, out(18)], c.capitellum)]
+      : kind === "2"
+        ? [moved([12, -272, 25], [0, 4, 8], 18, [face, out(-13)], c.capitellum)]
+        : [moved([28, -272, 25], [4, 5, 9], 20, [face, out(20)], c.capitellum), moved([4, -272, 25], [-3, 2, 6], 10, [face, out(-13)], c.trochlea)];
+  const rear =
+    type[1] === "B"
+      ? [
+          moved([24, -270, 9], [-2, -4, -5], -8, [out(19), into(28), back(12.5)], c.posterior),
+          moved([33, -270, 9], [4, -2, -6], 10, [out(28), back(12.5)], c.posterior),
+          moved([28, -272, 16], [3, -5, -1], 6, [out(24), back(17.5)], c.posterior),
+        ]
+      : [];
+  return { bone: `humerus_${side}`, osteotomy: true, fragments: [...front, ...rear, { planes: [] }] };
 }
 
 // ------------------------------------------------------------ 終板の変化 (Modic)

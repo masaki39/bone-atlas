@@ -320,6 +320,8 @@ const CLASSIFIES: Record<string, string[]> = {
   "regan-morrey-classification": ["terrible-triad"],
   "monteggia-bado-classification": ["monteggia-fracture"],
   "bryan-morrey-classification": ["capitellar-fracture"],
+  "dubberley-classification": ["capitellar-fracture"],
+  "crawford-classification": ["congenital-tibial-pseudarthrosis"],
   "ao-22-classification": ["forearm-shaft-fracture"],
   "fernandez-classification": ["distal-radius-fracture", "smith-fracture", "radial-styloid-fracture", "volar-barton-fracture"],
   "frykman-classification": ["distal-radius-fracture"],
