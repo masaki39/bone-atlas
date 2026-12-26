@@ -127,17 +127,41 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .steps li { flex: 1 1 110px; min-width: 0; }
 /* 狭い列でもボタンがはみ出さないように折り返す */
 .case-controls { min-width: 0; grid-template-columns: minmax(0, 1fr); }
-.tools .row { flex-wrap: wrap; }
 .steps button { width: 100%; height: 100%; padding: 3px 8px; font-size: 12px; line-height: 1.35; text-align: left; }
 .steps span { font-weight: 700; margin-right: 2px; }
-.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-.tools .row { align-items: center; }
-.tools button { font-size: 13px; padding: 2px 9px; }
+.icon { width: 1.15em; height: 1.15em; flex: none; }
+.case-controls button, .case-nav button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.case-controls .phase { display: block; }
+.case-controls .steps button { justify-content: flex-start; }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tool-group:last-child { margin-left: auto; }
+.tools button { font-size: 13px; padding: 3px 10px; }
+.tool-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+/* つながったボタン (視点) */
+.segmented { display: flex; }
+.segmented button { border-radius: 0; margin-left: -1px; }
+.segmented button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.segmented button:last-child { border-radius: 0 6px 6px 0; }
+.segmented button:is(:hover, :focus-visible) { position: relative; z-index: 1; }
+/* 保存のメニュー: ボタンの上に開く。狭い画面では下に広げる */
+.save { position: relative; }
+.recording { border-color: #ff7875; color: #ffb4a8; }
+.save-menu { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 5; width: 290px; max-height: min(70vh, 480px); overflow-y: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 4px 12px 12px; box-shadow: 0 8px 28px rgba(0,0,0,.5); }
+.save-menu section { display: grid; gap: 6px; padding: 8px 0; }
+.save-menu section + section { border-top: 1px solid var(--border); }
+.save-menu h3 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0; }
+.save-menu label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; min-height: 28px; }
+.save-menu input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.save-menu select { font: inherit; font-size: 13px; padding: 3px 6px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+.save-menu button { justify-content: flex-start; gap: 8px; padding: 6px 10px; text-align: left; }
 .save-error { margin: 0; color: #ffb4a8; }
 .credit-text { margin: 0; overflow-wrap: anywhere; }
 .credit-text span { user-select: all; }
-.tools select { font-size: 13px; padding: 3px 6px; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 6px; }
-.tools label { display: flex; align-items: center; gap: 4px; padding: 0 4px; }
+.case-nav { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 12px; }
+.case-nav button { font-size: 12px; padding: 2px 10px 2px 6px; color: var(--muted); background: none; }
+.case-nav button:last-child { padding: 2px 6px 2px 10px; }
+.case-nav button:hover { color: var(--text); }
 
 .help { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 0; max-width: min(440px, calc(100% - 24px)); }
 .help::backdrop { background: rgba(0,0,0,.6); }
@@ -224,9 +248,21 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
   .scrub .phase { flex: 1; max-width: none; min-width: 0; }
   .steps { flex-flow: column; gap: 4px; }
   .steps li { flex-basis: auto; }
-  .case-controls button { padding: 6px 10px; }
+  .case-controls button, .case-nav button { padding: 7px 10px; }
+  .tools { flex-direction: column; }
+  .tool-group:first-child .segmented { flex: 1; }
+  .segmented button { flex: 1; }
+  .tool-group:last-child { margin-left: 0; flex-wrap: nowrap; align-items: flex-start; }
+  .save { flex: 1; }
+  .save > button { width: 100%; }
+  .save-menu { position: static; width: auto; max-height: none; margin-top: 8px; box-shadow: none; }
+  .save-menu button { padding: 9px 10px; }
+  .save-menu select { font-size: 16px; } /* iOS は 16px 未満だと拡大する */
   .case-info { border-left: 0; overflow-y: visible; padding: 16px 12px; }
   .credit { padding: 4px 12px; font-size: 10px; line-height: 1.4; }
+}
+@media (pointer: coarse) {
+  .shortcut-help { display: none !important; }
 }
 @media (max-width: 760px) and (pointer: coarse) {
   .cases .touch-hint { display: block; position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; color: var(--muted); pointer-events: none; }

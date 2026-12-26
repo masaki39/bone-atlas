@@ -8,6 +8,7 @@ import { AtlasCanvas, useLiveValue } from "@/components/AtlasCanvas";
 import { CaseList } from "@/components/CaseList";
 import { CodeBlock } from "@/components/CodeBlock";
 import { Comments } from "@/components/Comments";
+import { Icon } from "@/components/Icon";
 import { References } from "@/components/References";
 import { recordVideo, saveImage, saveSheet, videoType, type ImageWidth } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
@@ -350,6 +351,27 @@ export function Cases() {
 
   const [imageWidth, setImageWidth] = useState<ImageWidth>(null);
   const [transparent, setTransparent] = useState(false);
+  /** 保存のメニュー。外を押すか Esc で閉じる */
+  const [saveOpen, setSaveOpen] = useState(false);
+  const saveBox = useRef<HTMLDivElement>(null);
+  const saveButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!saveOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!saveBox.current?.contains(e.target as Node)) setSaveOpen(false);
+    };
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.isComposing || document.querySelector("dialog[open]")) return;
+      setSaveOpen(false);
+      saveButton.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [saveOpen]);
   /** コピーしたクレジット文。ok が false なら、手でコピーしてもらう */
   const [credit, setCredit] = useState<{ text: string; ok: boolean } | null>(null);
   useEffect(() => setCredit(null), [s.id, locale]);
@@ -399,6 +421,7 @@ export function Cases() {
     if (!viewer) return;
     if (saving === "video") return stopAt(pos.current);
     if (saving) return;
+    setSaveOpen(false);
     const type = videoType();
     if (!type) return setSaveError("unsupported");
     setSaving("video");
@@ -510,7 +533,7 @@ export function Cases() {
         <div className="case-controls">
           <div className="scrub">
             <button className="play" disabled={!viewer} onClick={togglePlay}>
-              {mode === "playing" ? t("Pause", "一時停止") : t("Play", "再生")}
+              <Icon name={mode === "playing" ? "pause" : "play"} /> {mode === "playing" ? t("Pause", "一時停止") : t("Play", "再生")}
             </button>
             <button className={mode === "before" ? "phase active" : "phase"} disabled={!viewer} title={tx.beforeLabel} aria-pressed={mode === "before"} onClick={() => show(0)}>
               {tx.beforeLabel}
@@ -546,46 +569,70 @@ export function Cases() {
             </ol>
           )}
           <div className="tools">
-            <div className="row" role="group" aria-label={t("View direction", "視点")}>
-              {VIEW_BUTTONS.map((b) => (
-                <button key={b.view} onClick={() => setView(b.view)}>{t(b.en, b.ja)}</button>
-              ))}
-              <button onClick={fit}>{t("Fit", "合わせる")}</button>
+            <div className="tool-group">
+              <span className="tool-label"><Icon name="view" /> {t("View", "視点")}</span>
+              <div className="segmented" role="group" aria-label={t("View direction", "視点")}>
+                {VIEW_BUTTONS.map((b) => (
+                  <button key={b.view} onClick={() => setView(b.view)}>{t(b.en, b.ja)}</button>
+                ))}
+              </div>
+              <button onClick={fit} title={t("Fit the bones to the window", "骨を画面に収める")}><Icon name="fit" /> {t("Fit", "合わせる")}</button>
             </div>
-            <div className="row" role="group" aria-label={t("Download", "保存")}>
-              <select aria-label={t("Size of the picture", "画像の大きさ")} value={imageWidth ?? ""} onChange={(e) => setImageWidth((Number(e.target.value) || null) as ImageWidth)}>
-                <option value="">{t("As on screen", "画面のまま")}</option>
-                <option value="1920">16:9 (1920 × 1080)</option>
-                <option value="3840">16:9 (3840 × 2160)</option>
-              </select>
-              <label title={t("Leave out the background and the title. The credit stays", "背景と題名を入れない。クレジットは残る")}>
-                <input type="checkbox" checked={transparent} onChange={(e) => setTransparent(e.target.checked)} />
-                {t("Transparent", "背景を透過")}
-              </label>
-              <button disabled={!viewer || saving !== null} onClick={onSaveImage} title={t("Download what you see now as a PNG", "今見えている画面を PNG で保存")}>
-                {t("Save image", "画像を保存")}
-              </button>
-              <button disabled={!viewer || saving !== null} onClick={onSaveSheet} title={t("Download every stage side by side in one 16:9 picture", "すべての段階を 16:9 の 1 枚に並べて PNG で保存")}>
-                {s.classification ? t("Save all types", "全部の型を 1 枚に") : steps ? t("Save all steps", "全部の手順を 1 枚に") : t("Save before and after", "前後を 1 枚に")}
-              </button>
-              <button disabled={!viewer || (saving !== null && saving !== "video")} aria-pressed={saving === "video"} onClick={onSaveVideo} title={t("Play from before to after and download it as a video", "前から後まで再生して動画で保存")}>
-                {saving === "video" ? t("Recording… (cancel)", "録画中… (中止)") : t("Save video", "動画を保存")}
-              </button>
-              <button onClick={onCopyCredit} title={t("Copy the credit line to put next to the picture", "画像に添えるクレジット文をコピー")}>
-                {t("Copy credit", "クレジットをコピー")}
-              </button>
-            </div>
-            <div className="row">
-              <button onClick={() => goBy(-1)} title={t("Previous case (↑)", "前の症例 (↑)")}>{t("Previous", "前の症例")}</button>
-              <button onClick={() => goBy(1)} title={t("Next case (↓)", "次の症例 (↓)")}>{t("Next", "次の症例")}</button>
-              <button onClick={openHelp} title={t("Keyboard shortcuts (?)", "キーボード操作 (?)")} aria-label={t("Keyboard shortcuts", "キーボード操作")}>?</button>
+            <div className="tool-group">
+              <button className="shortcut-help" onClick={openHelp} title={t("Keyboard shortcuts (?)", "キーボード操作 (?)")} aria-label={t("Keyboard shortcuts", "キーボード操作")}><Icon name="keyboard" /></button>
+              <div className="save" ref={saveBox}>
+                {saving === "video" ? (
+                  <button className="recording" onClick={onSaveVideo}><Icon name="stop" /> {t("Recording… (cancel)", "録画中… (中止)")}</button>
+                ) : (
+                  <button ref={saveButton} className="primary" disabled={!viewer} aria-expanded={saveOpen} aria-controls="save-menu" onClick={() => setSaveOpen(!saveOpen)}>
+                    <Icon name="save" /> {saving ? t("Saving…", "保存中…") : t("Save", "保存")}
+                  </button>
+                )}
+                {saveOpen && (
+                  <div className="save-menu" id="save-menu" role="group" aria-label={t("Save", "保存")}>
+                    <section>
+                      <h3>{t("Picture (PNG)", "画像 (PNG)")}</h3>
+                      <label>
+                        {t("Size", "大きさ")}
+                        <select value={imageWidth ?? ""} onChange={(e) => setImageWidth((Number(e.target.value) || null) as ImageWidth)}>
+                          <option value="">{t("As on screen", "画面のまま")}</option>
+                          <option value="1920">16:9 (1920 × 1080)</option>
+                          <option value="3840">16:9 (3840 × 2160)</option>
+                        </select>
+                      </label>
+                      <label title={t("Leave out the background and the title. The credit stays", "背景と題名を入れない。クレジットは残る")}>
+                        {t("Transparent background", "背景を透過")}
+                        <input type="checkbox" checked={transparent} onChange={(e) => setTransparent(e.target.checked)} />
+                      </label>
+                      <button disabled={!viewer || saving !== null} onClick={onSaveImage}>
+                        <Icon name="image" /> {t("Save this view", "今の画面を保存")}
+                      </button>
+                      <button disabled={!viewer || saving !== null} onClick={onSaveSheet} title={t("Every stage side by side in one 16:9 picture", "すべての段階を 16:9 の 1 枚に並べる")}>
+                        <Icon name="sheet" /> {s.classification ? t("Save all types in one", "全部の型を 1 枚に") : steps ? t("Save all steps in one", "全部の手順を 1 枚に") : t("Save before and after in one", "前後を 1 枚に")}
+                      </button>
+                    </section>
+                    <section>
+                      <h3>{t("Video", "動画")}</h3>
+                      <button disabled={!viewer || saving !== null} onClick={onSaveVideo} title={t("Play from before to after and download it as a video", "前から後まで再生して動画で保存")}>
+                        <Icon name="video" /> {t("Play and save a video", "再生して動画を保存")}
+                      </button>
+                    </section>
+                    <section>
+                      <h3>{t("Credit to put next to it", "添えるクレジット")}</h3>
+                      <button onClick={onCopyCredit}>
+                        <Icon name={credit?.ok ? "check" : "copy"} /> {credit?.ok ? t("Copied", "コピーしました") : t("Copy the credit line", "クレジット文をコピー")}
+                      </button>
+                      {credit && (
+                        <p className="credit-text small" role="status">
+                          <b>{credit.ok ? t("Copied:", "コピーしました:") : t("Select and copy:", "選んでコピーしてください:")}</b> <span>{credit.text}</span>
+                        </p>
+                      )}
+                    </section>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-          {credit && (
-            <p className="credit-text small" role="status">
-              <b>{credit.ok ? t("Copied:", "コピーしました:") : t("Select and copy:", "選んでコピーしてください:")}</b> <span>{credit.text}</span>
-            </p>
-          )}
           {saveError && (
             <p className="save-error small" role="alert">
               {saveError === "unsupported"
@@ -603,6 +650,10 @@ export function Cases() {
             {t(`There is no case “${url.id}”. Showing another one.`, `「${url.id}」という症例はありません。別の症例を表示しています。`)}
           </p>
         )}
+        <nav className="case-nav" aria-label={t("Other cases", "ほかの症例")}>
+          <button onClick={() => goBy(-1)} title={t("Previous case (↑)", "前の症例 (↑)")}><Icon name="previous" /> {t("Previous case", "前の症例")}</button>
+          <button onClick={() => goBy(1)} title={t("Next case (↓)", "次の症例 (↓)")}>{t("Next case", "次の症例")} <Icon name="next" /></button>
+        </nav>
         <div className="muted">
           {CATEGORY_NAME[locale][s.category]}
           {s.topic && <> · {TOPIC_NAME[locale][s.topic]}</>} · {REGION_NAME[locale][s.region]}
