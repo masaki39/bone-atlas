@@ -5,13 +5,18 @@ name: Media
 on:
   push:
     branches: [main]
-    paths: ["packages/core/src/**", "assets/**", "apps/standalone/**", "tools/media.mjs", "tools/media-publish.sh", "tools/shot-page.mjs", ".github/workflows/media.yml"]
+    paths: ["packages/core/src/**", "assets/**", "apps/standalone/**", "tools/media.mjs", "apps/demo/lib/capture.ts", "tools/media-publish.sh", "tools/shot-page.mjs", ".github/workflows/media.yml"]
   workflow_dispatch:
     inputs:
       all:
         description: すべての症例を描き直す
         type: boolean
         default: false
+      only:
+        description: すべての症例で、この種類の画像だけを描き足す (all = 並べた 1 枚)
+        type: choice
+        options: ["", all]
+        default: ""
       cases:
         description: 見た目が変わっていなくても描き直す症例の ID (空白で区切る)
         type: string
@@ -32,9 +37,10 @@ jobs:
         env:
           REPO: ${{ github.repository }}
           ALL: ${{ inputs.all }}
+          ONLY: ${{ inputs.only }}
         run: |
           base=""
-          [ "$ALL" = true ] || base=$(curl -fsS --retry 3 "https://raw.githubusercontent.com/$REPO/refs/media/cases/commit.txt" || true)
+          [ "$ALL" = true ] || [ -n "$ONLY" ] || base=$(curl -fsS --retry 3 "https://raw.githubusercontent.com/$REPO/refs/media/cases/commit.txt" || true)
           [[ $base =~ ^[0-9a-f]{40}$ ]] || base=""
           echo "base=$base" >> "$GITHUB_OUTPUT"
           echo "shards=$(seq "$([ -n "$base" ] && echo 6 || echo 20)" | jq -sc .)" >> "$GITHUB_OUTPUT"
@@ -52,6 +58,7 @@ jobs:
       BASE: ${{ needs.plan.outputs.base }}
       SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
       CASES: ${{ inputs.cases }}
+      ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -115,6 +122,7 @@ jobs:
       - name: Store the files outside any branch
         env:
           GH_TOKEN: ${{ github.token }}
+          KEEP: ${{ inputs.only }}
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |

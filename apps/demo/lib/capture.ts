@@ -87,8 +87,24 @@ export function sheetGrid(n: number, width: number, height: number): [columns: n
   return best;
 }
 
-/** すべての段階 (分類の型、手術の手順) を 16:9 の 1 枚に並べた PNG。show でその段階を画面に出す。背景を抜くときは題名を入れない */
-export async function saveSheet(viewer: AtlasViewer, caption: Omit<Caption, "phase">, panels: { label: string; show: () => void }[], name: string, { width, transparent = false, fitted = false }: { width?: ImageWidth; transparent?: boolean; /** 視点を合わせたまま動かしていない (枠いっぱいに大きく描ける) */ fitted?: boolean } = {}): Promise<void> {
+interface SheetPanel {
+  label: string;
+  show: () => void;
+}
+interface SheetOptions {
+  width?: ImageWidth;
+  transparent?: boolean;
+  /** 視点を合わせたまま動かしていない (枠いっぱいに大きく描ける) */
+  fitted?: boolean;
+}
+
+/** すべての段階 (分類の型、手術の手順) を 16:9 の 1 枚に並べた PNG を保存する */
+export async function saveSheet(viewer: AtlasViewer, caption: Omit<Caption, "phase">, panels: SheetPanel[], name: string, options?: SheetOptions): Promise<void> {
+  await savePng(await drawSheet(viewer, caption, panels, options), name);
+}
+
+/** 並べた 1 枚を描く。show でその段階を画面に出す。背景を抜くときは題名を入れない。tools/media.mjs もこれを使う (/media/<症例>/all.png) */
+export async function drawSheet(viewer: AtlasViewer, caption: Omit<Caption, "phase">, panels: SheetPanel[], { width, transparent = false, fitted = false }: SheetOptions = {}): Promise<HTMLCanvasElement> {
   const scale = (width ?? 1920) / SLIDE[0];
   const sheet = Object.assign(document.createElement("canvas"), { width: SLIDE[0] * scale, height: SLIDE[1] * scale });
   const g = sheet.getContext("2d")!;
@@ -134,7 +150,7 @@ export async function saveSheet(viewer: AtlasViewer, caption: Omit<Caption, "pha
     viewer.setPixelRatio(null);
   }
   write(caption.credit, 8, SLIDE[1] - SHEET.bottom / 2, SLIDE[0] - 16, 10, 400, "#d5dae0");
-  await savePng(sheet, name);
+  return sheet;
 }
 
 async function savePng(canvas: HTMLCanvasElement, name: string) {

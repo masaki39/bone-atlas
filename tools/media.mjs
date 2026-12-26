@@ -4,13 +4,15 @@
 // id を省くと全症例 (SHARD=1/20 のように書くと、分けたうちの 1 つ)。
 //   <段階>.png        背景つき 1920x1080 (段階は before・after・途中の割合。サイトの ?phase= と同じ)
 //   <段階>-clear.png  背景を抜いたもの
+//   all.png           すべての段階を名前つきで並べた 1 枚 1920x1080 (画面の「1 枚に並べる」と同じコードで描く)
 //   animation.mp4     前から後までの動き 1280x720 (H.264、音なし)
-// 骨の名前などの文字が入る症例は、日本語のものを <名前>.ja.<拡張子> として足す (文字がなければ英語と同じなので作らない)。
+// 骨の名前などの文字が入る症例は、日本語のものを <名前>.ja.<拡張子> として足す (文字がなければ英語と同じなので作らない)。all.png には段階の名前が入るので、日本語のものを必ず作る。
+// ONLY=all とすると all.png だけを作る (新しい種類の画像を足したときに、ほかを描き直さずに済ませる)。
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire, stripTypeScriptTypes } from "node:module";
 import { join } from "node:path";
 import { chromium, openPage } from "./shot-page.mjs";
 
@@ -60,6 +62,17 @@ const setup = () => {
     window.viewer.tick();
     return picture(transparent).toDataURL("image/png").split(",")[1];
   };
+  window.sheet = async (id, lang) => {
+    const s = B.scenarioRecord(B.SCENARIO_BY_ID[id]);
+    window.shot(id, "before");
+    const st = window.stages(id);
+    const panels = s.stages.map((x, i) => {
+      const label = (i && x.step ? x.step : x.label)[lang];
+      return { label: s.classification || s.stages.length < 3 || !i ? label : `${i}. ${label}`, show: () => window.viewer.applyScene(st[i]) };
+    });
+    const canvas = await window.drawSheet(window.viewer, { title: s.name[lang], credit: CREDIT }, panels, { fitted: true });
+    return canvas.toDataURL("image/png").split(",")[1];
+  };
   window.frame = (id, move, t) => {
     const st = window.stages(id);
     window.viewer.seekScene(st[move], st[move + 1], t);
@@ -70,8 +83,13 @@ const setup = () => {
 const browser = await chromium.launch();
 const errors = [];
 // 動画も同時に描いて機械が混むので、描くのが遅いだけでは失敗にしない (遅い症例は PR の Shots が見つける)
+// 並べた 1 枚は、サイトの保存ボタンと同じコードで描く
+const sheetCode = `${stripTypeScriptTypes(readFileSync(new URL("../apps/demo/lib/capture.ts", import.meta.url), "utf8"))}\nwindow.drawSheet = drawSheet;`;
+const only = process.env.ONLY;
+if (only && only !== "all") throw new Error(`ONLY=${only}`);
 const open = async (lang) => {
   const page = await openPage(browser, dist, { lang, size: SIZE, errors, slow: 600_000 });
+  await page.addScriptTag({ type: "module", content: sheetCode });
   await page.evaluate(setup);
   return page;
 };
@@ -112,6 +130,11 @@ await Promise.all(
       const start = Date.now();
       const dir = join(out, id);
       mkdirSync(dir, { recursive: true });
+      for (const l of ["en", "ja"]) writeFileSync(join(dir, l === "en" ? "all.png" : "all.ja.png"), await small(await page[l].evaluate(([id, l]) => window.sheet(id, l), [id, l])));
+      if (only) {
+        console.log(id, `${((Date.now() - start) / 1000).toFixed(1)} s`);
+        continue;
+      }
       const phases = await page.en.evaluate((id) => window.phases(id), id);
       let words = false;
       for (const [i, phase] of phases.entries()) {
