@@ -31,6 +31,11 @@ ${embedCode("pso")}
 - The size is set with CSS (\`bone-atlas { height: 600px }\`).
 - Pages that cannot load from a CDN (Claude artifacts, offline slides): \`git clone ${REPO_URL}\`, then \`node bone-atlas/tools/cdn.mjs --pack my-page\` writes the files to put next to the page.
 - Data for programs (JSON, no key, any origin): ${SITE}${DATA_INDEX} lists every case with its region, category and summary; ${SITE}${dataPath("pso")} has one case with teaching points, estimated values, stages (each with a URL), references with how each was checked (\`status\`, in Japanese), related cases, the classifications used for it (\`classifications\`) and, for a classification, the cases it is used for (\`classifies\`), in English and Japanese.
+- Pictures and video for PowerPoint, Keynote, documents and web pages (no key, any origin, credit already in the file). They are also listed in each case's JSON (\`stages[].image\`, \`stages[].transparentImage\`, \`video\`):
+  - ${SITE}/media/pso/after.png: one stage, 1920x1080 PNG on a dark background. The name is the stage's \`phase\` in the JSON (\`before\`, \`after\`, or a number for a step in between).
+  - ${SITE}/media/pso/after-clear.png: the same with a transparent background.
+  - ${SITE}/media/pso/animation.mp4: before to after, 1280x720 H.264 without sound, stopping at every stage (\`video.stops\` has the times).
+  - \`.ja\` before the extension (\`after.ja.png\`, \`animation.ja.mp4\`) gives Japanese labels. For PowerPoint, download the files and insert them; do not link to them. A 404 means the files of a new case are still being made: use the embed or another case.
 - Full guide: ${REPO_URL}#readme. JavaScript API: ${REPO_URL}/blob/main/packages/core/README.md
 
 License: case text, pictures and videos are CC BY 4.0 (commercial use allowed); code is MIT. Keep both credits visible:

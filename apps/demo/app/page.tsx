@@ -42,11 +42,11 @@ export default function Home() {
       <h2><T en="Give the URL to an AI agent" ja="URL を AI エージェントに渡す" /></h2>
       <p>
         <T
-          en="An agent such as Claude Code can put any case on your page or slide from the URL alone. For example:"
-          ja="Claude Code などのエージェントは、URL だけで症例をページやスライドに載せられます。頼み方の例:"
+          en="An agent such as Claude can put any case on your web page or PowerPoint slides from the URL alone, as a 3D view, pictures or a video. For example:"
+          ja="Claude などのエージェントは、URL だけで症例を Web ページや PowerPoint に載せられます (動かせる 3D、画像、動画)。頼み方の例:"
         />
       </p>
-      <CodeBlock code={`Read ${SITE}/llms.txt and make a slide that shows a PSO.`} ja={`${SITE}/llms.txt を読んで、PSO を見せるスライドを作って。`} />
+      <CodeBlock code={`Read ${SITE}/llms.txt and make a PowerPoint slide that explains a PSO.`} ja={`${SITE}/llms.txt を読んで、PSO を説明する PowerPoint のスライドを作って。`} />
       <p><T en="By hand, this is all it takes:" ja="自分で書くなら、これだけです。" /></p>
       <CodeBlock code={embedCode("pso")} />
       <p className="small"><a href={REPO_URL}>GitHub</a> · <a href="/llms.txt">llms.txt</a></p>

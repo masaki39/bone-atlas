@@ -1,0 +1,112 @@
+# 症例の画像と動画 (サイトの /media/<症例>/…) を描き、refs/media/cases に置く。
+# main に入るたびに、前に描いたときのコミットと見比べて、新しい症例と見た目が変わった症例だけを描き直す。
+# はじめの 1 回と、手で「全部」を選んだときは、すべての症例を描く (20 台で 30 分ほど)。
+name: Media
+on:
+  push:
+    branches: [main]
+    paths: ["packages/core/src/**", "assets/**", "apps/standalone/**", "tools/media.mjs", "tools/media-publish.sh", "tools/shot-page.mjs", ".github/workflows/media.yml"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: すべての症例を描き直す
+        type: boolean
+        default: false
+permissions: {}
+# 描いている間に次が入ったら待つ (待つのは最後の 1 回だけ。前に描いたコミットから比べるので、抜けはない)
+concurrency:
+  group: media
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - id: plan
+        env:
+          REPO: ${{ github.repository }}
+          ALL: ${{ inputs.all }}
+        run: |
+          base=""
+          [ "$ALL" = true ] || base=$(curl -fsS --retry 3 "https://raw.githubusercontent.com/$REPO/refs/media/cases/commit.txt" || true)
+          [[ $base =~ ^[0-9a-f]{40}$ ]] || base=""
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "shards=$(seq "$([ -n "$base" ] && echo 6 || echo 20)" | jq -sc .)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      BASE: ${{ needs.plan.outputs.base }}
+      SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: needs.plan.outputs.base != ''
+        with:
+          ref: ${{ needs.plan.outputs.base }}
+          path: base
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: head/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 sharp@0.35.6 ffmpeg-static@5.3.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --only-shell chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+          echo "FFMPEG=$RUNNER_TEMP/pw/node_modules/ffmpeg-static/ffmpeg" >> "$GITHUB_ENV"
+      - run: |
+          for d in base head; do if [ -d $d ]; then (cd $d && pnpm install --frozen-lockfile && pnpm site:build); fi; done
+      - name: Draw the new and changed cases
+        run: |
+          mkdir -p media
+          : > media/removed.txt
+          if [ -n "$BASE" ]; then
+            STAGES=all node head/tools/shots-diff.mjs base/apps/standalone/dist head/apps/standalone/dist diff
+            jq -r '.removed[]' diff/summary.json > media/removed.txt
+            ids=$(jq -r '.added[], .changed[]' diff/summary.json)
+            [ -z "$ids" ] || node head/tools/media.mjs head/apps/standalone/dist media $ids
+          else
+            node head/tools/media.mjs head/apps/standalone/dist media
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-${{ matrix.shard }}
+          path: media
+          compression-level: 0
+          retention-days: 1
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: media-*
+          path: parts
+      - name: Store the files outside any branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git config --global http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          tools/media-publish.sh parts "https://github.com/$REPO.git" "$SHA"
