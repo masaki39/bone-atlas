@@ -25,7 +25,7 @@ const one = (name, args) =>
     p.on("close", (code) => {
       console.log(`${code === 0 ? "ok  " : "FAIL"} ${name} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
       if (code !== 0) console.log(out);
-      else if (name === "cdn:build" && out.includes("updated")) console.log("     cdn/bone-atlas.js changed: commit it");
+      else if (name === "cdn:build" && out.includes("updated")) console.log("     cdn/bone-atlas.js or apps/demo/content.sha256 changed: commit it");
       else if (name === "test") console.log(out.match(/^\s*Tests .*$/m)?.[0] ?? "");
       resolve(code === 0);
     });

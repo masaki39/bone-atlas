@@ -121,7 +121,7 @@ pnpm assets:build      # assets/models と assets/manifest.json を再生成 (�
 pnpm assets:build --structures   # 大血管・後頭骨・胸骨など (`STRUCTURES`) だけを作り直す (数秒)
 pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/debug/ へ
 pnpm --filter ./packages/core build   # npm 用ビルド (dist/)
-pnpm cdn:build         # cdn/bone-atlas.js を作り直す (pnpm check でも走る。変わったら同じコミットに入れる。CI が古いままだと落とす)
+pnpm cdn:build         # cdn/bone-atlas.js を作り直す (pnpm check でも走る。`docs/sources.md` だけを直したときも走らせる。本番の更新の印 `apps/demo/content.sha256` も書く。変わったら同じコミットに入れる。CI が古いままだと落とす)
 pnpm docs:scenarios    # docs/scenarios.md を作り直す (シナリオを足したとき。cdn:build のあと)
 node tools/cdn.mjs --pack DIR   # アーティファクトやオフライン用に bone-atlas.js と data.js を DIR へ
 pnpm pack:dry          # 配布物の中身を確認
