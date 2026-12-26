@@ -2,6 +2,7 @@
 //   node tools/cdn.mjs           作り直す
 //   node tools/cdn.mjs --check   いまのソースと違っていれば失敗する (CI 用。書き換えない)
 //   node tools/cdn.mjs --pack DIR   ネットワークを使えない場所用に、bone-atlas.js と data.js を DIR に出す (pnpm install は要らない)
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -10,6 +11,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = new URL("../", import.meta.url);
 const path = (p) => fileURLToPath(new URL(p, root));
 const OUT = path("cdn/bone-atlas.js");
+// サイトの中身 (症例・出典・モデル) の印。apps/demo の中が 1 つも変わらないと、Vercel が「Not affected」として本番を更新しないことがある。
+// landmarks.manual.json は /editor がこのファイルなしで main に書くので、入れない
+const STAMP = path("apps/demo/content.sha256");
+const contentHash = (js) => ["docs/sources.md", "assets/manifest.json"].reduce((h, p) => h.update(readFileSync(path(p))), createHash("sha256").update(js)).digest("hex") + "\n";
 
 /** manifest・モデル・手動修正を 1 つのスクリプト (window.BONE_ATLAS_DATA) にする。 */
 export function dataScript() {
@@ -49,15 +54,24 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else {
     const js = await bundle();
     const same = existsSync(OUT) && readFileSync(OUT, "utf8") === js;
+    const stamp = contentHash(js);
+    const stamped = existsSync(STAMP) && readFileSync(STAMP, "utf8") === stamp;
     if (mode === "--check") {
+      if (!stamped) {
+        console.error("apps/demo/content.sha256 is out of date. Run `pnpm cdn:build` and commit it.");
+        process.exitCode = 1;
+      }
       if (!same) {
         console.error("cdn/bone-atlas.js is out of date. Run `pnpm cdn:build` and commit it.");
         process.exitCode = 1;
       }
-    } else if (!same) {
-      mkdirSync(path("cdn"), { recursive: true });
-      writeFileSync(OUT, js);
-      console.log("updated cdn/bone-atlas.js: commit it");
+    } else {
+      if (!same) {
+        mkdirSync(path("cdn"), { recursive: true });
+        writeFileSync(OUT, js);
+      }
+      if (!stamped) writeFileSync(STAMP, stamp);
+      if (!same || !stamped) console.log("updated cdn/bone-atlas.js or apps/demo/content.sha256: commit it");
     }
   }
 }
