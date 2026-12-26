@@ -110,6 +110,7 @@ Pictures and videos have fixed URLs too, ready for PowerPoint or a web page (the
 - `/media/<id>/<phase>.png` one stage, 1920x1080; `<phase>-clear.png` with a transparent background. `<phase>` is `before`, `after` or the number in `stages` ([example](https://bone-atlas.masaki39.net/media/pso/after.png))
 - `/media/<id>/animation.mp4` from before to after, 1280x720 H.264, stopping at every stage
 - Add `.ja` before the extension for Japanese labels. The case's JSON lists all of them
+- The part a case is about always fits in the center square, so pictures can be cropped to it and put side by side. Write the credits on the slide when the crop cuts them off
 
 IDs, URLs and field names stay the same; `schemaVersion` goes up if a field ever changes. In JavaScript, `scenarioRecord(SCENARIO_BY_ID.pso)` returns the same data.
 

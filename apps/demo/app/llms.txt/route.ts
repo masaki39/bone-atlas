@@ -35,7 +35,7 @@ ${embedCode("pso")}
   - ${SITE}/media/pso/after.png: one stage, 1920x1080 PNG on a dark background. The name is the stage's \`phase\` in the JSON (\`before\`, \`after\`, or a number for a step in between).
   - ${SITE}/media/pso/after-clear.png: the same with a transparent background.
   - ${SITE}/media/pso/animation.mp4: before to after, 1280x720 H.264 without sound, stopping at every stage (\`video.stops\` has the times).
-  - \`.ja\` before the extension (\`after.ja.png\`, \`animation.ja.mp4\`) gives Japanese labels. For PowerPoint, download the files and insert them; do not link to them. A 404 means the files of a new case are still being made: use the embed or another case.
+  - \`.ja\` before the extension (\`after.ja.png\`, \`animation.ja.mp4\`) gives Japanese labels. For PowerPoint, download the files and insert them; do not link to them. To put stages side by side, crop each picture to its center square (python-pptx: \`crop_left = crop_right = 0.21875\`): the part the case is about always fits in it. The credit line is at the bottom left, so after cropping write both credits on the slide. A 404 means the files of a new case are still being made: use the embed or another case.
 - Full guide: ${REPO_URL}#readme. JavaScript API: ${REPO_URL}/blob/main/packages/core/README.md
 
 License: case text, pictures and videos are CC BY 4.0 (commercial use allowed); code is MIT. Keep both credits visible:

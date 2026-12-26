@@ -12,6 +12,10 @@ on:
         description: すべての症例を描き直す
         type: boolean
         default: false
+      cases:
+        description: 見た目が変わっていなくても描き直す症例の ID (空白で区切る)
+        type: string
+        default: ""
 permissions: {}
 # 描いている間に次が入ったら待つ (待つのは最後の 1 回だけ。前に描いたコミットから比べるので、抜けはない)
 concurrency:
@@ -47,6 +51,7 @@ jobs:
     env:
       BASE: ${{ needs.plan.outputs.base }}
       SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+      CASES: ${{ inputs.cases }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -65,8 +70,11 @@ jobs:
         with:
           node-version: 24
       - run: |
-          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 sharp@0.35.6 ffmpeg-static@5.3.0
+          npm install --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 sharp@0.35.6 ffmpeg-static@5.3.0 @expo-google-fonts/noto-sans-jp@0.4.4
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --only-shell chromium
+          # 日本語のラベル用の書体 (実行環境には入っていない)
+          mkdir -p ~/.fonts && find "$RUNNER_TEMP/pw/node_modules/@expo-google-fonts/noto-sans-jp" \( -name "*_400Regular.ttf" -o -name "*_600SemiBold.ttf" -o -name "*_700Bold.ttf" \) -exec cp {} ~/.fonts/ \;
+          fc-cache -f && fc-list :lang=ja | grep -q .
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
           echo "FFMPEG=$RUNNER_TEMP/pw/node_modules/ffmpeg-static/ffmpeg" >> "$GITHUB_ENV"
       - run: |
@@ -78,7 +86,8 @@ jobs:
           if [ -n "$BASE" ]; then
             STAGES=all node head/tools/shots-diff.mjs base/apps/standalone/dist head/apps/standalone/dist diff
             jq -r '.removed[]' diff/summary.json > media/removed.txt
-            ids=$(jq -r '.added[], .changed[]' diff/summary.json)
+            extra=$(tr -s ' ' '\n' <<< "$CASES" | { grep -E '^[a-z0-9-]+$' || true; } | awk -v i="${SHARD%/*}" -v n="${SHARD#*/}" 'NR % n == i - 1')
+            ids=$({ jq -r '.added[], .changed[]' diff/summary.json; echo "$extra"; } | sed '/^$/d' | sort -u)
             [ -z "$ids" ] || node head/tools/media.mjs head/apps/standalone/dist media $ids
           else
             node head/tools/media.mjs head/apps/standalone/dist media
