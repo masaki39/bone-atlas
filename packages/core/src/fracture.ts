@@ -1255,6 +1255,44 @@ export function herringFemur(side: Side, group: HerringGroup): FractureSpec {
   };
 }
 
+export type WaldenstromStage = "Ia" | "Ib" | "IIa" | "IIb" | "IIIa" | "IIIb" | "IV";
+/** 新しい骨の色 (IIIa: まだ薄い骨、IIIb: しっかりした骨) */
+export const NEW_BONE_TINT = { IIIa: "#d3e6b4", IIIb: "#8fbf6b" } as const;
+interface WaldenstromShape { loss: number; lateral: number; widen: number; /** 骨端の割れ目の位置 (外側の端 0 〜 内側の端 1) */ cuts: number[]; /** 柱ごとの上の面の高さ (骨頭の中心から mm)。null は骨頭の面のまま */ tops?: (number | null)[]; /** 外側から新しい骨に置き換わった幅の割合 */ fresh?: number }
+/** ペルテス病の病期 (改訂 Waldenström 分類) ごとの骨端の形。量はすべて推定 */
+export const WALDENSTROM: Record<WaldenstromStage, WaldenstromShape> = {
+  Ia: { loss: 0, lateral: 0, widen: 0, cuts: [] },
+  Ib: { loss: 0.12, lateral: 0.02, widen: 0.02, cuts: [] },
+  IIa: { loss: 0.14, lateral: 0.03, widen: 0.04, cuts: [0.42] },
+  IIb: { loss: 0.2, lateral: 0.04, widen: 0.08, cuts: [0.24, 0.42, 0.6, 0.79], tops: [null, 13.5, null, 11.5, null] },
+  IIIa: { loss: 0.22, lateral: 0.04, widen: 0.1, cuts: [0.24, 0.42, 0.6, 0.79], tops: [null, 12.5, null, 11, null], fresh: 0.24 },
+  IIIb: { loss: 0.23, lateral: 0.04, widen: 0.14, cuts: [0.62, 0.8], tops: [null, 12.5, null], fresh: 0.62 },
+  IV: { loss: 0.24, lateral: 0.04, widen: 0.18, cuts: [] },
+};
+/** 病期がなければ正常な骨端 */
+export function waldenstromFemur(side: Side, stage?: WaldenstromStage): FractureSpec {
+  const { loss, lateral, widen, cuts, tops = [], fresh = 0 } = WALDENSTROM[stage ?? "Ia"];
+  const past = (f: number, gap = 0): CutPlane => ({ n: [1, 0, 0], k: HEAD_CENTER[0] + 23 - 46 * f - gap });
+  const looks = (end: number): Partial<FragmentSpec> =>
+    !stage || stage === "IV" ? {} : end <= fresh ? { tint: NEW_BONE_TINT[stage as "IIIa" | "IIIb"] } : { material: "necrotic" };
+  const columns = [...cuts, 1].flatMap((f, i): FragmentSpec[] => {
+    const last = i === cuts.length;
+    const inside = last ? [] : [past(f)];
+    const top = tops[i];
+    return [
+      ...(top != null ? [{ planes: [...inside, { n: [0, 1, 0] as Local, k: HEAD_CENTER[1] + top }], removed: true }] : []),
+      { planes: inside, ...looks(f) },
+      ...(last ? [] : [{ planes: [past(f, PILLAR_GAP)], removed: true }]),
+    ];
+  });
+  return {
+    bone: `femur_${side}`,
+    flatten: { center: HEAD_CENTER, base: -8, loss, lateral, widen, amount: 1 },
+    // 正常と治癒では、成長軟骨の所に切り口の線が出ないように分けない
+    fragments: stage && stage !== "IV" ? [{ planes: PHYSIS }, ...columns] : columns,
+  };
+}
+
 /** 軟骨の下の骨折 (三日月形の線) の、前の縁から数えた角度の範囲 (度。0 が前、90 が上)。骨端の弧 150° に対して A は 40%、B は 80% (推定) */
 export const SALTER_THOMPSON = { start: 15, arc: 150, A: 0.4, B: 0.8 } as const;
 export const SUBCHONDRAL_TINT = "#e0453a";
