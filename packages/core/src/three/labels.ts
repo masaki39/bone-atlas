@@ -15,6 +15,8 @@ export interface LabelBox {
   cy: number;
   /** 点が画面の外に出ても端に残す (進入路の名前など)。false なら点と一緒に画面の外へ出ていく */
   pin?: boolean;
+  /** 点が画面の外に出ても、ラベル 1 枚分までは端に残す (計測の値。点が枠のすぐ外にあるだけで数値が切れるのを防ぐ) */
+  linger?: boolean;
   /** ほかのラベルと重なったら上下にずらす。false なら動かさない (ランドマーク名) */
   avoid?: boolean;
 }
@@ -25,19 +27,20 @@ const EDGE = 4;
 const GAP = 2;
 
 /** start から size の幅を [0, total] に収める。点 p が外に出た分はそのままずらして、急に消えないようにする。 */
-function clampSpan(start: number, size: number, total: number, p: number, pin: boolean): number {
+function clampSpan(start: number, size: number, total: number, p: number, l: LabelBox): number {
   const max = Math.max(EDGE, total - size - EDGE);
   const s = Math.min(Math.max(start, EDGE), max);
-  if (pin) return s;
-  return s + (p < 0 ? p : p > total ? p - total : 0);
+  if (l.pin) return s;
+  const slack = l.linger ? size : 0;
+  return s + Math.min(0, p + slack) + Math.max(0, p - total - slack);
 }
 
 /** 各ラベルの左上の座標 (px)。先にあるものほど元の位置に残る。 */
 export function layoutLabels(labels: LabelBox[], width: number, height: number): { left: number; top: number }[] {
   const placed: { left: number; top: number; w: number; h: number }[] = [];
   return labels.map((l) => {
-    const left = clampSpan(l.x - l.cx * l.w, l.w, width, l.x, !!l.pin);
-    const top0 = clampSpan(l.y - l.cy * l.h, l.h, height, l.y, !!l.pin);
+    const left = clampSpan(l.x - l.cx * l.w, l.w, width, l.x, l);
+    const top0 = clampSpan(l.y - l.cy * l.h, l.h, height, l.y, l);
     if (!l.avoid) return { left, top: top0 };
     const column = placed.filter((p) => left < p.left + p.w + GAP && p.left < left + l.w + GAP);
     const free = (top: number) => column.every((p) => top >= p.top + p.h + GAP || p.top >= top + l.h + GAP);

@@ -11,10 +11,12 @@ import type { Vec3 } from "./types";
 export function refineMesh(g: BoneGeometry, inside: (p: Vec3, half: number) => boolean, maxEdge: number, parents?: number[]): { positions: Float32Array; index: Uint32Array } {
   const P = Array.from(g.positions);
   let tris = Array.from(g.index);
+  // どの辺も割らなかった三角形。辺だけで決まるので、次の回も割れない
+  const done: number[] = [];
   for (let pass = 0; pass < 8; pass++) {
-    const mids = new Map<string, number>();
+    const mids = new Map<number, number>();
     const mid = (a: number, b: number): number => {
-      const key = a < b ? `${a},${b}` : `${b},${a}`;
+      const key = a < b ? a * 2 ** 26 + b : b * 2 ** 26 + a;
       const known = mids.get(key);
       if (known !== undefined) return known;
       const [p, q] = [a * 3, b * 3];
@@ -34,7 +36,7 @@ export function refineMesh(g: BoneGeometry, inside: (p: Vec3, half: number) => b
       const v = [tris[i], tris[i + 1], tris[i + 2]];
       const m = [mid(v[0], v[1]), mid(v[1], v[2]), mid(v[2], v[0])];
       const n = m.filter((x) => x >= 0).length;
-      if (!n) next.push(...v);
+      if (!n) done.push(v[0], v[1], v[2]);
       else if (n === 3) next.push(v[0], m[0], m[2], m[0], v[1], m[1], m[2], m[1], v[2], m[0], m[1], m[2]);
       else if (n === 1) {
         const k = m.findIndex((x) => x >= 0);
@@ -48,8 +50,8 @@ export function refineMesh(g: BoneGeometry, inside: (p: Vec3, half: number) => b
         next.push(ca, bc, c, a, b, bc, a, bc, ca);
       }
     }
-    if (next.length === tris.length) break;
     tris = next;
+    if (!tris.length) break;
   }
-  return { positions: new Float32Array(P), index: new Uint32Array(tris) };
+  return { positions: new Float32Array(P), index: new Uint32Array(done.concat(tris)) };
 }

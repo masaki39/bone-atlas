@@ -4902,7 +4902,8 @@ export class Implants {
     const c = v3(at);
     const p = new THREE.Vector3();
     const near = (x: ArrayLike<number>, r: number) => p.set(x[0], x[1], x[2]).distanceTo(c) < r;
-    const fine = refineMesh(g, (x) => near(x, radius + (facing ? 14 : 4)), 0.3);
+    // 塗る範囲にかかる辺だけを割る。広い範囲は、縁のぎざぎざが同じに見える粗さにとどめる (細かすぎると描き始めに数秒固まる)
+    const fine = refineMesh(g, (x, half) => near(x, radius + 1 + half), Math.max(0.3, radius / 25));
     const src = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(fine.positions, 3)).setIndex([...Array.from(fine.index)]);
     src.computeVertexNormals();
     const [P, N] = ["position", "normal"].map((x) => src.getAttribute(x).array);

@@ -1,7 +1,7 @@
 // main と PR で全シナリオを描き比べ、見た目が変わったものだけを画像にする (.github/workflows/shots.yml が使う)。
 //   node tools/shots-diff.mjs BASE_DIST HEAD_DIST OUT
 // SHARD=1/3 のように書くと、症例を 3 つに分けた 1 つ目だけを描く (何台かで手分けする)。
-// STAGES=all と書くと、前と後だけでなく途中の段階も比べる (.github/workflows/media.yml が使う)。
+// STAGES=all と書くと、前と後だけでなく途中の段階も比べ、名前と段階の文字が変わった症例も挙げる (並べた 1 枚 all.png に入るため。.github/workflows/media.yml が使う)。
 // OUT に <id>.png (上が main、下が PR。左が前、右が後) と summary.json ({ changed, added, removed, shown }) を書く。
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
@@ -42,6 +42,14 @@ const shoot = async (page, id) => {
   return img;
 };
 
+/** 並べた 1 枚に入る文字 (英日の名前と段階)。STAGES=all のときだけ比べる */
+const words = (page, id) =>
+  page.evaluate((id) => {
+    const s = window.BoneAtlas.scenarioRecord(window.BoneAtlas.SCENARIO_BY_ID[id]);
+    return JSON.stringify([s.name, s.classification, s.stages]);
+  }, id);
+const reworded = async (pair, id) => process.env.STAGES === "all" && (await words(pair.base, id)) !== (await words(pair.head, id));
+
 const sheet = await browser.newPage({ viewport: { width: SIZE[0] * 2, height: SIZE[1] * 2 } });
 await sheet.evaluate(() => {
   const pixels = async (b64) => {
@@ -66,7 +74,7 @@ await Promise.all(
       const [b, a] = await Promise.all([old.includes(id) ? shoot(pair.base, id) : null, shoot(pair.head, id)]);
       if (b) {
         const d = b.length !== a.length ? [1] : await Promise.all(a.map((_, i) => (b[i] === a[i] ? 0 : sheet.evaluate(([x, y]) => window.share(x, y), [b[i], a[i]]))));
-        if (Math.max(...d) < SHARE) continue;
+        if (Math.max(...d) < SHARE && !(await reworded(pair, id))) continue;
       }
       found.set(id, [b, a]);
     }

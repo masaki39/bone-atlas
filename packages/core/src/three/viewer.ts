@@ -1201,6 +1201,9 @@ export class AtlasViewer {
     }
   }
 
+  /** 骨ごとの、最後に細かく割った面。動きの間は割る範囲が変わらないので、コマごとに割り直さない */
+  private readonly fineBones = new Map<string, { key: string; from: Float32Array; positions: Float32Array; index: Uint32Array; normals: Float32Array }>();
+
   /** 四肢の骨を骨折面で切り、骨片ごとに分ける。骨折がなければ false。 */
   private buildFragments(id: string, full: THREE.Mesh, rest: Float32Array): boolean {
     const spec = this.fractures.find((x) => x.bone === id);
@@ -1213,11 +1216,17 @@ export class AtlasViewer {
       const bump = spec.bump?.fine ? spec.bump : spec.hollow ? { center: spec.hollow.near.center, radius: spec.hollow.near.radius / 1.6 } : spec.waist ? { center: spec.waist.at, radius: spec.waist.half } : spec.neck ? { center: add(spec.neck.pivot, scale(spec.neck.dir, (spec.neck.from + spec.neck.to) / 2)), radius: 18 } : spec.bend?.fine ? { center: [0, (spec.bend.from + spec.bend.to) / 2, 0] as [number, number, number], radius: (spec.bend.from - spec.bend.to) / 2 } : null; // 面を細かく割る範囲
       if (bump) {
         const centers = [bump.center ?? ([0, 0, 0] as [number, number, number]), ...(spec.bump?.fine && spec.bump.twin ? [spec.bump.twin.center] : [])].map((x) => fromLocal(f, x));
-        const parents: number[] = [];
-        ({ positions: rest, index } = refineMesh({ positions: rest, index }, (p, half) => Math.min(...centers.map((c) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]))) - (half > bump.radius ? half : 0) < 1.6 * bump.radius, 1, parents));
-        const n = Array.from(normals);
-        for (let i = 0; i < parents.length; i += 2) for (let k = 0; k < 3; k++) n.push(n[parents[i] * 3 + k] + n[parents[i + 1] * 3 + k]);
-        normals = n;
+        const key = JSON.stringify([centers, bump.radius]);
+        let fine = this.fineBones.get(id);
+        if (fine?.key !== key || fine.from !== rest) {
+          const parents: number[] = [];
+          const mesh = refineMesh({ positions: rest, index }, (p, half) => Math.min(...centers.map((c) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]))) - (half > bump.radius ? half : 0) < 1.6 * bump.radius, bump.radius > 60 ? 2 : 1, parents); // 骨幹の全長のように広い範囲は 2 mm で足りる
+          const n = Array.from(normals);
+          for (let i = 0; i < parents.length; i += 2) for (let k = 0; k < 3; k++) n.push(n[parents[i] * 3 + k] + n[parents[i + 1] * 3 + k]);
+          fine = { key, from: rest, ...mesh, normals: Float32Array.from(n) };
+          this.fineBones.set(id, fine);
+        }
+        ({ positions: rest, index, normals } = fine);
       }
       const src = rest;
       rest = new Float32Array(src.length);
@@ -1775,7 +1784,7 @@ export class AtlasViewer {
     const v = new THREE.Vector3();
     const screenX = (p: THREE.Vector3) => ((p.project(this.camera).x + 1) / 2) * width;
     const items: { el: HTMLElement; box: Parameters<typeof layoutLabels>[0][number] }[] = [];
-    const add = (obj: CSS2DObject, opts: { pin?: boolean; avoid?: boolean; cx?: number }) => {
+    const add = (obj: CSS2DObject, opts: { pin?: boolean; linger?: boolean; avoid?: boolean; cx?: number }) => {
       const el = obj.element;
       if (!el.isConnected || el.style.display === "none") return;
       const text = el.textContent ?? "";
@@ -1786,7 +1795,7 @@ export class AtlasViewer {
       }
       const x = screenX(v.setFromMatrixPosition(obj.matrixWorld));
       const y = ((1 - v.y) / 2) * height;
-      items.push({ el, box: { x, y, w: size.w, h: size.h, cx: opts.cx ?? obj.center.x, cy: obj.center.y, pin: opts.pin, avoid: opts.avoid } });
+      items.push({ el, box: { x, y, w: size.w, h: size.h, cx: opts.cx ?? obj.center.x, cy: obj.center.y, pin: opts.pin, linger: opts.linger, avoid: opts.avoid } });
     };
     for (const l of this.implants?.labels ?? []) add(l, { pin: true, avoid: true });
     for (const l of [...(this.soft?.labels ?? []), ...(this.structures?.labels ?? [])]) add(l, { avoid: true });
@@ -1796,7 +1805,7 @@ export class AtlasViewer {
         const dx = screenX(v.setFromMatrixPosition(l.obj.matrixWorld)) - screenX(this.root.localToWorld(v.copy(l.away)));
         cx = 0.5 - 0.5 * THREE.MathUtils.clamp(dx / 30, -1, 1);
       }
-      add(l.obj, { avoid: true, cx });
+      add(l.obj, { linger: true, avoid: true, cx });
     }
     for (const m of this.markers.values()) for (const c of m.children) if (c instanceof CSS2DObject) add(c, {});
     layoutLabels(items.map((i) => i.box), width, height).forEach(({ left, top }, i) => {
