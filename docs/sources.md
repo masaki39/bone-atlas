@@ -567,7 +567,7 @@
 | 再置換のあとの脱臼 | 1.2〜12% (モジュラー型のステムの総説) | 一致 (全文) | [PMC10929368](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929368) | `revision-hip-arthroplasty` |
 | 手関節のガングリオンの部位 | 60〜80% が背側。背側のものは舟状月状骨靱帯の所から出ることが多い | 一致 (全文) | [PMC9812920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812920)、[PMC13839588](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839588) | `ganglion-excision` `dorsal-wrist-ganglion` |
 | ガングリオンの年齢・性別、自然に消える割合 | 20〜40 歳代の女性に多い。49% が自然に消える | 自然に消える割合は一致 (全文、およそ半分)。年齢と性別は検索結果の要約 | [PMC2682407](https://pmc.ncbi.nlm.nih.gov/articles/PMC2682407)、[PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) | `dorsal-wrist-ganglion` |
-| ガングリオンの再発率 | 吸引 7〜72%、切開 6〜41%、関節鏡 0〜16% | 一致 (検索結果の要約) | [PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) | `ganglion-excision` |
+| ガングリオンの再発率 | 吸引 7〜72%、切開 6〜41%、関節鏡 0〜16% | 幅は検索結果の要約。まとめた解析の値 (関節鏡 6%・切開 21%・吸引 59%) は、引用した論文の全文で確認し、順番は合っている | [PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899)・[PMC9812920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812920) | `ganglion-excision` |
 | 先天性脛骨偽関節の頻度 | 出生 14〜25 万に 1 | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511)、[PMC10997800](https://pmc.ncbi.nlm.nih.gov/articles/PMC10997800) | `congenital-tibial-pseudarthrosis` `congenital-pseudarthrosis-surgery` |
 | 先天性脛骨偽関節の手術の成績 | 骨癒合は平均 72% (21〜100%)。全例が癒合した報告でも再骨折 40% | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511) | `congenital-pseudarthrosis-surgery` |
 | 後内側への弯曲の自然経過 | 最初の数年で自然に良くなるが、38 人中 20 人 (53%) は残った変形や脚長差で手術の適応になった | 一致 (全文)。はじめは良くなることだけを書いていたので 2026-12-25 に直した | [PMC5902754](https://pmc.ncbi.nlm.nih.gov/articles/PMC5902754/)・[PMC7334844](https://pmc.ncbi.nlm.nih.gov/articles/PMC7334844/) | `congenital-tibial-pseudarthrosis` `congenital-pseudarthrosis-surgery` |
@@ -698,12 +698,12 @@
 | 嚢胞のある偽腫瘍 | 縮むのが遅く、3 か月で変わらなくても 1 年で縮む | 一致 (全文) | [PMC12518895](https://pmc.ncbi.nlm.nih.gov/articles/PMC12518895) | `retro-odontoid-pseudotumor-fusion` |
 | 中心性脊髄損傷の頻度と症状 | 不全損傷でもっとも多い。脚より腕と手が強く麻痺し、排尿の障害を伴う | 一致 (全文) | [PMC13636362](https://pmc.ncbi.nlm.nih.gov/articles/PMC13636362) | `central-cord-injury` |
 | 中心性脊髄損傷の起こり方 | 過伸展で、前の骨棘と後ろのたわんだ黄色靱帯にはさまれる | 一致 (全文) | [PMC4431046](https://pmc.ncbi.nlm.nih.gov/articles/PMC4431046) | `central-cord-injury` |
-| 24 時間以内の除圧 | 腕の運動の回復がよい (186 人の比較) | 検索の要約で確認 | [PMC9520438](https://pmc.ncbi.nlm.nih.gov/articles/PMC9520438) | `central-cord-injury` |
+| 24 時間以内の除圧 | 腕の運動の回復がよい (186 人の比較) | 186 人の値は検索の要約。別の総説 (全文) では、24 時間以内は麻痺の重い群 (AIS C) で運動の点が 9.5 点高く、軽い群 (D) では差がはっきりしない | [PMC9520438](https://pmc.ncbi.nlm.nih.gov/articles/PMC9520438)・[PMC13848122](https://pmc.ncbi.nlm.nih.gov/articles/PMC13848122) | `central-cord-injury` |
 | 高齢者の早い手術 | 神経の回復に差がなかった (日本の多施設研究) | 一致 (全文) | [PMC11571412](https://pmc.ncbi.nlm.nih.gov/articles/PMC11571412) | `central-cord-injury` |
 | 大腿骨頭の軟骨下脆弱性骨折の起こる人と MRI | 高齢の女性・骨粗鬆症。関節面に凸の、とぎれた低信号の線 | 一致 (全文) | [PMC9715932](https://pmc.ncbi.nlm.nih.gov/articles/PMC9715932) | `femoral-head-insufficiency-fracture` |
 | 体重をかけない期間 | 6〜8 週で治るものが多い | 一致 (全文) | [PMC7195931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7195931) | `femoral-head-insufficiency-fracture` |
 | はじめからつぶれていた割合と、人工股関節になった割合 | 31 関節中 13 関節と 15 関節 | 一致 (全文) | [PMC3991806](https://pmc.ncbi.nlm.nih.gov/articles/PMC3991806) | `femoral-head-insufficiency-fracture` |
-| 骨頭壊死と軟骨下脆弱性骨折の線の形 | 壊死の境は関節面に対して凹、脆弱性骨折は凸 (例外あり) | 検索の要約で確認 | [PMC4596207](https://pmc.ncbi.nlm.nih.gov/articles/PMC4596207) | `femoral-head-insufficiency-fracture` `femoral-head-osteonecrosis` |
+| 骨頭壊死と軟骨下脆弱性骨折の線の形 | 壊死の境は関節面に対して凹、脆弱性骨折は凸 (例外あり) | 脆弱性骨折が凸、壊死がなめらかな線で区切られることは一致 (全文 2 本)。凹の例外があることも引用文献にある。壊死の「凹」は検索の要約 | [PMC4596207](https://pmc.ncbi.nlm.nih.gov/articles/PMC4596207)・[PMC7195931](https://pmc.ncbi.nlm.nih.gov/articles/PMC7195931)・[PMC8506166](https://pmc.ncbi.nlm.nih.gov/articles/PMC8506166) | `femoral-head-insufficiency-fracture` `femoral-head-osteonecrosis` |
 | 距骨の壊死の原因・病期・治療 | 距骨頸部骨折のあとが多い。Ficat–Arlet の I・II 期は関節を残し、III・IV 期は固定か置換 | 一致 (全文) | [PMC11509827](https://pmc.ncbi.nlm.nih.gov/articles/PMC11509827) | `talar-osteonecrosis` |
 | 人工距骨の作り方と術後 | 健側の CT から 4〜5 週で作る。歩けるギプスを 3 週 | 一致 (全文) | [PMC7111156](https://pmc.ncbi.nlm.nih.gov/articles/PMC7111156) | `total-talar-replacement` |
 | 人工距骨の成績 | 55 足関節で JSSF が 42.2 点から 89.1 点 | 一致 (別の論文の全文にある引用で確認) | [PMC9929920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9929920) | `total-talar-replacement` |
@@ -746,7 +746,7 @@
 | 遠位橈尺関節症の症状とはじめの治療 | 動かすときの痛み・握力の低下。装具・薬・注射・リハビリ | 検索の要約で確認 (全文は読めていない) | [PMC9904983](https://pmc.ncbi.nlm.nih.gov/articles/PMC9904983) | `druj-osteoarthritis` |
 | 結核性脊椎炎の頻度と部位 | 骨と関節の結核の約 50%。胸腰椎に多い | 一致 (全文) | [PMC11658241](https://pmc.ncbi.nlm.nih.gov/articles/PMC11658241) | `spinal-tuberculosis` `spinal-tuberculosis-debridement` |
 | 同 椎間板が残りやすい理由 | たんぱく質を溶かす酵素を持たない。初期は化膿性より椎間板が保たれる | 一致 (全文) | [PMC3996349](https://pmc.ncbi.nlm.nih.gov/articles/PMC3996349)・[PMC4461740](https://pmc.ncbi.nlm.nih.gov/articles/PMC4461740) | `spinal-tuberculosis` |
-| 同 MRI での化膿性との違い | 境目のはっきりした傍脊椎の信号、薄くなめらかな膿瘍の壁。1 つの所見では決められない | 前半は一致 (全文)、後半は検索の要約で確認 | [PMC10487270](https://pmc.ncbi.nlm.nih.gov/articles/PMC10487270)・[PMC13511338](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511338) | `spinal-tuberculosis` |
+| 同 MRI での化膿性との違い | 境目のはっきりした傍脊椎の信号、薄くなめらかな膿瘍の壁。1 つの所見では決められない | 一致 (全文 2 本) | [PMC10487270](https://pmc.ncbi.nlm.nih.gov/articles/PMC10487270)・[PMC13511338](https://pmc.ncbi.nlm.nih.gov/articles/PMC13511338) | `spinal-tuberculosis` |
 | 同 手術の適応 | 保存治療で取れない強い痛み、脊髄・神経の障害、大きな冷膿瘍、続く感染、後弯、不安定性 | 一致 (全文) | [PMC11658241](https://pmc.ncbi.nlm.nih.gov/articles/PMC11658241) | `spinal-tuberculosis` `spinal-tuberculosis-debridement` |
 | 同 手術の前の抗結核薬 | 緊急の例を除き、多くの研究で 2 週間以上 | 一致 (全文) | [PMC10867033](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867033) | `spinal-tuberculosis-debridement` `spinal-tuberculosis` |
 | 同 進入路の違い | 後弯の矯正率で明らかに優れた方法はない | 一致 (全文) | [PMC10867033](https://pmc.ncbi.nlm.nih.gov/articles/PMC10867033) | `spinal-tuberculosis-debridement` `spinal-tuberculosis` |
@@ -1014,7 +1014,7 @@
 | 内側上顆炎で傷む場所 | 円回内筋と橈側手根屈筋の付け根。圧痛は上顆の中央から 5 mm 遠位・前 | 一致 (全文) | [PMC7097873](https://pmc.ncbi.nlm.nih.gov/articles/PMC7097873)、[PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455) | `medial-epicondylitis` `flexor-origin-debridement` |
 | 内側上顆炎の保存治療 | 1 型で約 90% が改善 | 一致 (全文) | [PMC7097873](https://pmc.ncbi.nlm.nih.gov/articles/PMC7097873) | `medial-epicondylitis` `flexor-origin-debridement` |
 | 内側上顆炎の手術の合併症 | 17 研究 442 人で 3.1% | 一致 (全文) | [PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455) | `flexor-origin-debridement` |
-| 2 列での縫着の成績 | 31/33 (94%) | 検索の要約で確認 (全文は読めていない) | [PMC6928541](https://pmc.ncbi.nlm.nih.gov/articles/PMC6928541) | `flexor-origin-debridement` |
+| 2 列での縫着の成績 | 31/33 (94%) | 一致 (全文)。**修正**: 「33 人」を「33 肘」に直した | [PMC6928541](https://pmc.ncbi.nlm.nih.gov/articles/PMC6928541) | `flexor-origin-debridement` |
 | 尺骨神経の障害と成績 | 差がないという総説と、落ちるという報告がある | 一致 (全文) | [PMC12400455](https://pmc.ncbi.nlm.nih.gov/articles/PMC12400455)、[PMC3435941](https://pmc.ncbi.nlm.nih.gov/articles/PMC3435941) | `flexor-origin-debridement` `medial-epicondylitis` |
 | 正中神経と円回内筋の頭の関係 | 50 肢で、2 つの頭の間 74%、両方の頭の下 12%、上腕頭だけ 14% | 一致 (全文) | [PMC11764074](https://pmc.ncbi.nlm.nih.gov/articles/PMC11764074) | `pronator-syndrome` `pronator-release` `anterior-interosseous-palsy` |
 | 円回内筋症候群の保存治療 | 3〜6 か月。多くで改善 | 一致 (全文) | [PMC11764074](https://pmc.ncbi.nlm.nih.gov/articles/PMC11764074) | `pronator-release` `pronator-syndrome` |

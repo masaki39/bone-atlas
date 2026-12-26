@@ -98,4 +98,10 @@ describe("classificationLinks", () => {
       "paprosky-classification", "syndactyly", "thumb-hypoplasia-blauth-classification", "traynelis-classification",
     ]);
   });
+
+  it("writes the English text with US spelling", () => {
+    const uk = /\b\w*(tumour|colour|centre|fibre|haemat|oedema|anaesth|paediatr|(immob|mob|stab)ilis(e|ing|ation))\w*/i;
+    const found = SCENARIOS.flatMap((s) => JSON.stringify(s.text.en).match(uk)?.[0] ?? []);
+    expect(found).toEqual([]);
+  });
 });

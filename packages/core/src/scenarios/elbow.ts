@@ -1735,7 +1735,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     points: [
       "手術をしない治療を数か月続けても良くならないときに考える",
       "うしろを通る尺骨神経と、深い所にある内側側副靱帯を傷つけないようにする",
-      "取り除く範囲が広ければ、アンカーで腱を骨に縫い付ける。2 列に縫い付けた 33 人の報告では、31 人 (94%) の成績が良かった",
+      "取り除く範囲が広ければ、アンカーで腱を骨に縫い付ける。2 列に縫い付けた 33 肘の報告では、31 肘 (94%) の成績が良かった",
       "17 の研究 (442 人) をまとめた報告では、多くで機能が良くなり、合併症は 3.1%",
       "尺骨神経の障害が一緒にあると成績が落ちるかどうかは、報告によって違う",
       "質の高い比較試験は少なく、どの方法が良いかは決まっていない",
@@ -1755,7 +1755,7 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     en: { name: "Surgery for medial epicondylitis (left, debridement and repair)", summary: "The interval between the pronator teres and flexor carpi radialis is opened and the damaged tendon beneath is removed. The bone surface is freshened to encourage healing, and the remaining tendons are stitched together. The left elbow is seen from the front and slightly from the inner side.", points: [
         "Considered when several months of treatment without surgery have not helped",
         "The ulnar nerve behind and the ulnar collateral ligament beneath are protected",
-        "After a wide resection the tendon is fixed back to the bone with anchors. In a report of 33 double-row repairs, 31 (94%) did well",
+        "After a wide resection the tendon is fixed back to the bone with anchors. In a report of 33 elbows with double-row repair, 31 (94%) did well",
         "A review of 17 studies (442 patients) found better function in most and complications in 3.1%",
         "Reports differ on whether an accompanying ulnar nerve problem worsens the result",
         "High-quality trials are few, and no technique has been shown to be best",
