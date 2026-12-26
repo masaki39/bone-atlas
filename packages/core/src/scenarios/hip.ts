@@ -929,7 +929,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     name_ja: "大腿骨骨幹部骨折 (左、楔状の骨片あり)",
     name_en: "Femoral shaft fracture with a wedge fragment (left)",
     summary: "骨幹の中ほどが折れ、内側に楔状の第 3 骨片がある。近位の骨片は筋に引かれて屈曲・外転・外旋し、遠位は上へ引き上げられて脚が短くなる。",
-    points: ["若い人では交通事故や転落などの高エネルギー外傷で起こることが多い", "同じ側の頸部骨折を 2〜6% に合併し、見逃されやすい。股関節の画像も必ず確かめる", "出血が多くなりやすいので、全身の状態と、ほかの外傷の評価を先に行う"],
+    points: ["若い人では交通事故や転落などの高エネルギー外傷で起こることが多い", "同じ側の頸部骨折を 2〜6% に合併し、見逃されやすい。股関節の画像も必ず確かめる", "出血が多くなりやすい (この骨折だけの 53 人の推定で平均約 1.3 L)。全身の状態と、ほかの外傷の評価を先に行う"],
     groups: GROUPS,
     focus: SHAFT_FOCUS,
     view: "anterior",
@@ -942,7 +942,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Femoral shaft fracture with a wedge fragment (left)",
       summary: "The middle of the shaft is broken, with a third, wedge-shaped fragment on the medial side. Muscles pull the proximal fragment into flexion, abduction and external rotation, while the distal fragment is drawn upwards and the leg shortens.",
-      points: ["In younger people it usually follows high-energy trauma such as a traffic accident or a fall from a height", "A femoral neck fracture on the same side accompanies 2–6% and is easily missed, so always check images of the hip", "Blood loss can be large: assess the general condition and other injuries first"],
+      points: ["In younger people it usually follows high-energy trauma such as a traffic accident or a fall from a height", "A femoral neck fracture on the same side accompanies 2–6% and is easily missed, so always check images of the hip", "Blood loss can be large (an estimated mean of about 1.3 L in 53 people with this fracture alone): assess the general condition and other injuries first"],
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The level of the fracture, the size of the wedge and the displacement (proximal fragment 14° flexion, 8° abduction and 12° external rotation; 25 mm shortening) are chosen for illustration"],
