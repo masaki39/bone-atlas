@@ -1638,6 +1638,10 @@
 | Kuwada 分類の治療の裏付け | 目安どおりの治療の結果は、科学的に確かめられていない | 一致 (全文) | [PMC10858558](https://pmc.ncbi.nlm.nih.gov/articles/PMC10858558/) | `kuwada-classification` |
 | Lafosse 分類 | I〜V 型の範囲、骨頭の位置、脂肪変性 (V 型は 3 度以上とする論文と、3 度を超えるとする論文がある)。V 型は修復できないとして扱う論文がある | 一致 (全文)。2007 年の原著は未照合 | [PMC8811399](https://pmc.ncbi.nlm.nih.gov/articles/PMC8811399/) [PMC6334875](https://pmc.ncbi.nlm.nih.gov/articles/PMC6334875/) [PMC8811407](https://pmc.ncbi.nlm.nih.gov/articles/PMC8811407/) | `lafosse-classification` |
 | Kuwada・Lafosse の図の形 | 選んだ間隔、断裂の高さ、部分断裂の範囲、腱の引き込み、骨頭のずれ | 推定 | — | `kuwada-classification` `lafosse-classification` |
+| Crawford 分類 | どの型も前外側の曲がり。I 髄腔が保たれる、II 髄腔が細く皮質が厚い、III 嚢胞、IV 偽関節。I は経過がよいことが多く、III は早く折れやすい | 一致 (全文)。1986 年の原著は未照合 | [PMC3543877](https://pmc.ncbi.nlm.nih.gov/articles/PMC3543877/) | `crawford-classification` |
+| Dubberley 分類 | 1 小頭 (滑車の外側の縁を含むことがある)、2 小頭と滑車が 1 つ、3 別々。A・B はうしろの粉砕の有無。上の型ほど結果が悪い | 一致 (全文)。2006 年の原著は未照合 | [PMC10694941](https://pmc.ncbi.nlm.nih.gov/articles/PMC10694941/) | `dubberley-classification` |
+| Dubberley 3B 型の偽関節と、進入路 | 3B 型で偽関節 44% という報告の引用。内側への広がりと、うしろの粉砕が進入路を決める | 一致 (全文。割合は孫引き) | [PMC9637809](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637809/) | `dubberley-classification` |
+| Crawford・Dubberley の図の形 | 曲がりの角度と高さ、髄腔と嚢胞の大きさ、骨片の境目とずれ | 推定 | — | `crawford-classification` `dubberley-classification` |
 
 ## 作者が確認した推定値
 

@@ -1,3 +1,4 @@
+import { crawfordTibia, type CrawfordType } from "../fracture";
 import { ao34Fracture, type Ao34Type } from "../fracture";
 import { fraserFracture, type FraserType } from "../fracture";
 import { ciernyMaderTibia, type CiernyMaderType } from "../ciernyMader";
@@ -45,6 +46,9 @@ const TIBIAL_TORSION: SceneSpec = { soft: none, fractures: tibialTorsion("L", { 
 const SHANK = ["lateral_epicondyle_L", "medial_epicondyle_L", "lateral_malleolus_L", "medial_malleolus_L"];
 /** 下腿の骨延長と骨移送 (輪状の創外固定) */
 const FRAME_FOCUS = [...SHANK, "plantar_fascia1_5_L"];
+/** 先天性脛骨偽関節の Crawford 分類 (左)。前の半分を外して見る */
+const crawford = (type?: CrawfordType): SceneSpec => ({ soft: none, showResected: false, fractures: crawfordTibia("L", type) });
+const CRAWFORD_FOCUS = ["lateral_malleolus_L", "leg_fibula_back4_L", "leg_medial4_L"];
 /** 腓骨列欠損 (左)。前の外側から見る */
 const hemimelia = (type?: FibularType): SceneSpec => ({ soft: none, showResected: false, heading: 30, ...(type && { fractures: fibularHemimelia("L", type) }) });
 const RIGHT_LEG = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
@@ -1018,6 +1022,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Pseudarthrosis",
       assumptions: ["The extent and degree of thinning, the angles of the bow (14° frontal, 15° sagittal) and the level", "The size and shape of the fibrous tissue", "This is a disease of children, but adult bones are used"],
+    },
+  },
+  {
+    id: "crawford-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    classification: true,
+    name_ja: "Crawford 分類 (先天性脛骨偽関節、左)",
+    name_en: "Crawford classification of congenital pseudarthrosis of the tibia (left)",
+    summary: "先天性脛骨偽関節を、X 線で見た髄腔と骨の形で 4 つに分ける。どの型も脛骨が前外側に凸に曲がる。左の脛骨の前の半分を外して中を見た図で、赤が髄腔、青が嚢胞。",
+    points: ["I 型: 髄腔は保たれる。曲がりの頂点で皮質が厚くなることがある。骨折しないまま過ごす例もあり、経過はよいことが多い", "II 型: 髄腔が細くなり、皮質が厚くなる。骨梁の作られ方にも異常がある", "III 型: 嚢胞が目立つ。早く折れやすいので、早めの治療が要るとされる", "IV 型: 偽関節がある。腓骨にも偽関節を伴うことがある", "型は X 線の見た目で決めるもので、成長の間に骨折して偽関節になることがある"],
+    groups: GROUPS,
+    hidden: RIGHT_LEG,
+    focus: CRAWFORD_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: crawford(),
+    steps: () => ([1, 2, 3] as const).map(crawford),
+    after: crawford(4),
+    stepLabels: ["I 型: 髄腔あり", "II 型: 髄腔が細い", "III 型: 嚢胞", "IV 型: 偽関節"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型: 偽関節",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨のモデルに髄腔はないので、髄腔と見立てた帯に色を付けた。幅と、嚢胞の大きさ・位置", "曲がりの角度 (型の順に 14°・18°・20°・28°) と、I〜III 型を 3 か所で折り曲げた描き方", "皮質の厚み、IV 型の骨の端の細さとすき間 (3 mm)、曲がりの高さ (下 3 分の 1 の近く)", "大人の骨の形で描いた。実際は乳幼児から見つかる"],
+    en: {
+      name: "Crawford classification of congenital pseudarthrosis of the tibia (left)",
+      summary: "Congenital pseudarthrosis of the tibia is divided into four types by how the canal and the bone look on radiographs. In every type the tibia bows forward and outward. The front half of the left tibia is removed to show the inside: red is the marrow canal and blue is a cyst.",
+      points: ["Type I: the canal is preserved. The cortex may be thicker at the top of the bow. Some never fracture, and the outlook is usually good", "Type II: the canal is narrow and the cortex is thick. The trabecular pattern is also abnormal", "Type III: a cyst is the main finding. It tends to fracture early, so early treatment is advised", "Type IV: a pseudarthrosis is present, sometimes in the fibula as well", "The type is read from radiographs at one point in time; a bowed tibia can later fracture and fail to heal"],
+      steps: ["Type I: canal preserved", "Type II: narrow canal", "Type III: cyst", "Type IV: pseudarthrosis"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV: pseudarthrosis",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The bone model has no canal, so a colored band stands for it. Its width and the size and place of the cyst are chosen", "The bowing angles (14°, 18°, 20° and 28° in order of type). Types I to III are drawn with bends at three levels", "The thickness of the cortex, the tapering and the 3 mm gap in type IV, and the level of the bow (near the lower third)", "Drawn with an adult bone. The condition is usually found in infants and young children"],
     },
   },
   {
