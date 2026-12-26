@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByRegion, RELATED_BY_HAND, relatedScenarios, SEARCH_ALIASES, searchScenarios } from "../src/find";
+import { CLASSIFIES_BY_HAND, classificationLinks, groupByRegion, RELATED_BY_HAND, relatedScenarios, SEARCH_ALIASES, searchScenarios } from "../src/find";
 import { REGION_NAME, SCENARIO_BY_ID, SCENARIOS } from "../src/scenarios";
 
 const ids = (q: string) => searchScenarios(q).named.map((s) => s.id);
@@ -70,5 +70,29 @@ describe("relatedScenarios", () => {
     for (const s of SCENARIOS) for (const r of relatedScenarios(s.id)) expect(near(s.region, r.region), `${s.id} ${r.id}`).toBe(true);
     expect(SCENARIOS.filter((s) => relatedScenarios(s.id).length).length).toBeGreaterThan(560);
     expect(Math.max(...SCENARIOS.map((s) => relatedScenarios(s.id).length))).toBeLessThan(16);
+  });
+});
+
+describe("classificationLinks", () => {
+  it("疾患から分類へ、分類から疾患と同じ対象の分類へたどれる", () => {
+    const of = (id: string) => { const x = classificationLinks(id); return [x.classifications.map((s) => s.id), x.classifies.map((s) => s.id)]; };
+    expect(of("perthes-disease")).toEqual([["catterall-classification", "herring-classification", "stulberg-classification"], []]);
+    expect(of("garden-classification")).toEqual([["pauwels-classification", "delbet-classification"], ["femoral-neck-fracture"]]);
+    expect(of("pso")).toEqual([[], []]);
+  });
+  it("書いた ID はすべてあり、分類から分類でない症例へつながる", () => {
+    for (const [c, list] of Object.entries(CLASSIFIES_BY_HAND)) {
+      expect(SCENARIO_BY_ID[c]?.classification, c).toBe(true);
+      expect(list.length, c).toBeGreaterThan(0);
+      for (const id of list) expect(SCENARIO_BY_ID[id] && !SCENARIO_BY_ID[id].classification, `${c} → ${id}`).toBe(true);
+    }
+  });
+  it("対象の書いていない分類は、理由のあるものだけ", () => {
+    const none = SCENARIOS.filter((s) => s.classification && !CLASSIFIES_BY_HAND[s.id]).map((s) => s.id).sort();
+    expect(none).toEqual([
+      // 分類の症例が、その疾患のただ 1 つのページ
+      "brooker-classification", "constriction-ring-patterson-classification", "felix-classification", "fibular-hemimelia-classification", "hemophilic-arthropathy-classification",
+      "paprosky-classification", "syndactyly", "thumb-hypoplasia-blauth-classification", "traynelis-classification",
+    ]);
   });
 });

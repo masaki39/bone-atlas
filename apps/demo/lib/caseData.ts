@@ -36,8 +36,9 @@ export function caseIndex() {
 }
 
 export function caseData(s: Scenario) {
-  const { stages, related, ...rest } = scenarioRecord(s);
+  const { stages, related, classifications, classifies, ...rest } = scenarioRecord(s);
   const url = SITE + casePath(s.id);
+  const link = (id: string) => ({ id, url: SITE + casePath(id), data: SITE + dataPath(id) });
   return {
     ...about,
     ...rest,
@@ -46,7 +47,9 @@ export function caseData(s: Scenario) {
     embed: embedCode(s.id),
     stages: stages.map((x) => ({ ...x, url: `${url}?phase=${x.phase}` })),
     references: referencesOf(s.id),
-    related: related.map((id) => ({ id, url: SITE + casePath(id), data: SITE + dataPath(id) })),
+    related: related.map(link),
+    classifications: classifications.map(link),
+    classifies: classifies.map(link),
   };
 }
 

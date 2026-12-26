@@ -89,7 +89,7 @@
 | `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
 | `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |
 | `scenarios.ts` | 教材シナリオ集 (`SCENARIOS`)。追加分は `scenarios/*.ts` (英語も同じ定義の `en` に書く)。before / after の `SceneSpec` と要点・計測 |
-| `find.ts` | 症例の探し方。部位ごとの一覧 (`groupByRegion`)、検索 (`searchScenarios`。略語・俗称は `SEARCH_ALIASES`)、疾患と手術のつながり (`relatedScenarios`)。手術の `before` が疾患の `after` か途中の段階と同じ状態なら自動でつながる。違うときは `MORE_LINKS` に書く |
+| `find.ts` | 症例の探し方。部位ごとの一覧 (`groupByRegion`)、検索 (`searchScenarios`。略語・俗称は `SEARCH_ALIASES`)、疾患と手術のつながり (`relatedScenarios`)。手術の `before` が疾患の `after` か途中の段階と同じ状態なら自動でつながる。違うときは `MORE_LINKS` に書く。疾患と分類のつながり (`classificationLinks`) は `CLASSIFIES` に書く (分類の症例を足したら必ず書く。対象がないものはテストの一覧に入れる) |
 | `scenarioKit.ts` | シナリオを書くための型と部品 (`fusion`・`both`・`m`・`L`)。手順のある術式は `steps` (途中の状態) と `stepLabels` を書く (椎間固定は `interbodySteps`、骨切りと後方除圧固定は `osteotomySteps`、骨を切らない整復固定は `fixationSteps`)。シナリオを足すときは `scenarios/<分野>.ts` に `ScenarioDef[]` を書き (英語は `en` に)、`scenarios.ts` の `DEFS` に加える。分類は `category` (正常・疾患・外傷・術式)・`topic` (小分類。一覧は `TOPICS`)・`region` (部位) の 3 つで、一覧の見出しと絞り込みに使う。分類の図 (Garden など) は `classification: true` を付け、1 つの分類を 1 症例にして型を段階で見せる |
 | `scenarios/hip.ts` / `scenarios/knee.ts` | 股関節・大腿骨のシナリオ (整形外科一般・外傷の最初の分野) / 膝・下腿のシナリオ。足関節・足は `scenarios/ankle.ts`、肩・上腕は `scenarios/shoulder.ts`、前腕・手関節は `scenarios/wrist.ts`、肘は `scenarios/elbow.ts` |
 | `scenarios/pelvis.ts` | 骨盤の外傷のシナリオ (仙骨骨折・骨盤輪の固定・寛骨臼の後壁・横・両柱骨折・脊椎骨盤解離・脆弱性骨盤骨折) |
