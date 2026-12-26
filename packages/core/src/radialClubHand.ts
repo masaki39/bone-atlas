@@ -21,11 +21,11 @@ export const ULNAR_AXIS: [Local, Local] = [[22.5, -172, 41.8], [29.4, -233, 52.8
 /** 短く、橈側へ曲がった尺骨の形 */
 export const ULNAR_SHAPE: Pick<FractureSpec, "stretch" | "bend"> = { stretch: { zones: [[-60, -200, -60]], amount: 1 }, bend: { from: -15, to: -165, angle: ULNAR_BOW, fine: true } };
 const LOCAL: Axes = { origin: [0, 0, 0], left: [1, 0, 0], up: [0, 1, 0], ant: [0, 0, 1] };
-const shaped = (p: Local) => bendPoint({ bone: "ulna", fragments: [], ...ULNAR_SHAPE }, LOCAL, p) as Local;
+const shaped = (p: Local, shape = ULNAR_SHAPE) => bendPoint({ bone: "ulna", fragments: [], ...shape }, LOCAL, p) as Local;
 
 /** 手を尺骨の先に置く動き。angle: 橈側への傾き (度)、beside: 第3中手骨の底を尺骨の先から橈側・遠位へ離す量 */
-export function handOnUlna(angle: number, beside: [radial: number, distal: number]): FragmentSpec {
-  const [q, end] = ULNAR_AXIS.map(shaped);
+export function handOnUlna(angle: number, beside: [radial: number, distal: number], shape = ULNAR_SHAPE): FragmentSpec {
+  const [q, end] = ULNAR_AXIS.map((p) => shaped(p, shape));
   const square = (along: Local) => normalize(sub([1, 0, 0], scale(along, along[0]))) as Local;
   const down = normalize(sub(end, q)) as Local;
   const radial = square(down);
@@ -56,7 +56,7 @@ export function radialClubHand(side: Side, stage: ClubHandStage): FractureSpec[]
 
 /** 中心化した手を留める鋼線: 尺骨の骨幹から先を抜けて、第3中手骨の頭まで */
 export function centralizationWire(): Local[] {
-  const [q, end] = ULNAR_AXIS.map(shaped);
+  const [q, end] = ULNAR_AXIS.map((p) => shaped(p));
   const { shift } = clubHandMotion("centralized");
   const base = add(RAY[0], shift!) as Local;
   const down = normalize(sub(end, q)) as Local;
@@ -64,4 +64,31 @@ export function centralizationWire(): Local[] {
   const r = (REMAINING_ANGLE * Math.PI) / 180;
   const to = add(scale(down, Math.cos(r)), scale(radial, Math.sin(r)));
   return [q, end, base, add(base, scale(to, 60)) as Local];
+}
+
+export type BayneType = 1 | 2 | 3 | 4;
+/**
+ * Bayne–Klug 分類。short: 尺骨の短さと曲がりの程度 (0〜1)、angle: 手の橈側への傾き (度)、beside: 手を置く位置、
+ * radius: 橈骨の長さと太さの倍率、keep: 残る近位の端の u 座標 (これより先はない)。IV 型 (橈骨なし) のほかは推定
+ */
+export const BAYNE: Record<Exclude<BayneType, 4>, { short: number; angle: number; beside: [number, number]; radius: { length: number; width: number }; keep?: number }> = {
+  1: { short: 0, angle: 10, beside: [22, 17], radius: { length: 0.93, width: 0.95 } },
+  2: { short: 0.5, angle: 32, beside: [23, 12], radius: { length: 0.62, width: 0.72 } },
+  3: { short: 0.8, angle: 50, beside: [24, 8], radius: { length: 0.9, width: 0.8 }, keep: -78 },
+};
+const RADIAL_HEAD: Local = [23, -10, 12];
+export function bayneForearm(side: Side, type: BayneType): FractureSpec[] {
+  if (type === 4) return radialClubHand(side, "deviated");
+  const { short, angle, beside, radius, keep } = BAYNE[type];
+  const { stretch, bend } = ULNAR_SHAPE;
+  const shape: typeof ULNAR_SHAPE = short ? { stretch: { ...stretch!, amount: short }, bend: { ...bend!, angle: ULNAR_BOW * short } } : {};
+  const hand = handOnUlna(angle, beside, shape);
+  const spec = (bone: string, fragments: FragmentSpec[], more = {}): FractureSpec => ({ bone: `${bone}_${side}`, frame: `elbow_${side}`, osteotomy: true, ...more, fragments });
+  const noThumb = type === 3;
+  return [
+    spec("ulna", [{ planes: [] }], shape),
+    spec("radius", keep === undefined ? [{ planes: [] }] : [{ planes: [{ n: [0, 1, 0], k: keep }] }, { planes: [], removed: true }], { shrink: { center: RADIAL_HEAD, ...radius } }),
+    ...ABSENT.slice(1).map((b) => spec(b, [{ ...hand, ...(noThumb && { removed: true }) }])),
+    ...REST.map((b) => spec(b, [hand])),
+  ];
 }

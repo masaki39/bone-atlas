@@ -15,7 +15,7 @@ import type { SyndactylyStage } from "../syndactyly";
 import type { FlexorSheathState } from "../flexorSheath";
 import { LOCKED, thumbTip, type TriggerThumb } from "../triggerThumb";
 import { duplicatedThumb, reconstructedThumb, type WasselType } from "../polydactyly";
-import { type ClubHandStage, radialClubHand } from "../radialClubHand";
+import { bayneForearm, type BayneType, type ClubHandStage, radialClubHand } from "../radialClubHand";
 import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { slacWrist, type SlacStage, mayfieldInstability, type MayfieldStage, frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
@@ -341,6 +341,7 @@ const palsied = (posture: Posture, torn: boolean, transfers: 0 | 1 | 2 | 3 = 0):
 });
 /** 橈側列形成不全 (左)。手のひらの側から見る。欠けた骨は描かない */
 const CLUB_FOCUS = ["olecranon_tip_L", "metacarpal3_head_L", "finger2_pip_L", "radial_styloid_L"];
+const bayne = (type?: BayneType): SceneSpec => ({ soft: none, showResected: false, ...(type && { fractures: bayneForearm("L", type) }) });
 const clubHand = (stage: ClubHandStage, wire = false): SceneSpec => ({
   soft: none,
   showResected: false,
@@ -423,6 +424,38 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Radial deficiency",
       assumptions: ["Drawn with adult bones", "The tilt of the hand (61°) and bow of the ulna (25°) follow the averages in a report of 19 hands. The tilt towards the palm (42° in the same report) is not drawn", "How short the ulna is (about 60 mm) and which carpal bones are missing (scaphoid and trapezium)"],
+    },
+  },
+  {
+    id: "bayne-klug-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "wrist",
+    classification: true,
+    name_ja: "Bayne–Klug 分類 (橈側列形成不全、左)",
+    name_en: "Bayne–Klug classification of radial longitudinal deficiency (left)",
+    summary: "生まれつき橈骨の側が育たない橈側列形成不全 (内反手) を、X 線での橈骨の残り方で 4 つに分ける。左の前腕と手を、手のひらの側から見た図。橈骨の支えが減るほど、手は親指の側へ傾く。",
+    points: ["I 型: 橈骨はあるが、遠位の骨端の育ちが悪く短い", "II 型: 橈骨全体が小さい。両端の成長軟骨に異常がある", "III 型: 橈骨の一部が欠ける。多くは遠位が欠ける", "IV 型: 橈骨がまったくない", "III・IV 型が最も重く、中心化術などの手術の対象になることが多い", "親指の小ささは別に、Blauth 分類で分ける"],
+    groups: ["shoulder", "forearm", "hand"],
+    focus: CLUB_FOCUS,
+    hidden: PALSY_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: bayne(),
+    steps: () => ([1, 2, 3] as const).map(bayne),
+    after: bayne(4),
+    stepLabels: ["I 型: 短い橈骨", "II 型: 小さい橈骨", "III 型: 一部の欠損", "IV 型: 完全な欠損"],
+    beforeLabel: "正常",
+    afterLabel: "IV 型: 完全な欠損",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "橈骨の長さ (I 型 93%、II 型 62%) と、III 型で残る近位の長さ", "手の傾き (I〜III 型は 10°・32°・50°)、尺骨の短さと曲がり。IV 型の傾き (61°) は 19 手の報告の平均", "III・IV 型では親指と橈側の手根骨がないものとして描いた。実際は型と親指の状態は 1 対 1 ではない", "大人の骨の形で描いている"],
+    en: {
+      name: "Bayne–Klug classification of radial longitudinal deficiency (left)",
+      summary: "Radial longitudinal deficiency (radial club hand), in which the thumb side of the forearm fails to develop before birth, is divided into four types by how much radius is seen on radiographs. The left forearm and hand are seen from the palm side. The less the radius supports it, the more the hand tilts toward the thumb side.",
+      points: ["Type I: the radius is present, but its distal epiphysis is underdeveloped and it is short", "Type II: the whole radius is small, with abnormal growth plates at both ends", "Type III: part of the radius is missing, usually the distal part", "Type IV: the radius is completely absent", "Types III and IV are the most severe and are the usual candidates for surgery such as centralization", "How small the thumb is gets graded separately with the Blauth classification"],
+      steps: ["Type I: short radius", "Type II: small radius", "Type III: partial absence", "Type IV: complete absence"],
+      beforeLabel: "Normal",
+      afterLabel: "Type IV: complete absence",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The length of the radius (93% in type I and 62% in type II) and how much of it remains in type III", "The tilt of the hand (10°, 32° and 50° in types I to III) and the shortening and bowing of the ulna. The tilt in type IV (61°) is the mean of a report on 19 hands", "The thumb and the carpal bones on its side are left out in types III and IV. In reality the type and the state of the thumb do not match one to one", "Drawn with adult bones"],
     },
   },
   {

@@ -1,3 +1,4 @@
+import { lamontTibia, type LamontType } from "../fracture";
 import { crawfordTibia, type CrawfordType } from "../fracture";
 import { ao34Fracture, type Ao34Type } from "../fracture";
 import { fraserFracture, type FraserType } from "../fracture";
@@ -129,6 +130,7 @@ const barKnee = (m: { valgus?: number; resected?: boolean; bar?: boolean; fat?: 
 });
 /** ブラント病 (左) と骨切り。角度は推定 */
 const blount = (m: Parameters<typeof blountTibia>[1] = {}): SceneSpec => ({ soft: none, overlays: OVERLAYS, ghost: ["patella_L"], showResected: false, fractures: blountTibia("L", m), implants: [{ kind: "growthPlate", side: "L", at: "tibia" }] });
+const lamont = (type?: LamontType): SceneSpec => ({ soft: none, showResected: false, fractures: lamontTibia("L", type) });
 const BLOUNT_CUT = { amount: 1, wedge: 26, external: 14 };
 /** くる病の下肢変形 (左、O 脚)。wide: 広がった成長軟骨、plates: 外側の 2 穴プレート */
 const RICKETS_FOCUS = ["greater_trochanter_L", "lateral_malleolus_L", "medial_malleolus_L"];
@@ -2534,6 +2536,38 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Blount disease",
       assumptions: [CHILD_BONES[1], "The angles of the bow (14° in the metaphysis, 4° in the joint) and twist (14°) and the depth of the medial depression (8 mm)", "Forward bowing and the leg length difference are not drawn"],
+    },
+  },
+  {
+    id: "lamont-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "knee",
+    classification: true,
+    name_ja: "LaMont 分類 (ブラント病、左)",
+    name_en: "LaMont classification of Blount disease (left)",
+    summary: "幼い時期に始まるブラント病を、脛骨近位の骨幹端の内側の欠けと傾きで 3 つに分ける。左の脛骨の上の端の前半分を外して、前から見た図。緑が成長軟骨、青が X 線で透けて見える欠け。",
+    points: ["A 型: 骨幹端の内側に、一部が透けて見える欠けがある", "B 型: 透けた所が骨端と骨幹端に広がり、くちばし状の骨が下へ傾く。その内側の縁は上を向く", "C 型: 骨端も骨幹端も下へ傾き、内側の縁が上を向かない", "ある研究では、骨切りのあとの再発が A 型 23%、B 型 33%、C 型 62% だった", "6 段階の Langenskiöld 分類は、軽い段階でも再発が多く、見通しを立てにくいことから、この分け方が提案された", "装具で治療した A 型の 22 肢のうち、うまくいったのは 54% だった"],
+    groups: GROUPS,
+    hidden: [...RIGHT_KNEE, "patella_L"],
+    focus: COZEN_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: lamont(),
+    steps: () => (["A", "B"] as const).map(lamont),
+    after: lamont("C"),
+    stepLabels: ["A 型: 一部の欠け", "B 型: 縁が上を向く", "C 型: 下がり続ける"],
+    beforeLabel: "正常",
+    afterLabel: "C 型: 下がり続ける",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "欠けの形と大きさ。骨のモデルに色を付けて示した", "内反と関節面の沈みの程度 (C 型を 100% として、A 型 35%、B 型 70%)。実際の角度は型だけでは決まらない", "骨端の側の透けと、下腿の内へのねじれは描いていない", "大人の骨の形に、小児の成長軟骨の位置を当てはめた"],
+    en: {
+      name: "LaMont classification of Blount disease (left)",
+      summary: "Early-onset Blount disease is divided into three types by the defect and slope on the inner side of the upper tibial metaphysis. The front half of the upper end of the left tibia is removed and it is seen from the front. Green is the growth plate and blue is the defect that looks lucent on radiographs.",
+      points: ["Type A: a partly lucent defect on the inner side of the metaphysis", "Type B: the lucency spreads through the epiphysis and metaphysis and the beak slopes down, but its inner border turns up", "Type C: both the epiphysis and the metaphysis slope down, with no upturned inner border", "In one study, recurrence after osteotomy was 23% in type A, 33% in type B and 62% in type C", "It was proposed because recurrence is common even in the milder stages of the six-stage Langenskiöld classification, which makes prognosis hard to judge", "Bracing succeeded in 54% of 22 limbs, all type A"],
+      steps: ["Type A: partial defect", "Type B: upturned border", "Type C: downward slope"],
+      beforeLabel: "Normal",
+      afterLabel: "Type C: downward slope",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The shape and size of the defect, shown by coloring the bone model", "How far the tibia bows and the joint surface sinks (35% in type A and 70% in type B, with type C as 100%). The real angles do not follow from the type alone", "The lucency on the epiphyseal side and the inward twist of the leg are not drawn", "The position of a child's growth plate is estimated on an adult bone"],
     },
   },
   {

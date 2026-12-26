@@ -1651,6 +1651,10 @@
 | Tönnis 分類 (小児の脱臼) | 骨端核が、1 P 線の内側、2 外側で寛骨臼の縁より下、3 縁の高さ、4 縁より上 | 一致 (全文)。原著は未照合 | [PMC7453172](https://pmc.ncbi.nlm.nih.gov/articles/PMC7453172/) [PMC4484663](https://pmc.ncbi.nlm.nih.gov/articles/PMC4484663/) | `tonnis-ddh-classification` |
 | IHDI・Tönnis 分類と治療の種類 | どちらも、閉鎖整復か観血整復かの見込みと関係する | 一致 (全文) | [PMC7453172](https://pmc.ncbi.nlm.nih.gov/articles/PMC7453172/) | `ihdi-classification` `tonnis-ddh-classification` |
 | IHDI・Tönnis の図の形 | 大腿骨のずれ、H 点・骨端核・Y 軟骨の位置、寛骨臼の浅さ | 推定 | — | `ihdi-classification` `tonnis-ddh-classification` |
+| Bayne–Klug 分類 | I 遠位の骨端の育ちが悪く短い、II 全体が小さく両端の成長軟骨に異常、III 一部 (多くは遠位) の欠損、IV 完全な欠損。III・IV が最も重い | 一致 (全文)。1987 年の原著は未照合 | [PMC13862561](https://pmc.ncbi.nlm.nih.gov/articles/PMC13862561/) | `bayne-klug-classification` |
+| LaMont 分類 | A 一部が透ける欠け、B くちばしが下へ傾き内側の縁は上を向く、C 骨端も骨幹端も下がり縁が上を向かない | 一致 (全文。別の施設の検証研究)。原著は未照合 | [PMC7325337](https://pmc.ncbi.nlm.nih.gov/articles/PMC7325337/) | `lamont-classification` |
+| LaMont 分類と再発・装具 | 再発 A 23%・B 33%・C 62%。装具は A 型 22 肢の 54% で成功 | 一致 (全文) | [PMC7325337](https://pmc.ncbi.nlm.nih.gov/articles/PMC7325337/) | `lamont-classification` |
+| Bayne–Klug・LaMont の図の形 | 橈骨の長さ、手の傾き (I〜III 型)、尺骨の曲がり、欠けの形、変形の程度 | 推定 | — | `bayne-klug-classification` `lamont-classification` |
 
 ## 作者が確認した推定値
 
