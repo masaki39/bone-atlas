@@ -1,3 +1,4 @@
+import type { EnnekingStage } from "../ennekingStage";
 import type { EnnekingMargin } from "../ennekingMargin";
 import type { LodwickType } from "../lodwick";
 import type { MeniscalTear } from "../meniscalTears";
@@ -216,6 +217,8 @@ const abscessCleared: SceneSpec = { ...BRODIE_BASE, fractures: [brodieTibia("L",
 const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
 /** 腫瘍の切除縁 (Enneking 分類)。同じ断面に、切る線を描く */
 const enneking = (margin: EnnekingMargin): SceneSpec => ({ soft: none, implants: [{ kind: "ennekingSection", margin }] });
+/** 骨の肉腫の病期 (Enneking 分類)。同じ断面 */
+const ennekingStage = (stage: EnnekingStage): SceneSpec => ({ soft: none, implants: [{ kind: "ennekingStageSection", stage }] });
 /** 骨の壊れ方の型 (Lodwick 分類)。Campanacci 分類と同じ断面に描く */
 const lodwick = (type: LodwickType): SceneSpec => ({ soft: none, implants: [{ kind: "lodwickSection", type }] });
 /** Campanacci 分類。前額断に皮質と腫瘍を描く */
@@ -5300,6 +5303,55 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Giant cell tumour",
       assumptions: ["The site, size (about 4 cm in height and depth and 3 cm in width) and shape of the tumour", "Thinning and expansion of the cortex and any part outside the bone are not drawn"],
+    },
+  },
+  {
+    id: "enneking-stage-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "骨の肉腫の病期の Enneking 分類 (MSTS、左の大腿骨遠位)",
+    name_en: "Enneking (MSTS) staging of bone sarcoma (left distal femur)",
+    summary: "悪性度、骨の外への広がり、転移の 3 つで病期を分ける。左の大腿骨遠位を前額断で切り、前から見た図。薄い紫が低悪性度、濃い紫が高悪性度の腫瘍、赤茶が筋。",
+    points: [
+      "IA: 低悪性度で、骨の中にとどまる",
+      "IB: 低悪性度で、骨の外へ出ている",
+      "IIA: 高悪性度で、骨の中にとどまる",
+      "IIB: 高悪性度で、骨の外へ出ている。骨肉腫はこの病期で見つかることが最も多い",
+      "III: 悪性度と広がりにかかわらず、転移がある。骨の肉腫では肺が最も多い",
+      "AJCC の病期は、骨の外へ出たかの代わりに大きさ (8 cm) で分けるので、同じ記号でも意味が違う",
+      "骨全体を MRI で写し、同じ骨の離れた所の病変 (スキップ転移) も探す",
+    ],
+    groups: ["femur"],
+    hidden: OCD_HIDDEN,
+    focus: ["lateral_epicondyle_L", "medial_epicondyle_L", "femoral_shaft_lock2_tip_L", "knee_ocd_L"],
+    view: "anterior",
+    section: { landmark: "knee_center_L", plane: "coronal", offset: 2.51, fill: true },
+    measures: [],
+    before: ennekingStage("normal"),
+    steps: () => (["IA", "IB", "IIA", "IIB"] as const).map(ennekingStage),
+    after: ennekingStage("III"),
+    stepLabels: ["IA: 低悪性度・骨の中", "IB: 低悪性度・骨の外へ", "IIA: 高悪性度・骨の中", "IIB: 高悪性度・骨の外へ", "III: 転移あり"],
+    beforeLabel: "正常",
+    afterLabel: "III: 転移あり",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "腫瘍と筋の形と大きさ。悪性度は顕微鏡で決めるもので、色の濃さと縁の荒さは見分けるための目印", "III の矢印は、図の外 (おもに肺) への転移を表す。転移した先は描いていない"],
+    en: {
+      name: "Enneking (MSTS) staging of bone sarcoma (left distal femur)",
+      summary: "Stage depends on grade, spread outside the bone, and metastasis. The left distal femur is cut in the coronal plane and seen from the front. Light purple is low-grade tumor, dark purple high-grade tumor, and red-brown muscle.",
+      points: [
+        "IA: low grade, confined to the bone",
+        "IB: low grade, extending outside the bone",
+        "IIA: high grade, confined to the bone",
+        "IIB: high grade, extending outside the bone. Osteosarcoma is most often found at this stage",
+        "III: metastasis is present, whatever the grade or local extent. In bone sarcoma the lung is the most common site",
+        "The AJCC stages use size (8 cm) instead of spread outside the bone, so the same label means something different",
+        "MRI of the whole bone is used to look for a separate lesion in the same bone (skip metastasis)",
+      ],
+      steps: ["IA: low grade, in the bone", "IB: low grade, outside the bone", "IIA: high grade, in the bone", "IIB: high grade, outside the bone", "III: metastasis"],
+      beforeLabel: "Normal",
+      afterLabel: "III: metastasis",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The shape and size of the tumor and muscle. Grade is decided under the microscope; the color and the rough edge are only cues to tell the grades apart", "The arrow in stage III stands for spread outside the picture, mainly to the lung. The metastasis itself is not drawn"],
     },
   },
   {

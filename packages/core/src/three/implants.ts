@@ -1,3 +1,4 @@
+import { type EnnekingStage, ennekingStageSection } from "../ennekingStage";
 import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
 import { type LodwickType, lodwickSection } from "../lodwick";
 import { type MeniscalTear, type TearPoint, meniscalTearPieces } from "../meniscalTears";
@@ -558,8 +559,11 @@ export class Implants {
     csf: new THREE.MeshStandardMaterial({ color: 0x9fd3ee, roughness: 0.8 }),
     rootlet: new THREE.MeshStandardMaterial({ color: 0x6f6a78, roughness: 0.8 }),
     thickFlavum: new THREE.MeshStandardMaterial({ color: 0xc47a3a, roughness: 0.8 }),
-    cutLine: new THREE.MeshStandardMaterial({ color: 0xd81e2c, roughness: 0.7 }),
-    reactiveZone: new THREE.MeshStandardMaterial({ color: 0xf0a24a, roughness: 0.8 }),
+    // 断面の板。骨の切り口の縁が細い線になって透けないよう、奥行きを手前へずらして描く
+    tumorLow: new THREE.MeshStandardMaterial({ color: 0xdcaee0, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -400 }),
+    tumorFlat: new THREE.MeshStandardMaterial({ color: 0x9b4d96, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -400 }),
+    cutLine: new THREE.MeshStandardMaterial({ color: 0xd81e2c, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -600 }),
+    reactiveZone: new THREE.MeshStandardMaterial({ color: 0xf0a24a, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -200 }),
     sectionMuscle: new THREE.MeshStandardMaterial({ color: 0xa8615a, roughness: 0.85 }),
     corticalBand: new THREE.MeshStandardMaterial({ color: 0xf7f1e2, roughness: 0.8 }),
     nucleus: new THREE.MeshStandardMaterial({ color: 0xd9705a, roughness: 0.8 }),
@@ -1537,6 +1541,8 @@ export class Implants {
         return this.addLodwickSection(ctx, spec.type);
       case "ennekingSection":
         return this.addEnnekingSection(ctx, spec.margin);
+      case "ennekingStageSection":
+        return this.addEnnekingStageSection(ctx, spec.stage);
       case "grafSection":
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
@@ -5262,7 +5268,7 @@ export class Implants {
     const axes: [THREE.Vector3, THREE.Vector3] = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)];
     this.addPlanar(ctx, "femur_L", "campanacci-section", new THREE.Vector3(0, 0, CAMPANACCI_Z + 0.08), axes, [
       { shapes: [...s.cortex, ...s.rim].map(down), material: this.materials.corticalBand },
-      { shapes: s.tumor.length ? [down(s.tumor)] : [], material: this.materials.tumor },
+      { shapes: s.tumor.length ? [down(s.tumor)] : [], material: this.materials.tumorFlat },
     ], 0.04);
   }
 
@@ -5284,8 +5290,20 @@ export class Implants {
       { shapes: s.muscle.map(down), material: this.materials.sectionMuscle },
       { shapes: s.cortex.map(down), material: this.materials.corticalBand },
       { shapes: [down(s.reactive)], material: this.materials.reactiveZone },
-      { shapes: [down(s.tumor)], material: this.materials.tumor },
+      { shapes: [down(s.tumor)], material: this.materials.tumorFlat },
       { shapes: s.cut.map(down), material: this.materials.cutLine },
+    ], 0.03);
+  }
+
+  /** 切除縁の図と同じ断面に、病期ごとの腫瘍を描く。色の薄い方が低悪性度 */
+  private addEnnekingStageSection(ctx: SceneContext, stage: EnnekingStage): void {
+    const s = ennekingStageSection(stage);
+    const down = (p: Point2[]) => p.map(([x, y]): Point2 => [x, -y]);
+    this.addPlanar(ctx, "femur_L", "enneking-stage-section", new THREE.Vector3(0, 0, CAMPANACCI_Z + 0.097), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, -1, 0)], [
+      { shapes: s.muscle.map(down), material: this.materials.sectionMuscle },
+      { shapes: s.cortex.map(down), material: this.materials.corticalBand },
+      { shapes: s.tumor.length ? [down(s.tumor)] : [], material: s.high ? this.materials.tumorFlat : this.materials.tumorLow },
+      { shapes: s.spread.length ? [down(s.spread)] : [], material: this.materials.corticalBand },
     ], 0.03);
   }
 

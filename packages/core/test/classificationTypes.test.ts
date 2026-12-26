@@ -1,3 +1,4 @@
+import { ennekingStageSection } from "../src/ennekingStage";
 import { breaksOut, ennekingSection, marginToTumor } from "../src/ennekingMargin";
 import { type LodwickType, lodwickSection } from "../src/lodwick";
 import { type MeniscalTear, meniscalTearPieces } from "../src/meniscalTears";
@@ -1001,5 +1002,11 @@ describe("型を並べる分類", () => {
     expect(ennekingSection("none").cut).toHaveLength(0);
     // 腫瘍・筋はどの型でも同じで、変わるのは切る線だけ
     expect(ennekingSection("wide").tumor).toEqual(ennekingSection("none").tumor);
+  });
+  it("Enneking の病期: A は骨の中、B は骨の外まで。II から高悪性度の色になり、III だけ転移の矢印がある", () => {
+    const all = (["normal", "IA", "IB", "IIA", "IIB", "III"] as const).map(ennekingStageSection);
+    expect(all.map((s) => outsideBone(s.tumor) > 0)).toEqual([false, false, true, false, true, true]);
+    expect(all.map((s) => s.high)).toEqual([false, false, false, true, true, true]);
+    expect(all.map((s) => s.spread.length > 0)).toEqual([false, false, false, false, false, true]);
   });
 });

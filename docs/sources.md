@@ -1685,6 +1685,9 @@
 | Enneking の切除縁の 4 つの型 | 病巣内は腫瘍の中、辺縁は反応層、広範は正常な組織で包む、根治的は骨か区画を丸ごと。肉腫では病巣内と辺縁は不十分 | 一致 (全文)。原著 (Enneking 1980) は未照合 | [PMC5131567](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131567)・[PMC11816134](https://pmc.ncbi.nlm.nih.gov/articles/PMC11816134)・[PMC5443719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5443719) | `enneking-margin-classification` |
 | 同 必要な距離 | 決まった値はない。75 人の骨肉腫で局所再発 9%、1 mm 未満で多い (p = 0.024) が、3 群の比較 (p = 0.074) と多変量解析では差がない | 一致 (全文)。まとめた解析で辺縁 30.5%・広範 6.0% とする値は検索の抜粋だけなので、症例には書いていない (PMC6047382) | [PMC12345816](https://pmc.ncbi.nlm.nih.gov/articles/PMC12345816)・[PMC5443719](https://pmc.ncbi.nlm.nih.gov/articles/PMC5443719) | `enneking-margin-classification` |
 | 同 図の形 | 腫瘍・反応層・筋の形、切る線までの距離 | 推定 | — | `enneking-margin-classification` |
+| Enneking (MSTS) の病期 | IA・IB 低悪性度、IIA・IIB 高悪性度 (A 骨の中、B 骨の外)、III 転移。AJCC は 8 cm の大きさで分ける | 一致 (全文、PMC5127970・PMC5686259・PMC3813616)。原著 (Enneking 1980) は未照合 | [PMC5127970](https://pmc.ncbi.nlm.nih.gov/articles/PMC5127970)・[PMC5686259](https://pmc.ncbi.nlm.nih.gov/articles/PMC5686259)・[PMC3813616](https://pmc.ncbi.nlm.nih.gov/articles/PMC3813616) | `enneking-stage-classification` |
+| 同 見つかる病期と転移の場所 | 骨肉腫は IIB が最も多い。転移は肺が最も多い | 一致 (全文、PMC5890448・PMC3813616)。骨全体の MRI でスキップ転移を探すことも一致 (PMC8405264) | [PMC5890448](https://pmc.ncbi.nlm.nih.gov/articles/PMC5890448)・[PMC3813616](https://pmc.ncbi.nlm.nih.gov/articles/PMC3813616)・[PMC8405264](https://pmc.ncbi.nlm.nih.gov/articles/PMC8405264) | `enneking-stage-classification` |
+| 同 図の形 | 腫瘍と筋の形、色と縁の荒さ | 推定 | — | `enneking-stage-classification` |
 
 ## 作者が確認した推定値
 
