@@ -1,3 +1,4 @@
+import { SALTER_THOMPSON, SUBCHONDRAL_TINT, salterThompsonFemur, TORG } from "../src/fracture";
 import { CRAWFORD, crawfordTibia, DUBBERLEY_TINTS, dubberleyFracture } from "../src/fracture";
 import { KUWADA_GAP, LAFOSSE_ENDS } from "../src/three/implants";
 import { SLIP_ANGLES, slipSeverity } from "../src/fracture";
@@ -825,5 +826,16 @@ describe("型を並べる分類", () => {
     const tints = (["1A", "1B", "2A", "2B", "3A", "3B"] as const).map((k) => dubberleyFracture("L", k).fragments.map((f) => f.tint));
     expect(tints.map((x) => x.includes(DUBBERLEY_TINTS.trochlea))).toEqual([false, false, false, false, true, true]);
     expect(tints.map((x) => x.includes(DUBBERLEY_TINTS.posterior))).toEqual([false, true, false, true, false, true]);
+  });
+  it("Torg 分類は II 型で骨折線が広がり、III 型だけ髄腔が完全にふさがる", () => {
+    expect(TORG[2].gap).toBeGreaterThan(TORG[1].gap);
+    expect(TORG[1].dense).toBe(0);
+    expect(([1, 2, 3] as const).map((k) => TORG[k].open === 0)).toEqual([false, false, true]);
+  });
+  it("Salter–Thompson 分類の骨折線は A 群が半分より狭く、B 群が広い", () => {
+    expect(SALTER_THOMPSON.A).toBeLessThan(0.5);
+    expect(SALTER_THOMPSON.B).toBeGreaterThan(0.5);
+    const lines = (g?: "A" | "B") => salterThompsonFemur("L", g).fragments.filter((f) => f.tint === SUBCHONDRAL_TINT).length;
+    expect([lines(), lines("A"), lines("B")]).toEqual([0, 3, 6]);
   });
 });

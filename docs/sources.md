@@ -1642,6 +1642,11 @@
 | Dubberley 分類 | 1 小頭 (滑車の外側の縁を含むことがある)、2 小頭と滑車が 1 つ、3 別々。A・B はうしろの粉砕の有無。上の型ほど結果が悪い | 一致 (全文)。2006 年の原著は未照合 | [PMC10694941](https://pmc.ncbi.nlm.nih.gov/articles/PMC10694941/) | `dubberley-classification` |
 | Dubberley 3B 型の偽関節と、進入路 | 3B 型で偽関節 44% という報告の引用。内側への広がりと、うしろの粉砕が進入路を決める | 一致 (全文。割合は孫引き) | [PMC9637809](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637809/) | `dubberley-classification` |
 | Crawford・Dubberley の図の形 | 曲がりの角度と高さ、髄腔と嚢胞の大きさ、骨片の境目とずれ | 推定 | — | `crawford-classification` `dubberley-classification` |
+| Torg 分類 | I 細い骨折線で硬化なし、II 広がった骨折線と髄腔の硬化、III 髄腔が完全にふさがる。Zone 2・3 に使う | 一致 (全文)。1984 年の原著は未照合 | [PMC5155254](https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/) [PMC5251206](https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/) [PMC8788151](https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/) | `torg-classification` |
+| Torg 分類と治療 | I 保存、II どちらも、III 手術。選手では I でも手術を選ぶ | 一致 (全文) | [PMC5155254](https://pmc.ncbi.nlm.nih.gov/articles/PMC5155254/) [PMC5251206](https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/) | `torg-classification` |
+| Salter–Thompson 分類 | A 半分より狭い (Catterall I・II)、B 半分より広い (III・IV) | 一致 (抜粋)。1984 年の原著は未照合。骨折線で分けることは全文で確認 | [Radiopaedia](https://radiopaedia.org/articles/44065) [PMC7740679](https://pmc.ncbi.nlm.nih.gov/articles/PMC7740679/) | `salter-thompson-classification` |
+| Salter–Thompson 分類の限界 | 骨折線が見えない例があり、一部の患児にしか使えない | 一致 (全文) | [PMC7740679](https://pmc.ncbi.nlm.nih.gov/articles/PMC7740679/) | `salter-thompson-classification` |
+| Torg・Salter–Thompson の図の形 | 骨折線の位置と幅、硬化の範囲、軟骨の下の骨折線の広がりと深さ | 推定 | — | `torg-classification` `salter-thompson-classification` |
 
 ## 作者が確認した推定値
 

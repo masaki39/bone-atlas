@@ -1255,6 +1255,37 @@ export function herringFemur(side: Side, group: HerringGroup): FractureSpec {
   };
 }
 
+/** 軟骨の下の骨折 (三日月形の線) の、前の縁から数えた角度の範囲 (度。0 が前、90 が上)。骨端の弧 150° に対して A は 40%、B は 80% (推定) */
+export const SALTER_THOMPSON = { start: 15, arc: 150, A: 0.4, B: 0.8 } as const;
+export const SUBCHONDRAL_TINT = "#e0453a";
+/** ペルテス病の Salter–Thompson 分類。骨頭を矢状面で切り、外側を外して見る。group がなければ骨折のない骨端 */
+export function salterThompsonFemur(side: Side, group?: "A" | "B"): FractureSpec {
+  const [l, u, a] = HEAD_CENTER;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const at = (n: Local, k: number): CutPlane => ({ n, k: n[0] * l + n[1] * u + n[2] * a + k });
+  /** 角度 d より前 (sign = 1)・後ろ (-1) の側 */
+  const split = (d: number, sign: 1 | -1): CutPlane => at([0, -Math.cos(rad(d)) * sign, Math.sin(rad(d)) * sign], 0);
+  const { start, arc } = SALTER_THOMPSON;
+  const end = group ? start + arc * SALTER_THOMPSON[group] : start;
+  const step = 20;
+  const line: FragmentSpec[] = Array.from({ length: Math.round((end - start) / step) }, (_, i) => {
+    const d = start + i * step;
+    const n: Local = [0, Math.sin(rad(d + step / 2)), Math.cos(rad(d + step / 2))];
+    return { planes: [at(n, 18.6), at([0, -n[1], -n[2]], -20.6), split(d, -1), split(d + step, 1), at([1, 0, 0], -5)], tint: SUBCHONDRAL_TINT };
+  });
+  return {
+    bone: `femur_${side}`,
+    osteotomy: true,
+    fragments: [
+      { planes: [{ n: [1, 0, 0], k: l }, { n: [0, 1, 0], k: 5 }], removed: true },
+      { planes: PHYSIS },
+      ...line,
+      ...(group ? [{ planes: [split(end, 1)], material: "necrotic" as const }] : []),
+      { planes: [], tint: EPIPHYSIS_TINT },
+    ],
+  };
+}
+
 export type CatterallGroup = 1 | 2 | 3 | 4;
 /** 骨端のうち、前から数えて壊死した割合 (4 は全体)。骨頭の半径 23 mm の前後の幅に対する、境目の位置 (推定) */
 export const CATTERALL_EXTENT: Record<CatterallGroup, number> = { 1: 0.22, 2: 0.45, 3: 0.75, 4: 1 };
@@ -6171,6 +6202,39 @@ export function lawrenceBotteFracture(side: Side, zone: "zones" | 1 | 2 | 3): Fr
   const a = zone === 2 ? 18.5 : ZONE3_FRACTURE;
   const move: FragmentSpec = { planes: [], pivot: [-6, 0, a], rotate: [0, -6, 0], shift: [0, 0, 0.6] };
   return [{ bone, frame, fragments: [{ planes: [across(a)], tint: c[zone] }, move] }, { bone: `toe5_${side}`, frame, fragments: [{ ...move }] }];
+}
+
+export type TorgType = 1 | 2 | 3;
+/** 第5中足骨の近位の骨折の Torg 分類。gap: 骨折線の幅 (mm)、dense: 髄腔が硬くなった長さ (骨折の両側それぞれ、mm)、open: 硬化した所に残る髄腔の幅の半分。値は推定 */
+export const TORG: Record<TorgType, { gap: number; dense: number; open: number }> = {
+  1: { gap: 0.7, dense: 0, open: 2.2 },
+  2: { gap: 2.2, dense: 6, open: 0.8 },
+  3: { gap: 1.8, dense: 9, open: 0 },
+};
+export const TORG_TINTS = { canal: "#e58b84", dense: "#4f8fd0" } as const;
+export function torgMetatarsal(side: Side, type?: TorgType): FractureSpec {
+  const { gap, dense, open } = type ? TORG[type] : { gap: 0, dense: 0, open: 2.2 };
+  const level = 25;
+  const proximal = (a: number): CutPlane => ({ n: JONES.n, k: -a });
+  const distal = (a: number): CutPlane => ({ n: [-JONES.n[0], 0, -JONES.n[2]], k: a });
+  /** 骨幹の軸 (遠位ほど内側へ寄る) から w の幅の帯 */
+  const band = (w: number): CutPlane[] => [1, -1].map((x) => ({ n: normalize([x, 0, x * 0.05]), k: x * 1.9 - w }));
+  const top: CutPlane = { n: [0, 1, 0], k: 0.2 };
+  const depth: CutPlane = { n: [0, 1, 0], k: -3 };
+  const marrow = (w: number, from: number, to: number, tint: string): FragmentSpec => ({ planes: [...band(w), depth, distal(from), proximal(to)], tint });
+  return {
+    bone: `metatarsal5_${side}`,
+    frame: `ray5_${side}`,
+    osteotomy: true,
+    fragments: [
+      { planes: [top, distal(9), proximal(58)], removed: true },
+      ...(gap ? [{ planes: [distal(level - gap / 2), proximal(level + gap / 2)], removed: true }] : []),
+      ...(open && dense ? [marrow(open, level - dense, level + dense, TORG_TINTS.canal)] : []),
+      ...(dense ? [marrow(2.2, level - dense, level + dense, TORG_TINTS.dense)] : []),
+      marrow(2.2, 12, 55, TORG_TINTS.canal),
+      { planes: [] },
+    ],
+  };
 }
 
 // ------------------------------------------------------------ 大腿骨骨幹部・肘頭・骨盤輪の分類
