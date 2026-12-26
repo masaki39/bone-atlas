@@ -1674,6 +1674,11 @@
 | 同 掻爬のあとの再発 | I 6.2% (1/16)・II 15.5% (15/97)・III 31.1% (14/45) | 一致 (全文)。再発や転移とは関係しないとする総説もある (全文、PMC11130671) | [PMC6083623](https://pmc.ncbi.nlm.nih.gov/articles/PMC6083623/)・[PMC11130671](https://pmc.ncbi.nlm.nih.gov/articles/PMC11130671/) | `campanacci-classification` |
 | 同 治療の選び方と読み手の一致 | I・II は掻爬と補助療法、軟部組織へ広がった III は広い切除。級内相関係数 0.83 | 一致 (全文)。III でも掻爬を選ぶことはある | [PMC10640696](https://pmc.ncbi.nlm.nih.gov/articles/PMC10640696/)・[PMC12309912](https://pmc.ncbi.nlm.nih.gov/articles/PMC12309912/) | `campanacci-classification` |
 | 同 図の形 | 皮質の厚さ 2.4 mm、腫瘍の位置・大きさ、膨らむ量、壊れる範囲 | 推定 | — | `campanacci-classification` |
+| 半月板断裂の ISAKOS 分類の 6 つの形 | 縦 (バケツ柄を含む)・水平・放射状・垂直弁状・水平弁状・複合。深さ・長さ・場所・縁からの距離・組織の質も記録する | 一致 (全文 3 本)。もとの論文 (Anderson 2011) は未照合 | [PMC13424353](https://pmc.ncbi.nlm.nih.gov/articles/PMC13424353/)・[PMC12192316](https://pmc.ncbi.nlm.nih.gov/articles/PMC12192316/)・[PMC5994634](https://pmc.ncbi.nlm.nih.gov/articles/PMC5994634/) | `meniscal-tear-patterns` |
+| 同 弁状断裂の成り立ち | 垂直弁状は放射状の裂け目が向きを変えて進んだもの (オウムのくちばし状)。水平弁状は水平に裂けた 1 枚のずれ | 一致 (全文)。「くちばし状」の使い方は文献でそろっていない (PMC13424353) | [PMC9514523](https://pmc.ncbi.nlm.nih.gov/articles/PMC9514523/)・[PMC6713919](https://pmc.ncbi.nlm.nih.gov/articles/PMC6713919/) | `meniscal-tear-patterns` |
+| 同 放射状断裂と輪の張力、水平断裂と加齢 | 放射状は円周の線維を切り、半月板がはみ出しやすい。水平は変性した半月板に多い | 一致 (全文) | [PMC12894249](https://pmc.ncbi.nlm.nih.gov/articles/PMC12894249/)・[PMC13652587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13652587/) | `meniscal-tear-patterns` |
+| 同 形ごとの割合 | 水平 27%・斜め 19%・放射状 18%・バケツ柄 16%・縦 12%・複合 8% (成人) | 一致 (全文の総説が引く 1 つの報告)。縦 18.2〜37.6% とする総説もあり、集団で違う | [PMC12192316](https://pmc.ncbi.nlm.nih.gov/articles/PMC12192316/)・[PMC8249336](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249336/) | `meniscal-tear-patterns` |
+| 同 図の形 | 裂ける位置・長さ、開き、弁がずれる量 | 推定 | — | `meniscal-tear-patterns` |
 
 ## 作者が確認した推定値
 

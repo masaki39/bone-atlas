@@ -1,3 +1,4 @@
+import { type MeniscalTear, meniscalTearPieces } from "../src/meniscalTears";
 import { campanacciSection, outsideBone } from "../src/campanacci";
 import { GRAF, type GrafType, grafSection } from "../src/graf";
 import { WEHBE, wehbeFracture } from "../src/fracture";
@@ -948,5 +949,27 @@ describe("型を並べる分類", () => {
     expect(right(c.tumor)).toBeGreaterThan(right(n.cortex[0]) + 8);
     const area = [a, b, c].map((x) => polygonArea(x.tumor));
     expect([...area].sort((p, q) => p - q)).toEqual(area);
+  });
+  it("半月板断裂の形: 縦は外縁と内縁を残し、放射状は内縁だけが切れ、水平は上下に分かれ、弁はずれる", () => {
+    const at = (tear: MeniscalTear) => meniscalTearPieces(tear);
+    /** 裂けた範囲の中央 (t = 6.9) で、幅 f の所が残っているか */
+    const covered = (tear: MeniscalTear, f: number, t = 6.9) => at(tear).some((p) => p.rows.some((row, k) => k > 0 && row.some((q, j) => {
+      const [a, b] = [p.rows[k - 1][j], q];
+      const [next, back] = [row[j + 1], p.rows[k - 1][j + 1]];
+      if (!next) return false;
+      const ts = [a.t, b.t, next.t, back.t], fs = [a.f, b.f, next.f, back.f];
+      return Math.min(...ts) <= t && t <= Math.max(...ts) && Math.min(...fs) <= f && f <= Math.max(...fs);
+    })));
+    expect([0.05, 0.48, 0.95].map((f) => covered("none", f))).toEqual([true, true, true]);
+    expect([0.05, 0.48, 0.95].map((f) => covered("longitudinal", f))).toEqual([true, false, true]);
+    expect([0.05, 0.95].map((f) => covered("radial", f))).toEqual([true, false]);
+    const layered = (tear: MeniscalTear) => at(tear).some((p) => p.low >= 0.5);
+    expect((["longitudinal", "horizontal", "radial", "verticalFlap", "horizontalFlap", "complex"] as const).map(layered)).toEqual([false, true, false, false, true, true]);
+    const moved = (tear: MeniscalTear) => Math.max(...at(tear).flatMap((p) => p.rows.flat().map((q) => q.inward)));
+    expect(moved("horizontal")).toBe(0);
+    expect(moved("verticalFlap")).toBeGreaterThan(3);
+    expect(moved("horizontalFlap")).toBeGreaterThan(3);
+    // 弁は付け根ではずれない
+    for (const p of at("verticalFlap")) for (const q of p.rows[p.rows.length - 1]) expect(q.inward).toBeCloseTo(0, 6);
   });
 });
