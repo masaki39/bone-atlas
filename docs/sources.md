@@ -1655,6 +1655,9 @@
 | LaMont 分類 | A 一部が透ける欠け、B くちばしが下へ傾き内側の縁は上を向く、C 骨端も骨幹端も下がり縁が上を向かない | 一致 (全文。別の施設の検証研究)。原著は未照合 | [PMC7325337](https://pmc.ncbi.nlm.nih.gov/articles/PMC7325337/) | `lamont-classification` |
 | LaMont 分類と再発・装具 | 再発 A 23%・B 33%・C 62%。装具は A 型 22 肢の 54% で成功 | 一致 (全文) | [PMC7325337](https://pmc.ncbi.nlm.nih.gov/articles/PMC7325337/) | `lamont-classification` |
 | Bayne–Klug・LaMont の図の形 | 橈骨の長さ、手の傾き (I〜III 型)、尺骨の曲がり、欠けの形、変形の程度 | 推定 | — | `bayne-klug-classification` `lamont-classification` |
+| Wehbé–Schneider 分類 | I 亜脱臼なし、II 亜脱臼あり、III 骨端・骨端線の損傷。A 関節面の 1/3 未満、B 1/3〜2/3、C 2/3 超。腱だけの断裂と開いた傷は含まない | 一致 (全文 3 本)。1984 年の原著は未照合 | [PMC6236480](https://pmc.ncbi.nlm.nih.gov/articles/PMC6236480/) [PMC10607461](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607461/) [PMC4807168](https://pmc.ncbi.nlm.nih.gov/articles/PMC4807168/) | `wehbe-schneider-classification` |
+| Habermeyer 分類 | 1 群 上関節上腕靱帯だけ、2 群 棘上筋腱も、3 群 肩甲下筋腱も、4 群 両方。100 人の 36% は靱帯が切れておらず分類できず、3 型の改訂案 | 一致 (全文。提唱者を含む研究) | [PMC7256895](https://pmc.ncbi.nlm.nih.gov/articles/PMC7256895/) | `habermeyer-classification` |
+| Wehbé–Schneider・Habermeyer の図の形 | 骨片の割合 (22・50・75%) とずれ、靱帯の通り道、長頭腱がずれる量 | 推定 | — | `wehbe-schneider-classification` `habermeyer-classification` |
 
 ## 作者が確認した推定値
 
