@@ -1,3 +1,4 @@
+import type { GrafType } from "../graf";
 import { ddhHip, type DdhGrade } from "../ddhGrades";
 import { salterThompsonFemur } from "../fracture";
 import { SLIP_ANGLES, slipSeverity, stulbergHip, type StulbergClass } from "../fracture";
@@ -253,6 +254,11 @@ const SALTER = (angle: number, implants: SceneSpec["implants"] = []): SceneSpec 
 const SALTER_GRAFT: SceneSpec["implants"] = [{ kind: "salterGraft", side: "L" }];
 const DDH_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "ASIS_L", "ASIS_R"];
 const DDH_HIDDEN = ["R", "L"].flatMap((x) => ["tibia", "fibula", "patella"].map((b) => `${b}_${x}`));
+
+/** 乳児の股関節の超音波の Graf 分類 (左)。骨のモデルは隠し、模式図だけを見せる */
+const GRAF_FOCUS = ["femoral_neck_screw1_tip_L", "femoral_shaft_lock1_entry_L", "AIIS_L", "femoral_neck_screw1_entry_L"];
+const GRAF_HIDDEN = ["hip_R", "hip_L", "sacrum", "femur_R", "femur_L", ...DDH_HIDDEN];
+const graf = (type: GrafType): SceneSpec => ({ soft: none, implants: [{ kind: "grafSection", type }] });
 
 const ddhGraded = (kind: "ihdi" | "tonnis", grade?: DdhGrade): SceneSpec => ({ soft: none, overlays: [kind === "ihdi" ? "ihdiL" : "tonnisDdhL"], ...(grade && { fractures: ddhHip("L", kind, grade) }) });
 
@@ -2640,6 +2646,38 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Grade 4",
       assumptions: ["The types are shown side by side; they do not follow one another", "How far the femur moves (0, 20, 27 and 27 mm outward and 0, 4, 34 and 54 mm upward, measured along the femur), chosen to fall within each grade", "The nucleus is placed at the center of the femoral head", "The positions of a child's growth plates are estimated on an adult bone model. The shallowness of the acetabulum (20°) is also an estimate"],
+    },
+  },
+  {
+    id: "graf-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    classification: true,
+    name_ja: "Graf 分類 (乳児の股関節の超音波、左)",
+    name_en: "Graf classification of infant hip ultrasound (left)",
+    summary: "生後まもない赤ちゃんの股関節を、横から当てた超音波で見て、骨の屋根の角度 (α 角) と軟骨の屋根の角度 (β 角) で分ける。左の股関節を前から見た模式図。白が腸骨に沿った基準線、黄色が骨の屋根の線 (白との角度が α 角)、緑が軟骨の屋根の線 (白との角度が β 角)、赤が関節唇、水色が軟骨の屋根、青が軟骨でできた骨頭。",
+    points: ["I 型: α 角 60° 以上。成熟した股関節で、骨頭は中央にある", "II 型 a・b: α 角 50〜59°。生後 3 か月までが a (生理的な未熟)、それを過ぎると b (骨化の遅れ)", "II 型 c: α 角 43〜49°、β 角 77° 未満。骨の屋根は大きく足りないが、軟骨の屋根がまだ骨頭を覆う", "D 型: α 角 43〜49°、β 角 77° 超。骨頭が中央からずれ始める", "III 型: α 角 43° 未満。骨頭がずれ、軟骨の屋根と関節唇を上へ押し上げる", "IV 型: α 角 43° 未満。骨頭が外れ、軟骨の屋根と関節唇が下へ押し込まれる"],
+    groups: GROUPS,
+    focus: GRAF_FOCUS,
+    hidden: GRAF_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: graf("I"),
+    steps: () => (["IIab", "IIc", "D", "III"] as const).map(graf),
+    after: graf("IV"),
+    stepLabels: ["II 型 a・b: α 角 50〜59°", "II 型 c: α 角 43〜49°", "D 型: ずれ始める", "III 型: 屋根が上へ押される", "IV 型: 屋根が下へ押される"],
+    beforeLabel: "I 型: 正常",
+    afterLabel: "IV 型: 屋根が下へ押される",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "骨のモデルではなく模式図。乳児の骨頭は軟骨でできていて、元データにないため", "範囲の中から選んだ α 角 (65・55・46・46・39・35°) と β 角 (50・65・72・82°)", "III 型と IV 型の骨頭のずれと、軟骨の屋根・関節唇の形", "II 型 a と b は年齢だけの違いなので 1 つにまとめた。実際の超音波の画面とは向きと見え方が違う"],
+    en: {
+      name: "Graf classification of infant hip ultrasound (left)",
+      summary: "The hip of a young infant is graded on ultrasound taken from the side, by the angle of the bony roof (alpha) and of the cartilage roof (beta). A diagram of the left hip seen from the front. White is the baseline along the ilium, yellow the bony roof line (its angle to white is alpha), green the cartilage roof line (its angle to white is beta), red the labrum, pale blue the cartilage roof and blue the cartilage femoral head.",
+      points: ["Type I: alpha 60° or more. A mature hip with a centered head", "Type IIa and IIb: alpha 50–59°. IIa up to 3 months of age (physiologically immature), IIb after that (delayed ossification)", "Type IIc: alpha 43–49° and beta under 77°. The bony roof is severely deficient, but the cartilage roof still covers the head", "Type D: alpha 43–49° and beta over 77°. The head starts to leave the center", "Type III: alpha under 43°. The displaced head pushes the cartilage roof and labrum upward", "Type IV: alpha under 43°. The head is dislocated and the cartilage roof and labrum are pressed downward"],
+      steps: ["Type IIa/b: alpha 50–59°", "Type IIc: alpha 43–49°", "Type D: decentering", "Type III: roof pushed up", "Type IV: roof pressed down"],
+      beforeLabel: "Type I: normal",
+      afterLabel: "Type IV: roof pressed down",
+      assumptions: ["The types are shown side by side; they do not follow one another", "A diagram, not the bone model: an infant's femoral head is cartilage and is not in the source data", "The alpha angles (65, 55, 46, 46, 39 and 35°) and beta angles (50, 65, 72 and 82°), chosen within each range", "How far the head moves in types III and IV, and the shape of the cartilage roof and labrum", "Types IIa and IIb differ only by age and share one drawing. A real ultrasound image is oriented differently and looks different"],
     },
   },
   {

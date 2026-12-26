@@ -1,3 +1,4 @@
+import { GRAF, type GrafType, grafSection } from "../src/graf";
 import { WEHBE, wehbeFracture } from "../src/fracture";
 import { LAMONT, LAMONT_TINTS, lamontTibia } from "../src/fracture";
 import { BAYNE, bayneForearm, HAND_ANGLE } from "../src/radialClubHand";
@@ -876,5 +877,25 @@ describe("型を並べる分類", () => {
     expect(torn("supraspinatus")).toEqual([false, false, true, false, true]);
     expect(torn("subscapularis")).toEqual([false, false, false, true, true]);
     expect(stages.map((x) => x.jointLigaments!.find((l) => l.kind === "bicepsPulley")!.pulley)).toEqual([0, 1, 2, 3, 4]);
+  });
+  it("Graf 分類: 図の線から測った α 角と β 角が、型の範囲に入る", () => {
+    // 基準線は縦。骨の屋根・軟骨の屋根の線が、縦の線となす角度
+    const angle = (a: [number, number], b: [number, number]) => (Math.atan2(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) * 180) / Math.PI;
+    const range: Record<GrafType, [number, number, number, number]> = { I: [60, 90, 0, 55], IIab: [50, 60, 55, 77], IIc: [43, 50, 55, 77], D: [43, 50, 77, 90], III: [0, 43, 0, 90], IV: [0, 43, 0, 90] };
+    for (const [type, [a0, a1, b0, b1]] of Object.entries(range) as [GrafType, [number, number, number, number]][]) {
+      const s = grafSection(type);
+      const [alpha, beta] = [angle(s.floor, s.rim), angle(s.rim, s.labrumTip)];
+      expect(alpha).toBeCloseTo(GRAF[type].alpha, 5);
+      expect(alpha).toBeGreaterThanOrEqual(a0);
+      expect(alpha).toBeLessThan(a1);
+      expect(s.betaLine === null).toBe(type === "III" || type === "IV");
+      if (!s.betaLine) continue;
+      expect(beta).toBeCloseTo(GRAF[type].beta!, 5);
+      expect(beta).toBeGreaterThan(b0);
+      expect(beta).toBeLessThan(b1);
+    }
+    // 関節唇は III 型で骨の縁より上、IV 型で下
+    expect(grafSection("III").labrumTip[1]).toBeGreaterThan(grafSection("III").rim[1]);
+    expect(grafSection("IV").labrumTip[1]).toBeLessThan(grafSection("IV").rim[1]);
   });
 });

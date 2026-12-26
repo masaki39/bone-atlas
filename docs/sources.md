@@ -1658,6 +1658,8 @@
 | Wehbé–Schneider 分類 | I 亜脱臼なし、II 亜脱臼あり、III 骨端・骨端線の損傷。A 関節面の 1/3 未満、B 1/3〜2/3、C 2/3 超。腱だけの断裂と開いた傷は含まない | 一致 (全文 3 本)。1984 年の原著は未照合 | [PMC6236480](https://pmc.ncbi.nlm.nih.gov/articles/PMC6236480/) [PMC10607461](https://pmc.ncbi.nlm.nih.gov/articles/PMC10607461/) [PMC4807168](https://pmc.ncbi.nlm.nih.gov/articles/PMC4807168/) | `wehbe-schneider-classification` |
 | Habermeyer 分類 | 1 群 上関節上腕靱帯だけ、2 群 棘上筋腱も、3 群 肩甲下筋腱も、4 群 両方。100 人の 36% は靱帯が切れておらず分類できず、3 型の改訂案 | 一致 (全文。提唱者を含む研究) | [PMC7256895](https://pmc.ncbi.nlm.nih.gov/articles/PMC7256895/) | `habermeyer-classification` |
 | Wehbé–Schneider・Habermeyer の図の形 | 骨片の割合 (22・50・75%) とずれ、靱帯の通り道、長頭腱がずれる量 | 推定 | — | `wehbe-schneider-classification` `habermeyer-classification` |
+| Graf 分類の角度 | I α 60° 以上、IIa・IIb 50〜59° (3 か月で分ける)、IIc 43〜49° で β 77° 未満、D 43〜49° で β 77° 超、III・IV 43° 未満 (III は軟骨の屋根が上へ、IV は下へ) | 一致 (全文 2 本)。Graf の原著は未照合。II 型の β 角は、55° 超とする表と 55° 未満とする表がある | [PMC3965765](https://pmc.ncbi.nlm.nih.gov/articles/PMC3965765/) [PMC8264809](https://pmc.ncbi.nlm.nih.gov/articles/PMC8264809/) | `graf-classification` |
+| Graf 分類の図の形 | 範囲の中で選んだ角度、骨頭のずれ、軟骨の屋根と関節唇の形 | 推定 | — | `graf-classification` |
 
 ## 作者が確認した推定値
 

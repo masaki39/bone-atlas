@@ -250,6 +250,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "arco-classification": ["femoral-head-osteonecrosis"],
   "crowe-classification": ["developmental-hip-dislocation", "acetabular-dysplasia"],
   "ihdi-classification": ["developmental-hip-dislocation"],
+  "graf-classification": ["developmental-hip-dislocation"],
   "bayne-klug-classification": ["radial-club-hand"],
   "lamont-classification": ["blount-disease"],
   "tonnis-ddh-classification": ["developmental-hip-dislocation"],
