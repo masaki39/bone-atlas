@@ -64,6 +64,7 @@
 | `osteogenesis.ts` | 骨形成不全症で弓なりに曲がった大腿骨、骨切りの高さ、伸びる髄内ロッドの通り道 |
 | `risser.ts` | Risser サイン。腸骨稜の縁に沿った帯を骨端に見立て、前から後ろへ骨化した所に色を付ける |
 | `ciernyMader.ts` | 骨髄炎の Cierny–Mader 分類。脛骨の輪切りで、髄腔と見立てた柱と、感染した範囲に色を付ける |
+| `ddhGrades.ts` | 発育性股関節形成不全の脱臼の IHDI 分類と Tönnis 分類。大腿骨のずれの例と、骨盤の線 (`overlays` の `ihdiL`・`tonnisDdhL`) に対する位置から度数を読む純関数 |
 | `dorr.ts` | 大腿骨近位の髄腔の Dorr 分類。前の半分を外し、髄腔と見立てた所に色を付ける。幅は CC 比に合わせる |
 | `crossSection.ts` | 輪切りの上に薄い板で描く軟部組織の多角形。Schizas 分類 (硬膜管・根・黄色靱帯・脂肪) と Goutallier 分類 (棘上筋の束と脂肪)、Lee 分類 (椎間孔の根と脂肪)、Ellman 分類 (棘上筋腱の裂け目)。描くのは `three/implants.ts` の `addPlanar` |
 | `nashMoe.ts` | 側弯の椎体の回旋をみる Nash–Moe 法。L1 を透かして回し、左右の椎弓根に色を付ける |

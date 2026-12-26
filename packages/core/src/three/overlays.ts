@@ -1,3 +1,4 @@
+import { ddhLines, hPoint } from "../ddhGrades";
 import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
 import { fromLocal } from "../anatomy";
 import { ao31AFracture, FEMORAL_LEAN, LATERAL_WALL, lateralWallEnd, lateralWallThickness, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
@@ -474,6 +475,41 @@ export function addCroweOverlay(viewer: AtlasViewer, side: Side): () => void {
     for (const q of marks.slice(1)) viewer.removeLabel(`Crowe ${q}`);
     viewer.removeOverlay("crowe-now");
     viewer.removeLabel("Crowe");
+  };
+}
+
+/** 発育性股関節形成不全の IHDI 分類・Tönnis 分類の線。青は骨盤の線、黄色の印は位置を読む点 (H 点か骨端核) */
+export function addDdhOverlay(viewer: AtlasViewer, side: Side, kind: "ihdi" | "tonnis"): () => void {
+  const s = side === "L" ? 1 : -1;
+  const front = (x: number, y: number): Vec3 => [s * x, y, 0];
+  const lines: Record<string, (g: PointLookup) => [Vec3, Vec3]> = {
+    P: (g) => { const { p } = ddhLines(g, side); return [front(p, 72), front(p, -48)]; },
+    ...(kind === "ihdi"
+      ? {
+          H: (g: PointLookup) => { const { h } = ddhLines(g, side); return [front(-110, h), front(165, h)]; },
+          D: (g: PointLookup) => { const { h, p } = ddhLines(g, side); return [front(p, h), front(p + 52, h - 52)]; },
+        }
+      : { SMA: (g: PointLookup) => { const { rim } = ddhLines(g, side); return [front(60, rim), front(165, rim)]; } }),
+  };
+  const ids = Object.keys(lines);
+  for (const id of ids) {
+    viewer.addOverlay(`ddh-${id}`, lines[id], { color: 0x7fb4ff, width: 3 });
+    viewer.addLabel(`DDH ${id}`, (g) => { const [a, b] = lines[id](g); return id === "P" ? [a[0], a[1] + 6, a[2]] : [b[0] + s * 8, b[1], b[2]]; }, () => (viewer.locale === "ja" ? `${id} 線` : `${id}-line`));
+  }
+  const point = (g: PointLookup) => (kind === "ihdi" ? hPoint(g, side) : g(`femoral_head_center_${side}`));
+  const r = 4;
+  viewer.addOverlay("ddh-point", (g) => {
+    const [x, y] = point(g);
+    return Array.from({ length: 13 }, (_, i): Vec3 => [x + r * Math.cos((i * Math.PI) / 6), y + r * Math.sin((i * Math.PI) / 6), 0]);
+  }, { color: 0xffd666, width: 5 });
+  viewer.addLabel("DDH point", (g) => { const [x, y] = point(g); return [x - s * 16, y - 12, 0]; }, () => (kind === "ihdi" ? (viewer.locale === "ja" ? "H 点" : "H-point") : viewer.locale === "ja" ? "骨端核" : "Ossific nucleus"));
+  return () => {
+    for (const id of ids) {
+      viewer.removeOverlay(`ddh-${id}`);
+      viewer.removeLabel(`DDH ${id}`);
+    }
+    viewer.removeOverlay("ddh-point");
+    viewer.removeLabel("DDH point");
   };
 }
 

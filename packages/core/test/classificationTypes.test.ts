@@ -1,3 +1,4 @@
+import { ddhHip, ihdiGrade, tonnisDdhGrade, type DdhGrade } from "../src/ddhGrades";
 import { SALTER_THOMPSON, SUBCHONDRAL_TINT, salterThompsonFemur, TORG } from "../src/fracture";
 import { CRAWFORD, crawfordTibia, DUBBERLEY_TINTS, dubberleyFracture } from "../src/fracture";
 import { KUWADA_GAP, LAFOSSE_ENDS } from "../src/three/implants";
@@ -837,5 +838,12 @@ describe("型を並べる分類", () => {
     expect(SALTER_THOMPSON.B).toBeGreaterThan(0.5);
     const lines = (g?: "A" | "B") => salterThompsonFemur("L", g).fragments.filter((f) => f.tint === SUBCHONDRAL_TINT).length;
     expect([lines(), lines("A"), lines("B")]).toEqual([0, 3, 6]);
+  });
+  it("発育性股関節形成不全の IHDI 分類と Tönnis 分類の図は、作図の線で読むとその度数になる", () => {
+    for (const g of [1, 2, 3, 4] as DdhGrade[]) {
+      expect(ihdiGrade(posedLookup(atlas, {}, [], ddhHip("L", "ihdi", g)), "L")).toBe(g);
+      expect(tonnisDdhGrade(posedLookup(atlas, {}, [], ddhHip("L", "tonnis", g)), "L")).toBe(g);
+    }
+    expect(ihdiGrade(posedLookup(atlas, {}), "R")).toBe(1);
   });
 });

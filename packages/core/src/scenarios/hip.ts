@@ -1,3 +1,4 @@
+import { ddhHip, type DdhGrade } from "../ddhGrades";
 import { salterThompsonFemur } from "../fracture";
 import { SLIP_ANGLES, slipSeverity, stulbergHip, type StulbergClass } from "../fracture";
 import { catterallFemur, type CatterallGroup } from "../fracture";
@@ -252,6 +253,8 @@ const SALTER = (angle: number, implants: SceneSpec["implants"] = []): SceneSpec 
 const SALTER_GRAFT: SceneSpec["implants"] = [{ kind: "salterGraft", side: "L" }];
 const DDH_FOCUS = ["femoral_head_center_L", "femoral_head_center_R", "ASIS_L", "ASIS_R"];
 const DDH_HIDDEN = ["R", "L"].flatMap((x) => ["tibia", "fibula", "patella"].map((b) => `${b}_${x}`));
+
+const ddhGraded = (kind: "ihdi" | "tonnis", grade?: DdhGrade): SceneSpec => ({ soft: none, overlays: [kind === "ihdi" ? "ihdiL" : "tonnisDdhL"], ...(grade && { fractures: ddhHip("L", kind, grade) }) });
 
 /** 小児の骨幹部骨折 (左)。膝の上の成長軟骨 (青) も描く */
 const CHILD_FOCUS = ["greater_trochanter_L", "femoral_head_apex_L", "lateral_epicondyle_L", "medial_epicondyle_L", "femoral_esin_lateral1_L"];
@@ -2573,6 +2576,70 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
       assumptions: ["How far the head is displaced (24 mm lateral, 40 mm up and 14 mm back, at the size of an adult bone)", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The shallow socket is drawn by rotating it 20° about the centre of the head. The capsule, labrum and ligament of the head are not drawn"],
+    },
+  },
+  {
+    id: "ihdi-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    classification: true,
+    name_ja: "IHDI 分類 (発育性股関節形成不全の脱臼、左)",
+    name_en: "IHDI classification of hip displacement in infants (left)",
+    summary: "赤ちゃんの股関節の外れ方を、骨盤の正面の X 線像に引いた線と、大腿骨の骨幹端の上の縁の中央 (H 点。黄色の印) の位置で 4 つに分ける。H 線は左右の Y 軟骨の上を通る水平線、P 線は寛骨臼の外側の縁から下ろした垂線、D 線は 2 本の交点から外下方へ 45° に引いた線。",
+    points: ["I 度: H 点が P 線の上か内側", "II 度: P 線より外側で、D 線の上か内側", "III 度: D 線より外側で、H 線の上か下", "IV 度: H 線より上", "骨端核を使わないので、骨端核がまだ現れていない赤ちゃんでも決められる。骨端核で分ける Tönnis 分類との違いはここにある", "度数は、手術をせずに戻せるか、切開が要るかの見込みと関係する"],
+    groups: GROUPS,
+    focus: DDH_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: ddhGraded("ihdi"),
+    steps: () => ([1, 2, 3] as const).map((g) => ddhGraded("ihdi", g)),
+    after: ddhGraded("ihdi", 4),
+    stepLabels: ["I 度", "II 度", "III 度", "IV 度"],
+    beforeLabel: "正常",
+    afterLabel: "IV 度",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "大腿骨のずれの量 (外側へ 0・14・27・27 mm、上へ 0・0・6・36 mm。大腿骨の軸に沿って測る)。それぞれの度の範囲に入るように選んだ", "H 点と、H 線の高さ", "大人の骨のモデルに、小児の成長軟骨の位置を当てはめた。寛骨臼の浅さ (20°) も推定"],
+    en: {
+      name: "IHDI classification of hip displacement in infants (left)",
+      summary: "Displacement of an infant's hip is divided into four grades on a frontal pelvic radiograph by the position of the midpoint of the upper edge of the femoral metaphysis (H-point, yellow mark). The H-line runs across the top of both triradiate cartilages, the P-line drops from the outer edge of the acetabulum, and the D-line runs down and outward at 45° from where they cross.",
+      points: ["Grade I: the H-point is on or inside the P-line", "Grade II: outside the P-line, on or inside the D-line", "Grade III: outside the D-line, on or below the H-line", "Grade IV: above the H-line", "It does not use the ossific nucleus, so it works before the nucleus appears. This is the difference from the Tönnis classification, which relies on it", "The grade is related to whether the hip can be reduced closed or needs open reduction"],
+      steps: ["Grade I", "Grade II", "Grade III", "Grade IV"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade IV",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the femur moves (0, 14, 27 and 27 mm outward and 0, 0, 6 and 36 mm upward, measured along the femur), chosen to fall within each grade", "The H-point and the height of the H-line", "The positions of a child's growth plates are estimated on an adult bone model. The shallowness of the acetabulum (20°) is also an estimate"],
+    },
+  },
+  {
+    id: "tonnis-ddh-classification",
+    category: "disease",
+    topic: "deformity",
+    region: "hip",
+    classification: true,
+    name_ja: "Tönnis 分類 (発育性股関節形成不全の脱臼、左)",
+    name_en: "Tönnis classification of hip dislocation in infants (left)",
+    summary: "赤ちゃんの股関節の外れ方を、大腿骨頭の骨端核 (黄色の印) の位置で 4 つに分ける。P 線は寛骨臼の外側の縁から下ろした垂線、SMA 線は寛骨臼の外側の縁を通る水平線。骨盤を前から見た図。",
+    points: ["1 度: 骨端核が P 線の内側", "2 度: P 線の外側で、寛骨臼の外側の縁より下", "3 度: 寛骨臼の外側の縁と同じ高さ", "4 度: 寛骨臼の外側の縁より上", "骨端核は生後しばらく見えないことがあり、その間は決めにくい。H 点を使う IHDI 分類は、この弱点を補うために作られた", "同じ名前の、変形性股関節症の Tönnis 分類とは別のもの"],
+    groups: GROUPS,
+    focus: DDH_FOCUS,
+    hidden: DDH_HIDDEN,
+    view: "anterior",
+    measures: [],
+    before: ddhGraded("tonnis"),
+    steps: () => ([1, 2, 3] as const).map((g) => ddhGraded("tonnis", g)),
+    after: ddhGraded("tonnis", 4),
+    stepLabels: ["1 度", "2 度", "3 度", "4 度"],
+    beforeLabel: "正常",
+    afterLabel: "4 度",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "大腿骨のずれの量 (外側へ 0・20・27・27 mm、上へ 0・4・34・54 mm。大腿骨の軸に沿って測る)。それぞれの度の範囲に入るように選んだ", "骨端核の位置は、骨頭の中心とした", "大人の骨のモデルに、小児の成長軟骨の位置を当てはめた。寛骨臼の浅さ (20°) も推定"],
+    en: {
+      name: "Tönnis classification of hip dislocation in infants (left)",
+      summary: "Dislocation of an infant's hip is divided into four grades by the position of the ossific nucleus of the femoral head (yellow mark). The P-line drops from the outer edge of the acetabulum, and the SMA-line runs level through that edge. The pelvis is seen from the front.",
+      points: ["Grade 1: the nucleus is inside the P-line", "Grade 2: outside the P-line and below the outer edge of the acetabulum", "Grade 3: level with the outer edge of the acetabulum", "Grade 4: above the outer edge of the acetabulum", "The nucleus may not be visible for some time after birth, which makes grading hard. The IHDI classification uses the H-point to get around this", "It is not the same as the Tönnis classification of hip osteoarthritis"],
+      steps: ["Grade 1", "Grade 2", "Grade 3", "Grade 4"],
+      beforeLabel: "Normal",
+      afterLabel: "Grade 4",
+      assumptions: ["The types are shown side by side; they do not follow one another", "How far the femur moves (0, 20, 27 and 27 mm outward and 0, 4, 34 and 54 mm upward, measured along the femur), chosen to fall within each grade", "The nucleus is placed at the center of the femoral head", "The positions of a child's growth plates are estimated on an adult bone model. The shallowness of the acetabulum (20°) is also an estimate"],
     },
   },
   {
