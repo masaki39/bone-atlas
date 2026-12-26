@@ -1,3 +1,4 @@
+import { waldenstromFemur, WALDENSTROM, NEW_BONE_TINT } from "../src/fracture";
 import { ennekingStageSection } from "../src/ennekingStage";
 import { breaksOut, ennekingSection, marginToTumor } from "../src/ennekingMargin";
 import { type LodwickType, lodwickSection } from "../src/lodwick";
@@ -1008,5 +1009,18 @@ describe("型を並べる分類", () => {
     expect(all.map((s) => outsideBone(s.tumor) > 0)).toEqual([false, false, true, false, true, true]);
     expect(all.map((s) => s.high)).toEqual([false, false, false, true, true, true]);
     expect(all.map((s) => s.spread.length > 0)).toEqual([false, false, false, false, false, true]);
+  });
+  it("改訂 Waldenström 分類: Ib から低くなり、IIa から割れ、IIIa で 1/3 未満、IIIb で 1/3 を超える新しい骨が出て、IV で壊死した骨がなくなる", () => {
+    const stages = ["Ia", "Ib", "IIa", "IIb", "IIIa", "IIIb", "IV"] as const;
+    const parts = stages.map((s) => waldenstromFemur("L", s).fragments);
+    expect(parts.map((f) => f.some((x) => x.material === "necrotic"))).toEqual([true, true, true, true, true, true, false]);
+    expect(stages.map((s) => WALDENSTROM[s].cuts.length)).toEqual([0, 0, 1, 4, 4, 2, 0]);
+    expect(WALDENSTROM.Ia.loss).toBe(0);
+    for (let i = 1; i < stages.length; i++) expect(WALDENSTROM[stages[i]].loss).toBeGreaterThan(WALDENSTROM[stages[i - 1]].loss);
+    expect(WALDENSTROM.IIIa.fresh).toBeLessThan(1 / 3);
+    expect(WALDENSTROM.IIIb.fresh).toBeGreaterThan(1 / 3);
+    const tints = parts.map((f) => [...new Set(f.flatMap((x) => (x.tint ? [x.tint] : [])))]);
+    expect(tints).toEqual([[], [], [], [], [NEW_BONE_TINT.IIIa], [NEW_BONE_TINT.IIIb], []]);
+    expect(waldenstromFemur("L").fragments.some((x) => x.material)).toBe(false);
   });
 });

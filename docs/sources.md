@@ -1688,6 +1688,11 @@
 | Enneking (MSTS) の病期 | IA・IB 低悪性度、IIA・IIB 高悪性度 (A 骨の中、B 骨の外)、III 転移。AJCC は 8 cm の大きさで分ける | 一致 (全文、PMC5127970・PMC5686259・PMC3813616)。原著 (Enneking 1980) は未照合 | [PMC5127970](https://pmc.ncbi.nlm.nih.gov/articles/PMC5127970)・[PMC5686259](https://pmc.ncbi.nlm.nih.gov/articles/PMC5686259)・[PMC3813616](https://pmc.ncbi.nlm.nih.gov/articles/PMC3813616) | `enneking-stage-classification` |
 | 同 見つかる病期と転移の場所 | 骨肉腫は IIB が最も多い。転移は肺が最も多い | 一致 (全文、PMC5890448・PMC3813616)。骨全体の MRI でスキップ転移を探すことも一致 (PMC8405264) | [PMC5890448](https://pmc.ncbi.nlm.nih.gov/articles/PMC5890448)・[PMC3813616](https://pmc.ncbi.nlm.nih.gov/articles/PMC3813616)・[PMC8405264](https://pmc.ncbi.nlm.nih.gov/articles/PMC8405264) | `enneking-stage-classification` |
 | 同 図の形 | 腫瘍と筋の形、色と縁の荒さ | 推定 | — | `enneking-stage-classification` |
+| 改訂 Waldenström 分類 (ペルテス病の病期) | Ia〜IV の 7 段階の定義 (硬化、高さの減り、割れ目、新しい骨と 1/3 の境、治癒) | 一致 (全文、PMC13015739 の表と PMC7916076)。原著 (Waldenström 1922、Joseph 2003) は未照合 | [PMC13015739](https://pmc.ncbi.nlm.nih.gov/articles/PMC13015739)・[PMC7916076](https://pmc.ncbi.nlm.nih.gov/articles/PMC7916076) | `waldenstrom-classification` |
+| 同 期間と見通し | 割れ始めるまで 6 か月、分節期 8 か月、修復期 51 か月 (2〜122)。分節期が長いほど成績が悪い | 一致 (全文、PMC7916076 が引用した後ろ向き研究の値)。6 歳未満の発症では、成績の良い群の分節期が 5.9 か月、悪い群が 11.9 か月 | [PMC7916076](https://pmc.ncbi.nlm.nih.gov/articles/PMC7916076)・[PMC12088216](https://pmc.ncbi.nlm.nih.gov/articles/PMC12088216) | `waldenstrom-classification` |
+| 同 手術の時期 | 骨頭を収める手術は IIa までに考えることが多い | 一致 (全文、PMC7043118。1 つの研究の適応) | [PMC7043118](https://pmc.ncbi.nlm.nih.gov/articles/PMC7043118) | `waldenstrom-classification` |
+| 同 見る人による一致 | 40 人の画像で κ 0.81〜0.82、ほかの報告は 0.23〜0.76 | 一致 (全文、PMC13015739 の引用) | [PMC13015739](https://pmc.ncbi.nlm.nih.gov/articles/PMC13015739) | `waldenstrom-classification` |
+| 同 図の形 | 骨端の低くなる量と広がる量、割れ目の数と位置、新しい骨の幅の例、治ったあとの形 | 推定 | — | `waldenstrom-classification` |
 
 ## 作者が確認した推定値
 

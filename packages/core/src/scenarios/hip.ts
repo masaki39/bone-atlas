@@ -15,7 +15,7 @@ import { bowedFemur } from "../osteogenesis";
 import { seinsheimerFracture, type SeinsheimerType, winquistFracture, type WinquistType, delbetFracture, type DelbetType, type Ao31AType, ao31AFracture, evansJensenFracture, type EvansJensenType, pauwelsFracture, type PauwelsType, PROTRUSIO_SHIFT, protrusioAcetabuli, shepherdFemur } from "../fracture";
 import { transfemoralAmputation } from "../amputation";
 import { SNAP_FLEXION } from "../flexors";
-import { herringFemur, type HerringGroup, vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
+import { waldenstromFemur, type WaldenstromStage, herringFemur, type HerringGroup, vancouverFracture, pipkinFracture, type VancouverType, gardenFracture, neckWindow, lyticFemur, prostheticHip, insufficiencyFracture, coxaVara, ischialAvulsion, lesserTrochanterAvulsion, asisAvulsion, aiisAvulsion, atypicalFemoralFracture, dislocatedHip, salterOsteotomy, femoralHeadFracture, traumaticHipDislocation, type HipPosture, acetabularDysplasia, camFemur, femoralHeadNecrosis, femoralNeckFracture, femoralNeckStress, femoralShaftFracture, femoralNonunion, femoralTorsion, pediatricFemoralShaftFracture, hipResection, intertrochantericFracture, periprostheticHipFracture, perthesFemur, shiftedFemur, slippedEpiphysis, subtrochantericFracture } from "../fracture";
 import { HIP_MIGRATION } from "../hip";
 import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
@@ -207,6 +207,7 @@ const catterall = (group: 0 | CatterallGroup): SceneSpec => ({ fractures: [catte
 const dorr = (type: DorrType): SceneSpec => ({ fractures: [dorrFemur("L", type)], soft: none, showResected: false });
 const slip = (angle: number): SceneSpec => ({ soft: none, fractures: [slipSeverity("L", angle)] });
 const stulberg = (type: StulbergClass): SceneSpec => ({ soft: none, fractures: stulbergHip("L", type) });
+const waldenstrom = (stage?: WaldenstromStage): SceneSpec => ({ fractures: [waldenstromFemur("L", stage)], soft: none, showResected: false });
 const herring = (group: HerringGroup): SceneSpec => ({ fractures: [herringFemur("L", group)], soft: none, showResected: false });
 
 /** 大腿骨寛骨臼インピンジメント (FAI) */
@@ -2027,6 +2028,54 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "No necrosis",
       afterLabel: "Group B: more than half",
       assumptions: ["The types are shown side by side; they do not follow one another", "The extent of the line (40% in group A and 80% in group B), its depth (about 2.5 mm) and its thickness. It is drawn thick so that it can be seen", "The dead area is cut flat at the back end of the line. The real edge is irregular", "The position of the growth plate is estimated on an adult femur. Collapse of the head is not drawn"],
+    },
+  },
+  {
+    id: "waldenstrom-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "hip",
+    classification: true,
+    name_ja: "ペルテス病の病期 (改訂 Waldenström 分類、左股関節)",
+    name_en: "Modified Waldenström staging of Perthes disease (left hip)",
+    summary: "ペルテス病の骨端が、壊死し、割れ、外側から新しい骨に置き換わって治るまでを、X 線の所見で 7 つに分ける。左股関節の前額断を前から見た図で、紫が壊死した骨、緑が新しい骨。",
+    points: [
+      "Ia: 骨端の一部か全体が硬化して白く写る。高さは保たれる。Ib: 高さが減るが、まだ割れていない",
+      "IIa: 縦の割れ目が 1 つか 2 つ見える。IIb: 割れ方が進む。外側に新しい骨はまだない",
+      "IIIa: 外側に薄い新しい骨が出る。骨端の幅の 3 分の 1 より狭い。IIIb: しっかりした新しい骨が 3 分の 1 を超えて覆う",
+      "IV: 治癒。壊死した骨は X 線で見えなくなる",
+      "期間の平均の例: 硬化が見えてから割れ始めるまで 6 か月、分節期 8 か月、修復期 51 か月 (2〜122 か月)。分節期が長いほど、骨頭の変形が残りやすい",
+      "骨頭を臼蓋に収める手術は、IIa までの早い時期に考えることが多い",
+      "40 人の画像で調べた国際研究では、見る人どうしの一致は高かった (κ 0.81〜0.82)。0.23〜0.76 とする報告もある",
+    ],
+    groups: GROUPS,
+    focus: NECROSIS_FOCUS,
+    section: { landmark: "femoral_head_center_L", plane: "coronal", offset: 4, fill: true },
+    view: "anterior",
+    measures: [],
+    before: waldenstrom(),
+    steps: () => (["Ia", "Ib", "IIa", "IIb", "IIIa", "IIIb"] as const).map(waldenstrom),
+    after: waldenstrom("IV"),
+    stepLabels: ["Ia: 硬化、高さは保つ", "Ib: 高さが減る", "IIa: 割れ目が 1〜2 本", "IIb: 分節が進む", "IIIa: 外側に薄い新しい骨", "IIIb: 新しい骨が 1/3 を超える", "IV: 治癒"],
+    beforeLabel: "正常",
+    afterLabel: "IV: 治癒",
+    assumptions: ["骨端が低くなる量と広がる量、割れ目の数と位置、残る骨の高さ。新しい骨の幅の例 (IIIa 24%、IIIb 62%)", "治ったあとの形は 1 つの例。丸く治ることも、もっと平らになることもある (Stulberg 分類)", "骨は大人のモデルを使い、軟骨は描いていない。骨頭が外へ寄る動きも省いた"],
+    en: {
+      name: "Modified Waldenström staging of Perthes disease (left hip)",
+      summary: "Seven radiographic stages follow the epiphysis as it dies, breaks up and is replaced by new bone from the lateral side. A coronal section of the left hip seen from the front. Purple is dead bone and green is new bone.",
+      points: [
+        "Ia: part or all of the epiphysis is sclerotic, with its height kept. Ib: height is lost but the epiphysis has not broken up",
+        "IIa: one or two vertical fissures appear. IIb: fragmentation is advanced, with no new bone on the lateral side yet",
+        "IIIa: thin new bone appears laterally and covers less than one third of the width. IIIb: solid new bone covers more than one third",
+        "IV: healed. No dead bone is visible on X-ray",
+        "Example mean durations: 6 months from the first signs to fragmentation, 8 months of fragmentation and 51 months of reossification (2 to 122). A longer fragmentation stage makes lasting deformity more likely",
+        "Surgery to contain the head in the socket is mostly considered early, up to stage IIa",
+        "Agreement was high between observers in an international study of 40 patients (κ 0.81 to 0.82). Other reports range from 0.23 to 0.76",
+      ],
+      steps: ["Ia: sclerosis, height kept", "Ib: height lost", "IIa: 1 or 2 fissures", "IIb: advanced fragmentation", "IIIa: thin new bone laterally", "IIIb: new bone over 1/3", "IV: healed"],
+      beforeLabel: "Normal",
+      afterLabel: "IV: healed",
+      assumptions: ["How much the epiphysis flattens and widens, the number and position of the fissures, and the height of the pieces. The example widths of new bone (24% in IIIa and 62% in IIIb)", "The healed shape is one example. The head may heal round or much flatter (Stulberg classification)", "The bones are an adult model and the cartilage is not drawn. Lateral shift of the head is left out"],
     },
   },
   {

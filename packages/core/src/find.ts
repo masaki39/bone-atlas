@@ -264,6 +264,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "catterall-classification": ["perthes-disease"],
   "salter-thompson-classification": ["perthes-disease"],
   "torg-classification": ["jones-fracture"],
+  "waldenstrom-classification": ["perthes-disease"],
   "herring-classification": ["perthes-disease"],
   "stulberg-classification": ["perthes-disease"],
   "vancouver-classification": ["periprosthetic-hip-fracture"],
