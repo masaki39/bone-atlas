@@ -12,7 +12,7 @@ import { DOYLE, doyleFracture } from "../src/fracture";
 import { NALEBUFF, nalebuffFinger, fingerBetween, fingerPosture } from "../src/swanNeck";
 import { ROBINSON, robinsonFracture } from "../src/fracture";
 import { MEASURES } from "../src/measures";
-import { type BilskyGrade, bilskySection, canalSection, CUFF_THICKNESS, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection } from "../src/crossSection";
+import { type BilskyGrade, bilskySection, canalSection, CUFF_THICKNESS, discSection, ELLMAN_DEPTH, ellmanSection, foramenSection, GOUTALLIER_FAT, inside, polygonArea, supraspinatusSection, toRear } from "../src/crossSection";
 import { convexPedicle, NASH_MOE_PEDICLE } from "../src/nashMoe";
 import { ao12Fracture, ao22Fracture, ao34Fracture, COUGHLIN, fernandezFracture, fraserFracture, haraguchiFracture } from "../src/fracture";
 import { DORR, DORR_SHAFT } from "../src/dorr";
@@ -917,5 +917,21 @@ describe("型を並べる分類", () => {
     const gap = (g: BilskyGrade) => Math.min(...of(g).tumor.map((p) => p[1])) - Math.max(...of(g).cord.map((p) => p[1]));
     expect(gap("1b")).toBeGreaterThan(1);
     expect(gap("1c")).toBeLessThan(0.5);
+  });
+  it("椎間板ヘルニアの形: 突出は根もとが広く、脱出は先が広く、遊離は椎間板から離れる。硬膜管には重ならない", () => {
+    const [bulge, protrusion, extrusion, free] = (["bulge", "protrusion", "extrusion", "sequestration"] as const).map(discSection);
+    /** 後ろの縁から d mm 出た所の、上下の幅 */
+    const width = (p: [number, number][], d: number) => {
+      const s = Array.from({ length: 401 }, (_, i) => -20 + i * 0.1).filter((x) => inside([x, d], p.map(toRear)));
+      return s.length ? s[s.length - 1] - s[0] : 0;
+    };
+    expect(width(protrusion.annulus, 0.5)).toBeGreaterThan(width(protrusion.annulus, 4));
+    expect(width(extrusion.escaped, 0.5)).toBeLessThan(0.5 * width(extrusion.escaped, 4.5));
+    const out = (x: { annulus: [number, number][] }) => Math.max(...x.annulus.map((q) => toRear(q)[1]));
+    expect(out(bulge)).toBeLessThan(out(protrusion));
+    // 脱出は椎間板とつながり、遊離はつながらない
+    expect(extrusion.escaped.some((q) => inside(q, extrusion.annulus))).toBe(true);
+    expect(free.escaped.some((q) => inside(q, free.annulus))).toBe(false);
+    for (const x of [bulge, protrusion, extrusion, free]) for (const q of [...x.annulus, ...x.escaped]) expect(inside(q, x.sac)).toBe(false);
   });
 });

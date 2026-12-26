@@ -1,5 +1,5 @@
 import { grafSection, type GrafType } from "../graf";
-import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
+import { type BilskyGrade, BILSKY_OFFSET, bilskySection, canalSection, CUFF_Z, discSection, type DiscShape, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
 import { giantFingerSkin, type MacrodactylyStage } from "../macrodactyly";
@@ -553,6 +553,7 @@ export class Implants {
     csf: new THREE.MeshStandardMaterial({ color: 0x9fd3ee, roughness: 0.8 }),
     rootlet: new THREE.MeshStandardMaterial({ color: 0x6f6a78, roughness: 0.8 }),
     thickFlavum: new THREE.MeshStandardMaterial({ color: 0xc47a3a, roughness: 0.8 }),
+    nucleus: new THREE.MeshStandardMaterial({ color: 0xd9705a, roughness: 0.8 }),
     bulgingDisc: new THREE.MeshStandardMaterial({ color: 0x7ea6a0, roughness: 0.8 }),
     muscleSection: new THREE.MeshStandardMaterial({ color: 0xa8483f, roughness: 0.8 }),
     fat: MATERIALS.fat(),
@@ -1519,6 +1520,8 @@ export class Implants {
         return this.addForamenSection(ctx, spec.grade);
       case "bilskySection":
         return this.addBilskySection(ctx, spec.grade);
+      case "discSection":
+        return this.addDiscSection(ctx, spec.shape);
       case "grafSection":
         return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
@@ -5220,6 +5223,19 @@ export class Implants {
       { shapes: [s.dura], material: this.materials.duraEdge },
       { shapes: s.csf.length ? [s.csf] : [], material: this.materials.csf },
       { shapes: [s.cord], material: this.materials.rootlet },
+    ]);
+  }
+
+  /** L4/5 の正中の縦断。シナリオの section (L4_inf_post を通る矢状面) に合わせる */
+  private addDiscSection(ctx: SceneContext, shape: DiscShape): void {
+    const at = ctx.atlas.landmarks.get("L4_inf_post")?.position;
+    if (!at) return;
+    const s = discSection(shape);
+    this.addPlanar(ctx, "L4", "disc-section", new THREE.Vector3(at[0], 0, 0), [new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0)], [
+      { shapes: [s.sac], material: this.materials.csf },
+      { shapes: s.roots, material: this.materials.rootlet },
+      { shapes: [s.annulus], material: this.materials.bulgingDisc },
+      { shapes: s.escaped.length ? [s.nucleus, s.escaped] : [s.nucleus], material: this.materials.nucleus },
     ]);
   }
 

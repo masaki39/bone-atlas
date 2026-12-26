@@ -191,3 +191,69 @@ export function bilskySection(grade: BilskyGrade): BilskySection {
   const sac = ellipse([T10_MID, -39.2], [6.8, 5.9], 0, 80);
   return { canal: T10_CANAL, inBone, tumor: outside, dura: behind(ellipse([T10_MID, -39.2], [7.3, 6.4], 0, 80), 0), csf: behind(sac, 0.35), cord };
 }
+
+// ------------------------------------------------------------ 椎間板ヘルニアの形 (L4/5 の正中の縦断)
+export type DiscShape = "normal" | "bulge" | "protrusion" | "extrusion" | "sequestration";
+/** 椎間板の後ろの縁の中央 (z, y)。s: 縁に沿って下へ、d: 脊柱管の側へ */
+const DISC_REAR: Point2 = [-12.6, 136.2];
+const DOWN: Point2 = [-0.61, -0.793];
+const BACK: Point2 = [-0.793, 0.61];
+const fromRear = ([s, d]: Point2): Point2 => [DISC_REAR[0] + s * DOWN[0] + d * BACK[0], DISC_REAR[1] + s * DOWN[1] + d * BACK[1]];
+export const toRear = ([z, y]: Point2): Point2 => { const [a, b] = [z - DISC_REAR[0], y - DISC_REAR[1]]; return [a * DOWN[0] + b * DOWN[1], a * BACK[0] + b * BACK[1]]; };
+/** 椎間板の前から後ろの縁まで (骨の下へすこし入れる) */
+const DISC_UPPER: Point2[] = [[24, 128.5], [16, 133.4], [9, 138.2], [0, 139.2], [-6, 140]];
+const DISC_LOWER: Point2[] = [[-13.6, 131.6], [-5, 128.2], [4, 125.6], [12, 123.2], [20, 119.6]];
+/** 後ろの縁の形 (上の椎体から下の椎体へ)。線維輪が保たれる膨隆と突出は、外側の線維ごとふくらむ */
+const REAR: Record<DiscShape, Point2[]> = {
+  normal: [[-5.4, -0.8], [0, -0.6], [5.4, -0.8]],
+  bulge: [[-5.6, -0.6], [-5, 2], [-2.6, 3.2], [0, 3.4], [2.6, 3.2], [5, 2], [5.6, -0.6]],
+  protrusion: [[-5.6, -0.6], [-4.4, 1.2], [-3, 4.6], [-1.2, 6.4], [1.2, 6.4], [3, 4.6], [4.4, 1.2], [5.6, -0.6]],
+  extrusion: [[-5.4, -0.8], [-3, 0.2], [0, 0.4], [3, 0.2], [5.4, -0.8]],
+  sequestration: [[-5.4, -0.8], [-3, 0.2], [0, 0.4], [3, 0.2], [5.4, -0.8]],
+};
+/** 線維輪の外へ出た髄核。extrusion は根もとが細くて先が太く、sequestration は椎間板から離れて下がる */
+const ESCAPED: Partial<Record<DiscShape, Point2[]>> = {
+  extrusion: [[-1.6, -4], [-1.7, 0.6], [-3.4, 2], [-4.6, 4.4], [-3.2, 7], [0, 8], [4, 7.6], [6.6, 5.6], [6.4, 3], [3.6, 1.6], [1.5, 0.6], [1.6, -4]],
+  sequestration: [[10, 0.2], [9.6, 3], [11.4, 5.8], [14.6, 6.6], [18, 5.2], [19.4, 2.4], [18, -0.6], [14, -1.4]],
+};
+const NUCLEUS: Point2[] = [[-4, 135], [-1, 136.8], [4, 136.6], [8, 134.6], [9.6, 131.4], [7.6, 128.6], [3, 128.4], [-2, 129.6], [-5.6, 131.8]];
+/** 髄核が後ろの縁へ伸びる先の深さ */
+const REACH: Partial<Record<DiscShape, number>> = { protrusion: 4, extrusion: 0.5 };
+/** 硬膜管の前と後ろの縁 (z, y)。下の端は仙骨の切り口の下へ入れて隠す (元のモデルの仙骨には管がない) */
+const SAC_FRONT: Point2[] = [[0, 216], [-0.2, 202], [-0.8, 188], [-2.6, 174], [-5.6, 163], [-9, 152], [-13, 143], [-17, 135.5], [-21.4, 127], [-26, 114], [-30.5, 101], [-34, 90]];
+const SAC_BACK: Point2[] = [[-12, 216], [-12.6, 202], [-13.4, 188], [-15, 174], [-18.6, 163], [-22.4, 152], [-26.4, 143], [-30.2, 135.5], [-33.6, 127], [-37, 114], [-39.8, 101], [-42, 90]];
+const along = (line: Point2[], u: number): Point2 => {
+  const k = Math.min(line.length - 2, Math.floor(u * (line.length - 1)));
+  const t = u * (line.length - 1) - k;
+  return [line[k][0] + (line[k + 1][0] - line[k][0]) * t, line[k][1] + (line[k + 1][1] - line[k][1]) * t];
+};
+export interface DiscSection { annulus: Point2[]; nucleus: Point2[]; escaped: Point2[]; sac: Point2[]; roots: Point2[][]; }
+
+export function discSection(shape: DiscShape): DiscSection {
+  const rear = REAR[shape];
+  const escaped = round(ESCAPED[shape] ?? [], 2);
+  // 硬膜管は、出ているものの縁から 0.7 mm 離れるまで後ろへ下がる。まわりへなだらかに戻る
+  const lump = [...round([...rear, [0, -3]], 2), ...escaped];
+  const pushed = (p: Point2, other: Point2): Point2 => {
+    const at = (t: number): Point2 => [p[0] + (other[0] - p[0]) * t, p[1] + (other[1] - p[1]) * t];
+    // 後ろへ動くと高さも変わるので、動いた先で確かめながら進める
+    for (let t = 0; t < 0.85; t += 0.01) {
+      const [s, d] = toRear(at(t));
+      if (lump.every(([a, b]) => d >= b + 0.7 - Math.max(0, Math.abs(s - a) - 0.6) * 0.8)) return at(t);
+    }
+    return at(0.85);
+  };
+  const N = 120;
+  const rows = Array.from({ length: N + 1 }, (_, i) => { const b = along(SAC_BACK, i / N); return { a: pushed(along(SAC_FRONT, i / N), b), b }; });
+  const at = (i: number, f: number): Point2 => [rows[i].a[0] + (rows[i].b[0] - rows[i].a[0]) * f, rows[i].a[1] + (rows[i].b[1] - rows[i].a[1]) * f];
+  const strip = (f: number): Point2[] => [...rows.map((_, i) => at(i, f - 0.035)), ...rows.map((_, i) => at(N - i, f + 0.035))];
+  const reach = REACH[shape];
+  const nucleus = reach === undefined ? NUCLEUS : [...NUCLEUS, ...([[2.4, -3], [1.6, reach - 0.6], [0, reach], [-1.6, reach - 0.6], [-2.4, -3]] as Point2[]).map(fromRear)];
+  return {
+    annulus: [...DISC_UPPER, ...round(rear, 0).map(fromRear), ...DISC_LOWER],
+    nucleus: round(nucleus, 2),
+    escaped: escaped.map(fromRear),
+    sac: [...rows.map((r) => r.a), ...rows.map((r) => r.b).reverse()],
+    roots: [0.2, 0.36, 0.52, 0.68, 0.84].map(strip),
+  };
+}
