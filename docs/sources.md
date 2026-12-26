@@ -11,8 +11,8 @@
 | 椎体骨折の程度 (Genant) | 20–25 / 25–40 / 40% 以上 | 一致 | [PMC3591834](https://pmc.ncbi.nlm.nih.gov/articles/PMC3591834), [Genant 1993](https://pubmed.ncbi.nlm.nih.gov/8237484/) | `ovf-types` `ovf-wedge` |
 | PSO の矯正 | 1 椎で約 30° | 一致 (全文。平均 31.7° の報告、1 椎で 30–40° とする総説) | [PMC5420824](https://pmc.ncbi.nlm.nih.gov/articles/PMC5420824), [AJNR 2018](https://www.ajnr.org/content/ajnr/39/4/606.full.pdf) | `pso` |
 | Ponte 骨切りの矯正 | 1 椎間でおよそ 10° まで | **修正** (5–10° → 報告は 8–11°。Ponte だけの値は見つからず、後方要素の骨切り全体の値で、全文では 1 椎間 9.3–10.7°) | 同上 | `ponte-scheuermann` |
-| Scheuermann 病の手術 | 70–75° を超えると考える | **修正** (75° 前後 → 70° とする報告が多く、幅は 50–80°) | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238), [ESJ 2005](https://pubmed.ncbi.nlm.nih.gov/15830215/) | `scheuermann` `ponte-scheuermann` |
-| Sorensen の基準 | 連続 3 椎体が 5° 以上楔状化 | 一致 | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238) | `scheuermann` |
+| Scheuermann 病の手術 | 70–75° を超えると考える | **修正** (75° 前後 → 70° とする報告が多く、幅は 50–80°。1 本目の全文で確認) | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238), [ESJ 2005](https://pubmed.ncbi.nlm.nih.gov/15830215/) | `scheuermann` `ponte-scheuermann` |
+| Sorensen の基準 | 連続 3 椎体が 5° 以上楔状化 | 一致 (全文)。本文では 40° を超える胸椎後弯も条件に含める | [PMC10914238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10914238) | `scheuermann` |
 | 特発性側弯症の装具と手術 | 装具 25–45°、手術 45–50° 以上 | おおむね一致 (全文の総説は装具 25–40°、40° 以上で手術を考える) | [AAFP 2024](https://www.aafp.org/fpe/2024/544-musculoskeletal-issues-children-adolescents/adolescent-idiopathic-scoliosis), [PMC11297403](https://pmc.ncbi.nlm.nih.gov/articles/PMC11297403) | `ais-lenke1` `ais-lenke5` `ais-double-major` |
 | 特発性側弯症の矯正率 | 60–70% | 一致 (椎弓根スクリューで 57–73%。全文では 65–75%) | [PMC3364343](https://pmc.ncbi.nlm.nih.gov/articles/PMC3364343), [PMC4998902](https://pmc.ncbi.nlm.nih.gov/articles/PMC4998902) | `ais-psf` |
 | 胸椎椎間板ヘルニアの高位 | 下位胸椎に多い。最多は T7/8 か T11/12 | **修正** (「T8 以下」→ 最多を T7/8 とする大きな報告がある) | [ESJ 2026](https://link.springer.com/article/10.1007/s00586-026-09797-1), [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK470388/) | `thoracic-disc-herniation` |
@@ -91,8 +91,8 @@
 | 腰部脊柱管狭窄症の水平断の見方 | 硬膜管の形と髄液の残り、外側陥凹は別に見る。黄色靱帯の肥厚は外側陥凹狭窄の原因の一つ | 一致 (全文) | [PMC8784199](https://pmc.ncbi.nlm.nih.gov/articles/PMC8784199), [PMC9750091](https://pmc.ncbi.nlm.nih.gov/articles/PMC9750091) | `lumbar-canal-stenosis-axial` `lumbar-canal-stenosis` |
 | 椎弓根の水平面での角度 | L3 12–19°、L4 16–20°、L5 23–32° | 一致 (全文。先行研究の範囲。この論文の対照群は 13°・15°・21°)。**図の軌道も修正** (L4 で 40° 近く寝ていたのを、この範囲を超えないようにした) | [PMC9121163](https://pmc.ncbi.nlm.nih.gov/articles/PMC9121163) | `pedicle-screw-axial` |
 | スクリュー逸脱の分類 (Gertzbein-Robbins) | A なし、B < 2 mm、C < 4 mm、D < 6 mm、E ≥ 6 mm。A・B は許容範囲 | 一致 (全文) | [PMC7398380](https://pmc.ncbi.nlm.nih.gov/articles/PMC7398380) | `pedicle-screw-breach` |
-| C1 外側塊スクリュー | 内側 20°・頭側 25°・骨内 19 mm (図の軌道) | **図を修正** (頭側 32°・18 mm から)。報告は頭側 24.8 ± 3.4°、推奨 16–19°、長さ 23–30 mm (長さはこの図のほうが短い)。20° まで寝かせるとヘッドか軸が後弓に触れる | [PMC13213741](https://pmc.ncbi.nlm.nih.gov/articles/PMC13213741), [PMC11735791](https://pmc.ncbi.nlm.nih.gov/articles/PMC11735791), [PMC5401831](https://pmc.ncbi.nlm.nih.gov/articles/PMC5401831) | `c1-c2-fusion` |
-| C2 椎弓根スクリュー | 内側 25–27°・頭側 38–39°・23 mm (図の軌道) | ほぼ一致。CT 180 例の安全域は内側 26–40°・頭側 32–46°・22–28 mm。別の 3D モデルの研究では 28.3°・25.5°・26.8 mm | [PMC5401831](https://pmc.ncbi.nlm.nih.gov/articles/PMC5401831), [PMC13213741](https://pmc.ncbi.nlm.nih.gov/articles/PMC13213741) | `c1-c2-fusion` |
+| C1 外側塊スクリュー | 内側 20°・頭側 25°・骨内 19 mm (図の軌道) | **図を修正** (頭側 32°・18 mm から)。報告は頭側 24.8 ± 3.4°、推奨 16–19°、長さ 23–30 mm (長さはこの図のほうが短い。24.8° と 23–30 mm は全文で確認)。20° まで寝かせるとヘッドか軸が後弓に触れる | [PMC13213741](https://pmc.ncbi.nlm.nih.gov/articles/PMC13213741), [PMC11735791](https://pmc.ncbi.nlm.nih.gov/articles/PMC11735791), [PMC5401831](https://pmc.ncbi.nlm.nih.gov/articles/PMC5401831) | `c1-c2-fusion` |
+| C2 椎弓根スクリュー | 内側 25–27°・頭側 38–39°・23 mm (図の軌道) | ほぼ一致 (全文)。CT の研究の安全域は内側 26–40°・頭側 32–46°・22–28 mm。別の 3D モデルの研究では 28.3°・25.5°・26.8 mm | [PMC5401831](https://pmc.ncbi.nlm.nih.gov/articles/PMC5401831), [PMC13213741](https://pmc.ncbi.nlm.nih.gov/articles/PMC13213741) | `c1-c2-fusion` |
 | S1 椎弓根スクリュー | 内側 23–35°、長さ 37–51 mm (図の軌道) | **図を修正** (40° を超えていたのを 34°・41 mm に。全文) | [PMC6286901](https://pmc.ncbi.nlm.nih.gov/articles/PMC6286901), [PMC10476810](https://pmc.ncbi.nlm.nih.gov/articles/PMC10476810) | `pedicle-screw-axial` |
 | 腸骨スクリュー (内側から) | 上後腸骨棘の内側・尾側から入れ、ヘッドを腸骨の後縁より沈める | おおむね一致 (全文。報告は 1.5 cm 尾側・1.0 cm 内側で、ヘッドの突出は 0.6%。図は 12 mm 尾側・4 mm 内側で、深さは作者の指摘 #95 に合わせて仙骨に当たるまで。高さは推定) | [PMC13046568](https://pmc.ncbi.nlm.nih.gov/articles/PMC13046568) | `asd-long-fusion` |
 | S2AI スクリュー | S1・S2 の後仙骨孔の間から外側 40° ほど、坐骨切痕のすぐ上を通る。腸骨スクリューより出っ張りにくい | 一致 (全文。日本人の計測では外側 47°、長さ 103–108 mm。図の軌道は外側 43°・85 mm) | [PMC10477215](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477215), [PMC9747211](https://pmc.ncbi.nlm.nih.gov/articles/PMC9747211) | `s2ai-screw-axial` |
@@ -349,10 +349,10 @@
 | 足底腱膜炎の保存療法 | 約 80% が 12 か月以内によくなる | 一致 (全文) | [PMC10802877](https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877) | `plantar-fasciitis` |
 | 踵骨棘との関係 | 痛みが消えても残り、症状のない人にもある | 一致 (全文) | [PMC10802877](https://pmc.ncbi.nlm.nih.gov/articles/PMC10802877)、[PMC5265197](https://pmc.ncbi.nlm.nih.gov/articles/PMC5265197) | `plantar-fasciitis` |
 | 足底腱膜を切る範囲 | 内側の約 40% | 一致 (全文。40〜50% を切る術式と、内側 1/3 に限る術式がある) | [PMC7903032](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903032)、[PMC12841794](https://pmc.ncbi.nlm.nih.gov/articles/PMC12841794) | `plantar-fasciotomy` `plantar-fasciitis` |
-| 足底腱膜の内視鏡手術の合併症 | 18.7%、しびれ 3.7% | 一致 (18.7% は 111/601) | [PMC8696496](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696496) | `plantar-fasciotomy` |
+| 足底腱膜の内視鏡手術の合併症 | 18.7%、しびれ 3.7% | 一致 (全文の要旨。601 人中 111 人、しびれは 22 人) | [PMC8696496](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696496) | `plantar-fasciotomy` |
 | 足底腱膜を切りすぎたとき | 土踏まずが下がり、足の外側へ負担が移る | 一致 (全文) | [PMC12841794](https://pmc.ncbi.nlm.nih.gov/articles/PMC12841794)、[PMC7903032](https://pmc.ncbi.nlm.nih.gov/articles/PMC7903032) | `plantar-fasciotomy` `plantar-fasciitis` |
 | モートン病の起こりやすい所と人 | 第3・4 趾のあいだに多い。40 代後半〜50 代前半の女性 | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341)、[PMC9535891](https://pmc.ncbi.nlm.nih.gov/articles/PMC9535891) | `morton-neuroma` |
-| モートン病のステロイド注射のあとの手術 | 約 30% | 一致 (要旨。469 人中 140 人) | [PMC8792581](https://pmc.ncbi.nlm.nih.gov/articles/PMC8792581) | `morton-neuroma` |
+| モートン病のステロイド注射のあとの手術 | 約 30% | 一致 (全文の要旨。469 人中 140 人) | [PMC8792581](https://pmc.ncbi.nlm.nih.gov/articles/PMC8792581) | `morton-neuroma` |
 | 取り出した神経の組織 | 痛みのない人の神経と変わらない | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341) | `morton-neuroma` |
 | 神経を手前へ追う長さ | 3〜4 cm | 一致 (全文) | [PMC6362341](https://pmc.ncbi.nlm.nih.gov/articles/PMC6362341) | `morton-neurectomy` |
 | 足の甲から入るときの深横中足靱帯 | 切る。足の裏からは切らない | 一致 (全文) | [PMC9535891](https://pmc.ncbi.nlm.nih.gov/articles/PMC9535891) | `morton-neurectomy` `morton-neuroma` |
@@ -506,9 +506,9 @@
 | 凍結肩の頻度と年齢 | 2〜5% (2〜10% とする文献もある)、40〜60 歳の女性 | 一致 (全文) | [PMC10670865](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670865)、[PMC7787893](https://pmc.ncbi.nlm.nih.gov/articles/PMC7787893)、[PMC11333403](https://pmc.ncbi.nlm.nih.gov/articles/PMC11333403) | `frozen-shoulder` |
 | 糖尿病の人の凍結肩 | 1 型 10.3%、2 型 22.4% | 一致 (全文。引用) | [PMC10670865](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670865) | `frozen-shoulder` |
 | 凍結肩の最初の痛みの時期 | 3 か月 | 一致 (全文) | [PMC10670865](https://pmc.ncbi.nlm.nih.gov/articles/PMC10670865)、[PMC7787893](https://pmc.ncbi.nlm.nih.gov/articles/PMC7787893) | `frozen-shoulder` `shoulder-capsular-release` |
-| 下の関節包を切る範囲 | 関節窩の縁から 10 mm 以内 | 一致 (検索結果の要約) | [PMC8084753](https://pmc.ncbi.nlm.nih.gov/articles/PMC8084753) | `shoulder-capsular-release` |
-| 関節包を一周切った成績 | ASES 約 29.5 → 約 91 (24 か月) | 一致 (検索結果の要約) | [PMC11733610](https://pmc.ncbi.nlm.nih.gov/articles/PMC11733610) | `shoulder-capsular-release` |
-| 切る範囲と成績 | 広く切るほど良いとは言えない | 一致 (検索結果の要約) | [PMC12698360](https://pmc.ncbi.nlm.nih.gov/articles/PMC12698360) | `shoulder-capsular-release` |
+| 下の関節包を切る範囲 | 関節唇のすぐ外側に沿って、直に見ながら切ると腋窩神経を避けやすい | **修正** (全文。「関節窩の縁から 10 mm 以内」の数値は引用元の本文になかった。別の総説は「縁から 1 cm 以上」と書いていて食い違うので、数値は書かない) | [PMC8084753](https://pmc.ncbi.nlm.nih.gov/articles/PMC8084753)・[PMC12698360](https://pmc.ncbi.nlm.nih.gov/articles/PMC12698360) | `shoulder-capsular-release` |
+| 関節包を一周切った成績 | ASES 約 29.5 → 約 91 (24 か月) | 一致 (全文。表で 29.5 ± 16.0 → 91.4 ± 13.5) | [PMC11733610](https://pmc.ncbi.nlm.nih.gov/articles/PMC11733610) | `shoulder-capsular-release` |
+| 切る範囲と成績 | 広く切るほど良いとは言えない | 一致 (全文、総説。引用したメタ解析では、狭く切るほうが成績が良く、合併症に差はない) | [PMC12698360](https://pmc.ncbi.nlm.nih.gov/articles/PMC12698360) | `shoulder-capsular-release` |
 | マーデルング変形の起こる人 | 女の子に多く、両側が多い。6〜13 歳で気づくことが多い (画面は「10 歳前後から思春期」) | 一致 (全文) | [PMC4993032](https://pmc.ncbi.nlm.nih.gov/articles/PMC4993032)、[PMC8056710](https://pmc.ncbi.nlm.nih.gov/articles/PMC8056710) | `madelung-deformity` |
 | マーデルング変形の X 線の目安 | 尺側への傾き 33° 以上、月状骨の落ち込み 4 mm 以上、月状骨の関節面の傾き 40° 以上、掌側へのずれ 20 mm 以上 | 一致 (全文) | [PMC4993032](https://pmc.ncbi.nlm.nih.gov/articles/PMC4993032) | `madelung-deformity` `madelung-dome-osteotomy` |
 | Vickers 靱帯が見つかる割合 | 手術した 75 手首の 83% | 一致 (全文) | [PMC8056710](https://pmc.ncbi.nlm.nih.gov/articles/PMC8056710) | `madelung-deformity` `madelung-dome-osteotomy` |
@@ -525,7 +525,7 @@
 | 大腿骨遠位の骨肉腫の腫瘍用人工関節の成績 | 部品が残る割合 5 年 67.7%・10 年 52.4%、足が残る割合 10 年 98.8%、ゆるみ 19.5%、感染 15.9%、切除の長さ平均 16.7 cm | 一致 (全文) | [PMC10319677](https://pmc.ncbi.nlm.nih.gov/articles/PMC10319677) | `distal-femoral-tumor-resection` |
 | 浮遊肩の頻度 | 外傷の患者の約 0.1% | 一致 (全文) | [PMC4559540](https://pmc.ncbi.nlm.nih.gov/articles/PMC4559540) | `floating-shoulder` |
 | 浮遊肩の治療と関節窩の角度 (GPA) | 両方の固定 15.1° → 35.5°、鎖骨だけ 25.9° → 28.2°、手術なし 24.9° → 25.2° | 一致 (全文) | [PMC4314750](https://pmc.ncbi.nlm.nih.gov/articles/PMC4314750) | `floating-shoulder-fixation` `floating-shoulder` |
-| 肩甲骨の関節外骨折の手術と保存療法 | 26 研究・601 例で有意差なし | 検索の要約で確認 | [PMC12969824](https://pmc.ncbi.nlm.nih.gov/articles/PMC12969824) | `floating-shoulder-fixation` |
+| 肩甲骨の関節外骨折の手術と保存療法 | 26 研究・601 例で有意差なし | 一致 (全文)。鎖骨の骨折を伴うもの (floating shoulder) は、両方を固定した群の点が高いが有意差はない (87.0 と 77.3、P = 0.14) | [PMC12969824](https://pmc.ncbi.nlm.nih.gov/articles/PMC12969824) | `floating-shoulder-fixation` |
 | 中足骨の疲労骨折の多い部位と復帰 | 第2が最も多く、第3・第4が続く。復帰は第2で 10 週 | 一致 (全文) | [PMC5359760](https://pmc.ncbi.nlm.nih.gov/articles/PMC5359760)、[PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306) | `metatarsal-stress-fracture` |
 | 足の疲労骨折のはじめの X 線 | 写らないことがあり、診断が遅れやすい | 一致 (全文) | [PMC10426306](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426306) | `metatarsal-stress-fracture` |
 | 人工手関節の合併症と入れ替え | 2,503 手首で合併症 36.9%、入れ替え 16.3% | 一致 (全文) | [PMC13195283](https://pmc.ncbi.nlm.nih.gov/articles/PMC13195283) | `total-wrist-arthroplasty` |
@@ -561,12 +561,12 @@
 | 大腿骨骨幹部の偽関節の定義と頻度 | 受傷から 9 か月で治りきらない、または 3 か月続けて変化がない。髄内釘のあとの 1〜14% | 一致 (全文) | [PMC9598798](https://pmc.ncbi.nlm.nih.gov/articles/PMC9598798)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-shaft-nonunion` |
 | 大腿骨偽関節に対するプレートの追加と髄内釘の入れ替え | 骨癒合率は総説で 99.8% と 74%、無作為化試験 (12 か月) で 100% と 89.65%。入れ替える釘は 1〜2 mm 太くする | 一致 (全文) | [PMC6249146](https://pmc.ncbi.nlm.nih.gov/articles/PMC6249146)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-nonunion-plating` |
 | 烏口突起骨折の型と合併損傷 | 197 例。I 型 77%、II 型 19%。I 型の 69% は上肩懸垂複合体が 2 か所以上で壊れ、その 76% が手術を受けた | 一致 (全文) | [PMC10426686](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426686) | `coracoid-fracture` |
-| 烏口突起の基部のスクリューと肩甲上神経 | 基部のすぐ近くを神経と血管が通り、向きのわずかなずれで傷つく | 一致 (検索結果の要約) | [PMC12274602](https://pmc.ncbi.nlm.nih.gov/articles/PMC12274602) | `coracoid-fixation` |
+| 烏口突起の基部のスクリューと肩甲上神経 | 基部のすぐ近くを神経と血管が通り、向きのわずかなずれで傷つく | 一致 (全文)。神経と血管は肩甲骨頸部から 6〜23 mm | [PMC12274602](https://pmc.ncbi.nlm.nih.gov/articles/PMC12274602) | `coracoid-fixation` |
 | 人工股関節のゆるみの画像の目安 | 2 mm を超える透亮像。1 mm 未満は意味が乏しい。ステムの沈み込みは 5 mm または 10 mm を超えるもの (文献で違う) | 一致 (全文) | [PMC11885930](https://pmc.ncbi.nlm.nih.gov/articles/PMC11885930)、[PMC6591276](https://pmc.ncbi.nlm.nih.gov/articles/PMC6591276) | `hip-stem-loosening` |
 | 先細りのステムによる再置換の成績 | 115 例、約 5.1 年で無菌性の大腿骨側の再置換なし 99.1% | 一致 (全文) | [PMC12861558](https://pmc.ncbi.nlm.nih.gov/articles/PMC12861558) | `revision-hip-arthroplasty` |
 | 再置換のあとの脱臼 | 1.2〜12% (モジュラー型のステムの総説) | 一致 (全文) | [PMC10929368](https://pmc.ncbi.nlm.nih.gov/articles/PMC10929368) | `revision-hip-arthroplasty` |
 | 手関節のガングリオンの部位 | 60〜80% が背側。背側のものは舟状月状骨靱帯の所から出ることが多い | 一致 (全文) | [PMC9812920](https://pmc.ncbi.nlm.nih.gov/articles/PMC9812920)、[PMC13839588](https://pmc.ncbi.nlm.nih.gov/articles/PMC13839588) | `ganglion-excision` `dorsal-wrist-ganglion` |
-| ガングリオンの年齢・性別、自然に消える割合 | 20〜40 歳代の女性に多い。49% が自然に消える | 一致 (検索結果の要約) | [PMC2682407](https://pmc.ncbi.nlm.nih.gov/articles/PMC2682407)、[PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) | `dorsal-wrist-ganglion` |
+| ガングリオンの年齢・性別、自然に消える割合 | 20〜40 歳代の女性に多い。49% が自然に消える | 自然に消える割合は一致 (全文、およそ半分)。年齢と性別は検索結果の要約 | [PMC2682407](https://pmc.ncbi.nlm.nih.gov/articles/PMC2682407)、[PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) | `dorsal-wrist-ganglion` |
 | ガングリオンの再発率 | 吸引 7〜72%、切開 6〜41%、関節鏡 0〜16% | 一致 (検索結果の要約) | [PMC10010899](https://pmc.ncbi.nlm.nih.gov/articles/PMC10010899) | `ganglion-excision` |
 | 先天性脛骨偽関節の頻度 | 出生 14〜25 万に 1 | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511)、[PMC10997800](https://pmc.ncbi.nlm.nih.gov/articles/PMC10997800) | `congenital-tibial-pseudarthrosis` `congenital-pseudarthrosis-surgery` |
 | 先天性脛骨偽関節の手術の成績 | 骨癒合は平均 72% (21〜100%)。全例が癒合した報告でも再骨折 40% | 一致 (全文) | [PMC6442511](https://pmc.ncbi.nlm.nih.gov/articles/PMC6442511) | `congenital-pseudarthrosis-surgery` |
@@ -632,10 +632,10 @@
 | 鉤の切除後の復帰と合併症 | 復帰の中央値 6 週 (1〜36 週)、合併症 25% (多くは一時的な尺骨神経の障害) | 一致 (全文) | [PMC5626650](https://pmc.ncbi.nlm.nih.gov/articles/PMC5626650) | `hook-of-hamate-excision` |
 | 鉤骨折の保存治療 | つきにくいが、全員ついたという 16 人の報告もある | 一致 (全文。報告どうしで食い違う) | [PMC12019143](https://pmc.ncbi.nlm.nih.gov/articles/PMC12019143)、[PMC5626650](https://pmc.ncbi.nlm.nih.gov/articles/PMC5626650) | `hook-of-hamate-fracture` |
 | ギヨン管症候群の原因と 3 つの区域 | ガングリオンが最も多い。分岐の前は運動と感覚、深い枝は運動だけ | 一致 (全文) | [PMC9118461](https://pmc.ncbi.nlm.nih.gov/articles/PMC9118461) | `guyon-canal-syndrome` `guyon-canal-release` |
-| ギヨン管の開放の成績 | 鉤爪のような手になった 11 人で、全例の筋力が良くなり 8 人 (73%) が正常に戻る | 一致 (要旨と本文。分岐の前で押された例だけの報告) | [PMC13216076](https://pmc.ncbi.nlm.nih.gov/articles/PMC13216076) | `guyon-canal-release` `guyon-canal-syndrome` |
+| ギヨン管の開放の成績 | 鉤爪のような手になった 11 人で、全例の筋力が良くなり 8 人 (73%) が正常に戻る | 一致 (全文)。鉤爪の形は 11 人中 10 人で治った。分岐の前で押された例だけの報告 | [PMC13216076](https://pmc.ncbi.nlm.nih.gov/articles/PMC13216076) | `guyon-canal-release` `guyon-canal-syndrome` |
 | ギヨン管症候群で手背の感覚が保たれること | 手背枝は管の約 5 cm 手前で分かれる | 一致 (全文) | [PMC12086475](https://pmc.ncbi.nlm.nih.gov/articles/PMC12086475/) | `guyon-canal-syndrome` |
 | 足関節の前方インピンジメントの原因 | ボールの衝撃・くり返す背屈と捻挫。関節包の牽引説には反論がある | 一致 (全文) | [PMC2684147](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684147) | `anterior-ankle-impingement` |
-| 前方インピンジメントの軟骨の溝 | 手術を受けた選手 34 人のうち 26 人 (76.5%) | 一致 (要旨) | [PMC10230799](https://pmc.ncbi.nlm.nih.gov/articles/PMC10230799) | `anterior-ankle-impingement` |
+| 前方インピンジメントの軟骨の溝 | 手術を受けた選手 34 人のうち 26 人 (76.5%) | 一致 (全文。34 人中 26 人) | [PMC10230799](https://pmc.ncbi.nlm.nih.gov/articles/PMC10230799) | `anterior-ankle-impingement` |
 | 前方インピンジメントの関節鏡の成績 | 平均の成功率 81.04% | 一致 (要旨。復帰までの期間は、似た 2 つの要旨で 8 週と 8 か月に食い違うので書いていない) | [PMC8795043](https://pmc.ncbi.nlm.nih.gov/articles/PMC8795043)、[PMC8704851](https://pmc.ncbi.nlm.nih.gov/articles/PMC8704851) | `anterior-ankle-impingement` |
 | 骨棘の再発 | X 線で再び出ても機能の点数は良いまま | 一致 (全文での引用。再発しなかったという報告もある) | [PMC6053762](https://pmc.ncbi.nlm.nih.gov/articles/PMC6053762) | `anterior-ankle-debridement` |
 | 三角骨の頻度 | まとめた報告で 10.3%、CT で 32.5% という報告もある | 一致 (全文での引用) | [PMC11817386](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817386) | `os-trigonum-syndrome` `os-trigonum-excision` |
@@ -670,7 +670,7 @@
 | Hoffa 骨折の起こり方と見落とし | 膝を 90° 以上曲げて軸圧。ずれのないものは最大 30% が見落とされる | 一致 (全文) | [PMC6408088](https://pmc.ncbi.nlm.nih.gov/articles/PMC6408088) | `hoffa-fracture` |
 | Hoffa 骨折の外側の割合 | 56 例で外側 83% | 一致 (全文) | [PMC10822794](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794) | `hoffa-fracture` |
 | Hoffa 骨折の偽関節 | 群により 0〜14% | 一致 (全文) | [PMC10822794](https://pmc.ncbi.nlm.nih.gov/articles/PMC10822794) | `hoffa-fracture-fixation` |
-| Hoffa 骨折のプレートの追加 | スクリューだけと比べた明らかな利点はまだ示されていない | 検索の要約で確認 | [PMC13769685](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769685) | `hoffa-fracture-fixation` |
+| Hoffa 骨折のプレートの追加 | スクリューだけと比べた明らかな利点はまだ示されていない | 一致 (全文)。膝の動きが早く戻るかもしれないが手術は長くなり、長い目でみた機能と癒合に差はない。もとの研究は少なく偏りが大きい | [PMC13769685](https://pmc.ncbi.nlm.nih.gov/articles/PMC13769685) | `hoffa-fracture-fixation` |
 | 頸椎の屈曲型涙滴骨折の高位 | C5 が最大 74%、C4 16%、C6 10% | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533) | `cervical-teardrop-fracture` `cervical-teardrop-corpectomy` |
 | 涙滴骨折の神経障害と、保存治療後の後弯 | まとまった報告で半数以上に神経障害。保存治療で遅れて後弯が残る例が多い (最大 100% とする報告) | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533) | `cervical-teardrop-fracture` `cervical-teardrop-corpectomy` |
 | 屈曲型の手術の入り方 | 前方が最も多い。伸展型は C2 に多く、多くは保存 | 一致 (全文) | [PMC12497533](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497533)、[PMC2852077](https://pmc.ncbi.nlm.nih.gov/articles/PMC2852077) | `cervical-teardrop-fracture` |
@@ -727,7 +727,7 @@
 | メゾヌーヴ骨折の治療の原則 | 内果は固定、三角靱帯は縫わなくてよい、スクリュー 1〜2 本、近位の腓骨は留めない | 一致 (全文) | [PMC8461909](https://pmc.ncbi.nlm.nih.gov/articles/PMC8461909) | `syndesmotic-fixation` `maisonneuve-fracture` |
 | 脛腓靱帯結合の固定 | 貫く皮質の数・本数で差は示されていない。透視で良く見えてもずれていることがある。suture button は抜く予定が要らない | 一致 (全文) | [PMC4128849](https://pmc.ncbi.nlm.nih.gov/articles/PMC4128849) | `syndesmotic-fixation` |
 | 脛骨粗面の移行術を考える TT-TG | 20 mm 以上なら強く考え、15〜20 mm は危険因子と合わせて。4.5 mm スクリュー 2 本 | 一致 (全文) | [PMC11931163](https://pmc.ncbi.nlm.nih.gov/articles/PMC11931163) | `tibial-tubercle-transfer` |
-| TT-TG 20 mm の境目の根拠の弱さ | 推奨されているが、強い根拠はない | 検索の要約で確認 | [PMC4702155](https://pmc.ncbi.nlm.nih.gov/articles/PMC4702155) | `tibial-tubercle-transfer` |
+| TT-TG 20 mm の境目の根拠の弱さ | 推奨されているが、強い根拠はない | 一致 (全文) | [PMC4702155](https://pmc.ncbi.nlm.nih.gov/articles/PMC4702155) | `tibial-tubercle-transfer` |
 | 脛骨粗面の骨切りの形と目標 | 長さ約 6 cm、遠位の皮質を蝶番に残せる。目標の TT-TG は 12 mm。前へ出すと関節の力が減る。粗面の骨折・偽関節・矯正しすぎ・感染・スクリューの刺激 | 一致 (全文) | [PMC5622023](https://pmc.ncbi.nlm.nih.gov/articles/PMC5622023) | `tibial-tubercle-transfer` |
 | MPFL 再建との併用 | 失敗は 3.2% と 5.1% (単独)。再手術は併用で 10.7%、単独で 1.9%。おもに固定材料の抜去 | 一致 (全文) | [PMC11514948](https://pmc.ncbi.nlm.nih.gov/articles/PMC11514948) | `tibial-tubercle-transfer` |
 | 三関節固定術の成績 | 422 例で症状のある偽関節 4.5%、予定外の再手術 13.7% | 一致 (全文。要旨のみの論文) | [PMC8696870](https://pmc.ncbi.nlm.nih.gov/articles/PMC8696870) | `triple-arthrodesis` |
@@ -924,7 +924,7 @@
 | 距骨体部骨折の整復の質と成績 | 整復の質が機能の成績と相関 | 一致 (全文) | [PMC4783685](https://pmc.ncbi.nlm.nih.gov/articles/PMC4783685) | `talar-body-fixation` `talar-body-fracture` |
 | 前額面のせん断骨折のスクリュー | 3 mm のヘッドレススクリュー、三角靱帯の血管を守る (症例報告) | 一致 (全文) | [PMC13030442](https://pmc.ncbi.nlm.nih.gov/articles/PMC13030442) | `talar-body-fixation` |
 | 垂直剪断型の割合と第5腰椎の横突起 | 骨盤輪損傷の 14%。回旋・上下に不安定で固定が要る。横突起の裂離は腸腰靱帯の断裂のしるし | 一致 (全文) | [PMC8870907](https://pmc.ncbi.nlm.nih.gov/articles/PMC8870907) | `vertical-shear-pelvic-injury` |
-| 第5腰椎の横突起骨折と骨盤の不安定性 | 関連の有無は報告によって分かれる | 検索の要約で確認 (多変量解析の文は未確認) | [PMC6834465](https://pmc.ncbi.nlm.nih.gov/articles/PMC6834465) | `vertical-shear-pelvic-injury` `triangular-osteosynthesis` |
+| 第5腰椎の横突起骨折と骨盤の不安定性 | 関連の有無は報告によって分かれる | 一致 (全文)。146 人の多変量解析では仙骨骨折 (CT で OR 18.2) と輸血 (3.2) に関連。関連を認めない報告も引用されている | [PMC6834465](https://pmc.ncbi.nlm.nih.gov/articles/PMC6834465) | `vertical-shear-pelvic-injury` `triangular-osteosynthesis` |
 | Tile C の死亡率 | 10% を超える | 一致 (全文) | [PMC12574301](https://pmc.ncbi.nlm.nih.gov/articles/PMC12574301) | `vertical-shear-pelvic-injury` |
 | 三角固定の適応 | 仙骨孔を通るか内側なら三角固定、外側なら腸骨仙骨スクリューか三角固定。前方の固定を合わせる | 一致 (全文) | [PMC10764139](https://pmc.ncbi.nlm.nih.gov/articles/PMC10764139) | `triangular-osteosynthesis` |
 | 三角固定の荷重の伝わり方と器具の突出 | 腰椎から腸骨へ直接伝わる。低い位置から入れると突出しにくい。半年で抜ける | 一致 (全文) | [PMC9249073](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249073) | `triangular-osteosynthesis` |
@@ -1444,7 +1444,7 @@
 | 同 切除と除圧 | 良い結果は切除 92.0%、除圧 82.8% (23 研究・818 例) | 一致 (抄録。学会発表) | [PMC12720760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12720760/) | `lfcn-decompression` |
 | 同 図の形 | 神経の太さ・枝・下の通り道、くびれとふくらみ、靱帯のたわみと開く幅 | 推定 | — | `meralgia-paresthetica` `lfcn-decompression` |
 | 歯突起のまわりの石灰化 (crowned dens syndrome) | 首の痛み・発熱・こわばり、とくに回旋の制限、CRP の上昇、髄膜炎などとの誤診。環椎横靱帯・翼状靱帯の石灰化。65 歳を超えた女性 | 一致 (全文) | [PMC9249022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9249022/)・[PMC6652686](https://pmc.ncbi.nlm.nih.gov/articles/PMC6652686/)・[PMC13525239](https://pmc.ncbi.nlm.nih.gov/articles/PMC13525239/)・[PMC12194727](https://pmc.ncbi.nlm.nih.gov/articles/PMC12194727/) | `crowned-dens` |
-| 同 頻度 | 偽痛風の人の CT で首の石灰化が 51% と 69% (2 つの報告) | 一致 (孫引き) | [PMC3969430](https://pmc.ncbi.nlm.nih.gov/articles/PMC3969430/) | `crowned-dens` |
+| 同 頻度 | 偽痛風の人の CT で首の石灰化が 51% と 69% (2 つの報告) | 一致 (全文の総説の引用。49 人中 25 人と 35 人中 24 人。もとの論文は未照合) | [PMC3969430](https://pmc.ncbi.nlm.nih.gov/articles/PMC3969430/) | `crowned-dens` |
 | 膝の偽痛風 | 石灰化は膝、とくに半月板に最も多く、次が手関節。65 歳を超えた人、X 線で見えなくても否定できない。弱い正の複屈折 | 一致 (全文) | [PMC5045115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045115/)・[PMC10034772](https://pmc.ncbi.nlm.nih.gov/articles/PMC10034772/) | `knee-pseudogout` |
 | 同 治療と原因 | 関節液を抜いてステロイドを注射、消炎鎮痛薬、コルヒチン。副甲状腺機能亢進症・ヘモクロマトーシス・低マグネシウム血症 | 一致 (全文) | [PMC10961350](https://pmc.ncbi.nlm.nih.gov/articles/PMC10961350/)・[PMC5045115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5045115/) | `knee-pseudogout` |
 | 同 図の形 | 粒の数・大きさ・並び、環椎横靱帯の太さ | 推定 | — | `crowned-dens` `knee-pseudogout` |

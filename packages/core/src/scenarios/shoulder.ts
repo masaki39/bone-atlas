@@ -2187,7 +2187,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     points: [
       "注射や運動療法を続けても硬さが残る人に行う",
       "まず前上方の腱板疎部と烏口上腕靱帯を、続いて前・下・後ろの関節包を切る",
-      "下では腋窩神経がすぐ近くを通る。関節窩の縁から 10 mm 以内で切ると避けやすい",
+      "下では腋窩神経がすぐ近くを通る。関節唇のすぐ外側に沿って、直に見ながら切ると避けやすい",
       "どこまで切るかは意見が分かれる。一周切る方法のほか、下と後ろを残す方法もあり、広く切るほど良いとは示されていない",
       "一周切った報告では、肩の点数 (ASES。100 点満点で高いほどよい) が約 30 から 2 年後に約 91 になった",
       "手術のあとは、また硬くならないように、早くから動かす",
@@ -2208,7 +2208,7 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       points: [
         "For stiffness that persists despite injections and exercise",
         "The rotator interval and coracohumeral ligament at the front and top are released first, then the anterior, inferior and posterior capsule",
-        "The axillary nerve runs close below. Staying within 10 mm of the glenoid rim helps to avoid it",
+        "The axillary nerve runs close by below. Cutting just outside the labrum, under direct view, helps to avoid it",
         "How much to release is debated. Besides the full 360° release, the inferior and posterior capsule can be left, and a wider release has not been shown to be better",
         "In a series of 360° releases, the ASES shoulder score (0–100, higher is better) rose from about 30 to about 91 at two years",
         "The shoulder is moved early after surgery so that it does not stiffen again",
