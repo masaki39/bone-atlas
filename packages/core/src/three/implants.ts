@@ -1,3 +1,4 @@
+import { grafSection, type GrafType } from "../graf";
 import { canalSection, CUFF_Z, ellmanSection, FORAMEN_X, foramenSection, supraspinatusSection, SUPRASPINATUS_X, type EllmanType, type GoutallierStage, type LeeGrade, type Point2, type SchizasGrade } from "../crossSection";
 import * as THREE from "three";
 import { type CamptodactylyStage, RELEASED, superficialisPath } from "../camptodactyly";
@@ -518,6 +519,9 @@ const WRIST_FUSION_GRAFT: Vec3[] = [
   [-11.8, -57.6, 1.9], [-8.8, -58.1, 2.3], [-14.5, -56.2, 2.7], [-5.6, -58.5, 4.4], [-7.3, -56.2, 5.2],
   [-8.7, -73, -1.6], [-14.3, -74.2, -0.6], [-6.2, -71.8, -0.3], [-11.3, -73.4, 0.4], [-13.9, -73.6, 2],
 ];
+
+/** Graf 分類の模式図の色 */
+const GRAF_COLORS = { bone: "#efe6cf", head: "#7f9db5", cartilage: "#a9cfe0", labrum: "#e05a4a", baseline: "#ffffff", alpha: "#ffd24d", beta: "#7ee08a" } as const;
 
 /** Habermeyer 分類の型ごとに、長頭腱が溝から内側へずれる量 (mm。推定) */
 const PULLEY_SHIFT = [0, 2.5, 3.5, 8, 9] as const;
@@ -1512,6 +1516,8 @@ export class Implants {
         return this.addCanalSection(ctx, spec.grade);
       case "foramenSection":
         return this.addForamenSection(ctx, spec.grade);
+      case "grafSection":
+        return this.addGrafSection(ctx, spec.type);
       case "tendonSection":
         return this.addTendonSection(ctx, spec.tear);
       case "cuffSection":
@@ -5167,7 +5173,7 @@ export class Implants {
   }
 
   /** 輪切りの面のすぐ下に、薄い板を重ねて描く。横・縦の軸と、重ねる順 (大きいほど上) を渡す */
-  private addPlanar(ctx: SceneContext, bone: string, name: string, origin: THREE.Vector3, [x, y]: [THREE.Vector3, THREE.Vector3], layers: { shapes: Point2[][]; material: THREE.Material }[]): void {
+  private addPlanar(ctx: SceneContext, bone: string, name: string, origin: THREE.Vector3, [x, y]: [THREE.Vector3, THREE.Vector3], layers: { shapes: Point2[][]; material: THREE.Material }[], gap = 0.15): void {
     const down = x.clone().cross(y);
     const basis = new THREE.Matrix4().makeBasis(x, y, down);
     layers.forEach(({ shapes, material }, i) => {
@@ -5175,7 +5181,7 @@ export class Implants {
       const geometry = new THREE.ExtrudeGeometry(shapes.map((p) => new THREE.Shape(p.map(([a, b]) => new THREE.Vector2(a, b)))), { depth: 0.6, bevelEnabled: false });
       const mesh = new THREE.Mesh(geometry, material);
       mesh.quaternion.setFromRotationMatrix(basis);
-      mesh.position.copy(origin).addScaledVector(down, 0.1 + 0.15 * (layers.length - 1 - i));
+      mesh.position.copy(origin).addScaledVector(down, 0.1 + gap * (layers.length - 1 - i));
       mesh.name = `${name}-${i + 1}`;
       this.attach(ctx, bone, origin.toArray(), mesh);
     });
@@ -5215,6 +5221,25 @@ export class Implants {
       { shapes: [down(s.tendon)], material: this.materials.ligament },
       { shapes: s.tear.length ? [down(s.tear)] : [], material: this.materials.csf },
     ]);
+  }
+
+  /** 乳児の股関節の Graf 分類の模式図。左の骨頭の中心に置く */
+  private addGrafSection(ctx: SceneContext, type: GrafType): void {
+    const id = "femoral_head_center_L";
+    if (!ctx.atlas.landmarks.has(id)) return;
+    const s = grafSection(type);
+    const paint = (color: string) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+    const c = GRAF_COLORS;
+    this.addPlanar(ctx, "hip_L", "graf-section", v3(ctx.atlas.landmark(id).position), [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)], [
+      { shapes: [s.baseline], material: paint(c.baseline) },
+      { shapes: [s.alphaLine], material: paint(c.alpha) },
+      { shapes: s.betaLine ? [s.betaLine] : [], material: paint(c.beta) },
+      { shapes: [s.labrum], material: paint(c.labrum) },
+      { shapes: [s.cartilage], material: paint(c.cartilage) },
+      { shapes: [s.bone], material: paint(c.bone) },
+      { shapes: [s.head, s.trochanter], material: paint(c.head) },
+      { shapes: [s.femur], material: paint(c.bone) },
+    ], 0.7);
   }
 
   /** 左の棘上筋の輪切り。シナリオの section (x = SUPRASPINATUS_X) に合わせる */

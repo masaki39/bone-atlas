@@ -1,3 +1,4 @@
+import type { GrafType } from "./graf";
 import type { EllmanType, GoutallierStage, LeeGrade, SchizasGrade } from "./crossSection";
 import type { CamptodactylyStage } from "./camptodactyly";
 import type { MacrodactylyStage } from "./macrodactyly";
@@ -574,6 +575,7 @@ export type ImplantSpec =
   | { kind: "tibialPhysisPin"; side: Side; index: 1 | 2 } // 脛骨近位骨端線損傷を、骨幹端の内側 (1) と外側 (2) から留める鋼線
   | { kind: "canalSection"; grade: SchizasGrade } // L4/5 の輪切りに描く硬膜管・馬尾・黄色靱帯・脂肪 (Schizas 分類)。入れる物ではなく体の一部
   | { kind: "foramenSection"; grade: LeeGrade } // 左の L4/5 椎間孔の縦の断面に描く根・脂肪・椎間板・黄色靱帯 (Lee 分類)。体の一部
+  | { kind: "grafSection"; type: GrafType } // 乳児の左の股関節の超音波の模式図 (Graf 分類)。骨のモデルは隠して使う
   | { kind: "tendonSection"; tear?: EllmanType } // 左の棘上筋腱の縦の断面と、部分断裂の裂け目 (Ellman 分類)。体の一部
   | { kind: "cuffSection"; stage: GoutallierStage } // 左の肩甲骨の輪切りに描く棘上筋と脂肪 (Goutallier 分類)。これも体の一部
   | { kind: "physealBar"; side: Side; fat?: boolean } // 大腿骨遠位の成長軟骨の外側をまたぐ骨の橋 (fat: 橋を削った穴に詰めた脂肪)。成長軟骨の残りは growthPlate の femurBar
