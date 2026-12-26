@@ -1679,6 +1679,9 @@
 | 同 放射状断裂と輪の張力、水平断裂と加齢 | 放射状は円周の線維を切り、半月板がはみ出しやすい。水平は変性した半月板に多い | 一致 (全文) | [PMC12894249](https://pmc.ncbi.nlm.nih.gov/articles/PMC12894249/)・[PMC13652587](https://pmc.ncbi.nlm.nih.gov/articles/PMC13652587/) | `meniscal-tear-patterns` |
 | 同 形ごとの割合 | 水平 27%・斜め 19%・放射状 18%・バケツ柄 16%・縦 12%・複合 8% (成人) | 一致 (全文の総説が引く 1 つの報告)。縦 18.2〜37.6% とする総説もあり、集団で違う | [PMC12192316](https://pmc.ncbi.nlm.nih.gov/articles/PMC12192316/)・[PMC8249336](https://pmc.ncbi.nlm.nih.gov/articles/PMC8249336/) | `meniscal-tear-patterns` |
 | 同 図の形 | 裂ける位置・長さ、開き、弁がずれる量 | 推定 | — | `meniscal-tear-patterns` |
+| Lodwick 分類の型 | IA 硬い縁、IB 硬い縁がない、IC 境目がぼやける、II 虫食い状、III 浸透状。改訂版は IA・IB を 1、IC を 2、虫食い状・浸透状などを 3 | 一致 (全文)。もとの論文 (Lodwick 1980、改訂版の Caracciolo 2016) は未照合 | [PMC11099578](https://pmc.ncbi.nlm.nih.gov/articles/PMC11099578) | `lodwick-classification` |
+| 同 読み手の一致と当たる割合 | 20 人が 48 の病変を分類。一致 39% (κ 0.23)、I の 76.3% が良性、III の 73.3% が悪性。改訂版の著者の報告では 94% と 81% (183 人) | 一致 (全文) | [PMC12228233](https://pmc.ncbi.nlm.nih.gov/articles/PMC12228233) | `lodwick-classification` |
+| 同 図の形 | 病変の位置・大きさ、穴の数と並び、皮質の帯 2.4 mm | 推定 | — | `lodwick-classification` |
 
 ## 作者が確認した推定値
 

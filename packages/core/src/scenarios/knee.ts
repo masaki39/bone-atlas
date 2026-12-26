@@ -1,3 +1,4 @@
+import type { LodwickType } from "../lodwick";
 import type { MeniscalTear } from "../meniscalTears";
 import type { CampanacciGrade } from "../campanacci";
 import { lamontTibia, type LamontType } from "../fracture";
@@ -212,6 +213,8 @@ const BRODIE_FOCUS = ["tibial_plateau_lateral_L", "tibial_plateau_medial_L", "ti
 const abscess: SceneSpec = { ...BRODIE_BASE, jointLigaments: [{ kind: "brodieAbscess", side: "L" }] };
 const abscessCleared: SceneSpec = { ...BRODIE_BASE, fractures: [brodieTibia("L", true)], jointLigaments: [{ kind: "brodieAbscess", side: "L", torn: true }] };
 const GCT_BASE: SceneSpec = { soft: none, ghost: ["femur_L", "patella_L"], showResected: false };
+/** 骨の壊れ方の型 (Lodwick 分類)。Campanacci 分類と同じ断面に描く */
+const lodwick = (type: LodwickType): SceneSpec => ({ soft: none, implants: [{ kind: "lodwickSection", type }] });
 /** Campanacci 分類。前額断に皮質と腫瘍を描く */
 const campanacci = (grade: CampanacciGrade): SceneSpec => ({ soft: none, implants: [{ kind: "campanacciSection", grade }] });
 const giantCell = (cleared?: boolean): SceneSpec => ({ ...GCT_BASE, ...(cleared && { fractures: [condylarWindow("L")] }), jointLigaments: [{ kind: "femoralGiantCellTumor", side: "L", ...(cleared && { torn: true }) }] });
@@ -5294,6 +5297,55 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal",
       afterLabel: "Giant cell tumour",
       assumptions: ["The site, size (about 4 cm in height and depth and 3 cm in width) and shape of the tumour", "Thinning and expansion of the cortex and any part outside the bone are not drawn"],
+    },
+  },
+  {
+    id: "lodwick-classification",
+    category: "disease",
+    topic: "lesion",
+    region: "knee",
+    classification: true,
+    name_ja: "Lodwick 分類 (骨の壊れ方の型、左の大腿骨遠位)",
+    name_en: "Lodwick classification of bone destruction (left distal femur)",
+    summary: "骨腫瘍の X 線で、骨の壊れ方と境目の様子を見て、病変の勢いを推し量る。左の大腿骨遠位を前額断で切り、前から見た図。紫が骨の壊れた所、白い帯が皮質と、病変のまわりの硬くなった縁。",
+    points: [
+      "IA (地図状): 1 つのかたまりで、境目がはっきりし、硬くなった縁がある",
+      "IB (地図状): 境目ははっきりするが、硬くなった縁がない",
+      "IC (地図状): 1 つのかたまりだが、境目がぼやける",
+      "II (虫食い状): 縁の不整な穴がいくつもあく。急に広がる悪性の病変を疑う",
+      "III (浸透状): 細かい穴が広い範囲に散り、骨梁を残しながら広がる。正常な骨との境目が分からない",
+      "I ほど良性、III ほど悪性が多い。改訂版は IA・IB を 1、IC を 2、II・III などを 3 とする",
+      "これだけでは決められない。20 人が 48 の病変を読んだ研究では、読み手の一致は低く (κ 0.23)、良性とした I の 76%、悪性とした III の 73% しか当たらなかった",
+    ],
+    groups: ["femur"],
+    hidden: OCD_HIDDEN,
+    focus: ["lateral_epicondyle_L", "medial_epicondyle_L", "femoral_canal4_L", "knee_ocd_L"],
+    view: "anterior",
+    section: { landmark: "knee_center_L", plane: "coronal", offset: 2.51, fill: true },
+    measures: [],
+    before: lodwick("normal"),
+    steps: () => (["IA", "IB", "IC", "II"] as const).map(lodwick),
+    after: lodwick("III"),
+    stepLabels: ["IA: 硬い縁がある", "IB: 硬い縁がない", "IC: 境目がぼやける", "II: 虫食い状", "III: 浸透状"],
+    beforeLabel: "正常",
+    afterLabel: "III: 浸透状",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "病変の位置・大きさ、穴の数・大きさ・並び", "元のモデルには皮質と海綿骨の区別がないため、皮質は輪郭に沿った厚さ 2.4 mm の帯で見立てた", "分類は X 線で行う。ここでは違いが見えるように断面で描いた"],
+    en: {
+      name: "Lodwick classification of bone destruction (left distal femur)",
+      summary: "On radiographs of bone tumors, the pattern of destruction and the margin suggest how aggressive a lesion is. The left distal femur is cut in the coronal plane and seen from the front. Purple is destroyed bone; the white band is cortex and the hardened rim around the lesion.",
+      points: [
+        "IA (geographic): a single area with a sharp margin and a hardened rim",
+        "IB (geographic): a sharp margin without a hardened rim",
+        "IC (geographic): a single area with a blurred margin",
+        "II (moth-eaten): several holes with ragged edges. Suspect a rapidly spreading malignant lesion",
+        "III (permeative): many fine holes over a wide area that spare some trabeculae. The border with normal bone cannot be seen",
+        "Type I is more often benign and type III more often malignant. A modified version calls IA and IB grade 1, IC grade 2, and II and III, among others, grade 3",
+        "The pattern alone does not settle the diagnosis. When 20 readers graded 48 lesions, agreement was poor (kappa 0.23); 76% of lesions graded I were benign and 73% of those graded III were malignant",
+      ],
+      steps: ["IA: hardened rim", "IB: no hardened rim", "IC: blurred margin", "II: moth-eaten", "III: permeative"],
+      beforeLabel: "Normal",
+      afterLabel: "III: permeative",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The site and size of the lesion, and the number, size and layout of the holes", "The source model does not separate cortex from cancellous bone, so a band 2.4 mm thick along the outline stands in for the cortex", "The classification uses plain radiographs. A cut surface is drawn here to make the differences visible"],
     },
   },
   {

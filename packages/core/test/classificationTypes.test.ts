@@ -1,3 +1,4 @@
+import { type LodwickType, lodwickSection } from "../src/lodwick";
 import { type MeniscalTear, meniscalTearPieces } from "../src/meniscalTears";
 import { campanacciSection, outsideBone } from "../src/campanacci";
 import { GRAF, type GrafType, grafSection } from "../src/graf";
@@ -971,5 +972,21 @@ describe("型を並べる分類", () => {
     expect(moved("horizontalFlap")).toBeGreaterThan(3);
     // 弁は付け根ではずれない
     for (const p of at("verticalFlap")) for (const q of p.rows[p.rows.length - 1]) expect(q.inward).toBeCloseTo(0, 6);
+  });
+  it("Lodwick 分類: IA だけ硬い縁があり、II は大きめの穴が、III は細かい穴がたくさん、骨の中に散る", () => {
+    const at = (type: LodwickType) => lodwickSection(type);
+    const types = ["normal", "IA", "IB", "IC", "II", "III"] as const;
+    expect(types.map((x) => at(x).rim.length > 0)).toEqual([false, true, false, false, false, false]);
+    const count = types.map((x) => at(x).holes.length);
+    expect(count.slice(0, 3)).toEqual([0, 1, 1]);
+    expect(count[4]).toBeGreaterThan(20);
+    expect(count[5]).toBeGreaterThan(count[4] * 4);
+    expect(at("IA").holes).toEqual(at("IB").holes);
+    const largest = (x: LodwickType) => Math.max(...at(x).holes.map(polygonArea));
+    expect(largest("II")).toBeLessThan(largest("IB") / 10);
+    expect(largest("III")).toBeLessThan(largest("II") / 4);
+    for (const x of types) for (const h of at(x).holes) expect(outsideBone(h)).toBe(0);
+    // 描くたびに同じ形になる
+    expect(at("III")).toEqual(at("III"));
   });
 });
