@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # tools/media.mjs が描いたものを、GitHub の refs/media/cases に置く (.github/workflows/media.yml が使う)。
 #   tools/media-publish.sh PARTS REMOTE COMMIT
+# KEEP=1 のときは、送られてきたファイルだけを差し替えてほかは残し、「どこまで描いたか」も進めない (ONLY で一部の画像だけを描いたとき)。
 # PARTS/<手分けした番号>/ に、症例ごとのフォルダーと removed.txt (なくなった症例の ID) がある。
 # 置き場は合計で 1 GB ほどになるので、前のファイルはダウンロードせず、一覧だけを読んで差し替える。履歴は残さない (毎回、親のないコミットにする)。
 set -euo pipefail
@@ -28,13 +29,16 @@ n=0
 for dir in "$parts"/*/*/; do
   [ -d "$dir" ] || continue
   id=$(basename "$dir")
-  drop "$id"
-  git --work-tree="$(dirname "$dir")" add -f -- "$id"
+  [ -n "${KEEP:-}" ] || drop "$id"
+  git --work-tree="$(dirname "$dir")" add -f --ignore-removal -- "$id"
+  # (--ignore-removal: 手元にないファイルを、消したことにしない)
   # 1 回に送る量に上限があるので、分けて送る
   n=$((n + 1))
   if ((n % 200 == 0)); then push "$n cases"; fi
 done
 # どこまで描いたか。最後に書くので、途中で止まったときは次の回が同じ所からやり直す
-printf '%s\n' "$commit" > commit.txt
-git add -f commit.txt
+if [ -z "${KEEP:-}" ]; then
+  printf '%s\n' "$commit" > commit.txt
+  git add -f commit.txt
+fi
 push "$n cases, done"

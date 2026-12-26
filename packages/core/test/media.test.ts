@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { caseVideo, mediaSources, stageImages, VIDEO } from "../../../apps/demo/lib/media";
+import { caseSheet, caseVideo, mediaSources, stageImages, VIDEO } from "../../../apps/demo/lib/media";
 import { scenarioRecord, SCENARIOS } from "../src";
 
 describe("症例の画像と動画の URL", () => {
   it("データに書く URL は、すべての症例で配信の口が受け付ける", () => {
     for (const s of SCENARIOS) {
       const phases = scenarioRecord(s).stages.map((x) => x.phase);
-      const urls = [...phases.flatMap((p) => Object.values(stageImages("", s.id, p))), caseVideo("", s.id, phases).mp4].flatMap((x) => [x.en, x.ja]);
+      const urls = [...phases.flatMap((p) => Object.values(stageImages("", s.id, p))), caseVideo("", s.id, phases).mp4, caseSheet("", s.id)].flatMap((x) => [x.en, x.ja]);
       for (const u of urls) {
         const [, , id, file] = u.split("/");
         expect(mediaSources(id, file), u).not.toBeNull();
