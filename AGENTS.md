@@ -126,7 +126,7 @@ pnpm assets:build      # assets/models と assets/manifest.json を再生成 (�
 pnpm assets:build --structures   # 大血管・後頭骨・胸骨など (`STRUCTURES`) だけを作り直す (数秒)
 pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/debug/ へ
 pnpm --filter ./packages/core build   # npm 用ビルド (dist/)
-pnpm cdn:build         # cdn/bone-atlas.js を作り直す (pnpm check でも走る。`docs/sources.md` だけを直したときも走らせる。本番の更新の印 `apps/demo/content.sha256` も書く。変わったら同じコミットに入れる。CI が古いままだと落とす)
+pnpm cdn:build         # cdn/bone-atlas.js を作り直す (pnpm check でも走る。変わったら同じコミットに入れる。CI が古いままだと落とす)
 pnpm docs:scenarios    # docs/scenarios.md を作り直す (シナリオを足したとき。cdn:build のあと)
 node tools/cdn.mjs --pack DIR   # アーティファクトやオフライン用に bone-atlas.js と data.js を DIR へ
 pnpm pack:dry          # 配布物の中身を確認
@@ -170,7 +170,7 @@ Python は `uvx --with <pkg> python3 script.py` で実行する（`pip install` 
 
 - 閲覧は誰でもできる。このサイトからの保存 (`/api/comments`、`/api/landmarks`) には合言葉が要る。
 - 環境変数: `EDIT_PASSWORD` (合言葉)、`GITHUB_TOKEN` (このリポジトリだけの fine-grained PAT。Contents と Issues の読み書き)。ないときは保存だけが 503 になる。
-- `/editor` の保存は `assets/landmarks.manual.json` へのコミットになり、再デプロイで反映される。作業前に `git pull` する。
+- `/editor` の保存は `assets/landmarks.manual.json` へのコミットになる。公開版の `/atlas/landmarks.manual.json` は `main` の最新を読むので、再デプロイを待たずに (最大で 6 分ほどで) 反映される。作業前に `git pull` する。
 
 ## 規約
 

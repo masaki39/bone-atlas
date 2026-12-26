@@ -98,7 +98,7 @@ export default function EditorPage() {
   };
 
   const post = (payload: object) => callApi("/api/landmarks", payload, t("Passphrase for saving", "保存用の合言葉"));
-  const deployNote = process.env.NODE_ENV === "production" ? t(" The site updates after the redeploy (about a minute).", " 再デプロイ後 (約 1 分) にサイトへ反映されます。") : "";
+  const deployNote = process.env.NODE_ENV === "production" ? t(" The site updates within a few minutes.", " 数分でサイトへ反映されます。") : "";
 
   const save = async () => {
     const res = await post({ set: pending });

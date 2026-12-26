@@ -13,6 +13,26 @@ const TYPES: Record<string, string> = {
   ".glb": "model/gltf-binary",
 };
 
+/**
+ * /editor の保存は main へのコミットになる。Vercel の 1 日の上限でデプロイできない日にも公開版に出るよう、
+ * 手動修正だけは main の最新を読む (最大で 6 分ほど遅れる)。読めないときは、デプロイに入っている写しを使う。
+ */
+const MANUAL = path.join(ASSETS, "landmarks.manual.json");
+const LATEST = "https://raw.githubusercontent.com/masaki39/bone-atlas/main/assets/landmarks.manual.json";
+
+async function latestManual(): Promise<Uint8Array<ArrayBuffer> | null> {
+  if (process.env.VERCEL_ENV !== "production") return null;
+  try {
+    const res = await fetch(LATEST, { next: { revalidate: 60 }, signal: AbortSignal.timeout(2000) });
+    if (!res.ok) return null;
+    const text = await res.text();
+    const data: unknown = JSON.parse(text);
+    return data && typeof data === "object" && !Array.isArray(data) ? new TextEncoder().encode(text) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(req: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const { path: parts } = await params;
   const file = path.resolve(ASSETS, ...parts);
@@ -20,7 +40,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ path: st
     return new Response("not found", { status: 404 });
   }
   try {
-    const body = await readFile(file);
+    const body = (file === MANUAL && (await latestManual())) || (await readFile(file));
     // 更新時刻はデプロイで揃えられることがあるので、中身から作る
     const etag = `"${createHash("sha1").update(body).digest("base64url")}"`;
     const headers = { etag, "cache-control": "public, no-cache" };
