@@ -249,6 +249,8 @@ const CLASSIFIES: Record<string, string[]> = {
   "tonnis-classification": ["hip-osteoarthritis", "acetabular-dysplasia"],
   "arco-classification": ["femoral-head-osteonecrosis"],
   "crowe-classification": ["developmental-hip-dislocation", "acetabular-dysplasia"],
+  "ihdi-classification": ["developmental-hip-dislocation"],
+  "tonnis-ddh-classification": ["developmental-hip-dislocation"],
   "delbet-classification": ["femoral-neck-fracture"],
   "catterall-classification": ["perthes-disease"],
   "salter-thompson-classification": ["perthes-disease"],

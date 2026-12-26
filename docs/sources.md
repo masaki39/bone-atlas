@@ -1647,6 +1647,10 @@
 | Salter–Thompson 分類 | A 半分より狭い (Catterall I・II)、B 半分より広い (III・IV) | 一致 (抜粋)。1984 年の原著は未照合。骨折線で分けることは全文で確認 | [Radiopaedia](https://radiopaedia.org/articles/44065) [PMC7740679](https://pmc.ncbi.nlm.nih.gov/articles/PMC7740679/) | `salter-thompson-classification` |
 | Salter–Thompson 分類の限界 | 骨折線が見えない例があり、一部の患児にしか使えない | 一致 (全文) | [PMC7740679](https://pmc.ncbi.nlm.nih.gov/articles/PMC7740679/) | `salter-thompson-classification` |
 | Torg・Salter–Thompson の図の形 | 骨折線の位置と幅、硬化の範囲、軟骨の下の骨折線の広がりと深さ | 推定 | — | `torg-classification` `salter-thompson-classification` |
+| IHDI 分類 | H 点が、I P 線の上か内側、II D 線の上か内側、III H 線の上か下、IV H 線より上。骨端核がなくても使える | 一致 (全文。IHDI の信頼性の論文と、別の論文) | [PMC4484663](https://pmc.ncbi.nlm.nih.gov/articles/PMC4484663/) [PMC7453172](https://pmc.ncbi.nlm.nih.gov/articles/PMC7453172/) | `ihdi-classification` |
+| Tönnis 分類 (小児の脱臼) | 骨端核が、1 P 線の内側、2 外側で寛骨臼の縁より下、3 縁の高さ、4 縁より上 | 一致 (全文)。原著は未照合 | [PMC7453172](https://pmc.ncbi.nlm.nih.gov/articles/PMC7453172/) [PMC4484663](https://pmc.ncbi.nlm.nih.gov/articles/PMC4484663/) | `tonnis-ddh-classification` |
+| IHDI・Tönnis 分類と治療の種類 | どちらも、閉鎖整復か観血整復かの見込みと関係する | 一致 (全文) | [PMC7453172](https://pmc.ncbi.nlm.nih.gov/articles/PMC7453172/) | `ihdi-classification` `tonnis-ddh-classification` |
+| IHDI・Tönnis の図の形 | 大腿骨のずれ、H 点・骨端核・Y 軟骨の位置、寛骨臼の浅さ | 推定 | — | `ihdi-classification` `tonnis-ddh-classification` |
 
 ## 作者が確認した推定値
 
