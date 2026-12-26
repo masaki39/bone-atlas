@@ -260,7 +260,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     name_en: "Evacuation of a spinal epidural hematoma (C6–T2 laminectomy)",
     summary: "血腫のある高さの椎弓を後ろから切除し、硬膜の後ろにたまった血腫を洗い流して取り除く。前へ押されていた脊髄が、もとの太さと位置に戻る。",
     points: [
-      "麻痺が進む例では急いで行う。12 時間以内の除去で成績がよいとする系統的レビューがある一方、時間との関連を認めなかった報告もある",
+      "麻痺が進む例では急いで行う。105 人の多施設研究では、12 時間を超えて続いた麻痺が成績不良と関係した。時間との関連を認めなかった報告もある",
       "手術前の麻痺が軽いほど回復しやすい",
       "片側の椎弓切除で除けることも多い (ある報告では片側 73%、両側 19%、椎弓間の開窓 8%)",
       "椎弓を広く取ると、頸胸椎移行部ではあとで後弯が進むことがある。椎間関節はできるだけ残す",
@@ -280,7 +280,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       name: "Evacuation of a spinal epidural hematoma (C6–T2 laminectomy)",
       summary: "The laminae over the clot are removed from behind, and the blood lying behind the dura is washed out. The cord, which had been pushed forward, returns to its normal shape and position.",
       points: [
-        "Progressive paralysis makes this urgent. A systematic review found better outcomes with evacuation within 12 hours, but another study found no link with timing",
+        "Progressive paralysis makes this urgent. In a multicenter study of 105 patients, paralysis lasting more than 12 hours was linked to a poor outcome; another study found no link with timing",
         "The milder the paralysis before surgery, the better the recovery tends to be",
         "Removing the lamina on one side is often enough (in one series: 73% one-sided, 19% full laminectomy, 8% laminotomy)",
         "Wide removal at the cervicothoracic junction can lead to later kyphosis, so the facet joints are spared as far as possible",

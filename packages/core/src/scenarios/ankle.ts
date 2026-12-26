@@ -1153,7 +1153,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     name_ja: "踵骨骨折のプレート固定 (左)",
     name_en: "Plating of a calcaneal fracture (left)",
     summary: "踵骨隆起の向きを戻し、沈んだ関節面を持ち上げる。関節面のすぐ下を内側の載距突起へ向かうスクリューで留め、外側のプレートで前後をつなぐ。",
-    points: ["載距突起の骨片は靱帯で距骨とつながり、整復の基準とスクリューの足場にする。ただし「ずれない」とは限らず、CT の研究では 30〜44% でずれていた", "外側の L 字形の大きな切開では、創の合併症が最大 37%、感染が最大 20% と報告されている。小さな切開で行う方法が増えている", "手術をするかどうかは意見が分かれる。英国の試験では手術の利点が示されず、合併症と再手術は手術をした群に多かった"],
+    points: ["載距突起の骨片は靱帯で距骨とつながり、整復の基準とスクリューの足場にする。ただし「ずれない」とは限らず、CT の研究では 30〜44% でずれていた", "外側の L 字形の大きな切開では、創の合併症が最大 37%、感染が最大 20% と報告されている。小さな切開で行う方法が増えている", "手術をするかどうかは意見が分かれる。英国の比較試験 (151 人) では、2 年後の痛みと機能に差がなく、合併症か再手術は手術をした群 23%・しない群 4% だった"],
     groups: GROUPS,
     focus: HEEL_FOCUS,
     hidden: OTHER_FOOT,
@@ -1173,7 +1173,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Plating of a calcaneal fracture (left)",
       summary: "The tuberosity is realigned and the depressed facet is lifted. Screws just under the facet, aimed at the sustentaculum tali on the medial side, hold it, and a lateral plate joins the front and back of the bone.",
-      points: ["The sustentacular fragment is tied to the talus by ligaments, so it serves as the reference for reduction and as a hold for the screws. It is not always in place, though: CT studies found it displaced in 30–44%", "Wound complications of up to 37% and infection of up to 20% are reported after the L-shaped extensile lateral approach. Smaller incisions are increasingly used", "Whether to operate is debated. A UK trial showed no benefit from surgery, with more complications and reoperations in the operated group"],
+      points: ["The sustentacular fragment is tied to the talus by ligaments, so it serves as the reference for reduction and as a hold for the screws. It is not always in place, though: CT studies found it displaced in 30–44%", "Wound complications of up to 37% and infection of up to 20% are reported after the L-shaped extensile lateral approach. Smaller incisions are increasingly used", "Whether to operate is debated. In a UK randomized trial of 151 patients, pain and function at 2 years did not differ, and complications or reoperation occurred in 23% with surgery and 4% without"],
       steps: ["Correct the shift and varus of the tuberosity", "Lift the depressed facet", "Hold the facet with screws aimed at the sustentaculum tali", "Join the front and back with a lateral plate"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",

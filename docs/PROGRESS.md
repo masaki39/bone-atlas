@@ -32,7 +32,7 @@
 
 - 椎骨の切除・変形は椎骨の局所座標系 (`anatomy.ts` の `VertebraFrame`) が前提。四肢の骨には使えないので、`fracture.ts` の `limbAxes` を使う。
 - `assets/raw/` は git に入っていない。作り直すときは `pnpm assets:fetch` から。
-- PMC の本文は `https://pmc-oa-opendata.s3.amazonaws.com/PMC<番号>.1/PMC<番号>.1.txt` で読める (公開データにある論文だけ)。
+- PMC の本文は `https://pmc-oa-opendata.s3.amazonaws.com/PMC<番号>.1/PMC<番号>.1.txt` で読める (公開データにある論文だけ)。`.1` がないときは `.2`〜`.5` も試す (版が上がった論文がある)。
 
 ## デプロイの上限
 
