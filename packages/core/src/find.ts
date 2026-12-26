@@ -232,6 +232,7 @@ const CLASSIFIES: Record<string, string[]> = {
   "castellvi-classification": ["lumbosacral-transitional-vertebra"],
   "lee-foraminal-classification": ["lumbar-foraminal-stenosis", "foraminal-disc-herniation"],
   "bilsky-classification": ["vertebral-metastasis"],
+  "disc-herniation-types": ["lumbar-disc-herniation", "foraminal-disc-herniation", "extraforaminal-disc-herniation"],
   "schizas-classification": ["lumbar-canal-stenosis", "lumbar-canal-stenosis-axial"],
   "risser-classification": ["ais-lenke1", "ais-lenke5", "ais-double-major"],
   "denis-classification": ["sacral-fracture", "spinopelvic-dissociation"],

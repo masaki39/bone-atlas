@@ -1,4 +1,4 @@
-import { type BilskyGrade, BILSKY_OFFSET, FORAMEN_X, type LeeGrade, type SchizasGrade } from "../crossSection";
+import { type BilskyGrade, BILSKY_OFFSET, type DiscShape, FORAMEN_X, type LeeGrade, type SchizasGrade } from "../crossSection";
 import { ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN, withRoots } from "./roots";
 import type { SceneSpec } from "../scene";
 import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
@@ -44,8 +44,59 @@ const lee = (grade: LeeGrade): SceneSpec => ({ soft: { cord: false }, implants: 
 const schizas = (grade: SchizasGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "canalSection", grade }] });
 /** Bilsky 分類。T10 の輪切りに腫瘍・硬膜管・脊髄を描く */
 const bilsky = (grade: BilskyGrade): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "bilskySection", grade }] });
+/** 椎間板ヘルニアの形。L4/5 の正中の縦断に椎間板と硬膜管を描く */
+const discShape = (shape: DiscShape): SceneSpec => ({ soft: { cord: false }, implants: [{ kind: "discSection", shape }] });
 
 export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
+  {
+    id: "disc-herniation-types",
+    category: "disease",
+    topic: "degenerative",
+    region: "lumbar",
+    classification: true,
+    name_ja: "腰椎椎間板ヘルニアの形 (膨隆・突出・脱出・遊離、L4/5)",
+    name_en: "Types of lumbar disc herniation (bulge, protrusion, extrusion, sequestration, L4/5)",
+    summary: "椎間板が椎体の縁からはみ出した形を、広がり、根もとの幅、椎間板とのつながりで分ける。北米の 3 学会がそろえた用語 (Lumbar Disc Nomenclature)。L4/5 を正中で縦に切り、左から見た図。緑が線維輪、赤が髄核、水色が硬膜管、灰色が馬尾の根。上下の青いくさびは隣の椎間板。",
+    points: [
+      "膨隆 (bulge): 椎間板の縁の 4 分の 1 (90°) を超える広い範囲で、外へふくらむ。ヘルニアには数えない",
+      "突出 (protrusion): 4 分の 1 未満の限られた範囲が出る。出た部分は、根もとの幅より広がらない",
+      "脱出 (extrusion): 線維輪の裂け目から髄核が出る。どれか 1 つの断面で、出た部分が根もとの幅より広い",
+      "遊離 (sequestration): 出たかけらが椎間板から離れる。脱出の一種とされる。離れていなくても、上下へずれたものは migration と呼ぶ",
+      "はみ出しが強い形ほど自然に縮みやすい。まとめた報告では、遊離 96%・脱出 70%・突出 41%・膨隆 13%",
+      "形だけで手術は決めない。症状のない人でも、膨隆は 20 歳で 30%・80 歳で 84%、突出は 29%・43% に見つかる",
+      "遊離かどうかの読み手の一致は高い (κ = 0.83)。ずれた向きは低い (0.53)",
+    ],
+    groups: LUMBAR,
+    hidden: ["hip_L", "hip_R"],
+    focus: ["L4_sup_post", "L5_inf_post", "L4_body_center", "L5_canal_post"],
+    view: "left",
+    section: { landmark: "L4_inf_post", plane: "sagittal", offset: 0, fill: true },
+    measures: [],
+    before: discShape("normal"),
+    steps: () => (["bulge", "protrusion", "extrusion"] as const).map(discShape),
+    after: discShape("sequestration"),
+    stepLabels: ["膨隆: 広くふくらむ", "突出: 根もとが広い", "脱出: 根もとが細い", "遊離: 椎間板から離れる"],
+    beforeLabel: "正常",
+    afterLabel: "遊離: 椎間板から離れる",
+    assumptions: ["型を並べて見せるための図で、順に進むという意味ではない", "髄核の大きさ、はみ出す量、かけらの位置、硬膜管と根の太さ。骨の隙間に合わせて描いた模式図", "膨隆と突出の違いは本来、水平断での広がりで決める。この縦の断面だけでは見分けられない", "正中に出た例。実際は正中のすぐ横に出ることが多い。後縦靱帯は描いていない"],
+    en: {
+      name: "Types of lumbar disc herniation (bulge, protrusion, extrusion, sequestration, L4/5)",
+      summary: "Disc material beyond the edge of the vertebral bodies is named by how widely it spreads, how wide its base is and whether it is still joined to the disc, using terms agreed by three North American societies (Lumbar Disc Nomenclature). L4/5 is cut lengthwise in the midline and seen from the left. Green is the annulus, red the nucleus, light blue the dural sac and gray the rootlets of the cauda equina. The blue wedges above and below are the neighboring discs.",
+      points: [
+        "Bulge: the disc extends outward over more than a quarter (90°) of its circumference. It is not counted as a herniation",
+        "Protrusion: a focal herniation over less than a quarter. The displaced part is no wider than its base",
+        "Extrusion: nucleus escapes through a tear in the annulus. In at least one plane the displaced part is wider than its base",
+        "Sequestration: the fragment has separated from the disc. It is regarded as a form of extrusion. Material displaced up or down is said to have migrated, whether or not it has separated",
+        "The further the material has escaped, the more often it shrinks on its own: 96% for sequestration, 70% extrusion, 41% protrusion and 13% bulge in one review",
+        "Shape alone does not decide surgery. In people without symptoms, a bulge is found in 30% at age 20 and 84% at age 80, and a protrusion in 29% and 43%",
+        "Readers agree well on whether a fragment is sequestered (κ = 0.83), less well on the direction of migration (0.53)",
+      ],
+      steps: ["Bulge: broad", "Protrusion: wide base", "Extrusion: narrow base", "Sequestration: separated"],
+      beforeLabel: "Normal",
+      afterLabel: "Sequestration: separated",
+      assumptions: ["The types are shown side by side; they do not follow one another", "The size of the nucleus, how far the material extends, where the fragment lies, and the width of the dural sac and rootlets. It is a diagram fitted to the space between the bones", "Bulge and protrusion are really told apart by how far they spread on axial images. This lengthwise cut alone cannot separate them", "The material is drawn in the midline; it more often comes out just beside it. The posterior longitudinal ligament is not drawn"],
+    },
+  },
   {
     id: "bilsky-classification",
     category: "disease",

@@ -1,5 +1,5 @@
 import type { GrafType } from "./graf";
-import type { BilskyGrade, EllmanType, GoutallierStage, LeeGrade, SchizasGrade } from "./crossSection";
+import type { BilskyGrade, DiscShape, EllmanType, GoutallierStage, LeeGrade, SchizasGrade } from "./crossSection";
 import type { CamptodactylyStage } from "./camptodactyly";
 import type { MacrodactylyStage } from "./macrodactyly";
 import type { FemoralCutaneousStage } from "./lateralFemoralCutaneous";
@@ -576,6 +576,7 @@ export type ImplantSpec =
   | { kind: "canalSection"; grade: SchizasGrade } // L4/5 の輪切りに描く硬膜管・馬尾・黄色靱帯・脂肪 (Schizas 分類)。入れる物ではなく体の一部
   | { kind: "foramenSection"; grade: LeeGrade } // 左の L4/5 椎間孔の縦の断面に描く根・脂肪・椎間板・黄色靱帯 (Lee 分類)。体の一部
   | { kind: "bilskySection"; grade: BilskyGrade } // T10 の輪切りに描く腫瘍・硬膜管・脊髄 (Bilsky 分類)。体の一部
+  | { kind: "discSection"; shape: DiscShape } // L4/5 の正中の縦断に描く椎間板と硬膜管 (ヘルニアの形)。体の一部
   | { kind: "grafSection"; type: GrafType } // 乳児の左の股関節の超音波の模式図 (Graf 分類)。骨のモデルは隠して使う
   | { kind: "tendonSection"; tear?: EllmanType } // 左の棘上筋腱の縦の断面と、部分断裂の裂け目 (Ellman 分類)。体の一部
   | { kind: "cuffSection"; stage: GoutallierStage } // 左の肩甲骨の輪切りに描く棘上筋と脂肪 (Goutallier 分類)。これも体の一部

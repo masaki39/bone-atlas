@@ -1665,6 +1665,11 @@
 | Bilsky 分類の読み手の一致と麻痺 | 467 人を外科医 3 人が読み κ = 0.89 (0.86〜0.91)。T3〜L5 では 1c 以上の半数以上が ASIA D 以下の麻痺 | 一致 (全文)。抄録の κ は 0.90 で、本文の値を使った。対象は 1b 以上の人だけ | [PMC5895138](https://pmc.ncbi.nlm.nih.gov/articles/PMC5895138/) | `bilsky-classification` |
 | 圧迫の強さと治療 | 効きやすい腫瘍はどのグレードも通常の放射線治療、効きにくい腫瘍は軽度なら定位照射、高度 (2・3) なら分離手術と定位照射 | 一致 (全文) | [PMC9208034](https://pmc.ncbi.nlm.nih.gov/articles/PMC9208034/) | `bilsky-classification` |
 | Bilsky 分類の図の形 | 腫瘍・硬膜管・脊髄の大きさ、押されて下がる距離 | 推定 | — | `bilsky-classification` |
+| 椎間板ヘルニアの形の用語 | 膨隆は円周の 90° 超、突出は 90° 未満で根もとが広い、脱出は先が広い、遊離は椎間板とのつながりがない | 一致 (全文 3 本)。25〜50% の範囲を「広い突出」と呼ぶ文献もある。用語集の原文 (Fardon 2014) は未照合 | [PMC10403314](https://pmc.ncbi.nlm.nih.gov/articles/PMC10403314/)・[PMC11261486](https://pmc.ncbi.nlm.nih.gov/articles/PMC11261486/)・[PMC13525967](https://pmc.ncbi.nlm.nih.gov/articles/PMC13525967/) | `disc-herniation-types` |
+| 同 形ごとの自然に縮む割合 | 遊離 96%・脱出 70%・突出 41%・膨隆 13% | 一致 (全文の引用)。別のメタ解析は 93・70・53・13% (抄録) | [PMC7419225](https://pmc.ncbi.nlm.nih.gov/articles/PMC7419225/)・[PubMed 37486886](https://pubmed.ncbi.nlm.nih.gov/37486886/) | `disc-herniation-types` |
+| 同 症状のない人の頻度 | 膨隆 30% (20 歳) → 84% (80 歳)、突出 29% → 43% (3110 人) | 一致 (全文) | [PMC4464797](https://pmc.ncbi.nlm.nih.gov/articles/PMC4464797/) | `disc-herniation-types` |
+| 同 読み手の一致 | 遊離の有無 κ = 0.83、ずれた向き 0.53 (213 人) | 一致 (全文) | [PMC11261486](https://pmc.ncbi.nlm.nih.gov/articles/PMC11261486/) | `disc-herniation-types` |
+| 同 図の形 | 髄核の大きさ、はみ出す量、かけらの位置、硬膜管と根の太さ | 推定 | — | `disc-herniation-types` |
 
 ## 作者が確認した推定値
 
