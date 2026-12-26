@@ -8,7 +8,7 @@ export const { chromium } = createRequire(import.meta.url)("playwright");
 const SLOW = 25_000;
 
 /** dist: apps/standalone/dist の場所。戻り値の画面では window.shot(id, 段階, view?) が使える。段階は "before"・"after" か、何番目の状態か (0 が前)。 */
-export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560, 460], errors = [] } = {}) {
+export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560, 460], errors = [], /** 1 枚がこの時間を超えたら失敗とみなす */ slow = SLOW } = {}) {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -88,6 +88,6 @@ export async function openPage(browser, dist, { lang = "en", size: [W, H] = [560
         return { move: i + 1, jump, at: k === 0 ? "start" : k === d.length - 1 ? "end" : `${at[k].toFixed(2)}-${at[k + 1].toFixed(2)}`, start: d[0], end: d.at(-1), max };
       });
     };
-  }, [lang, SLOW]);
+  }, [lang, slow]);
   return page;
 }

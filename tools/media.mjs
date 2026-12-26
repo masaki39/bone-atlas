@@ -69,8 +69,9 @@ const setup = () => {
 
 const browser = await chromium.launch();
 const errors = [];
+// 動画も同時に描いて機械が混むので、描くのが遅いだけでは失敗にしない (遅い症例は PR の Shots が見つける)
 const open = async (lang) => {
-  const page = await openPage(browser, dist, { lang, size: SIZE, errors });
+  const page = await openPage(browser, dist, { lang, size: SIZE, errors, slow: 600_000 });
   await page.evaluate(setup);
   return page;
 };
