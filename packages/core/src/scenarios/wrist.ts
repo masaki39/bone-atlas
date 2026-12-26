@@ -417,16 +417,16 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["大人の骨の形で描いている", "手の傾き (61°) と尺骨の曲がり (25°) は 19 手の報告の平均に合わせた。手のひら側への傾き (同じ報告で 42°) は描いていない", "尺骨の短さ (約 60 mm) と、欠ける手根骨の範囲 (舟状骨と大菱形骨)"],
     en: {
       name: "Radial longitudinal deficiency (radial club hand, left, Bayne–Klug type IV)",
-      summary: "The radius and the bones on the thumb side fail to develop before birth. Without the radius, the hand tilts far towards the thumb side and the ulna is short and bowed. Type IV, with no radius at all, is shown.",
+      summary: "The radius and the bones on the thumb side fail to develop before birth. Without the radius, the hand tilts far toward the thumb side and the ulna is short and bowed. Type IV, with no radius at all, is shown.",
       points: [
         "The Bayne–Klug classification is based on how much radius is seen on X-ray. Type IV is complete absence, the most severe and the most common",
         "The thumb is often absent or small. In one report it was absent in 53%, rudimentary in 21% and hypoplastic in 21%",
-        "It is often not limited to the hand. Blood disorders (Fanconi anaemia, thrombocytopenia–absent radius syndrome), heart disease (Holt–Oram syndrome) and VACTERL association are looked for first",
+        "It is often not limited to the hand. Blood disorders (Fanconi anemia, thrombocytopenia–absent radius syndrome), heart disease (Holt–Oram syndrome) and VACTERL association are looked for first",
         "Stretching of the tight tissues on the thumb side, with casts or splints, starts soon after birth",
       ],
       beforeLabel: "Normal",
       afterLabel: "Radial deficiency",
-      assumptions: ["Drawn with adult bones", "The tilt of the hand (61°) and bow of the ulna (25°) follow the averages in a report of 19 hands. The tilt towards the palm (42° in the same report) is not drawn", "How short the ulna is (about 60 mm) and which carpal bones are missing (scaphoid and trapezium)"],
+      assumptions: ["Drawn with adult bones", "The tilt of the hand (61°) and bow of the ulna (25°) follow the averages in a report of 19 hands. The tilt toward the palm (42° in the same report) is not drawn", "How short the ulna is (about 60 mm) and which carpal bones are missing (scaphoid and trapezium)"],
     },
   },
   {
@@ -493,7 +493,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       summary: "After the tight tissues on the thumb side are stretched, the hand is placed on the end of the ulna and held by a wire from the ulna into the metacarpal.",
       points: [
         "Gradual stretching first, with casts or an external fixator, reduces how much bone has to be removed",
-        "The end of the ulna is seated at the centre of the carpus. If the fit is shallow, part of the carpus is cut to make a notch",
+        "The end of the ulna is seated at the center of the carpus. If the fit is shallow, part of the carpus is cut to make a notch",
         "The wire runs from the metacarpal into the ulna. If the ulna is bowed by more than 30°, it is cut and straightened at the same time",
         "Recurrence is the main problem: 53% in a report of 19 hands. Injury to the growth plate at the end of the ulna shortens the forearm further",
         "The wrist tends to become stiff. In a child whose elbow does not bend, the hand may no longer reach the mouth, so the decision needs care",
@@ -536,9 +536,9 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       summary: "After blood flow to the forearm is lost, as in compartment syndrome, the deep muscles on the palm side scar and stay short. The fingers can be straightened when the wrist is bent, but curl when the wrist is raised.",
       points: [
         "The muscles most at risk are flexor digitorum profundus and flexor pollicis longus, which lie directly on the bones. Mild cases involve only part of them, such as profundus to the ring and small fingers",
-        "It can follow supracondylar or forearm fractures in children, and tight casts or splints. The best prevention is to recognise acute compartment syndrome and open the fascia",
+        "It can follow supracondylar or forearm fractures in children, and tight casts or splints. The best prevention is to recognize acute compartment syndrome and open the fascia",
         "The muscle is too short rather than the joints being stiff, so finger extension depends on wrist position (bending the wrist slackens the tendons)",
-        "Tsuge's classification grades it as mild, moderate or severe by how much muscle is involved. From moderate upwards the superficial muscles, wrist flexors and nerves are also affected",
+        "Tsuge's classification grades it as mild, moderate or severe by how much muscle is involved. From moderate upward the superficial muscles, wrist flexors and nerves are also affected",
         "The deformity progresses over weeks to months and then settles",
       ],
       steps: ["After the muscles shorten: the fingers straighten with the wrist bent", "Raising the wrist makes the fingers curl"],
@@ -577,7 +577,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "筋をずらす量 (15 mm。この図の指をまっすぐ伸ばすのに足りない長さ)", "手首と指の角度", "内側上顆から起こる浅い筋もいっしょにはがすが、描いていない。尺骨神経の移動と手根管の開放も省いた"],
     en: {
       name: "Flexor origin slide for Volkmann contracture (left forearm)",
-      summary: "The origins of the flexor muscles are freed from bone and the whole muscle mass is allowed to slide towards the hand. This makes up the missing length without lengthening the tendons, so the fingers can straighten with the wrist up.",
+      summary: "The origins of the flexor muscles are freed from bone and the whole muscle mass is allowed to slide toward the hand. This makes up the missing length without lengthening the tendons, so the fingers can straighten with the wrist up.",
       points: [
         "It is used in mild to moderate cases that still have useful finger flexion",
         "Through an ulnar approach, the origins are freed from the medial epicondyle, ulna, interosseous membrane and front of the radius. The common interosseous artery near the membrane is protected",
@@ -586,7 +586,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "In a report of 19 patients with moderate contracture, 78% had good results. Contracture often recurs after tendon lengthening alone",
         "In severe cases with little working muscle, the scarred muscle is removed and a muscle such as gracilis is transferred with its vessels and nerve reconnected",
       ],
-      steps: ["Free the flexor origins from bone", "Let the muscles slide towards the hand and straighten the wrist and fingers"],
+      steps: ["Free the flexor origins from bone", "Let the muscles slide toward the hand and straighten the wrist and fingers"],
       beforeLabel: "Before surgery",
       afterLabel: "After the slide",
       assumptions: [STEP_ASSUMPTION_EN, "The distance the muscles slide (15 mm, the length missing to straighten the fingers in this drawing)", "The wrist and finger angles", "The superficial muscles from the medial epicondyle are freed as well but are not drawn. Transposition of the ulnar nerve and opening of the carpal tunnel are also left out"],
@@ -623,7 +623,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       points: [
         "Causes include fractures of the humeral shaft, sleeping with pressure on the arm, injections and surgery",
         "With the wrist hanging, the finger flexors cannot pull effectively and grip is weak. A splint that holds the wrist up makes up for this",
-        "If only its branch, the posterior interosseous nerve, is injured below the elbow, extensor carpi radialis longus still works. The wrist rises towards the thumb side and only the fingers drop",
+        "If only its branch, the posterior interosseous nerve, is injured below the elbow, extensor carpi radialis longus still works. The wrist rises toward the thumb side and only the fingers drop",
         "The two outer finger joints can still be straightened by small muscles in the hand (ulnar and median nerves), so test at the knuckles",
         "The muscles on the palm side (blue) are driven by the median nerve and keep working. They are used for tendon transfer if the nerve does not recover",
       ],
@@ -772,7 +772,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     topic: "injury",
     region: "wrist",
     name_ja: "小児の前腕両骨骨折 (左)",
-    name_en: "Paediatric both-bone forearm fracture (left)",
+    name_en: "Pediatric both-bone forearm fracture (left)",
     summary: "橈骨と尺骨が骨幹の中央で折れ、手のひらの側へ凸に曲がる。左の前腕を親指の側から見た図 (左が手のひらの側)。",
     points: [
       "前腕の骨折は小児の骨折の約 1/3 を占める。骨幹部では中央 1/3 が 6 割以上でいちばん多い",
@@ -791,7 +791,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "骨折前",
     afterLabel: "骨折後",
     assumptions: ["骨折線の位置と、骨片の動き (屈曲 22°、短縮 3 mm、背側へ 3 mm、尺側へ 4 mm)", "骨は成人のモデルで、骨端線は描いていない"],
-    en: { name: "Paediatric both-bone forearm fracture (left)", summary: "The radius and ulna break at mid-shaft and bend towards the palm. The left forearm is seen from the thumb side, with the palm side on the left.", points: [
+    en: { name: "Pediatric both-bone forearm fracture (left)", summary: "The radius and ulna break at mid-shaft and bend toward the palm. The left forearm is seen from the thumb side, with the palm side on the left.", points: [
         "Forearm fractures make up about a third of fractures in children. In the shaft, more than 60% are in the middle third",
         "Closed reduction and a cast come first. In young children, remaining angulation corrects with growth",
         "After about 10 years of age this correction is weaker, and remaining angulation or rotation limits forearm rotation",
@@ -805,7 +805,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     topic: "fixation",
     region: "wrist",
     name_ja: "小児の前腕両骨骨折の弾性髄内釘固定 (左)",
-    name_en: "Elastic nailing of a paediatric both-bone forearm fracture (left)",
+    name_en: "Elastic nailing of a pediatric both-bone forearm fracture (left)",
     summary: "橈骨は手首の側から、尺骨は肘の側から、細くしなる釘を 1 本ずつ髄腔に通す。骨折部は切開しないですむことが多い。左の前腕を前から見た図。骨は透かして描いた。",
     points: [
       "ギプスで整復位が保てないもの、開放骨折、コンパートメント症候群やモンテジア骨折を伴うものなどに行う",
@@ -826,7 +826,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "手術前",
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "骨折線の位置と、骨片のずれ", "釘の太さ (2 mm) と通り道。このモデルの髄腔に収まるように決めた", "骨は成人のモデルで、骨端線は描いていない"],
-    en: { name: "Elastic nailing of a paediatric both-bone forearm fracture (left)", summary: "One thin, flexible nail is passed up the radius from the wrist and another down the ulna from the elbow. The fracture itself often does not need to be opened. The left forearm is seen from the front, with the bones drawn transparent.", points: [
+    en: { name: "Elastic nailing of a pediatric both-bone forearm fracture (left)", summary: "One thin, flexible nail is passed up the radius from the wrist and another down the ulna from the elbow. The fracture itself often does not need to be opened. The left forearm is seen from the front, with the bones drawn transparent.", points: [
         "Used when a cast cannot hold the reduction, and for open fractures or those with compartment syndrome or a Monteggia injury",
         "The radial nail enters the outer side above the distal growth plate, protecting the superficial branch of the radial nerve. The ulnar nail enters at the olecranon, below its growth plate",
         "The nail should fill about a third of the canal",
@@ -1286,7 +1286,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["橈骨の尺側・掌側が短くなる量と範囲、手根骨が関節面について動く量、尺骨が背側へ出る量", "Vickers 靱帯の位置・幅・厚み", "橈骨の骨幹の弯曲と、手根骨の並びがくさび形になる変化は描いていない。成人の骨で示している"],
     en: {
       name: "Madelung deformity (left)",
-      summary: "At the wrist end of the radius only the ulnar and palmar part of the growth plate stops growing, so the joint surface tilts steeply towards the ulna and the palm. The carpal bones sink between the radius and ulna, and the end of the ulna stands out on the back of the wrist.",
+      summary: "At the wrist end of the radius only the ulnar and palmar part of the growth plate stops growing, so the joint surface tilts steeply toward the ulna and the palm. The carpal bones sink between the radius and ulna, and the end of the ulna stands out on the back of the wrist.",
       points: [
         "Mostly seen in girls. It becomes apparent from about 10 years of age into adolescence, often on both sides",
         "An inherited cause may be present (changes in the SHOX gene, as in Léri-Weill dyschondrosteosis with short stature, or Turner syndrome). Repeated load on the wrist, as in gymnastics, can produce a similar shape",
@@ -1657,7 +1657,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "Small fragments are held with wires. Torn ligaments are repaired",
         "The head has a poor blood supply, so bone death or nonunion can occur, although bone death may be less common than once thought",
         "One patient followed for about 5 years after surgery had no bone death in the capitate or the scaphoid",
-      ], steps: ["Turn the capitate head back 180° and align the scaphoid", "Place a screw in the capitate, from distal towards the head", "Place a screw in the scaphoid too"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The number (one in the capitate), diameter (2.5 mm in the capitate), length and position of the screws. Two in the capitate have also been reported", "The level of the capitate fracture"] },
+      ], steps: ["Turn the capitate head back 180° and align the scaphoid", "Place a screw in the capitate, from distal toward the head", "Place a screw in the scaphoid too"], beforeLabel: "Before surgery", afterLabel: "Fixed", assumptions: [STEP_ASSUMPTION_EN, "The number (one in the capitate), diameter (2.5 mm in the capitate), length and position of the screws. Two in the capitate have also been reported", "The level of the capitate fracture"] },
   },
   {
     id: "scaphoid-nonunion",
@@ -1912,7 +1912,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["尺骨を切る高さ (尺骨頭と茎状突起を含めて約 18 mm を取る)", "残った尺骨の端の動きと、それを安定させる処置、縫い合わせる関節包は描いていない"],
     en: { name: "Darrach procedure (left, resection of the ulnar head)", summary: "The head of the ulna is cut at the level of the upper end of the notch in the radius and removed. The worn joint is gone and the bones no longer rub. The left wrist is seen from the back of the hand.", points: [
         "A simple operation that only removes the painful joint. Rotation of the forearm is kept",
-        "Without support on the ulnar side, the carpus may shift towards the ulna, the ulnar stump may be unstable, the radius and ulna may converge and rub, and grip may weaken",
+        "Without support on the ulnar side, the carpus may shift toward the ulna, the ulnar stump may be unstable, the radius and ulna may converge and rub, and grip may weaken",
         "It has therefore been thought to suit older people with low demands, although there is little evidence for this rule",
         "In a pooled review, symptoms from an unstable stump occurred in 12.5%, against 6.8% after the Sauvé–Kapandji procedure",
         "The stump may be stabilized, for example with the extensor carpi ulnaris tendon",
@@ -1945,10 +1945,10 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の位置と、骨頭の倒れる角度 (45°) は図示のために決めた値。手術例の平均は約 41°", "掌側の皮質の粉砕は描かず、骨片の重なりで示している", "小指は骨頭と一緒に動かし、向きは変えていない"],
     en: {
       name: "Fifth metacarpal neck fracture (right, boxer's fracture)",
-      summary: "The little finger metacarpal breaks just proximal to its head, and the head tips towards the palm. Seen from the little finger side; the palm is on the left of the screen.",
+      summary: "The little finger metacarpal breaks just proximal to its head, and the head tips toward the palm. Seen from the little finger side; the palm is on the left of the screen.",
       points: [
         "Caused by striking a hard object with a clenched fist; one of the most common fractures of the hand",
-        "Crushing of the palmar cortex and the pull of the interosseous muscles tip the head towards the palm, leaving a dorsal angle",
+        "Crushing of the palmar cortex and the pull of the interosseous muscles tip the head toward the palm, leaving a dorsal angle",
         "Most are treated without surgery. Taping the little and ring fingers together with early motion gives results similar to a splint or cast",
         "The acceptable angle is debated. Many authors accept up to 70°, but one experiment found weaker grip and less motion at 30°",
         "Surgery is considered for rotated or overlapping fingers, open fractures and angulation over 70°",
@@ -2090,7 +2090,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     topic: "lesion",
     region: "wrist",
     name_ja: "爪の下のグロムス腫瘍 (環指、左)",
-    name_en: "Subungual glomus tumour (ring finger, left)",
+    name_en: "Subungual glomus tumor (ring finger, left)",
     summary: "皮膚の温度を調節する小さな血管の装置 (グロムス小体) から出る良性の腫瘍。爪の下にできると、数 mm でも強く痛む。左手の環指の先を、爪の正面から見て、皮膚と爪を透かしてある。",
     points: [
       "3 つの特徴: 強い痛み、1 点を押したときの痛み、冷えたときの痛み",
@@ -2111,19 +2111,19 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     afterLabel: "グロムス腫瘍",
     assumptions: ["腫瘍の位置と大きさ (直径 4.6 mm。平均 3.8〜6.1 mm の報告に合わせた)", "皮膚・爪・爪床の形と厚み", "末節骨の押されたくぼみは描いていない"],
     en: {
-      name: "Subungual glomus tumour (ring finger, left)",
-      summary: "A benign tumour of the glomus body, a tiny vessel structure that regulates skin temperature. Under the nail, even a few millimetres cause severe pain. The tip of the left ring finger is seen facing the nail, with the skin and nail translucent.",
+      name: "Subungual glomus tumor (ring finger, left)",
+      summary: "A benign tumor of the glomus body, a tiny vessel structure that regulates skin temperature. Under the nail, even a few millimeters cause severe pain. The tip of the left ring finger is seen facing the nail, with the skin and nail translucent.",
       points: [
         "Classic triad: severe pain, tenderness at one point, and pain with cold",
-        "Most common in women aged 30–50. It makes up about 1% of hand tumours",
+        "Most common in women aged 30–50. It makes up about 1% of hand tumors",
         "Love test: press the nail with a pinhead to find the single painful point",
         "Hildreth test: raising the arm and inflating a tourniquet eases the pain",
-        "The nail may look red or blue. MRI helps locate small tumours",
+        "The nail may look red or blue. MRI helps locate small tumors",
         "The diagnosis is confirmed by examining the removed tissue under a microscope",
       ],
       beforeLabel: "Normal",
-      afterLabel: "Glomus tumour",
-      assumptions: ["The position and size of the tumour (4.6 mm across, chosen to match reported means of 3.8–6.1 mm)", "The shape and thickness of the skin, nail and nail bed", "Any dent in the end bone is not drawn"],
+      afterLabel: "Glomus tumor",
+      assumptions: ["The position and size of the tumor (4.6 mm across, chosen to match reported means of 3.8–6.1 mm)", "The shape and thickness of the skin, nail and nail bed", "Any dent in the end bone is not drawn"],
     },
   },
   {
@@ -2132,7 +2132,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     topic: "correction",
     region: "wrist",
     name_ja: "グロムス腫瘍の経爪的切除術 (環指、左)",
-    name_en: "Transungual excision of a glomus tumour (ring finger, left)",
+    name_en: "Transungual excision of a glomus tumor (ring finger, left)",
     summary: "爪を外し、爪床を縦に切って腫瘍を取り出す。爪床を縫い、外した爪を戻してふたにする。左手の環指の先を、爪の正面から見て、皮膚と爪を透かしてある。",
     points: [
       "完全に取り切ることが唯一の治療。症状が再び出るのは、多くが取り残しによる",
@@ -2155,20 +2155,20 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     afterLabel: "手術後",
     assumptions: [STEP_ASSUMPTION, "腫瘍の位置と大きさ、切る長さと開く幅。外した爪は、わきに浮かせて描いた", "駆血帯と、爪の付け根の皮膚 (後爪郭) は描いていない"],
     en: {
-      name: "Transungual excision of a glomus tumour (ring finger, left)",
-      summary: "The nail is lifted off, the nail bed is cut lengthwise and the tumour is removed. The bed is sutured and the nail is put back as a cover. The tip of the left ring finger is seen facing the nail, with the skin and nail translucent.",
+      name: "Transungual excision of a glomus tumor (ring finger, left)",
+      summary: "The nail is lifted off, the nail bed is cut lengthwise and the tumor is removed. The bed is sutured and the nail is put back as a cover. The tip of the left ring finger is seen facing the nail, with the skin and nail translucent.",
       points: [
-        "Complete removal is the only treatment. Returning symptoms usually mean that some tumour was left",
+        "Complete removal is the only treatment. Returning symptoms usually mean that some tumor was left",
         "Under a tourniquet, the nail is raised while protecting the tissue that makes it (the germinal matrix)",
-        "The nail bed is cut lengthwise and closed with fine absorbable sutures after the tumour is out",
+        "The nail bed is cut lengthwise and closed with fine absorbable sutures after the tumor is out",
         "The replaced nail protects the wound. It falls off at 4–6 weeks, and a new nail is complete by 8–10 weeks",
-        "Nail deformity and recurrence are the main complications. A second tumour may lie elsewhere under the nail",
-        "Deep tumours near the base can be reached from the side of the nail instead",
+        "Nail deformity and recurrence are the main complications. A second tumor may lie elsewhere under the nail",
+        "Deep tumors near the base can be reached from the side of the nail instead",
       ],
-      steps: ["Remove the nail to show the nail bed", "Open the nail bed lengthwise", "Take out the tumour", "Suture the nail bed and replace the nail"],
+      steps: ["Remove the nail to show the nail bed", "Open the nail bed lengthwise", "Take out the tumor", "Suture the nail bed and replace the nail"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, "The position and size of the tumour and the length and width of the opening. The removed nail is drawn floating beside the finger", "The tourniquet and the skin fold at the base of the nail are not drawn"],
+      assumptions: [STEP_ASSUMPTION_EN, "The position and size of the tumor and the length and width of the opening. The removed nail is drawn floating beside the finger", "The tourniquet and the skin fold at the base of the nail are not drawn"],
     },
   },
   {
@@ -2548,7 +2548,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "A zigzag cut is used because a straight scar shortens and bends the finger",
         "Missing skin is usually replaced with a full-thickness graft from the groin. Thinner grafts tend to shrink",
         "Both sides of one finger are not operated on together, to protect its blood supply",
-        "The web can creep forwards as the child grows, so it is made deeper than normal",
+        "The web can creep forward as the child grows, so it is made deeper than normal",
         "Skin necrosis, graft loss and scar contracture can occur",
       ],
       steps: ["Mark the cuts: a rectangular flap at the base and a zigzag between the fingers", "Raise the flap and part the two fingers", "Sew the flap into the web and graft the bare areas"],
@@ -2597,7 +2597,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "Type IIIB: the base of the metacarpal is missing and the CMC joint is unstable",
         "Type IV: a floating thumb hanging by skin only. Type V: no thumb",
         "Types II and IIIA are usually reconstructed. From type IIIB on, the index finger is often turned into a thumb (pollicization)",
-        "It can be part of Holt–Oram syndrome, Fanconi anaemia or the VACTERL association, so the whole child is examined",
+        "It can be part of Holt–Oram syndrome, Fanconi anemia or the VACTERL association, so the whole child is examined",
       ],
       steps: ["Type I: slightly small", "Type II: small with a narrow web", "Type IIIA: thin metacarpal, stable CMC joint", "Type IIIB: the metacarpal base is missing", "Type IV: attached by skin only", "Type V: no thumb"],
       beforeLabel: "Normal",
@@ -2765,9 +2765,9 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       name: "Release of pediatric trigger thumb (right)",
       summary: "The A1 pulley at the base of the thumb is divided lengthwise so that the swelling in the tendon can pass and the IP joint can straighten. The right thumb is seen obliquely from between the palm side and the radial side.",
       points: [
-        "Done through a small 0.5–1 cm cut along the crease at the base. Some centres advise it when the thumb is still locked after the age of two, others wait until about five",
+        "Done through a small 0.5–1 cm cut along the crease at the base. Some centers advise it when the thumb is still locked after the age of two, others wait until about five",
         "The radial digital nerve (yellow) crosses obliquely over the tendon close to the A1 pulley. It lies just under the skin, so it is found and moved aside first",
-        "Only the A1 pulley is divided, from end to end, and full straightening of the IP joint is checked. If it still catches, fibres left just beyond the pulley are looked for",
+        "Only the A1 pulley is divided, from end to end, and full straightening of the IP joint is checked. If it still catches, fibers left just beyond the pulley are looked for",
         "The oblique pulley further along is not cut through, because it is the key pulley that stops the tendon from bowstringing. If the joint still does not straighten, some surgeons release up to its near half",
         "Among 67 patients surveyed ten or more years later, 94% could straighten the IP joint fully. The swelling is not cut out, yet it had disappeared in 73%",
       ],
@@ -3003,7 +3003,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["ずれの量 (橈側 5 mm・背側 2.5 mm)、中手骨の内転 14°、MP 関節の過伸展 25°", "傷んだ関節面の位置と広さ。骨棘と軟骨は描いていない", "靱帯・筋は描いていない。Z 変形の程度は人によって違い、起こらないことも多い"],
     en: {
       name: "Osteoarthritis of the thumb carpometacarpal joint (left)",
-      summary: "The joint between the trapezium and the first metacarpal wears out. The base of the metacarpal slides dorsally and radially, and the bone tilts towards the index finger. The next joint (MP) bends backwards to make room for pinching, giving the thumb a Z shape. Worn joint surfaces are red.",
+      summary: "The joint between the trapezium and the first metacarpal wears out. The base of the metacarpal slides dorsally and radially, and the bone tilts toward the index finger. The next joint (MP) bends backward to make room for pinching, giving the thumb a Z shape. Worn joint surfaces are red.",
       points: [
         "Common in women after menopause. One review gives 16–22% of women and 2–5% of men",
         "The volar beak ligament is thought to loosen, and the abductor pollicis longus then pulls the base dorsoradially",
@@ -3127,7 +3127,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["月状骨のつぶれ方 (近位の面が最大 1.8 mm 落ち込む) と、割れる位置", "尺骨は、橈骨より 2 mm 短くなるように短くして描いた (もとのモデルはほぼ同じ長さ)"],
     en: {
       name: "Kienböck disease (left, osteonecrosis of the lunate)",
-      summary: "The lunate loses its blood supply, dies (discoloured bone) and gradually collapses under load. The drawing shows stage IIIA, in which the lunate has collapsed but the carpal bones are still aligned. Seen from the palm.",
+      summary: "The lunate loses its blood supply, dies (discolored bone) and gradually collapses under load. The drawing shows stage IIIA, in which the lunate has collapsed but the carpal bones are still aligned. Seen from the palm.",
       points: [
         "A rare disease, about 7 per 100,000 people, mostly in men aged 20–40. The cause is unknown",
         "An ulna shorter than the radius, the shape of the lunate and its pattern of blood supply are thought to contribute",
@@ -3582,7 +3582,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["舟状骨の傾き (20°)・月状骨の傾き (15°)・離れる量 (3 mm) は図示のために決めた値", "靱帯の幅・厚さと切れる場所。背側の部分だけを描いた", "動いた舟状骨は、橈骨や大菱形骨と 1 mm ほど重なる。三角骨など、ほかの手根骨の動きは描いていない"],
     en: {
       name: "Scapholunate dissociation (left)",
-      summary: "The ligament between the scaphoid and lunate tears and the two bones move apart. The scaphoid tips towards the palm and the lunate turns to the back of the hand (DISI deformity). The left hand is seen from the back.",
+      summary: "The ligament between the scaphoid and lunate tears and the two bones move apart. The scaphoid tips toward the palm and the lunate turns to the back of the hand (DISI deformity). The left hand is seen from the back.",
       points: [
         "The commonest form of carpal instability, caused by a fall on the outstretched hand with the wrist bent back",
         "The ligament has a volar, a membranous and a dorsal part. The dorsal part is the strongest",
@@ -3666,7 +3666,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "解離",
     assumptions: ["月状骨の傾き (25°)・舟状骨の傾き (約 9°)・三角骨のずれ (1.5 mm) は図示のために決めた値", "靱帯の幅・厚さと切れる場所。掌側の部分だけを描いた", "まわりの背側の靱帯と、ほかの手根骨の動きは描いていない"],
-    en: { name: "Lunotriquetral dissociation (left)", summary: "The ligament between the lunate and triquetrum tears and the lunate tips towards the palm together with the scaphoid (VISI deformity). The left hand is seen from the palm, with the pisiform hidden because it covers the ligament.", points: ["The second most common ligament cause of carpal instability after scapholunate dissociation. It presents with pain on the little-finger side of the wrist", "The ligament has a volar, a membranous and a dorsal part. Unlike the scapholunate ligament, the volar part is the strongest", "The scaphoid pulls the lunate into flexion and the triquetrum pulls it into extension. When the link to the triquetrum is lost, the lunate flexes", "A tear of this ligament alone rarely causes a VISI deformity. It appears when the dorsal ligaments around it also fail", "The lunate is held while the triquetrum and pisiform are moved back and forth to look for pain or laxity. Normal MRI or examination does not rule it out, and arthroscopy confirms it", "In people with a long ulna, the ulnar head can wear the ligament away"], beforeLabel: "Normal", afterLabel: "Dissociated", assumptions: ["The tilt of the lunate (25°) and scaphoid (about 9°) and the shift of the triquetrum (1.5 mm) are chosen for illustration", "The width and thickness of the ligament and the site of the tear. Only the volar part is drawn", "The surrounding dorsal ligaments and movement of the other carpal bones are not drawn"] },
+    en: { name: "Lunotriquetral dissociation (left)", summary: "The ligament between the lunate and triquetrum tears and the lunate tips toward the palm together with the scaphoid (VISI deformity). The left hand is seen from the palm, with the pisiform hidden because it covers the ligament.", points: ["The second most common ligament cause of carpal instability after scapholunate dissociation. It presents with pain on the little-finger side of the wrist", "The ligament has a volar, a membranous and a dorsal part. Unlike the scapholunate ligament, the volar part is the strongest", "The scaphoid pulls the lunate into flexion and the triquetrum pulls it into extension. When the link to the triquetrum is lost, the lunate flexes", "A tear of this ligament alone rarely causes a VISI deformity. It appears when the dorsal ligaments around it also fail", "The lunate is held while the triquetrum and pisiform are moved back and forth to look for pain or laxity. Normal MRI or examination does not rule it out, and arthroscopy confirms it", "In people with a long ulna, the ulnar head can wear the ligament away"], beforeLabel: "Normal", afterLabel: "Dissociated", assumptions: ["The tilt of the lunate (25°) and scaphoid (about 9°) and the shift of the triquetrum (1.5 mm) are chosen for illustration", "The width and thickness of the ligament and the site of the tear. Only the volar part is drawn", "The surrounding dorsal ligaments and movement of the other carpal bones are not drawn"] },
   },
   {
     id: "lunotriquetral-arthrodesis",
@@ -3750,17 +3750,17 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["手根骨が外れる量 (背側へ 13 mm、近位へ 3 mm) と、月状骨の傾き (掌側へ 12°)", "月状骨のほかの手根骨は、ひとかたまりで動かした。実際は舟状骨の傾きなども変わる", "靱帯・関節包・正中神経は描いていない。舟状骨などの骨折はない型"],
     en: {
       name: "Perilunate dislocation (left)",
-      summary: "The lunate stays under the radius while the capitate and the bones around it, with the hand, dislocate backwards. The left wrist is seen from the outer side. All but the radius, lunate, capitate and third metacarpal are drawn translucent to show the alignment.",
+      summary: "The lunate stays under the radius while the capitate and the bones around it, with the hand, dislocate backward. The left wrist is seen from the outer side. All but the radius, lunate, capitate and third metacarpal are drawn translucent to show the alignment.",
       points: [
         "Caused by a strong force that bends the wrist back. It makes up less than 10% of carpal injuries, and about 25% are missed at first",
-        "The ligaments fail in order: scaphoid to lunate, capitate to lunate, lunate to triquetrum (Mayfield stages I–III). Last, the lunate itself dislocates towards the palm (IV)",
+        "The ligaments fail in order: scaphoid to lunate, capitate to lunate, lunate to triquetrum (Mayfield stages I–III). Last, the lunate itself dislocates toward the palm (IV)",
         "On the lateral radiograph the radius, lunate and capitate should lie in one line. Here the capitate has left the cup of the lunate and sits behind it",
         "The median nerve is compressed in 15–50% (acute carpal tunnel syndrome), so numbness in the hand is always checked",
         "One report found a fracture of the scaphoid (transscaphoid type) in 61%",
       ],
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
-      assumptions: ["The displacement (13 mm backwards, 3 mm proximally) and the tilt of the lunate (12° towards the palm)", "The other carpal bones move as one block. In reality the scaphoid also tilts", "Ligaments, capsule and median nerve are not drawn. This is the type without fractures"],
+      assumptions: ["The displacement (13 mm backward, 3 mm proximally) and the tilt of the lunate (12° toward the palm)", "The other carpal bones move as one block. In reality the scaphoid also tilts", "Ligaments, capsule and median nerve are not drawn. This is the type without fractures"],
     },
   },
   {
@@ -3803,7 +3803,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       summary: "The dislocated bones are put back, wires hold them around the lunate, and the dorsal scapholunate ligament is sewn down with an anchor. The left hand is seen from the back.",
       points: [
         "The dislocation is reduced early to relieve the median nerve. Reduction alone does not hold the alignment, so surgery follows",
-        "The ligaments are repaired from the back. With marked median nerve symptoms, or when the lunate has dislocated towards the palm, the carpal tunnel is also opened from the front",
+        "The ligaments are repaired from the back. With marked median nerve symptoms, or when the lunate has dislocated toward the palm, the carpal tunnel is also opened from the front",
         "Wires hold scaphoid to lunate, triquetrum to lunate and scaphoid to capitate. One report removed them at 6 weeks",
         "Delay worsens the result. Early treatment, above all surgery within a week, is linked to better function, although comparative studies are few and disagree",
         "Stiffness and arthritis can remain even after a good reduction",
@@ -3873,17 +3873,17 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["軟骨の輪郭・厚さ (約 1.6 mm)・切れる場所", "尺骨の頭が背側へ浮く量 (5 mm)", "浅い線維・尺側の側副靱帯・腱鞘など、まわりの組織は描いていない"],
     en: {
       name: "Triangular fibrocartilage complex (TFCC) tear (left)",
-      summary: "The triangular cartilage between the ends of the radius and ulna pulls off the ulnar fovea, the pit at the base of the styloid, and the ulnar head rides backwards. The carpal bones and hand are removed, and the end of the left forearm is seen from the fingers.",
+      summary: "The triangular cartilage between the ends of the radius and ulna pulls off the ulnar fovea, the pit at the base of the styloid, and the ulnar head rides backward. The carpal bones and hand are removed, and the end of the left forearm is seen from the fingers.",
       points: [
         "A cause of pain on the little-finger side of the wrist. It tears in a fall on the hand or a forceful twist of the forearm",
-        "The TFCC carries load across the ulnar side of the wrist and steadies the joint between the ends of the radius and ulna. The deep fibres at the fovea matter most",
-        "Blood vessels reach the outer edge but hardly the centre, so tears at the edge can heal after repair and central ones heal poorly",
+        "The TFCC carries load across the ulnar side of the wrist and steadies the joint between the ends of the radius and ulna. The deep fibers at the fovea matter most",
+        "Blood vessels reach the outer edge but hardly the center, so tears at the edge can heal after repair and central ones heal poorly",
         "Tenderness over the fovea (fovea sign) and looseness of the ulnar head are compared with the other side",
         "MRI showed TFCC abnormalities in 39 of 103 people without symptoms, so images alone do not decide",
       ],
       beforeLabel: "Normal",
       afterLabel: "Torn",
-      assumptions: ["The outline and thickness (about 1.6 mm) of the cartilage and the site of the tear", "The backward shift of the ulnar head (5 mm)", "Superficial fibres, ulnar collateral ligament, tendon sheath and other surrounding tissue are not drawn"],
+      assumptions: ["The outline and thickness (about 1.6 mm) of the cartilage and the site of the tear", "The backward shift of the ulnar head (5 mm)", "Superficial fibers, ulnar collateral ligament, tendon sheath and other surrounding tissue are not drawn"],
     },
   },
   {
@@ -4127,7 +4127,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "The back of the wrist hurts on the little-finger side. A lateral X-ray shows a small separate fragment behind the triquetrum (the “pooping duck sign”)",
         "CT or MRI is used when the fracture may involve the body of the triquetrum or a ligament injury is suspected",
         "It is usually treated without surgery, in a removable splint or a cast for 4–6 weeks. A study found no difference in outcome between the two",
-      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The size of the fragment (about 2 mm thick) and the position and direction of the fracture", "The displacement of the fragment (about 2 mm towards the back of the hand)", "Ligaments are not drawn"] },
+      ], beforeLabel: "Before the fracture", afterLabel: "Fractured", assumptions: ["The size of the fragment (about 2 mm thick) and the position and direction of the fracture", "The displacement of the fragment (about 2 mm toward the back of the hand)", "Ligaments are not drawn"] },
   },
   {
     id: "hook-of-hamate-fracture",
@@ -4157,7 +4157,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の位置と、骨片のずれ (約 2 mm 離れ、9° 傾く)", "尺骨神経の通り道と太さ。並んで走る尺骨動脈は描いていない", "腱と正中神経の太さ・並び方"],
     en: {
       name: "Hook of hamate fracture (left)",
-      summary: "The hook of the hamate, which projects into the little-finger side of the palm, breaks at its base. The left wrist is cut across at the level of the hook and seen from the forearm towards the fingertips, palm side up.",
+      summary: "The hook of the hamate, which projects into the little-finger side of the palm, breaks at its base. The left wrist is cut across at the level of the hook and seen from the forearm toward the fingertips, palm side up.",
       points: [
         "2–4% of carpal fractures. It happens in the hand that grips a baseball bat, golf club or racket, when force passes through the end of the handle",
         "There is pain on the little-finger side of the palm and tenderness over the hook. It is hard to see on ordinary front and side X-rays",
@@ -4280,7 +4280,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "ガングリオンの大きさと位置", "膜を切る位置と、切ったあとに開く幅", "神経の色と形は手術の直後に戻るように描いたが、実際の回復には何か月もかかる"],
     en: {
       name: "Guyon canal release and ganglion excision (left)",
-      summary: "The roof of Guyon's canal is opened lengthwise, the deep branch is followed towards the fingers and the ganglion pressing on it is removed. The left hand is seen from the palm.",
+      summary: "The roof of Guyon's canal is opened lengthwise, the deep branch is followed toward the fingers and the ganglion pressing on it is removed. The left hand is seen from the palm.",
       points: [
         "Done when weakness is progressing or imaging shows something pressing on the nerve",
         "The roof is opened, and the ulnar nerve and artery are held aside and protected",
@@ -4694,9 +4694,9 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["腫瘍の位置・大きさ (長さ約 23 mm) と形、石灰化の点の数と並び", "骨の膨らむ量 (最大 50%)"],
     en: {
       name: "Enchondroma of the finger (left index, proximal phalanx)",
-      summary: "A benign cartilage tumour (light blue) grows inside the finger bone, thinning it from within and expanding it. The white dots are calcification. The bone is translucent and seen obliquely, between the palm and the thumb side.",
+      summary: "A benign cartilage tumor (light blue) grows inside the finger bone, thinning it from within and expanding it. The white dots are calcification. The bone is translucent and seen obliquely, between the palm and the thumb side.",
       points: [
-        "The most common bone tumour of the hand. The proximal phalanx is affected most often, followed by the metacarpals",
+        "The most common bone tumor of the hand. The proximal phalanx is affected most often, followed by the metacarpals",
         "It is noticed as swelling, deformity or pain in the finger, or found by chance on a radiograph",
         "In a report of 57 treated patients, about half had a pathological fracture, nearly always after a minor injury",
         "Radiographs show a well-defined lucent area with dots of calcification inside. The cortex is thin and expanded",
@@ -4704,7 +4704,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Enchondroma",
-      assumptions: ["The site, size (about 23 mm long) and shape of the tumour, and the number and pattern of the calcified dots", "How far the bone expands (up to 50%)"],
+      assumptions: ["The site, size (about 23 mm long) and shape of the tumor, and the number and pattern of the calcified dots", "How far the bone expands (up to 50%)"],
     },
   },
   {
@@ -4736,18 +4736,18 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["窓の位置と大きさ (長さ 12 mm・幅 4.6 mm)", "腫瘍の位置・大きさと、骨のかけらの大きさ・数", "骨の膨らみは手術のあとも残して描いた"],
     en: {
       name: "Curettage and grafting of an enchondroma (left index, proximal phalanx)",
-      summary: "A small window is opened in the side of the bone, the tumour is scraped out, and the cavity is packed with bone chips. The bone is translucent and seen obliquely, between the palm and the thumb side.",
+      summary: "A small window is opened in the side of the bone, the tumor is scraped out, and the cavity is packed with bone chips. The bone is translucent and seen obliquely, between the palm and the thumb side.",
       points: [
         "Done for pain, a fracture, or bone so thin that it may break. The tissue is sent for pathology",
         "If the bone is broken, curettage is often delayed until the fracture heals. Fixation in the same operation is another choice",
         "The cavity can heal without filling. None of 57 patients treated by curettage alone had a recurrence",
         "In 88 patients treated with bone chips, only one had a recurrence. Taking the patient's own bone adds pain at the donor site",
-        "Recurrence is reported in 2–15%. If the bone is weak, it is immobilised with the adjacent joints for 4–6 weeks",
+        "Recurrence is reported in 2–15%. If the bone is weak, it is immobilized with the adjacent joints for 4–6 weeks",
       ],
-      steps: ["Open a window in the side of the bone and scrape out the tumour", "Pack the cavity with bone chips"],
+      steps: ["Open a window in the side of the bone and scrape out the tumor", "Pack the cavity with bone chips"],
       beforeLabel: "Before surgery",
       afterLabel: "After grafting",
-      assumptions: ["The site and size of the window (12 mm long, 4.6 mm wide)", "The site and size of the tumour, and the size and number of the bone chips", "The bone is still drawn expanded after surgery"],
+      assumptions: ["The site and size of the window (12 mm long, 4.6 mm wide)", "The site and size of the tumor, and the size and number of the bone chips", "The bone is still drawn expanded after surgery"],
     },
   },
   {
@@ -4858,7 +4858,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "脱臼",
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "ずれの量と反る角度、戻るときの骨の通り道", "掌側板の幅・厚さと、割れ目の開き", "屈筋腱・側副靱帯・伸筋腱は描いていない"],
-    en: { name: "Open reduction of an index MCP dislocation (left, dorsal approach)", summary: "Through a dorsal approach the trapped volar plate (blue) is split lengthwise and moved aside, and the proximal phalanx is returned onto the metacarpal head. The left hand is seen from the thumb side (palm on the left).", points: ["The dorsal approach avoids the nerves and vessels and also gives access to osteochondral fractures. The trapped plate is seen directly", "The palmar approach allows the plate to be freed without splitting it and to be repaired. However, the metacarpal head pushes the radial digital nerve up under the skin, where the incision can injure it", "If the joint cannot be reduced from the dorsal side alone, a palmar incision is added", "After surgery the joint is splinted in about 30° of flexion for about 2 weeks, then moved in a splint that blocks full extension", "Repeated closed attempts, delayed treatment and long immobilisation lead to stiffness"], beforeLabel: "Dislocated", afterLabel: "Reduced", steps: ["Split the volar plate lengthwise from the dorsal side and move it aside", "Return the phalanx onto the metacarpal head", "Splint in about 30° of flexion"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, extension and path of the phalanx during reduction", "The width and thickness of the volar plate and how far the split opens", "The flexor and extensor tendons and collateral ligaments are not drawn"] },
+    en: { name: "Open reduction of an index MCP dislocation (left, dorsal approach)", summary: "Through a dorsal approach the trapped volar plate (blue) is split lengthwise and moved aside, and the proximal phalanx is returned onto the metacarpal head. The left hand is seen from the thumb side (palm on the left).", points: ["The dorsal approach avoids the nerves and vessels and also gives access to osteochondral fractures. The trapped plate is seen directly", "The palmar approach allows the plate to be freed without splitting it and to be repaired. However, the metacarpal head pushes the radial digital nerve up under the skin, where the incision can injure it", "If the joint cannot be reduced from the dorsal side alone, a palmar incision is added", "After surgery the joint is splinted in about 30° of flexion for about 2 weeks, then moved in a splint that blocks full extension", "Repeated closed attempts, delayed treatment and long immobilization lead to stiffness"], beforeLabel: "Dislocated", afterLabel: "Reduced", steps: ["Split the volar plate lengthwise from the dorsal side and move it aside", "Return the phalanx onto the metacarpal head", "Splint in about 30° of flexion"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, extension and path of the phalanx during reduction", "The width and thickness of the volar plate and how far the split opens", "The flexor and extensor tendons and collateral ligaments are not drawn"] },
   },
   {
     id: "thumb-mcp-dislocation",
@@ -4881,7 +4881,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "複雑脱臼",
     assumptions: ["ずれの量と反る角度 (単純脱臼 80°、複雑脱臼 12°)", "掌側板の幅・厚さ・位置と、種子骨の大きさと位置", "屈筋腱・側副靱帯・関節包は描いていない"],
-    en: { name: "Dorsal dislocation of the thumb MCP joint (right)", summary: "The thumb is forced backwards and the proximal phalanx dislocates onto the back of the metacarpal head. The volar plate (blue) tears from the metacarpal and moves with the phalanx. The right thumb is seen from the index side, with the other fingers hidden.", points: ["In a simple dislocation, which can be reduced by hand, the phalanx stands almost at right angles to the metacarpal", "In a complex dislocation, which cannot, the phalanx lies almost parallel to the metacarpal and the volar plate is trapped in the joint", "Pulling a simple dislocation straight can draw the volar plate into the joint and make it irreducible", "The volar plate contains two sesamoid bones. Sesamoids seen within the joint on a radiograph suggest that the plate is trapped", "The flexor pollicis longus tendon or the capsule can also block reduction. If closed reduction fails, the trapped tissue is cleared at surgery", "The collateral ligaments are often injured too, so sideways stability is checked after reduction"], beforeLabel: "Normal", afterLabel: "Complex dislocation", steps: ["The thumb is forced back and the phalanx dislocates dorsally, standing upright (simple)", "Straight traction draws the volar plate into the joint (complex)"], assumptions: ["The displacement and the extension angle (80° simple, 12° complex)", "The width, thickness and position of the volar plate, and the size and position of the sesamoids", "The flexor tendon, collateral ligaments and capsule are not drawn"] },
+    en: { name: "Dorsal dislocation of the thumb MCP joint (right)", summary: "The thumb is forced backward and the proximal phalanx dislocates onto the back of the metacarpal head. The volar plate (blue) tears from the metacarpal and moves with the phalanx. The right thumb is seen from the index side, with the other fingers hidden.", points: ["In a simple dislocation, which can be reduced by hand, the phalanx stands almost at right angles to the metacarpal", "In a complex dislocation, which cannot, the phalanx lies almost parallel to the metacarpal and the volar plate is trapped in the joint", "Pulling a simple dislocation straight can draw the volar plate into the joint and make it irreducible", "The volar plate contains two sesamoid bones. Sesamoids seen within the joint on a radiograph suggest that the plate is trapped", "The flexor pollicis longus tendon or the capsule can also block reduction. If closed reduction fails, the trapped tissue is cleared at surgery", "The collateral ligaments are often injured too, so sideways stability is checked after reduction"], beforeLabel: "Normal", afterLabel: "Complex dislocation", steps: ["The thumb is forced back and the phalanx dislocates dorsally, standing upright (simple)", "Straight traction draws the volar plate into the joint (complex)"], assumptions: ["The displacement and the extension angle (80° simple, 12° complex)", "The width, thickness and position of the volar plate, and the size and position of the sesamoids", "The flexor tendon, collateral ligaments and capsule are not drawn"] },
   },
   {
     id: "thumb-mcp-closed-reduction",
@@ -4904,7 +4904,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "単純脱臼",
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "ずれの量と反る角度、戻るときの骨の通り道", "掌側板の幅・厚さ・位置と、種子骨の大きさと位置"],
-    en: { name: "Closed reduction of a thumb MCP dislocation (right)", summary: "Instead of pulling straight, the phalanx is kept extended while its base is pushed distally from behind. Once it clears the metacarpal head, the joint is flexed. This keeps the volar plate (blue) out of the joint. The right thumb is seen from the index side.", points: ["Keeping the joint extended holds the phalanx in contact with the metacarpal head, leaving little room for the plate to slip in", "The muscles are relaxed with anaesthesia or sedation. Distending the joint with fluid can also help", "Repeated forceful attempts tighten the tendons and ligaments around the head and make reduction harder", "After reduction, a radiograph confirms that the joint space is not widened and there is no fracture", "The thumb is splinted for about 2 weeks, then moved gradually", "If the volar plate fails to heal and pain or hyperextension persists, it may be repaired"], beforeLabel: "Simple dislocation", afterLabel: "Reduced", steps: ["Keeping it extended, push the base of the phalanx distally from behind until it clears the head", "Flex the joint to bring it back into place"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, the extension angle and the path of the bone during reduction", "The width, thickness and position of the volar plate, and the size and position of the sesamoids"] },
+    en: { name: "Closed reduction of a thumb MCP dislocation (right)", summary: "Instead of pulling straight, the phalanx is kept extended while its base is pushed distally from behind. Once it clears the metacarpal head, the joint is flexed. This keeps the volar plate (blue) out of the joint. The right thumb is seen from the index side.", points: ["Keeping the joint extended holds the phalanx in contact with the metacarpal head, leaving little room for the plate to slip in", "The muscles are relaxed with anesthesia or sedation. Distending the joint with fluid can also help", "Repeated forceful attempts tighten the tendons and ligaments around the head and make reduction harder", "After reduction, a radiograph confirms that the joint space is not widened and there is no fracture", "The thumb is splinted for about 2 weeks, then moved gradually", "If the volar plate fails to heal and pain or hyperextension persists, it may be repaired"], beforeLabel: "Simple dislocation", afterLabel: "Reduced", steps: ["Keeping it extended, push the base of the phalanx distally from behind until it clears the head", "Flex the joint to bring it back into place"], assumptions: [STEP_ASSUMPTION_EN, "The displacement, the extension angle and the path of the bone during reduction", "The width, thickness and position of the volar plate, and the size and position of the sesamoids"] },
   },
   {
     id: "pip-dorsal-dislocation-reduction",
@@ -4934,12 +4934,12 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "脱臼",
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "脱臼の位置と反りの角度、整復の途中での骨の通り道", "掌側板・側副靱帯・腱は描いていない"],
-    en: { name: "Closed reduction of a dorsal PIP joint dislocation (left index finger)", summary: "The finger was forced backwards and the middle phalanx has ridden up onto the back of the proximal phalanx. The joint is first extended further, then the base is pushed over the head and the finger is gently flexed. Seen from the radial side (palm to the left).", points: [
+    en: { name: "Closed reduction of a dorsal PIP joint dislocation (left index finger)", summary: "The finger was forced backward and the middle phalanx has ridden up onto the back of the proximal phalanx. The joint is first extended further, then the base is pushed over the head and the finger is gently flexed. Seen from the radial side (palm to the left).", points: [
         "Hyperextension ruptures the volar plate, which supports the palmar side of the joint, or pulls it off the middle phalanx",
-        "Under traction, exaggerate the hyperextension, push the base of the middle phalanx towards the palm, and then flex the joint",
+        "Under traction, exaggerate the hyperextension, push the base of the middle phalanx toward the palm, and then flex the joint",
         "If the joint cannot be reduced, the volar plate or other soft tissue may be trapped in it and is cleared by open surgery",
         "After the reduction, a true lateral radiograph checks for a fragment and for slight subluxation",
-        "A stable joint is buddy taped to the next finger and moved early. Prolonged immobilisation makes the finger stiff",
+        "A stable joint is buddy taped to the next finger and moved early. Prolonged immobilization makes the finger stiff",
         "If the joint slips again in extension, a splint that blocks full extension is used",
       ], steps: ["Under traction, exaggerate the hyperextension", "Push the base of the middle phalanx from the dorsal side over the edge of the joint", "Flex gently to seat the joint", "After reduction. Buddy tape to the next finger and move early"], beforeLabel: "Dislocated", afterLabel: "Reduced", assumptions: [STEP_ASSUMPTION_EN, "The position and hyperextension of the dislocated joint, and the path of the bone during the reduction", "The volar plate, collateral ligaments and tendons are not drawn"] },
   },
@@ -5100,7 +5100,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Swan-neck deformity",
-      assumptions: ["The joint angles (25° of PIP hyperextension and 45° of DIP flexion) and the centres of rotation", "The width, thickness and path of the extensor mechanism and how far the lateral bands slip. Flexor tendons, volar plate and the ligaments linking the bands are not drawn"],
+      assumptions: ["The joint angles (25° of PIP hyperextension and 45° of DIP flexion) and the centers of rotation", "The width, thickness and path of the extensor mechanism and how far the lateral bands slip. Flexor tendons, volar plate and the ligaments linking the bands are not drawn"],
     },
   },
   {
@@ -5165,14 +5165,14 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       summary: "The tendon attached to the base of the middle phalanx (central slip) tears or stretches. The middle finger joint (PIP) stays flexed and the fingertip joint (DIP) hyperextends. The lateral bands (blue) fall to the palmar side and now flex the joint. The other fingers are hidden and the left index finger is seen from the thumb side.",
       points: [
         "Damage to the central slip follows a jammed finger, a cut, a palmar dislocation of the PIP joint or synovitis in rheumatoid arthritis",
-        "The deformity may be absent at first and appear later. Recognising the central slip injury and splinting the PIP joint straight early prevents it",
+        "The deformity may be absent at first and appear later. Recognizing the central slip injury and splinting the PIP joint straight early prevents it",
         "The name comes from the joint pushing through the gap between the bands like a button through its hole",
         "Most are treated without surgery. The PIP joint is held straight while the DIP joint is moved, which draws the bands back dorsally",
         "An old deformity is first stretched with splints or casts over 6 to 12 weeks. The result of surgery is hard to predict",
       ],
       beforeLabel: "Normal",
       afterLabel: "Boutonnière deformity",
-      assumptions: ["The joint angles (55° of PIP flexion and 20° of DIP hyperextension) and the centres of rotation", "The width, thickness and path of the extensor mechanism, the gap in the torn slip and how far the lateral bands fall. The ligaments linking the bands are not drawn"],
+      assumptions: ["The joint angles (55° of PIP flexion and 20° of DIP hyperextension) and the centers of rotation", "The width, thickness and path of the extensor mechanism, the gap in the torn slip and how far the lateral bands fall. The ligaments linking the bands are not drawn"],
     },
   },
   {
@@ -5487,9 +5487,9 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     assumptions: ["指の傾き (尺側へ 32°)・屈曲 (22°) と、基節骨のずれ (掌側へ 7 mm、近位へ 5 mm)。4 本とも同じ量にしている", "骨のびらん、腫れた滑膜、伸筋腱のずれ、手首の変形、スワンネック変形・ボタン穴変形は描いていない"],
     en: {
       name: "Rheumatoid hand deformity (left, ulnar drift at the MCP joints)",
-      summary: "Inflammation in rheumatoid arthritis loosens the ligaments and capsule at the base of the fingers (MCP joints), and the index to little fingers drift towards the little-finger side. The proximal phalanges slip towards the palm and the fingers become hard to straighten. The left hand is seen from the back.",
+      summary: "Inflammation in rheumatoid arthritis loosens the ligaments and capsule at the base of the fingers (MCP joints), and the index to little fingers drift toward the little-finger side. The proximal phalanges slip toward the palm and the fingers become hard to straighten. The left hand is seen from the back.",
       points: [
-        "The MCP deformity combines a tilt towards the little finger (ulnar drift), palmar subluxation and an inability to straighten fully (extensor lag)",
+        "The MCP deformity combines a tilt toward the little finger (ulnar drift), palmar subluxation and an inability to straighten fully (extensor lag)",
         "Ulnar drift is the most common deformity of the rheumatoid hand",
         "Swan-neck deformity (the PIP joint hyperextends and the DIP joint flexes) or boutonnière deformity (the reverse) may accompany it",
         "Early control of the inflammation with drugs such as methotrexate and biologics is the basis of prevention",
@@ -5572,7 +5572,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
       name: "Dupuytren contracture (right ring finger)",
       summary: "The fascia of the palm thickens and shortens into a rope-like cord, and the ring finger can no longer be straightened. The right hand is seen from the little finger side.",
       points: [
-        "Lengthwise bands of fibres (the palmar fascia) run toward the fingers just under the skin of the palm. Nodules form in them and mature into thick, shortened cords that draw the finger into the palm",
+        "Lengthwise bands of fibers (the palmar fascia) run toward the fingers just under the skin of the palm. Nodules form in them and mature into thick, shortened cords that draw the finger into the palm",
         "This is not a tendon disease. The cord lies superficial to the flexor tendons, and the finger cannot be fully straightened even with the other hand",
         "The ring and little fingers are most often affected. Worldwide prevalence is estimated at 8.2% and rises with age. Men are affected 3.5–9 times as often as women, but the difference disappears after the age of 80",
         "Family history, diabetes, alcohol and smoking are associated. Disease that starts young or runs in the family progresses faster and recurs more often",
@@ -5703,7 +5703,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "The tendons are the abductor pollicis longus (APL) and extensor pollicis brevis (EPB). They pass under the extensor retinaculum over the radial styloid",
         "The retinaculum and tendon sheath thicken and the tendons no longer glide, so moving the thumb hurts around the radial styloid. Degeneration from overuse is thought to matter more than inflammation",
         "It is estimated to affect 1.3% of women and 0.5% of men, most often in their forties and fifties. Pregnancy and repetitive manual work are risk factors",
-        "Bending the wrist towards the little finger with the thumb flexed causes sharp pain (Finkelstein and Eichhoff tests)",
+        "Bending the wrist toward the little finger with the thumb flexed causes sharp pain (Finkelstein and Eichhoff tests)",
         "Treatment starts with a steroid injection into the sheath and a splint including the thumb for 3–4 weeks. When a septum divides the compartment the drug may reach only one tendon and work less well",
       ],
       beforeLabel: "Normal",
@@ -5743,7 +5743,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "Done when injection and splinting fail. Symptoms resolve in up to 95%",
         "The superficial radial nerve (thin yellow line) runs just above the retinaculum. Injury causes numbness on the back of the hand and lasting pain, so it is found and protected first",
         "The EPB may lie in its own tunnel behind a septum. A septum was found in 62% of patients having surgery, so both tendons must be seen to be free",
-        "Dividing the retinaculum towards its dorsal side leaves a volar flap that is thought to keep the tendons from slipping forwards, although firm evidence is lacking",
+        "Dividing the retinaculum toward its dorsal side leaves a volar flap that is thought to keep the tendons from slipping forward, although firm evidence is lacking",
         "No large difference in results has been shown between incision types or with endoscopic surgery",
       ],
       beforeLabel: "Before surgery",
@@ -5863,7 +5863,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
         "It can occur together with arthritis of the thumb CMC joint or in this joint alone",
         "Reported frequency ranges widely, from 16% to 84%, depending on the method. X-ray changes often do not match symptoms",
         "Pain on the palm side of the thumb base when extending the thumb against resistance is said to be typical. Examination alone can hardly tell it from CMC arthritis",
-        "It is linked to a carpal alignment problem (DISI) in which the lunate and scaphoid both tilt backwards",
+        "It is linked to a carpal alignment problem (DISI) in which the lunate and scaphoid both tilt backward",
         "Symptoms are attributed to this joint when there is pain with X-ray changes and no other cause",
       ], beforeLabel: "Normal", afterLabel: "Arthritis", assumptions: ["The extent of the worn surfaces", "The position and size of the spurs", "Narrowing of the joint space and tilt of the carpal bones are not drawn"] },
   },
@@ -5897,7 +5897,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     en: { name: "Distal scaphoid excision (left, for STT arthritis)", summary: "The far end of the scaphoid is removed with its worn surface, and the gap is filled with a rolled tendon. The joint is not fused, so motion is kept. The left hand is seen from the back; the three bones are transparent in the final view.", points: [
         "Unlike a fusion, there is no bone healing to wait for and motion can start early",
         "The gap is often filled with tendon and the joint capsule on the palm side is reinforced",
-        "Removing more than 3 mm tends to disturb carpal alignment, with the lunate tilting backwards (DISI)",
+        "Removing more than 3 mm tends to disturb carpal alignment, with the lunate tilting backward (DISI)",
         "If the carpal bones are already out of line before surgery, fusion is considered the better choice",
         "Other options are a pyrocarbon spacer in the gap or removal of the trapezium. None has been shown to be best",
       ], steps: ["Remove 3 mm from the far end of the scaphoid", "Fill the gap with a rolled tendon"], beforeLabel: "Before surgery", afterLabel: "Excised", assumptions: [STEP_ASSUMPTION_EN, "The position and direction of the cut (3 mm long)", "The shape and size of the tendon filler"] },
@@ -5968,14 +5968,14 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "骨折",
     assumptions: ["割れ目の位置と向き", "骨片と第1中手骨がずれる量 (手首の側へ 3 mm、親指の側へ 2 mm)", "骨の形は粗いモデルによる"],
-    en: { name: "Trapezium fracture (left, vertical split of the body)", summary: "The trapezium, which supports the base of the thumb, splits lengthwise. The fragment on the thumb side shifts towards the wrist together with the first metacarpal. The left hand is seen from the thumb side.", points: [
+    en: { name: "Trapezium fracture (left, vertical split of the body)", summary: "The trapezium, which supports the base of the thumb, splits lengthwise. The fragment on the thumb side shifts toward the wrist together with the first metacarpal. The left hand is seen from the thumb side.", points: [
         "It makes up only 3–5% of carpal fractures and is easily missed on the first X-rays",
         "It is caused by force pushed along the thumb or a direct blow to the back of the thumb side. The thumb CMC joint may be dislocated as well",
         "Walker classification: I horizontal, II tuberosity on the thumb side, III tuberosity on the little finger side, IV vertical (shown here), V comminuted",
         "In another type only the ridge on the palm side breaks, usually from a fall onto the hand",
         "An X-ray with the hand turned inwards shows the CMC joint better. If a fracture is suspected, CT shows its line and displacement",
         "Undisplaced fractures are treated in a cast. A step left in the joint can lead to arthritis at the base of the thumb",
-      ], beforeLabel: "Before the injury", afterLabel: "Fractured", assumptions: ["The position and direction of the fracture", "The displacement of the fragment and first metacarpal (3 mm towards the wrist and 2 mm towards the thumb side)", "The bone shapes come from a coarse model"] },
+      ], beforeLabel: "Before the injury", afterLabel: "Fractured", assumptions: ["The position and direction of the fracture", "The displacement of the fragment and first metacarpal (3 mm toward the wrist and 2 mm toward the thumb side)", "The bone shapes come from a coarse model"] },
   },
   {
     id: "trapezium-screw-fixation",

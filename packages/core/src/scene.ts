@@ -712,12 +712,12 @@ export interface SceneSpec {
 
 /** An axial section: everything above the plane is cut away (`viewer.setSection`). */
 export interface SectionSpec {
-  /** the plane passes through this landmark (+ `offset` mm upwards) */
+  /** the plane passes through this landmark (+ `offset` mm upward) */
   landmark: string;
   offset?: number;
   /** tilt the plane to contain this landmark too, e.g. along an endplate like an axial MRI slice. Default: horizontal */
   toward?: string;
-  /** `coronal`: cut away the part in front of the landmark (+ `offset` mm forwards) instead. `sagittal`: the part to its left (+ `offset` mm to the left). Default: horizontal or `toward` */
+  /** `coronal`: cut away the part in front of the landmark (+ `offset` mm forward) instead. `sagittal`: the part to its left (+ `offset` mm to the left). Default: horizontal or `toward` */
   plane?: "coronal" | "sagittal";
   /** turn a coronal or sagittal plane about the vertical axis (degrees, same sense as `heading`), e.g. to follow a foot that points outwards */
   turn?: number;

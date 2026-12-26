@@ -9,14 +9,14 @@
 [![Pedicle subtraction osteotomy, before and after](apps/demo/public/og/pso.jpg)](https://bone-atlas.masaki39.net/cases/pso)
 
 - **Bones**: 115 — C1–L5, pelvis, and both upper and lower limbs (BodyParts3D)
-- **Around the spine**: psoas major, aorta and vena cava with the iliac vessels (BodyParts3D; drawn by the scenarios that need them)
-- **Landmarks**: more than 900 points — endplates, canal, pedicles, joints, screw and plate positions (automatic, with manual corrections)
+- **Around the bones**: skull, ribs and sternum, trachea, the large vessels, psoas and other muscles of the trunk and shoulder (BodyParts3D; drawn by the scenarios that need them)
+- **Landmarks**: more than 5,000 points — endplates, canal, pedicles, joints, screw and plate positions (automatic, with manual corrections)
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / disc height / L4–S1 and LDI / L1PA / T4PA / global tilt / SSA / T1S−CL; SRS-Schwab modifiers, GAP score, age-adjusted targets
 - **Scenarios**: 916, by type and region ([full list](docs/scenarios.md))
-  - *Diseases*: degeneration, herniation and slip; ossification and inflammatory disease; deformity; infection, tumour and haematoma
+  - *Diseases*: degeneration, herniation and slip; ossification and inflammatory disease; deformity; infection, tumor and hematoma
   - *Trauma*: fractures and dislocations
   - *Operations*: decompression; fusion and reconstruction; joint and disc replacement; deformity correction and osteotomy; fracture and defect fixation; screw trajectories
-  - *Regions*: cervical, thoracic / thoracolumbar, lumbar, whole spine, pelvis, hip and femur, knee and leg, ankle and foot, shoulder and arm, forearm and wrist
+  - *Regions*: cervical, thoracic / thoracolumbar, lumbar, whole spine, pelvis, hip and femur, knee and leg, ankle and foot, shoulder and arm, elbow, forearm and wrist
 - **Languages**: English by default, Japanese fully supported (`locale: "ja"`)
 
 The library itself is described in [packages/core/README.md](packages/core/README.md).
@@ -66,7 +66,7 @@ Give the agent the URL of this repository, for example: *"Read https://github.co
 
 ```sh
 git clone https://github.com/masaki39/bone-atlas
-node bone-atlas/tools/cdn.mjs --pack my-page   # writes bone-atlas.js and data.js (about 3.3 MB)
+node bone-atlas/tools/cdn.mjs --pack my-page   # writes bone-atlas.js and data.js (about 15 MB, 5 MB compressed)
 ```
 
 ```html

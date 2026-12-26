@@ -295,7 +295,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Intertrochanteric fracture of the femur (left, three-part)",
       summary: "The fracture runs from the greater to the lesser trochanter. The head and neck tilt into varus while the shaft rotates outwards and rides up, so the leg is short and turned out. The lesser trochanter is a separate fragment.",
-      points: ["Varus tilt reduces the neck–shaft angle", "A posteromedial fragment with the lesser trochanter takes away the medial support and tends to make the fracture unstable", "Reverse obliquity fractures, which run from proximal medial to distal lateral, are also unstable", "A thin lateral wall below the greater trochanter makes displacement after fixation more likely", "The iliopsoas pulls the lesser trochanter medially and upwards"],
+      points: ["Varus tilt reduces the neck–shaft angle", "A posteromedial fragment with the lesser trochanter takes away the medial support and tends to make the fracture unstable", "Reverse obliquity fractures, which run from proximal medial to distal lateral, are also unstable", "A thin lateral wall below the greater trochanter makes displacement after fixation more likely", "The iliopsoas pulls the lesser trochanter medially and upward"],
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
       assumptions: ["The position of the fracture lines and the displacement (20° varus, 30° external rotation of the shaft, 12 mm shortening) are chosen for illustration"],
@@ -425,9 +425,9 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ、整復後に残した小転子のずれ (4 mm)", "髄内釘の長さ (約 18 cm)・太さ・曲がりと、ラグスクリュー先端の位置は、このモデルの骨に合わせて決めた値"],
     en: {
       name: "Cephalomedullary nailing of an intertrochanteric fracture (left)",
-      summary: "The fracture is reduced first. The nail then goes in at the tip of the greater trochanter, and a lag screw passes through it to the centre of the femoral head. A distal screw locks the nail.",
+      summary: "The fracture is reduced first. The nail then goes in at the tip of the greater trochanter, and a lag screw passes through it to the center of the femoral head. A distal screw locks the nail.",
       points: ["Reduce first: fixing a poorly reduced fracture often fails", "The entry point is the tip of the greater trochanter or slightly medial to it; a lateral entry tends to leave varus", "The position of the lag screw is judged by the tip–apex distance (TAD: the distance from the tip to the apex of the head, added over the AP and lateral views); aim for less than 25 mm"],
-      steps: ["Reduce with traction and internal rotation", "Insert the nail at the tip of the greater trochanter", "Advance the lag screw to the centre of the head", "Lock the nail distally"],
+      steps: ["Reduce with traction and internal rotation", "Insert the nail at the tip of the greater trochanter", "Advance the lag screw to the center of the head", "Lock the nail distally"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture lines, displacement, and the 4 mm left at the lesser trochanter", "Length (about 18 cm), diameter and bend of the nail and the position of the screw tip are chosen to fit this model"],
@@ -735,7 +735,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["Remove the head and cut the neck", "Insert the stem into the canal", "Fit the prosthetic head", "Reduce the hip and match the leg length"],
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
-      assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the centre and size of the head match the original"],
+      assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the center and size of the head match the original"],
     },
   },
   {
@@ -796,11 +796,11 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折線の高さと傾き (実際はらせん状や粉砕も多い)", "骨片の動き (近位の屈曲 30°・外転 14°・外旋 15°、短縮 20 mm、遠位の内側への転位 12 mm)", "腸腰筋と中殿筋の太さと通り道。短外旋筋・内転筋・ハムストリングは描いていない"],
     en: {
       name: "Subtrochanteric fracture of the femur (left)",
-      summary: "The femur breaks obliquely just below the lesser trochanter. The iliopsoas, attached to the lesser trochanter, flexes the proximal fragment, and the gluteus medius, attached to the greater trochanter, pulls it outwards. The shaft is drawn medially and upwards.",
+      summary: "The femur breaks obliquely just below the lesser trochanter. The iliopsoas, attached to the lesser trochanter, flexes the proximal fragment, and the gluteus medius, attached to the greater trochanter, pulls it outwards. The shaft is drawn medially and upward.",
       points: [
         "Fractures between the lesser trochanter and 5 cm below it. They make up about 25% of hip fractures",
         "There are two peaks: high-energy trauma in the young and falls in older people",
-        "The proximal fragment flexes, abducts and rotates externally, while the adductors and hamstrings pull the shaft medially and upwards. Traction alone rarely reduces it",
+        "The proximal fragment flexes, abducts and rotates externally, while the adductors and hamstrings pull the shaft medially and upward. Traction alone rarely reduces it",
         "The medial side carries high compression and the lateral side high tension. The bone is dense and poorly perfused, so it heals slowly and implants may break",
         "With long-term bisphosphonate use, an atypical fracture can start at the lateral cortex here after little force and run straight across. Check the other femur too",
       ],
@@ -942,7 +942,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨折の高さ、楔状の骨片の大きさ、骨片のずれ (近位の屈曲 14°・外転 8°・外旋 12°、短縮 25 mm) は図示のために決めた値"],
     en: {
       name: "Femoral shaft fracture with a wedge fragment (left)",
-      summary: "The middle of the shaft is broken, with a third, wedge-shaped fragment on the medial side. Muscles pull the proximal fragment into flexion, abduction and external rotation, while the distal fragment is drawn upwards and the leg shortens.",
+      summary: "The middle of the shaft is broken, with a third, wedge-shaped fragment on the medial side. Muscles pull the proximal fragment into flexion, abduction and external rotation, while the distal fragment is drawn upward and the leg shortens.",
       points: ["In younger people it usually follows high-energy trauma such as a traffic accident or a fall from a height", "A femoral neck fracture on the same side accompanies 2–6% and is easily missed, so always check images of the hip", "Blood loss can be large (an estimated mean of about 1.3 L in 53 people with this fracture alone): assess the general condition and other injuries first"],
       beforeLabel: "Before the fracture",
       afterLabel: "Fractured",
@@ -978,11 +978,11 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Antegrade nailing of a femoral shaft fracture (left)",
       summary: "Traction restores the length and rotation, and a long nail is passed down the canal from the tip of the greater trochanter. Locking screws at both ends prevent shortening and rotation.",
-      points: ["The standard treatment for shaft fractures in adults; it fixes the bone without opening the fracture widely", "Malrotation is easily left behind. A difference of more than 15° from the other side is often regarded as a torsional deformity, so check it before and after locking", "The femur is bowed forwards: if the curve of the nail does not match, its tip hits the anterior cortex distally"],
+      points: ["The standard treatment for shaft fractures in adults; it fixes the bone without opening the fracture widely", "Malrotation is easily left behind. A difference of more than 15° from the other side is often regarded as a torsional deformity, so check it before and after locking", "The femur is bowed forward: if the curve of the nail does not match, its tip hits the anterior cortex distally"],
       steps: ["Restore length and rotation with traction", "Pass the nail from the tip of the greater trochanter", "Lock the nail proximally", "Lock the nail distally with two screws"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
-      assumptions: [STEP_ASSUMPTION_EN, "The level and displacement of the fracture, and the 2 mm left at the wedge", "The length and diameter (10 mm in the shaft) of the nail and the position of the screws are chosen to fit this model. The nail follows the centre of the outer contour, so its curve differs from real nails"],
+      assumptions: [STEP_ASSUMPTION_EN, "The level and displacement of the fracture, and the 2 mm left at the wedge", "The length and diameter (10 mm in the shaft) of the nail and the position of the screws are chosen to fit this model. The nail follows the center of the outer contour, so its curve differs from real nails"],
     },
   },
   {
@@ -1013,7 +1013,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       name: "Excessive femoral anteversion (left)",
       summary: "The femur is twisted strongly about its long axis. With the head seated properly in the socket, the knee and foot point inwards. The right leg shows the normal direction.",
       points: [
-        "Anteversion is the angle by which the femoral neck points forwards from the transverse axis of the knee, seen along the femur. Normal in adults is taken as 5–20°",
+        "Anteversion is the angle by which the femoral neck points forward from the transverse axis of the knee, seen along the femur. Normal in adults is taken as 5–20°",
         "It is large at birth and decreases with growth. Most in-toeing in children improves by itself, and there is little evidence that braces or shoes speed this up",
         "On examination, internal rotation of the hip is large and external rotation small",
         "It makes the patella more likely to dislocate laterally and can cause pain at the front of the knee or in the hip",
@@ -1090,7 +1090,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["軟骨の形と厚さ、すり減る範囲、骨頭の移動 (約 2.4 mm)、骨棘の形と大きさは図示のために決めた値", "骨頭の扁平化、骨硬化、骨嚢胞は描いていない"],
     en: {
       name: "Hip osteoarthritis (left)",
-      summary: "Coronal section through the centre of the head. Cartilage wears away in the superolateral, weight-bearing part of the joint. The joint space narrows, the head drifts up and outwards, and osteophytes form along the margins of the head and the acetabulum.",
+      summary: "Coronal section through the center of the head. Cartilage wears away in the superolateral, weight-bearing part of the joint. The joint space narrows, the head drifts up and outwards, and osteophytes form along the margins of the head and the acetabulum.",
       points: ["Radiographs show joint space narrowing, osteophytes, sclerosis and cysts", "A minimum joint space of 2 mm or less is associated with hip pain in many reports", "In Japan most cases follow acetabular dysplasia (73.8% of hips in a survey of 12 hospitals)"],
       beforeLabel: "Normal",
       afterLabel: "Osteoarthritis",
@@ -1135,7 +1135,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["Cut the neck and remove the head", "Retract the femur and ream away the acetabular cartilage and osteophytes", "Insert the cup and liner", "Insert the stem into the canal", "Fit the head on the stem", "Reduce the hip and check the leg length"],
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
-      assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the centre of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
+      assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the center of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
     },
   },
   {
@@ -1278,7 +1278,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "手術前",
     afterLabel: "置換後",
     assumptions: [STEP_ASSUMPTION, "沈みこむ深さ (20 mm) と向き", "移植骨は、カップと寛骨臼の底のあいだを埋める形とした", "カップ・ステム・骨頭の形と寸法、頸部を切る高さ"],
-    en: { name: "Total hip arthroplasty for protrusio acetabuli (left, medial bone graft)", summary: "The removed femoral head is morselised and packed into the sunken acetabular floor (orange). The cup is then placed in its natural position, moving the hip centre back laterally. The pelvis is shown see-through from the front.", points: ["The deeply set head is hard to dislocate, and force can cause a fracture. The neck may be cut first and the head removed afterwards", "The thin floor is not reamed deeply. The rim is reamed so that the cup is supported at the periphery", "The medial defect is packed with bone made from the removed femoral head", "Restoring the natural hip centre is recommended, although one series found similar results when the cup was well fixed but slightly medial", "A reinforcement component is used when the rim is too deficient to support the cup", "In 129 hips treated with bone graft and a cemented cup, 93.1% had not needed cup revision at 15 years"], beforeLabel: "Before surgery", afterLabel: "Replaced", steps: ["Cut the neck, remove the head and retract the femur", "Pack the sunken floor with bone from the femoral head", "Insert the cup so that it is held at the acetabular rim", "Insert the stem and fit the head", "Reduce the hip and check leg length and stability"], assumptions: [STEP_ASSUMPTION_EN, "The depth (20 mm) and direction of the protrusion", "The graft is drawn as filling the space between the cup and the acetabular floor", "The shape and size of the cup, stem and head, and the level of the neck cut"] },
+    en: { name: "Total hip arthroplasty for protrusio acetabuli (left, medial bone graft)", summary: "The removed femoral head is morselised and packed into the sunken acetabular floor (orange). The cup is then placed in its natural position, moving the hip center back laterally. The pelvis is shown see-through from the front.", points: ["The deeply set head is hard to dislocate, and force can cause a fracture. The neck may be cut first and the head removed afterwards", "The thin floor is not reamed deeply. The rim is reamed so that the cup is supported at the periphery", "The medial defect is packed with bone made from the removed femoral head", "Restoring the natural hip center is recommended, although one series found similar results when the cup was well fixed but slightly medial", "A reinforcement component is used when the rim is too deficient to support the cup", "In 129 hips treated with bone graft and a cemented cup, 93.1% had not needed cup revision at 15 years"], beforeLabel: "Before surgery", afterLabel: "Replaced", steps: ["Cut the neck, remove the head and retract the femur", "Pack the sunken floor with bone from the femoral head", "Insert the cup so that it is held at the acetabular rim", "Insert the stem and fit the head", "Reduce the hip and check leg length and stability"], assumptions: [STEP_ASSUMPTION_EN, "The depth (20 mm) and direction of the protrusion", "The graft is drawn as filling the space between the cup and the acetabular floor", "The shape and size of the cup, stem and head, and the level of the neck cut"] },
   },
   {
     id: "femoral-head-osteonecrosis",
@@ -1416,10 +1416,10 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["折れた線の場所・深さ (関節面の 6〜7 mm 下)・長さ・太さ", "関節面がへこむ量 (3 mm) と形", "骨髄のむくみと軟骨は描いていない"],
     en: {
       name: "Subchondral insufficiency fracture of the femoral head (left)",
-      summary: "Coronal section through the centre of the head. In weakened bone, everyday loads alone break the bone just under the cartilage (red). The line runs along the joint surface. It may heal with rest, but the head may also collapse and the hip can be destroyed quickly.",
+      summary: "Coronal section through the center of the head. In weakened bone, everyday loads alone break the bone just under the cartilage (red). The line runs along the joint surface. It may heal with rest, but the head may also collapse and the hip can be destroyed quickly.",
       points: [
         "Typical in older women with osteoporosis: sudden hip pain without a clear injury. It also follows steroid use and organ transplantation",
-        "The first radiographs are often normal. MRI shows a broken low-signal line under the cartilage and widespread marrow oedema",
+        "The first radiographs are often normal. MRI shows a broken low-signal line under the cartilage and widespread marrow edema",
         "It is easily mistaken for osteonecrosis. The fracture line follows the joint surface and is convex toward it, while the border of necrosis is typically concave. There are exceptions, so contrast MRI may be used to see whether the bone above the line is still alive",
         "Most heal after a period without weight-bearing (6–8 weeks). Osteoporosis is treated at the same time",
         "In a series of 31 hips in older patients, 13 heads had already collapsed at the start and 15 hips went on to replacement",
@@ -1427,7 +1427,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["The bone just under the cartilage breaks while the shape is still kept", "If it does not heal, the thin layer above the line collapses"],
       beforeLabel: "Normal",
       afterLabel: "Collapsed head",
-      assumptions: ["The site, depth (6–7 mm below the joint surface), length and thickness of the fracture line", "The depth (3 mm) and shape of the collapse", "Marrow oedema and cartilage are not drawn"],
+      assumptions: ["The site, depth (6–7 mm below the joint surface), length and thickness of the fracture line", "The depth (3 mm) and shape of the collapse", "Marrow edema and cartilage are not drawn"],
     },
   },
   {
@@ -1490,10 +1490,10 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Acetabular dysplasia (left)",
       summary: "The acetabulum is shallow and faces laterally, leaving the lateral part of the femoral head uncovered. Load concentrates on a small area and the cartilage is prone to damage.",
-      points: ["The LCE angle lies between a vertical line from the centre of the femoral head and a line to the lateral edge of the acetabulum; about 25–40° is normal", "Less than 20° is usually called dysplasia, and 20–25° borderline", "With continued overload, osteoarthritis may develop at a young age"],
+      points: ["The LCE angle lies between a vertical line from the center of the femoral head and a line to the lateral edge of the acetabulum; about 25–40° is normal", "Less than 20° is usually called dysplasia, and 20–25° borderline", "With continued overload, osteoarthritis may develop at a young age"],
       beforeLabel: "Original shape",
       afterLabel: "Acetabular dysplasia",
-      assumptions: ["The acetabulum is rotated by 20° about the centre of the femoral head to reduce the lateral coverage. In patients, a shallow socket, lateral migration of the head and poor anterior coverage are often added"],
+      assumptions: ["The acetabulum is rotated by 20° about the center of the femoral head to reduce the lateral coverage. In patients, a shallow socket, lateral migration of the head and poor anterior coverage are often added"],
     },
   },
   {
@@ -1560,7 +1560,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       steps: ["Cut the ischium, pubis, ilium and posterior column in turn to free the fragment", "Tilt the fragment laterally to cover the femoral head", "Fix it with three screws from the iliac crest"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
-      assumptions: [STEP_ASSUMPTION_EN, "The cuts are approximated by flat planes. The 18° rotation is chosen to bring the LCE angle into the normal range", "The fragment is only rotated laterally about the centre of the femoral head. In practice the anterior coverage is adjusted as well", "The number, position and diameter of the screws"],
+      assumptions: [STEP_ASSUMPTION_EN, "The cuts are approximated by flat planes. The 18° rotation is chosen to bring the LCE angle into the normal range", "The fragment is only rotated laterally about the center of the femoral head. In practice the anterior coverage is adjusted as well", "The number, position and diameter of the screws"],
     },
   },
   {
@@ -1774,11 +1774,11 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["すべりの大きさ (後方へ 45°、下方へ 14°、脚の外旋 20°) は図示のために決めた値", "モデルは成人の骨。成長軟板の位置と丸みは推定で、線では描いていない"],
     en: {
       name: "Slipped capital femoral epiphysis (left)",
-      summary: "In a growing child the epiphysis of the femoral head slips backwards and downwards at the growth plate. The epiphysis stays in the acetabulum while the neck moves forwards and upwards and the leg turns outwards.",
+      summary: "In a growing child the epiphysis of the femoral head slips backward and downward at the growth plate. The epiphysis stays in the acetabulum while the neck moves forward and upward and the leg turns outwards.",
       points: ["The average age is 12.0 years in boys and 11.2 in girls. More than half of the children are obese", "Pain may be felt in the hip, groin or thigh, or only in the knee, which often delays the diagnosis", "The hip turns outwards by itself when it is flexed", "On the frontal view, a line along the upper border of the neck (Klein line) no longer crosses the epiphysis. The posterior slip is seen on the frog-leg lateral view", "A slip is stable if the child can walk, and unstable if walking is impossible even with crutches. Osteonecrosis follows about 23% of unstable slips and almost no stable ones", "Both hips are affected in 18–50%"],
       beforeLabel: "Normal",
       afterLabel: "Slipped",
-      assumptions: ["The size of the slip (45° backwards and 14° downwards, with 20° of external rotation of the leg) is chosen for illustration", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
+      assumptions: ["The size of the slip (45° backward and 14° downward, with 20° of external rotation of the leg) is chosen for illustration", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
     },
   },
   {
@@ -1833,8 +1833,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["すべりの大きさ", "スクリューの太さと長さは、このモデルの骨に合わせて決めた値", "モデルは成人の骨。成長軟板の位置と丸みは推定で、線では描いていない"],
     en: {
       name: "In situ fixation of a slipped epiphysis (left)",
-      summary: "Without reducing the slip, one screw is placed into the centre of the epiphysis where it lies, to stop it from slipping further. Because the epiphysis lies towards the back, the entry point moves towards the front of the bone.",
-      points: ["This is the standard treatment for a stable slip", "The screw is aimed at the centre of the epiphysis, perpendicular to the growth plate", "The tip stays about 8 mm from the surface of the head. Fluoroscopy makes this distance look larger than it is, so beware of entering the joint", "A single screw is usual (85% in a UK survey). No advantage of several screws has been shown", "Of the opposite hips left untreated, 11.5% slipped within two years, mostly in children under 12.5 years. Preventive fixation is an option"],
+      summary: "Without reducing the slip, one screw is placed into the center of the epiphysis where it lies, to stop it from slipping further. Because the epiphysis lies toward the back, the entry point moves toward the front of the bone.",
+      points: ["This is the standard treatment for a stable slip", "The screw is aimed at the center of the epiphysis, perpendicular to the growth plate", "The tip stays about 8 mm from the surface of the head. Fluoroscopy makes this distance look larger than it is, so beware of entering the joint", "A single screw is usual (85% in a UK survey). No advantage of several screws has been shown", "Of the opposite hips left untreated, 11.5% slipped within two years, mostly in children under 12.5 years. Preventive fixation is an option"],
       beforeLabel: "Before surgery",
       afterLabel: "Fixed",
       assumptions: ["The size of the slip", "The diameter and length of the screw are chosen to fit this model", "The model is an adult bone. The position and curve of the growth plate are estimated, and the plate itself is not drawn"],
@@ -1872,7 +1872,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "Suspected in a child with fever who will not stand on the leg or cries when it is moved. Staphylococcus aureus is the most common cause",
         "Bacteria usually arrive through the blood. They can also spread from osteomyelitis nearby",
         "Kocher's four criteria: fever above 38.5 °C, not bearing weight, ESR above 40 mm/h and white cells above 12,000. In the original report the joint was septic in 3% with one, 40% with two, 93% with three and 99% with all four",
-        "These figures have not been clearly confirmed at other centres. Kingella kingae causes less fever and lower inflammatory markers",
+        "These figures have not been clearly confirmed at other centers. Kingella kingae causes less fever and lower inflammatory markers",
         "Joint fluid is drawn to tell it from transient synovitis. Ultrasound shows whether there is fluid",
         "Delay can leave necrosis of the head, loss of cartilage, dislocation or a difference in leg length",
       ],
@@ -1952,7 +1952,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨端のつぶれ方と広がり方、柱の境目、骨頭が外上方へ寄る量 (外側へ 4 mm)", "モデルは成人の骨。成長軟骨の位置と丸みは推定で、線では描いていない", "実際の分節化は不規則で、骨の硬化と吸収が混じる。壊死の範囲も人によって違う", "軟骨は描いていない。子どもの骨頭は厚い軟骨に覆われている"],
     en: {
       name: "Legg–Calvé–Perthes disease (left)",
-      summary: "A coronal slice through the centre of the femoral head. In a growing child the epiphysis (purple) loses its blood supply, is resorbed in pieces and collapses. New bone replaces it over several years, but the head may stay flat and wide.",
+      summary: "A coronal slice through the center of the femoral head. In a growing child the epiphysis (purple) loses its blood supply, is resorbed in pieces and collapses. New bone replaces it over several years, but the head may stay flat and wide.",
       points: [
         "It begins between 3 and 12 years of age, most often between 5 and 7. Boys are affected three to five times as often as girls, and 10–24% of cases are bilateral",
         "The child may complain of the knee as well as the hip. Abduction and internal rotation of the hip are limited",
@@ -2175,10 +2175,10 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "骨切りの高さと、内側の皮質を支点に外側を開く形、プレートの形とスクリューの本数。内側から楔を抜く方法もある", "内反の角度 15° は、15〜20° に曲げたプレートを使った報告に合わせた値。回旋の矯正は加えていない", "成人の骨なので、頸体角はもともと子どもより小さい (子どもは平均で 130〜150° 台)", "骨端のつぶれ方と、骨頭が外上方へ寄る量 (4 mm)"],
     en: {
       name: "Femoral varus osteotomy for Perthes disease (left)",
-      summary: "While the head is still soft, the femur is cut below the lesser trochanter and its upper part is tilted into varus, turning the extruded head back into the acetabulum (containment). The round socket then acts as a mould for the healing head.",
+      summary: "While the head is still soft, the femur is cut below the lesser trochanter and its upper part is tilted into varus, turning the extruded head back into the acetabulum (containment). The round socket then acts as a mold for the healing head.",
       points: [
         "It is one of the main containment operations, alongside the Salter and triple osteotomies on the pelvic side. Severe hips may need both",
-        "In children over 8 with Herring B or B/C hips, surgery gave better results than nonoperative treatment in a prospective multicentre study",
+        "In children over 8 with Herring B or B/C hips, surgery gave better results than nonoperative treatment in a prospective multicenter study",
         "The hip must still abduct so that the head can enter the socket. If the edge of the head catches on the rim instead (hinge abduction), another operation is considered",
         "The leg becomes shorter. In one series the final difference averaged 8.2 mm: 4.1 mm in children under 8 and 12.3 mm in those aged 8 or older",
         "The greater trochanter ends up relatively high, which weakens the abductors and may cause a lurching gait",
@@ -2647,7 +2647,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Dislocated",
-      assumptions: ["How far the head is displaced (24 mm lateral, 40 mm up and 14 mm back, at the size of an adult bone)", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The shallow socket is drawn by rotating it 20° about the centre of the head. The capsule, labrum and ligament of the head are not drawn"],
+      assumptions: ["How far the head is displaced (24 mm lateral, 40 mm up and 14 mm back, at the size of an adult bone)", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The shallow socket is drawn by rotating it 20° about the center of the head. The capsule, labrum and ligament of the head are not drawn"],
     },
   },
   {
@@ -2780,12 +2780,12 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       points: [
         "Treatment in early infancy starts with a Pavlik harness. With the hip kept flexed, it falls open by itself and the head settles in the socket",
         "The harness reduces 85–92% of hips that can be brought back with the Ortolani test",
-        "If it fails, the hip is reduced by hand under anaesthesia and held in a cast that includes both legs. One centre used 100° of flexion and 45° of abduction, and succeeded in 52%",
+        "If it fails, the hip is reduced by hand under anesthesia and held in a cast that includes both legs. One center used 100° of flexion and 45° of abduction, and succeeded in 52%",
         "Too much abduction impairs the blood supply of the head and raises the risk of necrosis",
         "An infolded labrum or the ligament of the head may block the way back. Such a hip is reduced by open surgery",
         "A shallow socket can remain after reduction (up to 19% after a harness, 22–33% after closed or open reduction), so the hip is followed until growth ends",
       ],
-      steps: ["Flex the hip. The head lies behind the acetabulum", "Abduct while lifting it forwards, and the head returns to the acetabulum"],
+      steps: ["Flex the hip. The head lies behind the acetabulum", "Abduct while lifting it forward, and the head returns to the acetabulum"],
       beforeLabel: "Dislocated",
       afterLabel: "Reduced and held",
       assumptions: ["The position of the head and the angles of flexion and abduction in the intermediate step", "The model is an adult bone. In an infant the head and socket are mostly cartilage and differ in shape and proportion", "The harness and cast are not drawn, nor is the position of the other leg (both legs are flexed and abducted in practice)"],
@@ -2854,7 +2854,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     topic: "injury",
     region: "hip",
     name_ja: "小児の大腿骨骨幹部骨折 (左)",
-    name_en: "Paediatric femoral shaft fracture (left)",
+    name_en: "Pediatric femoral shaft fracture (left)",
     summary: "骨幹の中ほどがほぼ横に折れ、近位の骨片は筋に引かれて屈曲・外転・外旋し、遠位は上へ引き上げられる。膝の上の水色は成長軟骨。",
     points: [
       "幼児期と思春期の 2 つの山があり、男の子に多い",
@@ -2872,8 +2872,8 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "骨折後",
     assumptions: ["骨折の高さと向き、骨片のずれ (近位の屈曲 12°・外転 5°・外旋 10°、短縮 15 mm、後方 10 mm)", CHILD_BONES[0]],
     en: {
-      name: "Paediatric femoral shaft fracture (left)",
-      summary: "The middle of the shaft breaks almost straight across. Muscles pull the proximal fragment into flexion, abduction and external rotation, and the distal fragment is drawn upwards. The light blue plate above the knee is the growth plate.",
+      name: "Pediatric femoral shaft fracture (left)",
+      summary: "The middle of the shaft breaks almost straight across. Muscles pull the proximal fragment into flexion, abduction and external rotation, and the distal fragment is drawn upward. The light blue plate above the knee is the growth plate.",
       points: [
         "There are two peaks, in toddlers and in adolescence, and boys are affected more often",
         "In a child who is not yet walking, always consider an inflicted injury (abuse)",
@@ -2891,7 +2891,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     topic: "fixation",
     region: "hip",
     name_ja: "小児の大腿骨骨幹部骨折の弾性髄内釘固定 (左)",
-    name_en: "Elastic nailing of a paediatric femoral shaft fracture (left)",
+    name_en: "Elastic nailing of a pediatric femoral shaft fracture (left)",
     summary: "膝の上の内側と外側から、弓なりに曲げた細い釘を 1 本ずつ入れる。2 本が骨折の高さで髄腔の両側の壁を押し合い、曲がりとずれを防ぐ。成長軟骨は傷つけない。",
     points: [
       "6〜12 歳で、体重の重すぎない子どもの標準的な治療",
@@ -2918,7 +2918,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "釘の太さ (3.6 mm)・弓なりの量・入れる高さ・先端の位置。髄腔は骨の外形から見積もった", "骨折の高さと骨片のずれ", CHILD_BONES[0]],
     en: {
-      name: "Elastic nailing of a paediatric femoral shaft fracture (left)",
+      name: "Elastic nailing of a pediatric femoral shaft fracture (left)",
       summary: "One thin, bowed nail is passed from each side just above the knee. At the level of the fracture the two nails press against opposite walls of the canal and resist bending and displacement. The growth plate is not crossed.",
       points: [
         "The standard treatment for children of 6–12 years who are not overweight",
@@ -2960,17 +2960,17 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨片の大きさと割れ目の向き (骨頭の中心から 7 mm の面)、骨片のずれ (約 5 mm)", "骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°)", "大腿骨頭靱帯・関節唇・関節包・坐骨神経は描いていない"],
     en: {
       name: "Femoral head fracture with posterior hip dislocation (left, Pipkin II)",
-      summary: "As the head is driven backwards, the rim of the acetabulum shears off its anterior, medial and lower part. The fragment stays in the socket while the rest of the head lies behind and above it. The hip bone is drawn transparent.",
+      summary: "As the head is driven backward, the rim of the acetabulum shears off its anterior, medial and lower part. The fragment stays in the socket while the rest of the head lies behind and above it. The hip bone is drawn transparent.",
       points: [
         "It accompanies 5–15% of posterior dislocations, often when the knee strikes the dashboard in a car crash",
         "Pipkin classification: type I lies below the fovea (not weight-bearing) and type II extends above it. Type III adds a femoral neck fracture and type IV an acetabular fracture",
         "The fragment is usually anteromedial. In the type II shown here, the ligament of the head, attached at the fovea, still holds the fragment",
         "Reduce the hip first, within about 6 hours, then use CT to check the displacement of the fragment and look for loose bodies in the joint",
-        "Closed reduction with an unrecognised femoral neck fracture can displace the neck. Always check for one beforehand",
+        "Closed reduction with an unrecognized femoral neck fracture can displace the neck. Always check for one beforehand",
       ],
       beforeLabel: "Before the injury",
       afterLabel: "Fractured and dislocated",
-      assumptions: ["The size of the fragment and the direction of the fracture (a plane 7 mm from the centre of the head), and its displacement (about 5 mm)", "The position of the head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The ligament of the head, the labrum, the capsule and the sciatic nerve are not drawn"],
+      assumptions: ["The size of the fragment and the direction of the fracture (a plane 7 mm from the center of the head), and its displacement (about 5 mm)", "The position of the head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The ligament of the head, the labrum, the capsule and the sciatic nerve are not drawn"],
     },
   },
   {
@@ -3075,7 +3075,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["中殿筋の通り道・幅・厚さ", "腱が縮む量と、はがれた跡の大きさ。小殿筋・大殿筋・腸脛靱帯は描いていない"],
     en: {
       name: "Gluteus medius tendon tear (left, hip abductor)",
-      summary: "The tendon of gluteus medius, which runs from the outer ilium to the greater trochanter, wears through and comes off the trochanter. The muscle retracts upwards and leaves a bare area (red). Seen from the side.",
+      summary: "The tendon of gluteus medius, which runs from the outer ilium to the greater trochanter, wears through and comes off the trochanter. The muscle retracts upward and leaves a bare area (red). Seen from the side.",
       points: [
         "One cause of pain over the greater trochanter (greater trochanteric pain syndrome). It is most common in women from middle age and resembles a rotator cuff tear of the shoulder",
         "Most tears develop slowly in a degenerating tendon. They start as partial tears, and later the whole tendon may detach and retract",
@@ -3315,18 +3315,18 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["3 本の筋と坐骨神経の通り道・太さ", "腱が縮む量 (45 mm) と、はがれた跡の大きさ。大腿二頭筋の短頭・大内転筋・大殿筋と血腫は描いていない"],
     en: {
       name: "Proximal hamstring avulsion (left, ischial tuberosity)",
-      summary: "The tendons of the three muscles at the back of the thigh (long head of biceps femoris, semitendinosus and semimembranosus) come off the ischial tuberosity and retract downwards. The sciatic nerve (yellow) runs just lateral to them. Seen from behind.",
+      summary: "The tendons of the three muscles at the back of the thigh (long head of biceps femoris, semitendinosus and semimembranosus) come off the ischial tuberosity and retract downward. The sciatic nerve (yellow) runs just lateral to them. Seen from behind.",
       points: [
         "It happens when the hip is suddenly flexed with the knee straight: water-skiing, slipping into the splits, or sprinting",
         "There is a tearing sound and severe pain below the buttock. A large bruise appears on the back of the thigh within days, and sitting is painful",
         "The long head of biceps and semitendinosus share one tendon, and semimembranosus attaches just lateral to it. MRI shows how many tendons are off and how far they have retracted",
         "Most hamstring injuries are strains of the muscle or its junction with the tendon and do not need surgery. Avulsions are treated differently",
-        "Scar or haematoma can tether the sciatic nerve and cause sciatica-like symptoms",
+        "Scar or hematoma can tether the sciatic nerve and cause sciatica-like symptoms",
         "In adolescents, the growth plate of the ischial tuberosity may be pulled off instead of the tendon",
       ],
       beforeLabel: "Normal",
       afterLabel: "Avulsed",
-      assumptions: ["The course and thickness of the three muscles and the sciatic nerve", "The amount of retraction (45 mm) and the size of the bare area. The short head of biceps, adductor magnus, gluteus maximus and the haematoma are not drawn"],
+      assumptions: ["The course and thickness of the three muscles and the sciatic nerve", "The amount of retraction (45 mm) and the size of the bare area. The short head of biceps, adductor magnus, gluteus maximus and the hematoma are not drawn"],
     },
   },
   {
@@ -3398,7 +3398,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: [STEP_ASSUMPTION, "脱臼した骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°)", "整復の途中での骨頭の通り道", "坐骨神経・関節包・筋と、下腿は描いていない"],
     en: {
       name: "Closed reduction of a traumatic posterior hip dislocation (left, Allis manoeuvre)",
-      summary: "The head lies behind and above the acetabulum. With the knee bent, the hip is flexed to 90° and the femur is pulled forwards to bring the head back into the socket. Seen from the left side.",
+      summary: "The head lies behind and above the acetabulum. With the knee bent, the hip is flexed to 90° and the femur is pulled forward to bring the head back into the socket. Seen from the left side.",
       points: [
         "Most traumatic dislocations (about 95%) are posterior. The limb is flexed, adducted, internally rotated and looks short",
         "Aim to reduce within 6 hours. Osteonecrosis was reported in 4.8% of hips reduced within 6 hours and in more than 50% after that",
@@ -3406,7 +3406,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "Closed reduction is tried no more than twice, because repeated attempts damage the head. If it fails, the hip is reduced by open surgery",
         "Rule out a femoral neck fracture beforehand, and look for fragments in the joint with CT afterwards",
       ],
-      steps: ["Hold the pelvis and flex the hip to 90° under traction", "Pull the femur forwards so that the head clears the posterior rim", "The head returns to the socket, often with a clunk", "Extend the hip slowly, keeping the traction"],
+      steps: ["Hold the pelvis and flex the hip to 90° under traction", "Pull the femur forward so that the head clears the posterior rim", "The head returns to the socket, often with a clunk", "Extend the hip slowly, keeping the traction"],
       beforeLabel: "Dislocated",
       afterLabel: "Reduced",
       assumptions: [STEP_ASSUMPTION_EN, "The position of the dislocated head and the angles of the limb (25° flexion, 12° adduction, 30° internal rotation)", "The path of the head during the reduction", "The sciatic nerve, the capsule, the muscles and the lower leg are not drawn"],
@@ -3439,9 +3439,9 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "脱臼",
     afterLabel: "整復後",
     assumptions: [STEP_ASSUMPTION, "脱臼した骨頭の位置と下肢の角度 (屈曲 35°・外転 40°・外旋 40°)", "整復の途中での骨頭の通り道", "骨頭のへこみ、関節包・筋・大腿の血管と神経、下腿は描いていない"],
-    en: { name: "Closed reduction of a traumatic anterior hip dislocation (left, obturator type)", summary: "The head has left the socket forwards and downwards and lies in front of the obturator foramen. The flexed, abducted limb is pulled along its own line, then gently adducted and internally rotated to bring the head back. Seen from the front.", points: [
+    en: { name: "Closed reduction of a traumatic anterior hip dislocation (left, obturator type)", summary: "The head has left the socket forward and downward and lies in front of the obturator foramen. The flexed, abducted limb is pulled along its own line, then gently adducted and internally rotated to bring the head back. Seen from the front.", points: [
         "Anterior dislocations make up roughly 10% of traumatic hip dislocations. The limb lies flexed, abducted and externally rotated, the opposite of a posterior dislocation (adducted and internally rotated)",
-        "External rotation of a flexed, abducted hip drives the head downwards (obturator type). In extension it goes upwards (pubic type)",
+        "External rotation of a flexed, abducted hip drives the head downward (obturator type). In extension it goes upward (pubic type)",
         "The head can be dented against the edge of the bone (15–35%). CT after the reduction looks for a dent, a fracture and fragments in the joint",
         "Aim to reduce within 6 hours to lower the risk of osteonecrosis. Rule out a femoral neck fracture beforehand",
         "There is no single agreed manoeuvre. If the head does not go back, options include briefly exaggerating the external rotation to free it, or open reduction",
@@ -3479,7 +3479,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       summary: "A stress fracture seen mostly after long use of osteoporosis drugs such as bisphosphonates. The lateral cortex thickens, a transverse crack forms in it, and a minor event then breaks the bone completely.",
       points: [
         "It occurs between just below the lesser trochanter and just above the supracondylar flare, after a fall from standing height or less",
-        "It has a transverse line starting laterally, a medial spike, no comminution and a localised thickening of the lateral cortex. A complete fracture crosses both cortices; an incomplete one involves only the lateral cortex",
+        "It has a transverse line starting laterally, a medial spike, no comminution and a localized thickening of the lateral cortex. A complete fracture crosses both cortices; an incomplete one involves only the lateral cortex",
         "It is rare even among bisphosphonate users: 3.2–50 per 100,000 person-years. The risk rises after more than 3 years of use",
         "Thigh or groin pain may come first. Take radiographs when a patient on these drugs reports such pain",
         "The other side can be affected too. Always image it once one side is found",
@@ -3564,7 +3564,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["骨片の形と厚さ、ずれる向きと距離 (下へ 22 mm)", "筋と坐骨神経の通り道・太さ", "骨は大人のモデル。成長軟骨は描いていない"],
     en: {
       name: "Ischial tuberosity avulsion fracture (left, adolescent)",
-      summary: "During growth, the hamstrings can pull off the apophysis of the ischial tuberosity they attach to. The muscles drag the fragment downwards. The sciatic nerve is yellow. Seen from behind.",
+      summary: "During growth, the hamstrings can pull off the apophysis of the ischial tuberosity they attach to. The muscles drag the fragment downward. The sciatic nerve is yellow. Seen from behind.",
       points: [
         "During growth, the growth plate of the apophysis is weaker than the tendon. A force that would tear the tendon in an adult pulls off the apophysis",
         "It happens in sprinting, kicking or the splits, with sudden pain below the buttock. Sitting is painful",
@@ -3753,7 +3753,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "受傷前",
     afterLabel: "裂離骨折",
     assumptions: ["骨片の形と厚さ、ずれる向きと距離 (下へ 20 mm、前へ 6 mm)", "大腿直筋の通り道と太さ。寛骨臼の上の縁に付くもう 1 本の頭 (反回頭) は描いていない", "骨は大人のモデルで、下前腸骨棘の出っぱりが小さい。成長軟骨は描いていない"],
-    en: { name: "Anterior inferior iliac spine avulsion fracture (left, adolescent)", summary: "During growth, the muscle at the front of the thigh (rectus femoris, red) can pull off the apophysis of the anterior inferior iliac spine it attaches to. The muscle drags the fragment downwards. The left hip is seen from its outer side.", points: [
+    en: { name: "Anterior inferior iliac spine avulsion fracture (left, adolescent)", summary: "During growth, the muscle at the front of the thigh (rectus femoris, red) can pull off the apophysis of the anterior inferior iliac spine it attaches to. The muscle drags the fragment downward. The left hip is seen from its outer side.", points: [
         "During growth, the growth plate of the apophysis is weak and gives way when the muscle contracts hard or is stretched",
         "It happens when kicking a ball, sprinting or jumping, with the hip extended and the knee bent. The groin suddenly hurts",
         "In a review of pelvic avulsion fractures, this site was the most common, at about half (49%)",
@@ -3861,7 +3861,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "In a report of 31 hips, releasing the iliotibial band alone stopped the snap in 23%. In 71% the fascia of the gluteus maximus also had to be cut. The hip is moved during surgery to check that the snap has gone",
         "A review of 689 hips treated by endoscopy found recurrence in 1.0% and repeat surgery in 0.15%, although success ranged from 75 to 100% between reports",
         "Cutting too much can weaken hip abduction",
-      ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size of the diamond and the position of the parted fibres", "The course, width and thickness of the band. The gluteus maximus, tensor fasciae latae and the thinner rest of the band are not drawn", "The angle of hip flexion (40°). The angle at which it snaps differs between people"] },
+      ], beforeLabel: "Before surgery", afterLabel: "After surgery", assumptions: ["The size of the diamond and the position of the parted fibers", "The course, width and thickness of the band. The gluteus maximus, tensor fasciae latae and the thinner rest of the band are not drawn", "The angle of hip flexion (40°). The angle at which it snaps differs between people"] },
   },
   {
     id: "femoral-neck-osteoid-osteoma",
@@ -3882,7 +3882,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "類骨骨腫",
     assumptions: ["芯の位置 (頸部の内下方) と大きさ (直径 8 mm)", "まわりの硬くなった骨の範囲。関節の中では、はっきりしないことも多い"],
-    en: { name: "Osteoid osteoma of the femoral neck (left)", summary: "A small benign bone-forming tumour. The bone around its round core, the nidus (purple), becomes dense (white). The front half of the femur is removed to show the inside, seen from the front.", points: ["The typical pain is worse at night and quickly eased by anti-inflammatory drugs (NSAIDs). Prostaglandins made by the nidus are thought to cause it", "The nidus is usually smaller than 1.5 cm. The tumour accounts for about 10% of benign bone tumours", "Inside a joint, as in the femoral neck, there is little surrounding dense bone. Fluid and synovitis can make it look like another disease", "Thin-slice CT is best for finding the nidus. MRI may show only marrow oedema", "It can resolve by itself over 6 to 15 years, but when this will happen cannot be predicted"], beforeLabel: "Normal", afterLabel: "Osteoid osteoma", assumptions: ["The position (lower inner part of the neck) and size (8 mm across) of the nidus", "The extent of the surrounding dense bone, which is often faint inside a joint"] },
+    en: { name: "Osteoid osteoma of the femoral neck (left)", summary: "A small benign bone-forming tumor. The bone around its round core, the nidus (purple), becomes dense (white). The front half of the femur is removed to show the inside, seen from the front.", points: ["The typical pain is worse at night and quickly eased by anti-inflammatory drugs (NSAIDs). Prostaglandins made by the nidus are thought to cause it", "The nidus is usually smaller than 1.5 cm. The tumor accounts for about 10% of benign bone tumors", "Inside a joint, as in the femoral neck, there is little surrounding dense bone. Fluid and synovitis can make it look like another disease", "Thin-slice CT is best for finding the nidus. MRI may show only marrow edema", "It can resolve by itself over 6 to 15 years, but when this will happen cannot be predicted"], beforeLabel: "Normal", afterLabel: "Osteoid osteoma", assumptions: ["The position (lower inner part of the neck) and size (8 mm across) of the nidus", "The extent of the surrounding dense bone, which is often faint inside a joint"] },
   },
   {
     id: "osteoid-osteoma-ablation",
@@ -3905,7 +3905,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "治療前",
     afterLabel: "焼灼",
     assumptions: [STEP_ASSUMPTION, "芯の位置と大きさ、まわりの硬くなった骨の範囲", "針を入れる位置と向き、太さ (3 mm)", "焼ける範囲 (直径 13 mm)。電極の種類で変わる"],
-    en: { name: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)", summary: "Under CT guidance a needle is passed through the lateral cortex to the nidus, which is then heated with an electrode (orange: heated zone). The front half of the femur is removed; seen from the front.", points: ["Placing the needle in the centre of the nidus is critical. In a series of 87 patients, all 9 with poor needle position had a recurrence", "The electrode tip is kept at about 90 °C for around 6 minutes. A tissue sample is often taken first to confirm the diagnosis", "The needle is kept out of the joint to avoid damaging cartilage or causing joint inflammation", "In a long follow-up of 210 patients, 95.2% had no recurrence. Younger patients are more likely to have one", "If part of the nidus remains and the pain returns, ablation can be repeated"], beforeLabel: "Before treatment", afterLabel: "Ablation", steps: ["Advance the needle through the lateral cortex to the edge of the nidus", "Pass the electrode through the needle into the nidus and heat it"], assumptions: [STEP_ASSUMPTION_EN, "The position and size of the nidus and the extent of the dense bone", "The entry point, direction and size (3 mm) of the needle", "The heated zone (13 mm across), which depends on the electrode"] },
+    en: { name: "Radiofrequency ablation of an osteoid osteoma (left femoral neck)", summary: "Under CT guidance a needle is passed through the lateral cortex to the nidus, which is then heated with an electrode (orange: heated zone). The front half of the femur is removed; seen from the front.", points: ["Placing the needle in the center of the nidus is critical. In a series of 87 patients, all 9 with poor needle position had a recurrence", "The electrode tip is kept at about 90 °C for around 6 minutes. A tissue sample is often taken first to confirm the diagnosis", "The needle is kept out of the joint to avoid damaging cartilage or causing joint inflammation", "In a long follow-up of 210 patients, 95.2% had no recurrence. Younger patients are more likely to have one", "If part of the nidus remains and the pain returns, ablation can be repeated"], beforeLabel: "Before treatment", afterLabel: "Ablation", steps: ["Advance the needle through the lateral cortex to the edge of the nidus", "Pass the electrode through the needle into the nidus and heat it"], assumptions: [STEP_ASSUMPTION_EN, "The position and size of the nidus and the extent of the dense bone", "The entry point, direction and size (3 mm) of the needle", "The heated zone (13 mm across), which depends on the electrode"] },
   },
   {
     id: "meralgia-paresthetica",
@@ -3978,7 +3978,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       points: [
         "Done for severe pain that does not respond to non-operative treatment",
         "The skin is opened for about 5 cm along the ligament, 2 cm below and medial to the iliac spine",
-        "Bands of the iliac fascia behind the nerve can also press on it, so it is checked towards the pelvis",
+        "Bands of the iliac fascia behind the nerve can also press on it, so it is checked toward the pelvis",
         "The nerve can instead be cut out. In a review of 23 studies, good outcomes followed 92% of neurectomies and 83% of decompressions, but neurectomy removes feeling from the thigh",
         "Because the course varies, ultrasound before surgery helps to locate the nerve",
       ],
@@ -4059,7 +4059,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       summary: "The bowed femur is cut at several levels, lined up straight and threaded on a rod made of a sleeve and an inner core. The ends are fixed in the greater trochanter and the epiphysis at the knee, and the two parts slide apart as the bone grows.",
       points: [
         "The rod supports the whole bone from inside and protects against further fractures and bowing",
-        "The Fassier–Duval rod is inserted through the greater trochanter. The core screws into the centre of the epiphysis at the knee, so the joint is not opened",
+        "The Fassier–Duval rod is inserted through the greater trochanter. The core screws into the center of the epiphysis at the knee, so the joint is not opened",
         "In a review of 36 studies, 24% of telescopic and 56% of non-telescopic rods needed revision. Overall complications did not differ",
         "Migration is the most common complication of telescopic rods: the tip pulls out of the epiphysis or the rod backs out of the trochanter. Fracture and rod bending also occur",
         "The periosteum is protected to help healing. Slower healing of osteotomies has been reported with bisphosphonates",
@@ -4089,7 +4089,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "羊飼いの杖変形",
     assumptions: ["曲がりの角度と範囲、病巣の広さ", "骨の膨らみと、皮質が薄くなる変化は描いていない"],
-    en: { name: "Fibrous dysplasia of the femur (left, shepherd's crook deformity)", summary: "Bone is replaced by fibrous tissue and immature bone and becomes weak (purple-grey). Body weight bows the proximal femur outwards, reducing the neck-shaft angle and shortening the leg. The left femur is seen from the front.", points: ["It is caused by a GNAS mutation that arises after fertilisation, so it is not inherited", "Disease in a single bone is more common and is often found by chance. Disease in several bones is more likely to deform", "The combination with skin pigmentation and endocrine disease is called McCune-Albright syndrome", "A shepherd's crook deformity was present in 9 of 75 proximal femoral lesions, more often when several bones were involved", "Deformity tends to progress when the neck-shaft angle is below 120°"], beforeLabel: "Normal", afterLabel: "Shepherd's crook deformity", assumptions: ["The angle and extent of the bow and the size of the lesion", "Expansion of the bone and thinning of the cortex are not drawn"] },
+    en: { name: "Fibrous dysplasia of the femur (left, shepherd's crook deformity)", summary: "Bone is replaced by fibrous tissue and immature bone and becomes weak (purple-gray). Body weight bows the proximal femur outwards, reducing the neck-shaft angle and shortening the leg. The left femur is seen from the front.", points: ["It is caused by a GNAS mutation that arises after fertilisation, so it is not inherited", "Disease in a single bone is more common and is often found by chance. Disease in several bones is more likely to deform", "The combination with skin pigmentation and endocrine disease is called McCune-Albright syndrome", "A shepherd's crook deformity was present in 9 of 75 proximal femoral lesions, more often when several bones were involved", "Deformity tends to progress when the neck-shaft angle is below 120°"], beforeLabel: "Normal", afterLabel: "Shepherd's crook deformity", assumptions: ["The angle and extent of the bow and the size of the lesion", "Expansion of the bone and thinning of the cortex are not drawn"] },
   },
   {
     id: "shepherds-crook-correction",
@@ -4132,7 +4132,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "転移",
     assumptions: ["病巣の位置・大きさ・形 (長さ約 4 cm、深さは骨の太さの約 1/3)", "まわりの皮質が薄くなる変化は描いていない"],
-    en: { name: "Femoral metastasis with impending fracture (left)", summary: "A metastasis (purple) has destroyed the lateral cortex just below the lesser trochanter. Large forces concentrate here under body weight, so even a small movement can break the bone. The left femur is seen from the front.", points: ["Prostate, breast, kidney, thyroid and lung cancers spread to bone most often. Kidney, thyroid and lung metastases usually destroy bone", "The Mirels score gives 1–3 points each for site, pain, lesion type and size, up to 12. Three points go to a peritrochanteric site, pain on loading, a lytic lesion and involvement of more than two thirds of the diameter", "In the original report, 4% fractured at 7 points, 15% at 8, 33% at 9 and 72% at 10. Fixation is advised at 9 or more, and 8 is borderline", "The score misses few fractures but flags many bones that will not break. Calculating bone strength from CT is reported to be more accurate", "Image the whole femur to look for other lesions. If the primary is unknown, take a biopsy before surgery to rule out a primary bone tumour"], beforeLabel: "Normal", afterLabel: "Metastasis", assumptions: ["The position, size and shape of the lesion (about 4 cm long and one third of the bone deep)", "Thinning of the surrounding cortex is not drawn"] },
+    en: { name: "Femoral metastasis with impending fracture (left)", summary: "A metastasis (purple) has destroyed the lateral cortex just below the lesser trochanter. Large forces concentrate here under body weight, so even a small movement can break the bone. The left femur is seen from the front.", points: ["Prostate, breast, kidney, thyroid and lung cancers spread to bone most often. Kidney, thyroid and lung metastases usually destroy bone", "The Mirels score gives 1–3 points each for site, pain, lesion type and size, up to 12. Three points go to a peritrochanteric site, pain on loading, a lytic lesion and involvement of more than two thirds of the diameter", "In the original report, 4% fractured at 7 points, 15% at 8, 33% at 9 and 72% at 10. Fixation is advised at 9 or more, and 8 is borderline", "The score misses few fractures but flags many bones that will not break. Calculating bone strength from CT is reported to be more accurate", "Image the whole femur to look for other lesions. If the primary is unknown, take a biopsy before surgery to rule out a primary bone tumor"], beforeLabel: "Normal", afterLabel: "Metastasis", assumptions: ["The position, size and shape of the lesion (about 4 cm long and one third of the bone deep)", "Thinning of the surrounding cortex is not drawn"] },
   },
   {
     id: "prophylactic-femoral-nailing",

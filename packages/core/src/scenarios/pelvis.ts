@@ -473,7 +473,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     afterLabel: "固定後",
     assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片の動き", "スクリューの太さ (7.3 mm)・長さ・通り道。このモデルの骨の中に収まる通り道を計算で選んだ", "恥骨の枝は固定していない状態で描いた"],
     en: { name: "Percutaneous screw fixation of a crescent fracture (left)", summary: "The front fragment is rotated back outward and held by two crossed screws. One runs from near the posterior superior iliac spine across the fracture, the other from the outer ilium across the sacroiliac joint. The pelvis is seen from above, with the front at the bottom.", points: [
-        "The posterior screw runs inside the ilium towards the anterior inferior iliac spine",
+        "The posterior screw runs inside the ilium toward the anterior inferior iliac spine",
         "The iliosacral screw holds the dislocated sacroiliac joint. It must avoid the sacral foramina and the L5 root in front of the ala",
         "In 66 Day type II injuries, percutaneous fixation (40) needed less operating time and hospital stay than open fixation (26), with less blood loss (mean 18 vs 325 mL)",
         "If closed reduction fails, the fracture is opened and fixed, for example with plates",
@@ -518,7 +518,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Normal",
       afterLabel: "Osteitis pubis",
-      assumptions: ["The extent of the edema (about 25 mm from the symphysis). A change inside the bone is shown as colour on its surface", "The size and colour change of the fibrocartilage. Bone erosions are not shown"],
+      assumptions: ["The extent of the edema (about 25 mm from the symphysis). A change inside the bone is shown as color on its surface", "The size and color change of the fibrocartilage. Bone erosions are not shown"],
     },
   },
   {
@@ -694,7 +694,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     assumptions: ["後壁の骨片の大きさ (縁から約 14 mm の深さ) とずれ (約 16 mm)、骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°) は図示のために決めた値", "坐骨神経・関節唇・関節包・軟骨は描いていない"],
     en: {
       name: "Posterior wall fracture of the acetabulum with hip dislocation (left)",
-      summary: "A blow to the front of a bent knee drives the femoral head backwards. It breaks off the posterior rim of the acetabulum and dislocates up and back, leaving the hip flexed, adducted and internally rotated.",
+      summary: "A blow to the front of a bent knee drives the femoral head backward. It breaks off the posterior rim of the acetabulum and dislocates up and back, leaving the hip flexed, adducted and internally rotated.",
       points: [
         "This is the most common acetabular fracture, close to a third of them all",
         "The sciatic nerve runs just behind the femoral head. Palsy is reported in about 16% of acetabular fractures, rising to about 40% with posterior dislocation",
@@ -738,7 +738,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       name: "Plating of a posterior wall fracture of the acetabulum (left)",
       summary: "The femoral head is returned to the socket. Through a posterior (Kocher-Langenbeck) approach the wall fragment is put back in place, held with screws, and pressed from outside by a plate running from the ischium to the ilium.",
       points: [
-        "Joint surface pressed into the bone is lifted, using the femoral head as a mould, and supported with bone graft",
+        "Joint surface pressed into the bone is lifted, using the femoral head as a mold, and supported with bone graft",
         "The plate is slightly undercontoured so that it presses on the fragment as it is tightened. Screws must stay out of the joint",
         "More than 2 mm of remaining displacement is linked to arthritis. Post-traumatic arthritis is reported in 20–50%",
         "The sciatic nerve can also be injured by the surgery (2–6%)",
@@ -851,7 +851,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       name: "Lumbopelvic fixation for spinopelvic dissociation (L4 to ilium)",
       summary: "Rods join lumbar pedicle screws to iliac screws. They bridge the broken sacrum and carry the load of the lumbar spine to the pelvis.",
       points: [
-        "The upper sacrum is tilted back to correct the kyphosis, bringing the pelvic incidence (PI) back towards its original value",
+        "The upper sacrum is tilted back to correct the kyphosis, bringing the pelvic incidence (PI) back toward its original value",
         "If there are neurological symptoms and fragments narrow the sacral canal, a laminectomy is added for decompression",
         "Iliosacral screws can be added on both sides (triangular osteosynthesis). Fractures with little displacement may be fixed percutaneously with iliosacral screws alone",
         "It allows weight bearing straight after surgery. On the other hand, infection is frequent with open surgery (up to 50% reported) and prominent implants often have to be removed later",
@@ -887,13 +887,13 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "脊索腫",
     assumptions: ["腫瘍の位置・大きさ (約 4.5 cm)・形", "骨の溶けた所は描いていない。直腸と仙骨の神経も描いていない (骨のモデルに仙骨孔と仙骨管が無いため)"],
-    en: { name: "Sacral chordoma (S4 to coccyx)", summary: "A slow-growing malignant bone tumour (purple) arising from remnants of the notochord. It bulges from the lower sacrum forwards into the pelvis. Cut in the midline and seen from the left.", points: [
-        "It is rare, making up 1–4% of primary bone tumours. About 50–65% arise in the sacrum and coccyx",
+    en: { name: "Sacral chordoma (S4 to coccyx)", summary: "A slow-growing malignant bone tumor (purple) arising from remnants of the notochord. It bulges from the lower sacrum forward into the pelvis. Cut in the midline and seen from the left.", points: [
+        "It is rare, making up 1–4% of primary bone tumors. About 50–65% arise in the sacrum and coccyx",
         "Pain in the low back or buttocks builds up slowly and is worse on sitting. The diagnosis is said to take 14 months on average from the first symptoms",
         "By the time it is found, 25–50% have bowel or bladder dysfunction",
-        "The pelvis is roomy, so the tumour often goes unnoticed until it is large. MRI shows how far it extends",
+        "The pelvis is roomy, so the tumor often goes unnoticed until it is large. MRI shows how far it extends",
         "The biopsy track is planned where it can be removed in the later operation",
-      ], beforeLabel: "Normal", afterLabel: "Chordoma", assumptions: ["The position, size (about 4.5 cm) and shape of the tumour", "Bone destruction is not drawn. The rectum and the sacral nerves are also left out (the bone model has no sacral foramina or canal)"] },
+      ], beforeLabel: "Normal", afterLabel: "Chordoma", assumptions: ["The position, size (about 4.5 cm) and shape of the tumor", "Bone destruction is not drawn. The rectum and the sacral nerves are also left out (the bone model has no sacral foramina or canal)"] },
   },
   {
     id: "low-sacrectomy",
@@ -901,7 +901,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     topic: "correction",
     region: "pelvis",
     name_ja: "仙骨腫瘍の一塊切除 (S3 の下で切る下位仙骨切除)",
-    name_en: "En bloc low sacrectomy for a sacral tumour (cut below S3)",
+    name_en: "En bloc low sacrectomy for a sacral tumor (cut below S3)",
     summary: "腫瘍より上で仙骨を切り、腫瘍 (紫) に切り込まずに、骨と一かたまりで取り除く。S3 より上の仙骨と神経を残す高さの図。正中で切って左から見る。",
     points: [
       "腫瘍を 2 cm 以上の正常な組織で包んで取り除くのが目標。腫瘍に切り込むと、再発が大きく増える",
@@ -925,13 +925,13 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "手術前",
     afterLabel: "切除後",
     assumptions: [STEP_ASSUMPTION, "切る高さ (S3 の下の端とした位置) と、腫瘍までの余裕 (約 2 cm)", "腫瘍を取り出す向きと量", "残す神経、筋肉、皮弁は描いていない"],
-    en: { name: "En bloc low sacrectomy for a sacral tumour (cut below S3)", summary: "The sacrum is cut above the tumour (purple), and the tumour is taken out in one piece with the bone without cutting into it. This level keeps the sacrum and nerves down to S3. Cut in the midline and seen from the left.", points: [
-        "The aim is to remove the tumour inside at least 2 cm of normal tissue. Cutting into it greatly increases recurrence",
+    en: { name: "En bloc low sacrectomy for a sacral tumor (cut below S3)", summary: "The sacrum is cut above the tumor (purple), and the tumor is taken out in one piece with the bone without cutting into it. This level keeps the sacrum and nerves down to S3. Cut in the midline and seen from the left.", points: [
+        "The aim is to remove the tumor inside at least 2 cm of normal tissue. Cutting into it greatly increases recurrence",
         "Bladder and bowel function depend on which nerves are kept. About 78% stay continent when both S2 nerves are saved, and saving S3 is associated with better function still",
-        "Small tumours below S3 that spare the rectum can often be removed from behind alone. A combined front and back approach is often preferred above S3",
+        "Small tumors below S3 that spare the rectum can often be removed from behind alone. A combined front and back approach is often preferred above S3",
         "At this level most of the sacroiliac joint remains and fixation is often unnecessary. A cut at S1/S2 or higher is unstable and needs lumbopelvic fixation",
         "Wound healing is often a problem, and large defects are filled with muscle flaps. Proton or carbon ion therapy may be added",
-      ], steps: ["Cut the sacrum from behind, above the tumour (below S3)", "Take the tumour out backwards in one piece with the bone", "The resection is complete"], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (placed at the lower end of S3) and the margin above the tumour (about 2 cm)", "The direction and distance in which the tumour is taken out", "The nerves that are kept, the muscles and the flap are not drawn"] },
+      ], steps: ["Cut the sacrum from behind, above the tumor (below S3)", "Take the tumor out backward in one piece with the bone", "The resection is complete"], beforeLabel: "Before surgery", afterLabel: "Resected", assumptions: [STEP_ASSUMPTION_EN, "The level of the cut (placed at the lower end of S3) and the margin above the tumor (about 2 cm)", "The direction and distance in which the tumor is taken out", "The nerves that are kept, the muscles and the flap are not drawn"] },
   },
   {
     id: "coccyx-fracture",
@@ -1031,7 +1031,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
         "When a pubic fracture is found, check the sacrum on CT. The posterior fracture is easily missed on plain radiographs",
         "The sacral line runs vertically through the weak bone of the ala and spares the foramina. It is often bilateral",
         "Rommens classification (FFP): anterior only (I), non-displaced posterior (II), displaced on one side (III), displaced on both sides (IV). Type II is the most common, about half",
-        "Treat without surgery if pain control allows early mobilisation. Left alone, further fractures can appear and the pelvis can become unstable",
+        "Treat without surgery if pain control allows early mobilization. Left alone, further fractures can appear and the pelvis can become unstable",
       ],
       beforeLabel: "Before the injury",
       afterLabel: "Fractured",
@@ -1067,7 +1067,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       name: "Percutaneous fixation of a fragility fracture of the pelvis (transsacral screw)",
       summary: "One screw runs from the outer left ilium through the S1 body to the outer right ilium. It is held by the firm bone of both ilia and not only by the weak sacrum.",
       points: [
-        "Surgery is considered when pain prevents mobilisation, and for displaced fractures (FFP III and IV)",
+        "Surgery is considered when pain prevents mobilization, and for displaced fractures (FFP III and IV)",
         "If displacement is small, the fracture can be fixed through small incisions under fluoroscopy",
         "Some people have no room for a screw at S1, so measure the corridor on CT first. S2 has room more consistently",
         "Consider fixing the pubic rami as well, with a screw or a plate",
@@ -1189,7 +1189,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       points: [
         "Unlike other acetabular fractures, no part of the joint surface stays attached to the intact ilium",
         "The lower end of the intact ilium sticks out like a spike (spur sign), seen best on the obturator oblique radiograph",
-        "It is one of the most common acetabular fractures in older people. A sideways fall onto the greater trochanter drives the head forwards and inwards",
+        "It is one of the most common acetabular fractures in older people. A sideways fall onto the greater trochanter drives the head forward and inwards",
         "If the fragments settle around the head and the joint still fits (secondary congruence), it can be treated without surgery",
       ],
       beforeLabel: "Before the injury",
@@ -1265,7 +1265,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     afterLabel: "受傷後",
     assumptions: ["骨折線の位置と、骨片の動き (骨頭が内側へ 11 mm)", "屋根のつぶれと、四辺形面の粉砕は描いていない"],
     en: { name: "Anterior column with posterior hemitransverse acetabular fracture (left)", summary: "The anterior column separates from the ilium and the posterior column is also split across. The femoral head pushes the anterior column aside and moves into the pelvis. This is the classic acetabular fracture of older people.", points: [
-        "A sideways fall onto the greater trochanter drives the head forwards and inwards. In older people up to 70% of acetabular fractures follow a low-energy fall",
+        "A sideways fall onto the greater trochanter drives the head forward and inwards. In older people up to 70% of acetabular fractures follow a low-energy fall",
         "Fractures of the anterior column or anterior wall make up 50–60% of acetabular fractures in older people",
         "The posterior part of the roof stays on the ilium that is joined to the trunk. In a both-column fracture, by contrast, all of the joint surface is detached",
         "When the head crushes the medial part of the roof, the radiograph shows a gull-wing shape (gull sign), which is regarded as a warning that fixation may fail",
@@ -1338,7 +1338,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       points: [
         "Both columns are broken, but the roof of the joint stays on the ilium that is joined to the trunk. In a both-column fracture all of the joint surface comes away",
         "It is divided by height: through the weight-bearing roof (transtectal), just below the roof (juxtatectal, shown here) or lower (infratectal)",
-        "The roof arc angle is measured at the centre of the head, between straight up and the fracture. Above 45°, the weight-bearing part is considered preserved",
+        "The roof arc angle is measured at the center of the head, between straight up and the fracture. Above 45°, the weight-bearing part is considered preserved",
         "A posterior wall fracture often comes with it. Then look for dislocation of the hip (64%) and sciatic nerve injury (15%)",
       ],
       beforeLabel: "Before the injury",
@@ -1424,7 +1424,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       ],
       beforeLabel: "Before the injury",
       afterLabel: "Fractured",
-      assumptions: ["The fracture lines and the displacement (the anterior column about 10 mm inwards, the posterior column further inwards and backwards) are chosen for illustration"],
+      assumptions: ["The fracture lines and the displacement (the anterior column about 10 mm inwards, the posterior column further inwards and backward) are chosen for illustration"],
     },
   },
   {

@@ -601,13 +601,13 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "正常",
     afterLabel: "神経鞘腫",
     assumptions: ["腫瘍の位置・大きさ・形。くびれの太さは、骨の椎間孔に収まるように決めた", "椎間孔が広がった形は描いていない。神経根も描いていない"],
-    en: { name: "Dumbbell schwannoma of the L3/4 foramen (left, axial)", summary: "A benign tumour of the nerve sheath (purple) is pinched at the foramen and bulges on both sides, inside the canal and beside the spine. Cut at the level of the L3/4 foramen and seen from above (front at the bottom).", points: [
-        "About 70% of dumbbell tumours are schwannomas. They grow slowly",
-        "The narrow bony foramen pinches the tumour into a dumbbell. When it has been there for long, the foramen looks enlarged",
+    en: { name: "Dumbbell schwannoma of the L3/4 foramen (left, axial)", summary: "A benign tumor of the nerve sheath (purple) is pinched at the foramen and bulges on both sides, inside the canal and beside the spine. Cut at the level of the L3/4 foramen and seen from above (front at the bottom).", points: [
+        "About 70% of dumbbell tumors are schwannomas. They grow slowly",
+        "The narrow bony foramen pinches the tumor into a dumbbell. When it has been there for long, the foramen looks enlarged",
         "Eden types: I lies inside and outside the dura; II also reaches beside the spine; III runs from outside the dura to beside the spine (shown); IV runs from the foramen to beside the spine",
         "About three quarters lie entirely outside the dura (types III and IV)",
-        "Pain or numbness follows the compressed nerve. Contrast MRI shows how the tumour relates to the dura",
-      ], beforeLabel: "Normal", afterLabel: "Schwannoma", assumptions: ["The position, size and shape of the tumour. The waist was sized to fit the bony foramen", "The enlarged foramen and the nerve root are not drawn"] },
+        "Pain or numbness follows the compressed nerve. Contrast MRI shows how the tumor relates to the dura",
+      ], beforeLabel: "Normal", afterLabel: "Schwannoma", assumptions: ["The position, size and shape of the tumor. The waist was sized to fit the bony foramen", "The enlarged foramen and the nerve root are not drawn"] },
   },
   {
     id: "dumbbell-schwannoma-resection",
@@ -615,7 +615,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     topic: "decompression",
     region: "lumbar",
     name_ja: "ダンベル型腫瘍の摘出 (L3/4 の椎間関節切除と固定)",
-    name_en: "Resection of a dumbbell tumour with L3/4 facetectomy and fixation",
+    name_en: "Resection of a dumbbell tumor with L3/4 facetectomy and fixation",
     summary: "うしろから左の椎間関節を切り取って椎間孔を開き、脊柱管の中と外の腫瘍 (紫) を一度に取り除く。失った支えを、スクリューとロッドで補う。後ろから見た図 (左が患者の左)。",
     points: [
       "関節を残すと、椎間孔の外の部分が見えにくい。腰椎の 19 人の報告では、全部取れたのは関節を切除した 10 人の全員、残した 9 人では 1 人だった",
@@ -639,12 +639,12 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     beforeLabel: "手術前",
     afterLabel: "摘出・固定後",
     assumptions: [STEP_ASSUMPTION, "切り取る骨の範囲と、固定する範囲 (L3–L4)", "腫瘍の位置・大きさ・形は、疾患の図と同じ", "椎体の間のケージや移植骨は描いていない"],
-    en: { name: "Resection of a dumbbell tumour with L3/4 facetectomy and fixation", summary: "The left facet joint is removed from behind to open the foramen, so that the tumour (purple) inside and outside the canal comes out in one operation. Screws and rods replace the lost support. Seen from behind (the patient's left is on the left).", points: [
+    en: { name: "Resection of a dumbbell tumor with L3/4 facetectomy and fixation", summary: "The left facet joint is removed from behind to open the foramen, so that the tumor (purple) inside and outside the canal comes out in one operation. Screws and rods replace the lost support. Seen from behind (the patient's left is on the left).", points: [
         "With the joint kept, the part beyond the foramen is hard to see. In a lumbar series of 19 patients, removal was complete in all 10 with facetectomy but in only 1 of 9 without",
         "Removing much of a lumbar facet joint can cause instability, so fixation is added",
         "Some surgeons use a narrow tube, keep the joint and avoid fixation",
-        "The nerve fascicle that the tumour arises from may have to be cut. The rest are protected as far as possible",
+        "The nerve fascicle that the tumor arises from may have to be cut. The rest are protected as far as possible",
         "Recurrence is uncommon after complete removal. Any remnant is followed with imaging",
-      ], steps: ["Remove the left L3/4 facet joint", "Take out the tumour inside and outside the foramen", "Insert screws into L3 and L4", "Fix them with rods"], beforeLabel: "Before surgery", afterLabel: "Resected and fixed", assumptions: [STEP_ASSUMPTION_EN, "The bone removed and the levels fixed (L3–L4)", "The position, size and shape of the tumour are the same as in the disease figure", "An interbody cage and bone graft are not drawn"] },
+      ], steps: ["Remove the left L3/4 facet joint", "Take out the tumor inside and outside the foramen", "Insert screws into L3 and L4", "Fix them with rods"], beforeLabel: "Before surgery", afterLabel: "Resected and fixed", assumptions: [STEP_ASSUMPTION_EN, "The bone removed and the levels fixed (L3–L4)", "The position, size and shape of the tumor are the same as in the disease figure", "An interbody cage and bone graft are not drawn"] },
   },
 ];

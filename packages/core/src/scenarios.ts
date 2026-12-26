@@ -1683,7 +1683,7 @@ export const TOPIC_NAME: Localized<Record<ScenarioTopic, string>> = {
     degenerative: "Degeneration, herniation and slip",
     ossification: "Ossification and inflammatory disease",
     deformity: "Deformity",
-    lesion: "Infection, tumour and haematoma",
+    lesion: "Infection, tumor and hematoma",
     injury: "Fractures and dislocations",
     decompression: "Decompression",
     fusion: "Fusion and reconstruction",

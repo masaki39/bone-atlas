@@ -94,7 +94,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     assumptions: [ROOT_ASSUMPTION],
     en: {
       name: "Cervical nerve roots and pedicles",
-      summary: "Cervical roots run almost horizontally, forwards and outwards, and exit above the pedicle of the vertebra with the same number. Only C8 exits between C7 and T1.",
+      summary: "Cervical roots run almost horizontally, forward and outwards, and exit above the pedicle of the vertebra with the same number. Only C8 exits between C7 and T1.",
       points: [
         "The C6 root exits through the C5/6 foramen, and the C7 root through C6/7",
         "There are seven cervical vertebrae but eight cervical nerves: C8 exits above the T1 pedicle, and from T1 down each root exits below its own pedicle",
@@ -234,7 +234,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     en: {
       name: "Lumbar spondylolysis (L5)",
       summary: "Repeated extension and rotation during growth cause a stress fracture through the pars interarticularis of L5. At this stage the body has not slipped.",
-      points: ["Most common at L5; suspect it in growing athletes with back pain", "Found before a fracture line shows on CT and treated with rest from sport and a brace, 95% healed in one report (all one-sided lesions and 86% of two-sided ones)", "An old defect seldom unites: 22% had fused on CT after 9 years on average", "Early lesions are hard to see on radiographs: look for marrow oedema on MRI and the fracture line on CT", "When both sides are broken the body may slip forward on its own (isthmic spondylolisthesis)"],
+      points: ["Most common at L5; suspect it in growing athletes with back pain", "Found before a fracture line shows on CT and treated with rest from sport and a brace, 95% healed in one report (all one-sided lesions and 86% of two-sided ones)", "An old defect seldom unites: 22% had fused on CT after 9 years on average", "Early lesions are hard to see on radiographs: look for marrow edema on MRI and the fracture line on CT", "When both sides are broken the body may slip forward on its own (isthmic spondylolisthesis)"],
       beforeLabel: "Normal",
       afterLabel: "Defects on both sides",
       assumptions: ["The width and direction of the cleft are chosen for illustration"],
