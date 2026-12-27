@@ -13,7 +13,7 @@ import { References } from "@/components/References";
 import { recordVideo, saveImage, saveModel, saveSheet, videoType, type ImageWidth } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
-import { DEFAULT_ID, embedCode } from "@/lib/cases";
+import { DEFAULT_ID, embedCode, ogImage } from "@/lib/cases";
 import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
 
@@ -539,7 +539,7 @@ export function Cases() {
       <CaseList selected={s.id} hrefFor={hrefFor} onSelect={goTo} orderRef={order} searchRef={search} open={comments.openByTarget} />
       <div className="case-stage">
         <div className="case-view" ref={stage}>
-          <AtlasCanvas groups={ALL_GROUPS} onReady={onReady} />
+          <AtlasCanvas groups={ALL_GROUPS} onReady={onReady} poster={ogImage(s.id).url} />
           <div className="phase-badge">
             {phaseText}
           </div>
