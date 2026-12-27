@@ -558,9 +558,9 @@
 | 大腿骨の前捻角の正常 | 成人 5〜20° (CT) | 一致 (全文) | [PMC13186616](https://pmc.ncbi.nlm.nih.gov/articles/PMC13186616) | `femoral-anteversion` |
 | 膝蓋骨の不安定に対する大腿骨の減捻骨切り | 12 研究・310 例・325 膝。手術の目安は 20〜30°、直した角度 14〜29°、再脱臼 0.3%、インプラント・骨切りの合併症 1.2% | 一致 (全文) | [PMC11106799](https://pmc.ncbi.nlm.nih.gov/articles/PMC11106799) | `femoral-derotation-osteotomy` |
 | 子どもの内股の自然経過 | 多くは成長とともに良くなり、装具や靴の効果の証拠は乏しい | 一致 (全文)。回る変形は自然に治ることが多く、装具・副子・靴の楔は大腿骨の前捻に効かない | [PMC6769356](https://pmc.ncbi.nlm.nih.gov/articles/PMC6769356/)・[PMC13515473](https://pmc.ncbi.nlm.nih.gov/articles/PMC13515473/) | `femoral-anteversion` |
-| 大腿骨骨幹部の偽関節の定義と頻度 | 受傷から 9 か月で治りきらない、または 3 か月続けて変化がない。髄内釘のあとの 1〜14% | 一致 (全文) | [PMC9598798](https://pmc.ncbi.nlm.nih.gov/articles/PMC9598798)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-shaft-nonunion` |
+| 大腿骨骨幹部の偽関節の定義と頻度 | 受傷から 9 か月で治りきらない、または 3 か月続けて変化がない。髄内釘のあとの 1〜14% | 一致 (全文) | [PMC9598798](https://pmc.ncbi.nlm.nih.gov/articles/PMC9598798)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-shaft-nonunion` `tibial-shaft-nonunion` |
 | 大腿骨偽関節に対するプレートの追加と髄内釘の入れ替え | 骨癒合率は総説で 99.8% と 74%、無作為化試験 (12 か月) で 100% と 89.65%。入れ替える釘は 1〜2 mm 太くする | 一致 (全文) | [PMC6249146](https://pmc.ncbi.nlm.nih.gov/articles/PMC6249146)、[PMC11594341](https://pmc.ncbi.nlm.nih.gov/articles/PMC11594341) | `femoral-nonunion-plating` |
-| 烏口突起骨折の型と合併損傷 | 197 例。I 型 77%、II 型 19%。I 型の 69% は上肩懸垂複合体が 2 か所以上で壊れ、その 76% が手術を受けた | 一致 (全文) | [PMC10426686](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426686) | `coracoid-fracture` |
+| 烏口突起骨折の型と合併損傷 | 197 例。I 型 77%、II 型 19%。I 型の 69% は上肩懸垂複合体が 2 か所以上で壊れ、その 76% が手術を受けた | 一致 (全文) | [PMC10426686](https://pmc.ncbi.nlm.nih.gov/articles/PMC10426686) | `coracoid-fracture` `coracoid-fixation` |
 | 烏口突起の基部のスクリューと肩甲上神経 | 基部のすぐ近くを神経と血管が通り、向きのわずかなずれで傷つく | 一致 (全文)。神経と血管は肩甲骨頸部から 6〜23 mm | [PMC12274602](https://pmc.ncbi.nlm.nih.gov/articles/PMC12274602) | `coracoid-fixation` |
 | 人工股関節のゆるみの画像の目安 | 2 mm を超える透亮像。1 mm 未満は意味が乏しい。ステムの沈み込みは 5 mm または 10 mm を超えるもの (文献で違う) | 一致 (全文) | [PMC11885930](https://pmc.ncbi.nlm.nih.gov/articles/PMC11885930)、[PMC6591276](https://pmc.ncbi.nlm.nih.gov/articles/PMC6591276) | `hip-stem-loosening` |
 | 先細りのステムによる再置換の成績 | 115 例、約 5.1 年で無菌性の大腿骨側の再置換なし 99.1% | 一致 (全文) | [PMC12861558](https://pmc.ncbi.nlm.nih.gov/articles/PMC12861558) | `revision-hip-arthroplasty` |
@@ -636,7 +636,7 @@
 | ギヨン管症候群で手背の感覚が保たれること | 手背枝は管の約 5 cm 手前で分かれる | 一致 (全文) | [PMC12086475](https://pmc.ncbi.nlm.nih.gov/articles/PMC12086475/) | `guyon-canal-syndrome` |
 | 足関節の前方インピンジメントの原因 | ボールの衝撃・くり返す背屈と捻挫。関節包の牽引説には反論がある | 一致 (全文) | [PMC2684147](https://pmc.ncbi.nlm.nih.gov/articles/PMC2684147) | `anterior-ankle-impingement` |
 | 前方インピンジメントの軟骨の溝 | 手術を受けた選手 34 人のうち 26 人 (76.5%) | 一致 (全文。34 人中 26 人) | [PMC10230799](https://pmc.ncbi.nlm.nih.gov/articles/PMC10230799) | `anterior-ankle-impingement` |
-| 前方インピンジメントの関節鏡の成績 | 平均の成功率 81.04% | 一致 (要旨。復帰までの期間は、似た 2 つの要旨で 8 週と 8 か月に食い違うので書いていない) | [PMC8795043](https://pmc.ncbi.nlm.nih.gov/articles/PMC8795043)、[PMC8704851](https://pmc.ncbi.nlm.nih.gov/articles/PMC8704851) | `anterior-ankle-impingement` |
+| 前方インピンジメントの関節鏡の成績 | 平均の成功率 81.04% | 一致 (要旨。復帰までの期間は、似た 2 つの要旨で 8 週と 8 か月に食い違うので書いていない) | [PMC8795043](https://pmc.ncbi.nlm.nih.gov/articles/PMC8795043)、[PMC8704851](https://pmc.ncbi.nlm.nih.gov/articles/PMC8704851) | `anterior-ankle-impingement` `anterior-ankle-debridement` |
 | 骨棘の再発 | X 線で再び出ても機能の点数は良いまま | 一致 (全文での引用。再発しなかったという報告もある) | [PMC6053762](https://pmc.ncbi.nlm.nih.gov/articles/PMC6053762) | `anterior-ankle-debridement` |
 | 三角骨の頻度 | まとめた報告で 10.3%、CT で 32.5% という報告もある | 一致 (全文での引用) | [PMC11817386](https://pmc.ncbi.nlm.nih.gov/articles/PMC11817386) | `os-trigonum-syndrome` `os-trigonum-excision` |
 | 三角骨の切除の成績 | 26 人 (多くはバレエダンサー) のうち 25 人が競技に復帰、神経の合併症なし | 一致 (全文) | [PMC13558935](https://pmc.ncbi.nlm.nih.gov/articles/PMC13558935) | `os-trigonum-excision` `os-trigonum-syndrome` |
@@ -1040,6 +1040,16 @@
 | 三頭筋腱の留め方と再断裂 | 骨の孔 6.1%、アンカー 4.4%、組み合わせ 12.5% (P = .260) | 引用した報告の全文で確認 (原著は読めていない) | [PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) | `triceps-tendon-repair` |
 | 三頭筋腱の縫着後のスポーツ復帰 | 277 人、93% が平均 5.2 か月で復帰。再断裂 4.4%、再手術 7.8% | 一致 (全文) | [PMC12989953](https://pmc.ncbi.nlm.nih.gov/articles/PMC12989953) | `triceps-tendon-repair` |
 | 三頭筋腱の縫着後に残る痛み・しびれ | 69 人中 11.6% | 一致 (全文) | [PMC6492365](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492365) | `triceps-tendon-repair` |
+| 骨盤の後傾の目安 | PT 20° 未満を正常の側とする (SRS–Schwab の修飾因子) | 一致 (全文) | [PMC5853192](https://pmc.ncbi.nlm.nih.gov/articles/PMC5853192) | `pelvic-tilt` |
+| 変性すべり症の年齢 | 50 歳より前は少なく、その後に増える。女性のほうが早く増える | 一致 (全文) | [PMC5866399](https://pmc.ncbi.nlm.nih.gov/articles/PMC5866399) | `degenerative-spondylolisthesis` |
+| 股関節脱臼を戻すまでの時間 | 6 時間を超えると大腿骨頭壊死が増える (6 時間以内 4.8%、超えると 52.9% という報告) | 一致 (全文での引用。差がないとする報告もある) | [PMC6573479](https://pmc.ncbi.nlm.nih.gov/articles/PMC6573479)、[PMC12974760](https://pmc.ncbi.nlm.nih.gov/articles/PMC12974760) | `femoral-head-fracture` `hip-dislocation-reduction` |
+| 上前腸骨棘の裂離骨折の手術の目安 | ずれ 1.5 cm を超えると保存治療で偽関節が増えるという報告と、2 cm を超えたら手術という報告がある | 一致 (全文) | [PMC6502104](https://pmc.ncbi.nlm.nih.gov/articles/PMC6502104)、[PMC9134483](https://pmc.ncbi.nlm.nih.gov/articles/PMC9134483) | `asis-avulsion-fixation` `asis-avulsion-fracture` |
+| 骨の橋の切除に成長の誘導を加える目安 | 曲がりが 10° を超えるとき (足関節の内反の報告の意見)。10〜15° で骨切りを勧める意見もある | 一致 (全文) | [PMC9885557](https://pmc.ncbi.nlm.nih.gov/articles/PMC9885557)、[PMC13436197](https://pmc.ncbi.nlm.nih.gov/articles/PMC13436197) | `physeal-bar-resection` |
+| コンパートメント症候群の虚血の時間 | 神経は 30 分ほど、筋の働きは 4 時間で落ち、8〜24 時間で戻らなくなることがある | 一致 (全文) | [PMC4970751](https://pmc.ncbi.nlm.nih.gov/articles/PMC4970751)、[PMC11268266](https://pmc.ncbi.nlm.nih.gov/articles/PMC11268266) | `leg-compartment-syndrome` |
+| 内側側副靱帯の脛骨の付着部 | 関節面の約 6 cm 下 | 一致 (全文) | [PMC6129956](https://pmc.ncbi.nlm.nih.gov/articles/PMC6129956) | `mcl-reconstruction` |
+| 肩峰骨の保存治療の期間 | 6 か月以上 | 一致 (全文) | [PMC6819188](https://pmc.ncbi.nlm.nih.gov/articles/PMC6819188) | `os-acromiale` |
+| 三頭筋腱の部分断裂を手術する目安 | 50% を超える断裂 | 一致 (全文での引用) | [PMC6492365](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492365) | `triceps-tendon-repair` |
+| 後骨間神経麻痺の保存治療の期間 | 少なくとも 3 か月 | 一致 (全文) | [PMC12777726](https://pmc.ncbi.nlm.nih.gov/articles/PMC12777726) | `posterior-interosseous-palsy` |
 | 深指屈筋腱の裂離が薬指に起こる割合 | 約 75% | 引用した報告の全文で確認 (原著は読めていない) | [PMC12478975](https://pmc.ncbi.nlm.nih.gov/articles/PMC12478975) | `fdp-avulsion` `fdp-reattachment` |
 | 深指屈筋腱の裂離の型 (Leddy-Packer) | I: 手のひら・腱ひも断裂、II: A3 (PIP) の高さ・長い腱ひもは残る、III: A4・大きな骨片 | 一致 (全文) | [PMC13245644](https://pmc.ncbi.nlm.nih.gov/articles/PMC13245644)・[PMC5111013](https://pmc.ncbi.nlm.nih.gov/articles/PMC5111013) | `fdp-avulsion` `fdp-reattachment` |
 | I 型を手術する時期 | 7〜10 日以内 | 一致 (全文) | [PMC8678645](https://pmc.ncbi.nlm.nih.gov/articles/PMC8678645) | `fdp-avulsion` |
@@ -1142,7 +1152,7 @@
 | 歯突起骨折の Grauer 分類 | IIA はずれ 1 mm 未満の横骨折、IIB は前上から後下か 1 mm を超えるずれ、IIC は前下から後上か粉砕。勧められた治療は順に外固定・前方スクリュー・後方の環軸椎固定 | 一致 (全文)。原著 (Anderson–D'Alonzo 1974、Grauer 2005) は読めておらず未照合 | [PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) | `odontoid-classification` |
 | 同 I 型と III 型 | I 型は環椎の前弓の下の縁より上。海綿骨で折れるので付きやすい | 一致 (全文) | [PMC11415952](https://pmc.ncbi.nlm.nih.gov/articles/PMC11415952)、[PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) | `odontoid-classification` |
 | 同 前方スクリューと骨折線の角度 | IIB は直角に近く、IIC は平行に近い | 骨折線の向き (IIB は前上から後下) と、IIB で前方スクリューが選ばれることは一致 (全文)。69 例では IIB の 13/16 が前方、IIC の 7/8 が後方の固定。「直角」「平行」という言い方は、この図の形からの説明 | [PMC8168802](https://pmc.ncbi.nlm.nih.gov/articles/PMC8168802), [PMC5518434](https://pmc.ncbi.nlm.nih.gov/articles/PMC5518434) | `odontoid-classification` |
-| ハングマン骨折の Levine–Edwards 分類 | I 型は 3 mm 未満で傾きなし、II 型は 3 mm と 11° を超える、IIa 型は強い傾きでずれは小さい、III 型は椎間関節の脱臼を伴い最も少ない | 一致 (全文。I 型の境を 3.5 mm とする文献もある)。原著 (Levine・Edwards 1985) は読めておらず未照合 | [PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138)、[PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) | `hangman-classification` |
+| ハングマン骨折の Levine–Edwards 分類 | I 型は 3 mm 未満で傾きなし、II 型は 3 mm と 11° を超える、IIa 型は強い傾きでずれは小さい、III 型は椎間関節の脱臼を伴い最も少ない | 一致 (全文。I 型の境を 3.5 mm とする文献もある)。原著 (Levine・Edwards 1985) は読めておらず未照合 | [PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138)、[PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) | `hangman-classification` `hangman-fracture` |
 | 同 整復の向き | II 型は伸延と軽い伸展、IIa 型は牽引で椎間板の後ろが広がるので軽い圧迫と伸展 | 一致 (全文)。IIa 型の整復にも頭蓋牽引の器具は使うとしている | [PMC3812556](https://pmc.ncbi.nlm.nih.gov/articles/PMC3812556) | `hangman-classification` |
 | 同 安定性 | II 型と IIa 型の安定性は合意がない。IIa 型と III 型は手術の候補 | 一致 (全文) | [PMC4836940](https://pmc.ncbi.nlm.nih.gov/articles/PMC4836940)、[PMC9678138](https://pmc.ncbi.nlm.nih.gov/articles/PMC9678138) | `hangman-classification` |
 | 胸腰椎損傷の AO Spine 分類 | A0 軽微、A1 圧迫、A2 前後に割れる、A3 は終板が片方の破裂、A4 は両方の破裂。B1 は骨を貫く Chance、B2 は後方の張力帯、B3 は過伸展 (椎間板か椎体)、C は転位。複数あれば重いほうで分ける | 一致 (全文)。原著 (Vaccaro 2013) は読めておらず未照合 | [PMC8582611](https://pmc.ncbi.nlm.nih.gov/articles/PMC8582611)、[PMC11010401](https://pmc.ncbi.nlm.nih.gov/articles/PMC11010401)、[PMC12391042](https://pmc.ncbi.nlm.nih.gov/articles/PMC12391042) | `thoracolumbar-ao-classification` |
