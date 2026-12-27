@@ -358,6 +358,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "odontoid-screw": { ff4d4f: LINE },
   "hangman-fracture": { ff4d4f: LINE },
   "jefferson-fracture": { ff4d4f: LINE },
+  "olecranon-plating": { e9b949: ["Olecranon fragment", "肘頭の骨片"], "5fa8d3": ["Joint fragment (front)", "関節面の骨片 (前)"], d98e73: ["Back fragment", "うしろの骨片"] },
   "talar-lateral-process-fracture": { e9b949: ["Fracture fragment", "骨片"] },
   "talar-lateral-process-fixation": { e9b949: ["Fracture fragment", "骨片"] },
   "calcaneal-anterior-process-fracture": { e9b949: ["Fracture fragment", "骨片"] },

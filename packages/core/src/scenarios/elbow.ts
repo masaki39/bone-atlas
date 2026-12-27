@@ -11,6 +11,7 @@ const HIDDEN = ["scapula_L", "clavicle_L"];
 const FOCUS = ["olecranon_tip_L", "olecranon_band10_L", "humeral_epicondyle_medial_L", "humeral_epicondyle_lateral_L"];
 const none: SceneSpec["soft"] = { discs: false, cord: false };
 const mayo = (type?: MayoType): SceneSpec => ({ soft: none, ...(type && { fractures: mayoFracture("L", type) }) });
+const PLATE_FOCUS = ["olecranon_tip_L", "humeral_epicondyle_lateral_L", "monteggia_plate4_L"];
 const broken: SceneSpec = { fractures: [olecranonFracture("L", { gap: 10, back: 4, tilt: -12 })], soft: none };
 
 /** 肘頭の疲労骨折 (左) */
@@ -2793,6 +2794,47 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before reduction",
       afterLabel: "Reduced",
       assumptions: ["The width and thickness of the annular ligament and how much of it enters the joint", "How far the forearm is pronated (60° before, 90° during reduction)", "The bones are an adult's. The elbow is drawn straight, although it is usually bent for the maneuver"],
+    },
+  },
+  {
+    id: "olecranon-plating",
+    category: "surgery",
+    topic: "fixation",
+    region: "elbow",
+    name_ja: "砕けた肘頭骨折のプレート固定 (Mayo IIB 型、左)",
+    name_en: "Plate fixation of a comminuted olecranon fracture (Mayo type IIB, left)",
+    summary: "関節面の骨片を並べ直し、肘頭の先を包んで尺骨のうしろの面に沿うプレートで固定する。1 本の長いスクリューを、肘頭の先から髄腔へ入れる。",
+    points: [
+      "砕けた骨折、斜めの骨折、鉤状突起に及ぶ骨折、脱臼を伴う骨折では、引き寄せ締結法では支えきれない",
+      "砕けた骨折に鋼線を締めると、骨片がつぶれて滑車切痕が狭くなるおそれがある。プレートは長さを保って支える",
+      "引き寄せ締結法とまとめて比べた報告では、整復の損失は 2.6% と 6.6%、固定具の抜去は 14.3% と 31.4% で、プレートのほうが少なかった",
+      "皮膚のすぐ下に入るので、当たって痛み、抜くことがある",
+    ],
+    groups: GROUPS,
+    hidden: HIDDEN,
+    focus: PLATE_FOCUS,
+    view: "left",
+    measures: [],
+    before: { ...mayo("IIB"), heading: 50 },
+    after: { soft: none, heading: 50, fractures: mayoFracture("L", "IIB", true), ghost: ["ulna_L"], implants: [{ kind: "olecranonPlate", side: "L" }] },
+    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    stepLabels: ["関節面の骨片を並べ直し、滑車切痕の丸みを戻す", "肘頭の先から尺骨のうしろへ、プレートを当てて留める"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨片の割れ方とずれ", "プレートの長さ・太さと、スクリューの数・長さ・向き", "上腕三頭筋の腱は描いていない。実際のプレートは、腱の上か、腱を縦に分けて当てる"],
+    en: {
+      name: "Plate fixation of a comminuted olecranon fracture (Mayo type IIB, left)",
+      summary: "The joint fragments are lined up again and held by a plate that wraps over the tip of the olecranon and runs down the back of the ulna. One long screw passes from the tip into the canal.",
+      points: [
+        "Tension band wiring does not hold comminuted or oblique fractures, fractures that reach the coronoid, or fracture-dislocations well enough",
+        "Tightening a wire over a comminuted fracture may crush it and narrow the trochlear notch. A plate keeps the length",
+        "In a pooled comparison with tension band wiring, reduction was lost in 2.6% against 6.6% and hardware was removed in 14.3% against 31.4%, both fewer with a plate",
+        "The plate lies just under the skin, so it can be prominent and painful and may be removed",
+      ],
+      steps: ["Line up the joint fragments and restore the curve of the trochlear notch", "Apply the plate from the tip of the olecranon down the back of the ulna"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "How the bone breaks up and how far the fragments move", "The length and thickness of the plate and the number, length and direction of the screws", "The triceps tendon is not drawn. In practice the plate lies on the tendon or through a split in it"],
     },
   },
 ];

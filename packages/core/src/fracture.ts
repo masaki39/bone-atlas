@@ -2222,7 +2222,7 @@ export function walchGlenoid(side: Side, type: WalchType): FractureSpec[] {
 // ------------------------------------------------------------ 肩関節の前方脱臼
 
 /** Hill–Sachs 損傷 (推定): 骨頭の後ろ外側のくさび形のへこみ。dir: 骨頭の中心からの向き、along: へこみの底の向き、floor: 中心から底まで (mm) */
-const HILL_SACHS = { dir: normalize([0.4, 0.27, -0.87]), along: [0.38, 0.87, 0.32] as Local, floor: 15.3 };
+export const HILL_SACHS = { dir: normalize([0.4, 0.27, -0.87]), along: [0.38, 0.87, 0.32] as Local, floor: 15.3 };
 const HILL_SACHS_CUT: CutPlane[] = [1, -1].map((k) => {
   const n = normalize(add(HILL_SACHS.dir, scale(normalize(cross(HILL_SACHS.dir, HILL_SACHS.along)), k)));
   return { n, k: HILL_SACHS.floor * dot(n, HILL_SACHS.dir) };
@@ -6459,7 +6459,7 @@ export function winquistFracture(side: Side, type: WinquistType): FractureSpec {
 
 export type MayoType = "IA" | "IB" | "IIA" | "IIB" | "IIIA" | "IIIB";
 /** 肘頭骨折の Mayo 分類。I: ずれがない、II: ずれるが肘は安定、III: 前腕が前へ外れる。B は骨片が割れる。動く量と割れ方は推定 */
-export function mayoFracture(side: Side, type: MayoType): FractureSpec[] {
+export function mayoFracture(side: Side, type: MayoType, reduced = false): FractureSpec[] {
   const stage = type.replace(/[AB]$/, "") as "I" | "II" | "III";
   const { n } = OLECRANON_SPLIT;
   const gap = { I: 0.5, II: 8, III: 5 }[stage];
@@ -6471,10 +6471,33 @@ export function mayoFracture(side: Side, type: MayoType): FractureSpec[] {
   ];
   const forearm: FragmentSpec = stage === "III" ? { planes: [], pivot: [0, -10, 10], rotate: [-8, 0, 0], shift: [0, 5, 15] } : { planes: [] };
   const frame = `elbow_${side}`;
+  // 戻したあと。骨片の色は残して、割れ方が分かるようにする
+  if (reduced) return [{ bone: `ulna_${side}`, frame, fragments: [...(type.endsWith("B") ? pieces : []), olecranon, forearm].map((x) => ({ ...x, pivot: undefined, rotate: undefined, shift: undefined })) }];
   return [
     { bone: `ulna_${side}`, frame, fragments: [...(type.endsWith("B") ? pieces : []), olecranon, forearm] },
     ...(stage === "III" ? ["radius", ...HAND_BONES].map((b): FractureSpec => ({ bone: `${b}_${side}`, frame, fragments: [forearm] })) : []),
   ];
+}
+
+/**
+ * 肘頭のプレート (座標系 elbow)。points: 肘頭の先から後ろの面に沿う点 (メッシュの面で測った)、normals: 面の向き、
+ * screws: [点の番号, 先]。1 本目は肘頭の先から髄腔へ入れる長いスクリュー。長さと向きは推定
+ */
+export const OLECRANON_PLATE: { points: Local[]; normals: Local[]; screws: [number, Local][] } = {
+  points: [[1, 8.4, -8.5], [1, 4.4, -11], [1.5, -6.5, -14.6], [2.5, -17.2, -12.1], [4.5, -27.2, -9.6], [7, -39.2, -6.3], [9.8, -52.2, -2.6], [12, -66.2, 1.5], [14, -80.2, 6]],
+  normals: [[0, 0.95, -0.3], [0, 0.62, -0.78], [0, 0.05, -1], [0, -0.1, -1], [0, -0.2, -1], [-0.1, -0.25, -1], [-0.15, -0.28, -1], [-0.2, -0.3, -1], [-0.2, -0.3, -1]],
+  screws: [[2, [6.5, -46, 0.5]], [3, [2, -4, -2.5]], [6, [9, -42, 6]], [7, [11.8, -55, 9.5]], [8, [14.4, -69, 13]], [9, [16.4, -83, 16.5]]],
+};
+
+/**
+ * 膝関節固定術 (感染した人工膝関節を抜いたあと)。大腿骨を下ろし、切った面どうしを合わせる。下ろす量 (mm) は推定で、その分だけ脚が短い。
+ * 実際は脛骨のほうが上がるが、足まで動かさないで済むように大腿骨を動かす
+ */
+export const KNEE_FUSION_SHORTENING = 20;
+export function fusedKneeFemur(side: Side): FractureSpec {
+  const open = kneeFemur(side, "open");
+  const shift = KNEE_AXES[1].map((v) => -v * KNEE_FUSION_SHORTENING) as Local;
+  return { ...open, fragments: open.fragments.map((x) => ({ ...x, shift })) };
 }
 
 export type TileType = "A" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";

@@ -352,6 +352,11 @@ const CLUB_FOCUS = ["achilles7_L", "ankle_center_L", "calcaneal_tuberosity_L", "
 const club = (m: Parameters<typeof clubfoot>[1]): SceneSpec => ({ ...CLUB, fractures: clubfoot("L", m) });
 const CAVE = { cavus: 14, adductus: 50, varus: 28, equinus: 40 };
 
+/** 下垂足と後脛骨筋腱の移行 (左)。前外側から見る */
+const DROP_VIEW: SceneSpec = { soft: none, heading: -28, ghost: ["tibia_L"] };
+const DROP_FOCUS = ["fibular_plate1_L", "tibialis_posterior1_L", "metatarsal2_head_L", "medial_malleolus_L", "lateral_malleolus_L"];
+const DROP_HIDDEN = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+
 export const ANKLE_SCENARIOS: ScenarioDef[] = [
   {
     id: "ankle-fracture",
@@ -5601,5 +5606,49 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     afterLabel: "整復・固定後",
     assumptions: [STEP_ASSUMPTION, "前の足を引く量 (13 mm) と、ずれの量・向き", "鋼線の位置・太さ (1.8 mm)。通り道は三関節固定術のスクリューと同じ", "ギプスと、伴う骨折の固定は描いていない"],
     en: { name: "Reduction and wire fixation of a Chopart dislocation (left)", summary: "The front of the foot is pulled forward to unlock it and moved back laterally. Two wires pass from the navicular into the talus and one crosses the calcaneocuboid joint.", points: ["Reduce it promptly, before the skin and vessels suffer. Open reduction is needed if it cannot be reduced by hand", "Wires can also hold the joint temporarily until swelling settles. Associated fractures are then fixed with screws or plates", "Restoring the length of both the medial column (talus, navicular and first ray) and the lateral column (calcaneus and cuboid) preserves the arch and gait", "The wires are removed at 6–8 weeks, with no weight on the foot until then. Loading is then increased gradually", "Arthritis or pain may persist and later require fusion (9.4% in one series)"], beforeLabel: "Dislocated", afterLabel: "Reduced and fixed", assumptions: [STEP_ASSUMPTION_EN, "How far the foot is pulled (13 mm) and the amount and direction of displacement", "The position and diameter of the wires (1.8 mm). They follow the screw paths of the triple arthrodesis", "The cast and fixation of associated fractures are not drawn"], steps: ["Pull the front of the foot forward to unlock it", "Move it back laterally under traction", "Seat the joints and hold them with three wires"] },
+  },
+  {
+    id: "tibialis-posterior-transfer",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "後脛骨筋腱の移行術 (下垂足、左)",
+    name_en: "Tibialis posterior tendon transfer for foot drop (left)",
+    summary: "総腓骨神経の麻痺で上がらなくなった足首を、残っている後脛骨筋で引き上げる。腱を舟状骨から外し、脛骨と腓骨の間を通して前へ出し、足の甲の外側楔状骨に留める。左足を前外側から見た図。",
+    points: [
+      "神経の回復が見込めない下垂足に行う。後脛骨筋が十分に強く、足首が硬くなっていないことが条件",
+      "足首が硬く反らせないときは、アキレス腱の延長を加える",
+      "通し方は骨間膜を抜ける経路が多い (42 群のうち 33 群、79%)。脛骨の内側を回す経路もある",
+      "ほとんどの研究で足首を反らす動きが増え、日常で装具を使う人は 93% から 8% に減った。ただし、ふつうの動きまでは戻らない",
+      "土踏まずを支える腱を使うので、扁平足になることがある",
+    ],
+    groups: GROUPS,
+    focus: DROP_FOCUS,
+    hidden: DROP_HIDDEN,
+    zoom: 1.12,
+    view: "left",
+    measures: [],
+    before: { ...DROP_VIEW, fractures: ankleDorsiflexion("L", -30), jointLigaments: [{ kind: "tibialisPosterior", side: "L", superior: true }] },
+    after: { ...DROP_VIEW, ghost: ["tibia_L", "cuneiform3_L"], jointLigaments: [{ kind: "tibialisPosterior", side: "L", moved: true }], implants: [{ kind: "tendonTransferScrew", side: "L" }] },
+    steps: (before) => [{ ...before, jointLigaments: [{ kind: "tibialisPosterior", side: "L", released: true }] }],
+    stepLabels: ["舟状骨から腱を外し、下腿の内側へ引き出す", "脛骨と腓骨の間から前へ通し、足首を戻して外側楔状骨に留める"],
+    beforeLabel: "下垂足",
+    afterLabel: "移行後",
+    assumptions: [STEP_ASSUMPTION, "下がった足の角度 (30°)", "腱の通り道・太さと、骨間膜を抜ける高さ (足関節の約 7 cm 上)", "留める場所 (外側楔状骨) とスクリューの大きさ。中間楔状骨や、ほかの腱に留める方法もある", "筋腹・骨間膜・伸筋支帯は描いていない"],
+    en: {
+      name: "Tibialis posterior tendon transfer for foot drop (left)",
+      summary: "When common peroneal nerve palsy leaves the ankle unable to lift, the working tibialis posterior is used instead. Its tendon is detached from the navicular, passed forward between the tibia and fibula, and fixed to the lateral cuneiform on the top of the foot. The left foot is seen from the front and outer side.",
+      points: [
+        "It is done when the nerve is not expected to recover. The tibialis posterior must be strong and the ankle must not be stiff",
+        "If the ankle cannot be brought up, the Achilles tendon is lengthened as well",
+        "The route through the interosseous membrane is the most common (33 of 42 cohorts, 79%). The tendon can also be taken around the inner side of the tibia",
+        "In almost all studies the ankle bent up further and brace use in daily life fell from 93% to 8%, but normal movement does not return",
+        "The tendon supports the arch, so a flat foot may follow",
+      ],
+      steps: ["Detach the tendon from the navicular and draw it out in the lower leg", "Pass it forward between the tibia and fibula, bring the ankle up and fix it to the lateral cuneiform"],
+      beforeLabel: "Foot drop",
+      afterLabel: "Transferred",
+      assumptions: [STEP_ASSUMPTION_EN, "The angle of the dropped foot (30°)", "The path and thickness of the tendon and the level where it passes the interosseous membrane (about 7 cm above the ankle)", "The site of fixation (lateral cuneiform) and the size of the screw. The middle cuneiform or other tendons are also used", "The muscle belly, interosseous membrane and extensor retinaculum are not drawn"],
+    },
   },
 ];

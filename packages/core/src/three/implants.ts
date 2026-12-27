@@ -59,7 +59,7 @@ import { OMOVERTEBRAL, originShift, TRAPEZIUS } from "../trapeziusPalsy";
 import { FIGURE_OF_EIGHT, sideOf, STERNOCLAVICULAR_BANDS } from "../mediastinum";
 import { ADDUCTOR_MAGNUS, POSTERIOR_FLAP } from "../amputation";
 import { PECTORALIS_RETRACTION, PECTORALIS_TENDON, pectoralisPoint, type PectoralisHead } from "../pectoralis";
-import { LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
+import { HILL_SACHS, OLECRANON_PLATE, LATERAL_PLAFOND, MEDIAL_GUTTER, CMC_SPURS, KNEE_SPURS, WIDE_HUMERAL_PHYSIS, LATERAL_GROWTH_SCREWS, EPIPHYSIODESIS_SCREWS, TRABECULAE, trabecula, LESSER_TUBEROSITY_CENTER, LESSER_TUBEROSITY_SCREWS, FEMORAL_METASTASIS, OSTEOID_OSTEOMA, MCP_VOLAR_PLATE, THUMB_VOLAR_PLATE, SYNOSTOSIS, CAVUS_SCREWS, TIBIAL_NONUNION, BONE_CYST, HUMERAL_ELASTIC_NAILS, CPT, ENCHONDROMA, GIANT_CELL_TUMOR, femoralNonunion, ANKLE_TURN, TWA_CARPUS, TWA_RADIUS, METATARSAL_STRESS, CORTICOTOMY, REVERSE_HILL_SACHS, DFR_LEVEL, kneePoint, fractureTree, fragmentIndex, FEMORAL_GROWTH_SCREWS, GROWTH_PLATES, physealBarPlanes, limbAxes, RSA, TSA, RSA_OPENING, TUBEROSITY_CERCLAGE, TAR_TALUS, TAR_TIBIA, UKA_CUT, UKA_SLOPE, TUBERCLE_TONGUE, FOREARM_AXIS, HOFFA_SCREWS, PCL_CHIP_SCREW, SEGOND_SCREW, TIBIOFIBULAR_BUTTON, ANTEROLATERAL_LIGAMENT, RADIAL_ELASTIC_NAIL, ULNAR_ELASTIC_NAIL, SCAPULAR_BODY_PLATES, PIP_STEMS, METATARSAL_WIRES, CALCANEAL_PROCESS_SCREWS, TALAR_PROCESS_SCREWS, TALAR_BODY_SCREWS, RADIAL_STYLOID_SCREWS, HEEL_AVULSION_SCREWS, DIP_FUSION_SCREW, CAPITELLAR_SCREWS, TRANSFER_SCREWS, DRUJ_SCREWS, SYNDESMOTIC_SCREWS, ROLANDO_PLATE, ISCHIAL_SCREWS, CAPITATE_SCREW, MALLEOLAR_STRESS_SCREWS, ASIS_MUSCLES, ASIS_SCREWS, OLECRANON_STRESS_SCREWS, STT_SPURS, STT_STAPLES, STT_WEAR, PLANTAR_PLATE, PLANTAR_PLATE_TUNNELS, WEIL_SCREW, TRAPEZIUM_SCREWS, TROCHLEAR_TAPES, OS_ACROMIALE_SCREWS, AIIS_SCREWS, DRUJ_PINS, INTEROSSEOUS, INTEROSSEOUS_EDGES, VALGUS_PLATE, HIP_SCREW_PLATE, TRIPLANE_SCREWS, CHEVRON_SCREW, DISTAL_CLAVICLE_PLATE, lesserRayWires, PHALANX_FIXATOR } from "../fracture";
 import { FLEXORS, ILIOTIBIAL_BAND, SNAPPING_BAND, PES_ANSERINUS, TRICEPS, TRICEPS_TUNNELS, snapped, MEDIAN_FOREARM, RADIAL_FOREARM, type FlexorPoint } from "../flexors";
 import { refineMesh } from "../refine";
 import { contourRod } from "../rod";
@@ -831,6 +831,11 @@ export class Implants {
       case "malletBlockWire":
       case "malletJointWire":
       case "inducedMembrane":
+      case "olecranonPlate":
+      case "kneeFusionNail":
+      case "remplissageAnchors":
+      case "remplissageSutures":
+      case "tendonTransferScrew":
       case "lapidusScrew":
       case "slingAnchor":
       case "centralSlipAnchor":
@@ -1665,6 +1670,18 @@ export class Implants {
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
       case "inducedMembrane":
         return this.addInducedMembrane(ctx, spec.side);
+      case "olecranonPlate":
+        return this.addOlecranonPlate(ctx, spec.side);
+      case "kneeFusionNail":
+        return this.addKneeFusionNail(ctx, spec.side);
+      case "remplissageAnchors":
+      case "remplissageSutures":
+        return this.addRemplissage(ctx, spec.side, spec.kind === "remplissageSutures");
+      case "tendonTransferScrew": {
+        const at = [[99, -825, 33.5], [98.6, -838, 32]].map((p) => v3(p as Vec3));
+        if (spec.side === "R") for (const p of at) p.x *= -1;
+        return this.addHeadlessAlong(ctx, `cuneiform3_${spec.side}`, at[0], at[1], 6, `tendon-transfer-screw-${spec.side}`);
+      }
       case "lapidusScrew": {
         const f = limbAxes(ctx.atlas, `heel_${spec.side}`);
         const [entry, tip] = LAPIDUS_SCREWS[spec.index - 1];
@@ -2107,6 +2124,7 @@ export class Implants {
       case "palmarCord":
         return this.addPalmarCord(ctx, spec.side, spec.released ? "released" : spec.swollen ? "cord" : "band");
       case "tibialisPosterior":
+        if (spec.released || spec.moved || spec.superior) return this.addTransferredTibialisPosterior(ctx, spec.side, spec.moved ? "moved" : spec.released ? "released" : "native");
         return this.addMedialAnkleTendon(ctx, spec.side, spec.accessory ? [["tibialis_posterior", 6], ["accessory_navicular", 1]] : [["tibialis_posterior", 8]], spec.swollen ? this.materials.inflamed : this.materials.paleTendon, spec.swollen ? 1.45 : 1, "tibialis-posterior");
       case "flexorDigitorum":
         return this.addMedialAnkleTendon(ctx, spec.side, [["flexor_digitorum", 6], spec.moved ? ["flexor_digitorum_navicular", 4] : ["flexor_digitorum_sole", 4]], this.materials.tendon, 1, "flexor-digitorum");
@@ -2195,7 +2213,7 @@ export class Implants {
       case "supraspinatus":
         return this.addCuffMuscle(ctx, "supraspinatus", spec.side, spec.torn ? (spec.patte ? { 1: 9.6, 2: 8, 3: 6 }[spec.patte] : spec.retracted ? 6 : 8) : null, spec.swollen ? (spec.released ? 0.4 : 1) : 0, !!spec.moved);
       case "infraspinatus":
-        return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null);
+        return this.addCuffMuscle(ctx, "infraspinatus", spec.side, spec.torn ? (spec.retracted ? 6 : 8) : null, 0, false, !!spec.moved, !!spec.clear);
       case "lowerTrapezius":
         return this.addLowerTrapezius(ctx, spec.side, spec.moved ? "moved" : spec.released ? "released" : "native");
       case "trapeziusGraft":
@@ -4339,7 +4357,7 @@ export class Implants {
   /** 骨の面に沿うプレート (`<prefix>1`… の点を通る帯) と、`<prefix>N_tip` へ向かうスクリュー。shape: 位置ごとの幅の半分と、幅の向きのねじれ */
   private addContouredPlate(
     ctx: SceneContext,
-    o: { bone: string; prefix: string; side?: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean; /** ランドマークの代わりに使う点 (変形したあとの骨の座標) */ spots?: Record<string, Vec3> },
+    o: { bone: string; prefix: string; side?: Side; points: number; screws: number[]; ends: [number, number]; radius: number; name: string; /** 点ごとの面の向き (spots で点を渡すとき) */ normals?: Vec3[]; /** 骨の面から浮かせる量 (mm) */ lift?: number; /** 骨切りで動いたあとの骨の形に沿わせる (切る前の形のままにしない) */ posed?: boolean; /** ランドマークの代わりに使う点 (変形したあとの骨の座標) */ spots?: Record<string, Vec3> },
     shape: (q: THREE.Vector3, points: THREE.Vector3[]) => { half: number; across?: THREE.Vector3; twist?: number },
   ): void {
     const suffix = o.side ? `_${o.side}` : "";
@@ -4360,6 +4378,7 @@ export class Implants {
     const out = p[o.screws[0] - 1].clone().sub(at(id(o.screws[0], "_tip"))).normalize();
     // 骨の面の向きがランドマークにあれば (meta の nx・ny・nz)、プレートをその向きに合わせてねじる
     const normals = p.map((_, i) => {
+      if (o.normals) return v3(o.normals[i]).normalize();
       const m = o.spots ? undefined : ctx.atlas.landmark(id(i + 1)).meta;
       return m?.nx === undefined ? out.clone() : new THREE.Vector3(m.nx, m.ny, m.nz).normalize();
     });
@@ -4381,6 +4400,63 @@ export class Implants {
       g.add(cylinderBetween(h.clone().addScaledVector(up, 1.5), h.clone().addScaledVector(up, 2.8), o.radius * 1.7, this.materials.ti));
     }
     this.attach(ctx, o.bone, local(id(o.screws[0])), g);
+  }
+
+  /** 肘頭の先を包み、尺骨の後ろの面に沿うプレート。スクリューの長さと向きは推定 */
+  private addOlecranonPlate(ctx: SceneContext, side: Side): void {
+    const f = limbAxes(ctx.atlas, `elbow_${side}`);
+    if (!f) return;
+    const spots: Record<string, Vec3> = {};
+    OLECRANON_PLATE.points.forEach((p, i) => (spots[`olecranon_plate${i + 1}_${side}`] = fromLocal(f, p)));
+    for (const [i, tip] of OLECRANON_PLATE.screws) spots[`olecranon_plate${i}_tip_${side}`] = fromLocal(f, tip);
+    const turn = (n: Vec3) => v3(f.left).multiplyScalar(n[0]).addScaledVector(v3(f.up), n[1]).addScaledVector(v3(f.ant), n[2]).normalize().toArray() as Vec3;
+    this.addContouredPlate(ctx, { bone: `ulna_${side}`, prefix: "olecranon_plate", side, points: OLECRANON_PLATE.points.length, screws: OLECRANON_PLATE.screws.map(([i]) => i), ends: [1, 6], radius: 1.4, name: "olecranon-plate", spots, normals: OLECRANON_PLATE.normals.map(turn) }, (q, p) => ({ half: 6.2 - 1.9 * THREE.MathUtils.smoothstep(q.distanceTo(p[0]), 16, 34), across: v3(f.left), twist: 1 }));
+  }
+
+  /** 膝関節固定術の長い髄内釘。大腿骨の髄腔から、脛骨の髄腔のいまの位置までを 1 本で通す */
+  private addKneeFusionNail(ctx: SceneContext, side: Side): void {
+    const ids = ["femoral_nail_top", "femoral_nail_bend", ...[1, 2, 3, 4].map((i) => `femoral_canal${i}`), "tibial_nail2", "tibial_nail3", "tibial_nail4"].map((x) => `${x}_${side}`);
+    if (!ids.every((x) => ctx.atlas.landmarks.has(x))) return;
+    const base = ctx.segmentFor(`femur_${side}`, ctx.local(ids[4]));
+    base.updateWorldMatrix(true, false);
+    const pts = ids.map((x) => {
+      const p = v3(ctx.local(x));
+      if (!x.startsWith("tibial")) return p;
+      const seg = ctx.segmentFor(`tibia_${side}`, ctx.local(x));
+      seg.updateWorldMatrix(true, false);
+      return base.worldToLocal(seg.localToWorld(p));
+    });
+    const line = new THREE.CatmullRomCurve3(pts, false, "centripetal").getSpacedPoints(80);
+    const g = new THREE.Group();
+    g.name = `knee-fusion-nail-${side}`;
+    g.userData.axis = pts[0].clone().sub(pts[8]).normalize();
+    g.add(new THREE.Mesh(buildTube(line, line.map(() => 5.5), 24, 1), this.materials.rod));
+    // 上下 2 本ずつの横止めスクリュー
+    const f = limbAxes(ctx.atlas, `femur_${side}`);
+    if (f) for (const i of [16, 19, 74, 78]) {
+      const across = v3(f.left);
+      const span = i < 40 ? 19 : 15;
+      g.add(cylinderBetween(line[i].clone().addScaledVector(across, span), line[i].clone().addScaledVector(across, -span), 2.3, this.materials.ti, 2.3));
+    }
+    this.attach(ctx, `femur_${side}`, ctx.local(ids[4]), g);
+  }
+
+  /** レンプリサージュ: くぼみの底に打つ 2 本のアンカーと、棘下筋腱の外で結ぶ糸 (位置と大きさは推定) */
+  private addRemplissage(ctx: SceneContext, side: Side, sutures: boolean): void {
+    const f = limbAxes(ctx.atlas, `humerus_${side}`);
+    if (!f) return;
+    const at = (r: number, along: number) => v3(fromLocal(f, [0, 1, 2].map((i) => HILL_SACHS.dir[i] * r + HILL_SACHS.along[i] * along) as Vec3));
+    const g = new THREE.Group();
+    g.name = `remplissage-${sutures ? "sutures" : "anchors"}-${side}`;
+    g.userData.axis = at(1, 0).sub(at(0, 0));
+    const spots = [-5.5, 5.5];
+    if (!sutures) for (const s of spots) this.addThreadedAnchor(g, at(HILL_SACHS.floor + 0.6, s), at(HILL_SACHS.floor - 9, s));
+    else {
+      const top = HILL_SACHS.floor + 6.2;
+      const pts = [at(HILL_SACHS.floor, spots[0]), at(top - 1, spots[0]), at(top, spots[0] + 1.5), at(top, spots[1] - 1.5), at(top - 1, spots[1]), at(HILL_SACHS.floor, spots[1])];
+      g.add(new THREE.Mesh(buildTube(pts, pts.map(() => 0.7), 8, 6), this.materials.polyethylene));
+    }
+    this.attach(ctx, `humerus_${side}`, at(HILL_SACHS.floor - 3, 0).toArray() as Vec3, g);
   }
 
   /** プレートの穴から入る、頭の小さいロッキングスクリューの組 (`<prefix>N` から `<prefix>N_tip` へ)。 */
@@ -6678,6 +6754,30 @@ export class Implants {
     this.attach(ctx, `tibia_${side}`, ctx.local(ids[0]), mesh);
   }
 
+  /** 後脛骨筋腱。舟状骨から外して下腿のうしろへ引き抜いた状態か、骨間膜の穴から前へ通して外側楔状骨へ付けた状態 (通り道は推定) */
+  private addTransferredTibialisPosterior(ctx: SceneContext, side: Side, state: "native" | "released" | "moved"): void {
+    // 1 つ目の数は左の骨の atlas 座標。右は鏡に映す
+    const mirror = side === "R" ? -1 : 1;
+    const native = Array.from({ length: 8 }, (_, i) => `tibialis_posterior${i + 1}_${side}`);
+    if (!native.every((id) => ctx.atlas.landmarks.has(id))) return;
+    const way: [string, Vec3][] = state === "native"
+      ? [["tibia", [82, -655, -20]], ["tibia", [72, -674, -20]], ...native.map((id): [string, Vec3] => { const [x, y, z] = ctx.local(id); return [ctx.atlas.landmark(id).bone.replace(/_[LR]$/, ""), [x * mirror, y, z]]; })]
+      : state === "moved"
+      ? [["tibia", [82, -655, -20]], ["tibia", [86, -690, -21]], ["tibia", [87.5, -716, -19]], ["tibia", [89, -737, -8]], ["tibia", [91, -757, 10]], ["tibia", [95, -780, 21]], ["tibia", [96.5, -803, 27]], ["cuneiform3", [98.5, -818, 34.5]], ["cuneiform3", [98.8, -834, 32.5]]]
+      : [["tibia", [82, -655, -20]], ["tibia", [80, -682, -22]], ["tibia", [74, -705, -24]], ["tibia", [66, -724, -26]], ["tibia", [57, -742, -28]]];
+    const base = ctx.segmentFor(`tibia_${side}`, [side === "R" ? -80 : 80, -680, 0]);
+    base.updateWorldMatrix(true, false);
+    const q = way.map(([bone, [x, y, z]]): BellyPoint => {
+      const p: Vec3 = [x * mirror, y, z];
+      const seg = ctx.segmentFor(`${bone}_${side}`, p);
+      seg.updateWorldMatrix(true, false);
+      return { p: base.worldToLocal(seg.localToWorld(v3(p))), w: 2.6, h: 1.9 };
+    });
+    const mesh = new THREE.Mesh(bellyTube(q, new THREE.Vector3(1, 0, 0), [1, 1]), this.materials.tendon);
+    mesh.name = `tibialis-posterior-${side}`;
+    this.attach(ctx, `tibia_${side}`, [side === "R" ? -80 : 80, -680, 0], mesh);
+  }
+
   /** 外脛骨: 舟状骨に向いた面が平らな半球の骨と、間の軟骨 (形と大きさは推定) */
   private addAccessoryNavicular(ctx: SceneContext, side: Side, inflamed: boolean): void {
     const id = `accessory_navicular1_${side}`;
@@ -7938,7 +8038,7 @@ export class Implants {
   }
 
   /** 棘上筋・肩甲下筋。5 点目までが筋腹、その先が腱。torn: 断裂で引き込まれた腱の端の点の番号 (端は薄い。形は推定) */
-  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null, calcium = 0, follow = false): void {
+  private addCuffMuscle(ctx: SceneContext, name: "supraspinatus" | "infraspinatus" | "subscapularis", side: Side, torn: number | null, calcium = 0, follow = false, filled = false, clear = false): void {
     const axes = limbAxes(ctx.atlas, `glenoid_${side}`);
     const ids = Array.from({ length: 10 }, (_, i) => `${name}${i + 1}_${side}`);
     if (!axes || !ids.every((id) => ctx.atlas.landmarks.has(id))) return;
@@ -7955,6 +8055,12 @@ export class Implants {
       seg.updateWorldMatrix(true, false);
       const share = [0, 0, 0, 0, 0, 0.1, 0.35, 0.7, 1, 1];
       path = path.map((q, i) => ({ ...q, p: q.p.clone().lerp(home.worldToLocal(seg.localToWorld(q.p.clone())), share[i]) }));
+    }
+    const h = filled ? limbAxes(ctx.atlas, `humerus_${side}`) : null;
+    if (h) {
+      // レンプリサージュ: 腱をくぼみの底へ引き込む (深さは推定)
+      const into = (r: number) => v3(fromLocal(h, HILL_SACHS.dir.map((x) => x * r) as Vec3));
+      path = [...path.slice(0, 7), { ...path[7], p: path[7].p.clone().lerp(into(19), 0.35) }, { ...path[8], p: into(17.8) }, path[9]];
     }
     if (torn) {
       // 端数は、最後の区間の途中で切れた状態
@@ -7990,6 +8096,7 @@ export class Implants {
       m.name = `calcific-deposit-${side}`;
       g.add(m);
     }
+    if (clear) for (const m of (g.children as THREE.Mesh[]).slice(1)) m.material = Object.assign((m.material as THREE.Material).clone(), { transparent: true, opacity: 0.5, depthWrite: false });
     this.attach(ctx, `scapula_${side}`, path[4].p.toArray(), g);
   }
 

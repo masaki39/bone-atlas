@@ -252,6 +252,13 @@
 | 骨髄刺激法 (膝) の長期の成績 | 2〜4 cm² の傷、平均 10 年以上で、関節症の進行 40〜48%。成績は時間とともに落ちる。修復組織はおもに線維軟骨 | 一致 (全文)。孔の間隔は未照合 | [PMC11490187](https://pmc.ncbi.nlm.nih.gov/articles/PMC11490187/) | `knee-microfracture` |
 | ラピダス法で骨が付かない割合 | まとめの報告で 5% (537 人)。骨移植とスクリューの 1 施設で 182 足のうち 177 足が癒合 (97.3%) | 抜粋で一致。全文は未照合 | [HSS J 2015;11:243](https://link.springer.com/article/10.1007/s11420-015-9462-8) | `lapidus-arthrodesis` |
 | 骨頭切除術 (ガードルストーン法) のあと | 多くは 2 期的再置換の 1 回目。脚の短縮、痛み、不安定さが残り、歩行には補助具が要る | 一致 (全文) | [PMC6831807](https://pmc.ncbi.nlm.nih.gov/articles/PMC6831807) | `girdlestone-resection` |
+| レンプリサージュを加えたときの再発 | かみ合う Hill–Sachs 損傷で、再び不安定になるオッズが 0.11 倍 (95% 信頼区間 0.05〜0.24) | 抜粋で一致。全文は未照合 | [PubMed 38742747](https://pubmed.ncbi.nlm.nih.gov/38742747/) | `remplissage` |
+| レンプリサージュのあとの外旋 | 外旋が減る可能性を挙げつつ、比べた群の間では可動域・再発に差がなかった | 一致 (全文) | [PMC9971860](https://pmc.ncbi.nlm.nih.gov/articles/PMC9971860/) | `remplissage` |
+| 膝関節固定術の癒合と切断 | 癒合は髄内釘 71.9%・創外固定 78.8%・圧迫プレート 92.3%。切断へ進んだのは 4.3%・5%・15.8%。向きは 5〜7°の外反、屈曲は 0°か 10〜15° | 一致 (全文) | [PMC11011444](https://pmc.ncbi.nlm.nih.gov/articles/PMC11011444/) | `knee-arthrodesis` |
+| 膝関節固定術のあとの再感染 | 髄内釘 10.6%、創外固定 5.4% | 一致 (全文) | [PMC6178263](https://pmc.ncbi.nlm.nih.gov/articles/PMC6178263/) | `knee-arthrodesis` |
+| 肘頭骨折のプレートと引き寄せ締結法の比較 | 整復の損失 2.6% と 6.6%、固定具の抜去 14.3% と 31.4% | 抜粋で一致。全文は未照合 | [JSES Rev Rep Tech 2025](https://scholars.duke.edu/publication/1664805) | `olecranon-plating` |
+| 引き寄せ締結法では足りない肘頭骨折 | 斜めの骨折、鉤状突起に及ぶ骨折、脱臼、粉砕 (Mayo IIB・III 型) | 一致 (全文) | [PMC5109676](https://pmc.ncbi.nlm.nih.gov/articles/PMC5109676/) | `olecranon-plating` |
+| 下垂足への後脛骨筋腱の移行 | 骨間膜を通す方法が 42 群のうち 33 群 (79%)。ほとんどの研究で背屈が増えた。装具の使用は 93% から 8% へ (22 群) | 一致 (全文) | [PMC9925604](https://pmc.ncbi.nlm.nih.gov/articles/PMC9925604/) | `tibialis-posterior-transfer` |
 | 胸椎椎間板ヘルニアの後側方摘出 | 経椎間関節 (椎弓根温存) の 11 研究・328 人で痛みと脊髄症が改善、合併症 12.4%、神経の悪化 3.5%、石灰化 18%。固定を足すかは議論がある。正中の石灰化には前方が好まれるが、後側方は合併症が少ない | 一致 (全文) | [PMC10360238](https://pmc.ncbi.nlm.nih.gov/articles/PMC10360238/)・[PMC11591945](https://pmc.ncbi.nlm.nih.gov/articles/PMC11591945/)・[PMC11913515](https://pmc.ncbi.nlm.nih.gov/articles/PMC11913515/) | `thoracic-transfacet-discectomy` |
 | 中足骨での切断 (TMA) の経過 | 22 研究・1,569 足のまとめで治癒 67.3%、創の離開 28.8%、再手術 14.8% | 抄録の抜粋で一致。全文は未照合 | [PubMed 38111147](https://pubmed.ncbi.nlm.nih.gov/38111147/) | `transmetatarsal-amputation` |
 | 中足骨での切断と下腿切断の比較 | 1 施設 367 人 (下腿 293 人・中足骨 74 人) で、最後に歩けた人は中足骨 56.8%・下腿 30.9%。再手術は中足骨のほうが多い | 一致 (全文)。切り方と皮弁は一般的な知識で未照合 | [PMC9703511](https://pmc.ncbi.nlm.nih.gov/articles/PMC9703511/) | `transmetatarsal-amputation` |

@@ -123,7 +123,9 @@ describe("relatedScenarios", () => {
     // 部位をまたいでよいもの (股関節の後方脱臼を伴う寛骨臼の骨折など)
     const spine = ["cervical", "thoracic", "lumbar", "global", "pelvis"];
     const near = (a: string, b: string) => a === b || (spine.includes(a) && spine.includes(b)) || [a, b].sort().join() === "hip,pelvis";
-    for (const s of SCENARIOS) for (const r of relatedScenarios(s.id)) expect(near(s.region, r.region), `${s.id} ${r.id}`).toBe(true);
+    // 膝で神経が押さえられて起きる下垂足と、足でする腱の移行
+    const across = ["common-peroneal-neuropathy", "common-peroneal-nerve-decompression", "tibialis-posterior-transfer"];
+    for (const s of SCENARIOS) for (const r of relatedScenarios(s.id)) expect(near(s.region, r.region) || (across.includes(s.id) && across.includes(r.id)), `${s.id} ${r.id}`).toBe(true);
     expect(SCENARIOS.filter((s) => relatedScenarios(s.id).length).length).toBeGreaterThan(560);
     expect(Math.max(...SCENARIOS.map((s) => relatedScenarios(s.id).length))).toBeLessThan(16);
   });
