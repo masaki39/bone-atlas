@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `caseLegend(scenario)`: what each color in a case stands for, in English and Japanese. Records and `/data/cases/<id>.json` have it as `legend`, and the case pages show it under the summary. `viewer.drawnColors()` lists the parts and colors on screen.
 - English texts use US spelling throughout; the search accepts British spellings of the same words. Facet cyst and septic facet slices are cut 3 mm lower so the lamina window shows; the medial calcaneal osteotomy is seen from behind while the heel slides.
 - When `heading` changes between two scenes, the camera now turns with it (after `setView`), in `applyScene`, `animateScene` and `seekScene`.
 - `viewer.exportGlb(name)`: what is on screen as a GLB file, for PowerPoint 3D models and other 3D software.

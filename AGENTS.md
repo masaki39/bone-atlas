@@ -92,6 +92,7 @@
 | `rod.ts` | ロッドの曲がりをならす純関数。4 高位以上の固定で、スクリューの頭を 4 mm までロッドに合わせる |
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
+| `legend.ts` / `legendColors.ts` | 図の色の意味 (`caseLegend`。JSON の `legend` と症例ページの要約の下)。色と部品の名前は `legend.ts` に手で書き、どの症例に何色が出るかは `pnpm legend` が描いて集める |
 | `record.ts` | 症例を JSON で渡せる形にする純関数 (`scenarioRecord`) |
 | `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
 | `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |
@@ -121,6 +122,7 @@ pnpm typecheck
 pnpm check             # test・typecheck・next build・site:build・cdn:build を並列に (main に入れる前に必ず)
 pnpm shots [id ...]    # シナリオの前後を並べた画像 (site:build のあとに。Playwright が要る)
 node tools/anim-jumps.mjs [id ...]   # 前後の動きで画面が一気に変わる所を探す (site:build のあとに。全症例で約 7 分)
+pnpm legend [id ...]   # 色の説明の元 (legendColors.ts) を集め直す (site:build のあとに。シナリオを足す、部品や色を変えたとき。名前のない色があると失敗する。CI の Shots でも確かめる)
 pnpm og                # 共有用の画像 (site:build のあとに。画像のない症例だけ作る。見た目を変えた症例は `pnpm og <id>`)
 pnpm assets:fetch      # BodyParts3D をダウンロードして assets/raw/ へ
 pnpm assets:build      # assets/models と assets/manifest.json を再生成 (約 10 分)
