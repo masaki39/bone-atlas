@@ -31,6 +31,22 @@ const ACH: SceneSpec = {
 const HEMIVERTEBRA_L1: SceneSpec = { morphs: [{ bone: "L1", kind: "hemivertebra", amount: 1, side: "R" }], pose: { joints: compensation(1) } };
 
 const BONE_TINT = "#f2b8a0";
+/** 化膿性脊椎炎 (L3/4): 向かい合う終板が壊れ、右の椎体の横へ膿が広がる */
+const PYOGENIC: SceneSpec = {
+  pose: { joints: { L3: { discHeight: -0.8, flexion: 10 } } },
+  morphs: [
+    { bone: "L3", kind: "erosion", endplate: "inf", amount: 0.28 },
+    { bone: "L4", kind: "erosion", endplate: "sup", amount: 0.32 },
+  ],
+  soft: {
+    removed: ["L3"],
+    masses: [
+      { bone: "L3", tissue: "abscess", site: "disc" },
+      { bone: "L3", tissue: "abscess", site: "paravertebral", side: "R" },
+    ],
+  },
+  tint: { L3: BONE_TINT, L4: BONE_TINT },
+};
 
 /** 経皮的椎弓根スクリュー (スリーブつき) と両側ロッド */
 const percutaneous = (bones: string[]): ImplantSpec[] => fusion(bones).map((i) => (i.kind === "screw" ? { ...i, sleeve: true } : i));
@@ -426,21 +442,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     // 椎間板高は壊れた終板のあいだで測ることになり、かえって増えて見えるので出さない
     measures: [L.localKyphosis("L3", "L4"), L.bodyHeight("L3"), L.bodyHeight("L4")],
     before: {},
-    after: {
-      pose: { joints: { L3: { discHeight: -0.8, flexion: 10 } } },
-      morphs: [
-        { bone: "L3", kind: "erosion", endplate: "inf", amount: 0.28 },
-        { bone: "L4", kind: "erosion", endplate: "sup", amount: 0.32 },
-      ],
-      soft: {
-        removed: ["L3"],
-        masses: [
-          { bone: "L3", tissue: "abscess", site: "disc" },
-          { bone: "L3", tissue: "abscess", site: "paravertebral", side: "R" },
-        ],
-      },
-      tint: { L3: BONE_TINT, L4: BONE_TINT },
-    },
+    after: PYOGENIC,
     beforeLabel: "正常",
     afterLabel: "感染による破壊",
     en: {
@@ -452,6 +454,60 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       assumptions: ["Depth of endplate destruction (28% and 32% of the body height), disc collapse (80%) and added flexion (10°)", "Size and position of the abscess"],
     },
     assumptions: ["終板破壊の深さ (椎体高の 28%・32%)、椎間板高の減少 (80%)、加えた屈曲 (10°)", "膿瘍の大きさと位置"],
+  },
+  {
+    id: "pyogenic-spondylodiscitis-fusion",
+    category: "surgery",
+    topic: "fusion",
+    region: "lumbar",
+    name_ja: "化膿性脊椎炎の病巣掻爬と後方固定術 (L3/4)",
+    name_en: "Debridement and posterior fusion for pyogenic spondylodiscitis (L3/4)",
+    summary: "後方からスクリューを入れ、膿と壊れた椎間板・骨を取り除いて神経の圧迫を除き、骨を詰めたケージで支えてロッドで固定する。",
+    points: [
+      "神経の麻痺、背骨の不安定、膿瘍があるときや、抗菌薬で良くならないときに行う",
+      "手術をしても抗菌薬は続ける。ある 76 人の報告では、点滴を 4〜6 週、その後に飲み薬を 6 週使った",
+      "前方・後方・両方のどの進入がよいかは決まっていない。同じ報告では成績に差がなく、感染した組織を十分に取り除くことのほうが大切とされた",
+      "同じ報告では、3 人 (約 4%) が感染の再発で再手術を受けた",
+      "金具を入れても感染が続くとは限らない。チタンのケージを使った 363 人のまとめでは、再発は少なかった",
+    ],
+    groups: LUMBAR,
+    focus: ["L2", "L3", "L4", "L5"],
+    overlays: ["LK-L3-L4"],
+    view: "left",
+    measures: [L.localKyphosis("L3", "L4")],
+    before: PYOGENIC,
+    after: {
+      ghost: ["L3", "L4"],
+      pose: { joints: { L3: { discHeight: -0.1, flexion: 0 } } },
+      morphs: PYOGENIC.morphs,
+      tint: PYOGENIC.tint,
+      cuts: [{ bone: "L3", kind: "laminectomy" }, { bone: "L3", kind: "facetectomy", side: "L", part: "inferior" }, { bone: "L4", kind: "facetectomy", side: "L", part: "superior" }],
+      implants: [{ kind: "cage", joint: "L3", type: "TLIF", side: "L" }, ...fusion(["L2", "L3", "L4", "L5"])],
+    },
+    steps: (before, after) => {
+      const screws = after.implants!.filter((i) => i.kind === "screw");
+      const cleared: SceneSpec = { ...after, pose: before.pose, soft: { removed: ["L3"] }, implants: screws };
+      return [{ ...before, ghost: after.ghost, implants: screws }, cleared, { ...after, soft: { removed: ["L3"] }, implants: [after.implants![0], ...screws] }];
+    },
+    stepLabels: ["後方から、上下の椎骨にスクリューを入れる", "椎弓を開き、膿と壊れた椎間板を取り除く", "つぶれた椎間を広げ、骨を詰めたケージを入れる", "ロッドで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "掻爬・固定後",
+    assumptions: [STEP_ASSUMPTION, "固定する範囲 (L2〜L5)、ケージの種類と寸法、手術後の椎間の高さと角度", "終板破壊の深さと膿瘍の大きさ・位置。椎体の横の膿瘍は同じ手術で空にしたものとして描いた", "ケージに詰める移植骨は描いていない"],
+    en: {
+      name: "Debridement and posterior fusion for pyogenic spondylodiscitis (L3/4)",
+      summary: "Screws are placed from behind. Pus and the destroyed disc and bone are removed to free the nerves, a cage packed with bone supports the gap, and rods hold the spine.",
+      points: [
+        "Done for neurological deficit, instability or an abscess, or when antibiotics fail",
+        "Antibiotics continue after surgery. In one series of 76 people they were given intravenously for 4–6 weeks and then orally for 6 weeks",
+        "Whether to approach from the front, the back or both is not settled. The same series found no difference in outcome and held that thorough removal of infected tissue matters more",
+        "In that series, 3 people (about 4%) had another operation for recurrent infection",
+        "Metal does not necessarily keep the infection going: in a review of 363 people treated with titanium cages, recurrence was uncommon",
+      ],
+      steps: ["Insert screws above and below from behind", "Open the lamina and remove pus and the destroyed disc", "Open the collapsed space and insert a cage packed with bone", "Fix with rods"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Debrided and fused",
+      assumptions: [STEP_ASSUMPTION_EN, "The levels fixed (L2–L5), the type and size of the cage, and the height and angle of the space after surgery", "The depth of endplate destruction and the size and position of the abscess. The abscess beside the bodies is drawn as emptied in the same operation", "The bone graft packed in the cage is not drawn"],
+    },
   },
   {
     id: "vertebral-nonunion",

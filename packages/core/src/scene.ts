@@ -603,6 +603,7 @@ export type ImplantSpec =
   | { kind: "guidedGrowthPlate"; side: Side; bone?: "femur"; /** 外側に置く (内反を治す) */ lateral?: boolean } // 脛骨近位 (bone: "femur" なら大腿骨遠位)の内側の成長軟骨をまたぐ 2 穴のプレートとスクリュー (成長を抑えて外反を治す)
   | { kind: "metaphysealScrew"; side: Side; index: 1 | 2 } // 大腿骨遠位の骨幹端の骨片を、成長軟骨に平行に留めるスクリュー
   | { kind: "hemiHamateScrew"; side: Side; index: 1 | 2 } // 中節骨にはめた有鈎骨の移植骨を留めるスクリュー
+  | { kind: "triplaneScrew"; side: Side; at: "metaphysis" | "epiphysis" } // 三平面骨折のスクリュー
   | { kind: "epiphysealScrew"; side: Side } // 脛骨遠位の骨端を、成長軟骨に平行に留めるスクリュー
   | { kind: "siliconeMcp"; side: Side; finger: 2 | 3 | 4 | 5 } // MP 関節のシリコン人工関節
   | { kind: "madelungPin"; side: Side; index: 1 | 2 } // マーデルング変形のドーム状骨切りを留める鋼線
