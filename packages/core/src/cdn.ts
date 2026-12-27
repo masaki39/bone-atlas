@@ -9,5 +9,5 @@ export { defineBoneAtlas };
 export const DEFAULT_ASSET_URL: string = new URL("../assets", import.meta.url).href;
 export const loadAtlas: typeof load = (baseUrl = DEFAULT_ASSET_URL, opts) => load(baseUrl, opts);
 
-// 3D を描けない環境では、サイトにある各段階の画像を見せる
-defineBoneAtlas(() => loadAtlas(), (id, locale) => `https://bone-atlas.masaki39.net/media/${id}/all${locale === "ja" ? ".ja" : ""}.png`);
+// 3D を描けない環境と印刷では、サイトにある画像を見せる
+defineBoneAtlas(() => loadAtlas(), (id, locale, phase) => `https://bone-atlas.masaki39.net/media/${id}/${phase}${locale === "ja" ? ".ja" : ""}.png`);

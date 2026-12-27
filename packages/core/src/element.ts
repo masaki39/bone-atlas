@@ -11,6 +11,8 @@ const STYLE = `:host{display:block;position:relative;height:480px;background:#0f
 :host([hidden]){display:none}
 #view{position:absolute;inset:0}
 #view canvas{touch-action:pan-y !important}
+#still{display:none}
+@media print{#still:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#still:not([hidden])~*{display:none}}
 #label{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:6px;background:#000a;font-weight:600;pointer-events:none}
 #label:empty{display:none}
 #credit{position:absolute;left:0;bottom:0;padding:2px 8px;font-size:10px;color:#c4cad1;background:#0009;pointer-events:none}`;
@@ -29,9 +31,9 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  *   loop   付けると繰り返し再生する
  * 画面の近くに来てから読み込み、見えてから再生する (隠れたスライドの中にあれば、開いたときに始まる)。また見えると、はじめから再生する。
  * window.BONE_ATLAS_DATA (data.js) があればそれを使い、ネットワークには出ない。なければ load() で読む。
- * picture は、3D を描けない環境 (WebGL が使えない) で代わりに見せる画像の URL。
+ * picture は、3D を描けない環境 (WebGL が使えない) と印刷 (PDF) で代わりに見せる画像の URL。phase は before と after、ほかはすべての段階。
  */
-export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: string, locale: Locale) => string): void {
+export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: string, locale: Locale, phase: "before" | "after" | "all") => string): void {
   if (typeof customElements === "undefined" || customElements.get("bone-atlas")) return;
   let shared: Promise<Atlas> | undefined;
   const atlas = () => {
@@ -64,13 +66,13 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
 
     constructor() {
       super();
-      // 長いページでは、図の上のホイールでもページが送られるようにする (Ctrl か ⌘ を押しながらとピンチは拡大。送る先のないページではホイールだけで拡大)
+      // 長いページでは、図の上のホイールでもページが送られるようにする (Ctrl か ⌘ を押しながらとピンチは拡大。送る先のないページではホイールだけで拡大。iframe の中では、外のページが送られる)
       const zoom = (on: (e: WheelEvent) => boolean) => (e: WheelEvent) => {
         if (this.viewer) this.viewer.controls.enableZoom = on(e);
       };
       const scrolls = () => {
         const page = document.scrollingElement;
-        return !!page && page.scrollHeight > page.clientHeight + 1;
+        return window !== window.parent || (!!page && page.scrollHeight > page.clientHeight + 1);
       };
       this.addEventListener("wheel", zoom((e) => e.ctrlKey || e.metaKey || !scrolls()), { capture: true, passive: true });
       this.addEventListener("wheel", zoom(() => true), { passive: true });
@@ -79,7 +81,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
     connectedCallback() {
       // 高さが決まらないと、並んだ要素がすべて画面の近くにあることになるので、枠を先に作る
       const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
-      if (!root.firstChild) root.innerHTML = `<style>${STYLE}</style><div id="view"></div><div id="label" role="status"></div><div id="credit"></div>`;
+      if (!root.firstChild) root.innerHTML = `<style>${STYLE}</style><img id="still" loading="lazy" alt="" hidden><div id="view"></div><div id="label" role="status"></div><div id="credit"></div>`;
       near?.observe(this);
       seen?.observe(this);
       this.update();
@@ -133,8 +135,23 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       this.queued = true;
       queueMicrotask(() => {
         this.queued = false;
+        if (this.isConnected) this.setStill();
         if (this.isConnected && this.near) this.start().catch((e) => this.fail(e));
       });
+    }
+
+    private locale(): Locale {
+      return (this.getAttribute("lang") || document.documentElement.lang || DEFAULT_LOCALE).startsWith("ja") ? "ja" : "en";
+    }
+
+    /** 印刷のときだけ見せる画像。WebGL の画面は PDF に写らず、画面から離れたものは描いてもいない。ふだんは読み込まない (隠れた lazy の画像を、ブラウザは印刷のときに読む) */
+    private setStill() {
+      const img = this.shadowRoot!.getElementById("still") as HTMLImageElement;
+      const id = this.getAttribute("case") ?? "";
+      const phase = this.getAttribute("phase");
+      img.hidden = !picture || !SCENARIO_BY_ID[id];
+      img.onerror = () => (img.hidden = true);
+      if (!img.hidden) img.src = picture!(id, this.locale(), phase === "before" || phase === "after" ? phase : "all");
     }
 
     private fail(e: unknown) {
@@ -150,8 +167,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       this.asleep = false;
       this.playing++;
       this.replay = undefined;
-      const lang = this.getAttribute("lang") || document.documentElement.lang || DEFAULT_LOCALE;
-      const locale: Locale = lang.startsWith("ja") ? "ja" : "en";
+      const locale = this.locale();
       const root = this.shadowRoot!;
       const label = root.getElementById("label")!;
       root.getElementById("credit")!.textContent = `${CREDIT} · ${NOTE[locale]}`;
@@ -174,7 +190,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
           root.getElementById("credit")!.textContent = NOTE[locale];
         };
         img.onerror = () => img.remove();
-        img.src = picture(id, locale);
+        img.src = picture(id, locale, "all");
         root.getElementById("view")!.replaceChildren(img);
         return;
       }
