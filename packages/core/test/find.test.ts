@@ -5,6 +5,9 @@ import { REGION_NAME, SCENARIO_BY_ID, SCENARIOS } from "../src/scenarios";
 
 const ids = (q: string) => searchScenarios(q).named.map((s) => s.id);
 
+/** 手術の症例につながらない疾患・外傷。手術をしないのがふつうか、その手術の症例がまだないもの。症例を足したらここから消す */
+const NO_OPERATION = "boutonniere-deformity calcaneal-stress-fracture crowned-dens dorsal-triquetrum-fracture elbow-dislocation hangman-fracture jefferson-fracture knee-pseudogout kohler-disease lateral-subtalar-dislocation lesser-trochanter-avulsion little-league-shoulder little-toe-fracture macrodactyly metatarsal-stress-fracture pes-anserine-bursitis pincer-morphology proximal-junctional-kyphosis pyogenic-spondylodiscitis sever-disease swan-neck-deformity thoracic-disc-herniation triplane-fracture";
+
 describe("groupByRegion", () => {
   it("shows every scenario once, under its own region", () => {
     const groups = groupByRegion();
@@ -147,6 +150,11 @@ describe("classificationLinks", () => {
       "brooker-classification", "constriction-ring-patterson-classification", "felix-classification", "fibular-hemimelia-classification", "hemophilic-arthropathy-classification",
       "paprosky-classification", "syndactyly", "thumb-hypoplasia-blauth-classification", "traynelis-classification",
     ]);
+  });
+
+  it("手術につながらない疾患・外傷は、一覧にあるものだけ", () => {
+    const none = SCENARIOS.filter((s) => (s.category === "disease" || s.category === "trauma") && !s.classification && !relatedScenarios(s.id).some((r) => r.category === "surgery"));
+    expect(none.map((s) => s.id).sort().join(" ")).toBe(NO_OPERATION);
   });
 
   it("writes the English text with US spelling", () => {
