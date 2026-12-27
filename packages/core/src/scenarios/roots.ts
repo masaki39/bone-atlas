@@ -4,6 +4,9 @@ import { discHeight } from "../pose";
 import type { Side } from "../types";
 
 /** 神経根を描くシナリオに共通の但し書き */
+/** 裂け目は細いので、L5 の椎弓のまわりだけに寄る */
+const PARS_FOCUS = ["L5_pedicle_L", "L5_pedicle_R", "L5_spinous", "L5_inf_post"];
+
 export const ROOT_ASSUMPTION = "神経根と神経節の太さ、硬膜管から分かれる高さ・角度、圧迫された根のつぶれ方は図示のために決めた推定値。走行は骨に当たらないように求めたもの";
 export const ROOT_ASSUMPTION_EN =
   "The thickness of the roots and ganglia, the level and angle at which they leave the dural sac, and how far a compressed root flattens are estimates chosen for illustration; the course is computed so that it clears the bone";
@@ -223,7 +226,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     summary: "成長期に伸展と回旋の負荷が繰り返しかかり、L5 の関節突起間部 (pars) が疲労骨折で分離する。この段階では椎体はすべっていない。",
     points: ["L5 に多く、スポーツをする成長期の腰痛で疑う", "骨折線が CT に出る前に見つけて運動の休止と装具で治療すると、95% が癒合したと報告されている (片側はすべて、両側は 86%)", "古い裂け目は癒合しにくい。平均 9 年の CT で、癒合したのは 22%", "早期は X 線で写りにくい。MRI の骨髄浮腫と CT の骨折線で見る", "両側が分離すると、椎体だけが前へすべることがある (分離すべり症)"],
     groups: LUMBAR,
-    focus: ["L5"],
+    focus: PARS_FOCUS,
     view: "posterior",
     measures: [L.slip("L5")],
     before: {},
@@ -255,7 +258,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
       "スクリューのほかに、椎弓根スクリューとフックやロッドで椎弓を引き寄せる方法もある",
     ],
     groups: LUMBAR,
-    focus: ["L5"],
+    focus: PARS_FOCUS,
     view: "posterior",
     measures: [L.slip("L5")],
     before: { cuts: [{ bone: "L5", kind: "parsDefect" }] },

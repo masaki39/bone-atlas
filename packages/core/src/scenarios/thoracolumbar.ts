@@ -5,7 +5,7 @@ import { vertebraRange } from "../anatomy";
 import { replacedDiscs } from "../discfit";
 import { castellviVertebra, type CastellviType, modicChange, aoSpineInjury, type AoSpineType, ringApophysisFracture, spinousProcessTrim, transitionalVertebra } from "../fracture";
 import { changeKyphosis, changeLordosis, discHeight, lenkePose, lenkeTint, mergePoses, roussoulyPose, spondylolisthesis, type LenkeType, type RoussoulyType } from "../pose";
-import { ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
+import { resectedAt, ALL, both, CERVICAL, fixationSteps, fusion, interbodySteps, L, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, PfirrmannGrade, SceneSpec } from "../scene";
 import { nerveRoots, ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN } from "./roots";
 
@@ -162,6 +162,8 @@ const castellvi = (type: CastellviType): SceneSpec => ({ fractures: castellviVer
 const roussouly = (type?: RoussoulyType): SceneSpec => ({ ...(type && { pose: roussoulyPose(type) }), overlays: ["pelvic", "lordosis"] });
 const lenke = (type?: LenkeType): SceneSpec => ({ ...(type && { pose: lenkePose(type), tint: lenkeTint(type) }), overlays: ["coronal"] });
 const TRANSITIONAL_FOCUS = ["L4_sup_ant", "L5_spinous", "S1_sup_ant", "transsacral_screw_L", "transsacral_screw_R"];
+/** 大きくなった横突起と仙骨翼の間に寄る */
+const TRANSITIONAL_CLOSE = ["L5_sup_ant", "L5_spinous", "L5_screw_entry_R", "S1_sup_ant", "transsacral_screw_L"];
 const BAASTRUP: SceneSpec = {
   pose: mergePoses(discHeight("L4", -0.4), { joints: { L4: { flexion: -4.5 } } }),
   soft: { degenerated: ["L4"], masses: [{ bone: "L4", site: "interspinous", tissue: "cyst" }] },
@@ -1498,7 +1500,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       "椎骨の番号を数えまちがえやすい。手術の前に、どの高さかを画像で確かめる",
     ],
     groups: LUMBAR,
-    focus: TRANSITIONAL_FOCUS,
+    focus: TRANSITIONAL_CLOSE,
     hidden: ["hip_L"],
     view: "anterior",
     measures: [],
@@ -1531,7 +1533,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       "切除と固定術のどちらがよいかは決まっていない。報告は少人数のものが多い",
     ],
     groups: LUMBAR,
-    focus: TRANSITIONAL_FOCUS,
+    focus: TRANSITIONAL_CLOSE,
     hidden: ["hip_L"],
     view: "posterior",
     measures: [],
@@ -1621,13 +1623,15 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     measures: [L.slip("L5"), L.segmentalLordosis("L5"), ...m("PT", "SS", "LL")],
     before: HIGH_GRADE_L5,
     after: {
+      ghost: ["L5"],
+      showResected: false,
       pose: mergePoses(spondylolisthesis("L5", 38), { pelvicTilt: -4, joints: { L5: { flexion: -4, discHeight: -0.05 } } }, changeLordosis(4, "L1", "L5", "uniform")),
       cuts: [{ bone: "L5", kind: "parsDefect" }, // 分離した椎弓 (Gill の骨片) は全体を取る
         { bone: "L5", kind: "laminectomy", halfWidth: 30 }],
       implants: [{ kind: "cage", joint: "L5", type: "PLIF" }, ...fusion(["L4", "L5"], { pelvis: "S2AI" })],
       overlays: ["pelvic"],
     },
-    steps: (before, after) => osteotomySteps(before, after),
+    steps: (before, after) => resectedAt(1, osteotomySteps(before, after)),
     stepLabels: ["スクリューを挿入", "分離した椎弓と椎間板を切除", "L5 を引き戻して整復", "L5/S1 にケージを挿入", "ロッドを設置"],
     beforeLabel: "高度すべり",
     afterLabel: "整復固定後",
@@ -1652,7 +1656,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     summary: "後方から椎弓と椎間関節の内側だけを丸く削り、椎間孔の後ろの壁を開いて C6 神経根を除圧する。固定はしない。",
     points: ["片側の神経根症 (外側ヘルニア・椎間孔の骨棘) が対象", "削った窓の奥に、外へ横向きに走る C6 の根が見える", "椎間関節の切除は半分までにして不安定性を防ぐ", "椎間の動きが残り、前方手術の合併症 (嚥下障害・反回神経麻痺) を避けられる", "正中の圧迫や後弯には向かない"],
     groups: CERVICAL,
-    focus: ["C4", "C5", "C6", "C7"],
+    focus: ["C5", "C6"],
     view: "posterior",
     measures: [L.discHeight("C5"), ...m("CL")],
     before: { soft: { degenerated: ["C5"], hernias: [{ joint: "C5", location: "foraminal", side: "L", size: 6, migration: -1.5 }], roots: nerveRoots(["C5", "C6", "C7"], [{ root: "C6", by: "hernia", side: "L" }]) } },

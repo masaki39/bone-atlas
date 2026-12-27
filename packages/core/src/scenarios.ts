@@ -2,7 +2,7 @@ import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
-import { ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
+import { resectedAt, ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
 import { THORACOLUMBAR } from "./scenarios/thoracolumbar";
 import { drawnEstimate } from "./estimates";
@@ -91,6 +91,8 @@ const DEGEN_SPONDY: SceneSpec = {
 
 /** L4/5 の外側陥凹で、下へ向かう L5 の根が圧迫される */
 const DEGEN_SPONDY_ROOTS = withRoots(DEGEN_SPONDY, ["L4", "L5"], [{ root: "L5", by: "recess" }]);
+/** OLIF: 左の斜め前から見る角度 (度)。真正面では大血管の分かれ目が L4/5 に重なって、椎間板もケージも見えない */
+const OLIF_TURN = 32;
 
 const ISTHMIC: SceneSpec = {
   pose: mergePoses(spondylolisthesis("L5", 35), discHeight("L5", -0.55), { joints: { L5: { flexion: 6 } } }),
@@ -985,11 +987,13 @@ const DEFS: ScenarioDef[] = [
     summary: "椎弓の下部を切除し、硬膜管を左右によけて両側からケージを 2 個入れる。椎弓根スクリューで固定してすべりを整復する。",
     points: ["両側の椎間関節の内側を切除し、硬膜管の左右からケージを 1 つずつ入れる。頭側の椎弓はつなげたまま残す", "入れるときに硬膜管と神経根を内側へよける。引きすぎると硬膜の損傷や神経の障害が起こる (硬膜の損傷は約 5%)", "片側から入る TLIF のほうが神経をよける量は少ない。骨のつき方に明らかな差はない", "椎間板の高さと前弯を回復すると、椎間孔も広がる"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: ["L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY_ROOTS,
     after: {
+      ghost: ["L4", "L5"],
+      showResected: false,
       pose: { joints: { L4: { flexion: -3, discHeight: 0.1 } } },
       soft: { roots: nerveRoots(["L4", "L5"]) },
       // 頭側の椎弓は左右をつないだまま残す
@@ -997,7 +1001,7 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "PLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
     },
-    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    steps: (before, after) => resectedAt(0, interbodySteps(before, after, ["L4"], [1])),
     stepLabels: ["椎弓の下部と両側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "PLIF 後",
@@ -1013,11 +1017,13 @@ const DEFS: ScenarioDef[] = [
     summary: "スクリューを椎弓の内側寄りから、外側・頭側へ向けて入れる。通常の椎弓根スクリューより刺入点が内側なので、筋肉を外側まで剥がさずに済む。",
     points: ["刺入点は椎弓根の下内側 (後ろから見て左は 5 時、右は 7 時)。外側へ 8–9°、頭側へ 25–26°", "椎弓・椎弓根の硬い皮質骨をとらえるので、骨粗鬆症でも引き抜きに強いとされる", "関節突起間部の皮質骨に頼るので、除圧では刺入点のまわりの骨を残す。分離症の椎骨には向かない"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: ["L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY_ROOTS,
     after: {
+      ghost: ["L4", "L5"],
+      showResected: false,
       pose: { joints: { L4: { flexion: -3, discHeight: 0.1 } } },
       soft: { roots: nerveRoots(["L4", "L5"]) },
       // スクリューの刺入点の骨を残すため、椎間関節の外側は切除しない
@@ -1025,7 +1031,7 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "PLIF" }, ...bilateralScrews(["L4", "L5"], "cbt"), ...bilateralRods()],
       arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
     },
-    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    steps: (before, after) => resectedAt(0, interbodySteps(before, after, ["L4"], [1])),
     stepLabels: ["椎弓の下部と椎間関節の内側を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "CBT スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "固定後",
@@ -1041,11 +1047,13 @@ const DEFS: ScenarioDef[] = [
     summary: "片側の椎間関節を切除して椎間孔から斜めにケージを 1 個入れる。硬膜管をよける量が少ない。",
     points: ["片側の下関節突起 (L4) と、上関節突起 (L5) の先を切除。横突起とスクリューの刺入部は残す", "ケージは斜めに置き、前方へ寄せて前弯をつくる", "黄色靱帯は進入側だけ切除し、反対側は残す (椎間板高の回復で間接的に除圧)"],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: ["L4", "L5"],
     view: "posterior",
     measures: [L.slip("L4"), L.segmentalLordosis("L4"), L.discHeight("L4")],
     before: DEGEN_SPONDY_ROOTS,
     after: {
+      ghost: ["L4", "L5"],
+      showResected: false,
       pose: { joints: { L4: { flexion: -4, discHeight: 0.1 } } },
       // 進入側 (左) の黄色靱帯だけを切除し、反対側は残す
       soft: { flavum: DEGEN_SPONDY.soft!.flavum!.map((f) => ({ ...f, side: "R" as const })), roots: nerveRoots(["L4", "L5"]) },
@@ -1056,7 +1064,7 @@ const DEFS: ScenarioDef[] = [
       implants: [{ kind: "cage", joint: "L4", type: "TLIF", side: "L" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "posterolateral", side: "L" }],
     },
-    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    steps: (before, after) => resectedAt(0, interbodySteps(before, after, ["L4"], [1])),
     stepLabels: ["片側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを斜めに挿入", "スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "TLIF 後",
@@ -1102,15 +1110,17 @@ const DEFS: ScenarioDef[] = [
     focus: ["L2", "L3", "L4", "L5"],
     view: "anterior",
     measures: [L.discHeight("L4"), L.slip("L4")],
-    before: withStructures(DEGEN_SPONDY_ROOTS, ["psoas_L", "psoas_R", "arteries", "veins"]),
+    before: { ...withStructures(DEGEN_SPONDY_ROOTS, ["psoas_L", "psoas_R", "arteries", "veins"]), heading: OLIF_TURN },
     after: {
+      ghost: ["L4", "L5"],
+      heading: OLIF_TURN,
       pose: { joints: { L4: { slip: 0.05, discHeight: 0.15, flexion: -3 } } },
       // 間接除圧なので黄色靱帯は切除しない (椎間板高が戻って張られ、脊柱管へのたわみが減る)
       soft: { roots: nerveRoots(["L4", "L5"]), cordCompression: { L4: 0.8 }, flavum: DEGEN_SPONDY.soft!.flavum, structures: ["psoas_L", "psoas_R", "arteries", "veins"] },
       implants: [{ kind: "cage", joint: "L4", type: "OLIF" }, ...fusion(["L4", "L5"])],
       arrows: [{ joint: "L4", approach: "oblique", side: "L" }],
     },
-    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]),
+    steps: (before, after) => interbodySteps(before, after, ["L4"], [1]).map((s) => ({ ...s, ghost: [] })), // 後ろのスクリューを入れた段階だけ椎体を透かす
     stepLabels: ["斜め前から椎間板を切除", "椎間を広げる", "ケージを挿入", "後方からスクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "OLIF 後",
@@ -1355,13 +1365,14 @@ const DEFS: ScenarioDef[] = [
     before: RIGID_KYPHOSIS,
     after: {
       ghost: ["T11", "L1"],
+      showResected: false,
       morphs: RIGID_KYPHOSIS.morphs,
       pose: { joints: { T11: { flexion: -4 }, T12: { flexion: -4 } } },
       cuts: [{ bone: "T12", kind: "vcr" }],
       implants: [{ kind: "corpectomyCage", above: "T11", below: "L1", approach: "posterolateral" }, ...fusion(["T9", "T10", "T11", "L1", "L2", "L3"])],
       overlays: ["sva"],
     },
-    steps: (before, after) => osteotomySteps(before, after, { temporaryRod: true }),
+    steps: (before, after) => resectedAt(1, osteotomySteps(before, after, { temporaryRod: true })),
     stepLabels: ["スクリューと片側の仮ロッド", "椎骨を 1 つまるごと切除", "後弯を矯正", "椎体置換ケージを挿入", "反対側のロッドで固定"],
     beforeLabel: "角状後弯",
     afterLabel: "VCR 後",

@@ -102,6 +102,12 @@ export function interbodySteps(before: SceneSpec, after: SceneSpec, joints: stri
 }
 
 /**
+ * 切った骨 (赤) を、切った段階 (index) だけに出す。あとの段階では、奥に入れたケージなどに重なって見えなくなるため。
+ * after には showResected: false を書いておく。
+ */
+export const resectedAt = (index: number, steps: SceneSpec[]): SceneSpec[] => steps.map((s, i) => (i === index ? { ...s, showResected: true } : s));
+
+/**
  * 骨切り・後方除圧固定の途中の状態: スクリュー → 骨を切除 (形はまだ動かない) → 矯正 → (ケージ) 。最後の動き (after) でロッドが入る。
  * temporaryRod: 切除の前に片側 (左) の仮ロッドを入れ、そのまま残す (前後の柱が離れる VCR 用)。
  */

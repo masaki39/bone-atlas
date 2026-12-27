@@ -168,7 +168,7 @@ const pulled = (deg: number, slipped: boolean): SceneSpec => ({
 
 /** 先天性橈尺骨癒合症 (左)。pronation は回外位からの角度 (90° が中間位) */
 const SYNOSTOSIS_FOCUS = ["humeral_epicondyle_lateral_L", "trochlear_notch_L", "metacarpal3_head_L"];
-const synostosis = (derotated = 0, wires = false): SceneSpec => ({ soft: none, fractures: radioulnarSynostosis("L", 150, derotated), implants: [{ kind: "radioulnarBridge", side: "L" }, ...(wires ? [{ kind: "synostosisWires" as const, side: "L" as const }] : [])] });
+const synostosis = (derotated = 0, wires = false): SceneSpec => ({ soft: none, ...(wires && { ghost: ["radius_L", "ulna_L"] }), fractures: radioulnarSynostosis("L", 150, derotated), implants: [{ kind: "radioulnarBridge", side: "L" }, ...(wires ? [{ kind: "synostosisWires" as const, side: "L" as const }] : [])] });
 
 export const ELBOW_SCENARIOS: ScenarioDef[] = [
   {
