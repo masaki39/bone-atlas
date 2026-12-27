@@ -177,6 +177,50 @@ export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["ulna"], ["ulna", "ulnar"]],
   [["sacrum"], ["sacrum", "sacral"]],
   [["pelvis"], ["pelvis", "pelvic"]],
+  // 日ごろの言葉
+  [["足首"], ["足関節", "果骨折"]],
+  [["手首"], ["手関節", "橈骨遠位", "手根", "舟状骨骨折"]],
+  [["かかと", "heel"], ["踵骨"]],
+  [["すね", "shin"], ["脛骨"]],
+  [["太もも", "太腿", "thigh"], ["大腿骨"]],
+  [["つま先", "足の指", "toe"], ["趾", "中足骨"]],
+  [["手の指", "finger"], ["基節骨", "槌指", "中手骨", "phalanx", "finger", "pip 関節"]],
+  [["二の腕"], ["上腕骨"]],
+  [["背骨"], ["椎", "脊柱", "側弯", "後弯"]],
+  [["猫背", "hunchback"], ["後弯", "scheuermann"]],
+  [["curved spine", "背骨が曲がる", "cobb angle", "cobb 角", "コブ角"], ["側弯"]],
+  [["broken neck"], ["歯突起骨折", "環椎破裂骨折", "hangman", "cervical-teardrop", "gehweiler"]],
+  [["broken knee"], ["脛骨高原骨折", "膝蓋骨骨折", "distal femur fracture"]],
+  [["broken"], ["fracture"]],
+  [["dislocated"], ["dislocation"]],
+  [["collarbone"], ["鎖骨"]],
+  [["leg"], ["leg", "脛骨", "下腿"]],
+  [["arm"], ["arm", "上腕骨", "前腕"]],
+  [["replacement"], ["replacement", "arthroplasty"]],
+  [["arthritis"], ["arthritis", "osteoarthritis", "arthropathy"]],
+  [["growth plate"], ["physeal", "epiphysi", "salter-harris", "guided-growth"]],
+  [["骨粗しょう症"], ["脆弱性", "椎体骨折"]],
+  [["感染症"], ["感染", "骨髄炎", "化膿性", "結核", "膿"]],
+  [["bone cancer"], ["骨肉腫", "骨転移", "vertebral metastasis"]],
+  [["swimmer's shoulder"], ["subacromial"]],
+  [["rib fracture", "broken rib", "肋骨骨折"], ["flail-chest", "rib-plating"]],
+  [["spinal decompression", "除圧術"], ["除圧", "椎弓切除", "laminectomy", "laminoplasty", "foraminotomy"]],
+  [["k-wire", "kirschner wire", "キルシュナー鋼線"], ["鋼線"]],
+  [["locking plate", "ロッキングプレート"], ["プレート固定"]],
+  [["sliding hip screw", "dynamic hip screw", "dhs"], ["転子部骨折"]],
+  [["sagittal balance", "sva"], ["global-alignment", "flatback"]],
+  [["pelvic incidence"], ["pelvic-tilt", "roussouly"]],
+  // ほかの語の頭と重なる略語 (語の全体で合わせる)
+  [["med"], ["microendoscopic"]],
+  [["mel"], ["ulbd"]],
+  [["spo"], ["ponte"]],
+  [["tea"], ["total-elbow"]],
+  [["tar", "taa"], ["total-ankle"]],
+  [["adr", "tdr"], ["人工椎間板"]],
+  [["plc"], ["posterolateral-corner"]],
+  [["mowhto"], ["高位脛骨"]],
+  [["rtsa"], ["反転型人工肩関節"]],
+  [["rcr"], ["rotator-cuff-repair"]],
 ];
 const ALIASES = SEARCH_ALIASES.flatMap(([names, means]) => names.map((n) => ({ name: normalize(n), any: [n, ...means].map(normalize) }))).sort((a, b) => b.name.length - a.name.length);
 
@@ -188,6 +232,44 @@ const matcher = (word: string, short: boolean) => {
   const r = new RegExp(`(?<![a-z0-9])${escape(word)}${short && word.length <= 3 ? "(?![a-z0-9])" : ""}`);
   return (text: string) => r.test(text);
 };
+
+/** 部位を指す言葉。名前に出てこなくても、その部位の症例に合わせる */
+const REGION_WORDS: [words: string, regions: ScenarioRegion[]][] = [
+  ["首 頸 頸部 頸椎 neck cervical", ["cervical"]],
+  ["腰 腰部 腰椎 lumbar", ["lumbar"]],
+  ["背中 胸椎 thoracic", ["thoracic"]],
+  ["背骨 脊椎 脊柱 spine spinal back", ["cervical", "thoracic", "lumbar", "global"]],
+  ["骨盤 お尻 pelvis pelvic", ["pelvis"]],
+  ["股関節 太もも 大腿 hip thigh", ["hip"]],
+  ["膝 下腿 すね knee leg shin", ["knee"]],
+  ["足 足首 足関節 足部 foot ankle", ["ankle"]],
+  ["肩 上腕 二の腕 shoulder arm", ["shoulder"]],
+  ["肘 elbow", ["elbow"]],
+  ["手 手首 指 前腕 手関節 hand wrist finger forearm", ["wrist"]],
+];
+const OPERATION = ["手術", "術式", "surgery", "operation", "surgical"].map(normalize);
+const FRACTURES = ["骨折", "fracture", "broken"].map(normalize);
+
+/** 名前に合わないときの 2 回目: 「膝の手術」「足首の骨折」を、部位と種類からも探す */
+function byRegion(query: string): Scenario[] {
+  const words = normalize(query).replace(/ノ/g, " ").split(/\s+/).filter((w) => w && (OPERATION.includes(w) || !FILLER.has(w)));
+  if (words.length < 2) return [];
+  const tests = words.map((w) => {
+    if (OPERATION.includes(w)) return (s: Scenario) => (s.category === "surgery" ? 1 : 0);
+    const any = ALIASES.filter((a) => a.name === w).flatMap((a) => a.any);
+    const inName = (any.length ? any : [w]).map((x) => matcher(x, false));
+    const regions = REGION_WORDS.filter(([list]) => list.split(" ").some((x) => normalize(x) === w)).flatMap(([, r]) => r);
+    const fracture = FRACTURES.includes(w);
+    return (s: Scenario, name: string) => (fracture && s.category === "surgery" ? 0 : inName.some((f) => f(name)) ? 2 : regions.includes(s.region) ? 1 : 0);
+  });
+  // 名前にも出てくるものを先にする
+  return getIndex()
+    .map(({ s, name }) => ({ s, hits: tests.map((f) => f(s, name)) }))
+    .filter(({ hits }) => hits.every(Boolean))
+    .map(({ s, hits }) => ({ s, sum: hits.reduce<number>((a, b) => a + b, 0) }))
+    .sort((a, b) => b.sum - a.sum)
+    .map(({ s }) => s);
+}
 
 /** 語の重なりを見るための切れ端: 英字は語、日本語は 2 文字ずつ (空白がないので語に分けられない) */
 const pieces = (s: string): string[] =>
@@ -242,7 +324,7 @@ const getIndex = () =>
     text: normalize([s.id, ...Object.values(s.text).flatMap((x) => [x.name, x.summary, ...x.points])].join("\n")),
   })));
 
-/** Scenarios that contain every word of the query (English or Japanese; common abbreviations and lay terms are understood). `named`: every word is in the name. `mentioned`: the rest, found in the summary or key points. `close`: only when no name matches, the cases whose names share the most with the query, best first (they may also be in `mentioned`). */
+/** Scenarios that contain every word of the query (English or Japanese; common abbreviations and lay terms are understood). `named`: every word is in the name. `mentioned`: the rest, found in the summary or key points. `close`: only when no name matches, the cases whose names share the most with the query, best first, or the cases of a region ("knee surgery"). They may also be in `mentioned`. */
 export function searchScenarios(query: string): { named: Scenario[]; mentioned: Scenario[]; close: Scenario[] } {
   let rest = normalize(query).trim().replace(/\s+/g, " ");
   if (!rest) return { named: [...SCENARIOS], mentioned: [], close: [] };
@@ -267,7 +349,9 @@ export function searchScenarios(query: string): { named: Scenario[]; mentioned: 
     if (inName(name)) named.push(s);
     else if (inText(text)) mentioned.push(s);
   }
-  return { named, mentioned, close: named.length ? [] : closest(terms) };
+  if (named.length) return { named, mentioned, close: [] };
+  const region = byRegion(query);
+  return { named, mentioned, close: region.length > 8 ? region : [...new Set([...region, ...closest(terms)])] };
 }
 
 // ------------------------------------------------------------ 疾患と手術のつながり
