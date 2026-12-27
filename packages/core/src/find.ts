@@ -42,8 +42,10 @@ const BRITISH: [RegExp, string][] = [
   [/(bil|al|random|cauter|morsel)is(e|ing|ation)/g, "$1iz$2"],
 ];
 const american = (s: string) => BRITISH.reduce((t, [from, to]) => t.replace(from, to), s);
+/** 異体字と、よくある取り違え (右の字にそろえる) */
+const KANJI: Record<string, string> = { 頚: "頸", 靭: "靱", 鉤: "鈎", 撓: "橈", 彎: "弯", 囊: "嚢", 剝: "剥", 搔: "掻" };
 const normalize = (s: string) =>
-  american(s.normalize("NFKC").toLowerCase()).replace(/頚/g, "頸").replace(/靭/g, "靱").replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+  american(s.normalize("NFKC").toLowerCase()).replace(/[頚靭鉤撓彎囊剝搔]/g, (c) => KANJI[c]!).replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 
 /** 略語・俗称 → 症例の名前に出てくる言葉 (どれかに合えばよい) */
 export const SEARCH_ALIASES: [names: string[], means: string[]][] = [

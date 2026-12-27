@@ -44,6 +44,8 @@ viewer.seekScene(plif.before, plif.after, 0.4);
 Operations with `steps` play stage by stage:
 
 ```ts
+import { scenarioStages } from "bone-atlas";
+
 const acdf = SCENARIO_BY_ID["acdf"];
 const stages = scenarioStages(acdf); // before, disc removed, distracted, cage, after
 for (let i = 1; i < stages.length; i++) await viewer.animateScene(stages[i - 1], stages[i], 1500); // acdf.text.en.steps[i - 1]

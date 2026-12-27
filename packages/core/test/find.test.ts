@@ -57,6 +57,10 @@ describe("searchScenarios", () => {
     expect(ids("tumour").length).toBeGreaterThan(0);
     const all = searchScenarios("THA");
     expect(all.named.length + all.mentioned.length).toBeLessThan(40);
+    for (const [other, usual] of [["有鉤骨", "有鈎骨"], ["側彎", "側弯"], ["撓骨", "橈骨"], ["内軟骨腫 搔爬", "内軟骨腫 掻爬"], ["剝離", "剥離"]] as const) {
+      expect(searchScenarios(usual).named.length + searchScenarios(usual).mentioned.length, usual).toBeGreaterThan(0);
+      expect(searchScenarios(other), other).toEqual(searchScenarios(usual));
+    }
     expect(searchScenarios("(((").named).toEqual([]);
   });
 });
