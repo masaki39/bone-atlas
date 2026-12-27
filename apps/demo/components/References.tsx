@@ -44,7 +44,7 @@ export function References({ id }: { id: string }) {
                 <div className="muted small">
                   {r.note}
                   {r.sources.map((x) => (
-                    <a key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.title}</a>
+                    <a key={x.url} href={x.url} target="_blank" rel="noreferrer" lang="en">{x.citation ?? x.title}</a>
                   ))}
                 </div>
               </li>

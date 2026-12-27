@@ -133,7 +133,7 @@ GitHub のアカウントがあれば誰でもコメントできる（症例と�
 
 - [`/data/search?q=PLIF`](https://bone-atlas.masaki39.net/data/search?q=PLIF) 合う症例だけ。日本語・英語・略語で探せる（`&limit=` は 50 まで）
 - [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) 全症例の `id`・部位・分類・名前・要約（約 750 KB）
-- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・図の骨を測った段階ごとの角度や距離 (`measures`)・図の色の意味 (`legend`)・推定値 (`estimates`)・出典と照合の程度 (`references`)・段階ごとの URL・画像・埋め込みコード・関連する症例
+- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) 1 症例の要点・図の骨を測った段階ごとの角度や距離 (`measures`)・図の色の意味 (`legend`)・推定値 (`estimates`)・出典と照合の程度 (`references`。論文にはそのまま貼れる `citation` と `doi` が付く)・段階ごとの URL・画像・埋め込みコード・関連する症例
 
 画像と動画にも決まった URL がある。PowerPoint やページにそのまま使える（クレジットは入っている）。
 
