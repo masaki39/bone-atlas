@@ -973,6 +973,10 @@ describe("型を並べる分類", () => {
     expect(moved("horizontal")).toBe(0);
     expect(moved("verticalFlap")).toBeGreaterThan(3);
     expect(moved("horizontalFlap")).toBeGreaterThan(3);
+    // 部分切除: 外縁は残り、内縁はなくなる。整えたあとは赤い面が残らない
+    for (const tear of ["flapRemoved", "contoured"] as const) expect([0.05, 0.95].map((f) => covered(tear, f, 7))).toEqual([true, false]);
+    expect(at("flapRemoved").some((p) => p.red)).toBe(true);
+    expect(at("contoured").some((p) => p.red)).toBe(false);
     // 弁は付け根ではずれない
     for (const p of at("verticalFlap")) for (const q of p.rows[p.rows.length - 1]) expect(q.inward).toBeCloseTo(0, 6);
   });

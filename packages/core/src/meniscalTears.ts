@@ -2,7 +2,7 @@
  * 半月板の裂け方の型 (ISAKOS 分類の 6 つ)。内側半月板を、外縁に沿う番号 t・幅の割合 f (0 外縁〜1 内縁)・厚みの割合 level で分けた部分にする。
  * 裂ける位置・長さ・開き・ずれの量は推定
  */
-export type MeniscalTear = "none" | "longitudinal" | "horizontal" | "radial" | "verticalFlap" | "horizontalFlap" | "complex";
+export type MeniscalTear = "none" | "longitudinal" | "horizontal" | "radial" | "verticalFlap" | "horizontalFlap" | "complex" | /** 弁だけを切り取った (縁に段が残る) */ "flapRemoved" | /** 段をならした */ "contoured";
 /** f は 0〜1。inward: 関節の中央へずれた量、lift: 浮いた量 (mm) */
 export interface TearPoint { t: number; f: number; inward: number; lift: number; }
 /** rows[弧に沿う番号][幅の番号]。low・high は厚みのどこからどこまでか */
@@ -52,6 +52,18 @@ export function meniscalTearPieces(tear: MeniscalTear): TearPiece[] {
     const cut = (t: number) => 0.42 + 0.58 * (1 - smooth((t - a) / (b - a) + 0.02)) ** 1.6;
     const move = (t: number) => ({ inward: 4.5 * (1 - smooth((t - a) / (b - a))), lift: 1.2 * (1 - smooth((t - a) / (b - a))) });
     return [piece(0, a + LAP, 0, 1, { joined: "e" }), piece(a, b, 0, (t) => cut(t) - 0.07, { joined: "sei" }), piece(a, b, (t) => cut(t) - 0.07, cut, { red: true, joined: "seo" }), piece(b, LAST, 0, 1, { joined: "s" }), piece(a, b, cut, 1, { red: true, joined: "e", move })];
+  }
+  if (tear === "flapRemoved") {
+    const [a, b] = [5.9, 8.4];
+    const cut = (t: number) => 0.42 + 0.58 * (1 - smooth((t - a) / (b - a) + 0.02)) ** 1.6;
+    // 弁の付け根 (うしろの端) まで取ると段が残る
+    return [piece(0, a + LAP, 0, 1, { joined: "e" }), piece(a, b, 0, (t) => cut(t) - 0.07, { joined: "sei" }), piece(a, b, (t) => cut(t) - 0.07, cut, { red: true, joined: "seo" }), piece(b, b + 0.1, 0.35, 1, { red: true, joined: "e" }), piece(b - LAP, LAST, 0, 1, { joined: "s" })];
+  }
+  if (tear === "contoured") {
+    // 裂けた範囲より広く、内縁をゆるい弧にする。外縁の 4 割の幅は残る
+    const [a, b, c] = [3.4, 9.6, 7.9];
+    const edge = (t: number) => 1 - 0.6 * smooth((t - a) / (c - a)) * smooth((b - t) / (b - c));
+    return [piece(0, a + LAP, 0, 1, { joined: "e" }), piece(a, b, 0, edge, { joined: "se" }), piece(b - LAP, LAST, 0, 1, { joined: "s" })];
   }
   const [a, b, hinge] = [4.6, 9.4, 0.25];
   /** 上の層が、内縁へ向かって口を開くように浮く */

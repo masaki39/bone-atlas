@@ -413,6 +413,8 @@ const MORE_LINKS: Record<string, string[]> = {
   latarjet: ["anterior-shoulder-dislocation", "bankart-lesion"],
   "lower-trapezius-transfer": ["massive-cuff-tear"],
   "proximal-humerus-plating": ["neer-classification"],
+  "proximal-humerus-reverse-arthroplasty": ["neer-classification", "proximal-humerus-fracture"],
+  "partial-meniscectomy": ["meniscal-tear-patterns", "meniscal-tear"],
   "ankle-fixation": ["weber-classification"],
   "iliosacral-screw-fixation": ["denis-classification"],
   "lumbopelvic-fixation": ["denis-classification"],

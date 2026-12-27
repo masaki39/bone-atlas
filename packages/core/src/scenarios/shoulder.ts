@@ -4,7 +4,7 @@ import { CUFF_Z, type EllmanType, type GoutallierStage } from "../crossSection";
 import { samilsonShoulder, type SamilsonGrade } from "../fracture";
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
-import { allmanFracture, type AllmanGroup, biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
+import { allmanFracture, type AllmanGroup, biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, neerReversed, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
 import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
@@ -1353,6 +1353,52 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The 36 mm sphere, the 145° humeral neck–shaft angle, and the shape, size and position of the baseplate and stem are chosen to fit this model", "The distance the humerus is held aside in the middle steps, chosen to show the glenoid", "Reaming of the glenoid, the rotator cuff and the deltoid are not drawn"],
+    },
+  },
+  {
+    id: "proximal-humerus-reverse-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "shoulder",
+    name_ja: "反転型人工肩関節全置換術 (左、上腕骨近位端骨折)",
+    name_en: "Reverse shoulder arthroplasty for a proximal humerus fracture (left)",
+    summary: "骨頭 (黄) を取り出し、関節窩に球を、骨幹に受け皿の付いたステムを入れる。大結節 (青) と小結節 (緑) は、糸でステムの首に束ねて治るのを待つ。",
+    points: [
+      "骨頭を残しにくい、ずれの大きい高齢者の 3・4 パート骨折が主な対象",
+      "65〜85 歳の 124 人の比較試験では、2 年後の肩の点数 (Constant スコア、100 点満点) はプレート固定 54.6 点に対して 68.0 点。関節に及ぶ型 (C2) で差が大きい",
+      "腱板が働かなくても、三角筋で腕を上げられる。人工骨頭と違い、結節がつかなくても上がりやすい",
+      "それでも結節がつくほうが成績は良い。ある報告では、大結節は 82% でつき、挙上は 139° と 99° の差があった",
+      "球と受け皿がずれる脱臼、感染、肩甲骨の下側の削れに注意する",
+    ],
+    groups: GROUPS,
+    focus: JOINT_FOCUS,
+    view: "anterior",
+    measures: [],
+    before: { ...neer("four"), heading: -28 },
+    after: { ...JOINT, fractures: [neerReversed("L", "fixed")], showResected: false, ghost: ["scapula_L", "humerus_L"], implants: [{ kind: "glenoidBaseplate", side: "L" }, { kind: "glenosphere", side: "L" }, { kind: "reverseStem", side: "L" }, { kind: "tuberosityCerclage", side: "L" }] },
+    steps: (before, after) => [
+      { ...before, fractures: [neerReversed("L", "headless")] },
+      { ...after, ghost: ["scapula_L"], fractures: [neerReversed("L", "aside")], implants: after.implants!.slice(0, 2) },
+      { ...after, fractures: [neerReversed("L", "stem")], implants: after.implants!.slice(0, 3) },
+    ],
+    stepLabels: ["骨頭を取り出す。結節は腱板につけたまま残す", "関節窩にベースプレートと球を付ける", "骨幹に受け皿の付いたステムを入れ、球に合わせる", "結節をステムのまわりに戻し、糸で束ねる"],
+    beforeLabel: "手術前",
+    afterLabel: "手術後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片の動き。骨片の色は Neer 分類の図と同じ", "球の直径 36 mm、上腕骨側の頸体角 145°、部品の形・大きさ・位置は、このモデルの骨に合わせて決めた値", "糸の本数 (2 本) と高さ。結節と骨幹を縦に結ぶ糸、腱板、三角筋は描いていない", "途中の段階で上腕骨を外側へよける量 (関節窩が見えるように決めた値)"],
+    en: {
+      name: "Reverse shoulder arthroplasty for a proximal humerus fracture (left)",
+      summary: "The head (yellow) is taken out, a sphere is fixed to the glenoid, and a stem with a socket goes into the shaft. The greater (blue) and lesser (green) tuberosities are tied around the neck of the stem with sutures so that they can heal.",
+      points: [
+        "Mainly for older people with displaced three- and four-part fractures in which the head is hard to keep",
+        "In a randomized trial of 124 people aged 65–85, the shoulder score at 2 years (Constant score, out of 100) was 68.0, against 54.6 after plating. The difference was larger in type C2 fractures, which involve the joint",
+        "The deltoid can raise the arm even without the rotator cuff. Unlike after a hemiarthroplasty, the arm can often be raised even if the tuberosities do not heal",
+        "Results are still better when they heal. In one report the greater tuberosity healed in 82%, and forward flexion was 139° with healing and 99° without",
+        "Watch for dislocation of the socket from the sphere, infection, and erosion of the lower scapular neck",
+      ],
+      steps: ["Remove the head, leaving the tuberosities attached to the cuff", "Fix the baseplate and sphere to the glenoid", "Insert the stem and socket into the shaft and bring it onto the sphere", "Bring the tuberosities back around the stem and tie them with sutures"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After surgery",
+      assumptions: [STEP_ASSUMPTION_EN, "The fracture lines and the movement of the fragments. The colors are the same as in the Neer classification", "The 36 mm sphere, the 145° humeral neck–shaft angle, and the shape, size and position of the parts are chosen to fit this model", "The number (two) and height of the sutures. The sutures tying the tuberosities to the shaft, the rotator cuff and the deltoid are not drawn", "The distance the humerus is held aside in the middle step, chosen to show the glenoid"],
     },
   },
   {
