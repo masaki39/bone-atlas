@@ -1045,7 +1045,7 @@ export class SoftTissue {
       }
     }
     geom.setIndex(idx);
-    const mesh = new THREE.Mesh(geom, spec.ossified ? boneMaterial : this.mat(MATERIALS.flavum()));
+    const mesh = new THREE.Mesh(geom, this.mat(spec.ossified ? MATERIALS.ossification() : MATERIALS.flavum()));
     mesh.name = `${spec.ossified ? "oyl" : "flavum"}-${spec.joint}`;
     this.name(`flavum-${spec.joint}`, mesh);
     mesh.frustumCulled = false;

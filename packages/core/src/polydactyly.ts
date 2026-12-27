@@ -60,7 +60,7 @@ export interface ExtraThumb { parts: Placed[]; pivot: Local; at: Local; scale: n
 export const EXTRA_THUMB: Record<WasselType, ExtraThumb> = {
   1: { parts: [{ part: "distal" }], pivot: IP_JOINT, at: IP_JOINT, scale: 0.85, tilt: 24, main: { tilt: -14, shift: 0, distal: true } },
   2: { parts: [{ part: "distal" }], pivot: IP_JOINT, at: [3.2, -30.5, 2.5], scale: 0.72, tilt: 16, main: { tilt: -8, shift: -3.2, distal: true } },
-  3: { parts: [{ part: "proximal" }, { part: "distal" }], pivot: [0, -2, 0], at: [1, -2, 0], scale: 0.82, tilt: 32, main: { tilt: -10, shift: 0 } },
+  3: { parts: [{ part: "proximal" }, { part: "distal" }], pivot: [0, 0, 0], at: [2.4, -11, 0], scale: 0.62, tilt: 30, main: { tilt: -10, shift: 0 } },
   4: { parts: [{ part: "proximal" }, { part: "distal" }], pivot: [0, 0, 0], at: [8.2, 1, -0.5], scale: 0.78, tilt: 28, main: { tilt: -12, shift: -3.6 } },
   5: { parts: [{ part: "metacarpalHead" }, { part: "proximal" }, { part: "distal" }], pivot: [-2, 30, -1], at: [-1.5, 28, -1], scale: 0.78, tilt: 36 },
   6: { parts: [{ part: "metacarpal" }, { part: "proximal" }, { part: "distal" }], pivot: [-4, 44, 2], at: [6, 41, 1], scale: 0.78, tilt: 26 },

@@ -1846,6 +1846,7 @@ export class AtlasViewer {
     this.scene.environmentRotation.setFromQuaternion(this.camera.quaternion);
     this.renderer.render(this.scene, this.camera);
     this.dissolve.draw(this.camera);
+    this.structures?.faceCamera(this.camera);
     this.labelRenderer.render(this.scene, this.camera);
     this.placeLabels();
     this.dissolve.drawLabels();

@@ -38,7 +38,7 @@ const percutaneous = (bones: string[]): ImplantSpec[] => fusion(bones).map((i) =
 // ------------------------------------------------------------ 病態 (術式の「前」にも使う)
 
 /** L5 の上のうしろの縁の骨片が、椎間板と一緒に脊柱管へずれた状態 */
-const RING_APOPHYSIS: SceneSpec = { fractures: [ringApophysisFracture()], soft: { hernias: [{ joint: "L4", location: "central", size: 7, migration: -4 }], cordCompression: { L4: 0.65, L5: 0.55 } } };
+const RING_APOPHYSIS: SceneSpec = { fractures: [ringApophysisFracture()], soft: { hernias: [{ joint: "L4", location: "central", size: 7, migration: -1 }], cordCompression: { L4: 0.65, L5: 0.55 } } };
 const RING_FOCUS = ["L4_sup_ant", "L4_canal_post", "L5_inf_ant", "L5_canal_post"];
 const RING_CUTS: SceneSpec["cuts"] = [{ bone: "L4", kind: "laminectomy" }];
 
