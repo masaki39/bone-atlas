@@ -36,8 +36,8 @@ main { flex: 1; min-height: 0; display: flex; }
   width: 300px; flex-shrink: 0; overflow-y: auto;
   border-left: 1px solid var(--border); background: var(--panel); padding: 12px 14px;
 }
-.panel h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
-.panel h3:first-child { margin-top: 0; }
+.panel h1 { font-size: 16px; margin: 0 0 12px; }
+.panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
 .panel label { display: flex; align-items: center; gap: 6px; }
 .row { display: flex; flex-wrap: wrap; gap: 6px; }
 button {
@@ -177,7 +177,8 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .case-info h1 { font-size: 20px; margin: 4px 0 2px; }
 .case-info table { margin: 12px 0; font-size: 13px; }
 .case-info table td.v { padding-left: 10px; }
-.related h3 { font-size: 13px; margin: 12px 0 4px; }
+.case-info h2 { font-size: 1.17em; margin: 1em 0; }
+.case-info .related h2 { font-size: 13px; margin: 12px 0 4px; }
 .related ul { list-style: none; padding: 0; margin: 0; }
 .related li { margin: 3px 0; }
 .related a { color: var(--accent); }
@@ -188,7 +189,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .topbar .lang { display: flex; gap: 4px; }
 .topbar .lang button { padding: 2px 8px; font-size: 12px; }
 
-.mark { margin-left: 6px; padding: 0 6px; border: 1px solid currentColor; border-radius: 9px; font-size: 11px; font-weight: 400; white-space: nowrap; opacity: .8; }
+.mark { margin-left: 6px; padding: 0 6px; border: 1px solid currentColor; border-radius: 9px; font-size: 11px; font-weight: 400; white-space: nowrap; }
 .badge { margin-left: 6px; padding: 0 6px; border-radius: 9px; background: #ffa940; color: #111; font-size: 11px; }
 .primary:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 600; }
 
@@ -196,7 +197,7 @@ table.measures td.v { text-align: right; font-variant-numeric: tabular-nums; }
 .comments { margin: 16px 0; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
 .comments summary { cursor: pointer; font-weight: 600; }
 .comments textarea { width: 100%; margin: 8px 0 4px; background: #0f1216; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; font: inherit; resize: vertical; }
-.comments h4 { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+.comments h3 { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
 .comments ul { list-style: none; padding: 0; margin: 0; }
 .comments li { padding: 6px 0; border-top: 1px solid var(--border); }
 .comments li label { display: flex; align-items: center; gap: 6px; }

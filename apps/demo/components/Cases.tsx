@@ -683,7 +683,7 @@ export function Cases() {
         <div className="muted small">{locale === "ja" ? s.text.en.name : s.text.ja.name}</div>
         {linked.map(({ title, list, category }) => list.length > 0 && (
           <div className="related" key={title}>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             <ul>
               {list.map((r) => (
                 <li key={r.id}>
@@ -721,7 +721,7 @@ export function Cases() {
             </tbody>
           </table>
         )}
-        <h3>{t("Key points", "要点")}</h3>
+        <h2>{t("Key points", "要点")}</h2>
         <ul className="points">
           {tx.points.map((p) => (
             <li key={p}>{p}</li>
@@ -729,7 +729,7 @@ export function Cases() {
         </ul>
         {tx.assumptions && (
           <>
-            <h3>{t("Estimated values (no source)", "推定値 (出典なし)")}</h3>
+            <h2>{t("Estimated values (no source)", "推定値 (出典なし)")}</h2>
             <ul className="points muted small">
               {tx.assumptions.map((p) => (
                 <li key={p}>{p}</li>
@@ -738,7 +738,7 @@ export function Cases() {
           </>
         )}
         <References key={s.id} id={s.id} />
-        <h3>{t("Put this case on a page", "この症例をページに載せる")}</h3>
+        <h2>{t("Put this case on a page", "この症例をページに載せる")}</h2>
         <CodeBlock code={embedCode(s.id)} small />
         <p className="muted small">
           {t("Or give this page’s URL to an AI agent and ask for it. ", "この URL を AI エージェントに渡して頼むこともできます。")}
