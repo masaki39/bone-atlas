@@ -286,6 +286,16 @@ def lateral_masses(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
                 lm.add(f"{vid}_{key}_{side}", vid, f"{vid} {en}, {side} (mirrored)", f"{vid}{ja}({'左' if side == 'L' else '右'})", m)
 
 
+def _iliac_aim(hip: trimesh.Trimesh, lm: Landmarks, side: str) -> np.ndarray | None:
+    """S2AI・腸骨スクリューの狙い: 下前腸骨棘の上、上前腸骨棘との間の前縁。下前腸骨棘そのもの (約 24 mm 下) へ向けると、寛骨臼に近づく"""
+    asis, head = lm.get(f"ASIS_{side}"), lm.get(f"femoral_head_center_{side}")
+    if asis is None or head is None:
+        return None
+    v = hip.vertices
+    band = v[(v[:, 1] > head[1] + 22) & (v[:, 1] < asis[1] - 18)]
+    return band[np.argmax(band[:, 2])]
+
+
 def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     sac = meshes["sacrum"]
     v = sac.vertices
@@ -297,6 +307,7 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         normal = -normal
     s1: tuple[dict, dict] = ({}, {})
     s2ai: tuple[dict, dict] = ({}, {})
+    aims = {s: _iliac_aim(meshes[f"hip_{s}"], lm, s) for s in SIDES}
     for side, sgn in SIDES.items():
         # S1 椎弓根スクリュー: 岬角の少し後下方へ、内側に 32° 傾けて刺入 (報告は 23–35°・長さ 37–51 mm)
         tip = ant - along * 8 - normal * 6.5 + np.array([sgn * 6.5, 0, 0])
@@ -306,14 +317,14 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
         if len(hits):
             s1[0][side], s1[1][side] = tip + back * hits[-1], tip
 
-        psis, aiis = lm.get(f"PSIS_{side}"), lm.get(f"AIIS_{side}")
-        if psis is None or aiis is None:
+        psis, aim = lm.get(f"PSIS_{side}"), aims[side]
+        if psis is None or aim is None:
             continue
-        # S2AI: S1 と S2 の後仙骨孔の間 (S1 終板の後縁から約 43 mm 下、正中から約 25 mm 外側の後面) から下前腸骨棘へ
+        # S2AI: S1 と S2 の後仙骨孔の間 (S1 終板の後縁から約 43 mm 下、正中から約 25 mm 外側の後面) から下前腸骨棘の上へ
         sel = (np.abs(v[:, 0] - mid[0] - sgn * 25) < 3) & (np.abs(v[:, 1] - (post[1] - 43)) < 5)
         if sel.sum():
             entry = v[sel][np.argmin(v[sel][:, 2])]
-            s2ai[0][side], s2ai[1][side] = entry, entry + _unit(aiis - entry) * 85
+            s2ai[0][side], s2ai[1][side] = entry, entry + _unit(aim - entry) * 85
     hips = {s: f"hip_{s}" for s in SIDES}
     jobs: dict[str, tuple[tuple, dict]] = {}
     if len(s1[0]) == 2:
@@ -325,9 +336,9 @@ def sacropelvic(lm: Landmarks, meshes: dict[str, trimesh.Trimesh]) -> None:
     sacrum = {s: "sacrum" for s in SIDES}
     names = {"S1": (sacrum, "S1 pedicle", "S1", sacrum), "S2AI": (hips, "S2-alar-iliac", "S2AI", sacrum), "iliac": (hips, "Iliac", "腸骨", hips)}
     solved = solve(jobs)
-    spines = {n: {s: lm.get(f"{n}_{s}") for s in SIDES} for n in ("PSIS", "AIIS")}
+    spines = {"PSIS": {s: lm.get(f"PSIS_{s}") for s in SIDES}, "aim": aims}
     if all(p is not None for ends in spines.values() for p in ends.values()):
-        solved["iliac"] = trajectories(sac, {s: meshes[hips[s]] for s in SIDES}, spines["PSIS"], spines["AIIS"])
+        solved["iliac"] = trajectories(sac, {s: meshes[hips[s]] for s in SIDES}, spines["PSIS"], spines["aim"])
     for key, found in solved.items():
         tip_bone, en, ja, entry_bone = names[key]
         add_screws(lm, key, tip_bone, en, ja, found, entry_bone)

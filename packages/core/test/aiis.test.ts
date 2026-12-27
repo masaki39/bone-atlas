@@ -15,6 +15,11 @@ describe.each(["L", "R"] as Side[])("下前腸骨棘の裂離骨折 (%s)", (side
     expect(at(toLocal(f, atlas.landmarks.get(`ASIS_${side}`)!.position))).toBe(1);
     expect(at([18, 25, 16])).toBe(1);
   });
+  it("下前腸骨棘のランドマークは、はがれる骨片の上にある", () => {
+    const p = atlas.landmarks.get(`AIIS_${side}`)!.position;
+    expect(at(toLocal(f, p))).toBe(0);
+    expect(atlas.landmarks.get(`ASIS_${side}`)!.position[1] - p[1]).toBeGreaterThan(35);
+  });
   it("骨片は下と前へずれる", () => {
     const p: Local = [18, 38, 33];
     const q = toLocal(f, fracturedPoint([spec], atlas, bone, fromLocal(f, p)));
