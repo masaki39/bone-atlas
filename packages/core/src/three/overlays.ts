@@ -175,7 +175,13 @@ function addWidthOverlay(viewer: AtlasViewer, id: string, ends: (g: PointLookup)
 /** 恥骨結合の幅 (左右の上縁の間)。 */
 export const addSymphysisOverlays = (viewer: AtlasViewer) =>
   addWidthOverlay(viewer, "PSD", (g) => [g("symphysis_sup_R"), g("symphysis_sup_L")], () => [0, 8, 0],
-    (g) => `${viewer.locale === "ja" ? "恥骨結合の幅" : "Symphysis"} ${distance(g("symphysis_sup_L"), g("symphysis_sup_R")).toFixed(0)} mm`,
+    (g) => {
+      // 目印どうしの距離なので、このモデルでは正常でも広めに出る。図だけを見た人が誤解しないように、もとの値を添える
+      const [now, normal] = [distance(g("symphysis_sup_L"), g("symphysis_sup_R")), distance(...(["L", "R"].map((x) => viewer.atlas!.landmark(`symphysis_sup_${x}`).position) as [Vec3, Vec3]))].map(Math.round);
+      const ja = viewer.locale === "ja";
+      const note = now === normal ? (ja ? "開きなし" : "no widening") : ja ? `受傷前 ${normal} mm` : `${normal} before injury`;
+      return `${ja ? "恥骨結合の幅" : "Symphysis"} ${now} mm (${note})`;
+    },
     (g) => add(midpoint(g("symphysis_sup_R"), g("symphysis_sup_L")), [0, -40, 20]));
 
 /** 尺骨の長さの差: 橈骨の尺側の角の高さと尺骨頭の高さを、前腕の軸に直角の 2 本の線で比べる。 */
