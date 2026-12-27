@@ -1,4 +1,4 @@
-import { PIP_WIRE, SLING_END } from "../fracture";
+import { BONE_DEFECT, LAPIDUS_SCREWS, PIP_WIRE, SLING_END } from "../fracture";
 import { type EnnekingStage, ennekingStageSection } from "../ennekingStage";
 import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
 import { type LodwickType, lodwickSection } from "../lodwick";
@@ -631,6 +631,8 @@ export class Implants {
     wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
     paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
     transfer: new THREE.MeshStandardMaterial({ color: 0x5b86b8, roughness: 0.65 }),
+    /** 骨セメントのまわりにできた膜 */
+    inducedMembrane: new THREE.MeshStandardMaterial({ color: 0xe0707a, roughness: 0.7, transparent: true, opacity: 0.42, depthWrite: false }),
     /** 腱固定に使う束。指背腱膜の赤と青から見分ける */
     slingTendon: new THREE.MeshStandardMaterial({ color: 0x7fc47a, roughness: 0.55 }),
     transferTendon: new THREE.MeshStandardMaterial({ color: 0xa9c4e0, roughness: 0.55 }),
@@ -828,6 +830,8 @@ export class Implants {
       case "siliconePip":
       case "malletBlockWire":
       case "malletJointWire":
+      case "inducedMembrane":
+      case "lapidusScrew":
       case "slingAnchor":
       case "centralSlipAnchor":
       case "centralSlipSuture":
@@ -1659,6 +1663,15 @@ export class Implants {
         return this.addSiliconePip(ctx, spec.side);
       case "malletBlockWire":
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
+      case "inducedMembrane":
+        return this.addInducedMembrane(ctx, spec.side);
+      case "lapidusScrew": {
+        const f = limbAxes(ctx.atlas, `heel_${spec.side}`);
+        const [entry, tip] = LAPIDUS_SCREWS[spec.index - 1];
+        // 中足骨は楔状骨へ寄せてから留めるので、どちらのスクリューも動かない楔状骨に付ける
+        if (f) this.addHeadlessAlong(ctx, `cuneiform1_${spec.side}`, v3(fromLocal(f, entry)), v3(fromLocal(f, tip)), 4, `lapidus-screw-${spec.index}-${spec.side}`);
+        return;
+      }
       case "slingAnchor":
         return this.addSlingAnchor(ctx, spec.side);
       case "centralSlipAnchor":
@@ -4872,6 +4885,38 @@ export class Implants {
     } else tube(central, this.materials.tendon);
     for (const q of [radial, ulnar]) tube(q, this.materials.meniscus);
     this.attach(ctx, `metacarpal2_${side}`, paths[0][0].p.toArray(), g);
+  }
+
+  /** 脛骨の欠損のまわりの膜。骨の太さを頂点から測り、少し外を包む (膜の厚さとすき間は推定) */
+  private addInducedMembrane(ctx: SceneContext, side: Side): void {
+    const bone = `tibia_${side}`;
+    const f = limbAxes(ctx.atlas, bone);
+    const g = ctx.geometry?.(bone);
+    if (!f || !g) return;
+    const { top, bottom } = BONE_DEFECT;
+    const span = (u: number): [number, number, number, number] => {
+      const r: [number, number, number, number] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (let i = 0; i < g.positions.length; i += 3) {
+        const p = toLocal(f, [g.positions[i], g.positions[i + 1], g.positions[i + 2]]);
+        if (Math.abs(p[1] - u) < 25) [r[0], r[1], r[2], r[3]] = [Math.min(r[0], p[0]), Math.max(r[1], p[0]), Math.min(r[2], p[2]), Math.max(r[3], p[2])];
+      }
+      return r;
+    };
+    // 頂点がまばらなので、上と下の端で広めに測り、間はならす
+    const ends = [span(top), span(bottom)];
+    const rows = Array.from({ length: 9 }, (_, i) => {
+      const u = top + 7 - (i / 8) * (top - bottom + 14);
+      const [l0, l1, a0, a1] = ends[0].map((v, k) => v + ((ends[1][k] - v) * i) / 8);
+      const wide = 3 + 1.2 * Math.sin((i / 8) * Math.PI);
+      return Array.from({ length: 32 }, (_, k) => {
+        const t = (k / 32) * 2 * Math.PI;
+        return v3(fromLocal(f, [(l0 + l1) / 2 + Math.cos(t) * ((l1 - l0) / 2 + wide), u, (a0 + a1) / 2 + Math.sin(t) * ((a1 - a0) / 2 + wide)]));
+      });
+    });
+    const mesh = new THREE.Mesh(loft(rows), this.materials.inducedMembrane);
+    mesh.name = `induced-membrane-${side}`;
+    mesh.renderOrder = 2;
+    this.attach(ctx, bone, fromLocal(f, [0, top + 20, 0]), mesh);
   }
 
   /** スワンネック変形の腱固定で、腱の束を留める所。基節骨の掌側の橈側 (推定) */

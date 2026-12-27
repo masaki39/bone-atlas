@@ -1,3 +1,5 @@
+import { tibialDefectFill } from "../fracture";
+import { microfracture, type MicrofractureStage } from "../icrs";
 import type { EnnekingStage } from "../ennekingStage";
 import type { EnnekingMargin } from "../ennekingMargin";
 import type { LodwickType } from "../lodwick";
@@ -60,6 +62,7 @@ const hemimelia = (type?: FibularType): SceneSpec => ({ soft: none, showResected
 const RIGHT_LEG = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
 /** 骨を切った段階で見せるすき間 (mm)。切った線は脚全体の大きさでは見えないため。推定 */
 const CUT_GAP = 3;
+const MEMBRANE = { kind: "inducedMembrane" as const, side: "L" as const };
 const RING = { kind: "ringFixator" as const, side: "L" as const };
 const CPT_BROKEN: SceneSpec = { fractures: congenitalTibialPseudarthrosis("L", { angle: 14 }), showResected: false, soft: none, jointLigaments: [{ kind: "tibialHamartoma", side: "L" }] };
 const TRANSPORT_RING = { ...RING, transport: true };
@@ -182,6 +185,8 @@ const ao42 = (type: AoShaftType): SceneSpec => ({ soft: none, fractures: ao42Fra
 /** Ahlbäck 分類 (左)。すり減った骨は取り除いて、残った面を黄色で示す */
 const ahlback = (grade: AhlbackGrade): SceneSpec => ({ soft: none, showResected: false, fractures: ahlbackKnee("L", grade) });
 /** 軟骨損傷の ICRS 分類 (左の内側顆)。水色が軟骨 */
+/** 骨髄刺激。傷の場所と断面は ICRS 分類と同じ */
+const marrow = (stage: MicrofractureStage): SceneSpec => ({ soft: none, showResected: false, fractures: [microfracture("L", stage)] });
 const icrs = (grade: IcrsGrade): SceneSpec => ({ soft: none, showResected: false, fractures: [icrsLesion("L", grade)] });
 const ICRS_FOCUS = ["knee_ocd_screw1_entry_L", "mcl_upper2_L", "pcl_femur_L"];
 /** Meyers–McKeever 分類 (左)。骨片の下とうしろの蝶番が見えるように、矢状断で見る */
@@ -1171,6 +1176,53 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Infected nonunion",
       afterLabel: "After transport",
       assumptions: [STEP_ASSUMPTION_EN, "The extent of infected bone and the length removed (40 mm). The fibula is taken to be intact", "The level of the cut, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone", "The gap when the bone has just been cut (3 mm), opened so that the cut can be seen"],
+    },
+  },
+  {
+    id: "tibial-induced-membrane",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "脛骨の骨欠損に対する誘導膜法 (左、マスクレ法)",
+    name_en: "Induced membrane technique for a tibial defect (left, Masquelet)",
+    summary: "感染して付かない骨 (紫) を切除し、すき間に骨セメントを詰める。数週間でセメントのまわりに膜ができる。膜を残してセメントを抜き、その中に移植骨を詰める。",
+    points: [
+      "2 回に分けて行う。1 回目で感染した骨を取り除き、セメントを詰め、骨を固定する。2 回目はふつう 6〜10 週後",
+      "膜は移植した骨を包み、骨が吸収されるのを防いで、血管と骨を作る信号を送るとされる",
+      "17 研究・427 人のまとめでは、骨が付いたのは 90%。ただし合併症は 50%、感染や偽関節での追加の手術は 36% と多い",
+      "手術のあとに感染した例は骨が付きにくい。欠損の長さと付きやすさには、はっきりした関係が見つかっていない",
+    ],
+    groups: [...GROUPS, "foot"],
+    hidden: RIGHT_LEG,
+    focus: SHANK,
+    zoom: 1.9,
+    view: "anterior",
+    measures: [],
+    before: { fractures: tibialBoneTransport("L"), soft: none },
+    after: { fractures: tibialDefectFill("L", "graft"), showResected: false, soft: none, implants: [RING, MEMBRANE] },
+    steps: () => [
+      { fractures: tibialDefectFill("L"), showResected: false, soft: none, implants: [RING] },
+      { fractures: tibialDefectFill("L", "cement"), showResected: false, soft: none, implants: [RING] },
+      { fractures: tibialDefectFill("L", "cement"), showResected: false, soft: none, implants: [RING, MEMBRANE] },
+      { fractures: tibialDefectFill("L"), showResected: false, soft: none, implants: [RING, MEMBRANE] },
+    ],
+    stepLabels: ["感染した骨を切除し、創外固定を付ける", "すき間に骨セメントを詰める", "数週間で、まわりに膜ができる", "膜を残してセメントを抜く (2 回目の手術)", "膜の中に移植骨を詰める"],
+    beforeLabel: "感染性偽関節",
+    afterLabel: "骨移植後",
+    assumptions: [STEP_ASSUMPTION, "感染した骨の範囲と切除する長さ (40 mm)。腓骨は折れていないものとした", "膜の厚さと、骨とのすき間", "セメントと移植骨は、切除した骨と同じ形で描いた。固定は輪の創外固定だが、髄内釘やプレートも使われる"],
+    en: {
+      name: "Induced membrane technique for a tibial defect (left, Masquelet)",
+      summary: "The infected ununited bone (purple) is removed and the gap is filled with bone cement. Within weeks a membrane forms around the cement. The membrane is kept, the cement is taken out, and bone graft is packed inside.",
+      points: [
+        "It takes two operations. The first removes the infected bone, places the cement and stabilizes the leg. The second usually follows after 6 to 10 weeks",
+        "The membrane surrounds the graft and is thought to limit its resorption and supply vessels and signals for bone formation",
+        "In a review of 17 studies and 427 patients, 90% united, but complications were frequent (50%) and 36% needed more surgery for infection or nonunion",
+        "Bone unites less often if infection follows the operation. No clear link has been found between the length of the defect and union",
+      ],
+      steps: ["Remove the infected bone and apply an external fixator", "Fill the gap with bone cement", "A membrane forms around it over several weeks", "Keep the membrane and take out the cement (second operation)", "Pack bone graft inside the membrane"],
+      beforeLabel: "Infected nonunion",
+      afterLabel: "After grafting",
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of infected bone and the length removed (40 mm). The fibula is taken as unbroken", "The thickness of the membrane and its distance from the bone", "Cement and graft are drawn in the shape of the removed bone. A ring fixator is shown, but nails and plates are also used"],
     },
   },
   {
@@ -5936,6 +5988,48 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Normal cartilage",
       afterLabel: "Grade 4: into the bone",
       assumptions: ["The types are shown side by side; they do not follow one another", "The source model has no cartilage, so the outer 4.5 mm of the bone is colored to stand in for it. It is drawn thicker than real cartilage to make the depth easy to see", "The width (about 10 mm) and depth (15, 40, 75 and 125% of the thickness) of the lesions, and the number of cracks", "Sclerosis and edema of the bone beneath, and cartilage that is only softened, are not drawn"],
+    },
+  },
+  {
+    id: "knee-microfracture",
+    category: "surgery",
+    topic: "correction",
+    region: "knee",
+    name_ja: "骨髄刺激法 (マイクロフラクチャー、左膝の内側顆)",
+    name_en: "Microfracture of the medial femoral condyle (left)",
+    summary: "骨まで達した軟骨の傷に、骨に小さな孔をあけて血と骨髄の細胞を呼び込む。体重がかかる内側顆を前額断で拡大した図で、水色が軟骨、茶色が骨。",
+    points: [
+      "傷んだ軟骨を取り除き、縁を垂直に整えてから孔をあける。縁が血のかたまりを保つ",
+      "できるのは線維軟骨で、もとの硝子軟骨より弱い",
+      "短い期間の成績はよいが、だんだん落ちる。2〜4 cm² の傷を平均 10 年以上みたまとめでは、X 線で関節症が進んだ人が 40〜48% いた",
+      "大きな傷では、骨軟骨の移植や軟骨細胞の移植も選択肢になる",
+    ],
+    groups: ["femur"],
+    focus: ICRS_FOCUS,
+    hidden: OCD_HIDDEN,
+    section: { landmark: "knee_ocd_L", plane: "coronal", fill: true },
+    view: "anterior",
+    measures: [],
+    before: marrow("lesion"),
+    steps: () => (["debrided", "holes", "clot"] as const).map(marrow),
+    after: marrow("repair"),
+    stepLabels: ["傷んだ軟骨を取り除き、縁を垂直に整える", "骨に小さな孔をあける", "血のかたまりが傷を埋める", "数か月かけて線維軟骨に変わる"],
+    beforeLabel: "骨まで達した傷",
+    afterLabel: "線維軟骨で埋まった状態",
+    assumptions: [STEP_ASSUMPTION, "傷の幅と、孔の間隔 (3 mm)・深さ (4 mm)・太さ。孔は断面で見えるように、断面の上に並べた", "もとのモデルに軟骨はないので、骨の表面から内側 4.5 mm までを軟骨と見立てて色を付けた。見やすいように実際より厚い", "傷が軟骨の厚さいっぱいまで埋まるとは限らない"],
+    en: {
+      name: "Microfracture of the medial femoral condyle (left)",
+      summary: "For a cartilage lesion that reaches bone, small holes are made in the bone to bring in blood and marrow cells. An enlarged coronal section of the weight-bearing medial condyle: light blue is cartilage and brown is bone.",
+      points: [
+        "Damaged cartilage is removed and the edges are made vertical before the holes are made. The edges hold the blood clot",
+        "The repair tissue is fibrocartilage, which is weaker than the original hyaline cartilage",
+        "Early results are good but decline over time. In a review of lesions of 2 to 4 cm² followed for a mean of 10 years or more, radiographic arthritis progressed in 40% to 48%",
+        "For larger lesions, osteochondral grafting or chondrocyte implantation are other options",
+      ],
+      steps: ["Remove the damaged cartilage and make the edges vertical", "Make small holes in the bone", "A blood clot fills the lesion", "It turns into fibrocartilage over months"],
+      beforeLabel: "Lesion down to bone",
+      afterLabel: "Filled with fibrocartilage",
+      assumptions: [STEP_ASSUMPTION_EN, "The width of the lesion and the spacing (3 mm), depth (4 mm) and width of the holes. The holes are lined up on the section so that they can be seen", "The model has no cartilage, so the outer 4.5 mm of the bone is colored as cartilage. It is thicker than in life to make it visible", "The lesion does not always fill to the full thickness of the cartilage"],
     },
   },
   {

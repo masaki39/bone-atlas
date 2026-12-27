@@ -37,3 +37,20 @@ export function icrsLesion(side: Side, grade: IcrsGrade): FractureSpec {
   const lesions = grade === 0 ? [] : grade === 1 ? [groove(-26, 0.35, depth * 1.6, 0.12), groove(-22.5, 1.6, depth * 0.8, 1.2), groove(-19, 0.35, depth * 1.6, 0.12)] : [groove(-22.5, 5, depth, 0.35)];
   return { bone: `femur_${side}`, osteotomy: "shape", fragments: [...lesions, { planes: [...CORE] }, { planes: SLAB, tint: "#8fc7e8" }, { planes: [] }] };
 }
+
+export type MicrofractureStage = "lesion" | "debrided" | "holes" | "clot" | "repair";
+/** 骨髄刺激 (マイクロフラクチャー) で孔をあける位置 (l。3 mm おき) と深さ (mm)。傷の位置は ICRS 分類と同じ */
+const HOLES = [-25.5, -22.5, -19.5];
+const HOLE_DEPTH = 4;
+/** 傷の中を埋めるものの色 (血のかたまり / 線維軟骨) */
+export const MICROFRACTURE_FILL = { clot: "#b8433a", repair: "#a9cf9a" };
+
+/** 骨髄刺激。lesion: 骨まで達する傷、debrided: 縁を垂直に整えて骨を出す、holes: 骨に孔をあける、clot: 血のかたまり、repair: 線維軟骨 */
+export function microfracture(side: Side, stage: MicrofractureStage): FractureSpec {
+  const base = icrsLesion(side, stage === "lesion" ? 4 : 0);
+  if (stage === "lesion") return base;
+  const pit = (l: number, half: number, deep: number): CutPlane[] => [kneePlane([0, -1, 0], -(BOTTOM + deep)), kneePlane([1, 0, 0], l - half), kneePlane([-1, 0, 0], -l - half)];
+  const fill = stage === "clot" || stage === "repair" ? { tint: MICROFRACTURE_FILL[stage] } : { removed: true };
+  const holes: FragmentSpec[] = stage === "debrided" ? [] : HOLES.map((l) => ({ planes: pit(l, 0.55, ICRS_THICKNESS + HOLE_DEPTH), ...fill }));
+  return { ...base, fragments: [...holes, { planes: pit(-22.5, 5.5, ICRS_THICKNESS), ...fill }, ...base.fragments] };
+}

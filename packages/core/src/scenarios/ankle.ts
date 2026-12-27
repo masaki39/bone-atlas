@@ -1,3 +1,4 @@
+import { lapidus } from "../fracture";
 import { transmetatarsalAmputation } from "../amputation";
 import { torgMetatarsal, type TorgType } from "../fracture";
 import { COUGHLIN, type CoughlinGrade } from "../fracture";
@@ -1443,6 +1444,47 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the angle of the V (70°), the amount of shift (5.5 mm), the amount of bone removed and the direction of the toe", "The direction, length and diameter of the screw are chosen to fit this model", "Trimming the medial corner of the shaft left after the shift is not drawn"],
+    },
+  },
+  {
+    id: "lapidus-arthrodesis",
+    category: "surgery",
+    topic: "fusion",
+    region: "ankle",
+    name_ja: "ラピダス法 (外反母趾、第1足根中足関節の固定、左)",
+    name_en: "Lapidus procedure for hallux valgus (left, first tarsometatarsal fusion)",
+    summary: "第 1 中足骨を、その付け根の関節で外側へ戻し、内側楔状骨と固定する。関節面を薄く削って合わせ、2 本のスクリューで留める。足を上から見た図。",
+    points: [
+      "変形が強いとき、付け根の関節がゆるいとき、骨切りのあとの再発などで選ばれる",
+      "中足骨の回旋も直しやすい。回旋が残ると再発につながるとされる",
+      "骨が付かないことがある。まとめの報告で 5% (537 人)、骨移植とスクリューを使った 1 施設の 182 足では 3%",
+      "骨を削る分だけ中足骨が短くなるので、削る量を少なくし、骨頭が浮き上がらないように合わせる",
+    ],
+    groups: ["foot"],
+    focus: [...TOES_FOCUS, "lisfranc_screw_entry_L"],
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: m("HVA-L", "IMA-L"),
+    before: bunion,
+    after: { ...TOES, fractures: lapidus("L", "closed"), showResected: false, ghost: ["metatarsal1_L", "cuneiform1_L"], implants: [{ kind: "lapidusScrew", side: "L", index: 1 }, { kind: "lapidusScrew", side: "L", index: 2 }] },
+    steps: (_, after) => [{ ...TOES, fractures: lapidus("L", "cut") }, { ...after, ghost: [], implants: [] }],
+    stepLabels: ["付け根の関節面を薄く削る", "中足骨を外側へ戻して合わせ、骨頭の出っ張りを切除する", "2 本のスクリューで固定する"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "関節面を削る厚さと、中足骨を戻す角度 (10°)、母趾の向き", "スクリューの太さ・位置・向き。プレートを使う方法もある", "中足骨の回旋と、外側の軟部組織を緩める手技は描いていない"],
+    en: {
+      name: "Lapidus procedure for hallux valgus (left, first tarsometatarsal fusion)",
+      summary: "The first metatarsal is brought back laterally at the joint at its base and fused to the medial cuneiform. The joint surfaces are trimmed thinly, brought together and held with two screws. The foot is seen from above.",
+      points: [
+        "Chosen for severe deformity, a loose joint at the base of the metatarsal or recurrence after an osteotomy",
+        "It also allows rotation of the metatarsal to be corrected. Remaining rotation is thought to lead to recurrence",
+        "The bones may fail to unite: 5% in a pooled report (537 patients) and 3% of 182 feet at one center that used bone graft and screws",
+        "Trimming shortens the metatarsal, so little bone is removed and the head is kept from riding up",
+      ],
+      steps: ["Trim the joint surfaces at the base thinly", "Bring the metatarsal back laterally and remove the prominence of the head", "Fix with two screws"],
+      beforeLabel: "Before surgery",
+      afterLabel: "After fusion",
+      assumptions: [STEP_ASSUMPTION_EN, "The thickness of bone trimmed, the angle of correction (10°) and the direction of the toe", "The diameter, position and direction of the screws. Plates are also used", "Rotation of the metatarsal and release of the lateral soft tissue are not drawn"],
     },
   },
   {

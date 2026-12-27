@@ -51,6 +51,10 @@ const normalize = (s: string) =>
 export const SEARCH_ALIASES: [names: string[], means: string[]][] = [
   [["apm", "半月板切除", "半月切除", "半月板切除術"], ["半月板部分切除"]],
   [["シンデスモーシス", "syndesmosis"], ["遠位脛腓関節"]],
+  [["マイクロフラクチャー", "マイクロフラクチャ", "microfracture"], ["骨髄刺激"]],
+  [["masquelet", "マスクレ", "マスケレ"], ["誘導膜"]],
+  [["lapidus", "ラピダス", "tmt固定"], ["第1足根中足関節の固定"]],
+  [["girdlestone", "ガードルストーン"], ["骨頭切除術"]],
   [["モザイクプラスティ", "モザイク", "mosaicplasty", "oats"], ["骨軟骨柱移植", "骨軟骨移植"]],
   [["脛骨結節移行", "脛骨粗面移行", "エルムスリー", "fulkerson"], ["脛骨粗面の移行"]],
   [["骨端線閉鎖術", "骨端線閉鎖", "エピフィジオデーシス"], ["骨端線の成長抑制"]],
@@ -468,6 +472,7 @@ const MORE_LINKS: Record<string, string[]> = {
   "hip-dislocation-reduction": ["femoral-head-fracture", "acetabular-posterior-wall-fracture"],
   "tibial-exchange-nailing": ["tibial-shaft-nonunion"],
   "tibial-bone-transport": ["tibial-shaft-nonunion"],
+  "tibial-induced-membrane": ["tibial-shaft-nonunion"],
   "unicompartmental-knee-arthroplasty": ["knee-osteoarthritis", "knee-osteonecrosis"],
   "tubercle-ossicle-excision": ["osgood-schlatter"],
   "proximal-tibial-physeal-pinning": ["proximal-tibial-physeal-fracture", "salter-harris-classification"],
