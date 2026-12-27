@@ -58,6 +58,15 @@ for (const mode of ["deck", "scroll"]) {
   }
   check(shown === 9, `${mode}: ${shown} of 9 are drawn when they come on screen, the first one again at the end`);
   check((await alive(page)) <= 6, `${mode}: ${await alive(page)} viewers are kept`);
+  if (mode === "scroll") {
+    const at = () => page.evaluate(() => [scrollY, document.querySelector("bone-atlas").viewer.camera.position.z]);
+    const [y, z] = await at();
+    await page.mouse.move(450, 200);
+    await page.mouse.wheel(0, 200);
+    await page.waitForTimeout(500);
+    const [y1, z1] = await at();
+    check(y1 > y && Math.abs(z1 - z) < 0.01, "scroll: the wheel over the picture scrolls the page");
+  }
   check(!errors.length, `${mode}: no errors ${errors.slice(0, 2).join(" / ")}`);
   await page.close();
 }

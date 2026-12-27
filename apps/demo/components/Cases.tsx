@@ -702,7 +702,8 @@ export function Cases() {
           <ul className="legend muted small" aria-label={t("What the colors mean", "色の意味")}>
             {legend.map((x) => (
               <li key={x.name.en}>
-                {x.colors.map((c) => <i key={c} style={{ background: c }} />)}
+                {/* 椎間板の信号の段階のように、濃淡で何色もあるものは一部だけ */}
+                {x.colors.slice(0, 4).map((c) => <i key={c} style={{ background: c }} />)}
                 {x.name[locale]}
               </li>
             ))}

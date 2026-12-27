@@ -196,7 +196,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   tibialRegenerate: { e8b878: ["New bone in the gap", "すき間にできる新しい骨"], f0c98a: ["Matured new bone", "成熟した新しい骨"] },
   trochlearTape: ["Tapes", "テープ"],
   // 足関節・足
-  achilles: { a8483f: ["Calf muscles", "ふくらはぎの筋"], "*": ["Achilles tendon", "アキレス腱"] },
+  achilles: { a8483f: ["Calf muscles", "ふくらはぎの筋"], eadfc4: ["Calcification in the tendon", "腱の中の石灰化"], "*": ["Achilles tendon", "アキレス腱"] },
   heelBursa: ["Inflamed bursa", "炎症を起こした滑液包"],
   aitfl: ["Anterior inferior tibiofibular ligament", "前下脛腓靱帯"],
   lateralAnkle: ["Lateral ankle ligaments", "足関節の外側の靱帯"],

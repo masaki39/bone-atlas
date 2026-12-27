@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `<bone-atlas>` no longer keeps a long page from scrolling: the wheel and a vertical swipe scroll the page; Ctrl or ⌘ + wheel and a pinch zoom.
 - `<bone-atlas>` loads when it comes near the screen and plays when it is seen, so a case on a hidden slide starts when the slide opens and plays again on the next visit. At most six viewers are kept, so a page can hold any number of cases (before, more than about 16 broke the first ones). `element.viewer` is undefined until then.
 - `<bone-atlas>` shows a picture of every stage when the browser has no WebGL.
 - `caseLegend(scenario)`: what each color in a case stands for, in English and Japanese. Records and `/data/cases/<id>.json` have it as `legend`, and the case pages show it under the summary. `viewer.drawnColors()` lists the parts and colors on screen.
