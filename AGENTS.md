@@ -93,6 +93,7 @@
 | `roots.ts` / `three/roots.ts` | 神経根の高位と通り道 (骨を避ける純関数) / 描画とヘルニアによる圧迫 (`soft.roots`) |
 | `softBlend.ts` | 2 つの状態の間の軟部組織 (現れるものは 0 から大きくし、無くなるものは薄れさせる)。新しい種類の軟部組織を足すときはここにも足す |
 | `legend.ts` / `legendColors.ts` | 図の色の意味 (`caseLegend`。JSON の `legend` と症例ページの要約の下)。色と部品の名前は `legend.ts` に手で書き、どの症例に何色が出るかは `pnpm legend` が描いて集める |
+| `lineLegend.ts` | 作図の線 (`overlays`) の色の意味。`three/overlays.ts` に線を足す・色を変えるときは、ここも直す (テストが合っているか確かめる) |
 | `record.ts` | 症例を JSON で渡せる形にする純関数 (`scenarioRecord`) |
 | `element.ts` / `cdn.ts` | `<bone-atlas case="…">` 要素 / `cdn/bone-atlas.js` の入口 |
 | `estimates.ts` | シナリオの状態から、図示のために決めた値を拾って推定値の文にする (全シナリオに自動で付く) |

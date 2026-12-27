@@ -97,8 +97,19 @@ export function interbodySteps(before: SceneSpec, after: SceneSpec, joints: stri
   };
   const steps = [excised, opened, ...placed.map((n): SceneSpec => ({ ...opened, implants: after.implants!.slice(0, n) }))];
   if (!after.cuts?.length) return steps;
+  // 片側だけ骨を切る手術 (TLIF) では、反対側の根は椎間が広がるまで圧迫されたまま
+  const sides = new Set(after.cuts.map((c) => ("side" in c ? c.side : undefined)));
+  const [side] = sides;
+  const roots =
+    sides.size === 1 && side
+      ? after.soft?.roots?.flatMap((r) => {
+          const was = before.soft?.roots?.find((b) => b.root === r.root && b.compressed && !b.side);
+          return was && !r.side ? [{ ...r, side, label: side === "L" }, { ...was, side: side === "L" ? ("R" as const) : ("L" as const), label: side === "R" }] : [r];
+        })
+      : after.soft?.roots;
+  excised.soft = { ...excised.soft, roots };
   // 骨を切除した時点では椎間板はまだある
-  return [{ ...excised, soft: { ...after.soft, degenerated: before.soft?.degenerated } }, ...steps];
+  return [{ ...excised, soft: { ...after.soft, roots, degenerated: before.soft?.degenerated } }, ...steps];
 }
 
 /**

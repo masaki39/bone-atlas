@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { caseLegend, LEGEND_CASES, LEGEND_PARTS, legendName } from "../src/legend";
 import { LEGEND_COLORS } from "../src/legendColors";
+import { LINE_LEGEND } from "../src/lineLegend";
 import { SCENARIO_BY_ID, SCENARIOS } from "../src/scenarios";
+import type { OverlayKind } from "../src/scene";
+import { AtlasViewer } from "../src/three/viewer";
+import { atlas } from "./helpers";
 
 const rows = Object.entries(LEGEND_COLORS).map(([id, keys]) => ({ id, pairs: keys.split(" ").map((k) => k.split(":")) }));
 
@@ -23,9 +27,20 @@ describe("図の色の説明", () => {
   it("1 つの症例の中で、同じ色や同じ名前を 2 度出さない", () => {
     for (const s of SCENARIOS) {
       const items = caseLegend(s);
-      const colors = items.flatMap((x) => x.colors);
-      expect(new Set(colors).size, s.id).toBe(colors.length);
+      for (const line of [undefined, true]) {
+        const colors = items.filter((x) => x.line === line).flatMap((x) => x.colors);
+        expect(new Set(colors).size, s.id).toBe(colors.length);
+      }
       for (const l of ["en", "ja"] as const) expect(new Set(items.map((x) => x.name[l])).size, `${s.id} ${items.map((x) => x.name[l])}`).toBe(items.length);
+    }
+  });
+
+  it("作図の線の色が、描いている色と過不足なく合う", () => {
+    for (const kind of Object.keys(LINE_LEGEND) as OverlayKind[]) {
+      const drawn = new Set<string>();
+      const viewer = { atlas, locale: "en", lookup: () => [0, 0, 0], addLabel: () => {}, addOverlay: (_: string, __: unknown, o: { color: number }) => drawn.add(o.color.toString(16).padStart(6, "0")) };
+      (AtlasViewer.prototype as unknown as { addSceneOverlay: (this: unknown, k: OverlayKind) => void }).addSceneOverlay.call(viewer, kind);
+      expect(LINE_LEGEND[kind].map(([c]) => c).sort(), kind).toEqual([...drawn].sort());
     }
   });
 });

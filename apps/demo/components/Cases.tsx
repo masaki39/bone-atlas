@@ -734,7 +734,7 @@ export function Cases() {
             {legend.map((x) => (
               <li key={x.name.en}>
                 {/* 椎間板の信号の段階のように、濃淡で何色もあるものは一部だけ */}
-                {x.colors.slice(0, 4).map((c) => <i key={c} style={{ background: c }} />)}
+                {x.colors.slice(0, 4).map((c) => <i key={c} className={x.line && "line"} style={{ background: c }} />)}
                 {x.name[locale]}
               </li>
             ))}
