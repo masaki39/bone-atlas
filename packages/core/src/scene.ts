@@ -181,8 +181,8 @@ export interface FractureSpec {
   /** 関節面のすり減り。center を中心とする半径 radius の球 (すり減らす相手の骨頭) の内側に入る面を、dir の向きへ球の面まで後退させる。near の範囲の点だけに効く */
   hollow?: { center: [number, number, number]; radius: number; dir: [number, number, number]; near: { center: [number, number, number]; radius: number }; amount: number };
   fragments: FragmentSpec[];
-  /** 骨折ではなく骨切り (推定値の書き方だけが変わる) */
-  osteotomy?: boolean;
+  /** 骨折ではなく骨切り (推定値の書き方が変わり、まだ動いていない骨片の境目に赤い線を引く)。"shape": 図を作るために分けただけで、切った線を引かない。"cut": 動きにかかわらず、はじめの骨片の切り口の縁に引く (除いた分だけ寄せて、つながって見える骨) */
+  osteotomy?: boolean | "shape" | "cut";
 }
 
 // ------------------------------------------------------------ 軟部組織・靱帯骨化

@@ -15,7 +15,7 @@ export const about = {
     url: "https://creativecommons.org/licenses/by/4.0/",
     credit: [`bone-atlas (${SITE}), CC BY 4.0`, "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"],
   },
-  notice: "Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values listed in `estimates` have no source. `references` (in Japanese) records how each fact was checked: `status` is full-text, partly, excerpt (abstract or search excerpt only), unverified or estimate.",
+  notice: "Developed by AI and may contain errors. Schematic for teaching: not for diagnosis or surgical planning. Values listed in `estimates` have no source. `references` (Japanese, with English in `en`) records how each fact was checked: `status` is full-text, partly, excerpt (abstract or search excerpt only), unverified or estimate.",
   repository: REPO_URL,
 };
 

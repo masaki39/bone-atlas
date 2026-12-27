@@ -60,7 +60,7 @@ const bends = (s: SceneSpec) =>
   Object.values(s.pose?.joints ?? {}).some((j) => j?.flexion || j?.lateralBend || j?.axialRotation);
 
 /** 前と後の状態で、図示のために決めた量の説明 (なければ undefined)。同じ値の高位はまとめ、前後で違う値は「前 → 後」と書く。 */
-export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Locale): string | undefined {
+export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Locale, surgery = true): string | undefined {
   const ja = locale === "ja";
   const [a, b] = [values(before), values(after)];
   const parts: string[] = [];
@@ -76,9 +76,11 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   if (limbs.some((x) => x.bend?.angle || x.bow?.angle || x.turn?.angle || x.tether?.amount || x.twist?.angle || x.waist?.amount || x.neck?.angle)) parts.push(ja ? "骨の曲がりの角度と範囲" : "angle and extent of the bend in the bone");
   if (limbs.some((x) => x.shrink)) parts.push(ja ? "骨の大きさの割合" : "how much smaller the bones are");
   if (limbs.some((x) => x.stretch?.amount)) parts.push(ja ? "骨の長さの差と、長さを変えた範囲" : "difference in bone length and where the length is changed");
-  if (moved.some((x) => x.osteotomy)) parts.push(ja ? "骨切り線の位置と開く角度" : "position of the osteotomy and its opening angle");
+  const sawn = (x: (typeof limbs)[number]) => surgery && (x.osteotomy === true || x.osteotomy === "cut") && x.fragments.filter((f) => !f.removed && !f.whole).length > 1;
+  if (moved.some(sawn)) parts.push(ja ? "骨切り線の位置と開く角度" : "position of the osteotomy and its opening angle");
   // どの骨も割れていなければ、骨折ではなく関節の動き
   const broken = limbs.some((x) => x.fragments.some((f) => f.planes.length));
+  if (!moved.some(sawn) && moved.some((x) => x.osteotomy)) parts.push(ja ? "骨がずれる・傾く・回る量" : "how far the bones are shifted, tilted or turned");
   if (moved.some((x) => !x.osteotomy)) parts.push(broken ? (ja ? "骨折線の位置と骨片のずれ" : "position of the fracture lines and displacement of the fragments") : ja ? "関節の動きやずれの量" : "amount of joint motion or displacement");
   for (const kind of Object.keys(NAME) as Kind[]) {
     const { unit, signed } = NAME[kind];

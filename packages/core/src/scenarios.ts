@@ -1,6 +1,7 @@
 import { vertebraRange } from "./anatomy";
 import { levelMeasures, MEASURE_BY_ID, type MeasureDef } from "./measures";
 import { changeKyphosis, changeLordosis, discHeight, mergePoses, scoliosis, spondylolisthesis, tiltPelvis, type Pose } from "./pose";
+import { FOOT_BONES, HAND_BONES } from "./fracture";
 import { DEFAULT_LOCALE, type Locale, type Localized } from "./i18n";
 import { resectedAt, ALL, both, CERVICAL, cervicalFusion, fusion, fixationSteps, interbodySteps, L, laminoplastySteps, LUMBAR, m, MIDSAGITTAL, osteotomySteps, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioCategory, type ScenarioDef, type ScenarioRegion, type ScenarioTopic, type ScenarioView, withStructures } from "./scenarioKit";
 import { bilateralRods, bilateralScrews, type CutSpec, type ImplantSpec, type SceneSpec, type SectionSpec } from "./scene";
@@ -1002,7 +1003,7 @@ const DEFS: ScenarioDef[] = [
       arrows: [{ joint: "L4", approach: "posteriorBilateral" }],
     },
     steps: (before, after) => resectedAt(0, interbodySteps(before, after, ["L4"], [1])),
-    stepLabels: ["椎弓の下部と両側の椎間関節を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "スクリューとロッドで固定"],
+    stepLabels: ["椎弓の下部と、両側の椎間関節の内側を切除", "椎間板を切除", "椎間を広げて、すべりを整復", "ケージを 2 個挿入", "スクリューとロッドで固定"],
     beforeLabel: "変性すべり",
     afterLabel: "PLIF 後",
     assumptions: [STEP_ASSUMPTION, ROOT_ASSUMPTION, "残す頭側の椎弓の高さ (下終板から椎体高の 28% より上)"],
@@ -1300,16 +1301,16 @@ const DEFS: ScenarioDef[] = [
       { ...after, pose: early(42) },
     ],
     stepLabels: ["カーブの上と下の椎骨だけにスクリューを入れる", "皮膚の下にロッドを通し、上下を引き離して矯正する", "体の外から磁石で、少しずつロッドを伸ばす"],
-    beforeLabel: "Cobb 56°",
+    beforeLabel: "手術前",
     afterLabel: "数年後",
-    assumptions: [STEP_ASSUMPTION, "戻る角度 (56° → 42° → 34°)", "ロッドの通り道と、筒の太さ (9 mm)・長さ (70 mm)・位置", "大人の骨の形で描いている。椎骨の成長と、胸郭は描いていない", "凹側 (左) に 1 本だけ入れた形。左右に 2 本入れることも多い"],
+    assumptions: [STEP_ASSUMPTION, "戻る角度 (図の計測で 53.5° → 40.1° → 32.6°)", "ロッドの通り道と、筒の太さ (9 mm)・長さ (70 mm)・位置", "大人の骨の形で描いている。椎骨の成長と、胸郭は描いていない", "凹側 (左) に 1 本だけ入れた形。左右に 2 本入れることも多い"],
     en: { name: "Growing rods for early-onset scoliosis (magnetically controlled)", summary: "Corrects scoliosis that begins before age 10 without fusing the spine, so that it can keep growing. A rod fixed only at the top and bottom of the curve is lengthened little by little through a housing (the part a magnet extends). Seen from behind.", points: [
         "A long fusion at a young age stunts the chest and lungs and can lead to respiratory failure, so fusion is delayed until growth is nearly over",
         "Only the two ends are fixed to bone and the spine between is left untouched. Exposing it tends to make it fuse and stop lengthening",
         "Traditional rods need an operation about every 6 months. Magnetic rods are lengthened from outside the body in clinic about every 2–3 months",
         "In a pooled report of 504 patients the mean curve went from 68° to 37°, and T1–S1 grew by 27 mm",
         "Complications are common: about 42% in a pooled analysis of magnetic rods. They include loosening at the anchors, rod breakage and failure to lengthen. About 1 in 4 needed an unplanned reoperation",
-      ], steps: ["Insert screws only at the top and bottom of the curve", "Pass the rod under the skin and distract the ends to correct the curve", "Lengthen the rod little by little with a magnet outside the body"], beforeLabel: "Cobb 56°", afterLabel: "Years later", assumptions: [STEP_ASSUMPTION_EN, "The correction (56° → 42° → 34°)", "The path of the rod and the diameter (9 mm), length (70 mm) and position of the housing", "Drawn with adult bones. Growth of the vertebrae and the rib cage are not drawn", "A single rod on the concave (left) side. Two rods are also commonly used"] },
+      ], steps: ["Insert screws only at the top and bottom of the curve", "Pass the rod under the skin and distract the ends to correct the curve", "Lengthen the rod little by little with a magnet outside the body"], beforeLabel: "Before surgery", afterLabel: "Years later", assumptions: [STEP_ASSUMPTION_EN, "The correction (53.5° → 40.1° → 32.6°, measured on the figure)", "The path of the rod and the diameter (9 mm), length (70 mm) and position of the housing", "Drawn with adult bones. Growth of the vertebrae and the rib cage are not drawn", "A single rod on the concave (left) side. Two rods are also commonly used"] },
   },
   {
     id: "vertebral-body-tethering",
@@ -1652,16 +1653,31 @@ const DEFS: ScenarioDef[] = [
   ...UPPER_CERVICAL,
 ];
 
+const OTHER_LIMB: Partial<Record<ScenarioRegion, string[]>> = (() => {
+  const arm = ["humerus", "ulna", "radius", ...HAND_BONES].map((b) => `${b}_R`);
+  const leg = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+  return { shoulder: arm, elbow: arm, wrist: arm, knee: leg, ankle: leg };
+})();
+
+/** 左から見る四肢の症例では、うしろに重なって左の骨と見分けにくい右の手足を隠す (右を使う症例は除く) */
+function hiddenBones(d: ScenarioDef, steps?: SceneSpec[]): string[] | undefined {
+  const other = d.view === "left" ? OTHER_LIMB[d.region] : undefined;
+  if (!other || /_R"|"R"/.test(JSON.stringify([d.focus, d.before, steps, d.after]))) return d.hidden;
+  return [...new Set([...(d.hidden ?? []), ...other])];
+}
+
 function toScenario(d: ScenarioDef): Scenario {
   const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, stepLabels, steps, en: enText, ...rest } = d;
   const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }), ...(stepLabels && { steps: stepLabels }) };
   const en = enText ?? SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
   // 個別に書いた推定値のあとに、状態の定義から拾った量を足す
   const withEstimates = (t: ScenarioText, locale: Locale): ScenarioText => {
-    const added = [restingSlipNote(d.measures, locale), drawnEstimate(d.before, d.after, locale)].filter((x) => x !== undefined);
+    const added = [restingSlipNote(d.measures, locale), drawnEstimate(d.before, d.after, locale, d.category === "surgery")].filter((x) => x !== undefined);
     return added.length ? { ...t, assumptions: [...(t.assumptions ?? []), ...added] } : t;
   };
-  return { ...rest, ...(steps && { steps: steps(d.before, d.after) }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
+  const between = steps?.(d.before, d.after);
+  const hidden = hiddenBones(d, between);
+  return { ...rest, ...(hidden && { hidden }), ...(between && { steps: between }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
 }
 
 /** The built-in scenarios. */

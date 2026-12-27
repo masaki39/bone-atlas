@@ -290,11 +290,12 @@ export function cutSolid(
   };
   walk(whole, tree);
 
-  const groups = new Map<PieceLabel, { pos: number[]; nor: number[] }>();
+  const groups = new Map<PieceLabel, { pos: number[]; nor: number[]; cap: boolean[] }>();
   const push = (label: PieceLabel, s: Soup, t: number) => {
     let g = groups.get(label);
-    if (!g) groups.set(label, (g = { pos: [], nor: [] }));
+    if (!g) groups.set(label, (g = { pos: [], nor: [], cap: [] }));
     copy(g, s, t * 9);
+    g.cap.push(s.cap[t]);
   };
   /** 切り口の三角形が平面に乗っているとき、その向こう側 (法線の向き) が表側なら 1、裏側なら -1。乗っていなければ 0 */
   const facing = (s: Soup, t: number, p: Plane): number => {
@@ -356,9 +357,31 @@ export function cutSolid(
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.Float32BufferAttribute(g.pos, 3));
     geom.setAttribute("normal", new THREE.Float32BufferAttribute(g.nor, 3));
+    geom.userData.cap = g.cap;
     out.set(label, geom);
   }
   return out;
+}
+
+/** 2 つの部分に分かれた骨の表面の境目 (切った線)。外へ 0.25 mm 浮かせた線分の列 (6 個ずつ)。切り口の中の線は含めない。b を省くと、a の表面の縁のすべて */
+export function cutLine(a: THREE.BufferGeometry, b?: THREE.BufferGeometry): number[] {
+  const rim = (g: THREE.BufferGeometry) => {
+    const [pos, nor] = [g.getAttribute("position").array, g.getAttribute("normal").array];
+    const out = new Map<string, number[]>();
+    const cap: boolean[] = g.userData.cap ?? [];
+    for (let t = 0; t < pos.length / 9; t++) {
+      if (cap[t]) continue;
+      for (let i = 0; i < 3; i++) {
+        const [p, q] = [t * 9 + i * 3, t * 9 + ((i + 1) % 3) * 3];
+        const key = [p, q].map((o) => [0, 1, 2].map((k) => Math.round(pos[o + k] * 500)).join()).sort().join("|");
+        if (out.has(key)) out.delete(key); // 表面の三角形 2 つが分け合う辺は境目ではない
+        else out.set(key, [p, q].flatMap((o) => [0, 1, 2].map((k) => pos[o + k] + 0.25 * nor[o + k])));
+      }
+    }
+    return out;
+  };
+  const other = b && rim(b);
+  return [...rim(a)].flatMap(([key, seg]) => (!other || other.has(key) ? seg : []));
 }
 
 /**

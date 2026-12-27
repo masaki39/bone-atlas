@@ -35,5 +35,5 @@ export function icrsLesion(side: Side, grade: IcrsGrade): FractureSpec {
     return { planes: [kneePlane([0, -1, 0], -(BOTTOM + deep)), kneePlane([1 / c, -slope / c, 0], (l - half - slope * BOTTOM) / c), kneePlane([-1 / c, -slope / c, 0], (-l - half - slope * BOTTOM) / c)], removed: true };
   };
   const lesions = grade === 0 ? [] : grade === 1 ? [groove(-26, 0.35, depth * 1.6, 0.12), groove(-22.5, 1.6, depth * 0.8, 1.2), groove(-19, 0.35, depth * 1.6, 0.12)] : [groove(-22.5, 5, depth, 0.35)];
-  return { bone: `femur_${side}`, osteotomy: true, fragments: [...lesions, { planes: [...CORE] }, { planes: SLAB, tint: "#8fc7e8" }, { planes: [] }] };
+  return { bone: `femur_${side}`, osteotomy: "shape", fragments: [...lesions, { planes: [...CORE] }, { planes: SLAB, tint: "#8fc7e8" }, { planes: [] }] };
 }

@@ -46,7 +46,7 @@ const styloidBroken: SceneSpec = { soft: none, fractures: [radialStyloidFracture
 const BARTON_FOCUS = ["volar_plate2_L", "ulnar_styloid_L", "volar_peg1_L", "volar_peg4_tip_L"];
 const VOLAR_PLATING: SceneSpec["implants"] = [{ kind: "volarPlate", side: "L" }, { kind: "volarPegs", side: "L" }];
 /** 変形治癒した橈骨遠位端 (closed: 1) と、くさびを開いて矯正した形 (0) */
-const malunited = (closed: number): SceneSpec => ({ fractures: distalRadiusMalunion("L", closed), showResected: false, soft: none, overlays: OVERLAYS });
+const malunited = (closed: number, cut = false): SceneSpec => ({ fractures: distalRadiusMalunion("L", closed, cut), showResected: false, soft: none, overlays: OVERLAYS });
 
 /** マーデルング変形。tight: Vickers 靱帯が残る。corrected: ドーム状に切って戻した角度 */
 const madelungScene = (corrected: number | null, tight = false): SceneSpec => ({ fractures: madelung("L", corrected), soft: none, overlays: OVERLAYS, ...(tight && { jointLigaments: [{ kind: "vickers", side: "L" }] }) });
@@ -1399,7 +1399,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     measures: m("VT-L", "RI-L", "UV-L"),
     before: malunited(1),
     after: { ...malunited(0), ghost: ["radius_L"], implants: [{ kind: "volarPlate", side: "L" }, { kind: "volarPegs", side: "L" }, { kind: "radiusWedgeGraft", side: "L" }] },
-    steps: (_, after) => [malunited(0.9), malunited(0), { ...after, implants: after.implants!.slice(0, 2) }],
+    steps: (_, after) => [malunited(1, true), malunited(0), { ...after, implants: after.implants!.slice(0, 2) }],
     stepLabels: ["変形して癒合した所で橈骨を切る", "背側を開き、関節面の傾きと長さを戻す", "掌側にロッキングプレートを当てて固定する", "開いた所に骨を入れる"],
     beforeLabel: "手術前",
     afterLabel: "手術後",

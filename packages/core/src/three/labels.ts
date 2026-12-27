@@ -35,9 +35,9 @@ function clampSpan(start: number, size: number, total: number, p: number, l: Lab
   return s + Math.min(0, p + slack) + Math.max(0, p - total - slack);
 }
 
-/** 各ラベルの左上の座標 (px)。先にあるものほど元の位置に残る。 */
-export function layoutLabels(labels: LabelBox[], width: number, height: number): { left: number; top: number }[] {
-  const placed: { left: number; top: number; w: number; h: number }[] = [];
+/** 各ラベルの左上の座標 (px)。先にあるものほど元の位置に残る。taken: 図にあとから書く文字など、ラベルを置かない範囲 */
+export function layoutLabels(labels: LabelBox[], width: number, height: number, taken: { left: number; top: number; w: number; h: number }[] = []): { left: number; top: number }[] {
+  const placed = [...taken];
   return labels.map((l) => {
     const left = clampSpan(l.x - l.cx * l.w, l.w, width, l.x, l);
     const top0 = clampSpan(l.y - l.cy * l.h, l.h, height, l.y, l);

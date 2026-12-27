@@ -4,6 +4,11 @@ import { layoutLabels, type LabelBox } from "../src/three/labels";
 const box = (o: Partial<LabelBox>): LabelBox => ({ x: 100, y: 100, w: 60, h: 20, cx: 0.5, cy: 0.5, avoid: true, ...o });
 
 describe("layoutLabels", () => {
+  it("あとから文字を書く範囲を空ける", () => {
+    const [a] = layoutLabels([box({ x: 40, y: 12, avoid: true })], 400, 300, [{ left: 0, top: 0, w: 200, h: 30 }]);
+    expect(a.top).toBeGreaterThanOrEqual(30);
+  });
+
   it("leaves a label that fits where it is", () => {
     expect(layoutLabels([box({})], 400, 300)).toEqual([{ left: 70, top: 90 }]);
   });

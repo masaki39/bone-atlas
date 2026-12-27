@@ -992,7 +992,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     region: "hip",
     name_ja: "大腿骨の前捻の過大 (左)",
     name_en: "Excessive femoral anteversion (left)",
-    summary: "大腿骨が長軸のまわりに強くねじれ、骨頭を臼蓋に正しく向けると、膝と足が内側を向く。右脚は正常の向き。",
+    summary: "大腿骨が長軸のまわりに強くねじれ、骨頭を臼蓋に正しく向けると、膝が内側を向き、足先の開きも減る。右脚は正常の向き。",
     points: [
       "前捻角は、大腿骨を長軸に沿って見たとき、膝の横軸に対して頸部が前を向く角度。成人の正常は 5〜20° とされる",
       "生まれたときは大きく、成長とともに減る。子どもの内股の多くは自然に良くなり、装具や靴で早まる証拠は乏しい",
@@ -1011,7 +1011,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["ねじれを増やした量 (25°) と、ねじれが起こる範囲 (骨幹の全体に均等)", "前捻角は、CT で使う大腿骨顆部のうしろの縁ではなく、内外の上顆を結ぶ線から測った"],
     en: {
       name: "Excessive femoral anteversion (left)",
-      summary: "The femur is twisted strongly about its long axis. With the head seated properly in the socket, the knee and foot point inwards. The right leg shows the normal direction.",
+      summary: "The femur is twisted strongly about its long axis. With the head seated properly in the socket, the knee points inwards and the foot turns out less than normal. The right leg shows the normal direction.",
       points: [
         "Anteversion is the angle by which the femoral neck points forward from the transverse axis of the knee, seen along the femur. Normal in adults is taken as 5–20°",
         "It is large at birth and decreases with growth. Most in-toeing in children improves by itself, and there is little evidence that braces or shoes speed this up",
@@ -1031,7 +1031,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     region: "hip",
     name_ja: "大腿骨の減捻骨切り術 (左、髄内釘)",
     name_en: "Femoral derotation osteotomy (left, intramedullary nail)",
-    summary: "骨幹を横に切り、膝から下を外へ回して前捻を減らし、髄内釘と横止めスクリューで回旋を止める。",
+    summary: "骨幹を横に切り、切った所から下を外へ回して前捻を減らし、髄内釘と横止めスクリューで回旋を止める。",
     points: [
       "前捻が大きく、症状が運動療法で良くならないときに考える。膝蓋骨の不安定に対する手術の目安は 20〜30° と報告によって幅がある",
       "膝蓋骨の不安定に対する総説 (325 膝) では、直した角度は 14〜29°、再脱臼は 0.3%、骨切りやインプラントの合併症は 1.2% だった",
@@ -1049,13 +1049,13 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       { ...after, implants: [] },
     ],
     after: { soft: none, ghost: ["femur_L"], fractures: femoralTorsion("L", { excess: 25, correction: 21 }), implants: [{ kind: "femoralShaftNail", side: "L" }, ...([1, 2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))] },
-    stepLabels: ["骨幹を横に切る", "膝から下を外へ回す", "髄内釘を通して横止めする"],
+    stepLabels: ["骨幹を横に切る", "切った所から下を外へ回す", "髄内釘を通して横止めする"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
     assumptions: [STEP_ASSUMPTION, "ねじれを増やした量 (25°) と、直す角度 (21°)、骨を切る高さ", "髄内釘の長さ・太さと横止めの位置は、このモデルの骨に合わせて決めた値"],
     en: {
       name: "Femoral derotation osteotomy (left, intramedullary nail)",
-      summary: "The shaft is cut across, everything from the knee down is turned outwards to reduce the anteversion, and a locked nail holds the rotation.",
+      summary: "The shaft is cut across, everything below the cut is turned outwards to reduce the anteversion, and a locked nail holds the rotation.",
       points: [
         "Considered when anteversion is large and symptoms do not respond to exercise therapy. For patellar instability, reported thresholds vary between 20° and 30°",
         "In a review of 325 knees with patellar instability, the correction was 14–29°, 0.3% dislocated again and 1.2% had implant or osteotomy-related complications",
@@ -1063,7 +1063,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
         "The cut can be made at the trochanters, in the shaft or above the knee. It is made above the knee when knee valgus is corrected as well",
         "If the tibia is twisted strongly outwards, correcting only the femur turns the foot out too far, so a tibial osteotomy is considered as well",
       ],
-      steps: ["Cut the shaft across", "Turn the limb outwards from the knee down", "Pass a nail and lock it"],
+      steps: ["Cut the shaft across", "Turn everything below the cut outwards", "Pass a nail and lock it"],
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The added twist (25°), the correction (21°) and the level of the cut", "The length and diameter of the nail and the position of the locking screws are chosen to fit this model"],
@@ -1437,7 +1437,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     region: "hip",
     name_ja: "大腿骨頭の圧迫除去術 (core decompression、左)",
     name_en: "Core decompression of the femoral head (left)",
-    summary: "つぶれる前の大腿骨頭壊死症で、大転子の下の外側から壊死部へ細い孔をあけ、骨の中の圧を下げて血の通いを促す。骨を半透明にして、前から見た図。",
+    summary: "つぶれる前の大腿骨頭壊死症で、大転子の下の外側から壊死部へ細い孔をあけ、骨の中の圧を下げて血の通いを促す。灰色の筒があけた孔で、金属ではない。骨を半透明にして、前から見た図。",
     points: [
       "骨頭がつぶれる前に行う。つぶれたあとは効きにくい",
       "太い孔を 1 本あける方法と、直径 3〜4 mm の細い孔を何本かあける方法がある。図は細い孔 3 本",
@@ -1456,7 +1456,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     assumptions: ["壊死の広さと形", "孔の本数 (3 本)・太さ (4 mm)・入口・向きと、骨頭の面の 5 mm 手前で止めること", "骨移植や骨髄の注入は描いていない"],
     en: {
       name: "Core decompression of the femoral head (left)",
-      summary: "In osteonecrosis before collapse, narrow channels are drilled from the outer side below the greater trochanter into the dead bone, to lower the pressure inside the bone and help blood return. Seen from the front with translucent bone.",
+      summary: "In osteonecrosis before collapse, narrow channels are drilled from the outer side below the greater trochanter into the dead bone, to lower the pressure inside the bone and help blood return. The gray cylinders are the drilled channels, not metal. Seen from the front with translucent bone.",
       points: [
         "It is done before the head collapses. It works poorly afterwards",
         "One wide channel or several narrow ones 3–4 mm across can be drilled. Three narrow ones are shown",
@@ -1548,7 +1548,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       ghost: ["hip_L"],
       implants: ([1, 2, 3] as const).map((index) => ({ kind: "paoScrew", side: "L", index })),
     },
-    steps: (before, after) => [{ ...before, fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA, correction: 3 })] }, { ...after, ghost: [], implants: [] }],
+    steps: (before, after) => [{ ...before, fractures: [acetabularDysplasia("L", { dysplasia: DYSPLASIA, correction: 0 })] }, { ...after, ghost: [], implants: [] }],
     stepLabels: ["坐骨・恥骨・腸骨・後柱を順に切り、骨片を動くようにする", "骨片を外側へ倒して骨頭を覆う", "腸骨稜から 3 本のスクリューで固定する"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
@@ -2814,7 +2814,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     measures: [],
     before: DDH(DDH_SHIFT),
     after: { ...SALTER(20, [...SALTER_GRAFT, { kind: "salterWire", side: "L", index: 1 }, { kind: "salterWire", side: "L", index: 2 }]), ghost: ["hip_L"] },
-    steps: () => [DDH({}), SALTER(2), SALTER(20, SALTER_GRAFT)],
+    steps: () => [DDH({}), SALTER(0), SALTER(20, SALTER_GRAFT)],
     stepLabels: ["関節包を開き、骨頭を寛骨臼へ戻す", "坐骨切痕から下前腸骨棘のすぐ上へ、腸骨を横に切る", "寛骨臼を前と外側へ倒し、開いた所にくさび形の骨を入れる", "腸骨稜から 2 本の鋼線を通して留める"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
