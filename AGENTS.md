@@ -123,6 +123,7 @@ pnpm check             # test・typecheck・next build・site:build・cdn:build 
 pnpm shots [id ...]    # シナリオの前後を並べた画像 (site:build のあとに。Playwright が要る)
 node tools/anim-jumps.mjs [id ...]   # 前後の動きで画面が一気に変わる所を探す (site:build のあとに。全症例で約 7 分)
 pnpm legend [id ...]   # 色の説明の元 (legendColors.ts) を集め直す (site:build のあとに。シナリオを足す、部品や色を変えたとき。名前のない色があると失敗する。CI の Shots でも確かめる)
+node tools/embed-check.mjs   # <bone-atlas> を 1 ページに 20 個置いて確かめる (cdn:build のあとに。約 1 分。CI の Shots でも走る)
 pnpm og                # 共有用の画像 (site:build のあとに。画像のない症例だけ作る。見た目を変えた症例は `pnpm og <id>`)
 pnpm assets:fetch      # BodyParts3D をダウンロードして assets/raw/ へ
 pnpm assets:build      # assets/models と assets/manifest.json を再生成 (約 10 分)
