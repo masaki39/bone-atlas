@@ -71,6 +71,12 @@ describe("scenarios", () => {
       const loose = (k: string) => k.includes('"loose":true');
       // ゆるんでいない部品を入れ替える再置換では、最初の段階で決まった部品だけが抜ける
       const swapped = (i: number, k: string) => i === 1 && (EXCHANGED[s.id] ?? []).includes(JSON.parse(k).kind);
+      // 人工関節を抜いて終える手術 (ガードルストーン法) では、部品を 1 つずつ抜き、最後に何も残らない
+      if (s.id === "girdlestone-resection") {
+        expect(placed.map((x) => x.length)).toEqual([3, 2, 1, 0, 0]);
+        for (let i = 1; i < placed.length; i++) expect(placed[i - 1]).toEqual(expect.arrayContaining(placed[i]));
+        continue;
+      }
       for (let i = 1; i < placed.length; i++) for (const k of placed[i - 1].filter((k) => !loose(k) && !swapped(i, k))) expect(placed[i], s.id).toContain(k);
       if (EXCHANGED[s.id]) expect(placed[0].filter((k) => !placed[1].includes(k)).map((k) => JSON.parse(k).kind), s.id).toEqual(EXCHANGED[s.id]);
       if (s.category === "surgery") expect((placed.at(-1) ?? []).filter(loose), s.id).toEqual([]);

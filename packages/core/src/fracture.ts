@@ -1031,6 +1031,16 @@ export function tibialBoneTransport(side: Side, m: { resected?: boolean; moved?:
   }];
 }
 
+/**
+ * 誘導膜法 (Masquelet 法)。切除した範囲に、骨セメントを詰めた段階と、移植骨を詰めた段階。骨移送と同じ範囲を切除する。
+ * セメントと移植骨は、もとの骨の形のまま材料だけを変えて描く
+ */
+export function tibialDefectFill(side: Side, fill?: "cement" | "graft"): FractureSpec[] {
+  const [spec] = tibialBoneTransport(side, { resected: true });
+  if (!fill) return [spec];
+  return [{ ...spec, fragments: spec.fragments.map((f) => (f.removed ? { planes: f.planes, material: fill } : f)) }];
+}
+
 /** 先天性脛骨偽関節の高さと、やせた範囲 (推定) */
 export const CPT = { level: -255, half: 26, tibia: [3, -255, 11] as Local, fibula: [23.5, -255, -15.5] as Local };
 
@@ -3332,6 +3342,31 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
       ],
     },
     { bone: `toe1_${side}`, frame, osteotomy: true, fragments: [{ planes: [], pivot: MTP1, rotate: [0, valgus, 0], shift: minus(joint, MTP1) }] },
+  ];
+}
+
+/** 第1足根中足関節の固定 (ラピダス法)。関節面から削る厚さ (mm) と、関節の軸 (近位から遠位)。推定 */
+const TMT1_AXIS: Local = [-0.32, -0.37, 0.872];
+const TMT1_TRIM = 2.3;
+/** 2 本のスクリューの入口と先 (踵の座標系)。1 本目は中足骨の背側から楔状骨へ、2 本目は楔状骨の背側から中足骨へ。推定 */
+export const LAPIDUS_SCREWS: [Local, Local][] = [[[-47, -5, 91], [-37, -13.5, 58]], [[-39.5, 2, 57], [-46.5, -20, 88]]];
+
+/**
+ * ラピダス法。cut: 関節面を薄く削り取る段階、closed: 中足骨を基部で外側へ戻し、母趾をまっすぐにして近づけた状態。
+ * 骨頭の内側の出っ張りも切除する
+ */
+export function lapidus(side: Side, stage: "cut" | "closed"): FractureSpec[] {
+  const at = MT1_BASE[0] * TMT1_AXIS[0] + MT1_BASE[1] * TMT1_AXIS[1] + MT1_BASE[2] * TMT1_AXIS[2];
+  const back = TMT1_AXIS.map((v) => -v) as Local;
+  const closed = stage === "closed";
+  const posed = halluxValgus(side, closed ? { adduction: -2, valgus: -4, eminence: true } : { adduction: 8, valgus: 9 });
+  const near = closed ? (TMT1_AXIS.map((v) => -v * (2 * TMT1_TRIM - 0.2)) as Local) : ([0, 0, 0] as Local);
+  const [bone, toe] = posed.map((f) => ({ ...f, fragments: f.fragments.map((x) => ({ ...x, shift: (x.shift ?? [0, 0, 0]).map((v, i) => v + near[i]) as Local })) }));
+  const rest = bone.fragments.at(-1)!;
+  return [
+    { ...bone, fragments: [{ ...rest, planes: [{ n: back, k: -(at + TMT1_TRIM) }], removed: true }, ...bone.fragments] },
+    toe,
+    { bone: `cuneiform1_${side}`, frame: `heel_${side}`, osteotomy: true, fragments: [{ planes: [{ n: TMT1_AXIS, k: at - TMT1_TRIM }], removed: true }, { planes: [] }] },
   ];
 }
 

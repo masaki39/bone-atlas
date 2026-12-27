@@ -180,6 +180,14 @@ const PERTHES_OP_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1
 const vara = (cut?: "cut" | "wedge" | "closed"): SceneSpec => ({ fractures: [coxaVara("L", { cut })], soft: none, showResected: false, ghost: ["hip_L"], overlays: OVERLAYS });
 const VARA_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "klein1_L", "varus_plate7_L"];
 /** カップを入れる間、大腿骨をよける量 (外側, 上, 前) */
+/** 人工股関節が入った状態 */
+const hipReplaced: SceneSpec = {
+  fractures: [hipResection("L")],
+  showResected: false,
+  soft: none,
+  ghost: ["hip_L", "femur_L"],
+  implants: [{ kind: "acetabularCup", side: "L", head: 32 }, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }],
+};
 const RETRACTED: [number, number, number] = [16, -14, 6];
 
 const SLIP = slippedEpiphysis("L", { posterior: 45, inferior: 14, external: 20 });
@@ -1281,6 +1289,51 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "The height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the center of the joint matches the original head", "The cup angles refer to the pelvic position of this model"],
+    },
+  },
+  {
+    id: "girdlestone-resection",
+    category: "surgery",
+    topic: "correction",
+    region: "hip",
+    name_ja: "骨頭切除術 (ガードルストーン法、感染した人工股関節の抜去、左)",
+    name_en: "Girdlestone resection arthroplasty (left, removal of an infected hip replacement)",
+    summary: "感染した人工股関節をすべて抜き取り、新しい関節を入れずに終える。大腿骨と骨盤の間は瘢痕でつながり、大腿骨が上へ寄って脚が短くなる。",
+    points: [
+      "感染を抑え、痛みを減らすための最後の手段。多くは、あとで人工関節を入れ直す 2 期的な手術の 1 回目として行う",
+      "体の状態が悪く次の手術に耐えられないときや、骨の欠損が大きいときは、この状態のまま終えることもある",
+      "脚が短くなり、関節が不安定になる。歩くにはふつう杖や歩行器が要る",
+      "人工関節やセメントを残さず取り除くことが、感染を抑える前提になる",
+    ],
+    groups: GROUPS,
+    focus: ARTHROPLASTY_FOCUS,
+    hidden: LEFT_HIP_ONLY,
+    view: "anterior",
+    measures: m("LLD"),
+    before: hipReplaced,
+    after: { ...hipReplaced, ghost: [], implants: [], fractures: [hipResection("L", { shaft: [6, 26, 0] })] },
+    steps: () => [
+      { ...hipReplaced, fractures: [hipResection("L", { shaft: RETRACTED })], implants: hipReplaced.implants!.slice(0, 2) },
+      { ...hipReplaced, fractures: [hipResection("L", { shaft: RETRACTED })], implants: hipReplaced.implants!.slice(0, 1) },
+      { ...hipReplaced, ghost: [], fractures: [hipResection("L", { shaft: RETRACTED })], implants: [] },
+    ],
+    stepLabels: ["脱臼させ、骨頭を外す", "ステムを抜く", "カップを外す", "関節を入れずに終える。大腿骨が上へ寄る"],
+    beforeLabel: "感染した人工股関節",
+    afterLabel: "切除後",
+    assumptions: [STEP_ASSUMPTION, "切除後に大腿骨が上へ寄る量 (26 mm) と外へずれる量", "感染で失われた骨、膿、抗菌薬入りのセメントの玉、瘢痕は描いていない"],
+    en: {
+      name: "Girdlestone resection arthroplasty (left, removal of an infected hip replacement)",
+      summary: "An infected hip replacement is removed completely and no new joint is put in. Scar joins the femur and pelvis, the femur rides up and the leg becomes shorter.",
+      points: [
+        "A last resort to control infection and reduce pain. Most often it is the first stage of a two-stage revision, with a new joint placed later",
+        "It may be the final state when the person is too ill for another operation or when much bone is lost",
+        "The leg is short and the hip unstable. A stick or walking frame is usually needed",
+        "Controlling the infection depends on removing every part of the implant and cement",
+      ],
+      steps: ["Dislocate the hip and remove the head", "Remove the stem", "Remove the cup", "Finish without a joint. The femur rides up"],
+      beforeLabel: "Infected hip replacement",
+      afterLabel: "After resection",
+      assumptions: [STEP_ASSUMPTION_EN, "How far the femur rides up (26 mm) and moves laterally after the resection", "Bone lost to infection, pus, antibiotic cement beads and scar are not drawn"],
     },
   },
   {

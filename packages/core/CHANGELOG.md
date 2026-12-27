@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- New cases: total hip arthroplasty, and reduction with screws, for a displaced femoral neck fracture; reverse shoulder arthroplasty for a proximal humerus fracture; partial meniscectomy; a sliding hip screw; the distal chevron osteotomy; plating of a distal clavicle fracture; anterior C2–C3 fusion for a hangman’s fracture; debridement and fusion for pyogenic spondylodiscitis; screw fixation of a triplane fracture; posterolateral thoracic discectomy; transmetatarsal amputation; central slip repair; superficialis sling for swan-neck deformity (930 in all).
+- New cases: total hip arthroplasty, and reduction with screws, for a displaced femoral neck fracture; reverse shoulder arthroplasty for a proximal humerus fracture; partial meniscectomy; a sliding hip screw; the distal chevron osteotomy; plating of a distal clavicle fracture; anterior C2–C3 fusion for a hangman’s fracture; debridement and fusion for pyogenic spondylodiscitis; screw fixation of a triplane fracture; posterolateral thoracic discectomy; transmetatarsal amputation; central slip repair; superficialis sling for swan-neck deformity; induced membrane technique (Masquelet); microfracture; Lapidus procedure; Girdlestone resection (934 in all).
 - Search: a disease followed by “surgery” returns the operations for it, and about 30 more common phrases and abbreviations are understood.
 - `viewer.setAnnotations(false)` and the `plain` attribute of `<bone-atlas>` hide the labels and the measurement lines, for adding your own text. The case page has the same switch, and saved pictures and videos follow it.
 - Overlays for the local kyphosis across a fracture, an infection or a tumor (`LK-T12-L2` and other ranges). 20 cases show it.
