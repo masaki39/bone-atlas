@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Ossified ligaments (OPLL, OYL, DISH, calcified disc) are green and the bone spurs of the hip orange; they used to have the color of bone. The enlarged process of a transitional vertebra is yellow.
 - Loose fragments of about 90 more fracture cases are colored (`fragments.ts`), with the names in the legend; the acetabular columns use the colors of the Letournel figure.
 - `Scenario.zoom` brings the camera closer for cases that left much room; `frameMargin(scenario)` gives the margin for `viewer.frameScenes`.
 - Small fragments that were lost against the bone (capitellum, radial head, Hoffa, crescent, talar and calcaneal processes, os acromiale, T-type) are drawn in yellow, and see-through once screws are in.

@@ -83,7 +83,10 @@ export const MATERIALS = {
   /** 疲労骨折の線 */
   stress: () => new THREE.MeshStandardMaterial({ color: 0xc8321f, roughness: 0.8 }),
   hematoma: () => new THREE.MeshStandardMaterial({ color: 0xd02a38, roughness: 0.45, emissive: 0x500810, emissiveIntensity: 0.6 }),
-  ossification: () => new THREE.MeshStandardMaterial({ color: 0xf4e7c4, roughness: 0.7, emissive: 0x2a1a00, emissiveIntensity: 0.25 }),
+  // 骨と同じ色にすると、椎体と見分けられない。脊髄 (黄)・硬膜 (水色)・骨の断面 (薄茶) のどれとも違う色にする
+  ossification: () => new THREE.MeshStandardMaterial({ color: 0x63b76c, roughness: 0.7, emissive: 0x0a2a0e, emissiveIntensity: 0.25 }),
+  /** 骨棘。`implants.ts` の骨棘 (spur) と同じ色 */
+  spur: () => new THREE.MeshStandardMaterial({ color: 0xe39a45, roughness: 0.75 }),
   flavum: () => new THREE.MeshStandardMaterial({ color: 0xe8c547, roughness: 0.6 }),
   muscle: () => new THREE.MeshStandardMaterial({ color: 0xa8483f, roughness: 0.8 }),
   meniscus: () => new THREE.MeshStandardMaterial({ color: 0x7fb6d6, roughness: 0.5, side: THREE.DoubleSide }),

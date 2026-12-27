@@ -4869,7 +4869,7 @@ export function transitionalVertebra(amount = 1, m: { resected?: boolean } = {})
     frame: "hip_L",
     osteotomy: true,
     bump: { center: [-43, 113, -22], dir: [0, -1, 0], half: 0, radius: 27, rise: 14.5, swell: true, amount, fine: true },
-    fragments: [...(m.resected ? [{ planes: [L5_TRANSVERSE], removed: true }] : []), { planes: [] }],
+    fragments: [{ planes: [L5_TRANSVERSE], ...(m.resected && { removed: true }) }, { planes: [] }], // 横突起は、見分けやすいように色を付ける (fragments.ts)
   };
 }
 

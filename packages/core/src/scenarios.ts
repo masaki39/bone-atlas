@@ -507,6 +507,7 @@ const DEFS: ScenarioDef[] = [
       ],
       groups: CERVICAL,
       focus: ["C2", "C3", "C4", "C5", "C6", "C7"],
+      zoom: 1.25,
       view: "left",
       section: MIDSAGITTAL,
       measures: m("CL"),
