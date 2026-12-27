@@ -134,6 +134,8 @@ export interface FragmentSpec {
   tint?: string;
   /** tint の色を付けた骨片を透かす (中の人工関節などが見えるように) */
   clear?: boolean;
+  /** 骨切りの前からあった骨片 (内反股の三角形の骨片など)。境目に、切った印の赤い線を引かない */
+  native?: boolean;
 }
 
 /** 四肢の骨の骨折。fragments は前のものほど優先する。 */
