@@ -55,6 +55,7 @@ const NECK_DISPLACED = { tilt: 12, external: 40, shortening: 18, lateral: 4 };
 const neckDisplaced: SceneSpec = { fractures: [femoralNeckFracture("L", NECK_DISPLACED)], soft: none, ghost: ["hip_L"] };
 /** 骨頭がわずかに外反してはまり込んだ骨折 */
 const NECK_STRESS_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "lesser_trochanter_L", "femoral_neck_screw1_entry_L"];
+const neckReduced: SceneSpec = { fractures: [femoralNeckFracture("L")], soft: none, ghost: ["hip_L", "femur_L"] };
 const neckImpacted: SceneSpec = { fractures: [femoralNeckFracture("L", { tilt: -6 })], soft: none, ghost: ["hip_L"] };
 
 /** 外側大腿皮神経痛 (左)。前の少し外側から見る */
@@ -600,6 +601,49 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     },
   },
   {
+    id: "femoral-neck-reduction-fixation",
+    category: "surgery",
+    topic: "fixation",
+    region: "hip",
+    name_ja: "転位型の大腿骨頸部骨折の整復とスクリュー固定 (左、若い人)",
+    name_en: "Reduction and screw fixation of a displaced femoral neck fracture (left, young adult)",
+    summary: "若い人では、転位が大きくても骨頭を残すことをめざす。脚を引いて内へ回して整復し、3 本のスクリューで固定する。",
+    points: [
+      "人工関節の寿命より長く使う見込みの人では、骨頭を残す利点が大きい",
+      "転位が大きいほど、骨頭壊死と偽関節が多い。若い人の転位型を整復してスクリューで留めた報告では、骨頭壊死は約 2 割",
+      "骨折を開いて整復しても、閉じたまま整復しても、偽関節と骨頭壊死の割合に差はないとされる",
+      "骨頭の側が内下方の支えを失う形の整復では、偽関節が多い。わずかなずれなら、内側の皮質が骨頭を支える形にする",
+      "骨折線が縦に近い型は、ずらす力が強く、失敗が多い。太いスクリューがプレートの中を滑る固定 (スライディングヒップスクリュー) を使うこともある",
+    ],
+    groups: GROUPS,
+    focus: NECK_STRESS_FOCUS,
+    hidden: LEFT_HIP_ONLY,
+    view: "anterior",
+    measures: [],
+    before: neckDisplaced,
+    after: { ...neckReduced, implants: ([1, 2, 3] as const).map((index) => ({ kind: "femoralNeckScrew", side: "L", index })) },
+    steps: (_, after) => [{ ...neckReduced, ghost: ["hip_L"] }, ...[1, 2].map((n) => ({ ...after, implants: after.implants!.slice(0, n) }))],
+    stepLabels: ["脚を引いて内へ回し、骨折を整復する", "下の 1 本を内側皮質の近くに入れる", "上後方の 1 本を入れる", "上前方の 1 本を入れて逆三角形にする"],
+    beforeLabel: "手術前",
+    afterLabel: "固定後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ。ずれのない整復として描いた", "スクリューの間隔と先端の位置 (骨頭の面から 7 mm) は、このモデルの骨に収まるように決めた値", "整復のための牽引と、骨折を開く切開は描いていない"],
+    en: {
+      name: "Reduction and screw fixation of a displaced femoral neck fracture (left, young adult)",
+      summary: "In a young adult the aim is to keep the head even when the fracture is widely displaced. The leg is pulled and turned inwards to reduce the fracture, and three screws hold it.",
+      points: [
+        "Keeping the head matters most in people who would outlive an artificial joint",
+        "The more the fracture is displaced, the more often the head dies or the fracture fails to unite. In one report of young adults treated by reduction and screws, about 1 in 5 developed osteonecrosis",
+        "Open and closed reduction have not been shown to differ in nonunion or osteonecrosis",
+        "Nonunion is more frequent when the head fragment is left without support at the lower medial side. If a small step remains, the medial cortex should support the head",
+        "Fractures with a nearly vertical line shear more and fail more often. A sliding screw with a plate is another option",
+      ],
+      steps: ["Pull the leg and turn it inwards to reduce the fracture", "Place the lower screw close to the medial cortex", "Add the posterosuperior screw", "Add the anterosuperior screw to complete the inverted triangle"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Fixed",
+      assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture and displacement. The reduction is drawn without any step", "The spread of the screws and the distance of the tips from the surface of the head (7 mm) are chosen to fit this model", "The traction and the incision for an open reduction are not drawn"],
+    },
+  },
+  {
     id: "femoral-neck-stress-compression",
     category: "trauma",
     topic: "injury",
@@ -736,6 +780,59 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "Replaced",
       assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, and the height and angle of the neck cut", "The shape and size of the stem are chosen to fit the canal of this model; the center and size of the head match the original"],
+    },
+  },
+  {
+    id: "neck-fracture-hip-arthroplasty",
+    category: "surgery",
+    topic: "arthroplasty",
+    region: "hip",
+    name_ja: "人工股関節全置換術 (左、転位型の頸部骨折)",
+    name_en: "Total hip arthroplasty for a displaced femoral neck fracture (left)",
+    summary: "骨頭を取り出して頸部を切り、臼蓋を削ってカップとライナーを、髄腔にステムを入れる。人工骨頭置換術と違い、臼蓋の側も置き換える。",
+    points: [
+      "骨折の前に活動的で、ほかの病気が少なく、長く使うと見込まれる人に勧められる。認知症や合併症があり、活動の少ない人には人工骨頭が選ばれる",
+      "人工骨頭と比べて、手術は約 20 分長く、出血も多い",
+      "受傷から 1〜5 年の股関節の機能は人工骨頭より良く、残した臼蓋がすり減って痛む心配がない",
+      "脱臼は人工骨頭より多いとする報告が多いが、差がないとするまとめもある。75 歳を超える人では 5.3% と 0.64%",
+      "再置換は、人工骨頭より少ない (リスク比 0.67) とするまとめと、差がないとするまとめがある",
+    ],
+    groups: GROUPS,
+    focus: ARTHROPLASTY_FOCUS,
+    hidden: LEFT_HIP_ONLY,
+    view: "anterior",
+    measures: m("LLD"),
+    before: neckDisplaced,
+    after: {
+      fractures: [femoralNeckFracture("L", { resected: true })],
+      showResected: false,
+      soft: none,
+      ghost: ["hip_L", "femur_L"],
+      implants: [{ kind: "acetabularCup", side: "L", head: 32, label: true }, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }],
+    },
+    steps: (before, after) => {
+      const cut: SceneSpec = { ...before, ghost: after.ghost, fractures: [femoralNeckFracture("L", { ...NECK_DISPLACED, resected: true })] };
+      const open: SceneSpec = { ...after, fractures: [femoralNeckFracture("L", { lateral: RETRACTED[0], shortening: RETRACTED[1], resected: true })] };
+      return [cut, ...[1, 2, 3].map((n) => ({ ...open, implants: after.implants!.slice(0, n) }))];
+    },
+    stepLabels: ["骨頭を取り出し、頸部を切る", "大腿骨をよけて臼蓋を削り、カップとライナーを入れる", "髄腔にステムを入れる", "ステムに骨頭をつける", "整復して脚長を合わせる"],
+    beforeLabel: "手術前",
+    afterLabel: "置換後",
+    assumptions: [STEP_ASSUMPTION, "骨折線の位置と骨片のずれ、頸部を切る高さと角度、手術中に大腿骨をよける量", "カップ (外径約 52 mm)・ステム・骨頭 (32 mm) の形と寸法は、このモデルの骨に合わせて決めた値。関節の中心はもとの骨頭の中心と同じにした", "削る臼蓋の軟骨は描いていない"],
+    en: {
+      name: "Total hip arthroplasty for a displaced femoral neck fracture (left)",
+      summary: "The head is taken out and the neck is cut. The acetabulum is reamed for a cup and liner, and a stem goes into the canal. Unlike a hemiarthroplasty, the acetabular side is replaced as well.",
+      points: [
+        "Recommended for people who were active before the fracture, are otherwise healthy and are expected to use the hip for long. A hemiarthroplasty is chosen for those with cognitive impairment, other illness or low demands",
+        "Compared with a hemiarthroplasty, the operation takes about 20 minutes longer and more blood is lost",
+        "Hip function is better than after a hemiarthroplasty from 1 to 5 years, and there is no native acetabulum left to wear and become painful",
+        "Most reports find more dislocations than with a hemiarthroplasty, although one overview found no difference. Over the age of 75 the rates were 5.3% and 0.64%",
+        "One overview found fewer revisions than with a hemiarthroplasty (risk ratio 0.67); other analyses found no difference",
+      ],
+      steps: ["Remove the head and cut the neck", "Retract the femur, ream the acetabulum and insert the cup and liner", "Insert the stem into the canal", "Fit the head on the stem", "Reduce the hip and match the leg length"],
+      beforeLabel: "Before surgery",
+      afterLabel: "Replaced",
+      assumptions: [STEP_ASSUMPTION_EN, "Position of the fracture, displacement, the height and angle of the neck cut, and how far the femur is retracted during surgery", "The shape and size of the cup (outer diameter about 52 mm), stem and head (32 mm) are chosen to fit this model; the center of the joint matches the original head", "The acetabular cartilage that is reamed away is not drawn"],
     },
   },
   {
