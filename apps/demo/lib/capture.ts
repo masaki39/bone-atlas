@@ -140,14 +140,15 @@ export async function drawSheet(viewer: AtlasViewer, caption: Omit<Caption, "pha
     g.fillStyle = color;
     g.fillText(text, x, y, room);
   };
-  /** 段階の名前。1 行で小さくなりすぎるときは、字を小さくせずに行を分ける */
-  const label = (text: string, x: number, y: number, room: number) => {
+  /** 段階の名前の行。1 行で小さくなりすぎるときは、字を小さくせずに行を分ける */
+  const labelLines = (text: string, room: number): { size: number; lines: string[]; width: number } => {
     const [size, small] = [12, 10];
     g.font = `600 ${size}px ${FONT}`;
-    if ((size * room) / g.measureText(text).width >= small) return write(text, x, y, room, size, 600, "#fff");
+    const used = g.measureText(text).width;
+    if ((size * room) / used >= small) return { size, lines: [text], width: Math.min(room, used) };
     g.font = `600 ${small}px ${FONT}`;
     const lines = wrapText(text, room, (s) => g.measureText(s).width);
-    lines.forEach((line, i) => write(line, x, y - 1 + i * small * 1.35, room, small, 600, "#fff"));
+    return { size: small, lines, width: Math.max(...lines.map((s) => g.measureText(s).width)) };
   };
   if (!transparent) {
     g.fillStyle = "#000";
@@ -161,13 +162,16 @@ export async function drawSheet(viewer: AtlasViewer, caption: Omit<Caption, "pha
   try {
     panels.forEach((p, i) => {
       p.show();
-      const picture = viewer.capture(undefined, { size: [Math.round(w * SHEET_ZOOM), Math.round(h * SHEET_ZOOM)], transparent, square: fitted });
+      const { size, lines, width: used } = labelLines(p.label, w - 14);
+      // 計測値などのラベルが段階の名前に隠れないように、その範囲を空けておく
+      const keepOut = [{ left: 0, top: 0, w: (used + 15) * SHEET_ZOOM, h: (11 + size * 0.75 + (lines.length - 1) * size * 1.35) * SHEET_ZOOM }];
+      const picture = viewer.capture(undefined, { size: [Math.round(w * SHEET_ZOOM), Math.round(h * SHEET_ZOOM)], transparent, square: fitted, keepOut });
       // 最後の行が余るときは中央に寄せる
       const row = Math.floor(i / columns);
       const spare = row === rows - 1 ? (columns * rows - panels.length) * (w + SHEET.gap) * 0.5 : 0;
       const [x, y] = [spare + (i % columns) * (w + SHEET.gap), top + row * (h + SHEET.gap)];
       g.drawImage(picture, x, y, w, h);
-      label(p.label, x + 7, y + 11, w - 14);
+      lines.forEach((line, k) => write(line, x + 7, y + (lines.length > 1 ? 10 : 11) + k * size * 1.35, w - 14, size, 600, "#fff"));
     });
   } finally {
     viewer.setPixelRatio(null);

@@ -681,7 +681,7 @@ const ATYPICAL: CutPlane[] = [{ n: [0, -1, 0], k: -ATYPICAL_LEVEL }, { n: [Math.
  */
 export function atypicalFemoralFracture(side: Side, m: { beak?: number; crack?: boolean; broken?: { flexion?: number; abduction?: number; external?: number; shortening?: number; medial?: number } } = {}): FractureSpec {
   const b = m.broken;
-  const crack: FragmentSpec = { planes: [{ n: [0, 1, 0], k: ATYPICAL_LEVEL - 0.7 }, { n: [0, -1, 0], k: -ATYPICAL_LEVEL - 0.7 }, { n: [1, 0, 0], k: 8 }], removed: true };
+  const crack: FragmentSpec = { planes: [{ n: [0, 1, 0], k: ATYPICAL_LEVEL - 0.7 }, { n: [0, -1, 0], k: -ATYPICAL_LEVEL - 0.7 }, { n: [1, 0, 0], k: 8 }], material: "stress" };
   return {
     bone: `femur_${side}`,
     bump: { center: [14, ATYPICAL_LEVEL, 0], dir: [1, 0, 0], half: 90, radius: 22, rise: 4, swell: true, amount: m.beak ?? 1, fine: true },
@@ -1101,8 +1101,8 @@ export function crawfordTibia(side: Side, type?: CrawfordType): FractureSpec[] {
   pieces.forEach((u, i) => fibula.push({ planes: u === null ? [] : [above(u)], ...(i ? moves[i - 1] : still) }));
   if (gap) fibula.unshift({ planes: [above(level - gap / 2), below(level + gap / 2)], removed: true });
   return [
-    { bone: `tibia_${side}`, osteotomy: true, waist: { at: CPT.tibia, half: gap ? CPT.half : 45, amount: -cortex }, fragments: tibia },
-    { bone: `fibula_${side}`, frame: `tibia_${side}`, osteotomy: true, waist: { at: CPT.fibula, half: CPT.half, amount: gap ? 0.6 : 0 }, fragments: fibula },
+    { bone: `tibia_${side}`, osteotomy: "shape", waist: { at: CPT.tibia, half: gap ? CPT.half : 45, amount: -cortex }, fragments: tibia },
+    { bone: `fibula_${side}`, frame: `tibia_${side}`, osteotomy: "shape", waist: { at: CPT.fibula, half: CPT.half, amount: gap ? 0.6 : 0 }, fragments: fibula },
     ...movedFoot(side, { planes: [], ...last }),
   ];
 }
@@ -2230,7 +2230,7 @@ export function osAcromiale(side: Side, m: { gap?: number; tilt?: number } = {})
   return {
     bone: `scapula_${side}`,
     frame: `glenoid_${side}`,
-    osteotomy: true,
+    osteotomy: "shape",
     fragments: [meso, ...(gap ? [{ planes: [{ n: OS_LINE.n, k: OS_LINE.k - gap / 2 }, ...front], removed: true }] : []), { planes: [] }],
   };
 }
@@ -2262,7 +2262,7 @@ export function latarjetScapula(side: Side, m: { transfer?: boolean } = {}): Fra
   return {
     bone: `scapula_${side}`,
     frame: `glenoid_${side}`,
-    osteotomy: true,
+    osteotomy: m.transfer ? true : "shape",
     fragments: [{ planes: GLENOID_LOSS, removed: true }, ...(m.transfer ? [{ planes: [...CORACOID, GRAFT_BED], removed: true, ...GRAFT }] : []), { planes: CORACOID, ...(m.transfer ? GRAFT : { pivot: GRAFT.pivot }) }, { planes: [] }],
   };
 }
@@ -2423,13 +2423,13 @@ const MALUNION_BELOW: CutPlane = (() => {
 
 /**
  * 橈骨遠位端骨折の変形治癒と、矯正骨切り。背側の骨がくさび形につぶれて無くなり、その分だけ遠位が背側へ傾いて短くなって癒合したものとして描く。
- * closed: 1 で癒合した形 (くさびが閉じている)、0 で矯正した形 (くさびが開いている)。
+ * closed: 1 で癒合した形 (くさびが閉じている)、0 で矯正した形 (くさびが開いている)。cut: 癒合した形のまま、切る線を引く
  */
-export function distalRadiusMalunion(side: Side, closed = 1): FractureSpec[] {
+export function distalRadiusMalunion(side: Side, closed = 1, cut = false): FractureSpec[] {
   const distal: FragmentSpec = { planes: [], pivot: [0, MALUNION_HINGE[1] - MALUNION.short, MALUNION_HINGE[2]], rotate: [MALUNION.dorsal * closed, 0, 0], shift: [0, MALUNION.short * closed, 0] };
   const lost: FragmentSpec = { planes: [MALUNION_BELOW], removed: true };
   return [
-    { bone: `radius_${side}`, osteotomy: true, fragments: [{ planes: [DISTAL_RADIUS] }, lost, distal] },
+    { bone: `radius_${side}`, osteotomy: cut ? "cut" : true, fragments: [{ planes: [DISTAL_RADIUS] }, lost, distal] },
     ...HAND_BONES.map((b): FractureSpec => ({ bone: `${b}_${side}`, fragments: [distal] })),
   ];
 }
@@ -2994,7 +2994,7 @@ export function cuboidNutcracker(side: Side, m: { collapse?: number; stage?: "gr
   const gap: FragmentSpec = { planes: [], ...(stage ? { material: "graft" as const } : { removed: true }) };
   return FOOT_BONES.filter((b) => !["talus", "calcaneus"].includes(b)).map((b): FractureSpec => {
     if (b !== "cuboid") return { bone: `${b}_${side}`, frame, osteotomy: true, fragments: [front] };
-    return { bone: `cuboid_${side}`, frame, osteotomy: true, fragments: [{ planes: [CUBOID_PROXIMAL] }, { ...front, planes: [CUBOID_DISTAL] }, gap] };
+    return { bone: `cuboid_${side}`, frame, osteotomy: "shape", fragments: [{ planes: [CUBOID_PROXIMAL] }, { ...front, planes: [CUBOID_DISTAL] }, gap] };
   });
 }
 
@@ -3729,10 +3729,10 @@ export function badoFracture(side: Side, type: 0 | 1 | 2 | 3 | 4): FractureSpec[
   const move: FragmentSpec = {
     planes: [],
     pivot: center,
-    ...(type === 2 ? { rotate: [-13, 0, 0] as Vec3, shift: [2, 7, -8] as Vec3 } : type === 3 ? { rotate: [0, 0, -12] as Vec3, shift: [9, 7, 0] as Vec3 } : { rotate: [-10, 0, 0] as Vec3, shift: [2, 9, -7] as Vec3 }),
+    ...(type === 2 ? { rotate: [-13, 0, 0] as Vec3, shift: [2, 7, -8] as Vec3 } : type === 3 ? { rotate: [0, 0, -12] as Vec3, shift: [9, 7, 0] as Vec3 } : { rotate: [12, 0, 0] as Vec3, shift: [2, 7, 9] as Vec3 }),
   };
   // IV 型の橈骨の近位: 橈骨頭が前へ外れる
-  const head: FragmentSpec = { planes: [cut], pivot: [0, 112, 0], rotate: [12, 0, 0], shift: [0, 5, 8] };
+  const head: FragmentSpec = { planes: [cut], pivot: center, rotate: [2, 0, 0], shift: [0, 5, 20] };
   return [
     { bone: `ulna_${side}`, fragments: [{ planes: [cut] }, move] },
     { bone: `radius_${side}`, frame, fragments: type === 4 ? [head, move] : [move] },
@@ -6515,7 +6515,7 @@ export function jakobFracture(side: Side, stage: 1 | 2 | 3): FractureSpec {
   }
   // 線は外側から入り、関節の手前で止まる
   const { n, k } = LATERAL_CONDYLE;
-  return { bone: `humerus_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n, k: k - 0.7 }, { n: scale(n, -1) as Local, k: -k - 0.7 }, { n: [0, 1, 0], k: 2 }], removed: true }, { planes: [LATERAL_CONDYLE], tint }, { planes: [] }] };
+  return { bone: `humerus_${side}`, frame: `elbow_${side}`, fragments: [{ planes: [{ n, k: k - 0.7 }, { n: scale(n, -1) as Local, k: -k - 0.7 }, { n: [0, 1, 0], k: 2 }], material: "stress" }, { planes: [LATERAL_CONDYLE], tint }, { planes: [] }] };
 }
 
 /** 距骨滑車の骨軟骨損傷の Berndt–Harty 分類。1: 圧迫、2: 一部が離れる、3: 完全に離れるが動かない、4: 外れて動く。沈む量と傾きは推定 */

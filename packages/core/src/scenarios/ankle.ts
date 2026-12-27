@@ -2006,7 +2006,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     region: "ankle",
     name_ja: "成人の扁平足 (右、後脛骨筋腱の機能不全)",
     name_en: "Adult flatfoot (right, posterior tibial tendon dysfunction)",
-    summary: "内果のうしろを通って土踏まずを支える後脛骨筋腱 (赤) が傷み、距骨の頭が内側へ倒れる。土踏まずがつぶれ、かかとは外へ傾き、前足部は外を向く。",
+    summary: "内果のうしろを通って土踏まずを支える後脛骨筋腱 (傷んだものを赤で示す) が傷み、距骨の頭が内側へ倒れる。土踏まずがつぶれ、かかとは外へ傾き、前足部は外を向く。",
     points: [
       "中年以降の女性に多く、肥満・糖尿病・高血圧・ステロイドの使用が危険因子になる",
       "腱だけでなく、距骨の頭を下から支えるばね靱帯や三角靱帯の傷みも関わる。進行性虚脱性足部変形とも呼ばれる",
@@ -2026,7 +2026,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     assumptions: ["それぞれの骨が動く角度 (かかとの外反 11°、前足部の外転 15°、距骨の底屈 14° など)", "腱の通り道と太さ、傷んで太くなる程度", "体重をかけた床の高さと、靱帯は描いていない"],
     en: {
       name: "Adult flatfoot (right, posterior tibial tendon dysfunction)",
-      summary: "The posterior tibial tendon (red), which runs behind the medial malleolus and holds up the arch, fails and the head of the talus drops inwards. The arch collapses, the heel tilts outwards and the forefoot points outwards.",
+      summary: "The posterior tibial tendon (red once damaged), which runs behind the medial malleolus and holds up the arch, fails and the head of the talus drops inwards. The arch collapses, the heel tilts outwards and the forefoot points outwards.",
       points: [
         "Most common in women from middle age. Obesity, diabetes, hypertension and steroid use are risk factors",
         "The spring ligament under the talar head and the deltoid ligament also fail, not just the tendon. It is also called progressive collapsing foot deformity",

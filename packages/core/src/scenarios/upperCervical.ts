@@ -243,7 +243,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     name_ja: "ハングマン骨折 (外傷性軸椎すべり症)",
     name_en: "Hangman's fracture (traumatic spondylolisthesis of the axis)",
     summary: "軸椎の両側の関節突起間部が折れ、椎体は歯突起・環椎ごと前へすべる。椎弓と下関節突起は C3 の上に残る。",
-    points: ["図は Levine–Edwards II 型: 3 mm を超える転位と角状変形があり、C2/3 椎間板も損傷している", "前後の要素が離れて脊柱管は広がるので、神経症状は比較的少ない", "I 型 (転位 3 mm 以下・角状変形なし) は多くが外固定で治る。専門家の合意では、合併症のあるハローベストより硬い頸椎カラーを勧めている", "角状変形が強い IIa 型と、C2/3 の椎間関節脱臼を伴う III 型は手術になる", "交通事故や転落による過伸展と軸圧が典型的な受傷機転"],
+    points: ["図は Levine–Edwards II 型: 3 mm を超える転位と角状変形があり、C2/3 椎間板も損傷している", "前後の要素が離れて脊柱管は広がるので、神経症状は比較的少ない", "I 型 (転位 3 mm 以下・角状変形なし) は多くが外固定で治る。専門家の合意では、合併症のあるハローベストより硬い頸椎カラーを勧めている", "角状変形が強い IIa 型と、C2/3 の椎間関節脱臼を伴う III 型には、専門家の合意が手術を勧めている。IIa 型は手術をせずに治すとする文献もある", "交通事故や転落による過伸展と軸圧が典型的な受傷機転"],
     groups: ["cervical"],
     focus: UPPER,
     view: "left",
@@ -260,7 +260,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     en: {
       name: "Hangman's fracture (traumatic spondylolisthesis of the axis)",
       summary: "Both pars interarticulares of the axis break. The body slips forward with the dens and atlas, while the lamina and inferior facets stay on C3.",
-      points: ["Levine–Edwards type II is shown: more than 3 mm of translation with angulation, and an injured C2/3 disc", "The canal widens as the front and back of the axis separate, so neurological deficit is relatively uncommon", "Most type I fractures (3 mm or less, no angulation) heal in external immobilization. An expert panel prefers a rigid collar to a halo vest because of the complications of the halo", "Type IIa, with severe angulation, and type III, with C2/3 facet dislocation, need surgery", "Hyperextension with axial load in a traffic accident or fall is the typical mechanism"],
+      points: ["Levine–Edwards type II is shown: more than 3 mm of translation with angulation, and an injured C2/3 disc", "The canal widens as the front and back of the axis separate, so neurological deficit is relatively uncommon", "Most type I fractures (3 mm or less, no angulation) heal in external immobilization. An expert panel prefers a rigid collar to a halo vest because of the complications of the halo", "An expert panel recommends surgery for type IIa, with severe angulation, and type III, with C2/3 facet dislocation. Some papers treat type IIa without surgery", "Hyperextension with axial load in a traffic accident or fall is the typical mechanism"],
       beforeLabel: "Normal",
       afterLabel: "Type II fracture",
       assumptions: [

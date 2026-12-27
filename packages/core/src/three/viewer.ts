@@ -6,6 +6,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 import { fromLocal, vertebraFrame, type VertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
 import { replacedDiscs } from "../discfit";
@@ -53,7 +55,7 @@ import { SoftTissue } from "./soft";
 import { Structures } from "./structures";
 import { Dissolve } from "./dissolve";
 import { DISSOLVE, dissolveSpan, timeline } from "./timeline";
-import { cutSolid, cutSolidAll, islands } from "./solid";
+import { cutLine, cutSolid, cutSolidAll, islands } from "./solid";
 
 export type ViewName = "anterior" | "posterior" | "right" | "left" | "superior" | "inferior";
 
@@ -165,6 +167,8 @@ const GHOST_OPACITY = 0.3;
 const MAX_FRAME = 50;
 /** 切除した骨の濃さ (MATERIALS.resected と同じ) */
 const RESECTED_OPACITY = 0.36;
+/** 骨を切った線の色 (骨折線の作図と同じ赤) */
+const CUT_LINE = 0xff4d4f;
 
 /**
  * bone-atlas の three.js ビューア。React などのフレームワークに依存しない。
@@ -699,6 +703,7 @@ export class AtlasViewer {
     this.applyCutAngles(this.cuts);
     this.applyMorphMotion();
     this.setPose(spec.pose ?? {});
+    this.drawCutLines();
     this.root.updateMatrixWorld(true);
 
     const ctx = this.ctx;
@@ -831,6 +836,7 @@ export class AtlasViewer {
       this.fractures = lerpFractures(from.fractures ?? [], to.fractures ?? [], 0, this.shapes);
       this.rebuildPieces();
       this.applyCutAngles(this.cuts, 0);
+      if (JSON.stringify(from.fractures ?? []) === JSON.stringify(to.fractures ?? [])) this.drawCutLines();
       this.refreshMarkers();
     }
     // 移植骨は少しずつ詰まっていく
@@ -1171,6 +1177,11 @@ export class AtlasViewer {
       }
     }
 
+    for (const line of this.cutLines) {
+      line.geometry.dispose();
+      line.material.dispose();
+    }
+    this.cutLines = [];
     for (const g of this.fragments.values()) g.removeFromParent();
     this.fragments.clear();
     for (const spec of this.fractures) {
@@ -1204,6 +1215,32 @@ export class AtlasViewer {
       rig.frameOf(id).add(full);
       full.visible = !this.hidden.has(id);
       this.pieces.set(id, [full]);
+    }
+  }
+
+  /** 骨切りで分けたが、まだ動いていない骨片の境目に赤い線を引く (すき間も色もなく、切ったことが見えないため)。動きの間は引かない */
+  private cutLines: LineSegments2[] = [];
+  private drawCutLines(): void {
+    const draw = (on: THREE.Mesh, segs: number[]) => {
+      if (!segs.length) return;
+      const mat = new LineMaterial({ color: CUT_LINE, linewidth: 3, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      const line = new LineSegments2(new LineSegmentsGeometry().setPositions(segs), mat);
+      line.name = "cutline";
+      this.fragments.get(on.name)!.add(line);
+      this.cutLines.push(line);
+    };
+    for (const spec of this.fractures) {
+      if (!spec.osteotomy || spec.osteotomy === "shape" || this.hidden.has(spec.bone)) continue;
+      const plain = (this.pieces.get(spec.bone) ?? []).filter((m) => m.userData.piece !== "removed" && !m.userData.part && this.fragments.has(m.name));
+      if (spec.osteotomy === "cut" && plain[0]) draw(plain[0], cutLine(plain[0].geometry));
+      else plain.forEach((a, i) => {
+        for (const b of plain.slice(i + 1)) {
+          const segs = cutLine(a.geometry, b.geometry);
+          if (!segs.length) continue;
+          const [p, q] = [a, b].map((m) => new THREE.Vector3(segs[0], segs[1], segs[2]).applyMatrix4(this.fragments.get(m.name)!.matrix));
+          if (p.distanceTo(q) <= 0.3) draw(a, segs);
+        }
+      });
     }
   }
 
@@ -1385,6 +1422,7 @@ export class AtlasViewer {
       depthTest: false,
       transparent: true,
     });
+    mat.clipping = false; // 骨を切った断面の手前にあっても、作図の線は見せる
     const line = new Line2(new LineGeometry(), mat);
     line.renderOrder = 9;
     line.frustumCulled = false;
@@ -1607,21 +1645,24 @@ export class AtlasViewer {
    * 今の画面をラベルごと 2D のキャンバスに写す (画像・動画の保存用)。target を渡すと、その大きさのまま描き直す。
    * size は CSS の px での大きさ (省略時は画面のまま)。比が違うときも、縦と横に見えている範囲は欠けない。
    * square を付けると、画面の中央の正方形 (frameScenes などで合わせた範囲) だけが欠けないように、大きく描く。transparent で背景を抜く。
+   * keepOut: あとから文字を書く範囲 (size の中の px)。ラベルをここに置かない。
    * Copies the current picture, labels included, onto a 2D canvas. Remember the credit for the models.
    */
-  capture(target?: HTMLCanvasElement, options: { size?: [width: number, height: number]; transparent?: boolean; square?: boolean } = {}): HTMLCanvasElement {
+  capture(target?: HTMLCanvasElement, options: { size?: [width: number, height: number]; transparent?: boolean; square?: boolean; keepOut?: { left: number; top: number; w: number; h: number }[] } = {}): HTMLCanvasElement {
     const { size, transparent, square } = options;
     if (!size) return this.copyStage(target, transparent);
     const [aspect, zoom] = [this.camera.aspect, this.camera.zoom];
     const { width, height } = this.size();
     this.dissolve.clear();
     this.captureSize = size;
+    this.keepOut = options.keepOut ?? [];
     const wanted = size[0] / size[1];
     this.camera.zoom = zoom * (square ? Math.min(1, wanted) / Math.min(1, aspect) : Math.min(1, wanted / aspect));
     try {
       this.resize();
       return this.copyStage(target, transparent);
     } finally {
+      this.keepOut = [];
       // 大きなキャンバスに枠が押し広げられていることがあるので、枠を測り直さずに元の大きさへ戻す
       this.captureSize = [width, height];
       this.camera.zoom = zoom;
@@ -1832,6 +1873,8 @@ export class AtlasViewer {
     }
   }
 
+  /** 画像に写す間、ラベルを置かない範囲 */
+  private keepOut: { left: number; top: number; w: number; h: number }[] = [];
   /** CSS2DRenderer が置いたラベルを、ステージからはみ出さず重ならない位置へずらす。 */
   private placeLabels(): void {
     const { width, height } = this.stage;
@@ -1862,7 +1905,7 @@ export class AtlasViewer {
       add(l.obj, { linger: true, avoid: true, cx });
     }
     for (const m of this.markers.values()) for (const c of m.children) if (c instanceof CSS2DObject) add(c, {});
-    layoutLabels(items.map((i) => i.box), width, height).forEach(({ left, top }, i) => {
+    layoutLabels(items.map((i) => i.box), width, height, this.keepOut).forEach(({ left, top }, i) => {
       items[i].el.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
     });
   }

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A step that cuts the bone but has not moved it yet draws the cut as a red line (`FractureSpec.osteotomy`; `"shape"` leaves it out). `legend` names it, marked `line: true`.
+- `viewer.capture` takes `keepOut`: areas where text will be written later, kept free of labels. Measuring lines stay visible in a cut-away view.
+- Cases of one limb seen from the left hide the other limb behind it (`hidden`).
 - `caseLegend` (`legend` in the JSON) also names the lines drawn for measuring, marked `line: true`. For a classification, the last stage's label in `scenarioRecord` is the full one.
 - `<bone-atlas>` shows the credit of bone-atlas next to that of the 3D models.
 - `searchScenarios` also returns `close`: when no name matches, the cases whose names share the most with the query, best first ("PLIF for isthmic spondylolisthesis", 前十字靱帯損傷), or the cases of a region ("knee surgery", 足首の骨折). About 45 more everyday words and abbreviations are understood.

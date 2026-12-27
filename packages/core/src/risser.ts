@@ -33,7 +33,7 @@ export function risserPelvis(side: Side, stage: RisserStage): FractureSpec {
   const ossified: FragmentSpec[] = stage === 0 ? [] : [{ planes: stage === 4 ? [] : [{ n: [0, -c, s], k: s * CENTER[0] - c * CENTER[1] }], tint: "#e9b949" }];
   return {
     bone,
-    osteotomy: true,
+    osteotomy: "shape",
     fragments: [
       { planes: [{ n: [0, -1, 0], k: -86 }] },
       { planes: inside(WIDTH + LINE) },

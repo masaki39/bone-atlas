@@ -311,7 +311,7 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     "Degenerative slip",
     "After PLIF",
     [STEP_ASSUMPTION_EN, ROOT_ASSUMPTION_EN, "Height of the cranial lamina that is kept (above 28% of the body height from the lower endplate)"],
-    ["Remove the lower lamina and both facet joints", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with screws and rods"],
+    ["Remove the lower lamina and the medial part of both facet joints", "Remove the disc", "Distract and reduce the slip", "Insert two cages", "Fix with screws and rods"],
   ),
   "cbt-plif": t(
     "PLIF with cortical bone trajectory screws L4/5",

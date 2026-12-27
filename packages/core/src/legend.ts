@@ -12,7 +12,7 @@ export interface LegendItem {
   /** `#rrggbb`。同じものが 2 色以上で描かれることもある。陰影が付くので、画面の色はこれより明るいか暗い。場所で色の変わるもの (皮膚など) は空 */
   colors: string[];
   name: Localized<string>;
-  /** 作図の線 (角度や距離を測る線) のとき true */
+  /** 線 (角度や距離を測る作図の線、骨を切った線) のとき true */
   line?: true;
 }
 
@@ -68,6 +68,7 @@ const COMMON: Record<string, Name> = {
 
 /** 部品ごとの名前。1 つの名前ならどの色でも同じ。色ごとに違うものは色を鍵にし、書いていない色は `*`、それもなければ `COMMON` を見る */
 export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
+  cutline: ["Line where the bone is cut", "骨を切った線"],
   // 椎骨のまわり
   disc: { d98a68: ["Fused disc space", "骨でつながった椎間"], "5f7f93": ["Degenerated disc", "変性した椎間板"], "*": DISC },
   "spinal-cord": ["Spinal cord and cauda equina", "脊髄と馬尾"],
@@ -82,7 +83,9 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   "epidural-abscess": ["Abscess", "膿瘍"],
   "epidural-hematoma": ["Hematoma", "血腫"],
   contusion: ["Damaged cord", "傷んだ脊髄"],
+  calcificNeedle: ["Needle and its hub", "針と、その根元"],
   cyst: ["Cyst", "嚢胞"],
+  "cyst-interspinous": ["Bursa between the spinous processes", "棘突起の間の滑液包"],
   filum: ["Filum terminale", "終糸"],
   hemangioma: ["Hemangioma", "血管腫"],
   trabeculae: { f1e6cf: ["Thickened trabeculae", "太くなった骨梁"], "*": ["Lines of the main trabeculae", "骨梁の線"] },
@@ -213,7 +216,7 @@ export const LEGEND_PARTS: Record<string, Name | Record<string, Name>> = {
   tarsalTunnel: { ff7a00: ["Compressed tibial nerve", "圧迫された脛骨神経"], f2cf5b: ["Tibial nerve", "脛骨神経"], d0332f: ["Posterior tibial artery", "後脛骨動脈"], dfe6ea: ["Flexor retinaculum", "屈筋支帯"] },
   accessoryNavicular: { f0c98a: ["Accessory navicular", "外脛骨"], d8482f: ["Painful joint with the navicular", "舟状骨との間の痛むつなぎ目"] },
   osTrigonum: ["Os trigonum", "三角骨"],
-  halluxSesamoids: { f0c98a: SESAMOID, d8705c: ["Tendons to the sesamoids", "種子骨に付く腱"], eadfc4: ["Flexor hallucis longus tendon", "長母趾屈筋腱"] },
+  halluxSesamoids: { f0c98a: SESAMOID, eadfc4: ["Tendons to the sesamoids", "種子骨に付く腱"], d8705c: ["Flexor hallucis longus tendon", "長母趾屈筋腱"] },
   plantarFascia: { vertex: ["Plantar fascia (red: painful part)", "足底腱膜 (赤: 痛む部分)"] },
   plantarPlate: ["Plantar plate", "足底板"],
   mortonNerve: { d8705c: ["Deep transverse metatarsal ligament", "深横中足靱帯"], ff7a00: ["Swollen nerve (neuroma)", "ふくらんだ神経 (神経腫)"], "*": ["Digital nerve", "趾神経"] },
@@ -336,6 +339,11 @@ const LINE: Name = ["Fracture line", "骨折線"];
 const CRATER: Name = ["Crater left in the bone", "骨の抜けた跡"];
 const HOLLOW: Name = ["Gap where the bone was crushed", "骨がつぶれてできたすき間"];
 
+/** 部品の色の意味が、その症例だけ違うもの */
+const LEGEND_OWN: Record<string, Record<string, Name | Record<string, Name>>> = {
+  "discoid-meniscus-saucerization": { menisci: { e0716f: ["Part to be removed", "切り取る部分"], "*": ["Meniscus", "半月板"] } },
+};
+
 /** 骨の色の意味が症例ごとに違うもの。ここにない分類の図の色は「骨片」とする */
 export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "isthmic-spondylolisthesis": { ff4d4f: PARS },
@@ -346,10 +354,8 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "odontoid-screw": { ff4d4f: LINE },
   "hangman-fracture": { ff4d4f: LINE },
   "jefferson-fracture": { ff4d4f: LINE },
-  "atypical-femoral-fracture": { ff4d4f: LINE },
-  "jakob-classification": { ff4d4f: LINE },
+  "sever-disease": { c8321f: ["Painful growth plate", "痛みの出る成長軟骨"] },
   "herbert-classification": { ff4d4f: ["Fracture line or gap", "骨折線やすき間"] },
-  "tibial-plateau-plating": { ff4d4f: ["Gap under the raised surface", "持ち上げた関節面の下のすき間"] },
   "cuboid-nutcracker-fracture": { ff4d4f: HOLLOW },
   "cuboid-bone-graft-plating": { ff4d4f: HOLLOW },
   "capitellar-ocd": { ff4d4f: CRATER },
@@ -419,7 +425,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
 
 /** 部品 (描いた画面から集めた名前) と色から、その名前を引く。決めていない組は undefined */
 export function legendName(id: string, part: string, color: string, classification: boolean): Localized<string> | undefined {
-  const own = part === "bone" ? (LEGEND_CASES[id]?.[color] ?? BONE[color] ?? (classification ? FRAGMENTS : undefined)) : (LEGEND_PARTS[part] ?? LEGEND_PARTS[part.split("-")[0]]); // `cyst-facet` のような名前は前の語で引く
+  const own = part === "bone" ? (LEGEND_CASES[id]?.[color] ?? BONE[color] ?? (classification ? FRAGMENTS : undefined)) : (LEGEND_OWN[id]?.[part] ?? LEGEND_PARTS[part] ?? LEGEND_PARTS[part.split("-")[0]]); // `cyst-facet` のような名前は前の語で引く
   const name = own && !Array.isArray(own) ? ((own as Record<string, Name>)[color] ?? (own as Record<string, Name>)["*"] ?? COMMON[color]) : (own ?? COMMON[color]);
   return name && { en: (name as Name)[0], ja: (name as Name)[1] };
 }
@@ -427,10 +433,15 @@ export function legendName(id: string, part: string, color: string, classificati
 /** その症例の図で、骨以外のもの、色を付けた骨、作図の線が何かの一覧。金属のインプラントは入れない。色を付けたものがなければ空 */
 export function caseLegend(s: { id: string; classification?: boolean; before?: SceneSpec; steps?: SceneSpec[]; after?: SceneSpec }): LegendItem[] {
   const byColor = new Map<string, Localized<string>[]>();
+  const cut: LegendItem[] = [];
   for (const key of LEGEND_COLORS[s.id]?.split(" ") ?? []) {
     const [part, color] = key.split(":");
     const name = legendName(s.id, part, color, !!s.classification);
     if (!name) continue;
+    if (part === "cutline") {
+      cut.push({ colors: [`#${color}`], name, line: true });
+      continue;
+    }
     const names = byColor.get(color) ?? [];
     if (!names.some((n) => n.en === name.en)) names.push(name);
     byColor.set(color, names);
@@ -450,5 +461,6 @@ export function caseLegend(s: { id: string; classification?: boolean; before?: S
       if (!names.some((n) => n.en === en)) lines.set(color, [...names, { en, ja }]);
     }
   for (const [color, names] of lines) items.push({ colors: [`#${color}`], name: { en: names.map((n) => n.en).join(" / "), ja: names.map((n) => n.ja).join(" / ") }, line: true });
+  items.push(...cut);
   return items;
 }
