@@ -132,7 +132,7 @@ pnpm assets:debug      # ランドマーク確認用の図を pipeline/.cache/de
 pnpm --filter ./packages/core build   # npm 用ビルド (dist/)
 pnpm cdn:build         # cdn/bone-atlas.js を作り直す (pnpm check でも走る。変わったら同じコミットに入れる。CI が古いままだと落とす)
 pnpm docs:scenarios    # docs/scenarios.md を作り直す (シナリオを足したとき。cdn:build のあと)
-node tools/cdn.mjs --pack DIR   # アーティファクトやオフライン用に bone-atlas.js と data.js を DIR へ
+node tools/cdn.mjs --pack DIR [id ...]   # アーティファクトやオフライン用に bone-atlas.js と data.js を DIR へ (ID を書くと、その症例に要るモデルだけ)
 pnpm pack:dry          # 配布物の中身を確認
 pnpm site:build        # 単一ページ版
 ```

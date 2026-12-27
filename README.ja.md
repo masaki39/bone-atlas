@@ -78,8 +78,8 @@
 **Claude のアーティファクトとオフラインのページ**では、この CDN のファイルを読めない。代わりにファイルをページの隣に置く（インストールは要らない）。サーバーがなくても、ファイルをそのまま開けば動く:
 
 ```sh
-git clone https://github.com/masaki39/bone-atlas
-node bone-atlas/tools/cdn.mjs --pack my-page   # bone-atlas.js と data.js を出す（約 15 MB、圧縮時 5 MB）
+git clone --depth 1 https://github.com/masaki39/bone-atlas
+node bone-atlas/tools/cdn.mjs --pack my-page pso plif   # bone-atlas.js（6 MB）と、この症例に要る骨だけの data.js（3 MB）を出す
 ```
 
 ```html
@@ -87,6 +87,8 @@ node bone-atlas/tools/cdn.mjs --pack my-page   # bone-atlas.js と data.js を�
 <script src="bone-atlas.js"></script>
 <bone-atlas case="pso" lang="ja"></bone-atlas>
 ```
+
+ページに出す症例の ID をすべて並べる。ID を書かなければ、すべてのモデルが入る（10 MB）。
 
 ## コードから使う
 

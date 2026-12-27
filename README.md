@@ -79,8 +79,8 @@ Give the agent the URL of this repository, for example: *"Read https://github.co
 **Claude artifacts and offline pages** cannot load files from this CDN path. Put the files next to the page instead; no install is needed. The page also works when it is opened as a file, without a server:
 
 ```sh
-git clone https://github.com/masaki39/bone-atlas
-node bone-atlas/tools/cdn.mjs --pack my-page   # writes bone-atlas.js and data.js (about 15 MB, 5 MB compressed)
+git clone --depth 1 https://github.com/masaki39/bone-atlas
+node bone-atlas/tools/cdn.mjs --pack my-page pso plif   # writes bone-atlas.js (6 MB) and data.js with the bones these cases need (3 MB)
 ```
 
 ```html
@@ -88,6 +88,8 @@ node bone-atlas/tools/cdn.mjs --pack my-page   # writes bone-atlas.js and data.j
 <script src="bone-atlas.js"></script>
 <bone-atlas case="pso"></bone-atlas>
 ```
+
+List every case the page shows. Without case IDs, data.js holds all models (10 MB).
 
 ## Use in code
 

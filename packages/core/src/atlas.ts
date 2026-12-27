@@ -71,6 +71,7 @@ export class Atlas {
     const inline = this.inline[bone];
     if (inline instanceof ArrayBuffer) return inline;
     if (typeof inline === "string") return base64ToArrayBuffer(inline);
+    if (!this.baseUrl && Object.keys(this.inline).length) throw new Error(`the model ${bone} is not in the inline data (data.js): pack it again with the ID of every case on the page`);
     const res = await fetch(this.modelUrl(bone), init);
     if (!res.ok) throw new Error(`failed to load ${this.modelUrl(bone)}: ${res.status}`);
     return res.arrayBuffer();
