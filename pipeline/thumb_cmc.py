@@ -32,7 +32,7 @@ def add_thumb_cmc(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
     joint = p[d < d.min() + 1.5].mean(0)
     for bone, mesh, en, ja in ((f"trapezium_{side}", tz, "Worn joint surface of the trapezium", "大菱形骨の傷んだ関節面"), (m1, mc, "Worn joint surface of the first metacarpal", "第1中手骨の傷んだ関節面")):
         lm.add(f"wrist_wear_{'trapezium' if mesh is tz else 'metacarpal1'}_{side}", bone, en, ja, trimesh.proximity.closest_point(mesh, [joint])[0][0])
-    lm.add(f"trapezium_center_{side}", f"trapezium_{side}", "Centre of the trapezium", "大菱形骨の中心", (tz.vertices.min(0) + tz.vertices.max(0)) / 2)
+    lm.add(f"trapezium_center_{side}", f"trapezium_{side}", "Center of the trapezium", "大菱形骨の中心", (tz.vertices.min(0) + tz.vertices.max(0)) / 2)
 
     axis = np.linalg.svd(mc.vertices - mc.vertices.mean(0), full_matrices=False)[2][0]
     axis *= -np.sign(axis @ up)  # 遠位へ

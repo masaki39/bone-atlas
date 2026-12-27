@@ -43,7 +43,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ path: st
     const body = (file === MANUAL && (await latestManual())) || (await readFile(file));
     // 更新時刻はデプロイで揃えられることがあるので、中身から作る
     const etag = `"${createHash("sha1").update(body).digest("base64url")}"`;
-    const headers = { etag, "cache-control": "public, no-cache" };
+    // ほかのサイトのページからも、モデルと座標を直接読めるようにする (症例の JSON や画像と同じ)
+    const headers = { etag, "cache-control": "public, no-cache", "access-control-allow-origin": "*" };
     if (matches(req.headers.get("if-none-match"), etag)) return new Response(null, { status: 304, headers });
     return new Response(body, { headers: { ...headers, "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" } });
   } catch {

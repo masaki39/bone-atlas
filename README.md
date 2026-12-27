@@ -58,6 +58,16 @@ For more control, import the same file as a module. It contains three.js and eve
 </script>
 ```
 
+### Only the bones and landmarks
+
+For your own 3D scene, load the models and coordinates directly (any origin, no key):
+
+- `https://bone-atlas.masaki39.net/atlas/manifest.json`: every bone (`bones[].file`) and landmark (`id`, `bone`, `name_en`, `name_ja`, `position`)
+- `https://bone-atlas.masaki39.net/atlas/models/femur_L.glb` and so on: glTF models, already in place in one skeleton. They have a plain bone color and no normals: in three.js, `geometry.computeVertexNormals()` and `material.flatShading = false` make them smooth
+- `https://bone-atlas.masaki39.net/atlas/landmarks.manual.json`: points corrected by hand, by `id`; these win over the manifest
+
+Units are millimeters. +X is the patient's left, +Y up, +Z forward, and the origin is midway between the femoral head centers. Many landmarks were placed automatically or estimated for the drawings, so check them before you rely on a number. Keep the BodyParts3D credit visible.
+
 ### With Claude Code and other agents
 
 Give the agent the URL of this repository, for example: *"Read https://github.com/masaki39/bone-atlas and make a slide that shows a PSO with `<bone-atlas>`."* The IDs are in [docs/scenarios.md](docs/scenarios.md) and the functions in [packages/core/README.md](packages/core/README.md).

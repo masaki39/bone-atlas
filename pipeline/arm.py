@@ -147,7 +147,7 @@ def add_metacarpal5(lm, mc5: trimesh.Trimesh, mc2: trimesh.Trimesh, side: str) -
     lat -= (lat @ up) * up
     lat /= np.linalg.norm(lat)
     ant = np.cross(lat, up) * k
-    lm.add(f"metacarpal5_head_{side}", b, "Head of fifth metacarpal, centre", "第5中手骨頭の中心", head)
+    lm.add(f"metacarpal5_head_{side}", b, "Head of fifth metacarpal, center", "第5中手骨頭の中心", head)
     lm.add(f"metacarpal5_base_{side}", b, "Long axis of fifth metacarpal, near the base", "第5中手骨の長軸 (底の側)", head + up * 45)
     lm.add(f"metacarpal5_radial_{side}", b, "Radial side of the fifth metacarpal head", "第5中手骨頭の橈側", _exit(mc5, head, lat))
     # 骨幹の断面の中央を通る線のまわりで、いちばん余裕のある軌道を選ぶ

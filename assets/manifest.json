@@ -3077,7 +3077,7 @@
     {
       "id": "acl_femur_R",
       "bone": "femur_R",
-      "name_en": "ACL femoral footprint, centre",
+      "name_en": "ACL femoral footprint, center",
       "name_ja": "前十字靱帯の大腿骨付着部の中心",
       "position": [
         -83.55,
@@ -3089,7 +3089,7 @@
     {
       "id": "acl_tibia_R",
       "bone": "tibia_R",
-      "name_en": "ACL tibial footprint, centre",
+      "name_en": "ACL tibial footprint, center",
       "name_ja": "前十字靱帯の脛骨付着部の中心",
       "position": [
         -70.9,
@@ -3131,7 +3131,7 @@
     {
       "id": "pcl_femur_R",
       "bone": "femur_R",
-      "name_en": "PCL femoral footprint, centre",
+      "name_en": "PCL femoral footprint, center",
       "name_ja": "後十字靱帯の大腿骨付着部の中心",
       "position": [
         -64.95,
@@ -3143,7 +3143,7 @@
     {
       "id": "pcl_tibia_R",
       "bone": "tibia_R",
-      "name_en": "PCL tibial footprint, centre",
+      "name_en": "PCL tibial footprint, center",
       "name_ja": "後十字靱帯の脛骨付着部の中心",
       "position": [
         -72.83,
@@ -10162,7 +10162,7 @@
     {
       "id": "accessory_navicular1_R",
       "bone": "navicular_R",
-      "name_en": "Accessory navicular (type II), centre",
+      "name_en": "Accessory navicular (type II), center",
       "name_ja": "外脛骨 (II 型) の中心",
       "position": [
         -54.42,
@@ -20938,7 +20938,7 @@
     {
       "id": "metacarpal5_head_R",
       "bone": "metacarpal5_R",
-      "name_en": "Head of fifth metacarpal, centre",
+      "name_en": "Head of fifth metacarpal, center",
       "name_ja": "第5中手骨頭の中心",
       "position": [
         -231.37,
@@ -21001,7 +21001,7 @@
     {
       "id": "metacarpal4_head_R",
       "bone": "metacarpal4_R",
-      "name_en": "Head of fourth metacarpal, centre",
+      "name_en": "Head of fourth metacarpal, center",
       "name_ja": "第4中手骨頭の中心",
       "position": [
         -247.23,
@@ -21559,7 +21559,7 @@
     {
       "id": "trapezium_center_R",
       "bone": "trapezium_R",
-      "name_en": "Centre of the trapezium",
+      "name_en": "Center of the trapezium",
       "name_ja": "大菱形骨の中心",
       "position": [
         -273.43,
@@ -23615,7 +23615,7 @@
     {
       "id": "finger4_mp_R",
       "bone": "metacarpal4_R",
-      "name_en": "MP joint of the ring finger, centre of the metacarpal head",
+      "name_en": "MP joint of the ring finger, center of the metacarpal head",
       "name_ja": "薬指の MP 関節: 中手骨頭の中心",
       "position": [
         -247.28,
@@ -23651,7 +23651,7 @@
     {
       "id": "finger4_pip_R",
       "bone": "finger4_R",
-      "name_en": "PIP joint of the ring finger, centre of the head of the proximal phalanx",
+      "name_en": "PIP joint of the ring finger, center of the head of the proximal phalanx",
       "name_ja": "薬指の PIP 関節: 基節骨頭の中心",
       "position": [
         -248.81,
@@ -25915,7 +25915,7 @@
     {
       "id": "finger2_dip_R",
       "bone": "finger2_R",
-      "name_en": "DIP joint of the index finger, centre",
+      "name_en": "DIP joint of the index finger, center",
       "name_ja": "示指の DIP 関節: 中節骨の頭の先",
       "position": [
         -305.74,
@@ -26127,7 +26127,7 @@
     {
       "id": "finger2_pip_R",
       "bone": "finger2_R",
-      "name_en": "PIP joint of the index finger, centre",
+      "name_en": "PIP joint of the index finger, center",
       "name_ja": "示指の PIP 関節: 中節骨の付け根の中心",
       "position": [
         -299.45,
@@ -29274,7 +29274,7 @@
     {
       "id": "finger2_mp_R",
       "bone": "metacarpal2_R",
-      "name_en": "MP joint of the index finger, centre of the metacarpal head",
+      "name_en": "MP joint of the index finger, center of the metacarpal head",
       "name_ja": "示指の MP 関節: 中手骨頭の中心",
       "position": [
         -284.69,
@@ -29334,7 +29334,7 @@
     {
       "id": "finger3_mp_R",
       "bone": "metacarpal3_R",
-      "name_en": "MP joint of the middle finger, centre of the metacarpal head",
+      "name_en": "MP joint of the middle finger, center of the metacarpal head",
       "name_ja": "中指の MP 関節: 中手骨頭の中心",
       "position": [
         -265.4,
@@ -29418,7 +29418,7 @@
     {
       "id": "finger5_mp_R",
       "bone": "metacarpal5_R",
-      "name_en": "MP joint of the little finger, centre of the metacarpal head",
+      "name_en": "MP joint of the little finger, center of the metacarpal head",
       "name_ja": "小指の MP 関節: 中手骨頭の中心",
       "position": [
         -231.5,
@@ -34276,7 +34276,7 @@
     {
       "id": "acl_femur_L",
       "bone": "femur_L",
-      "name_en": "ACL femoral footprint, centre",
+      "name_en": "ACL femoral footprint, center",
       "name_ja": "前十字靱帯の大腿骨付着部の中心",
       "position": [
         83.27,
@@ -34288,7 +34288,7 @@
     {
       "id": "acl_tibia_L",
       "bone": "tibia_L",
-      "name_en": "ACL tibial footprint, centre",
+      "name_en": "ACL tibial footprint, center",
       "name_ja": "前十字靱帯の脛骨付着部の中心",
       "position": [
         70.66,
@@ -34330,7 +34330,7 @@
     {
       "id": "pcl_femur_L",
       "bone": "femur_L",
-      "name_en": "PCL femoral footprint, centre",
+      "name_en": "PCL femoral footprint, center",
       "name_ja": "後十字靱帯の大腿骨付着部の中心",
       "position": [
         65.23,
@@ -34342,7 +34342,7 @@
     {
       "id": "pcl_tibia_L",
       "bone": "tibia_L",
-      "name_en": "PCL tibial footprint, centre",
+      "name_en": "PCL tibial footprint, center",
       "name_ja": "後十字靱帯の脛骨付着部の中心",
       "position": [
         72.59,
@@ -41361,7 +41361,7 @@
     {
       "id": "accessory_navicular1_L",
       "bone": "navicular_L",
-      "name_en": "Accessory navicular (type II), centre",
+      "name_en": "Accessory navicular (type II), center",
       "name_ja": "外脛骨 (II 型) の中心",
       "position": [
         53.9,
@@ -52137,7 +52137,7 @@
     {
       "id": "metacarpal5_head_L",
       "bone": "metacarpal5_L",
-      "name_en": "Head of fifth metacarpal, centre",
+      "name_en": "Head of fifth metacarpal, center",
       "name_ja": "第5中手骨頭の中心",
       "position": [
         231.31,
@@ -52200,7 +52200,7 @@
     {
       "id": "metacarpal4_head_L",
       "bone": "metacarpal4_L",
-      "name_en": "Head of fourth metacarpal, centre",
+      "name_en": "Head of fourth metacarpal, center",
       "name_ja": "第4中手骨頭の中心",
       "position": [
         247.94,
@@ -52758,7 +52758,7 @@
     {
       "id": "trapezium_center_L",
       "bone": "trapezium_L",
-      "name_en": "Centre of the trapezium",
+      "name_en": "Center of the trapezium",
       "name_ja": "大菱形骨の中心",
       "position": [
         273.19,
@@ -54814,7 +54814,7 @@
     {
       "id": "finger4_mp_L",
       "bone": "metacarpal4_L",
-      "name_en": "MP joint of the ring finger, centre of the metacarpal head",
+      "name_en": "MP joint of the ring finger, center of the metacarpal head",
       "name_ja": "薬指の MP 関節: 中手骨頭の中心",
       "position": [
         247.85,
@@ -54850,7 +54850,7 @@
     {
       "id": "finger4_pip_L",
       "bone": "finger4_L",
-      "name_en": "PIP joint of the ring finger, centre of the head of the proximal phalanx",
+      "name_en": "PIP joint of the ring finger, center of the head of the proximal phalanx",
       "name_ja": "薬指の PIP 関節: 基節骨頭の中心",
       "position": [
         248.64,
@@ -57114,7 +57114,7 @@
     {
       "id": "finger2_dip_L",
       "bone": "finger2_L",
-      "name_en": "DIP joint of the index finger, centre",
+      "name_en": "DIP joint of the index finger, center",
       "name_ja": "示指の DIP 関節: 中節骨の頭の先",
       "position": [
         305.2,
@@ -57326,7 +57326,7 @@
     {
       "id": "finger2_pip_L",
       "bone": "finger2_L",
-      "name_en": "PIP joint of the index finger, centre",
+      "name_en": "PIP joint of the index finger, center",
       "name_ja": "示指の PIP 関節: 中節骨の付け根の中心",
       "position": [
         299.09,
@@ -60473,7 +60473,7 @@
     {
       "id": "finger2_mp_L",
       "bone": "metacarpal2_L",
-      "name_en": "MP joint of the index finger, centre of the metacarpal head",
+      "name_en": "MP joint of the index finger, center of the metacarpal head",
       "name_ja": "示指の MP 関節: 中手骨頭の中心",
       "position": [
         284.85,
@@ -60533,7 +60533,7 @@
     {
       "id": "finger3_mp_L",
       "bone": "metacarpal3_L",
-      "name_en": "MP joint of the middle finger, centre of the metacarpal head",
+      "name_en": "MP joint of the middle finger, center of the metacarpal head",
       "name_ja": "中指の MP 関節: 中手骨頭の中心",
       "position": [
         265.28,
@@ -60617,7 +60617,7 @@
     {
       "id": "finger5_mp_L",
       "bone": "metacarpal5_L",
-      "name_en": "MP joint of the little finger, centre of the metacarpal head",
+      "name_en": "MP joint of the little finger, center of the metacarpal head",
       "name_ja": "小指の MP 関節: 中手骨頭の中心",
       "position": [
         231.26,

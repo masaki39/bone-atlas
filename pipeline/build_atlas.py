@@ -107,6 +107,7 @@ import total_elbow  # noqa: E402
 import ulnar_impaction  # noqa: E402
 import trapezius  # noqa: E402
 import ucl  # noqa: E402
+import glb  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "assets" / "raw"
@@ -344,9 +345,10 @@ def build_structures(origin) -> list[dict]:
         if s.specks:
             whole = trimesh.Trimesh(mesh.vertices, mesh.faces)
             mesh = max(whole.split(only_watertight=False), key=lambda m: len(m.vertices))
-        # 色は描画側で付ける。三角形ごとの材料や UV は持たせない
+        # 色は描画側と glb.finish で付ける。三角形ごとの材料や UV は持たせない
         mesh = trimesh.Trimesh(mesh.vertices - origin, mesh.faces, process=False)
         mesh.export(OUT_MODELS / f"{s.id}.glb")
+        glb.finish(OUT_MODELS / f"{s.id}.glb", s.id, s.kind)
         out.append({"id": s.id, "name_en": s.name_en, "name_ja": s.name_ja, "kind": s.kind, "side": s.side, "fma": s.fma, "file": f"models/{s.id}.glb", "vertices": len(mesh.vertices)})
     return out
 
@@ -498,6 +500,7 @@ def main() -> None:
         mesh.vertices = mesh.vertices - origin
         path = OUT_MODELS / f"{b.id}.glb"
         mesh.export(path)
+        glb.finish(path, b.id)
         bones_out.append(
             {
                 "id": b.id,

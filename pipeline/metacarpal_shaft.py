@@ -26,7 +26,7 @@ def add_metacarpal_shaft(lm, mc4: trimesh.Trimesh, mc2: trimesh.Trimesh, side: s
     lat -= (lat @ up) * up
     lat /= np.linalg.norm(lat)
     ant = np.cross(lat, up) * k
-    lm.add(f"metacarpal4_head_{side}", b, "Head of fourth metacarpal, centre", "第4中手骨頭の中心", head)
+    lm.add(f"metacarpal4_head_{side}", b, "Head of fourth metacarpal, center", "第4中手骨頭の中心", head)
     lm.add(f"metacarpal4_base_{side}", b, "Long axis of fourth metacarpal, near the base", "第4中手骨の長軸 (底の側)", head + up * 45)
     lm.add(f"metacarpal4_radial_{side}", b, "Radial side of the fourth metacarpal head", "第4中手骨頭の橈側", _exit(mc4, head, lat))
     for i, u in enumerate(LEVELS, 1):

@@ -31,7 +31,7 @@ def add_rheumatoid(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
 
         if k != 4:
             d, rad, mp = frames[1][2], frames[1][3], end(0, 9)
-            for key, p, e, j in (("mp", mp, "centre of the metacarpal head", "中手骨頭の中心"), ("mp_axis", mp - d * 20, "proximal direction of the proximal phalanx", "基節骨の長軸の近位の向き"), ("mp_radial", mp + rad * 10, "radial direction", "橈側の向き")):
+            for key, p, e, j in (("mp", mp, "center of the metacarpal head", "中手骨頭の中心"), ("mp_axis", mp - d * 20, "proximal direction of the proximal phalanx", "基節骨の長軸の近位の向き"), ("mp_radial", mp + rad * 10, "radial direction", "橈側の向き")):
                 lm.add(f"finger{k}_{key}_{side}", mc, f"MP joint of the {en} finger, {e}", f"{ja}の MP 関節: {j}", p)
         lm.add(f"mcp_stem{k}_prox_{side}", mc, f"Silicone MCP implant of the {en} finger, tip of the metacarpal stem", f"{ja}の MP 関節のシリコン人工関節: 中手骨側の軸の先", canal(0, STEM[0]))
         lm.add(f"mcp_stem{k}_dist_{side}", fi, f"Silicone MCP implant of the {en} finger, tip of the phalangeal stem", f"{ja}の MP 関節のシリコン人工関節: 基節骨側の軸の先", canal(1, STEM[1]))
