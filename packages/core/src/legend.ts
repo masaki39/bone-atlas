@@ -430,6 +430,7 @@ export const LEGEND_CASES: Record<string, Record<string, Name>> = {
   "congenital-vertical-talus": { f0a58a: ["Talus", "距骨"], "9cc4e4": ["Navicular", "舟状骨"] },
   "vertical-talus-dobbs": { f0a58a: ["Talus", "距骨"], "9cc4e4": ["Navicular", "舟状骨"] },
   "neer-classification": { e9b949: ["Head", "骨頭"], "5fa8d3": ["Greater tuberosity", "大結節"], "7cc27a": ["Lesser tuberosity", "小結節"], e8e0cf: ["Shaft", "骨幹"] },
+  "distal-clavicle-plating": { e9b949: ["Lateral fragment", "外側の骨片"] },
   "proximal-humerus-reverse-arthroplasty": { e9b949: ["Head", "骨頭"], "5fa8d3": ["Greater tuberosity", "大結節"], "7cc27a": ["Lesser tuberosity", "小結節"], e8e0cf: ["Shaft", "骨幹"] },
   "samilson-prieto-classification": { e9b949: SPUR },
   "rockwood-classification": { e9b949: ["Clavicle", "鎖骨"] },

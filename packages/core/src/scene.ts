@@ -415,6 +415,7 @@ export type ImplantSpec =
   | { kind: "ankleProsthesis"; side: Side; part: "tibia" | "talus" | "insert" } // 人工足関節の部品
   | { kind: "femoralCerclage"; side: Side; /** 1: 上, 2: 下 */ index: 1 | 2 } // 転子下骨折を束ねる締結ワイヤー
   | { kind: "femoralLag"; side: Side } // 髄内釘を通って骨頭へ入るラグスクリュー
+  | { kind: "hipScrewPlate"; side: Side } // スライディングヒップスクリューの、筒の付いたプレートと骨幹のスクリュー 4 本 (骨頭へ入る太いスクリューは femoralLag)
   | { kind: "femoralLock"; side: Side } // 髄内釘の遠位の横止めスクリュー
   | { kind: "tibialNail"; side: Side; /** 入れ替えた太い釘 */ thick?: boolean; /** このあと抜く釘 */ loose?: boolean } // 脛骨の髄内釘
   | { kind: "tibialLock"; side: Side; /** 1・2: 近位, 3・4: 遠位 */ index: 1 | 2 | 3 | 4; /** このあと抜くもの */ loose?: boolean } // その横止めスクリュー
@@ -426,6 +427,8 @@ export type ImplantSpec =
   | { kind: "lateralTibialPlate"; side: Side } // 脛骨高原骨折の外側プレートと骨幹のスクリュー
   | { kind: "raftScrews"; side: Side } // その近位で関節面を下から支えるスクリュー (4 本)
   | { kind: "mtp1Plate" | "mtp1LagScrew"; side: Side } // 母趾 MTP 関節固定術の背側プレートと、引き寄せスクリュー
+  | { kind: "chevronScrew"; side: Side } // 第 1 中足骨のシェブロン法の、頭のないスクリュー
+  | { kind: "distalClaviclePlate"; side: Side } // 鎖骨遠位端の上面のプレートとスクリュー
   | { kind: "metatarsal1Plate"; side: Side } // 第 1 中足骨の近位骨切りの内側のプレートとスクリュー
   | { kind: "calcanealPlate"; side: Side } // 踵骨骨折の外側のプレートとスクリュー
   | { kind: "calcanealFacetScrews"; side: Side } // 後距踵関節面のすぐ下を、載距突起へ向かうスクリュー (2 本)

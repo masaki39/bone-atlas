@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- New cases: total hip arthroplasty, and reduction with screws, for a displaced femoral neck fracture; reverse shoulder arthroplasty for a proximal humerus fracture; partial meniscectomy (920 in all).
+- New cases: total hip arthroplasty, and reduction with screws, for a displaced femoral neck fracture; reverse shoulder arthroplasty for a proximal humerus fracture; partial meniscectomy; a sliding hip screw; the distal chevron osteotomy; plating of a distal clavicle fracture (923 in all).
+- Search: a disease followed by “surgery” returns the operations for it, and about 30 more common phrases and abbreviations are understood.
 - `viewer.setAnnotations(false)` and the `plain` attribute of `<bone-atlas>` hide the labels and the measurement lines, for adding your own text. The case page has the same switch, and saved pictures and videos follow it.
 - Overlays for the local kyphosis across a fracture, an infection or a tumor (`LK-T12-L2` and other ranges). 20 cases show it.
 - New overlays: `symphysis` (width of the pubic symphysis), `ulnarVarianceL` (ulnar variance) and `cobbT12L2` (Cobb angle at fixed levels). Ten cases defined by such a measurement now show it in the picture.

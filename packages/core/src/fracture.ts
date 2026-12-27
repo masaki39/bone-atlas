@@ -1415,6 +1415,13 @@ export function coxaVara(side: Side, m: { cut?: "cut" | "wedge" | "closed" } = {
   };
 }
 
+/** スライディングヒップスクリューのプレートの穴とスクリューの先 (大腿骨の座標。穴は外側の皮質をメッシュで測った値、間隔は推定)。1・2 は筒の付け根で、スクリューは 3〜6 */
+export const HIP_SCREW_PLATE: { points: Local[]; tips: Local[]; /** 筒の長さ (mm) */ barrel: number } = {
+  points: [[22.5, -8, -8.6], [20.3, -17.3, -8.6], [17, -40, -7.6], [15.9, -56, -6], [15.2, -72, -4.5], [14.6, -88, -3]],
+  tips: [[-17.5, -40, -7.6], [-16.4, -56, -6], [-15.9, -72, -4.5], [-15.6, -88, -3]],
+  barrel: 36,
+};
+
 /** 外反骨切りのプレートの穴とスクリューの先 (大腿骨の座標、変形したあとの骨の上)。1〜3 は近位、4〜7 は骨幹。推定 */
 export const VALGUS_PLATE: [Local, Local][] = [
   [[27, 6, -9], [-20, 6, -9]], [[24.5, -5, -9], [-20, -2, -9]], [[20, -17, -8], [-15, -12, -9]],
@@ -3284,20 +3291,30 @@ const MT1_OSTEOTOMY: CutPlane = { n: [-0.357, -0.448, 0.82], k: 101.9 };
 const MTP1: Local = [-62.5, -36, 122];
 const MT1_EMINENCE: CutPlane[] = [{ n: [-0.92, 0, -0.4], k: 16.6 }, { n: [0, 0, 1], k: 107 }];
 
+/** 遠位骨切り (シェブロン法) の中心と、横から見て V 字 (頂点が前、開き 70°) に切る面。どちらかの面より前が骨頭の骨片。推定 */
+const MT1_NECK: Local = [-56.2, -28.6, 107];
+const MT1_CHEVRON: CutPlane[] = ([[0, 0.485, 0.875], [0, -0.988, 0.157]] as Local[]).map((n) => ({ n, k: n[1] * MT1_NECK[1] + n[2] * MT1_NECK[2] }));
+/** シェブロン法のスクリューの入口と先 (近位の骨片に付けた、踵の座標系の点)。推定 */
+export const CHEVRON_SCREW: [Local, Local] = [[-51.5, -15.5, 97], [-55.5, -34, 114]];
+
 /**
  * 外反母趾。adduction: 第 1 中足骨が基部を中心に内側へ開く角度、valgus: 母趾が外側へ傾く角度 (もとの向きから。度)。
  * correction を与えると、近位で骨切りして遠位の骨片を外側へ回す (度)。eminence: 骨頭の内側の出っ張りを切除する。
+ * slide を与えると、代わりに骨頭のすぐ手前で V 字に切り、骨頭を外側へ slide mm ずらす (シェブロン法)。
  */
-export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean } = {}): FractureSpec[] {
-  const { adduction = 0, valgus = 0, correction = 0 } = m;
+export function halluxValgus(side: Side, m: { adduction?: number; valgus?: number; correction?: number; eminence?: boolean; slide?: number } = {}): FractureSpec[] {
+  const { adduction = 0, valgus = 0, correction = 0, slide } = m;
+  const center = slide === undefined ? MT1_CUT : MT1_NECK;
   const about = (c: Local, deg: number, p: Local): Local => {
     const [t, l, a] = [(deg * Math.PI) / 180, p[0] - c[0], p[2] - c[2]];
     return [c[0] + l * Math.cos(t) + a * Math.sin(t), p[1], c[2] + a * Math.cos(t) - l * Math.sin(t)];
   };
   const minus = (p: Local, q: Local) => p.map((v, i) => v - q[i]) as Local;
   // 骨切りの中心は中足骨と一緒に動き、遠位はそこで戻る
-  const cut = about(MT1_BASE, -adduction, MT1_CUT);
-  const distal = { pivot: MT1_CUT, rotate: [0, correction - adduction, 0] as Local, shift: minus(cut, MT1_CUT) };
+  const moved = about(MT1_BASE, -adduction, center);
+  const t = (adduction * Math.PI) / 180;
+  const cut: Local = [moved[0] + (slide ?? 0) * Math.cos(t), moved[1], moved[2] + (slide ?? 0) * Math.sin(t)];
+  const distal = { pivot: center, rotate: [0, correction - adduction, 0] as Local, shift: minus(cut, center) };
   const joint = about(cut, correction - adduction, MTP1.map((v, i) => v + distal.shift[i]) as Local);
   const frame = `heel_${side}`;
   return [
@@ -3307,7 +3324,7 @@ export function halluxValgus(side: Side, m: { adduction?: number; valgus?: numbe
       osteotomy: true,
       fragments: [
         ...(m.eminence ? [{ planes: MT1_EMINENCE, removed: true, ...distal }] : []),
-        ...(correction ? [{ planes: [MT1_OSTEOTOMY], ...distal }] : []),
+        ...(slide !== undefined ? MT1_CHEVRON : correction ? [MT1_OSTEOTOMY] : []).map((q) => ({ planes: [q], ...distal })),
         { planes: [], pivot: MT1_BASE, rotate: [0, -adduction, 0] },
       ],
     },
@@ -6531,13 +6548,19 @@ export function robinsonFracture(side: Side, type: RobinsonType): FractureSpec[]
 export type DistalClavicleType = "I" | "IIA" | "IIB" | "IIC" | "III" | "V";
 /** 鎖骨遠位端骨折の折れる位置 (l)。円錐靱帯の付着が 40〜43、菱形靱帯が 49〜58、肩鎖関節が 75 あたり (推定) */
 export const DISTAL_CLAVICLE_LEVEL: Record<Exclude<DistalClavicleType, "III">, number> = { I: 62, IIA: 33, IIB: 46.5, IIC: 62, V: 62 };
+/** 鎖骨遠位端のプレートの穴とスクリューの先 (鎖骨の座標。外側から。上面と下面はメッシュで測り、間隔と本数は推定)。4 は骨折線の上で、スクリューを入れない */
+export const DISTAL_CLAVICLE_PLATE: { points: Local[]; tips: Record<number, Local> } = {
+  points: [[69, 3.4, -7], [61.5, 5.9, -9.7], [54, 6.5, -13], [45, 7.2, -16.5], [36, 7.9, -16.9], [27, 8, -13.8], [18, 7, -9.3]],
+  tips: { 1: [67.5, -5, -7], 2: [60.5, -4, -9.7], 3: [53, -3.5, -13], 5: [36, -3.2, -16.9], 6: [27, -2.8, -13.8], 7: [18, -2.5, -9.3] },
+};
 /** 鎖骨遠位端骨折の Neer 分類 (IIC と V は後から加わった型)。内側の骨片が僧帽筋などに引かれて上と後ろへずれる。動く量は推定 */
-export function distalClavicleFracture(side: Side, type: DistalClavicleType): FractureSpec[] {
+export function distalClavicleFracture(side: Side, type: DistalClavicleType, reduced?: /** clear: 外側の骨片を透かす */ "opaque" | "clear"): FractureSpec[] {
   const bone = `clavicle_${side}`;
   const tint = MASON_TINTS[0];
   if (type === "III") return [{ bone, fragments: [{ planes: [{ n: [0.707, 0.707, 0], k: 47.5 }], shift: [0.8, 1.6, 0], tint }, { planes: [] }] }];
   const lateral: FragmentSpec = { planes: [{ n: [1, 0, 0], k: DISTAL_CLAVICLE_LEVEL[type] }], tint };
   if (type === "I") return [{ bone, fragments: [{ ...lateral, shift: [0.8, 0, 0] }, { planes: [] }] }];
+  if (reduced) return [{ bone, fragments: [{ ...lateral, clear: reduced === "clear" }, { planes: [] }] }];
   // 胸鎖関節を中心に、内側の骨片の先が上がる
   const medial: FragmentSpec = { planes: [], pivot: [-72, 0, 0], rotate: [0, 0, 5.5], shift: [0, 0, -3] };
   const under: FragmentSpec = { planes: [{ n: [1, 0, 0], k: 35 }, { n: [0, -1, 0], k: 0.5 }], tint: MASON_TINTS[1] };
