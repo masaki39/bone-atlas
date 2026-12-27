@@ -2,7 +2,7 @@ import { risserPelvis, type RisserStage } from "../risser";
 import type { SymphysisState } from "../symphysis";
 import { royCamilleFracture, type RoyCamilleType, thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
 import { bilateralRods, bilateralScrews, type FractureSpec, type SceneSpec } from "../scene";
-import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { seeThroughFragments, LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
 /** 骨盤の外傷 (左)。 */
 
@@ -435,7 +435,7 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       "骨折線が仙腸関節に入るかどうかは CT の水平断で確かめる",
     ],
     groups: GROUPS,
-    focus: FOCUS,
+    focus: ["ASIS_L", "PSIS_L", "PSIS_R"],
     view: "superior",
     measures: [],
     before: { soft: none },
@@ -467,12 +467,12 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
       "同じ報告では、3 か月から部分荷重を始め、4〜6 か月で全荷重にしている",
     ],
     groups: GROUPS,
-    focus: FOCUS,
+    focus: ["ASIS_L", "PSIS_L", "PSIS_R"],
     view: "superior",
     measures: [],
     before: { ...crescent, ghost: ["hip_L", "sacrum"] },
     steps: (_, after) => [0, 1].map((n) => ({ ...after, implants: after.implants!.slice(0, n) })),
-    after: { soft: none, ghost: ["hip_L", "sacrum"], fractures: [crescentFracture("L")], implants: [{ kind: "posteriorIliacScrew", side: "L" }, { kind: "iliosacralScrew", side: "L" }] },
+    after: seeThroughFragments({ soft: none, ghost: ["hip_L", "sacrum"], fractures: [crescentFracture("L")], implants: [{ kind: "posteriorIliacScrew", side: "L" }, { kind: "iliosacralScrew", side: "L" }] }),
     stepLabels: ["前の骨片を外へ回して戻す", "上後腸骨棘の近くから、骨折線を貫くスクリューを入れる", "腸骨の外側から S1 の椎体へスクリューを入れる"],
     beforeLabel: "手術前",
     afterLabel: "固定後",

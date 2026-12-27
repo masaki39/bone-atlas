@@ -7,7 +7,7 @@ import { takakuraAnkle, type TakakuraStage, brodskyFoot, type BrodskyType, johns
 import { goutErosion, type TophusState } from "../tophus";
 import { hawkinsFracture, verticalTalus, weberFracture, type WeberType } from "../fracture";
 import { laugeHansenFracture, type LaugeHansenType, sandersFracture, type SandersType, halluxPhalanxFracture, littleToeFracture, chopartDislocation, cavusFoot, malleolarStressFracture, metatarsalShaftFractures, calcanealProcessFracture, talarProcessFracture, heelAvulsionFracture, navicularBodyFracture, cuboidNutcracker, maisonneuveFracture, bunionette, ankleDorsiflexion, freibergDisease, subtalarDislocation, adultFlatfoot, charcotFoot, clubfoot, ankleArthritis, calcanealApophysis, haglundHeel, kohlerDisease, ankleFracture, calcanealFracture, essexLoprestiFracture, sangeorzanFracture, type EssexLoprestiType, calcanealStressFracture, metatarsalStressFracture, navicularStressFracture, coalitionResection, FOOT_BONES, halluxRigidus, hammertoe, plantarPlateTear, halluxValgus, MTP1_FUSED, jonesFracture, lateralAnkleInstability, lisfrancInjury, pilonFracture, talarDomeLesion, rheumatoidLesserToes, talarNecrosis, talarBodyFracture, talarNeckFracture, tillauxFracture, triplaneFracture } from "../fracture";
-import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
 /** 足関節・足 (左)。 */
@@ -3163,7 +3163,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     view: "left",
     measures: [],
     before: processBroken,
-    after: { ...PROCESS, ghost: ["fibula_L", "talus_L"], fractures: [talarProcessFracture("L", 0)], implants: [{ kind: "talarProcessScrew", side: "L", index: 1 }, { kind: "talarProcessScrew", side: "L", index: 2 }] },
+    after: seeThroughFragments({ ...PROCESS, ghost: ["fibula_L", "talus_L"], fractures: [talarProcessFracture("L", 0)], implants: [{ kind: "talarProcessScrew", side: "L", index: 1 }, { kind: "talarProcessScrew", side: "L", index: 2 }] }),
     steps: () => [{ ...PROCESS, fractures: [talarProcessFracture("L", 0)] }],
     stepLabels: ["骨片を戻し、距骨下関節の面の段差をなくす", "突起の先からスクリュー 2 本で留める"],
     beforeLabel: "手術前",
@@ -4649,7 +4649,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     view: "left",
     measures: [],
     before: anteriorProcessBroken,
-    after: { ...ANTERIOR_PROCESS, ghost: ["fibula_L", "calcaneus_L"], fractures: [calcanealProcessFracture("L", 0)], implants: [{ kind: "calcanealProcessScrew", side: "L", index: 1 }, { kind: "calcanealProcessScrew", side: "L", index: 2 }] },
+    after: seeThroughFragments({ ...ANTERIOR_PROCESS, ghost: ["fibula_L", "calcaneus_L"], fractures: [calcanealProcessFracture("L", 0)], implants: [{ kind: "calcanealProcessScrew", side: "L", index: 1 }, { kind: "calcanealProcessScrew", side: "L", index: 2 }] }),
     steps: () => [{ ...ANTERIOR_PROCESS, fractures: [calcanealProcessFracture("L", 0)] }],
     stepLabels: ["骨片を下へ戻し、踵立方関節の面の段差をなくす", "突起の上からスクリュー 2 本で留める"],
     beforeLabel: "手術前",

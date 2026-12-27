@@ -24,7 +24,7 @@ import type { GustiloType } from "../compartments";
 import { ao33Fracture, type Ao33Type, openTibialFracture } from "../fracture";
 import { transtibialAmputation } from "../amputation";
 import { ricketsLeg, salterHarrisFracture, schatzkerFracture, anteriorTibialStressFracture, kneeFlexion, tibialTorsion, tubercleTransfer, hoffaFracture, letenneurFracture, type LetenneurType, trimmedPatellarPole, tibialEminenceFracture, meyersFracture, prominentTubercle, tibialNonunion, condylarWindow, brodieTibia, blountTibia, looseTibialTray, congenitalTibialPseudarthrosis, kneeOsteochondralAutograft, kneeOsteochondritis, kneeOsteonecrosis, patellofemoralJoint, trochlearDysplasia, partialKnee, proximalTibialPhysealFracture, proximalTibialValgus, anteriorKneeDislocation, anteriorTibialTranslation, pclAvulsionFracture, segondFracture, tibiofibularDislocation, bipartitePatella, distalFemoralPhysealFracture, physealBar, distalFemurFracture, periprostheticKneeFracture, distalFemoralResection, distalFemoralValgus, kneeFemur, kneeTibia, patellaAlta, patellaFracture, tibialTubercleFracture, lateralKneeOpening, medialKneeOpening, patellarDislocation, proximalTibia, tibialPlateauFracture, FOOT_BONES, tibialBoneTransport, tibialLengthening, tibialShaftFracture, patellarSleeveFracture } from "../fracture";
-import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, SceneSpec } from "../scene";
 
 /** 膝・下腿 (左)。 */
@@ -6179,7 +6179,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     view: "left",
     measures: [],
     before: hoffa(1),
-    after: { ...hoffa(0), ghost: ["femur_L"], implants: [1, 2].map((index) => ({ kind: "hoffaScrew" as const, side: "L" as const, index: index as 1 | 2 })) },
+    after: seeThroughFragments({ ...hoffa(0), ghost: ["femur_L"], implants: [1, 2].map((index) => ({ kind: "hoffaScrew" as const, side: "L" as const, index: index as 1 | 2 })) }),
     steps: () => [hoffa(0)],
     stepLabels: ["骨片をもとの位置に戻す", "前から 2 本のスクリューで締めて留める"],
     beforeLabel: "手術前",
