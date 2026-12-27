@@ -1015,9 +1015,9 @@ export const THORACOLUMBAR: ScenarioDef[] = [
       points: ["A slip of 50% or more is high grade (III 50–75%, IV 75–100%)", "Lumbosacral kyphosis, not only the slip, drives progression and symptoms", "With a retroverted pelvis (high PT, low SS) reduction is considered. With a balanced pelvis (low PT, high SS), fusion without reduction is acceptable", "The detached arch stays behind with the sacrum"],
       beforeLabel: "Lysis only",
       afterLabel: "High-grade slip",
-      assumptions: ["L5 tilt (24°), pelvic retroversion (16°) and lordosis added above the slip (26°)", "Rounding of the sacral dome and wedging of L5, typical of this disease, are not modeled; the model's PI is ordinary, not high", "Before the slip this model already reads about −22% at L5/S1, so the displacement drawn is larger than the measured slip"],
+      assumptions: ["L5 tilt (24°), pelvic retroversion (16°) and lordosis added above the slip (26°)", "Rounding of the sacral dome and wedging of L5, typical of this disease, are not modeled; the model's PI is ordinary, not high"],
     },
-    assumptions: ["L5 の前傾 (24°)、骨盤の後傾 (16°)、すべりの上で増やした前弯 (26°)", "この疾患に特徴的な仙骨上縁の円形化と L5 の台形化は作っていない。骨格の PI も高くなく、ふつうの値", "この骨格はすべりのない状態でも L5/S1 のすべり率が約 −22% と出る。描いた移動量は計測値より大きい"],
+    assumptions: ["L5 の前傾 (24°)、骨盤の後傾 (16°)、すべりの上で増やした前弯 (26°)", "この疾患に特徴的な仙骨上縁の円形化と L5 の台形化は作っていない。骨格の PI も高くなく、ふつうの値"],
   },
   {
     id: "wiltse-classification",

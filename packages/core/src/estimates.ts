@@ -99,3 +99,14 @@ export function drawnEstimate(before: SceneSpec, after: SceneSpec, locale: Local
   if (!parts.length) return undefined;
   return ja ? `図示のために決めた値: ${parts.join("、")}` : `Chosen for the drawing: ${parts.join("; ")}`;
 }
+
+/** すべりのない状態で、この骨格のすべり率が 0 から離れて出る高位 (%)。計測点の誤りではなく、元の骨格の並びによる。値は計測と合うことをテストで確かめる。 */
+export const RESTING_SLIP: Record<string, number> = { C2: -8, L4: 9, L5: -22 };
+
+/** すべり率を測る症例に付ける断り。値だけを読んで、すべりのない状態を「すべり −22%」と受け取らないように。 */
+export function restingSlipNote(measures: { id: string }[], locale: Locale): string | undefined {
+  const at = Object.keys(RESTING_SLIP).filter((v) => measures.some((m) => m.id === `slip-${v}`));
+  if (!at.length) return undefined;
+  const list = at.map((v) => `${v}/${v === "L5" ? "S1" : v[0] + (Number(v.slice(1)) + 1)}: ${RESTING_SLIP[v] < 0 ? "−" : "+"}${Math.abs(RESTING_SLIP[v])}%`).join(locale === "ja" ? "、" : "; ");
+  return locale === "ja" ? `この骨格は、すべりのない状態でもすべり率が 0% にならない (${list})。値そのものより、変化した量で見る` : `This skeleton does not read 0% slip even without a slip (${list}). Go by the change, not by the value itself`;
+}
