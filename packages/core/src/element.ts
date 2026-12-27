@@ -10,6 +10,7 @@ const NOTE = { en: "Schematic for teaching. Not for diagnosis or surgical planni
 const STYLE = `:host{display:block;position:relative;height:480px;background:#0f1216;color:#fff;font:14px/1.4 system-ui,sans-serif;overflow:hidden}
 :host([hidden]){display:none}
 #view{position:absolute;inset:0}
+#view canvas{touch-action:pan-y !important}
 #label{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:6px;background:#000a;font-weight:600;pointer-events:none}
 #label:empty{display:none}
 #credit{position:absolute;left:0;bottom:0;padding:2px 8px;font-size:10px;color:#c4cad1;background:#0009;pointer-events:none}`;
@@ -60,6 +61,20 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
     private asleep = true;
     private playing = 0;
     private replay?: () => void;
+
+    constructor() {
+      super();
+      // 長いページでは、図の上のホイールでもページが送られるようにする (Ctrl か ⌘ を押しながらとピンチは拡大。送る先のないページではホイールだけで拡大)
+      const zoom = (on: (e: WheelEvent) => boolean) => (e: WheelEvent) => {
+        if (this.viewer) this.viewer.controls.enableZoom = on(e);
+      };
+      const scrolls = () => {
+        const page = document.scrollingElement;
+        return !!page && page.scrollHeight > page.clientHeight + 1;
+      };
+      this.addEventListener("wheel", zoom((e) => e.ctrlKey || e.metaKey || !scrolls()), { capture: true, passive: true });
+      this.addEventListener("wheel", zoom(() => true), { passive: true });
+    }
 
     connectedCallback() {
       // 高さが決まらないと、並んだ要素がすべて画面の近くにあることになるので、枠を先に作る
