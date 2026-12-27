@@ -180,8 +180,8 @@ const C1_ARCH_HALF = 12;
 /** 椎弓の下部だけを切除するとき (laminectomy の part: "inferior") の上の縁: 下終板からの高さ (椎体高に対する割合)。頭側の椎弓は左右がつながったまま残る。推定 */
 export const LAMINA_BRIDGE = 0.28;
 
-/** 分離部 (parsDefect) の裂け目の幅 (mm)。 */
-export const PARS_GAP = 1.5;
+/** 分離部 (parsDefect) の裂け目の幅 (mm)。見やすさのための推定 */
+export const PARS_GAP = 2;
 /** 上位頸椎の骨折 (dens / hangman / jefferson) の骨折線の幅 (mm)。見やすさのための推定 */
 export const FRACTURE_GAP = 0.8;
 /** 歯突起骨折 (II 型) の高さ: C2 の局所座標 u。歯突起と椎体の境目で、上関節面の内側縁より上 */

@@ -213,6 +213,8 @@ export class AtlasViewer {
   private spacers: THREE.Object3D[] = [];
   private readonly sectionCaps: SectionCaps;
   private sceneOverlayOff: (() => void)[] = [];
+  /** 今のカメラの向きのもとになった heading (度)。setView の前は null */
+  private heading: number | null = null;
   private currentScene: SceneSpec = {};
   private pose: Pose = {};
   private animation: Animation | null = null;
@@ -682,6 +684,7 @@ export class AtlasViewer {
   private buildScene(spec: SceneSpec): void {
     this.clearScene();
     this.tween = null;
+    this.turnTo(spec.heading ?? 0);
     this.grafting = false;
     this.graftMaterial.opacity = 1;
     this.sceneDirty = false;
@@ -786,6 +789,7 @@ export class AtlasViewer {
     } else if (part === "end" && w?.part !== "end") {
       if (!w) this.prepareTween(from, to);
       this.applyTween(1);
+      this.turnTo(to.heading ?? 0);
       const ready = this.tween!;
       this.keepPicture();
       this.buildScene(to);
@@ -794,6 +798,7 @@ export class AtlasViewer {
       if (!w || w.part === "end") this.prepareTween(from, to);
       this.dissolve.clear();
       this.applyTween(at);
+      this.turnTo((from.heading ?? 0) + ((to.heading ?? 0) - (from.heading ?? 0)) * at);
     }
     this.dissolve.set(part === "move" ? 0 : 1 - at);
     Object.assign(this.tween!, { at: t, part });
@@ -1465,8 +1470,21 @@ export class AtlasViewer {
 
   // ---------------------------------------------------------------- カメラ
 
+  /** 見せる部分の正面の向き (`SceneSpec.heading`) が変わった分だけ、注視点のまわりにカメラを回す。向きは setView で決まるので、その前は何もしない */
+  private turnTo(heading: number): void {
+    if (this.heading === null || heading === this.heading) return;
+    const turn = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(heading - this.heading));
+    this.heading = heading;
+    const { target } = this.controls;
+    this.camera.position.sub(target).applyQuaternion(turn).add(target);
+    this.camera.up.applyQuaternion(turn);
+    this.camera.lookAt(target);
+    this.controls.update();
+  }
+
   setView(view: ViewName, opts: { target?: Vec3; distance?: number } = {}): void {
-    const t = THREE.MathUtils.degToRad(this.currentScene.heading ?? 0);
+    this.heading = this.currentScene.heading ?? 0;
+    const t = THREE.MathUtils.degToRad(this.heading);
     // 足はつま先、手の輪切りは手のひらを画面の上にする
     const frontUp = view === "superior" && this.currentScene.toesUp;
     const [dir, up] = [VIEWS[view].dir, frontUp ? ([0, 0, 1] as Vec3) : view === "left" && this.currentScene.backUp ? ([0, 0, -1] as Vec3) : VIEWS[view].up].map(([x, y, z]): Vec3 => [x * Math.cos(t) + z * Math.sin(t), y, z * Math.cos(t) - x * Math.sin(t)]);

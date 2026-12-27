@@ -343,7 +343,8 @@ const adductus = (stage?: "cut" | "corrected"): SceneSpec => ({ ...ADDUCTUS_BASE
 /** 先天性内反足 (左)。前の外側寄りから見る */
 const VERTICAL_FOCUS = ["achilles7_R", "ankle_center_R", "calcaneal_tuberosity_R", "metatarsal1_head_R"];
 const vertical = (m: Parameters<typeof verticalTalus>[1], released = false): SceneSpec => ({ soft: none, tint: { talus_R: "#f0a58a", navicular_R: "#9cc4e4" }, fractures: verticalTalus("R", m), jointLigaments: [{ kind: "achilles", side: "R", ...(released && { released }) }] });
-const DOBBS_WIRE: ImplantSpec[] = [{ kind: "chopartWire", side: "R", at: "talonavicular1" }];
+/** 鋼線は骨の中を通るので、通る骨を透かす */
+const DOBBS_WIRE: Pick<SceneSpec, "implants" | "ghost"> = { ghost: ["talus_R", "navicular_R", "cuneiform1_R", "metatarsal1_R"], implants: [{ kind: "chopartWire", side: "R", at: "talonavicular1" }] };
 const CLUB: SceneSpec = { soft: none, heading: 20, jointLigaments: [{ kind: "achilles", side: "L" }] };
 const CLUB_FOCUS = ["achilles7_L", "ankle_center_L", "calcaneal_tuberosity_L", "metatarsal5_head_L", "metatarsal5_tuberosity_L"];
 const club = (m: Parameters<typeof clubfoot>[1]): SceneSpec => ({ ...CLUB, fractures: clubfoot("L", m) });
@@ -5311,11 +5312,11 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     view: "left",
     measures: [],
     before: vertical({ severity: 1 }),
-    after: { ...vertical({}, true), implants: DOBBS_WIRE },
+    after: { ...vertical({}, true), ...DOBBS_WIRE },
     steps: () => [
       vertical({ severity: 0.5, equinus: 6 }),
       vertical({ equinus: 15 }),
-      { ...vertical({ equinus: 15 }), implants: DOBBS_WIRE },
+      { ...vertical({ equinus: 15 }), ...DOBBS_WIRE },
     ],
     stepLabels: ["ギプスを巻き替えながら、前足部を底屈・内反させ、距骨の頭を押し上げる", "舟状骨が距骨の前に戻る。尖足は残る", "甲から第1列に沿って鋼線を入れ、距舟関節を留める", "アキレス腱を切り、足首を反らせて尖足を直す"],
     beforeLabel: "治療前",

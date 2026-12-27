@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- When `heading` changes between two scenes, the camera now turns with it (after `setView`), in `applyScene`, `animateScene` and `seekScene`.
 - `viewer.exportGlb(name)`: what is on screen as a GLB file, for PowerPoint 3D models and other 3D software.
 - The glb models carry a plain material, their ID as the name, and the BodyParts3D credit, so other viewers no longer show them black.
 - English landmark names use US spelling (`center`).

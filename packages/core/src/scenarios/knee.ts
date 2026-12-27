@@ -58,6 +58,8 @@ const CRAWFORD_FOCUS = ["lateral_malleolus_L", "leg_fibula_back4_L", "leg_medial
 /** 腓骨列欠損 (左)。前の外側から見る */
 const hemimelia = (type?: FibularType): SceneSpec => ({ soft: none, showResected: false, heading: 30, ...(type && { fractures: fibularHemimelia("L", type) }) });
 const RIGHT_LEG = ["femur", "patella", "tibia", "fibula", ...FOOT_BONES].map((b) => `${b}_R`);
+/** 骨を切った段階で見せるすき間 (mm)。切った線は脚全体の大きさでは見えないため。推定 */
+const CUT_GAP = 3;
 const RING = { kind: "ringFixator" as const, side: "L" as const };
 const CPT_BROKEN: SceneSpec = { fractures: congenitalTibialPseudarthrosis("L", { angle: 14 }), showResected: false, soft: none, jointLigaments: [{ kind: "tibialHamartoma", side: "L" }] };
 const TRANSPORT_RING = { ...RING, transport: true };
@@ -930,14 +932,14 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     before: { fractures: [], soft: none },
     steps: () => [
       { fractures: [], soft: none, implants: [RING] },
-      { fractures: tibialLengthening("L"), soft: none, implants: [RING, regenerate()] },
+      { fractures: tibialLengthening("L", CUT_GAP), soft: none, implants: [RING, regenerate()] },
       { fractures: tibialLengthening("L", 40), soft: none, implants: [RING, regenerate()] },
     ],
     after: { fractures: tibialLengthening("L", 40), soft: none, implants: [RING, regenerate(), regenerate(true)] },
     stepLabels: ["輪を鋼線で骨に留める", "脛骨と腓骨を切る", "少しずつ引き離す", "新しい骨が硬くなるのを待つ"],
     beforeLabel: "手術前",
     afterLabel: "延長後",
-    assumptions: [STEP_ASSUMPTION, "手術前の下腿は、このモデルの骨をそのまま短い側として描いた。延ばす量 (40 mm)", "骨を切る高さと、輪の数・大きさ・高さ、鋼線とねじ棒の向き。新しい骨の形"],
+    assumptions: [STEP_ASSUMPTION, "手術前の下腿は、このモデルの骨をそのまま短い側として描いた。延ばす量 (40 mm)", "骨を切る高さと、輪の数・大きさ・高さ、鋼線とねじ棒の向き。新しい骨の形", "骨を切った段階のすき間 (3 mm)。切った所が見えるように開いて描いた"],
     en: {
       name: "Tibial lengthening (left, ring fixator)",
       summary: "A ring fixator is applied, the tibia and fibula are cut, and the ends are drawn apart little by little. New bone fills the gap and the leg becomes longer (40 mm in this picture).",
@@ -952,7 +954,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       steps: ["Fix the rings to the bone with wires", "Cut the tibia and fibula", "Draw the ends apart little by little", "Wait for the new bone to harden"],
       beforeLabel: "Before surgery",
       afterLabel: "Lengthened",
-      assumptions: [STEP_ASSUMPTION_EN, "The leg before surgery is simply this model's bone, taken as the shorter side. The amount of lengthening (40 mm)", "The level of the cuts, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone"],
+      assumptions: [STEP_ASSUMPTION_EN, "The leg before surgery is simply this model's bone, taken as the shorter side. The amount of lengthening (40 mm)", "The level of the cuts, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone", "The gap when the bone has just been cut (3 mm), opened so that the cut can be seen"],
     },
   },
   {
@@ -1146,14 +1148,14 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
     before: { fractures: tibialBoneTransport("L"), soft: none },
     steps: () => [
       { fractures: tibialBoneTransport("L", { resected: true }), showResected: false, soft: none, implants: [TRANSPORT_RING] },
-      { fractures: tibialBoneTransport("L", { resected: true, moved: 0 }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate()] },
+      { fractures: tibialBoneTransport("L", { resected: true, moved: CUT_GAP }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate()] },
       { fractures: tibialBoneTransport("L", { resected: true, moved: 40 }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate()] },
     ],
     after: { fractures: tibialBoneTransport("L", { resected: true, moved: 40 }), showResected: false, soft: none, implants: [TRANSPORT_RING, regenerate(), regenerate(true)] },
     stepLabels: ["感染した骨を切除し、輪を付ける", "近位で骨を切る", "中間の骨片を下へ運ぶ", "両方の骨が付くのを待つ"],
     beforeLabel: "感染性偽関節",
     afterLabel: "骨移送後",
-    assumptions: [STEP_ASSUMPTION, "感染した骨の範囲と切除する長さ (40 mm)。腓骨は折れていないものとした", "骨を切る高さと、輪の数・大きさ・高さ、鋼線とねじ棒の向き。新しい骨の形"],
+    assumptions: [STEP_ASSUMPTION, "感染した骨の範囲と切除する長さ (40 mm)。腓骨は折れていないものとした", "骨を切る高さと、輪の数・大きさ・高さ、鋼線とねじ棒の向き。新しい骨の形", "骨を切った段階のすき間 (3 mm)。切った所が見えるように開いて描いた"],
     en: {
       name: "Bone transport for an infected tibial nonunion (left, Ilizarov method)",
       summary: "The infected, ununited bone (purple) is removed and the healthy tibia is cut near its upper end. The middle segment is drawn down little by little by the ring fixator to fill the defect, and new bone forms behind it.",
@@ -1167,7 +1169,7 @@ export const KNEE_SCENARIOS: ScenarioDef[] = [
       steps: ["Remove the infected bone and apply the rings", "Cut the bone near its upper end", "Move the middle segment down", "Wait for both sites to heal"],
       beforeLabel: "Infected nonunion",
       afterLabel: "After transport",
-      assumptions: [STEP_ASSUMPTION_EN, "The extent of infected bone and the length removed (40 mm). The fibula is taken to be intact", "The level of the cut, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone"],
+      assumptions: [STEP_ASSUMPTION_EN, "The extent of infected bone and the length removed (40 mm). The fibula is taken to be intact", "The level of the cut, the number, size and level of the rings, the direction of the wires and rods, and the shape of the new bone", "The gap when the bone has just been cut (3 mm), opened so that the cut can be seen"],
     },
   },
   {
