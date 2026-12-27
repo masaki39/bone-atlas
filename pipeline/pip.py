@@ -20,7 +20,7 @@ def add_pip(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
     mesh, c, d, rad, vol, y0, _ = index_chain(meshes, side)[2]
     v = mesh.vertices
     o = v[(v - c) @ d < y0 + 4].mean(0)
-    for name, p, en, ja in (("", o, "centre", "中節骨の付け根の中心"), ("_axis", o - d * 20, "axis", "中節骨の長軸の向き"), ("_radial", o + rad * 10, "radial direction", "橈側の向き")):
+    for name, p, en, ja in (("", o, "center", "中節骨の付け根の中心"), ("_axis", o - d * 20, "axis", "中節骨の長軸の向き"), ("_radial", o + rad * 10, "radial direction", "橈側の向き")):
         lm.add(f"finger2_pip{name}_{side}", bone, f"PIP joint of the index finger, {en}", f"示指の PIP 関節: {ja}", p)
     for i, (l, u) in enumerate(SCREWS, 1):
         q = o + rad * l - d * u

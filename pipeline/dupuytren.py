@@ -26,8 +26,8 @@ def add_dupuytren(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
 
     d, rad = frames[1][2], frames[1][3]
     mp, pip = end(0, 9), end(1, 5)
-    for key, p, en, ja in (("mp", mp, "centre of the metacarpal head", "中手骨頭の中心"), ("mp_axis", mp - d * 20, "proximal direction of the proximal phalanx", "基節骨の長軸の近位の向き"), ("mp_radial", mp + rad * 10, "radial direction", "橈側の向き")):
+    for key, p, en, ja in (("mp", mp, "center of the metacarpal head", "中手骨頭の中心"), ("mp_axis", mp - d * 20, "proximal direction of the proximal phalanx", "基節骨の長軸の近位の向き"), ("mp_radial", mp + rad * 10, "radial direction", "橈側の向き")):
         lm.add(f"finger4_{key}_{side}", names[0], f"MP joint of the ring finger, {en}", f"薬指の MP 関節: {ja}", p)
-    lm.add(f"finger4_pip_{side}", names[1], "PIP joint of the ring finger, centre of the head of the proximal phalanx", "薬指の PIP 関節: 基節骨頭の中心", pip)
+    lm.add(f"finger4_pip_{side}", names[1], "PIP joint of the ring finger, center of the head of the proximal phalanx", "薬指の PIP 関節: 基節骨頭の中心", pip)
     for i, (b, t, h, w, th) in enumerate(CORD, 1):
         lm.add(f"palmar_cord{i}_{side}", names[b], f"Palmar fascia to the ring finger, point {i}", f"薬指へ向かう手掌腱膜の束 {i}", on_phalanx(frames[b], t, h), w=w, h=th)

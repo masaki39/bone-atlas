@@ -62,6 +62,6 @@ def add_accessory_navicular(lm, meshes: dict[str, trimesh.Trimesh], side: str) -
     n = (tendon - on) / np.linalg.norm(tendon - on)
     c = on + n * OSSICLE_OFFSET
     q = trimesh.proximity.closest_point(talus, [c])[1][0]
-    lm.add(f"accessory_navicular1_{side}", f"navicular_{side}", "Accessory navicular (type II), centre", "外脛骨 (II 型) の中心", c, nx=round(float(n[0]), 4), ny=round(float(n[1]), 4), nz=round(float(n[2]), 4), w=2.4, h=1.8, talus=round(float(q), 1))
+    lm.add(f"accessory_navicular1_{side}", f"navicular_{side}", "Accessory navicular (type II), center", "外脛骨 (II 型) の中心", c, nx=round(float(n[0]), 4), ny=round(float(n[1]), 4), nz=round(float(n[2]), 4), w=2.4, h=1.8, talus=round(float(q), 1))
     lm.add(f"accessory_navicular_anchor_{side}", f"navicular_{side}", "Anchor for the posterior tibial tendon", "後脛骨筋腱を縫い付けるアンカーの位置", on)
     lm.add(f"accessory_navicular_anchor_tip_{side}", f"navicular_{side}", "Anchor for the posterior tibial tendon, tip", "後脛骨筋腱を縫い付けるアンカーの先", on - n * 11)

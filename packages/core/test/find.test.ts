@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { atlas } from "./helpers";
 import { CLASSIFIES_BY_HAND, classificationLinks, groupByRegion, RELATED_BY_HAND, relatedScenarios, SEARCH_ALIASES, searchScenarios } from "../src/find";
 import { REGION_NAME, SCENARIO_BY_ID, SCENARIOS } from "../src/scenarios";
 
@@ -103,5 +104,6 @@ describe("classificationLinks", () => {
     const uk = /\b\w*(tumour|colour|centre|fibre|haemat|oedema|anaesth|paediatr|(immob|mob|stab)ilis(e|ing|ation))\w*/i;
     const found = SCENARIOS.flatMap((s) => JSON.stringify(s.text.en).match(uk)?.[0] ?? []);
     expect(found).toEqual([]);
+    expect([...atlas.landmarks.values()].filter((l) => uk.test(l.name_en)).map((l) => l.id)).toEqual([]);
   });
 });

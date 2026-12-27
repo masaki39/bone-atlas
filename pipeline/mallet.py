@@ -24,7 +24,7 @@ def add_mallet(lm, meshes: dict[str, trimesh.Trimesh], side: str) -> None:
     v = mp.vertices
     dip = v[(v - c) @ d > y0 + size - 4].mean(0)
     up = -axis
-    for name, p, en, ja in (("", dip, "centre", "中節骨の頭の先"), ("_axis", dip + up * 20, "axis", "末節骨の長軸の向き"), ("_radial", dip + rad * 10, "radial direction", "橈側の向き")):
+    for name, p, en, ja in (("", dip, "center", "中節骨の頭の先"), ("_axis", dip + up * 20, "axis", "末節骨の長軸の向き"), ("_radial", dip + rad * 10, "radial direction", "橈側の向き")):
         lm.add(f"finger2_dip{name}_{side}", bone, f"DIP joint of the index finger, {en}", f"示指の DIP 関節: {ja}", p)
     for i, (b, t, h) in enumerate(EXTENSOR, 1):
         lm.add(f"terminal_extensor{i}_{side}", bone, f"Extensor tendon of the index finger, point {i}", f"示指の伸筋腱の通り道 {i}", on_phalanx(frames[b], t, h, volar=False), w=2.6 if i < 5 else 2.2, h=0.55)

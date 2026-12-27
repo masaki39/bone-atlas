@@ -80,10 +80,10 @@ def add_acl(lm, femur: trimesh.Trimesh, tibia: trimesh.Trimesh, side: str) -> No
     k = 1.0 if side == "L" else -1.0  # 外側が +
     c = np.asarray(lm.get(f"knee_center_{side}"))
     f = _on_femur(femur, c, k, 1, DEEP, HIGH)
-    lm.add(f"acl_femur_{side}", f"femur_{side}", "ACL femoral footprint, centre", "前十字靱帯の大腿骨付着部の中心", f)
+    lm.add(f"acl_femur_{side}", f"femur_{side}", "ACL femoral footprint, center", "前十字靱帯の大腿骨付着部の中心", f)
 
     p = _on_tibia(tibia, k, TIBIA_AP, TIBIA_ML)
-    lm.add(f"acl_tibia_{side}", f"tibia_{side}", "ACL tibial footprint, centre", "前十字靱帯の脛骨付着部の中心", p)
+    lm.add(f"acl_tibia_{side}", f"tibia_{side}", "ACL tibial footprint, center", "前十字靱帯の脛骨付着部の中心", p)
 
     unit = lambda a: np.array(a, float) / np.linalg.norm(a)
     up = [unit([k, u, a]) for u in np.arange(0.7, 1.5, 0.1) for a in np.arange(-0.1, 0.8, 0.1)]
@@ -101,8 +101,8 @@ def add_pcl(lm, femur: trimesh.Trimesh, tibia: trimesh.Trimesh, side: str) -> No
     c = np.asarray(lm.get(f"knee_center_{side}"))
     f = _on_femur(femur, c, k, -1, PCL_DEEP, PCL_HIGH)
     p = _on_tibia(tibia, k, PCL_TIBIA_AP, PCL_TIBIA_ML)
-    lm.add(f"pcl_femur_{side}", f"femur_{side}", "PCL femoral footprint, centre", "後十字靱帯の大腿骨付着部の中心", f)
-    lm.add(f"pcl_tibia_{side}", f"tibia_{side}", "PCL tibial footprint, centre", "後十字靱帯の脛骨付着部の中心", p)
+    lm.add(f"pcl_femur_{side}", f"femur_{side}", "PCL femoral footprint, center", "後十字靱帯の大腿骨付着部の中心", f)
+    lm.add(f"pcl_tibia_{side}", f"tibia_{side}", "PCL tibial footprint, center", "後十字靱帯の脛骨付着部の中心", p)
     unit = lambda a: np.array(a, float) / np.linalg.norm(a)
     up = [unit([-k, u, a]) for u in np.arange(0.2, 1.3, 0.1) for a in np.arange(-0.1, 0.8, 0.1)]
     down = [unit([-k * m, -1, a]) for m in np.arange(0.0, 0.5, 0.05) for a in np.arange(0.6, 1.3, 0.1)]

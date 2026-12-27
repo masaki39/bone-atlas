@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The glb models carry a plain material, their ID as the name, and the BodyParts3D credit, so other viewers no longer show them black.
+- English landmark names use US spelling (`center`).
 - The `AIIS_L` / `AIIS_R` landmarks were about 24 mm too high, on the slope below the ASIS. They now sit on the anterior inferior iliac spine. Screw paths are unchanged.
 - English text uses US spelling throughout (`tumor`, `center`, `pediatric` …). `searchScenarios` finds the same cases with British spelling.
 - `Pose.pelvicIncidence` turns the sacrum between the hip bones to change the pelvic incidence. `roussoulyPose(type)` now uses the mean PI and PT of each type.
