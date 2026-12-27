@@ -24,8 +24,9 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  *   lang   en / ja (省略するとページの lang)
  *   loop   付けると繰り返し再生する
  * window.BONE_ATLAS_DATA (data.js) があればそれを使い、ネットワークには出ない。なければ load() で読む。
+ * picture は、3D を描けない環境 (WebGL が使えない) で代わりに見せる画像の URL。
  */
-export function defineBoneAtlas(load: () => Promise<Atlas>): void {
+export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: string, locale: Locale) => string): void {
   if (typeof customElements === "undefined" || customElements.get("bone-atlas")) return;
   let shared: Promise<Atlas> | undefined;
   const atlas = () => {
@@ -79,15 +80,33 @@ export function defineBoneAtlas(load: () => Promise<Atlas>): void {
       const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
       if (!this.viewer) {
         root.innerHTML = `<style>${STYLE}</style><div id="view"></div><div id="label" role="status"></div><div id="credit"></div>`;
-        this.viewer = new AtlasViewer(root.getElementById("view")!, { background: null, locale });
       }
-      const viewer = this.viewer;
       const label = root.getElementById("label")!;
       root.getElementById("credit")!.textContent = `${CREDIT} · ${NOTE[locale]}`;
 
       const id = this.getAttribute("case") ?? "";
       const s = SCENARIO_BY_ID[id];
       if (!s) throw new Error(id ? `unknown case: ${id}` : 'set the case attribute, e.g. <bone-atlas case="pso">');
+      try {
+        this.viewer ??= new AtlasViewer(root.getElementById("view")!, { background: null, locale });
+      } catch (e) {
+        console.error(e);
+        label.textContent = locale === "ja" ? "このブラウザでは 3D を表示できません (WebGL が使えません)" : "This browser cannot show 3D (WebGL is off)";
+        if (!picture) return;
+        const img = document.createElement("img");
+        img.alt = scenarioText(s, locale).name;
+        img.style.cssText = "width:100%;height:calc(100% - 18px);object-fit:contain";
+        // 画像には題名とクレジットが入っているので、重ねて出さない
+        img.onload = () => {
+          label.textContent = "";
+          root.getElementById("credit")!.textContent = NOTE[locale];
+        };
+        img.onerror = () => img.remove();
+        img.src = picture(id, locale);
+        root.getElementById("view")!.replaceChildren(img);
+        return;
+      }
+      const viewer = this.viewer;
       label.textContent = locale === "ja" ? "読み込み中…" : "Loading…";
       const data = await atlas();
       if (stale()) return;
