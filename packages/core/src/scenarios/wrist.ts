@@ -21,7 +21,7 @@ import { CLAWED, STRAIGHT, WRIST_BENT } from "../volkmann";
 import { DROPPED, handPosture, type Posture, RAISED } from "../radialPalsy";
 import { slacWrist, type SlacStage, mayfieldInstability, type MayfieldStage, frykmanFracture, type FrykmanType, herbertFracture, type HerbertType, ao2r3Fracture, type Ao2r3Type, lunotriquetralDissociation, thumbMpDislocation } from "../fracture";
 import { lichtmanWrist, capitateNeckFracture, pipArthritis, radialStyloidFracture, dipArthritis, cmc45FractureDislocation, drujArthritis, rolandoFracture, volarBartonFracture, comminutedPhalanxFracture, dorsalTriquetrumFracture, hookOfHamateFracture, enchondromaPhalanx, bennettFracture, trapeziumFracture, sttResection, longUlna, scaphoidNonunion, distalRadiusFracture, distalRadiusMalunion, madelung, rheumatoidFingers, indexFingerPosture, distalRadiusPhysealFracture, forearmShaftFracture, galeazziFracture, HAND_BONES, kienbockWrist, malletFracture, mcpDislocation, thumbDroop, metacarpalNeckFracture, metacarpalShaftFracture, perilunateDislocation, pipDislocation, pipFractureDislocation, proximalPhalanxFracture, proximalRowCarpectomy, totalWristCuts, ringFingerFlexion, scaphoidWaistFracture, shortUlna, scapholunateDissociation, snacWrist, thumbCmcArthritis, thumbUlnarOpening, ulnarHeadSubluxation } from "../fracture";
-import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { m, seeThroughFragments, tintFragment, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
 /** 前腕・手関節 (左)。 */
@@ -67,7 +67,7 @@ const CHILD = ["大人の骨の形で描いている。子どもの骨は小さ�
 const SCAPHOID_FOCUS = ["volar_plate4_L", "radial_styloid_L", "ulnar_styloid_L", "scaphoid_screw_entry_L"];
 /** 舟状骨の遠位を隠すので透かす */
 const TRAPEZIUM = ["trapezium_L"];
-const scaphoidBroken: SceneSpec = { fractures: [scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], soft: none, ghost: TRAPEZIUM };
+const scaphoidBroken: SceneSpec = { fractures: tintFragment([scaphoidWaistFracture("L", { flexion: 25, gap: 1.5 })], "scaphoid_L"), soft: none, ghost: TRAPEZIUM };
 const herbert = (type?: HerbertType): SceneSpec => ({ soft: none, ghost: TRAPEZIUM, ...(type && { fractures: herbertFracture("L", type) }) });
 const CAPITATE_TINT = { capitate_L: "#8fc3e8" };
 /** 舟状骨と有頭骨の骨折。有頭骨の頭が 180 度回る (左) */
@@ -87,7 +87,7 @@ const impaction: SceneSpec = {
 };
 
 /** 舟状骨偽関節 (左) */
-const nonunion = (m: Parameters<typeof scaphoidNonunion>[1]): SceneSpec => ({ soft: none, showResected: false, ghost: TRAPEZIUM, fractures: scaphoidNonunion("L", m) });
+const nonunion = (m: Parameters<typeof scaphoidNonunion>[1]): SceneSpec => ({ soft: none, showResected: false, ghost: TRAPEZIUM, fractures: tintFragment(scaphoidNonunion("L", m), "scaphoid_L") });
 const NONUNION_COLLAPSED = nonunion({ collapse: 1 });
 
 /** キーンベック病 (左)。掌側から見る */
@@ -1574,8 +1574,8 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     view: "anterior",
     measures: [],
     before: scaphoidBroken,
-    after: { fractures: [scaphoidWaistFracture("L")], soft: none, implants: [{ kind: "scaphoidScrew", side: "L" }], ghost: ["scaphoid_L", ...TRAPEZIUM] },
-    steps: (_, after) => [{ ...after, implants: [], ghost: TRAPEZIUM }],
+    after: seeThroughFragments({ fractures: tintFragment([scaphoidWaistFracture("L")], "scaphoid_L"), soft: none, implants: [{ kind: "scaphoidScrew", side: "L" }], ghost: ["scaphoid_L", ...TRAPEZIUM] }),
+    steps: (_, after) => [{ ...after, implants: [], ghost: TRAPEZIUM, fractures: tintFragment([scaphoidWaistFracture("L")], "scaphoid_L") }],
     stepLabels: ["倒れた遠位の骨片を起こす", "長軸に沿ってスクリューを入れ、圧迫する"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
@@ -1717,7 +1717,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     view: "anterior",
     measures: [],
     before: NONUNION_COLLAPSED,
-    after: { ...nonunion({ wedge: "graft" }), implants: [{ kind: "scaphoidScrew", side: "L" }], ghost: ["scaphoid_L", ...TRAPEZIUM] },
+    after: seeThroughFragments({ ...nonunion({ wedge: "graft" }), implants: [{ kind: "scaphoidScrew", side: "L" }], ghost: ["scaphoid_L", ...TRAPEZIUM] }),
     steps: () => [nonunion({}), nonunion({ wedge: "graft" })],
     stepLabels: ["傷んだ骨を取り除き、倒れた骨片と月状骨の傾きを戻す", "掌側のすき間に、くさび形の骨をはめる", "長軸に沿ってスクリューを入れて留める"],
     beforeLabel: "手術前",
@@ -4803,7 +4803,7 @@ export const WRIST_SCENARIOS: ScenarioDef[] = [
     view: "left",
     measures: [],
     before: cmc45Out,
-    after: { soft: none, heading: 40, ghost: ["hamate_R", "metacarpal3_R", "metacarpal4_R", "metacarpal5_R"], implants: [{ kind: "hamateScrews", side: "R" }, { kind: "metacarpalBaseWire", side: "R" }] },
+    after: { soft: none, fractures: cmc45FractureDislocation("R", 0), heading: 40, ghost: ["hamate_R", "metacarpal3_R", "metacarpal4_R", "metacarpal5_R"], implants: [{ kind: "hamateScrews", side: "R" }, { kind: "metacarpalBaseWire", side: "R" }] },
     steps: (_, after) => [0, 1].map((n) => ({ ...after, ghost: n ? after.ghost : [], implants: after.implants!.slice(0, n) })),
     stepLabels: ["指を引いて中手骨を戻し、有鈎骨の骨片を合わせる", "有鈎骨を細いスクリューで留める", "中手骨の底を鋼線で横に貫き、関節を保つ"],
     beforeLabel: "手術前",
