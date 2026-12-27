@@ -28,6 +28,7 @@ ${embedCode("pso")}
 - \`case\`: an ID from the lists below. The ID is also the last part of a case page's URL (${SITE}${casePath("pso")}).
 - \`phase\`: \`before\`, \`after\` or \`0\`-\`100\` (percent). Without it the case plays from before to after.
 - \`view\`: \`left\`, \`right\`, \`anterior\`, \`posterior\`, \`superior\`, \`inferior\`. \`lang\`: \`en\` or \`ja\`. \`loop\`: repeats.
+- Any number of them can go on one page: each loads when it comes near the screen and starts to play when it is seen (on a hidden slide, when the slide opens). The script tag is needed once.
 - The size is set with CSS (\`bone-atlas { height: 600px }\`).
 - Pages that cannot load from a CDN (Claude artifacts, offline slides): \`git clone ${REPO_URL}\`, then \`node bone-atlas/tools/cdn.mjs --pack my-page\` writes the files to put next to the page.
 - Data for programs (JSON, no key, any origin): ${SITE}${DATA_INDEX} lists every case with its region, category and summary; ${SITE}${dataPath("pso")} has one case with teaching points, estimated values, the meaning of each color in the pictures (\`legend\`; metal implants and plain bone are not listed; shading makes a color on screen lighter or darker), stages (each with a URL), references with how each was checked (\`status\`, in Japanese), related cases, the classifications used for it (\`classifications\`) and, for a classification, the cases it is used for (\`classifies\`), in English and Japanese.

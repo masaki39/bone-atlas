@@ -40,6 +40,8 @@ No install and no build. This is a complete example:
 
 The size is set with CSS (`bone-atlas { height: 600px }`, 480 px by default). The credit to BodyParts3D is drawn on it; keep it visible.
 
+A page can hold any number of them, for example one per slide of an HTML deck. Each loads when it comes near the screen and starts to play when it is seen, so a case on a hidden slide starts when the slide opens.
+
 `@main` follows the latest version, with a delay of up to about half a day because of the CDN's cache. For a talk or anything that must not change, replace `main` with a commit hash.
 
 For more control, import the same file as a module. It contains three.js and everything exported by the library:

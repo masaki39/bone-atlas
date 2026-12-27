@@ -14,6 +14,9 @@ const STYLE = `:host{display:block;position:relative;height:480px;background:#0f
 #label:empty{display:none}
 #credit{position:absolute;left:0;bottom:0;padding:2px 8px;font-size:10px;color:#c4cad1;background:#0009;pointer-events:none}`;
 
+/** 同時に動かしておく数。ブラウザの WebGL の上限 (Chrome で 16) を超えると古いものから消えるので、見えていないものを片付ける */
+const LIVE = 6;
+
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -23,6 +26,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  *   view   anterior / posterior / left / right / superior / inferior
  *   lang   en / ja (省略するとページの lang)
  *   loop   付けると繰り返し再生する
+ * 画面の近くに来てから読み込み、見えてから再生する (隠れたスライドの中にあれば、開いたときに始まる)。また見えると、はじめから再生する。
  * window.BONE_ATLAS_DATA (data.js) があればそれを使い、ネットワークには出ない。なければ load() で読む。
  * picture は、3D を描けない環境 (WebGL が使えない) で代わりに見せる画像の URL。
  */
@@ -37,23 +41,75 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
     return shared;
   };
 
+  /** ビューアを持っている要素。見えた順 */
+  const live: BoneAtlasElement[] = [];
+  const watch = (margin: string, on: (el: BoneAtlasElement, inside: boolean) => void) =>
+    typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((entries) => entries.forEach((e) => on(e.target as BoneAtlasElement, e.isIntersecting)), { rootMargin: margin });
+  const near = watch("400px", (el, inside) => el.setNear(inside));
+  const seen = watch("-5%", (el, inside) => el.setSeen(inside));
+
   class BoneAtlasElement extends HTMLElement {
     static observedAttributes = ["case", "phase", "view", "lang", "loop"];
-    /** 中で使っているビューア。準備ができるまでは undefined */
+    /** 中で使っているビューア。画面の近くに来るまでと、離れて片付けたあとは undefined */
     viewer?: AtlasViewer;
     private run = 0;
     private queued = false;
+    private near = !near;
+    private seen = !seen;
+    /** 画面の近くに来たら始める (まだ始めていない、片付けた、失敗した) */
+    private asleep = true;
+    private playing = 0;
+    private replay?: () => void;
 
     connectedCallback() {
+      // 高さが決まらないと、並んだ要素がすべて画面の近くにあることになるので、枠を先に作る
+      const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
+      if (!root.firstChild) root.innerHTML = `<style>${STYLE}</style><div id="view"></div><div id="label" role="status"></div><div id="credit"></div>`;
+      near?.observe(this);
+      seen?.observe(this);
       this.update();
     }
     attributeChangedCallback() {
       this.update();
     }
     disconnectedCallback() {
+      near?.unobserve(this);
+      seen?.unobserve(this);
+      this.near = !near;
+      this.seen = !seen;
+      this.sleep();
+    }
+
+    /** @internal */
+    setNear(near: boolean) {
+      this.near = near;
+      if (near && this.asleep) this.update();
+    }
+    /** @internal */
+    setSeen(seen: boolean) {
+      if (seen === this.seen) return;
+      this.seen = seen;
+      this.playing++;
+      if (seen) this.replay?.();
+    }
+
+    private sleep() {
       this.run++;
+      this.playing++;
+      this.replay = undefined;
+      this.asleep = true;
       this.viewer?.dispose();
       this.viewer = undefined;
+      const i = live.indexOf(this);
+      if (i >= 0) live.splice(i, 1);
+    }
+
+    /** いちばん新しく使ったものにして、多すぎる分は、画面から離れたものを古い順に片付ける */
+    private keep() {
+      const i = live.indexOf(this);
+      if (i >= 0) live.splice(i, 1);
+      live.push(this);
+      for (const el of [...live]) if (live.length > LIVE && !el.near) el.sleep();
     }
 
     /** 属性をいくつか続けて変えても、描き直しは 1 回にする */
@@ -62,12 +118,13 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       this.queued = true;
       queueMicrotask(() => {
         this.queued = false;
-        if (this.isConnected) this.start().catch((e) => this.fail(e));
+        if (this.isConnected && this.near) this.start().catch((e) => this.fail(e));
       });
     }
 
     private fail(e: unknown) {
       console.error(e);
+      this.asleep = true;
       const label = this.shadowRoot?.getElementById("label");
       if (label) label.textContent = e instanceof Error ? e.message : String(e);
     }
@@ -75,12 +132,12 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
     private async start() {
       const run = ++this.run;
       const stale = () => run !== this.run;
+      this.asleep = false;
+      this.playing++;
+      this.replay = undefined;
       const lang = this.getAttribute("lang") || document.documentElement.lang || DEFAULT_LOCALE;
       const locale: Locale = lang.startsWith("ja") ? "ja" : "en";
-      const root = this.shadowRoot ?? this.attachShadow({ mode: "open" });
-      if (!this.viewer) {
-        root.innerHTML = `<style>${STYLE}</style><div id="view"></div><div id="label" role="status"></div><div id="credit"></div>`;
-      }
+      const root = this.shadowRoot!;
       const label = root.getElementById("label")!;
       root.getElementById("credit")!.textContent = `${CREDIT} · ${NOTE[locale]}`;
 
@@ -107,6 +164,7 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
         return;
       }
       const viewer = this.viewer;
+      this.keep();
       label.textContent = locale === "ja" ? "読み込み中…" : "Loading…";
       const data = await atlas();
       if (stale()) return;
@@ -136,20 +194,31 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
         say(at === 0 ? text.beforeLabel : at === 1 ? text.afterLabel : name(index));
         return;
       }
-      do {
-        viewer.applyScene(stages[0]);
-        say(text.beforeLabel);
-        await wait(900);
-        for (let i = 0; i < moves; i++) {
-          if (stale()) return;
-          say(name(i));
-          await viewer.animateScene(stages[i], stages[i + 1], text.steps ? 2400 : 3000);
-          await wait(i < moves - 1 ? 700 : 0);
-        }
-        if (stale()) return;
-        say(text.afterLabel);
-        await wait(2600);
-      } while (!stale() && this.hasAttribute("loop"));
+      viewer.applyScene(stages[0]);
+      say(text.beforeLabel);
+      const play = async () => {
+        const turn = ++this.playing;
+        const over = () => stale() || turn !== this.playing;
+        do {
+          viewer.applyScene(stages[0]);
+          say(text.beforeLabel);
+          await wait(900);
+          for (let i = 0; i < moves; i++) {
+            if (over()) return;
+            say(name(i));
+            await viewer.animateScene(stages[i], stages[i + 1], text.steps ? 2400 : 3000);
+            await wait(i < moves - 1 ? 700 : 0);
+          }
+          if (over()) return;
+          say(text.afterLabel);
+          await wait(2600);
+        } while (!over() && this.hasAttribute("loop"));
+      };
+      this.replay = () => {
+        this.keep();
+        play().catch((e) => this.fail(e));
+      };
+      if (this.seen) this.replay();
     }
   }
   customElements.define("bone-atlas", BoneAtlasElement);

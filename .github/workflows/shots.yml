@@ -57,6 +57,11 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/pw/node_modules
           SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+      # 埋め込み (<bone-atlas>) を 1 ページに 20 個置いても動くか
+      - if: matrix.shard == 1
+        run: node head/tools/embed-check.mjs
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
   post:
     needs: render
     runs-on: ubuntu-latest
