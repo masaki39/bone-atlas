@@ -13,8 +13,9 @@ import { References } from "@/components/References";
 import { recordVideo, saveImage, saveModel, saveSheet, videoType, type ImageWidth } from "@/lib/capture";
 import { useComments } from "@/lib/useComments";
 import { ALL_CASE_IDS } from "@/lib/caseSearch";
-import { DEFAULT_ID, embedCode, ogImage } from "@/lib/cases";
+import { DEFAULT_ID, embedCode, embedPath, ogImage } from "@/lib/cases";
 import { caseSheet } from "@/lib/media";
+import { SITE } from "@/lib/site";
 import { casePath, formatPhase, readCaseUrl, readLocation, writeCaseUrl } from "@/lib/caseUrl";
 import { useLocale } from "@/lib/i18n";
 
@@ -753,6 +754,8 @@ export function Cases() {
         <References key={s.id} id={s.id} />
         <h2>{t("Put this case on a page", "この症例をページに載せる")}</h2>
         <CodeBlock code={embedCode(s.id)} small />
+        <p className="muted small">{t("Where only a link or an iframe can go in (Notion, Google Sites, Moodle):", "リンクか iframe しか貼れない所 (Notion、Google サイト、Moodle など):")}</p>
+        <CodeBlock code={SITE + embedPath(s.id)} small />
         <p className="muted small">
           {t("Or give this page’s URL to an AI agent and ask for it. ", "この URL を AI エージェントに渡して頼むこともできます。")}
           <a href="/llms.txt">llms.txt</a>

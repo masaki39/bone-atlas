@@ -44,6 +44,9 @@ for (const mode of ["deck", "scroll"]) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => (m.type() === "error" || /WebGL contexts/.test(m.text())) && errors.push(m.text()));
+  // 印刷用の画像はサイトから読む。ここでは小さな絵で代わりにし、いつ読んだかを数える
+  const stills = [];
+  await page.route("https://bone-atlas.masaki39.net/**", (r) => (stills.push(r.request().url()), r.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="9"/>' })));
   await page.goto(`${base}/${mode}.html`);
   check(await drawn(page, 0), `${mode}: the first one is drawn`);
   check((await alive(page)) <= 3, `${mode}: the ones far from the screen wait`);
@@ -66,6 +69,11 @@ for (const mode of ["deck", "scroll"]) {
     await page.waitForTimeout(500);
     const [y1, z1] = await at();
     check(y1 > y && Math.abs(z1 - z) < 0.01, "scroll: the wheel over the picture scrolls the page");
+  }
+  if (mode === "scroll") {
+    check(!stills.length, "scroll: the pictures for printing are not loaded on screen");
+    await page.pdf();
+    check(new Set(stills).size === CASES.length, `scroll: a PDF gets the pictures (${new Set(stills).size} of ${CASES.length})`);
   }
   check(!errors.length, `${mode}: no errors ${errors.slice(0, 2).join(" / ")}`);
   await page.close();
