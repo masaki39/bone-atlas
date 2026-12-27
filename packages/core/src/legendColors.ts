@@ -742,6 +742,7 @@ export const LEGEND_COLORS: Record<string, string> = {
   "hemi-hamate-arthroplasty": "bone:e9b949 bone:ff4d4f bone:d9824a",
   "nalebuff-swan-neck-classification": "bone:e9b949",
   "swan-neck-deformity": "extensorHood:d8705c extensorHood:7fb6d6",
+  "superficialis-sling": "extensorHood:d8705c extensorHood:7fb6d6 superficialisSling:7fc47a",
   "nalebuff-boutonniere-classification": "extensorHood:d8705c extensorHood:7fb6d6",
   "boutonniere-deformity": "extensorHood:d8705c extensorHood:7fb6d6",
   "central-slip-repair": "extensorHood:d8705c extensorHood:7fb6d6 centralSlipSuture:e9e4d3",

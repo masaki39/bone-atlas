@@ -1,4 +1,4 @@
-import { PIP_WIRE } from "../fracture";
+import { PIP_WIRE, SLING_END } from "../fracture";
 import { type EnnekingStage, ennekingStageSection } from "../ennekingStage";
 import { type EnnekingMargin, ennekingSection } from "../ennekingMargin";
 import { type LodwickType, lodwickSection } from "../lodwick";
@@ -631,6 +631,8 @@ export class Implants {
     wastedMuscle: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7, transparent: true, opacity: 0.2, depthWrite: false }),
     paralysed: new THREE.MeshStandardMaterial({ color: 0xcfa79c, roughness: 0.7 }),
     transfer: new THREE.MeshStandardMaterial({ color: 0x5b86b8, roughness: 0.65 }),
+    /** 腱固定に使う束。指背腱膜の赤と青から見分ける */
+    slingTendon: new THREE.MeshStandardMaterial({ color: 0x7fc47a, roughness: 0.55 }),
     transferTendon: new THREE.MeshStandardMaterial({ color: 0xa9c4e0, roughness: 0.55 }),
     cervicalRib: new THREE.MeshStandardMaterial({ color: 0x8fb573, roughness: 0.75 }),
     veiledMuscle: new THREE.MeshStandardMaterial({ color: 0xb5524a, roughness: 0.6, transparent: true, opacity: 0.22, depthWrite: false }),
@@ -826,6 +828,7 @@ export class Implants {
       case "siliconePip":
       case "malletBlockWire":
       case "malletJointWire":
+      case "slingAnchor":
       case "centralSlipAnchor":
       case "centralSlipSuture":
       case "pipWire":
@@ -1030,6 +1033,7 @@ export class Implants {
       case "vickers":
       case "siliconeMcp":
       case "extensorHood":
+      case "superficialisSling":
       case "protrusioGraft":
       case "pectoralisButtons":
       case "radioulnarBridge":
@@ -1388,6 +1392,8 @@ export class Implants {
       case "tfccTunnel":
       case "tfccSuture":
         return this.addTfccRepair(ctx, spec.side, spec.kind === "tfccSuture");
+      case "superficialisSling":
+        return this.addSuperficialisSling(ctx, spec.side, spec.moved ? "moved" : spec.released ? "released" : "whole");
       case "extensorHood":
         return this.addExtensorHood(ctx, spec.side, !!spec.torn, !!spec.swollen);
       case "vickers":
@@ -1653,6 +1659,8 @@ export class Implants {
         return this.addSiliconePip(ctx, spec.side);
       case "malletBlockWire":
         return this.addFingerWire(ctx, spec.side, "mallet_block", 0.45);
+      case "slingAnchor":
+        return this.addSlingAnchor(ctx, spec.side);
       case "centralSlipAnchor":
       case "centralSlipSuture":
       case "pipWire":
@@ -4864,6 +4872,43 @@ export class Implants {
     } else tube(central, this.materials.tendon);
     for (const q of [radial, ulnar]) tube(q, this.materials.meniscus);
     this.attach(ctx, `metacarpal2_${side}`, paths[0][0].p.toArray(), g);
+  }
+
+  /** スワンネック変形の腱固定で、腱の束を留める所。基節骨の掌側の橈側 (推定) */
+  private slingEnd(ctx: SceneContext, side: Side): THREE.Vector3 | null {
+    const f = limbAxes(ctx.atlas, `finger2Pip_${side}`);
+    return f && v3(fromLocal(f, SLING_END));
+  }
+
+  private addSlingAnchor(ctx: SceneContext, side: Side): void {
+    const end = this.slingEnd(ctx, side);
+    const f = limbAxes(ctx.atlas, `finger2Pip_${side}`);
+    if (!end || !f) return;
+    const inward = v3(f.ant).multiplyScalar(-0.93).addScaledVector(v3(f.up), 0.36).normalize();
+    const g = new THREE.Group();
+    g.name = `sling-anchor-${side}`;
+    g.userData.axis = inward.clone().negate();
+    g.add(cylinderBetween(end.clone().addScaledVector(inward, 1.2), end.clone().addScaledVector(inward, 6.5), 0.9, this.materials.ti));
+    this.attach(ctx, `finger2_${side}`, end.toArray(), g);
+  }
+
+  /** 浅指屈筋腱の橈側の束。点ごとに載っている骨と一緒に動かす。切った端の位置は推定 */
+  private addSuperficialisSling(ctx: SceneContext, side: Side, state: "whole" | "released" | "moved"): void {
+    const slip = this.bellyPath(ctx, "fds_radial", 7, side);
+    const trunk = this.bellyPath(ctx, "fds", 7, side);
+    const end = this.slingEnd(ctx, side);
+    if (!slip.length || !trunk.length || !end) return;
+    const rest = state === "moved" ? [{ ...slip[3], p: end }, ...slip.slice(4)] : state === "released" ? slip.slice(2) : [...trunk.slice(3, 6), ...slip.slice(1)];
+    const base = ctx.segmentFor(`metacarpal2_${side}`, trunk[3].p.toArray());
+    base.updateWorldMatrix(true, false);
+    const path = rest.map((x) => {
+      const seg = ctx.segmentFor(`finger2_${side}`, x.p.toArray());
+      seg.updateWorldMatrix(true, false);
+      return { ...x, p: trunk.slice(3, 5).some((t) => t === x) ? x.p.clone() : base.worldToLocal(seg.localToWorld(x.p.clone())) };
+    });
+    const mesh = new THREE.Mesh(bellyTube(path, new THREE.Vector3(1, 0, 0), [1, 1]), this.materials.slingTendon);
+    mesh.name = `superficialis-sling-${side}`;
+    this.attach(ctx, `metacarpal2_${side}`, trunk[3].p.toArray(), mesh);
   }
 
   /** 中央索の修復。すべて中節骨と一緒に動く。位置と太さは推定 (鋼線は 1.2 mm) */
