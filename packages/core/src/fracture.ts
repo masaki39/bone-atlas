@@ -746,6 +746,9 @@ export function distalFemurFracture(side: Side, m: { extension?: number; shorten
   ];
 }
 
+/** 骨の色に紛れる骨片の色 */
+const SMALL_FRAGMENT = "#e9b949";
+
 /** 外側顆の後ろの骨片の範囲 (下腿の局所座標): 冠状面に近い面の後ろで、顆間窩より外側 (推定) */
 const HOFFA_PLANES: CutPlane[] = [{ n: [0.05, -0.23, -0.972], k: 4.6 }, { n: [1, 0, 0], k: 2 }, { n: [0, -1, 0], k: -66 }];
 /** 前から後ろへ入れる 2 本のスクリューの入口と先 (下腿の局所座標。骨の中に収まることをメッシュで確かめた推定) */
@@ -753,7 +756,7 @@ export const HOFFA_SCREWS: Record<1 | 2, [Local, Local]> = { 1: [[30, 30, 26.5],
 /** 大腿骨外側顆の冠状面の骨折 (Hoffa 骨折)。amount: 1 で後ろの骨片が上へ 7 mm・後ろへ 5 mm ずれる (推定)。0 で整復位 */
 export function hoffaFracture(side: Side, amount = 1): FractureSpec {
   const t = amount;
-  return { bone: `femur_${side}`, frame: `tibia_${side}`, fragments: [{ planes: HOFFA_PLANES, pivot: [22, 28, -18], rotate: [-10 * t, 0, 0], shift: [1.5 * t, 7 * t, -5 * t] }, { planes: [] }] };
+  return { bone: `femur_${side}`, frame: `tibia_${side}`, fragments: [{ planes: HOFFA_PLANES, tint: SMALL_FRAGMENT, pivot: [22, 28, -18], rotate: [-10 * t, 0, 0], shift: [1.5 * t, 7 * t, -5 * t] }, { planes: [] }] };
 }
 
 export type Ao33Type = "A1" | "A2" | "A3" | "B1" | "B2" | "B3" | "C1" | "C2" | "C3";
@@ -2223,10 +2226,10 @@ const OS_LINE = { n: [0.2, 0, 0.98] as Local, k: -10 };
 /** 肩峰骨を留める 2 本のスクリュー [うしろの入口, 前の先]。0: 外側、1: 内側 (関節窩の座標系。骨の中を通ることをメッシュで確かめた推定) */
 export const OS_ACROMIALE_SCREWS: [Local, Local][] = [[[16, 26, -31], [20, 32.5, 5]], [[8, 24.5, -34], [13, 33, 2]]];
 /** 肩峰骨 (メソ型)。肩峰の前の骨が癒合せずに残る。gap: 線維軟骨で埋まったすき間 (mm)、tilt: 三角筋に引かれて前が下がる角度 (度) */
-export function osAcromiale(side: Side, m: { gap?: number; tilt?: number } = {}): FractureSpec {
-  const { gap = 0, tilt = 0 } = m;
+export function osAcromiale(side: Side, m: { gap?: number; tilt?: number; unfused?: boolean } = {}): FractureSpec {
+  const { gap = 0, tilt = 0, unfused = gap > 0 } = m;
   const front: CutPlane[] = [{ n: [1, 0, 0], k: 3 }, { n: [0, 1, 0], k: 20 }, { n: [0, 0, -1], k: -8 }];
-  const meso: FragmentSpec = { planes: [{ n: OS_LINE.n, k: OS_LINE.k + gap / 2 }, ...front], pivot: [14, 33, -13], rotate: [tilt, 0, 0] };
+  const meso: FragmentSpec = { planes: [{ n: OS_LINE.n, k: OS_LINE.k + gap / 2 }, ...front], pivot: [14, 33, -13], rotate: [tilt, 0, 0], ...(unfused && { tint: SMALL_FRAGMENT }) };
   return {
     bone: `scapula_${side}`,
     frame: `glenoid_${side}`,
@@ -2711,7 +2714,7 @@ export const CALCANEAL_PROCESS_SCREWS: Record<1 | 2, [Local, Local]> = {
 /** 踵骨前方突起骨折。二分靱帯に引かれて骨片が上・前へ離れる。amount: 0 で整復位 */
 export function calcanealProcessFracture(side: Side, amount = 1): FractureSpec {
   const t = amount;
-  return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [{ planes: CALCANEAL_PROCESS, pivot: [-7, -9, 23], rotate: [-6 * t, 0, 0], shift: [1 * t, 1 * t, 0] }, { planes: [] }] };
+  return { bone: `calcaneus_${side}`, frame: `heel_${side}`, fragments: [{ planes: CALCANEAL_PROCESS, tint: SMALL_FRAGMENT, pivot: [-7, -9, 23], rotate: [-6 * t, 0, 0], shift: [1 * t, 1 * t, 0] }, { planes: [] }] };
 }
 
 /** 踵骨の後上方の角を斜めに落とす面 (アキレス腱の付着部より上。推定) */
@@ -2783,7 +2786,7 @@ export const TALAR_PROCESS_SCREWS: Record<1 | 2, [Local, Local]> = {
 /** 距骨外側突起骨折。骨片が外側・下へずれて傾く。amount: 0 で整復位 */
 export function talarProcessFracture(side: Side, amount = 1): FractureSpec {
   const t = amount;
-  return { bone: `talus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [TALAR_PROCESS], pivot: [1, -3, 11], rotate: [0, 0, 12 * t], shift: [4 * t, -1 * t, 1 * t] }, { planes: [] }] };
+  return { bone: `talus_${side}`, frame: `heel_${side}`, fragments: [{ planes: [TALAR_PROCESS], tint: SMALL_FRAGMENT, pivot: [1, -3, 11], rotate: [0, 0, 12 * t], shift: [4 * t, -1 * t, 1 * t] }, { planes: [] }] };
 }
 
 /** 距骨体の壊死: 頸部の骨折の面より少しうしろで、距骨下関節の近くを残した上の部分 (推定) */
@@ -2946,7 +2949,7 @@ export function capitellarFracture(side: Side, m: { up?: number; front?: number;
     { pivot, rotate: [-(m.turn ?? 0), 0, 0] },
     { pivot, rotate: [0, ELBOW_TURN, 0], shift: elbowPoint(0, m.up ?? 0, m.front ?? 0) },
   ]);
-  return { bone: `humerus_${side}`, fragments: [{ planes: CAPITELLAR_SHEAR, ...turn }, { planes: [] }] };
+  return { bone: `humerus_${side}`, fragments: [{ planes: CAPITELLAR_SHEAR, tint: SMALL_FRAGMENT, ...turn }, { planes: [] }] };
 }
 
 // ------------------------------------------------------------ 扁平足
@@ -3808,7 +3811,7 @@ export function radialHeadFracture(side: Side, m: { drop?: number } = {}): Fract
   return {
     bone: `radius_${side}`,
     frame: `radialHead_${side}`,
-    fragments: [{ planes: [RADIAL_FRAGMENT, { n: [0.27, 0.9, 0.36], k: -5 }], pivot: [5, -7, 6], rotate: [9 * t, 0, -7 * t], shift: [0.8 * t, -3 * t, 1.1 * t] }, { planes: [] }],
+    fragments: [{ planes: [RADIAL_FRAGMENT, { n: [0.27, 0.9, 0.36], k: -5 }], tint: SMALL_FRAGMENT, pivot: [5, -7, 6], rotate: [9 * t, 0, -7 * t], shift: [0.8 * t, -3 * t, 1.1 * t] }, { planes: [] }],
   };
 }
 
@@ -5085,7 +5088,7 @@ const CRESCENT: CutPlane[] = [{ n: [-0.506, 0.11, -0.86], k: 55.6 }, { n: [0, 1,
 export function crescentFracture(side: Side, m: { inward?: number; medial?: number; up?: number } = {}): FractureSpec {
   return {
     bone: `hip_${side}`,
-    fragments: [{ planes: CRESCENT }, { planes: PUBIC_BODY }, { planes: [], pivot: [-28, 75, -34], rotate: [0, -(m.inward ?? 0), 0], shift: [-(m.medial ?? 0), m.up ?? 0, 0] }],
+    fragments: [{ planes: CRESCENT, tint: SMALL_FRAGMENT }, { planes: PUBIC_BODY }, { planes: [], pivot: [-28, 75, -34], rotate: [0, -(m.inward ?? 0), 0], shift: [-(m.medial ?? 0), m.up ?? 0, 0] }],
   };
 }
 
@@ -5357,7 +5360,7 @@ export function tTypeAcetabularFracture(side: Side, m: { displaced?: number } = 
     {
       ...hip,
       fragments: [
-        { planes: [...BELOW_ROOF, T_STEM], pivot: [-30, -20, -25], rotate: [0, 9 * t, 7 * t], shift: [-13 * t, 3 * t, -8 * t] },
+        { planes: [...BELOW_ROOF, T_STEM], tint: SMALL_FRAGMENT, pivot: [-30, -20, -25], rotate: [0, 9 * t, 7 * t], shift: [-13 * t, 3 * t, -8 * t] },
         ...hip.fragments,
       ],
     },

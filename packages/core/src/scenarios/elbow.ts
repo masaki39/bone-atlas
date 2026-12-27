@@ -1,7 +1,7 @@
 import { dubberleyFracture, type DubberleyType } from "../fracture";
 import type { OlecranonBursaState } from "../olecranonBursa";
 import { judetFracture, type JudetType, odriscollFracture, type ODriscollType, ao13Fracture, type Ao13Type, bryanMorreyFracture, type BryanMorreyType, jakobFracture, milchFracture, mayoFracture, type MayoType, reganFracture, type ReganType, masonFracture, badoFracture, gartlandFracture, radioulnarSynostosis, capitellarFracture, capitellarOcd, forearmPronation, comminutedRadialHead, cubitusVarus, distalHumerusFracture, olecranonStressFracture, elbowDislocation, elbowFlexion, essexLopresti, HAND_BONES, lateralCondyleFracture, medialElbowOpening, medialEpicondyleFracture, monteggiaFracture, olecranonFracture, radialHeadFracture, radialNeckFracture, supracondylarFracture, totalElbowCuts } from "../fracture";
-import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { SceneSpec } from "../scene";
 
 /** 肘 (左)。肘を伸ばした姿勢。 */
@@ -970,8 +970,8 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     view: "anterior",
     measures: [],
     before: radialBroken,
-    after: { ...RADIAL, fractures: [radialHeadFracture("L")], ghost: ["radius_L"], implants: [{ kind: "radialHeadScrew", side: "L", index: 1 }, { kind: "radialHeadScrew", side: "L", index: 2 }] },
-    steps: (_, after) => [{ ...after, ghost: [], implants: [] }],
+    after: seeThroughFragments({ ...RADIAL, fractures: [radialHeadFracture("L")], ghost: ["radius_L"], implants: [{ kind: "radialHeadScrew", side: "L", index: 1 }, { kind: "radialHeadScrew", side: "L", index: 2 }] }),
+    steps: (_, after) => [{ ...after, ghost: [], implants: [], fractures: [radialHeadFracture("L")] }],
     stepLabels: ["骨片を持ち上げ、関節面をそろえる", "頭を埋めたスクリュー 2 本で留める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
@@ -2382,8 +2382,8 @@ export const ELBOW_SCENARIOS: ScenarioDef[] = [
     view: "anterior",
     measures: [],
     before: capitellar(CAPITELLAR_OUT),
-    after: { ...capitellar(), ghost: ["humerus_L"], implants: CAPITELLAR_SCREWED },
-    steps: (_, after) => [{ ...after, ghost: [], implants: [] }, { ...after, implants: CAPITELLAR_SCREWED!.slice(0, 1) }],
+    after: seeThroughFragments({ ...capitellar(), ghost: ["humerus_L"], implants: CAPITELLAR_SCREWED }),
+    steps: (_, after) => [capitellar(), { ...after, implants: CAPITELLAR_SCREWED!.slice(0, 1) }],
     stepLabels: ["ずれた骨片を下ろし、もとの位置に合わせる", "前から 1 本目のスクリューを入れる", "2 本目を入れ、頭を関節面の下に埋める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",

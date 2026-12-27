@@ -82,6 +82,9 @@ export function cervicalFusion(from: string, to: string): ImplantSpec[] {
   ];
 }
 
+/** 色を付けた骨片も透かして、中を通るスクリューを見せる */
+export const seeThroughFragments = (s: SceneSpec): SceneSpec => ({ ...s, fractures: s.fractures?.map((f) => ({ ...f, fragments: f.fragments.map((x) => (x.tint ? { ...x, clear: true } : x)) })) });
+
 /** 輪切りを上から見る図の枠: 棘突起の先から椎体の前の縁まで。椎骨全体で合わせると、横突起の分だけ引いて小さくなる */
 export const axialFocus = (v: string): string[] => [`${v}_spinous`, `${v}_sup_ant`, `${v}_inf_ant`];
 

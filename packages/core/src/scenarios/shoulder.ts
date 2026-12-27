@@ -5,7 +5,7 @@ import { samilsonShoulder, type SamilsonGrade } from "../fracture";
 import type { MovedMuscle } from "../trapeziusPalsy";
 import type { QuadrilateralStage } from "../quadrilateralSpace";
 import { allmanFracture, type AllmanGroup, biglianiAcromion, type BiglianiType, distalClavicleFracture, type DistalClavicleType, idebergFracture, type IdebergType, walchGlenoid, type WalchType, hamadaShoulder, type HamadaGrade, rockwoodDislocation, ROCKWOOD_TINT, type RockwoodType, neerFracture, type NeerPattern, lesserTuberosityFracture, proximalHumeralPhysealFracture, acromioplasty, osAcromiale, shoulderAbduction, greaterTuberosityFracture, mutchFracture, type MutchType, cysticHumerus, posteriorShoulderDislocation, acromioclavicularDislocation, sternoclavicularDislocation, droopedShoulder, shoulderGirdle, scapularWinging, coracoidFracture, clavicleShaftFracture, floatingShoulder, glenoidFracture, scapularBodyFracture, humeralShaftFracture, latarjetScapula, proximalHumerusFracture, shoulderArthropathy, shoulderDislocation, shoulderOsteoarthritis, distalClavicleExcision } from "../fracture";
-import { m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
+import { seeThroughFragments, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 import type { ImplantSpec, JointLigamentSpec, SceneSpec } from "../scene";
 
 /** 肩・上腕 (左)。 */
@@ -218,7 +218,7 @@ const impinging = (m: { deg?: number; spur?: boolean; bursa?: boolean; shaved?: 
 
 /** 肩峰骨 (左)。真上から見る */
 const OS_FOCUS = ["glenoid_plate1_L", "acromion_inferior_L", "cc_coracoid_top_L", "greater_tuberosity_L"];
-const osAcromion = (m?: { gap?: number; tilt?: number }): SceneSpec => ({ soft: none, showResected: false, fractures: [osAcromiale("L", m)] });
+const osAcromion = (m?: { gap?: number; tilt?: number; unfused?: boolean }): SceneSpec => ({ soft: none, showResected: false, fractures: [osAcromiale("L", m)] });
 
 /** 石灰性腱炎 (左) */
 const CALCIFIC_FOCUS = ["supraspinatus6_L", "acromion_inferior_L", "cuff_lateral1_L", "glenoid_center_L"];
@@ -3761,8 +3761,8 @@ export const SHOULDER_SCENARIOS: ScenarioDef[] = [
     view: "superior",
     measures: [],
     before: osAcromion({ gap: 3, tilt: 8 }),
-    steps: () => [osAcromion(), { ...osAcromion(), ghost: ["scapula_L"], implants: [{ kind: "osAcromialeFixation", side: "L", part: "screws" }] }],
-    after: { ...osAcromion(), ghost: ["scapula_L"], implants: [{ kind: "osAcromialeFixation", side: "L", part: "screws" }, { kind: "osAcromialeFixation", side: "L", part: "wire" }] },
+    steps: () => [osAcromion({ unfused: true }), seeThroughFragments({ ...osAcromion({ unfused: true }), ghost: ["scapula_L"], implants: [{ kind: "osAcromialeFixation", side: "L", part: "screws" }] })],
+    after: seeThroughFragments({ ...osAcromion({ unfused: true }), ghost: ["scapula_L"], implants: [{ kind: "osAcromialeFixation", side: "L", part: "screws" }, { kind: "osAcromialeFixation", side: "L", part: "wire" }] }),
     stepLabels: ["すき間の線維を取り除いて骨の面を新しくし、前の骨を元の高さに戻す", "中が空洞のスクリュー 2 本を、うしろから前へ入れる", "スクリューの中に鋼線を通し、肩峰の上で交差させて締める"],
     beforeLabel: "手術前",
     afterLabel: "固定後",
