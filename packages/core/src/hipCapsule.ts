@@ -12,7 +12,8 @@ const AXIS: Local = [0.762, -0.648, 0];
 const UP: Local = [0.648, 0.762, 0];
 /** 上外側から前まわりに 30° ごとの、付着の位置 (骨頭の中心から軸に沿う距離) と半径 */
 const END: [along: number, radius: number][] = [[30, 19.5], [33, 24], [36, 18.5], [36, 13.5], [35, 13.5], [34, 17.5], [32, 24], [29, 21.5], [27, 16.5], [26, 15], [27, 14.5], [28, 15.5]];
-const RIM: [along: number, radius: number] = [-6, 26.2];
+/** 臼蓋の縁の付着。うしろの壁は前より外側まで張り出すので、うしろでは 8 mm 外側から始める */
+const RIM = { front: -6, back: 2, radius: 25.8 };
 
 /** t: 臼蓋の縁 0 → 頸部の付着 1、angle: 上外側から前まわりの角度 (度) */
 export function capsulePoint(state: HipCapsuleState, t: number, angle: number, inset = 0): Local {
@@ -24,8 +25,10 @@ export function capsulePoint(state: HipCapsuleState, t: number, angle: number, i
   // 前と下はよくふくらみ、うしろは少ない
   const front = (1 + Math.sin((angle * Math.PI) / 180)) / 2;
   const bulge = state === "effusion" ? 6 + 5 * front : 2.2;
-  const s = RIM[0] + (along - RIM[0]) * t;
-  const r = RIM[1] + (radius - RIM[1]) * (t * t * (3 - 2 * t)) + (bulge - inset) * Math.sin(Math.PI * t);
+  const fore = Math.min(1, Math.max(0, 1 + 2 * Math.sin((angle * Math.PI) / 180)));
+  const from = RIM.back + (RIM.front - RIM.back) * fore;
+  const s = from + (along - from) * t;
+  const r = RIM.radius + (radius - RIM.radius) * (t * t * (3 - 2 * t)) + (bulge - inset) * Math.sin(Math.PI * t);
   const c = Math.cos((angle * Math.PI) / 180) * r;
   const a = Math.sin((angle * Math.PI) / 180) * r;
   return HEAD.map((h, j) => h + AXIS[j] * s + UP[j] * c + (j === 2 ? a : 0)) as Local;
