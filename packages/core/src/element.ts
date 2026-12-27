@@ -200,7 +200,8 @@ export function defineBoneAtlas(load: () => Promise<Atlas>, picture?: (id: strin
       const data = await atlas();
       if (stale()) return;
       viewer.setLocale(locale);
-      await viewer.load(data);
+      // この症例に出る部位の骨だけを読む (全部で 3.3 MB、手の症例なら 0.5 MB)。すべてを読んだときと絵は変わらない
+      await viewer.load(data, { groups: s.groups });
       if (stale()) return;
 
       const stages = scenarioStages(displayScenario(s));

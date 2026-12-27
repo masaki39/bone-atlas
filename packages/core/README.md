@@ -1,13 +1,13 @@
 # bone-atlas
 
-3D bone models with anatomical landmarks, spinopelvic measurements and a three.js viewer, for teaching spine disease and surgery.
+3D bone models with anatomical landmarks, spinopelvic measurements and a three.js viewer, for teaching orthopaedic disease, trauma and surgery.
 
-- **Bones**: both hip bones, sacrum, both femurs, C1–L5 (BodyParts3D, glTF, ~1.5 MB in total)
-- **Landmarks**: 470 points — ASIS, PSIS, femoral head centers, endplate corners, canal, pedicles, screw trajectories, …
+- **Bones**: 115 — C1–L5, pelvis, and both upper and lower limbs (BodyParts3D, glTF, 3.3 MB in total). Skull, ribs, large vessels and some muscles (another 3.1 MB) load only when a scenario draws them
+- **Landmarks**: more than 5,000 points — ASIS, femoral head centers, endplate corners, canal, pedicles, joint surfaces, ligament attachments, screw and plate positions, …
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / Meyerding / LDI / L1PA / T4PA / global tilt / SSA / T1S−CL. `schwabModifiers`, `gapScore(get, age)`, `cervicalModifiers` and `ageAdjustedTargets(age)` grade them; cut-offs come from standing radiographs, so on this skeleton they only illustrate the systems
-- **Poses and scenes**: move every joint, collapse vertebrae, cut bone, add discs, cord, OPLL, screws, rods and cages
+- **Poses and scenes**: move every joint, collapse vertebrae, break and cut bones, add discs, cord, nerves, ligaments and tendons, screws, plates, nails, cages and joint replacements
 - **English and Japanese**: every scenario, measurement label and viewer label (`locale: "ja"`)
-- **916 scenarios**: spondylolisthesis, herniation, stenosis, OPLL, fractures, scoliosis, flatback; laminotomy, MED, FESS, PLIF, TLIF, LLIF, OLIF, ALIF, PSO, VCR, BKP, ACDF, TDR, ACCF, laminoplasty, …
+- **916 scenarios**: diseases, injuries, operations and classifications of the spine, pelvis and limbs, from disc herniation, PLIF and PSO to hip fractures, ACL reconstruction and carpal tunnel release ([full list](https://github.com/masaki39/bone-atlas/blob/main/docs/scenarios.md))
 
 > **For education only.** The shapes are one standard skeleton deformed by simple rules. Do not use for diagnosis, measurement of real patients or surgical planning.
 
@@ -70,6 +70,10 @@ Serve the models yourself by copying `node_modules/bone-atlas/assets` and callin
 </script>
 ```
 
+### Colors
+
+`caseLegend(scenario)` lists what each color in a scenario stands for, in English and Japanese: `[{ colors: ["#8fc1e0"], name: { en: "Disc", ja: "椎間板" } }, …]`. Metal implants and plain bone are not listed.
+
 ### Rendering
 
 The viewer draws a frame only when something changed. Its own methods and the mouse take care of this. After changing three.js objects yourself (`viewer.scene`, `viewer.camera`, `viewer.controls`, materials), call `viewer.requestRender()`; to draw every frame, pass `{ continuous: true }` or subscribe with `viewer.onFrame(cb)`.
@@ -116,11 +120,13 @@ Code: MIT. Models, landmark data, case text, pictures and videos: CC BY 4.0. See
 
 ## 日本語
 
-骨盤と脊椎の 3D モデル・解剖学的ランドマーク・角度計測・three.js ビューアをまとめた、脊椎の教材・スライド用のライブラリ。
+骨の 3D モデル (脊椎・骨盤・左右の上肢と下肢の 115 個)・解剖学的ランドマーク・計測・three.js ビューアをまとめた、整形外科の教材・スライド用のライブラリ。
 
 - 姿勢: 椎間ごとの屈曲・側屈・回旋・すべり・椎間板高。`changeLordosis` / `spondylolisthesis` / `scoliosis` などで作る
-- 病態: 椎体骨折 (楔状・魚椎・扁平・破裂)、ヘルニア、OPLL (連続・分節・混合・限局)、黄色靱帯骨化・肥厚、DISH、強直
-- 術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
+- 脊椎の病態: 椎体骨折 (楔状・魚椎・扁平・破裂)、ヘルニア、OPLL (連続・分節・混合・限局)、黄色靱帯骨化・肥厚、DISH、強直
+- 脊椎の術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
+- 四肢・骨盤: 骨折と脱臼、骨切り、靱帯と腱、神経の圧迫、軟骨と関節症、腫瘍と感染、プレート・髄内釘・スクリュー・鋼線・人工関節
+- 色: `caseLegend(scenario)` で、図の色が何を表すかを英日で引ける
 - シナリオ: `SCENARIOS` に 916 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごと、`groupByRegion()` で部位ごとにまとめる。`searchScenarios("TKA")` で検索 (略語・俗称も可)、`relatedScenarios(id)` で疾患とその手術を、`classificationLinks(id)` で疾患とその分類をたどれる
 - 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
 - 画像・動画: `viewer.capture()` で、ラベルも入った今の画面を 2D のキャンバスに写す (同じキャンバスを渡して毎フレーム描けば `MediaRecorder` で録画できる)。モデルのクレジットを添える
