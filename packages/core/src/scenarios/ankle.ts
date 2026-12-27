@@ -3884,6 +3884,7 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
     groups: ["foot"],
     focus: RA_FOCUS,
     hidden: TOES_HIDDEN,
+    overlays: ["halluxL"],
     view: "superior",
     measures: m("HVA-L", "IMA-L"),
     before: RA_FOOT,

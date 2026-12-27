@@ -1,9 +1,9 @@
 import { ddhLines, hPoint } from "../ddhGrades";
-import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, femoralAnteversion, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, endplateTilt, femoralAnteversion, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
 import { fromLocal } from "../anatomy";
 import { ao31AFracture, FEMORAL_LEAN, LATERAL_WALL, lateralWallEnd, lateralWallThickness, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
-import { add, distance, length, midpoint, normalize, scale, sub } from "../vec";
+import { add, distance, dot, length, midpoint, normalize, scale, sub } from "../vec";
 import type { AtlasViewer } from "./viewer";
 
 export const COLORS = {
@@ -102,26 +102,27 @@ export function addSvaOverlays(viewer: AtlasViewer): () => void {
 }
 
 /** 冠状面の最大 Cobb 角の作図 (終椎を毎フレーム選び直す)。 */
-export function addCoronalCobbOverlays(viewer: AtlasViewer, range: [string, string] = ["T1", "L5"]): () => void {
+export function addCoronalCobbOverlays(viewer: AtlasViewer, range: [string, string] = ["T1", "L5"], /** 角度が最大の高位を探さず、range の上端と下端で測る */ fixed = false): () => void {
   const c = 0x36cfc9;
+  const cobb = (g: PointLookup) => (fixed ? { upper: range[0], lower: range[1], angle: Math.abs(endplateTilt(g, `${range[0]}_sup`) - endplateTilt(g, `${range[1]}_inf`)) } : maxCoronalCobb(g, ...range));
   const line = (g: PointLookup, prefix: string): Vec3[] => {
     const l = g(`${prefix}_L`);
     const r = g(`${prefix}_R`);
     const d = normalize(sub(l, r));
     return [sub(r, scale(d, 35)), add(l, scale(d, 35))];
   };
-  viewer.addOverlay("cobb-upper", (g) => line(g, `${maxCoronalCobb(g, ...range).upper}_sup`), { color: c });
-  viewer.addOverlay("cobb-lower", (g) => line(g, `${maxCoronalCobb(g, ...range).lower}_inf`), { color: c });
+  viewer.addOverlay("cobb-upper", (g) => line(g, `${cobb(g).upper}_sup`), { color: c });
+  viewer.addOverlay("cobb-lower", (g) => line(g, `${cobb(g).lower}_inf`), { color: c });
   viewer.addLabel("Cobb", (g) => {
-    const m = maxCoronalCobb(g, ...range);
+    const m = cobb(g);
     const a = g(`${m.upper}_sup_L`);
     const b = g(`${m.lower}_inf_L`);
     return [Math.max(a[0], b[0]) + 45, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
   }, (g) => {
-    const m = maxCoronalCobb(g, ...range);
+    const m = cobb(g);
     return `Cobb ${m.angle.toFixed(1)}° (${m.upper}–${m.lower})`;
   }, undefined, (g) => {
-    const m = maxCoronalCobb(g, ...range);
+    const m = cobb(g);
     return midpoint(g(`${m.upper}_sup_L`), g(`${m.lower}_inf_L`));
   });
   return () => {
@@ -157,6 +158,43 @@ export function addCervicalOverlays(viewer: AtlasViewer): () => void {
     off();
     viewer.removeOverlay("csva");
     viewer.removeLabel("cSVA");
+  };
+}
+
+/** 2 点の間の幅。線の両端に短い縦の印を付ける。tick: 印の向き */
+function addWidthOverlay(viewer: AtlasViewer, id: string, ends: (g: PointLookup) => [Vec3, Vec3], tick: (g: PointLookup) => Vec3, label: (g: PointLookup) => string, at: (g: PointLookup) => Vec3): () => void {
+  viewer.addOverlay(`${id}-width`, (g) => ends(g), { color: 0xffa940 });
+  for (const i of [0, 1] as const) viewer.addOverlay(`${id}-end${i}`, (g) => [sub(ends(g)[i], tick(g)), add(ends(g)[i], tick(g))], { color: 0xffa940 });
+  viewer.addLabel(id, at, label, undefined, (g) => midpoint(...ends(g)));
+  return () => {
+    for (const x of ["width", "end0", "end1"]) viewer.removeOverlay(`${id}-${x}`);
+    viewer.removeLabel(id);
+  };
+}
+
+/** 恥骨結合の幅 (左右の上縁の間)。 */
+export const addSymphysisOverlays = (viewer: AtlasViewer) =>
+  addWidthOverlay(viewer, "PSD", (g) => [g("symphysis_sup_R"), g("symphysis_sup_L")], () => [0, 8, 0],
+    (g) => `${viewer.locale === "ja" ? "恥骨結合の幅" : "Symphysis"} ${distance(g("symphysis_sup_L"), g("symphysis_sup_R")).toFixed(0)} mm`,
+    (g) => add(midpoint(g("symphysis_sup_R"), g("symphysis_sup_L")), [0, -40, 20]));
+
+/** 尺骨の長さの差: 橈骨の尺側の角の高さと尺骨頭の高さを、前腕の軸に直角の 2 本の線で比べる。 */
+export function addUlnarVarianceOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const level = (g: PointLookup, id: string, from: number, to: number): Vec3[] => {
+    const f = forearmAxes(g, side);
+    const o = g(`radial_ulnar_corner_${side}`);
+    const h = dot(sub(g(`${id}_${side}`), o), f.up);
+    return [from, to].map((l) => add(add(o, scale(f.up, h)), scale(f.left, l)));
+  };
+  viewer.addOverlay("uv-radius", (g) => level(g, "radial_ulnar_corner", -32, 32), { color: 0xffa940 });
+  viewer.addOverlay("uv-ulna", (g) => level(g, "ulnar_head", -32, 6), { color: 0x40c4ff });
+  viewer.addLabel("UV", (g) => level(g, "radial_ulnar_corner", -48, 0)[0], (g) => {
+    const v = distalRadius(g, side).variance;
+    return `${viewer.locale === "ja" ? "尺骨の長さの差" : "Ulnar variance"} ${Math.abs(v) < 0.05 ? "" : v < 0 ? "−" : "+"}${Math.abs(v).toFixed(1)} mm`;
+  }, undefined, (g) => g(`ulnar_head_${side}`));
+  return () => {
+    for (const id of ["uv-radius", "uv-ulna"]) viewer.removeOverlay(id);
+    viewer.removeLabel("UV");
   };
 }
 

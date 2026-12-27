@@ -1693,7 +1693,7 @@ function withoutOldResection(before: SceneSpec, steps: SceneSpec[], after: Scene
 }
 
 function toScenario(d: ScenarioDef): Scenario {
-  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, stepLabels, steps, en: enText, ...rest } = d;
+  const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, stepLabels, steps, en: enText, overlays, ...rest } = d;
   const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }), ...(stepLabels && { steps: stepLabels }) };
   const en = enText ?? SCENARIO_TEXT_EN[d.id] ?? { ...ja, name: name_en };
   // 個別に書いた推定値のあとに、状態の定義から拾った量を足す
@@ -1704,7 +1704,7 @@ function toScenario(d: ScenarioDef): Scenario {
   let [between, after] = [steps?.(d.before, d.after), d.after];
   if (between && d.category === "surgery") ({ steps: between, after } = withoutOldResection(d.before, between, d.after, d.view));
   const hidden = hiddenBones(d, between);
-  const colored = (s: SceneSpec) => tintFragments(d.id, s);
+  const colored = (s: SceneSpec) => tintFragments(d.id, overlays ? { ...s, overlays: [...(s.overlays ?? []), ...overlays] } : s);
   return { ...rest, before: colored(d.before), after: colored(after), ...(hidden && { hidden }), ...(between && { steps: between.map(colored) }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
 }
 
