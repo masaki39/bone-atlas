@@ -14,6 +14,7 @@ export const casePath = (id: string) => `/cases/${id}`;
 
 /** プログラム向けのデータ (中身は caseData.ts) */
 export const DATA_INDEX = "/data/cases.json";
+export const DATA_SEARCH = "/data/search";
 export const dataPath = (id: string) => `/data/cases/${id}.json`;
 
 /** 古い形の /cases?id=<id> も読む。 */

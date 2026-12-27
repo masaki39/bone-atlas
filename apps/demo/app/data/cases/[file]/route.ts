@@ -1,5 +1,6 @@
 import { SCENARIO_BY_ID, SCENARIOS } from "bone-atlas";
-import { caseData, json } from "@/lib/caseData";
+import { caseData } from "@/lib/caseData";
+import { json } from "@/lib/caseIndex";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;

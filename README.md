@@ -118,8 +118,9 @@ https://bone-atlas.masaki39.net shows every case at its own URL (`/cases/<id>`) 
 
 Programs and AI agents can look cases up as JSON (no key, readable from any origin):
 
-- [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) every case: `id`, `region`, `category`, `topic`, names and summaries
-- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) one case: teaching points, `legend` (what each color in the pictures stands for), `estimates` (values without a source), `references` (what was checked against the literature, how far, and links; in Japanese), `stages` with a URL for each state, image, embed code and related cases
+- [`/data/search?q=PLIF`](https://bone-atlas.masaki39.net/data/search?q=PLIF) cases that match, in English or Japanese, abbreviations included (`&limit=` up to 50)
+- [`/data/cases.json`](https://bone-atlas.masaki39.net/data/cases.json) every case: `id`, `region`, `category`, `topic`, names and summaries (about 750 KB)
+- [`/data/cases/<id>.json`](https://bone-atlas.masaki39.net/data/cases/pso.json) one case: teaching points, `measures` (angles and distances of the drawn bones at each stage), `legend` (what each color in the pictures stands for), `estimates` (values without a source), `references` (what was checked against the literature, how far, and links; in Japanese), `stages` with a URL for each state, image, embed code and related cases
 
 Pictures and videos have fixed URLs too, ready for PowerPoint or a web page (the credit is already in the file):
 
