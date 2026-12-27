@@ -1,3 +1,4 @@
+import { transmetatarsalAmputation } from "../amputation";
 import { torgMetatarsal, type TorgType } from "../fracture";
 import { COUGHLIN, type CoughlinGrade } from "../fracture";
 import { haraguchiFracture, type HaraguchiType } from "../fracture";
@@ -1442,6 +1443,47 @@ export const ANKLE_SCENARIOS: ScenarioDef[] = [
       beforeLabel: "Before surgery",
       afterLabel: "After surgery",
       assumptions: [STEP_ASSUMPTION_EN, "The level of the cut, the angle of the V (70°), the amount of shift (5.5 mm), the amount of bone removed and the direction of the toe", "The direction, length and diameter of the screw are chosen to fit this model", "Trimming the medial corner of the shaft left after the shift is not drawn"],
+    },
+  },
+  {
+    id: "transmetatarsal-amputation",
+    category: "surgery",
+    topic: "correction",
+    region: "ankle",
+    name_ja: "中足骨での前足部切断術 (左、TMA)",
+    name_en: "Transmetatarsal amputation (left, TMA)",
+    summary: "足趾や前足部の壊死や感染で、足首と踵を残して中足骨の途中で切る。赤が取り除く骨。足を上から見た図。",
+    points: [
+      "糖尿病や血流の悪い足に多い。血流をよくする治療ができるかを、切る前に調べる",
+      "骨は、内側をすこし長く残した弧に沿って切り、足の裏側の角を落とす。血流のよい足の裏の皮膚で前を覆う",
+      "踵が残るので、下腿切断より自分で歩ける人が多い (57% と 31%、1 施設の 367 人)",
+      "傷が治らず切り直すことが多い。1,569 足をまとめた報告では、治ったのは 67%、傷が開いたのは 29%、再手術は 15%",
+    ],
+    groups: ["foot"],
+    focus: ["metatarsal1_base_L", "metatarsal5_base_L", "hallux_neck_L", "metatarsal5_head_L"],
+    hidden: TOES_HIDDEN,
+    view: "superior",
+    measures: [],
+    before: { soft: none, heading: 32, toesUp: true },
+    after: { soft: none, heading: 32, toesUp: true, showResected: false, fractures: transmetatarsalAmputation("L") },
+    steps: (_, after) => [{ ...after, showResected: true }],
+    stepLabels: ["中足骨を弧に沿って切る", "前足部を取り除き、足の裏の皮膚で覆う"],
+    beforeLabel: "切断前",
+    afterLabel: "切断後",
+    assumptions: [STEP_ASSUMPTION, "中足骨を切る高さと弧の形、足の裏側を落とす角度", "皮膚・皮弁・腱と、壊死した範囲は描いていない"],
+    en: {
+      name: "Transmetatarsal amputation (left, TMA)",
+      summary: "For gangrene or infection of the toes and forefoot, the metatarsals are divided partway, leaving the ankle and heel. The bone to be removed is red. The foot is seen from above.",
+      points: [
+        "Most common in diabetes and poor circulation. Whether blood flow can be restored is checked before the operation",
+        "The bones are cut along an arc that leaves the medial side slightly longer, and the plantar edges are beveled. The well-perfused skin of the sole covers the front",
+        "Because the heel remains, more people walk than after a below-knee amputation (57% versus 31% of 367 people at one center)",
+        "The wound often fails and is revised. In a pooled report of 1,569 feet, 67% healed, 29% had the wound open and 15% had revision surgery",
+      ],
+      steps: ["Divide the metatarsals along an arc", "Remove the forefoot and cover it with the skin of the sole"],
+      beforeLabel: "Before amputation",
+      afterLabel: "After amputation",
+      assumptions: [STEP_ASSUMPTION_EN, "The level and arc of the cuts and the angle of the plantar bevel", "The skin, flap, tendons and gangrenous area are not drawn"],
     },
   },
   {

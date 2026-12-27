@@ -7,7 +7,7 @@
 - **Measurements**: PI / PT / SS / LL / PI−LL / TK / CL / SVA / TPA / coronal Cobb / slip % / Meyerding / LDI / L1PA / T4PA / global tilt / SSA / T1S−CL. `schwabModifiers`, `gapScore(get, age)`, `cervicalModifiers` and `ageAdjustedTargets(age)` grade them; cut-offs come from standing radiographs, so on this skeleton they only illustrate the systems
 - **Poses and scenes**: move every joint, collapse vertebrae, break and cut bones, add discs, cord, nerves, ligaments and tendons, screws, plates, nails, cages and joint replacements
 - **English and Japanese**: every scenario, measurement label and viewer label (`locale: "ja"`)
-- **926 scenarios**: diseases, injuries, operations and classifications of the spine, pelvis and limbs, from disc herniation, PLIF and PSO to hip fractures, ACL reconstruction and carpal tunnel release ([full list](https://github.com/masaki39/bone-atlas/blob/main/docs/scenarios.md))
+- **928 scenarios**: diseases, injuries, operations and classifications of the spine, pelvis and limbs, from disc herniation, PLIF and PSO to hip fractures, ACL reconstruction and carpal tunnel release ([full list](https://github.com/masaki39/bone-atlas/blob/main/docs/scenarios.md))
 
 > **For education only.** The shapes are one standard skeleton deformed by simple rules. Do not use for diagnosis, measurement of real patients or surgical planning.
 
@@ -129,7 +129,7 @@ Code: MIT. Models, landmark data, case text, pictures and videos: CC BY 4.0. See
 - 脊椎の術式: 開窓・椎弓切除・椎間関節切除・Ponte・PSO・VCR・椎体亜全摘・椎弓形成 (平林法・黒川法)、スクリュー (椎弓根・外側塊・S1・S2AI・腸骨)、ロッド、ケージ (PLIF・TLIF・LLIF・OLIF・ALIF・ACDF)、人工椎間板、プレート、椎体置換ケージ、セメント、内視鏡の筒
 - 四肢・骨盤: 骨折と脱臼、骨切り、靱帯と腱、神経の圧迫、軟骨と関節症、腫瘍と感染、プレート・髄内釘・スクリュー・鋼線・人工関節
 - 色: `caseLegend(scenario)` で、図の色が何を表すかを英日で引ける
-- シナリオ: `SCENARIOS` に 926 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごと、`groupByRegion()` で部位ごとにまとめる。`searchScenarios("TKA")` で検索 (略語・俗称も可。`named` が名前に合うもの、`close` は合うものがないときの近い症例、`mentioned` は説明の中に出るもの)、`relatedScenarios(id)` で疾患とその手術を、`classificationLinks(id)` で疾患とその分類をたどれる
+- シナリオ: `SCENARIOS` に 928 件 (前 → 後のアニメーション、要点、計測項目つき)。`category` (種類)・`topic` (小分類)・`region` (部位) で分類し、`groupScenarios()` で分類ごと、`groupByRegion()` で部位ごとにまとめる。`searchScenarios("TKA")` で検索 (略語・俗称も可。`named` が名前に合うもの、`close` は合うものがないときの近い症例、`mentioned` は説明の中に出るもの)、`relatedScenarios(id)` で疾患とその手術を、`classificationLinks(id)` で疾患とその分類をたどれる
 - 描画: 変化があったときだけ描く。three.js のオブジェクトを直接変えたら `viewer.requestRender()` を呼ぶ (毎フレーム描くには `{ continuous: true }`)
 - 画像・動画: `viewer.capture()` で、ラベルも入った今の画面を 2D のキャンバスに写す (同じキャンバスを渡して毎フレーム描けば `MediaRecorder` で録画できる)。モデルのクレジットを添える。`viewer.setAnnotations(false)` で、文字と作図の線を消して絵だけにできる
 - 3D モデルの書き出し: `viewer.exportGlb(name)` で、画面に見えている立体を glb にする (PowerPoint の「3D モデル」など)。画面の外へ続く骨は縁で切ってふたをし、断面も切る。文字と作図の線は入らない

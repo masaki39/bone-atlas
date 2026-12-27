@@ -46,3 +46,14 @@ export const ADDUCTOR_MAGNUS: Record<"whole" | "moved", Local[]> = {
   whole: [[-78, -28, -18], [-56, -110, -14], [-39, -200, -14], [-33, -290, -20], [-34, -364, -24]],
   moved: [[-78, -28, -18], [-50, -110, -10], [-32, -185, -3], [-19, -229, 1], [1, -243, 2], [18.5, -232, 2], [17.5, -217, 2]],
 };
+
+/** 中足骨を切る面 (踵の座標系)。内側ほど長く残す弧に沿い、足の裏側をすこし手前まで落とす。推定 */
+const TRANSMETATARSAL: CutPlane = { n: [0.2, -0.2, 0.96], k: 87 };
+/** 中足骨の高さでの切断。removed を false にすると、切る範囲を分けるだけで残す */
+export function transmetatarsalAmputation(side: Side): FractureSpec[] {
+  const frame = `heel_${side}`;
+  return [1, 2, 3, 4, 5].flatMap((i): FractureSpec[] => [
+    { bone: `metatarsal${i}_${side}`, frame, osteotomy: true, fragments: [{ planes: [TRANSMETATARSAL], removed: true }, { planes: [] }] },
+    { bone: `toe${i}_${side}`, frame, osteotomy: true, fragments: [{ planes: [], removed: true }] },
+  ]);
+}
