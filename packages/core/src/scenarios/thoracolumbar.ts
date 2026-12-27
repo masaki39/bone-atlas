@@ -1464,6 +1464,7 @@ export const THORACOLUMBAR: ScenarioDef[] = [
     summary: "第5腰椎の横突起の大きさと、仙骨とのつながり方で、移行椎を 4 つに分ける。前から見た図で、寛骨は外してある。黄色は大きいだけか関節をつくる横突起、橙は骨で癒合した所。",
     points: ["I 型: 横突起の上下の幅が 19 mm 以上", "II 型: 大きくなった横突起が仙骨と関節をつくる", "III 型: 横突起が仙骨と骨で癒合する", "IV 型: 片側が II 型、反対側が III 型", "I〜III 型は、片側なら a、両側なら b を付ける (図はどれも a)", "3855 件の腹部 CT では 28.6% に移行椎があり、その 68% が I 型、16% が II 型、13% が III 型、3% が IV 型だった。頻度は調べ方で大きく変わる"],
     groups: LUMBAR,
+    zoom: 1.4,
     focus: ["L5_sup_ant", "L5_spinous", "S1_sup_ant", "transsacral_screw_L", "transsacral_screw_R"],
     hidden: ["hip_L", "hip_R"],
     view: "anterior",
