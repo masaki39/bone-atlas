@@ -1,11 +1,12 @@
 import * as THREE from "three";
 import { below, discInfo, isVertebra, VERTEBRAE, vertebraFrame } from "../anatomy";
 import type { Atlas } from "../atlas";
-import { classifyPointAll, morphPointAll, morphUpperMotion, osteotomyHinge } from "../deform";
+import { classifyPointAll, laminoplastyHinges, morphPointAll, morphUpperMotion, osteotomyHinge, rotateAboutUp } from "../deform";
 import type { JointPose, Pose } from "../pose";
 import { fracturedPoint } from "../fracture";
 import type { CutSpec, FractureSpec, MorphSpec } from "../scene";
 import type { Vec3 } from "../types";
+import { add } from "../vec";
 
 /** 骨盤を傾けても動かさない骨 (四肢) */
 const LIMB_GROUPS = new Set(["femur", "leg", "foot", "shoulder", "forearm", "hand"]);
@@ -168,7 +169,7 @@ export class Rig {
  * 画面なしで、ポーズを当てたときのランドマーク位置を引く (計測の確認・テスト・サーバー側計算用)。
  *   const get = posedLookup(atlas, scoliosis([...]));
  *   maxCoronalCobb(get).angle
- * cuts を渡すと、椎骨の中で角度を変える骨切り (PSO・Chance) と歯突起骨折も当てる。fractures は四肢の骨折、morphs は椎体の変形 (圧迫骨折・半椎体など)。
+ * cuts を渡すと、椎骨の中で角度を変える骨切り (PSO・Chance)・歯突起骨折と、外へ開く椎弓・環椎の外側塊の動きも当てる。fractures は四肢の骨折、morphs は椎体の変形 (圧迫骨折・半椎体など)。
  */
 export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = [], fractures: FractureSpec[] = [], morphs: MorphSpec[] = []): (id: string) => Vec3 {
   const root = new THREE.Group();
@@ -182,13 +183,24 @@ export function posedLookup(atlas: Atlas, pose: Pose, cuts: CutSpec[] = [], frac
     const h = f && osteotomyHinge(c, f);
     if (h) rig.setOsteotomy(c.bone, h.hinge, f.left, h.flexion, 0, h.shift);
   }
+  const hinged = cuts.flatMap((c) => {
+    const f = frame(c.bone);
+    return f ? laminoplastyHinges(c, f).map((h) => ({ cut: c, f, h })) : [];
+  });
+  /** 開いた椎弓・外側塊に乗る点を動かす */
+  const opened = (bone: string, at: Vec3, p: Vec3): Vec3 => {
+    const x = hinged.find((o) => o.cut.bone === bone && classifyPointAll([o.cut], frame, bone, at) === o.h.label);
+    if (!x) return p;
+    const q = rotateAboutUp(x.f, x.h.hinge, x.h.rotation, p);
+    return x.h.shift ? add(q, x.h.shift) : q;
+  };
   root.updateMatrixWorld(true);
   return (id: string) => {
     const l = atlas.landmark(id);
     const upper = classifyPointAll(wedges, frame, l.bone, l.position) === "upper";
     const m = morphs.filter((x) => x.bone === l.bone);
     const f = m.length ? frame(l.bone) : null;
-    const v = new THREE.Vector3(...fracturedPoint(fractures, atlas, l.bone, f ? morphPointAll(m, f, l.position) : l.position)).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
+    const v = new THREE.Vector3(...fracturedPoint(fractures, atlas, l.bone, opened(l.bone, l.position, f ? morphPointAll(m, f, l.position) : l.position))).applyMatrix4((upper ? rig.upperFrameOf(l.bone) : rig.frameOf(l.bone)).matrixWorld);
     return [v.x, v.y, v.z];
   };
 }

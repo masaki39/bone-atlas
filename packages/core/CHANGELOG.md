@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `stageMeasures(atlas, scenario)` (`bone-atlas/three`) gives the measurements of a case at every stage without a screen. The site's `/data/cases/<id>.json` has them as `measures[].values`.
+- `posedLookup` moves landmarks on parts that open outwards (laminoplasty, the lateral masses in a Jefferson fracture).
 - `searchScenarios` understands about 90 more abbreviations and everyday words ("herniated disc", "ankle sprain", "LCPD", 捻挫, 臼蓋形成不全), and treats 頚 / 頸 and 靭 / 靱 as the same character.
 - `<bone-atlas>` loads only the bones of the regions a case shows (0.1 to 1.5 MB instead of 3.3 MB).
 - `tools/cdn.mjs --pack DIR [case ID ...]` packs only the models the listed cases need (3 MB instead of 10 MB for two lumbar operations).
