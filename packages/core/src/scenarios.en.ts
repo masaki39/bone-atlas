@@ -411,7 +411,8 @@ export const SCENARIO_TEXT_EN: Record<string, ScenarioText> = {
     ["The balloon first makes a cavity, so thicker cement can go in at low pressure. Cement leaks from about 6–9% of treated vertebrae, mostly without symptoms", "If the wall next to the canal (posterior wall) is broken, cement can leak into the canal more easily", "Part of the lost height returns, and pain often eases from the day after surgery", "A neighboring vertebra may fracture afterwards (about one in ten), so treatment of osteoporosis continues"],
     "Wedge fracture",
     "After BKP",
-    ["Balloon inflation and cement filling are separate steps; they are drawn here as one movement"],
+    ["The needles and balloons are not drawn. After inflation, only the raised vertebral body is shown"],
+    ["Lift the vertebral body with balloons, leaving a cavity", "Fill the cavity with bone cement"],
   ),
   "burst-fixation": t(
     "Posterior fixation of a burst fracture",
