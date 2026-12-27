@@ -283,6 +283,8 @@ export interface RootSpec {
   compressed?: "hernia" | "recess" | "foramen";
   /** 名前を表示する (両側のときは左だけに付ける) */
   label?: boolean;
+  /** 名前を出す向き。CSS2DObject の center (0, 0 で点の右下。省略で中央) */
+  labelCenter?: [number, number];
 }
 
 /** 骨のまわりの構造: 大腰筋、腹部大動脈と腸骨動脈、下大静脈と腸骨静脈、椎骨動脈、後頭骨 (環椎と一緒に動く) */

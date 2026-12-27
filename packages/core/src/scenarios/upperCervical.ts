@@ -9,7 +9,7 @@ import { bilateralRods, bilateralScrews, type SceneSpec, type StructureId } from
  * 転位・角度は、分類や閾値の範囲に入るように選んだ図示用の値 (推定)。各シナリオの assumptions に書く。
  */
 
-const FUSED_TINT = "#d98a68";
+const FUSED_TINT = "#9cc48f";
 const UPPER = ["C1", "C2", "C3", "C4"];
 
 /** 軸椎関節突起間骨折の分類。II 型・IIa 型・III 型は C2/3 の椎間板も傷む */
@@ -49,7 +49,7 @@ const TEARDROP: SceneSpec = {
 };
 /** 棘突起の裂離骨折 (C7) */
 const SHOVELER: SceneSpec = { fractures: [spinousProcessFracture("C7", { drop: 4, back: 3, tilt: 8 })] };
-const SHOVELER_FOCUS = ["C5", "C6", "C7", "T1", "T2"];
+const SHOVELER_FOCUS = ["C6", "C7", "T1"];
 const TEARDROP_REDUCED: SceneSpec = { fractures: [cervicalTeardrop(0.25)], soft: { degenerated: ["C5"] } };
 
 /** 環軸椎亜脱臼: C1 が前へずれ、少し前へ傾く。 */
@@ -336,7 +336,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
     summary: "環椎 (C1) の骨折を、折れた場所で 5 つに分ける。上から見た図で、画面の下が前。黄色が折れて動いた部分。歯突起の後ろを横切る帯が環椎横靱帯。",
     points: ["1 型: 前弓だけの骨折", "2 型: 後弓だけの骨折。左右の両方で折れることが多い", "3 型: 前弓と後弓の両方の骨折 (ジェファーソン骨折)。環椎横靱帯が保たれる 3a は安定、切れるか骨ごとはがれる 3b は不安定", "4 型: 外側塊の骨折。矢状面で割れると不安定になりうる", "5 型: 横突起だけの骨折。横突孔に及ぶときは椎骨動脈の傷を調べる", "1・2・3a・5 型は、多くが手術をせずに固定して治す。3b 型と、矢状面で割れた 4 型は手術を考える"],
     groups: ["cervical"],
-    focus: ["C1", "C2"],
+    focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip"],
     view: "superior",
     measures: [],
     before: gehweiler(),
@@ -372,7 +372,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "このモデルは骨折前でも合計 4 mm ほどはみ出しているので、値は前後の差で見る",
     ],
     groups: ["cervical"],
-    focus: ["C1", "C2"],
+    focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip", "C2_spinous"],
     view: "superior",
     measures: m("LMO"),
     before: { soft: { cord: false } },
@@ -683,7 +683,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "X 線では分かりにくく、CT で環椎と軸椎の向きの差を見る",
     ],
     groups: ["cervical"],
-    focus: ["C1", "C2"],
+    focus: ["C1_facet_lat_L", "C1_facet_lat_R", "C2_dens_tip"],
     view: "superior",
     measures: [],
     before: rotated(0, 0),
@@ -999,7 +999,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "髄膜腫などの本物の腫瘍、感染、石灰の沈着 (CPPD) と見分ける",
     ],
     groups: ["cervical"],
-    focus: ["C1", "C2", "C3", "C4"],
+    focus: ["C1", "C2"],
     view: "left",
     section: MIDSAGITTAL,
     measures: m("PADI", "ADI"),
@@ -1039,7 +1039,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "C1/2 を固定すると、頸椎の回旋のおよそ半分が失われる",
     ],
     groups: ["cervical"],
-    focus: ["C1", "C2", "C3", "C4"],
+    focus: ["C1", "C2", "C3"],
     view: "left",
     section: MIDSAGITTAL,
     measures: [],
@@ -1125,7 +1125,7 @@ export const UPPER_CERVICAL: ScenarioDef[] = [
       "圧迫が残るときの手術の時期は、まだ決着していない。24 時間以内の除圧で腕の回復がよいとする報告と、高齢者で差がなかったとする日本の報告がある",
     ],
     groups: ["cervical", "thoracic"],
-    focus: ["C3", "C4", "C5", "C6", "C7"],
+    focus: ["C4", "C5", "C6"],
     view: "left",
     section: MIDSAGITTAL,
     measures: [...m("CL"), L.canal("C5")],

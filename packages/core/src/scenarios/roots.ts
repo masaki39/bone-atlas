@@ -1,4 +1,4 @@
-import { CERVICAL, L, LUMBAR, m, type ScenarioDef } from "../scenarioKit";
+import { axialFocus, CERVICAL, L, LUMBAR, m, type ScenarioDef } from "../scenarioKit";
 import type { RootSpec, SceneSpec } from "../scene";
 import { discHeight } from "../pose";
 import type { Side } from "../types";
@@ -37,6 +37,9 @@ const lateralHernia = (location: "foraminal" | "extraforaminal", size: number): 
   },
 });
 
+/** 輪切りの図では、出ていく L4 の根だけに、ヘルニアと重ならない位置で名前を付ける */
+const axialNames = (scene: SceneSpec): SceneSpec => ({ ...scene, soft: { ...scene.soft, roots: scene.soft!.roots!.map((r) => (!r.label ? r : r.root === "L4" ? { ...r, labelCenter: [0.1, -1] } : { ...r, label: false })) } });
+
 export const ROOT_SCENARIOS: ScenarioDef[] = [
   {
     id: "nerve-roots-lumbar",
@@ -52,7 +55,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
       "S1 の根は L5/S1 の椎間板の後ろを通り、仙骨管に入る (仙骨の中の走行は描いていない)",
     ],
     groups: LUMBAR,
-    focus: ["L3", "L4", "L5"],
+    focus: ["L3_pedicle_L", "L3_pedicle_R", "L5_pedicle_L", "L5_pedicle_R", "S1_sup_post"],
     view: "posterior",
     measures: [L.discHeight("L4"), L.discHeight("L5")],
     before: withRoots({}, ["L3", "L4", "L5", "S1"]),
@@ -146,20 +149,22 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     region: "lumbar",
     name_ja: "椎間孔外 (外側) ヘルニア (L4/5 左)",
     name_en: "Extraforaminal disc herniation L4/5",
-    summary: "L4/5 の椎間板が椎間孔の外へ突出し、椎間孔を出たあとの L4 神経根を圧迫する。脊柱管の中は狭くならない。",
+    summary: "L4/5 の椎間板が椎間孔の外へ突出し、椎間孔を出たあとの L4 神経根を圧迫する。脊柱管の中は狭くならない。L4/5 で輪切りにして、上から見た図 (下が前)。",
     points: ["圧迫されるのは L4 の根 (大腿前面〜下腿内側の痛み、膝蓋腱反射の低下)", "脊柱管の中だけを見ると見落とす", "正中から椎弓を開けても届きにくく、傍脊柱筋のあいだから外側に入る"],
     groups: LUMBAR,
-    focus: ["L4", "L5"],
-    view: "left",
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    focus: axialFocus("L4"),
+    view: "superior",
+    section: { landmark: "L4_inf_post", offset: 1, fill: true },
     measures: [L.discHeight("L4")],
-    before: withRoots({}, ["L4", "L5"]),
-    after: lateralHernia("extraforaminal", 11),
+    before: axialNames(withRoots({}, ["L4", "L5"])),
+    after: axialNames(lateralHernia("extraforaminal", 11)),
     beforeLabel: "正常",
     afterLabel: "椎間孔外ヘルニア",
     assumptions: [ROOT_ASSUMPTION, "ヘルニアの大きさ 11 mm と椎間板高の 20% 減少は図示のために決めた値"],
     en: {
       name: "Extraforaminal (far lateral) disc herniation (L4/5, left)",
-      summary: "The L4/5 disc protrudes outside the foramen and compresses the L4 root after it has exited. The spinal canal itself is not narrowed.",
+      summary: "The L4/5 disc protrudes outside the foramen and compresses the L4 root after it has exited. The spinal canal itself is not narrowed. Axial section at L4/5 seen from above (the front is at the bottom).",
       points: [
         "The L4 root is affected (pain in the front of the thigh and inner leg, weaker knee jerk)",
         "Easily missed when only the canal is examined",
@@ -185,7 +190,7 @@ export const ROOT_SCENARIOS: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L4"],
+    focus: axialFocus("L4"),
     view: "superior",
     // L4/5 の椎間板のすぐ上で切って、脊柱管の中を見る
     section: { landmark: "L4_inf_post", offset: 2, fill: true },

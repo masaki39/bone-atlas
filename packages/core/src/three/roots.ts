@@ -198,6 +198,7 @@ export class NerveRoots {
           item.label = makeRootLabel(rootName(spec.root, locale), !!spec.compressed);
           // S1 は L5 の末端のすぐ後ろで終わるので、名前を後ろ下 (左から見て画面の右下) へ逃がす
           if (spec.root === "S1") item.label.center.set(-0.1, -0.3);
+          if (spec.labelCenter) item.label.center.set(...spec.labelCenter);
           this.group.add(item.label);
         }
         this.items.push(item);

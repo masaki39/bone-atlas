@@ -82,6 +82,9 @@ export function cervicalFusion(from: string, to: string): ImplantSpec[] {
   ];
 }
 
+/** 輪切りを上から見る図の枠: 棘突起の先から椎体の前の縁まで。椎骨全体で合わせると、横突起の分だけ引いて小さくなる */
+export const axialFocus = (v: string): string[] => [`${v}_spinous`, `${v}_sup_ant`, `${v}_inf_ant`];
+
 /**
  * 椎間固定の途中の状態: (骨の切除) → 椎間板切除 → 椎間を広げる → インプラント (after.implants を並びの順に入れる)。
  * placed は、途中の各状態で入っているインプラントの数。全部入った状態が after なので、それより少ない数だけを渡す。

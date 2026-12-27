@@ -1,7 +1,7 @@
 import { type BilskyGrade, BILSKY_OFFSET, type DiscShape, FORAMEN_X, type LeeGrade, type SchizasGrade } from "../crossSection";
 import { ROOT_ASSUMPTION, ROOT_ASSUMPTION_EN, withRoots } from "./roots";
 import type { SceneSpec } from "../scene";
-import { CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
+import { axialFocus, CERVICAL, fusion, LUMBAR, MIDSAGITTAL, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, TL, type ScenarioDef } from "../scenarioKit";
 
 const HEMATOMA_GHOST = ["C5", "C6", "C7", "T1", "T2", "T3"];
 const HEMATOMA: SceneSpec = {
@@ -308,7 +308,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L1", "L2", "L3", "L4", "L5"],
+    focus: ["L2", "L3", "L4"],
     view: "left",
     section: MIDSAGITTAL,
     measures: [],
@@ -424,7 +424,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     ],
     groups: ["thoracic"],
     hidden: ["T10", "T11", "T12"],
-    focus: ["T9"],
+    focus: axialFocus("T9"),
     view: "superior",
     section: { landmark: "T9_canal_ant", offset: -3, fill: true },
     measures: [],
@@ -592,7 +592,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
     ],
     groups: LUMBAR,
     hidden: ["hip_L", "hip_R", "sacrum"],
-    focus: ["L3"],
+    focus: axialFocus("L3"),
     view: "superior",
     section: { landmark: "L3_inf_post", offset: 5, fill: true },
     measures: [],
@@ -625,7 +625,7 @@ export const EPIDURAL_SCENARIOS: ScenarioDef[] = [
       "全部取れれば再発は少ない。残った場合は、画像で大きくなるかを見守る",
     ],
     groups: LUMBAR,
-    focus: ["L2", "L3", "L4", "L5"],
+    focus: ["L2_pedicle_L", "L2_pedicle_R", "L4_pedicle_L", "L4_pedicle_R"],
     view: "posterior",
     measures: [],
     before: { ...DUMBBELL, ghost: ["L3", "L4"] },
