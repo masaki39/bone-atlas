@@ -1,7 +1,7 @@
 import { risserPelvis, type RisserStage } from "../risser";
 import type { SymphysisState } from "../symphysis";
 import { royCamilleFracture, type RoyCamilleType, thompsonEpsteinInjury, type ThompsonEpsteinType, tileInjury, type TileType, letournelFracture, type LetournelType, youngBurgessInjury, type YoungBurgessType, denisFracture, coccyxFracture, anteriorColumnHemitransverse, bothColumnFracture, crescentFracture, fragilityHFracture, fragilityPelvicFracture, openBookInjury, pelvicRingInjury, posteriorWallFracture, spinopelvicDissociation, tTypeAcetabularFracture, transverseAcetabularFracture, verticalShearInjury, lowSacrectomy } from "../fracture";
-import { bilateralRods, bilateralScrews, type SceneSpec } from "../scene";
+import { bilateralRods, bilateralScrews, type FractureSpec, type SceneSpec } from "../scene";
 import { LUMBAR, m, STEP_ASSUMPTION, STEP_ASSUMPTION_EN, type ScenarioDef } from "../scenarioKit";
 
 /** 骨盤の外傷 (左)。 */
@@ -28,12 +28,17 @@ const FIXATOR_FOCUS = [...FOCUS, "pelvic_fixator_end_L", "pelvic_fixator_end_R"]
 const HIP_GROUPS = ["pelvis", "femur"];
 const HIP_FOCUS = ["iliac_crest_top_L", "ischial_tuberosity_L", "greater_trochanter_L", "lesser_trochanter_L"];
 const WALL: SceneSpec = { soft: none, heading: -45 };
+/** 骨盤に重なる大腿骨を、骨片と見分けられる水色で透かす */
+const clearFemur = (specs: FractureSpec[] = []): FractureSpec[] => {
+  const all = specs.some((x) => x.bone === "femur_L") ? specs : [...specs, { bone: "femur_L", fragments: [{ planes: [] }] }];
+  return all.map((x) => (x.bone === "femur_L" ? { ...x, fragments: x.fragments.map((f) => (f.tint ? f : { ...f, tint: "#8fc1e0", clear: true })) } : x));
+};
 const wallBroken: SceneSpec = { ...WALL, fractures: posteriorWallFracture("L", { displaced: 12, dislocated: 1 }) };
 
 /** Judet–Letournel 分類 (左)。大腿骨を外し、寛骨臼を外側から見る */
 const letournel = (type?: LetournelType): SceneSpec => ({ soft: none, ...(type && { fractures: letournelFracture("L", type) }) });
 
-const thompson = (type?: ThompsonEpsteinType): SceneSpec => ({ soft: none, heading: 35, ghost: ["femur_L"], ...(type && { fractures: thompsonEpsteinInjury("L", type) }) });
+const thompson = (type?: ThompsonEpsteinType): SceneSpec => ({ soft: none, heading: 35, fractures: clearFemur(type && thompsonEpsteinInjury("L", type)) });
 const fragility: SceneSpec = { fractures: fragilityPelvicFracture("L", { inward: 3, up: 3, out: 3 }), soft: none };
 
 /** 腰椎から骨盤まで */
@@ -687,8 +692,8 @@ export const PELVIS_SCENARIOS: ScenarioDef[] = [
     focus: HIP_FOCUS,
     view: "posterior",
     measures: [],
-    before: WALL,
-    after: wallBroken,
+    before: { ...WALL, fractures: clearFemur() },
+    after: { ...wallBroken, fractures: clearFemur(wallBroken.fractures!.map((x) => (x.bone === "hip_L" ? { ...x, fragments: x.fragments.map((f, i) => (i ? f : { ...f, tint: "#e9b949" })) } : x))) },
     beforeLabel: "受傷前",
     afterLabel: "骨折・脱臼",
     assumptions: ["後壁の骨片の大きさ (縁から約 14 mm の深さ) とずれ (約 16 mm)、骨頭の位置と下肢の角度 (屈曲 25°・内転 12°・内旋 30°) は図示のために決めた値", "坐骨神経・関節唇・関節包・軟骨は描いていない"],

@@ -581,7 +581,7 @@ const DEFS: ScenarioDef[] = [
     before: { overlays: ["sva"] },
     after: {
       pose: mergePoses(changeLordosis(-35), changeKyphosis(25), { pelvicTilt: -20 }),
-      soft: { ankylosed: [...vertebraRange("T1", "L5")] },
+      soft: { ankylosed: [...vertebraRange("C2", "L5")] },
       overlays: ["sva"],
     },
     beforeLabel: "正常",
@@ -712,7 +712,7 @@ const DEFS: ScenarioDef[] = [
     hidden: ["hip_L", "hip_R", "sacrum"],
     focus: ["L1"],
     view: "superior",
-    section: { landmark: "L1_canal_ant", offset: 0, fill: true },
+    section: { landmark: "L1_canal_ant", offset: -5, fill: true },
     measures: [L.canal("L1"), L.bodyHeight("L1")],
     before: {},
     after: BURST_L1,
@@ -1666,6 +1666,19 @@ function hiddenBones(d: ScenarioDef, steps?: SceneSpec[]): string[] | undefined 
   return [...new Set([...(d.hidden ?? []), ...other])];
 }
 
+/** 椎骨を切る手術で、前の段階ですでに除いた骨は、次の段階からは赤く残さない (除いたあとの術野が見えるように) */
+function withoutOldResection(before: SceneSpec, steps: SceneSpec[], after: SceneSpec, view?: ScenarioView): { steps: SceneSpec[]; after: SceneSpec } {
+  const all = [before, ...steps, after];
+  const clean = all.map((s, i) => {
+    const old = all[i - 1]?.cuts ?? [];
+    const cuts = s.cuts ?? [];
+    return i && s.showResected === undefined && cuts.length && cuts.every((c) => old.some((o) => o.bone === c.bone && o.kind === c.kind && o.part === c.part && o.side === c.side)) ? { ...s, showResected: false } : s;
+  });
+  // うしろから見る図では、進入路の矢印の先がケージに重なるので、ケージを入れたあとは描かない
+  const seen = clean.map((s) => (view === "posterior" && s.arrows && s.implants?.some((x) => x.kind === "cage") ? { ...s, arrows: undefined } : s));
+  return { steps: seen.slice(1, -1), after: seen[seen.length - 1] };
+}
+
 function toScenario(d: ScenarioDef): Scenario {
   const { name_ja, name_en, summary, points, beforeLabel, afterLabel, assumptions, stepLabels, steps, en: enText, ...rest } = d;
   const ja: ScenarioText = { name: name_ja, summary, points, beforeLabel, afterLabel, ...(assumptions && { assumptions }), ...(stepLabels && { steps: stepLabels }) };
@@ -1675,9 +1688,10 @@ function toScenario(d: ScenarioDef): Scenario {
     const added = [restingSlipNote(d.measures, locale), drawnEstimate(d.before, d.after, locale, d.category === "surgery")].filter((x) => x !== undefined);
     return added.length ? { ...t, assumptions: [...(t.assumptions ?? []), ...added] } : t;
   };
-  const between = steps?.(d.before, d.after);
+  let [between, after] = [steps?.(d.before, d.after), d.after];
+  if (between && d.category === "surgery") ({ steps: between, after } = withoutOldResection(d.before, between, d.after, d.view));
   const hidden = hiddenBones(d, between);
-  return { ...rest, ...(hidden && { hidden }), ...(between && { steps: between }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
+  return { ...rest, after, ...(hidden && { hidden }), ...(between && { steps: between }), text: { en: withEstimates(en, "en"), ja: withEstimates(ja, "ja") } };
 }
 
 /** The built-in scenarios. */

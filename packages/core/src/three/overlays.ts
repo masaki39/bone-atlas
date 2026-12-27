@@ -422,18 +422,22 @@ export function addAlphaOverlay(viewer: AtlasViewer, side: Side): () => void {
   };
 }
 
-/** 腸骨坐骨線 (Köhler 線): 腸骨の弓状線のうしろから坐骨の内側の縁へ。骨頭の中心からの位置は、寛骨のメッシュの内側の縁から取った */
-export function addIlioischialOverlay(viewer: AtlasViewer, side: Side): () => void {
+/** broken: 寛骨臼の内側の壁が壊れて、その高さで線が途切れた状態。
+ * 腸骨坐骨線 (Köhler 線): 腸骨の弓状線のうしろから坐骨の内側の縁へ。骨頭の中心からの位置は、寛骨のメッシュの内側の縁から取った */
+export function addIlioischialOverlay(viewer: AtlasViewer, side: Side, broken = false): () => void {
   const k = side === "L" ? 1 : -1;
   const at = (g: PointLookup, p: Vec3): Vec3 => {
     // 骨頭は動くので、寛骨の点 (上前腸骨棘) からの位置で書く
     const rest = sub(viewer.atlas!.landmark(`femoral_head_center_${side}`).position, viewer.atlas!.landmark(`ASIS_${side}`).position);
     return add(g(`ASIS_${side}`), add(rest, [p[0] * k, p[1], p[2]]));
   };
-  viewer.addOverlay("ilioischial", (g) => [at(g, [-43, 58, -47]), at(g, [-42, 10, -42]), at(g, [-41, -36, -20])], { color: 0x40c4ff });
+  if (broken) {
+    viewer.addOverlay("ilioischial", (g) => [at(g, [-43, 58, -47]), at(g, [-42.5, 34, -44.5])], { color: 0x40c4ff });
+    viewer.addOverlay("ilioischial-low", (g) => [at(g, [-41.5, -14, -31]), at(g, [-41, -36, -20])], { color: 0x40c4ff });
+  } else viewer.addOverlay("ilioischial", (g) => [at(g, [-43, 58, -47]), at(g, [-42, 10, -42]), at(g, [-41, -36, -20])], { color: 0x40c4ff });
   viewer.addLabel("Ilioischial", (g) => at(g, [-60, 66, -47]), () => (viewer.locale === "ja" ? "腸骨坐骨線" : "Ilioischial line"), undefined, (g) => at(g, [-43, 58, -47]));
   return () => {
-    viewer.removeOverlay("ilioischial");
+    for (const id of ["ilioischial", "ilioischial-low"]) viewer.removeOverlay(id);
     viewer.removeLabel("Ilioischial");
   };
 }
@@ -466,8 +470,10 @@ export function addCroweOverlay(viewer: AtlasViewer, side: Side): () => void {
   const at = (g: PointLookup, x: number, y: number): Vec3 => [s * x, y, g(`femoral_head_center_${other}`)[2] + 60];
   const migration = (g: PointLookup) => (100 * (level(g, side) - level(g, other))) / (2 * radius(g));
   const marks = [0, 50, 75, 100];
-  for (const q of marks) viewer.addOverlay(`crowe-${q}`, (g) => [at(g, q ? 20 : -95, level(g, other) + (q / 50) * radius(g)), at(g, 150, level(g, other) + (q / 50) * radius(g))], { color: 0x40c4ff, dashed: q > 0 });
-  for (const q of marks.slice(1)) viewer.addLabel(`Crowe ${q}`, (g) => at(g, 162, level(g, other) + (q / 50) * radius(g)), () => `${q}%`);
+  /** 線の間が狭いので、数字が重ならず自分の線の端に付くように、上の線ほど長くする */
+  const end = (q: number) => 150 + Math.max(0, q - 50) * 0.9;
+  for (const q of marks) viewer.addOverlay(`crowe-${q}`, (g) => [at(g, q ? 20 : -95, level(g, other) + (q / 50) * radius(g)), at(g, end(q), level(g, other) + (q / 50) * radius(g))], { color: 0x40c4ff, dashed: q > 0 });
+  for (const q of marks.slice(1)) viewer.addLabel(`Crowe ${q}`, (g) => at(g, end(q) + 12, level(g, other) + (q / 50) * radius(g)), () => `${q}%`);
   viewer.addOverlay("crowe-now", (g) => [at(g, 60, level(g, side)), at(g, 128, level(g, side))], { color: 0xffd666, width: 4 });
   viewer.addLabel("Crowe", (g) => at(g, 20, level(g, other) - 22), (g) => `${viewer.locale === "ja" ? "上へのずれ" : "Upward shift"} ${Math.max(0, migration(g)).toFixed(0)}%`);
   return () => {

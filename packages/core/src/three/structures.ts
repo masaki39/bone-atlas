@@ -56,6 +56,8 @@ const LABEL: Record<StructureId, { at: string; en: string; ja: string; point?: V
   rhomboid_major_L: { at: "T4", en: "Rhomboid major", ja: "大菱形筋", point: [18, 455, -76] },
 };
 
+const SUBCLAVIAN = { en: "Subclavian artery", ja: "鎖骨下動脈", point: [84, 524, 22] as Vec3 };
+
 /** 大後頭孔の減圧で後頭骨を切り取る範囲 (mm): 正中からの幅の半分、後縁から後ろへの長さ。3 cm × 3 cm (PMC6126299) */
 export const CRANIECTOMY = { half: 15, length: 30 };
 
@@ -278,8 +280,10 @@ export class Structures {
         mat.opacity = tight ? 1 : weak ? 0.5 : 0.72;
       }
       it.label.visible = it.mesh.visible && labelled(it.id);
-      it.label.element.textContent = LABEL[it.id][locale];
-      const labelAt = LABEL[it.id].point ?? this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
+      // 静脈を出さない胸郭出口の図では、総頸動脈は背骨に隠れるので、見えている鎖骨下動脈の名前にする
+      const outlet = it.id === "chest_arteries" && !ids.includes("chest_veins");
+      it.label.element.textContent = (outlet ? SUBCLAVIAN : LABEL[it.id])[locale];
+      const labelAt = outlet ? SUBCLAVIAN.point : LABEL[it.id].point ?? this.frontPoint(it.rest, labelLevel ?? LABEL[it.id].at);
       if (labelAt.some((x, i) => x !== it.labelAt[i])) {
         it.labelAt = labelAt;
         this.key = "";

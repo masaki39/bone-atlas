@@ -6134,8 +6134,8 @@ export function tipApexDistance(get: (id: string) => Vec3, side: Side): number {
 export type DelbetType = 1 | 2 | 3 | 4;
 /** 骨頭側の骨片の範囲 (どれも推定)。1 (成長軟骨) は `PHYSIS`、2: 頸部の中央、3: 頸部の付け根、4: 大転子から小転子の線 */
 const DELBET: Record<Exclude<DelbetType, 1>, CutPlane[]> = {
-  2: [{ n: [-0.76, 0.65, 0], k: 23.5 }],
-  3: [{ n: [-0.8, 0.6, 0], k: 10 }],
+  2: [{ n: [-0.76, 0.65, 0], k: 26 }],
+  3: [{ n: [-0.8, 0.6, 0], k: 16.5 }],
   4: [{ n: [-0.906, 0.423, 0], k: 1 }],
 };
 export const DELBET_TINT = "#e9b949";
@@ -7264,7 +7264,7 @@ export function ao41Fracture(side: Side, type: AoEndType): FractureSpec {
   // 沈んだ関節面と、その下でつぶれた骨の範囲
   const sunk = (planes: CutPlane[], depth: number): FragmentSpec[] => [{ planes: [...planes, { n: [0, 1, 0], k: BLOCK_BOTTOM }], pivot: [10, 0, 0], rotate: [0, 0, -depth * 0.6], shift: [0, -depth, 0], tint: c.sunk }, { planes: [...planes, { n: [0, 1, 0], k: BLOCK_BOTTOM - depth }], removed: true }];
   const split: FragmentSpec = { planes: [PLATEAU_SPLIT], pivot: [26, -40, 0], rotate: [0, 0, -4], shift: [5, -2, 0], tint: c.first };
-  if (type === "A1") return spec({ planes: EMINENCE, pivot: [-1, 5, -8], rotate: [-13, 0, 0], shift: [0, 7, 0], tint: c.first });
+  if (type === "A1") return spec({ planes: EMINENCE, pivot: [-1, 5, -8], rotate: [-13, 0, 0], shift: [0, 3.5, 0], tint: c.first });
   if (type === "B1") return spec(split);
   if (type === "B2") return spec(...sunk(PLATEAU_BLOCK, 8));
   if (type === "B3") return spec(...sunk(PLATEAU_BLOCK, 8), split);

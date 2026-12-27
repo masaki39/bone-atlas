@@ -1018,6 +1018,8 @@ export class AtlasViewer {
         return addCenterEdgeOverlays(this, "L");
       case "ilioischialL":
         return addIlioischialOverlay(this, "L");
+      case "ilioischialBrokenL":
+        return addIlioischialOverlay(this, "L", true);
       case "alphaL":
         return addAlphaOverlay(this, "L");
       case "kleinL":

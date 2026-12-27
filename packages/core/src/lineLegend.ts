@@ -61,6 +61,7 @@ export const LINE_LEGEND: Record<OverlayKind, readonly Line[]> = {
     ["ffa940", "Center of the head to the edge of the socket", "骨頭の中心から臼蓋の縁"],
   ],
   ilioischialL: [["40c4ff", "Ilioischial line", "腸骨坐骨線"]],
+  ilioischialBrokenL: [["40c4ff", "Ilioischial line", "腸骨坐骨線"]],
   kleinL: [["40c4ff", "Klein line along the top of the neck", "Klein 線 (頸部の上の縁)"]],
   alphaL: [
     ["ffd666", "Circle fitted to the head", "骨頭に合わせた円"],

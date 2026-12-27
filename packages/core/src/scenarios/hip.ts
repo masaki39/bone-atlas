@@ -107,7 +107,7 @@ const paprosky = (type?: PaproskyType): SceneSpec => {
     showResected: false,
     soft: none,
     ghost: ["hip_L", "femur_L"],
-    overlays: ["ilioischialL"],
+    overlays: [type === "3B" ? "ilioischialBrokenL" : "ilioischialL"],
     implants: [{ ...CUP, shift }, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }],
   };
 };
@@ -233,7 +233,7 @@ const OBTURATOR: HipPosture = { shift: [-36, -38, 24], flexion: 35, adduction: -
 const DISLOCATED_FOCUS = ["femoral_head_center_L", "greater_trochanter_L", "ASIS_L", "ischial_tuberosity_L"];
 const outOfJoint = (p: HipPosture): SceneSpec => ({ soft: none, fractures: [traumaticHipDislocation("L", p)] });
 /** 人工股関節の後方脱臼 (左) と、デュアルモビリティのカップへの入れ替え */
-const PROSTHESIS_OUT: HipPosture = { shift: [10, 20, -45], flexion: 30, adduction: 12, internal: 30 };
+const PROSTHESIS_OUT: HipPosture = { shift: [12, 44, 2], flexion: 30, adduction: 12, internal: 30 };
 const prosthesis = (p: HipPosture, implants: SceneSpec["implants"]): SceneSpec => ({ fractures: [prostheticHip("L", p)], showResected: false, soft: none, ghost: ["hip_L", "femur_L"], implants });
 const THA: NonNullable<SceneSpec["implants"]> = [CUP, { kind: "hipStem", side: "L" }, { kind: "hipHead", side: "L", diameter: 32 }];
 const DUAL: NonNullable<SceneSpec["implants"]> = [{ kind: "hipStem", side: "L" }, { kind: "acetabularCup", side: "L", head: 44, dual: true }, { kind: "hipHead", side: "L", diameter: 28, dual: 44 }];
