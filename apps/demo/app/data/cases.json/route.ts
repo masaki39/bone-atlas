@@ -1,4 +1,4 @@
-import { caseIndex, json } from "@/lib/caseData";
+import { caseIndex, json } from "@/lib/caseIndex";
 
 export const dynamic = "force-static";
 
