@@ -7,7 +7,7 @@ import { dataScript } from "../../tools/cdn.mjs";
 const root = new URL("../../", import.meta.url);
 const out = new URL("dist/", import.meta.url);
 mkdirSync(out, { recursive: true });
-writeFileSync(new URL("data.js", out), dataScript());
+writeFileSync(new URL("data.js", out), await dataScript());
 cpSync(new URL("packages/core/dist/bone-atlas.standalone.js", root), new URL("bone-atlas.standalone.js", out));
 cpSync(new URL("index.html", import.meta.url), new URL("index.html", out));
 console.log("wrote apps/standalone/dist");

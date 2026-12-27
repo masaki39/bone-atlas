@@ -1,7 +1,7 @@
 // リポジトリを公開するだけで使えるように、ビルド済みのファイルを cdn/ に置く (git に入れる)。
 //   node tools/cdn.mjs           作り直す
 //   node tools/cdn.mjs --check   いまのソースと違っていれば失敗する (CI 用。書き換えない)
-//   node tools/cdn.mjs --pack DIR   ネットワークを使えない場所用に、bone-atlas.js と data.js を DIR に出す (pnpm install は要らない)
+//   node tools/cdn.mjs --pack DIR [症例の ID ...]   ネットワークを使えない場所用に、bone-atlas.js と data.js を DIR に出す (pnpm install は要らない)。ID を書くと、その症例に要る骨だけを data.js に入れる
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -11,11 +11,24 @@ const root = new URL("../", import.meta.url);
 const path = (p) => fileURLToPath(new URL(p, root));
 const OUT = path("cdn/bone-atlas.js");
 
-/** manifest・モデル・手動修正を 1 つのスクリプト (window.BONE_ATLAS_DATA) にする。 */
-export function dataScript() {
+/** 症例を描くのに要る骨と、まわりの構造 (筋・血管など) の ID。 */
+async function modelsFor(ids, manifest) {
+  const { SCENARIO_BY_ID, displayScenario, scenarioStages } = await import(pathToFileURL(OUT).href);
+  const unknown = ids.filter((id) => !Object.hasOwn(SCENARIO_BY_ID, id));
+  if (unknown.length) throw new Error(`no case called ${unknown.join(", ")}: the IDs are in docs/scenarios.md`);
+  const cases = ids.map((id) => displayScenario(SCENARIO_BY_ID[id]));
+  const groups = new Set(cases.flatMap((s) => s.groups));
+  const around = cases.flatMap((s) => scenarioStages(s).flatMap((scene) => scene.soft?.structures ?? []));
+  return new Set([...manifest.bones.filter((b) => groups.has(b.group)).map((b) => b.id), ...around]);
+}
+
+/** manifest・モデル・手動修正を 1 つのスクリプト (window.BONE_ATLAS_DATA) にする。ids を渡すと、その症例に要るモデルだけを入れる。 */
+export async function dataScript(ids = []) {
   const json = (p) => JSON.parse(readFileSync(path(p), "utf8"));
   const manifest = json("assets/manifest.json");
-  const models = Object.fromEntries([...manifest.bones, ...(manifest.structures ?? [])].map((b) => [b.id, readFileSync(path(`assets/${b.file}`)).toString("base64")]));
+  const need = ids.length ? await modelsFor(ids, manifest) : null;
+  const all = [...manifest.bones, ...(manifest.structures ?? [])].filter((b) => !need || need.has(b.id));
+  const models = Object.fromEntries(all.map((b) => [b.id, readFileSync(path(`assets/${b.file}`)).toString("base64")]));
   const overrides = existsSync(path("assets/landmarks.manual.json")) ? json("assets/landmarks.manual.json") : {};
   return `window.BONE_ATLAS_DATA=${JSON.stringify({ manifest, models, overrides })};\n`;
 }
@@ -52,13 +65,14 @@ async function bundle() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [mode, dir] = process.argv.slice(2);
+  const [mode, dir, ...ids] = process.argv.slice(2);
   if (mode === "--pack") {
-    if (!dir) throw new Error("usage: node tools/cdn.mjs --pack DIR");
+    if (!dir) throw new Error("usage: node tools/cdn.mjs --pack DIR [case ID ...]");
+    const data = await dataScript(ids);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "bone-atlas.js"), classicScript(readFileSync(OUT, "utf8")));
-    writeFileSync(join(dir, "data.js"), dataScript());
-    console.log(`wrote bone-atlas.js and data.js to ${dir}`);
+    writeFileSync(join(dir, "data.js"), data);
+    console.log(`wrote bone-atlas.js and data.js (${(data.length / 1e6).toFixed(1)} MB) to ${dir}`);
   } else {
     const js = await bundle();
     const same = existsSync(OUT) && readFileSync(OUT, "utf8") === js;

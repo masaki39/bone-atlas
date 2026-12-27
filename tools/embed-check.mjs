@@ -83,7 +83,7 @@ for (const mode of ["deck", "scroll"]) {
 }
 // ネットワークのない所で、書き出したファイルをそのまま開く (file://)
 const pack = mkdtempSync(join(tmpdir(), "bone-atlas-"));
-execFileSync(process.execPath, [join(root, "tools/cdn.mjs"), "--pack", pack]);
+execFileSync(process.execPath, [join(root, "tools/cdn.mjs"), "--pack", pack, "plif"]);
 writeFileSync(join(pack, "index.html"), '<!doctype html><script src="data.js"></script><script src="bone-atlas.js"></script><bone-atlas case="plif" phase="after"></bone-atlas>');
 {
   const page = await browser.newPage();
