@@ -1,5 +1,5 @@
 import { ddhLines, hPoint } from "../ddhGrades";
-import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
+import { acromiohumeralDistance, atlantodentalInterval, densAboveMcRae, boehlerAngle, carryingAngle, cervicalLordosis, cervicalSva, coracoclavicularDistance, derivedPoints, distalRadius, femoralAnteversion, forearmAxes, halluxAngles, hipKneeAnkle, humeralNeckShaftAngle, alphaAngle, lateralCenterEdge, lumbarLordosis, maxCoronalCobb, neckShaftAngle, pelvicIncidence, pelvicTilt, posteriorAtlantodentalInterval, sacralSlope, sva, thoracicKyphosis, weightBearingPoint, weightBearingRatio, meyerdingGrade, slipPercent, SLIP_NOISE } from "../measures";
 import { fromLocal } from "../anatomy";
 import { ao31AFracture, FEMORAL_LEAN, LATERAL_WALL, lateralWallEnd, lateralWallThickness, limbAxes, PAUWELS_ANGLES, PAUWELS_CENTER, tipApexDistance, type PauwelsType } from "../fracture";
 import type { PointLookup, Side, Vec3 } from "../types";
@@ -157,6 +157,20 @@ export function addCervicalOverlays(viewer: AtlasViewer): () => void {
     off();
     viewer.removeOverlay("csva");
     viewer.removeLabel("cSVA");
+  };
+}
+
+/** 大腿骨の前捻角: 頸部の軸と膝の横軸。膝の横軸は、上から見て角度が読めるように、骨頭の中心にも写す (破線)。 */
+export function addFemoralVersionOverlays(viewer: AtlasViewer, side: Side): () => void {
+  const p = (g: PointLookup, x: string) => g(`${x}_${side}`);
+  const knee = (g: PointLookup) => normalize(sub(p(g, "lateral_epicondyle"), p(g, "medial_epicondyle")));
+  viewer.addOverlay("fav-neck", (g) => extend(p(g, "femoral_head_center"), p(g, "femoral_neck_center"), 25, 70), { color: 0xffa940 });
+  viewer.addOverlay("fav-knee", (g) => extend(p(g, "medial_epicondyle"), p(g, "lateral_epicondyle"), 25, 25), { color: 0x40c4ff });
+  viewer.addOverlay("fav-knee-at-hip", (g) => extend(p(g, "femoral_head_center"), add(p(g, "femoral_head_center"), knee(g)), 25, 115), { color: 0x40c4ff, dashed: true });
+  viewer.addLabel("FAV", (g) => add(p(g, "femoral_neck_center"), scale(knee(g), 105)), (g) => `${viewer.locale === "ja" ? "前捻角" : "Anteversion"} ${femoralAnteversion(g, side).toFixed(0)}°`);
+  return () => {
+    for (const id of ["fav-neck", "fav-knee", "fav-knee-at-hip"]) viewer.removeOverlay(id);
+    viewer.removeLabel("FAV");
   };
 }
 

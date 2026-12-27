@@ -5966,7 +5966,7 @@ const kneeOcdCylinder = (radius: number, bottom: number): CutPlane[] => [
 export function kneeOsteochondritis(side: Side, stage: "loose" | "lifted" | "fixed"): FractureSpec {
   const { l, a, radius, bottom } = KNEE_OCD;
   const at = (p: Local): Local => [0, 1, 2].map((i) => p[0] * KNEE_AXES[0][i] + p[1] * KNEE_AXES[1][i] + p[2] * KNEE_AXES[2][i] + KNEE_ORIGIN[i]) as Local;
-  const flake: FragmentSpec = { planes: kneeOcdCylinder(radius - (stage === "fixed" ? 0.3 : 0.9), bottom - (stage === "fixed" ? 0.3 : 1)), ...(stage !== "fixed" && { material: "necrotic" as const }) };
+  const flake: FragmentSpec = { planes: kneeOcdCylinder(radius - (stage === "fixed" ? 0.3 : 0.9), bottom - (stage === "fixed" ? 0.3 : 1)), material: "necrotic" };
   // 前の縁を蝶番にして、本を開くように起こす
   if (stage === "lifted") Object.assign(flake, { pivot: at([l, 9, a + radius]), rotate: [-100, 0, 0], shift: [0, -2, 2] });
   if (stage === "loose") Object.assign(flake, { shift: [0, -0.8, 0] });

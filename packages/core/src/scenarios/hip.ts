@@ -149,7 +149,7 @@ const aiis = (amount: number): SceneSpec => ({ soft: none, heading: 20, fracture
 const AIIS_FOCUS = ["ASIS_L", "greater_trochanter_L", "ischial_tuberosity_L"];
 /** 大腿骨の前捻の過大 (左)。右脚と見比べる */
 const TORSION_FOCUS = ["femoral_head_apex_L", "greater_trochanter_L", "greater_trochanter_R", "medial_malleolus_L", "plantar_fascia1_5_L"];
-const ANTEVERTED: SceneSpec = { soft: none, fractures: femoralTorsion("L", { excess: 25 }) };
+const ANTEVERTED: SceneSpec = { soft: none, overlays: ["femoralVersionL"], fractures: femoralTorsion("L", { excess: 25 }) };
 /** 髄内釘のあとの、大腿骨骨幹部の偽関節 (左) */
 const NONUNION_FOCUS = ["femoral_shaft_prox_L", "femoral_canal2_L", "femoral_shaft_dist_L"];
 const FEMORAL_NAIL = [{ kind: "femoralShaftNail" as const, side: "L" as const }, ...([1, 2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))];
@@ -992,7 +992,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     region: "hip",
     name_ja: "大腿骨の前捻の過大 (左)",
     name_en: "Excessive femoral anteversion (left)",
-    summary: "大腿骨が長軸のまわりに強くねじれ、骨頭を臼蓋に正しく向けると、膝が内側を向き、足先の開きも減る。右脚は正常の向き。",
+    summary: "大腿骨が長軸のまわりに強くねじれ、骨頭を臼蓋に正しく向けると、膝が内側を向き、足先の開きも減る。骨盤を外して、両脚を真上から見た図 (下が前)。右脚は正常の向き。",
     points: [
       "前捻角は、大腿骨を長軸に沿って見たとき、膝の横軸に対して頸部が前を向く角度。成人の正常は 5〜20° とされる",
       "生まれたときは大きく、成長とともに減る。子どもの内股の多くは自然に良くなり、装具や靴で早まる証拠は乏しい",
@@ -1002,16 +1002,18 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
     ],
     groups: ["pelvis", "femur", "leg", "foot"],
     focus: TORSION_FOCUS,
-    view: "anterior",
+    hidden: ["hip_L", "hip_R", "sacrum"],
+    zoom: 2.4,
+    view: "superior",
     measures: m("FAV-L"),
-    before: { soft: none },
+    before: { soft: none, overlays: ["femoralVersionL"] },
     after: ANTEVERTED,
     beforeLabel: "正常",
     afterLabel: "前捻の過大",
     assumptions: ["ねじれを増やした量 (25°) と、ねじれが起こる範囲 (骨幹の全体に均等)", "前捻角は、CT で使う大腿骨顆部のうしろの縁ではなく、内外の上顆を結ぶ線から測った"],
     en: {
       name: "Excessive femoral anteversion (left)",
-      summary: "The femur is twisted strongly about its long axis. With the head seated properly in the socket, the knee points inwards and the foot turns out less than normal. The right leg shows the normal direction.",
+      summary: "The femur is twisted strongly about its long axis. With the head seated properly in the socket, the knee points inwards and the foot turns out less than normal. Both legs are seen from straight above without the pelvis (front at the bottom); the right leg shows the normal direction.",
       points: [
         "Anteversion is the angle by which the femoral neck points forward from the transverse axis of the knee, seen along the femur. Normal in adults is taken as 5–20°",
         "It is large at birth and decreases with growth. Most in-toeing in children improves by itself, and there is little evidence that braces or shoes speed this up",
@@ -1048,7 +1050,7 @@ export const HIP_SCENARIOS: ScenarioDef[] = [
       { ...ANTEVERTED, fractures: femoralTorsion("L", { excess: 25, correction: 0 }) },
       { ...after, implants: [] },
     ],
-    after: { soft: none, ghost: ["femur_L"], fractures: femoralTorsion("L", { excess: 25, correction: 21 }), implants: [{ kind: "femoralShaftNail", side: "L" }, ...([1, 2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))] },
+    after: { soft: none, overlays: ["femoralVersionL"], ghost: ["femur_L"], fractures: femoralTorsion("L", { excess: 25, correction: 21 }), implants: [{ kind: "femoralShaftNail", side: "L" }, ...([1, 2, 3] as const).map((index) => ({ kind: "femoralShaftLock" as const, side: "L" as const, index }))] },
     stepLabels: ["骨幹を横に切る", "切った所から下を外へ回す", "髄内釘を通して横止めする"],
     beforeLabel: "手術前",
     afterLabel: "手術後",
