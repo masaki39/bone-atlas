@@ -232,6 +232,9 @@ export function levelWeights(levels: number[], y: number): [index: number, weigh
 }
 
 /** 高さの代表点。C1 には椎体がないので外側塊の点を使う */
+/** うしろから見る図だけで使い、名前の向きもそれに合わせてあるもの */
+const POSTERIOR_ONLY = new Set<StructureId>(["circumflex_artery_L"]);
+
 const centerOf = (bone: string) => (bone === "sacrum" ? "S1_sup_ant" : bone === "C1" ? "C1_lateral_mass_L" : `${bone}_body_center`);
 
 /** 大腰筋・大血管・椎骨動脈。はじめて使うときに読み込み、姿勢に合わせて椎体と一緒に動かす。 */
@@ -413,7 +416,7 @@ export class Structures {
     const label = new CSS2DObject(el);
     // 左右に並ぶ大動脈と下大静脈のラベルが重ならないよう、それぞれ外側へ出す
     label.center.set(id === "vertebral_artery_L" ? -0.3 : id === "vertebral_artery_R" ? 1.3 : kind === "vein" || id === "circumflex_artery_L" ? 1.1 : kind === "artery" ? -0.1 : 0.5, 0.5);
-    if (this.behind) label.center.x = 1 - label.center.x;
+    if (this.behind && !POSTERIOR_ONLY.has(id)) label.center.x = 1 - label.center.x;
     const labelAt = LABEL[id].point ?? this.frontPoint(rest, LABEL[id].at);
     this.group.add(mesh, label);
     this.items.set(id, { id, rest, mesh, label, labelAt });
@@ -425,7 +428,7 @@ export class Structures {
     const behind = camera.matrixWorld.elements[0] < 0;
     if (behind === this.behind) return;
     this.behind = behind;
-    for (const { label } of this.items.values()) label.center.x = 1 - label.center.x;
+    for (const { id, label } of this.items.values()) if (!POSTERIOR_ONLY.has(id)) label.center.x = 1 - label.center.x;
   }
 
   /** ラベルを付ける点: その椎骨の高さでいちばん前にある点。C1 では動脈が正中へ回り込むので、いちばん外側の点 */
